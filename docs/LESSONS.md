@@ -505,6 +505,13 @@ service, TikTok private, and Facebook native video.
   Facebook reels have no post insights through its tools. Views for those two need the founder's
   own Meta app tokens (`INSTAGRAM_TOKEN`, `FACEBOOK_PAGE_TOKEN`), which `platform_stats` already uses when set.
 - YouTube Analytics has no hour-of-day dimension: the dashboard's "best day" is by weekday only.
+- **2026-11-28: the other platforms' reach is read from the founder's own pages, once a week.** No API gives our
+  apps views for TikTok (unaudited app), Instagram and Facebook (no own Meta token) or LinkedIn (posting scope only),
+  so the dashboard had no reach outside YouTube while TikTok alone carried about seven times YouTube's Shorts views.
+  The local scheduled task `ai-this-week-reach-read` reads the four signed-in pages in Chrome and hands the text to
+  `scripts/reach.py`; parsing, matching and totals are in `pipeline/publish/reach.py` (`data/reach.json`,
+  `data/dashboard/reach.csv`, `reach_history.csv`). A platform that gives nothing keeps its last numbers and the
+  script exits 1 naming it. LinkedIn counts impressions, not plays: never add it to the views of the others.
 
 ## 2026-11-24: a second breaking Short posted and the pipeline forgot it
 Two `post <week>` comments a few seconds apart. The second run planned its entry, posted on all five platforms,
