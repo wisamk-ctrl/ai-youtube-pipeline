@@ -179,7 +179,10 @@ def record_used(path: Path, week: str, titles: list[str]) -> None:
 
 
 def used_elsewhere(path: Path, week: str) -> set[str]:
+    """Everything the other weeks recorded. `week` may be an Arabic week: its English cut ("<week>-en") counts as
+    the same episode."""
     import json
     if not path.exists():
         return set()
-    return {t for k, ts in json.loads(path.read_text(encoding="utf-8")).items() if k != week for t in ts}
+    return {t for k, ts in json.loads(path.read_text(encoding="utf-8")).items()
+            if k not in (week, f"{week}-en") and k.removesuffix("-en") != week for t in ts}

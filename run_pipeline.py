@@ -619,6 +619,11 @@ def phase_publish(cfg: dict, out: Path) -> None:
     if used.exists():
         from pipeline.post.photos import record_used
         record_used(ROOT / "data" / "photos_used.json", out.name, json.loads(used.read_text(encoding="utf-8")))
+    clips = out / "stock_used.json"          # and other stock clips (founder 2026-11-28)
+    if clips.exists():
+        from pipeline.post.photos import record_used
+        record_used(ROOT / "data" / "stock_used.json", out.name,
+                    [str(c["id"]) for c in json.loads(clips.read_text(encoding="utf-8")) if c.get("id")])
     from pipeline.publish.youtube_upload import run_publish
 
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
