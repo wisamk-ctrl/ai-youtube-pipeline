@@ -1,3 +1,2 @@
 level,message,link
-bad,The weekly job failed on its last run (2026-11-28 11:53 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/weekly.yml
 bad,The inbox job failed on its last run (2026-11-28 05:17 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/inbox.yml
