@@ -547,3 +547,24 @@ the Microsoft 365 outage on 2026-11-17, which was fixed for outages only.
   words, answerable in a word or two, never money, law, tax or health; checked in mechanical()). It is shown on the
   end card with "Answer in the comments", leads the caption on every platform, and is posted by the channel as the
   Short's first comment on YouTube (the API cannot pin it). The founder answers comments himself; nothing replies automatically.
+
+## 2026-11-28: W48-en preview rejected by the founder ("what I should see is a production-ready video")
+Faults in the first English render, and where each fix now lives:
+- **Arabic on an English episode** (title cards, number-card labels): the director prompt said "Arabic explainer"
+  for every week. `director.SYSTEM` now names the week's language, `director.wrong_language` refuses Arabic in an
+  English week's markers, and `visual_assets.build` drops any Arabic title or label that still reaches an
+  English render.
+- **"<Company> headquarters" name cards**: the no-photo fallback was a bare title card. It is now the house tech
+  animation, and buildings come only from hand-checked files in `config/photo_pins.yaml`.
+- **Wrong people and places**: "Hamdan bin Mohammed bin Rashid Al Maktoum" matched "Mohammed bin Rashid Al
+  Maktoum", and "HUMAIN" matched a Paris street. `photos.names_person` requires the name as one run of words, not
+  after "bin/ibn". A photo only sits under a sentence about that person (Trump's photo had run under the Nvidia
+  CEO line).
+- **Off-topic footage** (an alien, the moon, a rocket, a lantern, a kaleidoscope, an "on air" desk):
+  `visual_assets.NEVER` rejects these even when a shot's own search asks for them. The director is told to use
+  concrete, on-topic footage.
+- **Figures cut off** ("more than $30 billion" ran off the top): `number_size` keeps a figure on one line.
+- **Repetition across episodes**: stock clips are recorded at publish in `data/stock_used.json` and never used
+  again in a later episode, the same as photos.
+- **Process**: I sent the preview without watching it. From now on I go through every render's contact sheet
+  against this list before the founder sees it.
