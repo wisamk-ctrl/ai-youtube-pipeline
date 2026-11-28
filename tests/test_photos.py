@@ -77,7 +77,7 @@ def test_repeated_stock_searches_are_reported():
 def test_a_photo_must_name_its_subject_in_the_file_title():
     """2026-11-21: "OpenAI headquarters" matched the European Southern Observatory and "Brad Gerstner" a Trump event."""
     http = Http([page("File:Welcome to ESO Headquarters.jpg", "CC BY 4.0"), page("File:OpenAI office in San Francisco.jpg", "CC BY 4.0")])
-    assert photos.commons_search("OpenAI headquarters", http=http)["title"] == "File:OpenAI office in San Francisco.jpg"
+    assert photos.commons_search("OpenAI headquarters", http=http) is None     # buildings only from photo_pins.yaml (W48)
     assert photos.commons_search("Brad Gerstner", http=Http([page("File:P2025 President Donald Trump.jpg", "Public domain")])) is None
 
 
@@ -105,6 +105,22 @@ def test_used_photos_are_recorded_per_week_and_avoided_elsewhere(tmp_path):
 def test_the_director_asks_for_people_and_head_office_photos():
     from pipeline.scripting import director
     assert "headquarters" in director.SYSTEM and "names a person" in director.SYSTEM
+
+
+def test_a_father_s_name_inside_a_son_s_does_not_match():
+    """W48-en: "Hamdan bin Mohammed bin Rashid Al Maktoum" went out as Sheikh Mohammed bin Rashid."""
+    need = photos._name_words("Mohammed bin Rashid Al Maktoum")
+    assert not photos.names_person("File:Hamdan bin Mohammed bin Rashid Al Maktoum at WEF.jpg", need)
+    assert photos.names_person("File:Mohammed bin Rashid Al Maktoum 2019.jpg", need)
+    assert not photos.names_person("File:Rashid Al Maktoum, Mohammed bin.jpg", need)    # words out of order
+
+
+def test_a_building_comes_only_from_the_pins(tmp_path, monkeypatch):
+    pins = tmp_path / "pins.yaml"
+    pins.write_text('"NVIDIA headquarters": "File:Nvidia Endeavor.jpg"\n', encoding="utf-8")
+    assert photos.pinned("nvidia  Headquarters", pins) == "File:Nvidia Endeavor.jpg"
+    assert photos.pinned("HUMAIN headquarters", pins) is None
+    assert photos.is_place("HUMAIN headquarters") and not photos.is_place("Jensen Huang")
 
 
 def test_photo_shots_carry_a_name_label_after_a_bar():

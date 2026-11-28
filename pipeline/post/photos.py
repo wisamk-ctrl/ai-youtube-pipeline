@@ -50,6 +50,35 @@ def _name_words(subject: str) -> list[str]:
     return out
 
 
+def is_place(subject: str) -> bool:
+    """A building or office rather than a person: it names a generic place word ("OpenAI headquarters")."""
+    return any(w in _GENERIC - {"the", "of", "in", "at", "and", "photo", "portrait"}
+               for w in re.findall(r"[\w']+", subject.lower()))
+
+
+def names_person(title: str, need: list[str]) -> bool:
+    """The file title carries the name as one run of words, and not as someone's father's name: "Hamdan bin
+    Mohammed bin Rashid Al Maktoum" must not match "Mohammed bin Rashid Al Maktoum" (W48: the Crown Prince's
+    photo went out as his father)."""
+    if not need:
+        return True
+    words = re.findall(r"[\w']+", title.lower())
+    n = len(need)
+    for i in range(len(words) - n + 1):
+        if words[i:i + n] == need and (i == 0 or words[i - 1] not in {"bin", "ibn", "bint", "ben", "son", "daughter"}):
+            return True
+    return False
+
+
+def pinned(subject: str, path: Path | None = None) -> str | None:
+    """A hand-checked Commons file for this subject (config/photo_pins.yaml), as "File:…", or None."""
+    import yaml
+    path = path or Path(__file__).resolve().parents[2] / "config" / "photo_pins.yaml"
+    pins = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
+    key = " ".join(subject.lower().split())
+    return next((str(v) for k, v in pins.items() if " ".join(str(k).lower().split()) == key), None)
+
+
 def _get(http, params, tries: int = 4):
     import time
     for n in range(tries):
@@ -67,12 +96,14 @@ def commons_search(subject: str, min_width: int = 1200, http=requests, avoid: se
     exact = subject.startswith("File:")
     params = {**base, "titles": subject} if exact else \
         {**base, "generator": "search", "gsrnamespace": 6, "gsrlimit": 25, "gsrsearch": f"{subject} filetype:bitmap"}
+    if not exact and is_place(subject):
+        return None   # buildings only from photo_pins.yaml: a keyword search matched HUMAIN to a Paris street (W48)
     data = _get(http, params) or {}
     pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     need = [] if exact else _name_words(subject)
     for p in pages:
         title = p.get("title", "")
-        if title in (avoid or set()) or not all(w in title.lower() for w in need):
+        if title in (avoid or set()) or not names_person(title, need):
             continue
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
@@ -86,7 +117,8 @@ def commons_search(subject: str, min_width: int = 1200, http=requests, avoid: se
 
 
 def fetch_photo(subject: str, cache: Path, http=requests, avoid: set[str] | None = None) -> tuple[Path, dict[str, Any]] | None:
-    found = commons_search(subject, http=http, avoid=avoid)
+    pin = None if subject.startswith("File:") else pinned(subject)
+    found = commons_search(pin or subject, http=http, avoid=None if pin else avoid)
     if not found or not found["file"]:
         return None
     cache.mkdir(parents=True, exist_ok=True)

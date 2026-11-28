@@ -32,6 +32,8 @@ from typing import Any
 import requests
 
 from pipeline.language import ui
+
+ARABIC = re.compile(r"[\u0600-\u06FF]")
 from pipeline.models import NewsItem
 
 log = logging.getLogger(__name__)
@@ -166,9 +168,15 @@ def fmt_figure(parts: tuple[str, float, str, int, bool], value: float) -> str:
     return f"{pre}{s}{post}"
 
 
+def number_size(figure: str, w: int, h: int) -> float:
+    """The figure's font size: as big as the design allows, but always on one line inside the frame (W48-en:
+    "more than $30 billion" wrapped to three lines and ran off the top)."""
+    return min(h * 0.3, (w * 0.84) / (max(1, len(figure)) * 0.58))
+
+
 def number_html(figure: str, label: str, w: int, h: int) -> str:
     css = f""".n{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.03:.0f}px}}
-#fig{{font:800 {h * 0.3:.0f}px/1.0 {DISPLAY};letter-spacing:-.04em;{FOIL_TEXT};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
+#fig{{font:800 {number_size(figure, w, h):.0f}px/1.0 {DISPLAY};white-space:nowrap;letter-spacing:-.04em;{FOIL_TEXT};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
 .l{{font:500 {h * 0.05:.0f}px/1.3 {TEXT};max-width:{w * 0.72:.0f}px;text-align:start;color:#E4DCF7;
 border-top:{h * 0.006:.0f}px solid {RED};padding-top:{h * 0.03:.0f}px}}"""
     lab = f'<div class="l" dir="auto">{html.escape(label)}</div>' if label.strip() else ""
@@ -451,6 +459,15 @@ OFF_TOPIC = {
     "cat", "dog", "animal", "animals", "bird", "fish", "horse", "butterfly", "insect",
     "bicycle", "bike", "car", "wheel", "sport", "football", "dance", "fashion",
 }
+# Rejected even when the shot's own search asks for them (W48-en: an alien, the moon, a rocket, a lantern, a
+# kaleidoscope and an "on air" desk reached a news episode; founder 2026-11-28: "it has nothing to do with the video").
+NEVER = {
+    "alien", "aliens", "ufo", "extraterrestrial", "humanoid", "moon", "lunar", "planet", "planets", "galaxy",
+    "nebula", "universe", "cosmos", "cosmic", "astronaut", "astronomy", "rocket", "rockets", "spaceship", "shuttle",
+    "launch", "orbit", "satellite", "space", "lantern", "lamp", "kaleidoscope", "mandala", "ornament", "pattern",
+    "microphone", "mic", "podcast", "radio", "air", "broadcast", "horror", "zombie", "monster", "skull", "ghost",
+    "halloween", "smoke", "fire", "explosion", "religion", "religious", "mosque", "church", "temple",
+}
 _STOP = {"a", "an", "the", "of", "in", "on", "and", "with", "to", "for", "at", "by", "from", "light", "view", "close", "up"}
 
 
@@ -466,7 +483,7 @@ def relevance(query: str, tags: str) -> int | None:
     """How many of the query's words a hit's tags share; None when the hit must be rejected
     (no shared word, or an off-topic subject the query did not ask for)."""
     q, t = _words(query), _words(tags)
-    if (t & OFF_TOPIC) - q or t & NO_FIGURES:
+    if (t & OFF_TOPIC) - q or t & NO_FIGURES or t & NEVER:
         return None
     qs, ts = {_stem(w) for w in q}, {_stem(w) for w in t}
     score = len(qs & ts)
@@ -718,6 +735,7 @@ def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | Non
 
 def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path) -> tuple[dict[int, Path], list[dict]]:
     """A clip for every non-face shot that can be made; missing ones fall back to the face."""
+    lang = cfg.get("language", "ar")
     v = cfg.get("visuals", {})
     w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
     work = out_dir / "visuals"
@@ -773,6 +791,15 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             secs = s.seconds + 0.5
             dest = work / f"shot_{n:03d}_{s.kind}.mp4"
             try:
+                if lang == "en" and s.kind in ("title", "number") and ARABIC.search(s.payload):
+                    # Last guard: an English episode never shows Arabic (W48-en). A title becomes the house
+                    # animation; a number card keeps its figure and loses the Arabic label.
+                    if s.kind == "title":
+                        s.notes.append("Arabic title in an English week; tech animation instead")
+                        s.kind, s.payload = "generated", "abstract data network"
+                    else:
+                        fig, _, label = s.payload.partition("|")
+                        s.payload = fig.strip() if ARABIC.search(label) else s.payload
                 if s.kind in ("source", "title"):
                     item = by_id.get(s.payload) if s.kind == "source" else None
                     from pipeline.ingestion.publishers import on_screen_ok
@@ -808,12 +835,14 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         if got[1] not in credits:
                             credits.append(got[1])
                         s.notes.append(f"photo: {got[1]['title']} ({got[1]['license']})")
-                    else:     # no reusable photo: the subject's name as a title card, never a lookalike
-                        s.notes.append("no reusable photo on Wikimedia Commons; title card instead")
-                        page = title_html(short_title(photo_parts(s.payload)[1] or photo_parts(s.payload)[0]), w, h)
-                        fdir = work / f"shot_{n:03d}_frames"
-                        clips[n] = cached(("card", page, round(secs * fps)), lambda: card_clip(
-                            fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
+                    else:     # no checked photo: the house tech animation, never a lookalike and never a bare
+                        # "<Company> headquarters" name card (founder 2026-11-28: placeholder cards are not production)
+                        s.notes.append("no checked photo; tech animation instead")
+                        fdir = work / f"shot_{n:03d}_motion"
+                        renderer.tech_motion(subject, fdir, secs, fps=fps)
+                        _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
+                            "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
+                        clips[n] = dest
                 elif s.kind in ("stock", "generated"):
                     got = own_clip(s.payload, own, work / "own")
                     if got:
