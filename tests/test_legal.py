@@ -75,7 +75,7 @@ def test_gate_refuses_until_each_major_is_answered(tmp_path):
     out.mkdir(parents=True)
     (out / "legal.md").write_text(legal.render_md(legal.check(smap((7, "Hackers breached Acme.", "direct", BLOG)), ITEMS)))
     ok, msg = legal.gate(out, root=tmp_path)
-    assert not ok and "(7)" in msg
+    assert not ok and "(7)" in msg and "Hackers breached Acme." in msg   # the line itself, not just its number
     note = tmp_path / "reviewed" / "2026-W48" / "legal_ok.txt"
     note.parent.mkdir(parents=True)
     note.write_text("(7) checked with a second source: The Verge confirms the breach.")

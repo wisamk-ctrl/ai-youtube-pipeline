@@ -134,5 +134,10 @@ def gate(out: Path, root: Path | None = None) -> tuple[bool, str]:
     missing = [n for n in nums if n not in answered]
     if not missing:
         return True, f"{count} major legal flag(s), each answered in {note}"
+    # The flagged lines themselves, so the failure alert can be answered without downloading legal.md
+    # (2026-11-28: W48-en's alert gave only the numbers).
+    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines()
+             if any(ln.startswith(f"- {n} [major]") for n in missing)]
     return False, (f"Refusing: {len(missing)} major legal flag(s) unanswered: {', '.join(missing)} (see {path}). "
-                   f"Fix the script, or answer each by number in {note}.")
+                   f"Fix the script, or answer each by number in {note}."
+                   + "".join(f"\n{ln}" for ln in lines))
