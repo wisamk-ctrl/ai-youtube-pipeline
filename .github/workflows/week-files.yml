@@ -1,0 +1,41 @@
+name: week-files
+# Copy a week's working files (script, shot list, visuals, source map) from its latest artifact to the
+# `previews` branch under week-files/<week>/, for a session that cannot download artifacts itself.
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Week folder, e.g. 2026-W48-en"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: previews-branch
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WEEK: ${{ inputs.week }}
+    steps:
+      - name: Download the newest artifact for the week
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+                --jq "[.artifacts[] | select(.name==\"week-$WEEK\" or .name==\"partial-week-$WEEK\") | select(.expired|not)] | sort_by(.created_at) | last | .id")
+          [ -n "$id" ] || { echo "no artifact for $WEEK"; exit 1; }
+          gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > a.zip
+          mkdir -p src && unzip -q a.zip -d src
+      - name: Push the text files to previews
+        run: |
+          git clone -q --depth 1 --branch previews "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" p
+          mkdir -p "p/week-files/$WEEK"
+          d=$(dirname "$(find src -name script.md | head -n1)")
+          find "$d" -maxdepth 1 -type f \( -name '*.md' -o -name '*.yaml' -o -name '*.json' -o -name '*.txt' -o -name '*.srt' \) -size -2M \
+            -exec cp {} "p/week-files/$WEEK/" \;
+          cd p && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "week-files: $WEEK" && git push -q origin HEAD:previews
