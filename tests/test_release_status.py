@@ -145,3 +145,23 @@ def test_the_job_that_writes_the_ready_message_knows_which_platforms_are_connect
         for name in sorted({k for need in rs.NEEDS.values() for k in need} | set(rs.RELAY)):
             assert step["env"][name] == "${{ secrets.%s != '' && '1' || '' }}" % name, name
         assert step["env"]["WHATSAPP_PHONE"] == "${{ secrets.WHATSAPP_PHONE }}"       # the alert still needs the value
+
+
+def test_breaking_short_on_linkedin_links_the_episode_and_the_channel(tmp_path, monkeypatch):
+    """Founder 2026-11-28: the Air Force post's only link was WhatsApp. LinkedIn shows links: give YouTube first."""
+    import json
+    from pipeline.publish import playlists
+    from scripts import breaking_post
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda *a, **k: "https://youtu.be/EP1")
+    week = "2026-11-28-brk-test-en"
+    (tmp_path / "reviewed" / week).mkdir(parents=True)
+    (tmp_path / "reviewed" / week / "breaking.yaml").write_text("linkedin: Hackers breached Cloud One.\n", encoding="utf-8")
+    (tmp_path / "config").mkdir()
+    social = {**CFG["social"], "channel_url": "https://www.youtube.com/@show"}
+    (tmp_path / "config" / "settings.yaml").write_text(yaml.safe_dump({"social": social}), encoding="utf-8")
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"week": week, "captions": {"linkedin": "old", "tiktok": ""}}]), encoding="utf-8")
+    breaking_post.approve(week, queue=q, root=tmp_path)
+    cap = json.loads(q.read_text(encoding="utf-8"))[0]["captions"]["linkedin"]
+    assert "Latest full episode: https://youtu.be/EP1" in cap and "Channel: https://www.youtube.com/@show" in cap
+    assert cap.index("youtu.be/EP1") < cap.index("Instagram:") and "whatsapp" not in cap.lower()

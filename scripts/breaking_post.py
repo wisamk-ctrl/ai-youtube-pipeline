@@ -29,10 +29,13 @@ def approve(week: str, queue: Path = ROOT / "data" / "social_queue.json", root: 
         e["captions"]["tiktok"] = tt.replace("Full episode on YouTube: link in bio",
                                              "More on this in Sunday's episode of AI This Week. Follow so you don't miss it.")
         if meta.get("linkedin") and "linkedin" in e["captions"]:
+            from pipeline.publish import playlists
             from pipeline.publish.social import follow_line
-            follow = follow_line(s)
+            ep = playlists.latest_episode_url()   # founder 2026-11-28: YouTube first, then Instagram and TikTok
+            links = "".join([f"\nLatest full episode: {ep}" if ep else "",
+                             f"\nChannel: {s['channel_url']}" if s.get("channel_url") else "", follow_line(s)])
             e["captions"]["linkedin"] = (f"{meta['linkedin'].strip()}\n\nMore on this in Sunday's episode of AI This Week."
-                                         f"{follow}\n\n{note}\n\n{tags}").strip()
+                                         f"{links}\n\n{note}\n\n{tags}").strip()
         n += 1
     queue.write_text(json.dumps(q, ensure_ascii=False, indent=2), encoding="utf-8")
     return n
