@@ -1,21 +1,28 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days
-Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,341,276,37,6,32,16.9,
-Episode,,"NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles",https://youtu.be/epsMiJaq0E0,61,9,6,0,3,28.1,
-Episode,,"ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU",https://youtu.be/SiwUgy2lKQc,104,3,10,0,10,27.1,
-Short,Breaking,Jensen Huang Is Back,https://youtu.be/gw0YFFBB7kQ,47,47,1,0,0,50.8,
-Short,Breaking,Jakub Pachocki Urges AI Limits,https://youtu.be/IyLVIFMAXcQ,35,35,1,0,0,51.1,
-Short,Breaking,OpenAI Pays Locals to Teach AI,https://youtu.be/CL5sqp6aU74,23,23,0,0,0,,
-Short,Breaking,Amazon Buys Decart for $7.5B,https://youtu.be/aWQThpV0WuU,20,20,0,0,0,,
-Short,Breaking,Microsoft Teams Suffers Outage,https://youtu.be/M7JxV3FOt7Q,18,18,0,0,0,,
-Short,Breaking,Anthropic Falls Below IPO Price,https://youtu.be/oVa8F63EkjE,17,17,0,0,0,,
-Short,Breaking,CIA System Hit by Breach,https://youtu.be/iUL0hKtwGxY,16,16,0,0,0,,
-Short,Breaking,Google Books Blue Origin Launch,https://youtu.be/yFrwoP-3TjA,15,15,0,0,0,,
-Short,Breaking,CrowdStrike Buys Zscaler: $44B,https://youtu.be/N46M6NXkqKY,11,11,0,0,0,,
-Short,,"AI This Week | AI news for decision-makers in the Gulf, the Levant, Türkiye and Africa",https://youtu.be/mxYyexP7Ezk,10,10,2,0,0,,
-Short,Breaking,Anthropic Goes Public at $83,https://youtu.be/ihIQxeRtcu4,16,4,0,0,0,38.5,1
-Short,Breaking,California sues OpenAI,https://youtu.be/lTvwhJlOIbA,16,4,1,0,0,59.7,12
+Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,347,282,38,6,34,15.8,
+Episode,,"NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles",https://youtu.be/epsMiJaq0E0,61,9,6,0,3,26.4,
+Episode,,"ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU",https://youtu.be/SiwUgy2lKQc,105,4,10,0,10,26.7,
+Short,Breaking,Jensen Huang Is Back,https://youtu.be/gw0YFFBB7kQ,47,47,1,0,0,59.7,45
+Short,Breaking,Jakub Pachocki Urges AI Limits,https://youtu.be/IyLVIFMAXcQ,41,41,1,0,0,60.3,30
+Short,Breaking,Google Books Blue Origin Launch,https://youtu.be/yFrwoP-3TjA,35,35,1,0,0,30.3,
+Short,Breaking,Anthropic Falls Below IPO Price,https://youtu.be/oVa8F63EkjE,24,24,0,0,0,82.0,
+Short,Breaking,OpenAI Pays Locals to Teach AI,https://youtu.be/CL5sqp6aU74,23,23,0,0,0,49.9,
+Short,Breaking,Amazon Buys Decart for $7.5B,https://youtu.be/aWQThpV0WuU,22,22,0,0,0,73.9,21
+Short,Breaking,CIA System Hit by Breach,https://youtu.be/iUL0hKtwGxY,18,18,0,0,0,81.8,
+Short,Breaking,Microsoft Teams Suffers Outage,https://youtu.be/M7JxV3FOt7Q,18,18,0,0,0,39.3,18
+Short,,"AI This Week | AI news for decision-makers in the Gulf, the Levant, Türkiye and Africa",https://youtu.be/mxYyexP7Ezk,14,14,2,0,0,48.4,
+Short,Breaking,CrowdStrike Buys Zscaler: $44B,https://youtu.be/N46M6NXkqKY,13,13,0,0,0,2388.5,11
+Short,Breaking,Anthropic Goes Public at $83,https://youtu.be/ihIQxeRtcu4,16,4,0,0,0,45.0,1
+Short,Breaking,California sues OpenAI,https://youtu.be/lTvwhJlOIbA,16,4,1,0,0,58.1,12
+Short,Breaking,OpenAI Countersues Apple,https://youtu.be/jrsDBg9u4iI,3,3,0,1,0,,
+Short,Breaking,OpenAI and Cisco Launch Shirudo,https://youtu.be/_zH9KRxcyEY,2,2,0,0,0,,
 Short,Breaking,Six US Outages in Six Days,https://youtu.be/qTjcBCcUSeM,15,2,1,0,0,121.5,12
+Short,Breaking,US Air Force Cloud One Breached,https://youtu.be/ANiVaLJJNVE,1,1,0,1,0,,
 Short,Episode clip,Anthropic's IPO Under Pressure,https://youtu.be/tUCLt4NWJMw,7,1,0,0,0,39.5,1
 Short,Episode clip,ADNOC and G42 with OpenAI,https://youtu.be/5BTcn7jT9wM,12,1,0,0,0,34.4,8
+Short,Breaking,Air Force Cloud Hack Reported,https://youtu.be/ofX_vqk9BhA,0,0,0,1,0,,
+Short,Breaking,Nvidia Halts Asia Chip Shipments,https://youtu.be/6DVZWUKsgZE,0,0,0,0,0,,
+Short,Breaking,Anthropic: AI Can't Fully Forget,https://youtu.be/pjNLUSm2hQo,0,0,0,0,0,,
+Short,Breaking,Microsoft Shares Fall 13%,https://youtu.be/H_B4Ojum58w,0,0,0,0,0,,
 Short,Episode clip,Saudi Arabia's Bunyan Platform,https://youtu.be/k0c2e_L24SQ,3,0,0,0,0,25.2,0
 Short,Episode clip,Jensen Huang Leaves NVIDIA,https://youtu.be/ObuwVd5P-2o,51,0,0,2,1,34.6,13
