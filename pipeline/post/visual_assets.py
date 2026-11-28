@@ -849,6 +849,12 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
                             "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
                         clips[n] = dest
+                elif s.kind == "motion":   # the house tech animation, chosen on purpose rather than as a fallback
+                    fdir = work / f"shot_{n:03d}_motion"
+                    renderer.tech_motion(s.payload, fdir, secs, fps=fps)
+                    _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
+                        "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
+                    clips[n] = dest
                 elif s.kind in ("stock", "generated"):
                     got = own_clip(s.payload, own, work / "own")
                     if got:

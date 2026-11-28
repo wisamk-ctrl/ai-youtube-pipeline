@@ -85,7 +85,7 @@ Companies that supply the government. They may get asked: where do the models an
 
 [Pause]
 
-[Visual: stock bank office counter customers]
+[Visual: title From HR to typing offices to banks]
 And any business tied to government services, from HR to typing offices to banks, may find the portals fading away.
 
 Replaced by direct system-to-system connections, and agents talking to agents.
@@ -93,11 +93,12 @@ Replaced by direct system-to-system connections, and agents talking to agents.
 [Visual: stock dubai skyline at night]
 And if you live in the UAE, or you're a PRO handling paperwork for companies, the form could turn into a conversation.
 
+[Visual: title How accurate? How easy to reach a human?]
 Then the test is simple: how accurate is the answer? And how easy is it to reach a human when the agent gets it wrong?
 
 [Pause]
 
-[Visual: stock amman jordan city]
+[Visual: title Jordanian suppliers to Gulf governments]
 And any Jordanian company selling solutions to Gulf governments may get asked the same questions.
 
 What are we watching? Exactly which services will be in the first batch.
@@ -118,7 +119,7 @@ This episode's theme: AI is moving into big deals and public services, and US ch
 
 Before we go on: what's next is my opinion, not news.
 
-[Visual: stock government office building]
+[Visual: motion state agent]
 An agent that speaks on behalf of the state? The people who built it and run it are responsible for every answer it gives.
 
 And I'd want two things from day one.
@@ -128,7 +129,7 @@ First: a log of every step the agent takes, like the black box on a plane. No lo
 
 [Pause]
 
-[Visual: stock call center customer service headset]
+[Visual: title A clear door to a human]
 Second: a clear door to a human. If the agent gets your residency wrong, you need an employee who'll listen to you, not an endless loop.
 
 [Visual: stock city traffic time lapse night]
@@ -216,7 +217,7 @@ That's the news. Now the reading.
 
 There are two readings of this story.
 
-[Visual: stock newspaper headlines reading]
+[Visual: title Forbes: "Gulf AI needs Washington's permission"]
 Forbes ran a headline saying Gulf AI needs Washington's permission.
 
 [Pause]
@@ -238,6 +239,7 @@ Both readings land on the same point.
 [Visual: stock document signing contract]
 Security and compliance credentials are now part of the product itself, not a piece of paper next to it.
 
+[Visual: motion proof of protection]
 And whoever can prove the chips and the data are protected may be the one who gets the capacity.
 
 [Visual: stock data centre hall, rows of servers in cool light]
@@ -254,11 +256,12 @@ So any 2- or 3-year AI plan now makes sense to have a political scenario alongsi
 
 [Pause]
 
+[Visual: title Ask your provider]
 And the question for your cloud or data center provider: if a tax or a new export rule comes in, what happens to reserved capacity and to prices?
 
 [Pause]
 
-[Visual: stock us capitol building washington]
+[Visual: motion washington policy]
 We're watching whether the threat turns into an actual proposal.
 
 And how Congress will handle AI rules once the Democrats take over in January.
@@ -319,6 +322,7 @@ By Huang's own numbers, NVIDIA is about 80% of infrastructure build-out spending
 [Visual: stock boardroom meeting]
 When one supplier is that big, depending on it becomes a governance issue, not just a purchasing decision.
 
+[Visual: title A clear risk item for boards]
 So boards in the region can put it on the table as a clear risk item.
 
 [Visual: stock silicon wafer macro, glowing]
@@ -334,6 +338,7 @@ What changes for you if your project runs on NVIDIA chips?
 
 [Pause]
 
+[Visual: title Ask your integrator]
 The question for your supplier or integrator: how will NVIDIA's internal investigation affect delivery dates and end-use paperwork?
 
 [Pause]
@@ -344,7 +349,7 @@ We're watching the congressional investigations, and any confirmed move by the S
 
 [Section: Who's Renting the Chips?]
 
-[Visual: stock server hall with blinking lights, dark]
+[Visual: motion chip supply]
 So, what's the other story from that same world?
 
 [Pause]
@@ -355,7 +360,7 @@ According to sources who spoke to CNBC, NVIDIA chip buyers have been told to rul
 [Visual: source 75529b48bd]
 And Reuters, in an exclusive report, said chip restrictions and a crackdown on distillation are threatening Chinese model development.
 
-[Visual: stock computer screen code scrolling]
+[Visual: title Distillation: a small model learns from a big one]
 Distillation means training a small model on the answers of a bigger model.
 
 [Pause]
@@ -380,7 +385,7 @@ And the question for your provider: what screening does it now do on renters, an
 [Visual: stock laptop screen chatbot]
 Now to the models.
 
-[Visual: source ca8799e0e4]
+[Visual: title Anthropic, maker of Claude]
 Anthropic is the company that makes the Claude models.
 
 [Visual: stock cyber security operations center]
@@ -394,14 +399,15 @@ And Amazon Web Services announced on its site new options for Claude models, sti
 [Visual: stock hard drives storage servers]
 With one option, the data stays in the company's own account.
 
+[Visual: motion stored with Amazon]
 With the other, it's stored with Amazon, and Anthropic doesn't keep the prompts and responses.
 
 [Pause]
 
-[Visual: stock laptop desktop apps]
+[Visual: motion desktop apps]
 And a Turkish tech site reported on a preview feature that turns Claude tools into apps for Mac and Windows.
 
-[Visual: stock bank building exterior]
+[Visual: motion where data is stored]
 So what does this mean for us?
 
 [Pause]
@@ -430,7 +436,7 @@ In a deal worth about $44 billion, all in stock, so no cash.
 
 [On-Screen Text: $43.9 billion · each Zscaler share = 1.135 CrowdStrike shares]
 
-[Visual: stock stock market trading screen]
+[Visual: motion deal closing]
 Closing is expected in the second half of CrowdStrike's fiscal 2028.
 
 [Visual: photo George Kurtz | George Kurtz, CEO of CrowdStrike]
@@ -441,10 +447,10 @@ And analysts at JPMorgan linked it to growing demand for AI sovereignty.
 
 [Pause]
 
-[Visual: stock network security server]
+[Visual: motion network security]
 And the link to the previous story: Zscaler is the very company that put Anthropic's model inside its tool.
 
-[Visual: stock office team meeting]
+[Visual: motion companies in the Gulf]
 So what changes for companies here?
 
 [Pause]
@@ -453,7 +459,7 @@ Any bank or government entity in the Gulf using either company may see changes t
 
 [Pause]
 
-[Visual: stock cyber security analyst screens]
+[Visual: motion protecting AI]
 The bigger picture: security companies are now selling protection for AI itself, not just protection from it.
 
 So the agents we talked about at the top of the episode need monitoring and protection too.
@@ -470,7 +476,7 @@ Radar of the week: three quick stories.
 [Visual: source 9879043dd6]
 First: according to Asharq Al-Awsat, the US has blacklisted a cloud company called Megaspeed.
 
-[Visual: stock data center servers rack]
+[Visual: motion cloud chips]
 Why watch it? Because chip restrictions are now reaching the cloud companies themselves.
 
 [Visual: source b519d3021e]
@@ -488,7 +494,7 @@ And it runs a model from DeepSeek.
 
 [On-Screen Text: 12 × used NVIDIA V100 · DeepSeek V4.1 Flash]
 
-[Visual: stock law office desk]
+[Visual: title AI kept in-house]
 Why does it matter? Because offices that protect the confidentiality of their data now have an example of running the model in-house.
 
 [Visual: source 1cbaa9370d]
@@ -499,7 +505,7 @@ Third: according to Wamda, First Circle Capital has announced the final close of
 [Visual: number $26 million | First Circle Africa Fund I, for African fintech]
 At $26 million, for fintech companies in Africa, including Egypt and Morocco.
 
-[Visual: stock mobile payment phone]
+[Visual: title Built on AI from day one]
 Why does it matter? Because the fund is focused more on companies built on AI from day one, and in our wider region.
 
 [Pause 2s]
@@ -520,7 +526,7 @@ Three: relying on a single chip supplier is now a governance risk, not just a pr
 
 [Pause]
 
-[Visual: stock dubai skyline aerial]
+[Visual: motion thread of the week]
 And the thread tying them together: AI is moving into deals and public services, and the ground under it is shifting from Washington.
 
 What are we watching? Which services are in Mira's first batch, whether the tax threat becomes an actual proposal, and where the NVIDIA investigations go.
@@ -537,10 +543,10 @@ And you? What's the question you'll ask your provider?
 [Visual: stock data center corridor]
 The bottom line: whoever knows their data and their suppliers well will be better prepared for all these changes.
 
-[Visual: stock technology exhibition hall crowd]
+[Visual: title Next week: GITEX Dubai]
 Next week, it's GITEX in Dubai, and we'll cover its biggest announcements.
 
-[Visual: stock business people office laptop]
+[Visual: motion enterprise software]
 I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
 
 [Face]

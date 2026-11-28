@@ -22,7 +22,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "news-explainer-pipeline/1.0 (editorial photo search)"}
 _REUSABLE = re.compile(r"^(cc0|public domain|pd\b.*|cc[ -]by(-sa)?[ -]\d(\.\d)?.*)$", re.I)
 _NOT_OK = re.compile(r"\b(nc|nd|non-?commercial|no ?deriv|fair use|all rights reserved)\b", re.I)
-DIGITAL, REAL = ("stock", "generated"), ("photo",)
+DIGITAL, REAL = ("stock", "generated", "motion"), ("photo",)
 
 
 def reusable(licence: str) -> bool:
