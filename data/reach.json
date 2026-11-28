@@ -1,0 +1,807 @@
+{
+ "latest": [
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 19,
+   "title": "Air Force Cloud Hack Reported",
+   "date": "2026-11-28",
+   "url": "https://tiktok.com/@aithisweek/video/7713182412078927122",
+   "id": "7713182412078927122"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 37,
+   "title": "OpenAI Countersues Apple",
+   "date": "2026-11-28",
+   "url": "https://tiktok.com/@aithisweek/video/7713154301434006791",
+   "id": "7713154301434006791"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 103,
+   "title": "US Air Force Cloud One Breached",
+   "date": "2026-11-28",
+   "url": "https://tiktok.com/@aithisweek/video/7713031030730476807",
+   "id": "7713031030730476807"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 226,
+   "title": "Nvidia Halts Asia Chip Shipments",
+   "date": "2026-11-27",
+   "url": "https://tiktok.com/@aithisweek/video/7712812554602450197",
+   "id": "7712812554602450197"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 180,
+   "title": "Anthropic: AI Can't Fully Forget",
+   "date": "2026-11-27",
+   "url": "https://tiktok.com/@aithisweek/video/7712778383935196417",
+   "id": "7712778383935196417"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 117,
+   "title": "Microsoft Shares Fall 13%",
+   "date": "2026-11-27",
+   "url": "https://tiktok.com/@aithisweek/video/7712663994108103957",
+   "id": "7712663994108103957"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 150,
+   "title": "OpenAI and Cisco Launch Shirudo",
+   "date": "2026-11-26",
+   "url": "https://tiktok.com/@aithisweek/video/7712536977274490133",
+   "id": "7712536977274490133"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 170,
+   "title": "Google Books Blue Origin Launch",
+   "date": "2026-11-26",
+   "url": "https://tiktok.com/@aithisweek/video/7712284690052287745",
+   "id": "7712284690052287745"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 239,
+   "title": "CIA System Hit by Breach",
+   "date": "2026-11-25",
+   "url": "https://tiktok.com/@aithisweek/video/7712195163497434369",
+   "id": "7712195163497434369"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 142,
+   "title": "CIA System Hit by Breach",
+   "date": "",
+   "url": "",
+   "id": "7712166907071614229"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 315,
+   "title": "Anthropic Falls Below IPO Price",
+   "date": "",
+   "url": "",
+   "id": "7712166812586134805"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 339,
+   "title": "OpenAI Pays Locals to Teach AI",
+   "date": "",
+   "url": "",
+   "id": "7712166729794833684"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 94,
+   "title": "CrowdStrike Buys Zscaler: $44B Full epis",
+   "date": "",
+   "url": "",
+   "id": "7711762587796393237"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 170,
+   "title": "Amazon Buys Decart for $7.5B Amazon is b",
+   "date": "",
+   "url": "",
+   "id": "7711753249707052309"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 431,
+   "title": "#MicrosoftTeams #Microsoft #Outage #Tech",
+   "date": "",
+   "url": "",
+   "id": "7711752983872130325"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 95,
+   "title": "Jakub Pachocki Urges AI Limits",
+   "date": "",
+   "url": "",
+   "id": "7711739727644331271"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 1,
+   "title": "Anthropic Goes Public at $83",
+   "date": "",
+   "url": "",
+   "id": "7710122570627960084"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 0,
+   "title": "California sues OpenAI",
+   "date": "",
+   "url": "",
+   "id": "7709504213088292116"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 1,
+   "title": "Six US Outages in Six Days",
+   "date": "",
+   "url": "",
+   "id": "7709420012066393396"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 1,
+   "title": "Anthropic's IPO Under Pressure Full epis",
+   "date": "",
+   "url": "",
+   "id": "7709366178757561618"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 2,
+   "title": "Saudi Arabia's Bunyan Platform Full epis",
+   "date": "",
+   "url": "",
+   "id": "7709365206442315029"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 2,
+   "title": "Jensen Huang Leaves NVIDIA Full episode",
+   "date": "",
+   "url": "",
+   "id": "7709365109067500821"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 1,
+   "title": "ADNOC and G42 with OpenAI Full episode o",
+   "date": "",
+   "url": "",
+   "id": "7709193093613980980"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "TikTok",
+   "metric": "views",
+   "value": 0,
+   "title": "ADNOC and G42 with OpenAI Full episode o",
+   "date": "",
+   "url": "",
+   "id": "7709191379045420309"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 23,
+   "title": "Air Force Cloud Hack Reported",
+   "date": "2026-11-28",
+   "url": "https://www.instagram.com/reel/DgSJQSXRlUc/",
+   "id": "DgSJQSXRlUc"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 3,
+   "title": "OpenAI Countersues Apple",
+   "date": "2026-11-28",
+   "url": "https://www.instagram.com/reel/DgR8w2FRSu2/",
+   "id": "DgR8w2FRSu2"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 32,
+   "title": "US Air Force Cloud One Breached",
+   "date": "2026-11-28",
+   "url": "https://www.instagram.com/reel/DgRGAqvyqU0/",
+   "id": "DgRGAqvyqU0"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 62,
+   "title": "Nvidia Halts Asia Chip Shipments",
+   "date": "2026-11-27",
+   "url": "https://www.instagram.com/reel/DgPk-_txvNd/",
+   "id": "DgPk-_txvNd"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 23,
+   "title": "Anthropic: AI Can't Fully Forget",
+   "date": "2026-11-27",
+   "url": "https://www.instagram.com/reel/DgPWAI_hRUJ/",
+   "id": "DgPWAI_hRUJ"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 21,
+   "title": "Microsoft Shares Fall 13%",
+   "date": "2026-11-27",
+   "url": "https://www.instagram.com/reel/DgOjByJRSVb/",
+   "id": "DgOjByJRSVb"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 27,
+   "title": "OpenAI and Cisco Launch Shirudo",
+   "date": "2026-11-26",
+   "url": "https://www.instagram.com/reel/DgNqmk9vCul/",
+   "id": "DgNqmk9vCul"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 17,
+   "title": "Google Books Blue Origin Launch",
+   "date": "2026-11-26",
+   "url": "https://www.instagram.com/reel/DgL6kHCoGLd/",
+   "id": "DgL6kHCoGLd"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 49,
+   "title": "CIA System Hit by Breach",
+   "date": "2026-11-25",
+   "url": "https://www.instagram.com/reel/DgKS-P7Al85/",
+   "id": "DgKS-P7Al85"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 10,
+   "title": "OpenAI Pays Locals to Teach AI",
+   "date": "2026-11-25",
+   "url": "https://www.instagram.com/reel/DgKSlniMmyz/",
+   "id": "DgKSlniMmyz"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 50,
+   "title": "Anthropic Falls Below IPO Price",
+   "date": "2026-11-25",
+   "url": "https://www.instagram.com/reel/DgKSSIuhNa-/",
+   "id": "DgKSSIuhNa-"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 20,
+   "title": "CrowdStrike Buys Zscaler: $44B",
+   "date": "2026-11-24",
+   "url": "https://www.instagram.com/reel/DgIQuTDkRTq/",
+   "id": "DgIQuTDkRTq"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 11,
+   "title": "Microsoft Teams Suffers Outage",
+   "date": "2026-11-24",
+   "url": "https://www.instagram.com/reel/DgIHR0LCMji/",
+   "id": "DgIHR0LCMji"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 44,
+   "title": "Amazon Buys Decart for $7.5B",
+   "date": "2026-11-24",
+   "url": "https://www.instagram.com/reel/DgIG-NbgrWg/",
+   "id": "DgIG-NbgrWg"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 39,
+   "title": "Jensen Huang Is Back",
+   "date": "2026-11-23",
+   "url": "https://www.instagram.com/reel/DgF5FIBH4vA/",
+   "id": "DgF5FIBH4vA"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Instagram",
+   "metric": "plays",
+   "value": 15,
+   "title": "Jakub Pachocki Urges AI Limits",
+   "date": "2026-11-23",
+   "url": "https://www.instagram.com/reel/DgFOTocEhvq/",
+   "id": "DgFOTocEhvq"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 2,
+   "title": "Air Force Cloud Hack Reported",
+   "date": "2026-11-28",
+   "url": "https://www.facebook.com/reel/1931959254853739",
+   "id": "1931959254853739"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 20,
+   "title": "OpenAI Countersues Apple",
+   "date": "2026-11-28",
+   "url": "https://www.facebook.com/reel/29233641712966588",
+   "id": "29233641712966588"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 48,
+   "title": "US Air Force Cloud One Breached",
+   "date": "2026-11-28",
+   "url": "https://www.facebook.com/reel/1801486885314505",
+   "id": "1801486885314505"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 10,
+   "title": "Nvidia Halts Asia Chip Shipments",
+   "date": "2026-11-27",
+   "url": "https://www.facebook.com/reel/2320844312026980",
+   "id": "2320844312026980"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 78,
+   "title": "Anthropic: AI Can't Fully Forget",
+   "date": "2026-11-27",
+   "url": "https://www.facebook.com/reel/1533070941976445",
+   "id": "1533070941976445"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 36,
+   "title": "Microsoft Shares Fall 13%",
+   "date": "2026-11-27",
+   "url": "https://www.facebook.com/reel/1861926821900711",
+   "id": "1861926821900711"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 18,
+   "title": "OpenAI and Cisco Launch Shirudo",
+   "date": "2026-11-26",
+   "url": "https://www.facebook.com/reel/1537999071513311",
+   "id": "1537999071513311"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 19,
+   "title": "Google Books Blue Origin Launch",
+   "date": "2026-11-26",
+   "url": "https://www.facebook.com/reel/1524240029520997",
+   "id": "1524240029520997"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 16,
+   "title": "CIA System Hit by Breach",
+   "date": "2026-11-25",
+   "url": "https://www.facebook.com/reel/1455747606076513",
+   "id": "1455747606076513"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 5,
+   "title": "OpenAI Pays Locals to Teach AI",
+   "date": "2026-11-25",
+   "url": "https://www.facebook.com/reel/1834872584468411",
+   "id": "1834872584468411"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 11,
+   "title": "Anthropic Falls Below IPO Price",
+   "date": "2026-11-25",
+   "url": "https://www.facebook.com/reel/29278396801828739",
+   "id": "29278396801828739"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 8,
+   "title": "CrowdStrike Buys Zscaler: $44B",
+   "date": "2026-11-24",
+   "url": "https://www.facebook.com/reel/2175610143347214",
+   "id": "2175610143347214"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 12,
+   "title": "Microsoft Teams Suffers Outage",
+   "date": "2026-11-24",
+   "url": "https://www.facebook.com/reel/1844755750062906",
+   "id": "1844755750062906"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 10,
+   "title": "Amazon Buys Decart for $7.5B",
+   "date": "2026-11-24",
+   "url": "https://www.facebook.com/reel/1172174975325536",
+   "id": "1172174975325536"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 50,
+   "title": "Jensen Huang Is Back",
+   "date": "2026-11-23",
+   "url": "https://www.facebook.com/reel/1155744496827373",
+   "id": "1155744496827373"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "Facebook",
+   "metric": "plays",
+   "value": 22,
+   "title": "Jakub Pachocki Urges AI Limits",
+   "date": "2026-11-23",
+   "url": "https://www.facebook.com/reel/1493404125994572",
+   "id": "1493404125994572"
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 20,
+   "title": "Air Force Cloud Hack Reported",
+   "date": "2026-11-28",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532405245352665088",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 76,
+   "title": "OpenAI Countersues Apple",
+   "date": "2026-11-28",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532377531346378752",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 30,
+   "title": "US Air Force Cloud One Breached",
+   "date": "2026-11-28",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532257398099644416",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 46,
+   "title": "Nvidia Halts Asia Chip Shipments",
+   "date": "2026-11-27",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532044544985423872",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 42,
+   "title": "Anthropic: AI Can't Fully Forget",
+   "date": "2026-11-27",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532011079338516480",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 54,
+   "title": "Microsoft Shares Fall 13%",
+   "date": "2026-11-27",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531898991853187073",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 67,
+   "title": "OpenAI and Cisco Launch Shirudo",
+   "date": "2026-11-26",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531774921501401089",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 97,
+   "title": "Google Books Blue Origin Launch",
+   "date": "2026-11-26",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531528535996338176",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 31,
+   "title": "CIA System Hit by Breach",
+   "date": "2026-11-25",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531300404215803904",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 82,
+   "title": "OpenAI Pays Locals to Teach AI",
+   "date": "2026-11-25",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531299505107951616",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 85,
+   "title": "Anthropic Falls Below IPO Price",
+   "date": "2026-11-25",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531298811332222976",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 80,
+   "title": "CrowdStrike Buys Zscaler: $44B",
+   "date": "2026-11-24",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531013979545067520",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 94,
+   "title": "Microsoft Teams Suffers Outage",
+   "date": "2026-11-24",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530993190594568194",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 56,
+   "title": "Amazon Buys Decart for $7.5B",
+   "date": "2026-11-24",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530992597457260545",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 102,
+   "title": "Jensen Huang Is Back",
+   "date": "2026-11-23",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530680593018437632",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 52,
+   "title": "Jakub Pachocki Urges AI Limits",
+   "date": "2026-11-23",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530586560740880392",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 719,
+   "title": "Microsoft's Multi-Day Outage and Anthropic's Record IPO",
+   "date": "",
+   "url": "",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 121,
+   "title": "Anthropic Goes Public at $83",
+   "date": "2026-11-20",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529414292249395201",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 73,
+   "title": "California sues OpenAI",
+   "date": "2026-11-18",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528812805551185920",
+   "id": ""
+  },
+  {
+   "read_at": "2026-11-28",
+   "platform": "LinkedIn",
+   "metric": "impressions",
+   "value": 61,
+   "title": "Six US Outages in Six Days",
+   "date": "2026-11-18",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528730599017254912",
+   "id": ""
+  }
+ ],
+ "history": [
+  {
+   "read_at": "2026-11-28",
+   "totals": [
+    {
+     "platform": "TikTok",
+     "metric": "views",
+     "posts": 24,
+     "total": 2835,
+     "median": 99,
+     "best": 431,
+     "at_100_plus": 12
+    },
+    {
+     "platform": "Instagram",
+     "metric": "plays",
+     "posts": 16,
+     "total": 446,
+     "median": 23,
+     "best": 62,
+     "at_100_plus": 0
+    },
+    {
+     "platform": "Facebook",
+     "metric": "plays",
+     "posts": 16,
+     "total": 365,
+     "median": 17,
+     "best": 78,
+     "at_100_plus": 0
+    },
+    {
+     "platform": "LinkedIn",
+     "metric": "impressions",
+     "posts": 20,
+     "total": 1988,
+     "median": 70,
+     "best": 719,
+     "at_100_plus": 3
+    }
+   ]
+  }
+ ]
+}

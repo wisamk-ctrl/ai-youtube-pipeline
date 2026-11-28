@@ -88,3 +88,29 @@ def test_writes_the_dashboard_files(tmp_path):
 def test_an_unknown_platform_is_refused():
     with pytest.raises(ValueError):
         reach.rows({"snapchat": [{"id": "1", "value": "2"}]}, QUEUE, "2026-11-28")
+
+
+def test_parses_the_compact_text_the_browser_scripts_return():
+    assert reach.parse("tiktok", "2 rows: 771|19 772|1.2K") == [{"id": "771", "value": "19"},
+                                                               {"id": "772", "value": "1.2K"}]
+    assert reach.parse("instagram", "DgS-J_Q|23\nDgR8|3") == [{"id": "DgS-J_Q", "value": "23"},
+                                                              {"id": "DgR8", "value": "3"}]
+    li = reach.parse("linkedin", "20 rows\n20|#GCC … more Air Force Cloud Hack Reported 1\n\n719|#GCC … more Ep one 18")
+    assert li == [{"value": "20", "context": "#GCC … more Air Force Cloud Hack Reported 1"},
+                  {"value": "719", "context": "#GCC … more Ep one 18"}]
+    assert reach.parse("tiktok", [{"id": "1", "value": "2"}]) == [{"id": "1", "value": "2"}]   # a list passes through
+    assert reach.parse("tiktok", "") == []
+
+
+def test_a_linkedin_post_outside_the_queue_takes_its_title_from_the_post():
+    rows = reach.rows({"linkedin": reach.parse("linkedin", "719|#TechNews #GCC … more Microsoft's Multi-Day Outage 18")},
+                      QUEUE, "2026-11-28")
+    assert rows[0]["title"] == "Microsoft's Multi-Day Outage" and rows[0]["value"] == 719
+
+
+def test_tiktok_lines_may_carry_the_title_for_posts_made_by_hand():
+    got = reach.parse("tiktok", "24 rows\n771|19|Would Gulf governments keep data\n772|1.2K|\n773|5")
+    assert got == [{"id": "771", "value": "19", "title": "Would Gulf governments keep data"},
+                   {"id": "772", "value": "1.2K", "title": ""}, {"id": "773", "value": "5"}]
+    rows = reach.rows({"tiktok": got}, QUEUE, "2026-11-28")
+    assert rows[0]["title"] == "Would Gulf governments keep data"

@@ -32,6 +32,32 @@ def number(text: Any) -> int | None:
     return int(round(n * {"": 1, "k": 1_000, "m": 1_000_000}[unit]))
 
 
+def parse(key: str, text: Any) -> list[dict]:
+    """The browser scripts' compact text → readings. TikTok, Instagram, Facebook: `id|value` pairs separated
+    by whitespace, or one `id|value|title` per line (TikTok, whose hand-posted videos are not in the queue). LinkedIn: one `value|text before the count` per line. Anything else on the page's answer
+    (a "24 rows:" prefix, blank lines) is dropped; a list is taken as already parsed."""
+    if isinstance(text, list):
+        return text
+    if key == "linkedin":
+        pairs = (ln.split("|", 1) for ln in str(text or "").splitlines() if "|" in ln)
+        return [{"value": v.strip(), "context": c.strip()} for v, c in pairs]
+    out: list[dict] = []
+    for line in str(text or "").splitlines():
+        parts = line.split("|", 2)
+        if len(parts) == 3 and not any(" " in x.strip() for x in parts[:2]):   # id|value|title, one per line
+            i, v, t = line.split("|", 2)
+            out.append({"id": i.strip(), "value": v.strip(), "title": t.strip()})
+        else:
+            out += [{"id": i, "value": v} for i, v in (tok.split("|", 1) for tok in line.split() if "|" in tok)]
+    return out
+
+
+def _linkedin_title(context: str) -> str:
+    """The video's title as LinkedIn prints it after the post text ("… more <title> <reaction counts>")."""
+    tail = context.rsplit("… more", 1)[-1] if "… more" in context else ""
+    return re.sub(r"(\s+\d+)+\s*$", "", tail).strip()[:80]
+
+
 def _entry(key: str, reading: dict, queue: list[dict]) -> dict | None:
     """The queued Short a reading belongs to: by the platform's id, or for LinkedIn (no id on its page) by the
     longest Short title found in the post's text."""
@@ -45,7 +71,7 @@ def _entry(key: str, reading: dict, queue: list[dict]) -> dict | None:
     for e in queue:
         post = (e.get("posts") or {}).get(key) or {}
         if rid in (str(post.get("video_id") or ""), str(post.get("media_id") or "")) or (
-                rid and f"/{rid}" in str(post.get("url") or "").rstrip("/")):
+                rid in str(post.get("url") or "").split("?")[0].rstrip("/").split("/")):
             return e
     return None
 
@@ -57,14 +83,15 @@ def rows(read: dict[str, list[dict]], queue: list[dict], read_at: str) -> list[d
         if key not in PLATFORMS:
             raise ValueError(f"unknown platform {key!r}: expected one of {', '.join(PLATFORMS)}")
         name, metric = PLATFORMS[key]
-        for r in readings or []:
+        for r in parse(key, readings):
             value = number(r.get("value"))
             if value is None:
                 continue
             e = _entry(key, r, queue)
             post = ((e or {}).get("posts") or {}).get(key) or {}
             out.append({"read_at": read_at, "platform": name, "metric": metric, "value": value,
-                        "title": (e or {}).get("title") or str(r.get("title") or "")[:80],
+                        "title": (e or {}).get("title") or str(r.get("title") or "")[:80]
+                        or (_linkedin_title(str(r.get("context") or "")) if key == "linkedin" else ""),
                         "date": str((e or {}).get("due") or "")[:10],
                         "url": post.get("url") or str(r.get("url") or ""), "id": str(r.get("id") or "")})
     return out
@@ -85,7 +112,7 @@ def totals(latest: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def missing(read: dict[str, list[dict]]) -> list[str]:
     """Platforms whose page gave no count at all: the read failed there (signed out, layout changed)."""
-    return [k for k in PLATFORMS if not any(number(r.get("value")) is not None for r in read.get(k) or [])]
+    return [k for k in PLATFORMS if not any(number(r.get("value")) is not None for r in parse(k, read.get(k)))]
 
 
 def record(store: dict, read: dict[str, list[dict]], queue: list[dict], read_at: str) -> dict:
