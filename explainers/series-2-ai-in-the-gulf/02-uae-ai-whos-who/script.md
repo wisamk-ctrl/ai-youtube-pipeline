@@ -150,7 +150,7 @@ Plans can shift. In September 2026, Reuters reported, citing six people familiar
 
 This next part is my view. [DRAFT VIEW: founder to confirm]
 
-After 25 years selling enterprise software across this region, what strikes me is how few doors there are. [Pause] In most countries, you'd map dozens of agencies. Here, a handful of people sit on the council, the fund, the operator and the university. That makes things move fast, and it helps explain why such large deals got done. [Pause] But concentration cuts both ways. When the same names hold every seat, one decision can redirect the whole system. And the American bargain adds a second set of rules on top. [Pause] So if you sell into this market, learn the boards before the org charts. Track who chairs what, because titles change. And read the conditions on chip shipments as closely as the press releases.
+I've spent 25 years selling enterprise software across this region, and I think what the UAE has built here is remarkable. [Pause] In most countries, you'd map dozens of agencies. Here, a small group of leaders sits across the council, the fund, the operator and the university. That is why things move so fast, and why deals of this size got done. Very few countries could have pulled this off. [Pause] It also means a lot rests on a few shoulders. One decision can turn the whole system. And the American partnership brings its own set of rules. [Pause] So if you want to be part of this, learn the boards before the org charts. Follow who chairs what, because titles change. And read the conditions on chip shipments as closely as the press releases. [Pause] This is the way forward, and the UAE is leading it.
 
 [Section: The bottom line]
 

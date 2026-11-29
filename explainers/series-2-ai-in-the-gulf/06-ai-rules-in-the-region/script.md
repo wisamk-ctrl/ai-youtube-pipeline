@@ -260,7 +260,7 @@ Qatar Central Bank issued its own AI Guideline in September 2024.
 
 What follows is my own view. [DRAFT VIEW: founder to confirm]
 
-After years selling software into banks across this region, I've noticed one pattern. Banks are where rules get rehearsed. If you want to know what AI governance may look like elsewhere, read the central bank notes first.
+I think the region is getting this right. After years selling software into banks across this region, I've noticed one pattern. Banks are where rules get rehearsed. If you want to know what AI governance may look like elsewhere, read the central bank notes first.
 
 [Pause]
 
@@ -268,7 +268,7 @@ Model inventories. A human who can press stop. Explanations in Arabic and Englis
 
 [Pause]
 
-My second view is about patience. The UAE mainland is still waiting for its detailed regulations. I don't read that as a free pass. The core duties are already in the law. The companies that will feel least disrupted are the ones that already know where their data sits, and which AI touches it.
+My second view is about patience. The UAE mainland is still waiting for its detailed regulations. I don't read that as a free pass. The core duties are already in the law. [Pause] And I like the direction. The Gulf is writing rules that let companies build, and that is a real advantage. The companies that will feel most at home are the ones that already know where their data sits, and which AI touches it.
 
 [Pause]
 
