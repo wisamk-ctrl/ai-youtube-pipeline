@@ -342,3 +342,15 @@ def test_a_short_that_asks_shows_its_question_on_the_end_card():
         language.apply_language({}, "2026-W48")
     assert "Would your company trust one cloud provider now?" in page and "Answer in the comments" in page
     assert "More on Sunday" not in page
+
+
+def test_a_weeks_own_hashtags_and_tags_come_first():
+    """Founder 2026-11-29: #UAE and #AIAgent on the Mira episode, from reviewed/<week>/meta.yaml."""
+    from pipeline.publish import youtube_upload
+    cfg = {**CFG, "publish": {**CFG.get("publish", {}), "hashtags": ["#AI", "#UAE"], "tags": ["AI"]}}
+    text = desc.build_description({"segments": [], "hashtags": ["#UAE", "#AIAgent"]}, [], cfg)
+    assert text.splitlines()[-1].startswith("#UAE #AIAgent #AI") and text.count("#UAE") == 1
+    from datetime import datetime, timezone
+    body = youtube_upload.video_body({"episode_title_ar": "عنوان", "tags": ["UAE", "AI agent"]}, text, cfg,
+                                     datetime(2026, 11, 29, 13, tzinfo=timezone.utc))
+    assert body["snippet"]["tags"][:3] == ["UAE", "AI agent", "AI"]

@@ -257,6 +257,9 @@ def build_description(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: 
     if p.get("partnerships_email"):   # founder 2026-11-19: sponsors find the address on every video
         tail += [(f"Partnerships: {p['partnerships_email']}" if en else f"للشراكات والرعاية: {p['partnerships_email']}"), ""]
     tags = p.get("hashtags_en", ["#AI"]) if en else p.get("hashtags", [])
+    # The week's own hashtags first (reviewed/<week>/meta.yaml "hashtags"): YouTube shows the first three above the
+    # title (founder 2026-11-29: #UAE and #AIAgent on the Mira episode).
+    tags = list(dict.fromkeys([*(plan.get("hashtags") or []), *tags]))
     tail += [DISCLOSURE_EN if en else DISCLOSURE_AR, "", " ".join(tags)]
     return clean(_fit(head, src, tail))
 
