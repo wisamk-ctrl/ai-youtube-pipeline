@@ -704,3 +704,17 @@ the writer's structure and `lint_opening` had required since 2026-11-26, is gone
   phones only (ħ, ʔ, q, x are refused). Subtitles keep the spelling.
 - Livelier delivery per week in `reviewed/<week>/speech.yaml` (excited tag, warm sign-off).
 - No shot under 3 s (`visuals.min_shot_seconds`); the fill after a long card is the house animation, not a stock search.
+
+## 2026-11-29: a pin keeps a bad clip as faithfully as a good one (W48-en)
+The visual check flagged a gold particle tunnel for "dubai skyline at night", stock with made-up numeric readouts
+for "cyber security operations center" and a sci-fi corridor for "data center corridor", in two renders running.
+All three were in `reviewed/2026-W48-en/stock_pins.json`: pins are copied from an earlier render's
+`stock_used.json` as "the approved render's clips", so a clip nobody had looked at was locked in and every
+re-render kept it.
+- Fixed for W48-en by pinning clips looked at on Pixabay first (202987, 14900, 377882), moving a partners label
+  that sat over the next story's line, and using title cards where no checked photo existed. The re-render's
+  visual check dropped from 13 flags to 8, and the four fixed shots were confirmed by eye.
+- **Before pins are written from a render, that render's visual check should be clean for the pinned shots.**
+  Not enforced in code yet.
+- Pixabay had no landscape Dubai skyline clip: every match was vertical. A place the library cannot show needs a
+  different picture in the script, not a search that falls back to an animation.
