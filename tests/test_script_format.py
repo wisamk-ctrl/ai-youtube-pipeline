@@ -18,7 +18,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 Let's start with the full story.
 """
     rules = {f.rule for f in lint_opening(bad)}
-    assert rules == {"hook-words", "hook-cards", "welcome"}
+    assert rules == {"hook-words", "hook-cards", "welcome", "intro-missing"}
 
 
 def test_opening_lint_passes_a_short_hook_and_flags_a_welcome_anywhere():
@@ -34,19 +34,22 @@ Hi everyone, welcome to AI This Week, I'm Wissam.
 [Section: The IPO]
 Next, the listing.
 """
-    found = lint_opening(good)            # founder 2026-11-29: no welcome in any edition, wherever it sits
-    assert [f.rule for f in found] == ["welcome"] and "section 2" in found[0].detail
-    assert lint_opening(good.replace("Hi everyone, welcome to AI This Week, I'm Wissam.\n", "")) == []
-    assert [f.rule for f in lint_opening("[Section: الافتتاحية]\nخبر.\n\n[Section: الخبر]\nأهلاً فيكم بأسبوع الذكاء.\n")] == ["welcome"]
+    found = lint_opening(good)            # founder 2026-11-29: introduced once, right after the hook
+    assert [f.rule for f in found] == ["intro-missing", "welcome"] and "section 2" in found[1].detail
+    fixed = good.replace("Hi everyone, welcome to AI This Week, I'm Wissam.\n", "").replace(
+        "a lawsuit against OpenAI.\n", "a lawsuit against OpenAI.\n[Face]\nHi, I'm Wissam Kishek, and this is AI This Week.\n")
+    assert lint_opening(fixed) == []
+    assert [f.rule for f in lint_opening("[Section: الافتتاحية]\nخبر. أنا وسام قشق.\n\n[Section: الخبر]\nأهلاً فيكم بأسبوع الذكاء.\n")] == ["welcome"]
 
 
-def test_the_host_line_goes_in_the_sign_off_when_there_is_no_welcome():
+def test_the_host_line_goes_right_after_the_hook():
+    """Founder 2026-11-29: "introduce me after the hook: Hi I am Wissam, 25 years…"."""
     from pipeline.script_format import ensure_host_intro
     line = "I'm Wissam Kishek. I've spent 25 years in enterprise software."
-    s = "[Section: Opening]\nMira has a date.\n\n[Section: Closing]\nNext week, GITEX.\n\n[Face]\nThanks for watching, take care.\n"
+    s = "[Section: Opening]\nMira has a date.\n\n[Section: Mira]\nThe story.\n\n[Face]\nThanks for watching, take care.\n"
     out = ensure_host_intro(s, line, lang="en")
-    assert out == ("[Section: Opening]\nMira has a date.\n\n[Section: Closing]\nNext week, GITEX.\n\n" + line
-                   + "\n\n[Face]\nThanks for watching, take care.\n")
+    assert out == ("[Section: Opening]\nMira has a date.\n\n[Face]\n" + line + "\n\n[Section: Mira]\nThe story.\n\n"
+                   "[Face]\nThanks for watching, take care.\n")
     assert ensure_host_intro(out, line, lang="en") == out            # already there: unchanged
     edited = out.replace("enterprise software.", "enterprise software, across Turkey and Africa.")
     assert ensure_host_intro(edited, line, lang="en") == edited      # introduced in other words: never twice

@@ -83,3 +83,12 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   for all citizens and residents" is the minister's claim, so the script says the minister calls it that. A
   superlative is attributed in the same sentence, or it is left out.
 
+
+## 2026-11-29 (founder, after W48-en): the host introduction and more of the host
+- Supersedes the same day's "no welcome anywhere": the host introduces himself ONCE, right after the cold-open hook,
+  on camera ([Face]): «Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the Middle East,
+  Turkey and Africa, and this is AI This Week.» Never again later, the sign-off included.
+- Show more of the host: his view («Wissam's take») and the question beats ("So what changes for companies here?",
+  the summary's thread) are [Face] shots, not cards or network animation.
+- Generic, not national: "system integrators selling to Gulf governments", not "Jordanian companies".
+- The call to action is "give it a like, subscribe", not "Hype".

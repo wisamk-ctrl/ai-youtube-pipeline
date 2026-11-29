@@ -499,9 +499,8 @@ _FIRST_NAME = {"ar": re.compile(r"معكم وسام(?! كيشك)[.،]?"), "en": 
 
 
 def ensure_host_intro(script: str, line: str, lang: str = "ar") -> str:
-    """The host is introduced once, with the approved line (full name and bio). Since 2026-11-29 a script has no
-    welcome (founder: "no second intro", every edition), so the line goes in the sign-off: its own paragraph just
-    before the last spoken line (the goodbye). An older script that still has a Welcome section gets it there, as before:
+    """The host is introduced once, with the approved line (full name and bio), right after the cold-open hook as a
+    [Face] shot (founder 2026-11-29); a script without sections gets it in the sign-off, just before the goodbye. An older script that still has a Welcome section gets it there, as before:
     a bare first name is replaced by the line, a Welcome without a name gets it after its first spoken line.
     Already in the script: unchanged."""
     if not line or line in script:
@@ -513,6 +512,13 @@ def ensure_host_intro(script: str, line: str, lang: str = "ar") -> str:
         head = re.split(r"[.،]", line, maxsplit=1)[0].strip()
         if head and head in script:
             return script
+        # Founder 2026-11-29 (later the same day): the host introduces himself right after the hook, on camera.
+        # The line closes the cold open, just before the first story's [Section:] marker.
+        first = script.find("[Section:")
+        second = script.find("\n[Section:", first + 1) if first >= 0 else -1
+        if second > 0 and spoken_text(script[first:second]).strip():
+            body = script[:second].rstrip("\n")
+            return body + "\n\n[Face]\n" + line + "\n" + script[second:]
         lines = script.split("\n")
         spoken = [k for k, ln in enumerate(lines) if ln.strip() and not ln.strip().startswith("[")]
         if len(spoken) < 2:                      # nothing to sign off from: leave the script alone
@@ -544,6 +550,7 @@ def ensure_host_intro(script: str, line: str, lang: str = "ar") -> str:
 _SECTION_RE = re.compile(r"^\[Section:\s*([^\]]*)\]\s*$", re.M)
 _GREETING_ANY = re.compile(r"أهلا\s+فيكم|أهلا\s+وسهلا|أهلاً\s+فيكم|\bwelcome\s+(?:back\s+)?to\b|\bhi\s+everyone\b|"
                            r"\bhello\s+everyone\b", re.I)
+_INTRO = re.compile(r"\bI'm\s+Wissam\b|\bI\s+am\s+Wissam\b|معكم\s+وسام|أنا\s+وسام", re.I)
 _TITLE_CARD = re.compile(r"\[Visual:\s*title\b", re.I)
 OPENING_HOOK_MAX_WORDS = 50       # one story, its number, one question, and one sentence teasing what comes next
 OPENING_TITLE_CARDS_MAX = 1
@@ -552,9 +559,11 @@ OPENING_RULES = {
                   "spoken words: keep one story, its number and one question, then one sentence on what's coming",
     "hook-cards": "more than one title card in the cold open: it lists several stories instead of hooking on one; "
                   "tease the others in a single spoken sentence",
-    "welcome": "the script greets or welcomes viewers: there is no welcome in any edition (founder 2026-11-29, "
-               "\"no second intro\"). Cut it: go from the hook into the first story, and from that story straight to "
-               "the episode's theme. The host's name and background are said once, in the sign-off",
+    "welcome": "a greeting or the host's introduction outside the cold open: the host introduces himself once, "
+               "right after the hook (founder 2026-11-29), never again later in the episode",
+    "intro-missing": "no host introduction after the hook: right after the cold-open hook the host says who he is "
+                     "in one line, e.g. «Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the "
+                     "Middle East, Turkey and Africa, and this is AI This Week.» (founder 2026-11-29)",
 }
 
 
@@ -576,14 +585,17 @@ def lint_opening(script: str) -> list[VoiceFinding]:
         return []
     out: list[VoiceFinding] = []
     hook = secs[0][1]
-    words = spoken_words(spoken_text(hook))
+    intro = _INTRO.search(spoken_text(hook))     # the host's line after the hook is not part of the hook
+    words = spoken_words(spoken_text(hook)[: intro.start()] if intro else spoken_text(hook))
     if len(words) > OPENING_HOOK_MAX_WORDS:
         out.append(VoiceFinding("hook-words", " ".join(words[:12]) + "…", f"{len(words)} words"))
     cards = len(_TITLE_CARD.findall(hook))
     if cards > OPENING_TITLE_CARDS_MAX:
         out.append(VoiceFinding("hook-cards", secs[0][0] or "cold open", f"{cards} title cards"))
-    for n, (title, body) in enumerate(secs):          # a greeting anywhere, not only at the top
-        g = _GREETING_ANY.search(spoken_text(body))
+    if not intro:
+        out.append(VoiceFinding("intro-missing", secs[0][0] or "cold open", "no «I'm Wissam» line after the hook"))
+    for n, (title, body) in enumerate(secs[1:], start=1):    # introduced once, in the cold open (founder 2026-11-29)
+        g = _GREETING_ANY.search(spoken_text(body)) or _INTRO.search(spoken_text(body))
         if g:
             out.append(VoiceFinding("welcome", g.group(0), f"in section {n + 1} ({title or 'opening'})"))
             break

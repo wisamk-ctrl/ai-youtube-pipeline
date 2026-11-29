@@ -696,3 +696,11 @@ the writer's structure and `lint_opening` had required since 2026-11-26, is gone
 - The style guide's two lines that taught «أهلاً فيكم» are rewritten, and the lesson is in
   `config/lessons_editorial.md`, so the rules checklist answers for it on every script.
 
+
+## 2026-11-29: W48-en founder notes, round two
+- Introduction right after the hook, once (`script_format.ensure_host_intro`, `lint_opening` rules `intro-missing` /
+  `welcome`, writer and translator prompts); more [Face] beats; generic "system integrators"; "like" not "Hype".
+- Arabic names in English speech: `config/pronunciations_en.yaml` → HeyGen inline IPA (`tts.pronounced`), English
+  phones only (ħ, ʔ, q, x are refused). Subtitles keep the spelling.
+- Livelier delivery per week in `reviewed/<week>/speech.yaml` (excited tag, warm sign-off).
+- No shot under 3 s (`visuals.min_shot_seconds`); the fill after a long card is the house animation, not a stock search.
