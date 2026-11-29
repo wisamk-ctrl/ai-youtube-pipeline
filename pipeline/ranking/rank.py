@@ -302,7 +302,8 @@ def build(stories: list[dict[str, Any]], cfg: dict[str, Any], week: str, client:
     """Clustered stories → the week's ranking. Decisions already taken this week (`previous`) are kept."""
     now = now or datetime.now(timezone.utc)
     o = opts(cfg)
-    judgements, thesis, by = judge(stories, covered or [], o["model"], client, runs=int(o.get("judge_runs", 1)))
+    judgements, thesis, by = judge(stories, covered or [], o["model"], client, runs=int(o.get("judge_runs", 1)),
+                                    body=int(o.get("body_chars", 2500)))
     stories = merge_same(stories, judgements, o["items_per_story"])
     r: dict[str, Any] = {"week": week, "generated": now.isoformat(), "judge": by, "weights": o["weights"],
                          "thesis": "", "thesis_by": "", "hook": [], "stories": stories, "shorts": [],

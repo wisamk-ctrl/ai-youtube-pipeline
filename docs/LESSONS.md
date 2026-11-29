@@ -645,5 +645,30 @@ repeated them. The older lessons were read by every pass and answered for by non
   is `rules.md`, shown on the review issue. English script: checked and reported, not rewritten.
 - **A founder note about a script goes into `config/lessons_editorial.md` the day it is given.** That file is the
   one source; nothing else needs editing for the rule to be checked from then on.
-- Not yet run on a real script. The rule "the English edition speaks to the region" is my reading of two edits
-  (Jordanian company → system integrator; "Jordan included" cut): the founder should confirm the wording.
+- **First real run (dry run on the W48-en script as it stood before the founder's notes, $0.12):** 6 rules
+  broken. It caught "any Jordanian company" (with the card title and "Jordan included") and "give it a Hype", as
+  the founder had. It got the introduction rule wrong: my first wording allowed one welcome after the first story,
+  so the checker blamed the closing bio and passed the line the founder had cut. The rule now says what he did:
+  in the English edition, no welcome in the middle. **Open with the founder:** the writer's prompt and
+  `lint_opening` still REQUIRE one welcome after the first story (2026-11-26), so the Arabic edition keeps it
+  until he says whether "no second intro" applies to every edition.
+- The rule "the English edition speaks to the region" is my reading of two edits (Jordanian company → system
+  integrator; "Jordan included" cut): the founder should confirm the wording.
+
+## 2026-11-29: story choice (duplicates, age, the judge, the daily cap)
+- **Same story, second Short.** 28 Nov: "Hackers breach one of US military's largest cloud computing platforms"
+  and, ten hours later, "Pentagon refuses to confirm reported hack of Air Force cloud system" each became a Short.
+  The headlines share one key word. `breaking.recent_titles` now also returns each drafted Short's own name
+  (air-force-cloud-breach), which shares two with the follow-up.
+- **Old events.** The writer states `event_date` (the day the event happened, as the articles give it) and code
+  compares it: older than `breaking.max_event_age_days` (3) gets no Short and no second try. The AWS outage Short
+  of 24 Nov was nine days old. An article that gives no date is not caught.
+- **The judge reads the articles.** It read 500 characters of each on Haiku; it now reads all 2,500 that ingestion
+  keeps, on Sonnet (`ranking.model`, `ranking.body_chars`). Not yet run: whether the scores are steadier is to be
+  seen on Friday's ranking.
+- **Daily cap.** `breaking.max_per_day` 2 (was 3) and `big_story_extra` 1 (was 2): seven Shorts went out on
+  28 Nov, four had no views on YouTube that evening, and the founder had asked for one or two a day (2026-11-24).
+- Short drafts may use 16,000 tokens (4,000 before; thinking counts against the limit).
+- **Second look, first real run (same dry run, $0.22):** 57 sourced claims re-read, every copied passage found
+  in its article, none failed. On a script the founder had already reviewed that proves the mechanics, not that
+  it catches an overstatement.

@@ -124,21 +124,25 @@ def _clean(text: str, n: int) -> str:
     return re.sub(r"\s+", " ", (text or "").replace("<", "‹").replace(">", "›")).strip()[:n]
 
 
-def _block(stories: list[dict[str, Any]]) -> str:
+BODY = 2500     # characters of each article the judge reads: all that ingestion keeps (it was 500 until 2026-11-29)
+
+
+def _block(stories: list[dict[str, Any]], body: int = BODY) -> str:
     out = []
     for s in stories:
         arts = "\n".join(f"  <article outlet=\"{_clean(i['source'], 60)}\" published=\"{i['published'][:10]}\">"
-                         f"{_clean(i['title'], 200)} — {_clean(i['summary'], 500)}</article>" for i in s["items"])
+                         f"{_clean(i['title'], 200)} — {_clean(i['summary'], body)}</article>" for i in s["items"])
         out.append(f"<story id=\"{s['id']}\" outlets=\"{s['outlet_count']}\" tiers=\"{','.join(s['tiers'])}\" "
                    f"latest=\"{s['published'][:10]}\" possible_repeat=\"{'yes' if s['repeat'] else 'no'}\">\n{arts}\n</story>")
     return "\n".join(out)
 
 
-def model_judge(stories: list[dict[str, Any]], covered: list[str], model: str, client: Any) -> tuple[dict[str, dict], str]:
+def model_judge(stories: list[dict[str, Any]], covered: list[str], model: str, client: Any,
+                body: int = BODY) -> tuple[dict[str, dict], str]:
     """({story_id: judgement}, thesis) from the model. Unknown ids are dropped; a failed call returns ({}, "")."""
     user = (f"Judge these {len(stories)} stories.\n\n<already_covered>\n"
             + ("\n".join(f"- {_clean(t, 200)}" for t in covered) or "(none)")
-            + f"\n</already_covered>\n\n<stories>\n{_block(stories)}\n</stories>")
+            + f"\n</already_covered>\n\n<stories>\n{_block(stories, body)}\n</stories>")
     try:
         resp = client.messages.parse(model=model, max_tokens=16000, system=SYSTEM,
                                      messages=[{"role": "user", "content": user}], output_format=Judgement)
@@ -266,7 +270,7 @@ def combine(runs: list[dict[str, dict]]) -> dict[str, dict]:
 
 
 def judge(stories: list[dict[str, Any]], covered: list[str], model: str, client: Any = None,
-          runs: int = 1) -> tuple[dict[str, dict], str, str]:
+          runs: int = 1, body: int = BODY) -> tuple[dict[str, dict], str, str]:
     """({story_id: judgement}, thesis, who judged). Every story gets a judgement: the model's (asked `runs` times
     and combined), else the fallback's."""
     got: dict[str, dict] = {}
@@ -275,7 +279,7 @@ def judge(stories: list[dict[str, Any]], covered: list[str], model: str, client:
         import anthropic
         client = anthropic.Anthropic(max_retries=4)
     if client is not None and stories:
-        answers = [model_judge(stories, covered, model, client) for _ in range(max(1, int(runs)))]
+        answers = [model_judge(stories, covered, model, client, body) for _ in range(max(1, int(runs)))]
         answers = [a for a in answers if a[0]]
         got = combine([a[0] for a in answers])
         thesis = answers[0][1] if answers else ""

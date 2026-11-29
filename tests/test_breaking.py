@@ -139,7 +139,7 @@ def test_recent_titles_cover_drafted_stories_inside_the_window():
     old_at = (NOW - timedelta(days=2)).isoformat(timespec="minutes")
     stories = {breaking._norm(t)[:80]: {"at": old_at, "title": t, "week": "2026-11-18-brk-outages-en"} for t in POSTED_18_NOV}
     recent = breaking.recent_titles({"stories": stories}, NOW, days=4)
-    assert set(recent) == set(POSTED_18_NOV)
+    assert set(recent) == set(POSTED_18_NOV) | {"outages"}     # and the Short's own name (2026-11-29)
     assert breaking.recent_titles({"stories": stories}, NOW + timedelta(days=1), days=4) != []    # 3 days old
     assert breaking.recent_titles({"stories": stories}, NOW + timedelta(days=3), days=4) == []    # 5 days old
     skipped = {k: dict(v, skipped=True, week=None) for k, v in stories.items()}

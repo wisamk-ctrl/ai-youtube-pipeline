@@ -57,6 +57,8 @@ class Draft(BaseModel):
                           "cloud provider now?'. The last spoken line asks the same question.")
     linkedin: str = Field(description="LinkedIn post: hook line, 2-3 factual sentences, one sentence on what it means "
                                       "for the Gulf; no hashtags, no links")
+    event_date: str = Field(default="", description="The day the event itself happened, YYYY-MM-DD, as the articles "
+                            "state it (not the day the article was published). Empty if the articles do not say.")
     _checks: str = PrivateAttr(default="")    # the second look and legal flags, written to second_look.md
 
 
@@ -147,10 +149,30 @@ def _norm(t: str) -> str:
 
 
 def recent_titles(done: dict[str, Any], now: datetime, days: float = 4) -> list[str]:
-    """Headlines of stories drafted into a Short in the last `days` (a failed draft does not block a retry)."""
+    """Headlines of stories drafted into a Short in the last `days` (a failed draft does not block a retry),
+    and each Short's own name. 2026-11-28: a follow-up headline ("Pentagon refuses to confirm reported hack of Air
+    Force cloud system") shared one key word with the first headline and became a second Short on the same story;
+    it shares two with the first Short's name, air-force-cloud-breach."""
     since = (now - timedelta(days=days)).isoformat(timespec="minutes")
-    return [v["title"] for v in done.get("stories", {}).values()
-            if v.get("title") and v.get("week") and not v.get("skipped") and str(v.get("at", ""))[:16] >= since[:16]]
+    out: list[str] = []
+    for v in done.get("stories", {}).values():
+        if v.get("title") and v.get("week") and not v.get("skipped") and str(v.get("at", ""))[:16] >= since[:16]:
+            out.append(v["title"])
+            m = re.match(r"^\d{4}-\d\d-\d\d-[a-z]+-(.+?)(?:-en|-ar)?$", str(v["week"]))
+            if m:
+                out.append(m.group(1).replace("-", " "))
+    return out
+
+
+def stale(event_date: str, now: datetime, max_days: float) -> int | None:
+    """How many days old the event is when that is over the limit; None when it is recent, ahead of us, or the
+    writer gave no usable date. The date is the writer's reading of the articles; the comparison is made here."""
+    try:
+        when = datetime.strptime((event_date or "").strip()[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    age = (now - when).days
+    return age if age > max_days else None
 
 
 def candidates(state: dict[str, Any], now: datetime, done: set[str], hours: float = 8,
@@ -223,7 +245,8 @@ def draft(items: list[NewsItem], library: list[str], model: str, client, feedbac
         msg += f"\n\n{brief}"
     if feedback:
         msg += f"\n\nYour previous draft failed these checks; fix them:\n{feedback}"
-    resp = client.messages.parse(model=model, max_tokens=4000, system=system,
+    # 16000, not 4000: thinking counts against the limit and a cut-off draft is a lost Short (2026-11-29).
+    resp = client.messages.parse(model=model, max_tokens=16000, system=system,
                                  messages=[{"role": "user", "content": msg}], output_format=Draft)
     usage.record("breaking_draft", model, getattr(resp, "usage", None))
     if resp.parsed_output is None:
@@ -343,7 +366,7 @@ def extra_checks(d: Draft, items: list[NewsItem], opts: dict[str, Any], client) 
 
 
 def make(items: list[NewsItem], cfg: dict[str, Any], client, library: list[str], system: str = SYSTEM,
-         brief: str = "", extra_check=None) -> Draft | None:
+         brief: str = "", extra_check=None, now: datetime | None = None) -> Draft | None:
     """A draft that passed both checks (two tries), or None. `extra_check(draft) -> [problems]` adds rules."""
     s = cfg.get("scripting", {})
     model, aux = s.get("model", "claude-opus-5-5"), s.get("aux_model", s.get("model", "claude-sonnet-5-5"))
@@ -352,6 +375,11 @@ def make(items: list[NewsItem], cfg: dict[str, Any], client, library: list[str],
         d = draft(items, library, model, client, feedback, system, brief)
         if not d.newsworthy:
             log.info("Breaking: the writer judged the story not right for a Short")
+            return None
+        limit = (cfg.get("breaking") or {}).get("max_event_age_days")
+        age = stale(d.event_date, now or datetime.now(timezone.utc), float(limit)) if limit and not brief else None
+        if age is not None:       # founder 2026-11-24: an outage that is days old is not breaking; nor is anything else
+            log.info("Breaking: the event is %d days old (%s): no Short", age, d.event_date)
             return None
         problems = mechanical(d, items, library) + (extra_check(d) if extra_check else [])
         if not problems:
@@ -477,7 +505,7 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
         items = _articles(group)
         from scripts.notify import whatsapp   # founder 2026-11-18: a heads-up while the script is being written
         whatsapp(f"AI This Week: breaking story spotted, writing the Short now.\n{group[0]['title'][:200]}")
-        d = make(items, cfg, client, list(library))
+        d = make(items, cfg, client, list(library), now=now)
         done["stories"][key] = {"at": now.isoformat(timespec="minutes"), "title": group[0]["title"]}
         if d:
             week = write(d, items, now, library, root)

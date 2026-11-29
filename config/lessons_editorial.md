@@ -68,9 +68,13 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   is not breaking. One outage story a week is the default; a second needs a count that makes it bigger than the
   first.
 
-- **One introduction per episode (founder, W48-en, 2026-11-29).** The W48 English script opened on the lead story
-  and then, minutes in, said "Hi everyone, welcome to AI This Week. I'm Wissam" as if starting again. The welcome
-  is said once, in one sentence after the first story. No second greeting, no second "I'm Wissam", no restart.
+- **English edition: no welcome in the middle of the episode (founder, W48-en, 2026-11-29).** The W48 English
+  script opened on the lead story and, after it, said "Hi everyone, welcome to AI This Week. I'm Wissam." The
+  founder cut that line as a second introduction: the host introduces himself once, in the closing bio ("I'm
+  Wissam Kishek. I've spent 25 years…", which stays). In the English edition, go from the first story straight to
+  the episode's theme, with no greeting and no "I'm Wissam" before the closing. (Open with the founder: the Arabic
+  edition still has its one welcome after the first story, as the first-minute lesson above and the writer's
+  structure require; this rule does not apply to it until he says so.)
 - **The English edition speaks to the region, not to one country (founder, W48-en, 2026-11-29).** "Any Jordanian
   company selling to Gulf governments" became "any system integrator selling to Gulf governments", and "Jordan
   included" was cut. In English, name the role the viewer holds (system integrator, CIO, bank, telco, regulator),

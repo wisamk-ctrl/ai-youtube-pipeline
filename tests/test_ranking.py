@@ -593,7 +593,7 @@ def test_combine_uses_the_runs_that_judged_a_story():
 def test_judge_asks_the_model_as_many_times_as_told(monkeypatch):
     calls = []
 
-    def fake(stories, covered, model, client):
+    def fake(stories, covered, model, client, body=None):
         calls.append(1)
         return {"s1": _j(len(calls), 2, 2, 2)}, f"thesis {len(calls)}"
     monkeypatch.setattr(jd, "model_judge", fake)
