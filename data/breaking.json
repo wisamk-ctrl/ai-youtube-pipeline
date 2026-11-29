@@ -422,6 +422,11 @@
    "title": "Microsoft launches ‘Code Red’ drive after historic outage exposes engineering flaws",
    "skipped": true,
    "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "urgent security fix issued for code vital to estimated 70  of all websites   abc": {
+   "at": "2026-11-29T13:20+00:00",
+   "title": "Urgent security fix issued for code vital to estimated 70% of all websites - ABC News",
+   "week": "2026-11-29-brk-openai-php-flaws-en"
   }
  }
 }

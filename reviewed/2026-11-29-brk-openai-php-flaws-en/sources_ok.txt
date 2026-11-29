@@ -1,0 +1,9 @@
+Drafted automatically 2026-11-29 13:20 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI says its AI helped find two critical PHP flaws.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (2) PHP is estimated to power nearly 70% of the internet.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (3) The flaws are rated 9.2 out of 10 for danger.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (4) Experts say attackers could use them to take over servers.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (5) PHP released fixes Wednesday; US agency CISA urges immediate patching.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (6) CISA says it has not seen the flaws exploited yet.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (7) OpenAI calls it a new phase for AI-found bugs.  ← Breaking News, Latest News and Videos (a24a15ac6c)
+- (8) Would your company let AI hunt for its security bugs?  ← regional line, no facts

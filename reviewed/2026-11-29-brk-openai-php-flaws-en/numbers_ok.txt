@@ -1,0 +1,3 @@
+10  (number card, spoken in its line)
+70  (number card, spoken in its line)
+9.2  (number card, spoken in its line)

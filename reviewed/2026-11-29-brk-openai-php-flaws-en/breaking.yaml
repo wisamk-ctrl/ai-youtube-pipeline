@@ -1,0 +1,13 @@
+title: OpenAI Flags Critical PHP Flaws
+end_text: More on this in Sunday's episode
+question: Would your company let AI hunt for its security bugs?
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: OpenAI says its AI models helped uncover two critical flaws in PHP, the
+  code estimated to power nearly 70% of the internet. The vulnerabilities are rated
+  9.2 out of 10 for danger and could let attackers take over servers, experts say;
+  the PHP team has released fixes, and the US agency CISA says it has not observed
+  exploitation so far. OpenAI calls it a new phase where AI can find security bugs
+  with internet-scale impact. For Gulf organisations running large digital government
+  and business platforms, AI-driven bug hunting may soon become part of everyday cyber
+  defence.
+drafted: automatically
