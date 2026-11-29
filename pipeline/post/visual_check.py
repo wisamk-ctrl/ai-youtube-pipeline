@@ -119,7 +119,7 @@ def records(shots: list, clips: dict[int, Any], captions: list[tuple[float, floa
 
 def too_short(recs: list[dict[str, Any]], minimum: float) -> list[dict[str, Any]]:
     return [{"n": r["n"], "problem": "too_short", "why": f"{r['seconds']:.1f} s on screen; the minimum is {minimum:.1f} s",
-             "severity": "minor", "confidence": 1.0, "seen": ""} for r in recs if r["seconds"] < minimum - 1e-6]
+             "severity": "minor", "confidence": 1.0, "seen": ""} for r in recs if r["seconds"] < minimum - 0.05]   # 2.99 s is 3 s
 
 
 CARDS = ("number", "title", "source")

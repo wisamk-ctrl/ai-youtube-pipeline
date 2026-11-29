@@ -140,7 +140,8 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
             out.append(s)
     out = _hold_cards(out, card_min, min_shot)
     if face_only is not None:
-        return _only_faces(out, [(max(0.0, a), min(duration, b)) for a, b in face_only if b > a])
+        cut = _only_faces(out, [(max(0.0, a), min(duration, b)) for a, b in face_only if b > a], min_shot)
+        return _hold_cards(cut, card_min, min_shot)       # a face clip may have cut into a card: hold it again
     return _less_face(out, face_mode, face_keep, hide or [])
 
 
@@ -163,22 +164,28 @@ CARDS = ("source", "number", "title")
 def _hold_cards(shots: list[Shot], card_min: float, min_shot: float) -> list[Shot]:
     """A card stays long enough to read. W46-en: the faster pace left number and title cards on screen for
     one or two seconds, and two number cards were dropped as slivers. A card shorter than `card_min`
-    takes the time from the footage after it, or before it when the presenter or another card follows."""
+    takes the time from the footage after it, then before it; and, when cards stand on both sides
+    (W48-en: "The week in three points" for 1.9 s between two long title cards), from a neighbouring card
+    that can spare it and still be read itself."""
     for i, s in enumerate(shots):
         if s.mode == "face" or s.kind not in CARDS or s.seconds >= card_min:
             continue
-        need = card_min - s.seconds
         nxt = shots[i + 1] if i + 1 < len(shots) else None
-        if nxt and nxt.mode != "face" and nxt.kind not in CARDS:
-            take = min(need, max(0.0, nxt.seconds - min_shot))
-            s.end += take
-            nxt.start += take
-            need -= take
         prev = shots[i - 1] if i else None
-        if need > 0.05 and prev and prev.mode != "face" and prev.kind not in CARDS:
-            take = min(need, max(0.0, prev.seconds - min_shot))
-            s.start -= take
-            prev.end -= take
+        # footage first (it may shrink to min_shot), cards second (they keep card_min)
+        for other, from_card in ((nxt, False), (prev, False), (nxt, True), (prev, True)):
+            need = card_min - s.seconds
+            if need <= 0.01 or other is None or other.mode == "face" or (other.kind in CARDS) != from_card:
+                continue
+            take = min(need, max(0.0, other.seconds - (card_min if from_card else min_shot)))
+            if take <= 0:
+                continue
+            if other is nxt:
+                s.end += take
+                other.start += take
+            else:
+                s.start -= take
+                other.end -= take
     return shots
 
 
@@ -253,7 +260,7 @@ def _less_face(shots: list[Shot], face_mode: str, keep: float, hide: list[tuple[
     return out
 
 
-def _only_faces(shots: list[Shot], spans: list[tuple[float, float]]) -> list[Shot]:
+def _only_faces(shots: list[Shot], spans: list[tuple[float, float]], min_shot: float = 1.0) -> list[Shot]:
     from pipeline.scripting.director import HOUSE_STOCK
     pool = HOUSE_STOCK + HOUSE_EXTRA
     base = []
@@ -274,12 +281,22 @@ def _only_faces(shots: list[Shot], spans: list[tuple[float, float]]) -> list[Sho
             t = max(t, fb)
         if t < s.end:
             pieces.append(Shot(s.mode, s.kind, s.payload, t, s.end, list(s.notes)))
-    out: list[Shot] = []
+    # No sliver (founder 2026-11-29: no shot under 3 s). A face clip rarely ends exactly where its line does, and
+    # W48-en flashed 0.4 to 0.7 s of stock after four face clips. A piece of footage shorter than `min_shot` joins
+    # the visual before it, else the visual after it; between two face clips it has nowhere to go and stays.
+    kept: list[Shot] = []
     for s in sorted(pieces, key=lambda x: x.start):
         if s.seconds <= 1e-3:
             continue
-        if s.mode == "visual" and s.seconds < 1.0 and out and out[-1].mode == "visual":
-            out[-1].end = s.end     # a visual sliver reads as a glitch: the previous visual holds instead
+        if s.mode == "visual" and s.kind not in CARDS and s.seconds < min_shot and kept and kept[-1].mode == "visual":
+            kept[-1].end = s.end
+            continue
+        kept.append(s)
+    out: list[Shot] = []
+    for n, s in enumerate(kept):
+        nxt = kept[n + 1] if n + 1 < len(kept) else None
+        if s.mode == "visual" and s.kind not in CARDS and s.seconds < min_shot and nxt and nxt.mode == "visual":
+            nxt.start = s.start
             continue
         out.append(s)
     return out

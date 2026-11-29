@@ -121,7 +121,7 @@ box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {RED}}}
 .pub{{display:inline-block;font:700 {h * 0.024:.0f}px {MONO};letter-spacing:.14em;text-transform:uppercase;color:#9A7A1E}}
 .hl{{font:700 {h * 0.062:.0f}px/1.14 {DISPLAY};letter-spacing:-.02em;margin:.5em 0 .5em;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}}
 .meta{{font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.08em;color:#6B5E8C}}
-.credit{{position:absolute;bottom:{h * 0.07:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.1em;text-transform:uppercase;color:{PAPER};opacity:.7}}"""
+.credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.1em;text-transform:uppercase;color:{PAPER};opacity:.7}}"""
     body = f"""<div class="clip"><div class="pub">{html.escape(item.source)}</div>
 <div class="hl" dir="auto">{html.escape(card_title(item.title))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>

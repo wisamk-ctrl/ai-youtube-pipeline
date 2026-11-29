@@ -68,8 +68,8 @@ How it should sound:
   spelling in curly braces («أوبن إيه آي{{OpenAI}}»): write just the English name (OpenAI). No curly braces,
   no Arabic script anywhere in the output.
 - Sign-off in English, same place in the script. The host's one-line introduction right after the hook is
-  translated as «Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the Middle East, Turkey
-  and Africa, and this is AI This Week.»; any other greeting or welcome is left out (founder 2026-11-29).
+  translated as «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise
+  software, across the Middle East, Turkey and Africa.», the wording of the earlier episodes; any other greeting or welcome is left out (founder 2026-11-29).
 
 Markers — the shot plan must survive exactly:
 - Everything in [square brackets] is a production marker. Keep EVERY marker, in the same order, the same

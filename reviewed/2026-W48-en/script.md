@@ -20,7 +20,7 @@ Coming up after that: Trump's data center tax, and the NVIDIA CEO getting his jo
 [Pause]
 
 [Face]
-Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the Middle East, Turkey and Africa, and this is AI This Week.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
 
 [Pause 2s]
 

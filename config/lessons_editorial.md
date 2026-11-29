@@ -37,8 +37,8 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **The first minute decides the episode (YouTube retention, W45-en, 2026-11-19).** Half the viewers had left by
   0:55 and the steepest drop came at 0:11, inside the opening. So: the first words are the lead story and why it
   matters to someone here, said in the first 20 seconds; no greeting, no channel introduction and no list of
-  what's coming before it. After the first story comes the episode's theme in one sentence, with no welcome
-  (2026-11-29: the founder cut the welcome that used to sit there). Never open with the show's name, the date or "in this episode". The Monday report's "Where viewers
+  what's coming before it. The host's one-line introduction comes right after the hook (2026-11-29); after
+  the first story comes the episode's theme in one sentence, with no second welcome. Never open with the show's name, the date or "in this episode". The Monday report's "Where viewers
   leave" section checks whether this works; revise this lesson from those numbers.
 - **The opening is checked in code (2026-11-26).** W47-en broke the rule above anyway: four stories and two title
   cards in a 75-word cold open, then a welcome with the host's career before the first story, which restated the
@@ -68,11 +68,13 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   is not breaking. One outage story a week is the default; a second needs a count that makes it bigger than the
   first.
 
-- **No welcome, in any edition (founder, 2026-11-29).** The W48 English script opened on the lead story and,
-  after it, said "Hi everyone, welcome to AI This Week. I'm Wissam." The founder cut it as a second introduction
-  and confirmed the same for every edition. No «أهلاً فيكم», no "welcome to", no "I'm Wissam" / «معكم وسام»
-  anywhere before the sign-off: go from the first story straight to the episode's theme. The host introduces
-  himself once, in the sign-off, with the approved line (name and background).
+- **One introduction, right after the hook, in the words of the earlier episodes (founder, 2026-11-29).** On
+  one day the founder cut a welcome that came after the first story, then a new line («Hi, I'm Wissam Kishek… and
+  this is AI This Week») went out in W48-en and he rejected it: "use the one we previously used". So: right after
+  the cold-open hook, on camera, the host says «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've
+  spent 25 years in enterprise software, across the Middle East, Turkey and Africa.» (Arabic: «أهلاً فيكم بـ«أسبوع
+  الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.»).
+  Those words, once. No other greeting and no second introduction anywhere later, the sign-off included.
 - **The English edition speaks to the region, not to one country (founder, W48-en, 2026-11-29).** "Any Jordanian
   company selling to Gulf governments" became "any system integrator selling to Gulf governments", and "Jordan
   included" was cut. In English, name the role the viewer holds (system integrator, CIO, bank, telco, regulator),
@@ -86,8 +88,10 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 
 ## 2026-11-29 (founder, after W48-en): the host introduction and more of the host
 - Supersedes the same day's "no welcome anywhere": the host introduces himself ONCE, right after the cold-open hook,
-  on camera ([Face]): «Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the Middle East,
-  Turkey and Africa, and this is AI This Week.» Never again later, the sign-off included.
+  on camera ([Face]): «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise
+  software, across the Middle East, Turkey and Africa.» Never again later, the sign-off included. (The same evening
+  he rejected «Hi, I'm Wissam Kishek… and this is AI This Week», which this line said first: the wording is the
+  earlier episodes'.)
 - Show more of the host: his view («Wissam's take») and the question beats ("So what changes for companies here?",
   the summary's thread) are [Face] shots, not cards or network animation.
 - Generic, not national: "system integrators selling to Gulf governments", not "Jordanian companies".

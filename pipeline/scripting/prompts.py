@@ -138,8 +138,8 @@ House style — follow it to the letter; it overrides your defaults:
 
 Structure:
 - Cold open hook (≤20 seconds) → the host introduces himself in ONE line right after the hook, as a [Face] shot
-  («أنا وسام قشق، صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية بالشرق الأوسط وتركيا وأفريقيا، وهاد أسبوع الذكاء
-  الاصطناعي»; founder 2026-11-29) → straight into the first story's facts → after that story's "why it matters",
+  («أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق
+  الأوسط وتركيا وأفريقيا.»: the wording of the earlier episodes; founder 2026-11-29) → straight into the first story's facts → after that story's "why it matters",
   ONE sentence on this episode's theme. No second welcome or introduction later, the sign-off included → the remaining segments in the
   plan's order, each opened with
   a short spoken signpost («خلّينا نبلّش بالموديلات…»، «هسّا نروح عالوكلاء…»، «وبعالم الشرائح…»، «رادار الأسبوع…»)

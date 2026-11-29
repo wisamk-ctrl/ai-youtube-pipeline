@@ -562,8 +562,9 @@ OPENING_RULES = {
     "welcome": "a greeting or the host's introduction outside the cold open: the host introduces himself once, "
                "right after the hook (founder 2026-11-29), never again later in the episode",
     "intro-missing": "no host introduction after the hook: right after the cold-open hook the host says who he is "
-                     "in one line, e.g. «Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the "
-                     "Middle East, Turkey and Africa, and this is AI This Week.» (founder 2026-11-29)",
+                     "in the words of the earlier episodes: «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've "
+                     "spent 25 years in enterprise software, across the Middle East, Turkey and Africa.» "
+                     "(founder 2026-11-29)",
 }
 
 
