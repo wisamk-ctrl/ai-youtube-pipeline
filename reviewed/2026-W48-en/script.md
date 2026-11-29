@@ -399,7 +399,7 @@ And Amazon Web Services announced on its site new options for Claude models, sti
 [Visual: stock hard drives storage servers]
 With one option, the data stays in the company's own account.
 
-[Visual: motion stored with Amazon]
+[Visual: title Stored with Amazon, prompts not kept]
 With the other, it's stored with Amazon, and Anthropic doesn't keep the prompts and responses.
 
 [Pause]
@@ -407,7 +407,7 @@ With the other, it's stored with Amazon, and Anthropic doesn't keep the prompts 
 [Visual: motion desktop apps]
 And a Turkish tech site reported on a preview feature that turns Claude tools into apps for Mac and Windows.
 
-[Visual: motion where data is stored]
+[Visual: title Where is the data stored?]
 So what does this mean for us?
 
 [Pause]
@@ -436,10 +436,10 @@ In a deal worth about $44 billion, all in stock, so no cash.
 
 [On-Screen Text: $43.9 billion · each Zscaler share = 1.135 CrowdStrike shares]
 
-[Visual: motion deal closing]
+[Visual: title Expected to close in CrowdStrike's fiscal 2028]
 Closing is expected in the second half of CrowdStrike's fiscal 2028.
 
-[Visual: photo George Kurtz | George Kurtz, CEO of CrowdStrike]
+[Visual: title One control plane for AI and agents]
 Its CEO, George Kurtz, is pitching it as a single control plane for running AI, monitoring it, and running agents safely.
 
 [Visual: stock financial district new york]
@@ -447,7 +447,7 @@ And analysts at JPMorgan linked it to growing demand for AI sovereignty.
 
 [Pause]
 
-[Visual: motion network security]
+[Visual: title The company that put Claude in its tool]
 And the link to the previous story: Zscaler is the very company that put Anthropic's model inside its tool.
 
 [Visual: motion companies in the Gulf]
@@ -459,7 +459,7 @@ Any bank or government entity in the Gulf using either company may see changes t
 
 [Pause]
 
-[Visual: motion protecting AI]
+[Visual: title Security for AI itself]
 The bigger picture: security companies are now selling protection for AI itself, not just protection from it.
 
 So the agents we talked about at the top of the episode need monitoring and protection too.
