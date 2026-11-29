@@ -1,98 +1,74 @@
 {
   "scores": {
-    "hook": 10,
+    "hook": 9,
     "clarity": 8,
-    "pacing": 7,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
-  "minimum": 7,
-  "verdict": "Well sourced and clearly signposted, but the section breaks have no breathing room, the opinion section borrows think-tank authority, and the draft view needs the founder's sign-off before we record.",
+  "minimum": 8,
+  "verdict": "A clear, well-sourced and well-paced explainer: fix the host intro placement, explain Brookfield, split the CSIS figures and clarify who 'it' is in the WAM line, and it's ready to record.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "hook",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "In May 2025, G42 said it expected the first 200 megawatts to go live in 2026."
+      "rule": "Host introduction must follow the hook (intro-missing)",
+      "quote": "and who holds the off-switch."
     },
     {
-      "axis": "clarity",
-      "severity": "minor",
-      "rule": "Sentence over 25 words, with a nested citation",
-      "quote": "the data-centre trade publication DCD reported, citing the Wall Street Journal"
-    },
-    {
-      "axis": "clarity",
-      "severity": "minor",
-      "rule": "Sentence over 25 words",
-      "quote": "And Carnegie, citing a report by CNAS, a Washington security think tank"
+      "axis": "hook",
+      "severity": "major",
+      "rule": "Host introduces himself only once, right after the hook",
+      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
     },
     {
       "axis": "clarity",
-      "severity": "minor",
-      "rule": "Written-English construction that does not work aloud",
-      "quote": "a licence requirement with a presumption of approval, plus its approved-entity carve-out"
+      "severity": "major",
+      "rule": "Sentence carrying three or more figures",
+      "quote": "three Amazon Web Services data centres, two in the UAE and one in Bahrain"
     },
     {
-      "axis": "pacing",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "The Tony Blair Institute says it \"is about strategic agency"
+      "rule": "Unfamiliar company name with no few-word explanation",
+      "quote": "Brookfield and Qai announced a twenty-billion-dollar AI infrastructure joint venture"
     },
     {
-      "axis": "pacing",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "The Gulf also has a natural edge."
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "That same month, Brookfield and Qai announced a twenty-billion-dollar"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "The Tony Blair Institute sums up the bargain."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Presenter mixes a personal view with reported facts",
-      "quote": "That is what Brookings, Carnegie and the Tony Blair Institute all call"
+      "rule": "Pronoun whose referent could be two things",
+      "quote": "WAM, the UAE's state news agency, reports it appointed"
     }
   ],
   "worst_three": [
     {
-      "where": "The Tony Blair Institute sums up the bargain",
-      "problem": "Each section break here has no spoken pause, so the listener gets 75 to 100 words in a row, running straight from one section into the next, and loses the thread.",
-      "fix": "Add [Pause] before every [Section] marker in the script, especially after 'limits on Chinese collaboration.', after 'forty per cent of them were Arabic.', after 'AI runs on electricity, and lots of it.' and after 'without another party's permission.' Also add a [Pause] inside the long Brookings/IISS/Carnegie run, after 'digital authoritarianism.'"
+      "where": "and who holds the off-switch.",
+      "problem": "Right after the hook, listeners go straight into a definition with no idea who is talking or what channel this is. The host then introduces himself awkwardly in the middle of an explainer.",
+      "fix": "After '[Pause 2s]' and before '[Section: What sovereign AI means]', insert: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.' Then delete 'I'm Wissam, and this is AI This Week, AI Explained.' from section 2, keeping the [Pause] that follows it."
     },
     {
-      "where": "That is what Brookings, Carnegie",
-      "problem": "Within the labelled view, Wissam's opinion and the think tanks' sourced position run together, so the listener can't tell whether 'Own what's critical. Steer the rest.' is Wissam's view or a reported finding.",
-      "fix": "Close the view first: 'That's my view.' [Pause]. Then put the sourced line after it as reported fact: 'For the record, Brookings, Carnegie and the Tony Blair Institute all describe the goal as \"managed interdependence\": own what's critical, steer the rest.' Also resolve the [DRAFT VIEW] marker with the founder before recording."
+      "where": "Brookfield and Qai announced a",
+      "problem": "Most listeners won't know who Brookfield is, so a twenty-billion-dollar deal arrives without context.",
+      "fix": "Rewrite as: 'That same month, Qai announced a twenty-billion-dollar AI infrastructure joint venture with Brookfield, the Canadian investment giant.'"
     },
     {
-      "where": "expected the first 200 megawatts",
-      "problem": "Two dates and a power figure in one sentence blur together on first hearing.",
-      "fix": "Split it: 'G42 said the first 200 megawatts should go live in 2026.' Drop 'In May 2025' here, because the previous paragraph already dates the unveiling to May 2025."
+      "where": "reports drone strikes on three",
+      "problem": "Three counts in one breath (three, two, one) blur together, and the listener loses track of where the strikes hit.",
+      "fix": "Split into two sentences: 'CSIS, a Washington think tank, reports drone strikes on three Amazon Web Services data centres. Two were in the UAE, and one in Bahrain.'"
     }
   ],
   "samples": [
     {
-      "hook": 10,
+      "hook": 9,
       "clarity": 8,
-      "pacing": 7,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 5
+  "before_edits_minimum": 7
 }

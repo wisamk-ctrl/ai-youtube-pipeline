@@ -1,17 +1,19 @@
 # Source map
 
-145 spoken sentences · 100 claims · 77 sourced · 8 partial · **15 unsourced claims**
+146 spoken sentences · 101 claims · 78 sourced · 10 partial · **13 unsourced claims**
 
 ## Partial support — check the wording
 
 - (2) Washington had approved exports of only a small fraction of that.
 - (33) In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts.
 - (50) Groq, an inference-chip maker, got a $1.5 billion Saudi commitment in February 2025, before HUMAIN existed.
+- (51) CNBC lists Groq among HUMAIN's partners.
 - (55) Advanced US chips need export approval.
 - (69) On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025.
+- (96) Few companies line up NVIDIA, AMD, AWS, Qualcomm and Microsoft within eighteen months.
 - (116) In February 2025, Aramco said a 70-billion-parameter version was in service.
 - (120) Fifty-two percent were women.
-- (131) The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster.
+- (132) The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster.
 
 ## ⚠️ Unsourced claims — fix before recording
 
@@ -23,13 +25,11 @@
 - (32) A gigawatt is a thousand megawatts.
 - (44) Inference means running a trained model to answer questions, rather than training it.
 - (46) xAI plans a 500 megawatt data centre with HUMAIN.
-- (51) CNBC lists Groq among HUMAIN's partners.
 - (56) Export controls are government rules on who may receive sensitive technology.
 - (93) After 25 years selling enterprise software across this region, I've learned one thing.
-- (96) Few companies line up NVIDIA, AMD, AWS, Qualcomm and Microsoft within eighteen months. — figure 18 not in the cited item(s)
 - (107) A model's knowledge comes from tokens: small chunks of text, roughly word pieces.
 - (109) Parameters are the internal settings a model adjusts while learning.
-- (137) One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company. — figure 5 not in the cited item(s)
+- (138) One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company. — figure 5 not in the cited item(s)
 
 | # | sentence | kind | support | sources |
 |---|---|---|---|---|
@@ -45,11 +45,11 @@
 | 10 | Remember that name; it matters later. | transition | none |  |
 | 11 | In July 2020, the National Strategy for Data and AI was approved. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx) |
 | 12 | It was unveiled that October, at the first Global AI Summit in Riyadh. | claim | direct | [The National](https://www.thenationalnews.com/business/technology/saudi-arabia-unveils-national-strategy-for-data-and-ai-1.1097271) |
-| 13 | According to SDAIA, its 2030 targets include a place among the top 15 AI countries. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx); [The National](https://www.thenationalnews.com/business/technology/saudi-arabia-unveils-national-strategy-for-data-and-ai-1.1097271) |
-| 14 | They also include more than 20,000 data and AI specialists. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx); [The National](https://www.thenationalnews.com/business/technology/saudi-arabia-unveils-national-strategy-for-data-and-ai-1.1097271) |
-| 15 | SDAIA cites about 75 billion riyals of investment, and over 300 startups. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx); [The National](https://www.thenationalnews.com/business/technology/saudi-arabia-unveils-national-strategy-for-data-and-ai-1.1097271) |
+| 13 | According to SDAIA, its 2030 targets include a place among the top 15 AI countries. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx) |
+| 14 | They also include more than 20,000 data and AI specialists. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx) |
+| 15 | SDAIA cites about 75 billion riyals of investment, and over 300 startups. | claim | direct | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx) |
 | 16 | Then came Arabic AI. | transition | none |  |
-| 17 | NCAI developed ALLaM, a family of large language models. | claim | direct | [Hugging Face / humain-ai](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview); [arXiv](https://arxiv.org/abs/2407.15390) |
+| 17 | NCAI developed ALLaM, a family of large language models. | claim | direct | [Hugging Face / humain-ai](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) |
 | 18 | A large language model is software trained on huge amounts of text, so it can read and write. | claim | none |  |
 | 19 | The ALLaM research paper went public in July 2024. | claim | direct | [arXiv](https://arxiv.org/abs/2407.15390) |
 | 20 | Then, on May 12, 2025, Crown Prince Mohammed bin Salman announced HUMAIN. | claim | direct | [Arab News (Asharq Bloomberg)](https://www.arabnews.com/business/from-launch-to-ipo-how-saudi-ai-firm-humain-grew-in-16-months-3000770) |
@@ -57,15 +57,15 @@
 | 22 | PIF says HUMAIN's job is to build the entire AI stack. | claim | direct | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
 | 23 | That means data centres, cloud infrastructure, models and applications. | claim | direct | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
 | 24 | The Crown Prince chairs HUMAIN. | claim | direct | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
-| 25 | Its CEO is Tareq Amin. | claim | direct | [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-breaks-ground-two-data-centers-with-first-facilities-expected-to-go-live-in-q2-2026/); [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
-| 26 | His ambition, as he told CNBC: "We want to be the third-largest AI provider in the world, behind the United States and China." Next, the partners, and the gap between chips announced and chips approved. | claim | direct | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
+| 25 | Its CEO is Tareq Amin. | claim | direct | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html); [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-breaks-ground-two-data-centers-with-first-facilities-expected-to-go-live-in-q2-2026/) |
+| 26 | Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider in the world, behind the United States and China." Next, the partners, and the gap between chips announced and chips approved. | claim | direct | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
 | 27 | First, two terms. | transition | none |  |
 | 28 | A GPU is a graphics chip. | claim | none |  |
 | 29 | It does the heavy maths that trains and runs AI. | claim | none |  |
 | 30 | Data centre size is measured in power. | claim | none |  |
 | 31 | A megawatt powers a big building. | claim | none |  |
 | 32 | A gigawatt is a thousand megawatts. | claim | none |  |
-| 33 | In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts. | claim | partial | [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia); [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
+| 33 | In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts. | claim | partial | [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia) |
 | 34 | They would run on several hundred thousand NVIDIA GPUs over five years. | claim | direct | [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia) |
 | 35 | The first phase is a supercomputer with 18,000 GB300 chips, NVIDIA's high-end AI processors. | claim | direct | [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia) |
 | 36 | By November 2025, HUMAIN said the project would include about 600,000 GPUs. | claim | direct | [CNBC](https://www.cnbc.com/2025/11/19/musks-xai-will-be-customer-for-nvidia-data-center-in-saudi-arabia.html) |
@@ -82,8 +82,8 @@
 | 47 | In February 2026, HUMAIN also announced a $3 billion investment in xAI. | claim | direct | [Arab News (Asharq Bloomberg)](https://www.arabnews.com/business/from-launch-to-ipo-how-saudi-ai-firm-humain-grew-in-16-months-3000770) |
 | 48 | That stake was later converted into SpaceX shares. | claim | direct | [Arab News (Asharq Bloomberg)](https://www.arabnews.com/business/from-launch-to-ipo-how-saudi-ai-firm-humain-grew-in-16-months-3000770) |
 | 49 | There's more. | transition | none |  |
-| 50 | Groq, an inference-chip maker, got a $1.5 billion Saudi commitment in February 2025, before HUMAIN existed. | claim | partial | [SiliconANGLE](https://siliconangle.com/2025/02/12/llm-optimized-chip-developer-groq-receives-1-5b-commitment-saudi-arabia/); [Arab News (Asharq Bloomberg)](https://www.arabnews.com/business/from-launch-to-ipo-how-saudi-ai-firm-humain-grew-in-16-months-3000770) |
-| 51 | CNBC lists Groq among HUMAIN's partners. | claim | none |  |
+| 50 | Groq, an inference-chip maker, got a $1.5 billion Saudi commitment in February 2025, before HUMAIN existed. | claim | partial | [SiliconANGLE](https://siliconangle.com/2025/02/12/llm-optimized-chip-developer-groq-receives-1-5b-commitment-saudi-arabia/); [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
+| 51 | CNBC lists Groq among HUMAIN's partners. | claim | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
 | 52 | In August 2026, Microsoft said it plans to offer ALLaM through Microsoft Foundry, its platform for businesses to build with AI models. | claim | direct | [Microsoft Source EMEA](https://news.microsoft.com/source/emea/features/microsoft-and-humain-announce-long-term-strategic-collaboration-to-enable-ai-transformation-in-saudi-arabia-and-beyond/) |
 | 53 | ALLaM would also come to the Microsoft 365 Copilot ecosystem. | claim | direct | [Microsoft Source EMEA](https://news.microsoft.com/source/emea/features/microsoft-and-humain-announce-long-term-strategic-collaboration-to-enable-ai-transformation-in-saudi-arabia-and-beyond/) |
 | 54 | Now the catch. | transition | none |  |
@@ -95,23 +95,23 @@
 | 60 | Start with the base. | transition | none |  |
 | 61 | Official Saudi data cited by Fortune puts national data centre capacity in 2021 at 68 megawatts. | claim | direct | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
 | 62 | By early 2026, it had reached 467 megawatts. | claim | direct | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
-| 63 | HUMAIN's 2030 target has been reported as 1.9 gigawatts. | claim | direct | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html); [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
-| 64 | Its owners now cite 3 gigawatts by 2030. | claim | direct | [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth); [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
-| 65 | The sources don't explain the difference. | analysis | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
-| 66 | They may be counting different things. | analysis | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
-| 67 | Further out, several outlets report about 6 gigawatts by 2034. | claim | direct | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html); [Reuters](https://www.reuters.com/business/energy/saudi-ai-firms-humain-datavolt-partner-data-center-kingdoms-red-sea-coast-2026-08-31/); [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
+| 63 | HUMAIN's 2030 target has been reported as 1.9 gigawatts. | claim | direct | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html); [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html); [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 64 | Its owners now cite 3 gigawatts by 2030. | claim | direct | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth) |
+| 65 | The sources don't explain the difference. | analysis | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
+| 66 | They may be counting different things. | analysis | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
+| 67 | Further out, several outlets report about 6 gigawatts by 2034. | claim | direct | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html); [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html); [Reuters](https://www.reuters.com/business/energy/saudi-ai-firms-humain-datavolt-partner-data-center-kingdoms-red-sea-coast-2026-08-31/) |
 | 68 | S&P gives a range up to 6.6. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
 | 69 | On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025. | claim | partial | [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-breaks-ground-two-data-centers-with-first-facilities-expected-to-go-live-in-q2-2026/) |
 | 70 | Each site was expected to open in the second quarter of 2026 with 100 megawatts. | claim | direct | [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-breaks-ground-two-data-centers-with-first-facilities-expected-to-go-live-in-q2-2026/) |
 | 71 | None of the sources we checked confirms they went live. | analysis | partial | [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-breaks-ground-two-data-centers-with-first-facilities-expected-to-go-live-in-q2-2026/) |
-| 72 | On the Red Sea coast, DataVolt plans a 1.5 gigawatt AI campus at Oxagon, in NEOM. | claim | direct | [NEOM](https://www.neom.com/en-us/newsroom/datavolt-signs-agreement-with-neom); [Reuters](https://www.reuters.com/business/energy/saudi-ai-firms-humain-datavolt-partner-data-center-kingdoms-red-sea-coast-2026-08-31/) |
+| 72 | On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigawatt AI campus at Oxagon, in NEOM. | claim | direct | [NEOM](https://www.neom.com/en-us/newsroom/datavolt-signs-agreement-with-neom); [Reuters](https://www.reuters.com/business/energy/saudi-ai-firms-humain-datavolt-partner-data-center-kingdoms-red-sea-coast-2026-08-31/) |
 | 73 | HUMAIN agreed to develop about 100 megawatts of the campus's first phase, due in 2028. | claim | direct | [Reuters](https://www.reuters.com/business/energy/saudi-ai-firms-humain-datavolt-partner-data-center-kingdoms-red-sea-coast-2026-08-31/) |
-| 74 | Nebius signed a preliminary framework for up to 50 megawatts. | claim | direct | [Arab News](https://www.arabnews.com/finance/aramco-closes-26bn-deal-for-49-stake-in-humain-3009220) |
+| 74 | Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawatts. | claim | direct | [Arab News](https://www.arabnews.com/finance/aramco-closes-26bn-deal-for-49-stake-in-humain-3009220) |
 | 75 | Reuters notes that NEOM plans have been scaled back amid cost overruns. | claim | direct | [Reuters](https://www.reuters.com/business/energy/saudi-ai-firms-humain-datavolt-partner-data-center-kingdoms-red-sea-coast-2026-08-31/) |
 | 76 | Here's the easiest way to read all these numbers. | transition | none |  |
 | 77 | A megawatt target is like a restaurant booking for 600 guests. | analysis | partial | [CNBC](https://www.cnbc.com/2025/11/19/musks-xai-will-be-customer-for-nvidia-data-center-in-saudi-arabia.html) |
 | 78 | It tells you the plan. | transition | none |  |
-| 79 | What counts is how many chairs are in the room tonight: power connected, chips delivered and approved. | analysis | none |  |
+| 79 | What counts is how many chairs are in the room tonight: power connected, chips delivered and approved. | transition | none |  |
 | 80 | Then, how many diners actually turn up: customers like xAI or Nebius. | analysis | partial | [CNBC](https://www.cnbc.com/2025/11/19/musks-xai-will-be-customer-for-nvidia-data-center-in-saudi-arabia.html); [Arab News](https://www.arabnews.com/finance/aramco-closes-26bn-deal-for-49-stake-in-humain-3009220) |
 | 81 | Now the money. | transition | none |  |
 | 82 | HUMAIN doesn't disclose an overall investment target. | claim | direct | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html) |
@@ -126,15 +126,15 @@
 | 91 | No timetable or size has been announced. | claim | direct | [Arab News (Asharq Bloomberg)](https://www.arabnews.com/business/from-launch-to-ipo-how-saudi-ai-firm-humain-grew-in-16-months-3000770) |
 | 92 | This next part is my view, not a reported fact. | transition | none |  |
 | 93 | After 25 years selling enterprise software across this region, I've learned one thing. | claim | none |  |
-| 94 | A signed partnership is a beginning, not a delivery. | analysis | none |  |
+| 94 | A signed partnership is a beginning, not a delivery. | analysis | partial |  |
 | 95 | HUMAIN's deal sheet is genuinely impressive. | analysis | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
-| 96 | Few companies line up NVIDIA, AMD, AWS, Qualcomm and Microsoft within eighteen months. | claim | none · figure 18 not in the cited item(s) | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [Microsoft Source EMEA](https://news.microsoft.com/source/emea/features/microsoft-and-humain-announce-long-term-strategic-collaboration-to-enable-ai-transformation-in-saudi-arabia-and-beyond/); [Amazon (About Amazon)](https://www.aboutamazon.com/news/company-news/amazon-aws-humain-ai-investment-in-saudi-arabia); [AMD Newsroom](https://newsroom.amd.com/news/amd-and-humain-form-strategic-10b-collaboration); [Qualcomm](https://www.qualcomm.com/news/releases/2025/10/humain-and-qualcomm-to-deploy-ai-infrastructure-in-saudi-arabia-) |
+| 96 | Few companies line up NVIDIA, AMD, AWS, Qualcomm and Microsoft within eighteen months. | claim | partial | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia); [AMD Newsroom](https://newsroom.amd.com/news/amd-and-humain-form-strategic-10b-collaboration); [Amazon (About Amazon)](https://www.aboutamazon.com/news/company-news/amazon-aws-humain-ai-investment-in-saudi-arabia); [Qualcomm](https://www.qualcomm.com/news/releases/2025/10/humain-and-qualcomm-to-deploy-ai-infrastructure-in-saudi-arabia-); [Microsoft Source EMEA](https://news.microsoft.com/source/emea/features/microsoft-and-humain-announce-long-term-strategic-collaboration-to-enable-ai-transformation-in-saudi-arabia-and-beyond/) |
 | 97 | But the scorecard that matters is simpler. | transition | none |  |
 | 98 | How many megawatts are energised? | transition | none |  |
 | 99 | How many approved chips are racked and running? | transition | none |  |
 | 100 | Which paying customers are using them? | transition | none |  |
-| 101 | Bringing in Aramco and outside lenders tells me the build-out is moving from vision to balance sheet. | analysis | partial | [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth); [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-raises-667m-for-ai-buildout-in-saudi-arabia/) |
-| 102 | That's healthy. | analysis | none |  |
+| 101 | Bringing in Aramco and outside lenders tells me the build-out is moving from vision to balance sheet. | analysis | partial | [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth); [DatacenterDynamics](https://www.datacenterdynamics.com/en/news/humain-raises-667m-for-ai-buildout-in-saudi-arabia/); [Arab News (Asharq Bloomberg)](https://www.arabnews.com/business/from-launch-to-ipo-how-saudi-ai-firm-humain-grew-in-16-months-3000770) |
+| 102 | That's healthy. | analysis | partial |  |
 | 103 | So when you read the next big gigawatt headline, ask the restaurant question. | transition | none |  |
 | 104 | How many chairs are in the room, and who's sitting in them? | transition | none |  |
 | 105 | Chips are only half the story. | transition | none |  |
@@ -159,22 +159,23 @@
 | 124 | Alvarez & Marsal estimates about 12 watts of data centre capacity per person in Saudi Arabia. | claim | direct | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
 | 125 | It puts the UAE and the US at around 50. | claim | direct | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
 | 126 | So the kingdom is catching up from a lower base. | analysis | partial | [Fortune (via Yahoo Finance)](https://finance.yahoo.com/technology/ai/articles/saudi-humain-turns-outside-investment-095532267.html) |
-| 127 | S&P expects the two countries together to add about 2 to 3 gigawatts by 2030. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
-| 128 | It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
-| 129 | 451 Research puts average build costs at about $11 million per megawatt in the UAE. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
-| 130 | In Saudi Arabia, it's about $13 million. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
-| 131 | The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster. | claim | partial | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
-| 132 | And on export rules, the UAE was moved to a US export-control category called A:5 in July 2026. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
-| 133 | Saudi Arabia has not been. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
-| 134 | As a condition of US chip approvals, HUMAIN had to phase out Huawei equipment. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
-| 135 | So did G42, an AI group in the UAE. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
-| 136 | Three things to remember. | transition | none |  |
-| 137 | One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company. | claim | none · figure 5 not in the cited item(s) | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx); [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
-| 138 | It's now majority PIF-owned, with Aramco holding 49 percent. | claim | direct | [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth) |
-| 139 | Two: the targets are huge, up to 3 gigawatts by 2030 according to its owners. | claim | direct | [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth); [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
-| 140 | But announced chips run far ahead of approved ones. | analysis | partial | [Fortune](https://fortune.com/2026/11/18/does-the-nvidia-turmoil-spell-trouble-for-the-gulfs-ai-ambitions/); [CNBC](https://www.cnbc.com/2025/11/19/musks-xai-will-be-customer-for-nvidia-data-center-in-saudi-arabia.html) |
-| 141 | Judge it by chairs in the room, not bookings. | transition | none |  |
-| 142 | Three: models like ALLaM and a million trained citizens matter. | analysis | partial | [Hugging Face / humain-ai](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview); [Saudi Press Agency](https://spa.gov.sa/en/N2439614) |
-| 143 | But the hiring gap and US export status will shape the pace. | analysis | partial | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html); [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
-| 144 | Next in AI in the Gulf: Sovereign AI, and why Gulf states want their own. | transition | none |  |
-| 145 | If this helped, hit Hype, then subscribe and tell me in the comments what you're watching. | greeting | none |  |
+| 127 | S&P expects the two countries together to add about two to three gigawatts. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 128 | That's by 2030. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 129 | It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 130 | 451 Research puts average build costs at about $11 million per megawatt in the UAE. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 131 | In Saudi Arabia, it's about $13 million. | claim | direct | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 132 | The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster. | claim | partial | [Khaleej Times](https://www.khaleejtimes.com/business/uae-saudi-arabia-to-add-up-to-3gw-of-data-centre-power-by-2030) |
+| 133 | And on export rules, the UAE was moved to a US export-control category called A:5 in July 2026. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
+| 134 | Saudi Arabia has not been. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
+| 135 | As a condition of US chip approvals, HUMAIN had to phase out Huawei equipment. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
+| 136 | So did G42, an AI group in the UAE. | claim | direct | [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
+| 137 | Three things to remember. | transition | none |  |
+| 138 | One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company. | claim | none · figure 5 not in the cited item(s) | [Saudi Data & AI Authority](https://sdaia.gov.sa/en/SDAIA/SdaiaStrategies/Pages/NationalStrategyForDataAndAI.aspx); [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/) |
+| 139 | It's now majority PIF-owned, with Aramco holding 49 percent. | claim | direct | [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth) |
+| 140 | Two: the targets are huge, up to 3 gigawatts by 2030 according to its owners. | claim | direct | [Public Investment Fund](https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/); [Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth) |
+| 141 | But announced chips run far ahead of approved ones. | analysis | partial | [CNBC](https://www.cnbc.com/2025/11/19/musks-xai-will-be-customer-for-nvidia-data-center-in-saudi-arabia.html); [Fortune](https://fortune.com/2026/11/18/does-the-nvidia-turmoil-spell-trouble-for-the-gulfs-ai-ambitions/) |
+| 142 | Judge it by chairs in the room, not bookings. | transition | none |  |
+| 143 | Three: models like ALLaM and a million trained citizens matter. | analysis | partial | [Saudi Press Agency](https://spa.gov.sa/en/N2439614); [Hugging Face / humain-ai](https://huggingface.co/humain-ai/ALLaM-7B-Instruct-preview) |
+| 144 | But the hiring gap and US export status will shape the pace. | analysis | partial | [CNBC](https://www.cnbc.com/2025/08/27/saudi-arabia-wants-to-be-worlds-third-largest-ai-provider-humain.html); [Middle East Institute](https://mei.edu/publication/gulf-ai-the-war-as-a-catalyst-for-deepening-regional-us-strategic-tech-cooperation/) |
+| 145 | Next in AI in the Gulf: Sovereign AI, and why Gulf states want their own. | transition | none |  |
+| 146 | If this helped, hit Hype, then subscribe and tell me in the comments what you're watching. | transition | none |  |

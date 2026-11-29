@@ -1,80 +1,80 @@
 {
   "scores": {
-    "hook": 10,
-    "clarity": 7,
-    "pacing": 9,
+    "hook": 8,
+    "clarity": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
-    "value": 10
+    "value": 9
   },
-  "minimum": 7,
-  "verdict": "Tight, well-sourced and properly labelled, but fix the ambiguous 'His', break two breathless runs with pauses, and give Nebius and DataVolt a few words each before we record.",
+  "minimum": 8,
+  "verdict": "The reporting is solid and well paced, but fix the missing host intro after the hook, remove the stray mid-section introduction, and explain the two analyst firms before we record.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "hook",
       "severity": "major",
-      "rule": "Pronoun whose referent could be two different things",
-      "quote": "His ambition, as he told CNBC"
+      "rule": "Host introduction missing right after the cold-open hook",
+      "quote": "from AI that's plugged in. [Pause 2s] [Section: From strategy"
     },
     {
-      "axis": "clarity",
+      "axis": "hook",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "add about 2 to 3 gigawatts by 2030"
+      "rule": "Host introduces himself outside the cold open",
+      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
+    },
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook exceeds 45 words",
+      "quote": "By the end, you'll know how to tell AI"
     },
     {
       "axis": "clarity",
       "severity": "major",
       "rule": "Unfamiliar company name with no few-word explanation",
-      "quote": "Nebius signed a preliminary framework for up to 50 megawatts"
+      "quote": "451 Research puts average build costs at about"
     },
     {
       "axis": "clarity",
       "severity": "major",
       "rule": "Unfamiliar company name with no few-word explanation",
-      "quote": "DataVolt plans a 1.5 gigawatt AI campus at Oxagon"
+      "quote": "Alvarez & Marsal estimates about [Pause] 12 watts"
     },
     {
-      "axis": "pacing",
+      "axis": "value",
       "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "And Fortune says Amin is preparing for a stock market listing"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "So when you read the next big gigawatt headline"
+      "rule": "Personal view outside the labelled 'Wissam's view' segment",
+      "quote": "Judge it by chairs in the room, not bookings."
     }
   ],
   "worst_three": [
     {
-      "where": "His ambition, as he told",
-      "problem": "The line before names both the Crown Prince and Tareq Amin, so listeners can't tell whose ambition this is, and could pin a corporate boast on the head of state.",
-      "fix": "Replace with: \"Amin's ambition, as he told CNBC: 'We want to be the third-largest AI provider in the world, behind the United States and China.'\""
+      "where": "from AI that's plugged in",
+      "problem": "After the hook the listener never learns who is talking or what show this is until mid-section, so the opening feels headless.",
+      "fix": "Right after the hook and [Pause 2s], insert: \"Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.\" Also trim the hook to 45 words or fewer, e.g. cut it to: \"By the end, you'll know planned AI from plugged-in AI.\""
     },
     {
-      "where": "And Fortune says Amin is",
-      "problem": "About 64 words run from the IPO news straight into Wissam's personal view with no breath, so the switch from reported fact to opinion blurs on the ear.",
-      "fix": "Add [Pause] after \"No timetable or size has been announced.\" and keep \"This next part is my view, not a reported fact.\" as its own beat, followed by [Pause] before \"After 25 years selling enterprise software...\""
+      "where": "I'm Wissam, and this is",
+      "problem": "The host introduces himself in the middle of the SDAIA explanation, which breaks the story and repeats the greeting the rule places after the hook.",
+      "fix": "Delete \"I'm Wissam, and this is AI This Week, AI Explained.\" from the section. Run straight on: \"...reports directly to the Prime Minister. [Pause] SDAIA has three arms.\""
     },
     {
-      "where": "S&P expects the two countries",
-      "problem": "Four numbers in one breath (two countries, 2, 3, 2030) blur together on a phone speaker.",
-      "fix": "Split into two sentences: \"S&P expects Saudi Arabia and the UAE to add two to three gigawatts between them. [Pause] That's by the end of the decade.\" Also explain the newcomers: \"Nebius, a European AI cloud company, signed...\" and \"DataVolt, a Saudi data-centre developer, plans...\""
+      "where": "451 Research puts average build",
+      "problem": "Non-specialists don't know who 451 Research or Alvarez & Marsal are, so the cost and capacity figures land without credibility.",
+      "fix": "Rewrite as \"451 Research, a tech-industry analysis firm, puts average build costs...\" and \"Alvarez & Marsal, a global consulting firm, estimates about [Pause] 12 watts...\""
     }
   ],
   "samples": [
     {
-      "hook": 10,
-      "clarity": 7,
-      "pacing": 9,
+      "hook": 8,
+      "clarity": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
-      "value": 10
+      "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 5
+  "before_edits_minimum": 7
 }

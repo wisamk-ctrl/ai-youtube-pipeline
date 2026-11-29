@@ -1,98 +1,74 @@
 {
   "scores": {
     "hook": 9,
-    "clarity": 7,
+    "clarity": 9,
     "pacing": 9,
     "flow": 10,
-    "arabic": 9,
-    "value": 9
+    "arabic": 10,
+    "value": 10
   },
-  "minimum": 7,
-  "verdict": "Well sourced and clearly structured, but explain Stargate and the research outlets, add the two missing pauses, and move the AWS backup fact out of the view before we record.",
+  "minimum": 9,
+  "verdict": "The script is solid, well sourced and clear, but fix the host introduction placement and add one breath in the heat section before we record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "First story restates the hook's facts instead of carrying on",
-      "quote": "A 100-megawatt AI site draws about as much power as 100,000 homes"
+      "rule": "Host introduction missing right after the cold-open hook",
+      "quote": "who is building it, and what 2026 changed."
+    },
+    {
+      "axis": "hook",
+      "severity": "major",
+      "rule": "Greeting or host introduction outside the cold open",
+      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unknown product name with no few-word explanation",
-      "quote": "OpenAI says Stargate UAE could serve computing"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "planned at 100 megawatts each, initially, for the second quarter of 2026"
     },
     {
       "axis": "clarity",
-      "severity": "major",
-      "rule": "Pronoun whose referent could be two things",
-      "quote": "It describes a 1-gigawatt cluster"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "Unknown organisation names with no explanation",
-      "quote": "Rest of World and Climate Central found every UAE data centre"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "Unknown company name with no explanation",
-      "quote": "Citing Mordor Intelligence, Rest of World reports"
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "Rest of World, a technology news site, and Climate Central"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "OpenAI called it the first international deployment of its Stargate programme"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "JLL still points to a quadrupling by 2030"
-    },
-    {
-      "axis": "arabic",
-      "severity": "major",
-      "rule": "Sentence reads as word-for-word translation",
-      "quote": "could serve computing within a 2,000-mile radius"
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Mixes a reported fact into the labelled view",
-      "quote": "AWS itself advised customers to back up data"
+      "quote": "18 to 27 degrees Celsius. Rest of World... 119 billion litres."
     }
   ],
   "worst_three": [
     {
-      "where": "Stargate UAE could serve computing",
-      "problem": "Stargate is the episode's central project, but a general listener first hears the name with no idea what it is, and 'serve computing' sounds like a translation.",
-      "fix": "Rewrite as: 'That is why a Gulf site can serve users far away. OpenAI says Stargate UAE, its giant AI computing project in Abu Dhabi, could reach users within 2,000 miles, about half the world's population.' Then in the UAE section, say 'Stargate, OpenAI's programme of very large AI data centres'."
+      "where": "what 2026 changed.",
+      "problem": "The listener goes straight from the hook into the first section without hearing who is talking or what show this is.",
+      "fix": "Right after the hook, add the standard line: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.' Then add [Pause] and start with 'First, how do you measure a data centre?'"
     },
     {
-      "where": "OpenAI called it the first",
-      "problem": "The listener gets 72 words with no breath, and 'It describes' could mean OpenAI or the project, so the 1-gigawatt figure lands loosely.",
-      "fix": "Add [Pause] after 'Now to the biggest single plan in the region, in Abu Dhabi.' Replace 'It describes a 1-gigawatt cluster' with 'OpenAI describes the project as a 1-gigawatt cluster, a group of AI computing buildings working together.'"
+      "where": "I'm Wissam, and this is",
+      "problem": "The host introduces himself in the middle of an explanation, which breaks the thread between the 2-million-homes fact and the megawatt definition.",
+      "fix": "Delete 'I'm Wissam, and this is AI This Week, AI Explained.' from section 2 completely. Go straight from '...2 million homes. [Pause]' to 'So what is a megawatt here?'"
     },
     {
-      "where": "A 100-megawatt AI site draws",
-      "problem": "The listener hears the hook's '100,000 homes' fact again as if it were new, so the first story feels like it is repeating itself instead of moving forward.",
-      "fix": "Cut the restatement and build on the hook, e.g.: 'So that hundred-thousand-homes figure is a 100-megawatt site, and the Gulf's biggest plan is fifty times that.' Alternatively, change the hook to the 2-million-homes figure and keep 100,000 homes here."
+      "where": "Computers like it cool. ASHRAE",
+      "problem": "About 64 words of temperatures, sources and litres run without a breath, so the figures blur together on a phone.",
+      "fix": "Add a [Pause] after '...area averaging above 27 degrees.' and split the long sentence: 'Two groups looked at this: Rest of World, a technology news site, and Climate Central, a climate research group. They found every UAE data centre sits in an area averaging above 27 degrees. [Pause]'"
     }
   ],
   "samples": [
     {
       "hook": 9,
-      "clarity": 7,
+      "clarity": 9,
       "pacing": 9,
       "flow": 10,
-      "arabic": 9,
-      "value": 9
+      "arabic": 10,
+      "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 7
+  "before_edits_minimum": 7
 }

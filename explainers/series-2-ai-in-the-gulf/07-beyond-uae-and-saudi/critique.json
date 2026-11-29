@@ -1,92 +1,80 @@
 {
   "scores": {
     "hook": 9,
-    "clarity": 8,
+    "clarity": 9,
     "pacing": 9,
     "flow": 10,
-    "arabic": 9,
+    "arabic": 10,
     "value": 9
   },
-  "minimum": 8,
-  "verdict": "Well-sourced and mostly easy on the ear, but split the two long unpaused passages, fix the dangling 'it' and give Türkiye a regional 'so what' before we record.",
+  "minimum": 9,
+  "verdict": "Clean, well-explained English that's nearly ready; fix the misplaced host intro, give the Kuwait–Bahrain–Oman and Egypt–Jordan sections a 'what it means for us' beat, add one pause, and we record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "First story restates the hook's facts instead of carrying on",
-      "quote": "The venture is worth 20 billion dollars, covering Qatar"
+      "rule": "Host introduction missing right after the cold-open hook",
+      "quote": "By the end, you'll know what each of them is really betting on."
+    },
+    {
+      "axis": "hook",
+      "severity": "major",
+      "rule": "Greeting or host intro placed outside the cold open",
+      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Pronoun whose referent could be two different things",
-      "quote": "Brookfield's chief executive called it the firm's first AI infrastructure investment"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "Unfamiliar name with no few-word explanation",
-      "quote": "DatacenterDynamics, citing Bloomberg, reported a move"
-    },
-    {
-      "axis": "clarity",
-      "severity": "minor",
-      "rule": "Abbreviation that does not work aloud",
-      "quote": "It was worth QR 9 billion."
+      "rule": "Name a non-specialist won't know, left unexplained",
+      "quote": "understands Darija, Moroccan spoken Arabic, and Amazigh"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Writing your own recipe book, in your own dialect, takes longer."
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "On models, I don't think it's either-or."
-    },
-    {
-      "axis": "arabic",
-      "severity": "major",
-      "rule": "Word-for-word translation that sounds odd to a native speaker",
-      "quote": "200,000 trained and certified AI talents"
+      "quote": "Now to Egypt and Jordan, where the story is people and delivery."
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Story with no regional-lens beat or analysis",
-      "quote": "Next, Türkiye, with the biggest targets in this group."
+      "rule": "Story has no regional-lens beat; it only reads the source",
+      "quote": "Next, three smaller Gulf states, each with a different playbook."
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story has no regional-lens beat; it only reads the source",
+      "quote": "Now to Egypt and Jordan, where the story is people and delivery."
     }
   ],
   "worst_three": [
     {
-      "where": "Brookfield's chief executive called it",
-      "problem": "Coming straight after a sentence about GPUs, the listener cannot tell whether 'it' means the chips, the processing power or the $20 billion venture.",
-      "fix": "Move the line up so it directly follows the venture's value, and name the thing: 'Brookfield's chief executive called the Qatar venture the firm's first AI infrastructure investment in the Middle East.' Then explain compute and GPUs afterwards."
+      "where": "really betting on. [Pause 2s]",
+      "problem": "The listener hears the host introduce himself in the middle of the Qatar facts, which breaks the story, and they never hear the standard introduction after the hook.",
+      "fix": "Insert the standard intro right after the hook and before [Pause 2s]: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.' Delete 'I'm Wissam, and this is AI This Week, AI Explained.' from the Qatar section."
     },
     {
-      "where": "On models, I don't think",
-      "problem": "About 80 words of opinion run with no [Pause], so the key question at the end gets lost in one long breath.",
-      "fix": "Insert [Pause] after 'when sensitive data must stay home.' and another before 'What will actually run on this, and who will measure it?' so the closing question stands on its own."
+      "where": "three smaller Gulf states, each",
+      "problem": "Kuwait, Bahrain and Oman arrive as a list of dates and decrees, and the listener never hears why any of it matters for the region. Egypt and Jordan have the same gap.",
+      "fix": "End the Kuwait–Bahrain–Oman section with a spoken switch and a regional-lens beat, for example: '[Pause] So what does this mean for the region? Kuwait rents Microsoft's cloud, Bahrain writes the rules, and Oman builds its own pieces. For a Gulf company, that means three very different rulebooks and partners next door.' Add a similar beat after Jordan, for example: 'For the region, Egypt brings scale in people, and Jordan shows how to publish progress, which few governments do.'"
     },
     {
-      "where": "Next, Türkiye, with the biggest targets",
-      "problem": "The Türkiye segment reads out targets and model names but never says what they mean for the Gulf or the wider region, so a listener gets no reason to care.",
-      "fix": "Add one closing line before the Morocco section, for example: 'For Gulf buyers, this matters because Türkiye is pitching itself as a nearby supplier of models and data-centre capacity that competes directly with Gulf hubs.' Keep it attributed or framed as analysis, not as a view."
+      "where": "Now to Egypt and Jordan",
+      "problem": "From the Oman decree through Egypt's strategy, the listener gets about 75 words with no breath, as figures pile up across a section change.",
+      "fix": "Add [Pause] after 'It is aimed at semiconductors, robotics, AI and startups.' Add another [Pause] after 'covering 2025 to 2030.' so the section opening and the strategy figures each get space. Also explain Amazigh: 'and Amazigh, the Berber language spoken across North Africa.'"
     }
   ],
   "samples": [
     {
       "hook": 9,
-      "clarity": 8,
+      "clarity": 9,
       "pacing": 9,
       "flow": 10,
-      "arabic": 9,
+      "arabic": 10,
       "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 4
+  "before_edits_minimum": 8
 }

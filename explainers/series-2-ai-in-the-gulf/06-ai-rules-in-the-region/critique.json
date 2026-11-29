@@ -1,68 +1,74 @@
 {
   "scores": {
-    "hook": 10,
+    "hook": 9,
     "clarity": 9,
     "pacing": 9,
-    "flow": 9,
+    "flow": 10,
     "arabic": 10,
-    "value": 10
+    "value": 9
   },
   "minimum": 9,
-  "verdict": "Clear, well-sourced and well-signposted. Fix the unearned 'binding' claim in the bottom line, add a pause before the free-zone section, and split the SDAIA numbers sentence, then record.",
+  "verdict": "Clear, well-sourced, and nicely paced for the ear, but fix the host introduction before we record: it's missing after the hook and misplaced mid-story. Then explain Al Olama and add one pause.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "hook",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "SDAIA's 2023 ethics principles set seven principles and four risk levels."
+      "rule": "Host introduction must follow the hook (opening check: intro-missing)",
+      "quote": "By the end, you'll have a clear map"
+    },
+    {
+      "axis": "hook",
+      "severity": "major",
+      "rule": "Host introduction outside the cold open (opening check: welcome)",
+      "quote": "I'm Wissam, and this is AI This Week"
     },
     {
       "axis": "clarity",
-      "severity": "minor",
-      "rule": "A sentence over 25 words",
-      "quote": "those three regimes are the federal mainland, the Dubai International Financial Centre, or DIFC"
+      "severity": "major",
+      "rule": "Name a non-specialist wouldn't know, unexplained",
+      "quote": "Omar Sultan Al Olama chairs it."
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Finally, soft law. The UAE AI Charter was issued in June 2024."
+      "quote": "Now the most important split for AI."
     },
     {
-      "axis": "flow",
+      "axis": "value",
       "severity": "major",
-      "rule": "Bottom line brings a new fact or claim",
-      "quote": "the binding AI-specific rules are in the DIFC, and in the central bank guidance"
+      "rule": "Presenter view mixed into reported facts, unlabelled",
+      "quote": "So treat any mainland fine figure with care"
     }
   ],
   "worst_three": [
     {
-      "where": "in the central bank guidance",
-      "problem": "The recap calls the central bank guidance binding, a claim the episode never made; its quoted lines say 'should', so a compliance listener could be misled about its legal force.",
-      "fix": "Rewrite point two using only what was reported: 'Two: the most detailed AI rules sit in the DIFC's Regulation 10 and in central bank guidance for banks. Most other AI ethics documents are voluntary.'"
+      "where": "By the end, you'll have",
+      "problem": "The listener hears the hook and promise but never learns who is talking or what show this is until well into section one.",
+      "fix": "Right after the promise line and before [Section: One region, many rulebooks], add: \"Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.\""
     },
     {
-      "where": "Finally, soft law. The UAE",
-      "problem": "From 'Finally, soft law' through the Regulation 10 enforcement line, the listener hears about 95 words with no pause, across a section change, and the AI Charter and DIFC material blur together.",
-      "fix": "Insert [Pause] after 'The guidelines are non-binding.' and again after 'In plain words, AI.', so the soft-law beat ends before the free-zone section opens."
+      "where": "I'm Wissam, and this is",
+      "problem": "A self-introduction interrupts the explanation of the three UAE regimes mid-story and duplicates the opening introduction.",
+      "fix": "Delete \"I'm Wissam, and this is AI This Week, AI Explained.\" from section 2. Go straight from \"The third is Abu Dhabi Global Market, or ADGM.\" to the [Pause] and the disclaimer."
     },
     {
-      "where": "set seven principles and four",
-      "problem": "The ear has to hold three numbers at once (2023, seven, four) and loses which one belongs to what.",
-      "fix": "Split it: 'On AI, SDAIA published ethics principles in 2023. They set seven principles. [Pause] They also sort AI into four risk levels.'"
+      "where": "Omar Sultan Al Olama chairs it.",
+      "problem": "Most viewers outside the UAE won't know who chairs the new authority or why that matters.",
+      "fix": "Rewrite as: \"It's chaired by Omar Sultan Al Olama, the UAE's Minister of State for Artificial Intelligence.\" Also split the 63-word run starting \"Now the most important split for AI\" by adding a [Pause] after \"often called 'soft law.'\""
     }
   ],
   "samples": [
     {
-      "hook": 10,
+      "hook": 9,
       "clarity": 9,
       "pacing": 9,
-      "flow": 9,
+      "flow": 10,
       "arabic": 10,
-      "value": 10
+      "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 7
+  "before_edits_minimum": 9
 }

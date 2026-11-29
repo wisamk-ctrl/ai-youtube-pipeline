@@ -1,80 +1,86 @@
 {
   "scores": {
-    "hook": 10,
-    "clarity": 8,
+    "hook": 9,
+    "clarity": 9,
     "pacing": 10,
     "flow": 10,
-    "arabic": 10,
-    "value": 9
+    "arabic": 9,
+    "value": 10
   },
-  "minimum": 8,
-  "verdict": "A clear, well-paced explainer that is ready to record once the investor names get a few words of explanation and the 'decisions move fast' line moves into the labelled view.",
+  "minimum": 9,
+  "verdict": "Tight, well-paced and well-sourced explainer; fix the missing host intro, cut the stray mid-segment 'I'm Wissam', and explain two unfamiliar company names before we record.",
   "defects": [
     {
+      "axis": "hook",
+      "severity": "major",
+      "rule": "Host introduction must come right after the hook",
+      "quote": "Who sets the rules, who holds the money, who builds"
+    },
+    {
+      "axis": "hook",
+      "severity": "major",
+      "rule": "Greeting or introduction outside the cold open",
+      "quote": "I'm Wissam, and this is AI This Week"
+    },
+    {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unknown company name with no few-word explanation",
-      "quote": "Mubadala, Silver Lake, Microsoft and the Dalio Family Office"
+      "rule": "Company a non-specialist wouldn't know, unexplained",
+      "quote": "invested in OpenAI, Anthropic and Databricks"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unknown company name with no few-word explanation",
-      "quote": "Partners include BlackRock, its unit GIP, Microsoft and NVIDIA."
+      "rule": "Company a non-specialist wouldn't know, unexplained",
+      "quote": "an equal partnership with Energy Capital Partners"
     },
     {
-      "axis": "clarity",
+      "axis": "flow",
       "severity": "minor",
-      "rule": "Sentence over 25 words",
-      "quote": "By the end, you'll have a map of the UAE's AI system"
+      "rule": "New story starts with no spoken signpost",
+      "quote": "ADQ, Abu Dhabi's other big state investor, plays through electricity"
     },
     {
-      "axis": "clarity",
+      "axis": "arabic",
       "severity": "minor",
-      "rule": "Sentence over 25 words",
-      "quote": "the UAE committed to back US data centres \"at least as large and as powerful\""
+      "rule": "Phrase sounds translated, odd from a native speaker",
+      "quote": "plays through electricity"
     },
     {
-      "axis": "clarity",
+      "axis": "arabic",
       "severity": "minor",
-      "rule": "Long parentheticals that do not work aloud",
-      "quote": "The operating airline, G42 with Core42, Khazna and Presight, flies the routes."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Unlabelled personal view mixed into reported explanation",
-      "quote": "the same few people sit on every board, so decisions move fast"
+      "rule": "Phrase sounds translated, odd from a native speaker",
+      "quote": "this is AI This Week, AI Explained"
     }
   ],
   "worst_three": [
     {
-      "where": "G42 lists its investors as",
-      "problem": "Listeners hear Mubadala, Silver Lake and the Dalio Family Office as bare names; Mubadala is only explained much later and the other two never are.",
-      "fix": "Rewrite as: \"G42 lists four investors: Mubadala, Abu Dhabi's state investment fund; Silver Lake, a US tech investment firm; Microsoft; and the Dalio Family Office, which manages the wealth of US investor Ray Dalio's family.\" If that runs long, split it into two sentences."
+      "where": "where America fits. [Section:",
+      "problem": "The listener hears the hook and goes straight into the first section with no idea who is talking. Then a stray self-introduction interrupts the Al Olama facts mid-segment.",
+      "fix": "Right after 'and where America fits.' insert: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa. [Pause]' Delete 'I'm Wissam, and this is AI This Week, AI Explained. [Pause]' from the Two layers section."
     },
     {
-      "where": "its unit GIP, Microsoft and NVIDIA",
-      "problem": "\"GIP\" is an unexplained three-letter acronym that most listeners cannot decode on first hearing.",
-      "fix": "Rewrite as: \"Partners include BlackRock, the world's largest asset manager, its infrastructure arm Global Infrastructure Partners, Microsoft and NVIDIA.\" Alternatively, drop GIP entirely and say \"BlackRock, Microsoft and NVIDIA\"."
+      "where": "OpenAI, Anthropic and Databricks",
+      "problem": "Leaders and general listeners don't know Databricks, and many may not place Anthropic, so the weight of MGX's investments is lost.",
+      "fix": "Rewrite as: 'Mubadala says MGX has invested in OpenAI, the maker of ChatGPT, in Anthropic, which makes the Claude assistant, and in Databricks, a company that helps businesses store and analyse their data for AI.' Split it into two sentences if it runs over 25 words."
     },
     {
-      "where": "so decisions move fast",
-      "problem": "An evaluative claim slips into the explanatory analogy before the labelled \"Wissam's view\", so opinion reads as fact. \"Every board\" also overstates the record.",
-      "fix": "Rewrite as: \"And several of the same people sit on more than one of these boards.\" Then move \"so decisions move fast\" into the labelled view section, which already makes that point."
+      "where": "ADQ, Abu Dhabi's other big",
+      "problem": "The script jumps from the Aligned deal to a new investor with no signpost and an odd phrase, then names a partner the listener has never heard of.",
+      "fix": "Rewrite as: 'There's a second state investor too. ADQ, Abu Dhabi's other big state fund, is betting on the electricity AI needs. In March 2025 it agreed an equal partnership with Energy Capital Partners, an American investor in power plants.'"
     }
   ],
   "samples": [
     {
-      "hook": 10,
-      "clarity": 8,
+      "hook": 9,
+      "clarity": 9,
       "pacing": 10,
       "flow": 10,
-      "arabic": 10,
-      "value": 9
+      "arabic": 9,
+      "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 1
+  "before_edits_minimum": 8
 }

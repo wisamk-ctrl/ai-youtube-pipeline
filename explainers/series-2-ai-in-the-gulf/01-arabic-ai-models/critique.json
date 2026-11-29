@@ -1,86 +1,62 @@
 {
   "scores": {
-    "hook": 10,
-    "clarity": 7,
-    "pacing": 9,
+    "hook": 9,
+    "clarity": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
-  "minimum": 7,
-  "verdict": "A clear, well-signposted explainer that is ready to record once one breathless run gets a pause, one ambiguous 'It' gets a name, two terms get explained, and two editorial asides come out of the reported facts.",
+  "minimum": 9,
+  "verdict": "Clear, well-paced and properly sourced; fix the host introduction so it comes once, right after the hook, explain \"reasoning model\", and it's ready to record.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "hook",
       "severity": "major",
-      "rule": "Pronoun whose referent could be two things",
-      "quote": "It worked with MBZUAI and with Cerebras"
+      "rule": "Host introduction must follow the hook (intro-missing)",
+      "quote": "who builds AI that speaks it."
     },
     {
-      "axis": "clarity",
+      "axis": "hook",
       "severity": "major",
-      "rule": "Unknown name with no few-word explanation",
-      "quote": "such as the different forms of Alif"
+      "rule": "Host introduces himself only once, right after the hook",
+      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
     },
     {
       "axis": "clarity",
       "severity": "major",
       "rule": "Technical term with no few-word explanation",
-      "quote": "fully open, from pre-training through post-training"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "Sentence carrying three or more figures",
-      "quote": "in May 2025, built on its Falcon 3 model with seven billion parameters"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Preslav Nakov of MBZUAI … education and news."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "View mixed into the reported facts",
-      "quote": "Quality over quantity."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "View mixed into the reported facts",
-      "quote": "TII puts it well."
+      "quote": "K2 Think, a reasoning model released in September 2025"
     }
   ],
   "worst_three": [
     {
-      "where": "Preslav Nakov of MBZUAI, Abu",
-      "problem": "About 67 words run with no breath, and the channel greeting lands in the middle of a list, so the listener loses the thread between problem one and problem two.",
-      "fix": "Add a [Pause] after the Nakov quote and another after the greeting: '…limited high-quality data.\" [Pause] I'm Wissam, and this is AI This Week, AI Explained. [Pause] The second problem is that there is no single Arabic.'"
+      "where": "who builds AI that speaks it",
+      "problem": "Listeners go from the hook straight into the first story without learning who the host is or why they should trust him.",
+      "fix": "Insert this line right after the hook and before the on-screen text and first section: \"Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.\""
     },
     {
-      "where": "It worked with MBZUAI and",
-      "problem": "After 'Inception is part of G42', the listener can't tell whether 'It' means Inception or G42.",
-      "fix": "Name the subject: 'Inception built Jais with MBZUAI and with Cerebras, an American AI chipmaker.'"
+      "where": "I'm Wissam, and this is",
+      "problem": "A greeting mid-story breaks the explanation of the data problem and sounds like the episode is restarting.",
+      "fix": "Delete \"I'm Wissam, and this is AI This Week, AI Explained.\" and its surrounding [Pause] markers. Go straight from the Nakov quote to \"The second problem is that there is no single Arabic.\""
     },
     {
-      "where": "the different forms of Alif",
-      "problem": "An English-speaking listener has no idea what Alif is, so the spelling point and the 18 percent figure lose their meaning.",
-      "fix": "Explain it in the same breath: 'such as the different ways of writing Alif, the first letter of the Arabic alphabet, which can appear with or without small marks.'"
+      "where": "K2 Think, a reasoning model",
+      "problem": "A non-specialist does not know what a \"reasoning model\" is, so the line about it beating larger models has no context.",
+      "fix": "Rewrite as: \"Back in Abu Dhabi, MBZUAI and G42 built K2 Think, released in September 2025. It's a reasoning model, meaning it works through a problem step by step before answering. It's not Arabic-specific.\""
     }
   ],
   "samples": [
     {
-      "hook": 10,
-      "clarity": 7,
-      "pacing": 9,
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 3
+  "before_edits_minimum": 7
 }
