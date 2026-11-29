@@ -193,7 +193,9 @@ def _cap_cards(shots: list[Shot], card_max: float, min_shot: float) -> list[Shot
         if s.mode != "face" and s.kind in ("source", "number", "title") and s.seconds > card_max + min_shot:
             cut = s.start + card_max
             out += [Shot(s.mode, s.kind, s.payload, s.start, cut, s.notes + [f"card held {card_max:g}s"]),
-                    Shot(s.mode, "stock", pool[-1 - len(out) % len(pool)], cut, s.end, ["after a card: house animation"])]
+                    Shot(s.mode, "motion", "house animation", cut, s.end, ["after a card: house animation"])]
+            # 2026-11-29: this used to be a stock search, which put a hooded figure and a green "matrix" clip
+            # after W48-en's cards; the house animation is ours and never off-topic.
         else:
             out.append(s)
     return out

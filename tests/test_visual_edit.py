@@ -335,7 +335,7 @@ def test_a_long_card_holds_five_seconds_then_a_house_animation():
     shots = visuals.plan(script, 30.0, None, corner=False)
     kinds = [(s.kind, round(s.seconds, 1)) for s in shots]
     src = next(n for n, s in enumerate(shots) if s.kind == "source")
-    assert shots[src].seconds == pytest.approx(5.0) and shots[src + 1].kind == "stock"
+    assert shots[src].seconds == pytest.approx(5.0) and shots[src + 1].kind == "motion"   # ours, not a stock search (W48-en)
     assert shots[src + 1].start == pytest.approx(shots[src].end)
     assert all(s.seconds <= 6.5 for s in shots if s.kind in ("source", "number", "title")), kinds
     assert not any("card" in w for w in visuals.lint(shots, {})["warnings"])
