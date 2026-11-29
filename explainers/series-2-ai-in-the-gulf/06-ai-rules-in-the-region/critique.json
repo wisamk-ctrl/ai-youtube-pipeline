@@ -1,55 +1,85 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 10,
+    "clarity": 8,
     "pacing": 9,
     "flow": 10,
     "arabic": 10,
     "value": 9
   },
-  "minimum": 9,
-  "verdict": "Clean, well-explained and properly sourced; add one breath at the Kuwait-to-UAE handover, give the Saudi segment a spoken so-what line, and signpost Qatar, and it's ready to record.",
+  "minimum": 8,
+  "verdict": "Clean, well-signposted and properly sourced; break up the two number-heavy sentences and the two breathless runs, and remove the advice tone from the disclaimer and bottom line before recording.",
   "defects": [
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "A sentence carrying three or more figures",
+      "quote": "two published enforcement actions so far, one of them a 20,000-dollar fine in May 2024"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "A sentence carrying three or more figures",
+      "quote": "a review under Regulation 10 in 2025, with 601 assessments sent out"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "In June 2026, His Highness Sheikh Mohammed bin Rashid Al Maktoum"
+    },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "According to Chambers, a guide to legal systems, Kuwait"
+      "quote": "According to a 2026 Chambers practice guide, Kuwait has no single"
     },
     {
-      "axis": "value",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "Story only reads the source, no analysis",
-      "quote": "Breaches must reach SDAIA within 72 hours."
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Now the most detailed AI guidance we found. It is written for banks."
     },
     {
       "axis": "flow",
       "severity": "minor",
       "rule": "New story starts with no spoken signpost",
       "quote": "Qatar was first."
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Imperative or recommendation about legal matters",
+      "quote": "Rules change, so check the current text with a lawyer."
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Personal view not labelled as Wissam's view",
+      "quote": "So know where your data sits, and which AI touches it."
     }
   ],
   "worst_three": [
     {
-      "where": "According to Chambers, a guide",
-      "problem": "About 62 words run without a breath, from the Kuwait line through the section change and the PDPL dates, so the move into the UAE section blurs.",
-      "fix": "Insert [Pause] after 'no dedicated AI law.' and before 'Next, the UAE mainland', or add one after 'Federal Decree-Law No. 45 of 2021.'"
+      "where": "The same firm counts two",
+      "problem": "The listener hears four numbers in one breath and cannot tell what the 20,000 refers to or when it happened.",
+      "fix": "Split it: 'The same firm counts only two published enforcement actions so far. [Pause] One was a fine of 20,000 dollars, in May 2024.' Do the same for the review line: 'Stephenson Harwood says the regulator reviewed firms under Regulation 10 in 2025. [Pause] It sent out 601 assessments.'"
     },
     {
-      "where": "Breaches must reach SDAIA within",
-      "problem": "The Saudi segment lists deadlines, fines, decision counts and guidelines back to back, so listeners never hear why any of it matters to them.",
-      "fix": "After the 48-decisions line, add one spoken 'what this means' sentence, such as: 'So unlike the UAE mainland, Saudi rules already carry real penalties, and companies serving Saudi customers from abroad are in scope today.' Then return to the passport analogy."
+      "where": "So know where your data",
+      "problem": "The bottom line ends on an instruction lifted from Wissam's labelled view, so a personal recommendation now sounds like reported fact.",
+      "fix": "Make it informational: 'Three: moving data is the hard part. Think passport and visa. Saudi Arabia also asks why the data is travelling. [Pause] In every regime we covered, the first question is where the data sits.' In the opening disclaimer, replace 'check the current text with a lawyer' with 'Rules change, and the current text is what counts.'"
     },
     {
-      "where": "Qatar was first.",
-      "problem": "The jump from Saudi data embassies to Qatar comes with no turn, so listeners may think the 72-hour rule still refers to Saudi Arabia.",
-      "fix": "Open with a clear signpost: 'Now to Qatar, which actually got there first.' Then: 'According to the law firm DLA Piper, its 2016 law made it the first Gulf state with a general data protection law.'"
+      "where": "Now the most detailed AI",
+      "problem": "Nearly 70 words run without a breath, so the bank duties blur into one long list and the listener loses the thread.",
+      "fix": "Add [Pause] after 'for licensed financial institutions.' and after 'accountable for AI outcomes.' Apply the same fix in the Kuwait-to-PDPL stretch: put [Pause] after 'telecom and internet providers.' and after 'or PDPL.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 10,
+      "clarity": 8,
       "pacing": 9,
       "flow": 10,
       "arabic": 10,

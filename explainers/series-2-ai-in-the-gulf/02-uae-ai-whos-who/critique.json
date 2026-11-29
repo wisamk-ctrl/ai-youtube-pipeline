@@ -1,6 +1,6 @@
 {
   "scores": {
-    "hook": 9,
+    "hook": 10,
     "clarity": 9,
     "pacing": 9,
     "flow": 10,
@@ -8,53 +8,53 @@
     "value": 9
   },
   "minimum": 9,
-  "verdict": "A tight, well-signposted explainer that needs one more pause in the money section, a shorter greeting after the first facts, and a single 'what this means' line in the opening section before we record.",
+  "verdict": "Clean, well-signposted and properly sourced; break up the two figure-heavy sentences and the long council passage, give the two-layers segment one 'what it means' line, and it's ready to record.",
   "defects": [
     {
-      "axis": "hook",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "Greeting comes before first story's facts; one sentence, max 20 words",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+      "rule": "A sentence carrying three or more figures",
+      "quote": "By February 2024 it had ten research centres and 851 researchers"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unknown company name with no few-word explanation",
-      "quote": "G42 Cloud, Inception and Injazat"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "invest 15.2 billion dollars in the UAE between 2023 and 2029"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Mubadala says MGX has invested in the AI labs OpenAI"
+      "quote": "Now the second layer: the emirate of Abu Dhabi."
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Story only reads the source, with no analysis",
+      "rule": "Story only reads the source, no regional-lens analysis beat",
       "quote": "Remember those names. You'll see them again."
     }
   ],
   "worst_three": [
     {
-      "where": "Mubadala says MGX has invested",
-      "problem": "About 65 words of investors, partners and dollar targets run together with no breath, so the AIP figures blur into the partner list.",
-      "fix": "Add a [Pause] after 'and in the data software company Databricks.' and another after 'Microsoft and NVIDIA.' so the 30-billion and 100-billion targets land on their own."
+      "where": "By February 2024 it had",
+      "problem": "Four numbers arrive in one breath (2024, ten, 851, seventy), so the listener keeps none of them.",
+      "fix": "Split it: 'By February 2024, it had ten research centres. [Pause] Those centres held 851 researchers from more than seventy countries.' Or drop the date if the Arabic allows."
     },
     {
-      "where": "Hi everyone, welcome to AI",
-      "problem": "Three sentences of greeting and biography interrupt the hook before any story facts arrive, so the listener waits for the payoff the hook promised.",
-      "fix": "Move the greeting to just after the 'Two layers' facts and cut it to one sentence: 'I'm Wissam Kishek, and this is AI This Week.' Drop the career line here, because the view segment already makes that point."
+      "where": "Microsoft says it will invest",
+      "problem": "A dollar figure and two years in one sentence blur together on first hearing.",
+      "fix": "Rewrite as: 'Microsoft says it will invest 15.2 billion dollars in the UAE. [Pause] That money is spread from 2023 to 2029.'"
     },
     {
-      "where": "Remember those names. You'll see",
-      "problem": "The two-layers section lists ministers, dates and council members but never says what the structure means, so it plays like a reading of press releases.",
-      "fix": "Replace the closing lines with an analysis line, for example: 'What this means: the federal layer sets national goals, but Abu Dhabi's council, and the few people on it, steer where the money and computing go. Remember those names.' Also gloss Injazat earlier: 'and Injazat, a government IT services firm.'"
+      "where": "Now the second layer: the",
+      "problem": "About 62 words run without a breath, from 'Now the second layer' through the council's founding law and its remit, so the listener loses track of who issued what.",
+      "fix": "Add a [Pause] after 'or AIATC.' and another after 'Ruler of Abu Dhabi.' This splits the run into three short beats. Then add one regional-lens line to close the segment, for example: 'For anyone doing AI business in the UAE, that means policy comes from two places: the federal ministry and Abu Dhabi's council.'"
     }
   ],
   "samples": [
     {
-      "hook": 9,
+      "hook": 10,
       "clarity": 9,
       "pacing": 9,
       "flow": 10,
