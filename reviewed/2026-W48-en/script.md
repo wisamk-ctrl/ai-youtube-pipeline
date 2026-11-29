@@ -90,7 +90,7 @@ And any business tied to government services, from HR to typing offices to banks
 
 Replaced by direct system-to-system connections, and agents talking to agents.
 
-[Visual: stock dubai skyline at night]
+[Visual: stock hands typing on a smartphone]
 And if you live in the UAE, or you're a PRO handling paperwork for companies, the form could turn into a conversation.
 
 [Visual: title How accurate? How easy to reach a human?]
@@ -186,13 +186,13 @@ To picture that number: 1 gigawatt is 1,000 megawatts. So this isn't one buildin
 
 Inside it will be Stargate UAE, a computing cluster with 1 gigawatt of capacity.
 
+[On-Screen Text: G42 · OpenAI · Oracle · NVIDIA · Cisco · SoftBank]
+
 [Visual: stock data center construction site]
 It brings together six companies, including G42, the Emirati AI company.
 
 [Visual: stock microchip close up]
 Along with OpenAI, and NVIDIA itself.
-
-[On-Screen Text: G42 · OpenAI · Oracle · NVIDIA · Cisco · SoftBank]
 
 [Visual: stock riyadh skyline]
 And in Saudi Arabia, HUMAIN, the AI company owned by the Public Investment Fund, has expanded its partnership with NVIDIA.
@@ -227,13 +227,13 @@ Forbes ran a headline saying Gulf AI needs Washington's permission.
 
 [Pause]
 
-[Visual: photo David Bach | David Bach, president of IMD]
+[Visual: title David Bach, president of IMD]
 On the other side, David Bach, president of the Swiss business school IMD, told The National:
 
 [Visual: title "A tremendous opportunity"]
 "The unpredictability of US policy is a risk, but also a tremendous opportunity."
 
-[Visual: photo Chiara Spina | Chiara Spina, assistant professor at INSEAD]
+[Visual: title Chiara Spina, assistant professor at INSEAD]
 And Chiara Spina, an assistant professor at INSEAD, sees the UAE's advantage in data centers that can prove they're highly secure.
 
 [Visual: stock security guard data center]
