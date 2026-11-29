@@ -66,14 +66,16 @@ def _brand_fonts() -> str:
 
 
 def label_scale(video: Path) -> float:
-    """How much larger than 1920 wide the picture is: 2.0 for the native-4K publish render, else 1.0.
+    """The picture's width over 1920: 2.0 for the native-4K publish render, 2/3 for a 720p draft, else 1.0.
 
     The labels are laid out on a 1920x1080 page. On the first 4K renders (2026-11-29) they came out 1920 wide
     on a 3840 picture, half size in the top-left quarter, and the drawn-label check stopped the edit."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width",
                         "-of", "csv=p=0", str(video)], capture_output=True, text=True)
     try:
-        return max(1.0, int(r.stdout.strip().split(",")[0]) / 1920)
+        # Smaller too (2026-11-29, first 720p draft): a 1920 label over a 1280 picture failed the same check.
+        w = int(r.stdout.strip().split(",")[0]) / 1920
+        return w if w > 0 else 1.0
     except (ValueError, IndexError):
         return 1.0
 

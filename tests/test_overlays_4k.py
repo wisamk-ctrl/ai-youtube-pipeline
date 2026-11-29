@@ -17,6 +17,7 @@ def _clip(path, size):
 def test_label_scale_follows_the_picture(tmp_path):
     assert overlays.label_scale(_clip(tmp_path / "hd.mp4", "1920x1080")) == 1.0
     assert overlays.label_scale(_clip(tmp_path / "uhd.mp4", "3840x2160")) == 2.0
+    assert abs(overlays.label_scale(_clip(tmp_path / "draft.mp4", "1280x720")) - 2 / 3) < 1e-9   # the 720p draft
     assert overlays.label_scale(tmp_path / "missing.mp4") == 1.0
 
 

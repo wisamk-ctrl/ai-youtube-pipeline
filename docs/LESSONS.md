@@ -741,3 +741,8 @@ re-render kept it.
 - The W48-en `speech.yaml` (excited, warm sign-off, faster, more pitch) is removed: back to the plain delivery of
   W46 and W47 until the founder fixes the voice at source in HeyGen and ElevenLabs.
 - A delivery change re-voices every line, so the edit is re-timed; the shots and cards are reused.
+
+## 2026-11-29: the first 720p draft stopped at the same label check
+`label_scale` only ever enlarged (`max(1.0, …)`), so the 1920-wide labels sat over a 1280-wide draft and the
+drawn-label check stopped the edit after 27 minutes. It now scales down as well (2/3 for 720p), checked locally on
+a 1280x720 clip (`tests/test_overlays_4k.py`). Any new render size: try one label on a short clip first.
