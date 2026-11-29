@@ -16,19 +16,21 @@ So what is a megawatt here? The consultancy Knight Frank defines it as one milli
 
 [On-Screen Text: 1 GW = 1,000 MW (Knight Frank)]
 
-Here is a simple way to picture it. Think of a restaurant. The number of seats does not tell you how much food it can make. The kitchen's gas line does. [Pause] The bigger the pipe, the more cooking can happen at once. A data centre's megawatts are that gas line. A 100-megawatt AI site draws about as much power as 100,000 homes. [Pause]
+Here is a simple way to picture it. Think of a restaurant. The number of seats does not tell you how much food it can make. The kitchen's gas line does. [Pause] The bigger the pipe, the more cooking can happen at once. A data centre's megawatts are that gas line. The hundred thousand homes from the start? That is one 100-megawatt AI site. [Pause]
 
 Across the world, this adds up. The IEA says data centres used 1.5% of global electricity in 2025. In its base case, that rises to about [Pause] 3% by 2030. That is slightly more than Japan's entire current consumption, the IEA says. [Pause]
 
 One more idea: distance. Latency is the delay as data travels between a user and a computer. The property firm JLL says AI training, the process of teaching a model, does not need low latency. Training sites of 100 megawatts and above "follow available power." Work that needs fast answers stays near major cities. [Pause]
 
-That is why a Gulf site can serve far-away users. OpenAI says Stargate UAE could serve computing within a 2,000-mile radius, reaching up to half the world's population.
+That is why a Gulf site can serve users far away. OpenAI says Stargate UAE, its giant AI computing project in Abu Dhabi, could reach users within 2,000 miles. [Pause] That is up to half the world's population.
 
 [Section: The UAE bet: Stargate, Khazna, Microsoft]
 
 Now to the biggest single plan in the region, in Abu Dhabi.
 
-Stargate UAE was announced on 22 May 2025. OpenAI called it the first international deployment of its Stargate programme. It describes a 1-gigawatt cluster, a group of AI computing buildings working together. [Pause]
+[Pause]
+
+Stargate UAE was announced on 22 May 2025. OpenAI called it the first international deployment of Stargate, its programme of very large AI data centres. [Pause] OpenAI describes the project as a 1-gigawatt cluster, a group of AI computing buildings working together. [Pause]
 
 [On-Screen Text: 200 MW inside 1 GW Stargate UAE inside 5 GW UAE–U.S. AI Campus]
 
@@ -70,11 +72,11 @@ Around the Gulf: Qatar's Qai, a Qatar Investment Authority company, formed a 20-
 
 Now the hard part: what can go wrong. [Pause]
 
-Computers like it cool. ASHRAE, the engineering body, recommends a range of [Pause] 18 to 27 degrees Celsius. Rest of World and Climate Central found every UAE data centre sits in an area averaging above 27 degrees.
+Computers like it cool. ASHRAE, the engineering body, recommends a range of [Pause] 18 to 27 degrees Celsius. Rest of World, a technology news site, and Climate Central, a climate research group, found every UAE data centre sits in an area averaging above 27 degrees.
 
 [On-Screen Text: ASHRAE range: 18–27°C | Every UAE data centre: area averaging above 27°C]
 
-Cooling needs water. Citing Mordor Intelligence, Rest of World reports the Middle East and Africa's data centre water use rising sharply. In 2025, it was 119 billion litres. [Pause] By 2030, it is projected at more than 426 billion. [Pause] Gulf summers push operators toward evaporative cooling, which uses water to carry heat away. Khazna says it is exploring reuse of treated sewage water. [Pause]
+Cooling needs water. Citing the market research firm Mordor Intelligence, Rest of World reports the Middle East and Africa's data centre water use rising sharply. In 2025, it was 119 billion litres. [Pause] By 2030, it is projected at more than 426 billion. [Pause] Gulf summers push operators toward evaporative cooling, which uses water to carry heat away. Khazna says it is exploring reuse of treated sewage water. [Pause]
 
 Then came the war. [Pause] In March 2026, AWS said two of its UAE facilities were "directly struck" by drones. A strike near a Bahrain facility also caused physical impacts. Fires set off sprinklers, which damaged equipment. [Pause]
 
@@ -92,11 +94,17 @@ Local cloud regions bring two promises. Microsoft describes them as "local data 
 
 [On-Screen Text: Middle East capacity, H1 2026 (JLL): 1.6 GW live | 2.6 GW in development | 13.8 GW planned]
 
-The growth story continues. In its mid-2026 report, JLL put Middle East live capacity at [Pause] 1.6 gigawatts. It counted 2.6 gigawatts in development and 13.8 gigawatts planned. JLL still points to a quadrupling by 2030. It says conflict "stalled major completions," but schemes are "deferred rather than dropped."
+The growth story continues. In its mid-2026 report, JLL put Middle East live capacity at [Pause] 1.6 gigawatts. It counted 2.6 gigawatts in development and 13.8 gigawatts planned. [Pause] JLL still points to a quadrupling by 2030. It says conflict "stalled major completions," but schemes are "deferred rather than dropped."
+
+[Pause]
+
+One more reported fact. After the strikes, AWS advised customers to back up data and consider moving workloads to other regions.
+
+[Pause]
 
 [On-Screen Text: Wissam's view]
 
-This next part is my own view. [DRAFT VIEW: founder to confirm] After twenty-five years in enterprise software across this region, here is what I take from 2026. "In the country" is not the same as "in a safe place." Many leaders treated a local cloud region as the finish line. It is the starting line. [Pause] AWS itself advised customers to back up data and consider moving workloads to other regions. If your systems live in one zone, that is a single point of failure. [Pause] I also think the spread-out, hardened design Reuters described is the right instinct. Distance and redundancy cost less than rebuilding trust. [Pause] The question for every board is simple: if one building goes dark, does your business keep running?
+This next part is my own view. [DRAFT VIEW: founder to confirm] After twenty-five years in enterprise software across this region, here is what I take from 2026. "In the country" is not the same as "in a safe place." Many leaders treated a local cloud region as the finish line. It is the starting line. [Pause] If your systems live in one zone, that is a single point of failure. [Pause] I also think the spread-out, hardened design Reuters described is the right instinct. Distance and redundancy cost less than rebuilding trust. [Pause] The question for every board is simple: if one building goes dark, does your business keep running?
 
 [Section: The bottom line]
 

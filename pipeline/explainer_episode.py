@@ -10,6 +10,7 @@ the usual voice-first phases run. Needs ANTHROPIC_API_KEY."""
 from __future__ import annotations
 
 import json
+import os
 import logging
 import sys
 from datetime import datetime, timezone
@@ -200,6 +201,26 @@ def write_episode(ep_dir: Path, cfg: dict[str, Any], series: str, next_title: st
             log.warning("critic unavailable on the revision: %s", exc)
             break
         problems = problems_for(script, target_words, crit) + structure_problems(script)
+    return _save(ep_dir, script, crit, items, cfg, client, target_words)
+
+
+def rescore(ep_dir: Path, cfg: dict[str, Any], target_words: int, client=None) -> dict[str, Any]:
+    """Scores the script as it stands (hand edits after the founder's notes) without rewriting a word of it:
+    one critic round, the source map and the checks (founder 2026-11-29: change only what was discussed)."""
+    import anthropic
+    from pipeline.scripting.translate import critique_en
+    client = client or anthropic.Anthropic(max_retries=4)
+    script = (ep_dir / "script.md").read_text(encoding="utf-8").rstrip("\n")
+    old = ep_dir / "critique.json"
+    before = json.loads(old.read_text(encoding="utf-8")).get("minimum") if old.exists() else None
+    crit = {**critique_en(script, cfg, client), "before_edits_minimum": before}
+    return _save(ep_dir, script, crit, load_items(ep_dir), cfg, client, target_words)
+
+
+def _save(ep_dir: Path, script: str, crit: Any, items: list[NewsItem], cfg: dict[str, Any], client,
+          target_words: int) -> dict[str, Any]:
+    from pipeline.scripting import source_map as smap_mod
+    model = cfg["scripting"]["model"]
     sents, smap = smap_mod.build(script, items, cfg["scripting"].get("aux_model", model), client, lang="en")
     stats = smap_mod.stats(smap)
     left = problems_for(script, target_words, None) + structure_problems(script)
@@ -230,7 +251,8 @@ def main(series_dir: str, slugs: list[str]) -> int:
         nxt = titles[order[k + 1]] if k + 1 < len(order) else meta.get("after_series", "the next series on the channel")
         ep = next(e for e in eps if e["slug"] == slug)
         target = int(ep.get("minutes", meta.get("minutes", 11)) * cfg["scripting"].get("words_per_minute_en", 150))
-        s = write_episode(d / slug, cfg, meta["title"], nxt, target)
+        s = (rescore(d / slug, cfg, target) if os.environ.get("SCORE_ONLY") == "true"
+             else write_episode(d / slug, cfg, meta["title"], nxt, target))
         print(f"{slug}: {s['words']} words (target {s['target']}), {s['unsourced']} unsourced of {s['claims']} claims, "
               f"critic min {s['critic_min']}, {len(s['open_problems'])} open problem(s)")
     return 0

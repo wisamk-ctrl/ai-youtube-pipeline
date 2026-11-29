@@ -36,7 +36,7 @@ Then, on May 12, 2025, Crown Prince Mohammed bin Salman announced HUMAIN. HUMAIN
 
 [Pause]
 
-His ambition, as he told CNBC: "We want to be the third-largest AI provider in the world, behind the United States and China."
+Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider in the world, behind the United States and China."
 
 [Section: The deal sheet]
 
@@ -100,7 +100,7 @@ On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025. Each sit
 
 [On-Screen Text: NEOM / Oxagon: HUMAIN ~100 MW, due 2028]
 
-On the Red Sea coast, DataVolt plans a 1.5 gigawatt AI campus at Oxagon, in NEOM. HUMAIN agreed to develop about 100 megawatts of the campus's first phase, due in 2028. [Pause] Nebius signed a preliminary framework for up to 50 megawatts. Reuters notes that NEOM plans have been scaled back amid cost overruns.
+On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigawatt AI campus at Oxagon, in NEOM. HUMAIN agreed to develop about 100 megawatts of the campus's first phase, due in 2028. [Pause] Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawatts. Reuters notes that NEOM plans have been scaled back amid cost overruns.
 
 [Pause]
 
@@ -114,11 +114,15 @@ Now the money. HUMAIN doesn't disclose an overall investment target. In November
 
 Debt is arriving too. HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund. Reuters reported HUMAIN hired Goldman Sachs to arrange at least 20 billion riyals more. [Pause] And Fortune says Amin is preparing for a stock market listing, an IPO. He has spoken of listing in Riyadh and New York by 2029. No timetable or size has been announced.
 
+[Pause]
+
 [On-Screen Text: Wissam's view]
 
 This next part is my view, not a reported fact. [DRAFT VIEW: founder to confirm]
 
-After 25 years selling enterprise software across this region, I've learned one thing. A signed partnership is a beginning, not a delivery. [Pause] HUMAIN's deal sheet is genuinely impressive. Few companies line up NVIDIA, AMD, AWS, Qualcomm and Microsoft within eighteen months. But the scorecard that matters is simpler. How many megawatts are energised? How many approved chips are racked and running? Which paying customers are using them? [Pause] Bringing in Aramco and outside lenders tells me the build-out is moving from vision to balance sheet. That's healthy. [Pause] So when you read the next big gigawatt headline, ask the restaurant question. How many chairs are in the room, and who's sitting in them?
+[Pause]
+
+After 25 years selling enterprise software across this region, I've learned one thing. A signed partnership is a beginning, not a delivery. [Pause] HUMAIN's deal sheet is genuinely impressive. Few companies line up NVIDIA, AMD, AWS, Qualcomm and Microsoft within eighteen months. But the scorecard that matters is simpler. How many megawatts are energised? How many approved chips are racked and running? [Pause] Which paying customers are using them? [Pause] Bringing in Aramco and outside lenders tells me the build-out is moving from vision to balance sheet. That's healthy. [Pause] So when you read the next big gigawatt headline, ask the restaurant question. [Pause] How many chairs are in the room, and who's sitting in them?
 
 [Section: Arabic AI and the people problem]
 
@@ -150,7 +154,7 @@ Alvarez & Marsal estimates about [Pause] 12 watts of data centre capacity per pe
 
 [Pause]
 
-S&P expects the two countries together to add about 2 to 3 gigawatts by 2030. It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. 451 Research puts average build costs at about [Pause] $11 million per megawatt in the UAE. In Saudi Arabia, it's about $13 million.
+S&P expects the two countries together to add about two to three gigawatts. [Pause] That's by 2030. It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. 451 Research puts average build costs at about [Pause] $11 million per megawatt in the UAE. In Saudi Arabia, it's about $13 million.
 
 [Pause]
 

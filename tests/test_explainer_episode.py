@@ -66,3 +66,26 @@ def test_research_facts_reach_the_source_map(tmp_path):
     (tmp_path / "research.md").write_text('9. Li says speakers slip "into English" [e-07].\n10. Other [e-08, e-07].\n')
     item = xe.load_items(tmp_path)[0]
     assert 'Research note: Li says speakers slip "into English".' in item.summary and "Research note: Other" in item.summary
+
+
+def test_rescore_scores_the_script_without_rewriting_it(tmp_path, monkeypatch):
+    """Hand edits after the founder's notes are scored as they stand (2026-11-29): no writer call, same words."""
+    (tmp_path / "items.json").write_text("[]")
+    text = "[Section: Opening]\nMy hand-edited line.\n"
+    (tmp_path / "script.md").write_text(text)
+    (tmp_path / "critique.json").write_text(json.dumps({"minimum": 7}))
+
+    class C:
+        class messages:
+            @staticmethod
+            def stream(**kw):
+                raise AssertionError("a re-score must not call the writer")
+    from pipeline.scripting import source_map, translate
+    monkeypatch.setattr(translate, "critique_en", lambda s, cfg, client: {"minimum": 9, "worst_three": [], "defects": []})
+    monkeypatch.setattr(source_map, "build", lambda s, items, model, client, lang="en": ([], None))
+    monkeypatch.setattr(source_map, "stats", lambda m: {"unsourced": 0, "claims": 1})
+    monkeypatch.setattr(source_map, "render_md", lambda s, m, i: "# map")
+    out = xe.rescore(tmp_path, {"scripting": {"model": "m"}}, 100, client=C())
+    assert (tmp_path / "script.md").read_text() == text
+    crit = json.loads((tmp_path / "critique.json").read_text())
+    assert (crit["minimum"], crit["before_edits_minimum"], out["critic_min"]) == (9, 7, 9)

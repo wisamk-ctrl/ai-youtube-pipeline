@@ -16,7 +16,7 @@ A data protection regime is a set of rules on personal data, plus a regulator to
 
 [On-Screen Text: UAE: federal (onshore), DIFC, ADGM]
 
-According to the law firm Stephenson Harwood, those three regimes are the federal mainland, the Dubai International Financial Centre, or DIFC, and Abu Dhabi Global Market, or ADGM.
+The law firm Stephenson Harwood names the three regimes. One is the federal mainland. [Pause] The second is the Dubai International Financial Centre, or DIFC. The third is Abu Dhabi Global Market, or ADGM.
 
 I'm Wissam, and this is AI This Week, AI Explained.
 
@@ -112,6 +112,8 @@ Its mandate includes proposing policies and laws, and setting standards for data
 
 Finally, soft law. The UAE AI Charter was issued in June 2024. It has twelve principles, including safety, algorithmic bias, privacy and human oversight. It is addressed to the public sector, private companies, consumers and developers.
 
+[Pause]
+
 The UAE AI Office's 2022 ethics guidelines set eight principles. They say plainly: "The guidelines are non-binding."
 
 [Pause]
@@ -123,6 +125,8 @@ Now to the financial free zones, where AI rules get specific.
 [On-Screen Text: DIFC Regulation 10 — AI and personal data]
 
 The DIFC's Regulation 10 was enacted in September 2023. It covers personal data processed by "autonomous and semi-autonomous systems." In plain words, AI.
+
+[Pause]
 
 According to Stephenson Harwood, it moved to full enforcement from January 2026.
 
@@ -206,7 +210,7 @@ Back to our passport. Saudi Arabia also asks why the passenger is travelling. Da
 
 [Pause]
 
-On AI, SDAIA's 2023 ethics principles set seven principles and four risk levels.
+On AI, SDAIA published ethics principles in 2023. They set seven principles. [Pause] They also sort AI into four risk levels.
 
 [On-Screen Text: SDAIA: four AI risk levels]
 
@@ -274,7 +278,7 @@ Three things to remember.
 
 One: there is no single Gulf AI law. Several data regimes apply, and in the UAE, where your company sits decides which one.
 
-Two: the binding AI-specific rules are in the DIFC, and in the central bank guidance. Most other AI ethics documents are voluntary.
+Two: the most detailed AI rules sit in the DIFC's Regulation 10, and in central bank guidance for banks. Most other AI ethics documents are voluntary.
 
 [Pause]
 

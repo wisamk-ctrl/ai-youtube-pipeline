@@ -1,6 +1,6 @@
 [On-Screen Text: One chairman. Three seats.]
 
-One man chairs Abu Dhabi's AI council, the AI company G42, and the AI investment company MGX. [Pause] By the end, you'll have a map of the UAE's AI system: who sets the rules, who holds the money, who builds, and where America fits.
+One man chairs Abu Dhabi's AI council, the AI company G42, and the AI investment company MGX. [Pause] By the end, you'll have a map of the UAE's AI system. Who sets the rules, who holds the money, who builds, and where America fits.
 
 [Section: Two layers of government]
 
@@ -38,7 +38,7 @@ Next, the builder. G42 is less one company than a family of them. [Pause]
 
 Fortune reports that G42 was founded in 2018. It describes Sheikh Tahnoon, the UAE's national security adviser, as its chair and controlling shareholder. [Pause]
 
-G42 lists its investors as Mubadala, Silver Lake, Microsoft and the Dalio Family Office. In November 2025, Abu Dhabi's Media Office called Microsoft a "minority shareholder". Microsoft's Brad Smith sits on G42's board.
+G42 lists four investors. Mubadala, Abu Dhabi's state investment fund. Silver Lake, an American technology investor. [Pause] Microsoft. And the Dalio Family Office, the investment office of the American investor Ray Dalio's family. In November 2025, Abu Dhabi's Media Office called Microsoft a "minority shareholder". Microsoft's Brad Smith sits on G42's board.
 
 G42 calls itself a "neocloud", a new kind of cloud provider built specifically to rent out AI computing. [Pause]
 
@@ -74,7 +74,7 @@ Sheikh Tahnoon chairs MGX, and Khaldoon Al Mubarak is vice-chair. [Pause]
 
 Mubadala itself is large. It reports [Pause] 1.2 trillion dirhams in assets under management for 2024. That's a portfolio of 330 billion dollars. [Pause]
 
-Mubadala says MGX has invested in OpenAI, Anthropic and Databricks. MGX also helped set up the AI Infrastructure Partnership, or AIP, in September 2024. Partners include BlackRock, its unit GIP, Microsoft and NVIDIA.
+Mubadala says MGX has invested in OpenAI, Anthropic and Databricks. MGX also helped set up the AI Infrastructure Partnership, or AIP, in September 2024. Partners include the American asset manager BlackRock, its infrastructure arm Global Infrastructure Partners, Microsoft and NVIDIA.
 
 [On-Screen Text: AIP target: USD 30B equity | up to USD 100B with debt]
 
@@ -96,7 +96,7 @@ Its applied research arm, the Technology Innovation Institute, built Falcon. Fal
 
 Then there's MBZUAI, set up in 2019 in Masdar City. It calls itself the world's first graduate-level, research-based AI university. Its first cohort arrived in January 2021. That group had 78 students from 29 countries. Since February 2025, Khaldoon Al Mubarak has chaired its board.
 
-How does this all fit? [Pause] Picture a family-run airline group. The board, the AIATC, sets strategy. The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad. The operating airline, G42 with Core42, Khazna and Presight, flies the routes. [Pause] The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts. And the same few people sit on every board, so decisions move fast.
+How does this all fit? [Pause] Picture a family-run airline group. The board, the AIATC, sets strategy. The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad. The operating airline is G42, with its companies Core42, Khazna and Presight. It flies the routes. [Pause] The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts. And several of the same people sit on more than one of these boards.
 
 [Section: Dubai's lane]
 
@@ -138,7 +138,7 @@ According to Bloomberg, the US Commerce Department then approved chip sales to G
 
 [On-Screen Text: UAE–US AI Campus | 5GW | Stargate UAE 1GW]
 
-In May 2025, a 5-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. G42 builds it. Its computing is reserved for US hyperscalers, the giant cloud providers, and approved partners. In return, the White House says the UAE committed to back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
+In May 2025, a 5-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. G42 builds it. Its computing is reserved for US hyperscalers, the giant cloud providers, and approved partners. In return, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
 
 Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips. OpenAI calls it its first "OpenAI for Countries" partnership. Reuters puts the first phase at [Pause] 30 billion dollars. [Pause]
 

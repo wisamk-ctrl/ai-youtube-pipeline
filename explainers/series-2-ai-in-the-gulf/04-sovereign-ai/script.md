@@ -44,6 +44,8 @@ That is why the think tanks treat sovereignty as a spectrum, not an on-off switc
 
 The Tony Blair Institute says it "is about strategic agency, not self-sufficiency." A Gulf critic, Muhanad Seloom, offers the sharpest test. Sovereignty, he writes, is "the capacity to make consequential choices without another party's permission."
 
+[Pause]
+
 [Section: Why every country wants it]
 
 So why is everyone chasing it?
@@ -62,7 +64,7 @@ The Tony Blair Institute said in early 2026 that the US and China control more t
 
 [On-Screen Text: NVIDIA GPUs in 52% of tracked AI projects (Carnegie, citing CNAS)]
 
-And Carnegie, citing a report by CNAS, a Washington security think tank, says NVIDIA alone supplied the chips for fifty-two per cent of tracked AI infrastructure projects worldwide.
+Carnegie cites a report by CNAS, a Washington security think tank. It says NVIDIA alone supplied the chips for fifty-two per cent of tracked AI infrastructure projects worldwide.
 
 [Pause]
 
@@ -71,6 +73,8 @@ Language matters too. NVIDIA argues that local models trained on local data can 
 [Pause]
 
 The Gulf also has a natural edge. The Tony Blair Institute names the UAE and Saudi Arabia among countries with structural energy advantages for AI. AI runs on electricity, and lots of it.
+
+[Pause]
 
 [Section: Three Gulf playbooks]
 
@@ -90,7 +94,7 @@ In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. A gigaw
 
 [Pause]
 
-Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle. In May 2025, G42 said it expected the first 200 megawatts to go live in 2026.
+Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle. G42 said it expected the first 200 megawatts to go live in 2026.
 
 [Pause]
 
@@ -114,7 +118,9 @@ Qatar started later. Middle East AI News wrote that it "has been slower to inves
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure partnership (Dec 2025)]
 
-That same month, Brookfield and Qai announced a twenty-billion-dollar AI infrastructure joint venture. Qatar's own Arabic model, Fanar, launched in December 2024. It was trained on 1.3 trillion tokens, small chunks of text, and forty per cent of them were Arabic.
+That same month, Brookfield and Qai announced a twenty-billion-dollar AI infrastructure joint venture. [Pause] Qatar's own Arabic model, Fanar, launched in December 2024. It was trained on 1.3 trillion tokens, small chunks of text, and forty per cent of them were Arabic.
+
+[Pause]
 
 [Section: The gatekeeper: US export controls]
 
@@ -132,7 +138,7 @@ It never took effect. In May 2025, the Commerce Department told officials not to
 
 [On-Screen Text: Up to 35,000 GB300 systems each for HUMAIN and G42 (Nov 2025)]
 
-In November 2025, the data-centre trade publication DCD reported, citing the Wall Street Journal, that the US approved up to 35,000 GB300 systems each for HUMAIN and G42. Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
+In November 2025, the data-centre trade publication DCD carried a Wall Street Journal report. It said the US approved up to 35,000 GB300 systems each for HUMAIN and G42. Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
 
 [Pause]
 
@@ -142,17 +148,21 @@ In July 2026, the US upgraded the UAE's export status, citing its Major Defense 
 
 [On-Screen Text: G42 / Core42 approval deadline: 6 April 2027 (under the July 2026 rule)]
 
-Then, in November 2026, a new US rule formally rescinded the Diffusion Rule. Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms. According to EY, the UAE gets a licence requirement with a presumption of approval, plus its approved-entity carve-out.
+Then, in November 2026, a new US rule formally rescinded the Diffusion Rule. Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms. According to EY, the UAE still needs a licence, but approval is presumed. And its approved companies keep their exemption.
 
 [Pause]
 
 The Tony Blair Institute sums up the bargain. The UAE gets "secure access to US frontier compute by accepting export controls and limits on Chinese collaboration."
+
+[Pause]
 
 [Section: Sovereign, or rented?]
 
 Finally, the hard question: is this sovereignty at all?
 
 Brookings warns that sovereign AI can become "a vehicle for protectionism," fragmented standards, and "stranded public investment." It also warns it can become a tool of "digital authoritarianism."
+
+[Pause]
 
 The IISS, a London defence think tank, says Gulf AI deals create dependencies on the United States that "contradict these autonomy claims." Carnegie says the UAE's turn away from China has deepened its reliance on Washington "in lieu of Beijing."
 
@@ -186,11 +196,11 @@ This part is my view, from twenty-five years selling software across this region
 
 [Pause]
 
-On chips and frontier models, the honest answer for the Gulf today is dependence. But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts.
+On chips and frontier models, the honest answer for the Gulf today is dependence. But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts. That's my view.
 
 [Pause]
 
-That is what Brookings, Carnegie and the Tony Blair Institute all call "managed interdependence." Own what's critical. Steer the rest. Depend, but with more than one door.
+Back to the reporting. Brookings, Carnegie and the Tony Blair Institute all describe the goal as "managed interdependence." [Pause] Own what's critical. Steer the rest. Depend, but with more than one door.
 
 [Section: The bottom line]
 

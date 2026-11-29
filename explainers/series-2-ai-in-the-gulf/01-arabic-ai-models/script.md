@@ -8,9 +8,13 @@ Let's start with why Arabic is so hard for AI in the first place. [Pause]
 
 The first problem is data. Large language models, the systems behind chatbots, learn by reading enormous amounts of text. The model makers put Arabic speakers at more than [Pause] 400 million. Yet the web offers little Arabic text to learn from. [Pause] Preslav Nakov of MBZUAI, Abu Dhabi's AI university, says Arabic "has long been underserved in AI development due to limited high-quality data."
 
+[Pause]
+
 I'm Wissam, and this is AI This Week, AI Explained.
 
-The second problem is that there is no single Arabic. Modern Standard Arabic, or MSA, is the formal language. TII, Abu Dhabi's Technology Innovation Institute, says it is used mainly in writing, education and news. [Pause] Everyday conversation happens in regional dialects. Those dialects are underrepresented in training data. TII puts it well. A model trained mainly on MSA "may understand every word of an Emirati sentence while still missing its intended meaning."
+[Pause]
+
+The second problem is that there is no single Arabic. Modern Standard Arabic, or MSA, is the formal language. TII, Abu Dhabi's Technology Innovation Institute, says it is used mainly in writing, education and news. [Pause] Everyday conversation happens in regional dialects. Those dialects are underrepresented in training data. [Pause] In TII's words, a model trained mainly on MSA "may understand every word of an Emirati sentence while still missing its intended meaning."
 
 [On-Screen Text: MSA at the centre | Gulf · Levantine · Egyptian · North African]
 
@@ -20,7 +24,7 @@ Fourth, and hardest, is tokenisation. A token is a small piece of text: a word, 
 
 Here's an illustration, not a measurement. Picture a cashier who only stocks big banknotes in one currency. Pay in English, and the bill is settled in a few big notes. [Pause] Pay in Arabic, and the cashier counts it out in small coins. More pieces, more time, more cost. [Pause] And less fits in the till. That till is the context window, meaning how much text a model can hold at once.
 
-Spelling matters too. One study normalised Arabic spelling variation, such as the different forms of Alif. That cut tokens per word by [Pause] 18 percent.
+Spelling matters too. One study normalised Arabic spelling variation, such as the different ways of writing Alif, the first letter of the Arabic alphabet. That cut tokens per word by [Pause] 18 percent.
 
 [On-Screen Text: Normalising spelling: 1.35 → 1.199 tokens per word (AraToken)]
 
@@ -32,7 +36,7 @@ Last, measurement. A benchmark is a standard test for models. [Pause] The organi
 
 Now to Abu Dhabi, where two teams took two different roads. [Pause]
 
-Jais came first. On [Pause] 30 August 2023, Inception released it as open source. Inception is part of G42, an Abu Dhabi AI group. It worked with MBZUAI and with Cerebras, an American AI chipmaker. [Pause] Jais had 13 billion parameters. Parameters are the internal settings a model learns, roughly a measure of its size. It was trained on 116 billion Arabic tokens and 279 billion English tokens. [Pause] Jais is named after the UAE's highest peak. Early users named at launch included ADNOC, Etihad Airways and First Abu Dhabi Bank.
+Jais came first. On [Pause] 30 August 2023, Inception released it as open source. Inception is part of G42, an Abu Dhabi AI group. Inception built Jais with MBZUAI and with Cerebras, an American AI chipmaker. [Pause] Jais had 13 billion parameters. Parameters are the internal settings a model learns, roughly a measure of its size. It was trained on 116 billion Arabic tokens and 279 billion English tokens. [Pause] Jais is named after the UAE's highest peak. Early users named at launch included ADNOC, Etihad Airways and First Abu Dhabi Bank.
 
 [On-Screen Text: Jais 13B, 30 August 2023, Inception (G42), MBZUAI, Cerebras]
 
@@ -46,7 +50,7 @@ On AraGen, an Arabic benchmark, the large Jais 2 scores about [Pause] 71 percent
 
 Jais 3 arrived in October 2026, as a fleet of six open models. The smallest has 900 million parameters. The largest has [Pause] 375 billion. [Pause] It is built on K2 Horizon, MBZUAI's fully open model fleet. Every Jais 3 model has a context window of 512,000 tokens. MBZUAI calls that the longest of any Arabic-native model. [Pause] There's also Jais Speech, which transcribes dialects spoken across 19 Arab countries.
 
-Falcon took a different road. TII launched Falcon Arabic in May 2025, built on its Falcon 3 model with seven billion parameters. [Pause] It was trained on native Arabic data, not translations. TII says it matches models up to 10 times its size.
+Falcon took a different road. TII launched Falcon Arabic in May 2025. It is built on Falcon 3, a model with seven billion parameters. [Pause] It was trained on native Arabic data, not translations. TII says it matches models up to 10 times its size.
 
 Falcon-H1 Arabic followed in January 2026, with up to 34 billion parameters. [Pause] It uses a hybrid architecture, combining two model designs called Mamba and Transformer. TII says its context of 256,000 tokens equals roughly 100,000 words. [Pause] On the Open Arabic LLM Leaderboard, TII says its largest model beats bigger rival open models, including Qwen and Llama.
 
@@ -86,11 +90,11 @@ Fanar is built by QCRI, Qatar's national computing research institute, at Hamad 
 
 Fanar is a platform, not just a model. It includes an Islamic retrieval system for religious questions. Retrieval means the system looks things up in trusted sources before answering. [Pause] A second retrieval system, "Recency RAG", handles current events.
 
-Fanar 2.0 came in March 2026. Fanar's core model builds on Google's open Gemma 3. [Pause] QCRI says it used eight times fewer pretraining tokens than Fanar 1.0. Yet on ArabicMMLU, a knowledge test, the model card reports a rise from [Pause] 67.35 to 74.67 percent. Quality over quantity. [Pause] The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content, and FanarGuard, a safety filter.
+Fanar 2.0 came in March 2026. Fanar's core model builds on Google's open Gemma 3. [Pause] QCRI says it used eight times fewer pretraining tokens than Fanar 1.0. Yet on ArabicMMLU, a knowledge test, the model card reports a rise from [Pause] 67.35 to 74.67 percent. [Pause] The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content, and FanarGuard, a safety filter.
 
 [On-Screen Text: Fanar-2-27B (from Gemma-3-27B): ArabicMMLU 67.35% → 74.67% | Apache 2.0]
 
-Back in Abu Dhabi, MBZUAI and G42 built K2 Think, a reasoning model released in September 2025. It's not Arabic-specific. [Pause] Its makers say it matches or beats much larger models. Its successor, K2 Think V2, is described by MBZUAI as fully open, from pre-training through post-training.
+Back in Abu Dhabi, MBZUAI and G42 built K2 Think, a reasoning model released in September 2025. It's not Arabic-specific. [Pause] Its makers say it matches or beats much larger models. Its successor, K2 Think V2, is described by MBZUAI as fully open at every stage of its training.
 
 [Pause]
 

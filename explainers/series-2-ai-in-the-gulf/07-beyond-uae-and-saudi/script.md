@@ -22,7 +22,7 @@ According to PwC, Qatar aims to become a leading regional AI hub by 2030. In May
 
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
-It was worth QR 9 billion. He also cited a billion-dollar fund for regional entrepreneurs.
+It was worth nine billion Qatari riyals. He also cited a billion-dollar fund for regional entrepreneurs.
 
 [Pause]
 
@@ -32,11 +32,11 @@ Then the money got bigger. In December 2025, Brookfield and Qai announced a join
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure venture (Dec 2025)]
 
-The venture is worth 20 billion dollars, covering Qatar and some international markets. AI infrastructure means the data centres behind AI. It also means compute, which is simply processing power.
+The venture covers Qatar and some international markets. Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East. [Pause] AI infrastructure means the data centres behind AI. It also means compute, which is simply processing power.
 
 [Pause]
 
-Most of that power comes from GPUs, specialised chips that do the heavy maths of AI. Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East.
+Most of that power comes from GPUs, specialised chips that do the heavy maths of AI.
 
 [Pause]
 
@@ -78,6 +78,8 @@ So Qatar does two things at once. Picture a country opening a restaurant. Rentin
 
 Writing your own recipe book, in your own dialect, takes longer. But the menu tastes like home, and the recipes stay in the family. Qatar is doing both.
 
+[Pause]
+
 [Section: Kuwait, Bahrain, Oman: three playbooks]
 
 Next, three smaller Gulf states, each with a different playbook.
@@ -90,7 +92,7 @@ Under the deal, government employees are to get Microsoft 365 Copilot, an AI ass
 
 [Pause]
 
-Kuwait's wealth fund also looks abroad. In June 2025, DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. It would join the AI Infrastructure Partnership. That partnership was founded by the investment firms BlackRock and MGX, together with Microsoft.
+Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. It would join the AI Infrastructure Partnership. That partnership was founded by the investment firms BlackRock and MGX, together with Microsoft.
 
 [Pause]
 
@@ -210,6 +212,10 @@ Kumru, from the startup VNGRS, has 7.4 billion parameters. It runs on a consumer
 
 HAVELSAN, a Turkish defence-technology company, has a platform called MAIN. It contains a 9-billion-parameter Turkish-focused model. And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers.
 
+[Pause]
+
+Why does this matter for the region? Türkiye is choosing to build its own models, not only rent them. It is the same choice Qatar faces.
+
 [Section: Morocco and the scorecard]
 
 Finally, Morocco, and then the scorecard.
@@ -218,7 +224,7 @@ Finally, Morocco, and then the scorecard.
 
 [On-Screen Text: Morocco AI 2030: MAD 100bn (~$10bn) added to GDP]
 
-Morocco wants AI to add 100 billion dirhams to GDP by 2030. That's about 10 billion dollars. It also targets 50,000 jobs and 200,000 trained and certified AI talents.
+Morocco wants AI to add 100 billion dirhams to GDP by 2030. That's about 10 billion dollars. It also targets 50,000 jobs and 200,000 people trained and certified in AI.
 
 [Pause]
 
@@ -242,7 +248,7 @@ This next part is my own view. In my years across this region, I've learned that
 
 [Pause]
 
-On models, I don't think it's either-or. Renting a global cloud gets you moving quickly. A national model earns its place when it understands how people actually speak, and when sensitive data must stay home. But it only matters if ministries and companies use it every day. So if I sat with a leader in Kuwait, Muscat or Cairo, I'd ask one question. What will actually run on this, and who will measure it? That's my view. I'd like to hear yours.
+On models, I don't think it's either-or. Renting a global cloud gets you moving quickly. A national model earns its place when it understands how people actually speak, and when sensitive data must stay home. [Pause] But it only matters if ministries and companies use it every day. So if I sat with a leader in Kuwait, Muscat or Cairo, I'd ask one question. [Pause] What will actually run on this, and who will measure it? That's my view. I'd like to hear yours.
 
 [Section: The bottom line]
 
