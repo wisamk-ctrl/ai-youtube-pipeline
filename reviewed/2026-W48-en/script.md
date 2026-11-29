@@ -19,6 +19,9 @@ Coming up after that: Trump's data center tax, and the NVIDIA CEO getting his jo
 
 [Pause]
 
+[Face]
+Hi, I'm Wissam Kishek. I've spent 25 years in enterprise software across the Middle East, Turkey and Africa, and this is AI This Week.
+
 [Pause 2s]
 
 [Section: Mira: the UAE Government's Agent]
@@ -116,6 +119,7 @@ This episode's theme: AI is moving into big deals and public services, and US ch
 
 Before we go on: what's next is my opinion, not news.
 
+[Face]
 I think Mira is a fantastic initiative. The UAE's Minister of Cabinet Affairs, Mohammad Al Gergawi, calls it the first government assistant designed to work for all citizens and residents.
 
 [Pause]
@@ -244,7 +248,7 @@ Both readings land on the same point.
 [Visual: stock document signing contract]
 Security and compliance credentials are now part of the product itself, not a piece of paper next to it.
 
-[Visual: motion proof of protection]
+[Face]
 And whoever can prove the chips and the data are protected may be the one who gets the capacity.
 
 [Visual: stock data centre hall, rows of servers in cool light]
@@ -266,7 +270,7 @@ And the question for your cloud or data center provider: if a tax or a new expor
 
 [Pause]
 
-[Visual: motion washington policy]
+[Visual: title What Congress does next]
 We're watching whether the threat turns into an actual proposal.
 
 And how Congress will handle AI rules once the Democrats take over in January.
@@ -354,7 +358,7 @@ We're watching the congressional investigations, and any confirmed move by the S
 
 [Section: Who's Renting the Chips?]
 
-[Visual: motion chip supply]
+[Visual: title Who's renting the chips?]
 So, what's the other story from that same world?
 
 [Pause]
@@ -455,7 +459,7 @@ And analysts at JPMorgan linked it to growing demand for AI sovereignty.
 [Visual: title The company that put Claude in its tool]
 And the link to the previous story: Zscaler is the very company that put Anthropic's model inside its tool.
 
-[Visual: motion companies in the Gulf]
+[Face]
 So what changes for companies here?
 
 [Pause]
@@ -481,7 +485,7 @@ Radar of the week: three quick stories.
 [Visual: source 9879043dd6]
 First: according to Asharq Al-Awsat, the US has blacklisted a cloud company called Megaspeed.
 
-[Visual: motion cloud chips]
+[Visual: title Chip rules reach the cloud companies]
 Why watch it? Because chip restrictions are now reaching the cloud companies themselves.
 
 [Visual: source b519d3021e]
@@ -531,7 +535,7 @@ Three: relying on a single chip supplier is now a governance risk, not just a pr
 
 [Pause]
 
-[Visual: motion thread of the week]
+[Face]
 And the thread tying them together: AI is moving into deals and public services, and the ground under it is shifting from Washington.
 
 What are we watching? Which services are in Mira's first batch, whether the tax threat becomes an actual proposal, and where the NVIDIA investigations go.
@@ -550,9 +554,6 @@ The bottom line: whoever knows their data and their suppliers well will be bette
 
 [Visual: title Next week: GITEX Dubai]
 Next week, it's GITEX in Dubai, and we'll cover its biggest announcements.
-
-[Visual: motion enterprise software]
-I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
 
 [Face]
 If this episode was useful, give it a like, subscribe to the channel, and tell us what you think.
