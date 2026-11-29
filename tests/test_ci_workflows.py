@@ -220,3 +220,15 @@ def test_only_the_published_version_is_rendered_in_4k():
     import yaml
     from pathlib import Path
     assert yaml.safe_load(Path("config/settings.yaml").read_text(encoding="utf-8"))["post"]["upload_height"] == 0
+
+
+def test_a_draft_render_is_an_input_and_reaches_the_pipeline():
+    """Founder 2026-11-29: a first listen at 720p with no paid presenter clips, before the full render."""
+    import yaml
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    wf = yaml.safe_load((root / ".github/workflows/weekly.yml").read_text(encoding="utf-8"))
+    assert wf[True]["workflow_dispatch"]["inputs"]["draft"]["type"] == "boolean"
+    assert "DRAFT: ${{ inputs.draft" in (root / ".github/workflows/weekly.yml").read_text(encoding="utf-8")
+    src = (root / "run_pipeline.py").read_text(encoding="utf-8")
+    assert 'os.environ.get("DRAFT")' in src and '"auto_faces"] = False' in src and "require_face=False" in src

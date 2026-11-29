@@ -62,6 +62,10 @@ on:
         description: "Render timing test: the output is saved as test-week-<week> (never the week's own artifact), nothing is reported, chained, previewed or alerted"
         type: boolean
         default: false
+      draft:
+        description: "assemble only: a first listen at low cost: 1280x720, voice and visuals, no paid presenter clips (founder 2026-11-29)"
+        type: boolean
+        default: false
       final4k:
         description: "assemble only: the publish render, natively in 4K (3840x2160), then publish (founder 2026-11-29: 4K only for the version that goes out; previews stay 1080p)"
         type: boolean
@@ -420,6 +424,7 @@ jobs:
           PUBLISH_AGAIN: ${{ inputs.publish_again && '1' || '' }}   # youtube_upload.run_publish: a second upload of a week
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }} # stock footage; without a key, stock shots become branded backdrops
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          DRAFT: ${{ inputs.draft && '1' || '' }}        # run_pipeline.py: 720p, no presenter clips
           FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail

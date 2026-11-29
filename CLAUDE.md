@@ -43,3 +43,6 @@ which the writer, reviewer and critic read on every run).
 - `python -m pytest -q tests`
 - `python run_pipeline.py <phase> --week <week>` (phases: ingest script polish score direct video import post voicepack assemble publish all)
 - Secrets: ANTHROPIC_API_KEY, YOUTUBE_API_KEY, HEYGEN_API_KEY, PIXABAY_API_KEY (stock footage), Google OAuth for publishing.
+- **Draft first (founder 2026-11-29).** A new video is first rendered as a draft (`weekly.yml` input `draft`, `DRAFT`):
+  1280x720, voice and visuals, no paid presenter clips. The founder listens and gives notes; face clips and the full
+  size come only once the words are settled. Explainer episodes render from `reviewed/2026-s<series>e<nn>-<slug>-en/`.
