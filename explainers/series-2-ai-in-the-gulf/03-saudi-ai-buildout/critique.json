@@ -1,74 +1,68 @@
 {
   "scores": {
-    "hook": 8,
+    "hook": 9,
     "clarity": 9,
-    "pacing": 10,
+    "pacing": 9,
     "flow": 10,
     "arabic": 10,
     "value": 9
   },
-  "minimum": 8,
-  "verdict": "The reporting is solid and well paced, but fix the missing host intro after the hook, remove the stray mid-section introduction, and explain the two analyst firms before we record.",
+  "minimum": 9,
+  "verdict": "Tight, well-sourced and listenable, but fix the greeting placement, add a breath in the SDAIA run, give the strategy section a 'why it matters' line, and get the founder to sign off the draft view before we record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduction missing right after the cold-open hook",
-      "quote": "from AI that's plugged in. [Pause 2s] [Section: From strategy"
-    },
-    {
-      "axis": "hook",
-      "severity": "major",
-      "rule": "Host introduces himself outside the cold open",
-      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
-    },
-    {
-      "axis": "hook",
-      "severity": "minor",
-      "rule": "Hook exceeds 45 words",
-      "quote": "By the end, you'll know how to tell AI"
+      "rule": "Greeting comes before the first story; must be one sentence, at most 20 words",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unfamiliar company name with no few-word explanation",
-      "quote": "451 Research puts average build costs at about"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "open in the second quarter of 2026 with 100 megawatts"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unfamiliar company name with no few-word explanation",
-      "quote": "Alvarez & Marsal estimates about [Pause] 12 watts"
+      "rule": "Unknown name with no few-word explanation",
+      "quote": "plans a 1.5 gigawatt AI campus at Oxagon, in NEOM"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "SDAIA has three arms. One is the National Center for AI"
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Personal view outside the labelled 'Wissam's view' segment",
-      "quote": "Judge it by chairs in the room, not bookings."
+      "rule": "Story only reads the source, with no analysis",
+      "quote": "In July 2020, the National Strategy for Data and AI was approved."
     }
   ],
   "worst_three": [
     {
-      "where": "from AI that's plugged in",
-      "problem": "After the hook the listener never learns who is talking or what show this is until mid-section, so the opening feels headless.",
-      "fix": "Right after the hook and [Pause 2s], insert: \"Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.\" Also trim the hook to 45 words or fewer, e.g. cut it to: \"By the end, you'll know planned AI from plugged-in AI.\""
+      "where": "Hi everyone, welcome to AI",
+      "problem": "Right after the hook, the listener gets three sentences of greeting and CV before any story facts, so the momentum from the 600,000-chip hook stalls.",
+      "fix": "Move the greeting after the first story's opening facts and cut it to one sentence of 20 words or fewer, e.g. 'I'm Wissam Kishek, and this is AI This Week, where we separate AI plans from AI reality.' The 25-years line can stay in the labelled 'Wissam's view' segment, where it already appears."
     },
     {
-      "where": "I'm Wissam, and this is",
-      "problem": "The host introduces himself in the middle of the SDAIA explanation, which breaks the story and repeats the greeting the rule places after the hook.",
-      "fix": "Delete \"I'm Wissam, and this is AI This Week, AI Explained.\" from the section. Run straight on: \"...reports directly to the Prime Minister. [Pause] SDAIA has three arms.\""
+      "where": "Let's start with how the",
+      "problem": "About 85 words of names, acronyms and dates run with no breath, so a phone listener loses SDAIA and NCAI before being told to remember them.",
+      "fix": "Insert [Pause] after 'reports directly to the Prime Minister.' and again after 'Remember that name; it matters later.' That splits the run into chunks of about 42, 20 and 23 words."
     },
     {
-      "where": "451 Research puts average build",
-      "problem": "Non-specialists don't know who 451 Research or Alvarez & Marsal are, so the cost and capacity figures land without credibility.",
-      "fix": "Rewrite as \"451 Research, a tech-industry analysis firm, puts average build costs...\" and \"Alvarez & Marsal, a global consulting firm, estimates about [Pause] 12 watts...\""
+      "where": "In July 2020, the National",
+      "problem": "The strategy section lists bodies, dates and targets but never says why they matter, so it sounds like a reading of SDAIA's website.",
+      "fix": "After the 2030 targets, add one analysis line, e.g. 'Why does this matter? Saudi Arabia built the policy and the people pipeline first, and HUMAIN is the vehicle meant to turn those targets into hardware.' Then add one regional beat on what this means for the Gulf."
     }
   ],
   "samples": [
     {
-      "hook": 8,
+      "hook": 9,
       "clarity": 9,
-      "pacing": 10,
+      "pacing": 9,
       "flow": 10,
       "arabic": 10,
       "value": 9
@@ -76,5 +70,5 @@
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 7
+  "before_edits_minimum": 8
 }

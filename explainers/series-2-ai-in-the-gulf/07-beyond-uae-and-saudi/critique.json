@@ -2,73 +2,55 @@
   "scores": {
     "hook": 9,
     "clarity": 9,
-    "pacing": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
     "value": 9
   },
   "minimum": 9,
-  "verdict": "Clean, well-explained English that's nearly ready; fix the misplaced host intro, give the Kuwait–Bahrain–Oman and Egypt–Jordan sections a 'what it means for us' beat, add one pause, and we record.",
+  "verdict": "Clean, well-paced and well-sourced. Move the intro after the Qatar story, give Morocco a real 'why it matters' line, and explain Mistral, then record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduction missing right after the cold-open hook",
-      "quote": "By the end, you'll know what each of them is really betting on."
-    },
-    {
-      "axis": "hook",
-      "severity": "major",
-      "rule": "Greeting or host intro placed outside the cold open",
-      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
+      "rule": "Greeting comes before the first story's facts; also exceeds 20 words",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Name a non-specialist won't know, left unexplained",
-      "quote": "understands Darija, Moroccan spoken Arabic, and Amazigh"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Now to Egypt and Jordan, where the story is people and delivery."
+      "rule": "Unfamiliar company name with no few-word explanation",
+      "quote": "Named partners include Mistral AI, Oracle, Nokia and Orange Business."
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Story has no regional-lens beat; it only reads the source",
-      "quote": "Next, three smaller Gulf states, each with a different playbook."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Story has no regional-lens beat; it only reads the source",
-      "quote": "Now to Egypt and Jordan, where the story is people and delivery."
+      "rule": "Story with no regional-lens beat or analysis",
+      "quote": "Morocco plans close to a gigawatt of data-centre capacity."
     }
   ],
   "worst_three": [
     {
-      "where": "really betting on. [Pause 2s]",
-      "problem": "The listener hears the host introduce himself in the middle of the Qatar facts, which breaks the story, and they never hear the standard introduction after the hook.",
-      "fix": "Insert the standard intro right after the hook and before [Pause 2s]: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.' Delete 'I'm Wissam, and this is AI This Week, AI Explained.' from the Qatar section."
+      "where": "Hi everyone, welcome to AI",
+      "problem": "The listener is pulled out of the Qatar story by a 25-word introduction before any of the story's facts arrive.",
+      "fix": "Move the greeting to after the Qatar segment and cut it to 20 words or fewer: 'I'm Wissam Kishek, and this is AI This Week. Twenty-five years in enterprise software across this region.' Open the Qatar section straight after the hook's [Pause 2s]."
     },
     {
-      "where": "three smaller Gulf states, each",
-      "problem": "Kuwait, Bahrain and Oman arrive as a list of dates and decrees, and the listener never hears why any of it matters for the region. Egypt and Jordan have the same gap.",
-      "fix": "End the Kuwait–Bahrain–Oman section with a spoken switch and a regional-lens beat, for example: '[Pause] So what does this mean for the region? Kuwait rents Microsoft's cloud, Bahrain writes the rules, and Oman builds its own pieces. For a Gulf company, that means three very different rulebooks and partners next door.' Add a similar beat after Jordan, for example: 'For the region, Egypt brings scale in people, and Jordan shows how to publish progress, which few governments do.'"
+      "where": "Finally, Morocco, and then the scorecard",
+      "problem": "Morocco gets numbers and partners but no line on what this means for the Gulf and the wider region, so the story feels read out rather than analysed.",
+      "fix": "Before 'So, the scorecard', add a spoken bridge and a regional beat: 'Why does this matter for the region? Morocco is pitching cheap renewable power as its edge, which puts it in direct competition with Gulf data-centre hubs for the same AI customers.' Keep it to the facts already reported."
     },
     {
-      "where": "Now to Egypt and Jordan",
-      "problem": "From the Oman decree through Egypt's strategy, the listener gets about 75 words with no breath, as figures pile up across a section change.",
-      "fix": "Add [Pause] after 'It is aimed at semiconductors, robotics, AI and startups.' Add another [Pause] after 'covering 2025 to 2030.' so the section opening and the strategy figures each get space. Also explain Amazigh: 'and Amazigh, the Berber language spoken across North Africa.'"
+      "where": "Named partners include Mistral AI",
+      "problem": "A non-specialist won't know Mistral AI, and it sits in a list alongside household names, so it slips past without meaning.",
+      "fix": "Rewrite as: 'Named partners include Mistral AI, a French maker of AI models, plus Oracle, Nokia and Orange Business.'"
     }
   ],
   "samples": [
     {
       "hook": 9,
       "clarity": 9,
-      "pacing": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
       "value": 9
@@ -76,5 +58,5 @@
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 9
 }

@@ -2,85 +2,67 @@
   "scores": {
     "hook": 9,
     "clarity": 9,
-    "pacing": 10,
+    "pacing": 9,
     "flow": 10,
-    "arabic": 9,
-    "value": 10
+    "arabic": 10,
+    "value": 9
   },
   "minimum": 9,
-  "verdict": "Tight, well-paced and well-sourced explainer; fix the missing host intro, cut the stray mid-segment 'I'm Wissam', and explain two unfamiliar company names before we record.",
+  "verdict": "A tight, well-signposted explainer that needs one more pause in the money section, a shorter greeting after the first facts, and a single 'what this means' line in the opening section before we record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduction must come right after the hook",
-      "quote": "Who sets the rules, who holds the money, who builds"
-    },
-    {
-      "axis": "hook",
-      "severity": "major",
-      "rule": "Greeting or introduction outside the cold open",
-      "quote": "I'm Wissam, and this is AI This Week"
+      "rule": "Greeting comes before first story's facts; one sentence, max 20 words",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Company a non-specialist wouldn't know, unexplained",
-      "quote": "invested in OpenAI, Anthropic and Databricks"
+      "rule": "Unknown company name with no few-word explanation",
+      "quote": "G42 Cloud, Inception and Injazat"
     },
     {
-      "axis": "clarity",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "Company a non-specialist wouldn't know, unexplained",
-      "quote": "an equal partnership with Energy Capital Partners"
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Mubadala says MGX has invested in the AI labs OpenAI"
     },
     {
-      "axis": "flow",
-      "severity": "minor",
-      "rule": "New story starts with no spoken signpost",
-      "quote": "ADQ, Abu Dhabi's other big state investor, plays through electricity"
-    },
-    {
-      "axis": "arabic",
-      "severity": "minor",
-      "rule": "Phrase sounds translated, odd from a native speaker",
-      "quote": "plays through electricity"
-    },
-    {
-      "axis": "arabic",
-      "severity": "minor",
-      "rule": "Phrase sounds translated, odd from a native speaker",
-      "quote": "this is AI This Week, AI Explained"
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story only reads the source, with no analysis",
+      "quote": "Remember those names. You'll see them again."
     }
   ],
   "worst_three": [
     {
-      "where": "where America fits. [Section:",
-      "problem": "The listener hears the hook and goes straight into the first section with no idea who is talking. Then a stray self-introduction interrupts the Al Olama facts mid-segment.",
-      "fix": "Right after 'and where America fits.' insert: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa. [Pause]' Delete 'I'm Wissam, and this is AI This Week, AI Explained. [Pause]' from the Two layers section."
+      "where": "Mubadala says MGX has invested",
+      "problem": "About 65 words of investors, partners and dollar targets run together with no breath, so the AIP figures blur into the partner list.",
+      "fix": "Add a [Pause] after 'and in the data software company Databricks.' and another after 'Microsoft and NVIDIA.' so the 30-billion and 100-billion targets land on their own."
     },
     {
-      "where": "OpenAI, Anthropic and Databricks",
-      "problem": "Leaders and general listeners don't know Databricks, and many may not place Anthropic, so the weight of MGX's investments is lost.",
-      "fix": "Rewrite as: 'Mubadala says MGX has invested in OpenAI, the maker of ChatGPT, in Anthropic, which makes the Claude assistant, and in Databricks, a company that helps businesses store and analyse their data for AI.' Split it into two sentences if it runs over 25 words."
+      "where": "Hi everyone, welcome to AI",
+      "problem": "Three sentences of greeting and biography interrupt the hook before any story facts arrive, so the listener waits for the payoff the hook promised.",
+      "fix": "Move the greeting to just after the 'Two layers' facts and cut it to one sentence: 'I'm Wissam Kishek, and this is AI This Week.' Drop the career line here, because the view segment already makes that point."
     },
     {
-      "where": "ADQ, Abu Dhabi's other big",
-      "problem": "The script jumps from the Aligned deal to a new investor with no signpost and an odd phrase, then names a partner the listener has never heard of.",
-      "fix": "Rewrite as: 'There's a second state investor too. ADQ, Abu Dhabi's other big state fund, is betting on the electricity AI needs. In March 2025 it agreed an equal partnership with Energy Capital Partners, an American investor in power plants.'"
+      "where": "Remember those names. You'll see",
+      "problem": "The two-layers section lists ministers, dates and council members but never says what the structure means, so it plays like a reading of press releases.",
+      "fix": "Replace the closing lines with an analysis line, for example: 'What this means: the federal layer sets national goals, but Abu Dhabi's council, and the few people on it, steer where the money and computing go. Remember those names.' Also gloss Injazat earlier: 'and Injazat, a government IT services firm.'"
     }
   ],
   "samples": [
     {
       "hook": 9,
       "clarity": 9,
-      "pacing": 10,
+      "pacing": 9,
       "flow": 10,
-      "arabic": 9,
-      "value": 10
+      "arabic": 10,
+      "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 9
 }

@@ -1,71 +1,71 @@
 {
   "scores": {
     "hook": 9,
-    "clarity": 9,
+    "clarity": 8,
     "pacing": 9,
     "flow": 10,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
-  "minimum": 9,
-  "verdict": "Clear, well-sourced, and nicely paced for the ear, but fix the host introduction before we record: it's missing after the hook and misplaced mid-story. Then explain Al Olama and add one pause.",
+  "minimum": 8,
+  "verdict": "A clear, well-sourced and well-signposted explainer that is nearly ready; move the greeting after the first story, split the two three-number sentences and fix the dangling 'It received' before we record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduction must follow the hook (opening check: intro-missing)",
-      "quote": "By the end, you'll have a clear map"
-    },
-    {
-      "axis": "hook",
-      "severity": "major",
-      "rule": "Host introduction outside the cold open (opening check: welcome)",
-      "quote": "I'm Wissam, and this is AI This Week"
+      "rule": "Greeting comes before first story's facts; max one 20-word sentence",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Name a non-specialist wouldn't know, unexplained",
-      "quote": "Omar Sultan Al Olama chairs it."
+      "rule": "A sentence carrying three or more figures",
+      "quote": "a 2025 Regulation 10 review issued 601 assessments"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "A sentence carrying three or more figures",
+      "quote": "SDAIA announced in early 2026 that it issued 48 decisions in 2025"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two different things",
+      "quote": "It received 756 responses."
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Now the most important split for AI."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Presenter view mixed into reported facts, unlabelled",
-      "quote": "So treat any mainland fine figure with care"
+      "quote": "And not every state has a general law."
     }
   ],
   "worst_three": [
     {
-      "where": "By the end, you'll have",
-      "problem": "The listener hears the hook and promise but never learns who is talking or what show this is until well into section one.",
-      "fix": "Right after the promise line and before [Section: One region, many rulebooks], add: \"Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.\""
+      "where": "Hi everyone, welcome to",
+      "problem": "The channel intro and bio interrupt the cold open before the first story's facts arrive, so the hook stalls on a three-sentence introduction.",
+      "fix": "Move the greeting to after the 'One region, many rulebooks' section, cut to one sentence of 20 words or fewer: 'I'm Wissam Kishek, and this is AI This Week, after 25 years in enterprise software across this region.' Go straight from the hook into 'First, why there is no single Gulf AI law.'"
     },
     {
-      "where": "I'm Wissam, and this is",
-      "problem": "A self-introduction interrupts the explanation of the three UAE regimes mid-story and duplicates the opening introduction.",
-      "fix": "Delete \"I'm Wissam, and this is AI This Week, AI Explained.\" from section 2. Go straight from \"The third is Abu Dhabi Global Market, or ADGM.\" to the [Pause] and the disclaimer."
+      "where": "a 2025 Regulation 10 review",
+      "problem": "Three figures in one sentence, then a stray 'It' after a pause, leave the listener unsure what issued what and who received the responses.",
+      "fix": "Rewrite as: 'And the regulator is checking. In a review last year, it sent out 601 assessments. [Pause] Firms sent back 756 responses, according to Stephenson Harwood.' Drop the year or the regulation number from the spoken line; keep them on screen."
     },
     {
-      "where": "Omar Sultan Al Olama chairs it.",
-      "problem": "Most viewers outside the UAE won't know who chairs the new authority or why that matters.",
-      "fix": "Rewrite as: \"It's chaired by Omar Sultan Al Olama, the UAE's Minister of State for Artificial Intelligence.\" Also split the 63-word run starting \"Now the most important split for AI\" by adding a [Pause] after \"often called 'soft law.'\""
+      "where": "SDAIA announced in early 2026",
+      "problem": "Three numbers in a row (2026, 48, 2025) blur together, and the key fact, 48 enforcement decisions, gets lost.",
+      "fix": "Rewrite as: 'And SDAIA is enforcing. It says it issued 48 decisions against violators last year.' Put 'SDAIA, 2025: 48 enforcement decisions' on screen. Also add a [Pause] after the Chambers/Kuwait sentence to break the 72-word run into the UAE section."
     }
   ],
   "samples": [
     {
       "hook": 9,
-      "clarity": 9,
+      "clarity": 8,
       "pacing": 9,
       "flow": 10,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,

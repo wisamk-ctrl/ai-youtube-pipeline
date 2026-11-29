@@ -5,45 +5,57 @@
     "pacing": 10,
     "flow": 10,
     "arabic": 10,
-    "value": 10
+    "value": 9
   },
   "minimum": 9,
-  "verdict": "Clear, well-paced and properly sourced; fix the host introduction so it comes once, right after the hook, explain \"reasoning model\", and it's ready to record.",
+  "verdict": "Clear, well-paced and properly sourced, but move the greeting after the first facts, give the Qatar section a real 'what it means' beat, and get the founder to sign off on the draft view before we roll.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduction must follow the hook (intro-missing)",
-      "quote": "who builds AI that speaks it."
+      "rule": "Greeting or channel intro comes before the first story's facts",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
     },
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduces himself only once, right after the hook",
-      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
+      "rule": "First story restates the hook's facts instead of carrying on",
+      "quote": "Yet the web offers little Arabic text to learn from."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Technical term with no few-word explanation",
-      "quote": "K2 Think, a reasoning model released in September 2025"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "In February 2025, Cohere released Command R7B Arabic, with about 8 billion parameters."
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical term a non-specialist would not know, unexplained",
+      "quote": "it used eight times fewer pretraining tokens than Fanar 1.0"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "A story that only reads the source with no analysis",
+      "quote": "Global companies compete too. In February 2025, Cohere released"
     }
   ],
   "worst_three": [
     {
-      "where": "who builds AI that speaks it",
-      "problem": "Listeners go from the hook straight into the first story without learning who the host is or why they should trust him.",
-      "fix": "Insert this line right after the hook and before the on-screen text and first section: \"Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.\""
+      "where": "Hi everyone, welcome to AI",
+      "problem": "Three sentences of greeting and biography sit between the hook and the answer, so the listener waits before getting any of the facts the hook promised.",
+      "fix": "Move the greeting after the first section's opening facts and cut it to one sentence of at most 20 words: 'I'm Wissam Kishek, and this is AI This Week, where 25 years of regional enterprise software meet the news.' Then go straight from the hook into 'Let's start with why Arabic is so hard for AI.'"
     },
     {
-      "where": "I'm Wissam, and this is",
-      "problem": "A greeting mid-story breaks the explanation of the data problem and sounds like the episode is restarting.",
-      "fix": "Delete \"I'm Wissam, and this is AI This Week, AI Explained.\" and its surrounding [Pause] markers. Go straight from the Nakov quote to \"The second problem is that there is no single Arabic.\""
+      "where": "Fanar is built by QCRI",
+      "problem": "The Qatar section lists Fanar, K2 Think, Cohere and Nile-Chat one after another, with no line telling the listener what this means for the region, so it sounds like reading out press releases.",
+      "fix": "Before the leaderboard section, add a spoken analysis line marked as such: 'What this tells us: Qatar chose to adapt strong open models instead of training from zero, and global players like Cohere now offer small Arabic models. For a Gulf buyer, that means more choice, but licences differ: Fanar's allows commercial use, Cohere's does not.'"
     },
     {
-      "where": "K2 Think, a reasoning model",
-      "problem": "A non-specialist does not know what a \"reasoning model\" is, so the line about it beating larger models has no context.",
-      "fix": "Rewrite as: \"Back in Abu Dhabi, MBZUAI and G42 built K2 Think, released in September 2025. It's a reasoning model, meaning it works through a problem step by step before answering. It's not Arabic-specific.\""
+      "where": "Cohere released Command R7B Arabic",
+      "problem": "A date, a model name containing a number, and a parameter count arrive in one breath, and the listener loses which number is which.",
+      "fix": "Split into two sentences: 'In February 2025, Cohere, a Canadian AI company, released Command R7B Arabic. It's a small model, about 8 billion parameters.' Also explain pretraining on first use: 'pretraining tokens, the text a model reads in its first big round of learning'."
     }
   ],
   "samples": [
@@ -53,10 +65,10 @@
       "pacing": 10,
       "flow": 10,
       "arabic": 10,
-      "value": 10
+      "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 7
+  "before_edits_minimum": 9
 }

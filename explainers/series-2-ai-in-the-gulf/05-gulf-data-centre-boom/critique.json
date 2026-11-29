@@ -8,54 +8,48 @@
     "value": 10
   },
   "minimum": 9,
-  "verdict": "The script is solid, well sourced and clear, but fix the host introduction placement and add one breath in the heat section before we record.",
+  "verdict": "Clean, well-sourced and easy to follow. Move the greeting after the first story, break up the opening run of words, fix the one ambiguous 'that', and get the founder's sign-off on the draft view before we roll.",
   "defects": [
     {
       "axis": "hook",
       "severity": "major",
-      "rule": "Host introduction missing right after the cold-open hook",
-      "quote": "who is building it, and what 2026 changed."
+      "rule": "Greeting must come after the first story, in ≤20 words",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
     },
     {
       "axis": "hook",
-      "severity": "major",
-      "rule": "Greeting or host introduction outside the cold open",
-      "quote": "I'm Wissam, and this is AI This Week, AI Explained."
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "planned at 100 megawatts each, initially, for the second quarter of 2026"
-    },
-    {
-      "axis": "clarity",
       "severity": "minor",
-      "rule": "Sentence over 25 words",
-      "quote": "Rest of World, a technology news site, and Climate Central"
+      "rule": "Hook carries more than one story or question",
+      "quote": "what a gigawatt of AI means, who is building it, and what 2026 changed"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "18 to 27 degrees Celsius. Rest of World... 119 billion litres."
+      "quote": "I've spent 25 years in enterprise software, across the Middle East"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two different things",
+      "quote": "Its chief executive said that would cost 77 billion dollars"
     }
   ],
   "worst_three": [
     {
-      "where": "what 2026 changed.",
-      "problem": "The listener goes straight from the hook into the first section without hearing who is talking or what show this is.",
-      "fix": "Right after the hook, add the standard line: 'Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.' Then add [Pause] and start with 'First, how do you measure a data centre?'"
+      "where": "Hi everyone, welcome to AI",
+      "problem": "The listener gets the hook, then 24 words of greeting and CV before any real fact, with no breath for about 65 words, so the opening momentum stalls.",
+      "fix": "Cut the greeting from the cold open. Go from the hook straight into '[Pause] [Section: What a gigawatt of AI means] First, how do you measure a data centre?' After the first section ends ('That is up to half the world's population.'), add '[Pause] I'm Wissam Kishek, and this is AI This Week, from 25 years in regional enterprise software. [Pause]' That keeps the intro under 20 words. Then say 'Now to the biggest single plan in the region…'"
     },
     {
-      "where": "I'm Wissam, and this is",
-      "problem": "The host introduces himself in the middle of an explanation, which breaks the thread between the 2-million-homes fact and the megawatt definition.",
-      "fix": "Delete 'I'm Wissam, and this is AI This Week, AI Explained.' from section 2 completely. Go straight from '...2 million homes. [Pause]' to 'So what is a megawatt here?'"
+      "where": "Its chief executive said that",
+      "problem": "After two targets, 1.9 GW by 2030 and 6.6 GW by 2034, the listener cannot tell which one the 77 billion dollars pays for.",
+      "fix": "Rewrite as: 'It aims for 6.6 gigawatts by 2034. Its chief executive said reaching that 2034 target would cost 77 billion dollars, at market rates at the time.'"
     },
     {
-      "where": "Computers like it cool. ASHRAE",
-      "problem": "About 64 words of temperatures, sources and litres run without a breath, so the figures blur together on a phone.",
-      "fix": "Add a [Pause] after '...area averaging above 27 degrees.' and split the long sentence: 'Two groups looked at this: Rest of World, a technology news site, and Climate Central, a climate research group. They found every UAE data centre sits in an area averaging above 27 degrees. [Pause]'"
+      "where": "By the end, you'll understand",
+      "problem": "The hook stacks three promises right after its one striking fact, which dilutes the single image the listener should hold on to.",
+      "fix": "Keep the hook to one fact and one tension: 'A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says. [Pause] The Gulf is planning dozens of them, and 2026 showed what that really costs.'"
     }
   ],
   "samples": [
@@ -70,5 +64,5 @@
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 7
+  "before_edits_minimum": 9
 }
