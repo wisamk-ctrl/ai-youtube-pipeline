@@ -54,7 +54,7 @@ According to Stephenson Harwood, of those four regimes, only the DIFC has data r
 
 [Pause]
 
-And not every state has a general law. According to Chambers, a guide to legal systems, Kuwait has no single data protection law and no dedicated AI law.
+And not every state has a general law. [Pause] According to Chambers, a guide to legal systems, Kuwait has no single data protection law and no dedicated AI law.
 
 [Section: The UAE, three systems in one country]
 
@@ -148,13 +148,13 @@ High-risk systems can't be sold commercially unless they meet the regulator's au
 
 Certification lasts at most three years. High-risk processing also needs an "autonomous systems officer," a role similar to a Data Protection Officer.
 
-And the regulator is checking. According to Stephenson Harwood, a 2025 Regulation 10 review issued 601 assessments.
+And the regulator is checking. Stephenson Harwood describes a review under Regulation 10 in 2025. The regulator issued 601 assessments.
 
 [On-Screen Text: 601 assessments · 756 responses]
 
 [Pause]
 
-It received 756 responses.
+The regulator received 756 responses.
 
 Next door, ADGM.
 
@@ -202,7 +202,7 @@ Breaches must reach SDAIA within 72 hours. Fines reach 5 million riyals per brea
 
 [Pause]
 
-SDAIA announced in early 2026 that it issued 48 decisions in 2025 against violators.
+In early 2026, SDAIA gave its count for the year before. It had issued 48 decisions against violators.
 
 [Pause]
 

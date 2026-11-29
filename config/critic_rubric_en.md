@@ -18,8 +18,9 @@ means **the English itself**.
 ## hook — the first 20 seconds (before the greeting)
 - MAJOR: the first sentence is a greeting, a date or the channel name, not a news fact.
 - MINOR: the hook carries more than one story, one number or one question, or exceeds 45 words.
-- MAJOR: the greeting or channel introduction comes before the first story's facts (it belongs after the first
-  story, in one sentence of at most 20 words).
+- MAJOR: the host's introduction is missing right after the hook, comes before the hook, or appears again later
+  (founder 2026-11-29: the hook first, then the introduction once, in the channel's own wording, then the first
+  story; the introduction is never a defect for coming before the first story).
 - MAJOR: the first story restates the hook's facts instead of carrying on from them.
 - MINOR: more than one title card in the cold open (several stories listed instead of one hook).
 

@@ -12,6 +12,8 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 First, what the phrase actually means.
 
+[Pause]
+
 The term was popularised by a chipmaker. NVIDIA defines sovereign AI as "a nation's domestic capability to produce artificial intelligence using its own infrastructure, data, workforce, and business networks."
 
 [On-Screen Text: NVIDIA: "a nation's domestic capability to produce artificial intelligence"]
@@ -68,7 +70,7 @@ Carnegie cites a report by CNAS, a Washington security think tank. It says NVIDI
 
 [Pause]
 
-Language matters too. NVIDIA argues that local models trained on local data can reflect regional dialects and cultural context. For Arabic speakers, that is not a small thing.
+Language matters too. NVIDIA argues that local models trained on local data can reflect regional dialects and cultural context. That includes Arabic and its dialects.
 
 [Pause]
 
@@ -90,7 +92,7 @@ In April 2024, Microsoft invested one and a half billion dollars in G42, Abu Dha
 
 [On-Screen Text: UAE-US AI Campus, Abu Dhabi: 5GW (unveiled May 2025)]
 
-In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. A gigawatt is a unit of electrical power. Here, it signals how much computing a site can run. WAM reports its compute is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
+In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. A gigawatt is a unit of electrical power. Here, it signals how much computing a site can run. WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
 
 [Pause]
 
@@ -142,13 +144,13 @@ In November 2025, the data-centre trade publication DCD carried a Wall Street Jo
 
 [Pause]
 
-In July 2026, the US upgraded the UAE's export status, citing its Major Defense Partner role. UAE government agencies and approved companies can receive advanced chips without a licence. That list includes eight US firms, among them Microsoft and OpenAI. G42 and its sister company Core42 got 270 days. After that, they must "become US companies" or reapply.
+In July 2026, the US upgraded the UAE's export status, citing its role as a Major Defense Partner, a formal US status for close military partners. UAE government agencies and approved companies can receive advanced chips without a licence. That list includes eight US firms, among them Microsoft and OpenAI. G42 and its sister company Core42 got 270 days. After that, they must "become US companies" or reapply.
 
 [Pause]
 
 [On-Screen Text: G42 / Core42 approval deadline: 6 April 2027 (under the July 2026 rule)]
 
-Then, in November 2026, a new US rule formally rescinded the Diffusion Rule. Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms. According to EY, the UAE still needs a licence, but approval is presumed. And its approved companies keep their exemption.
+Then, in November 2026, a new US rule formally rescinded the Diffusion Rule. Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms. According to the consultancy EY, the UAE still needs a licence, but approval is presumed. And its approved companies keep their exemption.
 
 [Pause]
 
@@ -196,7 +198,7 @@ This part is my view, from twenty-five years selling software across this region
 
 [Pause]
 
-On chips and frontier models, the honest answer for the Gulf today is dependence. But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts. That's my view.
+On chips and frontier models, the most advanced AI models, the honest answer for the Gulf today is dependence. But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts. That's my view.
 
 [Pause]
 
