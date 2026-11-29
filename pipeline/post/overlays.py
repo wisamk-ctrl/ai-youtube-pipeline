@@ -65,8 +65,22 @@ def _brand_fonts() -> str:
     return _fonts()
 
 
-def render_card(text: str, dest: Path, kind: str = "onscreen", width: int = 1920, height: int = 1080) -> Path:
-    """Render one transparent PNG card with Playwright/Chromium."""
+def label_scale(video: Path) -> float:
+    """How much larger than 1920 wide the picture is: 2.0 for the native-4K publish render, else 1.0.
+
+    The labels are laid out on a 1920x1080 page. On the first 4K renders (2026-11-29) they came out 1920 wide
+    on a 3840 picture, half size in the top-left quarter, and the drawn-label check stopped the edit."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width",
+                        "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    try:
+        return max(1.0, int(r.stdout.strip().split(",")[0]) / 1920)
+    except (ValueError, IndexError):
+        return 1.0
+
+
+def render_card(text: str, dest: Path, kind: str = "onscreen", width: int = 1920, height: int = 1080,
+                scale: float = 1.0) -> Path:
+    """Render one transparent PNG card with Playwright/Chromium. `scale` enlarges the whole page (2.0 = 4K)."""
     from playwright.sync_api import sync_playwright  # lazy: only the post phase needs it
 
     from pipeline.language import ui
@@ -82,7 +96,7 @@ def render_card(text: str, dest: Path, kind: str = "onscreen", width: int = 1920
     dest.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--allow-file-access-from-files"])
-        pg = b.new_page(viewport={"width": width, "height": height})
+        pg = b.new_page(viewport={"width": width, "height": height}, device_scale_factor=scale)
         pg.set_content(page_html, wait_until="networkidle")
         pg.screenshot(path=str(dest), omit_background=True)
         b.close()
@@ -350,8 +364,9 @@ def run_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, s
     d = disclosure_card([c for c in cards if c.cue.kind != "topic"], o.get("disclosure", {}), out_dir)
     if d:   # compliance: never dropped for a full-screen card
         cards = sorted(cards + [d], key=lambda c: c.at)
+    scale = label_scale(video)
     for c in cards:
-        render_card(c.cue.text, c.png, c.cue.kind)
+        render_card(c.cue.text, c.png, c.cue.kind, scale=scale)
     (out_dir / "cards.json").write_text(json.dumps(
         [{"kind": c.cue.kind, "text": c.cue.text, "at": round(c.at, 2), "seconds": c.seconds, "png": c.png.name} for c in cards],
         ensure_ascii=False, indent=2), encoding="utf-8")

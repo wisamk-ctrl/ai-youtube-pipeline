@@ -726,3 +726,11 @@ re-render kept it.
   and shots plus the final encode.
 - Previews are 1080p without the upscaled 4K master (it took a large share of the 16-min final pass). `publish` now
   renders natively in 4K (`final4k`) and that run publishes: it needs about 3 hours before the slot.
+
+## 2026-11-29: the first native-4K renders died at the labels (W48-en)
+- Two `final4k` runs failed after about 85 minutes with "label topic_10.png was planned … but is not in the picture".
+  The labels (topic chips, questions, on-screen text, the AI-twin line) were still rendered 1920 wide, so on a 3840
+  picture they sat half size in the top-left quarter; the drawn-label check stopped the edit, as it should.
+- Enforced: `overlays.label_scale` reads the picture's width and `render_card` renders the same page enlarged
+  (`tests/test_overlays_4k.py`). Reproduced locally on a 4K clip: old size fails the check, new size passes.
+- A new render size is a new code path: try it on a short clip before a 100-minute run depends on it.
