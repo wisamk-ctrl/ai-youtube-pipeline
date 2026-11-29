@@ -60,7 +60,7 @@ According to Stephenson Harwood, of those four regimes, only the DIFC has data r
 
 [Pause]
 
-And not every state has a general law. [Pause] According to a 2026 Chambers practice guide, Kuwait has no single data protection law and no dedicated AI law. Its data privacy regulation covers telecom and internet providers.
+And not every state has a general law. [Pause] According to a 2026 Chambers practice guide, Kuwait has no single data protection law and no dedicated AI law. [Pause] Its data privacy regulation covers telecom and internet providers.
 
 [Section: The UAE, three systems in one country]
 
@@ -100,7 +100,7 @@ Then there's the regulator.
 
 [On-Screen Text: Artificial Intelligence and Data Authority — approved 14 June 2026]
 
-In June 2026, His Highness Sheikh Mohammed bin Rashid Al Maktoum, Vice President and Prime Minister of the UAE and Ruler of Dubai, approved a new Artificial Intelligence and Data Authority. [Pause] The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
+In June 2026, a new Artificial Intelligence and Data Authority was approved. [Pause] The approval came from His Highness Sheikh Mohammed bin Rashid Al Maktoum, Vice President and Prime Minister of the UAE and Ruler of Dubai. [Pause] The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
 It takes over functions from three bodies, including the UAE Data Office. His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it.
 
@@ -148,7 +148,7 @@ High-risk systems can't be sold commercially unless they meet the regulator's au
 
 High-risk processing also needs an "autonomous systems officer," a role similar to a Data Protection Officer.
 
-And the regulator is checking. Stephenson Harwood describes a review under Regulation 10 in 2025, with 601 assessments sent out.
+And the regulator is checking. Stephenson Harwood describes a review under Regulation 10 in 2025. The regulator sent out 601 assessments.
 
 [On-Screen Text: Regulation 10 review, 2025: 601 assessments]
 
@@ -158,7 +158,7 @@ Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
 
 [On-Screen Text: ADGM fine ceiling: USD 28 million]
 
-The same firm counts two published enforcement actions so far, one of them a 20,000-dollar fine in May 2024.
+The same firm counts two published enforcement actions so far. [Pause] One was a 20,000-dollar fine in May 2024.
 
 [Pause]
 
@@ -216,7 +216,7 @@ The rules keep moving. In October 2026, SDAIA consulted on amendments that could
 
 [Pause]
 
-Qatar was first. According to the international law firm DLA Piper, its 2016 law made Qatar the first Gulf state with a general data protection law. Breaches likely to cause damage must be reported within 72 hours.
+Next, Qatar, which was first. According to the international law firm DLA Piper, its 2016 law made Qatar the first Gulf state with a general data protection law. Breaches likely to cause damage must be reported within 72 hours.
 
 [Pause]
 
@@ -228,9 +228,13 @@ And in Oman, according to HFW, people generally must give express consent before
 
 Now the most detailed AI guidance we found. It is written for banks.
 
+[Pause]
+
 [On-Screen Text: CBUAE AI guidance note — February 2026]
 
 The Central Bank of the UAE published an AI guidance note in February 2026, for licensed financial institutions.
+
+[Pause]
 
 The note says boards and senior management are accountable for AI outcomes. Banks "should not employ AI models that they have no control over." They should keep an inventory of every model, with its purpose and risk rating.
 
@@ -274,7 +278,7 @@ Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 
 
 [Pause]
 
-Three: moving data is the hard part. Think passport and visa. Saudi Arabia also asks why the data is travelling. [Pause] So know where your data sits, and which AI touches it.
+Three: moving data is the hard part. Think passport and visa. Saudi Arabia also asks why the data is travelling.
 
 [On-Screen Text: Informational only, not legal advice]
 

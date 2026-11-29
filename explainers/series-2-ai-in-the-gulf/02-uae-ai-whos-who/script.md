@@ -24,13 +24,15 @@ The minister is also Deputy Managing Director of the Dubai Future Foundation, a 
 
 Now the second layer: the emirate of Abu Dhabi.
 
+[Pause]
+
 [On-Screen Text: AIATC | Artificial Intelligence and Advanced Technology Council | 22 January 2024]
 
 On 22 January 2024, a law created the Artificial Intelligence and Advanced Technology Council, or AIATC. His Highness Sheikh Mohamed bin Zayed Al Nahyan, President of the UAE, issued it in his capacity as Ruler of Abu Dhabi. The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
 
 At its founding, His Highness Sheikh Tahnoon bin Zayed Al Nahyan was named Chairman. His Highness Sheikh Khaled bin Mohamed bin Zayed Al Nahyan, Crown Prince of Abu Dhabi, was named Vice Chairman. [Pause] The members were Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and G42's chief executive, Peng Xiao.
 
-[Pause] Remember those names. You'll see them again. And roles change, so every post I mention is as of late 2026.
+[Pause] Remember those names. You'll see them again, because they connect the institutions in this story. And roles change, so every post I mention is as of late 2026.
 
 [Section: G42, a family of companies]
 
@@ -84,7 +86,7 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 
 Its first deal closed in July 2026. With MGX and Global Infrastructure Partners, it bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause] Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned. A gigawatt measures electrical power, and AI data centres are now sized by the power they use. [Pause] Notice the pattern. Abu Dhabi's capital is also invested in the AI supply chain abroad. [Pause]
 
-Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. Sheikh Khaled chairs it. [Pause] By February 2024 it had ten research centres and 851 researchers, from more than seventy countries. [Pause]
+Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. Sheikh Khaled chairs it. [Pause] By February 2024 it had ten research centres. [Pause] They employed 851 researchers, from more than seventy countries. [Pause]
 
 [On-Screen Text: TII → Falcon | AI71]
 
@@ -128,7 +130,7 @@ The deal sits under an Intergovernmental Assurance Agreement with the US and UAE
 
 [On-Screen Text: Microsoft UAE investment 2023–2029: USD 15.2B]
 
-Microsoft says it will invest 15.2 billion dollars in the UAE between 2023 and 2029. [Pause]
+Microsoft says it will invest 15.2 billion dollars in the UAE. That covers 2023 to 2029. [Pause]
 
 The chips are GPUs, the processors that do the heavy maths of AI. [Pause] Microsoft says earlier licences brought in the equivalent of 21,500 Nvidia A100 chips. Licences approved in September 2025 add the equivalent of 60,400 more. [Pause]
 
