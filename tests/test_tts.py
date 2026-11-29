@@ -133,3 +133,28 @@ def test_arabic_names_get_their_arabic_pronunciation_in_the_speech_only():
     assert tts.pronounced(out, table) == out            # never wrapped twice
     assert tts.pronounced("Wissamy", table) == "Wissamy"
     assert "Wissam Kishek" in tts.pronunciations()
+
+
+def test_an_edit_revoices_only_the_changed_lines(tmp_path):
+    """Founder 2026-11-29: re-render only the parts we discussed. Unchanged lines keep their audio and face clip."""
+    import yaml
+    from pipeline.video import tts
+    cfg = {"video": {"heygen": {"voice_id": "v"}}, "language": "ar"}
+    chunks = [{"id": "01-face", "role": "face", "text": "واحد"}, {"id": "02-voice", "role": "voice", "text": "اتنين"}]
+    calls = []
+
+    def speak(text, voice, lang, key, model, **kw):
+        calls.append(text)
+        return f"https://a/{len(calls)}.mp3", 2.0
+
+    dest = tmp_path / "voice.yaml"
+    tts.voice_week(chunks, cfg, dest, key="k", speak_fn=speak)
+    data = yaml.safe_load(dest.read_text(encoding="utf-8"))
+    data["01-face"]["video"] = "https://face/1.mp4"               # the face clip made after the first voicing
+    dest.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    chunks[1]["text"] = "تلاتة"                                   # only the second line changes
+    calls.clear()
+    tts.voice_week(chunks, cfg, dest, key="k", speak_fn=speak)
+    again = yaml.safe_load(dest.read_text(encoding="utf-8"))
+    assert calls == ["تلاتة"]
+    assert again["01-face"]["video"] == "https://face/1.mp4" and again["02-voice"]["audio"] == "https://a/1.mp3"

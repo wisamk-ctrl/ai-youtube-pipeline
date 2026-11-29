@@ -791,11 +791,36 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     if renderer:
         renderer.__enter__()
     try:
+        seen: dict[tuple, int] = {}
         for n, s in enumerate(shots):
             if s.mode == "face":
                 continue
             secs = s.seconds + 0.5
             dest = work / f"shot_{n:03d}_{s.kind}.mp4"
+            # An unchanged shot is reused from the last render (founder 2026-11-29: re-render only the parts we
+            # discussed). Keyed by kind, subject, length and which repeat of that subject it is; cards have their own
+            # cache below. The pick's credit and stock row come back with it, so the episode never shows it twice.
+            shot_key = None
+            if s.kind in ("stock", "generated", "photo", "motion"):
+                rep = seen[(s.kind, s.payload)] = seen.get((s.kind, s.payload), 0) + 1
+                shot_key = hashlib.sha256(repr(("shot", s.kind, s.payload, round(secs * fps), rep, w, h, fps))
+                                          .encode()).hexdigest()[:24]
+                hit, meta_f = store / f"{shot_key}.mp4", store / f"{shot_key}.json"
+                kept_keys.update({hit.name, meta_f.name})
+                if hit.exists() and hit.stat().st_size > 0 and meta_f.exists():
+                    meta = json.loads(meta_f.read_text(encoding="utf-8"))
+                    if not meta.get("id") or str(meta["id"]) not in used:
+                        if meta.get("id"):
+                            used.add(str(meta["id"]))
+                            stock_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
+                                               "search": s.payload, "id": meta["id"], "url": meta.get("url")})
+                        if meta.get("credit") and meta["credit"] not in credits:
+                            credits.append(meta["credit"])
+                        s.notes.append("reused from the last render")
+                        clips[n] = hit
+                        reused += 1
+                        continue
+            before_credits, before_stock = len(credits), len(stock_used)
             try:
                 if lang == "en" and s.kind in ("title", "number") and ARABIC.search(s.payload):
                     # Last guard: an English episode never shows Arabic (W48-en). A title becomes the house
@@ -907,6 +932,14 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     clips[n] = dest
                 except Exception as exc2:  # noqa: BLE001
                     log.warning("Shot %d fallback animation failed too: %s; face instead", n, exc2)
+            if shot_key and clips.get(n) and Path(clips[n]).exists():
+                store.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(clips[n], store / f"{shot_key}.mp4")
+                row = stock_used[before_stock] if len(stock_used) > before_stock else {}
+                credit = credits[before_credits] if len(credits) > before_credits else None
+                (store / f"{shot_key}.json").write_text(json.dumps({"id": row.get("id"), "url": row.get("url"),
+                                                                    "credit": credit}, ensure_ascii=False),
+                                                        encoding="utf-8")
     finally:
         if renderer:
             renderer.__exit__(None, None, None)

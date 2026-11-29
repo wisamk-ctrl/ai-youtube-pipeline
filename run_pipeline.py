@@ -757,6 +757,10 @@ def main() -> None:
     out = week_dir(args.week)
     from pipeline.language import apply_language
     apply_language(cfg, out.name)                      # an <week>-en folder is the English version
+    if os.environ.get("FINAL_4K"):   # founder 2026-11-29: only the version that is published is made in 4K, natively
+        cfg.setdefault("visuals", {}).update(width=3840, height=2160)
+        cfg.setdefault("post", {})["upload_height"] = 0          # it is 4K already: no upscaled second master
+        logging.getLogger(__name__).info("Final render: native 4K (3840x2160)")
     if cfg["language"] == "en" and args.phase in ("ingest", "script", "polish", "score", "all"):
         sys.exit(f"phase {args.phase} is the Arabic writer/critic; for {out.name} re-run phase translate on its Arabic week")
     _RUN["out"] = out                                 # for the top-level error handler

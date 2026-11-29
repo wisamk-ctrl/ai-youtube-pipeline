@@ -58,6 +58,10 @@ on:
         description: "Render timing test: the output is saved as test-week-<week> (never the week's own artifact), nothing is reported, chained, previewed or alerted"
         type: boolean
         default: false
+      final4k:
+        description: "assemble only: the publish render, natively in 4K (3840x2160), then publish (founder 2026-11-29: 4K only for the version that goes out; previews stay 1080p)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write            # the script job commits data/radar_state.json (the radar's memory)
@@ -295,7 +299,7 @@ jobs:
   render:
     if: github.event_name == 'workflow_dispatch' && inputs.phase != 'script' && inputs.phase != 'ingest'
     runs-on: ubuntu-latest
-    timeout-minutes: 210           # avatar renders can take 30+ min; the W46-en edit with 4K master ran 116 min, then was cut off at 120
+    timeout-minutes: 300           # 2026-11-29: the native-4K publish render needs room; avatar renders can take 30+ min; the W46-en edit with 4K master ran 116 min, then was cut off at 120
     outputs:
       error: ${{ steps.fail.outputs.error }}
     env:
@@ -411,6 +415,7 @@ jobs:
           VIDEO_URL: ${{ inputs.video_url }}     # via env, never spliced into the shell line
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }} # stock footage; without a key, stock shots become branded backdrops
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail
           SHORTS=""; [ -n "${{ inputs.shorts }}" ] && SHORTS="--shorts ${{ inputs.shorts }}"
@@ -457,8 +462,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="${{ inputs.week }}-en" -f chain=true
+      - name: Chain — final 4K render → publish
+        if: success() && inputs.final4k && !inputs.test_run && inputs.phase == 'assemble'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="${{ inputs.week }}"
       - name: Chain — rendered → preview and ask the founder to publish
-        if: success() && inputs.chain && !inputs.test_run && inputs.phase == 'assemble' && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) == ''
+        if: success() && inputs.chain && !inputs.final4k && !inputs.test_run && inputs.phase == 'assemble' && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) == ''
         env:
           GH_TOKEN: ${{ github.token }}
           WEEK: ${{ inputs.week }}

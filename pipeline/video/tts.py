@@ -115,6 +115,17 @@ def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] |
                     (text_sha(c["text"], style), text_sha(pronounced(c["text"]), style)) for c in chunks))
 
 
+def _previous(dest: Path) -> dict[str, dict[str, Any]]:
+    """The last voice.yaml's entries by their text_sha: what an edit can reuse line by line."""
+    import yaml
+    try:
+        data = yaml.safe_load(dest.read_text(encoding="utf-8")) or {} if dest.exists() else {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return {str(v["text_sha"]): dict(v) for v in data.values()
+            if isinstance(v, dict) and v.get("text_sha") and v.get("audio")}
+
+
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
                speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None) -> Path:
     """Voice every chunk of the pack and write voice.yaml (chunk id → audio link). A face chunk is voiced
@@ -130,9 +141,15 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
         raise RuntimeError("no voice id for this language in video.heygen")
     model = str(h.get("tts_model", "heygen-voice-1"))
     out: dict[str, Any] = {}
+    old = _previous(dest)
     for c in chunks:
         extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
         said = pronounced(c["text"]) if en else c["text"]
+        kept = old.get(text_sha(said, style))
+        if kept:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29: re-render only what changed)
+            out[c["id"]] = kept
+            log.info("Kept %s: unchanged", c["id"])
+            continue
         url, secs = speak_fn(styled(said, style, last=c is chunks[-1]), voice, "en" if en else "ar", key, model, **extra)
         log.info("Voiced %s: %.1f s", c["id"], secs)
         out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": text_sha(said, style)}

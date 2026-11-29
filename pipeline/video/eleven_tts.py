@@ -99,7 +99,13 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     work.mkdir(parents=True, exist_ok=True)
     made: dict[str, dict[str, Any]] = {}
     files = []
+    from pipeline.video.tts import _previous
+    old, kept = _previous(dest), {}
     for c in chunks:
+        if old.get(text_sha(c["text"], style)):   # unchanged line: keep its audio and face clip (founder 2026-11-29)
+            kept[c["id"]] = old[text_sha(c["text"], style)]
+            log.info("Kept %s: unchanged", c["id"])
+            continue
         mp3, secs, words = speak_fn(c["text"], voice, key, settings)
         f = work / f"{week}-{c['id']}-{text_sha(c['text'])[:8]}.mp3"
         f.write_bytes(mp3)
@@ -107,8 +113,9 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
         made[c["id"]] = {"file": f.name, "duration": round(secs, 3), "words": words,
                          "text_sha": text_sha(c["text"], style)}   # the same key tts.is_current checks
         log.info("Voiced %s with ElevenLabs: %.1f s, %d words", c["id"], secs, len(words))
-    urls = publish_fn(files, f"voice-{week}")
-    out = {cid: {"audio": urls[e.pop("file")], **e} for cid, e in made.items()}
+    urls = publish_fn(files, f"voice-{week}") if files else {}
+    new = {cid: {"audio": urls[e.pop("file")], **e} for cid, e in made.items()}
+    out = {c["id"]: (kept.get(c["id"]) or new[c["id"]]) for c in chunks}
     dest.write_text("# Voiced automatically through ElevenLabs (pipeline/video/eleven_tts.py).\n"
                     + yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")
     return dest

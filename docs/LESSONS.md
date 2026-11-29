@@ -718,3 +718,11 @@ re-render kept it.
   Not enforced in code yet.
 - Pixabay had no landscape Dubai skyline clip: every match was vertical. A place the library cannot show needs a
   different picture in the script, not a search that falls back to an animation.
+
+## 2026-11-29: re-render only what changed; 4K only for the published version (founder)
+- The W48-en notes took six full renders (about an hour each, face clips re-made every time, $7+ on HeyGen per run).
+  Now `voice_week` keeps every unchanged line's audio and face clip, and the visuals keep every unchanged shot
+  (cache keyed by kind, subject, length and repeat, with its credit and stock row), so a note costs only its own lines
+  and shots plus the final encode.
+- Previews are 1080p without the upscaled 4K master (it took a large share of the 16-min final pass). `publish` now
+  renders natively in 4K (`final4k`) and that run publishes: it needs about 3 hours before the slot.

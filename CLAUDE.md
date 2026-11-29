@@ -16,6 +16,15 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
   Episode length, the three beats per story (what happened, why it matters, the regional lens), what the
   digital twin may and may not say, packaging, Shorts and the Sunday 17:00 Gulf publish slot.
 
+## Working rules (founder 2026-11-29)
+- **Change only what was discussed.** On review notes, edit just those lines and shots; never rewrite or re-direct the
+  whole episode. Re-renders reuse every unchanged part: unchanged lines keep their audio and face clip
+  (`tts.voice_week`, `eleven_tts.voice_week`), unchanged shots keep their clip (`visual_assets.build`, shot cache in
+  `card_cache/`), so a fix costs only the parts it touches.
+- **4K only for the version that goes out.** Previews render at 1080p with no 4K master. The founder's `publish` reply
+  starts a native-4K render (`weekly.yml` input `final4k`, `FINAL_4K`), which publishes when it finishes, so reply
+  `publish` about 3 hours before the slot.
+
 ## Current state
 Read `docs/STATUS.md` first: what is done, this week's episode, and the founder's open items.
 Then `docs/LESSONS.md`: every past run's faults and where each fix is enforced — apply them, and add

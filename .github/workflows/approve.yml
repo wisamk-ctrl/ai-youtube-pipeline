@@ -55,7 +55,8 @@ jobs:
             fi
             msg="Approved. Making the English version, then voice, render and Shorts. I'll post the preview here (about 2 to 3 hours)."
           else
-            gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="$en"
+            # Founder 2026-11-29: the version that goes out is rendered natively in 4K first; that run publishes when done.
+            gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="$en" -f final4k=true
             # The publish job is already started above: a failure to build this message never holds it back.
             msg=$(pip install -q "$(grep -i '^pyyaml==' requirements.lock)" >/dev/null 2>&1; python3 scripts/release_plan.py "$en") \
               || msg="Publishing \`$en\`. The per-platform summary could not be built: see this run's log."

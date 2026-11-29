@@ -61,7 +61,7 @@ def test_a_timing_test_run_never_touches_the_weeks_artifact_or_the_founder():
                and "-en" not in s["with"]["name"]]
     assert uploads and all("inputs.test_run && 'test-'" in s["with"]["name"] for s in uploads)
     gated = [s for s in steps if s.get("name", "").startswith(("Chain", "Breaking", "Report the edit", "Close run-failed"))]
-    assert len(gated) == 5 and all("!inputs.test_run" in str(s.get("if", "")) for s in gated)
+    assert len(gated) == 6 and all("!inputs.test_run" in str(s.get("if", "")) for s in gated)
     assert "!inputs.test_run" in wf["jobs"]["alert"]["if"]
 
 
@@ -204,3 +204,19 @@ def test_the_chain_makes_one_preview_with_video_and_files():
     assert "all" in _wf("preview.yml")[True]["workflow_dispatch"]["inputs"]["what"]["options"]
     sh = (ROOT / "scripts" / "preview.sh").read_text(encoding="utf-8")
     assert '"$what" = "all"' in sh
+
+
+def test_only_the_published_version_is_rendered_in_4k():
+    """Founder 2026-11-29: true 4K, only for the final version; `publish` renders it, and that run publishes."""
+    wf = _wf("weekly.yml")
+    assert wf[True]["workflow_dispatch"]["inputs"]["final4k"]["type"] == "boolean"
+    steps = wf["jobs"]["render"]["steps"]
+    final = [s for s in steps if s.get("name", "").startswith("Chain — final 4K")][0]
+    assert "inputs.final4k" in final["if"] and "phase=publish" in final["run"]
+    preview = [s for s in steps if s.get("name", "").startswith("Chain — rendered")][0]
+    assert "!inputs.final4k" in preview["if"]
+    approve = str(_wf("approve.yml"))
+    assert "final4k=true" in approve and "-f phase=publish" not in approve
+    import yaml
+    from pathlib import Path
+    assert yaml.safe_load(Path("config/settings.yaml").read_text(encoding="utf-8"))["post"]["upload_height"] == 0

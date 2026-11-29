@@ -367,7 +367,7 @@ visuals:
     face_top: 0.0
 
 post:
-  upload_height: 2160         # the YouTube file is the finished cut scaled to 4K (final_2160p.mp4); 0 = off
+  upload_height: 0            # founder 2026-11-29: previews are 1080p only; the publish render is native 4K (FINAL_4K, weekly.yml final4k)
   # Render speed (2026-11-21): the 1080p cut and the 4K master come out of one final pass, on the hosted
   # runner's 4 CPUs. Measured on the W47-en frames (SSIM against the source, docs/LESSONS.md):
   #   1080p: slow/medium crf 18 cost as much CPU as the whole 4K encode; veryfast crf 16 = medium crf 18
