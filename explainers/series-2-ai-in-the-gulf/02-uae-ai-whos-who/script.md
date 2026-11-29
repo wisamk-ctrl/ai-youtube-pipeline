@@ -1,6 +1,6 @@
-[On-Screen Text: One chairman. Three seats.]
+[On-Screen Text: One council. One company. One fund.]
 
-One man chairs Abu Dhabi's AI council, the AI company G42, and the AI investment company MGX. [Pause] By the end, you'll have a map of the UAE's AI system. Who sets the rules, who holds the money, who builds, and where America fits.
+Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm. [Pause] They share a chairman. [Pause] By the end, you'll have a map of the UAE's AI system. Who sets the rules, who holds the money, who builds, and where America fits.
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
 
@@ -144,8 +144,6 @@ In May 2025, a 5-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. G42 builds
 
 Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips. OpenAI calls it its first "OpenAI for Countries" partnership. Reuters puts the first phase at [Pause] 30 billion dollars. [Pause]
 
-Plans can shift. In September 2026, Reuters reported, citing six people familiar with the matter, that the UAE is revising the campus after the Iran war. [Pause] It would likely become a network of sites, with air defences and some facilities underground. G42 told Reuters work is "progressing as planned" and details are "subject to continuous review".
-
 [On-Screen Text: Wissam's view]
 
 This next part is my view. [DRAFT VIEW: founder to confirm]
@@ -166,7 +164,7 @@ Two: each player has a role. G42 builds and operates. Mubadala and MGX hold the 
 
 [On-Screen Text: 3. The American bargain]
 
-Three: chips and capital from America arrive with security conditions attached. And the big campus design, Reuters reports, is under review.
+Three: American chips and partnerships arrive with security conditions attached.
 
 [Pause 2s]
 

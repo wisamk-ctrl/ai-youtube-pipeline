@@ -96,3 +96,11 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   the summary's thread) are [Face] shots, not cards or network animation.
 - Generic, not national: "system integrators selling to Gulf governments", not "Jordanian companies".
 - The call to action is "give it a like, subscribe", not "Hype".
+
+## Official sources only on conflict and security (founder 2026-11-29)
+- On war, attacks, defence or security of national infrastructure: say only what an official source said on the
+  record (a government, a regulator, the company itself in its own statement). No anonymous-source reporting
+  ("people familiar"), no "reportedly", no guesswork, even when a major outlet carries it. If nothing official exists,
+  leave the subject out.
+- A senior leader's several posts are stated plainly and respectfully (the institutions "share a chairman"), never as
+  a hook built on one person ("one man, three seats").
