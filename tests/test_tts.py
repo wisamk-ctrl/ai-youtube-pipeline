@@ -121,3 +121,15 @@ def test_the_closing_sentence_can_take_its_own_tone():
         "[excited] A new episode every Sunday. [warm] Subscribe."
     assert tts.styled("Subscribe.", style, last=True) == "[warm] Subscribe."
     assert tts.styled("Sunday. Subscribe.", style) == "[excited] Sunday. Subscribe."
+
+
+def test_arabic_names_get_their_arabic_pronunciation_in_the_speech_only():
+    """Founder 2026-11-29: Arabic names, his own included, are said the Arabic way."""
+    from pipeline.video import tts
+    table = {"Mohammed bin Rashid Al Maktoum": "/a/", "Mohammed bin Rashid": "/b/", "Wissam": "/c/"}
+    out = tts.pronounced("Sheikh Mohammed bin Rashid Al Maktoum met Wissam. Mohammed bin Rashid spoke.", table)
+    assert out == ('Sheikh <pron ipa="/a/">Mohammed bin Rashid Al Maktoum</pron> met <pron ipa="/c/">Wissam</pron>. '
+                   '<pron ipa="/b/">Mohammed bin Rashid</pron> spoke.')
+    assert tts.pronounced(out, table) == out            # never wrapped twice
+    assert tts.pronounced("Wissamy", table) == "Wissamy"
+    assert "Wissam Kishek" in tts.pronunciations()

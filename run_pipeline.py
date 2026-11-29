@@ -182,6 +182,7 @@ def _shotlist(cfg: dict, out: Path, script: str, duration: float, srt: Path | No
     v = cfg.get("visuals", {})
     shots = visuals.plan(script, duration, srt, cfg["scripting"]["words_per_minute"],
                          max_visual=float(v.get("max_visual_seconds", 12)),
+                         min_shot=float(v.get("min_shot_seconds", 1.5)),
                          card_max=float(v.get("max_card_seconds", 5)),
                          corner=bool(v.get("corner", {}).get("enabled", False)),
                          face_mode=str(v.get("face_mode", "normal")),

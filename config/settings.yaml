@@ -327,6 +327,7 @@ visuals:
   face_share: [0.10, 0.20]    # target share of runtime with the presenter full-frame (founder, 2026-10-26)
   face_share_max: 0.25
   max_face_seconds: 12
+  min_shot_seconds: 3.0       # a shorter shot joins the one before it (founder 2026-11-29: "some animations show for a few seconds only")
   max_visual_seconds: 9       # a longer visual is cut into parts, each a new clip of the same subject (W46-en)
   max_card_seconds: 11        # a source, number or title card may hold this long (W46-en: at 5 the rest went to filler footage)
   stock:

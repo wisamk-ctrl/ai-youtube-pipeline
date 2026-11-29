@@ -98,15 +98,12 @@ Then the test is simple: how accurate is the answer? And how easy is it to reach
 
 [Pause]
 
-[Visual: title Jordanian suppliers to Gulf governments]
-And any Jordanian company selling solutions to Gulf governments may get asked the same questions.
+[Visual: title System integrators selling to Gulf governments]
+And any system integrator selling solutions to Gulf governments may get asked the same questions.
 
 What are we watching? Exactly which services will be in the first batch.
 
 [Pause 2s]
-
-[Face]
-Hi everyone, welcome to AI This Week. I'm Wissam.
 
 [Visual: stock fiber optic cables light]
 This episode's theme: AI is moving into big deals and public services, and US chip policy is shifting under the Gulf's feet.
@@ -119,8 +116,16 @@ This episode's theme: AI is moving into big deals and public services, and US ch
 
 Before we go on: what's next is my opinion, not news.
 
+I think Mira is a fantastic initiative. The UAE's Minister of Cabinet Affairs, Mohammad Al Gergawi, calls it the first government assistant designed to work for all citizens and residents.
+
+[Pause]
+
+Whether it's the very first or one of the first, this is the way forward. And once again, the UAE is leading the world.
+
+[Pause]
+
 [Visual: motion state agent]
-An agent that speaks on behalf of the state? The people who built it and run it are responsible for every answer it gives.
+That said, an agent that speaks on behalf of the state? The people who built it and run it are responsible for every answer it gives.
 
 And I'd want two things from day one.
 
@@ -137,7 +142,7 @@ And to be fair, there's a reasonable counterview: too many restrictions can make
 
 But I think if the Gulf builds accountability in from the start, it becomes an advantage, not a brake.
 
-And the same goes for any government in the region, Jordan included, when it decides to go down this road.
+And the same goes for any government in the region when it decides to go down this road.
 
 [Pause 2s]
 
@@ -550,6 +555,6 @@ Next week, it's GITEX in Dubai, and we'll cover its biggest announcements.
 I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
 
 [Face]
-If this episode was useful, give it a Hype, subscribe to the channel, and tell us what you think.
+If this episode was useful, give it a like, subscribe to the channel, and tell us what you think.
 
 Thanks for watching, take care.

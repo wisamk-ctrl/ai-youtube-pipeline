@@ -1,0 +1,15 @@
+# How the English voice says Arabic (and other non-English) names: term → IPA, written with English phones
+# only (HeyGen refuses ħ, ʔ, q and x with "unsupported phones"). Founder 2026-11-29: "for all Arabic names we
+# need to pronounce it in Arabic ... even my name". Applied to the speech only; subtitles keep the spelling.
+# Longest terms first does not matter: the code matches longer terms before shorter ones.
+"Mohammed bin Rashid Al Maktoum": "/muˈhæmæd bɪn rɑːˈʃiːd ɑːl mækˈtuːm/"
+"Mohammed bin Rashid": "/muˈhæmæd bɪn rɑːˈʃiːd/"
+"Asharq Al-Awsat": "/æʃˈʃɑːrk ælˈɑːwsæt/"
+"Wissam Kishek": "/wɪˈsɑːm ˈkɪʃɪk/"
+"Wissam": "/wɪˈsɑːm/"
+"Khaleej Times": "/kæˈliːdʒ taɪmz/"
+"Abu Dhabi": "/ˈæbu ˈðɑːbi/"
+"Wamda": "/ˈwæmdæ/"
+"Mira": "/ˈmiːrɑː/"
+"HUMAIN": "/huːˈmeɪn/"
+"Mohammad Al Gergawi": "/muˈhæmæd æl ɡɝˈɡɑːwi/"

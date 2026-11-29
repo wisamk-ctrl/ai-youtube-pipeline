@@ -77,6 +77,25 @@ def speech_opts(style: dict[str, Any] | None) -> dict[str, Any]:
     return {k: v for k, v in (style or {}).items() if k in ("speed", "pitch_variance", "pitch_shift", "expressiveness_boost")}
 
 
+def pronunciations(path: Path | None = None) -> dict[str, str]:
+    import yaml
+    path = path or Path(__file__).resolve().parents[2] / "config" / "pronunciations_en.yaml"
+    return {str(k): str(v) for k, v in ((yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}).items()}
+
+
+def pronounced(text: str, table: dict[str, str] | None = None) -> str:
+    """English speech with Arabic names said the Arabic way: each listed term wrapped in HeyGen's inline IPA
+    (<pron ipa="/…/">term</pron>), longest terms first, never inside a tag already placed. Speech only: the
+    script and the subtitles keep the spelling (founder 2026-11-29)."""
+    table = pronunciations() if table is None else table
+    if not table:
+        return text
+    terms = sorted(table, key=len, reverse=True)
+    rx = re.compile(r"<pron [^>]*>.*?</pron>|(?<![\w-])(" + "|".join(re.escape(t) for t in terms) + r")(?![\w-])", re.I)
+    lookup = {t.lower(): v for t, v in table.items()}
+    return rx.sub(lambda m: m.group(0) if not m.group(1) else f'<pron ipa="{lookup[m.group(1).lower()]}">{m.group(1)}</pron>', text)
+
+
 def text_sha(text: str, style: dict[str, Any] | None = None) -> str:
     import hashlib
     key = " ".join(text.split()) + (repr(sorted(style.items())) if style else "")
@@ -92,8 +111,8 @@ def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] |
     except (OSError, yaml.YAMLError):
         return False
     return (isinstance(data, dict) and set(data) == {c["id"] for c in chunks}
-            and all(isinstance(data[c["id"]], dict) and data[c["id"]].get("text_sha") == text_sha(c["text"], style)
-                    for c in chunks))
+            and all(isinstance(data[c["id"]], dict) and data[c["id"]].get("text_sha") in
+                    (text_sha(c["text"], style), text_sha(pronounced(c["text"]), style)) for c in chunks))
 
 
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
@@ -113,9 +132,10 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     out: dict[str, Any] = {}
     for c in chunks:
         extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
-        url, secs = speak_fn(styled(c["text"], style, last=c is chunks[-1]), voice, "en" if en else "ar", key, model, **extra)
+        said = pronounced(c["text"]) if en else c["text"]
+        url, secs = speak_fn(styled(said, style, last=c is chunks[-1]), voice, "en" if en else "ar", key, model, **extra)
         log.info("Voiced %s: %.1f s", c["id"], secs)
-        out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": text_sha(c["text"], style)}
+        out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": text_sha(said, style)}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("# Voiced automatically through the HeyGen API (pipeline/video/tts.py).\n"
                     + yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")
