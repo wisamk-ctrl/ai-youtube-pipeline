@@ -471,7 +471,7 @@ jobs:
         if: success() && inputs.final4k && !inputs.test_run && inputs.phase == 'assemble'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="${{ inputs.week }}"
+        run: gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="${{ inputs.week }}" -f publish_again=${{ inputs.publish_again }}
       - name: Chain — rendered → preview and ask the founder to publish
         if: success() && inputs.chain && !inputs.final4k && !inputs.test_run && inputs.phase == 'assemble' && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) == ''
         env:

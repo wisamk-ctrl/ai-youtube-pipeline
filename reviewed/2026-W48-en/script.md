@@ -316,7 +316,7 @@ An open model is one the company publishes, so anyone can run it on their own sy
 
 That's the news. Let's read it.
 
-[Visual: stock gpu graphics card]
+[Visual: stock computer chip on a circuit board]
 The main supplier behind AI projects in the Gulf is now tied to US politics, and to open investigations.
 
 And how big is that dependence?

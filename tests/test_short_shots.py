@@ -66,3 +66,9 @@ def test_the_source_label_sits_clear_of_the_captions():
     css = re.search(r"\.credit\{([^}]*)\}", visual_assets.source_html(item, 1920, 1080)).group(1)
     assert "top:" in css and "bottom:" not in css
     assert int(re.search(r"top:(\d+)px", css).group(1)) < 1080 * 0.2
+
+
+def test_a_frame_long_leftover_after_the_last_face_clip_is_not_a_shot():
+    """W48-en: the sign-off face clip ended 0.01 s before the audio, and a one-frame stock shot closed the episode."""
+    out = v._only_faces([Shot("visual", "stock", "racks", 0.0, 10.0), Shot("face", "", "", 10.0, 18.0)], [(10.0, 17.99)], min_shot=3.0)
+    assert lens(out) == [("visual", "stock", 0.0, 10.0), ("face", "", 10.0, 18.0)]

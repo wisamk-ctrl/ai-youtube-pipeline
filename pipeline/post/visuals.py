@@ -295,6 +295,9 @@ def _only_faces(shots: list[Shot], spans: list[tuple[float, float]], min_shot: f
     out: list[Shot] = []
     for n, s in enumerate(kept):
         nxt = kept[n + 1] if n + 1 < len(kept) else None
+        if s.mode == "visual" and s.seconds < 0.1 and out:     # W48-en ended on a 0.01 s shot after the sign-off:
+            out[-1].end = s.end                                # under a frame or two, whatever comes before holds
+            continue
         if s.mode == "visual" and s.kind not in CARDS and s.seconds < min_shot and nxt and nxt.mode == "visual":
             nxt.start = s.start
             continue
