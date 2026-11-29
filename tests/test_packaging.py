@@ -354,3 +354,13 @@ def test_a_weeks_own_hashtags_and_tags_come_first():
     body = youtube_upload.video_body({"episode_title_ar": "عنوان", "tags": ["UAE", "AI agent"]}, text, cfg,
                                      datetime(2026, 11, 29, 13, tzinfo=timezone.utc))
     assert body["snippet"]["tags"][:3] == ["UAE", "AI agent", "AI"]
+
+
+def test_shorts_carry_the_weeks_hashtags_too():
+    """Founder 2026-11-29: #UAE and #AIAgent on the Shorts as well."""
+    from pipeline.publish import social, youtube_upload
+    cfg = {**CFG, "publish": {**CFG.get("publish", {}), "hashtags_en": ["#AI"]}, "social": {}}
+    d = youtube_upload.short_description({"title": "T"}, "abc", cfg, "en", ["#UAE", "#AIAgent"])
+    assert d.splitlines()[-1] == "#Shorts #UAE #AIAgent #AI"
+    c = social.caption({"title": "T"}, cfg, "en", "instagram", None, ["#UAE", "#AIAgent"])
+    assert "#UAE #AIAgent #AI" in c

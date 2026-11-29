@@ -165,13 +165,14 @@ def upload(video: Path, plan: dict[str, Any], sources: list[dict[str, Any]], cfg
     return video_id
 
 
-def short_description(short: dict[str, Any], episode_id: str, cfg: dict[str, Any], lang: str = "ar") -> str:
+def short_description(short: dict[str, Any], episode_id: str, cfg: dict[str, Any], lang: str = "ar",
+                      extra: list[str] | None = None) -> str:
     t = int(short.get("episode_start") or 0)
     link = f"https://youtu.be/{episode_id}" + (f"?t={t}" if t else "")
     en = lang == "en"
     lines = [desc.clean(short["title"]), "", f"{'Full episode' if en else 'الحلقة الكاملة'}: {link}", "",
              desc.DISCLOSURE_EN if en else desc.DISCLOSURE_AR, "",
-             " ".join(["#Shorts", *cfg["publish"].get("hashtags_en" if en else "hashtags", [])])]
+             " ".join(dict.fromkeys(["#Shorts", *(extra or []), *cfg["publish"].get("hashtags_en" if en else "hashtags", [])]))]
     return "\n".join(lines)[: desc.DESC_LIMIT]
 
 
@@ -179,6 +180,8 @@ def upload_shorts(out_dir: Path, episode_id: str, cfg: dict[str, Any], publish_a
     """Each Short with its title + #Shorts and the full-episode link; off unless publish.shorts.enabled."""
     if not cfg["publish"].get("shorts", {}).get("enabled", False):
         return []
+    plan_f = out_dir / "plan.json"
+    plan = json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}
     meta = out_dir / "shorts" / "shorts.json"
     if not meta.exists():
         return []
@@ -188,8 +191,11 @@ def upload_shorts(out_dir: Path, episode_id: str, cfg: dict[str, Any], publish_a
         if not f.exists():
             continue
         title = f"{desc.clean(s['title'])[:90]} #Shorts"
-        body = {"snippet": {"title": title, "description": short_description(s, episode_id, cfg, _week_language(out_dir)),
-                            "tags": cfg["publish"].get("tags_en" if _week_language(out_dir) == "en" else "tags", [])[:30], "categoryId": CATEGORY_SCIENCE_TECH,
+        body = {"snippet": {"title": title, "description": short_description(s, episode_id, cfg, _week_language(out_dir),
+                                                                             plan.get("hashtags")),
+                            "tags": list(dict.fromkeys([*(plan.get("tags") or []), *cfg["publish"].get(
+                                "tags_en" if _week_language(out_dir) == "en" else "tags", [])]))[:30],
+                            "categoryId": CATEGORY_SCIENCE_TECH,
                             "defaultLanguage": _week_language(out_dir), "defaultAudioLanguage": _week_language(out_dir)},
                 "status": _status(cfg, publish_at)}
         vid = _insert(yt, body, f)

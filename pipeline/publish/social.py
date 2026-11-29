@@ -147,10 +147,12 @@ def photo_credits(credits: list[dict[str, Any]] | None, lang: str) -> str:
 
 
 def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str,
-            credits: list[dict[str, Any]] | None = None) -> str:
+            credits: list[dict[str, Any]] | None = None, extra: list[str] | None = None) -> str:
+    """`extra`: the week's own hashtags (reviewed/<week>/meta.yaml), placed first (founder 2026-11-29)."""
     from pipeline.publish import description as desc
     s = cfg.get("social", {})
     tags = s.get(f"hashtags_{lang}") or cfg["publish"].get("hashtags_en" if lang == "en" else "hashtags", [])
+    tags = list(dict.fromkeys([*(extra or []), *tags]))
     if platform == "youtube":
         tags = ["#Shorts", *tags]
     more = s.get(f"more_{lang}", "Full episode on YouTube: link in bio" if lang == "en" else "الحلقة الكاملة على يوتيوب")
@@ -162,7 +164,7 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
             more = (f"Latest full episode: {ep}\nChannel: {s['channel_url']}" if lang == "en"
                     else f"آخر حلقة كاملة: {ep}\nالقناة: {s['channel_url']}")
     if platform == "linkedin":   # broad, high-reach tags (founder 2026-11-18)
-        tags = list(s.get(f"linkedin_hashtags_{lang}", tags))[:10]
+        tags = list(dict.fromkeys([*(extra or []), *s.get(f"linkedin_hashtags_{lang}", tags)]))[:10]
     if platform in ("linkedin", "youtube", "facebook"):   # these show links (founder 2026-11-28: not WhatsApp)
         more += follow_line(s, lang)
     if platform == "youtube" and cfg.get("publish", {}).get("partnerships_email"):
@@ -191,6 +193,8 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
     platforms = [p for p in s.get("platforms", PLATFORMS) if p in PLATFORMS]
     cred = out_dir / "credits.json"
     credits = json.loads(cred.read_text(encoding="utf-8")) if cred.exists() else []
+    plan_f = out_dir / "plan.json"
+    extra = list((json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}).get("hashtags") or [])
     new = []
     for n, (sh, due) in enumerate(zip(shorts, slots), 1):
         name = f"{week}-short-{n:02d}.mp4"
@@ -199,7 +203,7 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
             "approved": not s.get("require_approval", True),
-            "captions": {p: caption(sh, cfg, lang, p, credits) for p in platforms},
+            "captions": {p: caption(sh, cfg, lang, p, credits, extra) for p in platforms},
             "posts": {p: {"status": "queued"} for p in platforms},
         })
     queue.extend(new)
