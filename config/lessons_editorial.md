@@ -37,8 +37,8 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **The first minute decides the episode (YouTube retention, W45-en, 2026-11-19).** Half the viewers had left by
   0:55 and the steepest drop came at 0:11, inside the opening. So: the first words are the lead story and why it
   matters to someone here, said in the first 20 seconds; no greeting, no channel introduction and no list of
-  what's coming before it. The welcome and "this week on AI This Week" come after the first story, in one
-  sentence. Never open with the show's name, the date or "in this episode". The Monday report's "Where viewers
+  what's coming before it. After the first story comes the episode's theme in one sentence, with no welcome
+  (2026-11-29: the founder cut the welcome that used to sit there). Never open with the show's name, the date or "in this episode". The Monday report's "Where viewers
   leave" section checks whether this works; revise this lesson from those numbers.
 - **The opening is checked in code (2026-11-26).** W47-en broke the rule above anyway: four stories and two title
   cards in a 75-word cold open, then a welcome with the host's career before the first story, which restated the
@@ -68,13 +68,11 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   is not breaking. One outage story a week is the default; a second needs a count that makes it bigger than the
   first.
 
-- **English edition: no welcome in the middle of the episode (founder, W48-en, 2026-11-29).** The W48 English
-  script opened on the lead story and, after it, said "Hi everyone, welcome to AI This Week. I'm Wissam." The
-  founder cut that line as a second introduction: the host introduces himself once, in the closing bio ("I'm
-  Wissam Kishek. I've spent 25 years…", which stays). In the English edition, go from the first story straight to
-  the episode's theme, with no greeting and no "I'm Wissam" before the closing. (Open with the founder: the Arabic
-  edition still has its one welcome after the first story, as the first-minute lesson above and the writer's
-  structure require; this rule does not apply to it until he says so.)
+- **No welcome, in any edition (founder, 2026-11-29).** The W48 English script opened on the lead story and,
+  after it, said "Hi everyone, welcome to AI This Week. I'm Wissam." The founder cut it as a second introduction
+  and confirmed the same for every edition. No «أهلاً فيكم», no "welcome to", no "I'm Wissam" / «معكم وسام»
+  anywhere before the sign-off: go from the first story straight to the episode's theme. The host introduces
+  himself once, in the sign-off, with the approved line (name and background).
 - **The English edition speaks to the region, not to one country (founder, W48-en, 2026-11-29).** "Any Jordanian
   company selling to Gulf governments" became "any system integrator selling to Gulf governments", and "Jordan
   included" was cut. In English, name the role the viewer holds (system integrator, CIO, bank, telco, regulator),

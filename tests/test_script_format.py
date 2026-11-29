@@ -18,10 +18,10 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 Let's start with the full story.
 """
     rules = {f.rule for f in lint_opening(bad)}
-    assert rules == {"hook-words", "hook-cards", "welcome-first", "welcome-words"}
+    assert rules == {"hook-words", "hook-cards", "welcome"}
 
 
-def test_opening_lint_passes_a_short_hook_and_a_welcome_after_the_first_story():
+def test_opening_lint_passes_a_short_hook_and_flags_a_welcome_anywhere():
     from pipeline.script_format import lint_opening
     good = """[Section: Opening]
 Microsoft's email and AI assistant went down for days. In Britain, hospitals went back to paper.
@@ -34,7 +34,23 @@ Hi everyone, welcome to AI This Week, I'm Wissam.
 [Section: The IPO]
 Next, the listing.
 """
-    assert lint_opening(good) == []
+    found = lint_opening(good)            # founder 2026-11-29: no welcome in any edition, wherever it sits
+    assert [f.rule for f in found] == ["welcome"] and "section 2" in found[0].detail
+    assert lint_opening(good.replace("Hi everyone, welcome to AI This Week, I'm Wissam.\n", "")) == []
+    assert [f.rule for f in lint_opening("[Section: الافتتاحية]\nخبر.\n\n[Section: الخبر]\nأهلاً فيكم بأسبوع الذكاء.\n")] == ["welcome"]
+
+
+def test_the_host_line_goes_in_the_sign_off_when_there_is_no_welcome():
+    from pipeline.script_format import ensure_host_intro
+    line = "I'm Wissam Kishek. I've spent 25 years in enterprise software."
+    s = "[Section: Opening]\nMira has a date.\n\n[Section: Closing]\nNext week, GITEX.\n\n[Face]\nThanks for watching, take care.\n"
+    out = ensure_host_intro(s, line, lang="en")
+    assert out == ("[Section: Opening]\nMira has a date.\n\n[Section: Closing]\nNext week, GITEX.\n\n" + line
+                   + "\n\n[Face]\nThanks for watching, take care.\n")
+    assert ensure_host_intro(out, line, lang="en") == out            # already there: unchanged
+    edited = out.replace("enterprise software.", "enterprise software, across Turkey and Africa.")
+    assert ensure_host_intro(edited, line, lang="en") == edited      # introduced in other words: never twice
+    assert ensure_host_intro("[Section: X]\n[Face]\n", line) == "[Section: X]\n[Face]\n"   # nothing spoken: left alone
 
 
 def test_a_script_with_only_the_writers_title_cards_still_goes_to_the_director():

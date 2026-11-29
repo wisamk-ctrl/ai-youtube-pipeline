@@ -683,3 +683,16 @@ repeated them. The older lessons were read by every pass and answered for by non
   decision on how many Shorts a day carry a variant.
 - **Not built: anything specific to TikTok or LinkedIn.** The numbers say where the viewers are, not what to
   change there. The daily cap (two breaking Shorts) is in the story-choice entry above.
+
+## 2026-11-29: no welcome, in any edition (founder)
+The founder confirmed that "no second intro" applies to every edition. The welcome after the first story, which
+the writer's structure and `lint_opening` had required since 2026-11-26, is gone.
+- Writer's structure (`scripting/prompts.py`): after the first story, one sentence on the episode's theme; no
+  greeting and no «معكم وسام» before the sign-off. The translator leaves out a welcome if the Arabic has one.
+- `lint_opening` now has one rule, `welcome`, for a greeting ANYWHERE in the script, in either language.
+- `ensure_host_intro` puts the approved host line in the sign-off, before the goodbye, when the script has no
+  Welcome section; a script that already says the full name in other words is left alone (W48-en says "Turkey"
+  where the approved line says "Türkiye": without that guard it would have introduced the host twice).
+- The style guide's two lines that taught «أهلاً فيكم» are rewritten, and the lesson is in
+  `config/lessons_editorial.md`, so the rules checklist answers for it on every script.
+

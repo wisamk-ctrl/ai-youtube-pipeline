@@ -499,13 +499,28 @@ _FIRST_NAME = {"ar": re.compile(r"معكم وسام(?! كيشك)[.،]?"), "en": 
 
 
 def ensure_host_intro(script: str, line: str, lang: str = "ar") -> str:
-    """The Welcome section introduces the host with the approved line (full name and bio). A bare first name is
-    replaced by it; a Welcome without any name gets it after its first spoken line. Already there: unchanged."""
+    """The host is introduced once, with the approved line (full name and bio). Since 2026-11-29 a script has no
+    welcome (founder: "no second intro", every edition), so the line goes in the sign-off: its own paragraph just
+    before the last spoken line (the goodbye). An older script that still has a Welcome section gets it there, as before:
+    a bare first name is replaced by the line, a Welcome without a name gets it after its first spoken line.
+    Already in the script: unchanged."""
     if not line or line in script:
         return script
     m = _WELCOME_RE.search(script)
     if not m:
-        return script
+        # Already introduced in other words (W48-en says "Turkey" where the approved line says "Türkiye"): the
+        # line's first sentence, the full name, is there, so adding the line would introduce the host twice.
+        head = re.split(r"[.،]", line, maxsplit=1)[0].strip()
+        if head and head in script:
+            return script
+        lines = script.split("\n")
+        spoken = [k for k, ln in enumerate(lines) if ln.strip() and not ln.strip().startswith("[")]
+        if len(spoken) < 2:                      # nothing to sign off from: leave the script alone
+            return script
+        k = spoken[-1]                           # the last spoken line is the goodbye; the host line goes before it,
+        while k > 0 and lines[k - 1].strip().startswith("[") and not lines[k - 1].startswith("[Section:"):
+            k -= 1                               # ...and before that line's own markers ([Face], [Pause])
+        return "\n".join(lines[:k] + [line, ""] + lines[k:])
     end = script.find("\n[Section:", m.end())
     end = len(script) if end < 0 else end
     section = script[m.end():end]
@@ -532,16 +547,14 @@ _GREETING_ANY = re.compile(r"أهلا\s+فيكم|أهلا\s+وسهلا|أهلا�
 _TITLE_CARD = re.compile(r"\[Visual:\s*title\b", re.I)
 OPENING_HOOK_MAX_WORDS = 50       # one story, its number, one question, and one sentence teasing what comes next
 OPENING_TITLE_CARDS_MAX = 1
-WELCOME_MAX_WORDS = 20            # name and show; the career line belongs at the sign-off
 OPENING_RULES = {
     "hook-words": f"the cold open (before the first [Section] that follows it) runs over {OPENING_HOOK_MAX_WORDS} "
                   "spoken words: keep one story, its number and one question, then one sentence on what's coming",
     "hook-cards": "more than one title card in the cold open: it lists several stories instead of hooking on one; "
                   "tease the others in a single spoken sentence",
-    "welcome-first": "the greeting comes before the first story: go from the hook straight into the first story's "
-                     "facts, and welcome viewers in one sentence after that story's 'why it matters'",
-    "welcome-words": f"the welcome runs over {WELCOME_MAX_WORDS} spoken words: name and show only; the host's "
-                     "background goes in the sign-off",
+    "welcome": "the script greets or welcomes viewers: there is no welcome in any edition (founder 2026-11-29, "
+               "\"no second intro\"). Cut it: go from the hook into the first story, and from that story straight to "
+               "the episode's theme. The host's name and background are said once, in the sign-off",
 }
 
 
@@ -557,7 +570,7 @@ def _sections_of(script: str) -> list[tuple[str, str]]:
 
 
 def lint_opening(script: str) -> list[VoiceFinding]:
-    """The opening's shape: a short hook on one story, the first story next, a one-line welcome after it."""
+    """The opening's shape: a short hook on one story, the first story next, and no welcome anywhere."""
     secs = _sections_of(script)
     if not secs:
         return []
@@ -569,18 +582,11 @@ def lint_opening(script: str) -> list[VoiceFinding]:
     cards = len(_TITLE_CARD.findall(hook))
     if cards > OPENING_TITLE_CARDS_MAX:
         out.append(VoiceFinding("hook-cards", secs[0][0] or "cold open", f"{cards} title cards"))
-    for n, (title, body) in enumerate(secs):
+    for n, (title, body) in enumerate(secs):          # a greeting anywhere, not only at the top
         g = _GREETING_ANY.search(spoken_text(body))
-        if not g:
-            continue
-        before = len(spoken_words(spoken_text(body)[:g.start()]))
-        if n == 0 or (n == 1 and before < 3):   # in the hook, or opening the section after it, before any facts
-            out.append(VoiceFinding("welcome-first", title or "opening", f"greeting in section {n + 1}"))
-        if title and n > 0:
-            w = spoken_words(spoken_text(body))
-            if len(w) > WELCOME_MAX_WORDS and len(w) < 80:   # a dedicated welcome section, not a story with a hello
-                out.append(VoiceFinding("welcome-words", " ".join(w[:12]) + "…", f"{len(w)} words"))
-        break
+        if g:
+            out.append(VoiceFinding("welcome", g.group(0), f"in section {n + 1} ({title or 'opening'})"))
+            break
     return out
 
 

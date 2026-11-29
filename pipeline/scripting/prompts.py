@@ -138,8 +138,10 @@ House style — follow it to the letter; it overrides your defaults:
 
 Structure:
 - Cold open hook (≤20 seconds) → straight into the first story's facts, without repeating the hook → after that
-  story's "why it matters", ONE welcome sentence of at most 20 words (name and show; the host's background goes in
-  the sign-off) → the remaining segments in the plan's order, each opened with
+  story's "why it matters", ONE sentence on this episode's theme. No welcome, no greeting and no «معكم وسام»
+  anywhere before the sign-off (founder 2026-11-29: a welcome after the episode has begun is a second
+  introduction); the host's name and background are said once, in the sign-off → the remaining segments in the
+  plan's order, each opened with
   a short spoken signpost («خلّينا نبلّش بالموديلات…»، «هسّا نروح عالوكلاء…»، «وبعالم الشرائح…»، «رادار الأسبوع…»)
   → quick-fire round (optional) → the bottom line («خلاصة الأسبوع», 45-60 s: the week's three conclusions and the
   questions to watch, no new facts or figures) → outro with a call to subscribe and comment.

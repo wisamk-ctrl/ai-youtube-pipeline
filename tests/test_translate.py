@@ -151,7 +151,9 @@ def test_run_writes_the_english_week(tmp_path):
     dst = tmp_path / "output" / "2026-W45-en"
     client = FakeClient([EN])
     summary = translate.run(src, dst, load_settings(), client)
-    assert (dst / "script.md").read_text(encoding="utf-8").strip() == EN
+    got = (dst / "script.md").read_text(encoding="utf-8").strip()
+    bio = load_settings()["publish"]["host_intro_en"]     # 2026-11-29: with no welcome, the host line goes in the sign-off
+    assert got.count(bio) == 1 and got.replace(bio + "\n\n", "") == EN
     assert json.loads((dst / "items.json").read_text(encoding="utf-8"))[0]["url"] == ITEM.url
     plan = json.loads((dst / "plan.json").read_text(encoding="utf-8"))
     assert plan["language"] == "en" and plan["translated_from"] == "2026-W45"
