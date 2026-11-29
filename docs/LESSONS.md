@@ -586,3 +586,22 @@ Short costs, because `pricing` was empty and only the Arabic episode run wrote `
   `translate._ask` sent no effort. Still on the default: the editorial plan, the critic, Short drafts, the
   explainer episode, the newsletter and the inbox.
 - Not recorded yet: the ranking judge, radar tagging and the inbox (their jobs write no `usage.json`).
+
+## 2026-11-29: the pipeline looks at its own picture (visual check)
+The founder was the only one looking at the picture: the W48 English preview went out on 28 Nov with Arabic on
+an English episode, photos and footage that did not match the line, and off-topic stock. "I go through every
+render's contact sheet" was a promise with no contact sheet behind it.
+- `pipeline/post/visual_check.py`, run at the end of the edit (`run_pipeline._visual_check`): the shot list is saved
+  (`shots.json`; it used to be thrown away), one frame per shot is taken from the FINISHED video and tiled into
+  `contact_sheet.jpg`, code flags a shot under `visuals.min_shot_seconds`, a finder model (Sonnet) reports every
+  doubt, and a verifier (Opus, told the flag is wrong unless the frame clearly shows it) keeps only what stands.
+- The result goes first on the review issue's "ready" comment (`scripts/visual_check.py line`), and a breaking
+  Short posts on its own only when the picture passed too.
+- `post.visual_gate` is `warn` until a real episode shows how often it is wrong; `block` then holds the preview
+  until each flag is answered in `reviewed/<week>/visual_ok.txt` as `(shot number) why it is fine`.
+- A shot nobody looked at (no frame, no answer, an outage) is **unchecked**, never clean, and a check that did not
+  run says so and never holds an episode.
+- **What it cannot do:** it never names a real person from a face, so the right-person check stays in
+  `post/photos.py`; one frame per shot misses a fault at a clip's start or end; a Short's own hook and end cards
+  are not looked at.
+- To look at a render that already exists: the `visual-check` workflow (week name; reads the previews branch).

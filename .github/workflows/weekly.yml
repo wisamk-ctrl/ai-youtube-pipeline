@@ -468,6 +468,8 @@ jobs:
           # downloading the 2.6 GB week artifact again (about 20 min). One push for the video and the files.
           bash scripts/preview.sh all "$WEEK" "output/$WEEK"
           QC=$(for f in output/"$WEEK"/shorts/short_*.mp4; do [ -f "$f" ] && echo "**$(basename "$f")**: $(python scripts/short_check.py "$f")"; done || true)
+          VC=$(python scripts/visual_check.py line "output/$WEEK" || true)     # a frame of every shot, looked at
+          QC="$VC"$'\n\n'"$QC"
           python scripts/review_issue.py ready "$WEEK" "$QC"
       - name: Breaking Short ready → preview and tell the founder
         if: success() && !inputs.test_run && inputs.phase == 'assemble' && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) != ''
@@ -494,6 +496,10 @@ jobs:
         run: |
           bash scripts/preview.sh text "$WEEK" "output/$WEEK"
           QC=$(python scripts/short_check.py "output/$WEEK/shorts/short_01.mp4" || true)
+          # The picture is looked at too: anything but a clean visual check goes first, so the Short is held for
+          # the founder (breaking_auto posts only when the report starts with the passed line).
+          VC=$(python scripts/visual_check.py line "output/$WEEK" || true)
+          case "$VC" in "✅"*) QC="$QC"$'\n\n'"$VC" ;; *) QC="$VC"$'\n\n'"$QC" ;; esac
           # Founder 2026-11-25: until breaking.auto_post_until, a Short with a clean check posts on its own.
           if AUTO=$(python scripts/breaking_auto.py "$WEEK" "$QC"); then go=1; else go=0; fi
           python scripts/breaking_issue.py ready "$WEEK" "$QC

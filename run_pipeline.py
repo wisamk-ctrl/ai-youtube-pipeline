@@ -413,6 +413,9 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
     # The YouTube package: chapters' timeline, thumbnail, native vertical Shorts (from the edit, pre-sting).
     packaging.write_timeline(out, script, result["srt"], cfg, sting_span,
                              audio.duration_of(tail) if tail else None, audio.duration_of(result["final"]))
+    if cfg.get("visuals", {}).get("enabled") and cfg.get("visual_check", {}).get("enabled", True):
+        with TIMER.stage("visual check (a frame of every shot, looked at)"):
+            _visual_check(cfg, out, result["final"], shots, clips, result["srt"], sting_span)
     try:
         if not brk:
             with TIMER.stage("thumbnails"):
@@ -438,6 +441,29 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         shutil.rmtree(out / tmp, ignore_errors=True)
     TIMER.write(out / "timings.json")
     log.info("Phase 4 done → %s (similarity %.2f, %d shorts)", result["final"], result["similarity"], len(result["shorts"]))
+    from pipeline.post import visual_check        # last, so a held preview still leaves every file to look at
+    ok, msg = visual_check.gate(out, ROOT, str(cfg.get("post", {}).get("visual_gate", "warn")))
+    (log.info if ok and "flagged" not in msg and "did not run" not in msg else log.warning)("Visual gate: %s", msg)
+    if not ok:
+        sys.exit(f"phase post: {msg}")
+
+
+def _visual_check(cfg: dict, out: Path, final: Path, shots: list, clips: dict, srt: Path | None, sting) -> None:
+    """A frame of every shot, looked at beside its line (post/visual_check.py). Never sinks the edit: a check
+    that fails to run is written down as not run, and the gate at the end of the phase reads that."""
+    from pipeline.post import visual_check, visuals
+    try:
+        client = None
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            import anthropic
+            client = anthropic.Anthropic(max_retries=4)
+        visual_check.check(out, Path(final), shots, clips, visuals.read_srt(srt), cfg, client,
+                           str(cfg.get("language", "ar")), sting=sting)
+    except Exception as e:  # noqa: BLE001
+        log.warning("Visual check failed: %s", e)
+        (out / "visual_check.json").write_text(json.dumps(
+            {"ran": False, "why": f"the check crashed: {str(e)[:200]}", "shots": len(shots), "flags": [],
+             "unchecked": []}), encoding="utf-8")
 
 
 def phase_shorts(cfg: dict, out: Path) -> None:

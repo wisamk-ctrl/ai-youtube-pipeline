@@ -14,7 +14,7 @@ start=$(date +%s)
 
 if [ "$what" = "text" ] || [ "$what" = "all" ]; then   # the session that drives the pipeline cannot download artifacts
   mkdir -p "$out/$week-files"
-  for f in items.json script.md voice_pack.md voice_pack.json source_map.md plan.json critique.json shotlist.md cards.json subtitles.srt timeline.json credits.json stock_used.json timings.json thumbnail.png thumbnail_b.png; do
+  for f in items.json script.md voice_pack.md voice_pack.json source_map.md plan.json critique.json shotlist.md shots.json visual_check.md contact_sheet.jpg cards.json subtitles.srt timeline.json credits.json stock_used.json timings.json thumbnail.png thumbnail_b.png; do
     [ -f "$d/$f" ] && cp "$d/$f" "$out/$week-files/" || true
   done
   [ -d "$d/cards" ] && cp -r "$d/cards" "$out/$week-files/cards" || true
