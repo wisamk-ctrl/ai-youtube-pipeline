@@ -1,86 +1,80 @@
 {
   "scores": {
-    "hook": 9,
-    "clarity": 7,
+    "hook": 10,
+    "clarity": 8,
     "pacing": 9,
     "flow": 10,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
-  "minimum": 7,
-  "verdict": "Strong, well-sourced and well-signposted, but move the greeting, break up the long opening run, gloss four jargon terms, and get the founder to sign off the draft view before we record.",
+  "minimum": 8,
+  "verdict": "Strong, well-sourced and well-signposted, but fix the breathless July 2026 export paragraph, explain 'frontier compute', and say Jensen Huang's quote aloud, because right now listeners hear 'puts it more bluntly' followed by silence; then confirm the draft view and record.",
   "defects": [
     {
-      "axis": "hook",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "Greeting/channel intro comes before the first story's facts",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "In July 2026, the US upgraded the UAE's export status"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "First, what the phrase actually means. The term was popularised"
+      "quote": "On chips and frontier models, the most advanced AI models"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Technical term with no few-word explanation",
-      "quote": "On chips and frontier models, the honest answer"
+      "rule": "Technical term with no few-word explanation nearby",
+      "quote": "secure access to US frontier compute by accepting export controls"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Technical term with no few-word explanation",
-      "quote": "WAM reports its compute is reserved for US hyperscalers"
+      "rule": "Pronoun or referent that could point to two things",
+      "quote": "That list includes eight US firms, among them Microsoft"
     },
     {
       "axis": "clarity",
-      "severity": "major",
-      "rule": "Name a non-specialist would not know, unexplained",
-      "quote": "citing its Major Defense Partner role"
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "citing its role as a Major Defense Partner, a formal US status"
     },
     {
       "axis": "clarity",
-      "severity": "major",
-      "rule": "Company name a non-specialist would not know, unexplained",
-      "quote": "According to EY, the UAE still needs a licence"
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Presenter view mixed into reported facts, not labelled",
-      "quote": "For Arabic speakers, that is not a small thing."
+      "severity": "minor",
+      "rule": "Abbreviation that does not work aloud",
+      "quote": "PIF says HUMAIN builds \"the entire AI stack,\""
     }
   ],
   "worst_three": [
     {
-      "where": "Hi everyone, welcome to AI",
-      "problem": "The listener gets the hook, then a greeting and a CV before any story facts arrive. That stalls the momentum the hook built, and the intro runs to three sentences.",
-      "fix": "Move the greeting so it follows the first story's opening facts, after the NVIDIA definition and the Brookings 'spectrum' line. Cut it to one sentence of at most 20 words: 'I'm Wissam Kishek, and this is AI This Week, where 25 years in regional enterprise software meets the news.'"
+      "where": "In July 2026, the US",
+      "problem": "A 26-word opener, then 66 words with no pause, and the listener cannot tell what 'that list' refers to or what G42 got 270 days for.",
+      "fix": "Split it and add a pause: 'In July 2026, the US upgraded the UAE's export status. [Pause] The reason: the UAE is a Major Defense Partner, a formal US status for close military allies. UAE government agencies and a list of approved companies can now get advanced chips without a licence. [Pause] That approved list includes eight US firms, among them Microsoft and OpenAI. G42 and its sister company Core42 got 270 days on the list. After that, they must \"become US companies\" or reapply.'"
     },
     {
-      "where": "First, what the phrase actually",
-      "problem": "Over a hundred words run with no breath, from the definition through Jensen Huang to the chips-and-data-centres stack. On top of that, 'puts it more bluntly' is followed by a quote that is only shown on screen, so the ear hears nothing.",
-      "fix": "Add a [Pause] after the NVIDIA definition quote. Speak the Huang line aloud: 'Its CEO, Jensen Huang, puts it more bluntly: AI, like electricity and the internet, is essential infrastructure for every nation.' Then add another [Pause] before 'To see what your own AI involves'."
+      "where": "secure access to US frontier",
+      "problem": "A general listener hears 'frontier compute' as jargon at the very moment the bargain is spelled out, and 'frontier' is not explained until the closing view.",
+      "fix": "Explain it before the quote: 'The Tony Blair Institute sums up the bargain. Frontier compute means the computing power behind the most advanced AI. The UAE, it says, gets \"secure access to US frontier compute by accepting export controls and limits on Chinese collaboration.\"' Then drop the repeated gloss in Wissam's view."
     },
     {
       "where": "On chips and frontier models",
-      "problem": "Non-specialists hear 'frontier models', 'compute' (used as a noun), 'Major Defense Partner' and 'EY' with no explanation, so the meaning drops out at key points.",
-      "fix": "Gloss each term the first time it is spoken. 'frontier models, the most advanced AI systems'; 'its computing power is reserved for'; 'citing its status as a Major Defense Partner, a top-tier US security ally'; 'According to EY, the global consulting firm'."
+      "problem": "Wissam's view runs 61 words with no breath, so the closing restaurant payoff gets rushed.",
+      "fix": "Add a pause after 'dependence': 'On chips and frontier models, the honest answer for the Gulf today is dependence. [Pause] But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts. That's my view.'"
     }
   ],
   "samples": [
     {
-      "hook": 9,
-      "clarity": 7,
+      "hook": 10,
+      "clarity": 8,
       "pacing": 9,
       "flow": 10,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 7
 }

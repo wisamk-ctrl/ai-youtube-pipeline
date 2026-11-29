@@ -1,74 +1,56 @@
 {
   "scores": {
-    "hook": 9,
-    "clarity": 8,
-    "pacing": 9,
+    "hook": 10,
+    "clarity": 9,
+    "pacing": 10,
     "flow": 10,
-    "arabic": 10,
+    "arabic": 9,
     "value": 10
   },
-  "minimum": 8,
-  "verdict": "A clear, well-sourced and well-signposted explainer that is nearly ready; move the greeting after the first story, split the two three-number sentences and fix the dangling 'It received' before we record.",
+  "minimum": 9,
+  "verdict": "Clean, well-signposted and properly sourced. Fix one ambiguous pronoun and one translated-sounding line, make the 601/756 figures make sense, and have the founder sign off on the 'Wissam's view' section before we record.",
   "defects": [
-    {
-      "axis": "hook",
-      "severity": "major",
-      "rule": "Greeting comes before first story's facts; max one 20-word sentence",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "a 2025 Regulation 10 review issued 601 assessments"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "SDAIA announced in early 2026 that it issued 48 decisions in 2025"
-    },
     {
       "axis": "clarity",
       "severity": "major",
       "rule": "Pronoun whose referent could be two different things",
-      "quote": "It received 756 responses."
+      "quote": "That notice covers how it affects their rights"
     },
     {
-      "axis": "pacing",
+      "axis": "arabic",
       "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "And not every state has a general law."
+      "rule": "Sentence reads as word-for-word translation, odd to native ear",
+      "quote": "Under a 2019 federal law, it is stored and processed inside the UAE"
     }
   ],
   "worst_three": [
     {
-      "where": "Hi everyone, welcome to",
-      "problem": "The channel intro and bio interrupt the cold open before the first story's facts arrive, so the hook stalls on a three-sentence introduction.",
-      "fix": "Move the greeting to after the 'One region, many rulebooks' section, cut to one sentence of 20 words or fewer: 'I'm Wissam Kishek, and this is AI This Week, after 25 years in enterprise software across this region.' Go straight from the hook into 'First, why there is no single Gulf AI law.'"
+      "where": "how it affects their rights",
+      "problem": "After 'Deployers and Operators… users… the system… That notice', a listener cannot tell whether 'it' is the system or the notice, or whose rights 'their' means.",
+      "fix": "Rewrite as: 'Deployers and Operators must tell users, the first time they use the system, how the AI affects their right to correct, erase or object to their data.'"
     },
     {
-      "where": "a 2025 Regulation 10 review",
-      "problem": "Three figures in one sentence, then a stray 'It' after a pause, leave the listener unsure what issued what and who received the responses.",
-      "fix": "Rewrite as: 'And the regulator is checking. In a review last year, it sent out 601 assessments. [Pause] Firms sent back 756 responses, according to Stephenson Harwood.' Drop the year or the regulation number from the spoken line; keep them on screen."
+      "where": "it is stored and processed",
+      "problem": "The descriptive present sounds like a translated calque and implies health data simply happens to stay in the UAE, rather than being legally required to.",
+      "fix": "Rewrite as: 'Under a 2019 federal law, health data must be stored and processed inside the UAE. It can leave only with the health authority's permission.'"
     },
     {
-      "where": "SDAIA announced in early 2026",
-      "problem": "Three numbers in a row (2026, 48, 2025) blur together, and the key fact, 48 enforcement decisions, gets lost.",
-      "fix": "Rewrite as: 'And SDAIA is enforcing. It says it issued 48 decisions against violators last year.' Put 'SDAIA, 2025: 48 enforcement decisions' on screen. Also add a [Pause] after the Chambers/Kuwait sentence to break the 72-word run into the UAE section."
+      "where": "The regulator received 756 responses.",
+      "problem": "Split from '601 assessments' by an on-screen card and a pause, the line leaves the listener asking what 756 responses means and why it is higher than the number of assessments.",
+      "fix": "Join the two figures into one explained line, such as: 'The regulator sent out 601 assessments and got 756 responses back, because some firms answered for more than one system.' Use the explanation only if the source supports it; otherwise say what the responses were. Keep a single on-screen card."
     }
   ],
   "samples": [
     {
-      "hook": 9,
-      "clarity": 8,
-      "pacing": 9,
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 10,
       "flow": 10,
-      "arabic": 10,
+      "arabic": 9,
       "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 9
+  "before_edits_minimum": 8
 }
