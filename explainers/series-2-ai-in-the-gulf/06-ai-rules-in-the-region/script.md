@@ -1,36 +1,42 @@
+[On-Screen Text: One AI tool. Three laws.]
+
+In the UAE, one AI tool can fall under any one of three data protection laws. [Pause] Which one depends on which side of a free-zone line your company sits.
+
 [Pause]
 
-In the UAE, one AI tool can fall under three different data protection laws, depending on which side of a free-zone line your company sits.
+By the end, you'll have a clear map of the Gulf's AI and data rules.
 
-[Pause]
-
-By the end, you'll have a clear map of the Gulf's AI and data rules, without the legalese.
-
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
 [Section: One region, many rulebooks]
 
-First, why there is no single "Gulf AI law."
+[On-Screen Text: Informational only, not legal advice]
 
-A data protection regime is a set of rules on personal data, plus a regulator to enforce them.
+Quick note: this is information, not legal advice. Rules change, so check the current text with a lawyer.
 
 [Pause]
+
+First, why there is no single "Gulf AI law." [Pause] Start with one country.
 
 [On-Screen Text: UAE: federal (onshore), DIFC, ADGM]
 
-The law firm Stephenson Harwood names the three regimes. One is the federal mainland. [Pause] The second is the Dubai International Financial Centre, or DIFC. The third is Abu Dhabi Global Market, or ADGM.
-
-[On-Screen Text: Informational only, not legal advice]
-
-One thing before we go on. This episode explains what published rules say. It is information, not legal advice. Rules here change often. Anyone making a compliance decision should check the current official text with a qualified lawyer.
+The law firm Stephenson Harwood counts four data protection regimes across the UAE and Saudi Arabia. Three are in the UAE alone. [Pause] A regime is a set of rules on personal data, plus a regulator to enforce them.
 
 [Pause]
 
-Add Saudi Arabia, and you have four separate regimes. Each has its own law and its own regulator.
+One covers the mainland, what lawyers call onshore. One covers the Dubai International Financial Centre, or DIFC. And one covers Abu Dhabi Global Market, or ADGM.
 
-The law firm HFW lists specific data laws in Bahrain, Saudi Arabia, Oman, Qatar, the Qatar Financial Centre, the UAE, ADGM and DIFC. HFW warns that a "one size fits all" Gulf strategy raises the risk of breaking the rules somewhere.
+[Pause]
+
+Here's what that means in practice. Move personal data from a mainland Dubai company to one inside the DIFC, and the law treats it as a cross-border transfer. [Pause] Same city. We'll get to why.
+
+[Pause]
+
+Saudi Arabia is the fourth. Each regime has its own law and its own regulator.
+
+The law firm HFW warns that a "one size fits all" Gulf strategy raises the risk of breaking the rules somewhere.
 
 [Pause]
 
@@ -38,7 +44,7 @@ Here's how different they are. Ask a basic question. When can you use someone's 
 
 [Pause]
 
-DIFC and ADGM allow "legitimate interests." That means a genuine business reason, balanced against the person's rights. Onshore UAE has no such basis, only a list of ten exceptions. Saudi Arabia allows a narrow version.
+DIFC and ADGM allow "legitimate interests." That means a genuine business reason, balanced against the person's rights. According to the same firm, onshore UAE has no such basis, only a list of ten exceptions. Saudi Arabia allows a narrow version.
 
 [Pause]
 
@@ -46,7 +52,7 @@ Four regimes, three answers.
 
 [Pause]
 
-Now the most important split for AI. [Pause] Data protection laws are binding. Most AI ethics documents in the region are voluntary, often called "soft law."
+Now the most important split for AI. [Pause] Data protection laws are binding. The AI ethics documents we look at here are mostly voluntary, often called "soft law."
 
 [On-Screen Text: Binding laws vs voluntary guidance]
 
@@ -54,13 +60,13 @@ According to Stephenson Harwood, of those four regimes, only the DIFC has data r
 
 [Pause]
 
-And not every state has a general law. [Pause] According to Chambers, a guide to legal systems, Kuwait has no single data protection law and no dedicated AI law.
+And not every state has a general law. [Pause] According to a 2026 Chambers practice guide, Kuwait has no single data protection law and no dedicated AI law. Its data privacy regulation covers telecom and internet providers.
 
 [Section: The UAE, three systems in one country]
 
-Next, the UAE mainland, and the rules that are still being finished.
+Next, the UAE mainland, and a law whose detailed rules are still to come.
 
-The federal Personal Data Protection Law, or PDPL, is Federal Decree-Law No. 45 of 2021.
+It is the federal Personal Data Protection Law, or PDPL.
 
 [On-Screen Text: UAE PDPL: issued 20 Sep 2021 · in force 2 Jan 2022]
 
@@ -68,19 +74,17 @@ The official portal says it was issued in September 2021 and took effect in Janu
 
 [Pause]
 
-But a law like this needs Executive Regulations. Those are the detailed rules on how it works in practice. The PDPL asked for them within six months.
+But a law like this needs Executive Regulations. Those are the detailed rules on how it works in practice.
 
 [Pause]
 
-As of 19 November 2026, according to the IT firm PRO TECHnology, they were still not on the official legislation portal. The law firm ABS Partners also says they are "yet to be issued."
+As of late November 2026, they had not been published on the official legislation portal. [Pause] The law firm ABS Partners also says they are "yet to be issued."
 
-Once issued, the law says companies get no more than six months to comply. The Cabinet can extend that.
+Penalty amounts come separately. The law leaves them to a Cabinet decision, and as of November 2026 our sources show none published.
 
 [Pause]
 
-Fines are pending too. The PDPL leaves penalties to a separate Cabinet decision. Until that decision is issued, the law itself sets no fine amounts.
-
-Even so, the law already asks for a lot. Consent, unless an exception applies. A record of what data you process. Security measures, such as encryption. Breach notification to the regulator.
+The law's text already lists duties. You need consent, unless an exception applies. You keep a record of the data you process. You secure it, with measures such as encryption. [Pause] And if there's a breach, you tell the regulator.
 
 [Pause]
 
@@ -92,25 +96,21 @@ It doesn't cover everything. Government data is out. So are health and banking d
 
 [Pause]
 
-Health data has its own residency rule. A 2019 federal law says health data must be stored and processed inside the UAE. It can leave only if the health authority allows it.
-
-[Pause]
-
 Then there's the regulator.
 
 [On-Screen Text: Artificial Intelligence and Data Authority — approved 14 June 2026]
 
-In June 2026, Sheikh Mohammed bin Rashid approved a new Artificial Intelligence and Data Authority. He called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
+In June 2026, His Highness Sheikh Mohammed bin Rashid Al Maktoum, Vice President and Prime Minister of the UAE and Ruler of Dubai, approved a new Artificial Intelligence and Data Authority. [Pause] The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
-It takes over functions from three bodies, including the UAE Data Office. Omar Sultan Al Olama, the UAE's AI minister, chairs it.
-
-[Pause]
-
-Its mandate includes proposing policies and laws, and setting standards for data and AI. Stephenson Harwood says it remains to be seen whether data protection gets priority within that wider mandate.
+It takes over functions from three bodies, including the UAE Data Office. His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it.
 
 [Pause]
 
-Finally, soft law. The UAE AI Charter was issued in June 2024. It has twelve principles, including safety, algorithmic bias, privacy and human oversight. It is addressed to the public sector, private companies, consumers and developers.
+Its mandate includes proposing policies and laws, and setting standards for data and AI.
+
+[Pause]
+
+Finally, the principles documents. The UAE AI Charter was issued in June 2024. It has twelve principles, including safety, algorithmic bias, privacy and human oversight.
 
 [Pause]
 
@@ -120,7 +120,7 @@ The UAE AI Office's 2022 ethics guidelines set eight principles. They say plainl
 
 [Section: DIFC and ADGM, where AI rules get specific]
 
-Now to the financial free zones, where AI rules get specific.
+So where do the rules actually name AI? [Pause] In the financial free zones.
 
 [On-Screen Text: DIFC Regulation 10 — AI and personal data]
 
@@ -136,7 +136,7 @@ It assigns three roles. The Provider builds or sells the system. The Operator ru
 
 [On-Screen Text: Provider builds · Operator runs · Deployer benefits]
 
-Deployers and Operators must give users clear notice the first time they use the system. That notice covers how the AI system affects their rights to correct, erase or object.
+Deployers or Operators must give users clear notice the first time they use the system. That notice covers how the AI system affects their rights to correct, erase or object.
 
 [Pause]
 
@@ -146,33 +146,27 @@ High-risk systems can't be sold commercially unless they meet the regulator's au
 
 [Pause]
 
-Certification lasts at most three years. High-risk processing also needs an "autonomous systems officer," a role similar to a Data Protection Officer.
+High-risk processing also needs an "autonomous systems officer," a role similar to a Data Protection Officer.
 
-And the regulator is checking. Stephenson Harwood describes a review under Regulation 10 in 2025. The regulator issued 601 assessments.
+And the regulator is checking. Stephenson Harwood describes a review under Regulation 10 in 2025, with 601 assessments sent out.
 
-[On-Screen Text: 601 assessments · 756 responses]
-
-[Pause]
-
-The regulator received 756 responses.
-
-Next door, ADGM.
+[On-Screen Text: Regulation 10 review, 2025: 601 assessments]
 
 [Pause]
 
-ADGM's fine ceiling is 28 million US dollars.
+Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
 
 [On-Screen Text: ADGM fine ceiling: USD 28 million]
 
-But Stephenson Harwood counts only two published enforcement actions.
+The same firm counts two published enforcement actions so far, one of them a 20,000-dollar fine in May 2024.
 
 [Pause]
 
-One was a fine of 20,000 dollars, in May 2024. ADGM's guidance names AI as a new technology that calls for an impact assessment.
+On AI, ADGM's guidance names it as a new technology that calls for an impact assessment. And ADGM publishes its own standard contract clauses for transfers.
 
 [Pause]
 
-Now the hardest idea: moving data across borders. Think of personal data as a passenger with a passport. Some destinations are visa-free. That's the "adequacy list," places a regulator trusts. Everywhere else needs a visa, meaning a contract or safeguard.
+Now the rule behind that opening example: moving data across borders. Think of personal data as a passenger with a passport. Some destinations are visa-free. That's the "adequacy list," places a regulator trusts. Everywhere else needs a visa, meaning a contract or safeguard.
 
 [Pause]
 
@@ -180,11 +174,11 @@ Now the hardest idea: moving data across borders. Think of personal data as a pa
 
 In January 2026, the Qatar Financial Centre, ADGM and DIFC put each other on their adequacy lists. Data moves between them without extra paperwork.
 
-But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. And moving data between mainland UAE and DIFC counts as a cross-border transfer. Same city, but a visa is still needed.
+But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause] So picture a firm in the DIFC sending a customer file to its own affiliate on the Dubai mainland. Same company, same city, and that file still needs a visa.
 
 [Pause]
 
-Onshore UAE has written visa rules into law. But it has published no visa-free list and no standard contract clauses.
+Onshore UAE has written visa rules into law. But so far it has published no visa-free list and no standard contract clauses.
 
 [Section: Saudi Arabia and Qatar]
 
@@ -192,21 +186,21 @@ Now Saudi Arabia, where enforcement is already under way.
 
 [Pause]
 
-The Saudi PDPL took effect in September 2023. Businesses generally had until September 2024 to comply. The regulator is SDAIA, the Saudi Data and AI Authority. The law also reaches companies abroad that process data of people living in the Kingdom.
-
-[On-Screen Text: Saudi PDPL: breach report within 72 hours]
+The Saudi PDPL took effect in September 2023. Businesses generally had until September 2024 to comply. The regulator is SDAIA, the Saudi Data and AI Authority. [Pause] The law also reaches companies abroad that process data of people living in the Kingdom of Saudi Arabia.
 
 [Pause]
+
+[On-Screen Text: Saudi PDPL: breach report within 72 hours]
 
 Breaches must reach SDAIA within 72 hours. Fines reach 5 million riyals per breach and can double for repeat violations.
 
 [Pause]
 
-In early 2026, SDAIA gave its count for the year before. It had issued 48 decisions against violators.
+And it is being enforced. SDAIA says it issued 48 decisions against violators in 2025. [Pause] A company gets five days to answer an alleged violation.
 
 [Pause]
 
-Back to our passport. Saudi Arabia also asks why the passenger is travelling. Data can leave only for listed purposes, and never against national security. With no adequacy list published, every transfer needs a safeguard.
+Back to our passport. Saudi Arabia also asks why the passenger is travelling. Data can leave only for listed purposes, and never against national security. With no adequacy list published so far, every transfer currently needs a safeguard.
 
 [Pause]
 
@@ -214,15 +208,11 @@ On AI, SDAIA published ethics principles in 2023. They set seven principles. [Pa
 
 [On-Screen Text: SDAIA: four AI risk levels]
 
-The top level, unacceptable risk, includes social profiling and child exploitation. Those are "not allowed." High-risk systems need conformity assessments, meaning formal checks, before and after deployment.
+The top level, unacceptable risk, includes social profiling and child exploitation. Those are "not allowed." Under the principles, high-risk systems are to undergo conformity assessments, meaning formal checks, before and after deployment.
 
 [Pause]
 
-SDAIA has also issued guidance on generative AI, including steps to avoid copyright problems. Its May 2026 Deepfakes Guidelines warn of fraud and voice and face impersonation. They call for consent, digital watermarks and source verification.
-
-[Pause]
-
-The rules keep moving. In October 2026, SDAIA consulted on amendments that could mean more breaches must be reported. And a draft law from April 2025 proposed "data embassies": data centres in Saudi Arabia holding foreign data under another country's law.
+The rules keep moving. In October 2026, SDAIA consulted on amendments that could mean more breaches must be reported.
 
 [Pause]
 
@@ -230,45 +220,47 @@ Qatar was first. According to the international law firm DLA Piper, its 2016 law
 
 [Pause]
 
-Two quick notes on the neighbours. Bahrain's law dates from 2018. In Oman, according to HFW, people generally must give express consent before their data leaves the country.
+And in Oman, according to HFW, people generally must give express consent before their data leaves the country.
 
 [Pause]
 
 [Section: Banks first, the sector rules]
 
-Last, the banks, where AI rules are most detailed.
+Now the most detailed AI guidance we found. It is written for banks.
 
 [On-Screen Text: CBUAE AI guidance note — February 2026]
 
 The Central Bank of the UAE published an AI guidance note in February 2026, for licensed financial institutions.
 
-Boards are accountable for AI outcomes. Banks "should not employ AI models that they have no control over." They should keep an inventory of every model, with its purpose and risk rating.
+The note says boards and senior management are accountable for AI outcomes. Banks "should not employ AI models that they have no control over." They should keep an inventory of every model, with its purpose and risk rating.
 
 [Pause]
 
-Models should be bias-tested, meaning checked for unfair outcomes, at least once a year, or after a major change. Disclosures come in Arabic and English. Customers can ask for a human to review an AI decision.
+Models should be bias-tested, meaning checked for unfair outcomes, at least once a year, or whenever a model is materially changed. [Pause] The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
 
 [Pause]
 
-Banks stay responsible for outsourced AI and must always be able to switch a model off. Fully autonomous AI is for low-risk processes only.
+The note says banks stay responsible for outsourced AI and should always be able to switch a model off. Fully autonomous AI is for low-risk processes only. [Pause] It also says personal data must follow the rules on data being retained in the country.
 
-Qatar Central Bank issued its own AI Guideline in September 2024.
+[Pause]
+
+So if you sell AI to a bank here, expect these questions. Can the bank switch it off? Where is the bias test? What is the model's risk rating?
 
 [Pause]
 
 [On-Screen Text: Wissam's view]
 
-What follows is my own view. [DRAFT VIEW: founder to confirm]
+What follows is my personal view. It is not legal advice, and it is not my employer's position. [DRAFT VIEW: founder to confirm]
 
-I think the region is getting this right. After years selling software into banks across this region, I've noticed one pattern. Banks are where rules get rehearsed. If you want to know what AI governance may look like elsewhere, read the central bank notes first.
-
-[Pause]
-
-Model inventories. A human who can press stop. Explanations in Arabic and English. Those are sensible habits for any serious company, regulated or not.
+I sold software to banks in this region for many years, and I noticed one pattern. [Pause] Banks are where rules get rehearsed. If you want a sense of where AI governance may go next, the central bank notes are a good place to start.
 
 [Pause]
 
-My second view is about patience. The UAE mainland is still waiting for its detailed regulations. I don't read that as a free pass. The core duties are already in the law. [Pause] And I like the direction. The Gulf is writing rules that let companies build, and that is a real advantage. The companies that will feel most at home are the ones that already know where their data sits, and which AI touches it.
+A list of every model. A human who can press stop. Explanations in Arabic and English. I think those are sensible habits for any serious company.
+
+[Pause]
+
+My second view is about patience. I wouldn't wait for every detail. The law's text is published, and a lawyer can tell you what applies to you today. [Pause] And I like the direction. Regulators here publish, consult and update. The companies that will feel most at home already know where their data sits, and which AI touches it.
 
 [Pause]
 
@@ -278,14 +270,14 @@ Three things to remember.
 
 One: there is no single Gulf AI law. Several data regimes apply, and in the UAE, where your company sits decides which one.
 
-Two: the most detailed AI rules sit in the DIFC's Regulation 10, and in central bank guidance for banks. Most other AI ethics documents are voluntary.
+Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the central banks' guidance for banks. The ethics documents are mostly voluntary.
 
 [Pause]
 
-Three: moving data is the hard part. Think passport and visa. Saudi Arabia also asks why the data is travelling.
+Three: moving data is the hard part. Think passport and visa. Saudi Arabia also asks why the data is travelling. [Pause] So know where your data sits, and which AI touches it.
 
 [On-Screen Text: Informational only, not legal advice]
 
 And again, this is information, not legal advice.
 
-Next in the series: AI beyond the UAE and Saudi Arabia. If this helped, please Hype the video, then subscribe and tell me in the comments what you'd like explained.
+Next in the series: AI beyond the UAE and Saudi Arabia. If this helped, give the video a like, subscribe, and tell me in the comments which country's rules you want a full episode on.

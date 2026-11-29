@@ -1,6 +1,6 @@
 A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says. The Gulf plans many. By the end, you'll understand what a gigawatt of AI means, who is building it, and what 2026 changed.
 
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
@@ -124,4 +124,4 @@ Two: the Gulf's plans are enormous. They include a 5-gigawatt campus in the UAE 
 
 Three: heat, water and conflict are part of the bill. The 2026 strikes showed that data kept in a single zone can be lost.
 
-Next in our AI in the Gulf series: AI rules in the Gulf, and what businesses need to know. If this helped, hit Hype, then subscribe and tell me in the comments what you'd like explained next.
+Next in our AI in the Gulf series: AI rules in the Gulf, and what businesses need to know. If this helped, give the video a like, then subscribe and tell me in the comments what you'd like explained next.

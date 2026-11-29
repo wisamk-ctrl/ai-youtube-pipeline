@@ -4,7 +4,7 @@ Every Gulf state says it wants its own AI. Yet the chips, the cloud, and often t
 
 [Pause 2s]
 
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
@@ -220,4 +220,4 @@ Third, the chips come with conditions written in Washington. That is why the rea
 
 Next in the series: the Gulf's AI data centre boom, what is being built and what it takes to power it.
 
-If this helped, hit Hype, then subscribe, and tell me in the comments: owned, or rented?
+If this helped, give the video a like, then subscribe, and tell me in the comments: owned, or rented?

@@ -2,7 +2,7 @@ Qatar's wealth fund has backed a twenty billion dollar AI infrastructure venture
 
 [Pause 2s]
 
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
@@ -274,4 +274,4 @@ Three: the plans are big, but many pieces are still announced or planned. The re
 
 [Pause 2s]
 
-Next in AI Explained: what GPUs, models and AI agents actually are. If this helped, hit Hype, then subscribe and tell me in the comments which country I should go deeper on.
+Next in AI Explained: what GPUs, models and AI agents actually are. If this helped, give the video a like, then subscribe and tell me in the comments which country I should go deeper on.

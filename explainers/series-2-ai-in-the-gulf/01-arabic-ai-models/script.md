@@ -2,7 +2,7 @@ Arabic is a whole region's language. Yet QCRI, Qatar's computing research instit
 
 [On-Screen Text: 400 million+ Arabic speakers | ~0.5% of web data (Fanar 2.0 paper, QCRI)]
 
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
@@ -130,4 +130,4 @@ Third, read every "number one" claim carefully. Check who measured it, when, and
 
 [Pause 2s]
 
-Next time in the series, we map the who's who of AI in the UAE. If this helped, please Hype the video, then subscribe and tell me in the comments which model you'd test first.
+Next time in the series, we map the who's who of AI in the UAE. If this helped, give the video a like, then subscribe and tell me in the comments which model you'd test first.

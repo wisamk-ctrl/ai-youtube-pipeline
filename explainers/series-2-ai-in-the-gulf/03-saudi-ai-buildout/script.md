@@ -4,7 +4,7 @@ In late 2025, Saudi Arabia's national AI company said its NVIDIA project would i
 
 [Pause 2s]
 
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
@@ -176,4 +176,4 @@ Three: models like ALLaM and a million trained citizens matter. But the hiring g
 
 [Pause 2s]
 
-Next in AI in the Gulf: Sovereign AI, and why Gulf states want their own. If this helped, hit Hype, then subscribe and tell me in the comments what you're watching.
+Next in AI in the Gulf: Sovereign AI, and why Gulf states want their own. If this helped, give the video a like, then subscribe and tell me in the comments what you're watching.
