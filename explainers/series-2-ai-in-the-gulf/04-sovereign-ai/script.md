@@ -104,7 +104,7 @@ The UAE has also released open-weight Arabic-capable models: Falcon, Jais and K2
 
 [Pause]
 
-Saudi Arabia took a different route. Its 2020 national strategy set targets for 2030. One of them: about 15,000 local data and AI specialists. In May 2025, the Crown Prince launched HUMAIN, owned by the Public Investment Fund. PIF says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
+Saudi Arabia took a different route. Its 2020 national strategy set targets for 2030. One of them: about 15,000 local data and AI specialists. [Pause] In May 2025, the Crown Prince launched HUMAIN, owned by the Public Investment Fund. The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
 
 [Pause]
 
@@ -144,7 +144,7 @@ In November 2025, the data-centre trade publication DCD carried a Wall Street Jo
 
 [Pause]
 
-In July 2026, the US upgraded the UAE's export status, citing its role as a Major Defense Partner, a formal US status for close military partners. UAE government agencies and approved companies can receive advanced chips without a licence. That list includes eight US firms, among them Microsoft and OpenAI. G42 and its sister company Core42 got 270 days. After that, they must "become US companies" or reapply.
+In July 2026, the US upgraded the UAE's export status. It cited the UAE's role as a Major Defense Partner, a formal US status for close military partners. [Pause] UAE government agencies and approved companies can receive advanced chips without a licence. The approved companies include eight US firms, among them Microsoft and OpenAI. [Pause] G42 and its sister company Core42 got 270 days. After that, they must "become US companies" or reapply.
 
 [Pause]
 
@@ -154,7 +154,7 @@ Then, in November 2026, a new US rule formally rescinded the Diffusion Rule. Ins
 
 [Pause]
 
-The Tony Blair Institute sums up the bargain. The UAE gets "secure access to US frontier compute by accepting export controls and limits on Chinese collaboration."
+The Tony Blair Institute sums up the bargain. The UAE gets "secure access to US frontier compute by accepting export controls and limits on Chinese collaboration." Frontier compute means the most advanced AI chips and data centres.
 
 [Pause]
 
@@ -198,7 +198,7 @@ This part is my view, from twenty-five years selling software across this region
 
 [Pause]
 
-On chips and frontier models, the most advanced AI models, the honest answer for the Gulf today is dependence. But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts. That's my view.
+On chips and frontier models, the most advanced AI models, the honest answer for the Gulf today is dependence. [Pause] But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. [Pause] The building is impressive. The team that knows how to cook is what lasts. That's my view.
 
 [Pause]
 

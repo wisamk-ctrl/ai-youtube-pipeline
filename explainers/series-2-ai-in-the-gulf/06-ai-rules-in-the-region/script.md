@@ -92,7 +92,7 @@ It doesn't cover everything. Government data is out. So are health and banking d
 
 [Pause]
 
-Health data has its own residency rule. Under a 2019 federal law, it is stored and processed inside the UAE. It can leave only if the health authority allows it.
+Health data has its own residency rule. A 2019 federal law says health data must be stored and processed inside the UAE. It can leave only if the health authority allows it.
 
 [Pause]
 
@@ -136,7 +136,7 @@ It assigns three roles. The Provider builds or sells the system. The Operator ru
 
 [On-Screen Text: Provider builds · Operator runs · Deployer benefits]
 
-Deployers and Operators must give users clear notice the first time they use the system. That notice covers how it affects their rights to correct, erase or object.
+Deployers and Operators must give users clear notice the first time they use the system. That notice covers how the AI system affects their rights to correct, erase or object.
 
 [Pause]
 
