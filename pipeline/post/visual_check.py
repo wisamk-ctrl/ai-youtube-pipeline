@@ -122,9 +122,19 @@ def too_short(recs: list[dict[str, Any]], minimum: float) -> list[dict[str, Any]
              "severity": "minor", "confidence": 1.0, "seen": ""} for r in recs if r["seconds"] < minimum - 1e-6]
 
 
+CARDS = ("number", "title", "source")
+
+
 def frame_times(recs: list[dict[str, Any]], sting: tuple[float, float] | None) -> list[tuple[int, float]]:
-    """(shot number, second in the FINAL video) for each shot's midpoint; the sting pushes later shots along."""
-    return [(r["n"], round(to_final((r["start"] + r["end"]) / 2, sting), 2)) for r in recs]
+    """(shot number, second in the FINAL video) for each shot; the sting pushes later shots along.
+    Footage and photos are looked at mid-shot. The show's own cards are looked at just before they leave:
+    a number card counts up, and W48-en's "5 gigawatts" read "4" at its midpoint (a false flag, 2026-11-29)."""
+    out = []
+    for r in recs:
+        mid = (r["start"] + r["end"]) / 2
+        t = max(mid, r["end"] - 0.4) if r["kind"] in CARDS else mid
+        out.append((r["n"], round(to_final(t, sting), 2)))
+    return out
 
 
 # ── Frames ───────────────────────────────────────────────────────────────────

@@ -605,3 +605,10 @@ render's contact sheet" was a promise with no contact sheet behind it.
   `post/photos.py`; one frame per shot misses a fault at a clip's start or end; a Short's own hook and end cards
   are not looked at.
 - To look at a render that already exists: the `visual-check` workflow (week name; reads the previews branch).
+- **First real run, W48-en preview of 29 Nov (138 shots, $0.91):** the finder doubted 41 shots and 13 stood.
+  Two were wrong: number cards caught mid count-up ("4" on its way to "5 gigawatts"), so cards are now looked at
+  0.4 s before they leave. Of the rest, four were looked at by hand and all four were real: a label listing the
+  Abu Dhabi partners over a line about Saudi Arabia's PIF, stock footage with made-up numeric readouts, a sci-fi
+  corridor for "data center corridor", and gold particles where "Dubai skyline at night" was asked for. Seven
+  more are abstract animation under a concrete line: whether that is a fault is the founder's call, and the
+  brief should follow his answer.

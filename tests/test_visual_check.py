@@ -31,9 +31,10 @@ def test_a_shot_under_the_minimum_is_found_in_code():
     assert vc.too_short(recs(), 1.5) == []
 
 
-def test_frames_are_taken_mid_shot_on_the_final_timeline():
-    assert vc.frame_times(recs(), None) == [(1, 3.0), (2, 10.0), (3, 15.0), (4, 18.5)]
-    assert vc.frame_times(recs(), (12.0, 4.0)) == [(1, 3.0), (2, 10.0), (3, 19.0), (4, 22.5)]   # after the sting: +4 s
+def test_frames_are_taken_mid_shot_on_the_final_timeline_and_cards_at_their_end():
+    """A number card counts up: looked at mid-shot, W48-en's "5 gigawatts" still read 4 and was flagged."""
+    assert vc.frame_times(recs(), None) == [(1, 3.0), (2, 10.0), (3, 15.0), (4, 20.6)]
+    assert vc.frame_times(recs(), (12.0, 4.0)) == [(1, 3.0), (2, 10.0), (3, 19.0), (4, 24.6)]   # after the sting: +4 s
 
 
 class Client:
