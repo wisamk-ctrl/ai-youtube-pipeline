@@ -2,61 +2,55 @@
   "scores": {
     "hook": 10,
     "clarity": 9,
-    "pacing": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
     "value": 9
   },
   "minimum": 9,
-  "verdict": "Clean, well-signposted and properly sourced; break up the two figure-heavy sentences and the long council passage, give the two-layers segment one 'what it means' line, and it's ready to record.",
+  "verdict": "A clear, well-paced explainer with a strong hook and good signposting; explain Falcon's size labels and put sources back on the Aligned deal and the ATRC figures, then it's ready to record.",
   "defects": [
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "By February 2024 it had ten research centres and 851 researchers"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "invest 15.2 billion dollars in the UAE between 2023 and 2029"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Now the second layer: the emirate of Abu Dhabi."
+      "rule": "Technical name a non-specialist wouldn't know, left unexplained",
+      "quote": "TII open-sourced Falcon 40B and 180B."
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Story only reads the source, no regional-lens analysis beat",
-      "quote": "Remember those names. You'll see them again."
+      "rule": "Figure or claim stated with no attribution",
+      "quote": "it bought Aligned Data Centers at an enterprise value of about 40 billion dollars"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Figure or claim stated with no attribution",
+      "quote": "By February 2024 it had ten research centres."
     }
   ],
   "worst_three": [
     {
+      "where": "TII open-sourced Falcon 40B",
+      "problem": "Most listeners hear '40B' and '180B' as unexplained codes and cannot tell what the numbers measure.",
+      "fix": "Rewrite as: 'TII released two versions of Falcon free for anyone to use. The numbers in their names, 40B and 180B, are their size: 40 billion and 180 billion parameters, the settings a model learns during training. [Pause]'"
+    },
+    {
+      "where": "bought Aligned Data Centers at",
+      "problem": "The episode's headline number, about 40 billion dollars, arrives with no source, so the listener can't tell whose figure it is.",
+      "fix": "Restore the attribution from the Arabic script, e.g.: 'According to BlackRock's announcement, the group bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause]' Attribute 'Aligned has 51 campuses' the same way, e.g. 'Aligned says it has 51 campuses…'"
+    },
+    {
       "where": "By February 2024 it had",
-      "problem": "Four numbers arrive in one breath (2024, ten, 851, seventy), so the listener keeps none of them.",
-      "fix": "Split it: 'By February 2024, it had ten research centres. [Pause] Those centres held 851 researchers from more than seventy countries.' Or drop the date if the Arabic allows."
-    },
-    {
-      "where": "Microsoft says it will invest",
-      "problem": "A dollar figure and two years in one sentence blur together on first hearing.",
-      "fix": "Rewrite as: 'Microsoft says it will invest 15.2 billion dollars in the UAE. [Pause] That money is spread from 2023 to 2029.'"
-    },
-    {
-      "where": "Now the second layer: the",
-      "problem": "About 62 words run without a breath, from 'Now the second layer' through the council's founding law and its remit, so the listener loses track of who issued what.",
-      "fix": "Add a [Pause] after 'or AIATC.' and another after 'Ruler of Abu Dhabi.' This splits the run into three short beats. Then add one regional-lens line to close the segment, for example: 'For anyone doing AI business in the UAE, that means policy comes from two places: the federal ministry and Abu Dhabi's council.'"
+      "problem": "Ten centres and 851 researchers from seventy countries are stated as plain fact, with no source.",
+      "fix": "Rewrite as: 'By February 2024, ATRC says, it had ten research centres. [Pause] It reported 851 researchers, from more than seventy countries. [Pause]' Use whichever source the Arabic script cites."
     }
   ],
   "samples": [
     {
       "hook": 10,
       "clarity": 9,
-      "pacing": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
       "value": 9

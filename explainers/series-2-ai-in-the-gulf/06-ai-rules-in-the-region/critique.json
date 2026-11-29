@@ -1,85 +1,61 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 8,
+    "clarity": 9,
     "pacing": 9,
     "flow": 10,
     "arabic": 10,
     "value": 9
   },
-  "minimum": 8,
-  "verdict": "Clean, well-signposted and properly sourced; break up the two number-heavy sentences and the two breathless runs, and remove the advice tone from the disclaimer and bottom line before recording.",
+  "minimum": 9,
+  "verdict": "Clean, well-sourced and easy on the ear; take the legal steer out of Wissam's view, explain 'standard contract clauses' and add a breath at the close, then it's ready to record.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "two published enforcement actions so far, one of them a 20,000-dollar fine in May 2024"
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Next in the series: AI beyond the UAE and Saudi Arabia."
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "a review under Regulation 10 in 2025, with 601 assessments sent out"
+      "rule": "Technical term with no few-word explanation nearby",
+      "quote": "ADGM publishes its own standard contract clauses for transfers"
     },
     {
       "axis": "clarity",
       "severity": "minor",
-      "rule": "Sentence over 25 words",
-      "quote": "In June 2026, His Highness Sheikh Mohammed bin Rashid Al Maktoum"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "According to a 2026 Chambers practice guide, Kuwait has no single"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Now the most detailed AI guidance we found. It is written for banks."
-    },
-    {
-      "axis": "flow",
-      "severity": "minor",
-      "rule": "New story starts with no spoken signpost",
-      "quote": "Qatar was first."
+      "rule": "Written-English parenthetical that does not work aloud",
+      "quote": "a Data Protection Officer, the person responsible for compliance, for high-risk processing"
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Imperative or recommendation about legal matters",
-      "quote": "Rules change, so check the current text with a lawyer."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Personal view not labelled as Wissam's view",
-      "quote": "So know where your data sits, and which AI touches it."
+      "rule": "Recommendation on legal matters, even inside a labelled view",
+      "quote": "I wouldn't wait for every detail."
     }
   ],
   "worst_three": [
     {
-      "where": "The same firm counts two",
-      "problem": "The listener hears four numbers in one breath and cannot tell what the 20,000 refers to or when it happened.",
-      "fix": "Split it: 'The same firm counts only two published enforcement actions so far. [Pause] One was a fine of 20,000 dollars, in May 2024.' Do the same for the review line: 'Stephenson Harwood says the regulator reviewed firms under Regulation 10 in 2025. [Pause] It sent out 601 assessments.'"
+      "where": "I wouldn't wait for every",
+      "problem": "The listener hears what to do about legal compliance, which the show must never advise, even inside a labelled view.",
+      "fix": "Turn it into an observation, not a recommendation: 'My second view is about patience. The detailed rules are still coming, but the law's text is already published. [Pause] And I like the direction. Regulators here publish, consult and update.' Then drop 'a lawyer can tell you what applies to you today.'"
     },
     {
-      "where": "So know where your data",
-      "problem": "The bottom line ends on an instruction lifted from Wissam's labelled view, so a personal recommendation now sounds like reported fact.",
-      "fix": "Make it informational: 'Three: moving data is the hard part. Think passport and visa. Saudi Arabia also asks why the data is travelling. [Pause] In every regime we covered, the first question is where the data sits.' In the opening disclaimer, replace 'check the current text with a lawyer' with 'Rules change, and the current text is what counts.'"
+      "where": "Three: moving data is the",
+      "problem": "From the third takeaway through the sign-off, the host runs about 62 words without a breath, so the closing disclaimer and the call to action blur together.",
+      "fix": "Add a [Pause] after 'Saudi Arabia also asks why the data is travelling.' and another after 'this is information, not legal advice.' so the takeaway, the disclaimer and the sign-off land as three separate beats."
     },
     {
-      "where": "Now the most detailed AI",
-      "problem": "Nearly 70 words run without a breath, so the bank duties blur into one long list and the listener loses the thread.",
-      "fix": "Add [Pause] after 'for licensed financial institutions.' and after 'accountable for AI outcomes.' Apply the same fix in the Kuwait-to-PDPL stretch: put [Pause] after 'telecom and internet providers.' and after 'or PDPL.'"
+      "where": "its own standard contract clauses",
+      "problem": "A non-specialist does not know what 'standard contract clauses' are, and the passport analogy that explains them comes only later.",
+      "fix": "Rewrite as: 'And ADGM publishes its own standard contract clauses for transfers. That is ready-made contract wording a company can sign so data can leave safely.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 8,
+      "clarity": 9,
       "pacing": 9,
       "flow": 10,
       "arabic": 10,
@@ -88,5 +64,5 @@
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 9
+  "before_edits_minimum": 8
 }
