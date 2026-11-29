@@ -54,6 +54,10 @@ on:
         description: "script only: run even though the week's newest artifact already holds a rendered talking_head.mp4 (the new artifact would shadow it)"
         type: boolean
         default: false
+      publish_again:
+        description: "publish only: upload the week to YouTube again as a NEW video although it was uploaded before (a corrected episode). The earlier video is not touched: set it to private with the youtube-private workflow once the new one is public"
+        type: boolean
+        default: false
       test_run:
         description: "Render timing test: the output is saved as test-week-<week> (never the week's own artifact), nothing is reported, chained, previewed or alerted"
         type: boolean
@@ -413,6 +417,7 @@ jobs:
           # Whisper loads a cached model without asking the hub (pipeline/post/subtitles.py) and downloads only on a miss:
           # HF_HUB_OFFLINE=1 on a cache hit failed a breaking Short on 2026-11-18 when the needed size was not in the cache.
           VIDEO_URL: ${{ inputs.video_url }}     # via env, never spliced into the shell line
+          PUBLISH_AGAIN: ${{ inputs.publish_again && '1' || '' }}   # youtube_upload.run_publish: a second upload of a week
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }} # stock footage; without a key, stock shots become branded backdrops
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
