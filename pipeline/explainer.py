@@ -110,6 +110,7 @@ def run(cfg: dict[str, Any], ranking: dict[str, Any], client, now: datetime | No
         done["stories"][key] = {"at": now.isoformat(timespec="minutes"), "title": idea.get("title", "")}
         if d:
             week = breaking.write(d, items, now, library, root, kind="exp", end_text="New episode every Sunday")
+            breaking.keep_usage(root / "reviewed" / week, cfg.get("pricing"))
             done["stories"][key]["week"] = week
             made.append(week)
         else:

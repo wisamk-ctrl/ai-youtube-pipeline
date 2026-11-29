@@ -568,3 +568,21 @@ Faults in the first English render, and where each fix now lives:
   again in a later episode, the same as photos.
 - **Process**: I sent the preview without watching it. From now on I go through every render's contact sheet
   against this list before the founder sees it.
+
+## 2026-11-29: what Claude costs was never recorded
+The founder asked for an enhancement plan "now that we have more tokens"; nobody could say what an episode or a
+Short costs, because `pricing` was empty and only the Arabic episode run wrote `usage.json`.
+- `pricing` in `config/settings.yaml` now holds the five prices per model (input, output, cache read, 5-minute and
+  1-hour cache write), read from the pricing page on 2026-11-29. A test fails if a model the pipeline uses has none.
+  **Re-read the page when a model id changes**: the cost in the review issue is only as right as these numbers.
+- `pipeline/usage.py` prices cached tokens at their own rates and reports tokens and dollars **per step**, so the
+  expensive step is visible. A cache write with no price gives no cost, never a low one.
+- Every breaking and explainer Short keeps `usage.json` in its folder (`breaking.keep_usage`). A draft that was
+  refused adds its tokens to the next Short written in the same run.
+- The critic's brief and script are marked for the 5-minute prompt cache: a round scores the same script two or
+  three times in a row. The saving is small (about 13k input tokens a sample at $4 per million); output and
+  thinking tokens are most of the bill, so do not expect caching to pay for new checks.
+- The English script is written at the same effort as the Arabic one. Opus 5.5 defaults to `medium`, and
+  `translate._ask` sent no effort. Still on the default: the editorial plan, the critic, Short drafts, the
+  explainer episode, the newsletter and the inbox.
+- Not recorded yet: the ranking judge, radar tagging and the inbox (their jobs write no `usage.json`).

@@ -347,6 +347,16 @@ def script_md(d: Draft) -> str:
     return "\n".join(out)
 
 
+def keep_usage(folder: Path, pricing: dict[str, Any] | None) -> None:
+    """What this Short's script cost in tokens and dollars, beside its other files, then the meter starts
+    again for the next one. Never stops a Short: the numbers are a record, not a gate."""
+    try:
+        usage.write(folder, pricing)
+    except OSError as exc:
+        log.warning("usage.json not written for %s: %s", folder.name, exc)
+    usage.reset()
+
+
 def write(d: Draft, items: list[NewsItem], now: datetime, library: dict[str, str], root: Path = ROOT,
           kind: str = "brk", end_text: str = "More on this in Sunday's episode") -> str:
     slug = re.sub(r"[^a-z0-9-]+", "", d.slug.lower().replace(" ", "-")).strip("-")[:40] or "story"
@@ -426,6 +436,7 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
         done["stories"][key] = {"at": now.isoformat(timespec="minutes"), "title": group[0]["title"]}
         if d:
             week = write(d, items, now, library, root)
+            keep_usage(root / "reviewed" / week, cfg.get("pricing"))
             done["stories"][key]["week"] = week
             done_path.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
             return week

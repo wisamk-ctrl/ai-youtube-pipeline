@@ -1,17 +1,16 @@
 """
 Token meter: every Claude call records its usage here, the run writes usage.json, and the
-review issue shows tokens per model plus a cost when `pricing` is filled in settings.yaml.
+review issue shows tokens per model plus a cost from `pricing` in settings.yaml.
 
-Prices are NOT hard-coded: they change, and a wrong number is worse than none. Fill
-`pricing.<model>.input` / `.output` (USD per million tokens) from anthropic.com/pricing;
-until then the meter reports tokens only.
+Prices are NOT hard-coded here: they change, and a wrong number is worse than none. They live in
+`pricing.<model>` (USD per million tokens: input, output, cache_read, cache_write, cache_write_1h),
+taken from platform.claude.com/docs/en/about-claude/pricing; a model with no price reports tokens only.
 """
 
 from __future__ import annotations
 
 import json
 import logging
-from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -21,35 +20,72 @@ _calls: list[dict[str, Any]] = []
 
 
 def record(step: str, model: str, usage: Any) -> None:
-    """usage is the SDK's Usage object (input_tokens / output_tokens, plus cache fields when present)."""
+    """usage is the SDK's Usage object (input_tokens / output_tokens, plus cache fields when present).
+    `input` here is the UNCACHED input only, as the API reports it; cache reads and writes are kept apart
+    because each is billed at its own rate (and a 1-hour write costs more than a 5-minute one)."""
     if usage is None:
         return
-    g = lambda k: int(getattr(usage, k, 0) or 0)  # noqa: E731
-    _calls.append({"step": step, "model": model, "input": g("input_tokens"), "output": g("output_tokens"),
-                   "cache_read": g("cache_read_input_tokens"), "cache_write": g("cache_creation_input_tokens")})
+    g = lambda o, k: int(getattr(o, k, 0) or 0)  # noqa: E731
+    write = g(usage, "cache_creation_input_tokens")
+    split = getattr(usage, "cache_creation", None)
+    write_1h = min(write, g(split, "ephemeral_1h_input_tokens")) if split is not None else 0
+    _calls.append({"step": step, "model": model, "input": g(usage, "input_tokens"),
+                   "output": g(usage, "output_tokens"), "cache_read": g(usage, "cache_read_input_tokens"),
+                   "cache_write": write, "cache_write_1h": write_1h})
 
 
 def reset() -> None:
     _calls.clear()
 
 
+def _cost(c: dict[str, Any], p: dict[str, Any] | None) -> float | None:
+    """One call's cost in USD, or None when a price it needs is missing. A cache READ with no price of its
+    own is billed at the input price (never too low); a cache WRITE with no price gives None, because its
+    real price is above the input price and a guess would understate the bill."""
+    if not p or p.get("input") is None or p.get("output") is None:
+        return None
+    w1h = c.get("cache_write_1h", 0)
+    w5m = c["cache_write"] - w1h
+    if (w5m and p.get("cache_write") is None) or (w1h and p.get("cache_write_1h") is None):
+        return None
+    read = p["cache_read"] if p.get("cache_read") is not None else p["input"]
+    return (c["input"] * float(p["input"]) + c["cache_read"] * float(read) + c["output"] * float(p["output"])
+            + w5m * float(p.get("cache_write") or 0) + w1h * float(p.get("cache_write_1h") or 0)) / 1e6
+
+
 def summary(pricing: dict[str, Any] | None = None) -> dict[str, Any]:
-    per_model: dict[str, dict[str, int]] = defaultdict(lambda: {"calls": 0, "input": 0, "output": 0})
+    """Per model (`input` is everything sent: uncached + cache reads + cache writes), per step with its cost,
+    and the run's total cost (None unless every call could be priced)."""
+    per_model: dict[str, dict[str, int]] = {}
+    steps: dict[str, dict[str, Any]] = {}
+    total, priced = 0.0, True
     for c in _calls:
-        m = per_model[c["model"]]
-        m["calls"] += 1
-        m["input"] += c["input"] + c["cache_read"] + c["cache_write"]
-        m["output"] += c["output"]
-    out: dict[str, Any] = {"models": dict(per_model), "calls": list(_calls)}
-    cost, priced = 0.0, True
-    for model, m in per_model.items():
-        p = (pricing or {}).get(model)
-        if not p or p.get("input") is None or p.get("output") is None:
-            priced = False
-            continue
-        cost += m["input"] / 1e6 * float(p["input"]) + m["output"] / 1e6 * float(p["output"])
-    out["cost_usd"] = round(cost, 2) if priced and per_model else None
-    return out
+        sent = c["input"] + c["cache_read"] + c["cache_write"]
+        cost = _cost(c, (pricing or {}).get(c["model"]))
+        cached = bool(c["cache_read"] or c["cache_write"])
+        m = per_model.setdefault(c["model"], {"calls": 0, "input": 0, "output": 0})
+        st = steps.setdefault(c["step"], {"calls": 0, "input": 0, "output": 0, "cache_read": 0, "cache_write": 0,
+                                          "cost_usd": 0.0})
+        for d in (m, st):
+            d["calls"] += 1
+            d["input"] += sent
+            d["output"] += c["output"]
+        if cached or "cache_read" in m:
+            m["cache_read"] = m.get("cache_read", 0) + c["cache_read"]
+            m["cache_write"] = m.get("cache_write", 0) + c["cache_write"]
+        st["cache_read"] += c["cache_read"]
+        st["cache_write"] += c["cache_write"]
+        if cost is None:
+            priced, st["cost_usd"] = False, None
+        else:
+            total += cost
+            if st["cost_usd"] is not None:
+                st["cost_usd"] += cost
+    for st in steps.values():
+        if st["cost_usd"] is not None:
+            st["cost_usd"] = round(st["cost_usd"], 4)
+    return {"models": per_model, "steps": steps, "calls": list(_calls),
+            "cost_usd": round(total, 2) if priced and per_model else None}
 
 
 def write(out_dir: Path, pricing: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -58,4 +94,8 @@ def write(out_dir: Path, pricing: dict[str, Any] | None = None) -> dict[str, Any
     (out_dir / "usage.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     line = " · ".join(f"{m}: {v['calls']} calls, {v['input']:,} in / {v['output']:,} out" for m, v in s["models"].items())
     log.info("Usage: %s%s", line or "no model calls", f" · ≈ ${s['cost_usd']}" if s["cost_usd"] is not None else " (set pricing in settings.yaml for a cost)")
+    for step, st in sorted(s["steps"].items(), key=lambda kv: -(kv[1]["cost_usd"] or 0)):
+        log.info("  %s: %d calls, %s in (%s from cache) / %s out%s", step, st["calls"], f"{st['input']:,}",
+                 f"{st['cache_read']:,}", f"{st['output']:,}",
+                 f" · ${st['cost_usd']}" if st["cost_usd"] is not None else "")
     return s

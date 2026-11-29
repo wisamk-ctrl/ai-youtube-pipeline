@@ -33,7 +33,8 @@ def test_usage_meter_sums_per_model_and_prices_only_when_filled():
     usage.record("critic", "claude-opus-5-5", NS(input_tokens=500, output_tokens=100, cache_read_input_tokens=50))
     usage.record("extract", "claude-haiku-5-5", NS(input_tokens=10, output_tokens=5))
     s = usage.summary()
-    assert s["models"]["claude-opus-5-5"] == {"calls": 2, "input": 1550, "output": 300} and s["cost_usd"] is None
+    assert s["models"]["claude-opus-5-5"] == {"calls": 2, "input": 1550, "output": 300, "cache_read": 50,
+                                              "cache_write": 0} and s["cost_usd"] is None
     priced = usage.summary({"claude-opus-5-5": {"input": 10, "output": 40}, "claude-haiku-5-5": {"input": 1, "output": 5}})
     assert priced["cost_usd"] == round(1550 / 1e6 * 10 + 300 / 1e6 * 40 + 10 / 1e6 * 1 + 5 / 1e6 * 5, 2)
     usage.reset()

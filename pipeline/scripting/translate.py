@@ -126,9 +126,13 @@ def check(original: str, translated: str) -> list[str]:
 
 
 # ── The translation call ─────────────────────────────────────────────────────
-def _ask(client: anthropic.Anthropic, model: str, system: str, msgs: list[dict[str, Any]]) -> str:
-    """Streamed plain text, as in the director: a long script survives where JSON may be cut off."""
-    with client.messages.stream(model=model, max_tokens=64000, system=system, messages=msgs) as stream:
+def _ask(client: anthropic.Anthropic, model: str, system: str, msgs: list[dict[str, Any]],
+         effort: str = "high") -> str:
+    """Streamed plain text, as in the director: a long script survives where JSON may be cut off.
+    The effort is sent explicitly: Opus 5.5 defaults to medium, which gave the English script less
+    reasoning than the Arabic draft it is made from."""
+    with client.messages.stream(model=model, max_tokens=64000, system=system, messages=msgs,
+                                output_config={"effort": effort}) as stream:
         message = stream.get_final_message()
     usage.record("translate", model, getattr(message, "usage", None))
     if message.stop_reason != "end_turn":
@@ -147,6 +151,10 @@ def _model(cfg: dict[str, Any]) -> str:
     return s.get("translate_model") or s["model"]
 
 
+def _effort(cfg: dict[str, Any]) -> str:
+    return cfg["scripting"].get("effort", "high")
+
+
 def _system(cfg: dict[str, Any]) -> str:
     s = cfg["scripting"]
     return SYSTEM.format(presenter=s.get("presenter_name_en") or "Wissam",
@@ -161,7 +169,7 @@ def translate_script(script: str, items: list[NewsItem], cfg: dict[str, Any],
             f"<items>\n{_items_block(items)}\n</items>\n\n<script>\n{script}\n</script>"}]
     problems: list[str] = []
     for attempt in (1, 2):
-        out = _ask(client, model, system, msgs)
+        out = _ask(client, model, system, msgs, effort=_effort(cfg))
         problems = check(script, out)
         if not problems:
             log.info("Translation: %d markers kept, %d English words (attempt %d)",

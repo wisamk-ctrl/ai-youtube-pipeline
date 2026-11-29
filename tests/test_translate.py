@@ -193,8 +193,9 @@ def test_english_critic_uses_the_english_rubric(tmp_path):
         return orig(**kw)
     client.messages = NS(parse=spy)
     rec = translate.critique_en(EN, load_settings(), client)
-    assert "English edition" in seen["system"] and "natural spoken English" in seen["system"]
-    assert "Jordanian" not in seen["system"].split("<rubric>")[0]
+    brief = seen["system"][0]["text"]     # the brief is one cached block (2026-11-29)
+    assert "English edition" in brief and "natural spoken English" in brief
+    assert "Jordanian" not in brief.split("<rubric>")[0]
     assert rec["scores"]["arabic"] == 8
 
 

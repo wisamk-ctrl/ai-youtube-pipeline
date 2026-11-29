@@ -119,8 +119,12 @@ def critique(script: str, style_guide: str, model: str, client: anthropic.Anthro
     `system` / `schema` let the English version (scripting/translate.py) reuse it with its own brief."""
     resp = client.messages.parse(
         model=model, max_tokens=16000,   # 8000 ran out on W47 (2026-11-20): a long defect list on a 1,360-word script
-        system=(system or SYSTEM).format(style_guide=style_guide, rubric=rubric or "(no rubric supplied: score 10 minus one per concrete listener problem you can quote)"),
-        messages=[{"role": "user", "content": f"Score this script.\n\n<script>\n{script}\n</script>"}],
+        # Both blocks are marked for the 5-minute cache: a round scores the same script two or three times
+        # in a row, so every sample after the first reads the brief and the script at the cache price.
+        system=[{"type": "text", "cache_control": {"type": "ephemeral"},
+                 "text": (system or SYSTEM).format(style_guide=style_guide, rubric=rubric or "(no rubric supplied: score 10 minus one per concrete listener problem you can quote)")}],
+        messages=[{"role": "user", "content": [{"type": "text", "cache_control": {"type": "ephemeral"},
+                                                "text": f"Score this script.\n\n<script>\n{script}\n</script>"}]}],
         output_format=schema,
     )
     usage.record("critic", model, getattr(resp, "usage", None))
