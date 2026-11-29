@@ -5618,7 +5618,7 @@
    ],
    "id": "e68919bbe3",
    "first_seen": "2026-11-19T14:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "a0552de7bc": {
    "source": "FindArticles",
@@ -5639,7 +5639,7 @@
    ],
    "id": "a0552de7bc",
    "first_seen": "2026-11-19T14:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "12b2d3ae43": {
    "source": "The Register",
@@ -98627,7 +98627,7 @@
    ],
    "id": "54c170a14c",
    "first_seen": "2026-11-26T12:43+00:00",
-   "flagged": false
+   "flagged": true
   },
   "33082693ca": {
    "source": "Yanko Design",
@@ -129662,15 +129662,700 @@
    "id": "1ac4feb47f",
    "first_seen": "2026-11-29T04:42+00:00",
    "flagged": false
+  },
+  "0eedcd728d": {
+   "source": "DD News",
+   "source_type": "rss",
+   "title": "Microsoft outage disrupts Outlook, Teams and AI services for over five hours",
+   "summary": "Microsoft outage disrupts Outlook, Teams and AI services for over five hours DD News",
+   "url": "https://ddnews.gov.in/en/microsoft-outage-disrupts-outlook-teams-and-ai-services-for-over-five-hours/",
+   "published": "2026-11-29T03:48:11+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "0eedcd728d",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": true
+  },
+  "2850b7b37f": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "MBZUAI trains Emirati engineers to use AI in satellite technology and oil production",
+   "summary": "The world's first graduate-level artificial intelligence university is helping Emirati engineers use AI to improve satellite technology and detect equipment problems in the energy sector. Professionals from Space42 and Adnoc are among the first students enrolled in the master's degree in Applied Artificial Intelligence programme at Abu Dhabi's Mohamed bin Zayed University of Artificial Intelligence. The programme equips people working in different industries with AI skills that can be applied to their jobs. It aims to help professionals find practical uses for the technology, from analysing satellite images to improving oil production and identifying equipment faults before they become serious. Students can study full time or part time while working on projects related to their industries. Ahmed Al Menhali, a senior manager at Space42, is exploring how AI can help analyse images captured by satellites. He has worked in the space industry for nearly a decade and was involved in the launch of the Thuraya-4 satellite on board a SpaceX Falcon 9 rocket in January 2025. His current work involves overseeing spacecraft programmes, but he is now looking at how AI could make better use of the information satellites collect. As part of his studies, he is investigating whether AI models trained to recognise features in ordinary satellite photographs can also analyse radar images. Unlike conventional cameras, synthetic aperture radar technology allows satellites to capture images of the Earth's surface at night or through cloud cover. The technology is used by Space42's Foresight satellite constellation. AI could help identify objects and features in these images, allowing engineers to make better use of satellite data. Mr Al Menhali told state news agency Wam that the programme had helped him look beyond building and managing spacecraft to understand how AI could improve the information they provide. Another student, Maitha Al Katheeri, is exploring how AI could improve oil production through her work as a reservoir management engineer at Adnoc. Her role involves monitoring oil wells and finding ways to improve their performance. She has already helped introduce an AI-powered system that detects unusual changes in equipment performance, allowing engineers to identify potential faults before they develop into more serious problems. The technology could help reduce equipment failures and improve operations. Ms Al Katheeri is also learning how AI can be used to predict…",
+   "url": "https://www.thenationalnews.com/news/uae/2026/11/29/mbzuai-trains-emirati-engineers-to-use-ai-in-satellite-technology-and-oil-production/",
+   "published": "2026-11-29T05:54:50+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.3,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "MBZUAI",
+    "TII"
+   ],
+   "id": "2850b7b37f",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "f8f1fbcf74": {
+   "source": "varindia",
+   "source_type": "rss",
+   "title": "Verizon Eyes $6 Billion Fidium Deal",
+   "summary": "Verizon Eyes $6 Billion Fidium Deal varindia",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE16NDg0UmFibHBELU5xb3cxdXRqWUdFZ3Q5S2wzQTRfZ2E2WlFCVy1jUklYMkR6QU5iNm12MV8zbm9pYm5RWE1xaURHVUJuYjJDX0hnZ3RzVEdYUk9LaW1mM09RUGh1UXVaS3MxcUNkSTZNdw?oc=5",
+   "published": "2026-11-29T06:16:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "f8f1fbcf74",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "f898826b53": {
+   "source": "CTech",
+   "source_type": "rss",
+   "title": "“They're trying to do what we do”: Palo Alto CEO on CrowdStrike's $44 billion Zscaler deal",
+   "summary": "“They're trying to do what we do”: Palo Alto CEO on CrowdStrike's $44 billion Zscaler deal CTech",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9QQkpxbmtZcWNsa0FIZ0g0N0xWT1VOZmJmOW9Vcy1HSHZTN2xyb1ZZSXgtcDNKdFZISHNodWloMVlEcHdPT3hkRzhLUlE5RkJQNFpfN1d2VEpKUjlYZ3hQajl5MjVCWGM?oc=5",
+   "published": "2026-11-27T11:23:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "f898826b53",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "22ad862169": {
+   "source": "Gulf Business",
+   "source_type": "rss",
+   "title": "AI stock rout sends Nasdaq tumbling 10% in a week, Nvidia plunges 23%",
+   "summary": "AI stock rout sends Nasdaq tumbling 10% in a week, Nvidia plunges 23% Gulf Business",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWEVOMzZyNGRDMWR0TWYzSjhyUW1Hckx0MmphdzFDMmNNbTdjWDhUZ3diZDZxUl9TcTBjdVdoQVFRNGNaOGhiajdPS1BPZHFvbzBYbkhsVzVFejE1N05lNHF2MkRHN0hxOHI4clNmMmk5cTFHVjV6VzVaOFBRVXJuZFYxYWFWamgyTDBWLXJTWl9mZWpjMVdCWllSc2dzWmpEdERxSXVZRGc?oc=5",
+   "published": "2026-11-29T05:05:39+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "22ad862169",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "99831805e8": {
+   "source": "Benzinga",
+   "source_type": "rss",
+   "title": "OpenAI Sues Apple Over Trade Secrets, Employee Poaching and Hardware Competition - Apple (NASDAQ:AAPL)",
+   "summary": "OpenAI Sues Apple Over Trade Secrets, Employee Poaching and Hardware Competition - Apple (NASDAQ:AAPL) Benzinga",
+   "url": "https://www.benzinga.com/news/26/11/63689682/openai-sues-apple-trade-secrets-employee-poaching-dispute",
+   "published": "2026-11-29T06:30:12+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "99831805e8",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "f411ba12a8": {
+   "source": "Financial Times",
+   "source_type": "rss",
+   "title": "Google DeepMind chief says recent leap in AI capabilities is from self-improvement",
+   "summary": "Google DeepMind chief says recent leap in AI capabilities is from self-improvement Financial Times",
+   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1",
+   "published": "2026-11-29T05:00:11+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "f411ba12a8",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "87698eddd8": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "DeepMind's Kavukcuoglu credits self-improving AI for Google's Gemini run",
+   "summary": "DeepMind's Kavukcuoglu credits self-improving AI for Google's Gemini run MLQ.ai",
+   "url": "https://mlq.ai/news/deepminds-kavukcuoglu-credits-self-improving-ai-for-googles-gemini-run/",
+   "published": "2026-11-29T05:26:23+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "87698eddd8",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "b61521d558": {
+   "source": "The Korea Times",
+   "source_type": "rss",
+   "title": "AI agents could make Big Tech bigger",
+   "summary": "AI agents could make Big Tech bigger The Korea Times",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSlVmMFluYVJJX1NyVkw3RV9FZE5TYlRkbGYyTmZZYktOUGhmRktLdnVXQ24zM2c1RV8zZU92R0oxb3NGWW9SMEtvRVJOVDlkUXViWG5GbVpNamN1WWFBX1NKN2tfU2lmN1ZGcFhKbmdPNzVBNC1YMmFRSEE3ODFjVWVyVDR6WFR2YWpxOVdRWdIBjwFBVV95cUxQSlVmMFluYVJJX1NyVkw3RV9FZE5TYlRkbGYyTmZZYktOUGhmRktLdnVXQ24zM2c1RV8zZU92R0oxb3NGWW9SMEtvRVJOVDlkUXViWG5GbVpNamN1WWFBX1NKN2tfU2lmN1ZGcFhKbmdPNzVBNC1YMmFRSEE3ODFjVWVyVDR6WFR2YWpxOVdRWQ?oc=5",
+   "published": "2026-11-29T01:00:04+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "b61521d558",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "11614abd30": {
+   "source": "Fello AI",
+   "source_type": "rss",
+   "title": "Grok Connectors: Every App Grok Can Reach (2026 List)",
+   "summary": "Grok Connectors: Every App Grok Can Reach (2026 List) Fello AI",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5uRkRMenhWTEM1eGFHdHVLMzlhN3A4R2p3OS1CNWZYbDZfRHdQN0tKUzVGZ1F4YkV3ck1yWUdxM21NbWtpX2RhUG1WaFI?oc=5",
+   "published": "2026-11-29T06:11:39+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "11614abd30",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "f6d3e6be06": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "Anthropic SpaceX Repricing: 60% Higher Rate (Verified?)",
+   "summary": "Anthropic SpaceX Repricing: 60% Higher Rate (Verified?) explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQLVFLVmE5blc3Ni1BTDRtaDVQYXZIOWUyejEtSFlHVlJ1MFZ6YldlMS01dGZodXIxX3Jqekh3aHZFMUQ3Z2twOVVUc1J3cTBzX1k0MTFKZkVDRW9fNXY4MmE4cm56WFE0THBwbkxuaHpQbjdVNVpuOTVoZmRsTGRtUVU3eWJ2azZpQTM2aTlKcG8yU3pnTTUtNEh4ZXFJUlVLbElueGY1bE84bHNIekE3WnJuUW56U00?oc=5",
+   "published": "2026-11-29T00:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "f6d3e6be06",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "7d248e2d87": {
+   "source": "USA Today",
+   "source_type": "rss",
+   "title": "FreshRobot Formalizes AI Development and Support Services for B2B Companies",
+   "summary": "FreshRobot Formalizes AI Development and Support Services for B2B Companies USA Today",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOSG8tTEFnSUU5TmlIN2Vta0g2dlF4UDFTOVU4S1VvbEFSZzF4cXRURTlmOUhNMmJLV3JTRkRMa0xkVWhmZHlWRjhpZ1Q5Q2txZXVFdWhoaUFTSFQ2d0RBVnVRX2lOd1VPUlo4eTVKTlhUUHlndk0wdFZPQW1RNm5zVHRsN29JMVQzY1JlT19SeF9tQ0pGSkFJRzUwOGtCUmMtdENfcFIxZzR2SEJxQldSRkdGeGRWTG9TclZhaFZKb2FtN2dabHc?oc=5",
+   "published": "2026-11-29T04:49:02+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "eu",
+   "entities": [
+    "Mistral"
+   ],
+   "id": "7d248e2d87",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "b15a8f0eb3": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "DeepSeek pushes new Huawei Ascend 950 kernels into FlashMLA and DeepEP",
+   "summary": "DeepSeek pushes new Huawei Ascend 950 kernels into FlashMLA and DeepEP MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNEZyS1h4NFpNRWlFRVJoSmRQS3pDZWtUbUpNQUtHTTJBaGt3dEZhRmJOWVZkRlZBWkd5UzVkdjdqQlMwNlMySmZ1TVpaNmJVZWEtNTZIZTdWTkhLN1dFNlBsdS1haXFWU3U4MmhkVXdwNHc0a0g4eXhtVlVOaWdXUy01TzN3RmpORE8xTWkzbS1mN3hJSlE?oc=5",
+   "published": "2026-11-29T05:03:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek",
+    "Huawei Ascend"
+   ],
+   "id": "b15a8f0eb3",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "f2cd687a55": {
+   "source": "AI: Reset to Zero",
+   "source_type": "rss",
+   "title": "AI: China’s Growing US Tech Eclipse, Huawei at the Lead. AI-RTZ #1285",
+   "summary": "AI: China’s Growing US Tech Eclipse, Huawei at the Lead. AI-RTZ #1285 AI: Reset to Zero",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBCemlweTNrcDBtVUY2WkNiNlRYLUJyR1Vkb2R1M29yaFJUczMzdVU0MWFJUHRyaTB0SHhBR2FNc09hcFdzYnhfNEJTVnFuUGs4U1hydU5ITVprSjVMV1VjeHVJRFAydWNNQnluMFBXN3pzaWhnUlVsdk9n?oc=5",
+   "published": "2026-11-29T06:02:33+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek",
+    "Huawei Ascend"
+   ],
+   "id": "f2cd687a55",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "9b7d21adfe": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "China's Zhihu Opens Content API to DeepSeek, Pursuing Equity Stake and Data Supply in Tandem",
+   "summary": "China's Zhihu Opens Content API to DeepSeek, Pursuing Equity Stake and Data Supply in Tandem BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43M19UTlhWYUNab3hhLS1MNFJLY05lcmgwX21EX1JISVRxMXFaNHdEQUM3dnl1N0pDVWRTdGp2ZXR2Nnl1MnFSQWNTek9OOElKbnd3TE5rM1ZabUZrOEJVTGRvSVlZWlhzTmRLTUZiY0RRMDItZnc?oc=5",
+   "published": "2026-11-28T17:05:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "9b7d21adfe",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "664e8423fa": {
+   "source": "shattered.io",
+   "source_type": "rss",
+   "title": "Distilling US AI Models Gets Harder: GLM-5.5 Slips",
+   "summary": "Distilling US AI Models Gets Harder: GLM-5.5 Slips shattered.io",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON3VqbUZpVHp0WnB1cDNBYjhKeHMyNlFYYmZPVGlQWmQxdUJRUlhIbkFSaFJwVWxnSWJ5SHdVNFBaYTdKcGx1RFlPV2xrWmdIVEtNUDhEalNpUHNwUExLSkdKSmJpS2FKLTM1d2lnaXlMSV9kMUZOelE5c3QxTl9VZHo2bXlPeEkxTWRHY3lBRDJUaDhkVEFSd3ZR?oc=5",
+   "published": "2026-11-29T05:35:09+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Zhipu AI"
+   ],
+   "id": "664e8423fa",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "97dab40e18": {
+   "source": "Seoul Economic Daily",
+   "source_type": "rss",
+   "title": "China's Next-Gen AI Models Hit Delays as U.S. Curbs Bite",
+   "summary": "China's Next-Gen AI Models Hit Delays as U.S. Curbs Bite Seoul Economic Daily",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONGlJOU5kZ2xMY29xNWsxRDNMcTVsWFh1RXpqTFVTT0RZWWFmUEp5OV85THpMdE5MV3gtUlBYbGVnaF9NX2t1WnB3RGVKTzRVMjNHNHJYdFU4WHhGd2dOQlAyaldNZzZUbWFDd0ItaGo5RHNYSE1mSUtRQnRrbVY3RFZIMzFMeDRvb09HaDhGYmdHcTJnNXdMRFlTOA?oc=5",
+   "published": "2026-11-28T22:33:05+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Moonshot AI"
+   ],
+   "id": "97dab40e18",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "7801c43c64": {
+   "source": "Caixin Global",
+   "source_type": "rss",
+   "title": "Apple Pulls MiniMax’s Chatbot From App Store Over Child Safety Concerns",
+   "summary": "Apple Pulls MiniMax’s Chatbot From App Store Over Child Safety Concerns Caixin Global",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVFFqQzIxVXotOEhJVUdieFk4a1pxV2E3STRyNmZOcEZYVkNMNEl5Qm1COGdQUXBEVTVzSk8ta3Y5VHdIdi1kZ0V0VmNkQjAzNy02b0E3T2Z1WkczMFZmcHljR1htTFFkckd2QUNuR0ZMQnVKMkVLR0FFQU92TEtSbl9ha21falZINGNQblFOTlI3Z1BkTGNZWXNGcTdvOXhIcnZQRThUTGNwS2pFWXJNNGowbVEwbmlfbDVXYkE2YlMxdnc?oc=5",
+   "published": "2026-11-27T10:27:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "MiniMax"
+   ],
+   "id": "7801c43c64",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": true
+  },
+  "e2c3c9a57c": {
+   "source": "New York Post",
+   "source_type": "rss",
+   "title": "Apple pulls Chinese-developed AI chatbot from App Store over reports of sexual messages to kids",
+   "summary": "Apple pulls Chinese-developed AI chatbot from App Store over reports of sexual messages to kids New York Post",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSG5xTFJmZVFHUXY4bnBzVHo3TGNfLUR6aFlseGNaSUdzeTVQeHJxRkJsSnBqN2lxTGFuRFUtZ1BFN3V0NlY5VnZ4MTNLdFJDcXdNbGpwYXB2NndzeGFoSndvcVFQbkdyZzBEZThZN3FveGEzZzFqZ3R1V0hYVGFFb3B5emJXdUVVdjZ1WkRQRDdkR0c4UkNqLXpGOTBBRDQ3dXFaQVBvWFVIdDRKTkF0a1VaSVZUTXV6Y1FnbDE5dWpmWjRMbmZSdmk1bFp5MW5X?oc=5",
+   "published": "2026-11-27T07:57:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "MiniMax"
+   ],
+   "id": "e2c3c9a57c",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "70de08b11e": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "MBZUAI trains Emirati engineers to use AI in satellite technology and oil production",
+   "summary": "MBZUAI trains Emirati engineers to use AI in satellite technology and oil production The National",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdnBKVjVoQmxQNDdWU19iMHVmS1F1cDIwNzZpWW5keWpUZ1BsWUxBa3pTNzVHdFljUWFEbWREd0NHaThtVnZvdmtTVkpWY1VXTTdKb1oyVXlEMHJsSjM2Zi1lbDRHVWJUU09sUjlDRHVBUGF5eWtFOHN5eXkxRzh5dGU1VEpjR3I5RGtqazZ6NUthcGpNNmdMVVNETFh6TnJFcEM1UzhqYVRhQldBeE9LbWszSHNNMm5CZE83eENRZ1g1MGVFSEl6U2NWTmxYUGhnc1BV?oc=5",
+   "published": "2026-11-29T05:54:50+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.17,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "MBZUAI"
+   ],
+   "id": "70de08b11e",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "66d39f9d57": {
+   "source": "The Peninsula Qatar",
+   "source_type": "rss",
+   "title": "QF’s WISH 2026 puts Qatar at centre of global conversation on healthier and longer lives",
+   "summary": "QF’s WISH 2026 puts Qatar at centre of global conversation on healthier and longer lives The Peninsula Qatar",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOczk2NjM3MXNERHdmczFLeERsa1YyVThlRHNPZklXOVNUOC1wMWUyTzE5ZWtOemRRcGdwTDNxUzBlb1ZTMmFuWW40bF9nSFdJWF9Kbm5rMzY1UFNfWGIya2NuUF9neW1QSUVXc1lhWmFDM3UzVnQ5Ny0xb2dQYThXcTg4ODhWR3Y4TUFjTmxZNUg4WEEyQTNvMU1QV0RIWTE4VURRMG1KMGQyWUc0RHRSY2tpRFJPUUZTZjdkdnJvYWR0T1dESm85VnNFWUNkd3BocUE?oc=5",
+   "published": "2026-11-29T05:55:05+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "QCRI"
+   ],
+   "id": "66d39f9d57",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "e5b978f153": {
+   "source": "Hostinger",
+   "source_type": "rss",
+   "title": "10 best GPUs for AI in 2026",
+   "summary": "10 best GPUs for AI in 2026 Hostinger",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE96VWlja1VzSTRVWmdCNzFjZnBsVFloeUxMbm1DdUhWb3Qwa29JN3dWd2wyTUJIam9nVFpzb1NIZ3FQQ2dFM0hFLUM5bURlNVZad19pT2dRUlJvMlZqMy16MXppa3RLQQ?oc=5",
+   "published": "2026-11-27T08:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "OpenClaw"
+   ],
+   "id": "e5b978f153",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": true
+  },
+  "0812c3030f": {
+   "source": "디지털투데이",
+   "source_type": "rss",
+   "title": "Google says AI agents must use MCP to access Gmail, drawing backlash from companies and developers",
+   "summary": "Google says AI agents must use MCP to access Gmail, drawing backlash from companies and developers 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVXltRDNlTGxyYVB6YTRIOVl6eHF1Qzl1Vl9MeVpEaERUX1VBMk9NLWdXQ3NQd21zajFmbHU1Q3VGR1ZTanJuWGRMTThROUMtdFRPVlI2VV9xcm5xbXBFSGJTano0MllfbEREVE9XUExMa2Z4S1I5RF9Fai1QS1cxWjZBQXV3Yi1aR3RxTGtDM2FPNDZpMDlvUV9xTWU2dGpXUFJIYnZTckR2Vlp0cEYwaFN2NEttb0Q5ZW9fNTdoTjJtdUVTajB3S3BNc0pvaTFOdFVCRQ?oc=5",
+   "published": "2026-11-29T06:03:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol"
+   ],
+   "id": "0812c3030f",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "4be3229dfc": {
+   "source": "The Detroit News",
+   "source_type": "rss",
+   "title": "Media Mister Launches SMM Panel With AI Integration, API Automation, and Membership Rewards",
+   "summary": "Media Mister Launches SMM Panel With AI Integration, API Automation, and Membership Rewards The Detroit News",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTUo3Y2N6Y1ZZdWhDRWpxYW1nRFZCcC1hZjZFOF9qVnNtOXh1aVFwd05xc2xaQndTU3k0cUJpWFZ3MFh2QzYxSFBrdnJzR0JhdHd0Q1VyQVhpTmNPZTZhaDh3MlBVNy1ETFZ5WHI0b1JpbXVXSnFsckZOVGl1R1Z1WlhYQWdJSDhoX09YZVBkXzBsSnRsQW1IeUVtdXV0QnByeTdVYUtWeXM4NUlsTGx3YTNDRmFnQk5icUp0Ym8zaGZaeVZyY1l0RkZ0eThwWU9YRFlNVTRhX0l5S3oxQmc?oc=5",
+   "published": "2026-11-27T13:32:08+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol"
+   ],
+   "id": "4be3229dfc",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "202e3c8a9f": {
+   "source": "Education Times",
+   "source_type": "rss",
+   "title": "UAE Ministry of Education lists 12 AI tools for classrooms: Full list including ChatGPT 5, Gemini, Canva, and more",
+   "summary": "UAE Ministry of Education lists 12 AI tools for classrooms: Full list including ChatGPT 5, Gemini, Canva, and more Education Times",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSHd2TFgtWTV3Mi1fWldjZW9kVWJJVURKaDBQMHBERUFySU1zYXVLdVpabmZGa214NXhySFRpSjRDWDc5aXdqX09PV2xsX21ha3V5b19aa1NVNVp5cVgwdVJwRWQ1ZGZnSmdKaWVrWHRmSlQtWmFqSUNJVWwwaEx0Zzd6eGtNMkFLQldMQnIycTVnVTAxS3kxWjVud0I2YjI3Szh1Sk1yRUdOWVBfMEZPZ0JZR3RLaExfRHFUMThUOFVaODdTUThqMklGOUYtZ1h0Y0ItREJobUZaZFVuNms5dUJSUDQwaFpQcTdGWEhRU3JmQXdBX3FvWDJMb3VmMGJkcVE?oc=5",
+   "published": "2026-11-29T05:13:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind",
+    "OpenAI"
+   ],
+   "id": "202e3c8a9f",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "1dbe7027e9": {
+   "source": "Bioengineer.org",
+   "source_type": "rss",
+   "title": "Programmers With High AI Literacy Rely Less on Flawed Generative Code",
+   "summary": "Programmers With High AI Literacy Rely Less on Flawed Generative Code Bioengineer.org",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN3JfWVN1SzdpYi1zZUNxTFpMU1hQRmZzOXRzdnI0aGhCeU9TVkVWMnlkOXlXYXBpRWlKY2UyQUJOXzlqaHdkZlJIVE0wR3IzeWxWdXFqMjV0YmRUMFJNcGl5T1lCaC1rOVFWRlFEeDlBcnBEWklzaHQ4SWxmcGpWN0pGZzFuRUtfa1ZZZVdNVWZ6NUl6bzJsbVpB?oc=5",
+   "published": "2026-11-29T05:08:44+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "OpenAI Codex"
+   ],
+   "id": "1dbe7027e9",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "fea4f744cd": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "Citi Devin Savings: $1.5B in 2026 — What's Verified",
+   "summary": "Citi Devin Savings: $1.5B in 2026 — What's Verified explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPR3B4YnBjZndydmpOUTdxajZNWnNHSURrR3NWZkRhcHAtQjlJaXZISTdQbFkwY3hiVDVwZkdESnVwXzJnNXQ4ak53dUNwOGJUQTg1MkFVSUl2RnRpZXYycFdtSlBJYXp5THc3Rkphc1l1OUJ4OXg0S3JydVhtMHJOcm1EdFNILV9XY0NsNjgyYjYzZnMxd0loQ3Z2RnoxWV93RS1UWnN2Um93OUg0cExEZlVZdw?oc=5",
+   "published": "2026-11-29T00:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "fea4f744cd",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "7ff8bf6b54": {
+   "source": "Hostinger",
+   "source_type": "rss",
+   "title": "8 best AI tools for business to automate work",
+   "summary": "8 best AI tools for business to automate work Hostinger",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE96X2hENE83ODZTMFdhbU1UVTJ0bzM3NTYyeGlkSm9vUktIMkdQZnRuMEFZQWs5c3BFaG5iQ0lVMEJNNDRPVnpjMnFFVGNieGdaUmdZVHVKS0tWamt1aFAyWHQwdG43WF9zRmE5WmhsQmRCRUhp?oc=5",
+   "published": "2026-11-27T15:42:34+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "enterprise",
+   "entities": [
+    "Zapier Agents"
+   ],
+   "id": "7ff8bf6b54",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "2cea4ffe87": {
+   "source": "PBS",
+   "source_type": "rss",
+   "title": "What are AI chips, and what's so special about Nvidia's?",
+   "summary": "What are AI chips, and what's so special about Nvidia's? PBS",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZHdNZHc1d1JRR0NZZkJCMUpnT3ZyWi1rM1VlRjZqUFFHRm4tX3lsdHZscmkxZllvWl9uSUFwNGdIY3ZoX2lpaGt1OXBGeHpIMV9ucUlZdUJKVTdjOFNXT1dEcGh3QjR1c2xSQUVuOUo1b0QxZWdXMTBqMlg5MnZ6UWlMTzZVOWdqbXZvbFlHbDBZYjTSAZgBQVVfeXFMUF93MkNfY1JrVjZ2aFRlbTJFellpSGV1NHNESGVZS0NEcWRjbmlJNGVBSFBBRVR5MGgwd1Nub3BuNDBqMWwycklYOFJ2dm0tLVlzRnZHaUdNUFNEQmFXa256YmIxTHlZZ2FRWHUtTWlfeXBYMnJZV1NkbVh4UUFxQ1FxVWQ0UkNEQzRyUE02UXFIbU5EcWVNd1A?oc=5",
+   "published": "2026-11-28T21:27:08+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "2cea4ffe87",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "65166901b9": {
+   "source": "The Motley Fool",
+   "source_type": "rss",
+   "title": "Prediction: This Is What Nvidia Will Be Worth in 2030",
+   "summary": "Prediction: This Is What Nvidia Will Be Worth in 2030 The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONHBCRzd4aFpVWEJHamdnZWlVRVc1aURLSU5CZzBWazVaLTNMeWF1WU9VZmZtVTdaN0xLazdmUTk2dDVPczQ1NTlycldka3kzV3pzdmNhMDNmeENoX3ByOFdkUzN5ektpd3pJMGJmcnRtRkROb1RMV1pQUF9kc1NoTGdvVE5EZEwwUkphZHZRT1VWWUx3VmVwbVJsMA?oc=5",
+   "published": "2026-11-29T06:00:02+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "65166901b9",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "35bd935e50": {
+   "source": "TradingKey",
+   "source_type": "rss",
+   "title": "Intel Stock Forecast: $20 Billion Offering, AI Growth and Foundry Risks",
+   "summary": "Intel Stock Forecast: $20 Billion Offering, AI Growth and Foundry Risks TradingKey",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUmhMdmthODlUYVdDY0FsamxBS2N6MlVxR3MyZjIxX0Z1QWxLUnY3dFU3OEVuT1FZV3l6ZUlCdlllUVUwaHRmQ19laUFIeUhISnJ2d1VkWEZLenQzYlBlWWY4aVd0R19sbG5xWUhvVlJ3bTF6WFZZVGQzQUIyZ1FtNVN1ZnctNTZwa1ktM0tfZThaVWhpcERva19SMUFUUjZ1WGYtLVVWbHo?oc=5",
+   "published": "2026-11-28T16:22:06+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Intel"
+   ],
+   "id": "35bd935e50",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "e36ac335df": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Jim Cramer Likes Arm Holdings With One Supply Caveat",
+   "summary": "Jim Cramer Likes Arm Holdings With One Supply Caveat Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUU9pMHRDWGZJSTdqNU14OF9hUG1UdDBtdVJReEFTV2lmaDVpTlI1TlAyX0lSVmMtT3paVklPcU9Md1dTeFFFRUlkcVBPTEp0SzB3SW9YUTlscDk4d19KVVl4Z3dtSUVLa05TMkdOZ2c3ejU5VDRMb1ZHUEtiWkE1QXlqUUZ4anVDTkUwcFIzWmhNZjJVdEpZUVRR?oc=5",
+   "published": "2026-11-27T18:49:36+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Arm"
+   ],
+   "id": "e36ac335df",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
+  },
+  "74895f44fb": {
+   "source": "Eastern Progress",
+   "source_type": "rss",
+   "title": "The Biological Computing Co. Partners with AWS to Bring World's First Neuron-Derived AI Video Model to Market",
+   "summary": "The Biological Computing Co. Partners with AWS to Bring World's First Neuron-Derived AI Video Model to Market Eastern Progress",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPZUFobUJ1dS05cVdCVkpOa3RaRWFOaW5YbmhfbVhIUl80MUFndG5kVEcyb3RTSzBrU1pqOWJvVTVhWWNDemdjYXhNZ0pEQzlqUFlHVzAxc0xKMjdiM3RSVldOYVgtZ1pVNGJsdkpENG91Qmo4NGUxT3NrRkxVVXl2c08xR1psYkt5MURYV2NCV3BFdlFjak1KanhuQy1NcGpNcXdfRnRQM3dfMVNXYVFVX2ZlZ00xVE1ENlF5WEdaWnVOTFNVX0VYZS1MRW9CcGN2TkNBZHhicHpYdVlQaFBLd2dnSVVQcnA4X1hSQnZYbF9wOHNVU0FNQU1taWlmcHI2Z3ZR?oc=5",
+   "published": "2026-11-27T08:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "hyperscalers",
+   "entities": [
+    "AWS Trainium"
+   ],
+   "id": "74895f44fb",
+   "first_seen": "2026-11-29T06:44+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-11-24T06:46+00:00",
-   "found": 59,
-   "new": 16,
-   "flagged": 0
-  },
   {
    "at": "2026-11-24T08:42+00:00",
    "found": 504,
@@ -130024,6 +130709,12 @@
    "found": 453,
    "new": 28,
    "flagged": 0
+  },
+  {
+   "at": "2026-11-29T06:44+00:00",
+   "found": 445,
+   "new": 33,
+   "flagged": 2
   }
  ]
 }
