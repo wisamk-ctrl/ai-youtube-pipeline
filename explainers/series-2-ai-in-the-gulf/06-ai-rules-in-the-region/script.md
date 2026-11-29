@@ -1,6 +1,6 @@
 [On-Screen Text: One AI tool. Three laws.]
 
-In the UAE, one AI tool can fall under any one of three data protection laws. [Pause] Which one depends on which side of a free-zone line your company sits.
+In the UAE, one AI tool can fall under any of three data protection laws. [Pause] Which one depends on which side of a free-zone line your company sits.
 
 [Pause]
 
