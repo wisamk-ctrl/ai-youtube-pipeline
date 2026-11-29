@@ -4,6 +4,10 @@ Every Gulf state says it wants its own AI. Yet the chips, the cloud, and often t
 
 [Pause 2s]
 
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
+
 [Section: What sovereign AI means]
 
 First, what the phrase actually means.
@@ -11,10 +15,6 @@ First, what the phrase actually means.
 The term was popularised by a chipmaker. NVIDIA defines sovereign AI as "a nation's domestic capability to produce artificial intelligence using its own infrastructure, data, workforce, and business networks."
 
 [On-Screen Text: NVIDIA: "a nation's domestic capability to produce artificial intelligence"]
-
-I'm Wissam, and this is AI This Week, AI Explained.
-
-[Pause]
 
 NVIDIA says the goal is to protect local languages, values, culture and history. Its CEO, Jensen Huang, puts it more bluntly.
 
@@ -80,7 +80,7 @@ The Gulf also has a natural edge. The Tony Blair Institute names the UAE and Sau
 
 Now, how three Gulf states are actually doing it.
 
-Start with the UAE. WAM, the UAE's state news agency, reports it appointed the world's first federal Minister of Artificial Intelligence in 2017. It founded the university MBZUAI in 2019. Its national strategy aims to make it a leading AI nation by 2031.
+Start with the UAE. WAM, the UAE's state news agency, reports that the UAE appointed the world's first federal Minister of Artificial Intelligence in 2017. It founded the university MBZUAI in 2019. Its national strategy aims to make it a leading AI nation by 2031.
 
 [Pause]
 
@@ -118,7 +118,7 @@ Qatar started later. Middle East AI News wrote that it "has been slower to inves
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure partnership (Dec 2025)]
 
-That same month, Brookfield and Qai announced a twenty-billion-dollar AI infrastructure joint venture. [Pause] Qatar's own Arabic model, Fanar, launched in December 2024. It was trained on 1.3 trillion tokens, small chunks of text, and forty per cent of them were Arabic.
+That same month came a twenty-billion-dollar AI infrastructure joint venture. The partners are Brookfield, a global investment firm, and Qai, the AI company of Qatar's sovereign wealth fund. [Pause] Qatar's own Arabic model, Fanar, launched in December 2024. It was trained on 1.3 trillion tokens, small chunks of text, and forty per cent of them were Arabic.
 
 [Pause]
 
@@ -178,7 +178,7 @@ Then there is physical risk. In early 2026, the IISS says, Iranian missiles stru
 
 [Pause]
 
-CSIS, a Washington think tank, reports drone strikes on three Amazon Web Services data centres, two in the UAE and one in Bahrain. CSIS adds that this infrastructure also processed US military targeting data. "Gulf states sought data sovereignty," it writes; "what they got was closer to its inverse."
+CSIS, a Washington think tank, reports drone strikes on three Amazon Web Services data centres. Two were in the UAE and one in Bahrain. CSIS adds that this infrastructure also processed US military targeting data. "Gulf states sought data sovereignty," it writes; "what they got was closer to its inverse."
 
 [Pause]
 

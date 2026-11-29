@@ -1,16 +1,16 @@
-Arabic is the language of a whole region. Yet QCRI, Qatar's national computing research institute, says it makes up only about half a percent of web data. [Pause 2s] By the end, you'll know why that trips up AI, and who builds AI that speaks it.
+Arabic is a whole region's language. Yet QCRI, Qatar's computing research institute, says it makes up only about half a percent of web data. [Pause 2s] By the end, you'll know why that matters, and who builds AI that speaks Arabic.
 
 [On-Screen Text: 400 million+ Arabic speakers | ~0.5% of web data (Fanar 2.0 paper, QCRI)]
+
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
 
 [Section: Why Arabic breaks AI]
 
 Let's start with why Arabic is so hard for AI in the first place. [Pause]
 
 The first problem is data. Large language models, the systems behind chatbots, learn by reading enormous amounts of text. The model makers put Arabic speakers at more than [Pause] 400 million. Yet the web offers little Arabic text to learn from. [Pause] Preslav Nakov of MBZUAI, Abu Dhabi's AI university, says Arabic "has long been underserved in AI development due to limited high-quality data."
-
-[Pause]
-
-I'm Wissam, and this is AI This Week, AI Explained.
 
 [Pause]
 
@@ -94,7 +94,7 @@ Fanar 2.0 came in March 2026. Fanar's core model builds on Google's open Gemma 3
 
 [On-Screen Text: Fanar-2-27B (from Gemma-3-27B): ArabicMMLU 67.35% → 74.67% | Apache 2.0]
 
-Back in Abu Dhabi, MBZUAI and G42 built K2 Think, a reasoning model released in September 2025. It's not Arabic-specific. [Pause] Its makers say it matches or beats much larger models. Its successor, K2 Think V2, is described by MBZUAI as fully open at every stage of its training.
+Back in Abu Dhabi, MBZUAI and G42 built K2 Think, released in September 2025. It is a reasoning model, built to work through a problem step by step. It's not Arabic-specific. [Pause] Its makers say it matches or beats much larger models. Its successor, K2 Think V2, is described by MBZUAI as fully open at every stage of its training.
 
 [Pause]
 

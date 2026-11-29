@@ -2,6 +2,10 @@
 
 One man chairs Abu Dhabi's AI council, the AI company G42, and the AI investment company MGX. [Pause] By the end, you'll have a map of the UAE's AI system. Who sets the rules, who holds the money, who builds, and where America fits.
 
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
+
 [Section: Two layers of government]
 
 First, who sets direction. In the UAE, there are two layers. [Pause]
@@ -9,8 +13,6 @@ First, who sets direction. In the UAE, there are two layers. [Pause]
 [On-Screen Text: Omar Sultan Al Olama | Minister of State for AI | October 2017]
 
 In October 2017, the UAE appointed Omar Sultan Al Olama as Minister of State for Artificial Intelligence. A US Commerce Department release says the UAE was the first country to appoint a federal minister of AI.
-
-I'm Wissam, and this is AI This Week, AI Explained. [Pause]
 
 That same month, the UAE announced its National Strategy for Artificial Intelligence 2031. [Pause] The aim is for the UAE to be one of the world's AI leaders by 2031.
 
@@ -74,7 +76,7 @@ Sheikh Tahnoon chairs MGX, and Khaldoon Al Mubarak is vice-chair. [Pause]
 
 Mubadala itself is large. It reports [Pause] 1.2 trillion dirhams in assets under management for 2024. That's a portfolio of 330 billion dollars. [Pause]
 
-Mubadala says MGX has invested in OpenAI, Anthropic and Databricks. MGX also helped set up the AI Infrastructure Partnership, or AIP, in September 2024. Partners include the American asset manager BlackRock, its infrastructure arm Global Infrastructure Partners, Microsoft and NVIDIA.
+Mubadala says MGX has invested in the AI labs OpenAI and Anthropic, and in the data software company Databricks. MGX also helped set up the AI Infrastructure Partnership, or AIP, in September 2024. Partners include the American asset manager BlackRock, its infrastructure arm Global Infrastructure Partners, Microsoft and NVIDIA.
 
 [On-Screen Text: AIP target: USD 30B equity | up to USD 100B with debt]
 
@@ -84,7 +86,7 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 
 Its first deal closed in July 2026. It bought Aligned Data Centers at an enterprise value of [Pause] about 40 billion dollars. Enterprise value is the price of the whole business, including its debt. [Pause] Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned. A gigawatt measures electrical power, and AI data centres are now sized by the power they use. [Pause]
 
-ADQ, Abu Dhabi's other big state investor, plays through electricity. In March 2025 it agreed an equal partnership with Energy Capital Partners. They plan more than 25 billion dollars across 25 gigawatts of power projects for data centres, mostly in the US. [Pause]
+Next, ADQ, Abu Dhabi's other big state investor. Its route into AI is electricity. In March 2025 it agreed an equal partnership with Energy Capital Partners, an American energy investor. They plan more than 25 billion dollars across 25 gigawatts of power projects for data centres, mostly in the US. [Pause]
 
 Now the brains. The Advanced Technology Research Council, or ATRC, was set up in 2020. Sheikh Khaled chairs it. By February 2024, ATRC had ten research centres. Together they employed 851 researchers. [Pause]
 

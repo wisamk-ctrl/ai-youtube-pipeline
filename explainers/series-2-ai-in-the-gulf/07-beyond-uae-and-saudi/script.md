@@ -2,6 +2,10 @@ Qatar's wealth fund has backed a twenty billion dollar AI infrastructure venture
 
 [Pause 2s]
 
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
+
 [Section: Qatar: capital and an Arabic voice]
 
 First stop: Qatar, which writes big cheques and also builds its own Arabic model.
@@ -11,10 +15,6 @@ Qatar's national AI strategy started in a research lab. The Qatar Computing Rese
 [Pause]
 
 The ministry called it the first strategy of its kind written jointly by a government and a research institute. It has six pillars, from talent and data access to AI ethics.
-
-I'm Wissam, and this is AI This Week, AI Explained.
-
-[Pause]
 
 According to PwC, Qatar aims to become a leading regional AI hub by 2030. In May 2024, the communications minister pointed to an incentive package from the Amir for digital transformation.
 
@@ -128,9 +128,15 @@ In September 2025, Oman announced Maeen, an Omani language model to support gove
 
 In 2026, a royal decree created an AI Special Zone in Seeb, Muscat, of about 104,000 square metres. It is aimed at semiconductors, robotics, AI and startups.
 
+[Pause]
+
+Why does this matter? A company working across the Gulf meets three different starting points. A Microsoft cloud in Kuwait. A policy in Bahrain. And home-grown pieces in Oman.
+
 [Section: Egypt and Jordan: talent and delivery]
 
 Now to Egypt and Jordan, where the story is people and delivery.
+
+[Pause]
 
 Egypt's National Council for AI launched the second edition of its national strategy, covering 2025 to 2030. It has six pillars and 21 initiatives. They include national AI models, Arabic datasets and a national AI certification system.
 
@@ -180,6 +186,10 @@ The projects are practical: the Siraj education platform, electricity load forec
 
 In November 2024, Saudi-based Naif Al-Rajhi Investment took an undisclosed strategic stake.
 
+[Pause]
+
+Why does this matter for the region? These two are betting on people and on finished projects, not on giant data centres. And Jordan counts its projects in public.
+
 [Section: Türkiye: the industrial-scale plan]
 
 Next, Türkiye, with the biggest targets in this group.
@@ -228,7 +238,7 @@ Morocco wants AI to add 100 billion dirhams to GDP by 2030. That's about 10 bill
 
 [Pause]
 
-The work runs through a network of AI institutes called JAZARI. The government wants a large local model that understands Darija, Moroccan spoken Arabic, and Amazigh.
+The work runs through a network of AI institutes called JAZARI. The government wants a large local model that understands Darija, Morocco's spoken Arabic, and Amazigh, the language of Morocco's Amazigh people.
 
 [Pause]
 

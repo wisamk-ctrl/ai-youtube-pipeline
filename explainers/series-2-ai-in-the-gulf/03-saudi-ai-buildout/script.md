@@ -1,8 +1,12 @@
 [On-Screen Text: ~600,000 GPUs planned (Nov 2025)]
 
-In late 2025, Saudi Arabia's national AI company said its NVIDIA project would include about [Pause] 600,000 chips. Washington had approved exports of only a small fraction of that. By the end, you'll know how to tell AI that's planned from AI that's plugged in.
+In late 2025, Saudi Arabia's national AI company said its NVIDIA project would include about [Pause] 600,000 chips. Washington had approved exports of only a small fraction of that. By the end, you'll tell planned AI from plugged-in AI.
 
 [Pause 2s]
+
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
 
 [Section: From strategy to champion]
 
@@ -11,10 +15,6 @@ Let's start with how the kingdom got here, from a strategy document to a nationa
 [On-Screen Text: SDAIA, Saudi Data & AI Authority]
 
 The first building block is SDAIA, the Saudi Data and AI Authority. It was set up by Royal Order and reports directly to the Prime Minister.
-
-I'm Wissam, and this is AI This Week, AI Explained.
-
-[Pause]
 
 SDAIA has three arms. One is the National Center for AI, known as NCAI. Remember that name; it matters later.
 
@@ -150,11 +150,11 @@ Finally, the comparison everyone asks about, using only what the sources compare
 
 [On-Screen Text: Data centre watts per person: Saudi ~12 | UAE & US ~50 (Alvarez & Marsal)]
 
-Alvarez & Marsal estimates about [Pause] 12 watts of data centre capacity per person in Saudi Arabia. It puts the UAE and the US at around 50. So the kingdom is catching up from a lower base.
+The consultancy Alvarez & Marsal estimates about [Pause] 12 watts of data centre capacity per person in Saudi Arabia. It puts the UAE and the US at around 50. So the kingdom is catching up from a lower base.
 
 [Pause]
 
-S&P expects the two countries together to add about two to three gigawatts. [Pause] That's by 2030. It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. 451 Research puts average build costs at about [Pause] $11 million per megawatt in the UAE. In Saudi Arabia, it's about $13 million.
+S&P expects the two countries together to add about two to three gigawatts. [Pause] That's by 2030. It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. [Pause] The research firm 451 Research puts average build costs at about [Pause] $11 million per megawatt in the UAE. In Saudi Arabia, it's about $13 million.
 
 [Pause]
 
@@ -168,7 +168,7 @@ One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a f
 
 [Pause]
 
-Two: the targets are huge, up to 3 gigawatts by 2030 according to its owners. But announced chips run far ahead of approved ones. Judge it by chairs in the room, not bookings.
+Two: the targets are huge, up to 3 gigawatts by 2030 according to its owners. But announced chips run far ahead of approved ones.
 
 [Pause]
 

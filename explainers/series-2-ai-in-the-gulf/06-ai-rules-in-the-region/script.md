@@ -6,6 +6,10 @@ In the UAE, one AI tool can fall under three different data protection laws, dep
 
 By the end, you'll have a clear map of the Gulf's AI and data rules, without the legalese.
 
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
+
 [Section: One region, many rulebooks]
 
 First, why there is no single "Gulf AI law."
@@ -17,10 +21,6 @@ A data protection regime is a set of rules on personal data, plus a regulator to
 [On-Screen Text: UAE: federal (onshore), DIFC, ADGM]
 
 The law firm Stephenson Harwood names the three regimes. One is the federal mainland. [Pause] The second is the Dubai International Financial Centre, or DIFC. The third is Abu Dhabi Global Market, or ADGM.
-
-I'm Wissam, and this is AI This Week, AI Explained.
-
-[Pause]
 
 [On-Screen Text: Informational only, not legal advice]
 
@@ -46,7 +46,7 @@ Four regimes, three answers.
 
 [Pause]
 
-Now the most important split for AI. Data protection laws are binding. Most AI ethics documents in the region are voluntary, often called "soft law."
+Now the most important split for AI. [Pause] Data protection laws are binding. Most AI ethics documents in the region are voluntary, often called "soft law."
 
 [On-Screen Text: Binding laws vs voluntary guidance]
 
@@ -78,7 +78,7 @@ Once issued, the law says companies get no more than six months to comply. The C
 
 [Pause]
 
-Fines are pending too. The PDPL leaves penalties to a separate Cabinet decision. So treat any mainland fine figure with care unless it names that decision.
+Fines are pending too. The PDPL leaves penalties to a separate Cabinet decision. Until that decision is issued, the law itself sets no fine amounts.
 
 Even so, the law already asks for a lot. Consent, unless an exception applies. A record of what data you process. Security measures, such as encryption. Breach notification to the regulator.
 
@@ -102,7 +102,7 @@ Then there's the regulator.
 
 In June 2026, Sheikh Mohammed bin Rashid approved a new Artificial Intelligence and Data Authority. He called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
-It takes over functions from three bodies, including the UAE Data Office. Omar Sultan Al Olama chairs it.
+It takes over functions from three bodies, including the UAE Data Office. Omar Sultan Al Olama, the UAE's AI minister, chairs it.
 
 [Pause]
 

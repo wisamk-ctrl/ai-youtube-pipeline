@@ -1,4 +1,8 @@
-A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says. The Gulf is planning many of them. By the end, you'll understand what a gigawatt of AI means, who is building it, and what 2026 changed.
+A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says. The Gulf plans many. By the end, you'll understand what a gigawatt of AI means, who is building it, and what 2026 changed.
+
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+
+[Pause]
 
 [Section: What a gigawatt of AI means]
 
@@ -9,8 +13,6 @@ Data centres are measured in power, not floor space. A data centre is a building
 [On-Screen Text: Traditional data centre: 10–25 MW | Hyperscale AI: 100 MW+ (IEA)]
 
 A hyperscale AI centre, meaning a giant site built for AI, can exceed [Pause] 100 megawatts. The IEA says the largest data centre now being built could use as much electricity as [Pause] 2 million homes.
-
-I'm Wissam, and this is AI This Week, AI Explained.
 
 So what is a megawatt here? The consultancy Knight Frank defines it as one million watts. In a data centre, it usually means the IT load. That is the amount of computing equipment the site can power. [Pause] A gigawatt is 1,000 megawatts.
 
@@ -60,7 +62,7 @@ HUMAIN was launched in May 2025 as a company of the Public Investment Fund. It t
 
 [On-Screen Text: HUMAIN target: 1.9 GW by 2030, 6.6 GW by 2034 (company, May 2025)]
 
-According to DatacenterDynamics, Riyadh will subsidise electricity prices for HUMAIN's facilities in the kingdom. [Pause] HUMAIN has also secured 211 plots of land across the country. Its Riyadh and Dammam sites were planned at 100 megawatts each, initially, for the second quarter of 2026. Their launch was not confirmed in our sources. [Pause]
+According to DatacenterDynamics, Riyadh will subsidise electricity prices for HUMAIN's facilities in the kingdom. [Pause] HUMAIN has also secured 211 plots of land across the country. Its Riyadh and Dammam sites were planned at 100 megawatts each, to begin with. The target was the second quarter of 2026. Their launch was not confirmed in our sources. [Pause]
 
 The partner list is long. HUMAIN announced an AWS "AI Zone" worth more than 5 billion dollars. It has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and another with the chipmaker AMD and Cisco. [Pause] And xAI, the company behind Grok, plans a 500-megawatt data centre with HUMAIN, its first outside the US. [Pause]
 
@@ -72,7 +74,9 @@ Around the Gulf: Qatar's Qai, a Qatar Investment Authority company, formed a 20-
 
 Now the hard part: what can go wrong. [Pause]
 
-Computers like it cool. ASHRAE, the engineering body, recommends a range of [Pause] 18 to 27 degrees Celsius. Rest of World, a technology news site, and Climate Central, a climate research group, found every UAE data centre sits in an area averaging above 27 degrees.
+Computers like it cool. ASHRAE, the engineering body, recommends a range of [Pause] 18 to 27 degrees Celsius. [Pause] Two groups looked at the heat: Rest of World, a technology news site, and Climate Central, a climate research group. They found every UAE data centre sits in an area averaging above 27 degrees.
+
+[Pause]
 
 [On-Screen Text: ASHRAE range: 18–27°C | Every UAE data centre: area averaging above 27°C]
 
