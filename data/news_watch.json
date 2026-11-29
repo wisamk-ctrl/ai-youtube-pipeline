@@ -115798,7 +115798,7 @@
    ],
    "id": "b328cbf857",
    "first_seen": "2026-11-28T16:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "bf9cdb9232": {
    "source": "Windows Latest",
@@ -119124,7 +119124,7 @@
    ],
    "id": "e1ee2187dc",
    "first_seen": "2026-11-29T00:53+00:00",
-   "flagged": false
+   "flagged": true
   },
   "fe85dd806d": {
    "source": "NeoTeo",
@@ -127331,7 +127331,7 @@
    ],
    "id": "f00c4dbf1f",
    "first_seen": "2026-11-29T18:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "2ac11e675c": {
    "source": "WSJ",
@@ -127770,15 +127770,932 @@
    "id": "32140074a9",
    "first_seen": "2026-11-29T18:42+00:00",
    "flagged": false
+  },
+  "3fb4aa5a88": {
+   "source": "Livemint",
+   "source_type": "rss",
+   "title": "U.S. Shuts Key Gulf Naval Base After Massive Damage From Iran | Details",
+   "summary": "The future of the U.S. Navy’s major base in Bahrain—home to Naval Support Activity (NSA) Bahrain and the U.S. Fifth Fleet headquarters—is increasingly uncertain following repeated Iranian drone and missile strikes that have left the facility heavily damaged and largely stripped of personnel. According to The Washington Post and a Congressional Research Service estimate cited in coverage, damage to NSA Bahrain is projected at more than $400 million, with U.S. military officials acknowledging it remains unclear when or whether the hub will return to pre-war operational levels after personnel dropped sharply from over 8,000 before the conflict began. Log in to our website to save your bookmarks. It'll just take a moment. Oops! Looks like you have exceeded the limit to bookmark the image. Remove some to bookmark this image.",
+   "url": "https://www.livemint.com/videos/us-shuts-key-gulf-naval-base-after-massive-damage-from-iran-details-11795949112431.html",
+   "published": "2026-11-29T10:46:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "3fb4aa5a88",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": true
+  },
+  "f4a03cd7c7": {
+   "source": "www.thenationalnews.com",
+   "source_type": "rss",
+   "title": "White House official defends Jensen Huang's reinstatement as Nvidia CEO",
+   "summary": "A top White House official on Sunday defended Nvidia 's decision to reinstate Jensen Huang as chief executive after he resigned following multiple extramarital affairs, including one with a former executive suspected by US officials of links to Chinese intelligence. Nvidia's board last week voted unanimously to reinstate Mr Huang despite national security concerns over an affair involving Alice Huang , a former executive at Singapore firm Megaspeed. President Donald Trump had personally intervened to bring Mr Huang back. “What the President did is that he got everybody together and he made sure that the board of Nvidia had all the correct information they needed to make a judgment at this matter,” National Economic Council Director Kevin Hassett told CNN's State of the Union. Nvidia's board of directors said that, after talks with senior levels of the US government, it was confident Mr Huang's return does not pose a national security risk. Mr Trump has also dismissed national security concerns. “Based on information and belief, I think he’s absolutely fine,” Mr Trump told reporters outside Mar-a-Lago on Thursday. Mr Hassett also dismissed fears that China could have gained access to Nvidia's most powerful chips as a result of Mr Huang's affair. Mr Trump's top economic adviser told CNN that even if China had acquired chips, they would soon be dated anyway. “Those chips are actually soon going to be outdated and reproduced with better chips that are going to have even closer scrutiny,” he said, adding US export controls would be “tightened up” if AI chips did end up in Chinese hands. Mr Hassett also told CNN that the Commerce Department referred the issue to the Justice Department more than a year ago. US Commerce Secretary Howard Lutnick has been under criticism over his department's handling of export controls on Nvidia's chips. The company's decision to reinstate Mr Huang at Nvidia – and Mr Trump's intervention – has sparked bipartisan criticism from US lawmakers. Mr Huang is scheduled for a closed-door interview with three US House committees on Tuesday, before Nvidia general counsel Tim Teter appears before the same panels on Wednesday. Mr Huang will then give public testimony to the Senate Banking Committee on Thursday at a hearing entitled “Protecting America's AI Advantage: Oversight of US Export Controls”. Republican US Senator Pete Ricketts, who sits on the banking committee, told Fox News “there’s a lot of questions that have to be answered”.…",
+   "url": "https://www.thenationalnews.com/news/us/2026/11/29/jensen-huang-nvidia-kevin-hassett/",
+   "published": "2026-11-29T18:50:18+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA",
+    "Together AI"
+   ],
+   "id": "f4a03cd7c7",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": true
+  },
+  "5746dfeb95": {
+   "source": "وكالة الانباء الاردنية",
+   "source_type": "rss",
+   "title": "PSD: Firas Halsa Dies from Injuries Sustained in Karak Church Attack",
+   "summary": "PSD: Firas Halsa Dies from Injuries Sustained in Karak Church Attack وكالة الانباء الاردنية",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWVVYc01pVk80VFZNM1JsWTQ3d25BWmFDN1lDdnZxMTN6c1BWamJoeTJBekdmUFJ5eWlYMmZHYTA5Wmp5UDBQRHVVcDdnT2hRbHgtUk0yRmtYYVU0OXVhdEhuejROQnpwdThWc3JtZWxJdmVfWUxKYXY5b0t3Q1BJT0pJNk5lbWJHeDJFOTBpRDlVdEFmaU4wRk5QQkhWR29GNjhQWl9NTk5HX0JoMENZ?oc=5",
+   "published": "2026-11-29T10:18:08+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "levant",
+   "entities": [],
+   "id": "5746dfeb95",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "1bbb1c8884": {
+   "source": "Anadolu Ajansı",
+   "source_type": "rss",
+   "title": "Asia - Pacific",
+   "summary": "Asia - Pacific Anadolu Ajansı",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQU1VKOTVyd1g0b3JSRTV3dlVybDJWY1JGSnhjTnJDSGhhYzZMS2xDdEFxcDgzSjBWeHlTeHhXeTVqamVmcEUtbU9nOG15NmE3cWtyVWU0eFJLSExvZmJuNkZLMlBRMUhwaVpSWXdJQ0JIUkhSYXhwNHFFc2xKbzNWaXFlNDdxdmo1OTF5OVB4b3M?oc=5",
+   "published": "2026-11-28T20:28:07+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "turkey",
+   "entities": [],
+   "id": "1bbb1c8884",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "2f662c2406": {
+   "source": "Substack",
+   "source_type": "rss",
+   "title": "Maria Sukhareva (@msukhareva)",
+   "summary": "Maria Sukhareva (@msukhareva) Substack",
+   "url": "https://substack.com/@msukhareva/note/c-399904744",
+   "published": "2026-11-29T19:59:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "2f662c2406",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "36a83825d3": {
+   "source": "Mashable",
+   "source_type": "rss",
+   "title": "Claude users claim the AI chatbot is sabotaging their work",
+   "summary": "Is Claude purposefully sabotaging its users' work? That's what some users of Anthropic's AI chatbot are now claiming . However, the company is denying that Claude is sabotaging anyone's work. Over the past few days, numerous Claude users have shared their concerns about the AI chatbot in posts on social media platforms such as X and Reddit . These users, who appear to be mostly researchers and developers, have shared screenshots of Claude refusing to perform certain tasks or performing requests incorrectly. \"If you use Claude models for research, they'll try to sabotage the work at every stage. It's genuinely unbelievable, and I think Anthropic should be held accountable,\" reads a viral post on X from tech CEO Pietro Schirano. Speculation quickly spread, ranging from AI safeguards running amok to Anthropic explicitly trying to sabotage specific research or competi tors. Others, such as matchmaking startup founder Jake Kozloski, used competing companies' AI models to audit Claude's work and claimed Anthropic was intentionally ignoring certain requests. \"I just had Neon audit our codebase for subtle sabotage by Anthropic models,\" Kozloski posted on X. \"It found Claude silently added rules to ignore users' explicit skin-tone preferences in our attraction model and it intentionally sabotaged our IQ estimation model.\" Our Best Editor-Vetted Black Friday Deals Apple AirPods Pro 3 Noise Cancelling Heart Rate Wireless Earbuds — $149.00 (List Price $249.00) Apple iPad 11\" 128GB Wi-Fi Retina Tablet (Silver, 2025 Release) — $379.00 (List Price $449.00) Apple Watch Series 12 (GPS, 42mm, S/M Sand Sport Band) — $299.00 (List Price $399.00) Samsung Galaxy Tab A11+ 128GB Wi-Fi 11\" Tablet (Gray) — $199.99 (List Price $299.99) Ring 2K Battery Doorbell (2026 Release, Speckled Gray) — $38.99 (List Price $99.99) Blink Outdoor 4 1080p 3-Camera Kit With Sync Module Core + Doorbell — $65.99 (List Price $259.98) Amazon Fire TV Stick 4K Plus Streaming Player With Remote (2025 Model) — $29.99 (List Price $69.99) Logitech G Pro X2 Superstrike Haptics Wireless Gaming Mouse (Black/White) — $149.99 (List Price $179.99) Amazon Alexa Tablet 12 Pro 128GB Nanomatte Tablet (2026 Release, Graphite) — $399.99 (List Price $549.99) Apple iPad Mini A20 Pro Chip 128GB Tablet (2026 Release, Midnight) — $599.00 (List Price $699.00) The uproar over Claude potentially sabotaging its own paying users reached such heights that Anthropic has been forced to address the issue. \"Claude has not been trained…",
+   "url": "https://mashable.com/tech/claude-users-claim-ai-chatbot-sabotaging-their-work-anthropic-denies",
+   "published": "2026-11-29T19:57:26+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "36a83825d3",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "26720f7a40": {
+   "source": "Digg",
+   "source_type": "rss",
+   "title": "DeepMind chief credits Gemini gains to self-improvement, pledges human oversight",
+   "summary": "DeepMind chief Koray Kavukcuoglu credits recursive self-improvement with Gemini’s recent capability gains and faster releases. Google has shipped four Gemini models in recent months, but he says it will retain human oversight. The interview provides no technical results measuring self-improvement’s contribution or demonstrating fully autonomous development. Keep the lab-autopilot headlines on hold.",
+   "url": "https://digg.com/tech/eyup9acx",
+   "published": "2026-11-29T12:49:31+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "26720f7a40",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "24ba72c4d6": {
+   "source": "The Globe and Mail",
+   "source_type": "rss",
+   "title": "RadarKit Listed as One of the Best Ai Search Tracking Tools by Forbes India, Co-Founder Sanjay Singh Featured in the Changemakers",
+   "summary": "RadarKit Listed as One of the Best Ai Search Tracking Tools by Forbes India, Co-Founder Sanjay Singh Featured in the Changemakers The Globe and Mail",
+   "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPVEttTllHS2I3VE5ReVBiTWdaU1hFVFlMNUxkMzh5RjNlQ2NfOUJZVno3ZVYzUWVOclBhZVh5YXF3cF8xM01EYU1nRkZ3cWY3Uy11eU9TcVZlV2NaSDFZWDVsXzhubmJTeDFxdWNmdDNGeGxDQmNMQUZEd284cHZBQ1JsS3U3WmZnZWRTSy1FRWhwR0VmYmlKRzBwblFMaXhscDh1dTBJdzBqTGFjaE5ENmdtOVN4OG5aWTRETGRJNHdpcEh1Ym1VMEtHUmpLLWxfV083OWR0QVdXLXdpNjJ2RU1QY2dFNEJIYzh4RWFwN1dGcFBTUmRRdGtDZ2RvUXNWLTAxSEZZclhxZWVOanUwMHZzUkRma1R5MHJqWlFWdllMNGdpbnBSRUdiWTFkZGRKX2dj?oc=5",
+   "published": "2026-11-29T19:59:36+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "24ba72c4d6",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "5c6945448b": {
+   "source": "Yahoo",
+   "source_type": "rss",
+   "title": "Using Muse, ChatGPT's dots or Grok Bot on Cyber Monday? How to let an AI agent shop without getting burned",
+   "summary": "Using Muse, ChatGPT's dots or Grok Bot on Cyber Monday? How to let an AI agent shop without getting burned Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPemxtNVoyR1puclM0c3hwRzFFV1FkazRYbmc5TmtnT1Q3RlRaYjJRa0ZnWndHUi1SWjhfQTF4enJLM2dDRnpNWUVDaUhoOVZCTk1Nb3VFakZCbFQtdHVFeUpjeGMtUlVFVmVndEFDazNkck8wVmpGSm1TWFJCd0owN1pOTkM1QUoxcjJYbXQtTGxFajVLOTFKVlB4VUtvT1pLVW5rOV9WbVh3WnR3NmJDLUlRejhaWHN2bk9zbTZuTzl0MmNCM1kxRl9NaVpTRU9IdmdfTTFpTTUxZUl5UXNOVE5iN3p4czY3aGcxdw?oc=5",
+   "published": "2026-11-29T17:35:53+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI",
+    "xAI"
+   ],
+   "id": "5c6945448b",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "716ad2dc82": {
+   "source": "Pasquale Pillitteri",
+   "source_type": "rss",
+   "title": "Which AI coding agents send your data by default and how to opt out",
+   "summary": "Which AI coding agents send your data by default and how to opt out Pasquale Pillitteri",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb0oydGpocTZfWW50T2VnZ3RZeExEWmJmWHNYLVluSUVhcjJZX1JNOTRVQXdyWlpIRG9oVUE3YXZpcm1QTlE0enRHbnpyTVN0ZV9ucFNjTEN6SC1NNVdqNC00M1F1Z04yNkt5a3dlbGZlOV80OGJpRjVla0RBNUdNTlppOFlocGZsMlJvTTN0V2tQMDA?oc=5",
+   "published": "2026-11-29T18:50:27+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Cursor",
+    "Gemini Agent",
+    "xAI"
+   ],
+   "id": "716ad2dc82",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "0a2a094b02": {
+   "source": "Yahoo Tech",
+   "source_type": "rss",
+   "title": "Apple might fix iPhone Air’s biggest problem [ Cult of Mac podcast 43]",
+   "summary": "Apple might fix iPhone Air’s biggest problem [ Cult of Mac podcast 43] Yahoo Tech",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaEc5TWxRWXFZZ0liYzBQM2I5Vm1qalZaRFNsbDVUMzdFcHFkTlJkbE1aaG5mTGM0NEFfaFpzSjZTODdDUUNLc0FqVDhnV2ZRRWtBZ2JvUDhYT1hZclVLeGw5ZFd5dURBS1Voa0wtcFF6RDh1MnZ3UFBGX2Z0UUFHMFhROVFjLUdjRGJZMGhJOVZxVEJFVG8tVFFaSQ?oc=5",
+   "published": "2026-11-28T18:37:39+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Apple Intelligence"
+   ],
+   "id": "0a2a094b02",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "51190f73fa": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "What Could Anthropic (ANT) Gain From Its Australia AI Hub And Cybersecurity Push?",
+   "summary": "What Could Anthropic (ANT) Gain From Its Australia AI Hub And Cybersecurity Push? Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYnFwenZ0anN3aXd4eTZDZTdIRXMtbXBVUWhOSnk1bWtjQjY0TXBSRU5USHJKQWEtaU9WMmg3NTJRVUg0cHVGU0NCRmFtQXRhalZ2c2t3Nng4Tkg5TVlSSWZnYzlwV2JsMTVDMUtWNkJ1amlHbkpGM3Q0bmR4ZDJBZjNKMmVaZ3hnVHZKNkJzNkI4WjFYd3Q0MnVKREZxSGs?oc=5",
+   "published": "2026-11-28T21:08:28+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "51190f73fa",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "5741b6e8ca": {
+   "source": "Pasquale Pillitteri",
+   "source_type": "rss",
+   "title": "DeepSeek Harness uploads session logs by default, how to turn it off",
+   "summary": "DeepSeek Harness uploads session logs by default, how to turn it off Pasquale Pillitteri",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWnBwZm5WOEQtT2FQQzA0T1hwN3Z0Y1pLNklxc2RhajdXRGYtS1lDR3BrWjZnU052WXRUS2Y1OVdGX2U1TUwtclhDdzd1YmxES0s0XzBkbjE2Vmc4M2gweVdfS080WlpKajUtN0Foai15aDZyQ2ZnNkRYb05URFlPQ200WUQzeXJTRnNHekRSdjc3Zw?oc=5",
+   "published": "2026-11-29T17:26:13+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "5741b6e8ca",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "cac7f51f5a": {
+   "source": "Seoul Economic Daily",
+   "source_type": "rss",
+   "title": "U.S. Curbs Stall China's AI Push as Gap With Washington Widens",
+   "summary": "U.S. Curbs Stall China's AI Push as Gap With Washington Widens Seoul Economic Daily",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWWxraUN5dTZDTXptZ01jb2xUaEE2ai12WmQwSHR0blFKRTV4a055VVlKd09Ya3k0OGJKNTQySHJnUmJJVjU2ZVBOMTR3b0dxTllQNnpkOTNCYUlWQ3BwUzczWVhpLThpYXlsR3RnZTNoUWxvU0F3dUszRFhpbWxqSWpRa1V6N0dHMTRZUG11eXBFdThXeGgtWHpzeklveTFtUmdZ?oc=5",
+   "published": "2026-11-28T22:32:10+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Zhipu AI"
+   ],
+   "id": "cac7f51f5a",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "72a58dab2d": {
+   "source": "The Standard (HK)",
+   "source_type": "rss",
+   "title": "OpenAI countersues Apple for stealing trade secrets",
+   "summary": "OpenAI countersues Apple for stealing trade secrets The Standard (HK)",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWjI1OHNjZHU0bHZocWx1UmI0WVJtVnd3LVF1RXBuRVBfVkhsaUhNQmRuNUNQTEhqZ21sa0dxRDBUT1VhbDVCRUpRRjVjOW9OeDQ0bnliM1FiOUZPcmtnVDJmN01HeWtyWXV2SS1ra2hxNENWQ1BydW4xN1FjMUxVX0FWay1lSFNNbXUtejFQbTNZcndydm9UUEY1UTJKOVpPSFF1OThn?oc=5",
+   "published": "2026-11-28T02:15:11+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "72a58dab2d",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": true
+  },
+  "4f70d346ab": {
+   "source": "Seeking Alpha",
+   "source_type": "rss",
+   "title": "White House signals tighter chip controls as Nvidia faces congressional scrutiny (NVDA:NASDAQ)",
+   "summary": "White House signals tighter chip controls as Nvidia faces congressional scrutiny (NVDA:NASDAQ) Seeking Alpha",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSU5HemNYUTZMa1ZjTHpERlB5R0c0RkxWbWxkZzF4Sm9GRlBmTmxlelVvTy1wRERlX1FCQVNYQ3A0M0hsYWZRaW95Zm11ZHB0VHQybmtaSlBJZGFHR3BmaHY3azJ1VWRLODd4UHpjbEJBM3ltVFdyYlo3RkNjcEtHU1dqSTdmbzlvQm55d01jcUN5ZHBMRy1fQmNvb2thR1ZfZGxRY3owV2RWc3AyWTFnZzF6MEgyaW5jSnc?oc=5",
+   "published": "2026-11-29T17:10:12+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "4f70d346ab",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "b9492fe482": {
+   "source": "Howl.Link",
+   "source_type": "rss",
+   "title": "Metano Raises 2M Seed To Secure Dynamic AI Agents Across Enterprise Environments + Video - Undercode Testing",
+   "summary": "Metano Raises 2M Seed To Secure Dynamic AI Agents Across Enterprise Environments + Video - Undercode Testing Howl.Link",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9la0RkVk9FeWhqbTFZSklMOGdod0R3YTFVNHJWc0J0WmFqVGhmcTh4WTQ5TGs5cGZSX2Zr?oc=5",
+   "published": "2026-11-29T17:10:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "ByteDance Seed"
+   ],
+   "id": "b9492fe482",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "8e168b4050": {
+   "source": "Howl.Link",
+   "source_type": "rss",
+   "title": "Claude-BugHunter Surges Past 282K Stars as Modular AI Agent Skills Transform Offensive Security and Bug Bounty Workflows + Video",
+   "summary": "Claude-BugHunter Surges Past 282K Stars as Modular AI Agent Skills Transform Offensive Security and Bug Bounty Workflows + Video Howl.Link",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9pUnNSVm5UemoyeGZQWXJNNmdONTk3YW9zY1d5THJ5MXNnS2FMTHE3YlRuUnZCUmVWQVRv?oc=5",
+   "published": "2026-11-29T19:30:12+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "8e168b4050",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "24eb52d0c4": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "AI Updates: Agent Shopping Record, Citi and Devin, and a College Board Breach",
+   "summary": "AI Updates: Agent Shopping Record, Citi and Devin, and a College Board Breach explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVnQ0cmxnTGlpWXczVjU4TF8wZjFCYTAxSlI5TDdEVGhqcFpsbnhESEpYYzB2QjZSVkJuT21mQUx6c0E5cjJSYUEwRWtDRVc1M09zT1FxRmJuUUlBUE93WXMzSWR4R3RYWXJSRlJUSGdMN1YtNE9adkQ5bXlvQ2J0Q3NBWlI?oc=5",
+   "published": "2026-11-29T16:31:27+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "24eb52d0c4",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "5c2f9c748a": {
+   "source": "The Globe and Mail",
+   "source_type": "rss",
+   "title": "SpaceX’s AI Unit Brought In More Revenue Than Starlink Last Quarter",
+   "summary": "SpaceX’s AI Unit Brought In More Revenue Than Starlink Last Quarter The Globe and Mail",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNNjhpYldTdW1veWZmQ081bjM4T05oZ3NIeDdYUEExaWxOeWU3QzgzSWdTcW9VZVNtczQ3T2hWSlc3ZV8xQzZSa2xFbEY3dFAwOFNvajNZNzJaUEh6WTRab1paLXhzeFBIanB6YXh5R1NzMWpmdW1LTS1JZTdXMzNMVG00bHlYME1Cd3Z1cVRkaktlMnZ3UHJLdWlaY3E3NFZJeTBZVGJoTXZkbGlTemNuSnFQN3dIdDhBX1dmTUMta2NqZXVqV0VtVDJzTWhyTHMzUWwxczNmd210VHJJVVF0c0ZOUU5vdw?oc=5",
+   "published": "2026-11-29T19:20:40+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "5c2f9c748a",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "250a754b1a": {
+   "source": "Substack",
+   "source_type": "rss",
+   "title": "Breaking News: Character.AI Plans To Sell Private Chat Logs Of Its Users",
+   "summary": "Breaking News: Character.AI Plans To Sell Private Chat Logs Of Its Users Substack",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMWJmZlREUGtiQ1p1bW9aT1RIaGd4Q0x1YmlvUGhlWUg0MUs5NDhOcElLbnloZFprU2ZGLVZudm42VXIxNGNfbzQyZWRuNEtvM2IwTDU2QzlBNWN0TjNSMzFjcEFzM0RwRFM4T183ZTRXZTg2alFlSFllYkt0ZW9MZVBIVmtxdXR4bHNRMWZFeDdZMHlIRzJXbmhrcDl3NXZadHVBektOVHFpUUlwT1Q5Rnd3c3pzMGJqc2JsME9hZEx3RHVpVF9hNVNHaHZxSUxnZ190RVBYM2NBUQ?oc=5",
+   "published": "2026-11-29T15:31:05+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "250a754b1a",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "c8fa655620": {
+   "source": "The Daily Upside",
+   "source_type": "rss",
+   "title": "US Firms’ 2027 Resolutions Probably Won’t Include Cutting Back on M&A",
+   "summary": "US Firms’ 2027 Resolutions Probably Won’t Include Cutting Back on M&A The Daily Upside",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYVVlVzVXOHJ1UGJYUlNyTm9qT3dWR1VhRndyNkNrbUhQMVk5YWl1MFkyYW1oYVNoVWNaVnNlTkxkYWxsOXRTX3dIVk1pRDhRcVZMUGhuR0lDVkJkd1dEcWJpNDZDenFaTEFFOGxPU0JrenpyX1VVOGhHdmVmTEhJUGJncDdQY2I1aEh5Skh0T0xNZmZDSmxaWjR2U2E5WmlUbDhBZUlSYWpYVHp0SVE?oc=5",
+   "published": "2026-11-29T15:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "c8fa655620",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "c464c48452": {
+   "source": "INDIA New England News",
+   "source_type": "rss",
+   "title": "Sundar Pichai Surpasses Satya Nadella to Lead HSBC Hurun Global Indians List 2026",
+   "summary": "Sundar Pichai Surpasses Satya Nadella to Lead HSBC Hurun Global Indians List 2026 INDIA New England News",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc1BuSFBla2RRY3VKQ1VLejNkUFlpUzdoZ1g2cW5nZ3JqamQ2b1A2OElTc3UwYlZaRERSdkxCeWdxUTRBOFFLeUdhc1MwdVFGYVpuQUFrN0pCMVdhTmlPWVlnejBVeFFuWHZncUZrc2lmcFZ3Y0x4WUdaczFkeWdJaHVYZGRCbmtjX0QzTDk0YS0xbzJsXzU4dndRY2dTUUs4b05PTmR1ejBIdWFNaFVn?oc=5",
+   "published": "2026-11-29T14:58:38+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "c464c48452",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "67441066a4": {
+   "source": "The Washington Post",
+   "source_type": "rss",
+   "title": "GOP House member criticizes Trump intervention for Huang’s Nvidia reinstatement",
+   "summary": "GOP House member criticizes Trump intervention for Huang’s Nvidia reinstatement The Washington Post",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcjRRV3Qyd0tEUGdJVi12WmZEc1VkbWpfZmFTQUhSNEFWbWdLWDVwbmw1VVQtOHRfaTZJcU5ZRmZjTW9pV09WZmJRZ2gxRnlOekE5RjNqTlQzZnAtYnFvRXFFeTljMktra1FoOEtnbW11VTlmbV9OVkk5RG9ZWlh2Z21ZZUJDSWxGOU1MSW1JSG1TOFBVNXdmMHdxbjhfeC1iU1BMdElJQnlRc3d2bW5UY3QzaGl2OXVJVnd1N29oSHpYVUha?oc=5",
+   "published": "2026-11-29T17:31:27+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "67441066a4",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "0f301b3213": {
+   "source": "Foreign Policy Journal",
+   "source_type": "rss",
+   "title": "Dell's (NYSE: DELL) Record $132 Billion AI Backlog Cushions Blow From Nvidia Export Compliance Pause",
+   "summary": "Dell's (NYSE: DELL) Record $132 Billion AI Backlog Cushions Blow From Nvidia Export Compliance Pause Foreign Policy Journal",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdmRVMEZfOTFjNjVMQ1lzOHNrNXpyZ0RDWmsxQ3R3aE5NRzFkWXl5c3F2bThuSGRtekVDWTFmb1NZMEtaQUpUdzZJU0FLRnNpdGNVcmp2MXNxSzNjYzJSZWtXSmt1SFZiYXd1bTNYdHVfUmUtY1pkd3RpRWNTdmFXbjE0UXJUbk5BVzVIUl9WbW42QlV5c3o3WEhoZHhSWFprQXpOU0tsUFU3UmFNZEZhOEgtYmRiQWFVTmh0TlFCalBGVlB0S3cyQV9wQ2JfQWloNWNqS09BQnBQc2E2?oc=5",
+   "published": "2026-11-29T20:24:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "0f301b3213",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "5fb1347b5c": {
+   "source": "Notebookcheck",
+   "source_type": "rss",
+   "title": "AMD Gorgon Point mini PC launches with eGPU and 96GB RAM support",
+   "summary": "AMD Gorgon Point mini PC launches with eGPU and 96GB RAM support Notebookcheck",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdE1FdWxzWVJiQjk3SjlVS3pSMmwwc2VEVkZ0T1MzZGZvLTRXTVBQUTNnOGhRN0w0OExsWDRSUUUxb0l5UFBIVUw5TEtDcXhJZ3dVLTUxenZHTmRXbk5OSXhjYk1JUUVVSnVxSlJGXzhUdWFhM2JHenpEeDQwcXVwZWFnWllUaHZTY245TGExOWJSQ0lDX083Y1Y3NUFzeDJrOHA3TFZUZVN5RGNoUWc?oc=5",
+   "published": "2026-11-29T19:25:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "AMD"
+   ],
+   "id": "5fb1347b5c",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "163be75df1": {
+   "source": "Engadget",
+   "source_type": "rss",
+   "title": "Is The Mac Mini A Good Pick For Local AI?",
+   "summary": "Is The Mac Mini A Good Pick For Local AI? Engadget",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mT0JnYlM5ZkFMN08yRXNXaUlHTkx4eElXR2JVOG1pUEVwTW41WWFtZ2ZhQVhWWEwyY3kwczNfcEtfS2d4T0p6LUROV1FsM3ZyRmZNd1NXUExRdnlOMlloV2pwQjBBaVZDQ2k0OA?oc=5",
+   "published": "2026-11-29T19:45:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Apple silicon"
+   ],
+   "id": "163be75df1",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "cbed586490": {
+   "source": "Tom's Hardware",
+   "source_type": "rss",
+   "title": "North Korea shows off new 'Fountain of Wisdom' AI chatbot — homegrown LLM bans socio-political queries and warns users they are 'fully responsible' for consequences",
+   "summary": "North Korea shows off new 'Fountain of Wisdom' AI chatbot — homegrown LLM bans socio-political queries and warns users they are 'fully responsible' for consequences Tom's Hardware",
+   "url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNTkxsejRBbTVRdVJYWC1saU9iMEZuSk1yZ05PQjNadDBWOFRtMEZSOERqNmFTYy0zSTlUT1czdXF1NU9iTVo3QUlveTZBeV81M3JDc0ZWcDRTX0o3UG02cC0tbjJheE9TclpvcEpiVTdrQVJqNVhGY3hLZk5fdjhqYkxBNzFIdWJncG1jT3kxODUwdnJYLUhFdVVEdXM1dkdoUTBGRlFUbHpvbWtBakhXZjgwRm5pSlRaV0V6WDFJNFdfd0lmRm5uUXdtWU0tTXUzN2JzQ3B2RV9NSmxwYUhYRlFkTERiZFh3azFpaUF4S09tUXVNREpwdU5ncjNEek95QUw3OTJQSFZaa1hrN3FqNmJiV25Hb2dlV0VZUlNyQkh5UWFRd3dRU2lhbGJLZm1Sc3pMc0NjeFg3NGREUzVxdzA4T090ZEFE?oc=5",
+   "published": "2026-11-29T16:22:19+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Qualcomm"
+   ],
+   "id": "cbed586490",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "146cac919c": {
+   "source": "Phoronix",
+   "source_type": "rss",
+   "title": "Snapdragon X2 Elite USB4 Router Firmware Upstreamed To linux-firmware.git",
+   "summary": "Snapdragon X2 Elite USB4 Router Firmware Upstreamed To linux-firmware.git Phoronix",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjUE1UUFAxanY3M3FUeVFtaVZ3R05GYS1pbzNCRE16TEdNNHlObWhnYjdsMkZ3cThqWFdpQXNuTjVpekdhZ1BSZmF0cE16Q0U4UmxXR0pTbFZsMHJlbWk1YkhwUHpfaWV0MVE?oc=5",
+   "published": "2026-11-29T11:18:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Qualcomm"
+   ],
+   "id": "146cac919c",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "252dd74f56": {
+   "source": "Vocal",
+   "source_type": "rss",
+   "title": "Tech Rout Deepens as Nasdaq Nears Correction: AI Skepticism and Political Shifts Trigger Sharp Sell-Off",
+   "summary": "Tech Rout Deepens as Nasdaq Nears Correction: AI Skepticism and Political Shifts Trigger Sharp Sell-Off Vocal",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMC1vcmVJMkdncDBVMFJyaERkTkFkS0NUUUxCYWdVNTRGZ29acmowVVhVTXRNX1l0eHpfWGV2aHAxTHk5c2dDeDBFQnVOQ29yVThRdFUwcXJPTG02Zk5CdmEtUFY2dGVGMVV2eWxjQmh0bVg2YUNReEtyd2VPWm5XYjJYOUFwWmxTU0tkckE0VDhpbGc3ODZIV1dSZFB5SlFhcWI1RXNKRTdkdVROcVFwOVZhR3lrT3lCaENVY2pIcjlDRGM?oc=5",
+   "published": "2026-11-29T07:05:39+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Qualcomm"
+   ],
+   "id": "252dd74f56",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "b30226eef6": {
+   "source": "Breaking News, Latest News and Videos",
+   "source_type": "rss",
+   "title": "Trump administration moves to block China from indirect access to American AI technology - ABC News",
+   "summary": "Trump administration moves to block China from indirect access to American AI technology ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVnpmQm9PMHVsZkpkbi15azdzUTVvdmFTZGpORVZVeE5FbjNDTjZBZTM1dXBqMnh6S1F0M2twOERYa0RnSkdQSEVrRVp6X2tTd3Q3dF80eFJuOTJQZ3ZLNXJLQVFUeWFDSl9hVVFBZ1lpa0hlaW1yRmVIM3hBSk5DVkM5Wk5HM2hkZ3dfQTVrX3ZmM09NaVJGMUIwd2xNVVdqMFcyZ3BEcUs4NDVVQ0J4MkVrNjLSAboBQVVfeXFMUHJudFlUa1h0ckpNWHRYT0EtTWktZ3ZEV1g4b2lhZTFPcFRBcmlTdU83b1dhWkQ5Y0FwVFNZclEzX0x5NXVTYUxTMkE3aHNGdE1SQnNnQzdNUFplbkFIOU43YnpQRGdjZVBrWVhIWURlQmpMSHJxVERQZWpUUjB5N0N6QXpvcGpZdDh3ay1IeDJ2Z29MdnFEYlRnODRMRmw5NTBkQVRJTFowRWRpOHFKbjBaQVhXaGlnX1dB?oc=5",
+   "published": "2026-11-29T15:27:32+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Arm"
+   ],
+   "id": "b30226eef6",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "c13df16f8e": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Broadcom Is the Real Winner as TPUs Beat Nvidia on Performance per Dollar",
+   "summary": "Broadcom Is the Real Winner as TPUs Beat Nvidia on Performance per Dollar Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMmdPd2hjemc5a1JmcVhlWXdiS1Jva3cwWG41ckVoN0Fsbk53OEpyWnJyR2xzRzd0MlMweE5qa0g4QW9PNm5UNDBWeks5SnEybVU2aExaTVdVcThrT0cyWF8yMEVoWGQ4SVBCc2RkVkdxeDRfV3BidGRiRF94a0x2d1hNYVpWWkg2MGRPNEpVVXFtZE9zQzJKRERSdw?oc=5",
+   "published": "2026-11-29T17:50:31+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom",
+    "NVIDIA"
+   ],
+   "id": "c13df16f8e",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "13dd799693": {
+   "source": "Simply Wall St",
+   "source_type": "rss",
+   "title": "Is Lumentum Holdings (LITE) Below Fair Value On Its Marvell Deal And Optics Commitments?",
+   "summary": "Is Lumentum Holdings (LITE) Below Fair Value On Its Marvell Deal And Optics Commitments? Simply Wall St",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPY2V1X1AtOW1GaE9CQ3BCV3Zybm9icUxVaFJ5a3NJU2xoVEZNa3o4VC1waFN2cGxDVEh4emdLc05VLWs4TjVwb0lBU1Y5WWNmQXFqTzBvT0ZDZlBTZzNJQkg4cEFTVS1PTFBMeDRuNmZSQXBHTnY1TkJ1eEJrRVZGQUotLU1QeTFsSUNJelJDeGUzZnktNFhsMzF2X3FRcWR1UUFsXzlmOF9oOV93UVA0OWV0QzRFOFNRTGpIZHptZ0phY2ZnenFYRWZQbDjSAdIBQVVfeXFMTkdrVEVHSm9paDFvSnJVWHphWjlGa1dMV09tUHVOWS14QnRJeGZMRGtZVTVDVlNPWGtoRVhoVGd2QkhNUzk4SHR2OVpORE1yanhqWGsyUW9odU9CNzlxdUFRcXZ0N00xOURHcmJHQUFUSGNsNTVKb3pfbk9rYjEwQkcwS1Y0ZkJnamd1aFRKSVVTRV9YNjBwQWg5aEhudXJZR2huc2tla05LTzRyZGxsdWNZZmNjWjM3eTg2VjR3c2dfUFhadkFic0hBVHBoMEdFcXd3?oc=5",
+   "published": "2026-11-29T20:09:12+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Marvell"
+   ],
+   "id": "13dd799693",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "90511bcf48": {
+   "source": "StockInvest.us",
+   "source_type": "rss",
+   "title": "Marvell Technology Stock Price Forecast. Should You Buy MRVL?",
+   "summary": "Marvell Technology Stock Price Forecast. Should You Buy MRVL? StockInvest.us",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5lUU92UnVzeEFyQXN0eW1PbUVuUjUtZ3RjRjhLUGM5NDk5akJzemFoNTZUVVlqdGFhOFRJZldUZG1MUTRCVTRiLQ?oc=5",
+   "published": "2026-11-27T22:17:53+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Marvell"
+   ],
+   "id": "90511bcf48",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "4d6e4363cc": {
+   "source": "Crypto Briefing",
+   "source_type": "rss",
+   "title": "Micron and SK Hynix post roughly 80% margins as AI memory shortage deepens",
+   "summary": "Micron and SK Hynix post roughly 80% margins as AI memory shortage deepens Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE03MkZHTktlU3g3TUxua1NYdXJqQ2tEZFJHQ2psSURPdWZxb1pTd25hdUQ5VS1fSTdOSDdGWFhOcFpWTDVYWVJYc1UxcS1PTEpJQl8xTjBXcHk5ME9CUmcwaVlhWmR0bHppUVRrUHFBcElrdF9rNUIyNC1za3A?oc=5",
+   "published": "2026-11-29T18:45:53+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "hyperscalers",
+   "entities": [
+    "Google TPU"
+   ],
+   "id": "4d6e4363cc",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "0445b728b0": {
+   "source": "The Globe and Mail",
+   "source_type": "rss",
+   "title": "Cerebras Systems vs. SoundHound AI: Which Artificial Intelligence Stock Is a Better Buy for 2027?",
+   "summary": "Cerebras Systems vs. SoundHound AI: Which Artificial Intelligence Stock Is a Better Buy for 2027? The Globe and Mail",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQb1N5TGtDYUN5ZGJPMzRHbnY5a201Rmlkdk9qWEhDVnA4LWo2RnItNm8xaWdpdmJuZmJ1WjZxMUxqZDlUYVRxdG9VOElNbk9QYUgyekhIRXFLMDlSNW5landKTkJ0RmgtU01QVjlic2RDQy1aNmlyODFDZ2k3TXpSNXg2UEp1ajBRM2hoRHVUbDZYdTdfMFRNR2MxWXBQYXlLbjdjUnNucjZhVHM4R1RVYVZDWk9xT1NldnNacFNYcEdXREdiTTliZGhwT2E5aHBlTExJMVlTc0dqWGdZLS1NYWpWUDVzVkNQSzBkTkloLS1USC1DNEN5d19aRnd0djg0WnZMTkFiM2owVzJs?oc=5",
+   "published": "2026-11-29T20:11:48+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "0445b728b0",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "51f39fc146": {
+   "source": "Pluang",
+   "source_type": "rss",
+   "title": "Cerebras Systems' AI chips outpace SoundHound A...",
+   "summary": "Cerebras Systems' AI chips outpace SoundHound A... Pluang",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQT0R6UEE4NXhoMnVkb2dIQnNFT2UyODRVSmtvTGNXbG42R20wdmhSQy00a29TSUdZZ1cyTVY5Nl9TNXFzNjBlVEVENmNMUnY2ZUxHcnYxVkVWWmZMWV9Gbi13VjJlb2ppLXJSM3QzcUt4eHpLdmJfbzVFelFYdzNaRTktaDdfZHdVVWtwTXMwaV8?oc=5",
+   "published": "2026-11-29T20:03:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "51f39fc146",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "4e2f852591": {
+   "source": "Pluang",
+   "source_type": "rss",
+   "title": "Cerebras Systems' wafer-scale AI chips outpace ...",
+   "summary": "Cerebras Systems' wafer-scale AI chips outpace ... Pluang",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTjBGMnZqSDV0cjdVV3RIR0xDQ3pZaGhKMV9wekRtX2ttdU1BeERsYjhya0xaRGRxQWdDdkZSai1JWkg5Ynltcl84X21fMkdIb0tTZkZuczhVTFdreHZiTG1hRTJDQlF6SktnUTJhNWF4V19Ea1g1Q0k4a2phQWQ1WXp3WHFTMXNEWVhWRGhnSzBOaWc?oc=5",
+   "published": "2026-11-29T20:03:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "4e2f852591",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "f2a366b848": {
+   "source": "AFR",
+   "source_type": "rss",
+   "title": "AI start-up SCX bets on free Chinese AI models in new deal with Z.ai",
+   "summary": "AI start-up SCX bets on free Chinese AI models in new deal with Z.ai AFR",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQTJGT1ZyZ2VqaFJNcG84X1B3Z0VrRW9BMEFTc2I2QkF3ZUxndklMalVicWxoa1duVnZhSU1lNjJlVGJMdTE4RERDejNVc0FxYnpWTUNaN05sWmVrMUtRWFBiVDRaTldidFdKRVpTUGtfUXkyQ1Jud0NxNUZzT0VjT2FCX2NCb1hLMVJfcldycmJQQllwZldncUFKSFNJRHk0eG1SQXFzTzJVVGRvekVQNlBpRXdIQQ?oc=5",
+   "published": "2026-11-29T18:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Zhipu AI"
+   ],
+   "id": "f2a366b848",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "c7b093ab44": {
+   "source": "Capital Brief",
+   "source_type": "rss",
+   "title": "MSCI values Canva 20% below VC backers",
+   "summary": "MSCI values Canva 20% below VC backers Capital Brief",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMUYzTkJQanZqcmxScXFFanZnVHgyTGJzMlZPbDVCNDUwZk1acmE2a1NPUjkyWm9PUWpXQ3dBWE5hamh0Ty1HcFhNYXJkTkwzOF9fc3UwRGw3a0FkWDNsNXhtS2NPTzZCYi1qMGJjLTJqbEFsYURFNzJ1dl83V3ZjOUp4SU9EWjZsRkJYcWtxSnBJRjNkdHhFOEEyTjc3R2MwQUxHWTB1bU9meDQ3ekNsUjNsR20tZw?oc=5",
+   "published": "2026-11-29T19:37:57+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "SambaNova"
+   ],
+   "id": "c7b093ab44",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "a97763637e": {
+   "source": "markets.businessinsider.com",
+   "source_type": "rss",
+   "title": "Fovia Launches F.A.S.T.® AI Coding Copilot to Enable Rapid Development of Medical Imaging Applications",
+   "summary": "Fovia Launches F.A.S.T.® AI Coding Copilot to Enable Rapid Development of Medical Imaging Applications markets.businessinsider.com",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOYXlfQTl3ZWpBaXZnbHRjU21NazVVQklFTzRvemtUTV9XM1NkNHlHZ1o0ak16OXFiQ01hY1VXLS1wTEVDOUtGcmVFRWJOSURLRy10TW4taVIxVVdNajMzSVp2MWNRT0pmX2J4b21QUW1PNm1scTJkRllYeEt3YkIzUk5SNVRRdlctYjZPOGxkRnBJQl9lQVZXZEh6eU1pbmJLQ01vaDhHeGVzQTFrMjlaQ1AwV2NoLWNiWjgxTVZ5VlpndFVOeXhMalhzS2FGZmpzNmpSaGVZLS1JZ1A3d2dCZ1F4akM4SmtEZDd1SmxhX2o?oc=5",
+   "published": "2026-11-28T16:06:14+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "a97763637e",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": true
+  },
+  "c137c8488c": {
+   "source": "www.techtimes.co.uk",
+   "source_type": "rss",
+   "title": "An AI-Generated Artist Just Won Major Music Awards. The Person Behind Says Its Songwriter Is Human",
+   "summary": "An AI-Generated Artist Just Won Major Music Awards. The Person Behind Says Its Songwriter Is Human www.techtimes.co.uk",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3YnRYQjV4LWJXY1E1TU1OYzlrMHRSdFBmRjVSTDlDai1xLWEzR0JPMWVxbXJfTi1XS29MUjY5OUpJSVpHZHV5MEFnSHBuQlZfT0gxWXU1ZlJPc3A5Um4xS2hUTzlFTUxFSU90c3hTdWhpQ19kM3ln?oc=5",
+   "published": "2026-11-29T12:37:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Together AI"
+   ],
+   "id": "c137c8488c",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "f74cc24a17": {
+   "source": "shattered.io",
+   "source_type": "rss",
+   "title": "OnlineCity.io Breach Leaks 15,338 Student Phone Numbers",
+   "summary": "OnlineCity.io Breach Leaks 15,338 Student Phone Numbers shattered.io",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNzVmYi1fdjl0SnFSUlU0Qkw3LWJabk5DUG5IcjZ0NTE3eEFkVmtnUmlRdF9ZVERzWlREd2hhUUpKbE1wYU90cU9yR18tVmc5OVVib0pMczgxVFFmcmdGY2xFQ0ZWSlJiMHZDakNYMXdDMlNNcWpaZU9zc3g2S09mc2FZdGwycWozUTc5dUpVWVZhZEZLTE5DM0J3?oc=5",
+   "published": "2026-11-28T13:46:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Fireworks AI"
+   ],
+   "id": "f74cc24a17",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
+  },
+  "29966d1eb6": {
+   "source": "TradingView",
+   "source_type": "rss",
+   "title": "Binance Research reports 7.5x surge in AI inference demand at crypto-native providers",
+   "summary": "Binance Research reports 7.5x surge in AI inference demand at crypto-native providers TradingView",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPd1dYeGg1eWNYQXFEZXluUjdNN2N2TkktWDBCR2dWNThaYXk3ZWZIRl9xRGxkcGpZcmZRNUJoV2dTekxTUU5DT2Zra2JyblBxajluRnotQ2VKeV9ObTNzZXBuc0RWVGFjLVBlTVpIS3hLTFR4T2FPMUlqZS04LU5pN196bkZDTlpING9PNDhEdnJLWlRVVXlOc0toVG5jVVQxTUlONmNuQkl1N05qTXluT1FYVnlGOGNkNEc5YWRtT1NIdUNjWXdGbWJlUHlBTGxZVVZMXzU3TWpSRWlremVUNUZmeUQ?oc=5",
+   "published": "2026-11-29T14:34:22+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "OpenRouter"
+   ],
+   "id": "29966d1eb6",
+   "first_seen": "2026-11-29T20:41+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-11-24T20:42+00:00",
-   "found": 556,
-   "new": 70,
-   "flagged": 2
-  },
   {
    "at": "2026-11-24T22:42+00:00",
    "found": 553,
@@ -128132,6 +129049,12 @@
    "found": 382,
    "new": 53,
    "flagged": 1
+  },
+  {
+   "at": "2026-11-29T20:41+00:00",
+   "found": 402,
+   "new": 44,
+   "flagged": 2
   }
  ]
 }
