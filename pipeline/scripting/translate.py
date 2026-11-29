@@ -344,6 +344,17 @@ def run(src: Path, dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic |
         rounds = [{"language": "en", "error": str(exc)}]
     (dst / "critique.json").write_text(json.dumps(rounds, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    from pipeline.scripting import rules as rules_mod      # the founder's rules, answered for the English script
+    ropts = rules_mod.options(cfg)
+    if ropts:
+        try:
+            rep = rules_mod.check(script_en, rules_mod.load(), ropts["model"], client, "en")
+            (dst / "rules.md").write_text(rules_mod.render_md(rep), encoding="utf-8")
+            log.info("Rules (English): %s", rules_mod.render_md(rep).splitlines()[2])
+        except Exception as exc:  # noqa: BLE001 — the checklist reports; it never blocks the English week
+            (dst / "rules.md").write_text(f"# Rules check\n\n⚠️ **The rules check did not run** ({str(exc)[:160]}).\n",
+                                          encoding="utf-8")
+
     sources = _sources(plan, items, script_ar)
     model = cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
     from pipeline.scripting import second_look

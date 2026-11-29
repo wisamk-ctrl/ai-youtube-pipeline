@@ -135,6 +135,8 @@ def _write_script_result(cfg: dict, out: Path, result, plan_too: bool) -> None:
     (out / "script.md").write_text(result.script + "\n", encoding="utf-8")
     (out / "critique.json").write_text(json.dumps(result.critique_rounds, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "source_map.md").write_text(result.source_map_md, encoding="utf-8")
+    if getattr(result, "rules_md", ""):
+        (out / "rules.md").write_text(result.rules_md, encoding="utf-8")
     from pipeline.scripting import legal
     log.info("Legal: %s", legal.write(out, _items(out)))
     from pipeline.video.manual import write_paste_pack

@@ -85,6 +85,7 @@ class ScriptResult:
     source_map_md: str = ""
     source_stats: dict[str, Any] = field(default_factory=dict)
     voice_lint_md: str = ""
+    rules_md: str = ""          # the founder's rules, answered one by one (scripting/rules.py)
 
 
 class ScriptGenerationError(RuntimeError):
@@ -281,10 +282,33 @@ class ScriptEngine:
         if rounds[-1]["minimum"] < ccfg.get("min_score", 8):
             log.warning("Script still below the quality bar (min %d) after %d rounds — review the critique", rounds[-1]["minimum"], len(rounds))
 
+        script, rules_md = self.rules(script, sources)
+        words = count_spoken_words(script)
         source_md, source_stats = self.source_map(script, sources)
         return ScriptResult(plan=plan, script=script, word_count=words, target_words=self.target_words,
                             critique_rounds=rounds, source_map_md=source_md, source_stats=source_stats,
-                            voice_lint_md=self.voice_lint(script, week_label))
+                            voice_lint_md=self.voice_lint(script, week_label), rules_md=rules_md)
+
+    def rules(self, script: str, sources: list[NewsItem], lang: str = "ar") -> tuple[str, str]:
+        """(script, rules.md). Every lesson in config/lessons_editorial.md is answered for this script; broken
+        rules get ONE rewrite, then the check runs again and that second result is the record. Never stops the
+        week: a check that fails to run is written down as not run."""
+        from pipeline.scripting import rules as rules_mod
+        opts = rules_mod.options({"scripting": self.cfg})
+        if not opts:
+            return script, ""
+        try:
+            todo = rules_mod.load()
+            rep = rules_mod.check(script, todo, opts["model"], self.client, lang)
+            if rep.fails and opts["revise"]:
+                log.info("Rules: %d broken (%s); one rewrite", len(rep.fails), ", ".join(f.id for f in rep.fails))
+                script = self.review(script, sources, extra_instructions=rules_mod.as_instruction(rep))
+                rep = rules_mod.check(script, todo, opts["model"], self.client, lang)
+            log.info("Rules: %s", rules_mod.render_md(rep).splitlines()[2])
+            return script, rules_mod.render_md(rep)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Rules check crashed: %s", exc)
+            return script, f"# Rules check\n\n⚠️ **The rules check did not run** ({str(exc)[:160]}).\n"
 
     def critique(self, script: str) -> tuple[critic_mod.Critique, dict[str, Any]]:
         """Double-scored, rubric-based critique; returns the consensus and its critique.json record.

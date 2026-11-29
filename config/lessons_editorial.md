@@ -67,3 +67,17 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   source measures it, it is at most one line inside a bigger story, or it is left out. An outage that is days old
   is not breaking. One outage story a week is the default; a second needs a count that makes it bigger than the
   first.
+
+- **One introduction per episode (founder, W48-en, 2026-11-29).** The W48 English script opened on the lead story
+  and then, minutes in, said "Hi everyone, welcome to AI This Week. I'm Wissam" as if starting again. The welcome
+  is said once, in one sentence after the first story. No second greeting, no second "I'm Wissam", no restart.
+- **The English edition speaks to the region, not to one country (founder, W48-en, 2026-11-29).** "Any Jordanian
+  company selling to Gulf governments" became "any system integrator selling to Gulf governments", and "Jordan
+  included" was cut. In English, name the role the viewer holds (system integrator, CIO, bank, telco, regulator),
+  and name a country only when the story is about that country.
+- **Ask for a like, not a Hype (founder, W48-en, 2026-11-29).** The sign-off asks viewers to like, subscribe and
+  comment. The word "Hype" is not used.
+- **"First", "biggest", "only": say who says so (founder, W48-en, 2026-11-29).** "The first government assistant
+  for all citizens and residents" is the minister's claim, so the script says the minister calls it that. A
+  superlative is attributed in the same sentence, or it is left out.
+

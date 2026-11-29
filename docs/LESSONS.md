@@ -631,3 +631,19 @@ code checks figures and attributions; the critic never sees the sources; a Short
 - A claim nobody answered for is reported as not re-read; an outage says so and never stops the week or a Short.
 - The Short check's limit is 8,000 tokens (was 2,000).
 - Not covered: titles, thumbnail words and descriptions are still checked by nothing but the prompt.
+
+## 2026-11-29: the founder's rules are a checklist, and today's notes are on it
+The W48-en notes of 29 Nov (a second "welcome" mid-episode, "Jordanian firms" in the English edition, "Hype",
+an unattributed "first") were fixed in that week's script and written nowhere: the next script would have
+repeated them. The older lessons were read by every pass and answered for by none.
+- The four notes are now lessons in `config/lessons_editorial.md`; the playbook's sign-off line and the explainer
+  prompt say "like" (they still said "Hype").
+- `pipeline/scripting/rules.py` turns every lesson in that file into a checklist line. A reviewer (the main model,
+  high effort) answers pass / fail / not applicable for each rule, quotes the words and gives the fix. Code drops
+  invented ids, reports skipped rules as not checked, and looks for the quote in the script.
+- Arabic script: broken rules get ONE rewrite (`ScriptEngine.rules`), the check runs again, and that second result
+  is `rules.md`, shown on the review issue. English script: checked and reported, not rewritten.
+- **A founder note about a script goes into `config/lessons_editorial.md` the day it is given.** That file is the
+  one source; nothing else needs editing for the rule to be checked from then on.
+- Not yet run on a real script. The rule "the English edition speaks to the region" is my reading of two edits
+  (Jordanian company → system integrator; "Jordan included" cut): the founder should confirm the wording.

@@ -40,7 +40,7 @@ Shape, in this order:
    [On-Screen Text: Wissam's view] and a spoken line saying it is his view; mark it «[DRAFT VIEW: founder to confirm]».
    It may give a stance; it carries no figure that is not in the sources.
 5. [Section: The bottom line]: 30 to 45 seconds recapping the three things to remember. No new facts.
-6. Sign-off: what the next episode in the series explains (given below), and one short line asking viewers to Hype
+6. Sign-off: what the next episode in the series explains (given below), and one short line asking viewers to like
    the video if it helped, then subscribe and comment.
 
 Rules:
