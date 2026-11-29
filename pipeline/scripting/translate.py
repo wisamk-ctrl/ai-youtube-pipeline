@@ -346,7 +346,8 @@ def run(src: Path, dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic |
 
     sources = _sources(plan, items, script_ar)
     model = cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
-    sents, smap = smap_mod.build(script_en, sources, model, client, lang="en")
+    from pipeline.scripting import second_look
+    sents, smap = smap_mod.build(script_en, sources, model, client, lang="en", second=second_look.options(cfg))
     (dst / "source_map.md").write_text(smap_mod.render_md(sents, smap, sources), encoding="utf-8")
     from pipeline.scripting import legal
     log.info("Legal (English): %s", legal.write(dst, items))

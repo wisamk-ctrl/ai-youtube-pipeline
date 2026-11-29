@@ -161,7 +161,7 @@ def test_run_writes_the_english_week(tmp_path):
     assert len(crit) == 1 and crit[0]["language"] == "en" and crit[0]["minimum"] == 8
     smap = (dst / "source_map.md").read_text(encoding="utf-8")
     assert "**0 unsourced claims**" in smap and "OpenAI just raised $40 billion" in smap
-    assert summary["markers"] == 8 and client.parses == ["EnglishMeta", "CritiqueEn", "SourceMap"]
+    assert summary["markers"] == 8 and client.parses == ["EnglishMeta", "CritiqueEn", "SourceMap", "Checks"]   # Checks: the second look
 
 
 def test_existing_en_fields_are_reused(tmp_path):

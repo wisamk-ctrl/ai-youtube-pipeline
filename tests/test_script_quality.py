@@ -88,7 +88,8 @@ def test_engine_runs_critic_loop_and_source_map():
     reviewer_calls = [c for c in client.calls if "draft_script" in str(c.get("messages"))]
     assert any("open with the 40% price cut" in str(c["messages"]) for c in reviewer_calls)
     # source map: last claim had an invented id → stripped → unsourced
-    assert result.source_stats == {"sentences": len(source_map.sentences(SCRIPT)), "claims": len(source_map.sentences(SCRIPT)) - 1, "unsourced": 1}
+    assert result.source_stats == {"sentences": len(source_map.sentences(SCRIPT)), "claims": len(source_map.sentences(SCRIPT)) - 1, "unsourced": 1,
+                                   "second_look": 0}     # the sourced claims are re-read (2026-11-29); none failed here
     assert "**1 unsourced claims**" in result.source_map_md and "Unsourced claims" in result.source_map_md
     assert "[CNBC](https://cnbc.com/mistral)" in result.source_map_md
 

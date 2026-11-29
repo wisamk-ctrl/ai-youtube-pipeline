@@ -49,10 +49,12 @@ class Attribution(BaseModel):
     support: Literal["direct", "partial", "none"] = Field(
         description="direct = the item states it; partial = it is a fair inference from the item; none = not in any item")
     _problems: list[str] = PrivateAttr(default_factory=list)   # set by verify(), never by the model
+    _second_failed: bool = PrivateAttr(default=False)          # the second look (second_look.py) did not hold it
 
 
 class SourceMap(BaseModel):
     sentences: list[Attribution]
+    _second: str = PrivateAttr(default="")                      # the second look's one-line result, "" when off
 
 
 SYSTEM = """You audit a broadcast script against its sources. For each numbered sentence, say which of
@@ -67,7 +69,7 @@ def sentences(script: str) -> list[str]:
 
 
 def build(script: str, items: list[NewsItem], model: str, client: anthropic.Anthropic,
-          lang: str = "ar") -> tuple[list[str], SourceMap]:
+          lang: str = "ar", second: dict[str, Any] | None = None) -> tuple[list[str], SourceMap]:
     from pipeline.ingestion.publishers import is_radar
     items = [i for i in items if not is_radar(i)]   # a radar note is our own summary, never support
     sents = sentences(script)
@@ -88,7 +90,28 @@ def build(script: str, items: list[NewsItem], model: str, client: anthropic.Anth
     for a in resp.parsed_output.sentences:          # never trust an id the model made up
         a.item_ids = [x for x in a.item_ids if x in known]
     verify(sents, resp.parsed_output, items, lang)
+    if second:
+        second_look(sents, resp.parsed_output, items, client, second)
     return sents, resp.parsed_output
+
+
+def second_look(sents: list[str], smap: SourceMap, items: list[NewsItem], client: Any, opts: dict[str, Any]) -> None:
+    """Every claim the map calls sourced is re-read by the main model, which must copy the supporting passage
+    (scripting/second_look.py). In `warn` mode a claim that does not hold is listed; in `block` mode it also
+    counts as unsourced (unsupported, contradicted) or partial (overstated), so the sources gate holds it."""
+    from pipeline.scripting import second_look as sl
+    claims = [(a.n, sents[a.n - 1], list(a.item_ids)) for a in smap.sentences
+              if a.kind == "claim" and a.support != "none" and a.item_ids and 1 <= a.n <= len(sents)]
+    res = sl.look(claims, items, opts["model"], client, batch=int(opts.get("batch", 30)))
+    smap._second = res.line()
+    log.info(smap._second)
+    for a in smap.sentences:
+        if a.n in res.failed:
+            verdict, why = res.failed[a.n]
+            a._problems.append(f"second look: {verdict}: {why}")
+            a._second_failed = True
+            if opts.get("mode") == "block":
+                a.support = "partial" if verdict == "overstated" else "none"
 
 
 # ── Figures ──────────────────────────────────────────────────────────────────
@@ -337,7 +360,7 @@ def render_md(sents: list[str], smap: SourceMap, items: list[NewsItem]) -> str:
     from pipeline.ingestion.publishers import is_radar
     by_id = {i.id: i for i in items if not is_radar(i)}
     att = {a.n: a for a in smap.sentences}
-    unsourced, partial = [], []
+    unsourced, partial, doubted = [], [], []
     rows = ["| # | sentence | kind | support | sources |", "|---|---|---|---|---|"]
     for n, s in enumerate(sents, 1):
         a = att.get(n)
@@ -351,6 +374,8 @@ def render_md(sents: list[str], smap: SourceMap, items: list[NewsItem]) -> str:
             unsourced.append((n, s, a._problems))
         elif a.kind == "claim" and a.support == "partial":
             partial.append((n, s, a._problems))
+        elif a._second_failed:
+            doubted.append((n, s, a._problems))
     claims = sum(1 for a in smap.sentences if a.kind == "claim")
     head = ["# Source map", "",
             f"{len(sents)} spoken sentences · {claims} claims · {claims - len(unsourced) - len(partial)} sourced · "
@@ -361,6 +386,10 @@ def render_md(sents: list[str], smap: SourceMap, items: list[NewsItem]) -> str:
 
     # Partial claims come BEFORE the unsourced list: the weekly workflow quotes the bullets
     # that follow the "Unsourced claims" heading, and must not quote these.
+    if smap._second:
+        head += [smap._second, ""]
+    if doubted:    # warn mode: the article does not say it as written; listed, not counted as unsourced
+        head += ["## Second look — the cited article does not say this as written", ""] + [bullet(*d) for d in doubted] + [""]
     if partial:
         head += ["## Partial support — check the wording", ""] + [bullet(*p) for p in partial] + [""]
     if unsourced:
@@ -370,8 +399,11 @@ def render_md(sents: list[str], smap: SourceMap, items: list[NewsItem]) -> str:
 
 def stats(smap: SourceMap) -> dict[str, Any]:
     claims = [a for a in smap.sentences if a.kind == "claim"]
-    return {"sentences": len(smap.sentences), "claims": len(claims),
-            "unsourced": sum(1 for a in claims if _is_unsourced(a))}
+    out = {"sentences": len(smap.sentences), "claims": len(claims),
+           "unsourced": sum(1 for a in claims if _is_unsourced(a))}
+    if smap._second:
+        out["second_look"] = sum(1 for a in claims if a._second_failed)
+    return out
 
 
 # ── Gate ─────────────────────────────────────────────────────────────────────

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 from pipeline import usage
 from pipeline.models import NewsItem
@@ -57,6 +57,7 @@ class Draft(BaseModel):
                           "cloud provider now?'. The last spoken line asks the same question.")
     linkedin: str = Field(description="LinkedIn post: hook line, 2-3 factual sentences, one sentence on what it means "
                                       "for the Gulf; no hashtags, no links")
+    _checks: str = PrivateAttr(default="")    # the second look and legal flags, written to second_look.md
 
 
 class Verdict(BaseModel):
@@ -302,12 +303,43 @@ def verdict(d: Draft, items: list[NewsItem], model: str, client) -> Verdict:
     """The second-model check, with its reasons. 2026-11-23: a draft was dropped twice for calling a company's own
     claim the outlet's report; the writer had only been told "line 2 is not supported" and repeated it."""
     lines = "\n".join(f"{n}. [cites {', '.join(ln.sources) or 'none'}] {ln.text}" for n, ln in enumerate(d.lines, 1))
-    resp = client.messages.parse(model=model, max_tokens=2000, system=CHECK, output_format=Verdict, messages=[
+    # 8000, not 2000: thinking counts against the limit, and a cut-off check reads as "check stopped" (2026-11-29).
+    resp = client.messages.parse(model=model, max_tokens=8000, system=CHECK, output_format=Verdict, messages=[
         {"role": "user", "content": f"<articles>\n{_block(items)}\n</articles>\n\n<lines>\n{lines}\n</lines>"}])
     usage.record("breaking_check", model, getattr(resp, "usage", None))
     if resp.parsed_output is None:
         raise RuntimeError(f"check stopped: {resp.stop_reason}")
     return resp.parsed_output
+
+
+class Notes:
+    def __init__(self, text: str, problems: list[str]):
+        self.text, self.problems = text, problems
+
+
+def extra_checks(d: Draft, items: list[NewsItem], opts: dict[str, Any], client) -> Notes:
+    """What the episode script gets and a Short did not (2026-11-29): the second look (the main model re-reads
+    every sourced line and must copy the passage that supports it) and the legal flags (word lists: advice,
+    an allegation on one outlet, a ruler next to a negative claim, unsourced quotes). `warn` writes them down
+    beside the Short; `block` sends them back to the writer as problems."""
+    from pipeline.scripting import legal, second_look
+    res = second_look.look([(n, ln.text, list(ln.sources)) for n, ln in enumerate(d.lines, 1) if ln.sources],
+                           items, opts["model"], client, batch=int(opts.get("batch", 30)))
+    by_id = {i.id: i for i in items}
+    cell = lambda t: t.replace("|", "/").replace("\n", " ")  # noqa: E731
+    table = "\n".join(
+        f"| {n} | {cell(ln.text)} | claim | direct | "
+        + "; ".join(f"[{cell(by_id[x].source)}]({by_id[x].url})" for x in ln.sources if x in by_id) + " |"
+        for n, ln in enumerate(d.lines, 1))
+    flags = legal.check(table, items)
+    out = [res.line()] + [f"- line {n} ({v}): {why}" for n, (v, why) in sorted(res.failed.items())]
+    out += [f"- legal, line {f.n} [{f.severity}] {f.rule}: {f.why}" for f in flags]
+    problems: list[str] = []
+    if opts.get("mode") == "block":
+        problems = [f"line {n} does not hold against its cited articles ({v}): {why}"
+                    for n, (v, why) in sorted(res.failed.items())]
+        problems += [f"line {f.n}: legal flag ({f.rule}): {f.why}" for f in flags if f.severity == "major"]
+    return Notes("\n".join(out), problems)
 
 
 def make(items: list[NewsItem], cfg: dict[str, Any], client, library: list[str], system: str = SYSTEM,
@@ -328,6 +360,17 @@ def make(items: list[NewsItem], cfg: dict[str, Any], client, library: list[str],
                         for n in v.unsupported if 0 < n <= len(d.lines)]
             if problems and v.notes.strip():      # the checker's reasons, as data for the writer
                 problems.append("the checker's reasons: " + re.sub(r"\s+", " ", v.notes.replace("<", "‹").replace(">", "›")).strip()[:600])
+        if not problems:
+            from pipeline.scripting import second_look
+            opts = second_look.options(cfg)
+            if opts:
+                try:
+                    notes = extra_checks(d, items, opts, client)
+                    d._checks, problems = notes.text, notes.problems
+                    log.info("Breaking: %s", notes.text.replace("\n", " | ")[:600])
+                except Exception as exc:  # noqa: BLE001  the extra look must never lose a Short that passed its checks
+                    d._checks = f"Second look did not run ({str(exc)[:160]})"
+                    log.warning("Breaking: %s", d._checks)
         if not problems:
             return d
         log.warning("Breaking draft %d failed: %s", attempt, "; ".join(problems))
@@ -364,6 +407,8 @@ def write(d: Draft, items: list[NewsItem], now: datetime, library: dict[str, str
     folder = root / "reviewed" / week
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "script.md").write_text(script_md(d), encoding="utf-8")
+    if d._checks:
+        (folder / "second_look.md").write_text("# Second look and legal flags\n\n" + d._checks + "\n", encoding="utf-8")
     (folder / "items.json").write_text(json.dumps([{**i.to_dict(), "id": i.id} for i in items], ensure_ascii=False, indent=2),
                                        encoding="utf-8")
     (folder / "plan.json").write_text(json.dumps({"language": "en", "episode_title_en": d.title, "segments": [],

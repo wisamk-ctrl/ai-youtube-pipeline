@@ -310,7 +310,9 @@ class ScriptEngine:
 
     def source_map(self, script: str, sources: list[NewsItem]) -> tuple[str, dict[str, Any]]:
         """Every spoken sentence attributed to its sources; unsourced claims are listed first."""
-        sents, smap = smap_mod.build(script, sources, self.cfg.get("aux_model", self.cfg["model"]), self.client)
+        from pipeline.scripting import second_look
+        sents, smap = smap_mod.build(script, sources, self.cfg.get("aux_model", self.cfg["model"]), self.client,
+                                     second=second_look.options({"scripting": self.cfg}))
         source_md, source_stats = smap_mod.render_md(sents, smap, sources), smap_mod.stats(smap)
         if source_stats["unsourced"]:
             log.warning("%d unsourced claim(s) in the script — see source_map.md", source_stats["unsourced"])

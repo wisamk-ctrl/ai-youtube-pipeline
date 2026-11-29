@@ -610,5 +610,24 @@ render's contact sheet" was a promise with no contact sheet behind it.
   0.4 s before they leave. Of the rest, four were looked at by hand and all four were real: a label listing the
   Abu Dhabi partners over a line about Saudi Arabia's PIF, stock footage with made-up numeric readouts, a sci-fi
   corridor for "data center corridor", and gold particles where "Dubai skyline at night" was asked for. Seven
-  more are abstract animation under a concrete line: whether that is a fault is the founder's call, and the
-  brief should follow his answer.
+  more are abstract animation under a concrete line. **Founder 2026-11-29: keep flagging them.** Particles, light
+  flares and tunnels under a line about a named place, person or product are a fault, so the checker's brief
+  keeps them under off-topic, and the director and `visual_assets` should stop falling back to them there.
+
+## 2026-11-29: the second look (an independent fact check with the passage copied)
+Nothing checked that a cited article SAYS what the sentence says. The source map (Sonnet) names the article and
+code checks figures and attributions; the critic never sees the sources; a Short had one Sonnet check capped at
+2,000 tokens, thinking included, and no legal flags.
+- `pipeline/scripting/second_look.py`: the main model re-reads every claim the map calls sourced and must copy the
+  supporting passage word for word. **Code confirms the passage is in a cited article**: "supported" with a
+  made-up, misplaced or two-word passage fails. Verdicts: supported, overstated (a plan told as done, a company's
+  claim told as fact), contradicted, unsupported.
+- Runs on the Arabic script, the English script (`source_map.build(second=…)`) and every Short
+  (`breaking.extra_checks`, which also runs the legal word lists on the Short's lines). A Short keeps the result
+  in `second_look.md`.
+- `scripting.second_look.mode` is `warn`: doubts are listed in `source_map.md` under "Second look" and nothing is
+  held. `block` makes them count as unsourced (the sources gate then holds the render) and sends a Short back to
+  the writer. Switch after a real week has shown its false-alarm rate. **Not yet run on a real script.**
+- A claim nobody answered for is reported as not re-read; an outage says so and never stops the week or a Short.
+- The Short check's limit is 8,000 tokens (was 2,000).
+- Not covered: titles, thumbnail words and descriptions are still checked by nothing but the prompt.
