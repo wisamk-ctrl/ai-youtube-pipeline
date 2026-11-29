@@ -132,7 +132,9 @@ def test_arabic_names_get_their_arabic_pronunciation_in_the_speech_only():
                    '<pron ipa="/b/">Mohammed bin Rashid</pron> spoke.')
     assert tts.pronounced(out, table) == out            # never wrapped twice
     assert tts.pronounced("Wissamy", table) == "Wissamy"
-    assert "Wissam Kishek" in tts.pronunciations()
+    assert "Abu Dhabi" in tts.pronunciations()
+    # founder 2026-11-29: the phonetic spelling of his own name came out wrong; the voice says it unaided
+    assert not any("Wissam" in k for k in tts.pronunciations())
 
 
 def test_an_edit_revoices_only_the_changed_lines(tmp_path):

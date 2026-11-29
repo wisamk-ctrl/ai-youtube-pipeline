@@ -734,3 +734,10 @@ re-render kept it.
 - Enforced: `overlays.label_scale` reads the picture's width and `render_card` renders the same page enlarged
   (`tests/test_overlays_4k.py`). Reproduced locally on a 4K clip: old size fails the check, new size passes.
 - A new render size is a new code path: try it on a short clip before a 100-minute run depends on it.
+
+## 2026-11-29: the founder's name came out wrong, and the livelier delivery was not wanted (W48-en)
+- The phonetic spelling added for "Wissam Kishek" made the voice say the name wrong. Removed from
+  `config/pronunciations_en.yaml`; a test keeps it out. Other Arabic names keep theirs.
+- The W48-en `speech.yaml` (excited, warm sign-off, faster, more pitch) is removed: back to the plain delivery of
+  W46 and W47 until the founder fixes the voice at source in HeyGen and ElevenLabs.
+- A delivery change re-voices every line, so the edit is re-timed; the shots and cards are reused.
