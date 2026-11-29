@@ -1,74 +1,50 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 8,
-    "pacing": 9,
+    "clarity": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
     "value": 10
   },
-  "minimum": 8,
-  "verdict": "Strong, well-sourced and well-signposted, but fix the breathless July 2026 export paragraph, explain 'frontier compute', and say Jensen Huang's quote aloud, because right now listeners hear 'puts it more bluntly' followed by silence; then confirm the draft view and record.",
+  "minimum": 9,
+  "verdict": "Clean, well-sourced and well-paced. Explain 'compute', speak the quotes that now live only on screen, confirm the draft view with the founder, and it's ready to record.",
   "defects": [
     {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "In July 2026, the US upgraded the UAE's export status"
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "On chips and frontier models, the most advanced AI models"
-    },
-    {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Technical term with no few-word explanation nearby",
-      "quote": "secure access to US frontier compute by accepting export controls"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "Pronoun or referent that could point to two things",
-      "quote": "That list includes eight US firms, among them Microsoft"
-    },
-    {
-      "axis": "clarity",
-      "severity": "minor",
-      "rule": "Sentence over 25 words",
-      "quote": "citing its role as a Major Defense Partner, a formal US status"
+      "rule": "Technical term a non-specialist would not know, unexplained",
+      "quote": "selling large amounts of compute to China-headquartered firms"
     },
     {
       "axis": "clarity",
       "severity": "minor",
       "rule": "Abbreviation that does not work aloud",
-      "quote": "PIF says HUMAIN builds \"the entire AI stack,\""
+      "quote": "the one every CIO asks a vendor"
     }
   ],
   "worst_three": [
     {
-      "where": "In July 2026, the US",
-      "problem": "A 26-word opener, then 66 words with no pause, and the listener cannot tell what 'that list' refers to or what G42 got 270 days for.",
-      "fix": "Split it and add a pause: 'In July 2026, the US upgraded the UAE's export status. [Pause] The reason: the UAE is a Major Defense Partner, a formal US status for close military allies. UAE government agencies and a list of approved companies can now get advanced chips without a licence. [Pause] That approved list includes eight US firms, among them Microsoft and OpenAI. G42 and its sister company Core42 got 270 days on the list. After that, they must \"become US companies\" or reapply.'"
+      "where": "selling large amounts of compute",
+      "problem": "'Compute' as a noun is jargon, and the broad audience hears 'controls destinations and data centres selling compute' as a tangle. The term is not explained until 'frontier compute' a segment later.",
+      "fix": "Rewrite as: 'Instead of tiers, it targets specific countries, and data centres that rent large amounts of computing power, what the industry calls compute, to Chinese-owned firms.'"
     },
     {
-      "where": "secure access to US frontier",
-      "problem": "A general listener hears 'frontier compute' as jargon at the very moment the bargain is spelled out, and 'frontier' is not explained until the closing view.",
-      "fix": "Explain it before the quote: 'The Tony Blair Institute sums up the bargain. Frontier compute means the computing power behind the most advanced AI. The UAE, it says, gets \"secure access to US frontier compute by accepting export controls and limits on Chinese collaboration.\"' Then drop the repeated gloss in Wissam's view."
+      "where": "Jensen Huang, puts it more bluntly",
+      "problem": "A phone listener hears a setup ('puts it more bluntly') with no spoken payoff, because the quote exists only as on-screen text.",
+      "fix": "Speak the quote: 'Its CEO, Jensen Huang, puts it more bluntly: AI, like electricity and the internet, is essential infrastructure for every nation.' Do the same for the Tony Blair Institute card or cut it, since the spoken line already credits the Institute."
     },
     {
-      "where": "On chips and frontier models",
-      "problem": "Wissam's view runs 61 words with no breath, so the closing restaurant payoff gets rushed.",
-      "fix": "Add a pause after 'dependence': 'On chips and frontier models, the honest answer for the Gulf today is dependence. [Pause] But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd watch for real sovereignty. The building is impressive. The team that knows how to cook is what lasts. That's my view.'"
+      "where": "every CIO asks a vendor",
+      "problem": "Curious non-technical listeners may not know the acronym, and the line carries the key idea of Wissam's view.",
+      "fix": "Rewrite as: 'The serious question is the one every IT chief asks a supplier: what happens if this relationship ends?'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 8,
-      "pacing": 9,
+      "clarity": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
       "value": 10
@@ -76,5 +52,5 @@
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 7
+  "before_edits_minimum": 8
 }

@@ -1,56 +1,62 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 9,
-    "pacing": 10,
+    "clarity": 10,
+    "pacing": 9,
     "flow": 10,
-    "arabic": 9,
-    "value": 10
+    "arabic": 10,
+    "value": 9
   },
   "minimum": 9,
-  "verdict": "Clean, well-signposted and properly sourced. Fix one ambiguous pronoun and one translated-sounding line, make the 601/756 figures make sense, and have the founder sign off on the 'Wissam's view' section before we record.",
+  "verdict": "Clean, well-explained and properly sourced; add one breath at the Kuwait-to-UAE handover, give the Saudi segment a spoken so-what line, and signpost Qatar, and it's ready to record.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "Pronoun whose referent could be two different things",
-      "quote": "That notice covers how it affects their rights"
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "According to Chambers, a guide to legal systems, Kuwait"
     },
     {
-      "axis": "arabic",
+      "axis": "value",
       "severity": "major",
-      "rule": "Sentence reads as word-for-word translation, odd to native ear",
-      "quote": "Under a 2019 federal law, it is stored and processed inside the UAE"
+      "rule": "Story only reads the source, no analysis",
+      "quote": "Breaches must reach SDAIA within 72 hours."
+    },
+    {
+      "axis": "flow",
+      "severity": "minor",
+      "rule": "New story starts with no spoken signpost",
+      "quote": "Qatar was first."
     }
   ],
   "worst_three": [
     {
-      "where": "how it affects their rights",
-      "problem": "After 'Deployers and Operators… users… the system… That notice', a listener cannot tell whether 'it' is the system or the notice, or whose rights 'their' means.",
-      "fix": "Rewrite as: 'Deployers and Operators must tell users, the first time they use the system, how the AI affects their right to correct, erase or object to their data.'"
+      "where": "According to Chambers, a guide",
+      "problem": "About 62 words run without a breath, from the Kuwait line through the section change and the PDPL dates, so the move into the UAE section blurs.",
+      "fix": "Insert [Pause] after 'no dedicated AI law.' and before 'Next, the UAE mainland', or add one after 'Federal Decree-Law No. 45 of 2021.'"
     },
     {
-      "where": "it is stored and processed",
-      "problem": "The descriptive present sounds like a translated calque and implies health data simply happens to stay in the UAE, rather than being legally required to.",
-      "fix": "Rewrite as: 'Under a 2019 federal law, health data must be stored and processed inside the UAE. It can leave only with the health authority's permission.'"
+      "where": "Breaches must reach SDAIA within",
+      "problem": "The Saudi segment lists deadlines, fines, decision counts and guidelines back to back, so listeners never hear why any of it matters to them.",
+      "fix": "After the 48-decisions line, add one spoken 'what this means' sentence, such as: 'So unlike the UAE mainland, Saudi rules already carry real penalties, and companies serving Saudi customers from abroad are in scope today.' Then return to the passport analogy."
     },
     {
-      "where": "The regulator received 756 responses.",
-      "problem": "Split from '601 assessments' by an on-screen card and a pause, the line leaves the listener asking what 756 responses means and why it is higher than the number of assessments.",
-      "fix": "Join the two figures into one explained line, such as: 'The regulator sent out 601 assessments and got 756 responses back, because some firms answered for more than one system.' Use the explanation only if the source supports it; otherwise say what the responses were. Keep a single on-screen card."
+      "where": "Qatar was first.",
+      "problem": "The jump from Saudi data embassies to Qatar comes with no turn, so listeners may think the 72-hour rule still refers to Saudi Arabia.",
+      "fix": "Open with a clear signpost: 'Now to Qatar, which actually got there first.' Then: 'According to the law firm DLA Piper, its 2016 law made it the first Gulf state with a general data protection law.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 9,
-      "pacing": 10,
+      "clarity": 10,
+      "pacing": 9,
       "flow": 10,
-      "arabic": 9,
-      "value": 10
+      "arabic": 10,
+      "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 9
 }
