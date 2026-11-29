@@ -427,6 +427,17 @@
    "at": "2026-11-29T13:20+00:00",
    "title": "Urgent security fix issued for code vital to estimated 70% of all websites - ABC News",
    "week": "2026-11-29-brk-openai-php-flaws-en"
+  },
+  "tech outages are piling up  and ai is raising the stakes  could this be the new ": {
+   "at": "2026-11-29T15:09+00:00",
+   "title": "Tech outages are piling up, and AI is raising the stakes. Could this be the new normal?",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "uk pensions department confirms cyber attack": {
+   "at": "2026-11-29T15:09+00:00",
+   "title": "UK pensions department confirms cyber attack",
+   "skipped": true
   }
  }
 }
