@@ -410,6 +410,12 @@
    "at": "2026-11-29T01:23+00:00",
    "title": "Parts of the US clean up, power outages being restored after Thanksgiving storm soaks East Coast",
    "skipped": true
+  },
+  "microsoft 365 outage cause  how the failure spread": {
+   "at": "2026-11-29T03:23+00:00",
+   "title": "Microsoft 365 outage cause: how the failure spread",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
   }
  }
 }
