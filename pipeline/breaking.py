@@ -243,6 +243,10 @@ def draft(items: list[NewsItem], library: list[str], model: str, client, feedbac
     msg = f"<clip_library>\n{lib}\n</clip_library>\n\n<articles>\n{_block(items)}\n</articles>"
     if brief:
         msg += f"\n\n{brief}"
+    from pipeline import performance      # which of our Shorts were watched most and least, counted in code
+    seen = performance.evidence()
+    if seen:
+        msg += f"\n\n<what_viewers_watched>\n{seen}\n</what_viewers_watched>"
     if feedback:
         msg += f"\n\nYour previous draft failed these checks; fix them:\n{feedback}"
     # 16000, not 4000: thinking counts against the limit and a cut-off draft is a lost Short (2026-11-29).

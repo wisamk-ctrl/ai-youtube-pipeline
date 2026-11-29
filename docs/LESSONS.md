@@ -672,3 +672,14 @@ repeated them. The older lessons were read by every pass and answered for by non
 - **Second look, first real run (same dry run, $0.22):** 57 sourced claims re-read, every copied passage found
   in its article, none failed. On a script the founder had already reviewed that proves the mechanics, not that
   it catches an overstatement.
+
+## 2026-11-29: reach (what was and was not built)
+- **Built:** `pipeline/performance.py` shows the Short writer which of our Shorts were watched most and least on
+  TikTok, counted in code from the weekly reach read, as a hint for the title and the opening line. It stays
+  silent until there are 8 dated Shorts at least 2 days old (9 are dated today, too few are old enough).
+- **Not built, on purpose: "several openings, the best one picked".** Nothing we measure can say which opening
+  is better: no platform gives us watch time per second for a Short, so a model choosing between openings would
+  be guessing with confidence. The measurable version is to post variants and compare, which needs the founder's
+  decision on how many Shorts a day carry a variant.
+- **Not built: anything specific to TikTok or LinkedIn.** The numbers say where the viewers are, not what to
+  change there. The daily cap (two breaking Shorts) is in the story-choice entry above.
