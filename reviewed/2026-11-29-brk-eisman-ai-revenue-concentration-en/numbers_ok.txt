@@ -1,0 +1,3 @@
+116  (number card, spoken in its line)
+2026  (number card, spoken in its line)
+70  (number card, spoken in its line)

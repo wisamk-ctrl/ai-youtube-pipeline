@@ -1,0 +1,9 @@
+Drafted automatically 2026-11-29 17:18 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Steve Eisman says OpenAI and Anthropic fuel hyperscalers' AI revenue.  ← Yahoo Finance (9a7806d8c7), TIKR.com (373fbf168a)
+- (2) Citing Wall Street reports, he puts their share at 70%.  ← Yahoo Finance (9a7806d8c7)
+- (3) That covers Microsoft, Amazon and Alphabet.  ← Yahoo Finance (9a7806d8c7)
+- (4) Microsoft's capex reached $116 billion in fiscal 2026, Yahoo Finance reports.  ← Yahoo Finance (9a7806d8c7)
+- (5) He says both labs lose a lot of money and are in a price war.  ← Yahoo Finance (9a7806d8c7)
+- (6) He puts their combined future commitments at $2 trillion.  ← Yahoo Finance (9a7806d8c7)
+- (7) If either fails, he says AI capex would slow enormously.  ← Yahoo Finance (9a7806d8c7)
+- (8) In the Gulf, would your company rely on just one AI lab?  ← regional line, no facts
