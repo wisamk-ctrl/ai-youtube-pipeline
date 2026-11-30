@@ -1,0 +1,22 @@
+# Series 1 of the evergreen explainers, "AI Explained" (founder 2026-11-26 plan, started 2026-11-30): the terms a
+# business leader hears every week, explained in plain words with Gulf examples. Researched from official sources,
+# scripted, council-reviewed, then drafted at 720p before any face clips (founder 2026-11-29).
+title: "AI Explained"
+playlist: "AI Explained: the terms behind the headlines"
+minutes: 11            # about 1,650 spoken words at 150 a minute
+after_series: "the AI in the Gulf series: who builds AI in this region, and how"
+episodes:
+  - slug: 01-gpu-cpu-tpu-npu
+    title: "GPU, CPU, TPU, NPU: what's the difference, and why NVIDIA is worth so much"
+  - slug: 02-what-is-an-llm
+    title: "What is a large language model? Parameters, tokens and model size"
+  - slug: 03-training-vs-inference
+    title: "Training versus inference: why running AI costs so much"
+  - slug: 04-open-vs-closed-models
+    title: "Open versus closed models: what open weights means for a company"
+  - slug: 05-ai-agents
+    title: "AI agents: what they are, and what they can and can't do yet"
+  - slug: 06-hallucinations
+    title: "Hallucinations: why AI makes things up, and how companies guard against it"
+  - slug: 07-rag-and-fine-tuning
+    title: "RAG and fine-tuning: how companies make AI use their own data"
