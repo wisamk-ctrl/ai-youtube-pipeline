@@ -104,3 +104,6 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   leave the subject out.
 - A senior leader's several posts are stated plainly and respectfully (the institutions "share a chairman"), never as
   a hook built on one person ("one man, three seats").
+- **Evergreen length and view wording (founder 2026-11-30).** Evergreen explainers have no word cap: the series
+  target is a floor, so an episode runs longer when the subject needs it (never padding). In views, "our regulators"
+  for the Gulf's regulators is approved wording.

@@ -24,6 +24,11 @@ def test_problems_list_length_opening_and_critic_fixes():
     assert any("too slow" in p for p in out) and any("greeting first" in p for p in out)
 
 
+def test_a_long_evergreen_script_is_not_flagged_for_length():
+    script = "[Section: One]\n" + "word. " * 2400
+    assert not any(p.startswith("Length") for p in xe.problems_for(script, 1650, None))
+
+
 def test_write_episode_revises_once_and_writes_the_review_files(tmp_path, monkeypatch):
     (tmp_path / "items.json").write_text(json.dumps([{"id": "a", "title": "T", "source": "S", "url": "https://s/1",
                                                       "published": "2025-01-01", "summary": "Fact."}]))
