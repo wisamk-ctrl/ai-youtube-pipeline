@@ -287,7 +287,7 @@ justify-content:center;align-items:flex-start;gap:{h * 0.045:.0f}px}}
 .note{{font:500 {h * 0.024:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{"color:" + t.quiet if t.light else "opacity:.75"}}}
 </style></head><body>{face}<div class="col" dir="{ui("dir")}">
 <div class="show">{html.escape(show)}</div><div class="bar"></div><div class="sub">{ui("subscribe")}</div>
-<div class="note">{ui("weekly")}</div></div></body></html>"""
+<div class="note">{ui("explainers" if t.wordmark else "weekly")}</div></div></body></html>"""
 
 
 def end_ring_html(size: int, theme: Theme | None = None) -> str:

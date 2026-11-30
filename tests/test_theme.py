@@ -157,3 +157,13 @@ def test_card_cache_key_includes_the_theme():
     # the number card's key holds only the figure and label: the theme alone must change it
     num = (("number", "$1.5B", "stake"),)
     assert va.card_key(num, 1280, 720, 30, HOUSE) != va.card_key(num, 1280, 720, 30, PAPER)
+
+
+def test_explainer_end_card_says_more_explainers_not_weekly():
+    import re
+    from pipeline.post.packaging import end_card_html
+    from pipeline.post.theme import load_theme
+    from pipeline.language import ui
+    note = lambda h: re.findall(r'class="note">([^<]*)', h)
+    assert note(end_card_html("x", theme=load_theme("paper"))) == [ui("explainers")]
+    assert note(end_card_html("x")) == [ui("weekly")]
