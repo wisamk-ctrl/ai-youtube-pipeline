@@ -140,9 +140,9 @@ An IMF staff paper on Qatar, published in March 2025, used 2023 data. [Pause] It
 
 The good news: [Pause] more than 75 per cent of high-exposure jobs also have high complementarity. That means AI is more likely to help than replace.
 
-[On-Screen Text: IMF staff on Qatar: 93 per cent of nationals in AI-exposed jobs vs 33 per cent of non-Qataris]
+[On-Screen Text: IMF staff on Qatar: most nationals in AI-exposed jobs, about a third of other workers]
 
-But the split is striking. [Pause] About 93 per cent of Qatari nationals have AI-exposed jobs. [Pause] For non-Qatari workers, it is 33 per cent.
+But the split is striking. [Pause] Most Qatari nationals have AI-exposed jobs. [Pause] For non-Qatari workers, it is about a third.
 
 The reason, the IMF says, is that nationals are concentrated in public-sector office roles. Of the high-exposure jobs nationals hold, [Pause] 35 per cent are at risk of replacement. Those are mainly clerical support roles.
 
@@ -202,15 +202,15 @@ This next part is my personal view, not my employer's. I'll admit I feel proud w
 
 [Pause]
 
-So if I were running a workforce plan, I'd start with two questions about our roles. Which tasks are highly exposed, with little room for AI to help? And where do our entry-level roles sit, because that's where the first rung moves?
+So if I were running a workforce plan, I'd start with two questions about a company's roles. Which tasks are highly exposed, with little room for AI to help? And where do its entry-level roles sit, because that's where the first rung moves?
 
 [Pause]
 
-Then I'd ask two questions about our training. Are we measuring outcomes, or only seats? And how do the national programmes map to our own hiring plans?
+Then I'd ask two questions about its training. Is it measuring outcomes, or only seats? And how do the national programmes map to its own hiring plans?
 
 [Pause]
 
-One large study found AI helps beginners most. So the question I keep asking is this: will we use that to hire more young people, or fewer?
+One large study found AI helps beginners most. So the question I keep asking is this: will companies use that to hire more young people, or fewer?
 
 [Section: The bottom line]
 
