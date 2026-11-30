@@ -2,55 +2,55 @@
   "scores": {
     "hook": 10,
     "clarity": 9,
-    "pacing": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
     "value": 10
   },
   "minimum": 9,
-  "verdict": "Clean, well-sourced and well-signposted. Fix the one ambiguous 'it' and the breathless run into the Gulf section, and get the founder to sign off the draft view before recording.",
+  "verdict": "This is clean, well-sourced and well-paced, and it is ready to record once two long sentences are split, the hook is trimmed to one number, and the founder signs off the draft view block.",
   "defects": [
     {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "Pronoun whose referent could be two different things",
-      "quote": "It sets principles and authorises uses of AI."
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook carries more than one number",
+      "quote": "By the end, you'll know the ten building blocks"
     },
     {
       "axis": "clarity",
       "severity": "minor",
-      "rule": "Written-English abbreviation that does not work aloud",
-      "quote": "published ISO/IEC 42001 in December 2023"
+      "rule": "A sentence over 25 words",
+      "quote": "Article 4 of the EU AI Act has asked companies that build or use AI"
     },
     {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Eight: training. NIST says staff and partners should receive"
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "A sentence over 25 words",
+      "quote": "this matches what the Central Bank of the UAE already asks"
     }
   ],
   "worst_three": [
     {
-      "where": "Eight: training. NIST says",
-      "problem": "About 90 words run from block Eight, through Nine and Ten, across the section change and into the UAE Charter with no breath. The Gulf section blurs into the list.",
-      "fix": "Add [Pause] after 'should receive AI risk training.' Add another after 'to respond and recover.' Add a [Pause] after 'Ten: a review cycle, which we'll come back to.' so the section change is heard. Add one more after 'The UAE Charter for the Development and Use of AI was issued in June 2024.'"
+      "where": "Article 4 of the EU AI Act",
+      "problem": "At 30 words, with the legalistic 'to their best extent' in the middle, the listener loses who must do what before the sentence ends.",
+      "fix": "Split it into two sentences: 'One example from outside the region: the European Union. Since February 2025, the EU AI Act has required companies that build or use AI to make sure their staff have enough \"AI literacy\". That simply means knowing enough about AI to use it sensibly.'"
     },
     {
-      "where": "It sets principles and authorises",
-      "problem": "The listener cannot tell whether 'it' means the UK playbook or the governance board, so the roles point is lost.",
-      "fix": "Rewrite as: 'The UK playbook recommends an AI governance board of senior leaders and experts. That board sets principles and authorises uses of AI.'"
+      "where": "For the Gulf, this matches",
+      "problem": "A 32-word sentence carrying a colon and two listed items is hard to hold by ear, so the inventory and board-accountability points blur together.",
+      "fix": "Rewrite as: 'For the Gulf, this matches what the Central Bank of the UAE already asks of banks and other licensed financial institutions. They must keep an up-to-date inventory of AI models. And their boards are accountable for the outcomes.'"
     },
     {
-      "where": "published ISO/IEC 42001 in December",
-      "problem": "Read aloud, 'ISO slash IEC four-two-zero-zero-one' is a mouthful that a phone listener will not hold onto.",
-      "fix": "Say: 'ISO published a standard called 42001 in December 2023.' Leave the full 'ISO/IEC 42001' only in the on-screen text."
+      "where": "By the end, you'll know",
+      "problem": "The cold open sets the two-thirds statistic beside a second number, 'ten', which slightly dilutes the single hook fact.",
+      "fix": "Keep the promise but drop the number: 'By the end, you'll know the building blocks of an AI policy that brings that use into the open.' Leave 'ten' for the section signpost."
     }
   ],
   "samples": [
     {
       "hook": 10,
       "clarity": 9,
-      "pacing": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
       "value": 10
@@ -58,5 +58,5 @@
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 6
+  "before_edits_minimum": 9
 }

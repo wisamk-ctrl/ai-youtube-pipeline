@@ -1,9 +1,9 @@
 # Checks
 
-- **words**: 1693
+- **words**: 1797
 - **target**: 1650
-- **unsourced**: 8
-- **claims**: 78
+- **unsourced**: 11
+- **claims**: 83
 - **critic_min**: 9
 
 No open length or opening problems.

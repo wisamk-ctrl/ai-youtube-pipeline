@@ -2,61 +2,49 @@
   "scores": {
     "hook": 10,
     "clarity": 10,
-    "pacing": 9,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
     "value": 9
   },
   "minimum": 9,
-  "verdict": "Clear, well-sourced and well-signposted. Add the missing pauses in two dense stretches and give the adoption section one line of analysis, then it's ready to record.",
+  "verdict": "Clean, well-sourced and easy on the ear; trim the cold open to one story and source the UAE schools line, and it's ready to record.",
   "defects": [
     {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Now to our region, which starts from very high use."
-    },
-    {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Which brings us to the region's answer: skilling at scale."
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook over 45 words or carrying more than one story",
+      "quote": "The first jobs AI changes aren't the ones in the headlines."
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Story only reads the source with no analysis",
-      "quote": "LinkedIn notes these are self-reported."
-    },
-    {
-      "axis": "flow",
-      "severity": "minor",
-      "rule": "Fact-to-analysis switch with no spoken marker",
-      "quote": "For the Gulf, the first rung is the signal to watch."
+      "rule": "Claim stated with no attribution",
+      "quote": "UAE public schools teach AI, from kindergarten to grade 12"
     }
   ],
   "worst_three": [
     {
-      "where": "Now to our region, which",
-      "problem": "About 77 words run without a breath, from the WEF net-gain line through the Microsoft institute intro to the 2026 date, so the switch from global forecasts to Gulf adoption blurs.",
-      "fix": "Insert [Pause] after 'nationals are concentrated in public-sector office roles.' so the section break is heard. Add another [Pause] after 'tracks the share of working-age people using generative AI.' before 'The latest figures are for the second quarter of 2026.'"
+      "where": "The first jobs AI changes",
+      "problem": "The cold open runs 51 words and carries two angles, the first career rung and Qatari nationals, so the single hook gets diluted.",
+      "fix": "Rewrite it as: 'The first jobs AI changes aren't the ones in the headlines. The evidence points to the first rung of the career ladder. [Pause] By the end, you'll know what's exposed, what changes first, and what isn't known yet.' Save the Qatar angle for the segment that already promises it."
     },
     {
-      "where": "Which brings us to the",
-      "problem": "About 70 words run unbroken, from the Oman 72.41 per cent figure through the SAMAI launch dates to the nine per cent share, so three dated facts pile up.",
-      "fix": "Insert [Pause] after 'where reskilling matters most.' to close the Gulf-jobs section. Add [Pause] after 'launched in September 2024.' Then read: 'By November 2025, [Pause] it passed one million trained citizens.'"
+      "where": "UAE public schools teach AI",
+      "problem": "Every other skilling figure names its source, so this unsourced claim stands out and the listener cannot tell who says it.",
+      "fix": "Add the source used in the Arabic script, for example: 'From the 2025 to 2026 school year, according to the UAE Ministry of Education, public schools teach AI from kindergarten to grade 12.'"
     },
     {
-      "where": "LinkedIn notes these are self-reported.",
-      "problem": "The adoption section lists four sources of figures and never says what they mean together, so the listener gets numbers with no takeaway.",
-      "fix": "Close the section, before the Qatar-exposure section, with a marked analysis line: '[Pause] What does this add up to? Use is already high, and workers care about job security. So the region's question is less whether AI arrives, and more which jobs it reshapes.' Do not add any new figure."
+      "where": "Omanis held about 72 per cent",
+      "problem": "In a segment about who is most exposed, a figure on Omanis' share of tech jobs has no stated link to exposure, so the listener hears a stray number before 'This is analysis, not a verdict.'",
+      "fix": "Add one bridging line before the figure, such as: 'Oman offers a contrast: nationals already hold most of the specialist tech roles.' Then say the figure, then the analysis line."
     }
   ],
   "samples": [
     {
       "hook": 10,
       "clarity": 10,
-      "pacing": 9,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
       "value": 9
@@ -64,5 +52,5 @@
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 5
+  "before_edits_minimum": 9
 }

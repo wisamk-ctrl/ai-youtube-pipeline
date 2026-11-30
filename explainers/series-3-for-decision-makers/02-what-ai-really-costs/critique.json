@@ -1,68 +1,74 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 8,
-    "pacing": 9,
+    "clarity": 7,
+    "pacing": 10,
     "flow": 10,
     "arabic": 10,
     "value": 10
   },
-  "minimum": 8,
-  "verdict": "A tight, well-sourced, natural-sounding script. Fix the ambiguous credits line, add two pauses, unpack 10-20-70 and Workspace, and clear the unresolved «DRAFT VIEW» note before Wissam records.",
+  "minimum": 7,
+  "verdict": "A strong, well-signposted and properly sourced episode; break up the four sentences that stack dates and percentages, and make sure Wissam's draft view is confirmed before we record.",
   "defects": [
     {
       "axis": "clarity",
       "severity": "major",
       "rule": "A sentence carrying three or more figures",
-      "quote": "It calls their pattern 10-20-70."
+      "quote": "In early 2025, Gartner predicted that through 2026, organisations would abandon 60 per cent"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Product name a non-specialist may not know, unexplained",
-      "quote": "it folded its Gemini AI into Workspace plans"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "In September 2025, it said over 95 per cent of Abu Dhabi's more than 30,000"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Pronoun whose referent could be two different things",
-      "quote": "For them, a quarter or more of it expires"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "In 2024, Gartner predicted [Pause] at least 30 per cent"
     },
     {
-      "axis": "pacing",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Most companies do not buy them; they rent them in the cloud"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "In January 2026, Gartner also predicted that by 2030, AI customer service will cost"
     },
     {
-      "axis": "pacing",
-      "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "About 20 per cent goes on data and technology."
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "A sentence over 25 words",
+      "quote": "had completed AI training, and every government entity had a Chief Data and AI Officer"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "A sentence over 25 words",
+      "quote": "would be abandoned after the proof of concept by the end of 2025"
     }
   ],
   "worst_three": [
     {
-      "where": "For them, a quarter or",
-      "problem": "The listener cannot tell whether 'it' means the whole agent budget or just the credits, so the expiry warning, which the finance-chief questions later depend on, is unclear.",
-      "fix": "Replace with: 'And 63 per cent had a big share of that budget locked into prepaid credits. [Pause] For those firms, a quarter or more of those credits expire by early 2027.'"
+      "where": "In September 2025, it said",
+      "problem": "The listener gets a date, a percentage, a headcount and a second fact in one 35-word breath and loses the 95 per cent.",
+      "fix": "Split it into three sentences: 'In September 2025, the department gave an update. More than 95 per cent of Abu Dhabi's government employees had completed AI training. That is out of more than 30,000 staff, and every government entity now has a Chief Data and AI Officer.'"
     },
     {
-      "where": "Most AI runs on GPUs.",
-      "problem": "About 65 words run unbroken from the McKinsey sentence, through the section change and the GPU definition, so the new 'fuel' idea arrives while the listener is still processing the last one.",
-      "fix": "Insert [Pause] after 'Next, the fuel: the computing power underneath.' and again after 'specialised chips that do the heavy maths.', so it reads '...heavy maths. [Pause] Most companies do not buy them; they rent them in the cloud, meaning from a provider's data centres.'"
+      "where": "In early 2025, Gartner predicted",
+      "problem": "Two years and a percentage arrive together, so the ear cannot tell which year the 60 per cent belongs to.",
+      "fix": "Rewrite as: 'Gartner made a prediction in early 2025. [Pause] Organisations will abandon 60 per cent of AI projects that lack AI-ready data. Gartner says that holds through 2026.'"
     },
     {
-      "where": "It calls their pattern 10-20-70.",
-      "problem": "Three numbers in a row sound like one number or a code, and the run of about 61 words without a pause makes the BCG split hard to hold on to.",
-      "fix": "Rewrite as: 'BCG, the Boston Consulting Group, studies what top AI performers do differently. [Pause] It calls their pattern the ten-twenty-seventy rule. Here is what that means. About 10 per cent of the effort goes on algorithms, the AI itself. [Pause] About 20 per cent goes on data and technology. [Pause] And 70 per cent goes on people, processes and culture.' Also gloss Workspace: 'Workspace, Google's office suite of Gmail, Docs and Sheets.'"
+      "where": "In 2024, Gartner predicted [Pause]",
+      "problem": "Two years, a percentage and a new term all land in one 26-word sentence, so the end date gets lost.",
+      "fix": "Rewrite as: 'Back in 2024, Gartner made a prediction. [Pause] At least 30 per cent of generative AI projects would be dropped after the proof of concept, the small trial run. Gartner's deadline for that was the end of 2025.' Then do the same with the 2030 customer-service sentence: 'Gartner looked ahead to 2030. [Pause] It predicts AI customer service will then cost more than 3 dollars per resolved case.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 8,
-      "pacing": 9,
+      "clarity": 7,
+      "pacing": 10,
       "flow": 10,
       "arabic": 10,
       "value": 10
@@ -70,5 +76,5 @@
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 7
+  "before_edits_minimum": 8
 }

@@ -4,52 +4,46 @@
     "clarity": 9,
     "pacing": 10,
     "flow": 10,
-    "arabic": 10,
-    "value": 9
+    "arabic": 9,
+    "value": 10
   },
   "minimum": 9,
-  "verdict": "Clean, well-paced and well-sourced; fix the two places where the host's voice slips into the reported facts, then confirm the draft view before recording.",
+  "verdict": "Tight, well-sourced and easy to follow. Fix the hollow Microsoft caveat and explain the NIST profile. Then confirm the draft view with the founder before recording, because the bracketed note shows it is not yet approved.",
   "defects": [
     {
-      "axis": "value",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "Presenter view mixed into reported facts, unlabelled",
-      "quote": "A fair follow-up: what happens in abnormal ones?"
+      "rule": "Unfamiliar technical name with no few-word explanation",
+      "quote": "A Generative AI Profile followed in July 2024."
     },
     {
-      "axis": "value",
+      "axis": "arabic",
       "severity": "major",
-      "rule": "Imperative recommendation on legal/contract matters outside labelled view",
-      "quote": "So ask which type, and for what period."
+      "rule": "Sentence sounds odd to a native speaker",
+      "quote": "That wording covers normal operations."
     },
     {
       "axis": "clarity",
       "severity": "minor",
-      "rule": "Abbreviation that does not work aloud",
-      "quote": "agreements need QCB approval before signing"
-    },
-    {
-      "axis": "clarity",
-      "severity": "minor",
-      "rule": "Abbreviation that does not work aloud",
-      "quote": "for ChatGPT Enterprise and Edu"
+      "rule": "Sentence over 25 words with written-style parentheticals",
+      "quote": "In the Dubai International Financial Centre, or DIFC, a financial free zone, its data protection rules say"
     }
   ],
   "worst_three": [
     {
-      "where": "A fair follow-up: what happens",
-      "problem": "Right after quoting Microsoft, the host's own scepticism lands as if it were part of the reported facts, outside the labelled Wissam's view.",
-      "fix": "Cut the line, or attribute it: \"Microsoft's statement does not say what happens outside normal operations.\""
+      "where": "That wording covers normal operations.",
+      "problem": "The line just repeats the quote, so the listener senses a caveat but never hears what it is, and may wonder if something was cut.",
+      "fix": "Replace with: \"So the promise is tied to normal operations. It may not hold during outages or emergencies, and buyers can ask what happens then.\""
     },
     {
-      "where": "So ask which type, and",
-      "problem": "Moments after the disclaimer saying the episode does not tell anyone what to sign, the host gives direct contracting instructions, which undercuts the disclaimer.",
-      "fix": "Reword as reported information: \"The AICPA's distinction means the type and the period covered both matter.\" Do the same for \"Ask to see it.\": \"Buyers can request that document.\""
+      "where": "A Generative AI Profile followed",
+      "problem": "A non-specialist cannot tell what a 'profile' is, so the NIST beat ends on an unexplained name.",
+      "fix": "Rewrite as: \"In July 2024, NIST added a companion guide for generative AI, the kind of AI that writes text and images. It calls this its Generative AI Profile.\""
     },
     {
-      "where": "need QCB approval before signing",
-      "problem": "A listener hears a three-letter acronym that was only spoken in full several minutes earlier.",
-      "fix": "Say \"need approval from Qatar Central Bank before signing.\" Also replace \"Edu\" with \"Education\"."
+      "where": "In the Dubai International Financial",
+      "problem": "A 29-word sentence with stacked asides and a dangling 'its' makes the listener lose track of who says what before the point arrives.",
+      "fix": "Split it: \"The Dubai International Financial Centre, or DIFC, is a financial free zone. Under its data protection rules, a misleading claim about a certificate can count as an unfair or deceptive practice.\""
     }
   ],
   "samples": [
@@ -58,11 +52,11 @@
       "clarity": 9,
       "pacing": 10,
       "flow": 10,
-      "arabic": 10,
-      "value": 9
+      "arabic": 9,
+      "value": 10
     }
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 8
+  "before_edits_minimum": 9
 }

@@ -8,42 +8,42 @@
     "value": 9
   },
   "minimum": 9,
-  "verdict": "A clear, well-sourced and well-signposted script. Add one pause in the intro, give the definitions segment a Gulf angle, and take the editorial nudge out of the Microsoft facts, then record.",
+  "verdict": "A clear, well-sourced and well-signposted episode that is ready to record once two long unbroken stretches get pauses and the region timeline gets one line explaining why it matters.",
   "defects": [
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "One note first. This episode describes what published rules"
+      "quote": "Saudi Arabia works differently, and its rules are moving."
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot"
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "A story with no regional-lens beat for the Gulf",
-      "quote": "The OECD sorts these rules into three types."
-    },
-    {
-      "axis": "value",
-      "severity": "major",
-      "rule": "Presenter mixes an unlabelled view into reported facts",
-      "quote": "\"under normal operations\". Note that phrase."
+      "rule": "Story only reads the source with no analysis",
+      "quote": "Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai."
     }
   ],
   "worst_three": [
     {
-      "where": "One note first. This episode",
-      "problem": "From 'Hi everyone' through the disclaimer to 'First, three words…' there are about 67 spoken words with no [Pause]. The intro, the legal note and the first signpost run together as one block, and the listener loses the moment the episode really starts.",
-      "fix": "Put a [Pause] after '…Türkiye and Africa.' and keep the [Pause] before the section card. The intro, the disclaimer and 'First, three words people use as if they meant the same thing.' then land as three separate beats."
+      "where": "Saudi Arabia works differently, and",
+      "problem": "About 74 words of conditions, authorities and law firms arrive in one unbroken run, so a phone listener loses the thread before the draft-rule turn.",
+      "fix": "Insert [Pause] after 'the Personal Data Protection Law allows transfers abroad under conditions.' and a second [Pause] after 'as judged by SDAIA, the Saudi data and AI authority.' Each block then stays under 40 words."
     },
     {
-      "where": "The OECD sorts these rules",
-      "problem": "The definitions segment is all OECD and IBM global framing. It never says why these three words matter to a Gulf buyer, so a Gulf listener hears a lecture rather than news about their market.",
-      "fix": "Before the shorthand, add one regional beat, attributed to the episode's existing sources. For example: 'For a Gulf buyer, this matters because the UAE and Qatar rules coming up are localisation rules, not just residency promises, and a vendor brochure usually only talks about residency.'"
+      "where": "Microsoft, in October 2025,",
+      "problem": "The Microsoft announcement and the Anthropic setting run together for about 62 words with no breath, so the switch to a different vendor blurs.",
+      "fix": "Insert [Pause] after 'Our sources do not confirm that it has gone live.' Then open the next block with 'Other vendors use different switches.' so the new vendor starts after a clear break."
     },
     {
-      "where": "Note that phrase.",
-      "problem": "'Note that phrase' is the presenter signalling suspicion inside a reported fact about Microsoft, with no 'Wissam's view' label. The listener can't tell whether it is analysis or editorialising.",
-      "fix": "Replace it with a neutral, explanatory analysis line: 'That qualifier means the commitment covers normal operations; Microsoft's terms describe what may differ outside them.' Or move the scepticism into the labelled Wissam's-view segment."
+      "where": "Oracle lists four Gulf regions",
+      "problem": "The timeline is a list of launch dates with no line telling the listener what it means for a Gulf buyer, so the segment just reads the source.",
+      "fix": "After 'Our sources do not confirm either launch.' add one analysis line, for example: 'For a buyer, that matters. A region on this list tells you where data can be stored. It does not tell you where the model runs, so the questions in the next section still apply.'"
     }
   ],
   "samples": [
@@ -58,5 +58,5 @@
   ],
   "stable": true,
   "language": "en",
-  "first_draft_minimum": 5
+  "before_edits_minimum": 9
 }
