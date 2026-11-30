@@ -430,7 +430,9 @@ def chunk_text(text: str, max_chars: int) -> list[str]:
 
 
 # ── Shot markers (config/visual_standard.md) ─────────────────────────────────
-SHOT_KINDS = ("source", "number", "title", "stock", "photo", "generated", "motion")   # motion: the house tech animation, no search (2026-11-28)   # photo/generated: 2026-11-20
+# motion: the house tech animation, no search (2026-11-28); photo/generated: 2026-11-20;
+# timeline/map: an explainer chart from reviewed/<week>/charts.yaml, payload = the chart's id (2026-11-30)
+SHOT_KINDS = ("source", "number", "title", "stock", "photo", "generated", "motion", "timeline", "map")
 
 
 @dataclass

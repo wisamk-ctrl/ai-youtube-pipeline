@@ -167,13 +167,23 @@ def _items(out: Path) -> list[NewsItem]:
     return [NewsItem.from_dict(d) for d in json.loads(p.read_text(encoding="utf-8"))] if p.exists() else []
 
 
+def _charts(out: Path) -> tuple[dict, str]:
+    """(the week's explainer charts, the error when reviewed/<week>/charts.yaml is wrong)."""
+    from pipeline.post.charts import ChartError, charts_path, load_charts
+    try:
+        return load_charts(charts_path(out)), ""
+    except ChartError as exc:
+        log.warning("Charts: %s", exc)
+        return {}, str(exc)
+
+
 def _directed(cfg: dict, out: Path, script: str) -> str:
     """The script with shot markers: as written if it has them, otherwise through the director pass."""
     from pipeline.script_format import is_directed
     if is_directed(script):
         return script
     from pipeline.scripting.director import direct
-    directed = direct(script, _items(out), cfg)
+    directed = direct(script, _items(out), cfg, charts=_charts(out)[0])
     (out / "script.md").write_text(directed.rstrip("\n") + "\n", encoding="utf-8")
     return directed
 
@@ -189,13 +199,16 @@ def _shotlist(cfg: dict, out: Path, script: str, duration: float, srt: Path | No
                          corner=bool(v.get("corner", {}).get("enabled", False)),
                          face_mode=str(v.get("face_mode", "normal")),
                          face_keep=float(v.get("face_keep_seconds", 8)), hide=hides,
-                         face_only=face_only)
+                         face_only=face_only, chart_min=float(v.get("chart_min_seconds", 6)),
+                         chart_max=float(v.get("chart_max_seconds", 10)))
     report = visuals.lint(shots, v)
     from pipeline.post import photos              # variety + generated clips (founder 2026-11-20)
     from pipeline.post.visual_assets import own_clips
     from pipeline.script_format import extract_shots
     marks = extract_shots(script)
-    report["warnings"] = list(report.get("warnings", [])) + photos.variety_notes(marks)
+    from pipeline.post.charts import marker_problems
+    report["warnings"] = list(report.get("warnings", [])) + photos.variety_notes(marks) + \
+        marker_problems(marks, *_charts(out))
     titles = {i.id: f"{i.source}: {i.title[:90]}" for i in _items(out)}
     md = visuals.shotlist_md(shots, report, estimated=srt is None, titles=titles)
     pack = photos.generation_pack(marks, own_clips(out))
@@ -363,7 +376,7 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         with TIMER.stage("edited cut"):
             base = edit.compose(video, shots, clips, cfg, out,
                                 sections=section_times(script, result["srt"], cfg["scripting"]["words_per_minute"]))
-        skip = [(s.start, s.end) for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title", "source")]
+        skip = [(s.start, s.end) for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title", "source", "timeline", "map")]
         accents = [s.start for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title") and s.start > 1.0]
         _check_length("edited cut", base, edit.duration(video))
     brk = _breaking(out)

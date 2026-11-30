@@ -26,6 +26,7 @@ Glows, particles, circuit lines, gradient backgrounds, drop shadows, generated f
 a serif headline face, red, green, cream.
 
 ## Where it lives
-`pipeline/post/visual_assets.py` holds the tokens; cards, overlays, thumbnail, end card and Shorts read
-them. `sting/film.js` carries the same values. `scripts/brand_assets.py assets/brand` rebuilds the logo
+`pipeline/post/theme.py` holds the tokens (`HOUSE`); `pipeline/post/visual_assets.py` re-exports them for the
+cards, overlays, thumbnail, end card and Shorts, and the explainer charts take the theme directly. A second palette
+(for example an explainer-series identity) is a `config/themes/<name>.yaml` switched on with `visuals.theme`. `sting/film.js` carries the same values. `scripts/brand_assets.py assets/brand` rebuilds the logo
 and banners. Fonts are in `assets/fonts/` (all under the Open Font License).

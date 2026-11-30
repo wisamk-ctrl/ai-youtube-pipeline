@@ -69,8 +69,9 @@ Each shot comes as a note followed by ONE frame from the finished video. The not
 kind, what the editor asked for, and the line spoken under it. Captions burned into the bottom of the frame show
 the spoken words.
 
-Kinds: `face` is the presenter (a digital twin; always fine). `number`, `title` and `source` are the show's own
-cards (violet, white and gold): their figures and words are ours. `stock`, `photo`, `generated` and `motion` are
+Kinds: `face` is the presenter (a digital twin; always fine). `number`, `title`, `source`, `timeline` and `map`
+are the show's own cards (violet, white and gold): their figures and words are ours. A `timeline` (dated events on
+an axis) or a `map` (boxes joined by labelled lines) is our own explainer chart, never an invented_chart. `stock`, `photo`, `generated` and `motion` are
 footage or pictures chosen to sit under the line.
 
 Problems to report:
@@ -122,7 +123,7 @@ def too_short(recs: list[dict[str, Any]], minimum: float) -> list[dict[str, Any]
              "severity": "minor", "confidence": 1.0, "seen": ""} for r in recs if r["seconds"] < minimum - 0.05]   # 2.99 s is 3 s
 
 
-CARDS = ("number", "title", "source")
+CARDS = ("number", "title", "source", "timeline", "map")   # charts build in: looked at once built
 
 
 def frame_times(recs: list[dict[str, Any]], sting: tuple[float, float] | None) -> list[tuple[int, float]]:

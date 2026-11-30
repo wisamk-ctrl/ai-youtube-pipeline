@@ -21,7 +21,7 @@ from pipeline.script_format import count_spoken_words, extract_shots
 @dataclass
 class Shot:
     mode: str            # face | visual | corner
-    kind: str            # "" | source | number | title | stock
+    kind: str            # "" | source | number | title | stock | photo | generated | motion | timeline | map
     payload: str
     start: float
     end: float
@@ -64,11 +64,12 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
          corner: bool = True, face_mode: str = "normal", face_keep: float = 8.0,
          hide: list[tuple[float, float]] | None = None,
          face_only: list[tuple[float, float]] | None = None, card_max: float = 5.0,
-         card_min: float = 3.0) -> list[Shot]:
+         card_min: float = 3.0, chart_min: float = 6.0, chart_max: float = 10.0) -> list[Shot]:
     """Shot timeline for the edit.
 
     A source, number or title card stays on screen at most `card_max` seconds; the rest of its shot
-    continues with a house tech animation (`_cap_cards`).
+    continues with a house tech animation (`_cap_cards`). A chart (timeline or map, charts.yaml) builds in over a few
+    seconds, so it holds at least `chart_min` and at most `chart_max` seconds, and is never cut into parts.
 
     `corner=False` (visuals.corner.enabled off) renders every corner shot as a full-screen visual.
     `face_mode="minimal"` keeps the presenter's face only for the opening and the sign-off (each at
@@ -124,8 +125,8 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
     # picture of the same subject (W46-en held single shots for 20–30 s). With the corner layout on,
     # a long visual still switches to it halfway instead.
     out: list[Shot] = []
-    for s in _cap_cards(merged, card_max, min_shot):
-        if s.mode == "visual" and s.seconds > max_visual:
+    for s in _cap_cards(merged, card_max, min_shot, chart_max):
+        if s.mode == "visual" and s.seconds > max_visual and s.kind not in CHARTS:
             if corner:
                 mid = s.start + s.seconds / 2
                 out.append(Shot("visual", s.kind, s.payload, s.start, mid, s.notes + ["split: long visual"]))
@@ -138,10 +139,10 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
                                 s.notes + ["split: long visual"] if k == 0 else [f"split: part {k + 1} of a long visual"]))
         else:
             out.append(s)
-    out = _hold_cards(out, card_min, min_shot)
+    out = _hold_cards(out, card_min, min_shot, chart_min)
     if face_only is not None:
         cut = _only_faces(out, [(max(0.0, a), min(duration, b)) for a, b in face_only if b > a], min_shot)
-        return _hold_cards(cut, card_min, min_shot)       # a face clip may have cut into a card: hold it again
+        return _hold_cards(cut, card_min, min_shot, chart_min)       # a face clip may have cut into a card: hold it again
     return _less_face(out, face_mode, face_keep, hide or [])
 
 
@@ -158,26 +159,29 @@ HOUSE_EXTRA = ["glowing fiber optic cables, macro",
                "server room corridor, slow walk"]
 
 
-CARDS = ("source", "number", "title")
+CHARTS = ("timeline", "map")                 # charts.yaml explainer charts (2026-11-30)
+CARDS = ("source", "number", "title") + CHARTS
 
 
-def _hold_cards(shots: list[Shot], card_min: float, min_shot: float) -> list[Shot]:
+def _hold_cards(shots: list[Shot], card_min: float, min_shot: float, chart_min: float | None = None) -> list[Shot]:
     """A card stays long enough to read. W46-en: the faster pace left number and title cards on screen for
     one or two seconds, and two number cards were dropped as slivers. A card shorter than `card_min`
     takes the time from the footage after it, then before it; and, when cards stand on both sides
     (W48-en: "The week in three points" for 1.9 s between two long title cards), from a neighbouring card
-    that can spare it and still be read itself."""
+    that can spare it and still be read itself. A chart needs `chart_min` (its build-in alone takes ~3 s)."""
+    def least(x: Shot) -> float:
+        return chart_min if chart_min is not None and x.kind in CHARTS else card_min
     for i, s in enumerate(shots):
-        if s.mode == "face" or s.kind not in CARDS or s.seconds >= card_min:
+        if s.mode == "face" or s.kind not in CARDS or s.seconds >= least(s):
             continue
         nxt = shots[i + 1] if i + 1 < len(shots) else None
         prev = shots[i - 1] if i else None
         # footage first (it may shrink to min_shot), cards second (they keep card_min)
         for other, from_card in ((nxt, False), (prev, False), (nxt, True), (prev, True)):
-            need = card_min - s.seconds
+            need = least(s) - s.seconds
             if need <= 0.01 or other is None or other.mode == "face" or (other.kind in CARDS) != from_card:
                 continue
-            take = min(need, max(0.0, other.seconds - (card_min if from_card else min_shot)))
+            take = min(need, max(0.0, other.seconds - (least(other) if from_card else min_shot)))
             if take <= 0:
                 continue
             if other is nxt:
@@ -189,7 +193,7 @@ def _hold_cards(shots: list[Shot], card_min: float, min_shot: float) -> list[Sho
     return shots
 
 
-def _cap_cards(shots: list[Shot], card_max: float, min_shot: float) -> list[Shot]:
+def _cap_cards(shots: list[Shot], card_max: float, min_shot: float, chart_max: float | None = None) -> list[Shot]:
     """A card longer than `card_max` (plus a shot's worth of slack) holds for `card_max`, then the
     shot continues with a house tech animation, taken from the far end of the pool so it does not
     repeat the minimal-face rotation."""
@@ -197,9 +201,10 @@ def _cap_cards(shots: list[Shot], card_max: float, min_shot: float) -> list[Shot
     pool = HOUSE_STOCK + HOUSE_EXTRA
     out: list[Shot] = []
     for s in shots:
-        if s.mode != "face" and s.kind in ("source", "number", "title") and s.seconds > card_max + min_shot:
-            cut = s.start + card_max
-            out += [Shot(s.mode, s.kind, s.payload, s.start, cut, s.notes + [f"card held {card_max:g}s"]),
+        cap = (chart_max if chart_max is not None else card_max) if s.kind in CHARTS else card_max
+        if s.mode != "face" and s.kind in CARDS and s.seconds > cap + min_shot:
+            cut = s.start + cap
+            out += [Shot(s.mode, s.kind, s.payload, s.start, cut, s.notes + [f"card held {cap:g}s"]),
                     Shot(s.mode, "motion", "house animation", cut, s.end, ["after a card: house animation"])]
             # 2026-11-29: this used to be a stock search, which put a hooded figure and a green "matrix" clip
             # after W48-en's cards; the house animation is ours and never off-topic.
@@ -321,11 +326,18 @@ def lint(shots: list[Shot], std: dict[str, Any] | None = None) -> dict[str, Any]
     for s in shots:
         if s.mode == "face" and s.seconds > max_face:
             warnings.append(f"{s.seconds:.0f}s face stretch at {s.start:.0f}s (max {max_face}s)")
-        if s.mode != "face" and s.seconds > max_visual:
+        if s.mode != "face" and s.seconds > max_visual and s.kind not in CHARTS:
             warnings.append(f"{s.seconds:.0f}s {s.kind} shot at {s.start:.0f}s (max {max_visual}s; the clip will loop or hold)")
         if s.kind in ("source", "number", "title") and s.seconds > std.get("max_card_seconds", 5) + 1.5:
             warnings.append(f"{s.seconds:.0f}s {s.kind} card at {s.start:.0f}s (max {std.get('max_card_seconds', 5)}s still)")
-    kinds = {k: sum(1 for s in shots if s.kind == k) for k in ("source", "number", "title", "stock", "photo", "generated", "motion")}
+        if s.mode != "face" and s.kind in CHARTS:
+            lo_c, hi_c = std.get("chart_min_seconds", 6), std.get("chart_max_seconds", 10)
+            if s.seconds < lo_c - 0.05:
+                warnings.append(f"{s.seconds:.1f}s {s.kind} chart at {s.start:.0f}s (needs {lo_c}s to be read)")
+            elif s.seconds > hi_c + 1.5:
+                warnings.append(f"{s.seconds:.0f}s {s.kind} chart at {s.start:.0f}s (max {hi_c}s)")
+    kinds = {k: sum(1 for s in shots if s.kind == k) for k in ("source", "number", "title", "stock", "photo", "generated", "motion",
+                                                                   "timeline", "map")}
     return {"face_share": round(share, 3), "shots": len(shots), "kinds": kinds,
             "corner": sum(1 for s in shots if s.mode == "corner"), "warnings": warnings}
 

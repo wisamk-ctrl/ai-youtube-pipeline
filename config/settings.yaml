@@ -342,6 +342,9 @@ visuals:
   min_shot_seconds: 3.0       # a shorter shot joins the one before it (founder 2026-11-29: "some animations show for a few seconds only")
   max_visual_seconds: 9       # a longer visual is cut into parts, each a new clip of the same subject (W46-en)
   max_card_seconds: 11        # a source, number or title card may hold this long (W46-en: at 5 the rest went to filler footage)
+  chart_min_seconds: 6        # a timeline or map chart (reviewed/<week>/charts.yaml) builds in for ~3 s, then must be read
+  chart_max_seconds: 10       # ...and holds at most this long; it is never cut into parts like long footage
+  # theme: house              # the visual tokens (pipeline/post/theme.py); another name loads config/themes/<name>.yaml
   stock:
     providers: [pixabay, pexels]   # first with a key wins: PIXABAY_API_KEY, PEXELS_API_KEY
     # Clips rejected by eye in a review; never picked again. stock_used.json in each week's output names

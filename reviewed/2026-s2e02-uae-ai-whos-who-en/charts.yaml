@@ -8,74 +8,65 @@ maps:
   who_chairs_what:
     title: "Who chairs what (November 2026)"
     nodes:
-      - {id: tahnoon, label: "Sheikh Tahnoon bin Zayed", role: "Deputy Ruler of Abu Dhabi"}            # fact 50
-      - {id: khaled, label: "Sheikh Khaled bin Mohamed", role: "Crown Prince of Abu Dhabi"}            # fact 51
-      - {id: khaldoon, label: "Khaldoon Al Mubarak", role: "Mubadala MD and Group CEO"}                # fact 54
-      - {id: peng, label: "Peng Xiao", role: "G42 Group CEO"}                                          # fact 58
-      - {id: aiatc, label: "AIATC", role: "Abu Dhabi's AI council"}                                    # facts 6, 53
-      - {id: g42, label: "G42", role: "AI builder and operator"}                                       # facts 9, 20
-      - {id: mgx, label: "MGX", role: "AI investment firm"}                                            # fact 21
-      - {id: mubadala, label: "Mubadala", role: "State investment fund"}                               # fact 23
-      - {id: mbzuai, label: "MBZUAI", role: "AI university"}                                           # fact 30
-      - {id: atrc, label: "ATRC", role: "Research council (TII)"}                                      # facts 27, 28
+      - {id: tahnoon, label: "Sheikh Tahnoon bin Zayed", role: "Deputy Ruler of Abu Dhabi", kind: person}   # fact 50
+      - {id: khaled, label: "Sheikh Khaled bin Mohamed", role: "Crown Prince of Abu Dhabi", kind: person}   # fact 51
+      - {id: aiatc, label: "AIATC", role: "Abu Dhabi's AI council"}                                         # facts 6, 53
+      - {id: g42, label: "G42", role: "AI builder and operator"}                                            # facts 9, 20
+      - {id: mgx, label: "MGX", role: "AI investment firm"}                                                 # fact 21
+      - {id: atrc, label: "ATRC", role: "Research council (TII)"}                                           # facts 27, 28
     edges:
-      - {from: tahnoon, to: aiatc, label: "chairs"}                    # facts 7, 52, 53
-      - {from: tahnoon, to: g42, label: "chairs"}                      # facts 10, 50
-      - {from: tahnoon, to: mgx, label: "chairs"}                      # facts 22, 57
-      - {from: khaled, to: aiatc, label: "vice chairman"}              # facts 51, 52
-      - {from: khaled, to: atrc, label: "chairs"}                      # fact 27
-      - {from: khaldoon, to: aiatc, label: "secretary general"}        # fact 52
-      - {from: khaldoon, to: mgx, label: "vice-chair"}                 # facts 22, 57
-      - {from: khaldoon, to: g42, label: "board member"}               # facts 10, 54
-      - {from: khaldoon, to: mbzuai, label: "chairs trustees"}         # facts 8, 54
-      - {from: khaldoon, to: mubadala, label: "MD and Group CEO"}      # fact 54
-      - {from: peng, to: g42, label: "group CEO"}                      # facts 10, 58
-      - {from: peng, to: aiatc, label: "member"}                       # facts 52, 58
-      - {from: peng, to: mgx, label: "board member"}                   # fact 57
-      - {from: peng, to: mbzuai, label: "trustee"}                     # fact 58
-
+      - {from: tahnoon, to: g42, label: "chairs"}             # facts 10, 50
+      - {from: tahnoon, to: aiatc, label: "chairs"}           # facts 7, 52, 53
+      - {from: tahnoon, to: mgx, label: "chairs"}             # facts 22, 57
+      - {from: khaled, to: atrc, label: "chairs"}             # fact 27
+  who_runs_it:
+    title: "Who runs it day to day (November 2026)"
+    nodes:
+      - {id: khaldoon, label: "Khaldoon Al Mubarak", role: "Mubadala MD and Group CEO", kind: person}   # fact 54
+      - {id: peng, label: "Peng Xiao", role: "G42 Group CEO", kind: person}                             # fact 58
+      - {id: aiatc, label: "AIATC", role: "Abu Dhabi's AI council"}                                     # facts 6, 53
+      - {id: mbzuai, label: "MBZUAI", role: "AI university"}                                            # fact 30
+      - {id: g42, label: "G42", role: "AI builder and operator"}                                        # facts 9, 20
+      - {id: mgx, label: "MGX", role: "AI investment firm"}                                             # fact 21
+    edges:
+      - {from: khaldoon, to: aiatc, label: "secretary general"}   # fact 52
+      - {from: khaldoon, to: mbzuai, label: "chairs trustees"}    # facts 8, 54
+      - {from: khaldoon, to: mgx, label: "vice-chair"}            # facts 22, 57
+      - {from: peng, to: g42, label: "group CEO"}                 # facts 10, 58
   g42_family:
     title: "G42: who owns it, what it owns"
     nodes:
-      - {id: g42, label: "G42", role: "Abu Dhabi AI group"}                       # facts 9, 20
       - {id: mubadala, label: "Mubadala", role: "State investor"}                  # facts 10, 54
       - {id: microsoft, label: "Microsoft", role: "Minority shareholder"}          # facts 10, 37
       - {id: silverlake, label: "Silver Lake", role: "US tech investor"}           # facts 10, 18
+      - {id: g42, label: "G42", role: "Abu Dhabi AI group"}                        # facts 9, 20
       - {id: core42, label: "Core42", role: "Sovereign cloud and compute"}         # facts 11, 68
       - {id: khazna, label: "Khazna", role: "Data centres"}                        # fact 18
       - {id: inception42, label: "Inception42", role: "AI models and agents"}      # facts 13, 71
       - {id: presight, label: "Presight", role: "Analytics, ADX-listed"}           # facts 15, 16
-      - {id: mgx, label: "MGX", role: "AI investment firm"}                        # fact 21
-      - {id: stargate, label: "Stargate UAE", role: "1GW cluster, due 2026"}       # facts 46, 66
     edges:
-      - {from: mubadala, to: g42, label: "investor (since Nov 2020)"}   # facts 10, 54
-      - {from: microsoft, to: g42, label: "minority stake (2024)"}      # facts 10, 37
-      - {from: silverlake, to: g42, label: "investor"}                  # fact 10
-      - {from: g42, to: core42, label: "owns"}                          # facts 11, 68
-      - {from: g42, to: khazna, label: "subsidiary"}                    # fact 18
-      - {from: mgx, to: khazna, label: "shareholder"}                   # facts 18, 62
-      - {from: silverlake, to: khazna, label: "shareholder"}            # fact 18
-      - {from: g42, to: inception42, label: "subsidiary"}               # fact 71
-      - {from: g42, to: presight, label: "owns ~68.5% (Sep 2025)"}      # fact 16
-      - {from: g42, to: mgx, label: "co-founder"}                       # fact 21
-      - {from: mubadala, to: mgx, label: "co-founder"}                  # fact 21
-      - {from: khazna, to: stargate, label: "builds"}                   # facts 46, 66
+      - {from: mubadala, to: g42, label: "investor"}          # facts 10, 54
+      - {from: microsoft, to: g42, label: "minority stake"}   # facts 10, 37
+      - {from: silverlake, to: g42, label: "investor"}        # fact 10
+      - {from: g42, to: core42, label: "owns"}                # facts 11, 68
+      - {from: g42, to: khazna, label: "subsidiary"}                # fact 18
+      - {from: g42, to: inception42, label: "subsidiary"}           # fact 71
+      - {from: g42, to: presight, label: "owns about 68.5%"}  # fact 16
 
 timelines:
   building_the_system:
     title: "Building the system, 2017 to 2024"
     events:
-      - {when: "2017-10", label: "Minister of State for AI appointed", lane: "Federal"}             # fact 1
-      - {when: "2017-10", label: "National AI Strategy 2031 announced", lane: "Federal"}            # fact 3
+      - {when: "2017-10", label: "AI minister appointed; AI Strategy 2031 announced", lane: "Government"}  # facts 1, 3
       - {when: "2018", label: "G42 founded (per Fortune)", lane: "G42"}                             # fact 9
       - {when: "2019", label: "MBZUAI established in Masdar City", lane: "Research"}               # fact 30
       - {when: "2020", label: "ATRC set up", lane: "Research"}                                      # fact 27
       - {when: "2020-11", label: "Mubadala invests in G42", lane: "Money"}                          # fact 54
       - {when: "2023-03", label: "Presight lists on ADX", lane: "G42"}                              # fact 15
-      - {when: "2023-06", label: "Dubai Centre for AI launched", lane: "Dubai"}                     # fact 33
+      - {when: "2023-06", label: "Dubai Centre for AI launched", lane: "Government"}                     # fact 33
       - {when: "2023-10", label: "Core42 formed from three G42 units", lane: "G42"}                 # fact 11
       - {when: "2023-11", label: "AI71 launched to sell Falcon", lane: "Research"}                  # fact 29
-      - {when: "2024-01", label: "AIATC created by law", lane: "Abu Dhabi council"}                 # fact 6
+      - {when: "2024-01", label: "AIATC created by law", lane: "Government"}                 # fact 6
       - {when: "2024-03", label: "MGX launched (Mubadala + G42)", lane: "Money"}                    # fact 21
 
   what_they_did_next:
@@ -83,13 +74,13 @@ timelines:
     events:
       - {when: "2024-04", label: "Microsoft invests USD 1.5B in G42 (completed)", lane: "US partners"}        # fact 37
       - {when: "2024-09", label: "AI Infrastructure Partnership set up", lane: "Money"}                       # fact 24
-      - {when: "2025-02", label: "AIATC enlarged", lane: "Abu Dhabi council"}                                # fact 52
+      - {when: "2025-02", label: "AIATC enlarged", lane: "Government"}                                # fact 52
       - {when: "2025-05", label: "5GW campus + Stargate UAE (announced)", lane: "US partners"}                # facts 44, 46
-      - {when: "2025-05", label: "TII releases Falcon Arabic and Falcon-H1", lane: "Research"}                # fact 74
+      - {when: "2025-05", label: "TII releases Falcon Arabic and Falcon-H1", lane: "G42 and research"}                # fact 74
       - {when: "2025-05", label: "MGX joins France AI campus JV (announced)", lane: "Money"}                  # fact 60
-      - {when: "2025-09", label: "MBZUAI and G42 release K2 Think", lane: "Research"}                        # fact 76
-      - {when: "2025-10", label: "Khaldoon Al Mubarak named AIATC secretary general", lane: "Abu Dhabi council"}  # fact 52
+      - {when: "2025-09", label: "MBZUAI and G42 release K2 Think", lane: "G42 and research"}                        # fact 76
+      - {when: "2025-10", label: "Khaldoon Al Mubarak named AIATC secretary general", lane: "Government"}  # fact 52
       - {when: "2025-11", label: "US approves chip sales to G42", lane: "US partners"}                       # fact 43
       - {when: "2026-07", label: "Aligned deal closes, ~USD 40B (completed)", lane: "Money"}                 # fact 25
       - {when: "2026-07", label: "UAE moved to US export group A:5", lane: "US partners"}                     # fact 67
-      - {when: "2026-11", label: "Four Abu Dhabi deals signed with OpenAI", lane: "G42"}                     # fact 72
+      - {when: "2026-11", label: "Four Abu Dhabi deals signed with OpenAI", lane: "G42 and research"}                     # fact 72

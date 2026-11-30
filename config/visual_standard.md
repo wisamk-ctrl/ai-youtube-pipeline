@@ -46,6 +46,9 @@ shot-list check enforces its numbers. Change it here only.
   publisher, the headline and the date. It is the on-screen attribution; never skip it.
 - **Every important figure gets a number card**: the figure counting up, an Arabic label.
 - **A concept or a chapter gets a title card**: a short Arabic phrase, large and calm.
+- **A tangle of dates or of who-owns-whom gets a chart** (founder 2026-11-30): a timeline or a relationship map,
+  drawn from the week's `reviewed/<week>/charts.yaml`, only where the narration is about what the chart shows. It
+  builds in (axis then events; boxes then labelled lines) and stays 6–10 s so it can be read; at most once each.
 - **Cards animate**: a ~1 s intro (the card lifts in, the key line's gold highlight sweeps from the
   right, the source line appears; a number counts up), then a slow push-in that drifts sideways.
   Never a frozen still.
@@ -87,6 +90,8 @@ shot-list check enforces its numbers. Change it here only.
 - `[Visual: stock <English search terms>]` — e.g. `[Visual: stock server racks in a data centre, blue light]`.
 - `[Visual: photo <subject>]` — e.g. `[Visual: photo Dario Amodei]` (licensed Wikimedia Commons photo).
 - `[Visual: generated <English scene>]` — e.g. `[Visual: generated glowing server hall at night, slow dolly]`.
+- `[Visual: timeline <id>]` / `[Visual: map <id>]` — a chart from `reviewed/<week>/charts.yaml`, e.g.
+  `[Visual: map g42-family]`; only ids that file holds (schema in `pipeline/post/charts.py`).
 - `[Corner: <same forms as Visual>]` — that visual with the presenter in the corner circle (full-screen while the circle is off).
 Each marker sits on its own line directly before the sentence where the shot starts. A shot
 lasts until the next shot marker.
@@ -99,4 +104,6 @@ lasts until the next shot marker.
 - An asset that fails to render: the shot becomes a face shot.
 - A source id that is not in the week's items: the shot becomes a title card with the
   section title.
+- A chart id that is not in charts.yaml (or a charts.yaml that fails its check): the shot becomes a house
+  animation, and the shot list says why.
 - Stock credits (photographer and link) are saved with the episode for the description.

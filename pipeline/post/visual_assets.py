@@ -6,6 +6,8 @@ output size and frame rate, a little longer than the shot.
               headline's highlight sweeps, the source line appears), then a drifting push-in
 - number  → the figure counting up with an Arabic label, then the same drifting hold
 - title   → a short Arabic phrase, large, with the same intro and hold
+- timeline, map → an explainer chart from reviewed/<week>/charts.yaml (pipeline/post/charts.py): it builds in
+              over a few seconds (axis then events; nodes then edges), then holds with a gentler drift
 - stock   → Pixabay (PIXABAY_API_KEY) or Pexels (PEXELS_API_KEY) footage for English search terms,
               animations first, muted and cropped to fill; with no key or no result, a generated
               tech animation (a moving network in the brand colours)
@@ -43,13 +45,16 @@ ROOT = Path(__file__).resolve().parents[2]
 # (Sora) for names and headlines, Inter for text, a monospace for sources and dates. Gold marks the
 # show's name and the key figure; everything else is white. No glows, gradients on backgrounds,
 # particles or circuit lines.
-INK, PAPER, RED, STONE = "#2C0F66", "#FFFFFF", "#D9B13B", "#B9A9DD"     # ground, text, gold, quiet text
-DEEP = "#1E0A47"                                                        # a darker violet for label plates
+# The tokens themselves live in pipeline/post/theme.py (one place, so another palette can be dropped in).
+from pipeline.post.theme import HOUSE
+
+INK, PAPER, RED, STONE = HOUSE.ground, HOUSE.text, HOUSE.accent, HOUSE.quiet   # ground, text, gold, quiet text
+DEEP = HOUSE.deep                                                       # a darker violet for label plates
 NAVY, GOLD, SAND = INK, RED, PAPER          # the names the older templates import
 # Gold as foil: a soft metal gradient for the one gold element on a page, flat gold for thin rules.
-FOIL = "linear-gradient(115deg,#F3E2A0 0%,#D9B44A 30%,#B8892B 55%,#E8CD7C 78%,#C79A35 100%)"
-FOIL_TEXT = f"background:{FOIL};-webkit-background-clip:text;background-clip:text;color:transparent"
-DISPLAY, TEXT, MONO = "Display,Kufi,sans-serif", "Sans,Naskh,Kufi,sans-serif", "Mono,Kufi,monospace"
+FOIL = HOUSE.foil
+FOIL_TEXT = HOUSE.foil_text
+DISPLAY, TEXT, MONO = HOUSE.display, HOUSE.body, HOUSE.mono
 
 
 def _font_face(name: str, rel: str) -> str:
@@ -73,17 +78,18 @@ def _fonts() -> str:
     return FONTS
 
 
-def _page(body: str, w: int, h: int, extra_css: str = "", bg: str | None = None, fg: str | None = None) -> str:
+def _page(body: str, w: int, h: int, extra_css: str = "", bg: str | None = None, fg: str | None = None,
+          accent: str | None = None) -> str:
     """A flat page in the brand's colours with the show's wordmark in the top corner."""
-    bg, fg = bg or INK, fg or PAPER
-    dot = INK if bg == RED else RED
+    bg, fg, gold = bg or INK, fg or PAPER, accent or RED
+    dot = INK if bg == gold else gold
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
 body{{background:{bg};color:{fg};font-family:{TEXT}}}
 .grid{{display:none}}
 .tag{{position:absolute;top:{h * 0.055:.0f}px;right:{w * 0.045:.0f}px;font:800 {h * 0.034:.0f}px/1 {DISPLAY};letter-spacing:-.02em}}
 .tag b{{color:{dot}}}
-.tag{{color:{RED}}}
+.tag{{color:{gold}}}
 {extra_css}</style></head><body><div class="grid"></div><div class="tag">{ui("show")}<b>.</b></div>{body}</body></html>"""
 
 
@@ -254,12 +260,13 @@ class Renderer:
         self.page.screenshot(path=str(dest), omit_background=transparent)
         return dest
 
-    def animate(self, page_html: str, frames_dir: Path, frames: int, fps: int = 30) -> int:
-        """A card's intro (INTRO_CSS) as numbered PNG frames, seeked frame by frame; returns the count."""
+    def animate(self, page_html: str, frames_dir: Path, frames: int, fps: int = 30, intro: float | None = None) -> int:
+        """A card's intro (INTRO_CSS) as numbered PNG frames, seeked frame by frame; returns the count.
+        `intro` is the length of the build-in in seconds (a chart's is longer than a card's 1 s)."""
         frames_dir.mkdir(parents=True, exist_ok=True)
         self.page.set_content(animated(page_html), wait_until="load")
         self.page.evaluate("document.fonts.ready")
-        n = max(1, min(frames, round(INTRO_SECONDS * fps)))
+        n = max(1, min(frames, round((intro or INTRO_SECONDS) * fps)))
         for k in range(n):
             self.page.evaluate(_SEEK_JS, k * 1000 / fps)
             self.page.screenshot(path=str(frames_dir / f"f{k:04d}.png"))
@@ -820,6 +827,18 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     stock_used: list[dict] = []          # which clip went on which shot, so a bad one can be named and blocked
     own = own_clips(out_dir)
     pins = stock_pins(out_dir)
+    # Explainer charts (reviewed/<week>/charts.yaml), read only when a shot asks for one. A wrong file never sinks
+    # the episode: its chart shots become house shots, with the reason in the shot list.
+    from pipeline.post import charts as charts_mod
+    from pipeline.post.theme import theme_for
+    charts, charts_error = {}, ""
+    if any(s.kind in charts_mod.CHART_KINDS for s in shots):
+        try:
+            charts = charts_mod.load_charts(charts_mod.charts_path(out_dir))
+        except charts_mod.ChartError as exc:
+            charts_error = str(exc)
+            log.warning("Charts: %s", exc)
+    theme = theme_for(cfg)
     clips: dict[int, Path] = {}
     credits: list[dict] = []
     cards_needed = any(s.mode != "face" for s in shots)   # stock needs it too, for the backdrop fallback
@@ -972,6 +991,24 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     fdir = work / f"shot_{n:03d}_frames"
                     clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
                         fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
+                elif s.kind in charts_mod.CHART_KINDS:
+                    spec = charts_mod.lookup(charts, s.kind, s.payload)
+                    if spec is None:
+                        why = charts_error or f"no {s.kind} «{s.payload}» in charts.yaml"
+                        clips[n] = house(n, s, secs, dest, s.payload, why)
+                        continue
+                    if lang == "en" and ARABIC.search(charts_mod.chart_text(spec)):
+                        clips[n] = house(n, s, secs, dest, s.payload, "Arabic on a chart in an English week")
+                        continue
+                    page = charts_mod.chart_html(s.kind, spec, w, h, lang, theme)
+                    intro = charts_mod.intro_seconds(s.kind, spec)
+                    fdir = work / f"shot_{n:03d}_frames"
+                    s.notes.append(f"{s.kind} «{s.payload}» ({charts_mod.content_hash(spec)})")
+                    # keyed by the chart's content (and the page drawn from it): an edit to charts.yaml re-renders
+                    clips[n] = cached(("chart", s.kind, charts_mod.content_hash(spec), page), need, made_frames,
+                                      lambda: card_clip(fdir, renderer.animate(page, fdir, round(secs * fps), fps,
+                                                                               intro=intro),
+                                                        secs, dest, w, h, fps, drift=0.015))
                 elif s.kind == "number":
                     fig, _, label = s.payload.partition("|")
                     fdir = work / f"shot_{n:03d}_frames"

@@ -76,7 +76,8 @@ Markers — the shot plan must survive exactly:
   number of them, each on its own line where it was, between the same sentences.
 - Never change a marker's type: [Face], [Visual: …], [Corner: …], [Section: …], [Pause], [Pause 2s],
   [On-Screen Text: …], [Show B-Roll: …] stay as they are written.
-- [Visual: source <id>] / [Corner: source <id>]: the id is copied exactly, never changed.
+- [Visual: source <id>] / [Corner: source <id>]: the id is copied exactly, never changed. The same for
+  [Visual: timeline <id>] and [Visual: map <id>] (the chart's words live in the week's charts.yaml, not here).
 - [Visual: number <figure> | <label>]: translate the figure and the label into English, keep the " | ".
 - [Visual: title …], [Section: …], [On-Screen Text: …]: translate the text after the colon / kind word.
 - [Visual: stock …], [Visual: photo …] and [Visual: generated …] are already English: keep them as they are.
@@ -92,8 +93,8 @@ def marker_signature(body: str) -> str:
     shot = parse_shot(body)
     if shot:
         mode, kind, payload = shot
-        if kind == "source":
-            return f"{mode}: source {payload}"
+        if kind in ("source", "timeline", "map"):     # an id: copied exactly
+            return f"{mode}: {kind} {payload}"
         if kind == "number":
             return f"{mode}: number" + (" | …" if "|" in payload else "")
         return f"{mode}: {kind}" if kind else mode
