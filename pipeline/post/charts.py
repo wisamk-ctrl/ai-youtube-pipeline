@@ -355,7 +355,7 @@ def _css(title_size: float, title_lines: int, w: int, h: int, t: Theme, bar: boo
     ty = h * 0.075
     end = ty + title_lines * title_size * 1.12
     css = CHART_CSS.format(tx=w * 0.06, ty=ty, tw=w * 0.66, ts=title_size, display=t.display, text=t.text,
-                           bh=h * 0.008, bw=w * 0.07, foil=t.foil)
+                           bh=h * 0.008, bw=w * 0.07, foil=t.bar)
     if bar:
         css += f"\n.ctbar{{top:{end + h * 0.022:.0f}px}}"
         end += h * 0.03
@@ -572,7 +572,7 @@ def timeline_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = H
     start = 0.75                                     # after the title and the axis
     svg, body = [], []
     stroke = max(1.5, h * 0.004)
-    svg.append(f'<path class="a-draw" pathLength="1" d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{t.accent}" '
+    svg.append(f'<path class="a-draw" pathLength="1" d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{t.rule}" '
                f'stroke-width="{stroke:.1f}" fill="none" stroke-linecap="round" style="{_d(0.25)}"/>')
     order = sorted(range(n), key=lambda k: (lay.events[k]["column"], k))
     col_delay = {}
@@ -609,7 +609,7 @@ def timeline_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = H
     css = css.replace("VAR", f"{h * 0.022:.1f}px")
     page = (f'<div class="ct" dir="auto">{_e(spec["title"])}</div>'
             f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(svg)}</svg>{"".join(body)}')
-    return _page(page, w, h, css, bg=t.ground, fg=t.text, accent=t.accent)
+    return _page(page, w, h, css, bg=t.ground, fg=t.text, accent=t.accent, theme=t)
 
 
 # ── Relationship map ─────────────────────────────────────────────────────────
@@ -868,7 +868,7 @@ def map_html(spec: dict, w: int, h: int, lang: str = "en", theme: Theme = HOUSE)
     pad = h * 0.018
     css += f"""
 .nd{{position:absolute;box-sizing:border-box;padding:{pad:.1f}px;display:flex;flex-direction:column;align-items:center;
-justify-content:center;text-align:center;gap:{h * 0.008:.1f}px;background:{t.deep};border:{max(1, h * 0.0022):.1f}px solid {t.line};
+justify-content:center;text-align:center;gap:{h * 0.008:.1f}px;background:{t.panel};border:{max(1, h * 0.0022):.1f}px solid {t.line};
 border-radius:{h * 0.008:.1f}px}}
 .nd.person{{background:{t.ground};border-color:{t.quiet};border-radius:{h * 0.06:.1f}px}}
 .nm{{font:800 {lay.name_font:.1f}px/1.12 {t.display};letter-spacing:-.015em;color:{t.text};hyphens:none;overflow-wrap:normal}}
@@ -898,7 +898,7 @@ font:700 {lay.edge_font:.1f}px/1 {t.mono};letter-spacing:.08em;text-transform:up
                     f'height:{b.h:.1f}px;{_d(delay + 0.3)}">{_e(e["label"])}</div>')
     page = (f'<div class="ct" dir="auto">{_e(spec["title"])}</div><div class="ctbar"></div>'
             f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(svg)}</svg>{"".join(body)}')
-    return _page(page, w, h, css, bg=t.ground, fg=t.text, accent=t.accent)
+    return _page(page, w, h, css, bg=t.ground, fg=t.text, accent=t.accent, theme=t)
 
 
 # ── For the asset build ──────────────────────────────────────────────────────

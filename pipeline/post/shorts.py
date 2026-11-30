@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Any
 
 from pipeline.language import ui
+from pipeline.post.theme import HOUSE, Theme
 from pipeline.post.visual_assets import DISPLAY, GOLD, MONO, NAVY, SAND, TEXT, _fonts
 from pipeline.script_format import MARKER_RE, caption_text, spoken_text, spoken_words
 
@@ -51,6 +52,24 @@ VARIANTS = [
     {"title_top": 0.42, "color": NAVY, "pill": GOLD, "bar": SAND, "mid": -60},
     {"title_top": 0.22, "color": GOLD, "pill": "rgba(30,10,71,.9)", "bar": SAND, "mid": 60},
 ]
+
+
+
+def _ink(theme: Theme | None) -> tuple[str, str, str]:
+    """(ground, text, accent) of the Shorts' cards: the house names (NAVY, SAND, GOLD) or the theme's own."""
+    t = theme or HOUSE
+    return (NAVY, SAND, GOLD) if t is HOUSE or t == HOUSE else (t.ground, t.text, t.accent)
+
+
+def variants(theme: Theme | None = None) -> list[dict[str, Any]]:
+    """The title variants for a theme. A light theme's title always sits on an opaque plate: the blurred band
+    behind it is a light grey on those episodes, where the house's bare light type would not read."""
+    t = theme or HOUSE
+    if not t.light:
+        return VARIANTS
+    return [{"title_top": 0.30, "color": t.text, "pill": t.panel, "bar": t.rule, "mid": 0},
+            {"title_top": 0.42, "color": t.on_accent, "pill": t.accent, "bar": t.rule, "mid": -60},
+            {"title_top": 0.22, "color": t.accent, "pill": t.panel, "bar": t.rule, "mid": 60}]
 
 
 @dataclass
@@ -164,14 +183,15 @@ def pick_spans(script: str, srt: Path | None, count: int = 3, min_s: float = 30.
 
 
 # ── Building ────────────────────────────────────────────────────────────────
-def title_html(title: str, variant: dict[str, Any], band: int) -> str:
+def title_html(title: str, variant: dict[str, Any], band: int, theme: Theme | None = None) -> str:
     """Transparent 1080×1920 page with the title in the top band."""
+    _, SAND, _ = _ink(theme)      # the module's names, in the theme's colours
     size = 92 if len(title) <= 22 else 76
     return f"""<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{W}px;height:{H}px;background:transparent;overflow:hidden}}
 .t{{position:absolute;left:70px;right:70px;top:{band * variant['title_top']:.0f}px;text-align:center}}
 .p{{display:inline-block;font:800 {size}px/1.08 {DISPLAY};letter-spacing:-.03em;color:{variant['color']};background:{variant['pill']};
-padding:.12em .45em .22em;border-radius:.35em;text-shadow:0 4px 18px rgba(0,0,0,.45)}}
+padding:.12em .45em .22em;border-radius:.35em;text-shadow:{'none' if (theme or HOUSE).light else '0 4px 18px rgba(0,0,0,.45)'}}}
 .bar{{width:150px;height:12px;margin:34px auto 0;background:{variant['bar']};border-radius:9px}}
 .show{{position:absolute;top:70px;left:0;right:0;text-align:center;font:700 28px {MONO};letter-spacing:.14em;text-transform:uppercase;color:{SAND}}}
 </style></head><body><div class="show" dir="{ui("dir")}">{ui("show")}</div>
@@ -182,10 +202,12 @@ FACE_H = W                         # the presenter's square at the top of the cl
 FACE_LEAD = 0.3                    # the outro starts this long after the story ends (filter_graph)
 
 
-def end_face_html(show: str, name: str, text: str | None = None, ask: str | None = None) -> str:
+def end_face_html(show: str, name: str, text: str | None = None, ask: str | None = None,
+                  theme: Theme | None = None) -> str:
     """The closing card with the presenter on it (founder 2026-11-30: "show my face and say who I am"). The
     top square is left clear for the presenter's clip, which is laid under this page; the name sits on its
     lower edge and the question or the pointer to the episode below, clear of the app's own buttons."""
+    NAVY, SAND, GOLD = _ink(theme)      # the module's names, in the theme's colours
     line = ask or text or ui("full")
     size = 76 if len(line) <= 40 else 64 if len(line) <= 70 else 54
     more = f'<div class="c">{html.escape(ui("answer_below"))}</div>' if ask else ""
@@ -204,8 +226,9 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:transpar
 <div class="say"><div class="q">{html.escape(line)}</div>{more}</div></body></html>"""
 
 
-def end_html(show: str, text: str | None = None, ask: str | None = None) -> str:
+def end_html(show: str, text: str | None = None, ask: str | None = None, theme: Theme | None = None) -> str:
     """The closing card. A Short that asks (founder 2026-11-27) shows its question and invites the answer."""
+    NAVY, SAND, GOLD = _ink(theme)      # the module's names, in the theme's colours
     if ask:
         size = 96 if len(ask) <= 40 else 80 if len(ask) <= 60 else 68
         return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
@@ -229,9 +252,10 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 HOOK_SECONDS = 2.5
 
 
-def hook_html(hook: str, show: str) -> str:
+def hook_html(hook: str, show: str, theme: Theme | None = None) -> str:
     """The Short's own opening: one newly written line, full screen, before the episode's picture starts
     (monetisation playbook: a Short is a re-edit with a new opening, never a straight cut)."""
+    NAVY, SAND, GOLD = _ink(theme)      # the module's names, in the theme's colours
     size = 124 if len(hook) <= 32 else 100 if len(hook) <= 52 else 84
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
@@ -243,14 +267,15 @@ padding:0 84px;box-sizing:border-box;font-family:{TEXT}}}
 </style></head><body dir="{ui("dir")}"><div class="k">{html.escape(show)}</div><div class="h">{html.escape(hook)}</div><div class="bar"></div></body></html>"""
 
 
-def hook_overlay_html(hook: str, mid_y: int) -> str:
+def hook_overlay_html(hook: str, mid_y: int, theme: Theme | None = None) -> str:
     """The opening line as a band over the story's picture, for its first seconds while the voice already runs
     (founder 2026-11-24): the Short still opens with its own new line, but nobody waits through a card."""
+    _, SAND, GOLD = _ink(theme)      # the module's names, in the theme's colours
     size = 96 if len(hook) <= 32 else 80 if len(hook) <= 52 else 68
     mid_h = round(W * 9 / 16 / 2) * 2
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{W}px;height:{H}px;background:transparent;overflow:hidden}}
-.b{{position:absolute;left:0;right:0;top:{mid_y + mid_h // 2}px;transform:translateY(-50%);background:rgba(11,22,40,.86);
+.b{{position:absolute;left:0;right:0;top:{mid_y + mid_h // 2}px;transform:translateY(-50%);background:{(theme or HOUSE).plate if (theme or HOUSE).light else "rgba(11,22,40,.86)"};
 padding:44px 72px;box-sizing:border-box;color:{SAND};font:800 {size}px/1.06 {DISPLAY};letter-spacing:-.03em;
 border-top:10px solid {GOLD}}}
 </style></head><body dir="{ui("dir")}"><div class="b">{html.escape(hook)}</div></body></html>"""
@@ -411,6 +436,8 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
     dest_dir.mkdir(parents=True, exist_ok=True)
     made: list[dict[str, Any]] = []
     mid_h = round(W * 9 / 16 / 2) * 2
+    from pipeline.post.theme import theme_for
+    theme = theme_for(cfg, out_dir.name)
     with Renderer(W, H) as r:
         end_png = dest_dir / "end_card.png"
         ask = str((breaking or {}).get("question") or "").strip() or None
@@ -434,19 +461,19 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         with_face = bool(outro_s and s.get("face_outro", True) and face_file.exists())
         if with_face:
             name = str(cfg.get("publish", {}).get("host_name_en") or "Wissam Kishek")
-            r.still(end_face_html(_show_name(cfg), name, (breaking or {}).get("end_text"), ask), end_png, transparent=True)
+            r.still(end_face_html(_show_name(cfg), name, (breaking or {}).get("end_text"), ask, theme), end_png, transparent=True)
         else:
-            r.still(end_html(_show_name(cfg), (breaking or {}).get("end_text"), ask), end_png)
+            r.still(end_html(_show_name(cfg), (breaking or {}).get("end_text"), ask, theme), end_png)
         chime = dest_dir / "hook_chime.wav"
         if hooks:
             from pipeline.post.audio import accent
             accent(chime)
         jobs_: list = []
         for k, sp in enumerate(spans, 1):
-            var = VARIANTS[(k - 1) % len(VARIANTS)]
+            var = variants(theme)[(k - 1) % len(VARIANTS)]
             mid_y = (H - mid_h) // 2 + int(var["mid"])
             title_png = dest_dir / f"title_{k:02d}.png"
-            r.page.set_content(title_html(sp.title, var, mid_y), wait_until="load")
+            r.page.set_content(title_html(sp.title, var, mid_y, theme), wait_until="load")
             r.page.evaluate("document.fonts.ready")
             r.page.screenshot(path=str(title_png), omit_background=True)
             # Open in the pause before the first word, not at the caption's start time: the caption ran
@@ -478,9 +505,9 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
             lead, extra, hook_png = (hook_s if hook_text and not over else 0.0), [], dest_dir / f"hook_{k:02d}.png"
             if hook_text:   # the browser is used here, in order; the encodes below run side by side
                 if over:
-                    r.still(hook_overlay_html(hook_text, mid_y), hook_png, transparent=True)
+                    r.still(hook_overlay_html(hook_text, mid_y, theme), hook_png, transparent=True)
                 else:
-                    r.still(hook_html(hook_text, _show_name(cfg)), hook_png)
+                    r.still(hook_html(hook_text, _show_name(cfg), theme), hook_png)
                 extra = ["-loop", "1", "-i", str(hook_png), "-i", str(chime)]
             over_s = hook_s if hook_text and over else 0.0
 

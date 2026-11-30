@@ -1,0 +1,159 @@
+"""The explainer identity «paper» (founder 2026-11-30): loading, per-week choice, every card drawn in it, the
+card cache keyed by it, and its text clearing WCAG AA on the light ground. The weekly show stays on the house look."""
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+
+from pipeline.language import apply_language
+from pipeline.post import charts, overlays, packaging, shorts
+from pipeline.post import visual_assets as va
+from pipeline.post.theme import (
+    HOUSE,
+    apply_theme,
+    contrast,
+    contrast_problems,
+    load_theme,
+    series_badge,
+    theme_for,
+    week_theme,
+)
+
+PAPER = load_theme("paper")
+HOUSE_MARKS = ("#2C0F66", "#1E0A47", "30,10,71", "#D9B13B", "#E4DCF7")   # violet ground and plates, gold, lavender
+PAPER_MARKS = ("#F4F4F6", "#17141F", "#5B2BD6")  # light ground, dark text, violet accent
+
+
+@pytest.fixture(autouse=True)
+def _english():
+    apply_language({}, "2026-s2e02-uae-ai-whos-who-en")
+    yield
+    apply_language({}, "2026-W48")
+
+
+def _item():
+    from pipeline.models import NewsItem
+    return NewsItem(title="Microsoft invests in G42", url="https://www.reuters.com/x", source="Reuters",
+                    source_type="news", summary="", published=datetime(2024, 4, 16, tzinfo=timezone.utc))
+
+
+def test_paper_loads_with_the_founders_palette():
+    t = PAPER
+    assert (t.ground, t.panel, t.text, t.quiet, t.accent, t.rule, t.line) == (
+        "#F4F4F6", "#FFFFFF", "#17141F", "#6B6680", "#5B2BD6", "#C9A227", "#D9D6E3")
+    assert t.light and not HOUSE.light
+    assert (t.wordmark, t.wordmark_bold) == ("AI This Week ·", "Explained")
+    # fonts unchanged
+    assert (t.display, t.body, t.mono) == (HOUSE.display, HOUSE.body, HOUSE.mono)
+
+
+def test_paper_text_clears_wcag_aa_on_the_light_ground():
+    assert contrast_problems(PAPER) == []
+    assert contrast(PAPER.accent, PAPER.ground) >= 4.5 and contrast(PAPER.quiet, PAPER.ground) >= 4.5
+    assert contrast(PAPER.text, PAPER.ground) >= 7
+    assert contrast(PAPER.rule, PAPER.ground) < 4.5      # gold is for thin rules only, never text
+
+
+def test_a_theme_with_unreadable_text_is_refused(tmp_path):
+    (tmp_path / "pale.yaml").write_text("ground: '#F4F4F6'\ntext: '#C9A227'\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="WCAG"):
+        load_theme("pale", tmp_path)
+    (tmp_path / "typo.yaml").write_text("pannel: '#FFFFFF'\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown keys pannel"):
+        load_theme("typo", tmp_path)
+
+
+def test_explainer_weeks_wear_paper_and_news_weeks_the_house(tmp_path):
+    (tmp_path / "reviewed" / "2026-W48-en").mkdir(parents=True)
+    assert week_theme("2026-s2e02-uae-ai-whos-who-en", tmp_path) == "paper"       # by the folder name
+    assert week_theme("2026-s9e01-anything-en", tmp_path) == "paper"
+    assert week_theme("2026-W48-en", tmp_path) is None
+    assert week_theme("2026-11-28-exp-uae-mira-ai-agent-en", tmp_path) is None
+    assert theme_for({}, "2026-W48-en") is HOUSE and theme_for({}, "2026-W48") is HOUSE
+    assert theme_for({}, "2026-s1e03-training-vs-inference-en").name == "paper"
+    # a week's meta.yaml can say so explicitly (and so can an explainer opt out)
+    d = tmp_path / "reviewed" / "2026-s3e01-x-en"
+    d.mkdir(parents=True)
+    (d / "meta.yaml").write_text("theme: house\nseries_badge: 'AI FOR DECISION-MAKERS · EP 1'\n", encoding="utf-8")
+    assert week_theme("2026-s3e01-x-en", tmp_path) == "house"
+    cfg = apply_theme({"visuals": {}}, "2026-s3e01-x-en", tmp_path)
+    assert cfg["visuals"]["theme"] == "house" and cfg["visuals"]["series_badge"] == "AI FOR DECISION-MAKERS · EP 1"
+    news = apply_theme({"visuals": {}}, "2026-W48-en", tmp_path)
+    assert "theme" not in news["visuals"] and theme_for(news) is HOUSE
+
+
+def test_every_explainer_folder_names_its_theme_and_badge():
+    import re
+
+    import yaml
+
+    from pipeline.post.theme import ROOT
+    folders = sorted((ROOT / "reviewed").glob("2026-s*-en"))
+    assert folders
+    for d in folders:
+        meta = yaml.safe_load((d / "meta.yaml").read_text(encoding="utf-8"))
+        ep = re.match(r"^\d{4}-s\d+e(\d+)", d.name).group(1)
+        assert meta["theme"] == "paper", d.name
+        assert meta["series_badge"].endswith(f"· EP {int(ep)}"), d.name
+        assert series_badge({}, d.name) == meta["series_badge"]
+    assert series_badge({}, "2026-s2e02-uae-ai-whos-who-en") == "AI IN THE GULF · EP 2"
+    assert series_badge({}, "2026-s1e01-gpu-cpu-tpu-npu-en") == "AI EXPLAINED · EP 1"
+
+
+def _pages(theme):
+    w, h = 1280, 720
+    spec = charts.load_charts(charts.charts_path(Path("output") / "2026-s2e02-uae-ai-whos-who-en"))
+    return {
+        "title": va.title_html("G42, a family of companies", w, h, theme),
+        "number": va.number_html("$1.5B", "Microsoft's stake", w, h, theme),
+        "source": va.source_html(_item(), w, h, theme),
+        "name": va.name_html("Peng Xiao", "G42 Group CEO", w, h, theme),
+        "backdrop": va.backdrop_html("data", w, h, theme),
+        "timeline": charts.chart_html("timeline", spec["timelines"]["building_the_system"], w, h, "en", theme),
+        "map": charts.chart_html("map", spec["maps"]["g42_family"], w, h, "en", theme),
+        "label": overlays.card_html("Three institutions", "onscreen", w, h, theme),
+        "chip": overlays.card_html("G42", "topic", w, h, theme),
+        "thumb": packaging.thumbnail_html("Who runs *AI*?", "AI This Week", None, theme=theme, badge="AI IN THE GULF · EP 2"),
+        "end": packaging.end_card_html("AI This Week", w, h, portrait=False, theme=theme),
+        "opening": packaging.opening_backdrop_html("AI This Week", "WHO RUNS AI", "line", 400, w, h, theme),
+        "short_end": shorts.end_html("AI This Week", "x", None, theme),
+        "short_hook": shorts.hook_html("Hook", "AI This Week", theme),
+    }
+
+
+def test_paper_weeks_draw_every_card_in_paper():
+    for kind, page in _pages(PAPER).items():
+        for mark in HOUSE_MARKS:
+            assert mark not in page, f"{kind} still carries the house colour {mark}"
+        assert PAPER.ground in page or PAPER.panel in page or PAPER.plate in page, kind
+        assert PAPER.text in page or PAPER.accent in page, kind
+    pages = _pages(PAPER)
+    for kind in ("title", "number", "source", "timeline", "map", "backdrop"):
+        assert "AI This Week ·" in pages[kind] and "<b>Explained</b>" in pages[kind], kind
+    assert "AI IN THE GULF · EP 2" in pages["thumb"] and "<b>AI</b>" in pages["thumb"]
+    assert "Explained" in pages["thumb"]
+
+
+def test_news_weeks_keep_the_house_cards():
+    for kind, page in _pages(HOUSE).items():
+        assert any(m in page for m in HOUSE_MARKS) or "30,10,71" in page, kind
+        for mark in ("#F4F4F6", "#5B2BD6", "Explained"):
+            assert mark not in page, f"{kind} picked up the paper colour {mark}"
+
+
+def test_the_house_animation_has_a_light_variant():
+    html_paper = va.TECH_MOTION_HTML.format(w=10, h=10, seed=1, line=PAPER.motion_line, dot=PAPER.motion_dot,
+                                            pulse=PAPER.motion_pulse, k=va.MOTION_ALPHA[True])
+    assert "232,178,74" not in html_paper and PAPER.motion_line in html_paper
+    assert va.MOTION_ALPHA[False] == "0.5"     # the house network is drawn as before
+
+
+def test_card_cache_key_includes_the_theme():
+    parts = (("card", "<page>"),)
+    house = va.card_key(parts, 1280, 720, 30, HOUSE)
+    paper = va.card_key(parts, 1280, 720, 30, PAPER)
+    assert house != paper
+    assert house == va.card_key(parts, 1280, 720, 30)              # the house key is the default
+    # the number card's key holds only the figure and label: the theme alone must change it
+    num = (("number", "$1.5B", "stake"),)
+    assert va.card_key(num, 1280, 720, 30, HOUSE) != va.card_key(num, 1280, 720, 30, PAPER)

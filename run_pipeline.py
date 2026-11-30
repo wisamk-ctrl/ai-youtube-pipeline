@@ -812,6 +812,8 @@ def main() -> None:
     out = week_dir(args.week)
     from pipeline.language import apply_language
     apply_language(cfg, out.name)                      # an <week>-en folder is the English version
+    from pipeline.post.theme import apply_theme
+    apply_theme(cfg, out.name)                         # an explainer render folder (2026-s2e02-…) wears «paper»
     if os.environ.get("FINAL_4K"):   # founder 2026-11-29: only the version that is published is made in 4K, natively
         cfg.setdefault("visuals", {}).update(width=3840, height=2160)
         cfg.setdefault("post", {})["upload_height"] = 0          # it is 4K already: no upscaled second master

@@ -33,15 +33,15 @@ CARD_HTML = """<!doctype html><html dir="{dir}"><meta charset="utf-8">
 {fonts}
 html,body {{ margin:0; width:{w}px; height:{h}px; background:transparent; }}
 .card {{ position:absolute; {side}:96px; bottom:{bottom}px; max-width:{maxw}px; padding:20px 34px;
-  background:rgba(30,10,71,.94); border-{side}:10px solid #D9B13B;
-  color:#FFFFFF; font:600 {size}px/1.35 Sans, Kufi, "Noto Kufi Arabic", sans-serif; }}
+  background:{plate}; border-{side}:10px solid {rule};
+  color:{text}; font:600 {size}px/1.35 Sans, Kufi, "Noto Kufi Arabic", sans-serif; }}
 .small {{ font-size:{small}px; opacity:.9; }}
 .question {{ font:700 {size}px/1.25 Display, Kufi, sans-serif; letter-spacing:-.02em; }}
 .topic {{ bottom:auto; top:{top}px; {side}:{edge}px; padding:12px 20px; font:700 {chip}px/1 Mono, Kufi, monospace;
-  letter-spacing:.12em; text-transform:uppercase; border-{side}-width:8px; background:#1E0A47; }}
-.tag {{ display:inline-block; font:700 20px/1 Mono, monospace; letter-spacing:.12em; color:#1E0A47; background:#D9B13B;
+  letter-spacing:.12em; text-transform:uppercase; border-{side}-width:8px; background:{chipbg}; }}
+.tag {{ display:inline-block; font:700 20px/1 Mono, monospace; letter-spacing:.12em; color:{on_accent}; background:{accent};
   padding:5px 12px; margin-bottom:10px; }}
-</style><body><div class="card {cls}">{tag}{text}</div></body></html>"""
+{extra}</style><body><div class="card {cls}">{tag}{body}</div></body></html>"""
 
 
 @dataclass
@@ -80,21 +80,31 @@ def label_scale(video: Path) -> float:
         return 1.0
 
 
-def render_card(text: str, dest: Path, kind: str = "onscreen", width: int = 1920, height: int = 1080,
-                scale: float = 1.0) -> Path:
-    """Render one transparent PNG card with Playwright/Chromium. `scale` enlarges the whole page (2.0 = 4K)."""
-    from playwright.sync_api import sync_playwright  # lazy: only the post phase needs it
-
+def card_html(text: str, kind: str = "onscreen", width: int = 1920, height: int = 1080, theme=None) -> str:
+    """The page of one label (lower third, topic chip, question, disclosure) in the theme's colours: a violet
+    plate with a gold edge for the weekly show, a white plate with a gold rule and dark text for «paper»."""
     from pipeline.language import ui
+    from pipeline.post.theme import HOUSE
+    t = theme or HOUSE
     rtl = ui("dir") == "rtl"
     small = kind == "broll"
-    page_html = CARD_HTML.format(
+    return CARD_HTML.format(plate=t.plate, rule=t.rule, text=t.text, chipbg=t.deep, on_accent=t.on_accent, accent=t.accent,
+        # a white plate over a light picture needs an edge to read as a plate (no shadows: config/brand.md)
+        extra=f".card {{ outline:2px solid {t.line}; }}\n" if t.light else "",
         dir=ui("dir"), side="right" if rtl else "left",
         font=_font_path(), fonts=_brand_fonts(), w=width, h=height, bottom=int(height * 0.05) if kind == "broll" else int(height * 0.17),   # just above the captions
         maxw=int(width * (0.5 if kind == "topic" else 0.62)), size=int(height * 0.052), small=int(height * 0.028),
         top=int(height * 0.055), edge=int(width * 0.04), chip=int(height * 0.022),
         cls="small" if small else kind if kind in ("topic", "question") else "",
-        tag='<div class="tag">B-ROLL</div><br>' if kind == "broll" else "", text=html.escape(text))
+        tag='<div class="tag">B-ROLL</div><br>' if kind == "broll" else "", body=html.escape(text))
+
+
+def render_card(text: str, dest: Path, kind: str = "onscreen", width: int = 1920, height: int = 1080,
+                scale: float = 1.0, theme=None) -> Path:
+    """Render one transparent PNG card with Playwright/Chromium. `scale` enlarges the whole page (2.0 = 4K)."""
+    from playwright.sync_api import sync_playwright  # lazy: only the post phase needs it
+
+    page_html = card_html(text, kind, width, height, theme)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--allow-file-access-from-files"])
@@ -392,8 +402,10 @@ def plan_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, 
     if d:   # compliance: never dropped for a full-screen card
         cards = sorted(cards + [d], key=lambda c: c.at)
     scale = label_scale(video)
+    from pipeline.post.theme import theme_for
+    theme = theme_for(cfg, out_dir.name)
     for c in cards:
-        render_card(c.cue.text, c.png, c.cue.kind, scale=scale)
+        render_card(c.cue.text, c.png, c.cue.kind, scale=scale, theme=theme)
     (out_dir / "cards.json").write_text(json.dumps(
         [{"kind": c.cue.kind, "text": c.cue.text, "at": round(c.at, 2), "seconds": c.seconds, "png": c.png.name} for c in cards],
         ensure_ascii=False, indent=2), encoding="utf-8")

@@ -29,3 +29,7 @@ chapters_draft:
 - Owned and rented layers
 - Wissam's view
 - The bottom line
+# The explainer identity (founder 2026-11-30): config/themes/paper.yaml, and the series badge on the
+# thumbnail (pipeline/post/theme.py apply_theme).
+theme: paper
+series_badge: "AI IN THE GULF · EP 4"

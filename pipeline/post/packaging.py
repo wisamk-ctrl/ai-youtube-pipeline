@@ -23,7 +23,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from pipeline.post.visual_assets import DISPLAY, FOIL, FOIL_TEXT, GOLD, INK, MONO, NAVY, PAPER, RED, SAND, STONE, TEXT, _fonts
+from pipeline.post.theme import HOUSE, Theme, series_badge, theme_for
+from pipeline.post.visual_assets import _fonts
 from pipeline.script_format import caption_text, extract_cues, spoken_text, spoken_words
 
 log = logging.getLogger(__name__)
@@ -39,14 +40,23 @@ def _show_name(cfg: dict[str, Any]) -> str:
     return str(cfg.get("scripting", {}).get("channel_name") or ui("show", "ar"))
 
 
+def _brand(cfg: dict[str, Any], t: Theme) -> str:
+    """The name the end card and the opening frame show: the theme's own («AI This Week · Explained») or the show's."""
+    return f"{t.wordmark} {t.wordmark_bold}".strip() if t.wordmark else _show_name(cfg)
+
+
 def _ff(*args: str) -> None:
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
 
 
 # ── Thumbnail ───────────────────────────────────────────────────────────────
-def thumbnail_html(text: str, show: str, face_jpg: bytes | None = None, w: int = THUMB_W, h: int = THUMB_H) -> str:
+def thumbnail_html(text: str, show: str, face_jpg: bytes | None = None, w: int = THUMB_W, h: int = THUMB_H,
+                   theme: Theme | None = None, badge: str = "") -> str:
     """The thumbnail page. `text` is the plan's 2–4 Arabic words; the presenter still (if any) sits
     small at the left, the words fill the right (RTL reading start)."""
+    t = theme or HOUSE
+    if t.wordmark:      # a theme with its own name (the explainers' «paper») has its own layout
+        return explainer_thumbnail_html(text, t, badge, face_jpg, w, h)
     # "Days Offline / Record IPO": two stories, one per line, the second in gold (founder 2026-11-23, after
     # YouTube's own suggestions paired both lead stories). Without a slash: one block, last word in gold.
     lines = [part.split() for part in text.split("/") if part.strip()] if "/" in text else []
@@ -65,20 +75,72 @@ def thumbnail_html(text: str, show: str, face_jpg: bytes | None = None, w: int =
     d, align = ui("dir"), ("right" if ui("dir") == "rtl" else "left")
     return f"""<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
-body{{background:{INK};color:{PAPER};font-family:{TEXT}}}
+body{{background:{t.ground};color:{t.text};font-family:{t.body}}}
 .grid,.glow{{display:none}}
 .words{{position:absolute;right:{w * 0.05:.0f}px;top:50%;transform:translateY(-50%);width:{text_w:.0f}px;text-align:{align};
-font:800 {size:.0f}px/1.06 {DISPLAY};letter-spacing:-.035em;color:{PAPER};
+font:800 {size:.0f}px/1.06 {t.display};letter-spacing:-.035em;color:{t.text};
 hyphens:none;word-break:keep-all;overflow-wrap:normal}}
-.words b{{{FOIL_TEXT};font-weight:800;padding-right:.05em}}
-.bar{{position:absolute;right:{w * 0.05:.0f}px;bottom:{h * 0.09:.0f}px;width:{w * 0.12:.0f}px;height:{h * 0.014:.0f}px;background:{FOIL}}}
-.show{{position:absolute;right:{w * 0.05:.0f}px;top:{h * 0.07:.0f}px;font:700 {h * 0.034:.0f}px {MONO};letter-spacing:.12em;text-transform:uppercase;color:{RED}}}
+.words b{{{t.foil_text};font-weight:800;padding-right:.05em}}
+.bar{{position:absolute;right:{w * 0.05:.0f}px;bottom:{h * 0.09:.0f}px;width:{w * 0.12:.0f}px;height:{h * 0.014:.0f}px;background:{t.bar}}}
+.show{{position:absolute;right:{w * 0.05:.0f}px;top:{h * 0.07:.0f}px;font:700 {h * 0.034:.0f}px {t.mono};letter-spacing:.12em;text-transform:uppercase;color:{t.accent}}}
 .face{{position:absolute;left:{w * 0.05:.0f}px;top:50%;transform:translateY(-50%);width:{h * 0.42:.0f}px;height:{h * 0.42:.0f}px;
-border-radius:50%;overflow:hidden;box-shadow:{h * 0.018:.0f}px {h * 0.018:.0f}px 0 {RED}}}
+border-radius:50%;overflow:hidden;box-shadow:{h * 0.018:.0f}px {h * 0.018:.0f}px 0 {t.accent}}}
 .face img{{width:100%;height:100%;object-fit:cover}}
 </style></head><body><div class="grid"></div><div class="glow"></div>
 <div class="show" dir="{d}">{html.escape(show)}</div>{face}
 <div class="words" dir="{d}">{marked}</div><div class="bar"></div></body></html>"""
+
+
+def _accent_word(text: str) -> str:
+    """The title with one accent word: the one marked *like this*, else the last word."""
+    import re
+    marked = re.search(r"\*([^*]+)\*", text)
+    if not marked:
+        return _accent_last(text.split())
+    a, b = text[:marked.start()], text[marked.end():]
+    return f"{html.escape(a)}<b>{html.escape(marked.group(1))}</b>{html.escape(b)}"
+
+
+def explainer_thumbnail_html(text: str, t: Theme, badge: str = "", face_jpg: bytes | None = None,
+                             w: int = THUMB_W, h: int = THUMB_H) -> str:
+    """The explainer series' thumbnail (founder 2026-11-30, «A · Paper»): the series badge in mono on an accent
+    plate, the title large in dark type with one accent word, the name «AI This Week · Explained» at the foot.
+    "Line one / line two" breaks the title there; *word* picks the accent word (else the last one)."""
+    from pipeline.language import ui
+    lines = [ln.strip() for ln in text.split("/") if ln.strip()] or [text.strip()]
+    # sized by the longest line when the title is broken by hand, else by its length (it wraps by itself)
+    n = (max(len(ln.replace("*", "")) for ln in lines) if len(lines) > 1
+         else len(text.replace("*", "")) / (1.15 if face_jpg else 1.6))     # the portrait leaves a narrower column
+    size = h * (0.2 if n <= 12 else 0.165 if n <= 18 else 0.135 if n <= 24 else 0.11)
+    marked = "*" in text
+    title = "<br>".join(_accent_word(ln) if ("*" in ln if marked else k == len(lines) - 1)
+                        else html.escape(ln.replace("*", "")) for k, ln in enumerate(lines))
+    face = ""
+    if face_jpg:
+        b64 = base64.b64encode(face_jpg).decode()
+        face = f'<div class="face"><img src="data:image/jpeg;base64,{b64}" alt=""></div>'
+    text_w = w * (0.6 if face_jpg else 0.88)
+    d = ui("dir")
+    side = "right" if d == "rtl" else "left"
+    far = "left" if d == "rtl" else "right"
+    plate = f'<div class="badge">{html.escape(badge)}</div>' if badge else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
+html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
+body{{background:{t.panel};color:{t.text};font-family:{t.body}}}
+.badge{{position:absolute;{side}:{w * 0.055:.0f}px;top:{h * 0.085:.0f}px;font:700 {h * 0.036:.0f}px/1 {t.mono};
+letter-spacing:.18em;text-transform:uppercase;color:{t.on_accent};background:{t.accent};padding:.42em .7em .44em .75em}}
+.words{{position:absolute;{side}:{w * 0.055:.0f}px;top:{h * 0.53:.0f}px;transform:translateY(-50%);width:{text_w:.0f}px;
+text-align:{side};font:800 {size:.0f}px/1.04 {t.display};letter-spacing:-.03em;color:{t.text};
+hyphens:none;word-break:keep-all;overflow-wrap:normal}}
+.words b{{color:{t.accent};font-weight:800}}
+.rule{{position:absolute;{side}:{w * 0.055:.0f}px;bottom:{h * 0.155:.0f}px;width:{w * 0.07:.0f}px;height:{h * 0.008:.0f}px;background:{t.rule}}}
+.brand{{position:absolute;{side}:{w * 0.055:.0f}px;bottom:{h * 0.075:.0f}px;font:500 {h * 0.042:.0f}px/1 {t.body};color:{t.quiet}}}
+.brand b{{font-weight:700;color:{t.text}}}
+.face{{position:absolute;{far}:{w * 0.055:.0f}px;top:50%;transform:translateY(-50%);width:{h * 0.5:.0f}px;height:{h * 0.5:.0f}px;
+border-radius:50%;overflow:hidden;box-shadow:0 0 0 {h * 0.008:.0f}px {t.line}}}
+.face img{{width:100%;height:100%;object-fit:cover}}
+</style></head><body>{plate}{face}<div class="words" dir="{d}">{title}</div><div class="rule"></div>
+<div class="brand">{html.escape(t.wordmark)} <b>{html.escape(t.wordmark_bold)}</b></div></body></html>"""
 
 
 def _accent_last(words: list[str]) -> str:
@@ -132,8 +194,9 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
         face = portrait_still() or (face_still(talking_head, cfg) if talking_head else None)
     from pipeline.post.visual_assets import Renderer
     dest = out_dir / "thumbnail.png"
+    theme, badge = theme_for(cfg, out_dir.name), series_badge(cfg, out_dir.name)
     with Renderer(THUMB_W, THUMB_H) as r:
-        r.still(thumbnail_html(text, _show_name(cfg), face), dest)
+        r.still(thumbnail_html(text, _show_name(cfg), face, theme=theme, badge=badge), dest)
         if dest.stat().st_size > YOUTUBE_THUMB_MAX:   # a photo can push a PNG past YouTube's limit
             r.page.screenshot(path=str(out_dir / "thumbnail.jpg"), type="jpeg", quality=90)
     log.info("Thumbnail → %s (%s)", dest, "with presenter still" if face else "text only")
@@ -142,7 +205,7 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
         face_b = None if face else (portrait_still() or (face_still(talking_head, cfg) if talking_head else None))
         if text_b != text or face_b != face:
             with Renderer(THUMB_W, THUMB_H) as r:
-                r.still(thumbnail_html(text_b, _show_name(cfg), face_b), out_dir / "thumbnail_b.png")
+                r.still(thumbnail_html(text_b, _show_name(cfg), face_b, theme=theme, badge=badge), out_dir / "thumbnail_b.png")
             log.info("Thumbnail B → thumbnail_b.png (%s, %s)", text_b, "with presenter still" if face_b else "text only")
     except Exception as exc:  # noqa: BLE001 — the B side is optional
         log.warning("Thumbnail B not made: %s", exc)
@@ -150,25 +213,27 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
 
 
 # ── Opening backdrop ────────────────────────────────────────────────────────
-def opening_backdrop_html(show: str, headline: str, line: str, clip_w: int, w: int = 1920, h: int = 1080) -> str:
+def opening_backdrop_html(show: str, headline: str, line: str, clip_w: int, w: int = 1920, h: int = 1080,
+                          theme: Theme | None = None) -> str:
     """The frame an upright presenter clip sits in (founder 2026-11-13: the casual, natural look is an
     upright clip): the clip fills the far side at full height, this page is everything else — the show's
     name, the episode's two or three words, one line under them. Also the episode's landing frame."""
     from pipeline.language import ui
+    t = theme or HOUSE
     rtl = ui("dir") == "rtl"
     near, far = ("right", "left") if rtl else ("left", "right")
     words = headline.split()
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
-body{{background:{INK};color:{PAPER};font-family:{TEXT}}}
+body{{background:{t.ground};color:{t.text};font-family:{t.body}}}
 .grid{{display:none}}
-.edge{{position:absolute;top:0;bottom:0;{far}:{clip_w}px;width:{w * 0.008:.0f}px;background:{RED}}}
+.edge{{position:absolute;top:0;bottom:0;{far}:{clip_w}px;width:{w * 0.008:.0f}px;background:{t.rule}}}
 .col{{position:absolute;{near}:{w * 0.05:.0f}px;top:{h * 0.1:.0f}px;width:{w - clip_w - w * 0.1:.0f}px;text-align:{near}}}
-.show{{display:inline-block;font:700 {h * 0.026:.0f}px {MONO};letter-spacing:.14em;text-transform:uppercase;color:{RED}}}
-.words{{font:800 {h * (0.15 if len(words) <= 3 else 0.115):.0f}px/1.02 {DISPLAY};letter-spacing:-.035em;margin-top:{h * 0.05:.0f}px;
+.show{{display:inline-block;font:700 {h * 0.026:.0f}px {t.mono};letter-spacing:.14em;text-transform:uppercase;color:{t.accent}}}
+.words{{font:800 {h * (0.15 if len(words) <= 3 else 0.115):.0f}px/1.02 {t.display};letter-spacing:-.035em;margin-top:{h * 0.05:.0f}px;
 hyphens:none;overflow-wrap:normal}}
-.words b{{{FOIL_TEXT};padding-right:.05em}}
-.line{{font:500 {h * 0.036:.0f}px/1.35 {TEXT};margin-top:{h * 0.04:.0f}px;color:#E4DCF7}}
+.words b{{{t.foil_text};padding-right:.05em}}
+.line{{font:500 {h * 0.036:.0f}px/1.35 {t.body};margin-top:{h * 0.04:.0f}px;color:{t.soft}}}
 </style></head><body><div class="grid"></div><div class="edge"></div>
 <div class="col" dir="{ui('dir')}"><div class="show">{html.escape(show)}</div>
 <div class="words">{_accent_last(words)}</div><div class="line">{html.escape(line)}</div></div></body></html>"""
@@ -183,8 +248,9 @@ def opening_backdrop(out_dir: Path, cfg: dict[str, Any], clip_w: int, w: int, h:
     line = str(plan.get(f"episode_title_{lang}") or "").strip()
     from pipeline.post.visual_assets import Renderer
     dest = out_dir / "opening_backdrop.png"
+    theme = theme_for(cfg, out_dir.name)
     with Renderer(w, h) as r:
-        r.still(opening_backdrop_html(_show_name(cfg), headline, line, clip_w, w, h), dest)
+        r.still(opening_backdrop_html(_brand(cfg, theme), headline, line, clip_w, w, h, theme), dest)
     return dest
 
 
@@ -192,12 +258,13 @@ def opening_backdrop(out_dir: Path, cfg: dict[str, Any], clip_w: int, w: int, h:
 PRESENTER = Path(__file__).resolve().parents[2] / "assets" / "brand" / "presenter" / "look_c_navy_blazer.png"
 
 
-def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True) -> str:
+def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True, theme: Theme | None = None) -> str:
     """The host's portrait in a gold ring at the left (founder 2026-11-17: the card felt empty), the show
     name and «اشترك» in the right column. The middle stays free for YouTube's end-screen video tile, which
     is placed in Studio. The ring's moving marks are a separate layer (`end_ring_html`)."""
     import base64
     from pipeline.language import ui
+    t = theme or HOUSE
     d, cx = h * 0.60, w * 0.21
     face = ""
     if portrait and PRESENTER.exists():
@@ -206,35 +273,36 @@ def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True
                 f'<div class="name">{html.escape(ui("host"))}</div>')
     return f"""<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
-body{{background:{INK};color:{PAPER};font-family:{TEXT}}}
+body{{background:{t.ground};color:{t.text};font-family:{t.body}}}
 .face{{position:absolute;left:{cx - d / 2:.0f}px;top:{h * 0.46 - d / 2:.0f}px;width:{d:.0f}px;height:{d:.0f}px;border-radius:50%;
-background-size:{d * 2.45:.0f}px auto;background-position:50% 12%;box-shadow:0 0 0 {h * 0.008:.0f}px {RED}}}
+background-size:{d * 2.45:.0f}px auto;background-position:50% 12%;box-shadow:0 0 0 {h * 0.008:.0f}px {t.rule}}}
 .name{{position:absolute;left:{cx - d / 2:.0f}px;width:{d:.0f}px;top:{h * 0.46 + d / 2 + h * 0.075:.0f}px;text-align:center;
-font:500 {h * 0.026:.0f}px {MONO};letter-spacing:.12em;text-transform:uppercase;color:{STONE}}}
+font:500 {h * 0.026:.0f}px {t.mono};letter-spacing:.12em;text-transform:uppercase;color:{t.quiet}}}
 .col{{position:absolute;right:{w * 0.05:.0f}px;top:0;bottom:0;width:{w * 0.27:.0f}px;display:flex;flex-direction:column;
 justify-content:center;align-items:flex-start;gap:{h * 0.045:.0f}px}}
-.show{{font:800 {h * 0.085:.0f}px/1.05 {DISPLAY};letter-spacing:-.035em}}
-.show{{{FOIL_TEXT}}}
-.bar{{width:{w * 0.08:.0f}px;height:{h * 0.012:.0f}px;background:{RED}}}
-.sub{{font:700 {h * 0.045:.0f}px {TEXT};color:{INK};background:{RED};padding:.3em 1em .36em}}
-.note{{font:500 {h * 0.024:.0f}px {MONO};letter-spacing:.1em;text-transform:uppercase;opacity:.75}}
+.show{{font:800 {h * 0.085:.0f}px/1.05 {t.display};letter-spacing:-.035em}}
+.show{{{t.foil_text}}}
+.bar{{width:{w * 0.08:.0f}px;height:{h * 0.012:.0f}px;background:{t.rule}}}
+.sub{{font:700 {h * 0.045:.0f}px {t.body};color:{t.ground};background:{t.accent};padding:.3em 1em .36em}}
+.note{{font:500 {h * 0.024:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{"color:" + t.quiet if t.light else "opacity:.75"}}}
 </style></head><body>{face}<div class="col" dir="{ui("dir")}">
 <div class="show">{html.escape(show)}</div><div class="bar"></div><div class="sub">{ui("subscribe")}</div>
 <div class="note">{ui("weekly")}</div></div></body></html>"""
 
 
-def end_ring_html(size: int) -> str:
+def end_ring_html(size: int, theme: Theme | None = None) -> str:
     """A transparent square with the opening sting's ring of gold marks; it turns slowly round the portrait."""
     import math
+    rule = (theme or HOUSE).rule
     c, marks = size / 2, []
     for k in range(48):
         ang = 2 * math.pi * k / 48
         r0, r1 = size * 0.455, size * (0.495 if k % 4 == 0 else 0.472)
         marks.append(f'<line x1="{c + r0 * math.cos(ang):.1f}" y1="{c + r0 * math.sin(ang):.1f}" '
                      f'x2="{c + r1 * math.cos(ang):.1f}" y2="{c + r1 * math.sin(ang):.1f}" '
-                     f'stroke="{RED}" stroke-width="{size * (0.006 if k % 4 == 0 else 0.003):.1f}" '
+                     f'stroke="{rule}" stroke-width="{size * (0.006 if k % 4 == 0 else 0.003):.1f}" '
                      f'stroke-linecap="round" opacity="{0.95 if k % 4 == 0 else 0.55}"/>')
-    arc = (f'<circle cx="{c}" cy="{c}" r="{size * 0.435:.1f}" fill="none" stroke="{RED}" stroke-width="{size * 0.004:.1f}" '
+    arc = (f'<circle cx="{c}" cy="{c}" r="{size * 0.435:.1f}" fill="none" stroke="{rule}" stroke-width="{size * 0.004:.1f}" '
            f'stroke-dasharray="{size * 0.5:.0f} {size * 0.18:.0f}" opacity=".8"/>')
     return (f'<!doctype html><html><body style="margin:0;background:transparent">'
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{arc}{"".join(marks)}</svg></body></html>')
@@ -252,14 +320,15 @@ def end_card(cfg: dict[str, Any], out_dir: Path) -> Path | None:
     work = out_dir / "endcard"
     work.mkdir(parents=True, exist_ok=True)
     from pipeline.post.visual_assets import Renderer
+    theme = theme_for(cfg, out_dir.name)
     with Renderer(w, h) as r:
-        png = r.still(end_card_html(_show_name(cfg), w, h), work / "end_card.png")
+        png = r.still(end_card_html(_brand(cfg, theme), w, h, theme=theme), work / "end_card.png")
     ring_px = int(h * 0.60 / 0.87 / 2) * 2                 # the marks sit just outside the portrait
     ring = None
     if PRESENTER.exists():
         with Renderer(ring_px, ring_px) as r:
             ring = work / "end_ring.png"
-            r.page.set_content(end_ring_html(ring_px), wait_until="load")
+            r.page.set_content(end_ring_html(ring_px, theme), wait_until="load")
             r.page.screenshot(path=str(ring), omit_background=True)
     music = str(cfg.get("post", {}).get("audio", {}).get("music", "generated"))
     if music == "none":

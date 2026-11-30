@@ -1,0 +1,31 @@
+# "A · Paper": the identity of the evergreen explainer series (founder 2026-11-30). The weekly news show keeps the
+# house look (pipeline/post/theme.py HOUSE). Chosen automatically for an explainer render folder
+# (reviewed/2026-s<series>e<nn>-<slug>-en), or by `theme: paper` in a week's reviewed/<week>/meta.yaml.
+# Light ground, dark text, ONE violet accent; gold only for thin rules (it fails contrast as text: 2.2:1).
+# Every text pairing is checked against WCAG AA (4.5:1) when the file is loaded (theme.contrast_problems):
+# text 16.5:1, quiet 5.0:1, accent 6.9:1 on the ground.
+ground: "#F4F4F6"
+deep: "#FFFFFF"
+panel: "#FFFFFF"
+text: "#17141F"
+accent: "#5B2BD6"
+on_accent: "#F4F4F6"
+quiet: "#6B6680"
+soft: "#3B3650"
+rule: "#C9A227"
+bar: "#C9A227"
+line: "#D9D6E3"
+foil: "linear-gradient(#5B2BD6,#5B2BD6)"      # flat: the key figure and accent word in violet, never a gradient
+highlight: "rgba(91,43,214,.14)"
+plate: "rgba(255,255,255,.97)"
+card: "#FFFFFF"
+card_text: "#17141F"
+card_shadow: "#D9D6E3"
+card_kicker: "#5B2BD6"
+card_meta: "#6B6680"
+motion_line: "107,102,128"
+motion_dot: "23,20,31"
+motion_pulse: "91,43,214"
+wordmark: "AI This Week ·"
+wordmark_bold: "Explained"
+lanes: ["#5B2BD6", "#17141F", "#6B6680", "#7A5E0A"]

@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # show's name and the key figure; everything else is white. No glows, gradients on backgrounds,
 # particles or circuit lines.
 # The tokens themselves live in pipeline/post/theme.py (one place, so another palette can be dropped in).
-from pipeline.post.theme import HOUSE
+from pipeline.post.theme import HOUSE, Theme
 
 INK, PAPER, RED, STONE = HOUSE.ground, HOUSE.text, HOUSE.accent, HOUSE.quiet   # ground, text, gold, quiet text
 DEEP = HOUSE.deep                                                       # a darker violet for label plates
@@ -78,19 +78,35 @@ def _fonts() -> str:
     return FONTS
 
 
+def wordmark(t: Theme) -> tuple[str, str]:
+    """The name in the corner as (html, css with {size} for the font size): the show's name with an accent dot
+    (house), or the theme's own name, e.g. "AI This Week · **Explained**" (paper, founder 2026-11-30)."""
+    if not t.wordmark:
+        return f"{ui('show')}<b>.</b>", ""
+    return (f"{html.escape(t.wordmark)} <b>{html.escape(t.wordmark_bold)}</b>",
+            (f".tag{{font:500 {{size}}px/1 {t.body};letter-spacing:0;color:{t.quiet};z-index:2}}"
+             f".tag b{{font-weight:700;color:{t.text}}}"))
+
+
 def _page(body: str, w: int, h: int, extra_css: str = "", bg: str | None = None, fg: str | None = None,
-          accent: str | None = None) -> str:
-    """A flat page in the brand's colours with the show's wordmark in the top corner."""
-    bg, fg, gold = bg or INK, fg or PAPER, accent or RED
-    dot = INK if bg == gold else gold
+          accent: str | None = None, theme: Theme | None = None) -> str:
+    """A flat page in the theme's colours (the house by default) with the show's wordmark in the top corner."""
+    t = theme or HOUSE
+    bg, fg, gold = bg or t.ground, fg or t.text, accent or t.accent
+    dot = t.ground if bg == gold else gold
+    mark, mark_css = wordmark(t)
+    if mark_css:
+        mark_css = mark_css.replace("{size}", f"{h * 0.03:.0f}") + "\n"
+    if t.highlight != HOUSE.highlight:      # the key line's sweep (INTRO_CSS) in the theme's tint
+        mark_css += f"body .hi{{background-image:linear-gradient({t.highlight},{t.highlight})}}\n"
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
-body{{background:{bg};color:{fg};font-family:{TEXT}}}
+body{{background:{bg};color:{fg};font-family:{t.body}}}
 .grid{{display:none}}
-.tag{{position:absolute;top:{h * 0.055:.0f}px;right:{w * 0.045:.0f}px;font:800 {h * 0.034:.0f}px/1 {DISPLAY};letter-spacing:-.02em}}
+.tag{{position:absolute;top:{h * 0.055:.0f}px;right:{w * 0.045:.0f}px;font:800 {h * 0.034:.0f}px/1 {t.display};letter-spacing:-.02em}}
 .tag b{{color:{dot}}}
 .tag{{color:{gold}}}
-{extra_css}</style></head><body><div class="grid"></div><div class="tag">{ui("show")}<b>.</b></div>{body}</body></html>"""
+{mark_css}{extra_css}</style></head><body><div class="grid"></div><div class="tag">{mark}</div>{body}</body></html>"""
 
 
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u200D\uFE0F\U0001F3FB-\U0001F3FF]+")
@@ -131,23 +147,28 @@ def card_headline(item: NewsItem) -> str:
     return ", ".join(x for x in (f"Report by {item.source}", when) if x)
 
 
-def source_html(item: NewsItem, w: int, h: int) -> str:
+def source_html(item: NewsItem, w: int, h: int, theme: Theme | None = None) -> str:
+    t = theme or HOUSE
     domain = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", item.url or ""))
     if "news.google.com" in domain:
         domain = ""
     date = item.published.strftime("%Y-%m-%d") if item.published else ""
+    # the line under the corner name: faded text on a dark ground, the quiet colour on a light one (4.5:1 there)
+    credit = f"color:{t.quiet}" if t.light else f"color:{t.text};opacity:.7"
+    # white paper on a light ground: a hairline edge so the clipping reads as a sheet
+    edge = f"\n.clip{{outline:{max(1, h * 0.0015):.1f}px solid {t.line}}}" if t.light else ""
     css = f""".clip{{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-1.2deg);
-width:{w * 0.64:.0f}px;background:{PAPER};color:{INK};padding:{h * 0.055:.0f}px {w * 0.04:.0f}px;
-box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {RED}}}
-.pub{{display:inline-block;font:700 {h * 0.024:.0f}px {MONO};letter-spacing:.14em;text-transform:uppercase;color:#9A7A1E}}
-.hl{{font:700 {h * 0.062:.0f}px/1.14 {DISPLAY};letter-spacing:-.02em;margin:.5em 0 .5em;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}}
-.meta{{font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.08em;color:#6B5E8C}}
-.credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.1em;text-transform:uppercase;color:{PAPER};opacity:.7}}"""
+width:{w * 0.64:.0f}px;background:{t.card};color:{t.card_text};padding:{h * 0.055:.0f}px {w * 0.04:.0f}px;
+box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {t.card_shadow}}}
+.pub{{display:inline-block;font:700 {h * 0.024:.0f}px {t.mono};letter-spacing:.14em;text-transform:uppercase;color:{t.card_kicker}}}
+.hl{{font:700 {h * 0.062:.0f}px/1.14 {t.display};letter-spacing:-.02em;margin:.5em 0 .5em;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}}
+.meta{{font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.08em;color:{t.card_meta}}}
+.credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{credit}}}"""
     body = f"""<div class="clip"><div class="pub">{html.escape(item.source)}</div>
 <div class="hl" dir="auto">{html.escape(card_headline(item))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>
 <div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(item.source)}</div>"""
-    return _page(body, w, h, css)
+    return _page(body, w, h, css + edge, theme=t)
 
 
 def short_title(text: str, limit: int = 60) -> str:
@@ -159,15 +180,17 @@ def short_title(text: str, limit: int = 60) -> str:
     return cut + "…"
 
 
-def title_html(text: str, w: int, h: int) -> str:
+def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
     """A story opener: the headline set left like a front page, one accent rule under it. Type shrinks for long
     text so a headline fits in about three lines (founder 2026-11-21: the 6:47 card was cluttered)."""
+    t = theme or HOUSE
     n = len(text)
     scale = 0.135 if n <= 24 else 0.105 if n <= 36 else 0.08 if n <= 60 else 0.065
     css = f""".t{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.04:.0f}px}}
-.p{{font:800 {round(h * scale)}px/1.05 {DISPLAY};letter-spacing:-.035em;text-align:start;max-width:{w * 0.8:.0f}px}}
-.bar{{width:{w * 0.09:.0f}px;height:{h * 0.01:.0f}px;background:{FOIL};transform-origin:left}}"""
-    return _page(f'<div class="t"><div class="p" dir="auto">{html.escape(text)}</div><div class="bar"></div></div>', w, h, css)
+.p{{font:800 {round(h * scale)}px/1.05 {t.display};letter-spacing:-.035em;text-align:start;max-width:{w * 0.8:.0f}px}}
+.bar{{width:{w * 0.09:.0f}px;height:{h * 0.01:.0f}px;background:{t.bar};transform-origin:left}}"""
+    return _page(f'<div class="t"><div class="p" dir="auto">{html.escape(text)}</div><div class="bar"></div></div>', w, h, css,
+                 theme=t)
 
 
 NUM_RE = re.compile(r"^(?P<pre>[^\d]*)(?P<num>\d[\d,]*(?:\.\d+)?)(?P<post>.*)$")
@@ -195,13 +218,14 @@ def number_size(figure: str, w: int, h: int) -> float:
     return min(h * 0.3, (w * 0.84) / (max(1, len(figure)) * 0.58))
 
 
-def number_html(figure: str, label: str, w: int, h: int) -> str:
+def number_html(figure: str, label: str, w: int, h: int, theme: Theme | None = None) -> str:
+    t = theme or HOUSE
     css = f""".n{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.03:.0f}px}}
-#fig{{font:800 {number_size(figure, w, h):.0f}px/1.0 {DISPLAY};white-space:nowrap;letter-spacing:-.04em;{FOIL_TEXT};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
-.l{{font:500 {h * 0.05:.0f}px/1.3 {TEXT};max-width:{w * 0.72:.0f}px;text-align:start;color:#E4DCF7;
-border-top:{h * 0.006:.0f}px solid {RED};padding-top:{h * 0.03:.0f}px}}"""
+#fig{{font:800 {number_size(figure, w, h):.0f}px/1.0 {t.display};white-space:nowrap;letter-spacing:-.04em;{t.foil_text};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
+.l{{font:500 {h * 0.05:.0f}px/1.3 {t.body};max-width:{w * 0.72:.0f}px;text-align:start;color:{t.soft};
+border-top:{h * 0.006:.0f}px solid {t.rule};padding-top:{h * 0.03:.0f}px}}"""
     lab = f'<div class="l" dir="auto">{html.escape(label)}</div>' if label.strip() else ""
-    return _page(f'<div class="n"><div id="fig">{html.escape(figure)}</div>{lab}</div>', w, h, css)
+    return _page(f'<div class="n"><div id="fig">{html.escape(figure)}</div>{lab}</div>', w, h, css, theme=t)
 
 
 # The cards' ~1 s intro, as CSS animations that end on the still design. Renderer.animate seeks
@@ -235,8 +259,9 @@ def animated(page_html: str) -> str:
 class Renderer:
     """One Chromium for all cards of an episode."""
 
-    def __init__(self, w: int, h: int):
+    def __init__(self, w: int, h: int, theme: Theme | None = None):
         self.w, self.h = w, h
+        self.theme = theme or HOUSE        # for the cards it draws itself (the house animation, the count-up)
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright
@@ -275,8 +300,11 @@ class Renderer:
     def tech_motion(self, seed: str, frames_dir: Path, seconds: float, fps: int = 30) -> int:
         """A moving network of nodes and travelling pulses, rendered frame by frame (deterministic)."""
         frames_dir.mkdir(parents=True, exist_ok=True)
-        self.page.set_content(_page(TECH_MOTION_HTML.format(w=self.w, h=self.h, seed=_seed(seed)), self.w, self.h),
-                              wait_until="load")
+        t = self.theme
+        self.page.set_content(_page(TECH_MOTION_HTML.format(w=self.w, h=self.h, seed=_seed(seed), line=t.motion_line,
+                                                            dot=t.motion_dot, pulse=t.motion_pulse,
+                                                            k=MOTION_ALPHA[t.light]),
+                                    self.w, self.h, theme=t), wait_until="load")
         n = max(1, round(seconds * fps))
         for k in range(n):
             self.page.evaluate(f"draw({k / fps:.4f})")
@@ -292,8 +320,8 @@ class Renderer:
         start = (split_figure(left) or (None, 0.0))[1] if arrow else 0.0
         prefix = f"{left.strip()} → " if arrow else ""
         if not parts:
-            return self.animate(number_html(figure, label, self.w, self.h), frames_dir, frames, fps)
-        self.page.set_content(animated(number_html(figure, label, self.w, self.h)), wait_until="load")
+            return self.animate(number_html(figure, label, self.w, self.h, self.theme), frames_dir, frames, fps)
+        self.page.set_content(animated(number_html(figure, label, self.w, self.h, self.theme)), wait_until="load")
         self.page.evaluate("document.fonts.ready")
         for k in range(frames):
             x = (k + 1) / frames
@@ -371,12 +399,14 @@ def photo_parts(payload: str) -> tuple[str, str, str]:
     return subject.strip(), name.strip(), role.strip()
 
 
-def name_html(name: str, role: str, w: int, h: int) -> str:
+def name_html(name: str, role: str, w: int, h: int, theme: Theme | None = None) -> str:
     """A lower-third name label on a transparent page, overlaid on a photo."""
+    t = theme or HOUSE
+    plate = t.panel if t.light else t.ground        # house: the violet ground; paper: a white plate
     css = f""".nm{{position:absolute;left:{w * 0.06:.0f}px;bottom:{h * 0.2:.0f}px;padding:{h * 0.018:.0f}px {w * 0.018:.0f}px;
-background:{INK};border-left:{h * 0.008:.0f}px solid {RED};box-shadow:0 {h * 0.01:.0f}px {h * 0.03:.0f}px rgba(0,0,0,.35)}}
-.n{{font:800 {h * 0.042:.0f}px/1.1 {DISPLAY};color:{PAPER};letter-spacing:-.01em}}
-.r{{font:500 {h * 0.026:.0f}px/1.3 {TEXT};color:#E4DCF7;margin-top:{h * 0.006:.0f}px}}"""
+background:{plate};border-left:{h * 0.008:.0f}px solid {t.rule if t.light else t.accent};box-shadow:0 {h * 0.01:.0f}px {h * 0.03:.0f}px rgba(0,0,0,.35)}}
+.n{{font:800 {h * 0.042:.0f}px/1.1 {t.display};color:{t.text};letter-spacing:-.01em}}
+.r{{font:500 {h * 0.026:.0f}px/1.3 {t.body};color:{t.soft};margin-top:{h * 0.006:.0f}px}}"""
     role_div = f'<div class="r">{html.escape(role)}</div>' if role else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:transparent}}
@@ -726,15 +756,19 @@ window.draw=(t)=>{{
   const R=Math.min(W,H)*0.24;
   for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){{
     const dx=P[i].x-P[j].x, dy=P[i].y-P[j].y, d=Math.hypot(dx,dy);
-    if(d<R){{ctx.strokeStyle=`rgba(232,178,74,${{0.5*(1-d/R)}})`;ctx.lineWidth=W/1100;ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(P[j].x,P[j].y);ctx.stroke();}}
+    if(d<R){{ctx.strokeStyle=`rgba({line},${{{k}*(1-d/R)}})`;ctx.lineWidth=W/1100;ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(P[j].x,P[j].y);ctx.stroke();}}
   }}
-  for(const q of P){{const a=.45+.35*Math.sin(t*2+q.p);ctx.fillStyle=`rgba(244,241,234,${{a}})`;ctx.beginPath();ctx.arc(q.x,q.y,W/620,0,6.29);ctx.fill();}}
+  for(const q of P){{const a=.45+.35*Math.sin(t*2+q.p);ctx.fillStyle=`rgba({dot},${{a}})`;ctx.beginPath();ctx.arc(q.x,q.y,W/620,0,6.29);ctx.fill();}}
   for(const u of pulses){{const A=P[u.a],B=P[u.b],k=((t*.35+u.o)%1);
-    ctx.fillStyle='rgba(232,178,74,.9)';ctx.beginPath();ctx.arc(A.x+(B.x-A.x)*k,A.y+(B.y-A.y)*k,W/480,0,6.29);ctx.fill();}}
+    ctx.fillStyle='rgba({pulse},.9)';ctx.beginPath();ctx.arc(A.x+(B.x-A.x)*k,A.y+(B.y-A.y)*k,W/480,0,6.29);ctx.fill();}}
 }};
 draw(0);
 }})();
 </script>"""
+
+
+# the network's line strength: 0.5 on the dark house ground; a light ground shows lines darker, so they are fainter
+MOTION_ALPHA = {False: "0.5", True: "0.35"}
 
 
 def _seed(text: str) -> int:
@@ -742,21 +776,23 @@ def _seed(text: str) -> int:
     return zlib.crc32(text.encode("utf-8")) or 1
 
 
-def backdrop_html(seed: str, w: int, h: int) -> str:
+def backdrop_html(seed: str, w: int, h: int, theme: Theme | None = None) -> str:
     """The no-footage fallback: a branded motion backdrop, varied by the shot's search terms so two
     fallbacks in one episode do not look identical. No text: it never claims to show anything."""
     import random
+    t = theme or HOUSE
+    line, dot = (t.accent, t.quiet) if t.light else (GOLD, SAND)
     rnd = random.Random(seed)
     paths = []
     for _ in range(5):
         y0, y1, y2 = (rnd.uniform(0.15, 0.85) * h for _ in range(3))
         paths.append(f'<path d="M -50 {y0:.0f} C {w * 0.35:.0f} {y1:.0f}, {w * 0.65:.0f} {y2:.0f}, {w + 50} {rnd.uniform(0.2, 0.8) * h:.0f}" '
-                     f'stroke="{GOLD}" stroke-opacity="{rnd.uniform(0.12, 0.35):.2f}" stroke-width="{rnd.uniform(1.5, 4):.1f}" fill="none"/>')
+                     f'stroke="{line}" stroke-opacity="{rnd.uniform(0.12, 0.35):.2f}" stroke-width="{rnd.uniform(1.5, 4):.1f}" fill="none"/>')
     dots = "".join(f'<circle cx="{rnd.uniform(0, w):.0f}" cy="{rnd.uniform(0, h):.0f}" r="{rnd.uniform(1, 3.5):.1f}" '
-                   f'fill="{SAND}" fill-opacity="{rnd.uniform(0.15, 0.5):.2f}"/>' for _ in range(70))
-    glow = f"radial-gradient(60% 50% at {rnd.uniform(20, 80):.0f}% {rnd.uniform(25, 75):.0f}%,rgba(232,178,74,.16) 0%,transparent 70%)"
+                   f'fill="{dot}" fill-opacity="{rnd.uniform(0.15, 0.5):.2f}"/>' for _ in range(70))
+    glow = f"radial-gradient(60% 50% at {rnd.uniform(20, 80):.0f}% {rnd.uniform(25, 75):.0f}%,rgba({t.motion_pulse},{'0' if t.light else '.16'}) 0%,transparent 70%)"
     body = f'<div style="position:absolute;inset:0;background:{glow}"></div><svg width="{w}" height="{h}" style="position:absolute;inset:0">{"".join(paths)}{dots}</svg>'
-    return _page(body, w, h)
+    return _page(body, w, h, theme=t)
 
 
 # ── Episode assets ───────────────────────────────────────────────────────────
@@ -795,6 +831,13 @@ def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | Non
         r.raise_for_status()
         dest.write_bytes(r.content)
     return dest
+
+
+def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -> str:
+    """The card cache key (card_cache/<key>.mp4): the card's content, the picture size and the theme. The house
+    key keeps its old form, so the weekly show's kept cards stay valid."""
+    parts = (key_parts, w, h, fps) if theme.name == "house" else (key_parts, w, h, fps, "theme", theme.name)
+    return hashlib.sha256(repr(parts).encode()).hexdigest()[:24]
 
 
 def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path) -> tuple[dict[int, Path], list[dict]]:
@@ -838,7 +881,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         except charts_mod.ChartError as exc:
             charts_error = str(exc)
             log.warning("Charts: %s", exc)
-    theme = theme_for(cfg)
+    # The episode's identity (pipeline/post/theme.py): the house look for the weekly show, «paper» for an explainer.
+    theme = theme_for(cfg, out_dir.name)
     clips: dict[int, Path] = {}
     credits: list[dict] = []
     cards_needed = any(s.mode != "face" for s in shots)   # stock needs it too, for the backdrop fallback
@@ -860,7 +904,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
 
     def cached(key_parts: tuple, need: int, frames: int, make) -> Path:
         nonlocal reused
-        key = hashlib.sha256(repr((key_parts, w, h, fps)).encode()).hexdigest()[:24]
+        # the theme is part of every card's key: a change of identity draws every card again
+        key = card_key(key_parts, w, h, fps, theme)
         hit, meta_f = store / f"{key}.mp4", store / f"{key}.json"
         kept_keys.update({hit.name, meta_f.name})
         if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
@@ -876,7 +921,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         with TIMER.detail("visuals: stock search + parallel download"):
             prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")],
                            stock_dir, used, search[1], w, workers=int(v.get("stock", {}).get("download_workers", 8)))
-    renderer = Renderer(w, h) if cards_needed else None
+    renderer = Renderer(w, h, theme) if cards_needed else None
     if renderer:
         renderer.__enter__()
     # The house network animation is the fallback for every shot without footage, and the explainer drafts were a
@@ -887,7 +932,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     pic = sum(s.seconds for s in shots if s.mode != "face") or 1.0
     net = {"secs": 0.0, "end": -1e9}
     net_share, net_gap = float(hv.get("network_share", 0.05)), float(hv.get("network_gap_seconds", 60))
-    lib_left = list(library_clips())
+    # a light theme skips the library clips made in the house violet (their description says so)
+    lib_left = [c for c in library_clips() if not (theme.light and "violet" in c[0].lower())]
 
     def house(n: int, s, secs: float, dest: Path, seed: str, why: str) -> Path:
         need, frames = round(s.seconds * fps) + hold, round(secs * fps)
@@ -924,7 +970,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 return made(cached(("house-library", url), need, frames, lambda: stock_clip(src, secs, dest, w, h, fps)))
         s.notes.append(f"{why}; house backdrop")
         return made(cached(("house-backdrop", seed), need, frames, lambda: still_clip(
-            renderer.still(backdrop_html(seed, w, h), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps)))
+            renderer.still(backdrop_html(seed, w, h, theme), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps)))
 
     try:
         seen: dict[tuple, int] = {}
@@ -940,7 +986,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             shot_key = None
             if s.kind in ("stock", "generated", "photo"):
                 rep = seen[(s.kind, s.payload)] = seen.get((s.kind, s.payload), 0) + 1
-                shot_key = hashlib.sha256(repr(("shot", s.kind, s.payload, rep, w, h, fps)).encode()).hexdigest()[:24]
+                # a photo carries its name plate, drawn in the theme: a change of identity makes it again
+                key = ("shot", s.kind, s.payload, rep, w, h, fps) + ((theme.name,) if s.kind == "photo" else ())
+                shot_key = hashlib.sha256(repr(key).encode()).hexdigest()[:24]
                 hit, meta_f = store / f"{shot_key}.mp4", store / f"{shot_key}.json"
                 kept_keys.update({hit.name, meta_f.name})
                 if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
@@ -979,15 +1027,15 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     item = by_id.get(s.payload) if s.kind == "source" else None
                     from pipeline.ingestion.publishers import on_screen_ok
                     if s.kind == "title":
-                        page = title_html(s.payload, w, h)
+                        page = title_html(s.payload, w, h, theme)
                     elif item is not None and not on_screen_ok(item):   # radar note / tier-C outlet: never the credit
                         s.notes.append(f"source {s.payload} ({item.source}) is not creditable on screen; title card instead")
-                        page = title_html((item.entities[0] if item.track == "radar" and item.entities else short_title(item.title)), w, h)
+                        page = title_html((item.entities[0] if item.track == "radar" and item.entities else short_title(item.title)), w, h, theme)
                     elif item is None:
                         s.notes.append(f"unknown source id {s.payload}; title card instead")
-                        page = title_html(ui("source"), w, h)
+                        page = title_html(ui("source"), w, h, theme)
                     else:
-                        page = source_html(item, w, h)
+                        page = source_html(item, w, h, theme)
                     fdir = work / f"shot_{n:03d}_frames"
                     clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
                         fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
@@ -1023,7 +1071,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     if needs_pin(subject) and not subject.startswith("File:") and not pinned(subject):
                         # a head of state or royal is never a search pick (W48: the Crown Prince shown as his father)
                         s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
-                        page = title_html(", ".join(x for x in (who or subject, role) if x), w, h)
+                        page = title_html(", ".join(x for x in (who or subject, role) if x), w, h, theme)
                         fdir = work / f"shot_{n:03d}_frames"
                         clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
                             fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
@@ -1031,7 +1079,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     with TIMER.detail("visuals: photos"):
                         got = fetch_photo(subject, photo_dir, avoid=avoid)
                     if got:
-                        label = renderer.still(name_html(who, role, w, h), work / f"shot_{n:03d}_name.png",
+                        label = renderer.still(name_html(who, role, w, h, theme), work / f"shot_{n:03d}_name.png",
                                                transparent=True) if who else None
                         clips[n] = photo_clip(got[0], secs, dest, w, h, fps, label=label)
                         if got[1] not in credits:

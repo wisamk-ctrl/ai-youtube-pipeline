@@ -30,3 +30,11 @@ a serif headline face, red, green, cream.
 cards, overlays, thumbnail, end card and Shorts, and the explainer charts take the theme directly. A second palette
 (for example an explainer-series identity) is a `config/themes/<name>.yaml` switched on with `visuals.theme`. `sting/film.js` carries the same values. `scripts/brand_assets.py assets/brand` rebuilds the logo
 and banners. Fonts are in `assets/fonts/` (all under the Open Font License).
+
+## The explainer identity: «paper» (founder 2026-11-30)
+The evergreen explainer series (render folders `reviewed/2026-s<series>e<nn>-<slug>-en`) wear `config/themes/paper.yaml`:
+ground `#F4F4F6`, panel `#FFFFFF`, text `#17141F`, quiet `#6B6680`, one violet accent `#5B2BD6`, gold `#C9A227` for
+thin rules only (2.2:1 as text, never text), line `#D9D6E3`; same fonts. The name reads "AI This Week · **Explained**"
+and the thumbnail carries the series badge (`series_badge:` in the episode's meta.yaml). An explainer folder picks it
+by its name, or any week by `theme:` in its meta.yaml (`pipeline/post/theme.py` apply_theme). The weekly show is
+unchanged. Every text pairing is checked against WCAG AA when the theme loads.
