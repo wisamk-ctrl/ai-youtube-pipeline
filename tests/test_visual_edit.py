@@ -274,6 +274,51 @@ def test_tech_motion_frames_move(tmp_path):
     assert frames[0].read_bytes() != frames[-1].read_bytes()   # it actually moves
 
 
+def test_card_frames_use_the_fast_capture_and_fall_back_to_a_screenshot(tmp_path):
+    import base64
+    shots, sent = [], []
+
+    class Page:
+        def screenshot(self, path):
+            shots.append(path)
+            Path(path).write_bytes(b"slow")
+
+    class Cdp:
+        def send(self, method, params):
+            sent.append((method, params))
+            return {"data": base64.b64encode(b"fast").decode()}
+
+    class Broken:
+        def send(self, method, params):
+            sent.append("broken")
+            raise RuntimeError("no such parameter")
+
+    r = visual_assets.Renderer(8, 4)
+    r.page, r._cdp = Page(), Cdp()
+    r._frame(tmp_path / "a.png")
+    assert (tmp_path / "a.png").read_bytes() == b"fast" and not shots
+    assert sent == [("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})]   # PNG: lossless
+    r._cdp = Broken()                        # an older Chromium: the frame is still made, and it is asked once only
+    r._frame(tmp_path / "b.png")
+    r._frame(tmp_path / "c.png")
+    assert (tmp_path / "b.png").read_bytes() == b"slow" and len(shots) == 2 and sent.count("broken") == 1
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg") or not _chromium_ok(), reason="needs ffmpeg and Chromium")
+def test_the_fast_capture_has_the_same_pixels_as_a_screenshot(tmp_path):
+    def pixels(p: Path) -> bytes:
+        return subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
+                              capture_output=True, check=True).stdout
+
+    with visual_assets.Renderer(320, 180) as r:
+        assert r._cdp is not None
+        r.page.set_content(visual_assets.title_html("The same picture, sooner", 320, 180), wait_until="load")
+        r.page.evaluate("document.fonts.ready")
+        r._frame(tmp_path / "fast.png")
+        r.page.screenshot(path=str(tmp_path / "slow.png"))
+    assert pixels(tmp_path / "fast.png") == pixels(tmp_path / "slow.png")
+
+
 def test_director_gets_one_round_of_screen_time_feedback():
     words = " ".join(["كلمة"] * 40) + "."
     all_visual = f"[Visual: title عنوان]\n{words}\n[Visual: title تاني]\n{words}"

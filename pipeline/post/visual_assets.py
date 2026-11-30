@@ -262,6 +262,7 @@ class Renderer:
     def __init__(self, w: int, h: int, theme: Theme | None = None):
         self.w, self.h = w, h
         self.theme = theme or HOUSE        # for the cards it draws itself (the house animation, the count-up)
+        self._cdp = None                   # Chromium's own protocol, for the fast frame capture (_frame)
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright
@@ -272,11 +273,29 @@ class Renderer:
             path = os.environ.get("CHROMIUM_PATH") or "/opt/pw-browsers/chromium"
             self.browser = self._pw.chromium.launch(executable_path=path)
         self.page = self.browser.new_page(viewport={"width": self.w, "height": self.h})
+        try:
+            self._cdp = self.page.context.new_cdp_session(self.page)
+        except Exception:
+            self._cdp = None
         return self
 
     def __exit__(self, *exc):
         self.browser.close()
         self._pw.stop()
+
+    def _frame(self, dest: Path) -> None:
+        """One frame of an animation, as a PNG. Chromium's fast PNG capture: the same pixels as a screenshot, in
+        about half the time, because the file is packed less tightly (2026-11-30: at 4K a card's 30 frames took
+        2.9 s as screenshots and 1.5 s this way, and the frames were three-fifths of a card's cost). A Chromium
+        that does not know the option falls back to the screenshot."""
+        if self._cdp is not None:
+            try:
+                data = self._cdp.send("Page.captureScreenshot", {"format": "png", "optimizeForSpeed": True})["data"]
+                dest.write_bytes(base64.b64decode(data))
+                return
+            except Exception:
+                self._cdp = None
+        self.page.screenshot(path=str(dest))
 
     def still(self, page_html: str, dest: Path, transparent: bool = False) -> Path:
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -294,7 +313,7 @@ class Renderer:
         n = max(1, min(frames, round((intro or INTRO_SECONDS) * fps)))
         for k in range(n):
             self.page.evaluate(_SEEK_JS, k * 1000 / fps)
-            self.page.screenshot(path=str(frames_dir / f"f{k:04d}.png"))
+            self._frame(frames_dir / f"f{k:04d}.png")
         return n
 
     def tech_motion(self, seed: str, frames_dir: Path, seconds: float, fps: int = 30) -> int:
@@ -308,7 +327,7 @@ class Renderer:
         n = max(1, round(seconds * fps))
         for k in range(n):
             self.page.evaluate(f"draw({k / fps:.4f})")
-            self.page.screenshot(path=str(frames_dir / f"f{k:04d}.png"))
+            self._frame(frames_dir / f"f{k:04d}.png")
         return n
 
     def count_up(self, figure: str, label: str, frames_dir: Path, frames: int, fps: int = 30) -> int:
@@ -329,7 +348,7 @@ class Renderer:
             value = start + (parts[1] - start) * ease
             self.page.evaluate("t => document.getElementById('fig').textContent = t", prefix + fmt_figure(parts, value))
             self.page.evaluate(_SEEK_JS, k * 1000 / fps)
-            self.page.screenshot(path=str(frames_dir / f"f{k:04d}.png"))
+            self._frame(frames_dir / f"f{k:04d}.png")
         return frames
 
 
