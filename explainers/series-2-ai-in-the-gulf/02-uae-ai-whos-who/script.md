@@ -150,6 +150,8 @@ In May 2025, the UAE and US AI Campus, a five-gigawatt site, was unveiled in Abu
 
 Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips. OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE will be the first country to enable ChatGPT nationwide. [Pause] Reuters puts the first phase at 30 billion dollars. [Pause]
 
+Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE into a closer export-control group. G42 says it and Core42 were approved to receive advanced chips. [Pause] On the second of November 2026, Abu Dhabi signed four agreements with OpenAI. Abu Dhabi's Media Office says one makes ADNOC the first energy company to deploy OpenAI's frontier technology. [Pause] As of late November 2026, we found no official announcement that Stargate's first 200 megawatts are live. [Pause]
+
 [On-Screen Text: Wissam's view]
 
 This next part is my personal view, not my employer's. And nothing in this episode is investment advice. [DRAFT VIEW: founder to confirm]
