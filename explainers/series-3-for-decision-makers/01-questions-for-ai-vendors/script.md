@@ -206,15 +206,15 @@ The UAE central bank expects audit rights in contracts. It also expects annual c
 
 «[DRAFT VIEW: founder to confirm]»
 
-This next part is my personal view, not my employer's, and nothing here is legal or investment advice. After many years selling and buying software in this region, I feel proud seeing our regulators write these questions so plainly.
+This next part is my personal view, not my employer's, and nothing here is legal or investment advice. After many years selling software in this region, I feel proud seeing our regulators write these questions so plainly.
 
 [Pause]
 
-The off switch and the update notice are the two I see skipped most. Teams fall in love with the demo and forget day two. So here is something practical. Before any pilot, I ask the vendor to show me, live, how we would stop the system.
+The off switch and the update notice are easy to skip. A demo shows the best day. These two questions are about day two. [Pause] So here is a question worth asking before any pilot. Can the vendor show you, live, how the system would be stopped?
 
 [Pause]
 
-Then I ask how they will tell us before the model changes. In my experience, the teams that get vague answers here are the ones who regret it later.
+And how will they tell you before the model changes? A clear answer to both is a good sign.
 
 [Pause]
 

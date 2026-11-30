@@ -107,3 +107,5 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 - **Evergreen length and view wording (founder 2026-11-30).** Evergreen explainers have no word cap: the series
   target is a floor, so an episode runs longer when the subject needs it (never padding). In views, "our regulators"
   for the Gulf's regulators is approved wording.
+- **The host's own experience (founder 2026-11-30).** Wissam sold software; he did not buy it. Never write views
+  in which he buys from or questions vendors ("I ask the vendor…"); frame such checks as "a question worth asking".
