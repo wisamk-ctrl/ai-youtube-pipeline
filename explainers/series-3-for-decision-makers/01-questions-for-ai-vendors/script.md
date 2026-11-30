@@ -1,4 +1,4 @@
-A UAE data residency promise can still leave your logins and billing outside the country. As of late 2026, OpenAI's own help page says so. By the end, you'll know the key questions to ask any AI vendor before you sign.
+Even with UAE data residency, your logins and billing may still sit outside the country. As of late 2026, OpenAI's own help page says so. By the end, you'll know the key questions to ask any AI vendor before you sign.
 
 [Pause]
 
@@ -30,7 +30,7 @@ NIST, the US government standards agency, released its AI Risk Management Framew
 
 [Pause]
 
-ISO, the international standards body, published ISO/IEC 42001 in December 2023. ISO calls it "the world's first AI management system standard". It certifies how a company manages AI, not a specific product.
+ISO, the international standards body, published a standard called ISO 42001 in December 2023. ISO calls it "the world's first AI management system standard". Certification under it covers how a company manages AI, not a specific product.
 
 [Pause]
 
@@ -38,7 +38,9 @@ The UK government's 2020 procurement guidelines list ten considerations. Number 
 
 [Pause]
 
-The US Office of Management and Budget issued memo M-25-22 in April 2025. It sets out how federal agencies buy AI.
+The US Office of Management and Budget issued a memo in April 2025.
+
+[On-Screen Text: OMB memo M-25-22, April 2025] It sets out how federal agencies buy AI.
 
 [On-Screen Text: CBUAE, February 2026 | QCB, September 2024]
 
@@ -74,7 +76,7 @@ Here is how one vendor words it. OpenAI's privacy page, updated in January 2026,
 
 [Pause]
 
-A November 2025 post adds, "unless a customer explicitly opts in". The UK guidance adds a related question: what data did the supplier train on?
+An OpenAI post from November 2025 adds, "unless a customer explicitly opts in". The UK guidance adds a related question: what data did the supplier train on?
 
 Question two: where is our data stored, and where is it processed?
 
@@ -94,21 +96,17 @@ If the engine work happens in another country, the car still crosses the border.
 
 [Pause]
 
-OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing. As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Edu. One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT, are not available in the UAE.
+OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing. As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education. One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT, are not available in the UAE.
 
 [Pause]
 
-The vendor's own wording matters here. Asked whether inference residency keeps all processing in-region, the page answers, "No." Logins, billing and workspace metadata may sit outside. New features are not covered unless OpenAI explicitly says they are. These terms change fast.
-
-[Pause]
-
-A November 2025 Computerworld report said inference then defaulted to the US. The newer help page differs.
+The vendor's own wording matters here. Asked whether inference residency keeps all processing in-region, the page answers, "No." Logins, billing and workspace details, called metadata, may sit outside. New features are not covered unless OpenAI explicitly says they are. These terms change fast. In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
 
 [On-Screen Text: Microsoft 365 Copilot, UAE processing announced 14 Oct 2025]
 
 [Pause]
 
-Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". Microsoft says data stays in the country "under normal operations". A fair follow-up: what happens in abnormal ones?
+Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date. Microsoft says data stays in the country "under normal operations". That wording covers normal operations.
 
 [Pause]
 
@@ -130,25 +128,25 @@ SOC 2 is an independent auditor's report on a company's controls, meaning its sa
 
 [Pause]
 
-Then there are the two types. The AICPA, the US accounting body behind these criteria, explains the difference. A Type 2 report gives an opinion on whether controls worked over a period, with the tests and results. A Type 1 report has neither. So ask which type, and for what period.
+Then there are the two types. The AICPA, the US accounting body behind these criteria, explains the difference. A Type 2 report gives an opinion on whether controls worked over a period, with the tests and results. A Type 1 report has neither. So the type, and the period covered, both matter.
 
 [Pause]
 
-The AICPA also says it is looking into anonymous allegations about one compliance vendor offering these services. It says SOC services "should be thoroughly evaluated".
+The AICPA also says it is looking into anonymous allegations about one compliance vendor offering these services. These are allegations, not findings. It says SOC services "should be thoroughly evaluated".
 
 Back to the car. The dealer's "certified" badge might cover the showroom, not the workshop. Read the service history.
 
 [Pause]
 
-Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO/IEC 42001 certificate in Saudi Arabia in November 2025. It went to Unifonic, a Saudi firm.
+Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO 42001 certificate in Saudi Arabia in November 2025. It went to Unifonic, a Saudi firm.
 
 [Pause]
 
-SGS says the scope covers specific AI uses, "as defined in the Statement of Applicability". That document lists what the certificate covers. Ask to see it.
+SGS says the scope covers specific AI uses, "as defined in the Statement of Applicability". That document lists what the certificate covers. Buyers can ask to see it.
 
 [Pause]
 
-In the DIFC, Dubai's financial centre, misleading claims about certifications can count as an unfair or deceptive practice. DIFC's own AI certification assesses the system, not the company. [Pause] It lasts a maximum of three years.
+In the Dubai International Financial Centre, or DIFC, a financial free zone, its data protection rules say misleading claims about certifications can count as an unfair or deceptive practice. DIFC's own AI certification assesses the system, not the company. [Pause] It lasts a maximum of three years.
 
 Question four: how did you test accuracy, and can we test it ourselves?
 
@@ -190,17 +188,17 @@ Question six: what happens when it fails, or the model changes?
 
 [Pause]
 
-NIST suggests asking for notice of serious incidents. It also suggests service level agreements, the contract's promised performance, covering response times. It recommends rehearsing incident plans "at a regular cadence".
+NIST suggests asking for notice of serious incidents. It also suggests service level agreements, the contract's promised performance, covering response times. It suggests rehearsing incident plans "at a regular cadence".
 
 [Pause]
 
-Models also change underneath you. SDAIA warns that providers "may update their offerings without informing end users". The US memo suggests notice before new features, and the right to "roll-back to a previous version". The UAE central bank says automatic updates should be tested before use.
+Models also change underneath you. SDAIA warns that providers "may update their offerings without informing end users". The US memo suggests notice before new features, and an option to "roll-back to a previous version". The UAE central bank says automatic updates should be tested before use.
 
 Question seven: can we, and our regulator, audit you?
 
 [Pause]
 
-The UAE central bank expects audit rights in contracts. It also expects annual reviews by independent, qualified third parties. In Qatar, according to that law firm summary, firms register every AI system and name its provider. For high-risk AI, purchase or outsourcing agreements need QCB approval before signing.
+The UAE central bank expects audit rights in contracts. It also expects annual cybersecurity reviews by independent, qualified third parties. In Qatar, according to that law firm summary, firms register every AI system and name its provider. For high-risk AI, purchase or outsourcing agreements need approval from Qatar Central Bank before signing.
 
 [On-Screen Text: Wissam's view]
 
@@ -208,7 +206,7 @@ The UAE central bank expects audit rights in contracts. It also expects annual r
 
 «[DRAFT VIEW: founder to confirm]»
 
-This next part is my personal view, not my employer's, and nothing here is investment advice. After many years selling and buying software in this region, I feel proud seeing our regulators write these questions so plainly.
+This next part is my personal view, not my employer's, and nothing here is legal or investment advice. After many years selling and buying software in this region, I feel proud seeing our regulators write these questions so plainly.
 
 [Pause]
 
@@ -232,7 +230,7 @@ Question eight: how do we leave?
 
 [Pause]
 
-The US memo lists protections against lock-in. These include knowledge transfer, data and model portability, clear licences and pricing transparency. At contract end, both sides agree on the format and usability of the data.
+The US memo lists protections against lock-in. These include knowledge transfer, data and model portability, clear licences and pricing transparency. At contract end, it asks both sides to agree on the format and usability of the data.
 
 [Pause]
 
@@ -242,7 +240,7 @@ Question nine: what will we really pay?
 
 [Pause]
 
-The US memo favours no minimum spend and uniform, public prices. The Open Contracting guidance asks for separate pilot and production charges. The UK playbook warns of hidden costs.
+The US memo favours no minimum spend and uniform, public prices. The Open Contracting guidance asks for separate pilot and production charges. A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
 
 [Pause]
 
@@ -258,7 +256,7 @@ The UK guidance says, "Allocate risk to the parties best able to manage it." NIS
 
 [Pause]
 
-An indemnity is a vendor's promise to cover you if you are sued. In 2023, Microsoft said it would defend commercial Copilot customers over copyright claims. That held "as long as" customers used its guardrails and content filters.
+An indemnity is a vendor's promise to cover you if you are sued. In 2023, Microsoft said it would defend commercial Copilot customers over copyright claims. That applied "as long as" customers used its guardrails and content filters.
 
 [Pause]
 
@@ -266,7 +264,7 @@ Google Cloud described two indemnities that year, one for training data and one 
 
 [Pause]
 
-The UAE central bank says firms remain responsible for outsourced AI. SDAIA names vendors and procurers among those accountable. Again, this is information, not legal advice.
+The UAE central bank says firms should remain responsible for outsourced AI. SDAIA names vendors and procurers among those accountable. Again, this is information, not legal advice.
 
 [Pause]
 

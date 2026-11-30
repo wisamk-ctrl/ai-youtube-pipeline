@@ -72,7 +72,7 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   one day the founder cut a welcome that came after the first story, then a new line («Hi, I'm Wissam Kishek… and
   this is AI This Week») went out in W48-en and he rejected it: "use the one we previously used". So: right after
   the cold-open hook, on camera, the host says «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've
-  spent 25 years in enterprise software, across the Middle East, Turkey and Africa.» (Arabic: «أهلاً فيكم بـ«أسبوع
+  spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.» (Arabic: «أهلاً فيكم بـ«أسبوع
   الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.»).
   Those words, once. No other greeting and no second introduction anywhere later, the sign-off included.
 - **The English edition speaks to the region, not to one country (founder, W48-en, 2026-11-29).** "Any Jordanian
@@ -89,7 +89,7 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
 ## 2026-11-29 (founder, after W48-en): the host introduction and more of the host
 - Supersedes the same day's "no welcome anywhere": the host introduces himself ONCE, right after the cold-open hook,
   on camera ([Face]): «Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise
-  software, across the Middle East, Turkey and Africa.» Never again later, the sign-off included. (The same evening
+  software, across the Middle East, Türkiye and Africa.» Never again later, the sign-off included. (The same evening
   he rejected «Hi, I'm Wissam Kishek… and this is AI This Week», which this line said first: the wording is the
   earlier episodes'.)
 - Show more of the host: his view («Wissam's take») and the question beats ("So what changes for companies here?",

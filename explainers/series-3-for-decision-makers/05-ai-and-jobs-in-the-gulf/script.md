@@ -1,4 +1,4 @@
-The first jobs AI changes aren't the ones in the headlines. The evidence points to the first rung of the career ladder. [Pause] By the end, you'll know what's exposed, what changes first, and what isn't known yet.
+The first jobs AI changes aren't the ones in the headlines. The evidence points to the first rung of the career ladder, and in Qatar, to nationals' office desks. [Pause] By the end, you'll know what's exposed, what changes first, and what isn't known yet.
 
 [Pause]
 
@@ -54,7 +54,7 @@ So if jobs aren't vanishing wholesale, what actually shifts first? Tasks, beginn
 
 [Pause]
 
-Here's an everyday way to see it. Think of a satnav.
+Here's an everyday way to see it. Think of a navigation app, like a satnav.
 
 It changed navigation for every driver. That's exposure. [Pause] It makes a new driver nearly as good as a veteran on unfamiliar roads. That's augmentation, meaning AI helping a person do the work better. [Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it means fewer first jobs. [Pause] But someone still drives, decides and is responsible.
 
@@ -76,7 +76,7 @@ Its January 2026 report used data from November 2025. There, on the Claude app, 
 
 Businesses also connect to Claude through its API, the programming connection that software uses. As of the September 2025 report, [Pause] automation dominated there, at 77 per cent of uses.
 
-So when companies build AI into their systems, it tends to do whole tasks, not just help.
+So on Anthropic's data, when companies build AI into their own systems, it tends to do whole tasks, not just help.
 
 [Pause]
 
@@ -84,7 +84,7 @@ Now the first rung of the career ladder.
 
 Stanford researchers studied US payroll data up to June 2026. They found no evidence of economy-wide job displacement.
 
-But look at the youngest workers, aged 22 to 25. In AI-exposed jobs, [Pause] their employment stands 19 per cent below the path of less-exposed peers.
+But look at the youngest workers, aged 22 to 25. In AI-exposed jobs, [Pause] their employment is 19 per cent lower than if it had kept pace with less-exposed peers.
 
 [On-Screen Text: Stanford, revised August 2026: 19 per cent gap, ages 22–25, US data, descriptive]
 
@@ -92,13 +92,15 @@ Experienced workers show no comparable gap. The authors say the gap comes mainly
 
 [Pause]
 
-The OECD summary of a forthcoming brief, based on employer and worker surveys across 14 countries, points the same way. It says there is no widespread AI-driven displacement so far. But the risk looks larger for early-career and low-skilled workers.
+The OECD is also preparing a brief, based on surveys of employers and workers in 14 countries. Its summary points the same way. It says there is no widespread AI-driven displacement so far. But the risk looks larger for early-career and low-skilled workers.
 
 [Pause]
 
 Finally, a forecast, labelled as one. The World Economic Forum's Future of Jobs Report, January 2025, surveyed more than 1,000 large employers. They project 170 million jobs created this decade, and 92 million displaced. [Pause] That's a net gain of 78 million. AI and big data top their list of fastest-growing skills.
 
-For the Gulf, the first rung is the signal to watch. In Qatar, as we'll see, nationals are concentrated in public-sector office roles.
+For the Gulf, the first rung is the signal to watch: graduate hiring, more than layoffs. [Pause] And in Qatar, as we'll see, exposure is far from even.
+
+[Pause]
 
 [Section: The Gulf starts from high adoption]
 
@@ -108,7 +110,7 @@ Microsoft's AI Economy Institute, a Microsoft research unit, tracks the share of
 
 [On-Screen Text: Microsoft AI Economy Institute, Q2 2026: UAE 73.3 per cent; global 18.8 per cent]
 
-The latest figures are for the second quarter of 2026. [Pause] The UAE topped the ranking, at 73.3 per cent. [Pause] The global figure was 18.8 per cent. Saudi Arabia climbed from 30th to 25th, the largest rise in the rankings. Microsoft notes no single measure is perfect.
+Microsoft's September 2026 report covers the second quarter of 2026. [Pause] The UAE topped the ranking, at 73.3 per cent. [Pause] The global figure was 18.8 per cent. Saudi Arabia climbed from 30th to 25th, the largest rise in the rankings. Microsoft notes no single measure is perfect.
 
 [Pause]
 
@@ -120,15 +122,19 @@ PwC, the professional services firm, surveyed 1,286 employees across the Middle 
 
 [Pause]
 
-LinkedIn's UAE report uses data to August 2026. It shows four AI-specific roles among the ten fastest-growing occupations. Interestingly, seven of the ten fastest-growing skills members added were operational and compliance skills. LinkedIn notes these are self-reported.
+LinkedIn's UAE report uses data to August 2026. It shows four AI-specific roles among the ten fastest-growing occupations. And seven of the ten fastest-growing skills members added were operational and compliance skills. LinkedIn notes these are self-reported.
+
+[Pause]
+
+So what does this add up to? Use is already high, and workers care about job security. The question here is less whether AI arrives, and more which tasks it reshapes.
 
 [Pause]
 
 And in government, Qatar's communications and IT ministry, MCIT, ran a programme for Copilot, Microsoft's AI assistant for office work. It covered nine government and semi-government entities. As of December 2025, [Pause] the ministry reported a 62 per cent adoption rate. [Pause] It also reported more than 240,000 working hours saved. Those are the ministry's own figures.
 
-[Section: Who holds the exposed jobs]
+[Section: Who is most exposed]
 
-Here's the Gulf twist: who actually holds the exposed jobs.
+Here's the Gulf twist: who is most exposed.
 
 An IMF staff paper on Qatar, published in March 2025, used 2023 data. [Pause] It found about 37 per cent of Qatar's labour force in AI-exposed jobs.
 
@@ -148,9 +154,11 @@ In Saudi Arabia, His Excellency Ahmad Al-Rajhi, Minister of Human Resources and 
 
 [Pause]
 
-And in Oman, the transport, communications and IT ministry gave a figure for mid-2026. [Pause] Omanis held 72.41 per cent of technical, specialist and leadership roles in technology.
+And in Oman, the transport, communications and IT ministry gave a figure for mid-2026. [Pause] Omanis held about 72 per cent of technical, specialist and leadership roles in technology.
 
 This is analysis, not a verdict. But it tells us where reskilling matters most.
+
+[Pause]
 
 [Section: The skilling race and what to ask]
 
@@ -166,7 +174,7 @@ SDAIA's president gave a newer count in September 2026. [Pause] More than 1.2 mi
 
 [Pause]
 
-The Saudi HR ministry runs a programme called the Skills Accelerator. As of October 2026, [Pause] it reports more than 44,000 private-sector trainees in AI skills.
+The Saudi HR ministry runs a programme called the Skills Accelerator. As of October 2026, [Pause] it reports more than 44,000 private-sector workers enrolled in AI skills training.
 
 [Pause]
 
@@ -174,19 +182,15 @@ Dubai's One Million Prompters launched in May 2024. [Pause] The goal is one mill
 
 [Pause]
 
-From the 2025 school year, UAE public schools teach AI, from kindergarten to grade 12.
+From the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12.
 
 [Pause]
 
-Qatar's MCIT and Google Cloud, Google's cloud computing arm, plan more than 50,000 training seats by 2030.
+Qatar's MCIT and Google Cloud, Google's cloud computing arm, plan more than 50,000 training seats by 2030. Bahrain's Labour Fund, Tamkeen, has the same goal for Bahrainis: 50,000 trained in AI by 2030.
 
 [Pause]
 
-Bahrain's Labour Fund, Tamkeen, aims to train 50,000 Bahrainis in AI by 2030.
-
-[Pause]
-
-And Oman's Makeen initiative trained more than 11,000 Omanis. That was between 2021 and 2025.
+And Oman's Makeen training initiative trained more than 11,000 Omanis. That was between 2021 and 2025.
 
 [On-Screen Text: Wissam's view]
 
@@ -206,7 +210,7 @@ Then I'd ask two questions about our training. Are we measuring outcomes, or onl
 
 [Pause]
 
-The evidence says AI helps beginners most. So the question I keep asking is this: will we use that to hire more young people, or fewer?
+One large study found AI helps beginners most. So the question I keep asking is this: will we use that to hire more young people, or fewer?
 
 [Section: The bottom line]
 
@@ -218,11 +222,15 @@ One: exposed does not mean replaced. The ILO, IMF and OECD measure different thi
 
 [Pause]
 
-Two: the early signal is at the first rung. Beginners gain most from AI help, yet US data shows young workers' hiring slowing in exposed jobs.
+Two: the early signal is at the first rung. In one large study, beginners gained most from AI help. Yet US data points to less hiring of young workers in exposed jobs.
 
 [Pause]
 
-Three: the Gulf starts from very high adoption, and in Qatar's case, exposed office jobs are held mostly by nationals. That makes skilling, measured by outcomes, the first lever.
+Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs. That makes skilling, measured by outcomes, the first lever.
+
+[Pause]
+
+And here's what isn't known yet. When Gulf payroll data on young workers in exposed jobs is published, will it look like the US? Or will high adoption and mass skilling change the story?
 
 [Pause 2s]
 

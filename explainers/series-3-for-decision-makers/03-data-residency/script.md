@@ -1,8 +1,10 @@
-Your AI vendor says your data stays in the UAE. That is usually true of where it is stored. Where the model actually reads it can be another country. By the end, you'll know how to tell those apart.
+Your AI vendor says your data stays in the UAE. That promise is often about where it is stored. Where the model actually reads it can be another country. By the end, you'll know how to tell those apart.
 
 [Pause]
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
+
+[Pause]
 
 One note first. This episode describes what published rules and vendor terms say. It is not legal advice. Rules change, so the current official text and a qualified lawyer have the final word.
 
@@ -46,6 +48,10 @@ Residency alone does not settle whose law applies. Where data was collected, and
 
 [Pause]
 
+For a Gulf buyer, this matters. Several rules coming up are localisation rules, while a vendor's residency promise is a company policy.
+
+[Pause]
+
 So here is a working shorthand. Residency is where it sits. Localisation is a rule that it must sit here. Sovereignty is whose law, and whose hands, can reach it.
 
 [Section: What must stay home in the Gulf]
@@ -64,7 +70,7 @@ Health data in the UAE comes first. The health data law is Federal Law Number 2 
 
 Its Article 13 covers health data linked to health services provided inside the UAE. That data may not be stored, processed, generated or transformed outside the country. The exception is a resolution from the health authority, in coordination with the Ministry.
 
-Breaking that rule carries a penalty, [Pause] of between 500,000 and 700,000 dirhams.
+Breaking that rule carries a penalty of between [Pause] 500,000 and 700,000 dirhams.
 
 Latham and Watkins, an international law firm, reports that a 2021 ministerial decision kept the in-country default but added exemptions. These include overseas treatment, research, insurance claims, remote care and patient consent. Several still require a copy of the data to stay in the UAE.
 
@@ -78,29 +84,29 @@ It says banks must keep the Master System of Record, which includes all confiden
 
 [Pause]
 
-Customer confidential data may not leave the country without Central Bank approval and the customer's prior written consent. Those duties reach the provider's subcontractors too.
+Customer confidential data may not be shared outside the UAE without Central Bank approval and the customer's prior written consent. Those duties reach the provider's subcontractors too.
 
 [Pause]
 
-In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025. Supervised financial institutions must keep their main environment for customer data inside Qatar. An environment abroad needs the central bank's explicit approval.
+In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025, on data handling and protection. Supervised financial institutions must keep their main environment for customer data inside Qatar. An environment abroad needs the central bank's explicit approval.
 
 [Pause]
 
 Saudi Arabia works differently, and its rules are moving. According to King and Spalding, a law firm, the Personal Data Protection Law allows transfers abroad under conditions.
 
-A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests. The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority.
+A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests. The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. King and Spalding says SDAIA has not yet published its list of adequate countries.
 
 [On-Screen Text: Saudi draft Article 23: PROPOSED, not in force]
 
 [Pause]
 
-Then there is a proposal. In October 2026, SDAIA opened a consultation on draft rules. It closed on 5 November.
+Then there is a proposal. In October 2026, SDAIA opened a consultation on draft rules. It closed on the fifth of November.
 
 Draft Article 23 would add an express requirement to store personal data inside the Kingdom, while still allowing lawful transfers.
 
 [Pause]
 
-Reed Smith, another law firm, says the wording is ambiguous. It might mean a local copy must always be kept, or it might change nothing.
+Reed Smith, another law firm, says the wording is ambiguous. It might mean a local copy must always be kept, or it might change nothing. As of recording, our sources do not show it adopted.
 
 [Section: Storage is not processing]
 
@@ -130,7 +136,7 @@ That label is the small print. OpenAI says that even with UAE inference residenc
 
 They also include outside connections, such as apps and web search.
 
-As of November 2026, OpenAI lists three inference-residency regions for ChatGPT Enterprise: Europe, the United States and the UAE. At the time of recording, the UAE option has fewer features. Buy through AWS Marketplace, Amazon's software store, and inference residency is available only in the US.
+As of November 2026, OpenAI lists three inference-residency regions for ChatGPT Enterprise: Europe, the United States and the UAE. At the time of recording, the UAE option has fewer features. If you buy through AWS Marketplace, Amazon's software store, inference residency is available only in the United States.
 
 [On-Screen Text: "Support for regional storage does not imply support for regional processing." (OpenAI)]
 
@@ -140,19 +146,19 @@ OpenAI's developer documentation puts it in one sentence: "Support for regional 
 
 [Pause]
 
-A dated example. On 19 October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
+A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
 
 [Pause]
 
-Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot in the UAE, for early 2026. It says the data is stored and processed in the UAE "under normal operations". Note that phrase.
+Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. It says the data is stored and processed in the UAE "under normal operations". Our sources do not confirm that it has gone live.
 
-Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of US or global.
+Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
 
 [Pause]
 
 Global can run in any available geography.
 
-Google Cloud says a request to a global endpoint, the web address your software calls, may be processed anywhere in the world. As of November 2026, neither company's documentation lists a Gulf option.
+Google Cloud says a request to a global endpoint, the web address your software calls, may be processed anywhere in the world. As of November 2026, neither company's processing documentation that we read lists a Gulf option.
 
 [Section: What is actually in the region]
 
@@ -162,7 +168,7 @@ Next, a short timeline, so you know what exists and what is only announced.
 
 A cloud region is a cluster of data centres in one area. An availability zone is a separate site inside it.
 
-[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Saudi: announced for late 2026]
+[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026]
 
 Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019. AWS, Amazon's cloud arm, launched its Bahrain region the same year.
 
@@ -192,13 +198,13 @@ One: where is my data stored at rest, including backups? Two: where does inferen
 
 [Pause]
 
-Here is why the fifth matters. On 1 March 2026, AWS said a UAE availability zone was impacted by objects that struck the data centre. AWS later said two UAE facilities were directly struck by drones.
+Here is why the fifth matters. On the first of March 2026, AWS said a UAE availability zone was impacted by objects that struck the data centre. AWS later said two UAE facilities were directly struck by drones. With two of its three UAE zones impaired, even storage built to survive losing one zone saw high failure rates.
 
 [Pause]
 
 [On-Screen Text: AWS, September 2026: unable to restore data held only in one UAE zone or only in Bahrain]
 
-AWS advised customers to back up data and consider moving workloads to other regions. In September 2026, it said it could not restore data held only in one UAE zone, or only in its Bahrain region.
+AWS advised customers to back up data and consider moving workloads to other regions. In September 2026, it said it could not restore data held only in one UAE zone, or only in its Bahrain region. AWS says a Bahrain update is due in early 2027.
 
 [Pause]
 
@@ -208,11 +214,11 @@ Now set that beside the bank rule: store in the UAE. And beside the advice: move
 
 [DRAFT VIEW: founder to confirm]
 
-What follows is my own view. This next part is my personal view, not my employer's.
+This next part is my personal view, not my employer's.
 
 [Pause]
 
-I feel proud seeing in-country AI arrive in this region, with a Dubai bank running these models on local infrastructure. But in my career, the procurement question was always "where is the server?" That question is now too small.
+I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country. But in my career, the procurement question was always "where is the server?" That question is now too small.
 
 [Pause]
 
