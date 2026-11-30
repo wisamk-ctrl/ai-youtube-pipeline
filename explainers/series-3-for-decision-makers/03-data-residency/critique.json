@@ -1,0 +1,62 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 10,
+    "pacing": 9,
+    "flow": 10,
+    "arabic": 10,
+    "value": 9
+  },
+  "minimum": 9,
+  "verdict": "A clear, well-sourced and well-signposted script. Add one pause in the intro, give the definitions segment a Gulf angle, and take the editorial nudge out of the Microsoft facts, then record.",
+  "defects": [
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "One note first. This episode describes what published rules"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "A story with no regional-lens beat for the Gulf",
+      "quote": "The OECD sorts these rules into three types."
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Presenter mixes an unlabelled view into reported facts",
+      "quote": "\"under normal operations\". Note that phrase."
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "One note first. This episode",
+      "problem": "From 'Hi everyone' through the disclaimer to 'First, three words…' there are about 67 spoken words with no [Pause]. The intro, the legal note and the first signpost run together as one block, and the listener loses the moment the episode really starts.",
+      "fix": "Put a [Pause] after '…Türkiye and Africa.' and keep the [Pause] before the section card. The intro, the disclaimer and 'First, three words people use as if they meant the same thing.' then land as three separate beats."
+    },
+    {
+      "where": "The OECD sorts these rules",
+      "problem": "The definitions segment is all OECD and IBM global framing. It never says why these three words matter to a Gulf buyer, so a Gulf listener hears a lecture rather than news about their market.",
+      "fix": "Before the shorthand, add one regional beat, attributed to the episode's existing sources. For example: 'For a Gulf buyer, this matters because the UAE and Qatar rules coming up are localisation rules, not just residency promises, and a vendor brochure usually only talks about residency.'"
+    },
+    {
+      "where": "Note that phrase.",
+      "problem": "'Note that phrase' is the presenter signalling suspicion inside a reported fact about Microsoft, with no 'Wissam's view' label. The listener can't tell whether it is analysis or editorialising.",
+      "fix": "Replace it with a neutral, explanatory analysis line: 'That qualifier means the commitment covers normal operations; Microsoft's terms describe what may differ outside them.' Or move the scepticism into the labelled Wissam's-view segment."
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 5
+}

@@ -1,0 +1,68 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 9,
+    "pacing": 10,
+    "flow": 10,
+    "arabic": 10,
+    "value": 9
+  },
+  "minimum": 9,
+  "verdict": "Clean, well-paced and well-sourced; fix the two places where the host's voice slips into the reported facts, then confirm the draft view before recording.",
+  "defects": [
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Presenter view mixed into reported facts, unlabelled",
+      "quote": "A fair follow-up: what happens in abnormal ones?"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Imperative recommendation on legal/contract matters outside labelled view",
+      "quote": "So ask which type, and for what period."
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Abbreviation that does not work aloud",
+      "quote": "agreements need QCB approval before signing"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Abbreviation that does not work aloud",
+      "quote": "for ChatGPT Enterprise and Edu"
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "A fair follow-up: what happens",
+      "problem": "Right after quoting Microsoft, the host's own scepticism lands as if it were part of the reported facts, outside the labelled Wissam's view.",
+      "fix": "Cut the line, or attribute it: \"Microsoft's statement does not say what happens outside normal operations.\""
+    },
+    {
+      "where": "So ask which type, and",
+      "problem": "Moments after the disclaimer saying the episode does not tell anyone what to sign, the host gives direct contracting instructions, which undercuts the disclaimer.",
+      "fix": "Reword as reported information: \"The AICPA's distinction means the type and the period covered both matter.\" Do the same for \"Ask to see it.\": \"Buyers can request that document.\""
+    },
+    {
+      "where": "need QCB approval before signing",
+      "problem": "A listener hears a three-letter acronym that was only spoken in full several minutes earlier.",
+      "fix": "Say \"need approval from Qatar Central Bank before signing.\" Also replace \"Edu\" with \"Education\"."
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 8
+}

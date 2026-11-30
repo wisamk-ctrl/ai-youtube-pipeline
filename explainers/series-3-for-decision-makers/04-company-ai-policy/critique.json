@@ -1,0 +1,62 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 9,
+    "pacing": 9,
+    "flow": 10,
+    "arabic": 10,
+    "value": 10
+  },
+  "minimum": 9,
+  "verdict": "Clean, well-sourced and well-signposted. Fix the one ambiguous 'it' and the breathless run into the Gulf section, and get the founder to sign off the draft view before recording.",
+  "defects": [
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two different things",
+      "quote": "It sets principles and authorises uses of AI."
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Written-English abbreviation that does not work aloud",
+      "quote": "published ISO/IEC 42001 in December 2023"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Eight: training. NIST says staff and partners should receive"
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "Eight: training. NIST says",
+      "problem": "About 90 words run from block Eight, through Nine and Ten, across the section change and into the UAE Charter with no breath. The Gulf section blurs into the list.",
+      "fix": "Add [Pause] after 'should receive AI risk training.' Add another after 'to respond and recover.' Add a [Pause] after 'Ten: a review cycle, which we'll come back to.' so the section change is heard. Add one more after 'The UAE Charter for the Development and Use of AI was issued in June 2024.'"
+    },
+    {
+      "where": "It sets principles and authorises",
+      "problem": "The listener cannot tell whether 'it' means the UK playbook or the governance board, so the roles point is lost.",
+      "fix": "Rewrite as: 'The UK playbook recommends an AI governance board of senior leaders and experts. That board sets principles and authorises uses of AI.'"
+    },
+    {
+      "where": "published ISO/IEC 42001 in December",
+      "problem": "Read aloud, 'ISO slash IEC four-two-zero-zero-one' is a mouthful that a phone listener will not hold onto.",
+      "fix": "Say: 'ISO published a standard called 42001 in December 2023.' Leave the full 'ISO/IEC 42001' only in the on-screen text."
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 6
+}
