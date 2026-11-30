@@ -43,3 +43,11 @@ def test_a_country_clip_needs_the_country_in_the_line():
     from pipeline.post.visual_assets import relevance
     assert relevance("export rules map", "map, india, digital, export") is None
     assert relevance("india data centre map", "map, india, digital") is not None
+
+
+def test_cached_stock_from_older_footage_rules_is_picked_again():
+    """2026-11-30: clips cached before the NEVER words came back in second drafts."""
+    import inspect
+    from pipeline.post import visual_assets
+    src = inspect.getsource(visual_assets.build)
+    assert 'meta.get("rules") != STOCK_RULES' in src and '"rules": STOCK_RULES' in src

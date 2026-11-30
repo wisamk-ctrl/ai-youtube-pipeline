@@ -488,6 +488,9 @@ OFF_TOPIC = {
 }
 # Rejected even when the shot's own search asks for them (W48-en: an alien, the moon, a rocket, a lantern, a
 # kaleidoscope and an "on air" desk reached a news episode; founder 2026-11-28: "it has nothing to do with the video").
+# Bump when the footage rules change (NEVER words, relevance), so cached stock picks are chosen again.
+STOCK_RULES = "2026-11-30"
+
 NEVER = {
     "alien", "aliens", "ufo", "extraterrestrial", "humanoid", "moon", "lunar", "planet", "planets", "galaxy",
     "nebula", "universe", "cosmos", "cosmic", "astronaut", "astronomy", "rocket", "rockets", "spaceship", "shuttle",
@@ -926,6 +929,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     from pipeline.post.photos import needs_pin, pinned as _pinned
                     subj = photo_parts(s.payload)[0] if s.kind == "photo" else ""
                     stale = bool(subj) and needs_pin(subj) and not subj.startswith("File:") and not _pinned(subj)
+                    # a stock pick made under older footage rules is chosen again (2026-11-30: cartoon students and a
+                    # chalkboard came back from the cache after the NEVER words were added)
+                    stale = stale or (s.kind == "stock" and meta.get("rules") != STOCK_RULES)
                     if (meta.get("id") or meta.get("credit")) and not stale and (not meta.get("id") or str(meta["id"]) not in used):
                         if meta.get("id"):
                             used.add(str(meta["id"]))
@@ -1045,7 +1051,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 row = stock_used[before_stock] if len(stock_used) > before_stock else {}
                 credit = credits[before_credits] if len(credits) > before_credits else None
                 (store / f"{shot_key}.json").write_text(json.dumps({"id": row.get("id"), "url": row.get("url"),
-                                                                    "credit": credit, "frames": made_frames},
+                                                                    "credit": credit, "frames": made_frames,
+                                                                    "rules": STOCK_RULES},
                                                                    ensure_ascii=False),
                                                         encoding="utf-8")
     finally:
