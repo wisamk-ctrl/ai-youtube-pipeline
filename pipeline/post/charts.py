@@ -48,6 +48,10 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 MAX_EVENTS, MAX_LANES = 12, 4
 MAX_NODES, MAX_EDGES, MAX_LEVELS, MAX_PER_LEVEL = 10, 15, 4, 6
 LEN = {"title": 70, "event": 64, "lane": 24, "display": 24, "node": 30, "role": 48, "edge": 22}
+# The episode's topic chip sits in the top-left corner and the burned-in captions along the bottom (UAE draft
+# 2026-11-30: the chip covered the chart title and the captions the bottom row), so a chart keeps clear of both.
+TITLE_TOP = 0.13
+SAFE_BOTTOM = 0.82
 HORIZONTAL_MAX_COLUMNS = 7         # more dates than this, and the timeline runs top to bottom
 
 
@@ -352,7 +356,7 @@ svg{{position:absolute;inset:0;overflow:visible}}"""
 
 def _css(title_size: float, title_lines: int, w: int, h: int, t: Theme, bar: bool) -> tuple[str, float]:
     """The shared CSS and the y where the title block ends."""
-    ty = h * 0.075
+    ty = h * TITLE_TOP
     end = ty + title_lines * title_size * 1.12
     css = CHART_CSS.format(tx=w * 0.06, ty=ty, tw=w * 0.66, ts=title_size, display=t.display, text=t.text,
                            bh=h * 0.008, bw=w * 0.07, foil=t.bar)
@@ -445,7 +449,7 @@ def _horizontal(evs, lanes, w, h, top, t: Theme, ts, tl) -> TimelineLayout | Non
         return None
     date_y = max(top + h * 0.06, h * 0.26)
     axis_y = date_y + date_lines * date_font * 1.2 + h * 0.03
-    bottom = h * 0.93
+    bottom = h * SAFE_BOTTOM
     nl = max(1, len(lanes))
     lane_h = (bottom - (axis_y + h * 0.03)) / nl
     label_top = h * 0.045                                    # dot, then the label under it
@@ -497,7 +501,7 @@ def _horizontal(evs, lanes, w, h, top, t: Theme, ts, tl) -> TimelineLayout | Non
 def _vertical(evs, lanes, w, h, top, t: Theme, ts, tl) -> TimelineLayout | None:
     mx = w * 0.06
     y0 = max(top + h * (0.08 if lanes else 0.05), h * 0.25)
-    y1 = h * 0.95
+    y1 = h * SAFE_BOTTOM
     n = len(evs)
     rh = (y1 - y0) / n
     date_texts = [e["date"] for e in evs]
@@ -709,7 +713,7 @@ def map_layout(spec: dict, w: int, h: int, theme: Theme = HOUSE) -> MapLayout:
     box_w = min(w * 0.21, (w - 2 * mx - (widest - 1) * gap) / widest)
     pad = h * 0.018
     nr = len(rows)
-    y0, y1 = max(top + h * 0.05, h * 0.25), h * 0.95
+    y0, y1 = max(top + h * 0.035, h * 0.22), h * SAFE_BOTTOM
     name_font = role_font = None
     for k in range(6):
         nf = h * (0.034 - 0.0024 * k)
@@ -722,7 +726,7 @@ def map_layout(spec: dict, w: int, h: int, theme: Theme = HOUSE) -> MapLayout:
         role_l = max((len(wrap(n["role"], box_w - 2 * pad, rf, "body")) for n in nodes.values() if n["role"]), default=0)
         bh = 2 * pad + name_l * nf * 1.12 + (role_l * rf * 1.3 + h * 0.008 if role_l else 0)
         vgap = (y1 - y0 - nr * bh) / max(1, nr - 1) if nr > 1 else h
-        if vgap >= h * 0.075:
+        if vgap >= h * 0.06:
             name_font, role_font = nf, rf
             break
     if name_font is None:
