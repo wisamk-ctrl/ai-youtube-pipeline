@@ -1,0 +1,34 @@
+# PROPOSAL (2026-11-30, prepared while the founder was away; not approved). Title, summary, thumbnail words,
+# hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
+# sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
+# chapters_draft is the planned chapter list; the times come from the render.
+episode_title_en: Who Runs AI in the UAE? G42, MGX and MBZUAI Explained
+cold_open_hook_en: 'Three institutions sit at the centre of the UAE''s AI plans: a council, a company and an investment
+  firm. This episode maps who sets the rules, who holds the money, who builds, and how the US partnership fits.'
+thumbnail_text_en: WHO RUNS UAE AI?
+hashtags:
+- '#UAE'
+- '#AbuDhabi'
+- '#AI'
+- '#G42'
+tags:
+- G42 explained
+- what is MGX
+- UAE AI strategy 2031
+- Stargate UAE
+- Microsoft G42
+- MBZUAI
+- Falcon TII
+- Abu Dhabi AI companies
+- AIATC
+- UAE AI
+chapters_draft:
+- One council, one company, one fund
+- Who sets the rules
+- 'G42: a family of companies'
+- 'MGX and Mubadala: the money'
+- 'TII, Falcon and MBZUAI: the research'
+- Dubai's role
+- The US partnership and Stargate UAE
+- Wissam's view
+- The bottom line

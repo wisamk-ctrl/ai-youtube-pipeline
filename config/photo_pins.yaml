@@ -1,5 +1,19 @@
 # Hand-checked Wikimedia Commons files, one per subject as the director writes it ("<Full name>" or
 # "<Company> headquarters"). Buildings are shown ONLY from this list (founder 2026-11-28: HUMAIN went out as a
-# Paris street); people use it first and otherwise a strict name search. Check each file by eye before adding it:
-# the right person or building, a reusable licence, at least 1200 px wide.
-{}
+# Paris street); people use it first and otherwise a strict name search. Rulers, royals and ministers are shown ONLY
+# from this list (pipeline/post/photos.py needs_pin); without a pin they get a name card. Honorifics ("Sheikh",
+# "His Highness", "Crown Prince") are ignored when matching. Check each file by eye before adding it: the right
+# person, a reusable licence, at least 1200 px wide.
+#
+# Verified 2026-11-30 (title and description name the person; licence and size read from the Commons file page):
+"Mohamed bin Zayed Al Nahyan": "File:Mohamed bin Zayed Al Nahyan - 2024 (cropped).jpg"            # 1706x2192, CC BY 4.0, Press Service of the President of Azerbaijan (Wikipedia lead image)
+"Mohammed bin Rashid Al Maktoum": "File:Mohammed Bin Rashid Al Maktoum at the World Economic Forum Summit on the Global Agenda 2008 2.jpg"   # 3872x2592, CC BY-SA 2.0, World Economic Forum (2008)
+"Hamdan bin Mohammed bin Rashid Al Maktoum": "File:H.H. Sheikh Hamdan Bin Mohammed Bin Rashid Al Maktoum in Summit on the Global Agenda.jpg"   # 2298x3000, CC BY-SA 2.0, World Economic Forum (2009: an older photo)
+"Hamdan bin Mohammed Al Maktoum": "File:H.H. Sheikh Hamdan Bin Mohammed Bin Rashid Al Maktoum in Summit on the Global Agenda.jpg"
+"Mohammed bin Salman bin Abdulaziz Al Saud": "File:الصورة الرسمية للأمير محمد بن سلمان بن عبدالعزيز آل سعود (مقصوصة).jpg"   # 1585x1981, CC BY-SA 4.0, Saudi Press Agency official portrait
+"Mohammed bin Salman": "File:الصورة الرسمية للأمير محمد بن سلمان بن عبدالعزيز آل سعود (مقصوصة).jpg"
+"Omar Sultan Al Olama": "File:Omar Sultan Al Olama at the 2023 World Economic Forum (cropped).jpg"   # 2944x4452, CC BY 2.0, World Economic Forum (2023)
+"Omar Al Olama": "File:Omar Sultan Al Olama at the 2023 World Economic Forum (cropped).jpg"
+# Not pinned (no file found that is both clearly named and at least 1200 px wide; these get a name card):
+# Tahnoun bin Zayed Al Nahyan (largest named file 244 px), Khaled bin Mohamed bin Zayed Al Nahyan (1046 px),
+# Tamim bin Hamad Al Thani (819 px, and its source is Khamenei.ir: not used).

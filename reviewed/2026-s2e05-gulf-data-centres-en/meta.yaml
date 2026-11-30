@@ -1,0 +1,32 @@
+# PROPOSAL (2026-11-30, prepared while the founder was away; not approved). Title, summary, thumbnail words,
+# hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
+# sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
+# chapters_draft is the planned chapter list; the times come from the render.
+episode_title_en: What Is a Gigawatt of AI? Gulf Data Centres Explained
+cold_open_hook_en: A single AI data centre can use as much electricity as a hundred thousand homes, and the Gulf
+  plans many. This episode explains what a gigawatt of AI means, who is building it, and what heat, water and resilience
+  mean for businesses here.
+thumbnail_text_en: 5 GIGAWATTS
+hashtags:
+- '#DataCentres'
+- '#UAE'
+- '#SaudiArabia'
+- '#AI'
+tags:
+- Stargate UAE
+- UAE data centres
+- Saudi data centres
+- Gulf AI data centre
+- what is a gigawatt data centre
+- Khazna
+- data centre cooling Middle East
+- AWS UAE region
+- data residency
+chapters_draft:
+- What a gigawatt of AI means
+- Stargate UAE, Khazna and Microsoft
+- HUMAIN and the rest of the Gulf
+- Heat, water and resilience
+- What it means for a business
+- Wissam's view
+- The bottom line

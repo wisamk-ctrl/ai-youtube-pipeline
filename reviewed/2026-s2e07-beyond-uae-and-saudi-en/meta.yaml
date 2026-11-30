@@ -1,0 +1,31 @@
+# PROPOSAL (2026-11-30, prepared while the founder was away; not approved). Title, summary, thumbnail words,
+# hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
+# sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
+# chapters_draft is the planned chapter list; the times come from the render.
+episode_title_en: 'AI Beyond UAE & Saudi: Qatar, Egypt, Türkiye and More'
+cold_open_hook_en: Beyond Abu Dhabi and Riyadh, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Türkiye and Morocco
+  are each betting on AI in their own way. This episode maps what each is building, and which can show results.
+thumbnail_text_en: THE OTHER AI BETS
+hashtags:
+- '#Qatar'
+- '#Egypt'
+- '#Turkiye'
+- '#AI'
+tags:
+- Qatar AI strategy
+- Egypt Karnak AI
+- Türkiye AI action plan
+- Jordan AI strategy
+- Morocco AI 2030
+- Kuwait Microsoft AI
+- Oman AI
+- Middle East AI countries
+- Fanar
+chapters_draft:
+- 'Qatar: capital and an Arabic voice'
+- Kuwait, Bahrain and Oman
+- Egypt and Jordan
+- Türkiye
+- Morocco and the scorecard
+- Wissam's view
+- The bottom line

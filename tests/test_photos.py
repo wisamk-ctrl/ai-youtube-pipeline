@@ -161,3 +161,20 @@ def test_heads_of_state_and_royals_need_a_hand_checked_pin():
                 "Crown Prince Mohammed bin Salman", "Sheikh Hamdan bin Mohammed"):
         assert needs_pin(who), who
     assert not needs_pin("Jensen Huang")
+
+
+def test_a_pin_matches_the_name_however_it_is_styled(tmp_path):
+    """2026-11-30: leaders are shown only from pins, and the director may write 'His Highness Sheikh …'."""
+    from pipeline.post.photos import pinned
+    pins = tmp_path / "pins.yaml"
+    pins.write_text('"Mohamed bin Zayed Al Nahyan": "File:X.jpg"\n"Omar Sultan Al Olama": "File:Y.jpg"\n', encoding="utf-8")
+    assert pinned("His Highness Sheikh Mohamed bin Zayed Al Nahyan", pins) == "File:X.jpg"
+    assert pinned("H.E. Omar Sultan Al Olama", pins) == "File:Y.jpg"
+    assert pinned("Sheikh Tahnoon bin Zayed Al Nahyan", pins) is None
+
+
+def test_the_real_pin_file_parses_and_every_pin_names_a_file():
+    import yaml
+    from pathlib import Path
+    pins = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/photo_pins.yaml").read_text(encoding="utf-8")) or {}
+    assert pins and all(str(v).startswith("File:") for v in pins.values())

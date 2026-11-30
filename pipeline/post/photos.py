@@ -88,8 +88,19 @@ def pinned(subject: str, path: Path | None = None) -> str | None:
     import yaml
     path = path or Path(__file__).resolve().parents[2] / "config" / "photo_pins.yaml"
     pins = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
-    key = " ".join(subject.lower().split())
-    return next((str(v) for k, v in pins.items() if " ".join(str(k).lower().split()) == key), None)
+    key = _pin_key(subject)
+    return next((str(v) for k, v in pins.items() if _pin_key(str(k)) == key), None)
+
+
+_HONORIFIC = re.compile(r"\b(his|her|royal|highness|excellency|h\.?\s?h\.?|h\.?\s?e\.?|sheikh|shaikh|sheikha|crown|"
+                        r"prince|princess|dr)\b\.?", re.IGNORECASE)
+
+
+def _pin_key(name: str) -> str:
+    """A pin matches the name however the director styles it ("Sheikh …", "His Highness …", "Crown Prince …"):
+    honorifics and punctuation are left out of the comparison (2026-11-30, the Gulf series pins)."""
+    plain = _HONORIFIC.sub(" ", name.replace(",", " "))
+    return " ".join(plain.lower().split())
 
 
 def _get(http, params, tries: int = 4):
