@@ -110,6 +110,21 @@ def broader_queries(query: str) -> list[str]:
     return out
 
 
+# A press headline that frames a war or attack, or asks a verdict question, never goes on screen (founder 2026-11-29:
+# official sources only on conflict and security; 2026-11-30 drafts: "…data centers hit by Iran strikes",
+# "…Will it pay off?"). The card keeps the outlet and the date; the spoken line carries the attributed fact.
+OFF_HEADLINE = re.compile(r"\b(iran\w*|israel\w*|war|wars|wartime|missiles?|bomb\w*|military|militar\w*|terror\w*|"
+                          r"airstrikes?|will it|is it|should you|can it)\b|\?\s*$", re.IGNORECASE)
+
+
+def card_headline(item: NewsItem) -> str:
+    """The headline a source card shows: the item's own, unless it breaks the rule above."""
+    if not OFF_HEADLINE.search(item.title or ""):
+        return card_title(item.title)
+    when = item.published.strftime("%B %Y") if item.published else ""
+    return ", ".join(x for x in (f"Report by {item.source}", when) if x)
+
+
 def source_html(item: NewsItem, w: int, h: int) -> str:
     domain = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", item.url or ""))
     if "news.google.com" in domain:
@@ -123,7 +138,7 @@ box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {RED}}}
 .meta{{font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.08em;color:#6B5E8C}}
 .credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {MONO};letter-spacing:.1em;text-transform:uppercase;color:{PAPER};opacity:.7}}"""
     body = f"""<div class="clip"><div class="pub">{html.escape(item.source)}</div>
-<div class="hl" dir="auto">{html.escape(card_title(item.title))}</div>
+<div class="hl" dir="auto">{html.escape(card_headline(item))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>
 <div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(item.source)}</div>"""
     return _page(body, w, h, css)
@@ -495,11 +510,22 @@ def _stem(w: str) -> str:
     return w[:-1] if len(w) > 3 and w.endswith("s") else w
 
 
+# A clip that shows a named country (a map, a flag, a skyline) only goes where the line asks for that country
+# (2026-11-30, Sovereign AI draft: a map of India behind the US export rules). Gulf places are what the series
+# asks for, so they are not on this list.
+COUNTRIES = {
+    "india", "indian", "china", "chinese", "russia", "russian", "japan", "japanese", "korea", "korean", "pakistan",
+    "bangladesh", "brazil", "mexico", "canada", "australia", "germany", "german", "france", "french", "italy",
+    "spain", "britain", "british", "england", "london", "europe", "european",
+    "indonesia", "thailand", "vietnam", "philippines", "nigeria", "kenya", "ukraine", "israel", "iran", "flag", "flags",
+}
+
+
 def relevance(query: str, tags: str) -> int | None:
     """How many of the query's words a hit's tags share; None when the hit must be rejected
     (no shared word, or an off-topic subject the query did not ask for)."""
     q, t = _words(query), _words(tags)
-    if (t & OFF_TOPIC) - q or t & NO_FIGURES or t & NEVER:
+    if (t & OFF_TOPIC) - q or t & NO_FIGURES or t & NEVER or (t & COUNTRIES) - q:
         return None
     qs, ts = {_stem(w) for w in q}, {_stem(w) for w in t}
     score = len(qs & ts)
@@ -735,6 +761,16 @@ def own_clips(out_dir: Path) -> dict[str, list[str]]:
     return {" ".join(str(k).lower().split()): [v] if isinstance(v, str) else list(v or []) for k, v in data.items()}
 
 
+def library_clips(path: Path | None = None) -> list[tuple[str, str]]:
+    """Our own generated clips (config/clip_library.yaml), as (description, url) in file order."""
+    import yaml
+    path = path or ROOT / "config" / "clip_library.yaml"
+    if not path.exists():
+        return []
+    data = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("clips") or {}
+    return [(str(k), str(u)) for k, u in data.items() if str(u).startswith("http")]
+
+
 def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | None:
     urls = own.get(" ".join(payload.lower().split()))
     if not urls:
@@ -819,6 +855,53 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     renderer = Renderer(w, h) if cards_needed else None
     if renderer:
         renderer.__enter__()
+    # The house network animation is the fallback for every shot without footage, and the explainer drafts were a
+    # third purple network (founder, W48-en and 2026-11-30). It now gets a share of the picture (house.network_share,
+    # about 5%) and never two within house.network_gap_seconds; past that, a clip from our own library
+    # (config/clip_library.yaml) not yet shown in this episode, then the gold-line backdrop.
+    hv = v.get("house", {})
+    pic = sum(s.seconds for s in shots if s.mode != "face") or 1.0
+    net = {"secs": 0.0, "end": -1e9}
+    net_share, net_gap = float(hv.get("network_share", 0.05)), float(hv.get("network_gap_seconds", 60))
+    lib_left = list(library_clips())
+
+    def house(n: int, s, secs: float, dest: Path, seed: str, why: str) -> Path:
+        need, frames = round(s.seconds * fps) + hold, round(secs * fps)
+        before = reused
+
+        def made(path: Path) -> Path:      # cached like the cards: a re-voice keeps the house shot it already has
+            if reused > before:
+                s.notes.append("reused from the last render")
+            return path
+        seed = seed or str(n)
+        # the first house shot of an episode is always the network; later ones only within the share and the gap
+        if s.start - net["end"] >= net_gap and (net["secs"] == 0 or net["secs"] + s.seconds <= net_share * pic):
+            net["secs"] += s.seconds
+            net["end"] = s.end
+            s.notes.append(f"{why}; house network animation")
+            fdir = work / f"shot_{n:03d}_motion"
+
+            def network() -> Path:
+                with TIMER.detail("visuals: generated motion"):
+                    renderer.tech_motion(seed, fdir, secs, fps=fps)
+                _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
+                    "-frames:v", str(frames), *_enc(fps), str(dest))
+                return dest
+            return made(cached(("house-network", seed), need, frames, network))
+        while lib_left:
+            key, url = lib_left.pop(0)
+            try:
+                src = own_clip(key, {" ".join(key.lower().split()): [url]}, work / "own")
+            except Exception as exc:  # noqa: BLE001 — the next library clip, then the backdrop
+                log.warning("Library clip %s failed: %s", key, exc)
+                continue
+            if src:
+                s.notes.append(f"{why}; our own library clip «{key}»")
+                return made(cached(("house-library", url), need, frames, lambda: stock_clip(src, secs, dest, w, h, fps)))
+        s.notes.append(f"{why}; house backdrop")
+        return made(cached(("house-backdrop", seed), need, frames, lambda: still_clip(
+            renderer.still(backdrop_html(seed, w, h), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps)))
+
     try:
         seen: dict[tuple, int] = {}
         for n, s in enumerate(shots):
@@ -831,14 +914,19 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             # discussed). Keyed by kind, subject and which repeat of that subject it is; cards have their own
             # cache below. The pick's credit and stock row come back with it, so the episode never shows it twice.
             shot_key = None
-            if s.kind in ("stock", "generated", "photo", "motion"):
+            if s.kind in ("stock", "generated", "photo"):
                 rep = seen[(s.kind, s.payload)] = seen.get((s.kind, s.payload), 0) + 1
                 shot_key = hashlib.sha256(repr(("shot", s.kind, s.payload, rep, w, h, fps)).encode()).hexdigest()[:24]
                 hit, meta_f = store / f"{shot_key}.mp4", store / f"{shot_key}.json"
                 kept_keys.update({hit.name, meta_f.name})
                 if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
                     meta = json.loads(meta_f.read_text(encoding="utf-8"))
-                    if not meta.get("id") or str(meta["id"]) not in used:
+                    # a kept fallback (no clip id, no credit) is made again: the house budget may now pick otherwise;
+                    # so is an unpinned leader's photo from before the pin-only rule
+                    from pipeline.post.photos import needs_pin, pinned as _pinned
+                    subj = photo_parts(s.payload)[0] if s.kind == "photo" else ""
+                    stale = bool(subj) and needs_pin(subj) and not subj.startswith("File:") and not _pinned(subj)
+                    if (meta.get("id") or meta.get("credit")) and not stale and (not meta.get("id") or str(meta["id"]) not in used):
                         if meta.get("id"):
                             used.add(str(meta["id"]))
                             stock_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
@@ -855,8 +943,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     # Last guard: an English episode never shows Arabic (W48-en). A title becomes the house
                     # animation; a number card keeps its figure and loses the Arabic label.
                     if s.kind == "title":
-                        s.notes.append("Arabic title in an English week; tech animation instead")
-                        s.kind, s.payload = "generated", "abstract data network"
+                        s.notes.append("Arabic title in an English week; house shot instead")
+                        s.kind, s.payload = "motion", "abstract data network"
                     else:
                         fig, _, label = s.payload.partition("|")
                         s.payload = fig.strip() if ARABIC.search(label) else s.payload
@@ -884,8 +972,17 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         secs, dest, w, h, fps))
                 elif s.kind == "photo":
                     from pipeline.post.photos import fetch_photo, used_elsewhere
+                    from pipeline.post.photos import needs_pin, pinned
                     subject, who, role = photo_parts(s.payload)
                     avoid = set() if subject.startswith("File:") else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
+                    if needs_pin(subject) and not subject.startswith("File:") and not pinned(subject):
+                        # a head of state or royal is never a search pick (W48: the Crown Prince shown as his father)
+                        s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
+                        page = title_html(", ".join(x for x in (who or subject, role) if x), w, h)
+                        fdir = work / f"shot_{n:03d}_frames"
+                        clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
+                            fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
+                        continue
                     with TIMER.detail("visuals: photos"):
                         got = fetch_photo(subject, photo_dir, avoid=avoid)
                     if got:
@@ -895,20 +992,11 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         if got[1] not in credits:
                             credits.append(got[1])
                         s.notes.append(f"photo: {got[1]['title']} ({got[1]['license']})")
-                    else:     # no checked photo: the house tech animation, never a lookalike and never a bare
+                    else:     # no checked photo: a house shot, never a lookalike and never a bare
                         # "<Company> headquarters" name card (founder 2026-11-28: placeholder cards are not production)
-                        s.notes.append("no checked photo; tech animation instead")
-                        fdir = work / f"shot_{n:03d}_motion"
-                        renderer.tech_motion(subject, fdir, secs, fps=fps)
-                        _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
-                            "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
-                        clips[n] = dest
-                elif s.kind == "motion":   # the house tech animation, chosen on purpose rather than as a fallback
-                    fdir = work / f"shot_{n:03d}_motion"
-                    renderer.tech_motion(s.payload, fdir, secs, fps=fps)
-                    _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
-                        "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
-                    clips[n] = dest
+                        clips[n] = house(n, s, secs, dest, subject, "no checked photo")
+                elif s.kind == "motion":   # the house shot, chosen on purpose rather than as a fallback
+                    clips[n] = house(n, s, secs, dest, s.payload, "house shot")
                 elif s.kind in ("stock", "generated"):
                     got = own_clip(s.payload, own, work / "own")
                     if got:
@@ -942,23 +1030,13 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         if got[1] not in credits:
                             credits.append(dict(got[1], provider=search[0]))
                     else:
-                        s.notes.append("no stock key" if not search else "no stock result")
-                        fdir = work / f"shot_{n:03d}_motion"
-                        with TIMER.detail("visuals: generated motion"):
-                            count = renderer.tech_motion(s.payload, fdir, secs, fps=fps)
-                        _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
-                            "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
-                        clips[n] = dest
+                        clips[n] = house(n, s, secs, dest, s.payload, "no stock key" if not search else "no stock result")
             except Exception as exc:  # noqa: BLE001 — one bad asset must not sink the episode
                 # Never fall back to the face: its lip sync is why the face is kept to the open and close.
                 log.warning("Shot %d (%s %s) failed: %s; tech animation instead", n, s.kind, s.payload[:40], exc)
                 s.notes.append(f"asset failed: {exc}")
                 try:
-                    fdir = work / f"shot_{n:03d}_motion"
-                    count = renderer.tech_motion(s.payload or str(n), fdir, secs, fps=fps)
-                    _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
-                        "-frames:v", str(max(1, round(secs * fps))), *_enc(fps), str(dest))
-                    clips[n] = dest
+                    clips[n] = house(n, s, secs, dest, s.payload, "asset failed")
                 except Exception as exc2:  # noqa: BLE001
                     log.warning("Shot %d fallback animation failed too: %s; face instead", n, exc2)
             if shot_key and clips.get(n) and Path(clips[n]).exists():

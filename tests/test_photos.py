@@ -152,3 +152,12 @@ def test_photo_clip_overlays_the_label(tmp_path):
 def test_the_director_asks_for_a_name_under_every_person_photo():
     from pipeline.scripting import director
     assert "| Name, role" in director.SYSTEM
+
+
+
+def test_heads_of_state_and_royals_need_a_hand_checked_pin():
+    from pipeline.post.photos import needs_pin
+    for who in ("Sheikh Mohamed bin Zayed Al Nahyan", "Sheikh Tahnoon bin Zayed", "Mohammed bin Salman",
+                "Crown Prince Mohammed bin Salman", "Sheikh Hamdan bin Mohammed"):
+        assert needs_pin(who), who
+    assert not needs_pin("Jensen Huang")

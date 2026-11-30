@@ -21,3 +21,25 @@ def test_religious_calligraphy_and_cartoons_are_never_stock():
     from pipeline.post.visual_assets import NEVER
     for word in ("calligraphy", "islamic", "quran", "bismillah", "cartoon", "anime", "chalkboard", "matrix"):
         assert word in NEVER
+
+
+
+def test_a_war_or_verdict_headline_never_goes_on_a_source_card():
+    """Founder 2026-11-29 (official sources only on conflict) and the 2026-11-30 drafts."""
+    from datetime import datetime, timezone
+    from pipeline.models import NewsItem
+    from pipeline.post.visual_assets import card_headline
+    def item(title):
+        return NewsItem(source="The Register", source_type="rss", title=title, summary="", url="https://x/1",
+                        published=datetime(2026, 3, 5, tzinfo=timezone.utc))
+    assert card_headline(item("AWS 'unable to restore access' to data centers hit by Iran strikes")) == \
+        "Report by The Register, March 2026"
+    assert card_headline(item("Saudi AI firm Humain is pouring billions into data centers. Will it pay off?")).startswith("Report by")
+    assert card_headline(item("AWS says drones hit two of its datacenters in UAE")) == "AWS says drones hit two of its datacenters in UAE"
+
+
+def test_a_country_clip_needs_the_country_in_the_line():
+    """2026-11-30: a map of India behind the US export rules."""
+    from pipeline.post.visual_assets import relevance
+    assert relevance("export rules map", "map, india, digital, export") is None
+    assert relevance("india data centre map", "map, india, digital") is not None

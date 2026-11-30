@@ -26,7 +26,7 @@ def test_labels_are_rendered_at_the_picture_size(tmp_path, monkeypatch):
     seen = []
     monkeypatch.setattr(overlays, "plan_cards", lambda *a, **k: [])
     monkeypatch.setattr(overlays, "guide_cards", lambda *a, **k: [])
-    monkeypatch.setattr(overlays, "disclosure_card", lambda cards, d, out: overlays.Card(
+    monkeypatch.setattr(overlays, "disclosure_card", lambda cards, d, out, spans=None: overlays.Card(
         overlays.Cue("onscreen", "x", 0, 0.0), 1.0, 2.0, out / "d.png"))
     monkeypatch.setattr(overlays, "render_card", lambda text, png, kind, scale=1.0: seen.append(scale))
     monkeypatch.setattr(overlays, "overlay", lambda video, cards, dest, enc=None: dest)

@@ -70,6 +70,19 @@ def names_person(title: str, need: list[str]) -> bool:
     return False
 
 
+# Heads of state, royals and ministers are shown only from a hand-checked pin (config/photo_pins.yaml): an
+# automatic search put the wrong man on screen twice (W48: Sheikh Hamdan as his father; the 2026-11-30 drafts
+# showed unchecked portraits). Without a pin the shot becomes a name card.
+_PIN_ONLY = re.compile(r"\b(sheikh|shaikh|sheikha|prince|princess|king|queen|emir|amir|sultan|crown|minister|"
+                       r"president|al nahyan|al maktoum|al saud|al thani|al sabah|al khalifa|al said|bin zayed|"
+                       r"bin rashid|bin salman|bin mohammed|bin hamad)\b", re.IGNORECASE)
+
+
+def needs_pin(subject: str) -> bool:
+    """True for a subject that may only be shown from a hand-checked pin."""
+    return bool(_PIN_ONLY.search(subject or ""))
+
+
 def pinned(subject: str, path: Path | None = None) -> str | None:
     """A hand-checked Commons file for this subject (config/photo_pins.yaml), as "File:…", or None."""
     import yaml

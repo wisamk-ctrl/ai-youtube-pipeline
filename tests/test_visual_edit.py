@@ -191,7 +191,7 @@ def test_stock_without_a_key_becomes_a_branded_backdrop(tmp_path, monkeypatch):
     shots = [visuals.Shot("face", "", "", 0, 2), visuals.Shot("visual", "stock", "chips", 2, 4)]
     clips, credits = visual_assets.build(shots, [], {"visuals": {"width": 320, "height": 180, "fps": 25}}, tmp_path)
     assert set(clips) == {1} and credits == []
-    assert shots[1].notes == ["no stock key"]
+    assert shots[1].notes == ["no stock key; house network animation"]
 
 
 # ── editor (needs ffmpeg and Chromium) ───────────────────────────────────────
@@ -478,3 +478,16 @@ def test_a_push_in_is_worked_at_twice_1080p_and_never_at_8k():
     assert visual_assets.oversize(1280, 720) == (2560, 1440)       # as before
     assert visual_assets.oversize(3840, 2160) == (3840, 2160)      # was 7680x4320
     assert visual_assets.oversize(320, 180) == (640, 360)
+
+
+# ── the house network animation is rationed (founder, W48-en and the 2026-11-30 drafts: a third purple network) ─
+@pytest.mark.skipif(not shutil.which("ffmpeg") or not _chromium_ok(), reason="needs ffmpeg and Chromium")
+def test_the_network_animation_is_rationed_and_spaced(tmp_path, monkeypatch):
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: [])
+    cfg = {"visuals": {"width": 320, "height": 180, "fps": 25}}
+    shots = [visuals.Shot("face", "", "", 0, 2), visuals.Shot("visual", "motion", "a", 2, 4),
+             visuals.Shot("visual", "motion", "b", 4, 6)]
+    clips, _ = visual_assets.build(shots, [], cfg, tmp_path)
+    assert set(clips) == {1, 2}
+    assert shots[1].notes[-1].endswith("house network animation")
+    assert shots[2].notes[-1].endswith("house backdrop")      # two seconds later: never two networks within a minute

@@ -364,3 +364,11 @@ def test_shorts_carry_the_weeks_hashtags_too():
     assert d.splitlines()[-1] == "#Shorts #UAE #AIAgent #AI"
     c = social.caption({"title": "T"}, cfg, "en", "instagram", None, ["#UAE", "#AIAgent"])
     assert "#UAE #AIAgent #AI" in c
+
+
+
+def test_the_disclosure_moves_off_a_full_screen_card(tmp_path):
+    """2026-11-30 Saudi draft: the first number card's label and the AI-twin label overlapped bottom-left."""
+    from pipeline.post.overlays import disclosure_card
+    d = disclosure_card([], {}, tmp_path, spans=[(0.0, 9.0)])
+    assert d.at >= 9.0

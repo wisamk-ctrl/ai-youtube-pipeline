@@ -767,3 +767,18 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **A publish render is refused without its announcement text** (`announce.text_fault`,
   `publish.require_announcement`). W48-en went public first and the LinkedIn and Facebook step failed afterwards.
 - Not done: a faster machine (needs a spending decision).
+
+## 2026-11-30: the seven explainer drafts (visual review)
+- **A third of the picture was the purple network.** Every shot without footage (the `_cap_cards` filler after a long
+  card, a failed stock search, an unpinned photo, a failed asset) became `tech_motion`. Now one `house()` choice in
+  `visual_assets.build`: the network within `visuals.house.network_share` (5%) and never two within 60 s, then an
+  unused clip from `config/clip_library.yaml`, then the gold-line backdrop. Kept fallbacks are not reused from the
+  shot cache, so the next render re-chooses them.
+- **"Faint" headline cards were not a fault:** the frame grid caught a card mid fade-in (0.6 s). Number cards count up,
+  so a still can show an in-between figure ("14 billion" on the way to 27). Read a grid frame twice before calling it.
+- **Press headlines on source cards** obey the official-sources rule: a headline naming a war ("…hit by Iran strikes")
+  or asking a verdict question ("…Will it pay off?") shows "Report by <outlet>, <month>" (`card_headline`).
+- **Stock** naming a country the line does not name is refused (`COUNTRIES`: a map of India behind US export rules).
+- **Heads of state, royals and ministers** are shown only from a pin in `config/photo_pins.yaml` (`photos.needs_pin`);
+  without one the shot is a name card. Pins are added only after checking the file by eye.
+- **The AI-twin disclosure** now also steps past full-screen cards, not only cue cards (it sat on a number card's label).

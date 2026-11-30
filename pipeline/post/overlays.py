@@ -335,15 +335,18 @@ def labels_drawn(before: Path, after: Path, cards: list[Card], sting: tuple[floa
 DISCLOSURE_TEXT = "توأم رقمي لوسام — بموافقة وسام"
 
 
-def disclosure_card(cards: list[Card], d: dict[str, Any], out_dir: Path) -> Card | None:
+def disclosure_card(cards: list[Card], d: dict[str, Any], out_dir: Path,
+                    spans: list[tuple[float, float]] | None = None) -> Card | None:
     """The AI-twin disclosure lower-third inside the first minute (review 2026-11-07, Tier 1 #11):
-    at `at` seconds, moved past any cue card it would sit on, never later than 60 s."""
+    at `at` seconds, moved past any cue card or full-screen card (`spans`: a number card's label sits where the
+    disclosure does, 2026-11-30 Saudi draft) it would sit on, never later than 60 s."""
     if not d.get("enabled", True):
         return None
     secs, at = float(d.get("seconds", 6)), float(d.get("at", 4))
-    for c in sorted(cards, key=lambda c: c.at):
-        if c.at < at + secs and at < c.at + c.seconds:
-            at = c.at + c.seconds + 0.5
+    busy = sorted([(c.at, c.at + c.seconds) for c in cards] + list(spans or []))
+    for a, b in busy:
+        if a < at + secs and at < b:
+            at = b + 0.5
     at = min(at, 60.0 - secs)
     from pipeline.language import _current, ui
     text = str(d.get("text") or DISCLOSURE_TEXT) if _current == "ar" else str(d.get(f"text_{_current}") or ui("disclosure"))
@@ -385,7 +388,7 @@ def plan_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, 
                     continue
                 busy.append((c.at, c.at + c.seconds))      # nor on the question before it
             cards.append(c)
-    d = disclosure_card([c for c in cards if c.cue.kind != "topic"], o.get("disclosure", {}), out_dir)
+    d = disclosure_card([c for c in cards if c.cue.kind != "topic"], o.get("disclosure", {}), out_dir, skip_spans)
     if d:   # compliance: never dropped for a full-screen card
         cards = sorted(cards + [d], key=lambda c: c.at)
     scale = label_scale(video)
