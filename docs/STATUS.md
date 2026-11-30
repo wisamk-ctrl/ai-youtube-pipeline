@@ -372,3 +372,19 @@ The weekly job now stops after ranking the week's stories and waits for the foun
 - **WhatsApp (founder 2026-11-28):** the WhatsApp Channel is no longer promoted and its link left the captions;
   captions point to Instagram and TikTok instead (`social.follow`). WhatsApp stays only for the founder's own
   status, by hand from the "WhatsApp kit" issue. WhatsApp alerts are dropped (CallMeBot was full).
+
+## Evergreen explainers (2026-11-30)
+- **Series 2 "AI in the Gulf" (7):** council-reviewed scripts in `explainers/series-2-ai-in-the-gulf/`, render folders
+  `reviewed/2026-s2e0N-*-en/`. Second drafts (720p, no faces) of ep 2, 4, 6 are on the `previews` branch; ep 1, 3, 5, 7
+  wait for the founder to hear their `voicelisten` audio (`listen-<week>` releases). Packaging and calendar proposal:
+  `explainers/series-2-ai-in-the-gulf/PACKAGING.md`. Leader photos: `config/photo_pins.yaml` (unpinned leaders get a
+  name card).
+- **Series 1 "AI Explained" (7):** council fixes applied with defaults; first drafts of all 7 on `previews`.
+- **Series 3 "For decision makers" (5):** research and critic-scored scripts in
+  `explainers/series-3-for-decision-makers/` (critic minimum 8–9). Untraced lines in each `source_map.md` are
+  definitions, first-person views or figures that do trace to `research.md`. No council pass yet (needs the founder's OK).
+- **Stock filters:** `STOCK_RULES` in `pipeline/post/visual_assets.py` re-picks cached stock whenever the NEVER list
+  changes, so the next render of any draft drops the cartoons, chalkboards, calligraphy, flags, mannequins and synthwave.
+- **Open for the founder:** notes on all drafts; OK on Gulf 1/3/5/7 audio; shorter voice blocks (yes/no); AI Explained
+  defaults (QNB name, release order, "Teams I've seen…" line, a benchmark episode); Gulf packaging and calendar;
+  council pass on series 3.
