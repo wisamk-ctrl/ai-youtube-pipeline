@@ -1,6 +1,6 @@
-Qatar's wealth fund has backed a twenty billion dollar AI infrastructure venture. And Qatar is only one of several countries building serious AI plans beyond the UAE and Saudi Arabia. By the end, you'll know what each of them is really betting on.
+Egypt has launched its own Arabic model. Türkiye wants a gigawatt of AI capacity. Jordan publishes how many of its 68 AI projects are done. [Pause] By the end, you'll know what each of them is betting on, and which can show results.
 
-[Pause 2s]
+[Pause]
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
@@ -10,73 +10,53 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 First stop: Qatar, which writes big cheques and also builds its own Arabic model.
 
-Qatar's national AI strategy started in a research lab. The Qatar Computing Research Institute, or QCRI, at Hamad Bin Khalifa University wrote the blueprint. The government announced it as the national strategy in October 2019.
-
-[Pause]
-
-The ministry called it the first strategy of its kind written jointly by a government and a research institute. It has six pillars, from talent and data access to AI ethics.
-
-According to PwC, Qatar aims to become a leading regional AI hub by 2030. In May 2024, the communications minister pointed to an incentive package from the Amir for digital transformation.
+Qatar's national AI strategy started in a research lab. The Qatar Computing Research Institute, or QCRI, wrote the blueprint, and the government announced it in October 2019. [Pause] The ministry called it the first strategy of its kind written jointly by a government and a research institute.
 
 [Pause]
 
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
-It was worth nine billion Qatari riyals. He also cited a billion-dollar fund for regional entrepreneurs.
+In May 2024, the communications minister pointed to a nine-billion-riyal digital incentive package from His Highness Sheikh Tamim bin Hamad Al Thani, Amir of Qatar. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
 
 [Pause]
 
-Then the money got bigger. In December 2025, Brookfield and Qai announced a joint venture for AI infrastructure. Brookfield is an investment firm that runs a global AI infrastructure fund. Qai is the AI company of the Qatar Investment Authority, or QIA. QIA is Qatar's sovereign wealth fund, a state-owned investment fund.
-
-[Pause]
+Then the money got bigger. In December 2025, Brookfield, a global investment firm, and Qai, the AI company of Qatar's sovereign wealth fund, announced a 20-billion-dollar AI infrastructure venture. We met it in the sovereign AI episode.
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure venture (Dec 2025)]
 
-The venture covers Qatar and some international markets. Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East. [Pause] AI infrastructure means the data centres behind AI. It also means compute, which is simply processing power.
-
-[Pause]
-
-Most of that power comes from GPUs, specialised chips that do the heavy maths of AI.
-
-[Pause]
-
-QIA also buys stakes in AI companies. In September 2025, it joined a funding round in Anthropic, the maker of the Claude models.
+It covers Qatar and some international markets. [Pause] Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East.
 
 [Pause]
 
 [On-Screen Text: Anthropic valuation, per QIA: $183bn (Sep 2025) · $965bn (May 2026)]
 
-QIA says that round valued Anthropic at 183 billion dollars, post-money. Post-money means the company's value including the new cash.
+The wealth fund also buys into AI companies. It says it has joined three straight funding rounds in Anthropic, the maker of Claude. The latest, in May 2026, valued Anthropic at 965 billion dollars, by the fund's own figure.
 
 [Pause]
 
-In May 2026, QIA says it joined its third straight Anthropic round. QIA says that round valued Anthropic at 965 billion dollars.
+Now the Arabic voice. Fanar is Qatar's Arabic AI platform, built in-house by QCRI with ministry sponsorship. We compared it with Jais and Falcon in the Arabic models episode.
 
 [Pause]
 
-Now the Arabic voice. Fanar is Qatar's Arabic AI platform, built in-house by QCRI with ministry sponsorship. According to QCRI's paper, its first main model has about 9 billion parameters. Parameters are the internal settings a model learns. More parameters usually mean more capability, and more cost.
+According to QCRI's paper, the first Fanar release had two models. The one built from scratch has 7 billion parameters and learned from nearly a trillion tokens of text. The other, with 9 billion, was built on Google's Gemma.
 
 [Pause]
 
-Fanar learned from about a trillion tokens. Tokens are small chunks of text, like pieces of words. The open version supports Modern Standard Arabic, plus Gulf, Levantine and Egyptian dialects.
+[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0 planned Dec 2026]
+
+QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters. Its director said Fanar 3.0 was planned for December 2026.
 
 [Pause]
 
-[On-Screen Text: Fanar ~9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0 planned Dec 2026]
-
-Fanar 2.0 came in December 2025. It has 27 billion parameters. QCRI's director said Fanar 3.0 was planned for December 2026.
+Qatar also rents global capacity. PwC cites Microsoft's 2024 expansion of its Qatar cloud region. As of October 2026, ministry figures cited by PwC showed more than 8,000 active users of Microsoft's Copilot assistant, and 96 AI agent use cases.
 
 [Pause]
 
-Qatar also rents global capacity. PwC cites Microsoft's 2024 expansion of its Qatar cloud region. As of October 2026, ministry figures cited by PwC showed more than 8,000 active users of Microsoft's Copilot assistant.
+So Qatar does two things at once. Think of housing. Renting a furnished flat gets you living there fast. That's a giant cloud provider, or a big data-centre partner.
 
 [Pause]
 
-So Qatar does two things at once. Picture a country opening a restaurant. Renting a famous chef's kitchen gets you serving fast. That's a giant cloud provider, or a big data-centre partner.
-
-[Pause]
-
-Writing your own recipe book, in your own dialect, takes longer. But the menu tastes like home, and the recipes stay in the family. Qatar is doing both.
+Building your own house takes longer. But it fits how your family lives, and it stays in the family. Qatar is doing both.
 
 [Pause]
 
@@ -84,7 +64,7 @@ Writing your own recipe book, in your own dialect, takes longer. But the menu ta
 
 Next, three smaller Gulf states, each with a different playbook.
 
-Kuwait chose partnership. In March 2025, Microsoft signed a strategic partnership with Kuwait's government. Microsoft said it intends to build an AI-powered Azure region there. An Azure region is a cluster of Microsoft data centres in one country.
+Kuwait chose partnership. In March 2025, Microsoft signed a strategic partnership with Kuwait's government, through its Central Agency for IT and the regulator CITRA. [Pause] Microsoft said it intends to build an AI-powered Azure region there, a cluster of Microsoft data centres in the country.
 
 [Pause]
 
@@ -92,21 +72,13 @@ Under the deal, government employees are to get Microsoft 365 Copilot, an AI ass
 
 [Pause]
 
-Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. It would join the AI Infrastructure Partnership. That partnership was founded by the investment firms BlackRock and MGX, together with Microsoft.
+Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported that the Kuwait Investment Authority would join the AI Infrastructure Partnership, founded by BlackRock with Microsoft and MGX. Kuwait's contribution was not disclosed.
 
 [Pause]
 
-[On-Screen Text: AI Infrastructure Partnership target: up to $30bn equity + ~$70bn debt (DCD/Bloomberg, Jun 2025)]
-
-That partnership aims to raise up to 30 billion dollars in equity, plus about 70 billion in debt. Kuwait's contribution was not disclosed.
+On rules, the AI Regulation Map tracker says that, as of November 2026, Kuwait's national AI strategy was still a draft, with no AI-specific law imposing obligations. [Pause] A 2026 ministerial decision did make AI services a licensable business activity.
 
 [Pause]
-
-On rules, Kuwait moves more slowly. As of November 2026, the AI Regulation Map tracker says Kuwait's national AI strategy was still a draft. It says Kuwait had no AI-specific law imposing obligations.
-
-[Pause]
-
-But a 2026 ministerial decision made AI services a licensable business activity.
 
 Bahrain went rules first. In July 2025, its Information and eGovernment Authority launched a National Policy for the Use of AI. It also adopted the GCC guiding manual on AI ethics.
 
@@ -116,7 +88,7 @@ The policy has four pillars: legal compliance, adoption, public awareness, and c
 
 [Pause]
 
-Oman is building national pieces. In September 2024, it launched a national AI programme running to 2026. One goal is a place among the top 50 countries in the Government AI Readiness Index.
+Oman is building national pieces. In September 2024, it launched a national AI programme running to 2026.
 
 [Pause]
 
@@ -126,11 +98,11 @@ In September 2025, Oman announced Maeen, an Omani language model to support gove
 
 [On-Screen Text: Oman AI Special Zone, Seeb: ~104,000 m² (Royal Decree 50/2026)]
 
-In 2026, a royal decree created an AI Special Zone in Seeb, Muscat, of about 104,000 square metres. It is aimed at semiconductors, robotics, AI and startups.
+In 2026, a Royal Decree created an AI Special Zone in Seeb, Muscat, of about 104,000 square metres. It is aimed at semiconductors, robotics, AI and startups.
 
 [Pause]
 
-Why does this matter? A company working across the Gulf meets three different starting points. A Microsoft cloud in Kuwait. A policy in Bahrain. And home-grown pieces in Oman.
+So what changes for a company working across the Gulf? [Pause] It meets three starting points: a Microsoft cloud in Kuwait, a written policy in Bahrain, and home-grown pieces in Oman.
 
 [Section: Egypt and Jordan: talent and delivery]
 
@@ -138,7 +110,7 @@ Now to Egypt and Jordan, where the story is people and delivery.
 
 [Pause]
 
-Egypt's National Council for AI launched the second edition of its national strategy, covering 2025 to 2030. It has six pillars and 21 initiatives. They include national AI models, Arabic datasets and a national AI certification system.
+Egypt's National Council for AI launched the second edition of its national strategy, covering 2025 to 2030. Its initiatives include national AI models and Arabic datasets.
 
 [Pause]
 
@@ -148,11 +120,11 @@ The 2030 targets include more than 30,000 trained AI specialists.
 
 [On-Screen Text: Microsoft pledge: train and certify 100,000 people in AI in Egypt]
 
-At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt. Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030.
+At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause] Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030.
 
 [Pause]
 
-Then came the model. In February 2026, Egypt launched Karnak, its first nationally developed large language model. A large language model, or LLM, is the AI that reads and writes text. It's the engine inside a chatbot.
+Then came the model. In February 2026, Egypt launched Karnak, which officials called its first nationally developed large language model, the engine inside a chatbot.
 
 [Pause]
 
@@ -176,23 +148,19 @@ Jordan's lesson is tracking. Jordan's AI plan started in 2023 and runs to 2027. 
 
 [On-Screen Text: Jordan: 42 of 68 projects in implementation or complete (~62%, Oct 2026)]
 
-In October 2026, Minister Sami Smeirat said 42 of them had reached implementation or completion. That's about 62 percent. Jordan's 2025 progress report counted 14 projects done. Another 28 were underway.
+In October 2026, His Excellency Sami Smeirat, Minister of Digital Economy and Entrepreneurship, said 42 of them had reached implementation or completion. That's about 62 per cent. Jordan's 2025 progress report counted 14 projects done. Another 28 were underway.
 
 [Pause]
 
-The projects are practical: the Siraj education platform, electricity load forecasting, farm water efficiency and AI traffic management. Jordan also has Mawdoo3, a company focused on Arabic AI, which owns more than 200 Arabic websites.
+The projects are practical: the Siraj education platform, electricity load forecasting, farm water efficiency and AI traffic management.
 
 [Pause]
 
-In November 2024, Saudi-based Naif Al-Rajhi Investment took an undisclosed strategic stake.
-
-[Pause]
-
-Why does this matter for the region? These two are betting on people and on finished projects, not on giant data centres. And Jordan counts its projects in public.
+What do Egypt and Jordan have in common? Both are betting on people and finished projects more than on giant data centres. And Jordan counts its projects in public.
 
 [Section: Türkiye: the industrial-scale plan]
 
-Next, Türkiye, with the biggest targets in this group.
+Next, Türkiye, with an industrial-scale plan.
 
 Türkiye published its AI Action Plan in August 2026. It runs to 2030. It has 16 actions under four pillars: Recognise, Benefit, Produce and Govern.
 
@@ -204,23 +172,23 @@ It targets at least one gigawatt of AI and data-centre capacity. A gigawatt meas
 
 [Pause]
 
-On skills, it aims for 10,000 advanced AI specialists and 100,000 AI application professionals. Minister Kacır said the plan includes AI literacy training for 5 million people.
+On skills, it aims for 10,000 advanced AI specialists and 100,000 AI application professionals. Mehmet Fatih Kacır, Türkiye's Minister of Industry and Technology, said the plan includes AI literacy training for 5 million people.
 
 [Pause]
 
-It creates a national AI research fund of at least 10 billion lira. And a National AI Board, chaired by the President, sits on top.
+A National AI Board, chaired by the President, sits on top.
 
 [Pause]
 
-Türkiye also builds its own models, often with defence firms involved. T3AI, from the T3 Foundation and defence firm Baykar, came out as an open-source beta in July 2025. It drew on 1,792 volunteers.
+Türkiye also builds its own models, some with defence firms involved. T3AI, from the T3 Foundation and defence firm Baykar, came out as an open-source beta in July 2025. It drew on 1,792 volunteers.
 
 [Pause]
 
-Kumru, from the startup VNGRS, has 7.4 billion parameters. It runs on a consumer graphics card with 16 gigabytes of memory. That suits regulated sectors that need AI on their own premises. Its early test version went viral for wrong answers.
+Kumru, from the startup VNGRS, has 7.4 billion parameters. It runs on a consumer graphics card with 16 gigabytes of memory. That suits regulated sectors that need AI on their own premises.
 
 [Pause]
 
-HAVELSAN, a Turkish defence-technology company, has a platform called MAIN. It contains a 9-billion-parameter Turkish-focused model. And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers.
+HAVELSAN, a Turkish defence-technology company, has a platform called MAIN. It contains a 9-billion-parameter Turkish-focused model. And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers. [Pause] And Turkcell and Google Cloud data centres in Ankara are expected to be fully operational by 2028.
 
 [Pause]
 
@@ -242,23 +210,25 @@ The work runs through a network of AI institutes called JAZARI. The government w
 
 [Pause]
 
-Morocco plans close to a gigawatt of data-centre capacity. That includes a planned Dakhla complex of up to 500 megawatts, on renewable energy. Named partners include Mistral AI, Oracle, Nokia and Orange Business.
+Morocco plans close to a gigawatt of data-centre capacity. That includes a planned Dakhla complex of up to 500 megawatts, on renewable energy. Named partners include Mistral AI, Oracle, Nokia and Orange Business. [Pause] And for citizens, there's Idarati AI, an assistant for administrative procedures.
 
 [Pause]
 
-So, the scorecard. Capital: Qatar and Kuwait use wealth funds to buy into compute. Rules: Bahrain writes policy first. National models: Qatar, Egypt, Oman, Türkiye and Morocco. Skills at scale: Egypt, Türkiye and Morocco. And publishing delivery progress: Jordan.
+So, the scorecard. [Pause] Capital: Qatar and Kuwait use wealth funds to buy into compute. Rules: Bahrain writes policy first. National models: Qatar, Egypt, Oman, Türkiye and Morocco. Skills at scale: Egypt, Türkiye and Morocco. And publishing delivery progress: Jordan.
+
+[Pause]
 
 [On-Screen Text: Wissam's view]
 
-[DRAFT VIEW: founder to confirm]
+This next part is my personal view, not my employer's. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 
-This next part is my own view. In my years across this region, I've learned that strategies are easy to announce and hard to land. Headline numbers get the attention. The number I'd watch is usage. Jordan counting projects done, and Qatar reporting active users, show the right instinct.
+On models, I don't think it's either-or. Renting a global cloud gets you moving quickly. A national model earns its place when it understands how people actually speak, and when sensitive data must stay at home.
 
 [Pause]
 
-On models, I don't think it's either-or. Renting a global cloud gets you moving quickly. A national model earns its place when it understands how people actually speak, and when sensitive data must stay home. [Pause] But it only matters if ministries and companies use it every day. So if I sat with a leader in Kuwait, Muscat or Cairo, I'd ask one question. [Pause] What will actually run on this, and who will measure it? That's my view. I'd like to hear yours.
+And I'm proud to see so many countries in this region building AI in their own languages. Headline numbers get the attention, but the number I'd watch is usage. Jordan counting finished projects, and Qatar reporting active users, show the right instinct. [Pause] So the question I'd ask of any plan is simple. [Pause] What will actually run on this, and who will measure it? That's my view. I'd like to hear yours.
 
 [Section: The bottom line]
 
@@ -266,7 +236,7 @@ Three things to remember.
 
 One: beyond the UAE and Saudi Arabia, countries take different paths. Some lead with capital, some with rules, some with models or skills.
 
-Two: most mix both sides of the kitchen. They rent global compute, and they build their own models in their own language and dialects.
+Two: several mix both. They rent global compute, and they build their own models in their own language and dialects.
 
 [Pause]
 
@@ -274,4 +244,4 @@ Three: the plans are big, but many pieces are still announced or planned. The re
 
 [Pause 2s]
 
-Next in AI Explained: what GPUs, models and AI agents actually are. If this helped, give the video a like, then subscribe and tell me in the comments which country I should go deeper on.
+That's the whole AI in the Gulf series, and every episode is in the playlist. Next, in AI Explained: what GPUs, models and AI agents actually are. If this helped, give the video a like, then subscribe and tell me in the comments which country I should go deeper on.

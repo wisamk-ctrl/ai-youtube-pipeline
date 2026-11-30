@@ -128,3 +128,6 @@ OALL, BALSAM and AraGen; why everyone claims number one; open versus closed and 
 1. **"Half a percent."** Fact: Arabic is about 0.5% of web data despite 400 million native speakers [18]. Takeaway: that is why the Gulf is building its own models instead of waiting for Silicon Valley to catch up.
 2. **"The model that speaks Emirati."** Fact: TII's Falcon-Emirati is a 7B model built for the Emirati dialect, and it scored 84.83% on the Emirati benchmark Alyah [12]. TII says an MSA-trained model "may understand every word of an Emirati sentence while still missing its intended meaning". Takeaway: the next frontier is dialects, not just "Arabic".
 3. **"Why Arabic costs more to process."** Fact: English-centric tokenisers chop Arabic into more pieces, and normalising Arabic spelling alone cut tokens per word by 18% in one study [26]. Takeaway: more tokens means more cost and less room in the context window, which is why Jais 2 built its own Arabic vocabulary [05].
+
+
+Added 2026-11-30 (series consistency): QCRI announced Fanar 2.0 at World Summit AI in Doha on 9 December 2025; its technical paper followed in March 2026 [07-beyond-uae-and-saudi-02].
