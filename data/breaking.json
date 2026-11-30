@@ -458,6 +458,17 @@
    "at": "2026-11-30T03:11+00:00",
    "title": "U.S. Shuts Key Gulf Naval Base After Massive Damage From Iran | Details",
    "skipped": true
+  },
+  "dta leads australian govt contractual response to microsoft outage": {
+   "at": "2026-11-30T07:45+00:00",
+   "title": "DTA leads Australian govt contractual response to Microsoft outage",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "anthropic stock falls below ipo price after record setting debut": {
+   "at": "2026-11-30T07:45+00:00",
+   "title": "Anthropic stock falls below IPO price after record-setting debut",
+   "skipped": true
   }
  }
 }
