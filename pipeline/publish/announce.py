@@ -34,3 +34,12 @@ def save(path: Path, week: str, done: dict[str, str]) -> None:
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     data[week] = done
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def text_fault(plan: dict, breaking: bool = False) -> str:
+    """"" when the episode has its announcement text; else what to do about it. Asked before the publish render
+    (2026-11-30: W48-en went public with no text, and the LinkedIn and Facebook step failed only afterwards)."""
+    if breaking or str(plan.get("linkedin_post_en") or "").strip():
+        return ""
+    return ("no announcement text for LinkedIn and Facebook: add `linkedin_post_en` (with {url} where the link goes) "
+            "to reviewed/<week>/meta.yaml, or set publish.require_announcement: false to publish without one")

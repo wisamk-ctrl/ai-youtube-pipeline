@@ -72,3 +72,11 @@ def test_connection_report_does_not_call_a_relayed_platform_unconnected(monkeypa
     text = connect.check()
     assert "- Instagram: not connected" not in text and "- Facebook: not connected" not in text
     assert "- Composio, Instagram: connected as **@aithisweek**" in text and "Page **AI This Week**" in text
+
+
+def test_a_publish_render_is_refused_without_announcement_text():
+    """W48-en, 2026-11-30: the episode went public and only then did the announcement fail for want of text."""
+    assert "linkedin_post_en" in an.text_fault({"episode_title_en": "x"})
+    assert "linkedin_post_en" in an.text_fault({"linkedin_post_en": "  "})
+    assert an.text_fault({"linkedin_post_en": "New episode: {url}"}) == ""
+    assert an.text_fault({}, breaking=True) == ""          # a breaking Short is posted by its own flow

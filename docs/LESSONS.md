@@ -762,5 +762,8 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   follows keeps that audio. Run it after any change of words, delivery or pronunciation.
 - **A new size is tried on six seconds first**: a 4K publish render starts with `post/smoke.run`, a short cut
   through every picture pass at that size, before any speech or presenter credit is spent (`post.size_test`).
-- Not done: a faster machine (needs a spending decision), and the cards' hold is still rendered at twice the
-  picture size (`card_clip`, 10.8 of the 24 minutes of visuals).
+- **A card's hold is worked at 3840x2160 at most** (`visual_assets.oversize`). At 4K every held frame was scaled
+  to 7680x4320 and back for the slow push-in: 10.8 of the 24 minutes of visuals. 1080p is unchanged.
+- **A publish render is refused without its announcement text** (`announce.text_fault`,
+  `publish.require_announcement`). W48-en went public first and the LinkedIn and Facebook step failed afterwards.
+- Not done: a faster machine (needs a spending decision).

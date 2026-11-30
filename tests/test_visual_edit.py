@@ -471,3 +471,10 @@ def test_a_shot_is_reused_when_its_length_changes_a_little(tmp_path):
     shots, later = run(7.0, 9.0)                          # 5 s now: longer than the clip that was kept
     assert "reused from the last render" not in shots[1].notes
     assert edit.duration(Path(later[1])) >= 5.0
+
+
+def test_a_push_in_is_worked_at_twice_1080p_and_never_at_8k():
+    assert visual_assets.oversize(1920, 1080) == (3840, 2160)      # as before
+    assert visual_assets.oversize(1280, 720) == (2560, 1440)       # as before
+    assert visual_assets.oversize(3840, 2160) == (3840, 2160)      # was 7680x4320
+    assert visual_assets.oversize(320, 180) == (640, 360)

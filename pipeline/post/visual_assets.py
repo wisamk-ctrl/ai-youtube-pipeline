@@ -291,9 +291,19 @@ def _enc(fps: int) -> list[str]:
     return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(fps)]
 
 
+def oversize(w: int, h: int) -> tuple[int, int]:
+    """The size a slow push-in is worked at before it is cut back to the picture. The push moves in whole
+    pixels, so at 1080p it is worked at twice the size to look smooth. That working size (3840x2160) is as fine
+    as it needs to be: a 4K picture is worked at its own size, not at 7680x4320 (2026-11-30: the cards took 10.8
+    minutes of a 4K render, most of it scaling every held frame to 8K and back)."""
+    f = max(1.0, min(2.0, 2160 / h))
+    return int(round(w * f / 2) * 2), int(round(h * f / 2) * 2)
+
+
 def still_clip(png: Path, seconds: float, dest: Path, w: int, h: int, fps: int, push: float = 0.05) -> Path:
+    ow, oh = oversize(w, h)
     n = max(1, round(seconds * fps))
-    vf = (f"scale={w * 2}:{h * 2},zoompan=z='1+{push}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    vf = (f"scale={ow}:{oh},zoompan=z='1+{push}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
           f":d={n}:s={w}x{h}:fps={fps}")
     _ff("-i", str(png), "-vf", vf, "-frames:v", str(n), *_enc(fps), str(dest))
     return dest
@@ -312,10 +322,11 @@ def card_clip(frames_dir: Path, count: int, seconds: float, dest: Path, w: int, 
               drift: float = 0.03) -> Path:
     """A card: its intro frames, then the last one held with a slow push-in that also drifts
     sideways (a parallax-like hold instead of a frozen still)."""
+    ow, oh = oversize(w, h)
     n = max(1, round(seconds * fps))
     m = max(1, n - count)
     p = f"max(0,on-{count})/{m}"
-    vf = (f"tpad=stop_mode=clone:stop_duration={m / fps + 1:.3f},scale={w * 2}:{h * 2},"
+    vf = (f"tpad=stop_mode=clone:stop_duration={m / fps + 1:.3f},scale={ow}:{oh},"
           f"zoompan=z='1+{drift}*{p}':x='iw/2-(iw/zoom/2)+iw*{drift / 3:.4f}*{p}':y='ih/2-(ih/zoom/2)'"
           f":d=1:s={w}x{h}:fps={fps}")
     _ff("-framerate", str(fps), "-i", str(frames_dir / "f%04d.png"), "-vf", vf, "-frames:v", str(n), *_enc(fps), str(dest))
@@ -355,10 +366,11 @@ def photo_clip(img: Path, seconds: float, dest: Path, w: int, h: int, fps: int, 
     """A real photo on screen: fitted whole over a blurred, darkened copy of itself (a portrait is never
     stretched or cropped to a face), with a slow push-in; `label` (a transparent full-frame PNG, name_html)
     is laid over it still, fading in."""
+    ow, oh = oversize(w, h)
     n = max(1, round(seconds * fps))
     vf = (f"[0:v]split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=30:2,"
           f"eq=brightness=-0.25[bg];[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
-          f"[bg][fg]overlay=(W-w)/2:(H-h)/2,scale={w * 2}:{h * 2},"
+          f"[bg][fg]overlay=(W-w)/2:(H-h)/2,scale={ow}:{oh},"
           f"zoompan=z='1+{push}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={w}x{h}:fps={fps},setsar=1")
     inputs = ["-loop", "1", "-i", str(img)]
     if label:

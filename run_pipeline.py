@@ -857,6 +857,13 @@ def main() -> None:
     if args.phase == "voicelisten":
         phase_assemble(cfg, out, listen_only=True)
     if args.phase == "assemble":
+        if os.environ.get("FINAL_4K") and cfg.get("publish", {}).get("require_announcement", True):
+            # The publish render: everything the release needs is asked for now, not after the video is public.
+            from pipeline.publish.announce import text_fault
+            plan_f = out / "plan.json"
+            why = text_fault(json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}, bool(_breaking(out)))
+            if why:
+                sys.exit(f"phase assemble: {why}. Nothing was voiced or rendered.")
         if os.environ.get("FINAL_4K") and cfg.get("post", {}).get("size_test", True):
             # Before any speech, presenter clip or long encode: a few seconds through every pass at this size.
             from pipeline.post import smoke

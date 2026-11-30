@@ -448,6 +448,7 @@ pricing:
   claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125, cache_write_1h: 0.20}
 
 publish:
+  require_announcement: true  # 2026-11-30: a publish render is refused without linkedin_post_en (reviewed/<week>/meta.yaml)
   # YouTube Data API. Needs GOOGLE_CLIENT_ID/SECRET + YOUTUBE_REFRESH_TOKEN
   # (scripts/google_authorize.py youtube). Uploads private + scheduled.
   # Shown under the chapters in every English description. Facts from the founder's CV (July 2026).
