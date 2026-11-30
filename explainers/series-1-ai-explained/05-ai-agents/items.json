@@ -1,0 +1,227 @@
+[
+  {
+    "id": "05-ai-agents-01",
+    "title": "Building effective AI agents",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "published": "2024-12-19",
+    "summary": "Anthropic calls all variations 'agentic systems' and splits them into workflows ('systems where LLMs and tools are orchestrated through predefined code paths') and agents ('systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks'). The building block is an LLM 'enhanced with augmentations such as retrieval, tools, and memory'. Agents 'are typically just LLMs using tools based on environmental feedback in a loop'; they plan and operate independently, may pause for human feedback at checkpoints, and often have stopping conditions such as a maximum number of iterations. Anthropic says agentic systems 'often trade latency and cost for better task performance', that agent autonomy means 'higher costs, and the potential for compounding errors', and recommends 'extensive testing in sandboxed environments'. It names customer support and coding agents as two promising applications, adding that for code 'human review remains crucial'. The page notes the tooling landscape has changed since December 2024.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-02",
+    "title": "Agentic AI for Government Services",
+    "source": "The Official Portal of the UAE Government (u.ae)",
+    "url": "https://u.ae/en/about-the-uae/digital-uae/digital-technology/Agentic-AI-for-Government-Services",
+    "published": "2026-09-30",
+    "summary": "The UAE framework 'mandates the use of Agentic AI in 50 per cent of government sectors, services and operations by 2028'. The National Committee for Agentic AI launched a unified guide (Arabic only) for designing government services with agentic AI, including 'providing human support when needed'. The guide defines agentic AI as AI that 'can understand requests, analyse information and carry out tasks on your behalf', deciding the steps and using available tools. In simple terms it can understand the request, identify the steps, use information it is authorised to access, 'ask for your approval when needed', carry out permitted actions and follow the request through to the final result. Page last updated 30 Sep 2026.",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-03",
+    "title": "LLM01:2025 Prompt Injection",
+    "source": "OWASP Gen AI Security Project",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "published": "",
+    "summary": "OWASP ranks prompt injection first (LLM01) in its 2025 Top 10 for LLM applications. Direct prompt injections come from a user's own input; indirect prompt injections 'occur when an LLM accepts input from external sources, such as websites or files'. Injections 'do not need to be human-visible/readable, as long as the content is parsed by the model'. Impact depends on 'the agency with which the model is architected' and can include disclosure of sensitive information, unauthorized access to functions, and 'executing arbitrary commands in connected systems'. OWASP says 'it is unclear if there are fool-proof methods of prevention', and lists mitigations including least-privilege access.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-04",
+    "title": "LLM06:2025 Excessive Agency",
+    "source": "OWASP Gen AI Security Project",
+    "url": "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html",
+    "published": "",
+    "summary": "OWASP defines Excessive Agency as 'the vulnerability that enables damaging actions to be performed in response to unexpected, ambiguous or manipulated outputs from an LLM'. Root causes are excessive functionality, excessive permissions and excessive autonomy, e.g. a tool meant to read documents that can also delete them, or a read-only use that connects with UPDATE, INSERT and DELETE rights. Mitigations: limit extensions and their functions 'to the minimum necessary', avoid open-ended tools such as 'run a shell command', act in the specific user's security context, and 'utilise human-in-the-loop control to require a human to approve high-impact actions before they are taken'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-05",
+    "title": "Technical Blog: Strengthening AI Agent Hijacking Evaluations",
+    "source": "NIST, US Center for AI Standards and Innovation (CAISI)",
+    "url": "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations",
+    "published": "2025-01-17",
+    "summary": "NIST describes agent hijacking as 'a type of indirect prompt injection in which an attacker inserts malicious instructions into data that may be ingested by an AI agent, causing it to take unintended, harmful actions'. It is 'the latest incarnation of an age-old computer security problem' where a system lacks separation between trusted instructions and untrusted data; the malicious data can look like an email, a file or a website. CAISI tested agents on Anthropic's upgraded Claude 3.5 Sonnet using the open-source AgentDojo framework (four simulated environments: Workspace, Travel, Slack, Banking). Red-teaming with the UK AI Security Institute raised attack success 'from 11% for the strongest baseline attack to 81% for the strongest new attack'. Lesson: evaluate attacks optimised for the new system, because a model robust to old attacks can still fall to new ones.",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-06",
+    "title": "Insights into AI Agent Security from a Large-Scale Red-Teaming Competition",
+    "source": "NIST CAISI research blog",
+    "url": "https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition",
+    "published": "2026-03-23",
+    "summary": "CAISI, Gray Swan, the UK AI Security Institute and several frontier labs analysed a public red-teaming competition that challenged participants to hijack 13 frontier models in tool-use, coding and computer-use agent scenarios. 'Across more than 250,000 attack attempts from over 400 participants, at least one successful attack was found against all of the target frontier models.' Models differed sharply in how many attacks succeeded, and this 'did not correlate uniformly with model capability'. Some 'universal' attacks transferred across scenarios and models. Example harms: exfiltrating user data, downloading and running malicious code.",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-07",
+    "title": "Understanding prompt injections: a frontier security challenge",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/prompt-injections",
+    "published": "2025-11-07",
+    "summary": "OpenAI calls prompt injection 'a type of social engineering attack specific to conversational AI', where a third party 'that is not the user and not the AI' injects malicious instructions, comparing it to phishing emails. Example: an agent asked to answer overnight emails is tricked by an attacker's email into finding and sharing the user's bank statements. 'These risks increase as AIs have access to more sensitive data and take on more initiative and longer tasks.' OpenAI calls robustness to adversarial attacks 'a hard, open problem' and describes a multi-layered approach: safety training (Instruction Hierarchy), automated red-teaming, AI-powered monitors, and product security protections.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-08",
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "source": "arXiv (Xie et al.)",
+    "url": "https://arxiv.org/abs/2404.07972",
+    "published": "2024-04-11",
+    "summary": "OSWorld is a benchmark of 369 computer tasks on real web and desktop apps across Ubuntu, Windows and macOS, scored by execution-based evaluation scripts. At publication, 'while humans can accomplish over 72.36% of the tasks, the best model achieves only 12.24% success, primarily struggling with GUI grounding and operational knowledge'. Revised 30 May 2024 (v2).",
+    "source_type": "paper"
+  },
+  {
+    "id": "05-ai-agents-09",
+    "title": "OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks",
+    "source": "arXiv (Yuan et al.)",
+    "url": "https://arxiv.org/abs/2606.29537",
+    "published": "2026-06-28",
+    "summary": "OSWorld 2.0 has 108 long-horizon computer workflows across everyday and professional tasks; each takes human users 'a median of about 1.6 hours' and needs 'an average of 318 tool calls' with Claude Opus 4.7, versus about 30 in OSWorld 1.0. Tasks include safety reports auditing safety-sensitive execution. 'Claude Opus 4.8 with maximum thinking and batched tool calls scores best but still completes only 20.6% of tasks at a 54.8% partial score; GPT-5.5 is far more token-efficient yet plateaus near 13%.' The authors say current agents are 'still far from professional-level' computer use. v2 revised 13 Jul 2026.",
+    "source_type": "paper"
+  },
+  {
+    "id": "05-ai-agents-10",
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "source": "METR",
+    "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks",
+    "published": "2025-03-19",
+    "summary": "METR measures AI by the length of tasks (in human-professional time) that agents complete with 50% reliability; this had been 'doubling approximately every 7 months for the last 6 years' at publication. Models had 'almost 100% success rate on tasks taking humans less than 4 minutes, but succeed <10% of the time on tasks taking more than around 4 hours'. METR wrote that the best agents 'are unable to reliably handle even relatively low-skill, computer-based work like remote executive assistance'. METR now flags that some figures in this post, including the doubling time, are out of date.",
+    "source_type": "paper"
+  },
+  {
+    "id": "05-ai-agents-11",
+    "title": "Clarifying limitations of time horizon",
+    "source": "METR",
+    "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations",
+    "published": "2026-01-22",
+    "summary": "A METR author writes that time horizon 'is not the length of time AIs can work independently' but 'the amount of serial human labor they can replace with a 50% success rate'. Error bars have historically been 'a factor of ~2 in each direction'. Time horizons are 'fairly similar for math, but 40-100x lower for visual computer use tasks'; Claude 4.5 Sonnet's 'real-world coffee-making time horizon is only ~2 minutes'. 'A 50% time horizon of X hours does not mean we can delegate tasks under X hours to AIs'; some reliability-critical tasks 'require 98%+ success probabilities to be worth automating'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-12",
+    "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update",
+    "published": "2026-11-20",
+    "summary": "METR's Q4 2026 update covers public models up to Opus 5.5 and GPT-6 Astra. On its combined TH1.1 and TH2 task suites, 'time horizons are doubling roughly every 3.6 months'. Models 'usually match or outperform skilled humans' on its coding and optimisation tasks, but 'on our tasks which require choices in the absence of clear empirical feedback, AI agents appear to have worse judgment than human experts'. Model judges overestimated output quality when the output came from a similarly strong or stronger model.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-13",
+    "title": "The state of AI in 2025: Agents, innovation, and transformation",
+    "source": "McKinsey & Company (QuantumBlack)",
+    "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
+    "published": "2025-11-05",
+    "summary": "McKinsey defines AI agents as 'systems based on foundation models capable of acting in the real world, planning and executing multiple steps in a workflow'. 23 percent of respondents say their organisations are scaling an agentic AI system somewhere, and an additional 39 percent have begun experimenting (62 percent at least experimenting). 'In any given business function, no more than 10 percent of respondents say their organizations are scaling AI agents.' Agent use is most common in IT (e.g. service-desk management) and knowledge management (e.g. deep research); by industry, in technology, media and telecoms, and healthcare. 88 percent report regular AI use in at least one business function. The page notes newer survey results now exist.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-14",
+    "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027",
+    "source": "Gartner",
+    "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
+    "published": "2025-06-25",
+    "summary": "Gartner predicts 'over 40% of agentic AI projects will be canceled by the end of 2027, due to escalating costs, unclear business value or inadequate risk controls'. It warns of 'agent washing', rebranding assistants, RPA and chatbots, and 'estimates only about 130 of the thousands of agentic AI vendors are real'. It also predicts at least 15% of day-to-day work decisions will be made autonomously through agentic AI by 2028 (from 0% in 2024), and 33% of enterprise software applications will include agentic AI by 2028 (from less than 1% in 2024). A January 2025 poll of 3,412 webinar attendees: 19% significant investment, 42% conservative, 8% none, 31% wait-and-see or unsure.",
+    "source_type": "primary"
+  },
+  {
+    "id": "05-ai-agents-15",
+    "title": "Article 14: Human oversight (EU AI Act)",
+    "source": "European Commission AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+    "published": "",
+    "summary": "Article 14 requires high-risk AI systems to be designed so they 'can be effectively overseen by natural persons during the period in which they are in use'. Oversight measures must be 'commensurate with the risks, level of autonomy and context of use'. Overseers must be able to understand capacities and limits, stay aware of 'automation bias', 'disregard, override or reverse the output', and 'interrupt the system through a stop button or a similar procedure'. Text based on the EUR-Lex consolidated version as at 27 July 2026.",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-16",
+    "title": "Mohammed bin Rashid reveals new UAE government framework to deploy Agentic AI across 50% of government sectors, operations within two years",
+    "source": "UAE Cabinet",
+    "url": "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years",
+    "published": "",
+    "summary": "Sheikh Mohammed bin Rashid announced a framework 'aiming to transform 50% of UAE Government sectors and services within two years to Agentic AI for autonomous execution and decision-making', saying the UAE would be 'the first government in the world to largely deploy Agentic AI models' across its sectors. He said AI models can 'run an independent series of actions without human intervention'. Sheikh Mansour bin Zayed oversees it; a taskforce is chaired by Minister of Cabinet Affairs Mohammad Al Gergawi. The rollout is phased across ministries 'based on continuous performance and impact assessment', and leaders' performance will be assessed on adoption. The page shows no date (The National dates it to April 2026; WAM says May 2026).",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-17",
+    "title": "UAE unveils government AI assistant called Mira to boost public services",
+    "source": "The National",
+    "url": "https://www.thenationalnews.com/news/uae/2026/11/23/uae-unveils-government-ai-assistant-called-mira-to-boost-public-services/",
+    "published": "2026-11-23",
+    "summary": "The UAE announced Mira on 23 November 2026, to be introduced in March with an initial focus on work permits, passports, health care and education, and 'fully rolled out across all government services by the end of 2027'. Sheikh Mohammed bin Rashid called it a 'single interface for all government services'. Demonstrations showed Mira using government data to renew passports and Emirates IDs; one showed it guiding a worker in Tagalog. Minister Sultan Al Jaber said AI integration in his ministry saved about 14,600 staff hours annually. About 1,000 ministers and officials attended.",
+    "source_type": "press"
+  },
+  {
+    "id": "05-ai-agents-18",
+    "title": "UAE to launch AI assistant Mira for government services in March 2027",
+    "source": "Khaleej Times",
+    "url": "https://www.khaleejtimes.com/uae/uae-launch-ai-assistant-mira-government-services-march-2027",
+    "published": "2026-11-23",
+    "summary": "Mira is 'designed to understand residents' needs and carry out transactions on their behalf', available from March 2027, with all government services on the platform before the end of 2027. Chief of Government Services Mohammed bin Taliah: Mira 'holds their information, their data and their official documents, and submits them on their behalf'. First batch: residency issuance, identity and passport services, education and health. Mira is 'the first product of the National Committee for Agentic AI', overseen by Sheikh Mansour bin Zayed; more than 1,000 federal government officials work on the project.",
+    "source_type": "press"
+  },
+  {
+    "id": "05-ai-agents-19",
+    "title": "UAE launches mira, AI assistant for government services; available from March 2027",
+    "source": "Gulf News",
+    "url": "https://gulfnews.com/uae/dubai/uae-launches-mira-ai-assistant-for-government-services-1.500757702",
+    "published": "2026-11-23",
+    "summary": "Gulf News (which styles the name 'mira') reports Al Gergawi called it the first government assistant designed to work for all citizens and residents. Mohamed Rashid bin Taliah, Assistant Minister of Cabinet Affairs for Government Knowledge Exchange, said it uses agentic AI to understand needs, coordinate services and process requirements proactively, and will 'prepare and present the necessary documents on behalf of customers'. Rollout starts March 2027 with residency, identity documents, passport renewals, education and healthcare, aiming for all federal services by end-2027. The launch is part of the UAE's 'Government 4.0' vision.",
+    "source_type": "press"
+  },
+  {
+    "id": "05-ai-agents-20",
+    "title": "Dubai Future Foundation Launches Agentic AI for Government Services Accelerator",
+    "source": "Dubai Future Foundation",
+    "url": "https://www.dubaifuture.ae/latest-news/dubai-future-foundation-launches-agentic-ai-for-government-services-accelerator/",
+    "published": "2026-10-05",
+    "summary": "DFF launched the Agentic AI for Government Services Accelerator under Dubai Future Accelerators, organised by the Dubai Centre for Artificial Intelligence with Digital Dubai and the Dubai Electronic Security Center (DESC). Phase one brings together 33 Dubai Government entities and assesses more than 300 public-facing use cases; entities work with companies certified under the Dubai AI Seal. DESC CEO Yousuf Hamad Al Shaibani: 'Cybersecurity cannot be an afterthought in the adoption of AI. It must be embedded at every stage, from planning and design to operation and monitoring.'",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-21",
+    "title": "UAE harnesses AI to deliver proactive, autonomous government services: Report",
+    "source": "WAM (Emirates News Agency)",
+    "url": "https://www.wam.ae/en/article/17i0i1c-uae-harnesses-deliver-proactive-autonomous",
+    "published": "2026-10-30",
+    "summary": "WAM says obtaining approvals, protecting data, handling exceptions 'and maintaining human oversight where required remain essential'. Abu Dhabi's TAMM AutoGov automatically renews certain licences and medical appointments; TAMM 'serves 3.8 million users through more than 1,150 government and private-sector services, processes 95% of requests using AI'. Ajman announced in July the UAE's first government trade-licence renewal using agentic AI. DEWA transformed 16 of its 21 services (76%) into AI-enhanced, autonomous services in under 90 days. RTA's assistant Mahboub uses agentic AI to, e.g., pay vehicle fines before renewing registration. WAM says the Cabinet approved the framework in May 2026 and the programme includes training 80,000 federal employees.",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-22",
+    "title": "Abu Dhabi Launches TAMM Global to Bring Its AI-Native Government Platform to the World",
+    "source": "Abu Dhabi Department of Government Enablement",
+    "url": "https://dge.gov.ae/en/news/tamm-ai-native-government",
+    "published": "2026-10-16",
+    "summary": "TAMM 'serves 4.7 million users', combines more than 1,200 public and private sector services, and saves each user about nine service-centre visits a year. Customer satisfaction is 94.5%, up from 78% in 2022 before AI was integrated, and it has cut the cost of providing services by 30%. TAMM AutoGov, 'announced in 2025 as the world's first AI public servant', can proactively renew licences, settle payments and book routine healthcare appointments. TAMM Global will license the platform to other governments.",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-23",
+    "title": "Communications Minister Highlights Kingdom's Digital Transformation Progress at Budget Forum",
+    "source": "Saudi Press Agency (SPA)",
+    "url": "https://www.spa.gov.sa/en/N2736029",
+    "published": "2026-11-25",
+    "summary": "Minister Abdullah Alswaha said the Kingdom is 'shifting from digital to AI-based government'; government platforms were reduced from 800 to 450 and more than 1,800 services are available through the Tawakkalna app. He announced 'a smart assistant for every citizen in the first quarter of 2027 through the Saudi Data and AI Authority', letting people interact by voice in local dialects for services such as passport renewal, vaccinations and school registration. 'An initial trial with 500 users will expand to thousands before launch.'",
+    "source_type": "government"
+  },
+  {
+    "id": "05-ai-agents-24",
+    "title": "At Crown Prince's Directive, an AI Agent for Every Citizen, Resident and Visitor to Launch on Tawakkalna Next February",
+    "source": "Sabq",
+    "url": "https://sabq.org/en/article/at-crown-princes-directive-an-ai-agent-for-every-citizen-resident-and-visitor-to",
+    "published": "2026-11-25",
+    "summary": "Sabq reports Minister Alswaha said Crown Prince Mohammed bin Salman directed that every citizen, resident and visitor get a personal AI agent, starting in the Tawakkalna app 'next February' (February 2027), as the Kingdom moves to an 'AI agents government'. SDAIA began a pilot with 500 users. Sabq quotes 85% of government services as fully automated, platforms reduced 'from 800 to 400', and Tawakkalna at over 36 million beneficiaries. Sabq notes launch scope 'remain[s] contingent on the results of the pilot phase'.",
+    "source_type": "press"
+  },
+  {
+    "id": "05-ai-agents-25",
+    "title": "Why banks should build their own Agentic AI Framework",
+    "source": "Emirates NBD",
+    "url": "https://www.emiratesnbd.com/en/innovation/insights/why-banks-should-build-their-own-agentic-ai-framework",
+    "published": "",
+    "summary": "Emirates NBD describes its 'Leap AI Agentic Framework', an internal platform over open-source tools such as LangChain and LangGraph. The bank says 'the hard problem for banks is not calling a large language model' but controlling how agents authenticate to core banking systems, protect customer data, audit and explain every decision, trace reasoning, and 'where human oversight is enforced for material actions'. Teams building on Leap inherit authentication, authorisation, observability, audit logging, model governance, evaluation, and cost and token controls by default: 'An agent built on Leap is, in effect, born governed.' Page copyright 2026; no publication date shown.",
+    "source_type": "primary"
+  }
+]
