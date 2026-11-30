@@ -1,0 +1,236 @@
+[
+  {
+    "id": "04-company-ai-policy-01",
+    "title": "AI Playbook for the UK Government",
+    "source": "UK Government Digital Service (GOV.UK)",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "published": "2025-02-10",
+    "summary": "The Government Digital Service published the AI Playbook on 10 February 2025; it sets out 10 principles for civil servants and expands on the Generative AI Framework for HMG published in January 2024 (which was withdrawn on 10 February 2025 and superseded by the playbook). Principles include: you know what AI is and its limitations; you use AI lawfully, ethically and responsibly; you know how to use AI securely; you have meaningful human control at the right stages; you use the right tool for the job; you are open and collaborative; you have the skills and expertise needed; and you use these principles alongside your organisation's policies with the right assurance in place. Principle 4 says humans should validate any high-risk decisions influenced by AI and that users should be able to report issues and prompt a human review. Principle 10 says organisations should have clearly documented review and escalation processes and an AI review board or programme-level board. The playbook lists support structures to establish: an AI strategy and adoption plan, AI principles, an AI governance board (senior leaders and experts who set principles and review and authorise uses of AI), an AI communication strategy, an AI sourcing and partnership strategy, AI training based on a learning needs analysis, and a use cases register. Central government departments are asked to use the Algorithmic Transparency Recording Standard (ATRS) to document algorithmic tools used in decision-making and make it publicly accessible.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-02",
+    "title": "AI Risk Management Framework",
+    "source": "US National Institute of Standards and Technology (NIST)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "published": "2023-01-26",
+    "summary": "NIST released the AI Risk Management Framework (AI RMF 1.0) on January 26, 2023; it is intended for voluntary use. On July 26, 2024 NIST released NIST-AI-600-1, the Generative AI Profile, to help organisations identify unique risks posed by generative AI. On April 7, 2026 NIST released a concept note for an AI RMF profile on trustworthy AI in critical infrastructure. The page states the AI RMF 1.0 is being revised as part of the White House AI Action Plan.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-03",
+    "title": "AI RMF Core (Section 5): Govern, Map, Measure, Manage",
+    "source": "NIST Trustworthy and Responsible AI Resource Center",
+    "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+    "published": "",
+    "summary": "The AI RMF Core has four functions: govern, map, measure and manage; govern is described as cross-cutting. Govern 1 calls for policies, processes, procedures and practices on AI risk that are in place, transparent and implemented effectively; Govern 1.5 calls for ongoing monitoring and periodic review with defined roles, including determining the frequency of review; Govern 1.6 calls for mechanisms to inventory AI systems. Govern 2.1 calls for documented roles, responsibilities and lines of communication; Govern 2.2 says personnel and partners receive AI risk management training; Govern 2.3 says executive leadership takes responsibility for decisions about AI risks. Govern 4.3 calls for practices that enable AI testing, identification of incidents and information sharing; Govern 6.1 covers risks from third-party entities including intellectual property; Manage 4.3 says incidents and errors are communicated to relevant AI actors, including affected communities, with documented processes for tracking, responding to and recovering from them.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-04",
+    "title": "ISO/IEC 42001:2023 Information technology - Artificial intelligence - Management system",
+    "source": "International Organization for Standardization (ISO)",
+    "url": "https://www.iso.org/standard/42001",
+    "published": "",
+    "summary": "ISO/IEC 42001:2023 (edition 1, published 2023-12, 51 pages, listed at CHF 225) specifies requirements for establishing, implementing, maintaining and continually improving an AI management system (AIMS). ISO describes it as the world's first AI management system standard, for organisations of any size that develop, provide or use AI-based products or services, including public sector agencies. It is a management system standard using the Plan-Do-Check-Act methodology rather than rules for specific AI applications. Related standards named: ISO/IEC 22989 (terminology), ISO/IEC 23053 (ML framework) and ISO/IEC 23894 (AI risk management guidance).",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-company-ai-policy-05",
+    "title": "ISO/IEC 42001 explained",
+    "source": "International Organization for Standardization (ISO)",
+    "url": "https://www.iso.org/insights/iso-42001-explained",
+    "published": "",
+    "summary": "ISO says ISO/IEC 42001 requirements include: leadership and organisational context; AI policy and objectives; risk management for AI systems; data governance and system lifecycle controls; transparency and information provision; performance evaluation and monitoring; and continual improvement. It applies to organisations that develop AI, integrate it into products, use it for decision-making, or manage AI systems provided by third parties. Certification is voluntary and is carried out by independent certification bodies; ISO itself does not certify. The standard does not replace laws or regulations. Suggested first steps: identify where AI systems are used, define roles and responsibilities for AI oversight, assess risks, document policies for AI use and data governance, monitor performance and impacts, and plan corrective actions.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-company-ai-policy-06",
+    "title": "OECD AI Principles overview",
+    "source": "OECD.AI",
+    "url": "https://oecd.ai/en/ai-principles",
+    "published": "",
+    "summary": "The OECD AI Principles were adopted in May 2019 and updated in May 2024; the OECD Recommendation on AI is described as the first intergovernmental standard on AI, with 47 adherents. The five values-based principles are: inclusive growth, sustainable development and well-being; human rights and democratic values, including fairness and privacy; transparency and explainability; robustness, security and safety; and accountability. Adherents listed include Türkiye, Egypt and Singapore; G20 members not otherwise listed, including Saudi Arabia, committed to the G20 AI Principles drawn from the OECD principles. The EU, Council of Europe, US and UN use the OECD definition of an AI system.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-company-ai-policy-07",
+    "title": "EU AI Act, Article 4: AI literacy",
+    "source": "AI Act Explorer (official text as published in the Official Journal of the EU)",
+    "url": "https://artificialintelligenceact.eu/article/4/",
+    "published": "",
+    "summary": "Article 4 applies from 2 February 2025. It requires providers and deployers of AI systems to take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons operating or using AI systems on their behalf, taking into account their technical knowledge, experience, education, training and the context of use. The text as shown also says the obligation does not require any specific level of AI literacy of any individual, and that the Commission will publish practical examples of compliance (passages marked as added by an amendment).",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-08",
+    "title": "Public officers can use ChatGPT and similar AI, but must take responsibility for their work: MCI",
+    "source": "The Straits Times",
+    "url": "https://www.straitstimes.com/tech/public-officers-allowed-to-use-chatgpt-and-other-ai-but-must-take-responsibility-for-work-mci",
+    "published": "2023-05-23",
+    "summary": "The Straits Times reported that Singapore's Ministry of Communications and Information e-mailed guidelines on AI usage to all civil servants at the start of May 2023. Officers were told not to feed sensitive information to tools such as ChatGPT and to vet all AI-generated work for accuracy and copyright. Senior Minister of State Janil Puthucheary told Parliament on 9 May 2023 that the guidelines make clear public officers are accountable for their work and responsible for fact-checking AI content. A government tool, Pair, built on Azure OpenAI under legal and hosting agreements, was being tested with a few hundred officers so they could use AI with sensitive data, unlike public versions.",
+    "source_type": "press"
+  },
+  {
+    "id": "04-company-ai-policy-09",
+    "title": "Minister Josephine Teo's speech at GovTech's Digital Services Awards 2026",
+    "source": "Singapore Ministry of Digital Development and Information (MDDI)",
+    "url": "https://www.mddi.gov.sg/newsroom/minister-josephine-teo-speech-at-govtech-s-digital-services-awards-2026/",
+    "published": "2026-11-20",
+    "summary": "Minister Josephine Teo said Singapore has provided every public officer with access to frontier AI tools and established an AI governance framework, and that well over half of the 150,000 public officers use AI tools at least once a month. She said safeguards should be proportionate to the risks: agencies should move quickly on lower-risk uses while applications with greater consequences receive closer scrutiny, and as AI agents become more capable it must be clear when human approval is required. She said people should be able to seek human assistance and officers remain accountable for decisions affecting them. She cited a 2026 OECD survey: 43% of respondents were confident government AI could improve services, 35% that it would ensure fair treatment, and 37% that human oversight of critical decisions would be maintained.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-10",
+    "title": "The UAE Charter for the Development and Use of Artificial Intelligence",
+    "source": "UAE Legislation portal (uaelegislation.gov.ae)",
+    "url": "https://uaelegislation.gov.ae/en/policy/details/the-uae-charter-for-the-development-and-use-of-artificial-intelligence",
+    "published": "2024-06-10",
+    "summary": "The UAE Charter for the Development and Use of AI was issued on 10 June 2024 and has 12 principles: strengthening human-machine ties; safety; algorithmic bias; data privacy; transparency; human oversight; governance and accountability; technological excellence; human commitment; peaceful coexistence with AI; promoting AI awareness for an inclusive future; and commitment to treaties and applicable laws. Its policy objectives include ethical and responsible use, protecting privacy and data security, and enhancing transparency and accountability. Its target audience includes the public sector, private sector companies, consumers, AI developers and researchers.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-11",
+    "title": "Using AI | UAE Design System",
+    "source": "UAE Design System (designsystem.gov.ae)",
+    "url": "https://designsystem.gov.ae/resources/using-ai",
+    "published": "2026-11-19",
+    "summary": "The UAE government design system's AI guidance tells teams to treat AI as an assistant, never the author of record: a named team member reviews and approves every AI output before it reaches users and stays accountable. It says never enter personal, confidential or classified information into an AI tool your entity has not approved; never paste API keys, credentials or production data into a prompt; and use only AI tools your entity has approved. It says tell users when they are interacting with AI and label AI-generated content that could be mistaken for real. Machine translation is a first draft and Arabic and English content must be reviewed by a fluent writer. It points to the UAE AI Charter, the AI Office's AI Ethics Self Assessment tool and Federal Decree-Law No. 45 of 2021 on personal data protection, and says an entity's own AI, data and information security policies also apply.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-12",
+    "title": "TDRA Launches the Centralized Interface for Government Generative AI Services",
+    "source": "UAE Telecommunications and Digital Government Regulatory Authority (TDRA)",
+    "url": "https://tdra.gov.ae/en/media/press-release/2023/tdra-launches-the-centralized-interface-for-government-generative-ai-services",
+    "published": "2023-07-04",
+    "summary": "On 4 July 2023 TDRA launched a centralised interface, through FedNet, to support federal government entities using generative AI. TDRA says it provides an approved mechanism for obtaining generative AI services, technical support for using APIs, and technical advice on use cases in line with regulations and policies. TDRA Director General Eng. Majed Sultan Al Mesmar said the interface protects entities' interests, ensures adherence to national regulations and policies, and regulates entities' access to services.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-13",
+    "title": "Artificial intelligence in government policies",
+    "source": "The Official Portal of the UAE Government (u.ae)",
+    "url": "https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence/artificial-intelligence-in-government-policies",
+    "published": "2026-10-08",
+    "summary": "The UAE government created the role of Chief Executive Officer for Artificial Intelligence in ministries and federal entities. Listed tasks include strategic planning for AI, promoting best practices, adopting AI across the entity, acting as an AI advisor, establishing governance frameworks to support AI adoption, raising awareness and enhancing individuals' AI competencies. The page (updated 08 Oct 2026) also describes the UAE's Generative AI guide with 100 use cases, which it says emphasises data privacy.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-14",
+    "title": "Mohammed bin Rashid chairs UAE Cabinet meeting, approves federal framework for implementing Agentic AI across ministries and entities",
+    "source": "Dubai Media Office",
+    "url": "https://mediaoffice.ae/en/news/2026/may/18-05/mohammed-bin-rashid-chairs-uae-cabinet-meeting",
+    "published": "2026-05-18",
+    "summary": "The UAE Cabinet defined a governance framework setting out the roles and responsibilities of all ministries and federal entities in the national project to deploy agentic AI across 50% of government services and operations within two years. The framework includes forming work teams in each entity, headed by the minister or head of entity, with leaders responsible for services, operations, digital transformation and AI, who set targets and assessment indicators. The Cabinet approved a programme to train 80,000 federal employees in agentic AI across 5 categories: leadership, technical, specialist, general workforce, and train-the-trainers.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-15",
+    "title": "Digital Dubai Launches 'AI+' to Build an AI-Ready Government Workforce",
+    "source": "Digital Dubai",
+    "url": "https://www.digitaldubai.ae/newsroom/news/digital-dubai-launches-ai-to-build-an-ai-ready-government-workforce",
+    "published": "2026-04-15",
+    "summary": "Digital Dubai launched the AI Workforce Transformation Program (AI+) on 15 April 2026 to train 50,000 Dubai Government employees, with the Dubai Government Human Resources Department and the Dubai Centre for Artificial Intelligence. It has role-based tracks: leadership; Chief AI Officers (implementing Dubai's AI policy and framework); products and services owners; department and section managers; and employees (prompt engineering, task automation using AI agents, productivity tools).",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-16",
+    "title": "Generative AI Adoption amongst Dubai Government Employees",
+    "source": "Mohammed Bin Rashid School of Government (MBRSG), with Dubai Government Human Resources Department",
+    "url": "https://mbrsg.ae/documents/32309/42285/MBRSG_Generative_AI.pdf",
+    "published": "",
+    "summary": "The survey tracked Dubai Government employees in three stages between November 2023 and November 2024, with 2,480 respondents (1,531 complete). About 59% of current generative AI users reported being unaware of any guidelines on AI ethics, and 83% said ethical guidelines would positively impact their work; 57.42% of managers who use generative AI were not aware of any ethical principles or guidelines. 63.1% of users had not received training but wanted it; 24% had sought informal training versus 11% who received formal employer-provided training. Top concerns were inaccurate outputs, data privacy, biased output and unreliable performance; 23% reported high confidence in outputs and 63% moderate. The report recommends protocols for categorising and handling sensitive data, procedures to verify AI output, 'human in the loop' monitoring and clearly defined accountability chains for AI-assisted decisions.",
+    "source_type": "paper"
+  },
+  {
+    "id": "04-company-ai-policy-17",
+    "title": "CBUAE Issues Guidance Note to Protect Consumers and Ensure Responsible Use of Artificial Intelligence in the Financial Sector",
+    "source": "Central Bank of the UAE (CBUAE)",
+    "url": "https://centralbank.ae/media/41gjisn4/cbuae-issues-guidance-note-to-protect-consumers-and-ensure-responsible-use-of-artificial-intelligence-in-the-financial-sector-en.pdf",
+    "published": "2026-02-23",
+    "summary": "On 23 February 2026 the CBUAE announced a guidance note on consumer protection and the responsible adoption and use of AI and machine learning by licensed financial institutions in the UAE. Its core principles include governance and accountability, fairness and non-discrimination, transparency and explainability, effective human oversight, and requirements on data management and privacy. It applies to all licensed financial institutions. Governor Khaled Mohamed Balama said it emphasises human oversight and data protection requirements.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-18",
+    "title": "Guidance Note on AI and ML: 2. Governance and Accountability",
+    "source": "CBUAE Rulebook",
+    "url": "https://rulebook.centralbank.ae/en/rulebook/2-governance-and-accountability",
+    "published": "",
+    "summary": "The CBUAE guidance says licensed financial institutions should adopt a documented governance framework for AI and ML commensurate with their size, nature and complexity. Senior management and the Board should be responsible and accountable for AI systems and outcomes, and institutions should not employ AI models they have no control over. Regular reporting on performance and risk should go to senior management and boards, with roles for the Audit and Risk Committee, Risk Management, Internal Audit and IT. An inventory of all AI models, systems or technologies should be maintained, containing at minimum model name, purpose and risk rating, following the CBUAE Model Management Standards and Guidance (2022).",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-19",
+    "title": "Qatar Central Bank Issues Artificial Intelligence Guideline",
+    "source": "Qatar News Agency (QNA)",
+    "url": "https://qna.org.qa/en/news-bulletins-details?id=0048-qatar-central-bank-issues-artificial-intelligence-guideline&date=4/09/2024",
+    "published": "2024-09-04",
+    "summary": "QNA reported on 4 September 2024 that Qatar Central Bank (QCB) issued an Artificial Intelligence Guideline that aims to regulate the use of AI within the financial sector. It was issued in line with the Third Financial Sector Strategy and the FinTech Strategy. QCB said AI can improve operational efficiency, speed up service delivery and reduce costs.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-20",
+    "title": "DIFC Enacts Amended Data Protection Regulations",
+    "source": "Dubai International Financial Centre (DIFC)",
+    "url": "https://www.difc.com/whats-on/news/difc-enacts-amended-data-protection-regulations",
+    "published": "2023-09-07",
+    "summary": "On 7 September 2023 DIFC announced amended Data Protection Regulations, including Regulation 10 on processing personal data through autonomous and semi-autonomous systems such as AI or generative, machine learning technology. DIFC describes Regulation 10 as the first enacted regulations in the MEASA region on this subject. The amendments also clarify personal data breach assessment and reporting obligations (Regulation 8). The DIFC Regulation 10 webpage says the regulations were enacted on 1 September 2023.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-company-ai-policy-21",
+    "title": "Saudi Arabia: SDAIA publishes guidelines on generative AI for Government and general public",
+    "source": "OneTrust DataGuidance",
+    "url": "https://www.dataguidance.com/news/saudi-arabia-sdaia-publishes-guidelines-generative-ai",
+    "published": "2024-01-22",
+    "summary": "DataGuidance reports that the Saudi Data & Artificial Intelligence Authority (SDAIA) published its Generative AI Guidelines for Government on January 10, 2024 and its Generative AI Guidelines for the Public on January 11, 2024. The government guidelines give regulatory guidance to government employees on responsible use and processing of government data with generative AI tools. They cover fairness, reliability, transparency, accountability, privacy and social benefits and include examples and a checklist for AI tool use.",
+    "source_type": "press"
+  },
+  {
+    "id": "04-company-ai-policy-22",
+    "title": "Saudi Arabia: AI governance framework (law enforcement and courts)",
+    "source": "University of Oxford, Blavatnik School of Government (Technology and Justice project)",
+    "url": "https://www.techandjustice.bsg.ox.ac.uk/saudi-arabias-ai-governance-framework-law-enforcement-and-courts-sdaia",
+    "published": "",
+    "summary": "Information as at September 2026. It summarises SDAIA's 2024 Generative AI for Government Guidelines: users must review and edit outputs and remain responsible for content; entering restricted or higher-classified data is prohibited and use is directed to public data; generative AI must not be used in critical decision-making affecting individuals or the Kingdom's vital interests; and there should be clear notice when generative AI is used in public interactions, notification of AI-generated content, alternative non-automated channels where appropriate, and watermarks. It says SDAIA's AI Ethics Principles (2023) set four risk categories (little or no risk; limited; high, requiring pre- and post-compliance assessments; unacceptable, prohibited, e.g. social scoring) and seven principles. SDAIA's AI Adoption Framework (September 2024, amended May 2025) recommends dedicated AI governance units, internal policies assigning accountability for AI outputs, lifecycle documentation and role-based data access. It reports SDAIA published a draft Responsible AI Policy for consultation on 3 April 2026, not yet issued as at September 2026.",
+    "source_type": "paper"
+  },
+  {
+    "id": "04-company-ai-policy-23",
+    "title": "AI at Work Is Here. Now Comes the Hard Part (2024 Work Trend Index)",
+    "source": "Microsoft and LinkedIn",
+    "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part",
+    "published": "",
+    "summary": "Survey of 31,000 knowledge workers in 31 markets, run by Edelman Data & Intelligence between February 15 and March 28, 2024. 75% of knowledge workers use generative AI at work. 78% of AI users bring their own AI tools to work (BYOAI), 80% at small and medium-sized companies. 52% of people who use AI at work are reluctant to admit using it for their most important tasks. Only 39% of people who use AI at work have received AI training from their company. 60% of leaders worry their organisation lacks a plan and vision to implement AI.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-company-ai-policy-24",
+    "title": "Global study reveals trust of AI remains a critical challenge (Trust, attitudes and use of AI: a global study 2025)",
+    "source": "KPMG International and the University of Melbourne",
+    "url": "https://kpmg.com/xx/en/media/press-releases/2025/04/trust-of-ai-remains-a-critical-challenge.html",
+    "published": "",
+    "summary": "The study surveyed over 48,000 people across 47 countries between November 2024 and January 2025. 58% of employees intentionally use AI at work. Almost half of employees admit using AI in ways that contravene company policies, including uploading sensitive company information into free public AI tools. 57% say they hide their use of AI and present AI-generated work as their own; 66% rely on AI output without evaluating accuracy and 56% have made mistakes in their work due to AI. Only 47% say they have received AI training and only 40% say their workplace has a policy or guidance on generative AI use.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-company-ai-policy-25",
+    "title": "Roughly half of employees are using unsanctioned AI tools, and enterprise leaders are major culprits",
+    "source": "CIO.com",
+    "url": "https://www.cio.com/article/4124760/roughly-half-of-employees-are-using-unsanctioned-ai-tools-and-enterprise-leaders-are-major-culprits.html",
+    "published": "2026-01-29",
+    "summary": "CIO.com reports a BlackFog survey of 2,000 workers at companies with more than 500 employees: 49% admit adopting AI tools without employer approval. 51% have connected AI tools to work systems or apps without IT's approval or knowledge; 58% of those using non-approved tools rely on free versions. 33% admit sharing enterprise research or datasets, 27% employee data and 23% company financial information. 69% of presidents and C-suite members and 66% of directors and senior VPs appear to accept this, prioritising speed over privacy (the vendor's own survey).",
+    "source_type": "press"
+  },
+  {
+    "id": "04-company-ai-policy-26",
+    "title": "PagerDuty Report Finds Two-Thirds (66%) of Office Professionals Have Used Unauthorized AI Tools at Work",
+    "source": "PagerDuty (survey by Wakefield Research)",
+    "url": "https://www.pagerduty.com/newsroom/shadow-ai-workplace-survey-2026/",
+    "published": "2026-06-11",
+    "summary": "Survey by Wakefield Research of 1,250 office professionals in non-IT roles at organisations with revenue of $500 million or more in the US, UK, Australia and Japan. Two-thirds reported using AI tools at work they believed were not permitted. 88% have shared work-related information with public AI tools; 34% have input customer data and 31% financial information or confidential documents. 86% believe their organisation has AI policies, but 81% believe leadership operates under a different set of rules. Of those who used tools that may not have been allowed, 53% received informal feedback to stop and 48% faced formal consequences.",
+    "source_type": "primary"
+  }
+]
