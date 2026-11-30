@@ -1,0 +1,62 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 9,
+    "pacing": 10,
+    "flow": 10,
+    "arabic": 10,
+    "value": 9
+  },
+  "minimum": 9,
+  "verdict": "Tight, well-sourced and easy to follow by ear. Explain Leap, label or reattribute the 'should mean' line, trim the hook to one question, and it's ready to record.",
+  "defects": [
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook carries more than one question",
+      "quote": "So what is an agent, and how far can you trust one"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Name a non-specialist would not know, unexplained",
+      "quote": "agents built on its Leap framework are \"born governed\""
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Unlabelled personal view mixed into reported facts",
+      "quote": "When a Gulf ministry says agent, it should mean a system"
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "built on its Leap framework",
+      "problem": "Listeners have no idea what Leap is. The bank's main claim hangs on an unexplained product name.",
+      "fix": "Rewrite as: \"The bank says agents built on Leap, its in-house platform for building AI agents, are 'born governed', meaning the controls are built in from the start.\""
+    },
+    {
+      "where": "it should mean a system",
+      "problem": "The presenter's own judgement about what ministries should mean is heard as part of the reported definition, with no 'Wissam's view' label.",
+      "fix": "Turn it into attributed analysis: \"For the region, that matters now. [Pause] By the UAE's own definition, an agent acts on your behalf and checks with you. So it's worth asking whether a service labelled 'agent' really does that, or is a chatbot with a new name.\""
+    },
+    {
+      "where": "So what is an agent",
+      "problem": "Two questions in the cold open split the listener's attention before the greeting.",
+      "fix": "Keep one question: \"From March 2027, the UAE says an AI agent will submit official documents for you. [Pause] So how far can you trust an agent with real work? By the end, you'll know.\""
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 7
+}

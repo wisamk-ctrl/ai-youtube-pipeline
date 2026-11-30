@@ -1,0 +1,98 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 9,
+    "pacing": 7,
+    "flow": 10,
+    "arabic": 10,
+    "value": 8
+  },
+  "minimum": 7,
+  "verdict": "A clear, well-sourced explainer in natural English, but it needs pauses added in five long stretches and a Gulf angle in the first three segments before we record.",
+  "defects": [
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "The second method changes the model itself."
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Now the practical questions: which method, at what cost"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Finally, where these systems fail, and how organisations"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "This next part is my personal view, not my employer's."
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical term with no few-word explanation nearby",
+      "quote": "the question also becomes a vector"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat for the Gulf",
+      "quote": "First, why a general AI model doesn't know your business."
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat for the Gulf",
+      "quote": "So how does RAG find the right pages in seconds?"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat for the Gulf",
+      "quote": "The second method changes the model itself."
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "Hi everyone, welcome to AI",
+      "problem": "About 120 words run from the hook through the intro and the LLM definition with no breath, so a phone listener gets a wall of explanation before the first pause.",
+      "fix": "Insert [Pause] after the hook's last sentence ('when to use which.'), another after the introduction ('Türkiye and Africa.'), and a third after 'First, why a general AI model doesn't know your business.' so no stretch exceeds 60 words."
+    },
+    {
+      "where": "A new hire / RAG / Fine-tuning",
+      "problem": "Three of the six segments never say what the idea means for the Gulf, so the regional value only arrives at the very end and the rubric's regional-lens beat is missing in each.",
+      "fix": "Add one sourced regional line per segment. In 'A new hire', after 'never part of that learning': 'For a Gulf bank or ministry, that includes Arabic policy documents a general model has never seen.' In 'RAG', after the AWS leave example, preview RAKBANK's 2 million indexed documents. In 'Fine-tuning', after the LoRA claim, preview Aramco training MetaBrain on its own data. Keep each line attributed exactly as in the Arabic script."
+    },
+    {
+      "where": "This next part is my",
+      "problem": "About 77 words run from the Fanar-Sadiq lines straight into Wissam's view with no pause, so the switch from reported fact to personal opinion is blurred for the ear.",
+      "fix": "Insert [Pause] after 'The full regional story is in our AI in the Gulf series.' Add another [Pause] after 'putting their own knowledge to work.' Also add [Pause] after 'Now the practical questions: which method, at what cost, and who sees the data.' and after 'what is allowed to show' style breaks in the 'Where it breaks' opener, after 'how organisations in the region use them.'"
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 8
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 5
+}

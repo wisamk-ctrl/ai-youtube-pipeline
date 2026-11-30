@@ -1,0 +1,56 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 10,
+    "pacing": 9,
+    "flow": 10,
+    "arabic": 10,
+    "value": 10
+  },
+  "minimum": 9,
+  "verdict": "A clean, well-sourced and well-signposted explainer. Add a breath between the hook and the introduction, mark the switch to analysis in the regional map, and fix the show name in the sign-off, then it's ready to record.",
+  "defects": [
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+    },
+    {
+      "axis": "flow",
+      "severity": "minor",
+      "rule": "Deep story moves from fact to analysis with no marker",
+      "quote": "Several of these organisations use the word \"open-source.\""
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "Hi everyone, welcome to AI",
+      "problem": "The hook, the introduction and the first explanation of parameters and weights run together for about 100 words with no breath, so the hook's question gets no time to land before the host starts talking.",
+      "fix": "Insert [Pause] after \"...your costs and your lawyers.\" and another after \"...across the Middle East, Türkiye and Africa.\" Then the hook, the introduction and the first story each stand alone."
+    },
+    {
+      "where": "Several of these organisations use",
+      "problem": "After a run of facts about the models, the listener is not told that the host has moved from reporting to comparing labels with the OSI definition, so the comparison sounds like more reported fact.",
+      "fix": "Add a spoken switch line before it, for example: \"Here's what that map tells us.\" Then continue: \"Several of these organisations use the word open-source. The OSI's definition asks for use for any purpose, so each licence can be checked against that test.\""
+    },
+    {
+      "where": "Next in AI Explained: AI",
+      "problem": "This is not a rubric defect and is not scored. The sign-off names the show \"AI Explained\" but the introduction says \"AI This Week\", so a first-time viewer may not know which show to look for next.",
+      "fix": "Use one show name in both places. Either change the sign-off to \"Next week on AI This Week: AI agents...\" or confirm with the founder that \"AI Explained\" is a separate series and say so: \"Next, in our AI Explained series: AI agents...\""
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 10,
+      "pacing": 9,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 6
+}

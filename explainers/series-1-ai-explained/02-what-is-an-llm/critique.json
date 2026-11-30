@@ -1,0 +1,98 @@
+{
+  "scores": {
+    "hook": 9,
+    "clarity": 8,
+    "pacing": 7,
+    "flow": 10,
+    "arabic": 10,
+    "value": 10
+  },
+  "minimum": 7,
+  "verdict": "Clear, well-sourced explainer with a strong regional thread, but trim the cold open, fix two ambiguous pronouns and an unexplained DeepSeek, and add pauses to the view and bottom line before we record.",
+  "defects": [
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook exceeds 45 words (opening check: 51 words)",
+      "quote": "The same text, translated, can take up to fifteen times more tokens"
+    },
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook carries more than one story or question",
+      "quote": "what tokens and parameters mean, and why bigger isn't always better"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two things",
+      "quote": "Its tokenizer was \"specifically extended for Turkish\""
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two things",
+      "quote": "TII says they run on laptops and a single graphics chip"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Unknown name with no few-word explanation",
+      "quote": "DeepSeek-V3 has 671 billion parameters in total"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Next: tokens, the unit every AI bill is counted in."
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Anthropic charges cached reads at one-tenth the normal input price"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "This next part is my personal view, not my employer's"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Two: tokens are the unit you pay for."
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "The same text, translated",
+      "problem": "The cold open runs 51 words and promises two topics, so the scroller hears a syllabus instead of one sharp fact.",
+      "fix": "Rewrite as: \"The same sentence can cost up to fifteen times more to process in one language than in another, a 2023 study found. [Pause] AI services bill by the token. Today: what that means for your bill.\" Then go straight to the greeting."
+    },
+    {
+      "where": "This next part is my",
+      "problem": "Over 100 words run from the Abu Dhabi deals through the disclaimer and the pride line with no pause, so the switch into a personal view blurs into the reported facts.",
+      "fix": "Insert [Pause] after \"And what does it cost per million tokens?\" and again after \"nothing here is investment advice.\" Then read the disclaimer, [Pause], \"I feel proud seeing Falcon from Abu Dhabi...\", [Pause], \"To me, they show builders here...\""
+    },
+    {
+      "where": "Its tokenizer was specifically extended",
+      "problem": "The listener can't tell whether \"its\" means Turkcell's model or Mistral 7B, and that is the whole point of the beat.",
+      "fix": "Replace with: \"Turkcell extended that tokenizer specifically for Turkish, according to its model card.\" Also change \"TII says they run on laptops\" to \"TII says the Falcon 3 models run on laptops.\" Introduce DeepSeek as \"DeepSeek-V3, from the Chinese AI lab DeepSeek, has 671 billion parameters in total.\""
+    }
+  ],
+  "samples": [
+    {
+      "hook": 9,
+      "clarity": 8,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 7
+}

@@ -1,0 +1,98 @@
+{
+  "scores": {
+    "hook": 9,
+    "clarity": 9,
+    "pacing": 7,
+    "flow": 10,
+    "arabic": 10,
+    "value": 10
+  },
+  "minimum": 7,
+  "verdict": "Solid, well-sourced and clear for the ear, but it needs five more breathing pauses and a tighter cold open before we record.",
+  "defects": [
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook exceeds 45 words (opening-check: cold open 51 words)",
+      "quote": "In one claim against a Gulf bank, a London court examined 45"
+    },
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook carries more than one number",
+      "quote": "examined 45 legal citations. [Pause] Eighteen did not exist."
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical term with no few-word explanation",
+      "quote": "RAG and fine-tuning, and how companies make AI use"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Written-English parenthetical that does not work aloud",
+      "quote": "accepted that he, the solicitor, had not checked"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Eighteen did not exist. The claimant said they came"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "So when a vendor in the Gulf quotes an accuracy figure"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Finally, what companies and regulators do about it."
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Then comes the human. For the region's AI players"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "This next part is my personal view, not my employer's."
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "In one claim against a",
+      "problem": "The cold open runs 51 words with two numbers, then flows into the greeting and the first story with no breath, so the hook blurs into the introduction.",
+      "fix": "Cut to: 'A London court checked 45 legal citations in a claim against a Gulf bank. [Pause] Eighteen did not exist. Today: why AI invents things, and how to guard against it.' Then add [Pause] after 'Türkiye and Africa.' before the first [Section]."
+    },
+    {
+      "where": "Then comes the human. For",
+      "problem": "About 68 words run unbroken through a self-promo aside, the UAE note and three oversight definitions, so listeners lose the three models.",
+      "fix": "Move the 'AI in the Gulf' plug to the sign-off; after 'It names three oversight models.' insert [Pause]; put a [Pause] between 'can intervene.' and 'Human-out-of-the-loop'."
+    },
+    {
+      "where": "RAG and fine-tuning, and",
+      "problem": "'Fine-tuning' is never explained, so the broad audience doesn't know what the next episode offers.",
+      "fix": "Rewrite: 'Next in AI Explained: RAG and fine-tuning, which means retraining a model on your own examples, and how companies make AI use their own data.'"
+    }
+  ],
+  "samples": [
+    {
+      "hook": 9,
+      "clarity": 9,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 5
+}

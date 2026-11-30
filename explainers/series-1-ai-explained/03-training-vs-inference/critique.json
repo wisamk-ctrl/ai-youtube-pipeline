@@ -1,0 +1,92 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 9,
+    "pacing": 7,
+    "flow": 10,
+    "arabic": 10,
+    "value": 9
+  },
+  "minimum": 7,
+  "verdict": "Strong, well-sourced and easy to follow, but it needs breathing pauses, one fixed Mistral sentence and early regional beats. Also correct 'Next time in AI Explained' to the show's real name, AI This Week, before we record.",
+  "defects": [
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two different things",
+      "quote": "Mistral counts that as of January 2025, \"after 18 months of usage\""
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "So what does training cost? Epoch AI is a research group"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Türkiye will get its first large-scale Google Cloud data-centre hub"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Three things to remember. One: training is the degree"
+    },
+    {
+      "axis": "arabic",
+      "severity": "minor",
+      "rule": "Sentence that would sound odd from a native speaker",
+      "quote": "Mistral counts that as of January 2025"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat for the Gulf and region",
+      "quote": "First, the two phases every AI model goes through"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat for the Gulf and region",
+      "quote": "Now the second phase, the one that never ends."
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "Mistral counts that as of",
+      "problem": "The listener hears '20.4 thousand tonnes' with no unit and an unclear 'that', so the cumulative-footprint point is lost.",
+      "fix": "Rewrite: 'Mistral puts the footprint of training its Mistral Large 2 model, plus its first 18 months of use up to January 2025, at [Pause] 20.4 thousand tonnes of CO2 equivalent.' Then cut the separate 'Mistral counts that...' sentence."
+    },
+    {
+      "where": "Hi everyone, welcome to",
+      "problem": "Hook, intro and the first section opener run as about 90 words with no breath, so the host's introduction blurs into the first story.",
+      "fix": "Insert [Pause] after the hook ('...and why.'), and another after the intro ('...Türkiye and Africa.') before the section marker. Similarly add [Pause] after 'Epoch AI is a research group that tracks AI trends.', between the Türkiye/South Africa lines and 'Here is my own view', after 'series 2, episode 5', and between each bottom-line point."
+    },
+    {
+      "where": "First, the two phases",
+      "problem": "The first two sections run for minutes with no line on what this means for the Gulf, so regional viewers wait a long time for relevance.",
+      "fix": "Add one regional beat to each. After the Epoch training-cost figures, add: 'For the region, that means few Gulf players will train frontier models from scratch. Most will pay the second bill.' After the Deloitte 'billions of such requests add up' line, add: 'For a Gulf bank or ministry serving millions of users, that per-request meter is where the AI spend will sit.'"
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 7,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 4
+}

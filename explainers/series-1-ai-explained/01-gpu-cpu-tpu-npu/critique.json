@@ -1,0 +1,74 @@
+{
+  "scores": {
+    "hook": 10,
+    "clarity": 8,
+    "pacing": 10,
+    "flow": 10,
+    "arabic": 10,
+    "value": 9
+  },
+  "minimum": 8,
+  "verdict": "Clean, well-paced and properly sourced; explain Stargate UAE, 'AI factories' and 'frontier models', add a regional line to the CPU segment, and it's ready to record.",
+  "defects": [
+    {
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook carries more than one story, number or question",
+      "quote": "CPU, GPU, TPU, NPU. And one chipmaker"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Unknown name with no few-word explanation",
+      "quote": "G42 announced Stargate UAE in May 2025, with NVIDIA systems"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical term unexplained for non-specialists",
+      "quote": "Google says frontier models, including its Gemini and Claude"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical term unexplained for non-specialists",
+      "quote": "Its plan is AI factories of up to 500 megawatts"
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat",
+      "quote": "The CPU is one brilliant professor, marking them one at a time"
+    }
+  ],
+  "worst_three": [
+    {
+      "where": "G42 announced Stargate UAE",
+      "problem": "Listeners hear a brand name and cannot tell whether Stargate UAE is a chip, a company or a data-centre campus.",
+      "fix": "Rewrite as: 'In Abu Dhabi, G42 announced Stargate UAE in May 2025. It's a giant AI data-centre campus, built with NVIDIA systems.'"
+    },
+    {
+      "where": "marking them one at a time",
+      "problem": "The CPU segment ends without ever saying what it means for the Gulf or the wider region, so it reads as a textbook lesson with no regional relevance.",
+      "fix": "Before the professor card, add one sourced regional line, e.g. 'For IT teams here, this means every AI server you rent or buy still needs CPUs to run it, not just the headline accelerators.' Keep it informational, not advice."
+    },
+    {
+      "where": "AI factories of up to 500",
+      "problem": "'AI factories' sounds like a physical plant that makes products, so a general listener misreads the HUMAIN plan; the same happens with 'frontier models' in the TPU segment.",
+      "fix": "Rewrite as: 'Its plan is AI factories, meaning large data centres built to train and run AI, of up to 500 megawatts over five years.' Also change 'frontier models' to 'the most advanced AI models, including its Gemini and Anthropic's Claude'."
+    }
+  ],
+  "samples": [
+    {
+      "hook": 10,
+      "clarity": 8,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 10,
+      "value": 9
+    }
+  ],
+  "stable": true,
+  "language": "en",
+  "first_draft_minimum": 7
+}
