@@ -1,10 +1,10 @@
 # Checks
 
-- **words**: 1929
+- **words**: 1933
 - **target**: 1650
-- **unsourced**: 6
-- **claims**: 95
-- **critic_min**: 9
+- **unsourced**: 15
+- **claims**: 106
+- **critic_min**: 8
 
 ## Still open
-- Length: 1929 spoken words; aim for about 1650.
+- Length: 1933 spoken words; aim for about 1650.

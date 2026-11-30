@@ -1,10 +1,11 @@
 # Source map
 
-163 spoken sentences · 100 claims · 78 sourced · 16 partial · **6 unsourced claims**
+163 spoken sentences · 102 claims · 76 sourced · 19 partial · **7 unsourced claims**
 
 ## Partial support — check the wording
 
 - (8) When researchers say a job is exposed to AI, they mean some of its tasks could be done, or helped, by AI.
+- (14) It looked at generative AI, meaning systems that produce text, images or code on request.
 - (20) The International Monetary Fund, or IMF, looked at AI more broadly.
 - (21) In January 2024, its staff estimated that almost 40 per cent of global employment is exposed.
 - (27) The third view comes from the OECD, an international economic policy organisation.
@@ -15,20 +16,23 @@
 - (58) As of the September 2025 report, automation dominated there, at 77 per cent of uses.
 - (74) The World Economic Forum's Future of Jobs Report, January 2025, surveyed more than 1,000 large employers.
 - (82) Microsoft's September 2026 report covers the second quarter of 2026.
+- (87) PwC, the professional services firm, surveyed 1,286 employees across the Middle East.
 - (98) And in government, Qatar's communications and IT ministry, MCIT, ran a programme for Copilot, Microsoft's AI assistant for office work.
 - (100) As of December 2025, the ministry reported a 62 per cent adoption rate.
 - (111) The reason, the IMF says, is that nationals are concentrated in public-sector office roles.
 - (115) In Saudi Arabia, His Excellency Ahmad Al-Rajhi, Minister of Human Resources and Social Development, spoke in January 2026.
 - (130) As of October 2026, it reports more than 44,000 private-sector workers enrolled in AI skills training.
+- (133) Prompt engineering means writing instructions that get good results from AI.
 
 ## ⚠️ Unsourced claims — fix before recording
 
 - (6) I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 - (10) Three international bodies have measured this, each in its own way. — figure 3 not in the cited item(s)
-- (14) It looked at generative AI, meaning systems that produce text, images or code on request.
+- (38) It changed navigation for every driver.
+- (40) It makes a new driver nearly as good as a veteran on unfamiliar roads.
+- (42) For a delivery company, it can remove the need to hire someone just to plan routes.
 - (88) The results were published in December 2025.
-- (133) Prompt engineering means writing instructions that get good results from AI.
-- (134) From the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12. — figure 12 not in the cited item(s)
+- (134) According to The National, a UAE newspaper, from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12. — figure 12 not in the cited item(s)
 
 | # | sentence | kind | support | sources |
 |---|---|---|---|---|
@@ -45,7 +49,7 @@
 | 11 | The first is the ILO, the International Labour Organization. | claim | direct | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
 | 12 | With NASK, a Polish research body, it published an index in May 2025. | claim | direct | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
 | 13 | It scored nearly 30,000 work tasks. | claim | direct | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
-| 14 | It looked at generative AI, meaning systems that produce text, images or code on request. | claim | none |  |
+| 14 | It looked at generative AI, meaning systems that produce text, images or code on request. | claim | partial | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
 | 15 | The finding: 25 per cent of global employment sits in jobs potentially exposed. | claim | direct | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
 | 16 | In high-income countries, the share rises to 34 per cent. | claim | direct | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
 | 17 | Clerical jobs face the highest exposure of all. | claim | direct | [International Labour Organization (ILO)](https://ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows) |
@@ -69,11 +73,11 @@
 | 35 | Tasks, beginners and first jobs. | transition | none |  |
 | 36 | Here's an everyday way to see it. | transition | none |  |
 | 37 | Think of a navigation app, like a satnav. | transition | none |  |
-| 38 | It changed navigation for every driver. | analysis | none |  |
+| 38 | It changed navigation for every driver. | claim | none |  |
 | 39 | That's exposure. | analysis | none |  |
-| 40 | It makes a new driver nearly as good as a veteran on unfamiliar roads. | analysis | none |  |
+| 40 | It makes a new driver nearly as good as a veteran on unfamiliar roads. | claim | none |  |
 | 41 | That's augmentation, meaning AI helping a person do the work better. | analysis | none |  |
-| 42 | For a delivery company, it can remove the need to hire someone just to plan routes. | analysis | none |  |
+| 42 | For a delivery company, it can remove the need to hire someone just to plan routes. | claim | none |  |
 | 43 | That's automation, and it means fewer first jobs. | analysis | none |  |
 | 44 | But someone still drives, decides and is responsible. | analysis | none |  |
 | 45 | Now the evidence. | transition | none |  |
@@ -84,7 +88,7 @@
 | 50 | The most experienced saw small speed gains and small quality declines. | claim | direct | [Brynjolfsson, Li, Raymond (arXiv; Quarterly Journal of Economics 2025)](https://arxiv.org/abs/2304.11771) |
 | 51 | That's the satnav for the new driver. | analysis | partial | [Brynjolfsson, Li, Raymond (arXiv; Quarterly Journal of Economics 2025)](https://arxiv.org/abs/2304.11771) |
 | 52 | Anthropic, the company behind the Claude AI assistant, publishes an Economic Index on how people use it. | claim | partial | [Anthropic](https://anthropic.com/research/anthropic-economic-index-september-2025-report); [Anthropic](https://anthropic.com/research/economic-index-primitives) |
-| 53 | Its findings move from report to report. | analysis | partial | [Anthropic](https://anthropic.com/research/economic-index-primitives); [Anthropic](https://anthropic.com/research/anthropic-economic-index-september-2025-report) |
+| 53 | Its findings move from report to report. | analysis | partial | [Anthropic](https://anthropic.com/research/anthropic-economic-index-september-2025-report); [Anthropic](https://anthropic.com/research/economic-index-primitives) |
 | 54 | Its January 2026 report used data from November 2025. | claim | partial | [Anthropic](https://anthropic.com/research/economic-index-primitives) |
 | 55 | There, on the Claude app, augmentation led automation, 52 per cent to 45. | claim | direct | [Anthropic](https://anthropic.com/research/economic-index-primitives) |
 | 56 | In the August sample a few months earlier, it was the other way round. | claim | direct | [Anthropic](https://anthropic.com/research/economic-index-primitives) |
@@ -94,7 +98,7 @@
 | 60 | Now the first rung of the career ladder. | transition | none |  |
 | 61 | Stanford researchers studied US payroll data up to June 2026. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
 | 62 | They found no evidence of economy-wide job displacement. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
-| 63 | But look at the youngest workers, aged 22 to 25. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
+| 63 | But look at the youngest workers, aged 22 to 25. | transition | none |  |
 | 64 | In AI-exposed jobs, their employment is 19 per cent lower than if it had kept pace with less-exposed peers. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
 | 65 | Experienced workers show no comparable gap. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
 | 66 | The authors say the gap comes mainly from less hiring of young people, not from layoffs. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
@@ -109,17 +113,17 @@
 | 75 | They project 170 million jobs created this decade, and 92 million displaced. | claim | direct | [World Economic Forum](https://weforum.org/stories/jobs-and-the-future-of-work/future-of-jobs-report-2025-jobs-of-the-future-and-the-skills-you-need-to-get-them) |
 | 76 | That's a net gain of 78 million. | claim | direct | [World Economic Forum](https://weforum.org/stories/jobs-and-the-future-of-work/future-of-jobs-report-2025-jobs-of-the-future-and-the-skills-you-need-to-get-them) |
 | 77 | AI and big data top their list of fastest-growing skills. | claim | direct | [World Economic Forum](https://weforum.org/stories/jobs-and-the-future-of-work/future-of-jobs-report-2025-jobs-of-the-future-and-the-skills-you-need-to-get-them) |
-| 78 | For the Gulf, the first rung is the signal to watch: graduate hiring, more than layoffs. | analysis | partial | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
+| 78 | For the Gulf, the first rung is the signal to watch: graduate hiring, more than layoffs. | analysis | partial | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence); [Stanford Institute for Economic Policy Research (SIEPR)](https://siepr.stanford.edu/publications/working-paper/canaries-coal-mine-six-facts-about-recent-employment-effects-artificial) |
 | 79 | And in Qatar, as we'll see, exposure is far from even. | analysis | partial | [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf) |
-| 80 | Now to our region, which starts from very high use. | analysis | partial | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
+| 80 | Now to our region, which starts from very high use. | transition | partial | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
 | 81 | Microsoft's AI Economy Institute, a Microsoft research unit, tracks the share of working-age people using generative AI. | claim | direct | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
 | 82 | Microsoft's September 2026 report covers the second quarter of 2026. | claim | partial | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
 | 83 | The UAE topped the ranking, at 73.3 per cent. | claim | direct | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
 | 84 | The global figure was 18.8 per cent. | claim | direct | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
 | 85 | Saudi Arabia climbed from 30th to 25th, the largest rise in the rankings. | claim | direct | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
 | 86 | Microsoft notes no single measure is perfect. | claim | direct | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/) |
-| 87 | PwC, the professional services firm, surveyed 1,286 employees across the Middle East. | claim | direct | [PwC Middle East](https://www.pwc.com/m1/en/media-centre/2025/hopes-and-fears-2025.html) |
-| 88 | The results were published in December 2025. | claim | none | [PwC Middle East](https://www.pwc.com/m1/en/media-centre/2025/hopes-and-fears-2025.html) |
+| 87 | PwC, the professional services firm, surveyed 1,286 employees across the Middle East. | claim | partial | [PwC Middle East](https://www.pwc.com/m1/en/media-centre/2025/hopes-and-fears-2025.html) |
+| 88 | The results were published in December 2025. | claim | none |  |
 | 89 | 75 per cent had used AI tools at work in the past year, against 69 per cent globally. | claim | direct | [PwC Middle East](https://www.pwc.com/m1/en/media-centre/2025/hopes-and-fears-2025.html) |
 | 90 | And 85 per cent rated job security as very important. | claim | direct | [PwC Middle East](https://www.pwc.com/m1/en/media-centre/2025/hopes-and-fears-2025.html) |
 | 91 | LinkedIn's UAE report uses data to August 2026. | claim | direct | [LinkedIn (Economic Graph / LinkedIn Pulse)](https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn:aaid:aem:663c9f6a-a5ef-4ba7-93f2-2b87863a7682/original/as/LinkedIn_UAE_WorkforceReadiness_Report_2026.pdf) |
@@ -152,7 +156,7 @@
 | 118 | And in Oman, the transport, communications and IT ministry gave a figure for mid-2026. | claim | direct | [Oman Ministry of Transport, Communications and Information Technology (MTCIT)](https://mtcit.gov.om/media-4/news-announcements-11/news-85/oman-strengthens-its-digital-standing-with-over-omr-1-33-billion-invested-since-2021-and-a-digital-economy-that-accounts-for-9-of-gdp-1570) |
 | 119 | Omanis held about 72 per cent of technical, specialist and leadership roles in technology. | claim | direct | [Oman Ministry of Transport, Communications and Information Technology (MTCIT)](https://mtcit.gov.om/media-4/news-announcements-11/news-85/oman-strengthens-its-digital-standing-with-over-omr-1-33-billion-invested-since-2021-and-a-digital-economy-that-accounts-for-9-of-gdp-1570) |
 | 120 | This is analysis, not a verdict. | transition | none |  |
-| 121 | But it tells us where reskilling matters most. | analysis | partial | [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf); [Arab News](https://arabnews.com/saudi-arabia/ai-automation-creating-new-jobs-and-displacing-traditional-roles-saudi-hr-minister-2630682) |
+| 121 | But it tells us where reskilling matters most. | analysis | partial | [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf) |
 | 122 | Which brings us to the region's answer: skilling at scale. | transition | none |  |
 | 123 | Saudi Arabia's SAMAI programme launched in September 2024. | claim | direct | [Saudi Gazette](https://saudigazette.com.sa/article/656400) |
 | 124 | By November 2025, it passed one million trained citizens. | claim | direct | [Saudi Ministry of Education](https://moe.gov.sa/en/mediacenter/MOEnews/Pages/news1_09112025.aspx) |
@@ -164,8 +168,8 @@
 | 130 | As of October 2026, it reports more than 44,000 private-sector workers enrolled in AI skills training. | claim | partial | [Saudi Press Agency (SPA)](https://spa.gov.sa/en/N2705101) |
 | 131 | Dubai's One Million Prompters launched in May 2024. | claim | direct | [Dubai Media Office](https://mediaoffice.ae/en/news/2024/may/21-05/one-million-prompters) |
 | 132 | The goal is one million people trained in prompt engineering, over three years. | claim | direct | [Dubai Media Office](https://mediaoffice.ae/en/news/2024/may/21-05/one-million-prompters) |
-| 133 | Prompt engineering means writing instructions that get good results from AI. | claim | none |  |
-| 134 | From the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12. | claim | none · figure 12 not in the cited item(s) | [The National](https://thenational.ae/news/uae/2026/11/27/uae-unveils-parental-guide-to-ai-to-champion-responsible-use-of-technology) |
+| 133 | Prompt engineering means writing instructions that get good results from AI. | claim | partial | [Dubai Media Office](https://mediaoffice.ae/en/news/2024/may/21-05/one-million-prompters) |
+| 134 | According to The National, a UAE newspaper, from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12. | claim | none · figure 12 not in the cited item(s) | [The National](https://thenational.ae/news/uae/2026/11/27/uae-unveils-parental-guide-to-ai-to-champion-responsible-use-of-technology) |
 | 135 | Qatar's MCIT and Google Cloud, Google's cloud computing arm, plan more than 50,000 training seats by 2030. | claim | direct | [Gulf Times](https://gulf-times.com/article/734012/qatar/qatar-teams-up-with-google-to-skill-50000-for-the-ai-age) |
 | 136 | Bahrain's Labour Fund, Tamkeen, has the same goal for Bahrainis: 50,000 trained in AI by 2030. | claim | direct | [Labour Fund (Tamkeen), Bahrain](https://tamkeen.bh/en/board-q1-2025) |
 | 137 | And Oman's Makeen training initiative trained more than 11,000 Omanis. | claim | direct | [Oman Ministry of Transport, Communications and Information Technology (MTCIT)](https://mtcit.gov.om/media-4/news-announcements-11/news-85/oman-strengthens-its-digital-standing-with-over-omr-1-33-billion-invested-since-2021-and-a-digital-economy-that-accounts-for-9-of-gdp-1570) |
@@ -173,7 +177,7 @@
 | 139 | Here's where I share my own view. | transition | none |  |
 | 140 | This next part is my personal view, not my employer's. | transition | none |  |
 | 141 | I'll admit I feel proud watching these programmes, because I've seen how much talent this region has. | analysis | none |  |
-| 142 | But seats filled are not the same as jobs changed. | analysis | partial | [Saudi Ministry of Education](https://moe.gov.sa/en/mediacenter/MOEnews/Pages/news1_09112025.aspx); [Saudi Press Agency (SPA)](https://spa.gov.sa/en/N2705101) |
+| 142 | But seats filled are not the same as jobs changed. | analysis | partial | [Saudi Ministry of Education](https://moe.gov.sa/en/mediacenter/MOEnews/Pages/news1_09112025.aspx); [Saudi Gazette](https://saudigazette.com.sa/article/656400); [Gulf Times](https://gulf-times.com/article/734012/qatar/qatar-teams-up-with-google-to-skill-50000-for-the-ai-age) |
 | 143 | So if I were running a workforce plan, I'd start with two questions about our roles. | transition | none |  |
 | 144 | Which tasks are highly exposed, with little room for AI to help? | transition | none |  |
 | 145 | And where do our entry-level roles sit, because that's where the first rung moves? | transition | none |  |
@@ -188,8 +192,8 @@
 | 154 | Two: the early signal is at the first rung. | analysis | partial | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
 | 155 | In one large study, beginners gained most from AI help. | claim | direct | [Brynjolfsson, Li, Raymond (arXiv; Quarterly Journal of Economics 2025)](https://arxiv.org/abs/2304.11771) |
 | 156 | Yet US data points to less hiring of young workers in exposed jobs. | claim | direct | [Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence) |
-| 157 | Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs. | analysis | partial | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/); [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf); [PwC Middle East](https://www.pwc.com/m1/en/media-centre/2025/hopes-and-fears-2025.html) |
-| 158 | That makes skilling, measured by outcomes, the first lever. | analysis | partial | [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf); [Saudi Ministry of Education](https://moe.gov.sa/en/mediacenter/MOEnews/Pages/news1_09112025.aspx) |
+| 157 | Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs. | analysis | partial | [Microsoft AI Economy Institute (Microsoft On the Issues)](https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/); [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf) |
+| 158 | That makes skilling, measured by outcomes, the first lever. | analysis | partial | [International Monetary Fund (Tongfang Yuan)](https://imf.org/-/media/files/publications/selected-issues-papers/2025/english/sipea2025018.pdf) |
 | 159 | And here's what isn't known yet. | transition | none |  |
 | 160 | When Gulf payroll data on young workers in exposed jobs is published, will it look like the US? | transition | none |  |
 | 161 | Or will high adoption and mass skilling change the story? | transition | none |  |

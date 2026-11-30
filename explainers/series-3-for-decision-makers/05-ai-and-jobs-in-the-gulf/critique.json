@@ -1,53 +1,65 @@
 {
   "scores": {
-    "hook": 10,
-    "clarity": 10,
+    "hook": 9,
+    "clarity": 9,
     "pacing": 10,
     "flow": 10,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
   "minimum": 9,
-  "verdict": "Clean, well-sourced and easy on the ear; trim the cold open to one story and source the UAE schools line, and it's ready to record.",
+  "verdict": "Clean, well-sourced and well-paced. Trim the cold open to one story, split the school-year sentence, and name what 'this' is in the Oman beat, and it's ready to record.",
   "defects": [
     {
       "axis": "hook",
       "severity": "minor",
-      "rule": "Hook over 45 words or carrying more than one story",
+      "rule": "Hook exceeds 45 words (cold open 51 words)",
       "quote": "The first jobs AI changes aren't the ones in the headlines."
     },
     {
-      "axis": "value",
+      "axis": "hook",
+      "severity": "minor",
+      "rule": "Hook carries more than one story",
+      "quote": "the first rung of the career ladder, and in Qatar, to nationals' office desks"
+    },
+    {
+      "axis": "clarity",
       "severity": "major",
-      "rule": "Claim stated with no attribution",
-      "quote": "UAE public schools teach AI, from kindergarten to grade 12"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Pronoun whose referent could be two different things",
+      "quote": "This is analysis, not a verdict."
     }
   ],
   "worst_three": [
     {
+      "where": "from the 2025 to 2026",
+      "problem": "Three figures (two years and a grade) arrive in one breath, with a source tag in front, so the listener loses what is actually happening in UAE schools.",
+      "fix": "Split it: 'In the UAE, AI is now part of the public-school curriculum, from kindergarten to the final year of school. That started this school year, according to The National, a UAE newspaper.'"
+    },
+    {
+      "where": "This is analysis, not a",
+      "problem": "Coming straight after the Oman figure, 'This' could mean the Oman number, the Qatar split, or the whole section, so the listener can't tell what is being called analysis.",
+      "fix": "Name the referent and the switch: 'Putting these figures together is our analysis, not a verdict: where nationals sit in office and public-sector roles is where reskilling matters most.'"
+    },
+    {
       "where": "The first jobs AI changes",
-      "problem": "The cold open runs 51 words and carries two angles, the first career rung and Qatari nationals, so the single hook gets diluted.",
-      "fix": "Rewrite it as: 'The first jobs AI changes aren't the ones in the headlines. The evidence points to the first rung of the career ladder. [Pause] By the end, you'll know what's exposed, what changes first, and what isn't known yet.' Save the Qatar angle for the segment that already promises it."
-    },
-    {
-      "where": "UAE public schools teach AI",
-      "problem": "Every other skilling figure names its source, so this unsourced claim stands out and the listener cannot tell who says it.",
-      "fix": "Add the source used in the Arabic script, for example: 'From the 2025 to 2026 school year, according to the UAE Ministry of Education, public schools teach AI from kindergarten to grade 12.'"
-    },
-    {
-      "where": "Omanis held about 72 per cent",
-      "problem": "In a segment about who is most exposed, a figure on Omanis' share of tech jobs has no stated link to exposure, so the listener hears a stray number before 'This is analysis, not a verdict.'",
-      "fix": "Add one bridging line before the figure, such as: 'Oman offers a contrast: nationals already hold most of the specialist tech roles.' Then say the figure, then the analysis line."
+      "problem": "The cold open runs 51 words and carries two angles, the first rung and Qatar's nationals, which blunts the single hook.",
+      "fix": "Keep one story and one promise, under 45 words: 'The first jobs AI changes aren't the ones in the headlines. The evidence points to the first rung of the career ladder. [Pause] By the end, you'll know what's exposed, what changes first, and what isn't known yet.' Save the Qatar angle for its own section."
     }
   ],
   "samples": [
     {
-      "hook": 10,
-      "clarity": 10,
+      "hook": 9,
+      "clarity": 9,
       "pacing": 10,
       "flow": 10,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,

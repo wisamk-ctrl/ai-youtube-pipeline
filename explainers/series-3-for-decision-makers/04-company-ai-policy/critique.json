@@ -2,55 +2,61 @@
   "scores": {
     "hook": 10,
     "clarity": 9,
-    "pacing": 10,
+    "pacing": 9,
     "flow": 10,
     "arabic": 10,
     "value": 10
   },
   "minimum": 9,
-  "verdict": "This is clean, well-sourced and well-paced, and it is ready to record once two long sentences are split, the hook is trimmed to one number, and the founder signs off the draft view block.",
+  "verdict": "Clean, well-sourced and regionally grounded; add one pause before the ten building blocks, explain 'agentic AI' up front, split two long sentences, and get the founder to confirm the draft view before we record.",
   "defects": [
     {
-      "axis": "hook",
-      "severity": "minor",
-      "rule": "Hook carries more than one number",
-      "quote": "By the end, you'll know the ten building blocks"
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Unexplained technical term not explained in same or next sentence",
+      "quote": "approved a training programme in agentic AI"
     },
     {
       "axis": "clarity",
       "severity": "minor",
       "rule": "A sentence over 25 words",
-      "quote": "Article 4 of the EU AI Act has asked companies that build or use AI"
+      "quote": "Article 4 of the EU AI Act has asked companies"
     },
     {
       "axis": "clarity",
       "severity": "minor",
       "rule": "A sentence over 25 words",
       "quote": "this matches what the Central Bank of the UAE already asks"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "One example from outside the region, the European Union."
     }
   ],
   "worst_three": [
     {
-      "where": "Article 4 of the EU AI Act",
-      "problem": "At 30 words, with the legalistic 'to their best extent' in the middle, the listener loses who must do what before the sentence ends.",
-      "fix": "Split it into two sentences: 'One example from outside the region: the European Union. Since February 2025, the EU AI Act has required companies that build or use AI to make sure their staff have enough \"AI literacy\". That simply means knowing enough about AI to use it sensibly.'"
+      "where": "One example from outside the region",
+      "problem": "About 90 words run from the EU paragraph through the section opener and building block one with no pause, so the listener loses the break between the frameworks and the start of the list.",
+      "fix": "Insert [Pause] after 'to use it sensibly.' and another after 'each with a published example.' This lets the EU point land and makes 'One: scope and principles' start on a clean beat."
     },
     {
-      "where": "For the Gulf, this matches",
-      "problem": "A 32-word sentence carrying a colon and two listed items is hard to hold by ear, so the inventory and board-accountability points blur together.",
-      "fix": "Rewrite as: 'For the Gulf, this matches what the Central Bank of the UAE already asks of banks and other licensed financial institutions. They must keep an up-to-date inventory of AI models. And their boards are accountable for the outcomes.'"
+      "where": "training programme in agentic AI",
+      "problem": "Listeners hear 'agentic AI' and then a figure before the term is explained, so the 80,000 number lands on a term they don't yet understand.",
+      "fix": "Move the explanation up: 'In May 2026, the UAE Cabinet approved a training programme in agentic AI, meaning AI that can carry out tasks on its own. [Pause] It aims to cover 80,000 federal employees.'"
     },
     {
-      "where": "By the end, you'll know",
-      "problem": "The cold open sets the two-thirds statistic beside a second number, 'ten', which slightly dilutes the single hook fact.",
-      "fix": "Keep the promise but drop the number: 'By the end, you'll know the building blocks of an AI policy that brings that use into the open.' Leave 'ten' for the section signpost."
+      "where": "Since February 2025, Article 4",
+      "problem": "A 30-word sentence with the legalistic phrase 'to their best extent' is hard to follow by ear.",
+      "fix": "Split it: 'Since February 2025, Article 4 of the EU AI Act has applied. It asks companies that build or use AI to make sure their staff have enough \"AI literacy\", as far as they reasonably can.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
       "clarity": 9,
-      "pacing": 10,
+      "pacing": 9,
       "flow": 10,
       "arabic": 10,
       "value": 10

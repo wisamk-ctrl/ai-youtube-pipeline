@@ -1,9 +1,9 @@
 # Checks
 
-- **words**: 1820
+- **words**: 1827
 - **target**: 1650
-- **unsourced**: 6
-- **claims**: 100
+- **unsourced**: 7
+- **claims**: 102
 - **critic_min**: 9
 
 ## Still open

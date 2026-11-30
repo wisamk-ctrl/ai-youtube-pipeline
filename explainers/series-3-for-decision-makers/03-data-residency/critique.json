@@ -1,59 +1,59 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 10,
+    "clarity": 9,
     "pacing": 9,
     "flow": 10,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
   "minimum": 9,
-  "verdict": "A clear, well-sourced and well-signposted episode that is ready to record once two long unbroken stretches get pauses and the region timeline gets one line explaining why it matters.",
+  "verdict": "Clean, well-signposted and properly sourced; fix one number-heavy sentence and add two breaths in the Saudi and cloud-region passages, then record.",
   "defects": [
     {
-      "axis": "pacing",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Saudi Arabia works differently, and its rules are moving."
+      "rule": "A sentence carrying three or more figures",
+      "quote": "With two of its three UAE zones impaired, even storage built to survive losing one zone"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot"
+      "quote": "King and Spalding says SDAIA has not yet published its list"
     },
     {
-      "axis": "value",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "Story only reads the source with no analysis",
-      "quote": "Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai."
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "Where the AI itself runs is the harder question."
     }
   ],
   "worst_three": [
     {
-      "where": "Saudi Arabia works differently, and",
-      "problem": "About 74 words of conditions, authorities and law firms arrive in one unbroken run, so a phone listener loses the thread before the draft-rule turn.",
-      "fix": "Insert [Pause] after 'the Personal Data Protection Law allows transfers abroad under conditions.' and a second [Pause] after 'as judged by SDAIA, the Saudi data and AI authority.' Each block then stays under 40 words."
+      "where": "With two of its three",
+      "problem": "Three numbers arrive in one breath (two, three, one), so the listener loses track of how many zones failed and why it mattered.",
+      "fix": "Split it into two sentences with fewer numbers: 'Two of its three UAE zones were knocked out. [Pause] Storage designed to survive the loss of a single zone still saw high failure rates.'"
     },
     {
-      "where": "Microsoft, in October 2025,",
-      "problem": "The Microsoft announcement and the Anthropic setting run together for about 62 words with no breath, so the switch to a different vendor blurs.",
-      "fix": "Insert [Pause] after 'Our sources do not confirm that it has gone live.' Then open the next block with 'Other vendors use different switches.' so the new vendor starts after a clear break."
+      "where": "According to King and Spalding",
+      "problem": "Four dense legal sentences on Saudi transfer conditions run about 64 words with no breath, so the SDAIA point gets lost.",
+      "fix": "Add a [Pause] after 'must not harm national security or the Kingdom's vital interests.' Then continue with 'The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority.' Add a second [Pause] before 'King and Spalding says SDAIA has not yet published its list of adequate countries.'"
     },
     {
-      "where": "Oracle lists four Gulf regions",
-      "problem": "The timeline is a list of launch dates with no line telling the listener what it means for a Gulf buyer, so the segment just reads the source.",
-      "fix": "After 'Our sources do not confirm either launch.' add one analysis line, for example: 'For a buyer, that matters. A region on this list tells you where data can be stored. It does not tell you where the model runs, so the questions in the next section still apply.'"
+      "where": "In August 2022, AWS added",
+      "problem": "A run of dates, cities and vendors goes on for about 64 words without a pause, and the key takeaway about where AI runs comes out rushed at the end.",
+      "fix": "Add a [Pause] after 'Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai.' Then deliver 'So a Gulf buyer already has several choices of where data is stored. [Pause] Where the AI itself runs is the harder question.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 10,
+      "clarity": 9,
       "pacing": 9,
       "flow": 10,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,

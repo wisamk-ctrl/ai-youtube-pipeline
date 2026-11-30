@@ -1,74 +1,50 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 7,
-    "pacing": 10,
+    "clarity": 10,
+    "pacing": 9,
     "flow": 10,
     "arabic": 10,
     "value": 10
   },
-  "minimum": 7,
-  "verdict": "A strong, well-signposted and properly sourced episode; break up the four sentences that stack dates and percentages, and make sure Wissam's draft view is confirmed before we record.",
+  "minimum": 9,
+  "verdict": "Clean, well-sourced and easy on the ear, so record it once the cold open has a breathing pause, the one long sentence is split and the founder has signed off the view.",
   "defects": [
     {
-      "axis": "clarity",
+      "axis": "pacing",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "In early 2025, Gartner predicted that through 2026, organisations would abandon 60 per cent"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "In September 2025, it said over 95 per cent of Abu Dhabi's more than 30,000"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "In 2024, Gartner predicted [Pause] at least 30 per cent"
-    },
-    {
-      "axis": "clarity",
-      "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "In January 2026, Gartner also predicted that by 2030, AI customer service will cost"
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "By the end, you'll know the lines an AI budget really has."
     },
     {
       "axis": "clarity",
       "severity": "minor",
       "rule": "A sentence over 25 words",
-      "quote": "had completed AI training, and every government entity had a Chief Data and AI Officer"
-    },
-    {
-      "axis": "clarity",
-      "severity": "minor",
-      "rule": "A sentence over 25 words",
-      "quote": "would be abandoned after the proof of concept by the end of 2025"
+      "quote": "over 95 per cent of them had completed AI training, and every government entity"
     }
   ],
   "worst_three": [
     {
+      "where": "could get their sums wrong",
+      "problem": "From the hook's mid-sentence pause to the first pause in the sticker-price segment, the host speaks about 74 words without a breath. The hook, the introduction and the first analogy run together, so the hook does not get room to land.",
+      "fix": "Add [Pause] after 'as much as 1,000 per cent.' Add another [Pause] after 'across the Middle East, Türkiye and Africa.' before the first section. This separates the hook, the introduction and the first story."
+    },
+    {
       "where": "In September 2025, it said",
-      "problem": "The listener gets a date, a percentage, a headcount and a second fact in one 35-word breath and loses the 95 per cent.",
-      "fix": "Split it into three sentences: 'In September 2025, the department gave an update. More than 95 per cent of Abu Dhabi's government employees had completed AI training. That is out of more than 30,000 staff, and every government entity now has a Chief Data and AI Officer.'"
+      "problem": "At 26 words, this sentence stacks a date, a percentage and a second claim. The listener loses the 95 per cent figure by the time the Chief Data and AI Officer point arrives.",
+      "fix": "Split it in two: 'In September 2025, it said over 95 per cent of them had completed AI training. [Pause] Every government entity now has a Chief Data and AI Officer.'"
     },
     {
-      "where": "In early 2025, Gartner predicted",
-      "problem": "Two years and a percentage arrive together, so the ear cannot tell which year the 60 per cent belongs to.",
-      "fix": "Rewrite as: 'Gartner made a prediction in early 2025. [Pause] Organisations will abandon 60 per cent of AI projects that lack AI-ready data. Gartner says that holds through 2026.'"
-    },
-    {
-      "where": "In 2024, Gartner predicted [Pause]",
-      "problem": "Two years, a percentage and a new term all land in one 26-word sentence, so the end date gets lost.",
-      "fix": "Rewrite as: 'Back in 2024, Gartner made a prediction. [Pause] At least 30 per cent of generative AI projects would be dropped after the proof of concept, the small trial run. Gartner's deadline for that was the end of 2025.' Then do the same with the 2030 customer-service sentence: 'Gartner looked ahead to 2030. [Pause] It predicts AI customer service will then cost more than 3 dollars per resolved case.'"
+      "where": "«[DRAFT VIEW: founder to confirm]»",
+      "problem": "This is not a rubric defect, but the labelled personal view is still marked as unconfirmed draft. If it is recorded as is, the episode may air an opinion the founder has not approved.",
+      "fix": "Get the founder's sign-off on the 'Wissam's view' paragraph before recording, then remove the draft marker. If there is no sign-off, cut the paragraph and go straight from the Saudi programme to 'Finally, what the surveys say.'"
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 7,
-      "pacing": 10,
+      "clarity": 10,
+      "pacing": 9,
       "flow": 10,
       "arabic": 10,
       "value": 10
@@ -76,5 +52,5 @@
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 7
 }
