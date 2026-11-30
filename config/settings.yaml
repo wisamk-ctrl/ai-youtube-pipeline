@@ -430,6 +430,7 @@ post:
     face: true                # a small still of the presenter at the left
   shorts:                     # native 9:16 Shorts (post/shorts.py); --shorts "a-b,c-d" overrides the picker
     hook_seconds: 2.0         # how long the opening line shows (overlay: over the first seconds of speech)
+    face_outro: true          # founder 2026-11-30: the presenter on the closing card, when his clip sits beside the outro recording (same name, .mp4)
     hook_mode: overlay        # overlay: the voice starts at once, the line over the picture (founder 2026-11-24:
                               # the first 2 s decide a swipe); card: a full-screen card before the voice (until then)
     enabled: true
@@ -448,6 +449,7 @@ pricing:
   claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125, cache_write_1h: 0.20}
 
 publish:
+  host_name_en: "Wissam Kishek"   # the name on a Short's closing card
   require_announcement: true  # 2026-11-30: a publish render is refused without linkedin_post_en (reviewed/<week>/meta.yaml)
   # YouTube Data API. Needs GOOGLE_CLIENT_ID/SECRET + YOUTUBE_REFRESH_TOKEN
   # (scripts/google_authorize.py youtube). Uploads private + scheduled.

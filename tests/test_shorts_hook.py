@@ -33,3 +33,22 @@ def test_hooks_come_from_the_plan_and_the_reviewed_file_wins(tmp_path, monkeypat
     out.mkdir(parents=True)
     (out / "plan.json").write_text('{"short_hooks": [{"section": "A Story", "hook": "From the plan"}]}', encoding="utf-8")
     assert shorts.hooks_for(out) == {"a story": "From the plan"}
+
+
+# ── the presenter on the closing card (founder 2026-11-30) ──────────────────────────────────────────────
+def test_the_presenter_is_laid_under_the_closing_card_from_the_storys_end():
+    g = shorts.filter_graph(30.0, 656, None, "Inter", 30, outro=(4, 0.0), face=5)
+    assert "[5:v]fps=30,crop=ih:ih:(iw-ih)/2:0,scale=1080:1080" in g
+    assert "start_duration=0.3,setpts=PTS+30.000/TB[fc]" in g          # his first frame waits for the outro
+    assert "[m4][fc]overlay=0:0:eof_action=repeat:enable='gte(t,30.000)'[m4f]" in g
+    assert "[m4f][2:v]overlay=0:0:shortest=1:enable='gte(t,30.000)'" in g
+    assert "adelay=30300" in g                                          # the outro's sound, as before
+    assert "[fc]" not in shorts.filter_graph(30.0, 656, None, "Inter", 30, outro=(4, 0.0))
+
+
+def test_the_closing_card_with_the_presenter_names_him_and_leaves_his_square_clear():
+    page = shorts.end_face_html("AI This Week", "Wissam Kishek", ask="Would you talk to an agent?")
+    assert "background:transparent" in page and "Wissam Kishek" in page and "AI This Week" in page
+    assert "Would you talk to an agent?" in page and shorts.ui("answer_below") in page
+    plain = shorts.end_face_html("AI This Week", "Wissam Kishek", text="More on this in the Sunday episode")
+    assert "More on this in the Sunday episode" in plain and shorts.ui("answer_below") not in plain

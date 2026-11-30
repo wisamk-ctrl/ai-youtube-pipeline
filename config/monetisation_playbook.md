@@ -88,6 +88,10 @@ per month (670 a month is 8,000 a year, the threshold from 1 February 2027).
   (every claim traced, `reviewed/<date>-brk-<slug>-en/`, with `breaking.yaml`) → sent to the founder → posted to
   YouTube, TikTok and LinkedIn within a couple of hours of his OK.
 - It ends with "More on this in Sunday's episode of AI This Week. Follow so you don't miss it."
+- The ending (founder 2026-11-30): the presenter is on screen while the closing line is spoken, with his name
+  ("Wissam Kishek") and the show's name on the card. It adds no seconds. One spoken ask only, "Follow"; no
+  separate like or subscribe line in a Short. His clip is made once per outro recording
+  (`assets/brand/shorts_outro*_en.mp4`, `post.shorts.face_outro`); without it the plain card is used.
 - Pace (founder 2026-11-23, viewers found the Shorts slow): every Short, breaking or explainer, is spoken faster
   than the episode (`video.voicefirst.tempo_short_en`), in 6 to 9 short lines with a new picture on each, and its
   first line reaches the point in 10 words at most. The episode keeps its calmer pace. The rule lives in

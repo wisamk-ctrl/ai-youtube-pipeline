@@ -178,6 +178,32 @@ padding:.12em .45em .22em;border-radius:.35em;text-shadow:0 4px 18px rgba(0,0,0,
 <div class="t"><div class="p" dir="{ui("dir")}">{html.escape(title)}</div><div class="bar"></div></div></body></html>"""
 
 
+FACE_H = W                         # the presenter's square at the top of the closing card
+FACE_LEAD = 0.3                    # the outro starts this long after the story ends (filter_graph)
+
+
+def end_face_html(show: str, name: str, text: str | None = None, ask: str | None = None) -> str:
+    """The closing card with the presenter on it (founder 2026-11-30: "show my face and say who I am"). The
+    top square is left clear for the presenter's clip, which is laid under this page; the name sits on its
+    lower edge and the question or the pointer to the episode below, clear of the app's own buttons."""
+    line = ask or text or ui("full")
+    size = 76 if len(line) <= 40 else 64 if len(line) <= 70 else 54
+    more = f'<div class="c">{html.escape(ui("answer_below"))}</div>' if ask else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
+html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:transparent}}
+.low{{position:absolute;left:0;top:{FACE_H}px;width:{W}px;height:{H - FACE_H}px;background:{NAVY}}}
+.fade{{position:absolute;left:0;top:{FACE_H - 260}px;width:{W}px;height:260px;background:linear-gradient(transparent,{NAVY})}}
+.who{{position:absolute;left:72px;top:{FACE_H - 150}px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}}
+.n{{font:800 78px/1 {DISPLAY};letter-spacing:-.03em;color:{SAND}}}
+.b{{font:700 38px {TEXT};color:{NAVY};background:{GOLD};padding:.26em .8em .32em}}
+.say{{position:absolute;left:72px;right:150px;top:{FACE_H + 110}px;display:flex;flex-direction:column;gap:34px}}
+.q{{font:800 {size}px/1.1 {DISPLAY};letter-spacing:-.03em;color:{SAND}}}
+.c{{font:700 44px {TEXT};color:{GOLD}}}
+</style></head><body dir="{ui("dir")}"><div class="low"></div><div class="fade"></div>
+<div class="who"><div class="n">{html.escape(name)}</div><div class="b">{html.escape(show)}</div></div>
+<div class="say"><div class="q">{html.escape(line)}</div>{more}</div></body></html>"""
+
+
 def end_html(show: str, text: str | None = None, ask: str | None = None) -> str:
     """The closing card. A Short that asks (founder 2026-11-27) shows its question and invites the answer."""
     if ask:
@@ -287,7 +313,8 @@ def _timed(*args: str) -> bool:
 
 def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: int = 30, hook: float = 0.0,
                  bed: tuple[int, float] | None = None, voice_gain: float | None = None,
-                 card: float = CARD_SECONDS, outro: tuple[int, float] | None = None, overlay: float = 0.0) -> str:
+                 card: float = CARD_SECONDS, outro: tuple[int, float] | None = None, overlay: float = 0.0,
+                 face: int | None = None) -> str:
     """[0]=edit span, [1]=title PNG, [2]=end card PNG, with a hook also [3]=hook PNG and [4]=chime → [v], [a].
     hook: a full-screen card for that long before the voice; overlay: the hook PNG over the first seconds of the
     story instead, the voice starting at once and no chime."""
@@ -307,7 +334,15 @@ def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: in
         last = "m3"
     lead = f"start_mode=clone:start_duration={hook}:" if hook else ""
     g.append(f"[{last}]tpad={lead}stop_mode=clone:stop_duration={card}[m4]")
-    end = f"[m4][2:v]overlay=0:0:shortest=1:enable='gte(t,{hook + span_s:.3f})'"
+    ends, base = hook + span_s, "m4"
+    if face is not None:
+        # The presenter saying the outro, under the closing card's clear top square: his first frame is held
+        # until the outro starts, and his last one until the card ends.
+        g.append(f"[{face}:v]fps={fps},crop=ih:ih:(iw-ih)/2:0,scale={FACE_H}:{FACE_H},setsar=1,"
+                 f"tpad=start_mode=clone:start_duration={FACE_LEAD},setpts=PTS+{ends:.3f}/TB[fc]")
+        g.append(f"[m4][fc]overlay=0:0:eof_action=repeat:enable='gte(t,{ends:.3f})'[m4f]")
+        base = "m4f"
+    end = f"[{base}][2:v]overlay=0:0:shortest=1:enable='gte(t,{ends:.3f})'"
     # The voice is levelled on its own, then the rest is laid under it at fixed levels: levelling the mix
     # made the voice dip after the chime. `bed` = (input index, gain in dB) of our generated music, which
     # carries the script's pauses (W46-en: a Short went silent for 2 s twice; the edit it is cut from has
@@ -331,7 +366,7 @@ def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: in
         g.append(f"{end},format=yuv420p[v]")
     if outro is not None:   # the spoken pointer to the episode, over the end card (founder 2026-11-18)
         g.append(f"[{outro[0]}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={outro[1]:.2f}dB,"
-                 f"adelay={int((hook + span_s + 0.3) * 1000)}:all=1[ou]")
+                 f"adelay={int((hook + span_s + FACE_LEAD) * 1000)}:all=1[ou]")
         mix.append("[ou]")
     if bed:
         g.append(f"[{bed[0]}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
@@ -379,7 +414,6 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
     with Renderer(W, H) as r:
         end_png = dest_dir / "end_card.png"
         ask = str((breaking or {}).get("question") or "").strip() or None
-        r.still(end_html(_show_name(cfg), (breaking or {}).get("end_text"), ask), end_png)
         hooks = hooks_for(out_dir)
         bed_wav, bed_gain = None, 0.0
         if str(cfg.get("post", {}).get("audio", {}).get("music", "generated")) == "generated":
@@ -394,6 +428,15 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
             outro_s = audio_mod.duration_of(outro_file)
             outro_gain = min(12.0, -14.0 - audio_mod.measure(outro_file)["input_i"])
         card = max(CARD_SECONDS, outro_s + 0.9)
+        # The presenter on the closing card (founder 2026-11-30): his clip saying this outro sits beside the
+        # recording (same name, .mp4), made once. Without it the card is the plain one, as before.
+        face_file = outro_file.with_suffix(".mp4")
+        with_face = bool(outro_s and s.get("face_outro", True) and face_file.exists())
+        if with_face:
+            name = str(cfg.get("publish", {}).get("host_name_en") or "Wissam Kishek")
+            r.still(end_face_html(_show_name(cfg), name, (breaking or {}).get("end_text"), ask), end_png, transparent=True)
+        else:
+            r.still(end_html(_show_name(cfg), (breaking or {}).get("end_text"), ask), end_png)
         chime = dest_dir / "hook_chime.wav"
         if hooks:
             from pipeline.post.audio import accent
@@ -457,10 +500,12 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                         "-loop", "1", "-i", str(title_png), "-loop", "1", "-i", str(end_png), *extra,
                         *(["-stream_loop", "-1", "-i", str(bed_wav)] if bed_wav else []),
                         *(["-i", str(outro_file)] if outro_s else []),
+                        *(["-i", str(face_file)] if with_face else []),
                         "-filter_complex", filter_graph(span_s, mid_y, sub, _font(), fps, lead,
                                                         (5 if extra else 3, bed_gain) if bed_wav else None, voice_gain,
                                                         card, ((5 if extra else 3) + (1 if bed_wav else 0), outro_gain) if outro_s else None,
-                                                        over_s),
+                                                        over_s,
+                                                        ((5 if extra else 3) + (1 if bed_wav else 0) + 1) if with_face else None),
                         "-map", "[v]", "-map", "[a]", "-t", f"{lead + span_s + card:.3f}",
                         # veryfast crf 17 ≈ medium crf 19 in picture quality, at a quarter of the CPU (2026-11-21)
                         "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(fps),
