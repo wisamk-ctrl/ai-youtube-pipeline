@@ -92,7 +92,7 @@ In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation fr
 
 [Pause]
 
-Saudi Arabia works differently, and its rules are moving. According to King and Spalding, a law firm, the Personal Data Protection Law allows transfers abroad under conditions.
+Saudi Arabia works differently, and its rules are moving. [Pause] According to King and Spalding, a law firm, the Personal Data Protection Law allows transfers abroad under conditions.
 
 A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests. The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. King and Spalding says SDAIA has not yet published its list of adequate countries.
 
@@ -150,7 +150,7 @@ A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based 
 
 [Pause]
 
-Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. It says the data is stored and processed in the UAE "under normal operations". Our sources do not confirm that it has gone live.
+Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause] It says the data is stored and processed in the UAE "under normal operations". Our sources do not confirm that it has gone live.
 
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
 
@@ -178,7 +178,7 @@ In August 2022, AWS added a UAE region and Microsoft opened one in Qatar.
 
 DatacenterDynamics, a trade publication, reports Google launched regions in Doha and in Dammam, Saudi Arabia, in 2023.
 
-Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai.
+Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai. So a Gulf buyer already has several choices of where data is stored. Where the AI itself runs is the harder question.
 
 [Pause]
 

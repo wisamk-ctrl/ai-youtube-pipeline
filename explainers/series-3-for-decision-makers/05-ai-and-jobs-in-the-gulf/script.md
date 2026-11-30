@@ -182,7 +182,7 @@ Dubai's One Million Prompters launched in May 2024. [Pause] The goal is one mill
 
 [Pause]
 
-From the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12.
+According to The National, a UAE newspaper, from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12.
 
 [Pause]
 

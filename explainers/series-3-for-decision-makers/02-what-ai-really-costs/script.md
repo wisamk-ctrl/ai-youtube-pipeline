@@ -66,7 +66,7 @@ Now the part of the bill that sits below the waterline.
 
 [On-Screen Text: Above the waterline: licence · Below: data, integration, security, monitoring, people]
 
-Start with data. In a 2024 Gartner survey of data leaders, [Pause] 63 per cent did not have, or weren't sure they had, the right data practices for AI. In early 2025, Gartner predicted that through 2026, organisations would abandon 60 per cent of AI projects lacking AI-ready data. [Pause] And Gartner says getting data ready is "not one and done." It needs ongoing investment. In our fleet, data is the road network. Without roads, the car goes nowhere.
+Start with data. In a 2024 Gartner survey of data leaders, [Pause] 63 per cent did not have, or weren't sure they had, the right data practices for AI. In early 2025, Gartner made a prediction about AI projects without AI-ready data. [Pause] It said organisations would abandon 60 per cent of them through 2026. [Pause] And Gartner says getting data ready is "not one and done." It needs ongoing investment. In our fleet, data is the road network. Without roads, the car goes nowhere.
 
 [Pause]
 
@@ -104,7 +104,7 @@ Redesigning work matters too. McKinsey calls about 6 per cent of its respondents
 
 [On-Screen Text: Abu Dhabi digital strategy: AED13 billion · Saudi SAMAI: 1 million citizens]
 
-Our region offers some public examples. Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027. [Pause] It is backed by 13 billion dirhams. In September 2025, it said over 95 per cent of Abu Dhabi's more than 30,000 government employees had completed AI training, and every government entity had a Chief Data and AI Officer.
+Our region offers some public examples. Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027. [Pause] It is backed by 13 billion dirhams. Abu Dhabi has more than 30,000 government employees. [Pause] In September 2025, it said over 95 per cent of them had completed AI training, and every government entity had a Chief Data and AI Officer.
 
 [Pause]
 
@@ -124,9 +124,9 @@ Finally, what the surveys say about money lost and money made.
 
 [On-Screen Text: Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025) · over 40% of agentic AI projects canceled (by end-2027)]
 
-In 2024, Gartner predicted [Pause] at least 30 per cent of generative AI projects would be abandoned after the proof of concept by the end of 2025. That is the small trial run. It cited poor data, weak risk controls, rising costs or unclear value. In 2025, Gartner made a second prediction. [Pause] Over 40 per cent of agentic AI projects would be cancelled by the end of 2027.
+In 2024, Gartner made a prediction about generative AI projects. [Pause] By the end of 2025, it said, at least 30 per cent would be abandoned after the proof of concept. That is the small trial run. It cited poor data, weak risk controls, rising costs or unclear value. In 2025, Gartner made a second prediction. [Pause] Over 40 per cent of agentic AI projects would be cancelled by the end of 2027.
 
-In January 2026, Gartner also predicted that by 2030, AI customer service will cost [Pause] more than 3 dollars per resolved case. It says that is higher than many offshore human agents. Its reasons include rising data-centre costs and vendors moving "from subsidized growth to profitability."
+In January 2026, Gartner also looked ahead to 2030. [Pause] It predicted AI customer service will then cost more than 3 dollars per resolved case. It says that is higher than many offshore human agents. Its reasons include rising data-centre costs and vendors moving "from subsidized growth to profitability."
 
 And the returns? McKinsey's 2026 survey found [Pause] 37 per cent see at least some impact on operating profit from AI. In 2025, BCG found only [Pause] 5 per cent of companies achieved AI value at scale. IDC found [Pause] only 15 per cent had seen a return on their AI investment of more than 100 per cent.
 

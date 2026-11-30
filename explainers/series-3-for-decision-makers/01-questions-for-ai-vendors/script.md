@@ -24,7 +24,7 @@ A demo shows you the best case. A contract decides what happens on a bad day. Re
 
 [Pause]
 
-NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023. NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause] A Generative AI Profile followed in July 2024.
+NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023. NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause] In July 2024, it added a profile for generative AI, the kind that writes text and images.
 
 [On-Screen Text: ISO/IEC 42001, December 2023]
 
@@ -106,7 +106,7 @@ The vendor's own wording matters here. Asked whether inference residency keeps a
 
 [Pause]
 
-Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date. Microsoft says data stays in the country "under normal operations". That wording covers normal operations.
+Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date. Microsoft says data stays in the country "under normal operations".
 
 [Pause]
 
