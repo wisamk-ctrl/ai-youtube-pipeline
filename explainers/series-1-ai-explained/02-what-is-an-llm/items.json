@@ -1,0 +1,227 @@
+[
+  {
+    "id": "02-what-is-an-llm-01",
+    "title": "Understanding and counting tokens",
+    "source": "OpenAI Help Center",
+    "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+    "published": "",
+    "summary": "OpenAI says tokens are the units its models use to process text; a token can be a character, part of a word, a whole word, or punctuation. A token count is not the same as a word count and varies by model, encoding and language. For English text, 1 token is approximately 4 characters, approximately three-quarters of a word, and 100 tokens are approximately 75 words; other languages can have different relationships. Input tokens are those supplied in a request, output tokens are those the model generates; reasoning tokens are not visible as answer text but count toward output usage and are billed as output tokens. Page marked 'Updated: 24 days ago' when fetched on 2026-11-30.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-02",
+    "title": "Understand and count tokens (Gemini API)",
+    "source": "Google AI for Developers",
+    "url": "https://ai.google.dev/gemini-api/docs/tokens",
+    "published": "",
+    "summary": "Google says that for Gemini models a token is equivalent to about 4 characters, and 100 tokens is equal to about 60-80 English words. Tokens can be single characters like 'z' or whole words like 'cat'; long words are broken into several tokens. The set of all tokens a model uses is called the vocabulary, and splitting text into tokens is called tokenization. When billing is enabled, the cost of a Gemini API call is determined in part by the number of input and output tokens. All input and output is tokenized, including images and other non-text modalities.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-03",
+    "title": "Context windows",
+    "source": "Anthropic (Claude API docs)",
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+    "published": "",
+    "summary": "Anthropic defines the context window as all the text a language model can reference when generating a response, including the response itself; it is different from the training data and represents a 'working memory' for the model. A larger window handles longer prompts, but more context isn't automatically better: as token count grows, accuracy and recall degrade, which Anthropic calls 'context rot'. Everything in the request counts toward the window: system prompt, messages, tool results, images, documents and the generated output. As fetched on 2026-11-30, several current Claude models have a 1M-token context window and other Claude models 200k; a single request to a 1M-token model can generate up to 128k output tokens.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-04",
+    "title": "Pricing (Claude API docs)",
+    "source": "Anthropic",
+    "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+    "published": "",
+    "summary": "Anthropic lists prices in USD per million tokens (MTok), with separate input and output prices. As fetched on 2026-11-30: Claude Haiku 4.5 is $1/MTok input and $5/MTok output; Claude Sonnet 4.6 is $3 input and $15 output; Claude Opus 4.1 is $15 input and $75 output. Prompt caching: a 5-minute cache write costs 1.25x the base input price, a 1-hour write 2x, and a cache read 0.1x the base input price on most models. Anthropic says Claude 4.7 and later models use a newer tokenizer that produces approximately 30% more tokens for the same text. For Claude 4.6 and later, US-only inference applies a 1.1x pricing multiplier.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-05",
+    "title": "Pricing (API / business)",
+    "source": "OpenAI",
+    "url": "https://openai.com/api/pricing/",
+    "published": "",
+    "summary": "As fetched on 2026-11-30, OpenAI lists per-1M-token prices: GPT-6.2 Astra (its 'most capable model') $8.00 input, $0.40 cached input, $40.00 output; GPT-6.2 Sol $2.00 input, $10.00 output; GPT-6.1 Terra $1.00 input, $5.00 output; GPT-6 Luna ('most efficient model for focused, high-volume tasks') $0.10 input, $0.01 cached input, $0.50 output. Prices reflect standard processing rates for context lengths under 272K. Data residency, Scale Tier and Reserved Capacity are offered via sales.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-06",
+    "title": "Gemini Developer API pricing",
+    "source": "Google AI for Developers",
+    "url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "published": "",
+    "summary": "Google's paid tier offers context caching and a Batch API with '50% cost reduction'. For Gemini 4 Argon (its flagship reasoning model), standard paid-tier input is $2.00 per 1M tokens through November 30, 2026 and $4.00 starting December 1, 2026; output (including thinking tokens) is $10.00 through November 30, 2026 and $20.00 from December 1, 2026. Batch prices for the same model are $1.00 input and $5.00 output through November 30, 2026, then $2.00 and $10.00. Page fetched 2026-11-30.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-07",
+    "title": "LLMs: What's a large language model? (Machine Learning Crash Course)",
+    "source": "Google for Developers",
+    "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+    "published": "2026-01-02",
+    "summary": "Google's course says LLMs predict a token or sequence of tokens, and a token can be a word, a subword or a single character. Training uses an enormous amount of text: the model learns by predicting tokens that have been hidden, and the errors guide updates to its parameter values; it gradually learns patterns and structures. Google describes LLMs as 'essentially autocomplete mechanisms that can automatically predict (complete) thousands of tokens', generating probabilities for possible responses. Transformers contain hundreds of billions or even trillions of parameters, and research shows Transformers with more parameters consistently outperform those with fewer. Listed problems: LLMs hallucinate, consume enormous computational resources and electricity, and can exhibit bias. Last updated 2026-01-02.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-08",
+    "title": "Attention Is All You Need (arXiv:1706.03762)",
+    "source": "arXiv (Vaswani et al.)",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "published": "2017-06-12",
+    "summary": "The paper proposes 'a new simple network architecture, the Transformer, based solely on attention mechanisms', dispensing with recurrence and convolutions. The authors say these models are superior in quality on two machine translation tasks while being more parallelizable and requiring significantly less time to train. Their English-to-French model was trained for 3.5 days on eight GPUs. Submitted 12 June 2017.",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-09",
+    "title": "Language Models are Few-Shot Learners (GPT-3, arXiv:2005.14165)",
+    "source": "arXiv (Brown et al.)",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "published": "2020-05-28",
+    "summary": "The paper introduces GPT-3, an autoregressive language model with 175 billion parameters, '10x more than any previous non-sparse language model'. It shows that scaling up language models greatly improves task-agnostic, few-shot performance, with tasks specified purely via text interaction and no fine-tuning. The authors also note GPT-3 can generate news articles that human evaluators have difficulty distinguishing from human-written ones. Submitted 28 May 2020.",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-10",
+    "title": "Training Compute-Optimal Large Language Models (Chinchilla, arXiv:2203.15556)",
+    "source": "arXiv (Hoffmann et al.)",
+    "url": "https://arxiv.org/abs/2203.15556",
+    "published": "2022-03-29",
+    "summary": "The authors find that large language models of the time were 'significantly undertrained'. Training over 400 models from 70 million to over 16 billion parameters on 5 to 500 billion tokens, they conclude model size and training tokens should be scaled equally: for every doubling of model size, training tokens should also double. Their 70B-parameter model Chinchilla, using the same compute as Gopher but 4x more data, uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B) and Megatron-Turing NLG (530B). Chinchilla also uses substantially less compute for fine-tuning and inference.",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-11",
+    "title": "Introducing Meta Llama 3",
+    "source": "Meta AI",
+    "url": "https://ai.meta.com/blog/meta-llama-3/",
+    "published": "2024-04-18",
+    "summary": "Meta released Llama 3 models with 8B and 70B parameters, and said its largest models were over 400B parameters and still training. Llama 3 uses a tokenizer with a vocabulary of 128K tokens that 'encodes language much more efficiently'. It is pretrained on over 15T tokens from publicly available sources, seven times more than Llama 2; over 5% is non-English data covering over 30 languages, and Meta did not expect the same performance in those languages as in English. Meta says the Chinchilla-optimal training amount for an 8B model is about 200B tokens, yet performance kept improving after two orders of magnitude more data; both models improved log-linearly up to 15T tokens.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-12",
+    "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone (arXiv:2404.14219)",
+    "source": "arXiv (Abdin et al.)",
+    "url": "https://arxiv.org/abs/2404.14219",
+    "published": "2024-04-22",
+    "summary": "The authors introduce phi-3-mini, a 3.8 billion parameter model trained on 3.3 trillion tokens whose performance, by academic benchmarks and internal testing, 'rivals that of models such as Mixtral 8x7B and GPT-3.5' (69% on MMLU), 'despite being small enough to be deployed on a phone'. Its training data is heavily filtered public web data and synthetic data. The phi-3.5-MoE model is 16 x 3.8B with 6.6 billion active parameters. First submitted 22 April 2024, revised 30 August 2024.",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-13",
+    "title": "Introducing Gemma 3: The most capable model you can run on a single GPU or TPU",
+    "source": "Google (The Keyword blog)",
+    "url": "https://blog.google/technology/developers/gemma-3/",
+    "published": "2025-03-12",
+    "summary": "Google says Gemma 3 open models come in 1B, 4B, 12B and 27B sizes and are designed to run fast directly on devices, from phones and laptops to workstations. Google says Gemma 3 outperformed Llama3-405B, DeepSeek-V3 and o3-mini in preliminary human preference evaluations on LMArena, and that the 27B model needs a single GPU where others need up to 32 (estimated NVIDIA H100s). It has a 128k-token context window, pretrained support for over 140 languages, and official quantized versions that reduce model size and compute while maintaining high accuracy.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-14",
+    "title": "DeepSeek-V3 Technical Report (arXiv:2412.19437)",
+    "source": "DeepSeek-AI, arXiv",
+    "url": "https://arxiv.org/abs/2412.19437",
+    "published": "2024-12-27",
+    "summary": "DeepSeek-V3 is a Mixture-of-Experts (MoE) language model with 671B total parameters, of which 37B are activated for each token. It was pre-trained on 14.8 trillion tokens. The authors say its full training required 2.788M H800 GPU hours and that it achieves performance comparable to leading closed-source models. Submitted 27 December 2024, revised 18 February 2025.",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-15",
+    "title": "Language Model Tokenizers Introduce Unfairness Between Languages (arXiv:2305.15425)",
+    "source": "arXiv (Petrov et al.), NeurIPS 2023",
+    "url": "https://arxiv.org/abs/2305.15425",
+    "published": "2023-05-17",
+    "summary": "The paper shows the same text translated into different languages can have drastically different tokenization lengths, 'with differences up to 15 times in some cases', even for tokenizers trained for multilingual support. The authors say this causes unfair treatment of some language communities in the cost of accessing commercial language services, processing time and latency, and how much content fits in the model's context. They argue future models should use multilingually fair tokenizers. Published at NeurIPS 2023.",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-16",
+    "title": "Jais and Jais-chat: Arabic-Centric Foundation and Instruction-Tuned Open Generative LLMs (arXiv:2308.16149)",
+    "source": "arXiv (Sengupta et al.)",
+    "url": "https://arxiv.org/abs/2308.16149",
+    "published": "2023-08-30",
+    "summary": "The paper introduces Jais and Jais-chat, Arabic-centric open generative LLMs based on the GPT-3 decoder-only architecture, pretrained on a mixture of Arabic and English text plus code. With 13 billion parameters, the authors say they show better knowledge and reasoning in Arabic than any existing open Arabic and multilingual models by a sizable margin, and are competitive in English with English-centric open models of similar size despite training on much less English data. (Series 2 episode 1 covers Jais in depth.)",
+    "source_type": "paper"
+  },
+  {
+    "id": "02-what-is-an-llm-17",
+    "title": "Falcon 3: UAE's Technology Innovation Institute Launches World's most Powerful Small AI Models that can also be run on Light Infrastructures, including Laptops",
+    "source": "Technology Innovation Institute (TII), Abu Dhabi",
+    "url": "https://tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models",
+    "published": "2024-12-17",
+    "summary": "TII, under Abu Dhabi's Advanced Technology Research Council, released Falcon 3 open-source models in four sizes: 1B, 3B, 7B and 10B. TII says they can operate efficiently on light infrastructure including laptops and rank among the top models that run on a single GPU. Falcon 3 was trained on 14 trillion tokens, more than double its predecessor's 5.5 trillion. TII says Falcon 3-10B outperformed all models under 13 billion parameters on Hugging Face's leaderboard at release, and that quantized versions are available.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-18",
+    "title": "Saudi Aramco introduces world's first industrial AI model",
+    "source": "Gulf News",
+    "url": "https://gulfnews.com/business/markets/saudi-aramco-introduces-worlds-first-industrial-ai-model-1.1709801947071",
+    "published": "2024-03-07",
+    "summary": "Gulf News reports Saudi Aramco launched 'Aramco Metabrain AI', described as the industrial sector's first generative AI model, at the LEAP tech event in Riyadh. The model has 250 billion parameters and was trained on 7 trillion data points gathered over the company's 90-year history. Aramco planned a version with 1 trillion parameters by the end of 2024. CEO Amin Nasser: 'tasks that used to consume hours can now be completed in seconds'.",
+    "source_type": "press"
+  },
+  {
+    "id": "02-what-is-an-llm-19",
+    "title": "Aramco launches world's first industrial AI model",
+    "source": "AGBI (Arabian Gulf Business Insight)",
+    "url": "https://agbi.com/ai/2024/03/aramco-launches-world-first-industrial-ai-model",
+    "published": "2024-03-06",
+    "summary": "AGBI reports the Aramco Metabrain AI has 250 billion parameters, 'or learnable variables, which it adjusts during training to make predictions or generate outputs', trained on 7 trillion data points from the company's 90-year history. It was announced on the first day of LEAP in Riyadh. Aramco announced plans for a 1 trillion parameter version by the end of that year.",
+    "source_type": "press"
+  },
+  {
+    "id": "02-what-is-an-llm-20",
+    "title": "InkubaLM: A Small Language Model for Low-Resource African Languages",
+    "source": "Lelapa AI",
+    "url": "http://lelapa.ai/blog/inkubalm-small-language-model",
+    "published": "2024-10-25",
+    "summary": "Lelapa AI introduced InkubaLM-0.4B, a 400-million parameter model trained from scratch on 2.4 billion tokens, including 1.9 billion tokens in five African languages (isiZulu, Yoruba, Hausa, Swahili, isiXhosa) plus English and French. Lelapa says it is the smallest model, trained on the least data, of those it compared, yet outperformed SmolLM-1.7B and LLaMA 3-8B on average on AfriXNLI in zero-shot evaluation; larger models such as Gemma-7B and LLaMA 3-8B did better on AfriMMLU. It can run on CPUs and laptops.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-21",
+    "title": "Africa's First Multilingual Small Language Model (SLM) Gets Even Smaller",
+    "source": "Lelapa AI",
+    "url": "https://lelapa.ai/blog/africas-first-slm-gets-even-smaller",
+    "published": "2025-06-04",
+    "summary": "Lelapa AI says InkubaLM was reduced in size by up to 75% while preserving performance through the Buzuzu-Mavi Challenge run with Zindi, which drew over 490 participants from 61 countries. The second-place entrant reduced the model to 40M parameters. Lelapa argues efficient models are more practical where devices are constrained, connectivity is inconsistent and cloud access limited, citing farmers, students on budget smartphones, call centres and medical facilities.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-22",
+    "title": "TURKCELL/Turkcell-LLM-7b-v1 model card",
+    "source": "Turkcell (Hugging Face)",
+    "url": "https://huggingface.co/TURKCELL/Turkcell-LLM-7b-v1",
+    "published": "",
+    "summary": "Turkcell's model card describes Turkcell-LLM-7b-v1 as an extended version of a Mistral 7B-based LLM for Turkish, trained on a cleaned Turkish raw dataset of 5 billion tokens and then fine-tuned on Turkish instruction sets. Its tokenizer was 'specifically extended for Turkish'. No publication date on the card.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-23",
+    "title": "Trendyol LLM-8B-T1 model card",
+    "source": "Trendyol (Hugging Face)",
+    "url": "https://huggingface.co/Trendyol/Trendyol-LLM-8B-T1/raw/main/README.md",
+    "published": "",
+    "summary": "Turkish e-commerce company Trendyol describes Trendyol LLM-8B-T1 as an 8-billion-parameter chat model built on Qwen 3-8B using large-scale Turkish e-commerce datasets, aimed at reasoning in Turkish while preserving English. Listed uses include summarisation, review classification and attribute extraction for catalogue enrichment; context length up to 32k tokens; Apache-2.0 licence. The card says the model is 'primarily designed to predict the next token' and may produce inaccurate information. Citation year 2025.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-24",
+    "title": "Emirates NBD Becomes First MENA Bank to Harness OpenAI's Sovereign AI Infrastructure for customers in the UAE",
+    "source": "Emirates NBD",
+    "url": "https://emiratesnbd.com/en/media-center/emirates-nbd-becomes-first-mena-bank-to-harness",
+    "published": "2026-10-19",
+    "summary": "On 19 October 2026, Emirates NBD and OpenAI announced an enterprise collaboration that the bank says makes it the first bank in MENA to deploy OpenAI's GPT models using in-country inference infrastructure in the UAE. The bank will use the models for customer engagement across digital channels, risk and compliance analytics, automating knowledge-intensive workflows and employee productivity, and will connect them to its internal systems, APIs and enterprise data. The release says in-country inference supports local expectations on data residency, privacy and operational resilience.",
+    "source_type": "primary"
+  },
+  {
+    "id": "02-what-is-an-llm-25",
+    "title": "OpenAI deepens Abu Dhabi foothold as Sam Altman inks deals spanning energy, government and investment",
+    "source": "CNBC",
+    "url": "https://www.cnbc.com/2026/11/02/openai-abu-dhabi-ai-deals.html",
+    "published": "2026-11-02",
+    "summary": "CNBC reports OpenAI signed four agreements with Abu Dhabi entities, citing the Abu Dhabi Media Office. ADNOC, G42 and OpenAI agreed to deploy OpenAI frontier technology across ADNOC's operations; Mubadala, Inception42 and OpenAI agreed to apply AI to investment analysis; the Abu Dhabi Government announced an initiative with OpenAI to translate government policies and regulations into machine-readable form; and Inception42 and OpenAI signed a five-year agreement for frontier AI adoption across government, enterprise and education.",
+    "source_type": "press"
+  }
+]
