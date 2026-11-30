@@ -1,0 +1,227 @@
+[
+  {
+    "id": "04-open-vs-closed-models-01",
+    "title": "The Open Source AI Definition 1.0",
+    "source": "Open Source Initiative (OSI)",
+    "url": "https://opensource.org/ai/open-source-ai-definition",
+    "published": "2024-10-28",
+    "summary": "The OSI says an Open Source AI must grant the freedoms to use the system for any purpose without asking permission, to study how it works, to modify it for any purpose, and to share it with or without modifications. The 'preferred form to make modifications' must include three elements: Data Information (detailed enough that a skilled person can build a substantially equivalent system), the complete Code used to train and run the system, and the Parameters (weights). It defines AI weights as 'the set of learned parameters that overlay the model architecture to produce an output from a given input'. 'Open Source models' and 'Open Source weights' must include the data information and code used to derive those parameters.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-02",
+    "title": "Meta's LLaMa license is still not Open Source",
+    "source": "Open Source Initiative (OSI)",
+    "url": "https://opensource.org/blog/metas-llama-license-is-still-not-open-source",
+    "published": "2025-02-18",
+    "summary": "The OSI says Llama 3.x 'is still not Open Source' and that Meta's community licences 'continue to fail the Open Source Definition'. Citing the Free Software Foundation, it says the Llama 3.1 Community Licence fails the freedom to use the model for any purpose, discriminates against users, and restricts fields of endeavour. It says newer Llama licences add restrictions 'like excluding any persons in the European Union from using the model'. This is the OSI's stated opinion; it calls Meta's use of the term 'open washing'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-03",
+    "title": "Apache License, Version 2.0",
+    "source": "Apache Software Foundation",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "published": "2004-01-01",
+    "summary": "The Apache License 2.0 dates from January 2004. Each contributor grants 'a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license' to reproduce, prepare derivative works of, publicly display, sublicense and distribute the work, plus a patent licence that ends for anyone who sues claiming the work infringes a patent. Redistributors must include a copy of the licence and mark changed files. The work is provided 'AS IS', without warranties, and the licence grants no trademark rights.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-04",
+    "title": "Llama 3.1 Community License Agreement",
+    "source": "Meta",
+    "url": "https://www.llama.com/llama3_1/license/",
+    "published": "2024-07-23",
+    "summary": "Meta grants a 'non-exclusive, worldwide, non-transferable and royalty-free limited license' to use, copy, modify and create derivative works of the Llama 3.1 materials. Distributors must display 'Built with Llama', and any AI model built with Llama materials or outputs and then distributed must include 'Llama' at the start of its name. If a licensee's products had more than 700 million monthly active users in the preceding calendar month on the release date, it must request a licence from Meta, 'which Meta may grant to you in its sole discretion'. Use must follow Meta's Acceptable Use Policy; the agreement is governed by California law, and Meta may terminate it on breach.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-05",
+    "title": "Gemma Terms of Use",
+    "source": "Google",
+    "url": "https://gemma.ai/resources/terms/",
+    "published": "2026-04-01",
+    "summary": "Google's Gemma Terms of Use (last modified 1 April 2026) cover Gemma 1, 2, 3 and related models; Gemma 4 has a separate licence. Anyone distributing Gemma or 'Model Derivatives' must pass on the use restrictions of the Gemma Prohibited Use Policy as enforceable terms. Model Derivatives include modifications and models trained by transferring patterns from Gemma, including distillation using Gemma outputs; outputs themselves are not derivatives. Google 'claims no rights in Outputs' and 'reserves the right to restrict (remotely or otherwise) usage' it reasonably believes violates the terms.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-06",
+    "title": "Under which license are Mistral's open models available?",
+    "source": "Mistral AI Help Center",
+    "url": "https://help.mistral.ai/en/articles/347393-under-which-license-are-mistral-s-open-models-available",
+    "published": "2026-08-12",
+    "summary": "Mistral says most of its open-source models are released under Apache 2.0, which lets you use the models for any purpose, distribute them, modify them and share modified versions. Certain models use a modified MIT licence with the same permissions except that companies with monthly revenue exceeding $20M USD must obtain a commercial licence or use the models via Mistral Studio. Mistral says licensing terms are documented in each model card.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-07",
+    "title": "Cohere Labs Command R+ 08-2024 model card",
+    "source": "Cohere Labs / Hugging Face",
+    "url": "https://huggingface.co/CohereLabs/c4ai-command-r-plus-08-2024",
+    "published": "",
+    "summary": "Cohere Labs describes Command R+ 08-2024 as 'an open weights research release' of a 104 billion parameter model. The licence is CC-BY-NC (Creative Commons, non-commercial) and also requires adhering to Cohere Lab's Acceptable Use Policy. The model was trained on 23 languages, including Arabic, Turkish, Persian and Hebrew, and evaluated on 10, including Arabic.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-08",
+    "title": "gpt-oss-120b model card",
+    "source": "OpenAI / Hugging Face",
+    "url": "https://huggingface.co/openai/gpt-oss-120b",
+    "published": "2025-08-07",
+    "summary": "OpenAI calls gpt-oss its 'open-weight models'. gpt-oss-120b has 117B parameters with 5.1B active and fits into a single 80GB GPU such as an NVIDIA H100 or AMD MI300X; gpt-oss-20b has 21B parameters with 3.6B active and targets lower latency and local use. Both are released under the Apache 2.0 licence, which OpenAI describes as 'ideal for experimentation, customization, and commercial deployment', and both can be fine-tuned.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-09",
+    "title": "Dual-Use Foundation Models with Widely Available Model Weights Report",
+    "source": "US National Telecommunications and Information Administration (NTIA)",
+    "url": "https://ntia.gov/programs-and-initiatives/artificial-intelligence/open-model-weights-report",
+    "published": "2024-07-30",
+    "summary": "NTIA's July 30, 2024 report says open foundation models diversify who can take part in AI development, 'decentralize AI market control from a few large AI developers', and 'enable users to leverage models without sharing data with third parties, increasing confidentiality and data protection'. It also says making certain weights widely available could create risks through misuse, failures of oversight or unclear accountability. NTIA received 332 public comments. It concluded that current evidence was not sufficient to decide that restrictions on open-weight models are warranted, and recommended monitoring risks instead.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-open-vs-closed-models-10",
+    "title": "Business data privacy, security, and compliance",
+    "source": "OpenAI",
+    "url": "https://openai.com/business-data/",
+    "published": "",
+    "summary": "OpenAI says that by default it does not use data from ChatGPT Enterprise, Business, Edu and its API platform, inputs or outputs, to train its models; customers can opt in. Data is encrypted with AES-256 at rest and TLS 1.2 or higher in transit, and Enterprise Key Management lets customers control their own keys. Qualifying organisations can configure retention, including zero data retention on the API. Eligible customers can store content at rest in ten regions including the UAE; in-region GPU inference is offered in the U.S. or Europe.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-11",
+    "title": "Expanding data residency access to business customers worldwide",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/expanding-data-residency-access-to-business-customers-worldwide/",
+    "published": "2025-11-25",
+    "summary": "On November 25, 2025 OpenAI said it has over 1 million business customers directly using OpenAI. Data residency is available in Europe, the UK, the US, Canada, Japan, South Korea, Singapore, India, Australia and the United Arab Emirates. With data residency, eligible customers' content is stored at rest in-region.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-12",
+    "title": "Pickle Scanning (Hub documentation)",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/docs/hub/en/security-pickle",
+    "published": "",
+    "summary": "Hugging Face says pickle is the default format for PyTorch model weights and that 'there are dangerous arbitrary code execution attacks that can be perpetrated when you load a pickle file'. It suggests loading models from users and organisations you trust and relying on signed commits. The Hub scans every pushed file with ClamAV and a pickle import scan, but says this 'is not 100% foolproof' and that checking safety is the user's responsibility. It points to safetensors as a safer weight format.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-13",
+    "title": "How does the AI Act apply to general-purpose AI models released as open-source?",
+    "source": "European Commission, AI Act Service Desk",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/how-does-ai-act-apply-general-purpose-ai-models-released-open-source",
+    "published": "",
+    "summary": "Under the EU AI Act (Articles 53(2), 54(6)), providers of general-purpose AI models released as open source may be exempt from some documentation duties and from appointing an EU representative. The exemption requires a free and open-source licence allowing access, use, modification and distribution 'without monetisation', and public parameters including weights, architecture and usage information. It does not apply to models with systemic risk, and open-source providers must still have a copyright policy and publish a training-data summary.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-open-vs-closed-models-14",
+    "title": "Falcon-40B model card",
+    "source": "Technology Innovation Institute (TII) / Hugging Face",
+    "url": "https://huggingface.co/tiiuae/falcon-40b",
+    "published": "2023-06-20",
+    "summary": "Falcon-40B is a 40B-parameter model built by TII in Abu Dhabi and trained on 1,000B tokens of RefinedWeb plus curated corpora. TII says it is available 'under a permissive Apache 2.0 license allowing for commercial use, without any royalties or restrictions'. It was trained on 384 A100 40GB GPUs on AWS SageMaker, mostly in English, German, Spanish and French.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-15",
+    "title": "Falcon 3: UAE's Technology Innovation Institute launches world's most powerful small AI models",
+    "source": "Advanced Technology Research Council (ATRC), Abu Dhabi",
+    "url": "https://www.atrc.gov.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models",
+    "published": "2024-12-17",
+    "summary": "On 17 December 2024 TII released Falcon 3 in four sizes (1B, 3B, 7B, 10B), trained on 14 trillion tokens and able to run on light infrastructure including laptops. TII says it ranked first on Hugging Face's LLM leaderboard on release among similar-size models. Falcon 3 is licensed under the TII Falcon License, which ATRC describes as 'the permissive Apache 2.0-based software license that includes an acceptable use policy'.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-open-vs-closed-models-16",
+    "title": "Falcon 3 TII Falcon License (terms and conditions)",
+    "source": "Technology Innovation Institute (TII)",
+    "url": "https://falconllm.tii.ae/falcon3/falcon-3-terms-and-conditions.html",
+    "published": "2024-12-01",
+    "summary": "The TII Falcon License (December 2024) says it is 'in part, based on the Apache License Version 2.0 ... with a series of modifications'. The copyright and patent licences are royalty free. Use of the model or any derivative 'must comply with the Acceptable Use Policy at all times', redistributors must include those use restrictions as enforceable terms, and TII says the Acceptable Use Policy 'may be updated from time to time', so users should monitor it.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-17",
+    "title": "jais-13b-chat model card",
+    "source": "Inception / MBZUAI / Cerebras, Hugging Face",
+    "url": "https://huggingface.co/inceptionai/jais-13b-chat",
+    "published": "",
+    "summary": "Jais-13b-chat is a 13 billion parameter bilingual Arabic-English model developed by Inception, Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) and Cerebras Systems, licensed under Apache 2.0. Its base model was trained on 116 billion Arabic tokens and 279 billion English tokens. The card lists 'Commercial Use' among intended uses, including businesses targeting Arabic-speaking audiences. The card gives the chat fine-tuning set as 4 million Arabic and 6 million English prompt-response pairs in one place, and 3.8M and 5.9M in another.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-18",
+    "title": "SDAIA lists ALLaM 7B Arabic Language Model on Hugging Face",
+    "source": "Saudi Press Agency (SPA)",
+    "url": "https://www.spa.gov.sa/en/N2276379",
+    "published": "2025-03-06",
+    "summary": "On March 6, 2025 the Saudi Data and Artificial Intelligence Authority (SDAIA) listed its 7-billion-parameter Arabic model ALLaM on Hugging Face for developers and researchers worldwide. SPA says ALLaM was first integrated into IBM's Watsonx, then launched on Microsoft Azure, and at LEAP25 Qualcomm announced its availability on Qualcomm AI Cloud. SDAIA describes it as one of the leading generative models for Arabic.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-open-vs-closed-models-19",
+    "title": "MBZUAI and G42 Launch K2 Think: A Leading Open-Source System for Advanced AI Reasoning",
+    "source": "MBZUAI (via PR Newswire)",
+    "url": "https://www.prnewswire.com/news-releases/mbzuai-and-g42-launch-k2-think-a-leading-open-source-system-for-advanced-ai-reasoning-302551074.html",
+    "published": "2025-09-09",
+    "summary": "On Sept. 9, 2025 MBZUAI's Institute of Foundation Models and G42 launched K2 Think, a 32-billion-parameter reasoning system. MBZUAI says: 'Unlike most \"open\" AI models that stop at releasing weights, K2 Think is fully open source — from training data and parameter weights to software code for deployment and test-time optimization.' It says K2-65B, released in 2024, was 'the world's first fully reproducible open-source foundation model'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-20",
+    "title": "K2 Think V2: a fully sovereign reasoning model",
+    "source": "MBZUAI Institute of Foundation Models",
+    "url": "https://mbzuai.ac.ae/news-events/news/k2-think-v2-fully-sovereign-reasoning-model",
+    "published": "",
+    "summary": "MBZUAI says K2 Think V2 is a 70 billion parameter open-source reasoning model built on K2 V2 Instruct, and is '100% sovereign and open from pre-training through post-training, using only IFM-curated data'. It follows the first K2 Think release in September 2025 and K2-V2 in December 2025. The dataset and training code are published (code at github.com/LLM360/Reasoning360). MBZUAI's chart distinguishes models that are 'only open weight' from those that are 'fully open source'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-21",
+    "title": "Fanar-1-9B-Instruct model card",
+    "source": "Qatar Computing Research Institute (QCRI), HBKU / Hugging Face",
+    "url": "https://huggingface.co/QCRI/Fanar-1-9B-Instruct",
+    "published": "",
+    "summary": "Fanar-1-9B-Instruct is an Arabic-English model from QCRI at Hamad Bin Khalifa University, sponsored by Qatar's Ministry of Communications and Information Technology. It has 8.7 billion parameters, was continually pretrained from Google's gemma-2-9b on 1 trillion tokens (about 515B English, 410B Arabic, 102B code), and supports MSA plus Gulf, Levantine and Egyptian dialects. The card states the licence as Apache 2.0 and says the model is not suitable for high-stakes legal, medical or financial decisions.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-22",
+    "title": "Nigeria Launches Landmark AI Model Powered by Awarri",
+    "source": "Federal Ministry of Communications, Innovation and Digital Economy, Nigeria",
+    "url": "https://fmcide.gov.ng/nigeria-launches-landmark-ai-model-powered-by-awarri-to-advance-languages-and-ai-at-scale",
+    "published": "2025-09-21",
+    "summary": "Nigeria's ministry announced N-ATLAS, an open-source multilingual large language model powered by Awarri, on the sidelines of the 80th UN General Assembly in New York. The ministry says Nigeria has over 500 languages. Minister Dr. 'Bosun Tijani called it 'a national commitment to unity, inclusion, and global contribution'.",
+    "source_type": "government"
+  },
+  {
+    "id": "04-open-vs-closed-models-23",
+    "title": "N-ATLaS model card and Terms of Use",
+    "source": "NCAIR / Awarri Technologies, Hugging Face",
+    "url": "https://huggingface.co/NCAIR1/N-ATLaS",
+    "published": "2025-09-01",
+    "summary": "N-ATLaS-LLM is a fine-tuned version of Meta's Llama-3 8B for Hausa, Igbo, Yoruba and English, fine-tuned on over 400 million tokens of instruction data. It is released under an 'Open-Source Research and Innovation License' (effective September 2025) inspired by Apache 2.0 and MIT 'but with additional restrictions'. The terms say it is 'not an enterprise-grade or commercial system', commercial or large-scale use needs a separate agreement, use is limited to organisations with no more than 1000 active end-users, and derivatives must use the same licence.",
+    "source_type": "primary"
+  },
+  {
+    "id": "04-open-vs-closed-models-24",
+    "title": "In AI, Türkiye wants to replicate gains achieved in defense industry",
+    "source": "Daily Sabah with AA",
+    "url": "https://www.dailysabah.com/business/economy/in-ai-turkiye-wants-to-replicate-gains-achieved-in-defense-industry",
+    "published": "2026-05-26",
+    "summary": "Daily Sabah reports Türkiye is updating its national AI strategy, coordinated by the Industry and Technology Ministry. T3 AI, developed by the T3 Foundation and Baykar, entered beta testing in July 2025 and is described as an open-source model for Turkish and other languages; TÜBITAK is building another domestic Turkish model. It reports Turkcell and Google Cloud plan hyperscale data centres in Ankara, with full capacity targeted by 2028, to keep sensitive data stored and processed in the country.",
+    "source_type": "press"
+  },
+  {
+    "id": "04-open-vs-closed-models-25",
+    "title": "UAE Central Bank and Core42 to develop sovereign financial cloud infrastructure",
+    "source": "The National",
+    "url": "https://www.thenationalnews.com/business/banking/2026/02/25/uae-central-bank-and-core42-to-develop-sovereign-financial-cloud-infrastructure/",
+    "published": "2026-02-25",
+    "summary": "The National reports the Central Bank of the UAE (CBUAE) and Core42, a G42 company, will build a sovereign financial cloud services infrastructure on 'centralised, highly secure, dedicated and isolated infrastructure', which the central bank says will ensure data sovereignty and protect against cyber threats. The same week the central bank issued guidelines to licensed financial institutions on the responsible use of AI and machine learning. Core42's interim CEO said it 'allows regulated institutions to scale advanced sovereign cloud and AI capabilities without compromising national control'.",
+    "source_type": "press"
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "03-training-vs-inference-01",
+    "title": "What Is AI Inference?",
+    "source": "NVIDIA (glossary)",
+    "url": "https://www.nvidia.com/en-us/glossary/ai-inference/",
+    "published": "",
+    "summary": "NVIDIA defines inference as 'the process where a trained AI model generates new outputs by reasoning and making predictions on new data'. It describes training as the process where a model 'learns to perform a specific task by adjusting its weights based on a set of training data', and inference as 'the application of the trained model to real-world data', optimised for speed and efficiency. NVIDIA says the cost of AI inference is often measured as cost per token, and that the key challenge is balancing latency, cost and throughput. It says reasoning models 'perform multiple passes' and that, as models grow more complex, they require more compute for inference.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-02",
+    "title": "What Is AI Training? How AI Learns From Data",
+    "source": "NVIDIA (glossary)",
+    "url": "https://www.nvidia.com/en-us/glossary/ai-training/",
+    "published": "",
+    "summary": "NVIDIA says that during training a model is shown many examples, its prediction is compared with the correct answer (the difference is called the loss), and it adjusts its internal parameters, 'often millions or billions of weights', to reduce errors. Large language models learn from unstructured data 'often requiring trillions of tokens'. Pretraining 'is typically highly resource-intensive and is performed once to create a base or foundation model'; post-training is compared to 'job training' after school. NVIDIA says test-time scaling (reasoning at inference) 'can require over 100x more compute than a one-shot inference pass' and 'moves the compute burden from the training phase to the moment the question is asked'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-03",
+    "title": "Energy and AI: Energy demand from AI",
+    "source": "International Energy Agency (IEA)",
+    "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+    "published": "2025-04-10",
+    "summary": "The IEA says AI model training and deployment occur mainly in data centres, where servers account for around 60% of electricity demand and cooling from about 7% (efficient hyperscale) to over 30% (less efficient enterprise sites). Data centres used around 415 TWh in 2024, about 1.5% of global electricity, growing 12% a year over the last five years. In the Base Case consumption doubles to around 945 TWh by 2030, just under 3% of global electricity, growing about 15% a year. Electricity use in accelerated servers, mainly driven by AI, grows 30% a year versus 9% for conventional servers. Africa has the lowest data centre use per person, under 1 kWh per capita in 2024; the US has the highest at around 540 kWh.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-training-vs-inference-04",
+    "title": "Energy and AI: Executive summary",
+    "source": "International Energy Agency (IEA)",
+    "url": "https://iea.org/reports/energy-and-ai/executive-summary",
+    "published": "2025-04-10",
+    "summary": "The IEA says 'there is no AI without energy'. A typical AI-focused data centre consumes as much electricity as 100,000 households, and the largest under construction will consume 20 times as much. Global investment in data centres nearly doubled since 2022 to half a trillion dollars in 2024. Data centre electricity use is set to more than double to around 945 TWh by 2030, slightly more than Japan's total electricity consumption today, with AI the most important driver. An AI-focused data centre is 10 times more capital-intensive than an aluminium smelter.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-training-vs-inference-05",
+    "title": "Key Questions on Energy and AI: Executive summary",
+    "source": "International Energy Agency (IEA)",
+    "url": "https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+    "published": "2026-04-16",
+    "summary": "The IEA (2026) says energy use per AI task has dropped 'by at least an order of magnitude annually in recent years', and simple text queries now typically use less electricity than running a television for the same time. If all conventional internet searches were simple AI text queries, they would use less than 4 TWh a year, under 1% of data centre consumption. But video generation, reasoning and agentic tasks 'can consume hundreds or thousands of times more energy per query than simple text generation'. Data centre electricity grew 17% in 2025 and AI-focused data centre use grew 50%; the IEA projects 485 TWh in 2025 rising to 950 TWh in 2030 (about 3% of global demand). Big tech capital expenditure exceeded USD 400 billion in 2025 and is expected to jump another 75% in 2026; AI training and model use cause 'large and rapid power swings'.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-training-vs-inference-06",
+    "title": "Datacentres to create 70% more carbon emissions by 2030, IEA report warns",
+    "source": "The Guardian",
+    "url": "https://theguardian.com/world/2026/nov/19/datacentres-to-create-70-more-carbon-emissions-by-2030-iea-report-warns",
+    "published": "2026-11-19",
+    "summary": "The Guardian reports that the IEA's latest annual report says data centres will consume twice as much electricity by 2030 as today, with AI accounting for three-quarters of that growth, and that AI data centres will use an extra 350 TWh a year within four years, more than Great Britain's annual electricity use. Emissions linked to data centres are on track to rise 70% by 2030. The IEA tracked 93 large 'AI factories' by satellite; it says world data centre stock is 120 GW, with a further 120 GW to be built by the end of the decade in its base case, three-quarters of it AI data centres. Annual shipments of AI servers have climbed eighteen-fold since 2020.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-training-vs-inference-07",
+    "title": "How much energy does Google's AI use? We did the math",
+    "source": "Google Cloud blog (Amin Vahdat, Jeff Dean)",
+    "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+    "published": "2025-08-21",
+    "summary": "Google defines inference as 'the use of a trained AI model to make predictions or generate text or images'. It estimates the median Gemini Apps text prompt (May 2025 data) uses 0.24 watt-hours, emits 0.03 gCO2e and consumes 0.26 mL of water (about five drops), equivalent to watching TV for less than nine seconds. Counting only active chips would give 0.10 Wh, which Google calls an underestimate; its figure includes idle machines kept ready for traffic spikes, host CPUs and RAM, and data centre overhead. Over a 12-month period (May 2024 to May 2025) the energy of the median prompt dropped 33x and its carbon footprint 44x. Google says its data centres run at a fleet-wide average PUE of 1.09; the figures were not verified by an independent third party.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-08",
+    "title": "Good News About the Carbon Footprint of Machine Learning Training",
+    "source": "Google Research blog (David Patterson)",
+    "url": "https://research.google/blog/good-news-about-the-carbon-footprint-of-machine-learning-training",
+    "published": "",
+    "summary": "Google Research says its data shows machine learning training and inference were only 10% to 15% of Google's total energy use for each of the three years studied, 'each year split 3/5 for inference and 2/5 for training'. It says efficient model architectures can cut computation 3x to 10x, ML-optimised processors improve efficiency 2x to 5x, and cloud computing rather than on-premise reduces energy 1.4x to 2x. The underlying paper ('The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink') was accepted by IEEE Computer.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-09",
+    "title": "The 2025 AI Index Report: Research and Development",
+    "source": "Stanford HAI",
+    "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development",
+    "published": "",
+    "summary": "Stanford's AI Index says the cost of querying a model scoring the equivalent of GPT-3.5 (64.8) on the MMLU benchmark fell from $20.00 per million tokens in November 2022 to $0.07 per million tokens by October 2024 (Gemini-1.5-Flash-8B), 'a more than 280-fold reduction'. Depending on the task, LLM inference prices have fallen 9 to 900 times per year. Training compute for notable models doubles about every five months and the power required for training annually. Hardware costs drop 30% a year and energy efficiency rises 40% a year. Training emissions: GPT-3 (2020) 588 tons, GPT-4 (2023) 5,184 tons, Llama 3.1 405B (2024) 8,930 tons, versus 18 tons a year for the average American.",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-training-vs-inference-10",
+    "title": "How much does it cost to train frontier AI models?",
+    "source": "Epoch AI",
+    "url": "https://epoch.ai/publications/how-much-does-it-cost-to-train-frontier-ai-models",
+    "published": "2024-06-03",
+    "summary": "Epoch AI estimates that the amortised hardware and energy cost of the final training run of frontier models has grown 2.4x per year since 2016. For models such as GPT-4 and Gemini Ultra, hardware is 47-67% of development cost, R&D staff 29-49%, and energy only 2-6%. Gemini Ultra required an estimated 35 megawatts of power. If the trend continues, the largest training runs will cost more than a billion dollars by 2027. Renting the hardware in the cloud gives estimates around twice as high on average.",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-training-vs-inference-11",
+    "title": "Trends in AI",
+    "source": "Epoch AI",
+    "url": "https://epoch.ai/trends",
+    "published": "",
+    "summary": "Epoch AI's trends dashboard says training compute for frontier language models has grown 5x per year since 2020 and the cost to train them has increased 3.5x per year since 2020 (doubling every seven months). It states: 'Only 30% of OpenAI's compute spending in 2024 was used on inference.' The largest AI data centres are approaching a gigawatt of power capacity, enough for roughly a million US homes, and the largest known AI data centre has computing capacity equivalent to 1.1 million NVIDIA H100 chips. Frontier AI labs have raised more than $370 billion.",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-training-vs-inference-12",
+    "title": "Why AI's next phase will likely demand more computational power, not less (TMT Predictions 2026)",
+    "source": "Deloitte Insights",
+    "url": "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/compute-power-ai.html",
+    "published": "2025-11-18",
+    "summary": "Deloitte predicts inference will account for roughly two-thirds of all AI compute in 2026, up from a third in 2023 and half in 2025, and that the market for inference-optimised chips will exceed US$50 billion in 2026. It says summarising a document takes 'only a tiny fraction' of the compute needed to train the model, but billions of requests add up. It cites estimates that post-training uses 30 times the compute of training the original model and long thinking uses more than 100 times the compute of a simple inference. Enterprises can spend US$300,000 to US$500,000 on an eight-GPU box or US$3 million to US$5 million on a 72-GPU rack; AI data centre capex for 2026 is expected to be US$400 billion to US$450 billion globally.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-training-vs-inference-13",
+    "title": "How much energy does ChatGPT use?",
+    "source": "Epoch AI (Gradient Updates)",
+    "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+    "published": "2025-02-07",
+    "summary": "Epoch AI estimates a typical ChatGPT query using GPT-4o consumes roughly 0.3 watt-hours, ten times less than the widely cited 3 watt-hour estimate from 2023, because of more efficient models and hardware and more realistic token counts. It calls 0.3 Wh 'relatively pessimistic'. Long inputs raise the cost: about 2.5 Wh for a 10,000-token input and almost 40 Wh for 100,000 tokens (about 200 pages). Reasoning models and products like Deep Research are likely far more energy-intensive. An average US household uses 10,500 kWh of electricity a year.",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-training-vs-inference-14",
+    "title": "The Gentle Singularity",
+    "source": "Sam Altman (OpenAI CEO), personal blog",
+    "url": "https://blog.samaltman.com/the-gentle-singularity",
+    "published": "",
+    "summary": "OpenAI's CEO writes that 'the average query uses about 0.34 watt-hours, about what an oven would use in a little over one second, or a high-efficiency lightbulb would use in a couple of minutes', and about 0.000085 gallons of water, 'roughly one fifteenth of a teaspoon'. He writes that 'the cost of intelligence should eventually converge to near the cost of electricity'. No method for the figure is given on the page.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-15",
+    "title": "Our contribution to a global environmental standard for AI",
+    "source": "Mistral AI",
+    "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+    "published": "2025-07-22",
+    "summary": "Mistral AI published a lifecycle analysis made with Carbone 4 and the French agency ADEME and peer-reviewed by Resilio and Hubblo. It says the footprint of training Mistral Large 2, as of January 2025 and after 18 months of usage, was 20.4 ktCO2e, 281,000 m3 of water and 660 kg Sb eq. The marginal impact of one 400-token Le Chat response was 1.14 gCO2e, 45 mL of water and 0.16 mg Sb eq. Mistral proposes reporting three indicators: the absolute impact of training, the marginal impact of inference, and the ratio of total inference to total lifecycle impacts, so that 'training phases are amortized, and not wasted'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-16",
+    "title": "LLM inference prices have fallen rapidly but unequally across tasks",
+    "source": "Epoch AI (Data Insight)",
+    "url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+    "published": "2025-03-12",
+    "summary": "Epoch AI found the price to reach a given performance level fell at rates ranging from 9x to 900x per year depending on the benchmark and milestone; for example, the price to achieve GPT-4's performance on PhD-level science questions fell 40x per year. The fastest drops occurred in the most recent year, so it is less clear they will persist. Reasoning models were excluded because they generate many more tokens, making per-token comparisons misleading. Prices use a 3:1 weighted average of input and output tokens.",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-training-vs-inference-17",
+    "title": "The plunging price of thought",
+    "source": "Epoch AI",
+    "url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+    "published": "2026-09-22",
+    "summary": "Epoch AI (September 2026) says the cost of achieving a given level of AI performance has fallen about 47% per quarter since 2023, or 13x per year, four times faster than DNA sequencing, six times faster than compute and 18 times faster than lithium batteries. Example: OpenAI's o3 (January 2025) reached 75% on the GPQA Diamond exam at about 30 cents per question; just under 18 months later GPT-5.6 Luna scored as well for $0.0004 per question, a 725-fold drop. Costs fall fastest right after a level first becomes state of the art (66% per quarter) and about half as fast two years later (32% per quarter). Epoch cautions that real users do not switch models so often and so do not reap the same savings; other studies find 5-10x per year (Gundlach et al., March 2026) and 10x per year (a16z, 2024).",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-training-vs-inference-18",
+    "title": "I/O 2026: Welcome to the agentic Gemini era",
+    "source": "Google (Sundar Pichai keynote, blog.google)",
+    "url": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+    "published": "2026-05-19",
+    "summary": "Google says it processed 9.7 trillion tokens a month two years earlier, roughly 480 trillion at I/O 2025, and over 3.2 quadrillion per month by May 2026, a 7x jump in a year; its model APIs process roughly 19 billion tokens per minute. Google's capex was $31 billion in 2022 and is expected at about $180 to $190 billion in 2026. Its eighth-generation TPUs are, for the first time, two chips: TPU 8t for training and TPU 8i for inference. Pichai says 'many companies are already blowing through their annual token budgets, and it's only May', and that top companies process about 1 trillion tokens a day (Google's own claim that moving 80% of workloads to its cheaper model would save over $1 billion a year).",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-19",
+    "title": "Aramco Digital and Groq Announce Progress in Building the World's Largest Inferencing Data Center in Saudi Arabia",
+    "source": "Groq (press release)",
+    "url": "https://groq.com/newsroom/aramco-digital-and-groq-announce-progress-in-building-the-worlds-largest-inferencing-data-center-in-saudi-arabia-following-leap-mou-signing",
+    "published": "2024-09-12",
+    "summary": "Aramco Digital, Aramco's digital and technology subsidiary, and Groq announced a partnership to establish what they call 'the world's largest inferencing data center' in Saudi Arabia, using Groq LPU chips designed for inference. The companies said it would process billions of tokens per day by the end of 2024 and hundreds of billions of tokens per day by 2025. Aramco Digital said compute would be offered through its digital marketplace, nawat, 'as-a-Service'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-20",
+    "title": "Groq secures $1.5bn from Saudi Arabia to expand AI inference infrastructure in the region",
+    "source": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/groq-secures-15bn-from-saudi-arabia-to-expand-ai-inference-infrastructure-in-the-region/",
+    "published": "2025-02-11",
+    "summary": "DCD reports that Groq secured a $1.5 billion investment from Saudi Arabia, announced at LEAP 2025, to expand its Dammam data centre, which will support SDAIA's Arabic large language model ALLaM. Groq CEO Jonathan Ross wrote: 'We built the region's largest inference cluster in Saudi Arabia in 51 days.' A Groq executive told DCD the Dammam site is 'all dedicated to inference, no training whatsoever'.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-training-vs-inference-21",
+    "title": "HUMAIN and Qualcomm to deploy AI Infrastructure in Saudi Arabia for Global Inferencing",
+    "source": "Qualcomm (press release)",
+    "url": "https://www.qualcomm.com/news/releases/2025/10/humain-and-qualcomm-to-deploy-ai-infrastructure-in-saudi-arabia-",
+    "published": "2025-10-27",
+    "summary": "HUMAIN, a PIF company, is targeting 200 megawatts starting in 2026 of Qualcomm AI200 and AI250 rack solutions 'to deliver high-performance AI inference services in the Kingdom of Saudi Arabia and globally'. The companies pitch the racks on performance per total cost of ownership (TCO). HUMAIN's ALLaM Arabic models will be integrated with Qualcomm's platforms for enterprises and government organisations.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-22",
+    "title": "Abu Dhabi Government to showcase 80+ AI-powered projects and initiatives at GITEX Global 2026",
+    "source": "Abu Dhabi Media Office",
+    "url": "https://www.mediaoffice.abudhabi/en/technology/abu-dhabi-government-to-showcase-80-ai-powered-projects-and-initiatives-at-gitex-global-2026/",
+    "published": "2026-11-24",
+    "summary": "The Abu Dhabi Government will show more than 80 AI projects and initiatives 'running across the emirate today', deployed as part of its ambition to become the world's first AI-native government by 2027. Examples: an Abu Dhabi Customs AI system that helps officers focus on shipments needing a closer look; autonomous back-office processes for routine approvals and checks; a forthcoming TAMM digital contact centre where callers explain what they need in Arabic or English in their own words. GITEX Global 2026 opens on 7 December 2026.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-training-vs-inference-23",
+    "title": "Emirates NBD becomes first MENA bank to run OpenAI models in UAE",
+    "source": "Gulf News",
+    "url": "https://gulfnews.com/business/banking/emirates-nbd-becomes-first-mena-bank-to-run-openai-models-in-uae-1.500716240",
+    "published": "2026-10-19",
+    "summary": "Gulf News reports that Emirates NBD will become the first bank in the MENA region to run OpenAI's GPT models on in-country infrastructure in the UAE, announced on October 19, 2026. OpenAI will supply its models, tools and 'UAE-based inference' to help the bank meet regulatory requirements on data residency, privacy and resilience. The bank will use the models in four areas: customer engagement, risk and compliance analytics, automation of knowledge-intensive workflows, and employee productivity. Its Group Chief Digital and Information Officer said: 'AI is not an experiment for us, it is a core capability.'",
+    "source_type": "press"
+  },
+  {
+    "id": "03-training-vs-inference-24",
+    "title": "Cassava scales African AI Infrastructure with NVIDIA-Powered AI Factories",
+    "source": "Cassava Technologies (press release)",
+    "url": "https://www.cassavatechnologies.com/cassava-scales-african-ai-infrastructure-with-nvidia-powered-ai-factories-to-accelerate-sovereign-data-capabilities/",
+    "published": "2026-03-18",
+    "summary": "Cassava Technologies says it is deploying its NVIDIA-powered AI Factory in South Africa, with plans to scale to Nigeria, Kenya, Egypt and Morocco, and calls itself the continent's first NVIDIA Cloud Partner. It offers GPU-as-a-service and AI-as-a-service/APIs so African developers can build, fine-tune and deploy applications through its CAIMEx platform. It lists target users across the public sector, telecoms, financial services, insurance, healthcare, mining, oil and gas, and retail, and says it is starting with Swahili, then Zulu and Afrikaans.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-training-vs-inference-25",
+    "title": "Turkcell and Google Cloud to Establish Türkiye's First Hyperscale Regional Data Center",
+    "source": "Invest in Türkiye (Presidency of the Republic of Türkiye Investment Office)",
+    "url": "https://www.invest.gov.tr/en/news/news-from-turkey/pages/turkcell-and-google-cloud-to-establish-turkiyes-first-hyperscale-regional-data-center.aspx",
+    "published": "2025-11-25",
+    "summary": "Turkcell and Google Cloud signed an agreement to establish Türkiye's first hyperscale regional data centre, jointly investing USD 3 billion: Google USD 2 billion over 10 years and Turkcell USD 1 billion. The region will deliver services including AI from Türkiye, with 'accelerated computing power', and Turkcell will resell Google Cloud solutions to enterprises in Türkiye. Industry and Technology Minister Mehmet Fatih Kacır said Türkiye aims to mobilise USD 10 billion in data centre and AI investments by 2030.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-training-vs-inference-26",
+    "title": "Digitizing 80% of Government Services",
+    "source": "Jordan News (reporting a Ministry of Digital Economy and Entrepreneurship report)",
+    "url": "https://www.jordannews.jo/Section-113/All/Digitizing-80-of-Government-Services-48841",
+    "published": "2026-02-14",
+    "summary": "According to a report by Jordan's Ministry of Digital Economy and Entrepreneurship, 9,000 government employees were trained in AI by December 2025. A government data-cleansing project using AI processed over 2 million Tawjihi exam records from 1985-2004 and linked more than 2.5 million land records between the Ministry of Local Administration and the Department of Lands and Survey. Under the Jordanian AI Strategy, 20 projects were reported (14 completed, 6 ongoing), with 28 projects under implementation in 2025.",
+    "source_type": "press"
+  }
+]
