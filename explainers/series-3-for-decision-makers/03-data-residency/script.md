@@ -186,6 +186,22 @@ Microsoft and AWS each announced a Saudi region for late 2026. Our sources do no
 
 [Pause]
 
+Regional companies offer in-country AI too.
+
+[On-Screen Text: HUMAIN, Saudi Arabia, Aug 2025: OpenAI's open models in Saudi data centres | Core42, UAE, Feb 2026: sovereign financial cloud with the Central Bank (announced)]
+
+HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund. In August 2025, HUMAIN and its partner Groq announced OpenAI's openly released models running in HUMAIN's data centres in Saudi Arabia. These are models a company calls from its own software, not ChatGPT.
+
+[Pause]
+
+Core42 is G42's cloud and AI company, based in Abu Dhabi. In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud. It is meant for licensed financial institutions. Our sources do not confirm that it is live.
+
+[Pause]
+
+So the same two questions apply as with the US vendors. Where is the data stored? And where does the model actually run?
+
+[Pause]
+
 [Section: Five questions and the resilience catch]
 
 Finally, what to ask a vendor, and why in-country is not the same as safe.

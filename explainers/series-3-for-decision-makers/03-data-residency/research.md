@@ -1,7 +1,7 @@
 # Research: Data residency: why where your data lives decides which AI you can use
 
-Episode 03, series 3 ("AI for Decision-Makers"). Researched 2026-11-30. Sources: `items.json` (27 sources, ids
-`03-data-residency-01` to `-27`; below, `[NN]` is short for `[03-data-residency-NN]`). Every page was fetched on
+Episode 03, series 3 ("AI for Decision-Makers"). Researched 2026-11-30. Sources: `items.json` (34 sources, ids
+`03-data-residency-01` to `-34`; below, `[NN]` is short for `[03-data-residency-NN]`). Every page was fetched on
 2026-11-29/30.
 
 > **Informational only, not legal advice.** This episode describes what published rules and vendor terms say, so a
@@ -79,6 +79,14 @@ the country, what vendors offer in the country, and how to tell storage from pro
 49. An Amazon spokesperson told DCD that reports it would not reopen the sites contradicted its status updates, but declined to say whether they would be rebuilt or replaced [23].
 50. The buyer's question this raises (framing, from [05][21]): a rule that says "store in the UAE" (fact 10) and advice to "migrate to other regions" (fact 47) can pull in opposite directions. The CBUAE regulation itself tells banks to plan for "changes in economic, political, social, legal or regulatory conditions" affecting providers abroad (Article 6.7) [05]. So the questions to ask are: where is the in-country backup, and how many separate sites are there in the country?
 
+### Regional providers: in-country AI and sovereign cloud (dated)
+51. HUMAIN is a Saudi AI company launched under PIF in May 2025 to build the AI stack, including cloud infrastructure [34]. Since 1 November 2026 it has been 51% owned by PIF and 49% by Aramco [32].
+52. In August 2025 HUMAIN and Groq announced that OpenAI's openly released gpt-oss-120B and gpt-oss-20B models run on Groq's inference platform inside HUMAIN's data centres in Saudi Arabia. Saudi Gazette says the models run in HUMAIN's "sovereign data centers", in line with local rules and data-sovereignty requirements [28][29].
+53. Arab News (7 Aug 2025) says the deployment lets Saudi developers, researchers and enterprises use the models under national data regulations. The companies did not disclose commercial terms [29]. These are open-weight models a customer calls through an API, not ChatGPT.
+54. Core42 is a G42 company in Abu Dhabi, formed on 16 October 2023 by merging G42 Cloud, Inception and Injazat, for sovereign cloud and AI for the public sector and regulated industries [31]. (Inception was later spun back out; see S2E2.)
+55. On 25 February 2026 the Central Bank of the UAE announced that it had partnered with Core42 to build a sovereign financial cloud for licensed financial institutions, as part of its Financial Infrastructure Transformation programme. The CBUAE calls it the world's first (its claim; not used on air) [30][33].
+56. The CBUAE describes the platform as a dedicated, isolated infrastructure that ensures data sovereignty and resilience, powered by AI and analytics, with multi-cloud management in one framework [30]. Neither source names the AI models or says the platform is live.
+
 ## Conflicts and dates
 - **OpenAI UAE inference models.** Middle East AI News (12 Aug 2026) said only GPT-5.2 was supported, with image generation also unavailable [13]. OpenAI's own help page (read 30 Nov 2026) lists the GPT-5.6 family and a different set of unavailable features [11]. The OpenAI page is newer and primary, so use it, and say "at the time of recording". This list changes often.
 - **When OpenAI's UAE storage residency started.** Middle East AI News says November 2025 [13]. OpenAI's own announcement page was not fetched (see Unverified).
@@ -86,6 +94,9 @@ the country, what vendors offer in the country, and how to tell storage from pro
 - **Microsoft Saudi Arabia East** (due November 2026) [16] and **AWS Saudi region** (due December 2026) [20] were announced dates, not confirmed launches. The AWS region-history page lists no Saudi region as launched [19]. Use "announced to open". The AWS page's date (31 Aug 2026) is page metadata, and the text says the announcement was made at LEAP in Riyadh.
 - **Saudi localisation.** The current transfer rules permit transfers [07]. The draft storage requirement [08][09] was out for consultation until 5 Nov 2026 and has not been adopted as far as these sources show, and its meaning is disputed [09]. Never say Saudi Arabia "requires local storage of all personal data".
 - **QCB regulation.** The Data Handling and Protection Regulation (Feb 2025) is sourced from Gulf Times [06]. QCB's own PDFs were unreachable when fetched. The QCB Cloud Computing Regulation was published around 30 April 2024 (law-firm note; not used as a fact).
+- **HUMAIN–Groq date.** The joint HUMAIN/Groq release is dated 5 August 2025 (PR Newswire; not fetched); Arab News dates its report 7 August 2025 [29]. On air: "In August 2025". Semafor (Aug 2025) reports users of the HUMAIN–Groq service in more than 130 countries, so the service is not Saudi-only (not used as a fact).
+- **CBUAE–Core42 cloud is announced, not live.** The CBUAE and WAM say "partnered … to build" [30][33]; Khaleej Times called it a launch. Use "announced", never "live".
+- **HUMAIN ownership changed.** Wholly PIF-owned at launch, 51% PIF / 49% Aramco since 1 Nov 2026 [32]. Say "majority-owned by PIF".
 - **AWS UAE/Bahrain recovery** is ongoing, and the status page will change. Quote AWS's words with their dates [21].
 - **Microsoft's Abu Dhabi region:** DCD (June 2022) said UAE Central had been de-listed and might be a reserved-access region (fetched page, not used as a fact). Microsoft's 2019 blog lists both Abu Dhabi and Dubai [17]. Say "Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019" and avoid claiming both are open to all customers today.
 
@@ -98,7 +109,8 @@ the country, what vendors offer in the country, and how to tell storage from pro
 - Whether Microsoft 365 Copilot UAE in-country processing is generally available now.
 - Whether SDAIA has adopted the amendments after 5 Nov 2026.
 - Google Gemini on Google Distributed Cloud or partner clouds in Saudi Arabia/Qatar (a Google press listing mentioned "Gemini models in Saudi Arabia for regulated customers", but we did not open it).
-- In-country AI from regional players (Core42/G42, HUMAIN, Ooredoo, stc, du): not researched for this episode. Series 2 covers the players; one dated "in-country model hosting" example from a regional provider would balance the US vendors.
+- In-country AI from regional players: HUMAIN and Core42 now have one dated example each (facts 51-56). Ooredoo, stc and du not researched. Also not used: HUMAIN's AI Cloud on NVIDIA B300 with the Ministry of Commerce as a customer (Middle East AI News, date not confirmed); Core42 Compass API models hosted in the UAE (Qualcomm blog, Oct 2024, body not read); the Abu Dhabi Government sovereign cloud with Microsoft and Core42 (DGE, 18 Mar 2025).
+- Source pages for facts 51-56 could not be fetched from this session (network blocked on 2026-11-30); they were checked through search-result text of the CBUAE, WAM, Arab News and Saudi Gazette pages. Re-open the pages before recording.
 - Price premiums for in-region processing on Azure and AWS (only OpenAI's 10% [12] and Anthropic's 1.1x [26] are sourced).
 
 ## Proposed outline

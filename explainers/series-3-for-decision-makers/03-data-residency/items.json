@@ -241,5 +241,68 @@
     "published": "2026-11-24",
     "summary": "Google separates data at rest (stays in the chosen Google Cloud location) from ML processing (decided by the endpoint). Requests to a 'global' endpoint 'may be processed in any Google Cloud location around the world, and therefore don't provide any data residency guarantees'. Locational endpoints keep ML processing within the country or jurisdiction of that region. The per-model ML-processing tables on the page have columns for US and EU multi-regions, Brazil, Canada, France, Germany, Netherlands, UK, Australia, India, Japan, Singapore and South Korea (Google models), and no column for any Gulf region. Last updated 2026-11-24.",
     "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-28",
+    "title": "HUMAIN deploys OpenAI's latest open-source models on Groq platform inside Saudi Arabia",
+    "source": "Saudi Gazette",
+    "url": "https://saudigazette.com.sa/article/653973/SAUDI-ARABIA/HUMAIN-deploys-OpenAIs-gpt-oss-models-on-Groq-in-Saudi-Arabia",
+    "published": "",
+    "summary": "Saudi Gazette reports that HUMAIN has fully deployed OpenAI's open-source gpt-oss-120B and gpt-oss-20B models on Groq's inference platform, with the models running in HUMAIN's sovereign data centers in Saudi Arabia, supporting compliance with local regulations and data-sovereignty requirements. Company performance claims: over 500 tokens per second (120B) and over 1,000 (20B). Quotes HUMAIN CEO Tareq Amin and Groq CEO Jonathan Ross. Checked via search-result text on 2026-11-30; the page itself could not be fetched from this session. Exact publication day not confirmed (August 2025).",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-29",
+    "title": "Saudi Arabia hosts first regional deployment of OpenAI models through HUMAIN-Groq partnership",
+    "source": "Arab News",
+    "url": "https://www.arabnews.com/node/2610991",
+    "published": "2025-08-07",
+    "summary": "Arab News reports that Saudi Arabia has become the first country in the region to host OpenAI's newly released publicly available models (gpt-oss-120B and gpt-oss-20B) through a deployment announced by HUMAIN and Groq, running on Groq infrastructure in HUMAIN's data centres. It describes the infrastructure as sovereign, with data handling complying with Saudi regulations, and says the deployment lets Saudi developers, researchers and enterprises use the models under national data regulations. The companies did not disclose commercial terms or usage projections. 'First in the region' is the outlet's claim, not used on air. Checked via search-result text on 2026-11-30; the page could not be fetched from this session.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-30",
+    "title": "CBUAE and Core42 launch the world's first sovereign financial cloud to strengthen UAE's financial resilience and competitiveness",
+    "source": "Central Bank of the UAE",
+    "url": "https://www.centralbank.ae/media/21me4pex/cbuae-and-core42-launch-the-world-s-first-sovereign-financial-cloud-to-strengthen-uae-s-financial-resilience-and-competitiveness-en.pdf",
+    "published": "2026-02-25",
+    "summary": "The CBUAE says it has partnered with Core42, a G42 company and full-spectrum AI enablement solutions provider, to build a sovereign financial cloud services infrastructure for licensed financial institutions (LFIs), which it calls the world's first dedicated financial cloud ecosystem (its claim). It describes a centralised, highly secure, dedicated and isolated infrastructure ensuring data sovereignty and resilience, powered by advanced AI and analytics, with an environment for managing multi-cloud services within a unified framework. Part of the CBUAE's Financial Infrastructure Transformation (FIT) programme. The release does not name AI models, participating banks or a go-live date. Checked via search-result text on 2026-11-30; the PDF could not be fetched from this session.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-data-residency-31",
+    "title": "G42 launches Core42 to deliver national-scale enterprise cloud and AI capabilities",
+    "source": "G42",
+    "url": "https://www.g42.ai/resources/news/g42-launches-core42-deliver-national-scale-enterprise-cloud-and-ai-capabilities",
+    "published": "2023-10-16",
+    "summary": "On 16 Oct 2023 G42 announced Core42, formed by merging G42 Cloud, Inception and Injazat, to deliver national-scale enterprise AI, sovereign cloud, HPC and cybersecurity for the public sector and regulated industries. Group CTO Kiril Evtimov became CEO of Core42. Former Inception CEO Andrew Jackson, who led the launch of the Jais Arabic LLM, became Chief AI Officer.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-32",
+    "title": "PIF and Aramco close HUMAIN transaction to accelerate HUMAIN's global growth",
+    "source": "Aramco",
+    "url": "https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth",
+    "published": "2026-11-01",
+    "summary": "On Nov. 1, 2026 PIF and Aramco closed the deal: Aramco, through a wholly owned subsidiary, holds 49% of HUMAIN and PIF retains 51%. Aramco transfers key AI, compute and digital assets and contributes approximately SAR 9.9 billion ($2.6 billion) in cash in 2026. The release cites 'the planned deployment of 3 gigawatts of AI data center capacity by 2030'. Amin Nasser says Aramco has achieved $11.3 billion in Technology Realized Value since 2023.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-33",
+    "title": "CBUAE develops world's first sovereign financial cloud services",
+    "source": "WAM (Emirates News Agency)",
+    "url": "https://www.wam.ae/en/article/byx2ysq-cbuae-develops-world%E2%80%99s-first-sovereign-financial",
+    "published": "2026-02-25",
+    "summary": "WAM reports that the Central Bank of the UAE has partnered with Core42, a G42 company, to build a sovereign financial cloud services infrastructure for the UAE financial sector, as part of the CBUAE's Financial Infrastructure Transformation programme, described as a secure, isolated platform for data sovereignty and resilience for licensed financial institutions, powered by AI and analytics. Checked via search-result text on 2026-11-30; the page could not be fetched from this session.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-data-residency-34",
+    "title": "HUMAIN (PIF portfolio page)",
+    "source": "Public Investment Fund",
+    "url": "https://www.pif.gov.sa/en/our-investments/our-portfolio/humain/",
+    "published": "",
+    "summary": "PIF says HUMAIN was launched in May 2025 under PIF to build the entire AI stack: data centers, cloud infrastructure, models and applications, and is chaired by HRH Crown Prince Mohammed bin Salman. It lists ALLAM as co-developed with SDAIA and names partners NVIDIA, Microsoft, AMD, Qualcomm, AWS, Google Cloud and Groq. The page cites an MCIT hyperscale data center plan of >1.3 GW before 2030 and '3 GW of anticipated data center capacity by 2030'. It puts the Saudi data center market at USD 1.9Bn in 2024, projected to reach USD 3.9Bn by 2030 (~13% CAGR).",
+    "source_type": "primary"
   }
 ]
