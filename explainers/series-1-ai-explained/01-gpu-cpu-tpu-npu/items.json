@@ -1,0 +1,218 @@
+[
+  {
+    "id": "01-gpu-cpu-tpu-npu-01",
+    "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+    "source": "NVIDIA",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+    "published": "2026-11-17",
+    "summary": "NVIDIA reported revenue of $115.8 billion for the third quarter ended October 25, 2026, up 20% from the previous quarter and up 103% from a year ago. Data Center revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago. Edge Computing revenue was $8.2 billion. GAAP gross margin was 74.8%. The company says it began shipping Vera Rubin NVL72, 'the fastest product ramp in the company's history'. Its Q4 FY27 outlook is revenue of $130.0 billion, plus or minus 3%, assuming no Data Center compute revenue from China. The release was issued while Colette Kress was interim CEO and refers to 'the ongoing investigation by an independent committee of NVIDIA's board of directors'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-02",
+    "title": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026",
+    "source": "NVIDIA",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+    "published": "2026-02-25",
+    "summary": "NVIDIA reported record revenue of $68.1 billion for the fourth quarter ended January 25, 2026, up 73% from a year ago, and record quarterly Data Center revenue of $62.3 billion, up 75% from a year ago. Full fiscal 2026 revenue was $215.9 billion, up 65%. Fiscal 2026 GAAP gross margin was 71.1%. Jensen Huang said 'Grace Blackwell with NVLink is the king of inference today'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-03",
+    "title": "NVIDIA Form 10-K, fiscal year ended January 25, 2026",
+    "source": "NVIDIA (SEC filing)",
+    "url": "https://investor.nvidia.com/files/doc_financials/2026/q4/10K-NVDA.pdf",
+    "published": "2026-02-25",
+    "summary": "Revenue by end market: Data Center $193,737 million in fiscal 2026, $115,186 million in fiscal 2025 and $47,525 million in fiscal 2024, out of total revenue of $215,938 million, $130,497 million and $60,922 million. NVIDIA says it invented the GPU in 1999, introduced CUDA in 2006, and that AlexNet, trained on NVIDIA GPUs, won ImageNet in 2012. 'There are over 7.5 million developers worldwide using CUDA and our other software tools.' One direct customer represented 22% and another 14% of fiscal 2026 revenue. It uses foundries such as TSMC and Samsung to make wafers. US licensing requirements cover exports of certain products to country groups including Saudi Arabia and the UAE. About 42,000 employees in 38 countries.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-04",
+    "title": "CUDA Programming Guide: Introduction",
+    "source": "NVIDIA developer documentation",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html",
+    "published": "",
+    "summary": "The GPU was 'born as a special-purpose processor for 3D graphics'. In 2006 NVIDIA introduced CUDA 'to enable any computational workload to use the throughput capability of GPUs'. A CPU 'is designed to excel at executing a serial sequence of operations (called a thread) as fast as possible and can execute a few tens of these threads in parallel, a GPU is designed to excel at executing thousands of threads in parallel'. GPUs devote more transistors to data processing; CPUs dedicate more to data caching and flow control.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-05",
+    "title": "Apple unseats Nvidia to become world's most valuable company as AI bets shift",
+    "source": "Reuters",
+    "url": "https://www.reuters.com/business/apple-closes-nvidia-race-worlds-most-valuable-company-2026-07-17/",
+    "published": "2026-07-17",
+    "summary": "Reuters reported that on July 17, 2026 Apple was valued at $4.88 trillion and Nvidia at roughly $4.86 trillion after a 3.5% decline, with Apple overtaking Nvidia as the world's most valuable company. Nvidia had been the world's most valuable company since June 2025. Reuters says Nvidia became the first company in the world to surpass a $5 trillion market valuation in October (2025).",
+    "source_type": "press"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-06",
+    "title": "Nvidia shares slump amid investigation into CEO Jensen Huang",
+    "source": "Al Jazeera",
+    "url": "https://www.aljazeera.com/economy/2026/11/9/nvidia-shares-slump-amid-investigation-into-ceo-jensen-huang",
+    "published": "2026-11-09",
+    "summary": "Al Jazeera reported that Nvidia had a market capitalisation of $4.5 trillion as its board launched an internal investigation into whether CEO Jensen Huang had been targeted by a Chinese intelligence operation; the stock fell over 4% in early trading. The board said it had 'no reason to believe that either national security or NVIDIA secrets were compromised'. China's foreign ministry called the allegations 'a groundless accusation'.",
+    "source_type": "press"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-07",
+    "title": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+    "source": "NVIDIA",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+    "published": "2026-11-23",
+    "summary": "NVIDIA said that, effective November 23, 2026, Jensen Huang was reinstated as President and CEO and as a board member, by unanimous board vote. The board said it received input from senior levels of the US government and is confident the reinstatement 'poses no national security risk'. The independent committee's investigation 'will proceed to conclusion'.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-08",
+    "title": "Nvidia board reinstates Jensen Huang as CEO just days after rejecting his offer to return",
+    "source": "AP",
+    "url": "https://apnews.com/article/nvidia-jensen-huang-39d4b34ffaa867b4e669893b5fd5028f",
+    "published": "2026-11-23",
+    "summary": "AP reported that Nvidia's board reinstated Jensen Huang as president and CEO in a surprise reversal shortly after rejecting his offer to return, after US President Donald Trump urged the company to bring him back. Background only: it shows leadership news moves fast and should not be in an evergreen script.",
+    "source_type": "press"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-09",
+    "title": "Introduction to Cloud TPU",
+    "source": "Google Cloud documentation",
+    "url": "https://docs.cloud.google.com/tpu/docs/intro-to-tpu",
+    "published": "2026-11-10",
+    "summary": "Tensor Processing Units (TPUs) are Google's custom-developed application-specific integrated circuits (ASICs) used to accelerate machine learning workloads, designed for large matrix operations. Google advises CPUs for quick prototyping and simple models, GPUs for models with many custom operations, and TPUs for models 'dominated by matrix computations' that train for weeks or months. TPUs are not suited to workloads needing frequent branching or high-precision arithmetic. The TPU matrix unit is a 128x128 systolic array. (Page last updated 2026-11-10.)",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-10",
+    "title": "An in-depth look at Google's first Tensor Processing Unit (TPU)",
+    "source": "Google Cloud Blog",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu",
+    "published": "2017-05-12",
+    "summary": "Google says the situation became urgent in 2013 when it realised neural network demand 'could require us to double the number of data centers we operate'. It designed, built and deployed the TPU in 15 months. The first TPU delivered 15-30X higher performance and 30-80X higher performance-per-watt than contemporary CPUs and GPUs (Google's figures). It contains 65,536 8-bit integer multipliers; operations per cycle: CPU 'a few', GPU 'tens of thousands', TPU 'hundreds of thousands'. Google compares a matrix processor to printing a whole page at a time rather than one character or line at a time.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-11",
+    "title": "Announcing Ironwood TPUs General Availability and new Axion VMs",
+    "source": "Google Cloud Blog",
+    "url": "https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads",
+    "published": "2025-11-06",
+    "summary": "Google announced Ironwood, its seventh-generation TPU, saying it offers a 10X peak performance improvement over TPU v5p and scales to 9,216 chips in a superpod with 1.77 petabytes of shared high-bandwidth memory. Google says frontier models including Gemini and Anthropic's Claude train and serve on TPUs, and that Anthropic plans to access up to 1 million TPUs. Google also announced Axion, its own Arm-based CPU.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-12",
+    "title": "Our eighth generation TPUs: two chips for the agentic era",
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era",
+    "published": "2026-04-22",
+    "summary": "Google introduced its eighth-generation TPU as two chips: TPU 8t for training and TPU 8i for inference. A TPU 8t superpod scales to 9,600 chips and two petabytes of shared high-bandwidth memory. TPU 8i pairs 288 GB of high-bandwidth memory with 384 MB of on-chip SRAM. Google says both deliver up to two times better performance-per-watt than Ironwood and that 'power, not just chip supply, is a binding constraint'. Citadel Securities is named as a TPU customer.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-13",
+    "title": "Ask a Techspert: What's the difference between a CPU, GPU and TPU?",
+    "source": "Google",
+    "url": "https://blog.google/technology/ai/difference-cpu-gpu-tpu-trillium/",
+    "published": "2024-10-30",
+    "summary": "Google says CPUs, GPUs and TPUs are 'progressively more specialized'. CPUs were invented in the late 1950s and GPUs came around in the late '90s. TPUs 'you'll only find in Google data centers'. Google started thinking about TPUs because if every user talked to Google for three minutes a day it would need to double the computers in its data centres. A 'tensor' is the generic name for the data structures used for machine learning.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-14",
+    "title": "What Is an NPU?",
+    "source": "Amazon Web Services",
+    "url": "https://aws.amazon.com/what-is/npu/",
+    "published": "",
+    "summary": "AWS defines an NPU as 'a specialized processor for machine learning inference workloads' with higher throughput and lower power than CPUs and GPUs. Embedded NPUs include Apple Neural Engine, Qualcomm Hexagon NPU and Intel AI Boost; AWS Inferentia is a cloud example. TOPS measures processing capability (50 TOPS = 50 trillion operations per second) but should not be the only metric, as precision (INT8 vs INT4) matters. NPU-compiled models are typically not portable between vendors. 'NPUs are not meant to replace CPUs and GPUs, but to augment them.'",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-15",
+    "title": "What is an NPU? And why is it key to unlocking on-device generative AI?",
+    "source": "Qualcomm",
+    "url": "https://www.qualcomm.com/news/onq/2024/02/what-is-an-npu-and-why-is-it-key-to-unlocking-on-device-generative-ai",
+    "published": "2024-02-01",
+    "summary": "Qualcomm says the NPU 'is built from the ground-up for accelerating AI inference at low power'. It describes heterogeneous computing: the CPU for sequential control and immediacy, the GPU for streaming parallel data, and the NPU for core AI workloads, likening the choice to choosing the right tool in a toolbox.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-16",
+    "title": "Copilot+ PCs developer guide",
+    "source": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows/ai/npu-devices",
+    "published": "",
+    "summary": "Microsoft says Copilot+ PCs are a class of Windows 11 hardware powered by an NPU that can perform more than 40 trillion operations per second (TOPS). Many Windows AI features require a 40+ TOPS NPU. NPUs in Copilot+ PCs come from Qualcomm, Intel and AMD. Many NPUs only support lower-bit integer maths such as INT8, so models must be converted ('quantized') to run on them.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-17",
+    "title": "How the NPU is paving the way toward a more intelligent Windows",
+    "source": "Microsoft Source",
+    "url": "https://news.microsoft.com/source/features/ai/how-the-npu-is-paving-the-way-toward-a-more-intelligent-windows/",
+    "published": "2025-10-02",
+    "summary": "Microsoft says NPUs speed up AI tasks locally on the device, and that an NPU 'excels at machine learning calculations while using far less power' than a CPU or GPU, freeing the CPU and GPU for other work. Microsoft says what 'once required compute that cost thousands of dollars can now be done on a device with options that cost hundreds'. Small language models run on the NPU, while larger models need the cloud.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-18",
+    "title": "What is a central processing unit?",
+    "source": "Arm",
+    "url": "https://www.arm.com/glossary/cpu",
+    "published": "",
+    "summary": "Arm defines a CPU as 'the core engine of a computing system', often called the 'brain' of a device, which performs calculations, executes instructions and manages data flow. It works in a fetch, decode, execute, store cycle. In AI workloads, CPUs coordinate inference tasks, manage data pipelines and work alongside specialised accelerators.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-19",
+    "title": "HUMAIN and NVIDIA Announce Strategic Partnership to Build AI Factories of the Future in Saudi Arabia",
+    "source": "NVIDIA",
+    "url": "https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partnership-to-build-ai-factories-of-the-future-in-saudi-arabia",
+    "published": "2025-05-13",
+    "summary": "HUMAIN, a subsidiary of Saudi Arabia's Public Investment Fund, announced AI factories with projected capacity of up to 500 megawatts, powered by several hundred thousand NVIDIA GPUs over five years. The first phase is an 18,000 NVIDIA GB300 Grace Blackwell AI supercomputer with NVIDIA InfiniBand networking.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-20",
+    "title": "Global Tech Alliance Launches Stargate UAE",
+    "source": "G42",
+    "url": "https://www.g42.ai/resources/news/global-tech-alliance-launches-stargate-uae",
+    "published": "2025-05-22",
+    "summary": "G42, OpenAI, Oracle, NVIDIA, SoftBank Group and Cisco announced Stargate UAE, a 1-gigawatt compute cluster in the 5-gigawatt UAE-US AI Campus in Abu Dhabi. NVIDIA will supply Grace Blackwell GB300 systems. The first 200-megawatt cluster is expected to go live in 2026.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-21",
+    "title": "Ooredoo Deploys NVIDIA Accelerated Computing in Qatar",
+    "source": "Ooredoo",
+    "url": "https://www.ooredoo.com/en/media/news_view/ooredoo-deploys-nvidia-accelerated-computing-in-qatar-ushers-in-the-countrys-next-wave-of-innovation/",
+    "published": "2025-07-01",
+    "summary": "Ooredoo launched sovereign AI cloud services in Qatar built on NVIDIA Hopper GPUs and hosted in its local data centres, as an NVIDIA Cloud Partner, for sectors including energy, finance, logistics and healthcare. It says the launch supports the Qatar Digital Agenda 2030 and the Qatar National AI Strategy.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-22",
+    "title": "U.S. chip curbs in Middle East just 'business as usual,' Ooredoo CEO says after Nvidia deal",
+    "source": "CNBC",
+    "url": "https://www.cnbc.com/2024/06/26/nvidia-deal-us-chip-curbs-just-business-as-usual-ooredoo-ceo.html",
+    "published": "2024-06-26",
+    "summary": "CNBC reported that Ooredoo's partnership with Nvidia marked the chipmaker's first large-scale entry into the Middle East market, deploying thousands of Nvidia GPUs in 26 data centres across Qatar, Kuwait, Oman, Algeria, Tunisia and the Maldives. The deal value was not disclosed. Ooredoo said the deal is compliant with all US regulations.",
+    "source_type": "press"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-23",
+    "title": "Cassava scales African AI Infrastructure with NVIDIA-Powered AI Factories",
+    "source": "Cassava Technologies",
+    "url": "https://www.cassavatechnologies.com/cassava-scales-african-ai-infrastructure-with-nvidia-powered-ai-factories-to-accelerate-sovereign-data-capabilities/",
+    "published": "2026-03-18",
+    "summary": "Cassava Technologies says it is deploying its NVIDIA-powered AI Factory in South Africa, with plans to scale to Nigeria, Kenya, Egypt and Morocco, and calls itself the continent's first NVIDIA Cloud Partner. It offers GPU-as-a-service so African businesses can access local compute, starting with Swahili language models. South Africa's CSIR is quoted as a partner.",
+    "source_type": "primary"
+  },
+  {
+    "id": "01-gpu-cpu-tpu-npu-24",
+    "title": "Performance Boost from our ARF-ACC Supercomputers!",
+    "source": "TÜBİTAK ULAKBİM",
+    "url": "https://ulakbim.tubitak.gov.tr/en/performance-boost-from-our-arf-acc-supercomputers/",
+    "published": "2025-12-01",
+    "summary": "Türkiye's ARF-ACC supercomputer, in the TRUBA infrastructure run by TÜBİTAK ULAKBİM, rose to 145th place in the TOP500 list of November 18, 2025, from 266th in June 2025, after an NVIDIA H200 GPU investment. The system, powered by H100 GPUs in 2024, added 192 NVIDIA H200 GPUs in 2025 for AI and data-intensive work.",
+    "source_type": "government"
+  }
+]
