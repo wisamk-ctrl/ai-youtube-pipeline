@@ -104,7 +104,7 @@ The UAE has also released open-weight Arabic-capable models: Falcon, Jais and K2
 
 [Pause]
 
-Saudi Arabia took a different route. [Pause] In May 2025, His Royal Highness Prince Mohammed bin Salman, Crown Prince and Prime Minister of Saudi Arabia, launched HUMAIN under the Public Investment Fund. The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
+Saudi Arabia took a different route. [Pause] In May 2025, Saudi Arabia launched HUMAIN under the Public Investment Fund. The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
 
 [Pause]
 

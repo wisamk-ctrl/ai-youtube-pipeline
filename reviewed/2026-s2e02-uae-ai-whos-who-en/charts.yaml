@@ -5,20 +5,6 @@
 # Placement in the script: explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/PROPOSED_ADDITIONS.md.
 
 maps:
-  who_chairs_what:
-    title: "Who chairs what (November 2026)"
-    nodes:
-      - {id: tahnoon, label: "Sheikh Tahnoon bin Zayed", role: "Deputy Ruler of Abu Dhabi", kind: person}   # fact 50
-      - {id: khaled, label: "Sheikh Khaled bin Mohamed", role: "Crown Prince of Abu Dhabi", kind: person}   # fact 51
-      - {id: aiatc, label: "AIATC", role: "Abu Dhabi's AI council"}                                         # facts 6, 53
-      - {id: g42, label: "G42", role: "AI builder and operator"}                                            # facts 9, 20
-      - {id: mgx, label: "MGX", role: "AI investment firm"}                                                 # fact 21
-      - {id: atrc, label: "ATRC", role: "Research council (TII)"}                                           # facts 27, 28
-    edges:
-      - {from: tahnoon, to: g42, label: "chairs"}             # facts 10, 50
-      - {from: tahnoon, to: aiatc, label: "chairs"}           # facts 7, 52, 53
-      - {from: tahnoon, to: mgx, label: "chairs"}             # facts 22, 57
-      - {from: khaled, to: atrc, label: "chairs"}             # fact 27
   who_runs_it:
     title: "Who runs it day to day (November 2026)"
     nodes:

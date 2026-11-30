@@ -28,9 +28,9 @@ Now the second layer: the emirate of Abu Dhabi.
 
 [On-Screen Text: AIATC | Artificial Intelligence and Advanced Technology Council | 22 January 2024]
 
-On 22 January 2024, a law created the Artificial Intelligence and Advanced Technology Council, or AIATC. His Highness Sheikh Mohamed bin Zayed Al Nahyan, President of the UAE, issued it in his capacity as Ruler of Abu Dhabi. The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
+On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Advanced Technology Council, or AIATC. The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
 
-At its founding, His Highness Sheikh Tahnoon bin Zayed Al Nahyan was named Chairman. His Highness Sheikh Khaled bin Mohamed bin Zayed Al Nahyan, Crown Prince of Abu Dhabi, was named Vice Chairman. [Pause] The members were Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and G42's chief executive, Peng Xiao.
+At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and G42's chief executive, Peng Xiao.
 
 [Pause] Remember those names. You'll see them again, because they connect the institutions in this story. And roles change, so every post I mention is as of late 2026.
 
@@ -40,7 +40,7 @@ Next, the builder. Picture an airline group: a board, a treasury and an operatin
 
 [On-Screen Text: G42 | founded 2018, per Fortune]
 
-Fortune reports that G42 was founded in 2018, and that it's named after The Hitchhiker's Guide to the Galaxy. [Pause] Its chairman is Sheikh Tahnoon. [Pause]
+Fortune reports that G42 was founded in 2018, and that it's named after The Hitchhiker's Guide to the Galaxy. [Pause]
 
 G42 lists four investors. One is from home: Mubadala, one of Abu Dhabi's state investment funds. [Pause] The other three are American: the technology investor Silver Lake, Microsoft, and the family office of the investor Ray Dalio. [Pause] In November 2025, Abu Dhabi's Media Office described Microsoft as a minority shareholder. Microsoft's Brad Smith sits on G42's board.
 
@@ -72,7 +72,7 @@ Now the money, including a deal worth about 40 billion dollars. Then the researc
 
 On 11 March 2024, the AIATC announced MGX, a technology investment company. Its founding partners are Mubadala and G42. It focuses on AI infrastructure, semiconductors, and core AI technologies and applications.
 
-Sheikh Tahnoon chairs MGX too. And the vice-chair is Khaldoon Al Mubarak, a name from the council. [Pause]
+MGX's vice-chair is Khaldoon Al Mubarak, a name from the council. [Pause]
 
 And how big is Mubadala itself? [Pause] It reports 1.2 trillion dirhams in assets under management for 2024. That's a portfolio of 330 billion dollars. [Pause]
 
@@ -86,7 +86,7 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 
 Its first deal closed in July 2026. With MGX and Global Infrastructure Partners, it bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause] Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned. A gigawatt measures electrical power, and AI data centres are now sized by the power they use. [Pause] Notice the pattern. Abu Dhabi's capital is also invested in the AI supply chain abroad. [Pause]
 
-Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. Sheikh Khaled chairs it. [Pause] By February 2024 it had ten research centres. [Pause] They employed 851 researchers, from more than seventy countries. [Pause]
+Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. [Pause] By February 2024 it had ten research centres. [Pause] They employed 851 researchers, from more than seventy countries. [Pause]
 
 [On-Screen Text: TII → Falcon | AI71]
 
@@ -96,7 +96,7 @@ Its applied research arm, the Technology Innovation Institute, built Falcon. Fal
 
 Then there's MBZUAI, set up in 2019 in Masdar City. It calls itself the world's first graduate-level, research-based AI university. Its first cohort arrived in January 2021. Since February 2025, Khaldoon Al Mubarak has chaired its board.
 
-How does this all fit? [Pause] Back to the airline group. The board, the AIATC, sets strategy. The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad. The operating airline is G42, with its companies Core42, Khazna and Presight. It flies the routes. [Pause] The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts. And remember the names from the council? [Pause] Khaldoon Al Mubarak sits on the council and on G42's board, is vice-chair of MGX, and chairs the university's board. Peng Xiao, G42's chief executive, is on the council, the MGX board and the university's board.
+How does this all fit? [Pause] Back to the airline group. The board, the AIATC, sets strategy. The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad. The operating airline is G42, with its companies Core42, Khazna and Presight. It flies the routes. [Pause] The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts. And remember the names from the council? [Pause] Khaldoon Al Mubarak is the council's secretary general, sits on G42's board, is vice-chair of MGX, and chairs the university's board. Peng Xiao, G42's chief executive, is on the council, the MGX board and the university's board.
 
 [Section: Dubai's lane]
 
@@ -104,7 +104,7 @@ So far, that's mostly Abu Dhabi. Dubai plays a different role. [Pause]
 
 [On-Screen Text: Dubai Centre for AI | June 2023]
 
-In June 2023, His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai, launched the Dubai Centre for Artificial Intelligence. It sits under the Dubai Future Foundation. It aimed to train 1,000 government employees from more than 30 entities in generative AI. [Pause]
+In June 2023, Dubai launched the Dubai Centre for Artificial Intelligence. It sits under the Dubai Future Foundation. It aimed to train 1,000 government employees from more than 30 entities in generative AI. [Pause]
 
 [On-Screen Text: Dubai Universal Blueprint for AI | spring 2024]
 

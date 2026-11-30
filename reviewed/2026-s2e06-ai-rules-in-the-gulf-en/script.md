@@ -100,7 +100,7 @@ Then there's the regulator.
 
 [On-Screen Text: Artificial Intelligence and Data Authority — approved 14 June 2026]
 
-In June 2026, a new Artificial Intelligence and Data Authority was approved. [Pause] The approval came from His Highness Sheikh Mohammed bin Rashid Al Maktoum, Vice President and Prime Minister of the UAE and Ruler of Dubai. [Pause] The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
+In June 2026, the UAE approved a new Artificial Intelligence and Data Authority. [Pause] The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
 It takes over functions from three bodies, including the UAE Data Office. His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it.
 

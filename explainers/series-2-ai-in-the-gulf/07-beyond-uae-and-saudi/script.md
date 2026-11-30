@@ -16,7 +16,7 @@ Qatar's national AI strategy started in a research lab. The Qatar Computing Rese
 
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
-In May 2024, the communications minister pointed to a nine-billion-riyal digital incentive package. [Pause] It came from His Highness Sheikh Tamim bin Hamad Al Thani, Amir of Qatar. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
+In May 2024, Qatar's communications minister pointed to a nine-billion-riyal digital incentive package. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
 
 [Pause]
 

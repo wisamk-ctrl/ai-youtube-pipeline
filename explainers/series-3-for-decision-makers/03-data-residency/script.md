@@ -234,11 +234,11 @@ This next part is my personal view, not my employer's.
 
 [Pause]
 
-I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country. But in my career, the procurement question was always "where is the server?" That question is now too small.
+I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country. When I was selling, many clients asked in writing where the servers sit and what happens to the data. [Pause] They asked where the data is stored, where it is processed, and how it is secured and encrypted. With AI, those questions matter even more, because the model may run somewhere else.
 
 [Pause]
 
-Here is something practical. In my experience, the teams that fared best had those five answers written down, model by model and feature by feature. They read them with compliance and IT in the same room. Those two teams often read the same document and hear different things. What goes into a contract is a question for your lawyer.
+Here is something practical. A useful habit is to get those five answers in writing, model by model and feature by feature. And to read them with compliance and IT in the same room. Those two teams often read the same document and hear different things. What goes into a contract is a question for your lawyer.
 
 [Pause]
 

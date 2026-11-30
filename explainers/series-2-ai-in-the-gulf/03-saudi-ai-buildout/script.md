@@ -34,7 +34,7 @@ Then came Arabic AI. NCAI developed ALLaM, a family of large language models. A 
 
 [On-Screen Text: HUMAIN | launched May 12, 2025]
 
-Then, on May 12, 2025, His Royal Highness Prince Mohammed bin Salman bin Abdulaziz Al Saud, Crown Prince and Prime Minister of Saudi Arabia, announced HUMAIN. [Pause] It was launched under the Public Investment Fund, or PIF. The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause] At launch, the Crown Prince was named chairman, and Tareq Amin chief executive.
+Then, on May 12, 2025, Saudi Arabia announced HUMAIN. [Pause] It was launched under the Public Investment Fund, or PIF. The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause] At launch, Tareq Amin was named chief executive.
 
 [Pause]
 

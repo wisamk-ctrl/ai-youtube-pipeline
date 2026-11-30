@@ -109,3 +109,6 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   for the Gulf's regulators is approved wording.
 - **The host's own experience (founder 2026-11-30).** Wissam sold software; he did not buy it. Never write views
   in which he buys from or questions vendors ("I ask the vendor…"); frame such checks as "a question worth asking".
+- **Royal names (founder 2026-11-30).** Do not name royals (above all Abu Dhabi's) in explainers or charts unless it
+  is truly essential to the story. Say what the institution did ("an Abu Dhabi law created…", "Saudi Arabia
+  announced HUMAIN"); who chairs a company is rarely the point.
