@@ -1,59 +1,107 @@
 {
   "scores": {
-    "hook": 9,
-    "clarity": 9,
+    "hook": 10,
+    "clarity": 6,
     "pacing": 10,
     "flow": 10,
-    "arabic": 10,
-    "value": 9
+    "arabic": 9,
+    "value": 10
   },
-  "minimum": 9,
-  "verdict": "Clean, well-paced and well-sourced. Move the intro after the Qatar story, give Morocco a real 'why it matters' line, and explain Mistral, then record.",
+  "minimum": 6,
+  "verdict": "Tight, well-paced and properly sourced, but fix the jargon (parameters, tokens, Gemma, MGX, compute), the three-figure Copilot line and the translated honorifics, and get the founder to confirm the draft view before we record.",
   "defects": [
     {
       "axis": "hook",
-      "severity": "major",
-      "rule": "Greeting comes before the first story's facts; also exceeds 20 words",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+      "severity": "minor",
+      "rule": "Hook carries more than one story or number",
+      "quote": "Egypt has launched its own Arabic model. Türkiye wants a gigawatt"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unfamiliar company name with no few-word explanation",
-      "quote": "Named partners include Mistral AI, Oracle, Nokia and Orange Business."
+      "rule": "Sentence carrying three or more figures",
+      "quote": "As of October 2026, ... more than 8,000 active users ... and 96 AI agent use cases"
     },
     {
-      "axis": "value",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "Story with no regional-lens beat or analysis",
-      "quote": "Morocco plans close to a gigawatt of data-centre capacity."
+      "rule": "Technical term unexplained for non-specialists",
+      "quote": "has 7 billion parameters and learned from nearly a trillion tokens"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Product name unexplained for non-specialists",
+      "quote": "The other, with 9 billion, was built on Google's Gemma."
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Company name unexplained for non-specialists",
+      "quote": "founded by BlackRock with Microsoft and MGX"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical term unexplained for non-specialists",
+      "quote": "Qatar and Kuwait use wealth funds to buy into compute"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "In May 2024, the communications minister pointed to a nine-billion-riyal digital incentive package"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "On rules, the AI Regulation Map tracker says that, as of November 2026"
+    },
+    {
+      "axis": "arabic",
+      "severity": "major",
+      "rule": "Word-for-word translation, odd from a native speaker",
+      "quote": "from His Highness Sheikh Tamim bin Hamad Al Thani, Amir of Qatar"
+    },
+    {
+      "axis": "arabic",
+      "severity": "major",
+      "rule": "Word-for-word translation, odd from a native speaker",
+      "quote": "His Excellency Sami Smeirat, Minister of Digital Economy and Entrepreneurship"
     }
   ],
   "worst_three": [
     {
-      "where": "Hi everyone, welcome to AI",
-      "problem": "The listener is pulled out of the Qatar story by a 25-word introduction before any of the story's facts arrive.",
-      "fix": "Move the greeting to after the Qatar segment and cut it to 20 words or fewer: 'I'm Wissam Kishek, and this is AI This Week. Twenty-five years in enterprise software across this region.' Open the Qatar section straight after the hook's [Pause 2s]."
+      "where": "more than 8,000 active users",
+      "problem": "Three numbers arrive in one breath, so the listener keeps none of them.",
+      "fix": "Split it: \"By October 2026, ministry figures cited by PwC showed more than 8,000 people actively using Microsoft's Copilot assistant. [Pause] Agencies had also logged 96 uses for AI agents, software that carries out tasks on its own.\""
     },
     {
-      "where": "Finally, Morocco, and then the scorecard",
-      "problem": "Morocco gets numbers and partners but no line on what this means for the Gulf and the wider region, so the story feels read out rather than analysed.",
-      "fix": "Before 'So, the scorecard', add a spoken bridge and a regional beat: 'Why does this matter for the region? Morocco is pitching cheap renewable power as its edge, which puts it in direct competition with Gulf data-centre hubs for the same AI customers.' Keep it to the facts already reported."
+      "where": "7 billion parameters and learned",
+      "problem": "A non-specialist hears 'parameters' and 'tokens' as jargon and loses the point about Fanar's size, and 'Gemma' means nothing to them.",
+      "fix": "Rewrite: \"The one built from scratch has 7 billion parameters, the internal settings that set a model's size. It learned from nearly a trillion tokens, small chunks of text. The other, with 9 billion, was built on Gemma, Google's openly available model.\""
     },
     {
-      "where": "Named partners include Mistral AI",
-      "problem": "A non-specialist won't know Mistral AI, and it sits in a list alongside household names, so it slips past without meaning.",
-      "fix": "Rewrite as: 'Named partners include Mistral AI, a French maker of AI models, plus Oracle, Nokia and Orange Business.'"
+      "where": "His Excellency Sami Smeirat, Minister",
+      "problem": "Court-style honorifics sound translated to an English ear and slow the news down; the same happens with 'His Highness ... Amir of Qatar'.",
+      "fix": "Use plain broadcast style: \"In October 2026, Jordan's digital economy minister, Sami Smeirat, said 42 of them had reached implementation or completion.\" And: \"...a nine-billion-riyal digital incentive package from Qatar's Emir, Sheikh Tamim bin Hamad Al Thani.\""
     }
   ],
   "samples": [
     {
-      "hook": 9,
-      "clarity": 9,
+      "hook": 10,
+      "clarity": 6,
       "pacing": 10,
       "flow": 10,
-      "arabic": 10,
-      "value": 9
+      "arabic": 9,
+      "value": 10
     }
   ],
   "stable": true,

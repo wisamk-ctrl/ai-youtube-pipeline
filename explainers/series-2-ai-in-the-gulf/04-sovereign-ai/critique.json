@@ -1,56 +1,80 @@
 {
   "scores": {
     "hook": 10,
-    "clarity": 9,
+    "clarity": 8,
     "pacing": 10,
     "flow": 10,
-    "arabic": 10,
-    "value": 10
+    "arabic": 9,
+    "value": 9
   },
-  "minimum": 9,
-  "verdict": "Clean, well-sourced and well-paced. Explain 'compute', speak the quotes that now live only on screen, confirm the draft view with the founder, and it's ready to record.",
+  "minimum": 8,
+  "verdict": "Tight, well-paced and properly sourced; fix one overloaded number sentence, explain the IISS, give the definition segment a Gulf beat, and it's ready to record.",
   "defects": [
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Technical term a non-specialist would not know, unexplained",
-      "quote": "selling large amounts of compute to China-headquartered firms"
+      "rule": "A sentence carrying three or more figures",
+      "quote": "In 2025, G42 said it expected the first 200 megawatts to go live in 2026."
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Unfamiliar organisation name with no few-word explanation",
+      "quote": "analysts at the IISS and Carnegie note"
     },
     {
       "axis": "clarity",
       "severity": "minor",
-      "rule": "Abbreviation that does not work aloud",
-      "quote": "the one every CIO asks a vendor"
+      "rule": "A sentence over 25 words",
+      "quote": "AWS said two of its UAE facilities were \"directly struck\" by drones"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Written-English parenthetical construction that does not work aloud",
+      "quote": "In 2017, WAM, the state news agency, reports, it appointed"
+    },
+    {
+      "axis": "arabic",
+      "severity": "major",
+      "rule": "Reads as word-for-word translation, odd from a native speaker",
+      "quote": "For chips, most countries everywhere rely on a few suppliers."
+    },
+    {
+      "axis": "value",
+      "severity": "major",
+      "rule": "Story with no regional-lens beat for the Gulf",
+      "quote": "First, what the phrase actually means."
     }
   ],
   "worst_three": [
     {
-      "where": "selling large amounts of compute",
-      "problem": "'Compute' as a noun is jargon, and the broad audience hears 'controls destinations and data centres selling compute' as a tangle. The term is not explained until 'frontier compute' a segment later.",
-      "fix": "Rewrite as: 'Instead of tiers, it targets specific countries, and data centres that rent large amounts of computing power, what the industry calls compute, to Chinese-owned firms.'"
+      "where": "first 200 megawatts to go",
+      "problem": "Three numbers in one breath (2025, 200, 2026) blur together, so the listener loses which is the capacity and which is the date.",
+      "fix": "Split it into two sentences: \"G42 expects the first phase to go live in 2026. That first phase is 200 megawatts.\" Drop the \"In 2025\" announcement date, or move it into a separate sentence."
     },
     {
-      "where": "Jensen Huang, puts it more bluntly",
-      "problem": "A phone listener hears a setup ('puts it more bluntly') with no spoken payoff, because the quote exists only as on-screen text.",
-      "fix": "Speak the quote: 'Its CEO, Jensen Huang, puts it more bluntly: AI, like electricity and the internet, is essential infrastructure for every nation.' Do the same for the Tony Blair Institute card or cut it, since the spoken line already credits the Institute."
+      "where": "analysts at the IISS and",
+      "problem": "Most listeners have never heard of the IISS, so the warning lands as coming from an unknown voice.",
+      "fix": "Rewrite as: \"And analysts at the IISS, a London security think tank, and at Carnegie note that the new partnerships also create new dependencies.\""
     },
     {
-      "where": "every CIO asks a vendor",
-      "problem": "Curious non-technical listeners may not know the acronym, and the line carries the key idea of Wissam's view.",
-      "fix": "Rewrite as: 'The serious question is the one every IT chief asks a supplier: what happens if this relationship ends?'"
+      "where": "First, what the phrase actually",
+      "problem": "The definition segment never says what the concept means for the Gulf, so the regional listener has no stake until the next segment.",
+      "fix": "After the Seloom permission test, add one spoken line: \"For the Gulf, that test is the one that matters: can Abu Dhabi, Riyadh or Doha make a big AI decision without asking Washington first?\""
     }
   ],
   "samples": [
     {
       "hook": 10,
-      "clarity": 9,
+      "clarity": 8,
       "pacing": 10,
       "flow": 10,
-      "arabic": 10,
-      "value": 10
+      "arabic": 9,
+      "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 9
 }

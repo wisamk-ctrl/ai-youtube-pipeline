@@ -1,65 +1,95 @@
 {
   "scores": {
-    "hook": 9,
-    "clarity": 9,
+    "hook": 10,
+    "clarity": 6,
     "pacing": 9,
     "flow": 10,
     "arabic": 10,
-    "value": 10
+    "value": 9
   },
-  "minimum": 9,
-  "verdict": "Clean, well-sourced and easy to follow. Move the greeting after the first story, break up the opening run of words, fix the one ambiguous 'that', and get the founder's sign-off on the draft view before we roll.",
+  "minimum": 6,
+  "verdict": "Clear, well-signposted and properly sourced, but untangle the HUMAIN numbers, explain sovereign cloud and AWS, and add one breath in the Stargate cost passage before we record.",
   "defects": [
     {
-      "axis": "hook",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "Greeting must come after the first story, in ≤20 words",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+      "rule": "A sentence carrying three or more figures",
+      "quote": "In May 2025, it targeted 1.9 gigawatts by 2030, and 6.6 gigawatts by 2034."
     },
     {
-      "axis": "hook",
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "A sentence carrying three or more figures",
+      "quote": "a 5-gigawatt campus in the UAE, and HUMAIN's May 2025 target of 6.6 gigawatts by 2034"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Technical name with no few-word explanation",
+      "quote": "mandates sovereign cloud adoption"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Company name non-specialists may not know, unexplained",
+      "quote": "HUMAIN announced an AWS \"AI Zone\" worth more than 5 billion dollars"
+    },
+    {
+      "axis": "clarity",
       "severity": "minor",
-      "rule": "Hook carries more than one story or question",
-      "quote": "what a gigawatt of AI means, who is building it, and what 2026 changed"
+      "rule": "A sentence over 25 words",
+      "quote": "His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, put it at"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "A sentence over 25 words",
+      "quote": "I'm proud to see the Gulf become a place where serious AI computing gets built"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "A sentence over 25 words",
+      "quote": "give the video a like, then subscribe and tell me in the comments"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "I've spent 25 years in enterprise software, across the Middle East"
+      "quote": "In January 2026, His Excellency Omar Sultan Al Olama ... \"anywhere between 200 to 500 megawatts per quarter.\""
     },
     {
-      "axis": "clarity",
+      "axis": "value",
       "severity": "major",
-      "rule": "Pronoun whose referent could be two different things",
-      "quote": "Its chief executive said that would cost 77 billion dollars"
+      "rule": "Figure stated with no attribution",
+      "quote": "In spring 2025, the estimate was around 20 billion dollars."
     }
   ],
   "worst_three": [
     {
-      "where": "Hi everyone, welcome to AI",
-      "problem": "The listener gets the hook, then 24 words of greeting and CV before any real fact, with no breath for about 65 words, so the opening momentum stalls.",
-      "fix": "Cut the greeting from the cold open. Go from the hook straight into '[Pause] [Section: What a gigawatt of AI means] First, how do you measure a data centre?' After the first section ends ('That is up to half the world's population.'), add '[Pause] I'm Wissam Kishek, and this is AI This Week, from 25 years in regional enterprise software. [Pause]' That keeps the intro under 20 words. Then say 'Now to the biggest single plan in the region…'"
+      "where": "In May 2025, it targeted",
+      "problem": "Five numbers in one breath (a date, two capacities, two target years) blur together and the listener keeps none of them.",
+      "fix": "Split it: \"In May 2025, HUMAIN set two targets. [Pause] By 2030, 1.9 gigawatts. By 2034, 6.6 gigawatts.\" In the bottom line, cut to: \"Two: the Gulf's plans are enormous: a 5-gigawatt campus in the UAE, and a Saudi target of 6.6 gigawatts.\""
     },
     {
-      "where": "Its chief executive said that",
-      "problem": "After two targets, 1.9 GW by 2030 and 6.6 GW by 2034, the listener cannot tell which one the 77 billion dollars pays for.",
-      "fix": "Rewrite as: 'It aims for 6.6 gigawatts by 2034. Its chief executive said reaching that 2034 target would cost 77 billion dollars, at market rates at the time.'"
+      "where": "mandates sovereign cloud adoption",
+      "problem": "Leaders and general viewers hear an unexplained term at the very point the episode turns to what it means for their business.",
+      "fix": "Rewrite: \"And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 requires sovereign cloud, meaning cloud services kept in the country and under local control.\""
     },
     {
-      "where": "By the end, you'll understand",
-      "problem": "The hook stacks three promises right after its one striking fact, which dilutes the single image the listener should hold on to.",
-      "fix": "Keep the hook to one fact and one tension: 'A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says. [Pause] The Gulf is planning dozens of them, and 2026 showed what that really costs.'"
+      "where": "Reports differ on exactly what",
+      "problem": "Sixty-one words of costs, a minister's long title and a quoted build rate run together with no breath, so the build-rate figure gets lost.",
+      "fix": "Put a [Pause] after \"Reports differ on exactly what the figure covers.\" Also shorten the 27-word minister sentence: \"In January 2026, the UAE's Minister of State for AI, Omar Sultan Al Olama, put it at more than 30 billion. [Pause] That is about half as much again.\""
     }
   ],
   "samples": [
     {
-      "hook": 9,
-      "clarity": 9,
+      "hook": 10,
+      "clarity": 6,
       "pacing": 9,
       "flow": 10,
       "arabic": 10,
-      "value": 10
+      "value": 9
     }
   ],
   "stable": true,

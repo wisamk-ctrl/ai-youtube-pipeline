@@ -1,71 +1,95 @@
 {
   "scores": {
-    "hook": 9,
-    "clarity": 9,
+    "hook": 10,
+    "clarity": 6,
     "pacing": 10,
-    "flow": 10,
+    "flow": 9,
     "arabic": 10,
-    "value": 9
+    "value": 10
   },
-  "minimum": 9,
-  "verdict": "Clear, well-paced and properly sourced, but move the greeting after the first facts, give the Qatar section a real 'what it means' beat, and get the founder to sign off on the draft view before we roll.",
+  "minimum": 6,
+  "verdict": "Clear, well-paced and properly sourced, but fix the ambiguous 'it trailing them', split the three-figure Fanar line, explain QCRI, Cohere and 'pretraining' on first mention, and strip the new fact out of the bottom line before we record.",
   "defects": [
     {
-      "axis": "hook",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "Greeting or channel intro comes before the first story's facts",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
-    },
-    {
-      "axis": "hook",
-      "severity": "major",
-      "rule": "First story restates the hook's facts instead of carrying on",
-      "quote": "Yet the web offers little Arabic text to learn from."
+      "rule": "Unfamiliar name with no few-word explanation",
+      "quote": "Yet Qatar's QCRI says it is about half"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
-      "quote": "In February 2025, Cohere released Command R7B Arabic, with about 8 billion parameters."
+      "rule": "Pronoun whose referent could be two things",
+      "quote": "The same card shows it trailing them"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Technical term a non-specialist would not know, unexplained",
-      "quote": "it used eight times fewer pretraining tokens than Fanar 1.0"
+      "rule": "Sentence carrying three or more figures",
+      "quote": "more than seven points, from 67.35 to 74.67 percent"
     },
     {
-      "axis": "value",
+      "axis": "clarity",
       "severity": "major",
-      "rule": "A story that only reads the source with no analysis",
-      "quote": "Global companies compete too. In February 2025, Cohere released"
+      "rule": "Technical term with no explanation",
+      "quote": "it used eight times fewer pretraining tokens"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Company name a non-specialist would not know, unexplained",
+      "quote": "Cohere released Command R7B Arabic, a small model"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "HUMAIN says the service is hosted end-to-end on its own infrastructure"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "MBZUAI's large-model lab said Jais 3 leads open models"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "will it pick a home-grown Arabic model, or a global model"
+    },
+    {
+      "axis": "flow",
+      "severity": "major",
+      "rule": "Bottom line brings a new fact",
+      "quote": "first trained from scratch and later built on open foundations"
     }
   ],
   "worst_three": [
     {
-      "where": "Hi everyone, welcome to AI",
-      "problem": "Three sentences of greeting and biography sit between the hook and the answer, so the listener waits before getting any of the facts the hook promised.",
-      "fix": "Move the greeting after the first section's opening facts and cut it to one sentence of at most 20 words: 'I'm Wissam Kishek, and this is AI This Week, where 25 years of regional enterprise software meet the news.' Then go straight from the hook into 'Let's start with why Arabic is so hard for AI.'"
+      "where": "The same card shows it",
+      "problem": "Right after Llama's score, 'it' sounds like Llama and 'them' is unclear, so the listener may think Llama trails on English.",
+      "fix": "Rewrite as: 'The same model card shows Jais 2 trailing both Qwen and Llama on English instruction-following.'"
     },
     {
-      "where": "Fanar is built by QCRI",
-      "problem": "The Qatar section lists Fanar, K2 Think, Cohere and Nile-Chat one after another, with no line telling the listener what this means for the region, so it sounds like reading out press releases.",
-      "fix": "Before the leaderboard section, add a spoken analysis line marked as such: 'What this tells us: Qatar chose to adapt strong open models instead of training from zero, and global players like Cohere now offer small Arabic models. For a Gulf buyer, that means more choice, but licences differ: Fanar's allows commercial use, Cohere's does not.'"
+      "where": "a jump of more than",
+      "problem": "Three numbers in one breath (seven points, 67.35, 74.67) blur together and none sticks.",
+      "fix": "Split it: 'Yet on a standard Arabic knowledge test, the model card reports a jump of more than seven points. [Pause] It went from about 67 percent to about 75.' Keep exact decimals on screen only."
     },
     {
-      "where": "Cohere released Command R7B Arabic",
-      "problem": "A date, a model name containing a number, and a parameter count arrive in one breath, and the listener loses which number is which.",
-      "fix": "Split into two sentences: 'In February 2025, Cohere, a Canadian AI company, released Command R7B Arabic. It's a small model, about 8 billion parameters.' Also explain pretraining on first use: 'pretraining tokens, the text a model reads in its first big round of learning'."
+      "where": "first trained from scratch and",
+      "problem": "The bottom line introduces a claim never made in the episode (later Jais models built on open foundations), so the recap adds an unsourced new fact.",
+      "fix": "Replace with only what the episode said: 'Jais's flagships are large, with Jais 2 trained from scratch and its own Arabic vocabulary.'"
     }
   ],
   "samples": [
     {
-      "hook": 9,
-      "clarity": 9,
+      "hook": 10,
+      "clarity": 6,
       "pacing": 10,
-      "flow": 10,
+      "flow": 9,
       "arabic": 10,
-      "value": 9
+      "value": 10
     }
   ],
   "stable": true,

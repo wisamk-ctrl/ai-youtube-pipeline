@@ -1,74 +1,110 @@
 {
   "scores": {
-    "hook": 9,
-    "clarity": 9,
+    "hook": 10,
+    "clarity": 7,
     "pacing": 9,
     "flow": 10,
-    "arabic": 10,
+    "arabic": 9,
     "value": 9
   },
-  "minimum": 9,
-  "verdict": "Tight, well-sourced and listenable, but fix the greeting placement, add a breath in the SDAIA run, give the strategy section a 'why it matters' line, and get the founder to sign off the draft view before we record.",
+  "minimum": 7,
+  "verdict": "Well explained and properly sourced on the whole, but fix the A-five gap, break up the figure-heavy sentences, add two pauses in the strategy segment and trim the royal title before we record.",
   "defects": [
     {
       "axis": "hook",
-      "severity": "major",
-      "rule": "Greeting comes before the first story; must be one sentence, at most 20 words",
-      "quote": "Hi everyone, welcome to AI This Week. I'm Wissam Kishek."
+      "severity": "minor",
+      "rule": "Hook carries more than one number or question",
+      "quote": "about 600,000 chips. US approvals so far cover up to 35,000"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "A sentence carrying three or more figures",
+      "rule": "Technical name with no few-word explanation",
+      "quote": "the US moved the UAE to a category Washington calls A-five"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Sentence carrying three or more figures",
+      "quote": "around 27,000 GPUs and up to 84 megawatts, starting in the last quarter of 2026"
+    },
+    {
+      "axis": "clarity",
+      "severity": "major",
+      "rule": "Sentence carrying three or more figures",
       "quote": "open in the second quarter of 2026 with 100 megawatts"
     },
     {
       "axis": "clarity",
       "severity": "major",
-      "rule": "Unknown name with no few-word explanation",
-      "quote": "plans a 1.5 gigawatt AI campus at Oxagon, in NEOM"
+      "rule": "Unexplained term a non-specialist would not know",
+      "quote": "announced AI factories of up to 500 megawatts"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Sentence over 25 words",
+      "quote": "Then, on May 12, 2025, His Royal Highness Prince Mohammed"
+    },
+    {
+      "axis": "clarity",
+      "severity": "minor",
+      "rule": "Written-English construction that does not work aloud",
+      "quote": "Reuters reported, according to Arab News, that HUMAIN hired Goldman Sachs"
     },
     {
       "axis": "pacing",
       "severity": "major",
       "rule": "More than 60 spoken words with no [Pause]",
-      "quote": "SDAIA has three arms. One is the National Center for AI"
+      "quote": "Start with how the kingdom got here: five years"
+    },
+    {
+      "axis": "pacing",
+      "severity": "major",
+      "rule": "More than 60 spoken words with no [Pause]",
+      "quote": "SDAIA cites about 75 billion riyals of investment, and over 300 startups"
+    },
+    {
+      "axis": "arabic",
+      "severity": "major",
+      "rule": "Word-for-word translation, odd from a native speaker",
+      "quote": "His Royal Highness Prince Mohammed bin Salman bin Abdulaziz Al Saud"
     },
     {
       "axis": "value",
       "severity": "major",
-      "rule": "Story only reads the source, with no analysis",
-      "quote": "In July 2020, the National Strategy for Data and AI was approved."
+      "rule": "Figure stated with no attribution",
+      "quote": "HUMAIN's 2030 target has been reported as 1.9 gigawatts"
     }
   ],
   "worst_three": [
     {
-      "where": "Hi everyone, welcome to AI",
-      "problem": "Right after the hook, the listener gets three sentences of greeting and CV before any story facts, so the momentum from the 600,000-chip hook stalls.",
-      "fix": "Move the greeting after the first story's opening facts and cut it to one sentence of 20 words or fewer, e.g. 'I'm Wissam Kishek, and this is AI This Week, where we separate AI plans from AI reality.' The 25-years line can stay in the labelled 'Wissam's view' segment, where it already appears."
+      "where": "a category Washington calls A-five",
+      "problem": "Almost nobody knows what A-five means, so the UAE comparison ends on a label the listener cannot decode.",
+      "fix": "Rewrite: \"And on chips, in July 2026 Washington moved the UAE into a friendlier export category, called A-five, which makes it easier to buy advanced US chips.\" Adjust the gloss to whatever the Arabic source says the category allows."
     },
     {
-      "where": "Let's start with how the",
-      "problem": "About 85 words of names, acronyms and dates run with no breath, so a phone listener loses SDAIA and NCAI before being told to remember them.",
-      "fix": "Insert [Pause] after 'reports directly to the Prime Minister.' and again after 'Remember that name; it matters later.' That splits the run into chunks of about 42, 20 and 23 words."
+      "where": "around 27,000 GPUs and up to",
+      "problem": "Three figures in one breath (27,000 GPUs, 84 megawatts, Q4 2026) blur together on the first hearing.",
+      "fix": "Split into: \"The next concrete step came in October 2026: HUMAIN and NVIDIA announced around 27,000 GPUs. [Pause] That's up to 84 megawatts of power. It starts at the end of 2026, with large-scale deployment from mid-2027.\""
     },
     {
-      "where": "In July 2020, the National",
-      "problem": "The strategy section lists bodies, dates and targets but never says why they matter, so it sounds like a reading of SDAIA's website.",
-      "fix": "After the 2030 targets, add one analysis line, e.g. 'Why does this matter? Saudi Arabia built the policy and the people pipeline first, and HUMAIN is the vehicle meant to turn those targets into hardware.' Then add one regional beat on what this means for the Gulf."
+      "where": "Start with how the kingdom",
+      "problem": "The opening of the strategy segment runs about 85 words of acronyms and dates with no breath, so the listener loses SDAIA and NCAI.",
+      "fix": "Insert [Pause] after \"directly to the Prime Minister.\" and again after \"More on that later.\" Do the same in the targets passage, with a [Pause] after \"energy and mobility.\" before \"Then came Arabic AI.\""
     }
   ],
   "samples": [
     {
-      "hook": 9,
-      "clarity": 9,
+      "hook": 10,
+      "clarity": 7,
       "pacing": 9,
       "flow": 10,
-      "arabic": 10,
+      "arabic": 9,
       "value": 9
     }
   ],
   "stable": true,
   "language": "en",
-  "before_edits_minimum": 8
+  "before_edits_minimum": 9
 }

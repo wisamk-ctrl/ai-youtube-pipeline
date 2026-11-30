@@ -1,10 +1,9 @@
 # Checks
 
-- **words**: 1880
+- **words**: 1692
 - **target**: 1650
-- **unsourced**: 13
-- **claims**: 114
-- **critic_min**: 9
+- **unsourced**: 5
+- **claims**: 88
+- **critic_min**: 6
 
-## Still open
-- Length: 1880 spoken words; aim for about 1650.
+No open length or opening problems.
