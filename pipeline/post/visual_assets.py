@@ -479,6 +479,10 @@ NEVER = {
     "launch", "orbit", "satellite", "space", "lantern", "lamp", "kaleidoscope", "mandala", "ornament", "pattern",
     "microphone", "mic", "podcast", "radio", "air", "broadcast", "horror", "zombie", "monster", "skull", "ghost",
     "halloween", "smoke", "fire", "explosion", "religion", "religious", "mosque", "church", "temple",
+    # 2026-11-30 explainer drafts: Arabic religious calligraphy behind "language" lines (twice), cartoon students,
+    # a chalkboard moon, a green "matrix" rain, a "LOADING" game screen
+    "calligraphy", "islam", "islamic", "quran", "koran", "bismillah", "allah", "ramadan", "eid", "prayer", "muslim",
+    "arabesque", "anime", "cartoon", "manga", "chalkboard", "blackboard", "chalk", "matrix", "loading", "game",
 }
 _STOP = {"a", "an", "the", "of", "in", "on", "and", "with", "to", "for", "at", "by", "from", "light", "view", "close", "up"}
 
