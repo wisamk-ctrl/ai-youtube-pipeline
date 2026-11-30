@@ -64,6 +64,8 @@ Presight is G42's big-data analytics company. It listed on the Abu Dhabi Securit
 
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary. Khazna lists G42, MGX and Silver Lake as shareholders. Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
 
+G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs ten operational sites worldwide. In June 2026, it announced an expansion of its New York site to 60 megawatts. [Pause] In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars. In May 2026, it agreed terms with India's government for an AI supercomputer, Condor Galaxy India. [Pause] G42 also offers what it calls Digital Embassies. Under government-to-government agreements, a country's own laws govern its data, even on servers abroad.
+
 So step back. One group has had a hand in cloud, data, health and space.
 
 [Section: The money and the brains]
