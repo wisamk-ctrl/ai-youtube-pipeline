@@ -1,0 +1,245 @@
+[
+  {
+    "id": "03-data-residency-01",
+    "title": "OECD Trade Policy Paper No. 262: A Preliminary Mapping of Data Localisation Measures",
+    "source": "OECD",
+    "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2022/06/a-preliminary-mapping-of-data-localisation-measures_6ac088e7/c5ca3fed-en.pdf",
+    "published": "2022-06-13",
+    "summary": "The OECD says there is no single or official definition of data localisation; for its paper it defines it as 'an explicit requirement that data be stored and/or processed within the domestic territory'. It identifies three broad types: measures that mandate local storage but allow copies to be sent and processing to take place abroad; measures that mandate local storage and allow transfer or processing abroad under clearly defined conditions; and measures that mandate local storage and processing and prohibit transfers abroad (with ad hoc exceptions). By 2021 there were 92 data localisation measures in place across 39 countries, more than half of them from the previous five years, and two-thirds of measures in place involved a storage requirement with a flow prohibition. Authors: Javier López González, Francesca Casalini, Juan Porras.",
+    "source_type": "paper"
+  },
+  {
+    "id": "03-data-residency-02",
+    "title": "Data sovereignty versus data residency: What's the difference?",
+    "source": "IBM",
+    "url": "https://www.ibm.com/think/topics/data-sovereignty-vs-data-residency",
+    "published": "2025-01-17",
+    "summary": "IBM defines data sovereignty as 'the principle that nations have legal and regulatory authority over data that is generated or processed within their national borders' and data residency as 'the geographical location of data—the physical place where the data centers, servers or other systems that store or handle the data are located'. It says sovereignty is a legal concept and residency a geographical category, and that residency often determines sovereignty but is not the only factor (where data was collected or who it relates to can also matter; GDPR can apply to data held outside the EU). It says data residency requirements often come from internal policy or contracts, while data localization refers to legal requirements to keep data local, ranging from keeping a copy in-country to bans on transfers. Vendor explainer; IBM says it does not provide legal advice.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-03",
+    "title": "Federal Law No. (2) of 2019 Concerning the Use of Information and Communication Technology in Health Fields",
+    "source": "UAE Legislation portal",
+    "url": "https://uaelegislation.gov.ae/en/legislations/1209",
+    "published": "",
+    "summary": "Article 13: 'It is not permissible to store, process, generate or transform the health data and information outside State -which are related to the health services provided inside State- except in the case where a resolution is issued from the Health Authority in coordination with the Ministry.' Article 12 says the terms of storing health data inside the State are set by a resolution of the Minister with the health authorities. Article 24: violating Article 13 is punished by a penalty of no less than AED 500,000 and no more than AED 700,000. Article 20 requires health data to be kept for no less than 25 years from the last health procedure.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-data-residency-04",
+    "title": "UAE Decision on Health Data Law Provides Clarity",
+    "source": "Latham & Watkins",
+    "url": "https://lw.com/en/insights/2021/08/UAE-Decision-on-Health-Data-Law-Provides-Clarity",
+    "published": "2021-08-29",
+    "summary": "Latham says the Health Data Law (Federal Law No. 2 of 2019) was issued in February 2019 and came into effect in May 2019, and restricts transferring health information outside the UAE and requires storage or processing in the UAE unless approved by the health authority or the Minister. On 28 April 2021 the UAE issued Ministerial Decision No. 51 of 2021, which keeps that default but lists exemptions, following Cabinet Resolution No. 32 of 2020. The exemptions include treatment of overseas patients, medical samples sent abroad, approved scientific research (anonymised and encrypted), insurance and claims (anonymised, with consent), simple consumer medical devices, pharmacovigilance, health-authority approval, remote medical services and patient consent; several require a copy of the data to be kept inside the UAE. Law firm client alert; not legal advice.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-05",
+    "title": "Article 6: Outsourcing Outside the UAE (Outsourcing Regulation for Banks)",
+    "source": "Central Bank of the UAE Rulebook",
+    "url": "https://rulebook.centralbank.ae/en/rulebook/article-6-outsourcing-outside-uae",
+    "published": "2021-07-15",
+    "summary": "Circular C 14/2021, effective from 15/7/2021, status in force. 6.1: 'Banks must ensure that the Master System of Record, which includes all Confidential Data, is continuously maintained and stored within the UAE.' 6.2: with Central Bank approval, branches of foreign banks may comply by keeping a copy of the Master System of Record, updated at least daily, in the UAE. 6.3: customers' Confidential Data must not be shared outside the UAE without Central Bank approval and the customer's prior written consent. 6.6: banks may not outsource storage to any jurisdiction where bank secrecy or other laws restrict access to data needed for supervision; 6.12 extends the obligations to subcontractors.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-data-residency-06",
+    "title": "Data residency rules reshape payment technology in Qatar and the Gulf",
+    "source": "Gulf Times",
+    "url": "https://gulf-times.com/article/737122/qatar/data-residency-rules-reshape-payment-technology-in-qatar-and-the-gulf",
+    "published": "2026-10-31",
+    "summary": "Gulf Times reports that under the Qatar Central Bank's Data Handling and Protection Regulation, issued in February 2025, QCB-supervised financial institutions must keep the main environment in which customers' personal and financial data is stored and processed inside the State of Qatar, and using an environment abroad requires QCB's explicit approval. It reports that the Central Bank of the UAE requires licensed payment providers to store user and transaction data within the Emirates and that the Saudi Central Bank expects customer and payment data to remain in the Kingdom. It says Microsoft has run a cloud region in Doha since 2022, Oracle operates data centers in Saudi Arabia and the UAE, and AWS has one in Bahrain, so a provider in several Gulf markets needs a separate set-up in each country. QCB data: payment system transactions rose 40% year-on-year to QR106.81bn in July 2026.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-07",
+    "title": "International Personal Data Transfers under Saudi Arabia's Data Protection Law",
+    "source": "King & Spalding",
+    "url": "https://kslaw.com/insights/articles/international-personal-data-transfers-under-saudi-arabias-data-protection-law",
+    "published": "2025-11-17",
+    "summary": "In August 2024 SDAIA issued the Regulation on Personal Data Transfer Outside the Kingdom, which permits transfers if conditions and safeguards are met. A transfer needs a permitted purpose and must meet additional conditions: no prejudice to national security or the Kingdom's vital interests, an adequate level of protection at the destination (as determined by SDAIA), and data minimisation. Exempt cases can instead rely on a safeguard (Saudi standard contractual clauses, binding common rules, or a certificate of accreditation) plus a risk assessment; SDAIA issued a Risk Assessment Guideline for transfers in February 2025. The firm says SDAIA has not disclosed the list of approved jurisdictions, and that there are separate local requirements for other forms of data such as highly confidential state secrets. The PDPL applies to processing of data of individuals residing in Saudi Arabia by entities outside it (Article 3).",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-08",
+    "title": "The SDAIA publishes draft amendments to the Implementing Regulations of the PDPL",
+    "source": "Clyde & Co",
+    "url": "https://clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+    "published": "2026-10-08",
+    "summary": "SDAIA published draft amendments to the PDPL Implementing Regulations for public consultation from 6 October 2026 to 5 November 2026. One of the most significant is an express localisation requirement in Article 23: controllers would be required to store personal data within the Kingdom, while transfers and disclosures abroad remain permitted under the PDPL. Clyde & Co says the current framework does not impose a general requirement to store personal data in KSA. The draft would also make registration in the National Register of Controllers mandatory for controllers that transfer or disclose personal data outside KSA. If approved, the amended regulations enter into force 60 days after publication in the Official Gazette. The PDPL became fully enforceable on 14 September 2024.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-09",
+    "title": "SDAIA Consults on Extensive Amendments to the Saudi PDPL Implementing Regulation",
+    "source": "Reed Smith",
+    "url": "https://reedsmith.com/our-insights/blogs/viewpoints/102o5at/sdaia-consults-on-extensive-amendments-to-the-saudi-pdpl-implementing-regulation",
+    "published": "2026-10-16",
+    "summary": "Reed Smith says draft Article 23(2) introduces an express requirement for controllers to store personal data within KSA, but adds that 'personal data may be transferred or disclosed outside the Kingdom in accordance with the provisions of the Law and its Implementing Regulations'. It says this creates ambiguity: it could mean a local copy must always be kept, or it could set only a baseline that does not change the current position. If the first reading is intended, the firm says it would be a major policy shift for businesses hosting Saudi personal data abroad. The consultation closed on 5 November 2026.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-10",
+    "title": "Essential Cybersecurity Controls (ECC-2:2024)",
+    "source": "National Cybersecurity Authority (Saudi Arabia)",
+    "url": "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+    "published": "",
+    "summary": "The NCA's ECC-2:2024 change table lists sub-control 4-2-3-3, 'Entity's information hosting and storage must be inside the Kingdom of Saudi Arabia', as deleted. The stated reason: controls related to data localization have been transferred from the document to the National Data Management Office (NDMO) at SDAIA, and entities must refer to the NDMO regarding data localization. Publication date given only as the 2024 edition; exact day not shown in the text fetched.",
+    "source_type": "government"
+  },
+  {
+    "id": "03-data-residency-11",
+    "title": "Data residency and inference residency for ChatGPT",
+    "source": "OpenAI Help Center",
+    "url": "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt",
+    "published": "",
+    "summary": "Data residency keeps customer content stored at rest in a chosen region; inference residency additionally keeps model inference (GPU execution) on customer content in-region. Storage-at-rest regions: Australia, Canada, Europe (EEA + Switzerland), India, Japan, Singapore, South Korea, United Arab Emirates, United Kingdom, United States. Inference residency regions: Europe (EEA + Switzerland), United States, United Arab Emirates. For UAE inference residency, the GPT-5.6 family is available, and internal search, improved memory, GPT-Live and workspace agents are not. Even with inference residency, CPU-based processing (e.g. extracting text from PDFs, routing), authentication, analytics, workspace metadata, billing, logins and external integrations (apps, MCP servers, web search) may occur or be stored outside the region. ChatGPT Enterprise bought through AWS Marketplace gets inference residency only in the United States. Page read 2026-11-30; no publication date shown.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-12",
+    "title": "Data residency | OpenAI API",
+    "source": "OpenAI developer documentation",
+    "url": "https://developers.openai.com/api/docs/guides/data-residency",
+    "published": "",
+    "summary": "OpenAI says data residency endpoints are charged a 10% uplift for models released on or after March 5, 2026 that are eligible for data residency. Storage: customer content is stored at rest in the selected region when an endpoint needs persistence. Processing: if a region supports regional processing, inference also runs there; if not, OpenAI 'may also process and temporarily store Customer Content outside of the Region'. The page says 'Support for regional storage does not imply support for regional processing.' The UAE (ae.api.openai.com) is listed with storage Yes and processing Yes, 'Contact sales to access this region', with listed models including gpt-5.6-luna and gpt-5.5-2026-04-23. Page read 2026-11-30.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-13",
+    "title": "OpenAI now offers inference residency to UAE enterprise users",
+    "source": "Middle East AI News",
+    "url": "https://www.middleeastainews.com/p/openai-now-offers-inference-residency",
+    "published": "2026-08-12",
+    "summary": "Reports that OpenAI switched on inference residency in the UAE, the first market in MENA where ChatGPT Enterprise and Edu customers can keep model execution, not just storage, in-country; the UAE joined the United States and Europe as the only three such regions. It says UAE became a supported ChatGPT data residency region in November 2025. At the time it said UAE inference residency supported only GPT-5.2, with features such as image generation, internal search and improved memory unavailable. It says data residency remains free for ChatGPT Enterprise and Education customers. Article states it was written with AI assistance; source given as OpenAI.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-14",
+    "title": "Emirates NBD Becomes First MENA Bank to Harness OpenAI's Sovereign AI Infrastructure for customers in the UAE",
+    "source": "Emirates NBD",
+    "url": "https://emiratesnbd.com/en/media-center/emirates-nbd-becomes-first-mena-bank-to-harness",
+    "published": "2026-10-19",
+    "summary": "Dubai, 19 October 2026: Emirates NBD and OpenAI announced an enterprise collaboration that the bank says will make it the first bank in the MENA region to deploy OpenAI's GPT models using in-country inference infrastructure in the UAE. The release says in-country inference lets financial institutions adopt frontier AI 'while supporting local regulatory expectations around data residency, privacy and operational resilience'. Use areas: customer engagement across digital channels, risk and compliance analytics, automating knowledge-intensive workflows and employee productivity; the bank will connect the models to its internal systems, APIs and enterprise data. Quotes from Miguel Rio-Tinto (Group Chief Digital and Information Officer) and Farouk El Hamzawi (Head of Enterprise, OpenAI MENA).",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-15",
+    "title": "Microsoft Announces In-Country Data Processing for Microsoft 365 Copilot in the UAE",
+    "source": "Microsoft Source EMEA",
+    "url": "https://news.microsoft.com/source/emea/2025/10/microsoft-announces-in-country-data-processing-for-microsoft-365-copilot-in-the-uae-to-accelerate-ai-adoption",
+    "published": "2025-10-14",
+    "summary": "Microsoft announced local data processing for Microsoft 365 Copilot in the UAE, 'exclusively for qualified UAE organizations', to be available in early 2026 from its data centers in Dubai and Abu Dhabi. It says all Copilot interaction data (prompts and responses) is stored and processed within the UAE 'under normal operations'. It says Copilot is compliant with the AI Policy issued by the UAE Cyber Security Council and that the initiative was developed with the Cyber Security Council and the Dubai Electronic Security Center (DESC). Quotes from Omar Sultan Al Olama, Dr Mohamed Al Kuwaiti, Mansoor Al Mansoori (G42) and Yousuf Hamad Al Shaibani (DESC).",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-16",
+    "title": "Microsoft Announces That Saudi Arabia East Datacenter Region Will Be Available in November 2026",
+    "source": "Microsoft Source EMEA",
+    "url": "https://news.microsoft.com/source/emea/2026/08/microsoft-announces-saudi-arabia-east-datacenter-region-will-be-available-in-november-2026",
+    "published": "2026-08-31",
+    "summary": "Riyadh, 31 August 2026: Microsoft confirmed its Saudi Arabia East datacenter region will be available to customers in November 2026, letting organizations host eligible workloads and data locally. The region is in the Eastern Province and comprises three Azure Availability Zones. An IDC study sponsored by Microsoft estimates $44 billion in new revenues for the Saudi economy between 2027 and 2030 from Microsoft's ecosystem, with the new region contributing about 13.4% of that. Microsoft says it is collaborating with HUMAIN.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-17",
+    "title": "First Microsoft cloud regions in Middle East now available",
+    "source": "Microsoft Azure Blog",
+    "url": "https://azure.microsoft.com/en-us/blog/first-microsoft-cloud-regions-in-middle-east-now-available",
+    "published": "2019-06-19",
+    "summary": "On 19 June 2019 Microsoft said Azure and Office 365 were generally available from its first cloud datacenter regions in the Middle East, in Abu Dhabi and Dubai, UAE, with Dynamics 365 and Power Platform expected by the end of 2019. Microsoft says delivering cloud services from datacenters in a given geography helps organizations meet their data residency, security and compliance needs, and that it was the first cloud provider in the UAE to achieve Dubai Electronic Security Center certification for its cloud services.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-18",
+    "title": "Microsoft opens first global datacenter region in Qatar",
+    "source": "Microsoft Middle East & Africa News Center",
+    "url": "https://news.microsoft.com/en-xm/2022/08/31/microsoft-opens-first-global-datacenter-region-in-qatar-bringing-new-opportunities-for-a-cloud-first-economy",
+    "published": "2022-08-31",
+    "summary": "Microsoft announced the launch of its datacenter region in Qatar, saying it was the first hyperscale cloud provider to deliver enterprise-grade services in the country, with Azure and Microsoft 365 available at launch. It says it received the National Information Assurance certification issued by Qatar's National Cyber Security Agency earlier that year.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-19",
+    "title": "Document history for AWS Regions and Availability Zones",
+    "source": "AWS documentation",
+    "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/doc-history.html",
+    "published": "",
+    "summary": "AWS lists the launch of the Middle East (Bahrain) Region (me-south-1) on July 30, 2019 and the Middle East (UAE) Region (me-central-1) on August 29, 2022. No Saudi Arabia region appears in the list as launched (latest entry: Asia Pacific (New Zealand), September 2, 2025). Page read 2026-11-30.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-20",
+    "title": "AWS cloud region in Saudi Arabia",
+    "source": "About Amazon",
+    "url": "https://www.aboutamazon.com/news/aws/aws-cloud-region-saudi-arabia",
+    "published": "2026-08-31",
+    "summary": "AWS announced at LEAP in Riyadh that its first AWS Region in Saudi Arabia is on track to launch in December 2026. The region, first announced in March 2024, represents more than $5.3 billion (19.88 billion Saudi riyal) of planned investment. With HUMAIN, AWS will make up to 50 MW of capacity available in Saudi Arabia's first AI Zone by 2028. HUMAIN's ALLAM Arabic model will 'soon' be available through Amazon Bedrock. Date is the page's metadata date.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-21",
+    "title": "AWS Health Dashboard: Operational issue - Multiple services (UAE) and (Bahrain)",
+    "source": "AWS Health Dashboard",
+    "url": "https://health.aws.amazon.com/",
+    "published": "",
+    "summary": "AWS's status posts say a UAE availability zone (mec1-az2) 'was impacted by objects that struck the data center, creating sparks and fire', and later that 'both affected regions have experienced physical impacts to infrastructure as a result of drone strikes'; in the UAE two facilities were directly struck, and in Bahrain a strike close to a facility caused physical impacts. Two of three UAE availability zones were significantly impaired; S3 is designed to withstand the loss of one zone, and with two impaired customers saw high failure rates. On Apr 30 AWS said the UAE region 'is currently unable to reliably support customer applications' and strongly recommended customers migrate accessible resources to other Regions and restore from remote backups. On Sep 15 AWS said it is unable to restore access to resources and data hosted exclusively in mec1-az2, and for Bahrain, that damage 'exceeded what our regional and multi-AZ services are designed to withstand' and it is unable to restore resources and data hosted exclusively in that region; a further Bahrain update is due in early 2027. The dashboard shows month and day only; the year (2026) comes from items 03-data-residency-22 and -23.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-22",
+    "title": "AWS says drones hit two of its datacenters in UAE, urges users to move resources to different regions",
+    "source": "The Register",
+    "url": "https://www.theregister.com/off-prem/2026/03/02/aws-says-drones-hit-two-of-its-datacenters-in-uae/4663049",
+    "published": "2026-03-02",
+    "summary": "The Register reports disruptions to multiple AWS availability zones in the UAE and Bahrain beginning 1 March 2026, a day after the US and Israel launched strikes on Iran, and that AWS confirmed drone strikes as the cause. It quotes AWS recommending that 'customers with workloads running in the Middle East consider taking action now to backup data and potentially migrate your workloads to alternate AWS Regions'. It reports that Snowflake attributed regional service disruptions to the AWS outage, and that Google, Amazon, Microsoft and Oracle all operate facilities in the affected countries, with only Amazon's status pages reporting conflict-related outages at the time.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-23",
+    "title": "AWS 'unable to restore access' to data centers hit by Iran strikes",
+    "source": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/aws-unable-to-restore-access-to-data-centers-hit-by-iran-strikes/",
+    "published": "2026-09-16",
+    "summary": "DCD reports AWS's September 2026 status update that it is unable to restore access to resources and data hosted exclusively in the UAE's mec1-az2 zone and in the Bahrain region. An Amazon spokesperson told DCD that the idea it will not reopen the impacted data centers contradicts its status updates, but declined to say whether they would be reopened with new hardware or replaced. AWS says it is working on replacing affected infrastructure and will share Bahrain plans in early 2027. DCD says Iran's IRGC claimed a second attack on the Bahrain region in July.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-24",
+    "title": "Regions and Availability Domains",
+    "source": "Oracle Cloud Infrastructure documentation",
+    "url": "https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm",
+    "published": "",
+    "summary": "Oracle's commercial-realm region list includes Saudi Arabia Central (Riyadh, me-riyadh-1), Saudi Arabia West (Jeddah, me-jeddah-1), UAE Central (Abu Dhabi, me-abudhabi-1) and UAE East (Dubai, me-dubai-1), each with 1 availability domain. Oracle says customers may deploy in different regions 'to meet varying requirements for legal jurisdictions, tax domains, and other business or social criteria' and to mitigate region-wide events. Page read 2026-11-30.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-25",
+    "title": "Google to launch Saudi cloud region this week",
+    "source": "DatacenterDynamics",
+    "url": "https://datacenterdynamics.com/en/news/google-to-launch-saudi-cloud-region-this-week",
+    "published": "2023-11-13",
+    "summary": "DCD reports Google would launch its Saudi Arabian cloud region, based in Dammam and set to be operated in partnership with Aramco, at an event on 15 November 2023; plans were officially announced in late 2020. It reports Google launched a cloud region in Doha, Qatar in April 2023 and was planning another in Kuwait, and that Oracle's Jeddah region opened in 2020. It notes criticism from 39 human rights organizations of the Saudi region.",
+    "source_type": "press"
+  },
+  {
+    "id": "03-data-residency-26",
+    "title": "Data residency - Claude Platform Docs",
+    "source": "Anthropic",
+    "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+    "published": "",
+    "summary": "Anthropic's API has two independent settings: 'inference geo' (where model inference runs, per request) and 'workspace geo' (where data is stored at rest and where endpoint processing such as image transcoding and code execution occurs). Only 'us' and 'global' inference geos are available ('global' may run in any available geography); 'us' is the only workspace geo and cannot be changed after creation. US-only inference is priced at 1.1x the standard rate on Claude 4.6 and later models. Page read 2026-11-30; it lists no Gulf geography.",
+    "source_type": "primary"
+  },
+  {
+    "id": "03-data-residency-27",
+    "title": "Data residency | Gemini Enterprise Agent Platform",
+    "source": "Google Cloud documentation",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency",
+    "published": "2026-11-24",
+    "summary": "Google separates data at rest (stays in the chosen Google Cloud location) from ML processing (decided by the endpoint). Requests to a 'global' endpoint 'may be processed in any Google Cloud location around the world, and therefore don't provide any data residency guarantees'. Locational endpoints keep ML processing within the country or jurisdiction of that region. The per-model ML-processing tables on the page have columns for US and EU multi-regions, Brazil, Canada, France, Germany, Netherlands, UK, Australia, India, Japan, Singapore and South Korea (Google models), and no column for any Gulf region. Last updated 2026-11-24.",
+    "source_type": "primary"
+  }
+]
