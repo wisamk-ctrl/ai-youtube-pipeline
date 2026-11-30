@@ -32,6 +32,8 @@ On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Adv
 
 At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and G42's chief executive, Peng Xiao.
 
+The council has changed since then. [Pause] It was reconstituted in February 2025, and again that October. Abu Dhabi's Media Office now lists eleven people on it. Khaldoon Al Mubarak became its Secretary General. [Pause] The Media Office calls it Abu Dhabi's supreme authority for AI projects, investments and research. Its stated goal is what it calls the world's first fully AI-native government, by 2027.
+
 [Pause] Remember those names. You'll see them again, because they connect the institutions in this story. And roles change, so every post I mention is as of late 2026.
 
 [Section: G42, a family of companies]
