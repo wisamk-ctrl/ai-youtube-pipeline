@@ -782,3 +782,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Heads of state, royals and ministers** are shown only from a pin in `config/photo_pins.yaml` (`photos.needs_pin`);
   without one the shot is a name card. Pins are added only after checking the file by eye.
 - **The AI-twin disclosure** now also steps past full-screen cards, not only cue cards (it sat on a number card's label).
+
+## 2026-11-30: rendering the 4K version on the founder's Mac was measured and dropped
+- **Measured** on W48-en at commit 7fdcb68 (M2 Pro, 10 cores, against GitHub's 4-vCPU runner, run 46362405013): the same
+  post-production stages took 1930 s on the Mac and 4261 s on GitHub, 2.21 times faster.
+- **The upload undoes much of it.** The render's output is 5.55 GB and has to go back to GitHub for the publish step. At the
+  Mac's measured 50 Mbps that is about 880 s at best; GitHub's runner uploads it in 141 s. Render plus upload: 73.4 min on
+  GitHub, 46.8 min on the Mac, 1.57 times faster, about 27 minutes saved once a week.
+- **Not worth its cost:** a self-hosted runner on a public repository, a workflow that must run on two operating systems,
+  and a dependence on a laptop being on. Founder's decision: stay on GitHub's runners.
+- **The Mac's hardware video encoder is no help.** At 4K it was slower than libx264 `veryfast` (34 s against 21 s for one
+  minute) and scored lower at the same bitrate (VMAF 94.7, worst frame 70.3, against 97.2 and 94.9).
+- **Where the time is,** on any machine: the cards stage (850 s on GitHub, and the stage that gained least on the Mac) and
+  the size of the week's output. Measure a transfer before quoting a speed-up that depends on moving files.
