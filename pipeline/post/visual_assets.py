@@ -489,7 +489,7 @@ OFF_TOPIC = {
 # Rejected even when the shot's own search asks for them (W48-en: an alien, the moon, a rocket, a lantern, a
 # kaleidoscope and an "on air" desk reached a news episode; founder 2026-11-28: "it has nothing to do with the video").
 # Bump when the footage rules change (NEVER words, relevance), so cached stock picks are chosen again.
-STOCK_RULES = "2026-11-30"
+STOCK_RULES = "2026-11-30b"
 
 NEVER = {
     "alien", "aliens", "ufo", "extraterrestrial", "humanoid", "moon", "lunar", "planet", "planets", "galaxy",
@@ -501,6 +501,8 @@ NEVER = {
     # a chalkboard moon, a green "matrix" rain, a "LOADING" game screen
     "calligraphy", "islam", "islamic", "quran", "koran", "bismillah", "allah", "ramadan", "eid", "prayer", "muslim",
     "arabesque", "anime", "cartoon", "manga", "chalkboard", "blackboard", "chalk", "matrix", "loading", "game",
+    # 2026-11-30 second drafts: a national flag (Yemen) behind an energy line, a grey 3D mannequin, retro synthwave
+    "flag", "flags", "mannequin", "synthwave", "retro", "cassette",
 }
 _STOP = {"a", "an", "the", "of", "in", "on", "and", "with", "to", "for", "at", "by", "from", "light", "view", "close", "up"}
 
