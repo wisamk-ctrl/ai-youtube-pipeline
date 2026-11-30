@@ -25,9 +25,12 @@ import html
 import json
 import logging
 import os
+import queue
 import re
 import shutil
 import subprocess
+import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -352,6 +355,78 @@ class Renderer:
         return frames
 
 
+class CardJob:
+    """One clip to make on the card pool: `error` holds what went wrong, once `done` is set."""
+
+    def __init__(self, fn, after: "CardJob | None" = None):
+        self.fn, self.after = fn, after
+        self.done = threading.Event()
+        self.error: Exception | None = None
+        self.seconds = 0.0
+
+
+class CardPool:
+    """Cards made side by side (2026-12-01). They were made strictly one after another, and on GitHub's four
+    processors that was the largest part of a 4K render (850 s of W48-en's 71 minutes). Each worker thread has its
+    own Chromium, opened on first use and closed on that same thread: Playwright's browser belongs to the thread
+    that started it. A job is `fn(renderer)`; one that replaces another's file (`after`) waits for it."""
+
+    def __init__(self, workers: int, make_renderer):
+        self.workers, self.make_renderer = max(1, int(workers)), make_renderer
+        self.queue: queue.Queue = queue.Queue()
+        self.jobs: list[CardJob] = []
+        self.threads: list[threading.Thread] = []
+
+    def submit(self, fn, after: CardJob | None = None) -> CardJob:
+        job = CardJob(fn, after)
+        self.jobs.append(job)
+        self.queue.put(job)
+        if len(self.threads) < min(self.workers, len(self.jobs)):
+            t = threading.Thread(target=self._work, name=f"cards-{len(self.threads)}", daemon=True)
+            self.threads.append(t)
+            t.start()
+        return job
+
+    def _work(self) -> None:
+        renderer = None
+        try:
+            while True:
+                job = self.queue.get()
+                if job is None:
+                    return
+                t0 = time.monotonic()
+                try:
+                    if job.after is not None:
+                        job.after.done.wait()
+                    if renderer is None and self.make_renderer:
+                        renderer = self.make_renderer()
+                        renderer.__enter__()
+                    job.fn(renderer)
+                except Exception as exc:  # noqa: BLE001 — kept on the job: the caller gives that shot a house shot
+                    job.error = exc
+                finally:
+                    job.seconds = time.monotonic() - t0
+                    job.done.set()
+        finally:
+            if renderer is not None:
+                try:
+                    renderer.__exit__(None, None, None)
+                except Exception:  # noqa: BLE001
+                    pass
+
+    def drain(self) -> None:
+        """Wait for every job handed in so far."""
+        for job in list(self.jobs):
+            job.done.wait()
+
+    def close(self) -> None:
+        for _ in self.threads:
+            self.queue.put(None)
+        for t in self.threads:
+            t.join()
+        self.threads = []
+
+
 def _ff(*args: str) -> None:
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
 
@@ -395,7 +470,8 @@ def card_clip(frames_dir: Path, count: int, seconds: float, dest: Path, w: int, 
     n = max(1, round(seconds * fps))
     m = max(1, n - count)
     p = f"max(0,on-{count})/{m}"
-    vf = (f"tpad=stop_mode=clone:stop_duration={m / fps + 1:.3f},scale={ow}:{oh},"
+    # scaled once, before the hold: after it, the same held frame was converted again for every frame of the shot
+    vf = (f"scale={ow}:{oh},tpad=stop_mode=clone:stop_duration={m / fps + 1:.3f},"
           f"zoompan=z='1+{drift}*{p}':x='iw/2-(iw/zoom/2)+iw*{drift / 3:.4f}*{p}':y='ih/2-(ih/zoom/2)'"
           f":d=1:s={w}x{h}:fps={fps}")
     _ff("-framerate", str(fps), "-i", str(frames_dir / "f%04d.png"), "-vf", vf, "-frames:v", str(n), *_enc(fps), str(dest))
@@ -921,20 +997,38 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         except (OSError, ValueError):
             return False
 
-    def cached(key_parts: tuple, need: int, frames: int, make) -> Path:
+    # The cards are made on a pool, side by side, while this loop goes on choosing the later shots (CardPool). A
+    # card's place in `clips` is its file in the store, which exists by the time build() returns.
+    pool = CardPool(int(v.get("card_workers", 2)), lambda: Renderer(w, h, theme))
+    pending: dict[str, tuple[CardJob, int]] = {}      # this run's cards still being made: key -> (job, frames)
+    waiting: list[tuple] = []                         # (job, n, shot, secs, dest): who to give a house shot if it fails
+
+    def cached(key_parts: tuple, need: int, frames: int, make, shot: tuple) -> Path:
+        """`make(renderer)` draws the clip, on a pool thread, with that thread's own browser."""
         nonlocal reused
         # the theme is part of every card's key: a change of identity draws every card again
         key = card_key(key_parts, w, h, fps, theme)
         hit, meta_f = store / f"{key}.mp4", store / f"{key}.json"
         kept_keys.update({hit.name, meta_f.name})
-        if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
+        prior = pending.get(key)
+        if prior and prior[1] >= need:          # the same card again in this episode: one clip serves both shots
+            reused += 1
+            waiting.append((prior[0], *shot))
+            return hit
+        if not prior and hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
             reused += 1
             return hit
-        with TIMER.detail("visuals: cards (browser frames + encode)"):
-            made = make()
-        store.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(made, hit)
-        meta_f.write_text(json.dumps({"frames": frames}), encoding="utf-8")
+
+        def job(r) -> None:
+            made = make(r)
+            store.mkdir(parents=True, exist_ok=True)
+            part = hit.with_suffix(".part")
+            shutil.copyfile(made, part)
+            os.replace(part, hit)
+            meta_f.write_text(json.dumps({"frames": frames}), encoding="utf-8")
+        j = pool.submit(job, after=prior[0] if prior else None)
+        pending[key] = (j, frames)
+        waiting.append((j, *shot))
         return hit
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
@@ -970,13 +1064,13 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             s.notes.append(f"{why}; house network animation")
             fdir = work / f"shot_{n:03d}_motion"
 
-            def network() -> Path:
+            def network(r) -> Path:
                 with TIMER.detail("visuals: generated motion"):
-                    renderer.tech_motion(seed, fdir, secs, fps=fps)
+                    r.tech_motion(seed, fdir, secs, fps=fps)
                 _ff("-framerate", str(fps), "-i", str(fdir / "f%04d.png"), "-vf", f"scale={w}:{h},fps={fps}",
                     "-frames:v", str(frames), *_enc(fps), str(dest))
                 return dest
-            return made(cached(("house-network", seed), need, frames, network))
+            return made(cached(("house-network", seed), need, frames, network, (n, s, secs, dest)))
         while lib_left:
             key, url = lib_left.pop(0)
             try:
@@ -986,10 +1080,12 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 continue
             if src:
                 s.notes.append(f"{why}; our own library clip «{key}»")
-                return made(cached(("house-library", url), need, frames, lambda: stock_clip(src, secs, dest, w, h, fps)))
+                return made(cached(("house-library", url), need, frames, lambda r: stock_clip(src, secs, dest, w, h, fps),
+                                   (n, s, secs, dest)))
         s.notes.append(f"{why}; house backdrop")
-        return made(cached(("house-backdrop", seed), need, frames, lambda: still_clip(
-            renderer.still(backdrop_html(seed, w, h, theme), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps)))
+        return made(cached(("house-backdrop", seed), need, frames, lambda r: still_clip(
+            r.still(backdrop_html(seed, w, h, theme), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps),
+            (n, s, secs, dest)))
 
     try:
         seen: dict[tuple, int] = {}
@@ -1056,8 +1152,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     else:
                         page = source_html(item, w, h, theme)
                     fdir = work / f"shot_{n:03d}_frames"
-                    clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
-                        fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
+                    clips[n] = cached(("card", page), need, made_frames,
+                                      lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(
+                                          fdir, r.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps),
+                                      (n, s, secs, dest))
                 elif s.kind in charts_mod.CHART_KINDS:
                     spec = charts_mod.lookup(charts, s.kind, s.payload)
                     if spec is None:
@@ -1073,15 +1171,18 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     s.notes.append(f"{s.kind} «{s.payload}» ({charts_mod.content_hash(spec)})")
                     # keyed by the chart's content (and the page drawn from it): an edit to charts.yaml re-renders
                     clips[n] = cached(("chart", s.kind, charts_mod.content_hash(spec), page), need, made_frames,
-                                      lambda: card_clip(fdir, renderer.animate(page, fdir, round(secs * fps), fps,
-                                                                               intro=intro),
-                                                        secs, dest, w, h, fps, drift=0.015))
+                                      lambda r, page=page, fdir=fdir, secs=secs, dest=dest, intro=intro: card_clip(
+                                          fdir, r.animate(page, fdir, round(secs * fps), fps, intro=intro),
+                                          secs, dest, w, h, fps, drift=0.015),
+                                      (n, s, secs, dest))
                 elif s.kind == "number":
                     fig, _, label = s.payload.partition("|")
                     fdir = work / f"shot_{n:03d}_frames"
-                    clips[n] = cached(("number", fig.strip(), label.strip()), need, made_frames, lambda: card_clip(
-                        fdir, renderer.count_up(fig.strip(), label.strip(), fdir, min(int(fps * 1.2), round(secs * fps)), fps),
-                        secs, dest, w, h, fps))
+                    clips[n] = cached(("number", fig.strip(), label.strip()), need, made_frames,
+                                      lambda r, fig=fig.strip(), label=label.strip(), fdir=fdir, secs=secs, dest=dest: card_clip(
+                                          fdir, r.count_up(fig, label, fdir, min(int(fps * 1.2), round(secs * fps)), fps),
+                                          secs, dest, w, h, fps),
+                                      (n, s, secs, dest))
                 elif s.kind == "photo":
                     from pipeline.post.photos import fetch_photo, used_elsewhere
                     from pipeline.post.photos import needs_pin, pinned
@@ -1092,8 +1193,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
                         page = title_html(", ".join(x for x in (who or subject, role) if x), w, h, theme)
                         fdir = work / f"shot_{n:03d}_frames"
-                        clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
-                            fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
+                        clips[n] = cached(("card", page), need, made_frames,
+                                          lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(
+                                              fdir, r.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps),
+                                          (n, s, secs, dest))
                         continue
                     with TIMER.detail("visuals: photos"):
                         got = fetch_photo(subject, photo_dir, avoid=avoid)
@@ -1161,7 +1264,33 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                                                     "rules": STOCK_RULES},
                                                                    ensure_ascii=False),
                                                         encoding="utf-8")
+
+        def settle() -> list[tuple]:
+            """Wait for the cards; the shots whose card failed, in shot order."""
+            with TIMER.detail("visuals: cards, waited for after the last shot"):
+                pool.drain()
+            failed = sorted(((n, s, secs, dest, j.error) for j, n, s, secs, dest in waiting if j.error), key=lambda f: f[0])
+            waiting.clear()
+            for key in [k for k, (j, _) in pending.items() if j.error]:
+                del pending[key]
+            return failed
+
+        for n, s, secs, dest, exc in settle():      # as a failure in the loop: one bad asset must not sink the episode
+            log.warning("Shot %d (%s %s) failed: %s; tech animation instead", n, s.kind, s.payload[:40], exc)
+            s.notes.append(f"asset failed: {exc}")
+            try:
+                clips[n] = house(n, s, secs, dest, s.payload, "asset failed")
+            except Exception as exc2:  # noqa: BLE001
+                log.warning("Shot %d fallback animation failed too: %s; face instead", n, exc2)
+                clips.pop(n, None)
+        for n, s, secs, dest, exc2 in settle():
+            log.warning("Shot %d fallback animation failed too: %s; face instead", n, exc2)
+            clips.pop(n, None)
     finally:
+        pool.drain()
+        pool.close()
+        # the work the cards took, added up across the workers (their own seconds, not the clock's)
+        TIMER.add_detail("visuals: cards (browser frames + encode)", sum(j.seconds for j in pool.jobs))
         if renderer:
             renderer.__exit__(None, None, None)
     if store.is_dir():      # only this run's cards travel in the artifact

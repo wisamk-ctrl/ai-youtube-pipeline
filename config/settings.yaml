@@ -367,6 +367,7 @@ visuals:
     network_share: 0.05       # at most this share of the picture; past it, our own library clips, then the gold-line backdrop
     network_gap_seconds: 60   # never two network shots closer than this
   reuse_spare_seconds: 0.5    # 2026-11-30: each clip is made this much longer than its shot, so a re-voice that moves a shot a little still reuses it
+  card_workers: 2             # 2026-12-01: cards made side by side, each worker with its own Chromium. Two is where the gain stopped on a 10-core Mac (1.5x, the same as four): one card's ffmpeg already keeps about three cores busy
   corner:
     enabled: false            # founder feedback 2026-11-07: the circle looked wrong; corner shots render full-screen
     size: 0.26                # circle diameter as a share of frame height

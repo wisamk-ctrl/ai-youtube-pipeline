@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -22,6 +23,7 @@ class Timer:
         self.seconds: dict[str, float] = {}
         self.details: dict[str, float] = {}     # parts of a stage: shown, not added to the total
         self.started = time.monotonic()
+        self._lock = threading.Lock()
 
     @contextmanager
     def stage(self, name: str):
@@ -34,7 +36,8 @@ class Timer:
             log.info("⏱ %s: %.1f s", name, took)
 
     def add_detail(self, name: str, seconds: float) -> None:
-        self.details[name] = self.details.get(name, 0.0) + seconds
+        with self._lock:                        # the card pool's threads add theirs too
+            self.details[name] = self.details.get(name, 0.0) + seconds
 
     @contextmanager
     def detail(self, name: str):

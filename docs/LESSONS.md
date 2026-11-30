@@ -795,3 +795,18 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   minute) and scored lower at the same bitrate (VMAF 94.7, worst frame 70.3, against 97.2 and 94.9).
 - **Where the time is,** on any machine: the cards stage (850 s on GitHub, and the stage that gained least on the Mac) and
   the size of the week's output. Measure a transfer before quoting a speed-up that depends on moving files.
+
+## 2026-12-01: the cards stage, measured before it was changed
+- **Where a card's time went** (4K, M2 Pro): about 3 s capturing its 30 build-in frames in Chromium and about 2 s in
+  ffmpeg. In processor time ffmpeg was four-fifths of it: one card already kept about three cores busy.
+- **Three changes, each giving the same picture.** Chromium's fast PNG capture (`Renderer._frame`: the same pixels, half
+  the capture time). The card scaled once before its hold instead of once per held frame (`card_clip`: a byte-identical
+  clip, 12% less processor time at 4K, 30% at 1080p). Cards made two at a time (`CardPool`, `visuals.card_workers`).
+  Together: 26 cards at 4K in 78.6 s against 192.9 s on the Mac.
+- **Not used:** JPEG frames (faster still, but one chroma channel moved by 1 of 255, in the JPEG itself) and more than
+  two workers (four gave the same time as two).
+- **A guess that was wrong:** "three of four processors sit idle during the cards" was read off the code, not measured.
+  Count the busy cores before promising a gain from running things side by side.
+- **Still open:** the gain on GitHub's four processors is not measured, and the baseline there has moved since the 850 s
+  figure (the 8K working size was removed after it). One number card's first frame differs between two identical runs,
+  with one worker as well: an old wobble, not looked into.
