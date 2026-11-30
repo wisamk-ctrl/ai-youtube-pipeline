@@ -45,6 +45,8 @@ means **the English itself**.
 
 ## arabic — here: natural spoken English
 - MAJOR: a sentence that reads as a word-for-word translation and would sound odd from a native speaker.
+- NOT a defect: formal titles of rulers and ministers at first mention (His Highness, His Royal Highness, His
+  Excellency, full name and office). They are required protocol (founder 2026-11-30), never a translation fault.
 - MINOR: hype or filler ("game-changer", "revolutionary", "mind-blowing", "insane") — the show informs, it does not sell.
 - MINOR: an Arabic word or Arabic-script name left in the English.
 

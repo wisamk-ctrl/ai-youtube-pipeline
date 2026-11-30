@@ -42,7 +42,7 @@ Who does what? According to G42, it builds the cluster through its company Khazn
 
 [Pause] The first stage is 200 megawatts. When it was announced, that stage was expected to go live in 2026. Mubadala, the Abu Dhabi investor, said first-phase construction was expected to finish in the third quarter of 2026. When this episode was researched, no source we checked confirmed it was operating. [Pause]
 
-The price has grown. In spring 2025, the estimate was around 20 billion dollars. [Pause] In January 2026, His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, put it at more than 30 billion, about half as much again. Reports differ on exactly what the figure covers.
+The price has grown. In January 2026, His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, put it at more than 30 billion dollars. [Pause] He said that was about half as much again as the first estimate, of around 20 billion in spring 2025. Reports differ on exactly what the figure covers.
 
 [On-Screen Text: Cost: more than $30bn (H.E. Omar Sultan Al Olama, Jan 2026)]
 
@@ -56,13 +56,13 @@ How tight is the market? Knight Frank said in October 2025 that UAE live capacit
 
 Next, Saudi Arabia, and then a quick tour of the neighbours.
 
-HUMAIN was launched in May 2025 as a company of the Public Investment Fund. [Pause] In May 2025, it targeted 1.9 gigawatts by 2030, and 6.6 gigawatts by 2034. Its chief executive said that would cost 77 billion dollars at market rates at the time. Episode 3 covers how those targets have moved since.
+HUMAIN was launched in May 2025 as a company of the Public Investment Fund. [Pause] In May 2025, it targeted 1.9 gigawatts by 2030. [Pause] For 2034, the target was 6.6 gigawatts. Its chief executive said that would cost 77 billion dollars at market rates at the time. Episode 3 covers how those targets have moved since.
 
 [On-Screen Text: HUMAIN target: 1.9 GW by 2030, 6.6 GW by 2034 (company, May 2025)]
 
 HUMAIN has secured 211 plots of land across the country. Its Riyadh and Dammam sites were planned at 100 megawatts each, to begin with. The target was the second quarter of 2026. Their launch was not confirmed in our sources. [Pause]
 
-The partner list is long. HUMAIN announced an AWS "AI Zone" worth more than 5 billion dollars. It has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and another with the chipmaker AMD and Cisco. [Pause] And xAI, the company behind Grok, plans a 500-megawatt data centre with HUMAIN, its first outside the US. [Pause]
+The partner list is long. HUMAIN announced an "AI Zone" with AWS, Amazon's cloud business, worth more than 5 billion dollars. It is a dedicated area for AI computing and services. It has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and another with the chipmaker AMD and Cisco. [Pause] And xAI, the company behind Grok, plans a 500-megawatt data centre with HUMAIN, its first outside the US. [Pause]
 
 The global clouds are arriving too. A cloud region is a cluster of data centres a provider runs in one country. In August 2026, AWS said its first Saudi region was on track for December 2026. Microsoft said its Saudi Arabia East region would be available in November 2026. [Pause]
 
@@ -90,7 +90,7 @@ In September 2026, AWS said it could not restore data held only in one UAE zone.
 
 So what does all this mean if you run a business here?
 
-Local cloud regions bring two promises. Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause] Its Saudi Arabia East region has three availability zones. And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud adoption. [Pause]
+Local cloud regions bring two promises. Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause] Its Saudi Arabia East region has three availability zones. And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning cloud services kept under national control. [Pause]
 
 [On-Screen Text: Middle East capacity, H1 2026 (JLL): 1.6 GW live | 2.6 GW in development | 13.8 GW planned]
 
@@ -116,7 +116,7 @@ One: AI data centres are measured in power. A hyperscale AI site can use as much
 
 [Pause]
 
-Two: the Gulf's plans are enormous. They include a 5-gigawatt campus in the UAE, and HUMAIN's May 2025 target of 6.6 gigawatts by 2034 in Saudi Arabia. Several key launch dates were still unconfirmed when this was researched.
+Two: the Gulf's plans are enormous. They include a 5-gigawatt campus in the UAE. [Pause] In Saudi Arabia, HUMAIN's May 2025 target reached 6.6 gigawatts by 2034. Several key launch dates were still unconfirmed when this was researched.
 
 [Pause]
 

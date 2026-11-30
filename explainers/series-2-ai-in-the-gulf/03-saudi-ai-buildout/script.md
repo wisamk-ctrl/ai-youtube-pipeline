@@ -16,6 +16,8 @@ Start with how the kingdom got here: five years from a strategy document to a na
 
 The first building block is SDAIA, the Saudi Data and AI Authority. It was set up by Royal Order and reports directly to the Prime Minister.
 
+[Pause]
+
 Its research arm, the National Center for AI, known as NCAI, built the kingdom's Arabic model. More on that later.
 
 In July 2020, the National Strategy for Data and AI was approved. It was unveiled that October, at the first Global AI Summit in Riyadh.
@@ -24,7 +26,7 @@ In July 2020, the National Strategy for Data and AI was approved. It was unveile
 
 [On-Screen Text: 2030 targets: top 15 in AI | 20,000+ specialists | ~SAR 75 billion investment | 300+ startups]
 
-According to SDAIA, its 2030 targets include a place among the top 15 AI countries. [Pause] They also include more than 20,000 data and AI specialists. [Pause] SDAIA cites about 75 billion riyals of investment, and over 300 startups. Its priority sectors are education, government, healthcare, energy and mobility.
+According to SDAIA, its 2030 targets include a place among the top 15 AI countries. [Pause] They also include more than 20,000 data and AI specialists. [Pause] SDAIA cites about 75 billion riyals of investment. [Pause] It also targets over 300 startups. Its priority sectors are education, government, healthcare, energy and mobility.
 
 Then came Arabic AI. NCAI developed ALLaM, a family of large language models. A large language model is software trained on huge amounts of text, so it can read and write. The ALLaM research paper went public in July 2024.
 
@@ -48,7 +50,7 @@ First, two terms. A GPU is a graphics chip. It does the heavy maths that trains 
 
 [On-Screen Text: NVIDIA: up to 500 MW | first phase 18,000 GB300 chips (May 2025)]
 
-[Pause] In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts. They would run on several hundred thousand NVIDIA GPUs over five years. The first phase is a supercomputer with 18,000 GB300 chips, NVIDIA's high-end AI processors.
+[Pause] In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts. An AI factory is NVIDIA's name for a data centre built to run AI. They would run on several hundred thousand NVIDIA GPUs over five years. The first phase is a supercomputer with 18,000 GB300 chips, NVIDIA's high-end AI processors.
 
 [Pause] By November 2025, that had become the 600,000 chips you heard at the start, with Elon Musk's xAI as the first customer.
 
@@ -84,7 +86,7 @@ So how many of those chips can actually ship? [Pause] That's Washington's call. 
 
 [On-Screen Text: HUMAIN + NVIDIA, Oct 2026: ~27,000 GPUs | up to 84 MW | from Q4 2026]
 
-The next concrete step came in October 2026. HUMAIN announced plans with NVIDIA for around 27,000 GPUs and up to 84 megawatts, starting in the last quarter of 2026. [Pause] Large-scale deployment is planned from mid-2027.
+The next concrete step came in October 2026. HUMAIN announced plans with NVIDIA for around 27,000 GPUs. [Pause] The plan uses up to 84 megawatts, starting in the last quarter of 2026. [Pause] Large-scale deployment is planned from mid-2027.
 
 [Section: Power, land and money]
 
@@ -96,11 +98,11 @@ Start with the base. Official Saudi data cited by Fortune puts national data cen
 
 [On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 (owners, Nov 2026) | ~6 GW by 2034]
 
-HUMAIN's 2030 target has been reported as 1.9 gigawatts. [Pause] Since November 2026, its owners cite 3 gigawatts by 2030. The sources don't explain the difference. They may be counting different things. Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range up to 6.6.
+CNBC, Fortune and S&P have reported HUMAIN's 2030 target as 1.9 gigawatts. [Pause] Since November 2026, its owners cite 3 gigawatts by 2030. The sources don't explain the difference. They may be counting different things. Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range up to 6.6.
 
 [Pause]
 
-On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025. Each site was expected to open in the second quarter of 2026 with 100 megawatts. None of the sources we checked confirms they went live.
+On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025. Each site was planned at 100 megawatts. [Pause] Both were expected to open in the second quarter of 2026. None of the sources we checked confirms they went live.
 
 [Pause]
 
@@ -118,7 +120,7 @@ Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an 
 
 [Pause]
 
-Debt is arriving too. HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause] Reuters reported, according to Arab News, that HUMAIN hired Goldman Sachs to arrange at least 20 billion riyals more. [Pause] And Fortune says Amin is preparing for a stock market listing, an IPO. He has spoken of listing in Riyadh and New York by 2029. No timetable or size has been announced.
+Debt is arriving too. HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause] Arab News, citing Reuters, reported that HUMAIN hired Goldman Sachs to arrange at least 20 billion riyals more. [Pause] And Fortune says Amin is preparing for a stock market listing, an IPO. He has spoken of listing in Riyadh and New York by 2029. No timetable or size has been announced.
 
 [Pause]
 
@@ -134,7 +136,7 @@ I've watched this region sign big partnerships for most of my career, and I'm pr
 
 Chips are only half the story. The other half is models and people.
 
-A model's knowledge comes from tokens: small chunks of text, roughly word pieces. The ALLaM 7B preview has seven billion parameters. Parameters are the internal settings a model adjusts while learning. [Pause] [Pause] It was trained from scratch on 5.2 trillion tokens. The training ran first on English, then on mixed Arabic and English.
+A model's knowledge comes from tokens: small chunks of text, roughly word pieces. The ALLaM 7B preview has seven billion parameters. Parameters are the internal settings a model adjusts while learning. [Pause] It was trained from scratch on 5.2 trillion tokens. The training ran first on English, then on mixed Arabic and English.
 
 [Pause]
 
@@ -164,7 +166,7 @@ By 2030, S&P expects the two countries together to add about two to three gigawa
 
 [Pause]
 
-The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster. [Pause] And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five.
+The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster. [Pause] And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five. That is a group with easier access to US chips.
 
 [Section: The bottom line]
 

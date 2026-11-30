@@ -16,7 +16,7 @@ Qatar's national AI strategy started in a research lab. The Qatar Computing Rese
 
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
-In May 2024, the communications minister pointed to a nine-billion-riyal digital incentive package from His Highness Sheikh Tamim bin Hamad Al Thani, Amir of Qatar. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
+In May 2024, the communications minister pointed to a nine-billion-riyal digital incentive package. [Pause] It came from His Highness Sheikh Tamim bin Hamad Al Thani, Amir of Qatar. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
 
 [Pause]
 
@@ -38,7 +38,7 @@ Now the Arabic voice. Fanar is Qatar's Arabic AI platform, built in-house by QCR
 
 [Pause]
 
-According to QCRI's paper, the first Fanar release had two models. The one built from scratch has 7 billion parameters and learned from nearly a trillion tokens of text. The other, with 9 billion, was built on Google's Gemma.
+According to QCRI's paper, the first Fanar release had two models. The one built from scratch has 7 billion parameters, the internal settings a model learns. [Pause] It learned from nearly a trillion tokens, small pieces of text. The other, with 9 billion, was built on Gemma, Google's open model.
 
 [Pause]
 
@@ -48,7 +48,7 @@ QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters. Its direc
 
 [Pause]
 
-Qatar also rents global capacity. PwC cites Microsoft's 2024 expansion of its Qatar cloud region. As of October 2026, ministry figures cited by PwC showed more than 8,000 active users of Microsoft's Copilot assistant, and 96 AI agent use cases.
+Qatar also rents global capacity. PwC cites Microsoft's 2024 expansion of its Qatar cloud region. As of October 2026, ministry figures cited by PwC showed more than 8,000 active users of Microsoft's Copilot assistant. [Pause] The same figures counted 96 AI agent use cases.
 
 [Pause]
 
@@ -72,11 +72,11 @@ Under the deal, government employees are to get Microsoft 365 Copilot, an AI ass
 
 [Pause]
 
-Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported that the Kuwait Investment Authority would join the AI Infrastructure Partnership, founded by BlackRock with Microsoft and MGX. Kuwait's contribution was not disclosed.
+Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. [Pause] It would join the AI Infrastructure Partnership, founded by the investment firm BlackRock, with Microsoft and Abu Dhabi's MGX. Kuwait's contribution was not disclosed.
 
 [Pause]
 
-On rules, the AI Regulation Map tracker says that, as of November 2026, Kuwait's national AI strategy was still a draft, with no AI-specific law imposing obligations. [Pause] A 2026 ministerial decision did make AI services a licensable business activity.
+On rules, the AI Regulation Map tracker says Kuwait's national AI strategy was still a draft, as of November 2026. [Pause] It found no AI-specific law imposing obligations. [Pause] A 2026 ministerial decision did make AI services a licensable business activity.
 
 [Pause]
 
@@ -214,7 +214,7 @@ Morocco plans close to a gigawatt of data-centre capacity. That includes a plann
 
 [Pause]
 
-So, the scorecard. [Pause] Capital: Qatar and Kuwait use wealth funds to buy into compute. Rules: Bahrain writes policy first. National models: Qatar, Egypt, Oman, Türkiye and Morocco. Skills at scale: Egypt, Türkiye and Morocco. And publishing delivery progress: Jordan.
+So, the scorecard. [Pause] Capital: Qatar and Kuwait use wealth funds to buy into computing power. Rules: Bahrain writes policy first. National models: Qatar, Egypt, Oman, Türkiye and Morocco. Skills at scale: Egypt, Türkiye and Morocco. And publishing delivery progress: Jordan.
 
 [Pause]
 
