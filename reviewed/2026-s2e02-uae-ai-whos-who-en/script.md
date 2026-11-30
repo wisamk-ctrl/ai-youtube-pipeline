@@ -90,6 +90,8 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 
 Its first deal closed in July 2026. With MGX and Global Infrastructure Partners, it bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause] Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned. A gigawatt measures electrical power, and AI data centres are now sized by the power they use. [Pause] Notice the pattern. Abu Dhabi's capital is also invested in the AI supply chain abroad. [Pause]
 
+And MGX keeps investing. [Pause] Its board said in May 2026 that MGX co-led OpenAI's latest funding round, worth 122 billion dollars. In October 2026, the board reported taking part in Anthropic's round of 65 billion dollars. [Pause] MGX also expects its portfolio companies to pass eight gigawatts of contracted capacity by the end of 2026. In France, it is a partner with Bpifrance, Mistral and NVIDIA in a planned AI campus near Paris. [Pause]
+
 Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. [Pause] By February 2024 it had ten research centres. [Pause] They employed 851 researchers, from more than seventy countries. [Pause]
 
 [On-Screen Text: TII → Falcon | AI71]
