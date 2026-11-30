@@ -52,3 +52,13 @@ def test_the_closing_card_with_the_presenter_names_him_and_leaves_his_square_cle
     assert "Would you talk to an agent?" in page and shorts.ui("answer_below") in page
     plain = shorts.end_face_html("AI This Week", "Wissam Kishek", text="More on this in the Sunday episode")
     assert "More on this in the Sunday episode" in plain and shorts.ui("answer_below") not in plain
+
+
+def test_only_outro_recordings_without_a_clip_are_made(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("outro_faces", "scripts/outro_faces.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for n in ("shorts_outro_en.wav", "shorts_outro_breaking_en.wav", "shorts_outro_breaking_en.mp4", "other.wav"):
+        (tmp_path / n).write_bytes(b"x")
+    assert [p.name for p in mod.todo(tmp_path)] == ["shorts_outro_en.wav"]

@@ -1,0 +1,29 @@
+name: outro-faces
+# The presenter saying each Short's outro (scripts/outro_faces.py), made once and committed beside the recording.
+# It spends from the HeyGen wallet (a few seconds per clip), so only on the founder's word.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pyyaml
+      - env:
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+        run: python scripts/outro_faces.py
+      - name: Commit the clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/brand/shorts_outro*_en.mp4 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore(shorts): the presenter's outro clips for the closing card"
+          git pull -q --rebase origin main && git push -q origin main
