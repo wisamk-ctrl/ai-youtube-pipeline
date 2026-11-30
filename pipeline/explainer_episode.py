@@ -32,16 +32,24 @@ enterprise leaders, people curious about AI, and engineers.
 
 Shape, in this order:
 1. Cold open, at most 45 spoken words: the most surprising fact or question about the subject first, then one
-   sentence on what the viewer will understand by the end. No greeting, show name or date before it.
-2. 4 to 5 chapters, each opened with [Section: <short English title>] and a one-line spoken signpost. Follow the
-   approved outline's chapters. The welcome comes once, after the first chapter's first point: one sentence of at
-   most 20 words ("I'm Wissam, and this is AI This Week, AI Explained.").
-3. Explain every term the moment it appears, in plain words. Use the outline's everyday analogy for the hardest idea.
-4. One «Wissam's view» passage of 45 to 60 seconds in the chapter where it fits best, opened with
+   sentence on what the viewer will understand by the end. No greeting, show name or date before it. Never build the
+   hook on one person.
+2. Right after the cold open, before the first [Section:], the host's introduction, once, exactly: "Hi everyone,
+   welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East,
+   Türkiye and Africa." (founder 2026-11-29). Never introduce him again later.
+3. 4 to 5 chapters, each opened with [Section: <short English title>] and a one-line spoken signpost. Follow the
+   approved outline's chapters.
+4. Explain every term the moment it appears, in plain words. Use the outline's everyday analogy for the hardest idea
+   (never a restaurant or kitchen analogy: the channel has used it too often). Give every unfamiliar company or
+   organisation a few words of explanation the first time ("Groq, a US chipmaker").
+5. One «Wissam's view» passage of 45 to 60 seconds in the chapter where it fits best, opened with
    [On-Screen Text: Wissam's view] and a spoken line saying it is his view; mark it «[DRAFT VIEW: founder to confirm]».
-   It may give a stance; it carries no figure that is not in the sources.
-5. [Section: The bottom line]: 30 to 45 seconds recapping the three things to remember. No new facts.
-6. Sign-off: what the next episode in the series explains (given below), and one short line asking viewers to like
+   It opens "This next part is my personal view, not my employer's" (add "and nothing here is investment advice" when
+   money, shares or deals come up). Pride in the region said once, as his own feeling; no superlative verdicts ("the
+   region is leading the world", "very few could"), no legal or investment advice, then something practical, then a
+   closing question. It carries no figure that is not in the sources.
+6. [Section: The bottom line]: 30 to 45 seconds recapping the three things to remember. No new facts.
+7. Sign-off: what the next episode in the series explains (given below), and one short line asking viewers to like
    the video if it helped, then subscribe and comment.
 
 Rules:
@@ -49,8 +57,13 @@ Rules:
   company says", "according to Reuters"). Figures that change (prices, capacity, model sizes, rankings) carry their
   date: "as of mid-2025, the company says…". Where sources conflict, give the newer one or say they differ.
 - No dated words: never "this week", "today", "yesterday", "just announced", "breaking".
+- On war, attacks, defence or the security of infrastructure: only what an official source said on the record (a
+  government, a regulator, the company itself); never anonymous sources, "reportedly" or think-tank claims (founder
+  2026-11-29). Senior officials get their full title at first mention (His Highness / His Excellency, office).
 - No advice: never tell anyone to buy, sell or invest; no verdicts on politics; laws are explained, not interpreted.
-- Write for the ear: sentences under 25 words, at most two figures a sentence, a [Pause] before key numbers.
+- Write for the ear: sentences under 25 words, at most two figures a sentence. A [Pause] goes before the clause that
+  carries a key number, never between a word and its number ("more than [Pause] 400" is wrong). [Pause 2s] only
+  before the sign-off. Write "per cent", not "%".
 - Put key figures and names on screen with [On-Screen Text: …]. Use [Pause] and [Pause 2s] for beats.
 - Markers: [Section: …], [Pause], [Pause 2s], [On-Screen Text: …]. Everything outside square brackets is spoken.
 - About {target_words} spoken words (±10%).
