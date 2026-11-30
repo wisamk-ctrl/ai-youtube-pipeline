@@ -102,6 +102,8 @@ Its applied research arm, the Technology Innovation Institute, built Falcon. Fal
 
 Then there's MBZUAI, set up in 2019 in Masdar City. It calls itself the world's first graduate-level, research-based AI university. Its first cohort arrived in January 2021. Since February 2025, Khaldoon Al Mubarak has chaired its board.
 
+These labs keep releasing models. [Pause] In January 2026, TII released Falcon-H1 Arabic, in three sizes. At launch, TII said it ranked first on the Open Arabic LLM Leaderboard. [Pause] In September 2025, MBZUAI and G42 released K2 Think, a reasoning model with 32 billion parameters. They say it is fully open, from training data to code. [Pause] By February 2026, MBZUAI reported 653 students, from 59 nationalities.
+
 How does this all fit? [Pause] Back to the airline group. The board, the AIATC, sets strategy. The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad. The operating airline is G42, with its companies Core42, Khazna and Presight. It flies the routes. [Pause] The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts. And remember the names from the council? [Pause] Khaldoon Al Mubarak is the council's secretary general, sits on G42's board, is vice-chair of MGX, and chairs the university's board. Peng Xiao, G42's chief executive, is on the council, the MGX board and the university's board.
 
 [Section: Dubai's lane]
