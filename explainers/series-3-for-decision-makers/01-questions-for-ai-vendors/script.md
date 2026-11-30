@@ -30,7 +30,7 @@ NIST, the US government standards agency, released its AI Risk Management Framew
 
 [Pause]
 
-ISO, the international standards body, published a standard called ISO 42001 in December 2023. ISO calls it "the world's first AI management system standard". Certification under it covers how a company manages AI, not a specific product.
+ISO, the international standards body, published a standard called ISO forty-two thousand and one in December 2023. ISO calls it "the world's first AI management system standard". Certification under it covers how a company manages AI, not a specific product.
 
 [Pause]
 
@@ -138,7 +138,7 @@ Back to the car. The dealer's "certified" badge might cover the showroom, not th
 
 [Pause]
 
-Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO 42001 certificate in Saudi Arabia in November 2025. It went to Unifonic, a Saudi firm.
+Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025. It went to Unifonic, a Saudi firm.
 
 [Pause]
 

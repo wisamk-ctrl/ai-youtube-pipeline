@@ -36,7 +36,7 @@ NIST, the US National Institute of Standards and Technology, released its AI Ris
 
 [On-Screen Text: ISO/IEC 42001 · published December 2023]
 
-[Pause] ISO, the International Organization for Standardization, published a standard known as ISO 42001 in December 2023. ISO calls it the world's first AI management system standard. [Pause] A management system standard doesn't regulate any one AI tool. It describes how an organisation runs AI: who leads, how risks are checked, and how things improve. [Pause] "AI policy and objectives" is one of its listed requirements. Certification is voluntary and done by independent bodies, not by ISO itself. ISO also says the standard does not replace laws.
+[Pause] ISO, the International Organization for Standardization, published a standard known as ISO forty-two thousand and one in December 2023. ISO calls it the world's first AI management system standard. [Pause] A management system standard doesn't regulate any one AI tool. It describes how an organisation runs AI: who leads, how risks are checked, and how things improve. [Pause] "AI policy and objectives" is one of its listed requirements. Certification is voluntary and done by independent bodies, not by ISO itself. ISO also says the standard does not replace laws.
 
 [Pause] The OECD, an intergovernmental organisation, adopted its AI Principles in May 2019 and updated them in May 2024. They have 47 adherents, meaning countries that have signed up, including Türkiye and Egypt. Saudi Arabia committed to the G20 AI Principles, which draw on the OECD's. The last of the five principles is accountability.
 

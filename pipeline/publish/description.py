@@ -244,6 +244,11 @@ def build_description(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: 
         head += [intro, *chapter_lines(ch), ""]
     elif heads:
         head += [intro, *[f"• {h}" for h in heads], ""]
+    # An episode's own block (reviewed/<week>/meta.yaml "description_block"), e.g. the vendor checklist a viewer can
+    # keep (founder 2026-11-30, AI for Decision-Makers ep 1). Written by us and reviewed, never generated here.
+    block = plan.get("description_block") or ""
+    if block.strip():
+        head += [*[clean(x) for x in block.strip().splitlines()], ""]
     src = _source_lines(sources)
     src = (["Sources:" if en else "المصادر:"] + src + [""]) if src else []
     tail = []

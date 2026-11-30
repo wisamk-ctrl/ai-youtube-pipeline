@@ -1,0 +1,13 @@
+# Copied into reviewed/<week>/meta.yaml when this episode gets its render folder.
+description_block: |
+  The 10 questions from this episode (informational only, not legal advice):
+  1. Will our data be used to train the vendor's models?
+  2. Where is our data stored, and where is it processed?
+  3. Which certificates cover the service, of what type, and for what scope?
+  4. Can we test the system on our own data before we sign?
+  5. How is the system stopped, and who oversees its decisions?
+  6. How are we told about incidents, and about model changes before they happen?
+  7. What audit rights do we, and our regulator, have?
+  8. How do we leave, and in what format do we get our data back?
+  9. How does the price change as our usage grows?
+  10. What does the vendor cover if something goes wrong, and on what conditions?
