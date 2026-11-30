@@ -1,5 +1,5 @@
 # How the English voice says Arabic (and other non-English) names: term → IPA, written with English phones
-# only (HeyGen refuses ħ, ʔ, q and x with "unsupported phones"). Founder 2026-11-29: "for all Arabic names we
+# only (HeyGen refuses ħ, ʔ, q, x and ɒ with "unsupported phones"; ɒ: 2026-11-30, explainer drafts). Founder 2026-11-29: "for all Arabic names we
 # need to pronounce it in Arabic ... even my name". Applied to the speech only; subtitles keep the spelling.
 # Longest terms first does not matter: the code matches longer terms before shorter ones.
 # The founder's own name is NOT listed (founder 2026-11-29, W48-en): the phonetic spelling came out wrong, and the
@@ -20,12 +20,12 @@
 "Omar Sultan Al Olama": "/ˈoʊmɑːr sʊlˈtɑːn æl ˈʊləmə/"
 "Muhanad Seloom": "/muˈhænæd səˈluːm/"
 "Hamad Bin Khalifa": "/ˈhæmæd bɪn kæˈliːfə/"
-"Preslav Nakov": "/ˈprɛslɑːv ˈnɑːkɒf/"
+"Preslav Nakov": "/ˈprɛslɑːv ˈnɑːkɑːf/"
 "Khazna": "/ˈkæznə/"
 "Salalah": "/səˈlɑːlə/"
 "Dammam": "/dæˈmæm/"
-"NEOM": "/ˈniːɒm/"
-"Oxagon": "/ˈɒksəɡɒn/"
+"NEOM": "/ˈniːɑːm/"
+"Oxagon": "/ˈɑːksəɡɑːn/"
 "ALLaM": "/ælˈlɑːm/"
 "SDAIA": "/sæˈdɑːjə/"
 "Fanar": "/fəˈnɑːr/"

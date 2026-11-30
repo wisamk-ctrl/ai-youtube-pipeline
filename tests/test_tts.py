@@ -160,3 +160,12 @@ def test_an_edit_revoices_only_the_changed_lines(tmp_path):
     again = yaml.safe_load(dest.read_text(encoding="utf-8"))
     assert calls == ["تلاتة"]
     assert again["01-face"]["video"] == "https://face/1.mp4" and again["02-voice"]["audio"] == "https://a/1.mp3"
+
+
+def test_pronunciation_table_uses_only_phones_heygen_accepts():
+    """HeyGen refuses ħ, ʔ, q, x (2026-11-29) and ɒ (2026-11-30: two explainer drafts failed on NEOM and Nakov)."""
+    import yaml
+    from pathlib import Path
+    table = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/pronunciations_en.yaml").read_text(encoding="utf-8"))
+    bad = {k: v for k, v in table.items() if any(c in v for c in "ħʔqxɒ")}
+    assert not bad, bad
