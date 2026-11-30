@@ -301,8 +301,9 @@ def _frames(video: Path) -> int:
     return int(out.strip()) if out.strip().isdigit() else 0
 
 
-def _drawn(before: Path, after: Path, card: Card) -> bool:
-    """True when the card's pixels differ between the cut without labels and the cut with them."""
+def _drawn(before: Path, after: Path, card: Card, shift: float = 0.0) -> bool:
+    """True when the card's pixels differ between the cut without labels and the cut with them. `shift`:
+    how much later the moment sits in `after` (the sting spliced in ahead of it)."""
     import numpy as np
 
     def frame(src: Path, fmt: str, at: float | None) -> "np.ndarray | None":
@@ -313,11 +314,22 @@ def _drawn(before: Path, after: Path, card: Card) -> bool:
         return np.frombuffer(r.stdout, dtype=np.uint8).reshape(270, 480, n).astype(int) if len(r.stdout) == 270 * 480 * n else None
 
     at = card.at + min(card.seconds / 2, 2.0)
-    png, a, b = frame(card.png, "rgba", None), frame(before, "rgb24", at), frame(after, "rgb24", at)
+    png, a, b = frame(card.png, "rgba", None), frame(before, "rgb24", at), frame(after, "rgb24", at + shift)
     if png is None or a is None or b is None:
         return True                                        # cannot tell: do not fail the edit on the check itself
     mask = png[:, :, 3] > 200
     return bool(mask.sum() < 20 or np.abs(a - b)[mask].mean() > 6)
+
+
+def labels_drawn(before: Path, after: Path, cards: list[Card], sting: tuple[float, float] | None = None) -> bool:
+    """The check on a one-pass final cut (subtitles.burn_in with `cards`): the latest label is in the picture.
+    A lost label image hides every label after the first join, so the latest one speaks for all of them.
+    `sting` = (at, seconds) of the sting spliced into `after`."""
+    if not cards:
+        return True
+    late = max(cards, key=lambda c: c.at)
+    at = late.at + min(late.seconds / 2, 2.0)
+    return _drawn(before, after, late, shift=sting[1] if sting and at >= sting[0] else 0.0)
 
 
 DISCLOSURE_TEXT = "توأم رقمي لوسام — بموافقة وسام"
@@ -342,8 +354,18 @@ def disclosure_card(cards: list[Card], d: dict[str, Any], out_dir: Path) -> Card
 def run_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, srt: Path | None = None,
                  face: list[tuple[float, float]] | None = None,
                  skip_spans: list[tuple[float, float]] | None = None) -> Path:
-    """With the visual edit on, B-roll placeholders are gone (real footage replaced them) and a
-    lower-third is skipped where a full-screen card already shows the same moment."""
+    """The labels in a pass of their own (with_cards.mp4): the fallback when the one-pass final cut loses
+    frames or a label (run_pipeline.phase_post), and the path with post.overlays.one_pass off."""
+    cards = plan_overlays(video, script, cfg, out_dir, srt, face, skip_spans)
+    return overlay(video, cards, out_dir / "with_cards.mp4", enc=intermediate(cfg))
+
+
+def plan_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, srt: Path | None = None,
+                  face: list[tuple[float, float]] | None = None,
+                  skip_spans: list[tuple[float, float]] | None = None) -> list[Card]:
+    """The labels, placed and drawn as images, not yet on the picture. With the visual edit on, B-roll
+    placeholders are gone (real footage replaced them) and a lower-third is skipped where a full-screen card
+    already shows the same moment."""
     o = cfg.get("post", {}).get("overlays", {})
     edited = cfg.get("visuals", {}).get("enabled", False)
     cards = plan_cards(script, cfg["scripting"]["words_per_minute"], out_dir, srt,
@@ -375,4 +397,4 @@ def run_overlays(video: Path, script: str, cfg: dict[str, Any], out_dir: Path, s
     log.info("Overlaying %d cue cards (%d on-screen, %d b-roll markers, %d topic chips, %d questions)", len(cards),
              sum(c.cue.kind == "onscreen" for c in cards), sum(c.cue.kind == "broll" for c in cards),
              sum(c.cue.kind == "topic" for c in cards), sum(c.cue.kind == "question" for c in cards))
-    return overlay(video, cards, out_dir / "with_cards.mp4", enc=intermediate(cfg))
+    return cards

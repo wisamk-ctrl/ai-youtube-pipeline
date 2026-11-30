@@ -21,10 +21,10 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: "script (ingest+script) | ingest (sources only, no Claude) | polish (apply the last critique, re-score) | score (critic only, on reviewed/<week>/script.md if present) | video | post | publish | voicepack (voice-first speech chunks) | shorts (rebuild only the vertical clips from the finished edit) | voicecheck (own voice: the cleaned read alone, minutes, before any video) | assemble (voice-first: reviewed/<week>/voice.yaml → edit) | translate (English version of the Arabic <week> → <week>-en; then run the other phases with week <week>-en)"
+        description: "script (ingest+script) | ingest (sources only, no Claude) | polish (apply the last critique, re-score) | score (critic only, on reviewed/<week>/script.md if present) | video | post | publish | voicepack (voice-first speech chunks) | shorts (rebuild only the vertical clips from the finished edit) | voicecheck (own voice: the cleaned read alone, minutes, before any video) | voicelisten (the lines voiced again as one audio file, minutes, before any video: run it after a change of words, voice or pronunciation) | assemble (voice-first: reviewed/<week>/voice.yaml → edit) | translate (English version of the Arabic <week> → <week>-en; then run the other phases with week <week>-en)"
         default: script
         type: choice
-        options: [script, ingest, polish, score, direct, video, import, post, publish, announce, voicepack, voicecheck, assemble, shorts, translate]
+        options: [script, ingest, polish, score, direct, video, import, post, publish, announce, voicepack, voicecheck, voicelisten, assemble, shorts, translate]
       week:
         description: "Week folder, e.g. 2026-W41 (default: current ISO week)"
         default: ""
@@ -343,13 +343,13 @@ jobs:
       - name: Cache the ffmpeg + font packages
         # 2026-11-20: one run lost 26 min to a slow apt mirror. The .deb files are kept per runner image, so a
         # hit installs from disk with no `apt-get update` and no download.
-        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
+        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ~/apt-debs
           key: apt-ffmpeg-fonts-${{ steps.image.outputs.v }}-v1
       - name: Install ffmpeg + Arabic font (post phase)
-        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
+        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
         run: |
           D="$HOME/apt-debs"
           if ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq "$D"/*.deb && command -v ffmpeg >/dev/null; then
@@ -596,6 +596,20 @@ jobs:
               ? `**Voice pack ready** (run ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}) — make the speech and face calls, commit reviewed/${{ inputs.week }}/voice.yaml, then run phase \`assemble\`.\n\n` + read('voice_pack.md')
               : head + `\n\n` +
                          read('shotlist.md') + `\n` + read('ownvoice.md') + read('repairs.md') + (credits.length ? `\n**Stock credits (for the description):** ${credits.map(c => `${c.author} — ${c.url}`).join(' · ')}` : '');
+            if (issue) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body: require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/clip.js`)(body) });
+      - name: Listen first, the lines voiced again (run summary and the review issue)
+        # phase voicelisten (2026-11-30): a change of voice is heard as audio before any video is made.
+        if: inputs.phase == 'voicelisten'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
+        with:
+          script: |
+            const fs = require('fs');
+            const f = `output/${{ inputs.week }}/voice_listen.md`;
+            if (!fs.existsSync(f)) { core.setFailed(`${f} was not written`); return; }
+            const body = fs.readFileSync(f, 'utf8');
+            await core.summary.addRaw(body).write();
+            const issues = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'script-review', state: 'open', per_page: 50 });
+            const issue = issues.data.find(i => i.title.includes(`(${{ inputs.week }})`));
             if (issue) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body: require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/clip.js`)(body) });
       - name: Report the polish on the review issue
         if: inputs.phase == 'polish' || inputs.phase == 'score'

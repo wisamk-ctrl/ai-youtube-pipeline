@@ -307,3 +307,72 @@ def test_cards_survive_a_filter_rebuild_at_a_join(tmp_path):
     out = overlays.overlay(cut, [overlays.Card(cue, 0.2, 0.5, png), overlays.Card(cue, 2.8, 1.0, png)], tmp_path / "with.mp4",
                            enc=("ultrafast", 16))     # raises when the late card is missing
     assert overlays._frames(out) == overlays._frames(cut)
+
+
+# ── Labels and captions in one encode (2026-11-30: three full-length 4K encodes in a row took 35 minutes) ──
+@ffmpeg
+def test_burn_in_lays_the_labels_in_the_same_pass_over_a_joined_cut(tmp_path, captions_or_null):
+    """The cut is joined from segments without re-encoding (a presenter clip carries other colour tags). The
+    labels, the captions, the sting and the end card go on in one ffmpeg run, and a label after the sting
+    moves with the picture."""
+    import numpy as np
+    from pipeline.post import overlays, subtitles
+    from pipeline.script_format import Cue
+    a, b = tmp_path / "a.mp4", tmp_path / "b.mp4"
+    for dest, tags in ((a, []), (b, ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"])):
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=480x270:rate=30",
+                        "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "2", "-c:v", "libx264",
+                        "-preset", "ultrafast", "-pix_fmt", "yuv420p", *tags, "-c:a", "aac", str(dest)], check=True)
+    (tmp_path / "list.txt").write_text(f"file '{a}'\nfile '{b}'\n")
+    cut = tmp_path / "cut.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
+                    str(tmp_path / "list.txt"), "-c", "copy", str(cut)], check=True)
+    sting = _clip(tmp_path / "sting.mp4", 1.0, size="480x270", tone=880)
+    tail = _clip(tmp_path / "tail.mp4", 1.0, size="480x270", tone=660)
+    png = tmp_path / "red.png"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=480x270",
+                    "-frames:v", "1", str(png)], check=True)
+    cue = Cue(kind="onscreen", text="x", at_word=0, at_seconds=0.0)
+    cards = [overlays.Card(cue, 0.2, 0.5, png), overlays.Card(cue, 2.8, 1.0, png)]
+    srt = tmp_path / "s.srt"
+    srt.write_text("1\n00:00:00,000 --> 00:00:01,500\nHello there\n", encoding="utf-8")
+    calls = []
+    real = subtitles._ffmpeg
+    subtitles._ffmpeg = lambda *x: (calls.append(x), real(*x))[1]
+    try:
+        final = subtitles.burn_in(cut, srt, tmp_path / "final.mp4", insert=(1.0, sting), tail=tail, cards=cards,
+                                  preset="ultrafast")
+    finally:
+        subtitles._ffmpeg = real
+    assert len(calls) == 1
+
+    def px(t):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(final), "-frames:v", "1", "-f", "rawvideo",
+                            "-pix_fmt", "rgb24", "-"], capture_output=True, check=True)
+        return np.frombuffer(r.stdout, dtype=np.uint8).reshape(270, 480, 3)[60, 240].astype(int)
+    is_red = lambda p: p[0] > 200 and p[1] < 60 and p[2] < 60   # noqa: E731
+    assert is_red(px(0.4))                # the first label, before the sting
+    assert not is_red(px(3.3))            # 2.3 s of programme: no label yet
+    assert is_red(px(4.3))                # the label planned at 2.8 s sits 1 s later, after the sting
+    assert not is_red(px(5.5))            # the end card carries no label
+    assert abs(overlays._frames(final) - (overlays._frames(cut) + 60)) <= 3
+    assert overlays.labels_drawn(cut, final, cards, sting=(1.0, 1.0))
+
+
+# ── A few seconds through every pass at the render's size, before the long render (2026-11-30) ────────────
+@ffmpeg
+def test_size_test_runs_every_pass_and_names_a_failing_one(tmp_path, captions_or_null, monkeypatch):
+    from pipeline.post import overlays, smoke
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            pw.chromium.launch().close()
+    except Exception:
+        pytest.skip("needs Chromium")
+    cfg = {"visuals": {"width": 640, "height": 360, "fps": 25}, "post": {"final_preset": "ultrafast"}}
+    smoke.run(cfg, tmp_path / "size_test")
+    assert not (tmp_path / "size_test").exists()
+    # the fault of 2026-11-29: labels drawn for a 1920 page on a picture of another size
+    monkeypatch.setattr(overlays, "label_scale", lambda video: 3.0)
+    with pytest.raises(RuntimeError, match="640x360 test failed at the final pass"):
+        smoke.run(cfg, tmp_path / "size_test")

@@ -442,3 +442,32 @@ def test_stock_pins_keep_the_approved_clips_on_a_re_render(tmp_path, monkeypatch
     got = va.fetch_pinned("pixabay_7", "server racks, blue light", tmp_path / "c", set(), lambda pid: [hits[pid]], 1280)
     assert got and got[1]["id"] == "pixabay_7"          # kept although its tags don't match the words
     assert va.fetch_pinned("pexels_9", "q", tmp_path / "c", set(), lambda pid: [], 1280) is None
+
+
+# ── a re-voice moves every shot's length a little: the finished shots are still reused (2026-11-30) ─────────
+@pytest.mark.skipif(not shutil.which("ffmpeg") or not _chromium_ok(), reason="needs ffmpeg and Chromium")
+def test_a_shot_is_reused_when_its_length_changes_a_little(tmp_path):
+    """W48-en, 2026-11-29: a change of voice remade 124 of 137 clips at 4K because a shot was matched on its
+    exact length in frames. A clip is made a little longer than its shot and cut to length in the edit, so a
+    shot that grows by less than the spare length keeps its clip; one that outgrows it is made again."""
+    cfg = {"visuals": {"width": 320, "height": 180, "fps": 25}}
+    store = tmp_path / "card_cache"
+
+    def run(end_motion: float, end_title: float):
+        shots = [visuals.Shot("face", "", "", 0, 2), visuals.Shot("visual", "motion", "chips", 2, end_motion),
+                 visuals.Shot("visual", "title", "Chips", end_motion, end_title)]
+        clips, _ = visual_assets.build(shots, [], cfg, tmp_path)
+        return shots, clips
+
+    _, first = run(4.0, 6.0)
+    made = {p.name: p.stat().st_mtime_ns for p in store.glob("*.mp4")}
+    assert len(made) == 2
+    shots, again = run(4.3, 6.4)                          # 0.3 s and 0.1 s longer
+    assert "reused from the last render" in shots[1].notes
+    assert {p.name: p.stat().st_mtime_ns for p in store.glob("*.mp4")} == made
+    assert all(Path(again[n]).parent == store for n in (1, 2))
+    from pipeline.post import edit
+    assert all(edit.duration(Path(again[n])) >= need for n, need in ((1, 2.3), (2, 2.1)))
+    shots, later = run(7.0, 9.0)                          # 5 s now: longer than the clip that was kept
+    assert "reused from the last render" not in shots[1].notes
+    assert edit.duration(Path(later[1])) >= 5.0

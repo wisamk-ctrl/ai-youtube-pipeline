@@ -770,19 +770,32 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     # moves only the shots near it) copies last run's clip instead of animating it again (~13 s each).
     store, kept_keys, reused = out_dir / "card_cache", set(), 0
 
-    def cached(key_parts: tuple, make) -> Path:
+    # A clip is made `spare` s longer than its shot and cut to length in the edit, and a kept clip is used again
+    # while it is long enough (2026-11-30: a change of voice moves every shot by a few frames, and matching on
+    # the exact length remade 124 of 137 clips at 4K).
+    spare = float(v.get("reuse_spare_seconds", 0.5))
+    hold = int(v.get("dissolve_frames", 12)) + 1        # what the edit can ask of a clip past its shot
+
+    def long_enough(meta_f: Path, need: int) -> bool:
+        try:
+            return int(json.loads(meta_f.read_text(encoding="utf-8")).get("frames", 0)) >= need
+        except (OSError, ValueError):
+            return False
+
+    def cached(key_parts: tuple, need: int, frames: int, make) -> Path:
         nonlocal reused
         key = hashlib.sha256(repr((key_parts, w, h, fps)).encode()).hexdigest()[:24]
-        hit = store / f"{key}.mp4"
-        kept_keys.add(hit.name)
-        if hit.exists() and hit.stat().st_size > 0:
+        hit, meta_f = store / f"{key}.mp4", store / f"{key}.json"
+        kept_keys.update({hit.name, meta_f.name})
+        if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
             reused += 1
             return hit
         with TIMER.detail("visuals: cards (browser frames + encode)"):
             made = make()
         store.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(made, hit)
-        return made
+        meta_f.write_text(json.dumps({"frames": frames}), encoding="utf-8")
+        return hit
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
             prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")],
@@ -795,19 +808,19 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         for n, s in enumerate(shots):
             if s.mode == "face":
                 continue
-            secs = s.seconds + 0.5
+            secs = s.seconds + 0.5 + spare
+            need, made_frames = round(s.seconds * fps) + hold, round(secs * fps)
             dest = work / f"shot_{n:03d}_{s.kind}.mp4"
             # An unchanged shot is reused from the last render (founder 2026-11-29: re-render only the parts we
-            # discussed). Keyed by kind, subject, length and which repeat of that subject it is; cards have their own
+            # discussed). Keyed by kind, subject and which repeat of that subject it is; cards have their own
             # cache below. The pick's credit and stock row come back with it, so the episode never shows it twice.
             shot_key = None
             if s.kind in ("stock", "generated", "photo", "motion"):
                 rep = seen[(s.kind, s.payload)] = seen.get((s.kind, s.payload), 0) + 1
-                shot_key = hashlib.sha256(repr(("shot", s.kind, s.payload, round(secs * fps), rep, w, h, fps))
-                                          .encode()).hexdigest()[:24]
+                shot_key = hashlib.sha256(repr(("shot", s.kind, s.payload, rep, w, h, fps)).encode()).hexdigest()[:24]
                 hit, meta_f = store / f"{shot_key}.mp4", store / f"{shot_key}.json"
                 kept_keys.update({hit.name, meta_f.name})
-                if hit.exists() and hit.stat().st_size > 0 and meta_f.exists():
+                if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
                     meta = json.loads(meta_f.read_text(encoding="utf-8"))
                     if not meta.get("id") or str(meta["id"]) not in used:
                         if meta.get("id"):
@@ -845,12 +858,12 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     else:
                         page = source_html(item, w, h)
                     fdir = work / f"shot_{n:03d}_frames"
-                    clips[n] = cached(("card", page, round(secs * fps)), lambda: card_clip(
+                    clips[n] = cached(("card", page), need, made_frames, lambda: card_clip(
                         fdir, renderer.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps))
                 elif s.kind == "number":
                     fig, _, label = s.payload.partition("|")
                     fdir = work / f"shot_{n:03d}_frames"
-                    clips[n] = cached(("number", fig.strip(), label.strip(), round(secs * fps)), lambda: card_clip(
+                    clips[n] = cached(("number", fig.strip(), label.strip()), need, made_frames, lambda: card_clip(
                         fdir, renderer.count_up(fig.strip(), label.strip(), fdir, min(int(fps * 1.2), round(secs * fps)), fps),
                         secs, dest, w, h, fps))
                 elif s.kind == "photo":
@@ -938,7 +951,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 row = stock_used[before_stock] if len(stock_used) > before_stock else {}
                 credit = credits[before_credits] if len(credits) > before_credits else None
                 (store / f"{shot_key}.json").write_text(json.dumps({"id": row.get("id"), "url": row.get("url"),
-                                                                    "credit": credit}, ensure_ascii=False),
+                                                                    "credit": credit, "frames": made_frames},
+                                                                   ensure_ascii=False),
                                                         encoding="utf-8")
     finally:
         if renderer:

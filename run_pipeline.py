@@ -368,12 +368,18 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         _check_length("edited cut", base, edit.duration(video))
     brk = _breaking(out)
     # A breaking Short is cut from the edit before the labels (it has its own title band), so it skips them.
-    if cfg.get("post", {}).get("overlays", {}).get("enabled", True) and not brk:
-        from pipeline.post.overlays import run_overlays
+    labels: list = []
+    ov = cfg.get("post", {}).get("overlays", {})
+    if ov.get("enabled", True) and not brk:
+        from pipeline.post import overlays as overlays_mod
         from pipeline.video.voicefirst import face_spans as _faces
         with TIMER.stage("cue cards"):
-            base = run_overlays(base, script, cfg, out, result["srt"], face=_faces(out), skip_spans=skip)
-        _check_length("with cue cards", base, _dur(video))
+            if ov.get("one_pass", True):
+                # 2026-11-30: the labels go on in the final pass (one full-length encode fewer, 13 minutes at 4K)
+                labels = overlays_mod.plan_overlays(base, script, cfg, out, result["srt"], _faces(out), skip)
+            else:
+                base = overlays_mod.run_overlays(base, script, cfg, out, result["srt"], face=_faces(out), skip_spans=skip)
+                _check_length("with cue cards", base, _dur(video))
     # Final audio (music bed, whooshes, loudness) and the sting, then the one high-quality encode.
     from pipeline.post import audio
     with TIMER.stage("audio master (music, sting, loudness)"):
@@ -399,11 +405,25 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         log.info("Before the final pass: %.1f GB free on disk", shutil.disk_usage(out).free / 1e9)
         big = out / f"final_{up}p.mp4"
         master = (big, up, str(post_cfg.get("upload_preset", "superfast")))
-    with TIMER.stage("final pass (captions, sting, end card; 1080p + 4K master)"):
-        result["final"] = burn_in(base, result["srt"], out / "final_subtitled.mp4", audio=mix, insert=sting, tail=tail,
-                                  master=master, preset=str(post_cfg.get("final_preset", "veryfast")),
-                                  crf=int(post_cfg.get("final_crf", 16)))
     extra = (audio.duration_of(sting[1]) if sting else 0) + (audio.duration_of(tail) if tail else 0)
+
+    def final_pass(src: Path, cards: list) -> Path:
+        return burn_in(src, result["srt"], out / "final_subtitled.mp4", audio=mix, insert=sting, tail=tail,
+                       master=master, preset=str(post_cfg.get("final_preset", "veryfast")),
+                       crf=int(post_cfg.get("final_crf", 16)), cards=cards or None)
+    with TIMER.stage("final pass (labels, captions, sting, end card)"):
+        result["final"] = final_pass(base, labels)
+        if labels:
+            # The checks the separate label pass made (W46-en: frames lost at the joins, labels gone after the
+            # first presenter clip). If the one pass fails either, the labels get their own pass as before.
+            from pipeline.post.smoke import one_pass_fault
+            why = one_pass_fault(base, result["final"], labels,
+                                 (sting[0], audio.duration_of(sting[1])) if sting else None, extra)
+            if why:
+                log.warning("One-pass final cut: %s; laying the labels in their own pass instead", why)
+                base = overlays_mod.overlay(base, labels, out / "with_cards.mp4", enc=overlays_mod.intermediate(cfg))
+                _check_length("with cue cards", base, _dur(video))
+                result["final"] = final_pass(base, [])
     _check_length("final (programme + sting + end card)", result["final"], _dur(video) + extra)
     if big:
         import shutil
@@ -540,9 +560,10 @@ def _numbers_gate(cfg: dict, out: Path) -> None:
                  f"name each figure in {ok.relative_to(ROOT)} with the source that carries it.")
 
 
-def phase_assemble(cfg: dict, out: Path, check_only: bool = False) -> None:
+def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: bool = False) -> None:
     """Voice-first route, step 3: speech chunks + face videos (reviewed/<week>/voice.yaml) →
-    talking_head.mp4, then post-production."""
+    talking_head.mp4, then post-production. `listen_only` (phase voicelisten): the voice step alone, and the
+    lines voiced again as one audio file to hear before any video is made."""
     from pipeline.video import voicefirst
     import hashlib
     src = hashlib.sha256((out / "script.md").read_bytes()).hexdigest() if (out / "script.md").exists() else ""
@@ -555,6 +576,8 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False) -> None:
     _numbers_gate(cfg, out)
     voice = ROOT / "reviewed" / out.name / "voice.yaml"
     chunks = json.loads((out / "voice_pack.json").read_text(encoding="utf-8"))["chunks"]
+    from pipeline.video import listen
+    voiced_before = listen.read(voice if voice.exists() else out / "voice.yaml")
     # Optional delivery for this folder only (founder 2026-11-25: the trailer "much more excited"):
     # reviewed/<week>/speech.yaml with tag (an audio tag such as excited), speed, pitch_variance.
     import yaml
@@ -583,6 +606,9 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False) -> None:
         from pipeline.video.tts import voice_week   # no one in the loop: voice it through the HeyGen API
         voice = voice_week(chunks, cfg, out / "voice.yaml", style=style)
         log.info("Voice step done automatically → %s", voice)
+    if listen_only:
+        _voice_listen(out, voiced_before, listen.read(voice), chunks)
+        return
     if voice == out / "voice.yaml" and cfg["video"]["heygen"].get("auto_faces") and os.environ.get("HEYGEN_API_KEY"):
         # No one in the loop: the presenter clips too, through the HeyGen API (pipeline/video/faces.py). Only for a
         # voice file made automatically; one committed under reviewed/ is used exactly as it is.
@@ -620,6 +646,22 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False) -> None:
     with TIMER.stage("talking head (voice + face chunks)"):
         voicefirst.assemble(entries, voicefirst.for_short(cfg) if _breaking(out) else cfg, out, spoken)
     phase_post(cfg, out, None)
+
+
+def _voice_listen(out: Path, before: dict, after: dict, chunks: list) -> None:
+    """voice_listen.md and the audio of the lines voiced again (pipeline/video/listen.py). The audio goes to a
+    release so it plays from a link; if that fails it is still in the run's artifact."""
+    from pipeline.video import listen
+    ids = listen.changed(before, after)
+    mp3, url = listen.build(ids, after, out), ""
+    if mp3:
+        try:
+            from pipeline.video.eleven_tts import publish
+            url = publish([mp3], f"listen-{out.name}")[mp3.name]
+        except Exception as exc:  # noqa: BLE001  the file is in the artifact either way
+            log.warning("Listen first: the link could not be made (%s); %s is in the artifact", str(exc)[:160], mp3.name)
+    (out / "voice_listen.md").write_text(listen.note(ids, after, chunks, out.name, url), encoding="utf-8")
+    log.info("Listen first: %d of %d lines voiced again%s", len(ids), len(chunks), f" → {url}" if url else "")
 
 
 def phase_translate(cfg: dict, out: Path) -> None:
@@ -739,7 +781,7 @@ def phase_announce(cfg: dict, out: Path, video_id: str = "") -> list[str]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("phase", choices=["ingest", "rank", "script", "polish", "score", "direct", "video", "import", "post", "publish", "announce",
-                                     "voicepack", "voicecheck", "assemble", "shorts", "translate", "all"])
+                                     "voicepack", "voicecheck", "voicelisten", "assemble", "shorts", "translate", "all"])
     ap.add_argument("--fixture", help="Copy fixtures/<name>/items.json into the week folder instead of ingesting (offline testing)")
     ap.add_argument("--shorts", help='Comma-separated start-end seconds for vertical cuts, e.g. "12-55,180-240"')
     ap.add_argument("--week", help="Output folder name, default: current ISO week (e.g. 2026-W41)")
@@ -812,7 +854,18 @@ def main() -> None:
         phase_shorts(cfg, out)
     if args.phase == "voicecheck":   # own-voice route: the cleaned read alone, before any video
         phase_assemble(cfg, out, check_only=True)
+    if args.phase == "voicelisten":
+        phase_assemble(cfg, out, listen_only=True)
     if args.phase == "assemble":
+        if os.environ.get("FINAL_4K") and cfg.get("post", {}).get("size_test", True):
+            # Before any speech, presenter clip or long encode: a few seconds through every pass at this size.
+            from pipeline.post import smoke
+            from pipeline.timing import TIMER
+            try:
+                with TIMER.stage("size test (a few seconds through every pass)"):
+                    smoke.run(cfg, out / "size_test")
+            except RuntimeError as exc:
+                sys.exit(f"phase assemble: {exc}. Nothing was voiced or rendered.")
         phase_assemble(cfg, out)
     if args.phase == "import":
         phase_import(cfg, out, args.video_url)

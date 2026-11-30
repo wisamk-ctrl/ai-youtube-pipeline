@@ -746,3 +746,21 @@ re-render kept it.
 `label_scale` only ever enlarged (`max(1.0, …)`), so the 1920-wide labels sat over a 1280-wide draft and the
 drawn-label check stopped the edit after 27 minutes. It now scales down as well (2/3 for 720p), checked locally on
 a 1280x720 clip (`tests/test_overlays_4k.py`). Any new render size: try one label on a short clip first.
+
+## 2026-11-30: a small change took four 4K renders and a night (W48-en)
+Measured on run 46303557014 (84-minute render step, 4 CPUs): visuals 24 min, edit 11, labels 13, final pass 11,
+re-voicing 16. Two renders had failed on a 4K-only label fault and one had the founder's name wrong.
+- **Labels and captions are one encode** (`subtitles.burn_in(cards=…)`, `post.overlays.one_pass`). The label pass
+  was a full-length encode of its own. The old checks stay (frame count, latest label in the picture,
+  `post/smoke.one_pass_fault`); if either fails, the labels get their own pass as before.
+- **A shot is reused when its length moves a little.** Clips were matched on their exact length in frames, so a
+  re-voice remade 124 of 137. Each clip is now made `visuals.reuse_spare_seconds` longer than its shot, cut to
+  length in the edit, and kept while it is long enough (`visual_assets.build`). The first 4K render of a week is
+  still made from nothing: previews are 1080p and a clip belongs to one picture size.
+- **Hear a voice change before rendering it**: phase `voicelisten` voices only the changed lines and gives back
+  one audio file of them (`pipeline/video/listen.py`). No presenter clip and no picture are made; the render that
+  follows keeps that audio. Run it after any change of words, delivery or pronunciation.
+- **A new size is tried on six seconds first**: a 4K publish render starts with `post/smoke.run`, a short cut
+  through every picture pass at that size, before any speech or presenter credit is spent (`post.size_test`).
+- Not done: a faster machine (needs a spending decision), and the cards' hold is still rendered at twice the
+  picture size (`card_clip`, 10.8 of the 24 minutes of visuals).
