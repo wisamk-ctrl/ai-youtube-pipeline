@@ -148,7 +148,7 @@ def fetch_photo(subject: str, cache: Path, http=requests, avoid: set[str] | None
     cache.mkdir(parents=True, exist_ok=True)
     dest = cache / (re.sub(r"[^\w]+", "_", found["title"])[:80] + Path(found["file"].split("?")[0]).suffix)
     if not dest.exists():
-        for wait in (5, 15, 30, 0):   # Wikimedia answers 429 when several photos are fetched at once (UAE draft 2026-12-01)
+        for wait in (20, 60, 120, 0):   # Wikimedia answers 429 when several photos are fetched at once (UAE draft 2026-12-01)
             img = http.get(found["file"], timeout=60, headers=UA)
             if getattr(img, "status_code", 200) != 429 or not wait:
                 break
