@@ -867,3 +867,26 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   channel's own question (one Short: 3 views, 3 comments). The dashboard now counts viewers' comments only
   (`dashboard.own_comment_videos`). The repository is public, so the daily Inbox issue hides viewers' email
   addresses and phone numbers (`inbox.quote`). Also measured: one episode (W47) won 35 subscribers; all Shorts together about 3.
+
+## 2026-12-01: eleven explainer drafts (Gulf ep1, 3–7, Decision-Makers ep1–5) and a night of reruns
+- **Eleven renders at once ran Pixabay out of requests** (100 a minute per key): most searches got 429 and their shots
+  fell to the backdrop. `_pixabay` now waits out a 429 and asks again; drafts render three at a time.
+- **Every preview since noon hung for hours.** The previews-branch prune loop listed `chaintest*` without `-d`, so it
+  read the `chaintest-en-files` folder's contents, removed nothing and looped. Fixed (`ls -1d`, stop when the name is
+  not there; `tests/test_preview_prune.py`). Each preview is now one commit on top of the last from a depth-1 fetch,
+  so a push sends only the new file (a fresh root commit sent the whole ~2 GB tree and GitHub refuses over 2 GiB).
+  A run stuck in a concurrency group cannot be cancelled from the session: the group was renamed to get past it.
+- **Most stock was off-topic or missing**, not because of the 429s alone: film was only searched when fewer than three
+  animations came back, and one shared tag word was enough (a DNA helix under a research institute). Now both types
+  are asked every time and a search of three or more words needs two shared words. Library clips are used only where
+  they fit the line (a boardroom with a desk bell went under a Dubai cafe line).
+- **Episodes rendered side by side reuse each other's clips** (the copper "neural network" lamp opened six of them):
+  `data/stock_used.json` only knows what earlier, finished episodes used.
+- **A review named the wrong clips:** stock_used.json times are on the edit's timeline, and the sting after the cold
+  open moves the final cut by about 5.5 s. Each render now writes `stock_used.final.json` (final-cut times) and
+  `stock_sheet.jpg` (a labelled frame of every stock clip), both in the `<week>-files` preview, so a clip is blocked
+  by id from one look. 92 clips are on the blocklist from this round, each checked by eye first.
+- **Keyword traps seen:** "Arabic keyboard close-up" found a grand piano; "neural network animation" a copper lamp;
+  "Dubai skyline at dusk" fireworks; "server cabinets" a classroom computer lab; "data center campus" a European
+  palace. When a line names a Gulf place, a European old town or a Kyiv square is still picked: `COUNTRIES` only
+  refuses countries that are tagged.

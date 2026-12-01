@@ -445,6 +445,11 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
     sting_span = (sting[0], audio.duration_of(sting[1])) if sting else None
     if sting:   # the captions as they sit in the final cut (for a caption-track upload)
         audio.shift_srt(result["srt"], sting[0], sting_span[1], out / "subtitles.final.srt")
+    try:   # every stock clip at its place in the final cut, named by id (founder reviews block clips by id)
+        from pipeline.post.stock_sheet import write_stock_sheet
+        write_stock_sheet(out, result["final"], sting_span)
+    except Exception as e:  # noqa: BLE001 — a review aid; never sinks the episode
+        log.warning("Stock contact sheet failed: %s", e)
     # The YouTube package: chapters' timeline, thumbnail, native vertical Shorts (from the edit, pre-sting).
     packaging.write_timeline(out, script, result["srt"], cfg, sting_span,
                              audio.duration_of(tail) if tail else None, audio.duration_of(result["final"]))
