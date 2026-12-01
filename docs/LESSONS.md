@@ -849,6 +849,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   labels on screen a tenth of the time: filter work 6.5 s to 3.1 s, the whole encode 13% less processor time and
   7% less wall, 250 MB less memory. Smaller than the first estimate: most of what the labels cost while a label
   is showing is the blend itself, and one overlay still costs about 2 s on 30 s when nothing is showing.
+- **The single overlay, measured on GitHub (run 46736591519, same episode):** final pass 747 s on a faster
+  machine (the five untouched stages 600 s against 757 s, 0.79 times). Like for like 943 s against 1107 s (the
+  mean of the two runs before): 163 s saved, 15%. The machine factor is rough (single stages ran 0.72 to 0.90
+  times), so read it as two to three minutes. No frames lost, the label check passed, and the edited cut repeated
+  its result (102 s like for like). Both changes together: about 15 minutes off a 4K render of this episode.
 - **A visual check that did not run looked like one that passed.** In run 46616758432 every call to the model came
   back "credit balance is too low" and the stage went on. Open: make a check that could not run say so loudly.
 - **2026-12-01, comment counts and the public repo:** after PR #108 most Shorts showed "1 comment", but it was the
