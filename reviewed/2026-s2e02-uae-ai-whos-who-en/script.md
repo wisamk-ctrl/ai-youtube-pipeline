@@ -3,7 +3,7 @@
 [Face]
 Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm. [Pause]
 [Visual: generated three glowing nodes merging into one bright central hub, slow push-in]
-They share a chairman. [Pause] By the end, you'll know who sets the rules, who holds the money, who builds, and where America fits.
+And they are closely linked. [Pause] By the end, you'll know who sets the rules, who holds the money, who builds, and where America fits.
 
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
@@ -13,7 +13,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 [Section: Two layers of government]
 
 [Visual: timeline building_the_system]
-To see how one chairman came to lead all three, start in 2017, before any of them existed. [Pause] There are two layers of government.
+To see how the three came together, start in 2017, before any of them existed. [Pause] There are two layers of government.
 
 [On-Screen Text: Omar Sultan Al Olama | Minister of State for AI | October 2017]
 
