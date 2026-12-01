@@ -484,6 +484,23 @@
    "at": "2026-11-30T15:29+00:00",
    "title": "OpenAI challenges Indian copyright ruling over AI training done abroad",
    "skipped": true
+  },
+  "the latest microsoft outage won t be the last   incident response must catch up": {
+   "at": "2026-12-01T01:48+00:00",
+   "title": "The latest Microsoft outage won’t be the last – incident response must catch up",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "neubird s ai agent can now join your outage call and run the response": {
+   "at": "2026-12-01T01:48+00:00",
+   "title": "NeuBird’s AI agent can now join your outage call and run the response",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "openai warns ai giants must curb superintelligence power now": {
+   "at": "2026-12-01T01:48+00:00",
+   "title": "OpenAI Warns AI Giants Must Curb Superintelligence Power Now",
+   "week": "2026-12-01-brk-openai-superintelligence-limits-en"
   }
  }
 }

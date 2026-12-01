@@ -1,0 +1,23 @@
+[
+  {
+    "source": "PYMNTS.com",
+    "source_type": "rss",
+    "title": "OpenAI Warns AI Giants Must Curb Superintelligence Power Now",
+    "summary": "As the development of superintelligence nears, artificial intelligence developers must create common standards for the technology, OpenAI ’s Sam Altman , Greg Brockman and others wrote in a Monday (Nov. 30) blog post. Two key principles for shaping these standards include limiting how smart superintelligence becomes relative to people and demonstrating that sufficient safeguards are in place before the technology exceeds certain capability thresholds, according to the post. “Even if we succeed in building perfectly aligned AI, something vastly beyond our understanding may also be beyond our control,” the authors wrote in the post, referring to their proposal to limit the technology’s capabilities relative to people. “These limits can evolve as confidence in safety, security and alignment techniques increases and as human capabilities grow.” Of the need for sufficient safeguards, the authors wrote that shared safety standards are essential to ensure that companies do not put themselves at a competitive disadvantage when they exercise greater caution than others. “These standards must be designed to accommodate different technical approaches, minimize opportunities for misuse by third parties and promote consistent application, while recognizing that their interpretation will inevitably require some degree of judgment,” the authors wrote in the post. OpenAI published the blog post on the same day that Anthropic CEO Dario Amodei said in a blog post that Anthropic is delaying its next AI model for at least six weeks to make safety improvements . “A six-week delay is very substantial in a race where U.S. frontier AI companies are rarely more than a few months apart (and rarely more than 6-12 months ahead of Chinese models,” Amodei wrote. “This delay was not due to any safety or security incidents or a credible concern that such an incident had occurred—we undertook it proactively, to hold ourselves to a higher standard of safety.” Amodei published an essay in September in which he called for an AI safety plan that would include embedded independent evaluators inside AI companies, coordination among companies in democratic countries and eventually an international agreement that includes China. OpenAI Chief Scientist Jakub Pachoki proposed in a Nov. 22 blog post that AI safety limits be set according to a perplexity score that tracks how intelligent a model is. For all PYMNTS AI coverage, subscribe to At The Prompt . Will the ‘C’ in CFO Stand for ‘Cryptography’…",
+    "url": "https://www.pymnts.com/news/artificial-intelligence/2026/openai-warns-ai-giants-must-curb-superintelligence-power-now/",
+    "published": "2026-11-30T22:21:56+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI",
+      "Perplexity Comet"
+    ],
+    "id": "1fbe604243"
+  }
+]

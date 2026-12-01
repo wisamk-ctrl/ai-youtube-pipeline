@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-01 01:48 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI's Sam Altman wants limits on superintelligence.  ← PYMNTS.com (1fbe604243)
+- (2) Altman, Greg Brockman and others posted the call on Monday.  ← PYMNTS.com (1fbe604243)
+- (3) First principle: limit how smart superintelligence becomes compared with people.  ← PYMNTS.com (1fbe604243)
+- (4) Second: show sufficient safeguards before models cross certain capability thresholds.  ← PYMNTS.com (1fbe604243)
+- (5) Shared standards, they say, stop cautious firms falling behind.  ← PYMNTS.com (1fbe604243)
+- (6) Anthropic CEO Dario Amodei said its next model slips at least 6 weeks.  ← PYMNTS.com (1fbe604243)
+- (7) Amodei says it was proactive, not after any incident.  ← PYMNTS.com (1fbe604243)
+- (8) Should Gulf AI developers adopt shared superintelligence safety standards?  ← regional line, no facts
