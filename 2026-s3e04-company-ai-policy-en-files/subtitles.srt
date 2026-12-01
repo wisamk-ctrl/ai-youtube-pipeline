@@ -1,0 +1,1111 @@
+1
+00:00:00,000 --> 00:00:02,510
+Two-thirds of big-company office workers in
+
+2
+00:00:02,560 --> 00:00:05,990
+a 2026 survey for PagerDuty, a technology vendor
+
+3
+00:00:06,040 --> 00:00:09,430
+had used AI tools they believed weren't allowed
+
+4
+00:00:09,480 --> 00:00:12,030
+By the end, you'll know the ten building blocks
+
+5
+00:00:12,080 --> 00:00:14,110
+of an AI policy
+
+6
+00:00:14,160 --> 00:00:16,550
+Hi everyone, welcome to AI This Week
+
+7
+00:00:16,600 --> 00:00:17,770
+I'm Wissam Kishek
+
+8
+00:00:17,820 --> 00:00:19,990
+I've spent 25 years in enterprise software
+
+9
+00:00:20,040 --> 00:00:23,570
+across the Middle East, Türkiye and Africa
+
+10
+00:00:23,620 --> 00:00:26,610
+First, the problem an AI policy solves: AI
+
+11
+00:00:26,660 --> 00:00:28,270
+your company never approved
+
+12
+00:00:28,320 --> 00:00:30,170
+People call it "shadow AI"
+
+13
+00:00:30,220 --> 00:00:32,330
+It means staff using AI tools their employer
+
+14
+00:00:32,380 --> 00:00:35,310
+has not approved, often without telling anyone
+
+15
+00:00:35,360 --> 00:00:38,190
+The surveys here mostly ask about generative AI
+
+16
+00:00:38,240 --> 00:00:41,470
+That means AI that writes text, images or code
+
+17
+00:00:41,520 --> 00:00:42,830
+when you ask it to
+
+18
+00:00:42,880 --> 00:00:44,290
+How common is it?
+
+19
+00:00:44,340 --> 00:00:46,210
+Several surveys have looked, and they measure
+
+20
+00:00:46,260 --> 00:00:49,190
+different things, so I'll give each one separately
+
+21
+00:00:49,240 --> 00:00:52,490
+Microsoft and LinkedIn ran their 2024 Work Trend Index
+
+22
+00:00:52,540 --> 00:00:55,030
+between February and March 2024
+
+23
+00:00:55,080 --> 00:00:58,900
+They surveyed 31,000 knowledge workers in 31 markets
+
+24
+00:00:58,950 --> 00:01:02,590
+Seventy-five per cent used generative AI at work
+
+25
+00:01:02,640 --> 00:01:06,730
+Of those users, 78 per cent brought their own AI tools
+
+26
+00:01:06,780 --> 00:01:09,410
+And only 39 per cent had received AI training
+
+27
+00:01:09,460 --> 00:01:11,050
+from their company
+
+28
+00:01:11,100 --> 00:01:13,390
+KPMG and the University of Melbourne surveyed
+
+29
+00:01:13,440 --> 00:01:17,310
+more than 48,000 people in 47 countries
+
+30
+00:01:17,360 --> 00:01:21,590
+The survey ran from November 2024 to January 2025
+
+31
+00:01:21,640 --> 00:01:24,170
+Almost half of employees admitted using AI
+
+32
+00:01:24,220 --> 00:01:26,710
+in ways that break company policy
+
+33
+00:01:26,760 --> 00:01:28,910
+That included uploading sensitive company information
+
+34
+00:01:28,960 --> 00:01:31,050
+into free public AI tools
+
+35
+00:01:31,100 --> 00:01:33,210
+Only 40 per cent said their workplace had any
+
+36
+00:01:33,260 --> 00:01:35,930
+policy or guidance on generative AI
+
+37
+00:01:35,980 --> 00:01:39,050
+Then come two surveys commissioned by vendors
+
+38
+00:01:39,100 --> 00:01:42,450
+CIO.com, a technology news site, reported on
+
+39
+00:01:42,500 --> 00:01:45,550
+a BlackFog survey in January 2026
+
+40
+00:01:45,600 --> 00:01:47,670
+BlackFog is the vendor that commissioned it
+
+41
+00:01:47,720 --> 00:01:51,363
+Among 2,000 workers at larger companies, 49
+
+42
+00:01:51,413 --> 00:01:54,930
+per cent had adopted AI tools without employer approval
+
+43
+00:01:54,980 --> 00:01:57,290
+And the PagerDuty survey I opened with, from
+
+44
+00:01:57,340 --> 00:02:00,390
+June 2026, is the newest of these
+
+45
+00:02:00,440 --> 00:02:02,290
+There is regional evidence too
+
+46
+00:02:02,340 --> 00:02:04,090
+The Mohammed Bin Rashid School of Government
+
+47
+00:02:04,140 --> 00:02:08,250
+a Dubai public-policy school, surveyed Dubai Government employees
+
+48
+00:02:08,300 --> 00:02:12,870
+The survey ran between November 2023 and November 2024
+
+49
+00:02:12,920 --> 00:02:15,870
+About 59 per cent of generative AI users didn't
+
+50
+00:02:15,920 --> 00:02:18,310
+know of any guidelines on AI ethics
+
+51
+00:02:18,360 --> 00:02:21,115
+Only 11 per cent had formal training from their employer
+
+52
+00:02:21,165 --> 00:02:23,190
+Twenty-four per cent had looked for training
+
+53
+00:02:23,240 --> 00:02:24,350
+on their own
+
+54
+00:02:24,400 --> 00:02:26,090
+So people use AI either way
+
+55
+00:02:26,140 --> 00:02:28,970
+The real choice is whether that use is visible
+
+56
+00:02:29,020 --> 00:02:31,550
+Next, where the ten building blocks come from
+
+57
+00:02:31,600 --> 00:02:34,490
+the frameworks most AI policies draw on
+
+58
+00:02:34,540 --> 00:02:36,650
+NIST, the US National Institute of Standards
+
+59
+00:02:36,700 --> 00:02:39,970
+and Technology, released its AI Risk Management Framework
+
+60
+00:02:40,020 --> 00:02:41,990
+in January 2023
+
+61
+00:02:42,040 --> 00:02:44,030
+It is voluntary
+
+62
+00:02:44,080 --> 00:02:48,890
+Its core has four functions: govern, map, measure and manage
+
+63
+00:02:48,940 --> 00:02:51,250
+NIST describes "govern" as cross-cutting
+
+64
+00:02:51,300 --> 00:02:53,850
+It means the rules, roles and habits that hold
+
+65
+00:02:53,900 --> 00:02:55,430
+everything else together
+
+66
+00:02:55,480 --> 00:02:58,570
+As of November 2026, NIST says this framework
+
+67
+00:02:58,620 --> 00:03:02,110
+is being revised as part of the White House AI Action Plan
+
+68
+00:03:02,160 --> 00:03:04,010
+so expect changes
+
+69
+00:03:04,060 --> 00:03:07,090
+ISO, the International Organization for Standardization
+
+70
+00:03:07,140 --> 00:03:09,582
+published a standard known as ISO forty-two
+
+71
+00:03:09,632 --> 00:03:13,090
+thousand and one in December 2023
+
+72
+00:03:13,140 --> 00:03:15,510
+ISO calls it the world's first AI management
+
+73
+00:03:15,560 --> 00:03:17,050
+system standard
+
+74
+00:03:17,100 --> 00:03:19,130
+A management system standard doesn't regulate
+
+75
+00:03:19,180 --> 00:03:20,770
+any one AI tool
+
+76
+00:03:20,820 --> 00:03:23,690
+It describes how an organisation runs AI: who
+
+77
+00:03:23,740 --> 00:03:27,410
+leads, how risks are checked, and how things improve
+
+78
+00:03:27,460 --> 00:03:31,310
+"AI policy and objectives" is one of its listed requirements
+
+79
+00:03:31,360 --> 00:03:33,530
+Certification is voluntary and done by independent
+
+80
+00:03:33,580 --> 00:03:35,410
+bodies, not by ISO itself
+
+81
+00:03:35,460 --> 00:03:39,630
+ISO also says the standard does not replace laws
+
+82
+00:03:39,680 --> 00:03:42,470
+The OECD, an intergovernmental organisation
+
+83
+00:03:42,520 --> 00:03:46,150
+adopted its AI Principles in May 2019 and updated
+
+84
+00:03:46,200 --> 00:03:48,070
+them in May 2024
+
+85
+00:03:48,120 --> 00:03:50,790
+They have 47 adherents, meaning countries that
+
+86
+00:03:50,840 --> 00:03:53,710
+have signed up, including Türkiye and Egypt
+
+87
+00:03:53,760 --> 00:03:56,470
+Saudi Arabia committed to the G20 AI Principles
+
+88
+00:03:56,520 --> 00:03:58,550
+which draw on the OECD's
+
+89
+00:03:58,600 --> 00:04:01,730
+The last of the five principles is accountability
+
+90
+00:04:01,780 --> 00:04:04,430
+One example from outside the region, the European Union
+
+91
+00:04:04,480 --> 00:04:08,950
+Since February 2025, Article 4 of the EU AI Act
+
+92
+00:04:09,000 --> 00:04:11,710
+has asked companies that build or use AI to
+
+93
+00:04:11,760 --> 00:04:15,170
+ensure, to their best extent, enough "AI literacy"
+
+94
+00:04:15,220 --> 00:04:16,710
+among their staff
+
+95
+00:04:16,760 --> 00:04:18,990
+AI literacy simply means knowing enough about
+
+96
+00:04:19,040 --> 00:04:20,990
+AI to use it sensibly
+
+97
+00:04:21,040 --> 00:04:22,990
+Now the core of the episode: the ten building
+
+98
+00:04:23,040 --> 00:04:25,630
+blocks, each with a published example
+
+99
+00:04:25,680 --> 00:04:27,610
+One: scope and principles
+
+100
+00:04:27,660 --> 00:04:31,350
+The UK's AI Playbook, from February 2025, sets
+
+101
+00:04:31,400 --> 00:04:33,350
+ten principles for civil servants
+
+102
+00:04:33,400 --> 00:04:37,870
+It replaced the UK's 2024 generative AI framework
+
+103
+00:04:37,920 --> 00:04:39,730
+Two: approved tools
+
+104
+00:04:39,780 --> 00:04:42,450
+In 2023, Singapore was testing a government
+
+105
+00:04:42,500 --> 00:04:44,230
+tool called Pair
+
+106
+00:04:44,280 --> 00:04:47,330
+It was built on a cloud AI service called Azure OpenAI
+
+107
+00:04:47,380 --> 00:04:49,570
+under legal and hosting agreements
+
+108
+00:04:49,620 --> 00:04:51,970
+That let officers use sensitive data, unlike
+
+109
+00:04:52,020 --> 00:04:53,530
+public chatbots
+
+110
+00:04:53,580 --> 00:04:56,570
+UAE government guidance says never to put personal
+
+111
+00:04:56,620 --> 00:04:58,990
+confidential or classified information into
+
+112
+00:04:59,040 --> 00:05:01,090
+an AI tool your entity has not approved
+
+113
+00:05:01,140 --> 00:05:03,770
+Three: data rules
+
+114
+00:05:03,820 --> 00:05:06,410
+Singapore told public officers in 2023 not
+
+115
+00:05:06,460 --> 00:05:09,290
+to feed sensitive information into tools like
+
+116
+00:05:09,340 --> 00:05:12,270
+ChatGPT, The Straits Times reported
+
+117
+00:05:12,320 --> 00:05:14,830
+The UAE guidance says never paste credentials
+
+118
+00:05:14,880 --> 00:05:17,310
+such as passwords, or live production data
+
+119
+00:05:17,360 --> 00:05:18,410
+into a prompt
+
+120
+00:05:18,460 --> 00:05:21,250
+A prompt is the instruction you type into the AI
+
+121
+00:05:21,300 --> 00:05:23,310
+Four: human review
+
+122
+00:05:23,360 --> 00:05:25,650
+UAE government design guidance says a named
+
+123
+00:05:25,700 --> 00:05:28,510
+team member must approve every AI output before
+
+124
+00:05:28,560 --> 00:05:29,310
+users see it
+
+125
+00:05:29,360 --> 00:05:31,490
+That person stays accountable
+
+126
+00:05:31,540 --> 00:05:33,620
+The UK playbook says humans should validate
+
+127
+00:05:33,670 --> 00:05:36,670
+high-risk decisions influenced by AI
+
+128
+00:05:36,720 --> 00:05:38,370
+Five: transparency
+
+129
+00:05:38,420 --> 00:05:40,770
+The UAE guidance says to tell people when they're
+
+130
+00:05:40,820 --> 00:05:42,030
+dealing with AI
+
+131
+00:05:42,080 --> 00:05:44,370
+It also says to label AI content that could
+
+132
+00:05:44,420 --> 00:05:46,050
+be mistaken for real
+
+133
+00:05:46,100 --> 00:05:48,070
+UK central government departments are asked
+
+134
+00:05:48,120 --> 00:05:50,110
+to publish records of the algorithmic tools
+
+135
+00:05:50,160 --> 00:05:51,770
+they use in decisions
+
+136
+00:05:51,820 --> 00:05:53,670
+Six: risk tiers
+
+137
+00:05:53,720 --> 00:05:55,990
+This is the hardest idea, so think of airport
+
+138
+00:05:56,040 --> 00:05:57,410
+security lanes
+
+139
+00:05:57,460 --> 00:06:00,170
+Most travellers pass the standard lane quickly
+
+140
+00:06:00,220 --> 00:06:02,210
+Some items need a second look
+
+141
+00:06:02,260 --> 00:06:04,930
+A short list is banned outright, and only approved
+
+142
+00:06:04,980 --> 00:06:07,010
+airlines fly from the terminal
+
+143
+00:06:07,060 --> 00:06:09,750
+An AI policy sorts uses the same way
+
+144
+00:06:09,800 --> 00:06:12,150
+Everyday drafting goes through the fast lane
+
+145
+00:06:12,200 --> 00:06:14,170
+Decisions about customers' money or rights
+
+146
+00:06:14,220 --> 00:06:16,510
+get an extra check by a named person
+
+147
+00:06:16,560 --> 00:06:18,070
+A few uses are off-limits
+
+148
+00:06:18,120 --> 00:06:20,750
+And only approved tools get inside the building
+
+149
+00:06:20,800 --> 00:06:24,330
+In November 2026, Josephine Teo, Singapore's Minister
+
+150
+00:06:24,380 --> 00:06:26,810
+for Digital Development and Information, said
+
+151
+00:06:26,860 --> 00:06:29,337
+safeguards should be proportionate to risk
+
+152
+00:06:29,387 --> 00:06:32,470
+Lower-risk uses should get faster approval
+
+153
+00:06:32,520 --> 00:06:35,570
+and higher-consequence ones should get closer scrutiny
+
+154
+00:06:35,620 --> 00:06:37,130
+Seven: roles
+
+155
+00:06:37,180 --> 00:06:39,470
+The UK playbook recommends an AI governance
+
+156
+00:06:39,520 --> 00:06:41,950
+board of senior leaders and experts
+
+157
+00:06:42,000 --> 00:06:44,463
+That board sets principles, and reviews and
+
+158
+00:06:44,513 --> 00:06:46,330
+authorises uses of AI
+
+159
+00:06:46,380 --> 00:06:48,210
+NIST says executive leadership should take
+
+160
+00:06:48,260 --> 00:06:50,770
+responsibility for AI risk decisions
+
+161
+00:06:50,820 --> 00:06:52,490
+Eight: training
+
+162
+00:06:52,540 --> 00:06:54,490
+NIST says staff and partners should receive
+
+163
+00:06:54,540 --> 00:06:56,030
+AI risk training
+
+164
+00:06:56,080 --> 00:06:58,430
+Nine: incident reporting
+
+165
+00:06:58,480 --> 00:07:00,790
+NIST says incidents and errors should be communicated
+
+166
+00:07:00,840 --> 00:07:03,450
+to those affected, with documented processes
+
+167
+00:07:03,500 --> 00:07:05,450
+to respond and recover
+
+168
+00:07:05,500 --> 00:07:08,450
+Ten: a review cycle, which we'll come back to
+
+169
+00:07:08,500 --> 00:07:12,250
+Now, what Gulf governments and regulators already ask for
+
+170
+00:07:12,300 --> 00:07:14,510
+The UAE Charter for the Development and Use
+
+171
+00:07:14,560 --> 00:07:17,250
+of AI was issued in June 2024
+
+172
+00:07:17,300 --> 00:07:20,390
+It has 12 principles, including data privacy
+
+173
+00:07:20,440 --> 00:07:22,560
+human oversight and accountability
+
+174
+00:07:22,610 --> 00:07:25,790
+Its stated audience includes private companies
+
+175
+00:07:25,840 --> 00:07:27,490
+not only government
+
+176
+00:07:27,540 --> 00:07:31,050
+In July 2023, the UAE's telecoms and digital
+
+177
+00:07:31,100 --> 00:07:34,270
+government regulator, TDRA, launched a central
+
+178
+00:07:34,320 --> 00:07:37,030
+interface through a system called FedNet
+
+179
+00:07:37,080 --> 00:07:39,910
+TDRA says it gives federal entities an approved
+
+180
+00:07:39,960 --> 00:07:42,790
+way to obtain generative AI services
+
+181
+00:07:42,840 --> 00:07:45,350
+The UAE also created a Chief Executive Officer
+
+182
+00:07:45,400 --> 00:07:48,590
+for AI role in ministries and federal entities
+
+183
+00:07:48,640 --> 00:07:51,030
+Those officers are tasked with governance frameworks
+
+184
+00:07:51,080 --> 00:07:53,010
+and building staff skills
+
+185
+00:07:53,060 --> 00:07:56,640
+In May 2026, the UAE Cabinet approved a training
+
+186
+00:07:56,690 --> 00:07:58,510
+programme in agentic AI
+
+187
+00:07:58,560 --> 00:08:01,790
+It aims to cover 80,000 federal employees
+
+188
+00:08:01,840 --> 00:08:04,510
+Agentic AI means AI that can carry out tasks
+
+189
+00:08:04,560 --> 00:08:05,750
+on its own
+
+190
+00:08:05,800 --> 00:08:09,050
+In April 2026, Digital Dubai, the emirate's
+
+191
+00:08:09,100 --> 00:08:13,150
+digital government body, launched a programme called AI+
+
+192
+00:08:13,200 --> 00:08:16,590
+It aims to train 50,000 Dubai Government employees
+
+193
+00:08:16,640 --> 00:08:18,690
+Both numbers are targets, not results
+
+194
+00:08:18,740 --> 00:08:22,490
+In Saudi Arabia, SDAIA, the Saudi Data and
+
+195
+00:08:22,540 --> 00:08:24,730
+Artificial Intelligence Authority, published
+
+196
+00:08:24,780 --> 00:08:29,350
+generative AI guidelines for government in January 2024
+
+197
+00:08:29,400 --> 00:08:31,590
+Oxford's Blavatnik School, part of the University
+
+198
+00:08:31,640 --> 00:08:34,370
+of Oxford, summarises them this way
+
+199
+00:08:34,420 --> 00:08:37,150
+Restricted data must not be entered, and generative
+
+200
+00:08:37,200 --> 00:08:40,740
+AI must not be used in critical decisions affecting individuals
+
+201
+00:08:40,790 --> 00:08:44,090
+SDAIA's ethics principles set four risk tiers
+
+202
+00:08:44,140 --> 00:08:47,050
+from little or no risk to unacceptable
+
+203
+00:08:47,100 --> 00:08:48,690
+Then there is the finance layer
+
+204
+00:08:48,740 --> 00:08:52,230
+In February 2026, the Central Bank of the UAE
+
+205
+00:08:52,280 --> 00:08:56,530
+announced guidance on AI for licensed financial institutions
+
+206
+00:08:56,580 --> 00:08:59,030
+It says boards and senior management are accountable
+
+207
+00:08:59,080 --> 00:09:00,850
+for AI outcomes
+
+208
+00:09:00,900 --> 00:09:03,150
+Institutions should not use AI models they
+
+209
+00:09:03,200 --> 00:09:04,530
+have no control over
+
+210
+00:09:04,580 --> 00:09:06,790
+They should also keep an inventory of all AI
+
+211
+00:09:06,840 --> 00:09:11,070
+models, with at least name, purpose and risk rating
+
+212
+00:09:11,120 --> 00:09:13,530
+Qatar Central Bank issued an AI Guideline for
+
+213
+00:09:13,580 --> 00:09:16,310
+the financial sector in September 2024, the
+
+214
+00:09:16,360 --> 00:09:18,270
+Qatar News Agency reported
+
+215
+00:09:18,320 --> 00:09:20,870
+The Dubai International Financial Centre, a
+
+216
+00:09:20,920 --> 00:09:23,650
+financial free zone, enacted Regulation 10
+
+217
+00:09:23,700 --> 00:09:25,850
+in September 2023
+
+218
+00:09:25,900 --> 00:09:29,410
+It covers personal data processed by AI systems
+
+219
+00:09:29,460 --> 00:09:32,270
+The DIFC calls it the first such enacted regulation
+
+220
+00:09:32,320 --> 00:09:35,710
+in the Middle East, Africa and South Asia
+
+221
+00:09:35,760 --> 00:09:37,690
+This next part is my personal view
+
+222
+00:09:37,740 --> 00:09:39,650
+I'm proud that governments in this region have
+
+223
+00:09:39,700 --> 00:09:43,370
+written plain, practical rules for their own staff
+
+224
+00:09:43,420 --> 00:09:45,810
+Rules like a named person approving every AI
+
+225
+00:09:45,860 --> 00:09:48,690
+output are clear enough for any company to borrow
+
+226
+00:09:48,740 --> 00:09:51,090
+If I were starting, I'd begin with two things
+
+227
+00:09:51,140 --> 00:09:53,310
+the guidance already describes
+
+228
+00:09:53,360 --> 00:09:56,150
+One, a list of every AI tool in use, with its
+
+229
+00:09:56,200 --> 00:09:57,830
+purpose and its risk level
+
+230
+00:09:57,880 --> 00:10:00,570
+Two, an approved tool on offer before the others
+
+231
+00:10:00,620 --> 00:10:01,630
+are restricted
+
+232
+00:10:01,680 --> 00:10:05,490
+The surveys suggest people use AI with or without permission
+
+233
+00:10:05,540 --> 00:10:08,450
+An approved option at least makes that use visible
+
+234
+00:10:08,500 --> 00:10:11,430
+One caution: these are frameworks and guidance
+
+235
+00:10:11,480 --> 00:10:13,610
+not legal advice for your situation
+
+236
+00:10:13,660 --> 00:10:14,790
+So here's my question for you
+
+237
+00:10:14,840 --> 00:10:17,850
+If you listed every AI tool in your company
+
+238
+00:10:17,900 --> 00:10:19,630
+how many would surprise you?
+
+239
+00:10:19,680 --> 00:10:22,730
+Finally, why a policy is never finished
+
+240
+00:10:22,780 --> 00:10:24,810
+NIST's Govern function asks for an inventory
+
+241
+00:10:24,860 --> 00:10:27,790
+of AI systems and periodic review, with the
+
+242
+00:10:27,840 --> 00:10:29,750
+frequency decided in advance
+
+243
+00:10:29,800 --> 00:10:32,210
+So a policy built on NIST names who reviews
+
+244
+00:10:32,260 --> 00:10:34,430
+it, and how often
+
+245
+00:10:34,480 --> 00:10:36,990
+NIST's framework also covers incident reporting
+
+246
+00:10:37,040 --> 00:10:38,370
+and staff training
+
+247
+00:10:38,420 --> 00:10:40,710
+For the Gulf, this matches what the Central Bank
+
+248
+00:10:40,760 --> 00:10:43,090
+of the UAE already asks of licensed financial
+
+249
+00:10:43,140 --> 00:10:45,790
+institutions, banks included: a maintained
+
+250
+00:10:45,840 --> 00:10:48,390
+inventory of AI models, and boards accountable
+
+251
+00:10:48,440 --> 00:10:49,490
+for their outcomes
+
+252
+00:10:49,540 --> 00:10:50,950
+Here's the gap to close
+
+253
+00:10:51,000 --> 00:10:54,390
+In that 2026 PagerDuty survey, 86 per cent
+
+254
+00:10:54,440 --> 00:10:57,510
+believed their organisation had AI policies
+
+255
+00:10:57,560 --> 00:11:00,210
+Yet 81 per cent believed leadership operates
+
+256
+00:11:00,260 --> 00:11:02,190
+under a different set of rules
+
+257
+00:11:02,240 --> 00:11:04,250
+That gap suggests a policy works only when
+
+258
+00:11:04,300 --> 00:11:06,390
+leaders visibly follow it too
+
+259
+00:11:06,440 --> 00:11:07,530
+Three things to remember
+
+260
+00:11:07,580 --> 00:11:10,710
+First, AI use at work is widespread, and much
+
+261
+00:11:10,760 --> 00:11:11,730
+of it happens out of sight
+
+262
+00:11:11,780 --> 00:11:14,090
+A policy with an approved option can bring
+
+263
+00:11:14,140 --> 00:11:15,390
+it into view
+
+264
+00:11:15,440 --> 00:11:17,890
+Second, the ten building blocks are drawn from
+
+265
+00:11:17,940 --> 00:11:22,610
+NIST, ISO, the UK, Singapore and Gulf guidance
+
+266
+00:11:22,660 --> 00:11:25,770
+They are scope, approved tools, data rules
+
+267
+00:11:25,820 --> 00:11:30,050
+human review, transparency, risk tiers, roles
+
+268
+00:11:30,100 --> 00:11:32,550
+training, incidents and review
+
+269
+00:11:32,600 --> 00:11:34,910
+Third, Gulf regulators already ask for some
+
+270
+00:11:34,960 --> 00:11:38,370
+of these: named accountability, an AI inventory
+
+271
+00:11:38,420 --> 00:11:39,330
+and board responsibility
+
+272
+00:11:39,380 --> 00:11:42,610
+And a policy only works if everyone, leaders
+
+273
+00:11:42,660 --> 00:11:44,930
+included, lives by it
+
+274
+00:11:44,980 --> 00:11:47,850
+Next in «AI for Decision-Makers»: AI and jobs
+
+275
+00:11:47,900 --> 00:11:50,910
+in the Gulf, and what changes first
+
+276
+00:11:50,960 --> 00:11:53,370
+If this helped, please like the video, then
+
+277
+00:11:53,420 --> 00:11:55,670
+subscribe and tell me in the comments what
+
+278
+00:11:55,720 --> 00:11:57,530
+your company's AI policy is missing

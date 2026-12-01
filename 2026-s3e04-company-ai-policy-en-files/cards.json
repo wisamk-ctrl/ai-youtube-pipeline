@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 14.66,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Where the building blocks come from",
+    "at": 149.42,
+    "seconds": 111.22000000000001,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The ten building blocks",
+    "at": 261.44,
+    "seconds": 166.65999999999997,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Gulf lens",
+    "at": 428.9,
+    "seconds": 190.37999999999994,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "UAE AI Charter · 10 June 2024 · 12 principles",
+    "at": 432.3,
+    "seconds": 6.0,
+    "png": "card_08_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "CBUAE guidance · 23 February 2026",
+    "at": 528.74,
+    "seconds": 6.0,
+    "png": "card_10_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 575.76,
+    "seconds": 6.0,
+    "png": "card_11_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Keeping it alive",
+    "at": 620.08,
+    "seconds": 45.96000000000011,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 666.84,
+    "seconds": 50.743999999999986,
+    "png": "topic_05.png"
+  }
+]

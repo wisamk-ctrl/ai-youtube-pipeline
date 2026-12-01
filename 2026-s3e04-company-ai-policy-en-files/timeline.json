@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "The policy you already need",
+      "start": 0.0
+    },
+    {
+      "title": "Where the building blocks come from",
+      "start": 154.02
+    },
+    {
+      "title": "The ten building blocks",
+      "start": 266.04
+    },
+    {
+      "title": "The Gulf lens",
+      "start": 433.5
+    },
+    {
+      "title": "Keeping it alive",
+      "start": 624.68
+    },
+    {
+      "title": "The bottom line",
+      "start": 671.44
+    }
+  ],
+  "sting": {
+    "at": 23.142,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 723.0,
+    "seconds": 15.0
+  },
+  "duration": 738.0
+}
