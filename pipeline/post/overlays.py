@@ -246,17 +246,43 @@ def intermediate(cfg: dict[str, Any] | None) -> tuple[str, int]:
 def card_graph(cards: list[Card]) -> tuple[list[str], str, str]:
     """(inputs, filter graph, last label) laying each card on the picture between its start and end.
 
-    Each card image is read and turned into the picture's colour format once, then held in memory for the
-    whole length by the loop filter (2026-11-21). Before, `-loop 1 -framerate 2` decoded and converted every
-    card twice a second for the whole episode: 26 cards × 15 min ≈ 45,000 PNG decodes on one thread, most of
-    the 10-minute pass. The images still play for the whole length, so a rebuilt chain keeps them (below)."""
+    Each card image is read once and becomes one still frame of a single label stream, timed to arrive in the
+    gap before its own window; one overlay lays that stream, switched on only inside the windows (2026-12-01).
+    Before, every card had its own overlay, so each frame of the episode went through seventeen of them on one
+    thread: the picture is the same frame for frame (tests/test_label_overlay.py), the filter work about half
+    (6.5 s to 3.1 s on 30 s of 4K), with 250 MB less memory. Cards on screen at the same time cannot share a
+    stream: each such card goes on a further stream with an overlay of its own, the later one on top.
+
+    The label stream ends with its last card and the overlay keeps that frame (eof_action=repeat); it must
+    never be `shortest`, or the picture would end with the labels. The chain is not rebuilt at a join
+    (`-reinit_filter 0` at both callers), so a frame read once is not lost there."""
     inputs: list[str] = []
-    chain, prev = [], "0:v"
-    for i, c in enumerate(cards, 1):
+    for c in cards:
         inputs += ["-i", str(c.png)]
-        chain.append(f"[{i}:v]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N/2/TB[c{i}]")
-        chain.append(f"[{prev}][c{i}]overlay=0:0:shortest=1:enable='between(t,{c.at:.2f},{c.at + c.seconds:.2f})'[v{i}]")
-        prev = f"v{i}"
+    # times as the windows print them, so a frame's place and its window agree to the hundredth
+    spans = sorted(((round(c.at, 2), round(c.at + c.seconds, 2), i) for i, c in enumerate(cards, 1)),
+                   key=lambda s: (s[0], s[2]))
+    lanes: list[list[tuple[float, float, int]]] = []
+    for span in spans:
+        lane = next((x for x in lanes if span[0] - x[-1][1] >= 0.05), None)
+        if lane is None:
+            lanes.append(lane := [])
+        lane.append(span)
+    chain, prev = [], "0:v"
+    for k, lane in enumerate(lanes, 1):
+        ended = None
+        for at, end, i in lane:
+            # the first frame from the start; each later one from the middle of the gap before its window
+            pts = 0.0 if ended is None else (ended + at) / 2
+            chain.append(f"[{i}:v]format=yuva420p,settb=AVTB,setpts={pts:.3f}/TB[c{i}]")
+            ended = end
+        stills = "".join(f"[c{i}]" for _, _, i in lane)
+        if len(lane) > 1:
+            chain.append(f"{stills}interleave=n={len(lane)}[l{k}]")
+            stills = f"[l{k}]"
+        on = "+".join(f"between(t,{at:.2f},{end:.2f})" for at, end, _ in lane)
+        chain.append(f"[{prev}]{stills}overlay=0:0:eof_action=repeat:enable='{on}'[v{k}]")
+        prev = f"v{k}"
     return inputs, ";".join(chain), f"[{prev}]"
 
 

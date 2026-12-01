@@ -837,6 +837,12 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   B-frames (with them, cuts at 98, 101 and 103 frames showed the wrong frames; at 97, 99 and 102 the right ones),
   so the clips are now made without them: about a fifth larger, a little quicker. A clip kept from before, or one
   that does not match, is encoded as before; a copy with the wrong frame count is encoded instead.
+- **One overlay now lays every label** (`overlays.card_graph`, `tests/test_label_overlay.py`). The labels arrive as
+  one stream of still frames, each timed into the gap before its window; labels on screen together get a further
+  overlay each. Frame for frame the same picture as the chain of overlays. Measured on 30 s of 4K on the Mac with
+  labels on screen a tenth of the time: filter work 6.5 s to 3.1 s, the whole encode 13% less processor time and
+  7% less wall, 250 MB less memory. Smaller than the first estimate: most of what the labels cost while a label
+  is showing is the blend itself, and one overlay still costs about 2 s on 30 s when nothing is showing.
 - **A visual check that did not run looked like one that passed.** In run 46616758432 every call to the model came
   back "credit balance is too low" and the stage went on. Open: make a check that could not run say so loudly.
 - **2026-12-01, comment counts and the public repo:** after PR #108 most Shorts showed "1 comment", but it was the
