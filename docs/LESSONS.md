@@ -812,6 +812,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   (2006 s against 2760 s), so one run each cannot separate a faster machine from the change. Discounted by that, the
   visuals stage is about 1.76x faster, and that still includes the earlier removal of the 8K working size. No card
   failed and nothing pointed to memory trouble with two workers.
+- **A second run settled it** (run 46616758432): its untouched stages took 2758 s, the same as the baseline's 2760 s, so
+  the first run had simply drawn a faster machine. On a like machine the visuals stage took 1044 s against 1938 s
+  (1.86x, 894 s saved) and the render job 75.1 minutes against 90.7. Plan on about 15 minutes saved per 4K render, and
+  on the job length swinging by 20 minutes with the machine GitHub hands out. (Stock rules changed between the two
+  runs, so the stock share of the stage is not strictly like for like.)
 - **Side by side costs more work on four processors:** the cards took 1224 s of work in total against 850 s, because
   the two workers compete with each other and with the stock encodes. The stage ends sooner only because the work
   overlaps. Compare a run's unchanged stages before crediting a change with the whole difference.
