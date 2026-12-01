@@ -204,7 +204,7 @@ The UAE central bank expects audit rights in contracts. It also expects annual c
 
 [Pause]
 
-This next part is my personal view, not my employer's, and nothing here is legal or investment advice. After many years selling software in this region, I feel proud seeing our regulators write these questions so plainly.
+This next part is my personal view, and nothing here is legal or investment advice. After many years selling software in this region, I feel proud seeing our regulators write these questions so plainly.
 
 [Pause]
 

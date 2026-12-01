@@ -164,7 +164,7 @@ Arabic adds its own challenge. The team behind Fanar, an Arabic-first model buil
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing here is legal advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view, and nothing here is legal advice. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 

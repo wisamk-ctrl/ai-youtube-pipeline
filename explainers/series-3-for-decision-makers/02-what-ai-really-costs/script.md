@@ -116,7 +116,7 @@ In Saudi Arabia, the Saudi Data and AI Authority launched a programme in May 202
 
 «[DRAFT VIEW: founder to confirm]»
 
-This next part is my personal view, not my employer's, and nothing here is investment advice. [Pause] After 25 years in enterprise software in this region, I'm proud to see governments here treat training as part of the AI bill. [Pause] In my experience, training is often overlooked. Many buyers think their people will learn just by using the tool. [Pause] Large companies tend to plan for training. Smaller ones often forget it. Then the tool sits unused, and the licence looks expensive. [Pause] What I have seen is that the proposals that last are the ones with a training and process-change line. They also name who will own the new way of working once the consultants leave. [Pause] So my question for you is this: in your last AI budget, what share went to people?
+This next part is my personal view, and nothing here is investment advice. [Pause] After 25 years in enterprise software in this region, I'm proud to see governments here treat training as part of the AI bill. [Pause] In my experience, training is often overlooked. Many buyers think their people will learn just by using the tool. [Pause] Large companies tend to plan for training. Smaller ones often forget it. Then the tool sits unused, and the licence looks expensive. [Pause] What I have seen is that the proposals that last are the ones with a training and process-change line. They also name who will own the new way of working once the consultants leave. [Pause] So my question for you is this: in your last AI budget, what share went to people?
 
 [Section: Where the money is lost, and found]
 

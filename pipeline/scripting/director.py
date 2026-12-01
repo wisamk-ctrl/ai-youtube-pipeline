@@ -49,6 +49,10 @@ Rules:
   of the region, code, networks, people at work. Never aliens, space, planets, the moon, rockets, fantasy,
   studio props (microphones, "on air" signs), lanterns or abstract kaleidoscopes; never a near-black frame.
 - Number cards only for figures the narration actually says, written as the narration states them.
+- Every shot relates to the sentence under it (founder 2026-12-01). Nothing decorative or off-topic: no
+  calendars, web pages, SEO or ranking graphics, celebrations or cartoons. Do not film an analogy literally
+  (an "airline group" comparison is not airport footage) unless the visual standard names a shot for it.
+  When no on-topic footage fits, use a number, title, source or chart card instead.
 - Charts: [Visual: timeline <id>] and [Visual: map <id>] only with ids listed in <charts>, and only directly before
   the sentence where the narration is about what that chart shows (the dates on the timeline, or the organisations
   and people on the map and how they are linked). Each chart at most once; give it room: the narration after it

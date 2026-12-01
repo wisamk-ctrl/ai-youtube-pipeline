@@ -230,7 +230,7 @@ Now set that beside the bank rule: store in the UAE. And beside the advice: move
 
 [DRAFT VIEW: founder to confirm]
 
-This next part is my personal view, not my employer's.
+This next part is my personal view.
 
 [Pause]
 

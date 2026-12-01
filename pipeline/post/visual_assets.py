@@ -621,7 +621,7 @@ OFF_TOPIC = {
 # Rejected even when the shot's own search asks for them (W48-en: an alien, the moon, a rocket, a lantern, a
 # kaleidoscope and an "on air" desk reached a news episode; founder 2026-11-28: "it has nothing to do with the video").
 # Bump when the footage rules change (NEVER words, relevance), so cached stock picks are chosen again.
-STOCK_RULES = "2026-11-30c"
+STOCK_RULES = "2026-12-01"
 
 NEVER = {
     "alien", "aliens", "ufo", "extraterrestrial", "humanoid", "moon", "lunar", "planet", "planets", "galaxy",
@@ -640,6 +640,8 @@ NEVER = {
     "birthday", "celebration", "party", "chicken", "hen", "rooster", "calendar", "weekday", "suitcase", "luggage",
     "statue", "sculpture", "silhouette", "neon", "clapperboard", "movie", "cinema", "star", "stars", "fuel", "gauge",
     "speedometer", "hud",
+    # UAE draft 2026-12-01: a "Page Rank" SEO title under a line about the AI council
+    "seo", "rank", "ranking", "pagerank", "website", "webpage", "browser",
 }
 _STOP = {"a", "an", "the", "of", "in", "on", "and", "with", "to", "for", "at", "by", "from", "light", "view", "close", "up"}
 

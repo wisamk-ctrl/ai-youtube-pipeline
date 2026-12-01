@@ -112,7 +112,7 @@ Ask the makers, and several of them are number one. In January 2026, TII said Fa
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing in it is legal or investment advice.
+This next part is my personal view, and nothing in it is legal or investment advice.
 
 I'll say this once, as an Arabic speaker: I'm proud to see models built in this region that try to understand how we actually talk. [Pause] But in my years selling software here, I've learned that a headline ranking rarely decides a deal. Fit decides it. [Pause] Does the model understand the dialect your customers speak? Does the licence allow what you plan to do? And where does your data live? [Pause] A model that tops a leaderboard but doesn't fit your data rules or your contract terms isn't the best model for you. I'd rather see a team run five candidates on its own documents than read five press releases. [Pause] So here's the question I'll be watching. When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model? [Pause] Or a global model that has simply got better at Arabic? I don't think the answer will be the same everywhere.
 

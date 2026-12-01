@@ -154,7 +154,7 @@ Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE 
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's. And nothing in this episode is investment advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view. And nothing in this episode is investment advice. [DRAFT VIEW: founder to confirm]
 
 I've spent 25 years in enterprise software across this region, and I'm proud of what the UAE has built. [Pause] The council, the fund, the operator and the university are closely aligned. I think that alignment is a big part of why projects of this size moved so quickly. [Pause] The international partnerships come with published commitments, and they are worth reading. [Pause] So if you want to work in this ecosystem, start by understanding how the pieces fit. And read the published terms of each partnership as closely as the press releases.
 

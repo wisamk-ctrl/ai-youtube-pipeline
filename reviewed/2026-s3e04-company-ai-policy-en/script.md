@@ -100,7 +100,7 @@ In February 2026, the Central Bank of the UAE announced guidance on AI for licen
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's. [Pause] I'm proud that governments in this region have written plain, practical rules for their own staff. Rules like a named person approving every AI output are clear enough for any company to borrow. [Pause] If I were starting, I'd begin with two things the guidance already describes. One, a list of every AI tool in use, with its purpose and its risk level. Two, an approved tool on offer before the others are restricted. [Pause] The surveys suggest people use AI with or without permission. An approved option at least makes that use visible. One caution: these are frameworks and guidance, not legal advice for your situation. [Pause] So here's my question for you. If you listed every AI tool in your company, how many would surprise you?
+This next part is my personal view. [Pause] I'm proud that governments in this region have written plain, practical rules for their own staff. Rules like a named person approving every AI output are clear enough for any company to borrow. [Pause] If I were starting, I'd begin with two things the guidance already describes. One, a list of every AI tool in use, with its purpose and its risk level. Two, an approved tool on offer before the others are restricted. [Pause] The surveys suggest people use AI with or without permission. An approved option at least makes that use visible. One caution: these are frameworks and guidance, not legal advice for your situation. [Pause] So here's my question for you. If you listed every AI tool in your company, how many would surprise you?
 
 [Section: Keeping it alive]
 

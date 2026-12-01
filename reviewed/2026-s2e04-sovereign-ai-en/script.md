@@ -190,7 +190,7 @@ So what does a working plan look like? The Tony Blair Institute offers a simple 
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's. And nothing in this episode is investment advice.
+This next part is my personal view. And nothing in this episode is investment advice.
 
 [Pause]
 

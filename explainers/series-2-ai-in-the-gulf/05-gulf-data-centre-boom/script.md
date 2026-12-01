@@ -104,7 +104,7 @@ There is a tension here. Residency rules ask you to keep data in the country. [P
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing in it is investment advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view, and nothing in it is investment advice. [DRAFT VIEW: founder to confirm]
 
 I've worked in this region's technology business for most of my career, and I'm proud to see the Gulf become a place where serious AI computing gets built. [Pause] Here is what I take from 2026. "In the country" is not the same as "in a safe place." A local cloud region is the starting line, not the finish line. [Pause] If your systems live in one zone, that zone is a single point of failure. Spreading critical systems across zones and regions costs money. In my experience, it costs far less than rebuilding customers' trust. [Pause] So the question for every board is simple: if one building goes dark, does your business keep running?
 

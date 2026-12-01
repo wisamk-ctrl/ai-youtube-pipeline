@@ -102,7 +102,7 @@ In Qatar, Ooredoo launched an AI cloud on NVIDIA GPUs in July 2025. [Pause] CNBC
 
 [DRAFT VIEW: founder to confirm]
 
-This next part is my personal view, not my employer's, and nothing here is investment advice. [Pause] It means a lot to me to see Saudi Arabia, Abu Dhabi and Qatar on this map. [Pause] But in enterprise software, I've learned the chip is rarely the first question. The job is. [Pause] Are you training models, running them, or putting AI on staff laptops? Then three plain questions for any vendor. Which chip actually serves my workload? Can my models move if I change provider? And where does the power come from? [Pause] Google says power, not just chip supply, is a binding constraint. [Pause] So here's my question: will our region's real advantage be the chips it buys, or the electricity behind them? Tell me in the comments.
+This next part is my personal view, and nothing here is investment advice. [Pause] It means a lot to me to see Saudi Arabia, Abu Dhabi and Qatar on this map. [Pause] But in enterprise software, I've learned the chip is rarely the first question. The job is. [Pause] Are you training models, running them, or putting AI on staff laptops? Then three plain questions for any vendor. Which chip actually serves my workload? Can my models move if I change provider? And where does the power come from? [Pause] Google says power, not just chip supply, is a binding constraint. [Pause] So here's my question: will our region's real advantage be the chips it buys, or the electricity behind them? Tell me in the comments.
 
 [Section: The bottom line]
 

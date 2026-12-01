@@ -124,7 +124,7 @@ Labels vary. The licence text is what applies. The full story of these models is
 
 [DRAFT VIEW: founder to confirm]
 
-This next part is my personal view, not my employer's, and nothing here is legal or investment advice. [Pause] Arabic and its dialects, Nigerian languages, Turkish: each now has open models of its own, and I'm genuinely glad of it. [Pause] But a shared word doesn't replace paperwork. These models share one word, open, and their licences say very different things. [Pause] In my experience, the companies that handle this well keep one simple table: every model, its exact generation, its licence, any user or revenue limit. Their own lawyers read the terms, and someone keeps the table current, because some use policies say they can change. [Pause] My question for you: could your company name the licence behind every AI model it runs today?
+This next part is my personal view, and nothing here is legal or investment advice. [Pause] Arabic and its dialects, Nigerian languages, Turkish: each now has open models of its own, and I'm genuinely glad of it. [Pause] But a shared word doesn't replace paperwork. These models share one word, open, and their licences say very different things. [Pause] In my experience, the companies that handle this well keep one simple table: every model, its exact generation, its licence, any user or revenue limit. Their own lawyers read the terms, and someone keeps the table current, because some use policies say they can change. [Pause] My question for you: could your company name the licence behind every AI model it runs today?
 
 [Section: The bottom line]
 

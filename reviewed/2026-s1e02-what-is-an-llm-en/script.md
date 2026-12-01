@@ -118,7 +118,7 @@ So the questions a CIO asks have changed. Which size? Where does it run? And wha
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing here is investment advice. [Pause] Falcon from Abu Dhabi. Turkish models from Turkcell and Trendyol. InkubaLM for African languages. [Pause] I'm proud of that list, because it shows builders here thinking about their own languages and their own costs. [Pause] In my view, the token count of your own documents tells you more than any price list. A useful test is simple: the same page in Arabic, Turkish and English, through each model you're considering. [Pause] And where the model runs is now part of the conversation. [Pause] So my question for you: has anyone in your team counted how many tokens your own documents become?
+This next part is my personal view, and nothing here is investment advice. [Pause] Falcon from Abu Dhabi. Turkish models from Turkcell and Trendyol. InkubaLM for African languages. [Pause] I'm proud of that list, because it shows builders here thinking about their own languages and their own costs. [Pause] In my view, the token count of your own documents tells you more than any price list. A useful test is simple: the same page in Arabic, Turkish and English, through each model you're considering. [Pause] And where the model runs is now part of the conversation. [Pause] So my question for you: has anyone in your team counted how many tokens your own documents become?
 
 [Section: The bottom line]
 

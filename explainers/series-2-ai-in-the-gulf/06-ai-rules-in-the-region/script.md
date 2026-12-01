@@ -254,7 +254,7 @@ So if you sell AI to a bank here, expect these questions. Can the bank switch it
 
 [On-Screen Text: Wissam's view]
 
-What follows is my personal view. It is not legal advice, and it is not my employer's position. [DRAFT VIEW: founder to confirm]
+What follows is my personal view. It is not legal advice. [DRAFT VIEW: founder to confirm]
 
 I sold software to banks in this region for many years, and I noticed one pattern. [Pause] Banks are where rules get rehearsed. If you want a sense of where AI governance may go next, the central bank notes are a good place to start.
 

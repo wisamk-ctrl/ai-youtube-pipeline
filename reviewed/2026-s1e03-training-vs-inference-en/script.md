@@ -102,7 +102,7 @@ And cheaper tokens invite far more use. [Pause] In May 2026, Google's chief exec
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing here is investment advice. [Pause] I'm proud to see banks, ministries and companies across our region putting AI to work, not just talking about it. [Pause] But in my years selling enterprise software, one pattern kept repeating. In my experience, running costs are often harder to forecast than licence costs. [Pause] With AI, the running cost is the token meter. So before a project starts, I'd want plain answers. How many requests a day? Does it need to answer in one second? Does this task need a reasoning model, or will a simpler one do? And who reads the bill each month? [Pause] My question for you: where you work, is AI planned as a one-off purchase, or as a meter that keeps running?
+This next part is my personal view, and nothing here is investment advice. [Pause] I'm proud to see banks, ministries and companies across our region putting AI to work, not just talking about it. [Pause] But in my years selling enterprise software, one pattern kept repeating. In my experience, running costs are often harder to forecast than licence costs. [Pause] With AI, the running cost is the token meter. So before a project starts, I'd want plain answers. How many requests a day? Does it need to answer in one second? Does this task need a reasoning model, or will a simpler one do? And who reads the bill each month? [Pause] My question for you: where you work, is AI planned as a one-off purchase, or as a meter that keeps running?
 
 [Section: The bottom line]
 

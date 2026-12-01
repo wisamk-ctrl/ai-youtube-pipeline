@@ -126,7 +126,7 @@ Debt is arriving too. HUMAIN signed 2.5 billion riyals of financing with the Nat
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing here is investment advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view, and nothing here is investment advice. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 

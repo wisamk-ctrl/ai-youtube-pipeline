@@ -164,7 +164,7 @@ In Saudi Arabia, His Excellency Abdullah Alswaha, Minister of Communications and
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's. [DRAFT VIEW: founder to confirm]
+This next part is my personal view. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 

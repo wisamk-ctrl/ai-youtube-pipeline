@@ -107,3 +107,9 @@ lasts until the next shot marker.
 - A chart id that is not in charts.yaml (or a charts.yaml that fails its check): the shot becomes a house
   animation, and the shot list says why.
 - Stock credits (photographer and link) are saved with the episode for the description.
+
+## Every visual relates to what is said (founder 2026-12-01)
+Each clip, animation, photo or generated shot connects to the sentence under it. Nothing decorative or off-topic
+(SEO or ranking graphics, calendars, celebrations, cartoons). An analogy is not filmed literally unless the founder
+chose the shot (UAE airline comparison: Etihad aircraft for Abu Dhabi, Emirates for Dubai). No on-topic footage:
+use a card or chart, never filler.

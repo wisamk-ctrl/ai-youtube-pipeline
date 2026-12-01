@@ -12,6 +12,12 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
   `config/visual_standard.md`; the director pass and the shot-list check enforce it.
 - **Facts:** every claim traces to a source item; `source_map.md` lists any that do not.
 - **Never** prescribe investments, never invent figures, never use third-party video clips.
+- **Every visual relates to what is being said** (founder 2026-12-01, all our work). Each stock clip, animation,
+  photo or generated shot must connect to the sentence under it; nothing decorative or off-topic (a "Page Rank" SEO
+  clip under an AI council line, a birthday title, a cartoon hen). An analogy is not filmed literally unless it is
+  the founder's choice (the UAE airline comparison uses Etihad for Abu Dhabi and Emirates for Dubai). When no
+  on-topic footage exists, use a card or chart, never a filler. Enforced by the director prompt, the NEVER words in
+  `pipeline/post/visual_assets.py` and `config/visual_standard.md`.
 - **Monetisation playbook** (founder 2026-11-17, applies to every episode): `config/monetisation_playbook.md`.
   Episode length, the three beats per story (what happened, why it matters, the regional lens), what the
   digital twin may and may not say, packaging, Shorts and the Sunday 17:00 Gulf publish slot.

@@ -152,7 +152,7 @@ In Saudi Arabia, the Saudi Data and AI Authority, SDAIA, says hard-to-reverse de
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's, and nothing here is legal advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view, and nothing here is legal advice. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 

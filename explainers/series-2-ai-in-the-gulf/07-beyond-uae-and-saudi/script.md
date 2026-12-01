@@ -220,7 +220,7 @@ So, the scorecard. [Pause] Capital: Qatar and Kuwait use wealth funds to buy int
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, not my employer's. [DRAFT VIEW: founder to confirm]
+This next part is my personal view. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 

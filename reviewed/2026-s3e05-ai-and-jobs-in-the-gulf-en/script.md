@@ -196,7 +196,7 @@ And Oman's Makeen training initiative trained more than 11,000 Omanis. That was 
 
 Here's where I share my own view.
 
-This next part is my personal view, not my employer's. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has. But seats filled are not the same as jobs changed.
+This next part is my personal view. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has. But seats filled are not the same as jobs changed.
 
 [Pause]
 

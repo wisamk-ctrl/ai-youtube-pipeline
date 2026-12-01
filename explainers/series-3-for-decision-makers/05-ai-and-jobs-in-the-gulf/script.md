@@ -198,7 +198,7 @@ Here's where I share my own view.
 
 [DRAFT VIEW: founder to confirm]
 
-This next part is my personal view, not my employer's. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has. But seats filled are not the same as jobs changed.
+This next part is my personal view. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has. But seats filled are not the same as jobs changed.
 
 [Pause]
 

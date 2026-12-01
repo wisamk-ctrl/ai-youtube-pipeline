@@ -44,7 +44,7 @@ Shape, in this order:
    organisation a few words of explanation the first time ("Groq, a US chipmaker").
 5. One «Wissam's view» passage of 45 to 60 seconds in the chapter where it fits best, opened with
    [On-Screen Text: Wissam's view] and a spoken line saying it is his view; mark it «[DRAFT VIEW: founder to confirm]».
-   It opens "This next part is my personal view, not my employer's" (add "and nothing here is investment advice" when
+   It opens "This next part is my personal view" (the host is not employed: never "not my employer's"; add "and nothing here is investment advice" when
    money, shares or deals come up). Pride in the region said once, as his own feeling; no superlative verdicts ("the
    region is leading the world", "very few could"), no legal or investment advice, then something practical, then a
    closing question. It carries no figure that is not in the sources.
