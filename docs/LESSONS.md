@@ -825,6 +825,20 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   its fade before the first seek took hold. The build-ins now start paused (`INTRO_CSS`), so a frame shows only the
   time it was seeked to: eight runs in eight give the same first frame at 1080p and six in six at 4K, and every other
   frame is byte-identical to before. Anything captured frame by frame must never run on the clock in between.
+- **Where the rest of a 4K render goes (profiled 2026-12-01, W48-en on GitHub: edited cut 840 s, final pass
+  1111 s).** The edited cut decoded every finished visual clip and encoded it again at the same size and settings
+  (131 segments, no dissolves). In the final pass the captions cost almost nothing (about 1 s on 30 s of 4K, as long
+  as the frame size is passed as the pipeline does); the seventeen label overlays add about half again to the
+  encode, and cropping the label images does not help, because the cost is per overlay, not per pixel. A faster
+  encoder setting saves a quarter to a half and makes the file 1.7 to 4 times larger.
+- **A finished clip now goes into the cut by copy** (`edit.copyable`, `tests/test_edit_copy.py`). A clip of the
+  cut's size, rate and format is cut to its shot's frame count without a second encode: 0.1 s against 7.8 s for a
+  30 s 4K clip on the Mac, and one generation of loss less on every visual. Cutting by copy is exact only without
+  B-frames (with them, cuts at 98, 101 and 103 frames showed the wrong frames; at 97, 99 and 102 the right ones),
+  so the clips are now made without them: about a fifth larger, a little quicker. A clip kept from before, or one
+  that does not match, is encoded as before; a copy with the wrong frame count is encoded instead.
+- **A visual check that did not run looked like one that passed.** In run 46616758432 every call to the model came
+  back "credit balance is too low" and the stage went on. Open: make a check that could not run say so loudly.
 - **2026-12-01, comment counts and the public repo:** after PR #108 most Shorts showed "1 comment", but it was the
   channel's own question (one Short: 3 views, 3 comments). The dashboard now counts viewers' comments only
   (`dashboard.own_comment_videos`). The repository is public, so the daily Inbox issue hides viewers' email

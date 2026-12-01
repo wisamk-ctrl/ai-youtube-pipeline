@@ -4,6 +4,7 @@ presenter's own audio track (config/visual_standard.md).
 
 Each shot becomes a segment of exactly its frame count, all with the same size, rate and codec,
 so the segments concatenate without re-encoding and the picture never drifts from the voice.
+A visual clip that already matches the cut is not encoded again: its first frames are copied (`copyable`).
 Every cut is hard except at a [Section] boundary, where a short dissolve joins the two (one extra
 encode of the whole cut, only when there is a dissolve).
 - face   → that span of the presenter's video, scaled to fill
@@ -39,6 +40,31 @@ def duration(video: Path) -> float:
 def _enc(fps: int) -> list[str]:
     return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
             "-video_track_timescale", str(fps * 1000)]
+
+
+def video_facts(video: Path) -> dict[str, Any]:
+    """What the picture stream is, as ffprobe reports it; {} when it cannot be read."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=codec_name,width,height,pix_fmt,r_frame_rate,has_b_frames,nb_frames,sample_aspect_ratio",
+                          "-of", "json", str(video)], capture_output=True, text=True)
+    try:
+        return json.loads(out.stdout)["streams"][0]
+    except (ValueError, KeyError, IndexError):
+        return {}
+
+
+def copyable(clip: Path, w: int, h: int, fps: int, frames: int) -> bool:
+    """A finished clip that already is what the cut needs: the cut's codec, size, rate and pixel format, long
+    enough for its shot, and without B-frames, so its first `frames` frames can be taken by copy. Anything else
+    (a clip kept from before 2026-12-01, another size, a short one) is encoded as before."""
+    s = video_facts(clip)
+    try:
+        enough = int(s.get("nb_frames", 0)) >= frames
+    except (TypeError, ValueError):
+        enough = False
+    return (enough and s.get("codec_name") == "h264" and s.get("width") == w and s.get("height") == h
+            and s.get("pix_fmt") == "yuv420p" and s.get("r_frame_rate") == f"{fps}/1" and s.get("has_b_frames") == 0
+            and s.get("sample_aspect_ratio", "1:1") == "1:1")
 
 
 def corner_filter(w: int, h: int, cfg: dict[str, Any]) -> tuple[str, int, int, int]:
@@ -92,6 +118,7 @@ def compose(talking_head: Path, shots: list[Shot], clips: dict[int, Path], cfg: 
                 and min(spans[k][2] - spans[k][1], spans[k - 1][2] - spans[k - 1][1]) > fade}
     runs: list[list[str]] = [[]]
     jobs_: list = []
+    copied: list[int] = []
     for k, (n, f0, f1) in enumerate(spans):
         s = shots[n]
         frames = f1 - f0 + (fade if k + 1 in dissolve else 0)
@@ -109,7 +136,20 @@ def compose(talking_head: Path, shots: list[Shot], clips: dict[int, Path], cfg: 
             args = ("-i", str(clip), "-ss", f"{start:.3f}", "-i", str(talking_head), "-filter_complex", graph,
                     "-map", "[out]", "-frames:v", str(frames), *_enc(fps), str(seg))
 
-        def encode(args=args, seg=seg, n=n, mode=mode, kind=s.kind, frames=frames) -> None:
+        def encode(args=args, seg=seg, n=n, mode=mode, kind=s.kind, frames=frames, clip=clip) -> None:
+            # A finished clip is not encoded a second time: its first frames are copied (2026-12-01: the second
+            # encode of every visual was 840 s of a 4K render, and a generation of loss). Checked by frame count.
+            if mode == "visual" and copyable(clip, w, h, fps, frames):
+                try:
+                    _ff("-i", str(clip), "-map", "0:v:0", "-c", "copy", "-frames:v", str(frames),
+                        "-video_track_timescale", str(fps * 1000), str(seg))
+                    got = int(video_facts(seg).get("nb_frames", 0))
+                except (subprocess.CalledProcessError, TypeError, ValueError):
+                    got = -1
+                if got == frames:
+                    copied.append(n)
+                    return
+                log.warning("Segment %d (%s): the copy gave %d frames, expected %d; encoding it instead", n, kind, got, frames)
             _ff(*args)
             got = round(duration(seg) * fps)
             if got < frames - 1:   # a short segment shortens the whole cut (W45, 2026-11-07); say which one
@@ -143,5 +183,6 @@ def compose(talking_head: Path, shots: list[Shot], clips: dict[int, Path], cfg: 
         total = spans[-1][2] - f_first
         _ff(*inputs, "-i", str(talking_head), "-filter_complex", ";".join(graph), "-map", prev,
             "-frames:v", str(total), *[x for x in _enc(fps) if x != "-an"], *audio)
-    log.info("Edited cut → %s (%d segments, %d dissolves)", dest, len(spans), len(dissolve))
+    log.info("Edited cut → %s (%d segments, %d copied without encoding, %d dissolves)", dest, len(spans), len(copied),
+             len(dissolve))
     return dest
