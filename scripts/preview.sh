@@ -72,6 +72,15 @@ for attempt in 1 2 3 4 5; do
   base=""
   if git fetch -q "$remote" previews 2>/dev/null; then base=$(git rev-parse FETCH_HEAD); git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
   cp -rf "$here/$out"/* .
+  # The branch is one root commit, so every push sends the whole tree, and GitHub refuses a pack over 2 GiB
+  # (2026-12-01, at 2.18 GB). Drop the oldest top-level previews until it fits: test files first, then by
+  # name (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
+  cap=$((1900 * 1000 * 1000))
+  while [ "$(du -cb --exclude=.git . | tail -1 | cut -f1)" -gt "$cap" ]; do
+    old=$( (ls -1 chaintest* 2>/dev/null; ls -1 *.mp4 *.mp3 *.m4a 2>/dev/null | sort) | grep -v "^$week[.-]" | head -1 || true)
+    [ -n "$old" ] || break
+    echo "previews branch over the cap: dropping $old"; rm -rf "$old"
+  done
   git add -A && git commit -q --allow-empty -m "preview: $week ($(date -u +%FT%H:%MZ)) from ${PREVIEW_FROM:-a render}"
   if git push -q --force-with-lease="previews:${base}" "$remote" HEAD:previews; then
     echo "Pushed the $what preview of $week (attempt $attempt)"; cd "$here"; rm -rf .preview-branch; exit 0
