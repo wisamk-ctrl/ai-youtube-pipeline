@@ -212,9 +212,9 @@ By February 2026, MBZUAI reported 653 students, from 59 nationalities.
 How does this all fit? [Pause] Back to the airline group. The board, the AIATC, sets strategy.
 [Visual: photo File:Etihad Airways, A6-BMC, Boeing 787-10 Dreamliner (46906832904).jpg |]
 The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad.
-[Visual: photo File:Etihad Airways, A6-BLS, Boeing 787-9 Dreamliner (47631114591).jpg |]
+[Visual: photo File:A6-BLV - Boeing 787-9 Dreamliner - Etihad Airways (Abu Dhabi Grand Prix Livery) - 39676 - VGHS.jpg |]
 The operating airline is G42, with its companies Core42, Khazna and Presight. It flies the routes. [Pause]
-[Visual: photo File:Etihad Airways, A6-BMD, Boeing 787-10 Dreamliner (47578327312).jpg |]
+[Visual: photo File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg |]
 The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts. And remember the names from the council? [Pause]
 [Visual: map who_runs_it]
 Khaldoon Al Mubarak is the council's secretary general, sits on G42's board, is vice-chair of MGX, and chairs the university's board.
