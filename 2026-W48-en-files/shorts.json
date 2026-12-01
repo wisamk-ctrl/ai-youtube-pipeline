@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Mira: the UAE Government's Agent",
+    "start": 33.56,
+    "end": 61.31,
+    "file": "short_01.mp4",
+    "episode_start": 38.56,
+    "hook": "Would an AI agent renew your residency?"
+  },
+  {
+    "title": "Wissam's Take",
+    "start": 163.49,
+    "end": 190.55,
+    "file": "short_02.mp4",
+    "episode_start": 168.49,
+    "hook": ""
+  },
+  {
+    "title": "Trump's Tax and Data Centers",
+    "start": 229.03,
+    "end": 259.35,
+    "file": "short_03.mp4",
+    "episode_start": 234.03,
+    "hook": "Could a tax change where AI gets built?"
+  }
+]

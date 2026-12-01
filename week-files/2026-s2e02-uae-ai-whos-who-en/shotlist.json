@@ -1,0 +1,21 @@
+{
+  "face_share": 0.0,
+  "shots": 142,
+  "kinds": {
+    "source": 7,
+    "number": 16,
+    "title": 6,
+    "stock": 92,
+    "photo": 14,
+    "generated": 2,
+    "motion": 1,
+    "timeline": 2,
+    "map": 2
+  },
+  "corner": 0,
+  "warnings": [
+    "10s stock shot at 15s (max 9s; the clip will loop or hold)",
+    "11s stock shot at 833s (max 9s; the clip will loop or hold)",
+    "27 digital shots in a row before a real one (aim for no more than 2)"
+  ]
+}

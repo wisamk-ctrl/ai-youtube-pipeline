@@ -1,0 +1,2046 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 0.0,
+  "end": 7.58,
+  "seconds": 7.58,
+  "notes": [
+   "voice-first: no face here",
+   "reused from the last render"
+  ],
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
+  "line": "Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "three glowing nodes merging into one bright central hub, slow push-in",
+  "start": 7.58,
+  "end": 15.36,
+  "seconds": 7.78,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d5a52ebf685a38b712e44be1.mp4",
+  "line": "And they are closely linked By the end, you'll know who sets the rules who holds the money, who builds, and where America fits"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code on screen, dark editor",
+  "start": 15.36,
+  "end": 24.86,
+  "seconds": 9.5,
+  "notes": [
+   "voice-first: no face here",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "c1f0658dd8df2d55d258a042.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "timeline",
+  "payload": "building_the_system",
+  "start": 24.86,
+  "end": 31.58,
+  "seconds": 6.72,
+  "notes": [
+   "timeline «building_the_system» (054d31d75ab79de3)"
+  ],
+  "asset": "9c5da562425d91054001786f.mp4",
+  "line": "To see how the three came together, start in 2017, before any of them existed There are two layers of government"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI",
+  "start": 31.58,
+  "end": 36.42,
+  "seconds": 4.84,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "4b275e657a98339a2aca67fe.mp4",
+  "line": "Go back to October 2017, years before ChatGPT"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI",
+  "start": 36.42,
+  "end": 41.26,
+  "seconds": 4.84,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:Omar Sultan Al Olama at the 2023 World Economic Forum (cropped).jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_005_photo.mp4",
+  "line": "The UAE appoints His Excellency Omar Sultan Al Olama as Minister of State for Artificial Intelligence"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government building facade with columns and flags",
+  "start": 41.26,
+  "end": 47.16,
+  "seconds": 5.9,
+  "notes": [
+   "no stock result; our own library clip «empty boardroom table, dark blue light»",
+   "reused from the last render"
+  ],
+  "asset": "e0fc90401214984b30eb100d.mp4",
+  "line": "According to the US Commerce Department, it was the first country to appoint a federal minister of AI"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 47.16,
+  "end": 51.96,
+  "seconds": 4.8,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "f8be70f1e0a3862b304da5ee.mp4",
+  "line": "That same month, the UAE announced its National Strategy for Artificial Intelligence 2031"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 51.96,
+  "end": 56.76,
+  "seconds": 4.8,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "c0ec15eb768c2bfefffabf1e.mp4",
+  "line": "The aim is for the UAE to be one of the world's AI leaders by 2031"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code on a laptop screen in an office",
+  "start": 56.76,
+  "end": 65.24,
+  "seconds": 8.48,
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "The strategy has eight objectives, from AI across government services to training talent The UAE AI Office runs it"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline aerial",
+  "start": 65.24,
+  "end": 70.0,
+  "seconds": 4.76,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "split: long visual",
+   "no stock result; our own library clip «coins falling, dark background, animation»",
+   "reused from the last render"
+  ],
+  "asset": "24d2c24b04be9607dad04f4f.mp4",
+  "line": "The minister is also Deputy Managing Director of the Dubai Future Foundation, a link between"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline aerial",
+  "start": 70.0,
+  "end": 74.76,
+  "seconds": 4.76,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "line": "the federal level and Dubai Now the second layer: the emirate of Abu Dhabi"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "executives in a boardroom meeting",
+  "start": 74.76,
+  "end": 83.1,
+  "seconds": 8.34,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "88374d6310225182afa9eaef.mp4",
+  "line": "On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Advanced Technology Council, or AIATC"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government officials entering a modern office building",
+  "start": 83.1,
+  "end": 89.12,
+  "seconds": 6.02,
+  "notes": [
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
+  ],
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "line": "The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view",
+  "start": 89.12,
+  "end": 94.37,
+  "seconds": 5.25,
+  "notes": [
+   "split: long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "829ebb7732925204cbd3774b.mp4",
+  "line": "At its founding, the members included Their Excellencies Khaldoon Al Mubarak"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty conference room with a city view",
+  "start": 94.37,
+  "end": 99.62,
+  "seconds": 5.25,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
+   "reused from the last render"
+  ],
+  "asset": "94656b04db01ce0d1728dcd0.mp4",
+  "line": "Jassem Al Zaabi and Faisal Al Bannai, and G42's chief executive, Peng Xiao"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "modern boardroom with a long meeting table and city view",
+  "start": 99.62,
+  "end": 104.62,
+  "seconds": 5.0,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "8d10ce40ecaf296e2b61caaa.mp4",
+  "line": "The council has changed since then It was reconstituted in February 2025, and"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "modern boardroom with a long meeting table and city view",
+  "start": 104.62,
+  "end": 109.62,
+  "seconds": 5.0,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "e2eec067bdc5ea574ac4c677.mp4",
+  "line": "again that October Abu Dhabi's Media Office now lists eleven people on it"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khaldoon Al Mubarak | Khaldoon Al Mubarak, Secretary General of AIATC",
+  "start": 109.62,
+  "end": 112.72,
+  "seconds": 3.1,
+  "notes": [
+   "no checked photo; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
+  ],
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "line": "Khaldoon Al Mubarak became its Secretary General"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital data flow, glowing streams",
+  "start": 112.72,
+  "end": 118.92,
+  "seconds": 6.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8457d86fe1dae4681b6488fc.mp4",
+  "line": "The Media Office calls it Abu Dhabi's supreme authority for AI projects, investments and research"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital city hologram animation",
+  "start": 118.92,
+  "end": 124.64,
+  "seconds": 5.72,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ca748d6d0b5886cb397ec94a.mp4",
+  "line": "Its stated goal is what it calls the world's first fully AI-native government, by 2027"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "circuit board macro",
+  "start": 124.64,
+  "end": 129.49,
+  "seconds": 4.85,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "6b9ca105bacfb4be8f8f6cf3.mp4",
+  "line": "Remember those names You'll see them again, because they connect the institutions in this story"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "circuit board macro",
+  "start": 129.49,
+  "end": 134.34,
+  "seconds": 4.85,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "d3fa1b1d70e5adf57388bbdc.mp4",
+  "line": "And roles change, so every post I mention is as of late 2026"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg | Etihad Airways, Abu Dhabi's airline",
+  "start": 134.34,
+  "end": 140.33,
+  "seconds": 5.99,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "db357d6042e8faee29a39dab.mp4",
+  "line": "Next, the builder Picture an airline group: a board, a treasury and an operating airline"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg | Etihad Airways, Abu Dhabi's airline",
+  "start": 140.33,
+  "end": 146.32,
+  "seconds": 5.99,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (01).jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_024_photo.mp4",
+  "line": "You've met the board G42 is the airline, and it is a family of companies"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "9a966194f6",
+  "start": 146.32,
+  "end": 153.16,
+  "seconds": 6.84,
+  "notes": [],
+  "asset": "94598afd2bda5ddeaf25a4d5.mp4",
+  "line": "Fortune reports that G42 was founded in 2018 and that it's named after The Hitchhiker's Guide to the Galaxy"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "map",
+  "payload": "g42_family",
+  "start": 153.16,
+  "end": 163.16,
+  "seconds": 10.0,
+  "notes": [
+   "card held 10s",
+   "map «g42_family» (4ef9159d295fc5bd)"
+  ],
+  "asset": "dcb2142fc7bec5a2f3267ea8.mp4",
+  "line": "G42 lists four investors One is from home: Mubadala, one of Abu Dhabi's state investment funds The other three are American: the technology"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 163.16,
+  "end": 167.34,
+  "seconds": 4.18,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "a7b8b418be8324ef91943ac6.mp4",
+  "line": "investor Silver Lake, Microsoft, and the family office of the investor Ray Dalio"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor with servers",
+  "start": 167.34,
+  "end": 173.68,
+  "seconds": 6.34,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "1aa7d7a1872f07a3079dd86e.mp4",
+  "line": "In November 2025, Abu Dhabi's Media Office described Microsoft as a minority shareholder"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Brad Smith | Brad Smith, Vice Chair and President of Microsoft",
+  "start": 173.68,
+  "end": 177.18,
+  "seconds": 3.5,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c0ad66ec820c40db7df29a39.mp4",
+  "line": "Microsoft's Brad Smith sits on G42's board"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing server room",
+  "start": 177.18,
+  "end": 183.78,
+  "seconds": 6.6,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "51af6e662d1be83fa277d106.mp4",
+  "line": "G42 calls itself a \"neocloud\", a new kind of cloud provider built specifically to rent out AI computing"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d0dacff017",
+  "start": 183.78,
+  "end": 189.24,
+  "seconds": 5.46,
+  "notes": [],
+  "asset": "6f72effa5d050451c220d331.mp4",
+  "line": "Start with Core42 In October 2023, G42 merged three units into it"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "secure data vault digital animation",
+  "start": 189.24,
+  "end": 196.6,
+  "seconds": 7.36,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e135a40bb116a42f95f15a32.mp4",
+  "line": "Core42 offers sovereign cloud, meaning computing kept under national control, for government and regulated industries"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office workers at desks with computers",
+  "start": 196.6,
+  "end": 203.88,
+  "seconds": 7.28,
+  "notes": [
+   "no stock result; our own library clip «open model library, glowing data cubes»"
+  ],
+  "asset": "a6cd0a4e6dbaa70f0a576573.mp4",
+  "line": "If you work in a bank, a ministry or a telecoms company here, this is the part of G42 you are most likely to meet"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "abstract AI brain made of light particles",
+  "start": 203.88,
+  "end": 210.5,
+  "seconds": 6.62,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f770b212f6bdf2200864ece6.mp4",
+  "line": "Inception didn't stay merged In August 2024, G42 spun it back out to build AI models"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open laptop with a colourful programming interface",
+  "start": 210.5,
+  "end": 215.9,
+  "seconds": 5.4,
+  "notes": [
+   "no stock result; our own library clip «glass payment cards linked by gold light»",
+   "reused from the last render"
+  ],
+  "asset": "8987bc6d84c22db1eba9bce3.mp4",
+  "line": "Inception has released 20 open-source Jais models, meaning anyone can download and use them"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "40de5f8f20",
+  "start": 215.9,
+  "end": 219.84,
+  "seconds": 3.94,
+  "notes": [],
+  "asset": "93ac396e171b1af3e21c6104.mp4",
+  "line": "Presight is G42's big-data analytics company"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "496 million dollars | Presight listing proceeds, March 2023",
+  "start": 219.84,
+  "end": 226.29,
+  "seconds": 6.45,
+  "notes": [],
+  "asset": "4030c2d834a167c12ab32aeb.mp4",
+  "line": "It listed on the Abu Dhabi Securities Exchange in March 2023, raising 496 million dollars"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server racks in a data centre, blue light",
+  "start": 226.29,
+  "end": 233.35,
+  "seconds": 7.06,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "bfb932f3213d62d39b8e7096.mp4",
+  "line": "Khazna builds data centres, the warehouses of servers that AI runs on G42 calls it a subsidiary"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cooling systems of a server farm",
+  "start": 233.35,
+  "end": 239.52,
+  "seconds": 6.17,
+  "notes": [
+   "split: long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "90ed3cfc01f58608bd3ee7cc.mp4",
+  "line": "Khazna lists G42, MGX and Silver Lake as shareholders Mubadala says it worked with G42 on Khazna"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cooling systems of a server farm",
+  "start": 239.52,
+  "end": 245.7,
+  "seconds": 6.18,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «office tower at night, floors going dark»",
+   "reused from the last render"
+  ],
+  "asset": "f8365f98245963af0417041e.mp4",
+  "line": "on M42 in health technology, and on Space42 in geospatial"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing data streams over a city at night",
+  "start": 245.7,
+  "end": 252.93,
+  "seconds": 7.23,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "266b7cfd6f119f716a2c9d93.mp4",
+  "line": "G42 is also building abroad Core42, its cloud arm, says it runs ten operational sites worldwide"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "New York City skyline at dusk",
+  "start": 252.93,
+  "end": 258.96,
+  "seconds": 6.03,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a0fe2852f1e77f6a8b35544f.mp4",
+  "line": "In June 2026, it announced an expansion of its New York site to 60 megawatts"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Ho Chi Minh City skyline aerial",
+  "start": 258.96,
+  "end": 263.47,
+  "seconds": 4.51,
+  "notes": [
+   "split: long visual",
+   "no stock result; our own library clip «network traffic jamming at a gateway ring»",
+   "reused from the last render"
+  ],
+  "asset": "fd995a0caf873cbac3370cdf.mp4",
+  "line": "In February 2026, G42 signed a framework in Vietnam"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Ho Chi Minh City skyline aerial",
+  "start": 263.47,
+  "end": 267.98,
+  "seconds": 4.51,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "line": "It is backed by consumption commitments of up to one billion dollars"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "supercomputer cluster with glowing lights",
+  "start": 267.98,
+  "end": 275.04,
+  "seconds": 7.06,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "26022564d1c7887f34c9ec1e.mp4",
+  "line": "In May 2026, it agreed terms with India's government for an AI supercomputer, Condor Galaxy India"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with network connections",
+  "start": 275.04,
+  "end": 279.86,
+  "seconds": 4.82,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "8848a383353802d7972fe739.mp4",
+  "line": "G42 also offers what it calls Digital Embassies Under government-to-government agreements"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with network connections",
+  "start": 279.86,
+  "end": 284.68,
+  "seconds": 4.82,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "7ff65f743bdf1cd4a6f692fa.mp4",
+  "line": "a country's own laws govern its data, even on servers abroad"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "futuristic data network animation, blue nodes",
+  "start": 284.68,
+  "end": 290.24,
+  "seconds": 5.56,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "90baea033a5b64a77207799d.mp4",
+  "line": "So step back One group has had a hand in cloud, data, health and space"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "financial district skyscrapers at sunset",
+  "start": 290.24,
+  "end": 294.8,
+  "seconds": 4.56,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "5aad7d6e88580abcbe6ef3f5.mp4",
+  "line": "Now the money, including a deal worth about 40 billion dollars Then the research"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "microchip close-up under light",
+  "start": 294.8,
+  "end": 299.6,
+  "seconds": 4.8,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "ff592052f864a3137f54ff26.mp4",
+  "line": "On 11 March 2024, the AIATC announced MGX"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "microchip close-up under light",
+  "start": 299.6,
+  "end": 304.4,
+  "seconds": 4.8,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "01329a3024404cf205afd9a3.mp4",
+  "line": "a technology investment company Its founding partners are Mubadala and G42"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips on a production line",
+  "start": 304.4,
+  "end": 310.88,
+  "seconds": 6.48,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "203c910ea55bb9a8a7abe87b.mp4",
+  "line": "It focuses on AI infrastructure, semiconductors and core AI technologies and applications"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khaldoon Al Mubarak | Khaldoon Al Mubarak, Vice-Chair of MGX",
+  "start": 310.88,
+  "end": 316.98,
+  "seconds": 6.1,
+  "notes": [
+   "absorbed a 2.0s visual shot",
+   "no checked photo; our own library clip «three data centers linked by bridges of light»",
+   "reused from the last render"
+  ],
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
+  "line": "MGX's vice-chair is Khaldoon Al Mubarak, a name from the council And how big is Mubadala itself?"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.2 trillion dirhams | Mubadala assets under management, 2024",
+  "start": 316.98,
+  "end": 325.84,
+  "seconds": 8.86,
+  "notes": [],
+  "asset": "f161a975777d8cc295ba3c1d.mp4",
+  "line": "It reports 1.2 trillion dirhams in assets under management for 2024 That's a portfolio of 330 billion dollars"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "software developers working in a modern office",
+  "start": 325.84,
+  "end": 334.12,
+  "seconds": 8.28,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c587396d231e3ffd855f8d6c.mp4",
+  "line": "Mubadala says MGX has invested in the AI labs OpenAI and Anthropic, and in the data software company Databricks"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "partners signing an agreement at a table",
+  "start": 334.12,
+  "end": 340.68,
+  "seconds": 6.56,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "41b916c0d27ef81ec88c957e.mp4",
+  "line": "MGX also helped set up the AI Infrastructure Partnership or AIP, in September 2024"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business handshake in a glass office",
+  "start": 340.68,
+  "end": 347.98,
+  "seconds": 7.3,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "edab0f8eeb66e5fdd3228d1c.mp4",
+  "line": "Partners include the American asset manager BlackRock, its infrastructure arm Global Infrastructure Partners Microsoft and NVIDIA"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30 billion dollars | AIP equity target",
+  "start": 347.98,
+  "end": 354.14,
+  "seconds": 6.16,
+  "notes": [],
+  "asset": "f4e6843bb4cf522fb0b3c377.mp4",
+  "line": "AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion including debt"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 40 billion dollars | Aligned Data Centers enterprise value",
+  "start": 354.14,
+  "end": 359.44,
+  "seconds": 5.3,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "03fb925fa2ff3f111387913d.mp4",
+  "line": "Its first deal closed in July 2026 With MGX and Global Infrastructure Partners"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 40 billion dollars | Aligned Data Centers enterprise value",
+  "start": 359.44,
+  "end": 364.74,
+  "seconds": 5.3,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "03fb925fa2ff3f111387913d.mp4",
+  "line": "it bought Aligned Data Centers at an enterprise value of about 40 billion dollars"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center building exterior, aerial view",
+  "start": 364.74,
+  "end": 370.72,
+  "seconds": 5.98,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d6032829255bdb4107a12834.mp4",
+  "line": "Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "high voltage power lines at sunset",
+  "start": 370.72,
+  "end": 376.06,
+  "seconds": 5.34,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8ea823c5d3a6f655eb94237e.mp4",
+  "line": "A gigawatt measures electrical power, and AI data centres are now sized by the power they use"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rotating digital globe, glowing connections across continents",
+  "start": 376.06,
+  "end": 382.7,
+  "seconds": 6.64,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "324a7e1cd5a8d6bf3020b8d8.mp4",
+  "line": "Notice the pattern Abu Dhabi's capital is also invested in the AI supply chain abroad And MGX keeps investing"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "122 billion dollars | OpenAI funding round co-led by MGX",
+  "start": 382.7,
+  "end": 391.12,
+  "seconds": 8.42,
+  "notes": [],
+  "asset": "cae2246cf49f1bcda75e0eed.mp4",
+  "line": "Its board said in May 2026 that MGX co-led OpenAI's latest funding round, worth 122 billion dollars"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "65 billion dollars | Anthropic funding round, October 2026",
+  "start": 391.12,
+  "end": 397.82,
+  "seconds": 6.7,
+  "notes": [],
+  "asset": "17b130b0c85b3a7f0f298ebc.mp4",
+  "line": "In October 2026, the board reported taking part in Anthropic's round of 65 billion dollars"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers walking through a data center",
+  "start": 397.82,
+  "end": 405.26,
+  "seconds": 7.44,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "588eeb8e476f095dec55fc6b.mp4",
+  "line": "MGX also expects its portfolio companies to pass eight gigawatts of contracted capacity by the end of 2026"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Paris city skyline aerial",
+  "start": 405.26,
+  "end": 412.24,
+  "seconds": 6.98,
+  "notes": [
+   "no stock result; our own library clip «silicon wafer under gold light, robotic arm»",
+   "reused from the last render"
+  ],
+  "asset": "66fd347722002e0f59a4e42d.mp4",
+  "line": "In France, it is a partner with Bpifrance Mistral and NVIDIA in a planned AI campus near Paris"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "researchers working at computers in a lab",
+  "start": 412.24,
+  "end": 417.52,
+  "seconds": 5.28,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "f22f14ed20ca76bdea70c5b0.mp4",
+  "line": "Now the research The Advanced Technology Research Council, or"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "researchers working at computers in a lab",
+  "start": 417.52,
+  "end": 422.8,
+  "seconds": 5.28,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "9a8f9a75e087a97190900698.mp4",
+  "line": "ATRC, was set up in 2020 By February 2024 it had ten research centres"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "851 | researchers at ATRC, February 2024",
+  "start": 422.8,
+  "end": 427.24,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "07532150f0b2046c192324c9.mp4",
+  "line": "They employed 851 researchers, from more than seventy countries"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing text and language animation, abstract AI",
+  "start": 427.24,
+  "end": 433.31,
+  "seconds": 6.07,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "6b95792fb86124024a7c0ebc.mp4",
+  "line": "Its applied research arm, the Technology Innovation Institute, built Falcon"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing text and language animation, abstract AI",
+  "start": 433.31,
+  "end": 439.38,
+  "seconds": 6.07,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "d1acf37a750e038d50b3ae54.mp4",
+  "line": "Falcon is a large language model, or LLM: software trained on huge amounts of text to understand and write language"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open source code branching animation",
+  "start": 439.38,
+  "end": 443.28,
+  "seconds": 3.9,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f1c3d3b0e633a664f8558d20.mp4",
+  "line": "TII open-sourced Falcon 40B and 180B"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "padlock over a digital circuit",
+  "start": 443.28,
+  "end": 448.02,
+  "seconds": 4.74,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "0102e19f70463260714900fe.mp4",
+  "line": "In November 2023, ATRC launched AI71 to sell"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "padlock over a digital circuit",
+  "start": 448.02,
+  "end": 452.76,
+  "seconds": 4.74,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «chips linked by beams of gold light»",
+   "reused from the last render"
+  ],
+  "asset": "18dc24cbd1ab0e1b340c8700.mp4",
+  "line": "Falcon to businesses, letting clients host it themselves and keep control of their data"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lecture hall with students using laptops",
+  "start": 452.76,
+  "end": 456.84,
+  "seconds": 4.08,
+  "notes": [
+   "no stock result; our own library clip «glowing sphere of connections, AI model»",
+   "reused from the last render"
+  ],
+  "asset": "d96c853d86acded1d98888cc.mp4",
+  "line": "It started with the medical, education and legal sectors"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "modern university campus building with students",
+  "start": 456.84,
+  "end": 463.24,
+  "seconds": 6.4,
+  "notes": [
+   "split: long visual",
+   "no stock result; our own library clip «smartphone with a shield of light, secure checkout»",
+   "reused from the last render"
+  ],
+  "asset": "59e738c3b1491149b1d93e5b.mp4",
+  "line": "Then there's MBZUAI, set up in 2019 in Masdar City It calls itself the world's first graduate-level"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "modern university campus building with students",
+  "start": 463.24,
+  "end": 469.64,
+  "seconds": 6.4,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «mobile network towers over a city at night, gold signal waves»",
+   "reused from the last render"
+  ],
+  "asset": "c18ed862f4fb48172a84936f.mp4",
+  "line": "research-based AI university Its first cohort arrived in January 2021"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khaldoon Al Mubarak | Khaldoon Al Mubarak, Chair of the MBZUAI board",
+  "start": 469.64,
+  "end": 474.92,
+  "seconds": 5.28,
+  "notes": [
+   "no checked photo; our own library clip «card in a glass vault, gold tokens leaving»",
+   "reused from the last render"
+  ],
+  "asset": "0b95953ceec961039a9c9cdf.mp4",
+  "line": "Since February 2025, Khaldoon Al Mubarak has chaired its board"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "typing code on a keyboard, close up",
+  "start": 474.92,
+  "end": 481.42,
+  "seconds": 6.5,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "acfcf4b95e0220d5168c40c4.mp4",
+  "line": "These labs keep releasing models In January 2026, TII released Falcon-H1 Arabic"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "typing code on a keyboard, close up",
+  "start": 481.42,
+  "end": 487.92,
+  "seconds": 6.5,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "acfcf4b95e0220d5168c40c4.mp4",
+  "line": "in three sizes At launch, TII said it ranked first on the Open Arabic LLM Leaderboard"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "light pulses travelling through fibre optic cables",
+  "start": 487.92,
+  "end": 494.34,
+  "seconds": 6.42,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "318b851071bd57591d0db3ea.mp4",
+  "line": "In September 2025, MBZUAI and G42 released"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "light pulses travelling through fibre optic cables",
+  "start": 494.34,
+  "end": 500.76,
+  "seconds": 6.42,
+  "notes": [
+   "split: part 2 of a long visual",
+   "asset failed: Command '['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-stream_loop', '-1', '-i', '/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/.media-cache/stock/pixabay_241696.mp4', '-vf', 'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30,eq=brightness=-0.03:saturation=0.95,scale=out_range=tv,setsar=1', '-frames:v', '223', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-r', '30', '/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/output/2026-s2e02-uae-ai-whos-who-en/visuals/shot_083_stock.mp4']' returned non-zero exit status 218.",
+   "asset failed; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "03988e59736389cb8d1a3b9f.mp4",
+  "line": "K2 Think, a reasoning model with 32 billion parameters They say it is fully open, from training data to code"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "653 students | MBZUAI, February 2026",
+  "start": 500.76,
+  "end": 508.68,
+  "seconds": 7.92,
+  "notes": [],
+  "asset": "c0ea53b125f5922326ac04ab.mp4",
+  "line": "By February 2026, MBZUAI reported 653 students from 59 nationalities"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways Boeing 787 A6-BMH Denpasar 2025 (02).jpg |",
+  "start": 508.68,
+  "end": 514.42,
+  "seconds": 5.74,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c3af0fe2fe0ca0f3bf00610a.mp4",
+  "line": "How does this all fit? Back to the airline group The board, the AIATC, sets strategy"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways, A6-BMC, Boeing 787-10 Dreamliner (46906832904).jpg |",
+  "start": 514.42,
+  "end": 519.66,
+  "seconds": 5.24,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3f75e51eb45130f52efb2147.mp4",
+  "line": "The treasury, Mubadala and MGX, buys stakes in airlines and plane makers abroad"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways, A6-BLS, Boeing 787-9 Dreamliner (47631114591).jpg |",
+  "start": 519.66,
+  "end": 526.5,
+  "seconds": 6.84,
+  "notes": [
+   "asset failed: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/8/87/Etihad_Airways%2C_A6-BLS%2C_Boeing_787-9_Dreamliner_%2847631114591%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "asset failed; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "b399a1c90aa86e872b97e112.mp4",
+  "line": "The operating airline is G42, with its companies Core42, Khazna and Presight It flies the routes"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Etihad Airways, A6-BMD, Boeing 787-10 Dreamliner (47578327312).jpg |",
+  "start": 526.5,
+  "end": 535.47,
+  "seconds": 8.97,
+  "notes": [
+   "asset failed: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/7/72/Etihad_Airways%2C_A6-BMD%2C_Boeing_787-10_Dreamliner_%2847578327312%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "asset failed; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "904122684fcac2af3f13bd29.mp4",
+  "line": "The flight school, MBZUAI, and the engineering workshop, TII, train pilots and design parts And remember the names from the council?"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "map",
+  "payload": "who_runs_it",
+  "start": 535.47,
+  "end": 544.86,
+  "seconds": 9.39,
+  "notes": [
+   "map «who_runs_it» (668cfd4838abb48e)"
+  ],
+  "asset": "2db90e1769d551de47868497.mp4",
+  "line": "Khaldoon Al Mubarak is the council's secretary general, sits on G42's board, is vice-chair of MGX, and chairs the university's board"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Peng Xiao | Peng Xiao, Group CEO of G42",
+  "start": 544.86,
+  "end": 551.42,
+  "seconds": 6.56,
+  "notes": [
+   "no checked photo; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ab0f09541538d933958f76df.mp4",
+  "line": "Peng Xiao, G42's chief executive, is on the council, the MGX board and the university's board"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "File:Emirates A380 A6-EDM.jpg | Emirates, Dubai's airline",
+  "start": 551.42,
+  "end": 555.44,
+  "seconds": 4.02,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "1abecef64572d1ba608dfc09.mp4",
+  "line": "So far, that's mostly Abu Dhabi Dubai plays a different role"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline at night",
+  "start": 555.44,
+  "end": 563.0,
+  "seconds": 7.56,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ceadd7298296960bff5e2c1a.mp4",
+  "line": "In June 2023, Dubai launched the Dubai Centre for Artificial Intelligence It sits under the Dubai Future Foundation"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government employees in a training workshop",
+  "start": 563.0,
+  "end": 568.84,
+  "seconds": 5.84,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d9505b9107175bf06c32538d.mp4",
+  "line": "It aimed to train 1,000 government employees from more than 30 entities in generative AI"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "futuristic city skyline animation with light trails",
+  "start": 568.84,
+  "end": 573.48,
+  "seconds": 4.64,
+  "notes": [
+   "split: long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "63d93d71a73ab0160e63969c.mp4",
+  "line": "In spring 2024, he unveiled the Dubai Universal Blueprint"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "futuristic city skyline animation with light trails",
+  "start": 573.48,
+  "end": 578.12,
+  "seconds": 4.64,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9d709d0efabe90e99f219286.mp4",
+  "line": "for AI, a yearly plan tied to Dubai's D33 economic agenda"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 billion dirhams a year | Digital economy target",
+  "start": 578.12,
+  "end": 585.6,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "3188b3b83b6297165bae1d38.mp4",
+  "line": "The target is 100 billion dirhams a year from the digital economy It also seeks a 50 per cent rise in productivity"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "administrative office employees at desks",
+  "start": 585.6,
+  "end": 593.56,
+  "seconds": 7.96,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "f95e681c0733cc90ac70e7a1.mp4",
+  "line": "Phase one has practical steps Every Dubai government entity gets a Chief AI Officer with candidates assessed by the Dubai Centre for AI"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "city council meeting room with screens",
+  "start": 593.56,
+  "end": 598.88,
+  "seconds": 5.32,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "e3b2efa68f868ff5dfe360df.mp4",
+  "line": "For anyone working with Dubai government, that is a named counterpart for AI in every entity"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "startup team working in a co-working space",
+  "start": 598.88,
+  "end": 603.55,
+  "seconds": 4.67,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "c43978041498233263dde08f.mp4",
+  "line": "There are incubators for AI and Web3, meaning blockchain-based internet services"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "startup team working in a co-working space",
+  "start": 603.55,
+  "end": 608.22,
+  "seconds": 4.67,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "28ff441715b615df140442b0.mp4",
+  "line": "There's a Dubai commercial licence for AI and fast-tracked land for data centres"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Two emirates, two roles",
+  "start": 608.22,
+  "end": 615.62,
+  "seconds": 7.4,
+  "notes": [],
+  "asset": "7e4ad8cc2628af0e0d082386.mp4",
+  "line": "Put those together and you can see a division of labour Dubai concentrates on using AI in government and attracting companies"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi corniche buildings in daylight",
+  "start": 615.62,
+  "end": 620.5,
+  "seconds": 4.88,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "55d24e3fd429eac9224fdfca.mp4",
+  "line": "Abu Dhabi's institutions hold the computing power, the capital and the research"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor wafer in a cleanroom",
+  "start": 620.5,
+  "end": 625.18,
+  "seconds": 4.68,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e5a205620479398c32eb4fd6.mp4",
+  "line": "Finally, the chips They come from America, and they come with conditions"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cargo containers at a port",
+  "start": 625.18,
+  "end": 631.46,
+  "seconds": 6.28,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c438e310463bb194e1cb7b80.mp4",
+  "line": "Advanced AI chips are subject to US export controls: rules on which countries and companies may receive them"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.5 billion dollars | Microsoft's investment in G42, April 2024",
+  "start": 631.46,
+  "end": 638.1,
+  "seconds": 6.64,
+  "notes": [],
+  "asset": "c7eaa5a1d76fa9153a5a8bbf.mp4",
+  "line": "In April 2024, Microsoft announced a 1.5-billion-dollar investment in G42"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "57ef74e8ff",
+  "start": 638.1,
+  "end": 642.34,
+  "seconds": 4.24,
+  "notes": [],
+  "asset": "d9e2b242db7cdb7a101c80f9.mp4",
+  "line": "G42 agreed to run its AI applications on Microsoft's Azure cloud"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity shield animation",
+  "start": 642.34,
+  "end": 647.96,
+  "seconds": 5.62,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "be313fb80540a977fc9198cf.mp4",
+  "line": "The deal sits under an Intergovernmental Assurance Agreement with the US and UAE governments"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks",
+  "start": 647.96,
+  "end": 655.04,
+  "seconds": 7.08,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "fd1c7f138f2387d598357432.mp4",
+  "line": "Microsoft says it covers cybersecurity, export controls, responsible AI, and checks on who the customers are"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "15.2 billion dollars | Microsoft's planned UAE investment, 2023 to 2029",
+  "start": 655.04,
+  "end": 659.48,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "71dcea567d3be2914ab2d098.mp4",
+  "line": "Microsoft says it will invest 15.2 billion dollars in the UAE"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6404fbe5a9",
+  "start": 659.48,
+  "end": 662.48,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "4c174f17a8f4e8c0a2ccf281.mp4",
+  "line": "That covers 2023 to 2029"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU graphics card close-up",
+  "start": 662.48,
+  "end": 666.66,
+  "seconds": 4.18,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c11daff8d1a46185da1d3964.mp4",
+  "line": "The chips are GPUs, the processors that do the heavy maths of AI"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "21,500 | Nvidia A100 chip equivalents, earlier licences",
+  "start": 666.66,
+  "end": 672.68,
+  "seconds": 6.02,
+  "notes": [],
+  "asset": "9737aaa6087a0d9f466b1e1b.mp4",
+  "line": "Microsoft says earlier licences brought in the equivalent of 21,500 Nvidia A100 chips"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "60,400 | more chip equivalents, licences approved September 2025",
+  "start": 672.68,
+  "end": 678.28,
+  "seconds": 5.6,
+  "notes": [],
+  "asset": "e43087a4ad6fce2e96a4a766.mp4",
+  "line": "Licences approved in September 2025 add the equivalent of 60,400 more"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "servers glowing in a dark data hall, close up",
+  "start": 678.28,
+  "end": 684.5,
+  "seconds": 6.22,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "b4b61d0bd493918e91435890.mp4",
+  "line": "According to Bloomberg, the US Commerce Department then approved chip sales to G42 itself"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "35,000 | Nvidia GB300 equivalents approved for G42",
+  "start": 684.5,
+  "end": 691.42,
+  "seconds": 6.92,
+  "notes": [],
+  "asset": "7590023d3aa6a27eda9f2fbc.mp4",
+  "line": "The volume equalled 35,000 Nvidia GB300s, under \"rigorous security and reporting requirements\""
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "vast glowing AI campus of server halls at night, aerial slow dolly",
+  "start": 691.42,
+  "end": 700.14,
+  "seconds": 8.72,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "c7d67821eb41d7f5cfae9499.mp4",
+  "line": "In May 2025, the UAE and US AI Campus, a five-gigawatt site, was unveiled in Abu Dhabi G42 builds it"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "wide hall of network cabinets with blinking lights",
+  "start": 700.14,
+  "end": 706.6,
+  "seconds": 6.46,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "120b433fd3f58eb8dfcf85a1.mp4",
+  "line": "Its computing is reserved for US hyperscalers the giant cloud providers, and approved cloud providers"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Washington DC skyline at dusk",
+  "start": 706.6,
+  "end": 711.18,
+  "seconds": 4.58,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "7f2cb99afcdbb68e4b3ef7cf.mp4",
+  "line": "Under the same agreement, the White House says the UAE made a commitment"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Washington DC skyline at dusk",
+  "start": 711.18,
+  "end": 715.76,
+  "seconds": 4.58,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "7f2cb99afcdbb68e4b3ef7cf.mp4",
+  "line": "It will back US data centres \"at least as large and as powerful\" as those in the UAE"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b33ba03bcd",
+  "start": 715.76,
+  "end": 720.53,
+  "seconds": 4.77,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "b86c58de4b90fc18e25b3f9c.mp4",
+  "line": "Inside the campus sits Stargate UAE, a 1-gigawatt cluster"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b33ba03bcd",
+  "start": 720.53,
+  "end": 725.3,
+  "seconds": 4.77,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "b86c58de4b90fc18e25b3f9c.mp4",
+  "line": "Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "people using smartphones on a city street",
+  "start": 725.3,
+  "end": 733.74,
+  "seconds": 8.44,
+  "notes": [],
+  "asset": "shot_122_stock.mp4",
+  "line": "OpenAI calls it its first \"OpenAI for Countries\" partnership, and says the UAE will be the first country to enable ChatGPT nationwide"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30 billion dollars | Stargate UAE first phase, per Reuters",
+  "start": 733.74,
+  "end": 737.02,
+  "seconds": 3.28,
+  "notes": [],
+  "asset": "e3489e688c0b927d40874778.mp4",
+  "line": "Reuters puts the first phase at 30 billion dollars"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "timeline",
+  "payload": "what_they_did_next",
+  "start": 737.02,
+  "end": 745.54,
+  "seconds": 8.52,
+  "notes": [
+   "timeline «what_they_did_next» (cf11e5b38103d184)"
+  ],
+  "asset": "ef8bd05698c85b6fd95f3f3b.mp4",
+  "line": "Two newer steps In July 2026, the US Commerce Department moved the UAE into a closer export-control group"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trays of processors in cleanroom packaging",
+  "start": 745.54,
+  "end": 749.62,
+  "seconds": 4.08,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "838e51a1d84cb5887937a9fb.mp4",
+  "line": "G42 says it and Core42 were approved to receive advanced chips"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "documents being signed at a desk",
+  "start": 749.62,
+  "end": 755.1,
+  "seconds": 5.48,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "85aa429223e7d4a16e7e4487.mp4",
+  "line": "On the second of November 2026, Abu Dhabi signed four agreements with OpenAI"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial energy plant at dusk",
+  "start": 755.1,
+  "end": 761.8,
+  "seconds": 6.7,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dcf8a22336629fe0733c52be.mp4",
+  "line": "Abu Dhabi's Media Office says one makes ADNOC the first energy company to deploy OpenAI's frontier technology"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction site with cranes building a large facility",
+  "start": 761.8,
+  "end": 768.24,
+  "seconds": 6.44,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "91daad060b645fd86f5a5e92.mp4",
+  "line": "As of late November 2026, we found no official announcement that Stargate's first 200 megawatts are live"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professional working at a laptop by an office window with city view",
+  "start": 768.24,
+  "end": 773.12,
+  "seconds": 4.88,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "645f0a15117d9494a816dea4.mp4",
+  "line": "This next part is my personal view And nothing in this episode is investment advice"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "enterprise software team collaborating in an office",
+  "start": 773.12,
+  "end": 779.24,
+  "seconds": 6.12,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d0f1b3fe73ec707050964b69.mp4",
+  "line": "I've spent 25 years in enterprise software across this region, and I'm proud of what the UAE has built"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "interlocking gears animation",
+  "start": 779.24,
+  "end": 784.05,
+  "seconds": 4.81,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "a7eec57ab681320cfe8301f8.mp4",
+  "line": "The council, the fund, the operator and the university are closely aligned"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "interlocking gears animation",
+  "start": 784.05,
+  "end": 788.86,
+  "seconds": 4.81,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "bfb79f5719e2fcc26772c8d6.mp4",
+  "line": "I think that alignment is a big part of why projects of this size moved so quickly"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person reading a document at a desk",
+  "start": 788.86,
+  "end": 793.98,
+  "seconds": 5.12,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e5b90f4b0d1376cd5d6e981b.mp4",
+  "line": "The international partnerships come with published commitments, and they are worth reading"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professionals collaborating around a table with laptops",
+  "start": 793.98,
+  "end": 799.21,
+  "seconds": 5.23,
+  "notes": [
+   "absorbed a 1.4s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "dd2b482b80f13e1b08adddf3.mp4",
+  "line": "So if you want to work in this ecosystem, start by understanding how the pieces fit"
+ },
+ {
+  "n": 136,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professionals collaborating around a table with laptops",
+  "start": 799.21,
+  "end": 804.44,
+  "seconds": 5.23,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "dd2b482b80f13e1b08adddf3.mp4",
+  "line": "And read the published terms of each partnership as closely as the press releases Three things to remember"
+ },
+ {
+  "n": 137,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Two layers",
+  "start": 804.44,
+  "end": 809.96,
+  "seconds": 5.52,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "0b351ff8b5e5467b4f8f5556.mp4",
+  "line": "One: there are two layers A federal minister and strategy since 2017"
+ },
+ {
+  "n": 138,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Two layers",
+  "start": 809.96,
+  "end": 815.48,
+  "seconds": 5.52,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0b351ff8b5e5467b4f8f5556.mp4",
+  "line": "and Abu Dhabi's AIATC since 2024, with several of the same people on more than one board"
+ },
+ {
+  "n": 139,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Clear roles",
+  "start": 815.48,
+  "end": 821.93,
+  "seconds": 6.45,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "bac7b98732724eee31c95549.mp4",
+  "line": "Two: each player has a role G42 builds and operates Mubadala and MGX hold the money"
+ },
+ {
+  "n": 140,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Clear roles",
+  "start": 821.93,
+  "end": 828.38,
+  "seconds": 6.45,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "bac7b98732724eee31c95549.mp4",
+  "line": "ATRC, TII and MBZUAI do the research Dubai drives adoption"
+ },
+ {
+  "n": 141,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Chips with conditions",
+  "start": 828.38,
+  "end": 833.44,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "cfa46aa7add921432de33d39.mp4",
+  "line": "Three: American chips and partnerships arrive with security conditions attached"
+ },
+ {
+  "n": 142,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital data flow, glowing streams",
+  "start": 833.44,
+  "end": 843.98,
+  "seconds": 10.54,
+  "notes": [
+   "voice-first: no face here",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "21a82246053e00d546e9b52e.mp4",
+  "line": "Next in this series: Saudi Arabia's AI build-out, explained If this helped, give the video a like, then subscribe, and tell me in the comments what you'd like explained next"
+ }
+]

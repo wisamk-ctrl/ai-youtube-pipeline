@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Qatar: capital and an Arabic voice",
+      "start": 0.0
+    },
+    {
+      "title": "Kuwait, Bahrain, Oman: three playbooks",
+      "start": 177.42
+    },
+    {
+      "title": "Egypt and Jordan: talent and delivery",
+      "start": 312.38
+    },
+    {
+      "title": "Türkiye: the industrial-scale plan",
+      "start": 434.98
+    },
+    {
+      "title": "Morocco and the scorecard",
+      "start": 540.96
+    },
+    {
+      "title": "The bottom line",
+      "start": 645.68
+    }
+  ],
+  "sting": {
+    "at": 24.296,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 689.49,
+    "seconds": 15.0
+  },
+  "duration": 704.49
+}

@@ -1,0 +1,85 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 4.78,
+  "seconds": 4.78,
+  "notes": [
+   "no checked photo; tech animation instead"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "OpenAI says its AI helped find two critical PHP flaws"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70% | Share of internet estimated using PHP",
+  "start": 4.78,
+  "end": 7.8,
+  "seconds": 3.02,
+  "notes": [],
+  "asset": "shot_001_number.mp4",
+  "line": "PHP is estimated to power nearly 70% of the internet"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "9.2 | Danger rating out of 10",
+  "start": 7.8,
+  "end": 13.52,
+  "seconds": 5.72,
+  "notes": [
+   "absorbed a 2.9s visual shot"
+  ],
+  "asset": "shot_002_number.mp4",
+  "line": "The flaws are rated 9.2 out of 10 for danger Experts say attackers could use them to take over servers"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 13.52,
+  "end": 20.88,
+  "seconds": 7.36,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "PHP released fixes Wednesday; US agency CISA urges immediate patching CISA says it has not seen the flaws exploited yet"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 20.88,
+  "end": 24.1,
+  "seconds": 3.22,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "OpenAI calls it a new phase for AI-found bugs"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 24.1,
+  "end": 27.2,
+  "seconds": 3.1,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Would your company let AI hunt for its security bugs?"
+ }
+]

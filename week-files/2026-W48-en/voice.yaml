@@ -1,0 +1,47 @@
+# Voiced automatically through the HeyGen API (pipeline/video/tts.py).
+01-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=322ee31a4d81481baffff13a3aea1d95.wav
+  duration: 7.892
+  text_sha: f9afc8d4cf3584c3
+  video: https://files2.heygen.ai/aws_pacific/avatar_tmp/2f16236adaa04e91bb62e1a24f311c5b/2d02e2c02704a136ab67edd42c57afe1.mp4?download_id=fbf776db-cee0-476f-b401-fbdeaeedf261&Expires=1796479770&Signature=fHVzcviBKAV7zJ9SBCfZcI6LixhH1bDu-6X9GhLc8gbBgQ19-TlES0iMX5DqLiWPrsDgv5p0-2T3ZYYdJFVyUgMBXM~Y49N7JVBZr-ohTCaD2doYqaCId~5XWbPOpY-~QwCpm8CWyIQpOH5SoKD~msLgajszigkEWm8PZ5IcorXcvaDdFDXF2i~S1BsjOoLb5wpGfNHfA~65Od6fagU4CA~Wj-4v48JrcuRYUxXwU1Op6FYusUx06Njmz2Tqweqss2nr1A51tjdgi1gzpTturyez7rW~A5KyI82ny5jCGpEbtQPOPjIaYsVBRbiC8-5iK3S8UhMnUgmYuAuRAxBiMg__&Key-Pair-Id=K3H8X2ML80PLF9
+  video_at: '2026-11-28T14:08:41Z'
+02-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=cff07d4de09f496aac6bfba70c973bd5.wav
+  duration: 130.553
+  text_sha: f77a4217b7c3d1d6
+03-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=3cedf5f85b784cc68520e321193a58d7.wav
+  duration: 2.737
+  text_sha: 7396d5b813b4975a
+04-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=6bed60d407444c35b734346f88796b30.wav
+  duration: 3.294
+  text_sha: 25451d78b8ccd195
+  video: https://files2.heygen.ai/aws_pacific/avatar_tmp/2f16236adaa04e91bb62e1a24f311c5b/77215eeb6fa98314431583de244144a9.mp4?download_id=0079bfae-9da4-4e64-b323-7f854f4f20cd&Expires=1796479817&Signature=VJuzDx2Hvx5I1~g8nQbXpIWiDSrlRixS2r9wGgJ0~SwmAHRRZ3EYs1NAYkj~yJs7We9nAUdJrdD9tV3583473I79iu5zN5o3LO3lJ62vXyMNgslJCLTIOONdvolO164xAAkIRBN5~RrKCNuFfH4wVed0wXxhX2BbU7USC9bfIfh8QhYRdTfzbE1Lf-zkvHBPMQl66ZVRuTmWKpAZ8uJPGFDdArNnriWAVIVxjQyxdyAEihvZgreJE8Z44xZ~Mbo7jWapp9wN0Wf1vL~CUg61CkwOIMhvEZ9Zr8BOjwjI5YHPTiDR655AKtRKtGiKV7MqHnS~245WWNJXLhX5h7lD4Q__&Key-Pair-Id=K3H8X2ML80PLF9
+  video_at: '2026-11-28T14:08:41Z'
+05-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=b1e0b73bd2294bbebee401d50bb790de.wav
+  duration: 131.703
+  text_sha: 4bde460e112d983f
+06-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=75297a60ea6b4091af9ad81b744c2feb.wav
+  duration: 125.765
+  text_sha: 0c710b70d474ca31
+07-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=02869cc19b81401a85718810bd49f43a.wav
+  duration: 122.878
+  text_sha: f0db763a84d07a8d
+08-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=73f6ca1feccb41ad8d89c72fa60f1973.wav
+  duration: 135.684
+  text_sha: 841018d65a1ac04f
+09-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=cd018c4edc98458190e60468b425eb27.wav
+  duration: 34.761
+  text_sha: 338c05f425ae7985
+10-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=27c31038c7cd4c4cbbe100a629296545.wav
+  duration: 6.986
+  text_sha: 63a1cf74d495ae7b
+  video: https://files2.heygen.ai/aws_pacific/avatar_tmp/2f16236adaa04e91bb62e1a24f311c5b/5314e3e48ba407df237fe4479aef47d0.mp4?download_id=ee646d31-f542-4515-bc53-6d5963f6472b&Expires=1796479871&Signature=HUtsESF05Xsejn~BBs~cvTNk0sVdmpaYwMFHXAv6-sKwl9Ukl4HM2JSv3rYbmpadauAr5sLO-KJsTQrKOG1weHzUNMfGXN6M~q~OBMGdkXYav4WYCfC6TImFpd0CzDEeO8NEkSaiTDQtzQDuu1clbPXHpSp2mMFLeh2mmwhViMswHSo~TiOzmEleM2drfGCArrxpCh-IoMNXbI3a1BWrbeCZ8XKIyHhqtSbXdiwc9dabW8If4Rqs84oLNAApWZdHAwwCgg2VOh~sC9n3TEqs5NQlxbzMDKUSulTjL4x1n8bzPc1iGzUQg15F9fY-A5pNK7awgQqs4LebXSc6P7TMpg__&Key-Pair-Id=K3H8X2ML80PLF9
+  video_at: '2026-11-28T14:08:41Z'

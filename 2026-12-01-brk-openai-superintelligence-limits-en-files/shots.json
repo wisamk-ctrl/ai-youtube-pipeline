@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam Altman | Sam Altman, OpenAI",
+  "start": 0.0,
+  "end": 3.66,
+  "seconds": 3.66,
+  "notes": [
+   "photo: File:Sam Altman CropEdit James Tamim.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "OpenAI's Sam Altman wants limits on superintelligence"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Greg Brockman | Greg Brockman, OpenAI",
+  "start": 3.66,
+  "end": 7.32,
+  "seconds": 3.66,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "f1db93f352e474c9a1eb2415.mp4",
+  "line": "Altman, Greg Brockman and others posted the call on Monday"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 7.32,
+  "end": 11.66,
+  "seconds": 4.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "First principle: limit how smart superintelligence becomes compared with people"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 11.66,
+  "end": 16.06,
+  "seconds": 4.4,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Second: show sufficient safeguards before models cross certain capability thresholds"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 16.06,
+  "end": 19.76,
+  "seconds": 3.7,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Shared standards, they say, stop cautious firms falling behind"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Dario Amodei | Dario Amodei, CEO of Anthropic",
+  "start": 19.76,
+  "end": 26.68,
+  "seconds": 6.92,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "photo: File:Dario Amodei at TechCrunch Disrupt 2023 06.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_005_photo.mp4",
+  "line": "Anthropic CEO Dario Amodei said its next model slips at least 6 weeks Amodei says it was proactive, not after any incident"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Shared Rules for AI?",
+  "start": 26.68,
+  "end": 31.73,
+  "seconds": 5.05,
+  "notes": [],
+  "asset": "e86e5db127bc44f21104d1c2.mp4",
+  "line": "Should Gulf AI developers adopt shared superintelligence safety standards?"
+ }
+]

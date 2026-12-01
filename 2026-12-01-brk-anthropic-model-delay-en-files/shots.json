@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "6-week | Anthropic AI model delay",
+  "start": 0.0,
+  "end": 3.46,
+  "seconds": 3.46,
+  "notes": [],
+  "asset": "ad2cf1bd19c5d5ddb8e13e3f.mp4",
+  "line": "Anthropic has delayed an AI model by 6 weeks"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jeff Richards | Jeff Richards, Managing Partner, Notable Capital",
+  "start": 3.46,
+  "end": 7.12,
+  "seconds": 3.66,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "5d36226e8509a815d7d6435d.mp4",
+  "line": "Yahoo Finance discussed the move with Jeff Richards of Notable Capital"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 7.12,
+  "end": 10.72,
+  "seconds": 3.6,
+  "notes": [
+   "no checked photo; our own library clip «empty boardroom table, dark blue light»"
+  ],
+  "asset": "a979a1d2914295f330474e0b.mp4",
+  "line": "His firm was an early investor in Anthropic now a public company"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 10.72,
+  "end": 14.56,
+  "seconds": 3.84,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Richards says Anthropic has always called itself the responsible AI company"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 14.56,
+  "end": 18.26,
+  "seconds": 3.7,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "He says slowing down signals confidence in where the company is headed"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Calls to Control AI",
+  "start": 18.26,
+  "end": 22.0,
+  "seconds": 3.74,
+  "notes": [],
+  "asset": "785f9db94807b6740a2f01da.mp4",
+  "line": "Letters from Dario and Sam Altman say AI must stay under control"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 22.0,
+  "end": 25.7,
+  "seconds": 3.7,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Should Gulf companies prefer AI vendors that slow down for safety?"
+ }
+]

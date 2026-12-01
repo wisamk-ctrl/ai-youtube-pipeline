@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "One council. One company. One fund.",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 6.5,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "National AI Strategy 2031 | 8 objectives",
+    "at": 56.76,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "AIATC | Artificial Intelligence and Advanced Technology Council | 22 January 2024",
+    "at": 74.76,
+    "seconds": 6.0,
+    "png": "card_04_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "G42, a family of companies",
+    "at": 134.74,
+    "seconds": 155.1,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Inception | AI models | Jais",
+    "at": 203.88,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The money and the brains",
+    "at": 290.64,
+    "seconds": 260.37999999999994,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "MGX | announced 11 March 2024 | founders: Mubadala + G42",
+    "at": 294.8,
+    "seconds": 6.0,
+    "png": "card_10_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "MBZUAI | est. 2019 | Masdar City",
+    "at": 456.84,
+    "seconds": 6.0,
+    "png": "card_14_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "How does this all fit?",
+    "at": 508.68,
+    "seconds": 3.0,
+    "png": "question_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Dubai's lane",
+    "at": 551.82,
+    "seconds": 68.28000000000004,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Dubai Centre for AI | June 2023",
+    "at": 555.44,
+    "seconds": 6.0,
+    "png": "card_15_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Dubai Universal Blueprint for AI | spring 2024",
+    "at": 568.84,
+    "seconds": 6.0,
+    "png": "card_16_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The US partnership",
+    "at": 620.9,
+    "seconds": 181.78000000000003,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 768.24,
+    "seconds": 6.0,
+    "png": "card_21_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 803.48,
+    "seconds": 40.07299999999994,
+    "png": "topic_05.png"
+  }
+]

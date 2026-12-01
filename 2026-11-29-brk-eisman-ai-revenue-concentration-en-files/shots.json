@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Steve Eisman | Steve Eisman, investor from The Big Short",
+  "start": 0.0,
+  "end": 4.52,
+  "seconds": 4.52,
+  "notes": [
+   "no checked photo; tech animation instead"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "Steve Eisman says OpenAI and Anthropic fuel hyperscalers' AI revenue"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70% | Hyperscaler AI revenue from two labs",
+  "start": 4.52,
+  "end": 8.3,
+  "seconds": 3.78,
+  "notes": [],
+  "asset": "shot_001_number.mp4",
+  "line": "Citing Wall Street reports, he puts their share at 70%"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 8.3,
+  "end": 11.5,
+  "seconds": 3.2,
+  "notes": [
+   "no checked photo; tech animation instead"
+  ],
+  "asset": "shot_002_photo.mp4",
+  "line": "That covers Microsoft, Amazon and Alphabet"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$116 billion | Microsoft capex, fiscal 2026",
+  "start": 11.5,
+  "end": 17.14,
+  "seconds": 5.64,
+  "notes": [],
+  "asset": "shot_003_number.mp4",
+  "line": "Microsoft's capex reached $116 billion in fiscal 2026, Yahoo Finance reports"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 17.14,
+  "end": 20.48,
+  "seconds": 3.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "He says both labs lose a lot of money and are in a price war"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 20.48,
+  "end": 23.5,
+  "seconds": 3.02,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "He puts their combined future commitments at $2 trillion"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 23.5,
+  "end": 26.68,
+  "seconds": 3.18,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "If either fails, he says AI capex would slow enormously"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 26.68,
+  "end": 30.9,
+  "seconds": 4.22,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "In the Gulf, would your company rely on just one AI lab?"
+ }
+]

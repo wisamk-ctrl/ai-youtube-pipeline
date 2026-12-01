@@ -1,0 +1,41 @@
+# Voiced automatically through the HeyGen API (pipeline/video/tts.py).
+01-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=8102d1f64bcc4903b17ed76583eecda3.wav
+  duration: 6.603
+  text_sha: 85d3efafd1956a32
+02-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=2613bd9e799d48108e5f56b95efcafc6.wav
+  duration: 7.079
+  text_sha: e194ebc1f6c5a785
+03-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=ac11e29a367d4343b2aeda2691e6d107.wav
+  duration: 8.821
+  text_sha: b1cdcd0085564d4a
+04-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=aeef873cd8114298bfd87521bbfe7a7b.wav
+  duration: 133.806
+  text_sha: a795c52675f070c3
+05-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=a4caa1ecdf9a40b49cf38827af6f4550.wav
+  duration: 156.566
+  text_sha: fa979823900b9c28
+06-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=5bdc86594a7f45cabf924b891265ed5a.wav
+  duration: 153.189
+  text_sha: c6df12b98b906db0
+07-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=2ab84f0707aa4521ad11834c6ec79d37.wav
+  duration: 141.045
+  text_sha: 754b87f198e110cf
+08-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=b5783ab7e19d4711afed9d0713da7311.wav
+  duration: 145.757
+  text_sha: 45331571df513383
+09-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=f17bd7f7b30f48e2bbc462e02f64f61f.wav
+  duration: 28.215
+  text_sha: e3a2b7c9dbefd473
+10-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=20497bd8c9dc4e719f057184737ae6d4.wav
+  duration: 10.191
+  text_sha: 7918f40d18724e9c

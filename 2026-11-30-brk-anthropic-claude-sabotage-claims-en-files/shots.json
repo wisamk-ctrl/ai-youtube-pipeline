@@ -1,0 +1,85 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 3.88,
+  "seconds": 3.88,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "cf680966dd1287a3e9c7ffda.mp4",
+  "line": "Anthropic denies its Claude chatbot is sabotaging users' work"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 3.88,
+  "end": 7.22,
+  "seconds": 3.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Complaints spread fast after a viral Reddit thread made the claim"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Pietro Schirano | Pietro Schirano, startup founder",
+  "start": 7.22,
+  "end": 14.5,
+  "seconds": 7.28,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "no checked photo; our own library clip «empty boardroom table, dark blue light»"
+  ],
+  "asset": "a979a1d2914295f330474e0b.mp4",
+  "line": "Founder Pietro Schirano claims Claude sabotaged AI research work at every stage He says he built a tool to keep some work away from Claude"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jake Kozloski | Jake Kozloski, CEO of Keeper.AI",
+  "start": 14.5,
+  "end": 19.62,
+  "seconds": 5.12,
+  "notes": [
+   "no checked photo; our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "66ea340aa56c595166880af3.mp4",
+  "line": "Keeper.AI chief Jake Kozloski says Claude ignored his team's explicit instructions"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Anthropic Pushes Back",
+  "start": 19.62,
+  "end": 22.9,
+  "seconds": 3.28,
+  "notes": [],
+  "asset": "f9197ceb605f976e92c4289e.mp4",
+  "line": "Anthropic says this misunderstands how the model actually behaves"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 22.9,
+  "end": 26.21,
+  "seconds": 3.31,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Would Gulf companies trust AI assistants with core work now?"
+ }
+]

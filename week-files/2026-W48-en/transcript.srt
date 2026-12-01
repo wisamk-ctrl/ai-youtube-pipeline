@@ -1,0 +1,1327 @@
+1
+00:00:00,000 --> 00:00:03,440
+Mira, a new AI agent for the UAE government
+
+2
+00:00:03,440 --> 00:00:06,360
+built to make it easier to renew your ID, your
+
+3
+00:00:06,360 --> 00:00:08,080
+residency, and your work permit.
+
+4
+00:00:09,000 --> 00:00:11,380
+And its first services start in March 2027.
+
+5
+00:00:12,120 --> 00:00:14,220
+So would you be comfortable talking to an agent
+
+6
+00:00:14,220 --> 00:00:16,460
+instead of filling in a form? Coming up after
+
+7
+00:00:16,460 --> 00:00:19,160
+that, Trump's data center tax and the Nvidia
+
+8
+00:00:19,160 --> 00:00:20,680
+CEO getting his job back.
+
+9
+00:00:21,200 --> 00:00:22,360
+Let's start with Mira.
+
+10
+00:00:22,920 --> 00:00:25,040
+According to the Emirates news agency, Sheikh
+
+11
+00:00:25,040 --> 00:00:27,760
+Mohammed bin Rashid Al Maktoum, Vice President
+
+12
+00:00:27,760 --> 00:00:30,660
+of the UAE and ruler of Dubai, attended the
+
+13
+00:00:30,660 --> 00:00:32,580
+launch of a new government services model.
+
+14
+00:00:33,120 --> 00:00:35,260
+At the heart of this model is an AI agent.
+
+15
+00:00:35,620 --> 00:00:37,820
+That's an AI program that talks with you and
+
+16
+00:00:37,820 --> 00:00:38,780
+gets your paperwork done.
+
+17
+00:00:39,340 --> 00:00:41,700
+The services we mentioned and the March date
+
+18
+00:00:41,700 --> 00:00:44,380
+were reported by Emirati papers like Collegiate
+
+19
+00:00:44,380 --> 00:00:44,600
+Times.
+
+20
+00:00:45,220 --> 00:00:48,080
+That same week, Artifact, a company that delivers
+
+21
+00:00:48,080 --> 00:00:50,860
+AI projects, presented a research paper to
+
+22
+00:00:50,860 --> 00:00:52,140
+government officials in Abu Dhabi.
+
+23
+00:00:52,780 --> 00:00:54,980
+It's called Closing the AI Sovereignty Gap.
+
+24
+00:00:55,560 --> 00:00:58,180
+The paper explains how UAE government entities
+
+25
+00:00:58,180 --> 00:01:00,980
+can scale up AI agents and at the same time
+
+26
+00:01:00,980 --> 00:01:03,260
+stay in control of the infrastructure, the
+
+27
+00:01:03,260 --> 00:01:05,980
+data, the models, and the agents themselves.
+
+28
+00:01:06,820 --> 00:01:08,460
+And according to the headline of Artifact's
+
+29
+00:01:08,460 --> 00:01:11,200
+press release, the UAE is moving half of its
+
+30
+00:01:11,200 --> 00:01:12,540
+government services to agents.
+
+31
+00:01:12,920 --> 00:01:13,640
+That's the news.
+
+32
+00:01:14,260 --> 00:01:15,340
+Now let's look at what it means.
+
+33
+00:01:16,040 --> 00:01:18,080
+When the agent becomes the front door of government,
+
+34
+00:01:18,440 --> 00:01:20,360
+the data behind it has to be ready first.
+
+35
+00:01:20,360 --> 00:01:23,080
+That means clean records, clear permissions,
+
+36
+00:01:23,660 --> 00:01:26,080
+and a log that documents every step the agent
+
+37
+00:01:26,080 --> 00:01:26,460
+takes.
+
+38
+00:01:27,140 --> 00:01:28,680
+An agent doesn't fix bad data.
+
+39
+00:01:29,160 --> 00:01:30,340
+It just delivers it faster.
+
+40
+00:01:31,120 --> 00:01:32,860
+So what's the difference between an agent and
+
+41
+00:01:32,860 --> 00:01:35,540
+a regular chatbot? A chatbot answers you.
+
+42
+00:01:35,820 --> 00:01:37,440
+An agent takes the step for you.
+
+43
+00:01:37,760 --> 00:01:40,660
+It fills in, it submits, it follows up.
+
+44
+00:01:41,260 --> 00:01:43,120
+And that's exactly where the questions get
+
+45
+00:01:43,120 --> 00:01:43,480
+harder.
+
+46
+00:01:43,900 --> 00:01:46,200
+Who approved it and who's responsible when
+
+47
+00:01:46,200 --> 00:01:48,140
+it gets something wrong? So who's going to
+
+48
+00:01:48,140 --> 00:01:50,500
+feel this first? Companies that supply the
+
+49
+00:01:50,500 --> 00:01:50,840
+government.
+
+50
+00:01:51,600 --> 00:01:53,680
+They may get asked, where do the models and
+
+51
+00:01:53,680 --> 00:01:56,600
+agents run and who holds the records? And any
+
+52
+00:01:56,600 --> 00:01:58,700
+business tied to government services, from
+
+53
+00:01:58,700 --> 00:02:01,940
+HR to typing offices to banks, may find the
+
+54
+00:02:01,940 --> 00:02:02,980
+portals fading away.
+
+55
+00:02:03,480 --> 00:02:05,860
+Replaced by direct system-to-system connections
+
+56
+00:02:05,860 --> 00:02:07,900
+and agents talking to agents.
+
+57
+00:02:08,380 --> 00:02:10,840
+And if you live in the UAE or you're a PRO
+
+58
+00:02:10,840 --> 00:02:13,120
+handling paperwork for companies, the form
+
+59
+00:02:13,120 --> 00:02:14,320
+could turn into a conversation.
+
+60
+00:02:14,980 --> 00:02:16,060
+Then the test is simple.
+
+61
+00:02:16,320 --> 00:02:18,700
+How accurate is the answer? And how easy is
+
+62
+00:02:18,700 --> 00:02:20,580
+it to reach a human when the agent gets it
+
+63
+00:02:20,580 --> 00:02:23,520
+wrong? And any Jordanian company selling solutions
+
+64
+00:02:23,520 --> 00:02:25,420
+to Gulf governments may get asked the same
+
+65
+00:02:25,420 --> 00:02:25,820
+questions.
+
+66
+00:02:26,440 --> 00:02:29,200
+What are we watching? Exactly which services
+
+67
+00:02:29,200 --> 00:02:32,280
+will be in the first batch? Hi everyone, welcome
+
+68
+00:02:32,280 --> 00:02:34,040
+to AI This Week, I'm with Sam.
+
+69
+00:02:34,960 --> 00:02:37,400
+This episode's theme, AI is moving into big
+
+70
+00:02:37,400 --> 00:02:40,280
+deals and public services, and US chip policy
+
+71
+00:02:40,280 --> 00:02:41,800
+is shifting under the Gulf's feet.
+
+72
+00:02:42,440 --> 00:02:44,780
+Before we go on, what's next is my opinion,
+
+73
+00:02:45,080 --> 00:02:45,520
+not news.
+
+74
+00:02:46,040 --> 00:02:48,020
+An agent that speaks on behalf of the state?
+
+75
+00:02:48,700 --> 00:02:50,640
+The people who built it and run it are responsible
+
+76
+00:02:50,640 --> 00:02:52,180
+for every answer it gives.
+
+77
+00:02:52,720 --> 00:02:54,220
+And I'd want two things from day one.
+
+78
+00:02:54,540 --> 00:02:57,100
+First, a log of every step the agent takes,
+
+79
+00:02:57,380 --> 00:02:58,700
+like the black box on a plane.
+
+80
+00:02:59,060 --> 00:03:00,540
+No log, no accountability.
+
+81
+00:03:01,400 --> 00:03:03,140
+Second, a clear door to a human.
+
+82
+00:03:03,800 --> 00:03:06,100
+If the agent gets your residency wrong, you
+
+83
+00:03:06,100 --> 00:03:08,100
+need an employee who'll listen to you, not
+
+84
+00:03:08,100 --> 00:03:08,880
+an endless loop.
+
+85
+00:03:09,520 --> 00:03:11,440
+And to be fair, there's a reasonable count
+
+86
+00:03:11,440 --> 00:03:11,820
+of you.
+
+87
+00:03:11,820 --> 00:03:13,760
+Too many restrictions can make the service
+
+88
+00:03:13,760 --> 00:03:16,400
+slower and more expensive, but I think if the
+
+89
+00:03:16,400 --> 00:03:18,480
+Gulf builds accountability in from the start,
+
+90
+00:03:18,880 --> 00:03:20,840
+it becomes an advantage, not a break.
+
+91
+00:03:21,600 --> 00:03:23,160
+And the same goes for any government in the
+
+92
+00:03:23,160 --> 00:03:25,640
+region, Jordan included, when it decides to
+
+93
+00:03:25,640 --> 00:03:26,380
+go down this road.
+
+94
+00:03:27,220 --> 00:03:28,300
+Now let's head to Washington.
+
+95
+00:03:28,920 --> 00:03:31,360
+According to the national, US President Donald
+
+96
+00:03:31,360 --> 00:03:33,680
+Trump has threatened to tax American companies
+
+97
+00:03:33,680 --> 00:03:35,820
+that build data centers outside the US.
+
+98
+00:03:36,260 --> 00:03:38,260
+And the US Commerce Department has also put
+
+99
+00:03:38,260 --> 00:03:39,800
+in place new export restrictions.
+
+100
+00:03:40,370 --> 00:03:42,040
+They're meant to stop companies from getting
+
+101
+00:03:42,040 --> 00:03:44,080
+around chip restrictions through data centers
+
+102
+00:03:44,080 --> 00:03:44,420
+abroad.
+
+103
+00:03:45,120 --> 00:03:47,920
+So what's at stake here? In Abu Dhabi, there's
+
+104
+00:03:47,920 --> 00:03:50,340
+a planned UAE-US AI campus.
+
+105
+00:03:50,720 --> 00:03:52,480
+Its capacity, five gigawatts.
+
+106
+00:03:53,080 --> 00:03:55,760
+And its expected cost is more than $30 billion,
+
+107
+00:03:56,280 --> 00:03:57,120
+according to the national.
+
+108
+00:03:57,660 --> 00:04:01,080
+To picture that number, one gigawatt is 1,000
+
+109
+00:04:01,080 --> 00:04:01,540
+megawatts.
+
+110
+00:04:01,920 --> 00:04:04,140
+So this isn't one building, it's an entire
+
+111
+00:04:04,140 --> 00:04:05,000
+computing campus.
+
+112
+00:04:05,520 --> 00:04:08,360
+Inside it will be Stargate UAE, a computing
+
+113
+00:04:08,360 --> 00:04:10,620
+cluster with one gigawatt of capacity.
+
+114
+00:04:11,380 --> 00:04:13,680
+It brings together six companies, including
+
+115
+00:04:13,680 --> 00:04:17,420
+G42, the Emirati AI company, along with OpenAI
+
+116
+00:04:17,420 --> 00:04:18,820
+and NVIDIA itself.
+
+117
+00:04:19,500 --> 00:04:22,200
+And in Saudi Arabia, Human, the AI company
+
+118
+00:04:22,200 --> 00:04:24,860
+owned by the Public Investment Fund, has expanded
+
+119
+00:04:24,860 --> 00:04:26,200
+its partnership with NVIDIA.
+
+120
+00:04:26,720 --> 00:04:28,600
+With a computing project, the company says
+
+121
+00:04:28,600 --> 00:04:30,060
+is 84 megawatts.
+
+122
+00:04:30,720 --> 00:04:33,260
+And it says it's targeting more than six gigawatts
+
+123
+00:04:33,260 --> 00:04:34,180
+of data centers.
+
+124
+00:04:34,180 --> 00:04:35,480
+By 2034.
+
+125
+00:04:36,560 --> 00:04:39,240
+The UAE also joined PAX Silica in January,
+
+126
+00:04:39,540 --> 00:04:40,540
+a US-led initiative.
+
+127
+00:04:41,200 --> 00:04:43,520
+And this month, it was one of nine US partners
+
+128
+00:04:43,520 --> 00:04:46,100
+that pledged to protect sensitive AI technology.
+
+129
+00:04:46,520 --> 00:04:47,160
+That's the news.
+
+130
+00:04:47,820 --> 00:04:48,340
+Now the reading.
+
+131
+00:04:49,100 --> 00:04:50,420
+There are two readings of this story.
+
+132
+00:04:51,320 --> 00:04:53,360
+Forbes ran a headline saying Gulf AI needs
+
+133
+00:04:53,360 --> 00:04:54,280
+Washington's permission.
+
+134
+00:04:55,360 --> 00:04:57,980
+On the other side, David Bach, president of
+
+135
+00:04:57,980 --> 00:05:00,700
+the Swiss Business School IMD, told the national,
+
+136
+00:05:01,320 --> 00:05:03,860
+the unpredictability of US policy is a risk.
+
+137
+00:05:03,860 --> 00:05:05,800
+But also a tremendous opportunity.
+
+138
+00:05:06,480 --> 00:05:08,660
+And Kiara Spina, an assistant professor at
+
+139
+00:05:08,660 --> 00:05:11,780
+INSEAD, sees the UAE's advantage in data centers
+
+140
+00:05:11,780 --> 00:05:13,500
+that can prove they're highly secure.
+
+141
+00:05:14,300 --> 00:05:16,020
+Both readings land on the same point.
+
+142
+00:05:16,840 --> 00:05:18,580
+Security and compliance credentials are now
+
+143
+00:05:18,580 --> 00:05:19,800
+part of the product itself.
+
+144
+00:05:20,140 --> 00:05:21,600
+Not a piece of paper next to it.
+
+145
+00:05:21,980 --> 00:05:23,920
+And whoever can prove the chips and the data
+
+146
+00:05:23,920 --> 00:05:26,220
+are protected may be the one who gets the capacity.
+
+147
+00:05:26,780 --> 00:05:29,220
+Who's going to feel this here? Any Gulf company
+
+148
+00:05:29,220 --> 00:05:31,520
+planning to run its workloads on Gulf capacity
+
+149
+00:05:31,520 --> 00:05:33,000
+built on American technology.
+
+150
+00:05:33,640 --> 00:05:36,100
+Timelines and prices are now tied to a political
+
+151
+00:05:36,100 --> 00:05:37,160
+decision in Washington.
+
+152
+00:05:37,840 --> 00:05:40,160
+So any two or three year AI plan now makes
+
+153
+00:05:40,160 --> 00:05:42,120
+sense to have a political scenario alongside
+
+154
+00:05:42,120 --> 00:05:43,100
+the technical one.
+
+155
+00:05:43,700 --> 00:05:45,760
+And the question for your cloud or data center
+
+156
+00:05:45,760 --> 00:05:49,060
+provider, if a tax or a new export rule comes
+
+157
+00:05:49,060 --> 00:05:51,820
+in, what happens to reserved capacity and to
+
+158
+00:05:51,820 --> 00:05:54,340
+prices? We're watching whether the threat turns
+
+159
+00:05:54,340 --> 00:05:55,640
+into an actual proposal.
+
+160
+00:05:56,100 --> 00:05:58,320
+And how Congress will handle AI rules once
+
+161
+00:05:58,320 --> 00:05:59,920
+the Democrats take over in January.
+
+162
+00:06:00,500 --> 00:06:02,620
+Over in the chip world, here's the story that
+
+163
+00:06:02,620 --> 00:06:03,620
+got the most coverage.
+
+164
+00:06:04,380 --> 00:06:06,400
+NVIDIA's board brought Jensen Huang back as
+
+165
+00:06:06,400 --> 00:06:08,660
+CEO less than two weeks after he resigned.
+
+166
+00:06:09,400 --> 00:06:11,300
+According to the national, Huang had resigned
+
+167
+00:06:11,300 --> 00:06:12,320
+over a personal matter.
+
+168
+00:06:12,960 --> 00:06:15,160
+Trump told CNBC he personally spoke with the
+
+169
+00:06:15,160 --> 00:06:16,100
+board to bring him back.
+
+170
+00:06:16,780 --> 00:06:19,280
+And according to the BBC, he faced criticism
+
+171
+00:06:19,280 --> 00:06:20,320
+over that statement.
+
+172
+00:06:20,860 --> 00:06:23,280
+Lawmakers from both parties in Congress want
+
+173
+00:06:23,280 --> 00:06:24,020
+investigations.
+
+174
+00:06:24,720 --> 00:06:27,200
+Media reports talk about a US securities and
+
+175
+00:06:27,200 --> 00:06:29,460
+exchange commission investigation into accounting
+
+176
+00:06:29,460 --> 00:06:30,100
+and disclosures.
+
+177
+00:06:30,660 --> 00:06:32,140
+The SEC declined to comment.
+
+178
+00:06:32,840 --> 00:06:34,960
+And Trump himself wrote that NVIDIA should
+
+179
+00:06:34,960 --> 00:06:37,280
+continue its internal investigation into its
+
+180
+00:06:37,280 --> 00:06:38,980
+compliance with export restrictions.
+
+181
+00:06:39,780 --> 00:06:41,820
+According to Reuters, his return has brought
+
+182
+00:06:41,820 --> 00:06:44,260
+the debate over open models right back to the
+
+183
+00:06:44,260 --> 00:06:45,100
+center of Washington.
+
+184
+00:06:45,800 --> 00:06:47,640
+An open model is one the company publishes,
+
+185
+00:06:48,060 --> 00:06:49,980
+so anyone can run it on their own systems.
+
+186
+00:06:50,620 --> 00:06:51,300
+That's the news.
+
+187
+00:06:51,680 --> 00:06:52,400
+Let's read it.
+
+188
+00:06:52,760 --> 00:06:54,900
+The main supplier behind AI projects in the
+
+189
+00:06:54,900 --> 00:06:57,460
+Gulf is now tied to US politics and to open
+
+190
+00:06:57,460 --> 00:06:58,120
+investigations.
+
+191
+00:06:58,500 --> 00:07:01,320
+And how big is that dependence? By Huang's
+
+192
+00:07:01,320 --> 00:07:04,940
+own numbers, NVIDIA is about 80% of infrastructure
+
+193
+00:07:04,940 --> 00:07:07,440
+build-out spending at operators other than
+
+194
+00:07:07,440 --> 00:07:08,440
+the big cloud providers.
+
+195
+00:07:09,400 --> 00:07:11,640
+When one supplier is that big, depending on
+
+196
+00:07:11,640 --> 00:07:13,520
+it, becomes a governance issue, not just a
+
+197
+00:07:13,520 --> 00:07:14,320
+purchasing decision.
+
+198
+00:07:14,680 --> 00:07:16,760
+So boards in the region can put it on the table
+
+199
+00:07:16,760 --> 00:07:17,860
+as a clear-risk item.
+
+200
+00:07:18,440 --> 00:07:20,300
+And this has nothing to do with chip quality.
+
+201
+00:07:20,860 --> 00:07:22,720
+The question isn't whether the product is good.
+
+202
+00:07:23,140 --> 00:07:24,500
+It's whether supply is stable.
+
+203
+00:07:25,080 --> 00:07:27,440
+And any big project sitting on a single supplier
+
+204
+00:07:27,440 --> 00:07:29,760
+benefits from a written backup plan, even if
+
+205
+00:07:29,760 --> 00:07:30,740
+it never uses it.
+
+206
+00:07:31,300 --> 00:07:33,280
+What changes for you if your project runs on
+
+207
+00:07:33,280 --> 00:07:35,900
+NVIDIA chips? The question for your supplier
+
+208
+00:07:35,900 --> 00:07:39,100
+or integrator? How will NVIDIA's internal investigation
+
+209
+00:07:39,100 --> 00:07:41,480
+affect delivery dates and end-use paperwork?
+
+210
+00:07:42,140 --> 00:07:44,000
+We're watching the congressional investigations
+
+211
+00:07:44,000 --> 00:07:46,220
+and any confirmed move by the SEC.
+
+212
+00:07:47,120 --> 00:07:49,620
+So what's the other story from that same world?
+
+213
+00:07:50,260 --> 00:07:53,160
+According to sources who spoke to CNBC, NVIDIA
+
+214
+00:07:53,160 --> 00:07:55,480
+chip buyers have been told to rule out Chinese
+
+215
+00:07:55,480 --> 00:07:56,640
+renters before they buy.
+
+216
+00:07:57,100 --> 00:08:00,280
+And Reuters, in an exclusive report, said chip
+
+217
+00:08:00,280 --> 00:08:02,700
+restrictions and a crackdown on distillation
+
+218
+00:08:02,700 --> 00:08:05,280
+are threatening Chinese model development.
+
+219
+00:08:05,920 --> 00:08:08,420
+Distillation means training a small model on
+
+220
+00:08:08,420 --> 00:08:09,860
+the answers of a bigger model.
+
+221
+00:08:10,300 --> 00:08:12,760
+And Anadolu Agency carried the report that
+
+222
+00:08:12,760 --> 00:08:15,780
+US-based but Chinese-owned companies are buying
+
+223
+00:08:15,780 --> 00:08:17,420
+NVIDIA's most advanced chips.
+
+224
+00:08:18,240 --> 00:08:20,220
+Why does this matter for us here in the region?
+
+225
+00:08:21,040 --> 00:08:23,120
+Gulf cloud companies that rent out chips may
+
+226
+00:08:23,120 --> 00:08:25,160
+get asked exactly who their customers are.
+
+227
+00:08:25,160 --> 00:08:27,960
+And the question for your provider? What screening
+
+228
+00:08:27,960 --> 00:08:30,540
+does it now do on renters and will that change
+
+229
+00:08:30,540 --> 00:08:32,720
+the sign-up process? Now to the models.
+
+230
+00:08:33,660 --> 00:08:35,700
+Anthropic is the company that makes the Claude
+
+231
+00:08:35,700 --> 00:08:36,120
+models.
+
+232
+00:08:37,140 --> 00:08:39,280
+According to Yahoo Finance, one of the Claude
+
+233
+00:08:39,280 --> 00:08:41,660
+models is now inside a threat detection tool
+
+234
+00:08:41,660 --> 00:08:43,880
+at Zscaler, the cybersecurity company.
+
+235
+00:08:44,440 --> 00:08:46,620
+And Amazon Web Services announced on its site
+
+236
+00:08:46,620 --> 00:08:49,320
+new options for Claude models, still in preview.
+
+237
+00:08:49,860 --> 00:08:52,480
+With one option, the data stays in the company's
+
+238
+00:08:52,480 --> 00:08:52,900
+own account.
+
+239
+00:08:52,900 --> 00:08:56,200
+With the other, it's stored with Amazon and
+
+240
+00:08:56,200 --> 00:08:58,260
+Anthropic doesn't keep the prompts and responses.
+
+241
+00:08:59,180 --> 00:09:01,120
+And a Turkish tech site reported on a preview
+
+242
+00:09:01,120 --> 00:09:03,700
+feature that turns Claude tools into apps for
+
+243
+00:09:03,700 --> 00:09:04,360
+Mac and Windows.
+
+244
+00:09:05,080 --> 00:09:08,040
+So what does this mean for us? Banks and regulated
+
+245
+00:09:08,040 --> 00:09:10,600
+sectors in the Gulf always ask where data is
+
+246
+00:09:10,600 --> 00:09:10,860
+stored.
+
+247
+00:09:11,240 --> 00:09:12,420
+Now there's a clear answer.
+
+248
+00:09:12,740 --> 00:09:14,240
+So the choice isn't just technical.
+
+249
+00:09:14,860 --> 00:09:16,980
+It's a ready answer to the compliance team's
+
+250
+00:09:16,980 --> 00:09:19,300
+question before the project even starts.
+
+251
+00:09:20,100 --> 00:09:23,000
+And for employees, if an app asks for full
+
+252
+00:09:23,000 --> 00:09:25,800
+access to your files, the question for IT is,
+
+253
+00:09:26,280 --> 00:09:28,460
+are we allowed to install it? And at what level?
+
+254
+00:09:29,100 --> 00:09:31,260
+And the story continues with Zscaler itself.
+
+255
+00:09:32,000 --> 00:09:34,880
+CNBC reports that CrowdStrike, the US cybersecurity
+
+256
+00:09:34,880 --> 00:09:38,000
+company, is going to buy Zscaler in a deal
+
+257
+00:09:38,000 --> 00:09:41,680
+worth about $44 billion, all in stock, so no
+
+258
+00:09:41,680 --> 00:09:42,020
+cash.
+
+259
+00:09:42,920 --> 00:09:45,240
+Closing is expected in the second half of CrowdStrike's
+
+260
+00:09:45,240 --> 00:09:46,320
+fiscal 2028.
+
+261
+00:09:46,580 --> 00:09:49,480
+Its CEO, George Kurtz, is pitching it as a
+
+262
+00:09:49,480 --> 00:09:52,020
+single control plane for running AI, monitoring
+
+263
+00:09:52,020 --> 00:09:53,700
+it, and running agents safely.
+
+264
+00:09:54,300 --> 00:09:56,500
+And analysts at JP Morgan linked it to growing
+
+265
+00:09:56,500 --> 00:09:57,880
+demand for AI sovereignty.
+
+266
+00:09:58,540 --> 00:10:01,060
+And the link to the previous story, Zscaler
+
+267
+00:10:01,060 --> 00:10:03,580
+is the very company that put Anthropic's model
+
+268
+00:10:03,580 --> 00:10:04,600
+inside its tool.
+
+269
+00:10:05,180 --> 00:10:07,700
+So what changes for companies here? Any bank
+
+270
+00:10:07,700 --> 00:10:09,960
+or government entity in the Gulf using either
+
+271
+00:10:09,960 --> 00:10:13,120
+company may see changes to licensing, support,
+
+272
+00:10:13,300 --> 00:10:15,560
+and product roadmaps, and the closing period
+
+273
+00:10:15,560 --> 00:10:16,020
+is long.
+
+274
+00:10:16,680 --> 00:10:18,840
+The bigger picture, security companies are
+
+275
+00:10:18,840 --> 00:10:21,680
+now selling protection for AI itself, not just
+
+276
+00:10:21,680 --> 00:10:22,600
+protection from it.
+
+277
+00:10:22,980 --> 00:10:24,560
+So the agents we talked about at the top of
+
+278
+00:10:24,560 --> 00:10:26,520
+the episode need monitoring and protection
+
+279
+00:10:26,520 --> 00:10:26,920
+too.
+
+280
+00:10:27,560 --> 00:10:29,580
+And the question for your account team, how
+
+281
+00:10:29,580 --> 00:10:32,020
+will contracts and Zscaler's product roadmap
+
+282
+00:10:32,020 --> 00:10:34,520
+work until the deal closes? Radar of the week,
+
+283
+00:10:34,940 --> 00:10:35,780
+three quick stories.
+
+284
+00:10:36,480 --> 00:10:39,760
+First, according to Asharka Laousat, the US
+
+285
+00:10:39,760 --> 00:10:42,560
+has blacklisted a cloud company called Megaspeed.
+
+286
+00:10:43,220 --> 00:10:45,700
+Why watch it? Because chip restrictions are
+
+287
+00:10:45,700 --> 00:10:47,700
+now reaching the cloud companies themselves.
+
+288
+00:10:48,380 --> 00:10:50,860
+Second, Tom's Hardware reports on a lawyer
+
+289
+00:10:50,860 --> 00:10:52,500
+who built a private AI server.
+
+290
+00:10:52,820 --> 00:10:55,820
+It has 12 used Nvidia chips and it runs a model
+
+291
+00:10:55,820 --> 00:10:56,620
+from DeepSeek.
+
+292
+00:10:57,080 --> 00:10:59,540
+Why does it matter? Because offices that protect
+
+293
+00:10:59,540 --> 00:11:02,060
+the confidentiality of their data now have
+
+294
+00:11:02,060 --> 00:11:03,960
+an example of running the model in-house.
+
+295
+00:11:04,860 --> 00:11:07,680
+Third, according to Wanda, First Circle Capital
+
+296
+00:11:07,680 --> 00:11:09,920
+has announced the final close of its first
+
+297
+00:11:09,920 --> 00:11:13,560
+fund at $26 million for FinTech companies in
+
+298
+00:11:13,560 --> 00:11:15,700
+Africa, including Egypt and Morocco.
+
+299
+00:11:16,340 --> 00:11:18,780
+Why does it matter? Because the fund is focused
+
+300
+00:11:18,780 --> 00:11:21,400
+more on companies built on AI from day one
+
+301
+00:11:21,400 --> 00:11:22,780
+and in our wider region.
+
+302
+00:11:23,520 --> 00:11:24,800
+The week in three points.
+
+303
+00:11:25,460 --> 00:11:27,800
+One, Gulf governments are putting agents at
+
+304
+00:11:27,800 --> 00:11:30,500
+the front door, so data readiness and sovereignty
+
+305
+00:11:30,500 --> 00:11:32,160
+are now requirements for suppliers.
+
+306
+00:11:32,580 --> 00:11:35,460
+Two, Washington's policy on data centers and
+
+307
+00:11:35,460 --> 00:11:37,900
+chip exports is now part of any AI plan in
+
+308
+00:11:37,900 --> 00:11:38,180
+the Gulf.
+
+309
+00:11:38,800 --> 00:11:41,500
+Three, relying on a single chip supplier is
+
+310
+00:11:41,500 --> 00:11:43,580
+now a governance risk, not just a procurement
+
+311
+00:11:43,580 --> 00:11:43,980
+decision.
+
+312
+00:11:44,700 --> 00:11:47,600
+And the thread tying them together, AI is moving
+
+313
+00:11:47,600 --> 00:11:50,360
+into deals and public services and the ground
+
+314
+00:11:50,360 --> 00:11:51,960
+under it is shifting from Washington.
+
+315
+00:11:52,740 --> 00:11:55,120
+What are we watching? Which services are in
+
+316
+00:11:55,120 --> 00:11:57,540
+Mira's first batch? Whether the tax threat
+
+317
+00:11:57,540 --> 00:12:00,120
+becomes an actual proposal and where the Nvidia
+
+318
+00:12:00,120 --> 00:12:01,120
+investigations go.
+
+319
+00:12:01,800 --> 00:12:04,000
+And you? What's the question you'll ask your
+
+320
+00:12:04,000 --> 00:12:06,700
+provider? The bottom line, whoever knows their
+
+321
+00:12:06,700 --> 00:12:08,720
+data and their supply as well will be better
+
+322
+00:12:08,720 --> 00:12:09,960
+prepared for all these changes.
+
+323
+00:12:10,580 --> 00:12:13,520
+Next week, it's GTACs in Dubai and we'll cover
+
+324
+00:12:13,520 --> 00:12:14,480
+its biggest announcements.
+
+325
+00:12:14,480 --> 00:12:15,880
+I'm with Sam Kisek.
+
+326
+00:12:16,440 --> 00:12:18,560
+I've spent 25 years in enterprise software
+
+327
+00:12:18,560 --> 00:12:21,180
+across the Middle East, Turkey and Africa.
+
+328
+00:12:22,140 --> 00:12:24,280
+If this episode was useful, give it a hype,
+
+329
+00:12:24,640 --> 00:12:26,600
+subscribe to the channel and tell us what you
+
+330
+00:12:26,600 --> 00:12:26,820
+think.
+
+331
+00:12:27,440 --> 00:12:28,120
+Thanks for watching.
+
+332
+00:12:28,480 --> 00:12:28,880
+Take care.
