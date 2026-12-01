@@ -842,7 +842,14 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   machine (the five untouched stages 757 s to 942 s, 1.245 times slower), so like for like the cut took 103 s:
   8.1 times faster, 12.3 minutes saved. The final pass was unchanged like for like (1102 s against 1111 s). The
   job still took 77.4 minutes, because of the machine and because the captions took 216 s instead of 2.5 s (the
-  kept transcript was not found; cause not looked into).
+  kept transcript was not found).
+- **Why the kept transcript was missed (looked into 2026-12-02).** `heard.json` is keyed to the sha256 of
+  `talking_head.mp4`, and that file is encoded again on every run (`voicefirst.assemble`: x264 and AAC over a
+  tempo change). Five runs of W48-en took the same artifact; four made a byte-identical file and found the
+  transcript, the fifth (the slowest machine: talking head 483 s against 267 to 372 s) made a different one and
+  ran Whisper for 208 s. Its captions also came out slightly different (2180 words anchored, not 2177). The
+  machine's make is not in the log, so "other hardware gives other bytes" is the likely cause, not a proven one.
+  Open: key the transcript to what goes into the talking head (the chunks and the settings), not to its bytes.
 - **One overlay now lays every label** (`overlays.card_graph`, `tests/test_label_overlay.py`). The labels arrive as
   one stream of still frames, each timed into the gap before its window; labels on screen together get a further
   overlay each. Frame for frame the same picture as the chain of overlays. Measured on 30 s of 4K on the Mac with
