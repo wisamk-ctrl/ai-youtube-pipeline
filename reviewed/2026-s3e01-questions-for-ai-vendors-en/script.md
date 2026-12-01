@@ -1,54 +1,93 @@
-Even with UAE data residency, your logins and billing may still sit outside the country. As of late 2026, OpenAI's own help page says so. By the end, you'll know the key questions to ask any AI vendor before you sign.
+[Face]
+Even with UAE data residency, your logins and billing may still sit outside the country.
+[Visual: source 4f6cdbf892]
+As of late 2026, OpenAI's own help page says so.
+[Visual: stock business meeting in a glass boardroom]
+By the end, you'll know the key questions to ask any AI vendor before you sign.
 
 [Pause]
 
+[Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
 
 [Section: Why buying AI is different]
 
+[Visual: stock checklist on a clipboard with a pen]
 First, why buying AI needs its own checklist.
 
 [On-Screen Text: Informational only. Not legal advice.]
 
 [Pause]
 
-This episode is informational only. It is not legal advice. It describes what published frameworks and regulators say buyers check. It does not tell anyone what to sign.
+[Visual: title Informational only, not legal advice]
+This episode is informational only. It is not legal advice.
+[Visual: stock printed policy documents on an office desk]
+It describes what published frameworks and regulators say buyers check. It does not tell anyone what to sign.
 
 [Pause]
 
-A demo shows you the best case. A contract decides what happens on a bad day. Regulators and standards bodies have started writing down the buyer's questions.
+[Visual: stock software demo on a projector screen in a meeting room]
+A demo shows you the best case.
+[Visual: stock signing a contract at a desk, close-up]
+A contract decides what happens on a bad day.
+[Visual: stock officials reviewing documents at a conference table]
+Regulators and standards bodies have started writing down the buyer's questions.
 
 [On-Screen Text: NIST AI Risk Management Framework 1.0]
 
 [Pause]
 
-NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023. NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause] In July 2024, it added a profile for generative AI, the kind that writes text and images.
+[Visual: title NIST AI Risk Management Framework]
+NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023.
+[Visual: stock risk assessment document reviewed with a pen]
+NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause]
+[Visual: stock AI text generation on a laptop screen]
+In July 2024, it added a profile for generative AI, the kind that writes text and images.
 
 [On-Screen Text: ISO/IEC 42001, December 2023]
 
 [Pause]
 
-ISO, the international standards body, published a standard called ISO forty-two thousand and one in December 2023. ISO calls it "the world's first AI management system standard". Certification under it covers how a company manages AI, not a specific product.
+[Visual: title ISO/IEC 42001]
+ISO, the international standards body, published a standard called ISO forty-two thousand and one in December 2023. ISO calls it "the world's first AI management system standard".
+[Visual: stock certificate with an official stamp, close-up]
+Certification under it covers how a company manages AI, not a specific product.
 
 [Pause]
 
-The UK government's 2020 procurement guidelines list ten considerations. Number eight is "Avoid Black Box algorithms and vendor lock in". A black box is a system whose reasoning you cannot see. Lock-in means you cannot easily leave a supplier.
+[Visual: number 10 | considerations in the UK's 2020 AI procurement guidelines]
+The UK government's 2020 procurement guidelines list ten considerations.
+[Visual: title Avoid black box algorithms and vendor lock-in]
+Number eight is "Avoid Black Box algorithms and vendor lock in". A black box is a system whose reasoning you cannot see.
+[Visual: stock locked server cabinet door in a data center]
+Lock-in means you cannot easily leave a supplier.
 
 [Pause]
 
+[Visual: stock official government memo on a desk, close-up]
 The US Office of Management and Budget issued a memo in April 2025.
 
-[On-Screen Text: OMB memo M-25-22, April 2025] It sets out how federal agencies buy AI.
+[On-Screen Text: OMB memo M-25-22, April 2025]
+[Visual: stock government procurement team reviewing bids at a table]
+It sets out how federal agencies buy AI.
 
 [On-Screen Text: CBUAE, February 2026 | QCB, September 2024]
 
 [Pause]
 
-In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026. Qatar Central Bank issued its AI guideline in September 2024. Both mostly bind licensed financial firms. But their questions are useful for any buyer.
+[Visual: stock bank headquarters glass tower in Abu Dhabi]
+In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026.
+[Visual: source 7377819daf]
+Qatar Central Bank issued its AI guideline in September 2024. Both mostly bind licensed financial firms.
+[Visual: stock procurement manager reading a vendor proposal]
+But their questions are useful for any buyer.
 
-If terms like large language model or hallucination are new, series one explains them. Now, the scorecard.
+[Visual: stock chatbot conversation on a laptop screen]
+If terms like large language model or hallucination are new, series one explains them.
+[Visual: title The 10-question scorecard]
+Now, the scorecard.
 
 [On-Screen Text: The 10-question scorecard]
 
@@ -56,232 +95,395 @@ If terms like large language model or hallucination are new, series one explains
 
 [Section: Your data]
 
+[Visual: stock database records on a computer screen]
 Questions one and two are about your data.
 
+[Visual: title Q1: Will you train on our data?]
 Question one: will you train on our data?
 
 [Pause]
 
+[Visual: stock neural network training animation]
 Training is how a model learns from examples. Your prompts could become its lessons.
 
+[Visual: stock contract clause highlighted with a marker pen]
 The US memo tells agencies to make contracts "permanently prohibit" training on their non-public data, "absent explicit agency consent".
 
 [Pause]
 
-SDAIA, Saudi Arabia's data and AI authority, says in its guidelines that providers should let users give or refuse consent to training. They should also let users delete their prompt history. SDAIA also says organisations should bar users from entering classified information into third-party tools.
+[Visual: stock Riyadh skyline at dusk]
+SDAIA, Saudi Arabia's data and AI authority, says in its guidelines that providers should let users give or refuse consent to training. They should also let users delete their prompt history.
+[Visual: stock confidential folder stamped classified on a desk]
+SDAIA also says organisations should bar users from entering classified information into third-party tools.
 
 [Pause]
 
-Here is how one vendor words it. OpenAI's privacy page, updated in January 2026, says, "We do not train our models on your data by default." That covers its business plans and its API, the connection developers use to build OpenAI into their own software.
+[Visual: source 8dd13697f1]
+Here is how one vendor words it. OpenAI's privacy page, updated in January 2026, says, "We do not train our models on your data by default."
+[Visual: stock developer writing code on two monitors]
+That covers its business plans and its API, the connection developers use to build OpenAI into their own software.
 
 [Pause]
 
-An OpenAI post from November 2025 adds, "unless a customer explicitly opts in". The UK guidance adds a related question: what data did the supplier train on?
+[Visual: source 6715cb68fe]
+An OpenAI post from November 2025 adds, "unless a customer explicitly opts in".
+[Visual: stock data files scrolling on a computer screen]
+The UK guidance adds a related question: what data did the supplier train on?
 
+[Visual: title Q2: Where is our data stored, and processed?]
 Question two: where is our data stored, and where is it processed?
 
 [Pause]
 
+[Visual: stock data center server racks]
 Those are two separate questions.
 
 [On-Screen Text: Stored ≠ Processed]
 
 [Pause]
 
+[Visual: stock storage drives in a server rack, close-up]
 Think of leasing a car. It is registered and parked in Dubai. That is your data at rest. But where is it serviced?
 
 [Pause]
 
-If the engine work happens in another country, the car still crosses the border. That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs.
+If the engine work happens in another country, the car still crosses the border.
+[Visual: stock GPU chip on a circuit board, close-up]
+That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs.
 
 [Pause]
 
-OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing. As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education. One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT, are not available in the UAE.
+[Visual: source 4f6cdbf892]
+OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing.
+[Visual: stock Dubai skyline aerial at dusk]
+As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education.
+[Visual: stock AI assistant completing tasks on a laptop screen]
+One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT, are not available in the UAE.
 
 [Pause]
 
-The vendor's own wording matters here. Asked whether inference residency keeps all processing in-region, the page answers, "No." Logins, billing and workspace details, called metadata, may sit outside. New features are not covered unless OpenAI explicitly says they are. These terms change fast. In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
+The vendor's own wording matters here.
+[Visual: title All processing in-region? No.]
+Asked whether inference residency keeps all processing in-region, the page answers, "No."
+[Visual: stock login screen with password field on a laptop]
+Logins, billing and workspace details, called metadata, may sit outside.
+[Visual: stock new software feature rolling out on a laptop screen]
+New features are not covered unless OpenAI explicitly says they are. These terms change fast.
+[Visual: title Computerworld: inference then defaulted to the US]
+In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
 
 [On-Screen Text: Microsoft 365 Copilot, UAE processing announced 14 Oct 2025]
 
 [Pause]
 
-Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date. Microsoft says data stays in the country "under normal operations".
+[Visual: source 0a140fa9d3]
+Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE.
+[Visual: stock Abu Dhabi skyline at night]
+It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date.
+[Visual: stock data center corridor with blue server lights]
+Microsoft says data stays in the country "under normal operations".
 
 [Pause]
 
-The UAE central bank's guidance also refers to "rules on data being retained in the country". A later episode in this series covers data residency in depth.
+[Visual: stock central bank building exterior]
+The UAE central bank's guidance also refers to "rules on data being retained in the country".
+[Visual: stock row of server cabinets in a data hall]
+A later episode in this series covers data residency in depth.
 
 [Pause]
 
 [Section: Proof, not promises]
 
+[Visual: stock magnifying glass over printed documents]
 Questions three and four turn claims into evidence.
 
+[Visual: title Q3: What certificates, and what do they cover?]
 Question three: what certificates can you show, and what do they cover?
 
 [Pause]
 
-SOC 2 is an independent auditor's report on a company's controls, meaning its safeguards. It can cover security, availability, processing integrity, confidentiality and privacy.
+[Visual: stock auditor reviewing files with a laptop in an office]
+SOC 2 is an independent auditor's report on a company's controls, meaning its safeguards.
+[Visual: stock padlock icon on a laptop screen]
+It can cover security, availability, processing integrity, confidentiality and privacy.
 
 [On-Screen Text: SOC 2 Type 1 vs Type 2]
 
 [Pause]
 
-Then there are the two types. The AICPA, the US accounting body behind these criteria, explains the difference. A Type 2 report gives an opinion on whether controls worked over a period, with the tests and results. A Type 1 report has neither. So the type, and the period covered, both matter.
+[Visual: title SOC 2: Type 1 vs Type 2]
+Then there are the two types.
+[Visual: stock accountants working at desks in an office]
+The AICPA, the US accounting body behind these criteria, explains the difference.
+[Visual: stock audit report pages being turned, close-up]
+A Type 2 report gives an opinion on whether controls worked over a period, with the tests and results. A Type 1 report has neither.
+[Visual: stock auditor ticking a checklist with a pen]
+So the type, and the period covered, both matter.
 
 [Pause]
 
+[Visual: stock investigator reviewing paperwork at a desk]
 The AICPA also says it is looking into anonymous allegations about one compliance vendor offering these services. These are allegations, not findings. It says SOC services "should be thoroughly evaluated".
 
+[Visual: title Check the scope]
 Back to the car. The dealer's "certified" badge might cover the showroom, not the workshop. Read the service history.
 
 [Pause]
 
-Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025. It went to Unifonic, a Saudi firm.
+[Visual: stock framed certificate on an office wall]
+Certificates have a defined scope too.
+[Visual: title SGS: first ISO 42001 certificate in Saudi Arabia]
+SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025.
+[Visual: stock Riyadh business district office towers]
+It went to Unifonic, a Saudi firm.
 
 [Pause]
 
-SGS says the scope covers specific AI uses, "as defined in the Statement of Applicability". That document lists what the certificate covers. Buyers can ask to see it.
+[Visual: stock official seal pressed onto a document]
+SGS says the scope covers specific AI uses, "as defined in the Statement of Applicability".
+[Visual: title Statement of Applicability]
+That document lists what the certificate covers. Buyers can ask to see it.
 
 [Pause]
 
-In the Dubai International Financial Centre, or DIFC, a financial free zone, its data protection rules say misleading claims about certifications can count as an unfair or deceptive practice. DIFC's own AI certification assesses the system, not the company. [Pause] It lasts a maximum of three years.
+[Visual: stock Dubai financial district office towers]
+In the Dubai International Financial Centre, or DIFC, a financial free zone, its data protection rules say misleading claims about certifications can count as an unfair or deceptive practice.
+[Visual: stock engineer testing an AI system on a laptop]
+DIFC's own AI certification assesses the system, not the company. [Pause]
+[Visual: number 3 years | maximum term of a DIFC AI certification]
+It lasts a maximum of three years.
 
+[Visual: title Q4: How did you test accuracy?]
 Question four: how did you test accuracy, and can we test it ourselves?
 
 [Pause]
 
-NIST lists "confabulation" as a generative AI risk. That means confident but false answers, "known colloquially as hallucinations". It suggests evaluating capability claims "using empirically validated methods".
+[Visual: stock chatbot answer on a smartphone screen]
+NIST lists "confabulation" as a generative AI risk. That means confident but false answers, "known colloquially as hallucinations".
+[Visual: stock data scientist running tests on a workstation]
+It suggests evaluating capability claims "using empirically validated methods".
 
 [Pause]
 
-The US memo goes further. Agencies test with their own data, which the vendor should not see. That test data should look like real deployment data. Contracts must not stop agencies sharing test results internally.
+The US memo goes further. Agencies test with their own data, which the vendor should not see.
+[Visual: stock database table on a computer monitor]
+That test data should look like real deployment data. Contracts must not stop agencies sharing test results internally.
 
 [Pause]
 
-The UK guidance asks buyers to define acceptable performance and test "under a range of conditions". The UAE central bank expects bias testing once a year, or whenever a model is upgraded.
+[Visual: stock engineer stress-testing software on multiple screens]
+The UK guidance asks buyers to define acceptable performance and test "under a range of conditions".
+[Visual: stock analyst checking model results on a laptop]
+The UAE central bank expects bias testing once a year, or whenever a model is upgraded.
 
 [Pause]
 
 [Section: When things go wrong]
 
+[Visual: stock error message on a computer screen]
 Questions five to seven assume something will break.
 
+[Visual: title Q5: Where is the human, and can we switch it off?]
 Question five: where is the human, and can we switch it off?
 
 [On-Screen Text: Human in / on / out of the loop]
 
 [Pause]
 
-The UAE central bank defines three oversight models. Human-in-the-loop means a person approves each decision. Human-on-the-loop means a person watches and can step in. Human-out-of-the-loop means no person involved. That last one is "only" for low-risk, non-material processes.
+[Visual: number 3 | oversight models defined by the UAE central bank]
+The UAE central bank defines three oversight models.
+[Visual: stock employee approving a request on a computer]
+Human-in-the-loop means a person approves each decision.
+[Visual: stock operator monitoring screens in a control room]
+Human-on-the-loop means a person watches and can step in.
+[Visual: stock automated software process running on a server]
+Human-out-of-the-loop means no person involved. That last one is "only" for low-risk, non-material processes.
 
 [Pause]
 
-The bank says firms should "at all times retain the clear and immediate ability" to stop using an AI system. It also says they should not use AI models they have no control over.
+[Visual: stock emergency stop button on an industrial control panel]
+The bank says firms should "at all times retain the clear and immediate ability" to stop using an AI system.
+[Visual: stock IT manager reviewing system settings on a laptop]
+It also says they should not use AI models they have no control over.
 
 [Pause]
 
-A summary of Qatar's guideline by law firm Pinsent Masons says a human oversight protocol is mandatory. The board and senior management are accountable for AI outcomes.
+[Visual: stock Doha West Bay skyline]
+A summary of Qatar's guideline by law firm Pinsent Masons says a human oversight protocol is mandatory.
+[Visual: stock board of directors meeting around a table]
+The board and senior management are accountable for AI outcomes.
 
+[Visual: title Q6: What happens when it fails, or the model changes?]
 Question six: what happens when it fails, or the model changes?
 
 [Pause]
 
-NIST suggests asking for notice of serious incidents. It also suggests service level agreements, the contract's promised performance, covering response times. It suggests rehearsing incident plans "at a regular cadence".
+[Visual: stock IT incident response team at work]
+NIST suggests asking for notice of serious incidents.
+[Visual: stock service agreement document on a desk]
+It also suggests service level agreements, the contract's promised performance, covering response times. It suggests rehearsing incident plans "at a regular cadence".
 
 [Pause]
 
-Models also change underneath you. SDAIA warns that providers "may update their offerings without informing end users". The US memo suggests notice before new features, and an option to "roll-back to a previous version". The UAE central bank says automatic updates should be tested before use.
+[Visual: stock code changes highlighted in an editor]
+Models also change underneath you.
+[Visual: stock software update notification on a laptop]
+SDAIA warns that providers "may update their offerings without informing end users". The US memo suggests notice before new features, and an option to "roll-back to a previous version".
+[Visual: stock QA engineer testing software before release]
+The UAE central bank says automatic updates should be tested before use.
 
+[Visual: title Q7: Can we, and our regulator, audit you?]
 Question seven: can we, and our regulator, audit you?
 
 [Pause]
 
-The UAE central bank expects audit rights in contracts. It also expects annual cybersecurity reviews by independent, qualified third parties. In Qatar, according to that law firm summary, firms register every AI system and name its provider. For high-risk AI, purchase or outsourcing agreements need approval from Qatar Central Bank before signing.
+[Visual: stock auditors meeting with managers in an office]
+The UAE central bank expects audit rights in contracts.
+[Visual: stock cybersecurity analyst at multiple monitors]
+It also expects annual cybersecurity reviews by independent, qualified third parties.
+[Visual: stock compliance officer entering records on a computer]
+In Qatar, according to that law firm summary, firms register every AI system and name its provider.
+[Visual: stock official approval stamp on a contract]
+For high-risk AI, purchase or outsourcing agreements need approval from Qatar Central Bank before signing.
 
 [On-Screen Text: Wissam's view]
 
 [Pause]
 
-This next part is my personal view, and nothing here is legal or investment advice. After many years selling software in this region, I feel proud seeing our regulators write these questions so plainly.
+[Visual: title Personal view, not advice]
+This next part is my personal view, and nothing here is legal or investment advice.
+[Visual: stock enterprise software sales meeting in an office]
+After many years selling software in this region,
+[Visual: stock Abu Dhabi government district buildings]
+I feel proud seeing our regulators write these questions so plainly.
 
 [Pause]
 
-The off switch and the update notice are easy to skip. A demo shows the best day. These two questions are about day two. [Pause] So here is a question worth asking before any pilot. Can the vendor show you, live, how the system would be stopped?
+[Visual: stock power switch on server equipment]
+The off switch and the update notice are easy to skip.
+[Visual: stock product demo in a conference room]
+A demo shows the best day. These two questions are about day two. [Pause]
+[Visual: stock IT team presenting a system to executives]
+So here is a question worth asking before any pilot.
+[Visual: stock administrator shutting down a system on a console]
+Can the vendor show you, live, how the system would be stopped?
 
 [Pause]
 
-And how will they tell you before the model changes? A clear answer to both is a good sign.
+And how will they tell you before the model changes?
+[Visual: stock handshake after a business meeting]
+A clear answer to both is a good sign.
 
 [Pause]
 
+[Visual: title Who held the off switch?]
 So my question to you: in your last AI purchase, who in your company held the off switch?
 
 [Pause]
 
 [Section: The exit, the bill and the risk]
 
+[Visual: stock executives discussing a contract in a meeting]
 Finally, questions eight to ten: leaving, paying and liability.
 
+[Visual: title Q8: How do we leave?]
 Question eight: how do we leave?
 
 [Pause]
 
-The US memo lists protections against lock-in. These include knowledge transfer, data and model portability, clear licences and pricing transparency. At contract end, it asks both sides to agree on the format and usability of the data.
+[Visual: stock data migration between servers animation]
+The US memo lists protections against lock-in. These include knowledge transfer, data and model portability, clear licences and pricing transparency.
+[Visual: stock exporting data files to an external drive]
+At contract end, it asks both sides to agree on the format and usability of the data.
 
 [Pause]
 
-The UAE central bank asks firms to try to use a range of AI providers where feasible. The Open Contracting Partnership, a non-profit, asks about "clear exit strategies and data portability". Its guidance was supported by AWS.
+[Visual: stock multiple cloud servers connected in a network animation]
+The UAE central bank asks firms to try to use a range of AI providers where feasible.
+[Visual: title Clear exit strategies and data portability]
+The Open Contracting Partnership, a non-profit, asks about "clear exit strategies and data portability".
+[Visual: stock cloud computing data center hall]
+Its guidance was supported by AWS.
 
+[Visual: title Q9: What will we really pay?]
 Question nine: what will we really pay?
 
 [Pause]
 
-The US memo favours no minimum spend and uniform, public prices. The Open Contracting guidance asks for separate pilot and production charges. A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
+[Visual: stock invoice on a desk, close-up]
+The US memo favours no minimum spend and uniform, public prices.
+[Visual: stock small pilot team testing software in an office]
+The Open Contracting guidance asks for separate pilot and production charges.
+[Visual: stock London government buildings in Whitehall]
+A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
 
 [Pause]
 
-Pricing can also hide in features. As of late 2026, OpenAI says data residency comes at no extra cost on Enterprise and Education plans. The next episode goes deep on costs.
+Pricing can also hide in features.
+[Visual: source 6715cb68fe]
+As of late 2026, OpenAI says data residency comes at no extra cost on Enterprise and Education plans. The next episode goes deep on costs.
 
+[Visual: title Q10: Who carries the risk?]
 Question ten: who carries the risk if something infringes or harms someone?
 
 [Pause]
 
-The UK guidance says, "Allocate risk to the parties best able to manage it." NIST warns about non-standard terms that shift liability unexpectedly.
+[Visual: stock lawyers negotiating at a conference table]
+The UK guidance says, "Allocate risk to the parties best able to manage it."
+[Visual: stock lawyer marking up a contract with a red pen]
+NIST warns about non-standard terms that shift liability unexpectedly.
 
 [On-Screen Text: Indemnities come with conditions]
 
 [Pause]
 
-An indemnity is a vendor's promise to cover you if you are sued. In 2023, Microsoft said it would defend commercial Copilot customers over copyright claims. That applied "as long as" customers used its guardrails and content filters.
+[Visual: stock legal documents and a gavel on a desk]
+An indemnity is a vendor's promise to cover you if you are sued.
+[Visual: source 3edb28f4c5]
+In 2023, Microsoft said it would defend commercial Copilot customers over copyright claims.
+[Visual: stock content filter settings on a computer screen]
+That applied "as long as" customers used its guardrails and content filters.
 
 [Pause]
 
-Google Cloud described two indemnities that year, one for training data and one for output. The output one covered listed products, and only if customers did not try to infringe. These terms change. The point is that conditions are attached.
+[Visual: title Google Cloud: two indemnities, 2023]
+Google Cloud described two indemnities that year, one for training data and one for output.
+[Visual: stock AI generated image on a designer's monitor]
+The output one covered listed products, and only if customers did not try to infringe. These terms change. The point is that conditions are attached.
 
 [Pause]
 
+[Visual: stock bank compliance team in a meeting]
 The UAE central bank says firms should remain responsible for outsourced AI. SDAIA names vendors and procurers among those accountable. Again, this is information, not legal advice.
 
 [Pause]
 
 [Section: The bottom line]
 
+[Visual: title Three things to remember]
 Three things to remember.
 
-One: stored is not processed. Ask where your data rests, and where the model actually works on it.
+[Visual: title 1. Stored is not processed]
+One: stored is not processed.
+[Visual: stock server room with storage arrays]
+Ask where your data rests, and where the model actually works on it.
 
 [Pause]
 
-Two: ask for proof, not promises. Check the certificate's type and scope, and test on your own data.
+[Visual: title 2. Proof, not promises]
+Two: ask for proof, not promises.
+[Visual: stock reviewing an audit certificate at a desk]
+Check the certificate's type and scope, and test on your own data.
 
 [Pause]
 
+[Visual: title 3. Plan for the bad day]
 Three: plan for the bad day before you sign. Know the off switch, the update notice, the audit rights and the exit.
 
+[Visual: stock executives shaking hands across a boardroom table]
 Ten questions, one scorecard, and a much better contract conversation.
 
 [Pause 2s]
 
+[Face]
 Next in AI for Decision-Makers: what AI really costs, from licences and cloud to people and hidden costs. If this helped, please like the video, then subscribe and tell me in the comments which question you'll ask first.
