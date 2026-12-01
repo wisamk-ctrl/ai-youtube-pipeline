@@ -8,10 +8,9 @@
   "end": 3.1,
   "seconds": 3.1,
   "notes": [
-   "voice-first: no face here",
-   "reused from the last render"
+   "voice-first: no face here"
   ],
-  "asset": "6ffdf2a08492f23857593cb3.mp4",
+  "asset": "shot_000_stock.mp4",
   "line": "Arabic is a whole region's language"
  },
  {
@@ -64,10 +63,8 @@
   "start": 24.76,
   "end": 30.5,
   "seconds": 5.74,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "831c6e78c14d62ae13b1b262.mp4",
+  "notes": [],
+  "asset": "shot_004_stock.mp4",
   "line": "Every model you'll meet today tries to solve five problems Here they are The first problem is data"
  },
  {
@@ -79,9 +76,9 @@
   "end": 36.32,
   "seconds": 5.82,
   "notes": [
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "f8be70f1e0a3862b304da5ee.mp4",
+  "asset": "51de741db2e008633963cbda.mp4",
   "line": "Large language models, the systems behind chatbots learn by reading huge amounts of text"
  },
  {
@@ -108,10 +105,10 @@
   "seconds": 4.73,
   "notes": [
    "split: long visual",
-   "no checked photo; house network animation",
+   "no checked photo; house backdrop",
    "reused from the last render"
   ],
-  "asset": "0ea7c58a49aeeed8107d294a.mp4",
+  "asset": "8514ab9b4ed32a5ba28368b4.mp4",
   "line": "Preslav Nakov of MBZUAI, Abu Dhabi's AI university"
  },
  {
@@ -124,7 +121,8 @@
   "seconds": 4.73,
   "notes": [
    "split: part 2 of a long visual",
-   "no checked photo; house backdrop"
+   "no checked photo; house backdrop",
+   "reused from the last render"
   ],
   "asset": "8514ab9b4ed32a5ba28368b4.mp4",
   "line": "says Arabic \"has long been underserved in AI development due to limited high-quality data.\""
@@ -152,7 +150,8 @@
   "end": 61.02,
   "seconds": 3.88,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c8a3da0a8bc9206c31993012.mp4",
   "line": "Modern Standard Arabic, or MSA, is the formal language"
@@ -165,10 +164,8 @@
   "start": 61.02,
   "end": 68.3,
   "seconds": 7.28,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "205b1a952e9744e0f5318fdd.mp4",
+  "notes": [],
+  "asset": "shot_011_stock.mp4",
   "line": "TII, Abu Dhabi's Technology Innovation Institute says it is used mainly in writing, education and news"
  },
  {
@@ -180,10 +177,9 @@
   "end": 73.62,
   "seconds": 5.32,
   "notes": [
-   "absorbed a 2.3s visual shot",
-   "reused from the last render"
+   "absorbed a 2.3s visual shot"
   ],
-  "asset": "f5da10a232bffb2ee72caadf.mp4",
+  "asset": "shot_012_stock.mp4",
   "line": "Everyday conversation happens in regional dialects They are underrepresented in training data"
  },
  {
@@ -195,7 +191,8 @@
   "end": 81.86,
   "seconds": 8.24,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "57fbf3702f7af071d85af805.mp4",
   "line": "In TII's words, a model trained mainly on MSA \"may understand every word of an Emirati sentence while still missing its intended meaning.\""
@@ -223,7 +220,8 @@
   "end": 92.18,
   "seconds": 5.52,
   "notes": [
-   "no checked photo; house backdrop"
+   "no checked photo; house backdrop",
+   "reused from the last render"
   ],
   "asset": "050790812c8052c91831998f.mp4",
   "line": "MBZUAI's Haonan Li says Arabic speakers slip \"into English or French mid-sentence and back"
@@ -237,7 +235,8 @@
   "end": 97.28,
   "seconds": 5.1,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "8be4833610c426c03a375ed8.mp4",
   "line": "again.\" Egyptian Arabic is often typed in Latin letters, called Arabizi"
@@ -416,7 +415,8 @@
   "seconds": 7.66,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "af4695521e126a29efa58a1c.mp4",
   "line": "and degraded performance.\" Last, measurement A benchmark is a standard test for models"
@@ -456,7 +456,8 @@
   "end": 184.76,
   "seconds": 5.26,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "80cfed52590f418a26309727.mp4",
   "line": "Now to Abu Dhabi, where two teams took two different roads Jais came first"
@@ -843,7 +844,8 @@
   "end": 341.82,
   "seconds": 3.44,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "996cbaa7b7b16610e4d97a7f.mp4",
   "line": "Next, Riyadh: from a research lab to a consumer app"
@@ -962,7 +964,8 @@
   "end": 391.04,
   "seconds": 3.32,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "4867a306baff666aafa6d096.mp4",
   "line": "And for a bank or a ministry, this is the line to notice"
@@ -1006,7 +1009,8 @@
   "end": 405.4,
   "seconds": 3.98,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "be929c1862041df2e1e436fe.mp4",
   "line": "One difference from the 7B: HUMAIN Chat is a service"
@@ -1031,8 +1035,10 @@
   "start": 414.1,
   "end": 417.29,
   "seconds": 3.19,
-  "notes": [],
-  "asset": "shot_076_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a38f204c8de991bad1d2c73a.mp4",
   "line": "Now to Doha, and then a few players beyond the three hubs"
  },
  {
@@ -1214,10 +1220,8 @@
   "start": 497.92,
   "end": 502.14,
   "seconds": 4.22,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "d5c5aee12a5f1149d02571b3.mp4",
+  "notes": [],
+  "asset": "shot_090_stock.mp4",
   "line": "Cohere says it can run on a MacBook, or even on ordinary processors"
  },
  {
@@ -1283,7 +1287,8 @@
   "seconds": 4.74,
   "notes": [
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "19e7392909c9a6189fb28058.mp4",
   "line": "The Open Arabic LLM Leaderboard launched in May 2024, from 2A2I, an Arabic AI research"
@@ -1367,9 +1372,10 @@
   "end": 558.73,
   "seconds": 4.51,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_101_stock.mp4",
+  "asset": "d15563ec26474a7fa3d9afca.mp4",
   "line": "In October 2026, MBZUAI's large-model lab said"
  },
  {
@@ -1381,9 +1387,10 @@
   "end": 563.24,
   "seconds": 4.51,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
   ],
-  "asset": "shot_102_stock.mp4",
+  "asset": "de2e21ca9f71a80987d1545c.mp4",
   "line": "Jais 3 leads open models on Arabic agentic tasks"
  },
  {
@@ -1423,10 +1430,8 @@
   "start": 571.32,
   "end": 576.18,
   "seconds": 4.86,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "a639f8dfcf1fdcafcb737664.mp4",
+  "notes": [],
+  "asset": "shot_105_stock.mp4",
   "line": "This next part is my personal view, and nothing in it is legal or investment advice"
  },
  {
@@ -1455,9 +1460,10 @@
    "absorbed a 2.9s visual shot",
    "absorbed a 2.5s visual shot",
    "absorbed a 2.1s visual shot",
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_107_stock.mp4",
+  "asset": "478f0bb9a337ba463ed9b5f8.mp4",
   "line": "But in my years selling software here, I've learned that a headline ranking rarely decides a deal Fit decides it"
  },
  {
@@ -1469,9 +1475,10 @@
   "end": 597.9,
   "seconds": 7.53,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_108_stock.mp4",
+  "asset": "9c06093e73fd7a1f1d53dd05.mp4",
   "line": "Does the model understand the dialect your customers speak? Does the licence allow what you plan to do? And where does your data live?"
  },
  {
@@ -1511,7 +1518,8 @@
   "end": 615.86,
   "seconds": 5.58,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "23b924ac612cd66b4a7d8816.mp4",
   "line": "When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model?"
@@ -1605,10 +1613,9 @@
   "end": 644.11,
   "seconds": 3.81,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "17ccce6194bbcc8bbe497e20.mp4",
+  "asset": "b1c0d7bb3d6210b14cdcc6fb.mp4",
   "line": "ALLaM teaches Arabic as a second language and powers HUMAIN Chat"
  },
  {
@@ -1648,7 +1655,8 @@
   "seconds": 4.56,
   "notes": [
    "absorbed a 1.5s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "7770725665513e3f01672785.mp4",
   "line": "Check who measured it, when, and against whom And check the licence"
@@ -1662,7 +1670,8 @@
   "end": 659.08,
   "seconds": 3.2,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "35d1e1ec5f83c110b01a7f4a.mp4",
   "line": "Jais, Falcon and K2 all come from Abu Dhabi"
@@ -1677,7 +1686,8 @@
   "seconds": 14.22,
   "notes": [
    "voice-first: no face here",
-   "no stock result; our own library clip «server hall with one dark row of racks»"
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
   ],
   "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "Next: the who's who of AI in the UAE, and how G42, TII and MBZUAI fit together If this helped, give the video a like, then subscribe and tell me in the comments which model you'd test first"
