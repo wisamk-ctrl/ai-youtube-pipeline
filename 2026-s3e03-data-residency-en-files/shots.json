@@ -33,8 +33,10 @@
   "start": 24.4,
   "end": 27.4,
   "seconds": 3.0,
-  "notes": [],
-  "asset": "shot_002_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "bb728a399abf6d28f1f11946.mp4",
   "line": "and vendor terms say It is not legal advice"
  },
  {
@@ -45,8 +47,10 @@
   "start": 27.4,
   "end": 32.84,
   "seconds": 5.44,
-  "notes": [],
-  "asset": "shot_003_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a0d8ddf531d554b3da787321.mp4",
   "line": "Rules change, so the current official text and a qualified lawyer have the final word"
  },
  {
@@ -70,7 +74,8 @@
   "end": 44.52,
   "seconds": 7.98,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "a1d051a02f8fbfff31c0b2ba.mp4",
   "line": "Start with localisation The OECD, an international organisation of governments, says there is no single or official definition"
@@ -84,9 +89,10 @@
   "end": 49.72,
   "seconds": 5.2,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_006_stock.mp4",
+  "asset": "f41205f9a02130aa124fdf3c.mp4",
   "line": "For a 2022 study, it used this one: a rule that data must be stored, processed, or both"
  },
  {
@@ -98,9 +104,10 @@
   "end": 54.92,
   "seconds": 5.2,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_007_stock.mp4",
+  "asset": "d6e3923f4b12530266b64245.mp4",
   "line": "inside the country The OECD sorts these rules into three types"
  },
  {
@@ -183,7 +190,8 @@
   "end": 88.9,
   "seconds": 8.4,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "a43b4b33fede7c1e8693aa9e.mp4",
   "line": "Now the other two words IBM, the US technology company, defines data residency as the geographical location of data"
@@ -196,8 +204,11 @@
   "start": 88.9,
   "end": 93.56,
   "seconds": 4.66,
-  "notes": [],
-  "asset": "shot_014_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "In plain words, it is the physical place of the servers that store or handle it"
  },
  {
@@ -210,7 +221,8 @@
   "seconds": 6.16,
   "notes": [
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e57eb119679b1edfd8b64114.mp4",
   "line": "Data sovereignty, IBM says, is the principle that nations have legal authority over data"
@@ -241,7 +253,8 @@
   "seconds": 7.4,
   "notes": [
    "absorbed a 2.8s visual shot",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "6da7eb6c31a19b67d28fa458.mp4",
   "line": "IBM adds that residency often comes from a company's own policy or contracts Localisation is a legal requirement"
@@ -254,8 +267,10 @@
   "start": 113.28,
   "end": 116.5,
   "seconds": 3.22,
-  "notes": [],
-  "asset": "shot_018_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ecd5889bdb180f8c0ade17ae.mp4",
   "line": "Residency alone does not settle whose law applies"
  },
  {
@@ -268,7 +283,8 @@
   "seconds": 6.26,
   "notes": [
    "absorbed a 2.2s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "2f61f70ba6cc152b2a67ca25.mp4",
   "line": "Where data was collected, and who it is about can matter too For a Gulf buyer, this matters"
@@ -282,7 +298,8 @@
   "end": 128.94,
   "seconds": 6.18,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b43c2653cb618856dc1dfa03.mp4",
   "line": "Several rules coming up are localisation rules while a vendor's residency promise is a company policy"
@@ -324,7 +341,8 @@
   "end": 143.1,
   "seconds": 4.2,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e946207532934098beaff153.mp4",
   "line": "Next, what kinds of data some Gulf rules keep in the country"
@@ -340,7 +358,8 @@
   "notes": [
    "absorbed a 2.5s visual shot",
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "349402fc2f32a4ae4c193177.mp4",
   "line": "These are examples, not a full list Our earlier episode on AI rules in the Gulf"
@@ -381,8 +400,10 @@
   "start": 156.22,
   "end": 161.68,
   "seconds": 5.46,
-  "notes": [],
-  "asset": "shot_027_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "02235815ab73ca4b8ad3ff4e.mp4",
   "line": "Its Article 13 covers health data linked to health services provided inside the UAE"
  },
  {
@@ -394,7 +415,8 @@
   "end": 166.88,
   "seconds": 5.2,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b7e87bf7e91e3c6877c5e426.mp4",
   "line": "That data may not be stored, processed, generated or transformed outside the country"
@@ -408,7 +430,8 @@
   "end": 172.62,
   "seconds": 5.74,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "05597ec6038c1d01fbc6d4e2.mp4",
   "line": "The exception is a resolution from the health authority, in coordination with the Ministry"
@@ -433,8 +456,10 @@
   "start": 179.06,
   "end": 187.6,
   "seconds": 8.54,
-  "notes": [],
-  "asset": "shot_031_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "923087671f9d9d5c1389136c.mp4",
   "line": "Latham and Watkins, an international law firm reports that a 2021 ministerial decision kept the in-country default but added exemptions"
  },
  {
@@ -457,8 +482,10 @@
   "start": 193.56,
   "end": 197.84,
   "seconds": 4.28,
-  "notes": [],
-  "asset": "shot_033_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0b23893dc7ffe789aa5001b0.mp4",
   "line": "Several still require a copy of the data to stay in the UAE"
  },
  {
@@ -470,7 +497,8 @@
   "end": 204.46,
   "seconds": 6.62,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "0d9371d84ea336e8b0ad41e6.mp4",
   "line": "Now banks The Central Bank of the UAE has an outsourcing regulation, in force since July 2021"
@@ -484,9 +512,10 @@
   "end": 209.69,
   "seconds": 5.23,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_035_stock.mp4",
+  "asset": "afa2e112f291ddf24954f184.mp4",
   "line": "It says banks must keep the Master System of Record, which includes all confidential data"
  },
  {
@@ -498,9 +527,10 @@
   "end": 214.92,
   "seconds": 5.23,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_036_stock.mp4",
+  "asset": "2398af3f3ecfa1d7b7dae183.mp4",
   "line": "continuously stored in the UAE Think of it as the bank's official book of record"
  },
  {
@@ -512,7 +542,8 @@
   "end": 222.0,
   "seconds": 7.08,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "0839d4636bcbc0783cb0a641.mp4",
   "line": "Customer confidential data may not be shared outside the UAE without Central Bank approval and the customer's prior written consent"
@@ -525,8 +556,10 @@
   "start": 222.0,
   "end": 225.4,
   "seconds": 3.4,
-  "notes": [],
-  "asset": "shot_038_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "1e70f43756fd9f77e1c13e4d.mp4",
   "line": "Those duties reach the provider's subcontractors too"
  },
  {
@@ -538,7 +571,8 @@
   "end": 234.2,
   "seconds": 8.8,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "0e21cd022e0c7b0c068e22fa.mp4",
   "line": "In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025, on data handling and protection"
@@ -584,7 +618,8 @@
   "end": 247.1,
   "seconds": 3.18,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "06d6dc308113e54e0efbc320.mp4",
   "line": "Saudi Arabia works differently, and its rules are moving"
@@ -598,7 +633,8 @@
   "end": 254.44,
   "seconds": 7.34,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c34603c622a8b7e72e45638a.mp4",
   "line": "According to King and Spalding, a law firm the Personal Data Protection Law allows transfers abroad under conditions"
@@ -611,8 +647,10 @@
   "start": 254.44,
   "end": 260.9,
   "seconds": 6.46,
-  "notes": [],
-  "asset": "shot_044_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a062d04c7996c8027d95ea03.mp4",
   "line": "A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests"
  },
  {
@@ -624,9 +662,10 @@
   "end": 266.22,
   "seconds": 5.32,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_045_stock.mp4",
+  "asset": "3aa161e999ad1a7c0bfdc2b5.mp4",
   "line": "The destination needs adequate protection as judged by SDAIA, the Saudi data and AI authority"
  },
  {
@@ -638,9 +677,10 @@
   "end": 271.54,
   "seconds": 5.32,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_046_stock.mp4",
+  "asset": "3dfd54dfe64f17d4919869fa.mp4",
   "line": "King and Spalding says SDAIA has not yet published its list of adequate countries"
  },
  {
@@ -653,7 +693,8 @@
   "seconds": 7.9,
   "notes": [
    "absorbed a 1.8s visual shot",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "d6e8bd684e9e40ce768cbdc8.mp4",
   "line": "Then there is a proposal In October 2026, SDAIA opened a consultation on draft rules It closed on the fifth of November"
@@ -679,7 +720,8 @@
   "end": 295.32,
   "seconds": 7.72,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e2f09c0b67ff4b8577bae16a.mp4",
   "line": "Reed Smith, another law firm, says the wording is ambiguous It might mean a local copy must always be kept or it might change nothing"
@@ -693,7 +735,8 @@
   "end": 298.6,
   "seconds": 3.28,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "f1167493409d5f8338a41308.mp4",
   "line": "As of recording, our sources do not show it adopted"
@@ -719,7 +762,8 @@
   "end": 308.48,
   "seconds": 3.86,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e64eff67d13249b6194ffe7c.mp4",
   "line": "Inference is the moment an AI model reads your request and produces an answer"
@@ -732,10 +776,8 @@
   "start": 308.48,
   "end": 312.49,
   "seconds": 4.01,
-  "notes": [
-   "no stock result; house backdrop"
-  ],
-  "asset": "a94abc3ca4fda6c813a936ca.mp4",
+  "notes": [],
+  "asset": "shot_053_stock.mp4",
   "line": "It runs on GPUs, specialised chips built for that heavy maths"
  },
  {
@@ -759,7 +801,8 @@
   "end": 322.24,
   "seconds": 6.75,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "7a706ea694776af8e33f2c20.mp4",
   "line": "Data residency, in its terms, means your content is stored at rest, sitting on disk, in a chosen region"
@@ -773,7 +816,8 @@
   "end": 327.64,
   "seconds": 5.4,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e41c1d16d6ad229468e06fc4.mp4",
   "line": "Inference residency means the model's GPU work on that content also runs only in that region"
@@ -813,7 +857,8 @@
   "end": 346.54,
   "seconds": 4.58,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "8829991ad34a5b3a67480fa6.mp4",
   "line": "Inference residency means the reading happens in the same building as the vault"
@@ -853,8 +898,10 @@
   "start": 358.58,
   "end": 364.44,
   "seconds": 5.86,
-  "notes": [],
-  "asset": "shot_062_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ffb33eeb563635144b7ec491.mp4",
   "line": "These include pulling text out of uploaded PDFs, routing requests, logins, analytics and billing"
  },
  {
@@ -866,7 +913,8 @@
   "end": 368.92,
   "seconds": 4.48,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "1c9686e3712342f3930e4229.mp4",
   "line": "They also include outside connections, such as apps and web search"
@@ -907,8 +955,10 @@
   "start": 378.62,
   "end": 382.56,
   "seconds": 3.94,
-  "notes": [],
-  "asset": "shot_066_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0fc85633a2846cebae96ee1e.mp4",
   "line": "At the time of recording, the UAE option has fewer features"
  },
  {
@@ -919,8 +969,10 @@
   "start": 382.56,
   "end": 389.4,
   "seconds": 6.84,
-  "notes": [],
-  "asset": "shot_067_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "98cb4fa46d2e8498d4e8484f.mp4",
   "line": "If you buy through AWS Marketplace, Amazon's software store, inference residency is available only in the United States"
  },
  {
@@ -1047,8 +1099,10 @@
   "start": 443.66,
   "end": 451.64,
   "seconds": 7.98,
-  "notes": [],
-  "asset": "shot_076_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6c16eb1695c6b789893b19ad.mp4",
   "line": "Google Cloud says a request to a global endpoint the web address your software calls, may be processed anywhere in the world"
  },
  {
@@ -1083,8 +1137,10 @@
   "start": 462.82,
   "end": 465.88,
   "seconds": 3.06,
-  "notes": [],
-  "asset": "shot_079_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f78589d3ca25b4ea5669bacc.mp4",
   "line": "A cloud region is a cluster of data centres in one area"
  },
  {
@@ -1233,8 +1289,10 @@
   "start": 528.28,
   "end": 532.56,
   "seconds": 4.28,
-  "notes": [],
-  "asset": "shot_091_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "01001c2be3be95c25bfdfaf9.mp4",
   "line": "These are models a company calls from its own software, not ChatGPT"
  },
  {
@@ -1269,8 +1327,10 @@
   "start": 544.7,
   "end": 550.26,
   "seconds": 5.56,
-  "notes": [],
-  "asset": "shot_094_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "53cf76b755190039ab14099f.mp4",
   "line": "It is meant for licensed financial institutions Our sources do not confirm that it is live"
  },
  {
@@ -1421,7 +1481,8 @@
   "end": 611.08,
   "seconds": 5.2,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "fbe85700013c3d4f2107824a.mp4",
   "line": "AWS advised customers to back up data and consider moving workloads to other regions"
@@ -1447,7 +1508,8 @@
   "end": 623.24,
   "seconds": 4.2,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5a87a7e0a5124cb0f61c36ba.mp4",
   "line": "AWS says a Bahrain update is due in early 2027"
@@ -1486,8 +1548,10 @@
   "start": 634.16,
   "end": 641.18,
   "seconds": 7.02,
-  "notes": [],
-  "asset": "shot_111_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "7c5b2d1421c350a5b6ffebaa.mp4",
   "line": "I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country"
  },
  {
@@ -1499,7 +1563,8 @@
   "end": 646.54,
   "seconds": 5.36,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "13f4353ead33879358bcbbf6.mp4",
   "line": "When I was selling, many clients asked in writing where the servers sit and what happens to the data"
@@ -1625,10 +1690,9 @@
   "end": 692.22,
   "seconds": 4.78,
   "notes": [
-   "no stock result; our own library clip «server hall with one dark row of racks»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "asset": "44de371c10414fac1231c7d4.mp4",
   "line": "Where data sits, a rule that it must sit there and whose law reaches it"
  },
  {
