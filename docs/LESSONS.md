@@ -807,6 +807,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   two workers (four gave the same time as two).
 - **A guess that was wrong:** "three of four processors sit idle during the cards" was read off the code, not measured.
   Count the busy cores before promising a gain from running things side by side.
-- **Still open:** the gain on GitHub's four processors is not measured, and the baseline there has moved since the 850 s
-  figure (the 8K working size was removed after it). One number card's first frame differs between two identical runs,
-  with one worker as well: an old wobble, not looked into.
+- **Measured on GitHub the same day** (W48-en at 4K, run 46578342847 against run 46362405013): the visuals stage took
+  801 s against 1938 s, and the render job 55.5 minutes against 90.7. The stages nobody touched also ran 1.38x faster
+  (2006 s against 2760 s), so one run each cannot separate a faster machine from the change. Discounted by that, the
+  visuals stage is about 1.76x faster, and that still includes the earlier removal of the 8K working size. No card
+  failed and nothing pointed to memory trouble with two workers.
+- **Side by side costs more work on four processors:** the cards took 1224 s of work in total against 850 s, because
+  the two workers compete with each other and with the stock encodes. The stage ends sooner only because the work
+  overlaps. Compare a run's unchanged stages before crediting a change with the whole difference.
+- **Still open:** one number card's first frame differs between two identical runs, with one worker as well: an old
+  wobble, not looked into.
