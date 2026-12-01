@@ -1,0 +1,1055 @@
+1
+00:00:00,000 --> 00:00:04,230
+The first jobs AI changes aren't the ones in the headlines
+
+2
+00:00:04,280 --> 00:00:06,050
+The evidence points to the first rung of the
+
+3
+00:00:06,100 --> 00:00:09,870
+career ladder, and in Qatar, to nationals' office desks
+
+4
+00:00:09,920 --> 00:00:12,410
+By the end, you'll know what's exposed, what
+
+5
+00:00:12,460 --> 00:00:15,490
+changes first, and what isn't known yet
+
+6
+00:00:15,540 --> 00:00:17,790
+Hi everyone, welcome to AI This Week
+
+7
+00:00:17,840 --> 00:00:18,930
+I'm Wissam Kishek
+
+8
+00:00:18,980 --> 00:00:21,390
+I've spent 25 years in enterprise software
+
+9
+00:00:21,440 --> 00:00:24,990
+across the Middle East, Türkiye and Africa
+
+10
+00:00:25,040 --> 00:00:27,690
+First, what the word "exposed" really means
+
+11
+00:00:27,740 --> 00:00:30,770
+When researchers say a job is exposed to AI
+
+12
+00:00:30,820 --> 00:00:32,670
+they mean some of its tasks could be done
+
+13
+00:00:32,720 --> 00:00:34,690
+or helped, by AI
+
+14
+00:00:34,740 --> 00:00:36,830
+It does not mean the job disappears
+
+15
+00:00:36,880 --> 00:00:38,870
+Three international bodies have measured this
+
+16
+00:00:38,920 --> 00:00:40,430
+each in its own way
+
+17
+00:00:40,480 --> 00:00:43,950
+The first is the ILO, the International Labour Organization
+
+18
+00:00:44,000 --> 00:00:46,810
+With NASK, a Polish research body, it published
+
+19
+00:00:46,860 --> 00:00:49,130
+an index in May 2025
+
+20
+00:00:49,180 --> 00:00:52,090
+It scored nearly 30,000 work tasks
+
+21
+00:00:52,140 --> 00:00:54,510
+It looked at generative AI, meaning systems
+
+22
+00:00:54,560 --> 00:00:58,350
+that produce text, images or code on request
+
+23
+00:00:58,400 --> 00:01:01,250
+The finding: 25 per cent of global employment
+
+24
+00:01:01,300 --> 00:01:03,730
+sits in jobs potentially exposed
+
+25
+00:01:03,780 --> 00:01:06,230
+In high-income countries, the share rises to
+
+26
+00:01:06,280 --> 00:01:07,330
+34 per cent
+
+27
+00:01:07,380 --> 00:01:10,490
+Clerical jobs face the highest exposure of all
+
+28
+00:01:10,540 --> 00:01:13,170
+But the ILO stresses this is potential exposure
+
+29
+00:01:13,220 --> 00:01:15,010
+not actual job losses
+
+30
+00:01:15,060 --> 00:01:17,890
+It says transformation, not replacement, is
+
+31
+00:01:17,940 --> 00:01:18,830
+the most likely outcome
+
+32
+00:01:18,880 --> 00:01:22,790
+The International Monetary Fund, or IMF, looked
+
+33
+00:01:22,840 --> 00:01:24,490
+at AI more broadly
+
+34
+00:01:24,540 --> 00:01:27,870
+In January 2024, its staff estimated that almost
+
+35
+00:01:27,920 --> 00:01:30,830
+40 per cent of global employment is exposed
+
+36
+00:01:30,880 --> 00:01:32,930
+In advanced economies, the figure is about
+
+37
+00:01:32,980 --> 00:01:33,930
+60 per cent
+
+38
+00:01:33,980 --> 00:01:37,350
+Roughly half of those jobs may benefit from AI
+
+39
+00:01:37,400 --> 00:01:40,330
+For the other half, AI may take over key tasks
+
+40
+00:01:40,380 --> 00:01:42,590
+which could lower demand for workers
+
+41
+00:01:42,640 --> 00:01:44,830
+The IMF adds something new
+
+42
+00:01:44,880 --> 00:01:48,030
+Unlike earlier automation, AI can reach high-skilled jobs
+
+43
+00:01:48,080 --> 00:01:51,470
+The third view comes from the OECD, an international
+
+44
+00:01:51,520 --> 00:01:53,770
+economic policy organisation
+
+45
+00:01:53,820 --> 00:01:56,950
+Its May 2026 measure finds today's AI closest
+
+46
+00:01:57,000 --> 00:01:59,630
+to routine information processing, administrative
+
+47
+00:01:59,680 --> 00:02:02,530
+work and tasks that follow clear rules
+
+48
+00:02:02,580 --> 00:02:04,850
+It is furthest from jobs needing judgement
+
+49
+00:02:04,900 --> 00:02:08,650
+people skills, complex decisions and responsibility
+
+50
+00:02:08,700 --> 00:02:09,790
+One warning
+
+51
+00:02:09,840 --> 00:02:11,810
+These numbers use different methods, so they
+
+52
+00:02:11,860 --> 00:02:13,050
+are not a trend line
+
+53
+00:02:13,100 --> 00:02:15,270
+Read them side by side, never as one story
+
+54
+00:02:15,320 --> 00:02:18,250
+For Gulf employers, that makes the first question
+
+55
+00:02:18,300 --> 00:02:22,630
+practical: which tasks change, not which jobs disappear
+
+56
+00:02:22,680 --> 00:02:24,950
+So if jobs aren't vanishing wholesale, what
+
+57
+00:02:25,000 --> 00:02:26,910
+actually shifts first?
+
+58
+00:02:26,960 --> 00:02:29,430
+Tasks, beginners and first jobs
+
+59
+00:02:29,480 --> 00:02:31,270
+Here's an everyday way to see it
+
+60
+00:02:31,320 --> 00:02:33,750
+Think of a navigation app, like a satnav
+
+61
+00:02:33,800 --> 00:02:36,110
+It changed navigation for every driver
+
+62
+00:02:36,160 --> 00:02:37,290
+That's exposure
+
+63
+00:02:37,340 --> 00:02:39,450
+It makes a new driver nearly as good as a veteran
+
+64
+00:02:39,500 --> 00:02:41,190
+on unfamiliar roads
+
+65
+00:02:41,240 --> 00:02:44,030
+That's augmentation, meaning AI helping a person
+
+66
+00:02:44,080 --> 00:02:45,270
+do the work better
+
+67
+00:02:45,320 --> 00:02:47,930
+For a delivery company, it can remove the need
+
+68
+00:02:47,980 --> 00:02:49,930
+to hire someone just to plan routes
+
+69
+00:02:49,980 --> 00:02:52,710
+That's automation, and it means fewer first jobs
+
+70
+00:02:52,760 --> 00:02:56,350
+But someone still drives, decides and is responsible
+
+71
+00:02:56,400 --> 00:02:57,750
+Now the evidence
+
+72
+00:02:57,800 --> 00:03:01,690
+A study of 5,172 customer-support agents was
+
+73
+00:03:01,740 --> 00:03:05,450
+published in the Quarterly Journal of Economics in 2025
+
+74
+00:03:05,500 --> 00:03:07,890
+The agents were given an AI assistant
+
+75
+00:03:07,940 --> 00:03:10,930
+On average, issues resolved per hour rose by
+
+76
+00:03:10,980 --> 00:03:11,380
+15 per cent
+
+77
+00:03:11,320 --> 00:03:14,650
+The less experienced agents gained most, in
+
+78
+00:03:14,700 --> 00:03:16,550
+both speed and quality
+
+79
+00:03:16,600 --> 00:03:18,770
+The most experienced saw small speed gains
+
+80
+00:03:18,820 --> 00:03:20,890
+and small quality declines
+
+81
+00:03:20,940 --> 00:03:22,910
+That's the satnav for the new driver
+
+82
+00:03:22,960 --> 00:03:25,250
+Anthropic, the company behind the Claude AI
+
+83
+00:03:25,300 --> 00:03:27,890
+assistant, publishes an Economic Index on how
+
+84
+00:03:27,940 --> 00:03:28,810
+people use it
+
+85
+00:03:28,860 --> 00:03:31,250
+Its findings move from report to report
+
+86
+00:03:31,300 --> 00:03:35,050
+Its January 2026 report used data from November 2025
+
+87
+00:03:35,100 --> 00:03:38,470
+There, on the Claude app, augmentation led
+
+88
+00:03:38,520 --> 00:03:41,750
+automation, 52 per cent to 45
+
+89
+00:03:41,800 --> 00:03:44,050
+In the August sample a few months earlier
+
+90
+00:03:44,100 --> 00:03:45,690
+it was the other way round
+
+91
+00:03:45,740 --> 00:03:47,490
+Businesses also connect to Claude through its
+
+92
+00:03:47,540 --> 00:03:50,650
+API, the programming connection that software uses
+
+93
+00:03:50,700 --> 00:03:53,610
+As of the September 2025 report, automation
+
+94
+00:03:53,660 --> 00:03:57,030
+dominated there, at 77 per cent of uses
+
+95
+00:03:57,080 --> 00:03:59,590
+So on Anthropic's data, when companies build
+
+96
+00:03:59,640 --> 00:04:02,470
+AI into their own systems, it tends to do whole
+
+97
+00:04:02,520 --> 00:04:03,910
+tasks, not just help
+
+98
+00:04:03,960 --> 00:04:07,170
+Now the first rung of the career ladder
+
+99
+00:04:07,220 --> 00:04:09,330
+Stanford researchers studied US payroll data
+
+100
+00:04:09,380 --> 00:04:11,530
+up to June 2026
+
+101
+00:04:11,580 --> 00:04:14,910
+They found no evidence of economy-wide job displacement
+
+102
+00:04:14,960 --> 00:04:18,890
+But look at the youngest workers, aged 22 to 25
+
+103
+00:04:18,940 --> 00:04:22,103
+In AI-exposed jobs, their employment is 19
+
+104
+00:04:22,153 --> 00:04:24,760
+per cent lower than if it had kept pace with
+
+105
+00:04:24,810 --> 00:04:26,430
+less-exposed peers
+
+106
+00:04:26,480 --> 00:04:29,210
+Experienced workers show no comparable gap
+
+107
+00:04:29,260 --> 00:04:31,370
+The authors say the gap comes mainly from less
+
+108
+00:04:31,420 --> 00:04:34,210
+hiring of young people, not from layoffs
+
+109
+00:04:34,260 --> 00:04:36,890
+It concentrates where AI replaces tasks rather
+
+110
+00:04:36,940 --> 00:04:38,110
+than helps with them
+
+111
+00:04:38,160 --> 00:04:40,990
+And they call these early descriptive indicators
+
+112
+00:04:41,040 --> 00:04:42,650
+not proof of cause
+
+113
+00:04:42,700 --> 00:04:45,790
+The OECD is also preparing a brief, based on
+
+114
+00:04:45,840 --> 00:04:49,730
+surveys of employers and workers in 14 countries
+
+115
+00:04:49,780 --> 00:04:51,370
+Its summary points the same way
+
+116
+00:04:51,420 --> 00:04:55,110
+It says there is no widespread AI-driven displacement so far
+
+117
+00:04:55,160 --> 00:04:57,210
+But the risk looks larger for early-career
+
+118
+00:04:57,260 --> 00:04:59,050
+and low-skilled workers
+
+119
+00:04:59,100 --> 00:05:01,370
+Finally, a forecast, labelled as one
+
+120
+00:05:01,420 --> 00:05:04,770
+The World Economic Forum's Future of Jobs Report
+
+121
+00:05:04,820 --> 00:05:09,510
+January 2025, surveyed more than 1,000 large employers
+
+122
+00:05:09,560 --> 00:05:12,710
+They project 170 million jobs created this
+
+123
+00:05:12,760 --> 00:05:15,430
+decade, and 92 million displaced
+
+124
+00:05:15,480 --> 00:05:17,930
+That's a net gain of 78 million
+
+125
+00:05:17,980 --> 00:05:21,530
+AI and big data top their list of fastest-growing skills
+
+126
+00:05:21,580 --> 00:05:23,690
+For the Gulf, the first rung is the signal
+
+127
+00:05:23,740 --> 00:05:26,690
+to watch: graduate hiring, more than layoffs
+
+128
+00:05:26,740 --> 00:05:31,610
+And in Qatar, as we'll see, exposure is far from even
+
+129
+00:05:31,660 --> 00:05:35,330
+Now to our region, which starts from very high use
+
+130
+00:05:35,380 --> 00:05:37,750
+Microsoft's AI Economy Institute, a Microsoft
+
+131
+00:05:37,800 --> 00:05:40,390
+research unit, tracks the share of working-age
+
+132
+00:05:40,440 --> 00:05:42,770
+people using generative AI
+
+133
+00:05:42,820 --> 00:05:45,510
+Microsoft's September 2026 report covers the
+
+134
+00:05:45,560 --> 00:05:47,670
+second quarter of 2026
+
+135
+00:05:47,720 --> 00:05:51,290
+The UAE topped the ranking, at 73.3 per cent
+
+136
+00:05:51,340 --> 00:05:54,590
+The global figure was 18.8 per cent
+
+137
+00:05:54,640 --> 00:05:57,870
+Saudi Arabia climbed from 30th to 25th, the
+
+138
+00:05:57,920 --> 00:06:00,310
+largest rise in the rankings
+
+139
+00:06:00,360 --> 00:06:02,650
+Microsoft notes no single measure is perfect
+
+140
+00:06:02,700 --> 00:06:06,170
+PwC, the professional services firm, surveyed
+
+141
+00:06:06,220 --> 00:06:09,490
+1,286 employees across the Middle East
+
+142
+00:06:09,540 --> 00:06:12,290
+The results were published in December 2025
+
+143
+00:06:12,340 --> 00:06:15,290
+75 per cent had used AI tools at work in the
+
+144
+00:06:15,340 --> 00:06:18,470
+past year, against 69 per cent globally
+
+145
+00:06:18,520 --> 00:06:22,050
+And 85 per cent rated job security as very important
+
+146
+00:06:22,100 --> 00:06:25,770
+LinkedIn's UAE report uses data to August 2026
+
+147
+00:06:25,820 --> 00:06:28,637
+It shows four AI-specific roles among the ten
+
+148
+00:06:28,687 --> 00:06:30,130
+fastest-growing occupations
+
+149
+00:06:30,180 --> 00:06:32,250
+And seven of the ten fastest-growing skills
+
+150
+00:06:32,300 --> 00:06:35,430
+members added were operational and compliance skills
+
+151
+00:06:35,480 --> 00:06:37,610
+LinkedIn notes these are self-reported
+
+152
+00:06:37,660 --> 00:06:39,350
+So what does this add up to?
+
+153
+00:06:39,400 --> 00:06:42,930
+Use is already high, and workers care about job security
+
+154
+00:06:42,980 --> 00:06:45,290
+The question here is less whether AI arrives
+
+155
+00:06:45,340 --> 00:06:47,570
+and more which tasks it reshapes
+
+156
+00:06:47,620 --> 00:06:50,670
+And in government, Qatar's communications and
+
+157
+00:06:50,720 --> 00:06:55,110
+IT ministry, MCIT, ran a programme for Copilot
+
+158
+00:06:55,160 --> 00:06:57,170
+Microsoft's AI assistant for office work
+
+159
+00:06:57,220 --> 00:07:00,790
+It covered nine government and semi-government entities
+
+160
+00:07:00,840 --> 00:07:03,870
+As of December 2025, the ministry reported
+
+161
+00:07:03,920 --> 00:07:05,810
+a 62 per cent adoption rate
+
+162
+00:07:05,860 --> 00:07:09,870
+It also reported more than 240,000 working hours saved
+
+163
+00:07:09,920 --> 00:07:11,670
+Those are the ministry's own figures
+
+164
+00:07:11,720 --> 00:07:13,830
+Here's the Gulf twist: who is most exposed
+
+165
+00:07:13,880 --> 00:07:17,170
+An IMF staff paper on Qatar, published in March
+
+166
+00:07:17,220 --> 00:07:20,370
+2025, used 2023 data
+
+167
+00:07:20,420 --> 00:07:23,010
+It found about 37 per cent of Qatar's labour
+
+168
+00:07:23,060 --> 00:07:25,350
+force in AI-exposed jobs
+
+169
+00:07:25,400 --> 00:07:28,810
+The good news: more than 75 per cent of high-exposure
+
+170
+00:07:28,860 --> 00:07:31,390
+jobs also have high complementarity
+
+171
+00:07:31,440 --> 00:07:34,410
+That means AI is more likely to help than replace
+
+172
+00:07:34,460 --> 00:07:36,650
+But the split is striking
+
+173
+00:07:36,700 --> 00:07:39,350
+Most Qatari nationals have AI-exposed jobs
+
+174
+00:07:39,400 --> 00:07:41,670
+For non-Qatari workers, it is about a third
+
+175
+00:07:41,720 --> 00:07:45,190
+The reason, the IMF says, is that nationals
+
+176
+00:07:45,240 --> 00:07:47,890
+are concentrated in public-sector office roles
+
+177
+00:07:47,940 --> 00:07:50,837
+Of the high-exposure jobs nationals hold, 35
+
+178
+00:07:50,887 --> 00:07:52,850
+per cent are at risk of replacement
+
+179
+00:07:52,900 --> 00:07:55,090
+Those are mainly clerical support roles
+
+180
+00:07:55,140 --> 00:07:58,070
+IMF staff suggest upskilling, help moving from
+
+181
+00:07:58,120 --> 00:08:01,430
+public to private jobs, and targeted safety nets
+
+182
+00:08:01,480 --> 00:08:04,850
+In Saudi Arabia, His Excellency Ahmad Al-Rajhi
+
+183
+00:08:04,900 --> 00:08:07,470
+Minister of Human Resources and Social Development
+
+184
+00:08:07,520 --> 00:08:09,310
+spoke in January 2026
+
+185
+00:08:09,360 --> 00:08:13,010
+He said to expect growth in roles like AI specialists
+
+186
+00:08:13,060 --> 00:08:15,030
+and data analysts
+
+187
+00:08:15,080 --> 00:08:17,350
+Roles such as data entry and administrative
+
+188
+00:08:17,400 --> 00:08:19,830
+assistants, he said, may decline
+
+189
+00:08:19,880 --> 00:08:22,730
+And in Oman, the transport, communications
+
+190
+00:08:22,780 --> 00:08:26,270
+and IT ministry gave a figure for mid-2026
+
+191
+00:08:26,320 --> 00:08:29,130
+Omanis held about 72 per cent of technical
+
+192
+00:08:29,180 --> 00:08:31,790
+specialist and leadership roles in technology
+
+193
+00:08:31,840 --> 00:08:34,090
+This is analysis, not a verdict
+
+194
+00:08:34,140 --> 00:08:36,250
+But it tells us where reskilling matters most
+
+195
+00:08:36,300 --> 00:08:40,630
+Which brings us to the region's answer: skilling at scale
+
+196
+00:08:40,680 --> 00:08:42,350
+Saudi Arabia's SAMAI programme launched in
+
+197
+00:08:42,400 --> 00:08:44,190
+September 2024
+
+198
+00:08:44,240 --> 00:08:48,700
+By November 2025, it passed one million trained citizens
+
+199
+00:08:48,750 --> 00:08:52,310
+SDAIA, the Saudi data and AI authority, said
+
+200
+00:08:52,360 --> 00:08:54,920
+that was nine per cent of the working-age population
+
+201
+00:08:54,970 --> 00:08:58,970
+SDAIA's president gave a newer count in September 2026
+
+202
+00:08:59,020 --> 00:09:01,650
+More than 1.2 million had graduated
+
+203
+00:09:01,700 --> 00:09:04,690
+A second phase, SAMAI 2, had also launched
+
+204
+00:09:04,740 --> 00:09:07,770
+The Saudi HR ministry runs a programme called
+
+205
+00:09:07,820 --> 00:09:09,590
+the Skills Accelerator
+
+206
+00:09:09,640 --> 00:09:13,917
+As of October 2026, it reports more than 44,000
+
+207
+00:09:13,967 --> 00:09:17,030
+private-sector workers enrolled in AI skills training
+
+208
+00:09:17,080 --> 00:09:20,810
+Dubai's One Million Prompters launched in May 2024
+
+209
+00:09:20,860 --> 00:09:23,190
+The goal is one million people trained in prompt
+
+210
+00:09:23,240 --> 00:09:25,210
+engineering, over three years
+
+211
+00:09:25,260 --> 00:09:26,990
+Prompt engineering means writing instructions
+
+212
+00:09:27,040 --> 00:09:28,630
+that get good results from AI
+
+213
+00:09:28,680 --> 00:09:32,230
+According to The National, a UAE newspaper
+
+214
+00:09:32,280 --> 00:09:35,930
+from the 2025 to 2026 school year, UAE public
+
+215
+00:09:35,980 --> 00:09:40,050
+schools teach AI, from kindergarten to grade 12
+
+216
+00:09:40,100 --> 00:09:42,970
+Qatar's MCIT and Google Cloud, Google's cloud
+
+217
+00:09:43,020 --> 00:09:46,090
+computing arm, plan more than 50,000 training
+
+218
+00:09:46,140 --> 00:09:48,010
+seats by 2030
+
+219
+00:09:48,060 --> 00:09:50,650
+Bahrain's Labour Fund, Tamkeen, has the same
+
+220
+00:09:50,700 --> 00:09:54,190
+goal for Bahrainis: 50,000 trained in AI by 2030
+
+221
+00:09:54,240 --> 00:09:56,970
+And Oman's Makeen training initiative trained
+
+222
+00:09:57,020 --> 00:09:59,270
+more than 11,000 Omanis
+
+223
+00:09:59,320 --> 00:10:02,650
+That was between 2021 and 2025
+
+224
+00:10:02,700 --> 00:10:04,510
+Here's where I share my own view
+
+225
+00:10:04,560 --> 00:10:07,030
+This next part is my personal view
+
+226
+00:10:07,080 --> 00:10:09,350
+I'll admit I feel proud watching these programmes
+
+227
+00:10:09,400 --> 00:10:12,270
+because I've seen how much talent this region has
+
+228
+00:10:12,320 --> 00:10:15,490
+But seats filled are not the same as jobs changed
+
+229
+00:10:15,540 --> 00:10:17,650
+So if I were running a workforce plan, I'd
+
+230
+00:10:17,700 --> 00:10:19,650
+start with two questions about a company's roles
+
+231
+00:10:19,700 --> 00:10:23,050
+Which tasks are highly exposed, with little
+
+232
+00:10:23,100 --> 00:10:24,770
+room for AI to help?
+
+233
+00:10:24,820 --> 00:10:26,850
+And where do its entry-level roles sit, because
+
+234
+00:10:26,900 --> 00:10:28,790
+that's where the first rung moves?
+
+235
+00:10:28,840 --> 00:10:31,170
+Then I'd ask two questions about its training
+
+236
+00:10:31,220 --> 00:10:34,110
+Is it measuring outcomes, or only seats?
+
+237
+00:10:34,160 --> 00:10:36,110
+And how do the national programmes map to its
+
+238
+00:10:36,160 --> 00:10:37,490
+own hiring plans?
+
+239
+00:10:37,540 --> 00:10:40,890
+One large study found AI helps beginners most
+
+240
+00:10:40,940 --> 00:10:43,070
+So the question I keep asking is this: will
+
+241
+00:10:43,120 --> 00:10:46,530
+companies use that to hire more young people, or fewer?
+
+242
+00:10:46,580 --> 00:10:47,350
+Three things to remember
+
+243
+00:10:47,400 --> 00:10:50,730
+One: exposed does not mean replaced
+
+244
+00:10:50,780 --> 00:10:54,490
+The ILO, IMF and OECD measure different things
+
+245
+00:10:54,540 --> 00:10:56,790
+and all point to changed tasks first
+
+246
+00:10:56,840 --> 00:10:59,710
+Two: the early signal is at the first rung
+
+247
+00:10:59,760 --> 00:11:03,250
+In one large study, beginners gained most from AI help
+
+248
+00:11:03,300 --> 00:11:05,770
+Yet US data points to less hiring of young
+
+249
+00:11:05,820 --> 00:11:07,770
+workers in exposed jobs
+
+250
+00:11:07,820 --> 00:11:10,870
+Three: the Gulf starts from very high adoption
+
+251
+00:11:10,920 --> 00:11:13,490
+and in Qatar's case, nationals are far more
+
+252
+00:11:13,540 --> 00:11:16,090
+likely than other workers to hold exposed office jobs
+
+253
+00:11:16,140 --> 00:11:18,790
+That makes skilling, measured by outcomes
+
+254
+00:11:18,840 --> 00:11:20,330
+the first lever
+
+255
+00:11:20,380 --> 00:11:22,150
+And here's what isn't known yet
+
+256
+00:11:22,200 --> 00:11:24,290
+When Gulf payroll data on young workers in
+
+257
+00:11:24,340 --> 00:11:27,470
+exposed jobs is published, will it look like the US?
+
+258
+00:11:27,520 --> 00:11:31,010
+Or will high adoption and mass skilling change the story?
+
+259
+00:11:31,060 --> 00:11:33,830
+In the next episode, we start the AI Explained
+
+260
+00:11:33,880 --> 00:11:36,810
+series: the terms behind the headlines, the
+
+261
+00:11:36,860 --> 00:11:39,930
+words you keep hearing, explained plainly
+
+262
+00:11:39,980 --> 00:11:42,610
+If this helped, please like the video, then
+
+263
+00:11:42,660 --> 00:11:44,590
+subscribe and tell me in the comments what
+
+264
+00:11:44,640 --> 00:11:45,690
+you're seeing in your organisation

@@ -1,0 +1,1783 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 0.0,
+  "end": 4.28,
+  "seconds": 4.28,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "The first jobs AI changes aren't the ones in the headlines"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young graduates starting their first office job",
+  "start": 4.28,
+  "end": 9.91,
+  "seconds": 5.63,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "The evidence points to the first rung of the career ladder, and in Qatar, to nationals' office desks"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young graduates starting their first office job",
+  "start": 9.91,
+  "end": 15.54,
+  "seconds": 5.63,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "By the end, you'll know what's exposed, what changes first, and what isn't known yet"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server racks in a data centre, blue light",
+  "start": 15.54,
+  "end": 27.74,
+  "seconds": 12.2,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa First, what the word \"exposed\" really means"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office worker using AI software to draft a report",
+  "start": 27.74,
+  "end": 32.31,
+  "seconds": 4.57,
+  "notes": [
+   "split: long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "7216f4d8f981233847303eb3.mp4",
+  "line": "When researchers say a job is exposed to AI they mean some of its tasks could be done"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office worker using AI software to draft a report",
+  "start": 32.31,
+  "end": 36.88,
+  "seconds": 4.57,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "895321ec5a9a742909cc62ab.mp4",
+  "line": "or helped, by AI It does not mean the job disappears"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "economists reviewing research papers at a desk",
+  "start": 36.88,
+  "end": 40.48,
+  "seconds": 3.6,
+  "notes": [],
+  "asset": "shot_006_stock.mp4",
+  "line": "Three international bodies have measured this each in its own way"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "ILO headquarters building in Geneva",
+  "start": 40.48,
+  "end": 49.18,
+  "seconds": 8.7,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a2a4dc4500a473d21d14321e.mp4",
+  "line": "The first is the ILO, the International Labour Organization With NASK, a Polish research body, it published an index in May 2025"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "nearly 30,000 work tasks | scored in the ILO–NASK index",
+  "start": 49.18,
+  "end": 52.18,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "97ba09d47240f3292045182d.mp4",
+  "line": "It scored nearly 30,000 work tasks"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI writing text and code on a computer screen",
+  "start": 52.18,
+  "end": 58.4,
+  "seconds": 6.22,
+  "notes": [],
+  "asset": "shot_009_stock.mp4",
+  "line": "It looked at generative AI, meaning systems that produce text, images or code on request"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "25 per cent | of global employment potentially exposed",
+  "start": 58.4,
+  "end": 63.78,
+  "seconds": 5.38,
+  "notes": [],
+  "asset": "d4cf848aa9972d21d91a030b.mp4",
+  "line": "The finding: 25 per cent of global employment sits in jobs potentially exposed"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "34 per cent | in high-income countries",
+  "start": 63.78,
+  "end": 67.38,
+  "seconds": 3.6,
+  "notes": [],
+  "asset": "0934c4ea26101f832c880feb.mp4",
+  "line": "In high-income countries, the share rises to 34 per cent"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "clerical staff filing paperwork in an office",
+  "start": 67.38,
+  "end": 75.06,
+  "seconds": 7.68,
+  "notes": [],
+  "asset": "shot_012_stock.mp4",
+  "line": "Clerical jobs face the highest exposure of all But the ILO stresses this is potential exposure not actual job losses"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employee learning new software with a colleague",
+  "start": 75.06,
+  "end": 78.88,
+  "seconds": 3.82,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "47fd6544327902254729c468.mp4",
+  "line": "It says transformation, not replacement, is the most likely outcome"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IMF headquarters building in Washington",
+  "start": 78.88,
+  "end": 84.54,
+  "seconds": 5.66,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a3e510c2f407274e607a0adc.mp4",
+  "line": "The International Monetary Fund, or IMF, looked at AI more broadly"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "almost 40 per cent | of global employment exposed to AI",
+  "start": 84.54,
+  "end": 90.88,
+  "seconds": 6.34,
+  "notes": [],
+  "asset": "6bd13f04ed9970a26dcb88f9.mp4",
+  "line": "In January 2024, its staff estimated that almost 40 per cent of global employment is exposed"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 60 per cent | in advanced economies",
+  "start": 90.88,
+  "end": 93.98,
+  "seconds": 3.1,
+  "notes": [],
+  "asset": "a73bed4676c62d3ea5e004c2.mp4",
+  "line": "In advanced economies, the figure is about 60 per cent"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professional working faster with an AI assistant on a laptop",
+  "start": 93.98,
+  "end": 97.4,
+  "seconds": 3.42,
+  "notes": [],
+  "asset": "shot_017_stock.mp4",
+  "line": "Roughly half of those jobs may benefit from AI"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "automated software processing forms on a computer",
+  "start": 97.4,
+  "end": 102.64,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "shot_018_stock.mp4",
+  "line": "For the other half, AI may take over key tasks which could lower demand for workers"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lawyers and engineers working at computers in a modern office",
+  "start": 102.64,
+  "end": 108.08,
+  "seconds": 5.44,
+  "notes": [],
+  "asset": "shot_019_stock.mp4",
+  "line": "The IMF adds something new Unlike earlier automation, AI can reach high-skilled jobs"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "OECD headquarters building in Paris",
+  "start": 108.08,
+  "end": 113.82,
+  "seconds": 5.74,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "91e76aae832072b7251366b3.mp4",
+  "line": "The third view comes from the OECD, an international economic policy organisation"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "administrative assistant processing invoices on a computer",
+  "start": 113.82,
+  "end": 122.58,
+  "seconds": 8.76,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "baba858a1cbfbc8936db75ab.mp4",
+  "line": "Its May 2026 measure finds today's AI closest to routine information processing, administrative work and tasks that follow clear rules"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "manager making a decision with a team in a meeting",
+  "start": 122.58,
+  "end": 128.7,
+  "seconds": 6.12,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "97353c710153295841231293.mp4",
+  "line": "It is furthest from jobs needing judgement people skills, complex decisions and responsibility"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Different methods, not a trend line",
+  "start": 128.7,
+  "end": 135.32,
+  "seconds": 6.62,
+  "notes": [
+   "absorbed a 2.2s visual shot"
+  ],
+  "asset": "4fc33b42abf537f405292fa9.mp4",
+  "line": "One warning These numbers use different methods, so they are not a trend line Read them side by side, never as one story"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "HR managers planning roles in a Dubai office",
+  "start": 135.32,
+  "end": 142.68,
+  "seconds": 7.36,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "df6ba3ad9fd38ef0ed89a123.mp4",
+  "line": "For Gulf employers, that makes the first question practical: which tasks change, not which jobs disappear"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office workers at computers in Dubai",
+  "start": 142.68,
+  "end": 148.24,
+  "seconds": 5.56,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "9a9c3bfd03297babd678ef3a.mp4",
+  "line": "So if jobs aren't vanishing wholesale, what actually shifts first? Tasks, beginners and first jobs"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office workers at computers in Dubai",
+  "start": 148.24,
+  "end": 153.8,
+  "seconds": 5.56,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9a9c3bfd03297babd678ef3a.mp4",
+  "line": "Here's an everyday way to see it Think of a navigation app, like a satnav"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Exposure",
+  "start": 153.8,
+  "end": 157.34,
+  "seconds": 3.54,
+  "notes": [],
+  "asset": "34d28c877a444acee920ebc0.mp4",
+  "line": "It changed navigation for every driver That's exposure"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Augmentation",
+  "start": 157.34,
+  "end": 165.32,
+  "seconds": 7.98,
+  "notes": [],
+  "asset": "6332294624cd39ee6e579ca8.mp4",
+  "line": "It makes a new driver nearly as good as a veteran on unfamiliar roads That's augmentation, meaning AI helping a person do the work better"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Automation",
+  "start": 165.32,
+  "end": 171.56,
+  "seconds": 6.24,
+  "notes": [
+   "absorbed a 1.4s visual shot",
+   "split: long visual"
+  ],
+  "asset": "ae2633b33aaed66b35320e85.mp4",
+  "line": "For a delivery company, it can remove the need to hire someone just to plan routes That's automation, and it means fewer first jobs"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Automation",
+  "start": 171.56,
+  "end": 177.8,
+  "seconds": 6.24,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "ae2633b33aaed66b35320e85.mp4",
+  "line": "But someone still drives, decides and is responsible Now the evidence"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "aa45379979",
+  "start": 177.8,
+  "end": 182.87,
+  "seconds": 5.07,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "split: long visual"
+  ],
+  "asset": "e41bbf57294bccec69a46c48.mp4",
+  "line": "A study of 5,172 customer-support agents was"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "aa45379979",
+  "start": 182.87,
+  "end": 187.94,
+  "seconds": 5.07,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "e41bbf57294bccec69a46c48.mp4",
+  "line": "published in the Quarterly Journal of Economics in 2025 The agents were given an AI assistant"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "15 per cent | more issues resolved per hour",
+  "start": 187.94,
+  "end": 191.32,
+  "seconds": 3.38,
+  "notes": [],
+  "asset": "0cd87548eca523529eabca44.mp4",
+  "line": "On average, issues resolved per hour rose by 15 per cent"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "new support agent helped by AI suggestions on screen",
+  "start": 191.32,
+  "end": 196.6,
+  "seconds": 5.28,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "9e1cd3f49ea1d312c48997ee.mp4",
+  "line": "The less experienced agents gained most, in both speed and quality"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "senior customer service agent on a call at a desk",
+  "start": 196.6,
+  "end": 202.96,
+  "seconds": 6.36,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "c746583ad9c1f0a471fc6053.mp4",
+  "line": "The most experienced saw small speed gains and small quality declines That's the satnav for the new driver"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a731ee404e",
+  "start": 202.96,
+  "end": 211.3,
+  "seconds": 8.34,
+  "notes": [
+   "absorbed a 2.4s visual shot"
+  ],
+  "asset": "b8d92f8bf2d38aeb48aaa610.mp4",
+  "line": "Anthropic, the company behind the Claude AI assistant, publishes an Economic Index on how people use it Its findings move from report to report"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "e2f6ab6171",
+  "start": 211.3,
+  "end": 215.1,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "caa7112bec7d188cf79b67da.mp4",
+  "line": "Its January 2026 report used data from November 2025"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "52 per cent to 45 | augmentation vs automation on the Claude app",
+  "start": 215.1,
+  "end": 220.42,
+  "seconds": 5.32,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "0487b5d02dd4ac9663b82b32.mp4",
+  "line": "There, on the Claude app, augmentation led automation, 52 per cent to 45"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "52 per cent to 45 | augmentation vs automation on the Claude app",
+  "start": 220.42,
+  "end": 225.74,
+  "seconds": 5.32,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0487b5d02dd4ac9663b82b32.mp4",
+  "line": "In the August sample a few months earlier it was the other way round"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "developer connecting software to an API on screen",
+  "start": 225.74,
+  "end": 230.7,
+  "seconds": 4.96,
+  "notes": [],
+  "asset": "shot_040_stock.mp4",
+  "line": "Businesses also connect to Claude through its API, the programming connection that software uses"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "77 per cent | of API uses were automation",
+  "start": 230.7,
+  "end": 237.08,
+  "seconds": 6.38,
+  "notes": [],
+  "asset": "b034043ff46ffac50e159bcd.mp4",
+  "line": "As of the September 2025 report, automation dominated there, at 77 per cent of uses"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "company software running automated tasks in a server room",
+  "start": 237.08,
+  "end": 243.96,
+  "seconds": 6.88,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "347fe4bbe09a7e2b31e38945.mp4",
+  "line": "So on Anthropic's data, when companies build AI into their own systems, it tends to do whole tasks, not just help"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The first rung of the career ladder",
+  "start": 243.96,
+  "end": 247.22,
+  "seconds": 3.26,
+  "notes": [],
+  "asset": "4675fe54704eee4f6b904cf1.mp4",
+  "line": "Now the first rung of the career ladder"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "payroll records reviewed on a computer",
+  "start": 247.22,
+  "end": 254.96,
+  "seconds": 7.74,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "044635152692cb5a22cae3c7.mp4",
+  "line": "Stanford researchers studied US payroll data up to June 2026 They found no evidence of economy-wide job displacement"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young employees aged in their twenties at office desks",
+  "start": 254.96,
+  "end": 258.94,
+  "seconds": 3.98,
+  "notes": [],
+  "asset": "shot_045_stock.mp4",
+  "line": "But look at the youngest workers, aged 22 to 25"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "19 per cent | lower employment, ages 22 to 25, AI-exposed jobs",
+  "start": 258.94,
+  "end": 264.1,
+  "seconds": 5.16,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "split: long visual"
+  ],
+  "asset": "44ea4d85d54202f1f1126f1e.mp4",
+  "line": "In AI-exposed jobs, their employment is 19 per cent lower than if it had kept pace with"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "19 per cent | lower employment, ages 22 to 25, AI-exposed jobs",
+  "start": 264.1,
+  "end": 269.26,
+  "seconds": 5.16,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "44ea4d85d54202f1f1126f1e.mp4",
+  "line": "less-exposed peers Experienced workers show no comparable gap"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "job applicants waiting for interviews",
+  "start": 269.26,
+  "end": 274.26,
+  "seconds": 5.0,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "e0ba0ee8658d3190430b9e36.mp4",
+  "line": "The authors say the gap comes mainly from less hiring of young people, not from layoffs"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "software automatically completing data entry tasks",
+  "start": 274.26,
+  "end": 278.16,
+  "seconds": 3.9,
+  "notes": [],
+  "asset": "shot_049_stock.mp4",
+  "line": "It concentrates where AI replaces tasks rather than helps with them"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Early indicators, not proof",
+  "start": 278.16,
+  "end": 282.7,
+  "seconds": 4.54,
+  "notes": [],
+  "asset": "86bbc1f31552833027374255.mp4",
+  "line": "And they call these early descriptive indicators not proof of cause"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employer interviewing a worker for a survey",
+  "start": 282.7,
+  "end": 288.93,
+  "seconds": 6.23,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "a4aac0435cffae6d36eaf484.mp4",
+  "line": "The OECD is also preparing a brief, based on surveys of employers and workers in 14 countries"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employer interviewing a worker for a survey",
+  "start": 288.93,
+  "end": 295.16,
+  "seconds": 6.23,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "a4aac0435cffae6d36eaf484.mp4",
+  "line": "Its summary points the same way It says there is no widespread AI-driven displacement so far"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "junior trainee learning on the job in an office",
+  "start": 295.16,
+  "end": 299.1,
+  "seconds": 3.94,
+  "notes": [],
+  "asset": "shot_053_stock.mp4",
+  "line": "But the risk looks larger for early-career and low-skilled workers"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A forecast, labelled as one",
+  "start": 299.1,
+  "end": 302.1,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "2097c0e01bb2593554afeafd.mp4",
+  "line": "Finally, a forecast, labelled as one"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "large company executives at a conference table",
+  "start": 302.1,
+  "end": 309.56,
+  "seconds": 7.46,
+  "notes": [],
+  "asset": "shot_055_stock.mp4",
+  "line": "The World Economic Forum's Future of Jobs Report January 2025, surveyed more than 1,000 large employers"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "170 million | jobs created this decade, projected",
+  "start": 309.56,
+  "end": 312.56,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "f93d021d019d2770d0fe42ca.mp4",
+  "line": "They project 170 million jobs created this"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "92 million | jobs displaced, projected",
+  "start": 312.56,
+  "end": 315.48,
+  "seconds": 2.92,
+  "notes": [],
+  "asset": "8bbe887258bdc8ad211d4e88.mp4",
+  "line": "decade, and 92 million displaced"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "78 million | net gain, projected",
+  "start": 315.48,
+  "end": 318.48,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "403356e26c825da43a5a3232.mp4",
+  "line": "That's a net gain of 78 million"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data scientist working with big data on multiple monitors",
+  "start": 318.48,
+  "end": 321.58,
+  "seconds": 3.1,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "d470d7d477fd7850bd369380.mp4",
+  "line": "AI and big data top their list of fastest-growing skills"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "university graduates at a job fair in Dubai",
+  "start": 321.58,
+  "end": 326.74,
+  "seconds": 5.16,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "eb47310ceb7dff7d81a77f59.mp4",
+  "line": "For the Gulf, the first rung is the signal to watch: graduate hiring, more than layoffs"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Doha West Bay towers",
+  "start": 326.74,
+  "end": 331.66,
+  "seconds": 4.92,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "3d26b653c4f2b484c55b58b2.mp4",
+  "line": "And in Qatar, as we'll see, exposure is far from even"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai business district aerial view",
+  "start": 331.66,
+  "end": 335.38,
+  "seconds": 3.72,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e7d9a113674157760e5fdc8c.mp4",
+  "line": "Now to our region, which starts from very high use"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4fd83dd222",
+  "start": 335.38,
+  "end": 342.82,
+  "seconds": 7.44,
+  "notes": [],
+  "asset": "478db5828c941c423b3ced6e.mp4",
+  "line": "Microsoft's AI Economy Institute, a Microsoft research unit, tracks the share of working-age people using generative AI"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "UAE professionals using AI tools on laptops",
+  "start": 342.82,
+  "end": 347.72,
+  "seconds": 4.9,
+  "notes": [],
+  "asset": "shot_064_stock.mp4",
+  "line": "Microsoft's September 2026 report covers the second quarter of 2026"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "73.3 per cent | working-age people using generative AI, UAE",
+  "start": 347.72,
+  "end": 351.34,
+  "seconds": 3.62,
+  "notes": [],
+  "asset": "24d5cee9a44613470422174b.mp4",
+  "line": "The UAE topped the ranking, at 73.3 per cent"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "18.8 per cent | global figure",
+  "start": 351.34,
+  "end": 354.64,
+  "seconds": 3.3,
+  "notes": [],
+  "asset": "2848f17513fbafbd53039b8b.mp4",
+  "line": "The global figure was 18.8 per cent"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh King Abdullah Financial District towers",
+  "start": 354.64,
+  "end": 362.7,
+  "seconds": 8.06,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "800a6c469aa9f86db2f9dfd8.mp4",
+  "line": "Saudi Arabia climbed from 30th to 25th, the largest rise in the rankings Microsoft notes no single measure is perfect"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "consultants interviewing employees in a Gulf office",
+  "start": 362.7,
+  "end": 367.52,
+  "seconds": 4.82,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "7eb9039f635b7cf92be7b567.mp4",
+  "line": "PwC, the professional services firm, surveyed"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "consultants interviewing employees in a Gulf office",
+  "start": 367.52,
+  "end": 372.34,
+  "seconds": 4.82,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "7eb9039f635b7cf92be7b567.mp4",
+  "line": "1,286 employees across the Middle East The results were published in December 2025"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "75 per cent | Middle East employees who used AI at work",
+  "start": 372.34,
+  "end": 378.52,
+  "seconds": 6.18,
+  "notes": [],
+  "asset": "692b2a5369762909c7bc0482.mp4",
+  "line": "75 per cent had used AI tools at work in the past year, against 69 per cent globally"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "85 per cent | rated job security as very important",
+  "start": 378.52,
+  "end": 382.1,
+  "seconds": 3.58,
+  "notes": [],
+  "asset": "725ba2cb9758262273b75f9c.mp4",
+  "line": "And 85 per cent rated job security as very important"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professional updating a career profile on a laptop",
+  "start": 382.1,
+  "end": 385.82,
+  "seconds": 3.72,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "3806938a69cbcebfde5134d6.mp4",
+  "line": "LinkedIn's UAE report uses data to August 2026"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI engineers working at a tech company office",
+  "start": 385.82,
+  "end": 390.18,
+  "seconds": 4.36,
+  "notes": [],
+  "asset": "shot_073_stock.mp4",
+  "line": "It shows four AI-specific roles among the ten fastest-growing occupations"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "compliance officer working through operational checklists",
+  "start": 390.18,
+  "end": 397.66,
+  "seconds": 7.48,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "d39cc41570224d84fb1d8e7e.mp4",
+  "line": "And seven of the ten fastest-growing skills members added were operational and compliance skills LinkedIn notes these are self-reported"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "busy Dubai office with staff at computers",
+  "start": 397.66,
+  "end": 402.98,
+  "seconds": 5.32,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "f3d89693d3bd78e25eb40ffe.mp4",
+  "line": "So what does this add up to? Use is already high, and workers care about job security"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team redesigning workflows on a whiteboard",
+  "start": 402.98,
+  "end": 407.62,
+  "seconds": 4.64,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "4254859cfac743e6868a4c81.mp4",
+  "line": "The question here is less whether AI arrives and more which tasks it reshapes"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "586ffb43ef",
+  "start": 407.62,
+  "end": 412.42,
+  "seconds": 4.8,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "97f9f301216407e9dcb1c842.mp4",
+  "line": "And in government, Qatar's communications and"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "586ffb43ef",
+  "start": 412.42,
+  "end": 417.22,
+  "seconds": 4.8,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "97f9f301216407e9dcb1c842.mp4",
+  "line": "IT ministry, MCIT, ran a programme for Copilot Microsoft's AI assistant for office work"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government staff using an AI assistant in office documents",
+  "start": 417.22,
+  "end": 420.84,
+  "seconds": 3.62,
+  "notes": [],
+  "asset": "shot_079_stock.mp4",
+  "line": "It covered nine government and semi-government entities"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "62 per cent | Copilot adoption rate, December 2025",
+  "start": 420.84,
+  "end": 425.86,
+  "seconds": 5.02,
+  "notes": [],
+  "asset": "bdc8d78e54f9d6cc50c44908.mp4",
+  "line": "As of December 2025, the ministry reported a 62 per cent adoption rate"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 240,000 | working hours saved, ministry figures",
+  "start": 425.86,
+  "end": 433.88,
+  "seconds": 8.02,
+  "notes": [
+   "absorbed a 2.2s visual shot"
+  ],
+  "asset": "f3fe00b185fc5f66b805a48e.mp4",
+  "line": "It also reported more than 240,000 working hours saved Those are the ministry's own figures Here's the Gulf twist: who is most exposed"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "economist reading a country report on Qatar",
+  "start": 433.88,
+  "end": 440.42,
+  "seconds": 6.54,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "e242ea5bc7233dee98e96b5f.mp4",
+  "line": "An IMF staff paper on Qatar, published in March 2025, used 2023 data"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 37 per cent | of Qatar's labour force in AI-exposed jobs",
+  "start": 440.42,
+  "end": 445.4,
+  "seconds": 4.98,
+  "notes": [],
+  "asset": "560f45a61759ff9e1a4a3b3a.mp4",
+  "line": "It found about 37 per cent of Qatar's labour force in AI-exposed jobs"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 75 per cent | of high-exposure jobs have high complementarity",
+  "start": 445.4,
+  "end": 451.44,
+  "seconds": 6.04,
+  "notes": [],
+  "asset": "9ca0553961a23739e6b7819b.mp4",
+  "line": "The good news: more than 75 per cent of high-exposure jobs also have high complementarity"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI assistant helping an office worker complete a task",
+  "start": 451.44,
+  "end": 456.58,
+  "seconds": 5.14,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "absorbed a 2.3s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9a2917cdfa85cdabcca2176f.mp4",
+  "line": "That means AI is more likely to help than replace But the split is striking"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI assistant helping an office worker complete a task",
+  "start": 456.58,
+  "end": 461.72,
+  "seconds": 5.14,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9a2917cdfa85cdabcca2176f.mp4",
+  "line": "Most Qatari nationals have AI-exposed jobs For non-Qatari workers, it is about a third"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "public sector employees in a ministry office",
+  "start": 461.72,
+  "end": 467.94,
+  "seconds": 6.22,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e3ab1811153ca961ca144e49.mp4",
+  "line": "The reason, the IMF says, is that nationals are concentrated in public-sector office roles"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "35 per cent | of nationals' high-exposure jobs at risk of replacement",
+  "start": 467.94,
+  "end": 475.14,
+  "seconds": 7.2,
+  "notes": [
+   "absorbed a 2.2s visual shot"
+  ],
+  "asset": "f6b9df13aad274e54ca381bd.mp4",
+  "line": "Of the high-exposure jobs nationals hold, 35 per cent are at risk of replacement Those are mainly clerical support roles"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "adult employees in a reskilling workshop",
+  "start": 475.14,
+  "end": 481.48,
+  "seconds": 6.34,
+  "notes": [],
+  "asset": "shot_089_stock.mp4",
+  "line": "IMF staff suggest upskilling, help moving from public to private jobs, and targeted safety nets"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "c05e029ae6",
+  "start": 481.48,
+  "end": 489.36,
+  "seconds": 7.88,
+  "notes": [],
+  "asset": "a4d9b1083d63c117bd7887a9.mp4",
+  "line": "In Saudi Arabia, His Excellency Ahmad Al-Rajhi Minister of Human Resources and Social Development spoke in January 2026"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data analysts working with AI models on computers",
+  "start": 489.36,
+  "end": 495.08,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "shot_091_stock.mp4",
+  "line": "He said to expect growth in roles like AI specialists and data analysts"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data entry clerk typing at an office desk",
+  "start": 495.08,
+  "end": 499.88,
+  "seconds": 4.8,
+  "notes": [],
+  "asset": "shot_092_stock.mp4",
+  "line": "Roles such as data entry and administrative assistants, he said, may decline"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Muscat city view with modern buildings",
+  "start": 499.88,
+  "end": 506.32,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "shot_093_stock.mp4",
+  "line": "And in Oman, the transport, communications and IT ministry gave a figure for mid-2026"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 72 per cent | of technical, specialist and leadership tech roles held by Omanis",
+  "start": 506.32,
+  "end": 511.31,
+  "seconds": 4.99,
+  "notes": [
+   "absorbed a 2.2s visual shot",
+   "split: long visual"
+  ],
+  "asset": "1a63c9ebf9e9cc0a5a1fd7d9.mp4",
+  "line": "Omanis held about 72 per cent of technical specialist and leadership roles in technology"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 72 per cent | of technical, specialist and leadership tech roles held by Omanis",
+  "start": 511.31,
+  "end": 516.3,
+  "seconds": 4.99,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "1a63c9ebf9e9cc0a5a1fd7d9.mp4",
+  "line": "This is analysis, not a verdict But it tells us where reskilling matters most"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "large AI training class with laptops",
+  "start": 516.3,
+  "end": 520.68,
+  "seconds": 4.38,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "5bb218c176dcd76d70cc69dd.mp4",
+  "line": "Which brings us to the region's answer: skilling at scale"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Saudi students learning AI in a computer lab",
+  "start": 520.68,
+  "end": 524.24,
+  "seconds": 3.56,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "de8b234d41a19d4c4f3618cb.mp4",
+  "line": "Saudi Arabia's SAMAI programme launched in September 2024"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f47e363ee6",
+  "start": 524.24,
+  "end": 528.75,
+  "seconds": 4.51,
+  "notes": [],
+  "asset": "e3417386b3ea389a5f13d7e5.mp4",
+  "line": "By November 2025, it passed one million trained citizens"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "nine per cent | of the working-age population, per SDAIA",
+  "start": 528.75,
+  "end": 534.97,
+  "seconds": 6.22,
+  "notes": [],
+  "asset": "395c833f6c26fe6e06281439.mp4",
+  "line": "SDAIA, the Saudi data and AI authority, said that was nine per cent of the working-age population"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8cebbbfc5d",
+  "start": 534.97,
+  "end": 539.02,
+  "seconds": 4.05,
+  "notes": [],
+  "asset": "178b4c90b9810f4174599c86.mp4",
+  "line": "SDAIA's president gave a newer count in September 2026"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 1.2 million | SAMAI graduates, September 2026",
+  "start": 539.02,
+  "end": 544.74,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "195b1440130a358382114376.mp4",
+  "line": "More than 1.2 million had graduated A second phase, SAMAI 2, had also launched"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "853cc6bbb1",
+  "start": 544.74,
+  "end": 549.64,
+  "seconds": 4.9,
+  "notes": [],
+  "asset": "cae802f1f06bd7012756d8d9.mp4",
+  "line": "The Saudi HR ministry runs a programme called the Skills Accelerator"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 44,000 | private-sector workers in AI skills training",
+  "start": 549.64,
+  "end": 557.08,
+  "seconds": 7.44,
+  "notes": [],
+  "asset": "ac8a56fe78e046fc72749379.mp4",
+  "line": "As of October 2026, it reports more than 44,000 private-sector workers enrolled in AI skills training"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai office professionals in a training workshop",
+  "start": 557.08,
+  "end": 560.86,
+  "seconds": 3.78,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "2003d3d347fdf0177cf9c0de.mp4",
+  "line": "Dubai's One Million Prompters launched in May 2024"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "one million people | trained in prompt engineering, three-year goal",
+  "start": 560.86,
+  "end": 565.26,
+  "seconds": 4.4,
+  "notes": [],
+  "asset": "2411e5d009fe2fd818c3b30c.mp4",
+  "line": "The goal is one million people trained in prompt engineering, over three years"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "writing a detailed prompt into an AI chat tool",
+  "start": 565.26,
+  "end": 568.68,
+  "seconds": 3.42,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9636d99095b5cda11daf73d5.mp4",
+  "line": "Prompt engineering means writing instructions that get good results from AI"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6f8137430e",
+  "start": 568.68,
+  "end": 572.28,
+  "seconds": 3.6,
+  "notes": [],
+  "asset": "c18756adb9a955b2b6171836.mp4",
+  "line": "According to The National, a UAE newspaper"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "school students learning with computers in a classroom",
+  "start": 572.28,
+  "end": 580.1,
+  "seconds": 7.82,
+  "notes": [],
+  "asset": "shot_108_stock.mp4",
+  "line": "from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing data centre servers",
+  "start": 580.1,
+  "end": 588.06,
+  "seconds": 7.96,
+  "notes": [],
+  "asset": "shot_109_stock.mp4",
+  "line": "Qatar's MCIT and Google Cloud, Google's cloud computing arm, plan more than 50,000 training seats by 2030"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "50,000 | Bahrainis trained in AI by 2030, Tamkeen goal",
+  "start": 588.06,
+  "end": 594.24,
+  "seconds": 6.18,
+  "notes": [],
+  "asset": "f6c5c98f03e55c3b3fa71e16.mp4",
+  "line": "Bahrain's Labour Fund, Tamkeen, has the same goal for Bahrainis: 50,000 trained in AI by 2030"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 11,000 Omanis | trained by Makeen, 2021 to 2025",
+  "start": 594.24,
+  "end": 599.32,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "219406aa6c0247b8b6be09ce.mp4",
+  "line": "And Oman's Makeen training initiative trained more than 11,000 Omanis"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young Omani professionals in a tech training session",
+  "start": 599.32,
+  "end": 604.56,
+  "seconds": 5.24,
+  "notes": [
+   "absorbed a 1.9s visual shot",
+   "no stock result; house backdrop"
+  ],
+  "asset": "62bc27ae37e1ff49c441dffd.mp4",
+  "line": "That was between 2021 and 2025 Here's where I share my own view"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "graduates receiving training certificates",
+  "start": 604.56,
+  "end": 612.32,
+  "seconds": 7.76,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "2bc88269655a195006386e11.mp4",
+  "line": "This next part is my personal view I'll admit I feel proud watching these programmes because I've seen how much talent this region has"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Seats filled are not jobs changed",
+  "start": 612.32,
+  "end": 615.54,
+  "seconds": 3.22,
+  "notes": [],
+  "asset": "08aa3e6429add02281736938.mp4",
+  "line": "But seats filled are not the same as jobs changed"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "HR director reviewing an organisation chart of roles",
+  "start": 615.54,
+  "end": 620.18,
+  "seconds": 4.64,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "cbd2d76e05c988e9c1d1707e.mp4",
+  "line": "So if I were running a workforce plan, I'd start with two questions about a company's roles"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "HR director reviewing an organisation chart of roles",
+  "start": 620.18,
+  "end": 624.82,
+  "seconds": 4.64,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "cbd2d76e05c988e9c1d1707e.mp4",
+  "line": "Which tasks are highly exposed, with little room for AI to help?"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "entry-level employees on their first day at an office",
+  "start": 624.82,
+  "end": 631.22,
+  "seconds": 6.4,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "86b8aacc455b0188c4104cd7.mp4",
+  "line": "And where do its entry-level roles sit, because that's where the first rung moves? Then I'd ask two questions about its training"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Outcomes, or only seats?",
+  "start": 631.22,
+  "end": 634.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "5a207189327ef7247c3ae580.mp4",
+  "line": "Is it measuring outcomes, or only seats?"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "recruiters planning hiring in a meeting room",
+  "start": 634.22,
+  "end": 637.54,
+  "seconds": 3.32,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "43a172fdd89fa6abae6db8cf.mp4",
+  "line": "And how do the national programmes map to its own hiring plans?"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "experienced mentor guiding a junior employee at a computer",
+  "start": 637.54,
+  "end": 640.94,
+  "seconds": 3.4,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "37e691d0983cd0a69cfee01a.mp4",
+  "line": "One large study found AI helps beginners most"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young professionals being hired at an office reception",
+  "start": 640.94,
+  "end": 647.4,
+  "seconds": 6.46,
+  "notes": [
+   "absorbed a 0.8s visual shot"
+  ],
+  "asset": "shot_121_stock.mp4",
+  "line": "So the question I keep asking is this: will companies use that to hire more young people, or fewer? Three things to remember"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. Exposed is not replaced",
+  "start": 647.4,
+  "end": 650.78,
+  "seconds": 3.38,
+  "notes": [],
+  "asset": "ad9552bde0c59d4917d3b277.mp4",
+  "line": "One: exposed does not mean replaced"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "workers adapting to new software at their desks",
+  "start": 650.78,
+  "end": 656.84,
+  "seconds": 6.06,
+  "notes": [],
+  "asset": "shot_123_stock.mp4",
+  "line": "The ILO, IMF and OECD measure different things and all point to changed tasks first"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Watch the first rung",
+  "start": 656.84,
+  "end": 659.84,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "fe4204e16f1fd5a5ee4a4427.mp4",
+  "line": "Two: the early signal is at the first rung"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trainee customer service agent using an AI helper",
+  "start": 659.84,
+  "end": 663.3,
+  "seconds": 3.46,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0cd37445ee4193600cd03d2f.mp4",
+  "line": "In one large study, beginners gained most from AI help"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young job seekers reviewing job listings on laptops",
+  "start": 663.3,
+  "end": 667.82,
+  "seconds": 4.52,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "8b55cb006f7f3fc0165c3f24.mp4",
+  "line": "Yet US data points to less hiring of young workers in exposed jobs"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. High adoption, uneven exposure",
+  "start": 667.82,
+  "end": 676.14,
+  "seconds": 8.32,
+  "notes": [],
+  "asset": "105ebf8868879cd2ded61e85.mp4",
+  "line": "Three: the Gulf starts from very high adoption and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf professionals in an AI skills bootcamp",
+  "start": 676.14,
+  "end": 680.38,
+  "seconds": 4.24,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "c471f228cf8a0c10c5716db7.mp4",
+  "line": "That makes skilling, measured by outcomes the first lever"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What isn't known yet",
+  "start": 680.38,
+  "end": 683.38,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "8bbd6b747dab152c520d8e30.mp4",
+  "line": "And here's what isn't known yet When Gulf payroll data on young workers in"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young Emirati professionals working in a modern office",
+  "start": 683.38,
+  "end": 687.52,
+  "seconds": 4.14,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "bfdf5a0064d6e664fead9eb3.mp4",
+  "line": "exposed jobs is published, will it look like the US?"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf employees training together on laptops",
+  "start": 687.52,
+  "end": 691.06,
+  "seconds": 3.54,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "1e9d6c335ad8d7d7c3edf67c.mp4",
+  "line": "Or will high adoption and mass skilling change the story?"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network cables plugged into a switch",
+  "start": 691.06,
+  "end": 706.34,
+  "seconds": 15.28,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_132_stock.mp4",
+  "line": "In the next episode, we start the AI Explained series: the terms behind the headlines, the words you keep hearing, explained plainly If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation"
+ }
+]

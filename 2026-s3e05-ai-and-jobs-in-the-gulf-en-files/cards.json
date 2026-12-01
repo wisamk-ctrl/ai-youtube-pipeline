@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 4.0,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "What changes first",
+    "at": 143.08,
+    "seconds": 188.18,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Gulf starts from high adoption",
+    "at": 332.06,
+    "seconds": 99.26,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Who is most exposed",
+    "at": 432.12,
+    "seconds": 83.77999999999993,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "IMF staff on Qatar: most nationals in AI-exposed jobs, about a third of other workers",
+    "at": 454.46,
+    "seconds": 6.0,
+    "png": "card_08_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The skilling race and what to ask",
+    "at": 516.7,
+    "seconds": 129.48000000000008,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "SAMAI: over 1.2 million graduates (SDAIA, September 2026)",
+    "at": 520.68,
+    "seconds": 6.0,
+    "png": "card_09_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 602.7,
+    "seconds": 6.0,
+    "png": "card_10_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 646.98,
+    "seconds": 58.94399999999992,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "question",
+    "text": "Or will high adoption and mass skilling change the story?",
+    "at": 687.52,
+    "seconds": 5.0,
+    "png": "question_03.png"
+  }
+]
