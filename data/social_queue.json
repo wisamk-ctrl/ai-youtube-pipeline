@@ -1540,5 +1540,68 @@
         "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532797998859317249"
       }
     }
+  },
+  {
+    "id": "2026-12-01-brk-openai-superintelligence-limits-en#1",
+    "week": "2026-12-01-brk-openai-superintelligence-limits-en",
+    "lang": "en",
+    "file": "2026-12-01-brk-openai-superintelligence-limits-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-01-brk-openai-superintelligence-limits-en/2026-12-01-brk-openai-superintelligence-limits-en-short-01.mp4",
+    "title": "Sam Altman Urges AI Power Limits",
+    "due": "2026-12-01T01:57:22Z",
+    "question": "Should Gulf AI developers adopt shared superintelligence safety standards?",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf AI developers adopt shared superintelligence safety standards? Answer in the comments.\n\nSam Altman Urges AI Power Limits\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: TechCrunch, CC BY 2.0, via Wikimedia Commons\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Should Gulf AI developers adopt shared superintelligence safety standards? Answer in the comments.\n\nSam Altman Urges AI Power Limits\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: TechCrunch, CC BY 2.0, via Wikimedia Commons\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Should Gulf AI developers adopt shared superintelligence safety standards? Answer in the comments.\n\nSam Altman Urges AI Power Limits\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: TechCrunch, CC BY 2.0, via Wikimedia Commons\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Should Gulf AI developers adopt shared superintelligence safety standards? Answer in the comments.\n\nSam Altman Urges AI Power Limits\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: TechCrunch, CC BY 2.0, via Wikimedia Commons\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "OpenAI says AI developers must agree common standards for superintelligence now. In a Monday blog post, Sam Altman, Greg Brockman and others proposed limiting how smart superintelligence becomes relative to people, and demonstrating sufficient safeguards before models exceed certain capability thresholds. The same day, Anthropic CEO Dario Amodei said Anthropic is delaying its next AI model by at least six weeks for safety improvements. For the Gulf, which is building its own AI capacity, shared safety standards could shape how regional developers and partners build and deploy frontier models.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-01T01:57:22Z",
+        "url": "https://youtube.com/shorts/xecpzSffgDw",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgxR_SGQvLpPxIMu4794AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-01T01:57:22Z",
+        "media_id": "18116495009156992",
+        "url": "https://www.instagram.com/reel/DgY2h1gBhDa/",
+        "via": "composio"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-01T01:57:22Z",
+        "video_id": "1794316671668955",
+        "url": "https://www.facebook.com/reel/1794316671668955",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-01T01:57:22Z",
+        "buffer_id": "6b0e29b63fa20eae53cbdfaf",
+        "url": "https://tiktok.com/@aithisweek/video/7714149049141644551",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-01T01:57:22Z",
+        "post": "urn:li:ugcPost:7533349262865260544",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533349262865260544"
+      }
+    }
   }
 ]
