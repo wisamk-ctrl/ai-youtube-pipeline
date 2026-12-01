@@ -478,6 +478,7 @@ def report(keep: bool = True) -> None:
             alerts=dashboard.alert_rows(runs, live, week is not None,
                                         f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}"),
             titles={v["id"]: v["snippet"]["title"] for v in vids},
+            releases=json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else [],
             hours_365=float(year[0][0]) / 60 if year and year[0] else None,
             curves=curves,
             chapter_rows=[(v["snippet"]["title"][:50], s, c) for v in eps
