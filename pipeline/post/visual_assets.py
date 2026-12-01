@@ -553,7 +553,13 @@ def pixabay_search(query: str, key: str, per_page: int = 10) -> list[dict[str, A
 def _pixabay(query: str, key: str, per_page: int, video_type: str, ident: str = "") -> list[dict[str, Any]]:
     params = {"key": key, "id": ident} if ident else {
         "key": key, "q": query[:100], "per_page": max(3, per_page), "safesearch": "true", "video_type": video_type}
-    r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
+    # Pixabay allows 100 requests a minute per key. Eleven drafts rendered at once (2026-12-01) got 429 on most
+    # searches and left long stretches of plain backdrop, so a 429 waits for the window to reset and asks again.
+    for n in range(6):
+        r = requests.get("https://pixabay.com/api/videos/", timeout=30, params=params)
+        if getattr(r, "status_code", 200) != 429 or n == 5:
+            break
+        time.sleep(float(r.headers.get("X-RateLimit-Reset") or r.headers.get("Retry-After") or 10) + 1 + n * 5)
     r.raise_for_status()
     out = []
     for h in r.json().get("hits") or []:
