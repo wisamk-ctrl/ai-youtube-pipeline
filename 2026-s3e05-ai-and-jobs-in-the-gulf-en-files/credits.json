@@ -1,10 +1,10 @@
 [
   {
     "query": "neural network animation, glowing nodes",
-    "id": "pixabay_120848",
-    "url": "https://pixabay.com/videos/id-120848/",
-    "author": "ChristianBodhi",
-    "author_url": "https://pixabay.com/users/ChristianBodhi-9869182/",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/",
+    "author": "AdisResic",
+    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
     "provider": "pixabay"
   },
   {
@@ -144,14 +144,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "adult employees in a reskilling workshop",
-    "id": "pixabay_135849",
-    "url": "https://pixabay.com/videos/id-135849/",
-    "author": "messden",
-    "author_url": "https://pixabay.com/users/messden-29919670/",
-    "provider": "pixabay"
-  },
-  {
     "query": "data analysts working with AI models on computers",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
@@ -189,30 +181,6 @@
     "url": "https://pixabay.com/videos/id-14906/",
     "author": "cipnt",
     "author_url": "https://pixabay.com/users/cipnt-8130977/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "young professionals being hired at an office reception",
-    "id": "pixabay_137250",
-    "url": "https://pixabay.com/videos/id-137250/",
-    "author": "blackmarketmusic",
-    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "workers adapting to new software at their desks",
-    "id": "pixabay_42698",
-    "url": "https://pixabay.com/videos/id-42698/",
-    "author": "AlexKopeykin",
-    "author_url": "https://pixabay.com/users/AlexKopeykin-6178059/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "network cables plugged into a switch",
-    "id": "pixabay_726",
-    "url": "https://pixabay.com/videos/id-726/",
-    "author": "Vimeo-Free-Videos",
-    "author_url": "https://pixabay.com/users/Vimeo-Free-Videos-1283884/",
     "provider": "pixabay"
   }
 ]

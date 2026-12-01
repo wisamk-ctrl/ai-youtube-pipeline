@@ -4,8 +4,8 @@
     "start": 0.0,
     "end": 4.3,
     "search": "neural network animation, glowing nodes",
-    "id": "pixabay_120848",
-    "url": "https://pixabay.com/videos/id-120848/"
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/"
   },
   {
     "shot": 1,
@@ -144,14 +144,6 @@
     "url": "https://pixabay.com/videos/id-9772/"
   },
   {
-    "shot": 89,
-    "start": 475.1,
-    "end": 481.5,
-    "search": "adult employees in a reskilling workshop",
-    "id": "pixabay_135849",
-    "url": "https://pixabay.com/videos/id-135849/"
-  },
-  {
     "shot": 91,
     "start": 489.4,
     "end": 495.1,
@@ -190,29 +182,5 @@
     "search": "cloud computing data centre servers",
     "id": "pixabay_14906",
     "url": "https://pixabay.com/videos/id-14906/"
-  },
-  {
-    "shot": 121,
-    "start": 640.9,
-    "end": 647.4,
-    "search": "young professionals being hired at an office reception",
-    "id": "pixabay_137250",
-    "url": "https://pixabay.com/videos/id-137250/"
-  },
-  {
-    "shot": 123,
-    "start": 650.8,
-    "end": 656.8,
-    "search": "workers adapting to new software at their desks",
-    "id": "pixabay_42698",
-    "url": "https://pixabay.com/videos/id-42698/"
-  },
-  {
-    "shot": 132,
-    "start": 691.1,
-    "end": 706.3,
-    "search": "network cables plugged into a switch",
-    "id": "pixabay_726",
-    "url": "https://pixabay.com/videos/id-726/"
   }
 ]
