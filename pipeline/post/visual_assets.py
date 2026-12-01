@@ -1090,8 +1090,12 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     "-frames:v", str(frames), *_enc(fps), str(dest))
                 return dest
             return made(cached(("house-network", seed), need, frames, network, (n, s, secs, dest)))
-        while lib_left:
-            key, url = lib_left.pop(0)
+        # A library clip only where it fits the line (founder 2026-12-01: every visual relates to what is said):
+        # taken in file order, the boardroom with a desk bell went under a Dubai cafe line and coins under Arabic.
+        fits = [c for c in lib_left if relevance(s.payload, c[0]) is not None]
+        while fits:
+            key, url = fits.pop(0)
+            lib_left.remove((key, url))
             try:
                 src = own_clip(key, {" ".join(key.lower().split()): [url]}, work / "own")
             except Exception as exc:  # noqa: BLE001 — the next library clip, then the backdrop

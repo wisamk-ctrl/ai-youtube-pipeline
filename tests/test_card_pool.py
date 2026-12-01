@@ -158,3 +158,28 @@ def test_a_held_card_is_scaled_once_before_the_hold(tmp_path, monkeypatch):
     visual_assets.card_clip(tmp_path, 30, 6.5, tmp_path / "c.mp4", 1920, 1080, 30)
     vf = seen[0][seen[0].index("-vf") + 1]
     assert vf.index("scale=3840:2160") < vf.index("tpad=") < vf.index("zoompan=")
+
+
+@needs_tools
+def test_a_house_shot_takes_only_a_library_clip_that_fits_the_line(tmp_path, monkeypatch):
+    # 2026-12-01: in file order, a boardroom with a desk bell went under a Dubai cafe line
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: [
+        ("empty boardroom table, dark blue light", "https://x/a.mp4"), ("data center server racks", "https://x/b.mp4")])
+    tried = []
+    real_own = visual_assets.own_clip
+
+    def own(payload, table, cache):
+        if payload in ("empty boardroom table, dark blue light", "data center server racks"):
+            tried.append(payload)
+            return None
+        return real_own(payload, table, cache)
+    monkeypatch.setattr(visual_assets, "own_clip", own)
+    cfg = {"visuals": {"width": 320, "height": 180, "fps": 25}}
+    shots = [visuals.Shot("face", "", "", 0, 2), visuals.Shot("visual", "stock", "network nodes", 2, 4),
+             visuals.Shot("visual", "stock", "Emirati men talking in a Dubai cafe", 4, 6),
+             visuals.Shot("visual", "stock", "server racks in a data center", 6, 8)]
+    visual_assets.build(shots, [], cfg, tmp_path)
+    assert "empty boardroom table, dark blue light" not in tried
+    assert tried == ["data center server racks"]
