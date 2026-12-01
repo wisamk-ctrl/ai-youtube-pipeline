@@ -33,8 +33,10 @@
   "start": 9.7,
   "end": 14.78,
   "seconds": 5.08,
-  "notes": [],
-  "asset": "shot_002_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4c24068c3dc39c29b228f7d7.mp4",
   "line": "By the end, you'll know the key questions to ask any AI vendor before you sign"
  },
  {
@@ -46,9 +48,10 @@
   "end": 26.72,
   "seconds": 11.94,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_003_stock.mp4",
+  "asset": "bfb932f3213d62d39b8e7096.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa First, why buying AI needs its own checklist"
  },
  {
@@ -74,9 +77,10 @@
   "notes": [
    "absorbed a 1.7s visual shot",
    "absorbed a 2.8s visual shot",
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_005_stock.mp4",
+  "asset": "5c803352b023d82fa049ed04.mp4",
   "line": "It describes what published frameworks and regulators say buyers check It does not tell anyone what to sign"
  },
  {
@@ -88,9 +92,10 @@
   "end": 40.82,
   "seconds": 5.1,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_006_stock.mp4",
+  "asset": "d2c39f8628fcdcdb19d129ac.mp4",
   "line": "A demo shows you the best case A contract decides what happens on a bad day"
  },
  {
@@ -102,7 +107,8 @@
   "end": 45.26,
   "seconds": 4.44,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "42a3b53cddcbea20145d56e0.mp4",
   "line": "Regulators and standards bodies have started writing down the buyer's questions"
@@ -128,7 +134,8 @@
   "end": 60.8,
   "seconds": 6.72,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "1438a96b4cd629d902c6e589.mp4",
   "line": "NIST says it is \"intended for voluntary use\" and version 1.0 is now being revised"
@@ -141,8 +148,10 @@
   "start": 60.8,
   "end": 67.26,
   "seconds": 6.46,
-  "notes": [],
-  "asset": "shot_010_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "94167ae5b800fccf230aa4e9.mp4",
   "line": "In July 2024, it added a profile for generative AI, the kind that writes text and images"
  },
  {
@@ -182,7 +191,8 @@
   "end": 83.14,
   "seconds": 3.8,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "f0ad2b05b19c6a696e97ac7d.mp4",
   "line": "Certification under it covers how a company manages AI, not a specific product"
@@ -238,7 +248,8 @@
   "seconds": 6.96,
   "notes": [
    "absorbed a 2.9s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c43c3ada010a796f1ba8d6a8.mp4",
   "line": "The US Office of Management and Budget issued a memo in April 2025 It sets out how federal agencies buy AI"
@@ -251,8 +262,10 @@
   "start": 104.64,
   "end": 109.82,
   "seconds": 5.18,
-  "notes": [],
-  "asset": "shot_018_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dde917c6b86ba210934b80f4.mp4",
   "line": "In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026"
  },
  {
@@ -292,8 +305,10 @@
   "start": 120.0,
   "end": 125.1,
   "seconds": 5.1,
-  "notes": [],
-  "asset": "shot_021_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "89e2446cc53107698acdbe60.mp4",
   "line": "If terms like large language model or hallucination are new, series one explains them"
  },
  {
@@ -344,7 +359,8 @@
   "seconds": 4.62,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "53789a419fd421f72ae1e276.mp4",
   "line": "The US memo tells agencies to make contracts \"permanently prohibit\" training on their non-public"
@@ -359,7 +375,8 @@
   "seconds": 4.61,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "de7d7799a159ccd6650de387.mp4",
   "line": "data, \"absent explicit agency consent\""
@@ -374,7 +391,8 @@
   "seconds": 5.63,
   "notes": [
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "996cbaa7b7b16610e4d97a7f.mp4",
   "line": "SDAIA, Saudi Arabia's data and AI authority says in its guidelines that providers should"
@@ -404,7 +422,8 @@
   "end": 163.0,
   "seconds": 6.45,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "d9aabceda87f86dec3b98dce.mp4",
   "line": "SDAIA also says organisations should bar users from entering classified information into third-party tools"
@@ -445,8 +464,10 @@
   "start": 172.54,
   "end": 180.22,
   "seconds": 7.68,
-  "notes": [],
-  "asset": "shot_032_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "78319c3415c7bfc6229ea3a5.mp4",
   "line": "by default.\" That covers its business plans and its API, the connection developers use to build OpenAI into their own software"
  },
  {
@@ -469,8 +490,10 @@
   "start": 186.46,
   "end": 190.7,
   "seconds": 4.24,
-  "notes": [],
-  "asset": "shot_034_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8569b8023bd237e800066487.mp4",
   "line": "The UK guidance adds a related question: what data did the supplier train on?"
  },
  {
@@ -496,9 +519,10 @@
   "end": 203.51,
   "seconds": 5.91,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_036_stock.mp4",
+  "asset": "d3ebc5761e151eb0104d6db6.mp4",
   "line": "Think of leasing a car It is registered and parked in Dubai That is your data at rest"
  },
  {
@@ -511,7 +535,8 @@
   "seconds": 5.91,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "60725b8e5674c40c59b8def4.mp4",
   "line": "But where is it serviced? If the engine work happens in another country the car still crosses the border"
@@ -524,8 +549,10 @@
   "start": 209.42,
   "end": 216.66,
   "seconds": 7.24,
-  "notes": [],
-  "asset": "shot_038_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "7dd4d97ad09b5d9989dec055.mp4",
   "line": "That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs"
  },
  {
@@ -564,8 +591,10 @@
   "start": 225.88,
   "end": 232.4,
   "seconds": 6.52,
-  "notes": [],
-  "asset": "shot_041_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "225dd4c3deff4cb628abb96a.mp4",
   "line": "As of late 2026, it lists the UAE for both for ChatGPT Enterprise and Education"
  },
  {
@@ -577,9 +606,10 @@
   "end": 237.76,
   "seconds": 5.36,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_042_stock.mp4",
+  "asset": "9471bedce627d6e621664517.mp4",
   "line": "One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT"
  },
  {
@@ -592,7 +622,8 @@
   "seconds": 5.36,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c8bdf80f912b389d44e6d0ec.mp4",
   "line": "are not available in the UAE The vendor's own wording matters here"
@@ -618,7 +649,8 @@
   "end": 254.2,
   "seconds": 5.32,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b1cae4c8f3534cdc05e420a6.mp4",
   "line": "Logins, billing and workspace details, called metadata, may sit outside"
@@ -631,8 +663,10 @@
   "start": 254.2,
   "end": 259.9,
   "seconds": 5.7,
-  "notes": [],
-  "asset": "shot_046_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "98626b53280e705c81ffe8d4.mp4",
   "line": "New features are not covered unless OpenAI explicitly says they are These terms change fast"
  },
  {
@@ -669,7 +703,8 @@
   "seconds": 5.51,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "9a60875e8abd580b1c4e8af8.mp4",
   "line": "It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for \"qualified"
@@ -684,7 +719,8 @@
   "seconds": 5.51,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "35d1e1ec5f83c110b01a7f4a.mp4",
   "line": "UAE organizations\" We could not confirm the exact launch date"
@@ -697,8 +733,10 @@
   "start": 284.66,
   "end": 288.34,
   "seconds": 3.68,
-  "notes": [],
-  "asset": "shot_051_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "553dccd8d72ea22a89ca9ba3.mp4",
   "line": "Microsoft says data stays in the country \"under normal operations\""
  },
  {
@@ -710,7 +748,8 @@
   "end": 293.78,
   "seconds": 5.44,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "7aff06a26f53ca51899abe94.mp4",
   "line": "The UAE central bank's guidance also refers to \"rules on data being retained in the country\""
@@ -724,9 +763,11 @@
   "end": 300.54,
   "seconds": 6.76,
   "notes": [
-   "absorbed a 2.9s visual shot"
+   "absorbed a 2.9s visual shot",
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
   ],
-  "asset": "shot_053_stock.mp4",
+  "asset": "8e34fed13cf53909415208af.mp4",
   "line": "A later episode in this series covers data residency in depth Questions three and four turn claims into evidence"
  },
  {
@@ -749,8 +790,10 @@
   "start": 305.02,
   "end": 310.38,
   "seconds": 5.36,
-  "notes": [],
-  "asset": "shot_055_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "7366753d7f47604929e65ff7.mp4",
   "line": "SOC 2 is an independent auditor's report on a company's controls, meaning its safeguards"
  },
  {
@@ -762,7 +805,8 @@
   "end": 317.02,
   "seconds": 6.64,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "79c6df52f3e81e0a54788d5c.mp4",
   "line": "It can cover security, availability, processing integrity, confidentiality and privacy"
@@ -787,8 +831,10 @@
   "start": 320.02,
   "end": 324.42,
   "seconds": 4.4,
-  "notes": [],
-  "asset": "shot_058_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6059fe1f8c0a533ce624e675.mp4",
   "line": "The AICPA, the US accounting body behind these criteria, explains the difference"
  },
  {
@@ -800,7 +846,8 @@
   "end": 331.26,
   "seconds": 6.84,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "679e6a1b4849e22f3bc9f150.mp4",
   "line": "A Type 2 report gives an opinion on whether controls worked over a period, with the tests and results A Type 1 report has neither"
@@ -846,7 +893,8 @@
   "seconds": 6.06,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "d670f7065c60af3be08a7840.mp4",
   "line": "These are allegations, not findings It says SOC services \"should be thoroughly evaluated\""
@@ -1016,9 +1064,10 @@
   "end": 406.44,
   "seconds": 4.71,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_074_stock.mp4",
+  "asset": "985c4847d2f9a0a4038a087b.mp4",
   "line": "NIST lists \"confabulation\" as a generative AI risk"
  },
  {
@@ -1030,9 +1079,10 @@
   "end": 411.15,
   "seconds": 4.71,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_075_stock.mp4",
+  "asset": "1d1aa8bd3e12782e16199219.mp4",
   "line": "That means confident but false answers, \"known colloquially as hallucinations\""
  },
  {
@@ -1045,7 +1095,8 @@
   "seconds": 5.22,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "9049e3407633eb58a3cf91d6.mp4",
   "line": "It suggests evaluating capability claims \"using empirically validated methods\""
@@ -1086,8 +1137,10 @@
   "start": 428.47,
   "end": 434.37,
   "seconds": 5.9,
-  "notes": [],
-  "asset": "shot_079_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "fc647f0b7a3402e20519bd20.mp4",
   "line": "The UK guidance asks buyers to define acceptable performance and test \"under a range of conditions\""
  },
  {
@@ -1139,7 +1192,8 @@
   "end": 454.13,
   "seconds": 3.27,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "fc9744802ca89785ef9f1f82.mp4",
   "line": "Human-in-the-loop means a person approves each decision"
@@ -1152,8 +1206,10 @@
   "start": 454.13,
   "end": 457.75,
   "seconds": 3.62,
-  "notes": [],
-  "asset": "shot_084_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "19065162652be282deff1c03.mp4",
   "line": "Human-on-the-loop means a person watches and can step in"
  },
  {
@@ -1165,7 +1221,8 @@
   "end": 466.19,
   "seconds": 8.44,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "3d412572f45ccebd72b6e6a7.mp4",
   "line": "Human-out-of-the-loop means no person involved That last one is \"only\" for low-risk, non-material processes"
@@ -1179,7 +1236,8 @@
   "end": 472.89,
   "seconds": 6.7,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5c9a7440ac50c5a271d93a57.mp4",
   "line": "The bank says firms should \"at all times retain the clear and immediate ability\" to stop using an AI system"
@@ -1324,7 +1382,8 @@
   "end": 521.71,
   "seconds": 4.5,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "dce0b922b947a87c60b11775.mp4",
   "line": "The UAE central bank says automatic updates should be tested before use"
@@ -1418,8 +1477,10 @@
   "start": 552.13,
   "end": 555.51,
   "seconds": 3.38,
-  "notes": [],
-  "asset": "shot_103_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "6fa37a68dbc23b1a6f66c90f.mp4",
   "line": "After many years selling software in this region"
  },
  {
@@ -1463,9 +1524,10 @@
   "end": 577.61,
   "seconds": 8.34,
   "notes": [
-   "absorbed a 2.0s visual shot"
+   "absorbed a 2.0s visual shot",
+   "no stock result; house backdrop"
   ],
-  "asset": "shot_106_stock.mp4",
+  "asset": "2afc4de25117153275863d2d.mp4",
   "line": "Can the vendor show you, live, how the system would be stopped? And how will they tell you before the model changes? A clear answer to both is a good sign"
  },
  {
@@ -1514,10 +1576,10 @@
   "seconds": 3.78,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
    "reused from the last render"
   ],
-  "asset": "8e34fed13cf53909415208af.mp4",
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "The US memo lists protections against lock-in These include knowledge transfer, data and"
  },
  {
@@ -1530,10 +1592,9 @@
   "seconds": 4.78,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «data center construction blueprint, digital animation»",
-   "reused from the last render"
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»"
   ],
-  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "model portability, clear licences and pricing transparency"
  },
  {
@@ -1559,8 +1620,10 @@
   "start": 605.13,
   "end": 611.05,
   "seconds": 5.92,
-  "notes": [],
-  "asset": "shot_113_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c1273bb906a69117e200c5c0.mp4",
   "line": "The UAE central bank asks firms to try to use a range of AI providers where feasible"
  },
  {
@@ -1612,8 +1675,10 @@
   "start": 623.07,
   "end": 627.15,
   "seconds": 4.08,
-  "notes": [],
-  "asset": "shot_117_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d5495d7ea7264abf082385f0.mp4",
   "line": "The US memo favours no minimum spend and uniform, public prices"
  },
  {
@@ -1624,8 +1689,10 @@
   "start": 627.15,
   "end": 631.55,
   "seconds": 4.4,
-  "notes": [],
-  "asset": "shot_118_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a4999b9ae8afbfb8ea2419d3.mp4",
   "line": "The Open Contracting guidance asks for separate pilot and production charges"
  },
  {
@@ -1692,7 +1759,8 @@
   "end": 659.55,
   "seconds": 5.62,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "bf2babedacc16f430f17758e.mp4",
   "line": "The UK guidance says, \"Allocate risk to the parties best able to manage it.\" NIST warns"
@@ -1720,8 +1788,10 @@
   "start": 663.45,
   "end": 666.53,
   "seconds": 3.08,
-  "notes": [],
-  "asset": "shot_125_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "b9e2e5b18a83d4889284d5dc.mp4",
   "line": "An indemnity is a vendor's promise to cover you if you are sued"
  },
  {
@@ -1744,8 +1814,10 @@
   "start": 673.01,
   "end": 678.05,
   "seconds": 5.04,
-  "notes": [],
-  "asset": "shot_127_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "51406730d1d06196d59d3f5f.mp4",
   "line": "That applied \"as long as\" customers used its guardrails and content filters"
  },
  {
@@ -1768,8 +1840,10 @@
   "start": 683.29,
   "end": 691.69,
   "seconds": 8.4,
-  "notes": [],
-  "asset": "shot_129_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e9c578a7a007ea23f9b691ca.mp4",
   "line": "The output one covered listed products, and only if customers did not try to infringe These terms change The point is that conditions are attached"
  },
  {
@@ -1795,9 +1869,10 @@
   "end": 702.27,
   "seconds": 4.67,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_131_stock.mp4",
+  "asset": "36ee1770d44a053c42aa7b86.mp4",
   "line": "SDAIA names vendors and procurers among those accountable Again, this is information, not legal advice"
  },
  {
@@ -1832,8 +1907,10 @@
   "start": 708.27,
   "end": 711.51,
   "seconds": 3.24,
-  "notes": [],
-  "asset": "shot_134_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "c454b8c9f5aa206002868a2e.mp4",
   "line": "Ask where your data rests, and where the model actually works on it"
  },
  {

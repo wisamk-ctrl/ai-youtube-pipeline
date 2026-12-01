@@ -4,8 +4,8 @@
     "start": 0.0,
     "end": 5.8,
     "search": "neural network animation, glowing nodes",
-    "id": "pixabay_120848",
-    "url": "https://pixabay.com/videos/id-120848/"
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/"
   },
   {
     "shot": 2,
@@ -68,8 +68,8 @@
     "start": 132.3,
     "end": 136.1,
     "search": "neural network training animation",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/"
+    "id": "pixabay_201906",
+    "url": "https://pixabay.com/videos/id-201906/"
   },
   {
     "shot": 32,
@@ -104,14 +104,6 @@
     "url": "https://pixabay.com/videos/id-180203/"
   },
   {
-    "shot": 41,
-    "start": 225.9,
-    "end": 232.4,
-    "search": "Dubai skyline aerial at dusk",
-    "id": "pixabay_46950",
-    "url": "https://pixabay.com/videos/id-46950/"
-  },
-  {
     "shot": 42,
     "start": 232.4,
     "end": 237.8,
@@ -134,14 +126,6 @@
     "search": "data center corridor with blue server lights",
     "id": "pixabay_20837",
     "url": "https://pixabay.com/videos/id-20837/"
-  },
-  {
-    "shot": 53,
-    "start": 293.8,
-    "end": 300.5,
-    "search": "row of server cabinets in a data hall",
-    "id": "pixabay_1311",
-    "url": "https://pixabay.com/videos/id-1311/"
   },
   {
     "shot": 55,
@@ -180,8 +164,8 @@
     "start": 421.6,
     "end": 428.5,
     "search": "database table on a computer monitor",
-    "id": "pixabay_88235",
-    "url": "https://pixabay.com/videos/id-88235/"
+    "id": "pixabay_114861",
+    "url": "https://pixabay.com/videos/id-114861/"
   },
   {
     "shot": 79,
@@ -204,48 +188,32 @@
     "start": 483.3,
     "end": 487.1,
     "search": "board of directors meeting around a table",
-    "id": "pixabay_137250",
-    "url": "https://pixabay.com/videos/id-137250/"
+    "id": "pixabay_137263",
+    "url": "https://pixabay.com/videos/id-137263/"
   },
   {
     "shot": 91,
     "start": 491.4,
     "end": 494.4,
     "search": "IT incident response team at work",
-    "id": "pixabay_822",
-    "url": "https://pixabay.com/videos/id-822/"
+    "id": "pixabay_137260",
+    "url": "https://pixabay.com/videos/id-137260/"
   },
   {
     "shot": 98,
     "start": 525.1,
     "end": 529.3,
     "search": "auditors meeting with managers in an office",
-    "id": "pixabay_137263",
-    "url": "https://pixabay.com/videos/id-137263/"
-  },
-  {
-    "shot": 103,
-    "start": 552.1,
-    "end": 555.5,
-    "search": "enterprise software sales meeting in an office",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/"
-  },
-  {
-    "shot": 106,
-    "start": 569.3,
-    "end": 577.6,
-    "search": "administrator shutting down a system on a console",
-    "id": "pixabay_8675",
-    "url": "https://pixabay.com/videos/id-8675/"
   },
   {
     "shot": 108,
     "start": 583.3,
     "end": 587.6,
     "search": "executives discussing a contract in a meeting",
-    "id": "pixabay_137260",
-    "url": "https://pixabay.com/videos/id-137260/"
+    "id": "pixabay_137253",
+    "url": "https://pixabay.com/videos/id-137253/"
   },
   {
     "shot": 113,
@@ -288,20 +256,12 @@
     "url": "https://pixabay.com/videos/id-87307/"
   },
   {
-    "shot": 129,
-    "start": 683.3,
-    "end": 691.7,
-    "search": "AI generated image on a designer's monitor",
-    "id": "pixabay_169476",
-    "url": "https://pixabay.com/videos/id-169476/"
-  },
-  {
     "shot": 130,
     "start": 691.7,
     "end": 697.6,
     "search": "bank compliance team in a meeting",
-    "id": "pixabay_137253",
-    "url": "https://pixabay.com/videos/id-137253/"
+    "id": "pixabay_137249",
+    "url": "https://pixabay.com/videos/id-137249/"
   },
   {
     "shot": 131,
@@ -312,27 +272,19 @@
     "url": "https://pixabay.com/videos/id-137254/"
   },
   {
-    "shot": 134,
-    "start": 708.3,
-    "end": 711.5,
-    "search": "server room with storage arrays",
-    "id": "pixabay_208160",
-    "url": "https://pixabay.com/videos/id-208160/"
-  },
-  {
     "shot": 138,
     "start": 725.9,
     "end": 730.7,
     "search": "executives shaking hands across a boardroom table",
-    "id": "pixabay_137249",
-    "url": "https://pixabay.com/videos/id-137249/"
+    "id": "pixabay_137258",
+    "url": "https://pixabay.com/videos/id-137258/"
   },
   {
     "shot": 139,
     "start": 730.7,
     "end": 743.9,
     "search": "server room corridor, slow walk",
-    "id": "pixabay_47127",
-    "url": "https://pixabay.com/videos/id-47127/"
+    "id": "pixabay_47128",
+    "url": "https://pixabay.com/videos/id-47128/"
   }
 ]
