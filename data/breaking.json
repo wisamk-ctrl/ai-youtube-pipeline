@@ -501,6 +501,17 @@
    "at": "2026-12-01T01:48+00:00",
    "title": "OpenAI Warns AI Giants Must Curb Superintelligence Power Now",
    "week": "2026-12-01-brk-openai-superintelligence-limits-en"
+  },
+  "major outages mount as trump emptied cyber board sits vacant": {
+   "at": "2026-12-01T03:38+00:00",
+   "title": "Major Outages Mount as Trump-Emptied Cyber Board Sits Vacant",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "why anthropic can afford to slow down   even as ai growth surges": {
+   "at": "2026-12-01T03:38+00:00",
+   "title": "Why Anthropic can afford to slow down — even as AI growth surges",
+   "week": "2026-12-01-brk-anthropic-model-delay-en"
   }
  }
 }
