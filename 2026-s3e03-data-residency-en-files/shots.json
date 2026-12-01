@@ -1,0 +1,1719 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 0.0,
+  "end": 21.4,
+  "seconds": 21.4,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "Your AI vendor says your data stays in the UAE That promise is often about where it is stored Where the model actually reads it can be another country By the end, you'll know how to tell those apart Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Not legal advice",
+  "start": 21.4,
+  "end": 24.4,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "c89a25a3be1671f6d3a08374.mp4",
+  "line": "One note first This episode describes what published rules"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "printed regulations on an office desk",
+  "start": 24.4,
+  "end": 27.4,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "shot_002_stock.mp4",
+  "line": "and vendor terms say It is not legal advice"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lawyer reading legal documents in an office",
+  "start": 27.4,
+  "end": 32.84,
+  "seconds": 5.44,
+  "notes": [],
+  "asset": "shot_003_stock.mp4",
+  "line": "Rules change, so the current official text and a qualified lawyer have the final word"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Residency, localisation, sovereignty",
+  "start": 32.84,
+  "end": 36.54,
+  "seconds": 3.7,
+  "notes": [],
+  "asset": "8cd364dc61979712a253ae8f.mp4",
+  "line": "First, three words people use as if they meant the same thing"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "international delegates at a conference table",
+  "start": 36.54,
+  "end": 44.52,
+  "seconds": 7.98,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "a1d051a02f8fbfff31c0b2ba.mp4",
+  "line": "Start with localisation The OECD, an international organisation of governments, says there is no single or official definition"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data stored on servers inside a national data center",
+  "start": 44.52,
+  "end": 49.72,
+  "seconds": 5.2,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "For a 2022 study, it used this one: a rule that data must be stored, processed, or both"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data stored on servers inside a national data center",
+  "start": 49.72,
+  "end": 54.92,
+  "seconds": 5.2,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "inside the country The OECD sorts these rules into three types"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "backup copy of data on a storage server",
+  "start": 54.92,
+  "end": 60.42,
+  "seconds": 5.5,
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "One: keep a copy at home, but copies can travel and processing can happen abroad"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data transfer between two data centers animation",
+  "start": 60.42,
+  "end": 65.84,
+  "seconds": 5.42,
+  "notes": [
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "line": "Two: store at home, and send or process abroad only under defined conditions"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "locked server cage in a data center",
+  "start": 65.84,
+  "end": 71.62,
+  "seconds": 5.78,
+  "notes": [
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
+  ],
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "line": "Three: store and process at home, with transfers banned except for case-by-case exceptions"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "92 | data localisation measures, by 2021",
+  "start": 71.62,
+  "end": 75.3,
+  "seconds": 3.68,
+  "notes": [],
+  "asset": "d68785d742f40418700f14ab.mp4",
+  "line": "The OECD counted 92 such measures by 2021"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "39 | countries",
+  "start": 75.3,
+  "end": 80.5,
+  "seconds": 5.2,
+  "notes": [
+   "absorbed a 2.8s visual shot"
+  ],
+  "asset": "576d1d5dcd630e5b91fe28be.mp4",
+  "line": "They were spread across 39 countries More than half had appeared in the previous five years"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "enterprise IT consultant explaining cloud concepts",
+  "start": 80.5,
+  "end": 88.9,
+  "seconds": 8.4,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a43b4b33fede7c1e8693aa9e.mp4",
+  "line": "Now the other two words IBM, the US technology company, defines data residency as the geographical location of data"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of servers in a large data hall",
+  "start": 88.9,
+  "end": 93.56,
+  "seconds": 4.66,
+  "notes": [],
+  "asset": "shot_014_stock.mp4",
+  "line": "In plain words, it is the physical place of the servers that store or handle it"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government parliament building exterior",
+  "start": 93.56,
+  "end": 99.72,
+  "seconds": 6.16,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "e57eb119679b1edfd8b64114.mp4",
+  "line": "Data sovereignty, IBM says, is the principle that nations have legal authority over data"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government parliament building exterior",
+  "start": 99.72,
+  "end": 105.88,
+  "seconds": 6.16,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "e57eb119679b1edfd8b64114.mp4",
+  "line": "generated or processed within their borders Sovereignty is a legal idea Residency is a geographical one"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "company policy document on a desk",
+  "start": 105.88,
+  "end": 113.28,
+  "seconds": 7.4,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "no stock result; house network animation"
+  ],
+  "asset": "6da7eb6c31a19b67d28fa458.mp4",
+  "line": "IBM adds that residency often comes from a company's own policy or contracts Localisation is a legal requirement"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "judge's gavel on legal papers",
+  "start": 113.28,
+  "end": 116.5,
+  "seconds": 3.22,
+  "notes": [],
+  "asset": "shot_018_stock.mp4",
+  "line": "Residency alone does not settle whose law applies"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customer data form filled in on a tablet",
+  "start": 116.5,
+  "end": 122.76,
+  "seconds": 6.26,
+  "notes": [
+   "absorbed a 2.2s visual shot",
+   "no stock result; house backdrop"
+  ],
+  "asset": "2f61f70ba6cc152b2a67ca25.mp4",
+  "line": "Where data was collected, and who it is about can matter too For a Gulf buyer, this matters"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "official regulation documents with a stamp",
+  "start": 122.76,
+  "end": 128.94,
+  "seconds": 6.18,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "b43c2653cb618856dc1dfa03.mp4",
+  "line": "Several rules coming up are localisation rules while a vendor's residency promise is a company policy"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where it sits. A rule it must sit here. Whose law reaches it.",
+  "start": 128.94,
+  "end": 133.92,
+  "seconds": 4.98,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "87fb84248f6a0179303ce03d.mp4",
+  "line": "So here is a working shorthand Residency is where it sits"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where it sits. A rule it must sit here. Whose law reaches it.",
+  "start": 133.92,
+  "end": 138.9,
+  "seconds": 4.98,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "87fb84248f6a0179303ce03d.mp4",
+  "line": "Localisation is a rule that it must sit here Sovereignty is whose law, and whose hands can reach it"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi skyline at dusk",
+  "start": 138.9,
+  "end": 143.1,
+  "seconds": 4.2,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e946207532934098beaff153.mp4",
+  "line": "Next, what kinds of data some Gulf rules keep in the country"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "legal folder of Gulf regulations",
+  "start": 143.1,
+  "end": 147.71,
+  "seconds": 4.61,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "349402fc2f32a4ae4c193177.mp4",
+  "line": "These are examples, not a full list Our earlier episode on AI rules in the Gulf"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "legal folder of Gulf regulations",
+  "start": 147.71,
+  "end": 152.32,
+  "seconds": 4.61,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "349402fc2f32a4ae4c193177.mp4",
+  "line": "covers the laws themselves Health data in the UAE comes first"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "UAE Federal Law No. 2 of 2019",
+  "start": 152.32,
+  "end": 156.22,
+  "seconds": 3.9,
+  "notes": [],
+  "asset": "1879ec554d5cf33779475913.mp4",
+  "line": "The health data law is Federal Law Number 2 of 2019"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hospital medical records system on a monitor",
+  "start": 156.22,
+  "end": 161.68,
+  "seconds": 5.46,
+  "notes": [],
+  "asset": "shot_027_stock.mp4",
+  "line": "Its Article 13 covers health data linked to health services provided inside the UAE"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hospital server room",
+  "start": 161.68,
+  "end": 166.88,
+  "seconds": 5.2,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "b7e87bf7e91e3c6877c5e426.mp4",
+  "line": "That data may not be stored, processed, generated or transformed outside the country"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "health authority officials in a meeting",
+  "start": 166.88,
+  "end": 172.62,
+  "seconds": 5.74,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "05597ec6038c1d01fbc6d4e2.mp4",
+  "line": "The exception is a resolution from the health authority, in coordination with the Ministry"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "500,000 to 700,000 dirhams | penalty under the UAE health data law",
+  "start": 172.62,
+  "end": 179.06,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "8d7dcff6edf244b978b4c456.mp4",
+  "line": "Breaking that rule carries a penalty of between 500,000 and 700,000 dirhams"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "law firm partners reviewing a decision",
+  "start": 179.06,
+  "end": 187.6,
+  "seconds": 8.54,
+  "notes": [],
+  "asset": "shot_031_stock.mp4",
+  "line": "Latham and Watkins, an international law firm reports that a 2021 ministerial decision kept the in-country default but added exemptions"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "medical researcher working in a laboratory",
+  "start": 187.6,
+  "end": 193.56,
+  "seconds": 5.96,
+  "notes": [],
+  "asset": "shot_032_stock.mp4",
+  "line": "These include overseas treatment, research insurance claims, remote care and patient consent"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "medical data backup on a hospital server",
+  "start": 193.56,
+  "end": 197.84,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "shot_033_stock.mp4",
+  "line": "Several still require a copy of the data to stay in the UAE"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank tower in Dubai",
+  "start": 197.84,
+  "end": 204.46,
+  "seconds": 6.62,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "0d9371d84ea336e8b0ad41e6.mp4",
+  "line": "Now banks The Central Bank of the UAE has an outsourcing regulation, in force since July 2021"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "core banking system on a computer screen",
+  "start": 204.46,
+  "end": 209.69,
+  "seconds": 5.23,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_035_stock.mp4",
+  "line": "It says banks must keep the Master System of Record, which includes all confidential data"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "core banking system on a computer screen",
+  "start": 209.69,
+  "end": 214.92,
+  "seconds": 5.23,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_036_stock.mp4",
+  "line": "continuously stored in the UAE Think of it as the bank's official book of record"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank customer signing a consent form",
+  "start": 214.92,
+  "end": 222.0,
+  "seconds": 7.08,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0839d4636bcbc0783cb0a641.mp4",
+  "line": "Customer confidential data may not be shared outside the UAE without Central Bank approval and the customer's prior written consent"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT subcontractors working in a bank operations room",
+  "start": 222.0,
+  "end": 225.4,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "shot_038_stock.mp4",
+  "line": "Those duties reach the provider's subcontractors too"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Doha skyline at dusk",
+  "start": 225.4,
+  "end": 234.2,
+  "seconds": 8.8,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0e21cd022e0c7b0c068e22fa.mp4",
+  "line": "In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025, on data handling and protection"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank data center in Qatar",
+  "start": 234.2,
+  "end": 239.06,
+  "seconds": 4.86,
+  "notes": [
+   "split: long visual",
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
+  ],
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "line": "Supervised financial institutions must keep their main environment for customer data inside Qatar"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank data center in Qatar",
+  "start": 239.06,
+  "end": 243.92,
+  "seconds": 4.86,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «three data centers linked by bridges of light»",
+   "reused from the last render"
+  ],
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
+  "line": "An environment abroad needs the central bank's explicit approval"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh business district towers",
+  "start": 243.92,
+  "end": 247.1,
+  "seconds": 3.18,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "06d6dc308113e54e0efbc320.mp4",
+  "line": "Saudi Arabia works differently, and its rules are moving"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lawyers discussing a data protection law",
+  "start": 247.1,
+  "end": 254.44,
+  "seconds": 7.34,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "c34603c622a8b7e72e45638a.mp4",
+  "line": "According to King and Spalding, a law firm the Personal Data Protection Law allows transfers abroad under conditions"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "secure data transfer padlock animation",
+  "start": 254.44,
+  "end": 260.9,
+  "seconds": 6.46,
+  "notes": [],
+  "asset": "shot_044_stock.mp4",
+  "line": "A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "encrypted data on a laptop screen",
+  "start": 260.9,
+  "end": 266.22,
+  "seconds": 5.32,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_045_stock.mp4",
+  "line": "The destination needs adequate protection as judged by SDAIA, the Saudi data and AI authority"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "encrypted data on a laptop screen",
+  "start": 266.22,
+  "end": 271.54,
+  "seconds": 5.32,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_046_stock.mp4",
+  "line": "King and Spalding says SDAIA has not yet published its list of adequate countries"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "draft regulation document with tracked changes",
+  "start": 271.54,
+  "end": 279.44,
+  "seconds": 7.9,
+  "notes": [
+   "absorbed a 1.8s visual shot",
+   "no stock result; house network animation"
+  ],
+  "asset": "d6e8bd684e9e40ce768cbdc8.mp4",
+  "line": "Then there is a proposal In October 2026, SDAIA opened a consultation on draft rules It closed on the fifth of November"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Draft Article 23: proposed, not in force",
+  "start": 279.44,
+  "end": 287.6,
+  "seconds": 8.16,
+  "notes": [],
+  "asset": "2056f18c4bd6323645cf37b8.mp4",
+  "line": "Draft Article 23 would add an express requirement to store personal data inside the Kingdom while still allowing lawful transfers"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lawyer highlighting ambiguous wording in a document",
+  "start": 287.6,
+  "end": 295.32,
+  "seconds": 7.72,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e2f09c0b67ff4b8577bae16a.mp4",
+  "line": "Reed Smith, another law firm, says the wording is ambiguous It might mean a local copy must always be kept or it might change nothing"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "unsigned draft document on a desk",
+  "start": 295.32,
+  "end": 298.6,
+  "seconds": 3.28,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "f1167493409d5f8338a41308.mp4",
+  "line": "As of recording, our sources do not show it adopted"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Storage is not processing",
+  "start": 298.6,
+  "end": 304.62,
+  "seconds": 6.02,
+  "notes": [],
+  "asset": "e9946dc834ee71ec2d52949a.mp4",
+  "line": "Now the core idea Where data sits, and where the model works on it, are two different questions"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI chatbot generating an answer on a laptop",
+  "start": 304.62,
+  "end": 308.48,
+  "seconds": 3.86,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e64eff67d13249b6194ffe7c.mp4",
+  "line": "Inference is the moment an AI model reads your request and produces an answer"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU chips on a server board, close-up",
+  "start": 308.48,
+  "end": 312.49,
+  "seconds": 4.01,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a94abc3ca4fda6c813a936ca.mp4",
+  "line": "It runs on GPUs, specialised chips built for that heavy maths"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4f6cdbf892",
+  "start": 312.49,
+  "end": 315.49,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "7f10fe2509388889e09810d3.mp4",
+  "line": "OpenAI separates the two"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hard drives in a storage array, close-up",
+  "start": 315.49,
+  "end": 322.24,
+  "seconds": 6.75,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "7a706ea694776af8e33f2c20.mp4",
+  "line": "Data residency, in its terms, means your content is stored at rest, sitting on disk, in a chosen region"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU servers processing in a data center",
+  "start": 322.24,
+  "end": 327.64,
+  "seconds": 5.4,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e41c1d16d6ad229468e06fc4.mp4",
+  "line": "Inference residency means the model's GPU work on that content also runs only in that region"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Residency: where it is stored",
+  "start": 327.64,
+  "end": 333.16,
+  "seconds": 5.52,
+  "notes": [],
+  "asset": "c8fbe7c32ed0a7a3eb88874f.mp4",
+  "line": "Think of a bank safe-deposit box Your documents sit in a vault in Dubai That is residency"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Inference: where it is read",
+  "start": 333.16,
+  "end": 341.96,
+  "seconds": 8.8,
+  "notes": [
+   "absorbed a 2.0s visual shot"
+  ],
+  "asset": "67fffd5dbdd2330163bf175f.mp4",
+  "line": "But suppose every time you want one read, a courier takes it to an office abroad, opens it, and brings back a summary Your documents still crossed the border"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with storage and GPU racks side by side",
+  "start": 341.96,
+  "end": 346.54,
+  "seconds": 4.58,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "8829991ad34a5b3a67480fa6.mp4",
+  "line": "Inference residency means the reading happens in the same building as the vault"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The small print",
+  "start": 346.54,
+  "end": 352.26,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "45fb132af4e43b91a3b3a53a.mp4",
+  "line": "Even then, the courier's address label may be printed abroad That label is the small print"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "uploading a PDF to an AI tool on a laptop",
+  "start": 352.26,
+  "end": 358.58,
+  "seconds": 6.32,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9e0050427a3d1b64379b0325.mp4",
+  "line": "OpenAI says that even with UAE inference residency some steps may happen or be stored outside the region"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "login and billing screens on a laptop",
+  "start": 358.58,
+  "end": 364.44,
+  "seconds": 5.86,
+  "notes": [],
+  "asset": "shot_062_stock.mp4",
+  "line": "These include pulling text out of uploaded PDFs, routing requests, logins, analytics and billing"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "apps connecting to a cloud service animation",
+  "start": 364.44,
+  "end": 368.92,
+  "seconds": 4.48,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "1c9686e3712342f3930e4229.mp4",
+  "line": "They also include outside connections, such as apps and web search"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "three | ChatGPT Enterprise inference-residency regions",
+  "start": 368.92,
+  "end": 373.77,
+  "seconds": 4.85,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "3a560b70fb492f141fec2529.mp4",
+  "line": "As of November 2026, OpenAI lists three inference-residency"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "three | ChatGPT Enterprise inference-residency regions",
+  "start": 373.77,
+  "end": 378.62,
+  "seconds": 4.85,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "3a560b70fb492f141fec2529.mp4",
+  "line": "regions for ChatGPT Enterprise: Europe, the United States and the UAE"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline aerial at night",
+  "start": 378.62,
+  "end": 382.56,
+  "seconds": 3.94,
+  "notes": [],
+  "asset": "shot_066_stock.mp4",
+  "line": "At the time of recording, the UAE option has fewer features"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "buying software through an online store on a laptop",
+  "start": 382.56,
+  "end": 389.4,
+  "seconds": 6.84,
+  "notes": [],
+  "asset": "shot_067_stock.mp4",
+  "line": "If you buy through AWS Marketplace, Amazon's software store, inference residency is available only in the United States"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "326db74238",
+  "start": 389.4,
+  "end": 397.62,
+  "seconds": 8.22,
+  "notes": [],
+  "asset": "307b042ed01f8bc5c8cae38a.mp4",
+  "line": "OpenAI's developer documentation puts it in one sentence: \"Support for regional storage does not imply support for regional processing.\""
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai bank headquarters exterior",
+  "start": 397.62,
+  "end": 405.81,
+  "seconds": 8.19,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "6fab00986d2f74e53e7eedbc.mp4",
+  "line": "A dated example On the nineteenth of October 2026, Emirates NBD a Dubai-based bank, announced a deal with OpenAI"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai bank headquarters exterior",
+  "start": 405.81,
+  "end": 414.0,
+  "seconds": 8.19,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "6fab00986d2f74e53e7eedbc.mp4",
+  "line": "The bank says it will be the first in the Middle East and North Africa to run GPT models on in-country inference in the UAE"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ebc2c209e9",
+  "start": 414.0,
+  "end": 419.29,
+  "seconds": 5.29,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "0f0f3ecd2820473e963a988a.mp4",
+  "line": "Microsoft, in October 2025, announced in-country"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ebc2c209e9",
+  "start": 419.29,
+  "end": 424.58,
+  "seconds": 5.29,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0f0f3ecd2820473e963a988a.mp4",
+  "line": "processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi data center exterior",
+  "start": 424.58,
+  "end": 431.96,
+  "seconds": 7.38,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "c5cd7654f925e0b37ffd3dc4.mp4",
+  "line": "It says the data is stored and processed in the UAE \"under normal operations\" Our sources do not confirm that it has gone live"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4376c0b511",
+  "start": 431.96,
+  "end": 437.81,
+  "seconds": 5.85,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "0a9cc6f2685a87008707af7d.mp4",
+  "line": "Other vendors use different switches Anthropic, the company behind the Claude models"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4376c0b511",
+  "start": 437.81,
+  "end": 443.66,
+  "seconds": 5.85,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0a9cc6f2685a87008707af7d.mp4",
+  "line": "offers an inference setting of United States only, or global Global can run in any available geography"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "developer calling an API from code on a laptop",
+  "start": 443.66,
+  "end": 451.64,
+  "seconds": 7.98,
+  "notes": [],
+  "asset": "shot_076_stock.mp4",
+  "line": "Google Cloud says a request to a global endpoint the web address your software calls, may be processed anywhere in the world"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "No Gulf processing option listed",
+  "start": 451.64,
+  "end": 457.92,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "285b2173cc8b7735adc40c31.mp4",
+  "line": "As of November 2026, neither company's processing documentation that we read lists a Gulf option"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What exists, and what is only announced",
+  "start": 457.92,
+  "end": 462.82,
+  "seconds": 4.9,
+  "notes": [],
+  "asset": "876c5f0f6a060be145aa9498.mp4",
+  "line": "Next, a short timeline, so you know what exists and what is only announced"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "aerial view of a data center campus",
+  "start": 462.82,
+  "end": 465.88,
+  "seconds": 3.06,
+  "notes": [],
+  "asset": "shot_079_stock.mp4",
+  "line": "A cloud region is a cluster of data centres in one area"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "separate data center buildings on a campus",
+  "start": 465.88,
+  "end": 468.9,
+  "seconds": 3.02,
+  "notes": [],
+  "asset": "shot_080_stock.mp4",
+  "line": "An availability zone is a separate site inside it"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2bb2e061a6",
+  "start": 468.9,
+  "end": 473.2,
+  "seconds": 4.3,
+  "notes": [],
+  "asset": "1c65815ef51bd6553121904e.mp4",
+  "line": "Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ee2a1d5ce4",
+  "start": 473.2,
+  "end": 477.66,
+  "seconds": 4.46,
+  "notes": [],
+  "asset": "53c2185c5d53a069b3196a0d.mp4",
+  "line": "AWS, Amazon's cloud arm, launched its Bahrain region the same year"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "e715317f19",
+  "start": 477.66,
+  "end": 484.52,
+  "seconds": 6.86,
+  "notes": [],
+  "asset": "3536f4c15bb59682ccdecd9b.mp4",
+  "line": "In August 2022, AWS added a UAE region and Microsoft opened one in Qatar"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "be0ecfec85",
+  "start": 484.52,
+  "end": 493.08,
+  "seconds": 8.56,
+  "notes": [],
+  "asset": "1f0783d6e37cdad54d3015e8.mp4",
+  "line": "DatacenterDynamics, a trade publication, reports Google launched regions in Doha and in Dammam Saudi Arabia, in 2023"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "four | Oracle cloud regions in the Gulf",
+  "start": 493.08,
+  "end": 498.38,
+  "seconds": 5.3,
+  "notes": [],
+  "asset": "503336e5361997eca578baff.mp4",
+  "line": "Oracle lists four Gulf regions: Riyadh, Jeddah Abu Dhabi and Dubai"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT manager comparing cloud regions on a laptop",
+  "start": 498.38,
+  "end": 504.22,
+  "seconds": 5.84,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ab8e8a9c563843f04b376a89.mp4",
+  "line": "So a Gulf buyer already has several choices of where data is stored Where the AI itself runs is the harder question"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2e3409a71d",
+  "start": 504.22,
+  "end": 509.42,
+  "seconds": 5.2,
+  "notes": [],
+  "asset": "e552cd963537b7b7233acf71.mp4",
+  "line": "Microsoft and AWS each announced a Saudi region for late 2026"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "16da9041dc",
+  "start": 509.42,
+  "end": 514.76,
+  "seconds": 5.34,
+  "notes": [
+   "absorbed a 2.6s visual shot"
+  ],
+  "asset": "c5b207138861ac44a100f33c.mp4",
+  "line": "Our sources do not confirm either launch Regional companies offer in-country AI too"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "9324e6f7b3",
+  "start": 514.76,
+  "end": 519.92,
+  "seconds": 5.16,
+  "notes": [],
+  "asset": "c31922b144dbca21aafa9272.mp4",
+  "line": "HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "307f5b4d1e",
+  "start": 519.92,
+  "end": 528.28,
+  "seconds": 8.36,
+  "notes": [],
+  "asset": "0146c79e050c67684e2d0940.mp4",
+  "line": "In August 2025, HUMAIN and its partner Groq announced OpenAI's openly released models running in HUMAIN's data centres in Saudi Arabia"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "software engineer integrating an AI model in code",
+  "start": 528.28,
+  "end": 532.56,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "shot_091_stock.mp4",
+  "line": "These are models a company calls from its own software, not ChatGPT"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d0dacff017",
+  "start": 532.56,
+  "end": 537.12,
+  "seconds": 4.56,
+  "notes": [],
+  "asset": "6f72effa5d050451c220d331.mp4",
+  "line": "Core42 is G42's cloud and AI company, based in Abu Dhabi"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "bcf1259476",
+  "start": 537.12,
+  "end": 544.7,
+  "seconds": 7.58,
+  "notes": [],
+  "asset": "ea308aaf74367fd8da800868.mp4",
+  "line": "In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank operations staff working on computers",
+  "start": 544.7,
+  "end": 550.26,
+  "seconds": 5.56,
+  "notes": [],
+  "asset": "shot_094_stock.mp4",
+  "line": "It is meant for licensed financial institutions Our sources do not confirm that it is live"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where is it stored? Where does it run?",
+  "start": 550.26,
+  "end": 557.54,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "562e8188a3975fe4e2a4ee8e.mp4",
+  "line": "So the same two questions apply as with the US vendors Where is the data stored? And where does the model actually run?"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "procurement team questioning a vendor in a meeting",
+  "start": 557.54,
+  "end": 561.98,
+  "seconds": 4.44,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "62e699d4e72dfdf5aa36d258.mp4",
+  "line": "Finally, what to ask a vendor, and why in-country is not the same as safe"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. Where is it stored, including backups?",
+  "start": 561.98,
+  "end": 566.82,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "e4ed9056ed12eefae185e70c.mp4",
+  "line": "One: where is my data stored at rest, including backups?"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Where does inference run, on which models?",
+  "start": 566.82,
+  "end": 570.62,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "5c209a81e309372b2ada9fac.mp4",
+  "line": "Two: where does inference run, and on which models?"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. Which steps still run abroad?",
+  "start": 570.62,
+  "end": 573.82,
+  "seconds": 3.2,
+  "notes": [],
+  "asset": "b42233fb9c487d8c677dc599.mp4",
+  "line": "Three: which steps still run outside the country?"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "4. Does a marketplace change it?",
+  "start": 573.82,
+  "end": 577.66,
+  "seconds": 3.84,
+  "notes": [],
+  "asset": "97b1da40b27f5787a8e46484.mp4",
+  "line": "Four: does the answer change if I buy through a marketplace?"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "5. If the site goes down, where is the copy?",
+  "start": 577.66,
+  "end": 583.92,
+  "seconds": 6.26,
+  "notes": [],
+  "asset": "6de9faa7973d9ca305f96b80.mp4",
+  "line": "Five: if the in-country site goes down, where is the copy, and do our rules allow it there?"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7889cd553",
+  "start": 583.92,
+  "end": 589.0,
+  "seconds": 5.08,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "46e33422ca15776e60ea818f.mp4",
+  "line": "Here is why the fifth matters On the first of March 2026, AWS said a UAE"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7889cd553",
+  "start": 589.0,
+  "end": 594.08,
+  "seconds": 5.08,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "46e33422ca15776e60ea818f.mp4",
+  "line": "availability zone was impacted by objects that struck the data centre"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7c53a0530",
+  "start": 594.08,
+  "end": 599.02,
+  "seconds": 4.94,
+  "notes": [],
+  "asset": "69bc6ea307aecb74b0848bb5.mp4",
+  "line": "AWS later said two UAE facilities were directly struck by drones"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "two of three | UAE availability zones impaired",
+  "start": 599.02,
+  "end": 605.88,
+  "seconds": 6.86,
+  "notes": [],
+  "asset": "3876db67bf6ccc3102a234c4.mp4",
+  "line": "With two of its three UAE zones impaired, even storage built to survive losing one zone saw high failure rates"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT team backing up servers to another region",
+  "start": 605.88,
+  "end": 611.08,
+  "seconds": 5.2,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "fbe85700013c3d4f2107824a.mp4",
+  "line": "AWS advised customers to back up data and consider moving workloads to other regions"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a245cf65a8",
+  "start": 611.08,
+  "end": 619.04,
+  "seconds": 7.96,
+  "notes": [],
+  "asset": "cb349046723bf0443f89adfd.mp4",
+  "line": "In September 2026, it said it could not restore data held only in one UAE zone, or only in its Bahrain region"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers restoring servers in a data center",
+  "start": 619.04,
+  "end": 623.24,
+  "seconds": 4.2,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "5a87a7e0a5124cb0f61c36ba.mp4",
+  "line": "AWS says a Bahrain update is due in early 2027"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Store in the UAE, or move to other regions?",
+  "start": 623.24,
+  "end": 631.16,
+  "seconds": 7.92,
+  "notes": [
+   "absorbed a 2.1s visual shot"
+  ],
+  "asset": "a37552d85c3520939ab35242.mp4",
+  "line": "Now set that beside the bank rule: store in the UAE And beside the advice: move to other regions They can pull in opposite directions"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Personal view",
+  "start": 631.16,
+  "end": 634.16,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "13e32d64acefcc92032f88f9.mp4",
+  "line": "This next part is my personal view"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "modern data center opening in the Gulf",
+  "start": 634.16,
+  "end": 641.18,
+  "seconds": 7.02,
+  "notes": [],
+  "asset": "shot_111_stock.mp4",
+  "line": "I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "client writing questions on a vendor questionnaire",
+  "start": 641.18,
+  "end": 646.54,
+  "seconds": 5.36,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "13f4353ead33879358bcbbf6.mp4",
+  "line": "When I was selling, many clients asked in writing where the servers sit and what happens to the data"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data encryption padlock on a server screen",
+  "start": 646.54,
+  "end": 652.32,
+  "seconds": 5.78,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "915fc4f70fb2a2021c5bda4a.mp4",
+  "line": "They asked where the data is stored, where it is processed, and how it is secured and encrypted"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI model running on remote servers animation",
+  "start": 652.32,
+  "end": 657.16,
+  "seconds": 4.84,
+  "notes": [
+   "no stock result; our own library clip «glowing sphere of connections, AI model»",
+   "reused from the last render"
+  ],
+  "asset": "d96c853d86acded1d98888cc.mp4",
+  "line": "With AI, those questions matter even more because the model may run somewhere else"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "written vendor answers in a binder",
+  "start": 657.16,
+  "end": 664.3,
+  "seconds": 7.14,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "a324e37791e7f0608bc7c35f.mp4",
+  "line": "Here is something practical A useful habit is to get those five answers in writing, model by model and feature by feature"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "compliance officer and IT engineer reviewing a document together",
+  "start": 664.3,
+  "end": 667.68,
+  "seconds": 3.38,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "863c06eb583b192a13c762ea.mp4",
+  "line": "And to read them with compliance and IT in the same room"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "two colleagues reading the same report",
+  "start": 667.68,
+  "end": 674.14,
+  "seconds": 6.46,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "0f85a2fe63514bc6894382aa.mp4",
+  "line": "Those two teams often read the same document and hear different things What goes into a contract is a question for your lawyer"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Could you show them the page?",
+  "start": 674.14,
+  "end": 681.44,
+  "seconds": 7.3,
+  "notes": [],
+  "asset": "834683a45441c72f5ff30d10.mp4",
+  "line": "So my question to you is this If your regulator asked where the model ran not just where the data sits, could you show them the page?"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Three things to remember",
+  "start": 681.44,
+  "end": 684.44,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "454ebd3426b50bfac258f24a.mp4",
+  "line": "Three things to remember"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. Residency, localisation, sovereignty differ",
+  "start": 684.44,
+  "end": 687.44,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "01a415a53afdd376824c6389.mp4",
+  "line": "First, residency, localisation and sovereignty are different"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server racks inside a national data center",
+  "start": 687.44,
+  "end": 692.22,
+  "seconds": 4.78,
+  "notes": [
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "line": "Where data sits, a rule that it must sit there and whose law reaches it"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Storage is not processing",
+  "start": 692.22,
+  "end": 695.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "4449790712a7411384337d73.mp4",
+  "line": "Second, storage is not processing"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "buyer questioning a cloud vendor across a table",
+  "start": 695.22,
+  "end": 699.48,
+  "seconds": 4.26,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "cf37d6f4a0de806e4b317c00.mp4",
+  "line": "Ask every vendor two questions: where does it sit, and where does it run?"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. In-country is not resilient by itself",
+  "start": 699.48,
+  "end": 702.9,
+  "seconds": 3.42,
+  "notes": [],
+  "asset": "ad59a98838cd801dfe4812f5.mp4",
+  "line": "Third, in-country is not the same as resilient"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "backup servers in a second data center",
+  "start": 702.9,
+  "end": 708.18,
+  "seconds": 5.28,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "d104ce8f74ddbeaaad7c98dc.mp4",
+  "line": "Ask how many separate sites hold your data in the country, and where the backup lives"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "backup servers in a second data center",
+  "start": 708.18,
+  "end": 713.46,
+  "seconds": 5.28,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "d104ce8f74ddbeaaad7c98dc.mp4",
+  "line": "And again, this is not legal advice Read the current official text, and ask a qualified lawyer"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "abstract technology background animation",
+  "start": 713.46,
+  "end": 727.6,
+  "seconds": 14.14,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_127_stock.mp4",
+  "line": "Next in «AI for Decision-Makers»: how to write a company AI policy, so your teams know what they can use, and how If this helped, please like the video, then subscribe, and tell me in the comments which question your vendor found hardest to answer"
+ }
+]
