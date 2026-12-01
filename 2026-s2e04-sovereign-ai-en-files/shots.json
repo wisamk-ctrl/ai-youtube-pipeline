@@ -1,0 +1,1447 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 0.0,
+  "end": 3.1,
+  "seconds": 3.1,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "Gulf states say they want their own AI"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI chips on a circuit board macro",
+  "start": 3.1,
+  "end": 7.96,
+  "seconds": 4.86,
+  "notes": [],
+  "asset": "shot_001_stock.mp4",
+  "line": "Yet much of the hardware, the cloud and the rules that govern them come from abroad"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "six glowing layers stacking into a tower, dark blue, slow push-in",
+  "start": 7.96,
+  "end": 12.7,
+  "seconds": 4.74,
+  "notes": [],
+  "asset": "shot_002_generated.mp4",
+  "line": "By the end, you'll know what sovereign AI really means, layer by layer"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server racks in a data centre, blue light",
+  "start": 12.7,
+  "end": 21.9,
+  "seconds": 9.2,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What sovereign AI means",
+  "start": 21.9,
+  "end": 24.9,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "b0844784063a145fd5d792c4.mp4",
+  "line": "First, what the phrase actually means"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8086bdb0ad",
+  "start": 24.9,
+  "end": 30.78,
+  "seconds": 5.88,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "2192032263c9534ccf3ca66f.mp4",
+  "line": "NVIDIA, the chipmaker, defines sovereign AI as \"a nation's domestic capability to produce"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8086bdb0ad",
+  "start": 30.78,
+  "end": 37.62,
+  "seconds": 6.84,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "2192032263c9534ccf3ca66f.mp4",
+  "line": "artificial intelligence using its own infrastructure data, workforce, and business networks.\" NVIDIA"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "traditional Gulf architecture in an old town",
+  "start": 37.62,
+  "end": 43.5,
+  "seconds": 5.88,
+  "notes": [],
+  "asset": "shot_007_stock.mp4",
+  "line": "says the goal is to protect local languages values, culture and history"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 43.5,
+  "end": 48.47,
+  "seconds": 4.97,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "6f8b1fe35e91e6e55e92d8d5.mp4",
+  "line": "Its chief, Jensen Huang, speaking in May 2025"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 48.47,
+  "end": 53.44,
+  "seconds": 4.97,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_009_photo.mp4",
+  "line": "put it more simply: \"AI, like electricity and internet, is essential infrastructure for every"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The AI stack: six layers",
+  "start": 53.44,
+  "end": 59.84,
+  "seconds": 6.4,
+  "notes": [],
+  "asset": "85e12944a44003dced77e101.mp4",
+  "line": "nation.\" To see what \"your own AI\" involves picture AI as a stack, six layers high"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU chip close-up on a motherboard",
+  "start": 59.84,
+  "end": 65.08,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "shot_011_stock.mp4",
+  "line": "At the bottom are chips, the specialised processors called GPUs that do the heavy maths"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center building exterior at night",
+  "start": 65.08,
+  "end": 68.82,
+  "seconds": 3.74,
+  "notes": [],
+  "asset": "shot_012_stock.mp4",
+  "line": "Above them sit data centres, the buildings full of those chips"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing network animation",
+  "start": 68.82,
+  "end": 76.78,
+  "seconds": 7.96,
+  "notes": [
+   "absorbed a 3.0s visual shot",
+   "absorbed a 1.4s visual shot"
+  ],
+  "asset": "shot_013_stock.mp4",
+  "line": "Then comes the cloud, the service that rents that computing out Then the models, the AI systems themselves Then the data they learn from"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "software engineers working together in an office",
+  "start": 76.78,
+  "end": 79.92,
+  "seconds": 3.14,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "e3f6d93490508f3b10a5aaaa.mp4",
+  "line": "And finally, the people who build all of it"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "An analogy",
+  "start": 79.92,
+  "end": 85.32,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "beb73e4a7f2bf1a5a598e632.mp4",
+  "line": "Or think of a restaurant you own The building is yours, and so is the menu in your own language"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "You own it, but not the cooking",
+  "start": 85.32,
+  "end": 93.74,
+  "seconds": 8.42,
+  "notes": [],
+  "asset": "176a7d00204e4ba761aaafba.mp4",
+  "line": "But the ovens come from one supplier, who decides which chefs may use them and can inspect your kitchen So you own the restaurant, but not quite the cooking"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A spectrum, not a switch",
+  "start": 93.74,
+  "end": 98.74,
+  "seconds": 5.0,
+  "notes": [],
+  "asset": "cca89b94fabf10316185a27a.mp4",
+  "line": "That is why the think tanks treat sovereignty as a spectrum, not an on-off switch"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government policy meeting around a table",
+  "start": 98.74,
+  "end": 107.74,
+  "seconds": 9.0,
+  "notes": [],
+  "asset": "shot_018_stock.mp4",
+  "line": "Brookings calls it a range of strategies for making independent decisions about AI, \"rather than literal autarky.\" Autarky means total self-sufficiency"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "think tank researchers in a conference room",
+  "start": 107.74,
+  "end": 113.54,
+  "seconds": 5.8,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0dfc59664f55d866037fc8ab.mp4",
+  "line": "The Tony Blair Institute says it \"is about strategic agency, not self-sufficiency.\" And Muhanad Seloom"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs",
+  "start": 113.54,
+  "end": 118.3,
+  "seconds": 4.76,
+  "notes": [
+   "split: long visual",
+   "no checked photo; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ebc6ce3ade8a67f46b80a375.mp4",
+  "line": "writing for the Middle East Council on Global Affairs offers a clear test"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs",
+  "start": 118.3,
+  "end": 123.06,
+  "seconds": 4.76,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no checked photo; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ebc6ce3ade8a67f46b80a375.mp4",
+  "line": "Sovereignty, he writes, is \"the capacity to make consequential choices without another"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with network connections",
+  "start": 123.06,
+  "end": 128.28,
+  "seconds": 5.22,
+  "notes": [],
+  "asset": "shot_022_stock.mp4",
+  "line": "party's permission.\" If no country can own every layer, why is everyone chasing it?"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Four motives",
+  "start": 128.28,
+  "end": 133.78,
+  "seconds": 5.5,
+  "notes": [
+   "absorbed a 1.3s visual shot",
+   "card held 11s",
+   "split: long visual"
+  ],
+  "asset": "1c11900cec4305c9a415a5ee.mp4",
+  "line": "Brookings lists four motives: national security economic competitiveness, getting your language"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Four motives",
+  "start": 133.78,
+  "end": 139.28,
+  "seconds": 5.5,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "1c11900cec4305c9a415a5ee.mp4",
+  "line": "and culture into AI, and influence over global AI rules"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 139.28,
+  "end": 143.78,
+  "seconds": 4.5,
+  "notes": [
+   "after a card: house animation",
+   "house shot; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "Carnegie says these share one underlying worry: dependence The numbers show why"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than ninety per cent | of global AI data-centre capacity, US and China",
+  "start": 143.78,
+  "end": 148.37,
+  "seconds": 4.59,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "ab78ccd42d71d7783cb96793.mp4",
+  "line": "The Tony Blair Institute said in early 2026 that the US and China control more than ninety"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than ninety per cent | of global AI data-centre capacity, US and China",
+  "start": 148.37,
+  "end": 152.96,
+  "seconds": 4.59,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "ab78ccd42d71d7783cb96793.mp4",
+  "line": "per cent of global AI data-centre capacity"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Washington DC skyline",
+  "start": 152.96,
+  "end": 157.18,
+  "seconds": 4.22,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "92a5df27a7f34d38d51c9849.mp4",
+  "line": "Carnegie cites a report by CNAS, a Washington security think tank"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "fifty-two per cent | of tracked AI projects used NVIDIA chips",
+  "start": 157.18,
+  "end": 165.86,
+  "seconds": 8.68,
+  "notes": [
+   "absorbed a 1.6s visual shot"
+  ],
+  "asset": "7c8281f2a6285d1e62fb96aa.mp4",
+  "line": "It says NVIDIA alone supplied the chips for fifty-two per cent of tracked AI infrastructure projects worldwide Language matters too"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "678333367e",
+  "start": 165.86,
+  "end": 171.78,
+  "seconds": 5.92,
+  "notes": [],
+  "asset": "5d9274c6f9083ed253348f59.mp4",
+  "line": "NVIDIA argues that local models trained on local data can reflect regional dialects and cultural context"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Arab colleagues talking in a modern office",
+  "start": 171.78,
+  "end": 177.24,
+  "seconds": 5.46,
+  "notes": [
+   "absorbed a 2.3s visual shot"
+  ],
+  "asset": "shot_031_stock.mp4",
+  "line": "In the Gulf, that would mean Arabic and its dialects The Gulf also has a natural edge"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "power plant transmission towers in the desert",
+  "start": 177.24,
+  "end": 182.24,
+  "seconds": 5.0,
+  "notes": [
+   "absorbed a 2.9s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_032_stock.mp4",
+  "line": "The Tony Blair Institute names the UAE and Saudi Arabia among countries with structural"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "power plant transmission towers in the desert",
+  "start": 182.24,
+  "end": 187.24,
+  "seconds": 5.0,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "074ebeb18c5f4babd9703d14.mp4",
+  "line": "energy advantages for AI AI runs on electricity, and lots of it"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Three Gulf playbooks",
+  "start": 187.24,
+  "end": 192.14,
+  "seconds": 4.9,
+  "notes": [
+   "absorbed a 2.1s visual shot"
+  ],
+  "asset": "3d58adc8c1a3b30aad5b46e9.mp4",
+  "line": "Now, how three Gulf states are actually doing it The UAE started early"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI",
+  "start": 192.14,
+  "end": 196.99,
+  "seconds": 4.85,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "4b275e657a98339a2aca67fe.mp4",
+  "line": "In 2017, WAM, the state news agency, reports"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI",
+  "start": 196.99,
+  "end": 201.84,
+  "seconds": 4.85,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:Omar Sultan Al Olama at the 2023 World Economic Forum (cropped).jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_036_photo.mp4",
+  "line": "it appointed the world's first federal Minister of Artificial Intelligence, His Excellency Omar Sultan Al Olama"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "university campus with students walking",
+  "start": 201.84,
+  "end": 205.7,
+  "seconds": 3.86,
+  "notes": [],
+  "asset": "shot_037_stock.mp4",
+  "line": "It founded the university MBZUAI in 2019"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital government services on a tablet",
+  "start": 205.7,
+  "end": 210.32,
+  "seconds": 4.62,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "cb25b5609ccbea6201120a2c.mp4",
+  "line": "Its national strategy aims to make it a leading AI nation by 2031"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "one and a half billion dollars | Microsoft's investment in G42, April 2024",
+  "start": 210.32,
+  "end": 217.88,
+  "seconds": 7.56,
+  "notes": [],
+  "asset": "6109cd5500bcc4980805372f.mp4",
+  "line": "In April 2024, Microsoft invested one and a half billion dollars in G42, Abu Dhabi's AI champion"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d61222f33c",
+  "start": 217.88,
+  "end": 221.54,
+  "seconds": 3.66,
+  "notes": [],
+  "asset": "f63e962e3127ab2ca8ce58b8.mp4",
+  "line": "G42 agreed to run its AI on Microsoft's Azure cloud"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "e9a54404c9",
+  "start": 221.54,
+  "end": 226.0,
+  "seconds": 4.46,
+  "notes": [],
+  "asset": "78b7609cc112483f74eb29b8.mp4",
+  "line": "The deal sits under an agreement developed with both the UAE and US governments"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "vast glowing AI campus of server halls in the desert at night, aerial slow dolly",
+  "start": 226.0,
+  "end": 234.58,
+  "seconds": 8.58,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "shot_042_generated.mp4",
+  "line": "In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi A gigawatt is a unit of electrical power"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of servers with blinking lights",
+  "start": 234.58,
+  "end": 238.3,
+  "seconds": 3.72,
+  "notes": [],
+  "asset": "shot_043_stock.mp4",
+  "line": "Here, it signals how much computing a site can run"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud data center corridor",
+  "start": 238.3,
+  "end": 245.18,
+  "seconds": 6.88,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "bf2db72cc1d65e42d18302e3.mp4",
+  "line": "WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers and other approved providers"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f2a13ffab4",
+  "start": 245.18,
+  "end": 253.12,
+  "seconds": 7.94,
+  "notes": [],
+  "asset": "af427916c4b171dc17c3415f.mp4",
+  "line": "Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 megawatts | first Stargate UAE phase, expected in 2026",
+  "start": 253.12,
+  "end": 259.48,
+  "seconds": 6.36,
+  "notes": [],
+  "asset": "a4db1a9359473d9abb400f62.mp4",
+  "line": "In 2025, G42 said it expected the first 200 megawatts to go live in 2026"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Falcon, Jais, K2 Think",
+  "start": 259.48,
+  "end": 265.92,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "2ea5d9d66c815be4f6baa12d.mp4",
+  "line": "The UAE has also released open-weight Arabic-capable models: Falcon, Jais and K2 Think"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "developer downloading AI models on a laptop",
+  "start": 265.92,
+  "end": 270.8,
+  "seconds": 4.88,
+  "notes": [
+   "absorbed a 1.4s visual shot"
+  ],
+  "asset": "shot_048_stock.mp4",
+  "line": "Open-weight means anyone can download and run them Saudi Arabia took a different route"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh business district towers at night",
+  "start": 270.8,
+  "end": 276.48,
+  "seconds": 5.68,
+  "notes": [
+   "no stock result; our own library clip «office tower at night, floors going dark»",
+   "reused from the last render"
+  ],
+  "asset": "f8365f98245963af0417041e.mp4",
+  "line": "In May 2025, Saudi Arabia launched HUMAIN under the Public Investment Fund"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "oil refinery towers at dusk",
+  "start": 276.48,
+  "end": 282.18,
+  "seconds": 5.7,
+  "notes": [],
+  "asset": "shot_050_stock.mp4",
+  "line": "The fund says HUMAIN builds \"the entire AI stack,\" and supports Vision 2030 \"by reducing"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f7e66de6d9",
+  "start": 282.18,
+  "end": 290.6,
+  "seconds": 8.42,
+  "notes": [],
+  "asset": "c9bfb30b92cab3d3228c5348.mp4",
+  "line": "reliance on oil.\" NVIDIA and HUMAIN announced plans for up to 500 megawatts of \"AI factories,\" meaning large AI data centres"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "18,000 | NVIDIA GB300 chips in the first phase",
+  "start": 290.6,
+  "end": 295.87,
+  "seconds": 5.27,
+  "notes": [],
+  "asset": "5305ed9a5275b2e0db01adce.mp4",
+  "line": "The first phase is a supercomputer with 18,000 of NVIDIA's GB300 chips"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Arabic chatbot conversation on a smartphone",
+  "start": 295.87,
+  "end": 302.62,
+  "seconds": 6.75,
+  "notes": [],
+  "asset": "shot_053_stock.mp4",
+  "line": "HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Doha skyline at night",
+  "start": 302.62,
+  "end": 309.52,
+  "seconds": 6.9,
+  "notes": [],
+  "asset": "shot_054_stock.mp4",
+  "line": "Qatar's national AI company, Qai, launched in December 2025, under the Qatar Investment Authority"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "twenty billion dollars | Brookfield and Qai joint venture",
+  "start": 309.52,
+  "end": 313.96,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "ce438a9f6a254f50f08da010.mp4",
+  "line": "That same month came a twenty-billion-dollar AI infrastructure joint venture"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction site with cranes",
+  "start": 313.96,
+  "end": 318.16,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "shot_056_stock.mp4",
+  "line": "The partners are Brookfield, a global investment firm, and Qai"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Arabic text on a laptop screen",
+  "start": 318.16,
+  "end": 322.4,
+  "seconds": 4.24,
+  "notes": [],
+  "asset": "shot_057_stock.mp4",
+  "line": "Qatar's own Arabic model, Fanar, launched in December 2024"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The rulebook",
+  "start": 322.4,
+  "end": 328.96,
+  "seconds": 6.56,
+  "notes": [],
+  "asset": "e31d3fa3eb125d4ecd2f29d6.mp4",
+  "line": "Next, the rulebook that decides who gets the chips, and a deadline that runs to April 2027"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "shipping containers at a port terminal",
+  "start": 328.96,
+  "end": 333.14,
+  "seconds": 4.18,
+  "notes": [],
+  "asset": "shot_059_stock.mp4",
+  "line": "Export controls are rules on which countries may buy sensitive technology"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Washington DC Capitol building",
+  "start": 333.14,
+  "end": 340.54,
+  "seconds": 7.4,
+  "notes": [],
+  "asset": "shot_060_stock.mp4",
+  "line": "In January 2025, the Biden administration issued the AI Diffusion Rule It sorted countries into three tiers"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customs officer inspecting cargo",
+  "start": 340.54,
+  "end": 346.02,
+  "seconds": 5.48,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "14f7da3553468e93fbc1b5f0.mp4",
+  "line": "Countries in the middle tier would have faced chip limits, many for the first time It was never enforced"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "US government building with columns",
+  "start": 346.02,
+  "end": 350.6,
+  "seconds": 4.58,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "348ea030e0fe9e8e75ba96e0.mp4",
+  "line": "In May 2025, the Commerce Department told officials not to enforce it"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "officials signing an agreement at a table",
+  "start": 350.6,
+  "end": 353.82,
+  "seconds": 3.22,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "1aab80af745470b50a674ce3.mp4",
+  "line": "Instead came country-by-country deals"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "259c9f0530",
+  "start": 353.82,
+  "end": 360.1,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "d64e1ee953777102769950f5.mp4",
+  "line": "In November 2025, the data-centre trade publication DCD carried a Wall Street Journal report"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "up to 35,000 | GB300 systems each for HUMAIN and G42",
+  "start": 360.1,
+  "end": 366.76,
+  "seconds": 6.66,
+  "notes": [],
+  "asset": "5794b7f74a2571a8ecede5cf.mp4",
+  "line": "It said the US approved up to 35,000 GB300 systems each for HUMAIN and G42"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "security guard at a data center entrance",
+  "start": 366.76,
+  "end": 373.44,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "shot_066_stock.mp4",
+  "line": "Commerce said approvals were conditioned on \"rigorous security and reporting requirements.\" It did not say what those were"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI chips on a production line",
+  "start": 373.44,
+  "end": 379.84,
+  "seconds": 6.4,
+  "notes": [],
+  "asset": "shot_067_stock.mp4",
+  "line": "In July 2026, under a US Commerce Department rule, the UAE's export status was upgraded"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Major Defense Partner",
+  "start": 379.84,
+  "end": 386.84,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "a40f7d81337cc6787b4b35f3.mp4",
+  "line": "The rule cited the UAE's role as a Major Defense Partner a formal US status for close military partners"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hardware being unboxed in a data center",
+  "start": 386.84,
+  "end": 392.38,
+  "seconds": 5.54,
+  "notes": [],
+  "asset": "shot_069_stock.mp4",
+  "line": "UAE government agencies and approved companies can receive advanced chips without a licence"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "eight | US firms among the approved companies",
+  "start": 392.38,
+  "end": 397.88,
+  "seconds": 5.5,
+  "notes": [],
+  "asset": "fc4cf3e408000258baabd2ec.mp4",
+  "line": "The approved companies include eight US firms among them Microsoft and OpenAI"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "270 days | for G42 and Core42",
+  "start": 397.88,
+  "end": 402.48,
+  "seconds": 4.6,
+  "notes": [],
+  "asset": "9982af015b0d20ac032c3aa1.mp4",
+  "line": "G42 and its subsidiary Core42 got 270 days"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Become US companies, or reapply",
+  "start": 402.48,
+  "end": 405.94,
+  "seconds": 3.46,
+  "notes": [],
+  "asset": "b94dbad61a79825628194428.mp4",
+  "line": "After that, they must \"become US companies\" or reapply"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "026f9946cb",
+  "start": 405.94,
+  "end": 412.48,
+  "seconds": 6.54,
+  "notes": [],
+  "asset": "f21af06a77a096c4ebfd967b.mp4",
+  "line": "Then, in November 2026, a new US rule formally rescinded the Diffusion Rule"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network engineers in a data center control room",
+  "start": 412.48,
+  "end": 420.2,
+  "seconds": 7.72,
+  "notes": [],
+  "asset": "shot_074_stock.mp4",
+  "line": "Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Licence needed, approval presumed",
+  "start": 420.2,
+  "end": 426.42,
+  "seconds": 6.22,
+  "notes": [],
+  "asset": "3407ad72df7e8b6fea46b0b2.mp4",
+  "line": "According to the consultancy EY, the UAE still needs a licence, but approval is presumed"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office workers in a modern Abu Dhabi tower",
+  "start": 426.42,
+  "end": 431.26,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "shot_076_stock.mp4",
+  "line": "And its approved companies keep their exemption The Tony Blair Institute sums up the bargain"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "secure server room with locked cabinets",
+  "start": 431.26,
+  "end": 439.88,
+  "seconds": 8.62,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "6e762cb9e8e6f4dda3b6f6c5.mp4",
+  "line": "The UAE gets \"secure access to US frontier compute by accepting export controls and limits on Chinese collaboration.\" Frontier compute"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "supercomputer cluster with glowing lights",
+  "start": 439.88,
+  "end": 443.68,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "shot_078_stock.mp4",
+  "line": "means the most advanced AI chips and data centres"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Owned and rented layers",
+  "start": 443.68,
+  "end": 447.88,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "7d92e5f7579d0f6c4b948972.mp4",
+  "line": "Finally, the hard question: which layers can a country really own?"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "unfinished concrete building construction",
+  "start": 447.88,
+  "end": 452.6,
+  "seconds": 4.72,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_080_stock.mp4",
+  "line": "Brookings warns that sovereign AI can become \"a vehicle for protectionism,\" fragmented standards"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "unfinished concrete building construction",
+  "start": 452.6,
+  "end": 457.32,
+  "seconds": 4.72,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_081_stock.mp4",
+  "line": "and \"stranded public investment.\" And analysts"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network cables plugged into a server switch",
+  "start": 457.32,
+  "end": 461.96,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "shot_082_stock.mp4",
+  "line": "at the IISS and Carnegie note that the new partnerships also create new dependencies"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs",
+  "start": 461.96,
+  "end": 466.74,
+  "seconds": 4.78,
+  "notes": [
+   "absorbed a 1.7s visual shot",
+   "no checked photo; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ebc6ce3ade8a67f46b80a375.mp4",
+  "line": "Seloom puts it in two short lines \"The chips are American"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud server hall with blue lights",
+  "start": 466.74,
+  "end": 472.42,
+  "seconds": 5.68,
+  "notes": [],
+  "asset": "shot_084_stock.mp4",
+  "line": "The cloud that runs them is, in most of these deals, operated by American firms.\" The real"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "power switch on a server rack",
+  "start": 472.42,
+  "end": 477.4,
+  "seconds": 4.98,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "line": "question, he says, is \"who holds the off-switch.\" Then there is physical risk"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7c53a0530",
+  "start": 477.4,
+  "end": 482.37,
+  "seconds": 4.97,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "f965bd2b23df25ce5c7a0663.mp4",
+  "line": "In March 2026, AWS said two of its UAE facilities"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7c53a0530",
+  "start": 482.37,
+  "end": 487.34,
+  "seconds": 4.97,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "f965bd2b23df25ce5c7a0663.mp4",
+  "line": "were \"directly struck\" by drones, and that a strike near a Bahrain facility caused physical impacts"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineering students in a computer lab",
+  "start": 487.34,
+  "end": 492.53,
+  "seconds": 5.19,
+  "notes": [],
+  "asset": "shot_088_stock.mp4",
+  "line": "And people The Atlantic Council and Seloom both name talent as a constraint"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "recruiter interviewing a software engineer",
+  "start": 492.53,
+  "end": 496.54,
+  "seconds": 4.01,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "3bfa63e86e198d27c157f381.mp4",
+  "line": "Seloom calls the shortage of engineers the region's real limit"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Control, steer, depend",
+  "start": 496.54,
+  "end": 504.16,
+  "seconds": 7.62,
+  "notes": [],
+  "asset": "849d5fb2b965fd1d7969da0e.mp4",
+  "line": "So what does a working plan look like? The Tony Blair Institute offers a simple tool control, steer, depend"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "encrypted data protection animation",
+  "start": 504.16,
+  "end": 510.24,
+  "seconds": 6.08,
+  "notes": [
+   "absorbed a 3.0s visual shot",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "line": "Control critical systems, such as sensitive data Steer through regulation, procurement and standards"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business negotiation at a conference table",
+  "start": 510.24,
+  "end": 516.14,
+  "seconds": 5.9,
+  "notes": [],
+  "asset": "shot_092_stock.mp4",
+  "line": "And depend on others where there is no choice but in negotiated, diversified ways"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "consultant at a desk with a laptop",
+  "start": 516.14,
+  "end": 520.88,
+  "seconds": 4.74,
+  "notes": [],
+  "asset": "shot_093_stock.mp4",
+  "line": "This next part is my personal view And nothing in this episode is investment advice"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "software sales meeting in an office",
+  "start": 520.88,
+  "end": 525.72,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "shot_094_stock.mp4",
+  "line": "From my years selling software across this region, I don't think \"rented\" is an insult"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "enterprise IT server room",
+  "start": 525.72,
+  "end": 531.12,
+  "seconds": 5.4,
+  "notes": [
+   "absorbed a 2.3s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "69b69a6227ab155e43afe945.mp4",
+  "line": "Every enterprise I've worked with rents most of its stack Nobody builds their own database engine"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT director in a meeting with a vendor",
+  "start": 531.12,
+  "end": 536.86,
+  "seconds": 5.74,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "40cc3f3d528ce93ad4cda88c.mp4",
+  "line": "The serious question is the one every CIO asks a vendor: what happens if this relationship changes?"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor wafer production line",
+  "start": 536.86,
+  "end": 541.54,
+  "seconds": 4.68,
+  "notes": [],
+  "asset": "shot_097_stock.mp4",
+  "line": "For chips, most countries everywhere rely on a few suppliers"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Data, Arabic models, people",
+  "start": 541.54,
+  "end": 550.28,
+  "seconds": 8.74,
+  "notes": [],
+  "asset": "77de939de2b4f66363cb52c7.mp4",
+  "line": "But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people That is where I'd look for real sovereignty"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young Arab engineers coding in an office",
+  "start": 550.28,
+  "end": 554.8,
+  "seconds": 4.52,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "0a6d027c0196fa6401d41b7e.mp4",
+  "line": "And it makes me proud that Arabic models are already being built here, by teams in this region"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young Arab engineers coding in an office",
+  "start": 554.8,
+  "end": 557.88,
+  "seconds": 3.08,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "0a6d027c0196fa6401d41b7e.mp4",
+  "line": "The building is impressive The team that knows how to cook is what lasts"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Three things to remember",
+  "start": 557.88,
+  "end": 560.88,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "454ebd3426b50bfac258f24a.mp4",
+  "line": "Three things to remember"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. A spectrum",
+  "start": 560.88,
+  "end": 564.78,
+  "seconds": 3.9,
+  "notes": [],
+  "asset": "838fd9a1207e663aa197e0b0.mp4",
+  "line": "First, sovereign AI is a spectrum, not total self-sufficiency"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "policy experts in a panel discussion",
+  "start": 564.78,
+  "end": 569.9,
+  "seconds": 5.12,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "bbf5a6a3c19a145b74cb3bc8.mp4",
+  "line": "As Brookings put it, it's about independent decisions, not autarky"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Three routes",
+  "start": 569.9,
+  "end": 574.52,
+  "seconds": 4.62,
+  "notes": [
+   "absorbed a 1.4s visual shot",
+   "split: long visual"
+  ],
+  "asset": "64a013315f2a1fe215a08a29.mp4",
+  "line": "Second, the UAE, Saudi Arabia and Qatar each"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Three routes",
+  "start": 574.52,
+  "end": 579.14,
+  "seconds": 4.62,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "64a013315f2a1fe215a08a29.mp4",
+  "line": "have a national AI company, big compute plans and Arabic models Their routes differ"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. Chips with conditions",
+  "start": 579.14,
+  "end": 587.34,
+  "seconds": 8.2,
+  "notes": [],
+  "asset": "d18961518bc745cc9aca389f.mp4",
+  "line": "Third, advanced chips come with conditions and for G42 and Core42, a clock that runs to 6 April 2027"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of AI servers in a data center aisle",
+  "start": 587.34,
+  "end": 591.14,
+  "seconds": 3.8,
+  "notes": [
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
+  ],
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "line": "That is why the useful test is which layers you control, and which you rent"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing fiber optic cables, macro",
+  "start": 591.14,
+  "end": 606.81,
+  "seconds": 15.67,
+  "notes": [
+   "voice-first: no face here",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "172ad1e34096cf1a60c7994c.mp4",
+  "line": "Next in the series: the Gulf's AI data centre boom What does a five-gigawatt campus actually mean and what does it take to power it? If this helped, give the video a like, then subscribe, and tell me in the comments which layer you'd build at home first"
+ }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "The chips. The cloud. The rules. Whose are they?",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 6.5,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Tony Blair Institute: sovereignty \"is about strategic agency, not self-sufficiency\"",
+    "at": 107.74,
+    "seconds": 6.0,
+    "png": "card_05_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Why every country wants it",
+    "at": 124.11,
+    "seconds": 62.72857142857144,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Three Gulf playbooks",
+    "at": 187.64,
+    "seconds": 134.35999999999996,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "How US export rules work",
+    "at": 322.8,
+    "seconds": 120.48000000000003,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Timeline: Jan 2025 Diffusion Rule → May 2025 not enforced → Nov 2025 chip approvals → Jul 2026 UAE upgrade → Nov 2026 rule formally rescinded",
+    "at": 344.44,
+    "seconds": 6.0,
+    "png": "card_11_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Owned and rented layers",
+    "at": 444.08,
+    "seconds": 114.84000000000005,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Muhanad Seloom: \"who holds the off-switch\"",
+    "at": 461.96,
+    "seconds": 6.0,
+    "png": "card_14_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 516.14,
+    "seconds": 6.0,
+    "png": "card_17_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 559.72,
+    "seconds": 46.67100000000001,
+    "png": "topic_05.png"
+  }
+]
