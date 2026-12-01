@@ -1,10 +1,10 @@
 [
   {
     "query": "neural network animation, glowing nodes",
-    "id": "pixabay_120848",
-    "url": "https://pixabay.com/videos/id-120848/",
-    "author": "ChristianBodhi",
-    "author_url": "https://pixabay.com/users/ChristianBodhi-9869182/",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/",
+    "author": "AdisResic",
+    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
     "provider": "pixabay"
   },
   {
@@ -49,18 +49,18 @@
   },
   {
     "query": "programmer watching code run on several monitors",
-    "id": "pixabay_1311",
-    "url": "https://pixabay.com/videos/id-1311/",
-    "author": "klimkin",
-    "author_url": "https://pixabay.com/users/klimkin-1298145/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "programmer watching code run on several monitors",
     "id": "pixabay_4733",
     "url": "https://pixabay.com/videos/id-4733/",
     "author": "Coverr-Free-Footage",
     "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "programmer watching code run on several monitors",
+    "id": "pixabay_41263",
+    "url": "https://pixabay.com/videos/id-41263/",
+    "author": "viarami",
+    "author_url": "https://pixabay.com/users/viarami-13458823/",
     "provider": "pixabay"
   },
   {
@@ -104,14 +104,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "network switches with blinking cables",
-    "id": "pixabay_726",
-    "url": "https://pixabay.com/videos/id-726/",
-    "author": "Vimeo-Free-Videos",
-    "author_url": "https://pixabay.com/users/Vimeo-Free-Videos-1283884/",
-    "provider": "pixabay"
-  },
-  {
     "query": "tower cranes over a large construction site",
     "id": "pixabay_199375",
     "url": "https://pixabay.com/videos/id-199375/",
@@ -145,8 +137,8 @@
   },
   {
     "query": "modern data center building exterior",
-    "id": "pixabay_94982",
-    "url": "https://pixabay.com/videos/id-94982/",
+    "id": "pixabay_94981",
+    "url": "https://pixabay.com/videos/id-94981/",
     "author": "Kmeel_com",
     "author_url": "https://pixabay.com/users/Kmeel_com-5075826/",
     "provider": "pixabay"
@@ -168,27 +160,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "cloud computing data hall with blue lights",
-    "id": "pixabay_53358",
-    "url": "https://pixabay.com/videos/id-53358/",
-    "author": "mariancroitoru",
-    "author_url": "https://pixabay.com/users/mariancroitoru-18064700/",
-    "provider": "pixabay"
-  },
-  {
     "query": "cloud servers in a dark data hall",
     "id": "pixabay_20837",
     "url": "https://pixabay.com/videos/id-20837/",
     "author": "harambewashere2016",
     "author_url": "https://pixabay.com/users/harambewashere2016-11334994/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "Dubai skyline in summer heat haze",
-    "id": "pixabay_46950",
-    "url": "https://pixabay.com/videos/id-46950/",
-    "author": "masterbert0427",
-    "author_url": "https://pixabay.com/users/masterbert0427-17843107/",
     "provider": "pixabay"
   },
   {
@@ -217,26 +193,10 @@
   },
   {
     "query": "separate data center buildings on one campus, aerial",
-    "id": "pixabay_90933",
-    "url": "https://pixabay.com/videos/id-90933/",
+    "id": "pixabay_90907",
+    "url": "https://pixabay.com/videos/id-90907/",
     "author": "wollschu",
     "author_url": "https://pixabay.com/users/wollschu-5915953/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "dark server room with equipment switched off",
-    "id": "pixabay_88738",
-    "url": "https://pixabay.com/videos/id-88738/",
-    "author": "E_S_Mayorga",
-    "author_url": "https://pixabay.com/users/E_S_Mayorga-13684181/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "data stored on servers inside a country, network cables close-up",
-    "id": "pixabay_14993",
-    "url": "https://pixabay.com/videos/id-14993/",
-    "author": "Dieter_G",
-    "author_url": "https://pixabay.com/users/Dieter_G-359839/",
     "provider": "pixabay"
   },
   {
@@ -256,14 +216,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "data transfer between servers, glowing network cables",
-    "id": "pixabay_41263",
-    "url": "https://pixabay.com/videos/id-41263/",
-    "author": "viarami",
-    "author_url": "https://pixabay.com/users/viarami-13458823/",
-    "provider": "pixabay"
-  },
-  {
     "query": "professional working at a laptop by an office window",
     "id": "pixabay_137265",
     "url": "https://pixabay.com/videos/id-137265/",
@@ -273,18 +225,10 @@
   },
   {
     "query": "enterprise IT team working together in an office",
-    "id": "pixabay_822",
-    "url": "https://pixabay.com/videos/id-822/",
-    "author": "8385",
-    "author_url": "https://pixabay.com/users/8385-8385/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "row of new server racks in a fresh data hall",
-    "id": "pixabay_846",
-    "url": "https://pixabay.com/videos/id-846/",
-    "author": "klimkin",
-    "author_url": "https://pixabay.com/users/klimkin-1298145/",
+    "id": "pixabay_137186",
+    "url": "https://pixabay.com/videos/id-137186/",
+    "author": "u_jorg73foes",
+    "author_url": "https://pixabay.com/users/u_jorg73foes-30980957/",
     "provider": "pixabay"
   },
   {
@@ -305,8 +249,8 @@
   },
   {
     "query": "unfinished large building at dusk with cranes",
-    "id": "pixabay_41828",
-    "url": "https://pixabay.com/videos/id-41828/",
+    "id": "pixabay_40298",
+    "url": "https://pixabay.com/videos/id-40298/",
     "author": "LadislavBur",
     "author_url": "https://pixabay.com/users/LadislavBur-16302054/",
     "provider": "pixabay"
