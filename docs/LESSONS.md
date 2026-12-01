@@ -829,3 +829,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   channel's own question (one Short: 3 views, 3 comments). The dashboard now counts viewers' comments only
   (`dashboard.own_comment_videos`). The repository is public, so the daily Inbox issue hides viewers' email
   addresses and phone numbers (`inbox.quote`). Also measured: one episode (W47) won 35 subscribers; all Shorts together about 3.
+- **2026-12-01 — Shorts covers.** Shorts had no designed cover; each platform picked a frame. A council on what drives
+  views and shares said: the swipe feed shows no cover, so the first second matters most; covers are seen on the
+  Shorts tab, in search and in shared links. The founder chose the episode-thumbnail look in three styles
+  (`pipeline/post/short_cover.py`, `tests/test_short_cover.py`). The render machines have no Impact and no colour
+  emoji font, so covers use the brand display font and objects drawn in the module. Open: YouTube takes a Short's
+  cover from a frame of the video, not an uploaded image, so the cover is not yet shown anywhere; the founder's phone
+  test decides whether it becomes the opening frame. Titles as plain headlines and the "related video" link are not done.

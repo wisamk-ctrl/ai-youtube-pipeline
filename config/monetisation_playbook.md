@@ -69,6 +69,11 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
 - The last line asks viewers a short question they can answer in the comments, never about money, investing,
   law, tax or health.
 - Judge each change on the dashboard: % watched and views in the first two days, per Short.
+- Covers (founder 2026-12-01, after a council): every Short gets a cover image in the episode-thumbnail look, in one
+  of three styles so the Shorts tab is not one repeated tile. Big number when the Short opens on a number card (the
+  figure is read from the script, never written fresh); a drawn object for the rest; the presenter's face only when
+  `cover: face` is set in `reviewed/<week>/shorts.yaml`, for one or two Shorts a week. Words stay inside the centre
+  square, because profile grids crop to it. `post/short_cover.py`; the cover is made but not yet set on any platform.
 
 ## Publishing
 - Upload on Saturday as private and scheduled; it goes public on Sunday at 17:00 Gulf time, so the
