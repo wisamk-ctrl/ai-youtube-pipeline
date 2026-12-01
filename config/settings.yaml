@@ -357,6 +357,10 @@ visuals:
     blocklist: [pixabay_88266, pixabay_172779, pixabay_5224, pixabay_107491, pixabay_75644, pixabay_9883, pixabay_323200, pixabay_5097, pixabay_10869, pixabay_145631, pixabay_33406, pixabay_7536, pixabay_155718, pixabay_49378, pixabay_371998, pixabay_28320, pixabay_239843, pixabay_2181, pixabay_27693, pixabay_37946, pixabay_32767, pixabay_197931, pixabay_306, pixabay_847, pixabay_5364, pixabay_27706, pixabay_6056, pixabay_6026, pixabay_746, pixabay_2176, pixabay_12126,
                 # W48-en founder review 2026-11-28: alien, moon, rocket, lantern, kaleidoscope, on-air desk, galaxy, cartoons,
                 # coins, hackers, chalkboards, warehouse shelves, near-black frames, a silhouette, 3D toy streets
+                # third pass 2026-12-01 (each checked by eye): a piano as a keyboard, two silhouettes, a European palace
+                # and old town, a microscope and a hospital lab under law lines, smartwatches, Shibuya, an Asian skyline,
+                # a Windows wallpaper, walking legs, a red threat map, Santiago, a neon tunnel, a Kyiv statue, a gavel
+                pixabay_6877, pixabay_75999, pixabay_90907, pixabay_94981, pixabay_262187, pixabay_40353, pixabay_14255, pixabay_3630, pixabay_8255, pixabay_114861, pixabay_47128, pixabay_361299, pixabay_172509, pixabay_72362, pixabay_141227, pixabay_198890, pixabay_198901,
                 # Gulf and Decision-Makers drafts, second pass 2026-12-01 (checked frame by frame): a copper lamp as a
                 # neural network, a cartoon robot, a piano, classrooms, fireworks, a stock ticker, library aisles, a bridge,
                 # hackers, ruins, misty hills, TV static, a park, old European towns, a teapot, synthwave, a login screen,
