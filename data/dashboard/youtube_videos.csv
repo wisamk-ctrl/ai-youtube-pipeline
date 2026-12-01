@@ -1,27 +1,27 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days
-Episode,,UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA,https://youtu.be/gGpuP0yBZTU,62,56,1,0,0,,
-Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,359,1,37,6,35,16.2,
+Episode,,UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA,https://youtu.be/gGpuP0yBZTU,65,59,1,0,0,40.2,
+Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,359,1,37,6,36,16.1,
 Episode,,"NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles",https://youtu.be/epsMiJaq0E0,62,1,6,0,3,26.4,
 Episode,,"ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU",https://youtu.be/SiwUgy2lKQc,109,1,10,0,10,27.4,
-Short,Breaking,Sam Altman Urges AI Power Limits,https://youtu.be/xecpzSffgDw,61,61,1,0,0,,
-Short,Breaking,OpenAI Flags Critical PHP Flaws,https://youtu.be/-5xSKg29lCc,25,4,2,0,0,,
+Short,Breaking,Sam Altman Urges AI Power Limits,https://youtu.be/xecpzSffgDw,93,93,1,0,0,,
+Short,Breaking,OpenAI Flags Critical PHP Flaws,https://youtu.be/-5xSKg29lCc,25,4,2,0,0,49.8,
 Short,Breaking,Air Force Cloud Hack Reported,https://youtu.be/ofX_vqk9BhA,3,2,0,2,0,23.1,
-Short,Breaking,OpenAI Countersues Apple,https://youtu.be/jrsDBg9u4iI,65,2,1,0,0,54.1,
-Short,Breaking,OpenAI and Cisco Launch Shirudo,https://youtu.be/_zH9KRxcyEY,29,1,1,0,1,48.5,
+Short,Breaking,OpenAI Countersues Apple,https://youtu.be/jrsDBg9u4iI,65,2,1,0,0,52.6,
+Short,Breaking,OpenAI and Cisco Launch Shirudo,https://youtu.be/_zH9KRxcyEY,29,1,1,0,1,42.8,
 Short,Breaking,Google Books Blue Origin Launch,https://youtu.be/yFrwoP-3TjA,42,1,1,0,0,2074.0,16
-Short,,"AI This Week | AI news for decision-makers in the Gulf, the Levant, Türkiye and Africa",https://youtu.be/mxYyexP7Ezk,23,1,2,0,0,49.4,6
+Short,,"AI This Week | AI news for decision-makers in the Gulf, the Levant, Türkiye and Africa",https://youtu.be/mxYyexP7Ezk,23,1,2,0,0,44.1,6
 Short,Breaking,Jakub Pachocki Urges AI Limits,https://youtu.be/IyLVIFMAXcQ,45,1,1,0,0,54.6,30
 Short,Breaking,California sues OpenAI,https://youtu.be/lTvwhJlOIbA,17,1,1,0,0,58.1,12
 Short,Breaking,Nvidia Halts Asia Chip Shipments,https://youtu.be/6DVZWUKsgZE,0,0,0,0,0,,
-Short,Breaking,Anthropic: AI Can't Fully Forget,https://youtu.be/pjNLUSm2hQo,6,0,1,0,0,60.5,
-Short,Breaking,US Air Force Cloud One Breached,https://youtu.be/ANiVaLJJNVE,14,0,0,0,0,69.4,
+Short,Breaking,Anthropic: AI Can't Fully Forget,https://youtu.be/pjNLUSm2hQo,6,0,1,0,0,46.9,
+Short,Breaking,US Air Force Cloud One Breached,https://youtu.be/ANiVaLJJNVE,14,0,0,0,0,65.0,
 Short,Breaking,Microsoft Shares Fall 13%,https://youtu.be/H_B4Ojum58w,0,0,0,0,0,,
 Short,Breaking,CIA System Hit by Breach,https://youtu.be/iUL0hKtwGxY,23,0,0,0,0,216.0,18
-Short,Breaking,OpenAI Pays Locals to Teach AI,https://youtu.be/CL5sqp6aU74,24,0,0,0,0,54.0,22
-Short,Breaking,Anthropic Falls Below IPO Price,https://youtu.be/oVa8F63EkjE,25,0,0,0,1,68.7,24
+Short,Breaking,OpenAI Pays Locals to Teach AI,https://youtu.be/CL5sqp6aU74,24,0,0,0,0,50.8,22
+Short,Breaking,Anthropic Falls Below IPO Price,https://youtu.be/oVa8F63EkjE,25,0,0,0,1,62.4,24
 Short,Breaking,CrowdStrike Buys Zscaler: $44B,https://youtu.be/N46M6NXkqKY,13,0,0,0,0,1941.3,11
 Short,Breaking,Microsoft Teams Suffers Outage,https://youtu.be/M7JxV3FOt7Q,18,0,0,0,0,39.3,18
-Short,Breaking,Amazon Buys Decart for $7.5B,https://youtu.be/aWQThpV0WuU,23,0,0,0,0,71.1,20
+Short,Breaking,Amazon Buys Decart for $7.5B,https://youtu.be/aWQThpV0WuU,23,0,0,0,0,72.8,20
 Short,Breaking,Jensen Huang Is Back,https://youtu.be/gw0YFFBB7kQ,47,0,1,0,0,59.7,45
 Short,Breaking,Anthropic Goes Public at $83,https://youtu.be/ihIQxeRtcu4,16,0,0,0,0,45.0,1
 Short,Breaking,Six US Outages in Six Days,https://youtu.be/qTjcBCcUSeM,15,0,1,0,0,121.5,12
