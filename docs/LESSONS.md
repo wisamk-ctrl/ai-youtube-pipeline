@@ -817,3 +817,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   overlaps. Compare a run's unchanged stages before crediting a change with the whole difference.
 - **Still open:** one number card's first frame differs between two identical runs, with one worker as well: an old
   wobble, not looked into.
+- **2026-12-01, comment counts and the public repo:** after PR #108 most Shorts showed "1 comment", but it was the
+  channel's own question (one Short: 3 views, 3 comments). The dashboard now counts viewers' comments only
+  (`dashboard.own_comment_videos`). The repository is public, so the daily Inbox issue hides viewers' email
+  addresses and phone numbers (`inbox.quote`). Also measured: one episode (W47) won 35 subscribers; all Shorts together about 3.

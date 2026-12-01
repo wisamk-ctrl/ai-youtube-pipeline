@@ -104,3 +104,12 @@ in 19 months.
 """
     bad = check(script, "valued at $2 trillion; 40 of 41 measures failed")
     assert len(bad) == 2 and "19 is not in the text" in bad[0] and "7 is on screen but never spoken" in bad[1]
+
+
+def test_the_public_issue_masks_viewers_emails_and_phone_numbers():
+    """The repository is public: a viewer's contact details are not republished there (2026-12-01)."""
+    from pipeline.publish import inbox
+    q = inbox.quote("Call me on +971 50 123 4567 or mail jane.doe@example.com, thanks")
+    assert "example.com" not in q and "123 4567" not in q
+    assert "[email hidden]" in q and "[phone hidden]" in q
+    assert "In 2026 we saw 3 launches" in inbox.quote("In 2026 we saw 3 launches")

@@ -312,9 +312,17 @@ def log_lessons(path: Path, lines: list[str]) -> None:
     path.write_text(text.rstrip("\n") + "\n" + "\n".join(lines) + "\n", encoding="utf-8")
 
 
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+PHONE = re.compile(r"(?<![\w])\+?\d[\d\s().-]{7,}\d")
+
+
 def quote(text: str, limit: int = 400) -> str:
     """A comment as a markdown quote that cannot break out of it or ping anyone on GitHub."""
-    t = re.sub(r"\s+", " ", text).strip()[:limit].replace("@", "@​").replace("<", "&lt;").replace("`", "'")
+    t = re.sub(r"\s+", " ", text).strip()
+    # The repository is public (2026-12-01): a viewer's email or phone number is not republished in its issues.
+    t = EMAIL.sub("[email hidden]", t)
+    t = PHONE.sub("[phone hidden]", t)
+    t = t[:limit].replace("@", "@​").replace("<", "&lt;").replace("`", "'")
     return "> " + t
 
 

@@ -214,3 +214,19 @@ def test_alerts_and_post_stats(tmp_path):
     assert v["subscribers_gained"] == "0" and v["avg_viewed_pct"] == "71.4" and v["views_first_2_days"] == "12"
     assert read(tmp_path / "posts.csv")[0]["facebook_views"] == "9"
     assert len(read(tmp_path / "alerts.csv")) == 3
+
+
+def test_comments_count_viewers_not_the_channels_own_first_comment(tmp_path):
+    """Founder 2026-12-01: the channel's own question under a Short is not a viewer comment."""
+    from pipeline.publish import dashboard
+    queue = [{"week": "2026-11-30-brk-x-en", "posts": {"youtube": {"url": "https://youtube.com/shorts/abc",
+                                                                    "first_comment": "c1"}}},
+             {"week": "2026-11-30-brk-y-en", "posts": {"youtube": {"url": "https://youtube.com/shorts/def"}}}]
+    releases = [{"video_id": "ep1", "first_comment": "c2"}]
+    assert dashboard.own_comment_videos(queue, releases) == {"abc", "ep1"}
+    rows = [("Short", "X", 3, 0, 0, 3, "abc"), ("Short", "Y", 9, 0, 0, 2, "def"), ("Episode", "E", 50, 0, 1, 1, "ep1")]
+    dashboard.write_files(tmp_path, as_of="2026-12-01", channel={}, analytics=None, videos=rows, retention=[],
+                          queue=queue, runs=[], releases=releases)
+    import csv
+    got = {r["url"][-3:]: r["comments"] for r in csv.DictReader(open(tmp_path / "youtube_videos.csv"))}
+    assert got == {"abc": "2", "def": "2", "ep1": "0"}

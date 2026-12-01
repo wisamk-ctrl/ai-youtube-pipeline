@@ -190,6 +190,17 @@ def append_history(path: Path, row: dict[str, Any]) -> None:
     _write(path, HISTORY_COLS, rows)
 
 
+def own_comment_videos(queue: list[dict[str, Any]], releases: list[dict[str, Any]] | None = None) -> set[str]:
+    """Videos under which the channel posted its own first comment (a Short's question, an episode's question), so
+    the dashboard counts viewers' comments only (founder 2026-12-01: 3 comments on 3 views was mostly the channel)."""
+    out = {str(r["video_id"]) for r in releases or [] if r.get("first_comment") and r.get("video_id")}
+    for e in queue:
+        yt = (e.get("posts") or {}).get("youtube") or {}
+        if yt.get("first_comment") and yt.get("url"):
+            out.add(str(yt["url"]).rstrip("/").rsplit("/", 1)[-1])
+    return out
+
+
 def short_origin(video_id: str, queue: list[dict[str, Any]]) -> str:
     """'Breaking' for a same-day breaking Short, 'Explainer' for one from the ranking, 'Episode clip' for one cut from an episode, '' when unknown."""
     for e in queue:
@@ -296,7 +307,8 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
                 video_subs: dict[str, int] | None = None, video_pct: dict[str, float] | None = None,
                 first_days: dict[str, int] | None = None, post_stats: dict[str, dict[str, Any]] | None = None,
                 money: list[dict[str, Any]] | None = None, weekdays: list[dict[str, Any]] | None = None,
-                episode: list[dict[str, Any]] | None = None, alerts: list[dict[str, str]] | None = None) -> None:
+                episode: list[dict[str, Any]] | None = None, alerts: list[dict[str, str]] | None = None,
+                releases: list[dict[str, Any]] | None = None) -> None:
     """analytics: (views, minutes watched, average view s, subscribers gained) for the last 7 days, or None when
     YouTube gave none (left blank, never zero). videos: the report's rows (kind, title, views, change, likes,
     comments, id). runs: {job, last_run_utc, result} per job."""
@@ -313,10 +325,12 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
     full = lambda i, t: re.sub(r"\s*#Shorts\s*$", "", titles.get(i, t))   # noqa: E731
     subs = video_subs if video_subs is not None else {}
     pct, first = video_pct or {}, first_days or {}
+    own = own_comment_videos(queue, releases)
+    viewers = lambda i, c: max(0, int(c) - 1) if i in own and str(c).isdigit() else c   # noqa: E731
     _write(out / "youtube_videos.csv", ["type", "origin", "title", "url", "views", "views_7d", "likes", "comments",
                                         "subscribers_gained", "avg_viewed_pct", "views_first_2_days"],
            [{"type": k, "origin": short_origin(i, queue) if k == "Short" else "", "title": full(i, t),
-             "url": f"https://youtu.be/{i}", "views": v, "views_7d": d, "likes": l, "comments": c,
+             "url": f"https://youtu.be/{i}", "views": v, "views_7d": d, "likes": l, "comments": viewers(i, c),
              "subscribers_gained": subs.get(i, 0 if video_subs is not None else None),
              "avg_viewed_pct": pct.get(i), "views_first_2_days": first.get(i)}
             for k, t, v, d, l, c, i in videos])
