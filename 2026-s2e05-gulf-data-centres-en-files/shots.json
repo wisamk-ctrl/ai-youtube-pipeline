@@ -1,0 +1,1466 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 0.0,
+  "end": 8.3,
+  "seconds": 8.3,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says The Gulf is planning many"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks with blinking lights",
+  "start": 8.3,
+  "end": 15.42,
+  "seconds": 7.12,
+  "notes": [],
+  "asset": "shot_001_stock.mp4",
+  "line": "By the end, you'll understand what a gigawatt of AI means, who is building it, and what 2026 changed"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code on screen, dark editor",
+  "start": 15.42,
+  "end": 24.4,
+  "seconds": 8.98,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "walking down a data center aisle between server racks",
+  "start": 24.4,
+  "end": 31.02,
+  "seconds": 6.62,
+  "notes": [],
+  "asset": "shot_003_stock.mp4",
+  "line": "First, the basics A data centre is a building full of computers that run websites, apps and AI"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "electricity substation transformers",
+  "start": 31.02,
+  "end": 34.98,
+  "seconds": 3.96,
+  "notes": [],
+  "asset": "shot_004_stock.mp4",
+  "line": "So how do you measure one? Not by floor space, but by power"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "10 to 25 megawatts | A traditional data centre, per the IEA",
+  "start": 34.98,
+  "end": 41.6,
+  "seconds": 6.62,
+  "notes": [],
+  "asset": "165b1f91a2b7a80b2b1205d8.mp4",
+  "line": "According to the International Energy Agency the IEA, a traditional one uses between 10 and 25 megawatts"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 megawatts | A hyperscale AI centre can exceed this, per the IEA",
+  "start": 41.6,
+  "end": 48.22,
+  "seconds": 6.62,
+  "notes": [],
+  "asset": "0613fa219af59e9783b66209.mp4",
+  "line": "A hyperscale AI centre, meaning a giant site built for AI, can exceed 100 megawatts"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2 million homes | Power of the largest data centre being built, per the IEA",
+  "start": 48.22,
+  "end": 53.88,
+  "seconds": 5.66,
+  "notes": [],
+  "asset": "03aec1f801da1d8060e44a01.mp4",
+  "line": "The IEA says the largest data centre now being built could use as much electricity as 2 million homes"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What is a megawatt?",
+  "start": 53.88,
+  "end": 56.88,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "7bdd5b424e5db964cf1cad6f.mp4",
+  "line": "So what is a megawatt here?"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1 million watts | One megawatt, per Knight Frank",
+  "start": 56.88,
+  "end": 60.04,
+  "seconds": 3.16,
+  "notes": [],
+  "asset": "9f26128a607a8a0c5dffddc7.mp4",
+  "line": "The consultancy Knight Frank defines it as one million watts"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU servers in a rack, close-up",
+  "start": 60.04,
+  "end": 65.92,
+  "seconds": 5.88,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "3cd2fb523857a1a6873bac64.mp4",
+  "line": "In a data centre, it usually means the IT load That is the amount of computing equipment the site can power"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1,000 megawatts | One gigawatt",
+  "start": 65.92,
+  "end": 68.92,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "6aef4c2c5ae2c166d6549b2a.mp4",
+  "line": "A gigawatt is 1,000 megawatts"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Power, not floor space",
+  "start": 68.92,
+  "end": 74.22,
+  "seconds": 5.3,
+  "notes": [],
+  "asset": "afa0578b47e5ebce62545695.mp4",
+  "line": "Here is a simple way to picture it Think of your home's electricity connection in a Gulf summer"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "high voltage power lines over the desert",
+  "start": 74.22,
+  "end": 82.58,
+  "seconds": 8.36,
+  "notes": [
+   "absorbed a 2.6s visual shot"
+  ],
+  "asset": "shot_013_stock.mp4",
+  "line": "The number of rooms does not tell you how many air conditioners can run at once The size of the connection does A data centre's megawatts are that connection"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 homes | One 100-megawatt AI site",
+  "start": 82.58,
+  "end": 89.58,
+  "seconds": 7.0,
+  "notes": [
+   "absorbed a 2.2s visual shot"
+  ],
+  "asset": "f28e9cc36f3d731cdc1d9de3.mp4",
+  "line": "The hundred thousand homes from the start? That is one 100-megawatt AI site Across the world, this adds up"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.5 per cent | Global electricity used by data centres, 2025 (IEA)",
+  "start": 89.58,
+  "end": 95.3,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "03896166379501f066f36c1b.mp4",
+  "line": "The IEA says data centres used 1.5 per cent of global electricity in 2025"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 3 per cent | Data centres' share by 2030, IEA base case",
+  "start": 95.3,
+  "end": 99.5,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "50f8f1cb76cc5f55d787b2f6.mp4",
+  "line": "By 2030, in its base case, that rises to about 3 per cent"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "fibre optic cables with pulses of light",
+  "start": 99.5,
+  "end": 106.08,
+  "seconds": 6.58,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "ca6a287ce881b6377bd02539.mp4",
+  "line": "One more idea: distance Latency is the delay as data travels between a user and a computer"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmer watching code run on several monitors",
+  "start": 106.08,
+  "end": 110.82,
+  "seconds": 4.74,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_018_stock.mp4",
+  "line": "The property firm JLL says AI training, the"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmer watching code run on several monitors",
+  "start": 110.82,
+  "end": 115.56,
+  "seconds": 4.74,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_019_stock.mp4",
+  "line": "process of teaching a model, does not need low latency Training sites of 100 megawatts and above \"follow"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "busy city center traffic at night",
+  "start": 115.56,
+  "end": 123.24,
+  "seconds": 7.68,
+  "notes": [
+   "absorbed a 3.0s visual shot"
+  ],
+  "asset": "shot_020_stock.mp4",
+  "line": "available power.\" Work that needs fast answers stays near major cities That is why a Gulf site can serve users far away"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b33ba03bcd",
+  "start": 123.24,
+  "end": 128.07,
+  "seconds": 4.83,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "split: long visual"
+  ],
+  "asset": "b86c58de4b90fc18e25b3f9c.mp4",
+  "line": "OpenAI says Stargate UAE, its giant AI computing"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b33ba03bcd",
+  "start": 128.07,
+  "end": 132.9,
+  "seconds": 4.83,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "b86c58de4b90fc18e25b3f9c.mp4",
+  "line": "project in Abu Dhabi, could reach users within 2,000 miles That is up to half the world's population"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi skyline aerial view",
+  "start": 132.9,
+  "end": 136.38,
+  "seconds": 3.48,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "2194ca5c4a61a92250ca0be6.mp4",
+  "line": "Now to the biggest single plan in the region in Abu Dhabi"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f2a13ffab4",
+  "start": 136.38,
+  "end": 140.58,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "af427916c4b171dc17c3415f.mp4",
+  "line": "Stargate UAE was announced on 22 May 2025"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "massive server hall with rows of racks, wide shot",
+  "start": 140.58,
+  "end": 147.36,
+  "seconds": 6.78,
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "OpenAI called it the first international deployment of Stargate, its programme of very large AI data centres"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1 gigawatt | Stargate UAE cluster, per OpenAI",
+  "start": 147.36,
+  "end": 153.78,
+  "seconds": 6.42,
+  "notes": [],
+  "asset": "36d1cc43bbd02da09010e71e.mp4",
+  "line": "OpenAI describes the project as a 1-gigawatt cluster, a group of AI computing buildings working together"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 gigawatts | UAE–U.S. AI Campus",
+  "start": 153.78,
+  "end": 160.32,
+  "seconds": 6.54,
+  "notes": [],
+  "asset": "be47c8680ff519886ba14122.mp4",
+  "line": "That cluster sits inside a much bigger plan the 5-gigawatt UAE–U.S AI Campus"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "vast campus of data center halls in the desert at dusk, slow aerial dolly",
+  "start": 160.32,
+  "end": 165.6,
+  "seconds": 5.28,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e33c6c20c95f1cf2709e75de.mp4",
+  "line": "G42, the Abu Dhabi technology group, says the campus covers about 10 square miles"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "solar panel farm in the desert",
+  "start": 165.6,
+  "end": 170.68,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "shot_029_stock.mp4",
+  "line": "It says the campus will be powered by nuclear solar and natural gas"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction workers building a large data center",
+  "start": 170.68,
+  "end": 179.58,
+  "seconds": 8.9,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "shot_030_stock.mp4",
+  "line": "Who does what? According to G42, it builds the cluster through its company Khazna Data Centers OpenAI and Oracle operate it"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU computing boards close-up",
+  "start": 179.58,
+  "end": 186.34,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "shot_031_stock.mp4",
+  "line": "NVIDIA, the chipmaker, supplies AI computing systems called Grace Blackwell GB300"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network switches with blinking cables",
+  "start": 186.34,
+  "end": 190.26,
+  "seconds": 3.92,
+  "notes": [],
+  "asset": "shot_032_stock.mp4",
+  "line": "Cisco provides security and networking, and SoftBank is a partner"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 megawatts | First stage of Stargate UAE",
+  "start": 190.26,
+  "end": 193.26,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "0d219dbbf973b41825835c92.mp4",
+  "line": "The first stage is 200 megawatts"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "tower cranes over a large construction site",
+  "start": 193.26,
+  "end": 196.51,
+  "seconds": 3.25,
+  "notes": [],
+  "asset": "shot_034_stock.mp4",
+  "line": "When it was announced, that stage was expected to go live in 2026"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers in hard hats inspecting a building site",
+  "start": 196.51,
+  "end": 203.92,
+  "seconds": 7.41,
+  "notes": [],
+  "asset": "shot_035_stock.mp4",
+  "line": "Mubadala, the Abu Dhabi investor, said first-phase construction was expected to finish in the third quarter of 2026"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty server room still under construction",
+  "start": 203.92,
+  "end": 208.42,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "shot_036_stock.mp4",
+  "line": "When this episode was researched, no source we checked confirmed it was operating"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8d59c6217c",
+  "start": 208.42,
+  "end": 211.42,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "b4447ccf0f0ebbb0314ae831.mp4",
+  "line": "The price has grown"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI",
+  "start": 211.42,
+  "end": 219.1,
+  "seconds": 7.68,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4b275e657a98339a2aca67fe.mp4",
+  "line": "In January 2026, His Excellency Omar Sultan Al Olama Minister of State for Artificial Intelligence put it at more than 30 billion dollars"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "around 20 billion | First estimate, spring 2025",
+  "start": 219.1,
+  "end": 225.98,
+  "seconds": 6.88,
+  "notes": [],
+  "asset": "214299227b1649d2bf948658.mp4",
+  "line": "He said that was about half as much again as the first estimate, of around 20 billion in spring 2025"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Reports differ",
+  "start": 225.98,
+  "end": 228.98,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "279472c8a9546450c28f0923.mp4",
+  "line": "Reports differ on exactly what the figure covers"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0fbb2932e5",
+  "start": 228.98,
+  "end": 234.32,
+  "seconds": 5.34,
+  "notes": [],
+  "asset": "6d8bb03b2a355d1c68268d7d.mp4",
+  "line": "In January 2026, G42's chief executive described the pace after the first stage"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 to 500 megawatts | Added per quarter, per G42's chief executive",
+  "start": 234.32,
+  "end": 241.62,
+  "seconds": 7.3,
+  "notes": [
+   "absorbed a 1.9s visual shot"
+  ],
+  "asset": "067d996da4574e4f59c90fb6.mp4",
+  "line": "He said it would add \"anywhere between 200 to 500 megawatts per quarter.\" The goal is the full 5 gigawatts"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "modern data center building exterior",
+  "start": 241.62,
+  "end": 250.12,
+  "seconds": 8.5,
+  "notes": [
+   "absorbed a 3.0s visual shot"
+  ],
+  "asset": "shot_043_stock.mp4",
+  "line": "Beyond Stargate, Khazna plans more than 1 gigawatt of new capacity over five years It announced that plan in October 2025"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 400 megawatts | Khazna capacity planned abroad",
+  "start": 250.12,
+  "end": 255.84,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "fd249d023c6bb629ec664583.mp4",
+  "line": "More than 400 megawatts of it is abroad, in markets such as Saudi Arabia and Italy"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d9c3043a1f",
+  "start": 255.84,
+  "end": 261.0,
+  "seconds": 5.16,
+  "notes": [],
+  "asset": "3b723307bde8bce87d4cb73b.mp4",
+  "line": "Microsoft and G42 also announced 200 megawatts in the UAE, delivered through Khazna"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "15.2 billion dollars | Microsoft's investment in the UAE",
+  "start": 261.0,
+  "end": 268.16,
+  "seconds": 7.16,
+  "notes": [
+   "absorbed a 1.7s visual shot"
+  ],
+  "asset": "e5ecc00eb3de1307ce853e84.mp4",
+  "line": "It is part of the 15.2 billion dollars Microsoft says it is investing in the UAE How tight is the market?"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "376 megawatts | UAE live capacity, October 2025 (Knight Frank)",
+  "start": 268.16,
+  "end": 275.14,
+  "seconds": 6.98,
+  "notes": [],
+  "asset": "a61b5ec2bafec1b9871bd480.mp4",
+  "line": "Knight Frank said in October 2025 that UAE live capacity had passed 376 megawatts"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2.4 per cent | UAE data centre vacancy (Knight Frank)",
+  "start": 275.14,
+  "end": 279.4,
+  "seconds": 4.26,
+  "notes": [],
+  "asset": "ab55ef88bf0da3eae78eda23.mp4",
+  "line": "Vacancy, the share of space still free to rent was just 2.4 per cent"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of occupied server cabinets with status lights",
+  "start": 279.4,
+  "end": 284.72,
+  "seconds": 5.32,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "520891122634491d108fd577.mp4",
+  "line": "Knight Frank called that one of the lowest in Europe, the Middle East and Africa"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh skyline at dusk",
+  "start": 284.72,
+  "end": 287.87,
+  "seconds": 3.15,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "996cbaa7b7b16610e4d97a7f.mp4",
+  "line": "Next, Saudi Arabia, and then a quick tour of the neighbours"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "006be0b648",
+  "start": 287.87,
+  "end": 292.72,
+  "seconds": 4.85,
+  "notes": [],
+  "asset": "1ae912046e3eec3f2d01367a.mp4",
+  "line": "HUMAIN was launched in May 2025 as a company of the Public Investment Fund"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.9 gigawatts | HUMAIN target for 2030 (May 2025)",
+  "start": 292.72,
+  "end": 297.88,
+  "seconds": 5.16,
+  "notes": [],
+  "asset": "1ce7b05e546f9a4c4f2c4be7.mp4",
+  "line": "In May 2025, it targeted 1.9 gigawatts by 2030"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "6.6 gigawatts | HUMAIN target for 2034",
+  "start": 297.88,
+  "end": 301.96,
+  "seconds": 4.08,
+  "notes": [],
+  "asset": "7447b9f65c4a25f1eb850c33.mp4",
+  "line": "For 2034, the target was 6.6 gigawatts"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "77 billion dollars | Cost of the 2034 target, per HUMAIN's chief executive",
+  "start": 301.96,
+  "end": 307.9,
+  "seconds": 5.94,
+  "notes": [],
+  "asset": "6a0aad3705f7ef8fc6b63670.mp4",
+  "line": "Its chief executive said that would cost 77 billion dollars at market rates at the time"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Targets have moved",
+  "start": 307.9,
+  "end": 310.9,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "bce4bc3bb44347ef96d9ac28.mp4",
+  "line": "Episode 3 covers how those targets have moved since"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "21a9f26ee7",
+  "start": 310.9,
+  "end": 314.8,
+  "seconds": 3.9,
+  "notes": [],
+  "asset": "56aae20f04cc3d214c39b01d.mp4",
+  "line": "HUMAIN has secured 211 plots of land across the country"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dammam city aerial view",
+  "start": 314.8,
+  "end": 319.38,
+  "seconds": 4.58,
+  "notes": [],
+  "asset": "shot_057_stock.mp4",
+  "line": "Its Riyadh and Dammam sites were planned at 100 megawatts each, to begin with"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "concrete building frame at a construction site",
+  "start": 319.38,
+  "end": 326.47,
+  "seconds": 7.09,
+  "notes": [
+   "absorbed a 1.5s visual shot"
+  ],
+  "asset": "shot_058_stock.mp4",
+  "line": "The target was the second quarter of 2026 Their launch was not confirmed in our sources The partner list is long"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 5 billion dollars | HUMAIN and AWS AI Zone",
+  "start": 326.47,
+  "end": 332.9,
+  "seconds": 6.43,
+  "notes": [],
+  "asset": "67af379cf9f20aa6c8e1b576.mp4",
+  "line": "HUMAIN announced an \"AI Zone\" with AWS, Amazon's cloud business, worth more than 5 billion dollars"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing data hall with blue lights",
+  "start": 332.9,
+  "end": 337.7,
+  "seconds": 4.8,
+  "notes": [],
+  "asset": "shot_060_stock.mp4",
+  "line": "It is a dedicated area for AI computing and services"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "telecommunications tower with antennas",
+  "start": 337.7,
+  "end": 345.06,
+  "seconds": 7.36,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "6741469dc7616b2783df4fad.mp4",
+  "line": "It has a 1-gigawatt joint venture with stc the Saudi telecoms group, and another with the chipmaker AMD and Cisco"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "92126cf11f",
+  "start": 345.06,
+  "end": 352.66,
+  "seconds": 7.6,
+  "notes": [],
+  "asset": "57f319a1c2e8a4a071e900a2.mp4",
+  "line": "And xAI, the company behind Grok, plans a 500-megawatt data centre with HUMAIN, its first outside the US"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud servers in a dark data hall",
+  "start": 352.66,
+  "end": 359.1,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "shot_063_stock.mp4",
+  "line": "The global clouds are arriving too A cloud region is a cluster of data centres a provider runs in one country"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "16da9041dc",
+  "start": 359.1,
+  "end": 365.4,
+  "seconds": 6.3,
+  "notes": [],
+  "asset": "5c641d7bb8e0505233a86203.mp4",
+  "line": "In August 2026, AWS said its first Saudi region was on track for December 2026"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2e3409a71d",
+  "start": 365.4,
+  "end": 370.44,
+  "seconds": 5.04,
+  "notes": [],
+  "asset": "7f5d6841ea7bc41526c9db3c.mp4",
+  "line": "Microsoft said its Saudi Arabia East region would be available in November 2026"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f6d98e8d20",
+  "start": 370.44,
+  "end": 379.2,
+  "seconds": 8.76,
+  "notes": [],
+  "asset": "d2712def285530015ea05a1f.mp4",
+  "line": "Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an AI data centre of up to 400 megawatts in Salalah"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Kuwait City skyline",
+  "start": 379.2,
+  "end": 382.24,
+  "seconds": 3.04,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "125fa2580d54f66e20a39f1b.mp4",
+  "line": "In Kuwait, power is the planning question"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "649483b5c6",
+  "start": 382.24,
+  "end": 391.24,
+  "seconds": 9.0,
+  "notes": [],
+  "asset": "56081d88c917eaf0d861fe39.mp4",
+  "line": "According to the business news site AGBI, peak summer demand has led Kuwait to import electricity through the GCC Interconnection Authority"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Manama Bahrain skyline",
+  "start": 391.24,
+  "end": 399.7,
+  "seconds": 8.46,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "absorbed a 1.6s visual shot",
+   "no stock result; house backdrop"
+  ],
+  "asset": "e779439cb20f011755027326.mp4",
+  "line": "And Bahrain was early: AWS opened a region there in 2019 Now the hard part: what can go wrong Computers like it cool"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "18 to 27 degrees Celsius | ASHRAE recommended range",
+  "start": 399.7,
+  "end": 405.72,
+  "seconds": 6.02,
+  "notes": [],
+  "asset": "b6a70c7e442b6d70ce95cf2a.mp4",
+  "line": "ASHRAE, the engineering body, recommends keeping them between 18 and 27 degrees Celsius"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "scorching sun over desert dunes",
+  "start": 405.72,
+  "end": 412.62,
+  "seconds": 6.9,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0e55e849a45e76fd522d10b2.mp4",
+  "line": "Two groups looked at the heat: Rest of World a technology news site, and Climate Central a climate research group"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline in summer heat haze",
+  "start": 412.62,
+  "end": 419.53,
+  "seconds": 6.91,
+  "notes": [
+   "absorbed a 1.4s visual shot"
+  ],
+  "asset": "shot_072_stock.mp4",
+  "line": "They found every UAE data centre sits in an area averaging above 27 degrees Cooling needs water"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial water pipes and valves",
+  "start": 419.53,
+  "end": 427.86,
+  "seconds": 8.33,
+  "notes": [],
+  "asset": "shot_073_stock.mp4",
+  "line": "Citing the market research firm Mordor Intelligence Rest of World reports the Middle East and Africa's data centre water use rising sharply"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "119 billion litres | Middle East and Africa data centre water use, 2025",
+  "start": 427.86,
+  "end": 431.88,
+  "seconds": 4.02,
+  "notes": [],
+  "asset": "f850dcd0af6127fbf2f12e3c.mp4",
+  "line": "In 2025, it was 119 billion litres"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 426 billion | Litres projected for 2030",
+  "start": 431.88,
+  "end": 436.38,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "21b1b8d820d5f847134ba635.mp4",
+  "line": "By 2030, it is projected at more than 426 billion"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial cooling towers with water vapour",
+  "start": 436.38,
+  "end": 441.46,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "shot_076_stock.mp4",
+  "line": "Gulf summers push operators toward evaporative cooling, which uses water to carry heat away"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "wastewater treatment plant tanks",
+  "start": 441.46,
+  "end": 445.46,
+  "seconds": 4.0,
+  "notes": [],
+  "asset": "shot_077_stock.mp4",
+  "line": "Khazna says it is exploring reuse of treated sewage water"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d7c53a0530",
+  "start": 445.46,
+  "end": 453.1,
+  "seconds": 7.64,
+  "notes": [],
+  "asset": "f965bd2b23df25ce5c7a0663.mp4",
+  "line": "Then came the strikes In March 2026, AWS said two of its UAE facilities were \"directly struck\" by drones"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Physical impacts in Bahrain",
+  "start": 453.1,
+  "end": 456.38,
+  "seconds": 3.28,
+  "notes": [],
+  "asset": "48984590afc00fba2171c833.mp4",
+  "line": "A strike near a Bahrain facility also caused physical impacts"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "ceiling sprinkler head close-up",
+  "start": 456.38,
+  "end": 460.3,
+  "seconds": 3.92,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "54bc3ddd850dd2f5b4116a5b.mp4",
+  "line": "Fires set off sprinklers, which damaged equipment"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "separate data center buildings on one campus, aerial",
+  "start": 460.3,
+  "end": 467.48,
+  "seconds": 7.18,
+  "notes": [],
+  "asset": "shot_081_stock.mp4",
+  "line": "To understand the damage, you need one term An availability zone is a separate group of data centres within a region"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "backup storage drives in a rack",
+  "start": 467.48,
+  "end": 471.94,
+  "seconds": 4.46,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "9d687925027070cb9572726f.mp4",
+  "line": "Clouds spread copies across zones, so losing one should not lose your data"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a245cf65a8",
+  "start": 471.94,
+  "end": 478.32,
+  "seconds": 6.38,
+  "notes": [],
+  "asset": "cb349046723bf0443f89adfd.mp4",
+  "line": "In September 2026, AWS said it could not restore data held only in one UAE zone"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dark server room with equipment switched off",
+  "start": 478.32,
+  "end": 484.34,
+  "seconds": 6.02,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "absorbed a 2.9s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_084_stock.mp4",
+  "line": "In Bahrain, AWS said the damage exceeded what its services spread across several zones are designed to withstand"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dark server room with equipment switched off",
+  "start": 484.34,
+  "end": 490.36,
+  "seconds": 6.02,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "line": "So what does all this mean if you run a business here? Local cloud regions bring two promises"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data stored on servers inside a country, network cables close-up",
+  "start": 490.36,
+  "end": 495.6,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "shot_086_stock.mp4",
+  "line": "Microsoft describes them as \"local data residency,\" meaning your data stays in the country, and"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 availability zones | Microsoft's Saudi Arabia East region",
+  "start": 495.6,
+  "end": 501.34,
+  "seconds": 5.74,
+  "notes": [],
+  "asset": "0d3a66f6cfff791025454830.mp4",
+  "line": "\"low-latency access.\" Its Saudi Arabia East region has three availability zones"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi government district buildings",
+  "start": 501.34,
+  "end": 506.78,
+  "seconds": 5.44,
+  "notes": [
+   "absorbed a 1.8s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "4867c37d54612e3e6e1aac40.mp4",
+  "line": "And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi government district buildings",
+  "start": 506.78,
+  "end": 512.22,
+  "seconds": 5.44,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "4867c37d54612e3e6e1aac40.mp4",
+  "line": "cloud services kept under national control The growth story continues"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.6 gigawatts | Middle East live capacity, mid-2026 (JLL)",
+  "start": 512.22,
+  "end": 518.54,
+  "seconds": 6.32,
+  "notes": [],
+  "asset": "82036ef5583f8b9977c237e1.mp4",
+  "line": "In its mid-2026 report, JLL put Middle East live capacity at 1.6 gigawatts"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "13.8 gigawatts | Planned in the Middle East (JLL)",
+  "start": 518.54,
+  "end": 523.84,
+  "seconds": 5.3,
+  "notes": [],
+  "asset": "f750f649205a2c82956ff48b.mp4",
+  "line": "It counted 2.6 gigawatts in development and 13.8 gigawatts planned"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cranes building a large industrial facility",
+  "start": 523.84,
+  "end": 526.9,
+  "seconds": 3.06,
+  "notes": [],
+  "asset": "shot_092_stock.mp4",
+  "line": "JLL still points to a quadrupling by 2030"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "idle construction site with cranes standing still",
+  "start": 526.9,
+  "end": 532.28,
+  "seconds": 5.38,
+  "notes": [],
+  "asset": "shot_093_stock.mp4",
+  "line": "It says conflict \"stalled major completions,\" but schemes are \"deferred rather than dropped.\""
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Residency versus resilience",
+  "start": 532.28,
+  "end": 536.96,
+  "seconds": 4.68,
+  "notes": [],
+  "asset": "fbfc30a4a5a38436b94a584d.mp4",
+  "line": "There is a tension here Residency rules ask you to keep data in the country"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data transfer between servers, glowing network cables",
+  "start": 536.96,
+  "end": 541.57,
+  "seconds": 4.61,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_095_stock.mp4",
+  "line": "After the strikes, AWS advised customers to back up data and consider moving workloads"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data transfer between servers, glowing network cables",
+  "start": 541.57,
+  "end": 546.18,
+  "seconds": 4.61,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house network animation"
+  ],
+  "asset": "444deb8887b3f6b19d406d85.mp4",
+  "line": "to other regions Every regulated business has to square those two"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professional working at a laptop by an office window",
+  "start": 546.18,
+  "end": 550.38,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "shot_097_stock.mp4",
+  "line": "This next part is my personal view, and nothing in it is investment advice"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "enterprise IT team working together in an office",
+  "start": 550.38,
+  "end": 557.88,
+  "seconds": 7.5,
+  "notes": [],
+  "asset": "shot_098_stock.mp4",
+  "line": "I've worked in this region's technology business for most of my career, and I'm proud to see the Gulf become a place where serious AI computing gets built"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "row of new server racks in a fresh data hall",
+  "start": 557.88,
+  "end": 563.02,
+  "seconds": 5.14,
+  "notes": [],
+  "asset": "shot_099_stock.mp4",
+  "line": "Here is what I take from 2026 \"In the country\" is not the same as \"in a safe"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT engineers walking through a server room",
+  "start": 563.02,
+  "end": 567.84,
+  "seconds": 4.82,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "2d64fcb0046c498213f19118.mp4",
+  "line": "place.\" A local cloud region is the starting line, not the finish line"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "single server rack with a red warning light",
+  "start": 567.84,
+  "end": 572.5,
+  "seconds": 4.66,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a68188dfd8f23766632816d3.mp4",
+  "line": "If your systems live in one zone, that zone is a single point of failure"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network cables connecting many server racks",
+  "start": 572.5,
+  "end": 576.2,
+  "seconds": 3.7,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "d3ccb1a90ace24644ee78ec6.mp4",
+  "line": "Spreading critical systems across zones and regions costs money"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business owner shaking hands with a customer",
+  "start": 576.2,
+  "end": 580.84,
+  "seconds": 4.64,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "20c58c272bd1b13f56c96514.mp4",
+  "line": "In my experience, it costs far less than rebuilding customers' trust"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "board of directors meeting around a table",
+  "start": 580.84,
+  "end": 587.36,
+  "seconds": 6.52,
+  "notes": [
+   "absorbed a 1.0s visual shot"
+  ],
+  "asset": "shot_104_stock.mp4",
+  "line": "So the question for every board is simple if one building goes dark, does your business keep running? Three things to remember"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Measured in power",
+  "start": 587.36,
+  "end": 591.42,
+  "seconds": 4.06,
+  "notes": [],
+  "asset": "f6f74257b430e94464a15c73.mp4",
+  "line": "One: AI data centres are measured in power"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "suburban houses at night with lights on",
+  "start": 591.42,
+  "end": 597.52,
+  "seconds": 6.1,
+  "notes": [],
+  "asset": "shot_106_stock.mp4",
+  "line": "A hyperscale AI site can use as much electricity as 100,000 homes, the IEA says"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Enormous plans",
+  "start": 597.52,
+  "end": 603.02,
+  "seconds": 5.5,
+  "notes": [
+   "absorbed a 2.9s visual shot"
+  ],
+  "asset": "fde0f5751ade645bcaf08068.mp4",
+  "line": "Two: the Gulf's plans are enormous They include a 5-gigawatt campus in the UAE"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh business district at night",
+  "start": 603.02,
+  "end": 609.78,
+  "seconds": 6.76,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "8b8b75df64b8dadef1c8b51f.mp4",
+  "line": "In Saudi Arabia, HUMAIN's May 2025 target reached 6.6 gigawatts by 2034"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "unfinished large building at dusk with cranes",
+  "start": 609.78,
+  "end": 613.52,
+  "seconds": 3.74,
+  "notes": [],
+  "asset": "shot_109_stock.mp4",
+  "line": "Several key launch dates were still unconfirmed when this was researched"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Heat, water and resilience",
+  "start": 613.52,
+  "end": 616.74,
+  "seconds": 3.22,
+  "notes": [],
+  "asset": "92fac47f549608114e8afee5.mp4",
+  "line": "Three: heat, water and resilience are part of the bill"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "storage array of hard drives with blinking lights",
+  "start": 616.74,
+  "end": 621.86,
+  "seconds": 5.12,
+  "notes": [],
+  "asset": "shot_111_stock.mp4",
+  "line": "The 2026 strikes showed that data kept in a single zone can be lost"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network cables plugged into a switch",
+  "start": 621.86,
+  "end": 634.85,
+  "seconds": 12.99,
+  "notes": [
+   "voice-first: no face here",
+   "no stock result; house backdrop"
+  ],
+  "asset": "e330d95cf86be512d3c7444b.mp4",
+  "line": "Next in our AI in the Gulf series: AI rules in the Gulf, and what businesses need to know If this helped, give the video a like, then subscribe and tell me in the comments: if one building went dark, would your systems keep running?"
+ }
+]
