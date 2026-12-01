@@ -543,12 +543,13 @@ def pick_file(video: dict[str, Any], min_width: int) -> dict[str, Any] | None:
     return big[0] if big else (max(files, key=lambda f: f["width"]) if files else None)
 
 
-def pixabay_search(query: str, key: str, per_page: int = 10) -> list[dict[str, Any]]:
-    """Animations first (the house look: config/visual_standard.md), then live footage."""
+def pixabay_search(query: str, key: str, per_page: int = 20) -> list[dict[str, Any]]:
+    """Animations (the house look: config/visual_standard.md) and live footage, both asked every time; the
+    ranking prefers an animation among equally relevant hits. Asking for film only when fewer than three
+    animations came back (until 2026-12-01) let any three loosely tagged animations shut out the footage a
+    line asked for (people at work, a city), and those shots became plain backdrop or a DNA helix."""
     out: list[dict[str, Any]] = []
     for video_type in ("animation", "film"):
-        if len(out) >= 3:
-            break
         out += _pixabay(query, key, per_page, video_type)
     return out
 
@@ -630,7 +631,7 @@ OFF_TOPIC = {
 # Rejected even when the shot's own search asks for them (W48-en: an alien, the moon, a rocket, a lantern, a
 # kaleidoscope and an "on air" desk reached a news episode; founder 2026-11-28: "it has nothing to do with the video").
 # Bump when the footage rules change (NEVER words, relevance), so cached stock picks are chosen again.
-STOCK_RULES = "2026-12-01"
+STOCK_RULES = "2026-12-01b"
 
 NEVER = {
     "alien", "aliens", "ufo", "extraterrestrial", "humanoid", "moon", "lunar", "planet", "planets", "galaxy",
@@ -682,7 +683,9 @@ def relevance(query: str, tags: str) -> int | None:
         return None
     qs, ts = {_stem(w) for w in q}, {_stem(w) for w in t}
     score = len(qs & ts)
-    return score if score else None
+    # A search of three or more words needs two of them in the tags: one shared word put a DNA helix under a
+    # research institute, grass and a login screen under Arabic AI lines (2026-12-01 drafts).
+    return score if score >= (2 if len(qs) >= 3 else 1) else None
 
 
 def keyed(clip: Path, share: float = 0.2) -> bool:

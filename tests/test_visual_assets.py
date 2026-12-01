@@ -51,3 +51,23 @@ def test_cached_stock_from_older_footage_rules_is_picked_again():
     from pipeline.post import visual_assets
     src = inspect.getsource(visual_assets.build)
     assert 'meta.get("rules") != STOCK_RULES' in src and '"rules": STOCK_RULES' in src
+
+
+def test_a_long_search_needs_two_shared_words():
+    from pipeline.post.visual_assets import relevance
+    # 2026-12-01 drafts: a DNA helix (tag "research") under a research-institute line
+    assert relevance("modern research institute building", "dna, research, biology") is None
+    assert relevance("modern research institute building", "building, research, modern") == 3
+    assert relevance("data centre", "data, server") == 1
+
+
+def test_pixabay_asks_for_film_even_when_animations_came_back(monkeypatch):
+    from pipeline.post import visual_assets as va
+    asked = []
+
+    def fake(query, key, per_page, video_type, ident=""):
+        asked.append(video_type)
+        return [{"id": f"{video_type}_{n}"} for n in range(5)]
+    monkeypatch.setattr(va, "_pixabay", fake)
+    out = va.pixabay_search("people typing on a laptop", "k")
+    assert asked == ["animation", "film"] and len(out) == 10
