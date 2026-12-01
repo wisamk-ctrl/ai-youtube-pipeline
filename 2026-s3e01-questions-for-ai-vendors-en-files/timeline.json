@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Why buying AI is different",
+      "start": 0.0
+    },
+    {
+      "title": "Your data",
+      "start": 131.86
+    },
+    {
+      "title": "Proof, not promises",
+      "start": 302.68
+    },
+    {
+      "title": "When things go wrong",
+      "start": 444.87
+    },
+    {
+      "title": "The exit, the bill and the risk",
+      "start": 588.29
+    },
+    {
+      "title": "The bottom line",
+      "start": 708.51
+    }
+  ],
+  "sting": {
+    "at": 23.667,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 748.88,
+    "seconds": 15.0
+  },
+  "duration": 763.88
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 10.2,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "OMB memo M-25-22, April 2025",
+    "at": 101.7,
+    "seconds": 6.0,
+    "png": "card_04_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "CBUAE, February 2026 | QCB, September 2024",
+    "at": 104.64,
+    "seconds": 6.0,
+    "png": "card_05_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Your data",
+    "at": 127.26,
+    "seconds": 170.01999999999998,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "question",
+    "text": "But where is it serviced?",
+    "at": 203.12,
+    "seconds": 3.0,
+    "png": "question_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Proof, not promises",
+    "at": 298.08,
+    "seconds": 141.39,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "When things go wrong",
+    "at": 440.27,
+    "seconds": 142.61999999999995,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "question",
+    "text": "Can the vendor show you, live, how the system would be stopped?",
+    "at": 569.27,
+    "seconds": 5.8,
+    "png": "question_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The exit, the bill and the risk",
+    "at": 583.69,
+    "seconds": 119.42000000000003,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Indemnities come with conditions",
+    "at": 663.45,
+    "seconds": 6.0,
+    "png": "card_12_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 703.91,
+    "seconds": 39.542999999999964,
+    "png": "topic_05.png"
+  }
+]

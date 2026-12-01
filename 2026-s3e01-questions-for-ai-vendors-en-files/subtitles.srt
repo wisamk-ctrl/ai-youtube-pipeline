@@ -1,0 +1,1151 @@
+1
+00:00:00,000 --> 00:00:03,170
+Even with UAE data residency, your logins and
+
+2
+00:00:03,220 --> 00:00:05,790
+billing may still sit outside the country
+
+3
+00:00:05,840 --> 00:00:09,650
+As of late 2026, OpenAI's own help page says so
+
+4
+00:00:09,700 --> 00:00:11,870
+By the end, you'll know the key questions to
+
+5
+00:00:11,920 --> 00:00:14,730
+ask any AI vendor before you sign
+
+6
+00:00:14,780 --> 00:00:17,030
+Hi everyone, welcome to AI This Week
+
+7
+00:00:17,080 --> 00:00:18,090
+I'm Wissam Kishek
+
+8
+00:00:18,140 --> 00:00:20,450
+I've spent 25 years in enterprise software
+
+9
+00:00:20,500 --> 00:00:24,070
+across the Middle East, Türkiye and Africa
+
+10
+00:00:24,120 --> 00:00:26,670
+First, why buying AI needs its own checklist
+
+11
+00:00:26,720 --> 00:00:29,010
+This episode is informational only
+
+12
+00:00:29,060 --> 00:00:30,570
+It is not legal advice
+
+13
+00:00:30,620 --> 00:00:32,410
+It describes what published frameworks and
+
+14
+00:00:32,460 --> 00:00:34,170
+regulators say buyers check
+
+15
+00:00:34,220 --> 00:00:36,270
+It does not tell anyone what to sign
+
+16
+00:00:36,320 --> 00:00:38,010
+A demo shows you the best case
+
+17
+00:00:38,060 --> 00:00:40,770
+A contract decides what happens on a bad day
+
+18
+00:00:40,820 --> 00:00:42,810
+Regulators and standards bodies have started
+
+19
+00:00:42,860 --> 00:00:45,210
+writing down the buyer's questions
+
+20
+00:00:45,260 --> 00:00:48,250
+NIST, the US government standards agency, released
+
+21
+00:00:48,300 --> 00:00:50,950
+its AI Risk Management Framework
+
+22
+00:00:51,000 --> 00:00:54,030
+It came out on January 26, 2023
+
+23
+00:00:54,080 --> 00:00:57,870
+NIST says it is "intended for voluntary use"
+
+24
+00:00:57,920 --> 00:01:00,750
+and version 1.0 is now being revised
+
+25
+00:01:00,800 --> 00:01:04,030
+In July 2024, it added a profile for generative
+
+26
+00:01:04,080 --> 00:01:07,210
+AI, the kind that writes text and images
+
+27
+00:01:07,260 --> 00:01:09,770
+ISO, the international standards body, published
+
+28
+00:01:09,820 --> 00:01:11,698
+a standard called ISO forty-two thousand and
+
+29
+00:01:11,748 --> 00:01:14,290
+one in December 2023
+
+30
+00:01:14,340 --> 00:01:17,350
+ISO calls it "the world's first AI management
+
+31
+00:01:17,400 --> 00:01:19,290
+system standard"
+
+32
+00:01:19,340 --> 00:01:20,850
+Certification under it covers how a company
+
+33
+00:01:20,900 --> 00:01:23,090
+manages AI, not a specific product
+
+34
+00:01:23,140 --> 00:01:25,990
+The UK government's 2020 procurement guidelines
+
+35
+00:01:26,040 --> 00:01:27,950
+list ten considerations
+
+36
+00:01:28,000 --> 00:01:30,390
+Number eight is "Avoid Black Box algorithms
+
+37
+00:01:30,440 --> 00:01:32,170
+and vendor lock in"
+
+38
+00:01:32,220 --> 00:01:34,930
+A black box is a system whose reasoning you cannot see
+
+39
+00:01:34,980 --> 00:01:37,630
+Lock-in means you cannot easily leave a supplier
+
+40
+00:01:37,680 --> 00:01:39,610
+The US Office of Management and Budget issued
+
+41
+00:01:39,660 --> 00:01:41,650
+a memo in April 2025
+
+42
+00:01:41,700 --> 00:01:44,590
+It sets out how federal agencies buy AI
+
+43
+00:01:44,640 --> 00:01:47,390
+In the Gulf, the Central Bank of the UAE issued
+
+44
+00:01:47,440 --> 00:01:49,770
+AI guidance in February 2026
+
+45
+00:01:49,820 --> 00:01:52,370
+Qatar Central Bank issued its AI guideline
+
+46
+00:01:52,420 --> 00:01:54,330
+in September 2024
+
+47
+00:01:54,380 --> 00:01:57,690
+Both mostly bind licensed financial firms
+
+48
+00:01:57,740 --> 00:01:59,950
+But their questions are useful for any buyer
+
+49
+00:02:00,000 --> 00:02:02,530
+If terms like large language model or hallucination
+
+50
+00:02:02,580 --> 00:02:05,050
+are new, series one explains them
+
+51
+00:02:05,100 --> 00:02:06,810
+Now, the scorecard
+
+52
+00:02:06,860 --> 00:02:09,270
+Questions one and two are about your data
+
+53
+00:02:09,320 --> 00:02:11,870
+Question one: will you train on our data?
+
+54
+00:02:11,920 --> 00:02:14,430
+Training is how a model learns from examples
+
+55
+00:02:14,480 --> 00:02:16,010
+Your prompts could become its lessons
+
+56
+00:02:16,060 --> 00:02:19,330
+The US memo tells agencies to make contracts
+
+57
+00:02:19,380 --> 00:02:21,850
+"permanently prohibit" training on their non-public
+
+58
+00:02:21,900 --> 00:02:25,240
+data, "absent explicit agency consent"
+
+59
+00:02:25,290 --> 00:02:28,910
+SDAIA, Saudi Arabia's data and AI authority
+
+60
+00:02:28,960 --> 00:02:30,910
+says in its guidelines that providers should
+
+61
+00:02:30,960 --> 00:02:33,990
+let users give or refuse consent to training
+
+62
+00:02:34,040 --> 00:02:36,500
+They should also let users delete their prompt history
+
+63
+00:02:36,550 --> 00:02:39,470
+SDAIA also says organisations should bar users
+
+64
+00:02:39,520 --> 00:02:42,950
+from entering classified information into third-party tools
+
+65
+00:02:43,000 --> 00:02:45,470
+Here is how one vendor words it
+
+66
+00:02:45,520 --> 00:02:49,270
+OpenAI's privacy page, updated in January 2026
+
+67
+00:02:49,320 --> 00:02:52,490
+says, "We do not train our models on your data
+
+68
+00:02:52,540 --> 00:02:55,090
+by default." That covers its business plans
+
+69
+00:02:55,140 --> 00:02:57,590
+and its API, the connection developers use
+
+70
+00:02:57,640 --> 00:03:00,170
+to build OpenAI into their own software
+
+71
+00:03:00,220 --> 00:03:04,010
+An OpenAI post from November 2025 adds, "unless
+
+72
+00:03:04,060 --> 00:03:06,410
+a customer explicitly opts in"
+
+73
+00:03:06,460 --> 00:03:09,030
+The UK guidance adds a related question: what
+
+74
+00:03:09,080 --> 00:03:10,650
+data did the supplier train on?
+
+75
+00:03:10,700 --> 00:03:14,230
+Question two: where is our data stored, and
+
+76
+00:03:14,280 --> 00:03:15,710
+where is it processed?
+
+77
+00:03:15,760 --> 00:03:17,550
+Those are two separate questions
+
+78
+00:03:17,600 --> 00:03:19,070
+Think of leasing a car
+
+79
+00:03:19,120 --> 00:03:21,210
+It is registered and parked in Dubai
+
+80
+00:03:21,260 --> 00:03:23,070
+That is your data at rest
+
+81
+00:03:23,120 --> 00:03:24,750
+But where is it serviced?
+
+82
+00:03:24,800 --> 00:03:27,110
+If the engine work happens in another country
+
+83
+00:03:27,160 --> 00:03:29,370
+the car still crosses the border
+
+84
+00:03:29,420 --> 00:03:31,870
+That engine work is inference: the moment the
+
+85
+00:03:31,920 --> 00:03:34,730
+model actually computes an answer, on powerful
+
+86
+00:03:34,780 --> 00:03:36,610
+chips called GPUs
+
+87
+00:03:36,660 --> 00:03:38,170
+OpenAI makes this split itself
+
+88
+00:03:38,220 --> 00:03:41,710
+Its help page separates "data residency", meaning
+
+89
+00:03:41,760 --> 00:03:45,830
+storage, from "inference residency", meaning processing
+
+90
+00:03:45,880 --> 00:03:49,390
+As of late 2026, it lists the UAE for both
+
+91
+00:03:49,440 --> 00:03:52,350
+for ChatGPT Enterprise and Education
+
+92
+00:03:52,400 --> 00:03:55,110
+One limit: workspace agents, the assistants
+
+93
+00:03:55,160 --> 00:03:58,290
+that carry out tasks on their own inside ChatGPT
+
+94
+00:03:58,340 --> 00:04:00,670
+are not available in the UAE
+
+95
+00:04:00,720 --> 00:04:03,070
+The vendor's own wording matters here
+
+96
+00:04:03,120 --> 00:04:05,110
+Asked whether inference residency keeps all
+
+97
+00:04:05,160 --> 00:04:08,830
+processing in-region, the page answers, "No."
+
+98
+00:04:08,880 --> 00:04:11,750
+Logins, billing and workspace details, called
+
+99
+00:04:11,800 --> 00:04:14,150
+metadata, may sit outside
+
+100
+00:04:14,200 --> 00:04:16,170
+New features are not covered unless OpenAI
+
+101
+00:04:16,220 --> 00:04:18,110
+explicitly says they are
+
+102
+00:04:18,160 --> 00:04:19,850
+These terms change fast
+
+103
+00:04:19,900 --> 00:04:23,530
+In November 2025, the tech news site Computerworld
+
+104
+00:04:23,580 --> 00:04:27,050
+reported that inference then defaulted to the US
+
+105
+00:04:27,100 --> 00:04:30,050
+Microsoft announced in October 2025 that Microsoft
+
+106
+00:04:30,100 --> 00:04:33,590
+365 Copilot would process data inside the UAE
+
+107
+00:04:33,640 --> 00:04:36,870
+It said this would come in early 2026, from
+
+108
+00:04:36,920 --> 00:04:39,910
+Dubai and Abu Dhabi data centres, for "qualified
+
+109
+00:04:39,960 --> 00:04:41,850
+UAE organizations"
+
+110
+00:04:41,900 --> 00:04:44,610
+We could not confirm the exact launch date
+
+111
+00:04:44,660 --> 00:04:46,770
+Microsoft says data stays in the country "under
+
+112
+00:04:46,820 --> 00:04:48,290
+normal operations"
+
+113
+00:04:48,340 --> 00:04:50,690
+The UAE central bank's guidance also refers
+
+114
+00:04:50,740 --> 00:04:53,730
+to "rules on data being retained in the country"
+
+115
+00:04:53,780 --> 00:04:55,830
+A later episode in this series covers data
+
+116
+00:04:55,880 --> 00:04:57,630
+residency in depth
+
+117
+00:04:57,680 --> 00:05:00,490
+Questions three and four turn claims into evidence
+
+118
+00:05:00,540 --> 00:05:02,810
+Question three: what certificates can you show
+
+119
+00:05:02,860 --> 00:05:04,970
+and what do they cover?
+
+120
+00:05:05,020 --> 00:05:07,450
+SOC 2 is an independent auditor's report on
+
+121
+00:05:07,500 --> 00:05:10,330
+a company's controls, meaning its safeguards
+
+122
+00:05:10,380 --> 00:05:13,590
+It can cover security, availability, processing
+
+123
+00:05:13,640 --> 00:05:16,970
+integrity, confidentiality and privacy
+
+124
+00:05:17,020 --> 00:05:18,950
+Then there are the two types
+
+125
+00:05:19,000 --> 00:05:22,050
+The AICPA, the US accounting body behind these
+
+126
+00:05:22,100 --> 00:05:24,370
+criteria, explains the difference
+
+127
+00:05:24,420 --> 00:05:26,450
+A Type 2 report gives an opinion on whether
+
+128
+00:05:26,500 --> 00:05:29,970
+controls worked over a period, with the tests and results
+
+129
+00:05:30,020 --> 00:05:31,210
+A Type 1 report has neither
+
+130
+00:05:31,260 --> 00:05:35,550
+So the type, and the period covered, both matter
+
+131
+00:05:35,600 --> 00:05:38,170
+The AICPA also says it is looking into anonymous
+
+132
+00:05:38,220 --> 00:05:40,630
+allegations about one compliance vendor offering
+
+133
+00:05:40,680 --> 00:05:41,810
+these services
+
+134
+00:05:41,860 --> 00:05:44,370
+These are allegations, not findings
+
+135
+00:05:44,420 --> 00:05:47,670
+It says SOC services "should be thoroughly evaluated"
+
+136
+00:05:47,720 --> 00:05:48,950
+Back to the car
+
+137
+00:05:49,000 --> 00:05:50,830
+The dealer's "certified" badge might cover
+
+138
+00:05:50,880 --> 00:05:52,890
+the showroom, not the workshop
+
+139
+00:05:52,940 --> 00:05:54,590
+Read the service history
+
+140
+00:05:54,640 --> 00:05:56,810
+Certificates have a defined scope too
+
+141
+00:05:56,860 --> 00:05:59,720
+SGS, a certification company, says it awarded
+
+142
+00:05:59,770 --> 00:06:02,640
+its first ISO forty-two thousand and one certificate
+
+143
+00:06:02,690 --> 00:06:05,760
+in Saudi Arabia in November 2025
+
+144
+00:06:05,810 --> 00:06:08,340
+It went to Unifonic, a Saudi firm
+
+145
+00:06:08,390 --> 00:06:11,180
+SGS says the scope covers specific AI uses
+
+146
+00:06:11,230 --> 00:06:14,380
+"as defined in the Statement of Applicability"
+
+147
+00:06:14,430 --> 00:06:17,160
+That document lists what the certificate covers
+
+148
+00:06:17,210 --> 00:06:18,680
+Buyers can ask to see it
+
+149
+00:06:18,730 --> 00:06:21,140
+In the Dubai International Financial Centre
+
+150
+00:06:21,190 --> 00:06:24,540
+or DIFC, a financial free zone, its data protection
+
+151
+00:06:24,590 --> 00:06:26,800
+rules say misleading claims about certifications
+
+152
+00:06:26,850 --> 00:06:30,640
+can count as an unfair or deceptive practice
+
+153
+00:06:30,690 --> 00:06:33,760
+DIFC's own AI certification assesses the system
+
+154
+00:06:33,810 --> 00:06:34,800
+not the company
+
+155
+00:06:34,850 --> 00:06:37,100
+It lasts a maximum of three years
+
+156
+00:06:37,150 --> 00:06:39,900
+Question four: how did you test accuracy, and
+
+157
+00:06:39,950 --> 00:06:41,680
+can we test it ourselves?
+
+158
+00:06:41,730 --> 00:06:46,040
+NIST lists "confabulation" as a generative AI risk
+
+159
+00:06:46,090 --> 00:06:48,760
+That means confident but false answers, "known
+
+160
+00:06:48,810 --> 00:06:51,100
+colloquially as hallucinations"
+
+161
+00:06:51,150 --> 00:06:53,720
+It suggests evaluating capability claims "using
+
+162
+00:06:53,770 --> 00:06:55,220
+empirically validated methods"
+
+163
+00:06:55,270 --> 00:06:57,840
+The US memo goes further
+
+164
+00:06:57,890 --> 00:07:00,120
+Agencies test with their own data, which the
+
+165
+00:07:00,170 --> 00:07:01,540
+vendor should not see
+
+166
+00:07:01,590 --> 00:07:04,940
+That test data should look like real deployment data
+
+167
+00:07:04,990 --> 00:07:06,900
+Contracts must not stop agencies sharing test
+
+168
+00:07:06,950 --> 00:07:08,420
+results internally
+
+169
+00:07:08,470 --> 00:07:11,120
+The UK guidance asks buyers to define acceptable
+
+170
+00:07:11,170 --> 00:07:14,320
+performance and test "under a range of conditions"
+
+171
+00:07:14,370 --> 00:07:17,000
+The UAE central bank expects bias testing once
+
+172
+00:07:17,050 --> 00:07:19,820
+a year, or whenever a model is upgraded
+
+173
+00:07:19,870 --> 00:07:22,460
+Questions five to seven assume something will break
+
+174
+00:07:22,510 --> 00:07:25,840
+Question five: where is the human, and can
+
+175
+00:07:25,890 --> 00:07:27,080
+we switch it off?
+
+176
+00:07:27,130 --> 00:07:30,810
+The UAE central bank defines three oversight models
+
+177
+00:07:30,860 --> 00:07:34,080
+Human-in-the-loop means a person approves each decision
+
+178
+00:07:34,130 --> 00:07:36,340
+Human-on-the-loop means a person watches and
+
+179
+00:07:36,390 --> 00:07:37,700
+can step in
+
+180
+00:07:37,750 --> 00:07:40,820
+Human-out-of-the-loop means no person involved
+
+181
+00:07:40,870 --> 00:07:46,140
+That last one is "only" for low-risk, non-material processes
+
+182
+00:07:46,190 --> 00:07:49,060
+The bank says firms should "at all times retain
+
+183
+00:07:49,110 --> 00:07:51,540
+the clear and immediate ability" to stop using
+
+184
+00:07:51,590 --> 00:07:52,840
+an AI system
+
+185
+00:07:52,890 --> 00:07:55,040
+It also says they should not use AI models
+
+186
+00:07:55,090 --> 00:07:57,040
+they have no control over
+
+187
+00:07:57,090 --> 00:07:59,280
+A summary of Qatar's guideline by law firm
+
+188
+00:07:59,330 --> 00:08:03,280
+Pinsent Masons says a human oversight protocol is mandatory
+
+189
+00:08:03,330 --> 00:08:05,240
+The board and senior management are accountable
+
+190
+00:08:05,290 --> 00:08:07,040
+for AI outcomes
+
+191
+00:08:07,090 --> 00:08:09,720
+Question six: what happens when it fails, or
+
+192
+00:08:09,770 --> 00:08:11,320
+the model changes?
+
+193
+00:08:11,370 --> 00:08:14,320
+NIST suggests asking for notice of serious incidents
+
+194
+00:08:14,370 --> 00:08:16,280
+It also suggests service level agreements
+
+195
+00:08:16,330 --> 00:08:18,960
+the contract's promised performance, covering
+
+196
+00:08:19,010 --> 00:08:20,360
+response times
+
+197
+00:08:20,410 --> 00:08:22,700
+It suggests rehearsing incident plans "at a
+
+198
+00:08:22,750 --> 00:08:24,200
+regular cadence"
+
+199
+00:08:24,250 --> 00:08:25,830
+Models also change underneath you
+
+200
+00:08:25,880 --> 00:08:28,540
+SDAIA warns that providers "may update their
+
+201
+00:08:28,590 --> 00:08:31,240
+offerings without informing end users"
+
+202
+00:08:31,290 --> 00:08:33,720
+The US memo suggests notice before new features
+
+203
+00:08:33,770 --> 00:08:37,160
+and an option to "roll-back to a previous version"
+
+204
+00:08:37,210 --> 00:08:39,640
+The UAE central bank says automatic updates
+
+205
+00:08:39,690 --> 00:08:41,660
+should be tested before use
+
+206
+00:08:41,710 --> 00:08:45,060
+Question seven: can we, and our regulator, audit you?
+
+207
+00:08:45,110 --> 00:08:49,280
+The UAE central bank expects audit rights in contracts
+
+208
+00:08:49,330 --> 00:08:51,580
+It also expects annual cybersecurity reviews
+
+209
+00:08:51,630 --> 00:08:55,080
+by independent, qualified third parties
+
+210
+00:08:55,130 --> 00:08:58,140
+In Qatar, according to that law firm summary
+
+211
+00:08:58,190 --> 00:09:01,700
+firms register every AI system and name its provider
+
+212
+00:09:01,750 --> 00:09:04,440
+For high-risk AI, purchase or outsourcing agreements
+
+213
+00:09:04,490 --> 00:09:07,900
+need approval from Qatar Central Bank before signing
+
+214
+00:09:07,950 --> 00:09:10,280
+This next part is my personal view, and nothing
+
+215
+00:09:10,330 --> 00:09:12,080
+here is legal or investment advice
+
+216
+00:09:12,130 --> 00:09:15,460
+After many years selling software in this region
+
+217
+00:09:15,510 --> 00:09:17,760
+I feel proud seeing our regulators write these
+
+218
+00:09:17,810 --> 00:09:19,500
+questions so plainly
+
+219
+00:09:19,550 --> 00:09:22,400
+The off switch and the update notice are easy to skip
+
+220
+00:09:22,450 --> 00:09:24,260
+A demo shows the best day
+
+221
+00:09:24,310 --> 00:09:26,260
+These two questions are about day two
+
+222
+00:09:26,310 --> 00:09:29,220
+So here is a question worth asking before any pilot
+
+223
+00:09:29,270 --> 00:09:31,780
+Can the vendor show you, live, how the system
+
+224
+00:09:31,830 --> 00:09:32,960
+would be stopped?
+
+225
+00:09:33,010 --> 00:09:35,520
+And how will they tell you before the model changes?
+
+226
+00:09:35,570 --> 00:09:37,560
+A clear answer to both is a good sign
+
+227
+00:09:37,610 --> 00:09:40,160
+So my question to you: in your last AI purchase
+
+228
+00:09:40,210 --> 00:09:43,240
+who in your company held the off switch?
+
+229
+00:09:43,290 --> 00:09:47,540
+Finally, questions eight to ten: leaving, paying and liability
+
+230
+00:09:47,590 --> 00:09:49,540
+Question eight: how do we leave?
+
+231
+00:09:49,590 --> 00:09:52,260
+The US memo lists protections against lock-in
+
+232
+00:09:52,310 --> 00:09:54,800
+These include knowledge transfer, data and
+
+233
+00:09:54,850 --> 00:09:59,100
+model portability, clear licences and pricing transparency
+
+234
+00:09:59,150 --> 00:10:02,140
+At contract end, it asks both sides to agree
+
+235
+00:10:02,190 --> 00:10:05,080
+on the format and usability of the data
+
+236
+00:10:05,130 --> 00:10:07,940
+The UAE central bank asks firms to try to use
+
+237
+00:10:07,990 --> 00:10:11,000
+a range of AI providers where feasible
+
+238
+00:10:11,050 --> 00:10:13,780
+The Open Contracting Partnership, a non-profit
+
+239
+00:10:13,830 --> 00:10:17,520
+asks about "clear exit strategies and data portability"
+
+240
+00:10:17,570 --> 00:10:20,020
+Its guidance was supported by AWS
+
+241
+00:10:20,070 --> 00:10:22,500
+Question nine: what will we really pay?
+
+242
+00:10:22,550 --> 00:10:27,100
+The US memo favours no minimum spend and uniform, public prices
+
+243
+00:10:27,150 --> 00:10:29,520
+The Open Contracting guidance asks for separate
+
+244
+00:10:29,570 --> 00:10:31,500
+pilot and production charges
+
+245
+00:10:31,550 --> 00:10:35,560
+A newer UK government guide, its 2025 AI Playbook
+
+246
+00:10:35,610 --> 00:10:36,740
+warns of hidden costs
+
+247
+00:10:36,790 --> 00:10:39,480
+Pricing can also hide in features
+
+248
+00:10:39,530 --> 00:10:42,860
+As of late 2026, OpenAI says data residency
+
+249
+00:10:42,910 --> 00:10:46,580
+comes at no extra cost on Enterprise and Education plans
+
+250
+00:10:46,630 --> 00:10:49,500
+The next episode goes deep on costs
+
+251
+00:10:49,550 --> 00:10:51,700
+Question ten: who carries the risk if something
+
+252
+00:10:51,750 --> 00:10:53,880
+infringes or harms someone?
+
+253
+00:10:53,930 --> 00:10:56,800
+The UK guidance says, "Allocate risk to the
+
+254
+00:10:56,850 --> 00:10:59,500
+parties best able to manage it." NIST warns
+
+255
+00:10:59,550 --> 00:11:03,400
+about non-standard terms that shift liability unexpectedly
+
+256
+00:11:03,450 --> 00:11:05,680
+An indemnity is a vendor's promise to cover
+
+257
+00:11:05,730 --> 00:11:06,480
+you if you are sued
+
+258
+00:11:06,530 --> 00:11:10,060
+In 2023, Microsoft said it would defend commercial
+
+259
+00:11:10,110 --> 00:11:12,960
+Copilot customers over copyright claims
+
+260
+00:11:13,010 --> 00:11:15,620
+That applied "as long as" customers used its
+
+261
+00:11:15,670 --> 00:11:18,000
+guardrails and content filters
+
+262
+00:11:18,050 --> 00:11:20,080
+Google Cloud described two indemnities that
+
+263
+00:11:20,130 --> 00:11:23,240
+year, one for training data and one for output
+
+264
+00:11:23,290 --> 00:11:25,660
+The output one covered listed products, and
+
+265
+00:11:25,710 --> 00:11:28,360
+only if customers did not try to infringe
+
+266
+00:11:28,410 --> 00:11:29,880
+These terms change
+
+267
+00:11:29,930 --> 00:11:31,640
+The point is that conditions are attached
+
+268
+00:11:31,690 --> 00:11:34,660
+The UAE central bank says firms should remain
+
+269
+00:11:34,710 --> 00:11:36,670
+responsible for outsourced AI
+
+270
+00:11:36,720 --> 00:11:40,400
+SDAIA names vendors and procurers among those accountable
+
+271
+00:11:40,450 --> 00:11:43,460
+Again, this is information, not legal advice
+
+272
+00:11:43,510 --> 00:11:45,220
+Three things to remember
+
+273
+00:11:45,270 --> 00:11:47,800
+One: stored is not processed
+
+274
+00:11:47,850 --> 00:11:49,920
+Ask where your data rests, and where the model
+
+275
+00:11:49,970 --> 00:11:51,460
+actually works on it
+
+276
+00:11:51,510 --> 00:11:54,460
+Two: ask for proof, not promises
+
+277
+00:11:54,510 --> 00:11:56,540
+Check the certificate's type and scope, and
+
+278
+00:11:56,590 --> 00:11:57,900
+test on your own data
+
+279
+00:11:57,950 --> 00:12:00,460
+Three: plan for the bad day before you sign
+
+280
+00:12:00,510 --> 00:12:03,540
+Know the off switch, the update notice, the
+
+281
+00:12:03,590 --> 00:12:05,820
+audit rights and the exit
+
+282
+00:12:05,870 --> 00:12:08,740
+Ten questions, one scorecard, and a much better
+
+283
+00:12:08,790 --> 00:12:10,660
+contract conversation
+
+284
+00:12:10,710 --> 00:12:13,300
+Next in AI for Decision-Makers: what AI really
+
+285
+00:12:13,350 --> 00:12:17,700
+costs, from licences and cloud to people and hidden costs
+
+286
+00:12:17,750 --> 00:12:20,280
+If this helped, please like the video, then
+
+287
+00:12:20,330 --> 00:12:22,300
+subscribe and tell me in the comments which
+
+288
+00:12:22,350 --> 00:12:23,460
+question you'll ask first
