@@ -249,7 +249,10 @@ INTRO_CSS = f"""@keyframes fade{{from{{opacity:0}}}}
 -webkit-box-decoration-break:clone;box-decoration-break:clone;animation:sweep .45s ease-in-out .5s both}}
 .meta{{animation:fade .3s ease-out .6s both}} .credit{{animation:rise .35s ease-out .65s both}}
 .bar{{animation:grow .5s cubic-bezier(.2,.7,.2,1) .35s both}}
-#fig{{animation:fade .3s ease-out both}} .l{{animation:rise .4s ease-out .3s both}}"""
+#fig{{animation:fade .3s ease-out both}} .l{{animation:rise .4s ease-out .3s both}}
+*,*::before,*::after{{animation-play-state:paused!important}}"""
+# The last rule: no build-in ever plays on the clock. Left running from page load, a number card's first frame was
+# caught part-way through its fade in some runs and not in others (2026-12-01: three versions in eight runs).
 _SEEK_JS = """ms => { document.querySelectorAll('.hl,.p').forEach(e => { if (!e.querySelector('.hi'))
   e.innerHTML = '<span class="hi">' + e.innerHTML + '</span>'; });
   document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; }); }"""

@@ -820,8 +820,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Side by side costs more work on four processors:** the cards took 1224 s of work in total against 850 s, because
   the two workers compete with each other and with the stock encodes. The stage ends sooner only because the work
   overlaps. Compare a run's unchanged stages before crediting a change with the whole difference.
-- **Still open:** one number card's first frame differs between two identical runs, with one worker as well: an old
-  wobble, not looked into.
+- **The first-frame wobble, found and fixed:** a number card's first frame came out three ways in eight identical
+  runs. The build-in began playing when the page loaded, and the first capture could catch the figure part-way through
+  its fade before the first seek took hold. The build-ins now start paused (`INTRO_CSS`), so a frame shows only the
+  time it was seeked to: eight runs in eight give the same first frame at 1080p and six in six at 4K, and every other
+  frame is byte-identical to before. Anything captured frame by frame must never run on the clock in between.
 - **2026-12-01, comment counts and the public repo:** after PR #108 most Shorts showed "1 comment", but it was the
   channel's own question (one Short: 3 views, 3 comments). The dashboard now counts viewers' comments only
   (`dashboard.own_comment_videos`). The repository is public, so the daily Inbox issue hides viewers' email

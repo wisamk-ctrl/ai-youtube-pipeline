@@ -319,6 +319,18 @@ def test_the_fast_capture_has_the_same_pixels_as_a_screenshot(tmp_path):
     assert pixels(tmp_path / "fast.png") == pixels(tmp_path / "slow.png")
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg") or not _chromium_ok(), reason="needs ffmpeg and Chromium")
+def test_a_card_build_in_never_plays_on_the_clock():
+    """A number card's first frame came out three different ways in eight identical runs (2026-12-01): the build-in
+    started playing when the page loaded, and the first capture could catch it part-way before the first seek took
+    hold. The animations now start paused, so a frame shows only the time it was seeked to."""
+    with visual_assets.Renderer(320, 180) as r:
+        r.page.set_content(visual_assets.animated(visual_assets.number_html("84%", "of firms", 320, 180)),
+                           wait_until="load")
+        states = r.page.evaluate("document.getAnimations().map(a => a.playState)")
+    assert states and set(states) == {"paused"}
+
+
 def test_director_gets_one_round_of_screen_time_feedback():
     words = " ".join(["كلمة"] * 40) + "."
     all_visual = f"[Visual: title عنوان]\n{words}\n[Visual: title تاني]\n{words}"
