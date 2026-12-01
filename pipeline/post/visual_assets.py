@@ -435,7 +435,11 @@ def _ff(*args: str) -> None:
 
 
 def _enc(fps: int) -> list[str]:
-    return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(fps)]
+    # No B-frames: the edit cuts a finished clip to its shot's frame count by copy (edit.copyable), and that is
+    # exact only when the frames are stored in the order they are shown (2026-12-01: with B-frames, cuts at 98,
+    # 101 and 103 frames showed the wrong frames). The clip is about a fifth larger and a little quicker to make.
+    return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-bf", "0", "-pix_fmt", "yuv420p",
+            "-color_range", "tv", "-r", str(fps)]
 
 
 def oversize(w: int, h: int) -> tuple[int, int]:

@@ -825,6 +825,44 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   its fade before the first seek took hold. The build-ins now start paused (`INTRO_CSS`), so a frame shows only the
   time it was seeked to: eight runs in eight give the same first frame at 1080p and six in six at 4K, and every other
   frame is byte-identical to before. Anything captured frame by frame must never run on the clock in between.
+- **Where the rest of a 4K render goes (profiled 2026-12-01, W48-en on GitHub: edited cut 840 s, final pass
+  1111 s).** The edited cut decoded every finished visual clip and encoded it again at the same size and settings
+  (131 segments, no dissolves). In the final pass the captions cost almost nothing (about 1 s on 30 s of 4K, as long
+  as the frame size is passed as the pipeline does); the seventeen label overlays add about half again to the
+  encode, and cropping the label images does not help, because the cost is per overlay, not per pixel. A faster
+  encoder setting saves a quarter to a half and makes the file 1.7 to 4 times larger.
+- **A finished clip now goes into the cut by copy** (`edit.copyable`, `tests/test_edit_copy.py`). A clip of the
+  cut's size, rate and format is cut to its shot's frame count without a second encode: 0.1 s against 7.8 s for a
+  30 s 4K clip on the Mac, and one generation of loss less on every visual. Cutting by copy is exact only without
+  B-frames (with them, cuts at 98, 101 and 103 frames showed the wrong frames; at 97, 99 and 102 the right ones),
+  so the clips are now made without them: about a fifth larger, a little quicker. A clip kept from before, or one
+  that does not match, is encoded as before; a copy with the wrong frame count is encoded instead.
+- **The copy, measured on GitHub (run 46721619366, W48-en 4K, against run 46616758432):** edited cut 840.5 s to
+  128.5 s; 124 of 131 segments copied, no warning, the frame and label checks passed. This run drew a slower
+  machine (the five untouched stages 757 s to 942 s, 1.245 times slower), so like for like the cut took 103 s:
+  8.1 times faster, 12.3 minutes saved. The final pass was unchanged like for like (1102 s against 1111 s). The
+  job still took 77.4 minutes, because of the machine and because the captions took 216 s instead of 2.5 s (the
+  kept transcript was not found).
+- **Why the kept transcript was missed (looked into 2026-12-02).** `heard.json` is keyed to the sha256 of
+  `talking_head.mp4`, and that file is encoded again on every run (`voicefirst.assemble`: x264 and AAC over a
+  tempo change). Five runs of W48-en took the same artifact; four made a byte-identical file and found the
+  transcript, the fifth (the slowest machine: talking head 483 s against 267 to 372 s) made a different one and
+  ran Whisper for 208 s. Its captions also came out slightly different (2180 words anchored, not 2177). The
+  machine's make is not in the log, so "other hardware gives other bytes" is the likely cause, not a proven one.
+  Open: key the transcript to what goes into the talking head (the chunks and the settings), not to its bytes.
+- **One overlay now lays every label** (`overlays.card_graph`, `tests/test_label_overlay.py`). The labels arrive as
+  one stream of still frames, each timed into the gap before its window; labels on screen together get a further
+  overlay each. Frame for frame the same picture as the chain of overlays. Measured on 30 s of 4K on the Mac with
+  labels on screen a tenth of the time: filter work 6.5 s to 3.1 s, the whole encode 13% less processor time and
+  7% less wall, 250 MB less memory. Smaller than the first estimate: most of what the labels cost while a label
+  is showing is the blend itself, and one overlay still costs about 2 s on 30 s when nothing is showing.
+- **The single overlay, measured on GitHub (run 46736591519, same episode):** final pass 747 s on a faster
+  machine (the five untouched stages 600 s against 757 s, 0.79 times). Like for like 943 s against 1107 s (the
+  mean of the two runs before): 163 s saved, 15%. The machine factor is rough (single stages ran 0.72 to 0.90
+  times), so read it as two to three minutes. No frames lost, the label check passed, and the edited cut repeated
+  its result (102 s like for like). Both changes together: about 15 minutes off a 4K render of this episode.
+- **A visual check that did not run looked like one that passed.** In run 46616758432 every call to the model came
+  back "credit balance is too low" and the stage went on. Open: make a check that could not run say so loudly.
 - **2026-12-01, comment counts and the public repo:** after PR #108 most Shorts showed "1 comment", but it was the
   channel's own question (one Short: 3 views, 3 comments). The dashboard now counts viewers' comments only
   (`dashboard.own_comment_videos`). The repository is public, so the daily Inbox issue hides viewers' email
@@ -836,3 +874,26 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   emoji font, so covers use the brand display font and objects drawn in the module. Open: YouTube takes a Short's
   cover from a frame of the video, not an uploaded image, so the cover is not yet shown anywhere; the founder's phone
   test decides whether it becomes the opening frame. Titles as plain headlines and the "related video" link are not done.
+
+## 2026-12-01: eleven explainer drafts (Gulf ep1, 3–7, Decision-Makers ep1–5) and a night of reruns
+- **Eleven renders at once ran Pixabay out of requests** (100 a minute per key): most searches got 429 and their shots
+  fell to the backdrop. `_pixabay` now waits out a 429 and asks again; drafts render three at a time.
+- **Every preview since noon hung for hours.** The previews-branch prune loop listed `chaintest*` without `-d`, so it
+  read the `chaintest-en-files` folder's contents, removed nothing and looped. Fixed (`ls -1d`, stop when the name is
+  not there; `tests/test_preview_prune.py`). Each preview is now one commit on top of the last from a depth-1 fetch,
+  so a push sends only the new file (a fresh root commit sent the whole ~2 GB tree and GitHub refuses over 2 GiB).
+  A run stuck in a concurrency group cannot be cancelled from the session: the group was renamed to get past it.
+- **Most stock was off-topic or missing**, not because of the 429s alone: film was only searched when fewer than three
+  animations came back, and one shared tag word was enough (a DNA helix under a research institute). Now both types
+  are asked every time and a search of three or more words needs two shared words. Library clips are used only where
+  they fit the line (a boardroom with a desk bell went under a Dubai cafe line).
+- **Episodes rendered side by side reuse each other's clips** (the copper "neural network" lamp opened six of them):
+  `data/stock_used.json` only knows what earlier, finished episodes used.
+- **A review named the wrong clips:** stock_used.json times are on the edit's timeline, and the sting after the cold
+  open moves the final cut by about 5.5 s. Each render now writes `stock_used.final.json` (final-cut times) and
+  `stock_sheet.jpg` (a labelled frame of every stock clip), both in the `<week>-files` preview, so a clip is blocked
+  by id from one look. 51 clips went on the blocklist this round, each checked by eye first.
+- **Keyword traps seen:** "Arabic keyboard close-up" found a grand piano; "neural network animation" a copper lamp;
+  "Dubai skyline at dusk" fireworks; "server cabinets" a classroom computer lab; "data center campus" a European
+  palace. When a line names a Gulf place, a European old town or a Kyiv square is still picked: `COUNTRIES` only
+  refuses countries that are tagged.

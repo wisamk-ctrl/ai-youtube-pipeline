@@ -272,7 +272,7 @@ def test_overlay_draws_each_card_only_in_its_window_and_reads_each_image_once(tm
     cue = Cue(kind="onscreen", text="x", at_word=0, at_seconds=0.0)
     cards = [overlays.Card(cue, 0.5, 1.0, pngs[0]), overlays.Card(cue, 2.5, 1.0, pngs[1])]
     graph = overlays.card_graph(cards)
-    assert "-loop" not in " ".join(graph[0]) and graph[1].count("loop=loop=-1:size=1") == 2
+    assert "-loop" not in graph[0] and graph[1].count("overlay=") == 1     # one overlay for both (test_label_overlay.py)
     out = overlays.overlay(src, cards, tmp_path / "with.mp4", enc=("ultrafast", 16))
 
     def px(t):
