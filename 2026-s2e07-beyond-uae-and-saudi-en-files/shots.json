@@ -22,8 +22,10 @@
   "start": 6.5,
   "end": 10.34,
   "seconds": 3.84,
-  "notes": [],
-  "asset": "shot_001_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "07eeddf78a731c936ed25e9a.mp4",
   "line": "Jordan publishes how many of its 68 AI projects are done"
  },
  {
@@ -34,8 +36,10 @@
   "start": 10.34,
   "end": 15.18,
   "seconds": 4.84,
-  "notes": [],
-  "asset": "shot_002_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "1b172ca99adfd2cc45f228db.mp4",
   "line": "By the end, you'll know what each of them is betting on, and which can show results"
  },
  {
@@ -47,9 +51,10 @@
   "end": 24.54,
   "seconds": 9.36,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_003_stock.mp4",
+  "asset": "233e5a7f6c89f6bc831a0443.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -60,8 +65,10 @@
   "start": 24.54,
   "end": 29.2,
   "seconds": 4.66,
-  "notes": [],
-  "asset": "shot_004_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0273ad7e0b40068974a05b10.mp4",
   "line": "First stop: Qatar, which writes big cheques and also builds its own Arabic model"
  },
  {
@@ -72,8 +79,10 @@
   "start": 29.2,
   "end": 33.46,
   "seconds": 4.26,
-  "notes": [],
-  "asset": "shot_005_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f22f14ed20ca76bdea70c5b0.mp4",
   "line": "Qatar's national AI strategy started in a research lab"
  },
  {
@@ -84,8 +93,10 @@
   "start": 33.46,
   "end": 41.46,
   "seconds": 8.0,
-  "notes": [],
-  "asset": "shot_006_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "aaf20de1fda6229691623c85.mp4",
   "line": "The Qatar Computing Research Institute, or QCRI, wrote the blueprint, and the government announced it in October 2019"
  },
  {
@@ -97,7 +108,8 @@
   "end": 47.56,
   "seconds": 6.1,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5f98aea6d02c5a0c4b02b6d5.mp4",
   "line": "The ministry called it the first strategy of its kind written jointly by a government and a research institute"
@@ -123,9 +135,10 @@
   "end": 60.16,
   "seconds": 5.36,
   "notes": [
-   "absorbed a 2.1s visual shot"
+   "absorbed a 2.1s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_009_stock.mp4",
+  "asset": "5ceed802c257375633c4e8a8.mp4",
   "line": "He also cited a billion-dollar fund for regional entrepreneurs Then the money got bigger"
  },
  {
@@ -192,8 +205,10 @@
   "start": 84.5,
   "end": 89.02,
   "seconds": 4.52,
-  "notes": [],
-  "asset": "shot_014_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "aea2dc33ccc3419399142b83.mp4",
   "line": "It says it has joined three straight funding rounds in Anthropic, the maker of Claude"
  },
  {
@@ -228,8 +243,10 @@
   "start": 104.06,
   "end": 107.5,
   "seconds": 3.44,
-  "notes": [],
-  "asset": "shot_017_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ba699e94bde1edb7ea1fc8ec.mp4",
   "line": "We compared it with Jais and Falcon in the Arabic models episode"
  },
  {
@@ -301,7 +318,8 @@
   "end": 136.3,
   "seconds": 4.42,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "41982195fc091cb6b2588d51.mp4",
   "line": "Its director said Fanar 3.0 was planned for December 2026"
@@ -419,8 +437,10 @@
   "start": 173.44,
   "end": 176.98,
   "seconds": 3.54,
-  "notes": [],
-  "asset": "shot_032_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ed51acb63a40e485637ade76.mp4",
   "line": "Next, three smaller Gulf states, each with a different playbook"
  },
  {
@@ -459,8 +479,10 @@
   "start": 187.38,
   "end": 194.42,
   "seconds": 7.04,
-  "notes": [],
-  "asset": "shot_035_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c8e2ecb2cf8983b72c513c1d.mp4",
   "line": "Microsoft said it intends to build an AI-powered Azure region there, a cluster of Microsoft data centres in the country"
  },
  {
@@ -471,8 +493,10 @@
   "start": 194.42,
   "end": 202.3,
   "seconds": 7.88,
-  "notes": [],
-  "asset": "shot_036_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3afc09e7b046d01390bc7eef.mp4",
   "line": "Under the deal, government employees are to get Microsoft 365 Copilot, an AI assistant inside office apps"
  },
  {
@@ -510,7 +534,8 @@
   "end": 226.28,
   "seconds": 7.68,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "1ee8595e9a4e71d4860388e7.mp4",
   "line": "It would join the AI Infrastructure Partnership founded by the investment firm BlackRock, with Microsoft and Abu Dhabi's MGX"
@@ -536,7 +561,8 @@
   "end": 236.46,
   "seconds": 7.18,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "2188c090b6196db409999174.mp4",
   "line": "On rules, the AI Regulation Map tracker says Kuwait's national AI strategy was still a draft as of November 2026"
@@ -562,9 +588,10 @@
   "end": 247.72,
   "seconds": 7.6,
   "notes": [
-   "absorbed a 1.8s visual shot"
+   "absorbed a 1.8s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_043_stock.mp4",
+  "asset": "87dee221c343fd9b593d93c6.mp4",
   "line": "A 2026 ministerial decision did make AI services a licensable business activity Bahrain went rules first"
  },
  {
@@ -588,7 +615,8 @@
   "end": 258.5,
   "seconds": 4.6,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "340177e441230924bfe81a92.mp4",
   "line": "It also adopted the GCC guiding manual on AI ethics"
@@ -614,9 +642,10 @@
   "end": 270.9,
   "seconds": 6.16,
   "notes": [
-   "absorbed a 2.1s visual shot"
+   "absorbed a 2.1s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_047_stock.mp4",
+  "asset": "b8374bf8b762c32aa77a3cad.mp4",
   "line": "It ties AI use to Bahrain's Personal Data Protection Law Oman is building national pieces"
  },
  {
@@ -627,8 +656,10 @@
   "start": 270.9,
   "end": 276.62,
   "seconds": 5.72,
-  "notes": [],
-  "asset": "shot_048_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9b81e3f0740872bef96e3627.mp4",
   "line": "In September 2024, it launched a national AI programme running to 2026"
  },
  {
@@ -639,8 +670,10 @@
   "start": 276.62,
   "end": 283.08,
   "seconds": 6.46,
-  "notes": [],
-  "asset": "shot_049_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "1e941f7b8d1812adb3bf0f4f.mp4",
   "line": "In September 2025, Oman announced Maeen, an Omani language model to support government institutions"
  },
  {
@@ -651,8 +684,10 @@
   "start": 283.08,
   "end": 287.62,
   "seconds": 4.54,
-  "notes": [],
-  "asset": "shot_050_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4701c1cfe589769b68d59fac.mp4",
   "line": "It also announced an AI studio and a national open-data portal"
  },
  {
@@ -676,9 +711,10 @@
   "end": 303.94,
   "seconds": 8.04,
   "notes": [
-   "absorbed a 2.9s visual shot"
+   "absorbed a 2.9s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_052_stock.mp4",
+  "asset": "9d209daa22360a45823ef54a.mp4",
   "line": "It is aimed at semiconductors, robotics, AI and startups So what changes for a company working across the Gulf?"
  },
  {
@@ -702,7 +738,8 @@
   "end": 315.48,
   "seconds": 4.66,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "02699a56444739cfc0f25a15.mp4",
   "line": "Now to Egypt and Jordan, where the story is people and delivery"
@@ -727,8 +764,10 @@
   "start": 322.52,
   "end": 326.54,
   "seconds": 4.02,
-  "notes": [],
-  "asset": "shot_056_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8d565454acbe623e4420c536.mp4",
   "line": "Its initiatives include national AI models and Arabic datasets"
  },
  {
@@ -847,7 +886,8 @@
   "end": 373.38,
   "seconds": 4.62,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "821aacbf2684658dbc90093d.mp4",
   "line": "In August 2026, the ministry launched a pilot of Karnak Chat"
@@ -860,8 +900,10 @@
   "start": 373.38,
   "end": 378.78,
   "seconds": 5.4,
-  "notes": [],
-  "asset": "shot_066_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f6e33f46f01130a6a58dd3ba.mp4",
   "line": "Karnak was built by enhancing open-source models whose designs are published for anyone to use"
  },
  {
@@ -887,9 +929,10 @@
   "end": 391.24,
   "seconds": 5.84,
   "notes": [
-   "absorbed a 1.7s visual shot"
+   "absorbed a 1.7s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_068_stock.mp4",
+  "asset": "2a44b6812dc6e0335c997af1.mp4",
   "line": "And a free version sits on Hugging Face, a public library of AI models Jordan's lesson is tracking"
  },
  {
@@ -965,7 +1008,8 @@
   "end": 423.54,
   "seconds": 8.54,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "280ca6bb1c402d78b2dab183.mp4",
   "line": "The projects are practical: the Siraj education platform, electricity load forecasting, farm water efficiency and AI traffic management"
@@ -982,7 +1026,8 @@
    "absorbed a 2.5s visual shot",
    "absorbed a 2.6s visual shot",
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "3c8f7ea78a5400443ee8f1af.mp4",
   "line": "What do Egypt and Jordan have in common? Both are betting on people and finished projects"
@@ -1047,8 +1092,11 @@
   "start": 451.32,
   "end": 456.28,
   "seconds": 4.96,
-  "notes": [],
-  "asset": "shot_080_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "A gigawatt measures power, here how much electricity those data centres can draw"
  },
  {
@@ -1107,8 +1155,10 @@
   "start": 479.82,
   "end": 484.62,
   "seconds": 4.8,
-  "notes": [],
-  "asset": "shot_085_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a4abb094b27b3409015a5a55.mp4",
   "line": "Türkiye also builds its own models, some with defence firms involved"
  },
  {
@@ -1119,8 +1169,10 @@
   "start": 484.62,
   "end": 491.94,
   "seconds": 7.32,
-  "notes": [],
-  "asset": "shot_086_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3e3e7884060fa0cde5b7da3c.mp4",
   "line": "T3AI, from the T3 Foundation and defence firm Baykar, came out as an open-source beta in July 2025"
  },
  {
@@ -1156,7 +1208,8 @@
   "end": 504.4,
   "seconds": 3.68,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "0acdb20477caa5bdcf0ab99d.mp4",
   "line": "It runs on a consumer graphics card with 16 gigabytes of memory"
@@ -1223,8 +1276,10 @@
   "start": 525.96,
   "end": 531.72,
   "seconds": 5.76,
-  "notes": [],
-  "asset": "shot_094_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "657dd86a094db85e73e4cb01.mp4",
   "line": "And Turkcell and Google Cloud data centres in Ankara are expected to be fully operational by 2028"
  },
  {
@@ -1236,9 +1291,10 @@
   "end": 538.9,
   "seconds": 7.18,
   "notes": [
-   "absorbed a 2.8s visual shot"
+   "absorbed a 2.8s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_095_stock.mp4",
+  "asset": "e0316e379b07868215400f1d.mp4",
   "line": "Why does this matter for the region? Türkiye is choosing to build its own models not only rent them It is the same choice Qatar faces"
  },
  {
@@ -1288,8 +1344,10 @@
   "start": 554.28,
   "end": 558.24,
   "seconds": 3.96,
-  "notes": [],
-  "asset": "shot_099_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d14edc743b47e49d509a0fed.mp4",
   "line": "The work runs through a network of AI institutes called JAZARI"
  },
  {
@@ -1324,8 +1382,10 @@
   "start": 570.38,
   "end": 576.04,
   "seconds": 5.66,
-  "notes": [],
-  "asset": "shot_102_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ebf1f05404aeea33ccd7c55b.mp4",
   "line": "That includes a planned Dakhla complex of up to 500 megawatts, on renewable energy"
  },
  {
@@ -1348,8 +1408,10 @@
   "start": 581.12,
   "end": 585.68,
   "seconds": 4.56,
-  "notes": [],
-  "asset": "shot_104_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "35eaabd730cb2c5ca0b91ebe.mp4",
   "line": "And for citizens, there's Idarati AI, an assistant for administrative procedures"
  },
  {
@@ -1402,8 +1464,10 @@
   "start": 595.12,
   "end": 599.58,
   "seconds": 4.46,
-  "notes": [],
-  "asset": "shot_108_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d7e3aabc92cf2d5ca898f451.mp4",
   "line": "National models: Qatar, Egypt, Oman, Türkiye and Morocco"
  },
  {
@@ -1431,8 +1495,10 @@
   "start": 607.34,
   "end": 612.6,
   "seconds": 5.26,
-  "notes": [],
-  "asset": "shot_110_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «server hall with one dark row of racks»"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "On models, I don't think it's either-or Renting a global cloud gets you moving quickly"
  },
  {
@@ -1473,8 +1539,10 @@
   "start": 624.34,
   "end": 628.4,
   "seconds": 4.06,
-  "notes": [],
-  "asset": "shot_113_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f6d6e74ba2047d2d444e8825.mp4",
   "line": "Headline numbers get the attention, but the number I'd watch is usage"
  },
  {
@@ -1574,10 +1642,9 @@
   "end": 660.82,
   "seconds": 4.1,
   "notes": [
-   "no stock result; our own library clip «data center construction blueprint, digital animation»",
-   "reused from the last render"
+   "no stock result; our own library clip «data center corridor, blue light»"
   ],
-  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "They rent global compute, and they build their own models in their own language and dialects"
  },
  {
@@ -1600,8 +1667,10 @@
   "start": 665.4,
   "end": 669.1,
   "seconds": 3.7,
-  "notes": [],
-  "asset": "shot_122_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "1d074558c676e56ffe2654b3.mp4",
   "line": "The real test is delivery, and whether people use what gets built"
  },
  {
@@ -1613,9 +1682,10 @@
   "end": 685.7,
   "seconds": 16.6,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_123_stock.mp4",
+  "asset": "ab2048d62bb870b5f2db4786.mp4",
   "line": "That's the whole AI in the Gulf series, and every episode is in the playlist Next, in AI Explained: what GPUs, models and AI agents actually are If this helped, give the video a like, then subscribe and tell me in the comments which country I should go deeper on"
  }
 ]
