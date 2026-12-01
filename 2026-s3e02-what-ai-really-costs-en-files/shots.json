@@ -35,9 +35,10 @@
   "end": 24.92,
   "seconds": 9.46,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_002_stock.mp4",
+  "asset": "bfb932f3213d62d39b8e7096.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -49,7 +50,8 @@
   "end": 30.72,
   "seconds": 5.8,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "143db5b3b77367a474a1d4ca.mp4",
   "line": "First, the price you see in the showroom Think of buying AI like buying cars for a company fleet"
@@ -64,9 +66,10 @@
   "seconds": 5.42,
   "notes": [
    "absorbed a 2.5s visual shot",
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_004_stock.mp4",
+  "asset": "e9e3854364b60cc057f74a71.mp4",
   "line": "The sticker price is what you compare in the showroom The real cost is fuel, insurance, roads, driver"
  },
  {
@@ -78,9 +81,10 @@
   "end": 41.56,
   "seconds": 5.42,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_005_stock.mp4",
+  "asset": "3dd83ead3bf311df6f8e0616.mp4",
   "line": "training and inspections Keep that picture in mind for the next few minutes"
  },
  {
@@ -91,8 +95,10 @@
   "start": 41.56,
   "end": 44.6,
   "seconds": 3.04,
-  "notes": [],
-  "asset": "shot_006_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a42c49a3e9c8533bb6dcdf06.mp4",
   "line": "The sticker price is usually a seat licence"
  },
  {
@@ -104,7 +110,8 @@
   "end": 48.72,
   "seconds": 4.12,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "abb52bbfc4766135d984a1d8.mp4",
   "line": "That is a fixed monthly fee for each person allowed to use the tool"
@@ -141,8 +148,10 @@
   "start": 58.88,
   "end": 63.6,
   "seconds": 4.72,
-  "notes": [],
-  "asset": "shot_010_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3402d06bb8b5de68fe6badda.mp4",
   "line": "And that sits on top of a separate Microsoft 365 licence you must already have"
  },
  {
@@ -278,8 +287,10 @@
   "start": 111.9,
   "end": 115.72,
   "seconds": 3.82,
-  "notes": [],
-  "asset": "shot_021_stock.mp4",
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "326465b8d9f564cd1333f0bd.mp4",
   "line": "For us in the Gulf, remember these are US list prices"
  },
  {
@@ -290,8 +301,10 @@
   "start": 115.72,
   "end": 120.96,
   "seconds": 5.24,
-  "notes": [],
-  "asset": "shot_022_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "62dafbe9c3f4b185b9e97cf2.mp4",
   "line": "What a firm in Riyadh or Dubai pays depends on its country, currency and contract"
  },
  {
@@ -302,8 +315,10 @@
   "start": 120.96,
   "end": 124.46,
   "seconds": 3.5,
-  "notes": [],
-  "asset": "shot_023_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6fc6c25601927ba4c9118bed.mp4",
   "line": "IDC, a market research firm, looked at real deals"
  },
  {
@@ -340,8 +355,10 @@
   "start": 136.12,
   "end": 142.16,
   "seconds": 6.04,
-  "notes": [],
-  "asset": "shot_026_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6098bd38257ca230a5f722f4.mp4",
   "line": "your license fees.\" OpenAI lets businesses that hit a usage limit buy extra shared credits"
  },
  {
@@ -356,9 +373,10 @@
    "absorbed a 2.7s visual shot",
    "absorbed a 2.8s visual shot",
    "absorbed a 2.2s visual shot",
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_027_stock.mp4",
+  "asset": "e46bf7dd156f86f19dadb189.mp4",
   "line": "That usage is often measured in tokens, the small pieces of text AI is billed by We covered tokens in AI Explained episodes"
  },
  {
@@ -371,10 +389,10 @@
   "seconds": 7.49,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "d459289d7907bbafe70b7c79.mp4",
+  "asset": "c177c62a894011b33dcd8c30.mp4",
   "line": "two and three In McKinsey's 2026 survey, about one in five respondents said these running costs limited their AI use"
  },
  {
@@ -387,7 +405,8 @@
   "seconds": 7.49,
   "notes": [
    "split: part 3 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c177c62a894011b33dcd8c30.mp4",
   "line": "McKinsey is a management consulting firm Next, the fuel: the computing power underneath Most AI runs on GPUs"
@@ -400,8 +419,10 @@
   "start": 164.64,
   "end": 169.34,
   "seconds": 4.7,
-  "notes": [],
-  "asset": "shot_030_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e742805935fabf25783b0664.mp4",
   "line": "These are graphics processing units, specialised chips that do the heavy maths"
  },
  {
@@ -507,9 +528,9 @@
   "end": 211.78,
   "seconds": 8.7,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "a6a2f0f6b347b7b5a874d635.mp4",
+  "asset": "eab68c7a10f571ca271ce7b5.mp4",
   "line": "Techstrong linked the rise to an ongoing shortage of advanced chips So cloud GPU prices move in both directions Fuel, not a fixed price"
  },
  {
@@ -533,7 +554,8 @@
   "end": 220.68,
   "seconds": 5.32,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "8dc27948e8ff535499de62fa.mp4",
   "line": "Deloitte, the professional services firm, surveyed senior leaders in 2026"
@@ -558,8 +580,11 @@
   "start": 226.68,
   "end": 233.08,
   "seconds": 6.4,
-  "notes": [],
-  "asset": "shot_042_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
   "line": "Data residency means where your data is stored in-region compute means computing power located nearby"
  },
  {
@@ -583,9 +608,9 @@
   "end": 240.88,
   "seconds": 3.36,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house backdrop"
   ],
-  "asset": "e4a001ccd896af3322262040.mp4",
+  "asset": "77d5afc9bbe3c336f6a9af0a.mp4",
   "line": "That means cloud services kept under national control"
  },
  {
@@ -598,10 +623,10 @@
   "seconds": 4.65,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
    "reused from the last render"
   ],
-  "asset": "8e34fed13cf53909415208af.mp4",
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "Computing infrastructure is also where most of the world's AI money goes"
  },
  {
@@ -614,10 +639,9 @@
   "seconds": 4.65,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «data center construction blueprint, digital animation»",
-   "reused from the last render"
+   "no stock result; our own library clip «data center corridor, blue light»"
   ],
-  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "Gartner revises its forecast often Its September 2026 edition covers spending for 2026"
  },
  {
@@ -652,8 +676,10 @@
   "start": 258.32,
   "end": 264.22,
   "seconds": 5.9,
-  "notes": [],
-  "asset": "shot_049_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «server hall with one dark row of racks»"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "IDC expects capacity to catch up with demand around 2029 It says that should bring costs down"
  },
  {
@@ -665,7 +691,8 @@
   "end": 271.12,
   "seconds": 6.9,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "df4612f0bf8268267ee5bd9c.mp4",
   "line": "Budgets slip here too IDC surveyed almost 1,600 technology leaders worldwide in 2026"
@@ -690,8 +717,10 @@
   "start": 275.28,
   "end": 279.36,
   "seconds": 4.08,
-  "notes": [],
-  "asset": "shot_052_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "936831415bb0eafd46787ef3.mp4",
   "line": "Agents are AI systems that carry out tasks on their own, step by step"
  },
  {
@@ -738,8 +767,10 @@
   "start": 289.76,
   "end": 294.44,
   "seconds": 4.68,
-  "notes": [],
-  "asset": "shot_056_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "7928cd3363c4b711dd94b7ce.mp4",
   "line": "Start with data In a 2024 Gartner survey of data leaders, 63"
  },
  {
@@ -763,9 +794,9 @@
   "end": 305.56,
   "seconds": 5.68,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "355906ce26c8c02a5efb59f6.mp4",
+  "asset": "e63430781448ef1a6bafb5b8.mp4",
   "line": "In early 2025, Gartner made a prediction about AI projects without AI-ready data"
  },
  {
@@ -802,8 +833,10 @@
   "start": 315.86,
   "end": 321.0,
   "seconds": 5.14,
-  "notes": [],
-  "asset": "shot_061_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»"
+  ],
+  "asset": "94656b04db01ce0d1728dcd0.mp4",
   "line": "In our fleet, data is the road network Without roads, the car goes nowhere"
  },
  {
@@ -814,8 +847,10 @@
   "start": 321.0,
   "end": 326.58,
   "seconds": 5.58,
-  "notes": [],
-  "asset": "shot_062_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6fafeac1bb8dd0e204f26d1a.mp4",
   "line": "Then integration: connecting AI to the systems you already run These are the garages"
  },
  {
@@ -828,9 +863,10 @@
   "seconds": 5.49,
   "notes": [
    "absorbed a 2.8s visual shot",
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_063_stock.mp4",
+  "asset": "d12fe278981ab4ae9c4818f7.mp4",
   "line": "Gartner says plugging AI agents into older systems \"can be technically complex, often"
  },
  {
@@ -842,9 +878,10 @@
   "end": 337.56,
   "seconds": 5.49,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_064_stock.mp4",
+  "asset": "8f997a4d214d26b0683b905f.mp4",
   "line": "disrupting workflows and requiring costly modifications.\" In an IDC survey of senior executives, limited"
  },
  {
@@ -868,9 +905,9 @@
   "end": 345.5,
   "seconds": 3.26,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house backdrop"
   ],
-  "asset": "45613fe156ddd00f2c22f6da.mp4",
+  "asset": "c48be1a08fb5f4248e222d62.mp4",
   "line": "Then insurance: security and compliance"
  },
  {
@@ -917,8 +954,10 @@
   "start": 362.04,
   "end": 365.48,
   "seconds": 3.44,
-  "notes": [],
-  "asset": "shot_070_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9d44f7b8f88fa5a79475dd8e.mp4",
   "line": "Shadow AI means staff using AI tools the company never approved"
  },
  {
@@ -997,9 +1036,9 @@
   "end": 403.14,
   "seconds": 4.96,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "20e43f4e8a4256120d073664.mp4",
+  "asset": "bc0cc20b7f3f140a3f721c37.mp4",
   "line": "Prompt injection means hiding instructions in text to trick an AI into misbehaving"
  },
  {
@@ -1010,8 +1049,10 @@
   "start": 403.14,
   "end": 406.32,
   "seconds": 3.18,
-  "notes": [],
-  "asset": "shot_077_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "09f870adab85ab37bb1702ad.mp4",
   "line": "And there are inspections: who checks the AI is working?"
  },
  {
@@ -1034,8 +1075,10 @@
   "start": 412.48,
   "end": 415.8,
   "seconds": 3.32,
-  "notes": [],
-  "asset": "shot_079_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "c8a8cd5b558e586161a64db4.mp4",
   "line": "Now the line that takes the most effort: the drivers"
  },
  {
@@ -1077,9 +1120,9 @@
   "seconds": 6.24,
   "notes": [
    "after a card: house animation",
-   "house shot; house network animation"
+   "house shot; our own library clip «coins falling, dark background, animation»"
   ],
-  "asset": "a7b8b418be8324ef91943ac6.mp4",
+  "asset": "24d2c24b04be9607dad04f4f.mp4",
   "line": "About 10 per cent of the effort goes on algorithms the AI itself About 20 per cent goes on data and technology"
  },
  {
@@ -1146,7 +1189,8 @@
   "end": 465.06,
   "seconds": 8.56,
   "notes": [
-   "no stock result; our own library clip «office tower at night, floors going dark»"
+   "no stock result; our own library clip «office tower at night, floors going dark»",
+   "reused from the last render"
   ],
   "asset": "f8365f98245963af0417041e.mp4",
   "line": "Our region offers some public examples Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027"
@@ -1183,8 +1227,10 @@
   "start": 477.3,
   "end": 480.44,
   "seconds": 3.14,
-  "notes": [],
-  "asset": "shot_090_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "40b6db6eb84d23f258cca33f.mp4",
   "line": "government entity had a Chief Data and AI Officer"
  },
  {
@@ -1235,7 +1281,8 @@
    "absorbed a 3.0s visual shot",
    "absorbed a 2.9s visual shot",
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "5e1bb6a683150cfeb2b8a910.mp4",
   "line": "After 25 years in enterprise software in this region, I'm proud to see governments here treat training as part of the AI bill"
@@ -1280,8 +1327,10 @@
   "start": 513.68,
   "end": 517.2,
   "seconds": 3.52,
-  "notes": [],
-  "asset": "shot_097_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c786ca82dcca8cc758ab3439.mp4",
   "line": "Then the tool sits unused, and the licence looks expensive"
  },
  {
@@ -1292,8 +1341,10 @@
   "start": 517.2,
   "end": 522.26,
   "seconds": 5.06,
-  "notes": [],
-  "asset": "shot_098_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "6f404c1b5ebe1e9dbc0a48c9.mp4",
   "line": "What I have seen is that the proposals that last are the ones with a training and process-change line"
  },
  {
@@ -1415,9 +1466,9 @@
   "end": 566.2,
   "seconds": 3.74,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house backdrop"
   ],
-  "asset": "0143b5944444d848898968c1.mp4",
+  "asset": "6e7d29f4fd597d430782df71.mp4",
   "line": "In January 2026, Gartner also looked ahead to 2030"
  },
  {
@@ -1455,8 +1506,10 @@
   "start": 575.52,
   "end": 583.58,
   "seconds": 8.06,
-  "notes": [],
-  "asset": "shot_110_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»"
+  ],
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "Its reasons include rising data-centre costs and vendors moving \"from subsidized growth to profitability.\" And the returns?"
  },
  {
@@ -1523,8 +1576,10 @@
   "start": 604.38,
   "end": 612.46,
   "seconds": 8.08,
-  "notes": [],
-  "asset": "shot_115_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "92bc93445aa1f9fa9ccb35e7.mp4",
   "line": "Part of the problem is visibility Deloitte found 71 per cent of companies track their total bill for running AI"
  },
  {
@@ -1560,7 +1615,8 @@
   "end": 626.04,
   "seconds": 5.14,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b241d985497fc3dfad705b34.mp4",
   "line": "replaces.\" Finance chiefs are noticing IDC says chief financial officers are now involved"
@@ -1725,7 +1781,8 @@
   "end": 684.3,
   "seconds": 4.78,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "296ab58f035f3379ffc5565d.mp4",
   "line": "Usage charges and rented computing move with demand, in both directions"
@@ -1750,8 +1807,10 @@
   "start": 687.32,
   "end": 692.86,
   "seconds": 5.54,
-  "notes": [],
-  "asset": "shot_132_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "95401e30fd1dbd878bd965f6.mp4",
   "line": "Data, integration, security and monitoring all need their own budget lines"
  },
  {
@@ -1775,7 +1834,8 @@
   "end": 699.0,
   "seconds": 3.14,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5a6286dbb52163682e8b2ee0.mp4",
   "line": "BCG's top performers put about 70 per cent of their effort there"
@@ -1789,7 +1849,8 @@
   "end": 704.22,
   "seconds": 5.22,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "1c68be599b413b20bc75824e.mp4",
   "line": "And if you can't see your cost per task, you can't tell a good use case from an expensive one"
@@ -1804,7 +1865,8 @@
   "seconds": 18.38,
   "notes": [
    "voice-first: no face here",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "48ef4bc23f4513ef3fd7f97f.mp4",
   "line": "Once you know what AI costs, the next question is where your data can legally go Next in AI for Decision-Makers: data residency and why where your data lives decides which AI you can use If this helped, please like the video, then subscribe and tell me in the comments what surprised you most"
