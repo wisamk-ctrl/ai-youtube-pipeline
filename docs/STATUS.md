@@ -388,3 +388,12 @@ The weekly job now stops after ranking the week's stories and waits for the foun
 - **Open for the founder:** notes on all drafts; OK on Gulf 1/3/5/7 audio; shorter voice blocks (yes/no); AI Explained
   defaults (QNB name, release order, "Teams I've seen…" line, a benchmark episode); Gulf packaging and calendar;
   council pass on series 3.
+
+## Explainers update (2026-12-01)
+- **Look:** explainers use the "Paper" theme (`config/themes/paper.yaml`, picked per week in `pipeline/post/theme.py`),
+  end card "More explainers on the channel"; charts from `reviewed/<week>/charts.yaml` (timeline, map).
+- **S2 ep2 (UAE):** five new passages, two maps and two timelines, no royal names, hook "closely linked", Etihad and
+  Emirates photos for the airline comparison. Clean 720p draft on `previews` (2026-12-01).
+- **Rules added:** every visual relates to the line under it (CLAUDE.md); no looser stock searches by default
+  (`visuals.stock.broader_search`); no "not my employer's" line (the host is not employed); no royal names unless essential.
+- **In progress:** 720p drafts of S2 ep 1, 3-7 and S3 ep 1-5 (founder go-ahead 2026-12-01).
