@@ -34,9 +34,10 @@
   "end": 23.62,
   "seconds": 9.46,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_002_stock.mp4",
+  "asset": "1f5679f4adf1201af709a842.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -47,8 +48,10 @@
   "start": 23.62,
   "end": 28.32,
   "seconds": 4.7,
-  "notes": [],
-  "asset": "shot_003_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "bc4a354edf0b9119513be9f3.mp4",
   "line": "First, the problem an AI policy solves: AI your company never approved"
  },
  {
@@ -72,9 +75,10 @@
   "end": 38.24,
   "seconds": 6.92,
   "notes": [
-   "absorbed a 2.9s visual shot"
+   "absorbed a 2.9s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_005_stock.mp4",
+  "asset": "5708c6d0bdc321bee5faf50f.mp4",
   "line": "has not approved, often without telling anyone The surveys here mostly ask about generative AI"
  },
  {
@@ -85,8 +89,10 @@
   "start": 38.24,
   "end": 42.88,
   "seconds": 4.64,
-  "notes": [],
-  "asset": "shot_006_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "eaeee44e8bacbf3033461392.mp4",
   "line": "That means AI that writes text, images or code when you ask it to"
  },
  {
@@ -97,8 +103,10 @@
   "start": 42.88,
   "end": 49.24,
   "seconds": 6.36,
-  "notes": [],
-  "asset": "shot_007_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "30b663348d6f18a0551baaac.mp4",
   "line": "How common is it? Several surveys have looked, and they measure different things, so I'll give each one separately"
  },
  {
@@ -197,8 +205,10 @@
   "start": 81.64,
   "end": 86.76,
   "seconds": 5.12,
-  "notes": [],
-  "asset": "shot_015_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "92a58c5004bfbd6a75486ba3.mp4",
   "line": "Almost half of employees admitted using AI in ways that break company policy"
  },
  {
@@ -210,7 +220,8 @@
   "end": 91.1,
   "seconds": 4.34,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "ee12b9d5339ff4bf8e62131a.mp4",
   "line": "That included uploading sensitive company information into free public AI tools"
@@ -235,8 +246,10 @@
   "start": 95.98,
   "end": 99.1,
   "seconds": 3.12,
-  "notes": [],
-  "asset": "shot_018_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e5d216485b595b91dfa59e1e.mp4",
   "line": "Then come two surveys commissioned by vendors"
  },
  {
@@ -299,8 +312,10 @@
   "start": 128.3,
   "end": 132.92,
   "seconds": 4.62,
-  "notes": [],
-  "asset": "shot_023_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dafc6cd061f22865960b241e.mp4",
   "line": "The survey ran between November 2023 and November 2024"
  },
  {
@@ -336,9 +351,10 @@
   "end": 146.14,
   "seconds": 4.78,
   "notes": [
-   "absorbed a 1.7s visual shot"
+   "absorbed a 1.7s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_026_stock.mp4",
+  "asset": "c297ab3ff7ceb73d3e631dd5.mp4",
   "line": "Twenty-four per cent had looked for training on their own So people use AI either way"
  },
  {
@@ -361,8 +377,10 @@
   "start": 149.14,
   "end": 154.54,
   "seconds": 5.4,
-  "notes": [],
-  "asset": "shot_028_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9e5aa87cf206da7a17850d64.mp4",
   "line": "Next, where the ten building blocks come from the frameworks most AI policies draw on"
  },
  {
@@ -415,8 +433,10 @@
   "start": 171.3,
   "end": 175.48,
   "seconds": 4.18,
-  "notes": [],
-  "asset": "shot_032_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2cb5c40efb5f93c1368d97bc.mp4",
   "line": "It means the rules, roles and habits that hold everything else together"
  },
  {
@@ -427,8 +447,10 @@
   "start": 175.48,
   "end": 184.06,
   "seconds": 8.58,
-  "notes": [],
-  "asset": "shot_033_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f17949eb30c612d862c4264b.mp4",
   "line": "As of November 2026, NIST says this framework is being revised as part of the White House AI Action Plan so expect changes"
  },
  {
@@ -497,9 +519,10 @@
   "end": 211.36,
   "seconds": 5.27,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_038_stock.mp4",
+  "asset": "361744553a34fb45128887e4.mp4",
   "line": "\"AI policy and objectives\" is one of its listed requirements"
  },
  {
@@ -511,7 +534,8 @@
   "end": 215.46,
   "seconds": 4.1,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "a7eef9ccd11f391df645eec6.mp4",
   "line": "Certification is voluntary and done by independent bodies, not by ISO itself"
@@ -524,8 +548,10 @@
   "start": 215.46,
   "end": 219.68,
   "seconds": 4.22,
-  "notes": [],
-  "asset": "shot_040_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dd1d0817568284f548c24e25.mp4",
   "line": "ISO also says the standard does not replace laws"
  },
  {
@@ -561,7 +587,8 @@
   "end": 238.6,
   "seconds": 4.84,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "f67d8d7b641fc5c37a7141c9.mp4",
   "line": "Saudi Arabia committed to the G20 AI Principles which draw on the OECD's"
@@ -617,7 +644,8 @@
   "end": 261.04,
   "seconds": 4.28,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "2180b24d5a97ca46bffb4c2b.mp4",
   "line": "AI literacy simply means knowing enough about AI to use it sensibly"
@@ -630,8 +658,10 @@
   "start": 261.04,
   "end": 264.66,
   "seconds": 3.62,
-  "notes": [],
-  "asset": "shot_048_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0b4a4edf50d1fdbae0cb3bdc.mp4",
   "line": "Now the core of the episode: the ten building blocks, each with a published example"
  },
  {
@@ -666,8 +696,10 @@
   "start": 273.4,
   "end": 277.92,
   "seconds": 4.52,
-  "notes": [],
-  "asset": "shot_051_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d22acf4e1aeca195147dc67b.mp4",
   "line": "It replaced the UK's 2024 generative AI framework"
  },
  {
@@ -691,7 +723,8 @@
   "end": 284.28,
   "seconds": 3.36,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "fbbb70ac5833738395a02683.mp4",
   "line": "In 2023, Singapore was testing a government tool called Pair"
@@ -704,8 +737,10 @@
   "start": 284.28,
   "end": 289.62,
   "seconds": 5.34,
-  "notes": [],
-  "asset": "shot_054_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "47c5ac0a6119776bdd31004b.mp4",
   "line": "It was built on a cloud AI service called Azure OpenAI under legal and hosting agreements"
  },
  {
@@ -717,7 +752,8 @@
   "end": 293.58,
   "seconds": 3.96,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "3bea7334713b257db9da61ac.mp4",
   "line": "That let officers use sensitive data, unlike public chatbots"
@@ -731,7 +767,8 @@
   "end": 301.14,
   "seconds": 7.56,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "4fb0a94ee89aca08b251d976.mp4",
   "line": "UAE government guidance says never to put personal confidential or classified information into an AI tool your entity has not approved"
@@ -757,7 +794,8 @@
   "end": 312.32,
   "seconds": 8.18,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "4ec4145d99d5e468b9d15e87.mp4",
   "line": "Singapore told public officers in 2023 not to feed sensitive information into tools like ChatGPT, The Straits Times reported"
@@ -771,9 +809,10 @@
   "end": 321.3,
   "seconds": 8.98,
   "notes": [
-   "absorbed a 2.8s visual shot"
+   "absorbed a 2.8s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_059_stock.mp4",
+  "asset": "90e38e76d8a351be61c272ea.mp4",
   "line": "The UAE guidance says never paste credentials such as passwords, or live production data into a prompt A prompt is the instruction you type into the AI"
  },
  {
@@ -797,7 +836,8 @@
   "end": 331.54,
   "seconds": 7.24,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5fbdc14157ab1ffa54966468.mp4",
   "line": "UAE government design guidance says a named team member must approve every AI output before users see it That person stays accountable"
@@ -811,7 +851,8 @@
   "end": 336.08,
   "seconds": 4.54,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "8cb24a7369a457f3dec5539a.mp4",
   "line": "The UK playbook says humans should validate high-risk decisions influenced by AI"
@@ -837,7 +878,8 @@
   "end": 342.08,
   "seconds": 3.0,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e86e4f9c96af76b6c07ed7a1.mp4",
   "line": "The UAE guidance says to tell people when they're dealing with AI"
@@ -851,7 +893,8 @@
   "end": 346.1,
   "seconds": 4.02,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "f327eab0002c1ad9aec8af2b.mp4",
   "line": "It also says to label AI content that could be mistaken for real"
@@ -865,7 +908,8 @@
   "end": 351.82,
   "seconds": 5.72,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "31d806cc20707c95609679d4.mp4",
   "line": "UK central government departments are asked to publish records of the algorithmic tools they use in decisions"
@@ -974,7 +1018,8 @@
   "end": 395.62,
   "seconds": 6.23,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "7fe392cbd0bb7a82e1d9617b.mp4",
   "line": "Lower-risk uses should get faster approval and higher-consequence ones should get closer scrutiny"
@@ -1054,7 +1099,8 @@
   "end": 416.08,
   "seconds": 3.0,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "5f51d7ba2496707ab8132b78.mp4",
   "line": "NIST says staff and partners should receive AI risk training"
@@ -1079,8 +1125,10 @@
   "start": 419.08,
   "end": 425.5,
   "seconds": 6.42,
-  "notes": [],
-  "asset": "shot_082_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "b8aa31688acc7c77802b0ebd.mp4",
   "line": "NIST says incidents and errors should be communicated to those affected, with documented processes to respond and recover"
  },
  {
@@ -1104,7 +1152,8 @@
   "end": 432.3,
   "seconds": 3.8,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5b47eadf65952e0bc646b96b.mp4",
   "line": "Now, what Gulf governments and regulators already ask for"
@@ -1144,8 +1193,10 @@
   "start": 442.61,
   "end": 447.54,
   "seconds": 4.93,
-  "notes": [],
-  "asset": "shot_087_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d5effef9ab8d9aabcbbd59b2.mp4",
   "line": "Its stated audience includes private companies not only government"
  },
  {
@@ -1184,8 +1235,10 @@
   "start": 457.08,
   "end": 462.84,
   "seconds": 5.76,
-  "notes": [],
-  "asset": "shot_090_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "1bb9eb9637bb5f3b7cafdec3.mp4",
   "line": "TDRA says it gives federal entities an approved way to obtain generative AI services"
  },
  {
@@ -1221,7 +1274,8 @@
   "end": 478.56,
   "seconds": 5.5,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "04f8d75480d4306aa9ea5af7.mp4",
   "line": "In May 2026, the UAE Cabinet approved a training programme in agentic AI"
@@ -1246,8 +1300,10 @@
   "start": 481.84,
   "end": 485.8,
   "seconds": 3.96,
-  "notes": [],
-  "asset": "shot_095_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "5139cf4943cb832dc7a47ccd.mp4",
   "line": "Agentic AI means AI that can carry out tasks on its own"
  },
  {
@@ -1296,7 +1352,8 @@
   "seconds": 4.43,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "2e63f452caedc8a7b0887e93.mp4",
   "line": "In Saudi Arabia, SDAIA, the Saudi Data and Artificial Intelligence Authority, published"
@@ -1337,8 +1394,10 @@
   "start": 514.42,
   "end": 520.79,
   "seconds": 6.37,
-  "notes": [],
-  "asset": "shot_102_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "74bbba84c44009a12cc4a157.mp4",
   "line": "Restricted data must not be entered, and generative AI must not be used in critical decisions affecting individuals"
  },
  {
@@ -1408,8 +1467,10 @@
   "start": 540.9,
   "end": 544.58,
   "seconds": 3.68,
-  "notes": [],
-  "asset": "shot_107_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c940874fbabe4e26d71540c6.mp4",
   "line": "Institutions should not use AI models they have no control over"
  },
  {
@@ -1464,7 +1525,8 @@
   "seconds": 4.93,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "c8a6ef1921818b8ecfc9cac2.mp4",
   "line": "It covers personal data processed by AI systems"
@@ -1509,9 +1571,10 @@
   "end": 588.39,
   "seconds": 4.97,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_114_stock.mp4",
+  "asset": "1f66966072bf5fc07df706d6.mp4",
   "line": "Rules like a named person approving every AI output are clear enough for any company to borrow"
  },
  {
@@ -1524,7 +1587,8 @@
   "seconds": 4.97,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "14147ab4ef2699f46a2ddecb.mp4",
   "line": "If I were starting, I'd begin with two things the guidance already describes"
@@ -1568,9 +1632,10 @@
   "end": 608.5,
   "seconds": 6.82,
   "notes": [
-   "absorbed a 3.0s visual shot"
+   "absorbed a 3.0s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_118_stock.mp4",
+  "asset": "92c93c1b327e5179563ef15f.mp4",
   "line": "The surveys suggest people use AI with or without permission An approved option at least makes that use visible"
  },
  {
@@ -1595,8 +1660,10 @@
   "start": 614.84,
   "end": 619.68,
   "seconds": 4.84,
-  "notes": [],
-  "asset": "shot_120_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8efd24a2bc7cb50b467f77bf.mp4",
   "line": "If you listed every AI tool in your company how many would surprise you?"
  },
  {
@@ -1607,8 +1674,10 @@
   "start": 619.68,
   "end": 622.78,
   "seconds": 3.1,
-  "notes": [],
-  "asset": "shot_121_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "0c0757d350b82611e5c61e2d.mp4",
   "line": "Finally, why a policy is never finished"
  },
  {
@@ -1647,7 +1716,8 @@
   "end": 638.42,
   "seconds": 3.94,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "b0cb364f5b8279e307ba0bac.mp4",
   "line": "NIST's framework also covers incident reporting and staff training"
@@ -1729,9 +1799,10 @@
   "end": 667.58,
   "seconds": 5.34,
   "notes": [
-   "absorbed a 1.1s visual shot"
+   "absorbed a 1.1s visual shot",
+   "no stock result; house backdrop"
   ],
-  "asset": "shot_130_stock.mp4",
+  "asset": "b23862146d54c60dd6eaa472.mp4",
   "line": "That gap suggests a policy works only when leaders visibly follow it too Three things to remember"
  },
  {
@@ -1825,8 +1896,10 @@
   "start": 699.38,
   "end": 704.98,
   "seconds": 5.6,
-  "notes": [],
-  "asset": "shot_137_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "e7c8cf088f0f19e7add9b47a.mp4",
   "line": "And a policy only works if everyone, leaders included, lives by it"
  },
  {
@@ -1839,7 +1912,8 @@
   "seconds": 13.03,
   "notes": [
    "voice-first: no face here",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "a10ed9555e4e3ad4734b1a0e.mp4",
   "line": "Next in «AI for Decision-Makers»: AI and jobs in the Gulf, and what changes first If this helped, please like the video, then subscribe and tell me in the comments what your company's AI policy is missing"
