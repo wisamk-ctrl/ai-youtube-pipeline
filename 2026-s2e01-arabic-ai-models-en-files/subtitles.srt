@@ -1,0 +1,991 @@
+1
+00:00:00,000 --> 00:00:03,050
+Arabic is a whole region's language
+
+2
+00:00:03,100 --> 00:00:06,050
+Yet Qatar's research institute QCRI says it's
+
+3
+00:00:06,100 --> 00:00:08,170
+half a percent of web data
+
+4
+00:00:08,220 --> 00:00:10,450
+So the region builds its own models, and almost
+
+5
+00:00:10,500 --> 00:00:12,570
+every maker claims first place
+
+6
+00:00:12,620 --> 00:00:15,130
+By the end, you'll know how to judge them
+
+7
+00:00:15,180 --> 00:00:17,330
+Hi everyone, welcome to AI This Week
+
+8
+00:00:17,380 --> 00:00:18,690
+I'm Wissam Kishek
+
+9
+00:00:18,740 --> 00:00:21,050
+I've spent 25 years in enterprise software
+
+10
+00:00:21,100 --> 00:00:24,710
+across the Middle East, Türkiye and Africa
+
+11
+00:00:24,760 --> 00:00:27,830
+Every model you'll meet today tries to solve five problems
+
+12
+00:00:27,880 --> 00:00:28,290
+Here they are
+
+13
+00:00:28,340 --> 00:00:30,450
+The first problem is data
+
+14
+00:00:30,500 --> 00:00:33,630
+Large language models, the systems behind chatbots
+
+15
+00:00:33,680 --> 00:00:36,270
+learn by reading huge amounts of text
+
+16
+00:00:36,320 --> 00:00:38,930
+The model makers say more than 400 million
+
+17
+00:00:38,980 --> 00:00:40,810
+people speak Arabic
+
+18
+00:00:40,860 --> 00:00:43,770
+Yet the web offers little Arabic text to learn from
+
+19
+00:00:43,820 --> 00:00:48,290
+Preslav Nakov of MBZUAI, Abu Dhabi's AI university
+
+20
+00:00:48,340 --> 00:00:50,930
+says Arabic "has long been underserved in AI
+
+21
+00:00:50,980 --> 00:00:53,230
+development due to limited high-quality data."
+
+22
+00:00:53,280 --> 00:00:57,090
+The second problem is that there is no single Arabic
+
+23
+00:00:57,140 --> 00:01:00,970
+Modern Standard Arabic, or MSA, is the formal language
+
+24
+00:01:01,020 --> 00:01:04,270
+TII, Abu Dhabi's Technology Innovation Institute
+
+25
+00:01:04,320 --> 00:01:08,250
+says it is used mainly in writing, education and news
+
+26
+00:01:08,300 --> 00:01:11,290
+Everyday conversation happens in regional dialects
+
+27
+00:01:11,340 --> 00:01:13,570
+They are underrepresented in training data
+
+28
+00:01:13,620 --> 00:01:17,010
+In TII's words, a model trained mainly on MSA
+
+29
+00:01:17,060 --> 00:01:19,830
+"may understand every word of an Emirati sentence
+
+30
+00:01:19,880 --> 00:01:21,810
+while still missing its intended meaning."
+
+31
+00:01:21,860 --> 00:01:24,970
+Third, people mix languages
+
+32
+00:01:25,020 --> 00:01:26,610
+That's called code-switching
+
+33
+00:01:26,660 --> 00:01:29,870
+MBZUAI's Haonan Li says Arabic speakers slip
+
+34
+00:01:29,920 --> 00:01:32,130
+"into English or French mid-sentence and back
+
+35
+00:01:32,180 --> 00:01:34,910
+again." Egyptian Arabic is often typed in Latin
+
+36
+00:01:34,960 --> 00:01:37,230
+letters, called Arabizi
+
+37
+00:01:37,280 --> 00:01:40,270
+Fourth, and hardest, is tokenisation
+
+38
+00:01:40,320 --> 00:01:43,150
+A token is a small piece of text: a word, or
+
+39
+00:01:43,200 --> 00:01:44,290
+part of a word
+
+40
+00:01:44,340 --> 00:01:46,890
+A tokeniser chops text into those pieces before
+
+41
+00:01:46,940 --> 00:01:47,830
+the model reads them
+
+42
+00:01:47,880 --> 00:01:51,170
+The AraToken paper says general-purpose tokenisers
+
+43
+00:01:51,220 --> 00:01:54,570
+are trained mostly on English and Latin-script languages
+
+44
+00:01:54,620 --> 00:01:58,010
+With Arabic, they produce "inflated token sequences."
+
+45
+00:01:58,060 --> 00:02:00,370
+An illustration, not a measurement
+
+46
+00:02:00,420 --> 00:02:02,850
+Picture a cashier who only stocks big banknotes
+
+47
+00:02:02,900 --> 00:02:04,110
+in one currency
+
+48
+00:02:04,160 --> 00:02:06,030
+Pay in English, and the bill is settled in
+
+49
+00:02:06,080 --> 00:02:07,170
+a few big notes
+
+50
+00:02:07,220 --> 00:02:09,370
+Pay in Arabic, and the cashier counts it out
+
+51
+00:02:09,420 --> 00:02:10,490
+in small coins
+
+52
+00:02:10,540 --> 00:02:13,510
+More pieces, more time, more cost
+
+53
+00:02:13,560 --> 00:02:14,530
+And less fits in the till
+
+54
+00:02:14,580 --> 00:02:17,170
+That till is the context window, meaning how
+
+55
+00:02:17,220 --> 00:02:19,470
+much text a model can hold at once
+
+56
+00:02:19,520 --> 00:02:21,970
+Spelling and diacritics, the small marks that
+
+57
+00:02:22,020 --> 00:02:24,810
+show pronunciation, add more pieces
+
+58
+00:02:24,860 --> 00:02:27,750
+One study cut tokens per word by 18 percent
+
+59
+00:02:27,800 --> 00:02:30,250
+just by normalising spelling, such as the different
+
+60
+00:02:30,300 --> 00:02:33,570
+ways of writing Alif, the first letter of the alphabet
+
+61
+00:02:33,620 --> 00:02:36,410
+A 2026 study found models cope with the light
+
+62
+00:02:36,460 --> 00:02:39,410
+marks of everyday text, but fully marked text
+
+63
+00:02:39,460 --> 00:02:42,130
+"leads to substantially increased token fragmentation
+
+64
+00:02:42,180 --> 00:02:45,990
+and degraded performance." Last, measurement
+
+65
+00:02:46,040 --> 00:02:48,890
+A benchmark is a standard test for models
+
+66
+00:02:48,940 --> 00:02:51,410
+The organisers of the Open Arabic LLM Leaderboard
+
+67
+00:02:51,460 --> 00:02:54,070
+say many early Arabic benchmarks "were direct
+
+68
+00:02:54,120 --> 00:02:56,350
+translations from English." So their second
+
+69
+00:02:56,400 --> 00:02:59,450
+version removed machine-translated tasks
+
+70
+00:02:59,500 --> 00:03:01,810
+Now to Abu Dhabi, where two teams took two
+
+71
+00:03:01,860 --> 00:03:02,760
+different roads
+
+72
+00:03:02,810 --> 00:03:04,710
+Jais came first
+
+73
+00:03:04,760 --> 00:03:07,870
+Inception, part of the Abu Dhabi AI group G42
+
+74
+00:03:07,920 --> 00:03:11,250
+released it as open source on 30 August 2023
+
+75
+00:03:11,300 --> 00:03:15,770
+Inception built Jais with MBZUAI and with Cerebras
+
+76
+00:03:15,820 --> 00:03:17,390
+an American AI chipmaker
+
+77
+00:03:17,440 --> 00:03:20,670
+Jais had 13 billion parameters, the internal
+
+78
+00:03:20,720 --> 00:03:22,910
+settings a model learns, roughly a measure
+
+79
+00:03:22,960 --> 00:03:24,330
+of its size
+
+80
+00:03:24,380 --> 00:03:27,070
+Early users named at launch included the UAE Ministry
+
+81
+00:03:27,120 --> 00:03:30,910
+of Foreign Affairs, ADNOC, Etihad Airways
+
+82
+00:03:30,960 --> 00:03:32,860
+First Abu Dhabi Bank and e&
+
+83
+00:03:32,910 --> 00:03:36,110
+Jais 2 arrived in December 2025
+
+84
+00:03:36,160 --> 00:03:39,790
+It came in two sizes, 8 billion and 70 billion parameters
+
+85
+00:03:39,840 --> 00:03:42,810
+It was trained from scratch, built from zero
+
+86
+00:03:42,860 --> 00:03:45,350
+rather than adapted from another company's model
+
+87
+00:03:45,400 --> 00:03:47,690
+It also has its own Arabic-centric vocabulary
+
+88
+00:03:47,740 --> 00:03:51,150
+of more than 150,000 tokens
+
+89
+00:03:51,200 --> 00:03:54,430
+That's our cashier, finally stocking the right denominations
+
+90
+00:03:54,480 --> 00:03:56,690
+Its licence permits commercial use
+
+91
+00:03:56,740 --> 00:03:59,817
+On AraGen, an Arabic benchmark, the large Jais
+
+92
+00:03:59,867 --> 00:04:03,290
+2 scores about 71 percent, its model card reports
+
+93
+00:04:03,340 --> 00:04:07,780
+Qwen, a rival open model of similar size, scores about 63
+
+94
+00:04:07,830 --> 00:04:11,850
+Llama, another rival open model, scores about 61
+
+95
+00:04:11,900 --> 00:04:14,430
+The same card shows Jais 2 trailing both on
+
+96
+00:04:14,480 --> 00:04:15,610
+English instruction-following
+
+97
+00:04:15,660 --> 00:04:19,450
+Jais 3 arrived in October 2026, as a fleet
+
+98
+00:04:19,500 --> 00:04:21,170
+of six open models
+
+99
+00:04:21,220 --> 00:04:23,870
+The smallest has 900 million parameters
+
+100
+00:04:23,920 --> 00:04:26,830
+The largest has 375 billion
+
+101
+00:04:26,880 --> 00:04:30,010
+Every Jais 3 model has a context window of
+
+102
+00:04:30,060 --> 00:04:33,690
+512,000 tokens, which MBZUAI calls the longest
+
+103
+00:04:33,740 --> 00:04:35,190
+of any Arabic-native model
+
+104
+00:04:35,240 --> 00:04:37,080
+Falcon took a different road
+
+105
+00:04:37,130 --> 00:04:40,910
+TII launched Falcon Arabic in May 2025
+
+106
+00:04:40,960 --> 00:04:43,010
+It is built on the seven-billion-parameter
+
+107
+00:04:43,060 --> 00:04:44,850
+version of Falcon 3
+
+108
+00:04:44,900 --> 00:04:47,870
+It was trained on native Arabic data, not translations
+
+109
+00:04:47,920 --> 00:04:52,270
+TII says it matches models up to 10 times its size
+
+110
+00:04:52,320 --> 00:04:55,530
+Falcon-H1 Arabic followed in January 2026
+
+111
+00:04:55,580 --> 00:04:58,180
+with up to 34 billion parameters
+
+112
+00:04:58,230 --> 00:05:02,710
+TII says its context of 256,000 tokens equals
+
+113
+00:05:02,760 --> 00:05:04,430
+roughly 100,000 words
+
+114
+00:05:04,480 --> 00:05:08,270
+On the Open Arabic LLM Leaderboard, TII says
+
+115
+00:05:08,320 --> 00:05:11,530
+its largest model beats bigger rival open models
+
+116
+00:05:11,580 --> 00:05:13,290
+including Qwen and Llama
+
+117
+00:05:13,340 --> 00:05:17,050
+Then in October 2026 came Falcon-Emirati, a
+
+118
+00:05:17,100 --> 00:05:19,660
+seven-billion-parameter model for the Emirati dialect
+
+119
+00:05:19,710 --> 00:05:23,850
+TII says it scored 84.83 percent on Alyah
+
+120
+00:05:23,900 --> 00:05:25,530
+an Emirati benchmark
+
+121
+00:05:25,580 --> 00:05:29,030
+So, broadly, Jais's flagships have been large
+
+122
+00:05:29,080 --> 00:05:32,440
+while Falcon's Arabic line has focused on efficient sizes
+
+123
+00:05:32,490 --> 00:05:36,730
+TII said in May 2025 that Falcon had over 55
+
+124
+00:05:36,780 --> 00:05:38,330
+million downloads
+
+125
+00:05:38,380 --> 00:05:41,770
+Next, Riyadh: from a research lab to a consumer app
+
+126
+00:05:41,820 --> 00:05:44,270
+ALLaM is developed by the National Center for
+
+127
+00:05:44,320 --> 00:05:47,950
+AI at SDAIA, the Saudi Data and AI Authority
+
+128
+00:05:48,000 --> 00:05:50,910
+Its paper appeared in July 2024
+
+129
+00:05:50,960 --> 00:05:53,430
+The idea is to teach a model Arabic as a "second
+
+130
+00:05:53,480 --> 00:05:56,110
+language", training on mixed Arabic and English
+
+131
+00:05:56,160 --> 00:05:58,230
+so it doesn't forget its English
+
+132
+00:05:58,280 --> 00:06:00,390
+According to the Saudi Press Agency, ALLaM
+
+133
+00:06:00,440 --> 00:06:05,250
+reached businesses through IBM, Microsoft Azure and Qualcomm
+
+134
+00:06:05,300 --> 00:06:09,590
+In March 2025, SDAIA put the 7B model on Hugging Face
+
+135
+00:06:09,640 --> 00:06:12,390
+the public hub where AI models are shared
+
+136
+00:06:12,440 --> 00:06:16,510
+Then, in August 2025, HUMAIN, a Public Investment Fund
+
+137
+00:06:16,560 --> 00:06:18,770
+company, launched HUMAIN Chat
+
+138
+00:06:18,820 --> 00:06:21,770
+It runs on ALLaM 34B, which builds on SDAIA's
+
+139
+00:06:21,820 --> 00:06:22,970
+earlier models
+
+140
+00:06:23,020 --> 00:06:25,730
+It takes Arabic speech across dialects, and
+
+141
+00:06:25,780 --> 00:06:27,670
+switches between Arabic and English
+
+142
+00:06:27,720 --> 00:06:30,990
+And for a bank or a ministry, this is the line to notice
+
+143
+00:06:31,040 --> 00:06:33,690
+HUMAIN says the service runs entirely on its
+
+144
+00:06:33,740 --> 00:06:36,610
+own infrastructure inside the Kingdom of Saudi Arabia
+
+145
+00:06:36,660 --> 00:06:39,250
+It says it operates under the PDPL, the Saudi
+
+146
+00:06:39,300 --> 00:06:41,370
+personal data protection law
+
+147
+00:06:41,420 --> 00:06:45,350
+One difference from the 7B: HUMAIN Chat is a service
+
+148
+00:06:45,400 --> 00:06:48,610
+As of November 2026, our research found no
+
+149
+00:06:48,660 --> 00:06:51,470
+open release of the 34B model's weights, the
+
+150
+00:06:51,520 --> 00:06:54,050
+trained files anyone can download and run
+
+151
+00:06:54,100 --> 00:06:56,350
+Now to Doha, and then a few players beyond
+
+152
+00:06:56,400 --> 00:06:57,240
+the three hubs
+
+153
+00:06:57,290 --> 00:07:00,670
+Fanar is built by QCRI, Qatar's national computing
+
+154
+00:07:00,720 --> 00:07:04,230
+research institute, at Hamad Bin Khalifa University
+
+155
+00:07:04,280 --> 00:07:07,410
+The first version, described in January 2025
+
+156
+00:07:07,460 --> 00:07:10,370
+had two models: one trained from scratch, and
+
+157
+00:07:10,420 --> 00:07:12,510
+one that started from Google's open Gemma-2
+
+158
+00:07:12,560 --> 00:07:13,570
+and kept learning
+
+159
+00:07:13,620 --> 00:07:16,550
+Fanar is a platform, not just a model
+
+160
+00:07:16,600 --> 00:07:18,810
+It includes an Islamic retrieval system for
+
+161
+00:07:18,860 --> 00:07:21,090
+religious questions, meaning it looks things
+
+162
+00:07:21,140 --> 00:07:23,357
+up in trusted sources before answering
+
+163
+00:07:23,407 --> 00:07:27,350
+Fanar 2.0 was announced in December 2025, with
+
+164
+00:07:27,400 --> 00:07:30,270
+its technical paper in March 2026
+
+165
+00:07:30,320 --> 00:07:34,270
+Its core model builds on Gemma 3, Google's open model
+
+166
+00:07:34,320 --> 00:07:36,770
+QCRI says it was trained on eight times less
+
+167
+00:07:36,820 --> 00:07:39,190
+text than Fanar 1.0
+
+168
+00:07:39,240 --> 00:07:41,730
+Yet on a standard Arabic knowledge test, the
+
+169
+00:07:41,780 --> 00:07:44,990
+model card reports a jump of more than seven points
+
+170
+00:07:45,040 --> 00:07:49,790
+The score went from 67.35 to 74.67 percent
+
+171
+00:07:49,840 --> 00:07:53,230
+The stack adds Fanar-Diwan for classical poetry
+
+172
+00:07:53,280 --> 00:07:56,650
+Fanar-Sadiq for Islamic content, and FanarGuard
+
+173
+00:07:56,700 --> 00:07:58,170
+a safety filter
+
+174
+00:07:58,220 --> 00:08:02,810
+Back in Abu Dhabi, MBZUAI, with G42, released
+
+175
+00:08:02,860 --> 00:08:06,430
+K2 Think in September 2025, a reasoning model
+
+176
+00:08:06,480 --> 00:08:08,630
+that is not Arabic-specific
+
+177
+00:08:08,680 --> 00:08:10,810
+Global companies compete too
+
+178
+00:08:10,860 --> 00:08:14,730
+In February 2025, Cohere, a Canadian AI company
+
+179
+00:08:14,780 --> 00:08:17,870
+released Command R7B Arabic, a small model
+
+180
+00:08:17,920 --> 00:08:20,510
+Cohere says it can run on a MacBook, or even
+
+181
+00:08:20,560 --> 00:08:22,090
+on ordinary processors
+
+182
+00:08:22,140 --> 00:08:25,230
+For a bank that can't send data out, that matters
+
+183
+00:08:25,280 --> 00:08:28,150
+But its licence does not allow commercial use
+
+184
+00:08:28,200 --> 00:08:31,670
+And for Egypt, MBZUAI Paris built Nile-Chat
+
+185
+00:08:31,720 --> 00:08:34,610
+which reads and writes both Arabic script and Arabizi
+
+186
+00:08:34,660 --> 00:08:36,590
+Now the question from the start
+
+187
+00:08:36,640 --> 00:08:38,950
+If almost every maker claims number one, who
+
+188
+00:08:39,000 --> 00:08:40,550
+is actually best?
+
+189
+00:08:40,600 --> 00:08:43,150
+Leaderboards rank models on shared tests
+
+190
+00:08:43,200 --> 00:08:45,590
+The Open Arabic LLM Leaderboard launched in
+
+191
+00:08:45,640 --> 00:08:49,370
+May 2024, from 2A2I, an Arabic AI research
+
+192
+00:08:49,420 --> 00:08:52,630
+initiative, with TII and Hugging Face
+
+193
+00:08:52,680 --> 00:08:56,890
+In December 2024, Inception and MBZUAI launched
+
+194
+00:08:56,940 --> 00:08:59,350
+AraGen, which its makers call the first leaderboard
+
+195
+00:08:59,400 --> 00:09:01,570
+for generative tasks in Arabic
+
+196
+00:09:01,620 --> 00:09:04,270
+Ask the makers, and several of them are number one
+
+197
+00:09:04,320 --> 00:09:08,130
+In January 2026, TII said Falcon-H1 Arabic
+
+198
+00:09:08,180 --> 00:09:10,550
+leads its leaderboard across sizes
+
+199
+00:09:10,600 --> 00:09:13,110
+The Jais 2 report claims leading results among
+
+200
+00:09:13,160 --> 00:09:14,170
+the models it evaluated
+
+201
+00:09:14,220 --> 00:09:19,290
+In October 2026, MBZUAI's large-model lab said
+
+202
+00:09:19,340 --> 00:09:23,190
+Jais 3 leads open models on Arabic agentic tasks
+
+203
+00:09:23,240 --> 00:09:25,230
+Those are tasks where the AI carries out steps
+
+204
+00:09:25,280 --> 00:09:26,490
+on its own
+
+205
+00:09:26,540 --> 00:09:28,490
+Most of these scores are self-reported, so
+
+206
+00:09:28,540 --> 00:09:31,270
+check who measured them, and against what
+
+207
+00:09:31,320 --> 00:09:33,790
+This next part is my personal view, and nothing
+
+208
+00:09:33,840 --> 00:09:36,130
+in it is legal or investment advice
+
+209
+00:09:36,180 --> 00:09:38,890
+I'll say this once, as an Arabic speaker: I'm
+
+210
+00:09:38,940 --> 00:09:41,050
+proud to see models built in this region that
+
+211
+00:09:41,100 --> 00:09:42,790
+try to understand how we actually talk
+
+212
+00:09:42,840 --> 00:09:45,650
+But in my years selling software here, I've
+
+213
+00:09:45,700 --> 00:09:48,830
+learned that a headline ranking rarely decides a deal
+
+214
+00:09:48,880 --> 00:09:50,370
+Fit decides it
+
+215
+00:09:50,420 --> 00:09:52,090
+Does the model understand the dialect your
+
+216
+00:09:52,140 --> 00:09:53,250
+customers speak?
+
+217
+00:09:53,300 --> 00:09:55,750
+Does the licence allow what you plan to do?
+
+218
+00:09:55,800 --> 00:09:57,850
+And where does your data live?
+
+219
+00:09:57,900 --> 00:09:59,930
+A model that tops a leaderboard but doesn't
+
+220
+00:09:59,980 --> 00:10:02,050
+fit your data rules or your contract terms
+
+221
+00:10:02,100 --> 00:10:03,710
+isn't the best model for you
+
+222
+00:10:03,760 --> 00:10:05,870
+I'd rather see a team run five candidates on
+
+223
+00:10:05,920 --> 00:10:08,850
+its own documents than read five press releases
+
+224
+00:10:08,900 --> 00:10:10,230
+So here's the question I'll be watching
+
+225
+00:10:10,280 --> 00:10:12,850
+When a Gulf government or bank chooses its
+
+226
+00:10:12,900 --> 00:10:15,810
+AI, will it pick a home-grown Arabic model?
+
+227
+00:10:15,860 --> 00:10:19,510
+Or a global model that has simply got better at Arabic?
+
+228
+00:10:19,560 --> 00:10:21,890
+I don't think the answer will be the same everywhere
+
+229
+00:10:21,940 --> 00:10:23,330
+Three things to remember
+
+230
+00:10:23,380 --> 00:10:26,070
+First, Arabic is hard for AI
+
+231
+00:10:26,120 --> 00:10:29,950
+There's little data, many dialects, mixed languages
+
+232
+00:10:30,000 --> 00:10:32,190
+and tokenisers built for English
+
+233
+00:10:32,240 --> 00:10:35,050
+Second, the region's builders take different roads
+
+234
+00:10:35,100 --> 00:10:37,510
+Jais's flagships are large
+
+235
+00:10:37,560 --> 00:10:40,250
+Falcon focuses on efficient models and dialects
+
+236
+00:10:40,300 --> 00:10:42,530
+ALLaM teaches Arabic as a second language
+
+237
+00:10:42,580 --> 00:10:44,063
+and powers HUMAIN Chat
+
+238
+00:10:44,113 --> 00:10:46,810
+Fanar adapts strong open models and wraps them
+
+239
+00:10:46,860 --> 00:10:48,170
+in a platform
+
+240
+00:10:48,220 --> 00:10:51,270
+Third, read every "number one" claim carefully
+
+241
+00:10:51,320 --> 00:10:54,310
+Check who measured it, when, and against whom
+
+242
+00:10:54,360 --> 00:10:55,830
+And check the licence
+
+243
+00:10:55,880 --> 00:10:59,030
+Jais, Falcon and K2 all come from Abu Dhabi
+
+244
+00:10:59,080 --> 00:11:02,310
+Next: the who's who of AI in the UAE, and how
+
+245
+00:11:02,360 --> 00:11:06,850
+G42, TII and MBZUAI fit together
+
+246
+00:11:06,900 --> 00:11:09,390
+If this helped, give the video a like, then
+
+247
+00:11:09,440 --> 00:11:11,690
+subscribe and tell me in the comments which
+
+248
+00:11:11,740 --> 00:11:12,770
+model you'd test first

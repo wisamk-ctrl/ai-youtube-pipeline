@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Why Arabic breaks AI",
+      "start": 0.0
+    },
+    {
+      "title": "The UAE's two tracks: Jais and Falcon",
+      "start": 184.5
+    },
+    {
+      "title": "Saudi Arabia: ALLaM and HUMAIN Chat",
+      "start": 343.38
+    },
+    {
+      "title": "Qatar's Fanar and the rest of the field",
+      "start": 419.1
+    },
+    {
+      "title": "Who is best? Reading the leaderboards",
+      "start": 519.66
+    },
+    {
+      "title": "The bottom line",
+      "start": 626.94
+    }
+  ],
+  "sting": {
+    "at": 24.349,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 678.31,
+    "seconds": 15.0
+  },
+  "duration": 693.31
+}
