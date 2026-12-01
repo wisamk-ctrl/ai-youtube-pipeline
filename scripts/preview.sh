@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Watchable preview of a week (video, text = the files and Shorts, all = both in one push, voice), pushed to the orphan branch `previews` (one commit, so old previews never
-# bloat the repo history). Used by preview.yml (any week's artifact) and, since 2026-11-21, by the render
-# job itself straight after the render (no second job re-downloading the 2.6 GB week artifact).
+# Watchable preview of a week (video, text = the files and Shorts, all = both in one push, voice), pushed to the
+# branch `previews` (each push one commit on top of the last; the oldest files leave the tree near the size cap).
+# Used by preview.yml (any week's artifact) and, since 2026-11-21, by the render job itself straight after the
+# render (no second job re-downloading the 2.6 GB week artifact).
 #
 #   scripts/preview.sh <video|text|voice> <week> <week folder>
 #   PREVIEW_PUSH=0   build into ./preview-out only (timing runs); GH_TOKEN + GITHUB_REPOSITORY to push
@@ -70,12 +71,16 @@ for attempt in 1 2 3 4 5; do
   git init -q -b previews
   git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
   base=""
-  if git fetch -q "$remote" previews 2>/dev/null; then base=$(git rev-parse FETCH_HEAD); git checkout -q FETCH_HEAD -- . 2>/dev/null || true; fi
+  # The new commit sits on top of the current one (a shallow fetch, depth 1), so the push sends only the new
+  # file. A fresh root commit made GitHub take the whole ~2 GB tree again on every preview: refused over 2 GiB,
+  # and hung for hours at 1.5 GB (2026-12-01).
+  if git fetch -q --depth 1 "$remote" previews 2>/dev/null; then
+    base=$(git rev-parse FETCH_HEAD); git reset -q --soft "$base"; git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+  fi
   cp -rf "$here/$out"/* .
-  # The branch is one root commit, so every push sends the whole tree, and GitHub refuses a pack over 2 GiB
-  # (2026-12-01, at 2.18 GB). Drop the oldest top-level previews until it fits: test files first, then by
-  # name (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
-  cap=$((1500 * 1000 * 1000))   # well under the limit: a 1.9 GB push hung for two hours (2026-12-01)
+  # Keep the tree small (GitHub refused a 2.18 GB tree pushed whole, 2026-12-01). Drop the oldest top-level
+  # previews until it fits: test files first, then by name (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
+  cap=$((1500 * 1000 * 1000))
   while [ "$(du -cb --exclude=.git . | tail -1 | cut -f1)" -gt "$cap" ]; do
     old=$( (ls -1 chaintest* 2>/dev/null; ls -1 *.mp4 *.mp3 *.m4a 2>/dev/null | sort) | grep -v "^$week[.-]" | head -1 || true)
     [ -n "$old" ] || break
