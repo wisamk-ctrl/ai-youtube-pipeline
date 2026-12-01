@@ -837,6 +837,12 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   B-frames (with them, cuts at 98, 101 and 103 frames showed the wrong frames; at 97, 99 and 102 the right ones),
   so the clips are now made without them: about a fifth larger, a little quicker. A clip kept from before, or one
   that does not match, is encoded as before; a copy with the wrong frame count is encoded instead.
+- **The copy, measured on GitHub (run 46721619366, W48-en 4K, against run 46616758432):** edited cut 840.5 s to
+  128.5 s; 124 of 131 segments copied, no warning, the frame and label checks passed. This run drew a slower
+  machine (the five untouched stages 757 s to 942 s, 1.245 times slower), so like for like the cut took 103 s:
+  8.1 times faster, 12.3 minutes saved. The final pass was unchanged like for like (1102 s against 1111 s). The
+  job still took 77.4 minutes, because of the machine and because the captions took 216 s instead of 2.5 s (the
+  kept transcript was not found; cause not looked into).
 - **One overlay now lays every label** (`overlays.card_graph`, `tests/test_label_overlay.py`). The labels arrive as
   one stream of still frames, each timed into the gap before its window; labels on screen together get a further
   overlay each. Frame for frame the same picture as the chain of overlays. Measured on 30 s of 4K on the Mac with
