@@ -1,0 +1,1812 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1,000 per cent | how far AI cost estimates can be off, per Gartner",
+  "start": 0.0,
+  "end": 11.1,
+  "seconds": 11.1,
+  "notes": [],
+  "asset": "86515d931cb69d8000ee4813.mp4",
+  "line": "What does AI really cost? Gartner, a research firm, says technology chiefs who misread how AI costs grow could get their sums wrong by as much as 1,000 per cent"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team reviewing a budget document in a meeting room",
+  "start": 11.1,
+  "end": 15.46,
+  "seconds": 4.36,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "2deb2928f7d08c84246fad3b.mp4",
+  "line": "By the end, you'll know the lines an AI budget really has"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server racks in a data centre, blue light",
+  "start": 15.46,
+  "end": 24.92,
+  "seconds": 9.46,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sales rep presenting a software quote to a client",
+  "start": 24.92,
+  "end": 30.72,
+  "seconds": 5.8,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "143db5b3b77367a474a1d4ca.mp4",
+  "line": "First, the price you see in the showroom Think of buying AI like buying cars for a company fleet"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "comparing software price quotes on a laptop",
+  "start": 30.72,
+  "end": 36.14,
+  "seconds": 5.42,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "The sticker price is what you compare in the showroom The real cost is fuel, insurance, roads, driver"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "comparing software price quotes on a laptop",
+  "start": 36.14,
+  "end": 41.56,
+  "seconds": 5.42,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "training and inspections Keep that picture in mind for the next few minutes"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office workers using laptops at their desks",
+  "start": 41.56,
+  "end": 44.6,
+  "seconds": 3.04,
+  "notes": [],
+  "asset": "shot_006_stock.mp4",
+  "line": "The sticker price is usually a seat licence"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employee logging into a software account",
+  "start": 44.6,
+  "end": 48.72,
+  "seconds": 4.12,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "abb52bbfc4766135d984a1d8.mp4",
+  "line": "That is a fixed monthly fee for each person allowed to use the tool"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "14112c52a8",
+  "start": 48.72,
+  "end": 55.72,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "16640a69668d701e017fb8b4.mp4",
+  "line": "As of late 2026, Microsoft's US page lists Microsoft 365 Copilot for large companies at"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "30 dollars | per user per month, Microsoft 365 Copilot, paid yearly",
+  "start": 55.72,
+  "end": 58.88,
+  "seconds": 3.16,
+  "notes": [],
+  "asset": "8b98bfcbe527c8f424892cec.mp4",
+  "line": "30 dollars per user per month, paid yearly"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office productivity software on a laptop screen",
+  "start": 58.88,
+  "end": 63.6,
+  "seconds": 4.72,
+  "notes": [],
+  "asset": "shot_010_stock.mp4",
+  "line": "And that sits on top of a separate Microsoft 365 licence you must already have"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "94a06023ee",
+  "start": 63.6,
+  "end": 68.1,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "0b34282df561469a4a7dcecb.mp4",
+  "line": "For firms with up to 300 users, Microsoft shows a Business version"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "18 dollars | a month, Copilot Business, paid yearly",
+  "start": 68.1,
+  "end": 76.28,
+  "seconds": 8.18,
+  "notes": [],
+  "asset": "1b4a85d40ff2b7a97dc5a3eb.mp4",
+  "line": "It starts from 18 dollars a month paid yearly down from 21 Microsoft says that lower price is a first-year promotion"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ee449db47d",
+  "start": 76.28,
+  "end": 81.8,
+  "seconds": 5.52,
+  "notes": [],
+  "asset": "30958f6f8003cc8e08137944.mp4",
+  "line": "OpenAI, the maker of ChatGPT, announced its business prices in August 2026"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "25 dollars | a month, ChatGPT Business Standard seat",
+  "start": 81.8,
+  "end": 86.1,
+  "seconds": 4.3,
+  "notes": [],
+  "asset": "b48a04dd03b44082c28620c2.mp4",
+  "line": "A Standard seat is 25 dollars a month, or 20 billed annually"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "125 dollars | a month, ChatGPT Business Premium seat",
+  "start": 86.1,
+  "end": 90.62,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "0539bfb25b8fedc2260ca820.mp4",
+  "line": "A Premium seat is 125 dollars, or 100 billed annually"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "heavy AI chat use on a laptop in an office",
+  "start": 90.62,
+  "end": 94.02,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "shot_016_stock.mp4",
+  "line": "OpenAI says Premium gives five times more usage"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ff8e9dddac",
+  "start": 94.02,
+  "end": 98.77,
+  "seconds": 4.75,
+  "notes": [
+   "absorbed a 3.0s visual shot",
+   "split: long visual"
+  ],
+  "asset": "fc6097f3165b85aa52c19b1c.mp4",
+  "line": "Google went the other way In January 2025, it folded its Gemini AI into"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ff8e9dddac",
+  "start": 98.77,
+  "end": 103.52,
+  "seconds": 4.75,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "fc6097f3165b85aa52c19b1c.mp4",
+  "line": "Workspace plans Workspace is Google's office software for business"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "32 dollars | per user a month, with the Gemini add-on",
+  "start": 103.52,
+  "end": 108.9,
+  "seconds": 5.38,
+  "notes": [],
+  "asset": "9f52d6e63a94baf1495c3e4c.mp4",
+  "line": "In Google's own example at the time, a customer paying 32 dollars per user a month, with the"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "14 | dollars per user a month after the change",
+  "start": 108.9,
+  "end": 111.9,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "e83574f805871ae8a3ad7f15.mp4",
+  "line": "Gemini add-on, would now pay 14"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai business district skyline at dusk",
+  "start": 111.9,
+  "end": 115.72,
+  "seconds": 3.82,
+  "notes": [],
+  "asset": "shot_021_stock.mp4",
+  "line": "For us in the Gulf, remember these are US list prices"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh skyline at night",
+  "start": 115.72,
+  "end": 120.96,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "shot_022_stock.mp4",
+  "line": "What a firm in Riyadh or Dubai pays depends on its country, currency and contract"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "procurement negotiation across a meeting table",
+  "start": 120.96,
+  "end": 124.46,
+  "seconds": 3.5,
+  "notes": [],
+  "asset": "shot_023_stock.mp4",
+  "line": "IDC, a market research firm, looked at real deals"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70 per cent | top of IDC's discount range on the same product",
+  "start": 124.46,
+  "end": 130.84,
+  "seconds": 6.38,
+  "notes": [
+   "absorbed a 2.5s visual shot"
+  ],
+  "asset": "c8e4140a5b279689723e7166.mp4",
+  "line": "It says discounts on the same product range from zero to 70 per cent But the seat is not always the whole bill"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Usage charges beyond the licence fee",
+  "start": 130.84,
+  "end": 136.12,
+  "seconds": 5.28,
+  "notes": [],
+  "asset": "c08da4aff51f4d2236232144.mp4",
+  "line": "Microsoft's page warns that some AI features \"may result in charges based on usage, beyond"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "buying cloud credits online on a laptop",
+  "start": 136.12,
+  "end": 142.16,
+  "seconds": 6.04,
+  "notes": [],
+  "asset": "shot_026_stock.mp4",
+  "line": "your license fees.\" OpenAI lets businesses that hit a usage limit buy extra shared credits"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "text characters streaming on a screen animation",
+  "start": 142.16,
+  "end": 149.65,
+  "seconds": 7.49,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "absorbed a 2.8s visual shot",
+   "absorbed a 2.2s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_027_stock.mp4",
+  "line": "That usage is often measured in tokens, the small pieces of text AI is billed by We covered tokens in AI Explained episodes"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "text characters streaming on a screen animation",
+  "start": 149.65,
+  "end": 157.15,
+  "seconds": 7.49,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "d459289d7907bbafe70b7c79.mp4",
+  "line": "two and three In McKinsey's 2026 survey, about one in five respondents said these running costs limited their AI use"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "text characters streaming on a screen animation",
+  "start": 157.15,
+  "end": 164.64,
+  "seconds": 7.49,
+  "notes": [
+   "split: part 3 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "c177c62a894011b33dcd8c30.mp4",
+  "line": "McKinsey is a management consulting firm Next, the fuel: the computing power underneath Most AI runs on GPUs"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "computer chip on a circuit board macro",
+  "start": 164.64,
+  "end": 169.34,
+  "seconds": 4.7,
+  "notes": [],
+  "asset": "shot_030_stock.mp4",
+  "line": "These are graphics processing units, specialised chips that do the heavy maths"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud data center hall with server rows",
+  "start": 169.34,
+  "end": 177.4,
+  "seconds": 8.06,
+  "notes": [],
+  "asset": "shot_031_stock.mp4",
+  "line": "Most companies do not buy them; they rent them in the cloud, meaning from a provider's data centres Here is why that fuel budget is hard to plan"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "74e364ff81",
+  "start": 177.4,
+  "end": 182.19,
+  "seconds": 4.79,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a2b4593946ea6844b5a94e6c.mp4",
+  "line": "AWS, Amazon's cloud business, cut its pay-as-you-go"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "74e364ff81",
+  "start": 182.19,
+  "end": 186.98,
+  "seconds": 4.79,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a2b4593946ea6844b5a94e6c.mp4",
+  "line": "GPU prices from June 2025 For one family of its rented GPU servers, the"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "up to 45 per cent | AWS on-demand GPU price cut, June 2025",
+  "start": 186.98,
+  "end": 189.98,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "4d533d002c313d638545c0de.mp4",
+  "line": "cut was up to 45 per cent"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Techstrong: some reserved GPU prices up",
+  "start": 189.98,
+  "end": 193.65,
+  "seconds": 3.67,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "010520c574670f07ab384fd9.mp4",
+  "line": "Then, in January 2026, Techstrong, a technology"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Techstrong: some reserved GPU prices up",
+  "start": 193.65,
+  "end": 198.4,
+  "seconds": 4.75,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "010520c574670f07ab384fd9.mp4",
+  "line": "news site, reported a rise It said AWS raised some reserved GPU prices"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 15 per cent | rise in some AWS reserved GPU prices",
+  "start": 198.4,
+  "end": 203.08,
+  "seconds": 4.68,
+  "notes": [
+   "absorbed a 2.9s visual shot"
+  ],
+  "asset": "924692ee95665c3dbca75e9e.mp4",
+  "line": "by about 15 per cent That is capacity you book in advance"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor wafer in a chip factory",
+  "start": 203.08,
+  "end": 211.78,
+  "seconds": 8.7,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a6a2f0f6b347b7b5a874d635.mp4",
+  "line": "Techstrong linked the rise to an ongoing shortage of advanced chips So cloud GPU prices move in both directions Fuel, not a fixed price"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center building in the desert",
+  "start": 211.78,
+  "end": 215.36,
+  "seconds": 3.58,
+  "notes": [],
+  "asset": "shot_039_stock.mp4",
+  "line": "For us in the Gulf, the question is also where the chips sit"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "senior executives answering a survey on tablets",
+  "start": 215.36,
+  "end": 220.68,
+  "seconds": 5.32,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "8dc27948e8ff535499de62fa.mp4",
+  "line": "Deloitte, the professional services firm, surveyed senior leaders in 2026"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "74 per cent | say data residency and in-region compute matter, Deloitte 2026",
+  "start": 220.68,
+  "end": 226.68,
+  "seconds": 6.0,
+  "notes": [],
+  "asset": "9aa42af3121397a37f0c5d02.mp4",
+  "line": "74 per cent said data residency and in-region compute are at least moderately important"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "storage servers in a regional data center",
+  "start": 226.68,
+  "end": 233.08,
+  "seconds": 6.4,
+  "notes": [],
+  "asset": "shot_042_stock.mp4",
+  "line": "Data residency means where your data is stored in-region compute means computing power located nearby"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 per cent | Abu Dhabi sovereign cloud adoption goal",
+  "start": 233.08,
+  "end": 237.52,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "2bd7c4eb98fde93713dbdfb0.mp4",
+  "line": "Abu Dhabi's government strategy aims for 100 per cent sovereign cloud adoption"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi government buildings at dusk",
+  "start": 237.52,
+  "end": 240.88,
+  "seconds": 3.36,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "e4a001ccd896af3322262040.mp4",
+  "line": "That means cloud services kept under national control"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction of a large data center",
+  "start": 240.88,
+  "end": 245.53,
+  "seconds": 4.65,
+  "notes": [
+   "split: long visual",
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "Computing infrastructure is also where most of the world's AI money goes"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction of a large data center",
+  "start": 245.53,
+  "end": 250.18,
+  "seconds": 4.65,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "line": "Gartner revises its forecast often Its September 2026 edition covers spending for 2026"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 2.7 trillion dollars | world AI spending, 2026, per Gartner",
+  "start": 250.18,
+  "end": 254.28,
+  "seconds": 4.1,
+  "notes": [],
+  "asset": "25408a4116a71f9991c5e116.mp4",
+  "line": "It puts world AI spending at about 2.7 trillion dollars"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 1.48 trillion | of that on infrastructure",
+  "start": 254.28,
+  "end": 258.32,
+  "seconds": 4.04,
+  "notes": [],
+  "asset": "1f48523926adc7c6311e37de.mp4",
+  "line": "Infrastructure makes up about 1.48 trillion of that"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers installing servers in a new data hall",
+  "start": 258.32,
+  "end": 264.22,
+  "seconds": 5.9,
+  "notes": [],
+  "asset": "shot_049_stock.mp4",
+  "line": "IDC expects capacity to catch up with demand around 2029 It says that should bring costs down"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "worried manager reviewing costs at a desk",
+  "start": 264.22,
+  "end": 271.12,
+  "seconds": 6.9,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "df4612f0bf8268267ee5bd9c.mp4",
+  "line": "Budgets slip here too IDC surveyed almost 1,600 technology leaders worldwide in 2026"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "76 per cent | said AI agent spending ran over forecast",
+  "start": 271.12,
+  "end": 275.28,
+  "seconds": 4.16,
+  "notes": [],
+  "asset": "7623b1354272fc403b9b337d.mp4",
+  "line": "76 per cent said their spending on AI agents ran over forecast"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI agent automating tasks on a computer screen",
+  "start": 275.28,
+  "end": 279.36,
+  "seconds": 4.08,
+  "notes": [],
+  "asset": "shot_052_stock.mp4",
+  "line": "Agents are AI systems that carry out tasks on their own, step by step"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "63 per cent | had a quarter or more of that budget in credits",
+  "start": 279.36,
+  "end": 283.76,
+  "seconds": 4.4,
+  "notes": [],
+  "asset": "76d976a24c2e8b78731af075.mp4",
+  "line": "And 63 per cent had a quarter or more of that budget in credits"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Credits expire by early 2027",
+  "start": 283.76,
+  "end": 286.76,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "5e221ec9f754ffe7a2674a78.mp4",
+  "line": "Those credits expire by early 2027"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Below the waterline",
+  "start": 286.76,
+  "end": 289.76,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "623c94da41b0567f81b4e6c2.mp4",
+  "line": "Now the part of the bill that sits below the waterline"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "messy data records on a computer screen",
+  "start": 289.76,
+  "end": 294.44,
+  "seconds": 4.68,
+  "notes": [],
+  "asset": "shot_056_stock.mp4",
+  "line": "Start with data In a 2024 Gartner survey of data leaders, 63"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "63 per cent | of data leaders lacked, or weren't sure of, AI-ready data practices",
+  "start": 294.44,
+  "end": 299.88,
+  "seconds": 5.44,
+  "notes": [],
+  "asset": "f4a634e764eba8099516b975.mp4",
+  "line": "per cent did not have, or weren't sure they had, the right data practices for AI"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data engineers cleaning a database",
+  "start": 299.88,
+  "end": 305.56,
+  "seconds": 5.68,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "355906ce26c8c02a5efb59f6.mp4",
+  "line": "In early 2025, Gartner made a prediction about AI projects without AI-ready data"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "60 per cent | of AI projects without AI-ready data abandoned through 2026",
+  "start": 305.56,
+  "end": 310.36,
+  "seconds": 4.8,
+  "notes": [],
+  "asset": "ca3c40e9f82ac22ab32cad2d.mp4",
+  "line": "It said organisations would abandon 60 per cent of them through 2026"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Data readiness is not one and done",
+  "start": 310.36,
+  "end": 315.86,
+  "seconds": 5.5,
+  "notes": [
+   "absorbed a 3.0s visual shot"
+  ],
+  "asset": "c2c7787b811636a1ef2c38ae.mp4",
+  "line": "And Gartner says getting data ready is \"not one and done.\" It needs ongoing investment"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data flowing through network connections animation",
+  "start": 315.86,
+  "end": 321.0,
+  "seconds": 5.14,
+  "notes": [],
+  "asset": "shot_061_stock.mp4",
+  "line": "In our fleet, data is the road network Without roads, the car goes nowhere"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "legacy computer systems in a server room",
+  "start": 321.0,
+  "end": 326.58,
+  "seconds": 5.58,
+  "notes": [],
+  "asset": "shot_062_stock.mp4",
+  "line": "Then integration: connecting AI to the systems you already run These are the garages"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "developer connecting APIs in a code editor",
+  "start": 326.58,
+  "end": 332.07,
+  "seconds": 5.49,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_063_stock.mp4",
+  "line": "Gartner says plugging AI agents into older systems \"can be technically complex, often"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "developer connecting APIs in a code editor",
+  "start": 332.07,
+  "end": 337.56,
+  "seconds": 5.49,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_064_stock.mp4",
+  "line": "disrupting workflows and requiring costly modifications.\" In an IDC survey of senior executives, limited"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "34 per cent | named limited integration a top frustration, IDC",
+  "start": 337.56,
+  "end": 342.24,
+  "seconds": 4.68,
+  "notes": [],
+  "asset": "ecd386327f0868535f2277ad.mp4",
+  "line": "integration was a joint top frustration with AI vendors, at 34 per cent"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity operations center with analysts",
+  "start": 342.24,
+  "end": 345.5,
+  "seconds": 3.26,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "45613fe156ddd00f2c22f6da.mp4",
+  "line": "Then insurance: security and compliance"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "IBM Cost of a Data Breach, 2025",
+  "start": 345.5,
+  "end": 353.28,
+  "seconds": 7.78,
+  "notes": [],
+  "asset": "85d0d2d34e4151ae0cc10334.mp4",
+  "line": "IBM, the technology company, publishes a yearly study on the cost of data breaches Its 2025 edition puts the global average cost"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "4.44 million dollars | global average cost of a data breach, IBM 2025",
+  "start": 353.28,
+  "end": 356.68,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "4600eb4773e35d142fe7dda6.mp4",
+  "line": "of a breach at 4.44 million dollars"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 670,000 dollars | added by a high level of shadow AI",
+  "start": 356.68,
+  "end": 362.04,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "d160fd57ef9e0715df7d86de.mp4",
+  "line": "A high level of \"shadow AI\" added about 670,000 dollars on top"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employee using an unapproved app on a phone at work",
+  "start": 362.04,
+  "end": 365.48,
+  "seconds": 3.44,
+  "notes": [],
+  "asset": "shot_070_stock.mp4",
+  "line": "Shadow AI means staff using AI tools the company never approved"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "97 per cent | with an AI security incident lacked proper AI access controls",
+  "start": 365.48,
+  "end": 371.34,
+  "seconds": 5.86,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "3c038b9f7cda40bf166e7fd8.mp4",
+  "line": "IBM also found that 97 per cent of organisations with an AI-related security incident lacked"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "97 per cent | with an AI security incident lacked proper AI access controls",
+  "start": 371.34,
+  "end": 377.2,
+  "seconds": 5.86,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "3c038b9f7cda40bf166e7fd8.mp4",
+  "line": "proper AI access controls In the Middle East, IBM says the average breach"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "27 million Saudi riyals | average Middle East breach cost, 2025",
+  "start": 377.2,
+  "end": 381.76,
+  "seconds": 4.56,
+  "notes": [],
+  "asset": "1958e0624bc90a1a1c05c4ff.mp4",
+  "line": "cost was 27 million Saudi riyals in 2025"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "38 per cent | had formal AI governance policies",
+  "start": 381.76,
+  "end": 389.86,
+  "seconds": 8.1,
+  "notes": [
+   "absorbed a 2.8s visual shot"
+  ],
+  "asset": "ba86fbcd385376202e7132fd.mp4",
+  "line": "Only 38 per cent of surveyed organisations in the region had formal AI governance policies Another 24 per cent were developing them"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cyber attack warning on a security monitor",
+  "start": 389.86,
+  "end": 398.18,
+  "seconds": 8.32,
+  "notes": [],
+  "asset": "shot_075_stock.mp4",
+  "line": "Gartner predicts that by 2029, over half of successful attacks on AI agents will exploit weak access controls and prompt injection"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hidden text in a document on a screen",
+  "start": 398.18,
+  "end": 403.14,
+  "seconds": 4.96,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "20e43f4e8a4256120d073664.mp4",
+  "line": "Prompt injection means hiding instructions in text to trick an AI into misbehaving"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineer monitoring AI system performance on screens",
+  "start": 403.14,
+  "end": 406.32,
+  "seconds": 3.18,
+  "notes": [],
+  "asset": "shot_077_stock.mp4",
+  "line": "And there are inspections: who checks the AI is working?"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "23 per cent | say accountability is unclear when AI causes a bad outcome",
+  "start": 406.32,
+  "end": 412.48,
+  "seconds": 6.16,
+  "notes": [],
+  "asset": "2574664c1f7407e17cfde607.mp4",
+  "line": "Deloitte found 23 per cent of companies say accountability is unclear when AI causes a bad outcome"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employees in a training workshop",
+  "start": 412.48,
+  "end": 415.8,
+  "seconds": 3.32,
+  "notes": [],
+  "asset": "shot_079_stock.mp4",
+  "line": "Now the line that takes the most effort: the drivers"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "BCG: ten-twenty-seventy",
+  "start": 415.8,
+  "end": 421.3,
+  "seconds": 5.5,
+  "notes": [
+   "card held 11s",
+   "split: long visual"
+  ],
+  "asset": "5b960a9844b4c1139e3799af.mp4",
+  "line": "BCG, the Boston Consulting Group, studies what top AI performers do differently"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "BCG: ten-twenty-seventy",
+  "start": 421.3,
+  "end": 426.8,
+  "seconds": 5.5,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "5b960a9844b4c1139e3799af.mp4",
+  "line": "In its January 2025 report, it calls their pattern ten-twenty-seventy"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 426.8,
+  "end": 433.04,
+  "seconds": 6.24,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation"
+  ],
+  "asset": "a7b8b418be8324ef91943ac6.mp4",
+  "line": "About 10 per cent of the effort goes on algorithms the AI itself About 20 per cent goes on data and technology"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70 per cent | people, processes and culture",
+  "start": 433.04,
+  "end": 438.26,
+  "seconds": 5.22,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "8cb3c70d1080053f2c41a55f.mp4",
+  "line": "And 70 per cent goes on people, processes and culture"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70 per cent | people, processes and culture",
+  "start": 438.26,
+  "end": 443.48,
+  "seconds": 5.22,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "8cb3c70d1080053f2c41a55f.mp4",
+  "line": "Yet BCG found less than one-third of companies had trained a quarter of their staff on AI"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team mapping a workflow on a whiteboard",
+  "start": 443.48,
+  "end": 449.62,
+  "seconds": 6.14,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "f07c6ffda12eef4c5a5ca7d2.mp4",
+  "line": "Redesigning work matters too McKinsey calls about 6 per cent of its respondents AI high performers"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "nearly three-quarters | of high performers redesigned workflows",
+  "start": 449.62,
+  "end": 456.5,
+  "seconds": 6.88,
+  "notes": [],
+  "asset": "347b9bd53077437ff286cce8.mp4",
+  "line": "Nearly three-quarters of them fundamentally redesigned workflows Among other respondents, it was about one-quarter"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi government office tower",
+  "start": 456.5,
+  "end": 465.06,
+  "seconds": 8.56,
+  "notes": [
+   "no stock result; our own library clip «office tower at night, floors going dark»"
+  ],
+  "asset": "f8365f98245963af0417041e.mp4",
+  "line": "Our region offers some public examples Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "13 billion dirhams | Abu Dhabi digital strategy, 2025 to 2027",
+  "start": 465.06,
+  "end": 471.08,
+  "seconds": 6.02,
+  "notes": [],
+  "asset": "a8e93ebe553f7764cec37367.mp4",
+  "line": "It is backed by 13 billion dirhams Abu Dhabi has more than 30,000 government employees"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "over 95 per cent | had completed AI training",
+  "start": 471.08,
+  "end": 477.3,
+  "seconds": 6.22,
+  "notes": [],
+  "asset": "e836a72a8eb9869dd6fe8ee0.mp4",
+  "line": "In September 2025, it said over 95 per cent of them had completed AI training, and every"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government officials in a modern meeting room",
+  "start": 477.3,
+  "end": 480.44,
+  "seconds": 3.14,
+  "notes": [],
+  "asset": "shot_090_stock.mp4",
+  "line": "government entity had a Chief Data and AI Officer"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a4498d8127",
+  "start": 480.44,
+  "end": 486.92,
+  "seconds": 6.48,
+  "notes": [],
+  "asset": "7f5cce6e06615b11094694a6.mp4",
+  "line": "In Saudi Arabia, the Saudi Data and AI Authority launched a programme in May 2025 called \"One"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "one million | Saudi citizens to train in AI",
+  "start": 486.92,
+  "end": 491.62,
+  "seconds": 4.7,
+  "notes": [],
+  "asset": "5fc89a9c435ab002de04b7d1.mp4",
+  "line": "Million Saudis in AI.\" Its aim is to train one million citizens"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Personal view, not investment advice",
+  "start": 491.62,
+  "end": 495.9,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "941b3dc4c7c00eecda4504d1.mp4",
+  "line": "This next part is my personal view, and nothing here is investment advice"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government staff attending an AI training class",
+  "start": 495.9,
+  "end": 502.42,
+  "seconds": 6.52,
+  "notes": [
+   "absorbed a 3.0s visual shot",
+   "absorbed a 2.9s visual shot",
+   "split: long visual",
+   "no stock result; house network animation"
+  ],
+  "asset": "5e1bb6a683150cfeb2b8a910.mp4",
+  "line": "After 25 years in enterprise software in this region, I'm proud to see governments here treat training as part of the AI bill"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government staff attending an AI training class",
+  "start": 502.42,
+  "end": 508.94,
+  "seconds": 6.52,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "7e383dfe463ad59fca2ecd8b.mp4",
+  "line": "In my experience, training is often overlooked Many buyers think their people will learn just by using the tool"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "corporate training session in a large company",
+  "start": 508.94,
+  "end": 513.68,
+  "seconds": 4.74,
+  "notes": [
+   "absorbed a 1.7s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "4621e55fb51281203d7fcddf.mp4",
+  "line": "Large companies tend to plan for training Smaller ones often forget it"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "closed laptop left unused on an office desk",
+  "start": 513.68,
+  "end": 517.2,
+  "seconds": 3.52,
+  "notes": [],
+  "asset": "shot_097_stock.mp4",
+  "line": "Then the tool sits unused, and the licence looks expensive"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "project proposal document on a meeting table",
+  "start": 517.2,
+  "end": 522.26,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "shot_098_stock.mp4",
+  "line": "What I have seen is that the proposals that last are the ones with a training and process-change line"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "manager leading a team meeting",
+  "start": 522.26,
+  "end": 526.44,
+  "seconds": 4.18,
+  "notes": [],
+  "asset": "shot_099_stock.mp4",
+  "line": "They also name who will own the new way of working once the consultants leave"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What share went to people?",
+  "start": 526.44,
+  "end": 531.36,
+  "seconds": 4.92,
+  "notes": [],
+  "asset": "13857478b58b5cb83faf3fec.mp4",
+  "line": "So my question for you is this: in your last AI budget, what share went to people?"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "analysts discussing survey results in an office",
+  "start": 531.36,
+  "end": 535.64,
+  "seconds": 4.28,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "74c243f813bf67400c8733ff.mp4",
+  "line": "Finally, what the surveys say about money lost and money made"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team reviewing a pilot project on a laptop",
+  "start": 535.64,
+  "end": 543.5,
+  "seconds": 7.86,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "61efc0e7a3126699182dad54.mp4",
+  "line": "In 2024, Gartner made a prediction about generative AI projects By the end of 2025, it said, at least 30 per"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "at least 30 per cent | of GenAI projects abandoned after proof of concept, by end-2025",
+  "start": 543.5,
+  "end": 546.5,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "dd9439ab914e036487be7603.mp4",
+  "line": "cent would be abandoned after the proof of concept"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small team testing a prototype on a laptop",
+  "start": 546.5,
+  "end": 551.72,
+  "seconds": 5.22,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "2db0e4cdcbcccf261a8c41d1.mp4",
+  "line": "That is the small trial run It cited poor data, weak risk controls, rising"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small team testing a prototype on a laptop",
+  "start": 551.72,
+  "end": 557.2,
+  "seconds": 5.48,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "2db0e4cdcbcccf261a8c41d1.mp4",
+  "line": "costs or unclear value In 2025, Gartner made a second prediction"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "over 40 per cent | of agentic AI projects cancelled by end-2027",
+  "start": 557.2,
+  "end": 562.46,
+  "seconds": 5.26,
+  "notes": [],
+  "asset": "39811bcf242f0b51cf7ed093.mp4",
+  "line": "Over 40 per cent of agentic AI projects would be cancelled by the end of 2027"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customer service agents with headsets",
+  "start": 562.46,
+  "end": 566.2,
+  "seconds": 3.74,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "0143b5944444d848898968c1.mp4",
+  "line": "In January 2026, Gartner also looked ahead to 2030"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "more than 3 dollars | per resolved case, AI customer service in 2030",
+  "start": 566.2,
+  "end": 571.78,
+  "seconds": 5.58,
+  "notes": [],
+  "asset": "833c0f511c3415af22f1a22f.mp4",
+  "line": "It predicted AI customer service will then cost more than 3 dollars per resolved case"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "call center staff at desks",
+  "start": 571.78,
+  "end": 575.52,
+  "seconds": 3.74,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "6ae1a84397c52b858006c1e9.mp4",
+  "line": "It says that is higher than many offshore human agents"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "power cables and cooling units in a data center",
+  "start": 575.52,
+  "end": 583.58,
+  "seconds": 8.06,
+  "notes": [],
+  "asset": "shot_110_stock.mp4",
+  "line": "Its reasons include rising data-centre costs and vendors moving \"from subsidized growth to profitability.\" And the returns?"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "37 per cent | see some operating-profit impact from AI, McKinsey 2026",
+  "start": 583.58,
+  "end": 588.35,
+  "seconds": 4.77,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "10108fa5d32c75dd2382f6b7.mp4",
+  "line": "McKinsey's 2026 survey found 37 per cent see"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "37 per cent | see some operating-profit impact from AI, McKinsey 2026",
+  "start": 588.35,
+  "end": 593.12,
+  "seconds": 4.77,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "10108fa5d32c75dd2382f6b7.mp4",
+  "line": "at least some impact on operating profit from AI"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 per cent | achieved AI value at scale, BCG 2025",
+  "start": 593.12,
+  "end": 598.75,
+  "seconds": 5.63,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "ea1e7f9bf01267481a589aae.mp4",
+  "line": "In 2025, BCG found only 5 per cent of companies achieved AI value at scale"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 per cent | achieved AI value at scale, BCG 2025",
+  "start": 598.75,
+  "end": 604.38,
+  "seconds": 5.63,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "ea1e7f9bf01267481a589aae.mp4",
+  "line": "IDC found only 15 per cent had seen a return on their AI investment of more than 100 per cent"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "stacks of reports on an office desk",
+  "start": 604.38,
+  "end": 612.46,
+  "seconds": 8.08,
+  "notes": [],
+  "asset": "shot_115_stock.mp4",
+  "line": "Part of the problem is visibility Deloitte found 71 per cent of companies track their total bill for running AI"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "44 per cent | track the cost per unit of AI work",
+  "start": 612.46,
+  "end": 616.06,
+  "seconds": 3.6,
+  "notes": [],
+  "asset": "a93008a5fd872c0ead787367.mp4",
+  "line": "Only 44 per cent track the cost per unit of AI work"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AI cost can exceed the labour it replaces",
+  "start": 616.06,
+  "end": 620.9,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "31abf80327cceefa13889246.mp4",
+  "line": "Deloitte warns that \"the cost of the AI can stealthily exceed the cost of the labor it"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CFO reviewing documents in a boardroom",
+  "start": 620.9,
+  "end": 626.04,
+  "seconds": 5.14,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "b241d985497fc3dfad705b34.mp4",
+  "line": "replaces.\" Finance chiefs are noticing IDC says chief financial officers are now involved"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "61 per cent | of AI funding decisions involve CFOs, IDC",
+  "start": 626.04,
+  "end": 629.58,
+  "seconds": 3.54,
+  "notes": [],
+  "asset": "5d4f65ce023ac11647831b2e.mp4",
+  "line": "in 61 per cent of AI funding decisions"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Gulf city skyline with construction cranes",
+  "start": 629.58,
+  "end": 636.66,
+  "seconds": 7.08,
+  "notes": [],
+  "asset": "shot_120_stock.mp4",
+  "line": "In our region, the spending keeps growing IDC says AI spending in the Middle East, Türkiye"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "4.5 billion dollars | AI spending, Middle East, Türkiye and Africa, 2024",
+  "start": 636.66,
+  "end": 640.2,
+  "seconds": 3.54,
+  "notes": [],
+  "asset": "a77c890863fe7301916e6b26.mp4",
+  "line": "and Africa was 4.5 billion dollars in 2024"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "14.6 billion | projected for 2028, per IDC",
+  "start": 640.2,
+  "end": 644.0,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "d2a6fe0353ebb596881fda16.mp4",
+  "line": "It projects 14.6 billion by 2028"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CEOs in a leadership meeting in a Gulf office",
+  "start": 644.0,
+  "end": 651.6,
+  "seconds": 7.6,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "52acddd9417b2718101cb90b.mp4",
+  "line": "And in January 2026, PwC, the professional services firm, found more than a third of Middle East"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "CEOs in a leadership meeting in a Gulf office",
+  "start": 651.6,
+  "end": 659.2,
+  "seconds": 7.6,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "52acddd9417b2718101cb90b.mp4",
+  "line": "and Gulf CEOs integrate AI into their offerings Globally, it was fewer than one in five So what do these findings mean for a finance chief?"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers running a load test on servers",
+  "start": 659.2,
+  "end": 664.09,
+  "seconds": 4.89,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "61208d34ab4b284460684ab4.mp4",
+  "line": "Gartner advises trials that test how costs scale, not just whether the technology works"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers running a load test on servers",
+  "start": 664.09,
+  "end": 668.98,
+  "seconds": 4.89,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "61208d34ab4b284460684ab4.mp4",
+  "line": "Put that next to IDC's finding on expiring credits, and three questions follow"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Cost per task?",
+  "start": 668.98,
+  "end": 672.58,
+  "seconds": 3.6,
+  "notes": [
+   "absorbed a 1.9s visual shot"
+  ],
+  "asset": "f505cef24b4f8f4b1ed5d692.mp4",
+  "line": "What does this cost per task? What happens when usage triples?"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Which credits expire, and when?",
+  "start": 672.58,
+  "end": 676.52,
+  "seconds": 3.94,
+  "notes": [],
+  "asset": "6e92fbad22ca6994cb74761a.mp4",
+  "line": "And which credits expire, and when? Three things to remember"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. The licence is the sticker price",
+  "start": 676.52,
+  "end": 679.52,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "5e52b0b0e9c87186c96945fd.mp4",
+  "line": "One: the licence is the sticker price"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud servers scaling up animation",
+  "start": 679.52,
+  "end": 684.3,
+  "seconds": 4.78,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "296ab58f035f3379ffc5565d.mp4",
+  "line": "Usage charges and rented computing move with demand, in both directions"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Below the waterline",
+  "start": 684.3,
+  "end": 687.32,
+  "seconds": 3.02,
+  "notes": [],
+  "asset": "5bb99dc23777e947c81e41dc.mp4",
+  "line": "Two: much of the cost sits below the waterline"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT team planning budget lines in a meeting",
+  "start": 687.32,
+  "end": 692.86,
+  "seconds": 5.54,
+  "notes": [],
+  "asset": "shot_132_stock.mp4",
+  "line": "Data, integration, security and monitoring all need their own budget lines"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. People take the most effort",
+  "start": 692.86,
+  "end": 695.86,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "0d0eaabff9b2cb175e63522b.mp4",
+  "line": "Three: people take the most effort"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "trainer coaching staff on new software",
+  "start": 695.86,
+  "end": 699.0,
+  "seconds": 3.14,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "5a6286dbb52163682e8b2ee0.mp4",
+  "line": "BCG's top performers put about 70 per cent of their effort there"
+ },
+ {
+  "n": 136,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "manager comparing two project proposals",
+  "start": 699.0,
+  "end": 704.22,
+  "seconds": 5.22,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "1c68be599b413b20bc75824e.mp4",
+  "line": "And if you can't see your cost per task, you can't tell a good use case from an expensive one"
+ },
+ {
+  "n": 137,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cybersecurity padlock hologram",
+  "start": 704.22,
+  "end": 722.6,
+  "seconds": 18.38,
+  "notes": [
+   "voice-first: no face here",
+   "no stock result; house backdrop"
+  ],
+  "asset": "48ef4bc23f4513ef3fd7f97f.mp4",
+  "line": "Once you know what AI costs, the next question is where your data can legally go Next in AI for Decision-Makers: data residency and why where your data lives decides which AI you can use If this helped, please like the video, then subscribe and tell me in the comments what surprised you most"
+ }
+]
