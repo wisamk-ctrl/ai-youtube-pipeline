@@ -72,18 +72,17 @@ for attempt in 1 2 3 4 5; do
   git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
   base=""
   # The new commit sits on top of the current one (a shallow fetch, depth 1), so the push sends only the new
-  # file. A fresh root commit made GitHub take the whole ~2 GB tree again on every preview: refused over 2 GiB,
-  # and hung for hours at 1.5 GB (2026-12-01).
+  # file. A fresh root commit made GitHub take the whole ~2 GB tree on every preview: refused over 2 GiB (2026-12-01).
   if git fetch -q --depth 1 "$remote" previews 2>/dev/null; then
     base=$(git rev-parse FETCH_HEAD); git reset -q --soft "$base"; git checkout -q FETCH_HEAD -- . 2>/dev/null || true
   fi
   cp -rf "$here/$out"/* .
-  # Keep the tree small (GitHub refused a 2.18 GB tree pushed whole, 2026-12-01). Drop the oldest top-level
-  # previews until it fits: test files first, then by name (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
-  cap=$((1500 * 1000 * 1000))
+  # Keep the tree bounded: drop the oldest top-level previews until it fits, test files first, then by name
+  # (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
+  cap=$((2500 * 1000 * 1000))   # a bound on what each run fetches; pushes carry only the new file
   while [ "$(du -cb --exclude=.git . | tail -1 | cut -f1)" -gt "$cap" ]; do
-    old=$( (ls -1 chaintest* 2>/dev/null; ls -1 *.mp4 *.mp3 *.m4a 2>/dev/null | sort) | grep -v "^$week[.-]" | head -1 || true)
-    [ -n "$old" ] || break
+    old=$( (ls -1d chaintest* 2>/dev/null; ls -1d *.mp4 *.mp3 *.m4a 2>/dev/null | sort) | grep -v "^$week[.-]" | head -1 || true)
+    [ -n "$old" ] && [ -e "$old" ] || break   # -d: `ls chaintest*` listed a folder's contents and looped for hours (2026-12-01)
     echo "previews branch over the cap: dropping $old"; rm -rf "$old"
   done
   git add -A && git commit -q --allow-empty -m "preview: $week ($(date -u +%FT%H:%MZ)) from ${PREVIEW_FROM:-a render}"

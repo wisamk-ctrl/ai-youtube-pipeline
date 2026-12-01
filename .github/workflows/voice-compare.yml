@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: previews-branch-3   # renamed 2026-12-01: two runs hung for hours pushing the whole tree, holding the old groups
+  group: previews-branch-4   # renamed 2026-12-01: runs stuck in a preview.sh loop held the old groups
   cancel-in-progress: false
 jobs:
   compare:
