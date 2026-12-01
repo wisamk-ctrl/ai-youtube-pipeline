@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "~600,000 GPUs planned (Nov 2025)",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 17.14,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The deal sheet",
+    "at": 120.22,
+    "seconds": 164.71999999999997,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Power, land and money",
+    "at": 285.74,
+    "seconds": 186.22000000000003,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 434.26,
+    "seconds": 6.0,
+    "png": "card_12_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "How many approved chips are racked and running?",
+    "at": 460.58,
+    "seconds": 4.2,
+    "png": "question_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Arabic AI and the people problem",
+    "at": 472.76,
+    "seconds": 67.36999999999996,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Saudi and the UAE: two playbooks",
+    "at": 540.93,
+    "seconds": 55.74000000000008,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 597.47,
+    "seconds": 45.28699999999999,
+    "png": "topic_05.png"
+  }
+]

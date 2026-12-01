@@ -1,0 +1,1464 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 0.0,
+  "end": 9.07,
+  "seconds": 9.07,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_000_stock.mp4",
+  "line": "In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "up to 35,000 | chips covered by US approvals so far",
+  "start": 9.07,
+  "end": 16.64,
+  "seconds": 7.57,
+  "notes": [
+   "absorbed a 1.7s visual shot",
+   "absorbed a 2.3s visual shot"
+  ],
+  "asset": "db877210d913cc601168a032.mp4",
+  "line": "US approvals so far cover up to 35,000 So how much is actually plugged in? By the end, you'll know how to tell"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code on screen, dark editor",
+  "start": 16.64,
+  "end": 25.62,
+  "seconds": 8.98,
+  "notes": [
+   "voice-first: no face here"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh skyline at dusk",
+  "start": 25.62,
+  "end": 31.08,
+  "seconds": 5.46,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "b5be3a7c459a0f70e69eed14.mp4",
+  "line": "Start with how the kingdom got here: five years from a strategy document to a national company"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "44fb528b79",
+  "start": 31.08,
+  "end": 35.36,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "9819d161195b8d1751176c73.mp4",
+  "line": "The first building block is SDAIA, the Saudi Data and AI Authority"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh government district buildings",
+  "start": 35.36,
+  "end": 38.9,
+  "seconds": 3.54,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "1e641f11246227439d7168d2.mp4",
+  "line": "It was set up by Royal Order and reports directly to the Prime Minister"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "researchers at computers in an AI lab",
+  "start": 38.9,
+  "end": 46.78,
+  "seconds": 7.88,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "519c2e61cf793d3f3595600f.mp4",
+  "line": "Its research arm, the National Center for AI known as NCAI, built the kingdom's Arabic model More on that later"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d0e06c04f4",
+  "start": 46.78,
+  "end": 50.66,
+  "seconds": 3.88,
+  "notes": [],
+  "asset": "64136b55507d071e6d2b8418.mp4",
+  "line": "In July 2020, the National Strategy for Data and AI was approved"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4774f4797f",
+  "start": 50.66,
+  "end": 55.22,
+  "seconds": 4.56,
+  "notes": [],
+  "asset": "4396c7a9591465dba0c52290.mp4",
+  "line": "It was unveiled that October, at the first Global AI Summit in Riyadh"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "top 15 | AI countries, SDAIA's 2030 target",
+  "start": 55.22,
+  "end": 60.94,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "f0076b46ec58d1d40eba5487.mp4",
+  "line": "According to SDAIA, its 2030 targets include a place among the top 15 AI countries"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data scientists working at computers",
+  "start": 60.94,
+  "end": 64.78,
+  "seconds": 3.84,
+  "notes": [],
+  "asset": "shot_010_stock.mp4",
+  "line": "They also include more than 20,000 data and AI specialists"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 75 billion riyals | investment cited by SDAIA",
+  "start": 64.78,
+  "end": 71.62,
+  "seconds": 6.84,
+  "notes": [
+   "absorbed a 2.8s visual shot"
+  ],
+  "asset": "bff47a5ef23c273d583b03c4.mp4",
+  "line": "SDAIA cites about 75 billion riyals of investment It also targets over 300 startups"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "doctors using tablets in a modern hospital",
+  "start": 71.62,
+  "end": 79.2,
+  "seconds": 7.58,
+  "notes": [
+   "absorbed a 2.5s visual shot"
+  ],
+  "asset": "shot_012_stock.mp4",
+  "line": "Its priority sectors are education, government healthcare, energy and mobility Then came Arabic AI"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network animation, glowing nodes",
+  "start": 79.2,
+  "end": 83.0,
+  "seconds": 3.8,
+  "notes": [],
+  "asset": "shot_013_stock.mp4",
+  "line": "NCAI developed ALLaM, a family of large language models"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "text scrolling on a computer screen",
+  "start": 83.0,
+  "end": 88.24,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "shot_014_stock.mp4",
+  "line": "A large language model is software trained on huge amounts of text, so it can read and write"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "14e0232f94",
+  "start": 88.24,
+  "end": 91.82,
+  "seconds": 3.58,
+  "notes": [],
+  "asset": "cd51dfd4e4c031c70523aec4.mp4",
+  "line": "The ALLaM research paper went public in July 2024"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8cb834a0a4",
+  "start": 91.82,
+  "end": 96.64,
+  "seconds": 4.82,
+  "notes": [],
+  "asset": "611ac1d6a11c95c58b7b48b4.mp4",
+  "line": "Then, on May 12, 2025, Saudi Arabia announced HUMAIN"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh business district towers at night",
+  "start": 96.64,
+  "end": 100.04,
+  "seconds": 3.4,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "7781762b77a9249dfbc7a25b.mp4",
+  "line": "It was launched under the Public Investment Fund, or PIF"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "layered stack of glowing server, cloud and network blocks rising, dark blue",
+  "start": 100.04,
+  "end": 108.16,
+  "seconds": 8.12,
+  "notes": [],
+  "asset": "shot_018_generated.mp4",
+  "line": "The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure models and applications"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Tareq Amin | Tareq Amin, CEO of HUMAIN",
+  "start": 108.16,
+  "end": 111.36,
+  "seconds": 3.2,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "47ac542132e2b66c4ef1874a.mp4",
+  "line": "At launch, Tareq Amin was named chief executive"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "aa9b6ea111",
+  "start": 111.36,
+  "end": 120.28,
+  "seconds": 8.92,
+  "notes": [],
+  "asset": "cfc3d9a331eb11e2a19a8073.mp4",
+  "line": "Amin's ambition, as he told CNBC: \"We want to be the third-largest AI provider in the world, behind the United States and China.\" Next"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business executives signing an agreement",
+  "start": 120.28,
+  "end": 125.41,
+  "seconds": 5.13,
+  "notes": [
+   "absorbed a 1.7s visual shot",
+   "absorbed a 2.7s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_021_stock.mp4",
+  "line": "the partners, and the gap between chips announced and chips approved First, two terms"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business executives signing an agreement",
+  "start": 125.41,
+  "end": 130.54,
+  "seconds": 5.13,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_022_stock.mp4",
+  "line": "A GPU is a graphics chip It does the heavy maths that trains and runs AI"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "electrical substation power lines",
+  "start": 130.54,
+  "end": 138.48,
+  "seconds": 7.94,
+  "notes": [],
+  "asset": "shot_023_stock.mp4",
+  "line": "Data centre size is measured in power A megawatt is a million watts A gigawatt is a thousand megawatts"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f7e66de6d9",
+  "start": 138.48,
+  "end": 144.66,
+  "seconds": 6.18,
+  "notes": [],
+  "asset": "6a8c46b747954b529c204e90.mp4",
+  "line": "In May 2025, NVIDIA and HUMAIN announced AI factories of up to 500 megawatts"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "huge data center hall aerial",
+  "start": 144.66,
+  "end": 149.04,
+  "seconds": 4.38,
+  "notes": [],
+  "asset": "shot_025_stock.mp4",
+  "line": "An AI factory is NVIDIA's name for a data centre built to run AI"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of GPU servers in a data hall",
+  "start": 149.04,
+  "end": 153.66,
+  "seconds": 4.62,
+  "notes": [],
+  "asset": "shot_026_stock.mp4",
+  "line": "They would run on several hundred thousand NVIDIA GPUs over five years"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "18,000 | GB300 chips in the first phase",
+  "start": 153.66,
+  "end": 160.94,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "6da64004d6fa1ce616493e1d.mp4",
+  "line": "The first phase is a supercomputer with 18,000 GB300 chips, NVIDIA's high-end AI processors"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "600,000 chips | HUMAIN's NVIDIA project, November 2025",
+  "start": 160.94,
+  "end": 169.66,
+  "seconds": 8.72,
+  "notes": [],
+  "asset": "1bfd773e2ac5778ffdba6fbf.mp4",
+  "line": "By November 2025, that had become the 600,000 chips you heard at the start, with Elon Musk's xAI as the first customer"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "up to $10 billion | AMD and HUMAIN",
+  "start": 169.66,
+  "end": 173.24,
+  "seconds": 3.58,
+  "notes": [],
+  "asset": "81940236048c20f5347dd00f.mp4",
+  "line": "AMD and HUMAIN said they would invest up to $10 billion"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction site with cranes",
+  "start": 173.24,
+  "end": 179.38,
+  "seconds": 6.14,
+  "notes": [],
+  "asset": "shot_030_stock.mp4",
+  "line": "The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "d101e283f6",
+  "start": 179.38,
+  "end": 184.9,
+  "seconds": 5.52,
+  "notes": [],
+  "asset": "ae776ace2475cdc5960794d0.mp4",
+  "line": "AWS announced a planned investment of \"$5 billion-plus\" in an AI Zone in Saudi Arabia"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$5.3 billion | Amazon's Saudi cloud region",
+  "start": 184.9,
+  "end": 191.84,
+  "seconds": 6.94,
+  "notes": [],
+  "asset": "dbd4d3c643b0ec9b6b2cc67e.mp4",
+  "line": "That is separate from Amazon's own Saudi cloud region, which Amazon puts at $5.3 billion"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "students in a computer training class",
+  "start": 191.84,
+  "end": 200.14,
+  "seconds": 8.3,
+  "notes": [
+   "absorbed a 1.9s visual shot"
+  ],
+  "asset": "shot_033_stock.mp4",
+  "line": "AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI Qualcomm's deal is about inference"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chatbot answering questions on a laptop screen",
+  "start": 200.14,
+  "end": 204.39,
+  "seconds": 4.25,
+  "notes": [],
+  "asset": "shot_034_stock.mp4",
+  "line": "Inference means running a trained model to answer questions, rather than training it"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 megawatts | Qualcomm inference racks, from 2026",
+  "start": 204.39,
+  "end": 209.76,
+  "seconds": 5.37,
+  "notes": [],
+  "asset": "0cb472b8e3c48107e4a01f20.mp4",
+  "line": "HUMAIN is targeting 200 megawatts of Qualcomm inference racks from 2026"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "29ab4c76a5",
+  "start": 209.76,
+  "end": 213.18,
+  "seconds": 3.42,
+  "notes": [],
+  "asset": "5f5a5aba348987c21885dce8.mp4",
+  "line": "xAI plans a 500 megawatt data centre with HUMAIN"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$3 billion | HUMAIN investment in xAI",
+  "start": 213.18,
+  "end": 220.1,
+  "seconds": 6.92,
+  "notes": [],
+  "asset": "7d23cd326caf7f5fd9288e98.mp4",
+  "line": "In February 2026, HUMAIN also announced a $3 billion investment in xAI"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a22ac09ed6",
+  "start": 220.1,
+  "end": 228.23,
+  "seconds": 8.13,
+  "notes": [],
+  "asset": "fbdd89839a83c302eb99f53e.mp4",
+  "line": "In August 2026, Microsoft said it plans to offer ALLaM through Microsoft Foundry, its platform for businesses to build with AI models"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office worker using an AI assistant on a laptop",
+  "start": 228.23,
+  "end": 232.66,
+  "seconds": 4.43,
+  "notes": [],
+  "asset": "shot_039_stock.mp4",
+  "line": "ALLaM would also come to the Microsoft 365 Copilot ecosystem"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank employees working at computers",
+  "start": 232.66,
+  "end": 238.86,
+  "seconds": 6.2,
+  "notes": [],
+  "asset": "shot_040_stock.mp4",
+  "line": "For a Saudi ministry or bank already on Microsoft that is how ALLaM could arrive inside tools it already uses"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "telecom data center exterior",
+  "start": 238.86,
+  "end": 247.38,
+  "seconds": 8.52,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "f86a09d239b18d53288af3ca.mp4",
+  "line": "HUMAIN also has a joint venture with stc's data centre arm, Center3, for up to 1 gigawatt starting at 250 megawatts"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Announced versus approved",
+  "start": 247.38,
+  "end": 253.94,
+  "seconds": 6.56,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "absorbed a 2.5s visual shot"
+  ],
+  "asset": "bd7d24bd17fce0faa010e5a5.mp4",
+  "line": "So how many of those chips can actually ship? That's Washington's call Advanced US chips need export approval"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customs officer inspecting cargo",
+  "start": 253.94,
+  "end": 258.16,
+  "seconds": 4.22,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "825d8c1692b9293fb8a4d363.mp4",
+  "line": "Export controls are government rules on who may receive sensitive technology"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "up to 35,000 | GB300 chips authorised for HUMAIN, per Fortune",
+  "start": 258.16,
+  "end": 265.05,
+  "seconds": 6.88,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "split: long visual"
+  ],
+  "asset": "bd3bfb38d338c5f65b21777d.mp4",
+  "line": "In November 2025, Fortune reports, the US authorised exports of up to 35,000 GB300 chips to HUMAIN"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "up to 35,000 | GB300 chips authorised for HUMAIN, per Fortune",
+  "start": 265.05,
+  "end": 271.93,
+  "seconds": 6.88,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "bd3bfb38d338c5f65b21777d.mp4",
+  "line": "Announced plans are far larger than approved exports The next concrete step came in October 2026"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "around 27,000 GPUs | HUMAIN and NVIDIA, October 2026",
+  "start": 271.93,
+  "end": 276.82,
+  "seconds": 4.89,
+  "notes": [],
+  "asset": "0ec049c68d90554b87b18d97.mp4",
+  "line": "HUMAIN announced plans with NVIDIA for around 27,000 GPUs"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "power cables running into server racks",
+  "start": 276.82,
+  "end": 281.62,
+  "seconds": 4.8,
+  "notes": [],
+  "asset": "shot_047_stock.mp4",
+  "line": "The plan uses up to 84 megawatts, starting in the last quarter of 2026"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "long data center corridor with server racks",
+  "start": 281.62,
+  "end": 287.14,
+  "seconds": 5.52,
+  "notes": [
+   "absorbed a 1.8s visual shot"
+  ],
+  "asset": "shot_048_stock.mp4",
+  "line": "Large-scale deployment is planned from mid-2027 Chips need somewhere to live"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "desert construction site aerial",
+  "start": 287.14,
+  "end": 291.36,
+  "seconds": 4.22,
+  "notes": [],
+  "asset": "shot_049_stock.mp4",
+  "line": "So how big is it meant to get, where is it being built, and who pays?"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "68 megawatts | Saudi data centre capacity, 2021",
+  "start": 291.36,
+  "end": 300.24,
+  "seconds": 8.88,
+  "notes": [],
+  "asset": "37dae35562dff40ae1650d2c.mp4",
+  "line": "Start with the base Official Saudi data cited by Fortune puts national data centre capacity in 2021 at 68 megawatts"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "467 megawatts | Saudi data centre capacity, early 2026",
+  "start": 300.24,
+  "end": 305.16,
+  "seconds": 4.92,
+  "notes": [],
+  "asset": "e6c1f23861f05d18f53da382.mp4",
+  "line": "By early 2026, it had reached 467 megawatts"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.9 gigawatts | HUMAIN's 2030 target, as reported",
+  "start": 305.16,
+  "end": 311.68,
+  "seconds": 6.52,
+  "notes": [],
+  "asset": "169b786710d6120fd204c98a.mp4",
+  "line": "CNBC, Fortune and S&P have reported HUMAIN's 2030 target as 1.9 gigawatts"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 gigawatts by 2030 | as cited by HUMAIN's owners",
+  "start": 311.68,
+  "end": 319.88,
+  "seconds": 8.2,
+  "notes": [],
+  "asset": "c634544dddd28c36f5221b15.mp4",
+  "line": "Since November 2026, its owners cite 3 gigawatts by 2030 The sources don't explain the difference They may be counting different things"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 6 gigawatts | by 2034, as reported",
+  "start": 319.88,
+  "end": 327.84,
+  "seconds": 7.96,
+  "notes": [],
+  "asset": "8de87f4c9f78344f9f296125.mp4",
+  "line": "Further out, several outlets report about 6 gigawatts by 2034 S&P gives a range up to 6.6"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f4acd892cd",
+  "start": 327.84,
+  "end": 332.9,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "a887a1321aa2a45771c5bc3b.mp4",
+  "line": "On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center under construction with steel frame",
+  "start": 332.9,
+  "end": 335.96,
+  "seconds": 3.06,
+  "notes": [],
+  "asset": "shot_056_stock.mp4",
+  "line": "Each site was planned at 100 megawatts"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "construction workers at a data center site",
+  "start": 335.96,
+  "end": 339.62,
+  "seconds": 3.66,
+  "notes": [],
+  "asset": "shot_057_stock.mp4",
+  "line": "Both were expected to open in the second quarter of 2026"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Not confirmed live",
+  "start": 339.62,
+  "end": 342.62,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "528b9eed99cc2d912b77b63f.mp4",
+  "line": "None of the sources we checked confirms they went live"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Red Sea coastline aerial",
+  "start": 342.62,
+  "end": 350.63,
+  "seconds": 8.01,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "8fd409aa1dfec3253d0e015f.mp4",
+  "line": "On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigawatt AI campus at Oxagon, in NEOM"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "72fb6c1a00",
+  "start": 350.63,
+  "end": 357.42,
+  "seconds": 6.79,
+  "notes": [],
+  "asset": "777ffb92bbd49fcc97614fae.mp4",
+  "line": "HUMAIN agreed to develop about 100 megawatts of the campus's first phase, due in 2028"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud servers in a data hall",
+  "start": 357.42,
+  "end": 362.96,
+  "seconds": 5.54,
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawatts"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "How to read the numbers",
+  "start": 362.96,
+  "end": 370.86,
+  "seconds": 7.9,
+  "notes": [],
+  "asset": "1f2cb7bf22f40fbd4dcc6827.mp4",
+  "line": "Here's the easiest way to read all these numbers A megawatt target is like an airline ordering 600 planes It tells you the plan"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "technician installing GPU servers in a rack",
+  "start": 370.86,
+  "end": 376.92,
+  "seconds": 6.06,
+  "notes": [
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
+  ],
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "line": "What counts is how many are delivered and cleared to fly: power connected, chips approved and installed"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customer engineers in a server room",
+  "start": 376.92,
+  "end": 381.12,
+  "seconds": 4.2,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "b6e67e7b9b51efed57230be1.mp4",
+  "line": "Then, how many seats are sold: customers like xAI or Nebius"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "aa9b6ea111",
+  "start": 381.12,
+  "end": 388.62,
+  "seconds": 7.5,
+  "notes": [],
+  "asset": "cfc3d9a331eb11e2a19a8073.mp4",
+  "line": "Now the money As of August 2025, CNBC reported that HUMAIN did not disclose an overall investment target"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0747961151",
+  "start": 388.62,
+  "end": 393.5,
+  "seconds": 4.88,
+  "notes": [],
+  "asset": "3a7461550b137c6f9416f97f.mp4",
+  "line": "On 1 November 2026, Aramco completed its purchase of 49 percent"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "51 percent | PIF's share of HUMAIN, with Aramco at 49 percent",
+  "start": 393.5,
+  "end": 398.22,
+  "seconds": 4.72,
+  "notes": [],
+  "asset": "339bf9ba9c2bc96d1082bdf8.mp4",
+  "line": "PIF keeps 51 percent, so since then HUMAIN has been majority PIF-owned"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 9.9 billion riyals | Aramco's cash contribution, 2026",
+  "start": 398.22,
+  "end": 407.0,
+  "seconds": 8.78,
+  "notes": [
+   "absorbed a 1.1s visual shot"
+  ],
+  "asset": "0325a6f5548b33f204d56002.mp4",
+  "line": "Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and compute assets Debt is arriving too"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2.5 billion riyals | financing from the National Infrastructure Fund",
+  "start": 407.0,
+  "end": 411.66,
+  "seconds": 4.66,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "b5667b849378f4777e2c329a.mp4",
+  "line": "HUMAIN signed 2.5 billion riyals of financing"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2.5 billion riyals | financing from the National Infrastructure Fund",
+  "start": 411.66,
+  "end": 416.32,
+  "seconds": 4.66,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "b5667b849378f4777e2c329a.mp4",
+  "line": "with the National Infrastructure Fund, including a chip facility of about 25 megawatts"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "at least 20 billion riyals | more financing, per Arab News",
+  "start": 416.32,
+  "end": 423.72,
+  "seconds": 7.4,
+  "notes": [],
+  "asset": "179b8cd3e22730e8122fb9a5.mp4",
+  "line": "Arab News, citing Reuters, reported that HUMAIN hired Goldman Sachs to arrange at least 20 billion riyals more"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Tareq Amin | Tareq Amin, CEO of HUMAIN",
+  "start": 423.72,
+  "end": 427.26,
+  "seconds": 3.54,
+  "notes": [
+   "no checked photo; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "5c3a0b0f8897869469309aa1.mp4",
+  "line": "And Fortune says Amin is preparing for a stock market listing, an IPO"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "stock exchange building exterior",
+  "start": 427.26,
+  "end": 434.26,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "shot_073_stock.mp4",
+  "line": "He has spoken of listing in Riyadh and New York by 2029 No timetable or size has been announced"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "consultant at a desk with a laptop",
+  "start": 434.26,
+  "end": 438.6,
+  "seconds": 4.34,
+  "notes": [],
+  "asset": "shot_074_stock.mp4",
+  "line": "This next part is my personal view, and nothing here is investment advice"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business handshake across a meeting table",
+  "start": 438.6,
+  "end": 445.39,
+  "seconds": 6.79,
+  "notes": [],
+  "asset": "shot_075_stock.mp4",
+  "line": "I've watched this region sign big partnerships for most of my career, and I'm proud to see Riyadh at the centre of a deal sheet like this"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "NVIDIA, AMD, AWS, Qualcomm, Microsoft",
+  "start": 445.39,
+  "end": 452.78,
+  "seconds": 7.39,
+  "notes": [],
+  "asset": "65fadca36d436370d3655417.mp4",
+  "line": "HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers working in a data center",
+  "start": 452.78,
+  "end": 458.98,
+  "seconds": 6.2,
+  "notes": [
+   "absorbed a 1.7s visual shot",
+   "absorbed a 2.3s visual shot",
+   "absorbed a 2.3s visual shot",
+   "split: long visual",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "line": "But in my experience, a signed partnership is where the work starts The scorecard I'd watch is simpler"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers working in a data center",
+  "start": 458.98,
+  "end": 465.18,
+  "seconds": 6.2,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
+  ],
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "line": "How many megawatts are switched on? How many approved chips are racked and running? And which paying customers are using them?"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The airline question",
+  "start": 465.18,
+  "end": 470.79,
+  "seconds": 5.61,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "absorbed a 2.4s visual shot",
+   "split: long visual"
+  ],
+  "asset": "c22308e2f042cc37bf6ee159.mp4",
+  "line": "So the next time you see a big gigawatt headline ask the airline question How many planes are flying, and how many seats are sold?"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The airline question",
+  "start": 470.79,
+  "end": 476.4,
+  "seconds": 5.61,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "c22308e2f042cc37bf6ee159.mp4",
+  "line": "Chips are only half the story The other half is models and people"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "stream of small glowing blocks flowing into a neural network, dark blue",
+  "start": 476.4,
+  "end": 481.56,
+  "seconds": 5.16,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "84e1130680314779f8f919b9.mp4",
+  "line": "A model's knowledge comes from tokens: small chunks of text, roughly word pieces"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0fbaf8ce67",
+  "start": 481.56,
+  "end": 484.56,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "f4954bb56f02c40cc8211879.mp4",
+  "line": "The ALLaM 7B preview has seven billion parameters"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "neural network connections animation",
+  "start": 484.56,
+  "end": 488.99,
+  "seconds": 4.43,
+  "notes": [],
+  "asset": "shot_083_stock.mp4",
+  "line": "Parameters are the internal settings a model adjusts while learning"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5.2 trillion tokens | ALLaM 7B training data",
+  "start": 488.99,
+  "end": 492.53,
+  "seconds": 3.54,
+  "notes": [],
+  "asset": "adaa71c8f812fcd481501028.mp4",
+  "line": "It was trained from scratch on 5.2 trillion tokens"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "English and Arabic text on a laptop screen",
+  "start": 492.53,
+  "end": 496.77,
+  "seconds": 4.24,
+  "notes": [],
+  "asset": "shot_085_stock.mp4",
+  "line": "The training ran first on English, then on mixed Arabic and English"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "7cd6885b57",
+  "start": 496.77,
+  "end": 502.25,
+  "seconds": 5.48,
+  "notes": [],
+  "asset": "f76c7edb02458eb36769c6ef.mp4",
+  "line": "In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks",
+  "start": 502.25,
+  "end": 506.43,
+  "seconds": 4.18,
+  "notes": [
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
+  ],
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "line": "It runs on ALLaM 34B and is hosted end to end inside the kingdom"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "experts reviewing AI answers on laptops",
+  "start": 506.43,
+  "end": 512.87,
+  "seconds": 6.44,
+  "notes": [
+   "absorbed a 2.3s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9b4971a8cd524e1a7be73509.mp4",
+  "line": "HUMAIN says more than 600 domain experts helped refine it Aramco has its own industrial model, METABRAIN"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70 billion | parameters, METABRAIN in service",
+  "start": 512.87,
+  "end": 517.8,
+  "seconds": 4.93,
+  "notes": [
+   "absorbed a 0.7s visual shot",
+   "split: long visual"
+  ],
+  "asset": "01d6abea179acba305e92d94.mp4",
+  "line": "In February 2025, Aramco said a 70-billion-parameter"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70 billion | parameters, METABRAIN in service",
+  "start": 517.8,
+  "end": 522.72,
+  "seconds": 4.93,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "01d6abea179acba305e92d94.mp4",
+  "line": "version was in service It said a one-trillion-parameter model was in development Then people"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f3c99b6cc8",
+  "start": 522.72,
+  "end": 529.53,
+  "seconds": 6.81,
+  "notes": [],
+  "asset": "64e0333bfd750dcc42d8f4d7.mp4",
+  "line": "SDAIA's \"One Million Saudis in AI\" programme passed one million citizens trained, the Saudi Press Agency reported"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "fifty-two percent | of trainees were women",
+  "start": 529.53,
+  "end": 532.53,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "6a6b09b20b7517e42555c43d.mp4",
+  "line": "Fifty-two percent were women"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "50 percent | hiring gap in AI roles",
+  "start": 532.53,
+  "end": 540.53,
+  "seconds": 8.0,
+  "notes": [
+   "absorbed a 2.8s visual shot"
+  ],
+  "asset": "594c18b29e1c05d2f1246cc4.mp4",
+  "line": "Yet Saudi Arabia's human resources minister has said AI roles face a 50 percent hiring gap Training at scale and hiring experts are not the same problem"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline aerial at dusk",
+  "start": 540.53,
+  "end": 546.61,
+  "seconds": 6.08,
+  "notes": [],
+  "asset": "shot_094_stock.mp4",
+  "line": "Finally, how Saudi Arabia and the UAE compare using only what the sources compare"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 12 watts | data centre capacity per person, Saudi Arabia",
+  "start": 546.61,
+  "end": 551.48,
+  "seconds": 4.87,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "468e14b6748b2ace9c1df46f.mp4",
+  "line": "The consultancy Alvarez and Marsal estimates about 12 watts of data centre capacity per"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about 12 watts | data centre capacity per person, Saudi Arabia",
+  "start": 551.48,
+  "end": 556.35,
+  "seconds": 4.87,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "468e14b6748b2ace9c1df46f.mp4",
+  "line": "person in Saudi Arabia It puts the UAE and the US at around 50"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction in the desert",
+  "start": 556.35,
+  "end": 559.73,
+  "seconds": 3.38,
+  "notes": [
+   "no stock result; our own library clip «three data centers linked by bridges of light»",
+   "reused from the last render"
+  ],
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
+  "line": "So Saudi capacity is growing from an earlier stage"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "dcd76ba6a4",
+  "start": 559.73,
+  "end": 564.79,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "fb145bab8800040c741e1937.mp4",
+  "line": "By 2030, S&P expects the two countries together to add about two to three gigawatts"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi skyline aerial",
+  "start": 564.79,
+  "end": 571.13,
+  "seconds": 6.34,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "80cfed52590f418a26309727.mp4",
+  "line": "It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about $11 million | per megawatt, UAE build cost",
+  "start": 571.13,
+  "end": 578.15,
+  "seconds": 7.02,
+  "notes": [],
+  "asset": "5a4a804050459e185cf0a8c9.mp4",
+  "line": "The research firm 451 Research puts average build costs at about $11 million per megawatt in the UAE"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "about $13 million | per megawatt, Saudi build cost",
+  "start": 578.15,
+  "end": 581.15,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "9afe62a153bd3e94f467124e.mp4",
+  "line": "In Saudi Arabia, it's about $13 million"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "vast glowing AI campus of server halls in the desert at night, aerial slow dolly",
+  "start": 581.15,
+  "end": 587.23,
+  "seconds": 6.08,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "701357e118dbb355f88e9dcf.mp4",
+  "line": "The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Category A-five",
+  "start": 587.23,
+  "end": 593.51,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "5866acfaff667eb8b57af693.mp4",
+  "line": "And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI chips on a production line",
+  "start": 593.51,
+  "end": 596.51,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "shot_104_stock.mp4",
+  "line": "That is a group with easier access to US chips"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Three things to remember",
+  "start": 596.51,
+  "end": 599.51,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "454ebd3426b50bfac258f24a.mp4",
+  "line": "Three things to remember"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. From strategy to company",
+  "start": 599.51,
+  "end": 605.27,
+  "seconds": 5.76,
+  "notes": [],
+  "asset": "07b2884994f1fea3062775ce.mp4",
+  "line": "One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh skyline at night",
+  "start": 605.27,
+  "end": 611.17,
+  "seconds": 5.9,
+  "notes": [],
+  "asset": "shot_107_stock.mp4",
+  "line": "Since November 2026, it's majority PIF-owned with Aramco holding 49 percent"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Targets versus approvals",
+  "start": 611.17,
+  "end": 619.53,
+  "seconds": 8.36,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "f6d68f512ae063326944f60e.mp4",
+  "line": "Two: the targets are large, up to 3 gigawatts by 2030 according to its owners But announced chips run far ahead of approved ones"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. Models and people",
+  "start": 619.53,
+  "end": 624.43,
+  "seconds": 4.9,
+  "notes": [],
+  "asset": "10c6ff562ecf4bc8a23f6770.mp4",
+  "line": "Three: models like ALLaM and a million trained citizens matter"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "young engineers in a training lab",
+  "start": 624.43,
+  "end": 628.25,
+  "seconds": 3.82,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "73c5ebb1012e8f517499fd38.mp4",
+  "line": "The hiring gap and US export approvals are the things to watch"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "quantum computer close-up, golden light",
+  "start": 628.25,
+  "end": 643.17,
+  "seconds": 14.92,
+  "notes": [
+   "voice-first: no face here",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "b03c9949d6d5cf2543ee677b.mp4",
+  "line": "Next in this series: Sovereign AI, and why Gulf states want their own If this helped, give the video a like, subscribe and tell me in the comments which number you'd track: chips approved, megawatts live, or paying customers"
+ }
+]
