@@ -75,7 +75,7 @@ for attempt in 1 2 3 4 5; do
   # The branch is one root commit, so every push sends the whole tree, and GitHub refuses a pack over 2 GiB
   # (2026-12-01, at 2.18 GB). Drop the oldest top-level previews until it fits: test files first, then by
   # name (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
-  cap=$((1900 * 1000 * 1000))
+  cap=$((1500 * 1000 * 1000))   # well under the limit: a 1.9 GB push hung for two hours (2026-12-01)
   while [ "$(du -cb --exclude=.git . | tail -1 | cut -f1)" -gt "$cap" ]; do
     old=$( (ls -1 chaintest* 2>/dev/null; ls -1 *.mp4 *.mp3 *.m4a 2>/dev/null | sort) | grep -v "^$week[.-]" | head -1 || true)
     [ -n "$old" ] || break
