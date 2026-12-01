@@ -885,7 +885,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **A review named the wrong clips:** stock_used.json times are on the edit's timeline, and the sting after the cold
   open moves the final cut by about 5.5 s. Each render now writes `stock_used.final.json` (final-cut times) and
   `stock_sheet.jpg` (a labelled frame of every stock clip), both in the `<week>-files` preview, so a clip is blocked
-  by id from one look. 92 clips are on the blocklist from this round, each checked by eye first.
+  by id from one look. 51 clips went on the blocklist this round, each checked by eye first.
 - **Keyword traps seen:** "Arabic keyboard close-up" found a grand piano; "neural network animation" a copper lamp;
   "Dubai skyline at dusk" fireworks; "server cabinets" a classroom computer lab; "data center campus" a European
   palace. When a line names a Gulf place, a European old town or a Kyiv square is still picked: `COUNTRIES` only
