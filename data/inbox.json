@@ -1,5 +1,5 @@
 {
- "next": 5,
+ "next": 6,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -62,6 +62,22 @@
    "on": "Microsoft's Multi-Day Outage and Anthropic's Record IPO",
    "n": 4,
    "seen": "2026-11-24",
+   "status": "answered"
+  },
+  "youtube:UgxiBtt2tG0apv70tlB4AaABAg": {
+   "platform": "youtube",
+   "id": "UgxiBtt2tG0apv70tlB4AaABAg",
+   "post": "ofX_vqk9BhA",
+   "author": "@ByteToro",
+   "text": "I watched Gulf cloud take kinetic strikes in March and failover worked exactly as designed. A breach on a US platform isn't scaring anyone who reads architecture docs.",
+   "at": "2026-11-30T18:58:35Z",
+   "likes": 1,
+   "answered": true,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=ofX_vqk9BhA&lc=UgxiBtt2tG0apv70tlB4AaABAg",
+   "on": "Air Force Cloud Hack Reported #Shorts",
+   "n": 5,
+   "seen": "2026-12-01",
    "status": "answered"
   }
  },
