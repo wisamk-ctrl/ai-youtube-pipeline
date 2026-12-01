@@ -228,7 +228,7 @@ So far, that's mostly Abu Dhabi. Dubai plays a different role. [Pause]
 
 [On-Screen Text: Dubai Centre for AI | June 2023]
 
-[Visual: stock Dubai government building exterior]
+[Visual: stock Dubai skyline at night]
 In June 2023, Dubai launched the Dubai Centre for Artificial Intelligence. It sits under the Dubai Future Foundation.
 [Visual: stock government employees in a training workshop]
 It aimed to train 1,000 government employees from more than 30 entities in generative AI. [Pause]
@@ -271,7 +271,7 @@ G42 agreed to run its AI applications on Microsoft's Azure cloud.
 
 [Visual: stock cybersecurity shield animation]
 The deal sits under an Intergovernmental Assurance Agreement with the US and UAE governments.
-[Visual: stock fingerprint security scan animation]
+[Visual: stock data center server racks]
 Microsoft says it covers cybersecurity, export controls, responsible AI, and checks on who the customers are. [Pause]
 
 [On-Screen Text: Microsoft UAE investment 2023–2029: USD 15.2B]

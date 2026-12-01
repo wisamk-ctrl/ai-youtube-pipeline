@@ -1239,7 +1239,11 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         # 2026-11-20): when a search has no unused clip left, the shot gets a generated tech animation.
                         with TIMER.detail("visuals: stock pick (+ late downloads)"):
                             got = fetch_stock(s.payload, stock_dir, used, search[1], w, secs)
-                            for q in ([] if got else broader_queries(s.payload)):
+                            # Looser searches only when the settings allow them (founder 2026-12-01: every visual
+                            # relates to what is said; the broader word pairs brought a statue, a cartoon desk and
+                            # stray letters, so by default a shot with no on-topic clip gets the house shot instead).
+                            broad = v.get("stock", {}).get("broader_search", False)
+                            for q in ([] if got or not broad else broader_queries(s.payload)):
                                 got = fetch_stock(q, stock_dir, used, search[1], w, secs)
                                 if got:
                                     s.notes.append(f"broader search «{q}»")
