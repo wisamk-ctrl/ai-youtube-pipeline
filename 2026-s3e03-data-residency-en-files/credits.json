@@ -48,17 +48,9 @@
     "provider": "pixabay"
   },
   {
-    "query": "hospital medical records system on a monitor",
-    "id": "pixabay_76395",
-    "url": "https://pixabay.com/videos/id-76395/",
-    "author": "lumosajans",
-    "author_url": "https://pixabay.com/users/lumosajans-21698703/",
-    "provider": "pixabay"
-  },
-  {
     "query": "medical researcher working in a laboratory",
-    "id": "pixabay_33883",
-    "url": "https://pixabay.com/videos/id-33883/",
+    "id": "pixabay_33996",
+    "url": "https://pixabay.com/videos/id-33996/",
     "author": "Gam-Ol",
     "author_url": "https://pixabay.com/users/Gam-Ol-2829280/",
     "provider": "pixabay"
@@ -136,14 +128,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "separate data center buildings on a campus",
-    "id": "pixabay_37856",
-    "url": "https://pixabay.com/videos/id-37856/",
-    "author": "PascalBeckmann",
-    "author_url": "https://pixabay.com/users/PascalBeckmann-4116375/",
-    "provider": "pixabay"
-  },
-  {
     "query": "software engineer integrating an AI model in code",
     "id": "pixabay_4733",
     "url": "https://pixabay.com/videos/id-4733/",
@@ -169,10 +153,10 @@
   },
   {
     "query": "abstract technology background animation",
-    "id": "pixabay_72359",
-    "url": "https://pixabay.com/videos/id-72359/",
-    "author": "CreativeWorlds99",
-    "author_url": "https://pixabay.com/users/CreativeWorlds99-20568251/",
+    "id": "pixabay_14556",
+    "url": "https://pixabay.com/videos/id-14556/",
+    "author": "jeremiah7",
+    "author_url": "https://pixabay.com/users/jeremiah7-388072/",
     "provider": "pixabay"
   }
 ]

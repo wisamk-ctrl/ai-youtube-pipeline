@@ -60,22 +60,12 @@
     "final_end": 121.5
   },
   {
-    "shot": 27,
-    "start": 156.2,
-    "end": 161.7,
-    "search": "hospital medical records system on a monitor",
-    "id": "pixabay_76395",
-    "url": "https://pixabay.com/videos/id-76395/",
-    "final_start": 161.2,
-    "final_end": 166.7
-  },
-  {
     "shot": 32,
     "start": 187.6,
     "end": 193.6,
     "search": "medical researcher working in a laboratory",
-    "id": "pixabay_33883",
-    "url": "https://pixabay.com/videos/id-33883/",
+    "id": "pixabay_33996",
+    "url": "https://pixabay.com/videos/id-33996/",
     "final_start": 192.6,
     "final_end": 198.6
   },
@@ -170,16 +160,6 @@
     "final_end": 456.6
   },
   {
-    "shot": 80,
-    "start": 465.9,
-    "end": 468.9,
-    "search": "separate data center buildings on a campus",
-    "id": "pixabay_37856",
-    "url": "https://pixabay.com/videos/id-37856/",
-    "final_start": 470.9,
-    "final_end": 473.9
-  },
-  {
     "shot": 91,
     "start": 528.3,
     "end": 532.6,
@@ -214,8 +194,8 @@
     "start": 713.5,
     "end": 727.6,
     "search": "abstract technology background animation",
-    "id": "pixabay_72359",
-    "url": "https://pixabay.com/videos/id-72359/",
+    "id": "pixabay_14556",
+    "url": "https://pixabay.com/videos/id-14556/",
     "final_start": 718.5,
     "final_end": 732.6
   }

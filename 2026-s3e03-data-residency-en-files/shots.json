@@ -401,8 +401,10 @@
   "start": 156.22,
   "end": 161.68,
   "seconds": 5.46,
-  "notes": [],
-  "asset": "shot_027_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "b7ac9062d978181cca739a4f.mp4",
   "line": "Its Article 13 covers health data linked to health services provided inside the UAE"
  },
  {
@@ -456,7 +458,8 @@
   "end": 187.6,
   "seconds": 8.54,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "02246522a52e8ffe15ebf4a9.mp4",
   "line": "Latham and Watkins, an international law firm reports that a 2021 ministerial decision kept the in-country default but added exemptions"
@@ -481,8 +484,10 @@
   "start": 193.56,
   "end": 197.84,
   "seconds": 4.28,
-  "notes": [],
-  "asset": "shot_033_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0b23893dc7ffe789aa5001b0.mp4",
   "line": "Several still require a copy of the data to stay in the UAE"
  },
  {
@@ -494,7 +499,8 @@
   "end": 204.46,
   "seconds": 6.62,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "243bd0ed5448e29f6f090335.mp4",
   "line": "Now banks The Central Bank of the UAE has an outsourcing regulation, in force since July 2021"
@@ -584,10 +590,9 @@
   "seconds": 4.86,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "asset": "16fadbf635abb8465c635e72.mp4",
   "line": "Supervised financial institutions must keep their main environment for customer data inside Qatar"
  },
  {
@@ -600,10 +605,10 @@
   "seconds": 4.86,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «three data centers linked by bridges of light»",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
+  "asset": "16fadbf635abb8465c635e72.mp4",
   "line": "An environment abroad needs the central bank's explicit approval"
  },
  {
@@ -645,7 +650,8 @@
   "end": 260.9,
   "seconds": 6.46,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "35278f93d597b1e80b42251c.mp4",
   "line": "A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests"
@@ -690,7 +696,8 @@
   "seconds": 7.9,
   "notes": [
    "absorbed a 1.8s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "9447f20c14dc97b51307757b.mp4",
   "line": "Then there is a proposal In October 2026, SDAIA opened a consultation on draft rules It closed on the fifth of November"
@@ -814,7 +821,8 @@
   "end": 327.64,
   "seconds": 5.4,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "9ccddb6052eb6b3c70cd0c89.mp4",
   "line": "Inference residency means the model's GPU work on that content also runs only in that region"
@@ -854,7 +862,8 @@
   "end": 346.54,
   "seconds": 4.58,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "ee68cec934dbde0a64d07c60.mp4",
   "line": "Inference residency means the reading happens in the same building as the vault"
@@ -1135,9 +1144,10 @@
   "end": 465.88,
   "seconds": 3.06,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
   ],
-  "asset": "79565850053bb32939c96fee.mp4",
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "A cloud region is a cluster of data centres in one area"
  },
  {
@@ -1148,8 +1158,11 @@
   "start": 465.88,
   "end": 468.9,
   "seconds": 3.02,
-  "notes": [],
-  "asset": "shot_080_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «three data centers linked by bridges of light»",
+   "reused from the last render"
+  ],
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
   "line": "An availability zone is a separate site inside it"
  },
  {
