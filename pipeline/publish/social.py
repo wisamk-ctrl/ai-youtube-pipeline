@@ -205,6 +205,8 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
             **({"cover": cover, "cover_url": asset_url(cover)} if cover else {}),
+            **({"cover_jpg": Path(cover).stem + ".jpg", "cover_jpg_url": asset_url(Path(cover).stem + ".jpg")}
+               if cover else {}),          # Instagram takes a JPEG only (scripts/social.py makes it)
             "approved": not s.get("require_approval", True),
             "captions": {p: caption(sh, cfg, lang, p, credits, extra) for p in platforms},
             "posts": {p: {"status": "queued"} for p in platforms},
@@ -229,12 +231,21 @@ class Instagram:
     def user_id(self) -> str:
         return str(self._get("me", fields="user_id,username")["user_id"])
 
-    def post_reel(self, video_url: str, text: str, wait_s: int = 600) -> str:
+    def post_reel(self, video_url: str, text: str, wait_s: int = 600, cover_url: str = "") -> str:
         """A Reel from a public video URL: create the container, wait until Instagram has fetched and processed
-        it, publish. Returns the media id."""
+        it, publish. Returns the media id. `cover_url`: a public JPEG for the Reel's cover; if Instagram refuses
+        it the Reel goes out without (the container is not yet a post), and `self.cover` says which."""
         uid = self.user_id()
-        cid = self._post(f"{uid}/media", media_type="REELS", video_url=video_url, caption=text,
-                         share_to_feed="true")["id"]
+        base = dict(media_type="REELS", video_url=video_url, caption=text, share_to_feed="true")
+        self.cover = "set" if cover_url else "no cover"
+        try:
+            cid = self._post(f"{uid}/media", **base, **({"cover_url": cover_url} if cover_url else {}))["id"]
+        except RuntimeError as exc:
+            if not cover_url:
+                raise
+            self.cover = f"refused: {exc}"[:200]
+            log.warning("Instagram cover refused, posting without it: %s", exc)
+            cid = self._post(f"{uid}/media", **base)["id"]
         waited = 0
         while True:
             st = self._get(str(cid), fields="status_code,status").get("status_code")
@@ -360,11 +371,27 @@ class LinkedIn:
         r = self.http.get(f"{LI}/v2/userinfo", headers={"Authorization": f"Bearer {self.token}"}, timeout=30)
         return f"urn:li:person:{_ok(r, 'LinkedIn')['sub']}"
 
-    def post_video(self, path: Path, text: str, title: str, wait_s: int = 600) -> dict[str, Any]:
+    def post_video(self, path: Path, text: str, title: str, wait_s: int = 600, cover: Path | None = None) -> dict[str, Any]:
+        """`cover`: an image sent as the video's thumbnail before the upload is finished (LinkedIn's Videos API).
+        A refused cover never stops the post; the answer's `cover` says how it went."""
         owner, size = self.author(), path.stat().st_size
+        has_cover = bool(cover and cover.exists())
         init = _ok(self.http.post(f"{LI}/rest/videos?action=initializeUpload", timeout=60, headers=self._h(), json={
             "initializeUploadRequest": {"owner": owner, "fileSizeBytes": size,
-                                        "uploadCaptions": False, "uploadThumbnail": False}}), "LinkedIn")["value"]
+                                        "uploadCaptions": False, "uploadThumbnail": has_cover}}), "LinkedIn")["value"]
+        sent = ""
+        if has_cover:
+            try:
+                if not init.get("thumbnailUploadUrl"):
+                    raise RuntimeError("no thumbnail upload address came back")
+                r = self.http.put(init["thumbnailUploadUrl"], data=cover.read_bytes(), timeout=120,
+                                  headers={"media-type-family": "STILLIMAGE", "Content-Type": "application/octet-stream"})
+                if r.status_code not in (200, 201):
+                    raise RuntimeError(f"HTTP {r.status_code}")
+                sent = "set"
+            except Exception as exc:  # noqa: BLE001 — the video matters more than its cover
+                sent = f"refused: {exc}"[:200]
+                log.warning("LinkedIn cover not set: %s", exc)
         etags = []
         with open(path, "rb") as f:
             for part in init["uploadInstructions"]:
@@ -396,7 +423,8 @@ class LinkedIn:
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False})
         _ok(r, "LinkedIn post")
         post = r.headers.get("x-restli-id") or r.headers.get("X-RestLi-Id") or ""
-        return {"post": post, "url": f"https://www.linkedin.com/feed/update/{post}" if post else ""}
+        return {"post": post, "url": f"https://www.linkedin.com/feed/update/{post}" if post else "",
+                **({"cover": sent} if sent else {})}
 
 
 def _ok(r, who: str) -> dict[str, Any]:
@@ -577,11 +605,21 @@ class Composio:
             raise Unconfirmed(f"Composio {what}: published without an id back; check it by hand", ref=ref)
         return d
 
-    def post(self, service: str, text: str, video_url: str = "", link: str = "") -> dict[str, Any]:
-        """A Reel from a public video URL, or (Facebook) a post with a link."""
+    def post(self, service: str, text: str, video_url: str = "", link: str = "", cover_url: str = "") -> dict[str, Any]:
+        """A Reel from a public video URL, or (Facebook) a post with a link. `cover_url` (Instagram): a public
+        JPEG; refused, the Reel still goes out, since the container is not yet a post."""
         if service == "instagram":
-            cid = str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", ig_user_id="me", video_url=video_url, caption=text,
-                                media_type="REELS", share_to_feed=True)["id"])
+            base = dict(ig_user_id="me", video_url=video_url, caption=text, media_type="REELS", share_to_feed=True)
+            cover = "set"
+            try:
+                cid = str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", **base,
+                                    **({"cover_url": cover_url} if cover_url else {}))["id"])
+            except RuntimeError as exc:
+                if not cover_url:
+                    raise
+                cover = f"refused: {exc}"[:200]
+                log.warning("Instagram cover refused through Composio, posting without it: %s", exc)
+                cid = str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", **base)["id"])
             mid = str(self._sent("instagram", cid, "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", ig_user_id="me",
                                  creation_id=cid, max_wait_seconds=300)["id"])
             try:
@@ -589,7 +627,7 @@ class Composio:
             except Exception as exc:  # noqa: BLE001 — it is posted; the address is a nicety
                 log.info("Instagram permalink not read: %s", exc)
                 url = ""
-            return {"media_id": mid, "url": url, "via": "composio"}
+            return {"media_id": mid, "url": url, "via": "composio", **({"cover": cover} if cover_url else {})}
         page = self.page_id()
         if video_url:
             d = self._sent("facebook", "", "FACEBOOK_PUBLISH_PAGE_REEL", page_id=page, file_url=video_url,
@@ -614,6 +652,8 @@ def relay() -> "Composio | Buffer | None":
 def relay_poster(service: str, via: "Composio | Buffer"):
     def post(e: dict[str, Any], _local: Path) -> dict[str, Any]:
         text = e["captions"].get(service) or e["captions"].get("instagram") or e.get("title", "")
+        if service == "instagram" and isinstance(via, Composio) and e.get("cover_jpg_url"):
+            return via.post(service, text, video_url=e["url"], cover_url=e["cover_jpg_url"])
         return via.post(service, text, video_url=e["url"])
     return post
 
@@ -704,7 +744,8 @@ def instagram_poster(cfg: dict[str, Any]):
     ig = Instagram(token, cfg.get("social", {}).get("instagram_api_version", "v23.0"))
 
     def post(e: dict[str, Any], _local: Path) -> dict[str, Any]:
-        return {"media_id": ig.post_reel(e["url"], e["captions"]["instagram"])}
+        mid = ig.post_reel(e["url"], e["captions"]["instagram"], cover_url=e.get("cover_jpg_url", ""))
+        return {"media_id": mid, **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
     return post
 
 
@@ -761,7 +802,8 @@ def linkedin_poster(cfg: dict[str, Any]):
     li = LinkedIn(os.environ["LINKEDIN_TOKEN"], str(cfg.get("social", {}).get("linkedin_version", "202610")))
 
     def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
-        return li.post_video(local, e["captions"]["linkedin"], e.get("title") or e["file"])
+        cover = next((p for p in (local.with_name(e.get(k) or "-") for k in ("cover_jpg", "cover")) if p.is_file()), None)
+        return li.post_video(local, e["captions"]["linkedin"], e.get("title") or e["file"], cover=cover)
     return post
 
 

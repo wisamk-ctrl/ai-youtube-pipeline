@@ -62,6 +62,14 @@ def plan(week: str, replan: bool = False) -> None:
             art = out / "shorts" / entry["cover"]
             art.write_bytes((out / "shorts" / sh["cover"]).read_bytes())
             files.append(str(art))
+            jpg = out / "shorts" / entry["cover_jpg"]   # Instagram takes a JPEG only
+            made = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(art), "-q:v", "2", str(jpg)],
+                                  capture_output=True, text=True)
+            if made.returncode == 0 and jpg.exists():
+                files.append(str(jpg))
+            else:                                       # no JPEG: say so and queue the Short without one
+                print(f"cover JPEG not made for {entry['id']}: {made.stderr.strip()[-200:]}")
+                entry.pop("cover_jpg", None), entry.pop("cover_jpg_url", None)
     try:
         gh("release", "view", tag, "--repo", repo())
     except RuntimeError:
@@ -84,12 +92,13 @@ def post(only: str | None) -> int:
         if not dest.exists():
             tag = f"social-{e['week']}"
             gh("release", "download", tag, "--repo", repo(), "--pattern", e["file"], "--dir", str(work), "--clobber")
-        if e.get("cover") and not (work / e["cover"]).exists():
-            try:      # a missing cover must not hold back the Short
-                gh("release", "download", f"social-{e['week']}", "--repo", repo(), "--pattern", e["cover"],
-                   "--dir", str(work), "--clobber")
-            except RuntimeError as exc:
-                print(f"cover not fetched for {e['id']}: {exc}")
+        for name in (e.get("cover"), e.get("cover_jpg")):
+            if name and not (work / name).exists():
+                try:      # a missing cover must not hold back the Short
+                    gh("release", "download", f"social-{e['week']}", "--repo", repo(), "--pattern", name,
+                       "--dir", str(work), "--clobber")
+                except RuntimeError as exc:
+                    print(f"cover not fetched for {e['id']}: {exc}")
         return dest
     lines = social.post_due(queue, cfg, fetch, social.posters(cfg), only=only)
     social.save_queue(QUEUE, queue)
