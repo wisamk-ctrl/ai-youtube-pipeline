@@ -1,0 +1,2 @@
+15000  (number card, spoken in its line)
+4.5  (number card, spoken in its line)

@@ -1,0 +1,12 @@
+title: Google DeepMind Opens CellGemma
+end_text: More on this in Sunday's episode
+question: Would Gulf research teams trust an open model like this?
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Google DeepMind has released CellGemma, an open AI model that predicts how
+  human cells respond to drugs, cytokines and CRISPR edits. It has 4.5 billion effective
+  parameters, runs on one workstation GPU, and its weights are on Hugging Face under
+  Apache 2.0. The preprint shows a small lab test where the top-ranked drug, NVP-BHG712,
+  boosted CAR T killing of thyroid cancer cells, while not every ranked drug worked.
+  For Gulf research institutions building life-science AI capacity, a free model that
+  runs on a single GPU lowers the barrier to experimentation.
+drafted: automatically
