@@ -222,8 +222,10 @@
   "start": 90.62,
   "end": 94.02,
   "seconds": 3.4,
-  "notes": [],
-  "asset": "shot_016_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e9862a3880875c7b7f34b8ff.mp4",
   "line": "OpenAI says Premium gives five times more usage"
  },
  {
@@ -288,7 +290,8 @@
   "end": 115.72,
   "seconds": 3.82,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "326465b8d9f564cd1333f0bd.mp4",
   "line": "For us in the Gulf, remember these are US list prices"
@@ -433,8 +436,10 @@
   "start": 169.34,
   "end": 177.4,
   "seconds": 8.06,
-  "notes": [],
-  "asset": "shot_031_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "61c6f19559bf78a619009c8c.mp4",
   "line": "Most companies do not buy them; they rent them in the cloud, meaning from a provider's data centres Here is why that fuel budget is hard to plan"
  },
  {
@@ -528,7 +533,8 @@
   "end": 211.78,
   "seconds": 8.7,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "eab68c7a10f571ca271ce7b5.mp4",
   "line": "Techstrong linked the rise to an ongoing shortage of advanced chips So cloud GPU prices move in both directions Fuel, not a fixed price"
@@ -608,7 +614,8 @@
   "end": 240.88,
   "seconds": 3.36,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "77d5afc9bbe3c336f6a9af0a.mp4",
   "line": "That means cloud services kept under national control"
@@ -639,7 +646,8 @@
   "seconds": 4.65,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «data center corridor, blue light»"
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
   ],
   "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "Gartner revises its forecast often Its September 2026 edition covers spending for 2026"
@@ -677,7 +685,8 @@
   "end": 264.22,
   "seconds": 5.9,
   "notes": [
-   "no stock result; our own library clip «server hall with one dark row of racks»"
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
   ],
   "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "IDC expects capacity to catch up with demand around 2029 It says that should bring costs down"
@@ -794,7 +803,8 @@
   "end": 305.56,
   "seconds": 5.68,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "e63430781448ef1a6bafb5b8.mp4",
   "line": "In early 2025, Gartner made a prediction about AI projects without AI-ready data"
@@ -834,7 +844,8 @@
   "end": 321.0,
   "seconds": 5.14,
   "notes": [
-   "no stock result; our own library clip «digital payment animation, glowing cards and network»"
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
+   "reused from the last render"
   ],
   "asset": "94656b04db01ce0d1728dcd0.mp4",
   "line": "In our fleet, data is the road network Without roads, the car goes nowhere"
@@ -905,7 +916,8 @@
   "end": 345.5,
   "seconds": 3.26,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c48be1a08fb5f4248e222d62.mp4",
   "line": "Then insurance: security and compliance"
@@ -1036,7 +1048,8 @@
   "end": 403.14,
   "seconds": 4.96,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "bc0cc20b7f3f140a3f721c37.mp4",
   "line": "Prompt injection means hiding instructions in text to trick an AI into misbehaving"
@@ -1076,7 +1089,8 @@
   "end": 415.8,
   "seconds": 3.32,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c8a8cd5b558e586161a64db4.mp4",
   "line": "Now the line that takes the most effort: the drivers"
@@ -1120,7 +1134,8 @@
   "seconds": 6.24,
   "notes": [
    "after a card: house animation",
-   "house shot; our own library clip «coins falling, dark background, animation»"
+   "house shot; our own library clip «coins falling, dark background, animation»",
+   "reused from the last render"
   ],
   "asset": "24d2c24b04be9607dad04f4f.mp4",
   "line": "About 10 per cent of the effort goes on algorithms the AI itself About 20 per cent goes on data and technology"
@@ -1342,7 +1357,8 @@
   "end": 522.26,
   "seconds": 5.06,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "6f404c1b5ebe1e9dbc0a48c9.mp4",
   "line": "What I have seen is that the proposals that last are the ones with a training and process-change line"
@@ -1355,8 +1371,10 @@
   "start": 522.26,
   "end": 526.44,
   "seconds": 4.18,
-  "notes": [],
-  "asset": "shot_099_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "af708e1c17b82808c396943c.mp4",
   "line": "They also name who will own the new way of working once the consultants leave"
  },
  {
@@ -1466,7 +1484,8 @@
   "end": 566.2,
   "seconds": 3.74,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "6e7d29f4fd597d430782df71.mp4",
   "line": "In January 2026, Gartner also looked ahead to 2030"
@@ -1507,7 +1526,8 @@
   "end": 583.58,
   "seconds": 8.06,
   "notes": [
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»"
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
   ],
   "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "Its reasons include rising data-centre costs and vendors moving \"from subsidized growth to profitability.\" And the returns?"
@@ -1641,8 +1661,10 @@
   "start": 629.58,
   "end": 636.66,
   "seconds": 7.08,
-  "notes": [],
-  "asset": "shot_120_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "64c726e07d2af1ae9a5c5941.mp4",
   "line": "In our region, the spending keeps growing IDC says AI spending in the Middle East, Türkiye"
  },
  {
