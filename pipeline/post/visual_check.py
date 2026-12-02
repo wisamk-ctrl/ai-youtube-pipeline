@@ -162,6 +162,12 @@ def sheet(frames: dict[int, Path], dest: Path, cols: int = 6) -> None:
         log.warning("Visual check: contact sheet not made (%s)", (r.stderr or "").strip()[:200])
 
 
+def _system(text: str) -> list[dict[str, Any]]:
+    """The long instructions as a cacheable block (founder 2026-12-02, cost): identical on every call of a run.
+    The API only caches a prefix above the model's minimum length; below it this costs nothing extra."""
+    return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
+
+
 def _image(path: Path) -> dict[str, Any]:
     return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
                                         "data": base64.standard_b64encode(path.read_bytes()).decode("ascii")}}
@@ -170,6 +176,50 @@ def _image(path: Path) -> dict[str, Any]:
 def _note(r: dict[str, Any]) -> str:
     return (f"Shot {r['n']} ({r['kind'] or r['mode']}), {r['seconds']:.1f} s. "
             f"Asked for: {r['payload'] or 'the presenter'}. Line: {r['line'] or '(no words)'}")
+
+
+SKIP_MODES = ("face",)        # the presenter: always fine (BRIEF)
+
+
+def looked_at(r: dict[str, Any]) -> bool:
+    """Only footage and pictures go to the model; the presenter and the show's own cards cannot be the wrong
+    picture (founder 2026-12-02, cost). Their one risk, the wrong script on a card, is checked in code."""
+    return r["mode"] not in SKIP_MODES and r["kind"] not in CARDS
+
+
+_ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+
+
+def card_language(recs: list[dict[str, Any]], lang: str) -> list[dict[str, Any]]:
+    """A card of the English edition with Arabic script on it (the W48 fault), found in code."""
+    if lang != "en":
+        return []
+    return [{"n": r["n"], "problem": "wrong_language", "why": f"Arabic on an English card: {r['payload'][:80]}",
+             "severity": "major", "confidence": 1.0, "seen": r["payload"][:80], "checked_twice": True}
+            for r in recs if r["kind"] in CARDS and _ARABIC.search(str(r["payload"] or ""))]
+
+
+def fingerprint(path: Path) -> str:
+    """A 16x16 grey thumbnail as hex: the same picture after a re-encode gives the same print, a new one does not."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "scale=16:16,format=gray", "-f", "rawvideo", "-"],
+                       capture_output=True)
+    px = r.stdout or path.read_bytes()
+    avg = sum(px) / max(len(px), 1)
+    return hex(int("".join("1" if b > avg else "0" for b in px[:256]) or "0", 2))
+
+
+def _key(r: dict[str, Any], lang: str, print_: str) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps([lang, r["kind"], r["payload"], r["line"], print_]).encode()).hexdigest()[:24]
+
+
+def _verdicts() -> tuple[Path, dict[str, Any]]:
+    from pipeline.post.visual_assets import media_cache
+    f = media_cache("visual_verdicts") / "verdicts.json"
+    try:
+        return f, json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except ValueError:
+        return f, {}
 
 
 def no_photo_found(recs: list[dict[str, Any]], n: int) -> bool:
@@ -203,7 +253,7 @@ def find(recs: list[dict[str, Any]], frames: dict[int, Path], client: Any, model
         content.append({"type": "text", "text": f"Report on these {len(group)} shots."})
         asked = {r["n"] for r in group}
         try:
-            resp = client.messages.parse(model=model, max_tokens=16000, system=system,
+            resp = client.messages.parse(model=model, max_tokens=16000, system=_system(system),
                                          messages=[{"role": "user", "content": content}],
                                          output_config={"effort": "medium"}, output_format=Findings)
         except Exception as exc:  # noqa: BLE001  an outage must not sink the edit: these shots are unchecked
@@ -231,29 +281,35 @@ def find(recs: list[dict[str, Any]], frames: dict[int, Path], client: Any, model
 
 
 def verify(doubts: list[Finding], recs: list[dict[str, Any]], frames: dict[int, Path], client: Any, model: str,
-           lang: str, workers: int = 1) -> list[dict[str, Any]]:
+           lang: str, workers: int = 1, confirm_model: str = "") -> list[dict[str, Any]]:
     """The doubts that stand after a second, sceptical look. If the second look fails, the doubt stands
     (marked as not checked twice): a flag is never dropped by an outage."""
     system = BRIEF.format(language=LANG.get(lang, lang), task=VERIFY)
     by = {r["n"]: r for r in recs}
 
-    def one(f: Finding) -> dict[str, Any] | None:
-        r, twice, stands, reason = by[f.shot], True, True, f.why
+    def ask(f: Finding, r: dict[str, Any], m: str) -> tuple[bool, str, bool]:
+        """(stands, reason, answered) from one sceptical look by model `m`."""
         try:
             resp = client.messages.parse(
-                model=model, max_tokens=8000, system=system, output_config={"effort": "high"}, output_format=Verdict,
+                model=m, max_tokens=8000, system=_system(system), output_config={"effort": "high"}, output_format=Verdict,
                 messages=[{"role": "user", "content": [
                     {"type": "text", "text": _note(r)}, _image(frames[f.shot]),
                     {"type": "text", "text": f"The first reviewer saw: {f.seen} They flagged `{f.problem}` "
                                              f"({NAMES.get(f.problem, f.problem)}): {f.why} Does the flag stand?"}]}])
-            usage.record("visual_verify", model, getattr(resp, "usage", None))
+            usage.record("visual_verify", m, getattr(resp, "usage", None))
             if resp.stop_reason == "end_turn" and resp.parsed_output is not None:
-                stands, reason = resp.parsed_output.stands, resp.parsed_output.reason or f.why
-            else:
-                twice = False
+                return resp.parsed_output.stands, resp.parsed_output.reason or f.why, True
         except Exception as exc:  # noqa: BLE001
             log.warning("Visual check: verifier failed on shot %d: %s", f.shot, str(exc)[:300])
-            twice = False
+        return True, f.why, False
+
+    def one(f: Finding) -> dict[str, Any] | None:
+        r = by[f.shot]
+        stands, reason, twice = ask(f, r, model)
+        # founder 2026-12-02 (cost): the cheaper model takes the second look; the strongest model only confirms a
+        # MAJOR flag that would hold a Short.
+        if stands and twice and f.severity == "major" and confirm_model and confirm_model != model:
+            stands, reason, twice = ask(f, r, confirm_model)
         if not stands:
             return None
         return {"n": f.shot, "problem": f.problem, "why": reason, "severity": f.severity,
@@ -367,15 +423,24 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
                   sting: tuple[float, float] | None = None, exact: bool = True) -> dict[str, Any]:
     vcfg = cfg.get("visual_check", {})
     flags = too_short(recs, float(cfg.get("visuals", {}).get("min_shot_seconds", 3.0))) if exact else []
+    flags += card_language(recs, lang)
+    width = int(vcfg.get("frame_width", 640))
     fdir = out / "frames"
     fdir.mkdir(parents=True, exist_ok=True)
     frames: dict[int, Path] = {}
     for n, t in frame_times(recs, sting):
         dest = fdir / f"shot_{n:03d}.jpg"
-        if grab(video, t, dest):
+        if grab(video, t, dest, width=width):
             frames[n] = dest
     sheet(frames, out / "contact_sheet.jpg")
-    res: dict[str, Any] = {"ran": False, "why": "", "shots": len(recs), "flags": flags, "unchecked": []}
+    res: dict[str, Any] = {"ran": False, "why": "", "shots": len(recs), "flags": flags, "unchecked": [], "reused": 0}
+    # Founder 2026-12-02 (cost): only footage and pictures are looked at, and a shot whose picture and line have not
+    # changed since its last check keeps that verdict.
+    store, seen = _verdicts()
+    keys = {r["n"]: _key(r, lang, fingerprint(frames[r["n"]])) for r in recs if looked_at(r) and r["n"] in frames}
+    reused = {n for n, k in keys.items() if k in seen}
+    res["reused"] = len(reused)
+    fresh = [r for r in recs if looked_at(r) and r["n"] not in reused]
     if client is None:
         res["why"] = "no ANTHROPIC_API_KEY in this run"
     elif not frames:
@@ -383,12 +448,23 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
     else:
         s = cfg.get("scripting", {})
         finder = vcfg.get("finder_model") or s.get("aux_model") or s["model"]
-        verifier = vcfg.get("verifier_model") or s["model"]
+        verifier = vcfg.get("verifier_model") or s.get("aux_model") or s["model"]   # Sonnet (cost, 2026-12-02)
+        confirm = vcfg.get("confirm_model") or s["model"]                               # Opus, major flags only
         workers = int(vcfg.get("workers", 4))
-        doubts, unchecked = find(recs, frames, client, finder, lang, batch=int(vcfg.get("batch", 8)), workers=workers)
+        doubts, unchecked = find(fresh, frames, client, finder, lang, batch=int(vcfg.get("batch", 16)), workers=workers) \
+            if fresh else ([], [])
         doubts = [d for d in doubts if not (d.problem == "not_the_subject" and no_photo_found(recs, d.shot))]
-        res.update(ran=len(unchecked) < len(recs), unchecked=unchecked, doubted=len(doubts),
-                   flags=flags + verify(doubts, recs, frames, client, verifier, lang, workers=workers))
+        new = verify(doubts, recs, frames, client, verifier, lang, workers=workers, confirm_model=confirm)
+        prior = [dict(seen[keys[n]], n=n) for n in sorted(reused) if seen.get(keys[n])]
+        res.update(ran=not fresh or len(unchecked) < len(fresh), unchecked=unchecked, doubted=len(doubts), flags=flags + prior + new)
+        for r in fresh:                               # remember what was looked at, for the next render
+            if r["n"] in keys and r["n"] not in unchecked:
+                hit = next((x for x in new if x["n"] == r["n"]), None)
+                seen[keys[r["n"]]] = {k: v for k, v in hit.items() if k != "n"} if hit else None
+        try:
+            store.write_text(json.dumps(seen), encoding="utf-8")
+        except OSError as exc:
+            log.warning("Visual check: verdicts not kept (%s)", exc)
         if not res["ran"]:
             res["why"] = "the model answered for no shot (outage or refusal)"
     (out / "visual_check.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

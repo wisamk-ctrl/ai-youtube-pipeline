@@ -605,5 +605,7 @@ visual_check:
   enabled: true
   finder_model: ""
   verifier_model: ""
-  batch: 8                    # frames per finder request
+  batch: 16                   # frames per finder request: one request per Short (founder 2026-12-02, cost; was 8)
+  frame_width: 640            # frame size sent to the model (was 960); a re-render reuses verdicts of unchanged shots
+  confirm_model: ""           # "" = scripting.model (Opus): confirms only a MAJOR flag; the second look itself runs on aux_model (Sonnet)
   workers: 4                  # requests at once (the check adds minutes, not tens of minutes, to the edit)
