@@ -8,7 +8,8 @@
   "end": 4.06,
   "seconds": 4.06,
   "notes": [
-   "no checked photo; house network animation"
+   "no checked photo; house network animation",
+   "reused from the last render"
   ],
   "asset": "361700242179c3a21a0ec697.mp4",
   "line": "Google DeepMind just released CellGemma, an open AI model"
@@ -56,29 +57,25 @@
  {
   "n": 5,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "GPU server racks close-up, violet and gold",
+  "kind": "title",
+  "payload": "Lab test: not every ranked drug worked",
   "start": 19.34,
   "end": 22.37,
   "seconds": 3.03,
-  "notes": [
-   "our own generated clip"
-  ],
-  "asset": "shot_004_stock.mp4",
+  "notes": [],
+  "asset": "32fa6808f728d89fbce7e866.mp4",
   "line": "But the preprint shows not every ranked drug worked"
  },
  {
   "n": 6,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "data center corridor, blue light",
+  "kind": "title",
+  "payload": "Top-ranked drug boosted CAR T cell killing",
   "start": 22.37,
   "end": 28.52,
   "seconds": 6.15,
-  "notes": [
-   "our own generated clip"
-  ],
-  "asset": "shot_005_stock.mp4",
+  "notes": [],
+  "asset": "876a2fd1e64aada50de3c450.mp4",
   "line": "Top-ranked drug NVP-BHG712 boosted CAR T killing of thyroid cancer cells"
  },
  {
