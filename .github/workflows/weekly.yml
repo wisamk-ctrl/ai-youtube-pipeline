@@ -389,12 +389,14 @@ jobs:
         run: |
           D="$HOME/apt-debs-chromium"
           date -u +"%T system packages"
-          if [ -e "$D/none" ] || { ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq --no-download --no-install-recommends "$D"/*.deb; }; then
+          # dpkg, as for ffmpeg above: apt asks the mirror even with the set on disk (run 46974143106)
+          if [ -e "$D/none" ] || { ls "$D"/*.deb >/dev/null 2>&1 && sudo dpkg -i "$D"/*.deb >/dev/null 2>"$RUNNER_TEMP/dpkg-chromium.err"; }; then
             date -u +"%T Chromium's system packages from the cached packages"
           else
             # The packages Playwright would install, as it lists them itself: "Missing system dependencies (n):" and
             # one name on each line after it, or "All system dependencies are installed." (run 46950796044 read an
             # older wording, found nothing and installed the slow way).
+            tail -n 15 "$RUNNER_TEMP/dpkg-chromium.err" 2>/dev/null || true
             OUT=$(python -m playwright install-deps --dry-run chromium 2>&1 || true)
             PK=$(printf '%s\n' "$OUT" | sed -n 's/^  \([a-z0-9][a-z0-9.+:-]*\)$/\1/p' | tr '\n' ' ')
             if printf '%s\n' "$OUT" | grep -q "All system dependencies are installed"; then
