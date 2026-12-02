@@ -1107,7 +1107,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             return made(cached(("house-network", seed), need, frames, network, (n, s, secs, dest)))
         # A library clip only where it fits the line (founder 2026-12-01: every visual relates to what is said):
         # taken in file order, the boardroom with a desk bell went under a Dubai cafe line and coins under Arabic.
-        fits = [c for c in lib_left if relevance(s.payload, c[0]) is not None]
+        # A deliberate house shot (kind motion, "house animation") names no subject, so no library clip fits it: it
+        # once matched "coins falling, dark background, animation" on the word "animation" and put that clip (a desk
+        # bell in a hall) over the s3e03 sign-off (2026-12-02).
+        fits = [] if s.kind == "motion" else [c for c in lib_left if relevance(s.payload, c[0]) is not None]
         while fits:
             key, url = fits.pop(0)
             lib_left.remove((key, url))

@@ -183,3 +183,24 @@ def test_a_house_shot_takes_only_a_library_clip_that_fits_the_line(tmp_path, mon
     visual_assets.build(shots, [], cfg, tmp_path)
     assert "empty boardroom table, dark blue light" not in tried
     assert tried == ["data center server racks"]
+
+
+@needs_tools
+def test_a_deliberate_house_shot_takes_no_library_clip(tmp_path, monkeypatch):
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: [("coins falling, dark background, animation", "https://x/c.mp4")])
+    tried = []
+    real_own = visual_assets.own_clip
+
+    def own(payload, table, cache):
+        if payload.startswith("coins"):
+            tried.append(payload)
+            return None
+        return real_own(payload, table, cache)
+    monkeypatch.setattr(visual_assets, "own_clip", own)
+    cfg = {"visuals": {"width": 320, "height": 180, "fps": 25}}
+    shots = [visuals.Shot("face", "", "", 0, 2), visuals.Shot("visual", "motion", "house animation", 2, 4),
+             visuals.Shot("visual", "motion", "house animation", 4, 6)]
+    visual_assets.build(shots, [], cfg, tmp_path)
+    assert tried == []
