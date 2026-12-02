@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-02 19:42 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) NVIDIA's Jensen Huang reportedly admits chips were diverted to China.  ← The Times of India (45f27f1043)
+- (2) The Times of India says he said it in a closed-door congressional interview.  ← The Times of India (45f27f1043)
+- (3) That interview reportedly lasted nearly 12 hours.  ← The Times of India (45f27f1043)
+- (4) Representative Gregory Meeks says it marks a shift from earlier denials.  ← The Times of India (45f27f1043)
+- (5) Huang reportedly did not plead the Fifth, but often could not recall details.  ← The Times of India (45f27f1043)
+- (6) Congress now wants testimony from Trump administration officials and NVIDIA board members.  ← The Times of India (45f27f1043)
+- (7) Will this slow AI chip deliveries to the Gulf?  ← regional line, no facts
