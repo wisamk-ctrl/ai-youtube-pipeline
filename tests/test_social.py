@@ -624,3 +624,97 @@ def test_the_channel_asks_the_question_as_the_first_comment_and_a_failure_never_
     assert yt.sent[0]["snippet"]["topLevelComment"]["snippet"]["textOriginal"].startswith("Yes or no?")
     assert social.ask_first(FakeYT(), "vid", {}) == ""
     assert social.ask_first(FakeYT(fail=True), "vid", {"question": "Yes or no?"}) == ""
+
+
+# ── Covers on the other platforms (founder 2026-12-02) ──────────────────────────
+def test_instagram_reel_carries_its_cover():
+    http = FakeHttp({("GET", "/me"): {"user_id": "17841"}, ("POST", "/17841/media_publish"): {"id": "M1"},
+                     ("POST", "/17841/media"): {"id": "C1"}, ("GET", "/C1"): [{"status_code": "FINISHED"}]})
+    ig = social.Instagram("tok", http=http, sleep=lambda s: None)
+    assert ig.post_reel("https://x/v.mp4", "caption", cover_url="https://x/c.jpg") == "M1"
+    media = next(kw for m, u, kw in http.calls if u.endswith("/17841/media"))
+    assert media["data"]["cover_url"] == "https://x/c.jpg" and ig.cover == "set"
+
+
+def test_instagram_refusing_the_cover_still_posts_the_reel_and_says_so():
+    class Picky(FakeHttp):
+        def post(self, url, **kw):
+            if "cover_url" in kw.get("data", {}):
+                self.calls.append(("POST", url, kw))
+                return Resp({"error": {"message": "bad cover"}}, 400)
+            return super().post(url, **kw)
+    http = Picky({("GET", "/me"): {"user_id": "17841"}, ("POST", "/17841/media_publish"): {"id": "M1"},
+                  ("POST", "/17841/media"): {"id": "C1"}, ("GET", "/C1"): [{"status_code": "FINISHED"}]})
+    ig = social.Instagram("tok", http=http, sleep=lambda s: None)
+    assert ig.post_reel("https://x/v.mp4", "caption", cover_url="https://x/c.jpg") == "M1"
+    tries = [kw["data"] for m, u, kw in http.calls if u.endswith("/17841/media")]
+    assert "cover_url" in tries[0] and "cover_url" not in tries[1] and ig.cover.startswith("refused:")
+
+
+def test_composio_instagram_reel_carries_its_cover():
+    cp, http = _composio(_done({"id": "c1"}), _done({"id": "m1"}), _done({"id": "m1", "permalink": "https://i/X"}))
+    res = cp.post("instagram", "Caption", video_url="https://e/a.mp4", cover_url="https://e/c.jpg")
+    assert _call(http, 0)[1]["cover_url"] == "https://e/c.jpg" and res["cover"] == "set"
+
+
+def test_composio_refusing_the_cover_still_posts_the_reel_and_says_so():
+    cp, http = _composio({"successful": False, "error": "unknown argument cover_url", "data": None},
+                         _done({"id": "c1"}), _done({"id": "m1"}), _done({"id": "m1", "permalink": "https://i/X"}))
+    res = cp.post("instagram", "Caption", video_url="https://e/a.mp4", cover_url="https://e/c.jpg")
+    assert "cover_url" not in _call(http, 1)[1] and res["media_id"] == "m1" and res["cover"].startswith("refused:")
+    assert [_call(http, n)[0] for n in range(3)].count("INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH") == 1   # published once
+
+
+def _linkedin_http(calls, thumb_status=200):
+    class Http:
+        def get(self, url, **kw):
+            return Hdr({"sub": "abc"}) if url.endswith("/v2/userinfo") else Hdr({"status": "AVAILABLE"})
+
+        def post(self, url, **kw):
+            calls.append(("POST", url, kw.get("json")))
+            if "initializeUpload" in url:
+                want = kw["json"]["initializeUploadRequest"]["uploadThumbnail"]
+                return Hdr({"value": {"video": "urn:li:video:V", "uploadToken": "",
+                                      **({"thumbnailUploadUrl": "https://up/thumb"} if want else {}),
+                                      "uploadInstructions": [{"uploadUrl": "https://up/1", "firstByte": 0, "lastByte": 9}]}})
+            return Hdr({}, 201, {"x-restli-id": "urn:li:share:9"})
+
+        def put(self, url, **kw):
+            calls.append(("PUT", url, kw.get("headers")))
+            return Hdr({}, thumb_status if url.endswith("thumb") else 200, {"ETag": "e1"})
+    return Http()
+
+
+def test_linkedin_video_carries_its_cover_before_the_upload_is_finished(tmp_path):
+    f, c, calls = tmp_path / "v.mp4", tmp_path / "c.jpg", []
+    f.write_bytes(b"y" * 10)
+    c.write_bytes(b"j")
+    res = social.LinkedIn("tok", http=_linkedin_http(calls), sleep=lambda s: None).post_video(f, "text", "Title", cover=c)
+    order = [x[1] for x in calls]
+    assert order.index("https://up/thumb") < next(i for i, u in enumerate(order) if "finalizeUpload" in u)
+    thumb = next(x for x in calls if x[1] == "https://up/thumb")
+    assert thumb[2]["media-type-family"] == "STILLIMAGE" and res["cover"] == "set"
+
+
+def test_linkedin_refusing_the_cover_still_posts_the_video_and_says_so(tmp_path):
+    f, c, calls = tmp_path / "v.mp4", tmp_path / "c.jpg", []
+    f.write_bytes(b"y" * 10)
+    c.write_bytes(b"j")
+    res = social.LinkedIn("tok", http=_linkedin_http(calls, 403), sleep=lambda s: None).post_video(f, "text", "Title", cover=c)
+    assert res["url"].endswith("urn:li:share:9") and res["cover"].startswith("refused:")
+
+
+def test_linkedin_without_a_cover_asks_for_no_thumbnail_slot(tmp_path):
+    f, calls = tmp_path / "v.mp4", []
+    f.write_bytes(b"y" * 10)
+    res = social.LinkedIn("tok", http=_linkedin_http(calls), sleep=lambda s: None).post_video(f, "text", "Title")
+    assert calls[0][2]["initializeUploadRequest"]["uploadThumbnail"] is False and "cover" not in res
+
+
+def test_the_queue_carries_a_jpeg_cover_for_the_platforms_that_need_one(tmp_path):
+    out = week(tmp_path, 1)
+    meta = [{"title": "Clip 1", "file": "short_01.mp4", "cover": "short_01_cover.png"}]
+    (out / "shorts" / "shorts.json").write_text(json.dumps(meta))
+    (out / "shorts" / "short_01_cover.png").write_bytes(b"x")
+    e = social.plan_week(out, CFG, [], lambda f: f"https://x/{f}", datetime(2026, 11, 15, 10, tzinfo=timezone.utc))[0]
+    assert e["cover_jpg"] == "2026-W45-en-short-01-cover.jpg" and e["cover_jpg_url"] == "https://x/2026-W45-en-short-01-cover.jpg"

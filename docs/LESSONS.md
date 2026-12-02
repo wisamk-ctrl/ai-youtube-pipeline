@@ -912,6 +912,14 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   `cover_url`, and the cover rides in the `social-<week>` release). Each result is written down ("set", "no cover",
   "over 2 MB", "refused: ...") so a cover that was not set never looks like one that was. Open: the API route
   (`thumbnails().set`) is not yet seen working on a Short; the first queued post will show it. Other platforms: not done.
+- **2026-12-02 — covers on the other platforms, read from each platform's own docs.** Instagram takes `cover_url`
+  on a Reel (a public JPEG, so the queue carries a JPEG twin, `cover_jpg`); LinkedIn takes a thumbnail before
+  `finalizeUpload` (`uploadThumbnail`, `media-type-family: STILLIMAGE`). Both are sent now and a refusal never stops
+  the post (`social.Instagram.post_reel`, `Composio.post`, `LinkedIn.post_video`). TikTok's API takes a frame time
+  only, no image. Facebook documents `/{video-id}/thumbnails` for Page videos but does not say it works for Reels,
+  and our Reels go through Composio: not built. Open: whether Composio's Instagram tool passes `cover_url` on (a
+  dropped argument would still read "set"); look at the first Reel. Titles were already plain headlines, and each
+  caption already links the latest episode; YouTube's "related video" field is not in its API.
 
 ## 2026-12-01: eleven explainer drafts (Gulf ep1, 3–7, Decision-Makers ep1–5) and a night of reruns
 - **Eleven renders at once ran Pixabay out of requests** (100 a minute per key): most searches got 429 and their shots
