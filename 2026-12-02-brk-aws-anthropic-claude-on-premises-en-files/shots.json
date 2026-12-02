@@ -1,0 +1,106 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Claude, on-premises for the first time",
+  "start": 0.0,
+  "end": 4.42,
+  "seconds": 4.42,
+  "notes": [],
+  "asset": "cd028c0c45ede7c03ba7878b.mp4",
+  "line": "AWS and Anthropic just put Claude inside customers' own data centers"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 4.42,
+  "end": 8.02,
+  "seconds": 3.6,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "It runs through AWS AI Factories and Amazon Bedrock"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 8.02,
+  "end": 12.54,
+  "seconds": 4.52,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "AWS installs and runs the hardware The customer brings space and power"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Zero Operator Access: prompts stay inside",
+  "start": 12.54,
+  "end": 17.11,
+  "seconds": 4.57,
+  "notes": [],
+  "asset": "c37e76cf1df41e386b80ebe1.mp4",
+  "line": "AWS Nitro v7 stops AWS and model providers from seeing customer data"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Akbank · Forlex · Petrobras",
+  "start": 17.11,
+  "end": 22.36,
+  "seconds": 5.25,
+  "notes": [],
+  "asset": "e887081561e095315f05d94c.mp4",
+  "line": "Akbank in Türkiye, and Forlex and Petrobras in Brazil, are looking to adopt it"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "layered technology stack animation, chips and data centers",
+  "start": 22.36,
+  "end": 25.75,
+  "seconds": 3.39,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Claude Managed Agents for Amazon Bedrock also launched, in preview"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 25.75,
+  "end": 30.1,
+  "seconds": 4.35,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "A day earlier, OpenAI said its models are coming to AI Factories too"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Frontier AI inside Gulf walls?",
+  "start": 30.1,
+  "end": 33.53,
+  "seconds": 3.43,
+  "notes": [],
+  "asset": "4506d9d3c088920f5cf4d724.mp4",
+  "line": "Could Gulf data rules now bring frontier AI on-premises?"
+ }
+]
