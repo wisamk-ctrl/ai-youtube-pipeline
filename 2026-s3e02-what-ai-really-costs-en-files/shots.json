@@ -547,8 +547,11 @@
   "start": 211.78,
   "end": 215.36,
   "seconds": 3.58,
-  "notes": [],
-  "asset": "shot_039_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
   "line": "For us in the Gulf, the question is also where the chips sit"
  },
  {
@@ -587,10 +590,10 @@
   "end": 233.08,
   "seconds": 6.4,
   "notes": [
-   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
    "reused from the last render"
   ],
-  "asset": "8e34fed13cf53909415208af.mp4",
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "Data residency means where your data is stored in-region compute means computing power located nearby"
  },
  {
@@ -630,10 +633,10 @@
   "seconds": 4.65,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "no stock result; our own library clip «data center corridor, blue light»",
    "reused from the last render"
   ],
-  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "Computing infrastructure is also where most of the world's AI money goes"
  },
  {
@@ -646,10 +649,10 @@
   "seconds": 4.65,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «data center corridor, blue light»",
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
    "reused from the last render"
   ],
-  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "Gartner revises its forecast often Its September 2026 edition covers spending for 2026"
  },
  {
@@ -1035,8 +1038,10 @@
   "start": 389.86,
   "end": 398.18,
   "seconds": 8.32,
-  "notes": [],
-  "asset": "shot_075_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0f88cecc1986526e9f118e27.mp4",
   "line": "Gartner predicts that by 2029, over half of successful attacks on AI agents will exploit weak access controls and prompt injection"
  },
  {
@@ -1204,10 +1209,9 @@
   "end": 465.06,
   "seconds": 8.56,
   "notes": [
-   "no stock result; our own library clip «office tower at night, floors going dark»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "f8365f98245963af0417041e.mp4",
+  "asset": "9b4d37cd7d0fd7216c0b32b8.mp4",
   "line": "Our region offers some public examples Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027"
  },
  {
@@ -1526,10 +1530,9 @@
   "end": 583.58,
   "seconds": 8.06,
   "notes": [
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
-   "reused from the last render"
+   "no stock result; our own library clip «three data centers linked by bridges of light»"
   ],
-  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
   "line": "Its reasons include rising data-centre costs and vendors moving \"from subsidized growth to profitability.\" And the returns?"
  },
  {
