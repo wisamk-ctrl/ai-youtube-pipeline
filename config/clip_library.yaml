@@ -2,7 +2,10 @@
 clips:
   empty boardroom table, dark blue light: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a4-2f2b-707b-adab-367d1d7c0b78.mp4
   data center server racks, blue light, animation: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-8f29-72fa-beae-7a775b0f3379.mp4
-  coins falling, dark background, animation: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9695-7d91-a362-362ac669bcfd.mp4
+  # Relabelled 2026-12-02 (founder): filed as "coins falling, dark background, animation", but the clip is a desk
+  # bell on a table in an empty dark hall (seen over the s3e03 sign-off). Earlier weeks' visuals.yaml still use it
+  # under the old name.
+  desk bell on a table in an empty dark hall, blue light: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9695-7d91-a362-362ac669bcfd.mp4
   data center construction blueprint, digital animation: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9e92-73e3-b192-a43969252d56.mp4
   data center corridor, blue light: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-a23e-7e66-9637-6f2902bdcd19.mp4
   digital payment animation, glowing cards and network: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-aa15-7798-bb1a-1fa304621816.mp4
