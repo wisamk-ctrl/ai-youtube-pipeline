@@ -880,6 +880,17 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   `tests/test_stock_rate.py`, 2026-12-02). Frame for frame the same clip for 24, 25, 30, 50, 59.94 and 60 a
   second sources. Small: on the Mac a 60-a-second source at 4K took 10% less processor time, and only the faster
   sources gain. Not measured on GitHub: the gain is inside the run-to-run spread of the machines.
+- **Setup before a render is network luck, and apt asks the mirror even with the packages on disk (2026-12-02).**
+  Across four runs the ffmpeg install took 21 to 30 s or 195 to 353 s, Chromium 8 to 11 s or 220 s, the week's
+  5.5 GB artifact 48 to 376 s: the slow ones had a mirror giving 63 to 78 kB/s. `apt-get install <cached .deb
+  files>` still wanted to fetch ("Unable to fetch some archives" under `--no-download`, run 46973615008), so
+  the cache never spared a slow mirror. The cached sets are now installed with `dpkg -i`, which cannot use the
+  network, with the mirror install as the fallback; Chromium's system packages are cached too, read from
+  Playwright's own list ("Missing system dependencies (n):", one name a line). Seen on GitHub: ffmpeg from the
+  cache in 7 to 15 s (four runs). Not yet seen: Chromium's packages from the cache, because the runner image
+  changed (20261122 to 20261129) and only a run that finishes saves the new image's set.
+- **A package cache is per runner image**, and GitHub moves between two images for a while. A cancelled or failed
+  run saves no cache.
 - **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
   AMD EPYC 7763; the four that found it were on an EPYC 9V74 or 9V45 (the Output check step prints the model).
   This run was a 7763 again and still ran Whisper (205 s): the week's artifact holds the transcript only under
