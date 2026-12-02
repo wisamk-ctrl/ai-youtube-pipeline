@@ -863,6 +863,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   joined by copy (no B-frames). The file is as long as before with the faces in the same frames; the old single
   encode stays as the fallback when the parts fail or join to the wrong frame count. On the Mac, 116 s at 4K with
   two 8 s faces: 24.2 s to 8.6 s.
+- **The joined talking head, measured on GitHub (run 46911366473, same processor model as run 46736591519, the
+  other stages within a few seconds of it):** talking head 296 s to 66 s, no fallback, 764 s assembled, captions
+  anchored the same 2177 words. Captions ran Whisper once more (207 s) because the file's bytes changed and a test
+  run cannot save the voice's name into the week's artifact; a real render pays that once.
 - **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
   AMD EPYC 7763; the four that found it were on an EPYC 9V74 or 9V45 (the Output check step prints the model).
   This run was a 7763 again and still ran Whisper (205 s): the week's artifact holds the transcript only under
