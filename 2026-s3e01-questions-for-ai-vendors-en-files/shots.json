@@ -8,9 +8,10 @@
   "end": 5.84,
   "seconds": 5.84,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "Even with UAE data residency, your logins and billing may still sit outside the country"
  },
  {
@@ -345,8 +346,10 @@
   "start": 132.32,
   "end": 136.06,
   "seconds": 3.74,
-  "notes": [],
-  "asset": "shot_024_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f6dcdbc940491be3d325d83d.mp4",
   "line": "Training is how a model learns from examples Your prompts could become its lessons"
  },
  {
@@ -592,7 +595,8 @@
   "end": 232.4,
   "seconds": 6.52,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "225dd4c3deff4cb628abb96a.mp4",
   "line": "As of late 2026, it lists the UAE for both for ChatGPT Enterprise and Education"
@@ -1280,8 +1284,10 @@
   "start": 483.33,
   "end": 487.09,
   "seconds": 3.76,
-  "notes": [],
-  "asset": "shot_089_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ec047cce4b599d2487c42d96.mp4",
   "line": "The board and senior management are accountable for AI outcomes"
  },
  {
@@ -1304,8 +1310,10 @@
   "start": 491.37,
   "end": 494.37,
   "seconds": 3.0,
-  "notes": [],
-  "asset": "shot_091_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2810ad71c9df53faa71fa820.mp4",
   "line": "NIST suggests asking for notice of serious incidents"
  },
  {
@@ -1408,8 +1416,10 @@
   "start": 525.11,
   "end": 529.33,
   "seconds": 4.22,
-  "notes": [],
-  "asset": "shot_098_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "849f57306807b0a4bde9a77c.mp4",
   "line": "The UAE central bank expects audit rights in contracts"
  },
  {
@@ -1478,7 +1488,8 @@
   "end": 555.51,
   "seconds": 3.38,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "6fa37a68dbc23b1a6f66c90f.mp4",
   "line": "After many years selling software in this region"
@@ -1525,7 +1536,8 @@
   "seconds": 8.34,
   "notes": [
    "absorbed a 2.0s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "2afc4de25117153275863d2d.mp4",
   "line": "Can the vendor show you, live, how the system would be stopped? And how will they tell you before the model changes? A clear answer to both is a good sign"
@@ -1550,8 +1562,10 @@
   "start": 583.29,
   "end": 587.59,
   "seconds": 4.3,
-  "notes": [],
-  "asset": "shot_108_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dc49dda169b18fedca1fcb36.mp4",
   "line": "Finally, questions eight to ten: leaving, paying and liability"
  },
  {
@@ -1592,7 +1606,8 @@
   "seconds": 4.78,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»"
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
   ],
   "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "model portability, clear licences and pricing transparency"
@@ -1814,10 +1829,8 @@
   "start": 673.01,
   "end": 678.05,
   "seconds": 5.04,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "51406730d1d06196d59d3f5f.mp4",
+  "notes": [],
+  "asset": "shot_127_stock.mp4",
   "line": "That applied \"as long as\" customers used its guardrails and content filters"
  },
  {
@@ -1841,7 +1854,8 @@
   "end": 691.69,
   "seconds": 8.4,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e9c578a7a007ea23f9b691ca.mp4",
   "line": "The output one covered listed products, and only if customers did not try to infringe These terms change The point is that conditions are attached"
@@ -1855,9 +1869,10 @@
   "end": 697.6,
   "seconds": 5.91,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_130_stock.mp4",
+  "asset": "ae5e41641342c4702f203762.mp4",
   "line": "The UAE central bank says firms should remain responsible for outsourced AI"
  },
  {
@@ -1908,7 +1923,8 @@
   "end": 711.51,
   "seconds": 3.24,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c454b8c9f5aa206002868a2e.mp4",
   "line": "Ask where your data rests, and where the model actually works on it"
@@ -1960,8 +1976,10 @@
   "start": 725.87,
   "end": 730.71,
   "seconds": 4.84,
-  "notes": [],
-  "asset": "shot_138_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3e0732fa23462e00ed91ef9c.mp4",
   "line": "Ten questions, one scorecard, and a much better contract conversation"
  },
  {
@@ -1973,9 +1991,10 @@
   "end": 743.88,
   "seconds": 13.17,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "no stock result; house backdrop"
   ],
-  "asset": "shot_139_stock.mp4",
+  "asset": "3947801172f24a657119b697.mp4",
   "line": "Next in AI for Decision-Makers: what AI really costs, from licences and cloud to people and hidden costs If this helped, please like the video, then subscribe and tell me in the comments which question you'll ask first"
  }
 ]
