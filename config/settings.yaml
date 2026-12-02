@@ -573,7 +573,7 @@ breaking:                     # breaking-news Shorts drafted from the news watch
   hours: 8                    # stories flagged in the last 8 hours
   max_per_day: 2              # (3 until 2026-11-29: seven Shorts went out on 28 Nov and four had no views; founder 2026-11-24 asked for one or two a day)
                               # drafts a day; nothing posts without the founder's `post <week>` on the issue
-  auto_post_until: "2026-12-06T23:59:00+04:00"   # founder 2026-11-25 test, extended a week 2026-11-27 (Shorts getting traction): until Sunday night Dubai, a Short whose video check passes posts on its own (scripts/breaking_auto.py); one with anything flagged still waits for `post <week>`
+  auto_post_until: never      # founder 2026-12-02: on for good. A breaking Short whose video and visual checks pass posts on its own (scripts/breaking_auto.py); one with anything flagged still waits for `post <week>`. A date here (ISO, Dubai offset) would end it
   big_story_sources: 5        # a story carried by this many outlets at once still gets a Short past the daily limit (2026-11-23, Jensen returns)
   big_story_extra: 1          # (2 until 2026-11-29)
                               # ...up to this many extra a day

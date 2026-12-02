@@ -40,7 +40,7 @@ def test_explainer_shorts_still_wait_for_the_founder():
 
 def test_settings_carry_the_window_to_sunday_dubai():
     s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
-    assert str(s["breaking"]["auto_post_until"]).startswith("2026-12-06T23:59")   # extended a week (founder 2026-11-27)
+    assert str(s["breaking"]["auto_post_until"]) == "never"   # founder 2026-12-02: on for good
 
 
 def test_render_dispatches_the_post_and_post_workflow_accepts_it():
@@ -50,3 +50,11 @@ def test_render_dispatches_the_post_and_post_workflow_accepts_it():
     on = post.get("on") or post.get(True)
     assert "week" in on["workflow_dispatch"]["inputs"]
     assert "workflow_dispatch" in post["jobs"]["post"]["if"]
+
+
+def test_never_means_on_with_no_end_date():
+    """Founder 2026-12-02: keep auto-posting on, no end date. A flagged Short is still held."""
+    far = datetime(2031, 1, 1, tzinfo=timezone.utc)
+    post, why = decide("2031-01-01-brk-x-en", OK, {"breaking": {"auto_post_until": "never"}}, far)
+    assert post and "until" not in why
+    assert not decide("2031-01-01-brk-x-en", BAD, {"breaking": {"auto_post_until": "never"}}, far)[0]
