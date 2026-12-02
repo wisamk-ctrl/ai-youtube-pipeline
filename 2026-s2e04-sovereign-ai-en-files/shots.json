@@ -8,9 +8,10 @@
   "end": 3.1,
   "seconds": 3.1,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "Gulf states say they want their own AI"
  },
  {
@@ -105,7 +106,8 @@
   "end": 43.5,
   "seconds": 5.88,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "48663abd16f1e821caafcc30.mp4",
   "line": "says the goal is to protect local languages values, culture and history"
@@ -205,7 +207,8 @@
   "end": 79.92,
   "seconds": 3.14,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "6dec375e9729584c9112840b.mp4",
   "line": "And finally, the people who build all of it"
@@ -269,7 +272,8 @@
   "end": 113.54,
   "seconds": 5.8,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "9431aec1a9da1afe34299255.mp4",
   "line": "The Tony Blair Institute says it \"is about strategic agency, not self-sufficiency.\" And Muhanad Seloom"
@@ -403,7 +407,8 @@
   "end": 157.18,
   "seconds": 4.22,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c317a52422d50f665d42bc33.mp4",
   "line": "Carnegie cites a report by CNAS, a Washington security think tank"
@@ -443,9 +448,10 @@
   "end": 177.24,
   "seconds": 5.46,
   "notes": [
-   "absorbed a 2.3s visual shot"
+   "absorbed a 2.3s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_031_stock.mp4",
+  "asset": "e8923d3c0c248351fb3c1cda.mp4",
   "line": "In the Gulf, that would mean Arabic and its dialects The Gulf also has a natural edge"
  },
  {
@@ -459,7 +465,8 @@
   "notes": [
    "absorbed a 2.9s visual shot",
    "split: long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "28a748e49974fc1512f34d7a.mp4",
   "line": "The Tony Blair Institute names the UAE and Saudi Arabia among countries with structural"
@@ -597,7 +604,8 @@
   "seconds": 8.58,
   "notes": [
    "absorbed a 2.7s visual shot",
-   "no stock result; our own library clip «server hall with one dark row of racks»"
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
   ],
   "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi A gigawatt is a unit of electrical power"
@@ -691,7 +699,8 @@
   "end": 276.48,
   "seconds": 5.68,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "7781762b77a9249dfbc7a25b.mp4",
   "line": "In May 2025, Saudi Arabia launched HUMAIN under the Public Investment Fund"
@@ -920,7 +929,8 @@
   "end": 373.44,
   "seconds": 6.68,
   "notes": [
-   "no stock result; our own library clip «data center corridor, blue light»"
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
   ],
   "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "Commerce said approvals were conditioned on \"rigorous security and reporting requirements.\" It did not say what those were"
@@ -1022,7 +1032,8 @@
   "end": 420.2,
   "seconds": 7.72,
   "notes": [
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»"
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "reused from the last render"
   ],
   "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms"
@@ -1062,7 +1073,8 @@
   "end": 439.88,
   "seconds": 8.62,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "bf9849859daa493b9421df7a.mp4",
   "line": "The UAE gets \"secure access to US frontier compute by accepting export controls and limits on Chinese collaboration.\" Frontier compute"
@@ -1132,7 +1144,8 @@
   "end": 461.96,
   "seconds": 4.64,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "76ef62ec55225659f26b6e78.mp4",
   "line": "at the IISS and Carnegie note that the new partnerships also create new dependencies"
@@ -1162,7 +1175,8 @@
   "end": 472.42,
   "seconds": 5.68,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5eb93570369ac95fa8302de2.mp4",
   "line": "The cloud that runs them is, in most of these deals, operated by American firms.\" The real"
@@ -1177,7 +1191,8 @@
   "seconds": 4.98,
   "notes": [
    "absorbed a 1.6s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "128d3617262ab11bbc679f78.mp4",
   "line": "question, he says, is \"who holds the off-switch.\" Then there is physical risk"
@@ -1219,7 +1234,8 @@
   "end": 492.53,
   "seconds": 5.19,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "2b725108660bef0938f8571d.mp4",
   "line": "And people The Atlantic Council and Seloom both name talent as a constraint"
@@ -1261,7 +1277,8 @@
   "seconds": 6.08,
   "notes": [
    "absorbed a 3.0s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "e30c5aa28eca5483870fa35c.mp4",
   "line": "Control critical systems, such as sensitive data Steer through regulation, procurement and standards"
@@ -1486,7 +1503,8 @@
   "end": 591.14,
   "seconds": 3.8,
   "notes": [
-   "no stock result; our own library clip «three data centers linked by bridges of light»"
+   "no stock result; our own library clip «three data centers linked by bridges of light»",
+   "reused from the last render"
   ],
   "asset": "843f2b12fdcc44facb2cbfaa.mp4",
   "line": "That is why the useful test is which layers you control, and which you rent"
