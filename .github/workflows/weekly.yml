@@ -389,9 +389,15 @@ jobs:
           if [ -e "$D/none" ] || { ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq --no-download --no-install-recommends "$D"/*.deb; }; then
             date -u +"%T Chromium's system packages from the cached packages"
           else
-            # the packages Playwright would install, as it lists them itself
-            PK=$(python -m playwright install-deps --dry-run chromium 2>/dev/null | sed -n 's/.*apt-get install -y --no-install-recommends \(.*\)"$/\1/p' | tail -1)
-            if [ -n "$PK" ]; then
+            # The packages Playwright would install, as it lists them itself: "Missing system dependencies (n):" and
+            # one name on each line after it, or "All system dependencies are installed." (run 46950796044 read an
+            # older wording, found nothing and installed the slow way).
+            OUT=$(python -m playwright install-deps --dry-run chromium 2>&1 || true)
+            PK=$(printf '%s\n' "$OUT" | sed -n 's/^  \([a-z0-9][a-z0-9.+:-]*\)$/\1/p' | tr '\n' ' ')
+            if printf '%s\n' "$OUT" | grep -q "All system dependencies are installed"; then
+              mkdir -p "$D" && touch "$D/none"
+              date -u +"%T the image has every system package Chromium needs"
+            elif [ -n "$PK" ]; then
               sudo apt-get update -qq
               sudo apt-get install -y -qq --no-install-recommends --download-only $PK
               mkdir -p "$D"
