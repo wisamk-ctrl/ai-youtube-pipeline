@@ -517,6 +517,22 @@
    "at": "2026-12-02T15:29+00:00",
    "title": "Google DeepMind Releases CellGemma: Three of Five Ranked Drugs Raised GPNMB Protein in Thyroid Cells",
    "week": "2026-12-02-brk-deepmind-cellgemma-open-model-en"
+  },
+  "how microsoft s exchange outage cascaded across the globe": {
+   "at": "2026-12-02T17:31+00:00",
+   "title": "How Microsoft’s Exchange Outage Cascaded Across the Globe",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "microsoft s november outage carries a  500 million price tag": {
+   "at": "2026-12-02T17:31+00:00",
+   "title": "Microsoft’s November Outage Carries a $500 Million Price Tag",
+   "skipped": true
+  },
+  "uae s economic fundamentals underpin investor confidence": {
+   "at": "2026-12-02T17:31+00:00",
+   "title": "UAE’s economic fundamentals underpin investor confidence",
+   "skipped": true
   }
  }
 }
