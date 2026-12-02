@@ -8,9 +8,10 @@
   "end": 3.1,
   "seconds": 3.1,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "Arabic is a whole region's language"
  },
  {
@@ -63,8 +64,10 @@
   "start": 24.76,
   "end": 30.5,
   "seconds": 5.74,
-  "notes": [],
-  "asset": "shot_004_stock.mp4",
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "4b3fa816bbe520f3f54597ef.mp4",
   "line": "Every model you'll meet today tries to solve five problems Here they are The first problem is data"
  },
  {
@@ -76,9 +79,10 @@
   "end": 36.32,
   "seconds": 5.82,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
+   "reused from the last render"
   ],
-  "asset": "51de741db2e008633963cbda.mp4",
+  "asset": "94656b04db01ce0d1728dcd0.mp4",
   "line": "Large language models, the systems behind chatbots learn by reading huge amounts of text"
  },
  {
@@ -164,8 +168,10 @@
   "start": 61.02,
   "end": 68.3,
   "seconds": 7.28,
-  "notes": [],
-  "asset": "shot_011_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "205b1a952e9744e0f5318fdd.mp4",
   "line": "TII, Abu Dhabi's Technology Innovation Institute says it is used mainly in writing, education and news"
  },
  {
@@ -235,10 +241,9 @@
   "end": 97.28,
   "seconds": 5.1,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "8be4833610c426c03a375ed8.mp4",
+  "asset": "7fd8c8b4ca1408b8bb1d652a.mp4",
   "line": "again.\" Egyptian Arabic is often typed in Latin letters, called Arabizi"
  },
  {
@@ -330,10 +335,9 @@
   "end": 127.22,
   "seconds": 3.06,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "82753a4e0004c8c47d210409.mp4",
+  "asset": "78963698837390ea3a9cba8c.mp4",
   "line": "Pay in English, and the bill is settled in a few big notes"
  },
  {
@@ -415,10 +419,9 @@
   "seconds": 7.66,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "af4695521e126a29efa58a1c.mp4",
+  "asset": "a2f45ef5bad2470c89ab2cef.mp4",
   "line": "and degraded performance.\" Last, measurement A benchmark is a standard test for models"
  },
  {
@@ -485,10 +488,9 @@
   "end": 197.44,
   "seconds": 6.14,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; our own library clip «silicon wafer under gold light, robotic arm»"
   ],
-  "asset": "5a715a24186d80884a549d03.mp4",
+  "asset": "66fd347722002e0f59a4e42d.mp4",
   "line": "Inception built Jais with MBZUAI and with Cerebras an American AI chipmaker"
  },
  {
@@ -1220,8 +1222,10 @@
   "start": 497.92,
   "end": 502.14,
   "seconds": 4.22,
-  "notes": [],
-  "asset": "shot_090_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d5c5aee12a5f1149d02571b3.mp4",
   "line": "Cohere says it can run on a MacBook, or even on ordinary processors"
  },
  {
@@ -1388,7 +1392,8 @@
   "seconds": 4.51,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "de2e21ca9f71a80987d1545c.mp4",
   "line": "Jais 3 leads open models on Arabic agentic tasks"
@@ -1416,10 +1421,9 @@
   "end": 571.32,
   "seconds": 4.78,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "5b82a8769f1e246fd56a195a.mp4",
+  "asset": "9ba537e27b6fdc49d61409c6.mp4",
   "line": "Most of these scores are self-reported, so check who measured them, and against what"
  },
  {
@@ -1430,8 +1434,10 @@
   "start": 571.32,
   "end": 576.18,
   "seconds": 4.86,
-  "notes": [],
-  "asset": "shot_105_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a639f8dfcf1fdcafcb737664.mp4",
   "line": "This next part is my personal view, and nothing in it is legal or investment advice"
  },
  {
@@ -1613,9 +1619,9 @@
   "end": 644.11,
   "seconds": 3.81,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "b1c0d7bb3d6210b14cdcc6fb.mp4",
+  "asset": "17ccce6194bbcc8bbe497e20.mp4",
   "line": "ALLaM teaches Arabic as a second language and powers HUMAIN Chat"
  },
  {
@@ -1627,10 +1633,9 @@
   "end": 648.22,
   "seconds": 4.11,
   "notes": [
-   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "94656b04db01ce0d1728dcd0.mp4",
+  "asset": "3ade63ddd29cafe7677b385c.mp4",
   "line": "Fanar adapts strong open models and wraps them in a platform"
  },
  {

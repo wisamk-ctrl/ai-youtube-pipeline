@@ -2,74 +2,74 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 59.06
+      "seconds": 30.92
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 4.0
+      "seconds": 2.01
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 136.37
+      "seconds": 84.42
     },
     {
       "stage": "edited cut",
-      "seconds": 111.4
+      "seconds": 63.11
     },
     {
       "stage": "cue cards",
-      "seconds": 14.04
+      "seconds": 11.26
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 87.76
+      "seconds": 44.49
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 113.85
+      "seconds": 66.68
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 24.0
+      "seconds": 15.43
     },
     {
       "stage": "thumbnails",
-      "seconds": 1.29
+      "seconds": 0.83
     },
     {
       "stage": "shorts",
-      "seconds": 144.09
+      "seconds": 83.43
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 116.07
+      "seconds": 62.82
     },
     {
       "stage": "visuals: stock pick (+ late downloads)",
-      "seconds": 6.14
-    },
-    {
-      "stage": "visuals: stock encodes",
-      "seconds": 7.42
+      "seconds": 2.22
     },
     {
       "stage": "visuals: photos",
-      "seconds": 1.4
+      "seconds": 0.83
+    },
+    {
+      "stage": "visuals: stock encodes",
+      "seconds": 0.97
     },
     {
       "stage": "visuals: generated motion",
-      "seconds": 12.61
+      "seconds": 29.67
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
-      "seconds": 3.02
+      "seconds": 15.85
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 17.8
+      "seconds": 36.88
     }
   ],
-  "total_s": 695.86
+  "total_s": 402.57
 }
