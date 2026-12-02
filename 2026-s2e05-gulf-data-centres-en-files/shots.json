@@ -8,9 +8,10 @@
   "end": 8.3,
   "seconds": 8.3,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says The Gulf is planning many"
  },
  {
@@ -247,9 +248,10 @@
   "seconds": 4.74,
   "notes": [
    "absorbed a 2.6s visual shot",
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_018_stock.mp4",
+  "asset": "c62b7a36cad9c0b809871749.mp4",
   "line": "The property firm JLL says AI training, the"
  },
  {
@@ -261,9 +263,10 @@
   "end": 115.56,
   "seconds": 4.74,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_019_stock.mp4",
+  "asset": "2af10d79cb3ecfad440dcd4b.mp4",
   "line": "process of teaching a model, does not need low latency Training sites of 100 megawatts and above \"follow"
  },
  {
@@ -442,7 +445,8 @@
   "end": 190.26,
   "seconds": 3.92,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "c7453b8a4615daceead8ef69.mp4",
   "line": "Cisco provides security and networking, and SoftBank is a partner"
@@ -764,9 +768,9 @@
   "end": 319.38,
   "seconds": 4.58,
   "notes": [
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "fb1c724fb09a6827fbdb00a8.mp4",
+  "asset": "46611ea9c80a8359a01baea2.mp4",
   "line": "Its Riyadh and Dammam sites were planned at 100 megawatts each, to begin with"
  },
  {
@@ -805,7 +809,8 @@
   "end": 337.7,
   "seconds": 4.8,
   "notes": [
-   "no stock result; our own library clip «data center corridor, blue light»"
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
   ],
   "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "It is a dedicated area for AI computing and services"
@@ -968,7 +973,8 @@
   "seconds": 6.91,
   "notes": [
    "absorbed a 1.4s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "1805b536a915061d69b32698.mp4",
   "line": "They found every UAE data centre sits in an area averaging above 27 degrees Cooling needs water"
@@ -1086,8 +1092,10 @@
   "start": 460.3,
   "end": 467.48,
   "seconds": 7.18,
-  "notes": [],
-  "asset": "shot_081_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «data center construction blueprint, digital animation»"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "To understand the damage, you need one term An availability zone is a separate group of data centres within a region"
  },
  {
@@ -1145,7 +1153,8 @@
   "seconds": 6.02,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "37620c58e1ac4dedaf6cc9eb.mp4",
   "line": "So what does all this mean if you run a business here? Local cloud regions bring two promises"
@@ -1159,7 +1168,8 @@
   "end": 495.6,
   "seconds": 5.24,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "a7186c616f39c1d3da207b9f.mp4",
   "line": "Microsoft describes them as \"local data residency,\" meaning your data stays in the country, and"
@@ -1300,7 +1310,8 @@
   "seconds": 4.61,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «digital payment animation, glowing cards and network»"
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
+   "reused from the last render"
   ],
   "asset": "94656b04db01ce0d1728dcd0.mp4",
   "line": "to other regions Every regulated business has to square those two"
@@ -1327,8 +1338,10 @@
   "start": 550.38,
   "end": 557.88,
   "seconds": 7.5,
-  "notes": [],
-  "asset": "shot_098_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "894cec63200e958a636e187a.mp4",
   "line": "I've worked in this region's technology business for most of my career, and I'm proud to see the Gulf become a place where serious AI computing gets built"
  },
  {
@@ -1340,7 +1353,8 @@
   "end": 563.02,
   "seconds": 5.14,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "76a37d15cc87c3af4ccb1d38.mp4",
   "line": "Here is what I take from 2026 \"In the country\" is not the same as \"in a safe"
@@ -1483,8 +1497,10 @@
   "start": 609.78,
   "end": 613.52,
   "seconds": 3.74,
-  "notes": [],
-  "asset": "shot_109_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6a487c9ded20e837f07ec9b2.mp4",
   "line": "Several key launch dates were still unconfirmed when this was researched"
  },
  {
