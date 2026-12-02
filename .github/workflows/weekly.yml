@@ -352,15 +352,18 @@ jobs:
         if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
         run: |
           D="$HOME/apt-debs"
-          # --no-download (2026-12-02): with the packages on disk the install still took 195 s and 353 s in two runs
-          # where the mirror was slow (20 to 30 s otherwise). Now it never asks the mirror; a set that is not complete
-          # fails at once and the network install below takes over.
+          # dpkg, not apt (2026-12-02): given the packages on disk, apt still asked the mirror for something
+          # ("Unable to fetch some archives" with --no-download, run 46973615008), so the install took 195 s and
+          # 353 s in two runs where the mirror was slow (20 to 30 s otherwise). dpkg cannot use the network: it
+          # installs the set as it is or fails, and then the mirror install below takes over.
           date -u +"%T cached install starts"
-          if ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq --no-download "$D"/*.deb && command -v ffmpeg >/dev/null; then
+          if ls "$D"/*.deb >/dev/null 2>&1 && sudo dpkg -i "$D"/*.deb >/dev/null 2>"$RUNNER_TEMP/dpkg.err" && command -v ffmpeg >/dev/null; then
             date -u +"%T ffmpeg + fonts from the cached packages"; exit 0
           fi
+          tail -n 15 "$RUNNER_TEMP/dpkg.err" 2>/dev/null || true
           date -u +"%T no complete cached set: installing from the mirror"
           sudo apt-get update -qq
+          sudo apt-get install -y -qq -f || true        # anything dpkg left half-installed
           sudo apt-get install -y -qq --download-only ffmpeg fonts-noto-core
           mkdir -p "$D" && cp /var/cache/apt/archives/*.deb "$D"/ 2>/dev/null || true
           sudo apt-get install -y -qq ffmpeg fonts-noto-core
