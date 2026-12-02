@@ -2,16 +2,16 @@
  {
   "n": 1,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "neural network animation, glowing nodes",
+  "kind": "motion",
+  "payload": "house animation",
   "start": 0.0,
   "end": 21.4,
   "seconds": 21.4,
   "notes": [
    "voice-first: no face here",
-   "reused from the last render"
+   "house shot; house network animation"
   ],
-  "asset": "6ffdf2a08492f23857593cb3.mp4",
+  "asset": "a7b8b418be8324ef91943ac6.mp4",
   "line": "Your AI vendor says your data stays in the UAE That promise is often about where it is stored Where the model actually reads it can be another country By the end, you'll know how to tell those apart Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -75,10 +75,9 @@
   "end": 44.52,
   "seconds": 7.98,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "a1d051a02f8fbfff31c0b2ba.mp4",
+  "asset": "78672d804e7995472ae1c053.mp4",
   "line": "Start with localisation The OECD, an international organisation of governments, says there is no single or official definition"
  },
  {
@@ -206,10 +205,9 @@
   "end": 93.56,
   "seconds": 4.66,
   "notes": [
-   "no stock result; our own library clip «server hall with one dark row of racks»",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "asset": "473d3ff0eecc072c766f72f0.mp4",
   "line": "In plain words, it is the physical place of the servers that store or handle it"
  },
  {
@@ -254,10 +252,9 @@
   "seconds": 7.4,
   "notes": [
    "absorbed a 2.8s visual shot",
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "6da7eb6c31a19b67d28fa458.mp4",
+  "asset": "61ce0a48d33fc4db2c2d73fd.mp4",
   "line": "IBM adds that residency often comes from a company's own policy or contracts Localisation is a legal requirement"
  },
  {
@@ -402,9 +399,9 @@
   "end": 161.68,
   "seconds": 5.46,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "b7ac9062d978181cca739a4f.mp4",
+  "asset": "b169ae72afa7d0f7c9bb9c84.mp4",
   "line": "Its Article 13 covers health data linked to health services provided inside the UAE"
  },
  {
@@ -458,22 +455,21 @@
   "end": 187.6,
   "seconds": 8.54,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "02246522a52e8ffe15ebf4a9.mp4",
+  "asset": "0da1b2d73993d4d7b4758179.mp4",
   "line": "Latham and Watkins, an international law firm reports that a 2021 ministerial decision kept the in-country default but added exemptions"
  },
  {
   "n": 33,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "medical researcher working in a laboratory",
+  "kind": "title",
+  "payload": "Exemptions: overseas treatment, research, insurance claims, remote care, patient consent",
   "start": 187.6,
   "end": 193.56,
   "seconds": 5.96,
   "notes": [],
-  "asset": "shot_032_stock.mp4",
+  "asset": "ee1ecec9043ca00a573513d9.mp4",
   "line": "These include overseas treatment, research insurance claims, remote care and patient consent"
  },
  {
@@ -559,10 +555,9 @@
   "end": 225.4,
   "seconds": 3.4,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "1e70f43756fd9f77e1c13e4d.mp4",
+  "asset": "89ac511906adfa458e15b257.mp4",
   "line": "Those duties reach the provider's subcontractors too"
  },
  {
@@ -590,7 +585,8 @@
   "seconds": 4.86,
   "notes": [
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "16fadbf635abb8465c635e72.mp4",
   "line": "Supervised financial institutions must keep their main environment for customer data inside Qatar"
@@ -650,10 +646,10 @@
   "end": 260.9,
   "seconds": 6.46,
   "notes": [
-   "no stock result; house network animation",
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
    "reused from the last render"
   ],
-  "asset": "35278f93d597b1e80b42251c.mp4",
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests"
  },
  {
@@ -821,10 +817,10 @@
   "end": 327.64,
   "seconds": 5.4,
   "notes": [
-   "no stock result; house network animation",
+   "no stock result; our own library clip «three data centers linked by bridges of light»",
    "reused from the last render"
   ],
-  "asset": "9ccddb6052eb6b3c70cd0c89.mp4",
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
   "line": "Inference residency means the model's GPU work on that content also runs only in that region"
  },
  {
@@ -862,10 +858,10 @@
   "end": 346.54,
   "seconds": 4.58,
   "notes": [
-   "no stock result; house backdrop",
+   "no stock result; our own library clip «server hall with one dark row of racks»",
    "reused from the last render"
   ],
-  "asset": "ee68cec934dbde0a64d07c60.mp4",
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "Inference residency means the reading happens in the same building as the vault"
  },
  {
@@ -1144,10 +1140,9 @@
   "end": 465.88,
   "seconds": 3.06,
   "notes": [
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "asset": "79565850053bb32939c96fee.mp4",
   "line": "A cloud region is a cluster of data centres in one area"
  },
  {
@@ -1159,10 +1154,9 @@
   "end": 468.9,
   "seconds": 3.02,
   "notes": [
-   "no stock result; our own library clip «three data centers linked by bridges of light»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
+  "asset": "a373140985f21212578e0d7c.mp4",
   "line": "An availability zone is a separate site inside it"
  },
  {
@@ -1780,15 +1774,16 @@
  {
   "n": 128,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "abstract technology background animation",
+  "kind": "motion",
+  "payload": "house animation",
   "start": 713.46,
   "end": 727.6,
   "seconds": 14.14,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "house shot; our own library clip «coins falling, dark background, animation»"
   ],
-  "asset": "shot_127_stock.mp4",
+  "asset": "24d2c24b04be9607dad04f4f.mp4",
   "line": "Next in «AI for Decision-Makers»: how to write a company AI policy, so your teams know what they can use, and how If this helped, please like the video, then subscribe, and tell me in the comments which question your vendor found hardest to answer"
  }
 ]

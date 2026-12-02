@@ -1,13 +1,5 @@
 [
   {
-    "query": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "author": "AdisResic",
-    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
-    "provider": "pixabay"
-  },
-  {
     "query": "printed regulations on an office desk",
     "id": "pixabay_137186",
     "url": "https://pixabay.com/videos/id-137186/",
@@ -45,14 +37,6 @@
     "url": "https://pixabay.com/videos/id-254922/",
     "author": "Mohamed_hassan",
     "author_url": "https://pixabay.com/users/Mohamed_hassan-5229782/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "medical researcher working in a laboratory",
-    "id": "pixabay_33996",
-    "url": "https://pixabay.com/videos/id-33996/",
-    "author": "Gam-Ol",
-    "author_url": "https://pixabay.com/users/Gam-Ol-2829280/",
     "provider": "pixabay"
   },
   {
@@ -149,14 +133,6 @@
     "url": "https://pixabay.com/videos/id-7050/",
     "author": "NeuroPixels",
     "author_url": "https://pixabay.com/users/NeuroPixels-2065862/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "abstract technology background animation",
-    "id": "pixabay_14556",
-    "url": "https://pixabay.com/videos/id-14556/",
-    "author": "jeremiah7",
-    "author_url": "https://pixabay.com/users/jeremiah7-388072/",
     "provider": "pixabay"
   }
 ]

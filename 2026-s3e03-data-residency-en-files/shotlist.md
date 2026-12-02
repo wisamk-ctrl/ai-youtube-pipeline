@@ -1,17 +1,17 @@
 ## Shot list
 
-Face on screen **0%** · 128 shots · 20 source · 7 number · 25 title · 76 stock · 0 photo · 0 generated · 0 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 128 shots · 20 source · 7 number · 26 title · 73 stock · 0 photo · 0 generated · 2 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
-- 21s stock shot at 0s (max 9s; the clip will loop or hold)
-- 14s stock shot at 713s (max 9s; the clip will loop or hold)
+- 21s motion shot at 0s (max 9s; the clip will loop or hold)
+- 14s motion shot at 713s (max 9s; the clip will loop or hold)
 - no real photo shots (aim for one per story with a named person or company)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:21 | stock | neural network animation, glowing nodes |
+| 0:00–0:21 | motion | house animation |
 | 0:21–0:24 | title | Not legal advice |
 | 0:24–0:27 | stock | printed regulations on an office desk |
 | 0:27–0:32 | stock | lawyer reading legal documents in an office |
@@ -43,7 +43,7 @@ Face on screen **0%** · 128 shots · 20 source · 7 number · 25 title · 76 st
 | 2:46–2:52 | stock | health authority officials in a meeting |
 | 2:52–2:59 | number | 500,000 to 700,000 dirhams / penalty under the UAE health data law |
 | 2:59–3:07 | stock | law firm partners reviewing a decision |
-| 3:07–3:13 | stock | medical researcher working in a laboratory |
+| 3:07–3:13 | title | Exemptions: overseas treatment, research, insurance claims, remote care, patient consent |
 | 3:13–3:17 | stock | medical data backup on a hospital server |
 | 3:17–3:24 | stock | bank tower in Dubai |
 | 3:24–3:29 | stock | core banking system on a computer screen |
@@ -138,6 +138,6 @@ Face on screen **0%** · 128 shots · 20 source · 7 number · 25 title · 76 st
 | 11:39–11:42 | title | 3. In-country is not resilient by itself |
 | 11:42–11:48 | stock | backup servers in a second data center |
 | 11:48–11:53 | stock | backup servers in a second data center |
-| 11:53–12:07 | stock | abstract technology background animation |
+| 11:53–12:07 | motion | house animation |
 
 </details>

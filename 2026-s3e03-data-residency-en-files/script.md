@@ -124,7 +124,7 @@ Breaking that rule carries a penalty of between [Pause] 500,000 and 700,000 dirh
 
 [Visual: stock law firm partners reviewing a decision]
 Latham and Watkins, an international law firm, reports that a 2021 ministerial decision kept the in-country default but added exemptions.
-[Visual: stock medical researcher working in a laboratory]
+[Visual: title Exemptions: overseas treatment, research, insurance claims, remote care, patient consent]
 These include overseas treatment, research, insurance claims, remote care and patient consent.
 [Visual: stock medical data backup on a hospital server]
 Several still require a copy of the data to stay in the UAE.

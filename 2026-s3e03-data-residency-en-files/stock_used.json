@@ -1,13 +1,5 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 21.4,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/"
-  },
-  {
     "shot": 2,
     "start": 24.4,
     "end": 27.4,
@@ -46,14 +38,6 @@
     "search": "judge's gavel on legal papers",
     "id": "pixabay_254922",
     "url": "https://pixabay.com/videos/id-254922/"
-  },
-  {
-    "shot": 32,
-    "start": 187.6,
-    "end": 193.6,
-    "search": "medical researcher working in a laboratory",
-    "id": "pixabay_33996",
-    "url": "https://pixabay.com/videos/id-33996/"
   },
   {
     "shot": 33,
@@ -150,13 +134,5 @@
     "search": "modern data center opening in the Gulf",
     "id": "pixabay_7050",
     "url": "https://pixabay.com/videos/id-7050/"
-  },
-  {
-    "shot": 127,
-    "start": 713.5,
-    "end": 727.6,
-    "search": "abstract technology background animation",
-    "id": "pixabay_14556",
-    "url": "https://pixabay.com/videos/id-14556/"
   }
 ]
