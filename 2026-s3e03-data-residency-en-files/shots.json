@@ -9,7 +9,8 @@
   "seconds": 21.4,
   "notes": [
    "voice-first: no face here",
-   "house shot; house network animation"
+   "house shot; house network animation",
+   "reused from the last render"
   ],
   "asset": "a7b8b418be8324ef91943ac6.mp4",
   "line": "Your AI vendor says your data stays in the UAE That promise is often about where it is stored Where the model actually reads it can be another country By the end, you'll know how to tell those apart Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
@@ -75,7 +76,8 @@
   "end": 44.52,
   "seconds": 7.98,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "78672d804e7995472ae1c053.mp4",
   "line": "Start with localisation The OECD, an international organisation of governments, says there is no single or official definition"
@@ -205,7 +207,8 @@
   "end": 93.56,
   "seconds": 4.66,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "473d3ff0eecc072c766f72f0.mp4",
   "line": "In plain words, it is the physical place of the servers that store or handle it"
@@ -252,7 +255,8 @@
   "seconds": 7.4,
   "notes": [
    "absorbed a 2.8s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "61ce0a48d33fc4db2c2d73fd.mp4",
   "line": "IBM adds that residency often comes from a company's own policy or contracts Localisation is a legal requirement"
@@ -399,7 +403,8 @@
   "end": 161.68,
   "seconds": 5.46,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "b169ae72afa7d0f7c9bb9c84.mp4",
   "line": "Its Article 13 covers health data linked to health services provided inside the UAE"
@@ -455,7 +460,8 @@
   "end": 187.6,
   "seconds": 8.54,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "0da1b2d73993d4d7b4758179.mp4",
   "line": "Latham and Watkins, an international law firm reports that a 2021 ministerial decision kept the in-country default but added exemptions"
@@ -555,7 +561,8 @@
   "end": 225.4,
   "seconds": 3.4,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "89ac511906adfa458e15b257.mp4",
   "line": "Those duties reach the provider's subcontractors too"
@@ -1140,7 +1147,8 @@
   "end": 465.88,
   "seconds": 3.06,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "79565850053bb32939c96fee.mp4",
   "line": "A cloud region is a cluster of data centres in one area"
@@ -1154,7 +1162,8 @@
   "end": 468.9,
   "seconds": 3.02,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "a373140985f21212578e0d7c.mp4",
   "line": "An availability zone is a separate site inside it"
@@ -1781,9 +1790,9 @@
   "seconds": 14.14,
   "notes": [
    "voice-first: no face here",
-   "house shot; our own library clip «coins falling, dark background, animation»"
+   "house shot; house backdrop"
   ],
-  "asset": "24d2c24b04be9607dad04f4f.mp4",
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
   "line": "Next in «AI for Decision-Makers»: how to write a company AI policy, so your teams know what they can use, and how If this helped, please like the video, then subscribe, and tell me in the comments which question your vendor found hardest to answer"
  }
 ]
