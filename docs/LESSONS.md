@@ -886,6 +886,12 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   emoji font, so covers use the brand display font and objects drawn in the module. Open: YouTube takes a Short's
   cover from a frame of the video, not an uploaded image, so the cover is not yet shown anywhere; the founder's phone
   test decides whether it becomes the opening frame. Titles as plain headlines and the "related video" link are not done.
+- **2026-12-02 — the cover is sent with the Short.** The note above was wrong: YouTube Studio offers "Upload file"
+  for a Short's thumbnail (9:16, up to 2160x3840, JPG or PNG; read on the edit page of a published Short). Both
+  publish paths now send it after the upload (`youtube_upload.set_short_cover`; the queue carries `cover` and
+  `cover_url`, and the cover rides in the `social-<week>` release). Each result is written down ("set", "no cover",
+  "over 2 MB", "refused: ...") so a cover that was not set never looks like one that was. Open: the API route
+  (`thumbnails().set`) is not yet seen working on a Short; the first queued post will show it. Other platforms: not done.
 
 ## 2026-12-01: eleven explainer drafts (Gulf ep1, 3–7, Decision-Makers ep1–5) and a night of reruns
 - **Eleven renders at once ran Pixabay out of requests** (100 a minute per key): most searches got 429 and their shots

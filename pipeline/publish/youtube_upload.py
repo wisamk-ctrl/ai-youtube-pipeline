@@ -165,6 +165,25 @@ def upload(video: Path, plan: dict[str, Any], sources: list[dict[str, Any]], cfg
     return video_id
 
 
+THUMB_MAX = 2 * 1024 * 1024        # thumbnails().set refuses files over 2 MB
+
+
+def set_short_cover(yt, video_id: str, cover: Path | None) -> str:
+    """Send a Short's cover image (post/short_cover.py) and say how it went: "set", "no cover", "over 2 MB" or
+    "refused: <why>". Never raises: the Short is already up, and a cover must not cost us the Short."""
+    if not cover or not cover.exists():
+        return "no cover"
+    if cover.stat().st_size > THUMB_MAX:
+        log.warning("Short cover %s is over 2 MB, not sent", cover.name)
+        return "over 2 MB"
+    try:
+        yt.thumbnails().set(videoId=video_id, media_body=_media(cover)).execute()
+    except Exception as e:  # noqa: BLE001
+        log.warning("Short cover not set on %s (%s)", video_id, e)
+        return f"refused: {e}"[:200]
+    return "set"
+
+
 def short_description(short: dict[str, Any], episode_id: str, cfg: dict[str, Any], lang: str = "ar",
                       extra: list[str] | None = None) -> str:
     t = int(short.get("episode_start") or 0)
@@ -199,8 +218,9 @@ def upload_shorts(out_dir: Path, episode_id: str, cfg: dict[str, Any], publish_a
                             "defaultLanguage": _week_language(out_dir), "defaultAudioLanguage": _week_language(out_dir)},
                 "status": _status(cfg, publish_at)}
         vid = _insert(yt, body, f)
-        log.info("Short uploaded https://youtu.be/%s (%s)", vid, s["file"])
-        done.append({"file": s["file"], "video_id": vid, "url": f"https://youtu.be/{vid}"})
+        cover = set_short_cover(yt, vid, out_dir / "shorts" / s["cover"] if s.get("cover") else None)
+        log.info("Short uploaded https://youtu.be/%s (%s), cover: %s", vid, s["file"], cover)
+        done.append({"file": s["file"], "video_id": vid, "url": f"https://youtu.be/{vid}", "cover": cover})
     return done
 
 

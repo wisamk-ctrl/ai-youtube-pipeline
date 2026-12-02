@@ -198,10 +198,13 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
     new = []
     for n, (sh, due) in enumerate(zip(shorts, slots), 1):
         name = f"{week}-short-{n:02d}.mp4"
+        art = out_dir / "shorts" / str(sh.get("cover") or "-")
+        cover = f"{week}-short-{n:02d}-cover{art.suffix}" if art.is_file() else ""
         new.append({
             "id": f"{week}#{n}", "week": week, "lang": lang, "file": name, "url": asset_url(name),
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
+            **({"cover": cover, "cover_url": asset_url(cover)} if cover else {}),
             "approved": not s.get("require_approval", True),
             "captions": {p: caption(sh, cfg, lang, p, credits, extra) for p in platforms},
             "posts": {p: {"status": "queued"} for p in platforms},
@@ -680,10 +683,11 @@ def youtube_poster(cfg: dict[str, Any]):
                 "status": {"privacyStatus": cfg.get("social", {}).get("youtube_privacy", "public"),
                            "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
         vid = yu._insert(yt, body, local)
+        cover = yu.set_short_cover(yt, vid, local.with_name(e["cover"]) if e.get("cover") else None)
         from pipeline.publish import playlists
         lists = playlists.place(yt, vid, e.get("title", ""), e["captions"].get("linkedin", ""), "short", cfg)
         comment = ask_first(yt, vid, e)
-        return {"url": f"https://youtube.com/shorts/{vid}", **({"playlists": lists} if lists else {}),
+        return {"url": f"https://youtube.com/shorts/{vid}", "cover": cover, **({"playlists": lists} if lists else {}),
                 **({"first_comment": comment} if comment else {})}
     return post
 
