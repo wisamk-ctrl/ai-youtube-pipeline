@@ -347,14 +347,19 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ~/apt-debs
-          key: apt-ffmpeg-fonts-${{ steps.image.outputs.v }}-v1
+          key: apt-ffmpeg-fonts-${{ steps.image.outputs.v }}-v2    # v2 (2026-12-02): a full set, saved again
       - name: Install ffmpeg + Arabic font (post phase)
         if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
         run: |
           D="$HOME/apt-debs"
-          if ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq "$D"/*.deb && command -v ffmpeg >/dev/null; then
-            echo "ffmpeg + fonts from the cached packages"; exit 0
+          # --no-download (2026-12-02): with the packages on disk the install still took 195 s and 353 s in two runs
+          # where the mirror was slow (20 to 30 s otherwise). Now it never asks the mirror; a set that is not complete
+          # fails at once and the network install below takes over.
+          date -u +"%T cached install starts"
+          if ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq --no-download "$D"/*.deb && command -v ffmpeg >/dev/null; then
+            date -u +"%T ffmpeg + fonts from the cached packages"; exit 0
           fi
+          date -u +"%T no complete cached set: installing from the mirror"
           sudo apt-get update -qq
           sudo apt-get install -y -qq --download-only ffmpeg fonts-noto-core
           mkdir -p "$D" && cp /var/cache/apt/archives/*.deb "$D"/ 2>/dev/null || true
@@ -368,9 +373,37 @@ jobs:
           path: ${{ env.MEDIA_CACHE }}
           key: media-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: media-
+      - name: Cache Chromium's system packages
+        # 2026-12-02: `playwright install --with-deps` asks the apt mirror on every run, and on a slow one that was
+        # 220 s for 13.5 MB (8 to 11 s otherwise). The .deb files are kept per runner image, like ffmpeg's.
+        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'shorts'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: ~/apt-debs-chromium
+          key: apt-chromium-deps-${{ steps.image.outputs.v }}-${{ hashFiles('requirements.lock') }}-v1
       - name: Install Chromium for the cue cards (post phase)
         if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'shorts'
-        run: python -m playwright install --with-deps chromium
+        run: |
+          D="$HOME/apt-debs-chromium"
+          date -u +"%T system packages"
+          if [ -e "$D/none" ] || { ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq --no-download --no-install-recommends "$D"/*.deb; }; then
+            date -u +"%T Chromium's system packages from the cached packages"
+          else
+            # the packages Playwright would install, as it lists them itself
+            PK=$(python -m playwright install-deps --dry-run chromium 2>/dev/null | sed -n 's/.*apt-get install -y --no-install-recommends \(.*\)"$/\1/p' | tail -1)
+            if [ -n "$PK" ]; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq --no-install-recommends --download-only $PK
+              mkdir -p "$D"
+              cp /var/cache/apt/archives/*.deb "$D"/ 2>/dev/null || touch "$D/none"     # none: the image has them all
+              sudo apt-get install -y -qq --no-install-recommends $PK
+            else
+              echo "::warning::Could not read Playwright's package list; installing its system packages the slow way."
+              python -m playwright install-deps chromium
+            fi
+            date -u +"%T Chromium's system packages from the mirror"
+          fi
+          python -m playwright install chromium
       - name: Find the run that holds the week's artifact
         # download-artifact only sees the current run unless told which run to read;
         # the week's artifact lives on the script run (or the last render/polish that re-uploaded it).
