@@ -357,6 +357,10 @@ visuals:
     blocklist: [pixabay_88266, pixabay_172779, pixabay_5224, pixabay_107491, pixabay_75644, pixabay_9883, pixabay_323200, pixabay_5097, pixabay_10869, pixabay_145631, pixabay_33406, pixabay_7536, pixabay_155718, pixabay_49378, pixabay_371998, pixabay_28320, pixabay_239843, pixabay_2181, pixabay_27693, pixabay_37946, pixabay_32767, pixabay_197931, pixabay_306, pixabay_847, pixabay_5364, pixabay_27706, pixabay_6056, pixabay_6026, pixabay_746, pixabay_2176, pixabay_12126,
                 # W48-en founder review 2026-11-28: alien, moon, rocket, lantern, kaleidoscope, on-air desk, galaxy, cartoons,
                 # coins, hackers, chalkboards, warehouse shelves, near-black frames, a silhouette, 3D toy streets
+                # fourth pass 2026-12-02 (checked by eye on the stock sheets): skylines and towns elsewhere under Gulf
+                # lines (a lakeside TV tower, a church-spire town, a canal sunset, a clock-tower old town, a Ferris-wheel
+                # city), test tubes under a free-zone line, quarantine tape under a health line, a neon corridor
+                pixabay_87965, pixabay_50747, pixabay_230248, pixabay_76395, pixabay_33883, pixabay_37856, pixabay_72359, pixabay_141246,
                 # third pass 2026-12-01 (each checked by eye): a piano as a keyboard, two silhouettes, a European palace
                 # and old town, a microscope and a hospital lab under law lines, smartwatches, Shibuya, an Asian skyline,
                 # a Windows wallpaper, walking legs, a red threat map, Santiago, a neon tunnel, a Kyiv statue, a gavel

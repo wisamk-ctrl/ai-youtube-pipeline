@@ -679,11 +679,22 @@ COUNTRIES = {
 }
 
 
+# A search that names a Gulf place only takes a clip tagged with that place (2026-12-01: "Dubai financial district
+# towers", "Kuwait City towers at sunset" and "Dubai government office building" brought European towns, a Kyiv
+# square and a lakeside TV tower, tagged only "city, towers, dusk").
+GULF_PLACES = {
+    "dubai", "abu", "dhabi", "uae", "emirates", "sharjah", "riyadh", "jeddah", "dammam", "neom", "saudi", "doha",
+    "qatar", "kuwait", "bahrain", "manama", "muscat", "oman", "gulf",
+}
+
+
 def relevance(query: str, tags: str) -> int | None:
     """How many of the query's words a hit's tags share; None when the hit must be rejected
     (no shared word, or an off-topic subject the query did not ask for)."""
     q, t = _words(query), _words(tags)
     if (t & OFF_TOPIC) - q or t & NO_FIGURES or t & NEVER or (t & COUNTRIES) - q:
+        return None
+    if q & GULF_PLACES and not (q & GULF_PLACES) & t:
         return None
     qs, ts = {_stem(w) for w in q}, {_stem(w) for w in t}
     score = len(qs & ts)

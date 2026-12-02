@@ -71,3 +71,10 @@ def test_pixabay_asks_for_film_even_when_animations_came_back(monkeypatch):
     monkeypatch.setattr(va, "_pixabay", fake)
     out = va.pixabay_search("people typing on a laptop", "k")
     assert asked == ["animation", "film"] and len(out) == 10
+
+
+def test_a_gulf_place_in_the_search_must_be_in_the_tags():
+    from pipeline.post.visual_assets import relevance
+    assert relevance("Dubai financial district towers at dusk", "city, towers, dusk, skyline") is None
+    assert relevance("Dubai financial district towers at dusk", "dubai, towers, dusk") is not None
+    assert relevance("Kuwait City towers at sunset", "kuwait, city, sunset") is not None
