@@ -72,7 +72,7 @@ def test_the_finder_sees_every_frame_beside_its_line_in_batches(tmp_path):
     assert [b["type"] for b in content] == ["text", "image", "text", "image", "text"]
     assert content[1]["source"]["media_type"] == "image/jpeg" and content[1]["source"]["type"] == "base64"
     assert "data centre racks" in content[2]["text"] and "Microsoft is building new data centres." in content[2]["text"]
-    assert "English" in c.calls[0]["system"]
+    assert "English" in c.calls[0]["system"][0]["text"]
     assert [f.shot for f in found] == [2] and unchecked == []       # shot 99 does not exist: dropped
 
 
@@ -90,7 +90,7 @@ def test_the_verifier_clears_a_doubt_or_lets_it_stand(tmp_path):
     kept = vc.verify([F(2, "off_topic"), F(3, "not_the_subject")], recs(), frames(tmp_path), c, "opus", "en")
     assert [k["n"] for k in kept] == [3] and kept[0]["problem"] == "not_the_subject" and kept[0]["checked_twice"] is True
     assert c.calls[0]["model"] == "opus" and c.calls[0]["output_config"] == {"effort": "high"}
-    assert "unless the frame clearly shows" in c.calls[0]["system"]
+    assert "unless the frame clearly shows" in c.calls[0]["system"][0]["text"]
 
 
 def result(flags, unchecked=(), ran=True):
