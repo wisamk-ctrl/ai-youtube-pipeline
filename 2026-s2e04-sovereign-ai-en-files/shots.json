@@ -539,8 +539,10 @@
   "start": 201.84,
   "end": 205.7,
   "seconds": 3.86,
-  "notes": [],
-  "asset": "shot_037_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4c68f49fa3c81478242d591f.mp4",
   "line": "It founded the university MBZUAI in 2019"
  },
  {
@@ -714,9 +716,9 @@
   "end": 282.18,
   "seconds": 5.7,
   "notes": [
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "21af2c0cc887b30a190f5e89.mp4",
+  "asset": "997bf021a61eb8fc9174f594.mp4",
   "line": "The fund says HUMAIN builds \"the entire AI stack,\" and supports Vision 2030 \"by reducing"
  },
  {
