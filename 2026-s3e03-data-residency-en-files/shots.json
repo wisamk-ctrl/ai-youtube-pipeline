@@ -8,9 +8,10 @@
   "end": 21.4,
   "seconds": 21.4,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "Your AI vendor says your data stays in the UAE That promise is often about where it is stored Where the model actually reads it can be another country By the end, you'll know how to tell those apart Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -400,10 +401,8 @@
   "start": 156.22,
   "end": 161.68,
   "seconds": 5.46,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "02235815ab73ca4b8ad3ff4e.mp4",
+  "notes": [],
+  "asset": "shot_027_stock.mp4",
   "line": "Its Article 13 covers health data linked to health services provided inside the UAE"
  },
  {
@@ -457,9 +456,9 @@
   "end": 187.6,
   "seconds": 8.54,
   "notes": [
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "923087671f9d9d5c1389136c.mp4",
+  "asset": "02246522a52e8ffe15ebf4a9.mp4",
   "line": "Latham and Watkins, an international law firm reports that a 2021 ministerial decision kept the in-country default but added exemptions"
  },
  {
@@ -482,10 +481,8 @@
   "start": 193.56,
   "end": 197.84,
   "seconds": 4.28,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "0b23893dc7ffe789aa5001b0.mp4",
+  "notes": [],
+  "asset": "shot_033_stock.mp4",
   "line": "Several still require a copy of the data to stay in the UAE"
  },
  {
@@ -497,10 +494,9 @@
   "end": 204.46,
   "seconds": 6.62,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "0d9371d84ea336e8b0ad41e6.mp4",
+  "asset": "243bd0ed5448e29f6f090335.mp4",
   "line": "Now banks The Central Bank of the UAE has an outsourcing regulation, in force since July 2021"
  },
  {
@@ -557,7 +553,8 @@
   "end": 225.4,
   "seconds": 3.4,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "1e70f43756fd9f77e1c13e4d.mp4",
   "line": "Those duties reach the provider's subcontractors too"
@@ -648,9 +645,9 @@
   "end": 260.9,
   "seconds": 6.46,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "a062d04c7996c8027d95ea03.mp4",
+  "asset": "35278f93d597b1e80b42251c.mp4",
   "line": "A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests"
  },
  {
@@ -693,10 +690,9 @@
   "seconds": 7.9,
   "notes": [
    "absorbed a 1.8s visual shot",
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "d6e8bd684e9e40ce768cbdc8.mp4",
+  "asset": "9447f20c14dc97b51307757b.mp4",
   "line": "Then there is a proposal In October 2026, SDAIA opened a consultation on draft rules It closed on the fifth of November"
  },
  {
@@ -776,8 +772,10 @@
   "start": 308.48,
   "end": 312.49,
   "seconds": 4.01,
-  "notes": [],
-  "asset": "shot_053_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c0b927e2f30350b15d8eee17.mp4",
   "line": "It runs on GPUs, specialised chips built for that heavy maths"
  },
  {
@@ -816,10 +814,9 @@
   "end": 327.64,
   "seconds": 5.4,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "e41c1d16d6ad229468e06fc4.mp4",
+  "asset": "9ccddb6052eb6b3c70cd0c89.mp4",
   "line": "Inference residency means the model's GPU work on that content also runs only in that region"
  },
  {
@@ -857,10 +854,9 @@
   "end": 346.54,
   "seconds": 4.58,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "8829991ad34a5b3a67480fa6.mp4",
+  "asset": "ee68cec934dbde0a64d07c60.mp4",
   "line": "Inference residency means the reading happens in the same building as the vault"
  },
  {
@@ -956,7 +952,8 @@
   "end": 382.56,
   "seconds": 3.94,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "0fc85633a2846cebae96ee1e.mp4",
   "line": "At the time of recording, the UAE option has fewer features"
@@ -1138,9 +1135,9 @@
   "end": 465.88,
   "seconds": 3.06,
   "notes": [
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "f78589d3ca25b4ea5669bacc.mp4",
+  "asset": "79565850053bb32939c96fee.mp4",
   "line": "A cloud region is a cluster of data centres in one area"
  },
  {
@@ -1690,7 +1687,8 @@
   "end": 692.22,
   "seconds": 4.78,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "44de371c10414fac1231c7d4.mp4",
   "line": "Where data sits, a rule that it must sit there and whose law reaches it"
