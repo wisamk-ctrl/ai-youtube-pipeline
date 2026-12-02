@@ -485,10 +485,25 @@ def card_clip(frames_dir: Path, count: int, seconds: float, dest: Path, w: int, 
     return dest
 
 
+def source_rate(src: Path) -> float:
+    """Frames a second of a clip's picture; 0.0 when it cannot be read."""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate",
+                              "-of", "csv=p=0", str(src)], capture_output=True, text=True, check=True).stdout.strip().strip(",")
+        num, _, den = out.partition("/")
+        return float(num) / float(den or 1)
+    except (OSError, ValueError, ZeroDivisionError, subprocess.SubprocessError):
+        return 0.0
+
+
 def stock_clip(src: Path, seconds: float, dest: Path, w: int, h: int, fps: int) -> Path:
     n = max(1, round(seconds * fps))
+    # A source faster than the episode (50 or 60 a second) has its extra frames dropped before the scale, not after
+    # it: the same frames are kept either way, and the dropped ones are no longer scaled to the picture's size first
+    # (2026-12-02, tests/test_stock_rate.py). A slower source is scaled first: it has fewer frames than the episode.
+    first, later = (f"fps={fps},", "") if source_rate(src) > fps + 0.5 else ("", f"fps={fps},")
     _ff("-stream_loop", "-1", "-i", str(src),
-        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},eq=brightness=-0.03:saturation=0.95,scale=out_range=tv,setsar=1",
+        "-vf", f"{first}scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},{later}eq=brightness=-0.03:saturation=0.95,scale=out_range=tv,setsar=1",
         "-frames:v", str(n), *_enc(fps), str(dest))
     return dest
 

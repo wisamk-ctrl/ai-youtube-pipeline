@@ -876,6 +876,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   853 s against an expected 798 s, 7% worse, and each stock encode took 2.2x as long when two ran together. The
   four processors are already full with the two card workers and one encode: side by side only makes them wait.
   Less work is the only way to shorten this stage, not more of it at once (commit 0c43c60, reverted).
+- **A fast stock source drops to the episode's frame rate before the scale** (`visual_assets.stock_clip`,
+  `tests/test_stock_rate.py`, 2026-12-02). Frame for frame the same clip for 24, 25, 30, 50, 59.94 and 60 a
+  second sources. Small: on the Mac a 60-a-second source at 4K took 10% less processor time, and only the faster
+  sources gain. Not measured on GitHub: the gain is inside the run-to-run spread of the machines.
 - **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
   AMD EPYC 7763; the four that found it were on an EPYC 9V74 or 9V45 (the Output check step prints the model).
   This run was a 7763 again and still ran Whisper (205 s): the week's artifact holds the transcript only under
