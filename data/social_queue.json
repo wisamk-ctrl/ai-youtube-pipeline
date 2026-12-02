@@ -1603,5 +1603,68 @@
         "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533349262865260544"
       }
     }
+  },
+  {
+    "id": "2026-12-01-brk-anthropic-model-delay-en#1",
+    "week": "2026-12-01-brk-anthropic-model-delay-en",
+    "lang": "en",
+    "file": "2026-12-01-brk-anthropic-model-delay-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-01-brk-anthropic-model-delay-en/2026-12-01-brk-anthropic-model-delay-en-short-01.mp4",
+    "title": "Anthropic Delays AI Model",
+    "due": "2026-12-02T07:00:06Z",
+    "question": "Should Gulf companies prefer AI vendors that slow down for safety?",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf companies prefer AI vendors that slow down for safety? Answer in the comments.\n\nAnthropic Delays AI Model\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Should Gulf companies prefer AI vendors that slow down for safety? Answer in the comments.\n\nAnthropic Delays AI Model\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Should Gulf companies prefer AI vendors that slow down for safety? Answer in the comments.\n\nAnthropic Delays AI Model\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Should Gulf companies prefer AI vendors that slow down for safety? Answer in the comments.\n\nAnthropic Delays AI Model\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "Anthropic is slowing down, on purpose.\nThe company has delayed an AI model by 6 weeks, a move discussed on Yahoo Finance by Jeff Richards of Notable Capital, an early Anthropic investor. Richards says Anthropic has always called itself the responsible AI company, and that slowing down as a public company signals confidence in where it is headed. Letters from Dario and Sam Altman the same day stressed the need to keep AI under control. For Gulf businesses and governments choosing AI partners, the pace of a vendor's releases may now matter as much as its features.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-02T07:00:07Z",
+        "url": "https://youtube.com/shorts/Q905CZpZOYY",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "Ugx5v2nzbbfxrqSUEg54AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-02T07:00:07Z",
+        "media_id": "18464038537148285",
+        "url": "https://www.instagram.com/reel/Dgb99xFhM5w/",
+        "via": "composio"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-02T07:00:07Z",
+        "video_id": "1465142925158449",
+        "url": "https://www.facebook.com/reel/1465142925158449",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-02T07:00:07Z",
+        "buffer_id": "6b0fc227daec19e797f7e520",
+        "url": "https://tiktok.com/@aithisweek/video/7714598242842938645",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-02T07:00:07Z",
+        "post": "urn:li:ugcPost:7533787679876857856",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533787679876857856"
+      }
+    }
   }
 ]
