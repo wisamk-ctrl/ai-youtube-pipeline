@@ -301,8 +301,10 @@
   "start": 120.44,
   "end": 128.3,
   "seconds": 7.86,
-  "notes": [],
-  "asset": "shot_022_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "d49d6a48959f594e81280116.mp4",
   "line": "There is regional evidence too The Mohammed Bin Rashid School of Government a Dubai public-policy school, surveyed Dubai Government employees"
  },
  {
@@ -1388,8 +1390,10 @@
   "start": 509.4,
   "end": 514.42,
   "seconds": 5.02,
-  "notes": [],
-  "asset": "shot_101_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "96d4b51071a073ed3c2005bb.mp4",
   "line": "Oxford's Blavatnik School, part of the University of Oxford, summarises them this way"
  },
  {
@@ -1741,10 +1745,10 @@
   "seconds": 5.56,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «office tower at night, floors going dark»",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "f8365f98245963af0417041e.mp4",
+  "asset": "bbc5f1cdaf95364bfbf43282.mp4",
   "line": "For the Gulf, this matches what the Central Bank of the UAE already asks of licensed financial"
  },
  {
