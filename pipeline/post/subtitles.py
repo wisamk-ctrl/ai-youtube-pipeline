@@ -105,12 +105,42 @@ def whisper_model(language: str | None) -> str:
     return os.environ.get(f"WHISPER_MODEL_{lang}") or os.environ.get("WHISPER_MODEL") or "large-v3"
 
 
+def voice_name(video: Path) -> str | None:
+    """The name voice-first assembly gave this talking head's voice (`voice` in talking_head.source.txt), or None.
+    2026-12-02: assembly encodes talking_head.mp4 again on every run and one GitHub machine in five wrote other
+    bytes for the same sound, so a transcript kept under the file's bytes was missed (208 s of Whisper). The note
+    is trusted only for the file it is named after and only while that file is as long as the note says: a
+    talking head put there by another route goes by its bytes."""
+    video = Path(video)
+    try:
+        lines = video.with_name(video.stem + ".source.txt").read_text(encoding="utf-8").splitlines()
+        if not lines or not lines[0].startswith("voice-first"):
+            return None
+        facts = json.loads(lines[-1])
+        voice, said = facts.get("voice"), float(facts["duration"])
+        if not voice:
+            return None
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                             capture_output=True, text=True, check=True).stdout
+        return str(voice) if abs(float(out.strip()) - said) <= 0.1 else None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+        return None
+
+
+def _heard_keys(video: Path, model_size: str, language: str, vad: bool = True) -> list[str]:
+    """Where this file's transcript is kept, and where one kept before 2026-12-02 would be: under the voice's
+    name when assembly gave one, then under the file's bytes."""
+    tail = f":{model_size}:{language}" + ("" if vad else ":novad")
+    name = voice_name(video)
+    return ([f"voice-{name}{tail}"] if name else []) + [f"{_sha256(Path(video))}{tail}"]
+
+
 def heard_key(video: Path, model_size: str | None = None, language: str | None = None) -> str:
     """The transcript-cache key `transcribe_words` uses for this file."""
     from pipeline.language import week_language
     language = language or week_language(Path(video).resolve().parent.name)
     model_size = model_size or whisper_model(language)
-    return f"{_sha256(Path(video))}:{model_size}:{language}"
+    return _heard_keys(video, model_size, language)[0]
 
 
 def remember(video: Path, words: list[Word]) -> None:
@@ -122,7 +152,8 @@ def transcribe_words(video: Path, model_size: str | None = None, cache: Path | N
                      language: str | None = None, vad: bool = True, key: str | None = None) -> list[Word]:
     """Every word Whisper hears, with its own start and end time.
 
-    Cached in <video folder>/heard.json, keyed by the video file's sha256, the model and the language, so a
+    Cached in <video folder>/heard.json, keyed by the voice's name (`voice_name`) or else the video file's
+    sha256, with the model and the language, so a
     post re-run on the same talking_head (repair and run_post both land here) skips Whisper.
     `cache=False` disables it; a Path puts it elsewhere."""
     # The week folder names the language: output/<week>-en is the English version (pipeline/language.py).
@@ -130,11 +161,14 @@ def transcribe_words(video: Path, model_size: str | None = None, cache: Path | N
     language = language or week_language(Path(video).resolve().parent.name)
     model_size = model_size or whisper_model(language)
     cache_path = (Path(video).parent / HEARD_CACHE) if cache is True else (cache or None)
-    key = (key or f"{_sha256(Path(video))}:{model_size}:{language}" + ("" if vad else ":novad")) if cache_path else ""
-    if cache_path:
-        hit = _cache_read(cache_path, key)
+    keys = ([key] if key else _heard_keys(video, model_size, language, vad)) if cache_path else []
+    for k in keys:
+        hit = _cache_read(cache_path, k)
         if hit is not None:
-            log.info("Whisper %s: %d words from %s (same video, same model)", model_size, len(hit), cache_path.name)
+            if k != keys[0]:   # kept under the bytes before the voice had a name: keep it under the name too
+                _cache_write(cache_path, keys[0], hit)
+            log.info("Whisper %s: %d words from %s (same %s, same model)", model_size, len(hit), cache_path.name,
+                     "voice" if k.startswith("voice-") else "video")
             return hit
 
     from faster_whisper import WhisperModel  # imported lazily: heavy, optional
@@ -148,7 +182,7 @@ def transcribe_words(video: Path, model_size: str | None = None, cache: Path | N
     log.info("Whisper %s: language=%s p=%.2f", model_size, info.language, info.language_probability)
     words = [Word(w.start, w.end, w.word) for seg in segments for w in (seg.words or [])]
     if cache_path:
-        _cache_write(cache_path, key, words)
+        _cache_write(cache_path, keys[0], words)
     return words
 
 

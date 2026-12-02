@@ -35,6 +35,7 @@ HeyGen API credits are empty, so CI never calls HeyGen. The route runs in three 
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -361,11 +362,12 @@ def voice_check(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Pat
     return dest
 
 
-def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, spoken: str | None = None) -> Path:
-    """narration.wav + talking_head.mp4 (+ face_spans.json, talking_head.source.txt) from the chunks."""
-    v, vf = cfg.get("visuals", {}), _cfg(cfg)
-    w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
-    gap = float(vf.get("gap_seconds", 0.25))
+VOICE_RECIPE = 1   # raise when `assemble` changes how the same recordings and settings become the narration
+
+
+def placing(cfg: dict[str, Any]) -> dict[str, float]:
+    """The settings that place the voice on the narration's timeline."""
+    vf = _cfg(cfg)
     # lead_in: seconds the opening face holds its first frame, with the music, before the first word; lead_out: a beat
     # after the last word (founder 2026-11-25: the trailer's first word on frame one felt abrupt). Both default 0.
     lead = max(0.0, float(vf.get("lead_in", 0) or 0))
@@ -375,12 +377,37 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     tempo = tempo if 0.5 <= tempo <= 2.0 else 1.0
     ends = float(vf.get("pace_ends", 1.0) or 1.0)
     ends = ends if 0.7 <= ends <= 1.0 else 1.0
+    return {"gap": float(vf.get("gap_seconds", 0.25)), "lead": lead, "lead_out": lead_out, "tempo": tempo, "ends": ends}
+
+
+def voice_name(entries: list[dict[str, Any]], sources: list[Path], cfg: dict[str, Any]) -> str | None:
+    """A name for the narration these recordings make: the same on every machine, another when a line is voiced
+    again or a setting that places the voice changes. The kept transcript goes by it (subtitles.voice_name), because
+    the talking head's own bytes differ between machines (2026-12-02). None for the founder's own read: its edit
+    depends on more than is named here, so that file goes by its bytes."""
+    if any(e.get("clean") for e in entries):
+        return None
+    h = hashlib.sha256(json.dumps({"recipe": VOICE_RECIPE, **placing(cfg)}, sort_keys=True).encode())
+    for e, src in zip(entries, sources):
+        h.update(f"|{e['role']}:".encode())
+        with open(src, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+    return h.hexdigest()[:32]
+
+
+def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, spoken: str | None = None) -> Path:
+    """narration.wav + talking_head.mp4 (+ face_spans.json, talking_head.source.txt) from the chunks."""
+    v, vf = cfg.get("visuals", {}), _cfg(cfg)
+    w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
+    gap, lead, lead_out, tempo, ends = (placing(cfg)[k] for k in ("gap", "lead", "lead_out", "tempo", "ends"))
     work = out_dir / "assemble"
     work.mkdir(parents=True, exist_ok=True)
-    wavs, faces, tops, t = [], [], [], lead
+    wavs, faces, tops, srcs, t = [], [], [], [], lead
     known: list | None = []            # every word of the narration with its time, when all chunks know theirs
     for n, e in enumerate(entries):
         src = download(e["audio"], work / f"{e['id']}.audio")
+        srcs.append(src)
         wav = work / f"{e['id']}.wav"
         slow = [] if e.get("clean") or tempo == 1.0 else ["-af", f"atempo={tempo:.3f}"]   # never the founder's own read
         plan = None
@@ -454,15 +481,16 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
          graph + f"[v{len(faces)}]format=yuv420p[v]", "-map", "[v]", "-map", f"{len(faces)}:a",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
          "-t", f"{total:.3f}", "-movflags", "+faststart", str(dest))
+    spans = [{"id": i, "start": a, "end": b} for i, _, a, b in faces]
+    (out_dir / "face_spans.json").write_text(json.dumps(spans, indent=2), encoding="utf-8")
+    facts = {"duration": round(total, 3), "width": w, "height": h, "faces": len(faces)}
+    voice = voice_name(entries, srcs, cfg)     # before the note is read: `remember` and the captions go by it
+    (out_dir / "talking_head.source.txt").write_text(
+        "voice-first assemble\n" + "\n".join(f"{e['id']}: {e['audio']} {e['video']}".rstrip() for e in entries)
+        + f"\n{json.dumps(dict(facts, voice=voice) if voice else facts)}\n", encoding="utf-8")
     if known:   # the edit already knows every word and its time: captions need no second Whisper pass
         from pipeline.post.subtitles import remember
         remember(dest, known)
-    spans = [{"id": i, "start": a, "end": b} for i, _, a, b in faces]
-    (out_dir / "face_spans.json").write_text(json.dumps(spans, indent=2), encoding="utf-8")
-    (out_dir / "talking_head.source.txt").write_text(
-        "voice-first assemble\n" + "\n".join(f"{e['id']}: {e['audio']} {e['video']}".rstrip() for e in entries)
-        + f"\n{json.dumps({'duration': round(total, 3), 'width': w, 'height': h, 'faces': len(faces)})}\n",
-        encoding="utf-8")
     shutil.rmtree(work, ignore_errors=True)
     log.info("Assembled %s: %.0f s narration, %d chunks, %d face videos", dest, total, len(entries), len(faces))
     return dest

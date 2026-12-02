@@ -849,7 +849,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   transcript, the fifth (the slowest machine: talking head 483 s against 267 to 372 s) made a different one and
   ran Whisper for 208 s. Its captions also came out slightly different (2180 words anchored, not 2177). The
   machine's make is not in the log, so "other hardware gives other bytes" is the likely cause, not a proven one.
-  Open: key the transcript to what goes into the talking head (the chunks and the settings), not to its bytes.
+  Done 2026-12-02: the transcript is kept under the voice's name (`voicefirst.voice_name`: the chunk recordings'
+  own bytes, their order and roles, and the gap, lead, tempo and pace settings), written as `voice` in
+  `talking_head.source.txt` and read by `subtitles.voice_name`. A preview and the 4K render now share one
+  transcript. The note is trusted only for `talking_head.mp4` and only while that file is as long as the note
+  says; the founder's own read still goes by the file's bytes; a transcript kept under the bytes is still found.
+  Raise `VOICE_RECIPE` when `assemble` changes how the same recordings become the narration, or a stale
+  transcript is reused (`tests/test_transcript_key.py`). Not yet seen on GitHub.
 - **One overlay now lays every label** (`overlays.card_graph`, `tests/test_label_overlay.py`). The labels arrive as
   one stream of still frames, each timed into the gap before its window; labels on screen together get a further
   overlay each. Frame for frame the same picture as the chain of overlays. Measured on 30 s of 4K on the Mac with
