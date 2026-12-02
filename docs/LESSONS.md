@@ -871,9 +871,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   stock clip encodes 472 s, done one at a time by the loop that chooses the clips; then 149 s waiting for the two
   card workers; searches, downloads and photos about 12 s. A 4K render reuses nothing from the 1080p preview (6
   of 130 clips). The final pass (747 s for 764 s of picture) is one 4K encode at about real time.
-- **Stock clips are encoded side by side** (`visuals.stock.encode_workers`, default 2; `tests/test_stock_side_by_side.py`,
-  2026-12-02). The clip is still chosen in shot order; its encode and its copy into `card_cache/` run on a second
-  pool. A failed encode becomes a house shot after the loop, and its row and credit are taken back out.
+- **Encoding stock clips two at a time did not help; taken back out (run 46931005902, 2026-12-02).** With the
+  machine's speed allowed for (the six other encode stages ran 1.26x slower than in run 46911366473), visuals took
+  853 s against an expected 798 s, 7% worse, and each stock encode took 2.2x as long when two ran together. The
+  four processors are already full with the two card workers and one encode: side by side only makes them wait.
+  Less work is the only way to shorten this stage, not more of it at once (commit 0c43c60, reverted).
 - **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
   AMD EPYC 7763; the four that found it were on an EPYC 9V74 or 9V45 (the Output check step prints the model).
   This run was a 7763 again and still ran Whisper (205 s): the week's artifact holds the transcript only under
