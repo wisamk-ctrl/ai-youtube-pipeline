@@ -266,12 +266,12 @@ def _less_face(shots: list[Shot], face_mode: str, keep: float, hide: list[tuple[
 
 
 def _only_faces(shots: list[Shot], spans: list[tuple[float, float]], min_shot: float = 1.0) -> list[Shot]:
-    from pipeline.scripting.director import HOUSE_STOCK
-    pool = HOUSE_STOCK + HOUSE_EXTRA
     base = []
-    for n, s in enumerate(shots):   # no face (nor corner presenter) outside the spans: the render has none
+    for s in shots:   # no face (nor corner presenter) outside the spans: the render has none
         if s.mode == "face":
-            base.append(Shot("visual", "stock", pool[n % len(pool)], s.start, s.end, ["voice-first: no face here"]))
+            # Our house animation, not a stock search: the line is the presenter's own (a greeting, a sign-off), so
+            # no footage fits it (s3e03 draft 2026-12-02: a fiery sunset, before that a neon tunnel, over the sign-off)
+            base.append(Shot("visual", "motion", "house animation", s.start, s.end, ["voice-first: no face here"]))
         else:
             base.append(Shot("visual", s.kind, s.payload, s.start, s.end, list(s.notes)))
     spans = sorted(spans)

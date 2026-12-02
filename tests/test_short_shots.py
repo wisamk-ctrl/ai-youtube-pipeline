@@ -72,3 +72,9 @@ def test_a_frame_long_leftover_after_the_last_face_clip_is_not_a_shot():
     """W48-en: the sign-off face clip ended 0.01 s before the audio, and a one-frame stock shot closed the episode."""
     out = v._only_faces([Shot("visual", "stock", "racks", 0.0, 10.0), Shot("face", "", "", 10.0, 18.0)], [(10.0, 17.99)], min_shot=3.0)
     assert lens(out) == [("visual", "stock", 0.0, 10.0), ("face", "", 10.0, 18.0)]
+
+
+def test_a_face_line_without_a_face_clip_gets_the_house_animation():
+    # s3e03 draft 2026-12-02: a stock search put a fiery sunset over the presenter's sign-off
+    out = v._only_faces([Shot("visual", "stock", "racks", 0.0, 10.0), Shot("face", "", "", 10.0, 18.0)], [], min_shot=3.0)
+    assert (out[-1].kind, out[-1].payload) == ("motion", "house animation")
