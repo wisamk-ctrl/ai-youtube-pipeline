@@ -2,66 +2,66 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 59.03
+      "seconds": 37.78
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 2.44
-    },
-    {
-      "stage": "visuals (stock, photos, cards)",
-      "seconds": 85.2
-    },
-    {
-      "stage": "edited cut",
-      "seconds": 109.07
-    },
-    {
-      "stage": "cue cards",
-      "seconds": 9.91
-    },
-    {
-      "stage": "audio master (music, sting, loudness)",
-      "seconds": 94.23
-    },
-    {
-      "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 111.4
-    },
-    {
-      "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 24.88
-    },
-    {
-      "stage": "thumbnails",
       "seconds": 1.29
     },
     {
+      "stage": "visuals (stock, photos, cards)",
+      "seconds": 68.61
+    },
+    {
+      "stage": "edited cut",
+      "seconds": 67.45
+    },
+    {
+      "stage": "cue cards",
+      "seconds": 8.5
+    },
+    {
+      "stage": "audio master (music, sting, loudness)",
+      "seconds": 52.83
+    },
+    {
+      "stage": "final pass (labels, captions, sting, end card)",
+      "seconds": 72.17
+    },
+    {
+      "stage": "visual check (a frame of every shot, looked at)",
+      "seconds": 18.72
+    },
+    {
+      "stage": "thumbnails",
+      "seconds": 0.96
+    },
+    {
       "stage": "shorts",
-      "seconds": 131.0
+      "seconds": 84.17
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 62.61
+      "seconds": 63.01
     },
     {
       "stage": "visuals: stock pick (+ late downloads)",
-      "seconds": 6.64
+      "seconds": 2.62
     },
     {
       "stage": "visuals: stock encodes",
-      "seconds": 12.19
+      "seconds": 1.75
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
-      "seconds": 2.3
+      "seconds": 0.0
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 6.18
+      "seconds": 0.0
     }
   ],
-  "total_s": 628.47
+  "total_s": 412.48
 }
