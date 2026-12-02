@@ -23,15 +23,16 @@ def decide(week: str, qc: str, settings: dict, now: datetime | None = None) -> t
     until = (settings.get("breaking") or {}).get("auto_post_until")
     if not until:
         return False, "auto-posting is off: waiting for your `post`"
-    end = until if isinstance(until, datetime) else datetime.fromisoformat(str(until))
-    if now >= end:
+    forever = str(until).strip().lower() == "never"   # founder 2026-12-02: on for good, no end date
+    end = None if forever else until if isinstance(until, datetime) else datetime.fromisoformat(str(until))
+    if end and now >= end:
         return False, f"the auto-post test ended {end:%a %d %b %H:%M}: waiting for your `post`"
     if "-brk-" not in week:
         return False, "only breaking Shorts post on their own: waiting for your `post`"
     if not qc.strip().startswith(PASSED):
         flagged = "\n".join(ln for ln in qc.splitlines() if ln.startswith("- ")) or "no automatic check result"
         return False, f"not sure, so held for you:\n{flagged}"
-    return True, f"posting now on its own (your test until {end:%a %d %b %H:%M})"
+    return True, ("posting now on its own" if forever else f"posting now on its own (your test until {end:%a %d %b %H:%M})")
 
 
 if __name__ == "__main__":
