@@ -362,6 +362,116 @@ def voice_check(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Pat
     return dest
 
 
+def _picture_in_one(faces: list[tuple], tops: list[float], narration: Path, dest: Path, out_dir: Path,
+                    cfg: dict[str, Any], total: float, lead: float, tempo: float) -> None:
+    """talking_head.mp4 as it was made until 2026-12-02: one encode that draws the backdrop for the whole length and
+    lays every face over it. Kept for when the parts fail."""
+    v, vf = cfg.get("visuals", {}), _cfg(cfg)
+    w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
+    graph = f"color=c={vf.get('backdrop', '0x0B1220')}:s={w}x{h}:r={fps}:d={total:.3f}[v0];"
+    extra: list[str] = []          # one looped backdrop image per upright face clip, after the narration input
+    for k, (_, clip, a, b) in enumerate(faces, 1):
+        cw, ch = _size(clip)
+        if ch > cw and str(vf.get("upright_face", "side")) == "side":
+            # An upright clip keeps its whole height (the hands and shoulders are what make it look natural)
+            # on the far side of a branded frame; cropping it to the wide frame leaves a face and nothing else.
+            from pipeline.post.packaging import opening_backdrop
+            pw = int(round(cw * h / ch / 2) * 2)
+            bg = opening_backdrop(out_dir, cfg, pw, w, h)
+            idx = len(faces) + 1 + len(extra) // 4
+            extra += ["-loop", "1", "-i", str(bg)]
+            x = 0 if cfg.get("language", "ar") == "ar" else w - pw
+            graph += (f"[{idx}:v]fps={fps},scale={w}:{h},setsar=1[bg{k}];"
+                      f"[{k - 1}:v]setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf{k}];"
+                      f"[bg{k}][pf{k}]overlay=x={x}:y=0:shortest=1,")
+        else:
+            # `top` says where the crop sits (0 = the top edge, 0.5 = the middle).
+            graph += (f"[{k - 1}:v]setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
+                      f"crop={w}:{h}:(iw-{w})/2:(ih-{h})*{tops[k - 1]:.3f},fps={fps},setsar=1,")
+        hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead and k == 1 and a == 0.0 else ""
+        graph += (f"{hold}tpad=stop_mode=clone:stop_duration={b - a:.3f},trim=duration={b - a:.3f},"
+                  f"setpts=PTS-STARTPTS+{a:.3f}/TB[f{k}];"
+                  f"[v{k - 1}][f{k}]overlay=enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[v{k}];")
+    _run(*[x for f in faces for x in ("-i", str(f[1]))], "-i", str(narration), *extra, "-filter_complex",
+         graph + f"[v{len(faces)}]format=yuv420p[v]", "-map", "[v]", "-map", f"{len(faces)}:a",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
+         "-t", f"{total:.3f}", "-movflags", "+faststart", str(dest))
+
+
+_X264 = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-bf", "0", "-pix_fmt", "yuv420p"]
+
+
+def _picture_from_parts(faces: list[tuple], tops: list[float], narration: Path, dest: Path, work: Path, out_dir: Path,
+                        cfg: dict[str, Any], total: float, lead: float, tempo: float) -> None:
+    """talking_head.mp4 from parts joined without encoding: each face clip encoded for its own span, the backdrop
+    encoded once as one second and listed as often as each gap needs (plus the gap's odd frames). The single encode
+    drew 4K backdrop frames for the whole episode and passed each through one overlay per face: 290 s on GitHub's
+    machine for W48-en, where the face is on screen for 61 s of 764. No B-frames, so the join is exact (edit.copyable)."""
+    v, vf = cfg.get("visuals", {}), _cfg(cfg)
+    w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
+    frames = round(total * fps)
+    parts = work / "parts"
+    parts.mkdir(parents=True, exist_ok=True)
+    out = ["-r", str(fps), "-video_track_timescale", str(fps * 1000)]
+    stills: dict[int, Path] = {}
+    listing: list[Path] = []
+    jobs: list = []
+
+    def backdrop(n: int) -> None:
+        """n frames of the backdrop onto the list."""
+        whole, rest = divmod(n, fps)
+        for count in [fps] * whole + ([rest] if rest else []):
+            if count not in stills:
+                stills[count] = parts / f"backdrop_{count}.mp4"
+                jobs.append(lambda count=count: _run(
+                    "-f", "lavfi", "-i", f"color=c={vf.get('backdrop', '0x0B1220')}:s={w}x{h}:r={fps}",
+                    "-frames:v", str(count), *_X264, *out, str(stills[count])))
+            listing.append(stills[count])
+
+    at = 0
+    for k, (_, clip, a, b) in enumerate(faces):
+        first, last = max(at, round(a * fps)), min(frames, round(b * fps))
+        if last <= first:
+            continue
+        backdrop(first - at)
+        n = last - first
+        hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead and k == 0 and a == 0.0 else ""
+        pad = f"{hold}tpad=stop_mode=clone:stop_duration={n / fps + 1:.3f}[v]"      # held on its last frame to the span's end
+        cw, ch = _size(clip)
+        extra: list[str] = []
+        if ch > cw and str(vf.get("upright_face", "side")) == "side":
+            # An upright clip keeps its whole height (the hands and shoulders are what make it look natural)
+            # on the far side of a branded frame; cropping it to the wide frame leaves a face and nothing else.
+            from pipeline.post.packaging import opening_backdrop
+            pw = int(round(cw * h / ch / 2) * 2)
+            extra = ["-loop", "1", "-i", str(opening_backdrop(out_dir, cfg, pw, w, h))]
+            x = 0 if cfg.get("language", "ar") == "ar" else w - pw
+            graph = (f"[1:v]fps={fps},scale={w}:{h},setsar=1[bg];"
+                     f"[0:v]setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf];"
+                     f"[bg][pf]overlay=x={x}:y=0:shortest=1,{pad}")
+        else:
+            # `top` says where the crop sits (0 = the top edge, 0.5 = the middle).
+            graph = (f"[0:v]setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
+                     f"crop={w}:{h}:(iw-{w})/2:(ih-{h})*{tops[k]:.3f},fps={fps},setsar=1,{pad}")
+        seg = parts / f"face_{k:02d}.mp4"
+        jobs.append(lambda clip=clip, extra=extra, graph=graph, n=n, seg=seg: _run(
+            "-i", str(clip), *extra, "-filter_complex", graph, "-map", "[v]", "-frames:v", str(n), *_X264, *out, str(seg)))
+        listing.append(seg)
+        at = last
+    backdrop(frames - at)
+    from pipeline.post.jobs import run_all, workers
+    run_all(jobs, workers(cfg))
+    (parts / "list.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in listing), encoding="utf-8")
+    joined = work / "talking_head.parts.mp4"
+    _run("-f", "concat", "-safe", "0", "-i", str(parts / "list.txt"), "-i", str(narration), "-map", "0:v", "-map", "1:a",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(joined))
+    got = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames",
+                          "-of", "csv=p=0", str(joined)], capture_output=True, text=True, check=True).stdout.strip().strip(",")
+    if int(got) != frames:
+        raise RuntimeError(f"the parts joined to {got} frames, expected {frames}")
+    joined.replace(dest)
+
+
 VOICE_RECIPE = 1   # raise when `assemble` changes how the same recordings and settings become the narration
 
 
@@ -452,35 +562,12 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     _run(*[x for p in wavs for x in ("-i", str(p))], "-filter_complex",
          pads + "".join(f"[a{n}]" for n in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1[a]",
          "-map", "[a]", "-c:a", "pcm_s16le", str(narration))
-    graph = f"color=c={vf.get('backdrop', '0x0B1220')}:s={w}x{h}:r={fps}:d={total:.3f}[v0];"
-    extra: list[str] = []          # one looped backdrop image per upright face clip, after the narration input
-    for k, (_, clip, a, b) in enumerate(faces, 1):
-        cw, ch = _size(clip)
-        if ch > cw and str(vf.get("upright_face", "side")) == "side":
-            # An upright clip keeps its whole height (the hands and shoulders are what make it look natural)
-            # on the far side of a branded frame; cropping it to the wide frame leaves a face and nothing else.
-            from pipeline.post.packaging import opening_backdrop
-            pw = int(round(cw * h / ch / 2) * 2)
-            bg = opening_backdrop(out_dir, cfg, pw, w, h)
-            idx = len(faces) + 1 + len(extra) // 4
-            extra += ["-loop", "1", "-i", str(bg)]
-            x = 0 if cfg.get("language", "ar") == "ar" else w - pw
-            graph += (f"[{idx}:v]fps={fps},scale={w}:{h},setsar=1[bg{k}];"
-                      f"[{k - 1}:v]setpts=PTS/{tempo:.3f},scale={pw}:{h},fps={fps},setsar=1[pf{k}];"
-                      f"[bg{k}][pf{k}]overlay=x={x}:y=0:shortest=1,")
-        else:
-            # `top` says where the crop sits (0 = the top edge, 0.5 = the middle).
-            graph += (f"[{k - 1}:v]setpts=PTS/{tempo:.3f},scale={w}:{h}:force_original_aspect_ratio=increase,"
-                      f"crop={w}:{h}:(iw-{w})/2:(ih-{h})*{tops[k - 1]:.3f},fps={fps},setsar=1,")
-        hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead and k == 1 and a == 0.0 else ""
-        graph += (f"{hold}tpad=stop_mode=clone:stop_duration={b - a:.3f},trim=duration={b - a:.3f},"
-                  f"setpts=PTS-STARTPTS+{a:.3f}/TB[f{k}];"
-                  f"[v{k - 1}][f{k}]overlay=enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[v{k}];")
     dest = out_dir / "talking_head.mp4"
-    _run(*[x for f in faces for x in ("-i", str(f[1]))], "-i", str(narration), *extra, "-filter_complex",
-         graph + f"[v{len(faces)}]format=yuv420p[v]", "-map", "[v]", "-map", f"{len(faces)}:a",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
-         "-t", f"{total:.3f}", "-movflags", "+faststart", str(dest))
+    try:
+        _picture_from_parts(faces, tops, narration, dest, work, out_dir, cfg, total, lead, tempo)
+    except Exception as exc:  # noqa: BLE001 — the single encode is slower, never wrong
+        log.warning("Talking head from parts failed (%s); one encode of the whole length instead", str(exc)[:300])
+        _picture_in_one(faces, tops, narration, dest, out_dir, cfg, total, lead, tempo)
     spans = [{"id": i, "start": a, "end": b} for i, _, a, b in faces]
     (out_dir / "face_spans.json").write_text(json.dumps(spans, indent=2), encoding="utf-8")
     facts = {"duration": round(total, 3), "width": w, "height": h, "faces": len(faces)}

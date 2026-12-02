@@ -856,6 +856,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   says; the founder's own read still goes by the file's bytes; a transcript kept under the bytes is still found.
   Raise `VOICE_RECIPE` when `assemble` changes how the same recordings become the narration, or a stale
   transcript is reused (`tests/test_transcript_key.py`).
+- **The talking head is joined from parts** (`voicefirst._picture_from_parts`, `tests/test_talking_head_parts.py`,
+  2026-12-02). One encode drew the 4K backdrop for the whole episode and passed every frame through one overlay
+  per face: about 290 s on GitHub for W48-en, where the face is on screen for 61 s of 764. Each face is now
+  encoded for its own span, the backdrop once as one second listed as often as each gap needs, and the parts are
+  joined by copy (no B-frames). The file is as long as before with the faces in the same frames; the old single
+  encode stays as the fallback when the parts fail or join to the wrong frame count. On the Mac, 116 s at 4K with
+  two 8 s faces: 24.2 s to 8.6 s.
 - **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
   AMD EPYC 7763; the four that found it were on an EPYC 9V74 or 9V45 (the Output check step prints the model).
   This run was a 7763 again and still ran Whisper (205 s): the week's artifact holds the transcript only under
