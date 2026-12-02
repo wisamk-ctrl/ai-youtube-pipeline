@@ -1,0 +1,5 @@
+0.39  (number card, spoken in its line)
+79.6  (number card, spoken in its line)
+65.1  (number card, spoken in its line)
+70  (number card, spoken in its line)
+2000  (number card, spoken in its line)

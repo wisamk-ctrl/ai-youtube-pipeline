@@ -15,10 +15,10 @@ Weights are free on Hugging Face under Apache 2.0.
 [Visual: number 15,000 | compounds in the virtual screen]
 Its virtual screens covered 19,880 genes and 15,000 compounds.
 
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: title Lab test: not every ranked drug worked]
 But the preprint shows not every ranked drug worked.
 
-[Visual: stock data center corridor, blue light]
+[Visual: title Top-ranked drug boosted CAR T cell killing]
 Top-ranked drug NVP-BHG712 boosted CAR T killing of thyroid cancer cells.
 
 [Visual: title Open AI models in the Gulf?]

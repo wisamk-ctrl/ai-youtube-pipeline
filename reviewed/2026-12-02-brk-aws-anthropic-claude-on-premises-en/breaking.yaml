@@ -1,0 +1,12 @@
+title: Claude Moves Into Customers' Data Centers
+end_text: More on this in Sunday's episode
+question: Could Gulf data rules now bring frontier AI on-premises?
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: AWS and Anthropic have announced that Claude models can now run inside customers' own data centers, through
+  AWS AI Factories and Amazon Bedrock, for the first time. AWS deploys and operates the hardware; the customer provides
+  the space and power. AWS Nitro v7 provides Zero Operator Access, so neither AWS nor model providers can reach
+  customer data. Akbank in Türkiye, and Forlex and Petrobras in Brazil, are among the organisations looking to adopt
+  it. Claude Managed Agents for Amazon Bedrock is available in preview. A day earlier, OpenAI said its models are
+  coming to AWS AI Factories too. For Gulf institutions under data-residency rules, on-premises frontier AI is now
+  a live option.
+drafted: by hand

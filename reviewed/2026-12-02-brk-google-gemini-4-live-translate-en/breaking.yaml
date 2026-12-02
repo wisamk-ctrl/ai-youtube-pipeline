@@ -1,0 +1,11 @@
+title: Gemini 4 Live Answers in 0.39 Seconds
+end_text: More on this in Sunday's episode
+question: Would live Arabic translation change how you travel or work?
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Google has announced Gemini 4 Live and Gemini 4 Live Translate. Gemini 4 Live cuts time to first audio
+  by more than 3x, to 0.39 seconds from over a second, and scores 79.6% on Tau Voice v2, up from 65.1%. Live Translate
+  nearly halves the wait before translation starts, from over three seconds to under two, across more than 70 languages.
+  Developers get more than 2,000 preset voices, and every audio stream carries an imperceptible SynthID watermark.
+  Both are rolling out in Google AI Studio and the Gemini Live API; Live Translate is rolling out in Google Translate
+  and Google Meet, and Google's intelligent eyewear goes on shelves on 10 December.
+drafted: by hand

@@ -58,3 +58,11 @@ def test_never_means_on_with_no_end_date():
     post, why = decide("2031-01-01-brk-x-en", OK, {"breaking": {"auto_post_until": "never"}}, far)
     assert post and "until" not in why
     assert not decide("2031-01-01-brk-x-en", BAD, {"breaking": {"auto_post_until": "never"}}, far)[0]
+
+
+def test_a_short_made_by_hand_waits_for_post_even_when_clean():
+    """2026-12-02: Shorts written by hand (breaking.yaml `drafted: by hand`) never post on their own."""
+    cfg = {"breaking": {"auto_post_until": "never"}}
+    post, why = decide("2026-12-02-brk-x-en", OK, cfg, WED, drafted="by hand")
+    assert not post and "by hand" in why
+    assert decide("2026-12-02-brk-x-en", OK, cfg, WED, drafted="automatically")[0]

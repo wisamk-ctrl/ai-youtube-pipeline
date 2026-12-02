@@ -18,8 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PASSED = "✅ **Automatic check passed**"
 
 
-def decide(week: str, qc: str, settings: dict, now: datetime | None = None) -> tuple[bool, str]:
+def decide(week: str, qc: str, settings: dict, now: datetime | None = None,
+           drafted: str = "automatically") -> tuple[bool, str]:
     now = now or datetime.now(timezone.utc)
+    if "by hand" in str(drafted).lower():   # founder 2026-12-02: a Short made by hand waits for `post`
+        return False, "made by hand, so it waits for your `post`"
     until = (settings.get("breaking") or {}).get("auto_post_until")
     if not until:
         return False, "auto-posting is off: waiting for your `post`"
@@ -37,6 +40,8 @@ def decide(week: str, qc: str, settings: dict, now: datetime | None = None) -> t
 
 if __name__ == "__main__":
     s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")) or {}
-    ok, why = decide(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "", s)
+    meta = ROOT / "reviewed" / sys.argv[1] / "breaking.yaml"
+    drafted = (yaml.safe_load(meta.read_text(encoding="utf-8")) or {}).get("drafted", "") if meta.exists() else ""
+    ok, why = decide(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "", s, drafted=drafted)
     print(why)
     sys.exit(0 if ok else 1)

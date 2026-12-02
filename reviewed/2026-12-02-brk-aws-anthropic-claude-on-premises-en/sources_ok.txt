@@ -1,0 +1,9 @@
+Drafted by hand 2026-12-02 from the official announcements; every line checked against the cited page. Waits for the founder's `post`.
+- (1) AWS and Anthropic just put Claude inside customers' own data centers.  ← About Amazon (official), TechCrunch
+- (2) It runs through AWS AI Factories and Amazon Bedrock.  ← About Amazon (official), TechCrunch
+- (3) AWS installs and runs the hardware. The customer brings space and power.  ← About Amazon (official), TechCrunch
+- (4) AWS Nitro v7 stops AWS and model providers from seeing customer data.  ← About Amazon (official), TechCrunch
+- (5) Akbank in Türkiye, and Forlex and Petrobras in Brazil, are looking to adopt it.  ← About Amazon (official)
+- (6) Claude Managed Agents for Amazon Bedrock also launched, in preview.  ← About Amazon (official)
+- (7) A day earlier, OpenAI said its models are coming to AI Factories too.  ← OpenAI (official)
+- (8) Could Gulf data rules now bring frontier AI on-premises?  ← regional line, no facts
