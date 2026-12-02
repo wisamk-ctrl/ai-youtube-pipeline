@@ -8,14 +8,6 @@
     "url": "https://pixabay.com/videos/id-260163/"
   },
   {
-    "shot": 1,
-    "start": 5.9,
-    "end": 9.6,
-    "search": "Dubai financial district towers at dusk",
-    "id": "pixabay_87965",
-    "url": "https://pixabay.com/videos/id-87965/"
-  },
-  {
     "shot": 2,
     "start": 9.6,
     "end": 14.1,
@@ -54,14 +46,6 @@
     "search": "personal data files on a computer screen in an office",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/"
-  },
-  {
-    "shot": 9,
-    "start": 47.3,
-    "end": 50.5,
-    "search": "Dubai Sheikh Zayed Road skyline",
-    "id": "pixabay_50747",
-    "url": "https://pixabay.com/videos/id-50747/"
   },
   {
     "shot": 10,
@@ -120,14 +104,6 @@
     "url": "https://pixabay.com/videos/id-63840/"
   },
   {
-    "shot": 25,
-    "start": 130.6,
-    "end": 135.6,
-    "search": "Kuwait City towers at sunset",
-    "id": "pixabay_230248",
-    "url": "https://pixabay.com/videos/id-230248/"
-  },
-  {
     "shot": 27,
     "start": 140.5,
     "end": 145.6,
@@ -172,8 +148,8 @@
     "start": 215.2,
     "end": 223.0,
     "search": "hospital corridor with medical staff",
-    "id": "pixabay_76395",
-    "url": "https://pixabay.com/videos/id-76395/"
+    "id": "pixabay_144015",
+    "url": "https://pixabay.com/videos/id-144015/"
   },
   {
     "shot": 44,
@@ -272,6 +248,14 @@
     "url": "https://pixabay.com/videos/id-150521/"
   },
   {
+    "shot": 80,
+    "start": 423.0,
+    "end": 428.9,
+    "search": "international business offices with computers",
+    "id": "pixabay_47717",
+    "url": "https://pixabay.com/videos/id-47717/"
+  },
+  {
     "shot": 84,
     "start": 443.6,
     "end": 446.8,
@@ -284,8 +268,8 @@
     "start": 455.9,
     "end": 461.1,
     "search": "engineer setting up encrypted network connections",
-    "id": "pixabay_47717",
-    "url": "https://pixabay.com/videos/id-47717/"
+    "id": "pixabay_113367",
+    "url": "https://pixabay.com/videos/id-113367/"
   },
   {
     "shot": 97,

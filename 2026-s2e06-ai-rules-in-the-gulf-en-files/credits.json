@@ -8,14 +8,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "Dubai financial district towers at dusk",
-    "id": "pixabay_87965",
-    "url": "https://pixabay.com/videos/id-87965/",
-    "author": "Frank_Rietsch",
-    "author_url": "https://pixabay.com/users/Frank_Rietsch-638998/",
-    "provider": "pixabay"
-  },
-  {
     "query": "legal documents and a laptop on a desk, close-up",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
@@ -53,14 +45,6 @@
     "url": "https://pixabay.com/videos/id-6395/",
     "author": "Coverr-Free-Footage",
     "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "Dubai Sheikh Zayed Road skyline",
-    "id": "pixabay_50747",
-    "url": "https://pixabay.com/videos/id-50747/",
-    "author": "Matthias_Groeneveld",
-    "author_url": "https://pixabay.com/users/Matthias_Groeneveld-4535957/",
     "provider": "pixabay"
   },
   {
@@ -120,14 +104,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "Kuwait City towers at sunset",
-    "id": "pixabay_230248",
-    "url": "https://pixabay.com/videos/id-230248/",
-    "author": "Matthias_Groeneveld",
-    "author_url": "https://pixabay.com/users/Matthias_Groeneveld-4535957/",
-    "provider": "pixabay"
-  },
-  {
     "query": "internet service provider network cabinet with fibre cables",
     "id": "pixabay_14906",
     "url": "https://pixabay.com/videos/id-14906/",
@@ -169,10 +145,10 @@
   },
   {
     "query": "hospital corridor with medical staff",
-    "id": "pixabay_76395",
-    "url": "https://pixabay.com/videos/id-76395/",
-    "author": "lumosajans",
-    "author_url": "https://pixabay.com/users/lumosajans-21698703/",
+    "id": "pixabay_144015",
+    "url": "https://pixabay.com/videos/id-144015/",
+    "author": "blackmarketmusic",
+    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
     "provider": "pixabay"
   },
   {
@@ -280,6 +256,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "international business offices with computers",
+    "id": "pixabay_47717",
+    "url": "https://pixabay.com/videos/id-47717/",
+    "author": "MotionVision",
+    "author_url": "https://pixabay.com/users/MotionVision-8194567/",
+    "provider": "pixabay"
+  },
+  {
     "query": "company lawyer writing a formal reply letter",
     "id": "pixabay_1335",
     "url": "https://pixabay.com/videos/id-1335/",
@@ -289,10 +273,10 @@
   },
   {
     "query": "engineer setting up encrypted network connections",
-    "id": "pixabay_47717",
-    "url": "https://pixabay.com/videos/id-47717/",
-    "author": "MotionVision",
-    "author_url": "https://pixabay.com/users/MotionVision-8194567/",
+    "id": "pixabay_113367",
+    "url": "https://pixabay.com/videos/id-113367/",
+    "author": "26285248",
+    "author_url": "https://pixabay.com/users/26285248-26285248/",
     "provider": "pixabay"
   },
   {
