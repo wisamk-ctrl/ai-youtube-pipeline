@@ -8,9 +8,10 @@
   "end": 9.07,
   "seconds": 9.07,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips"
  },
  {
@@ -37,9 +38,10 @@
   "end": 25.62,
   "seconds": 8.98,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_002_stock.mp4",
+  "asset": "1f5679f4adf1201af709a842.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -51,7 +53,8 @@
   "end": 31.08,
   "seconds": 5.46,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "b5be3a7c459a0f70e69eed14.mp4",
   "line": "Start with how the kingdom got here: five years from a strategy document to a national company"
@@ -77,7 +80,8 @@
   "end": 38.9,
   "seconds": 3.54,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "1e641f11246227439d7168d2.mp4",
   "line": "It was set up by Royal Order and reports directly to the Prime Minister"
@@ -91,7 +95,8 @@
   "end": 46.78,
   "seconds": 7.88,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "519c2e61cf793d3f3595600f.mp4",
   "line": "Its research arm, the National Center for AI known as NCAI, built the kingdom's Arabic model More on that later"
@@ -140,8 +145,10 @@
   "start": 60.94,
   "end": 64.78,
   "seconds": 3.84,
-  "notes": [],
-  "asset": "shot_010_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "96bc8ccf32a3adf388877ea1.mp4",
   "line": "They also include more than 20,000 data and AI specialists"
  },
  {
@@ -180,8 +187,11 @@
   "start": 79.2,
   "end": 83.0,
   "seconds": 3.8,
-  "notes": [],
-  "asset": "shot_013_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
+   "reused from the last render"
+  ],
+  "asset": "94656b04db01ce0d1728dcd0.mp4",
   "line": "NCAI developed ALLaM, a family of large language models"
  },
  {
@@ -192,8 +202,10 @@
   "start": 83.0,
   "end": 88.24,
   "seconds": 5.24,
-  "notes": [],
-  "asset": "shot_014_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9c13f6d627f677e47f0c3ccf.mp4",
   "line": "A large language model is software trained on huge amounts of text, so it can read and write"
  },
  {
@@ -243,8 +255,10 @@
   "start": 100.04,
   "end": 108.16,
   "seconds": 8.12,
-  "notes": [],
-  "asset": "shot_018_generated.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c8692633c33bc5142b286e8c.mp4",
   "line": "The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure models and applications"
  },
  {
@@ -256,7 +270,8 @@
   "end": 111.36,
   "seconds": 3.2,
   "notes": [
-   "no checked photo; house backdrop"
+   "no checked photo; house backdrop",
+   "reused from the last render"
   ],
   "asset": "47ac542132e2b66c4ef1874a.mp4",
   "line": "At launch, Tareq Amin was named chief executive"
@@ -311,8 +326,10 @@
   "start": 130.54,
   "end": 138.48,
   "seconds": 7.94,
-  "notes": [],
-  "asset": "shot_023_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "48c1fa2da3c5c269ed0c189e.mp4",
   "line": "Data centre size is measured in power A megawatt is a million watts A gigawatt is a thousand megawatts"
  },
  {
@@ -335,8 +352,10 @@
   "start": 144.66,
   "end": 149.04,
   "seconds": 4.38,
-  "notes": [],
-  "asset": "shot_025_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "bf46341eb120b566073e6ab2.mp4",
   "line": "An AI factory is NVIDIA's name for a data centre built to run AI"
  },
  {
@@ -347,8 +366,10 @@
   "start": 149.04,
   "end": 153.66,
   "seconds": 4.62,
-  "notes": [],
-  "asset": "shot_026_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3e803d2502d79416486e3669.mp4",
   "line": "They would run on several hundred thousand NVIDIA GPUs over five years"
  },
  {
@@ -395,8 +416,10 @@
   "start": 173.24,
   "end": 179.38,
   "seconds": 6.14,
-  "notes": [],
-  "asset": "shot_030_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "db972b6111a753aa375c1ccf.mp4",
   "line": "The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States"
  },
  {
@@ -432,9 +455,11 @@
   "end": 200.14,
   "seconds": 8.3,
   "notes": [
-   "absorbed a 1.9s visual shot"
+   "absorbed a 1.9s visual shot",
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
-  "asset": "shot_033_stock.mp4",
+  "asset": "2c44bf346809bf8bf889ee16.mp4",
   "line": "AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI Qualcomm's deal is about inference"
  },
  {
@@ -445,8 +470,10 @@
   "start": 200.14,
   "end": 204.39,
   "seconds": 4.25,
-  "notes": [],
-  "asset": "shot_034_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6c307816f1208dd9081a9eaa.mp4",
   "line": "Inference means running a trained model to answer questions, rather than training it"
  },
  {
@@ -505,8 +532,10 @@
   "start": 228.23,
   "end": 232.66,
   "seconds": 4.43,
-  "notes": [],
-  "asset": "shot_039_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "31b526810496916e398ce412.mp4",
   "line": "ALLaM would also come to the Microsoft 365 Copilot ecosystem"
  },
  {
@@ -517,8 +546,10 @@
   "start": 232.66,
   "end": 238.86,
   "seconds": 6.2,
-  "notes": [],
-  "asset": "shot_040_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a8aed47a2f1c02c22c239704.mp4",
   "line": "For a Saudi ministry or bank already on Microsoft that is how ALLaM could arrive inside tools it already uses"
  },
  {
@@ -530,9 +561,10 @@
   "end": 247.38,
   "seconds": 8.52,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
   ],
-  "asset": "f86a09d239b18d53288af3ca.mp4",
+  "asset": "8e34fed13cf53909415208af.mp4",
   "line": "HUMAIN also has a joint venture with stc's data centre arm, Center3, for up to 1 gigawatt starting at 250 megawatts"
  },
  {
@@ -559,7 +591,8 @@
   "end": 258.16,
   "seconds": 4.22,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "825d8c1692b9293fb8a4d363.mp4",
   "line": "Export controls are government rules on who may receive sensitive technology"
@@ -613,8 +646,11 @@
   "start": 276.82,
   "end": 281.62,
   "seconds": 4.8,
-  "notes": [],
-  "asset": "shot_047_stock.mp4",
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "fbc2e29a496abf0958c3427e.mp4",
   "line": "The plan uses up to 84 megawatts, starting in the last quarter of 2026"
  },
  {
@@ -626,9 +662,11 @@
   "end": 287.14,
   "seconds": 5.52,
   "notes": [
-   "absorbed a 1.8s visual shot"
+   "absorbed a 1.8s visual shot",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
   ],
-  "asset": "shot_048_stock.mp4",
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "Large-scale deployment is planned from mid-2027 Chips need somewhere to live"
  },
  {
@@ -639,8 +677,10 @@
   "start": 287.14,
   "end": 291.36,
   "seconds": 4.22,
-  "notes": [],
-  "asset": "shot_049_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9824368c86f9f04505927327.mp4",
   "line": "So how big is it meant to get, where is it being built, and who pays?"
  },
  {
@@ -723,8 +763,10 @@
   "start": 332.9,
   "end": 335.96,
   "seconds": 3.06,
-  "notes": [],
-  "asset": "shot_056_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "97e476cd9d0aba2abf63deae.mp4",
   "line": "Each site was planned at 100 megawatts"
  },
  {
@@ -735,8 +777,10 @@
   "start": 335.96,
   "end": 339.62,
   "seconds": 3.66,
-  "notes": [],
-  "asset": "shot_057_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "189eadaed15bc024ea669dd5.mp4",
   "line": "Both were expected to open in the second quarter of 2026"
  },
  {
@@ -760,7 +804,8 @@
   "end": 350.63,
   "seconds": 8.01,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "8fd409aa1dfec3253d0e015f.mp4",
   "line": "On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigawatt AI campus at Oxagon, in NEOM"
@@ -786,10 +831,10 @@
   "end": 362.96,
   "seconds": 5.54,
   "notes": [
-   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "no stock result; our own library clip «server hall with one dark row of racks»",
    "reused from the last render"
   ],
-  "asset": "8e34fed13cf53909415208af.mp4",
+  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawatts"
  },
  {
@@ -813,10 +858,10 @@
   "end": 376.92,
   "seconds": 6.06,
   "notes": [
-   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
+  "asset": "e7c735466224ae2ab456b1ab.mp4",
   "line": "What counts is how many are delivered and cleared to fly: power connected, chips approved and installed"
  },
  {
@@ -828,7 +873,8 @@
   "end": 381.12,
   "seconds": 4.2,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b6e67e7b9b51efed57230be1.mp4",
   "line": "Then, how many seats are sold: customers like xAI or Nebius"
@@ -932,10 +978,10 @@
   "end": 427.26,
   "seconds": 3.54,
   "notes": [
-   "no checked photo; house network animation",
+   "no checked photo; house backdrop",
    "reused from the last render"
   ],
-  "asset": "5c3a0b0f8897869469309aa1.mp4",
+  "asset": "47ac542132e2b66c4ef1874a.mp4",
   "line": "And Fortune says Amin is preparing for a stock market listing, an IPO"
  },
  {
@@ -946,8 +992,11 @@
   "start": 427.26,
   "end": 434.26,
   "seconds": 7.0,
-  "notes": [],
-  "asset": "shot_073_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "236556e247032e996768096c.mp4",
   "line": "He has spoken of listing in Riyadh and New York by 2029 No timetable or size has been announced"
  },
  {
@@ -958,8 +1007,10 @@
   "start": 434.26,
   "end": 438.6,
   "seconds": 4.34,
-  "notes": [],
-  "asset": "shot_074_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a639f8dfcf1fdcafcb737664.mp4",
   "line": "This next part is my personal view, and nothing here is investment advice"
  },
  {
@@ -999,10 +1050,10 @@
    "absorbed a 2.3s visual shot",
    "absorbed a 2.3s visual shot",
    "split: long visual",
-   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "no stock result; our own library clip «data center corridor, blue light»",
    "reused from the last render"
   ],
-  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "But in my experience, a signed partnership is where the work starts The scorecard I'd watch is simpler"
  },
  {
@@ -1015,10 +1066,10 @@
   "seconds": 6.2,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «data center corridor, blue light»",
+   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
    "reused from the last render"
   ],
-  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "asset": "cca76aeb13cdcbb024038a83.mp4",
   "line": "How many megawatts are switched on? How many approved chips are racked and running? And which paying customers are using them?"
  },
  {
@@ -1085,8 +1136,10 @@
   "start": 484.56,
   "end": 488.99,
   "seconds": 4.43,
-  "notes": [],
-  "asset": "shot_083_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "84f7bb65801980e9ef971368.mp4",
   "line": "Parameters are the internal settings a model adjusts while learning"
  },
  {
@@ -1109,8 +1162,10 @@
   "start": 492.53,
   "end": 496.77,
   "seconds": 4.24,
-  "notes": [],
-  "asset": "shot_085_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a2c209b9db559a6556f16304.mp4",
   "line": "The training ran first on English, then on mixed Arabic and English"
  },
  {
@@ -1134,10 +1189,10 @@
   "end": 506.43,
   "seconds": 4.18,
   "notes": [
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
+   "no stock result; our own library clip «three data centers linked by bridges of light»",
    "reused from the last render"
   ],
-  "asset": "cca76aeb13cdcbb024038a83.mp4",
+  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
   "line": "It runs on ALLaM 34B and is hosted end to end inside the kingdom"
  },
  {
@@ -1231,8 +1286,11 @@
   "start": 540.53,
   "end": 546.61,
   "seconds": 6.08,
-  "notes": [],
-  "asset": "shot_094_stock.mp4",
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "225dd4c3deff4cb628abb96a.mp4",
   "line": "Finally, how Saudi Arabia and the UAE compare using only what the sources compare"
  },
  {
@@ -1272,10 +1330,10 @@
   "end": 559.73,
   "seconds": 3.38,
   "notes": [
-   "no stock result; our own library clip «three data centers linked by bridges of light»",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "843f2b12fdcc44facb2cbfaa.mp4",
+  "asset": "1859080d9c2c75465e33a175.mp4",
   "line": "So Saudi capacity is growing from an earlier stage"
  },
  {
@@ -1364,8 +1422,10 @@
   "start": 593.51,
   "end": 596.51,
   "seconds": 3.0,
-  "notes": [],
-  "asset": "shot_104_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8461d5bdc8e897be8f2743d1.mp4",
   "line": "That is a group with easier access to US chips"
  },
  {
@@ -1400,8 +1460,10 @@
   "start": 605.27,
   "end": 611.17,
   "seconds": 5.9,
-  "notes": [],
-  "asset": "shot_107_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "62dafbe9c3f4b185b9e97cf2.mp4",
   "line": "Since November 2026, it's majority PIF-owned with Aramco holding 49 percent"
  },
  {
