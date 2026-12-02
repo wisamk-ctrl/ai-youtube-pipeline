@@ -192,9 +192,10 @@
   "end": 84.5,
   "seconds": 8.12,
   "notes": [
-   "absorbed a 2.9s visual shot"
+   "absorbed a 2.9s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_013_stock.mp4",
+  "asset": "612d12d86594aeb3d572912c.mp4",
   "line": "Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East The wealth fund also buys into AI companies"
  },
  {
@@ -243,10 +244,8 @@
   "start": 104.06,
   "end": 107.5,
   "seconds": 3.44,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "ba699e94bde1edb7ea1fc8ec.mp4",
+  "notes": [],
+  "asset": "shot_017_stock.mp4",
   "line": "We compared it with Jais and Falcon in the Arabic models episode"
  },
  {
@@ -332,8 +331,10 @@
   "start": 136.3,
   "end": 142.78,
   "seconds": 6.48,
-  "notes": [],
-  "asset": "shot_024_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "224e075b8e29d34bfec379c6.mp4",
   "line": "Qatar also rents global capacity PwC cites Microsoft's 2024 expansion of its Qatar cloud region"
  },
  {
@@ -791,9 +792,10 @@
   "end": 336.7,
   "seconds": 4.84,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_058_stock.mp4",
+  "asset": "f2ce8560661b25702bf641ed.mp4",
   "line": "At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and"
  },
  {
@@ -805,9 +807,10 @@
   "end": 341.54,
   "seconds": 4.84,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_059_stock.mp4",
+  "asset": "8345191a5925c82b645cd04b.mp4",
   "line": "Capgemini announced an AI centre of excellence in Cairo"
  },
  {
@@ -1237,8 +1240,10 @@
   "start": 508.35,
   "end": 513.64,
   "seconds": 5.29,
-  "notes": [],
-  "asset": "shot_091_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8b05663d0c313390357a1676.mp4",
   "line": "HAVELSAN, a Turkish defence-technology company has a platform called MAIN"
  },
  {
@@ -1396,8 +1401,10 @@
   "start": 576.04,
   "end": 581.12,
   "seconds": 5.08,
-  "notes": [],
-  "asset": "shot_103_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2c40a4c480494bf5193ad74c.mp4",
   "line": "Named partners include Mistral AI, Oracle Nokia and Orange Business"
  },
  {
@@ -1464,10 +1471,8 @@
   "start": 595.12,
   "end": 599.58,
   "seconds": 4.46,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "d7e3aabc92cf2d5ca898f451.mp4",
+  "notes": [],
+  "asset": "shot_108_stock.mp4",
   "line": "National models: Qatar, Egypt, Oman, Türkiye and Morocco"
  },
  {
@@ -1496,7 +1501,8 @@
   "end": 612.6,
   "seconds": 5.26,
   "notes": [
-   "no stock result; our own library clip «server hall with one dark row of racks»"
+   "no stock result; our own library clip «server hall with one dark row of racks»",
+   "reused from the last render"
   ],
   "asset": "efeb8b38c47d0b37fe3cfe24.mp4",
   "line": "On models, I don't think it's either-or Renting a global cloud gets you moving quickly"
@@ -1539,10 +1545,8 @@
   "start": 624.34,
   "end": 628.4,
   "seconds": 4.06,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "f6d6e74ba2047d2d444e8825.mp4",
+  "notes": [],
+  "asset": "shot_113_stock.mp4",
   "line": "Headline numbers get the attention, but the number I'd watch is usage"
  },
  {
@@ -1642,7 +1646,8 @@
   "end": 660.82,
   "seconds": 4.1,
   "notes": [
-   "no stock result; our own library clip «data center corridor, blue light»"
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
   ],
   "asset": "6fba1a4b22636f8a89ad8068.mp4",
   "line": "They rent global compute, and they build their own models in their own language and dialects"
