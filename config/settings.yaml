@@ -458,6 +458,9 @@ post:
     face: true                # a small still of the presenter at the left
   shorts:                     # native 9:16 Shorts (post/shorts.py); --shorts "a-b,c-d" overrides the picker
     hook_seconds: 2.0         # how long the opening line shows (overlay: over the first seconds of speech)
+    cover:                    # a cover image beside each Short (post/short_cover.py, founder 2026-12-01): big number when the
+      enabled: true           # Short opens on a number card, else a drawn object; `cover: face` in reviewed/<week>/shorts.yaml
+                              # puts the presenter on it (one or two a week). Not yet set on any platform: see docs/LESSONS.md
     face_outro: true          # founder 2026-11-30: the presenter on the closing card, when his clip sits beside the outro recording (same name, .mp4)
     hook_mode: overlay        # overlay: the voice starts at once, the line over the picture (founder 2026-11-24:
                               # the first 2 s decide a swipe); card: a full-screen card before the voice (until then)

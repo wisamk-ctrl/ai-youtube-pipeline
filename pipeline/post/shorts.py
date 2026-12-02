@@ -18,7 +18,7 @@ Layout, 1080×1920:
 Each Short varies slightly (title position, colour, band position) so a channel of Shorts does
 not read as one template (YouTube's 2025 "inauthentic / mass-produced" rule).
 
-Outputs output/<week>/shorts/short_NN.mp4 and shorts/shorts.json.
+Outputs output/<week>/shorts/short_NN.mp4, its cover short_NN_cover.png (post/short_cover.py) and shorts/shorts.json.
 """
 
 from __future__ import annotations
@@ -550,6 +550,12 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         # The Shorts are independent encodes: side by side (2026-11-21; W47-en: 3 × ~65 s one after another).
         from pipeline.post.jobs import run_all, workers
         made += [m for m in run_all(jobs_, min(len(jobs_), workers(cfg))) if m]
+        if made and (s.get("cover") or {}).get("enabled", True):
+            try:      # a cover must never cost us the Short it belongs to
+                from pipeline.post import short_cover
+                short_cover.render(r, made, script, out_dir, rtl=ui("dir") == "rtl")
+            except Exception as e:  # noqa: BLE001
+                log.warning("Shorts covers failed: %s", e)
         end_png.unlink(missing_ok=True)
         chime.unlink(missing_ok=True)
         if bed_wav:
