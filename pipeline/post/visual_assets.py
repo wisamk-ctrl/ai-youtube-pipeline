@@ -1036,6 +1036,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     pool = CardPool(int(v.get("card_workers", 2)), lambda: Renderer(w, h, theme))
     pending: dict[str, tuple[CardJob, int]] = {}      # this run's cards still being made: key -> (job, frames)
     waiting: list[tuple] = []                         # (job, n, shot, secs, dest): who to give a house shot if it fails
+    # Stock clips are chosen in this loop, in shot order (no clip twice in an episode), and encoded on a second pool
+    # while it goes on choosing (2026-12-02: encoded one at a time they were 434 to 472 s of a 4K render's visuals).
+    encoders = CardPool(int(v.get("stock", {}).get("encode_workers", 2)), None)
+    encoding: list[tuple] = []                        # (job, n, shot, secs, dest, stock row, credit added or None)
 
     def cached(key_parts: tuple, need: int, frames: int, make, shot: tuple) -> Path:
         """`make(renderer)` draws the clip, on a pool thread, with that thread's own browser."""
@@ -1283,12 +1287,28 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                     s.notes.append(f"broader search «{q}»")
                                     break
                     if got:
-                        with TIMER.detail("visuals: stock encodes"):
-                            clips[n] = stock_clip(got[0], secs, dest, w, h, fps)
-                        stock_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
-                                           "search": s.payload, "id": got[1].get("id"), "url": got[1].get("url")})
+                        row = {"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
+                               "search": s.payload, "id": got[1].get("id"), "url": got[1].get("url")}
+                        stock_used.append(row)
+                        credit = None
                         if got[1] not in credits:
-                            credits.append(dict(got[1], provider=search[0]))
+                            credit = dict(got[1], provider=search[0])
+                            credits.append(credit)
+
+                        def encode(r, src=got[0], secs=secs, dest=dest, key=shot_key, row=row, credit=credit,
+                                   frames=made_frames) -> None:
+                            stock_clip(src, secs, dest, w, h, fps)
+                            if key:     # kept for the next render, with its pick, as the loop's end does for the others
+                                store.mkdir(parents=True, exist_ok=True)
+                                part = store / f"{key}.part"
+                                shutil.copyfile(dest, part)
+                                os.replace(part, store / f"{key}.mp4")
+                                (store / f"{key}.json").write_text(json.dumps(
+                                    {"id": row.get("id"), "url": row.get("url"), "credit": credit, "frames": frames,
+                                     "rules": STOCK_RULES}, ensure_ascii=False), encoding="utf-8")
+                        encoding.append((encoders.submit(encode), n, s, secs, dest, row, credit))
+                        clips[n] = dest
+                        continue
                     else:
                         clips[n] = house(n, s, secs, dest, s.payload, "no stock key" if not search else "no stock result")
             except Exception as exc:  # noqa: BLE001 — one bad asset must not sink the episode
@@ -1320,6 +1340,22 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 del pending[key]
             return failed
 
+        with TIMER.detail("visuals: stock encodes, waited for after the last shot"):
+            encoders.drain()
+        for j, n, s, secs, dest, row, credit in encoding:
+            if not j.error:
+                continue
+            log.warning("Shot %d (%s %s) failed: %s; tech animation instead", n, s.kind, s.payload[:40], j.error)
+            s.notes.append(f"asset failed: {j.error}")
+            if row in stock_used:       # never shown: not listed as used, not credited
+                stock_used.remove(row)
+            if credit is not None and credit in credits:
+                credits.remove(credit)
+            try:
+                clips[n] = house(n, s, secs, dest, s.payload, "asset failed")
+            except Exception as exc2:  # noqa: BLE001
+                log.warning("Shot %d fallback animation failed too: %s; face instead", n, exc2)
+                clips.pop(n, None)
         for n, s, secs, dest, exc in settle():      # as a failure in the loop: one bad asset must not sink the episode
             log.warning("Shot %d (%s %s) failed: %s; tech animation instead", n, s.kind, s.payload[:40], exc)
             s.notes.append(f"asset failed: {exc}")
@@ -1332,6 +1368,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             log.warning("Shot %d fallback animation failed too: %s; face instead", n, exc2)
             clips.pop(n, None)
     finally:
+        encoders.drain()
+        encoders.close()
+        TIMER.add_detail("visuals: stock encodes", sum(j.seconds for j in encoders.jobs))
         pool.drain()
         pool.close()
         # the work the cards took, added up across the workers (their own seconds, not the clock's)
