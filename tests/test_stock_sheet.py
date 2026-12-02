@@ -26,3 +26,16 @@ def test_the_sheet_has_a_frame_per_clip(tmp_path):
     sheet = write_stock_sheet(tmp_path, video, (4.0, 2.0))
     assert sheet and sheet.exists() and len(list((tmp_path / "stock_sheet").glob("*.jpg"))) == 2
     assert json.loads((tmp_path / "stock_used.final.json").read_text())[1]["final_start"] == 8.0
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_frames_from_an_earlier_render_are_not_kept(tmp_path):
+    video = tmp_path / "final.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=6",
+                    str(video)], check=True)
+    (tmp_path / "stock_sheet").mkdir()
+    for n in range(5):
+        (tmp_path / "stock_sheet" / f"{n:03d}.jpg").write_bytes(b"old")
+    (tmp_path / "stock_used.json").write_text(json.dumps([{"id": "pixabay_1", "start": 1, "end": 3}]))
+    write_stock_sheet(tmp_path, video, None)
+    assert len(list((tmp_path / "stock_sheet").glob("*.jpg"))) == 1

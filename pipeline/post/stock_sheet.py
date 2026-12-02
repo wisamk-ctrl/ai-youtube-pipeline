@@ -30,7 +30,9 @@ def write_stock_sheet(out: Path, final: Path, sting: tuple[float, float] | None,
     if not rows:
         return None
     frames = out / "stock_sheet"
-    frames.mkdir(exist_ok=True)
+    import shutil
+    shutil.rmtree(frames, ignore_errors=True)   # a restored week folder keeps the last render's frames (repeated tiles)
+    frames.mkdir()
     for n, r in enumerate(rows):
         t = (r["final_start"] + r["final_end"]) / 2
         label = f"{r['final_start']:.0f}s {str(r['id']).replace('pixabay_', 'px ')}"
