@@ -855,7 +855,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   transcript. The note is trusted only for `talking_head.mp4` and only while that file is as long as the note
   says; the founder's own read still goes by the file's bytes; a transcript kept under the bytes is still found.
   Raise `VOICE_RECIPE` when `assemble` changes how the same recordings become the narration, or a stale
-  transcript is reused (`tests/test_transcript_key.py`). Not yet seen on GitHub.
+  transcript is reused (`tests/test_transcript_key.py`).
+- **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
+  AMD EPYC 7763; the four that found it were on an EPYC 9V74 or 9V45 (the Output check step prints the model).
+  This run was a 7763 again and still ran Whisper (205 s): the week's artifact holds the transcript only under
+  a 9V machine's bytes, and a test run saves to `test-week-…`, so the voice's name never reaches the week's
+  artifact from a test run. The first real render of a week saves it; after that any machine finds it. So the
+  new key has not been seen to hit on GitHub yet: an episode assembled after 2026-12-02 will show it.
 - **One overlay now lays every label** (`overlays.card_graph`, `tests/test_label_overlay.py`). The labels arrive as
   one stream of still frames, each timed into the gap before its window; labels on screen together get a further
   overlay each. Frame for frame the same picture as the chain of overlays. Measured on 30 s of 4K on the Mac with
