@@ -185,3 +185,21 @@ def test_an_older_render_is_read_from_its_shot_list_table():
     assert [(x["mode"], x["kind"], x["start"], x["end"]) for x in r] == [
         ("face", "", 0.0, 8.0), ("visual", "stock", 8.0, 9.0), ("visual", "photo", 65.0, 72.0)]
     assert r[2]["line"] == "Jensen Huang is back." and "Jensen Huang" in r[2]["payload"]
+
+
+def test_no_photo_found_is_not_a_fault_the_short_carries_on(tmp_path, monkeypatch):
+    """Founder 2026-12-02: when no checked photo of a named person exists, the shot shows our house footage with no
+    card, and that must not hold the Short (the Anthropic model-delay Short was held for Jeff Richards)."""
+    monkeypatch.setattr(vc, "grab", lambda video, t, dest, width=960: dest.write_bytes(b"\xff\xd8x") or True)
+    monkeypatch.setattr(vc, "sheet", lambda frames, dest, cols=6: None)
+    shots = [Shot("visual", "stock", "data centre racks", 0.0, 6.0, ["pixabay 1"]),
+             Shot("visual", "photo", "Jeff Richards | Managing Partner, Notable Capital", 6.0, 12.0,
+                  ["no checked photo; house network animation"]),
+             Shot("visual", "photo", "Satya Nadella", 12.0, 18.0)]
+    caps = [(0.2, 5.8, "Data centres."), (6.2, 11.8, "Jeff Richards spoke to Yahoo Finance."), (12.2, 17.8, "Nadella too.")]
+    c = Client([[F(1), F(2, "not_the_subject"), F(3, "not_the_subject")]], verdicts={3: True})
+    cfg = {"scripting": {"model": "opus", "aux_model": "sonnet"}, "visuals": {"min_shot_seconds": 3.0}}
+    res = vc.check(tmp_path, tmp_path / "final.mp4", shots, {}, caps, cfg, c, "en", sting=None)
+    assert [(f["n"], f["problem"]) for f in res["flags"]] == [(3, "not_the_subject")]   # a real photo shot still counts
+    asked = [k["messages"][0]["content"][0]["text"] for k in c.calls if k["output_format"] is vc.Verdict]
+    assert not any(t.startswith("Shot 2 ") for t in asked)                             # no model call spent on it
