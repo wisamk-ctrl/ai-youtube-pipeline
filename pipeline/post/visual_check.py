@@ -172,6 +172,13 @@ def _note(r: dict[str, Any]) -> str:
             f"Asked for: {r['payload'] or 'the presenter'}. Line: {r['line'] or '(no words)'}")
 
 
+def no_photo_found(recs: list[dict[str, Any]], n: int) -> bool:
+    """A photo shot where no checked photo of the person existed, so the edit used house footage with no card.
+    Founder 2026-12-02: that is not a fault and must not hold a Short ("carry on with the news")."""
+    r = next((x for x in recs if x["n"] == n), None)
+    return bool(r) and r.get("kind") == "photo" and any(str(x).startswith("no checked photo") for x in r.get("notes") or [])
+
+
 # ── The two looks ────────────────────────────────────────────────────────────
 def _each(fn, things: list, workers: int) -> list:
     """Results in the order of `things`; several requests at once when workers > 1."""
@@ -379,6 +386,7 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
         verifier = vcfg.get("verifier_model") or s["model"]
         workers = int(vcfg.get("workers", 4))
         doubts, unchecked = find(recs, frames, client, finder, lang, batch=int(vcfg.get("batch", 8)), workers=workers)
+        doubts = [d for d in doubts if not (d.problem == "not_the_subject" and no_photo_found(recs, d.shot))]
         res.update(ran=len(unchecked) < len(recs), unchecked=unchecked, doubted=len(doubts),
                    flags=flags + verify(doubts, recs, frames, client, verifier, lang, workers=workers))
         if not res["ran"]:
