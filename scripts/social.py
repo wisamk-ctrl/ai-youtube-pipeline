@@ -57,6 +57,11 @@ def plan(week: str, replan: bool = False) -> None:
         src, dst = out / "shorts" / sh["file"], out / "shorts" / f"{week}-short-{n:02d}.mp4"
         dst.write_bytes(src.read_bytes())
         files.append(str(dst))
+        entry = next((e for e in new if e["id"] == f"{week}#{n}"), None)
+        if entry and entry.get("cover"):                # the cover YouTube shows for the Short
+            art = out / "shorts" / entry["cover"]
+            art.write_bytes((out / "shorts" / sh["cover"]).read_bytes())
+            files.append(str(art))
     try:
         gh("release", "view", tag, "--repo", repo())
     except RuntimeError:
@@ -79,6 +84,12 @@ def post(only: str | None) -> int:
         if not dest.exists():
             tag = f"social-{e['week']}"
             gh("release", "download", tag, "--repo", repo(), "--pattern", e["file"], "--dir", str(work), "--clobber")
+        if e.get("cover") and not (work / e["cover"]).exists():
+            try:      # a missing cover must not hold back the Short
+                gh("release", "download", f"social-{e['week']}", "--repo", repo(), "--pattern", e["cover"],
+                   "--dir", str(work), "--clobber")
+            except RuntimeError as exc:
+                print(f"cover not fetched for {e['id']}: {exc}")
         return dest
     lines = social.post_due(queue, cfg, fetch, social.posters(cfg), only=only)
     social.save_queue(QUEUE, queue)
