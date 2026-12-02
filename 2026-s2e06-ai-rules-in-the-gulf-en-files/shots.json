@@ -8,9 +8,10 @@
   "end": 5.9,
   "seconds": 5.9,
   "notes": [
-   "voice-first: no face here"
+   "voice-first: no face here",
+   "reused from the last render"
   ],
-  "asset": "shot_000_stock.mp4",
+  "asset": "6ffdf2a08492f23857593cb3.mp4",
   "line": "In the UAE, one AI tool can fall under any of three data protection laws"
  },
  {
@@ -78,8 +79,10 @@
   "start": 29.22,
   "end": 34.92,
   "seconds": 5.7,
-  "notes": [],
-  "asset": "shot_005_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4d8cb6fcdec85b9d8f81953f.mp4",
   "line": "First, why there is no single \"Gulf AI law.\" Start with one country"
  },
  {
@@ -90,10 +93,8 @@
   "start": 34.92,
   "end": 40.82,
   "seconds": 5.9,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "db649ce5428621a767db8ec3.mp4",
+  "notes": [],
+  "asset": "shot_006_stock.mp4",
   "line": "The law firm Stephenson Harwood counts four data protection regimes across the UAE and Saudi Arabia"
  },
  {
@@ -130,8 +131,10 @@
   "start": 47.34,
   "end": 50.46,
   "seconds": 3.12,
-  "notes": [],
-  "asset": "shot_009_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f6c0b99cf9030b7238ff9280.mp4",
   "line": "One covers the mainland, what lawyers call onshore"
  },
  {
@@ -355,9 +358,10 @@
   "end": 135.55,
   "seconds": 4.95,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_025_stock.mp4",
+  "asset": "f8cad1c6fa502d5f5eb97fbd.mp4",
   "line": "And not every state has a general law According to a 2026 Chambers practice guide"
  },
  {
@@ -370,7 +374,8 @@
   "seconds": 4.95,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "f3c63d6a78632589f7b5d4cc.mp4",
   "line": "Kuwait has no single data protection law and no dedicated AI law"
@@ -398,7 +403,8 @@
   "end": 150.74,
   "seconds": 5.16,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "5b68d7b705e2dacf6cb98844.mp4",
   "line": "Next, the UAE mainland, and a law whose detailed rules are still to come"
@@ -470,7 +476,8 @@
   "seconds": 4.57,
   "notes": [
    "split: long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "bef83be81102707b416a1d10.mp4",
   "line": "\"yet to be issued.\" Penalty amounts come separately The law leaves them to a Cabinet decision"
@@ -845,8 +852,10 @@
   "start": 322.48,
   "end": 328.44,
   "seconds": 5.96,
-  "notes": [],
-  "asset": "shot_059_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "513830c870657ab991481fa1.mp4",
   "line": "High-risk processing also needs an \"autonomous systems officer,\" a role similar to a Data Protection Officer"
  },
  {
@@ -923,10 +932,8 @@
   "start": 349.84,
   "end": 354.94,
   "seconds": 5.1,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "da6fd3e7ddf2f51c4a637218.mp4",
+  "notes": [],
+  "asset": "shot_065_stock.mp4",
   "line": "On AI, ADGM's guidance names it as a new technology that calls for an impact assessment"
  },
  {
@@ -1020,8 +1027,10 @@
   "start": 382.56,
   "end": 386.08,
   "seconds": 3.52,
-  "notes": [],
-  "asset": "shot_072_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2dd5edb7363fb3d9aa2ec8da.mp4",
   "line": "Data moves between them without extra paperwork"
  },
  {
@@ -1076,7 +1085,8 @@
   "seconds": 7.56,
   "notes": [
    "absorbed a 2.7s visual shot",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "6f71620634a1218156831825.mp4",
   "line": "But so far it has published no visa-free list and no standard contract clauses Now Saudi Arabia, where enforcement is already under way"
@@ -1415,8 +1425,10 @@
   "start": 538.06,
   "end": 545.62,
   "seconds": 7.56,
-  "notes": [],
-  "asset": "shot_101_stock.mp4",
+  "notes": [
+   "no stock result; our own library clip «open model library, glowing data cubes»"
+  ],
+  "asset": "a6cd0a4e6dbaa70f0a576573.mp4",
   "line": "Models should be bias-tested, meaning checked for unfair outcomes, at least once a year or whenever a model is materially changed"
  },
  {
