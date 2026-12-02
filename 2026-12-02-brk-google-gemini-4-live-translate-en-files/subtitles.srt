@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:02,690
+Google just announced Gemini 4 Live and Gemini
+
+2
+00:00:02,740 --> 00:00:04,390
+4 Live Translate
+
+3
+00:00:04,440 --> 00:00:07,710
+Gemini 4 Live starts speaking in 0.39 seconds
+
+4
+00:00:07,760 --> 00:00:09,430
+over three times faster
+
+5
+00:00:09,480 --> 00:00:12,400
+On the Tau Voice v2 test it scores 79.6 per
+
+6
+00:00:12,450 --> 00:00:14,830
+cent, up from 65.1
+
+7
+00:00:14,880 --> 00:00:17,570
+Live Translate covers more than 70 languages
+
+8
+00:00:17,620 --> 00:00:19,310
+It nearly halves the wait before translation
+
+9
+00:00:19,360 --> 00:00:21,730
+starts, to under two seconds
+
+10
+00:00:21,780 --> 00:00:24,470
+Developers get more than 2,000 preset voices
+
+11
+00:00:24,520 --> 00:00:27,310
+Every audio stream carries an invisible SynthID watermark
+
+12
+00:00:27,360 --> 00:00:29,930
+It is rolling out in Google Translate, Meet
+
+13
+00:00:29,980 --> 00:00:31,890
+and AI Studio now
+
+14
+00:00:31,940 --> 00:00:34,290
+Would live Arabic translation change how you
+
+15
+00:00:34,340 --> 00:00:35,010
+travel or work?

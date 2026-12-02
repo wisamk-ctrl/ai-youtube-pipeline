@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Gemini 4 Live and Live Translate",
+  "start": 0.0,
+  "end": 4.44,
+  "seconds": 4.44,
+  "notes": [],
+  "asset": "056cccfc74010882171fdbb4.mp4",
+  "line": "Google just announced Gemini 4 Live and Gemini 4 Live Translate"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "0.39 seconds | to first audio, down from over a second",
+  "start": 4.44,
+  "end": 9.48,
+  "seconds": 5.04,
+  "notes": [],
+  "asset": "c4d65a8db725731f5b0008b2.mp4",
+  "line": "Gemini 4 Live starts speaking in 0.39 seconds over three times faster"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "79.6% | Tau Voice v2, up from 65.1%",
+  "start": 9.48,
+  "end": 14.88,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "c440a5c3c97674f3826498c2.mp4",
+  "line": "On the Tau Voice v2 test it scores 79.6 per cent, up from 65.1"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "70+ | languages in Live Translate",
+  "start": 14.88,
+  "end": 17.88,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "33ddab814f00d2a7ed4051a6.mp4",
+  "line": "Live Translate covers more than 70 languages"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Translation starts in under two seconds",
+  "start": 17.88,
+  "end": 21.52,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "0b866e98f22e2ae0622c94a2.mp4",
+  "line": "It nearly halves the wait before translation starts, to under two seconds"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2,000+ | preset voices for developers",
+  "start": 21.52,
+  "end": 24.52,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "3d29e48b777ad046e84fe7e1.mp4",
+  "line": "Developers get more than 2,000 preset voices"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "SynthID: every audio stream is watermarked",
+  "start": 24.52,
+  "end": 27.52,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "60296b6a852f341d8a1d41b5.mp4",
+  "line": "Every audio stream carries an invisible SynthID watermark"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Translate, Meet and AI Studio today",
+  "start": 27.52,
+  "end": 31.94,
+  "seconds": 4.42,
+  "notes": [],
+  "asset": "b51412369012670ad3caea55.mp4",
+  "line": "It is rolling out in Google Translate, Meet and AI Studio now"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Live Arabic translation, everywhere?",
+  "start": 31.94,
+  "end": 35.47,
+  "seconds": 3.53,
+  "notes": [],
+  "asset": "a4db84bd8a355369cb52d4aa.mp4",
+  "line": "Would live Arabic translation change how you travel or work?"
+ }
+]
