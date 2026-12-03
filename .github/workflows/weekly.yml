@@ -362,15 +362,24 @@ jobs:
           sudo apt-get install -y -qq --download-only ffmpeg fonts-noto-core
           mkdir -p "$D" && cp /var/cache/apt/archives/*.deb "$D"/ 2>/dev/null || true
           sudo apt-get install -y -qq ffmpeg fonts-noto-core
-      - name: Cache stock clips and photos
+      - name: Restore stock clips and photos
         # Named by provider clip id (pipeline/post/visual_assets.media_cache), pruned to visuals.stock.cache_gb.
-        # A new key every run saves this run's additions; the newest earlier cache is restored.
+        # The newest earlier save is restored. 2026-12-03: every run used to save it again under a new key (~2.9 GB,
+        # nearly always unchanged); three saves filled the repository's 10 GB and pushed out the Whisper model,
+        # Chromium and the packages. It is now saved after the render only when its files changed (below).
+        id: media
         if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ env.MEDIA_CACHE }}
           key: media-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: media-
+      - name: Stock cache as restored
+        id: media_before
+        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble'
+        run: |
+          echo "print=$(python -m scripts.media_cache_keep fingerprint "$MEDIA_CACHE")" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
       - name: Install Chromium for the cue cards (post phase)
         # 2026-12-03: caching Chromium's system packages and installing them with dpkg was tried for a day and taken
         # out. The kept set missed some dependencies, dpkg left packages half-installed, and the install then failed
@@ -468,6 +477,41 @@ jobs:
               lufs=$(ffmpeg -hide_banner -nostats -i "$f" -vn -af ebur128 -f null - 2>&1 | sed -n 's/^ *I: *\(-*[0-9.]*\) LUFS/\1/p' | tail -1)
               echo "| ${f#$d/} | $(du -h "$f" | cut -f1) | $res | ${len%.*} s | $lufs LUFS |"
             done; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Stock cache after the render
+        id: media_after
+        if: always() && steps.media_before.outputs.print != ''
+        env:
+          BEFORE: ${{ steps.media_before.outputs.print }}
+        run: |
+          now=$(python -m scripts.media_cache_keep fingerprint "$MEDIA_CACHE")
+          if [ "$now" != "$BEFORE" ] && [ -n "$(find "$MEDIA_CACHE" -type f -print -quit 2>/dev/null)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"; echo "stock cache changed: saving it"
+          else
+            echo "stock cache unchanged: nothing to save"
+          fi
+      - name: Save stock clips and photos (only when they changed)
+        id: media_save
+        if: always() && steps.media_after.outputs.changed == 'true'
+        continue-on-error: true        # a save that fails costs downloads next time, never this render
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: ${{ env.MEDIA_CACHE }}
+          key: media-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Delete the stock caches this save replaces
+        # Only after the new save is there, only this branch's, only saves from before this run began
+        # (scripts/media_cache_keep.stale).
+        if: always() && steps.media_save.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          KEY: media-${{ github.run_id }}-${{ github.run_attempt }}
+          STARTED: ${{ steps.media_before.outputs.started }}
+        run: |
+          gh cache list --ref "$GITHUB_REF" --key media- --limit 100 --json id,key,ref,version,createdAt > "$RUNNER_TEMP/media_caches.json"
+          for id in $(python -m scripts.media_cache_keep stale "$RUNNER_TEMP/media_caches.json" --key "$KEY" --ref "$GITHUB_REF" --started "$STARTED"); do
+            gh cache delete "$id" && echo "deleted stock cache $id"
+          done
       - name: Preview build only (timing test, nothing pushed)
         if: success() && inputs.test_run && inputs.phase == 'assemble'
         env:
