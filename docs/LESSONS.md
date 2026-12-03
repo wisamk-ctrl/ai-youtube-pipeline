@@ -883,12 +883,14 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Setup before a render is network luck, and apt asks the mirror even with the packages on disk (2026-12-02).**
   Across four runs the ffmpeg install took 21 to 30 s or 195 to 353 s, Chromium 8 to 11 s or 220 s, the week's
   5.5 GB artifact 48 to 376 s: the slow ones had a mirror giving 63 to 78 kB/s. `apt-get install <cached .deb
-  files>` still wanted to fetch ("Unable to fetch some archives" under `--no-download`, run 46973615008), so
-  the cache never spared a slow mirror. The cached sets are now installed with `dpkg -i`, which cannot use the
-  network, with the mirror install as the fallback; Chromium's system packages are cached too, read from
-  Playwright's own list ("Missing system dependencies (n):", one name a line). Seen on GitHub: ffmpeg from the
-  cache in 7 to 15 s (four runs). Not yet seen: Chromium's packages from the cache, because the runner image
-  changed (20261122 to 20261129) and only a run that finishes saves the new image's set.
+  files>` still wants to fetch ("Unable to fetch some archives" under `--no-download`, run 46973615008), so
+  the cache does not spare a slow mirror.
+- **Installing the kept packages with `dpkg -i` was tried and taken out after it failed a render (2026-12-03,
+  run 47047107475).** It needs no network, but a kept set that misses one dependency leaves packages
+  half-installed ("Unmet dependencies"), and the mirror install that was meant to take over then refuses to run.
+  A kept set is only as complete as the image it was saved on, and the image changes under us. Both installs are
+  back to apt. Do not try this again without a way to prove the set complete first; a slow mirror costs minutes,
+  a failed install costs the render.
 - **A package cache is per runner image**, and GitHub moves between two images for a while. A cancelled or failed
   run saves no cache.
 - **The cause is the processor (run 46828002196, 2026-12-02).** Both runs that missed the transcript were on an
@@ -977,5 +979,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Still open.** A run that fails before it knows which Short it is posting (a name with no `breaking.yaml`)
   raises no alert. Instagram Reels sent by the posting job carry no cover until that job has ffmpeg or the JPEG
   is made in the render.
+- **Done the same day:** the render now leaves the cover's JPEG beside it and the posting job copies it; a
+  name with no `breaking.yaml` is said on the Breaking Shorts issue and opens the same alert.
 - **Rule.** A step that only decorates a post (a cover, a link, a label) must never be able to stop the post:
   catch its failure, say so in the log, and send the post without it.
