@@ -53,6 +53,7 @@ def test_shift_srt_moves_captions_after_the_cut(tmp_path):
     assert "00:00:01,000 --> 00:00:03,000" in text and "00:00:09,000 --> 00:00:11,000" in text
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")   # the bare tests run has none (tests.yml)
 def test_stock_tag_filter_rejects_off_topic_and_ranks_relevance(tmp_path):
     hits = [
         {"id": "pixabay_1", "animation": True, "duration": 20, "tags": "mermaid, fantasy, ocean", "width": 1920,

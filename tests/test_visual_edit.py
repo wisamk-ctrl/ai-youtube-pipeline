@@ -143,6 +143,7 @@ def _chromium_ok() -> bool:
         return False
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")   # the bare tests run has none (tests.yml)
 def test_fetch_stock_skips_used_clips_and_records_credit(tmp_path, monkeypatch):
     vids = [{"id": "pixabay_1", "duration": 20, "width": 1920, "url": "u1", "user": {"name": "A", "url": "ua"},
              "video_files": [{"file_type": "video/mp4", "width": 1920, "height": 1080, "link": "l1"}]},

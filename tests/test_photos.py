@@ -1,6 +1,8 @@
 """Real photos and generated clips (founder 2026-11-20: "use real photos of individuals related to the companies…
 and more animations… digital, then real, then digital"). Photos come only from Wikimedia Commons under a licence
 that allows reuse with credit; generated clips never show a real person."""
+import shutil
+import pytest
 from pipeline.post import photos
 from pipeline.publish.description import credits_line
 from pipeline.script_format import extract_shots, parse_shot
@@ -133,6 +135,7 @@ def test_photo_shots_carry_a_name_label_after_a_bar():
     assert "Dario Amodei" in html and "CEO of Anthropic" in html and "background:transparent" in html
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")   # the bare tests run has none (tests.yml)
 def test_photo_clip_overlays_the_label(tmp_path):
     import subprocess
     import numpy as np

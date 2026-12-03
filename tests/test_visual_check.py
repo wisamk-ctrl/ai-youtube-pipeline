@@ -1,5 +1,7 @@
 """The visual check (pipeline/post/visual_check.py): a model looks at one frame of every shot beside the line it
 sits under, a second model tries to clear each doubt, and what is left is reported and can hold the preview."""
+import shutil
+import pytest
 import json
 from types import SimpleNamespace as NS
 
@@ -129,6 +131,7 @@ def test_the_report_and_the_one_line_say_what_was_and_was_not_checked():
     assert vc.one_line(result([], unchecked=[2])).startswith("⚠️")     # a shot nobody looked at is not a pass
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")   # the bare tests run has none (tests.yml)
 def test_check_runs_the_code_check_the_finder_and_the_verifier_and_writes_the_files(tmp_path, monkeypatch):
     monkeypatch.setattr(vc, "grab", lambda video, t, dest, width=960: dest.write_bytes(b"\xff\xd8x") or True)
     monkeypatch.setattr(vc, "sheet", lambda frames, dest, cols=6: None)
@@ -187,6 +190,7 @@ def test_an_older_render_is_read_from_its_shot_list_table():
     assert r[2]["line"] == "Jensen Huang is back." and "Jensen Huang" in r[2]["payload"]
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")   # the bare tests run has none (tests.yml)
 def test_no_photo_found_is_not_a_fault_the_short_carries_on(tmp_path, monkeypatch):
     """Founder 2026-12-02: when no checked photo of a named person exists, the shot shows our house footage with no
     card, and that must not hold the Short (the Anthropic model-delay Short was held for Jeff Richards)."""
