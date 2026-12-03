@@ -259,6 +259,25 @@ def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path
         name = Path(str(m["file"])).stem + "_cover.png"
         renderer.still(page, out_dir / "shorts" / name)
         m["cover"], m["cover_style"] = name, style
+        jpeg_copy(out_dir / "shorts" / name)
+
+
+def jpeg_copy(png: Path) -> Path | None:
+    """The cover again as a JPEG beside it (Instagram takes nothing else), made here because the render has ffmpeg
+    and the posting job has none (2026-12-03: two Reels went out without their cover). A copy that cannot be made is
+    left out and said so: a cover never stops a Short."""
+    import logging
+    import subprocess
+    jpg = png.with_suffix(".jpg")
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(png), "-q:v", "2", str(jpg)], capture_output=True, text=True)
+    except OSError as exc:
+        logging.getLogger(__name__).warning("Cover JPEG not made for %s: %s", png.name, exc)
+        return None
+    if r.returncode != 0 or not jpg.exists():
+        logging.getLogger(__name__).warning("Cover JPEG not made for %s: %s", png.name, r.stderr.strip()[-200:])
+        return None
+    return jpg
 
 
 def _own_part(script: str, title: str) -> str:

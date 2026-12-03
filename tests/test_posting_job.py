@@ -110,3 +110,35 @@ def test_the_posting_workflow_reports_a_failed_step_as_failed():
     assert 'steps.post.outcome }}" != "success"' in text and "kind=failed" in text
     assert 'breaking_issue.py "$kind" "$WEEK"' in text and 'breaking_issue.py posted' not in text
     assert "RUN_URL:" in text
+
+
+def test_a_jpeg_made_in_the_render_is_sent_without_ffmpeg(tmp_path, monkeypatch, no_tools):
+    """The render has ffmpeg and leaves the cover's JPEG beside it; the posting job only has to copy it."""
+    week = "2026-12-03-brk-test-story-en"
+    script = _load("social")
+    out = tmp_path / "output" / week
+    (out / "shorts").mkdir(parents=True)
+    (out / "shorts" / "short_01.mp4").write_bytes(b"video")
+    (out / "shorts" / "short_01_cover.png").write_bytes(b"png")
+    (out / "shorts" / "short_01_cover.jpg").write_bytes(b"jpeg made in the render")
+    (out / "shorts" / "shorts.json").write_text(json.dumps(
+        [{"title": "A test story", "file": "short_01.mp4", "cover": "short_01_cover.png"}]))
+    queue, calls = tmp_path / "queue.json", []
+    monkeypatch.setattr(script, "ROOT", tmp_path)
+    monkeypatch.setattr(script, "QUEUE", queue)
+    monkeypatch.setattr(script, "gh", lambda *a: calls.append(a) or "")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "someone/somewhere")
+    script.plan(week)
+    saved = json.loads(queue.read_text())
+    entries = saved if isinstance(saved, list) else saved.get("queue", saved.get("entries", []))
+    mine = next(e for e in entries if e["id"] == f"{week}#1")
+    assert mine["cover_jpg"].endswith(".jpg")
+    upload = next(c for c in calls if c[:2] == ("release", "upload"))
+    sent = next(Path(a) for a in upload if str(a).endswith(".jpg"))
+    assert sent.read_bytes() == b"jpeg made in the render"
+
+
+def test_a_name_that_is_no_short_is_said_on_the_issue():
+    text = (ROOT / ".github" / "workflows" / "breaking-post.yml").read_text(encoding="utf-8")
+    step = text[text.index("- name: Which Short?"):text.index("- uses: actions/setup-python")]
+    assert 'breaking_issue.py failed' in step and "|| true" in step and "exit 1" in step

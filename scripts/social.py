@@ -77,7 +77,12 @@ def plan(week: str, replan: bool = False) -> None:
             art.write_bytes((out / "shorts" / sh["cover"]).read_bytes())
             files.append(str(art))
             jpg = out / "shorts" / entry["cover_jpg"]   # Instagram takes a JPEG only
-            why = cover_jpeg(art, jpg)
+            kept = (out / "shorts" / sh["cover"]).with_suffix(".jpg")    # made in the render, which has ffmpeg
+            if kept.is_file() and kept.stat().st_size > 0:
+                jpg.write_bytes(kept.read_bytes())
+                why = None
+            else:
+                why = cover_jpeg(art, jpg)
             if why is None:
                 files.append(str(jpg))
             else:                                       # no JPEG: say so and queue the Short without one
