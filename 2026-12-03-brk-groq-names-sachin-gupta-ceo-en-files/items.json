@@ -1,0 +1,20 @@
+[
+  {
+    "id": "groqpr",
+    "source": "Groq press release (official)",
+    "source_type": "official",
+    "title": "Groq Names Sachin Gupta as CEO",
+    "url": "https://www.prnewswire.com/news-releases/groq-names-sachin-gupta-as-ceo-302954766.html",
+    "summary": "Groq LLC today announced Sachin Gupta has been appointed Chief Executive Officer, effective immediately. Groq invented the LPU, a chip built for fast AI inference. Following Groq's non-exclusive license with Nvidia, Groq operates approximately 54 megawatts of live capacity across 13 data centers globally and will expand with the latest Nvidia Groq 3 LPX and Vera Rubin systems next year. Gupta most recently served as Vice President and General Manager of Google Cloud's Infrastructure and Solutions Group. Executive Chairman Alex Davis: a strong balance sheet and no debt.",
+    "published": "2026-12-02T14:00:00Z"
+  },
+  {
+    "id": "groqletter",
+    "source": "Groq CEO letter (official)",
+    "source_type": "official",
+    "title": "Letter from the CEO: Building the new Groq as the fast AI cloud",
+    "url": "https://groq.com/blog/letter-from-the-ceo-building-the-new-groq-as-the-fast-ai-cloud",
+    "summary": "Sachin Gupta: We will expand with the latest NVIDIA Groq 3 LPX and Vera Rubin systems in 2027. With strong $1B equity funding and no debt, Groq is in a great position. We have about 54 megawatts of live capacity.",
+    "published": "2026-12-02T00:00:00Z"
+  }
+]

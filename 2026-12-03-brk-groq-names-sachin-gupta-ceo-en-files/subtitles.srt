@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,150
+Groq, the AI chip and cloud company, has a
+
+2
+00:00:03,200 --> 00:00:04,650
+new chief executive
+
+3
+00:00:04,700 --> 00:00:07,190
+He is Sachin Gupta, until now a vice president
+
+4
+00:00:07,240 --> 00:00:08,990
+and general manager at Google Cloud
+
+5
+00:00:09,040 --> 00:00:11,630
+Groq invented the LPU, a chip built to make
+
+6
+00:00:11,680 --> 00:00:13,530
+AI models answer fast
+
+7
+00:00:13,580 --> 00:00:16,070
+It runs about 54 megawatts of capacity across
+
+8
+00:00:16,120 --> 00:00:18,030
+13 data centres
+
+9
+00:00:18,080 --> 00:00:20,430
+Gupta says Groq has 1 billion dollars in equity
+
+10
+00:00:20,480 --> 00:00:22,350
+funding, and no debt
+
+11
+00:00:22,400 --> 00:00:24,910
+After its licence deal with Nvidia, it plans
+
+12
+00:00:24,960 --> 00:00:27,430
+to add new Nvidia systems in 2027
+
+13
+00:00:27,480 --> 00:00:30,670
+Would faster AI clouds change what Gulf companies build?
