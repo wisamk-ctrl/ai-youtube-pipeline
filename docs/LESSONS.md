@@ -958,3 +958,24 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   "Dubai skyline at dusk" fireworks; "server cabinets" a classroom computer lab; "data center campus" a European
   palace. When a line names a Gulf place, a European old town or a Kyiv square is still picked: `COUNTRIES` only
   refuses countries that are tagged.
+
+## 2026-12-03: two breaking Shorts were made and never posted
+
+- **What happened.** The Nvidia/China Short (00:06 Gulf) and the OpenAI Dots Short (05:46 Gulf) were written,
+  rendered, checked and cleared for auto-posting, then the posting job crashed: the cover's JPEG copy (PR #149)
+  called ffmpeg and that job has none. Nothing was queued or sent, the issue comment still read "Posted" with
+  nothing under it, and they went out ten and four hours late, by hand.
+- **Why no test caught it.** No workflow ran the tests at all, and every machine that did run them has ffmpeg.
+  `tests.yml` now runs the suite on a bare machine (no ffmpeg, no browser: the posting job's own conditions) on
+  every pull request and push to main, and `tests/test_posting_job.py` runs the job's plan step with nothing but
+  Python on the path. Five older tests needed ffmpeg without saying so; they now skip without it.
+- **Why nobody was told.** The health watch (`workflow_run`) did not start for either failed run: both posting
+  runs had been started from inside the render job, and GitHub does not start a second workflow from a run its
+  own token started. The WhatsApp alert is off (no secrets). The posting job now reports its own failure: a
+  "Short not posted: <id>" issue labelled `run-failed` that mentions the owner, "NOT posted" on the Breaking
+  Shorts issue, and the WhatsApp line when that is set up; the next successful post closes the issue.
+- **Still open.** A run that fails before it knows which Short it is posting (a name with no `breaking.yaml`)
+  raises no alert. Instagram Reels sent by the posting job carry no cover until that job has ffmpeg or the JPEG
+  is made in the render.
+- **Rule.** A step that only decorates a post (a cover, a link, a label) must never be able to stop the post:
+  catch its failure, say so in the log, and send the post without it.
