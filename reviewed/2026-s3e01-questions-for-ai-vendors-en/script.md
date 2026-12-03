@@ -158,7 +158,7 @@ OpenAI makes this split itself. Its help page separates "data residency", meanin
 [Visual: stock Dubai skyline aerial at dusk]
 As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education.
 [Visual: stock AI assistant completing tasks on a laptop screen]
-One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT, are not available in the UAE.
+One limit: with UAE inference residency, OpenAI's page says workspace agents are not available.
 
 [Pause]
 
@@ -179,7 +179,7 @@ In November 2025, the tech news site Computerworld reported that inference then 
 [Visual: source 0a140fa9d3]
 Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE.
 [Visual: stock Abu Dhabi skyline at night]
-It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date.
+It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". As of December 2026, we found no Microsoft confirmation that it is live.
 [Visual: stock data center corridor with blue server lights]
 Microsoft says data stays in the country "under normal operations".
 
@@ -466,19 +466,19 @@ Three things to remember.
 [Visual: title 1. Stored is not processed]
 One: stored is not processed.
 [Visual: stock server room with storage arrays]
-Ask where your data rests, and where the model actually works on it.
+The frameworks ask two things: where the data rests, and where the model works on it.
 
 [Pause]
 
 [Visual: title 2. Proof, not promises]
-Two: ask for proof, not promises.
+Two: proof, not promises.
 [Visual: stock reviewing an audit certificate at a desk]
-Check the certificate's type and scope, and test on your own data.
+The standards point to a certificate's type and scope, and to testing on the buyer's own data.
 
 [Pause]
 
 [Visual: title 3. Plan for the bad day]
-Three: plan for the bad day before you sign. Know the off switch, the update notice, the audit rights and the exit.
+Three: the bad day is planned before signing. The regulators' questions cover the off switch, the update notice, the audit rights and the exit.
 
 [Visual: stock executives shaking hands across a boardroom table]
 Ten questions, one scorecard, and a much better contract conversation.

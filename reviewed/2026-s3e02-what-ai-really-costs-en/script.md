@@ -152,7 +152,7 @@ Agents are AI systems that carry out tasks on their own, step by step.
 [Visual: number 63 per cent | had a quarter or more of that budget in credits]
 And 63 per cent had a quarter or more of that budget in credits. [Pause]
 [Visual: title Credits expire by early 2027]
-Those credits expire by early 2027.
+IDC said in October 2026 that those credits were due to expire by early 2027.
 
 [Section: The iceberg]
 
@@ -261,8 +261,8 @@ and every government entity had a Chief Data and AI Officer.
 
 [Pause]
 
-[Visual: source a4498d8127]
-In Saudi Arabia, the Saudi Data and AI Authority launched a programme in May 2025 called "One Million Saudis in AI."
+[Visual: source f47e363ee6]
+In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority runs a programme called "One Million Saudis in AI", launched in September 2024.
 [Visual: number one million | Saudi citizens to train in AI]
 Its aim is to train one million citizens.
 

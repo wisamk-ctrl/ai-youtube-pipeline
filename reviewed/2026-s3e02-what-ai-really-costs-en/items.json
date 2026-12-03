@@ -423,5 +423,22 @@
     "region": "gulf",
     "entities": [],
     "id": "05662ae863"
+  },
+  {
+    "source": "Saudi Gazette",
+    "source_type": "rss",
+    "title": "52% of 1 million Saudis received AI training are women",
+    "summary": "[research id 05-ai-and-jobs-in-the-gulf-17] SDAIA spokesman Dr. Majed Al-Shehri said the more than one million citizens trained through SAMAI represent nine percent of the working-age population. SAMAI was launched in September 2024 and covers AI applications, ethics and practical tools. SDAIA said it had also launched advanced courses on agentic AI and that new initiatives for specialists and researchers would follow.",
+    "url": "https://saudigazette.com.sa/article/656400",
+    "published": "2025-11-09T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "f47e363ee6"
   }
 ]
