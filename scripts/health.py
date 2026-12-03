@@ -51,6 +51,16 @@ def gather(gh, repo: str, cfg: dict, state: dict, now: datetime) -> tuple[dict[s
             problems[area] = fn(json.loads((ROOT / "data" / path).read_text(encoding="utf-8")), now)
         except Exception as exc:  # noqa: BLE001
             problems[area] = [f"data/{path} could not be read ({type(exc).__name__}: {exc})"]
+    people = (cfg.get("ingestion") or {}).get("people") or {}
+    if people.get("enabled") and people.get("store_url"):     # read on the founder's Mac: a Mac that is off must show
+        try:
+            import requests
+            from pipeline.ingestion import people_posts
+            r = requests.get(people["store_url"], timeout=20)
+            store = r.json() if r.status_code == 200 else {}
+            problems["People posts"] = people_posts.stale_problems(store, now, float(people.get("max_age_days", 3)))
+        except Exception as exc:  # noqa: BLE001
+            problems["People posts"] = [f"The people-posts store could not be read ({type(exc).__name__}: {exc})"]
     limits = cfg.get("health", {}).get("max_age_hours", {})
     files, last = health.scheduled_workflows(ROOT / ".github" / "workflows"), {}
     try:

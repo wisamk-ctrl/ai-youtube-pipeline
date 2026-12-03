@@ -88,6 +88,18 @@ ingestion:
       - AndrewYNg
       - simonw
 
+  # People worth following (founder 2026-12-03). Neither LinkedIn nor X lets a program read another member's posts
+  # for free, so a daily task on the founder's Mac reads these profiles in his Chrome and keeps the posts in the
+  # `people-watch` release (pipeline/ingestion/people_posts.py). A post is a lead to verify, never a source: weight
+  # below 1, publisher tier C. To follow someone, add a line here; X accounts also need `handle`.
+  people:
+    enabled: true
+    store_url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/people-watch/people_posts.json
+    weight: 0.6
+    max_age_days: 3           # the health check says so when the Mac task has not filled the store for this long
+    accounts:
+      - {name: Giorgio Torre, platform: linkedin, url: "https://www.linkedin.com/in/giorgiotorre1234/", region: gulf}
+
   # Sources driven by config/watchlist.yaml (all free, no keys)
   watchlist:
     enabled: true

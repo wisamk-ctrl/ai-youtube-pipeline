@@ -1,0 +1,146 @@
+"""People worth following (founder 2026-12-03): posts by named LinkedIn / X accounts, read on the founder's Mac
+and handed to the news watch as leads. Dates come from the post id, never from a model's reading of "9h"."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+
+from pipeline.ingestion import people_posts as pp
+
+NOW = datetime(2026, 12, 3, 18, 0, tzinfo=timezone.utc)
+
+
+def _li_id(when: datetime) -> str:
+    return str(int(when.timestamp() * 1000) << 22)
+
+
+def _x_id(when: datetime) -> str:
+    return str((int(when.timestamp() * 1000) - 1288834974657) << 22)
+
+
+def test_a_posts_time_is_read_from_its_id():
+    t = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
+    assert abs(pp.post_time("linkedin", _li_id(t)) - t) < timedelta(seconds=1)
+    assert abs(pp.post_time("x", _x_id(t)) - t) < timedelta(seconds=1)
+
+
+def test_an_entry_has_a_link_a_headline_and_a_short_text():
+    raw = {"account": "Giorgio Torre", "platform": "linkedin", "id": _li_id(NOW),
+           "text": "\n😱 THIS IS CRAZY - UAE is building a 5GW AI data center\n\nStargate UAE is near completion. " + "x" * 900}
+    e = pp.entry(raw)
+    assert e["url"] == f"https://www.linkedin.com/feed/update/urn:li:activity:{raw['id']}/"
+    assert e["title"] == "😱 THIS IS CRAZY - UAE is building a 5GW AI data center"
+    assert len(e["text"]) <= pp.TEXT_MAX and e["account"] == "Giorgio Torre"
+    x = pp.entry({"account": "Matthew Martin", "platform": "x", "handle": "@MattMartin128", "id": _x_id(NOW), "text": "PIF news"})
+    assert x["url"] == f"https://x.com/MattMartin128/status/{_x_id(NOW)}"
+
+
+def test_a_bad_row_is_refused_not_guessed():
+    for raw in ({"account": "A", "platform": "linkedin", "id": "abc", "text": "t"},
+                {"account": "A", "platform": "linkedin", "id": _li_id(NOW), "text": "  "},
+                {"account": "A", "platform": "myspace", "id": "1", "text": "t"},
+                {"account": "A", "platform": "x", "id": _x_id(NOW), "text": "t"},                 # X needs the handle
+                {"account": "A", "platform": "linkedin", "id": _li_id(NOW + timedelta(days=9)), "text": "t"}):
+        assert pp.entry(raw, now=NOW) is None
+
+
+def test_merging_keeps_one_copy_and_drops_old_posts():
+    old = pp.entry({"account": "A", "platform": "linkedin", "id": _li_id(NOW - timedelta(days=40)), "text": "old"})
+    kept = pp.entry({"account": "A", "platform": "linkedin", "id": _li_id(NOW - timedelta(days=2)), "text": "kept"})
+    store = {"posts": [old, kept]}
+    new = [{"account": "A", "platform": "linkedin", "id": _li_id(NOW - timedelta(days=2)), "text": "kept"},
+           {"account": "A", "platform": "linkedin", "id": _li_id(NOW - timedelta(hours=3)), "text": "fresh"},
+           {"account": "A", "platform": "linkedin", "id": "nope", "text": "bad"}]
+    out, added, refused = pp.merge(store, new, NOW)
+    assert [p["title"] for p in out["posts"]] == ["fresh", "kept"] and (added, refused) == (1, 1)
+    assert out["fetched_at"] == NOW.isoformat()
+
+
+CFG = {"ingestion": {"lookback_days": 7, "request_timeout_s": 5, "people": {
+    "enabled": True, "store_url": "https://example.test/people_posts.json", "max_age_days": 3,
+    "accounts": [{"name": "Giorgio Torre", "platform": "linkedin", "url": "https://www.linkedin.com/in/giorgiotorre1234/",
+                  "region": "gulf"}]}}}
+
+
+class _Http:
+    def __init__(self, data=None, status=200):
+        self.data, self.status = data, status
+
+    def get(self, url, **kw):
+        http = self
+
+        class R:
+            status_code = http.status
+
+            def json(self):
+                return http.data
+        return R()
+
+
+def _store(fetched=NOW, days=(1, 10)):
+    posts = [pp.entry({"account": "Giorgio Torre", "platform": "linkedin", "id": _li_id(NOW - timedelta(days=d)),
+                       "text": f"HUMAIN invests in MOZN, day {d}"}) for d in days]
+    return {"fetched_at": fetched.isoformat(), "posts": posts}
+
+
+def test_posts_reach_the_watch_as_leads_with_their_region():
+    items = pp.fetch_people_posts(CFG, http=_Http(_store()), now=NOW)
+    assert len(items) == 1                                   # the 10-day-old post is outside the week
+    i = items[0]
+    assert i.source == "LinkedIn · Giorgio Torre" and i.source_type == "linkedin" and i.region == "gulf"
+    assert i.author == "Giorgio Torre" and i.url.startswith("https://www.linkedin.com/feed/update/")
+    assert i.source_weight < 1                               # a post is a lead to verify, not a source
+
+
+def test_a_missing_or_switched_off_store_costs_nothing():
+    assert pp.fetch_people_posts(CFG, http=_Http(status=404), now=NOW) == []
+    off = json.loads(json.dumps(CFG))
+    off["ingestion"]["people"]["enabled"] = False
+    assert pp.fetch_people_posts(off, http=_Http(_store()), now=NOW) == []
+    assert pp.fetch_people_posts({"ingestion": {"lookback_days": 7}}, http=_Http(_store()), now=NOW) == []
+
+
+def test_a_post_from_an_account_no_longer_listed_is_left_out():
+    store = _store()
+    store["posts"][0]["account"] = "Someone Removed"
+    assert pp.fetch_people_posts(CFG, http=_Http(store), now=NOW) == []
+
+
+def test_a_store_that_stopped_updating_says_so():
+    """The Mac was off, Chrome signed out, or LinkedIn changed its page: silence must not look like a quiet week."""
+    assert pp.stale_problems(_store(fetched=NOW - timedelta(hours=20)), NOW, 3) == []
+    msg = pp.stale_problems(_store(fetched=NOW - timedelta(days=5)), NOW, 3)
+    assert msg and "5 days" in msg[0]
+    assert pp.stale_problems({}, NOW, 3)
+
+
+def test_the_settings_list_is_usable_by_the_mac_task():
+    import yaml
+    from pathlib import Path
+    p = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/settings.yaml").read_text(encoding="utf-8"))["ingestion"]["people"]
+    assert p["enabled"] and p["store_url"].endswith(f"/{pp.TAG}/{pp.ASSET}") and p["weight"] < 1
+    for a in p["accounts"]:
+        assert a["name"] and a["platform"] in pp.LABEL and a["url"].startswith("https://") and a.get("region")
+        assert a["platform"] != "x" or a.get("handle")
+    assert any(a["name"] == "Giorgio Torre" for a in p["accounts"])
+
+
+def test_the_file_runs_alone_on_the_mac():
+    """The Mac task downloads this one file and runs it with the system python: no package imports at the top."""
+    import ast
+    from pathlib import Path
+    tree = ast.parse(Path(pp.__file__).read_text(encoding="utf-8"))
+    top = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    names = {(n.module if isinstance(n, ast.ImportFrom) else n.names[0].name).split(".")[0] for n in top}
+    assert names <= {"__future__", "json", "logging", "re", "subprocess", "sys", "datetime", "pathlib", "typing"}
+
+
+def test_linkedin_names_a_fresh_post_by_another_id_and_it_is_still_one_post():
+    first = {"account": "A", "platform": "linkedin", "kind": "ugcPost", "id": _li_id(NOW - timedelta(hours=9)), "text": "Stargate UAE"}
+    later = {"account": "A", "platform": "linkedin", "id": _li_id(NOW - timedelta(hours=9) + timedelta(seconds=2)), "text": "Stargate UAE"}
+    assert "urn:li:ugcPost:" in pp.entry(first)["url"]
+    store, added, _ = pp.merge({}, [first], NOW)
+    store, again, _ = pp.merge(store, [later], NOW)
+    assert (added, again) == (1, 0) and len(store["posts"]) == 1
+    assert pp.entry({**first, "kind": "company"}) is None

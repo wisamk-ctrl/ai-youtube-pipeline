@@ -136,7 +136,8 @@ def collect(cfg: dict[str, Any]) -> tuple[list[NewsItem], set[str]]:
     found = list(urgent)
     for name, fetch in (("regional sites", lambda: watch_sources.fetch_site_queries(rest_cfg)),
                         ("watched names", lambda: watch_sources.fetch_google_news(watch, c)),
-                        ("feeds", lambda: fetch_all_feeds(c))):
+                        ("feeds", lambda: fetch_all_feeds(c)),
+                        ("people", lambda: __import__("pipeline.ingestion.people_posts", fromlist=["x"]).fetch_people_posts(c))):
         try:
             found += fetch()
         except Exception as exc:  # noqa: BLE001 — one source failing must not lose the others

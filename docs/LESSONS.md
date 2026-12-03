@@ -1028,3 +1028,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   for runs in a container (the stock-clip cache started empty on the first one); and `grep -q` at the end of a
   pipe fails a `pipefail` script with the match present. Setup was 44 s in the image against 76 s on a good day
   and 4 to 9 minutes on a bad one; the render itself is no faster.
+
+## 2026-12-03: following people on LinkedIn and X
+- **Neither platform lets a program read another member's posts for free**, and the X reader has never run on
+  GitHub (no `X_BEARER_TOKEN`). The founder chose to have a daily task on his Mac read the profiles in his own
+  Chrome (`ingestion.people` in settings, `pipeline/ingestion/people_posts.py`, the `people-watch` release). Known
+  cost: it only runs while the Mac and Chrome are on, and automated reading is against LinkedIn's terms.
+- **A post is a lead, never a source.** These posts carry many figures and no links: tier C, weight 0.6.
+- **LinkedIn's page hides a post's id.** It is not on the post's element: it sits in the page's scripts, tied to
+  the post by its `componentkey`, as `urn:li:activity:` for older posts and `urn:li:ugcPost:` for the newest two.
+  The same post can so be seen under two ids, and the store keeps one copy by account and first line.
+- **The date comes from the id** (its high bits are the creation time), not from the page's "9h" or a model's
+  reading of it. Checked on 13 posts: "5d" decoded to 28 November, "10h" to 3 December.
+- **A store that stops updating must show.** The health check reads `fetched_at` and reports after 3 days.
