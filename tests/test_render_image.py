@@ -57,3 +57,34 @@ def test_the_build_checks_the_image_before_it_is_pushed():
     check = (RECIPE / "check.sh").read_text(encoding="utf-8")
     for probe in ("ffmpeg", "faster_whisper", "chromium.launch", "Noto", "gh --version", "zstd"):
         assert probe in check, probe
+
+
+def _weekly() -> dict:
+    return yaml.safe_load((FLOWS / "weekly.yml").read_text(encoding="utf-8"))
+
+
+def test_the_image_is_asked_for_and_off_unless_asked():
+    doc = _weekly()
+    switch = doc[True]["workflow_dispatch"]["inputs"]["image"]
+    assert switch["type"] == "boolean" and switch["default"] is False
+    find = doc["jobs"]["image"]
+    assert "inputs.image" in find["if"] and find["outputs"]["ref"] == "${{ steps.find.outputs.ref }}"
+    step = find["steps"][-1]["run"]
+    assert "docker/render/ref.sh" in step and "manifest inspect" in step       # the name the build pushed, looked up
+    assert doc["permissions"]["packages"] == "read"
+
+
+def test_a_render_never_waits_on_the_image():
+    """No image (not asked for, not built, the registry down, the lookup failed): the job runs on the machine and
+    installs its tools as before. With the image, nothing is installed."""
+    render = _weekly()["jobs"]["render"]
+    assert render["needs"] == ["image"] and "!cancelled()" in render["if"]     # a skipped or failed lookup is no stop
+    assert render["container"]["image"] == "${{ needs.image.outputs.ref }}"
+    installs = [s for s in render["steps"] if "needs.image.outputs.ref == ''" in str(s.get("if", ""))]
+    said = " ".join(str(s.get("uses", "")) + str(s.get("run", "")) + str(s.get("name", "")) for s in installs)
+    for part in ("setup-python", "pip install -r requirements.lock", "Cache Chromium", "apt-get install -y -qq ffmpeg",
+                 "playwright install --with-deps chromium"):
+        assert part in said, part
+    rest = [s for s in render["steps"] if s not in installs]
+    assert not any("apt-get" in str(s.get("run", "")) or "pip install" in str(s.get("run", "")) for s in rest)
+    assert any("Whisper" in str(s.get("name", "")) for s in rest)              # the model and the clips are still kept
