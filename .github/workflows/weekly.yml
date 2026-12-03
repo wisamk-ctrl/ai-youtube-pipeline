@@ -425,6 +425,7 @@ jobs:
           { echo "### Tools ($([ -f /.dockerenv ] && echo 'render image' || echo 'plain machine'))"; echo '```'
             command -v python ffmpeg git gh; python --version; ffmpeg -hide_banner -version | head -1
             df -h . | tail -1; echo "shell: $(readlink -f /proc/$$/exe)"
+            echo "fallbacks: $(fc-match sans-serif family) / $(fc-match monospace family) / $(fc-match serif family)"
             echo "fonts:"; fc-list : family | sort -u; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Find the run that holds the week's artifact
         # download-artifact only sees the current run unless told which run to read;

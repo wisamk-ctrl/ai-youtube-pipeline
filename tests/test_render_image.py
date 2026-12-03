@@ -25,7 +25,8 @@ def test_the_recipe_holds_what_the_render_job_installed():
     froms = [line for line in text.splitlines() if line.startswith("FROM ")]
     assert froms and all("@sha256:" in line for line in froms)             # the bases cannot change under us
     assert "ubuntu:26.04@" in text                                          # the runner's own release: the same ffmpeg
-    for package in ("ffmpeg", "fonts-noto-core", "git", "gh", "zstd", "tzdata"):
+    # DejaVu and Lato: the plain machine has them, and a card's sans-serif / monospace fallback resolves by the list
+    for package in ("ffmpeg", "fonts-noto-core", "fonts-dejavu-core", "fonts-lato", "git", "gh", "zstd", "tzdata"):
         assert f" {package}" in text, package
     assert "requirements.lock" in text and "playwright install --with-deps chromium" in text
     assert "python install 3.12" in text

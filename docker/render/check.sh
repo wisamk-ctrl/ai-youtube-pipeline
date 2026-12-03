@@ -9,6 +9,7 @@ git --version
 gh --version | head -1
 zstd --version
 fc-list | grep -qi "Noto.*Arabic" && echo "Arabic font ok"
+for family in "DejaVu Sans" "DejaVu Sans Mono" "Lato"; do fc-list : family | grep -qx "$family" || { echo "font missing: $family"; exit 1; }; done
 [ "$(readlink -f /bin/sh)" = "$(readlink -f /bin/bash)" ] && echo "sh is bash"
 python - <<'PY'
 from playwright.sync_api import sync_playwright
@@ -23,3 +24,4 @@ assert len(shot) > 10_000, len(shot)
 print("chromium ok,", len(shot), "bytes")
 PY
 echo "fonts: $(fc-list : family | sort -u | wc -l) families"
+echo "fallbacks: $(fc-match sans-serif family) / $(fc-match monospace family) / $(fc-match serif family)"
