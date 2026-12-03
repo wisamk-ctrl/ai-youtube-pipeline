@@ -1,0 +1,8 @@
+Sample for the company to see, written by hand 2026-12-03 from its own release (https://www.prnewswire.co.uk/news-releases/wialon-to-showcase-ai-agents-and-ai-powered-fleet-solutions-at-gitex-global-2026-302955816.html). Never posted on our accounts.
+- (1) Wialon is bringing AI agents for vehicle fleets to GITEX Global.  ← Wialon press release
+- (2) You describe a task in plain language. The agent sets up vehicles, checks devices and builds reports.  ← Wialon press release
+- (3) Fleet data can also be questioned through ChatGPT or Claude.  ← Wialon press release
+- (4) Wialon says more than 4 million vehicles are connected, in over 160 countries.  ← Wialon press release
+- (5) Its Saudi data centre went live in August 2026, so fleet data can stay in the Kingdom.  ← Wialon press release
+- (6) It says more than 40 Saudi companies run over 100,000 vehicles on Wialon.  ← Wialon press release
+- (7) Live demos daily at half past two, Hall 5, Booth C20, December 8th to 11th.  ← Wialon press release

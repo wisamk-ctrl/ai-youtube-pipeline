@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT))   # `python scripts/breaking_post.py` must find th
 def approve(week: str, queue: Path = ROOT / "data" / "social_queue.json", root: Path = ROOT, now: datetime | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     meta = yaml.safe_load((root / "reviewed" / week / "breaking.yaml").read_text(encoding="utf-8")) or {}
+    if meta.get("sample"):     # 2026-12-03: a sample made for a company to see is never posted on our accounts
+        return 0               # (no UAE Advertiser Permit; and it is their announcement, not our news)
     s = yaml.safe_load((root / "config" / "settings.yaml").read_text(encoding="utf-8")).get("social", {})
     tags = " ".join(s.get("linkedin_hashtags_en", []))
     note = "Presented by my AI digital twin, with my consent. Informational only."
