@@ -1,2 +1,1 @@
 level,message,link
-bad,The breaking-post job failed on its last run (2026-12-03 01:46 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/breaking-post.yml
