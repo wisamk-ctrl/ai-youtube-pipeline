@@ -1,0 +1,8 @@
+Drafted by hand 2026-12-03 from the official announcements; every line checked against the cited page. Waits for the founder's `post`.
+- (1) Groq, the AI chip and cloud company, has a new chief executive.  ← Groq press release (official)
+- (2) He is Sachin Gupta, until now a vice president and general manager at Google Cloud.  ← Groq press release (official)
+- (3) Groq invented the LPU, a chip built to make AI models answer fast.  ← Groq press release (official)
+- (4) It runs about 54 megawatts of capacity across 13 data centres.  ← Groq press release (official)
+- (5) Gupta says Groq has 1 billion dollars in equity funding, and no debt.  ← Groq CEO letter (official)
+- (6) After its licence deal with Nvidia, it plans to add new Nvidia systems in 2027.  ← Groq press release (official), Groq CEO letter (official)
+- (7) Would faster AI clouds change what Gulf companies build?  ← regional line, no facts

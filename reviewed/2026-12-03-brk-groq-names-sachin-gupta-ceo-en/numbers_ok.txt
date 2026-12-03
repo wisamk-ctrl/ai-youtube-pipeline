@@ -1,0 +1,4 @@
+54  (number card, spoken in its line)
+13  (number card, spoken in its line)
+1  (number card, spoken in its line)
+2027  (number card, spoken in its line)

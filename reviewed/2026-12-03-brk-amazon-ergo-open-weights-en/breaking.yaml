@@ -1,0 +1,11 @@
+title: Amazon Opens Its Ergo AI Model
+end_text: More on this in Sunday's episode
+question: Would Gulf firms run an open model like this in their own data centres?
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Amazon has released Ergo, a frontier AI model with open weights, built for software engineering and AI
+  agents. It has 1.1 trillion parameters and uses 55 billion per token. In Amazon's own tests it ranks first among
+  US open-weights models on the seven coding benchmarks it reports. On Amazon Bedrock it costs $1 per million input
+  tokens and $3 per million output tokens, and the weights are on Hugging Face under a free licence that allows
+  commercial products, subject to an acceptable use policy. For Gulf organisations that want AI inside their own
+  walls, another capable open model widens the choice.
+drafted: by hand
