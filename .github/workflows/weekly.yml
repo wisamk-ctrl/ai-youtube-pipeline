@@ -352,18 +352,13 @@ jobs:
         if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce'
         run: |
           D="$HOME/apt-debs"
-          # dpkg, not apt (2026-12-02): given the packages on disk, apt still asked the mirror for something
-          # ("Unable to fetch some archives" with --no-download, run 46973615008), so the install took 195 s and
-          # 353 s in two runs where the mirror was slow (20 to 30 s otherwise). dpkg cannot use the network: it
-          # installs the set as it is or fails, and then the mirror install below takes over.
-          date -u +"%T cached install starts"
-          if ls "$D"/*.deb >/dev/null 2>&1 && sudo dpkg -i "$D"/*.deb >/dev/null 2>"$RUNNER_TEMP/dpkg.err" && command -v ffmpeg >/dev/null; then
-            date -u +"%T ffmpeg + fonts from the cached packages"; exit 0
+          # 2026-12-03: installing the kept packages with dpkg (no network at all) was tried for a day and taken out
+          # with the Chromium change below: dpkg on a set that is not complete leaves packages half-installed. apt
+          # still asks the mirror for something even with the set on disk, so a slow mirror can cost minutes here.
+          if ls "$D"/*.deb >/dev/null 2>&1 && timeout 300 sudo apt-get install -y -qq "$D"/*.deb && command -v ffmpeg >/dev/null; then
+            echo "ffmpeg + fonts from the cached packages"; exit 0
           fi
-          tail -n 15 "$RUNNER_TEMP/dpkg.err" 2>/dev/null || true
-          date -u +"%T no complete cached set: installing from the mirror"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq -f || true        # anything dpkg left half-installed
           sudo apt-get install -y -qq --download-only ffmpeg fonts-noto-core
           mkdir -p "$D" && cp /var/cache/apt/archives/*.deb "$D"/ 2>/dev/null || true
           sudo apt-get install -y -qq ffmpeg fonts-noto-core
