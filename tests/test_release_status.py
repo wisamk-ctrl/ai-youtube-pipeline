@@ -165,3 +165,16 @@ def test_breaking_short_on_linkedin_links_the_episode_and_the_channel(tmp_path, 
     cap = json.loads(q.read_text(encoding="utf-8"))[0]["captions"]["linkedin"]
     assert "Latest full episode: https://youtu.be/EP1" in cap and "Channel: https://www.youtube.com/@show" in cap
     assert cap.index("youtu.be/EP1") < cap.index("Instagram:") and "whatsapp" not in cap.lower()
+
+
+def test_a_sample_made_for_a_company_is_never_approved_for_posting(tmp_path):
+    """2026-12-03: client samples render like a Short but must not go out on our accounts."""
+    import json
+    from scripts import breaking_post
+    week = "2026-12-03-brk-sample-x-en"
+    (tmp_path / "reviewed" / week).mkdir(parents=True)
+    (tmp_path / "reviewed" / week / "breaking.yaml").write_text("sample: true\nlinkedin: x\n", encoding="utf-8")
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"week": week, "captions": {"linkedin": "old", "tiktok": ""}}]), encoding="utf-8")
+    assert breaking_post.approve(week, queue=q, root=tmp_path) == 0
+    assert "approved" not in json.loads(q.read_text(encoding="utf-8"))[0]
