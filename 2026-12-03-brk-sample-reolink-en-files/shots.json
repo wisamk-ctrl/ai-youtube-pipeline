@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Reolink at GITEX Global 2026",
+  "start": 0.0,
+  "end": 4.08,
+  "seconds": 4.08,
+  "notes": [],
+  "asset": "53e71ddd4b07287edac9fd80.mp4",
+  "line": "Reolink is bringing its newest security cameras to GITEX Global"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "OMVI 3i Series: Middle East debut",
+  "start": 4.08,
+  "end": 9.34,
+  "seconds": 5.26,
+  "notes": [],
+  "asset": "5bf617604ad259701cbc1905.mp4",
+  "line": "The OMVI 3i Series makes its Middle East debut with panoramic coverage and intelligent tracking"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ReoNeura AI runs on the camera",
+  "start": 9.34,
+  "end": 16.56,
+  "seconds": 7.22,
+  "notes": [],
+  "asset": "5b1b3ecdef963ab8086ff823.mp4",
+  "line": "Its ReoNeura AI runs on the camera itself Reolink says that means fast response, private data and no subscription fees"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Train it for your own scenario",
+  "start": 16.56,
+  "end": 20.24,
+  "seconds": 3.68,
+  "notes": [],
+  "asset": "0040bd3d836d34d6b2ae5904.mp4",
+  "line": "You can train it for your own scenario, like a bicycle leaving its parking spot"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "21x | optical zoom, Professional Series",
+  "start": 20.24,
+  "end": 25.34,
+  "seconds": 5.1,
+  "notes": [],
+  "asset": "d79ea7cc1a72edd690719433.mp4",
+  "line": "For businesses, the Professional Series adds 21 times optical zoom and 24-hour heat maps"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Hall 1 · Booth C15 · 8–11 December",
+  "start": 25.34,
+  "end": 31.04,
+  "seconds": 5.7,
+  "notes": [],
+  "asset": "2dee940777711924962f059a.mp4",
+  "line": "Find Reolink in Hall 1, Booth C15, December 8th to 11th"
+ }
+]
