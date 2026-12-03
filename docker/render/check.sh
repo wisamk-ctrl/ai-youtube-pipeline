@@ -8,8 +8,9 @@ python -c "import faster_whisper, playwright, yaml; print('packages ok')"
 git --version
 gh --version | head -1
 zstd --version
-fc-list | grep -qi "Noto.*Arabic" && echo "Arabic font ok"
-for family in "DejaVu Sans" "DejaVu Sans Mono" "Lato"; do fc-list : family | grep -qx "$family" || { echo "font missing: $family"; exit 1; }; done
+fc-list | grep -ci "Noto.*Arabic" >/dev/null && echo "Arabic font ok"
+families=$(fc-list : family)       # read once: grep -q on the pipe would end fc-list early and fail under pipefail
+for family in "DejaVu Sans" "DejaVu Sans Mono" "Lato"; do grep -qx "$family" <<<"$families" || { echo "font missing: $family"; exit 1; }; done
 [ "$(readlink -f /bin/sh)" = "$(readlink -f /bin/bash)" ] && echo "sh is bash"
 python - <<'PY'
 from playwright.sync_api import sync_playwright
