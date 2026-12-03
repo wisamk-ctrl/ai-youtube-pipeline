@@ -1,45 +1,5 @@
 {
  "items": {
-  "722a1127e6": {
-   "source": "Arabian Business",
-   "source_type": "rss",
-   "title": "UAE launches Mira AI assistant for Emirates ID, visa renewals, work permits and government services",
-   "summary": "UAE launches Mira AI assistant to simplify Emirates ID, residence permit and work permit renewals, with the first government services available in March 2027",
-   "url": "https://www.arabianbusiness.com/business/technology/uae-mira-ai-assistant",
-   "published": "2026-11-23T18:07:15+00:00",
-   "author": "Will Milner",
-   "engagement": 0,
-   "source_weight": 1.0,
-   "score": 0.0,
-   "score_breakdown": {},
-   "track": "",
-   "region": "gulf",
-   "entities": [],
-   "id": "722a1127e6",
-   "first_seen": "2026-11-23T22:42+00:00",
-   "flagged": true
-  },
-  "6aa28e9552": {
-   "source": "Arabian Business",
-   "source_type": "rss",
-   "title": "Nvidia shares surge over 30% as Jensen Huang returns as CEO following foreign intelligence concerns",
-   "summary": "Nvidia shares surged more than 30% in premarket trading on Monday after the chipmaking giant reinstated Jensen Huang as chief executive officer, triggering a broader rally in technology stocks and boosting investor confidence in the artificial intelligence sector.",
-   "url": "https://www.arabianbusiness.com/abnews/nvidia-shares-surge-over-30-as-jensen-huang-returns-as-ceo-following-foreign-intelligence-concerns",
-   "published": "2026-11-23T15:00:03+00:00",
-   "author": "Rana Tabbara",
-   "engagement": 0,
-   "source_weight": 1.0,
-   "score": 0.0,
-   "score_breakdown": {},
-   "track": "chips",
-   "region": "makers",
-   "entities": [
-    "NVIDIA"
-   ],
-   "id": "6aa28e9552",
-   "first_seen": "2026-11-23T22:42+00:00",
-   "flagged": true
-  },
   "3fa93c22bb": {
    "source": "Gulf Coast News and Weather",
    "source_type": "rss",
@@ -233,7 +193,7 @@
    ],
    "id": "c11e96521d",
    "first_seen": "2026-11-24T00:49+00:00",
-   "flagged": false
+   "flagged": true
   },
   "0427e75c55": {
    "source": "Business Recorder",
@@ -20898,7 +20858,7 @@
    ],
    "id": "fb598c968b",
    "first_seen": "2026-11-25T10:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "5ce5593381": {
    "source": "Gulf Business",
@@ -128248,7 +128208,7 @@
    ],
    "id": "57fd021132",
    "first_seen": "2026-12-03T02:53+00:00",
-   "flagged": false
+   "flagged": true
   },
   "5d7e37704a": {
    "source": "StreetInsider",
@@ -129269,7 +129229,7 @@
    ],
    "id": "dea4c0ef4f",
    "first_seen": "2026-12-03T04:49+00:00",
-   "flagged": false
+   "flagged": true
   },
   "32d407c1d0": {
    "source": "Yahoo Finance",
@@ -130441,7 +130401,7 @@
    ],
    "id": "558c9ab8fe",
    "first_seen": "2026-12-03T07:01+00:00",
-   "flagged": false
+   "flagged": true
   },
   "35c3bead07": {
    "source": "Tbreak UAE",
@@ -142678,15 +142638,850 @@
    "id": "e1db59eb54",
    "first_seen": "2026-12-03T20:46+00:00",
    "flagged": false
+  },
+  "4436a8d346": {
+   "source": "Thunderword",
+   "source_type": "rss",
+   "title": "Technology is stumbling, reasoning behind it all unclear",
+   "summary": "Marcin Golba / Nurphoto via Getty Images In the span of only a week, Microsoft, the FAA, and Apple all had systems go down. Major technology outages have plagued critical infrastructure in recent weeks, ranging from a global Microsoft 365 failure to the first nationwide Federal Aviation Administration flight grounding since January 2023, and only the third this century. The back-to-back disruptions extended well beyond email and aviation. Within the same week a software bug at JPMorgan Chase delayed payments across major U.S. banks, a routine update knocked a National Security Agency internal communications network offline, and Apple experienced service glitches. Although federal officials and cybersecurity experts stated there is no evidence of a coordinated cyberattack, the rapid succession of failures (paired with delayed corporate explanations) has raised broader concerns about the fragility of interconnected digital systems and aging physical infrastructure. From Nov. 12-14, users of Microsoft 365 across more than 70 countries lost access to Exchange Online, Outlook, Microsoft Teams, Copilot, and other core workplace tools. The disruption, which lasted nearly 24 hours at its peak, stalled operations for businesses, schools, governments, and health care systems worldwide. Charles Lamanna, Microsoft’s executive vice president of Copilot, Agents, and Platform, said on the social media platform X (formerly known as Twitter) that the outage was not caused by artificial intelligence or a cyberattack. Instead, he attributed the failure to three converging issues: a latent software defect introduced during a July update, a traffic surge after Teams failed over to a primary gateway, and a 14% reduction in server capacity from prior maintenance. Microsoft engineers restored services gradually through manual fixes and phased server restarts, formally resolving the incident on Nov. 14. Coming only a day after the Microsoft issues began, the FAA issued a rare ground stop order. This means every single plane in the country that had not yet taken off as of the order had to delay travel. The only other times this has happened to the U.S. this century were in Jan. 2023 after a database failure in the FAA’s Notice to Air Missions (NOTAM) system, which alerts pilots to safety issues and hazards, leading to a grounding for 90 minutes, and the Sep. 11 attacks in 2001, leaving the American airspace completely empty for two days. The root of the issue comes down to a…",
+   "url": "https://thunderword.highline.edu/?post_type=post&p=38911",
+   "published": "2026-12-03T18:15:58+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "4436a8d346",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": true
+  },
+  "3164bb3913": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "Google Doodle celebrates UAE's 55th Eid Al Etihad",
+   "summary": "Google has once again joined millions of citizens and residents across the UAE in celebrating Eid Al Etihad with a dedicated Doodle. Visitors to the search engine's homepage in the Emirates on Wednesday have been greeted by an animation of the UAE flag fluttering in the wind, marking 55 years since the country was founded. The design is similar to those used by Google to commemorate the occasion in recent years. Fireworks returning to the UAE: What to know about Eid Al Etihad and New Year Celebrated annually on December 2, Eid Al Etihad , also known as National Day, marks the anniversary of the unification of the emirates – Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain and Fujairah formed the new country in 1971. Ras Al Khaimah joined in February 1972. UAE Founding Father , the late Sheikh Zayed bin Sultan Al Nahyan, led efforts to unite the emirates and became the country's first president. This year's celebrations are being held under the theme Belonging in Unity, with cultural performances , fireworks , drone shows and community events taking place across the seven emirates. The official Eid Al Etihad ceremony will be broadcast at 1.30pm on Wednesday. Google Doodles are temporary redesigns of the search engine's familiar logo, celebrating historical milestones, national holidays, cultural figures and scientific achievements. Google has been marking the UAE's National Day with dedicated Doodles since 2008, with previous designs featuring elements of the country's heritage, including falcons, the Arabian oryx and Abu Dhabi's historic Qasr Al Hosn .",
+   "url": "https://www.thenationalnews.com/arts-culture/pop-culture/2026/12/02/google-doodle-celebrates-uaes-55th-eid-al-etihad/",
+   "published": "2026-12-02T09:15:49+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Fireworks AI"
+   ],
+   "id": "3164bb3913",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "ec0dc3979b": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "UAE unveils long-term digital protection and plans amid global encryption concerns",
+   "summary": "Abu Dhabi 's government has announced it is preparing for a post-quantum world , as concerns mount about powerful AI models and computers able to crack encryption technology. The Abu Dhabi Department of Government Enablement on Thursday said it has entered a partnership with QuantumGate, overseen by the Advanced Technology Research Council . \"Under the guidance of the UAE Cyber Security Council, the initiative will help government entities assess where encryption is used, identify potential upgrades and plan their transition to new security standards,\" the department said. It added that while quantum technology is still evolving, it was paramount for organisations and businesses in the UAE to start preparing immediately. \"The council will help align these practical readiness efforts with national cryptographic priorities, supporting a consistent, risk-based approach to post-quantum security across government.\" On Wednesday night, several US technology companies released statements backing guidance from the US government about the need to implement post-quantum cryptography. It was in response to a statement from the National Security Agency, the Office of the National Cyber Director, and the Cybersecurity and Infrastructure Security Agency. \"The latest generation of AI models – so-called 'frontier' models – developed by US companies has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics,\" the statement read. It warned that the development could also create significant problems for digital security systems used to protect computers around the world. \"It is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities.\" In response to the statements, Bitcoin, which relies heavily on cryptography technology, slid to its lowest level in almost three years. Unlike conventional computers that process data in bits and have a binary value of zero or one, quantum computers can process digits simultaneously using a two-state unit called a qubit. Recent advances mean that previously time-consuming data crunching for research and problem-solving can now be done in a fraction of the time, potentially yielding breakthroughs in science, medicine and other areas. But experts warn that powerful quantum computers could fall into the wrong hands and be used to crack user passwords for billions of sites, leading to a wave of…",
+   "url": "https://www.thenationalnews.com/future/technology/2026/12/03/quantum-encryption-qday-uae-abu-dhabi-lattice/",
+   "published": "2026-12-03T19:50:03+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Together AI"
+   ],
+   "id": "ec0dc3979b",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "f8ca451ad5": {
+   "source": "Zawya",
+   "source_type": "rss",
+   "title": "Singapore CIOs put AI governance first as 97% face infrastructure strain from AI",
+   "summary": "Singapore CIOs put AI governance first as 97% face infrastructure strain from AI Zawya",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONm1Obzg2YmlVcUlZZjRmbUFyYXphbDlFUE5Ia0RMSXV5dm1UeGZxS3JKSVI4cjBXS2N5T0FUc3hXeHNXaklqZ3pVcEFId19SdGhMLXRJaXkxRG92Z01HMjcyaFJ3b296T2h0V3ktbE9jZmh6S0RSTDZWVkQ0VWx5V3dHV0xJWXV0THFpb0dHYUViTDQ0VVpORjg1X045TlFJaTkzWmlNbWZzMkZNbThOeE5jUVBISjNHaE9mRW4xOTJ0ZVlGdkpQMDhGREg5Y29RaHVoS250c1RNNG1ubVZv?oc=5",
+   "published": "2026-12-03T04:21:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "f8ca451ad5",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "429887ec8d": {
+   "source": "Business Recorder",
+   "source_type": "rss",
+   "title": "Senate body seeks accountability over billions linked to online gambling",
+   "summary": "Senate body seeks accountability over billions linked to online gambling Business Recorder",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBhbDBtNXcxUlhSdG5zUTcwLXh2alBSV2xhQzJNWThjU1RCMktRV2tjaDF3MkpXZEhoeFdzR2JXNERDb1ZnS2ZKWm1IdnREa1Bn0gFWQVVfeXFMTlY5b3FMNTktTDVldV9yYjdoTXFBZDVvUHhJajRTbVExMDZhRnY2N0RJcTg0QzNjajlxbDNyWG1iMmZ2cnAyaXctaFpOS3ZJcHBkb1VfdGc?oc=5",
+   "published": "2026-12-02T23:56:27+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "429887ec8d",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "ecd679483e": {
+   "source": "OpenAI",
+   "source_type": "rss",
+   "title": "Pillsbury is rethinking access to its collective legal knowledge",
+   "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands. How did Pillsbury word a particular provision in comparable M&A deals over the past five years? For Chief AI Officer Oz Benamram, that question illustrates the potential of AI to make the firm’s accumulated knowledge easier for lawyers to use. Pillsbury Winthrop Shaw Pittman LLP advises clients on business and regulatory matters across industries including energy, financial services, real estate, and technology. Benamram’s ambition is to help its lawyers bring relevant prior work into the decisions they make for clients. Pillsbury uses ChatGPT Enterprise. Benamram’s M&A example points to a more specific ambition: finding relevant agreements and comparing how the firm has addressed a provision before. “We used to say that AI can do today what a lawyer had to do yesterday. But that's only describing the evolutionary part of AI,” explains Oz Benamram, Chief AI Officer at Pillsbury. “The revolutionary part of AI is that those things nobody was able to do before, we can do together now.” In Benamram’s example, a lawyer could ask how Pillsbury handled a particular provision in comparable past deals. AI would find matters matching the lawyer’s criteria from a much richer dataset than the firm might have had access to in the past, compare the relevant provisions, and surface the most common wording. That would give the lawyer strong prior examples to consider when deciding what fits a new matter. “That's the most exciting and sophisticated use of AI today,” Benamram says. “It gives every lawyer access to the firm's collective knowledge, which is precisely what clients come to us for.” For Benamram, the value of distilled evidence is that it helps lawyers think. In the provision example, comparing past wording would give a lawyer material to consider when deciding what fits a new matter. Access to a source helps a lawyer check an answer; it does not by itself establish that the answer is accurate. “Our AI tools anchor every answer in the source,” he says. “If you can see where it came from and the context around it, you can trust that information.” Benamram’s advice for adoption starts with helping people understand the change and making sure clients experience the benefit. Explain the change to lawyers. “Any transformation is difficult, especially when people are good at what they do,” Benamram explains. “So you need to…",
+   "url": "https://openai.com/so-DJ/business/customer-stories/pillsbury/",
+   "published": "2026-12-03T19:42:49+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI",
+    "Together AI"
+   ],
+   "id": "ecd679483e",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "c19c6482bf": {
+   "source": "NeoTeo",
+   "source_type": "rss",
+   "title": "Google DeepMind reorganization and the new roles",
+   "summary": "Google announced the leadership change in August 2026. Koray Kavukcuoglu took operational oversight of Gemini models, frontier research, the Gemini app and developer teams. Demis Hassabis became Google DeepMind chair and Alphabet chief scientist while retaining strategic and advisory responsibilities. TIME reported additional internal changes, including safety-team reporting lines that were not finalized. Google’s August 2026 reorganization put Koray Kavukcuoglu over Gemini and research operations while Demis Hassabis retained scientific, strategic and advisory roles. In August 2026, Google announced that Koray Kavukcuoglu would take over day-to-day operational leadership at Google DeepMind, overseeing Gemini model development, frontier-AI research, the Gemini app and developer teams. Demis Hassabis handed over those operational duties and became Google DeepMind’s chair and Alphabet’s chief scientist, while retaining strategic and advisory responsibilities. Google’s announcement set out the division of roles. Kavukcuoglu became Google DeepMind’s senior vice president and reports to Google CEO Sundar Pichai. He also retained his role as Google’s chief AI architect. Hassabis remained closely involved in the organization as chair and adviser, and continued to lead Isomorphic Labs. The split put operational oversight across models, research and product teams under Kavukcuoglu, while Hassabis kept a scientific and strategic role. The announcement describes a change in responsibilities, not a departure by Hassabis from Google DeepMind. TIME reported that communications, legal and marketing functions would be integrated with Google. It also reported that Lila Ibrahim would report to James Manyika, and that some teams previously reporting to Ibrahim, including some safety teams, might report to Kent Walker. TIME said those safety-team decisions were not final. A Google spokesperson told TIME that the transition would not change frontier-AI safety. Google also announced that Jeff Dean and Sanjay Ghemawat planned to form an independent public benefit corporation. Google said it would be a founding investor and cloud partner. In a Spanish-language account published by Milenio on December 3, 2026, of a Financial Times interview, Kavukcuoglu described frontier AI as Google’s top priority. The interview account came after the August leadership announcement. Read this article in another available language. Google’s HardwareDx links hardware graphs and telemetry to…",
+   "url": "https://www.neoteo.com/en/google-deepminds-reorganization-shifted-daily-operations-to-kavukcuoglu",
+   "published": "2026-12-03T22:23:14+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "c19c6482bf",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "77ed296a51": {
+   "source": "Fortune",
+   "source_type": "rss",
+   "title": "A viral TikTok about Copilot leaking layoffs is a joke. Security experts say the risk is real",
+   "summary": "Brenda wanted help writing her Q1 goals, so she asked Microsoft Copilot for assistance. The AI pulled up a file called “Restructuring Final V3, Don’t Share” and suggested she plan around her job ending in February. Brenda isn’t real. She’s the punch line of a TikTok sketch posted Dec. 1 by Kyler Cheatham, cofounder and chief performance officer of the enterprise technology advisory firm the Confluencial. But the scenario the video lampoons, an AI assistant surfacing layoff plans to the very employee being laid off, is one that security researchers say they are already seeing. “We have seen many cases where agents have revealed material information to employees who should not have had that access,” says Michael Bargury, cofounder and CTO of Zenity, a startup that raised $125 million in August to police AI agents inside corporations . “Monitoring agents and the access they provide to humans continues to be a priority for enterprises.” In the video, Cheatham plays two employees in conversation. In the first role, presumably an HR executive, she opens by asking her counterpart: “Can you explain to me how Brenda knew she was getting fired in Q1? Clearly we’ve got some security issues.” “Yeah, so, Brenda asked Copilot to help write her Q1 goals,” Cheatham responds, now wearing oversize glasses. “Well, Copilot told her that based on ‘Restructuring Final V3, Don’t Share,’ your role ends in February. Consider transition-focused goals.” The bespectacled colleague goes on to explain that Copilot can reach every file “on the company’s SharePoint site” and find what it needs in “0.4 seconds.” That is a comic exaggeration, but not a wild one. Microsoft says Microsoft 365 Copilot only surfaces organizational data that a user already has at least view permission to see. The catch is that many employees can see far more than anyone intended, through sites shared with the whole company, public links, and group access no one has reviewed in years. Microsoft itself calls oversharing one of the most common risks companies hit when they roll out Copilot, and publishes a deployment blueprint for cleaning it up . The safeguards companies do set up can also slip. In February, Microsoft acknowledged that a code error had let Copilot Chat summarize confidential-labeled emails in users’ own Sent Items and Drafts folders, despite data loss prevention policies meant to block it, as The Register reported . Microsoft said it had addressed the issue. In June 2025, Fortune reported on…",
+   "url": "https://fortune.com/2026/12/03/copilot-ai-agents-layoff-files-oversharing-security/",
+   "published": "2026-12-03T19:03:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Microsoft Copilot"
+   ],
+   "id": "77ed296a51",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "8b4dbda60b": {
+   "source": "Nasdaq",
+   "source_type": "rss",
+   "title": "Tesla-SpaceX Merger Odds on Kalshi Top 75%. Here's Why Investors Might Love It.",
+   "summary": "Tesla-SpaceX Merger Odds on Kalshi Top 75%. Here's Why Investors Might Love It. Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQalFiWXVGaFFOSzRWaHFkaTVpc1RPWWpjUHFFNDRqMl9LczRwOWlNZFE0RVNkQUFLaDZnQzNYWF9rWHJMZEYtUXVKTV9xVkhZT0FiaXFvVHBLU04tSjd6ZnVFOUV2b1NkYzZkWWs2VjI5dE52RGRReXZxZEVSMVpqS0g3MFlHY2NBR3RJY1VvNU50ay1vN2treThJNElRYWdxSTJSZXphYw?oc=5",
+   "published": "2026-12-03T13:15:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "8b4dbda60b",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "24f1bdf2dc": {
+   "source": "Yahoo Tech",
+   "source_type": "rss",
+   "title": "Former Apple Researchers Build AI Emotional Intelligence Startup",
+   "summary": "Former Apple Researchers Build AI Emotional Intelligence Startup Yahoo Tech",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdWZIcmpyT0lWYTQzT3FOdkJwdXlRbmctal9WQ2ZEMExNbS1PNnlrNnNjMWZ4VXE4bkY0RlpUeU1SU0xHZmhuM21HUUVkUGxIalFvQWl4ZzhWYmFUdVNUNHVidFZJYk9qX3VmTXpOQVlJMGVRUDhxaFRzMmt5aUFSSDVXc1ZhNGRDcDhYMVRzb1ZXeW0yQ19sSFdkaWlQYlFJX3RPVw?oc=5",
+   "published": "2026-12-03T20:12:52+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Apple Intelligence"
+   ],
+   "id": "24f1bdf2dc",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "4a74c3c6e2": {
+   "source": "NeoTeo",
+   "source_type": "rss",
+   "title": "Apple Siri publisher partnerships: how news links work",
+   "summary": "Apple Siri publisher partnerships: how news links work NeoTeo",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTUY2UTRrWVlnWlE5QkszSFFSdnV0bEkycnJzbU5DNkYyTWp1TjdsczUzNkJRbUo0Qk1ZcWlycEc4NGJzQ2RJTEd0dk9LODdFTkpEZWdLT19tUmRZTV9hV21oQm5MMjRTQVlVYlpJU243Q084YnZYQnZyTHRLd3BRUXZB?oc=5",
+   "published": "2026-12-02T02:02:57+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Apple Intelligence"
+   ],
+   "id": "4a74c3c6e2",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "821ae1fa40": {
+   "source": "Gizmodo",
+   "source_type": "rss",
+   "title": "DeepSeek Signals Growing Limits of Open-Source AI",
+   "summary": "DeepSeek Signals Growing Limits of Open-Source AI Gizmodo",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdDhkazlYdVhDeUNvZjRMd082cWdyUGxwWndodGNRVG9BSHUyX2x5Q1ItSGFlWTl1X2ttczdzeVJuSHg1Ql9rbjR2bHplbTJXTUNwMTUxdWxTVmFVdTY4VktGdFNGT1o1WVpqMFE2V0llZUJ1NUo3Wlh6d0JrV0ZHMEdXYVc4RDVYZXVlZkhDTQ?oc=5",
+   "published": "2026-12-03T21:10:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "821ae1fa40",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "6aa96ee5fb": {
+   "source": "TradingView",
+   "source_type": "rss",
+   "title": "MiniMax and Moonshot AI Begin Hiring Embodied AI Talent",
+   "summary": "MiniMax and Moonshot AI Begin Hiring Embodied AI Talent TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVEQ0TS1jaUNjV2l6ejY1RV9JUlpVcXBmMnpQSmdhWG1HMXk0RE9wYlJGbkpnU21mLWRhd2NWNUk4RWdyTGZKbWxKSHRXdGs5WkpQVHM4OHRxbUFmRjhkV29HSFk1aDcxX1FPV19UWFNQZjhRaWJtc3paMmxZdmlRV3UzLTRpMzF5dkpQTW5hQzBnRzBpbDFQZGVSWnAxVUZjdV9aeFJWd1hNbVItYm5DRUJRaUptVGFTWWc?oc=5",
+   "published": "2026-12-03T08:46:01+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "MiniMax",
+    "Moonshot AI"
+   ],
+   "id": "6aa96ee5fb",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "046ef5583a": {
+   "source": "AAstocks",
+   "source_type": "rss",
+   "title": "BABA, ByteDance, TENCENT Reported to Set side Combined RMB1B+ AI Office Ads Budget in 1H27",
+   "summary": "BABA, ByteDance, TENCENT Reported to Set side Combined RMB1B+ AI Office Ads Budget in 1H27 AAstocks",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMnIzbE5fRUFQdFlzZHVwUUc5dlliQ3VvanBuMnRFdTJHSnBycVhVNGpCQzhlblJ5UDkzWkJURDM3YWpoZzRkRmwxWUJQWXRkTlNFRmRIUVhGcHl0NUM5RmVFcDl4Zl9DQ1A1N3U1amY1bkNkUlo5SGJmSTRiUi1henAzRQ?oc=5",
+   "published": "2026-12-03T02:24:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Tencent Hunyuan"
+   ],
+   "id": "046ef5583a",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "b1aca38a72": {
+   "source": "Fello AI",
+   "source_type": "rss",
+   "title": "MiniMax M4: Benchmarks, Price and Open Weights Status",
+   "summary": "MiniMax M4: Benchmarks, Price and Open Weights Status Fello AI",
+   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1TLW9RdWItU2w5bV9HM3BiYTh6endMNzgyX2hjN3d3UXpQcjhUbUJFQzM2ZWM2TnI1ZFpaNjM5YUNlb09WeHc?oc=5",
+   "published": "2026-12-03T19:32:55+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "MiniMax"
+   ],
+   "id": "b1aca38a72",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "2416ff929e": {
+   "source": "Bloomberg.com",
+   "source_type": "rss",
+   "title": "Watch Need 'Human Judgement' to Asses AI, Says Ayanna Howard Spelman College President",
+   "summary": "Watch Need 'Human Judgement' to Asses AI, Says Ayanna Howard Spelman College President Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTy14ZGtJTGtPNldQRkpiYkFsME1zeVdXMkFhQXprMWF4VUFZRkpGUmlmeFUwWWhCWnRHZlZfX095UGNjMXcxWl9HbTFnMnU2VkF4UWJNNWZDc1FIdVMyLVZKRjl4NURLYzJWSmdDTW1BYlJISWFYVW9yeFB6dFdUSGtuS3BOQ1NCcUdSRndlVU1SbFBxUXFEYThLam9BLWhER3NXdHFBSk9nUQ?oc=5",
+   "published": "2026-12-03T22:03:27+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "2416ff929e",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "dc20f0883b": {
+   "source": "The Verge",
+   "source_type": "rss",
+   "title": "OpenAI slapped with a human rights complaint over its climate pollution",
+   "summary": "OpenAI slapped with a human rights complaint over its climate pollution The Verge",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTVhSV1dRcTFhQmlOQXB5S3AtRWREcEwzWE4xaVBvYkxEU1FvVzJwZi1ILTQxdFpycHVGYVNWejhnQzdCdDJnV3czNjZmX01xVmtYY1lWM1U3eGUza1otTnRpSjJuVUxRSU1GbUF5Z0hyZTZVU3lQb0ZGR1Q3dDdzaWt5OWRlNGpCY1oyZ2lxcXRLUXVTX2ROZDNNdXJyYU5SRENVNHZ4eGI?oc=5",
+   "published": "2026-12-03T20:22:46+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "dc20f0883b",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "e2a5f508cd": {
+   "source": "Grants and Resources for Sustainability",
+   "source_type": "rss",
+   "title": "$250,000 Open Call for Campus Sculpture at Mohamed bin Zayed University of Artificial Intelligence - fundsforNGOs",
+   "summary": "$250,000 Open Call for Campus Sculpture at Mohamed bin Zayed University of Artificial Intelligence fundsforNGOs - Grants and Resources for Sustainability",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOdWRUU1FTSFdZRm5kYlgtWUdxQUQ1QUktSVE0TFVuV3RUdTdJUElqZHU5cUpmTGJrSGJ4MUtOZ1F6elAxeVFXNXVNNnFuMkFyRDZpcW5RWFUxcDlXNUFwQ2NmX2tOM29qVnE3U0NRSzhxTmRYRmhKd1hoMExhbEJKU2pHZ3BOaVRLeXRmOWRlSWRKU1JvaGhLWmVoY0dveGp2dXpROHlGT2pPdzB5STh6dUVEYnY0dXPSAbwBQVVfeXFMT3FHbG9sQ1dhMmhWUmNnSVo5dE1WMXd6alZ1SkNnWFhXV3l5NDUwWjdpUk9HaVJOOWxaTzdhQ0NOZS1YdWhXdkRsQ1BNdGRQNWdBMzFQb0RaVnZSRUhUbVVyZjdlenRsYzNwa292MTF4QWxFNVh3QnJ1dW9vZmx4QlRPelVrTTlPdDJiaWw4NExoUk4xak12NWVBNFh3OXdSYnN4WERlMzQtcVhxZXdOOFRhck1oZEN5dlg2V18?oc=5",
+   "published": "2026-12-03T21:16:48+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "MBZUAI"
+   ],
+   "id": "e2a5f508cd",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "f8b13c32cd": {
+   "source": "TechGig",
+   "source_type": "rss",
+   "title": "Jeff Smith details AI coding tool failures on architectural constraints",
+   "summary": "Jeff Smith details AI coding tool failures on architectural constraints TechGig",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNY0NJUkZHWnBNRGdlM2NzcUp5YUFHVFY1a2drWl9OMEFjeGhKaGQtemtQNWhJVldNWE5iSDdXOGk4a2lVTjJsTzRtVF9SbUdOU3lsaThWaTdSMjVOeTlLYUxTU3N1ZFQycGlaalBJSVRGWFh5T0VzR09zNnlsQUY1dFRUeFpxWGRLc0dzOHNmcFd6NGl6RlRRaTZwM2ZzUjdQMFRQOEg5RzhMRHNwa2tKeEJJZUFjV0lBT2hsMTZwYk53aThwUFpQaGdLUlpSa21PSFpYRFJMNXBZVU92ZnNpcjdEaXR6b1RfTlHSAbMBQVVfeXFMTUY0VHZxTlRvVU5RS3BVdUJERzNHWTRQaDVxMXlCVjViWTlReUY5MkQwSFNWWXZWMXhnVnRBdTlqa29SWWJhUW5JclBDdERhZy0zZEpvaG54NGlOYlJfb3paYnhDMUJ6LUdXOUdpYnktX3pBX3JyRHZKcnd3TEVuc3E5N1l4QVltNW4zbzZGd1c3LTBnZFBmOTBoYlZVN2Flcm9QWm9Eai1Nd0p0LU1IZjZpU0E?oc=5",
+   "published": "2026-12-02T23:39:52+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "OpenClaw"
+   ],
+   "id": "f8b13c32cd",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "1cad3d5662": {
+   "source": "FF News",
+   "source_type": "rss",
+   "title": "Zocks Launches MCP Server on Salesforce AgentExchange to Power AI Agents with Client Intelligence",
+   "summary": "Zocks Launches MCP Server on Salesforce AgentExchange to Power AI Agents with Client Intelligence FF News",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9IRllPMkdaLVh0bFJWbVhDUzZPaF9ZSG1zYmg2dUtVcjN2VHpqbkN5eFMxNzZSaXU3bk9pc3ljV0ZicGtNV0tnUmFyZmNpd1k?oc=5",
+   "published": "2026-12-03T21:08:46+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol"
+   ],
+   "id": "1cad3d5662",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "8089846464": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "ty 1.0 Type Checker — 24× Faster at OpenAI",
+   "summary": "ty 1.0 Type Checker — 24× Faster at OpenAI explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTGZaXzlWU1BfUUNaNVFIUVZQbDJNUnJqQ2FtYXE0TktfZ2ZoX0lJLWVpd29jQ2twcUpWaEtVX0x3WTVCOXBOc1Y3N09PVnVNU1JtWl9DdUhCaWV0SjIxMXJTT1VTUWZSQS1aNUJMOFFsQmpKSURUeXM5b0RJSTg2bk84dF93UQ?oc=5",
+   "published": "2026-12-01T23:29:55+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "8089846464",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "3c1cfaebac": {
+   "source": "Cognition",
+   "source_type": "rss",
+   "title": "Cognition at $78B: Building and Securing the World’s Software",
+   "summary": "Cognition at $78B: Building and Securing the World’s Software Cognition",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45SzczYmh0bUZjbHRmTHNGZVp3RlFTOUtuU2VCWUZZQ1I3WjJJTzBxeHhsM1ctb0ZNajRxMjlZTWt5cVROVXgyWGJtcmZqODdGa0U3YXFR?oc=5",
+   "published": "2026-12-03T12:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "3c1cfaebac",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "9ccdddce61": {
+   "source": "PYMNTS.com",
+   "source_type": "rss",
+   "title": "Cognition Reaches $78 Billion Valuation in Third Funding Round This Year",
+   "summary": "Cognition Reaches $78 Billion Valuation in Third Funding Round This Year PYMNTS.com",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQeWotSHdSRHhwd1RRMkdjeDR2ZXF2NlRmWUY5OGxYLWVwYWVnRFN4WWt4YTRJMnZCUUxrY0w3eU56YjF4ckJwTnhzV190QlFXbGF3N1JuMlhyRHFvc1lZSC1JSXBQbTBjaEhEZG5HOEJRd3JJOTBpUTBTU0k2ZkNJR0lwcUo1SDZ6V3k5RzFMZ3BMZExURVluRFlKaXZZckEtaXpJWG5paHlnemRVd0d5ZHA2WFZqQ1F3SGhGSkkzay1adw?oc=5",
+   "published": "2026-12-03T21:59:25+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "9ccdddce61",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "4e918d51ea": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Why Is Salesforce Stock Sliding Today?",
+   "summary": "Why Is Salesforce Stock Sliding Today? Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdmZmcHFWY0dESkdHYS1MZlo2Ni1DTDFuWGw1bWhLMUN1cDIzOElOSzVOZ0dfTmVURHdmamIxd21JZkVHWXBDTXBsenU4cFA3SDhLeW05RUJoVXNZbTFwMmlLOXB4c1hnUHQ0Und4QngwTG9YNGtaRjRmVUlTMG5zUU1uS2p4UnlMWWVJVFd1RWdCT0xCTHlhN08wQmg4cjFR?oc=5",
+   "published": "2026-12-03T11:23:34+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "enterprise",
+   "entities": [
+    "Salesforce Agentforce"
+   ],
+   "id": "4e918d51ea",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": true
+  },
+  "93e015dd3b": {
+   "source": "Redmondmag.com",
+   "source_type": "rss",
+   "title": "CrowdStrike and Nvidia Give Enterprises a Kill Switch for AI Agents",
+   "summary": "CrowdStrike and Nvidia Give Enterprises a Kill Switch for AI Agents Redmondmag.com",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWnY3dG5yQllUZGlvWHNHSGxHTkJaellteWQ4QXRuMHFpM3RpelVfU0FPZlNQaXQ3dzZfOWQtc3BTbk1vUHFHcWtzOVlJeHZZWXNjY3NkU1pNMEl0aVExM095NXJDMXJvZU1DWHp4UUc4Rzk5Yjd6NDFsMENlLXBoYkZzdnlJR3FjQ19CaUhpZmUyeUlQOFk2N09uYlFZdU5RanVESTJmZG1ZWVJ3TXQ5Y0FGVnRNdw?oc=5",
+   "published": "2026-12-03T20:37:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "93e015dd3b",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "82bd29b218": {
+   "source": "LAmag",
+   "source_type": "rss",
+   "title": "Epstein Files Reveal Disgraced Financier’s Interest in AI Long Before Nvidia Boom",
+   "summary": "Epstein Files Reveal Disgraced Financier’s Interest in AI Long Before Nvidia Boom LAmag",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMWhrXzk5aDZVSmgzakx1azFEMkVReGdYRlFNTkNkWlVxdHpsS2JYVFl3UDZFNmg3RmFPU1BJT0N1MVVNQ1VBd0Naei1CRjdZbXpUekYxckpJM2tSUnUyRkhjT2drOTQxbWJNYkFEM3hCalV3eXpyRkh3WG5od3c1Zmtnck9aVEpXVXhpd2E0enhxNnRkSlFCSk5Eb1lWcmtsM3BBUUhXVjVqQXZ1Z2c?oc=5",
+   "published": "2026-12-03T19:55:24+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "82bd29b218",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "e1a9ffc00a": {
+   "source": "Nasdaq",
+   "source_type": "rss",
+   "title": "Advanced Micro (AMD) Down 6.4% Since Last Earnings Report: Can It Rebound?",
+   "summary": "Advanced Micro (AMD) Down 6.4% Since Last Earnings Report: Can It Rebound? Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQloxM1AwbDc5Zk5hWU1ZWHRoU09Icm9ucTdkbEhDYXl0TzFMWFRmTGhwM2F2d1VyU0dJWEtRQThvSEVrR1JjS3IydG9GQ3lVaFRxRmtiZHlIWksxMDZfeGprZmE1Y0doNldzdVNTelFlTVlnLTlWbmxNU0F6OXkzZzJQZmhSS25nek12dGpLd3VCQ3YxazZSdlR3?oc=5",
+   "published": "2026-12-03T15:30:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "AMD"
+   ],
+   "id": "e1a9ffc00a",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": true
+  },
+  "f11df50032": {
+   "source": "The Motley Fool",
+   "source_type": "rss",
+   "title": "Broadcom vs. NVIDIA: One AI Giant May Offer Investors a Better Opportunity Heading Into 2027",
+   "summary": "Broadcom vs. NVIDIA: One AI Giant May Offer Investors a Better Opportunity Heading Into 2027 The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZDVGaWw2N0M4ejdZbFRzbHhaamVUNlpwS2o0bml5WTBfc3Itd19NTkZtYWFmNTJ6VDJIMF9Va0UyWDhBZ0ZnZlA5Snl1V2RQc3pfczQ3UFVJTFRGaWhJSTJWSS0zcVBPTWZpLVJ3V1ktb3RmRHBKekZFMVlQMUhNVm52WmIzTVhSNlRISEQ0ZlVGRk1LLVdxcTlpNkZtazBLeWtERmY2UU9kMGp6OWM4Z1FsQVhUVC1uTjFmSTZKM1VFMHNpSUlia3ZGWTdCNzNuVnB4T0c1MmljcjA?oc=5",
+   "published": "2026-12-03T17:52:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom",
+    "NVIDIA"
+   ],
+   "id": "f11df50032",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "eac731fade": {
+   "source": "Notebookcheck",
+   "source_type": "rss",
+   "title": "DeepSeek hits 138 tokens per second on Huawei AI chips in real-world deployment",
+   "summary": "DeepSeek hits 138 tokens per second on Huawei AI chips in real-world deployment Notebookcheck",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQl9JZFR0VVN6MTVRdklMV1BILXUzbGlGLU5WRE1JLVBxUV9WWWxCVmxYaHk5MFNpOGkyU0dQUkxDQnZsTTNXRzRCT21XdWtwQkc3Z0RJTEp0OFdVZDJCRXRDRk13MnJpcUlVMzlXdnVDeVV4RV83Mm9uSFVlbVAtcF9pNDJlSVQ0dzRaaGZ1Z2l5UTlWLUpKVWZGSEZTcFBxSFk0R1N2Unpad1oxZlpxSFBmaDVNWEhmZlc5c3d1TUZuZw?oc=5",
+   "published": "2026-12-03T21:11:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "eac731fade",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "429e329381": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "What Is a TPU? Google's Tensor Processing Unit Explained",
+   "summary": "What Is a TPU? Google's Tensor Processing Unit Explained MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LekNSdzRyQzU0QXBVQm0zem9FYS1nNVN2N2hOZldnbU1faUwyM1hRRzY0SXoyVXlBWnpKeURFZTc2V2FGWlVabTI5ZVFVYXVnZ2lMWGFxYTlCUjQ?oc=5",
+   "published": "2026-12-03T20:09:56+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "hyperscalers",
+   "entities": [
+    "Google TPU"
+   ],
+   "id": "429e329381",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "1426fb5947": {
+   "source": "TOKENPOST",
+   "source_type": "rss",
+   "title": "AWS Previews Trainium3SR With Ergo Output Reaching 2,200 Tokens Per Second",
+   "summary": "AWS Previews Trainium3SR With Ergo Output Reaching 2,200 Tokens Per Second TOKENPOST",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wUTVUUjhHTjUtUk1YZ2lTQ1QtWkN0UkEzMGV4SHdDUHZFUjJ0WU5fMVFFS2s3VE5NWEJRVFVLZW1HUFd2RmhoZ0tmc0h0aGFNYXlBRzZ3UHJlVkk?oc=5",
+   "published": "2026-12-02T20:05:58+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "hyperscalers",
+   "entities": [
+    "AWS Trainium"
+   ],
+   "id": "1426fb5947",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "d66162aa07": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "What Is an ASIC? Application-Specific Chips Explained",
+   "summary": "What Is an ASIC? Application-Specific Chips Explained MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9kbmdWaWlyNVZXVGVrN19HT3ZMak1PM3pwcnNZWU5Gd21CTUV2VzM1R3NuZHluYXQyLUM2MThHRzlFcTg?oc=5",
+   "published": "2026-12-03T20:09:57+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "hyperscalers",
+   "entities": [
+    "Meta MTIA",
+    "Microsoft Maia"
+   ],
+   "id": "d66162aa07",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "c85acbc97b": {
+   "source": "Mobile World Live",
+   "source_type": "rss",
+   "title": "Groq hires ex-Google Cloud exec as CEO",
+   "summary": "Groq hires ex-Google Cloud exec as CEO Mobile World Live",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZGp3bjd0eFJZZVl3a3kxQVpaZlZrdnRwcWdXRHVRekE1Ti1KUzA2bmRSQ0JNSmszUlhaZWw0ZjNNSmEwUUtGNGkzd3VKNWxpUnRIVm4xeDB5VnI2VGVBQUp6dVhfZHZCaHF0R19QZHZOdTVmcWR0Q1p5b29IVU91bmxyMUQwMU0?oc=5",
+   "published": "2026-12-02T17:06:38+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Groq"
+   ],
+   "id": "c85acbc97b",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "af4b189ccf": {
+   "source": "The Seattle Times",
+   "source_type": "rss",
+   "title": "Amazon to deploy faster AI chip that competes with Cerebras",
+   "summary": "Amazon to deploy faster AI chip that competes with Cerebras The Seattle Times",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNM0plbHF5RkZvbzNEMndWWUJvUVBVTHN6dGtQbkYzaTdDZy1UR1NDY0JsRS1nNVVnamw0ZVJDZGhTSGZaT0FsT2hHaTk0d2RqMUVOSV9vX3RQbVl0RmZaR0pWUU96RlZzYXo0OEdtVVFyUUNWSnF3SDQtRUJGTGQxY1UzeGlBZVpFM1lpXzVYYmxOYldDdlpjc2RDZ2hBaFE?oc=5",
+   "published": "2026-12-03T21:04:48+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "af4b189ccf",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "d02fedcba8": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "Groq vs Cerebras: How SRAM Inference Chips Work",
+   "summary": "Groq vs Cerebras: How SRAM Inference Chips Work MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZXVHTGNKLXBMZlBvUk1tdXM2cEdFQ2dlNGRCVG8xVDQ1OGFtaFM5OHJTLXltUU5wZEpoUXBaWnlxeDdGdDhjRHI2OWl5Y05hZVRwRWF0Sl9kWVFSNmNvNGtmWVlmdHA3b2l1R2ZMYmtnWFZXYU5nT3FwYnk1MGVmMmFzUmpPQWZ3bk5uRG04WFpPWTJIZXRYc0VCVkl6S09TOWxSdnZSSGNhS3F4Yl9icVpn?oc=5",
+   "published": "2026-12-03T20:09:59+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras",
+    "Groq"
+   ],
+   "id": "d02fedcba8",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "15ef4cba1e": {
+   "source": "The Courier-Journal",
+   "source_type": "rss",
+   "title": "WSTA Brings Traditional Answering Services and AI Voice Companies to One Table at 2027 Annual Conference",
+   "summary": "WSTA Brings Traditional Answering Services and AI Voice Companies to One Table at 2027 Annual Conference The Courier-Journal",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPREpKUVM0TXlIZGw1YVlGY2ItNjN1bnNCZTd4eGRIdlJ6SnhYamJ5ZDdDVDU1am1wd3E3Yld6cVFodjdMREItRVBiVlBLTVJPejV2a3ZiajJBbmpOOHBqSTlZaWstYXBRbDNrVzFiUUlwN0cyXy1kM1NVNVV6d0pzblBkLWUtUkZPVGt2anhmMXl5Y1RVSHV4aUdmbUF4STFqeFdyUm1CZE1vcHJ2bmo4NUtqWk5GQkt4MUlmRlBMNnhFdW9XaVZ6cWpudjhYb1VzT1hfN3NudVJSU3dfVjMwWGpVTHFodV83ZGtJaEdVajh1QWlMaWRj?oc=5",
+   "published": "2026-12-03T02:02:05+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Together AI"
+   ],
+   "id": "15ef4cba1e",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": true
+  },
+  "154fcac827": {
+   "source": "The Nation (Pakistan )",
+   "source_type": "rss",
+   "title": "NSA calls for quicker encryption upgrades as AI breakthrough raises security concerns",
+   "summary": "NSA calls for quicker encryption upgrades as AI breakthrough raises security concerns The Nation (Pakistan )",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbmpqZkVSSlJiZ08xNVRRcTYwUlgzaElCM1NhVXhEX3RmZHFVcTZOeTJzenBaYlk4V3ItTnVhMlFZbUV4Y3dRaW00NGVIcG5JaUtBZUxfdU1PemhyeFVEVmx0OFM5clZZZ0FZWkZybXl2VGhIRHQ5cHVmSjkzbjdfbU9ZdHM5MVFTeFVBZFF0ekxBbjNCUW90Z3VHR09YaEZzR3ZUalhHNzR2SVlzMC1oWC0zRzE0RnM?oc=5",
+   "published": "2026-12-03T08:44:57+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Together AI"
+   ],
+   "id": "154fcac827",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "01e4ae0001": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "Method Security's Sam Jones: $140M Series B at $1.4B to Sell \"Defender's Advantage\" as AI Kills Security by Obscurity",
+   "summary": "Method Security's Sam Jones: $140M Series B at $1.4B to Sell \"Defender's Advantage\" as AI Kills Security by Obscurity BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EZjRiZ3FsbjlaOXVBQzhZZU5vMXdqTS11Y200VHZZN1Y5dVNlWTd6alJWUVNZdzM2YklvUnoxUjJHc0dtdEFROG1LaGR5Y0dybVVDRHhuTXJlb2s?oc=5",
+   "published": "2026-12-03T15:08:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Fireworks AI"
+   ],
+   "id": "01e4ae0001",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "5bcafdda99": {
+   "source": "General Atlantic",
+   "source_type": "rss",
+   "title": "Baseten Raises $3 Billion to Help Companies Build Durable Intelligence",
+   "summary": "Baseten Raises $3 Billion to Help Companies Build Durable Intelligence General Atlantic",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMFR2YnhVQU1pMHBDdU01M2FTU0p4OVQ3MVZhdy03UWpILWlSVm5KNl8wdnJERFRtM3ZGOFZoalhnQ3g1WGU5RUlPRWVZbHVWY3VqbjRmV1hwWjhjZFFrUDJrMjVTQ2hXaFZvbXh4TDR2QzVhaWF3TkRaZ0hjZXdZem42UkxQSlVzQVhkdERWZHBzQXNiU0J4bzA5eGdlYm9oTXVGYVROSkJtV0d0bmVFVUlFak9GNU0?oc=5",
+   "published": "2026-12-03T18:02:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Baseten"
+   ],
+   "id": "5bcafdda99",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
+  },
+  "f39ccc85ed": {
+   "source": "Unite.AI",
+   "source_type": "rss",
+   "title": "Baseten Raises $3B Series G at $30B Valuation to Build Durable AI",
+   "summary": "Baseten Raises $3B Series G at $30B Valuation to Build Durable AI Unite.AI",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcjg3eXFxT1JVLW9nbVRfd2RtWkF4VFR3cHN5NkVCNzFwVlhMZDBPT05HblJSTElkZXFHenFLVGVMT0x1cGJDOENJLW0yUndDd2FPUzAxQ3Y0UmIxZk00YmZyRjhwUFFYdGhjNm5WWTFybmJ2dEMxU2xoWURYQTc0YkwxQVpCQ3dGeFRXMzFn?oc=5",
+   "published": "2026-12-03T16:29:04+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Baseten"
+   ],
+   "id": "f39ccc85ed",
+   "first_seen": "2026-12-03T22:44+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-11-28T22:42+00:00",
-   "found": 469,
-   "new": 31,
-   "flagged": 2
-  },
   {
    "at": "2026-11-29T00:53+00:00",
    "found": 450,
@@ -143040,6 +143835,12 @@
    "found": 570,
    "new": 69,
    "flagged": 1
+  },
+  {
+   "at": "2026-12-03T22:44+00:00",
+   "found": 558,
+   "new": 40,
+   "flagged": 2
   }
  ]
 }
