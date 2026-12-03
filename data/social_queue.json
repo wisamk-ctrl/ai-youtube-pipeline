@@ -1868,5 +1868,75 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-02-brk-google-gemini-4-live-translate-en#1",
+    "week": "2026-12-02-brk-google-gemini-4-live-translate-en",
+    "lang": "en",
+    "file": "2026-12-02-brk-google-gemini-4-live-translate-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-02-brk-google-gemini-4-live-translate-en/2026-12-02-brk-google-gemini-4-live-translate-en-short-01.mp4",
+    "title": "Gemini 4 Live Answers in 0.39 Seconds",
+    "due": "2026-12-03T07:42:18Z",
+    "question": "Would Gemini 4 Live Translate change Arabic translation for you?",
+    "cover": "2026-12-02-brk-google-gemini-4-live-translate-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-02-brk-google-gemini-4-live-translate-en/2026-12-02-brk-google-gemini-4-live-translate-en-short-01-cover.png",
+    "cover_jpg": "2026-12-02-brk-google-gemini-4-live-translate-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-02-brk-google-gemini-4-live-translate-en/2026-12-02-brk-google-gemini-4-live-translate-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would Gemini 4 Live Translate change Arabic translation for you? Answer in the comments.\n\nGemini 4 Live Answers in 0.39 Seconds\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Would Gemini 4 Live Translate change Arabic translation for you? Answer in the comments.\n\nGemini 4 Live Answers in 0.39 Seconds\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Would Gemini 4 Live Translate change Arabic translation for you? Answer in the comments.\n\nGemini 4 Live Answers in 0.39 Seconds\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Would Gemini 4 Live Translate change Arabic translation for you? Answer in the comments.\n\nGemini 4 Live Answers in 0.39 Seconds\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "Google has announced Gemini 4 Live and Gemini 4 Live Translate. Gemini 4 Live cuts time to first audio by more than 3x, to 0.39 seconds from over a second, and scores 79.6% on Tau Voice v2, up from 65.1%. Live Translate nearly halves the wait before translation starts, from over three seconds to under two, across more than 70 languages. Developers get more than 2,000 preset voices, and every audio stream carries an imperceptible SynthID watermark. Both are rolling out in Google AI Studio and the Gemini Live API; Live Translate is rolling out in Google Translate and Google Meet, and Google's intelligent eyewear goes on shelves on 10 December.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T07:42:19Z",
+        "url": "https://youtube.com/shorts/DY4mZ2ix_5I",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Big Tech and the AI labs",
+          "Chips and data centres"
+        ],
+        "first_comment": "Ugx_7dfaeGDifHLM4it4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T07:42:19Z",
+        "media_id": "18121729631601456",
+        "url": "https://www.instagram.com/reel/DgenmJlByXO/",
+        "via": "composio",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T07:42:19Z",
+        "video_id": "1146351874876480",
+        "url": "https://www.facebook.com/reel/1146351874876480",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T07:42:19Z",
+        "buffer_id": "6b111d8cf0f85dd52c6944ba",
+        "url": "https://tiktok.com/@aithisweek/video/7714980140333419797",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T07:42:19Z",
+        "post": "urn:li:ugcPost:7534160820579164160",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534160820579164160",
+        "cover": "set"
+      }
+    }
   }
 ]
