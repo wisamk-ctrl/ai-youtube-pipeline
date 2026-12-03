@@ -1733,5 +1733,72 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-03-brk-openai-dots-plus-rollout-en#1",
+    "week": "2026-12-03-brk-openai-dots-plus-rollout-en",
+    "lang": "en",
+    "file": "2026-12-03-brk-openai-dots-plus-rollout-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-03-brk-openai-dots-plus-rollout-en/2026-12-03-brk-openai-dots-plus-rollout-en-short-01.mp4",
+    "title": "OpenAI Opens Dots Agent to Plus",
+    "due": "2026-12-03T05:59:25Z",
+    "question": "Would Gulf companies hand routine work to an AI agent?",
+    "cover": "2026-12-03-brk-openai-dots-plus-rollout-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-03-brk-openai-dots-plus-rollout-en/2026-12-03-brk-openai-dots-plus-rollout-en-short-01-cover.png",
+    "approved": true,
+    "captions": {
+      "youtube": "Would Gulf companies hand routine work to an AI agent? Answer in the comments.\n\nOpenAI Opens Dots Agent to Plus\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Would Gulf companies hand routine work to an AI agent? Answer in the comments.\n\nOpenAI Opens Dots Agent to Plus\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Would Gulf companies hand routine work to an AI agent? Answer in the comments.\n\nOpenAI Opens Dots Agent to Plus\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Would Gulf companies hand routine work to an AI agent? Answer in the comments.\n\nOpenAI Opens Dots Agent to Plus\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "OpenAI is putting its always-on Dots agent in front of millions more users. The company says ChatGPT Plus subscribers can now use Dots, which has its own virtual computer and can book tables, order groceries or draft emails. In the U.S., Plus subscribers can let Dots make purchases through ChatGPT's Wallet, and Salesforce is bringing its sales and marketing workflows into ChatGPT and Dots. For Gulf companies, the question is shifting from whether AI can answer questions to whether teams are ready to delegate routine work to an agent.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T05:59:26Z",
+        "url": "https://youtube.com/shorts/sSXemyvHu0s",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgzJd7Da3vTWn0N_tgV4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T05:59:26Z",
+        "media_id": "18479409793137444",
+        "url": "https://www.instagram.com/reel/Dgeb0_goyVF/",
+        "via": "composio"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T05:59:26Z",
+        "video_id": "2115247362457275",
+        "url": "https://www.facebook.com/reel/2115247362457275",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T05:59:26Z",
+        "buffer_id": "6b11057a29c7a3183cd46e0b",
+        "url": "https://tiktok.com/@aithisweek/video/7714953695267523860",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T05:59:26Z",
+        "post": "urn:li:ugcPost:7534134801730105344",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534134801730105344",
+        "cover": "set"
+      }
+    }
   }
 ]
