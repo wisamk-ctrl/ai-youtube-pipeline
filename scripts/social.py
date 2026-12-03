@@ -36,6 +36,20 @@ def repo() -> str:
     return os.environ["GITHUB_REPOSITORY"]
 
 
+def cover_jpeg(art: Path, jpg: Path) -> str | None:
+    """A JPEG copy of a cover (Instagram takes nothing else). None when it was made, else why not. A machine
+    with no ffmpeg is a reason like any other: the posting job has none, and on 2026-12-02 and 2026-12-03 that
+    stopped two breaking Shorts from being posted at all (runs 46959530982 and 47014370813)."""
+    try:
+        made = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(art), "-q:v", "2", str(jpg)],
+                              capture_output=True, text=True)
+    except OSError as exc:
+        return f"ffmpeg could not be run ({exc})"
+    if made.returncode == 0 and jpg.exists():
+        return None
+    return made.stderr.strip()[-200:] or "ffmpeg made no file"
+
+
 def plan(week: str, replan: bool = False) -> None:
     out = ROOT / "output" / week
     cfg = apply_language(load_settings(), week)
@@ -63,12 +77,11 @@ def plan(week: str, replan: bool = False) -> None:
             art.write_bytes((out / "shorts" / sh["cover"]).read_bytes())
             files.append(str(art))
             jpg = out / "shorts" / entry["cover_jpg"]   # Instagram takes a JPEG only
-            made = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(art), "-q:v", "2", str(jpg)],
-                                  capture_output=True, text=True)
-            if made.returncode == 0 and jpg.exists():
+            why = cover_jpeg(art, jpg)
+            if why is None:
                 files.append(str(jpg))
             else:                                       # no JPEG: say so and queue the Short without one
-                print(f"cover JPEG not made for {entry['id']}: {made.stderr.strip()[-200:]}")
+                print(f"cover JPEG not made for {entry['id']}: {why}")
                 entry.pop("cover_jpg", None), entry.pop("cover_jpg_url", None)
     try:
         gh("release", "view", tag, "--repo", repo())

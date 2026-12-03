@@ -94,4 +94,8 @@ jobs:
           WEEK: ${{ steps.w.outputs.week }}
         run: |
           r=$(python3 -c "import json;[print(f'- {p}: {r.get(\"status\")} {r.get(\"url\",\"\")} {r.get(\"error\",\"\")[:200]}' + (chr(10) + chr(10) + r['note'] + chr(10) if r.get('note') else '')) for e in json.load(open('data/social_queue.json')) if e['week']=='$WEEK' for p,r in e['posts'].items()]")
+          # 2026-12-03: two Shorts whose posting step crashed were still reported under "Posted", with nothing below it
+          if [ "${{ steps.post.outcome }}" != "success" ]; then
+            r="⚠️ **Not posted, or not everywhere.** The posting step failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . Anything that did go out is listed below; an empty list means nothing was sent."$'\n\n'"$r"
+          fi
           python scripts/breaking_issue.py posted "$WEEK" "$r"
