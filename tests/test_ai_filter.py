@@ -118,6 +118,15 @@ def test_ai_only_site_search_filters_before_the_item_cap():
     assert all(i.source == "Khaleej Times" and i.region == "gulf" for i in items)
 
 
+def test_middle_east_ai_news_is_watched_as_a_gulf_lead():
+    """Founder 2026-12-03: the regional people worth following. A digest is a lead to verify, never the credit."""
+    ing = yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8"))["ingestion"]
+    feed = next(f for f in ing["rss_feeds"] if f["name"] == "Middle East AI News")
+    assert feed["region"] == "gulf" and feed["url"].startswith("https://www.middleeastainews.com/")
+    probe = NewsItem(source=feed["name"], source_type="rss", title="t", summary="", url=feed["url"], published=NOW)
+    assert load_publishers().lookup(probe).tier == "C"
+
+
 def test_every_ai_only_outlet_has_a_known_publisher_tier():
     """A new outlet must be in config/publishers.yaml, or it silently falls to tier C (never credited on screen)."""
     ing = yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8"))["ingestion"]
