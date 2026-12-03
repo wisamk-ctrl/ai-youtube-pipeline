@@ -36,6 +36,9 @@ ingestion:
     - {name: Jordan News,       url: "https://www.jordannews.jo/rss",              region: levant, ai_only: true}
     - {name: Egypt Independent, url: "https://www.egyptindependent.com/feed/",     region: egypt,  ai_only: true}
     - {name: Webrazzi,          url: "https://webrazzi.com/kategori/yapay-zeka/feed/", region: turkey, ai_only: true}   # Turkish, AI section
+    # Carrington Malin's Gulf AI digest (founder 2026-12-03: follow the people who post good regional tech news).
+    # All AI, so no filter. Its feed was read from a GitHub runner on 2026-12-03. A curator: a lead to verify (tier C).
+    - {name: Middle East AI News, url: "https://www.middleeastainews.com/feed",    region: gulf}
 
   # YouTube channels. From a home/office IP the Atom feeds work with no key; from a datacenter
   # (GitHub runners) YouTube answers 404, so set YOUTUBE_API_KEY (Data API v3, 1 quota unit per
