@@ -116,5 +116,6 @@ publishers:
   # ── Aggregators and curators: leads, never the credit ──
   - {name: TLDR AI, aliases: [TLDR AI (email), TLDR], tier: C, domains: [tldr.tech]}
   - {name: AlphaSignal, tier: C, domains: [alphasignal.ai]}
+  - {name: Middle East AI News, tier: C, domains: [middleeastainews.com]}
   - {name: The Rundown AI, tier: C, domains: [therundown.ai]}
   - {name: Google News, tier: C, domains: [news.google.com]}

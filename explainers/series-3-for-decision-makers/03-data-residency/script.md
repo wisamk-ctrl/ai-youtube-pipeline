@@ -150,7 +150,7 @@ A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based 
 
 [Pause]
 
-Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause] It says the data is stored and processed in the UAE "under normal operations". Our sources do not confirm that it has gone live.
+Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause] It says the data is stored and processed in the UAE "under normal operations". As of December 2026, we found no Microsoft confirmation that it is live.
 
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
 
@@ -168,7 +168,7 @@ Next, a short timeline, so you know what exists and what is only announced.
 
 A cloud region is a cluster of data centres in one area. An availability zone is a separate site inside it.
 
-[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026]
+[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026, not confirmed open]
 
 Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019. AWS, Amazon's cloud arm, launched its Bahrain region the same year.
 
@@ -182,7 +182,7 @@ Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai. So a Gulf b
 
 [Pause]
 
-Microsoft and AWS each announced a Saudi region for late 2026. Our sources do not confirm either launch.
+Microsoft said its Saudi region would open in November 2026; AWS said its own was on track for December. As of early December, we found no official confirmation that either is open.
 
 [Pause]
 
@@ -254,15 +254,15 @@ First, residency, localisation and sovereignty are different. Where data sits, a
 
 [Pause]
 
-Second, storage is not processing. Ask every vendor two questions: where does it sit, and where does it run?
+Second, storage is not processing. Two questions follow for any vendor: where does it sit, and where does it run?
 
 [Pause]
 
-Third, in-country is not the same as resilient. Ask how many separate sites hold your data in the country, and where the backup lives.
+Third, in-country is not the same as resilient. The AWS outage shows what else matters: how many separate sites hold the data, and where the backup lives.
 
 [Pause]
 
-And again, this is not legal advice. Read the current official text, and ask a qualified lawyer.
+And again, this is not legal advice. The current official text and a qualified lawyer have the final word.
 
 [Pause 2s]
 

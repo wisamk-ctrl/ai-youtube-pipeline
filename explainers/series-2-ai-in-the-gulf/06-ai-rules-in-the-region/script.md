@@ -44,7 +44,7 @@ Here's how different they are. Ask a basic question. When can you use someone's 
 
 [Pause]
 
-DIFC and ADGM allow "legitimate interests." That means a genuine business reason, balanced against the person's rights. According to the same firm, onshore UAE has no such basis, only a list of ten exceptions. Saudi Arabia allows a narrow version.
+DIFC and ADGM allow "legitimate interests." That means a genuine business reason, balanced against the person's rights. According to Stephenson Harwood, onshore UAE has no such basis, only a list of ten exceptions. Saudi Arabia allows a narrow version.
 
 [Pause]
 

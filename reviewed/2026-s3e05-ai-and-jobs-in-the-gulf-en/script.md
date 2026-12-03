@@ -282,9 +282,9 @@ That means AI is more likely to help than replace.
 [On-Screen Text: IMF staff on Qatar: most nationals in AI-exposed jobs, about a third of other workers]
 
 But the split is striking.
-[Visual: stock government office workers at desks in Doha]
+[Visual: title Qatari nationals: most in AI-exposed jobs]
 [Pause] Most Qatari nationals have AI-exposed jobs.
-[Visual: stock construction and service workers in Doha]
+[Visual: title Other workers: about a third]
 [Pause] For non-Qatari workers, it is about a third.
 
 [Visual: stock public sector employees in a ministry office]

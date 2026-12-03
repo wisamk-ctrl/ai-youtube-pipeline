@@ -96,7 +96,7 @@ If the engine work happens in another country, the car still crosses the border.
 
 [Pause]
 
-OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing. As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education. One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT, are not available in the UAE.
+OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing. As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education. One limit: with UAE inference residency, OpenAI's page says workspace agents are not available.
 
 [Pause]
 
@@ -106,7 +106,7 @@ The vendor's own wording matters here. Asked whether inference residency keeps a
 
 [Pause]
 
-Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". We could not confirm the exact launch date. Microsoft says data stays in the country "under normal operations".
+Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE. It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". As of December 2026, we found no Microsoft confirmation that it is live. Microsoft says data stays in the country "under normal operations".
 
 [Pause]
 
@@ -272,15 +272,15 @@ The UAE central bank says firms should remain responsible for outsourced AI. SDA
 
 Three things to remember.
 
-One: stored is not processed. Ask where your data rests, and where the model actually works on it.
+One: stored is not processed. The frameworks ask two things: where the data rests, and where the model works on it.
 
 [Pause]
 
-Two: ask for proof, not promises. Check the certificate's type and scope, and test on your own data.
+Two: proof, not promises. The standards point to a certificate's type and scope, and to testing on the buyer's own data.
 
 [Pause]
 
-Three: plan for the bad day before you sign. Know the off switch, the update notice, the audit rights and the exit.
+Three: the bad day is planned before signing. The regulators' questions cover the off switch, the update notice, the audit rights and the exit.
 
 Ten questions, one scorecard, and a much better contract conversation.
 

@@ -64,11 +64,11 @@ AWS announced a planned investment of "$5 billion-plus" in an AI Zone in Saudi A
 
 [Pause]
 
-Qualcomm's deal is about inference. Inference means running a trained model to answer questions, rather than training it. HUMAIN is targeting 200 megawatts of Qualcomm inference racks from 2026.
+Qualcomm's deal is about inference. Inference means running a trained model to answer questions, rather than training it. In October 2025, HUMAIN said it was targeting 200 megawatts of Qualcomm inference racks, starting in 2026.
 
 [Pause]
 
-xAI plans a 500 megawatt data centre with HUMAIN. In February 2026, HUMAIN also announced a $3 billion investment in xAI.
+xAI plans a 500 megawatt data centre with HUMAIN. In February 2026, HUMAIN announced a $3 billion investment in xAI, later converted into SpaceX shares, Arab News reports.
 
 [Pause]
 

@@ -82,12 +82,12 @@ The other, with 9 billion, was built on Gemma, Google's open model.
 
 [Pause]
 
-[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0 planned Dec 2026]
+[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0: said in Dec 2025 to be due Dec 2026]
 
 [Visual: number 27 billion parameters | Fanar 2.0, December 2025]
 QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters.
 [Visual: stock AI researcher training a model on GPU servers]
-Its director said Fanar 3.0 was planned for December 2026.
+In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later.
 
 [Pause]
 

@@ -18,7 +18,7 @@ NVIDIA, the chipmaker, defines sovereign AI as "a nation's domestic capability t
 
 [On-Screen Text: NVIDIA: "a nation's domestic capability to produce artificial intelligence"]
 
-NVIDIA says the goal is to protect local languages, values, culture and history. [Pause] Its chief, Jensen Huang, speaking in May 2025, put it more simply: "AI, like electricity and internet, is essential infrastructure for every nation."
+NVIDIA says the goal is to protect local languages, values, culture and history. [Pause] Jensen Huang, NVIDIA's chief executive, said in a May 2025 statement: "AI, like electricity and internet, is essential infrastructure for every nation."
 
 [On-Screen Text: Jensen Huang, May 2025: "AI, like electricity and internet, is essential infrastructure for every nation."]
 
@@ -96,7 +96,7 @@ In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. A gigaw
 
 [Pause]
 
-Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle. In 2025, G42 said it expected the first 200 megawatts to go live in 2026.
+Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle. In 2025, G42 said it expected the first 200 megawatts to go live in 2026. The sources we checked do not confirm it is operating.
 
 [Pause]
 

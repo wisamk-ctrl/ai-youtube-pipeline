@@ -42,9 +42,9 @@ According to QCRI's paper, the first Fanar release had two models. The one built
 
 [Pause]
 
-[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0 planned Dec 2026]
+[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0: said in Dec 2025 to be due Dec 2026]
 
-QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters. Its director said Fanar 3.0 was planned for December 2026.
+QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters. In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later.
 
 [Pause]
 

@@ -58,7 +58,7 @@ Computing infrastructure is also where most of the world's AI money goes. Gartne
 
 [Pause]
 
-Budgets slip here too. IDC surveyed almost 1,600 technology leaders worldwide in 2026. [Pause] 76 per cent said their spending on AI agents ran over forecast. Agents are AI systems that carry out tasks on their own, step by step. And 63 per cent had a quarter or more of that budget in credits. [Pause] Those credits expire by early 2027.
+Budgets slip here too. IDC surveyed almost 1,600 technology leaders worldwide in 2026. [Pause] 76 per cent said their spending on AI agents ran over forecast. Agents are AI systems that carry out tasks on their own, step by step. And 63 per cent had a quarter or more of that budget in credits. [Pause] IDC said in October 2026 that those credits were due to expire by early 2027.
 
 [Section: The iceberg]
 
@@ -108,7 +108,7 @@ Our region offers some public examples. Abu Dhabi's Department of Government Ena
 
 [Pause]
 
-In Saudi Arabia, the Saudi Data and AI Authority launched a programme in May 2025 called "One Million Saudis in AI." Its aim is to train one million citizens.
+In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority runs a programme called "One Million Saudis in AI", launched in September 2024. Its aim is to train one million citizens.
 
 [Pause]
 
