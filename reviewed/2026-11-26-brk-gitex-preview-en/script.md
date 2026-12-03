@@ -9,10 +9,10 @@ The organisers bill it as the world's biggest tech and AI show.
 [Visual: number 6,000+ | exhibitors expected, per the organisers]
 They expect more than 6,000 exhibitors, and visitors from over 120 countries.
 
-[Visual: stock data center corridor, blue light]
+[Visual: title Summit 7 Dec at DWTC, then Expo City Dubai 8–11 Dec]
 It opens with a one-day summit, then moves to Expo City Dubai, December 8th to 11th.
 
-[Visual: stock GPU server racks close-up, violet and gold]
+[Visual: title Microsoft · AWS · Google · G42 · Huawei]
 Microsoft, AWS, Google, G42 and Huawei are on the floor.
 
 [Visual: stock silicon wafer under gold light, robotic arm]
