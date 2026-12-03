@@ -2006,5 +2006,75 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-03-brk-post-quantum-encryption-warning-en#1",
+    "week": "2026-12-03-brk-post-quantum-encryption-warning-en",
+    "lang": "en",
+    "file": "2026-12-03-brk-post-quantum-encryption-warning-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-03-brk-post-quantum-encryption-warning-en/2026-12-03-brk-post-quantum-encryption-warning-en-short-01.mp4",
+    "title": "OpenAI, Google Back NSA Warning",
+    "due": "2026-12-03T13:14:15Z",
+    "question": "Will Gulf governments switch to post-quantum encryption by next year?",
+    "cover": "2026-12-03-brk-post-quantum-encryption-warning-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-03-brk-post-quantum-encryption-warning-en/2026-12-03-brk-post-quantum-encryption-warning-en-short-01-cover.png",
+    "cover_jpg": "2026-12-03-brk-post-quantum-encryption-warning-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-03-brk-post-quantum-encryption-warning-en/2026-12-03-brk-post-quantum-encryption-warning-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Will Gulf governments switch to post-quantum encryption by next year? Answer in the comments.\n\nOpenAI, Google Back NSA Warning\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Will Gulf governments switch to post-quantum encryption by next year? Answer in the comments.\n\nOpenAI, Google Back NSA Warning\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Will Gulf governments switch to post-quantum encryption by next year? Answer in the comments.\n\nOpenAI, Google Back NSA Warning\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Will Gulf governments switch to post-quantum encryption by next year? Answer in the comments.\n\nOpenAI, Google Back NSA Warning\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "OpenAI, Google, Apple and other tech giants are backing an urgent NSA call to upgrade encryption. The NSA said discoveries by leading AI companies pose a significant threat to cryptographic systems protecting sensitive information, and a joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle urged organisations to move to NIST post-quantum cryptography standards as soon as possible. Anthropic says one of its Claude models found a way to crack a decades-old math problem critical to post-quantum cryptography, but that the finding poses no immediate threat to today's systems. For Gulf governments and businesses digitising fast, encryption migration plans may now need to move up the agenda.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T13:14:16Z",
+        "url": "https://youtube.com/shorts/ALVJ8rVFLKE",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "Ugxg7pqfSaTXFofJlP54AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T13:14:16Z",
+        "media_id": "18651586036048657",
+        "url": "https://www.instagram.com/reel/DgfNmIbKbQA/",
+        "via": "composio",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T13:14:16Z",
+        "video_id": "2145383672748491",
+        "url": "https://www.facebook.com/reel/2145383672748491",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T13:14:16Z",
+        "buffer_id": "6b116b63a4f6933b6cbb4efd",
+        "url": "https://tiktok.com/@aithisweek/video/7715065750829976850",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T13:14:16Z",
+        "post": "urn:li:ugcPost:7534244405168365569",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534244405168365569",
+        "cover": "set"
+      }
+    }
   }
 ]
