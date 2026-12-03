@@ -1,0 +1,88 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Wialon at GITEX Global 2026",
+  "start": 0.0,
+  "end": 4.3,
+  "seconds": 4.3,
+  "notes": [],
+  "asset": "0129d2552890a2a1ccbc28bd.mp4",
+  "line": "Wialon is bringing AI agents for vehicle fleets to GITEX Global"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Describe the task in plain language",
+  "start": 4.3,
+  "end": 10.08,
+  "seconds": 5.78,
+  "notes": [],
+  "asset": "6aa82706ea99b250377c02ef.mp4",
+  "line": "You describe a task in plain language The agent sets up vehicles, checks devices and builds reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Ask your fleet, through ChatGPT or Claude",
+  "start": 10.08,
+  "end": 13.08,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "eb1bb8ddb0a5340586b0f626.mp4",
+  "line": "Fleet data can also be questioned through ChatGPT or Claude"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "4 million | vehicles connected, Wialon says",
+  "start": 13.08,
+  "end": 18.38,
+  "seconds": 5.3,
+  "notes": [],
+  "asset": "87918c24e1cd0fbdedf15f9c.mp4",
+  "line": "Wialon says more than 4 million vehicles are connected, in over 160 countries"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 18.38,
+  "end": 23.42,
+  "seconds": 5.04,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Its Saudi data centre went live in August 2026 so fleet data can stay in the Kingdom"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 | vehicles in Saudi Arabia, Wialon says",
+  "start": 23.42,
+  "end": 27.42,
+  "seconds": 4.0,
+  "notes": [],
+  "asset": "b8d9ee9760d429377e372dc4.mp4",
+  "line": "It says more than 40 Saudi companies run over 100,000 vehicles on Wialon"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Hall 5 · Booth C20 · live demos daily at 14:30",
+  "start": 27.42,
+  "end": 33.7,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "324aa120d03041519de7508e.mp4",
+  "line": "Live demos daily at half past two, Hall 5 Booth C20, December 8th to 11th"
+ }
+]

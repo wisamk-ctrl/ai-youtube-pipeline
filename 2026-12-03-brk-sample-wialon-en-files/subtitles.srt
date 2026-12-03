@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:02,650
+Wialon is bringing AI agents for vehicle fleets
+
+2
+00:00:02,700 --> 00:00:04,250
+to GITEX Global
+
+3
+00:00:04,300 --> 00:00:06,130
+You describe a task in plain language
+
+4
+00:00:06,180 --> 00:00:08,650
+The agent sets up vehicles, checks devices
+
+5
+00:00:08,700 --> 00:00:10,030
+and builds reports
+
+6
+00:00:10,080 --> 00:00:13,030
+Fleet data can also be questioned through ChatGPT or Claude
+
+7
+00:00:13,080 --> 00:00:15,630
+Wialon says more than 4 million vehicles are
+
+8
+00:00:15,680 --> 00:00:18,330
+connected, in over 160 countries
+
+9
+00:00:18,380 --> 00:00:21,130
+Its Saudi data centre went live in August 2026
+
+10
+00:00:21,180 --> 00:00:23,370
+so fleet data can stay in the Kingdom
+
+11
+00:00:23,420 --> 00:00:25,940
+It says more than 40 Saudi companies run over
+
+12
+00:00:25,990 --> 00:00:27,370
+100,000 vehicles on Wialon
+
+13
+00:00:27,420 --> 00:00:31,030
+Live demos daily at half past two, Hall 5
+
+14
+00:00:31,080 --> 00:00:33,370
+Booth C20, December 8th to 11th
