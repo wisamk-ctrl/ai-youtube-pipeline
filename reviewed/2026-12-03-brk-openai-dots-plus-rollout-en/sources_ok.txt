@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-03 01:40 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI is giving its Dots agent to ChatGPT Plus subscribers.  ← TechCrunch (073df83ef7), PYMNTS.com (e142612c47)
+- (2) Dots runs on its own virtual computer and works around the clock.  ← TechCrunch (073df83ef7), PYMNTS.com (e142612c47)
+- (3) It can book tables, order groceries or draft emails.  ← TechCrunch (073df83ef7)
+- (4) In the U.S., Plus subscribers can let Dots make purchases through ChatGPT's Wallet.  ← TechCrunch (073df83ef7)
+- (5) Salesforce is also bringing its sales and marketing workflows into ChatGPT and Dots.  ← OpenAI (be0a96cbe1)
+- (6) OpenAI says ChatGPT now has 1.2 billion weekly active users.  ← TechCrunch (073df83ef7)
+- (7) Would Gulf companies hand routine work to an AI agent?  ← regional line, no facts
