@@ -1938,5 +1938,73 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-11-26-brk-gitex-preview-en#1",
+    "week": "2026-11-26-brk-gitex-preview-en",
+    "lang": "en",
+    "file": "2026-11-26-brk-gitex-preview-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-11-26-brk-gitex-preview-en/2026-11-26-brk-gitex-preview-en-short-01.mp4",
+    "title": "GITEX 2026: What to Watch",
+    "due": "2026-12-03T10:18:32Z",
+    "cover": "2026-11-26-brk-gitex-preview-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-11-26-brk-gitex-preview-en/2026-11-26-brk-gitex-preview-en-short-01-cover.png",
+    "cover_jpg": "2026-11-26-brk-gitex-preview-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-11-26-brk-gitex-preview-en/2026-11-26-brk-gitex-preview-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "GITEX 2026: What to Watch\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "GITEX 2026: What to Watch\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "GITEX 2026: What to Watch\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "GITEX 2026: What to Watch\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "GITEX Global 2026 opens in Dubai on 7 December: a one-day summit at Dubai World Trade Centre, then the expo at its new home, Expo City Dubai, from 8 to 11 December. The organisers expect more than 6,000 exhibitors and visitors from over 120 countries, with AI sovereignty, data centres, robotics and AI agents as the big themes.\n\nWe'll cover the announcements that matter for the region all week. Which launch are you watching?\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T10:18:33Z",
+        "url": "https://youtube.com/shorts/F4FxBPwFrKU",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Chips and data centres"
+        ]
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T10:18:33Z",
+        "media_id": "18045751235896762",
+        "url": "https://www.instagram.com/reel/Dge5exozMjR/",
+        "via": "composio",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T10:18:33Z",
+        "video_id": "1861352828533060",
+        "url": "https://www.facebook.com/reel/1861352828533060",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T10:18:33Z",
+        "buffer_id": "6b11423082c28bcb3ae63c2c",
+        "url": "https://tiktok.com/@aithisweek/video/7715020351599660289",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T10:18:33Z",
+        "post": "urn:li:ugcPost:7534200159791054849",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534200159791054849",
+        "cover": "set"
+      }
+    }
   }
 ]
