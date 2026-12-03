@@ -25,6 +25,8 @@ def run_ingestion(cfg: dict[str, Any], week: str = "", out_dir: Path | None = No
     items += fetch_gmail_newsletters(cfg)
     items += fetch_youtube_channels(cfg)
     items += fetch_watchlist_sources(watch, cfg)
+    from pipeline.ingestion.people_posts import fetch_people_posts
+    items += fetch_people_posts(cfg)     # named LinkedIn / X accounts, read on the founder's Mac: leads only
     try:
         items += fetch_top_posts(cfg)
     except RuntimeError as exc:
