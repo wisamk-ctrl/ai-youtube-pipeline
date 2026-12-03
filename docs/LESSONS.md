@@ -1011,3 +1011,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Script work can be done in the chat session, on the plan, not the API.** Hand-written Shorts (AWS, Gemini, Ergo,
   Groq) and the line-by-line explainer review (`explainers/REVIEW_2026-12-03.md`) cost no API credit; a render
   costs about one cent (the visual check).
+- **The render's tools come from an image, tried behind a switch** (`weekly.yml` input `image`, off by default;
+  recipe in `docker/render/`, built by `render-image.yml`, named by the recipe and `requirements.lock`). What the
+  first day taught: the registry refused the first push until the image carried the label
+  `org.opencontainers.image.source` and sat under the repository's own name; a job whose `container.image` is an
+  empty string runs on the plain machine, which is the fallback when the image is missing; a container job runs
+  steps with `sh`, so the image links `sh` to bash; GitHub's machine has fonts nobody installed (DejaVu, Lato),
+  so compare `fc-list` before trusting a card's fallback font; `actions/cache` keeps a separate line of caches
+  for runs in a container (the stock-clip cache started empty on the first one); and `grep -q` at the end of a
+  pipe fails a `pipefail` script with the match present. Setup was 44 s in the image against 76 s on a good day
+  and 4 to 9 minutes on a bad one; the render itself is no faster.
