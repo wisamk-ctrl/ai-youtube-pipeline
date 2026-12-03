@@ -2,9 +2,9 @@ Drafted by hand 2026-12-02 from the official announcements; every line checked a
 - (1) Google just announced Gemini 4 Live and Gemini 4 Live Translate.  ← Google blog (official)
 - (2) Gemini 4 Live starts speaking in 0.39 seconds, over three times faster.  ← Google blog (official)
 - (3) On the Tau Voice v2 test it scores 79.6 per cent, up from 65.1.  ← Google blog (official)
-- (4) Live Translate covers more than 70 languages.  ← Google blog (official)
+- (4) Gemini 4 Live Translate covers more than 70 languages.  ← Google blog (official)
 - (5) It nearly halves the wait before translation starts, to under two seconds.  ← Google blog (official)
 - (6) Developers get more than 2,000 preset voices.  ← Google blog (official)
 - (7) Every audio stream carries an invisible SynthID watermark.  ← Google blog (official)
 - (8) It is rolling out in Google Translate, Meet and AI Studio now.  ← Google blog (official)
-- (9) Would live Arabic translation change how you travel or work?  ← regional line, no facts
+- (9) Would Gemini 4 Live Translate change Arabic translation for you?  ← regional line, no facts
