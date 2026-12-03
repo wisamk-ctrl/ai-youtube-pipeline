@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-03 13:03 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI, Google and Apple just backed an NSA encryption warning.  ← CNBC (55d89c5f23), The National (f388b88bee), Gulf Coast News and Weather (2c3ccb3255)
+- (2) The NSA says AI discoveries threaten systems protecting sensitive information.  ← CNBC (55d89c5f23), The National (f388b88bee)
+- (3) Amazon, Microsoft and Oracle signed too.  ← CNBC (55d89c5f23), Gulf Coast News and Weather (2c3ccb3255)
+- (4) They urge a move to post-quantum cryptography as soon as possible.  ← CNBC (55d89c5f23), The National (f388b88bee), Gulf Coast News and Weather (2c3ccb3255)
+- (5) Anthropic says Claude found a way to crack a decades-old math problem.  ← CNBC (55d89c5f23)
+- (6) Anthropic says it poses no immediate threat to today's systems.  ← CNBC (55d89c5f23), Gulf Coast News and Weather (2c3ccb3255)
+- (7) Cloudflare CEO Matthew Prince warned: do not ignore this.  ← CNBC (55d89c5f23), The National (f388b88bee), Gulf Coast News and Weather (2c3ccb3255)
+- (8) Will Gulf governments switch to post-quantum encryption by next year?  ← regional line, no facts
