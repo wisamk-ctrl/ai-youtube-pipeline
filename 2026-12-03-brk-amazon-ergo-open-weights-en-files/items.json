@@ -1,0 +1,20 @@
+[
+  {
+    "id": "amazonergo",
+    "source": "About Amazon (official)",
+    "source_type": "official",
+    "title": "Introducing Amazon Ergo",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "summary": "Amazon Ergo is an agentic reasoning model for enterprise agent and software development work, released as a fully open-weights model: customers can run it on their own hardware or customize it. It ranks first among U.S. open-weights models on all seven coding benchmarks Amazon reports. Mixture-of-experts transformer: 1.1 trillion parameters in total, 55 billion used for each token. On Amazon Bedrock it costs $1 per million input tokens and $3 per million output tokens, at over 400 output tokens per second. Weights are on Hugging Face under the Amazon Ergo Open-Weights License: free of charge; run, fine-tune, modify, redistribute and build into commercial products, as long as you follow the acceptable use policy.",
+    "published": "2026-12-01T17:45:05Z"
+  },
+  {
+    "id": "ergobedrock",
+    "source": "AWS What's New (official)",
+    "source_type": "official",
+    "title": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+    "summary": "Amazon Ergo, an open weight foundation model for software engineering and agentic AI workflows, is now available on Amazon Bedrock. Developers can use it to build features, debug and modernize code, and automate multistep workflows.",
+    "published": "2026-12-01T00:00:00Z"
+  }
+]
