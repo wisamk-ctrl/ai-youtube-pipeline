@@ -76,7 +76,7 @@ DIFC and ADGM allow "legitimate interests."
 [Visual: stock business manager weighing papers at a desk]
 That means a genuine business reason, balanced against the person's rights.
 [Visual: number 10 exceptions | Onshore UAE, no legitimate-interests basis]
-According to the same firm, onshore UAE has no such basis, only a list of ten exceptions.
+According to Stephenson Harwood, onshore UAE has no such basis, only a list of ten exceptions.
 [Visual: stock Riyadh business district street view]
 Saudi Arabia allows a narrow version.
 
@@ -263,11 +263,12 @@ The regulator sent out 601 assessments.
 [Pause]
 
 [Visual: stock Abu Dhabi Al Maryah Island at night]
+[Visual: number 28 million US dollars | ADGM fine ceiling]
 Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
 
 [On-Screen Text: ADGM fine ceiling: USD 28 million]
 
-[Visual: number 28 million US dollars | ADGM fine ceiling]
+[Visual: title Two published enforcement actions]
 The same firm counts two published enforcement actions so far. [Pause]
 [Visual: number 20,000 dollars | ADGM fine, May 2024]
 One was a 20,000-dollar fine in May 2024.

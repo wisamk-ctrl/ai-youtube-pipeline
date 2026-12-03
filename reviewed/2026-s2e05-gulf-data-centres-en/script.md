@@ -191,7 +191,7 @@ The global clouds are arriving too. A cloud region is a cluster of data centres 
 [Visual: source 16da9041dc]
 In August 2026, AWS said its first Saudi region was on track for December 2026.
 [Visual: source 2e3409a71d]
-Microsoft said its Saudi Arabia East region would be available in November 2026. [Pause]
+Microsoft said in August 2026 that its Saudi Arabia East region would open in November. [Pause]
 
 [Visual: source f6d98e8d20]
 Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an AI data centre of up to 400 megawatts in Salalah. [Pause]
@@ -260,7 +260,7 @@ Local cloud regions bring two promises.
 [Visual: stock data stored on servers inside a country, network cables close-up]
 Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause]
 [Visual: number 3 availability zones | Microsoft's Saudi Arabia East region]
-Its Saudi Arabia East region has three availability zones.
+Microsoft said the region would have three availability zones.
 [Visual: stock Abu Dhabi government district buildings]
 And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning cloud services kept under national control. [Pause]
 

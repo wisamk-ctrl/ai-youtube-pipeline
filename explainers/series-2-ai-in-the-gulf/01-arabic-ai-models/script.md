@@ -70,11 +70,11 @@ ALLaM is developed by the National Center for AI at SDAIA, the Saudi Data and AI
 
 According to the Saudi Press Agency, ALLaM reached businesses through IBM, Microsoft Azure and Qualcomm. [Pause] In March 2025, SDAIA put the 7B model on Hugging Face, the public hub where AI models are shared.
 
-Then, in August 2025, HUMAIN, a Public Investment Fund company, launched HUMAIN Chat. It runs on ALLaM 34B, which builds on SDAIA's earlier models. It takes Arabic speech across dialects, and switches between Arabic and English.
+Then, in August 2025, HUMAIN, Saudi Arabia's national AI company, launched HUMAIN Chat. It runs on ALLaM 34B, which builds on SDAIA's earlier models. It takes Arabic speech across dialects, and switches between Arabic and English.
 
 [Pause]
 
-And for a bank or a ministry, this is the line to notice. HUMAIN says the service runs entirely on its own infrastructure inside the Kingdom of Saudi Arabia. [Pause] It says it operates under the PDPL, the Saudi personal data protection law. [Pause] One difference from the 7B: HUMAIN Chat is a service. As of November 2026, our research found no open release of the 34B model's weights, the trained files anyone can download and run.
+And for a bank or a ministry, this is the line to notice. HUMAIN says the service runs entirely on its own infrastructure inside the Kingdom of Saudi Arabia. [Pause] It says it operates under the PDPL, the Saudi personal data protection law. [Pause] One difference from the 7B: HUMAIN Chat is a service. The sources we checked show no open release of the 34B weights, the trained files anyone can download and run.
 
 [Section: Qatar's Fanar and the rest of the field]
 
@@ -106,7 +106,7 @@ Leaderboards rank models on shared tests. The Open Arabic LLM Leaderboard launch
 
 [On-Screen Text: OALL (May 2024) · BALSAM (SDAIA, Sep 2024) · AraGen (Dec 2024)]
 
-Ask the makers, and several of them are number one. In January 2026, TII said Falcon-H1 Arabic leads its leaderboard across sizes. [Pause] The Jais 2 report claims leading results among the models it evaluated. In October 2026, MBZUAI's large-model lab said Jais 3 leads open models on Arabic agentic tasks. Those are tasks where the AI carries out steps on its own. [Pause] Most of these scores are self-reported, so check who measured them, and against what.
+Ask the makers, and several of them are number one. In January 2026, TII said Falcon-H1 Arabic leads its leaderboard across sizes. [Pause] The Jais 2 report claims leading results among the models it evaluated. In October 2026, MBZUAI's Institute of Foundation Models published its own table, with a small Jais 3 ahead of similar-sized open rivals on Arabic. [Pause] Most of these scores are self-reported, so check who measured them, and against what.
 
 [On-Screen Text: Licences: Jais 2 Apache 2.0 | Falcon: TII Falcon License (Apache-based) | Fanar 2 Apache 2.0 | Command R7B Arabic: non-commercial | HUMAIN Chat: a service, no open weights]
 

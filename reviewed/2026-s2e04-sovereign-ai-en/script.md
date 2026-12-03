@@ -29,7 +29,7 @@ NVIDIA, the chipmaker, defines sovereign AI as "a nation's domestic capability t
 [Visual: stock traditional Gulf architecture in an old town]
 NVIDIA says the goal is to protect local languages, values, culture and history. [Pause]
 [Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
-Its chief, Jensen Huang, speaking in May 2025, put it more simply: "AI, like electricity and internet, is essential infrastructure for every nation."
+Jensen Huang, NVIDIA's chief executive, said in a May 2025 statement: "AI, like electricity and internet, is essential infrastructure for every nation."
 
 [On-Screen Text: Jensen Huang, May 2025: "AI, like electricity and internet, is essential infrastructure for every nation."]
 
@@ -167,7 +167,7 @@ WAM reports its computing power is reserved for US hyperscalers, the giant cloud
 [Visual: source f2a13ffab4]
 Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle.
 [Visual: number 200 megawatts | first Stargate UAE phase, expected in 2026]
-In 2025, G42 said it expected the first 200 megawatts to go live in 2026.
+In 2025, G42 said it expected the first 200 megawatts to go live in 2026. The sources we checked do not confirm it is operating.
 
 [Pause]
 
@@ -231,7 +231,7 @@ Countries in the middle tier would have faced chip limits, many for the first ti
 [On-Screen Text: Timeline: Jan 2025 Diffusion Rule → May 2025 not enforced → Nov 2025 chip approvals → Jul 2026 UAE upgrade → Nov 2026 rule formally rescinded]
 
 It was never enforced.
-[Visual: stock US government building with columns]
+[Visual: source 026f9946cb]
 In May 2025, the Commerce Department told officials not to enforce it.
 [Visual: stock officials signing an agreement at a table]
 Instead came country-by-country deals.
@@ -266,7 +266,7 @@ After that, they must "become US companies" or reapply.
 
 [On-Screen Text: G42 / Core42 approval deadline: 6 April 2027 (under the July 2026 rule)]
 
-[Visual: source 026f9946cb]
+[Visual: source 172feccfb8]
 Then, in November 2026, a new US rule formally rescinded the Diffusion Rule.
 [Visual: stock network engineers in a data center control room]
 Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms.

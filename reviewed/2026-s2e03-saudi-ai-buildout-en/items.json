@@ -542,5 +542,22 @@
   "region": "gulf",
   "entities": [],
   "id": "a3cf17faaa"
+ },
+ {
+  "source": "DatacenterDynamics",
+  "source_type": "rss",
+  "title": "xAI and Humain to build 500MW Saudi Arabia data center",
+  "summary": "[research id 05-gulf-data-centre-boom-13] xAI is partnering with Humain to build a 500MW data centre in Saudi Arabia, its first outside the US, with Grok deployed in the country; location not revealed. Humain also announced a JV with AMD and Cisco for 1GW over five years and received Washington's approval to buy up to 35,000 Nvidia GB300 systems or equivalent.\nResearch note: HUMAIN's announced partners include AWS (a $5bn \"AI Zone\"), stc (a JV for 1GW), xAI (a 500MW data centre) and AMD with Cisco (a JV for 1GW over five years).\nResearch note: The xAI–HUMAIN 500MW project is xAI's first data centre outside the US, and Grok will be deployed in Saudi Arabia.",
+  "url": "https://www.datacenterdynamics.com/en/news/xai-humain-data-center-elon-musk/",
+  "published": "2025-11-20T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "92126cf11f"
  }
 ]

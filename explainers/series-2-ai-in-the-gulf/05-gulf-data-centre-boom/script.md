@@ -64,7 +64,7 @@ HUMAIN has secured 211 plots of land across the country. Its Riyadh and Dammam s
 
 The partner list is long. HUMAIN announced an "AI Zone" with AWS, Amazon's cloud business, worth more than 5 billion dollars. It is a dedicated area for AI computing and services. It has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and another with the chipmaker AMD and Cisco. [Pause] And xAI, the company behind Grok, plans a 500-megawatt data centre with HUMAIN, its first outside the US. [Pause]
 
-The global clouds are arriving too. A cloud region is a cluster of data centres a provider runs in one country. In August 2026, AWS said its first Saudi region was on track for December 2026. Microsoft said its Saudi Arabia East region would be available in November 2026. [Pause]
+The global clouds are arriving too. A cloud region is a cluster of data centres a provider runs in one country. In August 2026, AWS said its first Saudi region was on track for December 2026. Microsoft said in August 2026 that its Saudi Arabia East region would open in November. [Pause]
 
 Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an AI data centre of up to 400 megawatts in Salalah. [Pause] In Kuwait, power is the planning question. According to the business news site AGBI, peak summer demand has led Kuwait to import electricity through the GCC Interconnection Authority. And Bahrain was early: AWS opened a region there in 2019.
 
@@ -90,7 +90,7 @@ In September 2026, AWS said it could not restore data held only in one UAE zone.
 
 So what does all this mean if you run a business here?
 
-Local cloud regions bring two promises. Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause] Its Saudi Arabia East region has three availability zones. And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning cloud services kept under national control. [Pause]
+Local cloud regions bring two promises. Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause] Microsoft said the region would have three availability zones. And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning cloud services kept under national control. [Pause]
 
 [On-Screen Text: Middle East capacity, H1 2026 (JLL): 1.6 GW live | 2.6 GW in development | 13.8 GW planned]
 

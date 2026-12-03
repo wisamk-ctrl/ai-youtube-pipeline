@@ -134,14 +134,14 @@ Qualcomm's deal is about inference.
 [Visual: stock chatbot answering questions on a laptop screen]
 Inference means running a trained model to answer questions, rather than training it.
 [Visual: number 200 megawatts | Qualcomm inference racks, from 2026]
-HUMAIN is targeting 200 megawatts of Qualcomm inference racks from 2026.
+In October 2025, HUMAIN said it was targeting 200 megawatts of Qualcomm inference racks, starting in 2026.
 
 [Pause]
 
-[Visual: source 29ab4c76a5]
+[Visual: source 92126cf11f]
 xAI plans a 500 megawatt data centre with HUMAIN.
-[Visual: number $3 billion | HUMAIN investment in xAI]
-In February 2026, HUMAIN also announced a $3 billion investment in xAI.
+[Visual: number $3 billion | HUMAIN investment in xAI, now SpaceX shares]
+In February 2026, HUMAIN announced a $3 billion investment in xAI, later converted into SpaceX shares, Arab News reports.
 
 [Pause]
 
