@@ -1800,5 +1800,73 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-02-brk-aws-anthropic-claude-on-premises-en#1",
+    "week": "2026-12-02-brk-aws-anthropic-claude-on-premises-en",
+    "lang": "en",
+    "file": "2026-12-02-brk-aws-anthropic-claude-on-premises-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-02-brk-aws-anthropic-claude-on-premises-en/2026-12-02-brk-aws-anthropic-claude-on-premises-en-short-01.mp4",
+    "title": "Claude Moves Into Customers' Data Centers",
+    "due": "2026-12-03T06:50:46Z",
+    "question": "Could Gulf data rules now bring frontier AI on-premises?",
+    "cover": "2026-12-02-brk-aws-anthropic-claude-on-premises-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-02-brk-aws-anthropic-claude-on-premises-en/2026-12-02-brk-aws-anthropic-claude-on-premises-en-short-01-cover.png",
+    "approved": true,
+    "captions": {
+      "youtube": "Could Gulf data rules now bring frontier AI on-premises? Answer in the comments.\n\nClaude Moves Into Customers' Data Centers\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Could Gulf data rules now bring frontier AI on-premises? Answer in the comments.\n\nClaude Moves Into Customers' Data Centers\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Could Gulf data rules now bring frontier AI on-premises? Answer in the comments.\n\nClaude Moves Into Customers' Data Centers\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Could Gulf data rules now bring frontier AI on-premises? Answer in the comments.\n\nClaude Moves Into Customers' Data Centers\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "AWS and Anthropic have announced that Claude models can now run inside customers' own data centers, through AWS AI Factories and Amazon Bedrock, for the first time. AWS deploys and operates the hardware; the customer provides the space and power. AWS Nitro v7 provides Zero Operator Access, so neither AWS nor model providers can reach customer data. Akbank in Türkiye, and Forlex and Petrobras in Brazil, are among the organisations looking to adopt it. Claude Managed Agents for Amazon Bedrock is available in preview. A day earlier, OpenAI said its models are coming to AWS AI Factories too. For Gulf institutions under data-residency rules, on-premises frontier AI is now a live option.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T06:50:47Z",
+        "url": "https://youtube.com/shorts/jUv_2BcgqCY",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgzUoVQpGe4lIA7P_KJ4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T06:50:47Z",
+        "media_id": "18125343805923865",
+        "url": "https://www.instagram.com/reel/Dgehs2pKUmE/",
+        "via": "composio"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T06:50:47Z",
+        "video_id": "1153328644236349",
+        "url": "https://www.facebook.com/reel/1153328644236349",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T06:50:47Z",
+        "buffer_id": "6b11117df2ff418fa8b9ed28",
+        "url": "https://tiktok.com/@aithisweek/video/7714966864039890196",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-03T06:50:47Z",
+        "post": "urn:li:ugcPost:7534147878588485634",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534147878588485634",
+        "cover": "set"
+      }
+    }
   }
 ]
