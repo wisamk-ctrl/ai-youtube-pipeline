@@ -1011,3 +1011,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Script work can be done in the chat session, on the plan, not the API.** Hand-written Shorts (AWS, Gemini, Ergo,
   Groq) and the line-by-line explainer review (`explainers/REVIEW_2026-12-03.md`) cost no API credit; a render
   costs about one cent (the visual check).
+- **One stock-clip cache, not one per run.** The render job saved the clip cache under a new key on every run:
+  about 2.9 GB each time with almost nothing new. Three saves filled the repository's 10 GB of Actions caches and
+  GitHub pushed out the oldest, which were the Whisper model, Chromium and the packages, so renders downloaded
+  those again. `weekly.yml` now restores the cache, saves it after the render only when its files changed
+  (`scripts/media_cache_keep.fingerprint`), and then deletes the saves the new one replaces (`stale`: same branch,
+  same kind, older than the run). Rule: a cache saved under a per-run key needs its own clean-up, and
+  `gh cache list` should show one line per thing cached.
