@@ -35,7 +35,7 @@ def test_the_recipe_holds_what_the_render_job_installed():
 @pytest.mark.skipif(not shutil.which("sha256sum"), reason="needs sha256sum")
 def test_the_image_is_named_by_its_recipe_and_packages(tmp_path):
     ref = _ref("Some/Repo")
-    assert ref.startswith("ghcr.io/some/repo-render:") and len(ref.rsplit(":", 1)[1]) == 16
+    assert ref.startswith("ghcr.io/some/repo/render:") and len(ref.rsplit(":", 1)[1]) == 16
     assert _ref("Some/Repo") == ref
     copy = tmp_path / "repo"
     (copy / "docker" / "render").mkdir(parents=True)
@@ -51,6 +51,7 @@ def test_the_build_checks_the_image_before_it_is_pushed():
     assert doc["permissions"] == {"contents": "read", "packages": "write"}
     assert "docker/render/ref.sh" in flow
     assert 0 < flow.index("check.sh") < flow.index("docker push")
+    assert "org.opencontainers.image.source=" in flow       # ties the package to this repo: the first push was denied without it
     paths = doc[True]["push"]["paths"]                                      # PyYAML reads the key `on` as True
     assert "requirements.lock" in paths and "docker/render/**" in paths
     check = (RECIPE / "check.sh").read_text(encoding="utf-8")

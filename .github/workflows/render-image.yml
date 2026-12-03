@@ -35,7 +35,11 @@ jobs:
           if docker manifest inspect "$ref" >/dev/null 2>&1; then
             echo "$ref is already there" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
           fi
-          docker build -f docker/render/Dockerfile -t "$ref" .
+          # The label ties the package to this repository (2026-12-03: the first push, under another name and with
+          # no label, was refused by the registry after the layers had gone up).
+          docker build -f docker/render/Dockerfile -t "$ref" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.description=Render tools: ffmpeg, fonts, Chromium, Python packages" .
           # the same shared memory the render job gives it: Chromium draws 4K cards
           docker run --rm --shm-size=2g -v "$PWD/docker/render:/check:ro" "$ref" bash /check/check.sh
           docker push "$ref"

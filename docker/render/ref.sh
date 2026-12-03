@@ -5,4 +5,4 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 tag=$(cat docker/render/Dockerfile requirements.lock | sha256sum | cut -c1-16)
 repo=$(printf '%s' "${GITHUB_REPOSITORY:?}" | tr '[:upper:]' '[:lower:]')
-echo "ghcr.io/${repo}-render:${tag}"
+echo "ghcr.io/${repo}/render:${tag}"
