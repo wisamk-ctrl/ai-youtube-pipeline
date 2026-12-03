@@ -17,9 +17,8 @@ their own ads behind it. We sell production, not advertising space.
 
 | Package | What they get | Pilot price (suggested) |
 |---|---|---|
-| Single | One video from their release or product page, two rounds of changes, captions, English | USD 500 |
+| Single | One video from their release or product page, two rounds of changes, captions, in English | USD 500 |
 | Show pack | Three videos over the show week (preview, launch day, wrap-up), same-day turnaround | USD 1,200 |
-| Arabic add-on | The same video in Arabic | +USD 200 each |
 
 Rules: every fact from the company's own published material; no invented figures; no investment claims; the company
 approves the final cut. Our news coverage stays separate: paying does not buy a mention in the show or the breaking Shorts.
@@ -47,3 +46,20 @@ Labs (AI solutions, Hall 3), Reolink (local-AI cameras), DOOGEE (devices), LNDU 
    residents, per Gulf News). Whether a trade licence for electronic media is already held or needed: a licensing adviser's call.
 2. How production fees are invoiced (through which entity).
 3. Which two or three companies get a sample first.
+
+## Outreach round 1 (3 December 2026)
+Founder: reach out to all of them by LinkedIn; no Arabic add-on (English only).
+Samples made from each company's own release, in `reviewed/2026-12-03-brk-sample-<company>-en/`, marked `sample: true`
+(the posting script refuses them). Links: `https://github.com/wisamk-ctrl/ai-youtube-pipeline/raw/previews/2026-12-03-brk-sample-<company>-en-files/short_01.mp4`
+
+| Company | Sample folder | Named in the release | Contact given in the release |
+|---|---|---|---|
+| Neurovia AI | neurovia-ai | Ahmed Alhashmi, Acting CEO | info@neuroviaai.com (Marketing & Communications) |
+| MSG91 / Walkover Technologies FZCO | msg91 | Shubhendra Agrawal, Co-Founder | hello@msg91.com |
+| Wialon (Gurtam) | wialon | Aliaksandr Kuushynau, Head of Wialon | none in the copy read |
+| Code Brew Labs | code-brew-labs | none | business@code-brew.com |
+| Reolink | reolink | none | none |
+| DOOGEE | doogee | none | none |
+| LNDU Group | lndu-group | none | none |
+
+No sample: Gurucul and PROTEI (their GITEX pages carry no announcement to build from).
