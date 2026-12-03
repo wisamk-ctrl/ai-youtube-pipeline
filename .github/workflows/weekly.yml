@@ -376,49 +376,12 @@ jobs:
           path: ${{ env.MEDIA_CACHE }}
           key: media-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: media-
-      - name: Cache Chromium's system packages
-        # 2026-12-02: `playwright install --with-deps` asks the apt mirror on every run, and on a slow one that was
-        # 220 s for 13.5 MB (8 to 11 s otherwise). The .deb files are kept per runner image, like ffmpeg's.
-        if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'shorts'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
-        with:
-          path: ~/apt-debs-chromium
-          key: apt-chromium-deps-${{ steps.image.outputs.v }}-${{ hashFiles('requirements.lock') }}-v2    # v2 (2026-12-03): v1 held ffmpeg's packages too
       - name: Install Chromium for the cue cards (post phase)
+        # 2026-12-03: caching Chromium's system packages and installing them with dpkg was tried for a day and taken
+        # out. The kept set missed some dependencies, dpkg left packages half-installed, and the install then failed
+        # a render (run 47047107475). A slow mirror costs minutes; a failed install costs the render.
         if: inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'shorts'
-        run: |
-          D="$HOME/apt-debs-chromium"
-          date -u +"%T system packages"
-          # dpkg, as for ffmpeg above: apt asks the mirror even with the set on disk (run 46974143106)
-          if [ -e "$D/none" ] || { ls "$D"/*.deb >/dev/null 2>&1 && sudo dpkg -i "$D"/*.deb >/dev/null 2>"$RUNNER_TEMP/dpkg-chromium.err"; }; then
-            date -u +"%T Chromium's system packages from the cached packages"
-          else
-            # The packages Playwright would install, as it lists them itself: "Missing system dependencies (n):" and
-            # one name on each line after it, or "All system dependencies are installed." (run 46950796044 read an
-            # older wording, found nothing and installed the slow way).
-            tail -n 15 "$RUNNER_TEMP/dpkg-chromium.err" 2>/dev/null || true
-            # A failed dpkg leaves packages half-installed and every later apt call refuses to run (run 47047107475:
-            # the cached set held an older libasound2-data than the image's ffmpeg needs). Repair first.
-            if [ -s "$RUNNER_TEMP/dpkg-chromium.err" ]; then sudo apt-get update -qq; sudo apt-get install -y -qq -f || true; fi
-            OUT=$(python -m playwright install-deps --dry-run chromium 2>&1 || true)
-            PK=$(printf '%s\n' "$OUT" | sed -n 's/^  \([a-z0-9][a-z0-9.+:-]*\)$/\1/p' | tr '\n' ' ')
-            if printf '%s\n' "$OUT" | grep -q "All system dependencies are installed"; then
-              mkdir -p "$D" && touch "$D/none"
-              date -u +"%T the image has every system package Chromium needs"
-            elif [ -n "$PK" ]; then
-              sudo apt-get update -qq
-              sudo rm -f /var/cache/apt/archives/*.deb     # keep only Chromium's packages, not ffmpeg's (run 47047107475)
-              sudo apt-get install -y -qq --no-install-recommends --download-only $PK
-              mkdir -p "$D"
-              cp /var/cache/apt/archives/*.deb "$D"/ 2>/dev/null || touch "$D/none"     # none: the image has them all
-              sudo apt-get install -y -qq --no-install-recommends $PK
-            else
-              echo "::warning::Could not read Playwright's package list; installing its system packages the slow way."
-              python -m playwright install-deps chromium
-            fi
-            date -u +"%T Chromium's system packages from the mirror"
-          fi
-          python -m playwright install chromium
+        run: python -m playwright install --with-deps chromium
       - name: Find the run that holds the week's artifact
         # download-artifact only sees the current run unless told which run to read;
         # the week's artifact lives on the script run (or the last render/polish that re-uploaded it).
