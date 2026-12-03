@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 4.48,
+  "seconds": 4.48,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "6bd420eb5da897bccb9f947f.mp4",
+  "line": "OpenAI, Google and Apple just backed an NSA encryption warning"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 4.48,
+  "end": 11.28,
+  "seconds": 6.8,
+  "notes": [
+   "absorbed a 2.3s visual shot",
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "The NSA says AI discoveries threaten systems protecting sensitive information Amazon, Microsoft and Oracle signed too"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Post-Quantum Encryption, Now",
+  "start": 11.28,
+  "end": 14.76,
+  "seconds": 3.48,
+  "notes": [],
+  "asset": "9742b7de689435ced56a93f2.mp4",
+  "line": "They urge a move to post-quantum cryptography as soon as possible"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 14.76,
+  "end": 18.82,
+  "seconds": 4.06,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "517d7f3f26d53a9e895595a4.mp4",
+  "line": "Anthropic says Claude found a way to crack a decades-old math problem"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 18.82,
+  "end": 22.38,
+  "seconds": 3.56,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Anthropic says it poses no immediate threat to today's systems"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Matthew Prince | Matthew Prince, CEO of Cloudflare",
+  "start": 22.38,
+  "end": 26.18,
+  "seconds": 3.8,
+  "notes": [
+   "Matthew Prince: no hand-checked photo pinned; name card instead"
+  ],
+  "asset": "0d71e11798571579c4853e89.mp4",
+  "line": "Cloudflare CEO Matthew Prince warned: do not ignore this"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 26.18,
+  "end": 29.57,
+  "seconds": 3.39,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Will Gulf governments switch to post-quantum encryption by next year?"
+ }
+]

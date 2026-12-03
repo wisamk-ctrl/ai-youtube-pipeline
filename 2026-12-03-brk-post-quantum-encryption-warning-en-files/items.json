@@ -1,0 +1,96 @@
+[
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
+    "summary": "Several tech giants issued a call on Thursday for companies to adopt stronger encryption in the face of rising security threats posed by advanced quantum computers after a significant breakthrough in cryptographic discoveries. The National Security Agency said Wednesday that businesses urgently need to upgrade their digital systems to protect against AI security risks that \"present a significant threat to cryptographic systems protecting sensitive information.\" Amazon , Anthropic , Apple , Cloudflare , Google , Microsoft , OpenAI, and Oracle issued a joint statement in response to the NSA warning. \"We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible,\" the companies said. \"We are working to support organizations and governments in implementing this change across the internet,\" they added. Cybersecurity and quantum computing stocks, including CrowdStrike , Palo Alto Networks , IBM and IonQ , climbed between 6% and 10% in premarket trading following the joint statements. Cloudflare was 10% higher in premarket trading. Anthropic announced on Monday that one of its internal Claude models discovered a way to crack a decades-old mathematics problem critical to post-quantum cryptography, but added that the findings pose no immediate threat to today's computer systems. Companies rely on cryptography to safeguard confidential information. Anthropic's research highlights how AI could influence security methods built for a quantum-computing era. Although there is no immediate danger, the NSA is urging organizations to upgrade their systems before future threats emerge. Cloudflare CEO Matthew Prince stressed the importance of urgently moving encrypted systems to post-quantum and \"maybe more appropriately called post-AI\" standards. \"Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet,\" he said in a post on X . \"We're not doomed; the researchers have been responsible, and we have time before any potential techniques are released, but this is no longer a drill,\" he added. Google CEO Sundar Pichai responded to a post by Google's Vice President of Security, Heather Adkins, saying the tech giant would support companies in transitioning to stronger encrypted systems. \"Good to…",
+    "url": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
+    "published": "2026-12-03T10:00:54+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "55d89c5f23"
+  },
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "US tech companies call for adoption of advanced encryption 'as soon as possible'",
+    "summary": "A coalition of US ⁠tech companies has warned ​organisations to urgently adopt an advanced form of encryption “as soon as possible”, with one executive stating: “Do not ignore this. ⁠Do not underestimate it.” In messages posted online, OpenAI , Anthropic , Cloudflare and Alphabet 's Google said they were among a group of big tech firms that were urging organisations to adopt post-quantum cryptography – a standard meant to resist potential efforts to decode ⁠encrypted data by advanced quantum computers – “and to accelerate the migration as soon as possible”. The extraordinary late-night call on Wednesday followed ​an ⁠announcement from the US National Security Agency that ‌unspecified discoveries by leading AI companies pose “a significant threat to cryptographic systems protecting sensitive information”. You tell AI everything. But who else is listening? Cryptographic systems' capabilities range from ​authenticating websites so a customer know they are transacting with the right company to scrambling data in transit so it cannot be read by hackers or spies. A serious weakness in one or more of these systems could have serious consequences. On the social media site X, Cloudflare chief executive Matthew Prince said: “Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.” Mr Prince did not immediately return a message seeking further information. The NSA has not returned messages about its announcement. Other signatories to the alert include Microsoft and Apple , the companies confirmed to Reuters. Oracle, which was also listed as a signatory, did not immediately return messages. Some versions of the statement listed SpaceX as a signatory while others did ​not. Messages left with the Elon Musk -owned firm were not immediately returned. The ‌flurry of ominous announcements around encryption follows days ⁠of media speculation that AI-driven research had uncovered one ​or more flaws in commonly used cryptographic algorithms, as well as conflicting statements from ​US government officials. On Monday, ‌Anthropic announced that it had made a discovery that could have long-term impact on the security of post-quantum cryptography. The discovery was described by Anthropic and outside cryptographers as ⁠having little practical impact, so the NSA's announcement on…",
+    "url": "https://www.thenationalnews.com/future/technology/2026/12/03/us-tech-companies-call-for-adoption-of-advanced-encryption-as-soon-as-possible/",
+    "published": "2026-12-03T09:08:04+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "f388b88bee"
+  },
+  {
+    "source": "Gulf Coast News and Weather",
+    "source_type": "rss",
+    "title": "Tech companies back US call to upgrade encryption systems as cybersecurity fears mount",
+    "summary": "Major U.S. tech companies including OpenAI, Anthropic and Google have issued a rare joint statement backing a call from the government to upgrade encryption standards as advances in artificial intelligence pose new threats to digital security. The warning comes after the National Security Agency said Wednesday that top AI companies disclosed “recent discoveries\" that affect the security of some cryptographic systems in current use. “Adversaries are already collecting encrypted information to decrypt once the capabilities become available,” the agency said in a statement posted on its website. Related video: Could AI’s discovery of software flaws lead to more outages? The NSA, in a second statement signed jointly with the Office of the National Cyber Director and the Cybersecurity and Infrastructure Security Agency, sad that in consultation with tech companies, their assessment is that recent AI advances don't yet pose an immediate and widespread threat to cryptographic systems. Cryptography refers to mathematical methods used to encrypt, or scramble, information, and is a crucial component of the cybersecurity infrastructure that protects much of the internet. In a statement also signed by Amazon, Apple, Cloudflare, Microsoft and Oracle, the tech companies said they “strongly support the guidance issued by the U.S. government\" urging organizations to move to post-quantum cryptography standards issued by the National Institute of Standards and Technology. “We are working to support organizations and governments in implementing this change across the internet,\" the statement, posted on social media late Wednesday, said. Post-quantum cryptography refers to encryption algorithms that are able to protect against cyberattacks using both conventional computers in use today as well as more powerful quantum computers that are under development. “Do not ignore this. Do not underestimate it,\" Matthew Prince, CEO of internet infrastructure company Cloudflare, said in a social media post. \"Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet.” The statements come days after Anthropic said its AI models had identified a new theoretical method to crack complex math problems used for encryption. The company said the findings could not currently be used to carry out practical attacks. The warnings follow a spate of cyberattacks and come as concerns rise that AI could help hackers find software vulnerabilities faster.",
+    "url": "https://www.gulfcoastnewsnow.com/article/tech-companies-upgrade-encryption-systems-cybersecurity/74598926",
+    "published": "2026-12-03T11:56:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "2c3ccb3255"
+  },
+  {
+    "source": "Dawn",
+    "source_type": "rss",
+    "title": "US tech companies tell organisations to migrate to advanced encryption 'as soon as possible'",
+    "summary": "US tech companies tell organisations to migrate to advanced encryption 'as soon as possible' Dawn",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOeUp2WlVoZjRpcWYxNU03UGtjMnlsZDFKMEVaVldEbXVPczc3NW5BZlg1OEp2eFpWck1EOUtINEVpSy1RZFpoMHhhZTZpLXFNcVFzZlI0b2Q1NlJDQW9lTXJJWlNwSDFMWFRsN1VlaXNJSzM0YXc4dVlDMm1mM1lfNzl4aW9VREtMY0YyWUQ2UXp1ZmtPM0x6MElBLUJhLUY3ZXYyQmxHS19uM1ZKY3RFcXlhWHVDeklRZFlzaHVwOUpoZw?oc=5",
+    "published": "2026-12-03T06:20:23+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "pakistan",
+    "entities": [],
+    "id": "d4b26579d8"
+  },
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "US tech companies call for adoption of advanced encryption 'as soon as possible'",
+    "summary": "US tech companies call for adoption of advanced encryption 'as soon as possible' The National",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZ1V5OWxmMklHWDMxVk9KR0FqdUxyV1BScmJvUDN2UGF6MUVKbm5CejFXMThmR2V4a1l6cndFeXExOHUwUDZ6TVVOSkV6WUpzRkptT2FsWVZhMk5lUExXOGY3emViRlR0d2c4dDZrS0tzRUxkNWJiX1N4SXVKSmlJaW1FQzJud0o1M1NwY0xwanNqMmlJSkxUZEYwZGtpYlZIaWdVOU91NnJGOUxWLVRrX0d2TDlsam9EUmFfWngtSEJ4QlRrS3JUbXBwc0lxaGs4T0lSaEhMMA?oc=5",
+    "published": "2026-12-03T09:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "70ae89f1ed"
+  }
+]
