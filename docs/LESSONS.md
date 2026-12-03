@@ -1018,6 +1018,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   (`scripts/media_cache_keep.fingerprint`), and then deletes the saves the new one replaces (`stale`: same branch,
   same kind, older than the run). Rule: a cache saved under a per-run key needs its own clean-up, and
   `gh cache list` should show one line per thing cached.
+- **The render's tools come from an image, tried behind a switch** (`weekly.yml` input `image`, off by default;
+  recipe in `docker/render/`, built by `render-image.yml`, named by the recipe and `requirements.lock`). What the
+  first day taught: the registry refused the first push until the image carried the label
+  `org.opencontainers.image.source` and sat under the repository's own name; a job whose `container.image` is an
+  empty string runs on the plain machine, which is the fallback when the image is missing; a container job runs
+  steps with `sh`, so the image links `sh` to bash; GitHub's machine has fonts nobody installed (DejaVu, Lato),
+  so compare `fc-list` before trusting a card's fallback font; `actions/cache` keeps a separate line of caches
+  for runs in a container (the stock-clip cache started empty on the first one); and `grep -q` at the end of a
+  pipe fails a `pipefail` script with the match present. Setup was 44 s in the image against 76 s on a good day
+  and 4 to 9 minutes on a bad one; the render itself is no faster.
 
 ## 2026-12-03: following people on LinkedIn and X
 - **Neither platform lets a program read another member's posts for free**, and the X reader has never run on
