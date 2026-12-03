@@ -12,9 +12,12 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/venv/bin:$PATH
 
 # ffmpeg and the font as the render job installed them (apt's defaults); then what the job's steps and actions call.
+# DejaVu and Lato are on GitHub's machine already: with them the font list is the same, so a card's fallback
+# (sans-serif, monospace) picks the same font here as there.
 # A container job runs its steps with sh, and the job's steps are written for bash.
 RUN apt-get update -qq \
     && apt-get install -y -qq ffmpeg fonts-noto-core \
+    && apt-get install -y -qq --no-install-recommends fonts-dejavu-core fonts-dejavu-extra fonts-dejavu-mono fonts-lato \
     && apt-get install -y -qq --no-install-recommends ca-certificates curl fontconfig git gh sudo tzdata unzip xz-utils zstd \
     && ln -sf bash /bin/sh \
     && rm -rf /var/lib/apt/lists/*
