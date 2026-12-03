@@ -8,14 +8,14 @@ Face on screen **0%** · 9 shots · 0 source · 4 number · 5 title · 0 stock �
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:04 | title | Gemini 4 Live and Live Translate |
-| 0:04–0:09 | number | 0.39 seconds / to first audio, down from over a second |
+| 0:00–0:03 | title | Gemini 4 Live and Gemini 4 Live Translate |
+| 0:03–0:09 | number | 0.39 seconds / to first audio, down from over a second |
 | 0:09–0:14 | number | 79.6% / Tau Voice v2, up from 65.1% |
-| 0:14–0:17 | number | 70+ / languages in Live Translate |
-| 0:17–0:21 | title | Translation starts in under two seconds |
+| 0:14–0:18 | number | 70+ / languages in Gemini 4 Live Translate |
+| 0:18–0:21 | title | Translation starts in under two seconds |
 | 0:21–0:24 | number | 2,000+ / preset voices for developers |
 | 0:24–0:27 | title | SynthID: every audio stream is watermarked |
-| 0:27–0:31 | title | Translate, Meet and AI Studio today |
-| 0:31–0:35 | title | Live Arabic translation, everywhere? |
+| 0:27–0:32 | title | Translate, Meet and AI Studio today |
+| 0:32–0:35 | title | Gemini 4 Live Translate, in Arabic? |
 
 </details>

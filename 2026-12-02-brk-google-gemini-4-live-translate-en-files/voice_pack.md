@@ -7,8 +7,8 @@
 3. Commit `reviewed/2026-12-02-brk-google-gemini-4-live-translate-en/voice.yaml` (format: `pipeline/video/voicefirst.py`) with every chunk's
    `audio` (and `video` for face chunks), then run weekly-roundup with phase `assemble`, this week.
 
-## 01-voice (voice, 550 chars)
+## 01-voice (voice, 563 chars)
 
 ```
-Google just announced Gemini 4 Live and Gemini 4 Live Translate. Gemini 4 Live starts speaking in 0.39 seconds, over three times faster. On the Tau Voice v2 test it scores 79.6 per cent, up from 65.1. Live Translate covers more than 70 languages. It nearly halves the wait before translation starts, to under two seconds. Developers get more than 2,000 preset voices. Every audio stream carries an invisible SynthID watermark. It is rolling out in Google Translate, Meet and AI Studio now. Would live Arabic translation change how you travel or work?
+Google just announced Gemini 4 Live and Gemini 4 Live Translate. Gemini 4 Live starts speaking in 0.39 seconds, over three times faster. On the Tau Voice v2 test it scores 79.6 per cent, up from 65.1. Gemini 4 Live Translate covers more than 70 languages. It nearly halves the wait before translation starts, to under two seconds. Developers get more than 2,000 preset voices. Every audio stream carries an invisible SynthID watermark. It is rolling out in Google Translate, Meet and AI Studio now. Would Gemini 4 Live Translate change Arabic translation for you?
 ```
