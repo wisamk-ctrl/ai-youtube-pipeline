@@ -550,7 +550,7 @@
    "skipped": true
   },
   "we let the world down  microsoft s outlook outage could cost nearly  500 million": {
-   "at": "2026-12-03T01:40+00:00",
+   "at": "2026-12-03T03:37+00:00",
    "title": "“We Let the World Down”: Microsoft’s Outlook Outage Could Cost Nearly $500 Million",
    "skipped": true,
    "why": "outage with no measured impact in the articles and too few outlets"
@@ -559,6 +559,11 @@
    "at": "2026-12-03T01:40+00:00",
    "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
    "week": "2026-12-03-brk-openai-dots-plus-rollout-en"
+  },
+  "dot secretary says federal contractor won t turn over nationwide ground stop rec": {
+   "at": "2026-12-03T03:37+00:00",
+   "title": "DOT secretary says federal contractor won't turn over nationwide ground stop records",
+   "skipped": true
   }
  }
 }
