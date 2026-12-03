@@ -18,5 +18,8 @@ Microsoft, AWS, Google, G42 and Huawei are on the floor.
 [Visual: stock silicon wafer under gold light, robotic arm]
 The big themes: AI sovereignty, data centres, robots and AI agents.
 
+[Visual: title GITEX announcements, as they land]
+We'll bring you the biggest GITEX announcements as they land.
+
 [Visual: stock glowing sphere of connections, AI model]
 Which launch are you most curious about? Tell us in the comments.
