@@ -983,3 +983,31 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   name with no `breaking.yaml` is said on the Breaking Shorts issue and opens the same alert.
 - **Rule.** A step that only decorates a post (a cover, a link, a label) must never be able to stop the post:
   catch its failure, say so in the log, and send the post without it.
+
+## 2026-12-03: a big story under ten headlines was never flagged; every render broke on a runner update
+
+- **The AWS and Anthropic story (2 December) was missed.** More than ten outlets carried Claude on-premises through
+  AWS AI Factories, each under its own wording. The news watch joined headlines only when they read alike
+  (0.6 similarity), so each stood as a one-outlet story and none reached `min_publishers`. `news_watch.clusters` now
+  also joins a headline to a story when it shares at least three telling words with half of that story's headlines
+  inside 48 hours and the words are rare enough (`news_watch.word_score`, 2.3). Stories joined only from headlines
+  already stored are marked as told, not announced, so the change brought no backlog. Headlines in Arabic or Korean
+  no longer all count as one story (they had normalised to an empty string), and the comparison is about seven
+  times faster (16 s against 112 s on 1,500 headlines). Measured on 29 November to
+  2 December: 23 more stories flagged against 97, the AWS one, Amazon Ergo and the Groq chief among them.
+- **Hand-made Shorts never post on their own.** With `auto_post_until: never`, any Short with clean checks went out.
+  A Short whose `breaking.yaml` says `drafted: by hand` (or "fixed by hand") now waits for `post`
+  (`scripts/breaking_auto.py`). Posting one after the founder's word in chat: dispatch `breaking-post.yml` with its week.
+- **Runner image updates break cached packages.** Run 47047107475 failed twice before any of our code ran: the
+  Chromium package cache had also saved ffmpeg's packages (the whole apt archive folder was copied), and an older
+  `libasound2-data` then clashed with the updated image, leaving dpkg half-installed so the mirror install refused
+  too. `weekly.yml` now repairs first (`apt-get install -f`) and empties the archive folder before downloading
+  Chromium's packages; the cache key is `-v2`. Rule: a cache of system packages holds only its own packages, and
+  the fallback must work after the cached install has failed halfway.
+- **Product names in full, every time** (founder, Gemini Short): "Gemini 4 Live Translate", never "Live Translate"
+  after the first mention; the closing question and the cards use the full name too.
+- **An event's name gets its pronunciation checked before the first render.** GITEX came out with a hard G; it is
+  "JY-tex" (`config/pronunciations_en.yaml`). Any new name in a Short: run `voicelisten` first.
+- **Script work can be done in the chat session, on the plan, not the API.** Hand-written Shorts (AWS, Gemini, Ergo,
+  Groq) and the line-by-line explainer review (`explainers/REVIEW_2026-12-03.md`) cost no API credit; a render
+  costs about one cent (the visual check).

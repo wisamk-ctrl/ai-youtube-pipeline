@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import json
 import logging
+import math
 import re
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -35,15 +36,80 @@ def save(state: dict[str, Any], path: Path = STATE) -> None:
 
 
 def _norm(title: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", title.lower()).strip()
+    # Letters of any script (2026-12-03): with a-z only, every Arabic or Korean headline became an empty string, and
+    # empty strings all read as the same story.
+    return re.sub(r"[^\w ]+", " ", title.lower()).replace("_", " ").strip()
 
 
-def clusters(items: list[NewsItem], similarity: float = 0.6) -> list[list[NewsItem]]:
-    """Items that tell the same story, by headline."""
+# Words that say nothing about which story a headline tells (2026-12-03).
+_STOP = frozenset("""the and for with from into over after amid about than just its this that their your our will can how
+why what who new first time says said now more out make makes making launch launches launched unveils announces announced
+introduces introducing releases release offer bring brings help use using via through watch report news update partnership
+partner partners expand expands extend extends deal deals invent reinvent week today years year stock stocks shares
+market""".split())
+
+
+def _words(title: str) -> frozenset[str]:
+    return frozenset(w for w in _norm(title).split() if len(w) > 2 and w not in _STOP and not w.isdigit())
+
+
+def clusters(items: list[NewsItem], similarity: float = 0.6, word_score: float = 2.3) -> list[list[NewsItem]]:
+    """Items that tell the same story, by headline: near-identical wording, or (2026-12-03) the same uncommon words.
+
+    The AWS and Anthropic on-premises announcement of 2 December 2026 ran in more than ten outlets, each under its
+    own wording, so no four headlines were alike and the story was never flagged. A headline now also joins a story
+    when it shares at least three telling words with at least half of that story's headlines, published within 48
+    hours, and those words are rare enough: each shared word counts log(n/df)/log(n), from 0 for a word every
+    headline has to 1 for a word only one has, and the sum must reach `word_score` (0 switches this off). Measured
+    on 29 Nov to 2 Dec 2026: 23 more stories flagged, the AWS one among them, against 97."""
     out: list[list[NewsItem]] = []
+    norm = {i.id: _norm(i.title) for i in items}
+    words = {i.id: _words(i.title) for i in items}
+    n = len(items)
+    df: dict[str, int] = {}
+    for ws in words.values():
+        for w in ws:
+            df[w] = df.get(w, 0) + 1
+    weight = {w: math.log(n / c) / math.log(n) for w, c in df.items()} if n > 1 else {}
+    heads: dict[str, list[int]] = {}                         # word -> stories whose first headline has it
+    seen: dict[str, list[tuple[NewsItem, int]]] = {}       # word -> (headline, its story) for the headlines placed so far
     for i in items:
-        home = next((c for c in out if SequenceMatcher(None, _norm(i.title), _norm(c[0].title)).ratio() >= similarity), None)
-        home.append(i) if home else out.append([i])
+        home = None
+        # Only stories whose first headline shares two words with this one are compared (one word for a headline of
+        # three words or fewer): headlines that read 60 per cent alike share words, and comparing every pair took
+        # minutes on a ten-day store.
+        toks = set(norm[i.id].split())
+        share: dict[int, int] = {}
+        for t in toks:
+            for k in heads.get(t, ()):
+                share[k] = share.get(k, 0) + 1
+        need = 1 if len(toks) <= 3 else 2
+        for k in sorted(k for k, c in share.items() if c >= need) if similarity > 0.5 else range(len(out)):
+            m = SequenceMatcher(None, norm[i.id], norm[out[k][0].id])
+            if m.real_quick_ratio() >= similarity and m.quick_ratio() >= similarity and m.ratio() >= similarity:
+                home = k
+                break
+        if home is None and word_score and weight and len(words[i.id]) >= 3:
+            near: dict[str, tuple[NewsItem, int]] = {}
+            for w in words[i.id]:
+                if weight[w] >= 0.35:                   # a common word alone never brings a candidate
+                    for j, k in seen.get(w, ()):
+                        near[j.id] = (j, k)
+            hits: dict[int, int] = {}
+            for j, k in near.values():
+                shared = words[i.id] & words[j.id]
+                if (len(shared) >= 3 and abs((i.published - j.published).total_seconds()) < 48 * 3600
+                        and sum(weight[w] for w in shared) >= word_score):
+                    hits[k] = hits.get(k, 0) + 1
+            home = next((k for k in sorted(hits) if hits[k] * 2 >= len(out[k])), None)
+        if home is None:
+            home = len(out)
+            out.append([])
+            for t in toks:
+                heads.setdefault(t, []).append(home)
+        out[home].append(i)
+        for w in words[i.id]:
+            seen.setdefault(w, []).append((i, home))
     return out
 
 
@@ -87,6 +153,7 @@ def update(state: dict[str, Any], found: list[NewsItem], urgent: set[str], cfg: 
     nw = cfg.get("news_watch", {})
     known = state.setdefault("items", {})
     new = [i for i in found if i.id not in known]
+    fresh = {i.id for i in new}
     for i in new:
         known[i.id] = {**i.to_dict(), "first_seen": now.isoformat(timespec="minutes"), "flagged": False}
     cutoff = now - timedelta(days=int(nw.get("keep_days", 10)))
@@ -95,13 +162,17 @@ def update(state: dict[str, Any], found: list[NewsItem], urgent: set[str], cfg: 
     recent = [NewsItem.from_dict({k: v for k, v in d.items() if k not in ("first_seen", "flagged")}) for d in known.values()]
     flagged: list[dict[str, Any]] = []
     need = int(nw.get("min_publishers", 4))
-    for group in clusters(recent):
+    for group in clusters(recent, word_score=float(nw.get("word_score", 2.3))):
         outlets = sorted({i.source for i in group})
         if any(known[i.id]["flagged"] for i in group):      # already told once: a story is announced one time
             for i in group:
                 known[i.id]["flagged"] = True
             continue
         if not (len(outlets) >= need or any(i.id in urgent for i in group)):
+            continue
+        if not any(i.id in fresh for i in group):           # nothing new in it this run: a story the grouping rule
+            for i in group:                                 # joined afterwards (2026-12-03) is old news, not announced
+                known[i.id]["flagged"] = True
             continue
         lead = max(group, key=lambda i: len(i.summary))
         flagged.append({"title": lead.title, "url": lead.url, "outlets": outlets,

@@ -397,3 +397,18 @@ The weekly job now stops after ranking the week's stories and waits for the foun
 - **Rules added:** every visual relates to the line under it (CLAUDE.md); no looser stock searches by default
   (`visuals.stock.broader_search`); no "not my employer's" line (the host is not employed); no royal names unless essential.
 - **In progress:** 720p drafts of S2 ep 1, 3-7 and S3 ep 1-5 (founder go-ahead 2026-12-01).
+
+## 3 December 2026
+- **Posted today (hand-made, founder's word):** AWS and Anthropic on-premises, Gemini 4 Live. **Held on issue #37 for
+  `post`:** CellGemma (shots 6-7 now cards), Amazon Ergo, Groq's new chief, and the GITEX preview
+  (`2026-11-26-brk-gitex-preview-en`).
+- **GITEX preview, open with the founder:** whether "JY-tex" sounds right (listen-first audio on the
+  `listen-2026-11-26-brk-gitex-preview-en` release), and the logo: no GITEX logo on Wikimedia Commons, so either the
+  founder supplies the official file (an exception to the no-press-kit rule) or the 2022 Commons floor photo is used.
+- **News watch:** differently worded headlines of one story are now joined (`news_watch.word_score`).
+- **Explainers:** all eleven scripts reviewed line by line, nothing changed yet: `explainers/REVIEW_2026-12-03.md`
+  (must-fix items in every episode but S2 ep 7 and S3 ep 4; stale dates on the Microsoft and AWS Saudi regions and Fanar 3.0).
+- **W49 (Friday 4 December):** plan is to write the script in the chat session after the ranking, and commit it as
+  `reviewed/2026-W49/script.md` and `reviewed/2026-W49-en/script.md`, so the pipeline's writer, critic and
+  translation calls are not needed. With the `-en` folder in place, `approve` on the Review issue goes straight to the render.
+- **API credit:** topped up 2 December; the founder's Claude plan was refreshed 3 December, the API balance was not.

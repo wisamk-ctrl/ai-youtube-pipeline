@@ -566,6 +566,7 @@ news_watch:                   # .github/workflows/news-watch.yml, every six hour
   lookback_days: 2            # each run reads the last two days
   keep_days: 10               # how long an item stays in data/news_watch.json
   min_publishers: 4           # a story this many outlets carry is posted to the "News watch" issue
+  word_score: 2.3             # differently worded headlines of one story are joined when they share rare words (2026-12-03, the AWS and Anthropic story); 0 = near-identical wording only
   article_fetches: 25         # article pages read per run
 
 breaking:                     # breaking-news Shorts drafted from the news watch (pipeline/breaking.py; founder 2026-11-18)
