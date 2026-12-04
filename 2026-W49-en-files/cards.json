@@ -2,85 +2,85 @@
   {
     "kind": "disclosure",
     "text": "Wissam's AI digital twin — with his consent",
-    "at": 15.14,
+    "at": 19.26,
     "seconds": 6.0,
     "png": "card_00_disclosure.png"
   },
   {
     "kind": "topic",
     "text": "The UAE's 80,000-Person Agent Plan",
-    "at": 23.9,
-    "seconds": 120.66000000000001,
+    "at": 30.88,
+    "seconds": 153.32,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Wissam's Take",
-    "at": 145.36,
-    "seconds": 37.93999999999998,
+    "at": 185.0,
+    "seconds": 44.90000000000002,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "Frontier AI Moves On-Premises",
-    "at": 184.1,
-    "seconds": 81.89999999999999,
+    "at": 230.7,
+    "seconds": 94.67999999999996,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Nvidia Under Oath",
-    "at": 266.8,
-    "seconds": 97.34000000000005,
+    "at": 326.18,
+    "seconds": 111.34000000000005,
     "png": "topic_04.png"
   },
   {
     "kind": "topic",
     "text": "Anthropic Slows Down",
-    "at": 364.94,
-    "seconds": 26.339999999999986,
+    "at": 438.32,
+    "seconds": 30.839999999999986,
     "png": "topic_05.png"
   },
   {
     "kind": "topic",
     "text": "Amazon Opens Ergo",
-    "at": 392.08,
-    "seconds": 53.91999999999997,
+    "at": 469.96,
+    "seconds": 64.64,
     "png": "topic_06.png"
   },
   {
     "kind": "topic",
     "text": "A Seatbelt for Agents",
-    "at": 446.8,
-    "seconds": 25.360000000000024,
+    "at": 535.4,
+    "seconds": 28.37999999999995,
     "png": "topic_07.png"
   },
   {
     "kind": "topic",
     "text": "Radar",
-    "at": 472.96,
-    "seconds": 12.940000000000008,
+    "at": 564.58,
+    "seconds": 15.180000000000017,
     "png": "topic_08.png"
   },
   {
     "kind": "topic",
     "text": "GITEX: Why It Matters",
-    "at": 486.7,
-    "seconds": 73.79999999999997,
+    "at": 580.56,
+    "seconds": 85.00000000000007,
     "png": "topic_09.png"
   },
   {
     "kind": "topic",
     "text": "The Week in Summary",
-    "at": 561.3,
-    "seconds": 29.979999999999972,
+    "at": 666.36,
+    "seconds": 34.68000000000002,
     "png": "topic_10.png"
   },
   {
     "kind": "topic",
     "text": "Closing",
-    "at": 592.08,
-    "seconds": 10.02000000000005,
+    "at": 701.84,
+    "seconds": 11.626666999999951,
     "png": "topic_11.png"
   }
 ]

@@ -1,48 +1,64 @@
 [
   {
-    "shot": 10,
-    "start": 54.8,
-    "end": 62.9,
+    "shot": 12,
+    "start": 84.3,
+    "end": 88.8,
     "search": "office workers in a training workshop with laptops",
     "id": "pixabay_4737",
     "url": "https://pixabay.com/videos/id-4737/"
   },
   {
-    "shot": 16,
-    "start": 90.8,
-    "end": 99.0,
+    "shot": 13,
+    "start": 88.8,
+    "end": 93.3,
+    "search": "office workers in a training workshop with laptops",
+    "id": "pixabay_273921",
+    "url": "https://pixabay.com/videos/id-273921/"
+  },
+  {
+    "shot": 20,
+    "start": 123.2,
+    "end": 127.8,
     "search": "chatbot conversation on a laptop screen",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/"
   },
   {
     "shot": 21,
-    "start": 116.2,
-    "end": 122.9,
+    "start": 127.8,
+    "end": 132.6,
+    "search": "chatbot conversation on a laptop screen",
+    "id": "pixabay_31392",
+    "url": "https://pixabay.com/videos/id-31392/"
+  },
+  {
+    "shot": 26,
+    "start": 152.0,
+    "end": 159.5,
     "search": "business handshake in an office lobby",
     "id": "pixabay_9772",
     "url": "https://pixabay.com/videos/id-9772/"
   },
   {
-    "shot": 33,
-    "start": 193.6,
-    "end": 198.4,
+    "shot": 40,
+    "start": 242.5,
+    "end": 247.7,
     "search": "data center server racks, blue light",
     "id": "pixabay_14906",
     "url": "https://pixabay.com/videos/id-14906/"
   },
   {
-    "shot": 34,
-    "start": 198.4,
-    "end": 203.3,
+    "shot": 41,
+    "start": 247.7,
+    "end": 252.9,
     "search": "data center server racks, blue light",
     "id": "pixabay_14907",
     "url": "https://pixabay.com/videos/id-14907/"
   },
   {
-    "shot": 40,
-    "start": 233.5,
-    "end": 238.3,
+    "shot": 49,
+    "start": 288.4,
+    "end": 293.7,
     "search": "bank building glass facade",
     "id": "pixabay_214695",
     "url": "https://pixabay.com/videos/id-214695/"

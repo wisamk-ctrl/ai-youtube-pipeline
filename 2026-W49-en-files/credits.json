@@ -8,11 +8,27 @@
     "provider": "pixabay"
   },
   {
+    "query": "office workers in a training workshop with laptops",
+    "id": "pixabay_273921",
+    "url": "https://pixabay.com/videos/id-273921/",
+    "author": "DespiertaYa",
+    "author_url": "https://pixabay.com/users/DespiertaYa-49743582/",
+    "provider": "pixabay"
+  },
+  {
     "query": "chatbot conversation on a laptop screen",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
     "author": "Coverr-Free-Footage",
     "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "chatbot conversation on a laptop screen",
+    "id": "pixabay_31392",
+    "url": "https://pixabay.com/videos/id-31392/",
+    "author": "HolgersFotografie",
+    "author_url": "https://pixabay.com/users/HolgersFotografie-47038/",
     "provider": "pixabay"
   },
   {
