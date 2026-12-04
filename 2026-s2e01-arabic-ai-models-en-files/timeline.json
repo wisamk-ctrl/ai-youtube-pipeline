@@ -6,23 +6,23 @@
     },
     {
       "title": "The UAE's two tracks: Jais and Falcon",
-      "start": 184.5
+      "start": 184.52
     },
     {
       "title": "Saudi Arabia: ALLaM and HUMAIN Chat",
-      "start": 343.38
+      "start": 343.58
     },
     {
       "title": "Qatar's Fanar and the rest of the field",
-      "start": 419.1
+      "start": 416.26
     },
     {
       "title": "Who is best? Reading the leaderboards",
-      "start": 519.66
+      "start": 515.78
     },
     {
       "title": "The bottom line",
-      "start": 626.94
+      "start": 621.58
     }
   ],
   "sting": {
@@ -30,8 +30,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 678.31,
+    "start": 672.25,
     "seconds": 15.0
   },
-  "duration": 693.31
+  "duration": 687.25
 }

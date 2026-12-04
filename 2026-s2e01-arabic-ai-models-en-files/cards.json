@@ -2,7 +2,7 @@
   {
     "kind": "disclosure",
     "text": "Wissam's AI digital twin — with his consent",
-    "at": 8.72,
+    "at": 8.7,
     "seconds": 6.0,
     "png": "card_00_disclosure.png"
   },
@@ -16,78 +16,78 @@
   {
     "kind": "onscreen",
     "text": "MSA at the centre | Gulf · Levantine · Egyptian · North African",
-    "at": 81.86,
+    "at": 82.82,
     "seconds": 6.0,
     "png": "card_02_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The UAE's two tracks: Jais and Falcon",
-    "at": 179.9,
-    "seconds": 158.07999999999998,
+    "at": 179.92,
+    "seconds": 158.25999999999996,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Saudi Arabia: ALLaM and HUMAIN Chat",
-    "at": 338.78,
-    "seconds": 74.92000000000003,
+    "at": 338.98,
+    "seconds": 71.88000000000001,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "Qatar's Fanar and the rest of the field",
-    "at": 414.5,
-    "seconds": 99.75999999999995,
+    "at": 411.66,
+    "seconds": 98.71999999999998,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Who is best? Reading the leaderboards",
-    "at": 515.06,
-    "seconds": 106.48000000000009,
+    "at": 511.18,
+    "seconds": 105.00000000000007,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "OALL (May 2024) · BALSAM (SDAIA, Sep 2024) · AraGen (Dec 2024)",
-    "at": 541.62,
+    "at": 538.4,
     "seconds": 6.0,
     "png": "card_10_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Licences: Jais 2 Apache 2.0 | Falcon: TII Falcon License (Apache-based) | Fanar 2 Apache 2.0 | Command R7B Arabic: non-commercial | HUMAIN Chat: a service, no open weights",
-    "at": 571.32,
+    "at": 566.34,
     "seconds": 6.0,
     "png": "card_11_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Wissam's view",
-    "at": 571.32,
+    "at": 566.34,
     "seconds": 6.0,
     "png": "card_12_onscreen.png"
   },
   {
     "kind": "question",
     "text": "And where does your data live?",
-    "at": 595.8,
+    "at": 590.68,
     "seconds": 3.4,
     "png": "question_02.png"
   },
   {
     "kind": "question",
     "text": "When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model?",
-    "at": 610.28,
+    "at": 605.62,
     "seconds": 7.4,
     "png": "question_03.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 622.34,
-    "seconds": 50.53999999999992,
+    "at": 616.98,
+    "seconds": 49.840999999999966,
     "png": "topic_05.png"
   }
 ]

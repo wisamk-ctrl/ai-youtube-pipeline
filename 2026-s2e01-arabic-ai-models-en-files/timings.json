@@ -2,74 +2,74 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 30.92
+      "seconds": 27.04
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 2.01
+      "seconds": 129.25
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 84.42
+      "seconds": 175.69
     },
     {
       "stage": "edited cut",
-      "seconds": 63.11
+      "seconds": 75.03
     },
     {
       "stage": "cue cards",
-      "seconds": 11.26
+      "seconds": 12.71
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 44.49
+      "seconds": 68.82
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 66.68
+      "seconds": 87.24
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 15.43
+      "seconds": 54.94
     },
     {
       "stage": "thumbnails",
-      "seconds": 0.83
+      "seconds": 1.07
     },
     {
       "stage": "shorts",
-      "seconds": 83.43
+      "seconds": 113.49
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 62.82
+      "seconds": 151.09
     },
     {
       "stage": "visuals: stock pick (+ late downloads)",
-      "seconds": 2.22
-    },
-    {
-      "stage": "visuals: photos",
-      "seconds": 0.83
+      "seconds": 5.35
     },
     {
       "stage": "visuals: stock encodes",
-      "seconds": 0.97
+      "seconds": 5.22
+    },
+    {
+      "stage": "visuals: photos",
+      "seconds": 1.31
     },
     {
       "stage": "visuals: generated motion",
-      "seconds": 29.67
+      "seconds": 24.4
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
-      "seconds": 15.85
+      "seconds": 9.55
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 36.88
+      "seconds": 42.74
     }
   ],
-  "total_s": 402.57
+  "total_s": 745.28
 }

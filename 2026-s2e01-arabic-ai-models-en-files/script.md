@@ -194,7 +194,7 @@ According to the Saudi Press Agency, ALLaM reached businesses through IBM, Micro
 In March 2025, SDAIA put the 7B model on Hugging Face, the public hub where AI models are shared.
 
 [Visual: source 7cd6885b57]
-Then, in August 2025, HUMAIN, a Public Investment Fund company, launched HUMAIN Chat.
+Then, in August 2025, HUMAIN, Saudi Arabia's national AI company, launched HUMAIN Chat.
 [Visual: stock AI chatbot conversation on a smartphone screen]
 It runs on ALLaM 34B, which builds on SDAIA's earlier models.
 [Visual: stock person speaking to a voice assistant on a smartphone]
@@ -211,7 +211,7 @@ It says it operates under the PDPL, the Saudi personal data protection law. [Pau
 [Visual: stock cloud computing service animation]
 One difference from the 7B: HUMAIN Chat is a service.
 [Visual: title No open weights for ALLaM 34B]
-As of November 2026, our research found no open release of the 34B model's weights, the trained files anyone can download and run.
+The sources we checked show no open release of the 34B weights, the trained files anyone can download and run.
 
 [Section: Qatar's Fanar and the rest of the field]
 
@@ -282,10 +282,8 @@ Ask the makers, and several of them are number one.
 In January 2026, TII said Falcon-H1 Arabic leads its leaderboard across sizes. [Pause]
 [Visual: source ecdef8c287]
 The Jais 2 report claims leading results among the models it evaluated.
-[Visual: stock robotic process automation on a computer]
-In October 2026, MBZUAI's large-model lab said Jais 3 leads open models on Arabic agentic tasks.
-[Visual: stock automated workflow running on a computer screen]
-Those are tasks where the AI carries out steps on its own. [Pause]
+[Visual: source 20c7aa1db7]
+In October 2026, MBZUAI's Institute of Foundation Models published its own table, with a small Jais 3 ahead of similar-sized open rivals on Arabic. [Pause]
 [Visual: stock scientist checking test results on a laptop]
 Most of these scores are self-reported, so check who measured them, and against what.
 

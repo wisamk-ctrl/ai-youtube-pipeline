@@ -2,25 +2,31 @@
   {
     "title": "The UAE's two tracks: Jais and Falcon",
     "start": 179.22,
-    "end": 204.33,
+    "end": 204.31,
     "file": "short_01.mp4",
     "episode_start": 184.22,
-    "hook": ""
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Saudi Arabia: ALLaM and HUMAIN Chat",
-    "start": 338.04,
-    "end": 365.25,
+    "start": 338.11,
+    "end": 364.79,
     "file": "short_02.mp4",
-    "episode_start": 343.04,
-    "hook": ""
+    "episode_start": 343.11,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Qatar's Fanar and the rest of the field",
-    "start": 413.93,
-    "end": 443.36,
+    "start": 411.0,
+    "end": 439.6,
     "file": "short_03.mp4",
-    "episode_start": 418.93,
-    "hook": ""
+    "episode_start": 416.0,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]

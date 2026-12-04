@@ -1,15 +1,5 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 3.1,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "final_start": 0.0,
-    "final_end": 3.1
-  },
-  {
     "shot": 2,
     "start": 8.2,
     "end": 15.2,
@@ -20,54 +10,44 @@
     "final_end": 15.2
   },
   {
-    "shot": 3,
-    "start": 15.2,
-    "end": 24.8,
-    "search": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "final_start": 15.2,
-    "final_end": 24.8
+    "shot": 5,
+    "start": 30.5,
+    "end": 36.3,
+    "search": "neural network animation, glowing nodes",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/",
+    "final_start": 35.5,
+    "final_end": 41.3
   },
   {
-    "shot": 9,
-    "start": 53.3,
-    "end": 57.1,
-    "search": "Arabic street signs in a busy city",
-    "id": "pixabay_190482",
-    "url": "https://pixabay.com/videos/id-190482/",
-    "final_start": 58.3,
-    "final_end": 62.1
-  },
-  {
-    "shot": 11,
+    "shot": 10,
     "start": 61.0,
-    "end": 68.3,
+    "end": 67.3,
     "search": "students writing in a classroom",
     "id": "pixabay_215470",
     "url": "https://pixabay.com/videos/id-215470/",
     "final_start": 66.0,
-    "final_end": 73.3
+    "final_end": 72.3
   },
   {
-    "shot": 12,
-    "start": 68.3,
+    "shot": 11,
+    "start": 67.3,
     "end": 73.6,
-    "search": "people talking in a busy market",
-    "id": "pixabay_210783",
-    "url": "https://pixabay.com/videos/id-210783/",
-    "final_start": 73.3,
+    "search": "students writing in a classroom",
+    "id": "pixabay_12040",
+    "url": "https://pixabay.com/videos/id-12040/",
+    "final_start": 72.3,
     "final_end": 78.6
   },
   {
     "shot": 14,
-    "start": 81.9,
-    "end": 86.7,
+    "start": 82.8,
+    "end": 87.4,
     "search": "two colleagues talking in an office",
     "id": "pixabay_137265",
     "url": "https://pixabay.com/videos/id-137265/",
-    "final_start": 86.9,
-    "final_end": 91.7
+    "final_start": 87.8,
+    "final_end": 92.4
   },
   {
     "shot": 18,
@@ -171,212 +151,182 @@
   },
   {
     "shot": 57,
-    "start": 304.5,
+    "start": 304.4,
     "end": 313.3,
     "search": "engineers comparing results on computer monitors",
     "id": "pixabay_87307",
     "url": "https://pixabay.com/videos/id-87307/",
-    "final_start": 309.5,
+    "final_start": 309.4,
     "final_end": 318.3
   },
   {
     "shot": 63,
-    "start": 341.8,
-    "end": 348.0,
+    "start": 342.1,
+    "end": 347.9,
     "search": "researchers working at computers in a lab",
     "id": "pixabay_3160",
     "url": "https://pixabay.com/videos/id-3160/",
-    "final_start": 346.8,
-    "final_end": 353.0
+    "final_start": 347.1,
+    "final_end": 352.9
   },
   {
     "shot": 65,
-    "start": 351.0,
-    "end": 358.3,
+    "start": 350.9,
+    "end": 358.1,
     "search": "two streams of glowing particles merging into one neural network, dark blue",
     "id": "pixabay_5192",
     "url": "https://pixabay.com/videos/id-5192/",
-    "final_start": 356.0,
-    "final_end": 363.3
+    "final_start": 355.9,
+    "final_end": 363.1
   },
   {
     "shot": 69,
-    "start": 378.8,
-    "end": 383.0,
+    "start": 378.3,
+    "end": 382.7,
     "search": "AI chatbot conversation on a smartphone screen",
     "id": "pixabay_131161",
     "url": "https://pixabay.com/videos/id-131161/",
-    "final_start": 383.8,
-    "final_end": 388.0
+    "final_start": 383.3,
+    "final_end": 387.7
+  },
+  {
+    "shot": 72,
+    "start": 390.3,
+    "end": 395.8,
+    "search": "data center server racks",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "final_start": 395.3,
+    "final_end": 400.8
   },
   {
     "shot": 76,
-    "start": 414.1,
-    "end": 417.3,
+    "start": 411.3,
+    "end": 414.6,
     "search": "Doha skyline at night",
     "id": "pixabay_175858",
     "url": "https://pixabay.com/videos/id-175858/",
-    "final_start": 419.1,
-    "final_end": 422.3
+    "final_start": 416.3,
+    "final_end": 419.6
   },
   {
     "shot": 77,
-    "start": 417.3,
-    "end": 424.3,
+    "start": 414.6,
+    "end": 420.9,
     "search": "university research lab with computers",
     "id": "pixabay_74254",
     "url": "https://pixabay.com/videos/id-74254/",
-    "final_start": 422.3,
-    "final_end": 429.3
+    "final_start": 419.6,
+    "final_end": 425.9
   },
   {
     "shot": 80,
-    "start": 436.6,
-    "end": 443.4,
+    "start": 432.9,
+    "end": 439.6,
     "search": "person searching a digital library on a laptop",
     "id": "pixabay_10822",
     "url": "https://pixabay.com/videos/id-10822/",
-    "final_start": 441.6,
-    "final_end": 448.4
+    "final_start": 437.9,
+    "final_end": 444.6
   },
   {
     "shot": 82,
-    "start": 450.3,
-    "end": 454.3,
+    "start": 446.7,
+    "end": 450.5,
     "search": "neural network layers animation",
     "id": "pixabay_201906",
     "url": "https://pixabay.com/videos/id-201906/",
-    "final_start": 455.3,
-    "final_end": 459.3
+    "final_start": 451.7,
+    "final_end": 455.5
   },
   {
     "shot": 90,
-    "start": 497.9,
-    "end": 502.1,
+    "start": 494.2,
+    "end": 497.4,
     "search": "laptop on a desk running code",
     "id": "pixabay_31806",
     "url": "https://pixabay.com/videos/id-31806/",
-    "final_start": 502.9,
-    "final_end": 507.1
+    "final_start": 499.2,
+    "final_end": 502.4
   },
   {
     "shot": 97,
-    "start": 532.7,
-    "end": 538.5,
+    "start": 529.5,
+    "end": 535.4,
     "search": "AI text generation on a computer screen",
     "id": "pixabay_31392",
     "url": "https://pixabay.com/videos/id-31392/",
-    "final_start": 537.7,
-    "final_end": 543.5
+    "final_start": 534.5,
+    "final_end": 540.4
   },
   {
     "shot": 98,
-    "start": 538.5,
-    "end": 544.3,
+    "start": 535.4,
+    "end": 541.3,
     "search": "AI text generation on a computer screen",
     "id": "pixabay_117804",
     "url": "https://pixabay.com/videos/id-117804/",
-    "final_start": 543.5,
-    "final_end": 549.3
+    "final_start": 540.4,
+    "final_end": 546.3
   },
   {
-    "shot": 101,
-    "start": 554.2,
-    "end": 558.7,
-    "search": "robotic process automation on a computer",
-    "id": "pixabay_159021",
-    "url": "https://pixabay.com/videos/id-159021/",
-    "final_start": 559.2,
-    "final_end": 563.7
-  },
-  {
-    "shot": 103,
-    "start": 563.2,
-    "end": 566.5,
-    "search": "automated workflow running on a computer screen",
-    "id": "pixabay_130273",
-    "url": "https://pixabay.com/videos/id-130273/",
-    "final_start": 568.2,
-    "final_end": 571.5
-  },
-  {
-    "shot": 105,
-    "start": 571.3,
-    "end": 576.2,
+    "shot": 104,
+    "start": 566.3,
+    "end": 571.2,
     "search": "consultant at a desk with a laptop",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
-    "final_start": 576.3,
-    "final_end": 581.2
+    "final_start": 571.3,
+    "final_end": 576.2
   },
   {
-    "shot": 106,
-    "start": 576.2,
-    "end": 582.8,
+    "shot": 105,
+    "start": 571.2,
+    "end": 578.3,
     "search": "Arab colleagues talking in a modern office",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/",
-    "final_start": 581.2,
-    "final_end": 587.8
+    "final_start": 576.2,
+    "final_end": 583.3
   },
   {
-    "shot": 107,
-    "start": 582.8,
-    "end": 590.4,
+    "shot": 106,
+    "start": 578.3,
+    "end": 584.7,
     "search": "business handshake across a meeting table",
     "id": "pixabay_137253",
     "url": "https://pixabay.com/videos/id-137253/",
-    "final_start": 587.8,
-    "final_end": 595.4
+    "final_start": 583.3,
+    "final_end": 589.7
   },
   {
     "shot": 108,
-    "start": 590.4,
-    "end": 597.9,
-    "search": "business handshake across a meeting table",
-    "id": "pixabay_137254",
-    "url": "https://pixabay.com/videos/id-137254/",
-    "final_start": 595.4,
-    "final_end": 602.9
-  },
-  {
-    "shot": 109,
-    "start": 597.9,
-    "end": 603.8,
+    "start": 592.4,
+    "end": 598.5,
     "search": "IT team meeting in an office",
     "id": "pixabay_137263",
     "url": "https://pixabay.com/videos/id-137263/",
-    "final_start": 602.9,
-    "final_end": 608.8
+    "final_start": 597.4,
+    "final_end": 603.5
   },
   {
-    "shot": 110,
-    "start": 603.8,
-    "end": 610.3,
+    "shot": 109,
+    "start": 598.5,
+    "end": 605.6,
     "search": "team testing software on laptops",
     "id": "pixabay_52823",
     "url": "https://pixabay.com/videos/id-52823/",
-    "final_start": 608.8,
-    "final_end": 615.3
+    "final_start": 603.5,
+    "final_end": 610.6
   },
   {
-    "shot": 112,
-    "start": 615.9,
-    "end": 620.4,
-    "search": "digital globe with network connections",
-    "id": "pixabay_270323",
-    "url": "https://pixabay.com/videos/id-270323/",
-    "final_start": 620.9,
-    "final_end": 625.4
-  },
-  {
-    "shot": 115,
-    "start": 626.4,
-    "end": 632.2,
+    "shot": 114,
+    "start": 621.4,
+    "end": 626.1,
     "search": "lines of code on a dark screen",
     "id": "pixabay_14214",
     "url": "https://pixabay.com/videos/id-14214/",
-    "final_start": 631.4,
-    "final_end": 637.2
+    "final_start": 626.4,
+    "final_end": 631.1
   }
 ]

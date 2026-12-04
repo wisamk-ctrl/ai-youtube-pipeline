@@ -1,32 +1,32 @@
 ## Shot list
 
-Face on screen **0%** · 124 shots · 22 source · 20 number · 12 title · 62 stock · 3 photo · 5 generated · 0 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 122 shots · 24 source · 20 number · 12 title · 55 stock · 3 photo · 5 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
-- 10s stock shot at 15s (max 9s; the clip will loop or hold)
-- 14s stock shot at 659s (max 9s; the clip will loop or hold)
-- 61 digital shots in a row before a real one (aim for no more than 2)
+- 10s motion shot at 15s (max 9s; the clip will loop or hold)
+- 14s motion shot at 653s (max 9s; the clip will loop or hold)
+- 59 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:03 | stock | neural network animation, glowing nodes |
+| 0:00–0:03 | motion | house animation |
 | 0:03–0:08 | number | half a percent / of web data is Arabic, per QCRI |
 | 0:08–0:15 | stock | people typing Arabic on a laptop keyboard |
-| 0:15–0:24 | stock | server racks in a data centre, blue light |
+| 0:15–0:24 | motion | house animation |
 | 0:24–0:30 | stock | Arabic keyboard close-up |
 | 0:30–0:36 | stock | neural network animation, glowing nodes |
 | 0:36–0:43 | number | more than 400 million / people speak Arabic, per the model makers |
-| 0:43–0:48 | photo | Preslav Nakov / Preslav Nakov, MBZUAI |
-| 0:48–0:53 | photo | Preslav Nakov / Preslav Nakov, MBZUAI |
-| 0:53–0:57 | stock | Arabic street signs in a busy city |
-| 0:57–1:01 | stock | Arabic newspaper close-up |
-| 1:01–1:08 | stock | students writing in a classroom |
-| 1:08–1:13 | stock | people talking in a busy market |
-| 1:13–1:21 | stock | Emirati men talking in a Dubai cafe |
-| 1:21–1:26 | stock | two colleagues talking in an office |
-| 1:26–1:32 | photo | Haonan Li / Haonan Li, MBZUAI |
+| 0:43–0:50 | photo | Preslav Nakov / Preslav Nakov, MBZUAI |
+| 0:50–0:56 | photo | Preslav Nakov / Preslav Nakov, MBZUAI |
+| 0:56–1:01 | stock | Arabic newspaper close-up |
+| 1:01–1:07 | stock | students writing in a classroom |
+| 1:07–1:13 | stock | students writing in a classroom |
+| 1:13–1:18 | stock | Emirati men talking in a Dubai cafe |
+| 1:18–1:22 | stock | Emirati men talking in a Dubai cafe |
+| 1:22–1:27 | stock | two colleagues talking in an office |
+| 1:27–1:32 | photo | Haonan Li / Haonan Li, MBZUAI |
 | 1:32–1:37 | stock | person texting on a smartphone close-up |
 | 1:37–1:40 | title | Problem four: tokenisation |
 | 1:40–1:44 | generated | stream of small glowing blocks flowing into a neural network, dark blue |
@@ -73,68 +73,66 @@ Face on screen **0%** · 124 shots · 22 source · 20 number · 12 title · 62 s
 | 5:19–5:25 | number | 84.83 percent / Falcon-Emirati on Alyah, per TII |
 | 5:25–5:32 | title | Large versus efficient |
 | 5:32–5:38 | number | over 55 million / Falcon downloads, May 2025 |
-| 5:38–5:41 | stock | Riyadh skyline at dusk |
-| 5:41–5:48 | stock | researchers working at computers in a lab |
-| 5:48–5:51 | source | arXiv (SDAIA / NCAI): ALLaM: Large Language Models for Arabic and English (arXiv:2407.15390) |
-| 5:51–5:58 | generated | two streams of glowing particles merging into one neural network, dark blue |
-| 5:58–6:05 | source | Saudi Press Agency (SPA): SDAIA Lists ALLaM 7B Arabic Language Model on Hugging Face |
-| 6:05–6:12 | source | Hugging Face (SDAIA NCAI, hosted under humain-ai): ALLaM-7B-Instruct-preview model card |
-| 6:12–6:18 | source | Saudi Press Agency (SPA), HUMAIN press release: HUMAIN Launches HUMAIN Chat, Powered by ALLaM 34B |
-| 6:18–6:23 | stock | AI chatbot conversation on a smartphone screen |
-| 6:23–6:27 | stock | person speaking to a voice assistant on a smartphone |
-| 6:27–6:31 | stock | bank employees working at computers |
-| 6:31–6:36 | stock | data center server racks |
-| 6:36–6:41 | stock | data protection padlock animation |
-| 6:41–6:45 | stock | cloud computing service animation |
-| 6:45–6:54 | title | No open weights for ALLaM 34B |
-| 6:54–6:57 | stock | Doha skyline at night |
-| 6:57–7:04 | stock | university research lab with computers |
-| 7:04–7:10 | source | arXiv (QCRI, Hamad Bin Khalifa University): Fanar: An Arabic-Centric Multimodal Generative AI Platform (arXiv:2501.13944) |
-| 7:10–7:16 | source | arXiv (QCRI, Hamad Bin Khalifa University): Fanar: An Arabic-Centric Multimodal Generative AI Platform (arXiv:2501.13944) |
-| 7:16–7:23 | stock | person searching a digital library on a laptop |
-| 7:23–7:30 | source | Hugging Face Papers / arXiv (QCRI, HBKU): Fanar 2.0: Arabic Generative AI Stack (arXiv:2603.16397) |
-| 7:30–7:34 | stock | neural network layers animation |
-| 7:34–7:39 | number | eight times less / text than Fanar 1.0, per QCRI |
-| 7:39–7:45 | source | Hugging Face (QCRI, HBKU): QCRI/Fanar-2-27B-Instruct model card |
-| 7:45–7:49 | number | 67.35 to 74.67 percent / Fanar 2.0 on an Arabic knowledge test |
-| 7:49–7:58 | title | Fanar-Diwan, Fanar-Sadiq, FanarGuard |
-| 7:58–8:04 | source | arXiv (MBZUAI): K2-Think: A Parameter-Efficient Reasoning System (arXiv:2509.07604) |
-| 8:04–8:10 | source | arXiv (MBZUAI): K2-Think: A Parameter-Efficient Reasoning System (arXiv:2509.07604) |
-| 8:10–8:17 | source | Hugging Face (Cohere Labs): CohereLabs/c4ai-command-r7b-arabic-02-2025 model card |
-| 8:17–8:22 | stock | laptop on a desk running code |
-| 8:22–8:25 | stock | locked server cabinet in a data center |
-| 8:25–8:28 | title | Not for commercial use |
-| 8:28–8:34 | source | arXiv (MBZUAI Paris): Nile-Chat: Egyptian Language Models for Arabic and Latin Scripts (arXiv:2507.04569) |
-| 8:34–8:43 | title | Who is actually best? |
-| 8:43–8:47 | stock | AI researchers collaborating at laptops |
-| 8:47–8:52 | stock | AI researchers collaborating at laptops |
-| 8:52–8:58 | stock | AI text generation on a computer screen |
-| 8:58–9:04 | stock | AI text generation on a computer screen |
-| 9:04–9:10 | source | TII Falcon LLM site: Falcon-H1-Arabic |
-| 9:10–9:14 | source | arXiv (MBZUAI, Cerebras, Inception): Jais 2: A Family of Arabic-Centric Open Large Language Models (arXiv:2608.13580) |
-| 9:14–9:18 | stock | robotic process automation on a computer |
-| 9:18–9:23 | stock | robotic process automation on a computer |
-| 9:23–9:26 | stock | automated workflow running on a computer screen |
-| 9:26–9:31 | stock | scientist checking test results on a laptop |
-| 9:31–9:36 | stock | consultant at a desk with a laptop |
-| 9:36–9:42 | stock | Arab colleagues talking in a modern office |
-| 9:42–9:50 | stock | business handshake across a meeting table |
-| 9:50–9:57 | stock | business handshake across a meeting table |
-| 9:57–10:03 | stock | IT team meeting in an office |
-| 10:03–10:10 | stock | team testing software on laptops |
-| 10:10–10:15 | stock | government officials in a meeting room |
-| 10:15–10:20 | stock | digital globe with network connections |
-| 10:20–10:23 | title | Three things to remember |
-| 10:23–10:26 | title | 1. Arabic is hard for AI |
-| 10:26–10:32 | stock | lines of code on a dark screen |
-| 10:32–10:35 | title | 2. Different roads |
-| 10:35–10:40 | stock | large GPU cluster in a data center |
-| 10:40–10:44 | stock | chatbot app open on a phone |
-| 10:44–10:48 | stock | cloud platform network animation |
-| 10:48–10:51 | title | 3. Read every claim carefully |
-| 10:51–10:55 | stock | researcher examining printed results at a desk |
-| 10:55–10:59 | stock | Abu Dhabi skyline at night |
-| 10:59–11:13 | stock | server racks in a data centre, blue light |
+| 5:38–5:42 | stock | Riyadh skyline at dusk |
+| 5:42–5:47 | stock | researchers working at computers in a lab |
+| 5:47–5:50 | source | arXiv (SDAIA / NCAI): ALLaM: Large Language Models for Arabic and English (arXiv:2407.15390) |
+| 5:50–5:58 | generated | two streams of glowing particles merging into one neural network, dark blue |
+| 5:58–6:04 | source | Saudi Press Agency (SPA): SDAIA Lists ALLaM 7B Arabic Language Model on Hugging Face |
+| 6:04–6:11 | source | Hugging Face (SDAIA NCAI, hosted under humain-ai): ALLaM-7B-Instruct-preview model card |
+| 6:11–6:18 | source | Saudi Press Agency (SPA), HUMAIN press release: HUMAIN Launches HUMAIN Chat, Powered by ALLaM 34B |
+| 6:18–6:22 | stock | AI chatbot conversation on a smartphone screen |
+| 6:22–6:27 | stock | person speaking to a voice assistant on a smartphone |
+| 6:27–6:30 | stock | bank employees working at computers |
+| 6:30–6:35 | stock | data center server racks |
+| 6:35–6:40 | stock | data protection padlock animation |
+| 6:40–6:44 | stock | cloud computing service animation |
+| 6:44–6:51 | title | No open weights for ALLaM 34B |
+| 6:51–6:54 | stock | Doha skyline at night |
+| 6:54–7:00 | stock | university research lab with computers |
+| 7:00–7:06 | source | arXiv (QCRI, Hamad Bin Khalifa University): Fanar: An Arabic-Centric Multimodal Generative AI Platform (arXiv:2501.13944) |
+| 7:06–7:12 | source | arXiv (QCRI, Hamad Bin Khalifa University): Fanar: An Arabic-Centric Multimodal Generative AI Platform (arXiv:2501.13944) |
+| 7:12–7:19 | stock | person searching a digital library on a laptop |
+| 7:19–7:26 | source | Hugging Face Papers / arXiv (QCRI, HBKU): Fanar 2.0: Arabic Generative AI Stack (arXiv:2603.16397) |
+| 7:26–7:30 | stock | neural network layers animation |
+| 7:30–7:35 | number | eight times less / text than Fanar 1.0, per QCRI |
+| 7:35–7:41 | source | Hugging Face (QCRI, HBKU): QCRI/Fanar-2-27B-Instruct model card |
+| 7:41–7:46 | number | 67.35 to 74.67 percent / Fanar 2.0 on an Arabic knowledge test |
+| 7:46–7:54 | title | Fanar-Diwan, Fanar-Sadiq, FanarGuard |
+| 7:54–8:00 | source | arXiv (MBZUAI): K2-Think: A Parameter-Efficient Reasoning System (arXiv:2509.07604) |
+| 8:00–8:06 | source | arXiv (MBZUAI): K2-Think: A Parameter-Efficient Reasoning System (arXiv:2509.07604) |
+| 8:06–8:14 | source | Hugging Face (Cohere Labs): CohereLabs/c4ai-command-r7b-arabic-02-2025 model card |
+| 8:14–8:17 | stock | laptop on a desk running code |
+| 8:17–8:20 | stock | locked server cabinet in a data center |
+| 8:20–8:23 | title | Not for commercial use |
+| 8:23–8:30 | source | arXiv (MBZUAI Paris): Nile-Chat: Egyptian Language Models for Arabic and Latin Scripts (arXiv:2507.04569) |
+| 8:30–8:39 | title | Who is actually best? |
+| 8:39–8:44 | stock | AI researchers collaborating at laptops |
+| 8:44–8:49 | stock | AI researchers collaborating at laptops |
+| 8:49–8:55 | stock | AI text generation on a computer screen |
+| 8:55–9:01 | stock | AI text generation on a computer screen |
+| 9:01–9:07 | source | TII Falcon LLM site: Falcon-H1-Arabic |
+| 9:07–9:11 | source | arXiv (MBZUAI, Cerebras, Inception): Jais 2: A Family of Arabic-Centric Open Large Language Models (arXiv:2608.13580) |
+| 9:11–9:16 | source | Institute of Foundation Models (ifm.ai): Jais 3 / Arabic-native agentic AI |
+| 9:16–9:21 | source | Institute of Foundation Models (ifm.ai): Jais 3 / Arabic-native agentic AI |
+| 9:21–9:26 | stock | scientist checking test results on a laptop |
+| 9:26–9:31 | stock | consultant at a desk with a laptop |
+| 9:31–9:38 | stock | Arab colleagues talking in a modern office |
+| 9:38–9:44 | stock | business handshake across a meeting table |
+| 9:44–9:52 | stock | customer service agent with a headset |
+| 9:52–9:58 | stock | IT team meeting in an office |
+| 9:58–10:05 | stock | team testing software on laptops |
+| 10:05–10:11 | stock | government officials in a meeting room |
+| 10:11–10:15 | stock | government officials in a meeting room |
+| 10:15–10:18 | title | Three things to remember |
+| 10:18–10:21 | title | 1. Arabic is hard for AI |
+| 10:21–10:26 | stock | lines of code on a dark screen |
+| 10:26–10:29 | title | 2. Different roads |
+| 10:29–10:34 | stock | large GPU cluster in a data center |
+| 10:34–10:38 | stock | chatbot app open on a phone |
+| 10:38–10:41 | stock | cloud platform network animation |
+| 10:41–10:49 | title | 3. Read every claim carefully |
+| 10:49–10:52 | stock | Abu Dhabi skyline at night |
+| 10:52–11:07 | motion | house animation |
 
 </details>
 

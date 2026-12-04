@@ -1,13 +1,5 @@
 [
   {
-    "query": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "author": "AdisResic",
-    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
-    "provider": "pixabay"
-  },
-  {
     "query": "people typing Arabic on a laptop keyboard",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
@@ -16,19 +8,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "author": "cipnt",
-    "author_url": "https://pixabay.com/users/cipnt-8130977/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "Arabic street signs in a busy city",
-    "id": "pixabay_190482",
-    "url": "https://pixabay.com/videos/id-190482/",
-    "author": "Mistir_F",
-    "author_url": "https://pixabay.com/users/Mistir_F-39593975/",
+    "query": "neural network animation, glowing nodes",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/",
+    "author": "AdisResic",
+    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
     "provider": "pixabay"
   },
   {
@@ -40,11 +24,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "people talking in a busy market",
-    "id": "pixabay_210783",
-    "url": "https://pixabay.com/videos/id-210783/",
-    "author": "Matthias_Groeneveld",
-    "author_url": "https://pixabay.com/users/Matthias_Groeneveld-4535957/",
+    "query": "students writing in a classroom",
+    "id": "pixabay_12040",
+    "url": "https://pixabay.com/videos/id-12040/",
+    "author": "chayka1270",
+    "author_url": "https://pixabay.com/users/chayka1270-5469348/",
     "provider": "pixabay"
   },
   {
@@ -168,6 +152,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "data center server racks",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "author": "cipnt",
+    "author_url": "https://pixabay.com/users/cipnt-8130977/",
+    "provider": "pixabay"
+  },
+  {
     "query": "Doha skyline at night",
     "id": "pixabay_175858",
     "url": "https://pixabay.com/videos/id-175858/",
@@ -224,22 +216,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "robotic process automation on a computer",
-    "id": "pixabay_159021",
-    "url": "https://pixabay.com/videos/id-159021/",
-    "author": "Dimitri_K",
-    "author_url": "https://pixabay.com/users/Dimitri_K-30935610/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "automated workflow running on a computer screen",
-    "id": "pixabay_130273",
-    "url": "https://pixabay.com/videos/id-130273/",
-    "author": "u_liqtlxbuwc",
-    "author_url": "https://pixabay.com/users/u_liqtlxbuwc-25905515/",
-    "provider": "pixabay"
-  },
-  {
     "query": "consultant at a desk with a laptop",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
@@ -264,14 +240,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "business handshake across a meeting table",
-    "id": "pixabay_137254",
-    "url": "https://pixabay.com/videos/id-137254/",
-    "author": "blackmarketmusic",
-    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
-    "provider": "pixabay"
-  },
-  {
     "query": "IT team meeting in an office",
     "id": "pixabay_137263",
     "url": "https://pixabay.com/videos/id-137263/",
@@ -285,14 +253,6 @@
     "url": "https://pixabay.com/videos/id-52823/",
     "author": "dayanandgarg",
     "author_url": "https://pixabay.com/users/dayanandgarg-17173298/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "digital globe with network connections",
-    "id": "pixabay_270323",
-    "url": "https://pixabay.com/videos/id-270323/",
-    "author": "AMIMI_Galaxy",
-    "author_url": "https://pixabay.com/users/AMIMI_Galaxy-46793236/",
     "provider": "pixabay"
   },
   {
