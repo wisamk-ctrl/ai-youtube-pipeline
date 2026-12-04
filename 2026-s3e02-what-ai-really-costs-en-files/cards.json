@@ -2,71 +2,71 @@
   {
     "kind": "disclosure",
     "text": "Wissam's AI digital twin — with his consent",
-    "at": 11.6,
+    "at": 10.98,
     "seconds": 6.0,
     "png": "card_00_disclosure.png"
   },
   {
     "kind": "topic",
     "text": "Renting the engine",
-    "at": 160.06,
-    "seconds": 126.10000000000001,
+    "at": 159.52,
+    "seconds": 131.64,
     "png": "topic_01.png"
   },
   {
     "kind": "onscreen",
     "text": "Deloitte, 2026: 74% say data residency and in-region compute matter · Abu Dhabi: 100% sovereign cloud goal",
-    "at": 211.78,
+    "at": 212.72,
     "seconds": 6.0,
     "png": "card_05_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The iceberg",
-    "at": 286.96,
-    "seconds": 125.12000000000002,
+    "at": 291.96,
+    "seconds": 128.74,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "People are 70 per cent",
-    "at": 412.88,
-    "seconds": 118.08,
+    "at": 421.5,
+    "seconds": 116.99999999999996,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Where the money is lost, and found",
-    "at": 531.76,
-    "seconds": 142.92000000000002,
+    "at": 539.3,
+    "seconds": 143.00000000000006,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025) · over 40% of agentic AI projects canceled (by end-2027)",
-    "at": 535.64,
+    "at": 542.9,
     "seconds": 6.0,
     "png": "card_11_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Deloitte, 2026: 71% track total AI running costs · 51% track token volume · 44% track cost per unit",
-    "at": 606.64,
+    "at": 613.1,
     "seconds": 6.0,
     "png": "card_12_onscreen.png"
   },
   {
     "kind": "question",
     "text": "So what do these findings mean for a finance chief?",
-    "at": 656.42,
+    "at": 663.16,
     "seconds": 5.0,
     "png": "question_01.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 675.48,
-    "seconds": 46.715999999999966,
+    "at": 683.1,
+    "seconds": 45.729332999999954,
     "png": "topic_05.png"
   }
 ]

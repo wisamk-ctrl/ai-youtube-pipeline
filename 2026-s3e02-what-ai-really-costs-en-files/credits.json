@@ -1,13 +1,5 @@
 [
   {
-    "query": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "author": "cipnt",
-    "author_url": "https://pixabay.com/users/cipnt-8130977/",
-    "provider": "pixabay"
-  },
-  {
     "query": "comparing software price quotes on a laptop",
     "id": "pixabay_52823",
     "url": "https://pixabay.com/videos/id-52823/",
@@ -24,14 +16,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "office workers using laptops at their desks",
-    "id": "pixabay_137265",
-    "url": "https://pixabay.com/videos/id-137265/",
-    "author": "blackmarketmusic",
-    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
-    "provider": "pixabay"
-  },
-  {
     "query": "office productivity software on a laptop screen",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
@@ -43,6 +27,14 @@
     "query": "heavy AI chat use on a laptop in an office",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/",
+    "author": "blackmarketmusic",
+    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "team editing a shared document on laptops",
+    "id": "pixabay_137265",
+    "url": "https://pixabay.com/videos/id-137265/",
     "author": "blackmarketmusic",
     "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
     "provider": "pixabay"
@@ -80,6 +72,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "data center server racks with blinking lights",
+    "id": "pixabay_14906",
+    "url": "https://pixabay.com/videos/id-14906/",
+    "author": "cipnt",
+    "author_url": "https://pixabay.com/users/cipnt-8130977/",
+    "provider": "pixabay"
+  },
+  {
     "query": "computer chip on a circuit board macro",
     "id": "pixabay_47215",
     "url": "https://pixabay.com/videos/id-47215/",
@@ -89,8 +89,8 @@
   },
   {
     "query": "cloud data center hall with server rows",
-    "id": "pixabay_14906",
-    "url": "https://pixabay.com/videos/id-14906/",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
     "author": "cipnt",
     "author_url": "https://pixabay.com/users/cipnt-8130977/",
     "provider": "pixabay"
@@ -128,11 +128,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "developer connecting APIs in a code editor",
-    "id": "pixabay_1657",
-    "url": "https://pixabay.com/videos/id-1657/",
-    "author": "Coverr-Free-Footage",
-    "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+    "query": "frustrated executive in a vendor meeting",
+    "id": "pixabay_137260",
+    "url": "https://pixabay.com/videos/id-137260/",
+    "author": "blackmarketmusic",
+    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
     "provider": "pixabay"
   },
   {
@@ -169,10 +169,10 @@
   },
   {
     "query": "closed laptop left unused on an office desk",
-    "id": "pixabay_137260",
-    "url": "https://pixabay.com/videos/id-137260/",
-    "author": "blackmarketmusic",
-    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
+    "id": "pixabay_43559",
+    "url": "https://pixabay.com/videos/id-43559/",
+    "author": "PhotoDhaba",
+    "author_url": "https://pixabay.com/users/PhotoDhaba-14220438/",
     "provider": "pixabay"
   },
   {

@@ -6,32 +6,32 @@
     },
     {
       "title": "Renting the engine",
-      "start": 164.66
+      "start": 164.12
     },
     {
       "title": "The iceberg",
-      "start": 291.56
+      "start": 296.56
     },
     {
       "title": "People are 70 per cent",
-      "start": 417.48
+      "start": 426.1
     },
     {
       "title": "Where the money is lost, and found",
-      "start": 536.36
+      "start": 543.9
     },
     {
       "title": "The bottom line",
-      "start": 680.08
+      "start": 687.7
     }
   ],
   "sting": {
-    "at": 24.478,
+    "at": 23.531,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 727.61,
+    "start": 734.25,
     "seconds": 15.0
   },
-  "duration": 742.61
+  "duration": 749.25
 }
