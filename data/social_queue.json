@@ -2424,5 +2424,74 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-04-brk-openai-revenue-shortfall-en#1",
+    "week": "2026-12-04-brk-openai-revenue-shortfall-en",
+    "lang": "en",
+    "file": "2026-12-04-brk-openai-revenue-shortfall-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-04-brk-openai-revenue-shortfall-en/2026-12-04-brk-openai-revenue-shortfall-en-short-01.mp4",
+    "title": "OpenAI Falls Short, WSJ Reports",
+    "due": "2026-12-04T16:58:15Z",
+    "question": "Would your company still build on OpenAI after this?",
+    "cover": "2026-12-04-brk-openai-revenue-shortfall-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-04-brk-openai-revenue-shortfall-en/2026-12-04-brk-openai-revenue-shortfall-en-short-01-cover.png",
+    "cover_jpg": "2026-12-04-brk-openai-revenue-shortfall-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-04-brk-openai-revenue-shortfall-en/2026-12-04-brk-openai-revenue-shortfall-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company still build on OpenAI after this? Answer in the comments.\n\nOpenAI Falls Short, WSJ Reports\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Would your company still build on OpenAI after this? Answer in the comments.\n\nOpenAI Falls Short, WSJ Reports\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Would your company still build on OpenAI after this? Answer in the comments.\n\nOpenAI Falls Short, WSJ Reports\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Would your company still build on OpenAI after this? Answer in the comments.\n\nOpenAI Falls Short, WSJ Reports\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "OpenAI is falling short of its own revenue targets, The Wall Street Journal reports.\n\nThe ChatGPT maker ended November with about $50 billion in annualized revenue, roughly unchanged from two months earlier and nearly 20% below its internal target for the quarter, according to people cited by the Journal. The report weighed on the AI trade: Nvidia shares fell 7%, and neocloud providers CoreWeave and Nebius fell more than 8%. OpenAI has projected spending around $750 billion on computing power through 2030.\n\nFor Gulf governments and companies building AI strategies on a few big model providers, the gap between growth and computing commitments is worth watching closely.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T16:58:15Z",
+        "url": "https://youtube.com/shorts/kCoflTQQnNg",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgxuTt9QOzHOK4G_C014AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T16:58:15Z",
+        "media_id": "18663554959045245",
+        "url": "https://www.instagram.com/reel/DgiMBG0RNm1/",
+        "via": "composio",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T16:58:15Z",
+        "video_id": "1467859088125440",
+        "url": "https://www.facebook.com/reel/1467859088125440",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T16:58:15Z",
+        "buffer_id": "6b12f16d1481c5040f3c6a4a",
+        "url": "https://tiktok.com/@aithisweek/video/7715494564156558610",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T16:58:15Z",
+        "post": "urn:li:ugcPost:7534663257987584000",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534663257987584000",
+        "cover": "set"
+      }
+    }
   }
 ]
