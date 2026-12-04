@@ -28,7 +28,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 [Section: The UAE's 80,000-Person Agent Plan]
 
 [Visual: stock Abu Dhabi skyline]
-Let's start in Abu Dhabi.
+Let's start in Abu Dhabi, with a plan for the whole federal government.
 
 [Visual: title WAM, 27 November: nine technology partners]
 According to WAM, the Emirates News Agency, the UAE government has launched partnerships with nine technology companies.
@@ -175,7 +175,7 @@ What are we watching? The price, which the announcement does not give, and the f
 [Section: Nvidia Under Oath]
 
 [Visual: stock Capitol Washington]
-Now to Washington.
+Now to Washington, and a week of hard questions for Nvidia.
 
 [Visual: source 08451e1d66]
 On 30 November, Nvidia said it will use chip-tracking technology, and it created three senior security roles.
@@ -283,7 +283,10 @@ There is a hardware story too. The Decoder reports that Amazon paired Ergo with 
 Yet AWS still plans to add 2 million more Nvidia chips by the end of 2028. Its own chips are an addition, not a replacement.
 
 [Visual: stock data center server racks, blue light, animation]
-Why does it matter? Download it, and it is one more route to a capable model inside your own walls. Rent it, and it costs less per token than the leading closed models. And these are Amazon's own scores, so independent tests will matter.
+Why does it matter? Download it, and it is one more route to a capable model inside your own walls. Rent it, and it costs less per token than the leading closed models.
+
+[Visual: title Amazon's own scores: independent tests still to come]
+And these are Amazon's own scores, so independent tests will matter.
 
 [Pause 2s]
 
