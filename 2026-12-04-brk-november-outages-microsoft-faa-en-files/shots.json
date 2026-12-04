@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 4.4,
+  "seconds": 4.4,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "cd25a516ca69fe3253c0ab08.mp4",
+  "line": "Microsoft's Outlook, Teams and Copilot went down for days"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3,500 | flights grounded for over four hours",
+  "start": 4.4,
+  "end": 9.18,
+  "seconds": 4.78,
+  "notes": [],
+  "asset": "5edd2c4a166f0f0a37e1afb4.mp4",
+  "line": "The FAA grounded nearly 3,500 flights over a communications equipment failure"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "633,000 | travelers displaced",
+  "start": 9.18,
+  "end": 13.92,
+  "seconds": 4.74,
+  "notes": [],
+  "asset": "c4fd9d99b6f305dbac0d9597.mp4",
+  "line": "The Observer reports an estimated 633,000 travelers were displaced"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 13.92,
+  "end": 18.06,
+  "seconds": 4.14,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Microsoft blames a bug that rerouted connections and overloaded servers"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Chase Bank headquarters",
+  "start": 18.06,
+  "end": 22.84,
+  "seconds": 4.78,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "cf111b1a617edff224485ba1.mp4",
+  "line": "Chase, Apple and United Airlines also suffered outages between Nov 12 and 17"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 22.84,
+  "end": 27.08,
+  "seconds": 4.24,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Many online blame AI, though reported causes point to bugs and equipment failures"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 27.08,
+  "end": 31.17,
+  "seconds": 4.09,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would Gulf businesses still trust one provider for email and chat?"
+ }
+]
