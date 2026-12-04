@@ -317,7 +317,8 @@ video:
     voice_name: video1496943888                   # as HeyGen's voice picker shows it
     # English version (week folders ending in -en, phase translate): the founder's English clone.
     # pipeline/language.py swaps it in for voice_id on -en weeks (paste pack, API render, voice pack).
-    voice_id_en: e1412c8894c9462eb3aa8bc8ad1f6e26
+    voice_id_en: 25dd1b60a483415185d86ecc1465a8ff      # "Wissam – AI This Week (clean)", trained 23 November; founder chose it by ear 2026-12-04 over the October clone and the Professional voice ("as if I am speaking in a well")
+    voice_id_en_before: e1412c8894c9462eb3aa8bc8ad1f6e26   # the October clone: lines voiced with it are voiced again on a week's next render
     # Face clips without a chat session (pipeline/video/faces.py, founder 2026-11-23). They are paid from the API's
     # prepaid USD wallet, apart from the plan credits. Only when a week has no reviewed/<week>/voice.yaml.
     auto_faces: true

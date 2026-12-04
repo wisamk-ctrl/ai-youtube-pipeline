@@ -96,8 +96,6 @@ This episode's theme: control. Governments and regulated companies want AI on th
 
 [Visual: title Wissam's take]
 
-[DRAFT VIEW: founder to confirm]
-
 Before we go on: what's next is my opinion, not news.
 
 [Face]

@@ -607,6 +607,12 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
                 cfg["video"].setdefault("voicefirst", {})[k] = float(style.pop(k))
         if "music_fade_in" in style:
             cfg.setdefault("post", {}).setdefault("audio", {})["music_fade_in"] = float(style.pop("music_fade_in"))
+    h_ = cfg["video"]["heygen"]
+    if (cfg.get("language") == "en" and not (style or {}).get("voice_id") and h_.get("voice_id_en")
+            and h_.get("voice_id_en") != h_.get("voice_id_en_before")):
+        # The voice is part of what a line was voiced with: after a change of voice (founder 2026-12-04, the clean
+        # voice everywhere) a line kept from the old voice would sit beside new ones, so every line is voiced again.
+        style = {**(style or {}), "voice_id": h_["voice_id_en"]}
     if not voice.exists() and (out / "voice.yaml").exists():
         from pipeline.video.tts import is_current
         if is_current(out / "voice.yaml", chunks, style):
