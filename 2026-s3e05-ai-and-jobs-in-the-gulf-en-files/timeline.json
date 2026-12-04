@@ -6,32 +6,32 @@
     },
     {
       "title": "What changes first",
-      "start": 147.68
+      "start": 148.62
     },
     {
       "title": "The Gulf starts from high adoption",
-      "start": 336.66
+      "start": 335.92
     },
     {
       "title": "Who is most exposed",
-      "start": 436.72
+      "start": 435.98
     },
     {
       "title": "The skilling race and what to ask",
-      "start": 521.3
+      "start": 521.8
     },
     {
       "title": "The bottom line",
-      "start": 651.58
+      "start": 653.1
     }
   ],
   "sting": {
-    "at": 24.574,
+    "at": 24.585,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 711.36,
+    "start": 713.26,
     "seconds": 15.0
   },
-  "duration": 726.36
+  "duration": 728.26
 }

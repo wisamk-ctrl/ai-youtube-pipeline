@@ -1,26 +1,32 @@
 [
   {
     "title": "What changes first",
-    "start": 142.41,
-    "end": 169.93,
+    "start": 143.31,
+    "end": 170.27,
     "file": "short_01.mp4",
-    "episode_start": 147.41,
-    "hook": ""
+    "episode_start": 148.31,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "The Gulf starts from high adoption",
-    "start": 331.38,
-    "end": 360.31,
+    "start": 330.63,
+    "end": 359.57,
     "file": "short_02.mp4",
-    "episode_start": 336.38,
-    "hook": ""
+    "episode_start": 335.63,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Who is most exposed",
-    "start": 431.54,
-    "end": 459.35,
+    "start": 430.79,
+    "end": 458.53,
     "file": "short_03.mp4",
-    "episode_start": 436.54,
-    "hook": ""
+    "episode_start": 435.79,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]

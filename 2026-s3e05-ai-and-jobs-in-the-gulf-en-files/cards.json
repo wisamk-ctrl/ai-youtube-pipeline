@@ -9,63 +9,70 @@
   {
     "kind": "topic",
     "text": "What changes first",
-    "at": 143.08,
-    "seconds": 188.18,
+    "at": 144.02,
+    "seconds": 186.5,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "The Gulf starts from high adoption",
-    "at": 332.06,
+    "at": 331.32,
     "seconds": 99.26,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "Who is most exposed",
-    "at": 432.12,
-    "seconds": 83.77999999999993,
+    "at": 431.38,
+    "seconds": 85.01999999999994,
     "png": "topic_03.png"
   },
   {
     "kind": "onscreen",
     "text": "IMF staff on Qatar: most nationals in AI-exposed jobs, about a third of other workers",
-    "at": 454.46,
+    "at": 453.76,
     "seconds": 6.0,
     "png": "card_08_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The skilling race and what to ask",
-    "at": 516.7,
-    "seconds": 129.48000000000008,
+    "at": 517.2,
+    "seconds": 130.50000000000006,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "SAMAI: over 1.2 million graduates (SDAIA, September 2026)",
-    "at": 520.68,
+    "at": 520.74,
     "seconds": 6.0,
     "png": "card_09_onscreen.png"
   },
   {
-    "kind": "onscreen",
-    "text": "Wissam's view",
-    "at": 602.7,
-    "seconds": 6.0,
-    "png": "card_10_onscreen.png"
+    "kind": "question",
+    "text": "And where do its entry-level roles sit, because that's where the first rung moves?",
+    "at": 625.46,
+    "seconds": 6.6000000000000005,
+    "png": "question_01.png"
+  },
+  {
+    "kind": "question",
+    "text": "And how do the national programmes map to its own hiring plans?",
+    "at": 635.78,
+    "seconds": 5.8,
+    "png": "question_02.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 646.98,
-    "seconds": 58.945999999999984,
+    "at": 648.5,
+    "seconds": 59.32766699999998,
     "png": "topic_05.png"
   },
   {
     "kind": "question",
     "text": "Or will high adoption and mass skilling change the story?",
-    "at": 687.52,
+    "at": 690.06,
     "seconds": 5.0,
     "png": "question_03.png"
   }
