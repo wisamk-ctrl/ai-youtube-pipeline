@@ -10,19 +10,19 @@
     },
     {
       "title": "Storage is not processing",
-      "start": 303.6
+      "start": 304.14
     },
     {
       "title": "What is actually in the region",
-      "start": 462.92
+      "start": 468.46
     },
     {
       "title": "Five questions and the resilience catch",
-      "start": 562.54
+      "start": 573.2
     },
     {
       "title": "The bottom line",
-      "start": 686.62
+      "start": 696.7
     }
   ],
   "sting": {
@@ -30,8 +30,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 732.63,
+    "start": 744.38,
     "seconds": 15.0
   },
-  "duration": 747.63
+  "duration": 759.38
 }

@@ -17,49 +17,49 @@
     "kind": "topic",
     "text": "What must stay home in the Gulf",
     "at": 139.3,
-    "seconds": 158.9,
+    "seconds": 159.43999999999997,
     "png": "topic_01.png"
   },
   {
     "kind": "onscreen",
     "text": "CBUAE Outsourcing Regulation, Article 6.1: Master System of Record stored in the UAE",
-    "at": 204.46,
+    "at": 204.94,
     "seconds": 6.0,
     "png": "card_04_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Saudi draft Article 23: PROPOSED, not in force",
-    "at": 271.54,
+    "at": 271.58,
     "seconds": 6.0,
     "png": "card_05_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Storage is not processing",
-    "at": 299.0,
-    "seconds": 158.51999999999998,
+    "at": 299.54,
+    "seconds": 163.51999999999998,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "What is actually in the region",
-    "at": 458.32,
-    "seconds": 98.81999999999995,
+    "at": 463.86,
+    "seconds": 103.94000000000007,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Five questions and the resilience catch",
-    "at": 557.94,
-    "seconds": 123.28000000000004,
+    "at": 568.6,
+    "seconds": 122.7,
     "png": "topic_04.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 682.02,
-    "seconds": 45.17400000000005,
+    "at": 692.1,
+    "seconds": 46.86233299999999,
     "png": "topic_05.png"
   }
 ]

@@ -73,8 +73,8 @@
   "kind": "stock",
   "payload": "international delegates at a conference table",
   "start": 36.54,
-  "end": 44.52,
-  "seconds": 7.98,
+  "end": 44.54,
+  "seconds": 8.0,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -87,9 +87,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data stored on servers inside a national data center",
-  "start": 44.52,
-  "end": 49.72,
-  "seconds": 5.2,
+  "start": 44.54,
+  "end": 49.73,
+  "seconds": 5.19,
   "notes": [
    "split: long visual",
    "reused from the last render"
@@ -102,9 +102,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data stored on servers inside a national data center",
-  "start": 49.72,
+  "start": 49.73,
   "end": 54.92,
-  "seconds": 5.2,
+  "seconds": 5.19,
   "notes": [
    "split: part 2 of a long visual",
    "reused from the last render"
@@ -118,8 +118,8 @@
   "kind": "stock",
   "payload": "backup copy of data on a storage server",
   "start": 54.92,
-  "end": 60.42,
-  "seconds": 5.5,
+  "end": 60.4,
+  "seconds": 5.48,
   "notes": [
    "no stock result; our own library clip «data center server racks, blue light, animation»",
    "reused from the last render"
@@ -132,9 +132,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data transfer between two data centers animation",
-  "start": 60.42,
+  "start": 60.4,
   "end": 65.84,
-  "seconds": 5.42,
+  "seconds": 5.44,
   "notes": [
    "no stock result; our own library clip «data center construction blueprint, digital animation»",
    "reused from the last render"
@@ -148,8 +148,8 @@
   "kind": "stock",
   "payload": "locked server cage in a data center",
   "start": 65.84,
-  "end": 71.62,
-  "seconds": 5.78,
+  "end": 71.64,
+  "seconds": 5.8,
   "notes": [
    "no stock result; our own library clip «data center corridor, blue light»",
    "reused from the last render"
@@ -162,9 +162,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "92 | data localisation measures, by 2021",
-  "start": 71.62,
+  "start": 71.64,
   "end": 75.3,
-  "seconds": 3.68,
+  "seconds": 3.66,
   "notes": [],
   "asset": "d68785d742f40418700f14ab.mp4",
   "line": "The OECD counted 92 such measures by 2021"
@@ -189,8 +189,8 @@
   "kind": "stock",
   "payload": "enterprise IT consultant explaining cloud concepts",
   "start": 80.5,
-  "end": 88.9,
-  "seconds": 8.4,
+  "end": 88.86,
+  "seconds": 8.36,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -203,9 +203,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "rows of servers in a large data hall",
-  "start": 88.9,
-  "end": 93.56,
-  "seconds": 4.66,
+  "start": 88.86,
+  "end": 93.54,
+  "seconds": 4.68,
   "notes": [
    "no stock result; house network animation",
    "reused from the last render"
@@ -218,9 +218,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "government parliament building exterior",
-  "start": 93.56,
-  "end": 99.72,
-  "seconds": 6.16,
+  "start": 93.54,
+  "end": 99.71,
+  "seconds": 6.17,
   "notes": [
    "split: long visual",
    "no stock result; house backdrop",
@@ -234,9 +234,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "government parliament building exterior",
-  "start": 99.72,
+  "start": 99.71,
   "end": 105.88,
-  "seconds": 6.16,
+  "seconds": 6.17,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
@@ -297,8 +297,8 @@
   "kind": "stock",
   "payload": "official regulation documents with a stamp",
   "start": 122.76,
-  "end": 128.94,
-  "seconds": 6.18,
+  "end": 128.96,
+  "seconds": 6.2,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -311,9 +311,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Where it sits. A rule it must sit here. Whose law reaches it.",
-  "start": 128.94,
-  "end": 133.92,
-  "seconds": 4.98,
+  "start": 128.96,
+  "end": 133.93,
+  "seconds": 4.97,
   "notes": [
    "split: long visual"
   ],
@@ -325,9 +325,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Where it sits. A rule it must sit here. Whose law reaches it.",
-  "start": 133.92,
+  "start": 133.93,
   "end": 138.9,
-  "seconds": 4.98,
+  "seconds": 4.97,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -355,8 +355,8 @@
   "kind": "stock",
   "payload": "legal folder of Gulf regulations",
   "start": 143.1,
-  "end": 147.71,
-  "seconds": 4.61,
+  "end": 147.7,
+  "seconds": 4.6,
   "notes": [
    "absorbed a 2.5s visual shot",
    "split: long visual",
@@ -371,9 +371,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "legal folder of Gulf regulations",
-  "start": 147.71,
-  "end": 152.32,
-  "seconds": 4.61,
+  "start": 147.7,
+  "end": 152.3,
+  "seconds": 4.6,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
@@ -387,8 +387,8 @@
   "mode": "visual",
   "kind": "title",
   "payload": "UAE Federal Law No. 2 of 2019",
-  "start": 152.32,
-  "end": 156.22,
+  "start": 152.3,
+  "end": 156.2,
   "seconds": 3.9,
   "notes": [],
   "asset": "1879ec554d5cf33779475913.mp4",
@@ -399,9 +399,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "hospital medical records system on a monitor",
-  "start": 156.22,
+  "start": 156.2,
   "end": 161.68,
-  "seconds": 5.46,
+  "seconds": 5.48,
   "notes": [
    "no stock result; house network animation",
    "reused from the last render"
@@ -445,8 +445,8 @@
   "kind": "number",
   "payload": "500,000 to 700,000 dirhams | penalty under the UAE health data law",
   "start": 172.62,
-  "end": 179.06,
-  "seconds": 6.44,
+  "end": 178.88,
+  "seconds": 6.26,
   "notes": [],
   "asset": "8d7dcff6edf244b978b4c456.mp4",
   "line": "Breaking that rule carries a penalty of between 500,000 and 700,000 dirhams"
@@ -456,9 +456,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "law firm partners reviewing a decision",
-  "start": 179.06,
-  "end": 187.6,
-  "seconds": 8.54,
+  "start": 178.88,
+  "end": 187.74,
+  "seconds": 8.86,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -471,9 +471,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Exemptions: overseas treatment, research, insurance claims, remote care, patient consent",
-  "start": 187.6,
-  "end": 193.56,
-  "seconds": 5.96,
+  "start": 187.74,
+  "end": 193.74,
+  "seconds": 6.0,
   "notes": [],
   "asset": "ee1ecec9043ca00a573513d9.mp4",
   "line": "These include overseas treatment, research insurance claims, remote care and patient consent"
@@ -483,9 +483,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "medical data backup on a hospital server",
-  "start": 193.56,
-  "end": 197.84,
-  "seconds": 4.28,
+  "start": 193.74,
+  "end": 197.96,
+  "seconds": 4.22,
   "notes": [
    "reused from the last render"
   ],
@@ -497,9 +497,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "bank tower in Dubai",
-  "start": 197.84,
-  "end": 204.46,
-  "seconds": 6.62,
+  "start": 197.96,
+  "end": 204.94,
+  "seconds": 6.98,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -512,9 +512,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "core banking system on a computer screen",
-  "start": 204.46,
-  "end": 209.69,
-  "seconds": 5.23,
+  "start": 204.94,
+  "end": 210.29,
+  "seconds": 5.35,
   "notes": [
    "split: long visual",
    "reused from the last render"
@@ -527,9 +527,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "core banking system on a computer screen",
-  "start": 209.69,
-  "end": 214.92,
-  "seconds": 5.23,
+  "start": 210.29,
+  "end": 215.64,
+  "seconds": 5.35,
   "notes": [
    "split: part 2 of a long visual",
    "reused from the last render"
@@ -542,9 +542,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "bank customer signing a consent form",
-  "start": 214.92,
-  "end": 222.0,
-  "seconds": 7.08,
+  "start": 215.64,
+  "end": 222.76,
+  "seconds": 7.12,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -557,9 +557,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "IT subcontractors working in a bank operations room",
-  "start": 222.0,
-  "end": 225.4,
-  "seconds": 3.4,
+  "start": 222.76,
+  "end": 226.14,
+  "seconds": 3.38,
   "notes": [
    "no stock result; house network animation",
    "reused from the last render"
@@ -572,9 +572,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Doha skyline at dusk",
-  "start": 225.4,
-  "end": 234.2,
-  "seconds": 8.8,
+  "start": 226.14,
+  "end": 234.88,
+  "seconds": 8.74,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -587,9 +587,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "bank data center in Qatar",
-  "start": 234.2,
-  "end": 239.06,
-  "seconds": 4.86,
+  "start": 234.88,
+  "end": 239.57,
+  "seconds": 4.69,
   "notes": [
    "split: long visual",
    "no stock result; house backdrop",
@@ -603,9 +603,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "bank data center in Qatar",
-  "start": 239.06,
-  "end": 243.92,
-  "seconds": 4.86,
+  "start": 239.57,
+  "end": 244.26,
+  "seconds": 4.69,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
@@ -619,9 +619,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Riyadh business district towers",
-  "start": 243.92,
-  "end": 247.1,
-  "seconds": 3.18,
+  "start": 244.26,
+  "end": 247.54,
+  "seconds": 3.28,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -634,9 +634,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "lawyers discussing a data protection law",
-  "start": 247.1,
-  "end": 254.44,
-  "seconds": 7.34,
+  "start": 247.54,
+  "end": 254.78,
+  "seconds": 7.24,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -649,9 +649,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "secure data transfer padlock animation",
-  "start": 254.44,
-  "end": 260.9,
-  "seconds": 6.46,
+  "start": 254.78,
+  "end": 261.36,
+  "seconds": 6.58,
   "notes": [
    "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
    "reused from the last render"
@@ -664,9 +664,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "encrypted data on a laptop screen",
-  "start": 260.9,
-  "end": 266.22,
-  "seconds": 5.32,
+  "start": 261.36,
+  "end": 266.47,
+  "seconds": 5.11,
   "notes": [
    "split: long visual",
    "reused from the last render"
@@ -679,9 +679,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "encrypted data on a laptop screen",
-  "start": 266.22,
-  "end": 271.54,
-  "seconds": 5.32,
+  "start": 266.47,
+  "end": 271.58,
+  "seconds": 5.11,
   "notes": [
    "split: part 2 of a long visual",
    "reused from the last render"
@@ -694,11 +694,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "draft regulation document with tracked changes",
-  "start": 271.54,
-  "end": 279.44,
-  "seconds": 7.9,
+  "start": 271.58,
+  "end": 279.02,
+  "seconds": 7.44,
   "notes": [
-   "absorbed a 1.8s visual shot",
+   "absorbed a 1.5s visual shot",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
@@ -710,9 +710,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Draft Article 23: proposed, not in force",
-  "start": 279.44,
-  "end": 287.6,
-  "seconds": 8.16,
+  "start": 279.02,
+  "end": 287.72,
+  "seconds": 8.7,
   "notes": [],
   "asset": "2056f18c4bd6323645cf37b8.mp4",
   "line": "Draft Article 23 would add an express requirement to store personal data inside the Kingdom while still allowing lawful transfers"
@@ -722,9 +722,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "lawyer highlighting ambiguous wording in a document",
-  "start": 287.6,
-  "end": 295.32,
-  "seconds": 7.72,
+  "start": 287.72,
+  "end": 295.72,
+  "seconds": 8.0,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -737,9 +737,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "unsigned draft document on a desk",
-  "start": 295.32,
-  "end": 298.6,
-  "seconds": 3.28,
+  "start": 295.72,
+  "end": 299.14,
+  "seconds": 3.42,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -752,9 +752,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Storage is not processing",
-  "start": 298.6,
-  "end": 304.62,
-  "seconds": 6.02,
+  "start": 299.14,
+  "end": 304.44,
+  "seconds": 5.3,
   "notes": [],
   "asset": "e9946dc834ee71ec2d52949a.mp4",
   "line": "Now the core idea Where data sits, and where the model works on it, are two different questions"
@@ -764,12 +764,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "AI chatbot generating an answer on a laptop",
-  "start": 304.62,
-  "end": 308.48,
-  "seconds": 3.86,
+  "start": 304.44,
+  "end": 309.54,
+  "seconds": 5.1,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
   "asset": "e64eff67d13249b6194ffe7c.mp4",
   "line": "Inference is the moment an AI model reads your request and produces an answer"
@@ -779,9 +778,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU chips on a server board, close-up",
-  "start": 308.48,
-  "end": 312.49,
-  "seconds": 4.01,
+  "start": 309.54,
+  "end": 313.52,
+  "seconds": 3.98,
   "notes": [
    "reused from the last render"
   ],
@@ -793,8 +792,8 @@
   "mode": "visual",
   "kind": "source",
   "payload": "4f6cdbf892",
-  "start": 312.49,
-  "end": 315.49,
+  "start": 313.52,
+  "end": 316.52,
   "seconds": 3.0,
   "notes": [],
   "asset": "7f10fe2509388889e09810d3.mp4",
@@ -805,9 +804,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "hard drives in a storage array, close-up",
-  "start": 315.49,
-  "end": 322.24,
-  "seconds": 6.75,
+  "start": 316.52,
+  "end": 323.28,
+  "seconds": 6.76,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -820,9 +819,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU servers processing in a data center",
-  "start": 322.24,
-  "end": 327.64,
-  "seconds": 5.4,
+  "start": 323.28,
+  "end": 328.94,
+  "seconds": 5.66,
   "notes": [
    "no stock result; our own library clip «three data centers linked by bridges of light»",
    "reused from the last render"
@@ -835,9 +834,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Residency: where it is stored",
-  "start": 327.64,
-  "end": 333.16,
-  "seconds": 5.52,
+  "start": 328.94,
+  "end": 335.2,
+  "seconds": 6.26,
   "notes": [],
   "asset": "c8fbe7c32ed0a7a3eb88874f.mp4",
   "line": "Think of a bank safe-deposit box Your documents sit in a vault in Dubai That is residency"
@@ -847,11 +846,11 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Inference: where it is read",
-  "start": 333.16,
-  "end": 341.96,
-  "seconds": 8.8,
+  "start": 335.2,
+  "end": 344.08,
+  "seconds": 8.88,
   "notes": [
-   "absorbed a 2.0s visual shot"
+   "absorbed a 2.3s visual shot"
   ],
   "asset": "67fffd5dbdd2330163bf175f.mp4",
   "line": "But suppose every time you want one read, a courier takes it to an office abroad, opens it, and brings back a summary Your documents still crossed the border"
@@ -861,9 +860,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "server hall with storage and GPU racks side by side",
-  "start": 341.96,
-  "end": 346.54,
-  "seconds": 4.58,
+  "start": 344.08,
+  "end": 348.28,
+  "seconds": 4.2,
   "notes": [
    "no stock result; our own library clip «server hall with one dark row of racks»",
    "reused from the last render"
@@ -876,9 +875,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "The small print",
-  "start": 346.54,
-  "end": 352.26,
-  "seconds": 5.72,
+  "start": 348.28,
+  "end": 354.18,
+  "seconds": 5.9,
   "notes": [],
   "asset": "45fb132af4e43b91a3b3a53a.mp4",
   "line": "Even then, the courier's address label may be printed abroad That label is the small print"
@@ -888,9 +887,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "uploading a PDF to an AI tool on a laptop",
-  "start": 352.26,
-  "end": 358.58,
-  "seconds": 6.32,
+  "start": 354.18,
+  "end": 359.78,
+  "seconds": 5.6,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -903,13 +902,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "login and billing screens on a laptop",
-  "start": 358.58,
-  "end": 364.44,
-  "seconds": 5.86,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "ffb33eeb563635144b7ec491.mp4",
+  "start": 359.78,
+  "end": 366.72,
+  "seconds": 6.94,
+  "notes": [],
+  "asset": "shot_062_stock.mp4",
   "line": "These include pulling text out of uploaded PDFs, routing requests, logins, analytics and billing"
  },
  {
@@ -917,9 +914,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "apps connecting to a cloud service animation",
-  "start": 364.44,
-  "end": 368.92,
-  "seconds": 4.48,
+  "start": 366.72,
+  "end": 371.58,
+  "seconds": 4.86,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -932,9 +929,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "three | ChatGPT Enterprise inference-residency regions",
-  "start": 368.92,
-  "end": 373.77,
-  "seconds": 4.85,
+  "start": 371.58,
+  "end": 376.49,
+  "seconds": 4.91,
   "notes": [
    "split: long visual"
   ],
@@ -946,9 +943,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "three | ChatGPT Enterprise inference-residency regions",
-  "start": 373.77,
-  "end": 378.62,
-  "seconds": 4.85,
+  "start": 376.49,
+  "end": 381.4,
+  "seconds": 4.91,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -960,9 +957,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai skyline aerial at night",
-  "start": 378.62,
-  "end": 382.56,
-  "seconds": 3.94,
+  "start": 381.4,
+  "end": 385.3,
+  "seconds": 3.9,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -975,9 +972,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "buying software through an online store on a laptop",
-  "start": 382.56,
-  "end": 389.4,
-  "seconds": 6.84,
+  "start": 385.3,
+  "end": 392.98,
+  "seconds": 7.68,
   "notes": [
    "reused from the last render"
   ],
@@ -989,9 +986,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "326db74238",
-  "start": 389.4,
-  "end": 397.62,
-  "seconds": 8.22,
+  "start": 392.98,
+  "end": 401.24,
+  "seconds": 8.26,
   "notes": [],
   "asset": "307b042ed01f8bc5c8cae38a.mp4",
   "line": "OpenAI's developer documentation puts it in one sentence: \"Support for regional storage does not imply support for regional processing.\""
@@ -1001,9 +998,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai bank headquarters exterior",
-  "start": 397.62,
-  "end": 405.81,
-  "seconds": 8.19,
+  "start": 401.24,
+  "end": 409.0,
+  "seconds": 7.76,
   "notes": [
    "split: long visual",
    "no stock result; house backdrop",
@@ -1017,9 +1014,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai bank headquarters exterior",
-  "start": 405.81,
-  "end": 414.0,
-  "seconds": 8.19,
+  "start": 409.0,
+  "end": 416.76,
+  "seconds": 7.76,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
@@ -1033,9 +1030,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "ebc2c209e9",
-  "start": 414.0,
-  "end": 419.29,
-  "seconds": 5.29,
+  "start": 416.76,
+  "end": 422.06,
+  "seconds": 5.3,
   "notes": [
    "split: long visual"
   ],
@@ -1047,9 +1044,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "ebc2c209e9",
-  "start": 419.29,
-  "end": 424.58,
-  "seconds": 5.29,
+  "start": 422.06,
+  "end": 427.36,
+  "seconds": 5.3,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -1061,53 +1058,70 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Abu Dhabi data center exterior",
-  "start": 424.58,
-  "end": 431.96,
-  "seconds": 7.38,
+  "start": 427.36,
+  "end": 432.48,
+  "seconds": 5.12,
   "notes": [
+   "split: long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "c5cd7654f925e0b37ffd3dc4.mp4",
-  "line": "It says the data is stored and processed in the UAE \"under normal operations\" Our sources do not confirm that it has gone live"
+  "line": "It says the data is stored and processed in the UAE \"under normal operations\""
  },
  {
   "n": 75,
   "mode": "visual",
-  "kind": "source",
-  "payload": "4376c0b511",
-  "start": 431.96,
-  "end": 437.81,
-  "seconds": 5.85,
+  "kind": "stock",
+  "payload": "Abu Dhabi data center exterior",
+  "start": 432.48,
+  "end": 437.6,
+  "seconds": 5.12,
   "notes": [
-   "absorbed a 2.6s visual shot",
-   "split: long visual"
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
-  "asset": "0a9cc6f2685a87008707af7d.mp4",
-  "line": "Other vendors use different switches Anthropic, the company behind the Claude models"
+  "asset": "c5cd7654f925e0b37ffd3dc4.mp4",
+  "line": "As of December 2026, we found no Microsoft confirmation that it is live"
  },
  {
   "n": 76,
   "mode": "visual",
   "kind": "source",
   "payload": "4376c0b511",
-  "start": 437.81,
-  "end": 443.66,
-  "seconds": 5.85,
+  "start": 437.6,
+  "end": 443.67,
+  "seconds": 6.07,
   "notes": [
-   "split: part 2 of a long visual"
+   "absorbed a 2.8s visual shot",
+   "split: long visual"
   ],
   "asset": "0a9cc6f2685a87008707af7d.mp4",
-  "line": "offers an inference setting of United States only, or global Global can run in any available geography"
+  "line": "Other vendors use different switches Anthropic, the company behind the Claude models offers an inference setting of United States"
  },
  {
   "n": 77,
   "mode": "visual",
+  "kind": "source",
+  "payload": "4376c0b511",
+  "start": 443.67,
+  "end": 449.74,
+  "seconds": 6.07,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0a9cc6f2685a87008707af7d.mp4",
+  "line": "only, or global Global can run in any available geography"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
   "kind": "stock",
   "payload": "developer calling an API from code on a laptop",
-  "start": 443.66,
-  "end": 451.64,
-  "seconds": 7.98,
+  "start": 449.74,
+  "end": 456.78,
+  "seconds": 7.04,
   "notes": [
    "reused from the last render"
   ],
@@ -1115,52 +1129,39 @@
   "line": "Google Cloud says a request to a global endpoint the web address your software calls, may be processed anywhere in the world"
  },
  {
-  "n": 78,
+  "n": 79,
   "mode": "visual",
   "kind": "title",
   "payload": "No Gulf processing option listed",
-  "start": 451.64,
-  "end": 457.92,
-  "seconds": 6.28,
+  "start": 456.78,
+  "end": 463.46,
+  "seconds": 6.68,
   "notes": [],
   "asset": "285b2173cc8b7735adc40c31.mp4",
   "line": "As of November 2026, neither company's processing documentation that we read lists a Gulf option"
  },
  {
-  "n": 79,
+  "n": 80,
   "mode": "visual",
   "kind": "title",
   "payload": "What exists, and what is only announced",
-  "start": 457.92,
-  "end": 462.82,
-  "seconds": 4.9,
-  "notes": [],
-  "asset": "876c5f0f6a060be145aa9498.mp4",
-  "line": "Next, a short timeline, so you know what exists and what is only announced"
- },
- {
-  "n": 80,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "aerial view of a data center campus",
-  "start": 462.82,
-  "end": 465.88,
-  "seconds": 3.06,
+  "start": 463.46,
+  "end": 471.36,
+  "seconds": 7.9,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "absorbed a 2.9s visual shot"
   ],
-  "asset": "79565850053bb32939c96fee.mp4",
-  "line": "A cloud region is a cluster of data centres in one area"
+  "asset": "876c5f0f6a060be145aa9498.mp4",
+  "line": "Next, a short timeline, so you know what exists and what is only announced A cloud region is a cluster of data centres in one area"
  },
  {
   "n": 81,
   "mode": "visual",
   "kind": "stock",
   "payload": "separate data center buildings on a campus",
-  "start": 465.88,
-  "end": 468.9,
-  "seconds": 3.02,
+  "start": 471.36,
+  "end": 474.76,
+  "seconds": 3.4,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1173,9 +1174,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "2bb2e061a6",
-  "start": 468.9,
-  "end": 473.2,
-  "seconds": 4.3,
+  "start": 474.76,
+  "end": 479.3,
+  "seconds": 4.54,
   "notes": [],
   "asset": "1c65815ef51bd6553121904e.mp4",
   "line": "Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019"
@@ -1185,9 +1186,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "ee2a1d5ce4",
-  "start": 473.2,
-  "end": 477.66,
-  "seconds": 4.46,
+  "start": 479.3,
+  "end": 484.12,
+  "seconds": 4.82,
   "notes": [],
   "asset": "53c2185c5d53a069b3196a0d.mp4",
   "line": "AWS, Amazon's cloud arm, launched its Bahrain region the same year"
@@ -1197,9 +1198,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "e715317f19",
-  "start": 477.66,
-  "end": 484.52,
-  "seconds": 6.86,
+  "start": 484.12,
+  "end": 490.47,
+  "seconds": 6.35,
   "notes": [],
   "asset": "3536f4c15bb59682ccdecd9b.mp4",
   "line": "In August 2022, AWS added a UAE region and Microsoft opened one in Qatar"
@@ -1209,9 +1210,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "be0ecfec85",
-  "start": 484.52,
-  "end": 493.08,
-  "seconds": 8.56,
+  "start": 490.47,
+  "end": 499.3,
+  "seconds": 8.83,
   "notes": [],
   "asset": "1f0783d6e37cdad54d3015e8.mp4",
   "line": "DatacenterDynamics, a trade publication, reports Google launched regions in Doha and in Dammam Saudi Arabia, in 2023"
@@ -1221,9 +1222,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "four | Oracle cloud regions in the Gulf",
-  "start": 493.08,
-  "end": 498.38,
-  "seconds": 5.3,
+  "start": 499.3,
+  "end": 504.82,
+  "seconds": 5.52,
   "notes": [],
   "asset": "503336e5361997eca578baff.mp4",
   "line": "Oracle lists four Gulf regions: Riyadh, Jeddah Abu Dhabi and Dubai"
@@ -1233,75 +1234,88 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "IT manager comparing cloud regions on a laptop",
-  "start": 498.38,
-  "end": 504.22,
-  "seconds": 5.84,
+  "start": 504.82,
+  "end": 508.86,
+  "seconds": 4.04,
   "notes": [
-   "absorbed a 2.4s visual shot",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "ab8e8a9c563843f04b376a89.mp4",
-  "line": "So a Gulf buyer already has several choices of where data is stored Where the AI itself runs is the harder question"
+  "line": "So a Gulf buyer already has several choices of where data is stored"
  },
  {
   "n": 88,
   "mode": "visual",
-  "kind": "source",
-  "payload": "2e3409a71d",
-  "start": 504.22,
-  "end": 509.42,
-  "seconds": 5.2,
-  "notes": [],
-  "asset": "e552cd963537b7b7233acf71.mp4",
-  "line": "Microsoft and AWS each announced a Saudi region for late 2026"
+  "kind": "stock",
+  "payload": "AI processing chips in a server rack",
+  "start": 508.86,
+  "end": 511.86,
+  "seconds": 3.0,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "92ce6a6817751364379ab5ca.mp4",
+  "line": "Where the AI itself runs is the harder question"
  },
  {
   "n": 89,
   "mode": "visual",
   "kind": "source",
-  "payload": "16da9041dc",
-  "start": 509.42,
-  "end": 514.76,
-  "seconds": 5.34,
-  "notes": [
-   "absorbed a 2.6s visual shot"
-  ],
-  "asset": "c5b207138861ac44a100f33c.mp4",
-  "line": "Our sources do not confirm either launch Regional companies offer in-country AI too"
+  "payload": "2e3409a71d",
+  "start": 511.86,
+  "end": 518.52,
+  "seconds": 6.66,
+  "notes": [],
+  "asset": "e552cd963537b7b7233acf71.mp4",
+  "line": "Microsoft said its Saudi region would open in November 2026; AWS said its own was on track for December"
  },
  {
   "n": 90,
   "mode": "visual",
   "kind": "source",
-  "payload": "9324e6f7b3",
-  "start": 514.76,
-  "end": 519.92,
-  "seconds": 5.16,
-  "notes": [],
-  "asset": "c31922b144dbca21aafa9272.mp4",
-  "line": "HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund"
+  "payload": "16da9041dc",
+  "start": 518.52,
+  "end": 525.62,
+  "seconds": 7.1,
+  "notes": [
+   "absorbed a 2.4s visual shot"
+  ],
+  "asset": "c5b207138861ac44a100f33c.mp4",
+  "line": "As of early December, we found no official confirmation that either is open Regional companies offer in-country AI too"
  },
  {
   "n": 91,
   "mode": "visual",
   "kind": "source",
+  "payload": "9324e6f7b3",
+  "start": 525.62,
+  "end": 530.8,
+  "seconds": 5.18,
+  "notes": [],
+  "asset": "c31922b144dbca21aafa9272.mp4",
+  "line": "HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "source",
   "payload": "307f5b4d1e",
-  "start": 519.92,
-  "end": 528.28,
-  "seconds": 8.36,
+  "start": 530.8,
+  "end": 539.52,
+  "seconds": 8.72,
   "notes": [],
   "asset": "0146c79e050c67684e2d0940.mp4",
   "line": "In August 2025, HUMAIN and its partner Groq announced OpenAI's openly released models running in HUMAIN's data centres in Saudi Arabia"
  },
  {
-  "n": 92,
+  "n": 93,
   "mode": "visual",
   "kind": "stock",
   "payload": "software engineer integrating an AI model in code",
-  "start": 528.28,
-  "end": 532.56,
-  "seconds": 4.28,
+  "start": 539.52,
+  "end": 543.77,
+  "seconds": 4.25,
   "notes": [
    "reused from the last render"
   ],
@@ -1309,37 +1323,37 @@
   "line": "These are models a company calls from its own software, not ChatGPT"
  },
  {
-  "n": 93,
+  "n": 94,
   "mode": "visual",
   "kind": "source",
   "payload": "d0dacff017",
-  "start": 532.56,
-  "end": 537.12,
-  "seconds": 4.56,
+  "start": 543.77,
+  "end": 548.42,
+  "seconds": 4.65,
   "notes": [],
   "asset": "6f72effa5d050451c220d331.mp4",
   "line": "Core42 is G42's cloud and AI company, based in Abu Dhabi"
  },
  {
-  "n": 94,
+  "n": 95,
   "mode": "visual",
   "kind": "source",
   "payload": "bcf1259476",
-  "start": 537.12,
-  "end": 544.7,
-  "seconds": 7.58,
+  "start": 548.42,
+  "end": 556.1,
+  "seconds": 7.68,
   "notes": [],
   "asset": "ea308aaf74367fd8da800868.mp4",
   "line": "In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud"
  },
  {
-  "n": 95,
+  "n": 96,
   "mode": "visual",
   "kind": "stock",
   "payload": "bank operations staff working on computers",
-  "start": 544.7,
-  "end": 550.26,
-  "seconds": 5.56,
+  "start": 556.1,
+  "end": 561.48,
+  "seconds": 5.38,
   "notes": [
    "reused from the last render"
   ],
@@ -1347,25 +1361,25 @@
   "line": "It is meant for licensed financial institutions Our sources do not confirm that it is live"
  },
  {
-  "n": 96,
+  "n": 97,
   "mode": "visual",
   "kind": "title",
   "payload": "Where is it stored? Where does it run?",
-  "start": 550.26,
-  "end": 557.54,
-  "seconds": 7.28,
+  "start": 561.48,
+  "end": 568.2,
+  "seconds": 6.72,
   "notes": [],
   "asset": "562e8188a3975fe4e2a4ee8e.mp4",
   "line": "So the same two questions apply as with the US vendors Where is the data stored? And where does the model actually run?"
  },
  {
-  "n": 97,
+  "n": 98,
   "mode": "visual",
   "kind": "stock",
   "payload": "procurement team questioning a vendor in a meeting",
-  "start": 557.54,
-  "end": 561.98,
-  "seconds": 4.44,
+  "start": 568.2,
+  "end": 572.88,
+  "seconds": 4.68,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1374,73 +1388,73 @@
   "line": "Finally, what to ask a vendor, and why in-country is not the same as safe"
  },
  {
-  "n": 98,
+  "n": 99,
   "mode": "visual",
   "kind": "title",
   "payload": "1. Where is it stored, including backups?",
-  "start": 561.98,
-  "end": 566.82,
-  "seconds": 4.84,
+  "start": 572.88,
+  "end": 577.18,
+  "seconds": 4.3,
   "notes": [],
   "asset": "e4ed9056ed12eefae185e70c.mp4",
   "line": "One: where is my data stored at rest, including backups?"
  },
  {
-  "n": 99,
+  "n": 100,
   "mode": "visual",
   "kind": "title",
   "payload": "2. Where does inference run, on which models?",
-  "start": 566.82,
-  "end": 570.62,
-  "seconds": 3.8,
+  "start": 577.18,
+  "end": 580.72,
+  "seconds": 3.54,
   "notes": [],
   "asset": "5c209a81e309372b2ada9fac.mp4",
   "line": "Two: where does inference run, and on which models?"
  },
  {
-  "n": 100,
+  "n": 101,
   "mode": "visual",
   "kind": "title",
   "payload": "3. Which steps still run abroad?",
-  "start": 570.62,
-  "end": 573.82,
-  "seconds": 3.2,
+  "start": 580.72,
+  "end": 583.72,
+  "seconds": 3.0,
   "notes": [],
   "asset": "b42233fb9c487d8c677dc599.mp4",
   "line": "Three: which steps still run outside the country?"
  },
  {
-  "n": 101,
+  "n": 102,
   "mode": "visual",
   "kind": "title",
   "payload": "4. Does a marketplace change it?",
-  "start": 573.82,
-  "end": 577.66,
-  "seconds": 3.84,
+  "start": 583.72,
+  "end": 587.12,
+  "seconds": 3.4,
   "notes": [],
   "asset": "97b1da40b27f5787a8e46484.mp4",
   "line": "Four: does the answer change if I buy through a marketplace?"
  },
  {
-  "n": 102,
+  "n": 103,
   "mode": "visual",
   "kind": "title",
   "payload": "5. If the site goes down, where is the copy?",
-  "start": 577.66,
-  "end": 583.92,
-  "seconds": 6.26,
+  "start": 587.12,
+  "end": 593.4,
+  "seconds": 6.28,
   "notes": [],
   "asset": "6de9faa7973d9ca305f96b80.mp4",
   "line": "Five: if the in-country site goes down, where is the copy, and do our rules allow it there?"
  },
  {
-  "n": 103,
+  "n": 104,
   "mode": "visual",
   "kind": "source",
   "payload": "d7889cd553",
-  "start": 583.92,
-  "end": 589.0,
-  "seconds": 5.08,
+  "start": 593.4,
+  "end": 598.22,
+  "seconds": 4.82,
   "notes": [
    "split: long visual"
   ],
@@ -1448,13 +1462,13 @@
   "line": "Here is why the fifth matters On the first of March 2026, AWS said a UAE"
  },
  {
-  "n": 104,
+  "n": 105,
   "mode": "visual",
   "kind": "source",
   "payload": "d7889cd553",
-  "start": 589.0,
-  "end": 594.08,
-  "seconds": 5.08,
+  "start": 598.22,
+  "end": 603.04,
+  "seconds": 4.82,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -1462,64 +1476,63 @@
   "line": "availability zone was impacted by objects that struck the data centre"
  },
  {
-  "n": 105,
+  "n": 106,
   "mode": "visual",
-  "kind": "source",
-  "payload": "d7c53a0530",
-  "start": 594.08,
-  "end": 599.02,
-  "seconds": 4.94,
+  "kind": "title",
+  "payload": "AWS: two UAE facilities struck by drones",
+  "start": 603.04,
+  "end": 607.5,
+  "seconds": 4.46,
   "notes": [],
-  "asset": "69bc6ea307aecb74b0848bb5.mp4",
+  "asset": "9c509d0e59ce2c73b980078b.mp4",
   "line": "AWS later said two UAE facilities were directly struck by drones"
  },
  {
-  "n": 106,
+  "n": 107,
   "mode": "visual",
   "kind": "number",
   "payload": "two of three | UAE availability zones impaired",
-  "start": 599.02,
-  "end": 605.88,
-  "seconds": 6.86,
+  "start": 607.5,
+  "end": 614.46,
+  "seconds": 6.96,
   "notes": [],
   "asset": "3876db67bf6ccc3102a234c4.mp4",
   "line": "With two of its three UAE zones impaired, even storage built to survive losing one zone saw high failure rates"
  },
  {
-  "n": 107,
+  "n": 108,
   "mode": "visual",
   "kind": "stock",
   "payload": "IT team backing up servers to another region",
-  "start": 605.88,
-  "end": 611.08,
-  "seconds": 5.2,
+  "start": 614.46,
+  "end": 620.98,
+  "seconds": 6.52,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
   "asset": "fbe85700013c3d4f2107824a.mp4",
   "line": "AWS advised customers to back up data and consider moving workloads to other regions"
  },
  {
-  "n": 108,
+  "n": 109,
   "mode": "visual",
-  "kind": "source",
-  "payload": "a245cf65a8",
-  "start": 611.08,
-  "end": 619.04,
-  "seconds": 7.96,
+  "kind": "title",
+  "payload": "AWS, September 2026: some data could not be restored",
+  "start": 620.98,
+  "end": 629.12,
+  "seconds": 8.14,
   "notes": [],
-  "asset": "cb349046723bf0443f89adfd.mp4",
+  "asset": "36975b19e9f8dbe2739a091c.mp4",
   "line": "In September 2026, it said it could not restore data held only in one UAE zone, or only in its Bahrain region"
  },
  {
-  "n": 109,
+  "n": 110,
   "mode": "visual",
   "kind": "stock",
   "payload": "engineers restoring servers in a data center",
-  "start": 619.04,
-  "end": 623.24,
-  "seconds": 4.2,
+  "start": 629.12,
+  "end": 632.76,
+  "seconds": 3.64,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1528,39 +1541,39 @@
   "line": "AWS says a Bahrain update is due in early 2027"
  },
  {
-  "n": 110,
+  "n": 111,
   "mode": "visual",
   "kind": "title",
   "payload": "Store in the UAE, or move to other regions?",
-  "start": 623.24,
-  "end": 631.16,
-  "seconds": 7.92,
+  "start": 632.76,
+  "end": 640.88,
+  "seconds": 8.12,
   "notes": [
-   "absorbed a 2.1s visual shot"
+   "absorbed a 2.0s visual shot"
   ],
   "asset": "a37552d85c3520939ab35242.mp4",
   "line": "Now set that beside the bank rule: store in the UAE And beside the advice: move to other regions They can pull in opposite directions"
  },
  {
-  "n": 111,
+  "n": 112,
   "mode": "visual",
   "kind": "title",
   "payload": "Personal view",
-  "start": 631.16,
-  "end": 634.16,
+  "start": 640.88,
+  "end": 643.88,
   "seconds": 3.0,
   "notes": [],
   "asset": "13e32d64acefcc92032f88f9.mp4",
   "line": "This next part is my personal view"
  },
  {
-  "n": 112,
+  "n": 113,
   "mode": "visual",
   "kind": "stock",
   "payload": "modern data center opening in the Gulf",
-  "start": 634.16,
-  "end": 641.18,
-  "seconds": 7.02,
+  "start": 643.88,
+  "end": 651.44,
+  "seconds": 7.56,
   "notes": [
    "reused from the last render"
   ],
@@ -1568,13 +1581,13 @@
   "line": "I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country"
  },
  {
-  "n": 113,
+  "n": 114,
   "mode": "visual",
   "kind": "stock",
   "payload": "client writing questions on a vendor questionnaire",
-  "start": 641.18,
-  "end": 646.54,
-  "seconds": 5.36,
+  "start": 651.44,
+  "end": 656.58,
+  "seconds": 5.14,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1583,13 +1596,13 @@
   "line": "When I was selling, many clients asked in writing where the servers sit and what happens to the data"
  },
  {
-  "n": 114,
+  "n": 115,
   "mode": "visual",
   "kind": "stock",
   "payload": "data encryption padlock on a server screen",
-  "start": 646.54,
-  "end": 652.32,
-  "seconds": 5.78,
+  "start": 656.58,
+  "end": 662.56,
+  "seconds": 5.98,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1598,13 +1611,13 @@
   "line": "They asked where the data is stored, where it is processed, and how it is secured and encrypted"
  },
  {
-  "n": 115,
+  "n": 116,
   "mode": "visual",
   "kind": "stock",
   "payload": "AI model running on remote servers animation",
-  "start": 652.32,
-  "end": 657.16,
-  "seconds": 4.84,
+  "start": 662.56,
+  "end": 667.38,
+  "seconds": 4.82,
   "notes": [
    "no stock result; our own library clip «glowing sphere of connections, AI model»",
    "reused from the last render"
@@ -1613,13 +1626,13 @@
   "line": "With AI, those questions matter even more because the model may run somewhere else"
  },
  {
-  "n": 116,
+  "n": 117,
   "mode": "visual",
   "kind": "stock",
   "payload": "written vendor answers in a binder",
-  "start": 657.16,
-  "end": 664.3,
-  "seconds": 7.14,
+  "start": 667.38,
+  "end": 674.46,
+  "seconds": 7.08,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1628,13 +1641,13 @@
   "line": "Here is something practical A useful habit is to get those five answers in writing, model by model and feature by feature"
  },
  {
-  "n": 117,
+  "n": 118,
   "mode": "visual",
   "kind": "stock",
   "payload": "compliance officer and IT engineer reviewing a document together",
-  "start": 664.3,
-  "end": 667.68,
-  "seconds": 3.38,
+  "start": 674.46,
+  "end": 677.72,
+  "seconds": 3.26,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1643,13 +1656,13 @@
   "line": "And to read them with compliance and IT in the same room"
  },
  {
-  "n": 118,
+  "n": 119,
   "mode": "visual",
   "kind": "stock",
   "payload": "two colleagues reading the same report",
-  "start": 667.68,
-  "end": 674.14,
-  "seconds": 6.46,
+  "start": 677.72,
+  "end": 684.16,
+  "seconds": 6.44,
   "notes": [
    "absorbed a 2.7s visual shot",
    "no stock result; house backdrop",
@@ -1659,49 +1672,49 @@
   "line": "Those two teams often read the same document and hear different things What goes into a contract is a question for your lawyer"
  },
  {
-  "n": 119,
+  "n": 120,
   "mode": "visual",
   "kind": "title",
   "payload": "Could you show them the page?",
-  "start": 674.14,
-  "end": 681.44,
-  "seconds": 7.3,
+  "start": 684.16,
+  "end": 691.26,
+  "seconds": 7.1,
   "notes": [],
   "asset": "834683a45441c72f5ff30d10.mp4",
   "line": "So my question to you is this If your regulator asked where the model ran not just where the data sits, could you show them the page?"
  },
  {
-  "n": 120,
+  "n": 121,
   "mode": "visual",
   "kind": "title",
   "payload": "Three things to remember",
-  "start": 681.44,
-  "end": 684.44,
+  "start": 691.26,
+  "end": 694.26,
   "seconds": 3.0,
   "notes": [],
   "asset": "454ebd3426b50bfac258f24a.mp4",
   "line": "Three things to remember"
  },
  {
-  "n": 121,
+  "n": 122,
   "mode": "visual",
   "kind": "title",
   "payload": "1. Residency, localisation, sovereignty differ",
-  "start": 684.44,
-  "end": 687.44,
+  "start": 694.26,
+  "end": 697.26,
   "seconds": 3.0,
   "notes": [],
   "asset": "01a415a53afdd376824c6389.mp4",
   "line": "First, residency, localisation and sovereignty are different"
  },
  {
-  "n": 122,
+  "n": 123,
   "mode": "visual",
   "kind": "stock",
   "payload": "server racks inside a national data center",
-  "start": 687.44,
-  "end": 692.22,
-  "seconds": 4.78,
+  "start": 697.26,
+  "end": 701.94,
+  "seconds": 4.68,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1710,87 +1723,87 @@
   "line": "Where data sits, a rule that it must sit there and whose law reaches it"
  },
  {
-  "n": 123,
+  "n": 124,
   "mode": "visual",
   "kind": "title",
   "payload": "2. Storage is not processing",
-  "start": 692.22,
-  "end": 695.22,
+  "start": 701.94,
+  "end": 704.94,
   "seconds": 3.0,
   "notes": [],
   "asset": "4449790712a7411384337d73.mp4",
   "line": "Second, storage is not processing"
  },
  {
-  "n": 124,
+  "n": 125,
   "mode": "visual",
   "kind": "stock",
   "payload": "buyer questioning a cloud vendor across a table",
-  "start": 695.22,
-  "end": 699.48,
-  "seconds": 4.26,
+  "start": 704.94,
+  "end": 708.8,
+  "seconds": 3.86,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "cf37d6f4a0de806e4b317c00.mp4",
-  "line": "Ask every vendor two questions: where does it sit, and where does it run?"
- },
- {
-  "n": 125,
-  "mode": "visual",
-  "kind": "title",
-  "payload": "3. In-country is not resilient by itself",
-  "start": 699.48,
-  "end": 702.9,
-  "seconds": 3.42,
-  "notes": [],
-  "asset": "ad59a98838cd801dfe4812f5.mp4",
-  "line": "Third, in-country is not the same as resilient"
+  "line": "Two questions follow for any vendor: where does it sit, and where does it run?"
  },
  {
   "n": 126,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "backup servers in a second data center",
-  "start": 702.9,
-  "end": 708.18,
-  "seconds": 5.28,
-  "notes": [
-   "split: long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "d104ce8f74ddbeaaad7c98dc.mp4",
-  "line": "Ask how many separate sites hold your data in the country, and where the backup lives"
+  "kind": "title",
+  "payload": "3. In-country is not resilient by itself",
+  "start": 708.8,
+  "end": 711.8,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "ad59a98838cd801dfe4812f5.mp4",
+  "line": "Third, in-country is not the same as resilient"
  },
  {
   "n": 127,
   "mode": "visual",
   "kind": "stock",
   "payload": "backup servers in a second data center",
-  "start": 708.18,
-  "end": 713.46,
-  "seconds": 5.28,
+  "start": 711.8,
+  "end": 717.91,
+  "seconds": 6.11,
   "notes": [
-   "split: part 2 of a long visual",
+   "split: long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "d104ce8f74ddbeaaad7c98dc.mp4",
-  "line": "And again, this is not legal advice Read the current official text, and ask a qualified lawyer"
+  "line": "The AWS outage shows what else matters: how many separate sites hold the data, and where the backup lives"
  },
  {
   "n": 128,
   "mode": "visual",
+  "kind": "stock",
+  "payload": "backup servers in a second data center",
+  "start": 717.91,
+  "end": 724.28,
+  "seconds": 6.37,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "d104ce8f74ddbeaaad7c98dc.mp4",
+  "line": "And again, this is not legal advice The current official text and a qualified lawyer have the final word"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
-  "start": 713.46,
-  "end": 727.6,
-  "seconds": 14.14,
+  "start": 724.28,
+  "end": 739.37,
+  "seconds": 15.09,
   "notes": [
    "voice-first: no face here",
-   "house shot; house backdrop"
+   "house shot; house backdrop",
+   "reused from the last render"
   ],
   "asset": "a57bd17478b21fdf1f41dd55.mp4",
   "line": "Next in «AI for Decision-Makers»: how to write a company AI policy, so your teams know what they can use, and how If this helped, please like the video, then subscribe, and tell me in the comments which question your vendor found hardest to answer"

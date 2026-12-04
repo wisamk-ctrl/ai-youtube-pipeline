@@ -5,22 +5,28 @@
     "end": 166.83,
     "file": "short_01.mp4",
     "episode_start": 143.25,
-    "hook": ""
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Storage is not processing",
-    "start": 298.39,
-    "end": 327.59,
+    "start": 298.91,
+    "end": 328.89,
     "file": "short_02.mp4",
-    "episode_start": 303.39,
-    "hook": ""
+    "episode_start": 303.91,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "What is actually in the region",
-    "start": 457.53,
-    "end": 484.47,
+    "start": 463.18,
+    "end": 490.42,
     "file": "short_03.mp4",
-    "episode_start": 462.53,
-    "hook": ""
+    "episode_start": 468.18,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]

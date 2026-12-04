@@ -258,7 +258,7 @@ A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based 
 [Visual: source ebc2c209e9]
 Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause]
 [Visual: stock Abu Dhabi data center exterior]
-It says the data is stored and processed in the UAE "under normal operations". Our sources do not confirm that it has gone live.
+It says the data is stored and processed in the UAE "under normal operations". As of December 2026, we found no Microsoft confirmation that it is live.
 
 [Visual: source 4376c0b511]
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
@@ -285,7 +285,7 @@ A cloud region is a cluster of data centres in one area.
 [Visual: stock separate data center buildings on a campus]
 An availability zone is a separate site inside it.
 
-[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026]
+[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026, not confirmed open]
 
 [Visual: source 2bb2e061a6]
 Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019.
@@ -310,9 +310,9 @@ Where the AI itself runs is the harder question.
 [Pause]
 
 [Visual: source 2e3409a71d]
-Microsoft and AWS each announced a Saudi region for late 2026.
+Microsoft said its Saudi region would open in November 2026; AWS said its own was on track for December.
 [Visual: source 16da9041dc]
-Our sources do not confirm either launch.
+As of early December, we found no official confirmation that either is open.
 
 [Pause]
 
@@ -368,7 +368,7 @@ Five: if the in-country site goes down, where is the copy, and do our rules allo
 
 [Visual: source d7889cd553]
 Here is why the fifth matters. On the first of March 2026, AWS said a UAE availability zone was impacted by objects that struck the data centre.
-[Visual: source d7c53a0530]
+[Visual: title AWS: two UAE facilities struck by drones]
 AWS later said two UAE facilities were directly struck by drones.
 [Visual: number two of three | UAE availability zones impaired]
 With two of its three UAE zones impaired, even storage built to survive losing one zone saw high failure rates.
@@ -379,7 +379,7 @@ With two of its three UAE zones impaired, even storage built to survive losing o
 
 [Visual: stock IT team backing up servers to another region]
 AWS advised customers to back up data and consider moving workloads to other regions.
-[Visual: source a245cf65a8]
+[Visual: title AWS, September 2026: some data could not be restored]
 In September 2026, it said it could not restore data held only in one UAE zone, or only in its Bahrain region.
 [Visual: stock engineers restoring servers in a data center]
 AWS says a Bahrain update is due in early 2027.
@@ -440,18 +440,18 @@ Where data sits, a rule that it must sit there, and whose law reaches it.
 [Visual: title 2. Storage is not processing]
 Second, storage is not processing.
 [Visual: stock buyer questioning a cloud vendor across a table]
-Ask every vendor two questions: where does it sit, and where does it run?
+Two questions follow for any vendor: where does it sit, and where does it run?
 
 [Pause]
 
 [Visual: title 3. In-country is not resilient by itself]
 Third, in-country is not the same as resilient.
 [Visual: stock backup servers in a second data center]
-Ask how many separate sites hold your data in the country, and where the backup lives.
+The AWS outage shows what else matters: how many separate sites hold the data, and where the backup lives.
 
 [Pause]
 
-And again, this is not legal advice. Read the current official text, and ask a qualified lawyer.
+And again, this is not legal advice. The current official text and a qualified lawyer have the final word.
 
 [Pause 2s]
 

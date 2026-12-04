@@ -51,122 +51,122 @@
   },
   {
     "shot": 33,
-    "start": 193.6,
-    "end": 197.8,
+    "start": 193.7,
+    "end": 198.0,
     "search": "medical data backup on a hospital server",
     "id": "pixabay_144015",
     "url": "https://pixabay.com/videos/id-144015/",
-    "final_start": 198.6,
-    "final_end": 202.8
+    "final_start": 198.7,
+    "final_end": 203.0
   },
   {
     "shot": 35,
-    "start": 204.5,
-    "end": 209.7,
+    "start": 204.9,
+    "end": 210.3,
     "search": "core banking system on a computer screen",
     "id": "pixabay_14214",
     "url": "https://pixabay.com/videos/id-14214/",
-    "final_start": 209.5,
-    "final_end": 214.7
+    "final_start": 209.9,
+    "final_end": 215.3
   },
   {
     "shot": 36,
-    "start": 209.7,
-    "end": 214.9,
+    "start": 210.3,
+    "end": 215.6,
     "search": "core banking system on a computer screen",
     "id": "pixabay_27593",
     "url": "https://pixabay.com/videos/id-27593/",
-    "final_start": 214.7,
-    "final_end": 219.9
+    "final_start": 215.3,
+    "final_end": 220.6
   },
   {
     "shot": 45,
-    "start": 260.9,
-    "end": 266.2,
+    "start": 261.4,
+    "end": 266.5,
     "search": "encrypted data on a laptop screen",
     "id": "pixabay_41263",
     "url": "https://pixabay.com/videos/id-41263/",
-    "final_start": 265.9,
-    "final_end": 271.2
+    "final_start": 266.4,
+    "final_end": 271.5
   },
   {
     "shot": 46,
-    "start": 266.2,
-    "end": 271.5,
+    "start": 266.5,
+    "end": 271.6,
     "search": "encrypted data on a laptop screen",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
-    "final_start": 271.2,
-    "final_end": 276.5
+    "final_start": 271.5,
+    "final_end": 276.6
   },
   {
     "shot": 53,
-    "start": 308.5,
-    "end": 312.5,
+    "start": 309.5,
+    "end": 313.5,
     "search": "GPU chips on a server board, close-up",
     "id": "pixabay_47215",
     "url": "https://pixabay.com/videos/id-47215/",
-    "final_start": 313.5,
-    "final_end": 317.5
+    "final_start": 314.5,
+    "final_end": 318.5
   },
   {
     "shot": 62,
-    "start": 358.6,
-    "end": 364.4,
+    "start": 359.8,
+    "end": 366.7,
     "search": "login and billing screens on a laptop",
     "id": "pixabay_31392",
     "url": "https://pixabay.com/videos/id-31392/",
-    "final_start": 363.6,
-    "final_end": 369.4
+    "final_start": 364.8,
+    "final_end": 371.7
   },
   {
     "shot": 67,
-    "start": 382.6,
-    "end": 389.4,
+    "start": 385.3,
+    "end": 393.0,
     "search": "buying software through an online store on a laptop",
     "id": "pixabay_52823",
     "url": "https://pixabay.com/videos/id-52823/",
-    "final_start": 387.6,
-    "final_end": 394.4
+    "final_start": 390.3,
+    "final_end": 398.0
   },
   {
-    "shot": 76,
-    "start": 443.7,
-    "end": 451.6,
+    "shot": 77,
+    "start": 449.7,
+    "end": 456.8,
     "search": "developer calling an API from code on a laptop",
     "id": "pixabay_1625",
     "url": "https://pixabay.com/videos/id-1625/",
-    "final_start": 448.7,
-    "final_end": 456.6
+    "final_start": 454.7,
+    "final_end": 461.8
   },
   {
-    "shot": 91,
-    "start": 528.3,
-    "end": 532.6,
+    "shot": 92,
+    "start": 539.5,
+    "end": 543.8,
     "search": "software engineer integrating an AI model in code",
     "id": "pixabay_4733",
     "url": "https://pixabay.com/videos/id-4733/",
-    "final_start": 533.3,
-    "final_end": 537.6
+    "final_start": 544.5,
+    "final_end": 548.8
   },
   {
-    "shot": 94,
-    "start": 544.7,
-    "end": 550.3,
+    "shot": 95,
+    "start": 556.1,
+    "end": 561.5,
     "search": "bank operations staff working on computers",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
-    "final_start": 549.7,
-    "final_end": 555.3
+    "final_start": 561.1,
+    "final_end": 566.5
   },
   {
-    "shot": 111,
-    "start": 634.2,
-    "end": 641.2,
+    "shot": 112,
+    "start": 643.9,
+    "end": 651.4,
     "search": "modern data center opening in the Gulf",
     "id": "pixabay_7050",
     "url": "https://pixabay.com/videos/id-7050/",
-    "final_start": 639.2,
-    "final_end": 646.2
+    "final_start": 648.9,
+    "final_end": 656.4
   }
 ]
