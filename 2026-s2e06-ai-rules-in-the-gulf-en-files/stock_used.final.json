@@ -1,382 +1,362 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 5.9,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "final_start": 0.0,
-    "final_end": 5.9
-  },
-  {
     "shot": 2,
-    "start": 9.6,
+    "start": 9.5,
     "end": 14.1,
     "search": "legal documents and a laptop on a desk, close-up",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
-    "final_start": 9.6,
+    "final_start": 9.5,
     "final_end": 14.1
   },
   {
-    "shot": 3,
-    "start": 14.1,
-    "end": 23.6,
-    "search": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "final_start": 14.1,
-    "final_end": 23.6
-  },
-  {
     "shot": 5,
-    "start": 29.2,
-    "end": 34.9,
+    "start": 29.1,
+    "end": 34.7,
     "search": "stack of law books on a table",
     "id": "pixabay_327876",
     "url": "https://pixabay.com/videos/id-327876/",
-    "final_start": 34.2,
-    "final_end": 39.9
+    "final_start": 34.1,
+    "final_end": 39.7
   },
   {
     "shot": 6,
-    "start": 34.9,
-    "end": 40.8,
+    "start": 34.7,
+    "end": 40.4,
     "search": "law firm meeting room with lawyers talking",
     "id": "pixabay_137265",
     "url": "https://pixabay.com/videos/id-137265/",
-    "final_start": 39.9,
-    "final_end": 45.8
+    "final_start": 39.7,
+    "final_end": 45.4
   },
   {
     "shot": 8,
-    "start": 43.8,
+    "start": 43.4,
     "end": 47.3,
     "search": "personal data files on a computer screen in an office",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
-    "final_start": 48.8,
+    "final_start": 48.4,
     "final_end": 52.3
   },
   {
     "shot": 10,
     "start": 50.5,
-    "end": 57.9,
+    "end": 57.2,
     "search": "DIFC Gate building in Dubai",
     "id": "pixabay_163160",
     "url": "https://pixabay.com/videos/id-163160/",
     "final_start": 55.5,
-    "final_end": 62.9
+    "final_end": 62.2
   },
   {
     "shot": 11,
-    "start": 57.9,
-    "end": 64.5,
+    "start": 57.2,
+    "end": 64.0,
     "search": "office worker sending files from a laptop",
     "id": "pixabay_9772",
     "url": "https://pixabay.com/videos/id-9772/",
-    "final_start": 62.9,
-    "final_end": 69.5
+    "final_start": 62.2,
+    "final_end": 69.0
   },
   {
     "shot": 12,
-    "start": 64.5,
-    "end": 71.0,
+    "start": 64.0,
+    "end": 70.8,
     "search": "office worker sending files from a laptop",
     "id": "pixabay_273921",
     "url": "https://pixabay.com/videos/id-273921/",
-    "final_start": 69.5,
-    "final_end": 76.0
+    "final_start": 69.0,
+    "final_end": 75.8
   },
   {
     "shot": 17,
-    "start": 90.7,
-    "end": 94.8,
+    "start": 91.1,
+    "end": 95.5,
     "search": "business manager weighing papers at a desk",
     "id": "pixabay_38919",
     "url": "https://pixabay.com/videos/id-38919/",
-    "final_start": 95.7,
-    "final_end": 99.8
+    "final_start": 96.1,
+    "final_end": 100.5
   },
   {
     "shot": 20,
-    "start": 106.0,
-    "end": 109.5,
+    "start": 106.7,
+    "end": 110.4,
     "search": "judge's gavel on a wooden desk",
     "id": "pixabay_54904",
     "url": "https://pixabay.com/videos/id-54904/",
-    "final_start": 111.0,
-    "final_end": 114.5
+    "final_start": 111.7,
+    "final_end": 115.4
   },
   {
     "shot": 21,
-    "start": 109.5,
-    "end": 114.3,
+    "start": 110.4,
+    "end": 115.1,
     "search": "printed guidelines booklet on an office desk",
     "id": "pixabay_137186",
     "url": "https://pixabay.com/videos/id-137186/",
-    "final_start": 114.5,
-    "final_end": 119.3
+    "final_start": 115.4,
+    "final_end": 120.1
   },
   {
     "shot": 24,
-    "start": 124.6,
-    "end": 130.6,
+    "start": 125.4,
+    "end": 131.7,
     "search": "risk assessment checklist on a clipboard",
     "id": "pixabay_63840",
     "url": "https://pixabay.com/videos/id-63840/",
-    "final_start": 129.6,
-    "final_end": 135.6
+    "final_start": 130.4,
+    "final_end": 136.7
   },
   {
     "shot": 27,
-    "start": 140.5,
-    "end": 145.6,
+    "start": 141.2,
+    "end": 146.4,
     "search": "internet service provider network cabinet with fibre cables",
     "id": "pixabay_14906",
     "url": "https://pixabay.com/videos/id-14906/",
-    "final_start": 145.5,
-    "final_end": 150.6
+    "final_start": 146.2,
+    "final_end": 151.4
   },
   {
     "shot": 37,
-    "start": 194.5,
-    "end": 197.8,
-    "search": "IT security team responding at computers",
-    "id": "pixabay_133084",
-    "url": "https://pixabay.com/videos/id-133084/",
-    "final_start": 199.5,
-    "final_end": 202.8
-  },
-  {
-    "shot": 38,
-    "start": 197.8,
-    "end": 203.9,
+    "start": 196.4,
+    "end": 203.3,
     "search": "compliance officer working at a desk with files",
     "id": "pixabay_3160",
     "url": "https://pixabay.com/videos/id-3160/",
-    "final_start": 202.8,
-    "final_end": 208.9
+    "final_start": 201.4,
+    "final_end": 208.3
   },
   {
-    "shot": 39,
-    "start": 203.9,
-    "end": 209.5,
+    "shot": 38,
+    "start": 203.3,
+    "end": 208.9,
     "search": "person writing a risk assessment on paper",
     "id": "pixabay_10822",
     "url": "https://pixabay.com/videos/id-10822/",
-    "final_start": 208.9,
-    "final_end": 214.5
+    "final_start": 208.3,
+    "final_end": 213.9
   },
   {
-    "shot": 40,
-    "start": 209.5,
-    "end": 215.2,
+    "shot": 39,
+    "start": 208.9,
+    "end": 214.5,
     "search": "person writing a risk assessment on paper",
     "id": "pixabay_8256",
     "url": "https://pixabay.com/videos/id-8256/",
-    "final_start": 214.5,
-    "final_end": 220.2
+    "final_start": 213.9,
+    "final_end": 219.5
   },
   {
-    "shot": 41,
-    "start": 215.2,
-    "end": 223.0,
+    "shot": 40,
+    "start": 214.5,
+    "end": 221.8,
     "search": "hospital corridor with medical staff",
     "id": "pixabay_144015",
     "url": "https://pixabay.com/videos/id-144015/",
-    "final_start": 220.2,
-    "final_end": 228.0
+    "final_start": 219.5,
+    "final_end": 226.8
   },
   {
-    "shot": 44,
-    "start": 236.2,
-    "end": 240.9,
+    "shot": 43,
+    "start": 235.6,
+    "end": 240.2,
     "search": "office staff moving to a new government workplace",
     "id": "pixabay_46688",
     "url": "https://pixabay.com/videos/id-46688/",
-    "final_start": 241.2,
-    "final_end": 245.9
+    "final_start": 240.6,
+    "final_end": 245.2
+  },
+  {
+    "shot": 49,
+    "start": 269.3,
+    "end": 273.0,
+    "search": "printed guidelines on a meeting table",
+    "id": "pixabay_137263",
+    "url": "https://pixabay.com/videos/id-137263/",
+    "final_start": 274.3,
+    "final_end": 278.0
   },
   {
     "shot": 52,
-    "start": 284.9,
-    "end": 289.1,
+    "start": 284.3,
+    "end": 288.5,
     "search": "AI neural network data animation",
     "id": "pixabay_345600",
     "url": "https://pixabay.com/videos/id-345600/",
-    "final_start": 289.9,
-    "final_end": 294.1
+    "final_start": 289.3,
+    "final_end": 293.5
   },
   {
     "shot": 55,
-    "start": 301.7,
-    "end": 307.1,
+    "start": 301.8,
+    "end": 305.9,
     "search": "user reading a notice on a smartphone screen",
     "id": "pixabay_736",
     "url": "https://pixabay.com/videos/id-736/",
-    "final_start": 306.7,
-    "final_end": 312.1
+    "final_start": 306.8,
+    "final_end": 310.9
   },
   {
     "shot": 56,
-    "start": 307.1,
-    "end": 313.5,
+    "start": 305.9,
+    "end": 312.9,
     "search": "person tapping options on a mobile app",
     "id": "pixabay_3180",
     "url": "https://pixabay.com/videos/id-3180/",
-    "final_start": 312.1,
-    "final_end": 318.5
+    "final_start": 310.9,
+    "final_end": 317.9
   },
   {
     "shot": 57,
-    "start": 313.5,
-    "end": 316.7,
+    "start": 312.9,
+    "end": 316.0,
     "search": "office worker updating a register in a binder",
     "id": "pixabay_4737",
     "url": "https://pixabay.com/videos/id-4737/",
-    "final_start": 318.5,
-    "final_end": 321.7
+    "final_start": 317.9,
+    "final_end": 321.0
   },
   {
     "shot": 58,
-    "start": 316.7,
-    "end": 322.5,
+    "start": 316.0,
+    "end": 321.8,
     "search": "auditor inspecting computer equipment with a checklist",
     "id": "pixabay_2287",
     "url": "https://pixabay.com/videos/id-2287/",
-    "final_start": 321.7,
-    "final_end": 327.5
+    "final_start": 321.0,
+    "final_end": 326.8
   },
   {
     "shot": 59,
-    "start": 322.5,
-    "end": 328.4,
+    "start": 321.8,
+    "end": 327.8,
     "search": "security officer monitoring computer systems in an office",
     "id": "pixabay_31392",
     "url": "https://pixabay.com/videos/id-31392/",
-    "final_start": 327.5,
-    "final_end": 333.4
+    "final_start": 326.8,
+    "final_end": 332.8
   },
   {
     "shot": 65,
-    "start": 349.8,
-    "end": 354.9,
+    "start": 349.2,
+    "end": 354.7,
     "search": "team assessing a new technology in a meeting room",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/",
-    "final_start": 354.8,
-    "final_end": 359.9
+    "final_start": 354.2,
+    "final_end": 359.7
   },
   {
     "shot": 67,
-    "start": 360.0,
-    "end": 363.8,
+    "start": 359.3,
+    "end": 363.2,
     "search": "data flowing through fibre optic cables between cities",
     "id": "pixabay_190319",
     "url": "https://pixabay.com/videos/id-190319/",
-    "final_start": 365.0,
-    "final_end": 368.8
-  },
-  {
-    "shot": 72,
-    "start": 382.6,
-    "end": 386.1,
-    "search": "secure data transfer between two servers, network animation",
-    "id": "pixabay_41263",
-    "url": "https://pixabay.com/videos/id-41263/",
-    "final_start": 387.6,
-    "final_end": 391.1
+    "final_start": 364.3,
+    "final_end": 368.2
   },
   {
     "shot": 74,
-    "start": 391.3,
-    "end": 396.8,
+    "start": 390.3,
+    "end": 396.2,
     "search": "office employee sending a customer file from a laptop",
     "id": "pixabay_273927",
     "url": "https://pixabay.com/videos/id-273927/",
-    "final_start": 396.3,
-    "final_end": 401.8
+    "final_start": 395.3,
+    "final_end": 401.2
   },
   {
-    "shot": 78,
-    "start": 415.6,
-    "end": 419.2,
+    "shot": 79,
+    "start": 414.8,
+    "end": 418.1,
     "search": "business team working on compliance in an office",
     "id": "pixabay_150521",
     "url": "https://pixabay.com/videos/id-150521/",
-    "final_start": 420.6,
-    "final_end": 424.2
+    "final_start": 419.8,
+    "final_end": 423.1
   },
   {
-    "shot": 80,
-    "start": 423.0,
-    "end": 428.9,
+    "shot": 81,
+    "start": 422.5,
+    "end": 428.3,
     "search": "international business offices with computers",
     "id": "pixabay_47717",
     "url": "https://pixabay.com/videos/id-47717/",
-    "final_start": 428.0,
-    "final_end": 433.9
+    "final_start": 427.5,
+    "final_end": 433.3
   },
   {
-    "shot": 84,
-    "start": 443.6,
-    "end": 446.8,
+    "shot": 85,
+    "start": 442.9,
+    "end": 446.1,
     "search": "company lawyer writing a formal reply letter",
     "id": "pixabay_1335",
     "url": "https://pixabay.com/videos/id-1335/",
-    "final_start": 448.6,
-    "final_end": 451.8
+    "final_start": 447.9,
+    "final_end": 451.1
   },
   {
-    "shot": 87,
-    "start": 455.9,
-    "end": 461.1,
+    "shot": 88,
+    "start": 455.4,
+    "end": 460.6,
     "search": "engineer setting up encrypted network connections",
     "id": "pixabay_113367",
     "url": "https://pixabay.com/videos/id-113367/",
-    "final_start": 460.9,
-    "final_end": 466.1
+    "final_start": 460.4,
+    "final_end": 465.6
   },
   {
-    "shot": 97,
-    "start": 513.5,
-    "end": 517.6,
+    "shot": 98,
+    "start": 512.9,
+    "end": 517.0,
     "search": "bank building facade in a modern city",
     "id": "pixabay_214695",
     "url": "https://pixabay.com/videos/id-214695/",
-    "final_start": 518.5,
-    "final_end": 522.6
+    "final_start": 517.9,
+    "final_end": 522.0
   },
   {
-    "shot": 100,
-    "start": 531.9,
-    "end": 538.1,
+    "shot": 101,
+    "start": 531.2,
+    "end": 537.4,
     "search": "analyst listing software models in a register on a laptop",
     "id": "pixabay_52823",
     "url": "https://pixabay.com/videos/id-52823/",
-    "final_start": 536.9,
-    "final_end": 543.1
+    "final_start": 536.2,
+    "final_end": 542.4
   },
   {
-    "shot": 108,
-    "start": 574.7,
-    "end": 578.6,
+    "shot": 104,
+    "start": 552.2,
+    "end": 558.1,
+    "search": "IT engineer pressing a power switch on a server",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "final_start": 557.2,
+    "final_end": 563.1
+  },
+  {
+    "shot": 109,
+    "start": 574.2,
+    "end": 577.9,
     "search": "professional working at a laptop by a window",
     "id": "pixabay_3145",
     "url": "https://pixabay.com/videos/id-3145/",
-    "final_start": 579.7,
-    "final_end": 583.6
+    "final_start": 579.2,
+    "final_end": 582.9
   },
   {
-    "shot": 113,
-    "start": 600.9,
-    "end": 605.3,
+    "shot": 114,
+    "start": 600.3,
+    "end": 604.8,
     "search": "businessman thinking at his desk",
-    "id": "pixabay_137263",
-    "url": "https://pixabay.com/videos/id-137263/",
-    "final_start": 605.9,
-    "final_end": 610.3
+    "id": "pixabay_137260",
+    "url": "https://pixabay.com/videos/id-137260/",
+    "final_start": 605.3,
+    "final_end": 609.8
   }
 ]

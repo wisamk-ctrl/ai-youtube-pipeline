@@ -3,19 +3,19 @@
 In the UAE, one AI tool can fall under any
 
 2
-00:00:03,460 --> 00:00:05,850
+00:00:03,460 --> 00:00:05,870
 of three data protection laws
 
 3
-00:00:05,900 --> 00:00:07,970
+00:00:05,920 --> 00:00:07,970
 Which one depends on which side of a free-zone
 
 4
-00:00:08,020 --> 00:00:09,510
+00:00:08,020 --> 00:00:09,490
 line your company sits
 
 5
-00:00:09,560 --> 00:00:11,610
+00:00:09,540 --> 00:00:11,610
 By the end, you'll have a clear map of the
 
 6
@@ -23,15 +23,15 @@ By the end, you'll have a clear map of the
 Gulf's AI and data rules
 
 7
-00:00:14,120 --> 00:00:16,270
+00:00:14,120 --> 00:00:16,250
 Hi everyone, welcome to AI This Week
 
 8
-00:00:16,320 --> 00:00:17,730
+00:00:16,300 --> 00:00:17,470
 I'm Wissam Kishek
 
 9
-00:00:17,780 --> 00:00:19,890
+00:00:17,520 --> 00:00:19,890
 I've spent 25 years in enterprise software
 
 10
@@ -39,1005 +39,1005 @@ I've spent 25 years in enterprise software
 across the Middle East, Türkiye and Africa
 
 11
-00:00:23,560 --> 00:00:26,670
+00:00:23,560 --> 00:00:26,590
 Quick note: this is information, not legal advice
 
 12
-00:00:26,720 --> 00:00:29,170
+00:00:26,640 --> 00:00:29,070
 Rules change, so check the current text with a lawyer
 
 13
-00:00:29,220 --> 00:00:33,530
+00:00:29,120 --> 00:00:33,130
 First, why there is no single "Gulf AI law."
 
 14
-00:00:33,580 --> 00:00:34,870
+00:00:33,180 --> 00:00:34,610
 Start with one country
 
 15
-00:00:34,920 --> 00:00:37,230
+00:00:34,660 --> 00:00:36,810
 The law firm Stephenson Harwood counts four
 
 16
-00:00:37,280 --> 00:00:40,770
+00:00:36,860 --> 00:00:40,350
 data protection regimes across the UAE and Saudi Arabia
 
 17
-00:00:40,820 --> 00:00:42,630
+00:00:40,400 --> 00:00:42,550
 Three are in the UAE alone
 
 18
-00:00:42,680 --> 00:00:45,110
+00:00:42,600 --> 00:00:45,030
 A regime is a set of rules on personal data
 
 19
-00:00:45,160 --> 00:00:47,290
+00:00:45,080 --> 00:00:47,230
 plus a regulator to enforce them
 
 20
-00:00:47,340 --> 00:00:50,410
+00:00:47,280 --> 00:00:50,430
 One covers the mainland, what lawyers call onshore
 
 21
-00:00:50,460 --> 00:00:54,950
+00:00:50,480 --> 00:00:54,530
 One covers the Dubai International Financial Centre, or DIFC
 
 22
-00:00:55,000 --> 00:00:57,830
+00:00:54,580 --> 00:00:57,150
 And one covers Abu Dhabi Global Market, or ADGM
 
 23
-00:00:57,880 --> 00:01:00,690
+00:00:57,200 --> 00:01:00,030
 Here's what that means in practice
 
 24
-00:01:00,740 --> 00:01:02,890
+00:01:00,080 --> 00:01:02,350
 Move personal data from a mainland Dubai company
 
 25
-00:01:02,940 --> 00:01:05,630
+00:01:02,400 --> 00:01:05,130
 to one inside the DIFC, and the law treats
 
 26
-00:01:05,680 --> 00:01:07,390
+00:01:05,180 --> 00:01:06,950
 it as a cross-border transfer
 
 27
-00:01:07,440 --> 00:01:08,290
+00:01:07,000 --> 00:01:08,050
 Same city
 
 28
-00:01:08,340 --> 00:01:09,570
+00:01:08,100 --> 00:01:09,390
 We'll get to why
 
 29
-00:01:09,620 --> 00:01:10,990
+00:01:09,440 --> 00:01:10,710
 Saudi Arabia is the fourth
 
 30
-00:01:11,040 --> 00:01:14,110
+00:01:10,760 --> 00:01:13,870
 Each regime has its own law and its own regulator
 
 31
-00:01:14,160 --> 00:01:17,230
+00:01:13,920 --> 00:01:16,970
 The law firm HFW warns that a "one size fits
 
 32
-00:01:17,280 --> 00:01:19,470
+00:01:17,020 --> 00:01:19,270
 all" Gulf strategy raises the risk of breaking
 
 33
-00:01:19,520 --> 00:01:20,790
+00:01:19,320 --> 00:01:20,470
 the rules somewhere
 
 34
-00:01:20,840 --> 00:01:22,250
+00:01:20,520 --> 00:01:21,830
 Here's how different they are
 
 35
-00:01:22,300 --> 00:01:23,810
+00:01:21,880 --> 00:01:23,410
 Ask a basic question
 
 36
-00:01:23,860 --> 00:01:27,250
+00:01:23,460 --> 00:01:27,090
 When can you use someone's personal data without their consent?
 
 37
-00:01:27,300 --> 00:01:30,690
+00:01:27,140 --> 00:01:31,010
 DIFC and ADGM allow "legitimate interests."
 
 38
-00:01:30,740 --> 00:01:33,050
+00:01:31,060 --> 00:01:33,490
 That means a genuine business reason, balanced
 
 39
-00:01:33,100 --> 00:01:34,770
+00:01:33,540 --> 00:01:35,410
 against the person's rights
 
 40
-00:01:34,820 --> 00:01:37,290
-According to the same firm, onshore UAE has
+00:01:35,460 --> 00:01:37,670
+According to Stephenson Harwood, onshore UAE
 
 41
-00:01:37,340 --> 00:01:40,850
-no such basis, only a list of ten exceptions
+00:01:37,720 --> 00:01:41,570
+has no such basis, only a list of ten exceptions
 
 42
-00:01:40,900 --> 00:01:42,970
+00:01:41,620 --> 00:01:43,610
 Saudi Arabia allows a narrow version
 
 43
-00:01:43,020 --> 00:01:45,150
+00:01:43,660 --> 00:01:45,870
 Four regimes, three answers
 
 44
-00:01:45,200 --> 00:01:47,590
+00:01:45,920 --> 00:01:48,330
 Now the most important split for AI
 
 45
-00:01:47,640 --> 00:01:49,410
+00:01:48,380 --> 00:01:50,370
 Data protection laws are binding
 
 46
-00:01:49,460 --> 00:01:51,470
+00:01:50,420 --> 00:01:52,710
 The AI ethics documents we look at here are
 
 47
-00:01:51,520 --> 00:01:54,210
+00:01:52,760 --> 00:01:55,090
 mostly voluntary, often called "soft law."
 
 48
-00:01:54,260 --> 00:01:57,250
+00:01:55,140 --> 00:01:58,090
 According to Stephenson Harwood, of those four
 
 49
-00:01:57,300 --> 00:02:00,390
+00:01:58,140 --> 00:02:01,230
 regimes, only the DIFC has data rules written
 
 50
-00:02:00,440 --> 00:02:02,230
+00:02:01,280 --> 00:02:03,010
 specifically for AI
 
 51
-00:02:02,280 --> 00:02:04,530
+00:02:03,060 --> 00:02:05,370
 The others reach AI indirectly
 
 52
-00:02:04,580 --> 00:02:06,430
+00:02:05,420 --> 00:02:07,270
 They do it through impact assessments for new
 
 53
-00:02:06,480 --> 00:02:10,550
+00:02:07,320 --> 00:02:11,610
 technology, and rules on decisions made purely by machines
 
 54
-00:02:10,600 --> 00:02:13,630
+00:02:11,660 --> 00:02:14,070
 And not every state has a general law
 
 55
-00:02:13,680 --> 00:02:16,750
+00:02:14,120 --> 00:02:17,130
 According to a 2026 Chambers practice guide
 
 56
-00:02:16,800 --> 00:02:19,210
+00:02:17,180 --> 00:02:19,670
 Kuwait has no single data protection law and
 
 57
-00:02:19,260 --> 00:02:20,450
+00:02:19,720 --> 00:02:21,110
 no dedicated AI law
 
 58
-00:02:20,500 --> 00:02:23,330
+00:02:21,160 --> 00:02:24,090
 Its data privacy regulation covers telecom
 
 59
-00:02:23,380 --> 00:02:25,530
+00:02:24,140 --> 00:02:26,370
 and internet providers
 
 60
-00:02:25,580 --> 00:02:28,590
+00:02:26,420 --> 00:02:29,190
 Next, the UAE mainland, and a law whose detailed
 
 61
-00:02:28,640 --> 00:02:30,690
+00:02:29,240 --> 00:02:30,830
 rules are still to come
 
 62
-00:02:30,740 --> 00:02:35,090
+00:02:30,880 --> 00:02:34,870
 It is the federal Personal Data Protection Law, or PDPL
 
 63
-00:02:35,140 --> 00:02:37,350
+00:02:34,920 --> 00:02:37,110
 The official portal says it was issued in September
 
 64
-00:02:37,400 --> 00:02:41,110
+00:02:37,160 --> 00:02:40,730
 2021 and took effect in January 2022
 
 65
-00:02:41,160 --> 00:02:44,010
+00:02:40,780 --> 00:02:43,450
 But a law like this needs Executive Regulations
 
 66
-00:02:44,060 --> 00:02:47,050
+00:02:43,500 --> 00:02:46,790
 Those are the detailed rules on how it works in practice
 
 67
-00:02:47,100 --> 00:02:50,210
+00:02:46,840 --> 00:02:49,570
 As of late November 2026, they had not been
 
 68
-00:02:50,260 --> 00:02:52,870
+00:02:49,620 --> 00:02:52,250
 published on the official legislation portal
 
 69
-00:02:52,920 --> 00:02:55,490
+00:02:52,300 --> 00:02:54,850
 The law firm ABS Partners also says they are
 
 70
-00:02:55,540 --> 00:02:58,970
+00:02:54,900 --> 00:02:58,370
 "yet to be issued." Penalty amounts come separately
 
 71
-00:02:59,020 --> 00:03:01,050
+00:02:58,420 --> 00:03:00,390
 The law leaves them to a Cabinet decision
 
 72
-00:03:01,100 --> 00:03:04,630
+00:03:00,440 --> 00:03:04,010
 and as of November 2026 our sources show none published
 
 73
-00:03:04,680 --> 00:03:06,950
+00:03:04,060 --> 00:03:06,310
 The law's text already lists duties
 
 74
-00:03:07,000 --> 00:03:09,770
+00:03:06,360 --> 00:03:09,150
 You need consent, unless an exception applies
 
 75
-00:03:09,820 --> 00:03:12,130
+00:03:09,200 --> 00:03:11,510
 You keep a record of the data you process
 
 76
-00:03:12,180 --> 00:03:14,430
+00:03:11,560 --> 00:03:14,370
 You secure it, with measures such as encryption
 
 77
-00:03:14,480 --> 00:03:17,770
+00:03:14,420 --> 00:03:16,390
 And if there's a breach, you tell the regulator
 
 78
-00:03:17,820 --> 00:03:20,090
+00:03:16,440 --> 00:03:19,510
 It also asks for a Data Protection Officer
 
 79
-00:03:20,140 --> 00:03:22,540
+00:03:19,560 --> 00:03:21,930
 the person responsible for compliance, for
 
 80
-00:03:22,590 --> 00:03:23,850
+00:03:21,980 --> 00:03:23,290
 high-risk processing
 
 81
-00:03:23,900 --> 00:03:26,450
+00:03:23,340 --> 00:03:25,810
 It requires impact assessments, meaning a written
 
 82
-00:03:26,500 --> 00:03:29,470
+00:03:25,860 --> 00:03:28,870
 risk check, before certain high-risk processing
 
 83
-00:03:29,520 --> 00:03:32,430
+00:03:28,920 --> 00:03:31,830
 And people get a right to object to automated decisions
 
 84
-00:03:32,480 --> 00:03:33,950
+00:03:31,880 --> 00:03:33,310
 It doesn't cover everything
 
 85
-00:03:34,000 --> 00:03:35,130
+00:03:33,360 --> 00:03:34,490
 Government data is out
 
 86
-00:03:35,180 --> 00:03:37,050
+00:03:34,540 --> 00:03:36,410
 So are health and banking data with their own
 
 87
-00:03:37,100 --> 00:03:39,410
+00:03:36,460 --> 00:03:38,790
 laws, and free-zone companies like those in
 
 88
-00:03:39,460 --> 00:03:40,750
+00:03:38,840 --> 00:03:40,770
 DIFC and ADGM
 
 89
-00:03:40,800 --> 00:03:42,950
+00:03:40,820 --> 00:03:41,730
 Then there's the regulator
 
 90
-00:03:43,000 --> 00:03:47,250
+00:03:41,780 --> 00:03:46,610
 In June 2026, the UAE approved a new Artificial Intelligence
 
 91
-00:03:47,300 --> 00:03:48,950
+00:03:46,660 --> 00:03:48,290
 and Data Authority
 
 92
-00:03:49,000 --> 00:03:51,070
+00:03:48,340 --> 00:03:50,450
 The announcement called it "the single national
 
 93
-00:03:51,120 --> 00:03:54,190
+00:03:50,500 --> 00:03:53,550
 body" for data, AI and digital government
 
 94
-00:03:54,240 --> 00:03:56,190
+00:03:53,600 --> 00:03:55,550
 reporting directly to the Cabinet
 
 95
-00:03:56,240 --> 00:03:58,570
+00:03:55,600 --> 00:03:57,910
 It takes over functions from three bodies
 
 96
-00:03:58,620 --> 00:04:00,810
+00:03:57,960 --> 00:04:00,190
 including the UAE Data Office
 
 97
-00:04:00,860 --> 00:04:03,390
+00:04:00,240 --> 00:04:02,750
 His Excellency Omar Sultan Al Olama, the UAE's
 
 98
-00:04:03,440 --> 00:04:06,010
+00:04:02,800 --> 00:04:05,550
 minister for AI, was appointed to chair it
 
 99
-00:04:06,060 --> 00:04:08,690
+00:04:05,600 --> 00:04:08,030
 Its mandate includes proposing policies and
 
 100
-00:04:08,740 --> 00:04:12,130
+00:04:08,080 --> 00:04:10,990
 laws, and setting standards for data and AI
 
 101
-00:04:12,180 --> 00:04:14,670
+00:04:11,040 --> 00:04:14,090
 Finally, the principles documents
 
 102
-00:04:14,720 --> 00:04:18,230
+00:04:14,140 --> 00:04:17,550
 The UAE AI Charter was issued in June 2024
 
 103
-00:04:18,280 --> 00:04:21,070
+00:04:17,600 --> 00:04:20,430
 It has twelve principles, including safety
 
 104
-00:04:21,120 --> 00:04:24,970
+00:04:20,480 --> 00:04:24,310
 algorithmic bias, privacy and human oversight
 
 105
-00:04:25,020 --> 00:04:28,010
+00:04:24,360 --> 00:04:27,370
 The UAE AI Office's 2022 ethics guidelines
 
 106
-00:04:28,060 --> 00:04:29,890
+00:04:27,420 --> 00:04:29,290
 set eight principles
 
 107
-00:04:29,940 --> 00:04:32,750
+00:04:29,340 --> 00:04:32,930
 They say plainly: "The guidelines are non-binding."
 
 108
-00:04:32,800 --> 00:04:36,150
+00:04:32,980 --> 00:04:35,430
 So where do the rules actually name AI?
 
 109
-00:04:36,200 --> 00:04:37,910
+00:04:35,480 --> 00:04:36,670
 In the financial free zones
 
 110
-00:04:37,960 --> 00:04:42,310
+00:04:36,720 --> 00:04:41,750
 The DIFC's Regulation 10 was enacted in September 2023
 
 111
-00:04:42,360 --> 00:04:44,830
+00:04:41,800 --> 00:04:44,210
 It covers personal data processed by "autonomous
 
 112
-00:04:44,880 --> 00:04:49,070
+00:04:44,260 --> 00:04:48,470
 and semi-autonomous systems." In plain words, AI
 
 113
-00:04:49,120 --> 00:04:51,250
+00:04:48,520 --> 00:04:50,610
 According to Stephenson Harwood, it moved to
 
 114
-00:04:51,300 --> 00:04:54,030
+00:04:50,660 --> 00:04:53,390
 full enforcement from January 2026
 
 115
-00:04:54,080 --> 00:04:55,730
+00:04:53,440 --> 00:04:55,150
 It assigns three roles
 
 116
-00:04:55,780 --> 00:04:57,950
+00:04:55,200 --> 00:04:57,330
 The Provider builds or sells the system
 
 117
-00:04:58,000 --> 00:04:59,410
+00:04:57,380 --> 00:04:58,810
 The Operator runs it
 
 118
-00:04:59,460 --> 00:05:01,610
+00:04:58,860 --> 00:05:01,790
 The Deployer directs it or benefits from it
 
 119
-00:05:01,660 --> 00:05:04,650
+00:05:01,840 --> 00:05:04,010
 Deployers or Operators must give users clear
 
 120
-00:05:04,700 --> 00:05:07,050
+00:05:04,060 --> 00:05:05,850
 notice the first time they use the system
 
 121
-00:05:07,100 --> 00:05:09,430
+00:05:05,900 --> 00:05:08,810
 That notice covers how the AI system affects
 
 122
-00:05:09,480 --> 00:05:13,430
+00:05:08,860 --> 00:05:12,810
 their rights to correct, erase or object
 
 123
-00:05:13,480 --> 00:05:16,610
+00:05:12,860 --> 00:05:15,970
 Firms must also keep a register of AI processing activities
 
 124
-00:05:16,660 --> 00:05:19,090
+00:05:16,020 --> 00:05:18,430
 High-risk systems can't be sold commercially
 
 125
-00:05:19,140 --> 00:05:21,130
+00:05:18,480 --> 00:05:20,490
 unless they meet the regulator's audit and
 
 126
-00:05:21,180 --> 00:05:22,430
+00:05:20,540 --> 00:05:21,790
 certification requirements
 
 127
-00:05:22,480 --> 00:05:24,990
+00:05:21,840 --> 00:05:24,350
 High-risk processing also needs an "autonomous
 
 128
-00:05:25,040 --> 00:05:28,390
+00:05:24,400 --> 00:05:27,730
 systems officer," a role similar to a Data Protection Officer
 
 129
-00:05:28,440 --> 00:05:29,860
+00:05:27,780 --> 00:05:29,210
 And the regulator is checking
 
 130
-00:05:29,910 --> 00:05:32,130
+00:05:29,260 --> 00:05:31,490
 Stephenson Harwood describes a review under
 
 131
-00:05:32,180 --> 00:05:34,770
+00:05:31,540 --> 00:05:33,890
 Regulation 10 in 2025
 
 132
-00:05:34,820 --> 00:05:37,490
+00:05:33,940 --> 00:05:36,930
 The regulator sent out 601 assessments
 
 133
-00:05:37,540 --> 00:05:40,310
+00:05:36,980 --> 00:05:39,650
 Next door in Abu Dhabi, ADGM has a fine ceiling
 
 134
-00:05:40,360 --> 00:05:42,070
+00:05:39,700 --> 00:05:41,430
 of 28 million US dollars
 
 135
-00:05:42,120 --> 00:05:44,850
+00:05:41,480 --> 00:05:44,190
 The same firm counts two published enforcement
 
 136
-00:05:44,900 --> 00:05:46,350
+00:05:44,240 --> 00:05:45,690
 actions so far
 
 137
-00:05:46,400 --> 00:05:49,790
+00:05:45,740 --> 00:05:49,150
 One was a 20,000-dollar fine in May 2024
 
 138
-00:05:49,840 --> 00:05:53,150
+00:05:49,200 --> 00:05:52,490
 On AI, ADGM's guidance names it as a new technology
 
 139
-00:05:53,200 --> 00:05:54,890
+00:05:52,540 --> 00:05:54,630
 that calls for an impact assessment
 
 140
-00:05:54,940 --> 00:05:58,090
+00:05:54,680 --> 00:05:57,450
 And ADGM publishes its own standard contract
 
 141
-00:05:58,140 --> 00:05:59,970
+00:05:57,500 --> 00:05:59,210
 clauses for transfers
 
 142
-00:06:00,020 --> 00:06:02,210
+00:05:59,260 --> 00:06:01,550
 Now the rule behind that opening example: moving
 
 143
-00:06:02,260 --> 00:06:03,910
+00:06:01,600 --> 00:06:03,370
 data across borders
 
 144
-00:06:03,960 --> 00:06:06,710
+00:06:03,420 --> 00:06:06,110
 Think of personal data as a passenger with a passport
 
 145
-00:06:06,760 --> 00:06:08,630
+00:06:06,160 --> 00:06:08,050
 Some destinations are visa-free
 
 146
-00:06:08,680 --> 00:06:11,690
+00:06:08,100 --> 00:06:11,470
 That's the "adequacy list," places a regulator trusts
 
 147
-00:06:11,740 --> 00:06:15,570
+00:06:11,520 --> 00:06:14,970
 Everywhere else needs a visa, meaning a contract or safeguard
 
 148
-00:06:15,620 --> 00:06:19,130
+00:06:15,020 --> 00:06:18,630
 In January 2026, the Qatar Financial Centre
 
 149
-00:06:19,180 --> 00:06:22,510
+00:06:18,680 --> 00:06:22,550
 ADGM and DIFC put each other on their adequacy lists
 
 150
-00:06:22,560 --> 00:06:26,030
+00:06:22,600 --> 00:06:25,210
 Data moves between them without extra paperwork
 
 151
-00:06:26,080 --> 00:06:28,870
+00:06:25,260 --> 00:06:28,190
 But neither the DIFC nor ADGM list includes
 
 152
-00:06:28,920 --> 00:06:31,230
+00:06:28,240 --> 00:06:30,210
 onshore UAE or Saudi Arabia
 
 153
-00:06:31,280 --> 00:06:33,850
+00:06:30,260 --> 00:06:33,210
 So picture a firm in the DIFC sending a customer
 
 154
-00:06:33,900 --> 00:06:36,730
+00:06:33,260 --> 00:06:36,150
 file to its own affiliate on the Dubai mainland
 
 155
-00:06:36,780 --> 00:06:39,670
+00:06:36,200 --> 00:06:39,030
 Same company, same city, and that file still
 
 156
-00:06:39,720 --> 00:06:41,010
+00:06:39,080 --> 00:06:40,370
 needs a visa
 
 157
-00:06:41,060 --> 00:06:43,670
+00:06:40,420 --> 00:06:43,050
 Onshore UAE has written visa rules into law
 
 158
-00:06:43,720 --> 00:06:46,210
+00:06:43,100 --> 00:06:45,610
 But so far it has published no visa-free list
 
 159
-00:06:46,260 --> 00:06:48,490
+00:06:45,660 --> 00:06:47,870
 and no standard contract clauses
 
 160
-00:06:48,540 --> 00:06:51,230
+00:06:47,920 --> 00:06:51,210
 Now Saudi Arabia, where enforcement is already under way
 
 161
-00:06:51,280 --> 00:06:55,550
+00:06:51,260 --> 00:06:54,790
 The Saudi PDPL took effect in September 2023
 
 162
-00:06:55,600 --> 00:06:59,190
+00:06:54,840 --> 00:06:58,070
 Businesses generally had until September 2024 to comply
 
 163
-00:06:59,240 --> 00:07:02,950
+00:06:58,120 --> 00:07:02,430
 The regulator is SDAIA, the Saudi Data and AI Authority
 
 164
-00:07:03,000 --> 00:07:05,070
+00:07:02,480 --> 00:07:04,450
 The law also reaches companies abroad that
 
 165
-00:07:05,120 --> 00:07:07,070
+00:07:04,500 --> 00:07:06,430
 process data of people living in the Kingdom
 
 166
-00:07:07,120 --> 00:07:08,810
+00:07:06,480 --> 00:07:08,210
 of Saudi Arabia
 
 167
-00:07:08,860 --> 00:07:12,170
+00:07:08,260 --> 00:07:11,530
 Breaches must reach SDAIA within 72 hours
 
 168
-00:07:12,220 --> 00:07:14,750
+00:07:11,580 --> 00:07:14,110
 Fines reach 5 million riyals per breach and
 
 169
-00:07:14,800 --> 00:07:16,930
+00:07:14,160 --> 00:07:16,370
 can double for repeat violations
 
 170
-00:07:16,980 --> 00:07:18,220
+00:07:16,420 --> 00:07:17,570
 And it is being enforced
 
 171
-00:07:18,270 --> 00:07:23,550
+00:07:17,620 --> 00:07:22,830
 SDAIA says it issued 48 decisions against violators in 2025
 
 172
-00:07:23,600 --> 00:07:26,770
+00:07:22,880 --> 00:07:26,030
 A company gets five days to answer an alleged violation
 
 173
-00:07:26,820 --> 00:07:28,550
+00:07:26,080 --> 00:07:26,890
 Back to our passport
 
 174
-00:07:28,600 --> 00:07:31,510
+00:07:26,940 --> 00:07:30,870
 Saudi Arabia also asks why the passenger is travelling
 
 175
-00:07:31,560 --> 00:07:33,870
+00:07:30,920 --> 00:07:33,230
 Data can leave only for listed purposes, and
 
 176
-00:07:33,920 --> 00:07:35,870
+00:07:33,280 --> 00:07:35,310
 never against national security
 
 177
-00:07:35,920 --> 00:07:38,490
+00:07:35,360 --> 00:07:37,850
 With no adequacy list published so far, every
 
 178
-00:07:38,540 --> 00:07:41,010
+00:07:37,900 --> 00:07:40,510
 transfer currently needs a safeguard
 
 179
-00:07:41,060 --> 00:07:44,710
+00:07:40,560 --> 00:07:44,110
 On AI, SDAIA published ethics principles in 2023
 
 180
-00:07:44,760 --> 00:07:45,890
+00:07:44,160 --> 00:07:45,750
 They set seven principles
 
 181
-00:07:45,940 --> 00:07:49,410
+00:07:45,800 --> 00:07:48,550
 They also sort AI into four risk levels
 
 182
-00:07:49,460 --> 00:07:51,930
+00:07:48,600 --> 00:07:51,310
 The top level, unacceptable risk, includes
 
 183
-00:07:51,980 --> 00:07:54,770
+00:07:51,360 --> 00:07:54,050
 social profiling and child exploitation
 
 184
-00:07:54,820 --> 00:07:57,740
+00:07:54,100 --> 00:07:57,100
 Those are "not allowed." Under the principles
 
 185
-00:07:57,790 --> 00:08:00,250
+00:07:57,150 --> 00:07:59,610
 high-risk systems are to undergo conformity
 
 186
-00:08:00,300 --> 00:08:02,790
+00:07:59,660 --> 00:08:02,170
 assessments, meaning formal checks, before
 
 187
-00:08:02,840 --> 00:08:04,370
+00:08:02,220 --> 00:08:03,750
 and after deployment
 
 188
-00:08:04,420 --> 00:08:05,890
+00:08:03,800 --> 00:08:05,270
 The rules keep moving
 
 189
-00:08:05,940 --> 00:08:08,810
+00:08:05,320 --> 00:08:08,190
 In October 2026, SDAIA consulted on amendments
 
 190
-00:08:08,860 --> 00:08:11,890
+00:08:08,240 --> 00:08:11,250
 that could mean more breaches must be reported
 
 191
-00:08:11,940 --> 00:08:13,570
+00:08:11,300 --> 00:08:13,650
 Next, Qatar, which was first
 
 192
-00:08:13,620 --> 00:08:17,330
+00:08:13,700 --> 00:08:16,610
 According to the international law firm DLA Piper
 
 193
-00:08:17,380 --> 00:08:20,230
+00:08:16,660 --> 00:08:19,590
 its 2016 law made Qatar the first Gulf state
 
 194
-00:08:20,280 --> 00:08:22,570
+00:08:19,640 --> 00:08:21,970
 with a general data protection law
 
 195
-00:08:22,620 --> 00:08:24,710
+00:08:22,020 --> 00:08:24,070
 Breaches likely to cause damage must be reported
 
 196
-00:08:24,760 --> 00:08:26,670
+00:08:24,120 --> 00:08:25,330
 within 72 hours
 
 197
-00:08:26,720 --> 00:08:29,970
+00:08:25,380 --> 00:08:29,350
 And in Oman, according to HFW, people generally
 
 198
-00:08:30,020 --> 00:08:32,170
+00:08:29,400 --> 00:08:31,530
 must give express consent before their data
 
 199
-00:08:32,220 --> 00:08:33,430
+00:08:31,580 --> 00:08:32,810
 leaves the country
 
 200
-00:08:33,480 --> 00:08:35,990
+00:08:32,860 --> 00:08:35,410
 Now the most detailed AI guidance we found
 
 201
-00:08:36,040 --> 00:08:37,530
+00:08:35,460 --> 00:08:36,930
 It is written for banks
 
 202
-00:08:37,580 --> 00:08:40,050
+00:08:36,980 --> 00:08:39,410
 The Central Bank of the UAE published an AI
 
 203
-00:08:40,100 --> 00:08:43,310
+00:08:39,460 --> 00:08:42,650
 guidance note in February 2026, for licensed
 
 204
-00:08:43,360 --> 00:08:45,150
+00:08:42,700 --> 00:08:44,290
 financial institutions
 
 205
-00:08:45,200 --> 00:08:47,150
+00:08:44,340 --> 00:08:46,530
 The note says boards and senior management
 
 206
-00:08:47,200 --> 00:08:49,850
+00:08:46,580 --> 00:08:49,070
 are accountable for AI outcomes
 
 207
-00:08:49,900 --> 00:08:51,810
+00:08:49,120 --> 00:08:51,170
 Banks "should not employ AI models that they
 
 208
-00:08:51,860 --> 00:08:53,970
+00:08:51,220 --> 00:08:53,330
 have no control over." They should keep an
 
 209
-00:08:54,020 --> 00:08:56,390
+00:08:53,380 --> 00:08:55,750
 inventory of every model, with its purpose
 
 210
-00:08:56,440 --> 00:08:58,010
+00:08:55,800 --> 00:08:57,370
 and risk rating
 
 211
-00:08:58,060 --> 00:09:00,010
+00:08:57,420 --> 00:08:59,390
 Models should be bias-tested, meaning checked
 
 212
-00:09:00,060 --> 00:09:02,670
+00:08:59,440 --> 00:09:02,010
 for unfair outcomes, at least once a year
 
 213
-00:09:02,720 --> 00:09:05,570
+00:09:02,060 --> 00:09:05,090
 or whenever a model is materially changed
 
 214
-00:09:05,620 --> 00:09:07,810
+00:09:05,140 --> 00:09:07,150
 The note says disclosures should come in Arabic
 
 215
-00:09:07,860 --> 00:09:10,070
+00:09:07,200 --> 00:09:09,430
 and English, and customers should be able to
 
 216
-00:09:10,120 --> 00:09:12,950
+00:09:09,480 --> 00:09:12,170
 ask for a human to review an AI decision
 
 217
-00:09:13,000 --> 00:09:15,370
+00:09:12,220 --> 00:09:14,730
 The note says banks stay responsible for outsourced
 
 218
-00:09:15,420 --> 00:09:18,590
+00:09:14,780 --> 00:09:18,050
 AI and should always be able to switch a model off
 
 219
-00:09:18,640 --> 00:09:21,930
+00:09:18,100 --> 00:09:21,190
 Fully autonomous AI is for low-risk processes only
 
 220
-00:09:21,980 --> 00:09:24,030
+00:09:21,240 --> 00:09:23,390
 It also says personal data must follow the
 
 221
-00:09:24,080 --> 00:09:26,230
+00:09:23,440 --> 00:09:25,690
 rules on data being retained in the country
 
 222
-00:09:26,280 --> 00:09:30,030
+00:09:25,740 --> 00:09:29,430
 So if you sell AI to a bank here, expect these questions
 
 223
-00:09:30,080 --> 00:09:31,370
+00:09:29,480 --> 00:09:30,730
 Can the bank switch it off?
 
 224
-00:09:31,420 --> 00:09:32,850
+00:09:30,780 --> 00:09:32,230
 Where is the bias test?
 
 225
-00:09:32,900 --> 00:09:34,630
+00:09:32,280 --> 00:09:34,110
 What is the model's risk rating?
 
 226
-00:09:34,680 --> 00:09:36,470
+00:09:34,160 --> 00:09:36,150
 What follows is my personal view
 
 227
-00:09:36,520 --> 00:09:38,590
+00:09:36,200 --> 00:09:37,810
 It is not legal advice
 
 228
-00:09:38,640 --> 00:09:40,630
+00:09:37,860 --> 00:09:39,990
 I sold software to banks in this region for
 
 229
-00:09:40,680 --> 00:09:43,930
+00:09:40,040 --> 00:09:43,110
 many years, and I noticed one pattern
 
 230
-00:09:43,980 --> 00:09:46,090
+00:09:43,160 --> 00:09:45,390
 Banks are where rules get rehearsed
 
 231
-00:09:46,140 --> 00:09:47,930
+00:09:45,440 --> 00:09:47,290
 If you want a sense of where AI governance
 
 232
-00:09:47,980 --> 00:09:50,670
+00:09:47,340 --> 00:09:50,010
 may go next, the central bank notes are a good
 
 233
-00:09:50,720 --> 00:09:51,670
+00:09:50,060 --> 00:09:50,990
 place to start
 
 234
-00:09:51,720 --> 00:09:53,350
+00:09:51,040 --> 00:09:52,250
 A list of every model
 
 235
-00:09:53,400 --> 00:09:55,230
+00:09:52,300 --> 00:09:54,590
 A human who can press stop
 
 236
-00:09:55,280 --> 00:09:57,630
+00:09:54,640 --> 00:09:57,070
 Explanations in Arabic and English
 
 237
-00:09:57,680 --> 00:10:00,850
+00:09:57,120 --> 00:10:00,250
 I think those are sensible habits for any serious company
 
 238
-00:10:00,900 --> 00:10:03,130
+00:10:00,300 --> 00:10:02,490
 My second view is about patience
 
 239
-00:10:03,180 --> 00:10:05,250
+00:10:02,540 --> 00:10:04,770
 I wouldn't wait for every detail
 
 240
-00:10:05,300 --> 00:10:07,870
+00:10:04,820 --> 00:10:07,250
 The law's text is published, and a lawyer can
 
 241
-00:10:07,920 --> 00:10:09,830
+00:10:07,300 --> 00:10:09,170
 tell you what applies to you today
 
 242
-00:10:09,880 --> 00:10:11,430
+00:10:09,220 --> 00:10:10,790
 And I like the direction
 
 243
-00:10:11,480 --> 00:10:15,010
+00:10:10,840 --> 00:10:14,290
 Regulators here publish, consult and update
 
 244
-00:10:15,060 --> 00:10:17,350
+00:10:14,340 --> 00:10:16,710
 The companies that will feel most at home already
 
 245
-00:10:17,400 --> 00:10:20,610
+00:10:16,760 --> 00:10:19,950
 know where their data sits, and which AI touches it
 
 246
-00:10:20,660 --> 00:10:21,930
+00:10:20,000 --> 00:10:20,770
 Three things to remember
 
 247
-00:10:21,980 --> 00:10:25,410
+00:10:20,820 --> 00:10:24,770
 One: there is no single Gulf AI law
 
 248
-00:10:25,460 --> 00:10:28,170
+00:10:24,820 --> 00:10:27,570
 Several data regimes apply, and in the UAE
 
 249
-00:10:28,220 --> 00:10:30,670
+00:10:27,620 --> 00:10:30,050
 where your company sits decides which one
 
 250
-00:10:30,720 --> 00:10:33,390
+00:10:30,100 --> 00:10:32,770
 Two: of the rules we covered, the most specific
 
 251
-00:10:33,440 --> 00:10:36,490
+00:10:32,820 --> 00:10:35,850
 on AI are the DIFC's Regulation 10 and the
 
 252
-00:10:36,540 --> 00:10:38,890
+00:10:35,900 --> 00:10:38,130
 central banks' guidance for banks
 
 253
-00:10:38,940 --> 00:10:41,650
+00:10:38,180 --> 00:10:40,770
 The ethics documents are mostly voluntary
 
 254
-00:10:41,700 --> 00:10:44,130
+00:10:40,820 --> 00:10:43,450
 Three: moving data is the hard part
 
 255
-00:10:44,180 --> 00:10:46,090
+00:10:43,500 --> 00:10:45,450
 Think passport and visa
 
 256
-00:10:46,140 --> 00:10:48,810
+00:10:45,500 --> 00:10:47,810
 Saudi Arabia also asks why the data is travelling
 
 257
-00:10:48,860 --> 00:10:52,050
+00:10:47,860 --> 00:10:51,610
 And again, this is information, not legal advice
 
 258
-00:10:52,100 --> 00:10:56,670
+00:10:51,660 --> 00:10:56,210
 Next in the series: AI beyond the UAE and Saudi Arabia
 
 259
-00:10:56,720 --> 00:10:59,670
+00:10:56,260 --> 00:10:59,570
 If this helped, give the video a like, subscribe
 
 260
-00:10:59,720 --> 00:11:02,150
+00:10:59,620 --> 00:11:01,490
 and tell me in the comments which country's
 
 261
-00:11:02,200 --> 00:11:03,570
+00:11:01,540 --> 00:11:02,930
 rules you want a full episode on

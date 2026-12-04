@@ -6,32 +6,32 @@
     },
     {
       "title": "The UAE, three systems in one country",
-      "start": 150.58
+      "start": 151.42
     },
     {
       "title": "DIFC and ADGM, where AI rules get specific",
-      "start": 277.8
+      "start": 277.98
     },
     {
       "title": "Saudi Arabia and Qatar",
-      "start": 413.54
+      "start": 412.92
     },
     {
       "title": "Banks first, the sector rules",
-      "start": 518.48
+      "start": 517.86
     },
     {
       "title": "The bottom line",
-      "start": 625.66
+      "start": 625.0
     }
   ],
   "sting": {
-    "at": 23.372,
+    "at": 23.101,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 668.95,
+    "start": 668.31,
     "seconds": 15.0
   },
-  "duration": 683.95
+  "duration": 683.31
 }

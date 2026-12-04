@@ -1,26 +1,10 @@
 [
   {
-    "query": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "author": "AdisResic",
-    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
-    "provider": "pixabay"
-  },
-  {
     "query": "legal documents and a laptop on a desk, close-up",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
     "author": "PhotoDhaba",
     "author_url": "https://pixabay.com/users/PhotoDhaba-14220438/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "author": "cipnt",
-    "author_url": "https://pixabay.com/users/cipnt-8130977/",
     "provider": "pixabay"
   },
   {
@@ -112,14 +96,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "IT security team responding at computers",
-    "id": "pixabay_133084",
-    "url": "https://pixabay.com/videos/id-133084/",
-    "author": "julientromeur",
-    "author_url": "https://pixabay.com/users/julientromeur-3630051/",
-    "provider": "pixabay"
-  },
-  {
     "query": "compliance officer working at a desk with files",
     "id": "pixabay_3160",
     "url": "https://pixabay.com/videos/id-3160/",
@@ -166,6 +142,14 @@
     "author": "Foundations World Economic Forum",
     "url": "https://commons.wikimedia.org/wiki/File:Omar_Sultan_Al_Olama_at_the_2023_World_Economic_Forum_(cropped).jpg",
     "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Omar_Sultan_Al_Olama_at_the_2023_World_Economic_Forum_%28cropped%29.jpg/1920px-Omar_Sultan_Al_Olama_at_the_2023_World_Economic_Forum_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "query": "printed guidelines on a meeting table",
+    "id": "pixabay_137263",
+    "url": "https://pixabay.com/videos/id-137263/",
+    "author": "blackmarketmusic",
+    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
+    "provider": "pixabay"
   },
   {
     "query": "AI neural network data animation",
@@ -232,14 +216,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "secure data transfer between two servers, network animation",
-    "id": "pixabay_41263",
-    "url": "https://pixabay.com/videos/id-41263/",
-    "author": "viarami",
-    "author_url": "https://pixabay.com/users/viarami-13458823/",
-    "provider": "pixabay"
-  },
-  {
     "query": "office employee sending a customer file from a laptop",
     "id": "pixabay_273927",
     "url": "https://pixabay.com/videos/id-273927/",
@@ -296,6 +272,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "IT engineer pressing a power switch on a server",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "author": "cipnt",
+    "author_url": "https://pixabay.com/users/cipnt-8130977/",
+    "provider": "pixabay"
+  },
+  {
     "query": "professional working at a laptop by a window",
     "id": "pixabay_3145",
     "url": "https://pixabay.com/videos/id-3145/",
@@ -305,8 +289,8 @@
   },
   {
     "query": "businessman thinking at his desk",
-    "id": "pixabay_137263",
-    "url": "https://pixabay.com/videos/id-137263/",
+    "id": "pixabay_137260",
+    "url": "https://pixabay.com/videos/id-137260/",
     "author": "blackmarketmusic",
     "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
     "provider": "pixabay"
