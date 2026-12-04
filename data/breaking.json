@@ -602,6 +602,17 @@
    "title": "Why outages and cyberattacks can be hard to tell apart",
    "skipped": true,
    "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "december 2026 patch tuesday forecast  patch without unexpected downtime": {
+   "at": "2026-12-04T08:54+00:00",
+   "title": "December 2026 Patch Tuesday forecast: Patch without unexpected downtime",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "unreliable electricity comes at a high cost for businesses   world bank": {
+   "at": "2026-12-04T08:54+00:00",
+   "title": "Unreliable electricity comes at a high cost for businesses - World Bank",
+   "skipped": true
   }
  }
 }
