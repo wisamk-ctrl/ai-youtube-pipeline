@@ -71,9 +71,9 @@ on:
         type: boolean
         default: false
       image:
-        description: "Render inside the prepared image (docker/render): ffmpeg, the font, Chromium and the Python packages are pulled, not installed. If the image is not there the run installs them as before"
+        description: "Render inside the prepared image (docker/render): ffmpeg, the fonts, Chromium and the Python packages are pulled, not installed. On by default since 2026-12-04; untick to install them on the machine as before. If the image is not there the run installs them anyway"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write            # the script job commits data/radar_state.json (the radar's memory)
@@ -335,7 +335,7 @@ jobs:
 
   render:
     needs: [image]
-    # !cancelled(): the image job is skipped on most runs and may fail; the render runs either way
+    # !cancelled(): the image job is skipped when a run turns the image off and may fail; the render runs either way
     if: (!cancelled()) && github.event_name == 'workflow_dispatch' && inputs.phase != 'script' && inputs.phase != 'ingest'
     runs-on: ubuntu-latest
     container:

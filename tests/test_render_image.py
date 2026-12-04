@@ -64,10 +64,12 @@ def _weekly() -> dict:
     return yaml.safe_load((FLOWS / "weekly.yml").read_text(encoding="utf-8"))
 
 
-def test_the_image_is_asked_for_and_off_unless_asked():
+def test_renders_use_the_image_unless_a_run_turns_it_off():
+    """2026-12-04, after three green 4K runs in the image: on by default, so the renders the other workflows start
+    (which pass no `image` input) use it too. `image=false` on a run is the way back to the plain machine."""
     doc = _weekly()
     switch = doc[True]["workflow_dispatch"]["inputs"]["image"]
-    assert switch["type"] == "boolean" and switch["default"] is False
+    assert switch["type"] == "boolean" and switch["default"] is True
     find = doc["jobs"]["image"]
     assert "inputs.image" in find["if"] and find["outputs"]["ref"] == "${{ steps.find.outputs.ref }}"
     step = find["steps"][-1]["run"]

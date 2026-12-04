@@ -1028,6 +1028,9 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   for runs in a container (the stock-clip cache started empty on the first one); and `grep -q` at the end of a
   pipe fails a `pipefail` script with the match present. Setup was 44 s in the image against 76 s on a good day
   and 4 to 9 minutes on a bad one; the render itself is no faster.
+  **On for every render since 2026-12-04** (founder's go-ahead after three green 4K runs whose output matched the
+  plain machine): the input's default is `true`, so renders the other workflows start use it without passing
+  anything; `image=false` on a run goes back to the plain machine, and a missing image still falls back by itself.
 
 ## 2026-12-03: following people on LinkedIn and X
 - **Neither platform lets a program read another member's posts for free**, and the X reader has never run on
