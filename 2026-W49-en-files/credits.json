@@ -80,6 +80,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "calendar pages",
+    "id": "pixabay_143683",
+    "url": "https://pixabay.com/videos/id-143683/",
+    "author": "AttilaPergel",
+    "author_url": "https://pixabay.com/users/AttilaPergel-17025299/",
+    "provider": "pixabay"
+  },
+  {
     "query": "person using a government service app on a smartphone",
     "id": "pixabay_3180",
     "url": "https://pixabay.com/videos/id-3180/",
@@ -184,6 +192,22 @@
     "provider": "pixabay"
   },
   {
+    "query": "server technician",
+    "id": "pixabay_39350",
+    "url": "https://pixabay.com/videos/id-39350/",
+    "author": "motionstock",
+    "author_url": "https://pixabay.com/users/motionstock-13298494/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "server technician",
+    "id": "pixabay_23133",
+    "url": "https://pixabay.com/videos/id-23133/",
+    "author": "NewHumanDesigns",
+    "author_url": "https://pixabay.com/users/NewHumanDesigns-8896/",
+    "provider": "pixabay"
+  },
+  {
     "query": "glowing neural network, animation",
     "id": "pixabay_383951",
     "url": "https://pixabay.com/videos/id-383951/",
@@ -232,11 +256,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "cyber security shield, animation",
-    "id": "pixabay_262696",
-    "url": "https://pixabay.com/videos/id-262696/",
-    "author": "iwsky",
-    "author_url": "https://pixabay.com/users/iwsky-45519885/",
+    "query": "data center server racks, blue light, animation",
+    "id": "pixabay_5142",
+    "url": "https://pixabay.com/videos/id-5142/",
+    "author": "tommyvideo",
+    "author_url": "https://pixabay.com/users/tommyvideo-3092371/",
     "provider": "pixabay"
   },
   {

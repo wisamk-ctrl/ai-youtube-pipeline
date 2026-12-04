@@ -80,6 +80,14 @@
     "url": "https://pixabay.com/videos/id-201748/"
   },
   {
+    "shot": 27,
+    "start": 169.7,
+    "end": 176.5,
+    "search": "calendar pages",
+    "id": "pixabay_143683",
+    "url": "https://pixabay.com/videos/id-143683/"
+  },
+  {
     "shot": 33,
     "start": 207.1,
     "end": 213.2,
@@ -176,6 +184,22 @@
     "url": "https://pixabay.com/videos/id-180203/"
   },
   {
+    "shot": 68,
+    "start": 420.0,
+    "end": 425.4,
+    "search": "server technician",
+    "id": "pixabay_39350",
+    "url": "https://pixabay.com/videos/id-39350/"
+  },
+  {
+    "shot": 69,
+    "start": 425.4,
+    "end": 430.8,
+    "search": "server technician",
+    "id": "pixabay_23133",
+    "url": "https://pixabay.com/videos/id-23133/"
+  },
+  {
     "shot": 71,
     "start": 439.2,
     "end": 442.4,
@@ -216,12 +240,12 @@
     "url": "https://pixabay.com/videos/id-14214/"
   },
   {
-    "shot": 88,
-    "start": 536.2,
-    "end": 541.5,
-    "search": "cyber security shield, animation",
-    "id": "pixabay_262696",
-    "url": "https://pixabay.com/videos/id-262696/"
+    "shot": 86,
+    "start": 524.3,
+    "end": 530.3,
+    "search": "data center server racks, blue light, animation",
+    "id": "pixabay_5142",
+    "url": "https://pixabay.com/videos/id-5142/"
   },
   {
     "shot": 106,

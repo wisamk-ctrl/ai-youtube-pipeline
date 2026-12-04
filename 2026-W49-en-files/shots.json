@@ -9,7 +9,8 @@
   "seconds": 6.04,
   "notes": [
    "voice-first: no face here",
-   "house shot; house network animation"
+   "house shot; house network animation",
+   "reused from the last render"
   ],
   "asset": "f5b5e53c04c2495ab640bea0.mp4",
   "line": "Eighty thousand government employees, trained to work with AI agents"
@@ -46,8 +47,10 @@
   "start": 14.84,
   "end": 20.08,
   "seconds": 5.24,
-  "notes": [],
-  "asset": "shot_003_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c2a2b324e823ba68baddba4d.mp4",
   "line": "Also this week: Claude on-premises, and Nvidia's chief under oath"
  },
  {
@@ -132,14 +135,14 @@
   "n": 11,
   "mode": "visual",
   "kind": "stock",
-  "payload": "employees attending a training seminar",
+  "payload": "business training seminar",
   "start": 68.76,
   "end": 77.52,
   "seconds": 8.76,
   "notes": [
    "no stock result; house network animation"
   ],
-  "asset": "86e9259b74bdc210e690f5ae.mp4",
+  "asset": "0bb744c21b4c2ecb039a1b97.mp4",
   "line": "To put 80,000 in perspective: this is not one department The training runs in five tiers, from leadership to the general workforce"
  },
  {
@@ -163,9 +166,10 @@
   "end": 90.14,
   "seconds": 4.54,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_012_stock.mp4",
+  "asset": "5b27dbead38c559f82ebab36.mp4",
   "line": "That means courses, labs and workshops at several"
  },
  {
@@ -177,9 +181,10 @@
   "end": 94.68,
   "seconds": 4.54,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_013_stock.mp4",
+  "asset": "61298de025ebfb3b681c9f0c.mp4",
   "line": "levels, and a digital learning platform that itself runs on agentic AI"
  },
  {
@@ -203,9 +208,10 @@
   "end": 106.15,
   "seconds": 4.99,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_015_stock.mp4",
+  "asset": "76eecf2d1e47474061f3e255.mp4",
   "line": "It is described as a unified, secure and sovereign"
  },
  {
@@ -217,9 +223,10 @@
   "end": 111.14,
   "seconds": 4.99,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_016_stock.mp4",
+  "asset": "df010a7cfc818ecaaa2be6bc.mp4",
   "line": "platform, where federal entities build and run AI inside government infrastructure"
  },
  {
@@ -271,9 +278,10 @@
   "end": 129.1,
   "seconds": 4.56,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_020_stock.mp4",
+  "asset": "89e2446cc53107698acdbe60.mp4",
   "line": "First, what is an agent? A chatbot answers you"
  },
  {
@@ -285,9 +293,10 @@
   "end": 133.88,
   "seconds": 4.78,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_021_stock.mp4",
+  "asset": "b07a63ed5938ac80a0114ca7.mp4",
   "line": "An agent takes the step for you: it fills in the form, submits it and follows up"
  },
  {
@@ -298,8 +307,10 @@
   "start": 133.88,
   "end": 140.16,
   "seconds": 6.28,
-  "notes": [],
-  "asset": "shot_022_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "04bc613b62c61a7152dd1570.mp4",
   "line": "Second, look at the order The government is training people at the same time as it builds the platform"
  },
  {
@@ -339,8 +350,10 @@
   "start": 152.3,
   "end": 160.82,
   "seconds": 8.52,
-  "notes": [],
-  "asset": "shot_025_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ad2ef91de8e8e2a20500a822.mp4",
   "line": "Suppliers to the federal government If half of its processes run through agents the systems they sell may have to work with those agents"
  },
  {
@@ -351,22 +364,22 @@
   "start": 160.82,
   "end": 169.7,
   "seconds": 8.88,
-  "notes": [],
-  "asset": "shot_026_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "2521698dad900bd84a6b39e5.mp4",
   "line": "And the word \"sovereign\" matters It signals that where the models run, and who holds the data, will be part of the conversation"
  },
  {
   "n": 28,
   "mode": "visual",
   "kind": "stock",
-  "payload": "calendar timeline, animation",
+  "payload": "calendar pages",
   "start": 169.7,
   "end": 176.5,
   "seconds": 6.8,
-  "notes": [
-   "no stock result; house network animation"
-  ],
-  "asset": "0ce24bfe8964ff3849b11a7a.mp4",
+  "notes": [],
+  "asset": "shot_027_stock.mp4",
   "line": "What are we watching? Which services and processes move first, and how the two-year target is measured"
  },
  {
@@ -379,9 +392,9 @@
   "seconds": 4.71,
   "notes": [
    "split: long visual",
-   "house shot; house backdrop"
+   "house shot; house network animation"
   ],
-  "asset": "a113ac8b519ae388ffb7cd72.mp4",
+  "asset": "4588d8462fbbb84a0973e3b4.mp4",
   "line": "This episode's theme: control Governments and regulated companies want AI"
  },
  {
@@ -436,7 +449,8 @@
   "seconds": 6.76,
   "notes": [
    "voice-first: no face here",
-   "house shot; house backdrop"
+   "house shot; house backdrop",
+   "reused from the last render"
   ],
   "asset": "9eed2cb1555adc26d4e4ca4c.mp4",
   "line": "So training 80,000 people alongside the platform is, to me, the right order"
@@ -450,9 +464,10 @@
   "end": 213.19,
   "seconds": 6.11,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_033_stock.mp4",
+  "asset": "4a46d22104d4c0146685711d.mp4",
   "line": "What I would watch is how success gets counted Not how many people finished a course, but"
  },
  {
@@ -464,9 +479,10 @@
   "end": 219.31,
   "seconds": 6.11,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_034_stock.mp4",
+  "asset": "841ab6fe55f634f6a42bb125.mp4",
   "line": "how many services got faster or simpler for the person using them And there is a fair view on the other side"
  },
  {
@@ -479,7 +495,8 @@
   "seconds": 5.81,
   "notes": [
    "split: part 3 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "df544e8c087b67a7139de741.mp4",
   "line": "two years is a short time for half of a government's processes"
@@ -506,8 +523,10 @@
   "start": 231.06,
   "end": 235.08,
   "seconds": 4.02,
-  "notes": [],
-  "asset": "shot_037_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "29d0f29abc8e05425278278d.mp4",
   "line": "Now to Las Vegas, and Amazon's re:Invent conference"
  },
  {
@@ -531,9 +550,10 @@
   "end": 249.0,
   "seconds": 5.16,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_039_stock.mp4",
+  "asset": "051a42ea443e7d8072810ef7.mp4",
   "line": "It works through a service called AWS AI Factories"
  },
  {
@@ -546,7 +566,8 @@
   "seconds": 5.16,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "d6451878ffed78d53fd53a67.mp4",
   "line": "AWS installs and operates the hardware The customer provides the space and the power"
@@ -560,9 +581,10 @@
   "end": 260.72,
   "seconds": 6.56,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_041_stock.mp4",
+  "asset": "0e3a6d59b9c2b67db8ccd735.mp4",
   "line": "AWS says its Nitro v7 system gives \"Zero Operator Access\""
  },
  {
@@ -574,9 +596,10 @@
   "end": 267.28,
   "seconds": 6.56,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_042_stock.mp4",
+  "asset": "d7e57abbc4953d976c947c86.mp4",
   "line": "That is designed to stop anyone, including AWS staff and model providers, from reaching customer data"
  },
  {
@@ -628,9 +651,10 @@
   "end": 284.81,
   "seconds": 3.57,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_046_stock.mp4",
+  "asset": "1fbb6d6a8f630077b3804d29.mp4",
   "line": "Until now, a regulated organisation had two choices"
  },
  {
@@ -642,9 +666,10 @@
   "end": 289.74,
   "seconds": 4.93,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_047_stock.mp4",
+  "asset": "15955de32b05aaf2d0aba1b1.mp4",
   "line": "Send data to a frontier model in someone's cloud, or run a smaller open model at home"
  },
  {
@@ -655,22 +680,24 @@
   "start": 289.74,
   "end": 294.98,
   "seconds": 5.24,
-  "notes": [],
-  "asset": "shot_048_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c8217ad2b1a3a0c3a4ab97f3.mp4",
   "line": "This adds a third: a frontier model, at home with the vendor running the hardware"
  },
  {
   "n": 50,
   "mode": "visual",
   "kind": "stock",
-  "payload": "Istanbul skyline over the Bosphorus",
+  "payload": "Istanbul skyline",
   "start": 294.98,
   "end": 302.34,
   "seconds": 7.36,
   "notes": [
    "no stock result; house backdrop"
   ],
-  "asset": "b6f4801d2178a84f7b357ae8.mp4",
+  "asset": "b1bd4b40d98ef598d98fb42a.mp4",
   "line": "One of the first names is from our region Akbank, one of Türkiye's largest private banks is looking at it"
  },
  {
@@ -705,14 +732,14 @@
   "n": 53,
   "mode": "visual",
   "kind": "stock",
-  "payload": "Dubai business district aerial by day",
+  "payload": "Dubai Marina skyline",
   "start": 312.3,
   "end": 320.86,
   "seconds": 8.56,
   "notes": [
    "no stock result; house backdrop"
   ],
-  "asset": "26cac13eecbfefad91cd6686.mp4",
+  "asset": "1c32fb95e3e029d1953b8e68.mp4",
   "line": "No Gulf customer is named so far But the same question, where must the data sit, runs through banking and government across the Gulf"
  },
  {
@@ -724,9 +751,10 @@
   "end": 328.58,
   "seconds": 7.72,
   "notes": [
-   "absorbed a 1.5s visual shot"
+   "absorbed a 1.5s visual shot",
+   "reused from the last render"
   ],
-  "asset": "shot_053_stock.mp4",
+  "asset": "ba4ac8765da6bcd49b9f7e6b.mp4",
   "line": "What are we watching? The price, which the announcement does not give, and the first Gulf name Now to Washington"
  },
  {
@@ -749,8 +777,10 @@
   "start": 336.86,
   "end": 345.04,
   "seconds": 8.18,
-  "notes": [],
-  "asset": "shot_055_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "6ee864ac84dee935b7bac992.mp4",
   "line": "AI cloud providers outside the United States that rent out its chips must now run Nvidia's \"Fleet Intelligence\" software"
  },
  {
@@ -787,9 +817,9 @@
   "seconds": 6.27,
   "notes": [
    "split: long visual",
-   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+   "reused from the last render"
   ],
-  "asset": "shot_058_photo.mp4",
+  "asset": "b1440e1697528c0a0c263089.mp4",
   "line": "In Nvidia's statement, its chief executive Jensen Huang, called protecting US national"
  },
  {
@@ -891,14 +921,14 @@
   "n": 67,
   "mode": "visual",
   "kind": "stock",
-  "payload": "GPU server racks close-up",
+  "payload": "GPU server racks close-up, violet and gold",
   "start": 408.28,
   "end": 412.9,
   "seconds": 4.62,
   "notes": [
    "no stock result; house network animation"
   ],
-  "asset": "1c456a47475bf9a222c4cc1a.mp4",
+  "asset": "e6aa282482a0ed8a394cac0d.mp4",
   "line": "who rents Nvidia's chips This goes a step further"
  },
  {
@@ -909,38 +939,38 @@
   "start": 412.9,
   "end": 419.96,
   "seconds": 7.06,
-  "notes": [],
-  "asset": "shot_067_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "38acfefe34bc248fbe5aeda6.mp4",
   "line": "So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia"
  },
  {
   "n": 69,
   "mode": "visual",
   "kind": "stock",
-  "payload": "data center technician inspecting servers",
+  "payload": "server technician",
   "start": 419.96,
   "end": 425.39,
   "seconds": 5.43,
   "notes": [
-   "split: long visual",
-   "no stock result; our own library clip «data center server racks, blue light, animation»"
+   "split: long visual"
   ],
-  "asset": "a962829c6d899043ac641ab8.mp4",
+  "asset": "shot_068_stock.mp4",
   "line": "And notice where the rule comes from This is not a new law"
  },
  {
   "n": 70,
   "mode": "visual",
   "kind": "stock",
-  "payload": "data center technician inspecting servers",
+  "payload": "server technician",
   "start": 425.39,
   "end": 430.82,
   "seconds": 5.43,
   "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; our own library clip «data center construction blueprint, digital animation»"
+   "split: part 2 of a long visual"
   ],
-  "asset": "95686ba826c4a6675d7d2030.mp4",
+  "asset": "shot_069_stock.mp4",
   "line": "It is a condition set by the chip maker itself on cloud providers outside the United States"
  },
  {
@@ -963,8 +993,10 @@
   "start": 439.24,
   "end": 442.36,
   "seconds": 3.12,
-  "notes": [],
-  "asset": "shot_071_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "361cf4de4a287950d66d040a.mp4",
   "line": "Three quick stories First, Anthropic"
  },
  {
@@ -1016,9 +1048,9 @@
   "end": 464.6,
   "seconds": 6.38,
   "notes": [
-   "photo: File:Dario Amodei at TechCrunch Disrupt 2023 06.jpg (CC BY 2.0)"
+   "reused from the last render"
   ],
-  "asset": "shot_075_photo.mp4",
+  "asset": "b317c454c8faf5dead3eb98d.mp4",
   "line": "He also asked the US Congress for safeguards on frontier AI and tighter chip export controls"
  },
  {
@@ -1029,8 +1061,10 @@
   "start": 464.6,
   "end": 470.58,
   "seconds": 5.98,
-  "notes": [],
-  "asset": "shot_076_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f0c27c118777bd1d2db0c9d5.mp4",
   "line": "Why does it matter? Teams that build on Claude can expect the next model later than planned"
  },
  {
@@ -1041,8 +1075,10 @@
   "start": 470.58,
   "end": 479.18,
   "seconds": 8.6,
-  "notes": [],
-  "asset": "shot_077_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "765f4b6df4f79cd53da38ef4.mp4",
   "line": "Second, Amazon released Ergo, an AI model with open weights Anyone can download it and run it on their own hardware"
  },
  {
@@ -1066,9 +1102,10 @@
   "end": 491.89,
   "seconds": 5.47,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_079_stock.mp4",
+  "asset": "33021a8c7f9834ace9a83109.mp4",
   "line": "Amazon built it for software work and for AI agents"
  },
  {
@@ -1080,9 +1117,10 @@
   "end": 497.36,
   "seconds": 5.47,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_080_stock.mp4",
+  "asset": "557b56f8ae4bafec75476a03.mp4",
   "line": "In Amazon's own tests, it ranks first among US open-weights models on seven coding benchmarks"
  },
  {
@@ -1159,30 +1197,30 @@
   "n": 87,
   "mode": "visual",
   "kind": "stock",
-  "payload": "server rack in a small office",
+  "payload": "data center server racks, blue light, animation",
   "start": 524.32,
   "end": 530.28,
   "seconds": 5.96,
   "notes": [
-   "split: long visual",
-   "no stock result; our own library clip «GPU server racks close-up, violet and gold»"
+   "split: long visual"
   ],
-  "asset": "6d824a92b53b47dffbef7971.mp4",
+  "asset": "shot_086_stock.mp4",
   "line": "Why does it matter? It is one more route to a capable model that stays inside your own walls"
  },
  {
   "n": 88,
   "mode": "visual",
   "kind": "stock",
-  "payload": "server rack in a small office",
+  "payload": "data center server racks, blue light, animation",
   "start": 530.28,
   "end": 536.24,
   "seconds": 5.96,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «server hall with one dark row of racks»"
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
   ],
-  "asset": "a22bd0ec9e1a82941d910343.mp4",
+  "asset": "a962829c6d899043ac641ab8.mp4",
   "line": "And these are the maker's own scores, so independent tests will matter"
  },
  {
@@ -1194,9 +1232,11 @@
   "end": 541.48,
   "seconds": 5.24,
   "notes": [
-   "split: long visual"
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
-  "asset": "shot_088_stock.mp4",
+  "asset": "b5bc7d2deca567e78bb6735a.mp4",
   "line": "Third, Nvidia again Its software OpenShell sets what an AI agent"
  },
  {
@@ -1209,7 +1249,8 @@
   "seconds": 5.24,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b5bc7d2deca567e78bb6735a.mp4",
   "line": "is allowed to touch: which systems, which data which outside services"
@@ -1246,14 +1287,15 @@
   "n": 93,
   "mode": "visual",
   "kind": "stock",
-  "payload": "glowing network nodes with locks, animation",
+  "payload": "network security animation",
   "start": 557.94,
   "end": 562.68,
   "seconds": 4.74,
   "notes": [
    "absorbed a 1.9s visual shot",
    "split: long visual",
-   "no stock result; our own library clip «digital payment animation, glowing cards and network»"
+   "no stock result; our own library clip «digital payment animation, glowing cards and network»",
+   "reused from the last render"
   ],
   "asset": "c4ee55cb633316703a51f6eb.mp4",
   "line": "Why does it matter? Any plan to put agents to work, including a"
@@ -1262,7 +1304,7 @@
   "n": 94,
   "mode": "visual",
   "kind": "stock",
-  "payload": "glowing network nodes with locks, animation",
+  "payload": "network security animation",
   "start": 562.68,
   "end": 567.42,
   "seconds": 4.74,
@@ -1270,7 +1312,7 @@
    "split: part 2 of a long visual",
    "no stock result; house backdrop"
   ],
-  "asset": "f768108f5e4bde477f29132f.mp4",
+  "asset": "baaf002d2d5e4533dc4c2087.mp4",
   "line": "government's, needs limits like these One thing on the radar"
  },
  {
@@ -1439,8 +1481,10 @@
   "start": 638.18,
   "end": 645.32,
   "seconds": 7.14,
-  "notes": [],
-  "asset": "shot_106_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "3edf7319ea5e0d840f6d9fb4.mp4",
   "line": "GITEX is where many of the Gulf's technology projects are announced: partnerships and launches in one week, in one place"
  },
  {
@@ -1453,9 +1497,10 @@
   "seconds": 5.87,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «data center corridor, blue light»"
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
   ],
-  "asset": "f974ae2f5e2eefbbd9148701.mp4",
+  "asset": "95686ba826c4a6675d7d2030.mp4",
   "line": "And look at this year's themes in the organisers' programme: AI sovereignty, regulation, the"
  },
  {
@@ -1468,9 +1513,10 @@
   "seconds": 5.87,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»"
+   "no stock result; our own library clip «data center corridor, blue light»",
+   "reused from the last render"
   ],
-  "asset": "1ebca0c8a6943707b58e6faf.mp4",
+  "asset": "f974ae2f5e2eefbbd9148701.mp4",
   "line": "agentic economy and data centres Those are the same themes as this episode"
  },
  {
