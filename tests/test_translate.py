@@ -212,7 +212,7 @@ def test_phase_translate_end_to_end(tmp_path, monkeypatch):
     run_pipeline.phase_translate(cfg, out)
     dst = tmp_path / "output" / "2026-W45-en"
     pack = (dst / "heygen_paste.md").read_text(encoding="utf-8")
-    assert "e1412c8894c9462eb3aa8bc8ad1f6e26" in pack and "English clone" in pack
+    assert "25dd1b60a483415185d86ecc1465a8ff" in pack and "English clone" in pack
     assert "OpenAI just raised $40 billion" in pack
     assert (dst / "shotlist.md").exists()
     assert cfg["video"]["heygen"]["voice_id"] == "4c810d9c9906445f81dfd4f7d32259e0"   # the Arabic cfg is untouched
@@ -234,7 +234,7 @@ def test_week_language_from_the_folder_name():
 def test_english_week_uses_the_english_clone():
     cfg = apply_language(load_settings(), "2026-W45-en")
     h = cfg["video"]["heygen"]
-    assert cfg["language"] == "en" and h["voice_id"] == "e1412c8894c9462eb3aa8bc8ad1f6e26"
+    assert cfg["language"] == "en" and h["voice_id"] == "25dd1b60a483415185d86ecc1465a8ff"
     assert h["voice_id_ar"] == "4c810d9c9906445f81dfd4f7d32259e0"
     assert cfg["scripting"]["words_per_minute"] == cfg["scripting"]["words_per_minute_en"]
     ar = apply_language(load_settings(), "2026-W45")
@@ -246,7 +246,7 @@ def test_heygen_api_render_uses_the_english_clone(monkeypatch):
     monkeypatch.setenv("HEYGEN_API_KEY", "k")
     monkeypatch.setenv("HEYGEN_VOICE_ID", "arabic-secret")
     monkeypatch.delenv("HEYGEN_VOICE_ID_EN", raising=False)
-    assert HeyGenClient(apply_language(load_settings(), "2026-W45-en")).voice_id == "e1412c8894c9462eb3aa8bc8ad1f6e26"
+    assert HeyGenClient(apply_language(load_settings(), "2026-W45-en")).voice_id == "25dd1b60a483415185d86ecc1465a8ff"
     assert HeyGenClient(apply_language(load_settings(), "2026-W45")).voice_id == "arabic-secret"
 
 
@@ -256,7 +256,7 @@ def test_voice_pack_for_an_english_week():
     chunks = voicefirst.pack(EN, cfg)
     text = " ".join(c["text"] for c in chunks)
     assert "OpenAI just raised $40 billion." in text and "SoftBank" in text
-    assert "e1412c8894c9462eb3aa8bc8ad1f6e26" in voicefirst.pack_md(chunks, cfg, "2026-W45-en")
+    assert "25dd1b60a483415185d86ecc1465a8ff" in voicefirst.pack_md(chunks, cfg, "2026-W45-en")
 
 
 def test_english_passes_through_the_voice_text_unchanged():
