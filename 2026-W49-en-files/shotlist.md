@@ -1,9 +1,10 @@
 ## Shot list
 
-Face on screen **6%** · 119 shots · 15 source · 15 number · 32 title · 45 stock · 3 photo · 0 generated · 4 motion · 0 timeline · 0 map · 0 corner
+Face on screen **6%** · 132 shots · 15 source · 19 number · 41 title · 43 stock · 3 photo · 0 generated · 6 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s title shot at 31s (max 9s; the clip will loop or hold)
+- 9s motion shot at 230s (max 9s; the clip will loop or hold)
 - 23 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
@@ -11,123 +12,136 @@ Face on screen **6%** · 119 shots · 15 source · 15 number · 32 title · 45 s
 | time | shot | content |
 |---|---|---|
 | 0:00–0:06 | motion | house animation |
-| 0:06–0:09 | number | two years / to move half of federal work onto AI agents |
-| 0:09–0:14 | number | 50 per cent / of UAE federal operations and services on agentic AI within two years |
-| 0:14–0:20 | stock | server room with blinking lights, animation |
-| 0:20–0:31 | face |  |
-| 0:31–0:41 | title | WAM, 27 November: nine technology partners |
+| 0:06–0:12 | number | 50 per cent / of UAE federal operations and services on agentic AI |
+| 0:12–0:15 | number | two years / the deadline the UAE has set itself |
+| 0:15–0:19 | stock | server room with blinking lights, animation |
+| 0:19–0:30 | face |  |
+| 0:30–0:41 | title | WAM, 27 November: nine technology partners |
 | 0:41–0:47 | title | Etisalat · Inception42 · Presight · ai71 |
-| 0:47–0:53 | title | Etisalat · Inception42 · Presight · ai71 |
-| 0:53–1:00 | title | Microsoft · Google Cloud · Oracle · AWS · Accenture |
-| 1:00–1:08 | number | 80,000 / federal employees to be trained in agentic AI |
+| 0:47–0:52 | title | Etisalat · Inception42 · Presight · ai71 |
+| 0:52–0:59 | title | Microsoft · Google Cloud · Oracle · AWS · Accenture |
+| 0:59–1:08 | number | 80,000 / federal employees to be trained in agentic AI |
 | 1:08–1:17 | stock | business training seminar |
-| 1:17–1:25 | number | 1,000 / trainers from 50 federal entities |
-| 1:25–1:30 | stock | office workers in a training workshop with laptops |
-| 1:30–1:34 | stock | office workers in a training workshop with laptops |
-| 1:34–1:41 | source | Wamda: Arabic.AI joins UAE government's FedAI ecosystem as founding partner |
-| 1:41–1:46 | stock | secure data network animation, digital shield |
-| 1:46–1:51 | stock | secure data network animation, digital shield |
-| 1:51–1:56 | number | 17 / partners in FedAI's first cohort |
-| 1:56–2:01 | number | 17 / partners in FedAI's first cohort |
-| 2:01–2:04 | title | What it means |
-| 2:04–2:09 | stock | chatbot conversation on a laptop screen |
-| 2:09–2:13 | stock | chatbot conversation on a laptop screen |
-| 2:13–2:20 | stock | team of employees learning on computers |
-| 2:20–2:26 | title | Mohammad Al Gergawi, Minister of Cabinet Affairs |
-| 2:26–2:32 | title | Mohammad Al Gergawi, Minister of Cabinet Affairs |
-| 2:32–2:40 | stock | business handshake in an office lobby |
-| 2:40–2:49 | stock | data center security lock, animation |
-| 2:49–2:56 | stock | calendar pages |
-| 2:56–3:01 | motion | network |
-| 3:01–3:05 | motion | network |
-| 3:05–3:10 | title | Wissam's take |
-| 3:10–3:20 | face |  |
-| 3:20–3:27 | motion | house animation |
-| 3:27–3:33 | stock | person using a government service app on a smartphone |
-| 3:33–3:39 | stock | person using a government service app on a smartphone |
-| 3:39–3:45 | stock | person using a government service app on a smartphone |
-| 3:45–3:51 | face |  |
-| 3:51–3:55 | stock | Las Vegas Strip at night |
-| 3:55–4:03 | source | About Amazon: AWS and Anthropic extend partnership to help even more organizations expand their use of A |
-| 4:03–4:09 | stock | data center server racks, blue light |
-| 4:09–4:14 | stock | data center server racks, blue light |
-| 4:14–4:20 | stock | digital padlock, cyber security animation |
-| 4:20–4:27 | stock | digital padlock, cyber security animation |
-| 4:27–4:32 | source | OpenAI: OpenAI and AWS expand partnership at re:Invent |
-| 4:32–4:38 | source | OpenAI: OpenAI and AWS expand partnership at re:Invent |
-| 4:38–4:41 | title | What it means |
-| 4:41–4:44 | stock | cloud computing network, animation |
-| 4:44–4:49 | stock | cloud computing network, animation |
-| 4:49–4:54 | stock | bank building glass facade |
-| 4:54–5:02 | stock | Istanbul skyline |
-| 5:02–5:07 | title | "Strict local regulations on where systems and data must reside" |
-| 5:07–5:12 | title | "Strict local regulations on where systems and data must reside" |
-| 5:12–5:20 | stock | Dubai Marina skyline |
-| 5:20–5:28 | stock | hands typing on a laptop with code on screen |
-| 5:28–5:36 | source | Asharq Al-Awsat English: Nvidia Adds AI Chip Tracking, Security Chiefs Ahead of Huang’s Hearings |
-| 5:36–5:45 | stock | microchip on a circuit board macro, animation |
-| 5:45–5:53 | number | 100,000 / Nvidia AI chips already on the tracking system |
-| 5:53–6:02 | title | Three new roles, all reporting to the CEO |
-| 6:02–6:08 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
-| 6:08–6:15 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
-| 6:15–6:20 | source | BBC: Nvidia's Huang says chips were smuggled to China in Senate committee grilling |
-| 6:20–6:27 | title | "Computers are being smuggled with our chips in it" |
-| 6:27–6:34 | title | "Computers are being smuggled with our chips in it" |
-| 6:34–6:39 | title | Next: the board, and the Commerce Secretary |
-| 6:39–6:45 | title | Next: the board, and the Commerce Secretary |
-| 6:45–6:48 | title | What it means |
-| 6:48–6:52 | stock | GPU server racks close-up, violet and gold |
-| 6:52–6:59 | stock | GPU chip on a circuit board close-up |
-| 6:59–7:05 | stock | server technician |
-| 7:05–7:10 | stock | server technician |
-| 7:10–7:19 | title | What we're watching: 17 December |
-| 7:19–7:22 | stock | glowing neural network, animation |
-| 7:22–7:27 | source | The National: Anthropic's Dario Amodei calls for AI guardrails and delays Claude update |
-| 7:27–7:31 | source | The National: Anthropic's Dario Amodei calls for AI guardrails and delays Claude update |
-| 7:31–7:38 | number | six weeks / minimum delay to Anthropic's next model |
-| 7:38–7:44 | photo | Dario Amodei / Dario Amodei, CEO of Anthropic |
-| 7:44–7:50 | stock | software developer coding on a laptop at night |
-| 7:50–7:59 | stock | artificial intelligence model, neural animation |
-| 7:59–8:06 | number | 1.1 trillion / parameters in Amazon Ergo |
-| 8:06–8:11 | stock | programming code scrolling on a screen |
-| 8:11–8:17 | stock | programming code scrolling on a screen |
-| 8:17–8:24 | number | 1 dollar / per million input tokens on Amazon Bedrock |
-| 8:24–8:29 | source | The Decoder: Amazon is building its own faster AI chips while still planning to add two million Nvidia  |
-| 8:29–8:34 | source | The Decoder: Amazon is building its own faster AI chips while still planning to add two million Nvidia  |
-| 8:34–8:39 | number | 2 million / more Nvidia chips AWS plans by the end of 2028 |
-| 8:39–8:44 | number | 2 million / more Nvidia chips AWS plans by the end of 2028 |
-| 8:44–8:50 | stock | data center server racks, blue light, animation |
-| 8:50–8:56 | stock | data center server racks, blue light, animation |
-| 8:56–9:01 | stock | cyber security shield, animation |
-| 9:01–9:06 | stock | cyber security shield, animation |
-| 9:06–9:12 | source | NVIDIA: NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents |
-| 9:12–9:17 | source | NVIDIA: NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents |
-| 9:17–9:22 | stock | network security animation |
-| 9:22–9:27 | stock | network security animation |
-| 9:27–9:33 | source | Zawya: CFA Society Egypt launches the 2027 CFA Institute AI Investment Challenge |
-| 9:33–9:41 | number | 14 / teams from eight Egyptian universities |
-| 9:41–9:49 | title | GITEX Global · Dubai · 7 to 11 December |
-| 9:49–9:54 | source | GITEX Global (APO Group press release): Tech, policy and investment leaders from 120-plus countries converge on Dubai to drive cla |
-| 9:54–10:00 | source | GITEX Global (APO Group press release): Tech, policy and investment leaders from 120-plus countries converge on Dubai to drive cla |
-| 10:00–10:07 | number | 6,000 / exhibitors expected at GITEX Global 2026 |
-| 10:07–10:12 | title | Summit: 7 December · Expo: 8 to 11 December |
-| 10:12–10:18 | title | Summit: 7 December · Expo: 8 to 11 December |
-| 10:18–10:23 | title | AWS · Etisalat · G42 · Google · Huawei · IBM · Microsoft · Oracle |
-| 10:23–10:28 | title | AWS · Etisalat · G42 · Google · Huawei · IBM · Microsoft · Oracle |
-| 10:28–10:35 | number | 400 / government entities among the exhibitors |
-| 10:35–10:38 | title | What it means for the region |
-| 10:38–10:45 | stock | business handshake at a technology conference |
-| 10:45–10:51 | stock | data center aerial view at night |
-| 10:51–10:57 | stock | data center aerial view at night |
-| 10:57–11:02 | title | What we're watching at GITEX |
-| 11:02–11:07 | title | What we're watching at GITEX |
-| 11:07–11:10 | title | The week in three points |
-| 11:10–11:16 | title | 1. People first, then agents |
-| 11:16–11:22 | title | 2. Frontier AI comes to you |
-| 11:22–11:29 | title | 3. Chips come with checks |
-| 11:29–11:37 | face |  |
-| 11:37–11:42 | title | Where does your AI run today? |
-| 11:42–11:46 | title | Next week: GITEX, from Dubai |
-| 11:46–11:55 | face |  |
+| 1:17–1:26 | number | 1,000 / trainers from 50 federal entities |
+| 1:26–1:30 | stock | office workers in a training workshop with laptops |
+| 1:30–1:35 | stock | office workers in a training workshop with laptops |
+| 1:35–1:42 | source | Wamda: Arabic.AI joins UAE government's FedAI ecosystem as founding partner |
+| 1:42–1:47 | stock | secure data network animation, digital shield |
+| 1:47–1:51 | stock | secure data network animation, digital shield |
+| 1:51–1:57 | number | 17 / partners in FedAI's first cohort |
+| 1:57–2:02 | number | 17 / partners in FedAI's first cohort |
+| 2:02–2:05 | title | What it means |
+| 2:05–2:10 | stock | chatbot conversation on a laptop screen |
+| 2:10–2:15 | stock | chatbot conversation on a laptop screen |
+| 2:15–2:21 | stock | team of employees learning on computers |
+| 2:21–2:27 | title | Mohammad Al Gergawi, Minister of Cabinet Affairs |
+| 2:27–2:33 | title | Mohammad Al Gergawi, Minister of Cabinet Affairs |
+| 2:33–2:38 | stock | business handshake in an office lobby |
+| 2:38–2:43 | stock | business handshake in an office lobby |
+| 2:43–2:47 | stock | data center security lock, animation |
+| 2:47–2:52 | stock | data center security lock, animation |
+| 2:52–2:59 | stock | calendar pages |
+| 2:59–3:03 | title | Wissam's take: opinion, not news |
+| 3:03–3:08 | title | Wissam's take: opinion, not news |
+| 3:08–3:18 | face |  |
+| 3:18–3:25 | motion | house animation |
+| 3:25–3:30 | stock | person using a government service app on a smartphone |
+| 3:30–3:36 | stock | person using a government service app on a smartphone |
+| 3:36–3:44 | title | The other view: is two years enough? |
+| 3:44–3:49 | face |  |
+| 3:49–3:59 | motion | network |
+| 3:59–4:03 | stock | Las Vegas Strip at night |
+| 4:03–4:10 | source | About Amazon: AWS and Anthropic extend partnership to help even more organizations expand their use of A |
+| 4:10–4:16 | stock | data center server racks, blue light |
+| 4:16–4:21 | stock | data center server racks, blue light |
+| 4:21–4:27 | stock | digital padlock, cyber security animation |
+| 4:27–4:34 | stock | digital padlock, cyber security animation |
+| 4:34–4:39 | source | OpenAI: OpenAI and AWS expand partnership at re:Invent |
+| 4:39–4:44 | source | OpenAI: OpenAI and AWS expand partnership at re:Invent |
+| 4:44–4:47 | title | What it means |
+| 4:47–4:51 | stock | cloud computing network, animation |
+| 4:51–4:56 | stock | cloud computing network, animation |
+| 4:56–5:02 | stock | bank building glass facade |
+| 5:02–5:09 | stock | Istanbul skyline |
+| 5:09–5:14 | title | "Strict local regulations on where systems and data must reside" |
+| 5:14–5:19 | title | "Strict local regulations on where systems and data must reside" |
+| 5:19–5:27 | stock | Dubai Marina skyline |
+| 5:27–5:35 | stock | hands typing on a laptop with code on screen |
+| 5:35–5:43 | source | Asharq Al-Awsat English: Nvidia Adds AI Chip Tracking, Security Chiefs Ahead of Huang’s Hearings |
+| 5:43–5:52 | stock | microchip on a circuit board macro, animation |
+| 5:52–6:01 | number | 100,000 / Nvidia AI chips already on the tracking system |
+| 6:01–6:09 | title | Three new roles, all reporting to the CEO |
+| 6:09–6:15 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
+| 6:15–6:21 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
+| 6:21–6:27 | source | BBC: Nvidia's Huang says chips were smuggled to China in Senate committee grilling |
+| 6:27–6:32 | title | "Computers are being smuggled with our chips in it" |
+| 6:32–6:38 | title | "Computers are being smuggled with our chips in it" |
+| 6:38–6:42 | motion | house animation |
+| 6:42–6:47 | title | Next: the board, and the Commerce Secretary |
+| 6:47–6:52 | title | Next: the board, and the Commerce Secretary |
+| 6:52–6:55 | title | What it means |
+| 6:55–7:00 | stock | GPU server racks close-up, violet and gold |
+| 7:00–7:08 | stock | GPU chip on a circuit board close-up |
+| 7:08–7:13 | title | Not a law: a condition set by Nvidia |
+| 7:13–7:19 | title | Not a law: a condition set by Nvidia |
+| 7:19–7:27 | title | What we're watching: 17 December |
+| 7:27–7:31 | stock | glowing neural network, animation |
+| 7:31–7:35 | source | The National: Anthropic's Dario Amodei calls for AI guardrails and delays Claude update |
+| 7:35–7:40 | source | The National: Anthropic's Dario Amodei calls for AI guardrails and delays Claude update |
+| 7:40–7:46 | number | six weeks / minimum delay to Anthropic's next model |
+| 7:46–7:52 | photo | Dario Amodei / Dario Amodei, CEO of Anthropic |
+| 7:52–7:59 | stock | software developer coding on a laptop at night |
+| 7:59–8:07 | stock | artificial intelligence model, neural animation |
+| 8:07–8:14 | number | 1.1 trillion / parameters in Amazon Ergo |
+| 8:14–8:20 | stock | programming code scrolling on a screen |
+| 8:20–8:25 | stock | programming code scrolling on a screen |
+| 8:25–8:34 | number | 1 dollar / per million input tokens on Amazon Bedrock |
+| 8:34–8:39 | number | 750,000 / words, roughly, in one million tokens (OpenAI's rule of thumb) |
+| 8:39–8:45 | number | 750,000 / words, roughly, in one million tokens (OpenAI's rule of thumb) |
+| 8:45–8:48 | motion | house animation |
+| 8:48–8:57 | stock | person typing a question into a laptop, close-up |
+| 8:57–9:03 | title | Per million tokens, in / out: Ergo $1 / $3 · Claude Sonnet 5.5 $2 / $10 · Claude Opus 5.5 $4 / $20 |
+| 9:03–9:09 | title | Per million tokens, in / out: Ergo $1 / $3 · Claude Sonnet 5.5 $2 / $10 · Claude Opus 5.5 $4 / $20 |
+| 9:09–9:15 | number | 1.41 dollars / Ergo's average cost per software task, Amazon's own test |
+| 9:15–9:20 | number | 1.41 dollars / Ergo's average cost per software task, Amazon's own test |
+| 9:20–9:29 | motion | house animation |
+| 9:29–9:35 | title | Same test: Claude Opus 5.5 and GPT-6 Astra scored higher |
+| 9:35–9:41 | title | Same test: Claude Opus 5.5 and GPT-6 Astra scored higher |
+| 9:41–9:46 | source | The Decoder: Amazon is building its own faster AI chips while still planning to add two million Nvidia  |
+| 9:46–9:51 | source | The Decoder: Amazon is building its own faster AI chips while still planning to add two million Nvidia  |
+| 9:51–9:56 | number | 2 million / more Nvidia chips AWS plans by the end of 2028 |
+| 9:56–10:01 | number | 2 million / more Nvidia chips AWS plans by the end of 2028 |
+| 10:01–10:10 | stock | data center server racks, blue light, animation |
+| 10:10–10:18 | stock | data center server racks, blue light, animation |
+| 10:18–10:23 | stock | cyber security shield, animation |
+| 10:23–10:28 | stock | cyber security shield, animation |
+| 10:28–10:34 | source | NVIDIA: NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents |
+| 10:34–10:40 | source | NVIDIA: NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents |
+| 10:40–10:48 | stock | network security animation |
+| 10:48–10:54 | source | Zawya: CFA Society Egypt launches the 2027 CFA Institute AI Investment Challenge |
+| 10:54–11:02 | number | 14 / teams from eight Egyptian universities |
+| 11:02–11:10 | title | GITEX Global · Dubai · 7 to 11 December |
+| 11:10–11:15 | source | GITEX Global (APO Group press release): Tech, policy and investment leaders from 120-plus countries converge on Dubai to drive cla |
+| 11:15–11:20 | source | GITEX Global (APO Group press release): Tech, policy and investment leaders from 120-plus countries converge on Dubai to drive cla |
+| 11:20–11:27 | number | 6,000 / exhibitors expected at GITEX Global 2026 |
+| 11:27–11:33 | title | Summit: 7 December · Expo: 8 to 11 December |
+| 11:33–11:38 | title | Summit: 7 December · Expo: 8 to 11 December |
+| 11:38–11:43 | title | AWS · Etisalat · G42 · Google · Huawei · IBM · Lenovo · Microsoft · Oracle |
+| 11:43–11:48 | title | AWS · Etisalat · G42 · Google · Huawei · IBM · Lenovo · Microsoft · Oracle |
+| 11:48–11:56 | number | 400 / government entities among the exhibitors |
+| 11:56–11:59 | title | What it means for the region |
+| 11:59–12:06 | title | Announced at GITEX: partnerships and launches |
+| 12:06–12:12 | stock | data center aerial view at night |
+| 12:12–12:17 | stock | data center aerial view at night |
+| 12:17–12:23 | title | What we're watching at GITEX |
+| 12:23–12:28 | title | What we're watching at GITEX |
+| 12:28–12:31 | title | The week in three points |
+| 12:31–12:37 | title | 1. People first, then agents |
+| 12:37–12:45 | title | 2. Frontier AI comes to you |
+| 12:45–12:51 | title | 3. Chips come with checks |
+| 12:51–13:00 | face |  |
+| 13:00–13:05 | title | Where does your AI run today? |
+| 13:05–13:09 | title | Next week: GITEX, from Dubai |
+| 13:09–13:17 | face |  |
 
 </details>

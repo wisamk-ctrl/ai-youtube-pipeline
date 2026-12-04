@@ -1,995 +1,1107 @@
 1
-00:00:00,000 --> 00:00:03,430
-Eighty thousand government employees, trained
+00:00:00,000 --> 00:00:03,170
+The UAE is training eighty thousand federal
 
 2
-00:00:03,480 --> 00:00:05,990
-to work with AI agents
+00:00:03,220 --> 00:00:06,350
+employees to work with AI agents
 
 3
-00:00:06,040 --> 00:00:07,290
-Two years
+00:00:06,400 --> 00:00:09,310
+The goal: 50 per cent of its operations and
 
 4
-00:00:07,340 --> 00:00:10,450
-That's the UAE's plan: 50 per cent of federal
+00:00:09,360 --> 00:00:12,710
+services on AI agents, within two years
 
 5
-00:00:10,500 --> 00:00:13,490
-operations and services on AI agents
-
-6
-00:00:13,540 --> 00:00:14,790
+00:00:12,760 --> 00:00:14,190
 What will it take?
 
+6
+00:00:14,240 --> 00:00:17,430
+Also this week: Claude goes on-premises, and
+
 7
-00:00:14,840 --> 00:00:18,410
-Also this week: Claude on-premises, and Nvidia's
+00:00:17,480 --> 00:00:20,030
+Nvidia's chief testifies
 
 8
-00:00:18,460 --> 00:00:20,390
-chief under oath
-
-9
-00:00:20,440 --> 00:00:23,450
+00:00:20,080 --> 00:00:23,110
 Hi everyone, welcome to AI This Week
 
-10
-00:00:23,500 --> 00:00:24,490
+9
+00:00:23,160 --> 00:00:24,430
 I'm Wissam Kishek
 
-11
-00:00:24,540 --> 00:00:27,590
+10
+00:00:24,480 --> 00:00:27,250
 I've spent 25 years in enterprise software
 
-12
-00:00:27,640 --> 00:00:31,510
+11
+00:00:27,300 --> 00:00:31,350
 across the Middle East, Türkiye and Africa
 
-13
-00:00:31,560 --> 00:00:33,350
+12
+00:00:31,400 --> 00:00:33,050
 Let's start in Abu Dhabi
 
-14
-00:00:33,400 --> 00:00:36,630
+13
+00:00:33,100 --> 00:00:36,410
 According to WAM, the Emirates News Agency
 
-15
-00:00:36,680 --> 00:00:39,030
+14
+00:00:36,460 --> 00:00:38,730
 the UAE government has launched partnerships
 
-16
-00:00:39,080 --> 00:00:41,610
+15
+00:00:38,780 --> 00:00:41,290
 with nine technology companies
 
-17
-00:00:41,660 --> 00:00:45,010
+16
+00:00:41,340 --> 00:00:44,350
 Their job is to build agentic AI skills among
 
-18
-00:00:45,060 --> 00:00:46,710
+17
+00:00:44,400 --> 00:00:46,050
 federal employees
 
+18
+00:00:46,100 --> 00:00:49,935
+The UAE companies are Etisalat, Inception42
+
 19
-00:00:46,760 --> 00:00:53,620
-The UAE names are Etisalat, Inception42, Presight and ai71
+00:00:49,985 --> 00:00:52,630
+Presight and ai71
 
 20
-00:00:53,670 --> 00:00:57,030
+00:00:52,680 --> 00:00:56,110
 The global ones are Microsoft, Google Cloud
 
 21
-00:00:57,080 --> 00:01:00,690
+00:00:56,160 --> 00:00:59,710
 Oracle, Amazon Web Services and Accenture
 
 22
-00:01:00,740 --> 00:01:03,970
+00:00:59,760 --> 00:01:03,470
 WAM calls it the government's largest training programme
 
 23
-00:01:04,020 --> 00:01:06,730
+00:01:03,520 --> 00:01:06,510
 It aims to give more than 80,000 employees
 
 24
-00:01:06,780 --> 00:01:08,710
+00:01:06,560 --> 00:01:08,670
 agentic AI skills
 
 25
-00:01:08,760 --> 00:01:12,830
+00:01:08,720 --> 00:01:12,970
 To put 80,000 in perspective: this is not one department
 
 26
-00:01:12,880 --> 00:01:15,590
+00:01:13,020 --> 00:01:15,710
 The training runs in five tiers, from leadership
 
 27
-00:01:15,640 --> 00:01:17,470
+00:01:15,760 --> 00:01:17,310
 to the general workforce
 
 28
-00:01:17,520 --> 00:01:20,390
+00:01:17,360 --> 00:01:20,810
 And to deliver it, the government is preparing
 
 29
-00:01:20,440 --> 00:01:25,550
+00:01:20,860 --> 00:01:26,010
 1,000 trainers of its own, drawn from 50 federal entities
 
 30
-00:01:25,600 --> 00:01:29,350
-That means courses, labs and workshops at several
+00:01:26,060 --> 00:01:29,110
+The programme includes courses, labs and workshops
 
 31
-00:01:29,400 --> 00:01:32,030
-levels, and a digital learning platform that
+00:01:29,160 --> 00:01:32,290
+at several levels, and a digital learning platform
 
 32
-00:01:32,080 --> 00:01:34,630
-itself runs on agentic AI
+00:01:32,340 --> 00:01:35,210
+that itself runs on agentic AI
 
 33
-00:01:34,680 --> 00:01:36,490
+00:01:35,260 --> 00:01:37,230
 There is a second piece
 
 34
-00:01:36,540 --> 00:01:39,230
+00:01:37,280 --> 00:01:40,150
 Wamda reports that the UAE Cabinet has adopted
 
 35
-00:01:39,280 --> 00:01:41,110
+00:01:40,200 --> 00:01:42,330
 a platform called FedAI
 
 36
-00:01:41,160 --> 00:01:44,990
+00:01:42,380 --> 00:01:45,810
 It is described as a unified, secure and sovereign
 
 37
-00:01:45,040 --> 00:01:47,810
+00:01:45,860 --> 00:01:48,630
 platform, where federal entities build and
 
 38
-00:01:47,860 --> 00:01:51,090
+00:01:48,680 --> 00:01:51,930
 run AI inside government infrastructure
 
 39
-00:01:51,140 --> 00:01:54,190
+00:01:51,980 --> 00:01:55,050
 Its first cohort has 17 partners, including
 
 40
-00:01:54,240 --> 00:01:59,070
+00:01:55,100 --> 00:01:59,810
 e&, Microsoft, IBM, Oracle, Google Cloud and
 
 41
-00:01:59,120 --> 00:02:01,490
+00:01:59,860 --> 00:02:02,450
 the UAE company Arabic.AI
 
 42
-00:02:01,540 --> 00:02:02,930
+00:02:02,500 --> 00:02:03,850
 That's the news
 
 43
-00:02:02,980 --> 00:02:04,270
+00:02:03,900 --> 00:02:05,350
 Now, what it means
 
 44
-00:02:04,320 --> 00:02:06,310
+00:02:05,400 --> 00:02:07,150
 First, what is an agent?
 
 45
-00:02:06,360 --> 00:02:08,170
+00:02:07,200 --> 00:02:09,110
 A chatbot answers you
 
 46
-00:02:08,220 --> 00:02:10,910
+00:02:09,160 --> 00:02:11,950
 An agent takes the step for you: it fills in
 
 47
-00:02:10,960 --> 00:02:13,830
+00:02:12,000 --> 00:02:14,950
 the form, submits it and follows up
 
 48
-00:02:13,880 --> 00:02:15,910
+00:02:15,000 --> 00:02:16,990
 Second, look at the order
 
 49
-00:02:15,960 --> 00:02:18,190
+00:02:17,040 --> 00:02:19,330
 The government is training people at the same
 
 50
-00:02:18,240 --> 00:02:20,110
+00:02:19,380 --> 00:02:21,210
 time as it builds the platform
 
 51
-00:02:20,160 --> 00:02:23,190
+00:02:21,260 --> 00:02:24,110
 Mohammad Al Gergawi, the UAE's Minister of
 
 52
-00:02:23,240 --> 00:02:26,410
+00:02:24,160 --> 00:02:27,450
 Cabinet Affairs, says the aim is national expertise
 
 53
-00:02:26,460 --> 00:02:30,270
+00:02:27,500 --> 00:02:31,270
 and leaders who can guide the move to agentic AI
 
 54
-00:02:30,320 --> 00:02:32,250
+00:02:31,320 --> 00:02:33,200
 So who feels this first?
 
 55
-00:02:32,300 --> 00:02:34,270
+00:02:33,250 --> 00:02:34,990
 Suppliers to the federal government
 
 56
-00:02:34,320 --> 00:02:37,210
-If half of its processes run through agents
+00:02:35,040 --> 00:02:38,030
+If half of its operations and services run
 
 57
-00:02:37,260 --> 00:02:40,770
-the systems they sell may have to work with those agents
+00:02:38,080 --> 00:02:41,310
+through agents, the systems they sell may have
 
 58
-00:02:40,820 --> 00:02:43,390
-And the word "sovereign" matters
+00:02:41,360 --> 00:02:42,990
+to work with those agents
 
 59
-00:02:43,440 --> 00:02:46,350
-It signals that where the models run, and who
+00:02:43,040 --> 00:02:45,750
+And the word "sovereign" matters
 
 60
-00:02:46,400 --> 00:02:49,650
-holds the data, will be part of the conversation
+00:02:45,800 --> 00:02:48,890
+It signals that where the models run, and who
 
 61
-00:02:49,700 --> 00:02:51,150
-What are we watching?
+00:02:48,940 --> 00:02:52,170
+holds the data, will be part of the conversation
 
 62
-00:02:51,200 --> 00:02:53,950
-Which services and processes move first, and
+00:02:52,220 --> 00:02:53,590
+What are we watching?
 
 63
-00:02:54,000 --> 00:02:56,450
-how the two-year target is measured
+00:02:53,640 --> 00:02:56,590
+Which services and processes move first, and
 
 64
-00:02:56,500 --> 00:02:59,410
-This episode's theme: control
+00:02:56,640 --> 00:02:59,050
+how the two-year target is measured
 
 65
-00:02:59,460 --> 00:03:01,570
-Governments and regulated companies want AI
+00:02:59,100 --> 00:03:02,270
+Before the next story, a short personal view
 
 66
-00:03:01,620 --> 00:03:04,490
-on their own terms, and this week the industry
+00:03:02,320 --> 00:03:06,150
+What follows is my opinion, from my own experience
 
 67
-00:03:04,540 --> 00:03:05,870
-moved to offer it
+00:03:06,200 --> 00:03:08,590
+It is not news reporting
 
 68
-00:03:05,920 --> 00:03:10,350
-Before we go on: what's next is my opinion, not news
-
-69
-00:03:10,400 --> 00:03:13,750
+00:03:08,640 --> 00:03:11,750
 In 25 years of enterprise software, I have
 
-70
-00:03:13,800 --> 00:03:17,330
+69
+00:03:11,800 --> 00:03:15,330
 rarely seen a project fail because of the technology
 
-71
-00:03:17,380 --> 00:03:20,830
+70
+00:03:15,380 --> 00:03:18,990
 They fail because people were not ready for it
 
-72
-00:03:20,880 --> 00:03:24,290
+71
+00:03:19,040 --> 00:03:22,390
 So training 80,000 people alongside the platform
 
-73
-00:03:24,340 --> 00:03:27,030
+72
+00:03:22,440 --> 00:03:25,370
 is, to me, the right order
 
-74
-00:03:27,080 --> 00:03:29,630
+73
+00:03:25,420 --> 00:03:28,150
 What I would watch is how success gets counted
 
-75
-00:03:29,680 --> 00:03:32,690
+74
+00:03:28,200 --> 00:03:31,350
 Not how many people finished a course, but
 
-76
-00:03:32,740 --> 00:03:35,870
+75
+00:03:31,400 --> 00:03:34,610
 how many services got faster or simpler for
 
-77
-00:03:35,920 --> 00:03:37,510
+76
+00:03:34,660 --> 00:03:36,330
 the person using them
 
-78
-00:03:37,560 --> 00:03:40,750
+77
+00:03:36,380 --> 00:03:38,910
 And there is a fair view on the other side
 
+78
+00:03:38,960 --> 00:03:41,610
+two years is a short time to move half of a
+
 79
-00:03:40,800 --> 00:03:45,370
-two years is a short time for half of a government's processes
+00:03:41,660 --> 00:03:44,230
+government's work onto agents
 
 80
-00:03:45,420 --> 00:03:47,590
+00:03:44,280 --> 00:03:46,530
 But I would rather see an ambitious target
 
 81
-00:03:47,640 --> 00:03:51,570
+00:03:46,580 --> 00:03:50,410
 with training behind it than a careful one with none
 
 82
-00:03:51,620 --> 00:03:55,030
-Now to Las Vegas, and Amazon's re:Invent conference
+00:03:50,460 --> 00:03:54,430
+The next stories share one question: who controls the AI?
 
 83
-00:03:55,080 --> 00:03:58,710
-AWS and Anthropic announced that Claude models
+00:03:54,480 --> 00:03:57,690
+Where the model runs, who operates it, and
 
 84
-00:03:58,760 --> 00:04:01,750
-can now run inside customers' own data centres
+00:03:57,740 --> 00:03:59,290
+who can see the data
 
 85
-00:04:01,800 --> 00:04:03,790
-for the first time
+00:03:59,340 --> 00:04:03,190
+Now to Las Vegas, and Amazon's re:Invent conference
 
 86
-00:04:03,840 --> 00:04:08,070
-It works through a service called AWS AI Factories
+00:04:03,240 --> 00:04:06,130
+AWS and Anthropic announced that Claude models
 
 87
-00:04:08,120 --> 00:04:11,190
-AWS installs and operates the hardware
+00:04:06,180 --> 00:04:09,170
+can now run inside customers' own data centres
 
 88
-00:04:11,240 --> 00:04:14,110
-The customer provides the space and the power
+00:04:09,220 --> 00:04:10,910
+for the first time
 
 89
-00:04:14,160 --> 00:04:19,290
-AWS says its Nitro v7 system gives "Zero Operator Access"
+00:04:10,960 --> 00:04:15,090
+It works through a service called AWS AI Factories
 
 90
-00:04:19,340 --> 00:04:22,390
-That is designed to stop anyone, including
+00:04:15,140 --> 00:04:18,310
+AWS installs and operates the hardware
 
 91
-00:04:22,440 --> 00:04:27,230
-AWS staff and model providers, from reaching customer data
+00:04:18,360 --> 00:04:21,190
+The customer provides the space and the power
 
 92
-00:04:27,280 --> 00:04:29,430
-And Claude is not alone
+00:04:21,240 --> 00:04:27,050
+AWS says its Nitro v7 system gives "Zero Operator Access"
 
 93
-00:04:29,480 --> 00:04:32,830
-A day earlier, OpenAI said it is also bringing
+00:04:27,100 --> 00:04:29,510
+That is designed to stop anyone, including
 
 94
-00:04:32,880 --> 00:04:35,770
-its models to customers' data centres through
+00:04:29,560 --> 00:04:34,270
+AWS staff and model providers, from reaching customer data
 
 95
-00:04:35,820 --> 00:04:38,190
-AWS AI Factories
+00:04:34,320 --> 00:04:36,210
+And Claude is not alone
 
 96
-00:04:38,240 --> 00:04:39,830
-What does it mean?
+00:04:36,260 --> 00:04:39,470
+A day earlier, OpenAI said it is also bringing
 
 97
-00:04:39,880 --> 00:04:43,250
-Until now, a regulated organisation had two choices
+00:04:39,520 --> 00:04:42,350
+its models to customers' data centres through
 
 98
-00:04:43,300 --> 00:04:46,330
-Send data to a frontier model in someone's
+00:04:42,400 --> 00:04:44,470
+AWS AI Factories
 
 99
-00:04:46,380 --> 00:04:49,690
-cloud, or run a smaller open model at home
+00:04:44,520 --> 00:04:45,910
+What does it mean?
 
 100
-00:04:49,740 --> 00:04:52,610
-This adds a third: a frontier model, at home
+00:04:45,960 --> 00:04:49,750
+Until now, a regulated organisation had two choices
 
 101
-00:04:52,660 --> 00:04:54,930
-with the vendor running the hardware
+00:04:49,800 --> 00:04:52,570
+Send data to a frontier model in someone's
 
 102
-00:04:54,980 --> 00:04:57,910
-One of the first names is from our region
+00:04:52,620 --> 00:04:56,030
+cloud, or run a smaller open model at home
 
 103
-00:04:57,960 --> 00:05:00,870
-Akbank, one of Türkiye's largest private banks
+00:04:56,080 --> 00:04:59,430
+This adds a third: a frontier model, at home
 
 104
-00:05:00,920 --> 00:05:02,290
-is looking at it
+00:04:59,480 --> 00:05:02,030
+with the vendor running the hardware
 
 105
-00:05:02,340 --> 00:05:05,270
-Its executive vice president, Gökhan Gökçay
+00:05:02,080 --> 00:05:05,070
+One of the first names is from our region
 
 106
-00:05:05,320 --> 00:05:08,470
-says banks in Türkiye work under strict local
+00:05:05,120 --> 00:05:08,230
+Akbank, one of Türkiye's largest private banks
 
 107
-00:05:08,520 --> 00:05:12,250
-rules on where their systems and data must reside
+00:05:08,280 --> 00:05:09,810
+is looking at it
 
 108
-00:05:12,300 --> 00:05:14,630
-No Gulf customer is named so far
+00:05:09,860 --> 00:05:12,570
+Its executive vice president, Gökhan Gökçay
 
 109
-00:05:14,680 --> 00:05:17,120
-But the same question, where must the data
+00:05:12,620 --> 00:05:15,830
+says banks in Türkiye work under strict local
 
 110
-00:05:17,170 --> 00:05:20,810
-sit, runs through banking and government across the Gulf
+00:05:15,880 --> 00:05:19,910
+rules on where their systems and data must reside
 
 111
-00:05:20,860 --> 00:05:22,250
-What are we watching?
+00:05:19,960 --> 00:05:22,050
+No Gulf customer is named so far
 
 112
-00:05:22,300 --> 00:05:24,690
-The price, which the announcement does not
+00:05:22,100 --> 00:05:24,290
+But the same question, where must the data
 
 113
-00:05:24,740 --> 00:05:27,050
-give, and the first Gulf name
+00:05:24,340 --> 00:05:27,790
+sit, runs through banking and government across the Gulf
 
 114
-00:05:27,100 --> 00:05:28,530
-Now to Washington
+00:05:27,840 --> 00:05:29,510
+What are we watching?
 
 115
-00:05:28,580 --> 00:05:32,290
-On 30 November, Nvidia said it will use chip-tracking
+00:05:29,560 --> 00:05:31,970
+The price, which the announcement does not
 
 116
-00:05:32,340 --> 00:05:36,810
-technology, and it created three senior security roles
+00:05:32,020 --> 00:05:34,330
+give, and the first Gulf name
 
 117
-00:05:36,860 --> 00:05:39,750
-AI cloud providers outside the United States
+00:05:34,380 --> 00:05:35,710
+Now to Washington
 
 118
-00:05:39,800 --> 00:05:43,050
-that rent out its chips must now run Nvidia's
+00:05:35,760 --> 00:05:39,450
+On 30 November, Nvidia said it will use chip-tracking
 
 119
-00:05:43,100 --> 00:05:44,990
-"Fleet Intelligence" software
+00:05:39,500 --> 00:05:43,750
+technology, and it created three senior security roles
 
 120
-00:05:45,040 --> 00:05:49,110
-It verifies where each chip is and that it is genuine
+00:05:43,800 --> 00:05:46,650
+AI cloud providers outside the United States
 
 121
-00:05:49,160 --> 00:05:53,770
-Nvidia says more than 100,000 chips are already on it
+00:05:46,700 --> 00:05:50,310
+that rent out its chips must now run Nvidia's
 
 122
-00:05:53,820 --> 00:05:56,890
-The three roles are a chief compliance officer
+00:05:50,360 --> 00:05:52,410
+"Fleet Intelligence" software
 
 123
-00:05:56,940 --> 00:05:59,650
-a chief security officer and a vice president
+00:05:52,460 --> 00:05:56,470
+It verifies where each chip is and that it is genuine
 
 124
-00:05:59,700 --> 00:06:02,430
-for global intelligence and national security
+00:05:56,520 --> 00:06:01,110
+Nvidia says more than 100,000 chips are already on it
 
 125
-00:06:02,480 --> 00:06:06,510
-In Nvidia's statement, its chief executive
+00:06:01,160 --> 00:06:04,030
+The three roles are a chief compliance officer
 
 126
-00:06:06,560 --> 00:06:09,370
-Jensen Huang, called protecting US national
+00:06:04,080 --> 00:06:06,630
+a chief security officer and a vice president
 
 127
-00:06:09,420 --> 00:06:12,930
-security and US technology leadership "core
+00:06:06,680 --> 00:06:09,740
+for global intelligence and national security
 
 128
-00:06:12,980 --> 00:06:14,970
-priorities" for the company
+00:06:09,790 --> 00:06:12,870
+In Nvidia's statement, its chief executive
 
 129
-00:06:15,020 --> 00:06:18,930
-Then, on 3 December, Mr Huang faced a three-hour
+00:06:12,920 --> 00:06:16,210
+Jensen Huang, called protecting US national
 
 130
-00:06:18,980 --> 00:06:20,090
-Senate hearing
+00:06:16,260 --> 00:06:19,550
+security and US technology leadership "core
 
 131
-00:06:20,140 --> 00:06:23,270
-The BBC reports his words: "Regretfully, I
+00:06:19,600 --> 00:06:21,610
+priorities" for the company
 
 132
-00:06:23,320 --> 00:06:25,690
-do believe that computers are being smuggled
+00:06:21,660 --> 00:06:25,750
+Then, on 3 December, Mr Huang faced a three-hour
 
 133
-00:06:25,740 --> 00:06:28,470
-with our chips in it." He said this came from
+00:06:25,800 --> 00:06:27,030
+Senate hearing
 
 134
-00:06:28,520 --> 00:06:31,430
-customers, not from Nvidia itself, and that
+00:06:27,080 --> 00:06:30,390
+The BBC reports his words: "Regretfully, I
 
 135
-00:06:31,480 --> 00:06:34,010
-the supply chain is very complicated
+00:06:30,440 --> 00:06:32,850
+do believe that computers are being smuggled
 
 136
-00:06:34,060 --> 00:06:36,290
-The committee's leaders indicated they will
+00:06:32,900 --> 00:06:35,910
+with our chips in it." He said this came from
 
 137
-00:06:36,340 --> 00:06:39,010
-subpoena Nvidia's board
+00:06:35,960 --> 00:06:39,010
+customers, not from Nvidia itself, and that
 
 138
-00:06:39,060 --> 00:06:42,190
-And Howard Lutnick, the US Commerce Secretary
+00:06:39,060 --> 00:06:42,370
+the supply chain is very complicated
 
 139
-00:06:42,240 --> 00:06:45,230
-is due to testify on 17 December
+00:06:42,420 --> 00:06:44,510
+The committee's leaders indicated they will
 
 140
-00:06:45,280 --> 00:06:46,670
-What does it mean here?
+00:06:44,560 --> 00:06:46,550
+subpoena Nvidia's board
 
 141
-00:06:46,720 --> 00:06:48,970
-Last week, we covered the new questions about
+00:06:46,600 --> 00:06:49,570
+And Howard Lutnick, the US Commerce Secretary
 
 142
-00:06:49,020 --> 00:06:50,870
-who rents Nvidia's chips
+00:06:49,620 --> 00:06:52,670
+is due to testify on 17 December
 
 143
-00:06:50,920 --> 00:06:52,850
-This goes a step further
+00:06:52,720 --> 00:06:54,470
+What does it mean here?
 
 144
-00:06:52,900 --> 00:06:55,930
-So tracking software, and questions about who
+00:06:54,520 --> 00:06:56,950
+Last week, we covered the new questions about
 
 145
-00:06:55,980 --> 00:06:58,710
-uses the chips, are becoming part of doing
+00:06:57,000 --> 00:06:58,990
+who rents Nvidia's chips
 
 146
-00:06:58,760 --> 00:06:59,910
-business with Nvidia
+00:06:59,040 --> 00:07:00,490
+This goes a step further
 
 147
-00:06:59,960 --> 00:07:02,770
-And notice where the rule comes from
+00:07:00,540 --> 00:07:04,030
+So tracking software, and questions about who
 
 148
-00:07:02,820 --> 00:07:04,650
-This is not a new law
+00:07:04,080 --> 00:07:06,790
+uses the chips, are becoming part of doing
 
 149
-00:07:04,700 --> 00:07:07,210
-It is a condition set by the chip maker itself
+00:07:06,840 --> 00:07:08,510
+business with Nvidia
 
 150
-00:07:07,260 --> 00:07:10,770
-on cloud providers outside the United States
+00:07:08,560 --> 00:07:10,870
+And notice where the rule comes from
 
 151
-00:07:10,820 --> 00:07:12,410
-What are we watching?
+00:07:10,920 --> 00:07:12,610
+This is not a new law
 
 152
-00:07:12,460 --> 00:07:15,930
-The Commerce Secretary's testimony on 17 December
+00:07:12,660 --> 00:07:15,390
+It is a condition set by the chip maker itself
 
 153
-00:07:15,980 --> 00:07:19,190
-and whether Congress turns any of this into law
+00:07:15,440 --> 00:07:18,970
+on cloud providers outside the United States
 
 154
-00:07:19,240 --> 00:07:20,610
-Three quick stories
-
-155
-00:07:20,660 --> 00:07:22,310
-First, Anthropic
-
-156
-00:07:22,360 --> 00:07:25,830
-The National reports that Dario Amodei, Anthropic's
-
-157
-00:07:25,880 --> 00:07:28,610
-chief executive, is delaying the training of
-
-158
-00:07:28,660 --> 00:07:31,610
-its next model by at least six weeks
-
-159
-00:07:31,660 --> 00:07:34,510
-He says the time is for stronger security
-
-160
-00:07:34,560 --> 00:07:38,170
-and that it was a choice, not a response to an incident
-
-161
-00:07:38,220 --> 00:07:40,630
-He also asked the US Congress for safeguards
-
-162
-00:07:40,680 --> 00:07:44,550
-on frontier AI and tighter chip export controls
-
-163
-00:07:44,600 --> 00:07:46,270
-Why does it matter?
-
-164
-00:07:46,320 --> 00:07:48,590
-Teams that build on Claude can expect the next
-
-165
-00:07:48,640 --> 00:07:50,530
-model later than planned
-
-166
-00:07:50,580 --> 00:07:54,990
-Second, Amazon released Ergo, an AI model with open weights
-
-167
-00:07:55,040 --> 00:07:59,130
-Anyone can download it and run it on their own hardware
-
-168
-00:07:59,180 --> 00:08:02,390
-It has 1.1 trillion parameters, and Amazon
-
-169
-00:08:02,440 --> 00:08:06,370
-says the licence is free and allows commercial products
-
-170
-00:08:06,420 --> 00:08:10,470
-Amazon built it for software work and for AI agents
-
-171
-00:08:10,520 --> 00:08:13,430
-In Amazon's own tests, it ranks first among
-
-172
-00:08:13,480 --> 00:08:17,310
-US open-weights models on seven coding benchmarks
-
-173
-00:08:17,360 --> 00:08:19,870
-If you rent it from Amazon instead, it costs
-
-174
-00:08:19,920 --> 00:08:24,130
-1 dollar per million input tokens, and 3 for output
-
-175
-00:08:24,180 --> 00:08:26,570
-There is a hardware story too
-
-176
-00:08:26,620 --> 00:08:29,030
-The Decoder reports that Amazon paired Ergo
-
-177
-00:08:29,080 --> 00:08:32,010
-with a new chip set-up of its own, built for
-
-178
-00:08:32,060 --> 00:08:33,970
-much faster answers
-
-179
-00:08:34,020 --> 00:08:37,990
-Yet AWS still plans to add 2 million more Nvidia
-
-180
-00:08:38,040 --> 00:08:40,750
-chips by the end of 2028
-
-181
-00:08:40,800 --> 00:08:44,270
-Its own chips are an addition, not a replacement
-
-182
-00:08:44,320 --> 00:08:45,850
-Why does it matter?
-
-183
-00:08:45,900 --> 00:08:48,470
-It is one more route to a capable model that
-
-184
-00:08:48,520 --> 00:08:50,630
-stays inside your own walls
-
-185
-00:08:50,680 --> 00:08:54,130
-And these are the maker's own scores, so independent
-
-186
-00:08:54,180 --> 00:08:56,190
-tests will matter
-
-187
-00:08:56,240 --> 00:08:58,430
-Third, Nvidia again
-
-188
-00:08:58,480 --> 00:09:01,310
-Its software OpenShell sets what an AI agent
-
-189
-00:09:01,360 --> 00:09:04,910
-is allowed to touch: which systems, which data
-
-190
-00:09:04,960 --> 00:09:06,670
-which outside services
-
-191
-00:09:06,720 --> 00:09:09,750
-Justin Boitano, Nvidia's vice president of
-
-192
-00:09:09,800 --> 00:09:13,970
-enterprise, called it "the three-point seatbelt for agents"
-
-193
-00:09:14,020 --> 00:09:17,890
-Nvidia has given it to the Cloud Native Computing Foundation
-
-194
-00:09:17,940 --> 00:09:19,450
-Why does it matter?
-
-195
-00:09:19,500 --> 00:09:22,510
-Any plan to put agents to work, including a
-
-196
-00:09:22,560 --> 00:09:25,430
-government's, needs limits like these
-
-197
-00:09:25,480 --> 00:09:27,370
-One thing on the radar
-
-198
-00:09:27,420 --> 00:09:30,950
-In Cairo, CFA Society Egypt has launched an
-
-199
-00:09:31,000 --> 00:09:33,370
-AI investment challenge for students
-
-200
-00:09:33,420 --> 00:09:37,630
-14 teams from eight Egyptian universities are taking part
-
-201
-00:09:37,680 --> 00:09:41,430
-It is a small sign of where finance talent is heading
-
-202
-00:09:41,480 --> 00:09:44,220
-And one event to explain before it starts
-
-203
-00:09:44,270 --> 00:09:47,760
-GITEX Global opens in Dubai on Monday, the
-
-204
-00:09:47,810 --> 00:09:49,030
-seventh of December
-
-205
-00:09:49,080 --> 00:09:50,450
-So what is it?
-
-206
-00:09:50,500 --> 00:09:55,630
-GITEX is a technology trade show, now in its 46th edition
-
-207
-00:09:55,680 --> 00:09:58,370
-Its organisers call it the world's largest
-
-208
-00:09:58,420 --> 00:10:00,330
-tech and AI event
-
-209
-00:10:00,380 --> 00:10:03,850
-They expect more than 6,000 exhibitors, and
-
-210
-00:10:03,900 --> 00:10:07,510
-visitors from more than 120 countries
-
-211
-00:10:07,560 --> 00:10:10,210
-This year it opens with a one-day summit at
-
-212
-00:10:10,260 --> 00:10:11,650
-Dubai World Trade Centre
-
-213
-00:10:11,700 --> 00:10:15,930
-Then the show moves to its new home at Expo City Dubai
-
-214
-00:10:15,980 --> 00:10:18,130
-from the 8th to the 11th
-
-215
-00:10:18,180 --> 00:10:22,030
-The big names are on the floor: AWS, Etisalat
-
-216
-00:10:22,080 --> 00:10:28,330
-G42, Google, Huawei, IBM, Lenovo, Microsoft and Oracle
-
-217
-00:10:28,380 --> 00:10:30,090
-And so are governments
-
-218
-00:10:30,140 --> 00:10:32,990
-The organisers count more than 400 government
-
-219
-00:10:33,040 --> 00:10:35,130
-entities among the exhibitors
-
-220
-00:10:35,180 --> 00:10:36,900
-What does it mean for the region?
-
-221
-00:10:36,950 --> 00:10:39,530
-GITEX is where many of the Gulf's technology
-
-222
-00:10:39,580 --> 00:10:42,510
-projects are announced: partnerships and launches
-
-223
-00:10:42,560 --> 00:10:45,270
-in one week, in one place
-
-224
-00:10:45,320 --> 00:10:48,190
-And look at this year's themes in the organisers'
-
-225
-00:10:48,240 --> 00:10:51,430
-programme: AI sovereignty, regulation, the
-
-226
-00:10:51,480 --> 00:10:54,230
-agentic economy and data centres
-
-227
-00:10:54,280 --> 00:10:57,010
-Those are the same themes as this episode
-
-228
-00:10:57,060 --> 00:10:58,450
+00:07:19,020 --> 00:07:20,490
 What are we watching?
 
+155
+00:07:20,540 --> 00:07:23,970
+The Commerce Secretary's testimony on 17 December
+
+156
+00:07:24,020 --> 00:07:27,210
+and whether Congress turns any of this into law
+
+157
+00:07:27,260 --> 00:07:28,850
+Three more stories
+
+158
+00:07:28,900 --> 00:07:31,010
+First, Anthropic
+
+159
+00:07:31,060 --> 00:07:34,390
+The National reports that Dario Amodei, Anthropic's
+
+160
+00:07:34,440 --> 00:07:37,230
+chief executive, is delaying the training of
+
+161
+00:07:37,280 --> 00:07:40,270
+its next model by at least six weeks
+
+162
+00:07:40,320 --> 00:07:42,630
+He says the time is for stronger security
+
+163
+00:07:42,680 --> 00:07:46,450
+and that it was a choice, not a response to an incident
+
+164
+00:07:46,500 --> 00:07:48,790
+He also asked the US Congress for safeguards
+
+165
+00:07:48,840 --> 00:07:52,750
+on frontier AI and tighter chip export controls
+
+166
+00:07:52,800 --> 00:07:54,290
+Why does it matter?
+
+167
+00:07:54,340 --> 00:07:56,770
+Teams that build on Claude can expect the next
+
+168
+00:07:56,820 --> 00:07:58,990
+model later than planned
+
+169
+00:07:59,040 --> 00:08:03,770
+Second, Amazon released Ergo, an AI model with open weights
+
+170
+00:08:03,820 --> 00:08:07,430
+Anyone can download it and run it on their own hardware
+
+171
+00:08:07,480 --> 00:08:10,810
+It has 1.1 trillion parameters, and Amazon
+
+172
+00:08:10,860 --> 00:08:14,690
+says the licence is free and allows commercial products
+
+173
+00:08:14,740 --> 00:08:18,330
+Amazon built it for software work and for AI agents
+
+174
+00:08:18,380 --> 00:08:21,697
+In Amazon's own tests, it ranks first among
+
+175
+00:08:21,747 --> 00:08:25,510
+US open-weights models on seven coding benchmarks
+
+176
+00:08:25,560 --> 00:08:28,130
+If you rent it from Amazon instead, it costs
+
+177
+00:08:28,180 --> 00:08:31,690
+1 dollar per million input tokens, and 3 dollars
+
+178
+00:08:31,740 --> 00:08:34,230
+per million output tokens
+
+179
+00:08:34,280 --> 00:08:35,850
+What does that mean?
+
+180
+00:08:35,900 --> 00:08:38,430
+A token is a piece of a word
+
+181
+00:08:38,480 --> 00:08:43,170
+OpenAI's rule of thumb: 100 tokens is about 75 words
+
+182
+00:08:43,220 --> 00:08:48,650
+So one million tokens is roughly 750,000 words
+
+183
+00:08:48,700 --> 00:08:51,370
+Input is what you send the model: your question
+
+184
+00:08:51,420 --> 00:08:53,290
+and your documents
+
+185
+00:08:53,340 --> 00:08:57,310
+Output is what it writes back, and output costs more
+
+186
+00:08:57,360 --> 00:09:00,950
+For comparison, on Anthropic's own price list
+
+187
+00:09:01,000 --> 00:09:04,350
+Claude Sonnet 5.5 costs 2 dollars in and 10
+
+188
+00:09:04,400 --> 00:09:08,530
+out, and Claude Opus 5.5 costs 4 dollars in
+
+189
+00:09:08,580 --> 00:09:09,860
+and 20 out
+
+190
+00:09:09,910 --> 00:09:13,110
+But the price per token is not the whole bill
+
+191
+00:09:13,160 --> 00:09:15,590
+because models use different numbers of tokens
+
+192
+00:09:15,640 --> 00:09:17,470
+for the same job
+
+193
+00:09:17,520 --> 00:09:20,490
+Amazon says that on its own software tasks
+
+194
+00:09:20,540 --> 00:09:24,770
+Ergo averaged 1.41 dollars per task, about
+
+195
+00:09:24,820 --> 00:09:29,310
+10 per cent less than the open model Kimi K3.1 Pro
+
+196
+00:09:29,360 --> 00:09:32,150
+And on that same test, the closed models from
+
+197
+00:09:32,200 --> 00:09:35,870
+Anthropic and OpenAI still scored higher
+
+198
+00:09:35,920 --> 00:09:40,290
+So, on Amazon's own numbers, Ergo wins on price
+
+199
+00:09:40,340 --> 00:09:41,810
+not on top scores
+
+200
+00:09:41,860 --> 00:09:43,970
+There is a hardware story too
+
+201
+00:09:44,020 --> 00:09:46,650
+The Decoder reports that Amazon paired Ergo
+
+202
+00:09:46,700 --> 00:09:49,610
+with a new chip set-up of its own, built for
+
+203
+00:09:49,660 --> 00:09:51,490
+much faster answers
+
+204
+00:09:51,540 --> 00:09:55,410
+Yet AWS still plans to add 2 million more Nvidia
+
+205
+00:09:55,460 --> 00:09:58,090
+chips by the end of 2028
+
+206
+00:09:58,140 --> 00:10:01,390
+Its own chips are an addition, not a replacement
+
+207
+00:10:01,440 --> 00:10:02,450
+Why does it matter?
+
+208
+00:10:02,500 --> 00:10:05,710
+Download it, and it is one more route to a
+
+209
+00:10:05,760 --> 00:10:08,750
+capable model inside your own walls
+
+210
+00:10:08,800 --> 00:10:11,490
+Rent it, and it costs less per token than the
+
+211
+00:10:11,540 --> 00:10:13,170
+leading closed models
+
+212
+00:10:13,220 --> 00:10:16,390
+And these are Amazon's own scores, so independent
+
+213
+00:10:16,440 --> 00:10:18,530
+tests will matter
+
+214
+00:10:18,580 --> 00:10:20,270
+Third, Nvidia again
+
+215
+00:10:20,320 --> 00:10:23,150
+Its software OpenShell sets what an AI agent
+
+216
+00:10:23,200 --> 00:10:26,810
+is allowed to touch: which systems, which data
+
+217
+00:10:26,860 --> 00:10:28,350
+which outside services
+
+218
+00:10:28,400 --> 00:10:31,710
+Justin Boitano, Nvidia's vice president of
+
+219
+00:10:31,760 --> 00:10:36,110
+enterprise, called it "the three-point seatbelt for agents"
+
+220
+00:10:36,160 --> 00:10:39,970
+Nvidia has given it to the Cloud Native Computing Foundation
+
+221
+00:10:40,020 --> 00:10:41,530
+Why does it matter?
+
+222
+00:10:41,580 --> 00:10:44,370
+Any plan to put agents to work, including a
+
+223
+00:10:44,420 --> 00:10:47,070
+government's, needs limits like these
+
+224
+00:10:47,120 --> 00:10:48,570
+One thing on the radar
+
+225
+00:10:48,620 --> 00:10:52,070
+In Cairo, CFA Society Egypt has launched an
+
+226
+00:10:52,120 --> 00:10:54,410
+AI investment challenge for students
+
+227
+00:10:54,460 --> 00:10:59,070
+14 teams from eight Egyptian universities are taking part
+
+228
+00:10:59,120 --> 00:11:02,430
+It is a small sign of where finance talent is heading
+
 229
-00:10:58,500 --> 00:11:00,850
-Which government projects are announced, who
+00:11:02,480 --> 00:11:05,230
+And one event to explain before it starts
 
 230
-00:11:00,900 --> 00:11:04,250
-builds them, and where the AI behind them runs
+00:11:05,280 --> 00:11:08,620
+GITEX Global opens in Dubai on Monday, the
 
 231
-00:11:04,300 --> 00:11:07,230
-We'll bring you the biggest announcements as they land
+00:11:08,670 --> 00:11:09,970
+seventh of December
 
 232
-00:11:07,280 --> 00:11:09,390
-The week in three points
+00:11:10,020 --> 00:11:11,230
+So what is it?
 
 233
-00:11:09,440 --> 00:11:13,530
-One: the UAE is training 80,000 people while
+00:11:11,280 --> 00:11:16,310
+GITEX is a technology trade show, now in its 46th edition
 
 234
-00:11:13,580 --> 00:11:16,430
-it builds the platform for government agents
+00:11:16,360 --> 00:11:18,770
+Its organisers call it the world's largest
 
 235
-00:11:16,480 --> 00:11:19,250
-Two: Claude and OpenAI's models can now run
+00:11:18,820 --> 00:11:20,250
+tech and AI event
 
 236
-00:11:19,300 --> 00:11:22,010
-inside a customer's own data centre
+00:11:20,300 --> 00:11:24,170
+They expect more than 6,000 exhibitors, and
 
 237
-00:11:22,060 --> 00:11:25,450
-Three: Nvidia is tracking its chips, and its
+00:11:24,220 --> 00:11:27,550
+visitors from more than 120 countries
 
 238
-00:11:25,500 --> 00:11:29,230
-chief has told the Senate that some were smuggled
+00:11:27,600 --> 00:11:30,430
+This year it opens with a one-day summit at
 
 239
-00:11:29,280 --> 00:11:32,490
-And the thread tying them together: control
+00:11:30,480 --> 00:11:32,510
+Dubai World Trade Centre
 
 240
-00:11:32,540 --> 00:11:35,450
-Who runs the model, where the data sits, and
+00:11:32,560 --> 00:11:36,450
+Then the show moves to its new home at Expo City Dubai
 
 241
-00:11:35,500 --> 00:11:37,410
-who is watching the chips
+00:11:36,500 --> 00:11:38,490
+from the 8th to the 11th
 
 242
-00:11:37,460 --> 00:11:38,850
-And you?
+00:11:38,540 --> 00:11:42,570
+The big names are on the floor: AWS, Etisalat
 
 243
-00:11:38,900 --> 00:11:41,230
-Where does your AI run today, and who else
+00:11:42,620 --> 00:11:48,790
+G42, Google, Huawei, IBM, Lenovo, Microsoft and Oracle
 
 244
-00:11:41,280 --> 00:11:42,710
-can see the data?
+00:11:48,840 --> 00:11:51,170
+And so are governments
 
 245
-00:11:42,760 --> 00:11:45,190
-Next week: the announcements from GITEX that
+00:11:51,220 --> 00:11:54,150
+The organisers count more than 400 government
 
 246
-00:11:45,240 --> 00:11:47,110
-matter for this region
+00:11:54,200 --> 00:11:56,290
+entities among the exhibitors
 
 247
-00:11:47,160 --> 00:11:50,170
-If this episode was useful, give it a like
+00:11:56,340 --> 00:11:58,080
+What does it mean for the region?
 
 248
-00:11:50,220 --> 00:11:53,350
-subscribe to the channel, and tell us what you think
+00:11:58,130 --> 00:12:00,670
+GITEX is where many of the Gulf's technology
 
 249
-00:11:53,400 --> 00:11:54,890
+00:12:00,720 --> 00:12:03,690
+projects are announced: partnerships and launches
+
+250
+00:12:03,740 --> 00:12:06,670
+in one week, in one place
+
+251
+00:12:06,720 --> 00:12:09,510
+And look at this year's themes in the organisers'
+
+252
+00:12:09,560 --> 00:12:12,530
+programme: AI sovereignty, regulation, the
+
+253
+00:12:12,580 --> 00:12:15,270
+agentic economy and data centres
+
+254
+00:12:15,320 --> 00:12:17,390
+Those are the same themes as this episode
+
+255
+00:12:17,440 --> 00:12:19,470
+What are we watching?
+
+256
+00:12:19,520 --> 00:12:21,830
+Which government projects are announced, who
+
+257
+00:12:21,880 --> 00:12:25,170
+builds them, and where the AI behind them runs
+
+258
+00:12:25,220 --> 00:12:28,730
+We'll bring you the biggest announcements as they land
+
+259
+00:12:28,780 --> 00:12:30,890
+The week in three points
+
+260
+00:12:30,940 --> 00:12:34,870
+One: the UAE is training 80,000 people while
+
+261
+00:12:34,920 --> 00:12:37,570
+it builds the platform for government agents
+
+262
+00:12:37,620 --> 00:12:40,590
+Two: Claude can now run inside a customer's
+
+263
+00:12:40,640 --> 00:12:43,690
+own data centre, and OpenAI says its models
+
+264
+00:12:43,740 --> 00:12:45,070
+are coming too
+
+265
+00:12:45,120 --> 00:12:48,290
+Three: Nvidia is tracking its chips, and its
+
+266
+00:12:48,340 --> 00:12:52,090
+chief has told the Senate that some are being smuggled
+
+267
+00:12:52,140 --> 00:12:55,250
+And the thread tying them together: control
+
+268
+00:12:55,300 --> 00:12:58,250
+Who runs the model, where the data sits, and
+
+269
+00:12:58,300 --> 00:13:00,410
+who is watching the chips
+
+270
+00:13:00,460 --> 00:13:01,490
+And you?
+
+271
+00:13:01,540 --> 00:13:03,990
+Where does your AI run today, and who else
+
+272
+00:13:04,040 --> 00:13:05,410
+can see the data?
+
+273
+00:13:05,460 --> 00:13:07,970
+Next week: the announcements from GITEX that
+
+274
+00:13:08,020 --> 00:13:09,730
+matter for this region
+
+275
+00:13:09,780 --> 00:13:12,510
+If this episode was useful, give it a like
+
+276
+00:13:12,560 --> 00:13:16,150
+subscribe to the channel, and tell us what you think
+
+277
+00:13:16,200 --> 00:13:17,650
 Thanks for watching, take care

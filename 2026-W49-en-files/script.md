@@ -1,15 +1,13 @@
 [Section: Opening]
 
 [Face]
-Eighty thousand government employees, trained to work with AI agents.
+The UAE is training eighty thousand federal employees to work with AI agents.
 
-[Visual: number two years | to move half of federal work onto AI agents]
-Two years.
+[Visual: number 50 per cent | of UAE federal operations and services on agentic AI]
+The goal: 50 per cent of its operations and services on AI agents,
 
-[Pause]
-
-[Visual: number 50 per cent | of UAE federal operations and services on agentic AI within two years]
-That's the UAE's plan: 50 per cent of federal operations and services on AI agents.
+[Visual: number two years | the deadline the UAE has set itself]
+within two years.
 
 [On-Screen Text: 80,000+ employees · 50 per cent · two years]
 
@@ -18,7 +16,7 @@ What will it take?
 [Pause]
 
 [Visual: stock server room with blinking lights, animation]
-Also this week: Claude on-premises, and Nvidia's chief under oath.
+Also this week: Claude goes on-premises, and Nvidia's chief testifies.
 
 [Pause]
 
@@ -36,7 +34,7 @@ Let's start in Abu Dhabi.
 According to WAM, the Emirates News Agency, the UAE government has launched partnerships with nine technology companies.
 
 [Visual: title Etisalat · Inception42 · Presight · ai71]
-Their job is to build agentic AI skills among federal employees. The UAE names are Etisalat, Inception42, Presight and ai71.
+Their job is to build agentic AI skills among federal employees. The UAE companies are Etisalat, Inception42, Presight and ai71.
 
 [Visual: title Microsoft · Google Cloud · Oracle · AWS · Accenture]
 The global ones are Microsoft, Google Cloud, Oracle, Amazon Web Services and Accenture.
@@ -53,7 +51,7 @@ To put 80,000 in perspective: this is not one department. The training runs in f
 And to deliver it, the government is preparing 1,000 trainers of its own, drawn from 50 federal entities.
 
 [Visual: stock office workers in a training workshop with laptops]
-That means courses, labs and workshops at several levels, and a digital learning platform that itself runs on agentic AI.
+The programme includes courses, labs and workshops at several levels, and a digital learning platform that itself runs on agentic AI.
 
 [Pause]
 
@@ -86,7 +84,7 @@ Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is nati
 So who feels this first?
 
 [Visual: stock business handshake in an office lobby]
-Suppliers to the federal government. If half of its processes run through agents, the systems they sell may have to work with those agents.
+Suppliers to the federal government. If half of its operations and services run through agents, the systems they sell may have to work with those agents.
 
 [Visual: stock data center security lock, animation]
 And the word "sovereign" matters. It signals that where the models run, and who holds the data, will be part of the conversation.
@@ -98,14 +96,10 @@ What are we watching? Which services and processes move first, and how the two-y
 
 [Pause 2s]
 
-[Visual: motion network]
-This episode's theme: control. Governments and regulated companies want AI on their own terms, and this week the industry moved to offer it.
-
 [Section: Wissam's Take]
 
-[Visual: title Wissam's take]
-
-Before we go on: what's next is my opinion, not news.
+[Visual: title Wissam's take: opinion, not news]
+Before the next story, a short personal view. What follows is my opinion, from my own experience. It is not news reporting.
 
 [Face]
 In 25 years of enterprise software, I have rarely seen a project fail because of the technology. They fail because people were not ready for it.
@@ -119,7 +113,8 @@ What I would watch is how success gets counted. Not how many people finished a c
 
 [Pause]
 
-And there is a fair view on the other side: two years is a short time for half of a government's processes.
+[Visual: title The other view: is two years enough?]
+And there is a fair view on the other side: two years is a short time to move half of a government's work onto agents.
 
 [Face]
 But I would rather see an ambitious target with training behind it than a careful one with none.
@@ -127,6 +122,9 @@ But I would rather see an ambitious target with training behind it than a carefu
 [Pause 2s]
 
 [Section: Frontier AI Moves On-Premises]
+
+[Visual: motion network]
+The next stories share one question: who controls the AI? Where the model runs, who operates it, and who can see the data.
 
 [Visual: stock Las Vegas Strip at night]
 Now to Las Vegas, and Amazon's re:Invent conference.
@@ -220,7 +218,7 @@ Last week, we covered the new questions about who rents Nvidia's chips. This goe
 [Visual: stock GPU chip on a circuit board close-up]
 So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia.
 
-[Visual: stock server technician]
+[Visual: title Not a law: a condition set by Nvidia]
 And notice where the rule comes from. This is not a new law. It is a condition set by the chip maker itself, on cloud providers outside the United States.
 
 [Visual: title What we're watching: 17 December]
@@ -231,7 +229,7 @@ What are we watching? The Commerce Secretary's testimony on 17 December, and whe
 [Section: Anthropic Slows Down]
 
 [Visual: stock glowing neural network, animation]
-Three quick stories. First, Anthropic.
+Three more stories. First, Anthropic.
 
 [Visual: source 22169d0100]
 The National reports that Dario Amodei, Anthropic's chief executive, is delaying the training of its next model by at least six weeks.
@@ -259,7 +257,22 @@ It has 1.1 trillion parameters, and Amazon says the licence is free and allows c
 Amazon built it for software work and for AI agents. In Amazon's own tests, it ranks first among US open-weights models on seven coding benchmarks.
 
 [Visual: number 1 dollar | per million input tokens on Amazon Bedrock]
-If you rent it from Amazon instead, it costs 1 dollar per million input tokens, and 3 for output.
+If you rent it from Amazon instead, it costs 1 dollar per million input tokens, and 3 dollars per million output tokens.
+
+[Visual: number 750,000 | words, roughly, in one million tokens (OpenAI's rule of thumb)]
+What does that mean? A token is a piece of a word. OpenAI's rule of thumb: 100 tokens is about 75 words. So one million tokens is roughly 750,000 words.
+
+[Visual: stock person typing a question into a laptop, close-up]
+Input is what you send the model: your question and your documents. Output is what it writes back, and output costs more.
+
+[Visual: title Per million tokens, in / out: Ergo $1 / $3 · Claude Sonnet 5.5 $2 / $10 · Claude Opus 5.5 $4 / $20]
+For comparison, on Anthropic's own price list, Claude Sonnet 5.5 costs 2 dollars in and 10 out, and Claude Opus 5.5 costs 4 dollars in and 20 out.
+
+[Visual: number 1.41 dollars | Ergo's average cost per software task, Amazon's own test]
+But the price per token is not the whole bill, because models use different numbers of tokens for the same job. Amazon says that on its own software tasks, Ergo averaged 1.41 dollars per task, about 10 per cent less than the open model Kimi K3.1 Pro.
+
+[Visual: title Same test: Claude Opus 5.5 and GPT-6 Astra scored higher]
+And on that same test, the closed models from Anthropic and OpenAI still scored higher. So, on Amazon's own numbers, Ergo wins on price, not on top scores.
 
 [Pause]
 
@@ -270,7 +283,7 @@ There is a hardware story too. The Decoder reports that Amazon paired Ergo with 
 Yet AWS still plans to add 2 million more Nvidia chips by the end of 2028. Its own chips are an addition, not a replacement.
 
 [Visual: stock data center server racks, blue light, animation]
-Why does it matter? It is one more route to a capable model that stays inside your own walls. And these are the maker's own scores, so independent tests will matter.
+Why does it matter? Download it, and it is one more route to a capable model inside your own walls. Rent it, and it costs less per token than the leading closed models. And these are Amazon's own scores, so independent tests will matter.
 
 [Pause 2s]
 
@@ -316,7 +329,7 @@ This year it opens with a one-day summit at Dubai World Trade Centre. Then the s
 
 [Pause]
 
-[Visual: title AWS · Etisalat · G42 · Google · Huawei · IBM · Microsoft · Oracle]
+[Visual: title AWS · Etisalat · G42 · Google · Huawei · IBM · Lenovo · Microsoft · Oracle]
 The big names are on the floor: AWS, Etisalat, G42, Google, Huawei, IBM, Lenovo, Microsoft and Oracle.
 
 [Visual: number 400 | government entities among the exhibitors]
@@ -327,7 +340,7 @@ And so are governments. The organisers count more than 400 government entities a
 [Visual: title What it means for the region]
 What does it mean for the region?
 
-[Visual: stock business handshake at a technology conference]
+[Visual: title Announced at GITEX: partnerships and launches]
 GITEX is where many of the Gulf's technology projects are announced: partnerships and launches, in one week, in one place.
 
 [Visual: stock data center aerial view at night]
@@ -351,10 +364,10 @@ The week in three points.
 One: the UAE is training 80,000 people while it builds the platform for government agents.
 
 [Visual: title 2. Frontier AI comes to you]
-Two: Claude and OpenAI's models can now run inside a customer's own data centre.
+Two: Claude can now run inside a customer's own data centre, and OpenAI says its models are coming too.
 
 [Visual: title 3. Chips come with checks]
-Three: Nvidia is tracking its chips, and its chief has told the Senate that some were smuggled.
+Three: Nvidia is tracking its chips, and its chief has told the Senate that some are being smuggled.
 
 [Pause]
 

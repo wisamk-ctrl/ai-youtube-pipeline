@@ -72,6 +72,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "business handshake in an office lobby",
+    "id": "pixabay_38919",
+    "url": "https://pixabay.com/videos/id-38919/",
+    "author": "AlexKopeykin",
+    "author_url": "https://pixabay.com/users/AlexKopeykin-6178059/",
+    "provider": "pixabay"
+  },
+  {
     "query": "data center security lock, animation",
     "id": "pixabay_201748",
     "url": "https://pixabay.com/videos/id-201748/",
@@ -192,22 +200,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "server technician",
-    "id": "pixabay_39350",
-    "url": "https://pixabay.com/videos/id-39350/",
-    "author": "motionstock",
-    "author_url": "https://pixabay.com/users/motionstock-13298494/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "server technician",
-    "id": "pixabay_23133",
-    "url": "https://pixabay.com/videos/id-23133/",
-    "author": "NewHumanDesigns",
-    "author_url": "https://pixabay.com/users/NewHumanDesigns-8896/",
-    "provider": "pixabay"
-  },
-  {
     "query": "glowing neural network, animation",
     "id": "pixabay_383951",
     "url": "https://pixabay.com/videos/id-383951/",
@@ -256,6 +248,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "person typing a question into a laptop, close-up",
+    "id": "pixabay_3145",
+    "url": "https://pixabay.com/videos/id-3145/",
+    "author": "Life-Of-Vids",
+    "author_url": "https://pixabay.com/users/Life-Of-Vids-1282862/",
+    "provider": "pixabay"
+  },
+  {
     "query": "data center server racks, blue light, animation",
     "id": "pixabay_5142",
     "url": "https://pixabay.com/videos/id-5142/",
@@ -264,11 +264,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "business handshake at a technology conference",
-    "id": "pixabay_88425",
-    "url": "https://pixabay.com/videos/id-88425/",
-    "author": "epic_somersault",
-    "author_url": "https://pixabay.com/users/epic_somersault-23359240/",
+    "query": "data center server racks, blue light, animation",
+    "id": "pixabay_5086",
+    "url": "https://pixabay.com/videos/id-5086/",
+    "author": "tommyvideo",
+    "author_url": "https://pixabay.com/users/tommyvideo-3092371/",
     "provider": "pixabay"
   }
 ]
