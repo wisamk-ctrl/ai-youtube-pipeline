@@ -1,7 +1,10 @@
 [Section: Opening]
 
 [Face]
-Eighty thousand government employees. Two years.
+Eighty thousand government employees.
+
+[Visual: number two years | to move half of federal work onto AI agents]
+Two years.
 
 [Pause]
 

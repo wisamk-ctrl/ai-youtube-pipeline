@@ -1,30 +1,30 @@
 [
   {
     "title": "The UAE's 80,000-Person Agent Plan",
-    "start": 30.01,
-    "end": 59.37,
+    "start": 29.34,
+    "end": 58.51,
     "file": "short_01.mp4",
-    "episode_start": 35.01,
+    "episode_start": 29.34,
     "hook": "",
     "cover": "short_01_cover.png",
     "cover_style": "scene"
   },
   {
     "title": "Wissam's Take",
-    "start": 184.41,
-    "end": 216.19,
+    "start": 183.86,
+    "end": 208.31,
     "file": "short_02.mp4",
-    "episode_start": 189.41,
+    "episode_start": 188.86,
     "hook": "",
     "cover": "short_02_cover.png",
     "cover_style": "scene"
   },
   {
     "title": "Frontier AI Moves On-Premises",
-    "start": 229.95,
-    "end": 257.63,
+    "start": 229.42,
+    "end": 257.57,
     "file": "short_03.mp4",
-    "episode_start": 234.95,
+    "episode_start": 234.42,
     "hook": "",
     "cover": "short_03_cover.png",
     "cover_style": "scene"

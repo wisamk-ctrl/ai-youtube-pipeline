@@ -1,22 +1,22 @@
 # Voice-first pack · 2026-W49-en
 
-13 chunks · about 11.4 min of speech, 48 s of face · ≈ 55 credits (speech ≈ 3/min, 1 minimum per call; Avatar IV ≈ 21/min).
+13 chunks · about 11.4 min of speech, 47 s of face · ≈ 55 credits (speech ≈ 3/min, 1 minimum per call; Avatar IV ≈ 21/min).
 
 1. Every chunk: `create_speech` with voice `25dd1b60a483415185d86ecc1465a8ff`, the text exactly as below (keep the break tags).
 2. Face chunks also: `create_video_from_avatar` with look `1df5311275d0482cbe916ab841005526` (Professional in blue shirt), `audioUrl` = that chunk's speech URL, Avatar IV, 1080p, landscape.
 3. Commit `reviewed/2026-W49-en/voice.yaml` (format: `pipeline/video/voicefirst.py`) with every chunk's
    `audio` (and `video` for face chunks), then run weekly-roundup with phase `assemble`, this week.
 
-## 01-face (face, 48 chars)
+## 01-face (face, 37 chars)
 
 ```
-Eighty thousand government employees. Two years.
+Eighty thousand government employees.
 ```
 
-## 02-voice (voice, 185 chars)
+## 02-voice (voice, 196 chars)
 
 ```
-That's the UAE's plan: 50 per cent of federal operations and services on AI agents. So what does it take to get there? Also this week: Claude on-premises, and Nvidia's chief under oath.
+Two years. That's the UAE's plan: 50 per cent of federal operations and services on AI agents. So what does it take to get there? Also this week: Claude on-premises, and Nvidia's chief under oath.
 ```
 
 ## 03-face (face, 144 chars)
