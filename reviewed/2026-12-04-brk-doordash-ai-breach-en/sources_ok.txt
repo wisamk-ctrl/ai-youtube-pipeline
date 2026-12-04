@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-04 12:53 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) DoorDash says hackers used AI tools to reach customer data.  ← Gulf Coast News and Weather (a9ec0641b1)
+- (2) Names, emails, phone numbers and delivery addresses were exposed, the company says.  ← Gulf Coast News and Weather (a9ec0641b1)
+- (3) DoorDash has not said how many customers were hit.  ← Gulf Coast News and Weather (a9ec0641b1)
+- (4) No passwords or payment details were accessed, DoorDash says.  ← Gulf Coast News and Weather (a9ec0641b1)
+- (5) A day earlier, Apple, Google, Microsoft and OpenAI backed new US encryption guidance.  ← Gulf Coast News and Weather (a9ec0641b1)
+- (6) The NSA warns advancing AI models threaten today's cryptography.  ← Gulf Coast News and Weather (a9ec0641b1)
+- (7) Would your company trust AI to guard customer data?  ← regional line, no facts
