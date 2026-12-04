@@ -79,3 +79,8 @@
 # Arabic Wikipedia spells it جايتكس. 2026-12-04: every IPA tried sounded a little off; the plain respelling
 # "Jytex" (no slashes: spoken in place of the word) is the one the founder chose by ear.
 "GITEX": "Jytex"
+
+# The founder's family name (2026-12-04). He settled it by ear for the Arabic voice in another session
+# (config/pronunciation.yaml: "ke-sh-ek" with a clear sh, written "Kishshek") and asked for the same choice here.
+# A plain respelling, not IPA: the IPA spelling of 29 November came out wrong and was removed.
+"Kishek": "Kishshek"
