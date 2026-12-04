@@ -740,6 +740,10 @@ re-render kept it.
 ## 2026-11-29: the founder's name came out wrong, and the livelier delivery was not wanted (W48-en)
 - The phonetic spelling added for "Wissam Kishek" made the voice say the name wrong. Removed from
   `config/pronunciations_en.yaml`; a test keeps it out. Other Arabic names keep theirs.
+- **2026-12-04, the Arabic voice:** «كيشك» also came out wrong ("ke-sh-ek" with a clear sh is right). The founder
+  heard eight short HeyGen clips of the intro line and chose "Kishshek" (`config/pronunciation.yaml`; subtitles keep
+  «كيشك»). The marked spelling «كِشِّك» sounded right too but cannot be used: `speakable` strips vowel marks after the
+  map. A name is settled by ear, on clips that differ only in the name (same line, same seed).
 - The W48-en `speech.yaml` (excited, warm sign-off, faster, more pitch) is removed: back to the plain delivery of
   W46 and W47 until the founder fixes the voice at source in HeyGen and ElevenLabs.
 - A delivery change re-voices every line, so the edit is re-timed; the shots and cards are reused.

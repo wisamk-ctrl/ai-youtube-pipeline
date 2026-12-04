@@ -50,3 +50,13 @@ def test_chatgpt_pair_is_deduped():
 
 def test_product_name_in_brackets_is_kept():
     assert speakable("اللي اسمه (Claude Opus 4.5) مهم", {}) == "اللي اسمه Claude Opus 4.5 مهم"
+
+
+def test_the_founders_name_is_said_the_way_he_chose():
+    """Founder 2026-12-04, after hearing eight clips: «كيشك» came out wrong in the Arabic voice; "Kishshek" (clip 5)
+    is right. Vowel marks are stripped from the voice text, so the marked Arabic spelling he also liked cannot be used.
+    Only the voice changes: the written script, and so the subtitles, keep «كيشك»."""
+    from pipeline.script_format import speakable
+    line = "معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا."
+    assert speakable(line) == line.replace("كيشك", "Kishshek")
+    assert speakable("I'm Wissam Kishek.") == "I'm Wissam Kishek."      # the English voice is not touched
