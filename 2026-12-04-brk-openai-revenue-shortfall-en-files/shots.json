@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 4.34,
+  "seconds": 4.34,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "6bd420eb5da897bccb9f947f.mp4",
+  "line": "OpenAI is missing its revenue targets, the Journal reports"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$50 billion | OpenAI annualized revenue, end of November",
+  "start": 4.34,
+  "end": 10.78,
+  "seconds": 6.44,
+  "notes": [
+   "absorbed a 2.7s visual shot"
+  ],
+  "asset": "77c2aee1fbb4c12debd83d6f.mp4",
+  "line": "It ended November at about $50 billion in annualized revenue That is roughly unchanged from two months earlier"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 10.78,
+  "end": 14.38,
+  "seconds": 3.6,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "And nearly 20% below the company's internal target for the quarter"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Nvidia headquarters",
+  "start": 14.38,
+  "end": 18.44,
+  "seconds": 4.06,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "2ef36f5fcdcae59d84c2666f.mp4",
+  "line": "Nvidia shares fell 7% as the AI trade came under pressure"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "CoreWeave headquarters",
+  "start": 18.44,
+  "end": 22.22,
+  "seconds": 3.78,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "bcd946240644df23b8889d8d.mp4",
+  "line": "Neocloud providers CoreWeave and Nebius both fell more than 8%"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$750 billion | OpenAI computing spend through 2030",
+  "start": 22.22,
+  "end": 27.66,
+  "seconds": 5.44,
+  "notes": [],
+  "asset": "40673cfa6dea43d6690cff73.mp4",
+  "line": "OpenAI has projected around $750 billion in computing spending through 2030"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "layered technology stack animation, chips and data centers",
+  "start": 27.66,
+  "end": 31.45,
+  "seconds": 3.79,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would your company still build on OpenAI after this?"
+ }
+]
