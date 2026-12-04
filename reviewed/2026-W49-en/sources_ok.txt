@@ -4,5 +4,6 @@ Lines with no news item behind them, by design:
 - "Wissam's take": a DRAFT of the founder's view, for him to confirm or rewrite;
 - "No Gulf customer is named so far" and "the price, which the announcement does not give": true of the About Amazon release as read on 2 December;
 - "Last week, we covered the new questions about who rents Nvidia's chips": W48, the quick story on chip renters;
-- the founder's biography in the welcome.
+- the founder's biography in the welcome;
+- the GITEX section's "what it means" lines (analysis); its facts are the organiser's release (721dfee12c), and "world's largest" is given as the organisers' claim.
 Left out on purpose: the personal allegations around Nvidia's chief and the Megaspeed link (founder's W48 decision); the royal names in the WAM and Wamda reports; Anthropic's share price.

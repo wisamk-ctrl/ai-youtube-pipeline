@@ -181,10 +181,16 @@ AI cloud providers outside the United States that rent out its chips must now ru
 [Visual: number 100,000 | Nvidia AI chips already on the tracking system]
 It verifies where each chip is and that it is genuine. Nvidia says more than 100,000 chips are already on it.
 
+[Visual: title Three new roles, all reporting to the CEO]
+The three roles are a chief compliance officer, a chief security officer and a vice president for global intelligence and national security.
+
+[Visual: title "Core priorities for NVIDIA"]
+In Nvidia's statement, its chief executive, Jensen Huang, called protecting US national security and US technology leadership "core priorities" for the company.
+
 [Pause]
 
 [Visual: source 7243800e8d]
-Then, on 3 December, Jensen Huang, Nvidia's chief executive, faced a three-hour Senate hearing.
+Then, on 3 December, Mr Huang faced a three-hour Senate hearing.
 
 [Visual: title "Computers are being smuggled with our chips in it"]
 The BBC reports his words: "Regretfully, I do believe that computers are being smuggled with our chips in it."
@@ -206,6 +212,12 @@ Last week, we covered the new questions about who rents Nvidia's chips. This goe
 
 [Visual: title More checks for anyone renting out Nvidia chips]
 So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia.
+
+[Visual: title A rule from the supplier, not from a government]
+And notice where the rule comes from. This is not a new law. It is a condition set by the chip maker itself, on cloud providers outside the United States.
+
+[Visual: title What we're watching: 17 December]
+What are we watching? The Commerce Secretary's testimony on 17 December, and whether Congress turns any of this into law.
 
 [Pause 2s]
 
@@ -236,8 +248,22 @@ Second, Amazon released Ergo, an AI model with open weights. Anyone can download
 [Visual: number 1.1 trillion | parameters in Amazon Ergo]
 It has 1.1 trillion parameters, and Amazon says the licence is free and allows commercial products.
 
+[Visual: title Built for coding and AI agents]
+Amazon built it for software work and for AI agents. In Amazon's own tests, it ranks first among US open-weights models on seven coding benchmarks.
+
+[Visual: number 1 dollar | per million input tokens on Amazon Bedrock]
+If you rent it from Amazon instead, it costs 1 dollar per million input tokens, and 3 for output.
+
+[Pause]
+
+[Visual: source fb7fda1213]
+There is a hardware story too. The Decoder reports that Amazon paired Ergo with a new chip set-up of its own, built for much faster answers.
+
+[Visual: number 2 million | more Nvidia chips AWS plans by the end of 2028]
+Yet AWS still plans to add 2 million more Nvidia chips by the end of 2028. Its own chips are an addition, not a replacement.
+
 [Visual: title Another route to AI you run yourself]
-Why does it matter? It is one more route to a capable model that stays inside your own walls.
+Why does it matter? It is one more route to a capable model that stays inside your own walls. And these are the maker's own scores, so independent tests will matter.
 
 [Pause 2s]
 
@@ -257,18 +283,55 @@ Why does it matter? Any plan to put agents to work, including a government's, ne
 [Section: Radar]
 
 [Visual: title On the radar]
-Two things on the radar.
-
-[Visual: title GITEX Global · Dubai · 7 to 11 December]
-One: GITEX Global opens in Dubai on Monday, the seventh of December. The organisers expect more than 6,000 exhibitors.
-
-We'll bring you the biggest announcements as they land.
+One thing on the radar.
 
 [Visual: source ab7bc8e373]
-Two: in Cairo, CFA Society Egypt has launched an AI investment challenge for students.
+In Cairo, CFA Society Egypt has launched an AI investment challenge for students.
 
 [Visual: number 14 | teams from eight Egyptian universities]
 14 teams from eight Egyptian universities are taking part. It is a small sign of where finance talent is heading.
+
+[Pause 2s]
+
+[Section: GITEX: Why It Matters]
+
+[Visual: title GITEX Global · Dubai · 7 to 11 December]
+And one event to explain before it starts. GITEX Global opens in Dubai on Monday, the seventh of December.
+
+[Visual: source 721dfee12c]
+So what is it? GITEX is a technology trade show, now in its 46th edition. Its organisers call it the world's largest tech and AI event.
+
+[Visual: number 6,000 | exhibitors expected at GITEX Global 2026]
+They expect more than 6,000 exhibitors, and visitors from more than 120 countries.
+
+[Visual: title Summit: 7 December · Expo: 8 to 11 December]
+This year it opens with a one-day summit at Dubai World Trade Centre. Then the show moves to its new home at Expo City Dubai, from the 8th to the 11th.
+
+[Pause]
+
+[Visual: title AWS · Etisalat · G42 · Google · Huawei · IBM · Microsoft · Oracle]
+The big names are on the floor: AWS, Etisalat, G42, Google, Huawei, IBM, Lenovo, Microsoft and Oracle.
+
+[Visual: number 400 | government entities among the exhibitors]
+And so are governments. The organisers count more than 400 government entities among the exhibitors.
+
+[Pause]
+
+[Visual: title What it means for the region]
+What does it mean for the region?
+
+[Visual: title Where the region's tech deals are announced]
+GITEX is where many of the Gulf's technology projects are announced: partnerships and launches, in one week, in one place.
+
+[Visual: title This year's themes: sovereignty, agents, data centres]
+And look at this year's themes in the organisers' programme: AI sovereignty, regulation, the agentic economy and data centres.
+
+Those are the same themes as this episode.
+
+[Visual: title What we're watching at GITEX]
+What are we watching? Which government projects are announced, who builds them, and where the AI behind them runs.
+
+We'll bring you the biggest announcements as they land.
 
 [Pause 2s]
 
