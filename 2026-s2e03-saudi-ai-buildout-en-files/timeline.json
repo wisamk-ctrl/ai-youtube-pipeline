@@ -10,28 +10,28 @@
     },
     {
       "title": "Power, land and money",
-      "start": 290.34
+      "start": 298.28
     },
     {
       "title": "Arabic AI and the people problem",
-      "start": 477.36
+      "start": 482.76
     },
     {
       "title": "Saudi and the UAE: two playbooks",
-      "start": 545.53
+      "start": 553.41
     },
     {
       "title": "The bottom line",
-      "start": 602.07
+      "start": 609.21
     }
   ],
   "sting": {
-    "at": 25.503,
+    "at": 25.513,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 648.19,
+    "start": 654.68,
     "seconds": 15.0
   },
-  "duration": 663.19
+  "duration": 669.68
 }

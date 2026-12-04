@@ -1,21 +1,5 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 9.1,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/"
-  },
-  {
-    "shot": 2,
-    "start": 16.6,
-    "end": 25.6,
-    "search": "code on screen, dark editor",
-    "id": "pixabay_36503",
-    "url": "https://pixabay.com/videos/id-36503/"
-  },
-  {
     "shot": 10,
     "start": 60.9,
     "end": 64.8,
@@ -30,6 +14,14 @@
     "search": "doctors using tablets in a modern hospital",
     "id": "pixabay_65551",
     "url": "https://pixabay.com/videos/id-65551/"
+  },
+  {
+    "shot": 13,
+    "start": 79.2,
+    "end": 83.0,
+    "search": "neural network animation, glowing nodes",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/"
   },
   {
     "shot": 14,
@@ -97,104 +89,104 @@
   },
   {
     "shot": 34,
-    "start": 200.1,
-    "end": 204.4,
+    "start": 200.3,
+    "end": 205.3,
     "search": "chatbot answering questions on a laptop screen",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/"
   },
   {
-    "shot": 39,
-    "start": 228.2,
-    "end": 232.7,
+    "shot": 40,
+    "start": 234.8,
+    "end": 238.7,
     "search": "office worker using an AI assistant on a laptop",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/"
   },
   {
-    "shot": 40,
-    "start": 232.7,
-    "end": 238.9,
+    "shot": 41,
+    "start": 238.7,
+    "end": 245.8,
     "search": "bank employees working at computers",
     "id": "pixabay_3160",
     "url": "https://pixabay.com/videos/id-3160/"
   },
   {
-    "shot": 49,
-    "start": 287.1,
-    "end": 291.4,
+    "shot": 52,
+    "start": 294.3,
+    "end": 299.5,
     "search": "desert construction site aerial",
     "id": "pixabay_225740",
     "url": "https://pixabay.com/videos/id-225740/"
   },
   {
-    "shot": 56,
-    "start": 332.9,
-    "end": 336.0,
-    "search": "data center under construction with steel frame",
-    "id": "pixabay_3992",
-    "url": "https://pixabay.com/videos/id-3992/"
-  },
-  {
-    "shot": 57,
-    "start": 336.0,
-    "end": 339.6,
+    "shot": 59,
+    "start": 343.3,
+    "end": 347.0,
     "search": "construction workers at a data center site",
     "id": "pixabay_121409",
     "url": "https://pixabay.com/videos/id-121409/"
   },
   {
-    "shot": 74,
-    "start": 434.3,
-    "end": 438.6,
+    "shot": 76,
+    "start": 440.6,
+    "end": 445.0,
     "search": "consultant at a desk with a laptop",
     "id": "pixabay_31806",
     "url": "https://pixabay.com/videos/id-31806/"
   },
   {
-    "shot": 75,
-    "start": 438.6,
-    "end": 445.4,
+    "shot": 77,
+    "start": 445.0,
+    "end": 451.3,
     "search": "business handshake across a meeting table",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/"
   },
   {
-    "shot": 81,
-    "start": 476.4,
-    "end": 481.6,
+    "shot": 83,
+    "start": 482.0,
+    "end": 487.0,
     "search": "stream of small glowing blocks flowing into a neural network, dark blue",
     "id": "pixabay_39791",
     "url": "https://pixabay.com/videos/id-39791/"
   },
   {
-    "shot": 83,
-    "start": 484.6,
-    "end": 489.0,
+    "shot": 85,
+    "start": 490.0,
+    "end": 494.2,
     "search": "neural network connections animation",
     "id": "pixabay_385371",
     "url": "https://pixabay.com/videos/id-385371/"
   },
   {
-    "shot": 85,
-    "start": 492.5,
-    "end": 496.8,
+    "shot": 87,
+    "start": 498.9,
+    "end": 502.9,
     "search": "English and Arabic text on a laptop screen",
     "id": "pixabay_1625",
     "url": "https://pixabay.com/videos/id-1625/"
   },
   {
-    "shot": 104,
-    "start": 593.5,
-    "end": 596.5,
+    "shot": 97,
+    "start": 543.9,
+    "end": 548.4,
+    "search": "job interview in a modern office",
+    "id": "pixabay_137186",
+    "url": "https://pixabay.com/videos/id-137186/"
+  },
+  {
+    "shot": 108,
+    "start": 600.8,
+    "end": 603.8,
     "search": "AI chips on a production line",
     "id": "pixabay_159021",
     "url": "https://pixabay.com/videos/id-159021/"
   },
   {
-    "shot": 107,
-    "start": 605.3,
-    "end": 611.2,
+    "shot": 111,
+    "start": 612.2,
+    "end": 617.9,
     "search": "Riyadh skyline at night",
     "id": "pixabay_175858",
     "url": "https://pixabay.com/videos/id-175858/"

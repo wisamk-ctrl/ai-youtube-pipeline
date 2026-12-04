@@ -1,26 +1,32 @@
 [
   {
     "title": "Power, land and money",
-    "start": 285.11,
-    "end": 311.63,
+    "start": 293.0,
+    "end": 319.51,
     "file": "short_01.mp4",
-    "episode_start": 290.11,
-    "hook": ""
+    "episode_start": 298.0,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Arabic AI and the people problem",
-    "start": 472.05,
-    "end": 502.2,
+    "start": 477.47,
+    "end": 508.42,
     "file": "short_02.mp4",
-    "episode_start": 477.05,
-    "hook": ""
+    "episode_start": 482.47,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Saudi and the UAE: two playbooks",
-    "start": 540.41,
-    "end": 571.08,
+    "start": 547.79,
+    "end": 578.16,
     "file": "short_03.mp4",
-    "episode_start": 545.41,
-    "hook": ""
+    "episode_start": 552.79,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]

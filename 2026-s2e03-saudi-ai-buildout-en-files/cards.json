@@ -16,50 +16,57 @@
   {
     "kind": "topic",
     "text": "The deal sheet",
-    "at": 120.22,
-    "seconds": 164.71999999999997,
+    "at": 120.2,
+    "seconds": 172.67749999999995,
     "png": "topic_01.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "HUMAIN + NVIDIA, Oct 2026: ~27,000 GPUs | up to 84 MW | from Q4 2026",
+    "at": 277.86,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Power, land and money",
-    "at": 285.74,
-    "seconds": 186.22000000000003,
+    "at": 293.68,
+    "seconds": 183.68,
     "png": "topic_02.png"
   },
   {
     "kind": "onscreen",
     "text": "Wissam's view",
-    "at": 434.26,
+    "at": 440.56,
     "seconds": 6.0,
     "png": "card_12_onscreen.png"
   },
   {
     "kind": "question",
     "text": "How many approved chips are racked and running?",
-    "at": 460.58,
+    "at": 465.74,
     "seconds": 4.2,
     "png": "question_02.png"
   },
   {
     "kind": "topic",
     "text": "Arabic AI and the people problem",
-    "at": 472.76,
-    "seconds": 67.36999999999996,
+    "at": 478.16,
+    "seconds": 69.84999999999998,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Saudi and the UAE: two playbooks",
-    "at": 540.93,
-    "seconds": 55.74000000000008,
+    "at": 548.81,
+    "seconds": 55.00000000000007,
     "png": "topic_04.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 597.47,
-    "seconds": 45.28699999999999,
+    "at": 604.61,
+    "seconds": 44.652332999999956,
     "png": "topic_05.png"
   }
 ]
