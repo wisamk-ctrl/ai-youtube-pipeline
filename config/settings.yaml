@@ -99,6 +99,18 @@ ingestion:
     max_age_days: 3           # the health check says so when the Mac task has not filled the store for this long
     accounts:
       - {name: Giorgio Torre, platform: linkedin, url: "https://www.linkedin.com/in/giorgiotorre1234/", region: gulf}
+      # Added 2026-12-04 (founder: "add all 10"), each checked in Chrome that day for followers, posts in the last
+      # 30 days, and news rather than opinion or engagement bait. `region: ""` = global: tagged by the names it mentions.
+      - {name: Carrington Malin,   platform: linkedin, url: "https://www.linkedin.com/in/carrington-malin/", region: gulf}    # Gulf AI news daily
+      - {name: Philip Bahoshy,     platform: linkedin, url: "https://www.linkedin.com/in/philipbahoshy/",    region: gulf}    # MAGNiTT: MENA funding data
+      - {name: Jamie Lane,         platform: linkedin, url: "https://www.linkedin.com/in/jamienlane/",       region: gulf}    # FWDstart: MENA startups and VC
+      - {name: Tareq Amin,         platform: linkedin, url: "https://www.linkedin.com/in/tareq-amin/",       region: gulf}    # heads HUMAIN (Saudi); Jordanian
+      - {name: Matthew Martin,     platform: x, handle: MattMartin128, url: "https://x.com/MattMartin128",   region: gulf}    # Semafor, Saudi bureau chief
+      - {name: Mohammed Sergie,    platform: x, handle: msergie,       url: "https://x.com/msergie",         region: gulf}    # Semafor, Gulf editor
+      - {name: Yinka Adegoke,      platform: x, handle: YinkaWrites,   url: "https://x.com/YinkaWrites",     region: africa}  # Semafor, Africa editor
+      - {name: Damilare Dosunmu,   platform: x, handle: tarykuh,       url: "https://x.com/tarykuh",         region: africa}  # Nigeria; ex-TechCabal, Rest of World
+      - {name: TestingCatalog,     platform: x, handle: testingcatalog, url: "https://x.com/testingcatalog", region: ""}      # AI product launches as they ship
+      - {name: Tibor Blaho,        platform: x, handle: btibor91,      url: "https://x.com/btibor91",        region: ""}      # AI product changes, spotted early
 
   # Sources driven by config/watchlist.yaml (all free, no keys)
   watchlist:
