@@ -1,0 +1,3 @@
+2030  (number card, spoken in its line)
+50  (number card, spoken in its line)
+750  (number card, spoken in its line)

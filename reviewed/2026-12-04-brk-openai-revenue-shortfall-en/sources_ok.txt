@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-04 16:51 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI is missing its revenue targets, the Journal reports.  ← Yahoo Finance (1fbfaefa8f)
+- (2) It ended November at about $50 billion in annualized revenue.  ← Yahoo Finance (1fbfaefa8f)
+- (3) That is roughly unchanged from two months earlier.  ← Yahoo Finance (1fbfaefa8f)
+- (4) And nearly 20% below the company's internal target for the quarter.  ← Yahoo Finance (1fbfaefa8f)
+- (5) Nvidia shares fell 7% as the AI trade came under pressure.  ← Yahoo Finance (1fbfaefa8f)
+- (6) Neocloud providers CoreWeave and Nebius both fell more than 8%.  ← Yahoo Finance (1fbfaefa8f)
+- (7) OpenAI has projected around $750 billion in computing spending through 2030.  ← Yahoo Finance (1fbfaefa8f)
+- (8) Would your company still build on OpenAI after this?  ← regional line, no facts
