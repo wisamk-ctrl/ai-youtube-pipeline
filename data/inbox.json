@@ -1,5 +1,5 @@
 {
- "next": 6,
+ "next": 8,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -78,6 +78,38 @@
    "on": "Air Force Cloud Hack Reported #Shorts",
    "n": 5,
    "seen": "2026-12-01",
+   "status": "answered"
+  },
+  "youtube:Ugx2kcd4d722DOyqWbh4AaABAg": {
+   "platform": "youtube",
+   "id": "Ugx2kcd4d722DOyqWbh4AaABAg",
+   "post": "sSXemyvHu0s",
+   "author": "@InfiniteTunnel-x5i",
+   "text": "I'd say yes, but trust comes first. Companies will start with low-risk tasks, then scale fast once reliability is proven. The UAE's regulatory sandboxes are ideal for exactly this.",
+   "at": "2026-12-03T11:56:56Z",
+   "likes": 1,
+   "answered": true,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=sSXemyvHu0s&lc=Ugx2kcd4d722DOyqWbh4AaABAg",
+   "on": "OpenAI Opens Dots Agent to Plus #Shorts",
+   "n": 6,
+   "seen": "2026-12-04",
+   "status": "answered"
+  },
+  "youtube:UgxhookaOTgX6SB_pfd4AaABAg": {
+   "platform": "youtube",
+   "id": "UgxhookaOTgX6SB_pfd4AaABAg",
+   "post": "DY4mZ2ix_5I",
+   "author": "@InfiniteTunnel-x5i",
+   "text": "Absolutely. Sub-2 second Arabic translation is a huge deal for business calls and meetings across MENA. Removing the language barrier in real time changes how startups here can operate and scale.",
+   "at": "2026-12-03T11:54:59Z",
+   "likes": 1,
+   "answered": true,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=DY4mZ2ix_5I&lc=UgxhookaOTgX6SB_pfd4AaABAg",
+   "on": "Gemini 4 Live Answers in 0.39 Seconds #Shorts",
+   "n": 7,
+   "seen": "2026-12-04",
    "status": "answered"
   }
  },
