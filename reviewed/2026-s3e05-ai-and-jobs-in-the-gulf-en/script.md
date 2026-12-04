@@ -23,7 +23,7 @@ When researchers say a job is exposed to AI, they mean some of its tasks could b
 [Visual: stock economists reviewing research papers at a desk]
 Three international bodies have measured this, each in its own way.
 
-[Visual: stock ILO headquarters building in Geneva]
+[Visual: title ILO: International Labour Organization]
 The first is the ILO, the International Labour Organization. With NASK, a Polish research body, it published an index in May 2025.
 [Visual: number nearly 30,000 work tasks | scored in the ILO–NASK index]
 It scored nearly 30,000 work tasks.
@@ -31,7 +31,7 @@ It scored nearly 30,000 work tasks.
 [Visual: stock AI writing text and code on a computer screen]
 It looked at generative AI, meaning systems that produce text, images or code on request.
 
-[On-Screen Text: ILO–NASK, May 2025: 25 per cent of global jobs potentially exposed to generative AI]
+[On-Screen Text: ILO–NASK, May 2025: 25 per cent of jobs potentially exposed]
 
 [Visual: number 25 per cent | of global employment potentially exposed]
 The finding: [Pause] 25 per cent of global employment sits in jobs potentially exposed.
@@ -46,13 +46,14 @@ It says transformation, not replacement, is the most likely outcome.
 
 [Pause]
 
-[Visual: stock IMF headquarters building in Washington]
+[Visual: title IMF: International Monetary Fund]
 The International Monetary Fund, or IMF, looked at AI more broadly.
 [Visual: number almost 40 per cent | of global employment exposed to AI]
 In January 2024, [Pause] its staff estimated that almost 40 per cent of global employment is exposed.
 
-[On-Screen Text: IMF staff, January 2024: almost 40 per cent global, about 60 per cent advanced economies]
+[On-Screen Text: IMF staff, January 2024: almost 40 per cent of jobs exposed]
 
+[On-Screen Text: Advanced economies: about 60 per cent]
 [Visual: number about 60 per cent | in advanced economies]
 In advanced economies, [Pause] the figure is about 60 per cent.
 [Visual: stock professional working faster with an AI assistant on a laptop]
@@ -68,7 +69,7 @@ Unlike earlier automation, AI can reach high-skilled jobs.
 
 [Pause]
 
-[Visual: stock OECD headquarters building in Paris]
+[Visual: title OECD]
 The third view comes from the OECD, an international economic policy organisation.
 [Visual: stock administrative assistant processing invoices on a computer]
 Its May 2026 measure finds today's AI closest to routine information processing, administrative work and tasks that follow clear rules.
@@ -95,14 +96,14 @@ Tasks, beginners and first jobs.
 
 [Pause]
 
-Here's an everyday way to see it. Think of a navigation app, like a satnav.
+Here's an everyday way to see it. Think of a navigation app.
 
 [Visual: title Exposure]
 It changed navigation for every driver. That's exposure.
 [Visual: title Augmentation]
 [Pause] It makes a new driver nearly as good as a veteran on unfamiliar roads. That's augmentation, meaning AI helping a person do the work better.
 [Visual: title Automation]
-[Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it means fewer first jobs.
+[Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it can mean fewer first jobs.
 [Pause] But someone still drives, decides and is responsible.
 
 [Visual: stock researchers analysing workplace data on laptops]
@@ -113,7 +114,7 @@ A study of 5,172 customer-support agents was published in the Quarterly Journal 
 [Visual: stock call centre agents with headsets]
 The agents were given an AI assistant.
 
-[On-Screen Text: Customer-support AI assistant: +15 per cent issues resolved per hour (QJE, 2025)]
+[On-Screen Text: AI assistant: +15 per cent issues resolved per hour (QJE, 2025)]
 
 [Visual: number 15 per cent | more issues resolved per hour]
 On average, [Pause] issues resolved per hour rose by 15 per cent.
@@ -121,16 +122,16 @@ On average, [Pause] issues resolved per hour rose by 15 per cent.
 The less experienced agents gained most, in both speed and quality.
 [Visual: stock senior customer service agent on a call at a desk]
 The most experienced saw small speed gains and small quality declines.
-That's the satnav for the new driver.
+That's the navigation app for the new driver.
 
 [Pause]
 
-[Visual: source a731ee404e]
+[Visual: title Anthropic Economic Index]
 Anthropic, the company behind the Claude AI assistant, publishes an Economic Index on how people use it.
 [Visual: stock person chatting with an AI assistant on a laptop]
 Its findings move from report to report.
 
-[Visual: source e2f6ab6171]
+[Visual: source a731ee404e]
 Its January 2026 report used data from November 2025.
 [Visual: number 52 per cent to 45 | augmentation vs automation on the Claude app]
 There, on the Claude app, augmentation led automation, [Pause] 52 per cent to 45.
@@ -138,7 +139,7 @@ In the August sample a few months earlier, it was the other way round.
 
 [Pause]
 
-[Visual: stock developer connecting software to an API on screen]
+[Visual: source e2f6ab6171]
 Businesses also connect to Claude through its API, the programming connection that software uses.
 [Visual: number 77 per cent | of API uses were automation]
 As of the September 2025 report, [Pause] automation dominated there, at 77 per cent of uses.
@@ -160,7 +161,7 @@ But look at the youngest workers, aged 22 to 25.
 [Visual: number 19 per cent | lower employment, ages 22 to 25, AI-exposed jobs]
 In AI-exposed jobs, [Pause] their employment is 19 per cent lower than if it had kept pace with less-exposed peers.
 
-[On-Screen Text: Stanford, revised August 2026: 19 per cent gap, ages 22–25, US data, descriptive]
+[On-Screen Text: Stanford, August 2026: 19 per cent gap, ages 22–25, US data]
 
 [Visual: stock experienced professional working at a laptop]
 Experienced workers show no comparable gap.
@@ -174,7 +175,7 @@ And they call these early descriptive indicators, not proof of cause.
 [Pause]
 
 [Visual: stock employer interviewing a worker for a survey]
-The OECD is also preparing a brief, based on surveys of employers and workers in 14 countries.
+In December 2026, the OECD published a brief based on surveys of employers and workers in 14 countries.
 Its summary points the same way. It says there is no widespread AI-driven displacement so far.
 [Visual: stock junior trainee learning on the job in an office]
 But the risk looks larger for early-career and low-skilled workers.
@@ -209,12 +210,13 @@ Now to our region, which starts from very high use.
 [Visual: source 4fd83dd222]
 Microsoft's AI Economy Institute, a Microsoft research unit, tracks the share of working-age people using generative AI.
 
-[On-Screen Text: Microsoft AI Economy Institute, Q2 2026: UAE 73.3 per cent; global 18.8 per cent]
+[On-Screen Text: Microsoft, Q2 2026: UAE 73.3 per cent]
 
 [Visual: stock UAE professionals using AI tools on laptops]
 Microsoft's September 2026 report covers the second quarter of 2026.
 [Visual: number 73.3 per cent | working-age people using generative AI, UAE]
 [Pause] The UAE topped the ranking, at 73.3 per cent.
+[On-Screen Text: Global: 18.8 per cent]
 [Visual: number 18.8 per cent | global figure]
 [Pause] The global figure was 18.8 per cent.
 [Visual: stock Riyadh King Abdullah Financial District towers]
@@ -228,7 +230,7 @@ PwC, the professional services firm, surveyed 1,286 employees across the Middle 
 [Visual: stock employees filling in a workplace survey on laptops]
 The results were published in December 2025.
 
-[On-Screen Text: PwC Middle East, Dec 2025: 75 per cent used AI at work (69 per cent globally)]
+[On-Screen Text: PwC Middle East, 2025: 75 per cent used AI at work]
 
 [Visual: number 75 per cent | Middle East employees who used AI at work]
 [Pause] 75 per cent had used AI tools at work in the past year, against 69 per cent globally.
@@ -279,7 +281,7 @@ The good news: [Pause] more than 75 per cent of high-exposure jobs also have hig
 [Visual: stock AI assistant helping an office worker complete a task]
 That means AI is more likely to help than replace.
 
-[On-Screen Text: IMF staff on Qatar: most nationals in AI-exposed jobs, about a third of other workers]
+[On-Screen Text: IMF staff on Qatar: most nationals in AI-exposed jobs]
 
 But the split is striking.
 [Visual: title Qatari nationals: most in AI-exposed jobs]
@@ -288,7 +290,7 @@ But the split is striking.
 [Pause] For non-Qatari workers, it is about a third.
 
 [Visual: stock public sector employees in a ministry office]
-The reason, the IMF says, is that nationals are concentrated in public-sector office roles.
+IMF staff note that Qatari nationals are mostly employed in the public sector.
 [Visual: number 35 per cent | of nationals' high-exposure jobs at risk of replacement]
 Of the high-exposure jobs nationals hold, [Pause] 35 per cent are at risk of replacement.
 [Visual: stock clerk entering data at an office computer]
@@ -310,7 +312,7 @@ Roles such as data entry and administrative assistants, he said, may decline.
 
 [Visual: stock Muscat city view with modern buildings]
 And in Oman, the transport, communications and IT ministry gave a figure for mid-2026.
-[Visual: number about 72 per cent | of technical, specialist and leadership tech roles held by Omanis]
+[Visual: number about 72 per cent | Omanis in technical, specialist and leadership tech roles]
 [Pause] Omanis held about 72 per cent of technical, specialist and leadership roles in technology.
 
 This is analysis, not a verdict.
@@ -336,7 +338,7 @@ SDAIA, the Saudi data and AI authority, said that was nine per cent of the worki
 [Pause]
 
 [Visual: source 8cebbbfc5d]
-SDAIA's president gave a newer count in September 2026.
+Dr Abdullah Alghamdi, President of SDAIA, gave a newer count in September 2026.
 [Visual: number more than 1.2 million | SAMAI graduates, September 2026]
 [Pause] More than 1.2 million had graduated.
 A second phase, SAMAI 2, had also launched.
@@ -362,7 +364,7 @@ Prompt engineering means writing instructions that get good results from AI.
 [Visual: source 6f8137430e]
 According to The National, a UAE newspaper,
 [Visual: stock school students learning with computers in a classroom]
-from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12.
+from the 2025 to 2026 school year, UAE public schools teach an AI curriculum.
 
 [Pause]
 
@@ -379,9 +381,6 @@ And Oman's Makeen training initiative trained more than 11,000 Omanis.
 That was between 2021 and 2025.
 
 [On-Screen Text: Wissam's view]
-
-[Visual: stock business leader reflecting at an office window]
-Here's where I share my own view.
 
 [Visual: stock graduates receiving training certificates]
 This next part is my personal view. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has.
@@ -422,7 +421,7 @@ Three things to remember.
 [Visual: title 1. Exposed is not replaced]
 One: exposed does not mean replaced.
 [Visual: stock workers adapting to new software at their desks]
-The ILO, IMF and OECD measure different things, and all point to changed tasks first.
+The ILO, IMF and OECD measure different things, and none of them measures job losses.
 
 [Pause]
 
@@ -438,7 +437,7 @@ Yet US data points to less hiring of young workers in exposed jobs.
 [Visual: title 3. High adoption, uneven exposure]
 Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs.
 [Visual: stock Gulf professionals in an AI skills bootcamp]
-That makes skilling, measured by outcomes, the first lever.
+That is why the skilling programmes matter, and why their outcomes are worth measuring.
 
 [Pause]
 
@@ -452,4 +451,4 @@ Or will high adoption and mass skilling change the story?
 [Pause 2s]
 
 [Face]
-In the next episode, we start the AI Explained series: the terms behind the headlines, the words you keep hearing, explained plainly. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.
+That closes AI for Decision-Makers. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.

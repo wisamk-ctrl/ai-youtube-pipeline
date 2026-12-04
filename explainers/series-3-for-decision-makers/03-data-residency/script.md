@@ -72,7 +72,7 @@ Its Article 13 covers health data linked to health services provided inside the 
 
 Breaking that rule carries a penalty of between [Pause] 500,000 and 700,000 dirhams.
 
-Latham and Watkins, an international law firm, reports that a 2021 ministerial decision kept the in-country default but added exemptions. These include overseas treatment, research, insurance claims, remote care and patient consent. Several still require a copy of the data to stay in the UAE.
+Latham and Watkins, an international law firm, reports that a 2021 ministerial decision kept the in-country default but added exemptions. These include treatment of overseas patients, research, insurance claims, remote care and patient consent. Several still require a copy of the data to stay in the UAE.
 
 [Pause]
 
@@ -94,7 +94,7 @@ In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation fr
 
 Saudi Arabia works differently, and its rules are moving. [Pause] According to King and Spalding, a law firm, the Personal Data Protection Law allows transfers abroad under conditions.
 
-A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests. The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. King and Spalding says SDAIA has not yet published its list of adequate countries.
+A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests. The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. As of November 2025, King and Spalding said SDAIA had not published its list of adequate countries.
 
 [On-Screen Text: Saudi draft Article 23: PROPOSED, not in force]
 
@@ -114,11 +114,11 @@ Now the core idea. Where data sits, and where the model works on it, are two dif
 
 [Pause]
 
-Inference is the moment an AI model reads your request and produces an answer. It runs on GPUs, specialised chips built for that heavy maths.
+Inference is the moment an AI model reads your request and produces an answer. It runs on GPUs, the powerful chips from episode one.
 
 [Pause]
 
-OpenAI separates the two. Data residency, in its terms, means your content is stored at rest, sitting on disk, in a chosen region. Inference residency means the model's GPU work on that content also runs only in that region.
+As episode one showed, OpenAI's help page separates the two. Data residency is storage at rest in a chosen region; inference residency keeps the model's GPU work in that region too.
 
 [Pause]
 
@@ -146,11 +146,11 @@ OpenAI's developer documentation puts it in one sentence: "Support for regional 
 
 [Pause]
 
-A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
+A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first bank in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
 
 [Pause]
 
-Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause] It says the data is stored and processed in the UAE "under normal operations". As of December 2026, we found no Microsoft confirmation that it is live.
+Then there is Microsoft's October 2025 announcement from episode one: Microsoft 365 Copilot processing inside the UAE, for qualified organisations. [Pause] As of December 2026, we found no Microsoft confirmation that it is live.
 
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
 
@@ -176,7 +176,7 @@ Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019. AWS, Amazon's clo
 
 In August 2022, AWS added a UAE region and Microsoft opened one in Qatar.
 
-DatacenterDynamics, a trade publication, reports Google launched regions in Doha and in Dammam, Saudi Arabia, in 2023.
+DatacenterDynamics, a trade publication, reported in November 2023 that Google had opened a Doha region and was about to launch one in Dammam, Saudi Arabia.
 
 Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai. So a Gulf buyer already has several choices of where data is stored. Where the AI itself runs is the harder question.
 
@@ -194,7 +194,7 @@ HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund. In A
 
 [Pause]
 
-Core42 is G42's cloud and AI company, based in Abu Dhabi. In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud. It is meant for licensed financial institutions. Our sources do not confirm that it is live.
+Core42 is the cloud and AI company of G42, a UAE-based technology group. In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud. It is meant for licensed financial institutions. Our sources do not confirm that it is live.
 
 [Pause]
 

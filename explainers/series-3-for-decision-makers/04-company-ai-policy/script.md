@@ -1,4 +1,4 @@
-Two-thirds of big-company office workers in a 2026 survey for PagerDuty, a technology vendor, had used AI tools they believed weren't allowed. [Pause] By the end, you'll know the ten building blocks of an AI policy.
+Two in three office workers at big companies say they have used AI tools they believed weren't allowed. [Pause] That is from a 2026 survey in four countries for PagerDuty, a technology vendor. Dubai's own government survey points the same way. By the end, you'll know the ten building blocks.
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
@@ -6,7 +6,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 First, the problem an AI policy solves: AI your company never approved. [Pause]
 
-People call it "shadow AI". It means staff using AI tools their employer has not approved, often without telling anyone. The surveys here mostly ask about generative AI. That means AI that writes text, images or code when you ask it to.
+People call it "shadow AI", as we saw in episode two. The surveys here mostly ask about generative AI. That means AI that writes text, images or code when you ask it to.
 
 [Pause] How common is it? Several surveys have looked, and they measure different things, so I'll give each one separately.
 
@@ -32,15 +32,15 @@ Next, where the ten building blocks come from: the frameworks most AI policies d
 
 [On-Screen Text: NIST AI RMF 1.0 · January 2023 · Govern, Map, Measure, Manage]
 
-NIST, the US National Institute of Standards and Technology, released its AI Risk Management Framework in January 2023. It is voluntary. Its core has four functions: govern, map, measure and manage. [Pause] NIST describes "govern" as cross-cutting. It means the rules, roles and habits that hold everything else together. As of November 2026, NIST says this framework is being revised as part of the White House AI Action Plan, so expect changes.
+Episode one introduced the AI Risk Management Framework from NIST, the US standards agency: voluntary, from January 2023, and now being revised. Its core has four functions: govern, map, measure and manage. [Pause] NIST describes "govern" as cross-cutting. It means the rules, roles and habits that hold everything else together.
 
 [On-Screen Text: ISO/IEC 42001 · published December 2023]
 
-[Pause] ISO, the International Organization for Standardization, published a standard known as ISO forty-two thousand and one in December 2023. ISO calls it the world's first AI management system standard. [Pause] A management system standard doesn't regulate any one AI tool. It describes how an organisation runs AI: who leads, how risks are checked, and how things improve. [Pause] "AI policy and objectives" is one of its listed requirements. Certification is voluntary and done by independent bodies, not by ISO itself. ISO also says the standard does not replace laws.
+[Pause] Episode one also introduced ISO forty-two thousand and one, the AI management system standard from December 2023. [Pause] A management system standard doesn't regulate any one AI tool. It describes how an organisation runs AI: who leads, how risks are checked, and how things improve. [Pause] "AI policy and objectives" is one of its listed requirements. Certification is voluntary and done by independent bodies, not by ISO itself. ISO also says the standard does not replace laws.
 
 [Pause] The OECD, an intergovernmental organisation, adopted its AI Principles in May 2019 and updated them in May 2024. They have 47 adherents, meaning countries that have signed up, including Türkiye and Egypt. Saudi Arabia committed to the G20 AI Principles, which draw on the OECD's. The last of the five principles is accountability.
 
-[Pause] One example from outside the region, the European Union. Since February 2025, Article 4 of the EU AI Act has asked companies that build or use AI to ensure, to their best extent, enough "AI literacy" among their staff. AI literacy simply means knowing enough about AI to use it sensibly.
+[Pause] One example from outside the region, the European Union. Article 4 of the EU AI Act has applied since February 2025. As amended in 2026, it asks companies that build or use AI to support the development of "AI literacy" among their staff, with no set level required. AI literacy simply means knowing enough about AI to use it sensibly.
 
 [Section: The ten building blocks]
 
@@ -50,7 +50,7 @@ Now the core of the episode: the ten building blocks, each with a published exam
 
 One: scope and principles. The UK's AI Playbook, from February 2025, sets ten principles for civil servants. It replaced the UK's 2024 generative AI framework. [Pause]
 
-Two: approved tools. In 2023, Singapore was testing a government tool called Pair. It was built on a cloud AI service called Azure OpenAI, under legal and hosting agreements. That let officers use sensitive data, unlike public chatbots. UAE government guidance says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
+Two: approved tools. In 2023, Singapore was testing a government tool called Pair. It was built on a cloud AI service called Azure OpenAI, under legal and hosting agreements. That let officers use sensitive data, unlike public chatbots. The UAE government's Design System guidance, written for its own digital teams, says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
 
 Three: data rules. Singapore told public officers in 2023 not to feed sensitive information into tools like ChatGPT, The Straits Times reported. The UAE guidance says never paste credentials, such as passwords, or live production data into a prompt. A prompt is the instruction you type into the AI. [Pause]
 
@@ -62,15 +62,15 @@ Six: risk tiers. This is the hardest idea, so think of airport security lanes. M
 
 [On-Screen Text: Risk tiers = security lanes]
 
-[Pause] An AI policy sorts uses the same way. Everyday drafting goes through the fast lane. Decisions about customers' money or rights get an extra check by a named person. A few uses are off-limits. And only approved tools get inside the building.
+[Pause] An AI policy can sort uses the same way. For example: Everyday drafting goes through the fast lane. Decisions about customers' money or rights get an extra check by a named person. A few uses are off-limits. And only approved tools get into the terminal.
 
 [Pause] In November 2026, Josephine Teo, Singapore's Minister for Digital Development and Information, said safeguards should be proportionate to risk. Lower-risk uses should get faster approval, and higher-consequence ones should get closer scrutiny.
 
 [Pause] Seven: roles. The UK playbook recommends an AI governance board of senior leaders and experts. That board sets principles, and reviews and authorises uses of AI. NIST says executive leadership should take responsibility for AI risk decisions. [Pause]
 
-Eight: training. NIST says staff and partners should receive AI risk training. [Pause]
+Eight: training. NIST says staff and partners should receive AI risk training. [Pause] In the Dubai Government survey by the Mohammed Bin Rashid School of Government, about 63 per cent of generative AI users had not received training but wanted it. Inaccurate outputs were among their top concerns, and the school's report recommends procedures to verify AI output. [Pause]
 
-Nine: incident reporting. NIST says incidents and errors should be communicated to those affected, with documented processes to respond and recover. [Pause]
+Nine: incident reporting. NIST says incidents and errors should be communicated to those affected, with documented processes to respond and recover. [Pause] The same Dubai report recommends clearly defined accountability chains for AI-assisted decisions. In other words, it is set out in advance who answers for a decision AI helped to make. [Pause]
 
 Ten: a review cycle, which we'll come back to.
 
@@ -94,15 +94,15 @@ In Saudi Arabia, SDAIA, the Saudi Data and Artificial Intelligence Authority, pu
 
 [On-Screen Text: CBUAE guidance · 23 February 2026]
 
-In February 2026, the Central Bank of the UAE announced guidance on AI for licensed financial institutions. It says boards and senior management are accountable for AI outcomes. [Pause] Institutions should not use AI models they have no control over. They should also keep an inventory of all AI models, with at least name, purpose and risk rating.
+Episode one covered the Central Bank of the UAE's February 2026 guidance on AI for licensed financial institutions. It says boards and senior management are accountable for AI outcomes. [Pause] Institutions should keep an inventory of all AI models, with at least name, purpose and risk rating.
 
-[Pause] Qatar Central Bank issued an AI Guideline for the financial sector in September 2024, the Qatar News Agency reported. [Pause] The Dubai International Financial Centre, a financial free zone, enacted Regulation 10 in September 2023. It covers personal data processed by AI systems. The DIFC calls it the first such enacted regulation in the Middle East, Africa and South Asia.
+[Pause] Qatar Central Bank's September 2024 AI guideline, also from episode one, covers the same sector. [Pause] The Dubai International Financial Centre, a financial free zone, enacted Regulation 10 in September 2023. It covers personal data processed by AI systems. The DIFC calls it the first such enacted regulation in the Middle East, Africa and South Asia.
 
 [On-Screen Text: Wissam's view]
 
 [DRAFT VIEW: founder to confirm]
 
-This next part is my personal view. [Pause] I'm proud that governments in this region have written plain, practical rules for their own staff. Rules like a named person approving every AI output are clear enough for any company to borrow. [Pause] If I were starting, I'd begin with two things the guidance already describes. One, a list of every AI tool in use, with its purpose and its risk level. Two, an approved tool on offer before the others are restricted. [Pause] The surveys suggest people use AI with or without permission. An approved option at least makes that use visible. One caution: these are frameworks and guidance, not legal advice for your situation. [Pause] So here's my question for you. If you listed every AI tool in your company, how many would surprise you?
+This next part is my personal view. [Pause] I'm proud that governments in this region have written plain, practical rules for their own staff. Rules like a named person approving every AI output are clear enough for any company to borrow. [Pause] If I were starting, I'd begin with two things. One, the list the UAE central bank guidance describes: every AI tool in use, with its purpose and risk level. Two, my own suggestion: an approved tool on offer before the others are restricted. [Pause] The surveys suggest people use AI with or without permission. An approved option at least makes that use visible. One caution: these are frameworks and guidance, not legal advice for your situation. [Pause] So here's my question for you. If you listed every AI tool in your company, how many would surprise you?
 
 [Section: Keeping it alive]
 
@@ -124,7 +124,7 @@ First, AI use at work is widespread, and much of it happens out of sight. A poli
 
 Second, the ten building blocks are drawn from NIST, ISO, the UK, Singapore and Gulf guidance. They are scope, approved tools, data rules, human review, transparency, risk tiers, roles, training, incidents and review. [Pause]
 
-Third, Gulf regulators already ask for some of these: named accountability, an AI inventory and board responsibility. And a policy only works if everyone, leaders included, lives by it.
+Third, the UAE central bank already asks for some of these: named accountability, an AI inventory and board responsibility. And the PagerDuty gap suggests a policy works only when leaders follow it too.
 
 [Pause 2s]
 

@@ -24,7 +24,7 @@ A demo shows you the best case. A contract decides what happens on a bad day. Re
 
 [Pause]
 
-NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023. NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause] In July 2024, it added a profile for generative AI, the kind that writes text and images.
+NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on 26 January 2023. NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause] In July 2024, it added a profile for generative AI, the kind that writes text and images.
 
 [On-Screen Text: ISO/IEC 42001, December 2023]
 
@@ -46,7 +46,7 @@ The US Office of Management and Budget issued a memo in April 2025.
 
 [Pause]
 
-In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026. Qatar Central Bank issued its AI guideline in September 2024. Both mostly bind licensed financial firms. But their questions are useful for any buyer.
+In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026. Qatar Central Bank issued its AI guideline in September 2024. Both are addressed to licensed financial firms. But their questions are useful for any buyer.
 
 If terms like large language model or hallucination are new, series one explains them. Now, the scorecard.
 
@@ -100,7 +100,7 @@ OpenAI makes this split itself. Its help page separates "data residency", meanin
 
 [Pause]
 
-The vendor's own wording matters here. Asked whether inference residency keeps all processing in-region, the page answers, "No." Logins, billing and workspace details, called metadata, may sit outside. New features are not covered unless OpenAI explicitly says they are. These terms change fast. In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
+The vendor's own wording matters here. Asked whether inference residency keeps all processing in-region, the page answers, "No." [Pause] Logins, billing and workspace details, called metadata, may sit outside. New features are not covered unless OpenAI explicitly says they are. These terms change fast. [Pause] In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
 
 [On-Screen Text: Microsoft 365 Copilot, UAE processing announced 14 Oct 2025]
 
@@ -138,7 +138,7 @@ Back to the car. The dealer's "certified" badge might cover the showroom, not th
 
 [Pause]
 
-Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025. It went to Unifonic, a Saudi firm.
+Certificates have a defined scope too. SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025. It went to Unifonic, a customer engagement platform.
 
 [Pause]
 

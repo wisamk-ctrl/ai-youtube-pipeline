@@ -40,7 +40,7 @@ Regulators and standards bodies have started writing down the buyer's questions.
 [Pause]
 
 [Visual: title NIST AI Risk Management Framework]
-NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023.
+NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on 26 January 2023.
 [Visual: stock risk assessment document reviewed with a pen]
 NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause]
 [Visual: stock AI text generation on a laptop screen]
@@ -77,10 +77,10 @@ It sets out how federal agencies buy AI.
 
 [Pause]
 
-[Visual: stock bank headquarters glass tower in Abu Dhabi]
+[Visual: source 8f39dd790f]
 In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026.
 [Visual: source 7377819daf]
-Qatar Central Bank issued its AI guideline in September 2024. Both mostly bind licensed financial firms.
+Qatar Central Bank issued its AI guideline in September 2024. Both are addressed to licensed financial firms.
 [Visual: stock procurement manager reading a vendor proposal]
 But their questions are useful for any buyer.
 
@@ -155,7 +155,7 @@ That engine work is inference: the moment the model actually computes an answer,
 
 [Visual: source 4f6cdbf892]
 OpenAI makes this split itself. Its help page separates "data residency", meaning storage, from "inference residency", meaning processing.
-[Visual: stock Dubai skyline aerial at dusk]
+[Visual: title UAE: data residency and inference residency]
 As of late 2026, it lists the UAE for both, for ChatGPT Enterprise and Education.
 [Visual: stock AI assistant completing tasks on a laptop screen]
 One limit: with UAE inference residency, OpenAI's page says workspace agents are not available.
@@ -164,15 +164,15 @@ One limit: with UAE inference residency, OpenAI's page says workspace agents are
 
 The vendor's own wording matters here.
 [Visual: title All processing in-region? No.]
-Asked whether inference residency keeps all processing in-region, the page answers, "No."
+Asked whether inference residency keeps all processing in-region, the page answers, "No." [Pause]
 [Visual: stock login screen with password field on a laptop]
 Logins, billing and workspace details, called metadata, may sit outside.
 [Visual: stock new software feature rolling out on a laptop screen]
-New features are not covered unless OpenAI explicitly says they are. These terms change fast.
+New features are not covered unless OpenAI explicitly says they are. These terms change fast. [Pause]
 [Visual: title Computerworld: inference then defaulted to the US]
 In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
 
-[On-Screen Text: Microsoft 365 Copilot, UAE processing announced 14 Oct 2025]
+[On-Screen Text: Microsoft 365 Copilot, UAE processing announced 14 October 2025]
 
 [Pause]
 
@@ -185,7 +185,7 @@ Microsoft says data stays in the country "under normal operations".
 
 [Pause]
 
-[Visual: stock central bank building exterior]
+[Visual: title CBUAE: rules on data retained in the country]
 The UAE central bank's guidance also refers to "rules on data being retained in the country".
 [Visual: stock row of server cabinets in a data hall]
 A later episode in this series covers data residency in depth.
@@ -234,8 +234,8 @@ Back to the car. The dealer's "certified" badge might cover the showroom, not th
 Certificates have a defined scope too.
 [Visual: title SGS: first ISO 42001 certificate in Saudi Arabia]
 SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025.
-[Visual: stock Riyadh business district office towers]
-It went to Unifonic, a Saudi firm.
+[Visual: stock customer service messages on a smartphone]
+It went to Unifonic, a customer engagement platform.
 
 [Pause]
 
@@ -283,7 +283,7 @@ The UAE central bank expects bias testing once a year, or whenever a model is up
 [Visual: stock error message on a computer screen]
 Questions five to seven assume something will break.
 
-[Visual: title Q5: Where is the human, and can we switch it off?]
+[Visual: title Q5: Where is the human, and the off switch?]
 Question five: where is the human, and can we switch it off?
 
 [On-Screen Text: Human in / on / out of the loop]
@@ -420,7 +420,7 @@ A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
 [Pause]
 
 Pricing can also hide in features.
-[Visual: source 6715cb68fe]
+[Visual: source 4f6cdbf892]
 As of late 2026, OpenAI says data residency comes at no extra cost on Enterprise and Education plans. The next episode goes deep on costs.
 
 [Visual: title Q10: Who carries the risk?]
