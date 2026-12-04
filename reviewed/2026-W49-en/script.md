@@ -1,7 +1,7 @@
 [Section: Opening]
 
 [Face]
-Eighty thousand government employees.
+Eighty thousand government employees, trained to work with AI agents.
 
 [Visual: number two years | to move half of federal work onto AI agents]
 Two years.
@@ -13,11 +13,11 @@ That's the UAE's plan: 50 per cent of federal operations and services on AI agen
 
 [On-Screen Text: 80,000+ employees · 50 per cent · two years]
 
-So what does it take to get there?
+What will it take?
 
 [Pause]
 
-[Visual: title Also this week: Claude on-premises · Nvidia in the Senate]
+[Visual: stock server room with blinking lights, animation]
 Also this week: Claude on-premises, and Nvidia's chief under oath.
 
 [Pause]
@@ -29,7 +29,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: The UAE's 80,000-Person Agent Plan]
 
-[Visual: title The UAE's agentic AI plan]
+[Visual: stock Abu Dhabi city aerial view by day]
 Let's start in Abu Dhabi.
 
 [Visual: title WAM, 27 November: nine technology partners]
@@ -46,7 +46,7 @@ The global ones are Microsoft, Google Cloud, Oracle, Amazon Web Services and Acc
 [Visual: number 80,000 | federal employees to be trained in agentic AI]
 WAM calls it the government's largest training programme. It aims to give more than 80,000 employees agentic AI skills.
 
-[Visual: title From leadership to the general workforce]
+[Visual: stock employees attending a training seminar]
 To put 80,000 in perspective: this is not one department. The training runs in five tiers, from leadership to the general workforce.
 
 [Visual: number 1,000 | trainers from 50 federal entities]
@@ -60,7 +60,7 @@ That means courses, labs and workshops at several levels, and a digital learning
 [Visual: source 4c4540dfef]
 There is a second piece. Wamda reports that the UAE Cabinet has adopted a platform called FedAI.
 
-[Visual: title FedAI: one sovereign platform for federal AI]
+[Visual: stock secure data network animation, digital shield]
 It is described as a unified, secure and sovereign platform, where federal entities build and run AI inside government infrastructure.
 
 [Visual: number 17 | partners in FedAI's first cohort]
@@ -74,7 +74,7 @@ That's the news. Now, what it means.
 [Visual: stock chatbot conversation on a laptop screen]
 First, what is an agent? A chatbot answers you. An agent takes the step for you: it fills in the form, submits it and follows up.
 
-[Visual: title The hard part is people, not software]
+[Visual: stock team of employees learning on computers]
 Second, look at the order. The government is training people at the same time as it builds the platform.
 
 [Visual: title Mohammad Al Gergawi, Minister of Cabinet Affairs]
@@ -82,18 +82,18 @@ Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is nati
 
 [Pause]
 
-[Visual: title Who feels it first?]
+[Visual: stock business people walking in a modern office lobby]
 So who feels this first?
 
 [Visual: stock business handshake in an office lobby]
 Suppliers to the federal government. If half of its processes run through agents, the systems they sell may have to work with those agents.
 
-[Visual: title Sovereign: built and run inside government infrastructure]
+[Visual: stock data center security lock, animation]
 And the word "sovereign" matters. It signals that where the models run, and who holds the data, will be part of the conversation.
 
 [Pause]
 
-[Visual: title What we're watching: which services go first]
+[Visual: stock calendar timeline, animation]
 What are we watching? Which services and processes move first, and how the two-year target is measured.
 
 [Pause 2s]
@@ -114,7 +114,7 @@ In 25 years of enterprise software, I have rarely seen a project fail because of
 
 So training 80,000 people alongside the platform is, to me, the right order.
 
-[Visual: title Measure outcomes, not licences]
+[Visual: stock person using a government service app on a smartphone]
 What I would watch is how success gets counted. Not how many people finished a course, but how many services got faster or simpler for the person using them.
 
 [Pause]
@@ -128,7 +128,7 @@ But I would rather see an ambitious target with training behind it than a carefu
 
 [Section: Frontier AI Moves On-Premises]
 
-[Visual: title Claude, inside your own data centre]
+[Visual: stock Las Vegas Strip at night]
 Now to Las Vegas, and Amazon's re:Invent conference.
 
 [Visual: source 6d582ac6e0]
@@ -139,7 +139,7 @@ It works through a service called AWS AI Factories. AWS installs and operates th
 
 [Pause]
 
-[Visual: title Zero Operator Access]
+[Visual: stock digital padlock, cyber security animation]
 AWS says its Nitro v7 system gives "Zero Operator Access". That is designed to stop anyone, including AWS staff and model providers, from reaching customer data.
 
 [Visual: source ce4928c297]
@@ -150,7 +150,7 @@ And Claude is not alone. A day earlier, OpenAI said it is also bringing its mode
 [Visual: title What it means]
 What does it mean?
 
-[Visual: title Three choices, not two]
+[Visual: stock cloud computing network, animation]
 Until now, a regulated organisation had two choices. Send data to a frontier model in someone's cloud, or run a smaller open model at home.
 
 [Visual: stock bank building glass facade]
@@ -158,7 +158,7 @@ This adds a third: a frontier model, at home, with the vendor running the hardwa
 
 [Pause]
 
-[Visual: title Akbank, Türkiye]
+[Visual: stock Istanbul skyline over the Bosphorus]
 One of the first names is from our region. Akbank, one of Türkiye's largest private banks, is looking at it.
 
 [Visual: title "Strict local regulations on where systems and data must reside"]
@@ -166,23 +166,23 @@ Its executive vice president, Gökhan Gökçay, says banks in Türkiye work unde
 
 [Pause]
 
-[Visual: title No Gulf customer named yet]
+[Visual: stock Dubai business district aerial by day]
 No Gulf customer is named so far. But the same question, where must the data sit, runs through banking and government across the Gulf.
 
-[Visual: title What we're watching: price, and the first Gulf name]
+[Visual: stock hands typing on a laptop with code on screen]
 What are we watching? The price, which the announcement does not give, and the first Gulf name.
 
 [Pause 2s]
 
 [Section: Nvidia Under Oath]
 
-[Visual: title Nvidia: tracking its own chips]
+[Visual: stock US Capitol building in Washington]
 Now to Washington.
 
 [Visual: source 08451e1d66]
 On 30 November, Nvidia said it will use chip-tracking technology, and it created three senior security roles.
 
-[Visual: title Fleet Intelligence: where is each chip?]
+[Visual: stock microchip on a circuit board macro, animation]
 AI cloud providers outside the United States that rent out its chips must now run Nvidia's "Fleet Intelligence" software.
 
 [Visual: number 100,000 | Nvidia AI chips already on the tracking system]
@@ -191,7 +191,7 @@ It verifies where each chip is and that it is genuine. Nvidia says more than 100
 [Visual: title Three new roles, all reporting to the CEO]
 The three roles are a chief compliance officer, a chief security officer and a vice president for global intelligence and national security.
 
-[Visual: title "Core priorities for NVIDIA"]
+[Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
 In Nvidia's statement, its chief executive, Jensen Huang, called protecting US national security and US technology leadership "core priorities" for the company.
 
 [Pause]
@@ -217,10 +217,10 @@ What does it mean here?
 [Visual: stock GPU server racks close-up]
 Last week, we covered the new questions about who rents Nvidia's chips. This goes a step further.
 
-[Visual: title More checks for anyone renting out Nvidia chips]
+[Visual: stock GPU chip on a circuit board close-up]
 So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia.
 
-[Visual: title A rule from the supplier, not from a government]
+[Visual: stock data center technician inspecting servers]
 And notice where the rule comes from. This is not a new law. It is a condition set by the chip maker itself, on cloud providers outside the United States.
 
 [Visual: title What we're watching: 17 December]
@@ -230,7 +230,7 @@ What are we watching? The Commerce Secretary's testimony on 17 December, and whe
 
 [Section: Anthropic Slows Down]
 
-[Visual: title Anthropic delays its next model]
+[Visual: stock glowing neural network, animation]
 Three quick stories. First, Anthropic.
 
 [Visual: source 22169d0100]
@@ -239,23 +239,23 @@ The National reports that Dario Amodei, Anthropic's chief executive, is delaying
 [Visual: number six weeks | minimum delay to Anthropic's next model]
 He says the time is for stronger security, and that it was a choice, not a response to an incident.
 
-[Visual: title A call for rules, and tighter chip controls]
+[Visual: photo Dario Amodei | Dario Amodei, CEO of Anthropic]
 He also asked the US Congress for safeguards on frontier AI and tighter chip export controls.
 
-[Visual: title Building on Claude? The next model comes later]
+[Visual: stock software developer coding on a laptop at night]
 Why does it matter? Teams that build on Claude can expect the next model later than planned.
 
 [Pause 2s]
 
 [Section: Amazon Opens Ergo]
 
-[Visual: title Amazon Ergo: open weights]
+[Visual: stock artificial intelligence model, neural animation]
 Second, Amazon released Ergo, an AI model with open weights. Anyone can download it and run it on their own hardware.
 
 [Visual: number 1.1 trillion | parameters in Amazon Ergo]
 It has 1.1 trillion parameters, and Amazon says the licence is free and allows commercial products.
 
-[Visual: title Built for coding and AI agents]
+[Visual: stock programming code scrolling on a screen]
 Amazon built it for software work and for AI agents. In Amazon's own tests, it ranks first among US open-weights models on seven coding benchmarks.
 
 [Visual: number 1 dollar | per million input tokens on Amazon Bedrock]
@@ -269,27 +269,27 @@ There is a hardware story too. The Decoder reports that Amazon paired Ergo with 
 [Visual: number 2 million | more Nvidia chips AWS plans by the end of 2028]
 Yet AWS still plans to add 2 million more Nvidia chips by the end of 2028. Its own chips are an addition, not a replacement.
 
-[Visual: title Another route to AI you run yourself]
+[Visual: stock server rack in a small office]
 Why does it matter? It is one more route to a capable model that stays inside your own walls. And these are the maker's own scores, so independent tests will matter.
 
 [Pause 2s]
 
 [Section: A Seatbelt for Agents]
 
-[Visual: title OpenShell: controls for AI agents]
+[Visual: stock cyber security shield, animation]
 Third, Nvidia again. Its software OpenShell sets what an AI agent is allowed to touch: which systems, which data, which outside services.
 
 [Visual: source a61e7c3cf3]
 Justin Boitano, Nvidia's vice president of enterprise, called it "the three-point seatbelt for agents". Nvidia has given it to the Cloud Native Computing Foundation.
 
-[Visual: title Agents need limits before they need speed]
+[Visual: stock glowing network nodes with locks, animation]
 Why does it matter? Any plan to put agents to work, including a government's, needs limits like these.
 
 [Pause 2s]
 
 [Section: Radar]
 
-[Visual: title On the radar]
+[Visual: stock radar screen sweep, animation]
 One thing on the radar.
 
 [Visual: source ab7bc8e373]
@@ -327,10 +327,10 @@ And so are governments. The organisers count more than 400 government entities a
 [Visual: title What it means for the region]
 What does it mean for the region?
 
-[Visual: title Where the region's tech deals are announced]
+[Visual: stock business handshake at a technology conference]
 GITEX is where many of the Gulf's technology projects are announced: partnerships and launches, in one week, in one place.
 
-[Visual: title This year's themes: sovereignty, agents, data centres]
+[Visual: stock data center aerial view at night]
 And look at this year's themes in the organisers' programme: AI sovereignty, regulation, the agentic economy and data centres.
 
 Those are the same themes as this episode.

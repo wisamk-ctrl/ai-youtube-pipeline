@@ -1055,3 +1055,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   The helper now cleans every post itself (`clean_text`: header cut, half characters dropped), refuses a header it
   cannot cut, and repairs stored posts on the next sync; the page script (in the Mac task) cuts by whole characters.
   The script lives outside the repo and cannot be tested here, so the helper is the guard.
+
+## 2026-12-04: a hand-written episode came out as a slideshow (W49-en)
+- The first W49 script was written in the chat session, not by the pipeline's writer and director, and it leaned on
+  title cards: 55 title cards and 6 stock shots, against W48's 40 and 42. The founder: "almost no animations at all
+  ... I thought we have a standard". The visual standard makes tech and AI animation the house look; "a card when no
+  on-topic footage exists" is the fallback, not the default. Fixed by swapping 31 title cards for on-topic animation,
+  stock and two licensed photos (35 stock, 24 title, 2 photo).
+- **Rule.** A script written by hand meets the same mix as the director's: count the shots by kind before the first
+  render and compare with the last published episode. Title cards are for section heads, numbered recaps, name lists
+  and quotes; a line that describes a thing gets footage of that thing.
+- The opening face clip had shrunk to 3 s after "Two years" moved to a card. The standard allows up to 8 s at the
+  open: the first sentence carries the hook on the presenter's face. A number the presenter says can draw a counting
+  gesture from the avatar (three fingers for "two years"): put a spoken number that the avatar might count on a card.
