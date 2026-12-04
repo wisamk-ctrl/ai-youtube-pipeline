@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-04-brk-doordash-ai-breach-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "DoorDash says hackers used AI tools to reach customer data. Names, emails, phone numbers and delivery addresses were exposed, the company says. DoorDash has not said how many customers were hit. No passwords or payment details were accessed, DoorDash says. A day earlier, Apple, Google, Microsoft and OpenAI backed new US encryption guidance. The NSA warns advancing AI models threaten today's cryptography. Would your company trust AI to guard customer data?"
+    }
+  ]
+}
