@@ -191,3 +191,10 @@ def test_a_week_can_name_its_own_voice():
     tts.voice_week([{"id": "01-voice", "text": "Hello."}], cfg, d / "voice.yaml", key="k", speak_fn=speak, style={"voice_id": "NEW"})
     tts.voice_week([{"id": "01-voice", "text": "Hello."}], cfg, d / "v2.yaml", key="k", speak_fn=speak)
     assert seen == ["NEW", "OLD"]
+
+
+def test_a_week_can_repeat_the_tone_tag_more_often():
+    """2026-12-04: the excited tone faded before the next tag; `tag_span` in speech.yaml brings the tags closer."""
+    from pipeline.video.tts import styled
+    text = " ".join(f"This is sentence number {n} of the passage." for n in range(12))
+    assert styled(text, {"tag": "excited", "tag_span": 100}).count("[excited]") > styled(text, {"tag": "excited"}).count("[excited]") >= 2

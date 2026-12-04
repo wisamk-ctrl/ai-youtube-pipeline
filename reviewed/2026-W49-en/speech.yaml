@@ -1,3 +1,5 @@
-# Founder 2026-12-04: this episode in the "Wissam – AI This Week (clean)" voice (trained 23 November), chosen by ear
-# over the October clone and the Professional voice.
+# Founder 2026-12-04: the clean voice, with the "excited" tone he chose by ear. He heard the tone fade as a passage
+# went on, so the tag is repeated more often than the default (every 200 characters).
 voice_id: 25dd1b60a483415185d86ecc1465a8ff
+tag: excited
+tag_span: 110

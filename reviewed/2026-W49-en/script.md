@@ -43,6 +43,12 @@ The global ones are Microsoft, Google Cloud, Oracle, Amazon Web Services and Acc
 [Visual: number 80,000 | federal employees to be trained in agentic AI]
 WAM calls it the government's largest training programme. It aims to give more than 80,000 employees agentic AI skills.
 
+[Visual: title From leadership to the general workforce]
+To put 80,000 in perspective: this is not one department. The training runs in five tiers, from leadership to the general workforce.
+
+[Visual: number 1,000 | trainers from 50 federal entities]
+And to deliver it, the government is preparing 1,000 trainers of its own, drawn from 50 federal entities.
+
 [Visual: stock office workers in a training workshop with laptops]
 That means courses, labs and workshops at several levels, and a digital learning platform that itself runs on agentic AI.
 

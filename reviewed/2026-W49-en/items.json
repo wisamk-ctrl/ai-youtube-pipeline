@@ -374,5 +374,39 @@
     "region": "",
     "entities": [],
     "id": "amazonergo"
+  },
+  {
+    "source": "FAHR",
+    "source_type": "official",
+    "title": "Launch of the First Cohort of the Train-the-Trainer Programme for Agentic AI",
+    "summary": "Federal Authority for Government Human Resources, 3 September 2026. The programme targets a network of 1,000 UAE trainers from ministries and federal government entities. Mohammed Al Gergawi: 'we aim to train 1,000 Emirati trainers from 50 federal entities'. The Capacity Building and Training track aims to equip 80,000 federal government employees with the knowledge and skills required to deploy Agentic AI. [Read in full, 4 December 2026.]",
+    "url": "https://www.fahr.gov.ae/en/news/launch-of-the-first-cohort-of-the-train-the-trainer-programme-for-agentic-ai/",
+    "published": "2026-09-03T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "fahrtrainers"
+  },
+  {
+    "source": "Lana (UAE Cabinet, 18 May 2026)",
+    "source_type": "official",
+    "title": "UAE Cabinet approves Agentic AI framework for government services",
+    "summary": "19 May 2026. The Cabinet approved what was described as the largest training programme in UAE Government history. A total of 80,000 federal employees will be trained in Agentic AI tools across five tiers: leadership, technical, specialist, general workforce, and train-the-trainers. [Read in full, 4 December 2026.]",
+    "url": "https://en.lanatime.com/tech/uae-cabinet-approves-agentic-ai-framework-for-government-services-2026-05-19/",
+    "published": "2026-05-19T05:20:14+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "cabinetmay"
   }
 ]

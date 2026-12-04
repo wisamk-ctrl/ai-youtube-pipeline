@@ -60,11 +60,12 @@ def styled(text: str, style: dict[str, Any] | None, last: bool = False) -> str:
     if not tag and not end:
         return text
     parts = re.split(r"(?<=[.!?؟])\s+", text.strip())
+    span = int((style or {}).get("tag_span") or TAG_SPAN)   # founder 2026-12-04: the tone faded before the next tag
     out, run = [], 0
     for k, s in enumerate(parts):
         if end and k == len(parts) - 1:       # the sign-off in its own tone (one tag at a spot, never two)
             out.append(f"[{end}] {s}")
-        elif tag and (not out or run >= TAG_SPAN):
+        elif tag and (not out or run >= span):
             out.append(f"[{tag}] {s}")
             run = 0
         else:
