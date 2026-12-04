@@ -1,26 +1,10 @@
 [
   {
-    "query": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "author": "AdisResic",
-    "author_url": "https://pixabay.com/users/AdisResic-9188734/",
-    "provider": "pixabay"
-  },
-  {
     "query": "business meeting in a glass boardroom",
     "id": "pixabay_137265",
     "url": "https://pixabay.com/videos/id-137265/",
     "author": "blackmarketmusic",
     "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "author": "cipnt",
-    "author_url": "https://pixabay.com/users/cipnt-8130977/",
     "provider": "pixabay"
   },
   {
@@ -96,6 +80,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "storage drives in a server rack, close-up",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "author": "cipnt",
+    "author_url": "https://pixabay.com/users/cipnt-8130977/",
+    "provider": "pixabay"
+  },
+  {
     "query": "GPU chip on a circuit board, close-up",
     "id": "pixabay_180203",
     "url": "https://pixabay.com/videos/id-180203/",
@@ -125,6 +117,14 @@
     "url": "https://pixabay.com/videos/id-20837/",
     "author": "harambewashere2016",
     "author_url": "https://pixabay.com/users/harambewashere2016-11334994/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "magnifying glass over printed documents",
+    "id": "pixabay_123839",
+    "url": "https://pixabay.com/videos/id-123839/",
+    "author": "Matias_Luge",
+    "author_url": "https://pixabay.com/users/Matias_Luge-4388604/",
     "provider": "pixabay"
   },
   {
@@ -253,6 +253,14 @@
     "url": "https://pixabay.com/videos/id-117804/",
     "author": "BlenderTimer",
     "author_url": "https://pixabay.com/users/BlenderTimer-9538909/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "AI generated image on a designer's monitor",
+    "id": "pixabay_327876",
+    "url": "https://pixabay.com/videos/id-327876/",
+    "author": "samsabt",
+    "author_url": "https://pixabay.com/users/samsabt-20943916/",
     "provider": "pixabay"
   },
   {

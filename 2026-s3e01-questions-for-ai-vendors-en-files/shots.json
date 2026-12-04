@@ -2,16 +2,16 @@
  {
   "n": 1,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "neural network animation, glowing nodes",
+  "kind": "motion",
+  "payload": "house animation",
   "start": 0.0,
   "end": 5.84,
   "seconds": 5.84,
   "notes": [
    "voice-first: no face here",
-   "reused from the last render"
+   "house shot; house network animation"
   ],
-  "asset": "6ffdf2a08492f23857593cb3.mp4",
+  "asset": "a7b8b418be8324ef91943ac6.mp4",
   "line": "Even with UAE data residency, your logins and billing may still sit outside the country"
  },
  {
@@ -32,8 +32,8 @@
   "kind": "stock",
   "payload": "business meeting in a glass boardroom",
   "start": 9.7,
-  "end": 14.78,
-  "seconds": 5.08,
+  "end": 14.8,
+  "seconds": 5.1,
   "notes": [
    "reused from the last render"
   ],
@@ -43,16 +43,16 @@
  {
   "n": 4,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "server racks in a data centre, blue light",
-  "start": 14.78,
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 14.8,
   "end": 26.72,
-  "seconds": 11.94,
+  "seconds": 11.92,
   "notes": [
    "voice-first: no face here",
-   "reused from the last render"
+   "house shot; house backdrop"
   ],
-  "asset": "bfb932f3213d62d39b8e7096.mp4",
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa First, why buying AI needs its own checklist"
  },
  {
@@ -108,10 +108,9 @@
   "end": 45.26,
   "seconds": 4.44,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "42a3b53cddcbea20145d56e0.mp4",
+  "asset": "20cfb7b9dfe5a0cf374bdabb.mp4",
   "line": "Regulators and standards bodies have started writing down the buyer's questions"
  },
  {
@@ -192,10 +191,9 @@
   "end": 83.14,
   "seconds": 3.8,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "f0ad2b05b19c6a696e97ac7d.mp4",
+  "asset": "d9bcada2ae9fecdb7e44fae3.mp4",
   "line": "Certification under it covers how a company manages AI, not a specific product"
  },
  {
@@ -216,8 +214,8 @@
   "kind": "title",
   "payload": "Avoid black box algorithms and vendor lock-in",
   "start": 88.0,
-  "end": 92.84,
-  "seconds": 4.84,
+  "end": 92.83,
+  "seconds": 4.83,
   "notes": [
    "absorbed a 2.7s visual shot",
    "split: long visual"
@@ -230,9 +228,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Avoid black box algorithms and vendor lock-in",
-  "start": 92.84,
-  "end": 97.68,
-  "seconds": 4.84,
+  "start": 92.83,
+  "end": 97.66,
+  "seconds": 4.83,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -244,9 +242,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "official government memo on a desk, close-up",
-  "start": 97.68,
+  "start": 97.66,
   "end": 104.64,
-  "seconds": 6.96,
+  "seconds": 6.98,
   "notes": [
    "absorbed a 2.9s visual shot",
    "no stock result; house backdrop",
@@ -278,7 +276,7 @@
   "end": 114.91,
   "seconds": 5.09,
   "notes": [
-   "absorbed a 2.3s visual shot",
+   "absorbed a 2.2s visual shot",
    "split: long visual"
   ],
   "asset": "210089543c203acea3a9c239.mp4",
@@ -358,14 +356,14 @@
   "kind": "stock",
   "payload": "contract clause highlighted with a marker pen",
   "start": 136.06,
-  "end": 140.68,
-  "seconds": 4.62,
+  "end": 140.67,
+  "seconds": 4.61,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "53789a419fd421f72ae1e276.mp4",
+  "asset": "de7d7799a159ccd6650de387.mp4",
   "line": "The US memo tells agencies to make contracts \"permanently prohibit\" training on their non-public"
  },
  {
@@ -373,8 +371,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "contract clause highlighted with a marker pen",
-  "start": 140.68,
-  "end": 145.29,
+  "start": 140.67,
+  "end": 145.28,
   "seconds": 4.61,
   "notes": [
    "split: part 2 of a long visual",
@@ -389,15 +387,14 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Riyadh skyline at dusk",
-  "start": 145.29,
+  "start": 145.28,
   "end": 150.92,
-  "seconds": 5.63,
+  "seconds": 5.64,
   "notes": [
    "split: long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "996cbaa7b7b16610e4d97a7f.mp4",
+  "asset": "b5be3a7c459a0f70e69eed14.mp4",
   "line": "SDAIA, Saudi Arabia's data and AI authority says in its guidelines that providers should"
  },
  {
@@ -422,8 +419,8 @@
   "kind": "stock",
   "payload": "confidential folder stamped classified on a desk",
   "start": 156.55,
-  "end": 163.0,
-  "seconds": 6.45,
+  "end": 163.02,
+  "seconds": 6.47,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -436,9 +433,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "8dd13697f1",
-  "start": 163.0,
-  "end": 167.77,
-  "seconds": 4.77,
+  "start": 163.02,
+  "end": 167.55,
+  "seconds": 4.53,
   "notes": [
    "split: long visual"
   ],
@@ -450,9 +447,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "8dd13697f1",
-  "start": 167.77,
-  "end": 172.54,
-  "seconds": 4.77,
+  "start": 167.55,
+  "end": 172.08,
+  "seconds": 4.53,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -464,9 +461,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "developer writing code on two monitors",
-  "start": 172.54,
-  "end": 180.22,
-  "seconds": 7.68,
+  "start": 172.08,
+  "end": 179.9,
+  "seconds": 7.82,
   "notes": [
    "reused from the last render"
   ],
@@ -478,9 +475,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "6715cb68fe",
-  "start": 180.22,
-  "end": 186.46,
-  "seconds": 6.24,
+  "start": 179.9,
+  "end": 185.88,
+  "seconds": 5.98,
   "notes": [],
   "asset": "651f19d5c4d3bd1e20f07f86.mp4",
   "line": "An OpenAI post from November 2025 adds, \"unless a customer explicitly opts in\""
@@ -490,9 +487,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data files scrolling on a computer screen",
-  "start": 186.46,
-  "end": 190.7,
-  "seconds": 4.24,
+  "start": 185.88,
+  "end": 190.2,
+  "seconds": 4.32,
   "notes": [
    "reused from the last render"
   ],
@@ -504,9 +501,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Q2: Where is our data stored, and processed?",
-  "start": 190.7,
-  "end": 197.6,
-  "seconds": 6.9,
+  "start": 190.2,
+  "end": 196.86,
+  "seconds": 6.66,
   "notes": [
    "absorbed a 1.8s visual shot"
   ],
@@ -518,9 +515,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "storage drives in a server rack, close-up",
-  "start": 197.6,
-  "end": 203.51,
-  "seconds": 5.91,
+  "start": 196.86,
+  "end": 202.81,
+  "seconds": 5.95,
   "notes": [
    "split: long visual",
    "reused from the last render"
@@ -533,15 +530,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "storage drives in a server rack, close-up",
-  "start": 203.51,
-  "end": 209.42,
-  "seconds": 5.91,
+  "start": 202.81,
+  "end": 208.76,
+  "seconds": 5.95,
   "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; house network animation",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "60725b8e5674c40c59b8def4.mp4",
+  "asset": "shot_037_stock.mp4",
   "line": "But where is it serviced? If the engine work happens in another country the car still crosses the border"
  },
  {
@@ -549,9 +544,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU chip on a circuit board, close-up",
-  "start": 209.42,
-  "end": 216.66,
-  "seconds": 7.24,
+  "start": 208.76,
+  "end": 216.28,
+  "seconds": 7.52,
   "notes": [
    "reused from the last render"
   ],
@@ -563,9 +558,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "4f6cdbf892",
-  "start": 216.66,
-  "end": 221.27,
-  "seconds": 4.61,
+  "start": 216.28,
+  "end": 220.88,
+  "seconds": 4.6,
   "notes": [
    "split: long visual"
   ],
@@ -577,9 +572,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "4f6cdbf892",
-  "start": 221.27,
-  "end": 225.88,
-  "seconds": 4.61,
+  "start": 220.88,
+  "end": 225.48,
+  "seconds": 4.6,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -591,14 +586,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai skyline aerial at dusk",
-  "start": 225.88,
-  "end": 232.4,
-  "seconds": 6.52,
+  "start": 225.48,
+  "end": 231.94,
+  "seconds": 6.46,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "225dd4c3deff4cb628abb96a.mp4",
+  "asset": "2cfa5b0959ad48a24a3c4163.mp4",
   "line": "As of late 2026, it lists the UAE for both for ChatGPT Enterprise and Education"
  },
  {
@@ -606,67 +600,47 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "AI assistant completing tasks on a laptop screen",
-  "start": 232.4,
-  "end": 237.76,
-  "seconds": 5.36,
-  "notes": [
-   "split: long visual",
-   "reused from the last render"
-  ],
-  "asset": "9471bedce627d6e621664517.mp4",
-  "line": "One limit: workspace agents, the assistants that carry out tasks on their own inside ChatGPT"
+  "start": 231.94,
+  "end": 240.48,
+  "seconds": 8.54,
+  "notes": [],
+  "asset": "shot_042_stock.mp4",
+  "line": "One limit: with UAE inference residency, OpenAI's page says workspace agents are not available The vendor's own wording matters here"
  },
  {
   "n": 44,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "AI assistant completing tasks on a laptop screen",
-  "start": 237.76,
-  "end": 243.12,
-  "seconds": 5.36,
-  "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "c8bdf80f912b389d44e6d0ec.mp4",
-  "line": "are not available in the UAE The vendor's own wording matters here"
- },
- {
-  "n": 45,
-  "mode": "visual",
   "kind": "title",
   "payload": "All processing in-region? No.",
-  "start": 243.12,
-  "end": 248.88,
-  "seconds": 5.76,
+  "start": 240.48,
+  "end": 245.26,
+  "seconds": 4.78,
   "notes": [],
   "asset": "8e9bd0c26bba64e5de93b05a.mp4",
   "line": "Asked whether inference residency keeps all processing in-region, the page answers, \"No.\""
  },
  {
-  "n": 46,
+  "n": 45,
   "mode": "visual",
   "kind": "stock",
   "payload": "login screen with password field on a laptop",
-  "start": 248.88,
-  "end": 254.2,
-  "seconds": 5.32,
+  "start": 245.26,
+  "end": 251.72,
+  "seconds": 6.46,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
   "asset": "b1cae4c8f3534cdc05e420a6.mp4",
   "line": "Logins, billing and workspace details, called metadata, may sit outside"
  },
  {
-  "n": 47,
+  "n": 46,
   "mode": "visual",
   "kind": "stock",
   "payload": "new software feature rolling out on a laptop screen",
-  "start": 254.2,
-  "end": 259.9,
-  "seconds": 5.7,
+  "start": 251.72,
+  "end": 257.3,
+  "seconds": 5.58,
   "notes": [
    "reused from the last render"
   ],
@@ -674,69 +648,69 @@
   "line": "New features are not covered unless OpenAI explicitly says they are These terms change fast"
  },
  {
-  "n": 48,
+  "n": 47,
   "mode": "visual",
   "kind": "title",
   "payload": "Computerworld: inference then defaulted to the US",
-  "start": 259.9,
-  "end": 267.1,
-  "seconds": 7.2,
+  "start": 257.3,
+  "end": 264.16,
+  "seconds": 6.86,
   "notes": [],
   "asset": "b4d18c31db4a324123aaeea2.mp4",
   "line": "In November 2025, the tech news site Computerworld reported that inference then defaulted to the US"
  },
  {
-  "n": 49,
+  "n": 48,
   "mode": "visual",
   "kind": "source",
   "payload": "0a140fa9d3",
-  "start": 267.1,
-  "end": 273.64,
-  "seconds": 6.54,
+  "start": 264.16,
+  "end": 271.62,
+  "seconds": 7.46,
   "notes": [],
   "asset": "2f0771c149346cda5ffc7d24.mp4",
   "line": "Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi skyline at night",
+  "start": 271.62,
+  "end": 277.97,
+  "seconds": 6.35,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "35d1e1ec5f83c110b01a7f4a.mp4",
+  "line": "It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for \"qualified UAE organizations\""
  },
  {
   "n": 50,
   "mode": "visual",
   "kind": "stock",
   "payload": "Abu Dhabi skyline at night",
-  "start": 273.64,
-  "end": 279.15,
-  "seconds": 5.51,
-  "notes": [
-   "split: long visual",
-   "no stock result; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "9a60875e8abd580b1c4e8af8.mp4",
-  "line": "It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for \"qualified"
- },
- {
-  "n": 51,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "Abu Dhabi skyline at night",
-  "start": 279.15,
-  "end": 284.66,
-  "seconds": 5.51,
+  "start": 277.97,
+  "end": 284.31,
+  "seconds": 6.34,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "35d1e1ec5f83c110b01a7f4a.mp4",
-  "line": "UAE organizations\" We could not confirm the exact launch date"
+  "line": "As of December 2026, we found no Microsoft confirmation that it is live"
  },
  {
-  "n": 52,
+  "n": 51,
   "mode": "visual",
   "kind": "stock",
   "payload": "data center corridor with blue server lights",
-  "start": 284.66,
-  "end": 288.34,
-  "seconds": 3.68,
+  "start": 284.31,
+  "end": 287.93,
+  "seconds": 3.62,
   "notes": [
    "reused from the last render"
   ],
@@ -744,13 +718,13 @@
   "line": "Microsoft says data stays in the country \"under normal operations\""
  },
  {
-  "n": 53,
+  "n": 52,
   "mode": "visual",
   "kind": "stock",
   "payload": "central bank building exterior",
-  "start": 288.34,
-  "end": 293.78,
-  "seconds": 5.44,
+  "start": 287.93,
+  "end": 293.25,
+  "seconds": 5.32,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -759,29 +733,39 @@
   "line": "The UAE central bank's guidance also refers to \"rules on data being retained in the country\""
  },
  {
-  "n": 54,
+  "n": 53,
   "mode": "visual",
   "kind": "stock",
   "payload": "row of server cabinets in a data hall",
-  "start": 293.78,
-  "end": 300.54,
-  "seconds": 6.76,
+  "start": 293.25,
+  "end": 297.23,
+  "seconds": 3.98,
   "notes": [
-   "absorbed a 2.9s visual shot",
-   "no stock result; our own library clip «data center server racks, blue light, animation»",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "8e34fed13cf53909415208af.mp4",
-  "line": "A later episode in this series covers data residency in depth Questions three and four turn claims into evidence"
+  "asset": "a863a64389fa32ff67ddd017.mp4",
+  "line": "A later episode in this series covers data residency in depth"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "magnifying glass over printed documents",
+  "start": 297.23,
+  "end": 300.35,
+  "seconds": 3.12,
+  "notes": [],
+  "asset": "shot_053_stock.mp4",
+  "line": "Questions three and four turn claims into evidence"
  },
  {
   "n": 55,
   "mode": "visual",
   "kind": "title",
   "payload": "Q3: What certificates, and what do they cover?",
-  "start": 300.54,
-  "end": 305.02,
-  "seconds": 4.48,
+  "start": 300.35,
+  "end": 304.97,
+  "seconds": 4.62,
   "notes": [],
   "asset": "a1c8d1e27eaedad9adf4495e.mp4",
   "line": "Question three: what certificates can you show and what do they cover?"
@@ -791,9 +775,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "auditor reviewing files with a laptop in an office",
-  "start": 305.02,
-  "end": 310.38,
-  "seconds": 5.36,
+  "start": 304.97,
+  "end": 310.41,
+  "seconds": 5.44,
   "notes": [
    "reused from the last render"
   ],
@@ -805,9 +789,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "padlock icon on a laptop screen",
-  "start": 310.38,
-  "end": 317.02,
-  "seconds": 6.64,
+  "start": 310.41,
+  "end": 317.25,
+  "seconds": 6.84,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -820,8 +804,8 @@
   "mode": "visual",
   "kind": "title",
   "payload": "SOC 2: Type 1 vs Type 2",
-  "start": 317.02,
-  "end": 320.02,
+  "start": 317.25,
+  "end": 320.25,
   "seconds": 3.0,
   "notes": [],
   "asset": "21513dc7f7a5e9c4bef7564f.mp4",
@@ -832,9 +816,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "accountants working at desks in an office",
-  "start": 320.02,
-  "end": 324.42,
-  "seconds": 4.4,
+  "start": 320.25,
+  "end": 324.45,
+  "seconds": 4.2,
   "notes": [
    "reused from the last render"
   ],
@@ -846,8 +830,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "audit report pages being turned, close-up",
-  "start": 324.42,
-  "end": 331.26,
+  "start": 324.45,
+  "end": 331.29,
   "seconds": 6.84,
   "notes": [
    "no stock result; house backdrop",
@@ -861,9 +845,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "auditor ticking a checklist with a pen",
-  "start": 331.26,
-  "end": 335.6,
-  "seconds": 4.34,
+  "start": 331.29,
+  "end": 335.61,
+  "seconds": 4.32,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -876,9 +860,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "investigator reviewing paperwork at a desk",
-  "start": 335.6,
+  "start": 335.61,
   "end": 341.66,
-  "seconds": 6.06,
+  "seconds": 6.05,
   "notes": [
    "split: long visual",
    "no stock result; house backdrop",
@@ -893,14 +877,14 @@
   "kind": "stock",
   "payload": "investigator reviewing paperwork at a desk",
   "start": 341.66,
-  "end": 347.72,
-  "seconds": 6.06,
+  "end": 347.71,
+  "seconds": 6.05,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "d670f7065c60af3be08a7840.mp4",
+  "asset": "79990d712b5eec7d3b0eb946.mp4",
   "line": "These are allegations, not findings It says SOC services \"should be thoroughly evaluated\""
  },
  {
@@ -908,9 +892,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Check the scope",
-  "start": 347.72,
-  "end": 352.29,
-  "seconds": 4.57,
+  "start": 347.71,
+  "end": 352.3,
+  "seconds": 4.59,
   "notes": [
    "absorbed a 2.2s visual shot",
    "split: long visual"
@@ -923,9 +907,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Check the scope",
-  "start": 352.29,
-  "end": 356.86,
-  "seconds": 4.57,
+  "start": 352.3,
+  "end": 356.89,
+  "seconds": 4.59,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -937,9 +921,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "SGS: first ISO 42001 certificate in Saudi Arabia",
-  "start": 356.86,
-  "end": 362.62,
-  "seconds": 5.76,
+  "start": 356.89,
+  "end": 362.64,
+  "seconds": 5.75,
   "notes": [
    "absorbed a 2.6s visual shot",
    "split: long visual"
@@ -952,9 +936,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "SGS: first ISO 42001 certificate in Saudi Arabia",
-  "start": 362.62,
+  "start": 362.64,
   "end": 368.39,
-  "seconds": 5.76,
+  "seconds": 5.75,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -970,10 +954,9 @@
   "end": 374.43,
   "seconds": 6.04,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "7bca0e4ba763d94f04b75576.mp4",
+  "asset": "55075bacc2bad9416f2ad699.mp4",
   "line": "SGS says the scope covers specific AI uses \"as defined in the Statement of Applicability\""
  },
  {
@@ -982,8 +965,8 @@
   "kind": "title",
   "payload": "Statement of Applicability",
   "start": 374.43,
-  "end": 378.73,
-  "seconds": 4.3,
+  "end": 378.75,
+  "seconds": 4.32,
   "notes": [],
   "asset": "73219f93142f065a2d96add3.mp4",
   "line": "That document lists what the certificate covers Buyers can ask to see it"
@@ -993,15 +976,15 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai financial district office towers",
-  "start": 378.73,
-  "end": 384.71,
+  "start": 378.75,
+  "end": 384.73,
   "seconds": 5.98,
   "notes": [
    "split: long visual",
-   "no stock result; our own library clip «office tower at night, floors going dark»",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "f8365f98245963af0417041e.mp4",
+  "asset": "541a7f5ee7f5319278e33ecf.mp4",
   "line": "In the Dubai International Financial Centre or DIFC, a financial free zone, its data protection"
  },
  {
@@ -1009,8 +992,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai financial district office towers",
-  "start": 384.71,
-  "end": 390.69,
+  "start": 384.73,
+  "end": 390.71,
   "seconds": 5.98,
   "notes": [
    "split: part 2 of a long visual",
@@ -1025,9 +1008,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "engineer testing an AI system on a laptop",
-  "start": 390.69,
-  "end": 394.15,
-  "seconds": 3.46,
+  "start": 390.71,
+  "end": 394.09,
+  "seconds": 3.38,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1040,8 +1023,8 @@
   "mode": "visual",
   "kind": "number",
   "payload": "3 years | maximum term of a DIFC AI certification",
-  "start": 394.15,
-  "end": 397.15,
+  "start": 394.09,
+  "end": 397.09,
   "seconds": 3.0,
   "notes": [],
   "asset": "b635fa2ac7a4e1ec87daadbd.mp4",
@@ -1052,9 +1035,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Q4: How did you test accuracy?",
-  "start": 397.15,
-  "end": 401.73,
-  "seconds": 4.58,
+  "start": 397.09,
+  "end": 401.75,
+  "seconds": 4.66,
   "notes": [],
   "asset": "baf8dec7a1db5b103aa1b535.mp4",
   "line": "Question four: how did you test accuracy, and can we test it ourselves?"
@@ -1064,8 +1047,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "chatbot answer on a smartphone screen",
-  "start": 401.73,
-  "end": 406.44,
+  "start": 401.75,
+  "end": 406.46,
   "seconds": 4.71,
   "notes": [
    "split: long visual",
@@ -1079,8 +1062,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "chatbot answer on a smartphone screen",
-  "start": 406.44,
-  "end": 411.15,
+  "start": 406.46,
+  "end": 411.17,
   "seconds": 4.71,
   "notes": [
    "split: part 2 of a long visual",
@@ -1094,15 +1077,15 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data scientist running tests on a workstation",
-  "start": 411.15,
-  "end": 416.37,
+  "start": 411.17,
+  "end": 416.39,
   "seconds": 5.22,
   "notes": [
    "split: long visual",
-   "no stock result; house network animation",
+   "no stock result; house backdrop",
    "reused from the last render"
   ],
-  "asset": "9049e3407633eb58a3cf91d6.mp4",
+  "asset": "34e60c422c57259d651dc5d9.mp4",
   "line": "It suggests evaluating capability claims \"using empirically validated methods\""
  },
  {
@@ -1110,8 +1093,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data scientist running tests on a workstation",
-  "start": 416.37,
-  "end": 421.59,
+  "start": 416.39,
+  "end": 421.61,
   "seconds": 5.22,
   "notes": [
    "split: part 2 of a long visual",
@@ -1126,11 +1109,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "database table on a computer monitor",
-  "start": 421.59,
+  "start": 421.61,
   "end": 428.47,
-  "seconds": 6.88,
-  "notes": [],
-  "asset": "shot_078_stock.mp4",
+  "seconds": 6.86,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "a8e54ba0d800df4f9fd72f0f.mp4",
   "line": "That test data should look like real deployment data Contracts must not stop agencies sharing test results internally"
  },
  {
@@ -1139,8 +1124,8 @@
   "kind": "stock",
   "payload": "engineer stress-testing software on multiple screens",
   "start": 428.47,
-  "end": 434.37,
-  "seconds": 5.9,
+  "end": 434.41,
+  "seconds": 5.94,
   "notes": [
    "reused from the last render"
   ],
@@ -1152,9 +1137,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "analyst checking model results on a laptop",
-  "start": 434.37,
-  "end": 442.51,
-  "seconds": 8.14,
+  "start": 434.41,
+  "end": 442.53,
+  "seconds": 8.12,
   "notes": [
    "absorbed a 2.6s visual shot",
    "no stock result; house backdrop",
@@ -1168,9 +1153,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Q5: Where is the human, and can we switch it off?",
-  "start": 442.51,
-  "end": 447.13,
-  "seconds": 4.62,
+  "start": 442.53,
+  "end": 447.17,
+  "seconds": 4.64,
   "notes": [],
   "asset": "3c74d34c8fad5a4449505985.mp4",
   "line": "Question five: where is the human, and can we switch it off?"
@@ -1180,9 +1165,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "3 | oversight models defined by the UAE central bank",
-  "start": 447.13,
-  "end": 450.86,
-  "seconds": 3.73,
+  "start": 447.17,
+  "end": 450.88,
+  "seconds": 3.71,
   "notes": [],
   "asset": "187662fcfc340bee0ce1a5ef.mp4",
   "line": "The UAE central bank defines three oversight models"
@@ -1192,14 +1177,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "employee approving a request on a computer",
-  "start": 450.86,
-  "end": 454.13,
-  "seconds": 3.27,
+  "start": 450.88,
+  "end": 454.14,
+  "seconds": 3.26,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "fc9744802ca89785ef9f1f82.mp4",
+  "asset": "ba8cff071004bb92ceb84566.mp4",
   "line": "Human-in-the-loop means a person approves each decision"
  },
  {
@@ -1207,9 +1191,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "operator monitoring screens in a control room",
-  "start": 454.13,
-  "end": 457.75,
-  "seconds": 3.62,
+  "start": 454.14,
+  "end": 457.77,
+  "seconds": 3.63,
   "notes": [
    "reused from the last render"
   ],
@@ -1221,9 +1205,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "automated software process running on a server",
-  "start": 457.75,
-  "end": 466.19,
-  "seconds": 8.44,
+  "start": 457.77,
+  "end": 466.23,
+  "seconds": 8.46,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1236,9 +1220,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "emergency stop button on an industrial control panel",
-  "start": 466.19,
+  "start": 466.23,
   "end": 472.89,
-  "seconds": 6.7,
+  "seconds": 6.66,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1252,8 +1236,8 @@
   "kind": "stock",
   "payload": "IT manager reviewing system settings on a laptop",
   "start": 472.89,
-  "end": 477.09,
-  "seconds": 4.2,
+  "end": 477.07,
+  "seconds": 4.18,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1266,9 +1250,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Doha West Bay skyline",
-  "start": 477.09,
-  "end": 483.33,
-  "seconds": 6.24,
+  "start": 477.07,
+  "end": 483.35,
+  "seconds": 6.28,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1281,9 +1265,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "board of directors meeting around a table",
-  "start": 483.33,
-  "end": 487.09,
-  "seconds": 3.76,
+  "start": 483.35,
+  "end": 486.99,
+  "seconds": 3.64,
   "notes": [
    "reused from the last render"
   ],
@@ -1295,9 +1279,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Q6: What happens when it fails, or the model changes?",
-  "start": 487.09,
-  "end": 491.37,
-  "seconds": 4.28,
+  "start": 486.99,
+  "end": 491.35,
+  "seconds": 4.36,
   "notes": [],
   "asset": "4558726b858459dc8f6a5c6a.mp4",
   "line": "Question six: what happens when it fails, or the model changes?"
@@ -1307,9 +1291,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "IT incident response team at work",
-  "start": 491.37,
-  "end": 494.37,
-  "seconds": 3.0,
+  "start": 491.35,
+  "end": 494.39,
+  "seconds": 3.04,
   "notes": [
    "reused from the last render"
   ],
@@ -1321,9 +1305,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "service agreement document on a desk",
-  "start": 494.37,
-  "end": 500.12,
-  "seconds": 5.75,
+  "start": 494.39,
+  "end": 500.15,
+  "seconds": 5.76,
   "notes": [
    "absorbed a 1.6s visual shot",
    "split: long visual",
@@ -1338,9 +1322,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "service agreement document on a desk",
-  "start": 500.12,
-  "end": 505.88,
-  "seconds": 5.75,
+  "start": 500.15,
+  "end": 505.91,
+  "seconds": 5.76,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
@@ -1354,9 +1338,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "software update notification on a laptop",
-  "start": 505.88,
-  "end": 511.55,
-  "seconds": 5.67,
+  "start": 505.91,
+  "end": 511.57,
+  "seconds": 5.66,
   "notes": [
    "split: long visual",
    "no stock result; house backdrop",
@@ -1370,9 +1354,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "software update notification on a laptop",
-  "start": 511.55,
-  "end": 517.21,
-  "seconds": 5.67,
+  "start": 511.57,
+  "end": 517.23,
+  "seconds": 5.66,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
@@ -1386,14 +1370,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "QA engineer testing software before release",
-  "start": 517.21,
-  "end": 521.71,
+  "start": 517.23,
+  "end": 521.73,
   "seconds": 4.5,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "dce0b922b947a87c60b11775.mp4",
+  "asset": "86929bcfa4e95473ff5007d2.mp4",
   "line": "The UAE central bank says automatic updates should be tested before use"
  },
  {
@@ -1401,8 +1384,8 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Q7: Can we, and our regulator, audit you?",
-  "start": 521.71,
-  "end": 525.11,
+  "start": 521.73,
+  "end": 525.13,
   "seconds": 3.4,
   "notes": [],
   "asset": "50f21bd0ffcbc910d6010b21.mp4",
@@ -1413,8 +1396,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "auditors meeting with managers in an office",
-  "start": 525.11,
-  "end": 529.33,
+  "start": 525.13,
+  "end": 529.35,
   "seconds": 4.22,
   "notes": [
    "reused from the last render"
@@ -1427,9 +1410,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "cybersecurity analyst at multiple monitors",
-  "start": 529.33,
-  "end": 535.13,
-  "seconds": 5.8,
+  "start": 529.35,
+  "end": 535.21,
+  "seconds": 5.86,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1442,9 +1425,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "compliance officer entering records on a computer",
-  "start": 535.13,
-  "end": 541.75,
-  "seconds": 6.62,
+  "start": 535.21,
+  "end": 541.77,
+  "seconds": 6.56,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1457,8 +1440,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "official approval stamp on a contract",
-  "start": 541.75,
-  "end": 547.95,
+  "start": 541.77,
+  "end": 547.97,
   "seconds": 6.2,
   "notes": [
    "no stock result; house backdrop",
@@ -1472,38 +1455,25 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Personal view, not advice",
-  "start": 547.95,
-  "end": 552.13,
-  "seconds": 4.18,
-  "notes": [],
+  "start": 547.97,
+  "end": 555.11,
+  "seconds": 7.14,
+  "notes": [
+   "absorbed a 2.2s visual shot"
+  ],
   "asset": "42be1ea669ee1cc832165c21.mp4",
-  "line": "This next part is my personal view, and nothing here is legal or investment advice"
+  "line": "This next part is my personal view, and nothing here is legal or investment advice After many years selling software in this region"
  },
  {
   "n": 104,
   "mode": "visual",
   "kind": "stock",
-  "payload": "enterprise software sales meeting in an office",
-  "start": 552.13,
-  "end": 555.51,
-  "seconds": 3.38,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "6fa37a68dbc23b1a6f66c90f.mp4",
-  "line": "After many years selling software in this region"
- },
- {
-  "n": 105,
-  "mode": "visual",
-  "kind": "stock",
   "payload": "Abu Dhabi government district buildings",
-  "start": 555.51,
+  "start": 555.11,
   "end": 562.45,
-  "seconds": 6.94,
+  "seconds": 7.34,
   "notes": [
-   "absorbed a 2.9s visual shot",
+   "absorbed a 2.8s visual shot",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
@@ -1511,13 +1481,13 @@
   "line": "I feel proud seeing our regulators write these questions so plainly The off switch and the update notice are easy to skip"
  },
  {
-  "n": 106,
+  "n": 105,
   "mode": "visual",
   "kind": "stock",
   "payload": "product demo in a conference room",
   "start": 562.45,
-  "end": 569.27,
-  "seconds": 6.82,
+  "end": 569.31,
+  "seconds": 6.86,
   "notes": [
    "absorbed a 3.0s visual shot",
    "no stock result; house backdrop",
@@ -1527,13 +1497,13 @@
   "line": "A demo shows the best day These two questions are about day two So here is a question worth asking before any pilot"
  },
  {
-  "n": 107,
+  "n": 106,
   "mode": "visual",
   "kind": "stock",
   "payload": "administrator shutting down a system on a console",
-  "start": 569.27,
-  "end": 577.61,
-  "seconds": 8.34,
+  "start": 569.31,
+  "end": 577.57,
+  "seconds": 8.26,
   "notes": [
    "absorbed a 2.0s visual shot",
    "no stock result; house backdrop",
@@ -1543,33 +1513,31 @@
   "line": "Can the vendor show you, live, how the system would be stopped? And how will they tell you before the model changes? A clear answer to both is a good sign"
  },
  {
-  "n": 108,
+  "n": 107,
   "mode": "visual",
   "kind": "title",
   "payload": "Who held the off switch?",
-  "start": 577.61,
-  "end": 583.29,
-  "seconds": 5.68,
+  "start": 577.57,
+  "end": 582.17,
+  "seconds": 4.6,
   "notes": [],
   "asset": "4131098b75555198be326866.mp4",
   "line": "So my question to you: in your last AI purchase who in your company held the off switch?"
  },
  {
-  "n": 109,
+  "n": 108,
   "mode": "visual",
   "kind": "stock",
   "payload": "executives discussing a contract in a meeting",
-  "start": 583.29,
+  "start": 582.17,
   "end": 587.59,
-  "seconds": 4.3,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "dc49dda169b18fedca1fcb36.mp4",
+  "seconds": 5.42,
+  "notes": [],
+  "asset": "shot_107_stock.mp4",
   "line": "Finally, questions eight to ten: leaving, paying and liability"
  },
  {
-  "n": 110,
+  "n": 109,
   "mode": "visual",
   "kind": "title",
   "payload": "Q8: How do we leave?",
@@ -1581,45 +1549,45 @@
   "line": "Question eight: how do we leave?"
  },
  {
-  "n": 111,
+  "n": 110,
   "mode": "visual",
   "kind": "stock",
   "payload": "data migration between servers animation",
   "start": 590.59,
-  "end": 594.37,
-  "seconds": 3.78,
+  "end": 594.4,
+  "seconds": 3.81,
   "notes": [
    "split: long visual",
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "The US memo lists protections against lock-in These include knowledge transfer, data and"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data migration between servers animation",
+  "start": 594.4,
+  "end": 599.17,
+  "seconds": 4.77,
+  "notes": [
+   "split: part 2 of a long visual",
    "no stock result; our own library clip «data center construction blueprint, digital animation»",
    "reused from the last render"
   ],
   "asset": "0213b1cfbe04b510bf1326c7.mp4",
-  "line": "The US memo lists protections against lock-in These include knowledge transfer, data and"
+  "line": "model portability, clear licences and pricing transparency"
  },
  {
   "n": 112,
   "mode": "visual",
   "kind": "stock",
-  "payload": "data migration between servers animation",
-  "start": 594.37,
-  "end": 599.15,
-  "seconds": 4.78,
-  "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; our own library clip «layered technology stack animation, chips and data centers»",
-   "reused from the last render"
-  ],
-  "asset": "cca76aeb13cdcbb024038a83.mp4",
-  "line": "model portability, clear licences and pricing transparency"
- },
- {
-  "n": 113,
-  "mode": "visual",
-  "kind": "stock",
   "payload": "exporting data files to an external drive",
-  "start": 599.15,
-  "end": 605.13,
-  "seconds": 5.98,
+  "start": 599.17,
+  "end": 605.11,
+  "seconds": 5.94,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1628,13 +1596,13 @@
   "line": "At contract end, it asks both sides to agree on the format and usability of the data"
  },
  {
-  "n": 114,
+  "n": 113,
   "mode": "visual",
   "kind": "stock",
   "payload": "multiple cloud servers connected in a network animation",
-  "start": 605.13,
-  "end": 611.05,
-  "seconds": 5.92,
+  "start": 605.11,
+  "end": 610.07,
+  "seconds": 4.96,
   "notes": [
    "reused from the last render"
   ],
@@ -1642,28 +1610,28 @@
   "line": "The UAE central bank asks firms to try to use a range of AI providers where feasible"
  },
  {
-  "n": 115,
+  "n": 114,
   "mode": "visual",
   "kind": "title",
   "payload": "Clear exit strategies and data portability",
-  "start": 611.05,
-  "end": 615.56,
-  "seconds": 4.51,
+  "start": 610.07,
+  "end": 615.25,
+  "seconds": 5.18,
   "notes": [
-   "absorbed a 2.5s visual shot",
+   "absorbed a 2.8s visual shot",
    "split: long visual"
   ],
   "asset": "19349b5a40c11d4c0d0d6ed6.mp4",
   "line": "The Open Contracting Partnership, a non-profit"
  },
  {
-  "n": 116,
+  "n": 115,
   "mode": "visual",
   "kind": "title",
   "payload": "Clear exit strategies and data portability",
-  "start": 615.56,
-  "end": 620.07,
-  "seconds": 4.51,
+  "start": 615.25,
+  "end": 620.43,
+  "seconds": 5.18,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -1671,25 +1639,25 @@
   "line": "asks about \"clear exit strategies and data portability\" Its guidance was supported by AWS"
  },
  {
-  "n": 117,
+  "n": 116,
   "mode": "visual",
   "kind": "title",
   "payload": "Q9: What will we really pay?",
-  "start": 620.07,
-  "end": 623.07,
+  "start": 620.43,
+  "end": 623.43,
   "seconds": 3.0,
   "notes": [],
   "asset": "2f6d3a07ceab5bf0d131acef.mp4",
   "line": "Question nine: what will we really pay?"
  },
  {
-  "n": 118,
+  "n": 117,
   "mode": "visual",
   "kind": "stock",
   "payload": "invoice on a desk, close-up",
-  "start": 623.07,
-  "end": 627.15,
-  "seconds": 4.08,
+  "start": 623.43,
+  "end": 627.71,
+  "seconds": 4.28,
   "notes": [
    "reused from the last render"
   ],
@@ -1697,13 +1665,13 @@
   "line": "The US memo favours no minimum spend and uniform, public prices"
  },
  {
-  "n": 119,
+  "n": 118,
   "mode": "visual",
   "kind": "stock",
   "payload": "small pilot team testing software in an office",
-  "start": 627.15,
-  "end": 631.55,
-  "seconds": 4.4,
+  "start": 627.71,
+  "end": 632.07,
+  "seconds": 4.36,
   "notes": [
    "reused from the last render"
   ],
@@ -1711,13 +1679,13 @@
   "line": "The Open Contracting guidance asks for separate pilot and production charges"
  },
  {
-  "n": 120,
+  "n": 119,
   "mode": "visual",
   "kind": "stock",
   "payload": "London government buildings in Whitehall",
-  "start": 631.55,
-  "end": 639.53,
-  "seconds": 7.98,
+  "start": 632.07,
+  "end": 639.55,
+  "seconds": 7.48,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1726,13 +1694,13 @@
   "line": "A newer UK government guide, its 2025 AI Playbook warns of hidden costs Pricing can also hide in features"
  },
  {
-  "n": 121,
+  "n": 120,
   "mode": "visual",
   "kind": "source",
   "payload": "6715cb68fe",
-  "start": 639.53,
-  "end": 644.54,
-  "seconds": 5.01,
+  "start": 639.55,
+  "end": 644.69,
+  "seconds": 5.14,
   "notes": [
    "split: long visual"
   ],
@@ -1740,13 +1708,13 @@
   "line": "As of late 2026, OpenAI says data residency"
  },
  {
-  "n": 122,
+  "n": 121,
   "mode": "visual",
   "kind": "source",
   "payload": "6715cb68fe",
-  "start": 644.54,
-  "end": 649.55,
-  "seconds": 5.01,
+  "start": 644.69,
+  "end": 649.83,
+  "seconds": 5.14,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -1754,25 +1722,25 @@
   "line": "comes at no extra cost on Enterprise and Education plans The next episode goes deep on costs"
  },
  {
-  "n": 123,
+  "n": 122,
   "mode": "visual",
   "kind": "title",
   "payload": "Q10: Who carries the risk?",
-  "start": 649.55,
-  "end": 653.93,
-  "seconds": 4.38,
+  "start": 649.83,
+  "end": 654.19,
+  "seconds": 4.36,
   "notes": [],
   "asset": "b01e5854f6471e6d59190237.mp4",
   "line": "Question ten: who carries the risk if something infringes or harms someone?"
  },
  {
-  "n": 124,
+  "n": 123,
   "mode": "visual",
   "kind": "stock",
   "payload": "lawyers negotiating at a conference table",
-  "start": 653.93,
+  "start": 654.19,
   "end": 659.55,
-  "seconds": 5.62,
+  "seconds": 5.36,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1781,13 +1749,13 @@
   "line": "The UK guidance says, \"Allocate risk to the parties best able to manage it.\" NIST warns"
  },
  {
-  "n": 125,
+  "n": 124,
   "mode": "visual",
   "kind": "stock",
   "payload": "lawyer marking up a contract with a red pen",
   "start": 659.55,
-  "end": 663.45,
-  "seconds": 3.9,
+  "end": 663.65,
+  "seconds": 4.1,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1796,13 +1764,13 @@
   "line": "about non-standard terms that shift liability unexpectedly"
  },
  {
-  "n": 126,
+  "n": 125,
   "mode": "visual",
   "kind": "stock",
   "payload": "legal documents and a gavel on a desk",
-  "start": 663.45,
-  "end": 666.53,
-  "seconds": 3.08,
+  "start": 663.65,
+  "end": 666.87,
+  "seconds": 3.22,
   "notes": [
    "reused from the last render"
   ],
@@ -1810,64 +1778,63 @@
   "line": "An indemnity is a vendor's promise to cover you if you are sued"
  },
  {
-  "n": 127,
+  "n": 126,
   "mode": "visual",
   "kind": "source",
   "payload": "3edb28f4c5",
-  "start": 666.53,
-  "end": 673.01,
-  "seconds": 6.48,
+  "start": 666.87,
+  "end": 673.99,
+  "seconds": 7.12,
   "notes": [],
   "asset": "e20b661f080d34bf32c830ae.mp4",
   "line": "In 2023, Microsoft said it would defend commercial Copilot customers over copyright claims"
  },
  {
-  "n": 128,
+  "n": 127,
   "mode": "visual",
   "kind": "stock",
   "payload": "content filter settings on a computer screen",
-  "start": 673.01,
-  "end": 678.05,
-  "seconds": 5.04,
-  "notes": [],
-  "asset": "shot_127_stock.mp4",
+  "start": 673.99,
+  "end": 679.21,
+  "seconds": 5.22,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "51406730d1d06196d59d3f5f.mp4",
   "line": "That applied \"as long as\" customers used its guardrails and content filters"
  },
  {
-  "n": 129,
+  "n": 128,
   "mode": "visual",
   "kind": "title",
   "payload": "Google Cloud: two indemnities, 2023",
-  "start": 678.05,
-  "end": 683.29,
-  "seconds": 5.24,
+  "start": 679.21,
+  "end": 684.57,
+  "seconds": 5.36,
   "notes": [],
   "asset": "9fd2cbd5ff21ac2d974e8115.mp4",
   "line": "Google Cloud described two indemnities that year, one for training data and one for output"
  },
  {
-  "n": 130,
+  "n": 129,
   "mode": "visual",
   "kind": "stock",
   "payload": "AI generated image on a designer's monitor",
-  "start": 683.29,
-  "end": 691.69,
-  "seconds": 8.4,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "e9c578a7a007ea23f9b691ca.mp4",
+  "start": 684.57,
+  "end": 693.21,
+  "seconds": 8.64,
+  "notes": [],
+  "asset": "shot_128_stock.mp4",
   "line": "The output one covered listed products, and only if customers did not try to infringe These terms change The point is that conditions are attached"
  },
  {
-  "n": 131,
+  "n": 130,
   "mode": "visual",
   "kind": "stock",
   "payload": "bank compliance team in a meeting",
-  "start": 691.69,
-  "end": 697.6,
-  "seconds": 5.91,
+  "start": 693.21,
+  "end": 698.82,
+  "seconds": 5.61,
   "notes": [
    "split: long visual",
    "reused from the last render"
@@ -1876,13 +1843,13 @@
   "line": "The UAE central bank says firms should remain responsible for outsourced AI"
  },
  {
-  "n": 132,
+  "n": 131,
   "mode": "visual",
   "kind": "stock",
   "payload": "bank compliance team in a meeting",
-  "start": 697.6,
-  "end": 702.27,
-  "seconds": 4.67,
+  "start": 698.82,
+  "end": 702.99,
+  "seconds": 4.17,
   "notes": [
    "split: part 2 of a long visual",
    "reused from the last render"
@@ -1891,91 +1858,90 @@
   "line": "SDAIA names vendors and procurers among those accountable Again, this is information, not legal advice"
  },
  {
-  "n": 133,
+  "n": 132,
   "mode": "visual",
   "kind": "title",
   "payload": "Three things to remember",
-  "start": 702.27,
-  "end": 705.27,
+  "start": 702.99,
+  "end": 705.99,
   "seconds": 3.0,
   "notes": [],
   "asset": "454ebd3426b50bfac258f24a.mp4",
   "line": "Three things to remember"
  },
  {
-  "n": 134,
+  "n": 133,
   "mode": "visual",
   "kind": "title",
   "payload": "1. Stored is not processed",
-  "start": 705.27,
-  "end": 708.27,
+  "start": 705.99,
+  "end": 708.99,
   "seconds": 3.0,
   "notes": [],
   "asset": "1c4eeca288060df9b95ec457.mp4",
   "line": "One: stored is not processed"
  },
  {
-  "n": 135,
+  "n": 134,
   "mode": "visual",
   "kind": "stock",
   "payload": "server room with storage arrays",
-  "start": 708.27,
-  "end": 711.51,
-  "seconds": 3.24,
+  "start": 708.99,
+  "end": 713.01,
+  "seconds": 4.02,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "c454b8c9f5aa206002868a2e.mp4",
-  "line": "Ask where your data rests, and where the model actually works on it"
+  "line": "The frameworks ask two things: where the data rests, and where the model works on it"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Proof, not promises",
+  "start": 713.01,
+  "end": 716.01,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "546656714cc77b1737be0b6c.mp4",
+  "line": "Two: proof, not promises"
  },
  {
   "n": 136,
   "mode": "visual",
-  "kind": "title",
-  "payload": "2. Proof, not promises",
-  "start": 711.51,
-  "end": 714.51,
-  "seconds": 3.0,
-  "notes": [],
-  "asset": "546656714cc77b1737be0b6c.mp4",
-  "line": "Two: ask for proof, not promises"
+  "kind": "stock",
+  "payload": "reviewing an audit certificate at a desk",
+  "start": 716.01,
+  "end": 720.83,
+  "seconds": 4.82,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "1e021cbd6ef4e1f9874965bb.mp4",
+  "line": "The standards point to a certificate's type and scope, and to testing on the buyer's own data"
  },
  {
   "n": 137,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "reviewing an audit certificate at a desk",
-  "start": 714.51,
-  "end": 717.95,
-  "seconds": 3.44,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "1e021cbd6ef4e1f9874965bb.mp4",
-  "line": "Check the certificate's type and scope, and test on your own data"
+  "kind": "title",
+  "payload": "3. Plan for the bad day",
+  "start": 720.83,
+  "end": 729.51,
+  "seconds": 8.68,
+  "notes": [],
+  "asset": "596b6b676ff2d6204e9bb682.mp4",
+  "line": "Three: the bad day is planned before signing The regulators' questions cover the off switch the update notice, the audit rights and the exit"
  },
  {
   "n": 138,
   "mode": "visual",
-  "kind": "title",
-  "payload": "3. Plan for the bad day",
-  "start": 717.95,
-  "end": 725.87,
-  "seconds": 7.92,
-  "notes": [],
-  "asset": "596b6b676ff2d6204e9bb682.mp4",
-  "line": "Three: plan for the bad day before you sign Know the off switch, the update notice, the audit rights and the exit"
- },
- {
-  "n": 139,
-  "mode": "visual",
   "kind": "stock",
   "payload": "executives shaking hands across a boardroom table",
-  "start": 725.87,
-  "end": 730.71,
-  "seconds": 4.84,
+  "start": 729.51,
+  "end": 734.37,
+  "seconds": 4.86,
   "notes": [
    "reused from the last render"
   ],
@@ -1983,18 +1949,18 @@
   "line": "Ten questions, one scorecard, and a much better contract conversation"
  },
  {
-  "n": 140,
+  "n": 139,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "server room corridor, slow walk",
-  "start": 730.71,
-  "end": 743.88,
-  "seconds": 13.17,
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 734.37,
+  "end": 747.81,
+  "seconds": 13.44,
   "notes": [
    "voice-first: no face here",
-   "no stock result; house backdrop"
+   "house shot; house backdrop"
   ],
-  "asset": "3947801172f24a657119b697.mp4",
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
   "line": "Next in AI for Decision-Makers: what AI really costs, from licences and cloud to people and hidden costs If this helped, please like the video, then subscribe and tell me in the comments which question you'll ask first"
  }
 ]

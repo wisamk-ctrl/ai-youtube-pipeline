@@ -1,15 +1,5 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 5.8,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "final_start": 0.0,
-    "final_end": 5.8
-  },
-  {
     "shot": 2,
     "start": 9.7,
     "end": 14.8,
@@ -18,16 +8,6 @@
     "url": "https://pixabay.com/videos/id-137265/",
     "final_start": 9.7,
     "final_end": 14.8
-  },
-  {
-    "shot": 3,
-    "start": 14.8,
-    "end": 26.7,
-    "search": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "final_start": 14.8,
-    "final_end": 26.7
   },
   {
     "shot": 5,
@@ -91,73 +71,93 @@
   },
   {
     "shot": 32,
-    "start": 172.5,
-    "end": 180.2,
+    "start": 172.1,
+    "end": 179.9,
     "search": "developer writing code on two monitors",
     "id": "pixabay_1625",
     "url": "https://pixabay.com/videos/id-1625/",
-    "final_start": 177.5,
-    "final_end": 185.2
+    "final_start": 177.1,
+    "final_end": 184.9
   },
   {
     "shot": 34,
-    "start": 186.5,
-    "end": 190.7,
+    "start": 185.9,
+    "end": 190.2,
     "search": "data files scrolling on a computer screen",
     "id": "pixabay_41263",
     "url": "https://pixabay.com/videos/id-41263/",
-    "final_start": 191.5,
-    "final_end": 195.7
+    "final_start": 190.9,
+    "final_end": 195.2
   },
   {
     "shot": 36,
-    "start": 197.6,
-    "end": 203.5,
+    "start": 196.9,
+    "end": 202.8,
     "search": "storage drives in a server rack, close-up",
     "id": "pixabay_14906",
     "url": "https://pixabay.com/videos/id-14906/",
-    "final_start": 202.6,
-    "final_end": 208.5
+    "final_start": 201.9,
+    "final_end": 207.8
+  },
+  {
+    "shot": 37,
+    "start": 202.8,
+    "end": 208.8,
+    "search": "storage drives in a server rack, close-up",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "final_start": 207.8,
+    "final_end": 213.8
   },
   {
     "shot": 38,
-    "start": 209.4,
-    "end": 216.7,
+    "start": 208.8,
+    "end": 216.3,
     "search": "GPU chip on a circuit board, close-up",
     "id": "pixabay_180203",
     "url": "https://pixabay.com/videos/id-180203/",
-    "final_start": 214.4,
-    "final_end": 221.7
+    "final_start": 213.8,
+    "final_end": 221.3
   },
   {
     "shot": 42,
-    "start": 232.4,
-    "end": 237.8,
+    "start": 231.9,
+    "end": 240.5,
     "search": "AI assistant completing tasks on a laptop screen",
     "id": "pixabay_22354",
     "url": "https://pixabay.com/videos/id-22354/",
-    "final_start": 237.4,
-    "final_end": 242.8
+    "final_start": 236.9,
+    "final_end": 245.5
   },
   {
-    "shot": 46,
-    "start": 254.2,
-    "end": 259.9,
+    "shot": 45,
+    "start": 251.7,
+    "end": 257.3,
     "search": "new software feature rolling out on a laptop screen",
     "id": "pixabay_52823",
     "url": "https://pixabay.com/videos/id-52823/",
-    "final_start": 259.2,
-    "final_end": 264.9
+    "final_start": 256.7,
+    "final_end": 262.3
   },
   {
-    "shot": 51,
-    "start": 284.7,
-    "end": 288.3,
+    "shot": 50,
+    "start": 284.3,
+    "end": 287.9,
     "search": "data center corridor with blue server lights",
     "id": "pixabay_20837",
     "url": "https://pixabay.com/videos/id-20837/",
-    "final_start": 289.7,
-    "final_end": 293.3
+    "final_start": 289.3,
+    "final_end": 292.9
+  },
+  {
+    "shot": 53,
+    "start": 297.2,
+    "end": 300.4,
+    "search": "magnifying glass over printed documents",
+    "id": "pixabay_123839",
+    "url": "https://pixabay.com/videos/id-123839/",
+    "final_start": 302.2,
+    "final_end": 305.4
   },
   {
     "shot": 55,
@@ -171,33 +171,33 @@
   },
   {
     "shot": 58,
-    "start": 320.0,
+    "start": 320.2,
     "end": 324.4,
     "search": "accountants working at desks in an office",
     "id": "pixabay_3160",
     "url": "https://pixabay.com/videos/id-3160/",
-    "final_start": 325.0,
+    "final_start": 325.2,
     "final_end": 329.4
   },
   {
     "shot": 74,
-    "start": 401.7,
-    "end": 406.4,
+    "start": 401.8,
+    "end": 406.5,
     "search": "chatbot answer on a smartphone screen",
     "id": "pixabay_736",
     "url": "https://pixabay.com/videos/id-736/",
-    "final_start": 406.7,
-    "final_end": 411.4
+    "final_start": 406.8,
+    "final_end": 411.5
   },
   {
     "shot": 75,
-    "start": 406.4,
-    "end": 411.1,
+    "start": 406.5,
+    "end": 411.2,
     "search": "chatbot answer on a smartphone screen",
     "id": "pixabay_3180",
     "url": "https://pixabay.com/videos/id-3180/",
-    "final_start": 411.4,
-    "final_end": 416.1
+    "final_start": 411.5,
+    "final_end": 416.2
   },
   {
     "shot": 78,
@@ -231,13 +231,13 @@
   },
   {
     "shot": 89,
-    "start": 483.3,
-    "end": 487.1,
+    "start": 483.4,
+    "end": 487.0,
     "search": "board of directors meeting around a table",
     "id": "pixabay_137263",
     "url": "https://pixabay.com/videos/id-137263/",
-    "final_start": 488.3,
-    "final_end": 492.1
+    "final_start": 488.4,
+    "final_end": 492.0
   },
   {
     "shot": 91,
@@ -252,101 +252,111 @@
   {
     "shot": 98,
     "start": 525.1,
-    "end": 529.3,
+    "end": 529.4,
     "search": "auditors meeting with managers in an office",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/",
     "final_start": 530.1,
-    "final_end": 534.3
+    "final_end": 534.4
   },
   {
-    "shot": 108,
-    "start": 583.3,
+    "shot": 107,
+    "start": 582.2,
     "end": 587.6,
     "search": "executives discussing a contract in a meeting",
     "id": "pixabay_137253",
     "url": "https://pixabay.com/videos/id-137253/",
-    "final_start": 588.3,
+    "final_start": 587.2,
     "final_end": 592.6
   },
   {
-    "shot": 113,
+    "shot": 112,
     "start": 605.1,
-    "end": 611.0,
+    "end": 610.1,
     "search": "multiple cloud servers connected in a network animation",
     "id": "pixabay_120172",
     "url": "https://pixabay.com/videos/id-120172/",
     "final_start": 610.1,
-    "final_end": 616.0
+    "final_end": 615.1
   },
   {
-    "shot": 117,
-    "start": 623.1,
-    "end": 627.1,
+    "shot": 116,
+    "start": 623.4,
+    "end": 627.7,
     "search": "invoice on a desk, close-up",
     "id": "pixabay_43559",
     "url": "https://pixabay.com/videos/id-43559/",
-    "final_start": 628.1,
-    "final_end": 632.1
+    "final_start": 628.4,
+    "final_end": 632.7
   },
   {
-    "shot": 118,
-    "start": 627.1,
-    "end": 631.5,
+    "shot": 117,
+    "start": 627.7,
+    "end": 632.1,
     "search": "small pilot team testing software in an office",
     "id": "pixabay_80314",
     "url": "https://pixabay.com/videos/id-80314/",
-    "final_start": 632.1,
-    "final_end": 636.5
+    "final_start": 632.7,
+    "final_end": 637.1
   },
   {
-    "shot": 125,
-    "start": 663.5,
-    "end": 666.5,
+    "shot": 124,
+    "start": 663.6,
+    "end": 666.9,
     "search": "legal documents and a gavel on a desk",
     "id": "pixabay_254922",
     "url": "https://pixabay.com/videos/id-254922/",
-    "final_start": 668.5,
-    "final_end": 671.5
+    "final_start": 668.6,
+    "final_end": 671.9
   },
   {
-    "shot": 127,
-    "start": 673.0,
-    "end": 678.0,
+    "shot": 126,
+    "start": 674.0,
+    "end": 679.2,
     "search": "content filter settings on a computer screen",
     "id": "pixabay_117804",
     "url": "https://pixabay.com/videos/id-117804/",
-    "final_start": 678.0,
-    "final_end": 683.0
+    "final_start": 679.0,
+    "final_end": 684.2
   },
   {
-    "shot": 130,
-    "start": 691.7,
-    "end": 697.6,
+    "shot": 128,
+    "start": 684.6,
+    "end": 693.2,
+    "search": "AI generated image on a designer's monitor",
+    "id": "pixabay_327876",
+    "url": "https://pixabay.com/videos/id-327876/",
+    "final_start": 689.6,
+    "final_end": 698.2
+  },
+  {
+    "shot": 129,
+    "start": 693.2,
+    "end": 698.8,
     "search": "bank compliance team in a meeting",
     "id": "pixabay_137249",
     "url": "https://pixabay.com/videos/id-137249/",
-    "final_start": 696.7,
-    "final_end": 702.6
+    "final_start": 698.2,
+    "final_end": 703.8
   },
   {
-    "shot": 131,
-    "start": 697.6,
-    "end": 702.3,
+    "shot": 130,
+    "start": 698.8,
+    "end": 703.0,
     "search": "bank compliance team in a meeting",
     "id": "pixabay_137254",
     "url": "https://pixabay.com/videos/id-137254/",
-    "final_start": 702.6,
-    "final_end": 707.3
+    "final_start": 703.8,
+    "final_end": 708.0
   },
   {
-    "shot": 138,
-    "start": 725.9,
-    "end": 730.7,
+    "shot": 137,
+    "start": 729.5,
+    "end": 734.4,
     "search": "executives shaking hands across a boardroom table",
     "id": "pixabay_137258",
     "url": "https://pixabay.com/videos/id-137258/",
-    "final_start": 730.9,
-    "final_end": 735.7
+    "final_start": 734.5,
+    "final_end": 739.4
   }
 ]

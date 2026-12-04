@@ -2,25 +2,31 @@
   {
     "title": "Your data",
     "start": 126.36,
-    "end": 153.99,
+    "end": 154.01,
     "file": "short_01.mp4",
     "episode_start": 131.36,
-    "hook": ""
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Proof, not promises",
-    "start": 297.24,
-    "end": 324.37,
+    "start": 296.7,
+    "end": 324.4,
     "file": "short_02.mp4",
-    "episode_start": 302.24,
-    "hook": ""
+    "episode_start": 301.7,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "When things go wrong",
-    "start": 439.5,
-    "end": 466.14,
+    "start": 439.52,
+    "end": 466.18,
     "file": "short_03.mp4",
-    "episode_start": 444.5,
-    "hook": ""
+    "episode_start": 444.52,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]

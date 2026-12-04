@@ -10,19 +10,19 @@
     },
     {
       "title": "Proof, not promises",
-      "start": 302.68
+      "start": 302.23
     },
     {
       "title": "When things go wrong",
-      "start": 444.87
+      "start": 444.89
     },
     {
       "title": "The exit, the bill and the risk",
-      "start": 588.29
+      "start": 587.17
     },
     {
       "title": "The bottom line",
-      "start": 708.51
+      "start": 709.43
     }
   ],
   "sting": {
@@ -30,8 +30,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 748.88,
+    "start": 752.81,
     "seconds": 15.0
   },
-  "duration": 763.88
+  "duration": 767.81
 }
