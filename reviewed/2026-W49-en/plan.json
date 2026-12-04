@@ -1,0 +1,58 @@
+{
+  "language": "en",
+  "episode_title_en": "The UAE's Plan to Train 80,000 People for AI Agents",
+  "title_options_en": [
+    "The UAE's Plan to Train 80,000 People for AI Agents",
+    "Claude Moves On-Premises, and the UAE Bets on AI Agents",
+    "80,000 People, Two Years: The UAE's AI Agent Plan"
+  ],
+  "thumbnail_text_en": "80,000 people. Two years.",
+  "thumbnail_text_b_en": "Half of government on AI agents?",
+  "cold_open_hook_en": "Eighty thousand government employees, two years: the UAE's plan to put 50 per cent of federal operations and services on AI agents.",
+  "segments": [
+    {
+      "headline_en": "The UAE's 80,000-person agent plan",
+      "item_ids": [
+        "a28f4756ee",
+        "4c4540dfef",
+        "a5e96e15fd"
+      ]
+    },
+    {
+      "headline_en": "Frontier AI moves on-premises",
+      "item_ids": [
+        "6d582ac6e0",
+        "ce4928c297"
+      ]
+    },
+    {
+      "headline_en": "Nvidia under oath",
+      "item_ids": [
+        "08451e1d66",
+        "7243800e8d"
+      ]
+    }
+  ],
+  "quick_fire_item_ids": [
+    "22169d0100",
+    "e983a1e9a4",
+    "amazonergo",
+    "fb7fda1213",
+    "a61e7c3cf3",
+    "721dfee12c",
+    "ab7bc8e373"
+  ],
+  "hashtags": [
+    "#UAE",
+    "#AIAgents"
+  ],
+  "tags": [
+    "UAE",
+    "AI agents",
+    "agentic AI",
+    "FedAI",
+    "Claude",
+    "AWS",
+    "Nvidia"
+  ]
+}

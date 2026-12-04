@@ -1,0 +1,8 @@
+Written by hand in the chat session on 4 December 2026 (founder approved the lineup in chat the same day; no pipeline writer, critic or translation ran). Every spoken claim was checked against the item named on the card above it, read in full on 2 to 4 December: WAM (a28f4756ee), Wamda (4c4540dfef), About Amazon (6d582ac6e0), OpenAI (ce4928c297), Asharq Al-Awsat/Reuters (08451e1d66), BBC (7243800e8d), The National (22169d0100), NVIDIA (a61e7c3cf3), About Amazon on Ergo (amazonergo), Zawya (ab7bc8e373), the GITEX organiser's release (721dfee12c).
+Lines with no news item behind them, by design:
+- definitions (what an agent is; the three choices for a regulated organisation) and the "what it means" analysis lines, which state no new fact;
+- "Wissam's take": a DRAFT of the founder's view, for him to confirm or rewrite;
+- "No Gulf customer is named so far" and "the price, which the announcement does not give": true of the About Amazon release as read on 2 December;
+- "Last week, we covered the new questions about who rents Nvidia's chips": W48, the quick story on chip renters;
+- the founder's biography in the welcome.
+Left out on purpose: the personal allegations around Nvidia's chief and the Megaspeed link (founder's W48 decision); the royal names in the WAM and Wamda reports; Anthropic's share price.

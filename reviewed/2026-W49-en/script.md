@@ -1,0 +1,309 @@
+[Section: Opening]
+
+[Face]
+Eighty thousand government employees. Two years.
+
+[Pause]
+
+[Visual: number 50 per cent | of UAE federal operations and services on agentic AI within two years]
+That's the UAE's plan: 50 per cent of federal operations and services on AI agents.
+
+[On-Screen Text: 80,000+ employees · 50 per cent · two years]
+
+So what does it take to get there?
+
+[Pause]
+
+[Visual: title Also this week: Claude on-premises · Nvidia in the Senate]
+Also this week: Claude on-premises, and Nvidia's chief under oath.
+
+[Pause]
+
+[Face]
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
+
+[Pause 2s]
+
+[Section: The UAE's 80,000-Person Agent Plan]
+
+[Visual: title The UAE's agentic AI plan]
+Let's start in Abu Dhabi.
+
+[Visual: source a28f4756ee]
+According to WAM, the Emirates News Agency, the UAE government has launched partnerships with nine technology companies.
+
+[Visual: title Etisalat · Inception42 · Presight · ai71]
+Their job is to build agentic AI skills among federal employees. The UAE names are Etisalat, Inception42, Presight and ai71.
+
+[Visual: title Microsoft · Google Cloud · Oracle · AWS · Accenture]
+The global ones are Microsoft, Google Cloud, Oracle, Amazon Web Services and Accenture.
+
+[Pause]
+
+[Visual: number 80,000 | federal employees to be trained in agentic AI]
+WAM calls it the government's largest training programme. It aims to give more than 80,000 employees agentic AI skills.
+
+[Visual: stock office workers in a training workshop with laptops]
+That means courses, labs and workshops at several levels, and a digital learning platform that itself runs on agentic AI.
+
+[Pause]
+
+[Visual: source 4c4540dfef]
+There is a second piece. Wamda reports that the UAE Cabinet has adopted a platform called FedAI.
+
+[Visual: title FedAI: one sovereign platform for federal AI]
+It is described as a unified, secure and sovereign platform, where federal entities build and run AI inside government infrastructure.
+
+[Visual: number 17 | partners in FedAI's first cohort]
+Its first cohort has 17 partners, including e&, Microsoft, IBM, Oracle, Google Cloud and the UAE company Arabic.AI.
+
+[Pause]
+
+[Visual: title What it means]
+That's the news. Now, what it means.
+
+[Visual: stock chatbot conversation on a laptop screen]
+First, what is an agent? A chatbot answers you. An agent takes the step for you: it fills in the form, submits it and follows up.
+
+[Visual: title The hard part is people, not software]
+Second, look at the order. The government is training people at the same time as it builds the platform.
+
+[Visual: stock team meeting around a table in a modern office]
+Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is national expertise and leaders who can guide the move to agentic AI.
+
+[Pause]
+
+[Visual: title Who feels it first?]
+So who feels this first?
+
+[Visual: stock business handshake in an office lobby]
+Suppliers to the federal government. If half of its processes run through agents, the systems they sell may have to work with those agents.
+
+[Visual: title Sovereign: built and run inside government infrastructure]
+And the word "sovereign" matters. It signals that where the models run, and who holds the data, will be part of the conversation.
+
+[Pause]
+
+[Visual: title What we're watching: which services go first]
+What are we watching? Which services and processes move first, and how the two-year target is measured.
+
+[Pause 2s]
+
+[Visual: motion network]
+This episode's theme: control. Governments and regulated companies want AI on their own terms, and this week the industry moved to offer it.
+
+[Section: Wissam's Take]
+
+[Visual: title Wissam's take]
+
+[DRAFT VIEW: founder to confirm]
+
+Before we go on: what's next is my opinion, not news.
+
+[Face]
+In 25 years of enterprise software, I have rarely seen a project fail because of the technology. They fail because people were not ready for it.
+
+[Pause]
+
+So training 80,000 people alongside the platform is, to me, the right order.
+
+[Visual: title Measure outcomes, not licences]
+What I would watch is how success gets counted. Not how many people finished a course, but how many services got faster or simpler for the person using them.
+
+[Pause]
+
+And there is a fair view on the other side: two years is a short time for half of a government's processes.
+
+[Face]
+But I would rather see an ambitious target with training behind it than a careful one with none.
+
+[Pause 2s]
+
+[Section: Frontier AI Moves On-Premises]
+
+[Visual: title Claude, inside your own data centre]
+Now to Las Vegas, and Amazon's re:Invent conference.
+
+[Visual: source 6d582ac6e0]
+AWS and Anthropic announced that Claude models can now run inside customers' own data centres, for the first time.
+
+[Visual: stock data center server racks, blue light]
+It works through a service called AWS AI Factories. AWS installs and operates the hardware. The customer provides the space and the power.
+
+[Pause]
+
+[Visual: title Zero Operator Access]
+AWS says its Nitro v7 system gives "Zero Operator Access". That is designed to stop anyone, including AWS staff and model providers, from reaching customer data.
+
+[Visual: source ce4928c297]
+And Claude is not alone. A day earlier, OpenAI said it is also bringing its models to customers' data centres through AWS AI Factories.
+
+[Pause]
+
+[Visual: title What it means]
+What does it mean?
+
+[Visual: title Three choices, not two]
+Until now, a regulated organisation had two choices. Send data to a frontier model in someone's cloud, or run a smaller open model at home.
+
+[Visual: stock bank building glass facade]
+This adds a third: a frontier model, at home, with the vendor running the hardware.
+
+[Pause]
+
+[Visual: title Akbank, Türkiye]
+One of the first names is from our region. Akbank, one of Türkiye's largest private banks, is looking at it.
+
+[Visual: title "Strict local regulations on where systems and data must reside"]
+Its executive vice president, Gökhan Gökçay, says banks in Türkiye work under strict local rules on where their systems and data must reside.
+
+[Pause]
+
+[Visual: title No Gulf customer named yet]
+No Gulf customer is named so far. But the same question, where must the data sit, runs through banking and government across the Gulf.
+
+[Visual: title What we're watching: price, and the first Gulf name]
+What are we watching? The price, which the announcement does not give, and the first Gulf name.
+
+[Pause 2s]
+
+[Section: Nvidia Under Oath]
+
+[Visual: title Nvidia: tracking its own chips]
+Now to Washington.
+
+[Visual: source 08451e1d66]
+On 30 November, Nvidia said it will use chip-tracking technology, and it created three senior security roles.
+
+[Visual: title Fleet Intelligence: where is each chip?]
+AI cloud providers outside the United States that rent out its chips must now run Nvidia's "Fleet Intelligence" software.
+
+[Visual: number 100,000 | Nvidia AI chips already on the tracking system]
+It verifies where each chip is and that it is genuine. Nvidia says more than 100,000 chips are already on it.
+
+[Pause]
+
+[Visual: source 7243800e8d]
+Then, on 3 December, Jensen Huang, Nvidia's chief executive, faced a three-hour Senate hearing.
+
+[Visual: title "Computers are being smuggled with our chips in it"]
+The BBC reports his words: "Regretfully, I do believe that computers are being smuggled with our chips in it."
+
+He said this came from customers, not from Nvidia itself, and that the supply chain is very complicated.
+
+[Pause]
+
+[Visual: title Next: the board, and the Commerce Secretary]
+The committee's leaders indicated they will subpoena Nvidia's board. And Howard Lutnick, the US Commerce Secretary, is due to testify on 17 December.
+
+[Pause]
+
+[Visual: title What it means]
+What does it mean here?
+
+[Visual: stock GPU server racks close-up]
+Last week, we covered the new questions about who rents Nvidia's chips. This goes a step further.
+
+[Visual: title More checks for anyone renting out Nvidia chips]
+So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia.
+
+[Pause 2s]
+
+[Section: Anthropic Slows Down]
+
+[Visual: title Anthropic delays its next model]
+Three quick stories. First, Anthropic.
+
+[Visual: source 22169d0100]
+The National reports that Dario Amodei, Anthropic's chief executive, is delaying the training of its next model by at least six weeks.
+
+[Visual: number six weeks | minimum delay to Anthropic's next model]
+He says the time is for stronger security, and that it was a choice, not a response to an incident.
+
+[Visual: title A call for rules, and tighter chip controls]
+He also asked the US Congress for safeguards on frontier AI and tighter chip export controls.
+
+[Visual: title Building on Claude? The next model comes later]
+Why does it matter? Teams that build on Claude can expect the next model later than planned.
+
+[Pause 2s]
+
+[Section: Amazon Opens Ergo]
+
+[Visual: title Amazon Ergo: open weights]
+Second, Amazon released Ergo, an AI model with open weights. Anyone can download it and run it on their own hardware.
+
+[Visual: number 1.1 trillion | parameters in Amazon Ergo]
+It has 1.1 trillion parameters, and Amazon says the licence is free and allows commercial products.
+
+[Visual: title Another route to AI you run yourself]
+Why does it matter? It is one more route to a capable model that stays inside your own walls.
+
+[Pause 2s]
+
+[Section: A Seatbelt for Agents]
+
+[Visual: title OpenShell: controls for AI agents]
+Third, Nvidia again. Its software OpenShell sets what an AI agent is allowed to touch: which systems, which data, which outside services.
+
+[Visual: source a61e7c3cf3]
+Justin Boitano, Nvidia's vice president of enterprise, called it "the three-point seatbelt for agents". Nvidia has given it to the Cloud Native Computing Foundation.
+
+[Visual: title Agents need limits before they need speed]
+Why does it matter? Any plan to put agents to work, including a government's, needs limits like these.
+
+[Pause 2s]
+
+[Section: Radar]
+
+[Visual: title On the radar]
+Two things on the radar.
+
+[Visual: title GITEX Global · Dubai · 7 to 11 December]
+One: GITEX Global opens in Dubai on Monday, the seventh of December. The organisers expect more than 6,000 exhibitors.
+
+We'll bring you the biggest announcements as they land.
+
+[Visual: source ab7bc8e373]
+Two: in Cairo, CFA Society Egypt has launched an AI investment challenge for students.
+
+[Visual: number 14 | teams from eight Egyptian universities]
+14 teams from eight Egyptian universities are taking part. It is a small sign of where finance talent is heading.
+
+[Pause 2s]
+
+[Section: The Week in Summary]
+
+[Visual: title The week in three points]
+The week in three points.
+
+[Visual: title 1. People first, then agents]
+One: the UAE is training 80,000 people while it builds the platform for government agents.
+
+[Visual: title 2. Frontier AI comes to you]
+Two: Claude and OpenAI's models can now run inside a customer's own data centre.
+
+[Visual: title 3. Chips come with checks]
+Three: Nvidia is tracking its chips, and its chief has told the Senate that some were smuggled.
+
+[Pause]
+
+[Face]
+And the thread tying them together: control. Who runs the model, where the data sits, and who is watching the chips.
+
+[Pause]
+
+[Visual: title Where does your AI run today?]
+And you? Where does your AI run today, and who else can see the data?
+
+[Pause]
+
+[Section: Closing]
+
+[Visual: title Next week: GITEX, from Dubai]
+Next week: the announcements from GITEX that matter for this region.
+
+[Face]
+If this episode was useful, give it a like, subscribe to the channel, and tell us what you think.
+
+Thanks for watching, take care.
