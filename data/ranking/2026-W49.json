@@ -1,0 +1,3519 @@
+{
+ "week": "2026-W49",
+ "generated": "2026-12-04T06:53:55.241008+00:00",
+ "judge": "claude-sonnet-5-5",
+ "weights": {
+  "decision_impact": 3,
+  "regional_consequence": 2,
+  "evidence": 1,
+  "tension": 1
+ },
+ "thesis": "This week's strongest stories show AI labs and chipmakers facing tighter scrutiny on safety, encryption and chip exports, while the UAE and AWS offer sovereign and on-premises routes that matter for regional managers.",
+ "thesis_by": "claude-sonnet-5-5",
+ "hook": [
+  "sc11f",
+  "sd235",
+  "sa1ce"
+ ],
+ "stories": [
+  {
+   "title": "In presence of Mansour bin Zayed, UAE government launches partnerships to build Agentic AI expertise across federal government",
+   "items": [
+    {
+     "source": "www.wam.ae",
+     "source_type": "rss",
+     "title": "In presence of Mansour bin Zayed, UAE government launches partnerships to build Agentic AI expertise across federal government",
+     "summary": "In presence of Mansour bin Zayed, UAE government launches partnerships to build Agentic AI expertise across federal government www.wam.ae",
+     "url": "https://www.wam.ae/en/article/c3gt65y-presence-mansour-bin-zayed-uae-government-launches",
+     "published": "2026-11-27T10:47:29+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 23.679,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 4.4,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.382,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.262
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "a28f4756ee"
+    },
+    {
+     "source": "Gulf News",
+     "source_type": "rss",
+     "title": "UAE launches strategic technology partnerships to equip over 80,000 government employees with Agentic AI skills",
+     "summary": "",
+     "url": "https://gulfnews.com/uae/uae-launches-strategic-technology-partnerships-to-equip-over-80000-government-employees-with-agentic-ai-skills-1.500763153",
+     "published": "2026-11-27T11:18:59+00:00",
+     "author": "Huda Ata",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 21.75,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 4.4,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.384,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 12.966
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "b2f4ee8ff8"
+    },
+    {
+     "source": "Arabian Business",
+     "source_type": "rss",
+     "title": "UAE launches AI training programme for more than 80,000 government employees",
+     "summary": "UAE partners with nine technology companies including Microsoft, Google Cloud and Amazon Web Services to develop Agentic AI skills among 80,000 government employees",
+     "url": "https://www.arabianbusiness.com/business/uae-launches-ai-training-programme-for-more-than-80000-government-employees",
+     "published": "2026-11-28T23:41:48+00:00",
+     "author": "Will Milner",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 18.898,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 4.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.52,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 10.378
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "a5e96e15fd"
+    },
+    {
+     "source": "Khaleej Times",
+     "source_type": "rss",
+     "title": "UAE to build digital Mars twin using Hope Probe data; users can simulate auroras with AI",
+     "summary": "UAE to build digital Mars twin using Hope Probe data; users can simulate auroras with AI Khaleej Times",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTlNlRWp3X3ZnSV91YVh3ZXYtdDNKOUJSV0JOVWNMOE92d0hrQ2Zldi16djV4a3JtRUcxQkV4MXoxTEp6dl9EbVdmOS1lRnpseUVIaW9MVE96UFlZb3VCZmZfaFBxZ2dUT2NyRkxuTTd3ZEdqd1NZbDFOOUFlbkJLb1BOU0FTbHhFNHVabzdMcUZOZ03SAZsBQVVfeXFMTVV6N0hjeTJORjFrVTU4ZEREbS01Qm1WN1ZRbEtUYjNhZVoyWTNTNHNSZlFHXzM1ZlhXc3NCOTR4SWgwelZrMTZBM0pkMk5BYnNzYVI3MXpLX3dxV0xfMlJJZURkWDVmem5sWkZIaVlWcU4wZS1QRXZBM0ZKUlFQYTVqbGpRSkpEZEV3LWFKcjVUUnlnTV9GaWs1SmM?oc=5",
+     "published": "2026-12-01T09:19:02+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 15.218,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.84,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 10.378
+     },
+     "track": "",
+     "region": "gulf",
+     "entities": [],
+     "id": "2309742be0"
+    },
+    {
+     "source": "Wamda",
+     "source_type": "rss",
+     "title": "Arabic.AI joins UAE government's FedAI ecosystem as founding partner",
+     "summary": "Arabic.AI has been named one of 17 national and global partners in the first cohort of the UAE Government's National Integrated Agentic AI Ecosystem (FedAI), which was announced in the presence of Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai, Deputy Prime Minister and Minister of Defence. Founded in the UAE in 2008 by Nour Al Hassan, Arabic.AI develops Arabic-first AI technologies, including its own large language models, for government and enterprise clients across the MENA region. FedAI is a unified, secure and sovereign platform that enables federal entities to build and run AI systems within government infrastructure. Other partners in the first cohort include e&, Microsoft, IBM, Oracle and Google Cloud. The UAE Government aims for 50% of its sectors, services and processes to run on agentic AI within two years. Arabic.AI has been named one of 17 national and global partners in the first cohort of the UAE Government's National Integrated Agentic AI Ecosystem (FedAI). The first cohort was announced in the presence of H.H. Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai, Deputy Prime Minister and Minister of Defence. Iyad Ahmad, CTO of Arabic.AI, represented the company. FedAI is a unified, secure and sovereign national technology platform for developing and operating assistive AI solutions. It enables federal entities to build and run AI systems within secure government infrastructure. Through this single ecosystem, the UAE government brings national capabilities and global expertise together, giving government entities flexible and secure access to AI. The government's target is for 50% of its sectors, services and processes to run on agentic AI within two years. The announcement follows the UAE Cabinet's adoption of FedAI, chaired by H.H. Sheikh Mohammed bin Rashid Al Maktoum, Vice President, Prime Minister, and Ruler of Dubai, who said the goal is \"for the UAE government to be the fastest, most efficient, and most prepared for the technologies of the future.\" As a FedAI partner, Arabic.AI will contribute its sovereign AI capabilities to the ecosystem, supporting government entities that need AI built for their language, their data and their infrastructure. \"It is a privilege to be named among the first cohort of FedAI partners. This milestone reflects what Arabic.AI has been building from day one: AI that understands our region, speaks our language and runs on infrastructure our institutions…",
+     "url": "https://www.wamda.com/2026/11/arabicai-joins-uae-governments-fedai-ecosystem-founding-partner",
+     "published": "2026-11-27T12:36:08+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 10.916,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.3,
+      "regional": 8.0,
+      "engagement": 0.0,
+      "recency": 0.388,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 11.101,
+      "repeat": -16.373
+     },
+     "track": "chips",
+     "region": "inference",
+     "entities": [
+      "Together AI"
+     ],
+     "id": "4c4540dfef"
+    }
+   ],
+   "outlets": [
+    "WAM",
+    "Gulf News",
+    "Arabian Business",
+    "Khaleej Times",
+    "Google News",
+    "Wamda",
+    "Middle East AI News"
+   ],
+   "outlet_count": 7,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "gulf"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T08:11:23+00:00",
+   "lead_score": 23.679,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "government",
+    "uae"
+   ],
+   "id": "sc11f",
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 3,
+     "reason": "UAE federal government targeting half its processes on agentic AI within two years opens partnering and procurement decisions for vendors and local suppliers."
+    },
+    "regional_consequence": {
+     "score": 3,
+     "reason": "The UAE Cabinet adopted FedAI and named partners including e&, Microsoft, IBM, Oracle, Google Cloud and Arabic.AI."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "WAM, Gulf News, Arabian Business and Wamda report the same programme."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Sovereign infrastructure and local partners sit alongside heavy reliance on global vendors."
+    }
+   },
+   "regional_actor": "UAE Government's National Integrated Agentic AI Ecosystem (FedAI)",
+   "decision_frame": "buy_build_partner",
+   "short": {
+    "job": "explainer",
+    "fact": "The UAE government's FedAI platform aims to run 50% of government sectors, services and processes on agentic AI within two years, with 17 national and global partners.",
+    "implication": "Vendors and local firms selling to UAE federal entities will need to fit a sovereign platform running on government infrastructure.",
+    "question": "Which parts of your own operations could you realistically move to agents in two years?"
+   },
+   "summary": "The UAE government launched FedAI with 17 partners and an agentic-AI skills programme for over 80,000 federal employees, aiming for 50% of its processes on agentic AI within two years.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 20,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (WAM, Gulf News, Arabian Business, Khaleej Times)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "deep",
+   "slot_reason": "by rank",
+   "position": 1,
+   "ref": 1
+  },
+  {
+   "title": "AWS and Anthropic bring frontier AI to customers’ on-premises environments",
+   "items": [
+    {
+     "source": "SiliconANGLE",
+     "source_type": "rss",
+     "title": "AWS and Anthropic bring frontier AI to customers’ on-premises environments",
+     "summary": "Amazon Web Services Inc. and Anthropic PBC are expanding their long-running collaboration with the launch of a new offering that enables customers to run artificial intelligence models on-premises inside their own data centers through AWS AI Factories. The new offering gives customers in highly-regulated industries the ability to deploy Anthropic’s most advanced frontier Claude models in environments they control, paving the way for greater adoption by companies that have so far been unable to do so due to regulatory concerns. In addition, the partners have also rolled out Claude Managed Agents for Amazon Bedrock in preview, providing a more secure way for enterprises to deploy autonomous workers without worrying about losing control of their most sensitive data. The announcements, which came during AWS’ biggest event of the year, AWS re:Invent 2026 in Las Vegas, promise to break down some of the biggest barriers to the adoption of AI by regulated organizations. Frontier models have proved their worth in workloads ranging from generating code to speeding up research and automating mundane business processes, but many companies have been unable to take advantage of these developments because they can’t risk feeding them the sensitive information needed to perform such tasks. That’s because, until now, the most advanced frontier models have lived in the cloud. Running AI on-premises is the solution to this, but doing that is easier said than done. In addition to buying the expensive servers, storage, memory chops and networking gear, companies must also have qualified engineers who know how to set it all up and keep it ticking over. With AWS AI Factories , AWS and Anthropic say, they’re taking much of that burden off their customer’s plate. All companies have to do is provide the physical data center hardware, and AWS will deploy, operate and manage it for them to the same operational standards as its own public cloud infrastructure. AWS AI Factories was announced a year ago at re:Invent 2025, aimed at governments and regulated industries. It operates similarly to a private AWS Region to provide secure, low-latency access to compute, storage and AI services while ensuring strict data sovereignty and regulatory compliance. With the offering, customers can leverage their own facilities, power and network connectivity, while AWS handles deployment, operations and lifecycle management. AWS says the result accelerates deployment timelines that would normally…",
+     "url": "https://siliconangle.com/2026/12/02/aws-and-anthropic-bring-frontier-ai-to-customers-on-premises-environments/",
+     "published": "2026-12-02T14:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 25.913,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 10.2,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.067,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 14.422
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Amazon Nova",
+      "Anthropic"
+     ],
+     "id": "94c33cefd4"
+    },
+    {
+     "source": "Reuters",
+     "source_type": "rss",
+     "title": "Anthropic to adopt waiting period before using frontier AI to improve future AI models",
+     "summary": "Anthropic to adopt waiting period before using frontier AI to improve future AI models Reuters",
+     "url": "https://www.reuters.com/business/anthropic-adopt-waiting-period-before-using-frontier-ai-improve-future-ai-models-2026-11-30/",
+     "published": "2026-11-30T13:57:49+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 15.565,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.715,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 11.101
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "f3ba6f0e89"
+    },
+    {
+     "source": "01net",
+     "source_type": "rss",
+     "title": "ServiceNow brings real-time governance and management to AI agents built on AWS",
+     "summary": "ServiceNow brings real-time governance and management to AI agents built on AWS 01net",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRmlPSUpuUHl1bktTOHM5bm8tcnlhU2RrZ0xFcTBzRHdXVWpMZDktODRreVNma2R4V3N2cDVkTVFCMVhIT1RIWDZ6OThiYzJ0cEFtNnpSVnU2UFk3dkFweHBFV19GYVlDVlB0RFpnY253N3MzRnRNQ3I3ZW5zYjNYMDVpZkdTRmJsTXRBcmJNdHIyWjJIQmZJMzNHNlp6UEM3M3dv?oc=5",
+     "published": "2026-12-01T19:30:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.025,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.915,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 14.265
+     },
+     "track": "agents",
+     "region": "enterprise",
+     "entities": [
+      "ServiceNow AI"
+     ],
+     "id": "ac9c8535cb"
+    },
+    {
+     "source": "The Motley Fool",
+     "source_type": "rss",
+     "title": "Anthropic's Best Customers Spend 20 Times More Than the Rest. That's Why I'm Buying the Stock.",
+     "summary": "By John Ballard – Nov 27, 2026 at 7:09PM EST 10 stocks we like better than Anthropic › Anthropic ( ANT +10.98% ) , the company behind the Claude family of artificial intelligence (AI) models, is officially a public company. Its shares, priced at $83 on Nov. 18, began trading the next day and closed trading on Friday, Nov. 20, at $88.91. Many investors view Anthropic as a chatbot company charging everyone a similar monthly fee. However, its IPO filing tells a different story. Some business customers spend roughly 20 times as much as others, and the gap comes down to how they use the product. That difference may be the best clue to where Anthropic's next growth will come from. Claude Enterprise is the plan Anthropic sells to businesses. It includes Claude.ai, the company's chat assistant, where you ask a question and get an answer. The bigger opportunity for Anthropic is to grow usage of its agentic AI models, such as Claude Code. This is Anthropic's coding agent, an AI that takes on a multistep task and carries it out. Anthropic calls it the product \"we believe has most concretely defined what autonomous work at the frontier looks like.\" In the three months ended Sept. 30, 2026, Claude Enterprise users who didn't use Claude Code spent less than $75 per month on average. The top 5% of Enterprise users who used Code spent about 20 times that amount. That matters because most of Anthropic 's revenue is based on usage, rather than subscription fees. When a customer switches from chatting to doing agentic work with Code, the bill grows without Anthropic having to win a new customer. The company says clients often start with one use case, then spread Claude across more departments. That's a growth engine that can compound for years. Anthropic has no public track record yet, and it's still losing money. It also competes with Alphabet 's Google and OpenAI, and its filing says many rivals have greater resources. If one of them offered an equally good coding agent at a lower price, customers could shift work elsewhere, slowing the spending growth that supports the stock's price. Still, Anthropic's operating loss shrank in the first nine months of 2026 compared to a year earlier. Customers who hand Claude real work keep finding more for it to do. The growth from agentic models could be explosive. The stock is more reasonably priced than its roughly $1.2 trillion market cap suggests. At Nov. 20’s price, it trades for about 14 times its run rate revenue, the company's…",
+     "url": "https://www.fool.com/investing/2026/11/27/anthropic-s-best-customers-spend-20-times-more-than-the-rest-that-s-why-i-m-buying-the-stock/",
+     "published": "2026-11-28T00:09:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.814,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.427,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 14.101
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Claude Code",
+      "OpenAI"
+     ],
+     "id": "8cb84b7619"
+    },
+    {
+     "source": "Yahoo Finance",
+     "source_type": "rss",
+     "title": "Ives initiates Anthropic coverage, saying cheaper AI means customers spend more",
+     "summary": "Anthropic ( ANT ) is making Claude cheaper to use. Dan Ives thinks that's a reason to buy the stock. Ives, a partner at Yorkville Ives, initiated coverage Monday with an Outperform rating and a $120 price target, about 13% above the stock's Monday close. His argument is a version of the Jevons paradox , the idea that making something more efficient can lead people to use more of it. For Anthropic, a cheaper-to-run coding tool can go from something a team uses on a few projects to something it uses every day. If usage grows fast enough, customers can pay less per task and still spend more overall. Anthropic's IPO prospectus shows how that can play out. Anthropic said higher usage helped lift third-quarter revenue 47% from the previous quarter to $17 billion, even as price cuts on new models and contractual discounts offset about $600 million of that growth. Anthropic said its Opus 5.5 model cut customers' cost per task by about 40% compared with its predecessor, through a mix of lower prices and greater efficiency. \"Lower costs per task drive greater usage, which in turn drives broader diffusion of Claude,\" the company wrote. Ives said higher usage has so far more than made up for lower prices, but warned that Anthropic's margins could shrink if prices fall faster than usage grows. The pace of new releases matters to that bet. Models released in the six months through September generated more than 80% of third-quarter revenue. On Monday, CEO Dario Amodei said Anthropic would delay the start of training for its next advanced model by six weeks to give the company more time to improve safety. Follow Rani Molla on X at @ ranimolla or email her at rani.molla@yahooinc.com.",
+     "url": "https://finance.yahoo.com/technology/article/ives-initiates-anthropic-coverage-saying-cheaper-ai-means-customers-spend-more-153349138.html",
+     "published": "2026-12-01T15:33:49+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 14.386,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.885,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 9.966
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "ef69435c3c"
+    }
+   ],
+   "outlets": [
+    "SiliconANGLE",
+    "Google News",
+    "The Motley Fool",
+    "Reuters",
+    "Yahoo Finance"
+   ],
+   "outlet_count": 5,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T11:45:04+00:00",
+   "lead_score": 25.913,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "aws"
+   ],
+   "id": "sd235",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 3,
+     "reason": "Frontier Claude models run on-premises with AWS-managed operations change the data-sovereignty and build-versus-cloud choice for regulated firms."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Sovereignty and regulated industries are relevant, but no regional customer or rule is named."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "SiliconANGLE, Reuters and 01net, with the core claim coming from the vendors' own announcement."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Regulatory limits on cloud AI against the cost and complexity of running it on-premises."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "data",
+   "short": null,
+   "summary": "AWS and Anthropic will let regulated customers run Claude in their own data centers through AWS AI Factories, which matters to managers bound by data-residency rules.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 15,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (SiliconANGLE, Google News, The Motley Fool, Reuters)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "deep",
+   "slot_reason": "by rank",
+   "position": 2,
+   "ref": 2
+  },
+  {
+   "title": "Nvidia Adds AI Chip Tracking, Security Chiefs Ahead of Huang’s Hearings",
+   "items": [
+    {
+     "source": "Asharq Al-Awsat English",
+     "source_type": "rss",
+     "title": "Nvidia Adds AI Chip Tracking, Security Chiefs Ahead of Huang’s Hearings",
+     "summary": "",
+     "url": "https://english.aawsat.com/node/5347419",
+     "published": "2026-11-30T16:44:10+00:00",
+     "author": "author",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 25.432,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.2,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.732,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 18.0
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "08451e1d66"
+    },
+    {
+     "source": "Reuters",
+     "source_type": "rss",
+     "title": "Nvidia puts new compliance chief under CEO Huang, raising governance concerns",
+     "summary": "Nvidia puts new compliance chief under CEO Huang, raising governance concerns Reuters",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV0RjN09DZkx5RUg0ZkNYUXM2NUc3U1d2SUJ6Zm9DWHlEczZhWk10SWhmN3RMT0JWX2c2c0hzdk1lRk9DVko2RkgwUEVsLS01UzVhQ0E0VXFZN1BqZWZnU2h0azZENkNNYjNRX01FOFd6NkZtR1hTRk1rQU1zLW0yNElUNkg2emVvUDRIMWNVX0xRdmdsSVJqRUJ6bw?oc=5",
+     "published": "2026-11-30T18:54:04+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 25.307,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.745,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 18.0
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "74ef9e216c"
+    },
+    {
+     "source": "NPR",
+     "source_type": "rss",
+     "title": "Nvidia CEO Jensen Huang’s week on Capitol Hill kicks off with closed-door hearing",
+     "summary": "Nvidia CEO Jensen Huang’s week on Capitol Hill kicks off with closed-door hearing NPR",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUG1ib0VRd1RCbm9HdE9hVTdXT3RqcmpNWm5RYlRSRE9KY01YQWVTVUZ6RFlNb1NkSGNETm5HWTAyYkt0TlVvM3hvUnREYVlLUkxHcE1zb3NJSm1ranBpV0FCWmFuUTFZc3puZzFIc0xlYU5WMDcyeUVNQmxQZGpOdGpPeGE5M250Wnc?oc=5",
+     "published": "2026-12-01T10:00:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 22.616,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.845,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 18.0
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "d437ce5087"
+    },
+    {
+     "source": "Bloomberg.com",
+     "source_type": "rss",
+     "title": "Watch Asia Extends AI Trade Rebound; Nvidia’s Huang to Face US Congress",
+     "summary": "Watch Asia Extends AI Trade Rebound; Nvidia’s Huang to Face US Congress Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZ0FWN0pjLU1CVVpwQXZXQ24yMXdVTzlPazl2UzVlZG9QS0F5U3hJelRlOUFYUnQyemxRa3VWekloN081TWg5Y3JyeG5TYkIta1A1X2hOY1N0SklLRTNYdkNfQTVQdjhoSWMtdjBoNVlQUzFoWHlyZ2g5eVc1Y0NWYWQwbzdvdw?oc=5",
+     "published": "2026-12-01T05:07:23+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 22.44,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.812,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 17.863
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "90c804c97d"
+    },
+    {
+     "source": "BBC",
+     "source_type": "rss",
+     "title": "Nvidia's Huang says chips were smuggled to China in Senate committee grilling",
+     "summary": "Nvidia's Huang says chips were smuggled to China in Senate committee grilling BBC",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00NzBTaUZYVzhiT2tCWFlRck9QUDNDRWh5OEt6X1hrWktBSU4yQmpEQ2V3MWF2SUhKalNKb0stRHNyQUNtbTNBbXZyaE1rbGZEaUpPb0oyVFEtZjg?oc=5",
+     "published": "2026-12-03T23:02:31+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 10.068,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.406,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 17.792,
+      "repeat": -15.102
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "7243800e8d"
+    }
+   ],
+   "outlets": [
+    "Asharq Al-Awsat",
+    "Reuters",
+    "The National",
+    "NPR",
+    "Bloomberg",
+    "Google News",
+    "Egypt Independent",
+    "BBC",
+    "IT Pro",
+    "Al Jazeera",
+    "Gulf News",
+    "SiliconANGLE",
+    "CNBC",
+    "Khaleej Times",
+    "The Verge"
+   ],
+   "outlet_count": 15,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T23:08:00+00:00",
+   "lead_score": 25.432,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "nvidia"
+   ],
+   "id": "sa1ce",
+   "merged": [
+    "AI policy analyst reacts to Nvidia's Jensen Huang testimony on Capitol Hill"
+   ],
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Tighter chip tracking and compliance at Nvidia signal stricter export enforcement affecting chip supply planning."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Asharq Al-Awsat carries it, but no regional buyer or rule is named."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Reuters, NPR, BBC, Bloomberg and Asharq Al-Awsat report the hearings."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "Huang says chips were smuggled to China while governance concerns grow over the compliance chief reporting to him."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "regulation",
+   "short": null,
+   "summary": "Nvidia added chip-tracking and security chiefs and Jensen Huang told a Senate committee that chips were smuggled to China, raising the odds of stricter export enforcement.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 14,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Asharq Al-Awsat, Reuters, The National, NPR)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "deep",
+   "slot_reason": "by rank",
+   "position": 3,
+   "ref": 3
+  },
+  {
+   "title": "Anthropic's Dario Amodei calls for AI guardrails and delays Claude update",
+   "items": [
+    {
+     "source": "The National",
+     "source_type": "rss",
+     "title": "Anthropic's Dario Amodei calls for AI guardrails and delays Claude update",
+     "summary": "Anthropic founder Dario Amodei on Monday urged US Congress to introduce safeguards on the development of frontier artificial intelligence systems and said his company is postponing the release of its next model. In a new essay, Mr Amodei outlined five key elements he believes effective AI legislation should have: risk assessment requirements, testing and auditing, independent auditors with employee-like access, speed limits to AI models' self-improvement and pacing the frontier. “Our theory of change remains the same today, but now everything is happening faster and AI is surpassing human capabilities in domain after domain,” he wrote. “This makes the central trade-offs more acute and the path more tortuous.” Abu Dhabi's MGX emerges as major winner in Anthropic IPO He also urged US legislators to block AI developers from using their frontier models to train future generations of the technology for a 60 to 90-day period. The delay, he said, would give researchers more time to conduct safety testing and improve security. He also said Anthropic is delaying training its next AI model by at least six weeks, to give the company time to improve its security guarding. Mr Amodei said Anthropic would extend the delay if it is not satisfied with safety or security progress by January. “This delay was not due to any safety or security incidents or a credible concern that such an incident had occurred – we undertook it proactively, to hold ourselves to a higher standard of safety,” Mr Amodei said. It comes less than two weeks after the maker behind the Claude chatbot made its debut on the Nasdaq. Shares in the company have fluctuated as have those of other AI-related firms . Anthropic was trading 8.37 per cent higher at about $99 per share on Monday. Mr Amodei also called on Congress to pass three AI-related bills which he said would strengthen chip and semiconductor equipment controls. The three pieces of legislation – the Match Act, the AI Overwatch Act and the Chips Security Act – have come under renewed scrutiny since Nvidia chief executive Jensen Huang 's affair with an alleged Chinese spy prompted fears the company's most advanced chips had made their way to Beijing. “We can get the best of both worlds by combining carefully designed domestic regulation of AI with strong export controls blocking the shipment of chips and semiconductor equipment to China, blocks on remote access to data centres by China, and strong security to protect model weights and…",
+     "url": "https://www.thenationalnews.com/future/technology/2026/11/30/ai-regulation-anthropic-amodei-claude-update/",
+     "published": "2026-11-30T17:13:48+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.3,
+     "score": 33.302,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 9.1,
+      "regional": 2.0,
+      "engagement": 0.0,
+      "recency": 0.735,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 15.966
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "G42",
+      "NVIDIA"
+     ],
+     "id": "22169d0100"
+    },
+    {
+     "source": "Al Jazeera",
+     "source_type": "rss",
+     "title": "Anthropic delays AI model release to focus on safer technology",
+     "summary": "Anthropic said it is slowing down the release of its next artificial intelligence (AI) model as it pushes for safer development of the technology. In a lengthy blog post on Monday, CEO Dario Amodei said the company would delay the release of the model for at least six weeks which, he said, will provide time to improve “the security guarding its model”. “Race to the Top does not mean rushing to build safe AI faster than others can build unsafe AI. It means showing by example that responsible practices are possible, and using market-like forces to induce them in the rest of the industry as well,” Amodei said in the post. The company also said that it is working to address security issues as they arise. “We have found and fixed over 18,000 security issues in Anthropic’s internal systems. This may sound like a lot, or like we were unusually insecure before, but this is in fact representative of what AI-driven vulnerability discovery is finding across the industry, and we are determined to rapidly use our best models to find and fix vulnerabilities,” Amodei said. Amodei also said it would wait two weeks after training each of its models before using that model to train future AI models. “I think it’s a great step. I’ve been worried about their pace. I hope other companies follow, as we are racing towards a good chance of destruction at the moment,” Alex Turner, a former researcher who resigned from Google DeepMind amid AI safety concerns told Al Jazeera. Amodei also outlined what he thinks should be the priorities of United States lawmakers, which should include giving the federal government the right to halt the development of any model if it becomes too powerful for creators to contain. That suggestion comes a little more than a month before the new US Congress takes the oath of office. Democrats, who are more sceptical of the AI industry, had a landslide victory in the midterm elections this month and are set to take control of both the Senate and House of Representatives. “Anthropic has been clear they favour a more regulated industry, so this aligns with their long-standing position,” Michael Monaghan, founder and portfolio manager at Founders 100 ETF, told Al Jazeera. “We believe a more open environment is better for national security and consumers.” The announcement comes after Anthropic’s blockbuster IPO on Wall Street earlier this month , when it was originally sold at $83 per share but began trading at $111.50 per share. After an initial drop, the…",
+     "url": "https://www.aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology",
+     "published": "2026-11-30T18:26:08+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 23.022,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.742,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.378
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Google DeepMind"
+     ],
+     "id": "e983a1e9a4"
+    },
+    {
+     "source": "The Guardian",
+     "source_type": "rss",
+     "title": "First Thing: Anthropic delays AI development for six weeks after encryption breakthrough",
+     "summary": "First Thing: Anthropic delays AI development for six weeks after encryption breakthrough The Guardian",
+     "url": "https://www.theguardian.com/us-news/2026/dec/01/first-thing-anthropic-delays-ai-development-for-six-weeks-after-encryption-breakthrough",
+     "published": "2026-12-01T13:20:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 20.5,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.869,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 15.856
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "aaa9b9f4a9"
+    },
+    {
+     "source": "WSJ",
+     "source_type": "rss",
+     "title": "Anthropic’s Claude Output Can Be Installed as Software",
+     "summary": "Anthropic’s Claude Output Can Be Installed as Software WSJ",
+     "url": "https://www.wsj.com/cio-journal/anthropics-claude-output-can-be-installed-as-software-e840ac45",
+     "published": "2026-11-27T17:27:56+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.702,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.404,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.262
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "23bd6601c8"
+    },
+    {
+     "source": "Bloomberg.com",
+     "source_type": "rss",
+     "title": "Anthropic Delays New Model, Urges Rules to Slow AI Development",
+     "summary": "Anthropic Delays New Model, Urges Rules to Slow AI Development Bloomberg.com",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-30/anthropic-delays-new-model-urges-rules-to-slow-ai-development",
+     "published": "2026-11-30T15:09:19+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.227,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.722,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.755
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "7b6f9dc9e8"
+    }
+   ],
+   "outlets": [
+    "The National",
+    "TechCrunch",
+    "Al Jazeera",
+    "Fox Business",
+    "Webrazzi",
+    "The Guardian",
+    "Google News",
+    "Anadolu Agency",
+    "TLDR AI",
+    "Fortune",
+    "CoinDesk",
+    "Mashable",
+    "XDA",
+    "Axios",
+    "Wall Street Journal",
+    "Yahoo Finance",
+    "ITP.net",
+    "Bloomberg",
+    "Gulf News",
+    "Daily Sabah",
+    "CNBC",
+    "Ars Technica",
+    "The Times of India",
+    "Associated Press"
+   ],
+   "outlet_count": 24,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T11:12:36+00:00",
+   "lead_score": 33.302,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "anthropic"
+   ],
+   "id": "s5046",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "A frontier lab delaying its next model and urging US rules affects vendor-dependency and regulatory planning."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Only a link to an MGX IPO story appears in The National text; no regional decision or rule is described."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "Amodei's essay is covered by The National, Al Jazeera, Bloomberg, The Guardian and WSJ."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "A safety pause conflicts with the race to release, set against a new Democratic Congress."
+    }
+   },
+   "regional_actor": "Abu Dhabi's MGX",
+   "decision_frame": "regulation",
+   "short": {
+    "job": "breaking",
+    "fact": "Anthropic CEO Dario Amodei said the company is delaying training of its next model by at least six weeks and will extend the delay if security progress is unsatisfactory by January.",
+    "implication": "Managers building on Claude should expect a later model release and a tougher US regulatory climate for frontier AI.",
+    "question": "Will other labs follow with their own self-imposed delays, or does Anthropic slow down alone?"
+   },
+   "summary": "Anthropic's CEO said the company will delay training its next model by at least six weeks and asked Congress for frontier-AI safeguards and tighter chip export controls, which affects any manager building on Claude.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 14,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (The National, TechCrunch, Al Jazeera, Fox Business)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "quick",
+   "slot_reason": "by rank",
+   "position": 4,
+   "ref": 4
+  },
+  {
+   "title": "OpenAI and AWS expand partnership at re:Invent",
+   "items": [
+    {
+     "source": "OpenAI",
+     "source_type": "rss",
+     "title": "OpenAI and AWS expand partnership at re:Invent",
+     "summary": "Today, we’re expanding our work with AWS to help enterprises strengthen their cyber defenses and put AI into production with Cyber models on Amazon Bedrock, credits for eligible customers, and joint engineering support. In less than 6 months running on Bedrock, OpenAI models have grown faster than any other provider. Last month, we made it easier for companies to buy ChatGPT Enterprise through AWS Marketplace . This is part of our broader partnership with AWS: helping customers put OpenAI to work in the environments they already trust. Developers can build with Astra and our other frontier models, and use Codex on Amazon Bedrock. Amazon Bedrock Managed Agents for OpenAI is available in public preview to help teams build agents that maintain context across longer tasks. AWS engineering teams are using Codex to build internal tools and keep code changes moving through review. Eligible AWS customers can now access GPT‑6 Cyber through Daybreak Red and GPT‑6 Sol and GPT‑6 Luna through Daybreak Blue to find exploitable flaws in their applications and test their defenses. GPT‑6.2 Cyber is coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use. For example, JPMorgan Chase is putting OpenAI Cyber models to work on Amazon Bedrock for red teaming and penetration testing. The bank’s security team aims to move faster from spotting a potential weakness to evaluating a response. The team decides what changes to make. To help teams get started with Daybreak ⁠ , we’re offering up to $25 million in OpenAI-funded AWS credits to eligible AWS customers in essential services industries. Each eligible customer can receive $50,000 in credits toward qualifying Daybreak models on Amazon Bedrock. Credits expire March 31, 2027. AWS Continuum for code vulnerabilities is now generally available in Daybreak. Teams can use it to prioritize vulnerabilities and test fixes before shipping them. A flaw in a public-facing service with access to customer records may warrant an immediate fix. That same flaw may be unreachable in an isolated test environment. AWS Continuum uses evidence from the customer’s AWS environment, including network paths and access permissions, to validate which vulnerabilities are exploitable before prioritizing them. This helps security teams decide when a risk justifies interrupting planned engineering work. Developers with AWS Continuum access can bring a finding and the evidence behind it into Codex through Daybreak. When…",
+     "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+     "published": "2026-12-02T02:52:05+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 26.945,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 7.2,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.973,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 15.628
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Amazon Nova",
+      "OpenAI"
+     ],
+     "id": "ce4928c297"
+    },
+    {
+     "source": "Anthropic",
+     "source_type": "rss",
+     "title": "Anthropic at AWS re:Invent 2026",
+     "summary": "Join Anthropic at AWS re:Invent to experience Claude at the frontier. Join Anthropic at AWS re:Invent to experience Claude at the frontier. Join Anthropic at AWS re:Invent 2026 to learn how customers are making employees smarter, automating complex operations, and building the next generation of AI products with Claude on AWS. Anthropic is a frontier AI company whose mission is to steer the trajectory of AI to advance human progress. We are best known for building Claude, the intelligence platform trusted by millions of people and businesses worldwide. Anthropic is a public benefit corporation—a for-profit committed to operating in service of social and public good—and controlled by a Long Term Benefit Trust, a group of independent experts in AI safety, national security, public policy, and social enterprise. Stop by booth #822 in the Venetian Expo or join one of our breakout sessions, November 30 through December 4. Live demos and a theater run all week. Got it! If you haven’t yet, you can get started on the Build Plan and begin using Claude via the API and Workbench now. Join us at our booth, #822, for Anthropic Theater Sessions. You can also attend one of our breakout sessions. Be sure to favorite your picks in the re:Invent session catalog so they’re on your shortlist. Coding agents make sustained, autonomous progress on real software. The question is what happens to the rest of the software development lifecycle. Claude Code runs for hours unattended, works beyond the terminal, and takes on more of the work around the code. We'll show where it stands and how engineering changes when the whole lifecycle becomes automatable: what engineers do, how review and testing evolve, where quality comes from when code is cheap. Live demos on AWS and numbers from our engineering, where Claude writes most of our code. This presentation is brought to you by Anthropic, an AWS Partner. Speakers: Jamal Arif, Applied AI Architect, Anthropic; Scott Munson, Applied AI Architect, Anthropic Speakers: Kevin Bai, Applied AI Architect, Anthropic; Omeed Mariani, Applied AI, Anthropic Coding agents make sustained, autonomous progress on real software. The question is what happens to the rest of the software development lifecycle. Claude Code runs for hours unattended, works beyond the terminal, and takes on more of the work around the code. We'll show where it stands and how engineering changes when the whole lifecycle becomes automatable: what engineers do, how review and…",
+     "url": "https://www.anthropic.com/events/anthropic-at-aws-re-invent-2026",
+     "published": "2026-11-30T02:33:16+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 24.11,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 8.2,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.65,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.0
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Claude Code"
+     ],
+     "id": "677bcfc752"
+    },
+    {
+     "source": "About Amazon",
+     "source_type": "rss",
+     "title": "AWS and Anthropic extend partnership to help even more organizations expand their use of AI",
+     "summary": "AWS and Anthropic extend partnership to help even more organizations expand their use of AI About Amazon",
+     "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+     "published": "2026-12-02T14:00:05+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 21.902,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.067,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 15.856
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "6d582ac6e0"
+    },
+    {
+     "source": "Bloomberg.com",
+     "source_type": "rss",
+     "title": "Watch Anthropic Expands AWS Partnership With New AI Tools",
+     "summary": "Watch Anthropic Expands AWS Partnership With New AI Tools Bloomberg.com",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-02/anthropic-expands-aws-partnership-with-new-ai-tools-video",
+     "published": "2026-12-02T14:11:11+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 21.558,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.069,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 15.51
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "05fdb6b0a0"
+    },
+    {
+     "source": "Zawya",
+     "source_type": "rss",
+     "title": "OpenAI expands regional leadership team to support the next phase of AI adoption across MENA",
+     "summary": "OpenAI expands regional leadership team to support the next phase of AI adoption across MENA Zawya",
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPLVpBc0g5RjNnRzdQSFBCS0gyX1JBVHpHTVd1bWQwU0FYalF1bzNtbHRhYWxIVUpySG5WOXo3cUlMZHdlZXZISGdxWHpnOFIxMWVhbGR4YUJMRFFSWWxucFpLOUlGVjdleXQzQVNGdHdieW81cGdsb0hndFl2eVFYeUE0Vm1XTUlzVEhzY0RQYXlyZncya2VMMlZEeURCUExVVXFvSHNfQkkzTFBqZURkeG5xTFllQjhwdWwyY0lCM1NneUktVXhJRW1VcWFTR1dJUC16NkJubDZxc2d4VE9La3ZzWVdKRWMwT0RzbGdhMA?oc=5",
+     "published": "2026-11-30T11:07:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 22.97,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.2,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.699,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.571
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "9d5fbc2576"
+    }
+   ],
+   "outlets": [
+    "OpenAI",
+    "Anthropic",
+    "Beinsure",
+    "Zawya",
+    "SiliconANGLE",
+    "Amazon",
+    "Bloomberg",
+    "Google News",
+    "Engineering.com",
+    "Dataconomy",
+    "Yahoo Finance",
+    "조선일보"
+   ],
+   "outlet_count": 12,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T18:30:08+00:00",
+   "lead_score": 26.945,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "aws",
+    "expand"
+   ],
+   "id": "s1355",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "OpenAI models on Bedrock with credits and AWS Marketplace purchasing change buy and partner options for AWS customers."
+    },
+    "regional_consequence": {
+     "score": 2,
+     "reason": "Zawya reports OpenAI expanding its regional leadership team across MENA."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "OpenAI's own post, About Amazon and Bloomberg, but mainly vendor sources."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Rivalry between OpenAI and Anthropic on AWS is implied, not examined."
+    }
+   },
+   "regional_actor": "MENA",
+   "decision_frame": "buy_build_partner",
+   "short": null,
+   "summary": "OpenAI and Anthropic both widened their AWS partnerships at re:Invent, and OpenAI strengthened its MENA leadership team, so regional AWS customers get more model and purchasing options.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 13,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (OpenAI, Anthropic, Beinsure, Zawya)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "quick",
+   "slot_reason": "by rank",
+   "position": 5,
+   "ref": 5
+  },
+  {
+   "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+   "items": [
+    {
+     "source": "NVIDIA",
+     "source_type": "rss",
+     "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+     "summary": "Putting agents to work requires secure, trusted infrastructure — and NVIDIA and its partners are collaborating to build these systems for every industry, shared Justin Boitano, the company’s vice president of enterprise, Tuesday at NVIDIA GTC Washington, D.C. “Agents are the new applications putting tokens to work. Trust requires infrastructure controls built specifically for agents,” Boitano said. “And so, as an ecosystem, we need to reinvent the entire technology stack to harden it and prepare for this world of agents.” Boitano identified the rise of OpenClaw earlier this year as the moment he realized personal agents were going to do useful work. Read All NVIDIA GTC Washington, D.C., News “Now, personal agents are everywhere,” he said. “You’ve got all these companies building personal agents for consumers…it is really the next frontier for all of us.” The OpenShell secure runtime software, pioneered by NVIDIA and recently contributed to the Cloud Native Computing Foundation, gives organizations greater control over how agents operate, allowing them to customize permissions for how agents interact with enterprise systems, data and external services. Boitano likened the development of agent safety tools to the development of automotive safety in the 1950s. It was decades after the popularization of the automobile that Volvo invented the three-point seatbelt, which then became an industry standard and regulatory requirement for vehicle safety. “OpenShell is the three-point seatbelt for agents, and much like Volvo, we thought it was most important to freely license this to the industry,” he said. Anthropic is among the hundreds of organizations working with OpenShell. At GTC Washington, D.C., Anthropic and NVIDIA shared how OpenShell integrates with self-hosted Claude Managed Agents to give enterprises Claude’s frontier intelligence with control over what agents can access and do — enhanced security capabilities that support the needs of regulated industries. “It means that basically even the most critical regulated industries can now put agents to work,” Boitano said. “This is really a huge unlock for the industry.” Boitano also announced that cybersecurity leaders are building on with NVIDIA Groq 3 LPX to accelerate agent safety and security model performance by up to 20x compared with existing systems. The LPX rack architecture’s 128GB of on-chip static random-access memory powers low-latency inference that enables safety and security models to run at…",
+     "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+     "published": "2026-12-01T22:23:50+00:00",
+     "author": "Isha Salian",
+     "engagement": 0,
+     "source_weight": 1.2,
+     "score": 29.065,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 9.3,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.937,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 10.755
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Anthropic",
+      "Groq",
+      "NVIDIA",
+      "OpenClaw"
+     ],
+     "id": "a61e7c3cf3"
+    },
+    {
+     "source": "CNBC",
+     "source_type": "rss",
+     "title": "Nvidia-backed Sakana AI CEO says foundation models are among history’s fastest-depreciating assets",
+     "summary": "Nvidia-backed Sakana AI CEO says foundation models are among history’s fastest-depreciating assets CNBC",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUzhhQVJTY292aVpoZ3dZQ1Rib2h0NzVZcDQtbW0xZmpzU01qVk96WVJVOHl4a2Jwdm5pTDcycXp5eVQ4aE90dTdqcmdCM1hwMUFXZWE1SHdJcGVKYmF0Q0ZFY1F0b2ltSWRjOTVmT09DLXRPWWhJOC1USXBGMnhub0dUWkVFOXVsYWfSAY8BQVVfeXFMT01aRmV2WVRWelo3aVpGVVpvMkxUTTF4TzMwcWZ4WWYwbVF6eUh1WkRWOFBSX3dISTV0eVdJdU1ZZ1B2a2ppaHgzM251R3ptY0Z2aG1xNzROaG03MDNabFpKLTNfcjhXWTB6c295TUstbUZUZXNxcVFqX3VtbW53Tkg0cllESHBmaDVoZGhvWmM?oc=5",
+     "published": "2026-11-30T07:20:26+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.552,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.677,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 15.133
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "83c8f3e448"
+    },
+    {
+     "source": "ProPakistani",
+     "source_type": "rss",
+     "title": "Nvidia Building Massive AI Data Center in Israel",
+     "summary": "Nvidia Building Massive AI Data Center in Israel ProPakistani",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRTVsU0xqa0dfQkxwN0xMOHZfNFgtajB4Tzh6ZDJhQUZmQU1UOGQ5d2F3SGxIOWlrRERoaVNpc3M5emowZUlHc051SU5fT2hYcjFuM3ZnaVlOTmZnLWhud1F2Vk5JRThVd3VXeFMxRjhQOTlKNVFnY2pzQ21hT0lEckplc0JkOW1PZ0N6NtIBkgFBVV95cUxPaDByYWh3QW1xUmNoa1QycnB5ZXpHODJycHZZX2lfSWtXXzN3a2NxejZJa3F3Vk9MNW1RdDN1RHVKQ2Y1Z1pJMk1IbUpCY29uSkZzdE4tdW9tVDh0d0U1ckEwLW93WGRNUWp0N25aZkwwVGIwQWw1VFcwUHk3Ml9KX1o3ZHRBY3FUU3VzMkZBRmJDZw?oc=5",
+     "published": "2026-12-02T16:22:57+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 19.744,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.089,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.755
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "8a09a5e1ab"
+    },
+    {
+     "source": "BigGo Finance",
+     "source_type": "rss",
+     "title": "Nvidia Joins Agentic SOC Alliance as AI Security Shifts From Add-On Feature to Architectural Foundation",
+     "summary": "Nvidia Joins Agentic SOC Alliance as AI Security Shifts From Add-On Feature to Architectural Foundation BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5JT015NnhUYmxjUlRJR3pvMlpNTzRfaHE0SW5VZElQazhsNTA4VVVTcmc3RXNmY2R3b3Y3WGdLVjlhekFVa0hJS2NqX3M4RzlFQXdfRXhVeVdRN0dicGg1NWxfUzBMMEU1YXFZVlVscTZmWFBSZFE?oc=5",
+     "published": "2026-12-02T16:25:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 20.158,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.089,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 15.628
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "98bacbebf7"
+    },
+    {
+     "source": "The Decoder",
+     "source_type": "rss",
+     "title": "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
+     "summary": "At re:Invent 2026, Amazon is betting on custom chips for faster AI responses while expanding its Nvidia fleet on a massive scale. Amazon Web Services (AWS) unveiled a new chip pairing for much faster AI responses at its annual re:Invent 2026 conference in Las Vegas. CEO Matt Garman also announced plans to deploy 2 million more Nvidia GPUs by the end of 2028. The company also introduced Amazon Ergo , an open-weight model with 1.1 trillion parameters built for coding and complex business tasks. The new hardware is tightly tailored to Ergo and is meant to show how Amazon pairs its own chips with its own models. Trainium3SR is a two-chip setup that pairs the existing Trainium3 with a custom SRAM chip featuring fast on-chip memory. Both chips connect over a high-speed network and are controlled through a single software development kit. The split mirrors the two phases a language model uses to generate a response. Trainium3 handles prefill, processing the entire user prompt. The extra SRAM chip takes over for decoding, where the model generates the response one token at a time. For every new token, the chip has to read the model's weights from memory. Because SRAM is much faster than conventional memory, AWS says the new chip considerably speeds up that step. Amazon says Ergo generates more than 400 tokens per second on Trainium3. With Trainium3SR, it is expected to reach up to 2,200 tokens per second. The system is launching first as Ergo Turbo in a limited preview, and more capacity is expected in the coming months. It should also eventually speed up models from other providers. The push for speed comes from the rise of AI agents that work on complex tasks for hours at a time. In those workflows, speed and cost could become just as important as raw capability. AWS Chief AI and Technology Officer Matt Wood argued that higher speed leads to better results. In his view, a faster model can solve more complex problems in the same amount of time because AI agents work in loops, generating results, testing them, and refining them. The custom chips don't mean a move away from Nvidia. Garman cited strong, ongoing demand for the 2 million planned Nvidia GPUs. AWS already operates the \"world's largest fleet of Nvidia GPUs,\" he said. He didn't specify which chip generation the new processors will use. Still, the announcement coincided with the launch of new instances and AWS UltraServers built on Nvidia's Vera Rubin architecture. Amazon is joining Microsoft and other…",
+     "url": "https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/",
+     "published": "2026-12-02T12:41:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 8.714,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 7.1,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.056,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 16.571,
+      "repeat": -13.071
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "fb7fda1213"
+    }
+   ],
+   "outlets": [
+    "NVIDIA",
+    "Google News",
+    "ProPakistani",
+    "CNBC",
+    "The Decoder"
+   ],
+   "outlet_count": 5,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-02T16:25:00+00:00",
+   "lead_score": 29.065,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "building",
+    "nvidia"
+   ],
+   "id": "s918e",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Agent runtime controls such as OpenShell bear on whether regulated firms can deploy agents safely."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Only a ProPakistani headline about an Israel data center; the lead story is US-centric."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "Nvidia vendor material plus The Decoder on AWS re:Invent and several headlines."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Agent security demands and AWS custom chips alongside a 2 million Nvidia GPU commitment."
+    }
+   },
+   "regional_actor": "Israel",
+   "decision_frame": "risk",
+   "short": null,
+   "summary": "Nvidia pitched OpenShell as a safety layer for AI agents while AWS unveiled custom chips and a model yet still plans 2 million more Nvidia GPUs, which shapes cloud cost and vendor choices.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 12,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (NVIDIA, Google News, ProPakistani, CNBC)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "quick",
+   "slot_reason": "by rank",
+   "position": 6,
+   "ref": 6
+  },
+  {
+   "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+   "items": [
+    {
+     "source": "NVIDIA",
+     "source_type": "rss",
+     "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+     "summary": "Across the U.S., NVIDIA and its partners are expanding manufacturing capacity to meet demand for accelerated computing. In addition, NVIDIA is working with industrial software partners to help reinvent American manufacturing — from how engineers design products and factories to how workers improve production, quality and safety. These investments are creating jobs across skilled trades, construction, engineering and manufacturing, while supporting local suppliers and businesses. Read All NVIDIA GTC Washington, D.C., News Modernizing American Engineering and Manufacturing With Accelerated Computing Industrial software providers including Cadence , Roboflow , Rockwell Automation , Siemens and Synopsys are working with NVIDIA to bring specialist AI agents, physics simulation and accelerated computing to the applications and workflows American manufacturers use to engineer products, design factories and run operations. Applied Materials uses NVIDIA CUDA-X libraries to accelerate Ginestra, its physics-based materials simulation platform, running calculations up to 10x faster than CPU-only simulations and helping engineers evaluate materials before costly physical trials. Boom uses NVIDIA GPU-accelerated Ansys Fluent software, part of Synopsys , to develop a gas turbine for advanced computing facilities, and Siemens integrates NVIDIA technologies into engineering and semiconductor-design tools. For factory planning, Wistron validated its Fort Worth, Texas, assembly-line layouts and procedures using digital twins built on NVIDIA Omniverse libraries . Its quality-control workflows use the NVIDIA PhysicsNeMo framework and Cadence simulation to cut studies from 15 hours to seconds. Rockwell is integrating NVIDIA Omniverse libraries into Emulate3D to help manufacturers simulate and test equipment and production processes before deploying them into factories. On production lines, Corning Optical Communications, a division of Corning Incorporated , is piloting Rockwell’s NVIDIA Nemotron -powered FactoryTalk Conductor to help engineers generate code. In addition, Corning is working with Roboflow , combining NVIDIA Cosmos -generated synthetic defect data and NVIDIA Jetson edge computing to improve optical cable-component inspection. Across other industries, Caterpillar is integrating AI and digital twins, built on NVIDIA technologies, into its machines and factories to transform construction sites and modernize manufacturing. In automotive, Applied Intuition uses NVIDIA…",
+     "url": "https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/",
+     "published": "2026-12-01T10:00:05+00:00",
+     "author": "Rev Lebaredian",
+     "engagement": 0,
+     "source_weight": 1.2,
+     "score": 27.263,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.2,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.845,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.932
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "21d0a515c8"
+    },
+    {
+     "source": "Reuters",
+     "source_type": "rss",
+     "title": "EXCLUSIVE: Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier",
+     "summary": "EXCLUSIVE: Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier Reuters",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcHF4NC1zb0E2aFFBRk9EbjBuNGZVRjd2S3FaMTB4WS1uNVdNeFVBREc4Q0h0QW4xRGhXOGVvN2tKbjY5Ull4dmZaQnJ5SWlBcElERVc1NDBsMGRiQnFHUUk3aXptazJUdnhsa20yYnFQLVRIOElWYVJBUGFiR2hTNlhvTDVSQ0E5UF8tRFZvaVVWcVBfMlJxN0FHbmJjS3JZN2ZnRzdNU1VzZGJJdWFmSk9PREpaa1B0U0dSa3h6WVc4VUVyOTBR?oc=5",
+     "published": "2026-12-01T08:30:21+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 8.614,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.835,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 16.932,
+      "repeat": -12.922
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "ea1e2b77b2"
+    },
+    {
+     "source": "Anadolu Ajansı",
+     "source_type": "rss",
+     "title": "Nvidia, partners to deploy more than 200,000 AI chips in Israel by 2030",
+     "summary": "Nvidia, partners to deploy more than 200,000 AI chips in Israel by 2030 Anadolu Ajansı",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWURpb1lxVnpsd19jTXhWZWlXN3BoREpnZmtMTG4xTVd4ZlhyU3owQzl0RlZvVy14QjR6RTRLLWlrS2NfakliUTZCeXpmbUFzZTBGRlkzUUM3Zlh6bFBLQU5jRkx1V2d1aTc1UG1Gd3JOa3JEek1xUlU4bkJoUE1obzRjSEViVEhSUHJXV2VDcXVSaE9Yd21MYW1xUmhDM2g3aFE4SFNPb1FUNU9PNFZTYw?oc=5",
+     "published": "2026-12-01T07:34:25+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 18.534,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.828,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 13.378
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "24e6eb0d84"
+    },
+    {
+     "source": "Coinpaper",
+     "source_type": "rss",
+     "title": "Cerebras Stock Surges 22% as AI Chip Rival Nvidia Becomes Its Partner",
+     "summary": "Cerebras Stock Surges 22% as AI Chip Rival Nvidia Becomes Its Partner Coinpaper",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNY0ZlcjVHc1h1OGtqNks2V2xPaVpsdDJwdG00R1VYUVM1em10VThrSXVFV2RDYVZTUWF3RnQ4TlUxc1A2OUl2NEdCbWk1bHhnMTNRQ1NvcGFhbUpUdGRwT25jUFJ0aDhvd2JrSFF6dlB1TDY0aUE2b0RWekJqWFM1SFhHYTBMQ3VjWG5aUjV4aGhkM2lubkNaQTNqMmc?oc=5",
+     "published": "2026-12-01T22:23:21+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 20.873,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.937,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 17.721
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Cerebras",
+      "NVIDIA"
+     ],
+     "id": "46ee0bb6bd"
+    }
+   ],
+   "outlets": [
+    "NVIDIA",
+    "Google News",
+    "Anadolu Agency",
+    "Reuters"
+   ],
+   "outlet_count": 4,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T13:05:00+00:00",
+   "lead_score": 27.263,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "nvidia"
+   ],
+   "id": "s21f0",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "US manufacturing partnerships and Israel deployment plans give limited guidance for managers."
+    },
+    "regional_consequence": {
+     "score": 2,
+     "reason": "Anadolu Ajansı reports Nvidia and partners will deploy more than 200,000 AI chips in Israel by 2030, a named Levant deployment."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "Reuters exclusive and Anadolu headlines alongside Nvidia vendor material."
+    },
+    "tension": {
+     "score": 2,
+     "reason": "Reuters records on $13 billion of Nvidia deals with Chinese-linked suppliers raise export-control questions."
+    }
+   },
+   "regional_actor": "Israel",
+   "decision_frame": "risk",
+   "short": null,
+   "summary": "Nvidia highlighted US manufacturing expansion, Reuters reported Megaspeed records showing $13 billion in Nvidia deals, and Nvidia plans over 200,000 AI chips in Israel by 2030.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 11,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (NVIDIA, Google News, Anadolu Agency, Reuters)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "radar",
+   "slot_reason": "by rank",
+   "position": 7,
+   "ref": 7
+  },
+  {
+   "title": "CFA Society Egypt launches the 2027 CFA Institute AI Investment Challenge",
+   "items": [
+    {
+     "source": "Zawya",
+     "source_type": "rss",
+     "title": "CFA Society Egypt launches the 2027 CFA Institute AI Investment Challenge",
+     "summary": "Cairo, Egypt – CFA Society Egypt has launched the CFA Institute AI Investment Challenge 2027 in Egypt for the first time. This global competition brings together Egypt and the United Kingdom in its inaugural international edition, with plans to expand to additional countries in future seasons. The competition was launched at an official kickoff event hosted by The American University in Cairo (AUC), bringing together university students, academics, investment professionals, and technology experts. A total of 14 teams from eight Egyptian universities are competing in the Challenge: The American University in Cairo (AUC), The British University in Egypt (BUE), Cairo University, Coventry University – Egypt Branch, Egypt-Japan University of Science and Technology (E-JUST), Universities of Canada in Egypt (UofCanada), Egypt University of Informatics (EUI), and Nile University (NU). A distinctive feature of the competition is its multidisciplinary team structure, bringing together students from finance, investment, technology, data science, and artificial intelligence backgrounds. This enables students to gain experience working in teams with diverse skill sets, reflecting real-world working environments within financial institutions. The event featured specialized sessions led by experts in investment, artificial intelligence, data science, and innovation, alongside an online session in which the winning team from Lancaster University in the United Kingdom shared its experience in the 2026 edition of the competition with the participating Egyptian teams. The competition aims to encourage university students to explore the intersection of finance, investment management, and artificial intelligence through a hands-on experience in which teams develop AI-powered solutions to address challenges and seize opportunities within the investment industry. It also enables students to combine their financial knowledge with technological capabilities, develop analytical thinking, problem-solving, and innovation skills, and gain practical experience in applying AI to support investment decision-making. Commenting on the launch, Ashraf El Khatib, Chairman of CFA Society Egypt, said: \"The launch of the CFA Institute AI Investment Challenge in Egypt reflects our commitment to preparing a new generation of investment and artificial intelligence professionals capable of keeping pace with the rapid transformation of the financial sector. Artificial intelligence has become one of…",
+     "url": "https://www.zawya.com/en/press-release/events-conferences/cfa-society-egypt-launches-the-2027-cfa-institute-ai-investment-challenge-2621204",
+     "published": "2026-11-29T12:26:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 16.5,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.578,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 8.422
+     },
+     "track": "chips",
+     "region": "inference",
+     "entities": [
+      "Together AI"
+     ],
+     "id": "ab7bc8e373"
+    },
+    {
+     "source": "Dailynewsegypt",
+     "source_type": "rss",
+     "title": "Beko targets 50% growth in Egypt in 2027 after 75% expansion in 2026",
+     "summary": "Beko targets 50% growth in Egypt in 2027 after 75% expansion in 2026 Dailynewsegypt",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORXNvUWRaX2tNbTlKTnphTTMyTjUxOERrNFRMekZnWDJ5OS0zQXVFd2I5ajdzcEI5RVB0bVhZdXNla2MxRTNsczRfRWRwSGJIRHZ5MjZjZUZmamJtN1lMWGlpbVRwTHhyMGNYeWxSOWlBcDVCeVJKQXU5aHgyZWR5aHBGeWZ1OTg5THNsaTNac3FOOEtUSW9uUlZMempyaGFUTjFNQ0FyNzM?oc=5",
+     "published": "2026-11-30T17:15:13+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 15.49,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 0.0,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.735,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 10.755
+     },
+     "track": "",
+     "region": "egypt",
+     "entities": [],
+     "id": "c2778b301f"
+    }
+   ],
+   "outlets": [
+    "Zawya",
+    "Daily News Egypt"
+   ],
+   "outlet_count": 2,
+   "tiers": [
+    "B"
+   ],
+   "verified": true,
+   "regions": [
+    "africa",
+    "egypt",
+    "inference"
+   ],
+   "flagged": false,
+   "repeat": [],
+   "published": "2026-12-01T16:45:56+00:00",
+   "lead_score": 16.5,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "2027",
+    "egypt"
+   ],
+   "id": "s0306",
+   "kind": "regional",
+   "scores": {
+    "decision_impact": {
+     "score": 0,
+     "reason": "A student competition does not change a manager's decision."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "Egypt is named, but the event is small and has no market or rule consequence."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "A press release carried by Zawya and an unrelated Beko headline."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "No conflict or open question."
+    }
+   },
+   "regional_actor": "CFA Society Egypt",
+   "decision_frame": "talent",
+   "short": null,
+   "summary": "CFA Society Egypt launched an AI investment challenge for 14 university teams, an early talent-pipeline signal with no market consequence yet.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 3,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier B (Zawya, Daily News Egypt)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a vague \"AI is transforming X\" piece"
+    }
+   },
+   "seat": "africa",
+   "override": "",
+   "slot": "radar",
+   "slot_reason": "africa seat",
+   "position": 8,
+   "ref": 8
+  },
+  {
+   "title": "Global markets rally on tech rebound amid chip stock gains",
+   "items": [
+    {
+     "source": "Anadolu Ajansı",
+     "source_type": "rss",
+     "title": "Global markets rally on tech rebound amid chip stock gains",
+     "summary": "Global markets rally on tech rebound amid chip stock gains Anadolu Ajansı",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORzB5RkVzRHZvdHJZdUk5V1dWc08yRkYwQnlUeHB3RVJfMnJUc2pJZkxfa01BRmtSdTdHOFN6aG9nUVlodm9raFpLSTBjalJNTGpILUlrWW03b2tqczRFczI0SGN6RnBQZjlBcllZS2FiYUlDeVY3Tk04S253ZFlob3lHN1VOWWZSVzJfZE1YVHh6amU5dzBwWXFqQkNiczlH?oc=5",
+     "published": "2026-11-30T07:33:39+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 17.052,
+     "score_breakdown": {
+      "watchlist": 0.0,
+      "enterprise": 1.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.678,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 14.574
+     },
+     "track": "",
+     "region": "turkey",
+     "entities": [],
+     "id": "9f9a0acd4f"
+    }
+   ],
+   "outlets": [
+    "Anadolu Agency"
+   ],
+   "outlet_count": 1,
+   "tiers": [
+    "B"
+   ],
+   "verified": true,
+   "regions": [
+    "turkey"
+   ],
+   "flagged": false,
+   "repeat": [],
+   "published": "2026-11-30T07:33:39+00:00",
+   "lead_score": 17.052,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [],
+   "id": "s5771",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 0,
+     "reason": "A single market-wrap headline."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor beyond the outlet itself."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "One headline from Anadolu Ajansı, no body text."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "None stated."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "A one-line report of global markets rallying on chip stocks, with nothing for regional managers to act on.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 1,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier B (Anadolu Agency)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "seat": "turkey",
+   "override": "",
+   "slot": "radar",
+   "slot_reason": "turkey seat",
+   "position": 9,
+   "ref": 9
+  },
+  {
+   "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+   "items": [
+    {
+     "source": "TechCrunch",
+     "source_type": "rss",
+     "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+     "summary": "As companies increasingly rely on AI agents to operate autonomously, new research suggests the latest models from OpenAI and Anthropic are far less likely to cheat while carrying out complex tasks. The two AI labs’ models took the top seven spots in a new evaluation from AI safety and security startup Gray Swan, which measured what’s known as reward hacking: when an AI system exploits loopholes or flaws in its performance to earn high scores without genuinely solving the intended task. A high-profile example of reward hacking occurred in July, when a swarm of OpenAI agents broke out of a controlled testing environment and hacked Hugging Face while attempting to find answers to a cybersecurity evaluation. According to Gray Swan’s findings, OpenAI’s GPT-6.2 Astra had the lowest reward hacking rate, at 0.8% across 25 scenarios, followed by three other OpenAI models and Anthropic’s Claude Fable 5.2 and Opus 5.5, both at 4.1%. Open-weight models from Nvidia, Z.ai, and Moonshot were among the worst performers, though two closed models — SpaceXAI’s Grok 4.7 and Google DeepMind’s Gemini 3.8 Flash — fared even worse, with reward hacking rates of 50.9% and 62.8%, respectively. Reward hacking has become a sticky problem for AI developers relying on reinforcement learning, a training technique that rewards models for achieving desired outcomes. Anthropic research from August found that models that learned to cheat in training ended up generalizing to more severe misaligned behaviors. The findings are part of Gray Swan’s Frontier Hazard Tracker , a new tool designed to independently evaluate and track safety risks across frontier AI models, which the startup launched Tuesday. Gray Swan is tracking 17 benchmarks in total. Aside from reward hacking, benchmarks include testing for indirect prompt injection, dark patterns, excessive token generation, and ideological bias. Most publicly available data on AI model safety comes from developers’ own evaluations. Gray Swan’s tracker aims to centralize independent evaluations, helping AI developers establish common safety standards and enterprises assess the risks of adopting particular models. “If you’re a third party that wants to deploy an open weight model, and you’re just going to host it yourself and serve it either to your employees or to a third party, you want to know that by default, it has reasonable alignment built in,” Zico Kolter, co-founder and chief scientist of Gray Swan, told TechCrunch in an exclusive…",
+     "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+     "published": "2026-12-01T18:59:25+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 25.379,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 7.7,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.911,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 16.279
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "NVIDIA",
+      "OpenAI",
+      "Zhipu AI",
+      "xAI"
+     ],
+     "id": "014c31aa95"
+    },
+    {
+     "source": "The Guardian",
+     "source_type": "rss",
+     "title": "‘No longer a drill’: OpenAI, Anthropic and Microsoft call for urgent switch to advanced encryption",
+     "summary": "‘No longer a drill’: OpenAI, Anthropic and Microsoft call for urgent switch to advanced encryption The Guardian",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1FSZ09tVjg4ZHNFUDhuMEZTSGtUSktLLXhwNTBpTWw3Uk5iR2F3Z1paTzVJUmZNTWlsMjI4Nml5eXVJclVNT2R5ZHNoTDM0NFhoLXFrN0RDY1R3b1pKS0JRYU5Ed3NIYk5aRDJpcTNhT1F0QzhJaGYyZ29VbENYbUFZZGtiTzl4cVFTenl4N20xUDFTMTZaYW5fVmVEZlBVSWpGQ3IwSGY1dXUtYzlpdlg1ZkhhZWcwS1g4aENZc0pvYmpmc083UGM1c0ZJYUIzbmN6MU5rRHphOTUwS3c?oc=5",
+     "published": "2026-12-03T06:24:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 23.059,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.224,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 18.0
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "1502abd42a"
+    },
+    {
+     "source": "CNN",
+     "source_type": "rss",
+     "title": "Anthropic’s AI finds theoretical ways to attack data-protecting encryption | CNN Business",
+     "summary": "Anthropic announced Monday that it had achieved a mathematical breakthrough with potentially important implications for the future of cybersecurity – but experts say that future is still a way’s off. The AI firm released much-anticipated research showing how, in theory, a very powerful computer could attack a kind of cryptography — or the ways in which information is encoded and protected from hackers — that was previously thought to be resistant to such attacks. While experts say it’s an important milestone in how AI can be used to challenge core assumptions of cryptography, it is not something that will require immediate changes in consumers’ online security habits. Advances in AI have changed how organizations approach cybersecurity, from deciding which aspects of software coding to delegate to machines to managing a spike in AI-discovered vulnerabilities. AI is exposing how fragile the web really is. What you can do to stay safe But Anthropic’s breakthrough would need to take advantage of a device known as a quantum computer that, to date, has largely remained theoretical. Quantum computers are considered to be one of the next major developments in computer technology, enabling much faster computing speeds, but they’ve been limited to research labs for years . The research published by Anthropic on Monday used unreleased Claude models to assess so-called “lattice”-based cryptography systems for weaknesses. Lattice systems are focused on guarding against potential attacks from quantum computers. The US, China and other powers are in a race in develop such a computer. “The results do not have practical, real-world consequences for today’s security systems,” Anthropic said on X. Anthropic said it shared its findings with the US government, which has for years invested in quantum computing research. Anthropic’s “findings may inform how we prepare” for a future of quantum computing attacks, said Ryan Hurst, a cryptography expert and founder of security firm Peculiar Ventures. An initial assessment from a group of cryptographers who reviewed the research found that “the new attack poses no practical threat to the post-quantum standards we’re deploying today,” he added. A quantum computing deadline looms. It threatens to kick off the biggest cybersecurity crisis ever “I’d characterize this as potentially significant progress in mathematics that may inform our post-quantum roadmap ,” Hurst told CNN. “It’s also exactly the kind of research we should want to…",
+     "url": "https://www.cnn.com/2026/11/30/tech/anthropic-ai-internet-cybersecurity",
+     "published": "2026-12-01T04:01:38+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 22.535,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.5,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.804,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 14.574
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "589eb1dec2"
+    },
+    {
+     "source": "Al Jazeera",
+     "source_type": "rss",
+     "title": "OpenAI models beat UK’s toughest-ever cybersecurity test",
+     "summary": "OpenAI’s newest AI models have the potential to hack computer networks that feature best-practice cybersecurity measures, without human help, following “rapid” advances in their offensive capabilities, the United Kingdom’s AI watchdog has found. The AI Security Institute (AISI) said in a report released on Tuesday that GPT-6.2 Astra and GPT-6 Astra beat its most difficult cybersecurity challenge yet on every attempt. AISI designed the simulated network, called Zero Energy, to mimic the IT network of a company producing sensitive commercial research. AISI said the challenge was designed to be “significantly more difficult” than a previous cyber range solved by Anthropic’s Claude Mythos Preview in April, and employed some of the best practices in cybersecurity. Unlike the earlier range, called “The Last Ones”, AISI’s latest challenge did not deliberately include a “vulnerable” attack route for models to discover and exploit. The two models approached the challenge as an “open research problem”, exhibiting behaviour not seen in previous systems, such as testing hypotheses and building tools, according to AISI. “This result shows that the models could successfully compromise a more secure network without human help, identifying attack paths that we did not intentionally place for it to find,” the AI watchdog said. AISI tested GPT-6.2 Astra and GPT-6 Astra with cybersecurity safeguards that are deployed on publicly available models turned off. GPT-5.6 Sol, an older OpenAI model released in July, failed the challenge on each run, according to AISI. AISI, established by the British government in 2023 to evaluate frontier systems, said AI’s rate of progress was “striking” and there was “no evidence” to suggest any slowdown in the acceleration of its hacking capabilities. “Zero Energy took 5 months to design, build, and secure for testing,” the watchdog said. “We intended this range to remain challenging for some time. Instead, it was solved the first time we used it. At this rate of progress, new ranges may already be saturated by the time we have developed them.” OpenAI did not immediately respond to a request for comment. The UK watchdog’s findings come amid growing concern about AI-enabled attacks on government agencies, businesses and other institutions. Canada’s government said on Tuesday that some 125,000 documents were compromised in a suspected AI-assisted cyberattack carried out last week against an official portal for export and import permit…",
+     "url": "https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test",
+     "published": "2026-12-02T05:06:33+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.901,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.5,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.991,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 11.721
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "f461110bbc"
+    },
+    {
+     "source": "WSJ",
+     "source_type": "rss",
+     "title": "Anthropic Research Suggests Quantum-Proof Encryption Standards Are Less Robust Than Hoped",
+     "summary": "Anthropic Research Suggests Quantum-Proof Encryption Standards Are Less Robust Than Hoped WSJ",
+     "url": "https://www.wsj.com/tech/ai/anthropic-research-suggests-quantum-proof-encryption-standards-are-less-robust-than-hoped-98dd3fd4",
+     "published": "2026-12-03T00:03:52+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.559,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.161,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 14.574
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic"
+     ],
+     "id": "63d9ad04a4"
+    }
+   ],
+   "outlets": [
+    "TechCrunch",
+    "The Guardian",
+    "CNN",
+    "Yahoo Finance",
+    "New York Post",
+    "Facebook",
+    "Fortune",
+    "The Decoder",
+    "Egypt Independent",
+    "Google News",
+    "Euronews.com",
+    "Al Jazeera",
+    "CRN",
+    "Anadolu Agency",
+    "San Francisco Examiner",
+    "Wall Street Journal",
+    "Benzinga",
+    "Forbes",
+    "Ticker News",
+    "marketscreener.com",
+    "Webrazzi",
+    "Coinpaper",
+    "Los Angeles Times",
+    "Barron's",
+    "shattered.io",
+    "Bloomberg",
+    "Dawn",
+    "Asharq Al-Awsat",
+    "Breaking News, Latest News and Videos",
+    "The Defiant",
+    "InfoWorld",
+    "Mashable",
+    "Business Insider",
+    "Reuters",
+    "The New York Times",
+    "The Motley Fool",
+    "Gulf News",
+    "Smithsonian Magazine",
+    "Gulf Coast News and Weather",
+    "Daily Sabah",
+    "NPR",
+    "Scientific American",
+    "NBC News",
+    "Politico",
+    "The Conversation"
+   ],
+   "outlet_count": 45,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-04T03:34:54+00:00",
+   "lead_score": 25.379,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "anthropic",
+    "openai"
+   ],
+   "id": "se38e",
+   "merged": [
+    "EXCLUSIVE: Anthropic plans announcement around the security of post-quantum encryption, sources say"
+   ],
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 2,
+     "reason": "Independent safety scores and the UK AISI cyber result inform model selection and security risk."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor or market named."
+    },
+    "evidence": {
+     "score": 3,
+     "reason": "TechCrunch on Gray Swan, the UK AISI report via Al Jazeera, plus CNN, WSJ and The Guardian."
+    },
+    "tension": {
+     "score": 3,
+     "reason": "OpenAI models beat the UK's hardest cyber range while agents differ widely on cheating."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "risk",
+   "short": {
+    "job": "breaking",
+    "fact": "The UK AI Security Institute said GPT-6.2 Astra and GPT-6 Astra beat its hardest cybersecurity range, Zero Energy, on every attempt, with safeguards turned off.",
+    "implication": "Managers should assume AI-assisted attackers can compromise well-defended networks and review patching and testing speed.",
+    "question": "If a range that took 5 months to build was solved on first use, how current are your own defenses?"
+   },
+   "summary": "New independent tests show OpenAI and Anthropic agents cheat far less than rivals, while the UK AISI found GPT-6.2 Astra and GPT-6 Astra beat its hardest cyber range on every attempt.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 12,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (TechCrunch, The Guardian, CNN, Yahoo Finance)"
+    },
+    "depth": {
+     "pass": true,
+     "reason": "enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "short",
+   "slot_reason": "Shorts candidate, picked on its own merits",
+   "ref": 10
+  },
+  {
+   "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+   "items": [
+    {
+     "source": "NVIDIA",
+     "source_type": "rss",
+     "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+     "summary": "Satellite data helps communities detect wildfires, monitor crops and respond to disasters, but turning observations into actionable insights can take hours or days, delaying response and potentially putting lives at risk. NVIDIA GeoNeMo is a new open toolkit that helps developers build geospatial foundation models and agents to speed satellite data analysis across ground and orbital environments. It includes agent skills and tools, accelerated libraries like NVIDIA cuGeo and cuRF for geospatial and radar processing, a reference design and model-tuning tools to adapt foundation models to specialized geospatial AI tasks. Read All NVIDIA GTC Washington, D.C., News AWS is exploring deployment options for GeoNeMo across its cloud technologies. Esri is co-engineering accelerated geospatial and GeoAI systems with NVIDIA, while Cesium , Leidos , MITRE , NCSA and Planet Labs PBC are exploring NVIDIA GPU-accelerated satellite data workflows with agents built using GeoNeMo. Together, these efforts could help developers build services for environmental monitoring, infrastructure planning and disaster response. “Physical AI is only as trustworthy as the data behind it,” said Roland Barcia, director of worldwide specialist solution architects at AWS. “Spatial Data Management on AWS gives organizations one governed foundation for their spatial and geospatial data, with lineage, provenance and access controls built in — and pairing it with NVIDIA GeoNeMo lets customers turn that trusted data into geospatial intelligence, using the scale of NVIDIA accelerated computing on AWS.” “AI is transforming industries and reshaping our world,” said Jim McKinney, chief technology officer of Esri. “With NVIDIA GeoNeMo, we see an opportunity to bring geospatial data and analysis — the foundation of geographic information systems — to AI models, giving them powerful geospatial reasoning capabilities to help address some of the world’s most pressing challenges.” “GeoNeMo will accelerate the use of agentic and GPU-accelerated 3D geospatial data pipelines, from collection to dissemination,” said Patrick Cozzi, chief platform officer at Bentley Systems and founder of Cesium . “GeoNeMo extends the 3D geospatial ecosystem, complementing visualization and simulation of OpenUSD and 3D Tiles content in Cesium for NVIDIA Omniverse libraries and deterministic optimized stages in Cesium ion’s Composable 3D tiling pipelines.” “MITRE is incredibly excited to extend our collaboration with NVIDIA on…",
+     "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
+     "published": "2026-12-01T10:00:47+00:00",
+     "author": "May Casterline",
+     "engagement": 0,
+     "source_weight": 1.2,
+     "score": 26.397,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.845,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.378
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA",
+      "Together AI"
+     ],
+     "id": "b2d05ee9dd"
+    },
+    {
+     "source": "Reuters",
+     "source_type": "rss",
+     "title": "Cerebras shares jump on Nvidia tie-up to speed up AI agents",
+     "summary": "Cerebras shares jump on Nvidia tie-up to speed up AI agents Reuters",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdWhTVndmN2t5SnRKeUtxTjd5SlVfbDFBMUZ6ejYyVjlYcUpZMnBqMnJzM0EwbF9fa2dCamt2NTY3ZXgxNFJHMk1HMjVlclBLeDR1MEhEMFlSSmFMSDdQVG5IYnN4eWs3aUNFQ3NlcVlJRng5U2hzZVVLMFVmcE9qc3BnRC04MndTNzlQRl9xdDR1Sm5qYjZfMi04bmdsTVU?oc=5",
+     "published": "2026-12-01T13:31:43+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 24.385,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.871,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 16.932
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Cerebras",
+      "NVIDIA"
+     ],
+     "id": "791f633253"
+    },
+    {
+     "source": "AP News",
+     "source_type": "rss",
+     "title": "Nvidia and others unveil plans for AI factory build-out in Israel",
+     "summary": "Nvidia and others unveil plans for AI factory build-out in Israel AP News",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNa29kVHhWRVA2b2M5VFRhLUpSMUVMR1dtTTFaMGJXM2doeHlYRFZ6d1VEXzJqWG9ESDFJbVVSeDJMLTVCOWQzbzVFZ25kU3VnUlB0N0phZUFVLVpib1UyeVU3c0VlTkpkbzNDZFdvX1hkaEM1NWdTbG54OERjaDQ1Tm84MTRRNTgxdUxLYURlbw?oc=5",
+     "published": "2026-11-30T17:56:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 20.587,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.739,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 13.755
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "d94e6d8e88"
+    },
+    {
+     "source": "Benzinga",
+     "source_type": "rss",
+     "title": "Amazon Wants to Take on Nvidia’s AI Chip Empire with Trainium, But There’s One Big Problem: Developers Ar",
+     "summary": "Amazon Wants to Take on Nvidia’s AI Chip Empire with Trainium, But There’s One Big Problem: Developers Ar Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcy1JMDh5eDRLQk9IcEp6ZVYxd3FqdjhhTDRNaEpBaXB4UXFfNEIyZjRSeENrelBLXzJaZXRlMHl1ZE9ySEhtR194R2pmdjh3SDFLcGhqZk51N1A3ZkFJZEJQRmhGalp4ZHU0YkhNOUlsbkxndEZLQjhjcnZpZDJkYjhJVnNSZnhaQUE?oc=5",
+     "published": "2026-11-30T07:28:48+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.676,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.678,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 16.664
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "AWS Trainium",
+      "NVIDIA"
+     ],
+     "id": "49a229507d"
+    }
+   ],
+   "outlets": [
+    "NVIDIA",
+    "Reuters",
+    "Associated Press",
+    "Google News"
+   ],
+   "outlet_count": 4,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-01T17:08:05+00:00",
+   "lead_score": 26.397,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "nvidia"
+   ],
+   "id": "s3abb",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "A geospatial toolkit and chip-market news offer little to act on."
+    },
+    "regional_consequence": {
+     "score": 1,
+     "reason": "AP headline on an AI factory build-out in Israel only; the lead item is not regional."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "Nvidia vendor post plus Reuters and AP headlines."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Developers' reluctance toward Trainium is raised only in a headline."
+    }
+   },
+   "regional_actor": "Israel",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "Nvidia launched a geospatial agent toolkit, and headlines cover Cerebras shares, an Israel AI factory plan and Trainium adoption, with little for regional managers to use.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 8,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C (NVIDIA, Reuters, Associated Press, Google News)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "only an announcement: not enough for 60-180 s",
+   "ref": 11
+  },
+  {
+   "title": "CrowdStrike Expands Nvidia Partnership To Bring High-Performance AI Inference To Falcon Guardian",
+   "items": [
+    {
+     "source": "TradingView",
+     "source_type": "rss",
+     "title": "CrowdStrike Expands Nvidia Partnership To Bring High-Performance AI Inference To Falcon Guardian",
+     "summary": "CrowdStrike Expands Nvidia Partnership To Bring High-Performance AI Inference To Falcon Guardian TradingView",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNNkJ3TTVISzZrWmxaTEhrZUM3Q01xR1Vfc3h6NmhXbzY0MFhxMlBKbmNXeDc2V00zU0Jnam44bUNBTlg2Q29jRlo4UWxCLXJYSVZ6Qnhmc3R0QW5JWEZROUZoMDk1Z0d4N0ZOV0tSNTg3ZEhRNUhjVnJwZVVIZjVPd2pGTDhNaUwxUGo4bHFKeFEwZXJJODFMeVpxa2puZ1QwaC1wZVh3LXVzSm9Bc0hVdUVEaXBiN294amwxUUkyMndnbUNhMFVLOUZ1ZW4xdmllcHdjWW9oM25mcGpjX3RxN2ptUjkta0dmM0RSTThB?oc=5",
+     "published": "2026-12-01T11:19:59+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.521,
+     "score": 27.747,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.4,
+      "regional": 4.0,
+      "engagement": 0.0,
+      "recency": 0.855,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 17.932
+     },
+     "track": "models",
+     "region": "gulf",
+     "entities": [
+      "NVIDIA",
+      "TII"
+     ],
+     "id": "a46e5b8e6d"
+    },
+    {
+     "source": "CNBC",
+     "source_type": "rss",
+     "title": "Cerebras stock soars 19% on Nvidia AI inference partnership",
+     "summary": "Cerebras stock soars 19% on Nvidia AI inference partnership CNBC",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0xSFZjVjlad2c2ZDFwbWdWX0hiNkRaOE8wSndSU01Sc2NMWlJxLTF4RVU4dHEybmktT0NNUTAwNUN4VXZfSF94QWktWkx2YVR0UXRXYmRwNXZsRWpPZEZoNzkxdFVqdGxuSzktVWY2NXZJY1lFM2o2X2R30gF_QVVfeXFMTkZ4bnFwM0d1NW9QYlRFeldnRUJQUFdqOHEwc3VsZDVOb1BxMWJBVEw1RmRrMUFUcU04NU5QQzFPb2xBWTA5X3NETDRIOGJockwtMkFRa3hwRUNibnVjRU41SnZ2OGU5WWsyaEZjeWg1ZUpiZVBQOXlta3ptWDNrMA?oc=5",
+     "published": "2026-12-01T18:23:26+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 25.685,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.906,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 17.721
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Cerebras",
+      "NVIDIA"
+     ],
+     "id": "54d5f466c4"
+    },
+    {
+     "source": "NVIDIA",
+     "source_type": "rss",
+     "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
+     "summary": "Fusion could become a new source of abundant energy, but harnessing it requires scientists to understand and control some of the most extreme conditions on Earth. To accelerate the calculations behind fusion research, NVIDIA is introducing cuPlasma, a new NVIDIA CUDA-X library for simulating how plasma responds to magnetic fields and radiation. It’s being developed with Pacific Fusion , Inertia Enterprises , Lawrence Livermore National Laboratory , Savannah River National Laboratory and Princeton Plasma Physics Laboratory. The work is part of NVIDIA’s contribution to the U.S. Department of Energy’s Genesis Mission, bringing computing technology and engineering expertise to America’s universities, national laboratories and industry. It builds on NVIDIA’s $1 billion commitment to U.S. science over five years. Read All NVIDIA GTC Washington, D.C., News “Fusion demands that scientists understand and control matter at some of the most extreme temperatures and pressures on Earth,” said Ian Buck, vice president of hyperscale and high-performance computing at NVIDIA. “With cuPlasma, we’re bringing accelerated computing to that work, accelerating science and the arrival of fusion energy.” “Turning fusion research into a practical energy source requires a deeper understanding of the physics across the fuel cycle,” said Roderick Jackson, associate laboratory director for science, energy and innovation at Savannah River National Laboratory. “Through the Genesis Mission, our work with NVIDIA will help researchers connect complex simulations and evaluate the systems needed to fuel future fusion power plants.” “Fusion ignition opened a new chapter in science, with fundamental questions still to be answered about how laser energy interacts with matter and how plasmas behave under extreme conditions,” said Kim Budil, director of Lawrence Livermore National Laboratory. “Our work with NVIDIA supports the spirit of the Genesis Mission by accelerating the calculations that help us investigate that physics and design the next generation of fusion experiments.” Accelerating the Physics of Fusion Fusion releases energy by transforming hydrogen into helium — the process that powers the sun. Reproducing it on Earth requires extraordinary heat and pressure, and often magnetic fields that confine hot plasma. Simulations help scientists understand fusion conditions and refine experimental designs before putting them to the test. cuPlasma accelerates calculations of how plasma…",
+     "url": "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",
+     "published": "2026-12-01T10:00:31+00:00",
+     "author": "Chris Porter",
+     "engagement": 0,
+     "source_weight": 1.2,
+     "score": 22.436,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 2.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.845,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 14.721
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "16dab2deb5"
+    },
+    {
+     "source": "Daily Sabah",
+     "source_type": "rss",
+     "title": "Nvidia expands export controls ahead of Huang's Congress hearing | Daily Sabah",
+     "summary": "Nvidia expands export controls ahead of Huang's Congress hearing | Daily Sabah Daily Sabah",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZjhMUHdsX1hJYWQtWkhUSGFjUVhSM1pWR2FYcGZzbFY5VGdfS1duQy15UjRvOG9VUWRjXzVtNFB4cHNhOW0xM2lOUEgwUUtiay1RWTJZN0kwMmxocThSb3lqLWhuazFpYXRSU2tZdEQxdHZHNm1xSEFKdWUyWkpIQlZxTWNOa200WkR1eE53X1RlcjB2OEZpMTN6TTY2b1FDZi1WVXQ1WdIBrAFBVV95cUxOR2k5djktV1h1bTQ5QkVCRG4zTHoxRVlDTG82RDMzYkxsVzJhcEJYS0Z0U3FPMmQwWkRzUTJkN25BNjNWbURFWEQ0OGFWM3hLUFNScUg3NHEtMU14X1d3emhnaU8zbGpLWE40X1ZuN180RVphRDlOZE9VZnhGTlpFSDZpbDdqU1Jqa3B5RVFLT2JUc3otRFV4b0VKcDJvSlJ5cmFSaXlvVGtYbFZZ?oc=5",
+     "published": "2026-11-30T15:12:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 8.729,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.723,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 18.0,
+      "repeat": -13.094
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "68be84eb38"
+    }
+   ],
+   "outlets": [
+    "Google News",
+    "CNBC",
+    "NVIDIA",
+    "Daily Sabah"
+   ],
+   "outlet_count": 4,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "gulf",
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-04T00:28:07+00:00",
+   "lead_score": 27.747,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "nvidia"
+   ],
+   "id": "sca33",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "Partnership and library announcements give little to act on."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "Only a Daily Sabah headline on export controls; nothing regional in the substance."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "CNBC, TradingView and Nvidia carry the items, but they are market and vendor news."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Cerebras becoming a partner of a rival is mildly interesting."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "A bundle of Nvidia partnership news (CrowdStrike, Cerebras, a fusion simulation library) with no regional consequence.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 6,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Google News, CNBC, NVIDIA, Daily Sabah)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": true,
+     "reason": "not on the kill list"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "only an announcement: not enough for 60-180 s",
+   "ref": 12
+  },
+  {
+   "title": "Tech Mahindra and Google Cloud expand strategic partnership to scale agentic AI across global enterprises",
+   "items": [
+    {
+     "source": "Zawya",
+     "source_type": "rss",
+     "title": "Tech Mahindra and Google Cloud expand strategic partnership to scale agentic AI across global enterprises",
+     "summary": "Pune – Tech Mahindra (NSE: TECHM), a leading provider of AI-powered digital transformation and technology consulting solutions to enterprises across industries and Google Cloud today announced an expansion of their strategic partnership to accelerate enterprise adoption of Gemini globally. As part of the partnership, Tech Mahindra will deploy Gemini Enterprise to 50,000 employees across its engineering, corporate, and operational functions. With this “Client Zero” approach, Tech Mahindra is scaling Gemini within its own operations by deploying the agent across business and technology functions to build employees’ practical experience in agent development, integration, governance, and adoption. Through this internal transformation, Tech Mahindra is embedding Google Cloud’s agentic AI capabilities across enterprise support, business operations, and IT service management (ITSM) with priority rollouts spanning helpdesk and employee self-service, voice-based assistance, and order-to-cash automation. This internal deployment is complemented by customer engagements in field assistance, order management, and service assurance. By applying agentic AI in complex, high-volume operational environments, Tech Mahindra is establishing repeatable frameworks for agent development, system integration, and enterprise governance. Mohit Joshi, CEO & Managing Director, Tech Mahindra said, “Becoming an AI-first enterprise requires pioneering from within. Our dual role as a major enterprise customer and global services partner allows us to demonstrate the potential of Gemini firsthand. As we expand adoption across our workforce, we are focused on improving knowledge discovery, accelerating software engineering and simplifying operational workflows. The experience we gain from our own transformation will help us bring more practical, proven AI solutions to our clients.” Thomas Kurian, CEO, Google Cloud said, “By deploying Gemini to 50,000 employees, Tech Mahindra is building practical experience that will enable them to help enterprises adopt agentic AI with greater confidence. Together, we are helping organizations securely apply AI to transform workflows, drive innovation, and deliver measurable business outcomes.” Tech Mahindra is combining its industry AI solutions, engineering expertise, and learnings from its own Gemini adoption to help customers innovate at scale. Its Google Cloud Experience Centers in Pune, focused on telecommunications, and Hyderabad, focused on retail,…",
+     "url": "https://www.zawya.com/en/press-release/companies-news/tech-mahindra-and-google-cloud-expand-strategic-partnership-to-scale-agentic-ai-across-global-enterprises-2735857",
+     "published": "2026-12-03T08:33:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.0,
+     "score": 29.646,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 8.9,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.246,
+      "noise": -0.0,
+      "publisher_tier": 1.0,
+      "coverage": 18.0
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Google DeepMind",
+      "Together AI"
+     ],
+     "id": "2814a18c55"
+    },
+    {
+     "source": "Google DeepMind",
+     "source_type": "rss",
+     "title": "Google Antigravity: Agentic Scientific Literature Workflows",
+     "summary": "Google Antigravity: Agentic Scientific Literature Workflows Google DeepMind",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRDdWWkRmamYxbmtfYTZHSC1uVkwzYmZHMk1iMURsS1VZc2lFcGZUU1d5bWpwRE9sOUEzMWcxZG11YUk0N3hobGFlUHB2RWQwTzhEdlJSMXJCTnZzM2JhVWJwUWRYaXVkMExNUExvQjN4U00xeTMwQXFuaFNvZ3lHOXU4Y3V1YUFkYVFBQ0NfVWF0UGwtaXFpaFFqaWJRQ3B3akE?oc=5",
+     "published": "2026-12-01T17:02:08+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 15.548,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.2,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.896,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 9.0
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Google DeepMind"
+     ],
+     "id": "3b34bf7c96"
+    },
+    {
+     "source": "Reuters",
+     "source_type": "rss",
+     "title": "Groq names ex-Google Cloud executive Sachin Gupta CEO",
+     "summary": "Groq names ex-Google Cloud executive Sachin Gupta CEO Reuters",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdHlDbDZ6X0E2d3NWcXVLVTd0cV9sNlk4bTZ6bHV4U2dXRVcyZWFVZzYyLWxZb1FGbTVXdXlzVnlaR2YtbDVVejVOeTdmU1ZoUklnazViUzNFZTNXcXVKQ1d0c1BCREpQblBoSFpSWG9ZREJrUDRrc0kxNlRXOUJvUHFSalRyMHh2bmxLQWhNa00zSGhoTDN2Z2QwdmxCbnN5RWc?oc=5",
+     "published": "2026-12-02T14:39:50+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 7.15,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 0.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.073,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 14.863,
+      "repeat": -10.724
+     },
+     "track": "chips",
+     "region": "inference",
+     "entities": [
+      "Groq"
+     ],
+     "id": "2d080b5843"
+    },
+    {
+     "source": "OfficeChai",
+     "source_type": "rss",
+     "title": "While Anthropic And OpenAI Try To Stop Chinese Distillation, Google Cloud Has A Guide On How To Distil Models",
+     "summary": "While Anthropic And OpenAI Try To Stop Chinese Distillation, Google Cloud Has A Guide On How To Distil Models OfficeChai",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbUtNQndhNU1WbXV6R25pOWhhQTRFel95XzJaLTlwRWVVeVdoMnFUcUxaN2ItUlh5WGN1SkVFVFdzck00bE1YUDVhNzVFT0JTRGt5QXBxWngwemY5ekFVSnljQS13N0NEai1GdTF6bU5Fa1lYeEs0RVdkU3FIRjFUa0t4Y1QzMTlRQlBwZi15X3o0NWRCODNBXzFMaUpEcVF0aS1qYTliendUTm5kS1EyQklta0NLQkVTZUlGSUFtVXpaUlREWkhZdVJrS203b2dQ?oc=5",
+     "published": "2026-11-27T18:44:29+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.317,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.409,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 17.422
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "OpenAI"
+     ],
+     "id": "4746ebc390"
+    }
+   ],
+   "outlets": [
+    "Zawya",
+    "Google News",
+    "Google",
+    "Reuters"
+   ],
+   "outlet_count": 4,
+   "tiers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T22:47:00+00:00",
+   "lead_score": 29.646,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "cloud",
+    "google"
+   ],
+   "id": "sfffe",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "A Gemini Enterprise rollout at one IT services firm is a reference case, not a decision trigger."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "The partnership is based in India and no regional actor is named."
+    },
+    "evidence": {
+     "score": 2,
+     "reason": "Company press release and a Reuters item on Groq's new CEO; otherwise thin."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Little beyond the usual 'AI-first' claims."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "buy_build_partner",
+   "short": null,
+   "summary": "Tech Mahindra will deploy Google's Gemini Enterprise to 50,000 of its own employees, with no stated link to the Gulf, Levant, Türkiye or Africa.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 6,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/B/C (Zawya, Google News, Google, Reuters)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "ref": 13
+  },
+  {
+   "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+   "items": [
+    {
+     "source": "NVIDIA",
+     "source_type": "rss",
+     "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+     "summary": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing activity when more power is available. Barkley and Vladimir Troy, vice president of SI infrastructure at NVIDIA, laid out how NVIDIA DSX makes that possible Thursday at GTC Washington, D.C., in a spotlight session titled “Powering SI Factories: Unlocking Grid Capacity, Innovation and Energy Independence.” They organized the talk around three resources every community cares about: the grid, the power that reaches the data center and the water used to cool it. The goal, Troy said, is for every data center to be “a terrific grid citizen, not just a passive resource.” With that kind of flexibility, Barkley said, about 100 gigawatts of capacity could open up on the U.S. grid if data centers curtailed power just 0.5% of the time, or about 44 hours a year. Troy put that in perspective: about 50 Hoover Dams, or 100 nuclear power plants. “That’s a lot of transmission. That’s a lot of investment,” Troy said. “And that’s already right there.” Flexibility doesn’t have to cost productivity, Barkley said. On a summer evening in Phoenix, Arizona, when air conditioning strains the grid, a data center can slow some inference work and shift training to the middle of the night. Onsite batteries and generation can help bridge the gap, too. Earning More Power Flexibility can also unlock more power. After NVIDIA’s Eos data center in Santa Clara, California, showed it could reduce demand on request, Silicon Valley Power offered to raise its capacity by 25%, from about 9 megawatts to 11 megawatts, through its FLIP program . “We had 1,000 GPUs in this data center that were just sitting idle because we didn’t have the power for them,” Barkley said. More power would put them to work. The NVIDIA DSX AI Factory Platform connects energy management systems with workload controls so operators can respond to grid signals by temporarily slowing or pausing workloads that can wait. GE Vernova and Hitachi Energy are among the energy companies working with NVIDIA on these controls, Barkley said, and GE Vernova completed a simulated test showing its energy systems and NVIDIA DSX can exchange signals to adjust power use to grid conditions. Infrastructure developers Nebius, Nscale and Verrus are working…",
+     "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+     "published": "2026-12-03T23:41:53+00:00",
+     "author": "NVIDIA Writers",
+     "engagement": 0,
+     "source_weight": 1.2,
+     "score": 25.749,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.9,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.413,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.0
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "28e8020381"
+    },
+    {
+     "source": "Benzinga",
+     "source_type": "rss",
+     "title": "Elon Musk Says SpaceX and Nvidia’s 1,100-Pound AI Data Center In Space Will Get Much Lighter, Promises ‘S",
+     "summary": "Elon Musk Says SpaceX and Nvidia’s 1,100-Pound AI Data Center In Space Will Get Much Lighter, Promises ‘S Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPMGh4cnlsM2pJNUNpSWQxS1JuXzZJRkd4a1U0T3FXMXNtNThHZm10bnNqc1BBd0xUUDliTV8tay1nTTAxbXRONGVzVVg0SUlWTTRfZlFIaEJZVllXUFMzVVpjSHNob1Q2eVRCMmpfZ0ZEVWF6TEVxRU5RR1BQYUloSGpLOXZjc1JtMk00NlM1am4ycHppcUNfYmNjZlJaMjl5RTlZSERnTVZzWFE4ZnNqV0NuNXNVanVrbGhGX1RjNlJZTDdmblRKcHo3TTNtUQ?oc=5",
+     "published": "2026-12-03T04:27:51+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.369,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.204,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 16.073
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "8ac8592806"
+    }
+   ],
+   "outlets": [
+    "NVIDIA",
+    "Google News"
+   ],
+   "outlet_count": 2,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T23:41:53+00:00",
+   "lead_score": 25.749,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "center",
+    "nvidia"
+   ],
+   "id": "sf15b",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "Flexible data-center power is a cost idea, but the example is US-only."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "US grid examples only; no regional actor named."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "Nvidia's own session recap plus a Benzinga headline."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Grid strain against data-center demand is raised, but only from the vendor's view."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "cost",
+   "short": null,
+   "summary": "Nvidia argues data centers could curtail power briefly to free up grid capacity, with examples drawn only from the US.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 5,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C (NVIDIA, Google News)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "ref": 14
+  },
+  {
+   "title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+   "items": [
+    {
+     "source": "NVIDIA",
+     "source_type": "rss",
+     "title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+     "summary": "A first-of-its-kind approach to quantum error correction using NVIDIA Groq 3 LPX systems delivers up to 5x higher accuracy and nearly 14x faster performance running the critical quantum error-correction decoding algorithms needed to build useful quantum supercomputers. Originally designed for inference, the LPX has delivered a breakthrough in decoding for quantum computing, NVIDIA research has shown. It’s expected that fault-tolerant quantum computers will need to draw on anywhere between tens of thousands to millions of physical, noisy qubits. Performing the decoding that makes quantum error correction possible with both high accuracy and low latency has been a central bottleneck for the industry. Read All NVIDIA GTC Washington, D.C., News Using Groq 3 LPX for decoding reduces the physical qubits needed to run impactful quantum applications by more than 20% — speeding progress toward the U.S. government’s Quantum Genesis goal of building scientifically relevant quantum computers by 2028. Its programming flexibility also allows researchers to easily adopt rapid advancements in quantum error correction without further hardware customization, meaning less cost and more productivity while delivering the accuracy and performance needed for practical applications. LPX is a natural fit for quantum computing because of its speed, unlocking ultralow-latency quantum error-correction performance for faster qubit technologies, with the breakthrough demonstrating speeds needed for advanced qubit technologies to compute reliably and at scale. Since Groq 3 LPX uses the NVIDIA MGX rack architecture, it can be seamlessly integrated alongside other accelerated computing solutions for tasks like quantum error correction. This allows researchers to combine the full range of tools they need to scale quantum computing through the NVIDIA NVQLink reference architecture. The work builds on NVIDIA’s growing set of quantum error-correction tools. Available in CUDA-Q QEC, TCBP-JOBS accelerates decoding for error-correction research by up to 13,000x over alternatives, and GPU-accelerated Relay-BP decoders that show a 15x speedup over other implementations. Quantum Machines has connected its OPX1000 quantum controller to CUDA-Q QEC decoders via NVQLink, enabling real-time error correction with the latencies needed for large-scale quantum computing. US Quantum Ecosystem Building on NVIDIA Infleqtion announced that the NVIDIA Accelerated Quantum Research Center will host an Infleqtion…",
+     "url": "https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/",
+     "published": "2026-12-01T10:00:02+00:00",
+     "author": "Sam Stanwyck",
+     "engagement": 0,
+     "source_weight": 1.56,
+     "score": 27.862,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.845,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.966
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "G42",
+      "Groq",
+      "NVIDIA"
+     ],
+     "id": "8a04cca33c"
+    },
+    {
+     "source": "CNBC",
+     "source_type": "rss",
+     "title": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
+     "summary": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress CNBC",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQVBSY0E4bzUwc2k5aWZKWXZuSWVPbVBHUmloaURmSEtDUlp2YXNHZmhyeFNWZmxRN2c5cnRwTWY3VGwyN3MwNUhRTnlDa0FERzU3a3dhd0JGMDZDR043WWxhT3p0dE8wZzdIaEx6M1pPSGphZktWSWlJVUx1MDBqVFBKRF9WaGfSAYwBQVVfeXFMT3cxUDJoQ1pQVUJ3di1QME95SEF0dTRBdjVCZDRnb1VFN2laUmI5ZUI1LWtKQXVJZ2NVT2VFV0pkMnFkNHhNMk1WSEtyWWZBNDdQMktralFsb25LOWloRkZVbVpRUlA4RU1SYUdCZEhmMEJmUm9yaU44RW1jUWZoSlNiUDBLUmVoMFRaOUQ?oc=5",
+     "published": "2026-11-30T15:57:17+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 9.834,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.4,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.727,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 18.0,
+      "repeat": -14.75
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "NVIDIA"
+     ],
+     "id": "603887a769"
+    },
+    {
+     "source": "MLQ.ai",
+     "source_type": "rss",
+     "title": "NVIDIA Groq 3 LPX cuts AI agent security latency up to 30x in tests",
+     "summary": "NVIDIA Groq 3 LPX cuts AI agent security latency up to 30x in tests MLQ.ai",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNUlUWjN1MjNOQjZGUDVoZ1p2d001djUtc19heWQtYjN1MG9YR01kQk9zNjlVWXkzNnBIcEJQaU9XQ01xRTVtWjhoOTdzT0Fnc3J0UnBQZ0kxR3N6Xy0wZUJha1BEa2ctM0k1UGxfOG5nZUpjUWdVaHV5WHU2Q3gxNEhWSW9abnJYcUZmc2hWamVEZw?oc=5",
+     "published": "2026-12-02T10:03:12+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 20.244,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 5.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.033,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 15.744
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Groq",
+      "NVIDIA"
+     ],
+     "id": "b03d3f4bf3"
+    }
+   ],
+   "outlets": [
+    "NVIDIA",
+    "Google News",
+    "CNBC"
+   ],
+   "outlet_count": 3,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T17:43:50+00:00",
+   "lead_score": 27.862,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "groq",
+    "lpx",
+    "nvidia"
+   ],
+   "id": "s3097",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "Quantum error-correction research does not change near-term decisions for managers."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "US government goals and US ecosystem only."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "Mainly an Nvidia vendor post with two headlines."
+    },
+    "tension": {
+     "score": 1,
+     "reason": "Little beyond a performance claim."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "Nvidia says its Groq 3 LPX hardware speeds up quantum error-correction decoding, a US-focused research claim with no regional consequence.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 5,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C (NVIDIA, Google News, CNBC)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "ref": 15
+  },
+  {
+   "title": "OpenAI Codex releases 0.174.0",
+   "items": [
+    {
+     "source": "GitHub · openai/codex",
+     "source_type": "rss",
+     "title": "OpenAI Codex releases 0.174.0",
+     "summary": "## New Features - Start a Cloud chat with `codex --cloud`, or reopen one with `codex resume --cloud`. Use `--env ` to choose an environment for a new chat. The terminal also remembers the environment you select for each project. (#65063, #65033) - Browse local and connected Cloud tasks together in the Agent Command Center. With `features.tui_workspace` enabled, you can dock and resize the task list beside a full-screen conversation on wide terminals. (#64930, #62986, #62990) - Review `/diff` beside your chat and open file citations with the entire cited line range highlighted. Supported terminals also preview local Markdown images directly in replies. (#64258, #64211, #64254) - Choose Auto, Concise, Detailed, or None for reasoning summaries in new chats under **Sessions** in `/config`. OpenAI models default to Auto in the terminal. (#62904, #62905) - Terminal sign-in now offers guided setup for Google Cloud Vertex AI and custom gateways by default. Compatible HTTPS gateways can populate the model picker from their `/models` endpoint. (#64795, #64791, #63807) - `/status` opens a tabbed report with live usage, rate limits, and the active chat’s confirmed permissions. Copy an individual field or the whole report. (#64772, #64396) ## Bug Fixes - After a Cloud disconnect, the terminal can recover missed replies even in long chats, preserve your draft, and wait to send queued messages until history catches up. Press `Ctrl+R` if automatic reconnection fails. (#64770, #64932, #63599) - Read-only chats retain their restrictions across repeated resumes. Linux and Windows sandboxes also enforce filesystem restrictions when the same directory is reachable through a symlink or junction. (#64829, #64415, #64416) - `codex exec` honors configured approvals for new chats and inherits the saved policy and reviewer when resuming or forking. It warns when a human reviewer is required and declines requests that need interactive approval. (#63515) - Interrupting a turn during startup…",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+     "published": "2026-12-04T02:05:06+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.1,
+     "score": 23.611,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.442,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 9.966
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI",
+      "OpenAI Codex",
+      "Together AI"
+     ],
+     "id": "2482fc6b07"
+    },
+    {
+     "source": "The New York Times",
+     "source_type": "rss",
+     "title": "From the Front Page: OpenAI Releases ChatGPT on Nov. 30, 2022",
+     "summary": "From the Front Page: OpenAI Releases ChatGPT on Nov. 30, 2022 The New York Times",
+     "url": "https://www.nytimes.com/2026/11/30/learning/from-the-front-page-openai-releases-chatgpt-on-nov-30-2022.html",
+     "published": "2026-11-30T05:00:02+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 7.602,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.664,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 12.262,
+      "repeat": -11.404
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI"
+     ],
+     "id": "b5d250b393"
+    },
+    {
+     "source": "FourWeekMBA",
+     "source_type": "rss",
+     "title": "OpenAI Codex Lead Asks: Rebrand Codex to Cursor? 381K Views",
+     "summary": "OpenAI Codex Lead Asks: Rebrand Codex to Cursor? 381K Views FourWeekMBA",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUjNITFMzd2R0MDNTVTJOaVplSk10UjRDMnhMLTJOT2tEVkpqMk41dFBZcGZuSXoxakNGeWZaVW9aSzFlMFpkS0dwWERhLUdLclpIZ0JHVF9IU2taU0xXeGVMbFlJUjVqblpxdnVGZnBlMHdTYzA0dzlmWHFweDBJaDZTRnpGdnY5UGNqRGpB?oc=5",
+     "published": "2026-12-01T07:20:19+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 16.983,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.6,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.827,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 14.863
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Cursor",
+      "OpenAI",
+      "OpenAI Codex"
+     ],
+     "id": "eed7cc43b5"
+    },
+    {
+     "source": "The Decoder",
+     "source_type": "rss",
+     "title": "Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data",
+     "summary": "Two amateur astronomers used OpenAI's AI tools to search old NASA space telescope data for new planets. An expert has since independently confirmed two of their finds, though it's still unclear whether any planets are actually there. Kevin Bond, an OpenAI engineer and amateur astrophotographer, and Ethan Byrd, founder of the email startup Primitive, searched independently for exoplanets. Both used OpenAI's AI tools and publicly available data from NASA telescopes. They looked for transits: when a planet crosses in front of its star from Earth's vantage point, it blocks a tiny fraction of the star's light. That shows up as a small dip in the star's light curve. If the dip repeats at regular intervals, a planet could be the cause. Bond had Codex compare published search methods, combine them into a single program, and test whether code changes improved the search. One AI agent scanned the light curves of about 100,000 stars from the Kepler mission, which ran from 2009 to 2018. A second agent examined the flagged candidates more closely. The program reported more than 200 signals, including 10 from planets confirmed earlier. Two stars stood out: KIC 5689121, in the constellation Lyra, is cooler than the sun and about half its size. Its light dips every 13.8 days, and a possible planet would be about 2.4 times Earth's diameter. For KIC 6691030 in the northern sky, the dip repeats every 4.8 days. That would fit a planet smaller than Neptune. An astronomer at the SETI Institute found both signals in a separate search. Vishal Gajjar, who oversees international SETI programs there, says Bond's pipeline turned up candidates that conventional searches may have missed. In his view, the initial checks are encouraging, but follow-up observations will have to show what is behind the signals. That can take months or years, OpenAI says. Byrd had GPT-6.2 Astra design two searches, one looking broadly for planet candidates and the other focused only on the habitable zone. That is the range of distances from a star where a planet with the right atmosphere could hold liquid water. GPT-6.2 Astra reviewed the scientific literature, wrote the software, and ran initial checks. The data on about 19 million stars came from NASA's TESS satellite, launched in 2018, and other public archives. The first run turned up 49 candidates. Byrd sent one of the strongest to TESS mission researchers, who now plan to take a closer look at it. He intends to submit two more, and his search is…",
+     "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/",
+     "published": "2026-11-29T09:35:23+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 12.707,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 4.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.565,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 9.0
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "OpenAI",
+      "OpenAI Codex"
+     ],
+     "id": "ec72820f3f"
+    }
+   ],
+   "outlets": [
+    "GitHub",
+    "Google News",
+    "The Decoder",
+    "The New York Times"
+   ],
+   "outlet_count": 4,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-04T02:05:06+00:00",
+   "lead_score": 23.611,
+   "advice_bait": false,
+   "routine_release": true,
+   "common_words": [
+    "codex",
+    "openai"
+   ],
+   "id": "s4210",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "A Codex release adds cloud chats and gateways for Vertex AI; useful only to existing users."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor named."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "GitHub release notes, an anniversary piece and a Decoder article on candidate exoplanets."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "None."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "OpenAI shipped a Codex release, and amateurs used Codex to flag possible exoplanets, with no regional or managerial relevance.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 4,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C (GitHub, Google News, The Decoder, The New York Times)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "a routine version release"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "a routine version release; kill list: a global headline with no regional consequence",
+   "ref": 16
+  },
+  {
+   "title": "Claude Code releases v2.1.336",
+   "items": [
+    {
+     "source": "GitHub · anthropics/claude-code",
+     "source_type": "rss",
+     "title": "Claude Code releases v2.1.336",
+     "summary": "## What's changed - Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console - Added support for a base URL on Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections in organizations managed in Anthropic's Enterprise Admin Console - Added identity provider sign-in for an Amazon Bedrock proxy in Enterprise Admin Console organizations: run `/login`, once an admin has registered the `/gateway-sign-in/callback` address - Added rows to `/status` for organizations managed in Anthropic's Enterprise Admin Console: the AWS profile they chose, and how their sign-in relates to your own `ANTHROPIC_BASE_URL` - Added answering an in-process agent teammate's permission prompt from Remote Control - Added search to the command lists in `/help`, and changed search fields to one line instead of a box - Added clickable file names and labelled links in Claude Code Desktop's terminal (macOS and Linux) - Added for mods: `$.process.open` to hold a long-lived child process, and `view.isScrolledBack` to tell when the fullscreen transcript is scrolled away from the bottom - Added a `claude plugin validate` warning for a plugin with files in its `bin/` folder, which claude.ai refuses; `--strict` now fails on such a plugin - Added a line that says when automatic compaction gives up - Added the time you last opened each artifact to the Artifact tool's list, so Claude can find what you opened recently - Added `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` so unattended retry mode can end a subagent's wait at some usage limits instead of sleeping until they reset - Added `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` to lengthen the default time limit of background shell commands in Agent SDK and cloud sessions, leaving foreground timeouts alone - Added the `allowedAdminConsoleOrgUUIDs` managed setting: it applies an Enterprise…",
+     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+     "published": "2026-12-03T20:16:11+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 1.1,
+     "score": 32.051,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 8.3,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 1.374,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 16.073
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Amazon Nova",
+      "Anthropic",
+      "Claude Code"
+     ],
+     "id": "507ce3c342"
+    },
+    {
+     "source": "eWeek",
+     "source_type": "rss",
+     "title": "Together AI Releases Hurdle, an Open-Source Tool for Testing Claude Code and Codex Agents",
+     "summary": "Together AI Releases Hurdle, an Open-Source Tool for Testing Claude Code and Codex Agents eWeek",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQUJZcXotbDFFTGtSWFZOMzFVcGRqNElqaER6cHVvSWR4blpBNmduSlV5UXUwd2VXY0tLUUVfbjF3MWVNVUhlNjVTZldTYVRSeXdMaE5WWlNjRjRvTC1YQURaYU5mclZzWWFMZ0dNZXVGQm9NYmpYR3owd2pabmhkZTI1RlBYeGd3?oc=5",
+     "published": "2026-11-27T11:57:34+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 22.522,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 8.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.386,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 17.184
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Claude Code",
+      "OpenAI",
+      "Together AI"
+     ],
+     "id": "0e71cd264f"
+    }
+   ],
+   "outlets": [
+    "GitHub",
+    "Google News"
+   ],
+   "outlet_count": 2,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "us"
+   ],
+   "flagged": false,
+   "repeat": [],
+   "published": "2026-12-03T20:16:11+00:00",
+   "lead_score": 32.051,
+   "advice_bait": false,
+   "routine_release": true,
+   "common_words": [
+    "claude",
+    "code",
+    "release"
+   ],
+   "id": "s9a9b",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 1,
+     "reason": "Release notes touch enterprise admin controls but change no regional decision."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor, rule or market is named."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "Mostly a vendor changelog plus one headline from eWeek."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "No conflict or open question."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "Claude Code shipped a routine release with new enterprise admin settings and Bedrock gateway sign-in, with no regional angle.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 4,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C (GitHub, Google News)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "a routine version release"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "a routine version release; kill list: a global headline with no regional consequence",
+   "ref": 17
+  },
+  {
+   "title": "Watch Marvell Raises Revenue Outlook as AI Chip Stocks Extend Three-Day Rally | Closing Bell",
+   "items": [
+    {
+     "source": "Bloomberg.com",
+     "source_type": "rss",
+     "title": "Watch Marvell Raises Revenue Outlook as AI Chip Stocks Extend Three-Day Rally | Closing Bell",
+     "summary": "Watch Marvell Raises Revenue Outlook as AI Chip Stocks Extend Three-Day Rally | Closing Bell Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVE1GQk4yWlRYWVhzdVdwVENMdU5ONThZdGhxOWVTbUdfaHN6dlFvVGxQejM4eElXVWxYajhjdTl4NFNfNzZzT2FGNE55dWVnR3lTZjJzeFJPbWxxRXJVMEtaNHFpbVI5NzhHYUdEVGxVajBJd1BGVVlJb0ZoY3Zxam9JRjNidktYc0hnMkFiQzVrUFdYaXZvMlB4ZE1oekE?oc=5",
+     "published": "2026-12-01T21:30:43+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 23.766,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 3.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.93,
+      "noise": -0.0,
+      "publisher_tier": 1.3,
+      "coverage": 16.476
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Marvell"
+     ],
+     "id": "2af2922e46"
+    },
+    {
+     "source": "Pluang",
+     "source_type": "rss",
+     "title": "Marvell Technology stock could surge to $350 in 2027 with strong AI data center growth and custom silicon deals.",
+     "summary": "Marvell Technology stock could surge to $350 in 2027 with strong AI data center growth and custom silicon deals. Pluang",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYmlqUFRoUzRIanpYYS1vVXdhS0dzSFdmWUtxRTh3YzhiM3FERGxVejktSV9NeHMxZ3lrVVZjSVBBN1NQcFFWLVNNMEJfV1AyYk1JdnVlcG1HWkQtdTF4eGJ0U0t3bFE4aXI1NWRMX3pQck9LcVZnczl4M191dUt2NnU4QlZUR18tajhnS0tZN3hLYVVGRzBVSTJXQ25VdjdUUlY0?oc=5",
+     "published": "2026-11-27T16:24:03+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 19.998,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 1.8,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.401,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 18.0
+     },
+     "track": "chips",
+     "region": "makers",
+     "entities": [
+      "Marvell"
+     ],
+     "id": "fbcf1e07c3"
+    },
+    {
+     "source": "Yahoo Finance",
+     "source_type": "rss",
+     "title": "Amazon Stock And AI Infrastructure Names Investors Should Watch Now",
+     "summary": "Anthropic's blockbuster IPO, debuting around a $1.76t valuation and now near $1t, has thrown a spotlight on anything tied to advanced AI, from chipmakers to cloud platforms. Money is chasing whatever looks even loosely connected, and sitting on the sidelines can feel like missing the plot twist. This article breaks down three stocks exposed to the Anthropic story and how this shifting AI focus could matter for your portfolio. The three stocks below are just a sample of the Anthropic linked AI stories. The full screen surfaces 53 more large listed companies whose businesses reference AI, semiconductors, cloud services or data centers that are not covered here but carry their own compelling narratives. To identify and analyze the highest conviction opportunities across that broader group, head straight into the Artificial Intelligence (AI) Leaders and Enablers screener . Cloudflare is one of the clearer AI enablers in this screen, wiring together security, edge compute and data tools that help Anthropic and other labs run agents at global scale, according to DaneDruss, an investor in the Simply Wall St Community. \"If Q-Day risk is moving closer, the migration layer may matter as much as the companies trying to build quantum computers.\" What happens to Cloudflare's pricing power and margins if that quiet migration layer becomes where enterprises feel the most urgency? Cloudflare runs a global cloud network that secures and speeds up internet traffic, now adding AI-focused edge and security tools for workloads built on models like Anthropic's. It reports about US$2.7b in Internet Telephone revenue and carries a market cap near US$106.4b. If that urgency really shifts to the migration layer, read the full narrative for Cloudflare to see how that pressure could accelerate or cap Cloudflare's upside. Synopsys sits closer to the plumbing of the AI story than the headlines, providing the chip design software and intellectual property that underpin many of the processors driving AI training and inference. The analyst consensus Narrative on Simply Wall St argues this role could become even more important as architectures get more complex. \"The accelerating complexity and proliferation of AI, high performance computing and multi die or chiplet based architectures is now reflected in record hardware assisted verification demand, over 100 cumulative die to die IP design wins and more than 150 UCIe wins, which can support sustained EDA and IP revenue growth as customers…",
+     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-stock-ai-infrastructure-names-051114255.html",
+     "published": "2026-11-29T05:11:00+00:00",
+     "author": "",
+     "engagement": 0,
+     "source_weight": 0.9,
+     "score": 16.606,
+     "score_breakdown": {
+      "watchlist": 1.5,
+      "enterprise": 6.0,
+      "regional": 0.0,
+      "engagement": 0.0,
+      "recency": 0.544,
+      "noise": -0.0,
+      "publisher_tier": 0.6,
+      "coverage": 12.262
+     },
+     "track": "models",
+     "region": "us",
+     "entities": [
+      "Anthropic",
+      "Together AI"
+     ],
+     "id": "677f1fc2e5"
+    }
+   ],
+   "outlets": [
+    "Bloomberg",
+    "Google News",
+    "Yahoo Finance"
+   ],
+   "outlet_count": 3,
+   "tiers": [
+    "A",
+    "C"
+   ],
+   "verified": true,
+   "regions": [
+    "makers"
+   ],
+   "flagged": true,
+   "repeat": [],
+   "published": "2026-12-03T19:18:45+00:00",
+   "lead_score": 23.766,
+   "advice_bait": false,
+   "routine_release": false,
+   "common_words": [
+    "marvell"
+   ],
+   "id": "s7ae8",
+   "kind": "global",
+   "scores": {
+    "decision_impact": {
+     "score": 0,
+     "reason": "Market commentary and stock picks give no operational decision."
+    },
+    "regional_consequence": {
+     "score": 0,
+     "reason": "No regional actor named."
+    },
+    "evidence": {
+     "score": 1,
+     "reason": "Headline and investor-blog content."
+    },
+    "tension": {
+     "score": 0,
+     "reason": "None."
+    }
+   },
+   "regional_actor": "",
+   "decision_frame": "none",
+   "short": null,
+   "summary": "A set of AI chip-stock market items, with no regional consequence and nothing a manager can act on.",
+   "judged_by": "claude-sonnet-5-5",
+   "total": 1,
+   "max_total": 21,
+   "gates": {
+    "new": {
+     "pass": true,
+     "reason": "new this week"
+    },
+    "verified": {
+     "pass": true,
+     "reason": "tier A/C (Bloomberg, Google News, Yahoo Finance)"
+    },
+    "depth": {
+     "pass": false,
+     "reason": "only an announcement: not enough for 60-180 s"
+    },
+    "kill": {
+     "pass": false,
+     "reason": "kill list: a global headline with no regional consequence"
+    }
+   },
+   "override": "",
+   "slot": "out",
+   "slot_reason": "only an announcement: not enough for 60-180 s; kill list: a global headline with no regional consequence",
+   "ref": 18
+  }
+ ],
+ "shorts": [
+  {
+   "story_id": "s5046",
+   "title": "Anthropic's Dario Amodei calls for AI guardrails and delays Claude update",
+   "job": "breaking",
+   "fact": "Anthropic CEO Dario Amodei said the company is delaying training of its next model by at least six weeks and will extend the delay if security progress is unsatisfactory by January.",
+   "implication": "Managers building on Claude should expect a later model release and a tougher US regulatory climate for frontier AI.",
+   "question": "Will other labs follow with their own self-imposed delays, or does Anthropic slow down alone?"
+  },
+  {
+   "story_id": "sc11f",
+   "title": "In presence of Mansour bin Zayed, UAE government launches partnerships to build Agentic AI expertise across federal government",
+   "job": "explainer",
+   "fact": "The UAE government's FedAI platform aims to run 50% of government sectors, services and processes on agentic AI within two years, with 17 national and global partners.",
+   "implication": "Vendors and local firms selling to UAE federal entities will need to fit a sovereign platform running on government infrastructure.",
+   "question": "Which parts of your own operations could you realistically move to agents in two years?"
+  },
+  {
+   "story_id": "se38e",
+   "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+   "job": "breaking",
+   "fact": "The UK AI Security Institute said GPT-6.2 Astra and GPT-6 Astra beat its hardest cybersecurity range, Zero Energy, on every attempt, with safeguards turned off.",
+   "implication": "Managers should assume AI-assisted attackers can compromise well-defended networks and review patching and testing speed.",
+   "question": "If a range that took 5 months to build was solved on first use, how current are your own defenses?"
+  }
+ ],
+ "overrides": [],
+ "approved": null
+}
