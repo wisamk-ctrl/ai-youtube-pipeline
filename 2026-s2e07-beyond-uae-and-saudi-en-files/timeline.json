@@ -6,32 +6,32 @@
     },
     {
       "title": "Kuwait, Bahrain, Oman: three playbooks",
-      "start": 178.44
+      "start": 184.24
     },
     {
       "title": "Egypt and Jordan: talent and delivery",
-      "start": 315.82
+      "start": 320.94
     },
     {
       "title": "Türkiye: the industrial-scale plan",
-      "start": 438.56
+      "start": 443.04
     },
     {
       "title": "Morocco and the scorecard",
-      "start": 543.9
+      "start": 548.38
     },
     {
       "title": "The bottom line",
-      "start": 647.08
+      "start": 651.6
     }
   ],
   "sting": {
-    "at": 24.126,
+    "at": 24.112,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 690.71,
+    "start": 695.21,
     "seconds": 15.0
   },
-  "duration": 705.71
+  "duration": 710.21
 }

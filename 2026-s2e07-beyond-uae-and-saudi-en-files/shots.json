@@ -5,8 +5,8 @@
   "kind": "stock",
   "payload": "Istanbul skyline at dusk",
   "start": 0.0,
-  "end": 6.5,
-  "seconds": 6.5,
+  "end": 6.48,
+  "seconds": 6.48,
   "notes": [
    "no stock result; house network animation",
    "reused from the last render"
@@ -19,9 +19,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Amman Jordan city view",
-  "start": 6.5,
+  "start": 6.48,
   "end": 10.34,
-  "seconds": 3.84,
+  "seconds": 3.86,
   "notes": [
    "reused from the last render"
   ],
@@ -45,16 +45,16 @@
  {
   "n": 4,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "circuit board macro, light trails",
+  "kind": "motion",
+  "payload": "house animation",
   "start": 15.18,
-  "end": 24.54,
-  "seconds": 9.36,
+  "end": 24.52,
+  "seconds": 9.34,
   "notes": [
    "voice-first: no face here",
-   "reused from the last render"
+   "house shot; house backdrop"
   ],
-  "asset": "233e5a7f6c89f6bc831a0443.mp4",
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
   "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
  },
  {
@@ -62,9 +62,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Doha West Bay skyline at night",
-  "start": 24.54,
-  "end": 29.2,
-  "seconds": 4.66,
+  "start": 24.52,
+  "end": 29.16,
+  "seconds": 4.64,
   "notes": [
    "reused from the last render"
   ],
@@ -76,9 +76,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "researchers working at computers in a lab",
-  "start": 29.2,
-  "end": 33.46,
-  "seconds": 4.26,
+  "start": 29.16,
+  "end": 33.26,
+  "seconds": 4.1,
   "notes": [
    "reused from the last render"
   ],
@@ -90,9 +90,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "research team discussing a plan around a table",
-  "start": 33.46,
-  "end": 41.46,
-  "seconds": 8.0,
+  "start": 33.26,
+  "end": 41.12,
+  "seconds": 7.86,
   "notes": [
    "reused from the last render"
   ],
@@ -104,9 +104,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "government officials and scientists in a meeting room",
-  "start": 41.46,
-  "end": 47.56,
-  "seconds": 6.1,
+  "start": 41.12,
+  "end": 46.96,
+  "seconds": 5.84,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -119,9 +119,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "9 billion riyals | Qatar digital incentive package, May 2024",
-  "start": 47.56,
-  "end": 54.8,
-  "seconds": 7.24,
+  "start": 46.96,
+  "end": 54.0,
+  "seconds": 7.04,
   "notes": [],
   "asset": "022ab1f0e56645bc6555076d.mp4",
   "line": "In May 2024, Qatar's communications minister pointed to a nine-billion-riyal digital incentive package"
@@ -131,11 +131,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "startup founders working in a modern office",
-  "start": 54.8,
-  "end": 60.16,
-  "seconds": 5.36,
+  "start": 54.0,
+  "end": 59.68,
+  "seconds": 5.68,
   "notes": [
-   "absorbed a 2.1s visual shot",
+   "absorbed a 1.8s visual shot",
    "reused from the last render"
   ],
   "asset": "5ceed802c257375633c4e8a8.mp4",
@@ -146,9 +146,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "20 billion dollars | Brookfield and Qai AI infrastructure venture, Dec 2025",
-  "start": 60.16,
-  "end": 65.69,
-  "seconds": 5.53,
+  "start": 59.68,
+  "end": 65.26,
+  "seconds": 5.58,
   "notes": [
    "split: long visual"
   ],
@@ -160,9 +160,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "20 billion dollars | Brookfield and Qai AI infrastructure venture, Dec 2025",
-  "start": 65.69,
-  "end": 71.22,
-  "seconds": 5.53,
+  "start": 65.26,
+  "end": 70.84,
+  "seconds": 5.58,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -174,11 +174,11 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Sovereign AI, revisited",
-  "start": 71.22,
-  "end": 76.38,
-  "seconds": 5.16,
+  "start": 70.84,
+  "end": 75.84,
+  "seconds": 5.0,
   "notes": [
-   "absorbed a 2.7s visual shot"
+   "absorbed a 2.6s visual shot"
   ],
   "asset": "7d9e1884827858048da17337.mp4",
   "line": "We met it in the sovereign AI episode It covers Qatar and some international markets"
@@ -188,11 +188,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data center server hall under construction",
-  "start": 76.38,
-  "end": 84.5,
-  "seconds": 8.12,
+  "start": 75.84,
+  "end": 83.9,
+  "seconds": 8.06,
   "notes": [
-   "absorbed a 2.9s visual shot",
+   "absorbed a 2.8s visual shot",
    "reused from the last render"
   ],
   "asset": "612d12d86594aeb3d572912c.mp4",
@@ -203,9 +203,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "AI chatbot conversation on a laptop screen",
-  "start": 84.5,
-  "end": 89.02,
-  "seconds": 4.52,
+  "start": 83.9,
+  "end": 89.2,
+  "seconds": 5.3,
   "notes": [
    "reused from the last render"
   ],
@@ -217,9 +217,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "965 billion dollars | Anthropic valuation, May 2026, per QIA",
-  "start": 89.02,
-  "end": 96.56,
-  "seconds": 7.54,
+  "start": 89.2,
+  "end": 97.08,
+  "seconds": 7.88,
   "notes": [],
   "asset": "457601578d1bc0756a0bd469.mp4",
   "line": "The latest, in May 2026, valued Anthropic at 965 billion dollars, by the fund's own figure"
@@ -229,9 +229,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Fanar: Qatar's Arabic AI",
-  "start": 96.56,
-  "end": 104.06,
-  "seconds": 7.5,
+  "start": 97.08,
+  "end": 104.32,
+  "seconds": 7.24,
   "notes": [],
   "asset": "3a700e33d7b15df1ecc02360.mp4",
   "line": "Now the Arabic voice Fanar is Qatar's Arabic AI platform, built in-house by QCRI with ministry sponsorship"
@@ -241,11 +241,13 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "text being generated by a language model on a screen",
-  "start": 104.06,
-  "end": 107.5,
-  "seconds": 3.44,
-  "notes": [],
-  "asset": "shot_017_stock.mp4",
+  "start": 104.32,
+  "end": 108.1,
+  "seconds": 3.78,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ba699e94bde1edb7ea1fc8ec.mp4",
   "line": "We compared it with Jais and Falcon in the Arabic models episode"
  },
  {
@@ -253,9 +255,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "73a0036d7e",
-  "start": 107.5,
-  "end": 111.78,
-  "seconds": 4.28,
+  "start": 108.1,
+  "end": 112.32,
+  "seconds": 4.22,
   "notes": [],
   "asset": "af9f27660457735402112532.mp4",
   "line": "According to QCRI's paper, the first Fanar release had two models"
@@ -265,9 +267,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "7 billion parameters | Fanar, built from scratch",
-  "start": 111.78,
-  "end": 116.36,
-  "seconds": 4.58,
+  "start": 112.32,
+  "end": 117.88,
+  "seconds": 5.56,
   "notes": [],
   "asset": "78259508eec32df3d0a3b476.mp4",
   "line": "The one built from scratch has 7 billion parameters the internal settings a model learns"
@@ -277,9 +279,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "nearly a trillion tokens | Fanar training text",
-  "start": 116.36,
-  "end": 120.96,
-  "seconds": 4.6,
+  "start": 117.88,
+  "end": 121.86,
+  "seconds": 3.98,
   "notes": [],
   "asset": "2ebcb5c6fe0e669940e8c760.mp4",
   "line": "It learned from nearly a trillion tokens, small pieces of text"
@@ -289,9 +291,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "b56e1a3828",
-  "start": 120.96,
-  "end": 125.94,
-  "seconds": 4.98,
+  "start": 121.86,
+  "end": 126.64,
+  "seconds": 4.78,
   "notes": [],
   "asset": "955db695d4c09c5bfbfc4965.mp4",
   "line": "The other, with 9 billion, was built on Gemma Google's open model"
@@ -301,9 +303,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "27 billion parameters | Fanar 2.0, December 2025",
-  "start": 125.94,
-  "end": 131.88,
-  "seconds": 5.94,
+  "start": 126.64,
+  "end": 133.46,
+  "seconds": 6.82,
   "notes": [],
   "asset": "f98cc4f7d164bd35418d1cbf.mp4",
   "line": "QCRI announced Fanar 2.0 in December 2025 with 27 billion parameters"
@@ -313,24 +315,41 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "AI researcher training a model on GPU servers",
-  "start": 131.88,
-  "end": 136.3,
-  "seconds": 4.42,
+  "start": 133.46,
+  "end": 138.1,
+  "seconds": 4.64,
   "notes": [
+   "split: long visual",
    "no stock result; house network animation",
    "reused from the last render"
   ],
   "asset": "41982195fc091cb6b2588d51.mp4",
-  "line": "Its director said Fanar 3.0 was planned for December 2026"
+  "line": "In December 2025, QCRI's executive director"
  },
  {
   "n": 25,
   "mode": "visual",
   "kind": "stock",
+  "payload": "AI researcher training a model on GPU servers",
+  "start": 138.1,
+  "end": 142.74,
+  "seconds": 4.64,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «glowing sphere of connections, AI model»",
+   "reused from the last render"
+  ],
+  "asset": "d96c853d86acded1d98888cc.mp4",
+  "line": "Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
   "payload": "cloud data center racks with blue lights",
-  "start": 136.3,
-  "end": 142.78,
-  "seconds": 6.48,
+  "start": 142.74,
+  "end": 149.96,
+  "seconds": 7.22,
   "notes": [
    "reused from the last render"
   ],
@@ -338,41 +357,25 @@
   "line": "Qatar also rents global capacity PwC cites Microsoft's 2024 expansion of its Qatar cloud region"
  },
  {
-  "n": 26,
-  "mode": "visual",
-  "kind": "number",
-  "payload": "more than 8,000 | Active users of Microsoft's Copilot, October 2026",
-  "start": 142.78,
-  "end": 147.65,
-  "seconds": 4.87,
-  "notes": [
-   "split: long visual"
-  ],
-  "asset": "397d26322cdd0ade6514472d.mp4",
-  "line": "As of October 2026, ministry figures cited"
- },
- {
   "n": 27,
   "mode": "visual",
   "kind": "number",
   "payload": "more than 8,000 | Active users of Microsoft's Copilot, October 2026",
-  "start": 147.65,
-  "end": 152.52,
-  "seconds": 4.87,
-  "notes": [
-   "split: part 2 of a long visual"
-  ],
+  "start": 149.96,
+  "end": 158.92,
+  "seconds": 8.96,
+  "notes": [],
   "asset": "397d26322cdd0ade6514472d.mp4",
-  "line": "by PwC showed more than 8,000 active users of Microsoft's Copilot assistant"
+  "line": "As of October 2026, ministry figures cited by PwC showed more than 8,000 active users of Microsoft's Copilot assistant"
  },
  {
   "n": 28,
   "mode": "visual",
   "kind": "number",
   "payload": "96 | AI agent use cases",
-  "start": 152.52,
-  "end": 156.38,
-  "seconds": 3.86,
+  "start": 158.92,
+  "end": 162.16,
+  "seconds": 3.24,
   "notes": [],
   "asset": "37e642f5c4f8a05c9e9999f8.mp4",
   "line": "The same figures counted 96 AI agent use cases"
@@ -382,9 +385,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Rent and build",
-  "start": 156.38,
-  "end": 159.58,
-  "seconds": 3.2,
+  "start": 162.16,
+  "end": 165.16,
+  "seconds": 3.0,
   "notes": [],
   "asset": "f87dbc03081b932a34d4139a.mp4",
   "line": "So Qatar does two things at once Think of housing"
@@ -394,8 +397,8 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Renting: fast",
-  "start": 159.58,
-  "end": 162.58,
+  "start": 165.16,
+  "end": 168.16,
   "seconds": 3.0,
   "notes": [],
   "asset": "eb0e463721d0a686032384b6.mp4",
@@ -406,9 +409,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "hyperscale cloud data center hall, wide shot",
-  "start": 162.58,
-  "end": 166.04,
-  "seconds": 3.46,
+  "start": 168.16,
+  "end": 172.08,
+  "seconds": 3.92,
   "notes": [
    "no stock result; our own library clip «data center server racks, blue light, animation»",
    "reused from the last render"
@@ -421,11 +424,11 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Building: yours",
-  "start": 166.04,
-  "end": 173.44,
-  "seconds": 7.4,
+  "start": 172.08,
+  "end": 179.24,
+  "seconds": 7.16,
   "notes": [
-   "absorbed a 2.3s visual shot"
+   "absorbed a 1.7s visual shot"
   ],
   "asset": "2a86c17110ad132444382bd2.mp4",
   "line": "Building your own house takes longer But it fits how your family lives, and it stays in the family Qatar is doing both"
@@ -435,9 +438,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Arabian Gulf coastline city skyline aerial",
-  "start": 173.44,
-  "end": 176.98,
-  "seconds": 3.54,
+  "start": 179.24,
+  "end": 183.08,
+  "seconds": 3.84,
   "notes": [
    "reused from the last render"
   ],
@@ -449,9 +452,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "8cf58f0536",
-  "start": 176.98,
-  "end": 182.18,
-  "seconds": 5.2,
+  "start": 183.08,
+  "end": 187.88,
+  "seconds": 4.8,
   "notes": [
    "split: long visual"
   ],
@@ -463,9 +466,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "8cf58f0536",
-  "start": 182.18,
-  "end": 187.38,
-  "seconds": 5.2,
+  "start": 187.88,
+  "end": 192.68,
+  "seconds": 4.8,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -477,9 +480,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "server racks in a new cloud data center",
-  "start": 187.38,
-  "end": 194.42,
-  "seconds": 7.04,
+  "start": 192.68,
+  "end": 199.86,
+  "seconds": 7.18,
   "notes": [
    "reused from the last render"
   ],
@@ -491,9 +494,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "government employees using office software on computers",
-  "start": 194.42,
-  "end": 202.3,
-  "seconds": 7.88,
+  "start": 199.86,
+  "end": 206.82,
+  "seconds": 6.96,
   "notes": [
    "reused from the last render"
   ],
@@ -505,11 +508,11 @@
   "mode": "visual",
   "kind": "source",
   "payload": "59c7111028",
-  "start": 202.3,
-  "end": 210.06,
-  "seconds": 7.76,
+  "start": 206.82,
+  "end": 214.7,
+  "seconds": 7.88,
   "notes": [
-   "absorbed a 2.6s visual shot"
+   "absorbed a 2.7s visual shot"
   ],
   "asset": "aa62ce529e8485803634a2d6.mp4",
   "line": "In November 2026, Microsoft opened a Digital Innovation Center in Kuwait Kuwait's wealth fund also looks abroad"
@@ -519,9 +522,9 @@
   "mode": "visual",
   "kind": "source",
   "payload": "82590b597d",
-  "start": 210.06,
-  "end": 218.6,
-  "seconds": 8.54,
+  "start": 214.7,
+  "end": 223.5,
+  "seconds": 8.8,
   "notes": [],
   "asset": "7fe7983ad7690f0a2007b565.mp4",
   "line": "In June 2025, the trade publication DatacenterDynamics citing Bloomberg, reported a move by the Kuwait Investment Authority"
@@ -531,8 +534,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "investors signing a partnership agreement",
-  "start": 218.6,
-  "end": 226.28,
+  "start": 223.5,
+  "end": 231.18,
   "seconds": 7.68,
   "notes": [
    "no stock result; house network animation",
@@ -546,8 +549,8 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Contribution not disclosed",
-  "start": 226.28,
-  "end": 229.28,
+  "start": 231.18,
+  "end": 234.18,
   "seconds": 3.0,
   "notes": [],
   "asset": "845553a74f2c2c8639ff1b16.mp4",
@@ -558,9 +561,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "draft policy documents on a desk, close-up",
-  "start": 229.28,
-  "end": 236.46,
-  "seconds": 7.18,
+  "start": 234.18,
+  "end": 241.16,
+  "seconds": 6.98,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -573,9 +576,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "No AI-specific law",
-  "start": 236.46,
-  "end": 240.12,
-  "seconds": 3.66,
+  "start": 241.16,
+  "end": 244.66,
+  "seconds": 3.5,
   "notes": [],
   "asset": "6a548261c3e27ee76eb52445.mp4",
   "line": "It found no AI-specific law imposing obligations"
@@ -585,11 +588,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "business licence papers being stamped",
-  "start": 240.12,
-  "end": 247.72,
-  "seconds": 7.6,
+  "start": 244.66,
+  "end": 252.54,
+  "seconds": 7.88,
   "notes": [
-   "absorbed a 1.8s visual shot",
+   "absorbed a 2.0s visual shot",
    "reused from the last render"
   ],
   "asset": "87dee221c343fd9b593d93c6.mp4",
@@ -600,9 +603,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "National Policy for the Use of AI",
-  "start": 247.72,
-  "end": 253.9,
-  "seconds": 6.18,
+  "start": 252.54,
+  "end": 259.38,
+  "seconds": 6.84,
   "notes": [],
   "asset": "3ab719d5d34a6b1426397406.mp4",
   "line": "In July 2025, its Information and eGovernment Authority launched a National Policy for the Use of AI"
@@ -612,9 +615,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "printed ethics guidelines on a conference table",
-  "start": 253.9,
-  "end": 258.5,
-  "seconds": 4.6,
+  "start": 259.38,
+  "end": 263.44,
+  "seconds": 4.06,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -627,9 +630,9 @@
   "mode": "visual",
   "kind": "title",
   "payload": "Four pillars",
-  "start": 258.5,
-  "end": 264.74,
-  "seconds": 6.24,
+  "start": 263.44,
+  "end": 269.96,
+  "seconds": 6.52,
   "notes": [],
   "asset": "e6f5cfa84813dbc59db83e6e.mp4",
   "line": "The policy has four pillars: legal compliance adoption, public awareness, and cooperation"
@@ -639,11 +642,11 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "personal data protection padlock over a digital circuit",
-  "start": 264.74,
-  "end": 270.9,
-  "seconds": 6.16,
+  "start": 269.96,
+  "end": 275.24,
+  "seconds": 5.28,
   "notes": [
-   "absorbed a 2.1s visual shot",
+   "absorbed a 1.3s visual shot",
    "reused from the last render"
   ],
   "asset": "b8374bf8b762c32aa77a3cad.mp4",
@@ -654,9 +657,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "government officials at a technology programme meeting",
-  "start": 270.9,
-  "end": 276.62,
-  "seconds": 5.72,
+  "start": 275.24,
+  "end": 281.44,
+  "seconds": 6.2,
   "notes": [
    "reused from the last render"
   ],
@@ -668,9 +671,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Omani government office employees at computers",
-  "start": 276.62,
-  "end": 283.08,
-  "seconds": 6.46,
+  "start": 281.44,
+  "end": 288.36,
+  "seconds": 6.92,
   "notes": [
    "reused from the last render"
   ],
@@ -682,9 +685,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "open data on a laptop, coding close-up",
-  "start": 283.08,
-  "end": 287.62,
-  "seconds": 4.54,
+  "start": 288.36,
+  "end": 292.26,
+  "seconds": 3.9,
   "notes": [
    "reused from the last render"
   ],
@@ -696,9 +699,9 @@
   "mode": "visual",
   "kind": "number",
   "payload": "about 104,000 square metres | Oman AI Special Zone, Seeb",
-  "start": 287.62,
-  "end": 295.9,
-  "seconds": 8.28,
+  "start": 292.26,
+  "end": 300.5,
+  "seconds": 8.24,
   "notes": [],
   "asset": "35300ad2c1179dad192a6e29.mp4",
   "line": "In 2026, a Royal Decree created an AI Special Zone in Seeb, Muscat, of about 104,000 square metres"
@@ -708,36 +711,47 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "industrial robot arms in a factory",
-  "start": 295.9,
-  "end": 303.94,
-  "seconds": 8.04,
+  "start": 300.5,
+  "end": 305.24,
+  "seconds": 4.74,
   "notes": [
-   "absorbed a 2.9s visual shot",
    "reused from the last render"
   ],
   "asset": "9d209daa22360a45823ef54a.mp4",
-  "line": "It is aimed at semiconductors, robotics, AI and startups So what changes for a company working across the Gulf?"
+  "line": "It is aimed at semiconductors, robotics, AI and startups"
  },
  {
   "n": 54,
   "mode": "visual",
+  "kind": "stock",
+  "payload": "business team planning a regional expansion in an office",
+  "start": 305.24,
+  "end": 308.28,
+  "seconds": 3.04,
+  "notes": [],
+  "asset": "shot_053_stock.mp4",
+  "line": "So what changes for a company working across the Gulf?"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
   "kind": "title",
   "payload": "Three starting points",
-  "start": 303.94,
-  "end": 310.82,
-  "seconds": 6.88,
+  "start": 308.28,
+  "end": 315.94,
+  "seconds": 7.66,
   "notes": [],
   "asset": "75e514f5ca6cb7fea8e0898c.mp4",
   "line": "It meets three starting points: a Microsoft cloud in Kuwait, a written policy in Bahrain and home-grown pieces in Oman"
  },
  {
-  "n": 55,
+  "n": 56,
   "mode": "visual",
   "kind": "stock",
   "payload": "Cairo city skyline along the Nile",
-  "start": 310.82,
-  "end": 315.48,
-  "seconds": 4.66,
+  "start": 315.94,
+  "end": 319.88,
+  "seconds": 3.94,
   "notes": [
    "no stock result; house network animation",
    "reused from the last render"
@@ -746,25 +760,25 @@
   "line": "Now to Egypt and Jordan, where the story is people and delivery"
  },
  {
-  "n": 56,
+  "n": 57,
   "mode": "visual",
   "kind": "source",
   "payload": "99cb6aed4d",
-  "start": 315.48,
-  "end": 322.52,
-  "seconds": 7.04,
+  "start": 319.88,
+  "end": 326.98,
+  "seconds": 7.1,
   "notes": [],
   "asset": "a78bcb54d54b13951d07f491.mp4",
   "line": "Egypt's National Council for AI launched the second edition of its national strategy, covering 2025 to 2030"
  },
  {
-  "n": 57,
+  "n": 58,
   "mode": "visual",
   "kind": "stock",
   "payload": "Arabic text dataset on a computer screen",
-  "start": 322.52,
-  "end": 326.54,
-  "seconds": 4.02,
+  "start": 326.98,
+  "end": 330.6,
+  "seconds": 3.62,
   "notes": [
    "reused from the last render"
   ],
@@ -772,25 +786,25 @@
   "line": "Its initiatives include national AI models and Arabic datasets"
  },
  {
-  "n": 58,
+  "n": 59,
   "mode": "visual",
   "kind": "number",
   "payload": "more than 30,000 | Trained AI specialists, Egypt's 2030 target",
-  "start": 326.54,
-  "end": 331.86,
-  "seconds": 5.32,
+  "start": 330.6,
+  "end": 336.46,
+  "seconds": 5.86,
   "notes": [],
   "asset": "692edf1d857b0204496ffe0e.mp4",
   "line": "The 2030 targets include more than 30,000 trained AI specialists"
  },
  {
-  "n": 59,
+  "n": 60,
   "mode": "visual",
   "kind": "stock",
   "payload": "students learning programming in a computer classroom",
-  "start": 331.86,
-  "end": 336.7,
-  "seconds": 4.84,
+  "start": 336.46,
+  "end": 341.22,
+  "seconds": 4.76,
   "notes": [
    "split: long visual",
    "reused from the last render"
@@ -799,13 +813,13 @@
   "line": "At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and"
  },
  {
-  "n": 60,
+  "n": 61,
   "mode": "visual",
   "kind": "stock",
   "payload": "students learning programming in a computer classroom",
-  "start": 336.7,
-  "end": 341.54,
-  "seconds": 4.84,
+  "start": 341.22,
+  "end": 345.98,
+  "seconds": 4.76,
   "notes": [
    "split: part 2 of a long visual",
    "reused from the last render"
@@ -814,25 +828,25 @@
   "line": "Capgemini announced an AI centre of excellence in Cairo"
  },
  {
-  "n": 61,
+  "n": 62,
   "mode": "visual",
   "kind": "number",
   "payload": "42.7 billion dollars | Egypt's AI-related value target by 2030",
-  "start": 341.54,
-  "end": 349.74,
-  "seconds": 8.2,
+  "start": 345.98,
+  "end": 354.24,
+  "seconds": 8.26,
   "notes": [],
   "asset": "051d006b9f36f39218e087e2.mp4",
   "line": "Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030"
  },
  {
-  "n": 62,
+  "n": 63,
   "mode": "visual",
   "kind": "title",
   "payload": "Karnak: Egypt's language model",
-  "start": 349.74,
-  "end": 355.28,
-  "seconds": 5.54,
+  "start": 354.24,
+  "end": 359.8,
+  "seconds": 5.56,
   "notes": [
    "split: long visual"
   ],
@@ -840,13 +854,13 @@
   "line": "Then came the model In February 2026, Egypt launched Karnak, which"
  },
  {
-  "n": 63,
+  "n": 64,
   "mode": "visual",
   "kind": "title",
   "payload": "Karnak: Egypt's language model",
-  "start": 355.28,
-  "end": 360.82,
-  "seconds": 5.54,
+  "start": 359.8,
+  "end": 365.36,
+  "seconds": 5.56,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -854,40 +868,39 @@
   "line": "officials called its first nationally developed large language model, the engine inside a chatbot"
  },
  {
-  "n": 64,
+  "n": 65,
   "mode": "visual",
   "kind": "stock",
   "payload": "AI language model text generation animation",
-  "start": 360.82,
-  "end": 365.62,
-  "seconds": 4.8,
+  "start": 365.36,
+  "end": 370.54,
+  "seconds": 5.18,
   "notes": [
-   "no stock result; our own library clip «glowing sphere of connections, AI model»",
-   "reused from the last render"
+   "no stock result; house backdrop"
   ],
-  "asset": "d96c853d86acded1d98888cc.mp4",
+  "asset": "ff99a5b0680001efd67f8a95.mp4",
   "line": "Officials said Karnak tops Arabic models in the 30-to-40-billion-parameter class"
  },
  {
-  "n": 65,
+  "n": 66,
   "mode": "visual",
   "kind": "title",
   "payload": "Size not confirmed",
-  "start": 365.62,
-  "end": 368.76,
-  "seconds": 3.14,
+  "start": 370.54,
+  "end": 373.54,
+  "seconds": 3.0,
   "notes": [],
   "asset": "ebea10c1494eaac2cd7b8f5a.mp4",
   "line": "Its exact size has not been confirmed"
  },
  {
-  "n": 66,
+  "n": 67,
   "mode": "visual",
   "kind": "stock",
   "payload": "person chatting with an AI assistant on a smartphone",
-  "start": 368.76,
-  "end": 373.38,
-  "seconds": 4.62,
+  "start": 373.54,
+  "end": 377.88,
+  "seconds": 4.34,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -896,13 +909,13 @@
   "line": "In August 2026, the ministry launched a pilot of Karnak Chat"
  },
  {
-  "n": 67,
+  "n": 68,
   "mode": "visual",
   "kind": "stock",
   "payload": "open source code on a monitor, close-up",
-  "start": 373.38,
-  "end": 378.78,
-  "seconds": 5.4,
+  "start": 377.88,
+  "end": 383.26,
+  "seconds": 5.38,
   "notes": [
    "reused from the last render"
   ],
@@ -910,27 +923,41 @@
   "line": "Karnak was built by enhancing open-source models whose designs are published for anyone to use"
  },
  {
-  "n": 68,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "people talking in a busy Cairo street",
-  "start": 378.78,
-  "end": 385.4,
-  "seconds": 6.62,
-  "notes": [
-   "absorbed a 2.4s visual shot"
-  ],
-  "asset": "shot_067_stock.mp4",
-  "line": "It targets Modern Standard Arabic and Egyptian colloquial Arabic It can run inside local data centres"
- },
- {
   "n": 69,
   "mode": "visual",
   "kind": "stock",
+  "payload": "people talking in a busy Cairo street",
+  "start": 383.26,
+  "end": 386.94,
+  "seconds": 3.68,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "b56fd32cbdcac9742d94050b.mp4",
+  "line": "It targets Modern Standard Arabic and Egyptian colloquial Arabic"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "local server room with racks in Cairo office",
+  "start": 386.94,
+  "end": 390.06,
+  "seconds": 3.12,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "bf0fb184efdba77d501a0d36.mp4",
+  "line": "It can run inside local data centres"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
   "payload": "developer downloading a model on a laptop",
-  "start": 385.4,
-  "end": 391.24,
-  "seconds": 5.84,
+  "start": 390.06,
+  "end": 395.76,
+  "seconds": 5.7,
   "notes": [
    "absorbed a 1.7s visual shot",
    "reused from the last render"
@@ -939,25 +966,25 @@
   "line": "And a free version sits on Hugging Face, a public library of AI models Jordan's lesson is tracking"
  },
  {
-  "n": 70,
+  "n": 72,
   "mode": "visual",
   "kind": "number",
   "payload": "68 projects | Jordan's AI plan, 2023 to 2027",
-  "start": 391.24,
-  "end": 397.58,
-  "seconds": 6.34,
+  "start": 395.76,
+  "end": 401.98,
+  "seconds": 6.22,
   "notes": [],
   "asset": "7319e0b2566bd39c28173f04.mp4",
   "line": "Jordan's AI plan started in 2023 and runs to 2027 It has 68 projects"
  },
  {
-  "n": 71,
+  "n": 73,
   "mode": "visual",
   "kind": "source",
   "payload": "d74b15485f",
-  "start": 397.58,
-  "end": 402.38,
-  "seconds": 4.8,
+  "start": 401.98,
+  "end": 406.83,
+  "seconds": 4.85,
   "notes": [
    "split: long visual"
   ],
@@ -965,13 +992,13 @@
   "line": "In October 2026, His Excellency Sami Smeirat"
  },
  {
-  "n": 72,
+  "n": 74,
   "mode": "visual",
   "kind": "source",
   "payload": "d74b15485f",
-  "start": 402.38,
-  "end": 407.18,
-  "seconds": 4.8,
+  "start": 406.83,
+  "end": 411.68,
+  "seconds": 4.85,
   "notes": [
    "split: part 2 of a long visual"
   ],
@@ -979,185 +1006,200 @@
   "line": "Minister of Digital Economy and Entrepreneurship said 42 of them had reached implementation or completion"
  },
  {
-  "n": 73,
+  "n": 75,
   "mode": "visual",
   "kind": "number",
   "payload": "about 62 per cent | Jordan AI projects in implementation or complete",
-  "start": 407.18,
-  "end": 410.18,
+  "start": 411.68,
+  "end": 414.68,
   "seconds": 3.0,
   "notes": [],
   "asset": "fc8c3e36eadb1e993bd70402.mp4",
   "line": "That's about 62 per cent"
  },
  {
-  "n": 74,
+  "n": 76,
   "mode": "visual",
   "kind": "number",
   "payload": "14 projects done | Jordan's 2025 progress report",
-  "start": 410.18,
-  "end": 415.0,
-  "seconds": 4.82,
+  "start": 414.68,
+  "end": 419.56,
+  "seconds": 4.88,
   "notes": [],
   "asset": "f7528fdf2b64ee4d40471f02.mp4",
   "line": "Jordan's 2025 progress report counted 14 projects done Another 28 were underway"
  },
  {
-  "n": 75,
+  "n": 77,
   "mode": "visual",
   "kind": "stock",
   "payload": "students using an online learning platform on laptops",
-  "start": 415.0,
-  "end": 423.54,
-  "seconds": 8.54,
+  "start": 419.56,
+  "end": 424.24,
+  "seconds": 4.68,
   "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
+   "split: long visual",
+   "no stock result; house backdrop"
   ],
-  "asset": "280ca6bb1c402d78b2dab183.mp4",
-  "line": "The projects are practical: the Siraj education platform, electricity load forecasting, farm water efficiency and AI traffic management"
+  "asset": "443aac8bbe077162e2a17757.mp4",
+  "line": "The projects are practical: the Siraj education platform, electricity load forecasting, farm"
  },
  {
-  "n": 76,
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "students using an online learning platform on laptops",
+  "start": 424.24,
+  "end": 428.92,
+  "seconds": 4.68,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "443aac8bbe077162e2a17757.mp4",
+  "line": "water efficiency and AI traffic management"
+ },
+ {
+  "n": 79,
   "mode": "visual",
   "kind": "stock",
   "payload": "engineers reviewing a finished project on site",
-  "start": 423.54,
-  "end": 429.86,
-  "seconds": 6.31,
+  "start": 428.92,
+  "end": 434.81,
+  "seconds": 5.88,
   "notes": [
-   "absorbed a 2.5s visual shot",
+   "absorbed a 2.6s visual shot",
    "absorbed a 2.6s visual shot",
    "split: long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "3c8f7ea78a5400443ee8f1af.mp4",
-  "line": "What do Egypt and Jordan have in common? Both are betting on people and finished projects"
+  "line": "What do Egypt and Jordan have in common? Both are betting on people and finished projects more than on giant data centres"
  },
  {
-  "n": 77,
+  "n": 80,
   "mode": "visual",
   "kind": "stock",
   "payload": "engineers reviewing a finished project on site",
-  "start": 429.86,
-  "end": 436.17,
-  "seconds": 6.31,
+  "start": 434.81,
+  "end": 440.69,
+  "seconds": 5.88,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "3c8f7ea78a5400443ee8f1af.mp4",
-  "line": "more than on giant data centres And Jordan counts its projects in public Next, Türkiye, with an industrial-scale plan"
+  "line": "And Jordan counts its projects in public Next, Türkiye, with an industrial-scale plan"
  },
  {
-  "n": 78,
+  "n": 81,
   "mode": "visual",
   "kind": "title",
   "payload": "Türkiye AI Action Plan",
-  "start": 436.17,
-  "end": 441.68,
-  "seconds": 5.51,
+  "start": 440.69,
+  "end": 446.28,
+  "seconds": 5.59,
   "notes": [],
   "asset": "21a97b0dd7b276db6abfdb4f.mp4",
   "line": "Türkiye published its AI Action Plan in August 2026 It runs to 2030"
  },
  {
-  "n": 79,
+  "n": 82,
   "mode": "visual",
   "kind": "number",
   "payload": "16 actions | Under four pillars: Recognise, Benefit, Produce, Govern",
-  "start": 441.68,
-  "end": 447.58,
-  "seconds": 5.9,
+  "start": 446.28,
+  "end": 452.12,
+  "seconds": 5.84,
   "notes": [],
   "asset": "63b87d2cb2e6c96ac6b776d7.mp4",
   "line": "It has 16 actions under four pillars: Recognise Benefit, Produce and Govern"
  },
  {
-  "n": 80,
+  "n": 83,
   "mode": "visual",
   "kind": "number",
   "payload": "at least one gigawatt | Türkiye AI and data-centre capacity target",
-  "start": 447.58,
-  "end": 451.32,
-  "seconds": 3.74,
+  "start": 452.12,
+  "end": 456.24,
+  "seconds": 4.12,
   "notes": [],
   "asset": "6ef49e13ac3f26990d4f26d7.mp4",
   "line": "It targets at least one gigawatt of AI and data-centre capacity"
  },
  {
-  "n": 81,
+  "n": 84,
   "mode": "visual",
   "kind": "stock",
   "payload": "electricity cables feeding a data center",
-  "start": 451.32,
-  "end": 456.28,
-  "seconds": 4.96,
+  "start": 456.24,
+  "end": 460.74,
+  "seconds": 4.5,
   "notes": [
-   "no stock result; our own library clip «data center construction blueprint, digital animation»",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "asset": "115632a327866329aa6320fe.mp4",
   "line": "A gigawatt measures power, here how much electricity those data centres can draw"
  },
  {
-  "n": 82,
+  "n": 85,
   "mode": "visual",
   "kind": "source",
   "payload": "5a8eee9d7b",
-  "start": 456.28,
-  "end": 460.46,
-  "seconds": 4.18,
+  "start": 460.74,
+  "end": 464.84,
+  "seconds": 4.1,
   "notes": [],
   "asset": "c9e259b386f9c27a56202189.mp4",
   "line": "It also targets at least 10 billion dollars of mainly private investment"
  },
  {
-  "n": 83,
+  "n": 86,
   "mode": "visual",
   "kind": "number",
   "payload": "10,000 | Advanced AI specialists, Türkiye target",
-  "start": 460.46,
-  "end": 468.14,
-  "seconds": 7.68,
+  "start": 464.84,
+  "end": 472.66,
+  "seconds": 7.82,
   "notes": [],
   "asset": "b239b81cfec03312297616cf.mp4",
   "line": "On skills, it aims for 10,000 advanced AI specialists and 100,000 AI application professionals"
  },
  {
-  "n": 84,
+  "n": 87,
   "mode": "visual",
   "kind": "number",
   "payload": "5 million people | AI literacy training, Türkiye plan",
-  "start": 468.14,
-  "end": 475.98,
-  "seconds": 7.84,
+  "start": 472.66,
+  "end": 480.54,
+  "seconds": 7.88,
   "notes": [],
   "asset": "be0bd5974572a30238cd471b.mp4",
   "line": "Mehmet Fatih Kacır, Türkiye's Minister of Industry and Technology, said the plan includes AI literacy training for 5 million people"
  },
  {
-  "n": 85,
+  "n": 88,
   "mode": "visual",
   "kind": "title",
   "payload": "National AI Board",
-  "start": 475.98,
-  "end": 479.82,
-  "seconds": 3.84,
+  "start": 480.54,
+  "end": 484.31,
+  "seconds": 3.77,
   "notes": [],
   "asset": "6c13cd0390e22c0b991f1daa.mp4",
   "line": "A National AI Board, chaired by the President sits on top"
  },
  {
-  "n": 86,
+  "n": 89,
   "mode": "visual",
   "kind": "stock",
   "payload": "programmers writing code in a Turkish tech office",
-  "start": 479.82,
-  "end": 484.62,
-  "seconds": 4.8,
+  "start": 484.31,
+  "end": 489.1,
+  "seconds": 4.79,
   "notes": [
    "reused from the last render"
   ],
@@ -1165,13 +1207,13 @@
   "line": "Türkiye also builds its own models, some with defence firms involved"
  },
  {
-  "n": 87,
+  "n": 90,
   "mode": "visual",
   "kind": "stock",
   "payload": "open-source code repository on a laptop screen",
-  "start": 484.62,
-  "end": 491.94,
-  "seconds": 7.32,
+  "start": 489.1,
+  "end": 496.32,
+  "seconds": 7.22,
   "notes": [
    "reused from the last render"
   ],
@@ -1179,37 +1221,37 @@
   "line": "T3AI, from the T3 Foundation and defence firm Baykar, came out as an open-source beta in July 2025"
  },
  {
-  "n": 88,
+  "n": 91,
   "mode": "visual",
   "kind": "number",
   "payload": "1,792 volunteers | Contributed to T3AI",
-  "start": 491.94,
-  "end": 495.72,
-  "seconds": 3.78,
+  "start": 496.32,
+  "end": 500.22,
+  "seconds": 3.9,
   "notes": [],
   "asset": "b0074fb390471f4ef9f2884e.mp4",
   "line": "It drew on 1,792 volunteers"
  },
  {
-  "n": 89,
+  "n": 92,
   "mode": "visual",
   "kind": "number",
   "payload": "7.4 billion parameters | Kumru, from VNGRS",
-  "start": 495.72,
-  "end": 500.72,
-  "seconds": 5.0,
+  "start": 500.22,
+  "end": 505.28,
+  "seconds": 5.06,
   "notes": [],
   "asset": "fbd07d45e25db61a2a7987ee.mp4",
   "line": "Kumru, from the startup VNGRS, has 7.4 billion parameters"
  },
  {
-  "n": 90,
+  "n": 93,
   "mode": "visual",
   "kind": "stock",
   "payload": "consumer graphics card being installed in a PC",
-  "start": 500.72,
-  "end": 504.4,
-  "seconds": 3.68,
+  "start": 505.28,
+  "end": 508.94,
+  "seconds": 3.66,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1218,13 +1260,13 @@
   "line": "It runs on a consumer graphics card with 16 gigabytes of memory"
  },
  {
-  "n": 91,
+  "n": 94,
   "mode": "visual",
   "kind": "stock",
   "payload": "on-premises server room inside a bank office",
-  "start": 504.4,
-  "end": 508.35,
-  "seconds": 3.95,
+  "start": 508.94,
+  "end": 512.88,
+  "seconds": 3.94,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1233,13 +1275,13 @@
   "line": "That suits regulated sectors that need AI on their own premises"
  },
  {
-  "n": 92,
+  "n": 95,
   "mode": "visual",
   "kind": "stock",
   "payload": "defence technology engineers at computer workstations",
-  "start": 508.35,
-  "end": 513.64,
-  "seconds": 5.29,
+  "start": 512.88,
+  "end": 518.1,
+  "seconds": 5.22,
   "notes": [
    "reused from the last render"
   ],
@@ -1247,25 +1289,25 @@
   "line": "HAVELSAN, a Turkish defence-technology company has a platform called MAIN"
  },
  {
-  "n": 93,
+  "n": 96,
   "mode": "visual",
   "kind": "number",
   "payload": "9 billion parameters | Turkish-focused model in HAVELSAN's MAIN",
-  "start": 513.64,
-  "end": 517.74,
+  "start": 518.1,
+  "end": 522.2,
   "seconds": 4.1,
   "notes": [],
   "asset": "446c917e14bac5fb92bce9f5.mp4",
   "line": "It contains a 9-billion-parameter Turkish-focused model"
  },
  {
-  "n": 94,
+  "n": 97,
   "mode": "visual",
   "kind": "stock",
   "payload": "software developers testing a new AI model",
-  "start": 517.74,
-  "end": 525.96,
-  "seconds": 8.22,
+  "start": 522.2,
+  "end": 530.52,
+  "seconds": 8.32,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1274,13 +1316,13 @@
   "line": "And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model would soon open to developers"
  },
  {
-  "n": 95,
+  "n": 98,
   "mode": "visual",
   "kind": "stock",
   "payload": "Ankara data center construction site",
-  "start": 525.96,
-  "end": 531.72,
-  "seconds": 5.76,
+  "start": 530.52,
+  "end": 536.3,
+  "seconds": 5.78,
   "notes": [
    "reused from the last render"
   ],
@@ -1288,67 +1330,68 @@
   "line": "And Turkcell and Google Cloud data centres in Ankara are expected to be fully operational by 2028"
  },
  {
-  "n": 96,
+  "n": 99,
   "mode": "visual",
   "kind": "stock",
   "payload": "Istanbul Bosphorus bridge at night",
-  "start": 531.72,
-  "end": 538.9,
-  "seconds": 7.18,
+  "start": 536.3,
+  "end": 541.33,
+  "seconds": 5.03,
   "notes": [
-   "absorbed a 2.8s visual shot",
+   "absorbed a 2.2s visual shot",
+   "absorbed a 3.0s visual shot",
+   "split: long visual",
    "reused from the last render"
   ],
   "asset": "e0316e379b07868215400f1d.mp4",
-  "line": "Why does this matter for the region? Türkiye is choosing to build its own models not only rent them It is the same choice Qatar faces"
- },
- {
-  "n": 97,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "Casablanca city skyline",
-  "start": 538.9,
-  "end": 541.96,
-  "seconds": 3.06,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "26e2534d6c93b267415311d3.mp4",
-  "line": "Finally, Morocco, and then the scorecard"
- },
- {
-  "n": 98,
-  "mode": "visual",
-  "kind": "number",
-  "payload": "100 billion dirhams | Morocco's AI target, added to GDP by 2030",
-  "start": 541.96,
-  "end": 548.24,
-  "seconds": 6.28,
-  "notes": [],
-  "asset": "d0c973030cb6636f826f715f.mp4",
-  "line": "Morocco wants AI to add 100 billion dirhams to GDP by 2030 That's about 10 billion dollars"
- },
- {
-  "n": 99,
-  "mode": "visual",
-  "kind": "number",
-  "payload": "200,000 people | Trained and certified in AI, Morocco target",
-  "start": 548.24,
-  "end": 554.28,
-  "seconds": 6.04,
-  "notes": [],
-  "asset": "8c7a009b90327d8ba74e813c.mp4",
-  "line": "It also targets 50,000 jobs and 200,000 people trained and certified in AI"
+  "line": "Why does this matter for the region? Türkiye is choosing to build its own models not only rent them"
  },
  {
   "n": 100,
   "mode": "visual",
   "kind": "stock",
+  "payload": "Istanbul Bosphorus bridge at night",
+  "start": 541.33,
+  "end": 546.36,
+  "seconds": 5.03,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_099_stock.mp4",
+  "line": "It is the same choice Qatar faces Finally, Morocco, and then the scorecard"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100 billion dirhams | Morocco's AI target, added to GDP by 2030",
+  "start": 546.36,
+  "end": 552.62,
+  "seconds": 6.26,
+  "notes": [],
+  "asset": "d0c973030cb6636f826f715f.mp4",
+  "line": "Morocco wants AI to add 100 billion dirhams to GDP by 2030 That's about 10 billion dollars"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200,000 people | Trained and certified in AI, Morocco target",
+  "start": 552.62,
+  "end": 558.8,
+  "seconds": 6.18,
+  "notes": [],
+  "asset": "8c7a009b90327d8ba74e813c.mp4",
+  "line": "It also targets 50,000 jobs and 200,000 people trained and certified in AI"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
   "payload": "university AI research institute lab with students",
-  "start": 554.28,
-  "end": 558.24,
-  "seconds": 3.96,
+  "start": 558.8,
+  "end": 562.82,
+  "seconds": 4.02,
   "notes": [
    "reused from the last render"
   ],
@@ -1356,37 +1399,39 @@
   "line": "The work runs through a network of AI institutes called JAZARI"
  },
  {
-  "n": 101,
+  "n": 104,
   "mode": "visual",
   "kind": "stock",
   "payload": "people talking in a Moroccan market street",
-  "start": 558.24,
-  "end": 566.9,
-  "seconds": 8.66,
-  "notes": [],
-  "asset": "shot_100_stock.mp4",
+  "start": 562.82,
+  "end": 571.3,
+  "seconds": 8.48,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "be1be6d3cca60cc2555d70d7.mp4",
   "line": "The government wants a large local model that understands Darija, Morocco's spoken Arabic and Amazigh, the language of Morocco's Amazigh people"
  },
  {
-  "n": 102,
+  "n": 105,
   "mode": "visual",
   "kind": "number",
   "payload": "close to a gigawatt | Morocco's planned data-centre capacity",
-  "start": 566.9,
-  "end": 570.38,
-  "seconds": 3.48,
+  "start": 571.3,
+  "end": 574.82,
+  "seconds": 3.52,
   "notes": [],
   "asset": "2ec26231ea76594be75d0120.mp4",
   "line": "Morocco plans close to a gigawatt of data-centre capacity"
  },
  {
-  "n": 103,
+  "n": 106,
   "mode": "visual",
   "kind": "stock",
   "payload": "wind turbines and solar panels in the desert",
-  "start": 570.38,
-  "end": 576.04,
-  "seconds": 5.66,
+  "start": 574.82,
+  "end": 579.84,
+  "seconds": 5.02,
   "notes": [
    "reused from the last render"
   ],
@@ -1394,13 +1439,13 @@
   "line": "That includes a planned Dakhla complex of up to 500 megawatts, on renewable energy"
  },
  {
-  "n": 104,
+  "n": 107,
   "mode": "visual",
   "kind": "stock",
   "payload": "technology partners meeting in a conference room",
-  "start": 576.04,
-  "end": 581.12,
-  "seconds": 5.08,
+  "start": 579.84,
+  "end": 585.66,
+  "seconds": 5.82,
   "notes": [
    "reused from the last render"
   ],
@@ -1408,13 +1453,13 @@
   "line": "Named partners include Mistral AI, Oracle Nokia and Orange Business"
  },
  {
-  "n": 105,
+  "n": 108,
   "mode": "visual",
   "kind": "stock",
   "payload": "citizen using a government services app on a phone",
-  "start": 581.12,
-  "end": 585.68,
-  "seconds": 4.56,
+  "start": 585.66,
+  "end": 590.68,
+  "seconds": 5.02,
   "notes": [
    "reused from the last render"
   ],
@@ -1422,70 +1467,57 @@
   "line": "And for citizens, there's Idarati AI, an assistant for administrative procedures"
  },
  {
-  "n": 106,
+  "n": 109,
   "mode": "visual",
   "kind": "title",
   "payload": "The scorecard",
-  "start": 585.68,
-  "end": 588.68,
+  "start": 590.68,
+  "end": 593.68,
   "seconds": 3.0,
   "notes": [],
   "asset": "5fac3585cf0f06daf507970d.mp4",
   "line": "So, the scorecard"
  },
  {
-  "n": 107,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "investment fund office towers in a Gulf city",
-  "start": 588.68,
-  "end": 591.68,
-  "seconds": 3.0,
-  "notes": [
-   "no stock result; our own library clip «office tower at night, floors going dark»",
-   "reused from the last render"
-  ],
-  "asset": "f8365f98245963af0417041e.mp4",
-  "line": "Capital: Qatar and Kuwait use wealth funds to buy into computing power"
- },
- {
-  "n": 108,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "policy papers signed on a government desk",
-  "start": 591.68,
-  "end": 595.12,
-  "seconds": 3.44,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "3a81a821df409d5a81749b97.mp4",
-  "line": "Rules: Bahrain writes policy first"
- },
- {
-  "n": 109,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "Arabic language AI model on a computer screen",
-  "start": 595.12,
-  "end": 599.58,
-  "seconds": 4.46,
-  "notes": [],
-  "asset": "shot_108_stock.mp4",
-  "line": "National models: Qatar, Egypt, Oman, Türkiye and Morocco"
- },
- {
   "n": 110,
   "mode": "visual",
   "kind": "stock",
-  "payload": "classroom of adults learning AI skills on laptops",
-  "start": 599.58,
-  "end": 607.34,
-  "seconds": 7.76,
+  "payload": "investment fund office towers in a Gulf city",
+  "start": 593.68,
+  "end": 599.6,
+  "seconds": 5.92,
   "notes": [
-   "absorbed a 2.7s visual shot",
-   "absorbed a 1.8s visual shot",
+   "absorbed a 2.9s visual shot",
+   "no stock result; house backdrop"
+  ],
+  "asset": "af6578e3d1fde756200a2a38.mp4",
+  "line": "Capital: Qatar and Kuwait use wealth funds to buy into computing power Rules: Bahrain writes policy first"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Arabic language AI model on a computer screen",
+  "start": 599.6,
+  "end": 604.18,
+  "seconds": 4.58,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d7e3aabc92cf2d5ca898f451.mp4",
+  "line": "National models: Qatar, Egypt, Oman, Türkiye and Morocco"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "classroom of adults learning AI skills on laptops",
+  "start": 604.18,
+  "end": 611.88,
+  "seconds": 7.7,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "absorbed a 2.0s visual shot",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
@@ -1493,13 +1525,13 @@
   "line": "Skills at scale: Egypt, Türkiye and Morocco And publishing delivery progress: Jordan This next part is my personal view"
  },
  {
-  "n": 111,
+  "n": 113,
   "mode": "visual",
   "kind": "stock",
   "payload": "cloud servers and local servers side by side in a data hall",
-  "start": 607.34,
-  "end": 612.6,
-  "seconds": 5.26,
+  "start": 611.88,
+  "end": 617.16,
+  "seconds": 5.28,
   "notes": [
    "no stock result; our own library clip «server hall with one dark row of racks»",
    "reused from the last render"
@@ -1508,12 +1540,12 @@
   "line": "On models, I don't think it's either-or Renting a global cloud gets you moving quickly"
  },
  {
-  "n": 112,
+  "n": 114,
   "mode": "visual",
   "kind": "stock",
   "payload": "family talking together at home in Arabic, natural light",
-  "start": 612.6,
-  "end": 619.3,
+  "start": 617.16,
+  "end": 623.86,
   "seconds": 6.7,
   "notes": [
    "no stock result; house backdrop",
@@ -1523,13 +1555,13 @@
   "line": "A national model earns its place when it understands how people actually speak, and when sensitive data must stay at home"
  },
  {
-  "n": 113,
+  "n": 115,
   "mode": "visual",
   "kind": "stock",
   "payload": "young Arab developers coding together in an office",
-  "start": 619.3,
-  "end": 624.34,
-  "seconds": 5.04,
+  "start": 623.86,
+  "end": 628.84,
+  "seconds": 4.98,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1538,25 +1570,27 @@
   "line": "And I'm proud to see so many countries in this region building AI in their own languages"
  },
  {
-  "n": 114,
+  "n": 116,
   "mode": "visual",
   "kind": "stock",
   "payload": "people using AI apps on smartphones in a cafe",
-  "start": 624.34,
-  "end": 628.4,
-  "seconds": 4.06,
-  "notes": [],
-  "asset": "shot_113_stock.mp4",
+  "start": 628.84,
+  "end": 632.92,
+  "seconds": 4.08,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f6d6e74ba2047d2d444e8825.mp4",
   "line": "Headline numbers get the attention, but the number I'd watch is usage"
  },
  {
-  "n": 115,
+  "n": 117,
   "mode": "visual",
   "kind": "stock",
   "payload": "team ticking off completed tasks on a whiteboard",
-  "start": 628.4,
-  "end": 634.12,
-  "seconds": 5.72,
+  "start": 632.92,
+  "end": 637.94,
+  "seconds": 5.02,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1565,59 +1599,59 @@
   "line": "Jordan counting finished projects, and Qatar reporting active users, show the right instinct"
  },
  {
-  "n": 116,
+  "n": 118,
   "mode": "visual",
   "kind": "stock",
   "payload": "business leader reading a plan at a desk",
-  "start": 634.12,
-  "end": 638.79,
-  "seconds": 4.67,
+  "start": 637.94,
+  "end": 643.04,
+  "seconds": 5.1,
   "notes": [
    "absorbed a 2.1s visual shot",
-   "absorbed a 1.4s visual shot",
+   "absorbed a 1.5s visual shot",
    "split: long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "7fa5e9f5551b6727399fb066.mp4",
-  "line": "So the question I'd ask of any plan is simple What will actually run on this, and who will measure it?"
+  "line": "So the question I'd ask of any plan is simple"
  },
  {
-  "n": 117,
+  "n": 119,
   "mode": "visual",
   "kind": "stock",
   "payload": "business leader reading a plan at a desk",
-  "start": 638.79,
-  "end": 643.46,
-  "seconds": 4.67,
+  "start": 643.04,
+  "end": 648.14,
+  "seconds": 5.1,
   "notes": [
    "split: part 2 of a long visual",
    "no stock result; house backdrop",
    "reused from the last render"
   ],
   "asset": "7fa5e9f5551b6727399fb066.mp4",
-  "line": "That's my view I'd like to hear yours Three things to remember"
+  "line": "What will actually run on this, and who will measure it? That's my view I'd like to hear yours Three things to remember"
  },
  {
-  "n": 118,
+  "n": 120,
   "mode": "visual",
   "kind": "title",
   "payload": "Different paths",
-  "start": 643.46,
-  "end": 648.48,
-  "seconds": 5.02,
+  "start": 648.14,
+  "end": 652.94,
+  "seconds": 4.8,
   "notes": [],
   "asset": "f03b7eec980f1e3d86ed3258.mp4",
   "line": "One: beyond the UAE and Saudi Arabia, countries take different paths"
  },
  {
-  "n": 119,
+  "n": 121,
   "mode": "visual",
   "kind": "stock",
   "payload": "government ministers' building with columns",
-  "start": 648.48,
-  "end": 653.72,
-  "seconds": 5.24,
+  "start": 652.94,
+  "end": 658.12,
+  "seconds": 5.18,
   "notes": [
    "no stock result; house backdrop",
    "reused from the last render"
@@ -1626,52 +1660,52 @@
   "line": "Some lead with capital, some with rules, some with models or skills"
  },
  {
-  "n": 120,
+  "n": 122,
   "mode": "visual",
   "kind": "title",
   "payload": "Rent and build",
-  "start": 653.72,
-  "end": 656.72,
+  "start": 658.12,
+  "end": 661.12,
   "seconds": 3.0,
   "notes": [],
   "asset": "f87dbc03081b932a34d4139a.mp4",
   "line": "Two: several mix both"
  },
  {
-  "n": 121,
+  "n": 123,
   "mode": "visual",
   "kind": "stock",
   "payload": "AI model training on GPU clusters in a data center",
-  "start": 656.72,
-  "end": 660.82,
-  "seconds": 4.1,
+  "start": 661.12,
+  "end": 665.28,
+  "seconds": 4.16,
   "notes": [
-   "no stock result; our own library clip «data center corridor, blue light»",
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
    "reused from the last render"
   ],
-  "asset": "6fba1a4b22636f8a89ad8068.mp4",
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
   "line": "They rent global compute, and they build their own models in their own language and dialects"
  },
  {
-  "n": 122,
+  "n": 124,
   "mode": "visual",
   "kind": "title",
   "payload": "Delivery is the test",
-  "start": 660.82,
-  "end": 665.4,
-  "seconds": 4.58,
+  "start": 665.28,
+  "end": 670.02,
+  "seconds": 4.74,
   "notes": [],
   "asset": "5d5c6722b764f624b3cdc7df.mp4",
   "line": "Three: the plans are big, but many pieces are still announced or planned"
  },
  {
-  "n": 123,
+  "n": 125,
   "mode": "visual",
   "kind": "stock",
   "payload": "people using a new digital public service at a kiosk",
-  "start": 665.4,
-  "end": 669.1,
-  "seconds": 3.7,
+  "start": 670.02,
+  "end": 673.66,
+  "seconds": 3.64,
   "notes": [
    "reused from the last render"
   ],
@@ -1679,18 +1713,18 @@
   "line": "The real test is delivery, and whether people use what gets built"
  },
  {
-  "n": 124,
+  "n": 126,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "circuit board macro, light trails",
-  "start": 669.1,
-  "end": 685.7,
-  "seconds": 16.6,
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 673.66,
+  "end": 690.2,
+  "seconds": 16.54,
   "notes": [
    "voice-first: no face here",
-   "reused from the last render"
+   "house shot; house backdrop"
   ],
-  "asset": "ab2048d62bb870b5f2db4786.mp4",
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
   "line": "That's the whole AI in the Gulf series, and every episode is in the playlist Next, in AI Explained: what GPUs, models and AI agents actually are If this helped, give the video a like, then subscribe and tell me in the comments which country I should go deeper on"
  }
 ]

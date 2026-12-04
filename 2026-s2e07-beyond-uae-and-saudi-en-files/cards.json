@@ -9,50 +9,50 @@
   {
     "kind": "onscreen",
     "text": "Anthropic valuation, per QIA: $183bn (Sep 2025) · $965bn (May 2026)",
-    "at": 81.64,
+    "at": 81.14,
     "seconds": 6.0,
     "png": "card_03_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Kuwait, Bahrain, Oman: three playbooks",
-    "at": 173.84,
-    "seconds": 136.57999999999998,
+    "at": 179.64,
+    "seconds": 135.89999999999998,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Egypt and Jordan: talent and delivery",
-    "at": 311.22,
-    "seconds": 121.94000000000001,
+    "at": 316.34,
+    "seconds": 121.30000000000003,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "Türkiye: the industrial-scale plan",
-    "at": 433.96,
+    "at": 438.44,
     "seconds": 104.53999999999998,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Morocco and the scorecard",
-    "at": 539.3,
-    "seconds": 102.38000000000007,
+    "at": 543.78,
+    "seconds": 102.42000000000003,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Wissam's view",
-    "at": 605.56,
+    "at": 609.84,
     "seconds": 6.0,
     "png": "card_11_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 642.48,
-    "seconds": 42.80966699999995,
+    "at": 647.0,
+    "seconds": 42.79199999999999,
     "png": "topic_05.png"
   }
 ]

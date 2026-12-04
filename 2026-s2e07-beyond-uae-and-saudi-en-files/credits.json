@@ -16,14 +16,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "circuit board macro, light trails",
-    "id": "pixabay_47215",
-    "url": "https://pixabay.com/videos/id-47215/",
-    "author": "nanoslavic",
-    "author_url": "https://pixabay.com/users/nanoslavic-17278421/",
-    "provider": "pixabay"
-  },
-  {
     "query": "Doha West Bay skyline at night",
     "id": "pixabay_175858",
     "url": "https://pixabay.com/videos/id-175858/",
@@ -160,6 +152,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "business team planning a regional expansion in an office",
+    "id": "pixabay_137186",
+    "url": "https://pixabay.com/videos/id-137186/",
+    "author": "u_jorg73foes",
+    "author_url": "https://pixabay.com/users/u_jorg73foes-30980957/",
+    "provider": "pixabay"
+  },
+  {
     "query": "Arabic text dataset on a computer screen",
     "id": "pixabay_31392",
     "url": "https://pixabay.com/videos/id-31392/",
@@ -248,6 +248,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "Istanbul Bosphorus bridge at night",
+    "id": "pixabay_10866",
+    "url": "https://pixabay.com/videos/id-10866/",
+    "author": "Vimeo-Free-Videos",
+    "author_url": "https://pixabay.com/users/Vimeo-Free-Videos-1283884/",
+    "provider": "pixabay"
+  },
+  {
     "query": "university AI research institute lab with students",
     "id": "pixabay_159029",
     "url": "https://pixabay.com/videos/id-159029/",
@@ -309,14 +317,6 @@
     "url": "https://pixabay.com/videos/id-1003/",
     "author": "Coverr-Free-Footage",
     "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "circuit board macro, light trails",
-    "id": "pixabay_47217",
-    "url": "https://pixabay.com/videos/id-47217/",
-    "author": "nanoslavic",
-    "author_url": "https://pixabay.com/users/nanoslavic-17278421/",
     "provider": "pixabay"
   }
 ]

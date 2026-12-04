@@ -1,26 +1,32 @@
 [
   {
     "title": "Kuwait, Bahrain, Oman: three playbooks",
-    "start": 172.9,
-    "end": 202.25,
+    "start": 178.82,
+    "end": 206.77,
     "file": "short_01.mp4",
-    "episode_start": 177.9,
-    "hook": ""
+    "episode_start": 183.82,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Egypt and Jordan: talent and delivery",
-    "start": 310.7,
-    "end": 341.49,
+    "start": 315.47,
+    "end": 345.93,
     "file": "short_02.mp4",
-    "episode_start": 315.7,
-    "hook": ""
+    "episode_start": 320.47,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Türkiye: the industrial-scale plan",
-    "start": 433.23,
-    "end": 460.41,
+    "start": 437.73,
+    "end": 464.79,
     "file": "short_03.mp4",
-    "episode_start": 438.23,
-    "hook": ""
+    "episode_start": 442.73,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]
