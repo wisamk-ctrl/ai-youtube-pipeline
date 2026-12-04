@@ -9,57 +9,57 @@
   {
     "kind": "topic",
     "text": "The UAE bet: Stargate, Khazna, Microsoft",
-    "at": 133.3,
-    "seconds": 151.02,
+    "at": 133.32,
+    "seconds": 151.00000000000003,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Saudi Arabia's HUMAIN and the rest of the Gulf",
     "at": 285.12,
-    "seconds": 110.03999999999998,
+    "seconds": 108.59999999999998,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "Heat, water and resilience",
-    "at": 395.96,
-    "seconds": 88.62000000000002,
+    "at": 394.52,
+    "seconds": 90.62000000000002,
     "png": "topic_03.png"
   },
   {
     "kind": "onscreen",
     "text": "ASHRAE range: 18–27°C | Every UAE data centre: area averaging above 27°C",
-    "at": 418.08,
+    "at": 416.58,
     "seconds": 6.0,
     "png": "card_07_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "What it means for a business in the region",
-    "at": 485.38,
-    "seconds": 100.61999999999996,
+    "at": 485.94,
+    "seconds": 99.74000000000002,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Middle East capacity, H1 2026 (JLL): 1.6 GW live | 2.6 GW in development | 13.8 GW planned",
-    "at": 510.4,
+    "at": 509.86,
     "seconds": 6.0,
     "png": "card_08_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Wissam's view",
-    "at": 546.18,
+    "at": 546.02,
     "seconds": 6.0,
     "png": "card_09_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 586.8,
-    "seconds": 47.61600000000006,
+    "at": 586.48,
+    "seconds": 48.24866699999991,
     "png": "topic_05.png"
   }
 ]

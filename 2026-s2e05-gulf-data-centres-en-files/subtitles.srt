@@ -3,11 +3,11 @@
 A single AI data centre can use as much electricity
 
 2
-00:00:03,020 --> 00:00:06,450
+00:00:03,020 --> 00:00:06,430
 as a hundred thousand homes, the IEA says
 
 3
-00:00:06,500 --> 00:00:08,250
+00:00:06,480 --> 00:00:08,250
 The Gulf is planning many
 
 4
@@ -19,15 +19,15 @@ By the end, you'll understand what a gigawatt
 of AI means, who is building it, and what 2026 changed
 
 6
-00:00:15,420 --> 00:00:17,590
+00:00:15,420 --> 00:00:17,570
 Hi everyone, welcome to AI This Week
 
 7
-00:00:17,640 --> 00:00:18,610
+00:00:17,620 --> 00:00:18,630
 I'm Wissam Kishek
 
 8
-00:00:18,660 --> 00:00:20,870
+00:00:18,680 --> 00:00:20,870
 I've spent 25 years in enterprise software
 
 9
@@ -83,23 +83,23 @@ The IEA says the largest data centre now being
 built could use as much electricity as 2 million homes
 
 22
-00:00:53,880 --> 00:00:56,030
+00:00:53,880 --> 00:00:56,010
 So what is a megawatt here?
 
 23
-00:00:56,080 --> 00:00:58,360
+00:00:56,060 --> 00:00:58,360
 The consultancy Knight Frank defines it as
 
 24
-00:00:58,410 --> 00:00:59,990
+00:00:58,410 --> 00:01:00,010
 one million watts
 
 25
-00:01:00,040 --> 00:01:03,030
+00:01:00,060 --> 00:01:03,050
 In a data centre, it usually means the IT load
 
 26
-00:01:03,080 --> 00:01:04,890
+00:01:03,100 --> 00:01:04,890
 That is the amount of computing equipment the
 
 27
@@ -119,19 +119,19 @@ Here is a simple way to picture it
 Think of your home's electricity connection
 
 31
-00:01:12,820 --> 00:01:14,170
+00:01:12,820 --> 00:01:14,190
 in a Gulf summer
 
 32
-00:01:14,220 --> 00:01:16,130
+00:01:14,240 --> 00:01:16,130
 The number of rooms does not tell you how many
 
 33
-00:01:16,180 --> 00:01:17,990
+00:01:16,180 --> 00:01:17,970
 air conditioners can run at once
 
 34
-00:01:18,040 --> 00:01:19,930
+00:01:18,020 --> 00:01:19,930
 The size of the connection does
 
 35
@@ -139,11 +139,11 @@ The size of the connection does
 A data centre's megawatts are that connection
 
 36
-00:01:22,580 --> 00:01:24,770
+00:01:22,580 --> 00:01:24,790
 The hundred thousand homes from the start?
 
 37
-00:01:24,820 --> 00:01:27,310
+00:01:24,840 --> 00:01:27,310
 That is one 100-megawatt AI site
 
 38
@@ -151,11 +151,11 @@ That is one 100-megawatt AI site
 Across the world, this adds up
 
 39
-00:01:29,580 --> 00:01:32,670
+00:01:29,580 --> 00:01:32,650
 The IEA says data centres used 1.5 per cent
 
 40
-00:01:32,720 --> 00:01:35,250
+00:01:32,700 --> 00:01:35,250
 of global electricity in 2025
 
 41
@@ -163,11 +163,11 @@ of global electricity in 2025
 By 2030, in its base case, that rises to about
 
 42
-00:01:38,620 --> 00:01:39,450
+00:01:38,620 --> 00:01:39,430
 3 per cent
 
 43
-00:01:39,500 --> 00:01:41,910
+00:01:39,480 --> 00:01:41,910
 One more idea: distance
 
 44
@@ -179,11 +179,11 @@ Latency is the delay as data travels between
 a user and a computer
 
 46
-00:01:46,080 --> 00:01:49,350
+00:01:46,080 --> 00:01:49,370
 The property firm JLL says AI training, the
 
 47
-00:01:49,400 --> 00:01:52,950
+00:01:49,420 --> 00:01:52,950
 process of teaching a model, does not need low latency
 
 48
@@ -203,19 +203,19 @@ stays near major cities
 That is why a Gulf site can serve users far away
 
 52
-00:02:03,240 --> 00:02:06,450
+00:02:03,240 --> 00:02:06,470
 OpenAI says Stargate UAE, its giant AI computing
 
 53
-00:02:06,500 --> 00:02:10,370
+00:02:06,520 --> 00:02:10,370
 project in Abu Dhabi, could reach users within 2,000 miles
 
 54
-00:02:10,420 --> 00:02:12,850
+00:02:10,420 --> 00:02:12,870
 That is up to half the world's population
 
 55
-00:02:12,900 --> 00:02:15,250
+00:02:12,920 --> 00:02:15,250
 Now to the biggest single plan in the region
 
 56
@@ -243,11 +243,11 @@ OpenAI describes the project as a 1-gigawatt
 cluster, a group of AI computing buildings
 
 62
-00:02:32,560 --> 00:02:33,730
+00:02:32,560 --> 00:02:33,750
 working together
 
 63
-00:02:33,780 --> 00:02:36,390
+00:02:33,800 --> 00:02:36,390
 That cluster sits inside a much bigger plan
 
 64
@@ -267,11 +267,11 @@ G42, the Abu Dhabi technology group, says the
 campus covers about 10 square miles
 
 68
-00:02:45,600 --> 00:02:48,250
+00:02:45,600 --> 00:02:48,230
 It says the campus will be powered by nuclear
 
 69
-00:02:48,300 --> 00:02:50,630
+00:02:48,280 --> 00:02:50,630
 solar and natural gas
 
 70
@@ -283,27 +283,27 @@ Who does what?
 According to G42, it builds the cluster through
 
 72
-00:02:54,740 --> 00:02:56,810
+00:02:54,740 --> 00:02:56,850
 its company Khazna Data Centers
 
 73
-00:02:56,860 --> 00:02:59,530
+00:02:56,900 --> 00:02:59,410
 OpenAI and Oracle operate it
 
 74
-00:02:59,580 --> 00:03:02,610
+00:02:59,460 --> 00:03:02,610
 NVIDIA, the chipmaker, supplies AI computing
 
 75
-00:03:02,660 --> 00:03:06,290
+00:03:02,660 --> 00:03:06,310
 systems called Grace Blackwell GB300
 
 76
-00:03:06,340 --> 00:03:08,690
+00:03:06,360 --> 00:03:08,670
 Cisco provides security and networking, and
 
 77
-00:03:08,740 --> 00:03:10,210
+00:03:08,720 --> 00:03:10,210
 SoftBank is a partner
 
 78
@@ -311,27 +311,27 @@ SoftBank is a partner
 The first stage is 200 megawatts
 
 79
-00:03:12,720 --> 00:03:14,770
+00:03:12,720 --> 00:03:14,790
 When it was announced, that stage was expected
 
 80
-00:03:14,820 --> 00:03:16,460
+00:03:14,840 --> 00:03:16,500
 to go live in 2026
 
 81
-00:03:16,510 --> 00:03:19,610
+00:03:16,550 --> 00:03:19,610
 Mubadala, the Abu Dhabi investor, said first-phase
 
 82
-00:03:19,660 --> 00:03:21,550
+00:03:19,660 --> 00:03:21,570
 construction was expected to finish in the
 
 83
-00:03:21,600 --> 00:03:23,870
+00:03:21,620 --> 00:03:23,810
 third quarter of 2026
 
 84
-00:03:23,920 --> 00:03:26,130
+00:03:23,860 --> 00:03:26,130
 When this episode was researched, no source
 
 85
@@ -339,11 +339,11 @@ When this episode was researched, no source
 we checked confirmed it was operating
 
 86
-00:03:28,420 --> 00:03:30,090
+00:03:28,420 --> 00:03:30,070
 The price has grown
 
 87
-00:03:30,140 --> 00:03:34,110
+00:03:30,120 --> 00:03:34,110
 In January 2026, His Excellency Omar Sultan Al Olama
 
 88
@@ -351,19 +351,19 @@ In January 2026, His Excellency Omar Sultan Al Olama
 Minister of State for Artificial Intelligence
 
 89
-00:03:36,420 --> 00:03:39,050
+00:03:36,420 --> 00:03:39,150
 put it at more than 30 billion dollars
 
 90
-00:03:39,100 --> 00:03:41,310
+00:03:39,200 --> 00:03:41,310
 He said that was about half as much again as
 
 91
-00:03:41,360 --> 00:03:45,930
+00:03:41,360 --> 00:03:45,770
 the first estimate, of around 20 billion in spring 2025
 
 92
-00:03:45,980 --> 00:03:48,610
+00:03:45,820 --> 00:03:48,610
 Reports differ on exactly what the figure covers
 
 93
@@ -407,11 +407,11 @@ More than 400 megawatts of it is abroad, in
 markets such as Saudi Arabia and Italy
 
 103
-00:04:15,840 --> 00:04:18,590
+00:04:15,840 --> 00:04:18,610
 Microsoft and G42 also announced 200 megawatts
 
 104
-00:04:18,640 --> 00:04:20,950
+00:04:18,660 --> 00:04:20,950
 in the UAE, delivered through Khazna
 
 105
@@ -431,11 +431,11 @@ How tight is the market?
 Knight Frank said in October 2025 that UAE
 
 109
-00:04:30,860 --> 00:04:35,090
+00:04:30,860 --> 00:04:35,070
 live capacity had passed 376 megawatts
 
 110
-00:04:35,140 --> 00:04:37,350
+00:04:35,120 --> 00:04:37,350
 Vacancy, the share of space still free to rent
 
 111
@@ -463,11 +463,11 @@ the neighbours
 HUMAIN was launched in May 2025 as a company
 
 117
-00:04:50,780 --> 00:04:52,670
+00:04:50,780 --> 00:04:52,710
 of the Public Investment Fund
 
 118
-00:04:52,720 --> 00:04:57,830
+00:04:52,760 --> 00:04:57,830
 In May 2025, it targeted 1.9 gigawatts by 2030
 
 119
@@ -515,465 +515,465 @@ The partner list is long
 HUMAIN announced an "AI Zone" with AWS, Amazon's
 
 130
-00:05:30,380 --> 00:05:32,850
+00:05:30,380 --> 00:05:33,590
 cloud business, worth more than 5 billion dollars
 
 131
-00:05:32,900 --> 00:05:37,650
+00:05:33,640 --> 00:05:37,550
 It is a dedicated area for AI computing and services
 
 132
-00:05:37,700 --> 00:05:40,490
+00:05:37,600 --> 00:05:40,450
 It has a 1-gigawatt joint venture with stc
 
 133
-00:05:40,540 --> 00:05:42,650
+00:05:40,500 --> 00:05:42,630
 the Saudi telecoms group, and another with
 
 134
-00:05:42,700 --> 00:05:45,010
+00:05:42,680 --> 00:05:44,810
 the chipmaker AMD and Cisco
 
 135
-00:05:45,060 --> 00:05:49,210
+00:05:44,860 --> 00:05:49,030
 And xAI, the company behind Grok, plans a 500-megawatt
 
 136
-00:05:49,260 --> 00:05:52,610
+00:05:49,080 --> 00:05:52,550
 data centre with HUMAIN, its first outside the US
 
 137
-00:05:52,660 --> 00:05:54,550
+00:05:52,600 --> 00:05:54,410
 The global clouds are arriving too
 
 138
-00:05:54,600 --> 00:05:56,690
+00:05:54,460 --> 00:05:56,670
 A cloud region is a cluster of data centres
 
 139
-00:05:56,740 --> 00:05:59,050
+00:05:56,720 --> 00:05:59,030
 a provider runs in one country
 
 140
-00:05:59,100 --> 00:06:02,790
+00:05:59,080 --> 00:06:02,450
 In August 2026, AWS said its first Saudi region
 
 141
-00:06:02,840 --> 00:06:05,350
+00:06:02,500 --> 00:06:05,050
 was on track for December 2026
 
 142
-00:06:05,400 --> 00:06:07,590
-Microsoft said its Saudi Arabia East region
+00:06:05,100 --> 00:06:08,070
+Microsoft said in August 2026 that its Saudi Arabia East
 
 143
-00:06:07,640 --> 00:06:10,390
-would be available in November 2026
+00:06:08,120 --> 00:06:10,130
+region would open in November
 
 144
-00:06:10,440 --> 00:06:13,310
+00:06:10,180 --> 00:06:12,830
 Around the Gulf: in Oman, a consortium led
 
 145
-00:06:13,360 --> 00:06:16,250
+00:06:12,880 --> 00:06:15,640
 by the Omani firm Mubbadrah plans an AI data
 
 146
-00:06:16,300 --> 00:06:19,150
+00:06:15,690 --> 00:06:18,550
 centre of up to 400 megawatts in Salalah
 
 147
-00:06:19,200 --> 00:06:22,190
+00:06:18,600 --> 00:06:21,370
 In Kuwait, power is the planning question
 
 148
-00:06:22,240 --> 00:06:25,370
+00:06:21,420 --> 00:06:24,330
 According to the business news site AGBI, peak
 
 149
-00:06:25,420 --> 00:06:28,130
+00:06:24,380 --> 00:06:26,870
 summer demand has led Kuwait to import electricity
 
 150
-00:06:28,180 --> 00:06:31,190
+00:06:26,920 --> 00:06:29,070
 through the GCC Interconnection Authority
 
 151
-00:06:31,240 --> 00:06:33,670
+00:06:29,120 --> 00:06:32,190
 And Bahrain was early: AWS opened a region
 
 152
-00:06:33,720 --> 00:06:35,510
+00:06:32,240 --> 00:06:34,070
 there in 2019
 
 153
-00:06:35,560 --> 00:06:38,070
+00:06:34,120 --> 00:06:36,710
 Now the hard part: what can go wrong
 
 154
-00:06:38,120 --> 00:06:39,650
+00:06:36,760 --> 00:06:38,210
 Computers like it cool
 
 155
-00:06:39,700 --> 00:06:42,350
+00:06:38,260 --> 00:06:40,870
 ASHRAE, the engineering body, recommends keeping
 
 156
-00:06:42,400 --> 00:06:45,670
+00:06:40,920 --> 00:06:44,410
 them between 18 and 27 degrees Celsius
 
 157
-00:06:45,720 --> 00:06:48,310
+00:06:44,460 --> 00:06:47,030
 Two groups looked at the heat: Rest of World
 
 158
-00:06:48,360 --> 00:06:50,950
+00:06:47,080 --> 00:06:49,590
 a technology news site, and Climate Central
 
 159
-00:06:51,000 --> 00:06:52,570
+00:06:49,640 --> 00:06:51,130
 a climate research group
 
 160
-00:06:52,620 --> 00:06:55,210
+00:06:51,180 --> 00:06:53,930
 They found every UAE data centre sits in an
 
 161
-00:06:55,260 --> 00:06:58,030
+00:06:53,980 --> 00:06:56,530
 area averaging above 27 degrees
 
 162
-00:06:58,080 --> 00:06:59,480
+00:06:56,580 --> 00:06:57,930
 Cooling needs water
 
 163
-00:06:59,530 --> 00:07:02,670
+00:06:57,980 --> 00:07:01,150
 Citing the market research firm Mordor Intelligence
 
 164
-00:07:02,720 --> 00:07:05,010
+00:07:01,200 --> 00:07:03,650
 Rest of World reports the Middle East and Africa's
 
 165
-00:07:05,060 --> 00:07:07,810
+00:07:03,700 --> 00:07:06,310
 data centre water use rising sharply
 
 166
-00:07:07,860 --> 00:07:11,830
+00:07:06,360 --> 00:07:10,950
 In 2025, it was 119 billion litres
 
 167
-00:07:11,880 --> 00:07:16,330
+00:07:11,000 --> 00:07:15,710
 By 2030, it is projected at more than 426 billion
 
 168
-00:07:16,380 --> 00:07:18,830
+00:07:15,760 --> 00:07:18,030
 Gulf summers push operators toward evaporative
 
 169
-00:07:18,880 --> 00:07:21,410
+00:07:18,080 --> 00:07:20,830
 cooling, which uses water to carry heat away
 
 170
-00:07:21,460 --> 00:07:25,410
+00:07:20,880 --> 00:07:25,050
 Khazna says it is exploring reuse of treated sewage water
 
 171
-00:07:25,460 --> 00:07:26,250
+00:07:25,100 --> 00:07:25,890
 Then came the strikes
 
 172
-00:07:26,300 --> 00:07:30,590
+00:07:25,940 --> 00:07:30,570
 In March 2026, AWS said two of its UAE facilities
 
 173
-00:07:30,640 --> 00:07:33,050
+00:07:30,620 --> 00:07:33,090
 were "directly struck" by drones
 
 174
-00:07:33,100 --> 00:07:35,250
+00:07:33,140 --> 00:07:35,470
 A strike near a Bahrain facility also caused
 
 175
-00:07:35,300 --> 00:07:36,330
+00:07:35,520 --> 00:07:37,470
 physical impacts
 
 176
-00:07:36,380 --> 00:07:40,250
+00:07:37,520 --> 00:07:40,570
 Fires set off sprinklers, which damaged equipment
 
 177
-00:07:40,300 --> 00:07:43,050
+00:07:40,620 --> 00:07:43,230
 To understand the damage, you need one term
 
 178
-00:07:43,100 --> 00:07:45,270
+00:07:43,280 --> 00:07:45,510
 An availability zone is a separate group of
 
 179
-00:07:45,320 --> 00:07:47,430
+00:07:45,560 --> 00:07:47,470
 data centres within a region
 
 180
-00:07:47,480 --> 00:07:49,910
+00:07:47,520 --> 00:07:49,810
 Clouds spread copies across zones, so losing
 
 181
-00:07:49,960 --> 00:07:51,890
+00:07:49,860 --> 00:07:51,830
 one should not lose your data
 
 182
-00:07:51,940 --> 00:07:55,470
+00:07:51,880 --> 00:07:55,510
 In September 2026, AWS said it could not restore
 
 183
-00:07:55,520 --> 00:07:58,270
+00:07:55,560 --> 00:07:58,350
 data held only in one UAE zone
 
 184
-00:07:58,320 --> 00:08:01,190
+00:07:58,400 --> 00:08:01,570
 In Bahrain, AWS said the damage exceeded what
 
 185
-00:08:01,240 --> 00:08:03,290
+00:08:01,620 --> 00:08:03,870
 its services spread across several zones are
 
 186
-00:08:03,340 --> 00:08:04,930
+00:08:03,920 --> 00:08:05,490
 designed to withstand
 
 187
-00:08:04,980 --> 00:08:07,450
+00:08:05,540 --> 00:08:08,430
 So what does all this mean if you run a business here?
 
 188
-00:08:07,500 --> 00:08:10,310
+00:08:08,480 --> 00:08:10,770
 Local cloud regions bring two promises
 
 189
-00:08:10,360 --> 00:08:13,210
+00:08:10,820 --> 00:08:13,730
 Microsoft describes them as "local data residency,"
 
 190
-00:08:13,260 --> 00:08:15,550
+00:08:13,780 --> 00:08:16,120
 meaning your data stays in the country, and
 
 191
-00:08:15,600 --> 00:08:18,630
-"low-latency access." Its Saudi Arabia East
+00:08:16,170 --> 00:08:19,190
+"low-latency access." Microsoft said the region
 
 192
-00:08:18,680 --> 00:08:21,290
-region has three availability zones
+00:08:19,240 --> 00:08:21,470
+would have three availability zones
 
 193
-00:08:21,340 --> 00:08:23,610
+00:08:21,520 --> 00:08:23,530
 And Knight Frank says Abu Dhabi's Digital Strategy
 
 194
-00:08:23,660 --> 00:08:27,650
+00:08:23,580 --> 00:08:27,370
 2025 to 2027 mandates sovereign cloud, meaning
 
 195
-00:08:27,700 --> 00:08:30,350
+00:08:27,420 --> 00:08:29,810
 cloud services kept under national control
 
 196
-00:08:30,400 --> 00:08:32,170
+00:08:29,860 --> 00:08:31,770
 The growth story continues
 
 197
-00:08:32,220 --> 00:08:35,370
+00:08:31,820 --> 00:08:35,100
 In its mid-2026 report, JLL put Middle East
 
 198
-00:08:35,420 --> 00:08:38,490
+00:08:35,150 --> 00:08:38,110
 live capacity at 1.6 gigawatts
 
 199
-00:08:38,540 --> 00:08:41,620
+00:08:38,160 --> 00:08:41,220
 It counted 2.6 gigawatts in development and
 
 200
-00:08:41,670 --> 00:08:43,790
+00:08:41,270 --> 00:08:43,370
 13.8 gigawatts planned
 
 201
-00:08:43,840 --> 00:08:46,850
+00:08:43,420 --> 00:08:46,630
 JLL still points to a quadrupling by 2030
 
 202
-00:08:46,900 --> 00:08:49,430
+00:08:46,680 --> 00:08:49,250
 It says conflict "stalled major completions,"
 
 203
-00:08:49,480 --> 00:08:52,230
+00:08:49,300 --> 00:08:51,690
 but schemes are "deferred rather than dropped."
 
 204
-00:08:52,280 --> 00:08:53,970
+00:08:51,740 --> 00:08:54,030
 There is a tension here
 
 205
-00:08:54,020 --> 00:08:56,910
+00:08:54,080 --> 00:08:56,930
 Residency rules ask you to keep data in the country
 
 206
-00:08:56,960 --> 00:08:59,690
+00:08:56,980 --> 00:08:59,710
 After the strikes, AWS advised customers to
 
 207
-00:08:59,740 --> 00:09:02,050
+00:08:59,760 --> 00:09:02,090
 back up data and consider moving workloads
 
 208
-00:09:02,100 --> 00:09:03,370
+00:09:02,140 --> 00:09:03,170
 to other regions
 
 209
-00:09:03,420 --> 00:09:06,130
+00:09:03,220 --> 00:09:05,970
 Every regulated business has to square those two
 
 210
-00:09:06,180 --> 00:09:08,530
+00:09:06,020 --> 00:09:08,270
 This next part is my personal view, and nothing
 
 211
-00:09:08,580 --> 00:09:10,330
+00:09:08,320 --> 00:09:10,010
 in it is investment advice
 
 212
-00:09:10,380 --> 00:09:12,230
+00:09:10,060 --> 00:09:11,890
 I've worked in this region's technology business
 
 213
-00:09:12,280 --> 00:09:14,590
+00:09:11,940 --> 00:09:14,170
 for most of my career, and I'm proud to see
 
 214
-00:09:14,640 --> 00:09:17,830
+00:09:14,220 --> 00:09:17,423
 the Gulf become a place where serious AI computing gets built
 
 215
-00:09:17,880 --> 00:09:20,470
+00:09:17,473 --> 00:09:20,170
 Here is what I take from 2026
 
 216
-00:09:20,520 --> 00:09:22,970
+00:09:20,220 --> 00:09:22,730
 "In the country" is not the same as "in a safe
 
 217
-00:09:23,020 --> 00:09:25,830
+00:09:22,780 --> 00:09:25,730
 place." A local cloud region is the starting
 
 218
-00:09:25,880 --> 00:09:27,790
+00:09:25,780 --> 00:09:27,530
 line, not the finish line
 
 219
-00:09:27,840 --> 00:09:30,410
+00:09:27,580 --> 00:09:30,150
 If your systems live in one zone, that zone
 
 220
-00:09:30,460 --> 00:09:32,450
+00:09:30,200 --> 00:09:32,450
 is a single point of failure
 
 221
-00:09:32,500 --> 00:09:34,450
+00:09:32,500 --> 00:09:34,490
 Spreading critical systems across zones and
 
 222
-00:09:34,500 --> 00:09:36,150
+00:09:34,540 --> 00:09:35,970
 regions costs money
 
 223
-00:09:36,200 --> 00:09:39,170
+00:09:36,020 --> 00:09:38,770
 In my experience, it costs far less than rebuilding
 
 224
-00:09:39,220 --> 00:09:40,790
+00:09:38,820 --> 00:09:40,350
 customers' trust
 
 225
-00:09:40,840 --> 00:09:42,910
+00:09:40,400 --> 00:09:42,350
 So the question for every board is simple
 
 226
-00:09:42,960 --> 00:09:46,350
+00:09:42,400 --> 00:09:46,030
 if one building goes dark, does your business keep running?
 
 227
-00:09:46,400 --> 00:09:47,310
+00:09:46,080 --> 00:09:46,970
 Three things to remember
 
 228
-00:09:47,360 --> 00:09:51,370
+00:09:47,020 --> 00:09:50,870
 One: AI data centres are measured in power
 
 229
-00:09:51,420 --> 00:09:53,930
+00:09:50,920 --> 00:09:53,470
 A hyperscale AI site can use as much electricity
 
 230
-00:09:53,980 --> 00:09:57,470
+00:09:53,520 --> 00:09:57,010
 as 100,000 homes, the IEA says
 
 231
-00:09:57,520 --> 00:10:00,070
+00:09:57,060 --> 00:09:59,510
 Two: the Gulf's plans are enormous
 
 232
-00:10:00,120 --> 00:10:02,970
+00:09:59,560 --> 00:10:02,630
 They include a 5-gigawatt campus in the UAE
 
 233
-00:10:03,020 --> 00:10:06,750
+00:10:02,680 --> 00:10:06,260
 In Saudi Arabia, HUMAIN's May 2025 target reached
 
 234
-00:10:06,800 --> 00:10:09,730
+00:10:06,310 --> 00:10:09,250
 6.6 gigawatts by 2034
 
 235
-00:10:09,780 --> 00:10:11,810
+00:10:09,300 --> 00:10:11,410
 Several key launch dates were still unconfirmed
 
 236
-00:10:11,860 --> 00:10:13,470
+00:10:11,460 --> 00:10:12,990
 when this was researched
 
 237
-00:10:13,520 --> 00:10:16,310
+00:10:13,040 --> 00:10:16,090
 Three: heat, water and resilience are part
 
 238
-00:10:16,360 --> 00:10:16,760
+00:10:16,140 --> 00:10:17,030
 of the bill
 
 239
-00:10:16,740 --> 00:10:19,670
+00:10:17,080 --> 00:10:19,550
 The 2026 strikes showed that data kept in a
 
 240
-00:10:19,720 --> 00:10:21,810
+00:10:19,600 --> 00:10:21,250
 single zone can be lost
 
 241
-00:10:21,860 --> 00:10:24,210
+00:10:21,300 --> 00:10:24,190
 Next in our AI in the Gulf series: AI rules
 
 242
-00:10:24,260 --> 00:10:27,110
+00:10:24,240 --> 00:10:27,370
 in the Gulf, and what businesses need to know
 
 243
-00:10:27,160 --> 00:10:29,390
+00:10:27,420 --> 00:10:29,670
 If this helped, give the video a like, then
 
 244
-00:10:29,440 --> 00:10:31,970
+00:10:29,720 --> 00:10:32,250
 subscribe and tell me in the comments: if one
 
 245
-00:10:32,020 --> 00:10:34,370
+00:10:32,300 --> 00:10:34,650
 building went dark, would your systems keep running?

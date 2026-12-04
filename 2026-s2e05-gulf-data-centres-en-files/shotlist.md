@@ -1,18 +1,18 @@
 ## Shot list
 
-Face on screen **0%** · 113 shots · 15 source · 27 number · 9 title · 60 stock · 1 photo · 1 generated · 0 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 116 shots · 16 source · 27 number · 9 title · 58 stock · 2 photo · 1 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
-- 13s stock shot at 622s (max 9s; the clip will loop or hold)
+- 14s motion shot at 621s (max 9s; the clip will loop or hold)
 - 49 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:08 | stock | neural network animation, glowing nodes |
+| 0:00–0:08 | motion | house animation |
 | 0:08–0:15 | stock | data center server racks with blinking lights |
-| 0:15–0:24 | stock | code on screen, dark editor |
+| 0:15–0:24 | motion | house animation |
 | 0:24–0:31 | stock | walking down a data center aisle between server racks |
 | 0:31–0:34 | stock | electricity substation transformers |
 | 0:34–0:41 | number | 10 to 25 megawatts / A traditional data centre, per the IEA |
@@ -48,7 +48,8 @@ Face on screen **0%** · 113 shots · 15 source · 27 number · 9 title · 60 st
 | 3:16–3:23 | stock | engineers in hard hats inspecting a building site |
 | 3:23–3:28 | stock | empty server room still under construction |
 | 3:28–3:31 | source | The National: Stargate UAE data centre to cost more than $30bn, AI minister says |
-| 3:31–3:39 | photo | Omar Sultan Al Olama / Omar Sultan Al Olama, UAE Minister of State for AI |
+| 3:31–3:34 | photo | Omar Sultan Al Olama / Omar Sultan Al Olama, UAE Minister of State for AI |
+| 3:34–3:39 | photo | Omar Sultan Al Olama / Omar Sultan Al Olama, UAE Minister of State for AI |
 | 3:39–3:45 | number | around 20 billion / First estimate, spring 2025 |
 | 3:45–3:48 | title | Reports differ |
 | 3:48–3:54 | source | DatacenterDynamics: G42 CEO says company will receive first AI chip shipments 'within months' to support initi |
@@ -69,60 +70,62 @@ Face on screen **0%** · 113 shots · 15 source · 27 number · 9 title · 60 st
 | 5:10–5:14 | source | DatacenterDynamics: Humain secures 211 plots of land in Saudi Arabia for data centers |
 | 5:14–5:19 | stock | Dammam city aerial view |
 | 5:19–5:26 | stock | concrete building frame at a construction site |
-| 5:26–5:32 | number | more than 5 billion dollars / HUMAIN and AWS AI Zone |
-| 5:32–5:37 | stock | cloud computing data hall with blue lights |
-| 5:37–5:45 | stock | telecommunications tower with antennas |
-| 5:45–5:52 | source | DatacenterDynamics: xAI and Humain to build 500MW Saudi Arabia data center |
+| 5:26–5:33 | number | more than 5 billion dollars / HUMAIN and AWS AI Zone |
+| 5:33–5:37 | stock | cloud computing data hall with blue lights |
+| 5:37–5:44 | stock | telecommunications tower with antennas |
+| 5:44–5:52 | source | DatacenterDynamics: xAI and Humain to build 500MW Saudi Arabia data center |
 | 5:52–5:59 | stock | cloud servers in a dark data hall |
 | 5:59–6:05 | source | Amazon: AWS to launch first cloud infrastructure region in Saudi Arabia by December 2026 |
 | 6:05–6:10 | source | Microsoft: Microsoft Announces That Saudi Arabia East Datacenter Region Will Be Available in November |
-| 6:10–6:19 | source | DatacenterDynamics: Consortium to develop 400MW hyperscale AI data center in Oman |
-| 6:19–6:22 | stock | Kuwait City skyline |
-| 6:22–6:31 | source | AGBI: Kuwait looks to the cloud as power grid feels the strain |
-| 6:31–6:39 | stock | Manama Bahrain skyline |
-| 6:39–6:45 | number | 18 to 27 degrees Celsius / ASHRAE recommended range |
-| 6:45–6:52 | stock | scorching sun over desert dunes |
-| 6:52–6:59 | stock | Dubai skyline in summer heat haze |
-| 6:59–7:07 | stock | industrial water pipes and valves |
-| 7:07–7:11 | number | 119 billion litres / Middle East and Africa data centre water use, 2025 |
-| 7:11–7:16 | number | more than 426 billion / Litres projected for 2030 |
-| 7:16–7:21 | stock | industrial cooling towers with water vapour |
-| 7:21–7:25 | stock | wastewater treatment plant tanks |
+| 6:10–6:15 | source | DatacenterDynamics: Consortium to develop 400MW hyperscale AI data center in Oman |
+| 6:15–6:21 | source | DatacenterDynamics: Consortium to develop 400MW hyperscale AI data center in Oman |
+| 6:21–6:29 | source | AGBI: Kuwait looks to the cloud as power grid feels the strain |
+| 6:29–6:33 | stock | Manama Bahrain skyline |
+| 6:33–6:38 | stock | Manama Bahrain skyline |
+| 6:38–6:44 | number | 18 to 27 degrees Celsius / ASHRAE recommended range |
+| 6:44–6:51 | stock | scorching sun over desert dunes |
+| 6:51–6:57 | stock | Dubai skyline in summer heat haze |
+| 6:57–7:06 | stock | industrial water pipes and valves |
+| 7:06–7:11 | number | 119 billion litres / Middle East and Africa data centre water use, 2025 |
+| 7:11–7:15 | number | more than 426 billion / Litres projected for 2030 |
+| 7:15–7:20 | stock | industrial cooling towers with water vapour |
+| 7:20–7:25 | stock | wastewater treatment plant tanks |
 | 7:25–7:33 | source | The Register: AWS says drones hit two of its datacenters in UAE |
-| 7:33–7:36 | title | Physical impacts in Bahrain |
-| 7:36–7:40 | stock | ceiling sprinkler head close-up |
+| 7:33–7:37 | title | Physical impacts in Bahrain |
+| 7:37–7:40 | stock | ceiling sprinkler head close-up |
 | 7:40–7:47 | stock | separate data center buildings on one campus, aerial |
 | 7:47–7:51 | stock | backup storage drives in a rack |
 | 7:51–7:58 | source | DatacenterDynamics: AWS 'unable to restore access' to data centers hit by Iran strikes |
 | 7:58–8:04 | stock | dark server room with equipment switched off |
 | 8:04–8:10 | stock | dark server room with equipment switched off |
-| 8:10–8:15 | stock | data stored on servers inside a country, network cables close-up |
-| 8:15–8:21 | number | 3 availability zones / Microsoft's Saudi Arabia East region |
+| 8:10–8:16 | stock | data stored on servers inside a country, network cables close-up |
+| 8:16–8:21 | number | 3 availability zones / Microsoft's Saudi Arabia East region |
 | 8:21–8:26 | stock | Abu Dhabi government district buildings |
-| 8:26–8:32 | stock | Abu Dhabi government district buildings |
-| 8:32–8:38 | number | 1.6 gigawatts / Middle East live capacity, mid-2026 (JLL) |
+| 8:26–8:31 | stock | Abu Dhabi government district buildings |
+| 8:31–8:38 | number | 1.6 gigawatts / Middle East live capacity, mid-2026 (JLL) |
 | 8:38–8:43 | number | 13.8 gigawatts / Planned in the Middle East (JLL) |
 | 8:43–8:46 | stock | cranes building a large industrial facility |
-| 8:46–8:52 | stock | idle construction site with cranes standing still |
-| 8:52–8:56 | title | Residency versus resilience |
+| 8:46–8:51 | stock | idle construction site with cranes standing still |
+| 8:51–8:56 | title | Residency versus resilience |
 | 8:56–9:01 | stock | data transfer between servers, glowing network cables |
 | 9:01–9:06 | stock | data transfer between servers, glowing network cables |
 | 9:06–9:10 | stock | professional working at a laptop by an office window |
 | 9:10–9:17 | stock | enterprise IT team working together in an office |
-| 9:17–9:23 | stock | row of new server racks in a fresh data hall |
-| 9:23–9:27 | stock | IT engineers walking through a server room |
+| 9:17–9:22 | stock | row of new server racks in a fresh data hall |
+| 9:22–9:27 | stock | IT engineers walking through a server room |
 | 9:27–9:32 | stock | single server rack with a red warning light |
 | 9:32–9:36 | stock | network cables connecting many server racks |
 | 9:36–9:40 | stock | business owner shaking hands with a customer |
 | 9:40–9:47 | stock | board of directors meeting around a table |
-| 9:47–9:51 | title | Measured in power |
-| 9:51–9:57 | stock | suburban houses at night with lights on |
-| 9:57–10:03 | title | Enormous plans |
-| 10:03–10:09 | stock | Riyadh business district at night |
+| 9:47–9:50 | title | Measured in power |
+| 9:50–9:56 | stock | suburban houses at night with lights on |
+| 9:56–9:59 | title | Enormous plans |
+| 9:59–10:02 | stock | huge data center campus at night, aerial |
+| 10:02–10:09 | stock | Riyadh business district at night |
 | 10:09–10:13 | stock | unfinished large building at dusk with cranes |
-| 10:13–10:16 | title | Heat, water and resilience |
-| 10:16–10:21 | stock | storage array of hard drives with blinking lights |
-| 10:21–10:34 | stock | network cables plugged into a switch |
+| 10:13–10:17 | title | Heat, water and resilience |
+| 10:17–10:21 | stock | storage array of hard drives with blinking lights |
+| 10:21–10:35 | motion | house animation |
 
 </details>
 

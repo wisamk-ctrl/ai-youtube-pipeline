@@ -1,15 +1,5 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 8.3,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "final_start": 0.0,
-    "final_end": 8.3
-  },
-  {
     "shot": 1,
     "start": 8.3,
     "end": 15.4,
@@ -18,16 +8,6 @@
     "url": "https://pixabay.com/videos/id-14907/",
     "final_start": 8.3,
     "final_end": 15.4
-  },
-  {
-    "shot": 2,
-    "start": 15.4,
-    "end": 24.4,
-    "search": "code on screen, dark editor",
-    "id": "pixabay_36503",
-    "url": "https://pixabay.com/videos/id-36503/",
-    "final_start": 15.4,
-    "final_end": 24.4
   },
   {
     "shot": 3,
@@ -112,41 +92,41 @@
   {
     "shot": 30,
     "start": 170.7,
-    "end": 179.6,
+    "end": 179.5,
     "search": "construction workers building a large data center",
     "id": "pixabay_67461",
     "url": "https://pixabay.com/videos/id-67461/",
     "final_start": 175.7,
-    "final_end": 184.6
+    "final_end": 184.5
   },
   {
     "shot": 31,
-    "start": 179.6,
-    "end": 186.3,
+    "start": 179.5,
+    "end": 186.4,
     "search": "GPU computing boards close-up",
     "id": "pixabay_267057",
     "url": "https://pixabay.com/videos/id-267057/",
-    "final_start": 184.6,
-    "final_end": 191.3
+    "final_start": 184.5,
+    "final_end": 191.4
   },
   {
     "shot": 34,
     "start": 193.3,
-    "end": 196.5,
+    "end": 196.6,
     "search": "tower cranes over a large construction site",
     "id": "pixabay_199375",
     "url": "https://pixabay.com/videos/id-199375/",
     "final_start": 198.3,
-    "final_end": 201.5
+    "final_end": 201.6
   },
   {
     "shot": 35,
-    "start": 196.5,
+    "start": 196.6,
     "end": 203.9,
     "search": "engineers in hard hats inspecting a building site",
     "id": "pixabay_121409",
     "url": "https://pixabay.com/videos/id-121409/",
-    "final_start": 201.5,
+    "final_start": 201.6,
     "final_end": 208.9
   },
   {
@@ -160,7 +140,7 @@
     "final_end": 213.4
   },
   {
-    "shot": 43,
+    "shot": 44,
     "start": 241.6,
     "end": 250.1,
     "search": "modern data center building exterior",
@@ -170,7 +150,7 @@
     "final_end": 255.1
   },
   {
-    "shot": 58,
+    "shot": 59,
     "start": 319.4,
     "end": 326.5,
     "search": "concrete building frame at a construction site",
@@ -180,123 +160,123 @@
     "final_end": 331.5
   },
   {
-    "shot": 63,
-    "start": 352.7,
+    "shot": 64,
+    "start": 352.6,
     "end": 359.1,
     "search": "cloud servers in a dark data hall",
     "id": "pixabay_20837",
     "url": "https://pixabay.com/videos/id-20837/",
-    "final_start": 357.7,
+    "final_start": 357.6,
     "final_end": 364.1
   },
   {
-    "shot": 73,
-    "start": 419.5,
-    "end": 427.9,
+    "shot": 75,
+    "start": 418.0,
+    "end": 426.4,
     "search": "industrial water pipes and valves",
     "id": "pixabay_190323",
     "url": "https://pixabay.com/videos/id-190323/",
-    "final_start": 424.5,
-    "final_end": 432.9
+    "final_start": 423.0,
+    "final_end": 431.4
   },
   {
-    "shot": 76,
-    "start": 436.4,
-    "end": 441.5,
+    "shot": 78,
+    "start": 435.8,
+    "end": 440.9,
     "search": "industrial cooling towers with water vapour",
     "id": "pixabay_13047",
     "url": "https://pixabay.com/videos/id-13047/",
-    "final_start": 441.4,
-    "final_end": 446.5
+    "final_start": 440.8,
+    "final_end": 445.9
   },
   {
-    "shot": 77,
-    "start": 441.5,
-    "end": 445.5,
+    "shot": 79,
+    "start": 440.9,
+    "end": 445.1,
     "search": "wastewater treatment plant tanks",
     "id": "pixabay_208788",
     "url": "https://pixabay.com/videos/id-208788/",
-    "final_start": 446.5,
-    "final_end": 450.5
+    "final_start": 445.9,
+    "final_end": 450.1
   },
   {
-    "shot": 92,
-    "start": 523.8,
-    "end": 526.9,
+    "shot": 94,
+    "start": 523.4,
+    "end": 526.7,
     "search": "cranes building a large industrial facility",
     "id": "pixabay_61695",
     "url": "https://pixabay.com/videos/id-61695/",
-    "final_start": 528.8,
-    "final_end": 531.9
+    "final_start": 528.4,
+    "final_end": 531.7
   },
   {
-    "shot": 93,
-    "start": 526.9,
-    "end": 532.3,
+    "shot": 95,
+    "start": 526.7,
+    "end": 531.7,
     "search": "idle construction site with cranes standing still",
     "id": "pixabay_41826",
     "url": "https://pixabay.com/videos/id-41826/",
-    "final_start": 531.9,
-    "final_end": 537.3
+    "final_start": 531.7,
+    "final_end": 536.7
   },
   {
-    "shot": 97,
-    "start": 546.2,
-    "end": 550.4,
+    "shot": 99,
+    "start": 546.0,
+    "end": 550.1,
     "search": "professional working at a laptop by an office window",
     "id": "pixabay_137265",
     "url": "https://pixabay.com/videos/id-137265/",
-    "final_start": 551.2,
-    "final_end": 555.4
+    "final_start": 551.0,
+    "final_end": 555.1
   },
   {
-    "shot": 98,
-    "start": 550.4,
-    "end": 557.9,
+    "shot": 100,
+    "start": 550.1,
+    "end": 557.5,
     "search": "enterprise IT team working together in an office",
     "id": "pixabay_137186",
     "url": "https://pixabay.com/videos/id-137186/",
-    "final_start": 555.4,
-    "final_end": 562.9
-  },
-  {
-    "shot": 104,
-    "start": 580.8,
-    "end": 587.4,
-    "search": "board of directors meeting around a table",
-    "id": "pixabay_137264",
-    "url": "https://pixabay.com/videos/id-137264/",
-    "final_start": 585.8,
-    "final_end": 592.4
+    "final_start": 555.1,
+    "final_end": 562.5
   },
   {
     "shot": 106,
-    "start": 591.4,
-    "end": 597.5,
+    "start": 580.4,
+    "end": 587.0,
+    "search": "board of directors meeting around a table",
+    "id": "pixabay_137264",
+    "url": "https://pixabay.com/videos/id-137264/",
+    "final_start": 585.4,
+    "final_end": 592.0
+  },
+  {
+    "shot": 108,
+    "start": 590.9,
+    "end": 596.7,
     "search": "suburban houses at night with lights on",
     "id": "pixabay_7922",
     "url": "https://pixabay.com/videos/id-7922/",
-    "final_start": 596.4,
-    "final_end": 602.5
+    "final_start": 595.9,
+    "final_end": 601.7
   },
   {
-    "shot": 109,
-    "start": 609.8,
-    "end": 613.5,
+    "shot": 112,
+    "start": 609.3,
+    "end": 613.0,
     "search": "unfinished large building at dusk with cranes",
     "id": "pixabay_40298",
     "url": "https://pixabay.com/videos/id-40298/",
-    "final_start": 614.8,
-    "final_end": 618.5
+    "final_start": 614.3,
+    "final_end": 618.0
   },
   {
-    "shot": 111,
-    "start": 616.7,
-    "end": 621.9,
+    "shot": 114,
+    "start": 617.1,
+    "end": 621.3,
     "search": "storage array of hard drives with blinking lights",
     "id": "pixabay_190482",
     "url": "https://pixabay.com/videos/id-190482/",
-    "final_start": 621.7,
-    "final_end": 626.9
+    "final_start": 622.1,
+    "final_end": 626.3
   }
 ]

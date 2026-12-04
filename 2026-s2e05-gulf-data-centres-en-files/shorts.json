@@ -5,7 +5,9 @@
     "end": 160.27,
     "file": "short_01.mp4",
     "episode_start": 137.65,
-    "hook": ""
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Saudi Arabia's HUMAIN and the rest of the Gulf",
@@ -13,14 +15,18 @@
     "end": 314.75,
     "file": "short_02.mp4",
     "episode_start": 289.16,
-    "hook": ""
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Heat, water and resilience",
-    "start": 395.11,
-    "end": 419.48,
+    "start": 393.69,
+    "end": 417.93,
     "file": "short_03.mp4",
-    "episode_start": 400.11,
-    "hook": ""
+    "episode_start": 398.69,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]
