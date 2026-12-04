@@ -1,26 +1,32 @@
 [
   {
     "title": "Three Gulf playbooks",
-    "start": 186.93,
-    "end": 217.83,
+    "start": 185.31,
+    "end": 215.73,
     "file": "short_01.mp4",
-    "episode_start": 191.93,
-    "hook": ""
+    "episode_start": 190.31,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "How US export rules work",
-    "start": 322.19,
-    "end": 350.55,
+    "start": 321.07,
+    "end": 349.55,
     "file": "short_02.mp4",
-    "episode_start": 327.19,
-    "hook": ""
+    "episode_start": 326.07,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
   },
   {
     "title": "Owned and rented layers",
-    "start": 443.11,
-    "end": 466.69,
+    "start": 441.63,
+    "end": 465.31,
     "file": "short_03.mp4",
-    "episode_start": 448.11,
-    "hook": ""
+    "episode_start": 446.63,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
   }
 ]

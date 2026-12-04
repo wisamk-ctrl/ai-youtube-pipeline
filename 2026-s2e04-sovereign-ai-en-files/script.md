@@ -1,11 +1,9 @@
 [On-Screen Text: The chips. The cloud. The rules. Whose are they?]
 
 [Face]
-Gulf states say they want their own AI.
-[Visual: stock AI chips on a circuit board macro]
-Yet much of the hardware, the cloud and the rules that govern them come from abroad. [Pause]
+The US and China control more than ninety per cent of the world's AI data-centre capacity, the Tony Blair Institute says. [Pause]
 [Visual: generated six glowing layers stacking into a tower, dark blue, slow push-in]
-By the end, you'll know what sovereign AI really means, layer by layer.
+So what does a Gulf state own when it says "our own AI"?
 
 [Pause]
 
@@ -26,10 +24,10 @@ NVIDIA, the chipmaker, defines sovereign AI as "a nation's domestic capability t
 
 [On-Screen Text: NVIDIA: "a nation's domestic capability to produce artificial intelligence"]
 
-[Visual: stock traditional Gulf architecture in an old town]
+[Visual: title Languages, values, culture, history]
 NVIDIA says the goal is to protect local languages, values, culture and history. [Pause]
 [Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
-Its chief, Jensen Huang, speaking in May 2025, put it more simply: "AI, like electricity and internet, is essential infrastructure for every nation."
+Jensen Huang, NVIDIA's chief executive, said in a May 2025 statement: "AI, like electricity and internet, is essential infrastructure for every nation."
 
 [On-Screen Text: Jensen Huang, May 2025: "AI, like electricity and internet, is essential infrastructure for every nation."]
 
@@ -74,7 +72,7 @@ Brookings calls it a range of strategies for making independent decisions about 
 
 [Visual: stock think tank researchers in a conference room]
 The Tony Blair Institute says it "is about strategic agency, not self-sufficiency."
-[Visual: photo Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs]
+[Visual: photo Muhanad Seloom | Muhanad Seloom, Doha Institute]
 And Muhanad Seloom, writing for the Middle East Council on Global Affairs, offers a clear test. Sovereignty, he writes, is "the capacity to make consequential choices without another party's permission."
 
 [Pause]
@@ -85,7 +83,7 @@ And Muhanad Seloom, writing for the Middle East Council on Global Affairs, offer
 If no country can own every layer, why is everyone chasing it?
 
 [Visual: title Four motives]
-Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says these share one underlying worry: dependence.
+Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says such motives point to one deeper concern: dependence.
 
 [Visual: stock huge data center hall aerial]
 The numbers show why.
@@ -94,7 +92,7 @@ The numbers show why.
 
 [On-Screen Text: US + China: more than 90% of global AI data-centre capacity (TBI, Jan 2026)]
 
-[Visual: number more than ninety per cent | of global AI data-centre capacity, US and China]
+[Visual: number more than ninety per cent | of AI data-centre capacity: US and China]
 The Tony Blair Institute said in early 2026 that the US and China control more than ninety per cent of global AI data-centre capacity.
 
 [Pause]
@@ -134,19 +132,19 @@ Now, how three Gulf states are actually doing it.
 [Visual: stock Abu Dhabi skyline aerial]
 The UAE started early.
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
-In 2017, WAM, the state news agency, reports, it appointed the world's first federal Minister of Artificial Intelligence, His Excellency Omar Sultan Al Olama.
-[Visual: stock university campus with students walking]
+In 2017, the UAE appointed His Excellency Omar Sultan Al Olama as Minister of State for Artificial Intelligence. WAM, the UAE's state news agency, calls that the first federal AI minister.
+[Visual: title MBZUAI, founded 2019]
 It founded the university MBZUAI in 2019.
-[Visual: stock digital government services on a tablet]
+[Visual: title UAE National Strategy for AI 2031]
 Its national strategy aims to make it a leading AI nation by 2031.
 
 [Pause]
 
-[Visual: number one and a half billion dollars | Microsoft's investment in G42, April 2024]
-In April 2024, Microsoft invested one and a half billion dollars in G42, Abu Dhabi's AI champion.
+[Visual: number one and a half billion dollars | Microsoft in G42, April 2024]
+In April 2024, Microsoft invested one and a half billion dollars in G42, the Abu Dhabi AI group.
 [Visual: source d61222f33c]
 G42 agreed to run its AI on Microsoft's Azure cloud.
-[Visual: source e9a54404c9]
+[Visual: title Intergovernmental Assurance Agreement]
 The deal sits under an agreement developed with both the UAE and US governments.
 
 [Pause]
@@ -155,10 +153,6 @@ The deal sits under an agreement developed with both the UAE and US governments.
 
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
 In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi.
-[Visual: stock electrical substation at night]
-A gigawatt is a unit of electrical power.
-[Visual: stock rows of servers with blinking lights]
-Here, it signals how much computing a site can run.
 [Visual: stock cloud data center corridor]
 WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
 
@@ -167,12 +161,12 @@ WAM reports its computing power is reserved for US hyperscalers, the giant cloud
 [Visual: source f2a13ffab4]
 Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle.
 [Visual: number 200 megawatts | first Stargate UAE phase, expected in 2026]
-In 2025, G42 said it expected the first 200 megawatts to go live in 2026.
+In 2025, G42 said it expected the first 200 megawatts to go live in 2026. The sources we checked do not confirm it is operating.
 
 [Pause]
 
 [Visual: title Falcon, Jais, K2 Think]
-The UAE has also released open-weight Arabic-capable models: Falcon, Jais and K2 Think.
+The UAE has also released open-weight models: Falcon, Jais and K2 Think.
 [Visual: stock developer downloading AI models on a laptop]
 Open-weight means anyone can download and run them.
 
@@ -187,12 +181,10 @@ The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by 
 
 [Pause]
 
-[On-Screen Text: HUMAIN: up to 500MW of AI factories | first phase: 18,000 GB300 chips]
+[On-Screen Text: HUMAIN and NVIDIA: up to 500 MW of AI data centres]
 
 [Visual: source f7e66de6d9]
-NVIDIA and HUMAIN announced plans for up to 500 megawatts of "AI factories," meaning large AI data centres.
-[Visual: number 18,000 | NVIDIA GB300 chips in the first phase]
-The first phase is a supercomputer with 18,000 of NVIDIA's GB300 chips.
+The Saudi episode covered its deals, led by a plan with NVIDIA for up to 500 megawatts of AI data centres.
 [Visual: stock Arabic chatbot conversation on a smartphone]
 HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority.
 
@@ -221,17 +213,17 @@ Next, the rulebook that decides who gets the chips, and a deadline that runs to 
 
 [Visual: stock shipping containers at a port terminal]
 Export controls are rules on which countries may buy sensitive technology.
-[Visual: stock Washington DC Capitol building]
+[Visual: title AI Diffusion Rule, January 2025]
 In January 2025, the Biden administration issued the AI Diffusion Rule. It sorted countries into three tiers.
 [Visual: stock customs officer inspecting cargo]
 Countries in the middle tier would have faced chip limits, many for the first time.
 
 [Pause]
 
-[On-Screen Text: Timeline: Jan 2025 Diffusion Rule → May 2025 not enforced → Nov 2025 chip approvals → Jul 2026 UAE upgrade → Nov 2026 rule formally rescinded]
+[On-Screen Text: Jan 2025: Diffusion Rule → May 2025: not enforced → Nov 2025: chip approvals]
 
 It was never enforced.
-[Visual: stock US government building with columns]
+[Visual: source 026f9946cb]
 In May 2025, the Commerce Department told officials not to enforce it.
 [Visual: stock officials signing an agreement at a table]
 Instead came country-by-country deals.
@@ -241,13 +233,15 @@ Instead came country-by-country deals.
 [On-Screen Text: Up to 35,000 GB300 systems each for HUMAIN and G42 (Nov 2025)]
 
 [Visual: source 259c9f0530]
-In November 2025, the data-centre trade publication DCD carried a Wall Street Journal report.
+We met the November 2025 approvals in the Saudi episode. [Pause]
 [Visual: number up to 35,000 | GB300 systems each for HUMAIN and G42]
-It said the US approved up to 35,000 GB300 systems each for HUMAIN and G42.
+DCD, a data-centre trade publication, carried a Wall Street Journal report that the US approved up to 35,000 GB300 systems each for HUMAIN and G42.
 [Visual: stock security guard at a data center entrance]
 Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
 
 [Pause]
+
+[On-Screen Text: Jul 2026: UAE upgrade → Nov 2026: Diffusion Rule formally rescinded]
 
 [Visual: stock AI chips on a production line]
 In July 2026, under a US Commerce Department rule, the UAE's export status was upgraded.
@@ -259,20 +253,20 @@ UAE government agencies and approved companies can receive advanced chips withou
 The approved companies include eight US firms, among them Microsoft and OpenAI. [Pause]
 [Visual: number 270 days | for G42 and Core42]
 G42 and its subsidiary Core42 got 270 days.
-[Visual: title Become US companies, or reapply]
-After that, they must "become US companies" or reapply.
+[Visual: title Become US companies, or seek an advisory opinion]
+After that, they must "become US companies" or apply for an advisory opinion.
 
 [Pause]
 
 [On-Screen Text: G42 / Core42 approval deadline: 6 April 2027 (under the July 2026 rule)]
 
-[Visual: source 026f9946cb]
+[Visual: title November 2026: Diffusion Rule rescinded]
 Then, in November 2026, a new US rule formally rescinded the Diffusion Rule.
 [Visual: stock network engineers in a data center control room]
 Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms.
 [Visual: title Licence needed, approval presumed]
 According to the consultancy EY, the UAE still needs a licence, but approval is presumed.
-[Visual: stock office workers in a modern Abu Dhabi tower]
+[Visual: title Approved companies keep their exemption]
 And its approved companies keep their exemption.
 
 [Pause]
@@ -299,7 +293,7 @@ And analysts at the IISS and Carnegie note that the new partnerships also create
 
 [On-Screen Text: Muhanad Seloom: "who holds the off-switch"]
 
-[Visual: photo Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs]
+[Visual: title Seloom: the chips and the cloud]
 Seloom puts it in two short lines.
 [Visual: stock microchip close-up under light]
 "The chips are American.

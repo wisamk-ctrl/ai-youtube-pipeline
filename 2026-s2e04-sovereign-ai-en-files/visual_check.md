@@ -1,8 +1,12 @@
 # Visual check
 
-⚠️ **Visual check did not run** (the model answered for no shot (outage or refusal)): look at the picture yourself
+⚠️ **Visual check: 2 to look at**
 
+| Shot | At | Kind | Problem | Why | Line |
+|---:|---|---|---|---|---|
+| 55 | 5:01 | stock | not the subject of the line | The frame shows a river-fronted skyline with the Bitexco-style tower, which looks like Ho Chi Minh City rather than Doha's West Bay skyline, so a viewer who knows the place would see the wrong city under a Qatar line. | Qatar's national AI company, Qai, launched in December 2025, under the Qatar Investment Authority |
+| 78 | 7:18 | stock | off-topic picture | The frame shows an aerial night view of a glowing highway interchange, not a supercomputer cluster, AI chips or data centres as requested, so it has nothing to do with the line. | means the most advanced AI chips and data centres |
 
-Not checked: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109 (no frame, or the model gave no answer).
+To overrule a flag, add a line `(shot number) why it is fine` to `reviewed/<week>/visual_ok.txt`.
 
-109 shots. Contact sheet: `contact_sheet.jpg`. One frame per shot: a fault that shows only at a clip's start or end is not seen.
+108 shots. Contact sheet: `contact_sheet.jpg`. One frame per shot: a fault that shows only at a clip's start or end is not seen.

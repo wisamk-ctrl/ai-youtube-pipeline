@@ -16,64 +16,64 @@
   {
     "kind": "onscreen",
     "text": "Tony Blair Institute: sovereignty \"is about strategic agency, not self-sufficiency\"",
-    "at": 107.74,
+    "at": 106.84,
     "seconds": 6.0,
     "png": "card_05_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Why every country wants it",
-    "at": 124.11,
-    "seconds": 62.72857142857144,
+    "at": 124.04,
+    "seconds": 61.077142857142874,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Three Gulf playbooks",
-    "at": 187.64,
-    "seconds": 134.35999999999996,
+    "at": 185.92,
+    "seconds": 135.07999999999996,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "How US export rules work",
-    "at": 322.8,
-    "seconds": 120.48000000000003,
+    "at": 321.8,
+    "seconds": 119.82000000000001,
     "png": "topic_03.png"
   },
   {
     "kind": "onscreen",
     "text": "Timeline: Jan 2025 Diffusion Rule → May 2025 not enforced → Nov 2025 chip approvals → Jul 2026 UAE upgrade → Nov 2026 rule formally rescinded",
-    "at": 344.44,
+    "at": 343.1,
     "seconds": 6.0,
     "png": "card_11_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Owned and rented layers",
-    "at": 444.08,
-    "seconds": 114.84000000000005,
+    "at": 442.42,
+    "seconds": 115.12000000000008,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Muhanad Seloom: \"who holds the off-switch\"",
-    "at": 461.96,
+    "at": 460.59,
     "seconds": 6.0,
     "png": "card_14_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Wissam's view",
-    "at": 516.14,
+    "at": 514.74,
     "seconds": 6.0,
     "png": "card_17_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 559.72,
-    "seconds": 46.663999999999945,
+    "at": 558.34,
+    "seconds": 46.68866699999997,
     "png": "topic_05.png"
   }
 ]

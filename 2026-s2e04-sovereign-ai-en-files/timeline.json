@@ -6,32 +6,32 @@
     },
     {
       "title": "Why every country wants it",
-      "start": 136.2
+      "start": 135.8
     },
     {
       "title": "Three Gulf playbooks",
-      "start": 192.24
+      "start": 190.52
     },
     {
       "title": "How US export rules work",
-      "start": 327.4
+      "start": 326.4
     },
     {
       "title": "Owned and rented layers",
-      "start": 448.68
+      "start": 447.02
     },
     {
       "title": "The bottom line",
-      "start": 564.32
+      "start": 562.94
     }
   ],
   "sting": {
-    "at": 21.441,
+    "at": 21.426,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 611.82,
+    "start": 610.45,
     "seconds": 15.0
   },
-  "duration": 626.82
+  "duration": 625.45
 }

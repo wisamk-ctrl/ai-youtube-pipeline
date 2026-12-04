@@ -1,292 +1,292 @@
 [
   {
-    "shot": 0,
-    "start": 0.0,
-    "end": 3.1,
-    "search": "neural network animation, glowing nodes",
-    "id": "pixabay_260163",
-    "url": "https://pixabay.com/videos/id-260163/",
-    "final_start": 0.0,
-    "final_end": 3.1
-  },
-  {
     "shot": 1,
     "start": 3.1,
-    "end": 8.0,
+    "end": 7.9,
     "search": "AI chips on a circuit board macro",
     "id": "pixabay_266876",
     "url": "https://pixabay.com/videos/id-266876/",
     "final_start": 3.1,
-    "final_end": 8.0
+    "final_end": 7.9
   },
   {
     "shot": 2,
-    "start": 8.0,
+    "start": 7.9,
     "end": 12.7,
     "search": "six glowing layers stacking into a tower, dark blue, slow push-in",
     "id": "pixabay_2882",
     "url": "https://pixabay.com/videos/id-2882/",
-    "final_start": 8.0,
+    "final_start": 7.9,
     "final_end": 12.7
   },
   {
-    "shot": 3,
-    "start": 12.7,
-    "end": 21.9,
-    "search": "server racks in a data centre, blue light",
-    "id": "pixabay_14907",
-    "url": "https://pixabay.com/videos/id-14907/",
-    "final_start": 12.7,
-    "final_end": 21.9
-  },
-  {
     "shot": 11,
-    "start": 59.8,
-    "end": 65.1,
+    "start": 58.8,
+    "end": 63.9,
     "search": "GPU chip close-up on a motherboard",
     "id": "pixabay_27725",
     "url": "https://pixabay.com/videos/id-27725/",
-    "final_start": 64.8,
-    "final_end": 70.1
+    "final_start": 63.8,
+    "final_end": 68.9
   },
   {
     "shot": 12,
-    "start": 65.1,
-    "end": 68.8,
+    "start": 63.9,
+    "end": 67.7,
     "search": "data center building exterior at night",
     "id": "pixabay_21985",
     "url": "https://pixabay.com/videos/id-21985/",
-    "final_start": 70.1,
-    "final_end": 73.8
+    "final_start": 68.9,
+    "final_end": 72.7
   },
   {
     "shot": 13,
-    "start": 68.8,
-    "end": 76.8,
+    "start": 67.7,
+    "end": 71.2,
     "search": "cloud computing network animation",
     "id": "pixabay_380315",
     "url": "https://pixabay.com/videos/id-380315/",
-    "final_start": 73.8,
-    "final_end": 81.8
+    "final_start": 72.7,
+    "final_end": 76.2
+  },
+  {
+    "shot": 14,
+    "start": 71.2,
+    "end": 78.7,
+    "search": "neural network animation, glowing nodes",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/",
+    "final_start": 76.2,
+    "final_end": 83.7
   },
   {
     "shot": 18,
-    "start": 98.7,
-    "end": 107.7,
+    "start": 98.2,
+    "end": 106.8,
     "search": "government policy meeting around a table",
     "id": "pixabay_137265",
     "url": "https://pixabay.com/videos/id-137265/",
-    "final_start": 103.7,
-    "final_end": 112.7
+    "final_start": 103.2,
+    "final_end": 111.8
   },
   {
     "shot": 22,
-    "start": 123.1,
-    "end": 128.3,
+    "start": 122.9,
+    "end": 128.4,
     "search": "digital globe with network connections",
     "id": "pixabay_270323",
     "url": "https://pixabay.com/videos/id-270323/",
-    "final_start": 128.1,
-    "final_end": 133.3
+    "final_start": 127.9,
+    "final_end": 133.4
   },
   {
-    "shot": 31,
-    "start": 171.8,
-    "end": 177.2,
+    "shot": 30,
+    "start": 170.8,
+    "end": 176.2,
     "search": "Arab colleagues talking in a modern office",
     "id": "pixabay_137264",
     "url": "https://pixabay.com/videos/id-137264/",
-    "final_start": 176.8,
-    "final_end": 182.2
+    "final_start": 175.8,
+    "final_end": 181.2
   },
   {
-    "shot": 37,
-    "start": 201.8,
-    "end": 205.7,
+    "shot": 36,
+    "start": 200.3,
+    "end": 204.2,
     "search": "university campus with students walking",
     "id": "pixabay_159029",
     "url": "https://pixabay.com/videos/id-159029/",
-    "final_start": 206.8,
-    "final_end": 210.7
+    "final_start": 205.3,
+    "final_end": 209.2
   },
   {
-    "shot": 43,
-    "start": 234.6,
-    "end": 238.3,
+    "shot": 42,
+    "start": 232.1,
+    "end": 235.8,
     "search": "rows of servers with blinking lights",
     "id": "pixabay_10873",
     "url": "https://pixabay.com/videos/id-10873/",
-    "final_start": 239.6,
-    "final_end": 243.3
+    "final_start": 237.1,
+    "final_end": 240.8
   },
   {
     "shot": 48,
-    "start": 265.9,
-    "end": 270.8,
+    "start": 266.4,
+    "end": 271.2,
     "search": "developer downloading AI models on a laptop",
     "id": "pixabay_1625",
     "url": "https://pixabay.com/videos/id-1625/",
-    "final_start": 270.9,
-    "final_end": 275.8
+    "final_start": 271.4,
+    "final_end": 276.2
   },
   {
     "shot": 53,
-    "start": 295.9,
-    "end": 302.6,
+    "start": 295.6,
+    "end": 301.1,
     "search": "Arabic chatbot conversation on a smartphone",
     "id": "pixabay_131161",
     "url": "https://pixabay.com/videos/id-131161/",
-    "final_start": 300.9,
-    "final_end": 307.6
+    "final_start": 300.6,
+    "final_end": 306.1
   },
   {
     "shot": 54,
-    "start": 302.6,
-    "end": 309.5,
+    "start": 301.1,
+    "end": 308.4,
     "search": "Doha skyline at night",
     "id": "pixabay_175858",
     "url": "https://pixabay.com/videos/id-175858/",
-    "final_start": 307.6,
-    "final_end": 314.5
+    "final_start": 306.1,
+    "final_end": 313.4
   },
   {
     "shot": 56,
-    "start": 314.0,
-    "end": 318.2,
+    "start": 312.9,
+    "end": 317.2,
     "search": "data center construction site with cranes",
     "id": "pixabay_199375",
     "url": "https://pixabay.com/videos/id-199375/",
-    "final_start": 319.0,
-    "final_end": 323.2
+    "final_start": 317.9,
+    "final_end": 322.2
   },
   {
     "shot": 57,
-    "start": 318.2,
-    "end": 322.4,
+    "start": 317.2,
+    "end": 321.4,
     "search": "Arabic text on a laptop screen",
     "id": "pixabay_31392",
     "url": "https://pixabay.com/videos/id-31392/",
-    "final_start": 323.2,
-    "final_end": 327.4
+    "final_start": 322.2,
+    "final_end": 326.4
   },
   {
     "shot": 59,
-    "start": 329.0,
-    "end": 333.1,
+    "start": 326.9,
+    "end": 331.8,
     "search": "shipping containers at a port terminal",
     "id": "pixabay_23008",
     "url": "https://pixabay.com/videos/id-23008/",
-    "final_start": 334.0,
-    "final_end": 338.1
+    "final_start": 331.9,
+    "final_end": 336.8
   },
   {
     "shot": 60,
-    "start": 333.1,
-    "end": 340.5,
+    "start": 331.8,
+    "end": 339.2,
     "search": "Washington DC Capitol building",
     "id": "pixabay_239278",
     "url": "https://pixabay.com/videos/id-239278/",
-    "final_start": 338.1,
-    "final_end": 345.5
+    "final_start": 336.8,
+    "final_end": 344.2
   },
   {
-    "shot": 67,
-    "start": 373.4,
-    "end": 379.8,
+    "shot": 66,
+    "start": 372.0,
+    "end": 378.5,
     "search": "AI chips on a production line",
     "id": "pixabay_159021",
     "url": "https://pixabay.com/videos/id-159021/",
-    "final_start": 378.4,
-    "final_end": 384.8
+    "final_start": 377.0,
+    "final_end": 383.5
   },
   {
-    "shot": 69,
-    "start": 386.8,
-    "end": 392.4,
+    "shot": 68,
+    "start": 385.5,
+    "end": 391.0,
     "search": "server hardware being unboxed in a data center",
     "id": "pixabay_14906",
     "url": "https://pixabay.com/videos/id-14906/",
-    "final_start": 391.8,
-    "final_end": 397.4
+    "final_start": 390.5,
+    "final_end": 396.0
   },
   {
-    "shot": 76,
-    "start": 426.4,
-    "end": 431.3,
+    "shot": 73,
+    "start": 411.1,
+    "end": 418.8,
+    "search": "network engineers in a data center control room",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "final_start": 416.1,
+    "final_end": 423.8
+  },
+  {
+    "shot": 75,
+    "start": 425.0,
+    "end": 429.9,
     "search": "office workers in a modern Abu Dhabi tower",
     "id": "pixabay_4737",
     "url": "https://pixabay.com/videos/id-4737/",
-    "final_start": 431.4,
-    "final_end": 436.3
+    "final_start": 430.0,
+    "final_end": 434.9
   },
   {
-    "shot": 78,
-    "start": 439.9,
-    "end": 443.7,
+    "shot": 77,
+    "start": 438.4,
+    "end": 442.0,
     "search": "supercomputer cluster with glowing lights",
     "id": "pixabay_220940",
     "url": "https://pixabay.com/videos/id-220940/",
-    "final_start": 444.9,
-    "final_end": 448.7
+    "final_start": 443.4,
+    "final_end": 447.0
   },
   {
-    "shot": 80,
-    "start": 447.9,
-    "end": 452.6,
+    "shot": 79,
+    "start": 446.5,
+    "end": 451.2,
     "search": "unfinished concrete building construction",
     "id": "pixabay_41826",
     "url": "https://pixabay.com/videos/id-41826/",
-    "final_start": 452.9,
-    "final_end": 457.6
+    "final_start": 451.5,
+    "final_end": 456.2
   },
   {
-    "shot": 81,
-    "start": 452.6,
-    "end": 457.3,
+    "shot": 80,
+    "start": 451.2,
+    "end": 455.9,
     "search": "unfinished concrete building construction",
     "id": "pixabay_40296",
     "url": "https://pixabay.com/videos/id-40296/",
-    "final_start": 457.6,
-    "final_end": 462.3
+    "final_start": 456.2,
+    "final_end": 460.9
   },
   {
-    "shot": 92,
-    "start": 510.2,
-    "end": 516.1,
+    "shot": 91,
+    "start": 508.9,
+    "end": 514.7,
     "search": "business negotiation at a conference table",
     "id": "pixabay_137260",
     "url": "https://pixabay.com/videos/id-137260/",
-    "final_start": 515.2,
-    "final_end": 521.1
+    "final_start": 513.9,
+    "final_end": 519.7
   },
   {
-    "shot": 93,
-    "start": 516.1,
-    "end": 520.9,
+    "shot": 92,
+    "start": 514.7,
+    "end": 519.5,
     "search": "consultant at a desk with a laptop",
     "id": "pixabay_31806",
     "url": "https://pixabay.com/videos/id-31806/",
-    "final_start": 521.1,
-    "final_end": 525.9
+    "final_start": 519.7,
+    "final_end": 524.5
   },
   {
-    "shot": 94,
-    "start": 520.9,
-    "end": 525.7,
+    "shot": 93,
+    "start": 519.5,
+    "end": 524.3,
     "search": "software sales meeting in an office",
     "id": "pixabay_137263",
     "url": "https://pixabay.com/videos/id-137263/",
-    "final_start": 525.9,
-    "final_end": 530.7
+    "final_start": 524.5,
+    "final_end": 529.3
   },
   {
-    "shot": 97,
-    "start": 536.9,
-    "end": 541.5,
+    "shot": 96,
+    "start": 535.5,
+    "end": 540.2,
     "search": "semiconductor wafer production line",
     "id": "pixabay_8686",
     "url": "https://pixabay.com/videos/id-8686/",
-    "final_start": 541.9,
-    "final_end": 546.5
+    "final_start": 540.5,
+    "final_end": 545.2
   }
 ]
