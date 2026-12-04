@@ -4,7 +4,7 @@ In the UAE, one AI tool can fall under any of three data protection laws. [Pause
 
 [Pause]
 
-By the end, you'll have a clear map of the Gulf's AI and data rules.
+This episode is a map of the Gulf's AI and data rules.
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
@@ -14,7 +14,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [On-Screen Text: Informational only, not legal advice]
 
-Quick note: this is information, not legal advice. Rules change, so check the current text with a lawyer.
+Quick note: this is information, not legal advice. Rules change, and the current official text and a qualified lawyer have the final word.
 
 [Pause]
 
@@ -40,7 +40,7 @@ The law firm HFW warns that a "one size fits all" Gulf strategy raises the risk 
 
 [Pause]
 
-Here's how different they are. Ask a basic question. When can you use someone's personal data without their consent?
+Here's how different they are. Take a basic question. When can you use someone's personal data without their consent?
 
 [Pause]
 
@@ -84,7 +84,7 @@ Penalty amounts come separately. The law leaves them to a Cabinet decision, and 
 
 [Pause]
 
-The law's text already lists duties. You need consent, unless an exception applies. You keep a record of the data you process. You secure it, with measures such as encryption. [Pause] And if there's a breach, you tell the regulator.
+The law's text already lists duties: consent unless an exception applies, and a record of the data processed. Security measures, such as encryption, are on the list. [Pause] So is notifying the regulator of a breach.
 
 [Pause]
 
@@ -102,7 +102,7 @@ Then there's the regulator.
 
 In June 2026, the UAE approved a new Artificial Intelligence and Data Authority. [Pause] The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
-It takes over functions from three bodies, including the UAE Data Office. His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it.
+It takes over functions from three bodies, including the UAE Data Office. His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, was appointed to chair it.
 
 [Pause]
 
@@ -240,7 +240,7 @@ The note says boards and senior management are accountable for AI outcomes. Bank
 
 [Pause]
 
-Models should be bias-tested, meaning checked for unfair outcomes, at least once a year, or whenever a model is materially changed. [Pause] The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
+Models should be bias-tested, meaning checked for unfair outcomes, once a year, or whenever a model is materially changed. [Pause] The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
 
 [Pause]
 
@@ -248,15 +248,15 @@ The note says banks stay responsible for outsourced AI and should always be able
 
 [Pause]
 
-So if you sell AI to a bank here, expect these questions. Can the bank switch it off? Where is the bias test? What is the model's risk rating?
+So anyone selling AI to a bank here can expect these questions. Can the bank switch it off? Where is the bias test? What is the model's risk rating?
 
 [Pause]
 
 [On-Screen Text: Wissam's view]
 
-What follows is my personal view. It is not legal advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view. It is not legal advice. [DRAFT VIEW: founder to confirm]
 
-I sold software to banks in this region for many years, and I noticed one pattern. [Pause] Banks are where rules get rehearsed. If you want a sense of where AI governance may go next, the central bank notes are a good place to start.
+I sold software to banks in this region for many years, and I noticed one pattern. [Pause] Banks are where rules get rehearsed. If you want a sense of where AI governance may go next, the UAE central bank's guidance note is a good place to start.
 
 [Pause]
 
@@ -264,7 +264,7 @@ A list of every model. A human who can press stop. Explanations in Arabic and En
 
 [Pause]
 
-My second view is about patience. I wouldn't wait for every detail. The law's text is published, and a lawyer can tell you what applies to you today. [Pause] And I like the direction. Regulators here publish, consult and update. The companies that will feel most at home already know where their data sits, and which AI touches it.
+And I like the direction. Regulators here publish, consult and update. The companies that will feel most at home already know where their data sits, and which AI touches it.
 
 [Pause]
 
@@ -274,7 +274,7 @@ Three things to remember.
 
 One: there is no single Gulf AI law. Several data regimes apply, and in the UAE, where your company sits decides which one.
 
-Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the central banks' guidance for banks. The ethics documents are mostly voluntary.
+Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the UAE central bank's guidance note for banks. The ethics documents are mostly voluntary.
 
 [Pause]
 

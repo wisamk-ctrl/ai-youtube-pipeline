@@ -1,11 +1,7 @@
 [Face]
-Egypt has launched its own Arabic model.
-[Visual: stock Istanbul skyline at dusk]
-Türkiye wants a gigawatt of AI capacity.
-[Visual: stock Amman Jordan city view]
-Jordan publishes how many of its 68 AI projects are done. [Pause]
+Jordan has 68 AI projects, and it publishes how many are in implementation or complete: 42. [Pause]
 [Visual: stock digital globe with network connections over the Middle East]
-By the end, you'll know what each of them is betting on, and which can show results.
+So who else, beyond the UAE and Saudi Arabia, can show results?
 
 [Pause]
 
@@ -31,7 +27,7 @@ The ministry called it the first strategy of its kind written jointly by a gover
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
 [Visual: number 9 billion riyals | Qatar digital incentive package, May 2024]
-In May 2024, Qatar's communications minister pointed to a nine-billion-riyal digital incentive package. [Pause]
+In May 2024, His Excellency Mohammed bin Ali Al Mannai, Qatar's Minister of Communications and Information Technology, pointed to a nine-billion-riyal digital incentive package. [Pause]
 [Visual: stock startup founders working in a modern office]
 He also cited a billion-dollar fund for regional entrepreneurs.
 
@@ -40,16 +36,14 @@ He also cited a billion-dollar fund for regional entrepreneurs.
 [Visual: stock Doha financial district towers in daylight]
 Then the money got bigger.
 [Visual: number 20 billion dollars | Brookfield and Qai AI infrastructure venture, Dec 2025]
-In December 2025, Brookfield, a global investment firm, and Qai, the AI company of Qatar's sovereign wealth fund, announced a 20-billion-dollar AI infrastructure venture.
-[Visual: title Sovereign AI, revisited]
-We met it in the sovereign AI episode.
+In December 2025 came the 20-billion-dollar Brookfield venture we met in the sovereign AI episode, with Qai, the AI company of Qatar's sovereign wealth fund.
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure venture (Dec 2025)]
 
 [Visual: stock aerial view of a data center campus]
 It covers Qatar and some international markets. [Pause]
-[Visual: stock data center server hall under construction]
-Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East.
+[Visual: photo Bruce Flatt | Bruce Flatt, CEO of Brookfield]
+Bruce Flatt, Brookfield's chief executive, called it the firm's first AI infrastructure investment in the Middle East.
 
 [Pause]
 
@@ -82,7 +76,7 @@ The other, with 9 billion, was built on Gemma, Google's open model.
 
 [Pause]
 
-[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0: said in Dec 2025 to be due Dec 2026]
+[On-Screen Text: Fanar: Dec 2024 → Fanar 2.0: Dec 2025 → Fanar 3.0: was due Dec 2026]
 
 [Visual: number 27 billion parameters | Fanar 2.0, December 2025]
 QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters.
@@ -140,7 +134,7 @@ Kuwait's wealth fund also looks abroad.
 [Visual: source 82590b597d]
 In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. [Pause]
 [Visual: stock investors signing a partnership agreement]
-It would join the AI Infrastructure Partnership, founded by the investment firm BlackRock, with Microsoft and Abu Dhabi's MGX.
+It would join the AI Infrastructure Partnership, founded by the investment firm BlackRock, with Microsoft and MGX, an Abu Dhabi-backed investment company.
 [Visual: title Contribution not disclosed]
 Kuwait's contribution was not disclosed.
 
@@ -221,7 +215,7 @@ The 2030 targets include more than 30,000 trained AI specialists.
 [On-Screen Text: Microsoft pledge: train and certify 100,000 people in AI in Egypt]
 
 [Visual: stock students learning programming in a computer classroom]
-At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause]
+Alongside the strategy, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause]
 [Visual: number 42.7 billion dollars | Egypt's AI-related value target by 2030]
 Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030.
 
@@ -301,8 +295,6 @@ It has 16 actions under four pillars: Recognise, Benefit, Produce and Govern.
 
 [Visual: number at least one gigawatt | Türkiye AI and data-centre capacity target]
 It targets at least one gigawatt of AI and data-centre capacity.
-[Visual: stock electricity cables feeding a data center]
-A gigawatt measures power, here how much electricity those data centres can draw.
 [Visual: source 5a8eee9d7b]
 It also targets at least 10 billion dollars of mainly private investment.
 
@@ -334,7 +326,7 @@ Kumru, from the startup VNGRS, has 7.4 billion parameters.
 [Visual: stock consumer graphics card being installed in a PC]
 It runs on a consumer graphics card with 16 gigabytes of memory.
 [Visual: stock on-premises server room inside a bank office]
-That suits regulated sectors that need AI on their own premises.
+VNGRS says it is aimed at regulated sectors that need AI on their own premises.
 
 [Pause]
 
@@ -344,7 +336,7 @@ HAVELSAN, a Turkish defence-technology company, has a platform called MAIN.
 It contains a 9-billion-parameter Turkish-focused model.
 [Visual: stock software developers testing a new AI model]
 And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers. [Pause]
-[Visual: stock Ankara data center construction site]
+[Visual: title Ankara data centres: due 2028]
 And Turkcell and Google Cloud data centres in Ankara are expected to be fully operational by 2028.
 
 [Pause]
@@ -395,7 +387,7 @@ Capital: Qatar and Kuwait use wealth funds to buy into computing power.
 [Visual: stock policy papers signed on a government desk]
 Rules: Bahrain writes policy first.
 [Visual: stock Arabic language AI model on a computer screen]
-National models: Qatar, Egypt, Oman, Türkiye and Morocco.
+National models, built or planned: Qatar, Egypt, Oman, Türkiye and Morocco.
 [Visual: stock classroom of adults learning AI skills on laptops]
 Skills at scale: Egypt, Türkiye and Morocco.
 [Visual: stock project manager presenting progress to a team]
@@ -412,20 +404,20 @@ This next part is my personal view.
 
 [Visual: stock cloud servers and local servers side by side in a data hall]
 On models, I don't think it's either-or. Renting a global cloud gets you moving quickly.
-[Visual: stock family talking together at home in Arabic, natural light]
+[Visual: title When a national model earns its place]
 A national model earns its place when it understands how people actually speak, and when sensitive data must stay at home.
 
 [Pause]
 
 [Visual: stock young Arab developers coding together in an office]
-And I'm proud to see so many countries in this region building AI in their own languages.
+And I'm glad so many countries in this region are building AI in their own languages.
 [Visual: stock people using AI apps on smartphones in a cafe]
 Headline numbers get the attention, but the number I'd watch is usage.
 [Visual: stock team ticking off completed tasks on a whiteboard]
 Jordan counting finished projects, and Qatar reporting active users, show the right instinct. [Pause]
 [Visual: stock business leader reading a plan at a desk]
 So the question I'd ask of any plan is simple. [Pause] What will actually run on this, and who will measure it?
-[Visual: stock audience listening at a technology conference]
+[Visual: title What's your view?]
 That's my view. I'd like to hear yours.
 
 [Section: The bottom line]
@@ -435,7 +427,7 @@ Three things to remember.
 
 [Visual: title Different paths]
 One: beyond the UAE and Saudi Arabia, countries take different paths.
-[Visual: stock government ministers' building with columns]
+[Visual: title Capital, rules, models, skills]
 Some lead with capital, some with rules, some with models or skills.
 
 [Visual: title Rent and build]

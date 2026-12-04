@@ -1,4 +1,4 @@
-Arabic is a whole region's language. Yet Qatar's research institute QCRI says it's half a percent of web data. [Pause] So the region builds its own models, and almost every maker claims first place. By the end, you'll know how to judge them.
+Arabic is a whole region's language. Yet Qatar's research institute QCRI says it's half a per cent of web data. [Pause] So the region builds its own models, and almost every maker claims first place. By the end, you'll know how to judge them.
 
 [On-Screen Text: ~0.5% of web data is Arabic (Fanar 2.0 paper, QCRI)]
 
@@ -24,7 +24,7 @@ Fourth, and hardest, is tokenisation. A token is a small piece of text: a word, 
 
 An illustration, not a measurement. Picture a cashier who only stocks big banknotes in one currency. Pay in English, and the bill is settled in a few big notes. [Pause] Pay in Arabic, and the cashier counts it out in small coins. More pieces, more time, more cost. [Pause] And less fits in the till. That till is the context window, meaning how much text a model can hold at once.
 
-Spelling and diacritics, the small marks that show pronunciation, add more pieces. [Pause] One study cut tokens per word by 18 percent just by normalising spelling, such as the different ways of writing Alif, the first letter of the alphabet.
+Spelling and diacritics, the small marks that show pronunciation, add more pieces. [Pause] One study cut tokens per word by 18 per cent just by normalising spelling, such as the different ways of writing Alif, the first letter of the alphabet.
 
 [On-Screen Text: Normalising spelling: 1.35 → 1.199 tokens per word (AraToken)]
 
@@ -42,7 +42,7 @@ Jais came first. [Pause] Inception, part of the Abu Dhabi AI group G42, released
 
 Jais 2 arrived in December 2025. It came in two sizes, 8 billion and 70 billion parameters. It was trained from scratch, built from zero rather than adapted from another company's model. [Pause] It also has its own Arabic-centric vocabulary of more than 150,000 tokens. That's our cashier, finally stocking the right denominations. [Pause] Its licence permits commercial use.
 
-[Pause] On AraGen, an Arabic benchmark, the large Jais 2 scores about 71 percent, its model card reports. Qwen, a rival open model of similar size, scores about 63. [Pause] Llama, another rival open model, scores about 61. The same card shows Jais 2 trailing both on English instruction-following.
+[Pause] On AraGen, an Arabic benchmark, the large Jais 2 scores about 71 per cent, its model card reports. Qwen, a rival open model of similar size, scores about 63. [Pause] Llama, another rival open model, scores about 61. The same card shows Jais 2 trailing both on English instruction-following.
 
 [On-Screen Text: AraGen (self-reported): Jais-2-70B 70.71% | Qwen2.5-72B 62.58% | Llama-3.3-70B 61.29%]
 
@@ -54,7 +54,7 @@ Falcon-H1 Arabic followed in January 2026, with up to 34 billion parameters. [Pa
 
 [On-Screen Text: Falcon-H1 Arabic 34B: 75.36% OALL average (TII, January 2026)]
 
-Then in October 2026 came Falcon-Emirati, a seven-billion-parameter model for the Emirati dialect. [Pause] TII says it scored 84.83 percent on Alyah, an Emirati benchmark.
+Then in October 2026 came Falcon-Emirati, a seven-billion-parameter model for the Emirati dialect. [Pause] TII says it scored 84.83 per cent on Alyah, an Emirati benchmark.
 
 [On-Screen Text: Falcon-Emirati: 84.83% on Alyah (TII, October 2026)]
 
@@ -80,17 +80,17 @@ And for a bank or a ministry, this is the line to notice. HUMAIN says the servic
 
 Now to Doha, and then a few players beyond the three hubs. [Pause]
 
-Fanar is built by QCRI, Qatar's national computing research institute, at Hamad Bin Khalifa University. [Pause] The first version, described in January 2025, had two models: one trained from scratch, and one that started from Google's open Gemma-2 and kept learning.
+Fanar is built by QCRI, the Qatar Computing Research Institute, at Hamad Bin Khalifa University. [Pause] The first version, described in January 2025, had two models: one trained from scratch, and one that started from Google's open Gemma-2 and kept learning.
 
 [Pause]
 
 Fanar is a platform, not just a model. It includes an Islamic retrieval system for religious questions, meaning it looks things up in trusted sources before answering.
 
-Fanar 2.0 was announced in December 2025, with its technical paper in March 2026. Its core model builds on Gemma 3, Google's open model. [Pause] QCRI says it was trained on eight times less text than Fanar 1.0. [Pause] Yet on a standard Arabic knowledge test, the model card reports a jump of more than seven points. [Pause] The score went from 67.35 to 74.67 percent. [Pause] The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content, and FanarGuard, a safety filter.
+Fanar 2.0 was announced in December 2025, with its technical paper in March 2026. Its core model builds on Gemma 3, Google's open model. [Pause] QCRI says it was trained on eight times less text than Fanar 1.0. [Pause] Yet on a standard Arabic knowledge test, the model card reports a jump of more than seven points. [Pause] The score went from 67.35 to 74.67 per cent. [Pause] The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content, and FanarGuard, a safety filter.
 
 [On-Screen Text: Fanar-2-27B (from Gemma-3-27B): ArabicMMLU 67.35% → 74.67% | Apache 2.0]
 
-Back in Abu Dhabi, MBZUAI, with G42, released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
+Back in Abu Dhabi, MBZUAI released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
 
 [Pause]
 
@@ -106,13 +106,13 @@ Leaderboards rank models on shared tests. The Open Arabic LLM Leaderboard launch
 
 [On-Screen Text: OALL (May 2024) · BALSAM (SDAIA, Sep 2024) · AraGen (Dec 2024)]
 
-Ask the makers, and several of them are number one. In January 2026, TII said Falcon-H1 Arabic leads its leaderboard across sizes. [Pause] The Jais 2 report claims leading results among the models it evaluated. In October 2026, MBZUAI's Institute of Foundation Models published its own table, with a small Jais 3 ahead of similar-sized open rivals on Arabic. [Pause] Most of these scores are self-reported, so check who measured them, and against what.
+Ask the makers, and several of them are number one. In January 2026, TII said Falcon-H1 Arabic leads the Open Arabic LLM Leaderboard across sizes. [Pause] The Jais 2 report claims leading results among the models it evaluated. In October 2026, MBZUAI's Institute of Foundation Models published its own table, with a small Jais 3 ahead of similar-sized open rivals on Arabic. [Pause] Most of these scores are self-reported, so it matters who measured them, and against what.
 
-[On-Screen Text: Licences: Jais 2 Apache 2.0 | Falcon: TII Falcon License (Apache-based) | Fanar 2 Apache 2.0 | Command R7B Arabic: non-commercial | HUMAIN Chat: a service, no open weights]
+[On-Screen Text: Open: Jais 2, Fanar 2 | Non-commercial: Command R7B Arabic | Service only: HUMAIN Chat]
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, and nothing in it is legal or investment advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view. Nothing in it is legal or investment advice. [DRAFT VIEW: founder to confirm]
 
 I'll say this once, as an Arabic speaker: I'm proud to see models built in this region that try to understand how we actually talk. [Pause] But in my years selling software here, I've learned that a headline ranking rarely decides a deal. Fit decides it. [Pause] Does the model understand the dialect your customers speak? Does the licence allow what you plan to do? And where does your data live? [Pause] A model that tops a leaderboard but doesn't fit your data rules or your contract terms isn't the best model for you. I'd rather see a team run five candidates on its own documents than read five press releases. [Pause] So here's the question I'll be watching. When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model? [Pause] Or a global model that has simply got better at Arabic? I don't think the answer will be the same everywhere.
 
@@ -124,7 +124,7 @@ First, Arabic is hard for AI. There's little data, many dialects, mixed language
 
 Second, the region's builders take different roads. Jais's flagships are large. Falcon focuses on efficient models and dialects. ALLaM teaches Arabic as a second language, and powers HUMAIN Chat. Fanar adapts strong open models and wraps them in a platform. [Pause]
 
-Third, read every "number one" claim carefully. Check who measured it, when, and against whom. And check the licence. [Pause]
+Third, every "number one" claim needs a careful read. The useful questions are who measured it, when, against whom, and what the licence allows. [Pause]
 
 [Pause 2s]
 
