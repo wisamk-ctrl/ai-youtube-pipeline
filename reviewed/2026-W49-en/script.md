@@ -29,7 +29,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: The UAE's 80,000-Person Agent Plan]
 
-[Visual: stock Abu Dhabi city aerial view by day]
+[Visual: stock Abu Dhabi skyline]
 Let's start in Abu Dhabi.
 
 [Visual: title WAM, 27 November: nine technology partners]
@@ -46,7 +46,7 @@ The global ones are Microsoft, Google Cloud, Oracle, Amazon Web Services and Acc
 [Visual: number 80,000 | federal employees to be trained in agentic AI]
 WAM calls it the government's largest training programme. It aims to give more than 80,000 employees agentic AI skills.
 
-[Visual: stock employees attending a training seminar]
+[Visual: stock business training seminar]
 To put 80,000 in perspective: this is not one department. The training runs in five tiers, from leadership to the general workforce.
 
 [Visual: number 1,000 | trainers from 50 federal entities]
@@ -93,7 +93,7 @@ And the word "sovereign" matters. It signals that where the models run, and who 
 
 [Pause]
 
-[Visual: stock calendar timeline, animation]
+[Visual: stock calendar pages]
 What are we watching? Which services and processes move first, and how the two-year target is measured.
 
 [Pause 2s]
@@ -158,7 +158,7 @@ This adds a third: a frontier model, at home, with the vendor running the hardwa
 
 [Pause]
 
-[Visual: stock Istanbul skyline over the Bosphorus]
+[Visual: stock Istanbul skyline]
 One of the first names is from our region. Akbank, one of Türkiye's largest private banks, is looking at it.
 
 [Visual: title "Strict local regulations on where systems and data must reside"]
@@ -166,7 +166,7 @@ Its executive vice president, Gökhan Gökçay, says banks in Türkiye work unde
 
 [Pause]
 
-[Visual: stock Dubai business district aerial by day]
+[Visual: stock Dubai Marina skyline]
 No Gulf customer is named so far. But the same question, where must the data sit, runs through banking and government across the Gulf.
 
 [Visual: stock hands typing on a laptop with code on screen]
@@ -176,7 +176,7 @@ What are we watching? The price, which the announcement does not give, and the f
 
 [Section: Nvidia Under Oath]
 
-[Visual: stock US Capitol building in Washington]
+[Visual: stock Capitol Washington]
 Now to Washington.
 
 [Visual: source 08451e1d66]
@@ -214,13 +214,13 @@ The committee's leaders indicated they will subpoena Nvidia's board. And Howard 
 [Visual: title What it means]
 What does it mean here?
 
-[Visual: stock GPU server racks close-up]
+[Visual: stock GPU server racks close-up, violet and gold]
 Last week, we covered the new questions about who rents Nvidia's chips. This goes a step further.
 
 [Visual: stock GPU chip on a circuit board close-up]
 So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia.
 
-[Visual: stock data center technician inspecting servers]
+[Visual: stock server technician]
 And notice where the rule comes from. This is not a new law. It is a condition set by the chip maker itself, on cloud providers outside the United States.
 
 [Visual: title What we're watching: 17 December]
@@ -269,7 +269,7 @@ There is a hardware story too. The Decoder reports that Amazon paired Ergo with 
 [Visual: number 2 million | more Nvidia chips AWS plans by the end of 2028]
 Yet AWS still plans to add 2 million more Nvidia chips by the end of 2028. Its own chips are an addition, not a replacement.
 
-[Visual: stock server rack in a small office]
+[Visual: stock data center server racks, blue light, animation]
 Why does it matter? It is one more route to a capable model that stays inside your own walls. And these are the maker's own scores, so independent tests will matter.
 
 [Pause 2s]
@@ -282,14 +282,14 @@ Third, Nvidia again. Its software OpenShell sets what an AI agent is allowed to 
 [Visual: source a61e7c3cf3]
 Justin Boitano, Nvidia's vice president of enterprise, called it "the three-point seatbelt for agents". Nvidia has given it to the Cloud Native Computing Foundation.
 
-[Visual: stock glowing network nodes with locks, animation]
+[Visual: stock network security animation]
 Why does it matter? Any plan to put agents to work, including a government's, needs limits like these.
 
 [Pause 2s]
 
 [Section: Radar]
 
-[Visual: stock radar screen sweep, animation]
+[Visual: stock radar animation]
 One thing on the radar.
 
 [Visual: source ab7bc8e373]
