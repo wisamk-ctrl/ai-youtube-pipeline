@@ -34,6 +34,8 @@ KEEP_DAYS, KEEP_POSTS = 21, 400
 X_EPOCH_MS = 1288834974657
 LABEL = {"linkedin": "LinkedIn", "x": "X"}
 LINKEDIN_KINDS = ("activity", "ugcPost", "share")
+CARD_HEAD, HEAD_LINES = "Feed post", 8
+CARD_TIME = re.compile(r"^(?:with .* • )?(?:now|\d+\s?(?:mo|yr|m|h|d|w|s))\s*•", re.I)   # "43m •", "9h • Edited •"
 
 
 def post_time(platform: str, post_id: str) -> datetime:
@@ -44,11 +46,34 @@ def post_time(platform: str, post_id: str) -> datetime:
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
 
 
+def clean_text(platform: str, text: str) -> str:
+    """A post's own words. Half a character left by the page's cut is dropped (it cannot be saved as UTF-8), and a
+    LinkedIn card header (name, "• Following", job line, "43m •") is cut off. Empty when the header is there but its
+    last line is not found: such a post would be headed "Feed post" like every other one."""
+    lines = re.sub(r"[\ud800-\udfff\ufffd]", "", text).splitlines()
+    if platform == "linkedin" and lines and lines[0].strip() == CARD_HEAD:
+        end = next((i for i, ln in enumerate(lines[:HEAD_LINES]) if CARD_TIME.match(ln.strip())), None)
+        if end is None:
+            return ""
+        lines = lines[end + 1:]
+    return re.sub(r"[ \t]+", " ", "\n".join(lines)).strip()
+
+
+def headline(text: str) -> str:
+    return next((ln.strip() for ln in text.splitlines() if ln.strip()), "")[:TITLE_MAX]
+
+
+def _repaired(post: dict[str, Any]) -> dict[str, Any]:
+    """A post stored before 2026-12-04 may still carry the card header: clean it the way a new one is cleaned."""
+    text = clean_text(str(post.get("platform") or ""), str(post.get("text") or ""))
+    return {**post, "title": headline(text), "text": text} if text and text != post.get("text") else post
+
+
 def entry(raw: dict[str, Any], now: datetime | None = None) -> dict[str, Any] | None:
     """One stored post from a raw row, or None when the row cannot be trusted (bad id, no words, unknown
     platform, an X row with no handle, a time in the future)."""
     platform, pid = str(raw.get("platform") or "").lower(), str(raw.get("id") or "").strip()
-    text = re.sub(r"[ \t]+", " ", str(raw.get("text") or "")).strip()
+    text = clean_text(platform, str(raw.get("text") or ""))
     account = str(raw.get("account") or "").strip()
     if platform not in LABEL or not pid.isdigit() or not text or not account:
         return None
@@ -69,14 +94,13 @@ def entry(raw: dict[str, Any], now: datetime | None = None) -> dict[str, Any] | 
         if kind not in LINKEDIN_KINDS:
             return None
         url = f"https://www.linkedin.com/feed/update/urn:li:{kind}:{pid}/"
-    title = next((ln.strip() for ln in text.splitlines() if ln.strip()), "")[:TITLE_MAX]
-    return {"account": account, "platform": platform, "url": url, "posted": when.isoformat(), "title": title,
+    return {"account": account, "platform": platform, "url": url, "posted": when.isoformat(), "title": headline(text),
             "text": text[:TEXT_MAX]}
 
 
 def merge(store: dict[str, Any], raw_rows: list[dict[str, Any]], now: datetime) -> tuple[dict[str, Any], int, int]:
     """(the new store, posts added, rows refused). One copy per link, newest first, old posts dropped."""
-    posts = {p["url"]: p for p in store.get("posts") or [] if p.get("url")}
+    posts = {p["url"]: _repaired(p) for p in store.get("posts") or [] if p.get("url")}
     said = {(p.get("account"), p.get("title")) for p in posts.values()}   # LinkedIn names one post by two ids over time
     added = refused = 0
     for raw in raw_rows:

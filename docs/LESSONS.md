@@ -1044,3 +1044,8 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **The date comes from the id** (its high bits are the creation time), not from the page's "9h" or a model's
   reading of it. Checked on 13 posts: "5d" decoded to 28 November, "10h" to 3 December.
 - **A store that stops updating must show.** The health check reads `fetched_at` and reports after 3 days.
+- **2026-12-04, first daily run:** a post 43 minutes old was stored with the headline "Feed post": the page script
+  cut the card header at "9h •" but had no minutes. And it cut the text by UTF-16 units, which can halve an emoji.
+  The helper now cleans every post itself (`clean_text`: header cut, half characters dropped), refuses a header it
+  cannot cut, and repairs stored posts on the next sync; the page script (in the Mac task) cuts by whole characters.
+  The script lives outside the repo and cannot be tested here, so the helper is the guard.
