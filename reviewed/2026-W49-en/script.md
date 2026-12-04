@@ -29,7 +29,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 [Visual: title The UAE's agentic AI plan]
 Let's start in Abu Dhabi.
 
-[Visual: source a28f4756ee]
+[Visual: title WAM, 27 November: nine technology partners]
 According to WAM, the Emirates News Agency, the UAE government has launched partnerships with nine technology companies.
 
 [Visual: title Etisalat · Inception42 · Presight · ai71]
@@ -68,7 +68,7 @@ First, what is an agent? A chatbot answers you. An agent takes the step for you:
 [Visual: title The hard part is people, not software]
 Second, look at the order. The government is training people at the same time as it builds the platform.
 
-[Visual: stock team meeting around a table in a modern office]
+[Visual: title Mohammad Al Gergawi, Minister of Cabinet Affairs]
 Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is national expertise and leaders who can guide the move to agentic AI.
 
 [Pause]
