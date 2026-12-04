@@ -599,6 +599,8 @@ render's contact sheet" was a promise with no contact sheet behind it.
   Short posts on its own only when the picture passed too.
 - `post.visual_gate` is `warn` until a real episode shows how often it is wrong; `block` then holds the preview
   until each flag is answered in `reviewed/<week>/visual_ok.txt` as `(shot number) why it is fine`.
+  **Founder 2026-12-04: stays on `warn`**, so a wrong flag can never hold the Sunday slot. The same day he kept
+  "hear a voice change before rendering it" a written rule: no render is refused for a missing `voicelisten` run.
 - A shot nobody looked at (no frame, no answer, an outage) is **unchecked**, never clean, and a check that did not
   run says so and never holds an episode.
 - **What it cannot do:** it never names a real person from a face, so the right-person check stays in
@@ -649,11 +651,11 @@ repeated them. The older lessons were read by every pass and answered for by non
   broken. It caught "any Jordanian company" (with the card title and "Jordan included") and "give it a Hype", as
   the founder had. It got the introduction rule wrong: my first wording allowed one welcome after the first story,
   so the checker blamed the closing bio and passed the line the founder had cut. The rule now says what he did:
-  in the English edition, no welcome in the middle. **Open with the founder:** the writer's prompt and
-  `lint_opening` still REQUIRE one welcome after the first story (2026-11-26), so the Arabic edition keeps it
-  until he says whether "no second intro" applies to every edition.
+  in the English edition, no welcome in the middle. **Settled 2026-12-04 (founder): no second welcome in any
+  edition.** The writer's prompt, the Arabic style guide and `lint_opening` already say so since later on 29 Nov
+  (a second «أهلاً فيكم… معكم وسام» in a later section is reported as `welcome`), so nothing changed in code.
 - The rule "the English edition speaks to the region" is my reading of two edits (Jordanian company → system
-  integrator; "Jordan included" cut): the founder should confirm the wording.
+  integrator; "Jordan included" cut). **Confirmed by the founder 2026-12-04.**
 
 ## 2026-11-29: story choice (duplicates, age, the judge, the daily cap)
 - **Same story, second Short.** 28 Nov: "Hackers breach one of US military's largest cloud computing platforms"

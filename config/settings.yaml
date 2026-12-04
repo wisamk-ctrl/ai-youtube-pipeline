@@ -426,7 +426,7 @@ post:
   numbers_gate: warn          # second check on every on-screen figure (scripts/number_check.py): warn | block | off
   # The visual check (post/visual_check.py, 2026-11-29): a frame of every shot is looked at beside its line.
   # warn = report on the review issue; block = no preview while a flag is unanswered in reviewed/<week>/visual_ok.txt.
-  # Starts on warn: switch to block once a real episode has shown how often it is wrong.
+  # Stays on warn (founder 2026-12-04): a wrong flag must never hold the Sunday slot.
   visual_gate: warn           # warn | block | off
   repair:
     enabled: true             # re-voice doubled / mispronounced phrases on a finished render (post/repair.py)
