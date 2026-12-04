@@ -93,7 +93,14 @@ def pronounced(text: str, table: dict[str, str] | None = None) -> str:
     terms = sorted(table, key=len, reverse=True)
     rx = re.compile(r"<pron [^>]*>.*?</pron>|(?<![\w-])(" + "|".join(re.escape(t) for t in terms) + r")(?![\w-])", re.I)
     lookup = {t.lower(): v for t, v in table.items()}
-    return rx.sub(lambda m: m.group(0) if not m.group(1) else f'<pron ipa="{lookup[m.group(1).lower()]}">{m.group(1)}</pron>', text)
+    def say(m: re.Match[str]) -> str:
+        if not m.group(1):
+            return m.group(0)
+        how = lookup[m.group(1).lower()]
+        # A value without slashes is a plain respelling, spoken in place of the term (founder 2026-12-04: GITEX
+        # sounded right as "Jytex" and off with every IPA tried).
+        return f'<pron ipa="{how}">{m.group(1)}</pron>' if how.startswith("/") else how
+    return rx.sub(say, text)
 
 
 def text_sha(text: str, style: dict[str, Any] | None = None) -> str:
@@ -137,6 +144,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     h = cfg["video"]["heygen"]
     en = cfg.get("language") == "en"
     voice = (os.environ.get("HEYGEN_VOICE_ID_EN") or h.get("voice_id_en")) if en else (os.environ.get("HEYGEN_VOICE_ID") or h.get("voice_id"))
+    voice = str((style or {}).get("voice_id") or voice or "")   # reviewed/<week>/speech.yaml may name the week's voice
     if not voice:
         raise RuntimeError("no voice id for this language in video.heygen")
     model = str(h.get("tts_model", "heygen-voice-1"))

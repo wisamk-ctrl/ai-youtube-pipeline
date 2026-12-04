@@ -167,5 +167,27 @@ def test_pronunciation_table_uses_only_phones_heygen_accepts():
     import yaml
     from pathlib import Path
     table = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/pronunciations_en.yaml").read_text(encoding="utf-8"))
-    bad = {k: v for k, v in table.items() if any(c in v for c in "ħʔqxɒ")}
+    bad = {k: v for k, v in table.items() if v.startswith("/") and any(c in v for c in "ħʔqxɒ")}   # a respelling is plain text
     assert not bad, bad
+
+
+def test_a_respelling_is_spoken_in_place_of_the_word_and_ipa_still_wraps_it():
+    """2026-12-04: GITEX is said from the respelling "Jytex"; names with IPA keep the inline tag."""
+    from pipeline.video.tts import pronounced
+    table = {"GITEX": "Jytex", "Wamda": "/ˈwæmdæ/"}
+    assert pronounced("GITEX Global opens. Wamda reports.", table) == 'Jytex Global opens. <pron ipa="/ˈwæmdæ/">Wamda</pron> reports.'
+    assert pronounced("the GITEX-AFRICA show", table) == "the GITEX-AFRICA show"      # a longer name is left alone
+
+
+def test_a_week_can_name_its_own_voice():
+    """reviewed/<week>/speech.yaml `voice_id` picks the voice for that week only."""
+    from pipeline.video import tts
+    seen = []
+    def speak(text, voice, lang, key, model, **kw):
+        seen.append(voice); return "https://a/1.wav", 1.0
+    import tempfile, pathlib
+    cfg = {"language": "en", "video": {"heygen": {"voice_id_en": "OLD"}}}
+    d = pathlib.Path(tempfile.mkdtemp())
+    tts.voice_week([{"id": "01-voice", "text": "Hello."}], cfg, d / "voice.yaml", key="k", speak_fn=speak, style={"voice_id": "NEW"})
+    tts.voice_week([{"id": "01-voice", "text": "Hello."}], cfg, d / "v2.yaml", key="k", speak_fn=speak)
+    assert seen == ["NEW", "OLD"]

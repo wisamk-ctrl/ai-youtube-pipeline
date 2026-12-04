@@ -76,5 +76,6 @@
 "Core42": "/kɔːr ˈfɔːrti tuː/"
 
 # Founder 2026-12-03 (GITEX preview Short): the voice said it with a hard G. The organisers say "JY-tex";
-# Arabic Wikipedia spells it جايتكس.
-"GITEX": "/ˈdʒaɪtɛks/"
+# Arabic Wikipedia spells it جايتكس. 2026-12-04: every IPA tried sounded a little off; the plain respelling
+# "Jytex" (no slashes: spoken in place of the word) is the one the founder chose by ear.
+"GITEX": "Jytex"
