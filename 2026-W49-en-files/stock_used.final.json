@@ -1,0 +1,82 @@
+[
+  {
+    "shot": 10,
+    "start": 54.8,
+    "end": 62.9,
+    "search": "office workers in a training workshop with laptops",
+    "id": "pixabay_4737",
+    "url": "https://pixabay.com/videos/id-4737/",
+    "final_start": 59.8,
+    "final_end": 67.9
+  },
+  {
+    "shot": 16,
+    "start": 90.8,
+    "end": 99.0,
+    "search": "chatbot conversation on a laptop screen",
+    "id": "pixabay_6395",
+    "url": "https://pixabay.com/videos/id-6395/",
+    "final_start": 95.8,
+    "final_end": 104.0
+  },
+  {
+    "shot": 18,
+    "start": 104.0,
+    "end": 108.6,
+    "search": "team meeting around a table in a modern office",
+    "id": "pixabay_137265",
+    "url": "https://pixabay.com/videos/id-137265/",
+    "final_start": 109.0,
+    "final_end": 113.6
+  },
+  {
+    "shot": 19,
+    "start": 108.6,
+    "end": 113.2,
+    "search": "team meeting around a table in a modern office",
+    "id": "pixabay_137263",
+    "url": "https://pixabay.com/videos/id-137263/",
+    "final_start": 113.6,
+    "final_end": 118.2
+  },
+  {
+    "shot": 21,
+    "start": 116.2,
+    "end": 122.9,
+    "search": "business handshake in an office lobby",
+    "id": "pixabay_9772",
+    "url": "https://pixabay.com/videos/id-9772/",
+    "final_start": 121.2,
+    "final_end": 127.9
+  },
+  {
+    "shot": 33,
+    "start": 193.6,
+    "end": 198.4,
+    "search": "data center server racks, blue light",
+    "id": "pixabay_14906",
+    "url": "https://pixabay.com/videos/id-14906/",
+    "final_start": 198.6,
+    "final_end": 203.4
+  },
+  {
+    "shot": 34,
+    "start": 198.4,
+    "end": 203.3,
+    "search": "data center server racks, blue light",
+    "id": "pixabay_14907",
+    "url": "https://pixabay.com/videos/id-14907/",
+    "final_start": 203.4,
+    "final_end": 208.3
+  },
+  {
+    "shot": 40,
+    "start": 233.5,
+    "end": 238.3,
+    "search": "bank building glass facade",
+    "id": "pixabay_214695",
+    "url": "https://pixabay.com/videos/id-214695/",
+    "final_start": 238.5,
+    "final_end": 243.3
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "sections": [
+    {
+      "title": "Opening",
+      "start": 0.0
+    },
+    {
+      "title": "The UAE's 80,000-Person Agent Plan",
+      "start": 28.5
+    },
+    {
+      "title": "Wissam's Take",
+      "start": 149.96
+    },
+    {
+      "title": "Frontier AI Moves On-Premises",
+      "start": 188.7
+    },
+    {
+      "title": "Nvidia Under Oath",
+      "start": 296.2
+    },
+    {
+      "title": "Anthropic Slows Down",
+      "start": 402.2
+    },
+    {
+      "title": "Amazon Opens Ergo",
+      "start": 396.68
+    },
+    {
+      "title": "A Seatbelt for Agents",
+      "start": 499.4
+    },
+    {
+      "title": "Radar",
+      "start": 477.56
+    },
+    {
+      "title": "GITEX: Why It Matters",
+      "start": 491.3
+    },
+    {
+      "title": "The Week in Summary",
+      "start": 565.9
+    },
+    {
+      "title": "Closing",
+      "start": 596.68
+    }
+  ],
+  "sting": {
+    "at": 23.106,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 607.53,
+    "seconds": 15.0
+  },
+  "duration": 622.53
+}

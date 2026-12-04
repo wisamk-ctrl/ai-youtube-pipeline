@@ -1,0 +1,1376 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 0.0,
+  "end": 4.14,
+  "seconds": 4.14,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "f5b5e53c04c2495ab640bea0.mp4",
+  "line": "Eighty thousand government employees Two years"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "50 per cent | of UAE federal operations and services on agentic AI within two years",
+  "start": 4.14,
+  "end": 10.42,
+  "seconds": 6.28,
+  "notes": [],
+  "asset": "15c357787a4d977095cf4bd5.mp4",
+  "line": "That's the UAE's plan: 50 per cent of federal operations and services on AI agents So what does it take to get there?"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Also this week: Claude on-premises · Nvidia in the Senate",
+  "start": 10.42,
+  "end": 14.64,
+  "seconds": 4.22,
+  "notes": [],
+  "asset": "d42fcac5b549515e481168fa.mp4",
+  "line": "Also this week: Claude on-premises, and Nvidia's chief under oath"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 14.64,
+  "end": 23.5,
+  "seconds": 8.86,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9eed2cb1555adc26d4e4ca4c.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The UAE's agentic AI plan",
+  "start": 23.5,
+  "end": 26.5,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "a03e1ecbd19583fea15c19fa.mp4",
+  "line": "Let's start in Abu Dhabi According to WAM, the Emirates News Agency"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a28f4756ee",
+  "start": 26.5,
+  "end": 31.62,
+  "seconds": 5.12,
+  "notes": [],
+  "asset": "e2f4d30354acd7dad0aad417.mp4",
+  "line": "the UAE government has launched partnerships with nine technology companies"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Etisalat · Inception42 · Presight · ai71",
+  "start": 31.62,
+  "end": 36.46,
+  "seconds": 4.84,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "08833d189d7116e6433d4347.mp4",
+  "line": "Their job is to build agentic AI skills among federal employees"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Etisalat · Inception42 · Presight · ai71",
+  "start": 36.46,
+  "end": 41.3,
+  "seconds": 4.84,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "08833d189d7116e6433d4347.mp4",
+  "line": "The UAE names are Etisalat, Inception42, Presight and ai71"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Microsoft · Google Cloud · Oracle · AWS · Accenture",
+  "start": 41.3,
+  "end": 47.76,
+  "seconds": 6.46,
+  "notes": [],
+  "asset": "0381777f2fab7a319182817d.mp4",
+  "line": "The global ones are Microsoft, Google Cloud Oracle, Amazon Web Services and Accenture"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "80,000 | federal employees to be trained in agentic AI",
+  "start": 47.76,
+  "end": 54.84,
+  "seconds": 7.08,
+  "notes": [],
+  "asset": "0f9a7e8857f14ca2eb026b79.mp4",
+  "line": "WAM calls it the government's largest training programme It aims to give more than 80,000 employees agentic AI skills"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office workers in a training workshop with laptops",
+  "start": 54.84,
+  "end": 62.92,
+  "seconds": 8.08,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "5b27dbead38c559f82ebab36.mp4",
+  "line": "That means courses, labs and workshops at several levels, and a digital learning platform that itself runs on agentic AI"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4c4540dfef",
+  "start": 62.92,
+  "end": 68.94,
+  "seconds": 6.02,
+  "notes": [],
+  "asset": "3862f28145f233ca61cc1840.mp4",
+  "line": "There is a second piece Wamda reports that the UAE Cabinet has adopted a platform called FedAI"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "FedAI: one sovereign platform for federal AI",
+  "start": 68.94,
+  "end": 77.62,
+  "seconds": 8.68,
+  "notes": [],
+  "asset": "caf01a957d3394e884728a27.mp4",
+  "line": "It is described as a unified, secure and sovereign platform, where federal entities build and run AI inside government infrastructure"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "17 | partners in FedAI's first cohort",
+  "start": 77.62,
+  "end": 82.67,
+  "seconds": 5.05,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "c7901e14bdc4d5ccc42e8e53.mp4",
+  "line": "Its first cohort has 17 partners, including"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "17 | partners in FedAI's first cohort",
+  "start": 82.67,
+  "end": 87.72,
+  "seconds": 5.05,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "c7901e14bdc4d5ccc42e8e53.mp4",
+  "line": "e&, Microsoft, IBM, Oracle, Google Cloud and the UAE company Arabic.AI"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What it means",
+  "start": 87.72,
+  "end": 90.76,
+  "seconds": 3.04,
+  "notes": [],
+  "asset": "f3e11187a20fb02be4be5b6e.mp4",
+  "line": "That's the news Now, what it means"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chatbot conversation on a laptop screen",
+  "start": 90.76,
+  "end": 98.96,
+  "seconds": 8.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "89e2446cc53107698acdbe60.mp4",
+  "line": "First, what is an agent? A chatbot answers you An agent takes the step for you: it fills in the form, submits it and follows up"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The hard part is people, not software",
+  "start": 98.96,
+  "end": 103.98,
+  "seconds": 5.02,
+  "notes": [],
+  "asset": "148b0f42785fa464d07919cc.mp4",
+  "line": "Second, look at the order The government is training people at the same time as it builds the platform"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team meeting around a table in a modern office",
+  "start": 103.98,
+  "end": 108.6,
+  "seconds": 4.62,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "64d9cf672a1df408a46ecc6b.mp4",
+  "line": "Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is national expertise"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team meeting around a table in a modern office",
+  "start": 108.6,
+  "end": 113.22,
+  "seconds": 4.62,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "82c0f339275564324048daea.mp4",
+  "line": "and leaders who can guide the move to agentic AI"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Who feels it first?",
+  "start": 113.22,
+  "end": 116.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "3726f62b8d6dc06cc323bed2.mp4",
+  "line": "So who feels this first? Suppliers to the federal government"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business handshake in an office lobby",
+  "start": 116.22,
+  "end": 122.9,
+  "seconds": 6.68,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ad2ef91de8e8e2a20500a822.mp4",
+  "line": "If half of its processes run through agents the systems they sell may have to work with those agents"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Sovereign: built and run inside government infrastructure",
+  "start": 122.9,
+  "end": 130.46,
+  "seconds": 7.56,
+  "notes": [],
+  "asset": "3944fbd00396c217b692ff67.mp4",
+  "line": "And the word \"sovereign\" matters It signals that where the models run, and who holds the data, will be part of the conversation"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What we're watching: which services go first",
+  "start": 130.46,
+  "end": 136.18,
+  "seconds": 5.72,
+  "notes": [],
+  "asset": "5c84bb0ffc5d19063fd314bf.mp4",
+  "line": "What are we watching? Which services and processes move first, and how the two-year target is measured"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "network",
+  "start": 136.18,
+  "end": 144.96,
+  "seconds": 8.78,
+  "notes": [
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "4588d8462fbbb84a0973e3b4.mp4",
+  "line": "This episode's theme: control Governments and regulated companies want AI on their own terms, and this week the industry moved to offer it"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Wissam's take",
+  "start": 144.96,
+  "end": 148.94,
+  "seconds": 3.98,
+  "notes": [],
+  "asset": "eae868694acfbb82ce4d5f51.mp4",
+  "line": "Before we go on: what's next is my opinion, not news"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 148.94,
+  "end": 162.94,
+  "seconds": 14.0,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9eed2cb1555adc26d4e4ca4c.mp4",
+  "line": "In 25 years of enterprise software, I have rarely seen a project fail because of the technology They fail because people were not ready for it So training 80,000 people alongside the platform is, to me, the right order"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Measure outcomes, not licences",
+  "start": 162.94,
+  "end": 168.44,
+  "seconds": 5.5,
+  "notes": [
+   "card held 11s",
+   "split: long visual"
+  ],
+  "asset": "608a55c59610f092f10d1b07.mp4",
+  "line": "What I would watch is how success gets counted Not how many people finished a course, but"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Measure outcomes, not licences",
+  "start": 168.44,
+  "end": 173.94,
+  "seconds": 5.5,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "608a55c59610f092f10d1b07.mp4",
+  "line": "how many services got faster or simpler for the person using them And there is a fair view on the other side"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 173.94,
+  "end": 178.52,
+  "seconds": 4.58,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9eed2cb1555adc26d4e4ca4c.mp4",
+  "line": "two years is a short time for half of a government's processes"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 178.52,
+  "end": 183.7,
+  "seconds": 5.18,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9eed2cb1555adc26d4e4ca4c.mp4",
+  "line": "But I would rather see an ambitious target with training behind it than a careful one with none"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Claude, inside your own data centre",
+  "start": 183.7,
+  "end": 187.24,
+  "seconds": 3.54,
+  "notes": [],
+  "asset": "dac9ece4c55ec13dba2196ba.mp4",
+  "line": "Now to Las Vegas, and Amazon's re:Invent conference"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6d582ac6e0",
+  "start": 187.24,
+  "end": 193.6,
+  "seconds": 6.36,
+  "notes": [],
+  "asset": "24f77453d40229b8f5075960.mp4",
+  "line": "AWS and Anthropic announced that Claude models can now run inside customers' own data centres for the first time"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light",
+  "start": 193.6,
+  "end": 198.45,
+  "seconds": 4.85,
+  "notes": [
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "051a42ea443e7d8072810ef7.mp4",
+  "line": "It works through a service called AWS AI Factories"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light",
+  "start": 198.45,
+  "end": 203.3,
+  "seconds": 4.85,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "c72bd489512e0edeeaf967be.mp4",
+  "line": "AWS installs and operates the hardware The customer provides the space and the power"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Zero Operator Access",
+  "start": 203.3,
+  "end": 209.12,
+  "seconds": 5.82,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "0f8abec97fe98b8a44b8c60f.mp4",
+  "line": "AWS says its Nitro v7 system gives \"Zero Operator Access\""
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Zero Operator Access",
+  "start": 209.12,
+  "end": 214.94,
+  "seconds": 5.82,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0f8abec97fe98b8a44b8c60f.mp4",
+  "line": "That is designed to stop anyone, including AWS staff and model providers, from reaching customer data"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ce4928c297",
+  "start": 214.94,
+  "end": 223.54,
+  "seconds": 8.6,
+  "notes": [],
+  "asset": "072c7c09a20718058daa353d.mp4",
+  "line": "And Claude is not alone A day earlier, OpenAI said it is also bringing its models to customers' data centres through AWS AI Factories"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What it means",
+  "start": 223.54,
+  "end": 226.54,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "f3e11187a20fb02be4be5b6e.mp4",
+  "line": "What does it mean? Until now, a regulated organisation had two choices"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Three choices, not two",
+  "start": 226.54,
+  "end": 233.46,
+  "seconds": 6.92,
+  "notes": [],
+  "asset": "6ea28d335ba25cb2d109a30b.mp4",
+  "line": "Send data to a frontier model in someone's cloud, or run a smaller open model at home"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank building glass facade",
+  "start": 233.46,
+  "end": 238.32,
+  "seconds": 4.86,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "c8217ad2b1a3a0c3a4ab97f3.mp4",
+  "line": "This adds a third: a frontier model, at home with the vendor running the hardware"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Akbank, Türkiye",
+  "start": 238.32,
+  "end": 244.78,
+  "seconds": 6.46,
+  "notes": [],
+  "asset": "ddd0eace6df2b0372d7b72f3.mp4",
+  "line": "One of the first names is from our region Akbank, one of Türkiye's largest private banks is looking at it"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "\"Strict local regulations on where systems and data must reside\"",
+  "start": 244.78,
+  "end": 253.26,
+  "seconds": 8.48,
+  "notes": [],
+  "asset": "4e96abe7845317b7bf6e643d.mp4",
+  "line": "Its executive vice president, Gökhan Gökçay says banks in Türkiye work under strict local rules on where their systems and data must reside"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "No Gulf customer named yet",
+  "start": 253.26,
+  "end": 260.94,
+  "seconds": 7.68,
+  "notes": [],
+  "asset": "ea1f304a354a972b977fb2b5.mp4",
+  "line": "No Gulf customer is named so far But the same question, where must the data sit, runs through banking and government across the Gulf"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What we're watching: price, and the first Gulf name",
+  "start": 260.94,
+  "end": 266.4,
+  "seconds": 5.46,
+  "notes": [],
+  "asset": "b45e932bb53fcd218e549726.mp4",
+  "line": "What are we watching? The price, which the announcement does not give, and the first Gulf name"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Nvidia: tracking its own chips",
+  "start": 266.4,
+  "end": 269.4,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "87fea3e4de0286ca765b8a41.mp4",
+  "line": "Now to Washington"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "08451e1d66",
+  "start": 269.4,
+  "end": 275.66,
+  "seconds": 6.26,
+  "notes": [],
+  "asset": "5909ceff0f498fef48d1838a.mp4",
+  "line": "On 30 November, Nvidia said it will use chip-tracking technology, and it created three senior security roles"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Fleet Intelligence: where is each chip?",
+  "start": 275.66,
+  "end": 282.26,
+  "seconds": 6.6,
+  "notes": [],
+  "asset": "ea029f32f47adea111804319.mp4",
+  "line": "AI cloud providers outside the United States that rent out its chips must now run Nvidia's \"Fleet Intelligence\" software"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "100,000 | Nvidia AI chips already on the tracking system",
+  "start": 282.26,
+  "end": 289.74,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "5b06b73c0bac88ff468d3bb0.mp4",
+  "line": "It verifies where each chip is and that it is genuine Nvidia says more than 100,000 chips are already on it"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Three new roles, all reporting to the CEO",
+  "start": 289.74,
+  "end": 297.54,
+  "seconds": 7.8,
+  "notes": [],
+  "asset": "22084888052395912f385cef.mp4",
+  "line": "The three roles are a chief compliance officer a chief security officer and a vice president for global intelligence and national security"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "\"Core priorities for NVIDIA\"",
+  "start": 297.54,
+  "end": 302.69,
+  "seconds": 5.15,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "014b828d9039f7791358b51b.mp4",
+  "line": "In Nvidia's statement, its chief executive Jensen Huang, called protecting US national"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "\"Core priorities for NVIDIA\"",
+  "start": 302.69,
+  "end": 307.84,
+  "seconds": 5.15,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "014b828d9039f7791358b51b.mp4",
+  "line": "security and US technology leadership \"core priorities\" for the company"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "7243800e8d",
+  "start": 307.84,
+  "end": 312.6,
+  "seconds": 4.76,
+  "notes": [],
+  "asset": "653c92a9c9b1b39ebdd18f56.mp4",
+  "line": "Then, on 3 December, Mr Huang faced a three-hour Senate hearing"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "\"Computers are being smuggled with our chips in it\"",
+  "start": 312.6,
+  "end": 319.01,
+  "seconds": 6.41,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "1229c592f8274eb7e6ec2b62.mp4",
+  "line": "The BBC reports his words: \"Regretfully, I do believe that computers are being smuggled with our chips in it.\" He said this came from"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "\"Computers are being smuggled with our chips in it\"",
+  "start": 319.01,
+  "end": 325.42,
+  "seconds": 6.41,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "1229c592f8274eb7e6ec2b62.mp4",
+  "line": "customers, not from Nvidia itself, and that the supply chain is very complicated"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Next: the board, and the Commerce Secretary",
+  "start": 325.42,
+  "end": 330.07,
+  "seconds": 4.65,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "b9bab338873f2e4f7b957c0d.mp4",
+  "line": "The committee's leaders indicated they will subpoena Nvidia's board"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Next: the board, and the Commerce Secretary",
+  "start": 330.07,
+  "end": 334.72,
+  "seconds": 4.65,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "b9bab338873f2e4f7b957c0d.mp4",
+  "line": "And Howard Lutnick, the US Commerce Secretary is due to testify on 17 December"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What it means",
+  "start": 334.72,
+  "end": 337.72,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "f3e11187a20fb02be4be5b6e.mp4",
+  "line": "What does it mean here? Last week, we covered the new questions about"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up",
+  "start": 337.72,
+  "end": 341.18,
+  "seconds": 3.46,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "1c456a47475bf9a222c4cc1a.mp4",
+  "line": "who rents Nvidia's chips This goes a step further"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "More checks for anyone renting out Nvidia chips",
+  "start": 341.18,
+  "end": 348.4,
+  "seconds": 7.22,
+  "notes": [],
+  "asset": "0b78cefa4efc213d75dcc06f.mp4",
+  "line": "So tracking software, and questions about who uses the chips, are becoming part of doing business with Nvidia"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A rule from the supplier, not from a government",
+  "start": 348.4,
+  "end": 352.91,
+  "seconds": 4.51,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a494fac281c41d72ebdf8e79.mp4",
+  "line": "And notice where the rule comes from This is not a new law"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A rule from the supplier, not from a government",
+  "start": 352.91,
+  "end": 357.42,
+  "seconds": 4.51,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a494fac281c41d72ebdf8e79.mp4",
+  "line": "It is a condition set by the chip maker itself on cloud providers outside the United States"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What we're watching: 17 December",
+  "start": 357.42,
+  "end": 364.54,
+  "seconds": 7.12,
+  "notes": [],
+  "asset": "94413bf14fba5a3886e61f2d.mp4",
+  "line": "What are we watching? The Commerce Secretary's testimony on 17 December and whether Congress turns any of this into law"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Anthropic delays its next model",
+  "start": 364.54,
+  "end": 367.56,
+  "seconds": 3.02,
+  "notes": [],
+  "asset": "19068c1d3545982b0f5fb70a.mp4",
+  "line": "Three quick stories First, Anthropic"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "22169d0100",
+  "start": 367.56,
+  "end": 375.5,
+  "seconds": 7.94,
+  "notes": [],
+  "asset": "ba9c3d38f03273af28f984ef.mp4",
+  "line": "The National reports that Dario Amodei, Anthropic's chief executive, is delaying the training of its next model by at least six weeks"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "six weeks | minimum delay to Anthropic's next model",
+  "start": 375.5,
+  "end": 380.86,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "fec4f9e47c942316fb18fe70.mp4",
+  "line": "He says the time is for stronger security and that it was a choice, not a response to an incident"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A call for rules, and tighter chip controls",
+  "start": 380.86,
+  "end": 386.56,
+  "seconds": 5.7,
+  "notes": [],
+  "asset": "7461ed10a96464916feb2d22.mp4",
+  "line": "He also asked the US Congress for safeguards on frontier AI and tighter chip export controls"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Building on Claude? The next model comes later",
+  "start": 386.56,
+  "end": 391.68,
+  "seconds": 5.12,
+  "notes": [],
+  "asset": "50172a865157347f56ffd285.mp4",
+  "line": "Why does it matter? Teams that build on Claude can expect the next model later than planned"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Amazon Ergo: open weights",
+  "start": 391.68,
+  "end": 398.66,
+  "seconds": 6.98,
+  "notes": [],
+  "asset": "eb464620dd1557adf689f4e4.mp4",
+  "line": "Second, Amazon released Ergo, an AI model with open weights Anyone can download it and run it on their own hardware"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.1 trillion | parameters in Amazon Ergo",
+  "start": 398.66,
+  "end": 405.84,
+  "seconds": 7.18,
+  "notes": [],
+  "asset": "2e2ffb7217c76d1fce3414c1.mp4",
+  "line": "It has 1.1 trillion parameters, and Amazon says the licence is free and allows commercial products"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Built for coding and AI agents",
+  "start": 405.84,
+  "end": 410.36,
+  "seconds": 4.52,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "33db114c7a9571902775a756.mp4",
+  "line": "Amazon built it for software work and for AI agents"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Built for coding and AI agents",
+  "start": 410.36,
+  "end": 414.88,
+  "seconds": 4.52,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "33db114c7a9571902775a756.mp4",
+  "line": "In Amazon's own tests, it ranks first among US open-weights models on seven coding benchmarks"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1 dollar | per million input tokens on Amazon Bedrock",
+  "start": 414.88,
+  "end": 421.18,
+  "seconds": 6.3,
+  "notes": [],
+  "asset": "c0c22c7fbbbddb756f4ff117.mp4",
+  "line": "If you rent it from Amazon instead, it costs 1 dollar per million input tokens, and 3 for output"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "fb7fda1213",
+  "start": 421.18,
+  "end": 429.32,
+  "seconds": 8.14,
+  "notes": [
+   "source fb7fda1213 (The Decoder) is not creditable on screen; title card instead"
+  ],
+  "asset": "848e3d7775df7628ce027f4d.mp4",
+  "line": "There is a hardware story too The Decoder reports that Amazon paired Ergo with a new chip set-up of its own, built for much faster answers"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "2 million | more Nvidia chips AWS plans by the end of 2028",
+  "start": 429.32,
+  "end": 437.58,
+  "seconds": 8.26,
+  "notes": [],
+  "asset": "12e41d621e12ea161a4d68fe.mp4",
+  "line": "Yet AWS still plans to add 2 million more Nvidia chips by the end of 2028 Its own chips are an addition, not a replacement"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Another route to AI you run yourself",
+  "start": 437.58,
+  "end": 446.4,
+  "seconds": 8.82,
+  "notes": [],
+  "asset": "8559a1424e44cf56e5af1fda.mp4",
+  "line": "Why does it matter? It is one more route to a capable model that stays inside your own walls And these are the maker's own scores, so independent tests will matter"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "OpenShell: controls for AI agents",
+  "start": 446.4,
+  "end": 451.11,
+  "seconds": 4.71,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "9b77f15994e1dc8f8a72096a.mp4",
+  "line": "Third, Nvidia again Its software OpenShell sets what an AI agent"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "OpenShell: controls for AI agents",
+  "start": 451.11,
+  "end": 455.82,
+  "seconds": 4.71,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "9b77f15994e1dc8f8a72096a.mp4",
+  "line": "is allowed to touch: which systems, which data which outside services"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a61e7c3cf3",
+  "start": 455.82,
+  "end": 461.08,
+  "seconds": 5.26,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "ed391381859310c272bf7922.mp4",
+  "line": "Justin Boitano, Nvidia's vice president of enterprise, called it \"the three-point seatbelt for agents\""
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "a61e7c3cf3",
+  "start": 461.08,
+  "end": 466.34,
+  "seconds": 5.26,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "ed391381859310c272bf7922.mp4",
+  "line": "Nvidia has given it to the Cloud Native Computing Foundation"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Agents need limits before they need speed",
+  "start": 466.34,
+  "end": 472.56,
+  "seconds": 6.22,
+  "notes": [],
+  "asset": "3c4bf7a9d236d1004472f1b6.mp4",
+  "line": "Why does it matter? Any plan to put agents to work, including a government's, needs limits like these"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "On the radar",
+  "start": 472.56,
+  "end": 475.56,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "d301e3f73c2aa0fee8f98f44.mp4",
+  "line": "One thing on the radar"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "ab7bc8e373",
+  "start": 475.56,
+  "end": 479.7,
+  "seconds": 4.14,
+  "notes": [],
+  "asset": "14a3a2e62b8945ae756f867b.mp4",
+  "line": "In Cairo, CFA Society Egypt has launched an AI investment challenge for students"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "14 | teams from eight Egyptian universities",
+  "start": 479.7,
+  "end": 486.3,
+  "seconds": 6.6,
+  "notes": [],
+  "asset": "395e59385a2c9c29600c7964.mp4",
+  "line": "14 teams from eight Egyptian universities are taking part It is a small sign of where finance talent is heading"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "GITEX Global · Dubai · 7 to 11 December",
+  "start": 486.3,
+  "end": 492.64,
+  "seconds": 6.34,
+  "notes": [],
+  "asset": "e18754437b8b3b0295b2a4d1.mp4",
+  "line": "And one event to explain before it starts GITEX Global opens in Dubai on Monday, the seventh of December"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "721dfee12c",
+  "start": 492.64,
+  "end": 501.56,
+  "seconds": 8.92,
+  "notes": [
+   "source 721dfee12c (GITEX Global (APO Group press release)) is not creditable on screen; title card instead"
+  ],
+  "asset": "0d01461b5554a1fffda04636.mp4",
+  "line": "So what is it? GITEX is a technology trade show, now in its 46th edition Its organisers call it the world's largest tech and AI event"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "6,000 | exhibitors expected at GITEX Global 2026",
+  "start": 501.56,
+  "end": 507.12,
+  "seconds": 5.56,
+  "notes": [],
+  "asset": "57ab9352b5857c4c2d23efe2.mp4",
+  "line": "They expect more than 6,000 exhibitors, and visitors from more than 120 countries"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Summit: 7 December · Expo: 8 to 11 December",
+  "start": 507.12,
+  "end": 515.98,
+  "seconds": 8.86,
+  "notes": [],
+  "asset": "231d45e31e2c1f632a5ec4fe.mp4",
+  "line": "This year it opens with a one-day summit at Dubai World Trade Centre Then the show moves to its new home at Expo City Dubai from the 8th to the 11th"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AWS · Etisalat · G42 · Google · Huawei · IBM · Microsoft · Oracle",
+  "start": 515.98,
+  "end": 520.81,
+  "seconds": 4.83,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "df9f71df13cd5508cd0b4ad6.mp4",
+  "line": "The big names are on the floor: AWS, Etisalat"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AWS · Etisalat · G42 · Google · Huawei · IBM · Microsoft · Oracle",
+  "start": 520.81,
+  "end": 525.64,
+  "seconds": 4.83,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "df9f71df13cd5508cd0b4ad6.mp4",
+  "line": "G42, Google, Huawei, IBM, Lenovo, Microsoft and Oracle"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "400 | government entities among the exhibitors",
+  "start": 525.64,
+  "end": 531.22,
+  "seconds": 5.58,
+  "notes": [],
+  "asset": "d2d48158553d0aace3b41ceb.mp4",
+  "line": "And so are governments The organisers count more than 400 government entities among the exhibitors"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What it means for the region",
+  "start": 531.22,
+  "end": 534.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "e4183a1ef49f0b9132b03dc8.mp4",
+  "line": "What does it mean for the region? GITEX is where many of the Gulf's technology"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where the region's tech deals are announced",
+  "start": 534.22,
+  "end": 540.92,
+  "seconds": 6.7,
+  "notes": [],
+  "asset": "018dae11823507d281fb4e52.mp4",
+  "line": "projects are announced: partnerships and launches in one week, in one place"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "This year's themes: sovereignty, agents, data centres",
+  "start": 540.92,
+  "end": 546.24,
+  "seconds": 5.32,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a7ab1a4b598e452209cd461b.mp4",
+  "line": "And look at this year's themes in the organisers' programme: AI sovereignty, regulation, the"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "This year's themes: sovereignty, agents, data centres",
+  "start": 546.24,
+  "end": 551.56,
+  "seconds": 5.32,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a7ab1a4b598e452209cd461b.mp4",
+  "line": "agentic economy and data centres Those are the same themes as this episode"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What we're watching at GITEX",
+  "start": 551.56,
+  "end": 556.23,
+  "seconds": 4.67,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "872ce73244492a0b904f71a7.mp4",
+  "line": "What are we watching? Which government projects are announced, who"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What we're watching at GITEX",
+  "start": 556.23,
+  "end": 560.9,
+  "seconds": 4.67,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "872ce73244492a0b904f71a7.mp4",
+  "line": "builds them, and where the AI behind them runs We'll bring you the biggest announcements as they land"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The week in three points",
+  "start": 560.9,
+  "end": 563.9,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "a8c37dc996d934825e92b2b4.mp4",
+  "line": "The week in three points"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "1. People first, then agents",
+  "start": 563.9,
+  "end": 568.62,
+  "seconds": 4.72,
+  "notes": [],
+  "asset": "fbc222fbeb140b34e7e98b31.mp4",
+  "line": "One: the UAE is training 80,000 people while it builds the platform for government agents"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "2. Frontier AI comes to you",
+  "start": 568.62,
+  "end": 573.68,
+  "seconds": 5.06,
+  "notes": [],
+  "asset": "b6e213300d2cf385e3239e6a.mp4",
+  "line": "Two: Claude and OpenAI's models can now run inside a customer's own data centre"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "3. Chips come with checks",
+  "start": 573.68,
+  "end": 579.92,
+  "seconds": 6.24,
+  "notes": [],
+  "asset": "645447f94e01cef43a836047.mp4",
+  "line": "Three: Nvidia is tracking its chips, and its chief has told the Senate that some were smuggled"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 579.92,
+  "end": 587.36,
+  "seconds": 7.44,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation"
+  ],
+  "asset": "f5b5e53c04c2495ab640bea0.mp4",
+  "line": "And the thread tying them together: control Who runs the model, where the data sits, and who is watching the chips"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where does your AI run today?",
+  "start": 587.36,
+  "end": 591.68,
+  "seconds": 4.32,
+  "notes": [],
+  "asset": "bb096b7a648cf4e669524fa1.mp4",
+  "line": "And you? Where does your AI run today, and who else can see the data?"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Next week: GITEX, from Dubai",
+  "start": 591.68,
+  "end": 595.94,
+  "seconds": 4.26,
+  "notes": [],
+  "asset": "9e7a3975f577a097ecf8885e.mp4",
+  "line": "Next week: the announcements from GITEX that matter for this region"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 595.94,
+  "end": 602.51,
+  "seconds": 6.57,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9eed2cb1555adc26d4e4ca4c.mp4",
+  "line": "If this episode was useful, give it a like subscribe to the channel, and tell us what you think Thanks for watching, take care"
+ }
+]
