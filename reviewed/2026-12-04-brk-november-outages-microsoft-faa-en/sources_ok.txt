@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-04 01:31 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft's Outlook, Teams and Copilot went down for days.  ← cwuobserver.com (827594d50c)
+- (2) The FAA grounded nearly 3,500 flights over a communications equipment failure.  ← cwuobserver.com (827594d50c)
+- (3) The Observer reports an estimated 633,000 travelers were displaced.  ← cwuobserver.com (827594d50c)
+- (4) Microsoft blames a bug that rerouted connections and overloaded servers.  ← cwuobserver.com (827594d50c)
+- (5) Chase, Apple and United Airlines also suffered outages between Nov. 12 and 17.  ← cwuobserver.com (827594d50c)
+- (6) Many online blame AI, though reported causes point to bugs and equipment failures.  ← cwuobserver.com (827594d50c)
+- (7) Would Gulf businesses still trust one provider for email and chat?  ← regional line, no facts

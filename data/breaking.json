@@ -575,6 +575,17 @@
    "at": "2026-12-03T13:03+00:00",
    "title": "'Do not ignore this’: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
    "week": "2026-12-03-brk-post-quantum-encryption-warning-en"
+  },
+  "opinion  microsoft outage exposed vulnerability in nc government": {
+   "at": "2026-12-04T01:31+00:00",
+   "title": "Opinion: Microsoft outage exposed vulnerability in NC government",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "the latest outage  everything  disruptions with microsoft  chase bank  flight sy": {
+   "at": "2026-12-04T01:31+00:00",
+   "title": "The latest outage: Everything? Disruptions with Microsoft, Chase Bank, flight systems and more leave students skeptical on AI Integration",
+   "week": "2026-12-04-brk-november-outages-microsoft-faa-en"
   }
  }
 }

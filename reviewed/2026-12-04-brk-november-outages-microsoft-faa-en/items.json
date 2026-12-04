@@ -1,0 +1,40 @@
+[
+  {
+    "source": "cwuobserver.com",
+    "source_type": "rss",
+    "title": "The latest outage: Everything? Disruptions with Microsoft, Chase Bank, flight systems and more leave students skeptical on AI Integration",
+    "summary": "Recent tech and communications outages have negatively affected millions of people, including the CWU community at large. Between Nov. 12 and 17, Microsoft, the Federal Aviation Administration (FAA), Chase Bank, Apple, United Airlines and the National Security Agency all experienced major technical outages or complete failures, with some lasting multiple days. Because the outages affected so many, seemingly separate, services and products, many people have begun to speculate on their cause. Regardless of their actual reported causes, the overwhelming consensus online seems to be that a lot of these outages were the direct result of AI integration. “With AI so prevalent in the world, it’s easy to just throw that answer at everything. But also, it makes sense. People are starting to implement it more, so there’s going to be more issues,” Noah Pye, a second year Music Education major, said. “When it comes to AI, I really have so many doubts about it ever being a major problem. I think it’s going to be something that we’re going to have to teach our children how to use properly, especially since it’s just being implemented everywhere.” Most of the technological issues affected communications; with Microsoft being down for many from Nov. 12 to Nov. 14. The outage affected Outlook, Teams and Copilot, disrupting schools, workplaces, hospitals and other companies that rely on Microsoft, like Anthropic and OpenAI. According to internal reports from Microsoft, the outage was caused by a bug in their systems that rerouted connections and overloaded servers. Around the same time, the FAA grounded nearly 3,500 flights for over four hours because of a communications equipment failure at en-route air traffic control centers. In the aftermath, over 14,000 flights were delayed, canceled or missed. This displaced an estimated 633,000 travelers, overloading hotels and stranding some in airports. The Chase Bank outage has been widely speculated upon, but according to USAToday, it was related to a broader banking service issue affecting Wells Fargo and Bank of America. In response to the widespread Chase Bank outages, many people have feared that they might have been the result of threats, or cyberattacks on the US company. According to Homeland Security however, that was not the case. “Homeland Security Secretary Markwayne Mullin said Monday night that DHS investigators also do not believe the outages were caused by a cyberattack. Mullin suggested the outages may have been…",
+    "url": "https://cwuobserver.com/29894/news/the-latest-outage-everything-disruptions-with-microsoft-chase-bank-flight-systems-and-more-leave-students-skeptical-on-ai-integration/",
+    "published": "2026-12-03T17:00:21+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Microsoft Copilot",
+      "OpenAI"
+    ],
+    "id": "827594d50c"
+  },
+  {
+    "source": "The Observer",
+    "source_type": "rss",
+    "title": "The latest outage: Everything? Disruptions with Microsoft, Chase Bank, flight systems and more leave students skeptical on AI Integration",
+    "summary": "The latest outage: Everything? Disruptions with Microsoft, Chase Bank, flight systems and more leave students skeptical on AI Integration The Observer",
+    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOVGJBcC1mbGdlQzhGX28xNEJfdy14dXhySUF0N1loeTRFTDZtTHptQktiQzMtcGxGZHBDX28temhsQ25kanFSZlNHcHltRENxZ1RNZnc2TGstSHJHMVN3YzhNMHhBcU9GUTZWZ1VEb3VMbzV0X2JPbWpjdVdMeWRtcG9iZ1ZldkNjbnlaV1VjY0JZQk9ndTRYZjlKQWV4NFU4VHRQejJsLVRvUXU2eTJMYnlNNXhSYjZXYXhhanVidVNRb1puMjk1ckhUTnB1SnhHOEVLRVgwdlBUbGU2cUszZE8wamROcFVIZHlZN0J0WG9RY25lcTdjUUtNVDNadw?oc=5",
+    "published": "2026-12-03T17:00:10+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "",
+    "entities": [],
+    "id": "85fe78e56a"
+  }
+]
