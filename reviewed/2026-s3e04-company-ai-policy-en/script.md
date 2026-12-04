@@ -3,7 +3,7 @@ Two in three office workers at big companies say they have used AI tools they be
 [Visual: source af463a3c06]
 That is from a 2026 survey in four countries for PagerDuty, a technology vendor.
 [Visual: source c88c960bdb]
-Dubai's own government survey points the same way.
+In Dubai's own government survey, most generative AI users had no training.
 [Visual: title The 10 building blocks of an AI policy]
 By the end, you'll know the ten building blocks.
 

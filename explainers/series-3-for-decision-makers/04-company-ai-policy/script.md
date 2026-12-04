@@ -1,4 +1,4 @@
-Two in three office workers at big companies say they have used AI tools they believed weren't allowed. [Pause] That is from a 2026 survey in four countries for PagerDuty, a technology vendor. Dubai's own government survey points the same way. By the end, you'll know the ten building blocks.
+Two in three office workers at big companies say they have used AI tools they believed weren't allowed. [Pause] That is from a 2026 survey in four countries for PagerDuty, a technology vendor. In Dubai's own government survey, most generative AI users had no training. By the end, you'll know the ten building blocks.
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
