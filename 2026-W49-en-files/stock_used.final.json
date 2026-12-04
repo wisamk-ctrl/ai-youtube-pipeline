@@ -1,82 +1,292 @@
 [
   {
-    "shot": 13,
-    "start": 83.1,
-    "end": 88.0,
+    "shot": 3,
+    "start": 14.8,
+    "end": 20.1,
+    "search": "server room with blinking lights, animation",
+    "id": "pixabay_10873",
+    "url": "https://pixabay.com/videos/id-10873/",
+    "final_start": 14.8,
+    "final_end": 20.1
+  },
+  {
+    "shot": 12,
+    "start": 85.6,
+    "end": 90.1,
     "search": "office workers in a training workshop with laptops",
     "id": "pixabay_4737",
     "url": "https://pixabay.com/videos/id-4737/",
-    "final_start": 88.1,
-    "final_end": 93.0
+    "final_start": 90.6,
+    "final_end": 95.1
   },
   {
-    "shot": 14,
-    "start": 88.0,
-    "end": 92.9,
+    "shot": 13,
+    "start": 90.1,
+    "end": 94.7,
     "search": "office workers in a training workshop with laptops",
     "id": "pixabay_273921",
     "url": "https://pixabay.com/videos/id-273921/",
-    "final_start": 93.0,
-    "final_end": 97.9
+    "final_start": 95.1,
+    "final_end": 99.7
   },
   {
-    "shot": 21,
-    "start": 122.7,
-    "end": 127.2,
+    "shot": 15,
+    "start": 101.2,
+    "end": 106.2,
+    "search": "secure data network animation, digital shield",
+    "id": "pixabay_14906",
+    "url": "https://pixabay.com/videos/id-14906/",
+    "final_start": 106.2,
+    "final_end": 111.2
+  },
+  {
+    "shot": 16,
+    "start": 106.2,
+    "end": 111.1,
+    "search": "secure data network animation, digital shield",
+    "id": "pixabay_141482",
+    "url": "https://pixabay.com/videos/id-141482/",
+    "final_start": 111.2,
+    "final_end": 116.1
+  },
+  {
+    "shot": 20,
+    "start": 124.5,
+    "end": 129.1,
     "search": "chatbot conversation on a laptop screen",
     "id": "pixabay_6395",
     "url": "https://pixabay.com/videos/id-6395/",
-    "final_start": 127.7,
-    "final_end": 132.2
+    "final_start": 129.5,
+    "final_end": 134.1
   },
   {
-    "shot": 22,
-    "start": 127.2,
-    "end": 132.0,
+    "shot": 21,
+    "start": 129.1,
+    "end": 133.9,
     "search": "chatbot conversation on a laptop screen",
     "id": "pixabay_31392",
     "url": "https://pixabay.com/videos/id-31392/",
-    "final_start": 132.2,
-    "final_end": 137.0
+    "final_start": 134.1,
+    "final_end": 138.9
   },
   {
-    "shot": 27,
-    "start": 151.5,
-    "end": 158.7,
+    "shot": 22,
+    "start": 133.9,
+    "end": 140.2,
+    "search": "team of employees learning on computers",
+    "id": "pixabay_137265",
+    "url": "https://pixabay.com/videos/id-137265/",
+    "final_start": 138.9,
+    "final_end": 145.2
+  },
+  {
+    "shot": 25,
+    "start": 152.3,
+    "end": 160.8,
     "search": "business handshake in an office lobby",
     "id": "pixabay_9772",
     "url": "https://pixabay.com/videos/id-9772/",
-    "final_start": 156.5,
-    "final_end": 163.7
+    "final_start": 157.3,
+    "final_end": 165.8
   },
   {
-    "shot": 42,
-    "start": 241.5,
-    "end": 246.9,
-    "search": "data center server racks, blue light",
-    "id": "pixabay_14906",
-    "url": "https://pixabay.com/videos/id-14906/",
-    "final_start": 246.5,
-    "final_end": 251.9
+    "shot": 26,
+    "start": 160.8,
+    "end": 169.7,
+    "search": "data center security lock, animation",
+    "id": "pixabay_201748",
+    "url": "https://pixabay.com/videos/id-201748/",
+    "final_start": 165.8,
+    "final_end": 174.7
   },
   {
-    "shot": 43,
-    "start": 246.9,
-    "end": 252.3,
+    "shot": 33,
+    "start": 207.1,
+    "end": 213.2,
+    "search": "person using a government service app on a smartphone",
+    "id": "pixabay_3180",
+    "url": "https://pixabay.com/videos/id-3180/",
+    "final_start": 212.1,
+    "final_end": 218.2
+  },
+  {
+    "shot": 34,
+    "start": 213.2,
+    "end": 219.3,
+    "search": "person using a government service app on a smartphone",
+    "id": "pixabay_10822",
+    "url": "https://pixabay.com/videos/id-10822/",
+    "final_start": 218.2,
+    "final_end": 224.3
+  },
+  {
+    "shot": 37,
+    "start": 231.1,
+    "end": 235.1,
+    "search": "Las Vegas Strip at night",
+    "id": "pixabay_388543",
+    "url": "https://pixabay.com/videos/id-388543/",
+    "final_start": 236.1,
+    "final_end": 240.1
+  },
+  {
+    "shot": 39,
+    "start": 243.8,
+    "end": 249.0,
     "search": "data center server racks, blue light",
     "id": "pixabay_14907",
     "url": "https://pixabay.com/videos/id-14907/",
-    "final_start": 251.9,
-    "final_end": 257.3
+    "final_start": 248.8,
+    "final_end": 254.0
   },
   {
-    "shot": 51,
-    "start": 287.7,
-    "end": 293.1,
+    "shot": 41,
+    "start": 254.2,
+    "end": 260.7,
+    "search": "digital padlock, cyber security animation",
+    "id": "pixabay_27725",
+    "url": "https://pixabay.com/videos/id-27725/",
+    "final_start": 259.2,
+    "final_end": 265.7
+  },
+  {
+    "shot": 42,
+    "start": 260.7,
+    "end": 267.3,
+    "search": "digital padlock, cyber security animation",
+    "id": "pixabay_133084",
+    "url": "https://pixabay.com/videos/id-133084/",
+    "final_start": 265.7,
+    "final_end": 272.3
+  },
+  {
+    "shot": 46,
+    "start": 281.2,
+    "end": 284.8,
+    "search": "cloud computing network, animation",
+    "id": "pixabay_380315",
+    "url": "https://pixabay.com/videos/id-380315/",
+    "final_start": 286.2,
+    "final_end": 289.8
+  },
+  {
+    "shot": 47,
+    "start": 284.8,
+    "end": 289.7,
+    "search": "cloud computing network, animation",
+    "id": "pixabay_2287",
+    "url": "https://pixabay.com/videos/id-2287/",
+    "final_start": 289.8,
+    "final_end": 294.7
+  },
+  {
+    "shot": 48,
+    "start": 289.7,
+    "end": 295.0,
     "search": "bank building glass facade",
     "id": "pixabay_214695",
     "url": "https://pixabay.com/videos/id-214695/",
-    "final_start": 292.7,
-    "final_end": 298.1
+    "final_start": 294.7,
+    "final_end": 300.0
+  },
+  {
+    "shot": 53,
+    "start": 320.9,
+    "end": 328.6,
+    "search": "hands typing on a laptop with code on screen",
+    "id": "pixabay_43559",
+    "url": "https://pixabay.com/videos/id-43559/",
+    "final_start": 325.9,
+    "final_end": 333.6
+  },
+  {
+    "shot": 55,
+    "start": 336.9,
+    "end": 345.0,
+    "search": "microchip on a circuit board macro, animation",
+    "id": "pixabay_266876",
+    "url": "https://pixabay.com/videos/id-266876/",
+    "final_start": 341.9,
+    "final_end": 350.0
+  },
+  {
+    "shot": 67,
+    "start": 412.9,
+    "end": 420.0,
+    "search": "GPU chip on a circuit board close-up",
+    "id": "pixabay_180203",
+    "url": "https://pixabay.com/videos/id-180203/",
+    "final_start": 417.9,
+    "final_end": 425.0
+  },
+  {
+    "shot": 71,
+    "start": 439.2,
+    "end": 442.4,
+    "search": "glowing neural network, animation",
+    "id": "pixabay_383951",
+    "url": "https://pixabay.com/videos/id-383951/",
+    "final_start": 444.2,
+    "final_end": 447.4
+  },
+  {
+    "shot": 76,
+    "start": 464.6,
+    "end": 470.6,
+    "search": "software developer coding on a laptop at night",
+    "id": "pixabay_41263",
+    "url": "https://pixabay.com/videos/id-41263/",
+    "final_start": 469.6,
+    "final_end": 475.6
+  },
+  {
+    "shot": 77,
+    "start": 470.6,
+    "end": 479.2,
+    "search": "artificial intelligence model, neural animation",
+    "id": "pixabay_260163",
+    "url": "https://pixabay.com/videos/id-260163/",
+    "final_start": 475.6,
+    "final_end": 484.2
+  },
+  {
+    "shot": 79,
+    "start": 486.4,
+    "end": 491.9,
+    "search": "programming code scrolling on a screen",
+    "id": "pixabay_36503",
+    "url": "https://pixabay.com/videos/id-36503/",
+    "final_start": 491.4,
+    "final_end": 496.9
+  },
+  {
+    "shot": 80,
+    "start": 491.9,
+    "end": 497.4,
+    "search": "programming code scrolling on a screen",
+    "id": "pixabay_14214",
+    "url": "https://pixabay.com/videos/id-14214/",
+    "final_start": 496.9,
+    "final_end": 502.4
+  },
+  {
+    "shot": 88,
+    "start": 536.2,
+    "end": 541.5,
+    "search": "cyber security shield, animation",
+    "id": "pixabay_262696",
+    "url": "https://pixabay.com/videos/id-262696/",
+    "final_start": 541.2,
+    "final_end": 546.5
+  },
+  {
+    "shot": 106,
+    "start": 638.2,
+    "end": 645.3,
+    "search": "business handshake at a technology conference",
+    "id": "pixabay_88425",
+    "url": "https://pixabay.com/videos/id-88425/",
+    "final_start": 643.2,
+    "final_end": 650.3
   }
 ]

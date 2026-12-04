@@ -2,62 +2,74 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 45.91
+      "seconds": 48.33
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 167.89
+      "seconds": 188.56
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 4.95
+      "seconds": 180.88
     },
     {
       "stage": "edited cut",
-      "seconds": 43.03
+      "seconds": 32.78
     },
     {
       "stage": "cue cards",
-      "seconds": 13.19
+      "seconds": 12.54
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 103.4
+      "seconds": 112.41
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 196.79
+      "seconds": 125.38
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 43.67
+      "seconds": 46.67
     },
     {
       "stage": "thumbnails",
-      "seconds": 1.26
+      "seconds": 1.21
     },
     {
       "stage": "shorts",
-      "seconds": 123.62
+      "seconds": 151.85
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 0.9
-    },
-    {
-      "stage": "visuals: stock pick (+ late downloads)",
-      "seconds": 0.0
-    },
-    {
-      "stage": "visuals: cards, waited for after the last shot",
       "seconds": 2.8
     },
     {
+      "stage": "visuals: stock pick (+ late downloads)",
+      "seconds": 25.91
+    },
+    {
+      "stage": "visuals: stock encodes",
+      "seconds": 65.92
+    },
+    {
+      "stage": "visuals: generated motion",
+      "seconds": 92.81
+    },
+    {
+      "stage": "visuals: photos",
+      "seconds": 1.44
+    },
+    {
+      "stage": "visuals: cards, waited for after the last shot",
+      "seconds": 64.13
+    },
+    {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 3.1
+      "seconds": 352.42
     }
   ],
-  "total_s": 743.7
+  "total_s": 900.61
 }
