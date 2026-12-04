@@ -596,6 +596,12 @@
    "at": "2026-12-04T02:52+00:00",
    "title": "Technology is stumbling, reasoning behind it all unclear",
    "skipped": true
+  },
+  "why outages and cyberattacks can be hard to tell apart": {
+   "at": "2026-12-04T06:58+00:00",
+   "title": "Why outages and cyberattacks can be hard to tell apart",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
   }
  }
 }
