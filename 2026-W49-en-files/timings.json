@@ -2,66 +2,62 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 31.08
+      "seconds": 19.93
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 165.23
+      "seconds": 1.69
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 32.94
+      "seconds": 4.31
     },
     {
       "stage": "edited cut",
-      "seconds": 21.1
+      "seconds": 18.75
     },
     {
       "stage": "cue cards",
-      "seconds": 12.12
+      "seconds": 11.53
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 74.88
+      "seconds": 77.0
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 70.01
+      "seconds": 64.13
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 24.27
+      "seconds": 18.12
     },
     {
       "stage": "thumbnails",
-      "seconds": 1.09
+      "seconds": 1.0
     },
     {
       "stage": "shorts",
-      "seconds": 95.18
+      "seconds": 102.05
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 0.73
+      "seconds": 0.94
     },
     {
       "stage": "visuals: stock pick (+ late downloads)",
       "seconds": 0.0
     },
     {
-      "stage": "visuals: generated motion",
-      "seconds": 8.87
-    },
-    {
       "stage": "visuals: cards, waited for after the last shot",
-      "seconds": 31.13
+      "seconds": 2.37
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 52.17
+      "seconds": 5.07
     }
   ],
-  "total_s": 527.9
+  "total_s": 318.51
 }

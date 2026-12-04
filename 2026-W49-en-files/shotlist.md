@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **0%** · 105 shots · 12 source · 12 number · 64 title · 9 stock · 0 photo · 0 generated · 8 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 105 shots · 11 source · 12 number · 67 title · 7 stock · 0 photo · 0 generated · 8 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 14s motion shot at 149s (max 9s; the clip will loop or hold)
@@ -15,7 +15,7 @@ Face on screen **0%** · 105 shots · 12 source · 12 number · 64 title · 9 st
 | 0:10–0:14 | title | Also this week: Claude on-premises · Nvidia in the Senate |
 | 0:14–0:23 | motion | house animation |
 | 0:23–0:26 | title | The UAE's agentic AI plan |
-| 0:26–0:31 | source | WAM: In presence of Mansour bin Zayed, UAE government launches partnerships to build Agentic AI |
+| 0:26–0:31 | title | WAM, 27 November: nine technology partners |
 | 0:31–0:36 | title | Etisalat · Inception42 · Presight · ai71 |
 | 0:36–0:41 | title | Etisalat · Inception42 · Presight · ai71 |
 | 0:41–0:47 | title | Microsoft · Google Cloud · Oracle · AWS · Accenture |
@@ -28,8 +28,8 @@ Face on screen **0%** · 105 shots · 12 source · 12 number · 64 title · 9 st
 | 1:27–1:30 | title | What it means |
 | 1:30–1:38 | stock | chatbot conversation on a laptop screen |
 | 1:38–1:43 | title | The hard part is people, not software |
-| 1:43–1:48 | stock | team meeting around a table in a modern office |
-| 1:48–1:53 | stock | team meeting around a table in a modern office |
+| 1:43–1:48 | title | Mohammad Al Gergawi, Minister of Cabinet Affairs |
+| 1:48–1:53 | title | Mohammad Al Gergawi, Minister of Cabinet Affairs |
 | 1:53–1:56 | title | Who feels it first? |
 | 1:56–2:02 | stock | business handshake in an office lobby |
 | 2:02–2:10 | title | Sovereign: built and run inside government infrastructure |

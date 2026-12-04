@@ -70,13 +70,13 @@
  {
   "n": 6,
   "mode": "visual",
-  "kind": "source",
-  "payload": "a28f4756ee",
+  "kind": "title",
+  "payload": "WAM, 27 November: nine technology partners",
   "start": 26.5,
   "end": 31.62,
   "seconds": 5.12,
   "notes": [],
-  "asset": "e2f4d30354acd7dad0aad417.mp4",
+  "asset": "200204f9541440dc221ca859.mp4",
   "line": "the UAE government has launched partnerships with nine technology companies"
  },
  {
@@ -238,31 +238,29 @@
  {
   "n": 19,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "team meeting around a table in a modern office",
+  "kind": "title",
+  "payload": "Mohammad Al Gergawi, Minister of Cabinet Affairs",
   "start": 103.98,
   "end": 108.6,
   "seconds": 4.62,
   "notes": [
-   "split: long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "64d9cf672a1df408a46ecc6b.mp4",
+  "asset": "4998b0b04deda88d09a2564c.mp4",
   "line": "Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is national expertise"
  },
  {
   "n": 20,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "team meeting around a table in a modern office",
+  "kind": "title",
+  "payload": "Mohammad Al Gergawi, Minister of Cabinet Affairs",
   "start": 108.6,
   "end": 113.22,
   "seconds": 4.62,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "82c0f339275564324048daea.mp4",
+  "asset": "4998b0b04deda88d09a2564c.mp4",
   "line": "and leaders who can guide the move to agentic AI"
  },
  {
@@ -1328,7 +1326,8 @@
   "seconds": 7.44,
   "notes": [
    "voice-first: no face here",
-   "house shot; house network animation"
+   "house shot; house network animation",
+   "reused from the last render"
   ],
   "asset": "f5b5e53c04c2495ab640bea0.mp4",
   "line": "And the thread tying them together: control Who runs the model, where the data sits, and who is watching the chips"
