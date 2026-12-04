@@ -3,3 +3,8 @@
 voice_id: 25dd1b60a483415185d86ecc1465a8ff
 tag: excited
 tag_span: 110
+# Wissam's take in a serious voice, the news around it stays excited (founder 2026-12-04)
+tones:
+- tag: serious
+  from: "Before the next story, a short personal view."
+  to: "But I would rather see an ambitious target"

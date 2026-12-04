@@ -1068,3 +1068,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - The opening face clip had shrunk to 3 s after "Two years" moved to a card. The standard allows up to 8 s at the
   open: the first sentence carries the hook on the presenter's face. A number the presenter says can draw a counting
   gesture from the avatar (three fingers for "two years"): put a spoken number that the avatar might count on a card.
+
+## 2026-12-04 (W49-en, founder notes on the voice check)
+- A theme line ("This episode's theme: control…") with nothing concrete under it did not make sense to the founder.
+  State the theme as a question with its parts (who controls the AI: where the model runs, who operates it, who sees
+  the data), and put it where the stories it ties together begin.
+- The switch into "Wissam's take" sounded flippant in the excited voice. Announce it plainly ("a short personal
+  view… my opinion, from my own experience, not news reporting") and read it in its own tone: `tones` in
+  `reviewed/<week>/speech.yaml` (`pipeline/video/tts.py`), which re-voices only the lines it touches.

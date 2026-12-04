@@ -53,24 +53,39 @@ def speak(text: str, voice_id: str, language: str, key: str, model: str = "heyge
 TAG_SPAN = 200   # HeyGen: an emotion tag colours about 233 characters of speech after it, so it is repeated
 
 
+def _tones(text: str, style: dict[str, Any] | None) -> list[dict[str, str]]:
+    """The style's `tones` that start in `text`: a stretch read in its own tone, e.g. {tag: serious,
+    from: "<words of its first sentence>", to: "<words of its last sentence>"} (founder 2026-12-04:
+    the opinion segment in a serious voice while the news stays excited)."""
+    return [t for t in (style or {}).get("tones") or [] if t.get("from") and str(t["from"]) in text]
+
+
 def styled(text: str, style: dict[str, Any] | None, last: bool = False) -> str:
     """`text` with the style's audio tag (e.g. "excited") at its start and again at the first sentence
-    break after every TAG_SPAN characters. Instant voices perform the tag; it is not spoken."""
-    tag, end = (style or {}).get("tag"), (style or {}).get("last_tag") if last else None
-    if not tag and not end:
+    break after every TAG_SPAN characters. Instant voices perform the tag; it is not spoken. A `tones`
+    stretch takes its own tag from its `from` sentence through its `to` sentence, then the main tag resumes."""
+    base, end = (style or {}).get("tag"), (style or {}).get("last_tag") if last else None
+    if not base and not end and not _tones(text, style):
         return text
     parts = re.split(r"(?<=[.!?؟])\s+", text.strip())
     span = int((style or {}).get("tag_span") or TAG_SPAN)   # founder 2026-12-04: the tone faded before the next tag
-    out, run = [], 0
+    tones = _tones(text, style)
+    out, run, tag, until, fresh = [], 0, base, None, True
     for k, s in enumerate(parts):
+        hit = next((t for t in tones if str(t["from"]) in s), None)
+        if hit:
+            tag, until, fresh = str(hit.get("tag") or base or ""), str(hit.get("to") or ""), True
         if end and k == len(parts) - 1:       # the sign-off in its own tone (one tag at a spot, never two)
             out.append(f"[{end}] {s}")
-        elif tag and (not out or run >= span):
+        elif tag and (fresh or not out or run >= span):
             out.append(f"[{tag}] {s}")
             run = 0
         else:
             out.append(s)
+        fresh = False
         run += len(s) + 1
+        if until is not None and (not until or until in s):
+            tag, until, fresh = base, None, True
     return " ".join(out)
 
 
@@ -106,7 +121,12 @@ def pronounced(text: str, table: dict[str, str] | None = None) -> str:
 
 def text_sha(text: str, style: dict[str, Any] | None = None) -> str:
     import hashlib
-    key = " ".join(text.split()) + (repr(sorted(style.items())) if style else "")
+    # `tones` count only for a text they touch, so adding one re-voices just that stretch
+    st = {k: v for k, v in (style or {}).items() if k != "tones"}
+    used = _tones(text, style)
+    if used:
+        st["tones"] = used
+    key = " ".join(text.split()) + (repr(sorted(st.items())) if st else "")
     return hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
 
 

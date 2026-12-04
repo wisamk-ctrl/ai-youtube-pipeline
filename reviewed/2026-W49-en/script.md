@@ -96,14 +96,10 @@ What are we watching? Which services and processes move first, and how the two-y
 
 [Pause 2s]
 
-[Visual: motion network]
-This episode's theme: control. Governments and regulated companies want AI on their own terms, and this week the industry moved to offer it.
-
 [Section: Wissam's Take]
 
-[Visual: title Wissam's take]
-
-Before we go on: what's next is my opinion, not news.
+[Visual: title Wissam's take: opinion, not news]
+Before the next story, a short personal view. What follows is my opinion, from my own experience. It is not news reporting.
 
 [Face]
 In 25 years of enterprise software, I have rarely seen a project fail because of the technology. They fail because people were not ready for it.
@@ -126,6 +122,9 @@ But I would rather see an ambitious target with training behind it than a carefu
 [Pause 2s]
 
 [Section: Frontier AI Moves On-Premises]
+
+[Visual: motion network]
+The next stories share one question: who controls the AI? Where the model runs, who operates it, and who can see the data.
 
 [Visual: stock Las Vegas Strip at night]
 Now to Las Vegas, and Amazon's re:Invent conference.

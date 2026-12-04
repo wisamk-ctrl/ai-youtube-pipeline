@@ -198,3 +198,19 @@ def test_a_week_can_repeat_the_tone_tag_more_often():
     from pipeline.video.tts import styled
     text = " ".join(f"This is sentence number {n} of the passage." for n in range(12))
     assert styled(text, {"tag": "excited", "tag_span": 100}).count("[excited]") > styled(text, {"tag": "excited"}).count("[excited]") >= 2
+
+
+def test_tones_stretch_takes_its_own_tag_then_the_main_tag_resumes():
+    from pipeline.video.tts import styled
+    style = {"tag": "excited", "tag_span": 1000,
+             "tones": [{"tag": "serious", "from": "My view now.", "to": "End of view."}]}
+    out = styled("News one. My view now. Middle of view. End of view. News two.", style)
+    assert out == "[excited] News one. [serious] My view now. Middle of view. End of view. [excited] News two."
+
+
+def test_tones_change_the_sha_only_of_the_text_they_touch():
+    from pipeline.video.tts import text_sha
+    plain = {"tag": "excited"}
+    toned = {**plain, "tones": [{"tag": "serious", "from": "My view now."}]}
+    assert text_sha("News one.", plain) == text_sha("News one.", toned)
+    assert text_sha("News. My view now.", plain) != text_sha("News. My view now.", toned)
