@@ -2354,5 +2354,75 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-04-brk-doordash-ai-breach-en#1",
+    "week": "2026-12-04-brk-doordash-ai-breach-en",
+    "lang": "en",
+    "file": "2026-12-04-brk-doordash-ai-breach-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-04-brk-doordash-ai-breach-en/2026-12-04-brk-doordash-ai-breach-en-short-01.mp4",
+    "title": "DoorDash Data Hit in AI Breach",
+    "due": "2026-12-04T13:01:40Z",
+    "question": "Would your company trust AI to guard customer data?",
+    "cover": "2026-12-04-brk-doordash-ai-breach-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-04-brk-doordash-ai-breach-en/2026-12-04-brk-doordash-ai-breach-en-short-01-cover.png",
+    "cover_jpg": "2026-12-04-brk-doordash-ai-breach-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-04-brk-doordash-ai-breach-en/2026-12-04-brk-doordash-ai-breach-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company trust AI to guard customer data? Answer in the comments.\n\nDoorDash Data Hit in AI Breach\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Would your company trust AI to guard customer data? Answer in the comments.\n\nDoorDash Data Hit in AI Breach\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Would your company trust AI to guard customer data? Answer in the comments.\n\nDoorDash Data Hit in AI Breach\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Would your company trust AI to guard customer data? Answer in the comments.\n\nDoorDash Data Hit in AI Breach\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "DoorDash says hackers used AI tools to access customer data. The company says names, email addresses, phone numbers and delivery addresses were exposed across the U.S., Canada, Australia and New Zealand, but no passwords or payment details, and it has not said how many customers were affected. The disclosure came a day after Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed U.S. guidance urging a fast move to post-quantum cryptography. For Gulf platforms holding customer data, AI-assisted attacks are now a live risk, not a forecast.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T13:01:41Z",
+        "url": "https://youtube.com/shorts/TkzXiSFJIQE",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "Ugy-P0MYZYvo7sBMT9N4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T13:01:41Z",
+        "media_id": "17906537517371705",
+        "url": "https://www.instagram.com/reel/Dghw9m5ItgY/",
+        "via": "composio",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T13:01:41Z",
+        "video_id": "1894897395044027",
+        "url": "https://www.facebook.com/reel/1894897395044027",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T13:01:41Z",
+        "buffer_id": "6b12b9fab8335b08b4ff739f",
+        "url": "https://tiktok.com/@aithisweek/video/7715433703614319892",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-04T13:01:41Z",
+        "post": "urn:li:ugcPost:7534603877443231744",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534603877443231744",
+        "cover": "set"
+      }
+    }
   }
 ]
