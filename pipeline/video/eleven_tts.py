@@ -56,7 +56,11 @@ def words_from_alignment(al: dict[str, Any]) -> list[dict[str, Any]]:
 def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=requests,
           sleep: Callable[[float], None] = time.sleep, tries: int = 5) -> tuple[bytes, float, list[dict[str, Any]]]:
     """(mp3 bytes, seconds, words) for `text` in the given voice."""
-    body = {"text": ssml_breaks(text), "model_id": settings.get("model_id", "eleven_multilingual_v2"),
+    model = str(settings.get("model_id", "eleven_multilingual_v2"))
+    # The v3/v4 models take no SSML: a break tag would be read out, so the pauses go as "..." (2026-12-05)
+    said = ssml_breaks(text) if not model.startswith(("eleven_v3", "eleven_v4")) else re.sub(
+        r'\s*<break time="[\d.]+s"\s*/>\s*', " ... ", text)
+    body = {"text": said, "model_id": model,
             "voice_settings": {k: settings[k] for k in ("stability", "similarity_boost", "style", "use_speaker_boost",
                                                          "speed") if k in settings}}
     wait = 5.0
@@ -91,10 +95,13 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     """Voice every chunk with ElevenLabs and write voice.yaml (chunk id → audio link, duration, words, text_sha)."""
     import yaml
     key = key or os.environ.get("ELEVENLABS_API_KEY", "")
-    voice = os.environ.get("ELEVENLABS_VOICE_ID") or cfg["video"].get("elevenlabs", {}).get("voice_id", "")
+    voice = (str((style or {}).get("eleven_voice_id") or "") or os.environ.get("ELEVENLABS_VOICE_ID")
+             or cfg["video"].get("elevenlabs", {}).get("voice_id", ""))   # speech.yaml may name the week's voice
     if not key or not voice:
         raise RuntimeError("ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID are needed for the ElevenLabs voice")
     settings = dict(cfg["video"].get("elevenlabs") or {})
+    if (style or {}).get("eleven_model"):   # e.g. eleven_v4, the model the trained voice is fine-tuned on
+        settings["model_id"] = str(style["eleven_model"])
     work = dest.parent / "eleven"
     work.mkdir(parents=True, exist_ok=True)
     made: dict[str, dict[str, Any]] = {}

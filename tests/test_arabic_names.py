@@ -112,3 +112,24 @@ def test_a_loud_piece_is_levelled_to_its_neighbours(tmp_path: Path):
     arabic_names._clean(loud, a)
     arabic_names._clean(quiet, b)
     assert abs(arabic_names._mean_db(a) - arabic_names._mean_db(b)) < 2.0
+
+
+def test_eleven_v4_gets_no_break_tags():
+    from pipeline.video import eleven_tts
+    sent = {}
+
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"audio_base64": "", "alignment": {"character_end_times_seconds": [1.0]}}
+
+    class H:
+        def post(self, url, json, timeout, headers):
+            sent.update(json)
+            return R()
+
+    eleven_tts.speak('Hello<break time="0.8s"/>there', "v", "k", {"model_id": "eleven_v4"}, http=H())
+    assert "<break" not in sent["text"] and "..." in sent["text"]
+    eleven_tts.speak('Hello<break time="0.8s"/>there', "v", "k", {"model_id": "eleven_multilingual_v2"}, http=H())
+    assert "<break" in sent["text"]

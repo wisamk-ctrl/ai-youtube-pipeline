@@ -619,7 +619,10 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
             voice = out / "voice.yaml"      # voiced automatically on an earlier run, same text
         else:
             log.info("The script changed since the last automatic voice: voicing it again")
-    eleven = cfg["video"].get("voice_provider") == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY")
+    # reviewed/<week>/speech.yaml `provider: elevenlabs` voices one week with ElevenLabs (founder 2026-12-05: the
+    # Arabic edition and the Arabic evergreens in the trained voice), whatever video.voice_provider says.
+    provider = (style or {}).get("provider") or cfg["video"].get("voice_provider")
+    eleven = provider == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY")
     if not voice.exists() and eleven:   # founder 2026-11-26: narration from ElevenLabs, HeyGen only for the faces
         from pipeline.video.eleven_tts import voice_week as eleven_week
         voice = eleven_week(chunks, cfg, out / "voice.yaml", out.name, style=style)

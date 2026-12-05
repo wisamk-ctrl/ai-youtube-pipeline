@@ -1,0 +1,9 @@
+Arabic edition of 2026-W49-en, written by hand in the chat session on 5 December 2026 from the English episode the
+founder approved and watched (same stories, same sources, same figures; written in Jordanian Ammani Arabic per
+config/style_guide.md, not translated word for word). No pipeline writer, critic or translation ran. Every claim
+traces to the same items as the English episode (see reviewed/2026-W49-en/sources_ok.txt): WAM (a28f4756ee), Wamda
+(4c4540dfef), About Amazon (6d582ac6e0), OpenAI (ce4928c297), Asharq Al-Awsat/Reuters (08451e1d66), BBC (7243800e8d),
+The National (22169d0100), NVIDIA (a61e7c3cf3), About Amazon on Ergo (amazonergo), The Decoder (fb7fda1213), Zawya
+(ab7bc8e373), the GITEX organiser (721dfee12c), OpenAI's help page on tokens (openaitokens), Anthropic's price list
+(anthropicpricing). Lines without a news item: definitions, the "what it means" analysis and Wissam's take, as in the
+English episode.
