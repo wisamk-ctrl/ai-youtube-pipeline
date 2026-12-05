@@ -130,7 +130,8 @@ def text_sha(text: str, style: dict[str, Any] | None = None) -> str:
     return hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
 
 
-def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] | None = None) -> bool:
+def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] | None = None,
+               cfg: dict[str, Any] | None = None) -> bool:
     """An automatic voice.yaml still matches the chunks: same ids, each voiced from the same text. A restored
     run whose script changed afterwards must be voiced again (2026-11-18: the California Short kept its old voice)."""
     import yaml
@@ -140,7 +141,17 @@ def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] |
         return False
     return (isinstance(data, dict) and set(data) == {c["id"] for c in chunks}
             and all(isinstance(data[c["id"]], dict) and data[c["id"]].get("text_sha") in
-                    (text_sha(c["text"], style), text_sha(pronounced(c["text"]), style)) for c in chunks))
+                    _current_shas(c["text"], style, cfg) for c in chunks))
+
+
+def _current_shas(text: str, style: dict[str, Any] | None, cfg: dict[str, Any] | None) -> tuple[str, ...]:
+    """The keys a chunk voiced from `text` may carry now. With Arabic names on (2026-12-05), a chunk that holds a
+    name must carry the ElevenLabs signature, so a voice made before the switch is voiced again."""
+    ar = _arabic_setup(cfg, cfg.get("language") == "en") if cfg else None
+    sig = _arabic_sig(_arabic_split(text, ar), ar)
+    if sig:
+        return (text_sha(pronounced(text) + sig, style),)
+    return (text_sha(text, style), text_sha(pronounced(text), style))
 
 
 def _previous(dest: Path) -> dict[str, dict[str, Any]]:

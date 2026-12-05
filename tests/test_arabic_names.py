@@ -80,3 +80,15 @@ def test_voice_week_splices_only_chunks_with_names(tmp_path: Path, monkeypatch):
     assert data["01-voice"]["audio"] == "https://heygen/a.wav"
     assert data["02-voice"]["audio"].startswith("https://r/voice-2026-W50-en/")
     assert spliced == [[("en", "Now to"), ("ar", "دبي"), ("en", ".")]]
+
+
+def test_a_voice_made_before_the_switch_is_not_current_for_chunks_with_names(tmp_path: Path, monkeypatch):
+    import yaml
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "k")
+    monkeypatch.setattr(arabic_names, "table", lambda path=None: NAMES)
+    chunks = [{"id": "01-voice", "text": "Now to Dubai."}]
+    f = tmp_path / "voice.yaml"
+    f.write_text(yaml.safe_dump({"01-voice": {"audio": "a", "text_sha": tts.text_sha(tts.pronounced("Now to Dubai."))}}))
+    cfg = {"language": "en", "video": {"elevenlabs": {"arabic_names": True, "names_voice_id": "ev"}}}
+    assert tts.is_current(f, chunks, None) is True          # the old check, without the settings
+    assert tts.is_current(f, chunks, None, cfg) is False

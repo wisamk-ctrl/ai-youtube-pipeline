@@ -615,7 +615,7 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         style = {**(style or {}), "voice_id": h_["voice_id_en"]}
     if not voice.exists() and (out / "voice.yaml").exists():
         from pipeline.video.tts import is_current
-        if is_current(out / "voice.yaml", chunks, style):
+        if is_current(out / "voice.yaml", chunks, style, cfg):
             voice = out / "voice.yaml"      # voiced automatically on an earlier run, same text
         else:
             log.info("The script changed since the last automatic voice: voicing it again")
