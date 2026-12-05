@@ -27,6 +27,12 @@ Start with how the kingdom got here: five years from a strategy document to a na
 The first building block is SDAIA, the Saudi Data and AI Authority.
 [Visual: stock Riyadh government district buildings]
 It was set up by Royal Order and reports directly to the Prime Minister.
+[Visual: title NCAI · National Data Management Office · National Information Center]
+It has three arms: the National Center for AI, the National Data Management Office, and the National Information Center.
+[Visual: stock government cloud servers in a secure data hall]
+SDAIA lists its pillars as regulation, government cloud, national platforms, and what it calls global leadership in Arabic language technologies. [Pause]
+[Visual: title One authority, three jobs]
+So one authority writes data rules, runs government platforms, and builds Arabic AI. Episode six of this series covers the rules side.
 
 [Pause]
 
@@ -37,6 +43,10 @@ Its research arm, the National Center for AI, known as NCAI, built the kingdom's
 In July 2020, the National Strategy for Data and AI was approved.
 [Visual: source 4774f4797f]
 It was unveiled that October, at the first Global AI Summit in Riyadh.
+[Visual: title National enabler 2021 · Specialist 2025 · Industry leader 2030]
+SDAIA's page sets out three phases: national enabler by 2021, specialist by 2025, and industry leader by 2030. [Pause]
+[Visual: stock project timeline sticky notes on an office wall]
+By that timetable, 2026 sits between the second phase and the last one.
 
 [Pause]
 
@@ -48,10 +58,22 @@ According to SDAIA, its 2030 targets include a place among the top 15 AI countri
 They also include more than 20,000 data and AI specialists. [Pause]
 [Visual: number about 75 billion riyals | investment cited by SDAIA]
 SDAIA cites about 75 billion riyals of investment. [Pause]
+[Visual: source 4774f4797f]
+The National reported the same goal in dollars, about 20 billion, covering both foreign and local investment.
 [Visual: stock startup team working in a modern office]
 It also targets over 300 startups.
+[Visual: stock open government data files on a laptop screen]
+Two targets get less attention: a top-10 place in open data, and top 20 in scientific contribution.
+[Visual: title Open data: government data anyone can use]
+Open data means government data published for anyone to use, from researchers to start-ups.
 [Visual: stock doctors using tablets in a modern hospital]
 Its priority sectors are education, government, healthcare, energy and mobility.
+[Visual: source d101e283f6]
+Why does this matter so much to the kingdom? Amazon, announcing its own investment, cites an estimate from the consultancy PwC.
+[Visual: number 130 billion dollars | AI's estimated contribution to the Saudi economy by 2030, per PwC]
+PwC estimates AI will contribute 130 billion dollars to the Saudi economy by 2030. [Pause]
+[Visual: number more than 40 per cent | of PwC's Middle East estimate]
+That would be more than 40 per cent of its estimate for the whole Middle East.
 
 [Visual: stock people typing Arabic on a laptop keyboard]
 Then came Arabic AI.
@@ -61,6 +83,8 @@ NCAI developed ALLaM, a family of large language models.
 A large language model is software trained on huge amounts of text, so it can read and write.
 [Visual: source 14e0232f94]
 The ALLaM research paper went public in July 2024.
+[Visual: stock audience at an academic conference presentation]
+It was later published at ICLR 2025, one of the main academic conferences in AI.
 
 [Pause]
 
@@ -70,8 +94,16 @@ The ALLaM research paper went public in July 2024.
 Then, on 12 May 2025, Saudi Arabia announced HUMAIN. [Pause]
 [Visual: stock Riyadh business district towers at night]
 It was launched under the Public Investment Fund, or PIF.
+[Visual: source aa9b6ea111]
+CNBC notes the launch came a day before the US President's visit to the kingdom. [Pause]
+[Visual: title 13 May 2025: NVIDIA · AMD · AWS]
+The next day, 13 May, NVIDIA, AMD and AWS each announced deals with the new company.
 [Visual: generated layered stack of glowing server, cloud and network blocks rising, dark blue]
 The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause]
+[Visual: title Chips · cloud · models · apps]
+Each of those layers is a business in its own right. NVIDIA sells chips, AWS rents cloud, OpenAI builds models.
+[Visual: stock smartphone showing an AI assistant app]
+HUMAIN's mandate covers all of it, from the building and its power to the app on a phone.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 Its chief executive is Tareq Amin.
 
@@ -84,6 +116,8 @@ Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider i
 
 [Visual: stock business executives signing an agreement]
 Next, the partners, and the gap between chips announced and chips approved.
+[Visual: title Episode five: the data centre boom]
+Episode five of this series looks at these deals, and the data-centre boom behind them, in more depth. Here's the short version.
 
 [Pause]
 
@@ -196,6 +230,10 @@ So how big is it meant to get, where is it being built, and who pays?
 Start with the base. Official Saudi data cited by Fortune puts national data centre capacity in 2021 at 68 megawatts. [Pause]
 [Visual: number 467 megawatts | Saudi data centre capacity, early 2026]
 By early 2026, it had reached 467 megawatts.
+[Visual: title Almost seven times in five years]
+That's almost seven times in five years. [Pause]
+[Visual: stock aerial view of a data center campus under construction]
+Yet HUMAIN's earlier 2030 target alone, 1.9 gigawatts, is about four times that again.
 
 [On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 (owners, Nov 2026) | ~6 GW by 2034]
 
@@ -212,10 +250,16 @@ Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range
 On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025.
 [Visual: stock data center under construction with steel frame]
 Each site was planned at 100 megawatts. [Pause]
+[Visual: source aa9b6ea111]
+That same month, CNBC reported the planned pace: 50 megawatts built by the fourth quarter of 2025, then 50 more each quarter into 2026.
+[Visual: title A schedule to check against reality]
+That's exactly the kind of schedule worth checking against what is actually switched on.
 [Visual: stock construction workers at a data center site]
 Both were expected to open in the second quarter of 2026.
 [Visual: title Not confirmed live]
 None of the sources we checked confirms they went live.
+[Visual: source f4acd892cd]
+DCD, a data-centre trade publication, reported at the time that chip delivery depended on US government approval.
 
 [Pause]
 
@@ -223,10 +267,14 @@ None of the sources we checked confirms they went live.
 
 [Visual: stock Red Sea coastline aerial]
 On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigawatt AI campus at Oxagon, in NEOM.
+[Visual: title DataVolt: 5 billion dollars for phase one]
+NEOM says DataVolt's initial investment of 5 billion dollars funds phase one, with the aim of running entirely on renewable energy.
 [Visual: source 72fb6c1a00]
 HUMAIN agreed to develop about 100 megawatts of the campus's first phase, due in 2028. [Pause]
 [Visual: stock cloud servers in a data hall]
 Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawatts.
+[Visual: source 72fb6c1a00]
+One caution on that site. Reuters notes that NEOM's plans have been scaled back amid cost overruns.
 
 [Pause]
 
@@ -241,6 +289,22 @@ Then, how many seats are sold: customers like xAI or Nebius.
 
 [Visual: source aa9b6ea111]
 Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an overall investment target. [Pause]
+[Visual: number 23 billion dollars | announced for technology partnerships, per CNBC]
+It had announced pieces, though: 23 billion dollars for technology partnerships, CNBC said. [Pause]
+[Visual: number 10 billion dollars | HUMAIN venture fund, per CNBC]
+And a 10-billion-dollar venture fund, meaning money invested in young companies in exchange for a stake.
+[Visual: title Term sheet: the main terms, on paper]
+The Aramco stake shows how long a deal takes to go from paper to done.
+[Visual: stock executives reviewing a term sheet at a table]
+In October 2025, PIF and Aramco signed a non-binding term sheet. [Pause]
+[Visual: title Non-binding: either side can still walk away]
+A term sheet sets out a deal's main terms. Non-binding means either side could still walk away.
+[Visual: stock two teams merging around one conference table]
+PIF said the two would combine their AI programmes and assets inside HUMAIN.
+[Visual: title Saudi Company for AI moved into HUMAIN]
+At the same time, PIF said another of its companies, the Saudi Company for Artificial Intelligence, had been moved into HUMAIN.
+[Visual: stock keys handed over across a desk]
+So PIF and Aramco are putting their AI efforts under one roof. The deal took a year to close.
 [Visual: source 0747961151]
 On 1 November 2026, Aramco completed its purchase of 49 per cent.
 [Visual: number 51 per cent | PIF's share of HUMAIN, with Aramco at 49 per cent]
@@ -254,8 +318,22 @@ Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and
 Debt is arriving too.
 [Visual: number 2.5 billion riyals | financing from the National Infrastructure Fund]
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
+[Visual: source e51ed4176f]
+The larger part, up to 1.4 billion riyals, pays for substations, transmission lines and grid connections.
+[Visual: stock electricians connecting high voltage cables at a substation]
+That's the unglamorous part: before a single chip runs, the site has to be wired into the grid.
+[Visual: stock empty plots of desert land marked for construction]
+DCD also says HUMAIN holds more than 200 plots of land for potential data centres.
 [Visual: number at least 20 billion riyals | Goldman Sachs mandate, May 2026, per Arab News]
 Earlier, in May 2026, Arab News, citing Reuters, reported that HUMAIN had hired Goldman Sachs to arrange at least 20 billion riyals. [Pause]
+[Visual: title Debt: borrowed, repaid | Equity: ownership, sold]
+Debt is borrowed money that must be repaid. Equity means selling part of the ownership. HUMAIN is drawing on both.
+[Visual: title Fortune: outside money as the kingdom reins in spending]
+Why now? Fortune frames it as HUMAIN turning to outside investment while the kingdom reins in its own spending.
+[Visual: number up to 42 billion dollars | project capital needed by 2030, per Alvarez & Marsal]
+Fortune cites Alvarez and Marsal, which estimates up to 42 billion dollars of project capital needed by 2030. [Pause]
+[Visual: stock construction cranes over a large industrial site]
+And that's if only about half of the announced capacity is delivered.
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 And Fortune says Amin is preparing for a stock market listing, an IPO.
 [Visual: stock stock exchange building exterior]
@@ -302,6 +380,12 @@ Parameters are the internal settings a model adjusts while learning. [Pause]
 It was trained from scratch on 5.2 trillion tokens.
 [Visual: stock English and Arabic text on a laptop screen]
 The training ran first on English, then on mixed Arabic and English.
+[Visual: title Episode one: the Arabic AI models compared]
+Episode one of this series compares ALLaM with the region's other Arabic models. Here, the question is who builds and runs them. [Pause]
+[Visual: source 0fbaf8ce67]
+Notice where the model lives. ALLaM was built at SDAIA's research centre, yet its public model page sits under HUMAIN's name.
+[Visual: stock relay runners passing a baton]
+That's the handover in one detail: from a government authority's lab to a national company that sells the service.
 
 [Pause]
 
@@ -313,6 +397,10 @@ In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android.
 It runs on ALLaM 34B and is hosted end to end inside the kingdom.
 [Visual: stock experts reviewing AI answers on laptops]
 HUMAIN says more than 600 domain experts helped refine it.
+[Visual: number more than 120 | AI specialists who built ALLaM 34B, per HUMAIN]
+Look at the team behind it. HUMAIN says more than 120 AI specialists built the model, 35 of them with PhDs. [Pause]
+[Visual: stock small team of engineers reviewing code together]
+Hold on to that number. A team of 120 specialists is the scarce part of this story, as you'll see in a moment.
 
 [Pause]
 
@@ -320,6 +408,20 @@ HUMAIN says more than 600 domain experts helped refine it.
 Aramco has its own industrial model, METABRAIN.
 [Visual: number 70 billion | parameters, METABRAIN in service]
 In February 2025, Aramco said a 70-billion-parameter version was in service. It said a one-trillion-parameter model was in development.
+[Visual: title METABRAIN: first announced at LEAP 2024]
+It was first announced at LEAP 2024, trained on public data and Aramco's own internal data.
+[Visual: stock oil refinery control panels with sensor readings]
+That's what makes it industrial: it learns from the company's own operations, not just from the web.
+[Visual: title Plant METABRAIN: a time-series model]
+At LEAP 2025, Aramco also introduced Plant METABRAIN, a time-series model, meaning it reads sensor measurements taken over time.
+[Visual: number 10 billion | data points Aramco collects daily, per the company]
+Aramco said it collects 10 billion data points a day. [Pause]
+[Visual: source 667b0bd7c9]
+Its technology arm, Aramco Digital, partnered with Groq, a US chipmaker, in September 2024.
+[Visual: stock rows of AI inference servers with green lights]
+They announced what they called the world's largest inferencing data centre in Saudi Arabia.
+[Visual: source 7ee83f5d0d]
+In February 2025, Groq announced a 1.5-billion-dollar commitment from Saudi Arabia. Reuters reported the money would expand its inference data centre in Dammam.
 
 [On-Screen Text: SAMAI: 1 million+ trained | 50% AI hiring gap]
 
@@ -327,12 +429,42 @@ In February 2025, Aramco said a 70-billion-parameter version was in service. It 
 Then people. [Pause]
 [Visual: source f3c99b6cc8]
 SDAIA's "One Million Saudis in AI" programme passed one million citizens trained, the Saudi Press Agency reported.
+[Visual: title Ministry of Education · Ministry of Human Resources · SDAIA]
+Three bodies ran it together: the education ministry, the human resources ministry and SDAIA.
 [Visual: number fifty-two per cent | of registrants were women]
 Fifty-two per cent of those who registered were women.
+[Visual: number 70 per cent | of SAMAI participants were employees]
+Seven in ten participants were already employees. The rest were students.
+[Visual: stock office employees attending an AI training session]
+So most of the training went to people already in jobs: upskilling, in the jargon.
 [Visual: number 50 per cent | hiring gap in AI roles]
 Yet Saudi Arabia's human resources minister has said AI roles face a 50 per cent hiring gap. [Pause]
+[Visual: stock empty office desks with job vacancy notice]
+A hiring gap means open roles that employers can't fill with qualified people.
 [Visual: stock job interview in a modern office]
 Training at scale and hiring experts are not the same problem.
+[Visual: number more than 20,000 | data and AI specialists, the 2030 strategy target]
+Compare it with the strategy's own target: more than 20,000 data and AI specialists by 2030. [Pause]
+[Visual: stock engineer configuring a machine learning model on two monitors]
+A specialist builds and runs the systems. A trained user works with them. The kingdom needs both.
+[Visual: title Aramco: more than 6,000 AI developers trained]
+Big employers train their own too. Aramco said in 2025 that it had trained more than 6,000 AI developers.
+[Visual: source a22ac09ed6]
+Partners help fill the gap. Microsoft says it will pair HUMAIN's experts with its forward-deployed engineers, meaning engineers who work on site with the customer.
+
+[Visual: title GAIA accelerator: 1 billion dollars (March 2024)]
+Money for new companies is part of the plan too. In March 2024, Middle East AI News reported a one-billion-dollar fund for GAIA, a generative-AI start-up accelerator.
+[Visual: stock young founders working late in a start-up office]
+An accelerator is a programme that funds and mentors young companies through their first months. [Pause]
+[Visual: title NTDP: 20 to 25 AI foundation models in five years]
+The same report described a 266-million-dollar programme called NTDP. It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
+
+[Visual: title An illustration: a start-up in Riyadh]
+Put it together from a founder's side. Picture a start-up in Riyadh building an Arabic customer-service tool.
+[Visual: stock developer downloading files to a laptop in a small office]
+It could test ALLaM 7B from its public model page, checking the licence first. Or it could use HUMAIN Chat, a finished service hosted inside the kingdom.
+[Visual: stock team testing an app prototype on phones]
+And it would meet the hiring gap the minister described: few specialists to make the tool work.
 
 [Section: Saudi and the UAE: two playbooks]
 
@@ -344,8 +476,12 @@ Finally, how Saudi Arabia and the UAE compare, using only what the sources compa
 [Pause]
 [Visual: number about 12 watts | data centre capacity per person, Saudi Arabia]
 The consultancy Alvarez and Marsal estimates about 12 watts of data centre capacity per person in Saudi Arabia. It puts the UAE and the US at around 50.
+[Visual: title About four times as much per person]
+That's about four times as much per person in the UAE.
 [Visual: stock data center construction in the desert]
 So Saudi capacity is growing from an earlier stage.
+[Visual: title Watts per person: power divided by population]
+Watts per person is total data-centre power divided by population. It lets countries of very different sizes be compared.
 
 [Pause]
 
@@ -357,11 +493,22 @@ It says Saudi capacity will mostly arrive later in the decade, while the UAE is 
 The research firm 451 Research puts average build costs at about $11 million per megawatt in the UAE.
 [Visual: number about $13 million | per megawatt, Saudi build cost]
 In Saudi Arabia, it's about $13 million.
+[Visual: source dcd76ba6a4]
+S&P also expects the two countries to hold more than 80 per cent of the region's data-centre capacity by 2030.
+
+[Visual: title Two ways to organise]
+The two also organise differently. [Pause]
+[Visual: stock several teams working in separate glass meeting rooms]
+In the UAE, as episode two showed, several bodies share the work: G42 builds, MGX invests, MBZUAI and TII do research.
+[Visual: stock one large team gathered in an open-plan office]
+In Saudi Arabia, the sources describe one national company, HUMAIN, building the whole stack, now backed by PIF and Aramco together.
 
 [Pause]
 
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
 The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster. [Pause]
+[Visual: number up to 35,000 each | GB300 chips authorised for G42 and HUMAIN, November 2025]
+On chips, the two started level. In November 2025, Fortune reports, the US authorised up to 35,000 GB300 chips each for G42 and HUMAIN. [Pause]
 [Visual: title Category A-five]
 And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five.
 [Visual: stock AI chips on a production line]

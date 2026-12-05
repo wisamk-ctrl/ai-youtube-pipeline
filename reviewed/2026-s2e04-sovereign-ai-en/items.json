@@ -561,5 +561,22 @@
    "NVIDIA"
   ],
   "id": "304a603816"
+ },
+ {
+  "source": "DatacenterDynamics",
+  "source_type": "rss",
+  "title": "G42 CEO says company will receive first AI chip shipments 'within months' to support initial 200MW",
+  "summary": "[research id 05-gulf-data-centre-boom-06] At Davos, G42 CEO Peng Xiao told Bloomberg TV the UAE expected first advanced chip shipments 'within months' for the first 200MW of Stargate, then 'anywhere between 200 to 500MW per quarter' of additional capacity toward 5GW. Chips are mostly Nvidia, plus AMD and Cerebras; G42 gave security assurances to the US government for export licences. The US approved chip sales to the UAE and Saudi Arabia in late November 2025, allowing each 'AI champion' to buy up to 35,000 Nvidia GB300 systems or equivalent. Microsoft's additional $7.9bn for 2026-2029 brings its UAE total to $15.2bn.\nResearch note: In January 2026, G42's CEO said that after the first 200MW the plan is \"anywhere between 200 to 500MW per quarter\" of additional capacity toward 5GW. The chips are mostly Nvidia, with AMD and Cerebras too.\nResearch note: G42 gave security assurances to the US government to get export licences. The US approved chip sales to the UAE and Saudi Arabia in late November 2025, up to 35,000 Nvidia GB300 systems or equivalent for each country's \"AI champion\".",
+  "url": "https://www.datacenterdynamics.com/en/news/g42-ceo-says-company-will-receive-first-ai-chip-shipments-within-months-to-support-initial-200mw-of-capacity-for-planned-stargate-cluster/",
+  "published": "2026-01-21T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "0fbb2932e5"
  }
 ]

@@ -57,6 +57,31 @@ Certification under it covers how a company manages AI, not a specific product.
 
 [Pause]
 
+[Visual: title What counts as an AI system?]
+So what counts as an AI system? The OECD, an intergovernmental policy organisation, has a definition many others use.
+[Visual: title OECD: "a machine-based system"]
+It calls an AI system "a machine-based system" that works out, from its input, how to produce outputs.
+[Visual: stock recommendation results on a tablet screen]
+Those outputs include predictions, content, recommendations or decisions.
+[Visual: stock delegates at an international policy conference]
+According to the OECD, the EU, the Council of Europe, the US and the UN all use that definition.
+[Visual: stock analytics software running on an office laptop]
+So the label on the brochure is not the test. What the system does is.
+
+[On-Screen Text: OECD AI Principles: 2019, updated 2024]
+
+[Pause]
+
+[Visual: title OECD AI Principles, updated May 2024]
+The OECD's AI Principles were adopted in May 2019 and updated in May 2024.
+[Pause]
+[Visual: number 47 | adherents to the OECD AI Principles, late 2026]
+As of late 2026, the OECD lists 47 adherents, Türkiye and Egypt among them.
+[Visual: stock Riyadh office towers at night]
+It lists Saudi Arabia among the G20 members committed to G20 AI Principles drawn from its own.
+
+[Pause]
+
 [Visual: number 10 | considerations in the UK's 2020 AI procurement guidelines]
 The UK government's 2020 procurement guidelines list ten considerations.
 [Visual: title Avoid black box algorithms and vendor lock-in]
@@ -83,6 +108,28 @@ In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026.
 Qatar Central Bank issued its AI guideline in September 2024. Both are addressed to licensed financial firms.
 [Visual: stock procurement manager reading a vendor proposal]
 But their questions are useful for any buyer.
+
+[Pause]
+
+[Visual: title Dubai AI Security Policy, September 2024]
+Dubai adds its own layer. In September 2024, the Dubai Electronic Security Center, known as DESC, launched the Dubai AI Security Policy.
+[Visual: title DESC: "clear and precise security standards"]
+DESC says it aims to set "clear and precise security standards" for the safe use of AI, generative models included.
+
+[Pause]
+
+[Visual: title The vendor's own suppliers]
+There is one more reason buying AI is different. The product often contains parts the buyer never sees.
+[Visual: stock software components connected in a network diagram on a monitor]
+NIST's generative AI profile names this a risk: value chain and component integration.
+[Visual: stock supply chain boxes moving on a conveyor in a warehouse]
+It means pieces from upstream suppliers, such as another company's model, built in without being visible. NIST also warns of "improper supplier vetting".
+[Visual: stock contractor disclosure form on a clipboard]
+The US memo asks agencies to consider requiring vendors to disclose the AI they use while performing the contract.
+[Visual: stock chain of linked metal rings, close-up]
+So a question to a vendor is often also a question about the vendor's own suppliers.
+
+[Pause]
 
 [Visual: stock chatbot conversation on a laptop screen]
 If terms like large language model or hallucination are new, series one explains them.
@@ -129,6 +176,18 @@ That covers its business plans and its API, the connection developers use to bui
 An OpenAI post from November 2025 adds, "unless a customer explicitly opts in".
 [Visual: stock data files scrolling on a computer screen]
 The UK guidance adds a related question: what data did the supplier train on?
+[Visual: stock copyrighted books and documents stacked on a desk]
+SDAIA puts the same question to the customer. Its guidelines say customers should do their own due diligence on whether models were trained with protected content.
+[Visual: title Who owns the inputs and outputs?]
+Training is one question. Ownership is another.
+[Visual: source 8dd13697f1]
+OpenAI's privacy page says business customers own their inputs and outputs, "where allowed by law".
+[Visual: stock contract terms reviewed on a tablet]
+NIST suggests contracts that spell out "content ownership" and "usage rights".
+[Visual: stock data being copied between two laptops]
+It also flags terms that allow "secondary data use", meaning uses of your data beyond the service you bought.
+
+[Pause]
 
 [Visual: title Q2: Where is our data stored, and processed?]
 Question two: where is our data stored, and where is it processed?
@@ -174,6 +233,8 @@ New features are not covered unless OpenAI explicitly says they are. These terms
 
 [Visual: title Computerworld: inference then defaulted to the US]
 In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
+[Visual: stock new workspace being set up on a laptop]
+It also reported that residency would then apply only to new workspaces. An existing account would not simply move.
 
 [On-Screen Text: Microsoft 365 Copilot, UAE processing announced 14 Oct 2025]
 
@@ -185,6 +246,12 @@ Microsoft announced in October 2025 that Microsoft 365 Copilot would process dat
 It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". In an April 2026 update, Microsoft moved the UAE to "by the end of 2026". As of December 2026, we found no Microsoft confirmation that it is live.
 [Visual: stock data center corridor with blue server lights]
 Microsoft says data stays in the country "under normal operations".
+[Visual: stock office worker typing a question to an AI assistant]
+A footnote defines that interaction data as "prompts and responses": what a user types, and what Copilot answers.
+[Visual: title "Under normal operations"]
+The phrase leaves open what happens outside normal operations.
+[Visual: title Microsoft: developed with the UAE Cyber Security Council and DESC]
+Microsoft says the work was developed with the UAE Cyber Security Council and DESC. It says Copilot complies with the Council's AI policy. That is the company's claim.
 
 [Pause]
 
@@ -225,6 +292,13 @@ So the type, and the period covered, both matter.
 
 [Pause]
 
+[Visual: source 6715cb68fe]
+Vendors often list several reports and certificates at once. OpenAI's November 2025 post lists SOC 2 Type 2 and five other security certifications and standards.
+[Visual: stock stack of compliance reports on an office desk]
+Each has its own scope and its own period. A long list is where the questions start, not where they end.
+
+[Pause]
+
 [Visual: stock investigator reviewing paperwork at a desk]
 The AICPA also says it is looking into anonymous allegations about one compliance vendor offering these services. These are allegations, not findings. It says SOC services "should be thoroughly evaluated".
 
@@ -244,6 +318,8 @@ It went to Unifonic.
 
 [Visual: stock official seal pressed onto a document]
 SGS says the scope covers specific AI uses, "as defined in the Statement of Applicability".
+[Visual: stock customer care agents with headsets in a call centre]
+Those uses are developing AI systems for customer care, marketing automation and personalisation. That list is the scope.
 [Visual: title Statement of Applicability]
 That document lists what the certificate covers. Buyers can ask to see it.
 
@@ -251,6 +327,24 @@ That document lists what the certificate covers. Buyers can ask to see it.
 
 [Visual: stock Dubai financial district office towers]
 In the Dubai International Financial Centre, or DIFC, a financial free zone, its data protection rules say misleading claims about certifications can count as an unfair or deceptive practice.
+
+[Pause]
+
+[Visual: title Provider, operator, deployer]
+The DIFC's guidance also names the parties in an AI deal. A provider develops a system or makes it available.
+[Visual: stock IT contractor managing servers for a client]
+An operator runs it on someone else's behalf.
+[Visual: stock bank manager using an AI dashboard on a desktop]
+A deployer has authority over the system, or benefits from it, whether or not it operates or hosts it.
+[Visual: stock outsourced IT team in a shared office]
+In plain words, the buyer can be the deployer even when the vendor runs everything.
+
+[Pause]
+
+[Visual: title DIFC FAQ: guidance, not law]
+The DIFC's FAQ, which says it is guidance without the force of law, explains one more rule.
+[Visual: title High-risk processing needs certification]
+No one may offer a system commercially for high-risk processing unless it meets the Commissioner's audit and certification requirements.
 [Visual: stock engineer testing an AI system on a laptop]
 DIFC's own AI certification assesses the system, not the company. [Pause]
 [Visual: number 3 years | maximum term of a DIFC AI certification]
@@ -271,11 +365,29 @@ It suggests evaluating capability claims "using empirically validated methods".
 The US memo goes further. Agencies test with their own data, which the vendor should not see.
 [Visual: stock database table on a computer monitor]
 That test data should look like real deployment data. Contracts must not stop agencies sharing test results internally.
+[Visual: stock bank customer service queries listed on a screen]
+Applied to a Gulf bank, the same idea would be a test set of its own past customer questions, kept away from the vendor.
 
 [Pause]
 
 [Visual: stock engineer stress-testing software on multiple screens]
 The UK guidance asks buyers to define acceptable performance and test "under a range of conditions".
+[Visual: title "Lifespan testing, not a one-time decision"]
+It also says "lifespan testing, not a one-time decision, is required".
+[Visual: stock line of servers with status lights changing over time]
+The reason is that a model that passed in the pilot can change later. NIST lists fine-tuning, drift and decay among those changes.
+[Visual: stock engineer comparing two versions of results on monitors]
+Drift means results shift as real-world data moves away from what the model learned.
+
+[Pause]
+
+[Visual: title Open Contracting: score accuracy, hallucination, benchmarks]
+The Open Contracting guidance suggests scoring bids on model accuracy, hallucination and benchmark validation.
+[Visual: stock two AI models tested side by side on laptops]
+A benchmark is a standard test that lets different models be compared. The same guidance mentions a "guarantee period" in the contract.
+
+[Pause]
+
 [Visual: stock analyst checking model results on a laptop]
 The UAE central bank expects bias testing once a year, or whenever a model is upgraded.
 
@@ -315,6 +427,10 @@ It also says they should not use AI models they have no control over.
 A summary of Qatar's guideline by law firm Pinsent Masons says a human oversight protocol is mandatory.
 [Visual: stock board of directors meeting around a table]
 The board and senior management are accountable for AI outcomes.
+[Visual: title QCB approval before a new AI system goes live]
+Per that summary, firms need Qatar Central Bank approval before a new AI system goes live.
+[Visual: stock test environment on a developer's screens]
+The central bank may first send a system to a sandbox for evaluation. A sandbox is a supervised space to test it before real use.
 
 [Visual: title Q6: What happens when it fails, or the model changes?]
 Question six: what happens when it fails, or the model changes?
@@ -325,6 +441,8 @@ Question six: what happens when it fails, or the model changes?
 NIST suggests asking for notice of serious incidents.
 [Visual: stock service agreement document on a desk]
 It also suggests service level agreements, the contract's promised performance, covering response times. It suggests rehearsing incident plans "at a regular cadence".
+[Visual: stock outsourcing agreement signed at a bank office]
+The UAE central bank lists "performance guarantees" among the outsourcing terms firms should consider.
 
 [Pause]
 
@@ -348,6 +466,15 @@ It also expects annual cybersecurity reviews by independent, qualified third par
 In Qatar, according to that law firm summary, firms register every AI system and name its provider.
 [Visual: stock official approval stamp on a contract]
 For high-risk AI, purchase or outsourcing agreements need approval from Qatar Central Bank before signing.
+
+[Pause]
+
+[Visual: stock binders of banking regulations on a shelf]
+These AI rules sit on top of older ones. The summary says the guideline sits alongside the central bank's cloud computing regulations.
+[Visual: title Qatar: 2018 technology risks circular, 2016 data protection law]
+It also sits alongside a 2018 technology risks circular and Qatar's 2016 personal data protection law.
+[Visual: stock independent auditor reviewing source code on a monitor]
+The UK guidance raises "independent audits of the algorithms". NIST suggests contract clauses that let a buyer evaluate a vendor's generative AI processes.
 
 [On-Screen Text: Wissam's view]
 
@@ -398,6 +525,12 @@ Question eight: how do we leave?
 The US memo lists protections against lock-in. These include knowledge transfer, data and model portability, clear licences and pricing transparency.
 [Visual: stock exporting data files to an external drive]
 At contract end, it asks both sides to agree on the format and usability of the data.
+[Visual: stock tuned AI model files transferred between servers]
+Model portability is the harder part. If a model was tuned on a firm's own data, the question is whether that tuned version can move too.
+[Visual: title End-of-contract roles and processes]
+The UK guidance says contracts should define "end-of-contract roles and processes", and the end of life of the system and its data.
+[Visual: stock termination clause in a printed contract, close-up]
+The UAE central bank lists "termination/cease provisions" among the outsourcing terms to consider.
 
 [Pause]
 
@@ -417,6 +550,10 @@ Question nine: what will we really pay?
 The US memo favours no minimum spend and uniform, public prices.
 [Visual: stock small pilot team testing software in an office]
 The Open Contracting guidance asks for separate pilot and production charges.
+[Visual: stock IT manager reviewing cloud invoices at a desk]
+It also asks how buyers will track AI-specific costs, such as compute, storage and API usage.
+[Visual: title Usage-based or subscription?]
+It lists "usage-based or subscription" pricing as transparent models. Usage-based means paying per use; a subscription is a fixed fee per period.
 [Visual: stock London government buildings in Whitehall]
 A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
 
@@ -446,6 +583,10 @@ An indemnity is a vendor's promise to cover you if you are sued.
 In 2023, Microsoft said it would defend commercial Copilot customers over copyright claims.
 [Visual: stock content filter settings on a computer screen]
 That applied "as long as" customers used its guardrails and content filters.
+[Visual: title Defend, and pay adverse judgments or settlements]
+Microsoft said it would also pay any adverse judgments or settlements. Customers, in turn, must not try to generate infringing material.
+[Visual: title Customer Copyright Commitment, November 2023]
+In November 2023, Microsoft renamed it the Customer Copyright Commitment and extended it to its Azure OpenAI Service.
 
 [Pause]
 
@@ -453,6 +594,15 @@ That applied "as long as" customers used its guardrails and content filters.
 Google Cloud described two indemnities that year, one for training data and one for output.
 [Visual: stock AI generated image on a designer's monitor]
 The output one covered listed products, and only if customers did not try to infringe. These terms change. The point is that conditions are attached.
+[Visual: title Google Cloud: in its public service terms]
+Google said these terms sit in its public service terms, so customers get them without amending their existing agreement.
+
+[Pause]
+
+[Visual: stock risk register reviewed in a boardroom]
+The frameworks also say who carries what. Under the UK guidance, supplier liability may cover technical, security and quality assurance.
+[Visual: title NIST: clear assignment of liability for incidents]
+NIST suggests "clear assignment of liability and responsibility for incidents".
 
 [Pause]
 

@@ -262,6 +262,21 @@ The regulator sent out 601 assessments.
 
 [Pause]
 
+[Visual: title Enforcement in numbers]
+That review is one part of a bigger picture. The same firm tracks the DIFC's wider data checks.
+[Visual: stock compliance team answering a regulator's questionnaire at a desk]
+A thematic assessment is a set of questions on one topic, sent to many firms at once.
+[Visual: number more than 300 + 300 | DIFC inspections and thematic assessments, 2024]
+In 2024, the DIFC ran more than 300 inspections, and more than 300 thematic assessments. [Pause]
+[Visual: number nearly 1,300 | DIFC inspections and assessments, 2025]
+In 2025, the total rose to nearly 1,300.
+[Visual: title Roughly doubled in a year]
+In one year, the checking roughly doubled.
+
+[On-Screen Text: DIFC checks: 600+ in 2024 → nearly 1,300 in 2025]
+
+[Pause]
+
 [Visual: stock Abu Dhabi Al Maryah Island at night]
 [Visual: number 28 million US dollars | ADGM fine ceiling]
 Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
@@ -270,6 +285,10 @@ Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
 
 [Visual: number 20,000 dollars | ADGM fine, May 2024]
 The same firm counts one published fine so far: 20,000 dollars, in May 2024.
+[Visual: title ADGM: two published actions]
+Its only other published action was a direction, a formal order to fix something, in June 2023, on keeping data secure.
+[Visual: number 21 days | ADGM: notice before a fine]
+And before any fine, ADGM must send a notice of intent, with at least 21 days to respond.
 
 [Pause]
 
@@ -297,6 +316,14 @@ Everywhere else needs a visa, meaning a contract or safeguard.
 In January 2026, the Qatar Financial Centre, ADGM and DIFC put each other on their adequacy lists.
 [Visual: stock secure data transfer between two servers, network animation]
 Data moves between them without extra paperwork.
+[Visual: title Qatar Financial Centre: its own data rules]
+The Qatar Financial Centre has data rules of its own, separate from Qatar's national law, as the DIFC and ADGM do in the UAE.
+[Visual: stock regulators reviewing documents at a long table]
+According to the QFC, each centre added the others after an assessment process.
+[Visual: title "Reduces compliance burden and cost"]
+The QFC's Data Protection Commissioner, Daniel Patterson, said it "reduces compliance burden and cost while maintaining strong rights, accountability and enforcement."
+[Visual: stock legal team drafting a data transfer agreement]
+In practice, a firm in one centre can send personal data to a firm in another without extra safeguards, such as a transfer contract.
 
 [Visual: title Not on the list: onshore UAE, Saudi Arabia]
 But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause]
@@ -304,6 +331,10 @@ But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause]
 So picture a firm in the DIFC sending a customer file to its own affiliate on the Dubai mainland.
 [Visual: stock Dubai downtown towers in daylight]
 Same company, same city, and that file still needs a visa.
+[Visual: stock Riyadh office towers in the business district]
+The same goes for an affiliate in Riyadh.
+[Visual: title A corridor, not the whole map]
+So the corridor links three financial centres. It does not reach the mainland economies around them.
 
 [Pause]
 
@@ -312,7 +343,7 @@ Onshore UAE has written visa rules into law.
 [Visual: stock blank contract template on a desk with a pen]
 But so far it has published no visa-free list and no standard contract clauses.
 
-[Section: Saudi Arabia and Qatar]
+[Section: Saudi Arabia and the rest of the Gulf]
 
 [Visual: stock Riyadh skyline at dusk]
 Now Saudi Arabia, where enforcement is already under way.
@@ -344,6 +375,13 @@ And it is being enforced. SDAIA says it issued 48 decisions against violators in
 [Visual: stock company lawyer writing a formal reply letter]
 A company gets five days to answer an alleged violation.
 
+[Visual: title Three ways of counting enforcement]
+Notice how differently the regulators show their enforcement.
+[Visual: stock inspector reviewing files at a desk with a checklist]
+The DIFC counts inspections and questionnaires. ADGM has published two actions. SDAIA counts decisions against violators.
+[Visual: stock regulator's office with staff reviewing case files]
+None of those numbers is the full picture. But each one shows a regulator that is checking.
+
 [Pause]
 
 [Visual: title Why is the data travelling?]
@@ -371,6 +409,49 @@ Under the principles, high-risk systems are to undergo conformity assessments, m
 
 [Visual: stock officials reviewing draft amendments at a table]
 The rules keep moving. In October 2026, SDAIA consulted on amendments that could mean more breaches must be reported.
+[Visual: title Draft amendments: final text pending]
+That consultation closed on 5 November 2026. [Pause] As of late November, Stephenson Harwood says the final text is still pending.
+[Visual: stock IT security analyst reviewing an incident report on a monitor]
+One proposal would remove what lawyers call a harm threshold.
+[Visual: title Harm threshold: report only harmful breaches]
+A harm threshold means a breach must be reported only if it could cause harm. Remove it, and more incidents would go to SDAIA.
+
+[Pause]
+
+[Visual: source 00e2a01e03]
+SDAIA has also published guidelines on generative AI, the kind that writes text or makes images.
+[Visual: stock designer checking image licence terms on a laptop]
+They are aimed at companies, non-profits and individuals, and include steps to avoid copyright problems.
+
+[Pause]
+
+[On-Screen Text: SDAIA Deepfakes Guidelines — May 2026]
+
+[Visual: source 2f50d77aa2]
+In May 2026, SDAIA issued Deepfakes Guidelines.
+[Visual: stock face swap video editing on a computer screen]
+A deepfake is content manipulated with deep learning, a type of AI. Think of a fake face, or a cloned voice.
+[Visual: stock bank call centre agent verifying a caller's identity]
+The guidelines warn of financial fraud, and of faked voices and faces used to get past security checks.
+[Visual: stock video producer adding a watermark to footage]
+They call on developers and creators to get explicit consent, protect personal data, and use digital watermarks and source checks.
+
+[Pause]
+
+[Visual: title Data embassies]
+Then there's an idea that sounds like diplomacy. [Pause] Data embassies.
+[Visual: stock rows of servers in a secure data center hall]
+In April 2025, Saudi Arabia's Communication, Space and Technology Commission released a draft Global AI Hub Law.
+[Visual: title Foreign data, foreign law, Saudi data centres]
+It proposes data centres in Saudi Arabia where foreign data is held under a foreign country's law.
+[Visual: stock embassy building entrance with security gate]
+Think of an embassy: a building in one country, run under another country's rules.
+[Visual: number 3 hub types | Draft Global AI Hub Law: private, extended, virtual]
+The draft names three types of hub: private, extended and virtual.
+[Visual: stock government council meeting around a large table]
+It would also let the Council of Ministers end such an arrangement to protect national security and sovereignty.
+[Visual: title Draft law, April 2025]
+Its consultation ran to May 2025. Our sources cover only the draft, so it is a proposal, not law, as far as we can show.
 
 [Pause]
 
@@ -385,6 +466,46 @@ Breaches likely to cause damage must be reported within 72 hours.
 
 [Visual: stock Muscat Oman city view with mountains]
 And in Oman, according to HFW, people generally must give express consent before their data leaves the country.
+
+[Pause]
+
+[Visual: title The rest of the Gulf, in one pass]
+Let's finish the map with the rest of the Gulf, in one pass.
+[Visual: title Oman: Royal Decree 6/2022]
+Oman's law, Royal Decree 6 of 2022, took effect in February 2023. Its Executive Regulations followed in February 2024.
+[Visual: stock Manama Bahrain skyline at dusk]
+Bahrain's data law is Law No. 30 of 2018, in force since August 2019.
+[Visual: title Bahrain: adequate countries, or approval]
+According to HFW, data can go to countries Bahrain treats as adequate without prior permission.
+[Visual: stock official reviewing an application file at a desk]
+Elsewhere, it needs case-by-case approval from the authority, or a qualifying contract.
+
+[Pause]
+
+[Visual: title Qatar: sensitive data needs authorisation]
+Back in Qatar, DLA Piper says sensitive personal data can't be processed without authorisation from the national cyber regulator.
+[Visual: number up to 5 million riyals | Qatar data law fines, per DLA Piper]
+The firm puts fines at up to 5 million riyals.
+
+[Pause]
+
+[Visual: title Kuwait: the main laws]
+In Kuwait, with no general data law, the Chambers guide points to two main laws: electronic transactions, from 2014, and cybercrime, from 2015.
+[Visual: title Kuwait: no general data-location rule]
+Outside a few sectors, it says Kuwaiti law does not generally address where data must be stored.
+
+[Pause]
+
+[Visual: title Breach clocks: 24 hours to "promptly"]
+Now put the breach clocks side by side, and the spread is wide.
+[Visual: number 24 hours | Kuwait, telecom and internet providers]
+In Kuwait, telecom and internet providers must report a breach within 24 hours. [Pause]
+[Visual: number 72 hours | Saudi Arabia, Qatar and ADGM]
+Saudi Arabia, Qatar and ADGM allow 72 hours.
+[Visual: stock incident response team working through a checklist]
+The DIFC says "as soon as practicable." Onshore UAE says "promptly," with the detail still to come.
+
+[On-Screen Text: Breach clocks: Kuwait telecoms 24h · Saudi, Qatar, ADGM 72h]
 
 [Pause]
 
@@ -463,6 +584,87 @@ The law's text is already published, so the duties are not a mystery. [Pause]
 And I like the direction. Regulators here publish, consult and update.
 [Visual: stock IT manager reviewing where company servers are located]
 The companies that will feel most at home already know where their data sits, and which AI touches it.
+
+[Pause]
+
+[Section: Two cases: a bank and a hospital]
+
+[Visual: title Two cases: what applies]
+Let's put the map to work with two made-up cases. For each, we'll look at which rules apply, not at what anyone should do.
+
+[Pause]
+
+[Visual: stock customer chatting with a banking chatbot on a smartphone]
+First, a bank in Dubai puts an AI chatbot in front of its customers.
+[Visual: title Case one: where does the bank sit?]
+The first question is where the bank sits, because that decides the rulebook.
+
+[Pause]
+
+[Visual: title Licensed by the UAE central bank]
+Say it is licensed by the Central Bank of the UAE. Then the central bank's AI guidance note applies.
+[Visual: stock bank risk officer updating a model register on a laptop]
+The chatbot goes into the bank's model inventory, with its purpose and a risk rating.
+[Visual: stock customer reading a bilingual notice on a phone]
+The note says customers should get disclosures in Arabic and English, and be able to ask for a human to review an AI decision.
+[Visual: stock IT manager reviewing a software vendor contract]
+If an outside vendor supplies the chatbot, the note says the bank stays responsible, and should be able to switch it off.
+
+[Pause]
+
+[Visual: title Which data law?]
+Which data law covers the conversation? The federal PDPL leaves out banking and credit data that have their own laws.
+[Visual: stock compliance officer comparing two thick rulebooks]
+So banking data sits under the sector's own rules, and the note points to rules on data being retained in the country.
+
+[Pause]
+
+[Visual: stock DIFC Gate building in Dubai at dusk]
+Now move the same chatbot to a firm inside the DIFC. Regulation 10 comes in.
+[Visual: title Firm = Deployer · chatbot maker = Provider]
+The firm directs the system and benefits from it, so it is the Deployer. The company that built the chatbot is the Provider.
+[Visual: stock customer reading a privacy notice pop-up on a phone]
+Customers get clear notice the first time they use it, and the chatbot goes on the register of AI processing.
+[Visual: stock network cables connecting two office buildings]
+And if the chatbot's data is processed on the Dubai mainland, that counts as a cross-border transfer, which needs a safeguard.
+
+[Pause]
+
+[Visual: stock doctor reviewing patient records on a hospital computer]
+Second case: a hospital in Riyadh uses AI on patient records.
+[Visual: title Saudi PDPL · regulator SDAIA]
+The Saudi PDPL applies, and the regulator is SDAIA.
+[Visual: title Health data is sensitive data]
+According to DLA Piper, the law counts health data as sensitive personal data.
+[Visual: stock hospital administrator explaining a form to a patient]
+That matters. Stephenson Harwood notes that Saudi Arabia's legitimate-interests basis can't be used for sensitive data.
+[Visual: number 72 hours | Saudi PDPL breach report deadline]
+A breach goes to SDAIA within 72 hours. [Pause]
+[Visual: number up to 2 years | Prison for disclosing sensitive data to cause harm]
+Disclosing sensitive data with intent to harm can bring up to two years in prison. [Pause] Or a fine of up to 3 million riyals, or both.
+
+[Pause]
+
+[Visual: stock cloud data center server aisle with blue lights]
+Now say the AI vendor processes the records on servers outside the Kingdom.
+[Visual: title Why is the data travelling?]
+The transfer needs a listed purpose. And with no adequacy list, it needs a safeguard, such as standard contract clauses.
+[Visual: stock software engineer assessing an AI model on a laptop]
+On the AI side, SDAIA's ethics principles call for conformity assessments when a system is high risk to people's basic rights.
+[Visual: title Beyond our sources: health-sector rules]
+Saudi health-sector rules beyond these were outside our sources.
+
+[Pause]
+
+[Visual: stock hospital data room with secured servers]
+Put the same hospital in the UAE, and a different rule shows up.
+[Visual: title UAE health data stays in the country]
+A federal law from 2019 keeps health data inside the country, unless the health authority allows it to leave.
+
+[Pause]
+
+[Visual: title Same tool, different rulebooks]
+Two cases, one pattern. The same AI tool meets different rules, depending on where it runs and whose data it touches.
 
 [Pause]
 

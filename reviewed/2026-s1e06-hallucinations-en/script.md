@@ -18,6 +18,12 @@ OpenAI, the company behind ChatGPT, defines hallucinations as "plausible but fal
 
 NIST, the US standards body, prefers the word confabulation: "confidently stated but erroneous or false content." Notice "confidently." A hallucination doesn't sound like a guess. It sounds like an answer.
 
+Anthropic's documentation points to two kinds. A model can write text that is "factually incorrect": wrong about the world. Or text "inconsistent with the given context": wrong about the document you gave it.
+
+[On-Screen Text: Two kinds: wrong about the world · wrong about your document]
+
+The difference matters in practice. Ask a chatbot about history, and it may get the world wrong. [Pause] Ask it to summarise your contract, and it may add a clause that isn't there. The second kind bites whenever a model works from your own files: a policy, a contract, a fee schedule.
+
 [Pause]
 
 OpenAI gives an example. A widely used chatbot was asked for the PhD dissertation title of one of the authors of OpenAI's own paper. It gave three different answers, none correct. Asked for his birthday, it gave three dates, all wrong.
@@ -30,11 +36,17 @@ No vendor claims immunity. OpenAI writes: "ChatGPT also hallucinates." Anthropic
 
 NIST adds two warnings. AI output may include invented logic or citations that seem to justify the answer. And automation bias, "excessive deference to automated systems," can make the risk worse. In plain words, we trust the machine too much. That over-trust is the risk to watch in any chatbot that faces customers.
 
+[Pause]
+
+NIST gives a health example. A confabulated summary of patient reports, it says, could lead doctors to an incorrect diagnosis. [Pause] The same risk sits in any summary a manager acts on without reading the original.
+
 [Section: Why it happens: the exam that rewards guessing]
 
 So why does a system this capable still make things up?
 
 NIST says confabulations are "a natural result of the way generative models are designed." The model approximates patterns in its training data, for example by predicting the next word.
+
+That clears up a common misconception. On its own, a chatbot doesn't look answers up, the way a search engine does. It writes the words most likely to come next. [Pause] It can be connected to real sources, and we'll come to that. Without them, a fluent answer is not a checked answer.
 
 [On-Screen Text: Next-word prediction: patterns, not facts]
 
@@ -42,9 +54,15 @@ NIST says confabulations are "a natural result of the way generative models are 
 
 OpenAI explains the catch. In pre-training, the first big learning phase, the model sees fluent text with no "true" or "false" labels. Spelling and brackets follow patterns, so those errors fade as models grow. [Pause] But a pet's birthday follows no pattern. OpenAI says such rare, one-off facts "cannot be predicted from patterns alone." That is where hallucinations come from.
 
+It also explains why size alone is not the cure. A bigger model learns more patterns, so pattern errors fade. But a fact with no pattern stays a fact with no pattern.
+
 [Pause]
 
 Then there is the scoreboard. A September 2025 paper, "Why Language Models Hallucinate," argues that training and testing reward guessing over admitting uncertainty. "Like students facing hard exam questions, large language models sometimes guess when uncertain."
+
+[Pause]
+
+The paper also puts it in technical terms. Hallucinations, it says, "originate simply as errors in binary classification." Binary classification means sorting statements into two piles: true and false. [Pause] If a model can't sort a statement correctly, it can't reliably avoid saying it. And they persist, the paper says, because models are "optimized to be good test-takers."
 
 [Pause]
 
@@ -66,6 +84,16 @@ OpenAI shows the effect on SimpleQA, a test of short factual questions. The olde
 
 [Pause]
 
+OpenAI draws the lesson itself: "Strategically guessing when uncertain improves accuracy but increases errors and hallucinations." [Pause] So a single accuracy score can hide the wrong answers. The model that guesses can top the table, and still mislead more people.
+
+Can hallucinations be stopped completely? OpenAI's answer has two halves. They are not inevitable, it says, "because language models can abstain when uncertain." Abstain means decline to answer. [Pause] But accuracy, OpenAI says, will never reach 100 per cent, because some real-world questions can't be answered at all.
+
+[On-Screen Text: The fix: score wrong answers worse than "I don't know"]
+
+The paper's fix goes back to the scoreboard. Change how the main existing tests are scored, it says, "rather than introducing additional hallucination evaluations." [Pause] In our sales team, that means a wrong answer costs more than "I'll check." Then the careful colleague comes out on top.
+
+[Pause]
+
 So what are the rare facts in your business? One product's fee. One branch's hours. No pattern predicts them, so that's exactly where guessing bites.
 
 [Section: How often? Reading the numbers honestly]
@@ -78,9 +106,31 @@ Vectara, a company that runs a public hallucination leaderboard, asks models to 
 
 [Pause]
 
+Vectara also made its own test harder. In November 2025, it grew the set "from 1,000 to over 7,700 unique articles," across law, medicine, finance and other fields. [Pause] It said the new rates were "much higher than before." Rates were consistently higher for complex articles, and generally higher for longer ones.
+
+[On-Screen Text: Longer, more complex documents → more hallucinations (Vectara, Nov 2025)]
+
+For a business, that's the uncomfortable part. Long contracts, policies and regulations are exactly where the risk rises.
+
+[Pause]
+
 [On-Screen Text: Legal AI tools: 17 to 33 per cent (Stanford RegLab, May 2024)]
 
 A second ruler is legal research. In May 2024, researchers at Stanford's RegLab tested commercial legal research tools, some of which, the researchers say, were marketed as "eliminating" hallucinations. These tools look up real documents before answering. [Pause] Even so, each hallucinated between 17 and 33 per cent of the time. Retrieval helped, but did not solve the problem.
+
+[Pause]
+
+A third ruler is real use. OpenAI's GPT-5 system card is the technical report released with the model in August 2025. In it, OpenAI measured answers on real ChatGPT traffic, with web browsing on.
+
+[On-Screen Text: GPT-5 system card (Aug 2025): claims with errors 65 per cent smaller than o3]
+
+[Pause] OpenAI says gpt-5-thinking's rate of factual claims with errors was 65 per cent smaller than its earlier o3 model. Notice what kind of number that is. It is relative, smaller than before, not a share of all answers.
+
+[Pause] And who did the checking? Another AI model: OpenAI's o3, with web browsing. OpenAI says human checkers agreed with that grader 75 per cent of the time. Even the measuring tool needs measuring.
+
+[On-Screen Text: Which test? What date? Relative or absolute? Who graded it?]
+
+Every rate needs answers to four questions. Which test? On what date? Relative or absolute? And who did the grading?
 
 [Pause]
 
@@ -92,11 +142,15 @@ So when a vendor quotes an accuracy figure, ask which ruler it used. And the cou
 
 June 2023, a federal court in New York. In Mata versus Avianca, lawyers submitted court opinions that did not exist, with fake citations created by ChatGPT. They kept standing by them after the court questioned them. [Pause] A penalty of 5,000 US dollars was imposed on the lawyers and their firm. They also had to notify each judge falsely named as the author of a fake ruling.
 
+Avianca's lawyers, on the other side, had listed seven supposed decisions they could not find. [Pause] The judge listed the harm. The other side "wastes time and money." The court's own time is taken. [Pause] And real judges' names are "falsely invoked as authors of the bogus opinions."
+
 [Pause]
 
 [On-Screen Text: February 2024 · British Columbia · Moffatt versus Air Canada]
 
 February 2024, Canada. Air Canada's website chatbot wrongly told a grieving customer he could claim a bereavement fare after the fact. The airline argued it was not liable for its chatbot. [Pause] British Columbia's Civil Resolution Tribunal disagreed: "It makes no difference whether the information comes from a static page or a chatbot." Air Canada was ordered to pay 812 Canadian dollars and 2 cents. A small sum, but a clear principle: the company owns its bot's answers.
+
+[Pause] The tribunal found negligent misrepresentation: giving wrong information without taking reasonable care. Air Canada, it said, "did not take reasonable care to ensure its chatbot was accurate."
 
 [Pause]
 
@@ -104,11 +158,15 @@ February 2024, Canada. Air Canada's website chatbot wrongly told a grieving cust
 
 June 2025, England's High Court said tools like ChatGPT "are not capable of conducting reliable legal research." In one of its cases, a claim against a bank, the claimant's side put 45 citations before the court. [Pause] Eighteen of those cases did not exist. The claimant said they came from AI tools and online sources. The bank, the defendant, is not accused of any wrongdoing.
 
+[Pause] The claimant's solicitor accepted that he had relied on his client's research "without independently verifying the authorities." He reported himself to his profession's regulator.
+
 [Pause]
 
 [On-Screen Text: October 2025 · Australia · Deloitte report (AP)]
 
 Consultants are not immune. In October 2025, the Associated Press reported that Deloitte Australia would partly refund its fee for a government report that contained apparent AI-generated errors. [Pause] They included a fabricated quote from a court judgment and references to research that did not exist. The department said the report's substance and recommendations were unchanged. Deloitte said the matter had been resolved directly with the client.
+
+The report ran to 237 pages. Its revised version disclosed that an AI service, Azure OpenAI, had been used.
 
 [Pause]
 
@@ -120,6 +178,12 @@ How common is this? A researcher-run database tracks court decisions involving A
 
 The Gulf has seen it too. In April 2026, a judge at the DIFC Courts, the courts of Dubai's financial centre, wrote that he strongly suspected one side's submissions were written by "a Large Language Model like ChatGPT." They were "plausible but wrong," and cited a bank case that does not exist.
 
+[Pause] The judge added that, if AI had written them, the DIFC Courts' own guidance on AI had not been followed. We'll come to that guidance shortly.
+
+[On-Screen Text: The pattern: no one checked before signing]
+
+[Pause] Look across these cases, and one pattern repeats. The tool made the error. People then signed it, filed it or published it without checking.
+
 [Section: The guard-rails, and what Gulf guidance asks]
 
 Finally, what companies and regulators do about it.
@@ -128,13 +192,29 @@ Finally, what companies and regulators do about it.
 
 First, grounding. Google defines it as "the ability to connect model output to verifiable sources of information." One form is RAG, retrieval-augmented generation: the model fetches passages from your own documents, then answers from them. That's handing our sales assistant the catalogue.
 
+Google adds that grounding "provides auditability." The answer links back to its sources, so a person can check it.
+
 [Pause]
 
 Second, automatic checks. Amazon's AI service, Bedrock, offers a "contextual grounding check" that scores whether each answer is supported by the source. A company sets a pass mark, and answers below it are blocked. Amazon's own example is a bank fees assistant.
 
+[Pause] Amazon's documentation gives a simple test. If the source says Tokyo is Japan's capital, then "The capital of Japan is London" is un-grounded. [Pause] So is any new information the source doesn't contain. The pass mark can be set from zero to 0.99.
+
+[On-Screen Text: Grounding check: pass mark 0.7 → lower scores blocked (Amazon)]
+
+[Pause] Set it at 0.7, Amazon says, and answers scoring below 0.7 "will be detected as hallucinations and blocked." A higher mark blocks more. A lower one lets more through. The company chooses.
+
 [Pause]
 
 Third, citations that point to the exact sentences the model used. Fourth, permission to say "I don't know." Anthropic says this "can drastically reduce false information." And fifth, ask twice. If the same question gives different answers, treat that as a warning sign.
+
+Remember OpenAI's example: three different birthdays for one person. A guess tends to change from one run to the next.
+
+[Pause]
+
+For long documents, Anthropic suggests one more step. Pull out word-for-word quotes first, then answer only from them. Any claim without a supporting quote is withdrawn.
+
+[Pause] Anthropic says its Citations feature points to "the exact sentences and passages" used. One customer, Endex, says it cut source hallucinations and formatting issues from 10 per cent to zero. That's the customer's own claim.
 
 [Pause]
 
@@ -146,9 +226,45 @@ The Central Bank of the UAE issued a guidance note on AI in February 2026, for l
 
 [Pause]
 
-In Saudi Arabia, the Saudi Data and AI Authority, SDAIA, says hard-to-reverse decisions "should trigger human oversight and final determination." [Pause] And the DIFC Courts' guidance, from December 2023, tells parties to verify AI content against independent sources. It says free chatbots "are often not fit for purpose" for legal work.
+The same note goes further. Customers "should be able to request human review or explanation" of AI-generated decisions. Boards and senior management are "responsible and accountable" for the outcomes. [Pause] Institutions must keep an inventory of all their AI models. And Khaleej Times reports they must be able to suspend an AI system immediately if risks or failures emerge.
+
+[On-Screen Text: Qatar Central Bank AI Guideline (2024): human oversight protocol mandatory]
+
+[Pause] In Qatar, the central bank's AI guideline from 2024 makes a human oversight protocol mandatory for any AI system. That's according to the law firm Pinsent Masons. It also requires the central bank's approval before a new AI system launches, and says customers should be told when they are dealing with AI.
 
 [Pause]
+
+In Saudi Arabia, the Saudi Data and AI Authority, SDAIA, says hard-to-reverse decisions "should trigger human oversight and final determination." [Pause] And the DIFC Courts' guidance, from December 2023, tells parties to verify AI content against independent sources. It says free chatbots "are often not fit for purpose" for legal work.
+
+It also asks parties to declare AI use early, and says AI should not "replace the integral human decision-making."
+
+[Pause]
+
+[Section: Putting it together: a bank's fee assistant]
+
+Let's put the pieces together, with the example Amazon itself uses: an assistant that answers customers' questions about bank fees.
+
+[Pause] This is an illustration, not a real bank. Picture a bank in Dubai launching one. The questions are full of rare facts. The fee on one card. The charge for one kind of transfer. No pattern predicts them, so the model must not guess.
+
+[On-Screen Text: Ground · Check · "I don't know" · Human · Off switch]
+
+Step one: grounding. The assistant answers only from the bank's current fee schedule, fetched for each question. Each answer links to the line it came from.
+
+[Pause] Grounding is only as good as the document. When a fee changes, the schedule must change too, or the assistant will faithfully quote the old fee.
+
+[Pause] Step two: the automatic check. Every answer is scored against that schedule. Anything below the bank's pass mark is blocked, and never reaches the customer.
+
+[Pause] Step three: permission to say "I don't know." If the schedule doesn't cover the question, the assistant says so, and offers a person.
+
+[Pause] Step four: the human. Under the UAE central bank's note, customers are told when they're dealing with AI, and can ask for human review. [Pause] Fee questions are routine, so a person might sit on the loop, reading samples and able to step in. A decision about a customer's money is different. That could call for a person in the loop, who approves or rejects it.
+
+[Pause] Step five: the off switch, and the paperwork. The assistant goes on the bank's inventory of AI models. Someone owns it, and someone can suspend it quickly if it starts to fail.
+
+[Pause] Notice what this design gives up. Some questions get "let me connect you" instead of an instant answer. That's the trade from the SimpleQA table: fewer answers, far fewer wrong ones.
+
+And remember the Air Canada ruling: the company was held responsible for its bot's answers. [Pause] So the record of sources, scores and reviews matters as much as the answers themselves.
+
+None of these steps is exotic. Each comes from the vendors' and regulators' own documents we've just seen.
 
 [On-Screen Text: Wissam's view]
 

@@ -474,5 +474,22 @@
   "region": "gulf",
   "entities": [],
   "id": "d78d6d251b"
+ },
+ {
+  "source": "Fanar (QCRI)",
+  "source_type": "rss",
+  "title": "Fanar - Models",
+  "summary": "[page check 5 December 2026] The official Fanar models page lists Fanar 3.0 as 'In progress' ('Jul 2026 - now') and says 'Full release notes when Fanar 3.0 launches.' Four Fanar 3.0 models are marked Live: Shaheen-Translate (Oct 2026), Aura-Transcribe (Oct 2026), Aura-Diarize (Oct 2026) and Aura-Speak (Nov 2026). The page's 'In progress' label and its model dates are not explained together.",
+  "url": "https://www.fanar.qa/en/models",
+  "published": "2026-12-05T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "7d13c89f1c"
  }
 ]

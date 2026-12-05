@@ -56,6 +56,8 @@ The OECD counted 92 such measures by 2021. [Pause]
 They were spread across 39 countries.
 [Visual: stock government officials signing new regulations]
 More than half had appeared in the previous five years.
+[Visual: title Most common: store at home, and limit the flow]
+And the OECD found that two-thirds of the measures in place paired a storage requirement with limits on sending data out.
 
 [Visual: stock enterprise IT consultant explaining cloud concepts]
 Now the other two words. IBM, the US technology company, defines data residency as the geographical location of data.
@@ -78,6 +80,17 @@ Localisation is a legal requirement.
 Residency alone does not settle whose law applies.
 [Visual: stock customer data form filled in on a tablet]
 Where data was collected, and who it is about, can matter too.
+[Visual: title GDPR can reach data held outside the EU]
+IBM's example is Europe's data protection law, the GDPR. It can apply to data held outside the European Union.
+
+[Pause]
+
+[Visual: stock Saudi customers using a mobile banking app]
+The Gulf has its own version of that reach. According to King and Spalding, Saudi Arabia's Personal Data Protection Law has an Article 3.
+[Visual: title Saudi PDPL, Article 3]
+It applies to processing of data about people living in Saudi Arabia, even by entities outside the Kingdom.
+[Visual: stock Dubai office team serving customers on video calls]
+So where the servers sit does not settle everything. Who the data is about matters too. That is sovereignty, not residency.
 
 [On-Screen Text: Residency = where it sits | Localisation = a rule that it must sit here | Sovereignty = whose law reaches it]
 
@@ -116,8 +129,14 @@ The health data law is Federal Law Number 2 of 2019.
 Its Article 13 covers health data linked to health services provided inside the UAE.
 [Visual: stock hospital server room]
 That data may not be stored, processed, generated or transformed outside the country.
+[Visual: number 25 years | minimum retention for UAE health data, Article 20]
+The same law, in Article 20, says health data must be kept for at least 25 years after the last health procedure.
+[Visual: stock archived medical files in a hospital records room]
+Data kept that long will outlive many AI contracts.
 [Visual: stock health authority officials in a meeting]
 The exception is a resolution from the health authority, in coordination with the Ministry.
+[Visual: title Article 12: storage terms set by ministerial resolution]
+Article 12 adds that the terms for storing health data inside the country are set by a resolution of the Minister.
 
 [Visual: number 500,000 to 700,000 dirhams | penalty under the UAE health data law]
 Breaking that rule carries a penalty of between [Pause] 500,000 and 700,000 dirhams.
@@ -145,6 +164,12 @@ It says banks must keep the Master System of Record, which includes all confiden
 Customer confidential data may not be shared outside the UAE without Central Bank approval and the customer's prior written consent.
 [Visual: stock IT subcontractors working in a bank operations room]
 Those duties reach the provider's subcontractors too.
+[Visual: title Article 6.2: a daily copy for foreign bank branches]
+There is one variation. With Central Bank approval, branches of foreign banks may keep a copy of that record in the UAE, updated at least daily.
+[Visual: stock bank examiner reviewing records at a desk]
+The regulation adds a related limit. Banks may not outsource storage to a country whose secrecy laws restrict access the supervisor needs.
+[Visual: stock supervisor reading bank records on a monitor]
+In other words, the point is not only where the data sits. It is whether the regulator can still reach it.
 
 [Pause]
 
@@ -152,6 +177,12 @@ Those duties reach the provider's subcontractors too.
 In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025, on data handling and protection.
 [Visual: stock bank data center in Qatar]
 Supervised financial institutions must keep their main environment for customer data inside Qatar. An environment abroad needs the central bank's explicit approval.
+[Visual: stock payment terminal processing a card in a shop]
+The same report covers payments. It says the UAE central bank requires licensed payment providers to store user and transaction data in the Emirates.
+[Visual: stock Riyadh shoppers paying by phone at a checkout]
+It says the Saudi Central Bank expects customer and payment data to stay in the Kingdom.
+[Visual: title One set-up per country]
+So, the paper says, a payments firm working in several Gulf markets needs a separate set-up in each country.
 
 [Pause]
 
@@ -165,6 +196,24 @@ A transfer needs a permitted purpose, and must not harm national security or the
 [Visual: stock encrypted data on a laptop screen]
 The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. As of November 2025, King and Spalding said SDAIA had not published its list of adequate countries.
 
+[Pause]
+
+[Visual: title Saudi transfer regulation, August 2024]
+The detailed rules came in a transfer regulation SDAIA issued in August 2024. The firm says some transfers can instead rely on a safeguard.
+[Visual: stock standard contract clauses printed on a desk]
+One safeguard is a set of Saudi standard contractual clauses, ready-made contract terms for the transfer. Another is a certificate of accreditation.
+[Visual: stock risk assessment checklist reviewed by a compliance officer]
+Those routes also need a risk assessment. SDAIA issued a guideline for that assessment in February 2025.
+[Visual: stock classified documents in a locked government cabinet]
+The firm adds that other kinds of data, such as highly confidential state secrets, have separate local requirements.
+
+[Pause]
+
+[Visual: title NCA: hosting rule moved to SDAIA's data office]
+Where the rule lives has also moved. The National Cybersecurity Authority's 2024 Essential Cybersecurity Controls deleted a sub-control requiring hosting inside the Kingdom.
+[Visual: stock government data management office with analysts]
+The stated reason: localisation controls moved to the National Data Management Office at SDAIA. Entities are told to refer to that office on localisation.
+
 [On-Screen Text: Saudi draft Article 23: PROPOSED, not in force]
 
 [Pause]
@@ -176,6 +225,12 @@ It closed on the fifth of November.
 
 [Visual: title Draft Article 23: proposed, not in force]
 Draft Article 23 would add an express requirement to store personal data inside the Kingdom, while still allowing lawful transfers.
+[Visual: title Clyde & Co: no general storage requirement today]
+Clyde and Co, another law firm, says the current framework has no general requirement to store personal data in Saudi Arabia.
+[Visual: stock official register of companies on a computer screen]
+It says the draft would also make registration in the National Register of Controllers mandatory for controllers that send personal data abroad.
+[Visual: title If approved: in force 60 days after publication]
+If approved, the firm says, the amended rules take effect 60 days after publication in the Official Gazette.
 
 [Pause]
 
@@ -250,8 +305,17 @@ OpenAI's developer documentation puts it in one sentence: "Support for regional 
 
 [Pause]
 
+[Visual: number 10 per cent | OpenAI API uplift on data-residency endpoints, newer models]
+Residency also has a price. As of late 2026, OpenAI's developer pages say data-residency endpoints carry a 10 per cent uplift, for eligible models released from March 2026.
+
+[Pause]
+
 [Visual: stock Dubai bank headquarters exterior]
 A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first bank in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
+[Visual: title Emirates NBD: where it plans to use the models]
+The bank's release lists the uses: customer engagement, risk and compliance analytics, and knowledge-heavy work.
+[Visual: stock bank compliance analysts reviewing alerts on screens]
+It says in-country inference supports "local regulatory expectations around data residency, privacy and operational resilience".
 
 [Pause]
 
@@ -267,6 +331,8 @@ Other vendors use different switches. Anthropic, the company behind the Claude m
 
 [Visual: stock global network of data centers animation]
 Global can run in any available geography.
+[Visual: number 1.1 times | Anthropic's price for US-only inference, newer models]
+As of late 2026, Anthropic's docs say US-only inference is priced at 1.1 times the standard rate on its newer models. Where data is stored, its docs say, is US only.
 
 [Visual: stock developer calling an API from code on a laptop]
 Google Cloud says a request to a global endpoint, the web address your software calls, may be processed anywhere in the world.
@@ -296,12 +362,20 @@ AWS, Amazon's cloud arm, launched its Bahrain region the same year.
 
 [Visual: source e715317f19]
 In August 2022, AWS added a UAE region and Microsoft opened one in Qatar.
+[Visual: title Local certifications: DESC in Dubai, NCSA in Qatar]
+A local region often comes with local certification. Microsoft said in 2019 it was the first cloud provider in the UAE certified by DESC, Dubai's electronic security centre.
+[Visual: stock security auditor inspecting a data center rack]
+In Qatar, it said it had received the National Information Assurance certification from Qatar's National Cyber Security Agency. Both are the company's own statements.
 
 [Visual: source be0ecfec85]
 DatacenterDynamics, a trade publication, reported in November 2023 that Google had opened a Doha region and was about to launch one in Dammam, Saudi Arabia.
 
 [Visual: number four | Oracle cloud regions in the Gulf]
 Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai.
+[Visual: title Oracle: one availability domain per Gulf region]
+Oracle's list shows each of those four with one availability domain, its term for a separate site.
+[Visual: stock two data centers in different cities linked by fibre]
+Oracle says customers may use different regions for legal jurisdictions, and to soften region-wide events. So the count of sites inside a region matters, not just the pin on the map.
 [Visual: stock IT manager comparing cloud regions on a laptop]
 So a Gulf buyer already has several choices of where data is stored.
 [Visual: stock AI processing chips in a server rack]
@@ -315,6 +389,14 @@ Where the AI itself runs is the harder question.
 Microsoft said its Saudi region would open in November 2026; AWS said its own was on track for December.
 [Visual: source 16da9041dc]
 As of early December, we found no official confirmation that either is open.
+[Visual: title Microsoft Saudi Arabia East: three availability zones]
+Microsoft says its Saudi region is in the Eastern Province, with three availability zones.
+[Visual: number 5.3 billion dollars | AWS planned investment in its Saudi region]
+AWS says its Saudi region represents more than 5.3 billion dollars of planned investment, first announced in March 2024.
+[Visual: title AWS and HUMAIN: up to 50 MW in an AI Zone by 2028]
+With HUMAIN, AWS says it will make up to 50 megawatts of capacity available in Saudi Arabia's first AI Zone by 2028.
+[Visual: stock Arabic text generated by an AI model on a screen]
+In the same announcement, it said HUMAIN's Arabic model, ALLAM, would "soon" be available through Amazon Bedrock, its service for using AI models.
 
 [Pause]
 
@@ -329,11 +411,17 @@ HUMAIN is a Saudi AI company, backed by the Public Investment Fund.
 In August 2025, HUMAIN and its partner Groq announced OpenAI's openly released models running in HUMAIN's data centres in Saudi Arabia.
 [Visual: stock software engineer integrating an AI model in code]
 These are models a company calls from its own software, not ChatGPT.
+[Visual: title HUMAIN: PIF 51 per cent, Aramco 49 per cent]
+HUMAIN's ownership changed in November 2026. Aramco says it now holds 49 per cent, and PIF keeps 51 per cent.
+[Visual: stock large AI data center campus under construction]
+Aramco's release cites planned deployment of 3 gigawatts of AI data centre capacity by 2030. A gigawatt measures electrical power, and that is what these sites draw.
 
 [Pause]
 
 [Visual: source d0dacff017]
 Core42 is G42's cloud and AI company, based in Abu Dhabi.
+[Visual: title Core42: G42 Cloud, Inception and Injazat, 2023]
+G42 formed it in October 2023 by merging three of its businesses: G42 Cloud, Inception and Injazat.
 [Visual: source 264be67d7d]
 In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud.
 [Visual: stock bank operations staff working on computers]
@@ -377,12 +465,25 @@ With two of its three UAE zones impaired, even storage built to survive losing o
 
 [Pause]
 
+[Visual: title Designed for one zone down, not two]
+The reason is in the design. AWS says its S3 storage service is designed to withstand the loss of one zone.
+[Visual: stock three separate server buildings on a campus at night]
+So S3 is built to survive one site failing, not two at once.
+[Visual: title AWS, 30 April: UAE region "unable to reliably support customer applications"]
+On the thirtieth of April, AWS said the UAE region was "unable to reliably support customer applications".
+[Visual: stock restoring data from remote backup tapes]
+It recommended moving accessible resources to other regions, and restoring from remote backups.
+
+[Pause]
+
 [On-Screen Text: AWS, September 2026: unable to restore data held only in one UAE zone or only in Bahrain]
 
 [Visual: stock IT team backing up servers to another region]
 AWS advised customers to back up data and consider moving workloads to other regions.
 [Visual: title AWS, September 2026: some data could not be restored]
 In September 2026, it said it could not restore data held only in one UAE zone, or only in its Bahrain region.
+[Visual: title Bahrain: damage beyond what the design withstands]
+For Bahrain, AWS said the damage "exceeded what our regional and multi-AZ services are designed to withstand". Multi-AZ means spread across several zones.
 [Visual: stock engineers restoring servers in a data center]
 AWS says a Bahrain update is due in early 2027.
 

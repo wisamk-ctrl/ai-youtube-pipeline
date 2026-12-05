@@ -525,5 +525,22 @@
   "region": "gulf",
   "entities": [],
   "id": "7d13c89f1c"
+ },
+ {
+  "source": "Abu Dhabi Media Office",
+  "source_type": "rss",
+  "title": "Abu Dhabi launches comprehensive global investment strategy on Artificial Intelligence",
+  "summary": "[page check 5 December 2026] Abu Dhabi's Artificial Intelligence and Advanced Technology Council, established on 22 January 2024, announced the creation of MGX, 'a technology investment company to enable the advancement and deployment of leading edge technologies'. 'Mubadala and G42 will serve as foundational partners in the creation of the new company.' Its focus areas are 'AI infrastructure (including data centers and connectivity)', semiconductors, and core AI technologies and applications.",
+  "url": "https://www.mediaoffice.abudhabi/en/technology/abu-dhabi-launches-comprehensive-global-investment-strategy-on-artificial-intelligence/",
+  "published": "2024-03-11T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "2242909ca2"
  }
 ]

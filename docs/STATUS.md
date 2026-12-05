@@ -410,7 +410,16 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   English is lengthened. Still open: S2 ep 3 Capitol card, ep 4 second Seloom photo,
   ep 6 Dubai skylines, ep 7 MGX unexplained (no replacement in the review); S2 ep 4 timeline chart still to add.
 - **Re-check on recording day:** Stargate UAE's first 200 MW, S2 ep 6 Executive Regulations ("as of 26 November").
-- **Next:** `voicelisten` on each of the 11, then fresh 720p drafts.
+- **All 19 lengthened to ~20 minutes (2,860-3,190 spoken words), 5 December** (founder: "about 20 minutes, more
+  explanation"): worked regional examples (said on air to be made up), the why behind facts, misconceptions, unused
+  research. Every added sentence then checked against its items by a default-refute pass (~70 fixes, a few cuts:
+  stale tenses, widened claims, instructions to the viewer, survey-number lists, the s1e07 hot-dog example, the s3e05
+  royal-name lines). `series.yaml` minutes: 20. S1 scripts stay undirected (visuals added at render).
+- **Open for the founder (judgement calls from the check):** S2 ep 4's restaurant analogy (old lines 77, 81-82, 578);
+  S2 ep 3 "more than 20,000 specialists" vs S2 ep 4 "about 15,000" (both sourced, different documents); S2 ep 6
+  "think of an embassy" analogy; S3 ep 4 "So penalties were real, and the use was still widespread"; S2 ep 7 Jordan
+  line now "The 62 per cent figure counts both groups together"; the made-up examples that open with "Picture…".
+- **Next:** `voicelisten` on all 19, then fresh 720p drafts, then the Arabic versions.
 
 ## 3 December 2026
 - **Posted today (hand-made, founder's word):** AWS and Anthropic on-premises, Gemini 4 Live. **Held on issue #37 for

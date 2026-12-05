@@ -2,7 +2,7 @@
 # the founder was away, nothing scripted or rendered without the founder's review). Practical, buyer-side episodes for leaders.
 title: "AI for Decision-Makers"
 playlist: "AI for Decision-Makers"
-minutes: 11
+minutes: 20            # founder 2026-12-05: about 20 minutes (~3,000 spoken words), more explanation, never padding
 after_series: "the AI Explained series: the terms behind the headlines"
 episodes:
   - slug: 01-questions-for-ai-vendors

@@ -34,6 +34,8 @@ As of late 2026, Microsoft's US page lists Microsoft 365 Copilot for large compa
 at 30 dollars per user per month, paid yearly.
 [Visual: stock office productivity software on a laptop screen]
 And that sits on top of a separate Microsoft 365 licence you must already have.
+[Visual: stock annual subscription renewal form on a laptop]
+The same page shows a higher price for paying monthly than for paying yearly. How you pay is part of the price.
 
 [Visual: source 94a06023ee]
 For firms with up to 300 users, Microsoft shows a Business version. [Pause]
@@ -50,6 +52,8 @@ A Standard seat is 25 dollars a month, or 20 billed annually. [Pause]
 A Premium seat is 125 dollars, or 100 billed annually.
 [Visual: stock heavy AI chat use on a laptop in an office]
 OpenAI says Premium gives five times more usage.
+[Visual: title Premium removes the five-hour usage limit]
+It also says Premium removes the five-hour usage limit. So a seat is not unlimited use. It is a share of usage, with a cap.
 
 [Visual: source ff8e9dddac]
 Google went the other way. In January 2025, it folded its Gemini AI into Workspace plans.
@@ -59,6 +63,21 @@ Workspace is Google's office software for business.
 In Google's own example at the time, a customer paying 32 dollars per user a month, with the Gemini add-on, [Pause]
 [Visual: number 14 | dollars per user a month after the change]
 would now pay 14.
+[Visual: stock contract renewal date circled on a printed agreement]
+The new price applied to new customers the next day. Existing customers moved from March 2025, or at renewal.
+[Visual: title Add-on, capped seat, or built in?]
+So these offers are not the same thing. One is an add-on to an existing licence. One is a seat with a usage cap. One is AI folded into the office suite.
+[Visual: stock procurement analyst comparing three software offers side by side]
+Comparing them on the monthly figure alone compares different products.
+
+[Pause]
+
+[Visual: title Forrester study commissioned by Microsoft]
+Microsoft's enterprise page also cites a study it commissioned from Forrester, a research firm.
+[Visual: number over 100 per cent | projected return, Microsoft-commissioned Forrester study]
+It projects a return of over 100 per cent, with potential payback in 10 months.
+[Visual: stock sales presentation slide shown to executives]
+Microsoft presents these as projected results, from a study the vendor commissioned. They are not measured returns.
 
 [Visual: stock Dubai business district skyline at dusk]
 For us in the Gulf, remember these are US list prices. [Pause]
@@ -115,6 +134,17 @@ That is capacity you book in advance.
 [Visual: stock semiconductor wafer in a chip factory]
 Techstrong linked the rise to an ongoing shortage of advanced chips.
 
+[Pause]
+
+[Visual: stock server with eight GPUs installed, close-up]
+To make that concrete: one such server holds eight NVIDIA H200 chips. In most regions, Techstrong said, its rate rose [Pause]
+[Visual: number about 39.80 dollars an hour | up from about 34.61, one reserved eight-GPU server]
+from about 34.61 to 39.80 dollars an hour.
+[Visual: title On-demand vs reserved]
+Techstrong also noted that these reserved blocks were left out of the 2025 cuts.
+[Visual: stock engineer booking cloud servers on a laptop]
+On-demand means paying by the hour with no commitment. Reserved means booking ahead at a locked-in rate. The two moved separately.
+
 So cloud GPU prices move in both directions. Fuel, not a fixed price.
 
 [On-Screen Text: Deloitte, 2026: 74% say data residency and in-region compute matter · Abu Dhabi: 100% sovereign cloud goal]
@@ -142,6 +172,15 @@ It puts world AI spending at about 2.7 trillion dollars.
 Infrastructure makes up about 1.48 trillion of that.
 [Visual: stock engineers installing servers in a new data hall]
 IDC expects capacity to catch up with demand around 2029. It says that should bring costs down.
+
+[Pause]
+
+[Visual: title Gartner: the Trough of Disillusionment, 2026]
+Gartner adds a twist. It says generative AI is "firmly in the Trough of Disillusionment in 2026".
+[Visual: stock disappointed team after a project review meeting]
+That is Gartner's name for the stage when early excitement fades and results disappoint.
+[Visual: stock executives approving a budget in a boardroom]
+Yet Gartner says risks like lock-in, data sovereignty and run-away costs are not deterring buyers. Spending keeps rising anyway.
 
 [Pause]
 
@@ -175,6 +214,12 @@ It said organisations would abandon 60 per cent of them through 2026. [Pause]
 And Gartner says getting data ready is "not one and done."
 [Visual: stock data team maintaining a data pipeline on monitors]
 It needs ongoing investment.
+[Visual: title Metadata, data observability, governance]
+Gartner names where that investment goes: metadata management, data observability and governance.
+[Visual: stock labelled folders in a filing cabinet]
+Metadata is data about data: where a record came from, and what each field means.
+[Visual: stock engineer watching data pipeline alerts on a monitor]
+Data observability means watching data as it flows, so a broken feed is caught before it reaches the AI.
 [Visual: stock data flowing through network connections animation]
 In our fleet, data is the road network. Without roads, the car goes nowhere.
 
@@ -188,6 +233,19 @@ Gartner says plugging AI agents into older systems "can be technically complex, 
 In an IDC survey of senior executives, [Pause]
 [Visual: number 34 per cent | named limited integration a top frustration, IDC]
 limited integration was a joint top frustration with AI vendors, at 34 per cent.
+
+[Pause]
+
+[Visual: stock software developer using an AI coding assistant]
+Integration also changes the old choice between building and buying. In McKinsey's 2026 survey, [Pause]
+[Visual: number 32 per cent | decided against buying at least one software product, McKinsey 2026]
+32 per cent said they decided against buying at least one software product.
+[Visual: stock developer team building an internal tool]
+The reason: they could build it in-house with agentic coding tools, AI that writes and tests code step by step.
+[Visual: title Gartner: "agent washing"]
+And not every agent on offer is new. Gartner warns of "agent washing", existing products relabelled as AI agents.
+[Visual: number about 130 | of thousands of agentic AI vendors are real, per Gartner]
+It estimates only about 130 of the thousands of agentic AI vendors are real.
 
 [Visual: stock cybersecurity operations center with analysts]
 Then insurance: security and compliance.
@@ -216,6 +274,21 @@ was 27 million Saudi riyals in 2025.
 Only 38 per cent of surveyed organisations in the region had formal AI governance policies.
 [Visual: stock compliance team drafting a policy document]
 Another 24 per cent were developing them.
+[Visual: stock bank trading floor in a Gulf financial district]
+For a bank in the region, the sector matters. IBM found finance had the highest cost, [Pause]
+[Visual: number 34 million Saudi riyals | average breach cost, Middle East financial sector, 2025]
+at 34 million Saudi riyals.
+[Visual: stock understaffed security operations desk at night]
+It also found that shortages of security staff raised the average breach cost in the region.
+
+[Pause]
+
+[Visual: title A new budget line: securing AI itself]
+Security is now becoming its own AI budget line. [Pause]
+[Visual: number about 2.8 billion dollars | securing AI, 2026, per Gartner]
+Gartner forecasts the market for securing AI at about 2.8 billion dollars in 2026,
+[Visual: number almost 4.8 billion | securing AI, 2027, per Gartner]
+and almost 4.8 billion in 2027.
 
 [Pause]
 
@@ -230,6 +303,8 @@ Prompt injection means hiding instructions in text to trick an AI into misbehavi
 And there are inspections: who checks the AI is working? Deloitte found [Pause]
 [Visual: number 23 per cent | say accountability is unclear when AI causes a bad outcome]
 23 per cent of companies say accountability is unclear when AI causes a bad outcome.
+[Visual: title BCG: most firms don't track AI's financial results]
+Measurement is part of the inspection too. BCG found most companies do not track financial measures of their AI initiatives. Without inspections, nobody knows if the car is worth its running costs.
 
 [Section: People take 70 per cent of the effort]
 
@@ -250,6 +325,20 @@ Redesigning work matters too. McKinsey calls about 6 per cent of its respondents
 [Visual: number nearly three-quarters | of high performers redesigned workflows]
 Nearly three-quarters of them fundamentally redesigned workflows. Among other respondents, it was about one-quarter.
 
+[Pause]
+
+[Visual: title Focus: 3.5 use cases vs 6.1]
+Focus is a people cost too. BCG found leaders pursue fewer use cases, about 3.5 on average, against 6.1 for others.
+[Visual: stock small team concentrating on one project board]
+BCG says those leaders expect about twice the return on investment of other companies.
+
+[Pause]
+
+[Visual: stock business analysts building an AI tool without IT]
+And the drivers are not only in IT. In 2024, Gartner said that, on average, [Pause]
+[Visual: number 35 per cent | of AI capabilities built by IT teams, per Gartner]
+only 35 per cent of AI capabilities will be built by IT teams. So much of the building happens elsewhere in the business.
+
 [On-Screen Text: Abu Dhabi digital strategy: AED13 billion · Saudi SAMAI: 1 million citizens]
 
 [Visual: stock Abu Dhabi government office tower]
@@ -260,6 +349,8 @@ It is backed by 13 billion dirhams. Abu Dhabi has more than 30,000 government em
 In September 2025, it said over 95 per cent of them had completed AI training,
 [Visual: stock government officials in a modern meeting room]
 and every government entity had a Chief Data and AI Officer.
+[Visual: number over 100 | AI use cases across more than 40 Abu Dhabi government entities]
+It also said over 100 AI use cases were running across more than 40 government entities.
 
 [Pause]
 
@@ -267,6 +358,12 @@ and every government entity had a Chief Data and AI Officer.
 In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority runs a programme called "One Million Saudis in AI", launched in September 2024.
 [Visual: number one million | Saudi citizens to train in AI]
 Its aim is to train one million citizens.
+[Visual: stock trainees learning AI tools on laptops in a classroom]
+SDAIA said it included practical training on tools for bringing AI into business.
+[Visual: title SDAIA: over one million trained, November 2025]
+In November 2025, SDAIA's spokesman, Dr. Majed Al-Shehri, said more than one million citizens had been trained.
+[Visual: number 9 per cent | of the Saudi working-age population, per SDAIA]
+He said that is nine per cent of the working-age population. SDAIA said it had also launched advanced courses on agentic AI.
 
 [Pause]
 
@@ -312,6 +409,19 @@ That is the small trial run. It cited poor data, weak risk controls, rising cost
 In 2025, Gartner made a second prediction. [Pause]
 [Visual: number over 40 per cent | of agentic AI projects cancelled by end-2027]
 Over 40 per cent of agentic AI projects would be cancelled by the end of 2027.
+[Visual: title Gartner: escalating costs, unclear value, weak risk controls]
+Its reasons were escalating costs, unclear business value or inadequate risk controls. Cost is on both lists.
+
+[Pause]
+
+[Visual: stock CIO presenting an IT budget to the board]
+Why are costs so hard to predict? In a 2024 Gartner survey of chief information officers, [Pause]
+[Visual: number more than 90 per cent | of CIOs say managing cost limits AI value, Gartner 2024]
+more than 90 per cent said managing cost limits their ability to get value from AI.
+[Visual: title Cost: as big a risk as security or hallucinations]
+Gartner says cost is as big an AI risk as security or hallucinations. One Gartner analyst put it plainly: "costs aren't as predictable as other technologies".
+[Visual: number 5 to 20 million dollars | cost of business-model GenAI deployments, Gartner 2024]
+For the most ambitious projects, the ones that change a business model, Gartner put the cost at 5 to 20 million dollars.
 
 [Visual: stock customer service agents with headsets]
 In January 2026, Gartner also looked ahead to 2030. [Pause]
@@ -326,9 +436,22 @@ And the returns? McKinsey's 2026 survey found [Pause]
 [Visual: number 37 per cent | see some operating-profit impact from AI, McKinsey 2026]
 37 per cent see at least some impact on operating profit from AI. In 2025, BCG found only [Pause]
 [Visual: number 5 per cent | achieved AI value at scale, BCG 2025]
-5 per cent of companies achieved AI value at scale. IDC found [Pause]
+5 per cent of companies achieved AI value at scale.
+[Visual: number 60 per cent | report little or no value from AI, BCG 2025]
+BCG found 60 per cent reported little or no value. BCG calls the top 5 per cent "future-built".
+[Visual: stock bank operations team working on core banking systems]
+BCG also says 70 per cent of AI's potential value sits in the core business, not in support functions.
+
+[Pause]
+
+[Visual: stock investment committee reviewing AI project returns]
+IDC found [Pause]
 [Visual: number 15 per cent | saw AI returns above 100 per cent, IDC 2026]
 only 15 per cent had more than doubled their money on AI.
+[Visual: stock sales team celebrating a closed deal in an office]
+There is movement, though. In Deloitte's October 2026 report, [Pause]
+[Visual: number 28 per cent | report revenue gains from AI, up from 20 per cent, Deloitte]
+28 per cent of companies reported revenue gains from AI, up from 20 per cent in its January report.
 
 [Visual: stock stacks of reports on an office desk]
 Part of the problem is visibility.
@@ -336,8 +459,18 @@ Part of the problem is visibility.
 [On-Screen Text: Deloitte, 2026: 71% track total AI running costs · 51% track token volume · 44% track cost per unit]
 
 Deloitte found [Pause] 71 per cent of companies track their total bill for running AI.
+[Visual: number 51 per cent | track token volume, Deloitte 2026]
+About half, 51 per cent, track how many tokens they use.
 [Visual: number 44 per cent | track the cost per unit of AI work]
 Only 44 per cent track the cost per unit of AI work.
+[Visual: stock finance team reconciling cloud spending at desks]
+IDC goes further. In its August 2026 survey, 19 per cent had no formal way to see or manage AI costs. [Pause]
+[Visual: number 9 per cent | rate their AI FinOps practice fully mature, IDC 2026]
+Only 9 per cent rated their AI FinOps practice fully mature.
+[Visual: title FinOps: finance and engineering managing cloud spend together]
+FinOps is the practice of managing cloud and AI spending as it happens, the way a fleet manager tracks fuel per kilometre.
+[Visual: stock department head presenting savings while finance looks concerned]
+IDC also found 66 per cent fund AI so that one department can show savings, while the company loses money on the same work.
 [Visual: title AI cost can exceed the labour it replaces]
 Deloitte warns that "the cost of the AI can stealthily exceed the cost of the labor it replaces."
 
@@ -354,8 +487,12 @@ In our region, the spending keeps growing. IDC says AI spending in the Middle Ea
 4.5 billion dollars in 2024.
 [Visual: number 14.6 billion | projected for 2028, per IDC]
 It projects 14.6 billion by 2028.
+[Visual: title "From proof of concept to proof of value"]
+IDC says organisations in the region are moving "from proof of concept to proof of value". The question shifts from "does it work?" to "does it pay?"
 [Visual: stock CEOs in a leadership meeting in a Gulf office]
 And in January 2026, PwC, the professional services firm, found more than a third of Middle East and Gulf CEOs integrate AI into their offerings. Globally, it was fewer than one in five.
+[Visual: stock data governance meeting in a corporate office]
+PwC also says regional CEOs increasingly see the need to strengthen data readiness and governance before scaling AI. That is the iceberg again.
 
 [Pause]
 

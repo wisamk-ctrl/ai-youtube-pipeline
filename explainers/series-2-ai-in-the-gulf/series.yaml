@@ -2,7 +2,7 @@
 # (2 episodes, then the other 5 after 48 hours of retention data), released Mon/Wed/Fri around the Sunday episode.
 title: "AI in the Gulf"
 playlist: "AI in the Gulf: explained"
-minutes: 11            # default length; 150 spoken words a minute
+minutes: 20            # founder 2026-12-05: about 20 minutes (~3,000 spoken words), more explanation, never padding
 after_series: "the AI Explained series: what GPUs, models and AI agents actually are"
 episodes:
   - slug: 01-arabic-ai-models

@@ -3,7 +3,7 @@
 # scripted, council-reviewed, then drafted at 720p before any face clips (founder 2026-11-29).
 title: "AI Explained"
 playlist: "AI Explained: the terms behind the headlines"
-minutes: 11            # about 1,650 spoken words at 150 a minute: a floor, not a cap (founder 2026-11-30)
+minutes: 20            # founder 2026-12-05: about 20 minutes (~3,000 spoken words), more explanation, never padding
 after_series: "the AI in the Gulf series: who builds AI in this region, and how"
 episodes:
   - slug: 01-gpu-cpu-tpu-npu
