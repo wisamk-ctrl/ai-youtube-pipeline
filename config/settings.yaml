@@ -371,7 +371,7 @@ video:
     model_id: eleven_multilingual_v2   # supports Arabic
     # Arabic names in English episodes (founder 2026-12-05): said by the trained voice in Arabic, spliced into the
     # HeyGen narration; everything else stays HeyGen. Names: config/arabic_names.yaml (pipeline/video/arabic_names.py).
-    arabic_names: true
+    arabic_names: false   # off: founder 2026-12-05 heard the spliced names ("sounds so artificial"); HeyGen says them with the pronunciation file
     names_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
     names_model: eleven_v4                 # the model the voice is trained on (multilingual_v2 was still training)
     stability: 0.5

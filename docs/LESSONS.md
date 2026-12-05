@@ -1084,3 +1084,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   "not in a git directory", so the "Save the release queue" step stopped before committing data/releases.json.
   Queued by hand (`scripts/release.py add 2026-W49-en pipmEIIUo1Y 2026-12-06T13:00:00Z`); the two save steps
   now trust the checkout (`safe.directory`). After every publish, check data/releases.json holds the week.
+- Arabic names spliced into the HeyGen narration from the ElevenLabs voice (2026-12-05): the founder heard it and
+  rejected it, also after softening (names read in context, levelled, faded): "sounds so artificial". Two engines
+  inside one sentence do not blend. Turned off (`video.elevenlabs.arabic_names: false`); the code stays for a
+  whole-line approach. Names go back to HeyGen with config/pronunciations_en.yaml.
