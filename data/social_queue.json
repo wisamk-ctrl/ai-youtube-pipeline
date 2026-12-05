@@ -2493,5 +2493,76 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-05-brk-openai-revenue-stalls-en#1",
+    "week": "2026-12-05-brk-openai-revenue-stalls-en",
+    "lang": "en",
+    "file": "2026-12-05-brk-openai-revenue-stalls-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-05-brk-openai-revenue-stalls-en/2026-12-05-brk-openai-revenue-stalls-en-short-01.mp4",
+    "title": "OpenAI Revenue Growth Stalls",
+    "due": "2026-12-05T01:10:51Z",
+    "question": "Will Gulf data center plans slow if AI demand cools?",
+    "cover": "2026-12-05-brk-openai-revenue-stalls-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-05-brk-openai-revenue-stalls-en/2026-12-05-brk-openai-revenue-stalls-en-short-01-cover.png",
+    "cover_jpg": "2026-12-05-brk-openai-revenue-stalls-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-05-brk-openai-revenue-stalls-en/2026-12-05-brk-openai-revenue-stalls-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Will Gulf data center plans slow if AI demand cools? Answer in the comments.\n\nOpenAI Revenue Growth Stalls\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "instagram": "Will Gulf data center plans slow if AI demand cools? Answer in the comments.\n\nOpenAI Revenue Growth Stalls\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "facebook": "Will Gulf data center plans slow if AI demand cools? Answer in the comments.\n\nOpenAI Revenue Growth Stalls\n\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "tiktok": "Will Gulf data center plans slow if AI demand cools? Answer in the comments.\n\nOpenAI Revenue Growth Stalls\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast",
+      "linkedin": "OpenAI's revenue growth went flat in November, according to the Wall Street Journal. The ChatGPT maker ended the month at $50 billion in annualized revenue, almost 20% below its internal fourth-quarter target, with growth essentially flat since September. Oracle, for which OpenAI is the anchor AI cloud customer, fell 8.7% on Friday, while Broadcom fell 8.4% and Intel 7%. For the Gulf, where data center build-outs rest on expectations of fast-growing AI demand, it is a signal worth watching closely.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/gGpuP0yBZTU\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #ArtificialIntelligence #GenerativeAI #Technology #Innovation #FutureOfWork #Leadership #DigitalTransformation #TechNews #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-05T01:10:52Z",
+        "url": "https://youtube.com/shorts/PW8sS_E3kzs",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgwLCY86DISxeKL8NP14AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-05T01:10:52Z",
+        "media_id": "17999690550026503",
+        "url": "https://www.instagram.com/reel/DgjEZG3hkHz/",
+        "via": "composio",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-05T01:10:52Z",
+        "video_id": "1446770100509749",
+        "url": "https://www.facebook.com/reel/1446770100509749",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-05T01:10:52Z",
+        "buffer_id": "6b1364d3a9e9f3efc0ec649f",
+        "url": "https://tiktok.com/@aithisweek/video/7715621416829324551",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-05T01:10:52Z",
+        "post": "urn:li:ugcPost:7534787113314041856",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534787113314041856",
+        "cover": "set"
+      }
+    }
   }
 ]
