@@ -1,0 +1,6 @@
+# How the ElevenLabs voice should say what the HeyGen respellings (config/pronunciation.yaml) get wrong for it.
+# Applied to the voice text of weeks voiced with ElevenLabs (speech.yaml provider: elevenlabs), after the shared
+# pronunciation file. ElevenLabs keeps vowel marks, so marked Arabic works here (it is stripped for HeyGen).
+# Keys match whole words, case-sensitive.
+# Founder 2026-12-05: the family name as agreed ("ke-sh-ek", clear sh); in his ElevenLabs test «كِشِّك» sounded right.
+Kishshek: كِشِّك

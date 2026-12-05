@@ -1088,3 +1088,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   rejected it, also after softening (names read in context, levelled, faded): "sounds so artificial". Two engines
   inside one sentence do not blend. Turned off (`video.elevenlabs.arabic_names: false`); the code stays for a
   whole-line approach. Names go back to HeyGen with config/pronunciations_en.yaml.
+- Arabic edition of W49 in the ElevenLabs voice (2026-12-05): the voice text carried the HeyGen respelling
+  "Kishshek" in Latin letters, and ElevenLabs said the family name wrong. ElevenLabs keeps vowel marks, so weeks voiced
+  with it now get config/pronunciation_eleven.yaml on top (Kishshek → كِشِّك, as in the founder's test).
+  Founder the same day: «هلّأ», never «هسّا» (style guide and writer prompt updated).

@@ -140,3 +140,10 @@ def test_eleven_v4_gets_no_break_tags():
     assert "<break" not in sent["text"] and "..." in sent["text"]
     eleven_tts.speak('Hello<break time="0.8s"/>there', "v", "k", {"model_id": "eleven_multilingual_v2"}, http=H())
     assert "<break" in sent["text"]
+
+
+def test_eleven_respells_the_family_name():
+    from pipeline.video import eleven_tts
+    fixes = eleven_tts.eleven_fixes()
+    assert eleven_tts.respell("معكم وسام Kishshek. هلّأ", fixes) == "معكم وسام كِشِّك. هلّأ"
+    assert eleven_tts.respell("Kishsheky", fixes) == "Kishsheky"

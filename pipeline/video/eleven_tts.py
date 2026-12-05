@@ -90,6 +90,23 @@ def publish(files: list[Path], tag: str, repo: str | None = None, run=subprocess
     return {f.name: f"https://github.com/{repo}/releases/download/{tag}/{f.name}" for f in files}
 
 
+def eleven_fixes(path: Path | None = None) -> dict[str, str]:
+    """config/pronunciation_eleven.yaml: what the ElevenLabs voice says instead of a word in the voice text."""
+    import yaml
+    path = path or Path(__file__).resolve().parents[2] / "config" / "pronunciation_eleven.yaml"
+    if not path.exists():
+        return {}
+    return {str(k): str(v) for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()}
+
+
+def respell(text: str, fixes: dict[str, str]) -> str:
+    """Whole-word replacements, longest first."""
+    if not fixes:
+        return text
+    rx = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in sorted(fixes, key=len, reverse=True)) + r")(?![\w-])")
+    return rx.sub(lambda m: fixes[m.group(1)], text)
+
+
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, week: str, key: str | None = None,
                speak_fn=speak, publish_fn=publish, style: dict[str, Any] | None = None) -> Path:
     """Voice every chunk with ElevenLabs and write voice.yaml (chunk id → audio link, duration, words, text_sha)."""
@@ -108,6 +125,8 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     files = []
     from pipeline.video.tts import _previous
     old, kept = _previous(dest), {}
+    fixes = eleven_fixes()
+    chunks = [{**c, "text": respell(c["text"], fixes)} for c in chunks]
     for c in chunks:
         if old.get(text_sha(c["text"], style)):   # unchanged line: keep its audio and face clip (founder 2026-11-29)
             kept[c["id"]] = old[text_sha(c["text"], style)]

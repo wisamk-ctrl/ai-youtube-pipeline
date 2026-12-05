@@ -110,7 +110,7 @@ Language and tone:
   warm, close to the viewer, understood across the Levant and the Gulf. Not Modern Standard Arabic
   and not a newsreader: no إنّ/لقد/سوف, «اللي» not الذي/التي, «هاد/هاي» not هذا/هذه, no audible case
   endings. No Egyptian, Gulf or purely Lebanese words. Short spoken sentences, direct address
-  (أهلاً فيكم، خلّينا نحكي عن…), questions to the viewer, transitions such as «هسّا نروح عالوكلاء».
+  (أهلاً فيكم، خلّينا نحكي عن…), questions to the viewer, transitions such as «هلّأ نروح عالوكلاء».
   No crude slang, no filler. The style guide below sets the vocabulary and spelling.
 - Audience: enterprise leaders, a broad audience curious about AI, and IT people / techies, all at
   once. Say the business stake, keep it plain enough for anyone, and keep it exact enough for an engineer.
@@ -142,7 +142,7 @@ Structure:
   الأوسط وتركيا وأفريقيا.»: the wording of the earlier episodes; founder 2026-11-29) → straight into the first story's facts → after that story's "why it matters",
   ONE sentence on this episode's theme. No second welcome or introduction later, the sign-off included → the remaining segments in the
   plan's order, each opened with
-  a short spoken signpost («خلّينا نبلّش بالموديلات…»، «هسّا نروح عالوكلاء…»، «وبعالم الشرائح…»، «رادار الأسبوع…»)
+  a short spoken signpost («خلّينا نبلّش بالموديلات…»، «هلّأ نروح عالوكلاء…»، «وبعالم الشرائح…»، «رادار الأسبوع…»)
   → quick-fire round (optional) → the bottom line («خلاصة الأسبوع», 45-60 s: the week's three conclusions and the
   questions to watch, no new facts or figures) → outro with a call to subscribe and comment.
 - In every deep story, mark the switch from fact to analysis: one spoken line, with [Visual: title شو يعني؟].
