@@ -1,9 +1,9 @@
-[On-Screen Text: The chips. The cloud. The rules. Whose are they?]
+[On-Screen Text: US + China: more than 90% of global AI data-centre capacity (Tony Blair Institute)]
 
 [Face]
-Gulf states say they want their own AI.
+The US and China control more than ninety per cent of the world's AI data-centre capacity, the Tony Blair Institute says. [Pause]
 [Visual: stock AI chips on a circuit board macro]
-Yet much of the hardware, the cloud and the rules that govern them come from abroad. [Pause]
+So what does a Gulf state own when it says "our own AI"?
 [Visual: generated six glowing layers stacking into a tower, dark blue, slow push-in]
 By the end, you'll know what sovereign AI really means, layer by layer.
 
@@ -26,7 +26,7 @@ NVIDIA, the chipmaker, defines sovereign AI as "a nation's domestic capability t
 
 [On-Screen Text: NVIDIA: "a nation's domestic capability to produce artificial intelligence"]
 
-[Visual: stock traditional Gulf architecture in an old town]
+[Visual: title Protect local languages, values, culture]
 NVIDIA says the goal is to protect local languages, values, culture and history. [Pause]
 [Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
 Jensen Huang, NVIDIA's chief executive, said in a May 2025 statement: "AI, like electricity and internet, is essential infrastructure for every nation."
@@ -85,7 +85,7 @@ And Muhanad Seloom, writing for the Middle East Council on Global Affairs, offer
 If no country can own every layer, why is everyone chasing it?
 
 [Visual: title Four motives]
-Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says these share one underlying worry: dependence.
+Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says these motives point to a deeper concern: dependence.
 
 [Visual: stock huge data center hall aerial]
 The numbers show why.
@@ -134,7 +134,7 @@ Now, how three Gulf states are actually doing it.
 [Visual: stock Abu Dhabi skyline aerial]
 The UAE started early.
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
-In 2017, WAM, the state news agency, reports, it appointed the world's first federal Minister of Artificial Intelligence, His Excellency Omar Sultan Al Olama.
+In 2017, the UAE appointed His Excellency Omar Sultan Al Olama as Minister of State for Artificial Intelligence. WAM, the UAE's state news agency, calls that the first federal AI minister.
 [Visual: stock university campus with students walking]
 It founded the university MBZUAI in 2019.
 [Visual: stock digital government services on a tablet]
@@ -143,10 +143,10 @@ Its national strategy aims to make it a leading AI nation by 2031.
 [Pause]
 
 [Visual: number one and a half billion dollars | Microsoft's investment in G42, April 2024]
-In April 2024, Microsoft invested one and a half billion dollars in G42, Abu Dhabi's AI champion.
+In April 2024, Microsoft invested one and a half billion dollars in G42, the Abu Dhabi AI group.
 [Visual: source d61222f33c]
 G42 agreed to run its AI on Microsoft's Azure cloud.
-[Visual: source e9a54404c9]
+[Visual: title Intergovernmental Assurance Agreement]
 The deal sits under an agreement developed with both the UAE and US governments.
 
 [Pause]
@@ -172,7 +172,7 @@ In 2025, G42 said it expected the first 200 megawatts to go live in 2026. The so
 [Pause]
 
 [Visual: title Falcon, Jais, K2 Think]
-The UAE has also released open-weight Arabic-capable models: Falcon, Jais and K2 Think.
+The UAE has also released open-weight models: the Arabic-focused Falcon and Jais, and K2 Think, a reasoning model.
 [Visual: stock developer downloading AI models on a laptop]
 Open-weight means anyone can download and run them.
 
@@ -259,14 +259,14 @@ UAE government agencies and approved companies can receive advanced chips withou
 The approved companies include eight US firms, among them Microsoft and OpenAI. [Pause]
 [Visual: number 270 days | for G42 and Core42]
 G42 and its subsidiary Core42 got 270 days.
-[Visual: title Become US companies, or reapply]
-After that, they must "become US companies" or reapply.
+[Visual: title Become US companies, or seek an advisory opinion]
+After that, they must "become US companies" or apply for an advisory opinion.
 
 [Pause]
 
 [On-Screen Text: G42 / Core42 approval deadline: 6 April 2027 (under the July 2026 rule)]
 
-[Visual: source 172feccfb8]
+[Visual: title Diffusion Rule rescinded, November 2026]
 Then, in November 2026, a new US rule formally rescinded the Diffusion Rule.
 [Visual: stock network engineers in a data center control room]
 Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms.

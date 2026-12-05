@@ -64,16 +64,16 @@ The ALLaM research paper went public in July 2024.
 
 [Pause]
 
-[On-Screen Text: HUMAIN | launched May 12, 2025]
+[On-Screen Text: HUMAIN | launched 12 May 2025]
 
 [Visual: source 8cb834a0a4]
-Then, on May 12, 2025, Saudi Arabia announced HUMAIN. [Pause]
+Then, on 12 May 2025, Saudi Arabia announced HUMAIN. [Pause]
 [Visual: stock Riyadh business district towers at night]
 It was launched under the Public Investment Fund, or PIF.
 [Visual: generated layered stack of glowing server, cloud and network blocks rising, dark blue]
 The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause]
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
-At launch, Tareq Amin was named chief executive.
+Its chief executive is Tareq Amin.
 
 [Pause]
 
@@ -231,7 +231,7 @@ Nebius, an AI cloud company, signed a preliminary framework for up to 50 megawat
 [Pause]
 
 [Visual: title How to read the numbers]
-Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering 600 planes. It tells you the plan. [Pause]
+Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause]
 [Visual: stock technician installing GPU servers in a rack]
 What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause]
 [Visual: stock customer engineers in a server room]
@@ -242,9 +242,9 @@ Then, how many seats are sold: customers like xAI or Nebius.
 [Visual: source aa9b6ea111]
 Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an overall investment target. [Pause]
 [Visual: source 0747961151]
-On 1 November 2026, Aramco completed its purchase of 49 percent.
-[Visual: number 51 percent | PIF's share of HUMAIN, with Aramco at 49 percent]
-PIF keeps 51 percent, so since then HUMAIN has been majority PIF-owned. [Pause]
+On 1 November 2026, Aramco completed its purchase of 49 per cent.
+[Visual: number 51 per cent | PIF's share of HUMAIN, with Aramco at 49 per cent]
+PIF keeps 51 per cent, so since then HUMAIN has been majority PIF-owned. [Pause]
 [Visual: number about 9.9 billion riyals | Aramco's cash contribution, 2026]
 Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and compute assets.
 
@@ -254,8 +254,8 @@ Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and
 Debt is arriving too.
 [Visual: number 2.5 billion riyals | financing from the National Infrastructure Fund]
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
-[Visual: number at least 20 billion riyals | more financing, per Arab News]
-Arab News, citing Reuters, reported that HUMAIN hired Goldman Sachs to arrange at least 20 billion riyals more. [Pause]
+[Visual: number at least 20 billion riyals | Goldman Sachs mandate, May 2026, per Arab News]
+Earlier, in May 2026, Arab News, citing Reuters, reported that HUMAIN had hired Goldman Sachs to arrange at least 20 billion riyals. [Pause]
 [Visual: photo Tareq Amin | Tareq Amin, CEO of HUMAIN]
 And Fortune says Amin is preparing for a stock market listing, an IPO.
 [Visual: stock stock exchange building exterior]
@@ -327,10 +327,10 @@ In February 2025, Aramco said a 70-billion-parameter version was in service. It 
 Then people. [Pause]
 [Visual: source f3c99b6cc8]
 SDAIA's "One Million Saudis in AI" programme passed one million citizens trained, the Saudi Press Agency reported.
-[Visual: number fifty-two percent | of trainees were women]
-Fifty-two percent were women.
-[Visual: number 50 percent | hiring gap in AI roles]
-Yet Saudi Arabia's human resources minister has said AI roles face a 50 percent hiring gap. [Pause]
+[Visual: number fifty-two per cent | of registrants were women]
+Fifty-two per cent of those who registered were women.
+[Visual: number 50 per cent | hiring gap in AI roles]
+Yet Saudi Arabia's human resources minister has said AI roles face a 50 per cent hiring gap. [Pause]
 [Visual: stock job interview in a modern office]
 Training at scale and hiring experts are not the same problem.
 
@@ -375,7 +375,7 @@ Three things to remember.
 [Visual: title 1. From strategy to company]
 One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company.
 [Visual: stock Riyadh skyline at night]
-Since November 2026, it's majority PIF-owned, with Aramco holding 49 percent.
+Since November 2026, it's majority PIF-owned, with Aramco holding 49 per cent.
 
 [Pause]
 

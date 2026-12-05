@@ -105,7 +105,7 @@
     "source": "US Office of Management and Budget",
     "source_type": "rss",
     "title": "OMB Memorandum M-25-22: Driving Efficient Acquisition of Artificial Intelligence in Government",
-    "summary": "[research id 01-questions-for-ai-vendors-07] Dated April 3, 2025; it rescinds and replaces M-24-18 and applies to contracts from solicitations issued 180 days after issuance. Agencies must ensure contracts 'permanently prohibit the use of non-public inputted agency data and outputted results to further train publicly or commercially available AI algorithms ... absent explicit agency consent'. Solicitations should reduce vendor lock-in through 'knowledge transfer, clear data and model portability practices, clear licensing terms, and pricing transparency'. For testing, agencies 'must use data they have defined' that 'should not be accessible to the vendor', and contracts 'must not prohibit agencies from internally disclosing how the vendor conducts testing or the results'. Agencies are encouraged to require vendors to meet performance standards before a new version or 'roll-back to a previous version', and to consider notice 'prior to the integration of new AI enhancements'. A footnote lists transparent pricing practices such as avoiding 'minimum spend requirements' and offering 'uniform and publicly available prices'. At closeout, agencies agree on 'format and usability of any data'. It also asks agencies to consider requiring disclosure of AI a vendor uses in contract performance.",
+    "summary": "[research id 01-questions-for-ai-vendors-07] Dated April 3, 2025; it rescinds and replaces M-24-18 and applies to contracts from solicitations issued 180 days after issuance. Agencies must ensure contracts 'permanently prohibit the use of non-public inputted agency data and outputted results to further train publicly or commercially available AI algorithms ... absent explicit agency consent'. Solicitations should reduce vendor lock-in through 'knowledge transfer, clear data and model portability practices, clear licensing terms, and pricing transparency'. For testing, agencies 'must use data they have defined' that 'should not be accessible to the vendor', and contracts 'must not prohibit agencies from internally disclosing how the vendor conducts testing or the results'. Agencies are encouraged to require vendors to meet performance standards before a new version or 'roll-back to a previous version', and to consider notice 'prior to the integration of new AI enhancements'. A footnote lists transparent pricing practices such as avoiding 'minimum spend requirements' and offering 'uniform and publicly available prices'. At closeout, agencies agree on 'format and usability of any data'. It also asks agencies to consider requiring disclosure of AI a vendor uses in contract performance. Text (fetched 2026-12-05): \"The data used when conducting independent evaluations should not be accessible to the vendor, and should be as similar as possible to the data used when the system is deployed\".",
     "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf",
     "published": "2025-04-03T00:00:00+00:00",
     "author": "",
@@ -309,7 +309,7 @@
     "source": "OpenAI Help Center",
     "source_type": "rss",
     "title": "Data residency and inference residency for ChatGPT",
-    "summary": "[research id 01-questions-for-ai-vendors-19] OpenAI separates 'Data residency (storage at rest)' from 'Inference residency (GPU execution)'. Data residency for ChatGPT Enterprise/Edu is listed for Australia, Canada, Europe (EEA + Switzerland), India, Japan, Singapore, South Korea, United Arab Emirates, United Kingdom and United States. Inference residency is listed for Europe, United States and United Arab Emirates, with UAE limitations (for example, workspace agents are not available). Data that may sit outside the region includes external integrations, 'Workspace metadata', 'Billing information' and 'User logins'. Asked 'Does inference residency guarantee that all processing stays in-region?', OpenAI answers 'No.' Data residency is 'included at no additional cost' for Enterprise and Education plans. Page undated; fetched 2026-11-30.",
+    "summary": "[research id 01-questions-for-ai-vendors-19] OpenAI separates 'Data residency (storage at rest)' from 'Inference residency (GPU execution)'. Data residency for ChatGPT Enterprise/Edu is listed for Australia, Canada, Europe (EEA + Switzerland), India, Japan, Singapore, South Korea, United Arab Emirates, United Kingdom and United States. Inference residency is listed for Europe, United States and United Arab Emirates, with UAE limitations (for example, workspace agents are not available). Data that may sit outside the region includes external integrations, 'Workspace metadata', 'Billing information' and 'User logins'. Asked 'Does inference residency guarantee that all processing stays in-region?', OpenAI answers 'No.' Data residency is 'included at no additional cost' for Enterprise and Education plans. Page undated; fetched 2026-11-30. Page text (fetched 2026-12-05): \"If OpenAI releases any new features or modalities, they will not be data residency eligible unless explicitly identified as supported in this article.\" Also: \"Workspace agents are not available in workspaces configured for UAE inference residency.\"",
     "url": "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt",
     "published": "2026-01-01T00:00:00+00:00",
     "author": "",
@@ -423,5 +423,22 @@
     "region": "gulf",
     "entities": [],
     "id": "aa4fef0b16"
+  },
+  {
+    "source": "Microsoft 365 Blog",
+    "source_type": "rss",
+    "title": "Microsoft offers in-country data processing to 15 countries to strengthen sovereign controls for Microsoft 365 Copilot",
+    "summary": "Microsoft's original November 2025 text said that in 2026 it would expand in-country processing to customers in eleven more countries including the UAE. An editor's note dated April 3, 2026 says local data inferencing for Copilot interactions in Microsoft 365 Copilot is expected in the United Arab Emirates, United Kingdom and the United States by the end of 2026, and that Microsoft is refining its timeline and scope. Fetched 2026-12-05; no launch confirmation found.",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/",
+    "published": "2025-11-04T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "ad111209fe"
   }
 ]

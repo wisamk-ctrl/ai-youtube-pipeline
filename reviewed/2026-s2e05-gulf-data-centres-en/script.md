@@ -58,7 +58,7 @@ One more idea: distance. Latency is the delay as data travels between a user and
 [Visual: stock programmer watching code run on several monitors]
 The property firm JLL says AI training, the process of teaching a model, does not need low latency.
 [Visual: stock data center buildings in a remote desert area]
-Training sites of 100 megawatts and above "follow available power."
+Training sites of 100 megawatts and above follow available power.
 [Visual: stock busy city center traffic at night]
 Work that needs fast answers stays near major cities. [Pause]
 
@@ -88,7 +88,7 @@ OpenAI describes the project as a 1-gigawatt cluster, a group of AI computing bu
 [Visual: number 5 gigawatts | UAE–U.S. AI Campus]
 That cluster sits inside a much bigger plan, the 5-gigawatt UAE–U.S. AI Campus.
 [Visual: generated vast campus of data center halls in the desert at dusk, slow aerial dolly]
-G42, the Abu Dhabi technology group, says the campus covers about 10 square miles.
+G42, the Abu Dhabi technology group, said in 2025 that the campus covers about 10 square miles.
 [Visual: stock solar panel farm in the desert]
 It says the campus will be powered by nuclear, solar and natural gas. [Pause]
 
@@ -191,7 +191,7 @@ The global clouds are arriving too. A cloud region is a cluster of data centres 
 [Visual: source 16da9041dc]
 In August 2026, AWS said its first Saudi region was on track for December 2026.
 [Visual: source 2e3409a71d]
-Microsoft said in August 2026 that its Saudi Arabia East region would open in November. [Pause]
+Microsoft said in August 2026 that its Saudi Arabia East region would open in November. As of early December, we found no official confirmation that either region has opened. [Pause]
 
 [Visual: source f6d98e8d20]
 Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an AI data centre of up to 400 megawatts in Salalah. [Pause]
@@ -245,7 +245,7 @@ To understand the damage, you need one term. An availability zone is a separate 
 [Visual: stock backup storage drives in a rack]
 Clouds spread copies across zones, so losing one should not lose your data. [Pause]
 
-[Visual: source a245cf65a8]
+[Visual: title AWS statement, September 2026]
 In September 2026, AWS said it could not restore data held only in one UAE zone.
 [Visual: stock dark server room with equipment switched off]
 In Bahrain, AWS said the damage exceeded what its services spread across several zones are designed to withstand. [Pause]
@@ -257,7 +257,7 @@ So what does all this mean if you run a business here?
 
 [Visual: stock secure server room with locked cabinets]
 Local cloud regions bring two promises.
-[Visual: stock data stored on servers inside a country, network cables close-up]
+[Visual: stock server racks inside a data center, network cables close-up]
 Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause]
 [Visual: number 3 availability zones | Microsoft's Saudi Arabia East region]
 Microsoft said the region would have three availability zones.

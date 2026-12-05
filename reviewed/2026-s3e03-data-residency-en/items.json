@@ -479,7 +479,7 @@
     "source": "Arab News",
     "source_type": "rss",
     "title": "Saudi Arabia hosts first regional deployment of OpenAI models through HUMAIN-Groq partnership",
-    "summary": "[research id 03-data-residency-29] Arab News reports that Saudi Arabia has become the first country in the region to host OpenAI's newly released publicly available models (gpt-oss-120B and gpt-oss-20B) through a deployment announced by HUMAIN and Groq, running on Groq infrastructure in HUMAIN's data centres. It describes the infrastructure as sovereign, with data handling complying with Saudi regulations, and says the deployment lets Saudi developers, researchers and enterprises use the models under national data regulations. The companies did not disclose commercial terms or usage projections. 'First in the region' is the outlet's claim, not used on air. Checked via search-result text on 2026-11-30; the page could not be fetched from this session.",
+    "summary": "[research id 03-data-residency-29] Arab News reports that Saudi Arabia has become the first country in the region to host OpenAI's newly released publicly available models (gpt-oss-120B and gpt-oss-20B) through a deployment announced by HUMAIN and Groq, running on Groq infrastructure in HUMAIN's data centres. It describes the infrastructure as sovereign, with data handling complying with Saudi regulations, and says the deployment lets Saudi developers, researchers and enterprises use the models under national data regulations. The companies did not disclose commercial terms or usage projections. 'First in the region' is the outlet's claim, not used on air. Checked via search-result text on 2026-11-30; the page could not be fetched from this session. Page fetched 2026-12-05 (dated August 7, 2025): the gpt-oss-120B and gpt-oss-20B models \"are operated on Groq's high-speed inference infrastructure located within HUMAIN's sovereign data centers in the Kingdom\". It calls HUMAIN a company backed by the Public Investment Fund, established by PIF; it gives no ownership percentage.",
     "url": "https://www.arabnews.com/node/2610991",
     "published": "2025-08-07T00:00:00+00:00",
     "author": "",
@@ -576,5 +576,39 @@
     "region": "gulf",
     "entities": [],
     "id": "e511334f4a"
+  },
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "UAE Central Bank and Core42 to develop sovereign financial cloud infrastructure",
+    "summary": "The National reports (25 February 2026) that the UAE Central Bank and 'Abu Dhabi-based artificial intelligence company Core42' will build a sovereign financial cloud services infrastructure. Fetched 2026-12-05. A Zawya copy of the CBUAE/WAM release (fetched 2026-12-05, no date shown) confirms the partnership with Core42, a G42 company, for licensed financial institutions and gives no go-live date.",
+    "url": "https://www.thenationalnews.com/business/banking/2026/02/25/uae-central-bank-and-core42-to-develop-sovereign-financial-cloud-infrastructure/",
+    "published": "2026-02-25T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "264be67d7d"
+  },
+  {
+    "source": "Microsoft 365 Blog",
+    "source_type": "rss",
+    "title": "Microsoft offers in-country data processing to 15 countries to strengthen sovereign controls for Microsoft 365 Copilot",
+    "summary": "Microsoft's original November 2025 text said that in 2026 it would expand in-country processing to customers in eleven more countries including the UAE. An editor's note dated April 3, 2026 says local data inferencing for Copilot interactions in Microsoft 365 Copilot is expected in the United Arab Emirates, United Kingdom and the United States by the end of 2026, and that Microsoft is refining its timeline and scope. Fetched 2026-12-05; no launch confirmation found.",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/",
+    "published": "2025-11-04T00:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "ad111209fe"
   }
 ]

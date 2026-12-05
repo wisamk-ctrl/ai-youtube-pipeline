@@ -7,7 +7,7 @@ Which one depends on which side of a free-zone line your company sits.
 
 [Pause]
 
-[Visual: stock legal documents and a laptop on a desk, close-up]
+[Visual: stock hands spreading a large map of the Gulf countries across a table]
 By the end, you'll have a clear map of the Gulf's AI and data rules.
 
 [Face]
@@ -31,7 +31,7 @@ First, why there is no single "Gulf AI law." [Pause] Start with one country.
 
 [On-Screen Text: UAE: federal (onshore), DIFC, ADGM]
 
-[Visual: stock law firm meeting room with lawyers talking]
+[Visual: title UAE and Saudi Arabia: four data protection regimes]
 The law firm Stephenson Harwood counts four data protection regimes across the UAE and Saudi Arabia.
 [Visual: number 3 | Data protection regimes in the UAE alone]
 Three are in the UAE alone. [Pause]
@@ -87,9 +87,9 @@ Four regimes, three answers.
 
 [Pause]
 
-[Visual: stock judge's gavel on a wooden desk]
+[Visual: title Binding law versus soft law]
 Now the most important split for AI. [Pause] Data protection laws are binding.
-[Visual: stock printed guidelines booklet on an office desk]
+[Visual: stock printed ethics guidelines pamphlet held in one hand]
 The AI ethics documents we look at here are mostly voluntary, often called "soft law."
 
 [On-Screen Text: Binding laws vs voluntary guidance]
@@ -125,18 +125,18 @@ The official portal says it was issued in September 2021 and took effect in Janu
 
 [Visual: stock thick binder of regulations on a desk]
 But a law like this needs Executive Regulations.
-[Visual: stock person reading detailed rules in a printed document]
+[Visual: stock hand tracing lines of text in a thick printed manual]
 Those are the detailed rules on how it works in practice.
 
 [Pause]
 
 [Visual: title Executive Regulations: not yet published]
-As of late November 2026, they had not been published on the official legislation portal. [Pause]
-[Visual: stock lawyers discussing a document in an office]
+As of 26 November 2026, they had not been published on the official legislation portal. [Pause]
+[Visual: stock law firm partner reading a legal alert on a tablet]
 The law firm ABS Partners also says they are "yet to be issued."
 
 [Visual: stock government cabinet meeting room with empty chairs]
-Penalty amounts come separately. The law leaves them to a Cabinet decision, and as of November 2026 our sources show none published.
+Penalty amounts come separately. The law leaves them to a Cabinet decision, and as of 26 November 2026 our sources show none published.
 
 [Pause]
 
@@ -177,14 +177,14 @@ In June 2026, the UAE approved a new Artificial Intelligence and Data Authority.
 [Visual: stock officials meeting in a government conference room]
 The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
-[Visual: stock office staff moving to a new government workplace]
+[Visual: title Takes over from three bodies]
 It takes over functions from three bodies, including the UAE Data Office.
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
-His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it.
+His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, was appointed to chair it.
 
 [Pause]
 
-[Visual: stock policy documents on a desk, close-up]
+[Visual: stock government staff drafting a policy paper on a laptop]
 Its mandate includes proposing policies and laws, and setting standards for data and AI.
 
 [Pause]
@@ -198,7 +198,7 @@ It has twelve principles, including safety, algorithmic bias, privacy and human 
 
 [Visual: number 8 principles | UAE AI Office ethics guidelines, 2022]
 The UAE AI Office's 2022 ethics guidelines set eight principles.
-[Visual: stock printed guidelines on a meeting table]
+[Visual: stock open guidelines folder on a conference table]
 They say plainly: "The guidelines are non-binding."
 
 [Pause]
@@ -268,10 +268,8 @@ Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
 
 [On-Screen Text: ADGM fine ceiling: USD 28 million]
 
-[Visual: title Two published enforcement actions]
-The same firm counts two published enforcement actions so far. [Pause]
 [Visual: number 20,000 dollars | ADGM fine, May 2024]
-One was a 20,000-dollar fine in May 2024.
+The same firm counts one published fine so far: 20,000 dollars, in May 2024.
 
 [Pause]
 
@@ -325,7 +323,7 @@ Now Saudi Arabia, where enforcement is already under way.
 The Saudi PDPL took effect in September 2023.
 [Visual: stock business team working on compliance in an office]
 Businesses generally had until September 2024 to comply.
-[Visual: source 00e2a01e03]
+[Visual: title Regulator: SDAIA]
 The regulator is SDAIA, the Saudi Data and AI Authority. [Pause]
 [Visual: stock international business offices with computers]
 The law also reaches companies abroad that process data of people living in the Kingdom of Saudi Arabia.
@@ -414,7 +412,7 @@ They should keep an inventory of every model, with its purpose and risk rating.
 [Pause]
 
 [Visual: stock data scientist testing a model on a laptop]
-Models should be bias-tested, meaning checked for unfair outcomes, at least once a year, or whenever a model is materially changed. [Pause]
+Models should be bias-tested, meaning checked for unfair outcomes, once a year, or whenever a model is materially changed. [Pause]
 [Visual: stock bank customer reading a letter at home]
 The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
 
@@ -439,14 +437,14 @@ Can the bank switch it off? Where is the bias test? What is the model's risk rat
 [On-Screen Text: Wissam's view]
 
 [Visual: stock professional working at a laptop by a window]
-What follows is my personal view. It is not legal advice.
+This next part is my personal view, and nothing in it is legal advice.
 
 [Visual: stock salesman presenting software to bankers in a meeting]
 I sold software to banks in this region for many years, and I noticed one pattern. [Pause]
 [Visual: stock bank headquarters tower in Dubai]
 Banks are where rules get rehearsed.
-[Visual: stock person reading a regulatory guidance document]
-If you want a sense of where AI governance may go next, the central bank notes are a good place to start.
+[Visual: stock bank compliance officer reading a guidance note at a window desk]
+If you want a sense of where AI governance may go next, the UAE central bank's guidance note is a good place to start.
 
 [Pause]
 
@@ -459,10 +457,8 @@ Explanations in Arabic and English. I think those are sensible habits for any se
 
 [Pause]
 
-[Visual: stock businessman thinking at his desk]
-My second view is about patience. I wouldn't wait for every detail.
-[Visual: stock client consulting a lawyer in an office]
-The law's text is published, and a lawyer can tell you what applies to you today. [Pause]
+[Visual: title The law's text is published]
+The law's text is already published, so the duties are not a mystery. [Pause]
 [Visual: stock officials discussing a draft policy at a round table]
 And I like the direction. Regulators here publish, consult and update.
 [Visual: stock IT manager reviewing where company servers are located]
@@ -481,7 +477,7 @@ One: there is no single Gulf AI law.
 Several data regimes apply, and in the UAE, where your company sits decides which one.
 
 [Visual: title Regulation 10 and the banks]
-Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the central banks' guidance for banks.
+Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the UAE central bank's guidance note for banks.
 [Visual: stock voluntary code of conduct booklet on a desk]
 The ethics documents are mostly voluntary.
 

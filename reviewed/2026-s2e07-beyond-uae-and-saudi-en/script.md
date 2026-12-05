@@ -1,9 +1,7 @@
 [Face]
-Egypt has launched its own Arabic model.
-[Visual: stock Istanbul skyline at dusk]
-Türkiye wants a gigawatt of AI capacity.
-[Visual: stock Amman Jordan city view]
-Jordan publishes how many of its 68 AI projects are done. [Pause]
+Jordan has 68 AI projects, and it publishes how many are done: 42. [Pause]
+[Visual: title Beyond the UAE and Saudi Arabia]
+So who else, beyond the UAE and Saudi Arabia, can show results?
 [Visual: stock digital globe with network connections over the Middle East]
 By the end, you'll know what each of them is betting on, and which can show results.
 
@@ -31,7 +29,7 @@ The ministry called it the first strategy of its kind written jointly by a gover
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
 [Visual: number 9 billion riyals | Qatar digital incentive package, May 2024]
-In May 2024, Qatar's communications minister pointed to a nine-billion-riyal digital incentive package. [Pause]
+In May 2024, Qatar's communications minister, Mohammed bin Ali Al Mannai, pointed to a nine-billion-riyal digital incentive package. [Pause]
 [Visual: stock startup founders working in a modern office]
 He also cited a billion-dollar fund for regional entrepreneurs.
 
@@ -49,7 +47,7 @@ We met it in the sovereign AI episode.
 [Visual: stock aerial view of a data center campus]
 It covers Qatar and some international markets. [Pause]
 [Visual: stock data center server hall under construction]
-Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East.
+Brookfield's chief executive, Bruce Flatt, called it the firm's first AI infrastructure investment in the Middle East.
 
 [Pause]
 
@@ -87,7 +85,7 @@ The other, with 9 billion, was built on Gemma, Google's open model.
 [Visual: number 27 billion parameters | Fanar 2.0, December 2025]
 QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters.
 [Visual: stock AI researcher training a model on GPU servers]
-In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later.
+In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later. As of early December, Fanar's own website lists Fanar 3.0 as in progress, with some parts already live.
 
 [Pause]
 
@@ -221,7 +219,7 @@ The 2030 targets include more than 30,000 trained AI specialists.
 [On-Screen Text: Microsoft pledge: train and certify 100,000 people in AI in Egypt]
 
 [Visual: stock students learning programming in a computer classroom]
-At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause]
+Alongside the strategy, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause]
 [Visual: number 42.7 billion dollars | Egypt's AI-related value target by 2030]
 Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030.
 
@@ -332,7 +330,7 @@ It drew on 1,792 volunteers.
 [Visual: number 7.4 billion parameters | Kumru, from VNGRS]
 Kumru, from the startup VNGRS, has 7.4 billion parameters.
 [Visual: stock consumer graphics card being installed in a PC]
-It runs on a consumer graphics card with 16 gigabytes of memory.
+VNGRS says it runs on a consumer graphics card with 16 gigabytes of memory.
 [Visual: stock on-premises server room inside a bank office]
 That suits regulated sectors that need AI on their own premises.
 
@@ -343,8 +341,8 @@ HAVELSAN, a Turkish defence-technology company, has a platform called MAIN.
 [Visual: number 9 billion parameters | Turkish-focused model in HAVELSAN's MAIN]
 It contains a 9-billion-parameter Turkish-focused model.
 [Visual: stock software developers testing a new AI model]
-And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers. [Pause]
-[Visual: stock Ankara data center construction site]
+And in November 2026, the minister said a first version of BİLGE, a home-grown Turkish model, would soon open to developers. As of early December, we found no official confirmation that it has opened. [Pause]
+[Visual: title Ankara data centres: due 2028]
 And Turkcell and Google Cloud data centres in Ankara are expected to be fully operational by 2028.
 
 [Pause]
@@ -395,7 +393,7 @@ Capital: Qatar and Kuwait use wealth funds to buy into computing power.
 [Visual: stock policy papers signed on a government desk]
 Rules: Bahrain writes policy first.
 [Visual: stock Arabic language AI model on a computer screen]
-National models: Qatar, Egypt, Oman, Türkiye and Morocco.
+National models, built or planned: Qatar, Egypt, Oman, Türkiye and Morocco.
 [Visual: stock classroom of adults learning AI skills on laptops]
 Skills at scale: Egypt, Türkiye and Morocco.
 [Visual: stock project manager presenting progress to a team]
