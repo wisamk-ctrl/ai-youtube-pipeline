@@ -275,7 +275,7 @@ It counted 2.6 gigawatts in development and 13.8 gigawatts planned. [Pause]
 [Visual: stock cranes building a large industrial facility]
 JLL still points to a quadrupling by 2030.
 [Visual: stock idle construction site with cranes standing still]
-It says conflict "stalled major completions," but schemes are "deferred rather than dropped."
+JLL says some major completions have stalled, but schemes are "deferred rather than dropped."
 
 [Pause]
 

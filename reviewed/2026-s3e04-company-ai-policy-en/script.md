@@ -1,6 +1,6 @@
 [Face]
 Two in three office workers at big companies say they have used AI tools they believed weren't allowed. [Pause]
-That is from a 2026 survey in four countries for PagerDuty, a technology vendor. Dubai's own government survey points the same way.
+That is from a 2026 survey in four countries for PagerDuty, a technology vendor.
 [Visual: title The 10 building blocks of an AI policy]
 By the end, you'll know the ten building blocks of an AI policy.
 

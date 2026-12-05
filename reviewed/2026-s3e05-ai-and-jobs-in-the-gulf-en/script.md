@@ -449,4 +449,4 @@ Or will high adoption and mass skilling change the story?
 [Pause 2s]
 
 [Face]
-In the next episode, we start the AI Explained series: the terms behind the headlines, the words you keep hearing, explained plainly. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.
+That closes AI for Decision-Makers. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.
