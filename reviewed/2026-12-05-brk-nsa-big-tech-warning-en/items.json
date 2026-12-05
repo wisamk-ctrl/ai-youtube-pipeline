@@ -1,0 +1,22 @@
+[
+  {
+    "source": "Riviera Maritime Media",
+    "source_type": "rss",
+    "title": "Security upgrades critical to prevent AI intrusions",
+    "summary": "The US National Security Agency has warned that cybersecurity, and particularly encryption, needs to be hardened quickly to prevent AI-powered threats gaining access to sensitive information Warnings from the US National Security Agency (NSA) and at least eight major technology providers say that AI-driven online threats can overcome existing security measures. The NSA’s warnings prompted Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle to publish a joint statement urging organisations worldwide to update their cybersecurity rapidly. Neither the NSA nor the eight technology companies specified their findings, but they have warned organisations of the potential consequences of these undisclosed discoveries, saying they are concerned that advances in AI could accelerate the discovery of weaknesses in existing encryption. The NSA’s warning suggested that companies and organisations that are worried about these new AI-driven risks should transition to post-quantum cryptography (PQC) security, new encryption methods designed to withstand attacks from quantum computers. “Delaying modernisation exposes sensitive information, increases costs, and disrupts critical mission systems,” the NSA said. The UK’s National Cyber Security Centre (NCSC) also advised organisations with high-value data and critical systems to upgrade their cybersecurity to PQC. The data protection organisation DPO Centre in Liverpool, UK, also said that PQC migration should be accelerated to prevent AI incursions. Non-PQC software installed today could be used for another five to 10 years but would need ongoing upgrading and renewing to combat evolving AI threats, according to DPO. If cryptographic protections cannot be upgraded, organisations could face costly and disruptive replacements further down the line, the group said. The NCSC’s recommended migration timelines remain unchanged, with discovery and initial planning by 2028, priority migrations by 2031, and completion by 2035. But these milestones should not be mistaken for dates to start taking action, said DPO Centre lead on technology and security, Shane Gohil. “Where upgrades cannot be delivered for several years, it is important to understand the risks of waiting and how these can be managed in the meantime.” he said. Shipping has been struck by cyber attacks that have become more advanced over recent months and was impacted by the November outage of various Microsoft applications. Denmark’s AP…",
+    "url": "https://www.rivieramm.com/news-content-hub/companies-authorities-must-upgrade-security-to-stop-ai-intrusions-say-us-agency-major-tech-firms-90783",
+    "published": "2026-12-05T02:20:10+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "7770c9ccec"
+  }
+]
