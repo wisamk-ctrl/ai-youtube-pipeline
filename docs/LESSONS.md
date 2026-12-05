@@ -1080,3 +1080,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   announcement (`linkedin_post_en`), which publishing requires; write it with the script, not at `publish`;
   (2) one dropped connection while downloading a voice chunk killed the run. `common.download` now retries
   with a back-off (`tests/test_video_common_download.py`).
+- W49-en uploaded unlisted but was never queued to go public: in the render container `git config` failed with
+  "not in a git directory", so the "Save the release queue" step stopped before committing data/releases.json.
+  Queued by hand (`scripts/release.py add 2026-W49-en pipmEIIUo1Y 2026-12-06T13:00:00Z`); the two save steps
+  now trust the checkout (`safe.directory`). After every publish, check data/releases.json holds the week.
