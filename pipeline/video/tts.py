@@ -154,6 +154,47 @@ def _previous(dest: Path) -> dict[str, dict[str, Any]]:
             if isinstance(v, dict) and v.get("text_sha") and v.get("audio")}
 
 
+def _arabic_setup(cfg: dict[str, Any], en: bool) -> dict[str, Any] | None:
+    """The ElevenLabs settings for Arabic names in English speech, or None when off or without a key."""
+    e = cfg.get("video", {}).get("elevenlabs") or {}
+    if not en or not e.get("arabic_names"):
+        return None
+    key, vid = os.environ.get("ELEVENLABS_API_KEY", ""), str(e.get("names_voice_id") or "")
+    if not key or not vid:
+        log.warning("Arabic names: no ELEVENLABS_API_KEY or names_voice_id, HeyGen says them with the pronunciation file")
+        return None
+    from pipeline.video import arabic_names
+    return {"key": key, "voice": vid, "model": str(e.get("names_model") or "eleven_v4"),
+            "names": arabic_names.table(), "settings": e}
+
+
+def _arabic_split(text: str, ar: dict[str, Any] | None) -> list[tuple[str, str]]:
+    if not ar:
+        return [("en", text)]
+    from pipeline.video import arabic_names
+    return arabic_names.split(text, ar["names"])
+
+
+def _arabic_sig(pieces: list[tuple[str, str]], ar: dict[str, Any] | None) -> str:
+    if not ar:
+        return ""
+    from pipeline.video import arabic_names
+    return arabic_names.signature(pieces, ar["voice"], ar["model"])
+
+
+def _arabic_voice(pieces, ar, dest: Path, cid: str, sha: str, heygen_fn) -> tuple[str, float]:
+    """One chunk voiced in pieces and joined; the joined MP3 goes on the week's voice-<week> release."""
+    from pipeline.video import arabic_names, eleven_tts
+    s = dict(ar["settings"], model_id=ar["model"])
+    work = dest.parent / "arabic_names" / f"{cid}-{sha[:8]}"
+    mp3, secs = arabic_names.splice(pieces, work, heygen_fn,
+                                    lambda t: eleven_tts.speak(t, ar["voice"], ar["key"], s)[0])
+    final = work.parent / f"{dest.parent.name}-{cid}-{sha[:8]}.mp3"
+    final.write_bytes(mp3.read_bytes())
+    url = eleven_tts.publish([final], f"voice-{dest.parent.name}")[final.name]
+    return url, secs
+
+
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
                speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None) -> Path:
     """Voice every chunk of the pack and write voice.yaml (chunk id → audio link). A face chunk is voiced
@@ -171,17 +212,29 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     model = str(h.get("tts_model", "heygen-voice-1"))
     out: dict[str, Any] = {}
     old = _previous(dest)
+    ar = _arabic_setup(cfg, en)   # founder 2026-12-05: Arabic names in the trained ElevenLabs voice, the rest HeyGen
     for c in chunks:
         extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
+        pieces = _arabic_split(c["text"], ar)
+        sig = _arabic_sig(pieces, ar)
         said = pronounced(c["text"]) if en else c["text"]
-        kept = old.get(text_sha(said, style))
+        sha = text_sha(said + sig, style)
+        kept = old.get(sha)
         if kept:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29: re-render only what changed)
             out[c["id"]] = kept
             log.info("Kept %s: unchanged", c["id"])
             continue
-        url, secs = speak_fn(styled(said, style, last=c is chunks[-1]), voice, "en" if en else "ar", key, model, **extra)
-        log.info("Voiced %s: %.1f s", c["id"], secs)
-        out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": text_sha(said, style)}
+        last = c is chunks[-1]
+        if sig:
+            url, secs = _arabic_voice(pieces, ar, dest, c["id"], sha,
+                                      lambda t: speak_fn(styled(pronounced(t), style, last=last), voice, "en", key,
+                                                         model, **extra)[0])
+            log.info("Voiced %s: %.1f s, with %d Arabic name(s) from ElevenLabs", c["id"], secs,
+                     sum(k == "ar" for k, _ in pieces))
+        else:
+            url, secs = speak_fn(styled(said, style, last=last), voice, "en" if en else "ar", key, model, **extra)
+            log.info("Voiced %s: %.1f s", c["id"], secs)
+        out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha}
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("# Voiced automatically through the HeyGen API (pipeline/video/tts.py).\n"
                     + yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")
