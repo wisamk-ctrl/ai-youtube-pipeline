@@ -1,7 +1,12 @@
+import shutil
 import subprocess
 from pathlib import Path
 
 from pipeline.video import arabic_names, tts
+
+import pytest
+
+needs_ffmpeg = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")   # the bare tests run has none (tests.yml)
 
 NAMES = {"Abu Dhabi": "أبوظبي", "Mohammad Al Gergawi": "محمد القرقاوي", "Dubai": "دبي"}
 
@@ -34,6 +39,7 @@ def _tone(path: Path, secs: float) -> None:
                     str(path)], check=True)
 
 
+@needs_ffmpeg
 def test_splice_joins_heygen_and_elevenlabs_pieces(tmp_path: Path):
     src = tmp_path / "src"
     src.mkdir()
@@ -103,6 +109,7 @@ def test_context_and_name_span():
     assert arabic_names.name_span(words[:3], "start right here in", "أبوظبي") is None
 
 
+@needs_ffmpeg
 def test_a_loud_piece_is_levelled_to_its_neighbours(tmp_path: Path):
     loud, quiet = tmp_path / "loud.wav", tmp_path / "quiet.wav"
     for f, vol in ((loud, 3.0), (quiet, 0.6)):   # about 14 dB apart, within the 12 dB each way it may move
