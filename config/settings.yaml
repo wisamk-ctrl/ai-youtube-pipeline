@@ -322,6 +322,11 @@ video:
     # Face clips without a chat session (pipeline/video/faces.py, founder 2026-11-23). They are paid from the API's
     # prepaid USD wallet, apart from the plan credits. Only when a week has no reviewed/<week>/voice.yaml.
     auto_faces: true
+    # New 4K landscape photo looks in HeyGen, not used yet (noted 2026-12-05, founder: use them for the evergreen
+    # explainers and next week's episode; test one short clip first): "Anchor – eye level smile" b2923e6e81760dab39d01e7f8977ce5a,
+    # "Anchor – excited smile" 1-4 (2d233e1c9899ecd609f79d63aa8190fa, 0ac39389866240d8279e9a4bac9120ed,
+    # 3bdb060f2aa6a147f690606e4af2e6ac, a16ab49288bd4571f27695b25664f1d8), "Anchor – navy blazer, white tee" centre
+    # 32f56616bf9c98ea9ca66992bda0c75d and front 8487160eafbb24ccd792c7e37014ed18.
     face_image: assets/brand/presenter/look_d_navy_blazer_rest_v4.png   # look D v3 with natural lip colour (founder 2026-11-24: lips looked dry and faint)
     face_engine: heygen-avatar-6   # founder 2026-11-23, after the side-by-side test (docs/LESSONS.md). Remove the line to go back to Avatar IV (then about $0.04 a second)
     face_usd_per_second: 0.10   # measured 2026-11-23 on Avatar 6: $0.70 for 7.84 s and $0.90 for 9.2 s, so $0.089 to $0.098 a second. Kept a little high so the wallet guard errs on the safe side

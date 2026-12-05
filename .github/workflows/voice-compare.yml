@@ -6,6 +6,14 @@ on:
       text:
         description: "Text file in the repo"
         default: lab/ar_mix_w45_part1.txt
+      mode:
+        description: "compare (HeyGen against ElevenLabs on one text) or eleven_test (the trained ElevenLabs voice on lab/eleven_test/*.txt, two models)"
+        type: choice
+        options: [compare, eleven_test]
+        default: compare
+      voice_id:
+        description: "eleven_test: the ElevenLabs voice to use (empty: the newest professional voice on the account)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -24,7 +32,12 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/voice_compare.py "${{ inputs.text }}" out/lab/compare
+        run: |
+          if [ "${{ inputs.mode }}" = eleven_test ]; then
+            python scripts/eleven_voice_test.py lab/eleven_test out/lab/compare "${{ inputs.voice_id }}"
+          else
+            python scripts/voice_compare.py "${{ inputs.text }}" out/lab/compare
+          fi
       - name: Push to the previews branch
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
