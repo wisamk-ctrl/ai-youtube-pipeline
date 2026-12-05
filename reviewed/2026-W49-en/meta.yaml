@@ -1,0 +1,12 @@
+# W49-en: hashtags and tags from the plan (founder's lineup, 2026-12-04).
+hashtags: ["#UAE", "#AIAgents"]
+tags: [UAE, AI agents, agentic AI, FedAI, Claude, AWS, Nvidia, GITEX]
+
+# Announcement for LinkedIn and the Facebook Page. It goes out when the episode turns public (Sunday 17:00 Gulf);
+# drafted 2026-12-05 for the founder to read before then.
+linkedin_post_en: |-
+  New episode of AI This Week: the UAE is training 80,000 federal employees to work with AI agents, with a goal of 50 per cent of federal operations and services on AI agents within two years. What will it take? Plus Claude running inside customers' own data centres, Nvidia's chief under oath in the Senate, what Amazon's Ergo price of 1 dollar per million tokens really means, and why GITEX matters for the region.
+
+  Full episode on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.
