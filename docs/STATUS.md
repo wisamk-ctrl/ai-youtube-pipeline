@@ -398,6 +398,19 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   (`visuals.stock.broader_search`); no "not my employer's" line (the host is not employed); no royal names unless essential.
 - **In progress:** 720p drafts of S2 ep 1, 3-7 and S3 ep 1-5 (founder go-ahead 2026-12-01).
 
+## Explainers, 5 December 2026
+- **Review applied** to S2 ep 1, 3-7 and S3 ep 1-5 (`explainers/REVIEW_2026-12-03.md`), lines named there only. Stale
+  facts re-checked on official pages: Microsoft and AWS Saudi regions and Copilot UAE processing not confirmed open
+  ("As of early December, we found no official confirmation…"); Fanar 3.0 "in progress" on fanar.qa; the OECD brief
+  on AI and jobs published 1 Dec 2026 (S3 ep 5 rewritten to it). S3 ep 4's EU AI Act passage cut: Article 4 was
+  amended in July 2026 and the line no longer matched the official text.
+- **Open for the founder:** S2 ep 5 JLL "conflict" line (keep or cut); S3 ep 5 "next episode" line (release order);
+  S3 ep 4 hook "Dubai's own government survey points the same way" (the MBRSG survey measures awareness, a loose
+  match); S3 ep 4 runs ~1,400 words, under the series floor; S2 ep 3 Capitol card, ep 4 second Seloom photo,
+  ep 6 Dubai skylines, ep 7 MGX unexplained (no replacement in the review); S2 ep 4 timeline chart still to add.
+- **Re-check on recording day:** Stargate UAE's first 200 MW, S2 ep 6 Executive Regulations ("as of 26 November").
+- **Next:** `voicelisten` on each of the 11, then fresh 720p drafts.
+
 ## 3 December 2026
 - **Posted today (hand-made, founder's word):** AWS and Anthropic on-premises, Gemini 4 Live. **Held on issue #37 for
   `post`:** CellGemma (shots 6-7 now cards), Amazon Ergo, Groq's new chief, and the GITEX preview

@@ -40,7 +40,7 @@ Regulators and standards bodies have started writing down the buyer's questions.
 [Pause]
 
 [Visual: title NIST AI Risk Management Framework]
-NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on January 26, 2023.
+NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on the twenty-sixth of January 2023.
 [Visual: stock risk assessment document reviewed with a pen]
 NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause]
 [Visual: stock AI text generation on a laptop screen]
@@ -77,10 +77,10 @@ It sets out how federal agencies buy AI.
 
 [Pause]
 
-[Visual: stock bank headquarters glass tower in Abu Dhabi]
+[Visual: title CBUAE AI guidance, February 2026]
 In the Gulf, the Central Bank of the UAE issued AI guidance in February 2026.
 [Visual: source 7377819daf]
-Qatar Central Bank issued its AI guideline in September 2024. Both mostly bind licensed financial firms.
+Qatar Central Bank issued its AI guideline in September 2024. Both are addressed to licensed financial firms.
 [Visual: stock procurement manager reading a vendor proposal]
 But their questions are useful for any buyer.
 
@@ -169,6 +169,9 @@ Asked whether inference residency keeps all processing in-region, the page answe
 Logins, billing and workspace details, called metadata, may sit outside.
 [Visual: stock new software feature rolling out on a laptop screen]
 New features are not covered unless OpenAI explicitly says they are. These terms change fast.
+
+[Pause]
+
 [Visual: title Computerworld: inference then defaulted to the US]
 In November 2025, the tech news site Computerworld reported that inference then defaulted to the US.
 
@@ -179,13 +182,13 @@ In November 2025, the tech news site Computerworld reported that inference then 
 [Visual: source 0a140fa9d3]
 Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE.
 [Visual: stock Abu Dhabi skyline at night]
-It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". As of December 2026, we found no Microsoft confirmation that it is live.
+It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". In an April 2026 update, Microsoft moved the UAE to "by the end of 2026". As of December 2026, we found no Microsoft confirmation that it is live.
 [Visual: stock data center corridor with blue server lights]
 Microsoft says data stays in the country "under normal operations".
 
 [Pause]
 
-[Visual: stock central bank building exterior]
+[Visual: title UAE central bank guidance]
 The UAE central bank's guidance also refers to "rules on data being retained in the country".
 [Visual: stock row of server cabinets in a data hall]
 A later episode in this series covers data residency in depth.
@@ -235,7 +238,7 @@ Certificates have a defined scope too.
 [Visual: title SGS: first ISO 42001 certificate in Saudi Arabia]
 SGS, a certification company, says it awarded its first ISO forty-two thousand and one certificate in Saudi Arabia in November 2025.
 [Visual: stock Riyadh business district office towers]
-It went to Unifonic, a Saudi firm.
+It went to Unifonic.
 
 [Pause]
 
@@ -420,7 +423,7 @@ A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
 [Pause]
 
 Pricing can also hide in features.
-[Visual: source 6715cb68fe]
+[Visual: source 4f6cdbf892]
 As of late 2026, OpenAI says data residency comes at no extra cost on Enterprise and Education plans. The next episode goes deep on costs.
 
 [Visual: title Q10: Who carries the risk?]

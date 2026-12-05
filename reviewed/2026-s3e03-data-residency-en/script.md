@@ -90,7 +90,7 @@ Several rules coming up are localisation rules, while a vendor's residency promi
 
 [Pause]
 
-[Visual: title Where it sits. A rule it must sit here. Whose law reaches it.]
+[Visual: title Sits. Must sit. Whose law.]
 So here is a working shorthand. Residency is where it sits. Localisation is a rule that it must sit here. Sovereignty is whose law, and whose hands, can reach it.
 
 [Section: What must stay home in the Gulf]
@@ -124,8 +124,8 @@ Breaking that rule carries a penalty of between [Pause] 500,000 and 700,000 dirh
 
 [Visual: stock law firm partners reviewing a decision]
 Latham and Watkins, an international law firm, reports that a 2021 ministerial decision kept the in-country default but added exemptions.
-[Visual: title Exemptions: overseas treatment, research, insurance claims, remote care, patient consent]
-These include overseas treatment, research, insurance claims, remote care and patient consent.
+[Visual: title Exemptions to the in-country default]
+These include treatment of overseas patients, research, insurance claims, remote care and patient consent.
 [Visual: stock medical data backup on a hospital server]
 Several still require a copy of the data to stay in the UAE.
 
@@ -163,7 +163,7 @@ According to King and Spalding, a law firm, the Personal Data Protection Law all
 [Visual: stock secure data transfer padlock animation]
 A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests.
 [Visual: stock encrypted data on a laptop screen]
-The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. King and Spalding says SDAIA has not yet published its list of adequate countries.
+The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. As of November 2025, King and Spalding said SDAIA had not published its list of adequate countries.
 
 [On-Screen Text: Saudi draft Article 23: PROPOSED, not in force]
 
@@ -251,14 +251,14 @@ OpenAI's developer documentation puts it in one sentence: "Support for regional 
 [Pause]
 
 [Visual: stock Dubai bank headquarters exterior]
-A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
+A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first bank in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
 
 [Pause]
 
 [Visual: source ebc2c209e9]
 Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause]
 [Visual: stock Abu Dhabi data center exterior]
-It says the data is stored and processed in the UAE "under normal operations". As of December 2026, we found no Microsoft confirmation that it is live.
+It says the data is stored and processed in the UAE "under normal operations". In an April 2026 update, Microsoft moved the UAE to "by the end of 2026". As of December 2026, we found no Microsoft confirmation that it is live.
 
 [Visual: source 4376c0b511]
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
@@ -285,7 +285,7 @@ A cloud region is a cluster of data centres in one area.
 [Visual: stock separate data center buildings on a campus]
 An availability zone is a separate site inside it.
 
-[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026, not confirmed open]
+[On-Screen Text: Regions: UAE 2019 | Bahrain 2019 | UAE & Qatar 2022 | Google 2023]
 
 [Visual: source 2bb2e061a6]
 Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019.
@@ -298,7 +298,7 @@ AWS, Amazon's cloud arm, launched its Bahrain region the same year.
 In August 2022, AWS added a UAE region and Microsoft opened one in Qatar.
 
 [Visual: source be0ecfec85]
-DatacenterDynamics, a trade publication, reports Google launched regions in Doha and in Dammam, Saudi Arabia, in 2023.
+DatacenterDynamics, a trade publication, reported in November 2023 that Google had opened a Doha region and was about to launch one in Dammam, Saudi Arabia.
 
 [Visual: number four | Oracle cloud regions in the Gulf]
 Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai.
@@ -308,6 +308,8 @@ So a Gulf buyer already has several choices of where data is stored.
 Where the AI itself runs is the harder question.
 
 [Pause]
+
+[On-Screen Text: Saudi regions: announced, not confirmed open]
 
 [Visual: source 2e3409a71d]
 Microsoft said its Saudi region would open in November 2026; AWS said its own was on track for December.
@@ -321,9 +323,9 @@ Regional companies offer in-country AI too.
 
 [On-Screen Text: HUMAIN, Saudi Arabia, Aug 2025: OpenAI's open models in Saudi data centres | Core42, UAE, Feb 2026: sovereign financial cloud with the Central Bank (announced)]
 
+[Visual: title HUMAIN: Saudi AI company, backed by PIF]
+HUMAIN is a Saudi AI company, backed by the Public Investment Fund.
 [Visual: source 9324e6f7b3]
-HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund.
-[Visual: source 307f5b4d1e]
 In August 2025, HUMAIN and its partner Groq announced OpenAI's openly released models running in HUMAIN's data centres in Saudi Arabia.
 [Visual: stock software engineer integrating an AI model in code]
 These are models a company calls from its own software, not ChatGPT.
@@ -332,7 +334,7 @@ These are models a company calls from its own software, not ChatGPT.
 
 [Visual: source d0dacff017]
 Core42 is G42's cloud and AI company, based in Abu Dhabi.
-[Visual: source bcf1259476]
+[Visual: source 264be67d7d]
 In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud.
 [Visual: stock bank operations staff working on computers]
 It is meant for licensed financial institutions. Our sources do not confirm that it is live.
@@ -351,7 +353,7 @@ Finally, what to ask a vendor, and why in-country is not the same as safe.
 
 [Pause]
 
-[On-Screen Text: 1. Where is it stored, including backups? 2. Where does inference run, on which models? 3. Which steps still run abroad? 4. Does a marketplace change it? 5. If the site goes down, where is the copy?]
+[On-Screen Text: Five questions for any vendor]
 
 [Visual: title 1. Where is it stored, including backups?]
 One: where is my data stored at rest, including backups?

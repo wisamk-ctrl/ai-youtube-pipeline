@@ -23,7 +23,7 @@ When researchers say a job is exposed to AI, they mean some of its tasks could b
 [Visual: stock economists reviewing research papers at a desk]
 Three international bodies have measured this, each in its own way.
 
-[Visual: stock ILO headquarters building in Geneva]
+[Visual: photo ILO headquarters]
 The first is the ILO, the International Labour Organization. With NASK, a Polish research body, it published an index in May 2025.
 [Visual: number nearly 30,000 work tasks | scored in the ILO–NASK index]
 It scored nearly 30,000 work tasks.
@@ -46,7 +46,7 @@ It says transformation, not replacement, is the most likely outcome.
 
 [Pause]
 
-[Visual: stock IMF headquarters building in Washington]
+[Visual: photo IMF headquarters]
 The International Monetary Fund, or IMF, looked at AI more broadly.
 [Visual: number almost 40 per cent | of global employment exposed to AI]
 In January 2024, [Pause] its staff estimated that almost 40 per cent of global employment is exposed.
@@ -68,7 +68,7 @@ Unlike earlier automation, AI can reach high-skilled jobs.
 
 [Pause]
 
-[Visual: stock OECD headquarters building in Paris]
+[Visual: photo OECD headquarters]
 The third view comes from the OECD, an international economic policy organisation.
 [Visual: stock administrative assistant processing invoices on a computer]
 Its May 2026 measure finds today's AI closest to routine information processing, administrative work and tasks that follow clear rules.
@@ -95,14 +95,14 @@ Tasks, beginners and first jobs.
 
 [Pause]
 
-Here's an everyday way to see it. Think of a navigation app, like a satnav.
+Here's an everyday way to see it. Think of a navigation app.
 
 [Visual: title Exposure]
 It changed navigation for every driver. That's exposure.
 [Visual: title Augmentation]
 [Pause] It makes a new driver nearly as good as a veteran on unfamiliar roads. That's augmentation, meaning AI helping a person do the work better.
 [Visual: title Automation]
-[Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it means fewer first jobs.
+[Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it can mean fewer first jobs.
 [Pause] But someone still drives, decides and is responsible.
 
 [Visual: stock researchers analysing workplace data on laptops]
@@ -121,16 +121,16 @@ On average, [Pause] issues resolved per hour rose by 15 per cent.
 The less experienced agents gained most, in both speed and quality.
 [Visual: stock senior customer service agent on a call at a desk]
 The most experienced saw small speed gains and small quality declines.
-That's the satnav for the new driver.
+That's the navigation app for the new driver.
 
 [Pause]
 
-[Visual: source a731ee404e]
+[Visual: title Anthropic Economic Index]
 Anthropic, the company behind the Claude AI assistant, publishes an Economic Index on how people use it.
 [Visual: stock person chatting with an AI assistant on a laptop]
 Its findings move from report to report.
 
-[Visual: source e2f6ab6171]
+[Visual: source a731ee404e]
 Its January 2026 report used data from November 2025.
 [Visual: number 52 per cent to 45 | augmentation vs automation on the Claude app]
 There, on the Claude app, augmentation led automation, [Pause] 52 per cent to 45.
@@ -138,7 +138,7 @@ In the August sample a few months earlier, it was the other way round.
 
 [Pause]
 
-[Visual: stock developer connecting software to an API on screen]
+[Visual: source e2f6ab6171]
 Businesses also connect to Claude through its API, the programming connection that software uses.
 [Visual: number 77 per cent | of API uses were automation]
 As of the September 2025 report, [Pause] automation dominated there, at 77 per cent of uses.
@@ -173,11 +173,11 @@ And they call these early descriptive indicators, not proof of cause.
 
 [Pause]
 
-[Visual: stock employer interviewing a worker for a survey]
-The OECD is also preparing a brief, based on surveys of employers and workers in 14 countries.
-Its summary points the same way. It says there is no widespread AI-driven displacement so far.
+[Visual: title OECD brief, 1 December 2026]
+The OECD published a brief on the first of December 2026, based on surveys of employers and workers in 13 OECD countries and Japan.
+Its key messages point the same way. They say AI has not been a major driver of job loss.
 [Visual: stock junior trainee learning on the job in an office]
-But the risk looks larger for early-career and low-skilled workers.
+But when AI-related cuts do happen, they fall more on early-career and low-skilled workers.
 
 [Pause]
 
@@ -288,7 +288,7 @@ But the split is striking.
 [Pause] For non-Qatari workers, it is about a third.
 
 [Visual: stock public sector employees in a ministry office]
-The reason, the IMF says, is that nationals are concentrated in public-sector office roles.
+The IMF notes that over 80 per cent of Qatari clerical workers are in the public sector.
 [Visual: number 35 per cent | of nationals' high-exposure jobs at risk of replacement]
 Of the high-exposure jobs nationals hold, [Pause] 35 per cent are at risk of replacement.
 [Visual: stock clerk entering data at an office computer]
@@ -336,7 +336,7 @@ SDAIA, the Saudi data and AI authority, said that was nine per cent of the worki
 [Pause]
 
 [Visual: source 8cebbbfc5d]
-SDAIA's president gave a newer count in September 2026.
+Dr Abdullah Alghamdi, President of SDAIA, gave a newer count in September 2026.
 [Visual: number more than 1.2 million | SAMAI graduates, September 2026]
 [Pause] More than 1.2 million had graduated.
 A second phase, SAMAI 2, had also launched.
@@ -362,7 +362,7 @@ Prompt engineering means writing instructions that get good results from AI.
 [Visual: source 6f8137430e]
 According to The National, a UAE newspaper,
 [Visual: stock school students learning with computers in a classroom]
-from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12.
+from the 2025 to 2026 school year, UAE public schools teach AI.
 
 [Pause]
 
@@ -379,9 +379,6 @@ And Oman's Makeen training initiative trained more than 11,000 Omanis.
 That was between 2021 and 2025.
 
 [On-Screen Text: Wissam's view]
-
-[Visual: stock business leader reflecting at an office window]
-Here's where I share my own view.
 
 [Visual: stock graduates receiving training certificates]
 This next part is my personal view. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has.
@@ -422,7 +419,7 @@ Three things to remember.
 [Visual: title 1. Exposed is not replaced]
 One: exposed does not mean replaced.
 [Visual: stock workers adapting to new software at their desks]
-The ILO, IMF and OECD measure different things, and all point to changed tasks first.
+The ILO and the IMF measure exposure, not job losses, and the OECD's newest brief finds AI has not been a major driver of job loss.
 
 [Pause]
 
@@ -438,7 +435,7 @@ Yet US data points to less hiring of young workers in exposed jobs.
 [Visual: title 3. High adoption, uneven exposure]
 Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs.
 [Visual: stock Gulf professionals in an AI skills bootcamp]
-That makes skilling, measured by outcomes, the first lever.
+That is why the skilling programmes matter, and why their outcomes are worth measuring.
 
 [Pause]
 

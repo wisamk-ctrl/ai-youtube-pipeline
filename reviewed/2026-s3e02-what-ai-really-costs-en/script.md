@@ -3,7 +3,7 @@
 [Face]
 What does AI really cost?
 [Visual: number 1,000 per cent | how far AI cost estimates can be off, per Gartner]
-Gartner, a research firm, says technology chiefs who misread how AI costs grow [Pause] could get their sums wrong by as much as 1,000 per cent.
+Gartner, a research firm, said in 2024 that technology chiefs who misread how AI costs grow [Pause] could get their sums wrong by as much as 1,000 per cent.
 [Visual: stock team reviewing a budget document in a meeting room]
 By the end, you'll know the lines an AI budget really has.
 
@@ -43,7 +43,7 @@ It starts from 18 dollars a month paid yearly, down from 21. Microsoft says that
 [On-Screen Text: ChatGPT Business, August 2026: Standard $20–$25 · Premium $100–$125 per user per month]
 
 [Visual: source ee449db47d]
-OpenAI, the maker of ChatGPT, announced its business prices in August 2026.
+OpenAI, the maker of ChatGPT, announced Premium seats for ChatGPT Business in August 2026.
 [Visual: number 25 dollars | a month, ChatGPT Business Standard seat]
 A Standard seat is 25 dollars a month, or 20 billed annually. [Pause]
 [Visual: number 125 dollars | a month, ChatGPT Business Premium seat]
@@ -91,18 +91,20 @@ Most AI runs on GPUs.
 [Visual: stock computer chip on a circuit board macro]
 These are graphics processing units, specialised chips that do the heavy maths. [Pause]
 [Visual: stock cloud data center hall with server rows]
-Most companies do not buy them; they rent them in the cloud, meaning from a provider's data centres.
+Many companies rent them in the cloud, meaning from a provider's data centres.
 
 [Pause]
 
 Here is why that fuel budget is hard to plan.
 
-[On-Screen Text: AWS On-Demand GPU prices: down up to 45% (June 2025) · Reserved H200 blocks: up about 15% (January 2026, as reported by Techstrong)]
+[On-Screen Text: AWS On-Demand GPU prices: down up to 45% (June 2025)]
 
 [Visual: source 74e364ff81]
 AWS, Amazon's cloud business, cut its pay-as-you-go GPU prices from June 2025. For one family of its rented GPU servers, [Pause]
 [Visual: number up to 45 per cent | AWS on-demand GPU price cut, June 2025]
 the cut was up to 45 per cent.
+
+[On-Screen Text: Reserved H200 blocks: up about 15% (January 2026, as reported by Techstrong)]
 
 [Visual: title Techstrong: some reserved GPU prices up]
 Then, in January 2026, Techstrong, a technology news site, reported a rise. It said AWS raised some reserved GPU prices [Pause]
@@ -229,7 +231,7 @@ And there are inspections: who checks the AI is working? Deloitte found [Pause]
 [Visual: number 23 per cent | say accountability is unclear when AI causes a bad outcome]
 23 per cent of companies say accountability is unclear when AI causes a bad outcome.
 
-[Section: People are 70 per cent]
+[Section: People take 70 per cent of the effort]
 
 [Visual: stock employees in a training workshop]
 Now the line that takes the most effort: the drivers.
@@ -296,14 +298,18 @@ So my question for you is this: in your last AI budget, what share went to peopl
 [Visual: stock analysts discussing survey results in an office]
 Finally, what the surveys say about money lost and money made.
 
-[On-Screen Text: Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025) · over 40% of agentic AI projects canceled (by end-2027)]
+[On-Screen Text: Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025)]
 
 [Visual: stock team reviewing a pilot project on a laptop]
 In 2024, Gartner made a prediction about generative AI projects. [Pause] By the end of 2025, it said,
 [Visual: number at least 30 per cent | of GenAI projects abandoned after proof of concept, by end-2025]
 at least 30 per cent would be abandoned after the proof of concept.
 [Visual: stock small team testing a prototype on a laptop]
-That is the small trial run. It cited poor data, weak risk controls, rising costs or unclear value. In 2025, Gartner made a second prediction. [Pause]
+That is the small trial run. It cited poor data, weak risk controls, rising costs or unclear value.
+
+[On-Screen Text: Predictions, not measurements: Gartner, over 40% of agentic AI projects canceled (by end-2027)]
+
+In 2025, Gartner made a second prediction. [Pause]
 [Visual: number over 40 per cent | of agentic AI projects cancelled by end-2027]
 Over 40 per cent of agentic AI projects would be cancelled by the end of 2027.
 
@@ -314,13 +320,15 @@ It predicted AI customer service will then cost more than 3 dollars per resolved
 [Visual: stock call center staff at desks]
 It says that is higher than many offshore human agents.
 [Visual: stock power cables and cooling units in a data center]
-Its reasons include rising data-centre costs and vendors moving "from subsidized growth to profitability."
+Its reasons include rising data-centre costs and vendors moving from subsidised growth to profitability.
 
 And the returns? McKinsey's 2026 survey found [Pause]
 [Visual: number 37 per cent | see some operating-profit impact from AI, McKinsey 2026]
 37 per cent see at least some impact on operating profit from AI. In 2025, BCG found only [Pause]
 [Visual: number 5 per cent | achieved AI value at scale, BCG 2025]
-5 per cent of companies achieved AI value at scale. IDC found [Pause] only 15 per cent had seen a return on their AI investment of more than 100 per cent.
+5 per cent of companies achieved AI value at scale. IDC found [Pause]
+[Visual: number 15 per cent | saw AI returns above 100 per cent, IDC 2026]
+only 15 per cent had more than doubled their money on AI.
 
 [Visual: stock stacks of reports on an office desk]
 Part of the problem is visibility.
@@ -376,7 +384,7 @@ Usage charges and rented computing move with demand, in both directions.
 [Visual: title 2. Below the waterline]
 Two: much of the cost sits below the waterline.
 [Visual: stock IT team planning budget lines in a meeting]
-Data, integration, security and monitoring all need their own budget lines.
+Data, integration, security and monitoring are where the surveys found the gaps.
 
 [Pause]
 

@@ -1,5 +1,6 @@
 [Face]
-Two-thirds of big-company office workers in a 2026 survey for PagerDuty, a technology vendor, had used AI tools they believed weren't allowed. [Pause]
+Two in three office workers at big companies say they have used AI tools they believed weren't allowed. [Pause]
+That is from a 2026 survey in four countries for PagerDuty, a technology vendor. Dubai's own government survey points the same way.
 [Visual: title The 10 building blocks of an AI policy]
 By the end, you'll know the ten building blocks of an AI policy.
 
@@ -119,13 +120,6 @@ Saudi Arabia committed to the G20 AI Principles, which draw on the OECD's.
 [Visual: title Accountability]
 The last of the five principles is accountability.
 
-[Visual: stock European Parliament building in Brussels]
-[Pause] One example from outside the region, the European Union.
-[Visual: title EU AI Act, Article 4: AI literacy]
-Since February 2025, Article 4 of the EU AI Act has asked companies that build or use AI to ensure, to their best extent, enough "AI literacy" among their staff.
-[Visual: stock staff learning to use AI tools in a workshop]
-AI literacy simply means knowing enough about AI to use it sensibly.
-
 [Section: The ten building blocks]
 
 [Visual: stock business team planning with sticky notes on a glass wall]
@@ -149,7 +143,7 @@ It was built on a cloud AI service called Azure OpenAI, under legal and hosting 
 [Visual: stock officer handling confidential files on a computer]
 That let officers use sensitive data, unlike public chatbots.
 [Visual: stock government employee reading AI guidance on a screen]
-UAE government guidance says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
+The UAE government's Design System guidance, written for its own digital teams, says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
 
 [Visual: title 3. Data rules]
 Three: data rules.
@@ -190,7 +184,7 @@ A short list is banned outright, and only approved airlines fly from the termina
 [On-Screen Text: Risk tiers = security lanes]
 
 [Visual: stock team sorting documents into trays]
-[Pause] An AI policy sorts uses the same way.
+[Pause] An AI policy can sort uses the same way. For example:
 [Visual: stock employee drafting an email with AI on a laptop]
 Everyday drafting goes through the fast lane.
 [Visual: stock bank officer reviewing a customer loan file]
@@ -198,7 +192,7 @@ Decisions about customers' money or rights get an extra check by a named person.
 [Visual: stock access denied message on a laptop screen]
 A few uses are off-limits.
 [Visual: stock IT administrator installing approved software on laptops]
-And only approved tools get inside the building.
+And only approved tools get into the terminal.
 
 [Visual: title Singapore: safeguards proportionate to risk]
 [Pause] In November 2026, Josephine Teo, Singapore's Minister for Digital Development and Information, said safeguards should be proportionate to risk.
@@ -302,11 +296,11 @@ This next part is my personal view.
 [Pause] I'm proud that governments in this region have written plain, practical rules for their own staff.
 [Visual: stock manager approving AI-generated text on a laptop]
 Rules like a named person approving every AI output are clear enough for any company to borrow.
-[Pause] If I were starting, I'd begin with two things the guidance already describes.
+[Pause] If I were starting, I'd begin with two things.
 [Visual: stock IT manager making an inventory list on a laptop]
-One, a list of every AI tool in use, with its purpose and its risk level.
+One, the list the UAE central bank guidance describes: every AI tool in use, with its purpose and risk level.
 [Visual: stock employees logging into a company AI assistant]
-Two, an approved tool on offer before the others are restricted.
+Two, my own suggestion: an approved tool on offer before the others are restricted.
 [Visual: stock workers using phones and laptops in a busy office]
 [Pause] The surveys suggest people use AI with or without permission.
 [Visual: stock manager walking through an office of staff at laptops]
@@ -360,9 +354,9 @@ Second, the ten building blocks are drawn from NIST, ISO, the UK, Singapore and 
 They are scope, approved tools, data rules, human review, transparency, risk tiers, roles, training, incidents and review. [Pause]
 
 [Visual: title 3. Accountability starts at the top]
-Third, Gulf regulators already ask for some of these: named accountability, an AI inventory and board responsibility.
+Third, the UAE central bank already asks for some of these: named accountability, an AI inventory and board responsibility.
 [Visual: stock leaders and staff together in a company town hall meeting]
-And a policy only works if everyone, leaders included, lives by it.
+And the PagerDuty gap suggests a policy works only when leaders follow it too.
 
 [Pause 2s]
 

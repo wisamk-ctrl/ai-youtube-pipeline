@@ -1,7 +1,7 @@
 [Face]
 Arabic is a whole region's language.
-[Visual: number half a percent | of web data is Arabic, per QCRI]
-Yet Qatar's research institute QCRI says it's half a percent of web data. [Pause]
+[Visual: number half a per cent | of web data is Arabic, per QCRI]
+Yet Qatar's research institute QCRI says it's half a per cent of web data. [Pause]
 [Visual: stock people typing Arabic on a laptop keyboard]
 So the region builds its own models, and almost every maker claims first place.
 [Visual: stock programmer reviewing code on two monitors]
@@ -75,8 +75,8 @@ That till is the context window, meaning how much text a model can hold at once.
 
 [Visual: stock Arabic handwriting with a pen on paper]
 Spelling and diacritics, the small marks that show pronunciation, add more pieces. [Pause]
-[Visual: number 18 percent | fewer tokens per word from normalising spelling]
-One study cut tokens per word by 18 percent just by normalising spelling, such as the different ways of writing Alif, the first letter of the alphabet.
+[Visual: number 18 per cent | fewer tokens per word from normalising spelling]
+One study cut tokens per word by 18 per cent just by normalising spelling, such as the different ways of writing Alif, the first letter of the alphabet.
 
 [On-Screen Text: Normalising spelling: 1.35 → 1.199 tokens per word (AraToken)]
 
@@ -108,7 +108,7 @@ Early users named at launch included the UAE Ministry of Foreign Affairs, ADNOC,
 
 [On-Screen Text: Jais 13B, 30 August 2023 | trained on 116B Arabic + 279B English tokens]
 
-[Visual: source ecdef8c287]
+[Visual: title Jais 2: December 2025]
 Jais 2 arrived in December 2025.
 [Visual: number 8 billion and 70 billion | Jais 2 sizes, in parameters]
 It came in two sizes, 8 billion and 70 billion parameters.
@@ -122,8 +122,8 @@ That's our cashier, finally stocking the right denominations. [Pause]
 Its licence permits commercial use.
 
 [Pause]
-[Visual: number about 71 percent | large Jais 2 on AraGen, self-reported]
-On AraGen, an Arabic benchmark, the large Jais 2 scores about 71 percent, its model card reports.
+[Visual: number about 71 per cent | large Jais 2 on AraGen, self-reported]
+On AraGen, an Arabic benchmark, the large Jais 2 scores about 71 per cent, its model card reports.
 [Visual: number about 63 | Qwen on AraGen, per the Jais 2 card]
 Qwen, a rival open model of similar size, scores about 63. [Pause]
 [Visual: number about 61 | Llama on AraGen, per the Jais 2 card]
@@ -153,7 +153,7 @@ It was trained on native Arabic data, not translations.
 [Visual: number up to 10 times | its size, per TII]
 TII says it matches models up to 10 times its size.
 
-[Visual: source 0712a1d3a3]
+[Visual: title Falcon-H1 Arabic: January 2026]
 Falcon-H1 Arabic followed in January 2026, with up to 34 billion parameters. [Pause]
 [Visual: number 256,000 tokens | roughly 100,000 words]
 TII says its context of 256,000 tokens equals roughly 100,000 words. [Pause]
@@ -164,8 +164,8 @@ On the Open Arabic LLM Leaderboard, TII says its largest model beats bigger riva
 
 [Visual: source 77365a6097]
 Then in October 2026 came Falcon-Emirati, a seven-billion-parameter model for the Emirati dialect. [Pause]
-[Visual: number 84.83 percent | Falcon-Emirati on Alyah, per TII]
-TII says it scored 84.83 percent on Alyah, an Emirati benchmark.
+[Visual: number 84.83 per cent | Falcon-Emirati on Alyah, per TII]
+TII says it scored 84.83 per cent on Alyah, an Emirati benchmark.
 
 [On-Screen Text: Falcon-Emirati: 84.83% on Alyah (TII, October 2026)]
 
@@ -190,7 +190,7 @@ The idea is to teach a model Arabic as a "second language", training on mixed Ar
 
 [Visual: source b439e14e66]
 According to the Saudi Press Agency, ALLaM reached businesses through IBM, Microsoft Azure and Qualcomm. [Pause]
-[Visual: source 0fbaf8ce67]
+[Visual: source b439e14e66]
 In March 2025, SDAIA put the 7B model on Hugging Face, the public hub where AI models are shared.
 
 [Visual: source 7cd6885b57]
@@ -219,7 +219,7 @@ The sources we checked show no open release of the 34B weights, the trained file
 Now to Doha, and then a few players beyond the three hubs. [Pause]
 
 [Visual: stock university research lab with computers]
-Fanar is built by QCRI, Qatar's national computing research institute, at Hamad Bin Khalifa University. [Pause]
+Fanar is built by QCRI, Qatar Computing Research Institute, at Hamad Bin Khalifa University. [Pause]
 [Visual: source 73a0036d7e]
 The first version, described in January 2025, had two models: one trained from scratch, and one that started from Google's open Gemma-2 and kept learning.
 
@@ -237,21 +237,21 @@ Its core model builds on Gemma 3, Google's open model. [Pause]
 QCRI says it was trained on eight times less text than Fanar 1.0. [Pause]
 [Visual: source ce36e6f326]
 Yet on a standard Arabic knowledge test, the model card reports a jump of more than seven points. [Pause]
-[Visual: number 67.35 to 74.67 percent | Fanar 2.0 on an Arabic knowledge test]
-The score went from 67.35 to 74.67 percent. [Pause]
+[Visual: number 67.35 to 74.67 per cent | Fanar 2.0 on an Arabic knowledge test]
+The score went from 67.35 to 74.67 per cent. [Pause]
 [Visual: title Fanar-Diwan, Fanar-Sadiq, FanarGuard]
 The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content, and FanarGuard, a safety filter.
 
 [On-Screen Text: Fanar-2-27B (from Gemma-3-27B): ArabicMMLU 67.35% → 74.67% | Apache 2.0]
 
 [Visual: source f92a739fef]
-Back in Abu Dhabi, MBZUAI, with G42, released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
+Back in Abu Dhabi, MBZUAI released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
 
 [Pause]
 
 [Visual: stock global network connections animation]
 Global companies compete too.
-[Visual: source 61867fe2d5]
+[Visual: title Command R7B Arabic: February 2025]
 In February 2025, Cohere, a Canadian AI company, released Command R7B Arabic, a small model.
 [Visual: stock laptop on a desk running code]
 Cohere says it can run on a MacBook, or even on ordinary processors.
@@ -279,15 +279,15 @@ In December 2024, Inception and MBZUAI launched AraGen, which its makers call th
 
 Ask the makers, and several of them are number one.
 [Visual: source 0712a1d3a3]
-In January 2026, TII said Falcon-H1 Arabic leads its leaderboard across sizes. [Pause]
+In January 2026, TII said Falcon-H1 Arabic leads the Open Arabic LLM Leaderboard across sizes. [Pause]
 [Visual: source ecdef8c287]
 The Jais 2 report claims leading results among the models it evaluated.
-[Visual: source 20c7aa1db7]
+[Visual: title Jais 3: MBZUAI's own table, October 2026]
 In October 2026, MBZUAI's Institute of Foundation Models published its own table, with a small Jais 3 ahead of similar-sized open rivals on Arabic. [Pause]
 [Visual: stock scientist checking test results on a laptop]
-Most of these scores are self-reported, so check who measured them, and against what.
+Most of these scores are self-reported, so who measured them, and against what, matters.
 
-[On-Screen Text: Licences: Jais 2 Apache 2.0 | Falcon: TII Falcon License (Apache-based) | Fanar 2 Apache 2.0 | Command R7B Arabic: non-commercial | HUMAIN Chat: a service, no open weights]
+[On-Screen Text: Open: Jais 2, Fanar 2 | Non-commercial: Command R7B Arabic | Service only: HUMAIN Chat]
 
 [On-Screen Text: Wissam's view]
 
@@ -337,9 +337,7 @@ Fanar adapts strong open models and wraps them in a platform. [Pause]
 [Visual: title 3. Read every claim carefully]
 Third, read every "number one" claim carefully.
 [Visual: stock researcher examining printed results at a desk]
-Check who measured it, when, and against whom.
-[Visual: stock person reading a contract on paper]
-And check the licence. [Pause]
+The useful questions are who measured it, when, against whom, and what the licence allows. [Pause]
 
 [Pause 2s]
 
