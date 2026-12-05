@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-05 06:54 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Apple, Google, Microsoft and OpenAI issued a joint warning.  ← Riviera Maritime Media (7770c9ccec)
+- (2) It follows a warning from the US National Security Agency.  ← Riviera Maritime Media (7770c9ccec)
+- (3) They say AI-driven threats can overcome existing security measures.  ← Riviera Maritime Media (7770c9ccec)
+- (4) Amazon, Anthropic and Oracle also urge organisations to update fast.  ← Riviera Maritime Media (7770c9ccec)
+- (5) Neither the NSA nor the companies specified their findings.  ← Riviera Maritime Media (7770c9ccec)
+- (6) The NSA points to post-quantum cryptography, built to withstand quantum computer attacks.  ← Riviera Maritime Media (7770c9ccec)
+- (7) Britain's cyber centre targets completion of that migration by 2035.  ← Riviera Maritime Media (7770c9ccec)
+- (8) Will Gulf organisations speed up their switch to post-quantum encryption?  ← regional line, no facts
