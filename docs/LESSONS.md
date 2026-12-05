@@ -1076,3 +1076,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - The switch into "Wissam's take" sounded flippant in the excited voice. Announce it plainly ("a short personal
   view… my opinion, from my own experience, not news reporting") and read it in its own tone: `tones` in
   `reviewed/<week>/speech.yaml` (`pipeline/video/tts.py`), which re-voices only the lines it touches.
+- The W49 4K start failed twice before rendering: (1) a hand-written week had no `reviewed/<week>/meta.yaml`
+  announcement (`linkedin_post_en`), which publishing requires; write it with the script, not at `publish`;
+  (2) one dropped connection while downloading a voice chunk killed the run. `common.download` now retries
+  with a back-off (`tests/test_video_common_download.py`).

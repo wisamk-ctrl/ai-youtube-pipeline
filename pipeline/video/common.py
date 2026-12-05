@@ -66,15 +66,24 @@ def poll_until(check: Callable[[], tuple[str, dict[str, Any]]], done: set[str], 
     raise VideoGenerationError(f"{label} did not finish within {timeout}s (last status: {last})")
 
 
-def download(url: str, dest: Path) -> Path:
-    """Stream a (potentially multi-GB) file to disk without loading it into memory."""
+def download(url: str, dest: Path, tries: int = 4) -> Path:
+    """Stream a (potentially multi-GB) file to disk without loading it into memory. A dropped connection
+    is retried with a back-off (2026-12-05: one reset while fetching a voice chunk stopped the W49 4K render)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with requests.get(url, stream=True, timeout=120) as resp:
-        resp.raise_for_status()
-        with open(tmp, "wb") as fh:
-            for chunk in resp.iter_content(chunk_size=1 << 20):
-                fh.write(chunk)
+    for attempt in range(1, tries + 1):
+        try:
+            with requests.get(url, stream=True, timeout=120) as resp:
+                resp.raise_for_status()
+                with open(tmp, "wb") as fh:
+                    for chunk in resp.iter_content(chunk_size=1 << 20):
+                        fh.write(chunk)
+            break
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as exc:
+            if attempt == tries:
+                raise
+            log.warning("Download of %s failed (%s), try %d of %d", dest.name, exc, attempt + 1, tries)
+            time.sleep(5 * attempt)
     tmp.replace(dest)  # atomic: a half-downloaded file never looks finished
     log.info("Saved %s (%.1f MB)", dest, dest.stat().st_size / 1e6)
     return dest
