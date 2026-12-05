@@ -84,7 +84,10 @@ Mohammad Al Gergawi, the UAE's Minister of Cabinet Affairs, says the aim is nati
 So who feels this first?
 
 [Visual: stock business handshake in an office lobby]
-Suppliers to the federal government. If half of its operations and services run through agents, the systems they sell may have to work with those agents.
+Suppliers to the federal government.
+
+[Visual: title Suppliers: systems that work with agents]
+If half of its operations and services run through agents, the systems they sell may have to work with those agents.
 
 [Visual: stock data center security lock, animation]
 And the word "sovereign" matters. It signals that where the models run, and who holds the data, will be part of the conversation.
@@ -292,7 +295,7 @@ And these are Amazon's own scores, so independent tests will matter.
 
 [Section: A Seatbelt for Agents]
 
-[Visual: stock cyber security shield, animation]
+[Visual: title Nvidia OpenShell: what an agent may touch]
 Third, Nvidia again. Its software OpenShell sets what an AI agent is allowed to touch: which systems, which data, which outside services.
 
 [Visual: source a61e7c3cf3]
