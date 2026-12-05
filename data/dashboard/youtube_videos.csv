@@ -1,8 +1,9 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days
-Episode,,UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA,https://youtu.be/gGpuP0yBZTU,81,75,1,0,0,29.9,
+Episode,,UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA,https://youtu.be/gGpuP0yBZTU,83,77,1,0,0,29.9,
 Episode,,"ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU",https://youtu.be/SiwUgy2lKQc,112,4,10,0,10,27.2,
+Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,361,3,37,6,37,16.1,
 Episode,,"NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles",https://youtu.be/epsMiJaq0E0,64,3,6,0,3,25.9,
-Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,360,2,37,6,37,16.1,
+Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,0,0,0,0,0,,
 Short,Breaking,Sam Altman Urges AI Power Limits,https://youtu.be/xecpzSffgDw,102,102,1,0,0,52.5,81
 Short,Breaking,Jensen Huang Faces Congress,https://youtu.be/OVgGFnhq6ow,97,97,0,0,0,62.4,
 Short,Breaking,GITEX 2026: What to Watch,https://youtu.be/F4FxBPwFrKU,63,63,0,0,0,,
@@ -10,9 +11,9 @@ Short,Breaking,DoorDash Data Hit in AI Breach,https://youtu.be/TkzXiSFJIQE,61,61
 Short,Breaking,"OpenAI Falls Short, WSJ Reports",https://youtu.be/kCoflTQQnNg,57,57,0,0,0,,
 Short,Breaking,"Microsoft, FAA Hit by Outages",https://youtu.be/IvXh_YAZ-6s,42,42,0,0,0,,
 Short,Breaking,OpenAI Opens Dots Agent to Plus,https://youtu.be/sSXemyvHu0s,36,36,1,2,0,39.2,
+Short,Breaking,OpenAI Revenue Growth Stalls,https://youtu.be/PW8sS_E3kzs,34,34,0,0,0,,
 Short,Breaking,Amazon Opens Its Ergo AI Model,https://youtu.be/-QMz61suWDk,25,25,0,0,0,,
 Short,Breaking,Gemini 4 Live Answers in 0.39 Seconds,https://youtu.be/DY4mZ2ix_5I,21,21,0,2,0,14.3,
-Short,Breaking,OpenAI Revenue Growth Stalls,https://youtu.be/PW8sS_E3kzs,20,20,0,0,0,,
 Short,Breaking,Anthropic Delays AI Model,https://youtu.be/Q905CZpZOYY,17,17,0,0,0,39.2,
 Short,Breaking,Google DeepMind Opens CellGemma,https://youtu.be/2cp8MhQbPwc,13,13,0,0,0,,
 Short,Breaking,Groq Names a New CEO,https://youtu.be/h0z_eKvYZHk,12,12,0,0,0,,
@@ -24,10 +25,10 @@ Short,,"AI This Week | AI news for decision-makers in the Gulf, the Levant, Tür
 Short,Breaking,OpenAI and Cisco Launch Shirudo,https://youtu.be/_zH9KRxcyEY,30,2,1,0,1,41.4,28
 Short,Breaking,Jakub Pachocki Urges AI Limits,https://youtu.be/IyLVIFMAXcQ,46,2,1,0,0,54.6,30
 Short,Breaking,OpenAI Countersues Apple,https://youtu.be/jrsDBg9u4iI,64,1,1,0,0,57.6,61
+Short,Breaking,US Air Force Cloud One Breached,https://youtu.be/ANiVaLJJNVE,15,1,0,0,0,65.0,14
 Short,Breaking,California sues OpenAI,https://youtu.be/lTvwhJlOIbA,17,1,1,0,0,58.1,12
-Short,Breaking,Nvidia Halts Asia Chip Shipments,https://youtu.be/6DVZWUKsgZE,0,0,0,0,0,0.0,0
+Short,Breaking,Nvidia Halts Asia Chip Shipments,https://youtu.be/6DVZWUKsgZE,0,0,0,0,0,,0
 Short,Breaking,Anthropic: AI Can't Fully Forget,https://youtu.be/pjNLUSm2hQo,6,0,1,0,0,46.9,6
-Short,Breaking,US Air Force Cloud One Breached,https://youtu.be/ANiVaLJJNVE,14,0,0,0,0,65.0,14
 Short,Breaking,Microsoft Shares Fall 13%,https://youtu.be/H_B4Ojum58w,0,0,0,0,0,,0
 Short,Breaking,OpenAI Pays Locals to Teach AI,https://youtu.be/CL5sqp6aU74,24,0,0,0,0,50.8,22
 Short,Breaking,Anthropic Falls Below IPO Price,https://youtu.be/oVa8F63EkjE,25,0,0,0,1,62.4,24

@@ -115,15 +115,21 @@ def test_a_store_that_stopped_updating_says_so():
     assert pp.stale_problems({}, NOW, 3)
 
 
+REGIONS = {"gulf", "levant", "egypt", "north_africa", "africa", "turkey", "pakistan", ""}
+
+
 def test_the_settings_list_is_usable_by_the_mac_task():
     import yaml
     from pathlib import Path
     p = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/settings.yaml").read_text(encoding="utf-8"))["ingestion"]["people"]
     assert p["enabled"] and p["store_url"].endswith(f"/{pp.TAG}/{pp.ASSET}") and p["weight"] < 1
     for a in p["accounts"]:
-        assert a["name"] and a["platform"] in pp.LABEL and a["url"].startswith("https://") and a.get("region")
-        assert a["platform"] != "x" or a.get("handle")
-    assert any(a["name"] == "Giorgio Torre" for a in p["accounts"])
+        assert a["name"] and a["platform"] in pp.LABEL and a["url"].startswith("https://")
+        assert a.get("region", None) in REGIONS, f"{a['name']}: region must be a scoring region, or \"\" for global"
+        assert a["platform"] != "x" or (a.get("handle") and a["url"] == f"https://x.com/{a['handle']}")
+    names = [a["name"] for a in p["accounts"]]
+    assert len(names) == len(set(names)), "an account is listed twice"
+    assert "Giorgio Torre" in names and len(names) >= 11          # founder 2026-12-04: the ten checked accounts
 
 
 def test_the_file_runs_alone_on_the_mac():
