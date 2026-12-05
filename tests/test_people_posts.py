@@ -129,7 +129,7 @@ def test_the_settings_list_is_usable_by_the_mac_task():
         assert a["platform"] != "x" or (a.get("handle") and a["url"] == f"https://x.com/{a['handle']}")
     names = [a["name"] for a in p["accounts"]]
     assert len(names) == len(set(names)), "an account is listed twice"
-    assert "Giorgio Torre" in names and len(names) >= 11          # founder 2026-12-04: the ten checked accounts
+    assert "Giorgio Torre" in names and len(names) >= 25          # founder 2026-12-04 ten accounts; 2026-12-05 fourteen industry leaders
 
 
 def test_the_file_runs_alone_on_the_mac():
