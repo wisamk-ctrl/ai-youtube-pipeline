@@ -1,11 +1,11 @@
-[On-Screen Text: Gartner: AI cost estimates can be off by as much as 1,000%]
+[On-Screen Text: Gartner, 2024: cost estimates off by up to 1,000 per cent]
 
 [Face]
 What does AI really cost?
-[Visual: number 1,000 per cent | how far AI cost estimates can be off, per Gartner]
-Gartner, a research firm, says technology chiefs who misread how AI costs grow [Pause] could get their sums wrong by as much as 1,000 per cent.
+[Visual: number 1,000 per cent | possible error in AI cost sums, Gartner 2024]
+Gartner, a research firm, said in 2024 that technology chiefs who misread how AI costs grow [Pause] could get their sums wrong by as much as 1,000 per cent.
 [Visual: stock team reviewing a budget document in a meeting room]
-By the end, you'll know the lines an AI budget really has.
+By the end, you'll know an AI budget's real lines.
 
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
@@ -26,7 +26,7 @@ The sticker price is usually a seat licence.
 [Visual: stock employee logging into a software account]
 That is a fixed monthly fee for each person allowed to use the tool.
 
-[On-Screen Text: List prices, US pages, as of late November 2026. Prices change and differ by country and contract.]
+[On-Screen Text: US list prices, late November 2026 · vary by country and contract]
 
 [Visual: source 14112c52a8]
 As of late 2026, Microsoft's US page lists Microsoft 365 Copilot for large companies [Pause]
@@ -40,12 +40,16 @@ For firms with up to 300 users, Microsoft shows a Business version. [Pause]
 [Visual: number 18 dollars | a month, Copilot Business, paid yearly]
 It starts from 18 dollars a month paid yearly, down from 21. Microsoft says that lower price is a first-year promotion.
 
-[On-Screen Text: ChatGPT Business, August 2026: Standard $20–$25 · Premium $100–$125 per user per month]
-
 [Visual: source ee449db47d]
-OpenAI, the maker of ChatGPT, announced its business prices in August 2026.
+OpenAI, the maker of ChatGPT, announced Premium seats for ChatGPT Business in August 2026.
+
+[On-Screen Text: ChatGPT Business Standard: $20–$25 per user a month]
+
 [Visual: number 25 dollars | a month, ChatGPT Business Standard seat]
 A Standard seat is 25 dollars a month, or 20 billed annually. [Pause]
+
+[On-Screen Text: ChatGPT Business Premium: $100–$125 per user a month]
+
 [Visual: number 125 dollars | a month, ChatGPT Business Premium seat]
 A Premium seat is 125 dollars, or 100 billed annually.
 [Visual: stock heavy AI chat use on a laptop in an office]
@@ -60,7 +64,7 @@ In Google's own example at the time, a customer paying 32 dollars per user a mon
 [Visual: number 14 | dollars per user a month after the change]
 would now pay 14.
 
-[Visual: stock Dubai business district skyline at dusk]
+[Visual: title US list prices, not Gulf prices]
 For us in the Gulf, remember these are US list prices. [Pause]
 [Visual: stock Riyadh skyline at night]
 What a firm in Riyadh or Dubai pays depends on its country, currency and contract.
@@ -87,22 +91,22 @@ McKinsey is a management consulting firm.
 Next, the fuel: the computing power underneath.
 
 [Visual: stock GPU graphics card close-up]
-Most AI runs on GPUs.
-[Visual: stock computer chip on a circuit board macro]
-These are graphics processing units, specialised chips that do the heavy maths. [Pause]
+Most AI runs on GPUs, the powerful chips from episode one. [Pause]
 [Visual: stock cloud data center hall with server rows]
-Most companies do not buy them; they rent them in the cloud, meaning from a provider's data centres.
+Many companies rent them in the cloud, meaning from a provider's data centres.
 
 [Pause]
 
 Here is why that fuel budget is hard to plan.
 
-[On-Screen Text: AWS On-Demand GPU prices: down up to 45% (June 2025) · Reserved H200 blocks: up about 15% (January 2026, as reported by Techstrong)]
+[On-Screen Text: AWS on-demand GPUs: up to 45 per cent cheaper, June 2025]
 
 [Visual: source 74e364ff81]
 AWS, Amazon's cloud business, cut its pay-as-you-go GPU prices from June 2025. For one family of its rented GPU servers, [Pause]
 [Visual: number up to 45 per cent | AWS on-demand GPU price cut, June 2025]
 the cut was up to 45 per cent.
+
+[On-Screen Text: Techstrong: some reserved GPU prices up about 15 per cent]
 
 [Visual: title Techstrong: some reserved GPU prices up]
 Then, in January 2026, Techstrong, a technology news site, reported a rise. It said AWS raised some reserved GPU prices [Pause]
@@ -115,7 +119,7 @@ Techstrong linked the rise to an ongoing shortage of advanced chips.
 
 So cloud GPU prices move in both directions. Fuel, not a fixed price.
 
-[On-Screen Text: Deloitte, 2026: 74% say data residency and in-region compute matter · Abu Dhabi: 100% sovereign cloud goal]
+[On-Screen Text: Deloitte 2026: 74 per cent value data residency, in-region compute]
 
 [Visual: stock data center building in the desert]
 For us in the Gulf, the question is also where the chips sit.
@@ -125,6 +129,7 @@ Deloitte, the professional services firm, surveyed senior leaders in 2026. [Paus
 74 per cent said data residency and in-region compute are at least moderately important.
 [Visual: stock storage servers in a regional data center]
 Data residency means where your data is stored; in-region compute means computing power located nearby. [Pause]
+[On-Screen Text: Abu Dhabi goal: 100 per cent sovereign cloud]
 [Visual: number 100 per cent | Abu Dhabi sovereign cloud adoption goal]
 Abu Dhabi's government strategy aims for 100 per cent sovereign cloud adoption.
 [Visual: stock Abu Dhabi government buildings at dusk]
@@ -149,7 +154,7 @@ Budgets slip here too. IDC surveyed almost 1,600 technology leaders worldwide in
 76 per cent said their spending on AI agents ran over forecast.
 [Visual: stock AI agent automating tasks on a computer screen]
 Agents are AI systems that carry out tasks on their own, step by step.
-[Visual: number 63 per cent | had a quarter or more of that budget in credits]
+[Visual: number 63 per cent | had a quarter or more in credits]
 And 63 per cent had a quarter or more of that budget in credits. [Pause]
 [Visual: title Credits expire by early 2027]
 IDC said in October 2026 that those credits were due to expire by early 2027.
@@ -163,7 +168,7 @@ Now the part of the bill that sits below the waterline.
 
 [Visual: stock messy data records on a computer screen]
 Start with data. In a 2024 Gartner survey of data leaders, [Pause]
-[Visual: number 63 per cent | of data leaders lacked, or weren't sure of, AI-ready data practices]
+[Visual: number 63 per cent | lacked, or weren't sure of, AI-ready data practices]
 63 per cent did not have, or weren't sure they had, the right data practices for AI.
 [Visual: stock data engineers cleaning a database]
 In early 2025, Gartner made a prediction about AI projects without AI-ready data. [Pause]
@@ -201,15 +206,16 @@ Shadow AI means staff using AI tools the company never approved.
 
 [Visual: stock access control login on a corporate laptop]
 IBM also found that [Pause]
-[Visual: number 97 per cent | with an AI security incident lacked proper AI access controls]
+[Visual: number 97 per cent | with an AI incident lacked proper access controls]
 97 per cent of organisations with an AI-related security incident lacked proper AI access controls.
 
-[On-Screen Text: IBM, 2025: average Middle East breach cost SAR 27 million · 38% have formal AI governance policies]
+[On-Screen Text: IBM, 2025: average Middle East breach cost, SAR 27 million]
 
 [Visual: stock Middle East city office towers at night]
 In the Middle East, IBM says the average breach cost [Pause]
 [Visual: number 27 million Saudi riyals | average Middle East breach cost, 2025]
 was 27 million Saudi riyals in 2025.
+[On-Screen Text: IBM, 2025: 38 per cent had formal AI governance policies]
 [Visual: number 38 per cent | had formal AI governance policies]
 Only 38 per cent of surveyed organisations in the region had formal AI governance policies.
 [Visual: stock compliance team drafting a policy document]
@@ -226,15 +232,15 @@ Prompt injection means hiding instructions in text to trick an AI into misbehavi
 
 [Visual: stock engineer monitoring AI system performance on screens]
 And there are inspections: who checks the AI is working? Deloitte found [Pause]
-[Visual: number 23 per cent | say accountability is unclear when AI causes a bad outcome]
+[Visual: number 23 per cent | say accountability is unclear when AI fails]
 23 per cent of companies say accountability is unclear when AI causes a bad outcome.
 
-[Section: People are 70 per cent]
+[Section: People take 70 per cent of the effort]
 
 [Visual: stock employees in a training workshop]
 Now the line that takes the most effort: the drivers.
 
-[On-Screen Text: BCG 10-20-70: 10% algorithms · 20% data and technology · 70% people, processes, culture]
+[On-Screen Text: BCG 10-20-70: algorithms · data and technology · people, processes, culture]
 
 [Visual: title BCG: ten-twenty-seventy]
 BCG, the Boston Consulting Group, studies what top AI performers do differently. In its January 2025 report, it calls their pattern ten-twenty-seventy. [Pause] About 10 per cent of the effort goes on algorithms, the AI itself. About 20 per cent goes on data and technology. [Pause]
@@ -248,7 +254,7 @@ Redesigning work matters too. McKinsey calls about 6 per cent of its respondents
 [Visual: number nearly three-quarters | of high performers redesigned workflows]
 Nearly three-quarters of them fundamentally redesigned workflows. Among other respondents, it was about one-quarter.
 
-[On-Screen Text: Abu Dhabi digital strategy: AED13 billion · Saudi SAMAI: 1 million citizens]
+[On-Screen Text: Abu Dhabi digital strategy, 2025 to 2027: AED 13 billion]
 
 [Visual: stock Abu Dhabi government office tower]
 Our region offers some public examples. Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027. [Pause]
@@ -260,6 +266,8 @@ In September 2025, it said over 95 per cent of them had completed AI training,
 and every government entity had a Chief Data and AI Officer.
 
 [Pause]
+
+[On-Screen Text: Saudi SAMAI: one million citizens]
 
 [Visual: source f47e363ee6]
 In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority runs a programme called "One Million Saudis in AI", launched in September 2024.
@@ -296,14 +304,15 @@ So my question for you is this: in your last AI budget, what share went to peopl
 [Visual: stock analysts discussing survey results in an office]
 Finally, what the surveys say about money lost and money made.
 
-[On-Screen Text: Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025) · over 40% of agentic AI projects canceled (by end-2027)]
+[On-Screen Text: Prediction, 2024: at least 30 per cent of GenAI projects abandoned]
 
 [Visual: stock team reviewing a pilot project on a laptop]
 In 2024, Gartner made a prediction about generative AI projects. [Pause] By the end of 2025, it said,
-[Visual: number at least 30 per cent | of GenAI projects abandoned after proof of concept, by end-2025]
+[Visual: number at least 30 per cent | of GenAI projects abandoned by end-2025]
 at least 30 per cent would be abandoned after the proof of concept.
 [Visual: stock small team testing a prototype on a laptop]
 That is the small trial run. It cited poor data, weak risk controls, rising costs or unclear value. In 2025, Gartner made a second prediction. [Pause]
+[On-Screen Text: Prediction, 2025: over 40 per cent of agentic projects cancelled]
 [Visual: number over 40 per cent | of agentic AI projects cancelled by end-2027]
 Over 40 per cent of agentic AI projects would be cancelled by the end of 2027.
 
@@ -314,20 +323,23 @@ It predicted AI customer service will then cost more than 3 dollars per resolved
 [Visual: stock call center staff at desks]
 It says that is higher than many offshore human agents.
 [Visual: stock power cables and cooling units in a data center]
-Its reasons include rising data-centre costs and vendors moving "from subsidized growth to profitability."
+Its reasons include rising data-centre costs and vendors moving from subsidised growth to profitability.
 
 And the returns? McKinsey's 2026 survey found [Pause]
 [Visual: number 37 per cent | see some operating-profit impact from AI, McKinsey 2026]
 37 per cent see at least some impact on operating profit from AI. In 2025, BCG found only [Pause]
 [Visual: number 5 per cent | achieved AI value at scale, BCG 2025]
-5 per cent of companies achieved AI value at scale. IDC found [Pause] only 15 per cent had seen a return on their AI investment of more than 100 per cent.
+5 per cent of companies achieved AI value at scale. IDC found [Pause]
+[Visual: number 15 per cent | saw AI returns above 100 per cent, IDC 2026]
+only 15 per cent had more than doubled their money on AI.
 
 [Visual: stock stacks of reports on an office desk]
 Part of the problem is visibility.
 
-[On-Screen Text: Deloitte, 2026: 71% track total AI running costs · 51% track token volume · 44% track cost per unit]
+[On-Screen Text: Deloitte, 2026: 71 per cent track total AI running costs]
 
 Deloitte found [Pause] 71 per cent of companies track their total bill for running AI.
+[On-Screen Text: Deloitte, 2026: 44 per cent track cost per unit]
 [Visual: number 44 per cent | track the cost per unit of AI work]
 Only 44 per cent track the cost per unit of AI work.
 [Visual: title AI cost can exceed the labour it replaces]
@@ -338,7 +350,7 @@ Finance chiefs are noticing. IDC says chief financial officers are now involved 
 [Visual: number 61 per cent | of AI funding decisions involve CFOs, IDC]
 61 per cent of AI funding decisions.
 
-[On-Screen Text: IDC: Middle East, Türkiye and Africa AI spending $4.5bn (2024) → $14.6bn projected (2028)]
+[On-Screen Text: IDC regional AI spending: $4.5bn in 2024, $14.6bn projected for 2028]
 
 [Visual: stock Gulf city skyline with construction cranes]
 In our region, the spending keeps growing. IDC says AI spending in the Middle East, Türkiye and Africa was [Pause]
@@ -376,7 +388,7 @@ Usage charges and rented computing move with demand, in both directions.
 [Visual: title 2. Below the waterline]
 Two: much of the cost sits below the waterline.
 [Visual: stock IT team planning budget lines in a meeting]
-Data, integration, security and monitoring all need their own budget lines.
+Data, integration, security and monitoring are where the surveys found the gaps.
 
 [Pause]
 

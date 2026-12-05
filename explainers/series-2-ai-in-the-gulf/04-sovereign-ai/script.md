@@ -1,6 +1,6 @@
 [On-Screen Text: The chips. The cloud. The rules. Whose are they?]
 
-Gulf states say they want their own AI. Yet much of the hardware, the cloud and the rules that govern them come from abroad. [Pause] By the end, you'll know what sovereign AI really means, layer by layer.
+The US and China control more than ninety per cent of the world's AI data-centre capacity, the Tony Blair Institute says. [Pause] So what does a Gulf state own when it says "our own AI"?
 
 [Pause]
 
@@ -52,7 +52,7 @@ The Tony Blair Institute says it "is about strategic agency, not self-sufficienc
 
 If no country can own every layer, why is everyone chasing it?
 
-Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says these share one underlying worry: dependence.
+Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says such motives point to one deeper concern: dependence.
 
 The numbers show why.
 
@@ -82,17 +82,17 @@ The Gulf also has a natural edge. The Tony Blair Institute names the UAE and Sau
 
 Now, how three Gulf states are actually doing it.
 
-The UAE started early. In 2017, WAM, the state news agency, reports, it appointed the world's first federal Minister of Artificial Intelligence, His Excellency Omar Sultan Al Olama. It founded the university MBZUAI in 2019. Its national strategy aims to make it a leading AI nation by 2031.
+The UAE started early. In 2017, the UAE appointed His Excellency Omar Sultan Al Olama as Minister of State for Artificial Intelligence. WAM, the UAE's state news agency, calls that the first federal AI minister. It founded the university MBZUAI in 2019. Its national strategy aims to make it a leading AI nation by 2031.
 
 [Pause]
 
-In April 2024, Microsoft invested one and a half billion dollars in G42, Abu Dhabi's AI champion. G42 agreed to run its AI on Microsoft's Azure cloud. The deal sits under an agreement developed with both the UAE and US governments.
+In April 2024, Microsoft invested one and a half billion dollars in G42, the Abu Dhabi AI group. G42 agreed to run its AI on Microsoft's Azure cloud. The deal sits under an agreement developed with both the UAE and US governments.
 
 [Pause]
 
 [On-Screen Text: UAE-US AI Campus, Abu Dhabi: 5GW (unveiled May 2025)]
 
-In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. A gigawatt is a unit of electrical power. Here, it signals how much computing a site can run. WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
+In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi. WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
 
 [Pause]
 
@@ -100,7 +100,7 @@ Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by
 
 [Pause]
 
-The UAE has also released open-weight Arabic-capable models: Falcon, Jais and K2 Think. Open-weight means anyone can download and run them.
+The UAE has also released open-weight models: Falcon, Jais and K2 Think. Open-weight means anyone can download and run them.
 
 [Pause]
 
@@ -108,9 +108,9 @@ Saudi Arabia took a different route. [Pause] In May 2025, Saudi Arabia launched 
 
 [Pause]
 
-[On-Screen Text: HUMAIN: up to 500MW of AI factories | first phase: 18,000 GB300 chips]
+[On-Screen Text: HUMAIN and NVIDIA: up to 500 MW of AI data centres]
 
-NVIDIA and HUMAIN announced plans for up to 500 megawatts of "AI factories," meaning large AI data centres. The first phase is a supercomputer with 18,000 of NVIDIA's GB300 chips. HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority.
+The Saudi episode covered its deals, led by a plan with NVIDIA for up to 500 megawatts of AI data centres. HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority.
 
 [Pause]
 
@@ -132,7 +132,7 @@ Export controls are rules on which countries may buy sensitive technology. In Ja
 
 [Pause]
 
-[On-Screen Text: Timeline: Jan 2025 Diffusion Rule → May 2025 not enforced → Nov 2025 chip approvals → Jul 2026 UAE upgrade → Nov 2026 rule formally rescinded]
+[On-Screen Text: Jan 2025: Diffusion Rule → May 2025: not enforced → Nov 2025: chip approvals]
 
 It was never enforced. In May 2025, the Commerce Department told officials not to enforce it. Instead came country-by-country deals.
 
@@ -140,11 +140,13 @@ It was never enforced. In May 2025, the Commerce Department told officials not t
 
 [On-Screen Text: Up to 35,000 GB300 systems each for HUMAIN and G42 (Nov 2025)]
 
-In November 2025, the data-centre trade publication DCD carried a Wall Street Journal report. It said the US approved up to 35,000 GB300 systems each for HUMAIN and G42. Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
+We met the November 2025 approvals in the Saudi episode. [Pause] DCD, a data-centre trade publication, carried a Wall Street Journal report that the US approved up to 35,000 GB300 systems each for HUMAIN and G42. Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
 
 [Pause]
 
-In July 2026, under a US Commerce Department rule, the UAE's export status was upgraded. The rule cited the UAE's role as a Major Defense Partner, a formal US status for close military partners. [Pause] UAE government agencies and approved companies can receive advanced chips without a licence. The approved companies include eight US firms, among them Microsoft and OpenAI. [Pause] G42 and its subsidiary Core42 got 270 days. After that, they must "become US companies" or reapply.
+[On-Screen Text: Jul 2026: UAE upgrade → Nov 2026: Diffusion Rule formally rescinded]
+
+In July 2026, under a US Commerce Department rule, the UAE's export status was upgraded. The rule cited the UAE's role as a Major Defense Partner, a formal US status for close military partners. [Pause] UAE government agencies and approved companies can receive advanced chips without a licence. The approved companies include eight US firms, among them Microsoft and OpenAI. [Pause] G42 and its subsidiary Core42 got 270 days. After that, they must "become US companies" or apply for an advisory opinion.
 
 [Pause]
 

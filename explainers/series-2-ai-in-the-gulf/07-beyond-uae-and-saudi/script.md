@@ -1,4 +1,4 @@
-Egypt has launched its own Arabic model. Türkiye wants a gigawatt of AI capacity. Jordan publishes how many of its 68 AI projects are done. [Pause] By the end, you'll know what each of them is betting on, and which can show results.
+Jordan has 68 AI projects, and it publishes how many are in implementation or complete: 42. [Pause] So who else, beyond the UAE and Saudi Arabia, can show results?
 
 [Pause]
 
@@ -16,15 +16,15 @@ Qatar's national AI strategy started in a research lab. The Qatar Computing Rese
 
 [On-Screen Text: QR 9 billion digital incentive package (Qatar MCIT, May 2024)]
 
-In May 2024, Qatar's communications minister pointed to a nine-billion-riyal digital incentive package. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
+In May 2024, His Excellency Mohammed bin Ali Al Mannai, Qatar's Minister of Communications and Information Technology, pointed to a nine-billion-riyal digital incentive package. [Pause] He also cited a billion-dollar fund for regional entrepreneurs.
 
 [Pause]
 
-Then the money got bigger. In December 2025, Brookfield, a global investment firm, and Qai, the AI company of Qatar's sovereign wealth fund, announced a 20-billion-dollar AI infrastructure venture. We met it in the sovereign AI episode.
+Then the money got bigger. In December 2025 came the 20-billion-dollar Brookfield venture we met in the sovereign AI episode, with Qai, the AI company of Qatar's sovereign wealth fund.
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure venture (Dec 2025)]
 
-It covers Qatar and some international markets. [Pause] Brookfield's chief executive called it the firm's first AI infrastructure investment in the Middle East.
+It covers Qatar and some international markets. [Pause] Bruce Flatt, Brookfield's chief executive, called it the firm's first AI infrastructure investment in the Middle East.
 
 [Pause]
 
@@ -42,7 +42,7 @@ According to QCRI's paper, the first Fanar release had two models. The one built
 
 [Pause]
 
-[On-Screen Text: Fanar 7B & 9B (Dec 2024) → Fanar 2.0 27B (Dec 2025) → Fanar 3.0: said in Dec 2025 to be due Dec 2026]
+[On-Screen Text: Fanar: Dec 2024 → Fanar 2.0: Dec 2025 → Fanar 3.0: was due Dec 2026]
 
 QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters. In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later.
 
@@ -72,7 +72,7 @@ Under the deal, government employees are to get Microsoft 365 Copilot, an AI ass
 
 [Pause]
 
-Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. [Pause] It would join the AI Infrastructure Partnership, founded by the investment firm BlackRock, with Microsoft and Abu Dhabi's MGX. Kuwait's contribution was not disclosed.
+Kuwait's wealth fund also looks abroad. In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. [Pause] It would join the AI Infrastructure Partnership, founded by the investment firm BlackRock, with Microsoft and MGX, an Abu Dhabi-backed investment company. Kuwait's contribution was not disclosed.
 
 [Pause]
 
@@ -120,7 +120,7 @@ The 2030 targets include more than 30,000 trained AI specialists.
 
 [On-Screen Text: Microsoft pledge: train and certify 100,000 people in AI in Egypt]
 
-At the launch, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause] Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030.
+Alongside the strategy, Microsoft pledged to train and certify 100,000 people in AI in Egypt, and Capgemini announced an AI centre of excellence in Cairo. [Pause] Fast Company Middle East reports Egypt aims for an estimated 42.7 billion dollars in AI-related value by 2030.
 
 [Pause]
 
@@ -168,7 +168,7 @@ Türkiye published its AI Action Plan in August 2026. It runs to 2030. It has 16
 
 [On-Screen Text: Türkiye 2030 targets: ≥1 GW capacity · ≥$10bn mainly private investment]
 
-It targets at least one gigawatt of AI and data-centre capacity. A gigawatt measures power, here how much electricity those data centres can draw. It also targets at least 10 billion dollars of mainly private investment.
+It targets at least one gigawatt of AI and data-centre capacity. It also targets at least 10 billion dollars of mainly private investment.
 
 [Pause]
 
@@ -184,7 +184,7 @@ Türkiye also builds its own models, some with defence firms involved. T3AI, fro
 
 [Pause]
 
-Kumru, from the startup VNGRS, has 7.4 billion parameters. It runs on a consumer graphics card with 16 gigabytes of memory. That suits regulated sectors that need AI on their own premises.
+Kumru, from the startup VNGRS, has 7.4 billion parameters. It runs on a consumer graphics card with 16 gigabytes of memory. VNGRS says it is aimed at regulated sectors that need AI on their own premises.
 
 [Pause]
 
@@ -214,7 +214,7 @@ Morocco plans close to a gigawatt of data-centre capacity. That includes a plann
 
 [Pause]
 
-So, the scorecard. [Pause] Capital: Qatar and Kuwait use wealth funds to buy into computing power. Rules: Bahrain writes policy first. National models: Qatar, Egypt, Oman, Türkiye and Morocco. Skills at scale: Egypt, Türkiye and Morocco. And publishing delivery progress: Jordan.
+So, the scorecard. [Pause] Capital: Qatar and Kuwait use wealth funds to buy into computing power. Rules: Bahrain writes policy first. National models, built or planned: Qatar, Egypt, Oman, Türkiye and Morocco. Skills at scale: Egypt, Türkiye and Morocco. And publishing delivery progress: Jordan.
 
 [Pause]
 
@@ -228,7 +228,7 @@ On models, I don't think it's either-or. Renting a global cloud gets you moving 
 
 [Pause]
 
-And I'm proud to see so many countries in this region building AI in their own languages. Headline numbers get the attention, but the number I'd watch is usage. Jordan counting finished projects, and Qatar reporting active users, show the right instinct. [Pause] So the question I'd ask of any plan is simple. [Pause] What will actually run on this, and who will measure it? That's my view. I'd like to hear yours.
+And I'm glad so many countries in this region are building AI in their own languages. Headline numbers get the attention, but the number I'd watch is usage. Jordan counting finished projects, and Qatar reporting active users, show the right instinct. [Pause] So the question I'd ask of any plan is simple. [Pause] What will actually run on this, and who will measure it? That's my view. I'd like to hear yours.
 
 [Section: The bottom line]
 
