@@ -1,6 +1,6 @@
 [On-Screen Text: Gartner: AI cost estimates can be off by as much as 1,000%]
 
-What does AI really cost? Gartner, a research firm, says technology chiefs who misread how AI costs grow [Pause] could get their sums wrong by as much as 1,000 per cent. By the end, you'll know the lines an AI budget really has.
+What does AI really cost? Gartner, a research firm, said in 2024 that technology chiefs who misread how AI costs grow [Pause] could get their sums wrong by as much as 1,000 per cent. By the end, you'll know an AI budget's real lines.
 
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
@@ -20,7 +20,7 @@ For firms with up to 300 users, Microsoft shows a Business version. [Pause] It s
 
 [On-Screen Text: ChatGPT Business, August 2026: Standard $20–$25 · Premium $100–$125 per user per month]
 
-OpenAI, the maker of ChatGPT, announced its business prices in August 2026. A Standard seat is 25 dollars a month, or 20 billed annually. [Pause] A Premium seat is 125 dollars, or 100 billed annually. OpenAI says Premium gives five times more usage.
+OpenAI, the maker of ChatGPT, announced Premium seats for ChatGPT Business in August 2026. A Standard seat is 25 dollars a month, or 20 billed annually. [Pause] A Premium seat is 125 dollars, or 100 billed annually. OpenAI says Premium gives five times more usage.
 
 Google went the other way. In January 2025, it folded its Gemini AI into Workspace plans. Workspace is Google's office software for business. In Google's own example at the time, a customer paying 32 dollars per user a month, with the Gemini add-on, [Pause] would now pay 14.
 
@@ -34,7 +34,7 @@ That usage is often measured in tokens, the small pieces of text AI is billed by
 
 Next, the fuel: the computing power underneath.
 
-Most AI runs on GPUs. These are graphics processing units, specialised chips that do the heavy maths. [Pause] Most companies do not buy them; they rent them in the cloud, meaning from a provider's data centres.
+Most AI runs on GPUs, the powerful chips from episode one. [Pause] Many companies rent them in the cloud, meaning from a provider's data centres.
 
 [Pause]
 
@@ -90,7 +90,7 @@ Gartner predicts that by 2029, over half of successful attacks on AI agents will
 
 And there are inspections: who checks the AI is working? Deloitte found [Pause] 23 per cent of companies say accountability is unclear when AI causes a bad outcome.
 
-[Section: People are 70 per cent]
+[Section: People take 70 per cent of the effort]
 
 Now the line that takes the most effort: the drivers.
 
@@ -126,9 +126,9 @@ Finally, what the surveys say about money lost and money made.
 
 In 2024, Gartner made a prediction about generative AI projects. [Pause] By the end of 2025, it said, at least 30 per cent would be abandoned after the proof of concept. That is the small trial run. It cited poor data, weak risk controls, rising costs or unclear value. In 2025, Gartner made a second prediction. [Pause] Over 40 per cent of agentic AI projects would be cancelled by the end of 2027.
 
-In January 2026, Gartner also looked ahead to 2030. [Pause] It predicted AI customer service will then cost more than 3 dollars per resolved case. It says that is higher than many offshore human agents. Its reasons include rising data-centre costs and vendors moving "from subsidized growth to profitability."
+In January 2026, Gartner also looked ahead to 2030. [Pause] It predicted AI customer service will then cost more than 3 dollars per resolved case. It says that is higher than many offshore human agents. Its reasons include rising data-centre costs and vendors moving from subsidised growth to profitability.
 
-And the returns? McKinsey's 2026 survey found [Pause] 37 per cent see at least some impact on operating profit from AI. In 2025, BCG found only [Pause] 5 per cent of companies achieved AI value at scale. IDC found [Pause] only 15 per cent had seen a return on their AI investment of more than 100 per cent.
+And the returns? McKinsey's 2026 survey found [Pause] 37 per cent see at least some impact on operating profit from AI. In 2025, BCG found only [Pause] 5 per cent of companies achieved AI value at scale. IDC found [Pause] only 15 per cent had more than doubled their money on AI.
 
 Part of the problem is visibility.
 
@@ -154,7 +154,7 @@ One: the licence is the sticker price. Usage charges and rented computing move w
 
 [Pause]
 
-Two: much of the cost sits below the waterline. Data, integration, security and monitoring all need their own budget lines.
+Two: much of the cost sits below the waterline. Data, integration, security and monitoring are where the surveys found the gaps.
 
 [Pause]
 

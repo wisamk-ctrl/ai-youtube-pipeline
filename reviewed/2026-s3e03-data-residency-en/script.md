@@ -79,7 +79,7 @@ Residency alone does not settle whose law applies.
 [Visual: stock customer data form filled in on a tablet]
 Where data was collected, and who it is about, can matter too.
 
-[On-Screen Text: Residency = where it sits | Localisation = a rule that it must sit here | Sovereignty = whose law reaches it]
+[On-Screen Text: Residency: where it sits · Localisation: a rule · Sovereignty: whose law]
 
 [Pause]
 
@@ -90,7 +90,7 @@ Several rules coming up are localisation rules, while a vendor's residency promi
 
 [Pause]
 
-[Visual: title Where it sits. A rule it must sit here. Whose law reaches it.]
+[Visual: title Sits. Must sit. Whose law.]
 So here is a working shorthand. Residency is where it sits. Localisation is a rule that it must sit here. Sovereignty is whose law, and whose hands, can reach it.
 
 [Section: What must stay home in the Gulf]
@@ -124,17 +124,17 @@ Breaking that rule carries a penalty of between [Pause] 500,000 and 700,000 dirh
 
 [Visual: stock law firm partners reviewing a decision]
 Latham and Watkins, an international law firm, reports that a 2021 ministerial decision kept the in-country default but added exemptions.
-[Visual: title Exemptions: overseas treatment, research, insurance claims, remote care, patient consent]
-These include overseas treatment, research, insurance claims, remote care and patient consent.
+[Visual: title Exemptions added in 2021]
+These include treatment of overseas patients, research, insurance claims, remote care and patient consent.
 [Visual: stock medical data backup on a hospital server]
 Several still require a copy of the data to stay in the UAE.
 
 [Pause]
 
-[Visual: stock bank tower in Dubai]
+[Visual: source 653fee6940]
 Now banks. The Central Bank of the UAE has an outsourcing regulation, in force since July 2021.
 
-[On-Screen Text: CBUAE Outsourcing Regulation, Article 6.1: Master System of Record stored in the UAE]
+[On-Screen Text: CBUAE Article 6.1: Master System of Record stored in the UAE]
 
 [Visual: stock core banking system on a computer screen]
 It says banks must keep the Master System of Record, which includes all confidential data, continuously stored in the UAE. Think of it as the bank's official book of record.
@@ -163,7 +163,7 @@ According to King and Spalding, a law firm, the Personal Data Protection Law all
 [Visual: stock secure data transfer padlock animation]
 A transfer needs a permitted purpose, and must not harm national security or the Kingdom's vital interests.
 [Visual: stock encrypted data on a laptop screen]
-The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. King and Spalding says SDAIA has not yet published its list of adequate countries.
+The destination needs adequate protection, as judged by SDAIA, the Saudi data and AI authority. As of November 2025, King and Spalding said SDAIA had not published its list of adequate countries.
 
 [On-Screen Text: Saudi draft Article 23: PROPOSED, not in force]
 
@@ -194,16 +194,14 @@ Now the core idea. Where data sits, and where the model works on it, are two dif
 [Visual: stock AI chatbot generating an answer on a laptop]
 Inference is the moment an AI model reads your request and produces an answer.
 [Visual: stock GPU chips on a server board, close-up]
-It runs on GPUs, specialised chips built for that heavy maths.
+It runs on GPUs, the powerful chips from episode one.
 
 [Pause]
 
 [Visual: source 4f6cdbf892]
-OpenAI separates the two.
-[Visual: stock hard drives in a storage array, close-up]
-Data residency, in its terms, means your content is stored at rest, sitting on disk, in a chosen region.
+As episode one showed, OpenAI's help page separates the two.
 [Visual: stock GPU servers processing in a data center]
-Inference residency means the model's GPU work on that content also runs only in that region.
+Data residency is storage at rest in a chosen region; inference residency keeps the model's GPU work in that region too.
 
 [Pause]
 
@@ -221,7 +219,7 @@ Inference residency means the reading happens in the same building as the vault.
 [Visual: title The small print]
 Even then, the courier's address label may be printed abroad.
 
-[On-Screen Text: May still run outside the region: logins, routing, PDF text extraction, analytics, billing, web search, apps]
+[On-Screen Text: May still run abroad: logins, routing, PDF text extraction, analytics, billing]
 
 That label is the small print.
 [Visual: stock uploading a PDF to an AI tool on a laptop]
@@ -250,15 +248,13 @@ OpenAI's developer documentation puts it in one sentence: "Support for regional 
 
 [Pause]
 
-[Visual: stock Dubai bank headquarters exterior]
-A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
+[Visual: source fab024c466]
+A dated example. On the nineteenth of October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first bank in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
 
 [Pause]
 
 [Visual: source ebc2c209e9]
-Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause]
-[Visual: stock Abu Dhabi data center exterior]
-It says the data is stored and processed in the UAE "under normal operations". As of December 2026, we found no Microsoft confirmation that it is live.
+Then there is Microsoft's October 2025 announcement from episode one: Microsoft 365 Copilot processing inside the UAE, for qualified organisations. [Pause] As of December 2026, we found no Microsoft confirmation that it is live.
 
 [Visual: source 4376c0b511]
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
@@ -285,7 +281,7 @@ A cloud region is a cluster of data centres in one area.
 [Visual: stock separate data center buildings on a campus]
 An availability zone is a separate site inside it.
 
-[On-Screen Text: UAE 2019 (Microsoft) | Bahrain 2019 (AWS) | UAE & Qatar 2022 | Doha & Dammam 2023 (Google) | Microsoft & AWS Saudi: announced for late 2026, not confirmed open]
+[On-Screen Text: 2019: Microsoft in the UAE · AWS in Bahrain]
 
 [Visual: source 2bb2e061a6]
 Microsoft's UAE regions in Dubai and Abu Dhabi opened in 2019.
@@ -294,11 +290,15 @@ AWS, Amazon's cloud arm, launched its Bahrain region the same year.
 
 [Pause]
 
+[On-Screen Text: 2022: AWS in the UAE · Microsoft in Qatar]
+
 [Visual: source e715317f19]
 In August 2022, AWS added a UAE region and Microsoft opened one in Qatar.
 
+[On-Screen Text: November 2023: Google in Doha, Dammam about to launch]
+
 [Visual: source be0ecfec85]
-DatacenterDynamics, a trade publication, reports Google launched regions in Doha and in Dammam, Saudi Arabia, in 2023.
+DatacenterDynamics, a trade publication, reported in November 2023 that Google had opened a Doha region and was about to launch one in Dammam, Saudi Arabia.
 
 [Visual: number four | Oracle cloud regions in the Gulf]
 Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai.
@@ -308,6 +308,8 @@ So a Gulf buyer already has several choices of where data is stored.
 Where the AI itself runs is the harder question.
 
 [Pause]
+
+[On-Screen Text: Microsoft and AWS Saudi regions: announced, not confirmed open]
 
 [Visual: source 2e3409a71d]
 Microsoft said its Saudi region would open in November 2026; AWS said its own was on track for December.
@@ -319,7 +321,7 @@ As of early December, we found no official confirmation that either is open.
 [Visual: stock Riyadh skyline at night]
 Regional companies offer in-country AI too.
 
-[On-Screen Text: HUMAIN, Saudi Arabia, Aug 2025: OpenAI's open models in Saudi data centres | Core42, UAE, Feb 2026: sovereign financial cloud with the Central Bank (announced)]
+[On-Screen Text: HUMAIN, August 2025: OpenAI's open models in Saudi data centres]
 
 [Visual: source 9324e6f7b3]
 HUMAIN is a Saudi AI company, majority-owned by the Public Investment Fund.
@@ -330,8 +332,10 @@ These are models a company calls from its own software, not ChatGPT.
 
 [Pause]
 
+[On-Screen Text: Core42 and CBUAE, February 2026: sovereign financial cloud, announced]
+
 [Visual: source d0dacff017]
-Core42 is G42's cloud and AI company, based in Abu Dhabi.
+Core42 is the cloud and AI company of G42, a UAE-based technology group.
 [Visual: source bcf1259476]
 In February 2026, the Central Bank of the UAE announced it had partnered with Core42 to build a sovereign financial cloud.
 [Visual: stock bank operations staff working on computers]
@@ -351,7 +355,7 @@ Finally, what to ask a vendor, and why in-country is not the same as safe.
 
 [Pause]
 
-[On-Screen Text: 1. Where is it stored, including backups? 2. Where does inference run, on which models? 3. Which steps still run abroad? 4. Does a marketplace change it? 5. If the site goes down, where is the copy?]
+[On-Screen Text: Five questions for any AI vendor]
 
 [Visual: title 1. Where is it stored, including backups?]
 One: where is my data stored at rest, including backups?
@@ -375,7 +379,7 @@ With two of its three UAE zones impaired, even storage built to survive losing o
 
 [Pause]
 
-[On-Screen Text: AWS, September 2026: unable to restore data held only in one UAE zone or only in Bahrain]
+[On-Screen Text: AWS, September 2026: single-zone UAE data and Bahrain-only data not restored]
 
 [Visual: stock IT team backing up servers to another region]
 AWS advised customers to back up data and consider moving workloads to other regions.

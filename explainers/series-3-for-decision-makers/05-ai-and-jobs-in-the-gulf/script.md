@@ -54,9 +54,9 @@ So if jobs aren't vanishing wholesale, what actually shifts first? Tasks, beginn
 
 [Pause]
 
-Here's an everyday way to see it. Think of a navigation app, like a satnav.
+Here's an everyday way to see it. Think of a navigation app.
 
-It changed navigation for every driver. That's exposure. [Pause] It makes a new driver nearly as good as a veteran on unfamiliar roads. That's augmentation, meaning AI helping a person do the work better. [Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it means fewer first jobs. [Pause] But someone still drives, decides and is responsible.
+It changed navigation for every driver. That's exposure. [Pause] It makes a new driver nearly as good as a veteran on unfamiliar roads. That's augmentation, meaning AI helping a person do the work better. [Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it can mean fewer first jobs. [Pause] But someone still drives, decides and is responsible.
 
 Now the evidence.
 
@@ -64,7 +64,7 @@ A study of 5,172 customer-support agents was published in the Quarterly Journal 
 
 [On-Screen Text: Customer-support AI assistant: +15 per cent issues resolved per hour (QJE, 2025)]
 
-On average, [Pause] issues resolved per hour rose by 15 per cent. The less experienced agents gained most, in both speed and quality. The most experienced saw small speed gains and small quality declines. That's the satnav for the new driver.
+On average, [Pause] issues resolved per hour rose by 15 per cent. The less experienced agents gained most, in both speed and quality. The most experienced saw small speed gains and small quality declines. That's the navigation app for the new driver.
 
 [Pause]
 
@@ -92,7 +92,7 @@ Experienced workers show no comparable gap. The authors say the gap comes mainly
 
 [Pause]
 
-The OECD is also preparing a brief, based on surveys of employers and workers in 14 countries. Its summary points the same way. It says there is no widespread AI-driven displacement so far. But the risk looks larger for early-career and low-skilled workers.
+In December 2026, the OECD published a brief based on surveys of employers and workers in 14 countries. Its summary points the same way. It says there is no widespread AI-driven displacement so far. But the risk looks larger for early-career and low-skilled workers.
 
 [Pause]
 
@@ -144,7 +144,7 @@ The good news: [Pause] more than 75 per cent of high-exposure jobs also have hig
 
 But the split is striking. [Pause] Most Qatari nationals have AI-exposed jobs. [Pause] For non-Qatari workers, it is about a third.
 
-The reason, the IMF says, is that nationals are concentrated in public-sector office roles. Of the high-exposure jobs nationals hold, [Pause] 35 per cent are at risk of replacement. Those are mainly clerical support roles.
+IMF staff note that Qatari nationals are mostly employed in the public sector. Of the high-exposure jobs nationals hold, [Pause] 35 per cent are at risk of replacement. Those are mainly clerical support roles.
 
 IMF staff suggest upskilling, help moving from public to private jobs, and targeted safety nets.
 
@@ -170,7 +170,7 @@ Saudi Arabia's SAMAI programme launched in September 2024. By November 2025, it 
 
 [Pause]
 
-SDAIA's president gave a newer count in September 2026. [Pause] More than 1.2 million had graduated. A second phase, SAMAI 2, had also launched.
+Dr Abdullah Alghamdi, President of SDAIA, gave a newer count in September 2026. [Pause] More than 1.2 million had graduated. A second phase, SAMAI 2, had also launched.
 
 [Pause]
 
@@ -182,7 +182,7 @@ Dubai's One Million Prompters launched in May 2024. [Pause] The goal is one mill
 
 [Pause]
 
-According to The National, a UAE newspaper, from the 2025 to 2026 school year, UAE public schools teach AI, from kindergarten to grade 12.
+According to The National, a UAE newspaper, from the 2025 to 2026 school year, UAE public schools teach an AI curriculum.
 
 [Pause]
 
@@ -193,8 +193,6 @@ Qatar's MCIT and Google Cloud, Google's cloud computing arm, plan more than 50,0
 And Oman's Makeen training initiative trained more than 11,000 Omanis. That was between 2021 and 2025.
 
 [On-Screen Text: Wissam's view]
-
-Here's where I share my own view.
 
 [DRAFT VIEW: founder to confirm]
 
@@ -218,7 +216,7 @@ Three things to remember.
 
 [Pause]
 
-One: exposed does not mean replaced. The ILO, IMF and OECD measure different things, and all point to changed tasks first.
+One: exposed does not mean replaced. The ILO, IMF and OECD measure different things, and none of them measures job losses.
 
 [Pause]
 
@@ -226,7 +224,7 @@ Two: the early signal is at the first rung. In one large study, beginners gained
 
 [Pause]
 
-Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs. That makes skilling, measured by outcomes, the first lever.
+Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs. That is why the skilling programmes matter, and why their outcomes are worth measuring.
 
 [Pause]
 
@@ -234,4 +232,4 @@ And here's what isn't known yet. When Gulf payroll data on young workers in expo
 
 [Pause 2s]
 
-In the next episode, we start the AI Explained series: the terms behind the headlines, the words you keep hearing, explained plainly. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.
+That closes AI for Decision-Makers. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.

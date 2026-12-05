@@ -1,6 +1,6 @@
 [On-Screen Text: ~600,000 GPUs planned (Nov 2025)]
 
-In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips. [Pause] US approvals so far cover up to 35,000. So how much is actually plugged in? By the end, you'll know how to tell.
+In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips. [Pause] US approvals reported so far cover up to 35,000. So how much is actually plugged in? Here is how to tell.
 
 [Pause]
 
@@ -24,7 +24,7 @@ In July 2020, the National Strategy for Data and AI was approved. It was unveile
 
 [Pause]
 
-[On-Screen Text: 2030 targets: top 15 in AI | 20,000+ specialists | ~SAR 75 billion investment | 300+ startups]
+[On-Screen Text: 2030 targets: top 15 in AI | 20,000+ specialists | 300+ startups]
 
 According to SDAIA, its 2030 targets include a place among the top 15 AI countries. [Pause] They also include more than 20,000 data and AI specialists. [Pause] SDAIA cites about 75 billion riyals of investment. [Pause] It also targets over 300 startups. Its priority sectors are education, government, healthcare, energy and mobility.
 
@@ -32,9 +32,9 @@ Then came Arabic AI. NCAI developed ALLaM, a family of large language models. A 
 
 [Pause]
 
-[On-Screen Text: HUMAIN | launched May 12, 2025]
+[On-Screen Text: HUMAIN | launched 12 May 2025]
 
-Then, on May 12, 2025, Saudi Arabia announced HUMAIN. [Pause] It was launched under the Public Investment Fund, or PIF. The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause] At launch, Tareq Amin was named chief executive.
+Then, on 12 May 2025, Saudi Arabia announced HUMAIN. [Pause] It was launched under the Public Investment Fund, or PIF. The fund says HUMAIN's job is to build the entire AI stack: data centres, cloud infrastructure, models and applications. [Pause] Its chief executive is Tareq Amin.
 
 [Pause]
 
@@ -54,13 +54,13 @@ First, two terms. A GPU is a graphics chip. It does the heavy maths that trains 
 
 [Pause] By November 2025, that had become the 600,000 chips you heard at the start, with Elon Musk's xAI as the first customer.
 
-[On-Screen Text: AMD $10B / 500 MW | AWS "$5B-plus" AI Zone | Qualcomm 200 MW | xAI 500 MW]
+[On-Screen Text: AMD: 500 MW | AWS: AI Zone | Qualcomm: 200 MW | xAI: 500 MW]
 
-AMD and HUMAIN said they would invest up to $10 billion. The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States.
+AMD and HUMAIN said they would invest up to 10 billion dollars. The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States.
 
 [Pause]
 
-AWS announced a planned investment of "$5 billion-plus" in an AI Zone in Saudi Arabia. That is separate from Amazon's own Saudi cloud region, which Amazon puts at $5.3 billion. AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI.
+AWS announced a planned investment of more than 5 billion dollars in an AI Zone in Saudi Arabia. That is separate from Amazon's own Saudi cloud region, which Amazon puts at 5.3 billion dollars. AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI.
 
 [Pause]
 
@@ -68,7 +68,7 @@ Qualcomm's deal is about inference. Inference means running a trained model to a
 
 [Pause]
 
-xAI plans a 500 megawatt data centre with HUMAIN. In February 2026, HUMAIN announced a $3 billion investment in xAI, later converted into SpaceX shares, Arab News reports.
+xAI plans a 500 megawatt data centre with HUMAIN. In February 2026, HUMAIN announced an investment of 3 billion dollars in xAI, later converted into SpaceX shares, Arab News reports.
 
 [Pause]
 
@@ -96,7 +96,7 @@ Chips need somewhere to live. So how big is it meant to get, where is it being b
 
 Start with the base. Official Saudi data cited by Fortune puts national data centre capacity in 2021 at 68 megawatts. [Pause] By early 2026, it had reached 467 megawatts.
 
-[On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 (owners, Nov 2026) | ~6 GW by 2034]
+[On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 | ~6 GW by 2034]
 
 CNBC, Fortune and S&P have reported HUMAIN's 2030 target as 1.9 gigawatts. [Pause] Since November 2026, its owners cite 3 gigawatts by 2030. The sources don't explain the difference. They may be counting different things. Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range up to 6.6.
 
@@ -112,37 +112,37 @@ On the Red Sea coast, DataVolt, a Saudi data-centre developer, plans a 1.5 gigaw
 
 [Pause]
 
-Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering 600 planes. It tells you the plan. [Pause] What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause] Then, how many seats are sold: customers like xAI or Nebius.
+Here's the easiest way to read all these numbers. A megawatt target is like an airline ordering hundreds of planes. It tells you the plan. [Pause] What counts is how many are delivered and cleared to fly: power connected, chips approved and installed. [Pause] Then, how many seats are sold: customers like xAI or Nebius.
 
-[On-Screen Text: Ownership since Nov 1, 2026: PIF 51% | Aramco 49%]
+[On-Screen Text: Ownership since 1 Nov 2026: PIF 51% | Aramco 49%]
 
-Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an overall investment target. [Pause] On 1 November 2026, Aramco completed its purchase of 49 percent. PIF keeps 51 percent, so since then HUMAIN has been majority PIF-owned. [Pause] Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and compute assets.
+Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an overall investment target. [Pause] On 1 November 2026, Aramco completed its purchase of 49 per cent. PIF keeps 51 per cent, so since then HUMAIN has been majority PIF-owned. [Pause] Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and compute assets.
 
 [Pause]
 
-Debt is arriving too. HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause] Arab News, citing Reuters, reported that HUMAIN hired Goldman Sachs to arrange at least 20 billion riyals more. [Pause] And Fortune says Amin is preparing for a stock market listing, an IPO. He has spoken of listing in Riyadh and New York by 2029. No timetable or size has been announced.
+Debt is arriving too. HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause] Earlier, in May 2026, Arab News, citing Reuters, reported that HUMAIN had hired Goldman Sachs to arrange at least 20 billion riyals. [Pause] And Fortune says Amin is preparing for a stock market listing, an IPO. He has spoken of listing in Riyadh and New York by 2029. No timetable or size has been announced.
 
 [Pause]
 
 [On-Screen Text: Wissam's view]
 
-This next part is my personal view, and nothing here is investment advice. [DRAFT VIEW: founder to confirm]
+This next part is my personal view. Nothing here is investment advice. [DRAFT VIEW: founder to confirm]
 
 [Pause]
 
-I've watched this region sign big partnerships for most of my career, and I'm proud to see Riyadh at the centre of a deal sheet like this. [Pause] HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months. [Pause] But in my experience, a signed partnership is where the work starts. The scorecard I'd watch is simpler. How many megawatts are switched on? How many approved chips are racked and running? [Pause] And which paying customers are using them? [Pause] So the next time you see a big gigawatt headline, ask the airline question. [Pause] How many planes are flying, and how many seats are sold?
+I've watched this region sign big partnerships for most of my career, and it means a lot to me to see Riyadh at the centre of a deal sheet like this. [Pause] HUMAIN has signed with NVIDIA, AMD, AWS, Qualcomm and Microsoft in about eighteen months. [Pause] But in my experience, a signed partnership is where the work starts. The scorecard I'd watch is simpler. How many megawatts are switched on? How many approved chips are racked and running? [Pause] And which paying customers are using them? [Pause] So the next time I see a big gigawatt headline, I'll ask the airline question. [Pause] How many planes are flying, and how many seats are sold?
 
 [Section: Arabic AI and the people problem]
 
 Chips are only half the story. The other half is models and people.
 
-A model's knowledge comes from tokens: small chunks of text, roughly word pieces. The ALLaM 7B preview has seven billion parameters. Parameters are the internal settings a model adjusts while learning. [Pause] It was trained from scratch on 5.2 trillion tokens. The training ran first on English, then on mixed Arabic and English.
+We met ALLaM, and how it was trained, in the Arabic models episode. [Pause] Its 7B version was trained from scratch on 5.2 trillion tokens, small chunks of text.
 
 [Pause]
 
 [On-Screen Text: HUMAIN Chat, powered by ALLaM 34B (Aug 2025)]
 
-In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android. It runs on ALLaM 34B and is hosted end to end inside the kingdom. HUMAIN says more than 600 domain experts helped refine it.
+HUMAIN Chat, also from that episode, runs on ALLaM 34B and is hosted end to end inside the kingdom. HUMAIN says more than 600 domain experts helped refine it.
 
 [Pause]
 
@@ -150,7 +150,7 @@ Aramco has its own industrial model, METABRAIN. In February 2025, Aramco said a 
 
 [On-Screen Text: SAMAI: 1 million+ trained | 50% AI hiring gap]
 
-Then people. [Pause] SDAIA's "One Million Saudis in AI" programme passed one million citizens trained, the Saudi Press Agency reported. Fifty-two percent were women. Yet Saudi Arabia's human resources minister has said AI roles face a 50 percent hiring gap. [Pause] Training at scale and hiring experts are not the same problem.
+Then people. [Pause] SDAIA's "One Million Saudis in AI" programme passed one million citizens trained, the Saudi Press Agency reported. Fifty-two per cent of those who registered were women. Yet His Excellency Ahmed Al-Rajhi, Saudi Arabia's Minister of Human Resources and Social Development, has said AI roles face a 50 per cent hiring gap. [Pause] Training at scale and hiring experts are not the same problem.
 
 [Section: Saudi and the UAE: two playbooks]
 
@@ -162,7 +162,7 @@ Finally, how Saudi Arabia and the UAE compare, using only what the sources compa
 
 [Pause]
 
-By 2030, S&P expects the two countries together to add about two to three gigawatts. It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. [Pause] The research firm 451 Research puts average build costs at about $11 million per megawatt in the UAE. In Saudi Arabia, it's about $13 million.
+By 2030, S&P expects the two countries together to add about two to three gigawatts. It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. [Pause] The research firm 451 Research puts average build costs at about 11 million dollars per megawatt in the UAE. In Saudi Arabia, it's about 13 million dollars.
 
 [Pause]
 
@@ -172,7 +172,7 @@ The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt clust
 
 Three things to remember.
 
-One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company. Since November 2026, it's majority PIF-owned, with Aramco holding 49 percent.
+One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company. Since November 2026, it's majority PIF-owned, with Aramco holding 49 per cent.
 
 [Pause]
 

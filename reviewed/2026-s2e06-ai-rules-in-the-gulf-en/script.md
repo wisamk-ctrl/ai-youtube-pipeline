@@ -2,13 +2,13 @@
 
 [Face]
 In the UAE, one AI tool can fall under any of three data protection laws. [Pause]
-[Visual: stock Dubai financial district towers at dusk]
+[Visual: title Which side of the free-zone line?]
 Which one depends on which side of a free-zone line your company sits.
 
 [Pause]
 
-[Visual: stock legal documents and a laptop on a desk, close-up]
-By the end, you'll have a clear map of the Gulf's AI and data rules.
+[Visual: title A map of the Gulf's AI and data rules]
+This episode is a map of the Gulf's AI and data rules.
 
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
@@ -22,16 +22,16 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 [Visual: title Information, not legal advice]
 Quick note: this is information, not legal advice.
 [Visual: stock lawyer reading a contract at a desk]
-Rules change, so check the current text with a lawyer.
+Rules change, and the current official text and a qualified lawyer have the final word.
 
 [Pause]
 
-[Visual: stock stack of law books on a table]
+[Visual: title Why no single Gulf AI law?]
 First, why there is no single "Gulf AI law." [Pause] Start with one country.
 
 [On-Screen Text: UAE: federal (onshore), DIFC, ADGM]
 
-[Visual: stock law firm meeting room with lawyers talking]
+[Visual: title Four data protection regimes]
 The law firm Stephenson Harwood counts four data protection regimes across the UAE and Saudi Arabia.
 [Visual: number 3 | Data protection regimes in the UAE alone]
 Three are in the UAE alone. [Pause]
@@ -40,11 +40,11 @@ A regime is a set of rules on personal data, plus a regulator to enforce them.
 
 [Pause]
 
-[Visual: stock Dubai Sheikh Zayed Road skyline]
+[Visual: title Onshore: the UAE mainland]
 One covers the mainland, what lawyers call onshore.
-[Visual: stock DIFC Gate building in Dubai]
+[Visual: title DIFC: Dubai International Financial Centre]
 One covers the Dubai International Financial Centre, or DIFC.
-[Visual: stock Al Maryah Island towers in Abu Dhabi]
+[Visual: title ADGM: Abu Dhabi Global Market]
 And one covers Abu Dhabi Global Market, or ADGM.
 
 [Pause]
@@ -56,9 +56,9 @@ Same city. We'll get to why.
 
 [Pause]
 
-[Visual: stock Riyadh Kingdom Centre tower at night]
+[Visual: title Saudi Arabia: the fourth regime]
 Saudi Arabia is the fourth.
-[Visual: stock government building entrance with columns]
+[Visual: title Its own law, its own regulator]
 Each regime has its own law and its own regulator.
 
 [Visual: title One size does not fit all]
@@ -67,7 +67,7 @@ The law firm HFW warns that a "one size fits all" Gulf strategy raises the risk 
 [Pause]
 
 [Visual: stock customer filling in a consent form on a tablet]
-Here's how different they are. Ask a basic question. When can you use someone's personal data without their consent?
+Here's how different they are. Take a basic question. When can you use someone's personal data without their consent?
 
 [Pause]
 
@@ -87,9 +87,9 @@ Four regimes, three answers.
 
 [Pause]
 
-[Visual: stock judge's gavel on a wooden desk]
+[Visual: title Binding law, voluntary guidance]
 Now the most important split for AI. [Pause] Data protection laws are binding.
-[Visual: stock printed guidelines booklet on an office desk]
+[Visual: title "Soft law": mostly voluntary]
 The AI ethics documents we look at here are mostly voluntary, often called "soft law."
 
 [On-Screen Text: Binding laws vs voluntary guidance]
@@ -118,12 +118,12 @@ It is the federal Personal Data Protection Law, or PDPL.
 
 [On-Screen Text: UAE PDPL: issued 20 Sep 2021 · in force 2 Jan 2022]
 
-[Visual: stock official documents with a stamp, close-up]
+[Visual: title Issued September 2021, in force January 2022]
 The official portal says it was issued in September 2021 and took effect in January 2022.
 
 [Pause]
 
-[Visual: stock thick binder of regulations on a desk]
+[Visual: title What are Executive Regulations?]
 But a law like this needs Executive Regulations.
 [Visual: stock person reading detailed rules in a printed document]
 Those are the detailed rules on how it works in practice.
@@ -132,22 +132,20 @@ Those are the detailed rules on how it works in practice.
 
 [Visual: title Executive Regulations: not yet published]
 As of late November 2026, they had not been published on the official legislation portal. [Pause]
-[Visual: stock lawyers discussing a document in an office]
+[Visual: title ABS Partners: "yet to be issued"]
 The law firm ABS Partners also says they are "yet to be issued."
 
-[Visual: stock government cabinet meeting room with empty chairs]
+[Visual: title Penalty amounts: none published]
 Penalty amounts come separately. The law leaves them to a Cabinet decision, and as of November 2026 our sources show none published.
 
 [Pause]
 
-[Visual: stock signing a consent form with a pen]
-The law's text already lists duties. You need consent, unless an exception applies.
 [Visual: stock filing cabinet drawers with records]
-You keep a record of the data you process.
+The law's text already lists duties: consent unless an exception applies, and a record of the data processed.
 [Visual: stock encryption code animation on a screen]
-You secure it, with measures such as encryption. [Pause]
+Security measures, such as encryption, are on the list. [Pause]
 [Visual: stock IT security team responding at computers]
-And if there's a breach, you tell the regulator.
+So is notifying the regulator of a breach.
 
 [Pause]
 
@@ -177,14 +175,14 @@ In June 2026, the UAE approved a new Artificial Intelligence and Data Authority.
 [Visual: stock officials meeting in a government conference room]
 The announcement called it "the single national body" for data, AI and digital government, reporting directly to the Cabinet.
 
-[Visual: stock office staff moving to a new government workplace]
+[Visual: title Three bodies become one]
 It takes over functions from three bodies, including the UAE Data Office.
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
-His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it.
+His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, was appointed to chair it.
 
 [Pause]
 
-[Visual: stock policy documents on a desk, close-up]
+[Visual: title Mandate: policies, laws and standards]
 Its mandate includes proposing policies and laws, and setting standards for data and AI.
 
 [Pause]
@@ -205,7 +203,7 @@ They say plainly: "The guidelines are non-binding."
 
 [Section: DIFC and ADGM, where AI rules get specific]
 
-[Visual: stock Dubai International Financial Centre at night]
+[Visual: title The financial free zones: DIFC and ADGM]
 So where do the rules actually name AI? [Pause] In the financial free zones.
 
 [On-Screen Text: DIFC Regulation 10 — AI and personal data]
@@ -219,7 +217,7 @@ In plain words, AI.
 
 [Pause]
 
-[Visual: stock financial district office towers in Dubai]
+[Visual: title Full enforcement from January 2026]
 According to Stephenson Harwood, it moved to full enforcement from January 2026.
 
 [Pause]
@@ -262,7 +260,6 @@ The regulator sent out 601 assessments.
 
 [Pause]
 
-[Visual: stock Abu Dhabi Al Maryah Island at night]
 [Visual: number 28 million US dollars | ADGM fine ceiling]
 Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
 
@@ -277,7 +274,7 @@ One was a 20,000-dollar fine in May 2024.
 
 [Visual: stock team assessing a new technology in a meeting room]
 On AI, ADGM's guidance names it as a new technology that calls for an impact assessment.
-[Visual: stock lawyer signing a contract with standard clauses]
+[Visual: title ADGM's standard contract clauses]
 And ADGM publishes its own standard contract clauses for transfers.
 
 [Pause]
@@ -295,7 +292,7 @@ Everywhere else needs a visa, meaning a contract or safeguard.
 
 [On-Screen Text: QFC · ADGM · DIFC — mutual adequacy, Jan 2026]
 
-[Visual: stock Doha West Bay skyline at dusk]
+[Visual: title QFC, ADGM, DIFC: mutual adequacy]
 In January 2026, the Qatar Financial Centre, ADGM and DIFC put each other on their adequacy lists.
 [Visual: stock secure data transfer between two servers, network animation]
 Data moves between them without extra paperwork.
@@ -304,14 +301,14 @@ Data moves between them without extra paperwork.
 But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause]
 [Visual: stock office employee sending a customer file from a laptop]
 So picture a firm in the DIFC sending a customer file to its own affiliate on the Dubai mainland.
-[Visual: stock Dubai downtown towers in daylight]
+[Visual: title Same company, same city: still a visa]
 Same company, same city, and that file still needs a visa.
 
 [Pause]
 
 [Visual: stock legal code book open on a desk]
 Onshore UAE has written visa rules into law.
-[Visual: stock blank contract template on a desk with a pen]
+[Visual: title No visa-free list, no standard clauses]
 But so far it has published no visa-free list and no standard contract clauses.
 
 [Section: Saudi Arabia and Qatar]
@@ -325,7 +322,7 @@ Now Saudi Arabia, where enforcement is already under way.
 The Saudi PDPL took effect in September 2023.
 [Visual: stock business team working on compliance in an office]
 Businesses generally had until September 2024 to comply.
-[Visual: source 00e2a01e03]
+[Visual: title Regulator: SDAIA]
 The regulator is SDAIA, the Saudi Data and AI Authority. [Pause]
 [Visual: stock international business offices with computers]
 The law also reaches companies abroad that process data of people living in the Kingdom of Saudi Arabia.
@@ -343,7 +340,7 @@ Fines reach 5 million riyals per breach and can double for repeat violations.
 
 [Visual: number 48 decisions | SDAIA actions against violators, 2025]
 And it is being enforced. SDAIA says it issued 48 decisions against violators in 2025. [Pause]
-[Visual: stock company lawyer writing a formal reply letter]
+[Visual: number five days | To answer an alleged violation]
 A company gets five days to answer an alleged violation.
 
 [Pause]
@@ -371,7 +368,7 @@ Under the principles, high-risk systems are to undergo conformity assessments, m
 
 [Pause]
 
-[Visual: stock officials reviewing draft amendments at a table]
+[Visual: title October 2026: SDAIA consults on amendments]
 The rules keep moving. In October 2026, SDAIA consulted on amendments that could mean more breaches must be reported.
 
 [Pause]
@@ -414,7 +411,7 @@ They should keep an inventory of every model, with its purpose and risk rating.
 [Pause]
 
 [Visual: stock data scientist testing a model on a laptop]
-Models should be bias-tested, meaning checked for unfair outcomes, at least once a year, or whenever a model is materially changed. [Pause]
+Models should be bias-tested, meaning checked for unfair outcomes, once a year, or whenever a model is materially changed. [Pause]
 [Visual: stock bank customer reading a letter at home]
 The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
 
@@ -430,7 +427,7 @@ It also says personal data must follow the rules on data being retained in the c
 [Pause]
 
 [Visual: stock software sales meeting with bank managers]
-So if you sell AI to a bank here, expect these questions.
+So anyone selling AI to a bank here can expect these questions.
 [Visual: title Can the bank switch it off?]
 Can the bank switch it off? Where is the bias test? What is the model's risk rating?
 
@@ -439,14 +436,14 @@ Can the bank switch it off? Where is the bias test? What is the model's risk rat
 [On-Screen Text: Wissam's view]
 
 [Visual: stock professional working at a laptop by a window]
-What follows is my personal view. It is not legal advice.
+This next part is my personal view. It is not legal advice.
 
 [Visual: stock salesman presenting software to bankers in a meeting]
 I sold software to banks in this region for many years, and I noticed one pattern. [Pause]
-[Visual: stock bank headquarters tower in Dubai]
+[Visual: title Banks: where rules get rehearsed]
 Banks are where rules get rehearsed.
-[Visual: stock person reading a regulatory guidance document]
-If you want a sense of where AI governance may go next, the central bank notes are a good place to start.
+[Visual: title The UAE central bank's guidance note]
+If you want a sense of where AI governance may go next, the UAE central bank's guidance note is a good place to start.
 
 [Pause]
 
@@ -459,10 +456,6 @@ Explanations in Arabic and English. I think those are sensible habits for any se
 
 [Pause]
 
-[Visual: stock businessman thinking at his desk]
-My second view is about patience. I wouldn't wait for every detail.
-[Visual: stock client consulting a lawyer in an office]
-The law's text is published, and a lawyer can tell you what applies to you today. [Pause]
 [Visual: stock officials discussing a draft policy at a round table]
 And I like the direction. Regulators here publish, consult and update.
 [Visual: stock IT manager reviewing where company servers are located]
@@ -472,17 +465,17 @@ The companies that will feel most at home already know where their data sits, an
 
 [Section: The bottom line]
 
-[Visual: stock row of law books on a shelf]
+[Visual: title Three things to remember]
 Three things to remember.
 
 [Visual: title No single Gulf AI law]
 One: there is no single Gulf AI law.
-[Visual: stock Dubai and Abu Dhabi business districts aerial]
+[Visual: title Where the company sits decides]
 Several data regimes apply, and in the UAE, where your company sits decides which one.
 
 [Visual: title Regulation 10 and the banks]
-Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the central banks' guidance for banks.
-[Visual: stock voluntary code of conduct booklet on a desk]
+Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the UAE central bank's guidance note for banks.
+[Visual: title Ethics documents: mostly voluntary]
 The ethics documents are mostly voluntary.
 
 [Pause]
@@ -494,7 +487,7 @@ Saudi Arabia also asks why the data is travelling.
 
 [On-Screen Text: Informational only, not legal advice]
 
-[Visual: stock closing a legal folder on a desk]
+[Visual: title Information, not legal advice]
 And again, this is information, not legal advice.
 
 [Face]
