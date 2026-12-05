@@ -1,5 +1,5 @@
 {
- "next": 8,
+ "next": 9,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -110,6 +110,22 @@
    "on": "Gemini 4 Live Answers in 0.39 Seconds #Shorts",
    "n": 7,
    "seen": "2026-12-04",
+   "status": "answered"
+  },
+  "youtube:UgyKEowZBSak8VJd4Ph4AaABAg": {
+   "platform": "youtube",
+   "id": "UgyKEowZBSak8VJd4Ph4AaABAg",
+   "post": "TkzXiSFJIQE",
+   "author": "@InfiniteTunnel-x5i",
+   "text": "My answer: not by default. It sounds impressive until you read the fine print. AI can strengthen data security, but only as part of a governed system, not a plug-and-play shortcut.",
+   "at": "2026-12-04T14:35:56Z",
+   "likes": 1,
+   "answered": true,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=TkzXiSFJIQE&lc=UgyKEowZBSak8VJd4Ph4AaABAg",
+   "on": "DoorDash Data Hit in AI Breach #Shorts",
+   "n": 8,
+   "seen": "2026-12-05",
    "status": "answered"
   }
  },

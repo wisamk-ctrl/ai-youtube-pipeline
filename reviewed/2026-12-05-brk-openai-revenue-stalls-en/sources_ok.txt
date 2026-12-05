@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-05 01:02 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI's revenue stalled in November, the Wall Street Journal reports.  ← Yahoo Finance (71b1926ef8)
+- (2) The ChatGPT maker hit $50 billion in annualized revenue.  ← Yahoo Finance (71b1926ef8)
+- (3) That is almost 20% below its internal fourth-quarter target.  ← Yahoo Finance (71b1926ef8)
+- (4) Growth was essentially flat since September, the report says.  ← Yahoo Finance (71b1926ef8)
+- (5) Oracle stock fell 8.7% on Friday, Yahoo Finance reports.  ← Yahoo Finance (71b1926ef8)
+- (6) OpenAI is Oracle's anchor AI cloud customer.  ← Yahoo Finance (71b1926ef8)
+- (7) Broadcom fell 8.4% and Intel 7% as chip stocks slid.  ← GuruFocus (4231015492), 24/7 Wall St. (7c5ed3d7e0), Yahoo Finance (4f5eee755b)
+- (8) Will Gulf data center plans slow if AI demand cools?  ← regional line, no facts
