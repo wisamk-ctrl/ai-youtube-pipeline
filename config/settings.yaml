@@ -111,6 +111,21 @@ ingestion:
       - {name: Damilare Dosunmu,   platform: x, handle: tarykuh,       url: "https://x.com/tarykuh",         region: africa}  # Nigeria; ex-TechCabal, Rest of World
       - {name: TestingCatalog,     platform: x, handle: testingcatalog, url: "https://x.com/testingcatalog", region: ""}      # AI product launches as they ship
       - {name: Tibor Blaho,        platform: x, handle: btibor91,      url: "https://x.com/btibor91",        region: ""}      # AI product changes, spotted early
+      # Industry leaders (founder 2026-12-05). Handles and activity checked in Chrome that day.
+      - {name: Sam Altman, platform: x, handle: sama, url: "https://x.com/sama", region: ""}  # OpenAI CEO; 6.4M
+      - {name: Greg Brockman, platform: x, handle: gdb, url: "https://x.com/gdb", region: ""}  # OpenAI president; 1.1M
+      - {name: Demis Hassabis, platform: x, handle: demishassabis, url: "https://x.com/demishassabis", region: ""}  # Google DeepMind CEO; 1.9M
+      - {name: Sundar Pichai, platform: x, handle: sundarpichai, url: "https://x.com/sundarpichai", region: ""}  # Google CEO; 11.8M
+      - {name: Satya Nadella, platform: x, handle: satyanadella, url: "https://x.com/satyanadella", region: ""}  # Microsoft CEO; 9.5M
+      - {name: Mustafa Suleyman, platform: x, handle: mustafasuleyman, url: "https://x.com/mustafasuleyman", region: ""}  # Microsoft AI CEO; 1.1M
+      - {name: Logan Kilpatrick, platform: x, handle: OfficialLoganK, url: "https://x.com/OfficialLoganK", region: ""}  # Google AI Studio / Gemini launches; 427K
+      - {name: Clement Delangue, platform: x, handle: ClementDelangue, url: "https://x.com/ClementDelangue", region: ""}  # Hugging Face CEO, open models; 740K
+      - {name: Andrej Karpathy, platform: x, handle: karpathy, url: "https://x.com/karpathy", region: ""}  # researcher; 4.5M
+      - {name: Andrew Ng, platform: x, handle: AndrewYNg, url: "https://x.com/AndrewYNg", region: ""}  # DeepLearning.AI; 2M
+      - {name: Jeff Bezos, platform: x, handle: JeffBezos, url: "https://x.com/JeffBezos", region: ""}  # Amazon founder; posts Amazon AI news among other topics; 10.2M
+      - {name: Andy Jassy, platform: x, handle: ajassy, url: "https://x.com/ajassy", region: ""}  # Amazon CEO, AWS news; 5.8M
+      - {name: Omar Sultan AlOlama, platform: x, handle: OmarSAlOlama, url: "https://x.com/OmarSAlOlama", region: gulf}  # UAE Minister of State for AI; posts rarely; 67K
+      - {name: Peng Xiao, platform: linkedin, url: "https://www.linkedin.com/in/reachpeng/", region: gulf}  # G42 Group CEO
 
   # Sources driven by config/watchlist.yaml (all free, no keys)
   watchlist:
