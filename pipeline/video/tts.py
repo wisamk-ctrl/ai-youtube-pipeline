@@ -199,7 +199,7 @@ def _arabic_voice(pieces, ar, dest: Path, cid: str, sha: str, heygen_fn) -> tupl
     s = dict(ar["settings"], model_id=ar["model"])
     work = dest.parent / "arabic_names" / f"{cid}-{sha[:8]}"
     mp3, secs = arabic_names.splice(pieces, work, heygen_fn,
-                                    lambda t: eleven_tts.speak(t, ar["voice"], ar["key"], s)[0])
+                                    lambda t: (lambda r: (r[0], r[2]))(eleven_tts.speak(t, ar["voice"], ar["key"], s)))
     final = work.parent / f"{dest.parent.name}-{cid}-{sha[:8]}.mp3"
     final.write_bytes(mp3.read_bytes())
     url = eleven_tts.publish([final], f"voice-{dest.parent.name}")[final.name]

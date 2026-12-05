@@ -49,10 +49,10 @@ def test_splice_joins_heygen_and_elevenlabs_pieces(tmp_path: Path):
     heard = []
     out, secs = arabic_names.splice([("en", "Hello"), ("ar", "دبي"), ("en", "bye")], tmp_path / "w",
                                     lambda t: heard.append(t) or "https://x/en.mp3",
-                                    lambda t: heard.append(t) or (src / "ar.mp3").read_bytes(),
+                                    lambda t: heard.append(t) or ((src / "ar.mp3").read_bytes(), []),
                                     fetch=lambda url, timeout: R())
-    assert heard == ["Hello", "دبي", "bye"]
-    assert out.exists() and 2.4 < secs < 2.8
+    assert heard == ["Hello", "Hello دبي bye", "bye"]    # the name is read inside its English context
+    assert out.exists() and 2.3 < secs < 2.7
 
 
 def test_voice_week_splices_only_chunks_with_names(tmp_path: Path, monkeypatch):
@@ -92,3 +92,23 @@ def test_a_voice_made_before_the_switch_is_not_current_for_chunks_with_names(tmp
     cfg = {"language": "en", "video": {"elevenlabs": {"arabic_names": True, "names_voice_id": "ev"}}}
     assert tts.is_current(f, chunks, None) is True          # the old check, without the settings
     assert tts.is_current(f, chunks, None, cfg) is False
+
+
+def test_context_and_name_span():
+    pieces = [("en", "Let's start right here in"), ("ar", "أبوظبي"), ("en", ", with a plan for all")]
+    assert arabic_names.context(pieces, 1) == ("start right here in", ", with a plan")
+    words = [{"word": w, "start": i * 0.5, "end": i * 0.5 + 0.4} for i, w in
+             enumerate(["start", "right", "here", "in", "أبوظبي", ",", "with"])]
+    assert arabic_names.name_span(words, "start right here in", "أبوظبي") == (2.0, 2.4)
+    assert arabic_names.name_span(words[:3], "start right here in", "أبوظبي") is None
+
+
+def test_a_loud_piece_is_levelled_to_its_neighbours(tmp_path: Path):
+    loud, quiet = tmp_path / "loud.wav", tmp_path / "quiet.wav"
+    for f, vol in ((loud, 3.0), (quiet, 0.6)):   # about 14 dB apart, within the 12 dB each way it may move
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                        f"sine=frequency=300:duration=1,volume={vol}", str(f)], check=True)
+    a, b = tmp_path / "a.wav", tmp_path / "b.wav"
+    arabic_names._clean(loud, a)
+    arabic_names._clean(quiet, b)
+    assert abs(arabic_names._mean_db(a) - arabic_names._mean_db(b)) < 2.0
