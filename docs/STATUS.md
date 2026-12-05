@@ -404,9 +404,10 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   ("As of early December, we found no official confirmation…"); Fanar 3.0 "in progress" on fanar.qa; the OECD brief
   on AI and jobs published 1 Dec 2026 (S3 ep 5 rewritten to it). S3 ep 4's EU AI Act passage cut: Article 4 was
   amended in July 2026 and the line no longer matched the official text.
-- **Open for the founder:** S2 ep 5 JLL "conflict" line (keep or cut); S3 ep 5 "next episode" line (release order);
-  S3 ep 4 hook "Dubai's own government survey points the same way" (the MBRSG survey measures awareness, a loose
-  match); S3 ep 4 runs ~1,400 words, under the series floor; S2 ep 3 Capitol card, ep 4 second Seloom photo,
+- **Founder 2026-12-05:** "conflict" cut from the S2 ep 5 JLL line; S3 ep 5 closes "That closes AI for
+  Decision-Makers" (any release order); the loose Dubai-survey sentence cut from the S3 ep 4 hook. Explainers go to
+  **about 20 minutes** (~3,000 words) with more explanation, pilot S2 ep 6 first; Arabic versions come after the
+  English is lengthened. Still open: S2 ep 3 Capitol card, ep 4 second Seloom photo,
   ep 6 Dubai skylines, ep 7 MGX unexplained (no replacement in the review); S2 ep 4 timeline chart still to add.
 - **Re-check on recording day:** Stargate UAE's first 200 MW, S2 ep 6 Executive Regulations ("as of 26 November").
 - **Next:** `voicelisten` on each of the 11, then fresh 720p drafts.
