@@ -2,74 +2,74 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 40.12
+      "seconds": 39.96
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 189.16
+      "seconds": 179.15
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 45.92
+      "seconds": 235.04
     },
     {
       "stage": "edited cut",
-      "seconds": 36.34
+      "seconds": 36.68
     },
     {
       "stage": "cue cards",
-      "seconds": 13.13
+      "seconds": 11.12
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 109.64
+      "seconds": 76.2
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 129.49
+      "seconds": 222.8
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 44.58
+      "seconds": 54.51
     },
     {
       "stage": "thumbnails",
-      "seconds": 1.27
+      "seconds": 0.9
     },
     {
       "stage": "shorts",
-      "seconds": 131.61
+      "seconds": 93.63
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 1.5
+      "seconds": 2.02
     },
     {
       "stage": "visuals: stock pick (+ late downloads)",
-      "seconds": 3.96
+      "seconds": 22.75
     },
     {
       "stage": "visuals: stock encodes",
-      "seconds": 10.27
-    },
-    {
-      "stage": "visuals: photos",
-      "seconds": 0.38
+      "seconds": 103.4
     },
     {
       "stage": "visuals: generated motion",
-      "seconds": 28.35
+      "seconds": 97.9
+    },
+    {
+      "stage": "visuals: photos",
+      "seconds": 0.94
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
-      "seconds": 13.71
+      "seconds": 66.23
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 85.81
+      "seconds": 400.98
     }
   ],
-  "total_s": 741.26
+  "total_s": 950.01
 }
