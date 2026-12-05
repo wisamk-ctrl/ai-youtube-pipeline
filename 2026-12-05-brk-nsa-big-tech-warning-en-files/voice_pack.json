@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-05-brk-nsa-big-tech-warning-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Apple, Google, Microsoft and OpenAI issued a joint warning. It follows a warning from the US National Security Agency. They say AI-driven threats can overcome existing security measures. Amazon, Anthropic and Oracle also urge organisations to update fast. Neither the NSA nor the companies specified their findings. The NSA points to post-quantum cryptography, built to withstand quantum computer attacks. Britain's cyber centre targets completion of that migration by 2035. Will Gulf organisations speed up their switch to post-quantum encryption?"
+    }
+  ]
+}
