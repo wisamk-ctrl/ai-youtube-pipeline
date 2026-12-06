@@ -50,12 +50,12 @@ By that timetable, 2026 sits between the second phase and the last one.
 
 [Pause]
 
-[On-Screen Text: 2030 targets: top 15 in AI | 20,000+ specialists | ~SAR 75 billion investment | 300+ startups]
+[On-Screen Text: 2030 targets: top 15 in AI | 20,000+ specialists and experts | ~SAR 75 billion investment | 300+ startups]
 
 [Visual: number top 15 | AI countries, SDAIA's 2030 target]
 According to SDAIA, its 2030 targets include a place among the top 15 AI countries. [Pause]
 [Visual: stock data scientists working at computers]
-They also include more than 20,000 data and AI specialists. [Pause]
+They also include more than 20,000 data and AI specialists and experts. [Pause]
 [Visual: number about 75 billion riyals | investment cited by SDAIA]
 SDAIA cites about 75 billion riyals of investment. [Pause]
 [Visual: source 4774f4797f]
@@ -117,7 +117,7 @@ Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider i
 [Visual: stock business executives signing an agreement]
 Next, the partners, and the gap between chips announced and chips approved.
 [Visual: title Episode five: the data centre boom]
-Episode five of this series looks at these deals, and the data-centre boom behind them, in more depth. Here's the short version.
+Episode five of this series looks at the data-centre boom behind these deals. Here are the deals themselves.
 
 [Pause]
 
@@ -127,7 +127,7 @@ A GPU is a graphics chip.
 [Visual: stock GPU cluster with blinking lights]
 It does the heavy maths that trains and runs AI.
 [Visual: stock electrical substation power lines]
-Data centre size is measured in power. A megawatt is a million watts. A gigawatt is a thousand megawatts.
+Data centre size is measured in power, in megawatts and gigawatts. Episode five explains them; in short, a gigawatt is a thousand megawatts.
 
 [On-Screen Text: NVIDIA: up to 500 MW | first phase 18,000 GB300 chips (May 2025)]
 
@@ -148,7 +148,7 @@ By November 2025, that had become the 600,000 chips you heard at the start, with
 [On-Screen Text: AMD $10B / 500 MW | AWS "$5B-plus" AI Zone | Qualcomm 200 MW | xAI 500 MW]
 
 [Visual: number up to $10 billion | AMD and HUMAIN]
-AMD and HUMAIN said they would invest up to $10 billion.
+AMD and HUMAIN said they would invest up to 10 billion dollars.
 [Visual: stock data center construction site with cranes]
 The aim is 500 megawatts over five years, at sites from Saudi Arabia to the United States.
 
@@ -157,7 +157,7 @@ The aim is 500 megawatts over five years, at sites from Saudi Arabia to the Unit
 [Visual: source d101e283f6]
 AWS announced a planned investment of "$5 billion-plus" in an AI Zone in Saudi Arabia.
 [Visual: number $5.3 billion | Amazon's Saudi cloud region]
-That is separate from Amazon's own Saudi cloud region, which Amazon puts at $5.3 billion.
+That is separate from Amazon's own Saudi cloud region, which Amazon puts at 5.3 billion dollars.
 [Visual: stock students in a computer training class]
 AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI.
 
@@ -175,12 +175,12 @@ In October 2025, HUMAIN said it was targeting 200 megawatts of Qualcomm inferenc
 [Visual: source 92126cf11f]
 xAI plans a 500 megawatt data centre with HUMAIN.
 [Visual: number $3 billion | HUMAIN investment in xAI, now SpaceX shares]
-In February 2026, HUMAIN announced a $3 billion investment in xAI, later converted into SpaceX shares, Arab News reports.
+In February 2026, HUMAIN announced an investment of 3 billion dollars in xAI, later converted into SpaceX shares, Arab News reports.
 
 [Pause]
 
 [Visual: source a22ac09ed6]
-In August 2026, Microsoft said it plans to offer ALLaM through Microsoft Foundry, its platform for businesses to build with AI models.
+ALLaM was already on Microsoft's Azure. In August 2026, Microsoft said it plans to offer HUMAIN's ALLaM models through Microsoft Foundry, its platform for businesses to build with AI models.
 [Visual: stock office worker using an AI assistant on a laptop]
 ALLaM would also come to the Microsoft 365 Copilot ecosystem.
 [Visual: stock bank employees working at computers]
@@ -189,7 +189,7 @@ For a Saudi ministry or bank already on Microsoft, that is how ALLaM could arriv
 [Pause]
 
 [Visual: stock telecom data center exterior]
-HUMAIN also has a joint venture with stc's data centre arm, Center3, for up to 1 gigawatt, starting at 250 megawatts.
+HUMAIN also has a joint venture with Center3, the data centre arm of the Saudi telecoms group stc, for up to 1 gigawatt, starting at 250 megawatts.
 
 [Pause]
 
@@ -235,14 +235,14 @@ That's almost seven times in five years. [Pause]
 [Visual: stock aerial view of a data center campus under construction]
 Yet HUMAIN's earlier 2030 target alone, 1.9 gigawatts, is about four times that again.
 
-[On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 (owners, Nov 2026) | ~6 GW by 2034]
+[On-Screen Text: HUMAIN targets: 1.9 GW (earlier) | up to 3 GW by 2030 (owners, Nov 2026) | ~6 to 6.6 GW by 2034]
 
 [Visual: number 1.9 gigawatts | HUMAIN's 2030 target, as reported]
 CNBC, Fortune and S&P have reported HUMAIN's 2030 target as 1.9 gigawatts. [Pause]
 [Visual: number 3 gigawatts by 2030 | as cited by HUMAIN's owners]
 Since November 2026, its owners cite 3 gigawatts by 2030. The sources don't explain the difference. They may be counting different things.
 [Visual: number about 6 gigawatts | by 2034, as reported]
-Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range up to 6.6.
+Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range up to 6.6, the figure HUMAIN set at its May 2025 launch.
 
 [Pause]
 
@@ -250,14 +250,14 @@ Further out, several outlets report about 6 gigawatts by 2034. S&P gives a range
 On the ground, HUMAIN broke ground in Riyadh and Dammam in August 2025.
 [Visual: stock data center under construction with steel frame]
 Each site was planned at 100 megawatts. [Pause]
+[Visual: stock construction workers at a data center site]
+Both were expected to open in the second quarter of 2026.
 [Visual: source aa9b6ea111]
 That same month, CNBC reported the planned pace: 50 megawatts built by the fourth quarter of 2025, then 50 more each quarter into 2026.
 [Visual: title A schedule to check against reality]
 That's exactly the kind of schedule worth checking against what is actually switched on.
-[Visual: stock construction workers at a data center site]
-Both were expected to open in the second quarter of 2026.
 [Visual: title Not confirmed live]
-None of the sources we checked confirms they went live.
+None of the sources we checked confirms the two sites went live.
 [Visual: source f4acd892cd]
 DCD, a data-centre trade publication, reported at the time that chip delivery depended on US government approval.
 
@@ -292,7 +292,7 @@ Now the money. As of August 2025, CNBC reported that HUMAIN did not disclose an 
 [Visual: number 23 billion dollars | announced for technology partnerships, per CNBC]
 It had announced pieces, though: 23 billion dollars for technology partnerships, CNBC said. [Pause]
 [Visual: number 10 billion dollars | HUMAIN venture fund, per CNBC]
-And a 10-billion-dollar venture fund, meaning money invested in young companies in exchange for a stake.
+And a venture fund of 10 billion dollars, meaning money invested in young companies in exchange for a stake.
 [Visual: title Term sheet: the main terms, on paper]
 The Aramco stake shows how long a deal takes to go from paper to done.
 [Visual: stock executives reviewing a term sheet at a table]
@@ -370,20 +370,12 @@ Chips are only half the story.
 [Visual: stock team of engineers at computers in an office]
 The other half is models and people.
 
-[Visual: generated stream of small glowing blocks flowing into a neural network, dark blue]
-A model's knowledge comes from tokens: small chunks of text, roughly word pieces.
-[Visual: source 0fbaf8ce67]
-The ALLaM 7B preview has seven billion parameters.
-[Visual: stock neural network connections animation]
-Parameters are the internal settings a model adjusts while learning. [Pause]
-[Visual: number 5.2 trillion tokens | ALLaM 7B training data]
-It was trained from scratch on 5.2 trillion tokens.
-[Visual: stock English and Arabic text on a laptop screen]
-The training ran first on English, then on mixed Arabic and English.
 [Visual: title Episode one: the Arabic AI models compared]
-Episode one of this series compares ALLaM with the region's other Arabic models. Here, the question is who builds and runs them. [Pause]
+Episode one of this series explains how ALLaM was trained, and compares it with the region's other Arabic models. Here, the question is who builds and runs them. [Pause]
+[Visual: stock neural network connections animation]
+Take ALLaM 7B, the public version with seven billion parameters, a rough measure of a model's size.
 [Visual: source 0fbaf8ce67]
-Notice where the model lives. ALLaM was built at SDAIA's research centre, yet its public model page sits under HUMAIN's name.
+Notice where it lives. It was built at SDAIA's research centre, yet its public model page sits under HUMAIN's name.
 [Visual: stock relay runners passing a baton]
 That's the handover in one detail: from a government authority's lab to a national company that sells the service.
 
@@ -395,8 +387,6 @@ That's the handover in one detail: from a government authority's lab to a nation
 In August 2025, HUMAIN launched HUMAIN Chat on web, iOS and Android.
 [Visual: stock data center server racks]
 It runs on ALLaM 34B and is hosted end to end inside the kingdom.
-[Visual: stock experts reviewing AI answers on laptops]
-HUMAIN says more than 600 domain experts helped refine it.
 [Visual: number more than 120 | AI specialists who built ALLaM 34B, per HUMAIN]
 Look at the team behind it. HUMAIN says more than 120 AI specialists built the model, 35 of them with PhDs. [Pause]
 [Visual: stock small team of engineers reviewing code together]
@@ -406,10 +396,10 @@ Hold on to that number. A team of 120 specialists is the scarce part of this sto
 
 [Visual: stock industrial control room with engineers]
 Aramco has its own industrial model, METABRAIN.
+[Visual: title METABRAIN: first announced at LEAP 2024]
+It was first announced at LEAP 2024 at 250 billion parameters, trained on public data and Aramco's own internal data.
 [Visual: number 70 billion | parameters, METABRAIN in service]
 In February 2025, Aramco said a 70-billion-parameter version was in service. It said a one-trillion-parameter model was in development.
-[Visual: title METABRAIN: first announced at LEAP 2024]
-It was first announced at LEAP 2024, trained on public data and Aramco's own internal data.
 [Visual: stock oil refinery control panels with sensor readings]
 That's what makes it industrial: it learns from the company's own operations, not just from the web.
 [Visual: title Plant METABRAIN: a time-series model]
@@ -421,7 +411,7 @@ Its technology arm, Aramco Digital, partnered with Groq, a US chipmaker, in Sept
 [Visual: stock rows of AI inference servers with green lights]
 They announced what they called the world's largest inferencing data centre in Saudi Arabia.
 [Visual: source 7ee83f5d0d]
-In February 2025, Groq announced a 1.5-billion-dollar commitment from Saudi Arabia. Reuters reported the money would expand its inference data centre in Dammam.
+In February 2025, Groq announced a commitment of 1.5 billion dollars from Saudi Arabia. Reuters reported the money would expand its inference data centre in Dammam.
 
 [On-Screen Text: SAMAI: 1 million+ trained | 50% AI hiring gap]
 
@@ -431,8 +421,8 @@ Then people. [Pause]
 SDAIA's "One Million Saudis in AI" programme passed one million citizens trained, the Saudi Press Agency reported.
 [Visual: title Ministry of Education · Ministry of Human Resources · SDAIA]
 Three bodies ran it together: the education ministry, the human resources ministry and SDAIA.
-[Visual: number fifty-two per cent | of registrants were women]
-Fifty-two per cent of those who registered were women.
+[Visual: number 52 per cent | of registrants were women]
+Of those who registered, 52 per cent were women.
 [Visual: number 70 per cent | of SAMAI participants were employees]
 Seven in ten participants were already employees. The rest were students.
 [Visual: stock office employees attending an AI training session]
@@ -443,8 +433,8 @@ Yet Saudi Arabia's human resources minister has said AI roles face a 50 per cent
 A hiring gap means open roles that employers can't fill with qualified people.
 [Visual: stock job interview in a modern office]
 Training at scale and hiring experts are not the same problem.
-[Visual: number more than 20,000 | data and AI specialists, the 2030 strategy target]
-Compare it with the strategy's own target: more than 20,000 data and AI specialists by 2030. [Pause]
+[Visual: number more than 20,000 | data and AI specialists and experts, the 2030 strategy target]
+Compare that with the strategy's target from the start of this episode: more than 20,000 data and AI specialists and experts by 2030. [Pause]
 [Visual: stock engineer configuring a machine learning model on two monitors]
 A specialist builds and runs the systems. A trained user works with them. The kingdom needs both.
 [Visual: title Aramco: more than 6,000 AI developers trained]
@@ -453,11 +443,11 @@ Big employers train their own too. Aramco said in 2025 that it had trained more 
 Partners help fill the gap. Microsoft says it will pair HUMAIN's experts with its forward-deployed engineers, meaning engineers who work on site with the customer.
 
 [Visual: title GAIA accelerator: 1 billion dollars (March 2024)]
-Money for new companies is part of the plan too. In March 2024, Middle East AI News reported a one-billion-dollar fund for GAIA, a generative-AI start-up accelerator.
+Money for new companies is part of the plan too. In March 2024, Middle East AI News reported a fund of one billion dollars for GAIA, a generative-AI start-up accelerator.
 [Visual: stock young founders working late in a start-up office]
 An accelerator is a programme that funds and mentors young companies through their first months. [Pause]
 [Visual: title NTDP: 20 to 25 AI foundation models in five years]
-The same report described a 266-million-dollar programme called NTDP. It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
+The same report described a programme called NTDP, worth 266 million dollars. It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
 
 [Visual: title An illustration: a start-up in Riyadh]
 Put it together from a founder's side. Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
@@ -476,12 +466,12 @@ Finally, how Saudi Arabia and the UAE compare, using only what the sources compa
 [Pause]
 [Visual: number about 12 watts | data centre capacity per person, Saudi Arabia]
 The consultancy Alvarez and Marsal estimates about 12 watts of data centre capacity per person in Saudi Arabia. It puts the UAE and the US at around 50.
+[Visual: title Watts per person: power divided by population]
+Watts per person is total data-centre power divided by population. It lets countries of very different sizes be compared.
 [Visual: title About four times as much per person]
 That's about four times as much per person in the UAE.
 [Visual: stock data center construction in the desert]
 So Saudi capacity is growing from an earlier stage.
-[Visual: title Watts per person: power divided by population]
-Watts per person is total data-centre power divided by population. It lets countries of very different sizes be compared.
 
 [Pause]
 
@@ -490,9 +480,9 @@ By 2030, S&P expects the two countries together to add about two to three gigawa
 [Visual: stock Abu Dhabi skyline aerial]
 It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. [Pause]
 [Visual: number about $11 million | per megawatt, UAE build cost]
-The research firm 451 Research puts average build costs at about $11 million per megawatt in the UAE.
+The research firm 451 Research puts average build costs at about 11 million dollars per megawatt in the UAE.
 [Visual: number about $13 million | per megawatt, Saudi build cost]
-In Saudi Arabia, it's about $13 million.
+In Saudi Arabia, it's about 13 million dollars.
 [Visual: source dcd76ba6a4]
 S&P also expects the two countries to hold more than 80 per cent of the region's data-centre capacity by 2030.
 
@@ -506,9 +496,9 @@ In Saudi Arabia, the sources describe one national company, HUMAIN, building the
 [Pause]
 
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
-The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a one gigawatt cluster. [Pause]
+The UAE's 5 gigawatt AI campus, which episode five covers, is anchored by Stargate UAE, a 1 gigawatt cluster. [Pause]
 [Visual: number up to 35,000 each | GB300 chips authorised for G42 and HUMAIN, November 2025]
-On chips, the two started level. In November 2025, Fortune reports, the US authorised up to 35,000 GB300 chips each for G42 and HUMAIN. [Pause]
+On chips, the two started level. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
 [Visual: title Category A-five]
 And on export rules, in July 2026 the US moved the UAE to a category Washington calls A-five.
 [Visual: stock AI chips on a production line]

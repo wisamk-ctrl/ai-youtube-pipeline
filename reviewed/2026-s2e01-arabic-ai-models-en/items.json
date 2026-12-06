@@ -491,5 +491,22 @@
   "region": "gulf",
   "entities": [],
   "id": "7d13c89f1c"
+ },
+ {
+  "source": "MBZUAI (via PR Newswire)",
+  "source_type": "rss",
+  "title": "MBZUAI and G42 Launch K2 Think: A Leading Open-Source System for Advanced AI Reasoning",
+  "summary": "[research id 04-open-vs-closed-models-19] On Sept. 9, 2025 MBZUAI's Institute of Foundation Models and G42 launched K2 Think, a 32-billion-parameter reasoning system. MBZUAI says: 'Unlike most \"open\" AI models that stop at releasing weights, K2 Think is fully open source — from training data and parameter weights to software code for deployment and test-time optimization.' It says K2-65B, released in 2024, was 'the world's first fully reproducible open-source foundation model'.\nResearch note: MBZUAI says most \"open\" AI models \"stop at releasing weights\", while its K2 Think release includes training data, weights and deployment code\nResearch note: MBZUAI and G42 launched K2 Think (32B parameters) on 9 September 2025, calling it \"fully open source\", from training data to deployment code",
+  "url": "https://www.prnewswire.com/news-releases/mbzuai-and-g42-launch-k2-think-a-leading-open-source-system-for-advanced-ai-reasoning-302551074.html",
+  "published": "2025-09-09T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "5365972356"
  }
 ]

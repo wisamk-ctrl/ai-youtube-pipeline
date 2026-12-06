@@ -106,7 +106,7 @@ In other words, exposure is a possibility. What happens also depends on choices 
 [Visual: title Different methods, not a trend line]
 One warning. These numbers use different methods, so they are not a trend line.
 [Visual: stock research reports laid side by side on a table]
-Read them side by side, never as one story.
+They are best read side by side, never as one story.
 [Visual: title Three methods, three questions]
 The ILO scores tasks for generative AI only.
 The IMF looks at AI more broadly.
@@ -224,7 +224,7 @@ The gap has also widened.
 [Pause]
 
 [Visual: title OECD brief, 1 December 2026]
-The OECD published a brief on the first of December 2026, based on surveys of employers and workers in 13 OECD countries and Japan.
+The OECD published a brief on 1 December 2026, based on surveys of employers and workers in 13 OECD countries and Japan.
 Its key messages point the same way. They say AI has not been a major driver of job loss.
 [Visual: stock junior trainee learning on the job in an office]
 But when AI-related cuts do happen, they fall more on early-career and low-skilled workers.
@@ -397,7 +397,7 @@ An IMF staff paper on Qatar, published in March 2025, used 2023 data.
 [Visual: number 18 percentage points | rise in Qatar's AI exposure since 2014]
 [Pause] That is up 18 percentage points since 2014.
 [Visual: title Qatar 37 · emerging markets 33 · advanced economies 58]
-The IMF puts it close to the emerging-market average of 33 per cent, and below the advanced-economy average of 58.
+The IMF puts it close to the emerging-market average of 33 per cent, and below the advanced-economy average of 58. Those averages come from the Qatar paper, not the global estimate earlier.
 
 [Visual: number more than 75 per cent | of high-exposure jobs have high complementarity]
 The good news: [Pause] more than 75 per cent of high-exposure jobs also have high complementarity.
@@ -456,11 +456,11 @@ Which brings us to the region's answer: skilling at scale.
 [On-Screen Text: SAMAI: over 1.2 million graduates (SDAIA, September 2026)]
 
 [Visual: stock Saudi students learning AI in a computer lab]
-Saudi Arabia's SAMAI programme launched in September 2024.
+Saudi Arabia's SAMAI programme, the "One Million Saudis in AI" scheme from episode 2, launched in September 2024.
 [Visual: source f47e363ee6]
 By November 2025, it passed one million trained citizens.
 [Visual: number nine per cent | of the working-age population, per SDAIA]
-SDAIA, the Saudi data and AI authority, said that was nine per cent of the working-age population.
+SDAIA, the Saudi data and AI authority, said that was 9 per cent of the working-age population.
 [Visual: title SAMAI: 52 per cent women, 70 per cent employed]
 According to the Ministry of Education, 52 per cent of participants were women, and 70 per cent were already employed.
 [Visual: stock AI ethics lesson shown on a classroom screen]
@@ -469,7 +469,7 @@ SDAIA says the programme covers AI applications, ethics and practical tools, and
 [Pause]
 
 [Visual: source 8cebbbfc5d]
-Dr Abdullah Alghamdi, President of SDAIA, gave a newer count in September 2026.
+His Excellency Dr Abdullah Alghamdi, President of SDAIA, gave a newer count in September 2026.
 [Visual: number more than 1.2 million | SAMAI graduates, September 2026]
 [Pause] More than 1.2 million had graduated.
 A second phase, SAMAI 2, had also launched.
@@ -530,7 +530,7 @@ That was between 2021 and 2025.
 [Visual: stock Omani government employees using an AI assistant on computers]
 Oman also has its own large language model, MueenAI: the kind of AI behind chatbots.
 [Visual: number 2,400 users | MueenAI, Oman ministry figure, November 2026]
-[Pause] In November 2026, Oman's communications and IT ministry said its use had expanded to 2,400 users.
+[Pause] In November 2026, Oman's transport, communications and IT ministry said its use had expanded to 2,400 users.
 
 [On-Screen Text: Wissam's view]
 

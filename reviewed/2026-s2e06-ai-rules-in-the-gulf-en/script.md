@@ -76,7 +76,7 @@ DIFC and ADGM allow "legitimate interests."
 [Visual: stock business manager weighing papers at a desk]
 That means a genuine business reason, balanced against the person's rights.
 [Visual: number 10 exceptions | Onshore UAE, no legitimate-interests basis]
-According to Stephenson Harwood, onshore UAE has no such basis, only a list of ten exceptions.
+According to Stephenson Harwood, onshore UAE has no such basis, only a list of 10 exceptions.
 [Visual: stock Riyadh business district street view]
 Saudi Arabia allows a narrow version.
 
@@ -111,7 +111,7 @@ Its data privacy regulation covers telecom and internet providers.
 [Section: The UAE, three systems in one country]
 
 [Visual: stock Abu Dhabi skyline from the water]
-Next, the UAE mainland, and a law whose detailed rules are still to come.
+Next, the UAE's three systems, starting with the mainland and a law whose detailed rules are still to come.
 
 [Visual: title Personal Data Protection Law]
 It is the federal Personal Data Protection Law, or PDPL.
@@ -192,7 +192,7 @@ Its mandate includes proposing policies and laws, and setting standards for data
 [Visual: title UAE AI Charter]
 Finally, the principles documents. The UAE AI Charter was issued in June 2024.
 [Visual: number 12 principles | UAE AI Charter, June 2024]
-It has twelve principles, including safety, algorithmic bias, privacy and human oversight.
+It has 12 principles, including safety, algorithmic bias, privacy and human oversight.
 
 [Pause]
 
@@ -314,8 +314,6 @@ Everywhere else needs a visa, meaning a contract or safeguard.
 
 [Visual: stock Doha West Bay skyline at dusk]
 In January 2026, the Qatar Financial Centre, ADGM and DIFC put each other on their adequacy lists.
-[Visual: stock secure data transfer between two servers, network animation]
-Data moves between them without extra paperwork.
 [Visual: title Qatar Financial Centre: its own data rules]
 The Qatar Financial Centre has data rules of its own, separate from Qatar's national law, as the DIFC and ADGM do in the UAE.
 [Visual: stock regulators reviewing documents at a long table]
@@ -455,37 +453,34 @@ Its consultation ran to May 2025. Our sources cover only the draft, so it is a p
 
 [Pause]
 
+[Visual: title The rest of the Gulf, in one pass]
+Let's finish the map with the rest of the Gulf, in one pass.
 [Visual: stock Doha skyline at dusk]
-Next, Qatar, which was first.
+Start with Qatar, which was first.
 [Visual: title Qatar: first general data law, 2016]
 According to the international law firm DLA Piper, its 2016 law made Qatar the first Gulf state with a general data protection law.
 [Visual: stock IT team investigating a security incident at night]
 Breaches likely to cause damage must be reported within 72 hours.
+[Visual: title Qatar: sensitive data needs authorisation]
+DLA Piper also says sensitive personal data can't be processed without authorisation from the national cyber regulator.
+[Visual: number up to 5 million riyals | Qatar data law fines, per DLA Piper]
+The firm puts fines at up to 5 million riyals.
 
 [Pause]
 
-[Visual: stock Muscat Oman city view with mountains]
-And in Oman, according to HFW, people generally must give express consent before their data leaves the country.
-
-[Pause]
-
-[Visual: title The rest of the Gulf, in one pass]
-Let's finish the map with the rest of the Gulf, in one pass.
 [Visual: title Oman: Royal Decree 6/2022]
 Oman's law, Royal Decree 6 of 2022, took effect in February 2023. Its Executive Regulations followed in February 2024.
+[Visual: stock Muscat Oman city view with mountains]
+According to HFW, people in Oman generally must give express consent before their data leaves the country.
+
+[Pause]
+
 [Visual: stock Manama Bahrain skyline at dusk]
 Bahrain's data law is Law No. 30 of 2018, in force since August 2019.
 [Visual: title Bahrain: adequate countries, or approval]
 According to HFW, data can go to countries Bahrain treats as adequate without prior permission.
 [Visual: stock official reviewing an application file at a desk]
 Elsewhere, it needs case-by-case approval from the authority, or a qualifying contract.
-
-[Pause]
-
-[Visual: title Qatar: sensitive data needs authorisation]
-Back in Qatar, DLA Piper says sensitive personal data can't be processed without authorisation from the national cyber regulator.
-[Visual: number up to 5 million riyals | Qatar data law fines, per DLA Piper]
-The firm puts fines at up to 5 million riyals.
 
 [Pause]
 
@@ -602,7 +597,7 @@ The first question is where the bank sits, because that decides the rulebook.
 [Pause]
 
 [Visual: title Licensed by the UAE central bank]
-Say it is licensed by the Central Bank of the UAE. Then the central bank's AI guidance note applies.
+Say it is licensed by the UAE central bank. Then the central bank's AI guidance note applies.
 [Visual: stock bank risk officer updating a model register on a laptop]
 The chatbot goes into the bank's model inventory, with its purpose and a risk rating.
 [Visual: stock customer reading a bilingual notice on a phone]

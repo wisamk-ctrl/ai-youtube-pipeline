@@ -1,6 +1,6 @@
 [On-Screen Text: OSWorld 2.0, June 2026: best agent fully completed 20.6% of long office tasks]
 
-A chatbot answers. An agent acts. But on long office tasks, the best agent tested in 2026 fully completed only about one in five. Here's what agents can do, and what they can't yet.
+A chatbot answers. An agent acts. But on long office tasks, the best agent tested in 2026 fully completed only about one in five. By the end, you'll know what agents can do, and what they can't yet.
 
 [Pause]
 
@@ -10,7 +10,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: From chatbot to agent]
 
-Both usually run on a large language model, or LLM. That's an AI trained on huge amounts of text.
+First, what turns a chatbot into an agent. Both usually run on a large language model, or LLM. Our second episode explains them; in short, it's an AI trained on huge amounts of text.
 
 [On-Screen Text: Anthropic: LLM + retrieval + tools + memory]
 
@@ -34,7 +34,7 @@ Here's a real example. In November 2026, the UAE government unveiled Mira, an ag
 
 [Pause]
 
-The UAE's own guide gives a clear test. An agent understands your request, works out the steps, asks for approval when needed, and follows through.
+The UAE government's own guide gives a clear test. An agent understands your request, works out the steps, asks for approval when needed, and follows through.
 
 [Pause]
 
@@ -48,7 +48,7 @@ Let's slow the loop down, and follow one errand from start to finish.
 
 [On-Screen Text: Illustration: an agent renewing a company's trade licence]
 
-This is an illustration, not a real product. Picture a trading company in Dubai. Its office manager asks an agent to renew the company's trade licence.
+Picture a made-up trading company in Dubai. Its office manager asks an agent to renew the company's trade licence.
 
 [Pause]
 
@@ -204,7 +204,7 @@ Next, where companies use agents, and what that costs.
 
 [On-Screen Text: McKinsey, Nov 2025: 23% scaling · 39% experimenting · no more than 10% in any function]
 
-McKinsey, the consulting firm, published a survey in November 2025. Twenty-three per cent of respondents said their organisations were scaling an agentic AI system somewhere. Another 39 per cent were experimenting. [Pause] But in any single business function, no more than 10 per cent said they were scaling. Many trials, few at scale.
+McKinsey, the consulting firm, published a survey in November 2025. 23 per cent of respondents said their organisations were scaling an agentic AI system somewhere. Another 39 per cent were experimenting. [Pause] But in any single business function, no more than 10 per cent said they were scaling. Many trials, few at scale.
 
 Where are those trials? McKinsey found agents most common in IT, for example running the service desk, and in knowledge management, such as deep research. [Pause] By industry, use was highest in technology, media and telecoms, and in healthcare.
 
@@ -214,7 +214,7 @@ Anthropic points to customer support and coding, where success can be measured. 
 
 [Pause]
 
-So what might a sensible first project look like for, say, a telecom operator in Riyadh? This is an illustration. Think of IT service-desk tickets: high volume, clear right answers, and every result easy to check. [Pause] A long, open-ended job with no clear test of success sits at the other end. That's where agents, by the evidence we've seen, are weakest.
+So what might a sensible first project look like for a made-up telecom operator in Riyadh? Think of IT service-desk tickets: high volume, clear right answers, and every result easy to check. [Pause] A long, open-ended job with no clear test of success sits at the other end. That's where agents, by the evidence we've seen, are weakest.
 
 [Pause]
 
@@ -272,13 +272,17 @@ Abu Dhabi says its TAMM AutoGov service renews licences, settles payments and bo
 
 [Pause]
 
-In October 2026, WAM, the UAE's state news agency, reported that the Dubai Electricity and Water Authority, known as DEWA, turned 16 of its 21 services into AI-enhanced, autonomous services in under 90 days.
+In July 2026, according to WAM, the UAE's state news agency, Ajman completed the UAE's first government trade-licence renewal using agentic AI.
+
+[Pause]
+
+In October 2026, WAM reported that the Dubai Electricity and Water Authority, known as DEWA, turned 16 of its 21 services into AI-enhanced, autonomous services in under 90 days.
 
 WAM is also clear about the limits. It says approvals, data protection, handling exceptions "and maintaining human oversight where required remain essential".
 
 [Pause]
 
-WAM also says Ajman completed the UAE's first government trade-licence renewal using agentic AI, in July 2026. And Dubai's roads authority says its assistant, Mahboub, can pay a vehicle fine and then renew a registration in one conversation.
+And Dubai's roads authority says its assistant, Mahboub, can pay a vehicle fine and then renew a registration in one conversation.
 
 [Pause]
 
@@ -292,7 +296,7 @@ Dubai is also testing widely before it builds. The Dubai Future Foundation launc
 
 In Saudi Arabia, His Excellency Abdullah Alswaha, Minister of Communications and Information Technology, announced a smart assistant for every citizen, planned for the first quarter of 2027. It comes through SDAIA, the Saudi Data and AI Authority. It works by voice in local dialects, for services like passport renewal, vaccinations and school registration.
 
-The Saudi Press Agency quotes the minister: an initial trial with 500 users will expand to thousands before launch. [Pause] And Sabq, a Saudi news site, notes that the launch scope depends on the results of that pilot.
+The Saudi Press Agency quotes Alswaha: an initial trial with 500 users will expand to thousands before launch. [Pause] And Sabq, a Saudi news site, notes that the launch scope depends on the results of that pilot.
 
 [Pause]
 

@@ -40,7 +40,7 @@ Regulators and standards bodies have started writing down the buyer's questions.
 [Pause]
 
 [Visual: title NIST AI Risk Management Framework]
-NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on the twenty-sixth of January 2023.
+NIST, the US government standards agency, released its AI Risk Management Framework. [Pause] It came out on 26 January 2023.
 [Visual: stock risk assessment document reviewed with a pen]
 NIST says it is "intended for voluntary use", and version 1.0 is now being revised. [Pause]
 [Visual: stock AI text generation on a laptop screen]
@@ -195,7 +195,7 @@ Question two: where is our data stored, and where is it processed?
 [Pause]
 
 [Visual: stock data center server racks]
-Those are two separate questions.
+Those are two separate questions. Episode 3 of this series covers them in depth; here is the short version.
 
 [On-Screen Text: Stored ≠ Processed]
 
@@ -208,7 +208,7 @@ Think of leasing a car. It is registered and parked in Dubai. That is your data 
 
 If the engine work happens in another country, the car still crosses the border.
 [Visual: stock GPU chip on a circuit board, close-up]
-That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs.
+That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs, which the next episode explains.
 
 [Pause]
 
@@ -243,7 +243,7 @@ It also reported that residency would then apply only to new workspaces. An exis
 [Visual: source 0a140fa9d3]
 Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE.
 [Visual: stock Abu Dhabi skyline at night]
-It said this would come in early 2026, from Dubai and Abu Dhabi data centres, for "qualified UAE organizations". In an April 2026 update, Microsoft moved the UAE to "by the end of 2026". As of December 2026, we found no Microsoft confirmation that it is live.
+It named data centres in Dubai and Abu Dhabi. Episode 3 follows the dates. As of December 2026, we found no Microsoft confirmation that it is live.
 [Visual: stock data center corridor with blue server lights]
 Microsoft says data stays in the country "under normal operations".
 [Visual: stock office worker typing a question to an AI assistant]
@@ -257,8 +257,6 @@ Microsoft says the work was developed with the UAE Cyber Security Council and DE
 
 [Visual: title UAE central bank guidance]
 The UAE central bank's guidance also refers to "rules on data being retained in the country".
-[Visual: stock row of server cabinets in a data hall]
-A later episode in this series covers data residency in depth.
 
 [Pause]
 
@@ -303,7 +301,7 @@ Each has its own scope and its own period. A long list is where the questions st
 The AICPA also says it is looking into anonymous allegations about one compliance vendor offering these services. These are allegations, not findings. It says SOC services "should be thoroughly evaluated".
 
 [Visual: title Check the scope]
-Back to the car. The dealer's "certified" badge might cover the showroom, not the workshop. Read the service history.
+Back to the car. The dealer's "certified" badge might cover the showroom, not the workshop. The service history tells you more.
 
 [Pause]
 

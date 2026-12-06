@@ -1,6 +1,6 @@
 [On-Screen Text: RAG vs fine-tuning]
 
-The AI behind your company's chatbot never read your company's policies. So how can it answer, "How much annual leave do I have?" The two fixes are RAG and fine-tuning. Here's what each costs, and when to use which.
+The AI behind your company's chatbot never read your company's policies. So how can it answer, "How much annual leave do I have?" The two fixes are RAG and fine-tuning. By the end, you'll know what each costs, and when to use which.
 
 [Pause]
 
@@ -10,7 +10,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: A new hire who never read your files]
 
-Tools like ChatGPT run on a large language model, or LLM: software trained on huge amounts of text to understand and write language. What it learned is stored inside the model, in settings called parameters, also known as weights. [Pause] Your leave policy and your price list were never part of that learning.
+Tools like ChatGPT run on a large language model, or LLM: software trained on huge amounts of text to understand and write language. What it learned is stored inside the model, in settings called parameters, also known as weights, as our earlier episodes explained. [Pause] Your leave policy and your price list were never part of that learning.
 
 [On-Screen Text: "An over-enthusiastic new employee…" (AWS)]
 
@@ -36,7 +36,7 @@ That clears up a common misunderstanding. A RAG assistant does not learn your do
 
 [Pause]
 
-Why not simply paste all your documents into the question? Sometimes you can. AI text is measured in tokens, small pieces of words. As of September 2024, Anthropic, an AI model maker, gave a rule of thumb. [Pause] A knowledge base under 200,000 tokens, about 500 pages, can go straight into the prompt, the text you send the model.
+Why not simply paste all your documents into the question? Sometimes you can. AI text is measured in tokens, the small pieces of words from our second episode. As of September 2024, Anthropic, an AI model maker, gave a rule of thumb. [Pause] A knowledge base under 200,000 tokens, about 500 pages, can go straight into the prompt, the text you send the model.
 
 [Pause]
 
@@ -136,7 +136,7 @@ Retraining a whole model is expensive. A 2021 research paper introduced LoRA, sh
 
 [On-Screen Text: LoRA: 10,000× fewer trainable parameters]
 
-Compared with fully fine-tuning a very large model, the authors report ten thousand times fewer trainable parameters, a third of the memory on the chips that train AI, and quality on par or better.
+Compared with fully fine-tuning a very large model, the authors report 10,000 times fewer trainable parameters, a third of the memory on the chips that train AI, and quality on par or better.
 
 [Pause]
 
@@ -188,7 +188,7 @@ The big vendors also publish data commitments. OpenAI's covers its business prod
 
 [On-Screen Text: RAKBANK: compliance cases 80 → 20 minutes (Microsoft case study, May 2025)]
 
-Location matters too. In a Microsoft case study, RAKBANK, a UAE lender, indexed more than two million documents on Microsoft's local UAE cloud. [Pause] Compliance cases that took 80 minutes now take 20. Its technology chief said that without AI in a local cloud, data sovereignty rules "might have prevented us from leveraging AI at all."
+Location matters too. In a Microsoft case study, RAKBANK, a UAE lender, indexed more than 2 million documents on Microsoft's local UAE cloud. [Pause] Compliance cases that took 80 minutes now take 20. Its technology chief said that without AI in a local cloud, data sovereignty rules "might have prevented us from leveraging AI at all."
 
 [Pause]
 
@@ -196,9 +196,9 @@ What would that give back to your team each week?
 
 [Section: A worked example: a bank in Dubai]
 
-Let's put it all together, step by step, for one imaginary organisation.
+Let's put it all together, step by step, for one organisation.
 
-Picture a mid-sized bank in Dubai. Its branch staff answer the same questions all day, about products, fees and procedures.
+Picture a made-up, mid-sized bank in Dubai. Its branch staff answer the same questions all day, about products, fees and procedures.
 
 [Pause]
 
@@ -244,7 +244,7 @@ Step seven: measure. A Turkish bank shows what to count. In a Microsoft case stu
 
 Finally, where these systems fail, and how organisations in the region use them.
 
-OpenAI says retrieval can bring back the wrong text, or so much irrelevant text that it "drowns out the real information." That can cause hallucinations, confident but false answers.
+OpenAI says retrieval can bring back the wrong text, or so much irrelevant text that it "drowns out the real information." That can cause hallucinations, the confident but false answers from our previous episode.
 
 [Pause]
 
@@ -268,11 +268,11 @@ OWASP lists a quieter risk too. What it calls "embedding inversion attacks" can 
 
 [On-Screen Text: Aramco · DEWA · TAMM · Capitec · Fanar]
 
-Now to the region. Saudi Aramco took the training route. Its Executive Vice President of Technology and Innovation, Ahmad Al-Khowaiter, said it trained its MetaBrain model on decades of proprietary Aramco data. [Pause] He also said industrial AI brings new cybersecurity risks, "especially because of the sensitivity of the data it uses."
+Now to the region. Saudi Aramco took the training route. Its Executive Vice President of Technology and Innovation, Ahmad Al-Khowaiter, said it trained its METABRAIN model on decades of proprietary Aramco data. [Pause] He also said industrial AI brings new cybersecurity risks, "especially because of the sensitivity of the data it uses."
 
 [Pause]
 
-How big is that training effort? Gulf News reported at the launch, in March 2024, that MetaBrain had 250 billion parameters. [Pause] It said the model was trained on 7 trillion data points, gathered over Aramco's 90-year history. [Pause] Aramco says its models analyse drilling plans and geological data, to recommend the best well options to its engineers.
+How big is that training effort? Gulf News reported at the launch, in March 2024, that METABRAIN had 250 billion parameters. [Pause] It said the model was trained on 7 trillion data points, gathered over Aramco's 90-year history. [Pause] Aramco says its models analyse drilling plans and geological data, to recommend the best well options to its engineers.
 
 [Pause]
 
@@ -288,7 +288,7 @@ In South Africa, Capitec Bank grounded a staff chatbot in five years of its annu
 
 [Pause]
 
-Arabic adds its own challenge. The team behind Fanar, an Arabic-first model built at the Qatar Computing Research Institute, puts it in two numbers. [Pause] Four hundred million native speakers. About half a per cent of the web's data. [Pause] Their Islamic question-answering system, Fanar-Sadiq, says a single retrieve-then-answer step is "insufficient." So it checks verse quotations and uses fixed calculators for zakat, the Islamic charity levy, and for inheritance. [Pause] The team says Fanar-Sadiq received over 1.9 million accesses in less than a year.
+Arabic adds its own challenge. The team behind Fanar, an Arabic-first model built at the Qatar Computing Research Institute, puts it in two numbers. [Pause] 400 million native speakers. About half a per cent of the web's data. [Pause] Their Islamic question-answering system, Fanar-Sadiq, says a single retrieve-then-answer step is "insufficient." So it checks verse quotations and uses fixed calculators for zakat, the Islamic charity levy, and for inheritance. [Pause] The team says Fanar-Sadiq received over 1.9 million accesses in less than a year.
 
 [Pause]
 

@@ -423,5 +423,22 @@
   "region": "gulf",
   "entities": [],
   "id": "0c984f04cc"
+ },
+ {
+  "source": "Department of Government Enablement - Abu Dhabi",
+  "source_type": "rss",
+  "title": "Abu Dhabi Government Digital Strategy 2025-2027 accelerates AI-native government journey",
+  "summary": "[research id 02-what-ai-really-costs-23] DGE says the Abu Dhabi Government Digital Strategy 2025-2027 aims to make Abu Dhabi the world's first fully AI-native government by 2027, supported by an AED13 billion investment, with pillars including 100% sovereign cloud adoption. Over 100 AI use cases are deployed across more than 40 government entities. Over 95% of its 30,000-plus employees have completed AI training, and Chief Data and AI Officer roles were created in every entity.",
+  "url": "https://dge.gov.ae/en/news/adg-digital-strategy-update-2025",
+  "published": "2025-09-30T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "07714f2435"
  }
 ]

@@ -58,10 +58,10 @@ On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Adv
 The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
 
 [Visual: stock empty conference room with a city view]
-At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and G42's chief executive, Peng Xiao.
+At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and Peng Xiao, chief executive of G42, the AI company we'll come to next.
 
 [Visual: stock modern boardroom with a long meeting table and city view]
-The council has changed since then. [Pause] It was reconstituted in February 2025, and again that October. Abu Dhabi's Media Office now lists eleven people on it.
+The council has changed since then. [Pause] It was reconstituted in February 2025, and again that October. Abu Dhabi's Media Office now lists 11 people on it.
 [Visual: photo Khaldoon Al Mubarak | Khaldoon Al Mubarak, Secretary General of AIATC]
 Khaldoon Al Mubarak became its Secretary General. [Pause]
 [Visual: stock digital data flow, glowing streams]
@@ -73,7 +73,7 @@ That goal comes from the Abu Dhabi Government Digital Strategy for 2025 to 2027.
 [Visual: stock government service counter with digital screens]
 What does an AI-native government look like? You'll see a working example near the end of this episode.
 [Visual: stock senior officials around a boardroom table with documents]
-The Media Office says its October 2026 meeting reviewed the UAE-US AI Campus, AI research and open AI models. It also checked progress on that goal.
+The Media Office says its October 2026 meeting reviewed the UAE-US AI Campus, which comes up later, along with AI research and open AI models. It also checked progress on that goal.
 
 [Pause]
 [Visual: stock circuit board macro]
@@ -114,14 +114,14 @@ In 2026, Core42 raised 550 million dollars from HSBC, through two trade finance 
 [Visual: title Trade finance: borrowing, not selling shares]
 Trade finance is borrowing tied to buying equipment. Unlike selling shares, it doesn't give away any ownership. [Pause]
 [Visual: stock Dublin city skyline along the river]
-Its European headquarters is in Dublin, with computing in Italy and France.
+Core42's European headquarters is in Dublin, with computing in Italy and France.
 
 [On-Screen Text: Inception | AI models | Jais]
 
 [Visual: stock abstract AI brain made of light particles]
 Inception didn't stay merged. In August 2024, G42 spun it back out to build AI models.
 [Visual: stock open laptop with a colourful programming interface]
-Inception has released 20 open-source Jais models, meaning anyone can download and use them. [Pause]
+Inception has released 20 open-source Jais models, Arabic AI models that anyone can download and use. [Pause]
 [Visual: title Episode one: the Arabic AI models]
 Episode one of this series covers those models in depth.
 [Visual: title Inception42: a G42 subsidiary]
@@ -142,7 +142,7 @@ In September 2025, The National reports, G42 sold a 2 per cent stake for 100 mil
 [Visual: number about 68.5 per cent | G42's remaining stake in Presight, September 2025]
 It kept about 68.5 per cent. [Pause]
 [Visual: stock oil and gas facility with engineers in hard hats]
-So what does Presight actually do? It bought 51 per cent of AIQ, ADNOC's industrial AI venture, in a 4.9-billion-dirham deal.
+So what does Presight actually do? It bought 51 per cent of AIQ, ADNOC's industrial AI venture, in a deal worth 4.9 billion dirhams.
 [Visual: stock contactless card payment at a shop counter]
 The National also reports a joint venture with the UAE Central Bank in 2025, for sovereign AI payment platforms. [Pause]
 [Visual: number 30 per cent | Presight revenue from abroad, Q1 2026]
@@ -153,16 +153,18 @@ In the first quarter of 2026, Presight says 30 per cent of its revenue came from
 [Visual: stock server racks in a data centre, blue light]
 Khazna builds data centres, the warehouses of servers that AI runs on. G42 calls it a subsidiary.
 [Visual: stock cooling systems of a server farm]
-Khazna lists G42, MGX and Silver Lake as shareholders. Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
+Khazna lists G42, Silver Lake and MGX, an Abu Dhabi AI investor we'll meet shortly, as shareholders. Mubadala says it worked with G42 on Khazna, on M42 in health technology, and on Space42 in geospatial. [Pause]
 
 [Visual: stock glowing data streams over a city at night]
-G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs ten operational sites worldwide.
+G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs 10 operational sites worldwide.
 [Visual: stock New York City skyline at dusk]
 In June 2026, it announced an expansion of its New York site to 60 megawatts. [Pause]
+[Visual: stock high voltage power lines at sunset]
+Megawatts and gigawatts measure electrical power, and AI data centres are now sized by the power they use. Episode five of this series explains them.
 [Visual: stock Ho Chi Minh City skyline aerial]
 In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars.
 [Visual: stock supercomputer cluster with glowing lights]
-In May 2026, it agreed terms with India's government for an AI supercomputer, Condor Galaxy India. [Pause]
+In February 2026, it announced a deal for an AI supercomputer in India. In May, it agreed terms with India's government for it: Condor Galaxy India. [Pause]
 [Visual: stock Athens city view from a hill]
 In October 2026, it signed memorandums of understanding in Greece, to explore what it calls an AI factory, a large computing site for AI.
 [Visual: title MoU: a statement of intent, not a contract]
@@ -215,16 +217,14 @@ AIP aims to mobilise 30 billion dollars of equity, and up to 100 billion includi
 Its first deal closed in July 2026. With MGX and Global Infrastructure Partners, it bought Aligned Data Centers at an enterprise value of about 40 billion dollars. [Pause]
 [Visual: stock data center building exterior, aerial view]
 Aligned has 51 campuses, with more than 6.4 gigawatts operational and planned.
-[Visual: stock high voltage power lines at sunset]
-A gigawatt measures electrical power, and AI data centres are now sized by the power they use. [Pause]
 [Visual: stock rotating digital globe, glowing connections across continents]
 Notice the pattern. Abu Dhabi's capital is also invested in the AI supply chain abroad. [Pause]
 
 And MGX keeps investing. [Pause]
 [Visual: number 122 billion dollars | OpenAI funding round co-led by MGX]
 Its board said in May 2026 that MGX co-led OpenAI's latest funding round, worth 122 billion dollars.
-[Visual: number 65 billion dollars | Anthropic funding round, October 2026]
-In October 2026, the board reported taking part in Anthropic's round of 65 billion dollars. [Pause]
+[Visual: number 65 billion dollars | Anthropic funding round, May 2026]
+Its board later reported taking part in Anthropic's 65-billion-dollar round, raised in May 2026. [Pause]
 [Visual: stock engineers walking through a data center]
 MGX also expects its portfolio companies to pass eight gigawatts of contracted capacity by the end of 2026.
 [Visual: stock Paris city skyline aerial]
@@ -243,12 +243,12 @@ In March 2025, ADQ agreed a 50-50 partnership with Energy Capital Partners, a po
 [Visual: number more than 25 billion dollars | ADQ-ECP plan, across 25 gigawatts]
 They plan more than 25 billion dollars, across 25 gigawatts of projects. [Pause]
 [Visual: stock electricity substation with transformers]
-Why power? Because data centres are sized by the electricity they use, and new chips need new power to run.
+Why power? Remember, data centres are sized by the electricity they use, and new chips need new power to run.
 
 [Visual: stock researchers working at computers in a lab]
-Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. [Pause] By February 2024 it had ten research centres. [Pause]
+Now the research. The Advanced Technology Research Council, or ATRC, was set up in 2020. [Pause] By February 2024 it had 10 research centres. [Pause]
 [Visual: number 851 | researchers at ATRC, February 2024]
-They employed 851 researchers, from more than seventy countries. [Pause]
+They employed 851 researchers, from more than 70 countries. [Pause]
 
 [On-Screen Text: TII → Falcon | AI71]
 
@@ -272,10 +272,10 @@ Since February 2025, Khaldoon Al Mubarak has chaired its board.
 These labs keep releasing models. [Pause] In January 2026, TII released Falcon-H1 Arabic, in three sizes. At launch, TII said it ranked first on the Open Arabic LLM Leaderboard. [Pause]
 [Visual: stock light pulses travelling through fibre optic cables]
 In September 2025, MBZUAI and G42 released K2 Think, a reasoning model with 32 billion parameters. They say it is fully open, from training data to code. [Pause]
-[Visual: number 653 students | MBZUAI, February 2026]
-By February 2026, MBZUAI reported 653 students, from 59 nationalities.
 [Visual: stock first-year university students arriving on a campus]
 Its first undergraduates arrived in August 2025, so it's no longer only a graduate school.
+[Visual: number 653 students | MBZUAI, February 2026]
+By February 2026, MBZUAI reported 653 students, from 59 nationalities.
 [Visual: title Institute of Foundation Models: Abu Dhabi · Silicon Valley · Paris]
 Its Institute of Foundation Models, the team behind K2 Think and Jais 2, has labs in Abu Dhabi, Silicon Valley and Paris.
 [Visual: stock young engineers at a job interview in an office]
@@ -352,7 +352,7 @@ Advanced AI chips are subject to US export controls: rules on which countries an
 [On-Screen Text: Microsoft → G42 | USD 1.5B | April 2024]
 
 [Visual: number 1.5 billion dollars | Microsoft's investment in G42, April 2024]
-In April 2024, [Pause] Microsoft announced a 1.5-billion-dollar investment in G42.
+In April 2024, Microsoft announced [Pause] an investment of 1.5 billion dollars in G42.
 [Visual: source 57ef74e8ff]
 G42 agreed to run its AI applications on Microsoft's Azure cloud.
 
@@ -376,24 +376,24 @@ Microsoft has also committed to train one million people in the UAE by 2027.
 
 [Visual: stock GPU graphics card close-up]
 The chips are GPUs, the processors that do the heavy maths of AI. [Pause]
-[Visual: number 21,500 | Nvidia A100 chip equivalents, earlier licences]
-Microsoft says earlier licences brought in the equivalent of 21,500 Nvidia A100 chips.
+[Visual: number 21,500 | NVIDIA A100 chip equivalents, earlier licences]
+Microsoft says earlier licences brought in the equivalent of 21,500 NVIDIA A100 chips.
 [Visual: number 60,400 | more chip equivalents, licences approved September 2025]
 Licences approved in September 2025 add the equivalent of 60,400 more. [Pause]
 
 [Visual: stock servers glowing in a dark data hall, close up]
 According to Bloomberg, the US Commerce Department then approved chip sales to G42 itself.
-[Visual: number 35,000 | Nvidia GB300 equivalents approved for G42]
-The volume equalled 35,000 Nvidia GB300s, under "rigorous security and reporting requirements". [Pause]
+[Visual: number 35,000 | NVIDIA GB300 equivalents approved for G42]
+The volume equalled 35,000 NVIDIA GB300s, under "rigorous security and reporting requirements". [Pause]
 
-[On-Screen Text: UAE–US AI Campus | 5GW | Stargate UAE 1GW]
+[On-Screen Text: UAE-US AI Campus | 5GW | Stargate UAE 1GW]
 
 [Visual: generated vast glowing AI campus of server halls at night, aerial slow dolly]
-In May 2025, the UAE and US AI Campus, a five-gigawatt site, was unveiled in Abu Dhabi. G42 builds it.
+In May 2025, the UAE-US AI Campus, a five-gigawatt site, was unveiled in Abu Dhabi. G42 builds it.
 [Visual: stock wide hall of network cabinets with blinking lights]
 Its computing is reserved for US hyperscalers, the giant cloud providers, and approved cloud providers. [Pause]
 [Visual: stock Washington DC skyline at dusk]
-Under the same agreement, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
+Under the agreement behind the campus, the White House says, the UAE made a commitment. It will back US data centres "at least as large and as powerful" as those in the UAE. [Pause]
 
 [Visual: source b33ba03bcd]
 Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, OpenAI and Oracle operate it, and NVIDIA supplies the chips.
@@ -401,11 +401,13 @@ Inside the campus sits Stargate UAE, a 1-gigawatt cluster. Khazna builds it, Ope
 OpenAI calls it its first "OpenAI for Countries" partnership, and says the UAE will be the first country to enable ChatGPT nationwide. [Pause]
 [Visual: number 30 billion dollars | Stargate UAE first phase, per Reuters]
 Reuters puts the first phase at 30 billion dollars. [Pause]
+[Visual: stock construction site with cranes building a large facility]
+As of late November 2026, we found no official announcement that Stargate's first 200 megawatts are live. [Pause]
 
 [Visual: timeline what_they_did_next]
 Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE into a closer export-control group.
 [Visual: stock trays of processors in cleanroom packaging]
-G42 says it and Core42 were approved to receive advanced chips. [Pause]
+G42 says it and Core42 were approved to receive advanced chips, for an initial 270 days. [Pause]
 [Visual: stock documents being signed at a desk]
 On the second of November 2026, Abu Dhabi signed four agreements with OpenAI.
 [Visual: stock industrial energy plant at dusk]
@@ -420,13 +422,11 @@ Its first pilot, with ADAFSA, the emirate's agriculture and food safety authorit
 That's the AI-native government idea in practice: government information that software can read and act on, not only people.
 [Visual: title Mubadala · Inception42 · OpenAI]
 The third covers AI for Mubadala's investment analysis. The fourth is a five-year deal between Inception42 and OpenAI on adoption across government, business and education.
-[Visual: stock construction site with cranes building a large facility]
-As of late November 2026, we found no official announcement that Stargate's first 200 megawatts are live. [Pause]
 
 [On-Screen Text: Wissam's view]
 
 [Visual: stock professional working at a laptop by an office window with city view]
-This next part is my personal view. And nothing in this episode is investment advice.
+This next part is my personal view, and nothing here is investment advice.
 
 [Visual: stock enterprise software team collaborating in an office]
 I've spent 25 years in enterprise software across this region, and I'm proud of what the UAE has built. [Pause]

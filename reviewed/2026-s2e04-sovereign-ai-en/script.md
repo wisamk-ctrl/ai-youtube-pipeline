@@ -1,7 +1,7 @@
 [On-Screen Text: US + China: more than 90% of global AI data-centre capacity (Tony Blair Institute)]
 
 [Face]
-The US and China control more than ninety per cent of the world's AI data-centre capacity, the Tony Blair Institute says. [Pause]
+The US and China control more than 90 per cent of the world's AI data-centre capacity, the Tony Blair Institute says. [Pause]
 [Visual: stock AI chips on a circuit board macro]
 So what does a Gulf state own when it says "our own AI"?
 [Visual: generated six glowing layers stacking into a tower, dark blue, slow push-in]
@@ -86,21 +86,21 @@ But the power comes from one supplier, who decides when to switch it on and can 
 [Visual: title A spectrum, not a switch]
 That is why the think tanks treat sovereignty as a spectrum, not an on-off switch.
 [Visual: stock government policy meeting around a table]
-Brookings calls it a range of strategies for making independent decisions about AI, "rather than literal autarky." Autarky means total self-sufficiency.
+Brookings, another US think tank, calls it a range of strategies for making independent decisions about AI, "rather than literal autarky." Autarky means total self-sufficiency.
 
 [Pause]
 
 [On-Screen Text: Tony Blair Institute: sovereignty "is about strategic agency, not self-sufficiency"]
 
 [Visual: stock think tank researchers in a conference room]
-The Tony Blair Institute says it "is about strategic agency, not self-sufficiency."
+The Tony Blair Institute, another think tank, says it "is about strategic agency, not self-sufficiency."
 [Visual: photo Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs]
 And Muhanad Seloom, writing for the Middle East Council on Global Affairs, offers a clear test. Sovereignty, he writes, is "the capacity to make consequential choices without another party's permission."
 
 [On-Screen Text: Tony Blair: "No state can dominate every layer of the AI stack."]
 
 [Visual: title No state can dominate every layer]
-Tony Blair put the point bluntly: "No state can dominate every layer of the AI stack."
+Tony Blair, the former British prime minister, put the point bluntly: "No state can dominate every layer of the AI stack."
 [Visual: title Brookings: full-stack sovereignty "structurally infeasible"]
 Brookings goes further. It finds that "full-stack AI sovereignty is structurally infeasible for almost any country."
 Full-stack means owning every layer, from the chips to the people. [Pause]
@@ -140,8 +140,8 @@ The numbers show why.
 
 [On-Screen Text: US + China: more than 90% of global AI data-centre capacity (TBI, Jan 2026)]
 
-[Visual: number more than ninety per cent | of global AI data-centre capacity, US and China]
-The Tony Blair Institute said in early 2026 that the US and China control more than ninety per cent of global AI data-centre capacity.
+[Visual: number more than 90 per cent | of global AI data-centre capacity, US and China]
+Remember the figure from the start: the Tony Blair Institute said in early 2026 that the US and China control more than 90 per cent of global AI data-centre capacity.
 
 [Pause]
 
@@ -149,8 +149,8 @@ The Tony Blair Institute said in early 2026 that the US and China control more t
 
 [Visual: stock Washington DC skyline]
 Carnegie cites a report by CNAS, a Washington security think tank.
-[Visual: number fifty-two per cent | of tracked AI projects used NVIDIA chips]
-It says NVIDIA alone supplied the chips for fifty-two per cent of tracked AI infrastructure projects worldwide.
+[Visual: number 52 per cent | of tracked AI projects used NVIDIA chips]
+It says NVIDIA alone supplied the chips for 52 per cent of tracked AI infrastructure projects worldwide.
 
 [Pause]
 
@@ -193,8 +193,8 @@ The second is to "develop a fertile ecosystem for AI." In other words, the plan 
 
 [Pause]
 
-[Visual: number one and a half billion dollars | Microsoft's investment in G42, April 2024]
-In April 2024, Microsoft invested one and a half billion dollars in G42, the Abu Dhabi AI group.
+[Visual: number 1.5 billion dollars | Microsoft's investment in G42, April 2024]
+In April 2024, Microsoft invested 1.5 billion dollars in G42, the Abu Dhabi AI group.
 [Visual: source d61222f33c]
 G42 agreed to run its AI on Microsoft's Azure cloud.
 [Visual: title Intergovernmental Assurance Agreement]
@@ -214,9 +214,7 @@ That is a choice of partner. And it shapes every layer above the chips.
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
 In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi.
 [Visual: stock electrical substation at night]
-A gigawatt is a unit of electrical power.
-[Visual: stock rows of servers with blinking lights]
-Here, it signals how much computing a site can run.
+A gigawatt is a unit of electrical power. Here, it signals how much computing a site can run.
 [Visual: stock cloud data center corridor]
 WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
 
@@ -224,11 +222,8 @@ WAM reports its computing power is reserved for US hyperscalers, the giant cloud
 
 [Visual: source f2a13ffab4]
 Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle.
-[Visual: number 200 megawatts | first Stargate UAE phase, expected in 2026]
-In 2025, G42 said it expected the first 200 megawatts to go live in 2026. The sources we checked do not confirm it is operating.
-
 [Visual: title Episode 5: the data centre boom]
-Episode 5 in this series explains what those megawatts mean in practice.
+Episode five in this series follows how that build is going, and explains what gigawatts mean in practice.
 
 [Pause]
 
@@ -250,26 +245,19 @@ Another is about 15,000 local data and AI specialists and about 5,000 experts, a
 [Visual: stock Saudi students in a university computer lab]
 Notice where that strategy starts: with people, the top layer of the stack.
 [Visual: title PIF: first for government AI strategy, 2024 Global AI Index]
-PIF says the 2024 Global AI Index ranked Saudi Arabia first in the world for government AI strategy.
+PIF, Saudi Arabia's Public Investment Fund, says the 2024 Global AI Index ranked Saudi Arabia first in the world for government AI strategy.
 
 [Visual: stock Riyadh business district towers at night]
-In May 2025, Saudi Arabia launched HUMAIN under the Public Investment Fund.
+In May 2025, Saudi Arabia launched HUMAIN under PIF.
 [Visual: stock oil refinery towers at dusk]
 The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
 
 [Pause]
 
-[On-Screen Text: HUMAIN: up to 500MW of AI factories | first phase: 18,000 GB300 chips]
-
-[Visual: source f7e66de6d9]
-NVIDIA and HUMAIN announced plans for up to 500 megawatts of "AI factories," meaning large AI data centres.
-[Visual: number 18,000 | NVIDIA GB300 chips in the first phase]
-The first phase is a supercomputer with 18,000 of NVIDIA's GB300 chips.
+[Visual: title Episode 3: Saudi Arabia's build-out]
+Its partners include NVIDIA, which plans large AI data centres with it. Episode three covers those deals in detail.
 [Visual: stock Arabic chatbot conversation on a smartphone]
 HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority.
-
-[Visual: title Episode 3: Saudi Arabia's build-out]
-Episode 3 covers HUMAIN's deals in detail.
 
 [Pause]
 
@@ -285,13 +273,10 @@ The news site Middle East AI News wrote that Qatar "has been slower to invest" t
 
 [On-Screen Text: Brookfield + Qai: $20 billion AI infrastructure partnership (Dec 2025)]
 
-[Visual: number twenty billion dollars | Brookfield and Qai joint venture]
-That same month came a twenty-billion-dollar AI infrastructure joint venture.
-[Visual: stock data center construction site with cranes]
-The partners are Brookfield, a global investment firm, and Qai. [Pause]
-
-[Visual: title Brookfield's first AI infrastructure investment in the Middle East]
-Brookfield says it is its first AI infrastructure investment in the Middle East.
+[Visual: number 20 billion dollars | Brookfield and Qai joint venture]
+That same month, Qai and Brookfield, a global investment firm, announced an AI infrastructure joint venture worth 20 billion dollars. [Pause]
+[Visual: title Episode 7: beyond the UAE and Saudi Arabia]
+Episode seven looks at that deal more closely.
 
 [Visual: stock Arabic text on a laptop screen]
 Qatar's own Arabic model, Fanar, launched in December 2024.
@@ -301,7 +286,7 @@ It comes from QCRI, a research institute at Hamad Bin Khalifa University.
 [Visual: number 1.3 trillion | tokens used to train Fanar]
 Middle East AI News says it was trained on 1.3 trillion tokens. A token is a word or a piece of a word.
 [Visual: number 40 per cent | of Fanar's training data was Arabic]
-Forty per cent of that data was Arabic. [Pause]
+Of that data, 40 per cent was Arabic. [Pause]
 [Visual: title Fanar 2.0, December 2025]
 Fanar 2.0 followed in December 2025.
 [Visual: photo Mohammed bin Ali Al Mannai | Mohammed bin Ali Al Mannai, Qatar's Minister of Communications and Information Technology]
@@ -357,12 +342,12 @@ Instead came country-by-country deals.
 
 [Pause]
 
-[On-Screen Text: Up to 35,000 GB300 systems each for HUMAIN and G42 (Nov 2025)]
+[On-Screen Text: Up to 35,000 GB300 chips each for HUMAIN and G42 (Nov 2025)]
 
 [Visual: source 259c9f0530]
 In November 2025, the data-centre trade publication DCD carried a Wall Street Journal report.
-[Visual: number up to 35,000 | GB300 systems each for HUMAIN and G42]
-It said the US approved up to 35,000 GB300 systems each for HUMAIN and G42.
+[Visual: number up to 35,000 | GB300 chips each for HUMAIN and G42]
+It said the US approved the equivalent of up to 35,000 GB300 chips each for HUMAIN and G42.
 [Visual: stock security guard at a data center entrance]
 Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
 
@@ -371,7 +356,7 @@ The same report set the approvals beside the investment pledges flowing the othe
 [Visual: number almost one trillion dollars | Saudi Arabia's US investment commitments]
 According to DCD, Saudi Arabia raised its US investment commitments to almost one trillion dollars.
 [Visual: number 1.4 trillion dollars | the UAE's US investment pledge over ten years]
-The UAE announced 1.4 trillion dollars over ten years. [Pause]
+The UAE announced 1.4 trillion dollars over 10 years. [Pause]
 [Visual: title Chips one way, investment the other]
 So a deal like this has two sides: chips go one way, investment goes the other.
 
@@ -391,7 +376,7 @@ UAE government agencies and approved companies can receive advanced chips withou
 [Visual: number eight | US firms among the approved companies]
 The approved companies include eight US firms, among them Microsoft and OpenAI. [Pause]
 [Visual: number 270 days | for G42 and Core42]
-G42 and its subsidiary Core42 got 270 days.
+G42 and its subsidiary Core42 got 270 days, which runs to 6 April 2027.
 [Visual: title Become US companies, or seek an advisory opinion]
 After that, they must "become US companies" or apply for an advisory opinion.
 
@@ -492,7 +477,7 @@ The real question, he says, is "who holds the off-switch."
 [Visual: stock security fence around a data center]
 Then there is physical risk.
 [Visual: source d7c53a0530]
-In March 2026, AWS said two of its UAE facilities were "directly struck" by drones, and that a strike near a Bahrain facility caused physical impacts.
+In March 2026, AWS said two of its UAE facilities were "directly struck" by drones. Episode five covers what followed, in the UAE and in Bahrain.
 
 [On-Screen Text: AWS statement, March 2026]
 
@@ -505,7 +490,7 @@ Seloom calls the shortage of engineers the region's real limit.
 
 [Visual: title Atlantic Council: "continued reliance on expatriate talent"]
 The Atlantic Council names "continued reliance on expatriate talent" as a trade-off for the UAE.
-It is worth knowing that Google supported that report, and that its GeoTech Center also receives UAE Embassy support. [Pause]
+It is worth knowing that Google supported that report, and that the Atlantic Council's GeoTech Center also receives UAE Embassy support. [Pause]
 [Visual: stock graduate engineers at a university graduation]
 This is the layer money alone cannot buy quickly. Engineers take years to train.
 It is also the layer Saudi Arabia's specialist and expert targets are about.
@@ -555,7 +540,7 @@ Same stack, different choices at each layer. That is managed interdependence in 
 [On-Screen Text: Wissam's view]
 
 [Visual: stock consultant at a desk with a laptop]
-This next part is my personal view. And nothing in this episode is investment advice.
+This next part is my personal view, and nothing here is investment advice.
 
 [Pause]
 
@@ -588,9 +573,9 @@ First, sovereign AI is a spectrum, not total self-sufficiency.
 As Brookings put it, it's about independent decisions, not autarky.
 
 [Visual: title 2. Three routes]
-Second, the UAE, Saudi Arabia and Qatar each have a national AI company, big compute plans, and Arabic models.
+Second, the UAE, Saudi Arabia and Qatar all have big compute plans and Arabic models.
 [Visual: stock Gulf city skyline aerial at dusk]
-Their routes differ.
+Their routes differ: early US partners, one national champion, and a later start that leans on investment.
 
 [Pause]
 

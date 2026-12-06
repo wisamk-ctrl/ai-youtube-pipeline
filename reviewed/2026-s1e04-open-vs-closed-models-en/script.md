@@ -8,7 +8,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: What is actually being opened]
 
-When an AI model learns, it adjusts billions of internal numbers. Each one is called a parameter. Together, they're called the weights.
+When an AI model learns, it adjusts billions of internal numbers. Each one is called a parameter, as our second episode explained. Together, they're called the weights.
 
 [On-Screen Text: Weights = "the set of learned parameters that overlay the model architecture to produce an output from a given input" (OSI)]
 
@@ -96,21 +96,19 @@ Mistral, an AI model maker, says most of its open models use Apache 2.0, as of A
 
 Now, what it takes to run a model on your own servers.
 
-Self-hosting means the model runs on hardware you control. The key part is the GPU, a chip that does huge numbers of calculations at once.
+Self-hosting means the model runs on hardware you control. The key part is the GPU, the chip from our first episode that does huge numbers of calculations at once.
 
 [On-Screen Text: gpt-oss-120b: 117B parameters, 5.1B active · one 80GB GPU, e.g. NVIDIA H100 or AMD MI300X (OpenAI)]
 
 [Pause] OpenAI's larger open model is called gpt-oss one-twenty-B. Despite the name, it has 117 billion parameters. Only 5.1 billion are active at a time, and it fits on a single 80-gigabyte GPU, OpenAI says. [Pause] That GPU, and the people to run it, is your cost line. Our episode on training and inference has the numbers.
 
-What does "active" mean here? For each piece of text it handles, the model uses only 5.1 billion of its parameters. Fewer active parameters means less calculation for every word.
+What does "active" mean here? It's the Mixture-of-Experts idea from our second episode. For each piece of text it handles, the model uses only 5.1 billion of its parameters. Fewer active parameters means less calculation for every word.
 
 [On-Screen Text: gpt-oss-20b: 21B parameters, 3.6B active · "lower latency, and local or specialized use cases" (OpenAI)]
 
 [Pause] Its smaller sibling, gpt-oss-20b, has 21 billion parameters, with 3.6 billion active. OpenAI aims it at "lower latency, and local or specialized use cases." Latency is the wait before an answer arrives. [Pause] OpenAI also says both models can be fine-tuned, meaning trained further on a company's own examples. Our episode on RAG and fine-tuning explains how that works.
 
-And TII says its Falcon 3 models can run on "light infrastructures, including laptops."
-
-TII released Falcon 3 in four sizes, from 1 billion to 10 billion parameters, in December 2024.
+TII's Falcon 3 comes in four sizes, from 1 billion to 10 billion parameters. And TII says these models can run on "light infrastructures, including laptops."
 
 [Pause] Why bother? A 2024 US government report, from the National Telecommunications and Information Administration, gave one answer. Open models, it said, "enable users to leverage models without sharing data with third parties."
 
@@ -128,7 +126,7 @@ TII released Falcon 3 in four sizes, from 1 billion to 10 billion parameters, in
 
 [On-Screen Text: OpenAI data residency: 10 regions incl. UAE · in-region model processing: US or Europe (as of late 2025)]
 
-[Pause] It also offers data residency, meaning your content is stored inside a chosen region. As of late 2025, OpenAI listed ten regions for storage, including the United Arab Emirates. Running the model itself in-region was then offered only in the US or Europe. [Pause] Since then, Emirates NBD has announced in-country inference with OpenAI in the UAE, as our LLM episode explains.
+[Pause] It also offers data residency, meaning your content is stored inside a chosen region. As of late 2025, OpenAI listed 10 regions for storage, including the United Arab Emirates. Running the model itself in-region was then offered only in the US or Europe. [Pause] Since then, the bank Emirates NBD has announced in-country inference with OpenAI in the UAE, as our second episode explains.
 
 [Pause] So storage and processing are two separate questions. A regulated company asks both, of any vendor, open or closed.
 
@@ -156,9 +154,9 @@ Data control: open weights let you keep everything in-house. Closed vendors offe
 
 If you ran a bank here, which of those four would you check first?
 
-[Pause] In the UAE, the central bank and Core42, a G42 company, announced a sovereign financial cloud in February 2026, on "dedicated and isolated infrastructure". Sovereign here means computing kept under national control. The announcement concerns infrastructure, and names no model.
+[Pause] The Central Bank of the UAE and Core42, a G42 company, announced a sovereign financial cloud in February 2026, on "dedicated and isolated infrastructure". Sovereign here means computing kept under national control. The announcement concerns infrastructure, and names no model.
 
-[Pause] That same week, The National reports, the central bank issued guidelines to licensed financial institutions on the responsible use of AI and machine learning. [Pause] Core42's interim chief executive said the cloud lets regulated institutions scale AI "without compromising national control."
+[Pause] That same week, the newspaper The National reports, the UAE central bank issued guidelines to licensed financial institutions on the responsible use of AI and machine learning. [Pause] Core42's interim chief executive said the cloud lets regulated institutions scale AI "without compromising national control."
 
 [On-Screen Text: EU AI Act: open-source exemption needs a free licence "without monetisation" and public weights]
 
@@ -184,7 +182,7 @@ Route two is an open-weight model on the bank's own servers. [Pause] The data st
 
 [On-Screen Text: Closed: effort in contracts and vendor checks | Open: effort in hardware, people and licences]
 
-[Pause] Neither route is free of work. The closed route puts the effort into contracts and vendor checks. The open route puts it into hardware, people and licence tracking. [Pause] And the central bank's AI guidelines were issued to licensed institutions like this bank, whichever model it picks.
+[Pause] Neither route is free of work. The closed route puts the effort into contracts and vendor checks. The open route puts it into hardware, people and licence tracking. [Pause] And the UAE central bank's AI guidelines were issued to licensed institutions like this bank, whichever model it picks.
 
 [Section: The region's open models]
 
@@ -196,7 +194,7 @@ Finally, a one-minute map of the region's open models, and the licence each one 
 
 [On-Screen Text: Jais base model: 116B Arabic tokens · 279B English tokens]
 
-[Pause] Look inside Jais and you see the balance of languages. Its base model was trained on 116 billion Arabic tokens and 279 billion English ones. A token is a small piece of text. [Pause] So even this Arabic-first model saw more than twice as much English. Its model card lists commercial use, including businesses serving Arabic-speaking audiences.
+[Pause] Look inside Jais and you see the balance of languages. Its base model was trained on 116 billion Arabic tokens and 279 billion English ones. A token, as our second episode explained, is a small piece of text. [Pause] So even this Arabic-first model saw more than twice as much English. Its model card lists commercial use, including businesses serving Arabic-speaking audiences.
 
 [Pause] In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority, SDAIA, listed a 7-billion-parameter version of its Arabic model ALLaM on Hugging Face in March 2025.
 
@@ -206,9 +204,9 @@ Finally, a one-minute map of the region's open models, and the licence each one 
 
 [Pause] Fanar's card also carries a warning worth repeating. It says the model is not suitable for high-stakes legal, medical or financial decisions. Open weights don't change what a model is fit for.
 
-[Pause] Nigeria's government launched N-ATLaS at the UN General Assembly in September 2025. It is built on Meta's Llama 3, under the research licence we just met.
+[Pause] Nigeria's government launched N-ATLaS at the UN General Assembly in September 2025. It is built on Meta's Llama 3, under its own research licence, the one with the 1,000-user cap we met earlier.
 
-[Pause] The ministry says Nigeria has over 500 languages. The model card names four that N-ATLaS covers: Hausa, Igbo, Yoruba and English.
+[Pause] Nigeria's digital economy ministry says the country has over 500 languages. The model card names four that N-ATLaS covers: Hausa, Igbo, Yoruba and English.
 
 [Pause] And in Türkiye, the newspaper Daily Sabah reports that T3 AI, from the T3 Foundation, entered beta testing in July 2025.
 

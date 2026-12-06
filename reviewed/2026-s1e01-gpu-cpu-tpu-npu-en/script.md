@@ -22,7 +22,7 @@ So the CPU is a generalist. It handles almost any task, one step after another, 
 
 A cache is a small, fast memory right beside the processor, so the data it needs is close at hand. Flow control means deciding what to do next, often based on the last result. That makes the CPU good at if-this-then-that work: checking a login, applying a business rule, choosing the next step.
 
-Does AI still need it? Yes. Arm says that in AI work, the CPU coordinates inference and data pipelines. Inference means using a trained AI model to produce an answer. [Pause] The CPU works alongside accelerators, chips built to do one kind of work faster. The accelerators get the headlines, but a CPU is still coordinating the work.
+Does AI still need it? Yes. Arm says that in AI work, the CPU coordinates inference and data pipelines. Training means teaching a model from data. Inference means using the trained model to produce an answer. [Pause] The CPU works alongside accelerators, chips built to do one kind of work faster. The accelerators get the headlines, but a CPU is still coordinating the work.
 
 [Pause] A common misconception is that AI makes the CPU obsolete. It doesn't. Even Google, which builds its own AI chips, has also announced its own CPU, called Axion.
 
@@ -54,9 +54,11 @@ NVIDIA's guide says CUDA was built so that any computing workload could use the 
 
 [On-Screen Text: GPU 1999 · CUDA 2006 · AlexNet 2012 (NVIDIA)]
 
-[Pause] Back to our exam papers. The GPU is a hall of 5,000 teaching assistants. Each takes two papers and marks the same simple question. None is as clever as the professor. But the pile is done in minutes. [Pause] Saudi Arabia's HUMAIN, the Abu Dhabi technology group G42 and Qatar's Ooredoo Group have all announced projects built on these chips.
+[Pause] Back to our exam papers. The GPU is a hall of 5,000 teaching assistants. Each takes two papers and marks the same simple question. None is as clever as the professor. But the pile is done in minutes.
 
-[Pause] So which chip for which job? Google's own rule of thumb: CPUs for quick prototypes and simple models. GPUs for models with many custom steps. [Pause] And its own TPUs for big, matrix-heavy models that train for weeks or months.
+[Pause] In our region, three groups have announced projects built on these chips: HUMAIN, majority-owned by Saudi Arabia's Public Investment Fund; the Abu Dhabi technology group G42; and Qatar's Ooredoo Group. We'll come back to them in the last chapter.
+
+[Pause] So which chip for which job? Google's own rule of thumb: CPUs for quick prototypes and simple models. GPUs for models with many custom steps. [Pause] And its own TPUs, which we meet next, for big, matrix-heavy models that train for weeks or months.
 
 [On-Screen Text: CPU: prototypes · GPU: custom models · TPU: weeks-long training (Google)]
 
@@ -84,11 +86,11 @@ Google uses a printing picture. A CPU prints a letter at a time. A GPU, a line. 
 
 [On-Screen Text: CPU: a letter · GPU: a line · TPU: a page (Google's comparison)]
 
-[Pause] Google says frontier models, including its Gemini and Claude from the AI company Anthropic, train and run on TPUs. And in April 2026, Google announced its eighth generation as two chips: TPU 8t for training, and TPU 8i for inference. Training means teaching the model from data.
-
-[Pause] In November 2025, Google said Anthropic plans to access up to one million TPUs. So GPUs are not the only route, even for the biggest AI builders.
+[Pause] Google says frontier models, including its Gemini and Claude from the AI company Anthropic, train and run on TPUs. [Pause] In November 2025, Google said Anthropic plans to access up to one million TPUs. So GPUs are not the only route, even for the biggest AI builders.
 
 [On-Screen Text: Anthropic: up to 1 million TPUs (Google, Nov 2025)]
+
+[Pause] Then in April 2026, Google announced its eighth generation as two chips: TPU 8t for training, and TPU 8i for inference.
 
 Why split one generation into two chips? Training is a long effort of learning from data. Inference is answering a steady stream of questions, quickly and cheaply. Our third episode explains why those two jobs pull chip design in different directions. [Pause] Google says both new chips deliver up to twice the performance per watt of the previous generation, called Ironwood.
 
@@ -118,7 +120,7 @@ But AWS warns TOPS shouldn't be your only number. It depends on how detailed eac
 
 Let's put all four chips into one project, to see how they fit together.
 
-[Pause] Picture a bank in Dubai building an AI assistant for its call centre. This is an illustration, not any real bank's plan.
+[Pause] Picture a made-up bank in Dubai building an AI assistant for its call centre.
 
 Step one, the prototype. A small team tests whether the idea works at all. Google's rule of thumb says CPUs suit quick prototypes and simple models. So the first weeks may need nothing more than ordinary servers.
 
@@ -128,7 +130,7 @@ Step one, the prototype. A small team tests whether the idea works at all. Googl
 
 And the CPU is still there. Arm's point applies: it coordinates the pipeline. It fetches the customer's record, passes the question to the accelerator, and logs the answer.
 
-[Pause] Step four, the staff. The branch teams get new laptops with NPUs. Microsoft says small models can run on the NPU itself, while large ones still need the cloud. So a small task can stay on the laptop, while the main assistant runs in the data centre.
+[Pause] Step four, the staff. The branch teams get new laptops with NPUs. As we saw, small models can run on the NPU itself. So a small task can stay on the laptop, while the main assistant runs in the data centre.
 
 [On-Screen Text: Prototype: CPU · Train and serve: GPU or TPU · Laptops: NPU]
 
@@ -140,7 +142,7 @@ So why does one GPU maker sit at the centre of all this? NVIDIA's own annual fil
 
 [On-Screen Text: Explainer only. This is not investment advice.]
 
-First, demand. NVIDIA's fiscal year runs ahead of the calendar, and fiscal 2026 ended in January 2026. [Pause] In fiscal 2024, its Data Center revenue was 47.5 billion dollars. In fiscal 2026, it reached 193.7 billion.
+First, demand. NVIDIA's fiscal year runs ahead of the calendar, and fiscal 2026 ended in January 2026. [Pause] In fiscal 2024, its Data Center revenue was 47.5 billion dollars. In fiscal 2026, it reached 193.7 billion dollars.
 
 [On-Screen Text: NVIDIA Data Center revenue: FY2024 $47.5bn · FY2025 $115.2bn · FY2026 $193.7bn (year ended 25 Jan 2026). Source: NVIDIA 10-K]
 
@@ -150,11 +152,11 @@ Second, software. [Pause] NVIDIA's filing says over 7.5 million developers use C
 
 Think of CUDA as a working language. Years of code, training courses and hiring get built around it. A rival chip may be fast, but a company also has to weigh the cost of moving.
 
-[Pause] Third, complete systems. NVIDIA sells more than single chips. HUMAIN, majority-owned by Saudi Arabia's Public Investment Fund, announced a supercomputer built on Grace Blackwell, NVIDIA's own line of AI systems.
+[Pause] Third, complete systems. NVIDIA sells more than single chips. HUMAIN announced a supercomputer built on Grace Blackwell, NVIDIA's own line of AI systems.
 
 That supercomputer also includes NVIDIA's InfiniBand networking, the links that let thousands of chips work as one machine. A complete system means the buyer gets chips, links and software from one supplier.
 
-The same filing lists risks. [Pause] Two direct customers made up 22 and 14 per cent of fiscal 2026 revenue, and the filing doesn't name them. In plain words, a big share of sales depends on a few very large buyers. [Pause] NVIDIA doesn't make its own wafers, the silicon discs that chips are cut from. It relies on contract chip factories such as TSMC and Samsung. [Pause] And as of that February 2026 filing, US licensing rules covered exports of some of its chips.
+The same filing lists risks. [Pause] Two direct customers made up 22 and 14 per cent of fiscal 2026 revenue, and the filing doesn't name them. In plain words, a big share of sales depends on a few very large buyers. [Pause] NVIDIA doesn't make its own wafers, the silicon discs that chips are cut from. It relies on contract chip factories such as TSMC and Samsung. [Pause] And as of the filing, made in February 2026, US licensing rules covered exports of some of its chips.
 
 [Section: What this means in our region]
 

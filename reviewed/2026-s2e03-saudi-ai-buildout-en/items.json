@@ -559,5 +559,39 @@
   "region": "gulf",
   "entities": [],
   "id": "92126cf11f"
+ },
+ {
+  "source": "Saudi Press Agency (SPA)",
+  "source_type": "rss",
+  "title": "SDAIA Lists ALLaM 7B Arabic Language Model on Hugging Face",
+  "summary": "[research id 01-arabic-ai-models-15] On 6 March 2025 SDAIA announced that the 7-billion-parameter ALLaM model was listed on Hugging Face. SPA says ALLaM was first integrated into IBM's watsonx platform and then launched on Microsoft Azure. At LEAP25, Qualcomm and the ALLaM team announced availability on Qualcomm AI Cloud, and an 'ALLAM AI PC' was unveiled. SDAIA links the work to Saudi Vision 2030.\nResearch note: ALLaM was offered on IBM watsonx, then Microsoft Azure, then Qualcomm AI Cloud, before SDAIA listed the 7B model on Hugging Face on 6 March 2025.",
+  "url": "https://www.spa.gov.sa/en/N2276379",
+  "published": "2025-03-06T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "b439e14e66"
+ },
+ {
+  "source": "DatacenterDynamics",
+  "source_type": "rss",
+  "title": "Saudi Arabia's AI co. Humain looking for US data center equity partner, targets 6.6GW by 2034",
+  "summary": "[research id 05-gulf-data-centre-boom-11] Humain, launched in May 2025 as a PIF subsidiary, targets 1.9GW of data centre capacity by 2030 rising to 6.6GW four years later, which CEO Tareq Amin said would cost $77bn at current market rates. It first plans a 50MW data centre with 18,000 Nvidia GPUs, increasing to 500MW in phases, and has 2.3 square miles of land in the Eastern Province that could host ten 200MW data centres. Riyadh will subsidise electricity prices for facilities in the kingdom.\nResearch note: HUMAIN was launched in May 2025 as a subsidiary of the Public Investment Fund. It targets 1.9GW of data centre capacity by 2030 and 6.6GW four years later, which its CEO said would cost $77bn at current market rates.\nResearch note: Riyadh will subsidise electricity prices for HUMAIN's facilities in the kingdom.\nResearch note: HUMAIN said its Eastern Province land could host ten 200MW data centres.",
+  "url": "https://www.datacenterdynamics.com/en/news/saudi-arabias-ai-co-humain-looking-for-us-data-center-equity-partner-targets-66gw-by-2034-with-subsidized-electricity/",
+  "published": "2025-05-28T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "006be0b648"
  }
 ]

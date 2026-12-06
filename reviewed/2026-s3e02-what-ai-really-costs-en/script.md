@@ -96,11 +96,9 @@ Microsoft's page warns that some AI features "may result in charges based on usa
 OpenAI lets businesses that hit a usage limit buy extra shared credits.
 
 [Visual: stock text characters streaming on a screen animation]
-That usage is often measured in tokens, the small pieces of text AI is billed by. We covered tokens in AI Explained episodes two and three. [Pause] In McKinsey's 2026 survey, about one in five respondents said these running costs limited their AI use.
-[Visual: stock management consultants presenting to a client]
-McKinsey is a management consulting firm.
+That usage is often measured in tokens, the small pieces of text AI is billed by. We covered tokens in AI Explained episodes two and three. [Pause] In a 2026 survey by McKinsey, a management consulting firm, about one in five respondents said these running costs limited their AI use.
 
-[Section: Renting the engine]
+[Section: The fuel: rented computing]
 
 [Visual: stock data center server racks with blinking lights]
 Next, the fuel: the computing power underneath.
@@ -156,7 +154,7 @@ Deloitte, the professional services firm, surveyed senior leaders in 2026. [Paus
 [Visual: number 74 per cent | say data residency and in-region compute matter, Deloitte 2026]
 74 per cent said data residency and in-region compute are at least moderately important.
 [Visual: stock storage servers in a regional data center]
-Data residency means where your data is stored; in-region compute means computing power located nearby. [Pause]
+Data residency means where your data is stored, the subject of the next episode; in-region compute means computing power located nearby. [Pause]
 [Visual: number 100 per cent | Abu Dhabi sovereign cloud adoption goal]
 Abu Dhabi's government strategy aims for 100 per cent sovereign cloud adoption.
 [Visual: stock Abu Dhabi government buildings at dusk]
@@ -257,7 +255,7 @@ at 4.44 million dollars.
 [Visual: number about 670,000 dollars | added by a high level of shadow AI]
 A high level of "shadow AI" added about 670,000 dollars on top.
 [Visual: stock employee using an unapproved app on a phone at work]
-Shadow AI means staff using AI tools the company never approved.
+Shadow AI means staff using AI tools the company never approved. Episode 4 looks at it closely.
 
 [Visual: stock access control login on a corporate laptop]
 IBM also found that [Pause]
@@ -304,7 +302,7 @@ And there are inspections: who checks the AI is working? Deloitte found [Pause]
 [Visual: number 23 per cent | say accountability is unclear when AI causes a bad outcome]
 23 per cent of companies say accountability is unclear when AI causes a bad outcome.
 [Visual: title BCG: most firms don't track AI's financial results]
-Measurement is part of the inspection too. BCG found most companies do not track financial measures of their AI initiatives. Without inspections, nobody knows if the car is worth its running costs.
+Measurement is part of the inspection too. BCG, the Boston Consulting Group, found most companies do not track financial measures of their AI initiatives. Without inspections, nobody knows if the car is worth its running costs.
 
 [Section: People take 70 per cent of the effort]
 
@@ -314,7 +312,7 @@ Now the line that takes the most effort: the drivers.
 [On-Screen Text: BCG 10-20-70: 10% algorithms · 20% data and technology · 70% people, processes, culture]
 
 [Visual: title BCG: ten-twenty-seventy]
-BCG, the Boston Consulting Group, studies what top AI performers do differently. In its January 2025 report, it calls their pattern ten-twenty-seventy. [Pause] About 10 per cent of the effort goes on algorithms, the AI itself. About 20 per cent goes on data and technology. [Pause]
+BCG studies what top AI performers do differently. In its January 2025 report, it calls their pattern ten-twenty-seventy. [Pause] About 10 per cent of the effort goes on algorithms, the AI itself. About 20 per cent goes on data and technology. [Pause]
 [Visual: number 70 per cent | people, processes and culture]
 And 70 per cent goes on people, processes and culture.
 
@@ -346,7 +344,7 @@ Our region offers some public examples. Abu Dhabi's Department of Government Ena
 [Visual: number 13 billion dirhams | Abu Dhabi digital strategy, 2025 to 2027]
 It is backed by 13 billion dirhams. Abu Dhabi has more than 30,000 government employees. [Pause]
 [Visual: number over 95 per cent | had completed AI training]
-In September 2025, it said over 95 per cent of them had completed AI training,
+In September 2025, the department said over 95 per cent of them had completed AI training,
 [Visual: stock government officials in a modern meeting room]
 and every government entity had a Chief Data and AI Officer.
 [Visual: number over 100 | AI use cases across more than 40 Abu Dhabi government entities]
@@ -355,15 +353,15 @@ It also said over 100 AI use cases were running across more than 40 government e
 [Pause]
 
 [Visual: source f47e363ee6]
-In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority runs a programme called "One Million Saudis in AI", launched in September 2024.
+In Saudi Arabia, the Saudi Data and Artificial Intelligence Authority, known as SDAIA, runs a programme called "One Million Saudis in AI", or SAMAI, launched in September 2024.
 [Visual: number one million | Saudi citizens to train in AI]
 Its aim is to train one million citizens.
 [Visual: stock trainees learning AI tools on laptops in a classroom]
 SDAIA said it included practical training on tools for bringing AI into business.
 [Visual: title SDAIA: over one million trained, November 2025]
-In November 2025, SDAIA's spokesman, Dr. Majed Al-Shehri, said more than one million citizens had been trained.
+In November 2025, SDAIA's spokesman, Dr Majed Al-Shehri, said more than one million citizens had been trained.
 [Visual: number 9 per cent | of the Saudi working-age population, per SDAIA]
-He said that is nine per cent of the working-age population. SDAIA said it had also launched advanced courses on agentic AI.
+He said that is 9 per cent of the working-age population. SDAIA said it had also launched advanced courses on agentic AI.
 
 [Pause]
 

@@ -578,5 +578,22 @@
   "region": "gulf",
   "entities": [],
   "id": "0fbb2932e5"
+ },
+ {
+  "source": "The Business Times (Bloomberg)",
+  "source_type": "rss",
+  "title": "US approves sale of 35,000 AI chips to UAE's G42, Saudis' Humain",
+  "summary": "[research id 02-uae-ai-whos-who-09] Bloomberg reports the US Commerce Department approved sales to G42 and Saudi Arabia's Humain of AI chips each equivalent to 35,000 Nvidia GB300 processors, contingent on 'rigorous security and reporting requirements' (Commerce statement, Nov 19, 2025). Earlier approvals covered US firms such as Microsoft and Oracle but did not extend to Emirati companies such as G42. G42 previously promised to divest from Huawei, which cleared the way for the Microsoft partnership; Bloomberg says G42 is chaired by Sheikh Tahnoon, the UAE national security adviser.",
+  "url": "https://www.businesstimes.com.sg/international/global/us-approves-sale-35000-ai-chips-uaes-g42-saudis-humain",
+  "published": "2025-11-20T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "fc028d6877"
  }
 ]

@@ -103,8 +103,7 @@ Next, where the ten building blocks come from: the frameworks most AI policies d
 [On-Screen Text: NIST AI RMF 1.0 · January 2023 · Govern, Map, Measure, Manage]
 
 [Visual: title NIST AI Risk Management Framework]
-NIST, the US National Institute of Standards and Technology, released its AI Risk Management Framework in January 2023.
-It is voluntary.
+Episode 1 introduced the AI Risk Management Framework from NIST, the US National Institute of Standards and Technology. For a policy, its structure is what counts.
 [Visual: title Govern, Map, Measure, Manage]
 Its core has four functions: govern, map, measure and manage.
 [Visual: stock leadership team setting company rules in a meeting]
@@ -112,19 +111,16 @@ Its core has four functions: govern, map, measure and manage.
 [Visual: stock team leader briefing staff in a meeting room]
 It means the rules, roles and habits that hold everything else together.
 [Visual: title NIST Generative AI Profile, July 2024]
-[Pause] In July 2024, NIST added a Generative AI Profile.
-[Visual: stock risk analyst reviewing an AI chatbot's answers on a monitor]
-It helps organisations spot the risks that are specific to generative AI.
+[Pause] Its Generative AI Profile, also covered in episode 1, helps organisations spot the risks that are specific to generative AI.
 [Visual: stock power grid control room with operators at screens]
-In April 2026, it also released a concept note for a profile on critical infrastructure.
+In April 2026, NIST also released a concept note for a profile on critical infrastructure.
 [Visual: stock editing a long document on a computer screen]
-As of November 2026, NIST says this framework is being revised as part of the White House AI Action Plan, so expect changes.
+As of November 2026, NIST says this framework is being revised as part of the White House AI Action Plan, so it may change.
 
 [On-Screen Text: ISO/IEC 42001 · published December 2023]
 
 [Visual: title ISO/IEC 42001]
-[Pause] ISO, the International Organization for Standardization, published a standard known as ISO forty-two thousand and one in December 2023.
-ISO calls it the world's first AI management system standard.
+[Pause] Episode 1 also introduced ISO forty-two thousand and one, from ISO, the International Organization for Standardization. Here is what it means for a policy.
 [Visual: stock managers discussing a process on a whiteboard]
 [Pause] A management system standard doesn't regulate any one AI tool.
 [Visual: stock executive leading a team meeting in a glass office]
@@ -152,15 +148,11 @@ NIST's framework is voluntary guidance.
 ISO's standard sets requirements that an independent certification body can audit against.
 
 [Visual: title OECD AI Principles]
-[Pause] The OECD, an intergovernmental organisation, adopted its AI Principles in May 2019 and updated them in May 2024.
-[Visual: number 47 adherents | countries signed up to the OECD AI Principles]
-They have 47 adherents, meaning countries that have signed up, including Türkiye and Egypt.
-[Visual: stock Riyadh skyline with business towers]
-Saudi Arabia committed to the G20 AI Principles, which draw on the OECD's.
+[Pause] Episode 1 also covered the AI Principles of the OECD, an intergovernmental organisation, and who has signed up to them.
 [Visual: title Accountability]
 The last of the five principles is accountability.
 [Visual: title A shared definition of AI]
-[Pause] The OECD says the EU, the Council of Europe, the US and the UN all use its definition of an AI system.
+[Pause] As episode 1 explained, the EU, the Council of Europe, the US and the UN all use the OECD's definition of an AI system.
 [Visual: stock legal team reading definitions in a policy draft]
 That matters, because a policy first has to say what counts as AI.
 
@@ -183,7 +175,7 @@ Then come using it lawfully, securely, and with meaningful human control.
 [Visual: stock IT policy binders on an office shelf]
 [Pause] The playbook says to use its principles alongside an organisation's own policies.
 [Visual: title UAE: AI rules sit beside data and security policies]
-The UAE government's guidance makes the same point: an entity's own AI, data and information security policies also apply.
+The UAE government's Design System guidance, written for its own digital teams, makes the same point: an entity's own AI, data and information security policies also apply.
 So an AI policy sits beside the existing rules, not in place of them. [Pause]
 
 [Visual: title 2. Approved tools]
@@ -195,7 +187,7 @@ It was built on a cloud AI service called Azure OpenAI, under legal and hosting 
 [Visual: stock officer handling confidential files on a computer]
 That let officers use sensitive data, unlike public chatbots.
 [Visual: stock government employee reading AI guidance on a screen]
-The UAE government's Design System guidance, written for its own digital teams, says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
+That UAE guidance also says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
 [Visual: stock lawyer reviewing a technology supplier contract]
 NIST's framework also covers risks from third parties, including intellectual property.
 [Visual: title Approved tools: the federal channel]
@@ -243,7 +235,7 @@ It also says to label AI content that could be mistaken for real.
 [Visual: stock Whitehall government buildings in London]
 UK central government departments are asked to publish records of the algorithmic tools they use in decisions. [Pause]
 [Visual: stock bank customer asking a question at a branch counter]
-For finance in the region, the UAE central bank's AI guidance lists transparency and explainability among its core principles.
+For finance in the region, the AI guidance of the Central Bank of the UAE lists transparency and explainability among its core principles.
 [Visual: title Explainability]
 Explainability means being able to say why an AI system reached a result.
 [Visual: stock bank officer explaining a decision to a customer]
@@ -414,29 +406,27 @@ As of September 2026, Oxford's summary said a draft Responsible AI Policy, put o
 
 [On-Screen Text: CBUAE guidance · 23 February 2026]
 
-In February 2026, the Central Bank of the UAE announced guidance on AI for licensed financial institutions.
+Episode 1 drew on the UAE central bank's February 2026 AI guidance for licensed financial institutions to frame vendor questions. Here is what it asks inside a firm.
 [Visual: stock board of directors meeting in a bank]
 It says boards and senior management are accountable for AI outcomes.
 [Visual: stock small finance office next to a large bank tower]
 It asks for a documented governance framework, in proportion to an institution's size, nature and complexity.
 So a small finance company and a large bank are not expected to build the same machinery.
-[Visual: stock bank IT team reviewing software on screens]
-[Pause] Institutions should not use AI models they have no control over.
 [Visual: stock compliance officer updating a register on a laptop]
-They should also keep an inventory of all AI models, with at least name, purpose and risk rating.
+[Pause] Institutions should keep an inventory of all AI models, with at least name, purpose and risk rating.
 [Visual: title Example row: chatbot · card queries · medium risk]
 To picture it, one illustrative row might read: customer chatbot, answers card questions, medium risk.
 [Visual: stock risk officer updating model records in a spreadsheet]
 The guidance says this follows the central bank's earlier Model Management Standards, from 2022.
 
 [Visual: source f757e1acd6]
-[Pause] Qatar Central Bank issued an AI Guideline for the financial sector in September 2024, the Qatar News Agency reported.
+[Pause] Qatar Central Bank's AI Guideline for the financial sector, from September 2024, came up in episode 1 too.
 [Visual: stock Doha financial district office towers]
-It was issued in line with Qatar's Third Financial Sector Strategy and its FinTech Strategy.
+The Qatar News Agency reported it was issued in line with Qatar's Third Financial Sector Strategy and its FinTech Strategy.
 [Visual: stock Dubai International Financial Centre business district]
 [Pause] The Dubai International Financial Centre, a financial free zone, enacted Regulation 10 in September 2023.
 [Visual: stock data protection officer working at a computer]
-It covers personal data processed by AI systems.
+It covers personal data processed by AI systems. Episode 1 covered the DIFC's AI guidance for buyers.
 The DIFC calls it the first such enacted regulation in the Middle East, Africa and South Asia.
 [Visual: stock data breach alert on a computer screen]
 The same amendments clarify how personal data breaches are assessed and reported.
@@ -477,12 +467,12 @@ So a policy built on NIST names who reviews it, and how often.
 [Pause] NIST's framework also covers incident reporting and staff training.
 
 [Visual: stock bank board meeting in a Gulf office tower]
-For the Gulf, this matches what the Central Bank of the UAE already asks of licensed financial institutions, banks included: a maintained inventory of AI models, and boards accountable for their outcomes. [Pause]
+For the Gulf, this is the same idea as the UAE central bank's inventory of AI models from the Gulf lens, kept up to date, with boards accountable. [Pause]
 
 [On-Screen Text: PagerDuty 2026 · 86% "we have AI policies" · 81% "leaders follow different rules"]
 
-[Visual: title The gap to close]
-Here's the gap to close.
+[Visual: title The gap]
+Here's the gap.
 [Visual: number 86 per cent | believed their organisation had AI policies]
 In that 2026 PagerDuty survey, 86 per cent believed their organisation had AI policies.
 [Visual: number 81 per cent | believed leaders follow different rules]
@@ -517,4 +507,4 @@ And the PagerDuty gap suggests a policy works only when leaders follow it too.
 [Pause 2s]
 
 [Face]
-Next in «AI for Decision-Makers»: AI and jobs in the Gulf, and what changes first. If this helped, please like the video, then subscribe and tell me in the comments what your company's AI policy is missing.
+Next in AI for Decision-Makers: AI and jobs in the Gulf, and what changes first. If this helped, please like the video, then subscribe and tell me in the comments what your company's AI policy is missing.

@@ -542,5 +542,39 @@
   "region": "gulf",
   "entities": [],
   "id": "2242909ca2"
+ },
+ {
+  "source": "Oman Observer",
+  "source_type": "press",
+  "title": "First large language model Mu'een launched",
+  "summary": "[page check 6 December 2026] Oman Observer, dated 8 September 2025 (Muscat), on the AI and Quantum Computing conference at Comex 2025: \"The first announcement centred on the launch of Oman's first large Language Model (Mu'een)\"; the model was \"initially implemented within the government scope\". Subheading: \"First phase to benefit 20,000 government employees.\" This is the model the Oman open data portal spells 'Maeen' and Oman's MTCIT (November 2026) spells 'MueenAI' (20,000 allocations to government entities).",
+  "url": "https://www.omanobserver.om/article/1176266/oman/first-large-language-model-mueen-launched",
+  "published": "2025-09-08T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "965ec35563"
+ },
+ {
+  "source": "Oman Ministry of Transport, Communications and Information Technology (MTCIT)",
+  "source_type": "rss",
+  "title": "Oman strengthens its digital standing with over OMR 1.33 billion invested since 2021 and a digital economy that accounts for 9% of GDP",
+  "summary": "[research id 05-ai-and-jobs-in-the-gulf-26] MTCIT said Omanis accounted for 72.41% of employees in technical, specialist and leadership roles in technology-related occupations across all sectors as of mid-2026, and Omanisation across communications and IT activities was about 46.36% of the sector workforce. The Makeen initiative trained more than 11,000 Omanis between 2021 and 2025. Oman's government LLM MueenAI expanded to 2,400 users; 19,643 of 20,000 allocations had been assigned to government entities by September 2026. Total AI investment reached around OMR 79 million by 2025. The Ministry of Labour demonstrated its Nadeem AI assistant under the AI Economics initiative. [page check 5 December 2026] Page dated 19 November 2026: \"Use of Oman's large language model, MueenAI, expanded to 2,400 users.\" The next sentence, \"By September 2026, 19,643 of the 20,000 available allocations had been assigned to government entities\", does not say what the allocations are; the page does not name the entity that runs MueenAI.",
+  "url": "https://mtcit.gov.om/media-4/news-announcements-11/news-85/oman-strengthens-its-digital-standing-with-over-omr-1-33-billion-invested-since-2021-and-a-digital-economy-that-accounts-for-9-of-gdp-1570",
+  "published": "2026-11-19T00:00:00+00:00",
+  "author": "",
+  "engagement": 0,
+  "source_weight": 1.0,
+  "score": 0.0,
+  "score_breakdown": {},
+  "track": "",
+  "region": "gulf",
+  "entities": [],
+  "id": "654cd74671"
  }
 ]

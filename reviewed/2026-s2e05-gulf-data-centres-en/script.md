@@ -1,5 +1,5 @@
 [Face]
-A single AI data centre can use as much electricity as a hundred thousand homes, the IEA says. [Pause]
+A single AI data centre can use as much electricity as 100,000 homes, the IEA says. [Pause]
 [Visual: stock aerial view of a large data center campus]
 The Gulf is planning many.
 [Visual: stock data center server racks with blinking lights]
@@ -44,7 +44,7 @@ The number of rooms does not tell you how many air conditioners can run at once.
 [Visual: stock power cables feeding a data center building]
 A data centre's megawatts are that connection.
 [Visual: number 100,000 homes | One 100-megawatt AI site]
-The hundred thousand homes from the start? That is one 100-megawatt AI site. [Pause]
+The 100,000 homes from the start? That is one 100-megawatt AI site. [Pause]
 
 [Visual: stock city lights at night seen from above]
 Across the world, this adds up.
@@ -96,10 +96,10 @@ OpenAI called it the first international deployment of Stargate, its programme o
 [Visual: number 1 gigawatt | Stargate UAE cluster, per OpenAI]
 OpenAI describes the project as a 1-gigawatt cluster, a group of AI computing buildings working together. [Pause]
 
-[On-Screen Text: 200 MW inside 1 GW Stargate UAE inside 5 GW UAE–U.S. AI Campus]
+[On-Screen Text: 200 MW inside 1 GW Stargate UAE inside 5 GW UAE-US AI Campus]
 
-[Visual: number 5 gigawatts | UAE–U.S. AI Campus]
-That cluster sits inside a much bigger plan, the 5-gigawatt UAE–U.S. AI Campus.
+[Visual: number 5 gigawatts | UAE-US AI Campus]
+That cluster sits inside a much bigger plan, the 5-gigawatt UAE-US AI Campus.
 [Visual: generated vast campus of data center halls in the desert at dusk, slow aerial dolly]
 G42, the Abu Dhabi technology group, said in 2025 that the campus covers about 10 square miles.
 [Visual: stock solar panel farm in the desert]
@@ -143,14 +143,14 @@ The price has grown.
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
 In January 2026, His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, put it at more than 30 billion dollars. [Pause]
 [Visual: number around 20 billion | First estimate, spring 2025]
-He said that was about half as much again as the first estimate, of around 20 billion in spring 2025.
+He said that was about half as much again as the first estimate, of around 20 billion dollars in spring 2025.
 [Visual: title Reports differ]
 Reports differ on exactly what the figure covers.
 
 [On-Screen Text: Cost: more than $30bn (H.E. Omar Sultan Al Olama, Jan 2026)]
 
 [Visual: source 0fbb2932e5]
-In January 2026, G42's chief executive described the pace after the first stage.
+In January 2026, G42's chief executive, Peng Xiao, described the pace after the first stage.
 [Visual: number 200 to 500 megawatts | Added per quarter, per G42's chief executive]
 He said it would add "anywhere between 200 to 500 megawatts per quarter." [Pause]
 
@@ -159,7 +159,7 @@ He said the chips would be mostly NVIDIA's, with some from AMD and Cerebras, two
 [Visual: source 0fbb2932e5]
 To get export licences for them, G42 gave security assurances to the US government.
 [Visual: title Episode 4: sovereign AI and the export rules]
-Episode 4 in this series explains those export rules.
+Episode four in this series explains those export rules.
 
 [Visual: stock huge data center complex aerial at sunset]
 The goal is the full 5 gigawatts.
@@ -187,7 +187,7 @@ It also said it strengthens its "sovereign cloud services" in the UAE. We come b
 Buildings also need people. Microsoft says it has committed to skill one million people in the UAE by 2027.
 
 [Visual: number 544 million dollars | Microsoft and du hyperscale facility, Dubai (Knight Frank)]
-In Dubai, Knight Frank notes a 544-million-dollar hyperscale facility announced by Microsoft and du, the telecoms operator.
+In Dubai, Knight Frank notes a hyperscale facility worth 544 million dollars, announced by Microsoft and du, the telecoms operator.
 
 [Visual: stock technician walking past full server racks]
 How tight is the market?
@@ -217,7 +217,7 @@ For 2034, the target was 6.6 gigawatts.
 [Visual: number 77 billion dollars | Cost of the 2034 target, per HUMAIN's chief executive]
 Its chief executive said that would cost 77 billion dollars at market rates at the time.
 [Visual: title Targets have moved]
-Episode 3 covers how those targets have moved since.
+Episode three covers how those targets have moved since.
 
 [On-Screen Text: HUMAIN target: 1.9 GW by 2030, 6.6 GW by 2034 (company, May 2025)]
 
@@ -229,10 +229,10 @@ Its Riyadh and Dammam sites were planned at 100 megawatts each, to begin with.
 The target was the second quarter of 2026. Their launch was not confirmed in our sources. [Pause]
 
 [Visual: source 006be0b648]
-HUMAIN has also said its land in the Eastern Province could host ten data centres of 200 megawatts each.
+HUMAIN has also said its land in the Eastern Province could host 10 data centres of 200 megawatts each.
 
 [Visual: stock long row of server cabinets in a cloud data center]
-The partner list is long.
+The partner list is long, and episode three goes through it deal by deal. A few matter here.
 [Visual: number more than 5 billion dollars | HUMAIN and AWS AI Zone]
 HUMAIN announced an "AI Zone" with AWS, Amazon's cloud business, worth more than 5 billion dollars.
 [Visual: stock cloud computing data hall with blue lights]
@@ -250,10 +250,9 @@ It has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and anothe
 A joint venture is a company that two partners set up and own together.
 
 [Visual: source 92126cf11f]
-And xAI, the company behind Grok, plans a 500-megawatt data centre with HUMAIN, its first outside the US. [Pause]
-
+And xAI, the company behind the chatbot Grok, plans its first data centre outside the US with HUMAIN. [Pause]
 [Visual: stock chatbot conversation on a laptop screen]
-DCD reported in November 2025 that Grok, xAI's chatbot, would be deployed in the kingdom.
+DatacenterDynamics, or DCD, a data-centre trade publication, reported in November 2025 that Grok would be deployed in the kingdom.
 
 [Visual: stock cloud servers in a dark data hall]
 The global clouds are arriving too. A cloud region is a cluster of data centres a provider runs in one country.
@@ -270,9 +269,9 @@ Microsoft said in August 2026 that its Saudi Arabia East region would open in No
 Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an AI data centre of up to 400 megawatts in Salalah. [Pause]
 
 [Visual: source 91a989ed7b]
-In Qatar, the national AI company Qai formed a 20-billion-dollar AI infrastructure venture with Brookfield, the investment firm.
-[Visual: title Episode 4 covers Qai]
-That was in December 2025, and Episode 4 covers it.
+In Qatar, the national AI company Qai formed an AI infrastructure venture worth 20 billion dollars with Brookfield, the investment firm.
+[Visual: title Episode 7 covers Qai]
+That was in December 2025, and episode seven covers it.
 [Visual: title Syntys breaks ground: 20 MW in Qatar, November 2026]
 In November 2026, Syntys, a data centre company carved out of the telecoms group Ooredoo, broke ground on a 20-megawatt site in Qatar.
 [Visual: stock dense GPU server rack with many cables]
@@ -440,7 +439,7 @@ Local cloud regions bring two promises.
 [Visual: stock server racks inside a data center, network cables close-up]
 Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause]
 [Visual: number 3 availability zones | Microsoft's Saudi Arabia East region]
-Microsoft said the region would have three availability zones.
+Microsoft said its Saudi Arabia East region would have three availability zones.
 
 [Visual: title A made-up example: a ministry in Riyadh]
 Picture a made-up ministry in Riyadh that must keep its data in the kingdom.
@@ -454,8 +453,8 @@ How many zones will its systems use? Where does the backup sit? And is there a s
 [Visual: stock Abu Dhabi government district buildings]
 And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning cloud services kept under national control. [Pause]
 
-[Visual: number 13 billion dollars | Abu Dhabi Digital Strategy 2025–2027 (Knight Frank)]
-Knight Frank describes that strategy as a 13-billion-dollar programme.
+[Visual: number 13 billion dirhams | Abu Dhabi Digital Strategy 2025–2027 (Abu Dhabi Government)]
+Abu Dhabi's government says the strategy is backed by 13 billion dirhams.
 [Visual: title Local region or sovereign cloud?]
 These two terms are easy to mix up.
 [Visual: stock modern data center building entrance with security gate]
@@ -471,14 +470,13 @@ The growth story continues.
 In its mid-2026 report, JLL put Middle East live capacity at 1.6 gigawatts.
 [Visual: number 13.8 gigawatts | Planned in the Middle East (JLL)]
 It counted 2.6 gigawatts in development and 13.8 gigawatts planned. [Pause]
-[Visual: stock cranes building a large industrial facility]
-JLL still points to a quadrupling by 2030.
-
-[Visual: title Quadrupling: four times today's live capacity]
-Quadrupling means four times the live capacity, by 2030.
-
 [Visual: stock idle construction site with cranes standing still]
 JLL says some major completions have stalled, but schemes are "deferred rather than dropped."
+[Visual: stock cranes building a large industrial facility]
+It still points to a quadrupling by 2030.
+
+[Visual: title Quadrupling: four times today's live capacity]
+Quadrupling means four times the live capacity.
 
 [Visual: title Planned, in development, live]
 When you read these figures, three words matter.
@@ -501,7 +499,7 @@ Every regulated business has to square those two.
 [On-Screen Text: Wissam's view]
 
 [Visual: stock professional working at a laptop by an office window]
-This next part is my personal view, and nothing in it is investment advice.
+This next part is my personal view, and nothing here is investment advice.
 
 [Visual: stock enterprise IT team working together in an office]
 I've worked in this region's technology business for most of my career, and I'm proud to see the Gulf become a place where serious AI computing gets built. [Pause]

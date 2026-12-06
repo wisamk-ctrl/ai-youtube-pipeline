@@ -17,7 +17,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 [Section: Why Arabic breaks AI]
 
 [Visual: stock Arabic keyboard close-up]
-Every model you'll meet today tries to solve five problems. Here they are. [Pause]
+Every model in this episode tries to solve five problems. Here they are. [Pause]
 
 The first problem is data.
 [Visual: stock neural network animation, glowing nodes]
@@ -31,7 +31,7 @@ Preslav Nakov of MBZUAI, Abu Dhabi's AI university, says Arabic "has long been u
 [Visual: stock robot hand typing on a laptop keyboard]
 A common belief is that a big global model will simply pick up Arabic along the way. [Pause]
 [Visual: title The Jais team: Arabic adapted afterward]
-The Jais team's own page puts the problem differently. It says most leading models are designed around English, with Arabic adapted afterward.
+The team behind Jais, an Arabic model we'll meet shortly, puts the problem differently. Its own page says most leading models are designed around English, with Arabic adapted afterward.
 [Visual: title Built for English, adapted for Arabic]
 That gap, between a model built for a language and one adapted to it, runs through this whole episode.
 
@@ -60,7 +60,7 @@ MBZUAI's Haonan Li says Arabic speakers slip "into English or French mid-sentenc
 Egyptian Arabic is often typed in Latin letters, called Arabizi.
 
 [Visual: title An illustration: a bank chatbot in Dubai]
-Put those two problems together in an illustration: picture a bank in Dubai with a customer-service chatbot.
+Put those two problems together: picture a made-up bank in Dubai with a customer-service chatbot.
 [Visual: stock woman typing a message on her phone in a cafe]
 A customer writes the way she speaks: Emirati dialect, with a few English words dropped in. [Pause]
 [Visual: stock customer support agent reading a screen]
@@ -208,7 +208,7 @@ The road changed too.
 [Visual: title Jais 3 is built on K2 Horizon]
 Jais 3 is not built from zero. It starts from K2 Horizon, a fully open family of models MBZUAI released in September 2026.
 [Visual: number 56.4 to 79.6 | average Arabic score at 7B, makers' own tests]
-The makers tested the Arabic adaptation on their own set of 24 benchmarks. [Pause] At the 7B size, the average Arabic score rose from 56.4 to 79.6.
+The makers tested the Arabic adaptation on their own set of 24 benchmarks. [Pause] At the seven-billion-parameter size, the average Arabic score rose from 56.4 to 79.6.
 [Visual: stock people speaking into a phone in a busy street]
 Alongside it comes Jais Speech, which turns spoken Arabic into text, across dialects from 19 Arab countries.
 
@@ -234,7 +234,7 @@ TII says its context of 256,000 tokens equals roughly 100,000 words. [Pause]
 [Visual: stock lawyer reading a thick legal file at a desk]
 TII says that is enough to take in long legal documents or medical records in one go.
 [Visual: title An illustration: a long Arabic contract]
-As an illustration, picture a law firm in Abu Dhabi checking a long Arabic contract: the model can read it whole, rather than in slices.
+Picture a made-up law firm in Abu Dhabi checking a long Arabic contract: the model can read it whole, rather than in slices.
 [Visual: title Hybrid design: Mamba plus Transformer]
 TII calls it the first Arabic model with a hybrid design, mixing two model architectures, known as Mamba and Transformer.
 [Visual: generated two different glowing circuit structures joining into one, dark blue]
@@ -337,12 +337,12 @@ HUMAIN's answer to the data question is location: the servers sit inside the Kin
 [Section: Qatar's Fanar and the rest of the field]
 
 [Visual: stock Doha skyline at night]
-Now to Doha, and then a few players beyond the three hubs. [Pause]
+Now to Doha, and then the rest of the field, from Abu Dhabi and beyond. [Pause]
 
 [Visual: stock university research lab with computers]
 Fanar is built by QCRI, Qatar Computing Research Institute, at Hamad Bin Khalifa University. [Pause]
 [Visual: source 73a0036d7e]
-The first version, described in January 2025, had two models: one trained from scratch, and one that started from Google's open Gemma-2 and kept learning.
+The first version, released in December 2024 and described in a January 2025 paper, had two models: one trained from scratch, and one that started from Google's open Gemma 2 and kept learning.
 [Visual: title Continual training]
 That second path is called continual training: taking a finished model and teaching it more, rather than starting from zero.
 [Visual: generated a traffic controller of light routing glowing particles into two neural networks, dark blue]
@@ -367,18 +367,18 @@ A second retrieval system handles recent events, because a model only knows what
 [Visual: title Sponsored by Qatar's Ministry of Communications and IT]
 The project was sponsored by Qatar's Ministry of Communications and Information Technology, with Google Cloud as technology provider.
 
+[Visual: title World Summit AI, Doha: 9 December 2025]
+QCRI unveiled Fanar 2.0 at the World Summit AI in Doha, on 9 December 2025.
 [Visual: source 3789e34323]
-Fanar 2.0 was announced in December 2025, with its technical paper in March 2026.
+Its technical paper followed in March 2026.
 [Visual: stock neural network layers animation]
 Its core model builds on Gemma 3, Google's open model. [Pause]
-[Visual: title World Summit AI, Doha: 9 December 2025]
-QCRI unveiled it at the World Summit AI in Doha, on 9 December 2025.
 [Visual: number 256 | NVIDIA H100 chips used to build Fanar 2.0]
 The paper says QCRI built it on 256 NVIDIA H100 chips, graphics processors used to train AI models.
 [Visual: number eight times less | text than Fanar 1.0, per QCRI]
 QCRI says it was trained on eight times less text than Fanar 1.0. [Pause]
 [Visual: source ce36e6f326]
-Yet on a standard Arabic knowledge test, the model card reports a jump of more than seven points. [Pause]
+Yet on Arabic MMLU, the school-exam test from the first chapter, the model card reports a jump of more than seven points. [Pause]
 [Visual: number 67.35 to 74.67 per cent | Fanar 2.0 on an Arabic knowledge test]
 The score went from 67.35 to 74.67 per cent. [Pause]
 [Visual: title Fanar-Diwan, Fanar-Sadiq, FanarGuard]
@@ -387,14 +387,14 @@ The stack adds Fanar-Diwan for classical poetry, Fanar-Sadiq for Islamic content
 [On-Screen Text: Fanar-2-27B (from Gemma-3-27B): ArabicMMLU 67.35% → 74.67% | Apache 2.0]
 
 [Visual: number 4,096 to 32,768 tokens | Fanar's context window, version 1 to 2]
-Its context window grew eightfold, from 4,096 to 32,768 tokens. [Pause]
+Fanar's context window grew eightfold, from 4,096 to 32,768 tokens. [Pause]
 [Visual: stock engineers planning on a glass board in an office]
 And in December 2025, QCRI's executive director said work had begun on Fanar 3.0, due a year later. [Pause]
 [Visual: title Fanar 3.0: in progress, some parts live]
 As of early December 2026, Fanar's own website lists Fanar 3.0 as in progress, with some parts already live.
 
 [Visual: source f92a739fef]
-Back in Abu Dhabi, MBZUAI released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
+Back in Abu Dhabi, MBZUAI and G42 released K2 Think in September 2025, a reasoning model that is not Arabic-specific.
 [Visual: stock student solving maths equations on paper]
 A reasoning model works through a problem step by step before it answers. K2 Think's paper says it is strongest in maths.
 [Visual: number 32 billion | parameters in K2 Think, built on Qwen2.5]
@@ -417,7 +417,7 @@ For a bank that can't send data out, that matters. [Pause]
 [Visual: title Not for commercial use]
 But its licence does not allow commercial use.
 [Visual: title CC-BY-NC: NC means non-commercial]
-The licence is CC-BY-NC, and the NC stands for non-commercial: it does not allow commercial use.
+The licence is CC-BY-NC, and the NC stands for non-commercial.
 
 [Visual: source 5e1013ff79]
 And for Egypt, MBZUAI Paris built Nile-Chat, which reads and writes both Arabic script and Arabizi.

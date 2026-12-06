@@ -423,6 +423,14 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   S2 ep 3 "more than 20,000 specialists" vs S2 ep 4 "about 15,000" (both sourced, different documents); S2 ep 6
   "think of an embassy" analogy; S3 ep 4 "So penalties were real, and the use was still widespread"; S2 ep 7 Jordan
   line now "The 62 per cent figure counts both groups together"; the made-up examples that open with "Picture…".
+- **Consistency and logic pass, 6 December** (founder: "x10 consistency, logic"): every episode read end to end
+  (terms explained before use, dangling "it/he" fixed, events in time order, bottom lines matching chapters); one
+  owner episode per repeated concept with short back-references elsewhere; house style (per cent, "12 May 2025",
+  "10 billion dollars", full titles at first mention, made-up examples said to be made up). A cross-series ledger of
+  ~78 shared facts found 10 contradictions, all fixed against the items (Abu Dhabi strategy 13 billion dirhams not
+  dollars; Anthropic round May 2026; Saudi 20,000 specialists and experts; GB300 chips not systems; G42's 270 days;
+  ALLaM already on Azure; METABRAIN 250B at launch; India supercomputer Feb then May 2026; Qatar Copilot users).
+  View openers keep "legal" where they had it.
 - **Next:** `voicelisten` on all 19, then fresh 720p drafts, then the Arabic versions.
 
 ## 3 December 2026
