@@ -14,6 +14,9 @@ on:
       voice_id:
         description: "eleven_test: the ElevenLabs voice to use (empty: the newest professional voice on the account)"
         default: ""
+      eleven_ok:
+        description: "ElevenLabs credits approved for this run (founder only): a run over the per-run or daily limit stops and says how many; run it again with that number here"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -30,6 +33,7 @@ jobs:
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVEN_APPROVED_CHARS: ${{ inputs.eleven_ok }}   # the founder's approval for a run over the credit guard
           SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
