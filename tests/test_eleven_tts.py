@@ -46,7 +46,7 @@ def test_voice_week_writes_a_voice_file_the_assembler_accepts(tmp_path):
     chunks = [{"id": "01-face", "role": "face", "text": "Hello."}, {"id": "02-voice", "role": "voice", "text": "More."}]
     cfg = {"video": {"elevenlabs": {"voice_id": "v"}}}
     dest = el.voice_week(chunks, cfg, tmp_path / "voice.yaml", "2026-X1", key="k",
-                         speak_fn=lambda t, v, k, s: (b"x", 1.5, [{"word": t, "start": 0, "end": 1}]),
+                         speak_fn=lambda t, v, k, s, **kw: (b"x", 1.5, [{"word": t, "start": 0, "end": 1}]),
                          publish_fn=lambda files, tag: {f.name: f"https://gh/{tag}/{f.name}" for f in files})
     data = yaml.safe_load(dest.read_text(encoding="utf-8"))
     assert data["01-face"]["audio"].startswith("https://gh/voice-2026-X1/2026-X1-01-face-")
@@ -81,7 +81,7 @@ def test_voice_week_speaks_the_latin_names(tmp_path):
     said = []
     chunks = [{"id": "01-voice", "role": "voice", "text": "بس كيو سي آر آي بيقول."}]
     el.voice_week(chunks, {"video": {"elevenlabs": {"voice_id": "v"}}}, tmp_path / "voice.yaml", "2026-X1", key="k",
-                  speak_fn=lambda t, v, k, s: (said.append(t), (b"x", 1.0, [{"word": t, "start": 0, "end": 1}]))[1],
+                  speak_fn=lambda t, v, k, s, **kw: (said.append(t), (b"x", 1.0, [{"word": t, "start": 0, "end": 1}]))[1],
                   publish_fn=lambda files, tag: {f.name: f"https://gh/{tag}/{f.name}" for f in files},
                   names={"كيو سي آر آي": "QCRI"})
     assert said == ["بس QCRI بيقول."]

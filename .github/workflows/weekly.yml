@@ -70,6 +70,9 @@ on:
         description: "assemble only: the publish render, natively in 4K (3840x2160), then publish (founder 2026-11-29: 4K only for the version that goes out; previews stay 1080p)"
         type: boolean
         default: false
+      eleven_ok:
+        description: "ElevenLabs credits approved for this run (founder 2026-12-06): a run that needs more than elevenlabs.max_chars_per_run, or would pass the daily limit, stops and says how many; run it again with that number here"
+        default: ""
       image:
         description: "Render inside the prepared image (docker/render): ffmpeg, the fonts, Chromium and the Python packages are pulled, not installed. On by default since 2026-12-04; untick to install them on the machine as before. If the image is not there the run installs them anyway"
         type: boolean
@@ -491,6 +494,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           DRAFT: ${{ inputs.draft && '1' || '' }}        # run_pipeline.py: 720p, no presenter clips
           FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
+          ELEVEN_APPROVED_CHARS: ${{ inputs.eleven_ok }}   # ElevenLabs credits the founder approved for this run (eleven_tts.budget_check)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail
           SHORTS=""; [ -n "${{ inputs.shorts }}" ] && SHORTS="--shorts ${{ inputs.shorts }}"

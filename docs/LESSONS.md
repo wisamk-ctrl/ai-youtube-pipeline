@@ -1119,3 +1119,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   word must say which meaning each word has. Now: efficient = «موفّر», effective = «فعّال».
 - One spelling per name across episodes (`config/style_guide.md` §5 extended): غوغل، شرايح، المصرف المركزي الإماراتي،
   chip names said in English («جي بي ثري هندرد{GB300}»، «إتش وان هندرد{H100}»).
+- ElevenLabs credits (2026-12-06): 131,000 went in two weeks, 73,000 of them in one hour when a parallel session
+  voiced all 19 Arabic evergreens at once, and W49's fixes re-voiced 2,000-character blocks for one-word changes.
+  Now (founder: "any fix shouldn't re-render the whole thing"): voicing is by sentence, each sentence kept in
+  output/<week>/eleven_sentences.yaml and reused; `eleven_tts.budget_check` counts the credits a run needs before
+  spending any and stops above `max_chars_per_run` (5,000) or the account's `daily_cap` (20,000 today, all
+  sessions), failing the run so the alert reaches the founder; workflow input `eleven_ok` approves a bigger run.
+  `scripts/quota.py 2` shows the spend by hour.

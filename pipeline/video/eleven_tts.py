@@ -55,8 +55,10 @@ def words_from_alignment(al: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=requests,
-          sleep: Callable[[float], None] = time.sleep, tries: int = 14) -> tuple[bytes, float, list[dict[str, Any]]]:
-    """(mp3 bytes, seconds, words) for `text` in the given voice."""
+          sleep: Callable[[float], None] = time.sleep, tries: int = 14, previous_text: str = "",
+          next_text: str = "") -> tuple[bytes, float, list[dict[str, Any]]]:
+    """(mp3 bytes, seconds, words) for `text` in the given voice. `previous_text`/`next_text` are the sentences
+    around it, so a sentence voiced on its own keeps the flow (they are not charged)."""
     model = str(settings.get("model_id", "eleven_multilingual_v2"))
     # The v3/v4 models take no SSML: a break tag would be read out, so the pauses go as "..." (2026-12-05)
     said = ssml_breaks(text) if not model.startswith(("eleven_v3", "eleven_v4")) else re.sub(
@@ -64,6 +66,9 @@ def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=req
     body = {"text": said, "model_id": model,
             "voice_settings": {k: settings[k] for k in ("stability", "similarity_boost", "style", "use_speaker_boost",
                                                          "speed") if k in settings}}
+    for k, v in (("previous_text", previous_text[-600:]), ("next_text", next_text[:600])):
+        if v.strip():
+            body[k] = v
     wait = 5.0
     for n in range(1, tries + 1):
         r = http.post(API.format(voice=voice_id), json=body, timeout=300,
@@ -78,6 +83,10 @@ def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=req
             # up to about ten minutes in all, with jitter so the waiting runs do not retry in step.
             sleep(float(r.headers.get("Retry-After") or wait) + random.uniform(0, 3))
             wait = min(wait * 2, 60.0)
+            continue
+        if r.status_code in (400, 422) and ("previous_text" in body or "next_text" in body) and "text" in str(r.text):
+            body.pop("previous_text", None)   # a model that takes no context: the sentence alone
+            body.pop("next_text", None)
             continue
         raise RuntimeError(f"ElevenLabs speech: HTTP {r.status_code}: {str(r.text)[:300]}")
     raise RuntimeError("ElevenLabs speech: no answer")
@@ -115,6 +124,95 @@ def respell(text: str, fixes: dict[str, str]) -> str:
     return rx.sub(sub, text)
 
 
+GAP = 0.12   # seconds between two sentences voiced apart
+
+
+def sentences(text: str) -> list[str]:
+    """A chunk cut into its sentences (after . ! ? ؟ and the pause marks), each the unit that is voiced and kept."""
+    parts = re.split(r"(?<=[.!?؟…])\s+|(?<=/>)\s*", text.strip())
+    return [p.strip() for p in parts if p and p.strip()]
+
+
+def sentence_key(sentence: str, sig: str) -> str:
+    import hashlib
+    return hashlib.sha256((" ".join(sentence.split()) + sig).encode("utf-8")).hexdigest()[:16]
+
+
+def _fetch(url: str, dest: Path) -> Path:
+    if not dest.exists():
+        r = requests.get(url, timeout=300)
+        r.raise_for_status()
+        dest.write_bytes(r.content)
+    return dest
+
+
+def join_mp3(parts: list[Path], dest: Path) -> float:
+    """The sentences one after another with a short breath between them; returns the length in seconds."""
+    if len(parts) == 1:
+        dest.write_bytes(parts[0].read_bytes())
+    else:
+        gap = dest.parent / "gap.mp3"
+        if not gap.exists():
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+                            "-t", str(GAP), "-b:a", "128k", str(gap)], check=True)
+        lst = dest.with_suffix(".txt")
+        seq = [x for p in parts for x in (p, gap)][:-1]
+        lst.write_text("".join(f"file '{p.resolve()}'\n" for p in seq), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                        "-ar", "44100", "-ac", "1", "-b:a", "192k", str(dest)], check=True)
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dest)],
+                         capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return 0.0
+
+
+class BudgetStop(RuntimeError):
+    """A run that would spend more ElevenLabs credits than allowed without the founder's OK."""
+
+
+def budget_check(chars: int, cfg: dict[str, Any], key: str, http=requests) -> None:
+    """Before any credit is spent (founder 2026-12-06, after 73,000 credits went in one hour): stop when this run
+    needs more than `elevenlabs.max_chars_per_run`, when today's spend on the whole account would pass
+    `elevenlabs.daily_cap`, or when the balance cannot cover it, unless ELEVEN_APPROVED_CHARS (the workflow input
+    eleven_ok) covers this run. The stop fails the run, so the founder is alerted with the number."""
+    if chars <= 0:
+        log.info("ElevenLabs: nothing new to voice (every sentence kept)")
+        return
+    e = cfg.get("video", {}).get("elevenlabs") or {}
+    per_run, per_day = int(e.get("max_chars_per_run", 5000)), int(e.get("daily_cap", 20000))
+    ok = int(os.environ.get("ELEVEN_APPROVED_CHARS") or 0)
+    left, today = None, None
+    try:
+        d = http.get("https://api.elevenlabs.io/v1/user/subscription", timeout=60, headers={"xi-api-key": key}).json()
+        left = int(d["character_limit"]) - int(d["character_count"])
+    except Exception:  # noqa: BLE001 — unknown balance: the per-run limit still holds
+        pass
+    try:
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc)
+        day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        r = http.get("https://api.elevenlabs.io/v1/usage/character-stats", timeout=60, headers={"xi-api-key": key},
+                     params={"start_unix": int(day0.timestamp() * 1000), "end_unix": int(now.timestamp() * 1000)})
+        today = int(sum(sum(v) for v in (r.json().get("usage") or {}).values()))
+    except Exception:  # noqa: BLE001
+        pass
+    log.info("ElevenLabs budget: this run %s, today so far %s, left %s (limits %s a run, %s a day; approved %s)",
+             f"{chars:,}", f"{today:,}" if today is not None else "?", f"{left:,}" if left is not None else "?",
+             f"{per_run:,}", f"{per_day:,}", f"{ok:,}")
+    why = []
+    if left is not None and chars > left:
+        why.append(f"only {left:,} credits left")
+    if chars > max(per_run, ok):
+        why.append(f"more than the {per_run:,} a run allowed without approval")
+    if today is not None and today + chars > per_day and chars > ok:
+        why.append(f"today's spend would reach {today + chars:,}, over the {per_day:,} daily limit")
+    if why:
+        raise BudgetStop(f"ElevenLabs: this run needs about {chars:,} credits, " + "; ".join(why)
+                         + f". Nothing was spent. To go ahead, run it again with eleven_ok={chars}.")
+
+
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, week: str, key: str | None = None,
                speak_fn=speak, publish_fn=publish, style: dict[str, Any] | None = None,
                names: dict[str, str] | None = None) -> Path:
@@ -136,18 +234,56 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     old, kept = _previous(dest), {}
     fixes = {**(names or {}), **eleven_fixes()}   # Latin names from the script's braces; the voice's own file wins
     chunks = [{**c, "text": respell(c["text"], fixes)} for c in chunks]
+    todo = [c for c in chunks if not old.get(text_sha(c["text"], style))]
     for c in chunks:
-        if old.get(text_sha(c["text"], style)):   # unchanged line: keep its audio and face clip (founder 2026-11-29)
+        if c not in todo:   # unchanged line: keep its audio and face clip (founder 2026-11-29)
             kept[c["id"]] = old[text_sha(c["text"], style)]
             log.info("Kept %s: unchanged", c["id"])
-            continue
-        mp3, secs, words = speak_fn(c["text"], voice, key, settings)
+    # Founder 2026-12-06 ("any fix I ask shouldn't re-render the whole thing"): a changed chunk is voiced sentence
+    # by sentence, and every sentence voiced before is reused from the week's sentence store, so a one-word fix
+    # costs one sentence. The run is checked against the budget before anything is spent.
+    store_f = dest.parent / "eleven_sentences.yaml"
+    store = (yaml.safe_load(store_f.read_text(encoding="utf-8")) or {}) if store_f.exists() else {}
+    plan = {c["id"]: sentences(c["text"]) for c in todo}
+    sig = repr((voice, settings.get("model_id"), {k: settings.get(k) for k in ("stability", "similarity_boost",
+                                                                              "style", "speed")}))
+    need = [s_ for ss in plan.values() for s_ in ss if sentence_key(s_, sig) not in store]
+    budget_check(sum(len(x) for x in dict.fromkeys(need)), cfg, key)
+    fetched: dict[str, Path] = {}
+    for c in todo:
+        ss = plan[c["id"]]
+        parts: list[Path] = []
+        for k, sent in enumerate(ss):
+            sk = sentence_key(sent, sig)
+            if sk not in store:
+                mp3, secs, words = speak_fn(sent, voice, key, settings, previous_text=" ".join(ss[:k]),
+                                            next_text=" ".join(ss[k + 1:]))
+                f = work / f"s-{sk}.mp3"
+                f.write_bytes(mp3)
+                store[sk] = {"file": f.name, "duration": round(secs, 3), "words": words, "text": sent}
+                fetched[sk] = f
+            elif sk not in fetched:
+                fetched[sk] = _fetch(store[sk]["url"], work / f"s-{sk}.mp3")
+            parts.append(fetched[sk])
         f = work / f"{week}-{c['id']}-{text_sha(c['text'])[:8]}.mp3"
-        f.write_bytes(mp3)
+        secs = join_mp3(parts, f) or (sum(float(store[sentence_key(x, sig)]["duration"]) for x in ss)
+                                      + GAP * (len(ss) - 1))
+        words, at = [], 0.0
+        for sent, part in zip(ss, parts):
+            e = store[sentence_key(sent, sig)]
+            words += [{**w, "start": round(w["start"] + at, 3), "end": round(w["end"] + at, 3)} for w in e["words"]]
+            at += float(e["duration"]) + GAP
         files.append(f)
         made[c["id"]] = {"file": f.name, "duration": round(secs, 3), "words": words,
                          "text_sha": text_sha(c["text"], style)}   # the same key tts.is_current checks
-        log.info("Voiced %s with ElevenLabs: %.1f s, %d words", c["id"], secs, len(words))
+        log.info("Voiced %s with ElevenLabs: %.1f s, %d sentences (%d new)", c["id"], secs, len(ss),
+                 sum(1 for x in ss if x in need))
+    new_sent = [store[k] for k in store if "file" in store[k]]
+    if new_sent:
+        urls_s = publish_fn([work / e["file"] for e in new_sent], f"voice-{week}")
+        for e in new_sent:
+            e["url"] = urls_s[e.pop("file")]
+        store_f.write_text(yaml.safe_dump(store, sort_keys=False, allow_unicode=True), encoding="utf-8")
     urls = publish_fn(files, f"voice-{week}") if files else {}
     new = {cid: {"audio": urls[e.pop("file")], **e} for cid, e in made.items()}
     out = {c["id"]: (kept.get(c["id"]) or new[c["id"]]) for c in chunks}
