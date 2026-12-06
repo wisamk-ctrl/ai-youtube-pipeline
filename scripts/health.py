@@ -58,7 +58,7 @@ def gather(gh, repo: str, cfg: dict, state: dict, now: datetime) -> tuple[dict[s
             from pipeline.ingestion import people_posts
             r = requests.get(people["store_url"], timeout=20)
             store = r.json() if r.status_code == 200 else {}
-            problems["People posts"] = people_posts.stale_problems(store, now, float(people.get("max_age_days", 3)))
+            problems["People posts"] = people_posts.people_problems(store, people, now)
         except Exception as exc:  # noqa: BLE001
             problems["People posts"] = [f"The people-posts store could not be read ({type(exc).__name__}: {exc})"]
     limits = cfg.get("health", {}).get("max_age_hours", {})
