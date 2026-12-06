@@ -621,7 +621,11 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
             log.info("The script changed since the last automatic voice: voicing it again")
     # reviewed/<week>/speech.yaml `provider: elevenlabs` voices one week with ElevenLabs (founder 2026-12-05: the
     # Arabic edition and the Arabic evergreens in the trained voice), whatever video.voice_provider says.
-    provider = (style or {}).get("provider") or cfg["video"].get("voice_provider")
+    # Founder 2026-12-06: every Arabic week defaults to the trained ElevenLabs voice (voice_provider_ar); English
+    # weeks keep voice_provider. A week's speech.yaml `provider:` still wins.
+    from pipeline.language import week_language
+    default = cfg["video"].get("voice_provider_ar") if week_language(out.name) == "ar" else None
+    provider = (style or {}).get("provider") or default or cfg["video"].get("voice_provider")
     eleven = provider == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY")
     if not voice.exists() and eleven:   # founder 2026-11-26: narration from ElevenLabs, HeyGen only for the faces
         from pipeline.video.eleven_tts import voice_week as eleven_week
