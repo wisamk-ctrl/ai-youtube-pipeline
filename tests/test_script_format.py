@@ -76,3 +76,10 @@ def test_a_spoken_number_with_a_teen_is_one_figure():
     assert _figures("خمسمية واتناعش ألف توكن") == 1
     assert _figures("مية وستطعش مليار ومية مليون") == 1
     assert _figures("خمسين مليار، وعشرين موظف") == 2
+
+
+def test_one_inside_a_number_is_part_of_it():
+    from pipeline.script_format import _figures
+    assert _figures("النسبة أربعة فاصلة واحد بالمية") == 1
+    assert _figures("رقم اتنين وأربعين ألف وواحد") == 1
+    assert _figures("في فرق واحد عن الموديل") == 0

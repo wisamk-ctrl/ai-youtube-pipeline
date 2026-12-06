@@ -292,8 +292,8 @@ def _figures(chunk: str) -> int:
         bare = tok.strip("«»\"'،,.:؛;!?؟%")
         is_digits = bool(re.fullmatch(r"\d+(?:[.,]\d+)?%?", bare)) and not prev_latin
         is_num = is_digits or _is_number_word(tok)
-        if in_run and _norm_ar(bare) in _NUMBER_JOINERS:
-            continue
+        if in_run and (_norm_ar(bare) in _NUMBER_JOINERS or _norm_ar(bare) in ("واحد", "وواحد")):
+            continue                  # «أربعة فاصلة واحد», «ألف وواحد»: «واحد» inside a number is part of it
         if is_num and not in_run:
             n += 1
         in_run = is_num
