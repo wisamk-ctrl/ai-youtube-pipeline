@@ -147,3 +147,9 @@ def test_eleven_respells_the_family_name():
     fixes = eleven_tts.eleven_fixes()
     assert eleven_tts.respell("معكم وسام Kishshek. هلّأ", fixes) == "معكم وسام كِشِّك. هلّأ"
     assert eleven_tts.respell("Kishsheky", fixes) == "Kishsheky"
+
+
+def test_eleven_says_claude_in_english_with_arabic_prefixes():
+    from pipeline.video import eleven_tts
+    fixes = eleven_tts.eleven_fixes()
+    assert eleven_tts.respell("كلود، وكلود، بكلود، وجوجل كلاود", fixes) == "Claude، و Claude، ب Claude، وجوجل كلاود"

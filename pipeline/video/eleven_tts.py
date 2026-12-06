@@ -103,8 +103,13 @@ def respell(text: str, fixes: dict[str, str]) -> str:
     """Whole-word replacements, longest first."""
     if not fixes:
         return text
-    rx = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in sorted(fixes, key=len, reverse=True)) + r")(?![\w-])")
-    return rx.sub(lambda m: fixes[m.group(1)], text)
+    # An Arabic word can carry a one-letter prefix (و ب ل ف): «وكلود» is «و» + «كلود»
+    rx = re.compile(r"(?<![\w-])([وبلف]?)(" + "|".join(re.escape(k) for k in sorted(fixes, key=len, reverse=True))
+                    + r")(?![\w-])")
+    def sub(m: re.Match[str]) -> str:
+        pre, new = m.group(1), fixes[m.group(2)]
+        return pre + (" " if pre and re.match(r"[A-Za-z]", new) else "") + new
+    return rx.sub(sub, text)
 
 
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, week: str, key: str | None = None,
