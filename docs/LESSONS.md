@@ -1138,3 +1138,20 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   - Through Composio the record says `requested`, because Composio may drop a field it does not list. That is not proof the label landed. The direct route (`INSTAGRAM_TOKEN`) is the one that proves it.
 - **Check:** open the next Reel in the Instagram app and look for the "AI info" label.
 - **Also:** set-thumbnail, msa-captions and eleven-voice-delete were missing from the health watch list, and `msa_captions.py` lacked the repo-root path line. Two tests on `main` were red because of these. Both are fixed.
+
+## 2026-12-06: breaking Shorts get an Arabic twin (founder)
+- **Translate the checked Short, do not write a second one.** The twin is the English draft after its source, figure
+  and second-model checks, line for line: same count, same order, same shots and sources. Code checks what it can
+  (line count, figure digits, a figure the English line does not have, bare Latin, formal Arabic, «هسّا», advice) and a
+  second model compares each Arabic line with its English line. Enforced by `pipeline/breaking_ar.py`,
+  `tests/test_breaking_ar.py`.
+- **Two registers in one Short.** The voice is Ammani; everything read as text is MSA (founder, W49: colloquial
+  spelling reads as mistakes). One MSA caption per spoken line, laid over the voiced line's time; a mismatch stops the
+  render before any ElevenLabs credit is spent.
+- **A new voice is heard before it goes out.** English breaking Shorts post on their own; the Arabic twin never does.
+  Approving it is the same `post <id>` on its own name (an English `post` cannot be the approval: most English Shorts
+  never get one), and it always goes out after the English one (`after` in the queue entry, held by `post_due`).
+- **The twin is the trained voice or nothing.** With no ElevenLabs key the Arabic render stops instead of falling back
+  to the HeyGen clone, and no workflow passes `eleven_ok` on its own.
+- **Pre-existing test failures found on the way** (main, 2026-12-06): `scripts/msa_captions.py` could not import the
+  pipeline package when run as a script, and three workflows were missing from health.yml's watch list. Both fixed.

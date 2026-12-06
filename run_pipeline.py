@@ -380,6 +380,14 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         accents = [s.start for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title") and s.start > 1.0]
         _check_length("edited cut", base, edit.duration(video))
     brk = _breaking(out)
+    # The Arabic twin of a breaking Short (founder 2026-12-06): the voice is Ammani, the captions read on screen are
+    # MSA (reviewed/<week>/captions_msa.txt), each line's MSA over that line's time in the voiced captions.
+    cap_srt = result["srt"]
+    from pipeline import breaking_ar
+    if brk and breaking_ar.is_twin(out.name) and cap_srt:
+        cap_srt = breaking_ar.msa_srt(cap_srt, (out / "script.md").read_text(encoding="utf-8"),
+                                      ROOT / "reviewed" / out.name, out / "subtitles.msa.srt")
+        log.info("Captions in MSA: %s", cap_srt.name)
     # A breaking Short is cut from the edit before the labels (it has its own title band), so it skips them.
     labels: list = []
     ov = cfg.get("post", {}).get("overlays", {})
@@ -421,7 +429,7 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
     extra = (audio.duration_of(sting[1]) if sting else 0) + (audio.duration_of(tail) if tail else 0)
 
     def final_pass(src: Path, cards: list) -> Path:
-        return burn_in(src, result["srt"], out / "final_subtitled.mp4", audio=mix, insert=sting, tail=tail,
+        return burn_in(src, cap_srt, out / "final_subtitled.mp4", audio=mix, insert=sting, tail=tail,
                        master=master, preset=str(post_cfg.get("final_preset", "veryfast")),
                        crf=int(post_cfg.get("final_crf", 16)), cards=cards or None)
     with TIMER.stage("final pass (labels, captions, sting, end card)"):
@@ -469,7 +477,7 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         # and question cards from the neighbouring story leaked into its first second (W45 clip 3).
         clean_cut = out / "edited.mp4" if (out / "edited.mp4").exists() else base
         with TIMER.stage("shorts"):
-            result["shorts"] = shorts_mod.build(clean_cut, script, result["srt"], shorts, cfg, out, sting=sting_span,
+            result["shorts"] = shorts_mod.build(clean_cut, script, cap_srt, shorts, cfg, out, sting=sting_span,
                                                 breaking=brk)
     except Exception as e:  # noqa: BLE001
         log.warning("Shorts failed: %s", e)
@@ -592,6 +600,12 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         stamp.write_text(hashlib.sha256((out / "script.md").read_bytes()).hexdigest() + "\n")
     _sources_gate(out, "assemble")
     _numbers_gate(cfg, out)
+    from pipeline import breaking_ar
+    twin = breaking_ar.is_twin(out.name) and bool(_breaking(out))
+    if twin:   # the MSA captions must fit the script before any credit is spent (founder 2026-12-06)
+        why = breaking_ar.caption_fault((out / "script.md").read_text(encoding="utf-8"), ROOT / "reviewed" / out.name)
+        if why:
+            sys.exit(f"phase assemble: {why}. Nothing was voiced or rendered.")
     voice = ROOT / "reviewed" / out.name / "voice.yaml"
     chunks = json.loads((out / "voice_pack.json").read_text(encoding="utf-8"))["chunks"]
     from pipeline.video import listen
@@ -623,6 +637,10 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     # Arabic edition and the Arabic evergreens in the trained voice), whatever video.voice_provider says.
     provider = (style or {}).get("provider") or cfg["video"].get("voice_provider")
     eleven = provider == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY")
+    if twin and not voice.exists() and not eleven:
+        # The Arabic twin is the founder's trained voice or nothing: no silent fall-back to the HeyGen Arabic clone.
+        sys.exit("phase assemble: the Arabic twin is voiced only through ElevenLabs (reviewed/<week>/speech.yaml "
+                 "provider: elevenlabs, and ELEVENLABS_API_KEY). Nothing was voiced or rendered.")
     if not voice.exists() and eleven:   # founder 2026-11-26: narration from ElevenLabs, HeyGen only for the faces
         from pipeline.video.eleven_tts import voice_week as eleven_week
         from pipeline.script_format import latin_name_map   # founder 2026-12-06: names in Latin for this voice

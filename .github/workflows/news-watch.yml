@@ -43,18 +43,29 @@ jobs:
         id: brk
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/breaking.py | tee breaking.log; grep '^BREAKING=' breaking.log | tail -1 >> "$GITHUB_OUTPUT"
+        run: |
+          python scripts/breaking.py | tee breaking.log
+          grep '^BREAKING=' breaking.log | tail -1 >> "$GITHUB_OUTPUT"
+          grep '^BREAKING_AR=' breaking.log | tail -1 >> "$GITHUB_OUTPUT" || true
       - name: Save the draft and start its render
         if: steps.brk.outputs.BREAKING != ''
         env:
           WEEK: ${{ steps.brk.outputs.BREAKING }}
+          AR: ${{ steps.brk.outputs.BREAKING_AR }}       # its Arabic twin (founder 2026-12-06), when the translation passed
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add "reviewed/$WEEK" data/breaking.json
-          git commit -q -m "breaking: $WEEK drafted"
+          if [ -n "$AR" ]; then git add "reviewed/$AR"; fi
+          git commit -q -m "breaking: $WEEK drafted${AR:+ (and $AR)}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
           gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="$WEEK"
           python scripts/breaking_issue.py drafted "$WEEK"
+          if [ -n "$AR" ]; then
+            # The Arabic render voices through ElevenLabs inside its credit guard. No eleven_ok here, ever: a run over
+            # the limits stops and waits for the founder's own approval (founder 2026-12-06).
+            gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="$AR"
+            python scripts/breaking_issue.py drafted "$AR"
+          fi
       - name: Remember the stories already tried
         if: steps.brk.outputs.BREAKING == ''
         run: |

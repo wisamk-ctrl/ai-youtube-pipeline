@@ -687,6 +687,19 @@ def relay_poster(service: str, via: "Composio | Buffer"):
 
 
 # ── Posting ──────────────────────────────────────────────────────────────────
+def after_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime) -> bool:
+    """An entry with `after` (the Arabic twin of a breaking Short, founder 2026-12-06) waits until the entry it names
+    is approved and `after_minutes` have passed since that one's time: the English Short always goes out first."""
+    first_id = e.get("after")
+    if not first_id:
+        return True
+    first = next((x for x in queue if x.get("id") == first_id), None)
+    if not first or not first.get("approved"):
+        return False
+    at = datetime.strptime(first["due"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return now >= at + timedelta(minutes=int(e.get("after_minutes", 60)))
+
+
 def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[dict[str, Any]], Path],
              posters: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]],
              now: datetime | None = None, only: str | None = None) -> list[str]:
@@ -697,6 +710,8 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
         if only and e["id"] != only:
             continue
         if not e.get("approved") or datetime.strptime(e["due"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) > now:
+            continue
+        if not after_ok(e, queue, now):   # an Arabic twin goes out after its English Short (founder 2026-12-06)
             continue
         # "unconfirmed": the platform may already show it, so only a person decides whether to send it again.
         waiting = [p for p, r in e["posts"].items() if r.get("status") not in ("posted", "skipped", "unconfirmed")]

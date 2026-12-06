@@ -21,6 +21,10 @@ PASSED = "✅ **Automatic check passed**"
 def decide(week: str, qc: str, settings: dict, now: datetime | None = None,
            drafted: str = "automatically") -> tuple[bool, str]:
     now = now or datetime.now(timezone.utc)
+    if str(week).endswith("-ar"):
+        # Founder rule 2026-11-30: a voice is heard before it goes out. The Arabic twin (founder 2026-12-06) is a new
+        # voice every time, so it never posts on its own, whatever the checks say.
+        return False, "the Arabic twin waits for your listen and your `post`: it goes out an hour after the English one"
     if "by hand" in str(drafted).lower():   # founder 2026-12-02: a Short made by hand waits for `post`
         return False, "made by hand, so it waits for your `post`"
     until = (settings.get("breaking") or {}).get("auto_post_until")

@@ -447,3 +447,22 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   `reviewed/2026-W49/script.md` and `reviewed/2026-W49-en/script.md`, so the pipeline's writer, critic and
   translation calls are not needed. With the `-en` folder in place, `approve` on the Review issue goes straight to the render.
 - **API credit:** topped up 2 December; the founder's Claude plan was refreshed 3 December, the API balance was not.
+
+## Arabic twin of every breaking Short (built 2026-12-06, founder-approved the same day; not yet run on GitHub)
+- `pipeline/breaking_ar.py`: right after the news watch drafts an English breaking Short, the checked draft is translated
+  line by line into `reviewed/<date>-brk-<slug>-ar/`: spoken Ammani (style guide injected, «هلّأ» not «هسّا»), and MSA
+  for everything read as text (captions in `captions_msa.txt`, card words, title band, hook, question, LinkedIn). Same
+  shots (clip keys, photo subjects, figure digits), same `items.json`; `speech.yaml` voices it with the trained
+  ElevenLabs voice (eleven_v4) inside `eleven_tts.budget_check`. Mechanical checks plus a second-model fidelity check
+  (nothing added, dropped or changed); a twin that fails twice is skipped and the English Short goes on alone.
+  Off switch: `breaking.arabic_twin.enabled`.
+- The news watch renders both (weekly `assemble`, never with `eleven_ok`). The Arabic render refuses to fall back to
+  HeyGen and stops before any credit if the MSA captions do not match the script; its captions are the MSA lines.
+- Posting: the Arabic twin **never posts on its own** (`breaking_auto`): the founder listens to it on the Breaking
+  Shorts issue and replies `post <id>-ar`. It is queued `stagger_minutes` (60) after the English Short and
+  `social.post_due` holds it until the English one is approved and that hour has passed; the hourly social run posts
+  it on the same five platforms, with Arabic and English hashtags (`social.hashtags_ar`, `linkedin_hashtags_ar`).
+- About 350–550 ElevenLabs characters per Arabic Short (≈400 typical; measured from the last 30 English Shorts' length
+  and W49's Arabic/English ratio); a later fix re-voices only the changed sentences.
+- Open for the founder: an Arabic spoken outro (none yet, the English one is English); whether on-screen cards should be
+  MSA (built so) or Ammani like W49's cards; whether `post <id>-en` should also approve the Arabic once heard.
