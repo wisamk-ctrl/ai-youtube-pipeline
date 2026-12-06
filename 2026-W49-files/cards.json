@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "توأم رقمي لوسام — بموافقة وسام",
+    "at": 15.51,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "خطة الإمارات: تمانين ألف موظف ووكلاء أذكياء",
+    "at": 31.79,
+    "seconds": 130.56,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "رأي وسام",
+    "at": 163.15,
+    "seconds": 42.36,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الذكاء الاصطناعي المتقدّم بيدخل عندك",
+    "at": 206.31,
+    "seconds": 92.48,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "إنفيديا قدّام مجلس الشيوخ",
+    "at": 299.59,
+    "seconds": 96.21,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "أنثروبيك بتهدّي",
+    "at": 396.6,
+    "seconds": 26.800000000000022,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "topic",
+    "text": "أمازون بتفتح إرغو",
+    "at": 424.2,
+    "seconds": 113.91999999999997,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "topic",
+    "text": "حزام أمان للوكلاء",
+    "at": 538.92,
+    "seconds": 25.01000000000006,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "رادار الأسبوع",
+    "at": 564.73,
+    "seconds": 13.079999999999995,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "جايتكس: ليش بيهمّ",
+    "at": 578.61,
+    "seconds": 74.56000000000002,
+    "png": "topic_09.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الأسبوع بتلات نقاط",
+    "at": 653.97,
+    "seconds": 33.58,
+    "png": "topic_10.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الختام",
+    "at": 688.35,
+    "seconds": 9.283332999999924,
+    "png": "topic_11.png"
+  }
+]

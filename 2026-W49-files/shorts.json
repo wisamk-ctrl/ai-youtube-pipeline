@@ -1,0 +1,32 @@
+[
+  {
+    "title": "خطة الإمارات: تمانين ألف موظف ووكلاء أذكياء",
+    "start": 31.18,
+    "end": 58.58,
+    "file": "short_01.mp4",
+    "episode_start": 36.18,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "رأي وسام",
+    "start": 162.52,
+    "end": 193.2,
+    "file": "short_02.mp4",
+    "episode_start": 167.52,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "الذكاء الاصطناعي المتقدّم بيدخل عندك",
+    "start": 205.8,
+    "end": 236.06,
+    "file": "short_03.mp4",
+    "episode_start": 210.8,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]
