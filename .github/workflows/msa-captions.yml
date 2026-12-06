@@ -29,4 +29,4 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/msa_captions.py "${{ inputs.week }}" "${{ inputs.video_id }}" ${{ inputs.dry && '--dry' || '' }}
+        run: PYTHONPATH=. python scripts/msa_captions.py "${{ inputs.week }}" "${{ inputs.video_id }}" ${{ inputs.dry && '--dry' || '' }}
