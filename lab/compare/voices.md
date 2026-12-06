@@ -6,9 +6,9 @@
 
 Voice used for the test: NW5vltLJuZAumbrfVOUh
 
-- name_A__eleven_v4.mp3: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 131000. You have 0 credits remaining, while 42 credits are required for this request.","status
-- name_B__eleven_v4.mp3: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 131000. You have 0 credits remaining, while 42 credits are required for this request.","status
-- name_C__eleven_v4.mp3: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 131000. You have 0 credits remaining, while 42 credits are required for this request.","status
-- name_D__eleven_v4.mp3: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 131000. You have 0 credits remaining, while 43 credits are required for this request.","status
-- name_E__eleven_v4.mp3: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 131000. You have 0 credits remaining, while 42 credits are required for this request.","status
-- name_F__eleven_v4.mp3: HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 131000. You have 0 credits remaining, while 43 credits are required for this request.","status
+- name_A__eleven_v4.mp3: 120 KB
+- name_B__eleven_v4.mp3: 115 KB
+- name_C__eleven_v4.mp3: 119 KB
+- name_D__eleven_v4.mp3: 115 KB
+- name_E__eleven_v4.mp3: 118 KB
+- name_F__eleven_v4.mp3: 120 KB
