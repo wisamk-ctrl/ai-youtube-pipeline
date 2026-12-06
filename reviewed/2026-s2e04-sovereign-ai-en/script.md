@@ -74,12 +74,12 @@ And finally, the people who build all of it.
 [On-Screen Text: The AI stack: chips → data centres → cloud → models → data → people]
 
 [Visual: title An analogy]
-Or think of a restaurant you own. The building is yours, and so is the menu, in your own language.
+Or think of a house you own. The walls are yours, and so is everything inside, in your own language.
 
 [Pause]
 
-[Visual: title You own it, but not the cooking]
-But the ovens come from one supplier, who decides which chefs may use them and can inspect your kitchen. So you own the restaurant, but not quite the cooking.
+[Visual: title You own it, but not the power]
+But the power comes from one supplier, who decides when to switch it on and can inspect your wiring. So you own the house, but not quite what runs it.
 
 [Pause]
 
@@ -245,8 +245,8 @@ Saudi Arabia took a different route. [Pause]
 Its National Strategy for Data and AI dates from 2020, and it sets targets for 2030.
 [Visual: number about 40 per cent | of the workforce trained in basic data and AI, 2030 target]
 One is to train about 40 per cent of the workforce in basic data and AI skills.
-[Visual: number about 15,000 | local data and AI specialists, 2030 target]
-Another is about 15,000 local data and AI specialists, and about 300 startups. [Pause]
+[Visual: number about 15,000 + 5,000 | data and AI specialists and experts, 2030 target]
+Another is about 15,000 local data and AI specialists and about 5,000 experts, and about 300 startups. [Pause]
 [Visual: stock Saudi students in a university computer lab]
 Notice where that strategy starts: with people, the top layer of the stack.
 [Visual: title PIF: first for government AI strategy, 2024 Global AI Index]
@@ -401,7 +401,7 @@ It adds that the rule "does not generally ease exports" to anyone outside the ap
 [Visual: title Other UAE firms can apply: 30-day review]
 Other UAE firms can apply to be added. The law firm Akin Gump says Commerce reviews those requests within 30 days. [Pause]
 [Visual: stock bank operations room with analysts at screens]
-Picture a bank in Dubai that wants to run AI inside the country.
+Picture a made-up bank in Dubai that wants to run AI inside the country.
 [Visual: stock cloud data center server aisle with blue lighting]
 Say it rents computing from an approved US firm, such as Microsoft or Amazon. The chips reach that firm's UAE data centres without a licence.
 [Visual: title Own chips: licence, or join the list]
@@ -508,7 +508,7 @@ The Atlantic Council names "continued reliance on expatriate talent" as a trade-
 It is worth knowing that Google supported that report, and that its GeoTech Center also receives UAE Embassy support. [Pause]
 [Visual: stock graduate engineers at a university graduation]
 This is the layer money alone cannot buy quickly. Engineers take years to train.
-It is also the layer Saudi Arabia's 15,000-specialist target is about.
+It is also the layer Saudi Arabia's specialist and expert targets are about.
 
 [Pause]
 
@@ -575,7 +575,7 @@ For chips, most countries everywhere rely on a few suppliers. [Pause]
 [Visual: title Data, Arabic models, people]
 But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd look for real sovereignty. [Pause]
 [Visual: stock young Arab engineers coding in an office]
-And it makes me proud that Arabic models are already being built here, by teams in this region. The building is impressive. The team that knows how to cook is what lasts.
+And it makes me proud that Arabic models are already being built here, by teams in this region. The building is impressive. The team that knows how to build is what lasts.
 
 [Section: The bottom line]
 

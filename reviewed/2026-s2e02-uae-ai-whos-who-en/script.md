@@ -320,7 +320,7 @@ Phase one has practical steps. Every Dubai government entity gets a Chief AI Off
 [Visual: stock city council meeting room with screens]
 For anyone working with Dubai government, that is a named counterpart for AI in every entity. [Pause]
 [Visual: title An illustration: selling to a Dubai entity]
-Picture a system integrator selling an Arabic document-search tool to a Dubai government department.
+Picture a made-up system integrator selling an Arabic document-search tool to a Dubai government department.
 [Visual: stock consultants presenting to clients in a meeting room]
 It now knows whom to meet first. And the staff who'll use the tool may already have been trained by the Dubai Centre for AI.
 [Visual: stock school children using tablets in a classroom]

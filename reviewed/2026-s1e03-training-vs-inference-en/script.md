@@ -20,7 +20,7 @@ That gap between the prediction and the right answer has a name: the loss. Train
 
 [Pause] Large language models, the kind of AI that reads and writes text, learn from data "often requiring trillions of tokens", NVIDIA says. A token is a small piece of text, often a word or part of a word. [Pause] NVIDIA calls this first big stage "pretraining". It says pretraining is "highly resource-intensive" and is done once, to create a base model. A later stage, post-training, adds specialist skills. NVIDIA compares it to job training after school.
 
-For a company, post-training is the part it may actually do itself. Picture a ministry in Riyadh adapting an existing model to its own Arabic documents. [Pause] That is post-training on someone else's base model. The pretraining, the costly first stage, was already paid for by the model's maker.
+For a company, post-training is the part it may actually do itself. Picture a made-up ministry in Riyadh adapting an existing model to its own Arabic documents. [Pause] That is post-training on someone else's base model. The pretraining, the costly first stage, was already paid for by the model's maker.
 
 So what does training cost? Epoch AI is a research group that tracks AI trends. [Pause] It looks at frontier models, the most advanced ones. It estimates their training cost has grown three and a half times a year since 2020. That means it doubles about every seven months.
 

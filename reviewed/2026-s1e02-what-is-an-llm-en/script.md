@@ -36,7 +36,7 @@ Now the catch. A predictor is built to sound plausible, not to be right. [Pause]
 
 [Pause] Trendyol, a Turkish e-commerce company, says so on its own model's card. The model is "primarily designed to predict the next token" and may produce inaccurate information.
 
-What does this mean for a business? Picture a bank in Riyadh using an assistant to draft replies to customer emails. Every draft is a prediction of what a good reply looks like. [Pause] Most drafts may read well. But the model itself does not check them against the bank's records, so a person or a system still has to. Our episode on hallucinations covers how companies guard against this.
+What does this mean for a business? Picture a made-up bank in Riyadh using an assistant to draft replies to customer emails. Every draft is a prediction of what a good reply looks like. [Pause] Most drafts may read well. But the model itself does not check them against the bank's records, so a person or a system still has to. Our episode on hallucinations covers how companies guard against this.
 
 [Section: Tokens, the unit you pay for]
 
@@ -58,7 +58,7 @@ Google adds two terms. The full set of tokens a model knows is its vocabulary. S
 
 [Pause] Model builders say much the same about their own training. Meta says over 5 per cent of the training data for its Llama 3 model was non-English. It said it did not expect the same performance in those languages as in English.
 
-Here's what that means in practice. Picture a government call centre in the Gulf, answering in Arabic and English. [Pause] If Arabic text becomes more tokens on a given model, each Arabic conversation costs more, runs slower and fills the model's memory sooner. Same service, a different bill by language.
+Here's what that means in practice. Picture a made-up government call centre in the Gulf, answering in Arabic and English. [Pause] If Arabic text becomes more tokens on a given model, each Arabic conversation costs more, runs slower and fills the model's memory sooner. Same service, a different bill by language.
 
 So is your language one of the expensive ones? [Pause] That fifteen-times figure is the widest gap across many languages, not an Arabic number. The honest answer is to test your own documents. Our episode on Arabic AI models goes deeper.
 

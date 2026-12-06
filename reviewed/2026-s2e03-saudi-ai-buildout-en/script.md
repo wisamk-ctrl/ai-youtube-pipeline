@@ -460,7 +460,7 @@ An accelerator is a programme that funds and mentors young companies through the
 The same report described a 266-million-dollar programme called NTDP. It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
 
 [Visual: title An illustration: a start-up in Riyadh]
-Put it together from a founder's side. Picture a start-up in Riyadh building an Arabic customer-service tool.
+Put it together from a founder's side. Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
 [Visual: stock developer downloading files to a laptop in a small office]
 It could test ALLaM 7B from its public model page, checking the licence first. Or it could use HUMAIN Chat, a finished service hosted inside the kingdom.
 [Visual: stock team testing an app prototype on phones]

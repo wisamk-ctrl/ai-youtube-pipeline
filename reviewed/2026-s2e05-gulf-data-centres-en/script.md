@@ -443,7 +443,7 @@ Microsoft describes them as "local data residency," meaning your data stays in t
 Microsoft said the region would have three availability zones.
 
 [Visual: title A made-up example: a ministry in Riyadh]
-Picture a ministry in Riyadh that must keep its data in the kingdom.
+Picture a made-up ministry in Riyadh that must keep its data in the kingdom.
 [Visual: stock government officials discussing plans in a meeting room]
 Two global cloud regions were due there by the end of 2026: Microsoft's, in the Eastern Province, and AWS's first Saudi region.
 [Visual: title Questions worth asking]

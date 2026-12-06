@@ -415,7 +415,11 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   research. Every added sentence then checked against its items by a default-refute pass (~70 fixes, a few cuts:
   stale tenses, widened claims, instructions to the viewer, survey-number lists, the s1e07 hot-dog example, the s3e05
   royal-name lines). `series.yaml` minutes: 20. S1 scripts stay undirected (visuals added at render).
-- **Open for the founder (judgement calls from the check):** S2 ep 4's restaurant analogy (old lines 77, 81-82, 578);
+- **Founder 2026-12-06 ("fix them all"):** S2 ep 4's restaurant analogy replaced by a house and its power
+  supplier (view ends "The team that knows how to build is what lasts"); S2 ep 4 now says "about 15,000 local
+  specialists and about 5,000 experts" (the strategy document), matching S2 ep 3's "more than 20,000"; S2 ep 7's
+  Jordan line kept; every made-up organisation is said on air to be made up ("Picture a made-up bank in Riyadh…").
+- **Earlier judgement calls (now settled above where named):** S2 ep 4's restaurant analogy (old lines 77, 81-82, 578);
   S2 ep 3 "more than 20,000 specialists" vs S2 ep 4 "about 15,000" (both sourced, different documents); S2 ep 6
   "think of an embassy" analogy; S3 ep 4 "So penalties were real, and the use was still widespread"; S2 ep 7 Jordan
   line now "The 62 per cent figure counts both groups together"; the made-up examples that open with "Picture…".
