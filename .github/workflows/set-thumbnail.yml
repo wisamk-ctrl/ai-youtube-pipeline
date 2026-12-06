@@ -1,0 +1,40 @@
+name: set-thumbnail
+# Sets an episode's thumbnail from an image in the repository (founder 2026-12-06: pick and change thumbnails after
+# upload). Only the thumbnail changes; the video is not touched.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "The video id (after youtu.be/)"
+        required: true
+      file:
+        description: "Image path in the repository, e.g. reviewed/2026-W49/thumbnail.jpg (JPEG or PNG, under 2 MB)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "google-api-python-client>=2.150" "google-auth-oauthlib>=1.2" pyyaml python-dotenv
+      - env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          FILE: ${{ inputs.file }}
+        run: |
+          PYTHONPATH=. python3 - <<'PY'
+          import os
+          from googleapiclient.http import MediaFileUpload
+          from pipeline.google_auth import client
+          f = os.environ["FILE"]
+          mime = "image/png" if f.lower().endswith(".png") else "image/jpeg"
+          res = client("youtube").thumbnails().set(videoId=os.environ["VIDEO_ID"].strip(),
+                                                   media_body=MediaFileUpload(f, mimetype=mime)).execute()
+          print("Thumbnail set:", os.environ["VIDEO_ID"], f, (res.get("items") or [{}])[0].get("maxres", {}).get("url", "ok"))
+          PY
