@@ -1,0 +1,4 @@
+# The explainer identity (founder 2026-11-30): config/themes/paper.yaml, and the series badge on the
+# thumbnail (pipeline/post/theme.py apply_theme).
+theme: paper
+series_badge: "AI EXPLAINED · EP 6"
