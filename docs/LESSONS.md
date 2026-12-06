@@ -1055,6 +1055,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   The helper now cleans every post itself (`clean_text`: header cut, half characters dropped), refuses a header it
   cannot cut, and repairs stored posts on the next sync; the page script (in the Mac task) cuts by whole characters.
   The script lives outside the repo and cannot be tested here, so the helper is the guard.
+- **2026-12-06, off-topic posts from big names:** once Bezos, Pichai and Nadella joined the list (2026-12-05), a
+  post about Spain's housing crisis could reach the candidates. The weekly score already dropped it (0.52 against
+  2.0), but the news watch reads the same posts and a flagged item skips that score. `fetch_people_posts` now passes
+  only posts that `ai_filter.is_ai_relevant` calls AI news (English, Arabic, Turkish) and logs how many it left out.
+  Test: `test_an_off_topic_post_never_becomes_a_lead`.
 
 ## 2026-12-04: a hand-written episode came out as a slideshow (W49-en)
 - The first W49 script was written in the chat session, not by the pipeline's writer and director, and it leaned on

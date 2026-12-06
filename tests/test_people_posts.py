@@ -107,12 +107,57 @@ def test_a_post_from_an_account_no_longer_listed_is_left_out():
     assert pp.fetch_people_posts(CFG, http=_Http(store), now=NOW) == []
 
 
+def test_an_off_topic_post_never_becomes_a_lead():
+    """Founder 2026-12-05: big names (Bezos, Pichai, Nadella) also post about other things; only AI posts are leads."""
+    store = _store(days=(1, 2, 3))
+    texts = ["Spain's housing crisis is a supply problem. Build more homes, faster.",
+             "Gemini 3 is rolling out to every Workspace customer today: the AI model now plans whole projects.",
+             "الذكاء الاصطناعي في السعودية: هيوماين تطلق مركز بيانات جديد"]
+    for post, text in zip(store["posts"], texts):
+        post.update(text=text, title=pp.headline(text))
+    titles = [i.title for i in pp.fetch_people_posts(CFG, http=_Http(store), now=NOW)]
+    assert titles == [pp.headline(texts[1]), pp.headline(texts[2])]
+
+
 def test_a_store_that_stopped_updating_says_so():
     """The Mac was off, Chrome signed out, or LinkedIn changed its page: silence must not look like a quiet week."""
     assert pp.stale_problems(_store(fetched=NOW - timedelta(hours=20)), NOW, 3) == []
     msg = pp.stale_problems(_store(fetched=NOW - timedelta(days=5)), NOW, 3)
     assert msg and "5 days" in msg[0]
     assert pp.stale_problems({}, NOW, 3)
+
+
+
+def test_a_followed_account_that_went_quiet_is_named():
+    """2026-12-05: three LinkedIn accounts yielded nothing and only the run report showed it."""
+    accounts = [{"name": "Giorgio Torre", "platform": "linkedin"}, {"name": "Carrington Malin", "platform": "linkedin"}]
+    msg = pp.quiet_problems(_store(days=(1,)), accounts, NOW, 7)
+    assert len(msg) == 1 and "Carrington Malin" in msg[0] and "no post" in msg[0]
+    msg = pp.quiet_problems(_store(days=(9,)), accounts[:1], NOW, 7)
+    assert len(msg) == 1 and "Giorgio Torre" in msg[0] and "9 days" in msg[0]
+    assert pp.quiet_problems(_store(days=(6,)), accounts[:1], NOW, 7) == []
+
+
+def test_an_account_that_rarely_posts_can_opt_out():
+    accounts = [{"name": "Omar Sultan AlOlama", "platform": "x", "quiet_ok": True}]
+    assert pp.quiet_problems(_store(), accounts, NOW, 7) == []
+
+
+def test_a_stale_store_is_one_message_not_one_per_account():
+    p = {"max_age_days": 3, "quiet_days": 7, "accounts": [{"name": "Carrington Malin", "platform": "linkedin"},
+                                                           {"name": "Philip Bahoshy", "platform": "linkedin"}]}
+    msg = pp.people_problems(_store(fetched=NOW - timedelta(days=5)), p, NOW)
+    assert len(msg) == 1 and "5 days" in msg[0]
+    assert len(pp.people_problems(_store(), p, NOW)) == 2
+    assert pp.people_problems(_store(), {**p, "quiet_days": 0}, NOW) == []
+
+
+def test_the_settings_set_the_quiet_check_and_opt_out_the_rare_poster():
+    import yaml
+    from pathlib import Path
+    p = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/settings.yaml").read_text(encoding="utf-8"))["ingestion"]["people"]
+    assert p["quiet_days"] == 7
+    assert [a["name"] for a in p["accounts"] if a.get("quiet_ok")] == ["Omar Sultan AlOlama"]
 
 
 REGIONS = {"gulf", "levant", "egypt", "north_africa", "africa", "turkey", "pakistan", ""}

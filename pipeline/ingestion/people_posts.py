@@ -128,12 +128,48 @@ def stale_problems(store: dict[str, Any], now: datetime, max_age_days: float) ->
     return []
 
 
+def quiet_problems(store: dict[str, Any], accounts: list[dict[str, Any]], now: datetime, quiet_days: float) -> list[str]:
+    """Each followed account with no post in the store for `quiet_days` (founder 2026-12-06: three LinkedIn accounts
+    yielded nothing for a day and only the run report showed it). An account that rarely posts opts out with
+    `quiet_ok: true`. Said only while the store itself is fresh: a stale store is stale_problems' message, not 25."""
+    if not store.get("fetched_at") or quiet_days <= 0:
+        return []
+    latest: dict[str, datetime] = {}
+    for post in store.get("posts") or []:
+        try:
+            when = datetime.fromisoformat(post["posted"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        name = str(post.get("account") or "")
+        if name not in latest or when > latest[name]:
+            latest[name] = when
+    floor = now - timedelta(days=quiet_days)
+    out = []
+    for a in accounts:
+        name = str(a.get("name") or "")
+        if not name or a.get("quiet_ok"):
+            continue
+        last = latest.get(name)
+        if last is None or last < floor:
+            since = f"last post {(now - last).days} days ago" if last else "no post in the store"
+            out.append(f"People posts: {name} ({LABEL.get(str(a.get('platform')), a.get('platform'))}) has "
+                       f"{since}; the Mac task may be skipping it (check the run report), or set quiet_ok: true")
+    return out
+
+
+def people_problems(store: dict[str, Any], p: dict[str, Any], now: datetime) -> list[str]:
+    """The store's staleness, or, when it is fresh, the followed accounts that went quiet."""
+    return stale_problems(store, now, float(p.get("max_age_days", 3))) or \
+        quiet_problems(store, p.get("accounts") or [], now, float(p.get("quiet_days", 7)))
+
+
 def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = None) -> list[Any]:
     """The stored posts of the accounts still listed in settings, inside the lookback window, as NewsItems."""
     p = (cfg.get("ingestion") or {}).get("people") or {}
     if not p.get("enabled") or not p.get("store_url"):
         return []
-    from pipeline.models import NewsItem  # lazy: the Mac task runs this file without the package
+    from pipeline.ingestion.ai_filter import is_ai_relevant  # lazy: the Mac task runs this file without the package
+    from pipeline.models import NewsItem
     if http is None:
         import requests as http
     now = now or datetime.now(timezone.utc)
@@ -146,11 +182,11 @@ def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = No
     except Exception as exc:  # noqa: BLE001 — a lead source must never stop the ingest
         log.warning("People posts not read: %s", exc)
         return []
-    for msg in stale_problems(store, now, float(p.get("max_age_days", 3))):
+    for msg in people_problems(store, p, now):
         log.warning(msg)
     listed = {str(a.get("name")): a for a in p.get("accounts") or []}
     since = now - timedelta(days=cfg["ingestion"]["lookback_days"])
-    items = []
+    items, off_topic = [], 0
     for post in store.get("posts") or []:
         acct = listed.get(post.get("account"))
         try:
@@ -159,11 +195,16 @@ def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = No
             continue
         if not acct or when < since or post.get("platform") not in LABEL:
             continue
+        # Big names (Bezos, Pichai, Nadella) also post about housing or rockets: only AI posts are leads.
+        if not is_ai_relevant(post.get("title", ""), post.get("text", "")):
+            off_topic += 1
+            continue
         items.append(NewsItem(source=f"{LABEL[post['platform']]} · {post['account']}", source_type=post["platform"],
                               title=post.get("title", ""), summary=post.get("text", ""), url=post["url"], published=when,
                               author=post["account"], source_weight=float(p.get("weight", 0.6)),
                               region=str(acct.get("region") or "")))
-    log.info("People posts: %d leads from %d accounts", len(items), len({i.author for i in items}))
+    log.info("People posts: %d leads from %d accounts (%d off-topic left out)", len(items),
+             len({i.author for i in items}), off_topic)
     return items
 
 
