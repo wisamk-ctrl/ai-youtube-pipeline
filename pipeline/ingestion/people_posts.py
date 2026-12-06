@@ -133,7 +133,8 @@ def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = No
     p = (cfg.get("ingestion") or {}).get("people") or {}
     if not p.get("enabled") or not p.get("store_url"):
         return []
-    from pipeline.models import NewsItem  # lazy: the Mac task runs this file without the package
+    from pipeline.ingestion.ai_filter import is_ai_relevant  # lazy: the Mac task runs this file without the package
+    from pipeline.models import NewsItem
     if http is None:
         import requests as http
     now = now or datetime.now(timezone.utc)
@@ -150,7 +151,7 @@ def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = No
         log.warning(msg)
     listed = {str(a.get("name")): a for a in p.get("accounts") or []}
     since = now - timedelta(days=cfg["ingestion"]["lookback_days"])
-    items = []
+    items, off_topic = [], 0
     for post in store.get("posts") or []:
         acct = listed.get(post.get("account"))
         try:
@@ -159,11 +160,16 @@ def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = No
             continue
         if not acct or when < since or post.get("platform") not in LABEL:
             continue
+        # Big names (Bezos, Pichai, Nadella) also post about housing or rockets: only AI posts are leads.
+        if not is_ai_relevant(post.get("title", ""), post.get("text", "")):
+            off_topic += 1
+            continue
         items.append(NewsItem(source=f"{LABEL[post['platform']]} · {post['account']}", source_type=post["platform"],
                               title=post.get("title", ""), summary=post.get("text", ""), url=post["url"], published=when,
                               author=post["account"], source_weight=float(p.get("weight", 0.6)),
                               region=str(acct.get("region") or "")))
-    log.info("People posts: %d leads from %d accounts", len(items), len({i.author for i in items}))
+    log.info("People posts: %d leads from %d accounts (%d off-topic left out)", len(items),
+             len({i.author for i in items}), off_topic)
     return items
 
 
