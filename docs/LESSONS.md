@@ -1109,3 +1109,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   the Arabic words before it (a translated term like «لوحة الترتيب{Leaderboard}» is skipped), and
   `eleven_tts.voice_week(names=…)` gives the voice the Latin at every mention. `config/pronunciation_eleven.yaml`
   still wins for a word it lists. Applies to every ElevenLabs week (the Arabic evergreens and the Arabic edition).
+
+## 2026-12-06: Arabic evergreens, second quality pass
+- A second, cold read of all 19 Arabic episodes by agents that had not written or reviewed them found ~15 meaning
+  errors the first native-editor pass missed (a Gartner quote rendered as its opposite; «خزنة» "treasury" heard as
+  Khazna; AI71 credited to the wrong council; Stargate's 1 GW cluster and 5 GW campus both «المجمّع»; "as of late 2026"
+  as «لحد آخر 2026», "until"). Read each episode whole, as a viewer, not only line by line.
+- An ambiguous style-guide note («فعّال» مش «موفّر») was read backwards by several agents. A rule that names a wrong
+  word must say which meaning each word has. Now: efficient = «موفّر», effective = «فعّال».
+- One spelling per name across episodes (`config/style_guide.md` §5 extended): غوغل، شرايح، المصرف المركزي الإماراتي،
+  chip names said in English («جي بي ثري هندرد{GB300}»، «إتش وان هندرد{H100}»).
