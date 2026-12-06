@@ -66,3 +66,13 @@ def test_a_script_with_only_the_writers_title_cards_still_goes_to_the_director()
     mixed = "[Visual: title رأي وسام]\nHi.\n[Visual: stock chips]\nThere.\n[Face]\nEnd.\n"
     kept = strip_shots(mixed, keep_titles=True)
     assert "[Visual: title رأي وسام]" in kept and "stock chips" not in kept and "[Face]" not in kept
+
+
+def test_a_spoken_number_with_a_teen_is_one_figure():
+    """2026-12-06, the Arabic evergreen pilot: «مية وستطعش مليار» was counted as two figures, so the writer kept
+    the digits «116». The teens are number words now."""
+    from pipeline.script_format import _figures
+    assert _figures("تدرّب على مية وستطعش مليار كلمة") == 1
+    assert _figures("خمسمية واتناعش ألف توكن") == 1
+    assert _figures("مية وستطعش مليار ومية مليون") == 1
+    assert _figures("خمسين مليار، وعشرين موظف") == 2
