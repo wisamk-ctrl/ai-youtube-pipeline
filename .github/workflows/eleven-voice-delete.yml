@@ -1,0 +1,30 @@
+name: eleven-voice-delete
+# Deletes ONE ElevenLabs voice by id, after the founder's OK (cleanup 2026-12-06). Refuses the trained voice the
+# pipeline uses (video.elevenlabs.names_voice_id and the Arabic weeks' speech.yaml).
+on:
+  workflow_dispatch:
+    inputs:
+      voice_id:
+        description: "The ElevenLabs voice id to delete"
+        required: true
+permissions:
+  contents: read
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE_ID: ${{ inputs.voice_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          vid = os.environ["VOICE_ID"].strip()
+          if vid in ("NW5vltLJuZAumbrfVOUh",):
+              sys.exit("refused: this is the trained voice the pipeline uses")
+          h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
+          v = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/voices/{vid}", headers=h)))
+          print("Deleting:", vid, "|", v.get("name"), "|", v.get("category"))
+          r = urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/voices/{vid}", headers=h, method="DELETE"))
+          print("Deleted, HTTP", r.status)
+          PY
