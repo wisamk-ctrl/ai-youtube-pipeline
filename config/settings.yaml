@@ -97,6 +97,7 @@ ingestion:
     store_url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/people-watch/people_posts.json
     weight: 0.6
     max_age_days: 3           # the health check says so when the Mac task has not filled the store for this long
+    quiet_days: 7             # ...and names each account with no post for this long (`quiet_ok: true` on one opts it out)
     accounts:
       - {name: Giorgio Torre, platform: linkedin, url: "https://www.linkedin.com/in/giorgiotorre1234/", region: gulf}
       # Added 2026-12-04 (founder: "add all 10"), each checked in Chrome that day for followers, posts in the last
@@ -124,7 +125,7 @@ ingestion:
       - {name: Andrew Ng, platform: x, handle: AndrewYNg, url: "https://x.com/AndrewYNg", region: ""}  # DeepLearning.AI; 2M
       - {name: Jeff Bezos, platform: x, handle: JeffBezos, url: "https://x.com/JeffBezos", region: ""}  # Amazon founder; posts Amazon AI news among other topics; 10.2M
       - {name: Andy Jassy, platform: x, handle: ajassy, url: "https://x.com/ajassy", region: ""}  # Amazon CEO, AWS news; 5.8M
-      - {name: Omar Sultan AlOlama, platform: x, handle: OmarSAlOlama, url: "https://x.com/OmarSAlOlama", region: gulf}  # UAE Minister of State for AI; posts rarely; 67K
+      - {name: Omar Sultan AlOlama, platform: x, handle: OmarSAlOlama, url: "https://x.com/OmarSAlOlama", region: gulf, quiet_ok: true}  # UAE Minister of State for AI; posts rarely; 67K
       - {name: Peng Xiao, platform: linkedin, url: "https://www.linkedin.com/in/reachpeng/", region: gulf}  # G42 Group CEO
 
   # Sources driven by config/watchlist.yaml (all free, no keys)
