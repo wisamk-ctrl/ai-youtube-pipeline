@@ -1,5 +1,7 @@
-# Arabic edition of W49 in the founder's trained ElevenLabs voice (founder 2026-12-05: "since we have the Arabic set
-# up in ElevenLabs, shall we produce this"); HeyGen makes only the face clips from this audio.
-provider: elevenlabs
-eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
-eleven_model: eleven_v4
+# Arabic evergreen Gulf 1, HeyGen listening test (founder 2026-12-06: ElevenLabs credits are out; "Yes, test one").
+# Voiced by the HeyGen Jordanian clone (video.heygen.voice_id) and config/pronunciation.yaml; billed to the API wallet.
+# To go back to the trained ElevenLabs voice, restore the three lines below.
+provider: heygen
+# provider: elevenlabs
+# eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
+# eleven_model: eleven_v4

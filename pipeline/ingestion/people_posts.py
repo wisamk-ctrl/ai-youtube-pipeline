@@ -22,7 +22,8 @@ import logging
 import re
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
+import zlib
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +31,7 @@ log = logging.getLogger(__name__)
 
 TAG, ASSET = "people-watch", "people_posts.json"
 TEXT_MAX, TITLE_MAX = 600, 140
-KEEP_DAYS, KEEP_POSTS = 21, 400
+KEEP_DAYS, KEEP_POSTS = 21, 2000   # ~150 accounts x 5 posts, read in 3 daily batches
 X_EPOCH_MS = 1288834974657
 LABEL = {"linkedin": "LinkedIn", "x": "X"}
 LINKEDIN_KINDS = ("activity", "ugcPost", "share")
@@ -209,6 +210,114 @@ def fetch_people_posts(cfg: dict[str, Any], http=None, now: datetime | None = No
 
 
 # ── The Mac task's side ──────────────────────────────────────────────────────
+# ---- daily batches (founder 2026-12-06): ~150 accounts are read a third at a time ----------------------------------
+
+def batch_of(account: dict[str, Any], batches: int) -> int:
+    """Stable batch number: from the account's url alone, so adding or removing others never moves it."""
+    if batches <= 1:
+        return 0
+    return zlib.crc32(str(account.get("url") or "").strip().lower().encode("utf-8")) % batches
+
+
+def todays_accounts(accounts: list[dict[str, Any]], batches: int, day: date) -> list[dict[str, Any]]:
+    """The accounts whose batch is today's; `batches` <= 1 means everyone, every day."""
+    if batches <= 1:
+        return list(accounts)
+    today = day.toordinal() % batches
+    return [a for a in accounts if batch_of(a, batches) == today]
+
+
+def _strip_comment(line: str) -> str:
+    quote = ""
+    for i, ch in enumerate(line):
+        if quote:
+            quote = "" if ch == quote else quote
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "#" and (i == 0 or line[i - 1].isspace()):
+            return line[:i]
+    return line
+
+
+def _scalar(text: str) -> Any:
+    text = text.strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        return text[1:-1]
+    low = text.lower()
+    if low in ("true", "false"):
+        return low == "true"
+    if re.fullmatch(r"-?\d+", text):
+        return int(text)
+    if re.fullmatch(r"-?\d*\.\d+", text):
+        return float(text)
+    return text
+
+
+def _flow_mapping(text: str) -> dict[str, Any]:
+    """`{a: 1, b: "x, y"}` -> dict. Only what the account lines use: scalars, quoted strings."""
+    inner = text.strip()[1:-1]
+    parts, buf, quote = [], "", ""
+    for ch in inner:
+        if quote:
+            quote = "" if ch == quote else quote
+        elif ch in "\"'":
+            quote = ch
+        elif ch == ",":
+            parts.append(buf)
+            buf = ""
+            continue
+        buf += ch
+    parts.append(buf)
+    out: dict[str, Any] = {}
+    for part in parts:
+        if ":" in part:
+            k, v = part.split(":", 1)
+            out[k.strip()] = _scalar(v)
+    return out
+
+
+def people_settings_fallback(text: str) -> dict[str, Any]:
+    """The `people:` block of settings.yaml without pyyaml: enabled, batches, and one-line flow-mapping accounts."""
+    out: dict[str, Any] = {"accounts": []}
+    in_block = False
+    for raw in text.splitlines():
+        line = _strip_comment(raw).rstrip()
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip())
+        if not in_block:
+            in_block = line.strip() == "people:" and indent == 2
+            continue
+        if indent <= 2:
+            break
+        s = line.strip()
+        if s.startswith("- {") and s.endswith("}"):
+            out["accounts"].append(_flow_mapping(s[2:]))
+        elif indent == 4 and s.split(":", 1)[0] in ("enabled", "batches") and ":" in s:
+            k, v = s.split(":", 1)
+            out[k] = _scalar(v)
+    return out
+
+
+def load_people_settings(path: Path) -> dict[str, Any]:
+    text = path.read_text(encoding="utf-8")
+    try:
+        import yaml
+    except ImportError:
+        return people_settings_fallback(text)
+    return ((yaml.safe_load(text) or {}).get("ingestion") or {}).get("people") or {}
+
+
+def today_json(settings: Path, day: date) -> str:
+    p = load_people_settings(settings)
+    if not p.get("enabled", True):
+        return "[]"
+    rows = todays_accounts(p.get("accounts") or [], int(p.get("batches") or 1), day)
+    keep = ("name", "platform", "url", "handle", "region")
+    return json.dumps([{k: a.get(k, "") for k in keep if k in a or k != "handle"} for a in rows],
+                      ensure_ascii=False, indent=2)
+
+
 def _gh(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args], capture_output=True, text=True)
 
@@ -239,11 +348,20 @@ def sync(repo: str, raw_file: Path, work: Path) -> str:
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["sync"])
-    ap.add_argument("--repo", required=True)
-    ap.add_argument("--input", required=True, type=Path)
+    ap.add_argument("command", choices=["sync", "today"])
+    ap.add_argument("--repo")
+    ap.add_argument("--input", type=Path)
+    ap.add_argument("--settings", type=Path)
+    ap.add_argument("--date", help="YYYY-MM-DD (default: today)")
     ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "people-watch")
     a = ap.parse_args()
+    if a.command == "today":
+        if not a.settings:
+            ap.error("today needs --settings")
+        print(today_json(a.settings, date.fromisoformat(a.date) if a.date else date.today()))
+        sys.exit(0)
+    if not (a.repo and a.input):
+        ap.error("sync needs --repo and --input")
     try:
         print(sync(a.repo, a.input, a.work))
     except Exception as exc:  # noqa: BLE001
