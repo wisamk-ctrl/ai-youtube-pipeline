@@ -1016,10 +1016,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     used: set[str] = {str(i) for i in v.get("stock", {}).get("blocklist", [])}
     # Clips other episodes already showed (founder 2026-11-28: "repetition across the previous ones"); the Arabic
     # and English cuts of one week may share theirs.
-    from pipeline.language import source_week
+    from pipeline.language import story_week     # also a breaking Short's English and Arabic twins (2026-12-06)
     from pipeline.post.photos import used_elsewhere
-    used |= {c for c in used_elsewhere(ROOT / "data" / "stock_used.json", source_week(out_dir.name))
-             if not str(c).startswith(source_week(out_dir.name) + ":")}
+    used |= {c for c in used_elsewhere(ROOT / "data" / "stock_used.json", story_week(out_dir.name))
+             if not str(c).startswith(story_week(out_dir.name) + ":")}
     stock_used: list[dict] = []          # which clip went on which shot, so a bad one can be named and blocked
     own = own_clips(out_dir)
     pins = stock_pins(out_dir)

@@ -24,6 +24,16 @@ def source_week(week: str) -> str:
     return week[: -len(EN_SUFFIX)] if week.endswith(EN_SUFFIX) else week
 
 
+def story_week(week: str) -> str:
+    """The one story both cuts share: '2026-W45-en' → '2026-W45', and a breaking Short's English and Arabic twins
+    ('…-brk-x-en', '…-brk-x-ar', founder 2026-12-06) → '…-brk-x'. Used where the two cuts may reuse each other's
+    clips and photos."""
+    for suffix in (EN_SUFFIX, "-ar"):
+        if week.endswith(suffix):
+            return week[: -len(suffix)]
+    return week
+
+
 def english_week(week: str) -> str:
     return week if week.endswith(EN_SUFFIX) else week + EN_SUFFIX
 

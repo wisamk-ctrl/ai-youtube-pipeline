@@ -3,6 +3,7 @@
   drafted <week>  : the script, with its sources, while the video renders
   ready <week>    : the link to watch it, and how to approve
   posted <week> <text> : where it went
+  queued <week>   : an Arabic twin approved and waiting for its time (an hour after its English Short)
   failed <week> <text> : it was NOT posted, or not everywhere (also opens an issue of its own, labelled run-failed)"""
 from __future__ import annotations
 
@@ -57,12 +58,26 @@ def clear_alert(repo: str, week: str) -> None:
         subprocess.run(["gh", "issue", "close", n, "--repo", repo, "--comment", "Posted since."], check=False)
 
 
+def queued_line(week: str, queue: Path = ROOT / "data" / "social_queue.json") -> str:
+    """When an approved Arabic twin goes out: its own time, and never before its English Short."""
+    import json
+    q = json.loads(queue.read_text(encoding="utf-8")) if queue.exists() else []
+    e = next((x for x in q if x.get("week") == week), None)
+    if not e:
+        return "Not in the posting queue."
+    first = (f" It waits for `{e['after']}` to be approved and goes out {e.get('after_minutes', 60)} minutes after it."
+             if e.get("after") else "")
+    return f"Goes out with the hourly posting run from {e['due'][:16].replace('T', ' ')} UTC.{first}"
+
+
 def main(kind: str, week: str, extra: str = "") -> None:
     repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
     folder = ROOT / "reviewed" / week
     if kind == "drafted":
         src = (folder / "sources_ok.txt").read_text(encoding="utf-8") if (folder / "sources_ok.txt").exists() else ""
         what = "explainer Short (from the approved ranking)" if "-exp-" in week else "breaking Short"
+        if week.endswith("-ar"):
+            what = "Arabic twin of the breaking Short"
         body = (f"**New {what} drafted: `{week}`**\n\nRendering now (about 5 minutes). The script, line by line "
                 f"with the article each line rests on:\n\n{src}\n\nI'll post the video link here when it's ready.")
     elif kind == "ready":
@@ -72,6 +87,11 @@ def main(kind: str, week: str, extra: str = "") -> None:
         where = channels_line(load_settings())
         body = (f"**Ready to check: `{week}`**\n\n▶️ {url}\n\nTo publish to {where}, reply here with:\n\n"
                 f"```\npost {week}\n```\n\nNo reply, no post." + (f"\n\n{extra}" if extra else ""))
+        if week.endswith("-ar"):   # founder rule 2026-11-30: a voice is heard before it goes out
+            body = (f"**Arabic twin ready to listen to: `{week}`** (of `{week[:-3]}-en`)\n\n▶️ {url}\n\n"
+                    "Listen to the Arabic voice first: it never posts on its own. Captions and cards are in MSA, the "
+                    f"voice is Ammani. To publish it to {where}, an hour after the English Short, reply here with:"
+                    f"\n\n```\npost {week}\n```\n\nNo reply, no post." + (f"\n\n{extra}" if extra else ""))
     elif kind == "failed":
         run = os.environ.get("RUN_URL", "")
         owner = repo.split("/")[0]
@@ -79,6 +99,8 @@ def main(kind: str, week: str, extra: str = "") -> None:
                 + (f": {run}" if run else "") + ". What did go out is listed here; nothing listed means nothing was sent.\n\n"
                 f"{extra}\n\nOnce the cause is fixed, reply on the Breaking Shorts issue with `post {week}` to send it.")
         alert(repo, week, body)
+    elif kind == "queued":
+        body = f"**Approved, waiting for its time: `{week}`**\n\n{queued_line(week)}" + (f"\n\n{extra}" if extra else "")
     else:
         body = f"**Posted: `{week}`**\n\n{extra}"
         clear_alert(repo, week)
@@ -89,6 +111,7 @@ def main(kind: str, week: str, extra: str = "") -> None:
               "ready": f"AI This Week: breaking Short ready to check.\n▶️ https://github.com/{repo}/raw/previews/{week}-files/short_01.mp4\n"
                        f"To publish, reply on the Breaking Shorts issue: post {week}\n{issue}"}.get(
         kind, f"AI This Week: NOT POSTED {week}. The posting step failed.\n{issue}" if kind == "failed"
+        else f"AI This Week: {week} approved. {queued_line(week)}" if kind == "queued"
         else f"AI This Week: posted {week}.\n{extra}"))
 
 

@@ -610,6 +610,8 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#GenerativeAI", "#Technology", "#Innovation", "#FutureOfWork", "#ChatGPT", "#MiddleEast"]   # broad reach (founder 2026-11-18)
+  hashtags_ar: ["#الذكاء_الاصطناعي", "#أخبار_الذكاء_الاصطناعي", "#أخبار_التقنية", "#التقنية", "#الخليج", "#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#MiddleEast"]   # Arabic posts carry Arabic and English tags (founder 2026-12-06)
+  linkedin_hashtags_ar: ["#الذكاء_الاصطناعي", "#التحول_الرقمي", "#الخليج", "#AI", "#ArtificialIntelligence", "#GenerativeAI", "#Technology", "#DigitalTransformation", "#GCC"]
 
 inbox:                        # the daily comment inbox (pipeline/publish/inbox.py, workflow `inbox`)
   model: claude-opus-5-5      # sorts the day's comments and drafts replies, one call a day
@@ -643,6 +645,11 @@ breaking:                     # breaking-news Shorts drafted from the news watch
   outage_min_sources: 3       # an outage with no measured impact in its articles needs this many outlets to get a Short (founder 2026-11-24, the AWS alert-delay story)
   max_event_age_days: 3       # the writer states the day the event happened; older than this is not breaking (2026-11-29)
   repeat_days: 4              # a story drafted in the last 4 days is not drafted again under a new headline (founder 2026-11-20)
+  arabic_twin:                # founder 2026-12-06: every breaking Short also in Arabic, on the same platforms (pipeline/breaking_ar.py)
+    enabled: true             # translated from the checked English draft; spoken Ammani, on-screen text and captions MSA
+    voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", the trained ElevenLabs voice (inside elevenlabs.max_chars_per_run / daily_cap)
+    model: eleven_v4          # the model that voice is fine-tuned on
+    stagger_minutes: 60       # posted this long after the English Short, never before it; never on its own: `post <id>-ar` after listening
 
 explainer:                    # explainer Shorts drafted from the approved ranking (pipeline/explainer.py; founder 2026-11-23)
   enabled: true

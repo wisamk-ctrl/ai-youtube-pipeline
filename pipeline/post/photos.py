@@ -209,9 +209,12 @@ def record_used(path: Path, week: str, titles: list[str]) -> None:
 
 def used_elsewhere(path: Path, week: str) -> set[str]:
     """Everything the other weeks recorded. `week` may be an Arabic week: its English cut ("<week>-en") counts as
-    the same episode."""
+    the same episode, and so do a breaking Short's English and Arabic twins (founder 2026-12-06)."""
     import json
+    from pipeline.language import story_week
     if not path.exists():
         return set()
-    return {t for k, ts in json.loads(path.read_text(encoding="utf-8")).items()
-            if k not in (week, f"{week}-en") and k.removesuffix("-en") != week for t in ts}
+    def same(k: str) -> bool:
+        return (k in (week, f"{week}-en") or k.removesuffix("-en") == week
+                or ("-brk-" in week and story_week(k) == story_week(week)))
+    return {t for k, ts in json.loads(path.read_text(encoding="utf-8")).items() if not same(k) for t in ts}

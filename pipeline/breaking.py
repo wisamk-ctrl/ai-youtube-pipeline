@@ -515,6 +515,15 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
             week = write(d, items, now, library, root)
             keep_usage(root / "reviewed" / week, cfg.get("pricing"))
             done["stories"][key]["week"] = week
+            # Founder 2026-12-06: every breaking Short gets an Arabic twin, translated from this checked draft
+            # (pipeline/breaking_ar.py). It never holds the English Short back.
+            from pipeline import breaking_ar
+            twin = breaking_ar.run(d, week, cfg, client, now, root)
+            if twin:
+                keep_usage(root / "reviewed" / twin, cfg.get("pricing"))
+                done["stories"][key]["twin"] = twin
+            elif breaking_ar.enabled(cfg):
+                done["stories"][key]["twin_skipped"] = True
             done_path.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
             return week
         done["stories"][key]["skipped"] = True

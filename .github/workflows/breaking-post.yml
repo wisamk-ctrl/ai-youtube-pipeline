@@ -1,6 +1,8 @@
 name: breaking-post
 # The founder's OK on the "Breaking Shorts" issue: a comment `post <week>` publishes that Short to every connected
 # platform in `social.platforms`, TikTok as a draft (scripts/breaking_post.py + scripts/social.py). Only the repository owner's comment counts.
+# `post <id>-ar` approves an Arabic twin (founder 2026-12-06) after the founder has listened to it: it is queued for an
+# hour after its English Short and goes out with the hourly social run, never before the English one.
 on:
   issue_comment:
     types: [created]
@@ -104,5 +106,8 @@ jobs:
           # 2026-12-03: two Shorts whose posting step crashed were still reported under "Posted", with nothing below
           # it. A failed step, or a platform that failed, is reported as failed: its own issue, and the alert.
           kind=posted
-          if [ "${{ steps.post.outcome }}" != "success" ] || printf '%s' "$r" | grep -q ": failed"; then kind=failed; fi
+          if [ "${{ steps.post.outcome }}" != "success" ] || printf '%s' "$r" | grep -q ": failed"; then kind=failed
+          # An Arabic twin (founder 2026-12-06) is approved here and goes out an hour after its English Short, with
+          # the hourly posting run (social.yml): said as waiting, not as posted.
+          elif [ "${WEEK%-ar}" != "$WEEK" ] && ! printf '%s' "$r" | grep -q ": posted"; then kind=queued; fi
           python scripts/breaking_issue.py "$kind" "$WEEK" "$r"
