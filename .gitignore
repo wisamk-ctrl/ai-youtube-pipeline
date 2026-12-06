@@ -8,3 +8,6 @@ out/
 node_modules/
 assets/*.mov
 .media-cache/
+
+# local agent worktrees
+.claude/worktrees/
