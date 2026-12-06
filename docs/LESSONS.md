@@ -1163,3 +1163,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - Not carried over: vowel-marked respellings (بِتْدَرِّب, كِشِّك), because HeyGen strips vowel marks.
 - Found by transcribing the listening file with faster-whisper and aligning it to the voice text: «جيس تو» heard as
   "Jaystone" (4x), «بآب» as «بأذار» (2x). Whisper writes dialect as MSA (هاد→هذا), so those diffs are not voice faults.
+- **Listening happens in the session (founder 2026-12-06: "I need to hear it in session, not download and then hear
+  it").** After every voicelisten run, play the file in the app's browser pane: a local page with the new and the
+  old version and jump buttons to each changed spot, served from a local server that supports seeking (byte
+  ranges). Never hand over only a download link.
