@@ -107,6 +107,18 @@ def test_a_post_from_an_account_no_longer_listed_is_left_out():
     assert pp.fetch_people_posts(CFG, http=_Http(store), now=NOW) == []
 
 
+def test_an_off_topic_post_never_becomes_a_lead():
+    """Founder 2026-12-05: big names (Bezos, Pichai, Nadella) also post about other things; only AI posts are leads."""
+    store = _store(days=(1, 2, 3))
+    texts = ["Spain's housing crisis is a supply problem. Build more homes, faster.",
+             "Gemini 3 is rolling out to every Workspace customer today: the AI model now plans whole projects.",
+             "الذكاء الاصطناعي في السعودية: هيوماين تطلق مركز بيانات جديد"]
+    for post, text in zip(store["posts"], texts):
+        post.update(text=text, title=pp.headline(text))
+    titles = [i.title for i in pp.fetch_people_posts(CFG, http=_Http(store), now=NOW)]
+    assert titles == [pp.headline(texts[1]), pp.headline(texts[2])]
+
+
 def test_a_store_that_stopped_updating_says_so():
     """The Mac was off, Chrome signed out, or LinkedIn changed its page: silence must not look like a quiet week."""
     assert pp.stale_problems(_store(fetched=NOW - timedelta(hours=20)), NOW, 3) == []
