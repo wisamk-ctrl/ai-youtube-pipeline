@@ -469,10 +469,14 @@ def frames_clip(frames_dir: Path, count: int, seconds: float, dest: Path, w: int
     return dest
 
 
+CARD_DRIFT = 0.0   # founder 2026-12-06: the slow push-in and sideways drift read as the card wobbling; cards hold still
+
+
 def card_clip(frames_dir: Path, count: int, seconds: float, dest: Path, w: int, h: int, fps: int,
-              drift: float = 0.03) -> Path:
-    """A card: its intro frames, then the last one held with a slow push-in that also drifts
-    sideways (a parallax-like hold instead of a frozen still)."""
+              drift: float | None = None) -> Path:
+    """A card: its intro frames, then the last one held (still, CARD_DRIFT 0; a positive drift gives a slow
+    push-in that also drifts sideways)."""
+    drift = CARD_DRIFT if drift is None else drift
     ow, oh = oversize(w, h)
     n = max(1, round(seconds * fps))
     m = max(1, n - count)
@@ -981,6 +985,8 @@ def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -
     """The card cache key (card_cache/<key>.mp4): the card's content, the picture size and the theme. The house
     key keeps its old form, so the weekly show's kept cards stay valid."""
     parts = (key_parts, w, h, fps) if theme.name == "house" else (key_parts, w, h, fps, "theme", theme.name)
+    if not CARD_DRIFT:   # still cards (2026-12-06): clips kept from the drifting hold are drawn again
+        parts = (*parts, "hold", "still")
     return hashlib.sha256(repr(parts).encode()).hexdigest()[:24]
 
 
@@ -1229,7 +1235,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     clips[n] = cached(("chart", s.kind, charts_mod.content_hash(spec), page), need, made_frames,
                                       lambda r, page=page, fdir=fdir, secs=secs, dest=dest, intro=intro: card_clip(
                                           fdir, r.animate(page, fdir, round(secs * fps), fps, intro=intro),
-                                          secs, dest, w, h, fps, drift=0.015),
+                                          secs, dest, w, h, fps, drift=CARD_DRIFT),
                                       (n, s, secs, dest))
                 elif s.kind == "number":
                     fig, _, label = s.payload.partition("|")

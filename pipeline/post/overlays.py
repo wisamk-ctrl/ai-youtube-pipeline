@@ -37,8 +37,8 @@ html,body {{ margin:0; width:{w}px; height:{h}px; background:transparent; }}
   color:{text}; font:600 {size}px/1.35 Sans, Kufi, "Noto Kufi Arabic", sans-serif; }}
 .small {{ font-size:{small}px; opacity:.9; }}
 .question {{ font:700 {size}px/1.25 Display, Kufi, sans-serif; letter-spacing:-.02em; }}
-.topic {{ bottom:auto; top:{top}px; {side}:{edge}px; padding:12px 20px; font:700 {chip}px/1 Mono, Kufi, monospace;
-  letter-spacing:.12em; text-transform:uppercase; border-{side}-width:8px; background:{chipbg}; }}
+.topic {{ bottom:auto; top:{top}px; {side}:auto; {tside}:{edge}px; padding:12px 20px; font:700 {chip}px/1 Mono, Kufi, monospace;
+  letter-spacing:.12em; text-transform:uppercase; border-{side}-width:0; border-{tside}:8px solid {rule}; background:{chipbg}; }}
 .tag {{ display:inline-block; font:700 20px/1 Mono, monospace; letter-spacing:.12em; color:{on_accent}; background:{accent};
   padding:5px 12px; margin-bottom:10px; }}
 {extra}</style><body><div class="card {cls}">{tag}{body}</div></body></html>"""
@@ -92,6 +92,9 @@ def card_html(text: str, kind: str = "onscreen", width: int = 1920, height: int 
         # a white plate over a light picture needs an edge to read as a plate (no shadows: config/brand.md)
         extra=f".card {{ outline:2px solid {t.line}; }}\n" if t.light else "",
         dir=ui("dir"), side="right" if rtl else "left",
+        # the topic chip sits top left in both languages: the show's name holds the top right corner (founder
+        # 2026-12-06, the Arabic draft: the chip was drawn over the name)
+        tside="left",
         font=_font_path(), fonts=_brand_fonts(), w=width, h=height, bottom=int(height * 0.05) if kind == "broll" else int(height * 0.17),   # just above the captions
         maxw=int(width * (0.5 if kind == "topic" else 0.62)), size=int(height * 0.052), small=int(height * 0.028),
         top=int(height * 0.055), edge=int(width * 0.04), chip=int(height * 0.022),

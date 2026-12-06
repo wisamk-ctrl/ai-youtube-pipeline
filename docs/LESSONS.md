@@ -1097,3 +1097,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   "Kishshek" in Latin letters, and ElevenLabs said the family name wrong. ElevenLabs keeps vowel marks, so weeks voiced
   with it now get config/pronunciation_eleven.yaml on top (Kishshek → كِشِّك, as in the founder's test).
   Founder the same day: «هلّأ», never «هسّا» (style guide and writer prompt updated).
+- W49 Arabic draft (founder 2026-12-06): (1) in Arabic the topic chip moved to the top right and was drawn over the
+  show's name; it now sits top left in both languages (pipeline/post/overlays.py); (2) the cards' slow push-in and
+  sideways drift read as wobbling; cards now hold still (`CARD_DRIFT = 0`, old cached cards re-drawn); (3) «بتدرّب»
+  sounded Egyptian in the ElevenLabs voice; config/pronunciation_eleven.yaml marks the Jordanian vowels.
