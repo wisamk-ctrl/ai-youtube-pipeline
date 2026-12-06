@@ -5,4 +5,13 @@
 
 Voice used for the test: NW5vltLJuZAumbrfVOUh
 
-- outro_breaking_ar__eleven_v4.mp3: 67 KB
+- A_tight__eleven_v4__steady.mp3: 62 KB
+- A_tight__eleven_v4__lively.mp3: 60 KB
+- B_teaser__eleven_v4__steady.mp3: 78 KB
+- B_teaser__eleven_v4__lively.mp3: 78 KB
+- C_question__eleven_v4__steady.mp3: 69 KB
+- C_question__eleven_v4__lively.mp3: 69 KB
+- D_details__eleven_v4__steady.mp3: 80 KB
+- D_details__eleven_v4__lively.mp3: 84 KB
+- E_subscribe__eleven_v4__steady.mp3: 89 KB
+- E_subscribe__eleven_v4__lively.mp3: 87 KB
