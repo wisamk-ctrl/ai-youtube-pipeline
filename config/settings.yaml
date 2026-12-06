@@ -128,6 +128,118 @@ ingestion:
       - {name: Andy Jassy, platform: x, handle: ajassy, url: "https://x.com/ajassy", region: ""}  # Amazon CEO, AWS news; 5.8M
       - {name: Omar Sultan AlOlama, platform: x, handle: OmarSAlOlama, url: "https://x.com/OmarSAlOlama", region: gulf, quiet_ok: true}  # UAE Minister of State for AI; posts rarely; 67K
       - {name: Peng Xiao, platform: linkedin, url: "https://www.linkedin.com/in/reachpeng/", region: gulf}  # G42 Group CEO
+      # Expansion to 75 regional + 75 global (founder 2026-12-06). Every handle checked in Chrome that day: followers and
+      # posts within ~3 weeks. Read in rotating batches (ingestion.people.batches); off-topic posts are filtered out.
+      - {name: Hamdan bin Mohammed, platform: x, handle: HamdanMohammed, url: "https://x.com/HamdanMohammed", region: "gulf"}  # Crown Prince of Dubai; AI and future initiatives
+      - {name: MBZUAI, platform: x, handle: MBZUAI, url: "https://x.com/MBZUAI", region: "gulf"}  # Abu Dhabi AI university
+      - {name: Eric Xing, platform: x, handle: ericxing, url: "https://x.com/ericxing", region: "gulf"}  # MBZUAI president
+      - {name: TII, platform: x, handle: TIIuae, url: "https://x.com/TIIuae", region: "gulf"}  # Falcon models, Abu Dhabi
+      - {name: G42, platform: x, handle: G42ai, url: "https://x.com/G42ai", region: "gulf"}  # Abu Dhabi AI group
+      - {name: SDAIA, platform: x, handle: SDAIA_SA, url: "https://x.com/SDAIA_SA", region: "gulf"}  # Saudi data and AI authority
+      - {name: Saudi MCIT, platform: x, handle: mcitgovsa, url: "https://x.com/mcitgovsa", region: "gulf"}  # Saudi ICT ministry
+      - {name: Dubai Future Foundation, platform: x, handle: DubaiFuture, url: "https://x.com/DubaiFuture", region: "gulf"}
+      - {name: UAE AI Office, platform: x, handle: uaeai_2031, url: "https://x.com/uaeai_2031", region: "gulf"}  # National Program for AI
+      - {name: Hub71, platform: x, handle: Hub71ad, url: "https://x.com/Hub71ad", region: "gulf"}  # Abu Dhabi startup hub
+      - {name: KAUST, platform: x, handle: KAUST_News, url: "https://x.com/KAUST_News", region: "gulf"}
+      - {name: WIRED Middle East, platform: x, handle: WiredMiddleEast, url: "https://x.com/WiredMiddleEast", region: "gulf"}
+      - {name: Gulf Business, platform: x, handle: GulfBusiness, url: "https://x.com/GulfBusiness", region: "gulf"}
+      - {name: Al Jazeera Tech, platform: x, handle: aljazeeraTech, url: "https://x.com/aljazeeraTech", region: "gulf"}  # Arabic
+      - {name: Qatar MCIT, platform: x, handle: MCITQatar, url: "https://x.com/MCITQatar", region: "gulf"}
+      - {name: Malek Almalek, platform: x, handle: cnemalek, url: "https://x.com/cnemalek", region: "gulf"}  # Saudi, e-commerce and AI, Arabic
+      - {name: Ibrahim Ajami, platform: x, handle: IbrahimAjami, url: "https://x.com/IbrahimAjami", region: "gulf"}  # Gulf venture investor
+      - {name: DIFC, platform: x, handle: DIFC, url: "https://x.com/DIFC", region: "gulf"}  # Dubai financial and tech hub; filter keeps only AI posts
+      - {name: ADGM, platform: x, handle: ADGlobalMarket, url: "https://x.com/ADGlobalMarket", region: "gulf"}  # Abu Dhabi financial hub; filter keeps only AI posts
+      - {name: NEOM, platform: x, handle: neom, url: "https://x.com/neom", region: "gulf"}  # posts monthly
+      - {name: Maktoum bin Mohammed, platform: x, handle: MaktoumMohammed, url: "https://x.com/MaktoumMohammed", region: "gulf"}  # Dubai deputy ruler; filter keeps only AI posts
+      - {name: Jordan MoDEE, platform: x, handle: MoDEEJo, url: "https://x.com/MoDEEJo", region: "levant"}  # Jordan digital economy ministry
+      - {name: Egypt MCIT, platform: x, handle: MCITEgypt, url: "https://x.com/MCITEgypt", region: "egypt"}
+      - {name: Mo Elgaraihy, platform: x, handle: EngMoElgaraihy, url: "https://x.com/EngMoElgaraihy", region: "egypt"}  # tech and AI breaking news, Arabic
+      - {name: TechCabal, platform: x, handle: TechCabal, url: "https://x.com/TechCabal", region: "africa"}
+      - {name: Techpoint Africa, platform: x, handle: techpointafrica, url: "https://x.com/techpointafrica", region: "africa"}
+      - {name: Disrupt Africa, platform: x, handle: DisruptAfrica, url: "https://x.com/DisruptAfrica", region: "africa"}
+      - {name: Semafor Africa, platform: x, handle: semaforafrica, url: "https://x.com/semaforafrica", region: "africa"}
+      - {name: Deep Learning Indaba, platform: x, handle: DeepIndaba, url: "https://x.com/DeepIndaba", region: "africa"}
+      - {name: Timnit Gebru, platform: x, handle: timnitGebru, url: "https://x.com/timnitGebru", region: "africa"}  # DAIR
+      - {name: Bosun Tijani, platform: x, handle: BosunTijani, url: "https://x.com/BosunTijani", region: "africa"}  # Nigeria digital economy minister
+      - {name: TechTrends Media, platform: x, handle: TechTrendsKE, url: "https://x.com/TechTrendsKE", region: "africa"}  # East Africa
+      - {name: Lelapa AI, platform: x, handle: LelapaAI, url: "https://x.com/LelapaAI", region: "africa"}  # African-language AI
+      - {name: Arda Kutsal, platform: x, handle: ardakutsal, url: "https://x.com/ardakutsal", region: "turkey"}  # Webrazzi founder
+      - {name: ShiftDelete.Net, platform: x, handle: shiftdeletenet, url: "https://x.com/shiftdeletenet", region: "turkey"}
+      - {name: ibrahim Haskologlu, platform: x, handle: haskologlu, url: "https://x.com/haskologlu", region: "turkey"}  # tech breaking news
+      - {name: Selcuk Bayraktar, platform: x, handle: Selcuk, url: "https://x.com/Selcuk", region: "turkey"}  # Baykar CTO, T3
+      - {name: Baykar, platform: x, handle: BaykarTech, url: "https://x.com/BaykarTech", region: "turkey"}
+      - {name: T3 Foundation, platform: x, handle: T3Vakfi, url: "https://x.com/T3Vakfi", region: "turkey"}
+      - {name: TUBITAK, platform: x, handle: TUBITAK, url: "https://x.com/TUBITAK", region: "turkey"}
+      - {name: TEKNOFEST, platform: x, handle: teknofest, url: "https://x.com/teknofest", region: "turkey"}
+      - {name: Startup Pakistan, platform: x, handle: PakStartup, url: "https://x.com/PakStartup", region: "pakistan"}
+      - {name: ProPakistani, platform: x, handle: ProPakistaniPK, url: "https://x.com/ProPakistaniPK", region: "pakistan"}
+      - {name: Dr. Mohamed Qasem, platform: x, handle: mqasem, url: "https://x.com/mqasem", region: ""}  # Arabic science communicator
+      - {name: AI in Arabic, platform: x, handle: AI_Arabic1, url: "https://x.com/AI_Arabic1", region: ""}  # Arabic AI tools
+      - {name: Arabhardware, platform: x, handle: arabhardware, url: "https://x.com/arabhardware", region: ""}  # Arabic tech
+      - {name: Tech Planet, platform: x, handle: planetoftechs, url: "https://x.com/planetoftechs", region: ""}  # Arabic tech and AI
+      - {name: Fadi Ghandour, platform: linkedin, url: "https://www.linkedin.com/in/fadi-ghandour-52353b/", region: levant}  # Wamda founder
+      - {name: Mohamed Aboulnaga, platform: linkedin, url: "https://www.linkedin.com/in/nagaty/", region: egypt}
+      - {name: OpenAI, platform: x, handle: OpenAI, url: "https://x.com/OpenAI", region: ""}
+      - {name: OpenAI Developers, platform: x, handle: OpenAIDevs, url: "https://x.com/OpenAIDevs", region: ""}
+      - {name: Anthropic, platform: x, handle: AnthropicAI, url: "https://x.com/AnthropicAI", region: ""}
+      - {name: Claude, platform: x, handle: claudeai, url: "https://x.com/claudeai", region: ""}
+      - {name: Dario Amodei, platform: x, handle: DarioAmodei, url: "https://x.com/DarioAmodei", region: ""}
+      - {name: Jack Clark, platform: x, handle: jackclarkSF, url: "https://x.com/jackclarkSF", region: ""}
+      - {name: Mike Krieger, platform: x, handle: mikeyk, url: "https://x.com/mikeyk", region: ""}
+      - {name: Boris Cherny, platform: x, handle: bcherny, url: "https://x.com/bcherny", region: ""}
+      - {name: Google DeepMind, platform: x, handle: GoogleDeepMind, url: "https://x.com/GoogleDeepMind", region: ""}
+      - {name: Google AI, platform: x, handle: GoogleAI, url: "https://x.com/GoogleAI", region: ""}
+      - {name: Gemini, platform: x, handle: GeminiApp, url: "https://x.com/GeminiApp", region: ""}
+      - {name: Jeff Dean, platform: x, handle: JeffDean, url: "https://x.com/JeffDean", region: ""}
+      - {name: Oriol Vinyals, platform: x, handle: OriolVinyalsML, url: "https://x.com/OriolVinyalsML", region: ""}
+      - {name: Josh Woodward, platform: x, handle: joshwoodward, url: "https://x.com/joshwoodward", region: ""}
+      - {name: Meta AI, platform: x, handle: AIatMeta, url: "https://x.com/AIatMeta", region: ""}
+      - {name: Alexandr Wang, platform: x, handle: alexandr_wang, url: "https://x.com/alexandr_wang", region: ""}
+      - {name: Mistral AI, platform: x, handle: MistralAI, url: "https://x.com/MistralAI", region: ""}
+      - {name: DeepSeek, platform: x, handle: deepseek_ai, url: "https://x.com/deepseek_ai", region: ""}
+      - {name: Qwen, platform: x, handle: Alibaba_Qwen, url: "https://x.com/Alibaba_Qwen", region: ""}
+      - {name: Hugging Face, platform: x, handle: huggingface, url: "https://x.com/huggingface", region: ""}
+      - {name: Perplexity, platform: x, handle: perplexity_ai, url: "https://x.com/perplexity_ai", region: ""}
+      - {name: Aravind Srinivas, platform: x, handle: AravSrinivas, url: "https://x.com/AravSrinivas", region: ""}
+      - {name: NVIDIA, platform: x, handle: nvidia, url: "https://x.com/nvidia", region: ""}
+      - {name: NVIDIA AI, platform: x, handle: NVIDIAAI, url: "https://x.com/NVIDIAAI", region: ""}
+      - {name: AMD, platform: x, handle: AMD, url: "https://x.com/AMD", region: ""}
+      - {name: Lisa Su, platform: x, handle: LisaSu, url: "https://x.com/LisaSu", region: ""}
+      - {name: Microsoft Research, platform: x, handle: MSFTResearch, url: "https://x.com/MSFTResearch", region: ""}
+      - {name: AWS, platform: x, handle: awscloud, url: "https://x.com/awscloud", region: ""}
+      - {name: Cohere, platform: x, handle: cohere, url: "https://x.com/cohere", region: ""}
+      - {name: Runway, platform: x, handle: runwayml, url: "https://x.com/runwayml", region: ""}
+      - {name: Midjourney, platform: x, handle: midjourney, url: "https://x.com/midjourney", region: ""}
+      - {name: Scale AI, platform: x, handle: scale_AI, url: "https://x.com/scale_AI", region: ""}
+      - {name: Mira Murati, platform: x, handle: miramurati, url: "https://x.com/miramurati", region: ""}
+      - {name: Noam Brown, platform: x, handle: polynoamial, url: "https://x.com/polynoamial", region: ""}
+      - {name: Fei-Fei Li, platform: x, handle: drfeifei, url: "https://x.com/drfeifei", region: ""}
+      - {name: Francois Chollet, platform: x, handle: fchollet, url: "https://x.com/fchollet", region: ""}
+      - {name: Jim Fan, platform: x, handle: DrJimFan, url: "https://x.com/DrJimFan", region: ""}
+      - {name: Ethan Mollick, platform: x, handle: emollick, url: "https://x.com/emollick", region: ""}
+      - {name: Simon Willison, platform: x, handle: simonw, url: "https://x.com/simonw", region: ""}
+      - {name: Nathan Lambert, platform: x, handle: natolambert, url: "https://x.com/natolambert", region: ""}
+      - {name: AK, platform: x, handle: _akhaliq, url: "https://x.com/_akhaliq", region: ""}
+      - {name: Sebastian Raschka, platform: x, handle: rasbt, url: "https://x.com/rasbt", region: ""}
+      - {name: Rohan Paul, platform: x, handle: rohanpaul_ai, url: "https://x.com/rohanpaul_ai", region: ""}
+      - {name: Bindu Reddy, platform: x, handle: bindureddy, url: "https://x.com/bindureddy", region: ""}
+      - {name: Aaron Levie, platform: x, handle: levie, url: "https://x.com/levie", region: ""}
+      - {name: Chubby, platform: x, handle: kimmonismus, url: "https://x.com/kimmonismus", region: ""}
+      - {name: Andrew Curran, platform: x, handle: AndrewCurran_, url: "https://x.com/AndrewCurran_", region: ""}
+      - {name: Rowan Cheung, platform: x, handle: rowancheung, url: "https://x.com/rowancheung", region: ""}
+      - {name: The Rundown AI, platform: x, handle: TheRundownAI, url: "https://x.com/TheRundownAI", region: ""}
+      - {name: SemiAnalysis, platform: x, handle: SemiAnalysis_, url: "https://x.com/SemiAnalysis_", region: ""}
+      - {name: Dylan Patel, platform: x, handle: dylan522p, url: "https://x.com/dylan522p", region: ""}
+      - {name: Artificial Analysis, platform: x, handle: ArtificialAnlys, url: "https://x.com/ArtificialAnlys", region: ""}
+      - {name: Epoch AI, platform: x, handle: EpochAIResearch, url: "https://x.com/EpochAIResearch", region: ""}
+      - {name: Kevin Roose, platform: x, handle: kevinroose, url: "https://x.com/kevinroose", region: ""}
+      - {name: Casey Newton, platform: x, handle: CaseyNewton, url: "https://x.com/CaseyNewton", region: ""}
+      - {name: Stephanie Palazzolo, platform: x, handle: steph_palazzolo, url: "https://x.com/steph_palazzolo", region: ""}
+      - {name: Alex Heath, platform: x, handle: alexeheath, url: "https://x.com/alexeheath", region: ""}
+      - {name: Will Knight, platform: x, handle: WillKnight, url: "https://x.com/WillKnight", region: ""}
+      - {name: Ben Thompson, platform: x, handle: benthompson, url: "https://x.com/benthompson", region: ""}
+      - {name: Gary Marcus, platform: x, handle: GaryMarcus, url: "https://x.com/GaryMarcus", region: ""}
+      - {name: Rest of World, platform: x, handle: restofworld, url: "https://x.com/restofworld", region: ""}
 
   # Sources driven by config/watchlist.yaml (all free, no keys)
   watchlist:
