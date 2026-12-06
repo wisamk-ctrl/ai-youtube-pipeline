@@ -1126,3 +1126,7 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   spending any and stops above `max_chars_per_run` (5,000) or the account's `daily_cap` (20,000 today, all
   sessions), failing the run so the alert reaches the founder; workflow input `eleven_ok` approves a bigger run.
   `scripts/quota.py 2` shows the spend by hour.
+- Founder 2026-12-06 (W49 Arabic launch): the captions must be in Modern Standard Arabic (فصحى), not the Ammani
+  script: read as text, the colloquial spelling looks full of mistakes. The voice stays Ammani. To build: an MSA
+  caption text per Arabic script, timed by the voice's own word timings; until then, the MSA track is written and
+  uploaded by hand after publishing (YouTube lets a caption track be replaced at any time).
