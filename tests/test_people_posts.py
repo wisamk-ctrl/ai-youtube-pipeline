@@ -184,7 +184,7 @@ def test_the_file_runs_alone_on_the_mac():
     tree = ast.parse(Path(pp.__file__).read_text(encoding="utf-8"))
     top = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))]
     names = {(n.module if isinstance(n, ast.ImportFrom) else n.names[0].name).split(".")[0] for n in top}
-    assert names <= {"__future__", "json", "logging", "re", "subprocess", "sys", "datetime", "pathlib", "typing"}
+    assert names <= {"__future__", "json", "logging", "re", "subprocess", "sys", "datetime", "pathlib", "typing", "zlib"}
 
 
 def test_linkedin_names_a_fresh_post_by_another_id_and_it_is_still_one_post():
