@@ -97,6 +97,7 @@ ingestion:
     store_url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/people-watch/people_posts.json
     weight: 0.6
     max_age_days: 3           # the health check says so when the Mac task has not filled the store for this long
+    batches: 3                # the Mac task reads one batch a day (`people_posts.py today`); an account is read every `batches` days
     quiet_days: 7             # ...and names each account with no post for this long (`quiet_ok: true` on one opts it out)
     accounts:
       - {name: Giorgio Torre, platform: linkedin, url: "https://www.linkedin.com/in/giorgiotorre1234/", region: gulf}
