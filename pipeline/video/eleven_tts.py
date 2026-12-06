@@ -160,11 +160,11 @@ def join_mp3(parts: list[Path], dest: Path) -> float:
         lst.write_text("".join(f"file '{p.resolve()}'\n" for p in seq), encoding="utf-8")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                         "-ar", "44100", "-ac", "1", "-b:a", "192k", str(dest)], check=True)
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dest)],
-                         capture_output=True, text=True).stdout.strip()
     try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                              str(dest)], capture_output=True, text=True).stdout.strip()
         return float(out)
-    except ValueError:
+    except (OSError, ValueError):   # no ffprobe (the bare tests run) or no reading: the caller sums the kept lengths
         return 0.0
 
 
