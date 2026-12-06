@@ -1,21 +1,19 @@
 ## Shot list
 
-Face on screen **0%** · 117 shots · 12 source · 20 number · 39 title · 32 stock · 3 photo · 0 generated · 11 motion · 0 timeline · 0 map · 0 corner
+Face on screen **6%** · 118 shots · 12 source · 20 number · 39 title · 32 stock · 3 photo · 0 generated · 6 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
-- 10s motion shot at 21s (max 9s; the clip will loop or hold)
-- 16s motion shot at 171s (max 9s; the clip will loop or hold)
 - 23 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:06 | motion | house animation |
+| 0:00–0:06 | face |  |
 | 0:06–0:12 | number | 50% / من عمليات وخدمات الحكومة الاتحادية على وكلاء الذكاء الاصطناعي |
 | 0:12–0:15 | number | سنتين / المهلة اللي حطّتها الإمارات لحالها |
 | 0:15–0:21 | stock | server room with blinking lights, animation |
-| 0:21–0:31 | motion | house animation |
+| 0:21–0:31 | face |  |
 | 0:31–0:35 | stock | Abu Dhabi skyline |
 | 0:35–0:42 | title | وام، 27 تشرين التاني: تسع شركات تقنية |
 | 0:42–0:47 | title | اتصالات · إنسبشن 42 · بريسايت · AI71 |
@@ -38,12 +36,13 @@ Face on screen **0%** · 117 shots · 12 source · 20 number · 39 title · 32 s
 | 2:22–2:28 | title | الموردين: أنظمة بتشتغل مع الوكلاء |
 | 2:28–2:37 | stock | data center security lock, animation |
 | 2:37–2:44 | stock | calendar pages |
-| 2:44–2:50 | title | رأي وسام: رأي، مش خبر |
-| 2:50–3:06 | motion | house animation |
+| 2:44–2:51 | title | رأي وسام: رأي، مش خبر |
+| 2:51–3:00 | face |  |
+| 3:00–3:06 | motion | house animation |
 | 3:06–3:15 | stock | person using a government service app on a smartphone |
 | 3:15–3:22 | title | الرأي التاني: هل السنتين بيكفّوا؟ |
-| 3:22–3:28 | motion | house animation |
-| 3:28–3:33 | motion | network |
+| 3:22–3:27 | face |  |
+| 3:27–3:33 | motion | network |
 | 3:33–3:37 | motion | network |
 | 3:37–3:41 | stock | Las Vegas Strip at night |
 | 3:41–3:50 | source | About Amazon: AWS and Anthropic extend partnership to help even more organizations expand their use of A |
@@ -124,9 +123,9 @@ Face on screen **0%** · 117 shots · 12 source · 20 number · 39 title · 32 s
 | 10:56–11:01 | title | 1. الناس أول، بعدين الوكلاء |
 | 11:01–11:09 | title | 2. الذكاء الاصطناعي المتقدّم بيجي لعندك |
 | 11:09–11:15 | title | 3. الشرائح صار إلها رقابة |
-| 11:15–11:22 | motion | house animation |
-| 11:22–11:29 | title | وين بيشتغل الذكاء الاصطناعي عندك اليوم؟ |
+| 11:15–11:23 | face |  |
+| 11:23–11:29 | title | وين بيشتغل الذكاء الاصطناعي عندك اليوم؟ |
 | 11:29–11:33 | title | الأسبوع الجاي: جايتكس، من دبي |
-| 11:33–11:39 | motion | house animation |
+| 11:33–11:39 | face |  |
 
 </details>

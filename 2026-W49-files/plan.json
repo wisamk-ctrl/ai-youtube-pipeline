@@ -54,7 +54,10 @@
   "hashtags": [
     "#الإمارات",
     "#الذكاء_الاصطناعي",
-    "#وكلاء_الذكاء_الاصطناعي"
+    "#وكلاء_الذكاء_الاصطناعي",
+    "#UAE",
+    "#AI",
+    "#AIAgents"
   ],
   "tags": [
     "الإمارات",
@@ -65,7 +68,8 @@
     "إنفيديا",
     "جايتكس",
     "UAE",
-    "AI agents"
+    "AI agents",
+    "GITEX"
   ],
   "episode_title_ar": "خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي",
   "title_options_ar": [
@@ -76,5 +80,6 @@
   "thumbnail_text_ar": "80 ألف موظف. سنتين.",
   "thumbnail_text_b_ar": "نص الحكومة على الوكلاء؟",
   "cold_open_hook_ar": "الإمارات بتدرّب تمانين ألف موظف حكومي على الوكلاء الأذكياء، والهدف خمسين بالمية من عملياتها وخدماتها خلال سنتين.",
-  "linkedin_post_en": "This week's AI This Week is now also in Arabic, in my own voice: the UAE training 80,000 federal employees to work with AI agents, Claude inside customers' own data centres, Nvidia's chief before the Senate, and why GITEX matters for the region.\n\nArabic episode on YouTube: {url}\n\nPresented by my AI digital twin, with my consent. Informational only, not financial advice."
+  "linkedin_post_en": "This week's AI This Week is now also in Arabic, in my own voice: the UAE training 80,000 federal employees to work with AI agents, Claude inside customers' own data centres, Nvidia's chief before the Senate, and why GITEX matters for the region.\n\nArabic episode on YouTube: {url}\n\nPresented by my AI digital twin, with my consent. Informational only, not financial advice.\n\n#الإمارات #الذكاء_الاصطناعي #وكلاء_الذكاء_الاصطناعي #UAE #AI #AIAgents",
+  "release_at": "2026-12-06T14:00:00Z"
 }

@@ -1,17 +1,16 @@
 [
  {
   "n": 1,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
+  "mode": "face",
+  "kind": "",
+  "payload": "",
   "start": 0.0,
-  "end": 6.33,
-  "seconds": 6.33,
+  "end": 6.08,
+  "seconds": 6.08,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house network animation"
+   "voice-first face span"
   ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "asset": "",
   "line": "الإمارات بتدرّب تمانين ألف موظف حكومي عشان يشتغلوا مع وكلاء الذكاء الاصطناعي"
  },
  {
@@ -19,11 +18,11 @@
   "mode": "visual",
   "kind": "number",
   "payload": "50% | من عمليات وخدمات الحكومة الاتحادية على وكلاء الذكاء الاصطناعي",
-  "start": 6.33,
+  "start": 6.08,
   "end": 12.01,
-  "seconds": 5.68,
+  "seconds": 5.93,
   "notes": [],
-  "asset": "f28ea401bb0ede6fd0642189.mp4",
+  "asset": "3eeedadc77dfc69c0b9ec3e2.mp4",
   "line": "والهدف: خمسين بالمية من عملياتها وخدماتها تمشي عالوكلاء، خلال سنتين"
  },
  {
@@ -35,7 +34,7 @@
   "end": 15.01,
   "seconds": 3.0,
   "notes": [],
-  "asset": "f9ba869ee8daacd7ca45fec8.mp4",
+  "asset": "022ae74e0b12144a90a3c242.mp4",
   "line": "طيب، شو بدها هالخطة عشان تزبط؟"
  },
  {
@@ -46,25 +45,22 @@
   "start": 15.01,
   "end": 21.06,
   "seconds": 6.05,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "c2a2b324e823ba68baddba4d.mp4",
+  "notes": [],
+  "asset": "shot_003_stock.mp4",
   "line": "وكمان هالأسبوع: كلود (Claude) بيدخل الداتا سنتر تبع الزبون، ورئيس إنفيديا (NVIDIA) قدّام مجلس الشيوخ"
  },
  {
   "n": 5,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
+  "mode": "face",
+  "kind": "",
+  "payload": "",
   "start": 21.06,
-  "end": 31.31,
-  "seconds": 10.25,
+  "end": 31.06,
+  "seconds": 10.0,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop"
+   "voice-first face span"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "",
   "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كيشك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
  },
  {
@@ -72,9 +68,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "Abu Dhabi skyline",
-  "start": 31.31,
+  "start": 31.06,
   "end": 35.71,
-  "seconds": 4.4,
+  "seconds": 4.65,
   "notes": [
    "our own generated clip"
   ],
@@ -90,7 +86,7 @@
   "end": 42.03,
   "seconds": 6.32,
   "notes": [],
-  "asset": "75cb221c168690b63f98e54e.mp4",
+  "asset": "e67fd48fee53bc18ab2637fa.mp4",
   "line": "حسب وكالة أنباء الإمارات، وام (WAM)، الحكومة الإماراتية عملت شراكات مع تسع شركات تقنية"
  },
  {
@@ -104,7 +100,7 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "6a92a8bf054e92773fa10d64.mp4",
+  "asset": "5d231bb71d82589ea8647f76.mp4",
   "line": "شغلتهم يبنوا مهارات الوكلاء الأذكياء عند موظفي الحكومة الاتحادية"
  },
  {
@@ -118,7 +114,7 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "6a92a8bf054e92773fa10d64.mp4",
+  "asset": "5d231bb71d82589ea8647f76.mp4",
   "line": "الشركات الإماراتية: اتصالات، وإنسبشن فورتي تو (Inception42)، وبريسايت (Presight)، وإيه آي سفنتي ون (ai71)"
  },
  {
@@ -130,7 +126,7 @@
   "end": 56.07,
   "seconds": 3.0,
   "notes": [],
-  "asset": "ad65591eef5888d390a76b62.mp4",
+  "asset": "55ccb1be8ddbba0160989c47.mp4",
   "line": "والعالمية: مايكروسوفت (Microsoft)، وجوجل كلاود (Google Cloud)"
  },
  {
@@ -142,7 +138,7 @@
   "end": 62.75,
   "seconds": 6.68,
   "notes": [],
-  "asset": "17c4111ccec2e47a314bb182.mp4",
+  "asset": "c03802902ea1d9e94e1d5e20.mp4",
   "line": "وأوراكل (Oracle)، وأمازون ويب سيرفيسز (Amazon Web Services) وأكسنتشر (Accenture) وام بتسمّيه أكبر برنامج تدريب بتاريخ الحكومة"
  },
  {
@@ -154,9 +150,9 @@
   "end": 70.83,
   "seconds": 8.08,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house network animation"
   ],
-  "asset": "6dabc49de77a976d189704b1.mp4",
+  "asset": "fd547dc0fdf159a54f2711d0.mp4",
   "line": "الهدف إنه أكتر من تمانين ألف موظف ياخدوا مهارات الوكلاء الأذكياء وعشان تفهموا حجم الرقم: هاد مش قسم واحد"
  },
  {
@@ -168,7 +164,7 @@
   "end": 78.51,
   "seconds": 7.68,
   "notes": [],
-  "asset": "e0213c45d7a23b1f9278c1ef.mp4",
+  "asset": "04cc44d5bf498a8ea1586403.mp4",
   "line": "التدريب على خمس مستويات، من القيادات لعموم الموظفين وعشان يوصل التدريب، الحكومة بتجهّز ألف مدرّب"
  },
  {
@@ -179,10 +175,8 @@
   "start": 78.51,
   "end": 84.87,
   "seconds": 6.36,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "5b27dbead38c559f82ebab36.mp4",
+  "notes": [],
+  "asset": "shot_013_stock.mp4",
   "line": "من عندها، من خمسين جهة اتحادية والبرنامج فيه دورات ومختبرات وورش على كذا مستوى"
  },
  {
@@ -194,7 +188,7 @@
   "end": 93.31,
   "seconds": 8.44,
   "notes": [],
-  "asset": "b26514bb21eb0bd85ed2dd56.mp4",
+  "asset": "f5ef799d562927c47a3c7a81.mp4",
   "line": "ومنصة تعليم رقمية هي نفسها شغّالة بالوكلاء الأذكياء وفي خبر تاني مرتبط ومضة (Wamda) بتحكي إنه مجلس الوزراء الإماراتي"
  },
  {
@@ -205,10 +199,8 @@
   "start": 93.31,
   "end": 99.55,
   "seconds": 6.24,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "76eecf2d1e47474061f3e255.mp4",
+  "notes": [],
+  "asset": "shot_015_stock.mp4",
   "line": "اعتمد منصة اسمها فيد إيه آي (FedAI) بيوصفوها منصة موحّدة وآمنة وسيادية، الجهات"
  },
  {
@@ -222,7 +214,7 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "2474d8a93abe35deb8bf1709.mp4",
+  "asset": "ba7e79fe8cf06aef23d205b3.mp4",
   "line": "الاتحادية بتبني فيها الذكاء الاصطناعي وبتشغّله جوّا البنية التحتية الحكومية"
  },
  {
@@ -236,7 +228,7 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "2474d8a93abe35deb8bf1709.mp4",
+  "asset": "ba7e79fe8cf06aef23d205b3.mp4",
   "line": "وأول دفعة فيها سبعطعش شريك، منهم إي آند (e&) ومايكروسوفت، وآي بي إم (IBM)، وأوراكل، وجوجل"
  },
  {
@@ -248,7 +240,7 @@
   "end": 114.83,
   "seconds": 3.27,
   "notes": [],
-  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "asset": "4ebadbcd48d642f777a039d6.mp4",
   "line": "كلاود، والشركة الإماراتية أرابيك دوت إيه آي (Arabic.AI)"
  },
  {
@@ -259,10 +251,8 @@
   "start": 114.83,
   "end": 120.83,
   "seconds": 6.0,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "89e2446cc53107698acdbe60.mp4",
+  "notes": [],
+  "asset": "shot_019_stock.mp4",
   "line": "لهون الخبر هلّأ خلّينا نشوف شو يعني أول إشي، شو الوكيل؟ الشات بوت بيجاوبك"
  },
  {
@@ -273,10 +263,8 @@
   "start": 120.83,
   "end": 127.47,
   "seconds": 6.64,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "04bc613b62c61a7152dd1570.mp4",
+  "notes": [],
+  "asset": "shot_020_stock.mp4",
   "line": "الوكيل بيعمل الخطوة عنك: بيعبّي الفورم، وبيقدّمه، وبيتابعه تاني إشي، انتبهوا للترتيب"
  },
  {
@@ -293,7 +281,7 @@
    "card held 11s",
    "split: long visual"
   ],
-  "asset": "b721c5dc1836d99d6c7658a2.mp4",
+  "asset": "81abaf847fb3c7b803ba389e.mp4",
   "line": "الحكومة بتدرّب الناس بنفس الوقت اللي بتبني فيه المنصة"
  },
  {
@@ -307,7 +295,7 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "b721c5dc1836d99d6c7658a2.mp4",
+  "asset": "81abaf847fb3c7b803ba389e.mp4",
   "line": "محمد القرقاوي، وزير شؤون مجلس الوزراء بالإمارات بيقول الهدف خبرة وطنية، وقيادات بتعرف توجّه"
  },
  {
@@ -320,10 +308,9 @@
   "seconds": 4.04,
   "notes": [
    "after a card: house animation",
-   "house shot; house network animation",
-   "reused from the last render"
+   "house shot; house network animation"
   ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "asset": "18765ed87009387ac11be70c.mp4",
   "line": "الانتقال للوكلاء الأذكياء طيب، مين رح يحسّ فيها أول؟"
  },
  {
@@ -335,7 +322,7 @@
   "end": 148.75,
   "seconds": 6.24,
   "notes": [],
-  "asset": "b53ab15f22bb0409ed2fc5e5.mp4",
+  "asset": "e25c766f39bad98ec729a30b.mp4",
   "line": "الشركات اللي بتورّد للحكومة الاتحادية إذا نص عمليات وخدمات الحكومة صارت تمشي عالوكلاء"
  },
  {
@@ -346,10 +333,8 @@
   "start": 148.75,
   "end": 157.63,
   "seconds": 8.88,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "2521698dad900bd84a6b39e5.mp4",
+  "notes": [],
+  "asset": "shot_025_stock.mp4",
   "line": "الأنظمة اللي بيبيعوها يمكن يصير لازم تشتغل مع هالوكلاء وكلمة «سيادي» إلها معنى يعني وين بتشتغل الموديلات، ومين ماسك البيانات"
  },
  {
@@ -360,10 +345,8 @@
   "start": 157.63,
   "end": 164.75,
   "seconds": 7.12,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "622305290eb91376ac01948e.mp4",
+  "notes": [],
+  "asset": "shot_026_stock.mp4",
   "line": "رح يصيروا جزء من النقاش شو نراقب؟ أي خدمات وعمليات بتتحوّل أول، وكيف رح ينقاس هدف السنتين"
  },
  {
@@ -372,43 +355,55 @@
   "kind": "title",
   "payload": "رأي وسام: رأي، مش خبر",
   "start": 164.75,
-  "end": 170.72,
-  "seconds": 5.97,
+  "end": 171.0,
+  "seconds": 6.25,
   "notes": [],
-  "asset": "ba04daec1e7901934fa1fcf6.mp4",
+  "asset": "31636f0908e02a9ccb8c3e28.mp4",
   "line": "قبل الخبر الجاي، رأي شخصي قصير اللي جاي رأيي أنا، من خبرتي، مش تغطية إخبارية"
  },
  {
   "n": 29,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 171.0,
+  "end": 180.44,
+  "seconds": 9.44,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "بخمسة وعشرين سنة بالبرمجيات المؤسسية، نادراً ما شفت مشروع فشل بسبب التكنولوجيا المشاريع بتفشل لما الناس ما بيكونوا جاهزين"
+ },
+ {
+  "n": 30,
   "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
-  "start": 170.72,
+  "start": 180.44,
   "end": 186.89,
-  "seconds": 16.17,
+  "seconds": 6.45,
   "notes": [
    "voice-first: no face here",
    "house shot; house backdrop"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "بخمسة وعشرين سنة بالبرمجيات المؤسسية، نادراً ما شفت مشروع فشل بسبب التكنولوجيا المشاريع بتفشل لما الناس ما بيكونوا جاهزين عشان هيك، تدريب تمانين ألف شخص مع بناء المنصة بالنسبة إلي، هو الترتيب الصح"
+  "asset": "f0863166333ee8ed9191c9b1.mp4",
+  "line": "عشان هيك، تدريب تمانين ألف شخص مع بناء المنصة بالنسبة إلي، هو الترتيب الصح"
  },
  {
-  "n": 30,
+  "n": 31,
   "mode": "visual",
   "kind": "stock",
   "payload": "person using a government service app on a smartphone",
   "start": 186.89,
   "end": 195.49,
   "seconds": 8.6,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "4a46d22104d4c0146685711d.mp4",
+  "notes": [],
+  "asset": "shot_030_stock.mp4",
   "line": "اللي رح أراقبه هو كيف رح ينحسب النجاح مش كم واحد خلّص دورة، لأ، كم خدمة صارت أسرع أو أسهل عالشخص اللي بيستخدمها"
  },
  {
-  "n": 31,
+  "n": 32,
   "mode": "visual",
   "kind": "title",
   "payload": "الرأي التاني: هل السنتين بيكفّوا؟",
@@ -416,42 +411,40 @@
   "end": 202.06,
   "seconds": 6.57,
   "notes": [],
-  "asset": "769558b346eb20ea57a55ae3.mp4",
+  "asset": "9d477681dbfb1e14fa73037a.mp4",
   "line": "وبصراحة، في رأي تاني منطقي: سنتين وقت قصير عشان نص شغل حكومة ينتقل عالوكلاء"
  },
  {
-  "n": 32,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
+  "n": 33,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
   "start": 202.06,
-  "end": 208.15,
-  "seconds": 6.09,
+  "end": 207.9,
+  "seconds": 5.84,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "voice-first face span"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "",
   "line": "بس أنا بفضّل أشوف هدف طموح وراه تدريب، على هدف حذر ما وراه إشي"
  },
  {
-  "n": 33,
+  "n": 34,
   "mode": "visual",
   "kind": "motion",
   "payload": "network",
-  "start": 208.15,
+  "start": 207.9,
   "end": 213.03,
-  "seconds": 4.88,
+  "seconds": 5.13,
   "notes": [
    "split: long visual",
    "house shot; house network animation"
   ],
-  "asset": "0721392789f6bc0cac0b7e46.mp4",
+  "asset": "36a11c69b08fc990727a0b43.mp4",
   "line": "الأخبار الجاية كلها بتدور حوالين سؤال واحد مين ماسك الذكاء الاصطناعي؟"
  },
  {
-  "n": 34,
+  "n": 35,
   "mode": "visual",
   "kind": "motion",
   "payload": "network",
@@ -462,25 +455,23 @@
    "split: part 2 of a long visual",
    "house shot; house backdrop"
   ],
-  "asset": "f0c8f4b79128f48e1bfca470.mp4",
+  "asset": "e785813187d70e9756336d2f.mp4",
   "line": "وين بيشتغل الموديل، ومين بيشغّله، ومين بيقدر يشوف البيانات"
  },
  {
-  "n": 35,
+  "n": 36,
   "mode": "visual",
   "kind": "stock",
   "payload": "Las Vegas Strip at night",
   "start": 217.91,
   "end": 221.69,
   "seconds": 3.78,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "29d0f29abc8e05425278278d.mp4",
+  "notes": [],
+  "asset": "shot_035_stock.mp4",
   "line": "هلّأ نروح على لاس فيغاس، ومؤتمر ري إنفنت (re:Invent) تبع أمازون"
  },
  {
-  "n": 36,
+  "n": 37,
   "mode": "visual",
   "kind": "source",
   "payload": "6d582ac6e0",
@@ -488,39 +479,35 @@
   "end": 230.35,
   "seconds": 8.66,
   "notes": [],
-  "asset": "f44260eb8fff871533ab32fc.mp4",
+  "asset": "eaac38920b28c9312035066b.mp4",
   "line": "أمازون ويب سيرفيسز وأنثروبيك (Anthropic) أعلنوا إنه موديلات كلود صارت بتقدر تشتغل جوّا الداتا سنتر تبع الزبون نفسه، لأول مرة"
  },
  {
-  "n": 37,
+  "n": 38,
   "mode": "visual",
   "kind": "stock",
   "payload": "data center server racks, blue light",
   "start": 230.35,
   "end": 237.55,
   "seconds": 7.2,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "051a42ea443e7d8072810ef7.mp4",
+  "notes": [],
+  "asset": "shot_037_stock.mp4",
   "line": "وهاد عن طريق خدمة من أمازون اسمها إيه آي فاكتوريز (AWS AI Factories) أمازون بتركّب الأجهزة وبتشغّلها، والزبون بيعطي"
  },
  {
-  "n": 38,
+  "n": 39,
   "mode": "visual",
   "kind": "stock",
   "payload": "digital padlock, cyber security animation",
   "start": 237.55,
   "end": 245.59,
   "seconds": 8.04,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "0e3a6d59b9c2b67db8ccd735.mp4",
+  "notes": [],
+  "asset": "shot_038_stock.mp4",
   "line": "المكان والكهربا وأمازون بتقول إنه نظام نايترو (Nitro v7) عندها مصمّم يمنع أي حدا، حتى موظفي أمازون ومزوّدي"
  },
  {
-  "n": 39,
+  "n": 40,
   "mode": "visual",
   "kind": "source",
   "payload": "ce4928c297",
@@ -530,11 +517,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "cbfeb187adb232a275a9f6c1.mp4",
+  "asset": "6b7277b8a213fa193c837e1c.mp4",
   "line": "الموديلات، يوصل لبيانات الزبون وكلود مش لحاله"
  },
  {
-  "n": 40,
+  "n": 41,
   "mode": "visual",
   "kind": "source",
   "payload": "ce4928c297",
@@ -544,11 +531,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "cbfeb187adb232a275a9f6c1.mp4",
+  "asset": "6b7277b8a213fa193c837e1c.mp4",
   "line": "قبلها بيوم، أوبن إيه آي (OpenAI) قالت إنها كمان جايبة موديلاتها للداتا سنتر تبع الزبائن"
  },
  {
-  "n": 41,
+  "n": 42,
   "mode": "visual",
   "kind": "title",
   "payload": "شو يعني؟",
@@ -556,11 +543,11 @@
   "end": 257.87,
   "seconds": 3.0,
   "notes": [],
-  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "asset": "4ebadbcd48d642f777a039d6.mp4",
   "line": "عن طريق نفس الخدمة طيب، شو يعني هاد؟"
  },
  {
-  "n": 42,
+  "n": 43,
   "mode": "visual",
   "kind": "stock",
   "payload": "cloud computing network, animation",
@@ -568,14 +555,13 @@
   "end": 262.49,
   "seconds": 4.62,
   "notes": [
-   "split: long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "1fbb6d6a8f630077b3804d29.mp4",
+  "asset": "shot_042_stock.mp4",
   "line": "لهلأ، المؤسسة اللي بتشتغل تحت رقابة تنظيمية كان عندها خيارين"
  },
  {
-  "n": 43,
+  "n": 44,
   "mode": "visual",
   "kind": "stock",
   "payload": "cloud computing network, animation",
@@ -583,28 +569,25 @@
   "end": 268.51,
   "seconds": 6.02,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "15955de32b05aaf2d0aba1b1.mp4",
+  "asset": "shot_043_stock.mp4",
   "line": "يا بتبعت بياناتها لموديل متقدّم بسحابة حدا تاني، يا بتشغّل موديل مفتوح أصغر عندها"
  },
  {
-  "n": 44,
+  "n": 45,
   "mode": "visual",
   "kind": "stock",
   "payload": "bank building glass facade",
   "start": 268.51,
   "end": 274.43,
   "seconds": 5.92,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "c8217ad2b1a3a0c3a4ab97f3.mp4",
+  "notes": [],
+  "asset": "shot_044_stock.mp4",
   "line": "وهاد بيضيف خيار تالت: موديل متقدّم، عندك، والمزوّد هو اللي بيشغّل الأجهزة"
  },
  {
-  "n": 45,
+  "n": 46,
   "mode": "visual",
   "kind": "stock",
   "payload": "Istanbul skyline",
@@ -614,11 +597,11 @@
   "notes": [
    "our own generated clip"
   ],
-  "asset": "shot_044_stock.mp4",
+  "asset": "shot_045_stock.mp4",
   "line": "ومن أول الأسماء اللي بتدرس الموضوع، اسم من منطقتنا: آك بنك (Akbank)، من أكبر البنوك الخاصة بتركيا"
  },
  {
-  "n": 46,
+  "n": 47,
   "mode": "visual",
   "kind": "title",
   "payload": "«قوانين محلية صارمة على مكان الأنظمة والبيانات»",
@@ -628,11 +611,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "0007afbef2ba72cd566399b3.mp4",
+  "asset": "0ad035d7ebd86e670337ab4b.mp4",
   "line": "نائب الرئيس التنفيذي عندهم، غوكهان غوكتشاي (Gökhan Gökçay) بيقول إنه البنوك بتركيا شغّالة تحت قوانين محلية"
  },
  {
-  "n": 47,
+  "n": 48,
   "mode": "visual",
   "kind": "title",
   "payload": "«قوانين محلية صارمة على مكان الأنظمة والبيانات»",
@@ -642,11 +625,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "0007afbef2ba72cd566399b3.mp4",
+  "asset": "0ad035d7ebd86e670337ab4b.mp4",
   "line": "صارمة على وين لازم تكون أنظمتها وبياناتها"
  },
  {
-  "n": 48,
+  "n": 49,
   "mode": "visual",
   "kind": "stock",
   "payload": "Dubai Marina skyline",
@@ -656,25 +639,23 @@
   "notes": [
    "our own generated clip"
   ],
-  "asset": "shot_047_stock.mp4",
+  "asset": "shot_048_stock.mp4",
   "line": "لهلأ ما في زبون خليجي معلن بس نفس السؤال، وين لازم تقعد البيانات، موجود بالبنوك والحكومات بكل الخليج"
  },
  {
-  "n": 49,
+  "n": 50,
   "mode": "visual",
   "kind": "stock",
   "payload": "hands typing on a laptop with code on screen",
   "start": 298.95,
   "end": 303.83,
   "seconds": 4.88,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "ba4ac8765da6bcd49b9f7e6b.mp4",
+  "notes": [],
+  "asset": "shot_049_stock.mp4",
   "line": "وشو بدنا نراقب؟ السعر، اللي الإعلان ما ذكره، وأول اسم خليجي"
  },
  {
-  "n": 50,
+  "n": 51,
   "mode": "visual",
   "kind": "stock",
   "payload": "Capitol Washington",
@@ -684,11 +665,11 @@
   "notes": [
    "our own generated clip"
   ],
-  "asset": "shot_049_stock.mp4",
+  "asset": "shot_050_stock.mp4",
   "line": "هلّأ على واشنطن، وأسبوع أسئلة صعبة لإنفيديا"
  },
  {
-  "n": 51,
+  "n": 52,
   "mode": "visual",
   "kind": "source",
   "payload": "08451e1d66",
@@ -696,25 +677,23 @@
   "end": 314.67,
   "seconds": 7.32,
   "notes": [],
-  "asset": "96f8c4d683ab37ceb7a08749.mp4",
+  "asset": "e3106990de1112583fe54613.mp4",
   "line": "يوم تلاتين تشرين التاني، إنفيديا قالت إنها رح تستخدم تقنية لتتبّع الشرائح، وعملت تلات مناصب أمنية عليا"
  },
  {
-  "n": 52,
+  "n": 53,
   "mode": "visual",
   "kind": "stock",
   "payload": "microchip on a circuit board macro, animation",
   "start": 314.67,
   "end": 321.43,
   "seconds": 6.76,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "6ee864ac84dee935b7bac992.mp4",
+  "notes": [],
+  "asset": "shot_052_stock.mp4",
   "line": "مزوّدي السحابة برّا أمريكا اللي بيأجّروا شرائحها صار لازم يشغّلوا برنامج إنفيديا اسمه فليت إنتليجنس (Fleet Intelligence)"
  },
  {
-  "n": 53,
+  "n": 54,
   "mode": "visual",
   "kind": "number",
   "payload": "100,000 | شريحة إنفيديا صارت على نظام التتبّع",
@@ -722,11 +701,11 @@
   "end": 328.55,
   "seconds": 7.12,
   "notes": [],
-  "asset": "d86d333da22e4feed93d5f37.mp4",
+  "asset": "2a60b15576c0deda90b64b15.mp4",
   "line": "البرنامج بيتأكّد وين كل شريحة، وإنها أصلية وإنفيديا بتقول إنه أكتر من مية ألف شريحة صارت عليه"
  },
  {
-  "n": 54,
+  "n": 55,
   "mode": "visual",
   "kind": "title",
   "payload": "تلات مناصب جديدة، كلها تابعة للرئيس التنفيذي",
@@ -734,11 +713,11 @@
   "end": 335.23,
   "seconds": 6.68,
   "notes": [],
-  "asset": "cb8f944a8e92fa5472e27564.mp4",
+  "asset": "a534caff61f09ed893b21aef.mp4",
   "line": "والمناصب التلاتة: مسؤول امتثال، ومسؤول أمن ونائب رئيس للاستخبارات العالمية والأمن القومي"
  },
  {
-  "n": 55,
+  "n": 56,
   "mode": "visual",
   "kind": "photo",
   "payload": "Jensen Huang | جنسن هوانغ، الرئيس التنفيذي لإنفيديا",
@@ -747,13 +726,13 @@
   "seconds": 4.8,
   "notes": [
    "split: long visual",
-   "reused from the last render"
+   "photo: File:Jensen huang stanford 2026-04-30 025.jpg (CC BY 4.0)"
   ],
-  "asset": "d37b2f33818533693e508121.mp4",
+  "asset": "shot_055_photo.mp4",
   "line": "وببيان إنفيديا، الرئيس التنفيذي جنسن هوانغ (Jensen Huang)"
  },
  {
-  "n": 56,
+  "n": 57,
   "mode": "visual",
   "kind": "photo",
   "payload": "Jensen Huang | جنسن هوانغ، الرئيس التنفيذي لإنفيديا",
@@ -762,13 +741,13 @@
   "seconds": 4.8,
   "notes": [
    "split: part 2 of a long visual",
-   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+   "photo: File:Jensen huang stanford 2026-04-30 025.jpg (CC BY 4.0)"
   ],
-  "asset": "shot_055_photo.mp4",
+  "asset": "shot_056_photo.mp4",
   "line": "سمّى حماية الأمن القومي الأمريكي وتفوّق التكنولوجيا الأمريكية «أولويات أساسية» للشركة"
  },
  {
-  "n": 57,
+  "n": 58,
   "mode": "visual",
   "kind": "source",
   "payload": "7243800e8d",
@@ -776,11 +755,11 @@
   "end": 351.11,
   "seconds": 6.28,
   "notes": [],
-  "asset": "5a01500c3a505e50effb4727.mp4",
+  "asset": "a7a20043dd076540a05ff8a7.mp4",
   "line": "وبعدها، يوم تلاتة كانون الأول، هوانغ وقف قدّام جلسة بمجلس الشيوخ طوّلت تلات ساعات"
  },
  {
-  "n": 58,
+  "n": 59,
   "mode": "visual",
   "kind": "title",
   "payload": "«في كمبيوترات بتنهرّب وفيها شرائحنا»",
@@ -790,11 +769,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "59ead83009974d35bb510073.mp4",
+  "asset": "6178d23811d3fa1db9878246.mp4",
   "line": "البي بي سي (BBC) نقلت كلامه: «للأسف، بعتقد إنه في كمبيوترات بتنهرّب وفيها شرائحنا»"
  },
  {
-  "n": 59,
+  "n": 60,
   "mode": "visual",
   "kind": "title",
   "payload": "«في كمبيوترات بتنهرّب وفيها شرائحنا»",
@@ -804,11 +783,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "59ead83009974d35bb510073.mp4",
+  "asset": "6178d23811d3fa1db9878246.mp4",
   "line": "وقال إنه هاد صار من عند زبائن، مش من إنفيديا نفسها، وإنه سلسلة التوريد معقّدة كتير"
  },
  {
-  "n": 60,
+  "n": 61,
   "mode": "visual",
   "kind": "title",
   "payload": "الجاي: مجلس الإدارة، ووزير التجارة",
@@ -816,11 +795,11 @@
   "end": 371.51,
   "seconds": 8.56,
   "notes": [],
-  "asset": "2aac5094475b9163493a9003.mp4",
+  "asset": "aded07b10dfea1c6af485fdf.mp4",
   "line": "وقيادة اللجنة لمّحت إنها رح تستدعي مجلس إدارة إنفيديا وهوارد لوتنيك (Howard Lutnick)، وزير التجارة الأمريكي، رح يشهد بسبعطعش كانون الأول"
  },
  {
-  "n": 61,
+  "n": 62,
   "mode": "visual",
   "kind": "title",
   "payload": "شو يعني؟",
@@ -828,11 +807,11 @@
   "end": 374.51,
   "seconds": 3.0,
   "notes": [],
-  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "asset": "4ebadbcd48d642f777a039d6.mp4",
   "line": "طيب، شو يعني هاد إلنا؟ الأسبوع الماضي حكينا عن الأسئلة الجديدة حول"
  },
  {
-  "n": 62,
+  "n": 63,
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU server racks close-up, violet and gold",
@@ -842,25 +821,23 @@
   "notes": [
    "no stock result; house network animation"
   ],
-  "asset": "903b519d186f56c61e385d7a.mp4",
+  "asset": "d91250006c0541e945856aed.mp4",
   "line": "مين بيأجّر شرائح إنفيديا هاد بيروح خطوة لقدّام"
  },
  {
-  "n": 63,
+  "n": 64,
   "mode": "visual",
   "kind": "stock",
   "payload": "GPU chip on a circuit board close-up",
   "start": 379.68,
   "end": 385.64,
   "seconds": 5.96,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "38acfefe34bc248fbe5aeda6.mp4",
+  "notes": [],
+  "asset": "shot_063_stock.mp4",
   "line": "يعني برامج التتبّع، والأسئلة عن مين بيستخدم الشرائح، صارت جزء من الشغل مع إنفيديا"
  },
  {
-  "n": 64,
+  "n": 65,
   "mode": "visual",
   "kind": "title",
   "payload": "مش قانون: شرط من إنفيديا",
@@ -868,11 +845,11 @@
   "end": 393.76,
   "seconds": 8.12,
   "notes": [],
-  "asset": "ebadc4ee48c5c17e4e764267.mp4",
+  "asset": "1c7483e01a895258474a7685.mp4",
   "line": "وانتبهوا من وين جاي الشرط هاد مش قانون جديد هاد شرط حطّته الشركة اللي بتصنع الشرائح، على مزوّدي السحابة برّا أمريكا"
  },
  {
-  "n": 65,
+  "n": 66,
   "mode": "visual",
   "kind": "title",
   "payload": "شو نراقب: 17 كانون الأول",
@@ -883,11 +860,11 @@
    "absorbed a 1.7s visual shot",
    "split: long visual"
   ],
-  "asset": "32ab4843ec0e9d1b56b01677.mp4",
+  "asset": "9c925d9202a33c6e2475399c.mp4",
   "line": "شو نراقب؟ شهادة وزير التجارة بسبعطعش كانون الأول، وإذا"
  },
  {
-  "n": 66,
+  "n": 67,
   "mode": "visual",
   "kind": "title",
   "payload": "شو نراقب: 17 كانون الأول",
@@ -897,11 +874,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "32ab4843ec0e9d1b56b01677.mp4",
+  "asset": "9c925d9202a33c6e2475399c.mp4",
   "line": "الكونغرس رح يحوّل أي إشي من هاد لقانون تلات أخبار كمان أول واحد، أنثروبيك"
  },
  {
-  "n": 67,
+  "n": 68,
   "mode": "visual",
   "kind": "source",
   "payload": "22169d0100",
@@ -909,11 +886,11 @@
   "end": 410.68,
   "seconds": 7.04,
   "notes": [],
-  "asset": "2fd87efbd95b85cc551a1311.mp4",
+  "asset": "24c769b781bceeffad9fc920.mp4",
   "line": "ذا ناشونال (The National) بتقول إنه داريو أمودي (Dario Amodei) الرئيس التنفيذي لأنثروبيك، أجّل تدريب الموديل الجاي ستة أسابيع عالأقل"
  },
  {
-  "n": 68,
+  "n": 69,
   "mode": "visual",
   "kind": "number",
   "payload": "6 أسابيع | أقل تأجيل لموديل أنثروبيك الجاي",
@@ -921,11 +898,11 @@
   "end": 415.76,
   "seconds": 5.08,
   "notes": [],
-  "asset": "7563c6082ca7ead770f3cfa4.mp4",
+  "asset": "93bef6f8568497fb2104ebb5.mp4",
   "line": "وبيقول إنه الوقت لأمان أقوى، وإنه هاد كان قرار مش ردة فعل على حادثة"
  },
  {
-  "n": 69,
+  "n": 70,
   "mode": "visual",
   "kind": "photo",
   "payload": "Dario Amodei | داريو أمودي، الرئيس التنفيذي لأنثروبيك",
@@ -933,41 +910,37 @@
   "end": 422.16,
   "seconds": 6.4,
   "notes": [
-   "reused from the last render"
+   "photo: File:Dario Amodei at TechCrunch Disrupt 2023 06.jpg (CC BY 2.0)"
   ],
-  "asset": "80e3dbbeeeae070247b68f9b.mp4",
+  "asset": "shot_069_photo.mp4",
   "line": "وطلب كمان من الكونغرس الأمريكي ضوابط على الذكاء الاصطناعي المتقدّم، وتشديد على تصدير الشرائح"
  },
  {
-  "n": 70,
+  "n": 71,
   "mode": "visual",
   "kind": "stock",
   "payload": "software developer coding on a laptop at night",
   "start": 422.16,
   "end": 428.28,
   "seconds": 6.12,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "f0c27c118777bd1d2db0c9d5.mp4",
+  "notes": [],
+  "asset": "shot_070_stock.mp4",
   "line": "ليش بيهمّ؟ الفرق اللي بتبني على كلود، ممكن يوصلها الموديل الجاي أبطأ من اللي كانت مخطّطة"
  },
  {
-  "n": 71,
+  "n": 72,
   "mode": "visual",
   "kind": "stock",
   "payload": "artificial intelligence model, neural animation",
   "start": 428.28,
   "end": 435.28,
   "seconds": 7.0,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "765f4b6df4f79cd53da38ef4.mp4",
+  "notes": [],
+  "asset": "shot_071_stock.mp4",
   "line": "تاني خبر، أمازون طلّعت إرغو (Ergo)، موديل ذكاء اصطناعي مفتوح أي حدا بيقدر ينزّله ويشغّله على أجهزته"
  },
  {
-  "n": 72,
+  "n": 73,
   "mode": "visual",
   "kind": "number",
   "payload": "1.1 تريليون | باراميتر بأمازون إرغو",
@@ -975,11 +948,11 @@
   "end": 441.96,
   "seconds": 6.68,
   "notes": [],
-  "asset": "e74b425c10ce200474200890.mp4",
+  "asset": "7e643a9c1a91ccadac5698c5.mp4",
   "line": "فيه تريليون ومية مليار باراميتر، وأمازون بتقول الرخصة مجانية وبتسمح بمنتجات تجارية"
  },
  {
-  "n": 73,
+  "n": 74,
   "mode": "visual",
   "kind": "stock",
   "payload": "programming code scrolling on a screen",
@@ -987,14 +960,13 @@
   "end": 446.72,
   "seconds": 4.76,
   "notes": [
-   "split: long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "33021a8c7f9834ace9a83109.mp4",
+  "asset": "shot_073_stock.mp4",
   "line": "أمازون بنته لشغل البرمجة وللوكلاء الأذكياء وباختبارات أمازون نفسها، هو الأول بين الموديلات"
  },
  {
-  "n": 74,
+  "n": 75,
   "mode": "visual",
   "kind": "stock",
   "payload": "programming code scrolling on a screen",
@@ -1002,14 +974,13 @@
   "end": 451.48,
   "seconds": 4.76,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "557b56f8ae4bafec75476a03.mp4",
+  "asset": "shot_074_stock.mp4",
   "line": "المفتوحة الأمريكية بسبع اختبارات أداء للبرمجة"
  },
  {
-  "n": 75,
+  "n": 76,
   "mode": "visual",
   "kind": "number",
   "payload": "1 دولار | لكل مليون توكن داخل على أمازون بيدروك",
@@ -1019,11 +990,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "6e849ecfe928a750577c7c4b.mp4",
+  "asset": "a8bd8a9334ddeb4f950ca111.mp4",
   "line": "وإذا بدك تستأجره من أمازون بدل ما تشغّله عندك بيكلّف دولار واحد لكل مليون توكن داخل، وتلات"
  },
  {
-  "n": 76,
+  "n": 77,
   "mode": "visual",
   "kind": "number",
   "payload": "1 دولار | لكل مليون توكن داخل على أمازون بيدروك",
@@ -1033,11 +1004,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "6e849ecfe928a750577c7c4b.mp4",
+  "asset": "a8bd8a9334ddeb4f950ca111.mp4",
   "line": "دولارات لكل مليون توكن طالع شو يعني هاد؟"
  },
  {
-  "n": 77,
+  "n": 78,
   "mode": "visual",
   "kind": "number",
   "payload": "750,000 | كلمة إنجليزية تقريباً بمليون توكن (قاعدة أوبن إيه آي)",
@@ -1048,11 +1019,11 @@
    "card held 11s",
    "split: long visual"
   ],
-  "asset": "732ba92ec4833f2e5a923f25.mp4",
+  "asset": "14475534721db144d02b55e5.mp4",
   "line": "التوكن قطعة من كلمة وحسب قاعدة أوبن إيه آي التقريبية، مية توكن"
  },
  {
-  "n": 78,
+  "n": 79,
   "mode": "visual",
   "kind": "number",
   "payload": "750,000 | كلمة إنجليزية تقريباً بمليون توكن (قاعدة أوبن إيه آي)",
@@ -1062,11 +1033,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "732ba92ec4833f2e5a923f25.mp4",
+  "asset": "14475534721db144d02b55e5.mp4",
   "line": "بالإنجليزي حوالي خمسة وسبعين كلمة يعني المليون توكن تقريباً سبعمية وخمسين ألف كلمة"
  },
  {
-  "n": 79,
+  "n": 80,
   "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
@@ -1078,25 +1049,23 @@
    "house shot; house network animation",
    "reused from the last render"
   ],
-  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "asset": "18765ed87009387ac11be70c.mp4",
   "line": "الداخل هو اللي بتبعته للموديل: سؤالك ومستنداتك"
  },
  {
-  "n": 80,
+  "n": 81,
   "mode": "visual",
   "kind": "stock",
   "payload": "person typing a question into a laptop, close-up",
   "start": 475.48,
   "end": 481.6,
   "seconds": 6.12,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "8afb31ce8c36785630a3b553.mp4",
+  "notes": [],
+  "asset": "shot_080_stock.mp4",
   "line": "والطالع هو اللي بيكتبه إلك، وهاد أغلى وللمقارنة، حسب قائمة أسعار أنثروبيك، كلود سونيت (Claude Sonnet)"
  },
  {
-  "n": 81,
+  "n": 82,
   "mode": "visual",
   "kind": "title",
   "payload": "لكل مليون توكن (داخل و طالع): إرغو 1 و3 دولار · سونيت 2 و10 · أوبس 4 و20",
@@ -1104,11 +1073,11 @@
   "end": 487.84,
   "seconds": 6.24,
   "notes": [],
-  "asset": "c799e5ae35e57e686404699d.mp4",
+  "asset": "6dde38ae7431bd217bd58962.mp4",
   "line": "بدولارين للداخل وعشرة للطالع، وكلود أوبس (Claude Opus) بأربعة دولارات للداخل وعشرين للطالع"
  },
  {
-  "n": 82,
+  "n": 83,
   "mode": "visual",
   "kind": "number",
   "payload": "1.41 دولار | معدّل كلفة المهمة البرمجية لإرغو، باختبار أمازون",
@@ -1119,11 +1088,11 @@
    "card held 11s",
    "split: long visual"
   ],
-  "asset": "82f8aeda9909b3e4fbe6f07c.mp4",
+  "asset": "0510e1aea496782d25a13d59.mp4",
   "line": "بس سعر التوكن مش كل الفاتورة، لأنه الموديلات بتصرف أعداد توكن مختلفة لنفس الشغلة"
  },
  {
-  "n": 83,
+  "n": 84,
   "mode": "visual",
   "kind": "number",
   "payload": "1.41 دولار | معدّل كلفة المهمة البرمجية لإرغو، باختبار أمازون",
@@ -1133,11 +1102,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "82f8aeda9909b3e4fbe6f07c.mp4",
+  "asset": "0510e1aea496782d25a13d59.mp4",
   "line": "أمازون بتقول إنه بمهام البرمجة تبعها، إرغو كلّف بالمعدّل دولار وواحد وأربعين سنت للمهمة"
  },
  {
-  "n": 84,
+  "n": 85,
   "mode": "visual",
   "kind": "motion",
   "payload": "house animation",
@@ -1149,11 +1118,11 @@
    "house shot; house backdrop",
    "reused from the last render"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "f0863166333ee8ed9191c9b1.mp4",
   "line": "يعني حوالي عشرة بالمية أقل من الموديل المفتوح كيمي (Kimi K3.1 Pro)"
  },
  {
-  "n": 85,
+  "n": 86,
   "mode": "visual",
   "kind": "title",
   "payload": "نفس الاختبار: كلود أوبس 5.5 وGPT-6 Astra جابوا أعلى",
@@ -1163,11 +1132,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "34ff38c957c93f49d1f7967d.mp4",
+  "asset": "7bb76ebefb2bed5b6704e2f6.mp4",
   "line": "وبنفس الاختبار، الموديلات المغلقة تبع أنثروبيك وأوبن إيه آي ظلّت أعلى"
  },
  {
-  "n": 86,
+  "n": 87,
   "mode": "visual",
   "kind": "title",
   "payload": "نفس الاختبار: كلود أوبس 5.5 وGPT-6 Astra جابوا أعلى",
@@ -1177,11 +1146,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "34ff38c957c93f49d1f7967d.mp4",
+  "asset": "7bb76ebefb2bed5b6704e2f6.mp4",
   "line": "يعني بأرقام أمازون نفسها، إرغو بيربح بالسعر مش بأعلى نتيجة"
  },
  {
-  "n": 87,
+  "n": 88,
   "mode": "visual",
   "kind": "source",
   "payload": "fb7fda1213",
@@ -1191,11 +1160,11 @@
   "notes": [
    "source fb7fda1213 (The Decoder) is not creditable on screen; title card instead"
   ],
-  "asset": "cfa054646e6f9290d9397377.mp4",
+  "asset": "6b2ca4a7808ed49b7e953aec.mp4",
   "line": "وفي قصة أجهزة كمان ذا ديكودر (The Decoder) بتقول إنه أمازون ربطت إرغو بتركيبة شرائح جديدة من عندها، معمولة لأجوبة أسرع بكتير"
  },
  {
-  "n": 88,
+  "n": 89,
   "mode": "visual",
   "kind": "number",
   "payload": "2 مليون | شريحة إنفيديا زيادة ناوية عليها أمازون لآخر 2028",
@@ -1203,25 +1172,23 @@
   "end": 528.96,
   "seconds": 8.12,
   "notes": [],
-  "asset": "c59c5eadb098f9b5f60de97e.mp4",
+  "asset": "ae716d3e46c13f7ebc156fcd.mp4",
   "line": "ومع هيك، أمازون لسّا ناوية تزيد مليونين شريحة إنفيديا لآخر سنة 2028 يعني شرائحها إضافة، مش بديل"
  },
  {
-  "n": 89,
+  "n": 90,
   "mode": "visual",
   "kind": "stock",
   "payload": "data center server racks, blue light, animation",
   "start": 528.96,
   "end": 537.96,
   "seconds": 9.0,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "148686e29e2f1d0ae9af49f3.mp4",
+  "notes": [],
+  "asset": "shot_089_stock.mp4",
   "line": "ليش بيهمّ؟ إذا نزّلته، هو طريق كمان لموديل قوي بيشتغل عندك بالشركة وإذا استأجرته، بيكلّف للتوكن أقل من أهم الموديلات المغلقة"
  },
  {
-  "n": 90,
+  "n": 91,
   "mode": "visual",
   "kind": "title",
   "payload": "أرقام أمازون نفسها: الاختبارات المستقلة لسّا جاية",
@@ -1229,11 +1196,11 @@
   "end": 544.48,
   "seconds": 6.52,
   "notes": [],
-  "asset": "928d4aab5861ec2126d7e8ae.mp4",
+  "asset": "cec44443a8689f8f0c326457.mp4",
   "line": "وهاي أرقام أمازون نفسها، فالاختبارات المستقلة رح تفرق كتير تالت خبر، إنفيديا كمان مرة"
  },
  {
-  "n": 91,
+  "n": 92,
   "mode": "visual",
   "kind": "title",
   "payload": "إنفيديا أوبن شيل: شو مسموح للوكيل يلمس",
@@ -1241,11 +1208,11 @@
   "end": 552.08,
   "seconds": 7.6,
   "notes": [],
-  "asset": "43905adda5b1a712e8a94c3e.mp4",
+  "asset": "61241576bf667ade292558b0.mp4",
   "line": "برنامجها أوبن شيل (OpenShell) بيحدّد شو مسموح لوكيل الذكاء الاصطناعي يلمس: أي أنظمة، وأي بيانات، وأي خدمات برّا"
  },
  {
-  "n": 92,
+  "n": 93,
   "mode": "visual",
   "kind": "source",
   "payload": "a61e7c3cf3",
@@ -1255,11 +1222,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "e0d63838516948bd48abb338.mp4",
+  "asset": "aa2ed5e4339d087b3cdc36c0.mp4",
   "line": "جاستن بويتانو (Justin Boitano)، نائب رئيس إنفيديا للمؤسسات، سمّاه «حزام الأمان بتلات نقاط للوكلاء»"
  },
  {
-  "n": 93,
+  "n": 94,
   "mode": "visual",
   "kind": "source",
   "payload": "a61e7c3cf3",
@@ -1269,11 +1236,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "e0d63838516948bd48abb338.mp4",
+  "asset": "aa2ed5e4339d087b3cdc36c0.mp4",
   "line": "وإنفيديا عطته لمؤسسة كلاود نيتف كومبيوتنغ (Cloud Native Computing Foundation)"
  },
  {
-  "n": 94,
+  "n": 95,
   "mode": "visual",
   "kind": "stock",
   "payload": "network security animation",
@@ -1284,11 +1251,11 @@
    "absorbed a 1.0s visual shot",
    "no stock result; house network animation"
   ],
-  "asset": "97372ea80d4c50e38638dc7d.mp4",
+  "asset": "30cddd406ee5edbae6cc222e.mp4",
   "line": "ليش بيهمّ؟ أي خطة لتشغيل الوكلاء، حتى لو خطة حكومة، بدها حدود زي هاي"
  },
  {
-  "n": 95,
+  "n": 96,
   "mode": "visual",
   "kind": "source",
   "payload": "ab7bc8e373",
@@ -1296,11 +1263,11 @@
   "end": 571.93,
   "seconds": 3.8,
   "notes": [],
-  "asset": "8ceaf7260a8fd292cdc2c3ed.mp4",
+  "asset": "c5d3ce84aa45f2026c39cd6b.mp4",
   "line": "وإشي واحد عالرادار بالقاهرة، جمعية سي إف إيه مصر (CFA Society Egypt)"
  },
  {
-  "n": 96,
+  "n": 97,
   "mode": "visual",
   "kind": "number",
   "payload": "14 | فريق من تمان جامعات مصرية",
@@ -1310,11 +1277,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "e2a5bdbe46810b815957610e.mp4",
+  "asset": "64ba339347c783f780da81cd.mp4",
   "line": "أطلقت تحدّي استثمار بالذكاء الاصطناعي للطلاب"
  },
  {
-  "n": 97,
+  "n": 98,
   "mode": "visual",
   "kind": "number",
   "payload": "14 | فريق من تمان جامعات مصرية",
@@ -1324,11 +1291,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "e2a5bdbe46810b815957610e.mp4",
+  "asset": "64ba339347c783f780da81cd.mp4",
   "line": "أربعطعش فريق من تمان جامعات مصرية مشاركين إشارة صغيرة لوين رايحة مواهب قطاع المال"
  },
  {
-  "n": 98,
+  "n": 99,
   "mode": "visual",
   "kind": "title",
   "payload": "جايتكس جلوبال · دبي · 7 لـ 11 كانون الأول",
@@ -1336,11 +1303,11 @@
   "end": 586.21,
   "seconds": 4.76,
   "notes": [],
-  "asset": "4ce540dd942acf9c58d8cb9e.mp4",
+  "asset": "2bc1b8e169e1435134d477fd.mp4",
   "line": "وحدث واحد بدنا نشرحه قبل ما يبلّش جايتكس جلوبال (GITEX Global) بيفتح بدبي يوم"
  },
  {
-  "n": 99,
+  "n": 100,
   "mode": "visual",
   "kind": "source",
   "payload": "721dfee12c",
@@ -1350,11 +1317,11 @@
   "notes": [
    "source 721dfee12c (GITEX Global (APO Group press release)) is not creditable on screen; title card instead"
   ],
-  "asset": "60115b43e9dca85450740a9f.mp4",
+  "asset": "0c4a5abd013901816468a57d.mp4",
   "line": "الإتنين، سبعة كانون الأول طيب شو هو؟ جايتكس معرض تكنولوجيا، هاي نسخته رقم ستة وأربعين"
  },
  {
-  "n": 100,
+  "n": 101,
   "mode": "visual",
   "kind": "number",
   "payload": "6,000 | عارض متوقّع بجايتكس جلوبال 2026",
@@ -1362,11 +1329,11 @@
   "end": 600.41,
   "seconds": 5.5,
   "notes": [],
-  "asset": "6623d2cbde048c9166bb7649.mp4",
+  "asset": "1df3aa5c210692775f044bd7.mp4",
   "line": "والمنظّمين بيسمّوه أكبر حدث تقني وذكاء اصطناعي بالعالم متوقعين أكتر من ستّ آلاف عارض، وزوّار من أكتر"
  },
  {
-  "n": 101,
+  "n": 102,
   "mode": "visual",
   "kind": "title",
   "payload": "القمة: 7 كانون الأول · المعرض: 8 لـ 11 كانون الأول",
@@ -1374,11 +1341,11 @@
   "end": 609.31,
   "seconds": 8.9,
   "notes": [],
-  "asset": "b610bb51d544d677ec816a7c.mp4",
+  "asset": "b4e910e3b507fc994174f0e7.mp4",
   "line": "من مية وعشرين دولة السنة هاي بيفتح بقمّة يوم واحد بمركز دبي التجاري العالمي وبعدها المعرض بينتقل لبيته الجديد بإكسبو سيتي"
  },
  {
-  "n": 102,
+  "n": 103,
   "mode": "visual",
   "kind": "title",
   "payload": "AWS · اتصالات · G42 · جوجل · هواوي · IBM · لينوفو · مايكروسوفت · أوراكل",
@@ -1386,11 +1353,11 @@
   "end": 618.17,
   "seconds": 8.86,
   "notes": [],
-  "asset": "b37e5a851238ace1488b37c0.mp4",
+  "asset": "429216176110531a146d44ff.mp4",
   "line": "دبي (Expo City Dubai)، من تمانية لإحدعش كانون الأول والأسماء الكبيرة موجودة: أمازون ويب سيرفيسز واتصالات، وجي فورتي تو (G42)، وجوجل، وهواوي (Huawei)"
  },
  {
-  "n": 103,
+  "n": 104,
   "mode": "visual",
   "kind": "number",
   "payload": "400 | جهة حكومية بين العارضين",
@@ -1398,11 +1365,11 @@
   "end": 622.45,
   "seconds": 4.28,
   "notes": [],
-  "asset": "717292dbf827e7e62e533529.mp4",
+  "asset": "7dcc7b82aaf27cac5b5631e5.mp4",
   "line": "وآي بي إم، ولينوفو (Lenovo)، ومايكروسوفت، وأوراكل والحكومات كمان"
  },
  {
-  "n": 104,
+  "n": 105,
   "mode": "visual",
   "kind": "title",
   "payload": "شو يعني للمنطقة؟",
@@ -1410,11 +1377,11 @@
   "end": 626.65,
   "seconds": 4.2,
   "notes": [],
-  "asset": "45e29de110e1f3c90775a8ef.mp4",
+  "asset": "ea5bbcb3cda31b99687317c2.mp4",
   "line": "المنظّمين بيعدّوا أكتر من أربعمية جهة حكومية بين العارضين"
  },
  {
-  "n": 105,
+  "n": 106,
   "mode": "visual",
   "kind": "title",
   "payload": "بجايتكس بينعلن: شراكات وإطلاقات",
@@ -1422,11 +1389,11 @@
   "end": 631.65,
   "seconds": 5.0,
   "notes": [],
-  "asset": "83a89c2cd3231b8d1a0d3e40.mp4",
+  "asset": "c36745107b7b7e18842d4337.mp4",
   "line": "طيب، شو يعني هاد للمنطقة؟ جايتكس هو المكان اللي بينعلن فيه كتير من مشاريع"
  },
  {
-  "n": 106,
+  "n": 107,
   "mode": "visual",
   "kind": "stock",
   "payload": "data center aerial view at night",
@@ -1437,11 +1404,11 @@
    "split: long visual",
    "no stock result; our own library clip «data center server racks, blue light, animation»"
   ],
-  "asset": "1c3fcc0a817ad57a26f7be0d.mp4",
+  "asset": "eb3c60bc440ed7573660d6de.mp4",
   "line": "التكنولوجيا بالخليج: شراكات وإطلاقات، بأسبوع واحد، بمكان واحد"
  },
  {
-  "n": 107,
+  "n": 108,
   "mode": "visual",
   "kind": "stock",
   "payload": "data center aerial view at night",
@@ -1452,11 +1419,11 @@
    "split: part 2 of a long visual",
    "no stock result; our own library clip «data center construction blueprint, digital animation»"
   ],
-  "asset": "4f106500c3d380b0a2c1a719.mp4",
+  "asset": "da41e95d1d91ebb408d1337d.mp4",
   "line": "وشوفوا مواضيع السنة ببرنامج المنظّمين: سيادة الذكاء الاصطناعي، والتنظيم، واقتصاد الوكلاء"
  },
  {
-  "n": 108,
+  "n": 109,
   "mode": "visual",
   "kind": "title",
   "payload": "شو نراقب بجايتكس",
@@ -1466,11 +1433,11 @@
   "notes": [
    "split: long visual"
   ],
-  "asset": "acc6d93367eeacc04fd06319.mp4",
+  "asset": "0cd6805dde53fd76ca219634.mp4",
   "line": "والداتا سنترات وهاي نفس مواضيع هالحلقة وبجايتكس، شو رح نراقب؟"
  },
  {
-  "n": 109,
+  "n": 110,
   "mode": "visual",
   "kind": "title",
   "payload": "شو نراقب بجايتكس",
@@ -1480,11 +1447,11 @@
   "notes": [
    "split: part 2 of a long visual"
   ],
-  "asset": "acc6d93367eeacc04fd06319.mp4",
+  "asset": "0cd6805dde53fd76ca219634.mp4",
   "line": "أي مشاريع حكومية رح تنعلن، ومين بيبنيها، ووين بيشتغل الذكاء الاصطناعي اللي وراها"
  },
  {
-  "n": 110,
+  "n": 111,
   "mode": "visual",
   "kind": "title",
   "payload": "الأسبوع بتلات نقاط",
@@ -1492,11 +1459,11 @@
   "end": 656.33,
   "seconds": 3.0,
   "notes": [],
-  "asset": "d67f0b347fa5085601d90aeb.mp4",
+  "asset": "821bcb4062bb7f517710c2b8.mp4",
   "line": "ورح نجيبلكم أهم الإعلانات أول بأول"
  },
  {
-  "n": 111,
+  "n": 112,
   "mode": "visual",
   "kind": "title",
   "payload": "1. الناس أول، بعدين الوكلاء",
@@ -1504,11 +1471,11 @@
   "end": 661.41,
   "seconds": 5.08,
   "notes": [],
-  "asset": "34688f6714a6a3c8d63a9de2.mp4",
+  "asset": "c26b7cf78bd339f754a486d8.mp4",
   "line": "الأسبوع بتلات نقاط أولاً: الإمارات بتدرّب تمانين ألف شخص وهي بتبني"
  },
  {
-  "n": 112,
+  "n": 113,
   "mode": "visual",
   "kind": "title",
   "payload": "2. الذكاء الاصطناعي المتقدّم بيجي لعندك",
@@ -1516,11 +1483,11 @@
   "end": 669.65,
   "seconds": 8.24,
   "notes": [],
-  "asset": "7f36002f68ba0f030f459f13.mp4",
+  "asset": "478fc3f9753f058ada04a7e9.mp4",
   "line": "منصة الوكلاء الحكومية تانياً: كلود صار بيقدر يشتغل جوّا الداتا سنتر تبع الزبون، وأوبن إيه آي بتقول موديلاتها جاية كمان"
  },
  {
-  "n": 113,
+  "n": 114,
   "mode": "visual",
   "kind": "title",
   "payload": "3. الشرائح صار إلها رقابة",
@@ -1528,39 +1495,37 @@
   "end": 675.54,
   "seconds": 5.89,
   "notes": [],
-  "asset": "0ea9913a1c10b6edc5934138.mp4",
+  "asset": "874d42f24f0fedc512c91b33.mp4",
   "line": "تالتاً: إنفيديا بتتبّع شرائحها، ورئيسها قال لمجلس الشيوخ إنه في منها عم بتنهرّب"
  },
  {
-  "n": 114,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
-  "start": 675.54,
-  "end": 682.06,
-  "seconds": 6.52,
-  "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
-  "line": "والخيط اللي بيجمعهم: مين بإيده القرار مين بيشغّل الموديل، ووين قاعدة البيانات، ومين"
- },
- {
   "n": 115,
-  "mode": "visual",
-  "kind": "title",
-  "payload": "وين بيشتغل الذكاء الاصطناعي عندك اليوم؟",
-  "start": 682.06,
-  "end": 689.47,
-  "seconds": 7.41,
-  "notes": [],
-  "asset": "ed029507c33de36c6b2b9ceb.mp4",
-  "line": "بيراقب الشرائح وإنتو؟ وين بيشتغل الذكاء الاصطناعي عندكم اليوم، ومين كمان بيقدر يشوف البيانات؟"
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 675.54,
+  "end": 683.38,
+  "seconds": 7.84,
+  "notes": [
+   "voice-first face span"
+  ],
+  "asset": "",
+  "line": "والخيط اللي بيجمعهم: مين بإيده القرار مين بيشغّل الموديل، ووين قاعدة البيانات، ومين بيراقب الشرائح"
  },
  {
   "n": 116,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "وين بيشتغل الذكاء الاصطناعي عندك اليوم؟",
+  "start": 683.38,
+  "end": 689.47,
+  "seconds": 6.09,
+  "notes": [],
+  "asset": "2fe386b782774eb347c2dd53.mp4",
+  "line": "وإنتو؟ وين بيشتغل الذكاء الاصطناعي عندكم اليوم، ومين كمان بيقدر يشوف البيانات؟"
+ },
+ {
+  "n": 117,
   "mode": "visual",
   "kind": "title",
   "payload": "الأسبوع الجاي: جايتكس، من دبي",
@@ -1568,23 +1533,21 @@
   "end": 693.56,
   "seconds": 4.09,
   "notes": [],
-  "asset": "082d9d07614a36c2c8ec6cb2.mp4",
+  "asset": "9dc924045e69aed962727401.mp4",
   "line": "الأسبوع الجاي: إعلانات جايتكس اللي بتهمّ المنطقة"
  },
  {
-  "n": 117,
-  "mode": "visual",
-  "kind": "motion",
-  "payload": "house animation",
+  "n": 118,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
   "start": 693.56,
   "end": 699.57,
   "seconds": 6.01,
   "notes": [
-   "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "voice-first face span"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "",
   "line": "إذا الحلقة فادتكم، اعملولها لايك، واشتركوا بالقناة، واكتبولنا رأيكم يعطيكم العافية"
  }
 ]
