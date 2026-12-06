@@ -62,6 +62,30 @@
 | funding round | جولة تمويل |
 | valuation | تقييم الشركة |
 | sovereign AI | ذكاء اصطناعي سيادي |
+| parameter | باراميتر |
+| token / tokenization / tokenizer | توكن / تقطيع النص لتوكنات / التوكنايزر |
+| pre-training / post-training | التدريب المسبق / التدريب اللاحق |
+| data residency / inference residency | توطين البيانات / توطين تشغيل الموديل |
+| data localisation (a legal duty) | التوطين الإلزامي |
+| data sovereignty | سيادة البيانات |
+| cloud / cloud region | كلاود / منطقة كلاود |
+| availability zone | منطقة توفّر |
+| hallucination / confabulation | الهلوسة / التلفيق |
+| grounding | الربط بالمصادر |
+| prompt / prompt injection | البرومبت / حقن الأوامر |
+| shadow AI | الذكاء الاصطناعي الخفي |
+| agent washing / open washing | غسيل الوكلاء / غسيل الانفتاح |
+| sandbox | بيئة تجريبية معزولة |
+| human in / on / out of the loop | إنسان جوّا الحلقة / فوق الحلقة / برّا الحلقة |
+| RAG / embedding / vector database | الراغ / إمبيدينغ / قاعدة بيانات متّجهات |
+| distillation / Mixture-of-Experts / quantization | التقطير / خليط الخبراء / التكميم |
+| open source / closed model | مفتوح المصدر / موديل مسكّر |
+| vendor lock-in | الارتباط بمزوّد واحد |
+| DIFC Deployer / Operator / Provider | الجهة المستخدِمة / المشغّل / المزوّد |
+| adequacy list | قائمة الحماية الكافية |
+| series: AI Explained / AI in the Gulf / For Decision-Makers | الذكاء الاصطناعي ببساطة / الذكاء الاصطناعي بالخليج / الذكاء الاصطناعي لأصحاب القرار |
+
+كلمات بتنسمع غلط: «نص» = نُص (للنص المكتوب: «الكلام المكتوب»)، «معدّل» = معدّل عليه (للمعدّل الحسابي: «متوسّط»)، «فعّال» مش «موفّر»، «قواعد البيانات» = داتابيس، «الموازنة» = ميزانية الدولة، «مية» = ١٠٠ (للماء: «مي»)، و«عُمان» دايماً بالضمّة (بدونها بتنقرأ «عمّان»). المؤسسات بتنحكى بأساميها الحقيقية حتى لو فيها اسم ملكي (جامعة حمد بن خليفة، إم بي زد يو إيه آي): قاعدة الأسماء الملكية للأشخاص.
 
 ### فصحى ← عامّية عمّانية
 | بدل (فصحى) | قول |

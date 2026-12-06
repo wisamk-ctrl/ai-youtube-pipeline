@@ -1,0 +1,5 @@
+# Arabic edition of W49 in the founder's trained ElevenLabs voice (founder 2026-12-05: "since we have the Arabic set
+# up in ElevenLabs, shall we produce this"); HeyGen makes only the face clips from this audio.
+provider: elevenlabs
+eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
+eleven_model: eleven_v4

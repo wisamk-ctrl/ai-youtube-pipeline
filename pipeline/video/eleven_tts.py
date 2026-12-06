@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import logging
 import os
+import random
 import re
 import subprocess
 import time
@@ -54,7 +55,7 @@ def words_from_alignment(al: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=requests,
-          sleep: Callable[[float], None] = time.sleep, tries: int = 5) -> tuple[bytes, float, list[dict[str, Any]]]:
+          sleep: Callable[[float], None] = time.sleep, tries: int = 14) -> tuple[bytes, float, list[dict[str, Any]]]:
     """(mp3 bytes, seconds, words) for `text` in the given voice."""
     model = str(settings.get("model_id", "eleven_multilingual_v2"))
     # The v3/v4 models take no SSML: a break tag would be read out, so the pauses go as "..." (2026-12-05)
@@ -73,8 +74,10 @@ def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=req
             ends = (d.get("alignment") or {}).get("character_end_times_seconds") or [0.0]
             return base64.b64decode(d["audio_base64"]), float(ends[-1]), words
         if r.status_code in (429, 500, 502, 503, 504) and n < tries:
-            sleep(float(r.headers.get("Retry-After") or wait))
-            wait *= 2
+            # 2026-12-06: 14 of 19 weeks voiced at once were refused (the plan allows 5 requests at a time). Wait
+            # up to about ten minutes in all, with jitter so the waiting runs do not retry in step.
+            sleep(float(r.headers.get("Retry-After") or wait) + random.uniform(0, 3))
+            wait = min(wait * 2, 60.0)
             continue
         raise RuntimeError(f"ElevenLabs speech: HTTP {r.status_code}: {str(r.text)[:300]}")
     raise RuntimeError("ElevenLabs speech: no answer")

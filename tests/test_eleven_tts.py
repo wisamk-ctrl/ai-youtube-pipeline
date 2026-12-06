@@ -96,3 +96,16 @@ def test_the_voice_step_hands_the_names_to_the_trained_voice():
     from pathlib import Path
     src = (Path(__file__).resolve().parents[1] / "run_pipeline.py").read_text(encoding="utf-8")
     assert "names=names" in src and "latin_name_map(" in src
+
+
+def test_a_busy_voice_service_is_waited_for_not_given_up_on():
+    """2026-12-06: 19 weeks voiced at once; ElevenLabs allows 5 requests at a time and refused 14 (HTTP 429)."""
+    import base64
+    waits, answers = [], [Resp(429, {"detail": "concurrent_limit_exceeded"})] * 8 + [
+        Resp(200, {"audio_base64": base64.b64encode(b"mp3").decode(), "alignment": AL})]
+
+    class HTTP:
+        def post(self, *a, **k):
+            return answers.pop(0)
+    mp3, _, _ = el.speak("Hi there", "v", "k", {"model_id": "m"}, HTTP(), waits.append)
+    assert mp3 == b"mp3" and len(waits) == 8 and max(waits) <= 63 and sum(waits) > 300

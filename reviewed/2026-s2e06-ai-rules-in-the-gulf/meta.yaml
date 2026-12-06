@@ -1,0 +1,39 @@
+# PROPOSAL (2026-11-30, prepared while the founder was away; not approved). Title, summary, thumbnail words,
+# hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
+# sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
+# chapters_draft is the planned chapter list; the times come from the render.
+episode_title_en: 'AI Rules in the Gulf: UAE, Saudi and Qatar Laws Explained'
+cold_open_hook_en: 'In the UAE, one AI tool can fall under any of three data protection laws. This episode maps
+  the Gulf''s AI and data rules: the UAE''s three regimes, Saudi Arabia, Qatar, moving data across borders, and
+  the banks'' AI guidance.'
+thumbnail_text_en: ONE TOOL, THREE LAWS
+hashtags:
+- '#UAE'
+- '#SaudiArabia'
+- '#DataProtection'
+- '#AI'
+tags:
+- UAE PDPL explained
+- UAE AI law
+- DIFC Regulation 10
+- DIFC vs ADGM data protection
+- Saudi PDPL
+- SDAIA AI ethics
+- GCC data protection laws
+- AI regulation Middle East
+- CBUAE AI guidance
+- cross-border data transfer UAE
+chapters_draft:
+- One AI tool, three laws
+- Why there is no single Gulf AI law
+- The UAE mainland
+- DIFC and ADGM
+- Moving data across borders
+- Saudi Arabia and Qatar
+- Banks first
+- Wissam's view
+- The bottom line
+# The explainer identity (founder 2026-11-30): config/themes/paper.yaml, and the series badge on the
+# thumbnail (pipeline/post/theme.py apply_theme).
+theme: paper
+series_badge: "AI IN THE GULF · EP 6"

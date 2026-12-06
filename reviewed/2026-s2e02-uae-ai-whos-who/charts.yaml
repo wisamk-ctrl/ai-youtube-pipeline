@@ -1,0 +1,72 @@
+# PROPOSAL (2026-11-30, not yet approved). Chart data for S2E02 "Who's who of AI in the UAE".
+# Every node, edge and event traces to a numbered fact in
+# explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/research.md (shown in the comment as "fact N").
+# Roles are as of November 2026 unless the label gives a date.
+# Placement in the script: explainers/series-2-ai-in-the-gulf/02-uae-ai-whos-who/PROPOSED_ADDITIONS.md.
+
+maps:
+  who_runs_it:
+    title: "مين بيدير الشغل يوم بيوم (تشرين التاني 2026)"
+    nodes:
+      - {id: khaldoon, label: "خلدون المبارك", role: "العضو المنتدب والرئيس التنفيذي لمبادلة", kind: person}   # fact 54
+      - {id: peng, label: "بينغ شياو", role: "الرئيس التنفيذي لمجموعة G42", kind: person}                             # fact 58
+      - {id: aiatc, label: "AIATC", role: "مجلس أبوظبي للذكاء الاصطناعي"}                                     # facts 6, 53
+      - {id: mbzuai, label: "MBZUAI", role: "جامعة الذكاء الاصطناعي"}                                            # fact 30
+      - {id: g42, label: "G42", role: "بتبني وبتشغّل الذكاء الاصطناعي"}                                        # facts 9, 20
+      - {id: mgx, label: "MGX", role: "شركة استثمار بالذكاء الاصطناعي"}                                             # fact 21
+    edges:
+      - {from: khaldoon, to: aiatc, label: "الأمين العام"}   # fact 52
+      - {from: khaldoon, to: mbzuai, label: "رئيس مجلس الأمناء"}    # facts 8, 54
+      - {from: khaldoon, to: mgx, label: "نائب الرئيس"}            # facts 22, 57
+      - {from: peng, to: g42, label: "الرئيس التنفيذي"}                 # facts 10, 58
+  g42_family:
+    title: "G42: مين بيملكها، وشو بتملك"
+    nodes:
+      - {id: mubadala, label: "مبادلة", role: "مستثمر حكومي"}                  # facts 10, 54
+      - {id: microsoft, label: "Microsoft", role: "مساهم أقلية"}          # facts 10, 37
+      - {id: silverlake, label: "Silver Lake", role: "مستثمر تكنولوجي أمريكي"}           # facts 10, 18
+      - {id: g42, label: "G42", role: "مجموعة ذكاء اصطناعي من أبوظبي"}                        # facts 9, 20
+      - {id: core42, label: "Core42", role: "كلاود سيادي وقوة حوسبة"}         # facts 11, 68
+      - {id: khazna, label: "خزنة", role: "داتا سنترات"}                        # fact 18
+      - {id: inception42, label: "Inception42", role: "موديلات ذكاء اصطناعي ووكلاء أذكياء"}      # facts 13, 71
+      - {id: presight, label: "Presight", role: "تحليل بيانات، مدرجة بسوق أبوظبي"}           # facts 15, 16
+    edges:
+      - {from: mubadala, to: g42, label: "مستثمر"}          # facts 10, 54
+      - {from: microsoft, to: g42, label: "حصة أقلية"}   # facts 10, 37
+      - {from: silverlake, to: g42, label: "مستثمر"}        # fact 10
+      - {from: g42, to: core42, label: "بتملكها"}                # facts 11, 68
+      - {from: g42, to: khazna, label: "شركة من المجموعة"}                # fact 18
+      - {from: g42, to: inception42, label: "شركة من المجموعة"}           # fact 71
+      - {from: g42, to: presight, label: "بتملك حوالي 68.5%"}  # fact 16
+
+timelines:
+  building_the_system:
+    title: "كيف انبنى كل هاد، من 2017 لـ 2024"
+    events:
+      - {when: "2017-10", label: "تعيين وزير للذكاء الاصطناعي وإعلان استراتيجية 2031", lane: "الحكومة"}  # facts 1, 3
+      - {when: "2018", label: "تأسيس G42 (حسب Fortune)", lane: "G42"}                             # fact 9
+      - {when: "2019", label: "تأسيس MBZUAI بمدينة مصدر", lane: "الأبحاث"}               # fact 30
+      - {when: "2020", label: "تأسيس مجلس أبحاث التكنولوجيا المتطورة", lane: "الأبحاث"}                                      # fact 27
+      - {when: "2020-11", label: "مبادلة بتستثمر بـG42", lane: "المصاري"}                          # fact 54
+      - {when: "2023-03", label: "إدراج Presight بسوق أبوظبي", lane: "G42"}                              # fact 15
+      - {when: "2023-06", label: "إطلاق مركز دبي للذكاء الاصطناعي", lane: "الحكومة"}                     # fact 33
+      - {when: "2023-10", label: "Core42 من دمج تلات وحدات من G42", lane: "G42"}                 # fact 11
+      - {when: "2023-11", label: "إطلاق AI71 لبيع Falcon للشركات", lane: "الأبحاث"}                  # fact 29
+      - {when: "2024-01", label: "قانون بأبوظبي بيأسّس AIATC", lane: "الحكومة"}                 # fact 6
+      - {when: "2024-03", label: "إطلاق MGX (مبادلة + G42)", lane: "المصاري"}                    # fact 21
+
+  what_they_did_next:
+    title: "شو عملوا بعدها، من 2024 لتشرين التاني 2026"
+    events:
+      - {when: "2024-04", label: "Microsoft بتستثمر 1.5 مليار دولار بـG42 (تمّت)", lane: "الشركاء الأمريكان"}        # fact 37
+      - {when: "2024-09", label: "تأسيس شراكة البنية التحتية للذكاء الاصطناعي", lane: "المصاري"}                       # fact 24
+      - {when: "2025-02", label: "توسيع AIATC", lane: "الحكومة"}                                # fact 52
+      - {when: "2025-05", label: "مجمّع 5 غيغاواط + Stargate UAE (إعلان)", lane: "الشركاء الأمريكان"}                # facts 44, 46
+      - {when: "2025-05", label: "TII بينزّل Falcon Arabic وFalcon-H1", lane: "G42 والأبحاث"}                # fact 74
+      - {when: "2025-05", label: "MGX بمشروع مجمّع ذكاء اصطناعي بفرنسا (إعلان)", lane: "المصاري"}                  # fact 60
+      - {when: "2025-09", label: "MBZUAI وG42 بينزّلوا K2 Think", lane: "G42 والأبحاث"}                        # fact 76
+      - {when: "2025-10", label: "خلدون المبارك صار الأمين العام لـAIATC", lane: "الحكومة"}  # fact 52
+      - {when: "2025-11", label: "أمريكا بتوافق على بيع شرائح لـG42", lane: "الشركاء الأمريكان"}                       # fact 43
+      - {when: "2026-07", label: "صفقة Aligned بتتسكّر، ~40 مليار دولار (تمّت)", lane: "المصاري"}                 # fact 25
+      - {when: "2026-07", label: "أمريكا بتنقل الإمارات لمجموعة التصدير A:5", lane: "الشركاء الأمريكان"}                     # fact 67
+      - {when: "2026-11", label: "أبوظبي بتوقّع أربع اتفاقيات مع OpenAI", lane: "G42 والأبحاث"}                     # fact 72
