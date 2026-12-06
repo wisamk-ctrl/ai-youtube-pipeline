@@ -1,0 +1,32 @@
+name: msa-captions
+# Replaces an Arabic episode's caption track with Modern Standard Arabic (founder 2026-12-06), timed from the
+# track already on the video. Needs reviewed/<week>/captions_msa.txt (scripts/msa_captions.py).
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Week folder, e.g. 2026-W49"
+        required: true
+      video_id:
+        description: "The video id (after youtu.be/)"
+        required: true
+      dry:
+        description: "Print the new captions only, change nothing"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  captions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "google-api-python-client>=2.150" "google-auth-oauthlib>=1.2" pyyaml python-dotenv
+      - env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/msa_captions.py "${{ inputs.week }}" "${{ inputs.video_id }}" ${{ inputs.dry && '--dry' || '' }}
