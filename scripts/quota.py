@@ -36,9 +36,9 @@ def elevenlabs_usage(days: int = 20) -> list[str]:
     end = int(datetime.now(timezone.utc).timestamp() * 1000)
     start = end - days * 86400 * 1000
     out = []
-    for kind in ("source", "model", "voice"):
+    for kind in ("model", "voice", "voice_multiplier", "api_keys", "user"):
         r = requests.get("https://api.elevenlabs.io/v1/usage/character-stats", timeout=60, headers=h,
-                         params={"start_unix": start, "end_unix": end, "breakdown_type": kind, "aggregation_interval": "day"})
+                         params={"start_unix": start, "end_unix": end, "breakdown_type": kind, "aggregation_interval": "hour" if days <= 3 else "day"})
         if r.status_code != 200:
             out.append(f"usage by {kind}: HTTP {r.status_code} {r.text[:150]}")
             continue
@@ -48,7 +48,7 @@ def elevenlabs_usage(days: int = 20) -> list[str]:
         for name, series in usage.items():
             total = sum(series)
             if total:
-                per_day = ", ".join(f"{datetime.fromtimestamp(t / 1000, timezone.utc):%m-%d} {v:,.0f}"
+                per_day = ", ".join(f"{datetime.fromtimestamp(t / 1000, timezone.utc):%m-%d %H:00} {v:,.0f}"
                                     for t, v in zip(times, series) if v)
                 out.append(f"- {name}: {total:,.0f} ({per_day})")
     rows, after = [], None
@@ -91,5 +91,7 @@ def heygen_api() -> str:
 
 
 if __name__ == "__main__":
-    for line in (elevenlabs(), heygen_api(), *elevenlabs_usage()):
+    import sys
+    days = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+    for line in (elevenlabs(), heygen_api(), *elevenlabs_usage(days)):
         print(line)

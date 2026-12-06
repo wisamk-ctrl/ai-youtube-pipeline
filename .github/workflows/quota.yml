@@ -2,6 +2,10 @@ name: quota
 # What is left on ElevenLabs and the HeyGen API, read without spending anything (scripts/quota.py).
 on:
   workflow_dispatch:
+    inputs:
+      days:
+        description: "Days of ElevenLabs usage to break down (3 or fewer: by hour)"
+        default: "20"
 permissions:
   contents: read
 jobs:
@@ -16,4 +20,4 @@ jobs:
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
-        run: python scripts/quota.py | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python scripts/quota.py ${{ inputs.days || 20 }} | tee -a "$GITHUB_STEP_SUMMARY"
