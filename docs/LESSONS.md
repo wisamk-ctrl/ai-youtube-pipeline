@@ -1101,3 +1101,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   show's name; it now sits top left in both languages (pipeline/post/overlays.py); (2) the cards' slow push-in and
   sideways drift read as wobbling; cards now hold still (`CARD_DRIFT = 0`, old cached cards re-drawn); (3) «بتدرّب»
   sounded Egyptian in the ElevenLabs voice; config/pronunciation_eleven.yaml marks the Jordanian vowels.
+
+## 2026-12-06: names in the trained Arabic voice are said in Latin
+- Founder ("Keep Latin names"): the ElevenLabs voice says foreign names as the names themselves. Arabic spellings
+  kept producing one-off misreads («كلود» heard as "cloud"). Scripts still write «إنفيديا{NVIDIA}» at first use
+  (style guide §3, subtitles stay Arabic); `script_format.latin_name_map` reads every such gloss whose Latin spells
+  the Arabic words before it (a translated term like «لوحة الترتيب{Leaderboard}» is skipped), and
+  `eleven_tts.voice_week(names=…)` gives the voice the Latin at every mention. `config/pronunciation_eleven.yaml`
+  still wins for a word it lists. Applies to every ElevenLabs week (the Arabic evergreens and the Arabic edition).

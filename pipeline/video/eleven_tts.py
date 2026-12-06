@@ -113,7 +113,8 @@ def respell(text: str, fixes: dict[str, str]) -> str:
 
 
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, week: str, key: str | None = None,
-               speak_fn=speak, publish_fn=publish, style: dict[str, Any] | None = None) -> Path:
+               speak_fn=speak, publish_fn=publish, style: dict[str, Any] | None = None,
+               names: dict[str, str] | None = None) -> Path:
     """Voice every chunk with ElevenLabs and write voice.yaml (chunk id → audio link, duration, words, text_sha)."""
     import yaml
     key = key or os.environ.get("ELEVENLABS_API_KEY", "")
@@ -130,7 +131,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     files = []
     from pipeline.video.tts import _previous
     old, kept = _previous(dest), {}
-    fixes = eleven_fixes()
+    fixes = {**(names or {}), **eleven_fixes()}   # Latin names from the script's braces; the voice's own file wins
     chunks = [{**c, "text": respell(c["text"], fixes)} for c in chunks]
     for c in chunks:
         if old.get(text_sha(c["text"], style)):   # unchanged line: keep its audio and face clip (founder 2026-11-29)

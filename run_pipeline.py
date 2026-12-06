@@ -625,7 +625,9 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     eleven = provider == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY")
     if not voice.exists() and eleven:   # founder 2026-11-26: narration from ElevenLabs, HeyGen only for the faces
         from pipeline.video.eleven_tts import voice_week as eleven_week
-        voice = eleven_week(chunks, cfg, out / "voice.yaml", out.name, style=style)
+        from pipeline.script_format import latin_name_map   # founder 2026-12-06: names in Latin for this voice
+        names = latin_name_map((out / "script.md").read_text(encoding="utf-8")) if (out / "script.md").exists() else {}
+        voice = eleven_week(chunks, cfg, out / "voice.yaml", out.name, style=style, names=names)
         log.info("Voice step done automatically through ElevenLabs → %s", voice)
     if not voice.exists():
         if not os.environ.get("HEYGEN_API_KEY"):

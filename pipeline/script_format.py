@@ -303,6 +303,37 @@ def _short(s: str, n: int = 90) -> str:
     return s if len(s) <= n else s[:n].rstrip() + "…"
 
 
+_VOWEL_LETTERS = {"آي", "إيه", "إي", "أو", "يو"}
+_PREFIX_INITIALS = {"وال": "aw", "بال": "ab", "لل": "l", "ال": "a", "و": "w", "ب": "bp", "ل": "l", "ف": "fv"}
+_BRACED_NAME = re.compile(r"([^{}\[\]]*?)\{([^{}]+)\}")
+
+
+def latin_name_map(script: str) -> dict[str, str]:
+    """{Arabic spelling: Latin name} for every name the script glosses as «كيو سي آر آي{QCRI}», when the Latin
+    spells the Arabic words just before it (a translated term such as «لوحة الترتيب{Leaderboard}» is not a name).
+    Founder 2026-12-06 ("Keep Latin names"): the trained ElevenLabs voice says these names in Latin, every time."""
+    names: dict[str, str] = {}
+    for m in _BRACED_NAME.finditer(MARKER_RE.sub("\n", script)):
+        latin = m.group(2).strip()
+        words = [w.strip("،؛:.,!?«»\"'()") for w in m.group(1).split()][-6:]
+        words = [w for w in words if w]
+        n = _same_name_words(words, latin) if words and re.search(r"[A-Za-z]", latin) else 0
+        if not n:
+            continue
+        phrase = words[-n:]
+        k = len(words) - n            # «آي بي إم{IBM}»: a spelled vowel letter in front belongs to the name
+        while k > 0 and latin[:1].lower() in "aeiou" and words[k - 1] in _VOWEL_LETTERS:
+            k -= 1
+            phrase = [words[k]] + phrase
+        for pre in _AR_PREFIXES:          # «وأدنوك{ADNOC}»: the name is «أدنوك»; «فنار{Fanar}» keeps its «ف»
+            if phrase[0].startswith(pre) and len(phrase[0]) > len(pre) + 1:
+                if latin[:1].lower() not in _PREFIX_INITIALS.get(pre, ""):
+                    phrase = [phrase[0][len(pre):]] + phrase[1:]
+                break
+        names.setdefault(" ".join(phrase), latin)
+    return names
+
+
 def voice_text(script: str, pronunciation: dict[str, str] | None = None) -> str:
     """speakable() of the spoken text, with every pause ([Pause], or «...» in a paste pack) kept as ⏸."""
     def _marker(m: re.Match) -> str:
