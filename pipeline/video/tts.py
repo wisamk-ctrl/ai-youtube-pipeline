@@ -130,8 +130,32 @@ def text_sha(text: str, style: dict[str, Any] | None = None) -> str:
     return hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
 
 
+
+def heygen_ar_fixes(path: Path | None = None) -> dict[str, str]:
+    """config/pronunciation_heygen_ar.yaml: what the HeyGen Arabic voice says instead of a phrase in the voice text."""
+    import yaml
+    path = path or Path(__file__).resolve().parents[2] / "config" / "pronunciation_heygen_ar.yaml"
+    if not path.exists():
+        return {}
+    return {str(k): str(v) for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()}
+
+
+def arabic_said(text: str, names: dict[str, str] | None, pron: dict[str, str] | None = None,
+                own: dict[str, str] | None = None) -> str:
+    """What the HeyGen Arabic voice reads (founder 2026-12-06: the ElevenLabs edits carried over). Names glossed in
+    the script are said in Latin, as on ElevenLabs; this voice's own fixes (config/pronunciation_heygen_ar.yaml) win
+    over them; then config/pronunciation.yaml's Latin entries (ADNOC as «Adnok») respell the Latin names it says
+    wrong. The voice text already went through pronunciation.yaml once, so only its Latin keys are applied again."""
+    from pipeline.script_format import _pronunciation
+    from pipeline.video.eleven_tts import respell
+    pron = _pronunciation() if pron is None else pron
+    own = heygen_ar_fixes() if own is None else own
+    text = respell(text, {**(names or {}), **own})
+    return respell(text, {k: v for k, v in pron.items() if re.match(r"[A-Za-z]", k)})
+
+
 def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] | None = None,
-               cfg: dict[str, Any] | None = None) -> bool:
+               cfg: dict[str, Any] | None = None, names: dict[str, str] | None = None) -> bool:
     """An automatic voice.yaml still matches the chunks: same ids, each voiced from the same text. A restored
     run whose script changed afterwards must be voiced again (2026-11-18: the California Short kept its old voice)."""
     import yaml
@@ -141,16 +165,19 @@ def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] |
         return False
     return (isinstance(data, dict) and set(data) == {c["id"] for c in chunks}
             and all(isinstance(data[c["id"]], dict) and data[c["id"]].get("text_sha") in
-                    _current_shas(c["text"], style, cfg) for c in chunks))
+                    _current_shas(c["text"], style, cfg, names) for c in chunks))
 
 
-def _current_shas(text: str, style: dict[str, Any] | None, cfg: dict[str, Any] | None) -> tuple[str, ...]:
+def _current_shas(text: str, style: dict[str, Any] | None, cfg: dict[str, Any] | None,
+                  names: dict[str, str] | None = None) -> tuple[str, ...]:
     """The keys a chunk voiced from `text` may carry now. With Arabic names on (2026-12-05), a chunk that holds a
     name must carry the ElevenLabs signature, so a voice made before the switch is voiced again."""
     ar = _arabic_setup(cfg, cfg.get("language") == "en") if cfg else None
     sig = _arabic_sig(_arabic_split(text, ar), ar)
     if sig:
         return (text_sha(pronounced(text) + sig, style),)
+    if names is not None and not (cfg and cfg.get("language") == "en"):   # the Arabic voice reads Latin names
+        return (text_sha(arabic_said(text, names), style),)
     return (text_sha(text, style), text_sha(pronounced(text), style))
 
 
@@ -207,7 +234,8 @@ def _arabic_voice(pieces, ar, dest: Path, cid: str, sha: str, heygen_fn) -> tupl
 
 
 def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
-               speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None) -> Path:
+               speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None,
+               names: dict[str, str] | None = None) -> Path:
     """Voice every chunk of the pack and write voice.yaml (chunk id → audio link). A face chunk is voiced
     too and stays narration (no presenter video is made automatically)."""
     import yaml
@@ -228,7 +256,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
         extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
         pieces = _arabic_split(c["text"], ar)
         sig = _arabic_sig(pieces, ar)
-        said = pronounced(c["text"]) if en else c["text"]
+        said = pronounced(c["text"]) if en else (c["text"] if names is None else arabic_said(c["text"], names))
         sha = text_sha(said + sig, style)
         kept = old.get(sha)
         if kept:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29: re-render only what changed)

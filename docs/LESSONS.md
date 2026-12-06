@@ -1155,3 +1155,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   to the HeyGen clone, and no workflow passes `eleven_ok` on its own.
 - **Pre-existing test failures found on the way** (main, 2026-12-06): `scripts/msa_captions.py` could not import the
   pipeline package when run as a script, and three workflows were missing from health.yml's watch list. Both fixed.
+
+## 2026-12-06: Gulf 1 on the HeyGen Arabic voice (ElevenLabs credits out)
+- The founder asked for every ElevenLabs edit on the HeyGen voice. Carried over: names glossed in the script are said
+  in Latin (`latin_name_map`, as on ElevenLabs); `config/pronunciation.yaml`'s Latin entries still win (ADNOC as Adnok,
+  HUMAIN as Humane); `config/pronunciation_heygen_ar.yaml` holds this voice's own fixes. `tts.arabic_said`.
+- Not carried over: vowel-marked respellings (بِتْدَرِّب, كِشِّك), because HeyGen strips vowel marks.
+- Found by transcribing the listening file with faster-whisper and aligning it to the voice text: «جيس تو» heard as
+  "Jaystone" (4x), «بآب» as «بأذار» (2x). Whisper writes dialect as MSA (هاد→هذا), so those diffs are not voice faults.

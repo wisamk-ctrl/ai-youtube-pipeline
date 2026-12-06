@@ -214,3 +214,24 @@ def test_tones_change_the_sha_only_of_the_text_they_touch():
     toned = {**plain, "tones": [{"tag": "serious", "from": "My view now."}]}
     assert text_sha("News one.", plain) == text_sha("News one.", toned)
     assert text_sha("News. My view now.", plain) != text_sha("News. My view now.", toned)
+
+
+def test_the_heygen_arabic_voice_says_names_in_latin_like_the_elevenlabs_one(tmp_path):
+    """Founder 2026-12-06 ("apply all the edits I made to ElevenLabs" to the HeyGen voice): names glossed in the
+    script are said in Latin; config/pronunciation.yaml still wins for the Latin names HeyGen says wrong (ADNOC as
+    Adnok), and config/pronunciation_heygen_ar.yaml holds this voice's own fixes (25 said «خمس», Jais 2)."""
+    from pipeline.video.tts import arabic_said, is_current, voice_week
+    pron = {"ADNOC": "Adnok", "كيشك": "Kishshek"}
+    own = {"خمسة وعشرين": "خمس وعشرين", "جيس تو": "Jais two"}
+    names = {"أدنوك": "ADNOC", "كيو سي آر آي": "QCRI", "جيس": "Jais"}
+    said = arabic_said("صرلي خمسة وعشرين سنة. وأدنوك وكيو سي آر آي، وجيس تو بعد جيس.", names, pron, own)
+    assert said == "صرلي خمس وعشرين سنة. و Adnok و QCRI، و Jais two بعد Jais."
+    assert arabic_said("وسام Kishshek", names, pron, own) == "وسام Kishshek"   # applied once, never twice
+    cfg = {"language": "ar", "video": {"heygen": {"voice_id": "AR"}}}
+    chunks = [{"id": "01-voice", "role": "voice", "text": "كيو سي آر آي بالدوحة."}]
+    seen = []
+    dest = voice_week(chunks, cfg, tmp_path / "voice.yaml", key="k", names=names,
+                      speak_fn=lambda text, *a, **k: (seen.append(text), ("https://x/a.mp3", 1.0))[1])
+    assert seen == ["QCRI بالدوحة."]
+    assert is_current(dest, chunks, cfg=cfg, names=names)
+    assert not is_current(dest, chunks, cfg=cfg)          # voiced before the Latin names: voiced again

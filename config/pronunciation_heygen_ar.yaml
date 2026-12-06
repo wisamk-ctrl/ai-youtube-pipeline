@@ -1,0 +1,7 @@
+# What the HeyGen Arabic voice (video.heygen.voice_id) says instead of a phrase in the voice text. Speech only:
+# subtitles keep the script. Applied after the Latin names (founder 2026-12-06: the ElevenLabs edits carried over
+# to HeyGen), longest phrase first, a one-letter prefix (و ب ل ف) kept. Add an entry when a listening run hears a
+# phrase wrong; pipeline/video/tts.py arabic_said. Vowel marks are no use here: HeyGen strips them.
+خمسة وعشرين: خمس وعشرين   # founder 2026-12-06, the intro's 25 is said "khams" (as in pronunciation_eleven.yaml)
+جيس تو: Jais two            # 2026-12-06 Gulf 1 listening run: «جيس تو» came out as "Jaystone", 4 times
+آب: شهر آب                  # 2026-12-06 Gulf 1: «بآب 2025» was heard as «بأذار» (March), twice; «بشهر آب» to test by ear

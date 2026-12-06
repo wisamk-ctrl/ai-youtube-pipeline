@@ -629,7 +629,7 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         style = {**(style or {}), "voice_id": h_["voice_id_en"]}
     if not voice.exists() and (out / "voice.yaml").exists():
         from pipeline.video.tts import is_current
-        if is_current(out / "voice.yaml", chunks, style, cfg):
+        if is_current(out / "voice.yaml", chunks, style, cfg, names=heygen_names(out, cfg, style)):
             voice = out / "voice.yaml"      # voiced automatically on an earlier run, same text
         else:
             log.info("The script changed since the last automatic voice: voicing it again")
@@ -651,7 +651,7 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         if not os.environ.get("HEYGEN_API_KEY"):
             sys.exit(f"{voice} not found — make the speech and face videos from voice_pack.md first.")
         from pipeline.video.tts import voice_week   # no one in the loop: voice it through the HeyGen API
-        voice = voice_week(chunks, cfg, out / "voice.yaml", style=style)
+        voice = voice_week(chunks, cfg, out / "voice.yaml", style=style, names=heygen_names(out, cfg, style))
         log.info("Voice step done automatically → %s", voice)
     if listen_only:
         _voice_listen(out, voiced_before, listen.read(voice), chunks)
@@ -823,6 +823,17 @@ def phase_announce(cfg: dict, out: Path, video_id: str = "") -> list[str]:
         except Exception as exc:  # noqa: BLE001 — the episode is announced; the newsletter is a draft for the founder
             log.error("newsletter issue not written: %s", exc)
     return problems
+
+
+
+def heygen_names(out: Path, cfg: dict, style: dict | None) -> dict[str, str] | None:
+    """The Latin names the HeyGen Arabic voice says (founder 2026-12-06: the ElevenLabs edits on the HeyGen voice);
+    None for an English week or an ElevenLabs one, which keep their own handling."""
+    if cfg.get("language") == "en" or (style or {}).get("provider") == "elevenlabs" \
+            or not (out / "script.md").exists():
+        return None
+    from pipeline.script_format import latin_name_map
+    return latin_name_map((out / "script.md").read_text(encoding="utf-8"))
 
 
 def main() -> None:
