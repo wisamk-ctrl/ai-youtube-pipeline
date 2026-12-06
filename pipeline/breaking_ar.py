@@ -13,8 +13,8 @@ and a second-model pass that compares each Arabic line with its English line and
 changed. A twin that fails twice is not written; the English Short is never held back by its twin.
 
 The Arabic Short never posts on its own (scripts/breaking_auto.py): the founder hears it first (founder rule
-2026-11-30, hear a voice before it goes out) and replies `post <id>-ar`; it then goes out an hour after the English
-one (`breaking.arabic_twin.stagger_minutes`, mirroring the weekly 17:00 / 18:00 Gulf pair)."""
+2026-11-30, hear a voice before it goes out) and replies `post <id>-ar`; it then goes out as soon as it is approved, never before
+the English one (`breaking.arabic_twin.stagger_minutes`, 0 since founder 2026-12-06: "same time or as soon as possible")."""
 from __future__ import annotations
 
 import json
@@ -33,6 +33,7 @@ from pipeline import usage
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 EN, AR = "-en", "-ar"
+OUTRO_AR = "assets/brand/shorts_outro_breaking_ar.wav"   # "أكتر عن هالخبر بحلقة الأحد، على أسبوع الذكاء الاصطناعي"
 END_TEXT = "المزيد عن هذا الخبر في حلقة الأحد"     # the closing card, read as text: MSA
 _AR = re.compile(r"[؀-ۿ]")
 # Founder 2026-12-05: «هلّأ», never «هسّا». And spoken words that are formal MSA, not Ammani (style guide §1).
@@ -51,7 +52,7 @@ def opts(cfg: dict[str, Any]) -> dict[str, Any]:
     o = dict((cfg.get("breaking") or {}).get("arabic_twin") or {})
     o.setdefault("voice_id", "NW5vltLJuZAumbrfVOUh")    # "Wissam – AI This Week", the trained professional clone
     o.setdefault("model", "eleven_v4")                  # the model that voice is fine-tuned on
-    o.setdefault("stagger_minutes", 60)
+    o.setdefault("stagger_minutes", 0)
     return o
 
 
@@ -331,7 +332,8 @@ def write(ar: ArDraft, d, en_week: str, cfg: dict[str, Any], now: datetime, root
     (folder / "breaking.yaml").write_text(yaml.safe_dump({
         "title": ar.title.strip(), "end_text": END_TEXT, "question": ar.question.strip(),
         "linkedin": ar.linkedin.strip(), "drafted": "automatically", "lang": "ar", "twin_of": en_week,
-        # no spoken outro yet: the English one is in English (assets/brand/shorts_outro_breaking_en.wav)
+        # the spoken outro in the trained voice (founder 2026-12-06), once the founder has heard and kept it
+        **({"outro": OUTRO_AR} if (ROOT / OUTRO_AR).exists() else {}),
     }, sort_keys=False, allow_unicode=True), encoding="utf-8")
     (folder / "shorts.yaml").write_text(yaml.safe_dump({"hooks": {ar.title.strip(): ar.hook.strip()}},
                                                        allow_unicode=True), encoding="utf-8")

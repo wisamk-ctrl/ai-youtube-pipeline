@@ -119,7 +119,9 @@ def test_run_writes_the_arabic_twin_beside_the_english_short(tmp_path, monkeypat
     speech = yaml.safe_load((ar / "speech.yaml").read_text())
     assert speech == {"provider": "elevenlabs", "eleven_voice_id": "NW5vltLJuZAumbrfVOUh", "eleven_model": "eleven_v4"}
     meta = yaml.safe_load((ar / "breaking.yaml").read_text(encoding="utf-8"))
-    assert meta["lang"] == "ar" and meta["twin_of"] == week and "outro" not in meta and meta["question"].endswith("؟")
+    assert meta["lang"] == "ar" and meta["twin_of"] == week and meta["question"].endswith("؟")
+    # the Arabic spoken outro (founder 2026-12-06) is used only once its recording is kept in assets/brand
+    assert ("outro" in meta) == (ROOT / "assets/brand/shorts_outro_breaking_ar.wav").exists()
     assert json.loads((ar / "plan.json").read_text())["language"] == "ar"
     # MSA captions, one per spoken line
     assert breaking_ar.caption_lines(ar) == CAPTIONS and breaking_ar.caption_fault(script, ar) is None
@@ -150,7 +152,7 @@ def test_the_twin_is_on_in_the_settings_with_the_trained_voice_inside_the_credit
     s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     t = s["breaking"]["arabic_twin"]
     assert t["enabled"] and t["voice_id"] == "NW5vltLJuZAumbrfVOUh" and t["model"] == "eleven_v4"
-    assert t["stagger_minutes"] == 60
+    assert t["stagger_minutes"] == 0     # founder 2026-12-06: same time, or as soon as approved
     e = s["video"]["elevenlabs"]
     assert e["max_chars_per_run"] == 5000 and e["daily_cap"] == 20000
     tags = s["social"]["hashtags_ar"]
@@ -256,7 +258,7 @@ def _queue(tmp_path, en_approved: bool, en_due: str):
     return q, ar
 
 
-def test_post_on_the_arabic_twin_queues_it_an_hour_after_the_english(tmp_path, monkeypatch):
+def test_post_on_the_arabic_twin_queues_it_as_soon_as_approved_after_the_english(tmp_path, monkeypatch):
     from pipeline.publish import playlists
     from scripts import breaking_post
     monkeypatch.setattr(playlists, "latest_episode_url", lambda *a, **k: "")
@@ -264,7 +266,8 @@ def test_post_on_the_arabic_twin_queues_it_an_hour_after_the_english(tmp_path, m
     q, ar = _queue(tmp_path, True, "2026-12-06T13:00:00Z")
     assert breaking_post.approve(ar, queue=q, root=tmp_path, now=now) == 1
     e = json.loads(q.read_text(encoding="utf-8"))[1]
-    assert e["approved"] and e["due"] == "2026-12-06T14:00:00Z" and e["after"] == "2026-12-06-brk-x-en#1"
+    # founder 2026-12-06: no stagger, it goes out as soon as it is approved, still never before the English one
+    assert e["approved"] and e["due"] == "2026-12-06T13:10:00Z" and e["after"] == "2026-12-06-brk-x-en#1"
     assert e["captions"]["tiktok"].startswith("المزيد عن هذا الخبر")
     li = e["captions"]["linkedin"]
     assert li.startswith("ستة انقطاعات") and "بموافقتي" in li and "#الذكاء_الاصطناعي" in li and "#AI" in li

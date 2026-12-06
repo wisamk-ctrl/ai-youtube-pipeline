@@ -1,7 +1,7 @@
 """The founder's OK for a breaking Short: approve its social queue entry, due now, with its LinkedIn post.
 
 An Arabic twin (`<id>-ar`, founder 2026-12-06) is approved the same way, by its own `post <id>-ar`, but it is due
-`breaking.arabic_twin.stagger_minutes` (60) after its English Short and never before it: the entry names the English
+`breaking.arabic_twin.stagger_minutes` (0: as soon as approved, founder 2026-12-06) after its English Short and never before it: the entry names the English
 one in `after`, and social.post_due holds it until that one is approved and its time plus the stagger has come.
 
 Usage: python scripts/breaking_post.py <week>   (after `social.py plan <week>`)"""

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       text:
-        description: "Text file in the repo"
+        description: "Text file in the repo (eleven_test: a folder of .txt lines, default lab/eleven_test)"
         default: lab/ar_mix_w45_part1.txt
       mode:
         description: "compare (HeyGen against ElevenLabs on one text) or eleven_test (the trained ElevenLabs voice on lab/eleven_test/*.txt, two models)"
@@ -34,7 +34,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           if [ "${{ inputs.mode }}" = eleven_test ]; then
-            python scripts/eleven_voice_test.py lab/eleven_test out/lab/compare "${{ inputs.voice_id }}"
+            d=lab/eleven_test; if [ -d "${{ inputs.text }}" ]; then d="${{ inputs.text }}"; fi   # a folder of lines to read (2026-12-06)
+            python scripts/eleven_voice_test.py "$d" out/lab/compare "${{ inputs.voice_id }}"
           else
             python scripts/voice_compare.py "${{ inputs.text }}" out/lab/compare
           fi

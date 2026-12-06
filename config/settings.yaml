@@ -762,7 +762,7 @@ breaking:                     # breaking-news Shorts drafted from the news watch
     enabled: true             # translated from the checked English draft; spoken Ammani, on-screen text and captions MSA
     voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", the trained ElevenLabs voice (inside elevenlabs.max_chars_per_run / daily_cap)
     model: eleven_v4          # the model that voice is fine-tuned on
-    stagger_minutes: 60       # posted this long after the English Short, never before it; never on its own: `post <id>-ar` after listening
+    stagger_minutes: 0        # founder 2026-12-06: same time as the English Short, or as soon as it is approved; never on its own: `post <id>-ar` after listening
 
 explainer:                    # explainer Shorts drafted from the approved ranking (pipeline/explainer.py; founder 2026-11-23)
   enabled: true
