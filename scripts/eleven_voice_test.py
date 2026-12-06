@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 
 EL = "https://api.elevenlabs.io/v1"
-MODELS = ("eleven_v4", "eleven_v4_hq")   # the models the trained voice is fine-tuned on (2026-12-05: multilingual_v2 still training)
+MODELS = ("eleven_v4",)   # the models the trained voice is fine-tuned on (2026-12-05: multilingual_v2 still training)
 
 
 def own_voices(key: str) -> list[dict]:

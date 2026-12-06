@@ -223,8 +223,11 @@ def number_size(figure: str, w: int, h: int) -> float:
 
 def number_html(figure: str, label: str, w: int, h: int, theme: Theme | None = None) -> str:
     t = theme or HOUSE
+    # Arabic letters reach below the line (the tail of ي and ن): at line-height 1 the gold fill, clipped to the text
+    # box, cut them off (founder 2026-12-06: «سنتين» cut at the bottom)
+    lh = "1.35" if re.search(r"[\u0600-\u06FF]", figure) else "1.0"
     css = f""".n{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.03:.0f}px}}
-#fig{{font:800 {number_size(figure, w, h):.0f}px/1.0 {t.display};white-space:nowrap;letter-spacing:-.04em;{t.foil_text};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
+#fig{{font:800 {number_size(figure, w, h):.0f}px/{lh} {t.display};white-space:nowrap;letter-spacing:-.04em;{t.foil_text};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
 .l{{font:500 {h * 0.05:.0f}px/1.3 {t.body};max-width:{w * 0.72:.0f}px;text-align:start;color:{t.soft};
 border-top:{h * 0.006:.0f}px solid {t.rule};padding-top:{h * 0.03:.0f}px}}"""
     lab = f'<div class="l" dir="auto">{html.escape(label)}</div>' if label.strip() else ""
