@@ -1130,3 +1130,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   script: read as text, the colloquial spelling looks full of mistakes. The voice stays Ammani. To build: an MSA
   caption text per Arabic script, timed by the voice's own word timings; until then, the MSA track is written and
   uploaded by hand after publishing (YouTube lets a caption track be replaced at any time).
+
+## 2026-12-06 — Instagram Reels went out without the AI label
+- **Fault:** Instagram Reels were posted through Composio with no AI label, on the belief that Composio had no field for it. The caption's disclosure line was the only label. From 2 Dec 2026, Instagram stops recommending realistic AI content without the label, so every twin Reel was exposed.
+- **Fix:** both Instagram routes now send `is_ai_generated` on the Reel container. Meta's Graph API has carried this flag since June 2026, per developer reports; Meta's own reference page was not checked. Facebook Page Reels already sent it.
+  - If the API refuses the flag, the Reel still posts, and the post record says `ai_label: refused: …`.
+  - Through Composio the record says `requested`, because Composio may drop a field it does not list. That is not proof the label landed. The direct route (`INSTAGRAM_TOKEN`) is the one that proves it.
+- **Check:** open the next Reel in the Instagram app and look for the "AI info" label.
+- **Also:** set-thumbnail, msa-captions and eleven-voice-delete were missing from the health watch list, and `msa_captions.py` lacked the repo-root path line. Two tests on `main` were red because of these. Both are fixed.

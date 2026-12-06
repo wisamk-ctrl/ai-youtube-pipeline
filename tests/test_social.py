@@ -96,6 +96,22 @@ def test_instagram_reel_waits_for_the_container_then_publishes():
     assert ig.post_reel("https://x/v.mp4", "caption") == "M1"
     media = next(kw for m, u, kw in http.calls if u.endswith("/17841/media"))
     assert media["data"]["media_type"] == "REELS" and media["data"]["video_url"] == "https://x/v.mp4"
+    assert media["data"]["is_ai_generated"] == "true" and ig.ai_label == "set"   # Instagram AI label, 2 Dec 2026 rule
+
+
+def test_instagram_reel_still_posts_when_the_ai_label_is_refused():
+    class Refuses(FakeHttp):
+        def post(self, url, data=None, **kw):
+            if url.endswith("/17841/media") and "is_ai_generated" in (data or {}):
+                self.calls.append(("POST", url, {"data": data}))
+                raise RuntimeError("Instagram: (#100) Invalid parameter is_ai_generated")
+            return super().post(url, data=data, **kw)
+    http = Refuses({("GET", "/me"): {"user_id": "17841"}, ("POST", "/17841/media_publish"): {"id": "M1"},
+                    ("POST", "/17841/media"): {"id": "C1"}, ("GET", "/C1"): {"status_code": "FINISHED"}})
+    ig = social.Instagram("tok", http=http, sleep=lambda s: None)
+    assert ig.post_reel("https://x/v.mp4", "caption") == "M1"
+    assert ig.ai_label.startswith("refused:")
+    assert "is_ai_generated" not in [kw for m, u, kw in http.calls if u.endswith("/17841/media")][-1]["data"]
 
 
 def test_instagram_container_error_is_raised():
@@ -396,11 +412,11 @@ def _call(http, n):
 def test_composio_instagram_reel_makes_the_container_publishes_and_returns_the_permalink():
     cp, http = _composio(_done({"id": "c1"}), _done({"id": "m1"}), _done({"id": "m1", "permalink": "https://instagram.com/reel/X"}))
     res = cp.post("instagram", "Caption #AI", video_url="https://example.com/a.mp4")
-    assert res == {"media_id": "m1", "url": "https://instagram.com/reel/X", "via": "composio"}
+    assert res == {"media_id": "m1", "url": "https://instagram.com/reel/X", "via": "composio", "ai_label": "requested"}
     slug, args, kw = _call(http, 0)
     assert slug == "INSTAGRAM_POST_IG_USER_MEDIA" and kw["headers"]["x-api-key"] == "key" and kw["json"]["user_id"] == "me-1"
     assert args == {"ig_user_id": "me", "video_url": "https://example.com/a.mp4", "caption": "Caption #AI",
-                    "media_type": "REELS", "share_to_feed": True}
+                    "media_type": "REELS", "share_to_feed": True, "is_ai_generated": True}
     slug, args, _ = _call(http, 1)
     assert slug == "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH" and args["creation_id"] == "c1" and args["max_wait_seconds"] == 300
 

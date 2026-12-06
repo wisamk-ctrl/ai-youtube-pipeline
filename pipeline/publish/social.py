@@ -236,16 +236,31 @@ class Instagram:
         it, publish. Returns the media id. `cover_url`: a public JPEG for the Reel's cover; if Instagram refuses
         it the Reel goes out without (the container is not yet a post), and `self.cover` says which."""
         uid = self.user_id()
-        base = dict(media_type="REELS", video_url=video_url, caption=text, share_to_feed="true")
+        base = dict(media_type="REELS", video_url=video_url, caption=text, share_to_feed="true",
+                    is_ai_generated="true")
         self.cover = "set" if cover_url else "no cover"
+        self.ai_label = "set"
+
+        def create(**extra) -> str:
+            try:
+                return str(self._post(f"{uid}/media", **base, **extra)["id"])
+            except RuntimeError as exc:
+                if "is_ai_generated" not in str(exc):
+                    raise
+                # 2026-12-06: Instagram stops recommending unlabelled realistic AI from 2 Dec 2026. If the API
+                # refuses the flag the Reel still goes out, and the post record says the label is missing.
+                self.ai_label = f"refused: {exc}"[:200]
+                log.warning("Instagram AI label refused, posting without it: %s", exc)
+                base.pop("is_ai_generated", None)
+                return str(self._post(f"{uid}/media", **base, **extra)["id"])
         try:
-            cid = self._post(f"{uid}/media", **base, **({"cover_url": cover_url} if cover_url else {}))["id"]
+            cid = create(**({"cover_url": cover_url} if cover_url else {}))
         except RuntimeError as exc:
             if not cover_url:
                 raise
             self.cover = f"refused: {exc}"[:200]
             log.warning("Instagram cover refused, posting without it: %s", exc)
-            cid = self._post(f"{uid}/media", **base)["id"]
+            cid = create()
         waited = 0
         while True:
             st = self._get(str(cid), fields="status_code,status").get("status_code")
@@ -609,17 +624,29 @@ class Composio:
         """A Reel from a public video URL, or (Facebook) a post with a link. `cover_url` (Instagram): a public
         JPEG; refused, the Reel still goes out, since the container is not yet a post."""
         if service == "instagram":
-            base = dict(ig_user_id="me", video_url=video_url, caption=text, media_type="REELS", share_to_feed=True)
-            cover = "set"
+            base = dict(ig_user_id="me", video_url=video_url, caption=text, media_type="REELS", share_to_feed=True,
+                        is_ai_generated=True)
+            cover, ai_label = "set", "requested"   # Composio may drop a field it does not list; not proof
+
+            def create(**extra) -> str:
+                nonlocal ai_label
+                try:
+                    return str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", **base, **extra)["id"])
+                except RuntimeError as exc:
+                    if "is_ai_generated" not in str(exc):
+                        raise
+                    ai_label = f"refused: {exc}"[:200]
+                    log.warning("Instagram AI label refused through Composio, posting without it: %s", exc)
+                    base.pop("is_ai_generated", None)
+                    return str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", **base, **extra)["id"])
             try:
-                cid = str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", **base,
-                                    **({"cover_url": cover_url} if cover_url else {}))["id"])
+                cid = create(**({"cover_url": cover_url} if cover_url else {}))
             except RuntimeError as exc:
                 if not cover_url:
                     raise
                 cover = f"refused: {exc}"[:200]
                 log.warning("Instagram cover refused through Composio, posting without it: %s", exc)
-                cid = str(self._run("INSTAGRAM_POST_IG_USER_MEDIA", **base)["id"])
+                cid = create()
             mid = str(self._sent("instagram", cid, "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH", ig_user_id="me",
                                  creation_id=cid, max_wait_seconds=300)["id"])
             try:
@@ -627,7 +654,8 @@ class Composio:
             except Exception as exc:  # noqa: BLE001 — it is posted; the address is a nicety
                 log.info("Instagram permalink not read: %s", exc)
                 url = ""
-            return {"media_id": mid, "url": url, "via": "composio", **({"cover": cover} if cover_url else {})}
+            return {"media_id": mid, "url": url, "via": "composio", "ai_label": ai_label,
+                    **({"cover": cover} if cover_url else {})}
         page = self.page_id()
         if video_url:
             d = self._sent("facebook", "", "FACEBOOK_PUBLISH_PAGE_REEL", page_id=page, file_url=video_url,
@@ -745,7 +773,7 @@ def instagram_poster(cfg: dict[str, Any]):
 
     def post(e: dict[str, Any], _local: Path) -> dict[str, Any]:
         mid = ig.post_reel(e["url"], e["captions"]["instagram"], cover_url=e.get("cover_jpg_url", ""))
-        return {"media_id": mid, **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
+        return {"media_id": mid, "ai_label": ig.ai_label, **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
     return post
 
 
