@@ -19,6 +19,7 @@ from pipeline.explainer_episode import load_items  # noqa: E402
 from pipeline.post.charts import load_charts  # noqa: E402
 from pipeline.post.visual_assets import NEVER  # noqa: E402
 from pipeline.script_format import extract_shots, is_directed  # noqa: E402
+from pipeline.language import week_language  # noqa: E402
 from pipeline.scripting.director import check, wrong_language  # noqa: E402
 
 
@@ -29,7 +30,7 @@ def main(week: str, directed_path: str) -> int:
     items = load_items(rev) if (rev / "items.json").exists() else []
     charts = load_charts(rev / "charts.yaml") if (rev / "charts.yaml").exists() else {}
     problems = check(original, directed, items, charts)
-    problems += wrong_language(directed, {"language": "en"})
+    problems += wrong_language(directed, {"language": week_language(week)})   # an Arabic folder shows Arabic cards
     shots = extract_shots(directed)
     for s in shots:
         if s.kind == "stock":

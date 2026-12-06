@@ -94,3 +94,15 @@ def test_rescore_scores_the_script_without_rewriting_it(tmp_path, monkeypatch):
     assert (tmp_path / "script.md").read_text() == text
     crit = json.loads((tmp_path / "critique.json").read_text())
     assert (crit["minimum"], crit["before_edits_minimum"], out["critic_min"]) == (9, 7, 9)
+
+
+def test_an_arabic_explainer_folder_may_show_arabic_cards():
+    """2026-12-06, the Arabic evergreen pilot: scripts/check_directed.py took every folder for English and failed
+    the Arabic cards. The language now comes from the folder name, as everywhere else."""
+    from pipeline.language import week_language
+    from pipeline.scripting.director import wrong_language
+    card = "[Visual: title نص بالمية من الإنترنت]\nبس العربي نص بالمية.\n"
+    assert wrong_language(card, {"language": week_language("2026-s2e01-arabic-ai-models")}) == []
+    assert wrong_language(card, {"language": week_language("2026-s2e01-arabic-ai-models-en")})
+    import scripts.check_directed as cd
+    assert "week_language(week)" in open(cd.__file__, encoding="utf-8").read()
