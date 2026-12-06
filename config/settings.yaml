@@ -548,7 +548,7 @@ publish:
   # Shown under the chapters in every English description. Facts from the founder's CV (July 2026).
   # The Welcome line in every episode (founder 2026-11-20: "introduce me on every video"); added by
   # script_format.ensure_host_intro when the script only says the first name.
-  host_intro_ar: "معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا."
+  host_intro_ar: "معكم وسام كِشِّك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا."
   host_intro_en: "I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa."
   host_bio_en: >-
     Wissam Kishek has spent 25 years in enterprise software across the Middle East, Turkey and
