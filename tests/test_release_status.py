@@ -178,3 +178,4 @@ def test_a_sample_made_for_a_company_is_never_approved_for_posting(tmp_path):
     q.write_text(json.dumps([{"week": week, "captions": {"linkedin": "old", "tiktok": ""}}]), encoding="utf-8")
     assert breaking_post.approve(week, queue=q, root=tmp_path) == 0
     assert "approved" not in json.loads(q.read_text(encoding="utf-8"))[0]
+

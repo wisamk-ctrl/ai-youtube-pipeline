@@ -257,6 +257,10 @@ def run_publish(out_dir: Path, cfg: dict[str, Any], yt=None) -> str:
         from pipeline.google_auth import client  # lazy
         yt = client("youtube")
     publish_at = next_publish_time(cfg)
+    if plan.get("release_at"):   # reviewed/<week>/meta.yaml: this episode's own release time (founder 2026-12-06:
+        # the Arabic edition an hour after the English one); an ISO time, e.g. 2026-12-06T14:00:00Z
+        publish_at = datetime.fromisoformat(str(plan["release_at"]).replace("Z", "+00:00")).astimezone(timezone.utc)
+        log.info("Release time from meta.yaml: %s", publish_at.isoformat())
     if str(plan.get("release", "")).lower() == "now":   # reviewed/<week>/meta.yaml: the founder's go-ahead to publish now
         cfg["publish"]["privacy"] = "public"
         publish_at = datetime.now(timezone.utc)
