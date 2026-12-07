@@ -386,6 +386,17 @@ class LinkedIn:
         r = self.http.get(f"{LI}/v2/userinfo", headers={"Authorization": f"Bearer {self.token}"}, timeout=30)
         return f"urn:li:person:{_ok(r, 'LinkedIn')['sub']}"
 
+    def edit_text(self, post: str, text: str) -> None:
+        """Replace a published post's text (Posts API partial update: only `commentary` changes, the video and its
+        title stay). Founder 2026-12-07: the Arabic W49 post had gone out with the English text."""
+        from urllib.parse import quote
+        urn = post.rsplit("/", 1)[-1]   # a feed address or the bare URN
+        r = self.http.post(f"{LI}/rest/posts/{quote(urn, safe='')}", timeout=60,
+                           headers=self._h({"X-RestLi-Method": "PARTIAL_UPDATE", "Content-Type": "application/json"}),
+                           json={"patch": {"$set": {"commentary": text[:3000]}}})
+        if r.status_code not in (200, 204):
+            raise RuntimeError(f"LinkedIn edit {urn}: HTTP {r.status_code} {r.text[:300]}")
+
     def post_video(self, path: Path, text: str, title: str, wait_s: int = 600, cover: Path | None = None) -> dict[str, Any]:
         """`cover`: an image sent as the video's thumbnail before the upload is finished (LinkedIn's Videos API).
         A refused cover never stops the post; the answer's `cover` says how it went."""
