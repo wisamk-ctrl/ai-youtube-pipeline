@@ -768,8 +768,10 @@ def phase_announce(cfg: dict, out: Path, video_id: str = "") -> list[str]:
     if not video_id:
         sys.exit("phase announce: no YouTube video id (pass it as video_url)")
     link = f"https://youtu.be/{video_id}"
-    text = str(plan.get("linkedin_post_en", "")).replace("{url}", link).strip()
-    title, light = plan.get("episode_title_en", "AI This Week"), out / "linkedin_episode.mp4"
+    from pipeline.language import week_language
+    lang = week_language(out.name)   # the Arabic edition is announced in Arabic, title included (founder 2026-12-07)
+    text, title = an.post_text(plan, lang, link), an.post_title(plan, lang, cfg)
+    light = out / "linkedin_episode.mp4"
 
     def lighter() -> Path:   # LinkedIn takes up to 500 MB, so a lighter 1080p copy is made (Facebook gets the same)
         if not light.exists():
@@ -921,7 +923,9 @@ def main() -> None:
             # The publish render: everything the release needs is asked for now, not after the video is public.
             from pipeline.publish.announce import text_fault
             plan_f = out / "plan.json"
-            why = text_fault(json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}, bool(_breaking(out)))
+            from pipeline.language import week_language
+            why = text_fault(json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}, bool(_breaking(out)),
+                             week_language(out.name))
             if why:
                 sys.exit(f"phase assemble: {why}. Nothing was voiced or rendered.")
         if os.environ.get("FINAL_4K") and cfg.get("post", {}).get("size_test", True):

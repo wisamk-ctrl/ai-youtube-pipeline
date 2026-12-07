@@ -1175,3 +1175,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - The founder says "chatbot(s)" and "model(s)" in English: `config/pronunciation_heygen_ar.yaml`.
 - Whisper cannot judge a sound fault (qaf in «حقّه»/«يلقط», «بيكسّرها», how a teen number sounds): it writes what it
   understood. Those need the founder's ear, with jump buttons to each note.
+
+## 2026-12-07 — W49 Arabic: the LinkedIn/Facebook post went out in English
+- **Fault:** `phase_announce` always read `linkedin_post_en` and `episode_title_en`, so the Arabic edition was posted
+  with English text, an English video title and English hashtags.
+- **Fix:** the announcement now follows the week's language (`pipeline/publish/announce.py` `post_key`, `post_text`,
+  `post_title`): Arabic weeks need `linkedin_post_ar` in `reviewed/<week>/meta.yaml`, all Arabic, hashtags included,
+  and take `episode_title_ar` as the title. There is no fallback to the English text; the publish render is refused
+  without it (`text_fault`). Founder: the English edition has its own post, so the Arabic one is Arabic only.
