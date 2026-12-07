@@ -31,7 +31,7 @@ def test_one_failure_is_reported_and_does_not_stop_the_other_channel():
 def test_missing_text_is_a_problem_not_a_quiet_skip():
     calls = []
     done, problems = an.announce("  ", {}, {"linkedin": lambda: calls.append("li")})
-    assert calls == [] and done == {} and "linkedin_post_en" in problems[0] and "linkedin" in problems[0]
+    assert calls == [] and done == {} and "linkedin_post_ar" in problems[0] and "linkedin" in problems[0]
     assert an.announce("", {"linkedin": "x"}, {"linkedin": boom}) == ({"linkedin": "x"}, [])   # nothing left to post
 
 
@@ -80,3 +80,15 @@ def test_a_publish_render_is_refused_without_announcement_text():
     assert "linkedin_post_en" in an.text_fault({"linkedin_post_en": "  "})
     assert an.text_fault({"linkedin_post_en": "New episode: {url}"}) == ""
     assert an.text_fault({}, breaking=True) == ""          # a breaking Short is posted by its own flow
+
+
+def test_the_arabic_edition_is_announced_in_arabic_only():
+    """Founder 2026-12-07: the Arabic W49 post went out with the English text and English title."""
+    plan = {"linkedin_post_en": "New episode: {url}", "linkedin_post_ar": "حلقة جديدة: {url}",
+            "episode_title_en": "UAE trains 80,000", "episode_title_ar": "الإمارات تدرّب 80 ألف"}
+    assert an.post_text(plan, "ar", "L") == "حلقة جديدة: L" and an.post_title(plan, "ar") == "الإمارات تدرّب 80 ألف"
+    assert an.post_text(plan, "en", "L") == "New episode: L" and an.post_title(plan, "en") == "UAE trains 80,000"
+    only_en = {"linkedin_post_en": "x {url}", "episode_title_en": "x"}
+    assert an.post_text(only_en, "ar") == "" and an.post_title(only_en, "ar") == "أسبوع الذكاء الاصطناعي"
+    assert "linkedin_post_ar" in an.text_fault(only_en, lang="ar")
+    assert an.text_fault({"linkedin_post_ar": "حلقة: {url}"}, lang="ar") == ""

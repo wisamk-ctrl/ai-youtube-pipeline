@@ -16,7 +16,8 @@ def announce(text: str, done: dict[str, str], posters: dict[str, Callable[[], st
     """Post on every channel in `posters` not yet in `done`. Returns the updated record and what did not go out."""
     done, todo = dict(done), [c for c in posters if not done.get(c)]
     if todo and not text.strip():
-        return done, [f"no announcement text (plan.json → linkedin_post_en is empty): nothing posted to {', '.join(todo)}"]
+        return done, [f"no announcement text (plan.json → linkedin_post_en / linkedin_post_ar is empty): "
+                      f"nothing posted to {', '.join(todo)}"]
     problems = []
     for channel in todo:
         try:
@@ -36,10 +37,31 @@ def save(path: Path, week: str, done: dict[str, str]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def text_fault(plan: dict, breaking: bool = False) -> str:
+SHOW_NAME = {"ar": "أسبوع الذكاء الاصطناعي", "en": "AI This Week"}
+
+
+def post_key(lang: str) -> str:
+    """The meta.yaml key holding the announcement in the episode's own language (founder 2026-12-07: the Arabic
+    edition's LinkedIn post went out with the English text and title; the Arabic one is all Arabic, title included,
+    since the English edition has its own post). No fallback to the other language."""
+    return "linkedin_post_ar" if lang == "ar" else "linkedin_post_en"
+
+
+def post_text(plan: dict, lang: str, link: str = "") -> str:
+    return str(plan.get(post_key(lang)) or "").replace("{url}", link).strip()
+
+
+def post_title(plan: dict, lang: str, cfg: dict | None = None) -> str:
+    """The video title shown on the LinkedIn/Facebook post: the episode's title in its own language."""
+    show = (cfg or {}).get("publish", {}).get(f"show_name_{lang}") if lang == "ar" else None
+    return str(plan.get(f"episode_title_{lang}") or show or SHOW_NAME.get(lang, SHOW_NAME["en"])).strip()
+
+
+def text_fault(plan: dict, breaking: bool = False, lang: str = "en") -> str:
     """"" when the episode has its announcement text; else what to do about it. Asked before the publish render
     (2026-11-30: W48-en went public with no text, and the LinkedIn and Facebook step failed only afterwards)."""
-    if breaking or str(plan.get("linkedin_post_en") or "").strip():
+    key = post_key(lang)
+    if breaking or str(plan.get(key) or "").strip():
         return ""
-    return ("no announcement text for LinkedIn and Facebook: add `linkedin_post_en` (with {url} where the link goes) "
+    return (f"no announcement text for LinkedIn and Facebook: add `{key}` (with {{url}} where the link goes) "
             "to reviewed/<week>/meta.yaml, or set publish.require_announcement: false to publish without one")
