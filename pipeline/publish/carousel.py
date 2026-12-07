@@ -68,6 +68,13 @@ def slide_text(data: dict[str, Any]) -> str:
     return "\n".join(str(p) for p in parts)
 
 
+def twin_script(week_dir: Path) -> str:
+    """The English twin's spoken script for an Arabic week (same facts and sources): the Arabic script says its
+    figures in words («تمانين ألف»), the slides show them in digits (80,000)."""
+    twin = week_dir.parent / f"{week_dir.name}-en" / "script.md"
+    return spoken_text(twin.read_text(encoding="utf-8")) if not week_dir.name.endswith("-en") and twin.exists() else ""
+
+
 def unsupported(data: dict[str, Any], script: str) -> list[str]:
     """Figures on the slides or in the post that the script does not contain."""
     return sorted(figures(slide_text(data)) - figures(script))
@@ -88,6 +95,7 @@ def write(week_dir: Path, cfg: dict[str, Any], lang: str, client=None) -> dict[s
     """carousel.json in the week's folder from its script.md; returns it, with `unsupported` figures listed."""
     import anthropic
     script = spoken_text((week_dir / "script.md").read_text(encoding="utf-8"))
+    check = script + "\n" + twin_script(week_dir)
     client = client or anthropic.Anthropic(max_retries=4)
     model = cfg.get("carousel", {}).get("model") or cfg["scripting"]["model"]
     system = SYSTEM.format(n=MAX_STORIES, lang=_LANG.get(lang, _LANG["en"]))
@@ -97,7 +105,7 @@ def write(week_dir: Path, cfg: dict[str, Any], lang: str, client=None) -> dict[s
         resp = client.messages.create(model=model, max_tokens=3000, system=system, messages=msgs)
         answer = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
         data = _json(answer)
-        bad = unsupported(data, script)
+        bad = unsupported(data, check)
         if not bad:
             break
         msgs += [{"role": "assistant", "content": answer},
@@ -152,7 +160,7 @@ body{{background:{t.ground};color:#FFFFFF}}
 .tag{{position:absolute;top:64px;{'right' if rtl else 'left'}:96px;font:700 30px/1 {t.display};color:#FFFFFF}}
 .tag b{{color:{t.accent}}}
 .count{{position:absolute;top:70px;{'left' if rtl else 'right'}:96px;font:500 24px/1 {t.mono};letter-spacing:.2em;
-  color:{t.quiet}}}
+  color:{t.quiet};direction:ltr;unicode-bidi:embed}}
 h1{{font:800 84px/1.12 {t.display};color:#FFFFFF}}
 h2{{font:800 62px/1.15 {t.display};color:#FFFFFF}}
 .bar{{width:160px;height:8px;background:{t.bar}}}
