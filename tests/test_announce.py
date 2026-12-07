@@ -92,3 +92,32 @@ def test_the_arabic_edition_is_announced_in_arabic_only():
     assert an.post_text(only_en, "ar") == "" and an.post_title(only_en, "ar") == "أسبوع الذكاء الاصطناعي"
     assert "linkedin_post_ar" in an.text_fault(only_en, lang="ar")
     assert an.text_fault({"linkedin_post_ar": "حلقة: {url}"}, lang="ar") == ""
+
+
+def test_a_live_post_is_rewritten_in_its_own_language(tmp_path):
+    import json as _j
+    from scripts.edit_announcement import plan_edit
+    from pipeline.publish.social import LinkedIn
+    (tmp_path / "reviewed" / "2026-W49").mkdir(parents=True)
+    (tmp_path / "reviewed" / "2026-W49" / "meta.yaml").write_text(
+        "linkedin_post_en: 'English {url}'\nlinkedin_post_ar: 'عربي {url}'\n", encoding="utf-8")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "releases.json").write_text(_j.dumps([{"week": "2026-W49", "video_id": "VID"}]))
+    (tmp_path / "data" / "announced.json").write_text(_j.dumps(
+        {"2026-W49": {"linkedin": "https://www.linkedin.com/feed/update/urn:li:ugcPost:1"}}))
+    post, text = plan_edit("2026-W49", tmp_path)
+    assert text == "عربي https://youtu.be/VID" and post.endswith("urn:li:ugcPost:1")
+
+    sent = {}
+
+    class R:
+        status_code, text = 204, ""
+
+    class H:
+        def post(self, url, **kw):
+            sent.update(url=url, **kw)
+            return R()
+    LinkedIn("t", http=H()).edit_text(post, text)
+    assert sent["url"].endswith("/rest/posts/urn%3Ali%3AugcPost%3A1")
+    assert sent["headers"]["X-RestLi-Method"] == "PARTIAL_UPDATE"
+    assert sent["json"] == {"patch": {"$set": {"commentary": text}}}
