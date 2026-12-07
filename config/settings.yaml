@@ -783,6 +783,7 @@ health:
     news-watch: 8             # every two hours
     social: 6                 # hourly
     release: 6                # every 20 minutes
+    community-poll: 192       # Thursdays (founder 2026-12-07)
     channel: 6                # hourly
     inbox: 50                 # daily
     weekly-roundup: 200       # Fridays

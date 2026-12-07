@@ -146,3 +146,10 @@ happened, why it matters, what it means for the Gulf; then a closing page with t
    PDF to the run. Edit the JSON if a line needs changing.
 2. Actions → **carousel** → same week, action **post**: renders the PDF from the JSON and posts it, once per week.
 Arabic pages are right to left, in MSA (text on screen), with Arabic hashtags only.
+
+## The YouTube community poll kit (founder 2026-12-07)
+YouTube gives apps no way to post on the Community tab, so every Thursday 09:31 Gulf the `community-poll` workflow
+opens an issue "Community poll: <date>" with the question (English and Arabic), four options from the week's biggest
+AI stories in the news watch (most outlets first; the biggest regional story keeps a seat), a source for each, and
+the steps to post it from the YouTube app. Reword or swap any option before posting. Actions → community-poll →
+Run workflow (dry run) prints it without opening an issue.
