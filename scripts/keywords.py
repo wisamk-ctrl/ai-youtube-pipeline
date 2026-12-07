@@ -2,6 +2,8 @@
 
     python scripts/keywords.py <week> [--dir <folder>] [--dry-run]
 
+    python scripts/keywords.py --terms "phrase one; phrase two"   any phrases: term | score | suggestions
+
 `--dir`: the week's folder with plan.json (default reviewed/<week>, else output/<week>): the weekly run passes
 output/<week> right after the script is written (founder 2026-12-07: on every new episode).
 """
@@ -19,7 +21,22 @@ sys.path.insert(0, str(ROOT))
 from pipeline.publish import keywords  # noqa: E402
 
 
+def terms_mode(terms: list[str], cfg: dict) -> None:
+    """Any phrases, not an episode: each with every suggestion YouTube gives (to learn how people word a search)."""
+    regions = (cfg.get("keywords") or {}).get("regions") or ["AE", "SA"]
+    for t in terms:
+        per = {g: keywords.suggest(t, keywords.language(t), g) for g in regions}
+        low = t.lower()
+        n = sum(1 for v in per.values() for x in v if x.lower() == low or x.lower().startswith(low + " "))
+        alls = list(dict.fromkeys(x for v in per.values() for x in v))
+        print(f"{t} | {n} | {'; '.join(alls[:8]) if alls else 'NO ANSWER'}")
+
+
 def main() -> None:
+    if sys.argv[1] == "--terms":
+        cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+        terms_mode([t.strip() for t in " ".join(sys.argv[2:]).split(";") if t.strip()], cfg)
+        return
     week = sys.argv[1]
     cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     if "--dir" in sys.argv:
