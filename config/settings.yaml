@@ -456,6 +456,7 @@ video:
     look_name: Professional in blue shirt         # as HeyGen's look picker shows it (paste-pack instructions)
     voice_id: 4c810d9c9906445f81dfd4f7d32259e0    # Jordanian voice clone, second recording
     # voice_id_ar_pro: fd0655d1bbc14e56ba30498302a45b0a   # HeyGen PROFESSIONAL Arabic clone, trained 2026-12-07 on the 29 Ammani recordings (69 min) from the ElevenLabs professional voice; switch voice_id to it only after the founder hears it
+    # voice_id_ar_instant2: 2a6c3b66de6c4862ae16503abfd6da39   # instant Arabic clone from the names/numbers/tones recordings (2026-12-07); founder preferred it to the professional one; on trial in Gulf 1
     voice_name: video1496943888                   # as HeyGen's voice picker shows it
     # English version (week folders ending in -en, phase translate): the founder's English clone.
     # pipeline/language.py swaps it in for voice_id on -en weeks (paste pack, API render, voice pack).
