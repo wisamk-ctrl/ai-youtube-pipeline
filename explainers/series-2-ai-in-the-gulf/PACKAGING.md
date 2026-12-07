@@ -9,15 +9,17 @@ by `pipeline/publish/description.py` from these values plus:
 
 ## Titles, thumbnail words, hashtags
 
+Titles re-checked against YouTube search on 2026-12-07: see `explainers/TITLES_2026-12-07.md`.
+
 | # | Title (under 60 characters) | Thumbnail words | Hashtags |
 |---|---|---|---|
 | 1 | Arabic AI Models Explained: Jais, Falcon, ALLaM, Fanar | HALF A PERCENT | #ArabicAI #UAE #SaudiArabia #Qatar |
-| 2 | Who Runs AI in the UAE? G42, MGX and MBZUAI Explained | WHO RUNS UAE AI? | #UAE #AbuDhabi #AI #G42 |
-| 3 | What Is HUMAIN? Saudi Arabia's AI Build-Out Explained | 600,000 VS 35,000 | #SaudiArabia #HUMAIN #AI #Vision2030 |
+| 2 | G42, MGX and MBZUAI Explained: Who Runs AI in the UAE? | WHO RUNS UAE AI? | #UAE #AbuDhabi #AI #G42 |
+| 3 | HUMAIN AI Explained: Saudi Arabia's AI Build-Out | 600,000 VS 35,000 | #SaudiArabia #HUMAIN #AI #Vision2030 |
 | 4 | What Is Sovereign AI? Why the Gulf Wants Its Own | 270-DAY DEADLINE | #SovereignAI #UAE #SaudiArabia #AI |
-| 5 | What Is a Gigawatt of AI? Gulf Data Centres Explained | 5 GIGAWATTS | #DataCentres #UAE #SaudiArabia #AI |
-| 6 | AI Rules in the Gulf: UAE, Saudi and Qatar Laws Explained | ONE TOOL, THREE LAWS | #UAE #SaudiArabia #DataProtection #AI |
-| 7 | AI Beyond UAE & Saudi: Qatar, Egypt, Türkiye and More | THE OTHER AI BETS | #Qatar #Egypt #Turkiye #AI |
+| 5 | AI Data Centers Explained: The Gulf's Gigawatt Build-Out | 5 GIGAWATTS | #DataCentres #UAE #SaudiArabia #AI |
+| 6 | AI Regulation in the Gulf: UAE, Saudi and Qatar Explained | ONE TOOL, THREE LAWS | #UAE #SaudiArabia #DataProtection #AI |
+| 7 | AI in the Middle East: Qatar, Egypt, Türkiye and Beyond | THE OTHER AI BETS | #Qatar #Egypt #Turkiye #AI |
 
 The council's alternative titles:
 - **Episode 2:** "G42 Explained: Who Owns It, Who Runs It, What It Builds"

@@ -2,7 +2,7 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: Who Runs AI in the UAE? G42, MGX and MBZUAI Explained
+episode_title_en: "G42, MGX and MBZUAI Explained: Who Runs AI in the UAE?"
 cold_open_hook_en: 'Three institutions sit at the centre of the UAE''s AI plans: a council, a company and an investment
   firm. This episode maps who sets the rules, who holds the money, who builds, and how the US partnership fits.'
 thumbnail_text_en: WHO RUNS UAE AI?
