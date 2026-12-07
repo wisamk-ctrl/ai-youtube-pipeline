@@ -1167,3 +1167,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   it").** After every voicelisten run, play the file in the app's browser pane: a local page with the new and the
   old version and jump buttons to each changed spot, served from a local server that supports seeking (byte
   ranges). Never hand over only a download link.
+
+## 2026-12-07: Gulf 1 HeyGen v2, founder's line notes
+- Numbers were the main fault: years in digits and digits inside English names were read badly. Now
+  `tts.said_numbers` (in `arabic_said`) says years in Ammani words and numbers in English names in English
+  ("Jais three", "K two", "Leap twenty-five"); no digit reaches the HeyGen Arabic voice. Tested in tests/test_tts.py.
+- The founder says "chatbot(s)" and "model(s)" in English: `config/pronunciation_heygen_ar.yaml`.
+- Whisper cannot judge a sound fault (qaf in «حقّه»/«يلقط», «بيكسّرها», how a teen number sounds): it writes what it
+  understood. Those need the founder's ear, with jump buttons to each note.
