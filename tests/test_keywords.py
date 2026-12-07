@@ -1,0 +1,46 @@
+"""The episode's keyword list (founder 2026-12-07)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pipeline.publish import keywords as k  # noqa: E402
+
+PLAN = {"tags": ["الإمارات", "كلود", "UAE", "AI agents"], "episode_title_en": "The UAE's Plan for AI Agents",
+        "episode_title_ar": "خطة الإمارات", "segments": [
+            {"headline_en": "Frontier AI moves on-premises", "headline_ar": "الذكاء الاصطناعي المتقدّم بيدخل عندك"},
+            {"headline_en": "Nvidia under oath", "headline_ar": "خطة الإمارات: تمانين ألف موظف ووكلاء أذكياء جدد اليوم"}]}
+
+SUGGEST = {"UAE": ["uae ai", "uae news"], "AI agents": ["ai agents explained"], "Nvidia": ["nvidia stock"],
+           "الإمارات": ["الإمارات اليوم"], "الذكاء الاصطناعي": ["الذكاء الاصطناعي 2026", "الذكاء الاصطناعي شرح"],
+           "ذكاء اصطناعي": ["ذكاء اصطناعي مجاني"]}
+
+
+def fake(term, lang, region):
+    return SUGGEST.get(term, ["something else"])
+
+
+def test_seeds_are_the_episodes_terms_per_language_without_sentences():
+    s = k.seeds(PLAN)
+    assert s["en"][:2] == ["UAE", "AI agents"] and "Nvidia" in s["en"] and "The UAE" not in s["en"]
+    assert "كلود" in s["ar"] and "الذكاء الاصطناعي" in s["ar"]
+    assert not any(len(t.split()) > 4 for t in s["ar"])          # a whole headline is not a search
+
+
+def test_a_term_is_searched_only_when_a_suggestion_starts_with_it():
+    res = k.check({"en": ["UAE", "Nvidia oath"]}, ["AE", "SA"], fake, pause=0)
+    uae, oath = res["en"]
+    assert uae["searched"] and uae["interest"] == 4 and uae["regions"] == ["AE", "SA"]
+    assert not oath["searched"] and oath["answered"]
+
+
+def test_the_report_gives_tags_hashtags_spelling_and_a_title_check():
+    res = k.check(k.seeds(PLAN), ["AE"], fake, pause=0)
+    text = k.report(res, PLAN, "2026-W49")
+    assert "**UAE**" in text and "carries UAE" in text and "#الذكاء_الاصطناعي" in text
+    assert "«الذكاء الاصطناعي» 2 vs «ذكاء اصطناعي» 1 → use «الذكاء الاصطناعي»" in text
+
+
+def test_no_answer_is_said_not_guessed():
+    res = k.check({"en": ["UAE"]}, ["AE"], lambda *a: [], pause=0)
+    assert "did not answer" in k.report(res, PLAN, "2026-W49")
