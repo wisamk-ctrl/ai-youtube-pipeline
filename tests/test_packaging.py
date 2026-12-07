@@ -19,7 +19,7 @@ from pipeline.script_format import Cue, spoken_text, spoken_words, unbraced  # n
 
 CFG = {"scripting": {"words_per_minute": 130, "channel_name": "أسبوع الذكاء الاصطناعي"},
        "publish": {"privacy": "unlisted", "publish_weekday": 6, "publish_hour_utc": 6, "tags": ["AI"],
-                   "hashtags": ["#AI"]},
+                   "hashtags": ["#الذكاء_الاصطناعي"]},
        "post": {}, "visuals": {}}
 
 
@@ -71,7 +71,7 @@ def test_description_has_hook_chapters_sources_credits_disclaimer():
     assert "00:00 الافتتاحية\n00:30 نموذج جديد\n01:15 وكلاء\n02:30 الختام" in text
     assert "- Mistral bLarge/b: https://mistral.ai/news/x" in text and "<" not in text and ">" not in text
     assert "Pixabay (Ann، Bo)" in text
-    assert "ليس نصيحة استثمارية" in text and "بموافقة وسام" in text and text.rstrip().endswith("#AI")
+    assert "ليس نصيحة استثمارية" in text and "بموافقة وسام" in text and text.rstrip().endswith("#الذكاء_الاصطناعي")
 
 
 def test_description_without_valid_chapters_lists_headlines():
@@ -82,7 +82,7 @@ def test_description_without_valid_chapters_lists_headlines():
 def test_description_trims_sources_not_disclaimer():
     many = [{"title": "t" * 200, "url": f"https://reuters.com/{k}"} for k in range(60)]
     text = desc.build_description({"segments": []}, many, CFG)
-    assert len(text) <= 5000 and "ليس نصيحة استثمارية" in text and "#AI" in text
+    assert len(text) <= 5000 and "ليس نصيحة استثمارية" in text and "#الذكاء_الاصطناعي" in text
 
 
 def test_sources_prefer_cited_and_tier_ab(tmp_path):
@@ -347,9 +347,10 @@ def test_a_short_that_asks_shows_its_question_on_the_end_card():
 def test_a_weeks_own_hashtags_and_tags_come_first():
     """Founder 2026-11-29: #UAE and #AIAgent on the Mira episode, from reviewed/<week>/meta.yaml."""
     from pipeline.publish import youtube_upload
-    cfg = {**CFG, "publish": {**CFG.get("publish", {}), "hashtags": ["#AI", "#UAE"], "tags": ["AI"]}}
-    text = desc.build_description({"segments": [], "hashtags": ["#UAE", "#AIAgent"]}, [], cfg)
-    assert text.splitlines()[-1].startswith("#UAE #AIAgent #AI") and text.count("#UAE") == 1
+    cfg = {**CFG, "publish": {**CFG.get("publish", {}), "hashtags": ["#الذكاء_الاصطناعي", "#الإمارات"], "tags": ["AI"]}}
+    text = desc.build_description({"segments": [], "hashtags": ["#الإمارات", "#وكلاء_الذكاء_الاصطناعي", "#UAE"]}, [], cfg)
+    # founder 2026-12-07: Arabic tags only on the Arabic edition, 3 at most (YouTube shows 3)
+    assert text.splitlines()[-1] == "#الإمارات #وكلاء_الذكاء_الاصطناعي #الذكاء_الاصطناعي" and "#UAE" not in text
     from datetime import datetime, timezone
     body = youtube_upload.video_body({"episode_title_ar": "عنوان", "tags": ["UAE", "AI agent"]}, text, cfg,
                                      datetime(2026, 11, 29, 13, tzinfo=timezone.utc))

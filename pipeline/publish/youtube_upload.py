@@ -191,7 +191,8 @@ def short_description(short: dict[str, Any], episode_id: str, cfg: dict[str, Any
     en = lang == "en"
     lines = [desc.clean(short["title"]), "", f"{'Full episode' if en else 'الحلقة الكاملة'}: {link}", "",
              desc.DISCLOSURE_EN if en else desc.DISCLOSURE_AR, "",
-             " ".join(dict.fromkeys(["#Shorts", *(extra or []), *cfg["publish"].get("hashtags_en" if en else "hashtags", [])]))]
+             " ".join(["#Shorts", *desc.hashtag_set([*(extra or []), *cfg["publish"].get("hashtags_en" if en else "hashtags", [])],
+                                             "en" if en else "ar", cfg.get("social", {}).get("hashtag_limits", {}).get("youtube", 3))])]
     return "\n".join(lines)[: desc.DESC_LIMIT]
 
 

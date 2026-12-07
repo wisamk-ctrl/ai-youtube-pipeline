@@ -146,15 +146,18 @@ def photo_credits(credits: list[dict[str, Any]] | None, lang: str) -> str:
         ", via Wikimedia Commons" if lang == "en" else "، عبر ويكيميديا كومنز")
 
 
+# Platform caps (research 2026-12-07): Instagram and TikTok take at most 5 hashtags, YouTube shows 3,
+# 1-3 is the advice for LinkedIn and Facebook. config social.hashtag_limits overrides.
+HASHTAG_LIMITS = {"youtube": 3, "instagram": 5, "tiktok": 5, "facebook": 3, "linkedin": 3}
+
+
 def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str,
             credits: list[dict[str, Any]] | None = None, extra: list[str] | None = None) -> str:
     """`extra`: the week's own hashtags (reviewed/<week>/meta.yaml), placed first (founder 2026-11-29)."""
     from pipeline.publish import description as desc
     s = cfg.get("social", {})
     tags = s.get(f"hashtags_{lang}") or cfg["publish"].get("hashtags_en" if lang == "en" else "hashtags", [])
-    tags = list(dict.fromkeys([*(extra or []), *tags]))
-    if platform == "youtube":
-        tags = ["#Shorts", *tags]
+    tags = [*(extra or []), *tags]
     more = s.get(f"more_{lang}", "Full episode on YouTube: link in bio" if lang == "en" else "الحلقة الكاملة على يوتيوب")
     if platform in ("linkedin", "youtube", "facebook") and s.get("channel_url"):   # these show links: give the real one
         more = (f"Full episode: {s['channel_url']}" if lang == "en" else f"الحلقة الكاملة: {s['channel_url']}")
@@ -163,8 +166,12 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
         if ep:
             more = (f"Latest full episode: {ep}\nChannel: {s['channel_url']}" if lang == "en"
                     else f"آخر حلقة كاملة: {ep}\nالقناة: {s['channel_url']}")
-    if platform == "linkedin":   # broad, high-reach tags (founder 2026-11-18)
-        tags = list(dict.fromkeys([*(extra or []), *s.get(f"linkedin_hashtags_{lang}", tags)]))[:10]
+    if platform == "linkedin":   # its own short list (founder 2026-11-18; 3 tags from 2026-12-07)
+        tags = [*(extra or []), *s.get(f"linkedin_hashtags_{lang}", tags)]
+    limits = {**HASHTAG_LIMITS, **(s.get("hashtag_limits") or {})}
+    tags = desc.hashtag_set([t for t in tags if t != "#Shorts"], lang, limits.get(platform))
+    if platform == "youtube":
+        tags = ["#Shorts", *tags]
     if platform in ("linkedin", "youtube", "facebook"):   # these show links (founder 2026-11-28: not WhatsApp)
         more += follow_line(s, lang)
     if platform == "youtube" and cfg.get("publish", {}).get("partnerships_email"):

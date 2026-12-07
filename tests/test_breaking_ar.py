@@ -156,7 +156,7 @@ def test_the_twin_is_on_in_the_settings_with_the_trained_voice_inside_the_credit
     e = s["video"]["elevenlabs"]
     assert e["max_chars_per_run"] == 5000 and e["daily_cap"] == 20000
     tags = s["social"]["hashtags_ar"]
-    assert any(t.startswith("#ال") for t in tags) and "#AI" in tags      # Arabic and English hashtags
+    assert tags and all(any("\u0600" <= c <= "\u06FF" for c in t) for t in tags)   # Arabic only (founder 2026-12-07)
 
 
 def test_the_style_guide_reaches_the_translator():
@@ -270,7 +270,7 @@ def test_post_on_the_arabic_twin_queues_it_as_soon_as_approved_after_the_english
     assert e["approved"] and e["due"] == "2026-12-06T13:10:00Z" and e["after"] == "2026-12-06-brk-x-en#1"
     assert e["captions"]["tiktok"].startswith("المزيد عن هذا الخبر")
     li = e["captions"]["linkedin"]
-    assert li.startswith("ستة انقطاعات") and "بموافقتي" in li and "#الذكاء_الاصطناعي" in li and "#AI" in li
+    assert li.startswith("ستة انقطاعات") and "بموافقتي" in li and "#الذكاء_الاصطناعي" in li and "#AI" not in li
     # approved late: it goes out now, still after the English one
     late = datetime(2026, 12, 6, 18, 0, tzinfo=timezone.utc)
     q, ar = _queue(tmp_path / "late", True, "2026-12-06T13:00:00Z")
@@ -295,11 +295,13 @@ def test_the_arabic_twin_waits_for_the_english_short(tmp_path):
     assert sent == ["x-ar#1"]
 
 
-def test_arabic_captions_carry_arabic_and_english_hashtags():
+def test_arabic_captions_carry_arabic_hashtags_only():
+    """Founder 2026-12-07 (was Arabic and English, 2026-12-06): the Arabic edition is all Arabic."""
     from pipeline.publish import social
     cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     text = social.caption({"title": "ستة انقطاعات", "question": "هل تثق شركتك بمزوّد واحد؟"}, cfg, "ar", "instagram")
-    assert "#الذكاء_الاصطناعي" in text and "#AI" in text and "شاركونا" in text
+    assert "#الذكاء_الاصطناعي" in text and "#AI" not in text and "شاركونا" in text
+    assert text.count("#") <= 5                                   # Instagram takes 5
 
 
 def test_the_twin_shares_the_english_shorts_photos():

@@ -697,7 +697,8 @@ publish:
   publish_weekday: 6          # 0=Mon … 6=Sun
   publish_hour_utc: 13        # 13:00 UTC = 17:00 Gulf on Sunday (founder 2026-11-17, confirmed 2026-11-24 after weighing 07:00 and 15:00)
   tags: [الذكاء الاصطناعي, أخبار التقنية, AI, ChatGPT, OpenAI, Claude, Gemini, شركات, الإمارات, السعودية]
-  hashtags: ["#الذكاء_الاصطناعي", "#أخبار_التقنية", "#AI"]
+  hashtags: ["#الذكاء_الاصطناعي", "#أخبار_التقنية", "#تقنية"]   # Arabic only on the Arabic edition (founder 2026-12-07)
+  hashtag_limit: 3            # YouTube shows the first 3 above the title; the week's own (meta.yaml) come first
   tags_en: [AI, AI news, artificial intelligence, OpenAI, Claude, Gemini, NVIDIA, AI agents, Middle East, UAE, Saudi Arabia, enterprise AI]
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence"]
   caption_track: true         # upload the script-exact Arabic SRT (needs the youtube.force-ssl scope on the token)
@@ -713,7 +714,10 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
     Instagram: https://www.instagram.com/aithisweekme
     TikTok: https://www.tiktok.com/@aithisweek
   linkedin_version: "202610"  # LinkedIn API version (YYYYMM); each is supported about a year, then bump it (202510 retired by 2026-11-18)
-  linkedin_hashtags_en: ["#AI", "#ArtificialIntelligence", "#GenerativeAI", "#Technology", "#Innovation", "#FutureOfWork", "#Leadership", "#DigitalTransformation", "#TechNews", "#GCC"]   # broad reach (founder 2026-11-18)
+  linkedin_hashtags_en: ["#AI", "#EnterpriseAI", "#GCC"]   # 2026-12-07: LinkedIn shows no hashtag rankings any more; 3 at the end is the common advice
+  # Per-platform caps (2026-12-07 research): Instagram and TikTok take at most 5 (more are ignored), YouTube shows 3,
+  # LinkedIn and Facebook 1-3 is the advice. The week's own tags (reviewed/<week>/meta.yaml `hashtags`) fill first.
+  hashtag_limits: {youtube: 3, instagram: 5, tiktok: 5, facebook: 3, linkedin: 3}
   days: [0, 2, 4]             # Monday, Wednesday, Friday after the episode
   hour_utc: 15                # 19:00 Gulf
   require_approval: true      # a week's clips wait for `social` approve <week> (the founder's OK)
@@ -724,9 +728,9 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   instagram_api_version: v23.0
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped
-  hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#GenerativeAI", "#Technology", "#Innovation", "#FutureOfWork", "#ChatGPT", "#MiddleEast"]   # broad reach (founder 2026-11-18)
-  hashtags_ar: ["#الذكاء_الاصطناعي", "#أخبار_الذكاء_الاصطناعي", "#أخبار_التقنية", "#التقنية", "#الخليج", "#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#MiddleEast"]   # Arabic posts carry Arabic and English tags (founder 2026-12-06)
-  linkedin_hashtags_ar: ["#الذكاء_الاصطناعي", "#التحول_الرقمي", "#الخليج", "#AI", "#ArtificialIntelligence", "#GenerativeAI", "#Technology", "#DigitalTransformation", "#GCC"]
+  hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#UAE"]   # 2026-12-07: capped per platform (hashtag_limits)
+  hashtags_ar: ["#الذكاء_الاصطناعي", "#ذكاء_اصطناعي", "#تقنية", "#الإمارات", "#السعودية"]   # founder 2026-12-07: Arabic posts carry Arabic tags only (was Arabic + English, 2026-12-06); volumes unverified, check in TikTok Creative Center
+  linkedin_hashtags_ar: ["#الذكاء_الاصطناعي", "#التحول_الرقمي", "#الخليج"]
 
 inbox:                        # the daily comment inbox (pipeline/publish/inbox.py, workflow `inbox`)
   model: claude-opus-5-5      # sorts the day's comments and drafts replies, one call a day
