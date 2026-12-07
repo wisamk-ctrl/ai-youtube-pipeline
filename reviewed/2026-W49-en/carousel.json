@@ -1,0 +1,34 @@
+{
+ "lang": "en",
+ "cover": "Who controls the AI? Three stories",
+ "close": "Who runs your AI, and who sees the data?",
+ "post": "Three stories this week, one question: who controls the AI?\n\nThe UAE is training more than 80,000 federal employees to work with AI agents.\nClaude can now run inside customers' own data centres.\nNvidia is tracking its chips, and its chief told the Senate some are being smuggled.\n\nWhere does your AI run today, and who else can see the data?",
+ "stories": [
+  {
+   "headline": "The UAE's 80,000-person agent plan",
+   "number": "80,000",
+   "number_label": "federal employees to get agentic AI skills",
+   "what": "The UAE launched partnerships with technology companies to train federal staff in five tiers, and adopted FedAI, a sovereign AI platform.",
+   "why": "The goal: 50 per cent of government operations and services on AI agents within two years, with training alongside the platform.",
+   "gulf": "Suppliers to the federal government may need systems that work with agents. \"Sovereign\" puts data location on the table."
+  },
+  {
+   "headline": "Frontier AI moves on-premises",
+   "number": "",
+   "number_label": "",
+   "what": "AWS and Anthropic say Claude can now run inside customers' own data centres through AWS AI Factories. OpenAI says its models are coming too.",
+   "why": "Regulated organisations get a third option: a frontier model at home, with the vendor running the hardware.",
+   "gulf": "No Gulf customer is named yet, but where data must sit is a live question across Gulf banking and government."
+  },
+  {
+   "headline": "Nvidia starts tracking its chips",
+   "number": "100,000",
+   "number_label": "chips already on Nvidia's tracking software",
+   "what": "AI clouds outside the US that rent Nvidia chips must now run its tracking software. Jensen Huang told the Senate some chips are being smuggled.",
+   "why": "Tracking, and questions about who uses the chips, are becoming part of doing business with Nvidia.",
+   "gulf": "The rule comes from the chip maker, not a law, and it applies to cloud providers outside the United States."
+  }
+ ],
+ "unsupported": [],
+ "drafted": "by hand from the approved script (API credit out, 2026-12-07)"
+}

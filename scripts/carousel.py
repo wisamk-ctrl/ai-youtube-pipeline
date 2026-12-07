@@ -1,6 +1,7 @@
 """The weekly LinkedIn carousel (pipeline/publish/carousel.py), in two steps (founder 2026-12-07):
 
     python scripts/carousel.py draft <week> [out.pdf]   write reviewed/<week>/carousel.json and the PDF to check
+    python scripts/carousel.py render <week> [out.pdf]  only render the PDF from carousel.json (no model, no post)
     python scripts/carousel.py post <week> [out.pdf]    render the PDF from carousel.json and post it on LinkedIn
 
 The draft's text can be edited in carousel.json before posting. A week's carousel posts once
