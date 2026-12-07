@@ -1,5 +1,5 @@
 {
- "next": 9,
+ "next": 10,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -127,6 +127,27 @@
    "n": 8,
    "seen": "2026-12-05",
    "status": "answered"
+  },
+  "youtube:Ugyj6RZbCDPHPD1qo0V4AaABAg": {
+   "platform": "youtube",
+   "id": "Ugyj6RZbCDPHPD1qo0V4AaABAg",
+   "post": "UKQ4Lp-nZPc",
+   "author": "@edwardkishek8192",
+   "text": "كلام واضح ومنطقي يعطيك الف عافية كمل والى الامام❤",
+   "at": "2026-12-06T15:41:26Z",
+   "likes": 2,
+   "answered": false,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=UKQ4Lp-nZPc&lc=Ugyj6RZbCDPHPD1qo0V4AaABAg",
+   "on": "خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي",
+   "n": 9,
+   "seen": "2026-12-07",
+   "status": "unsorted",
+   "kind": "other",
+   "important": true,
+   "theme": "none",
+   "note": "",
+   "draft": ""
   }
  },
  "themes": {}
