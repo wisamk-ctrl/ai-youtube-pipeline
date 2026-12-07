@@ -250,7 +250,7 @@ def test_linkedin_uploads_in_parts_waits_for_processing_then_posts(tmp_path):
     assert post["author"] == "urn:li:person:abc" and post["content"]["media"]["id"] == "urn:li:video:V"
 
 
-def test_linkedin_caption_links_the_channel_and_caps_tags_at_ten(tmp_path, monkeypatch):
+def test_linkedin_caption_links_the_channel_and_caps_tags_per_platform(tmp_path, monkeypatch):
     from pipeline.publish import playlists
     monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: "")
     cfg = {"publish": {"hashtags_en": [f"#T{i}" for i in range(12)]},
@@ -260,7 +260,7 @@ def test_linkedin_caption_links_the_channel_and_caps_tags_at_ten(tmp_path, monke
     social.plan_week(week(tmp_path, 1), cfg, q, lambda f: f, datetime(2026, 11, 15, tzinfo=timezone.utc))
     li, tt = q[0]["captions"]["linkedin"], q[0]["captions"]["tiktok"]
     assert "Full episode: https://www.youtube.com/@AIThisWeekME" in li and "link in bio" in tt
-    assert li.count("#") == 10 and "linkedin" in q[0]["posts"]   # broad tags, capped (founder 2026-11-18)
+    assert li.count("#") == 3 and tt.count("#") == 5 and "linkedin" in q[0]["posts"]   # caps (research 2026-12-07)
 
 
 def test_tiktok_sends_a_file_under_the_single_chunk_limit_whole(tmp_path, monkeypatch):

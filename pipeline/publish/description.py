@@ -264,9 +264,23 @@ def build_description(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: 
     tags = p.get("hashtags_en", ["#AI"]) if en else p.get("hashtags", [])
     # The week's own hashtags first (reviewed/<week>/meta.yaml "hashtags"): YouTube shows the first three above the
     # title (founder 2026-11-29: #UAE and #AIAgent on the Mira episode).
-    tags = list(dict.fromkeys([*(plan.get("hashtags") or []), *tags]))
+    tags = hashtag_set([*(plan.get("hashtags") or []), *tags], "en" if en else "ar",
+                       p.get("hashtag_limit", 3))
     tail += [DISCLOSURE_EN if en else DISCLOSURE_AR, "", " ".join(tags)]
     return clean(_fit(head, src, tail))
+
+
+_ARABIC = re.compile(r"[\u0600-\u06FF]")
+
+
+def hashtag_set(tags: list[str], lang: str, limit: int | None = None) -> list[str]:
+    """The hashtags a post carries, in order, once each. An Arabic post carries Arabic tags only (founder 2026-12-07:
+    the Arabic edition is all Arabic; the English edition has its own posts). `limit`: the platform's cap
+    (Instagram and TikTok take 5, more are ignored; YouTube shows 3; config social.hashtag_limits)."""
+    out = [t for t in dict.fromkeys(str(t).strip() for t in tags) if t]
+    if lang == "ar":
+        out = [t for t in out if _ARABIC.search(t)]
+    return out[:limit] if limit else out
 
 
 def localizations(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: dict[str, Any],

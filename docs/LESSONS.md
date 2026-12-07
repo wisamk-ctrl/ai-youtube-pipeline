@@ -1190,3 +1190,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - An instant clone from one 7.5-min file of the names, numbers and tones recordings (2a6c3b66…), boost 1.0, was the
   founder's pick ("sounds and reads much better"). Gulf 1 uses it via speech.yaml `voice_id`; settings.yaml notes both.
 - Recordings reach HeyGen with `pvc-samples.yml` (mode upload-pro); they never touch the repo.
+
+## 2026-12-07 — hashtags: platform caps and Arabic-only Arabic posts
+- **Fault:** every Short carried 10+ hashtags, but Instagram (since Dec 2025) and TikTok (since mid-2025) use at most 5
+  and ignore the rest; LinkedIn got 10 although it no longer ranks or lets anyone follow hashtags. Arabic posts carried
+  English tags although the English edition has its own posts.
+- **Fix:** `description.hashtag_set` and `social.HASHTAG_LIMITS` (YouTube 3, Instagram 5, TikTok 5, Facebook 3,
+  LinkedIn 3; `social.hashtag_limits` overrides). The week's own tags come first; an Arabic post keeps Arabic tags only.
+  No reliable volume data exists for the Arabic tags: check them in TikTok Creative Center (regions AE, SA).
