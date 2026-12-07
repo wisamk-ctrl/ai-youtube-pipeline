@@ -256,6 +256,14 @@ jobs:
                     (paste ? `<details><summary>HeyGen paste pack (copy scene by scene)</summary>\n\n${paste}\n</details>\n\n` : '') +
                     `<details><summary>script.md</summary>\n\n\`\`\`\n${script}\n\`\`\`\n</details>\n\n${ranking}\n\n${radar}\n\n${cov}\n\n${srcs}\n\nDecide from here: comment \`/promote <name> --track models --group gulf --ar <الاسم>\` or \`/ignore <name>\`.`),
             });
+      - name: Keyword list on the review issue
+        # Founder 2026-12-07: every new episode gets its keyword list (YouTube search suggestions, UAE and Saudi
+        # Arabia) while the title and tags can still change. Never fails the run.
+        if: success() && inputs.phase != 'ingest' && env.STAGE != 'ranking'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/keywords.py "$WEEK_ID" --dir "$WEEK_DIR"
       - name: Describe the failure
         # run_pipeline.py's top-level handler writes output/<week>/error.txt; with the log's tail it
         # becomes the job output the alert quotes (random heredoc delimiter: the text is untrusted).
@@ -506,6 +514,13 @@ jobs:
           path: output/
           overwrite: true
           retention-days: ${{ inputs.test_run && 7 || 90 }}     # 90: the maximum for a public repo
+      - name: Keyword list for the English edition
+        # Founder 2026-12-07: the English edition gets its own list as soon as it exists. Never fails the run.
+        if: success() && inputs.phase == 'translate'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/keywords.py "${{ inputs.week }}-en" --dir "output/${{ inputs.week }}-en"
       - name: Render timings
         if: always() && hashFiles(format('output/{0}/timings.json', inputs.week)) != ''
         run: |

@@ -159,3 +159,5 @@ Actions → **keywords** → week. It checks the episode's own terms (tags, stor
 against YouTube's search suggestions in the UAE and Saudi Arabia, then comments on the week's Review issue: which terms
 people search, which Arabic spelling wins, whether the title carries a searched term, and suggested tags and hashtags
 to copy into `reviewed/<week>/meta.yaml`. Suggestions show what is searched, not how much: YouTube publishes no volumes.
+It runs on its own for every new episode: on the Arabic week right after the script (weekly run), and on the English
+edition right after `translate`. The workflow stays for re-running a week by hand.
