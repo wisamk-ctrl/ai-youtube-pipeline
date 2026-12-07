@@ -137,3 +137,12 @@ account each saved sign-in reaches.
    `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET` (Instagram → API setup).
 5. Run the `connect` workflow with `links`, open each link from the "Connect accounts" issue, then run
    `connect` with `facebook` / `instagram` and the address the browser landed on. `check` confirms both.
+
+## The weekly LinkedIn carousel (founder 2026-12-07)
+A PDF document post on the founder's profile with the episode's main stories (cover, one page per story: what
+happened, why it matters, what it means for the Gulf; then a closing page with the link and the AI-twin note).
+1. Actions → **carousel** → week (`2026-W49-en` English, `2026-W49` Arabic), action **draft**. It writes
+   `reviewed/<week>/carousel.json` from the approved script (every figure must be in the script) and attaches the
+   PDF to the run. Edit the JSON if a line needs changing.
+2. Actions → **carousel** → same week, action **post**: renders the PDF from the JSON and posts it, once per week.
+Arabic pages are right to left, in MSA (text on screen), with Arabic hashtags only.
