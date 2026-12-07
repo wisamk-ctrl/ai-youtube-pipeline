@@ -1,0 +1,92 @@
+"""The weekly LinkedIn carousel (founder 2026-12-07)."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from pipeline.publish import carousel  # noqa: E402
+
+SCRIPT = "The UAE is training 80,000 federal employees. The goal: 50 per cent within two years."
+
+
+class FakeClient:
+    def __init__(self, answers):
+        self.answers, self.calls = list(answers), []
+
+        class M:
+            def create(inner, **kw):
+                self.calls.append(kw)
+                text = self.answers.pop(0)
+
+                class B:
+                    type = "text"
+
+                b = B()
+                b.text = text
+
+                class R:
+                    content = [b]
+                return R()
+        self.messages = M()
+
+
+def _answer(number):
+    return json.dumps({"cover": "UAE bets on agents", "close": "Watch it", "post": "Three stories. Which matters?",
+                       "stories": [{"headline": "Agent plan", "number": number, "number_label": "employees",
+                                    "what": "Training staff.", "why": "Half of operations.", "gulf": "A pace setter."}]})
+
+
+def test_a_figure_not_in_the_script_is_sent_back_once(tmp_path):
+    (tmp_path / "script.md").write_text(SCRIPT, encoding="utf-8")
+    client = FakeClient([_answer("90,000"), _answer("80,000")])
+    data = carousel.write(tmp_path, {"scripting": {"model": "m"}}, "en", client)
+    assert data["unsupported"] == [] and data["stories"][0]["number"] == "80,000" and len(client.calls) == 2
+    assert "90000" in client.calls[1]["messages"][-1]["content"]
+    assert json.loads((tmp_path / "carousel.json").read_text(encoding="utf-8"))["lang"] == "en"
+
+
+def test_arabic_digits_count_as_the_script_figures():
+    assert carousel.figures("٨٠٬٠٠٠ موظف") == {"80000"}
+
+
+def test_the_arabic_carousel_runs_right_to_left_and_the_english_one_does_not():
+    data = json.loads(_answer("80,000"))
+    ar, en = carousel.render_html(data, "ar", "https://youtu.be/x"), carousel.render_html(data, "en")
+    assert 'dir="rtl"' in ar and "أسبوع الذكاء الاصطناعي" in ar and "https://youtu.be/x" in ar
+    assert 'dir="ltr"' in en and en.count('class="page') == 3          # cover, one story, close
+
+
+def test_a_document_post_uploads_waits_and_posts():
+    from pipeline.publish.social import LinkedIn
+    seen = []
+
+    class R:
+        def __init__(self, code=200, body=None, headers=None):
+            self.status_code, self._b, self.headers, self.text = code, body or {}, headers or {}, ""
+
+        def json(self):
+            return self._b
+
+    class H:
+        def get(self, url, **kw):
+            seen.append(("get", url))
+            return R(body={"sub": "abc"} if "userinfo" in url else {"status": "AVAILABLE"})
+
+        def post(self, url, **kw):
+            seen.append(("post", url, kw.get("json")))
+            if "initializeUpload" in url:
+                return R(body={"value": {"uploadUrl": "https://up", "document": "urn:li:document:D"}})
+            return R(201, headers={"x-restli-id": "urn:li:share:1"})
+
+        def put(self, url, **kw):
+            seen.append(("put", url))
+            return R(201)
+
+    import tempfile
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        res = LinkedIn("t", http=H(), sleep=lambda s: None).post_document(Path(f.name), "text", "Title")
+    post = [s for s in seen if s[0] == "post" and s[1].endswith("/rest/posts")][0][2]
+    assert post["content"]["media"] == {"title": "Title", "id": "urn:li:document:D"}
+    assert res["url"].endswith("urn:li:share:1") and ("put", "https://up") in seen

@@ -393,6 +393,35 @@ class LinkedIn:
         r = self.http.get(f"{LI}/v2/userinfo", headers={"Authorization": f"Bearer {self.token}"}, timeout=30)
         return f"urn:li:person:{_ok(r, 'LinkedIn')['sub']}"
 
+    def post_document(self, path: Path, text: str, title: str, wait_s: int = 300) -> dict[str, Any]:
+        """A document post (a PDF carousel): Documents API upload, then the Posts API (founder 2026-12-07)."""
+        from urllib.parse import quote
+        owner = self.author()
+        init = _ok(self.http.post(f"{LI}/rest/documents?action=initializeUpload", timeout=60, headers=self._h(),
+                                  json={"initializeUploadRequest": {"owner": owner}}), "LinkedIn")["value"]
+        r = self.http.put(init["uploadUrl"], data=path.read_bytes(), timeout=300,
+                          headers={"Authorization": f"Bearer {self.token}", "Content-Type": "application/octet-stream"})
+        if r.status_code not in (200, 201):
+            raise RuntimeError(f"LinkedIn document upload: HTTP {r.status_code}")
+        waited = 0
+        while True:   # the post must wait until LinkedIn has processed the document
+            st = _ok(self.http.get(f"{LI}/rest/documents/{quote(init['document'], safe='')}", timeout=30,
+                                   headers=self._h()), "LinkedIn").get("status")
+            if st == "AVAILABLE":
+                break
+            if st == "PROCESSING_FAILED" or waited >= wait_s:
+                raise RuntimeError(f"LinkedIn document {init['document']}: {st} after {waited} s")
+            self.sleep(5)
+            waited += 5
+        r = self.http.post(f"{LI}/rest/posts", timeout=60, headers=self._h(), json={
+            "author": owner, "commentary": text[:3000], "visibility": "PUBLIC",
+            "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+            "content": {"media": {"title": title[:200], "id": init["document"]}},
+            "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False})
+        _ok(r, "LinkedIn post")
+        post = r.headers.get("x-restli-id") or r.headers.get("X-RestLi-Id") or ""
+        return {"post": post, "url": f"https://www.linkedin.com/feed/update/{post}" if post else ""}
+
     def edit_text(self, post: str, text: str) -> None:
         """Replace a published post's text (Posts API partial update: only `commentary` changes, the video and its
         title stay). Founder 2026-12-07: the Arabic W49 post had gone out with the English text."""
