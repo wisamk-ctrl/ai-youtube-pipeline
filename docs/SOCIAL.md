@@ -161,3 +161,16 @@ people search, which Arabic spelling wins, whether the title carries a searched 
 to copy into `reviewed/<week>/meta.yaml`. Suggestions show what is searched, not how much: YouTube publishes no volumes.
 It runs on its own for every new episode: on the Arabic week right after the script (weekly run), and on the English
 edition right after `translate`. The workflow stays for re-running a week by hand.
+
+## Instagram trial Reels: looked at, not built (2026-12-07)
+The strategy lists trial Reels (shown to non-followers first) to test hooks and English against Arabic. Meta added
+them to the publishing API on 3 December 2025: an optional `trial_params` object with `graduation_strategy`
+(`MANUAL` or `SS_PERFORMANCE`) on the Reel's media container, for professional accounts Instagram has enabled
+([Meta changelog](https://developers.facebook.com/docs/instagram-platform/changelog)). Not built yet, for three reasons:
+- Our Reels go out through Composio, and it is not known whether its Instagram tool passes `trial_params` on.
+- It cannot be tested without posting a real Reel, and the breaking Shorts post on their own: an untested field on
+  that path could stop them.
+- The account is small, so nearly every view already comes from non-followers; a trial tells us little until there
+  are followers to compare against.
+To build it later: a `social.instagram_trial` setting (off by default) passed to `Instagram.post_reel` and
+`Composio.post`, tried first on one approved weekly clip with the founder watching.
