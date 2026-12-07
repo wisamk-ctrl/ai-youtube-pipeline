@@ -1,3 +1,3 @@
 kind,item,since,link
+Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e01-arabic-ai-models)",2026-12-07,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/196
 Approve,Review: explainer scripts (series-3-for-decision-makers),2026-11-30,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/136
-Approve,Review: explainer scripts (series-1-ai-explained),2026-11-30,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/135
