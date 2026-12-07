@@ -6,8 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       week:
-        description: "episode week, e.g. 2026-W50 (Arabic) or 2026-W50-en"
-        required: true
+        description: "episode week, e.g. 2026-W50 (Arabic) or 2026-W50-en (leave empty when checking terms)"
+        required: false
+      terms:
+        description: "instead of a week: phrases to check, separated by ; (prints to the run log only)"
+        required: false
       dry_run:
         description: "print the list in the run log only, post nothing"
         type: boolean
@@ -31,10 +34,12 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           WEEK: ${{ inputs.week }}
+          TERMS: ${{ inputs.terms }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: python scripts/keywords.py "$WEEK" $DRY
+        run: |
+          if [ -n "$TERMS" ]; then python scripts/keywords.py --terms "$TERMS"; else python scripts/keywords.py "$WEEK" $DRY; fi
       - name: Keep the list
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && inputs.terms == '' }}
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add "reviewed/${{ inputs.week }}/keywords.json"; git diff --cached --quiet && exit 0
