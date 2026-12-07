@@ -1,72 +1,98 @@
 read_at,platform,metric,value,title,date,url,id
-2026-11-30,TikTok,views,471,OpenAI Pays Locals to Teach AI,,,7712166729794833684
-2026-11-30,TikTok,views,431,#MicrosoftTeams #Microsoft #Outage #Tech,,,7711752983872130325
-2026-11-30,TikTok,views,381,Nvidia Halts Asia Chip Shipments,2026-11-27,https://tiktok.com/@aithisweek/video/7712812554602450197,7712812554602450197
-2026-11-30,TikTok,views,315,Anthropic Falls Below IPO Price,,,7712166812586134805
-2026-11-30,TikTok,views,287,Air Force Cloud Hack Reported,2026-11-28,https://tiktok.com/@aithisweek/video/7713182412078927122,7713182412078927122
-2026-11-30,TikTok,views,272,US Air Force Cloud One Breached,2026-11-28,https://tiktok.com/@aithisweek/video/7713031030730476807,7713031030730476807
-2026-11-30,TikTok,views,239,CIA System Hit by Breach,2026-11-25,https://tiktok.com/@aithisweek/video/7712195163497434369,7712195163497434369
-2026-11-30,TikTok,views,180,Anthropic: AI Can't Fully Forget,2026-11-27,https://tiktok.com/@aithisweek/video/7712778383935196417,7712778383935196417
-2026-11-30,TikTok,views,170,Google Books Blue Origin Launch,2026-11-26,https://tiktok.com/@aithisweek/video/7712284690052287745,7712284690052287745
-2026-11-30,TikTok,views,170,Amazon Buys Decart for $7.5B Amazon is b,,,7711753249707052309
-2026-11-30,TikTok,views,169,OpenAI Flags Critical PHP Flaws,2026-11-29,https://tiktok.com/@aithisweek/video/7713584624735128853,7713584624735128853
-2026-11-30,TikTok,views,160,Microsoft Shares Fall 13%,2026-11-27,https://tiktok.com/@aithisweek/video/7712663994108103957,7712663994108103957
-2026-11-30,TikTok,views,156,OpenAI Countersues Apple,2026-11-28,https://tiktok.com/@aithisweek/video/7713154301434006791,7713154301434006791
-2026-11-30,TikTok,views,151,OpenAI and Cisco Launch Shirudo,2026-11-26,https://tiktok.com/@aithisweek/video/7712536977274490133,7712536977274490133
-2026-11-30,TikTok,views,142,CIA System Hit by Breach,,,7712166907071614229
-2026-11-30,TikTok,views,95,Jakub Pachocki Urges AI Limits,,,7711739727644331271
-2026-11-30,TikTok,views,94,CrowdStrike Buys Zscaler: $44B Full epis,,,7711762587796393237
-2026-11-30,TikTok,views,2,Saudi Arabia's Bunyan Platform Full epis,,,7709365206442315029
-2026-11-30,TikTok,views,2,Jensen Huang Leaves NVIDIA Full episode,,,7709365109067500821
-2026-11-30,TikTok,views,1,Anthropic Goes Public at $83,,,7710122570627960084
-2026-11-30,TikTok,views,1,Six US Outages in Six Days,,,7709420012066393396
-2026-11-30,TikTok,views,1,Anthropic's IPO Under Pressure Full epis,,,7709366178757561618
-2026-11-30,TikTok,views,1,ADNOC and G42 with OpenAI Full episode o,,,7709193093613980980
-2026-11-30,TikTok,views,0,California sues OpenAI,,,7709504213088292116
-2026-11-30,TikTok,views,0,ADNOC and G42 with OpenAI Full episode o,,,7709191379045420309
-2026-11-30,Instagram,plays,83,Air Force Cloud Hack Reported,2026-11-28,https://www.instagram.com/reel/DgSJQSXRlUc/,DgSJQSXRlUc
-2026-11-30,Instagram,plays,70,OpenAI Flags Critical PHP Flaws,2026-11-29,https://www.instagram.com/reel/DgU72agOUnn/,DgU72agOUnn
-2026-11-30,Instagram,plays,62,Nvidia Halts Asia Chip Shipments,2026-11-27,https://www.instagram.com/reel/DgPk-_txvNd/,DgPk-_txvNd
-2026-11-30,Instagram,plays,50,Anthropic Falls Below IPO Price,2026-11-25,https://www.instagram.com/reel/DgKSSIuhNa-/,DgKSSIuhNa-
-2026-11-30,Instagram,plays,49,CIA System Hit by Breach,2026-11-25,https://www.instagram.com/reel/DgKS-P7Al85/,DgKS-P7Al85
-2026-11-30,Instagram,plays,44,Amazon Buys Decart for $7.5B,2026-11-24,https://www.instagram.com/reel/DgIG-NbgrWg/,DgIG-NbgrWg
-2026-11-30,Instagram,plays,39,Jensen Huang Is Back,2026-11-23,https://www.instagram.com/reel/DgF5FIBH4vA/,DgF5FIBH4vA
-2026-11-30,Instagram,plays,32,US Air Force Cloud One Breached,2026-11-28,https://www.instagram.com/reel/DgRGAqvyqU0/,DgRGAqvyqU0
-2026-11-30,Instagram,plays,27,OpenAI and Cisco Launch Shirudo,2026-11-26,https://www.instagram.com/reel/DgNqmk9vCul/,DgNqmk9vCul
-2026-11-30,Instagram,plays,23,Anthropic: AI Can't Fully Forget,2026-11-27,https://www.instagram.com/reel/DgPWAI_hRUJ/,DgPWAI_hRUJ
-2026-11-30,Instagram,plays,21,Microsoft Shares Fall 13%,2026-11-27,https://www.instagram.com/reel/DgOjByJRSVb/,DgOjByJRSVb
-2026-11-30,Instagram,plays,20,CrowdStrike Buys Zscaler: $44B,2026-11-24,https://www.instagram.com/reel/DgIQuTDkRTq/,DgIQuTDkRTq
-2026-11-30,Instagram,plays,17,Google Books Blue Origin Launch,2026-11-26,https://www.instagram.com/reel/DgL6kHCoGLd/,DgL6kHCoGLd
-2026-11-30,Instagram,plays,11,Microsoft Teams Suffers Outage,2026-11-24,https://www.instagram.com/reel/DgIHR0LCMji/,DgIHR0LCMji
-2026-11-30,Instagram,plays,10,OpenAI Pays Locals to Teach AI,2026-11-25,https://www.instagram.com/reel/DgKSlniMmyz/,DgKSlniMmyz
-2026-11-30,Instagram,plays,7,OpenAI Countersues Apple,2026-11-28,https://www.instagram.com/reel/DgR8w2FRSu2/,DgR8w2FRSu2
-2026-11-30,Facebook,plays,289,OpenAI Flags Critical PHP Flaws,2026-11-29,https://www.facebook.com/reel/1187228960537361,1187228960537361
-2026-11-30,Facebook,plays,86,Air Force Cloud Hack Reported,2026-11-28,https://www.facebook.com/reel/1931959254853739,1931959254853739
-2026-11-30,Facebook,plays,79,Anthropic: AI Can't Fully Forget,2026-11-27,https://www.facebook.com/reel/1533070941976445,1533070941976445
-2026-11-30,Facebook,plays,50,US Air Force Cloud One Breached,2026-11-28,https://www.facebook.com/reel/1801486885314505,1801486885314505
-2026-11-30,Facebook,plays,42,OpenAI Countersues Apple,2026-11-28,https://www.facebook.com/reel/29233641712966588,29233641712966588
-2026-11-30,Facebook,plays,36,Microsoft Shares Fall 13%,2026-11-27,https://www.facebook.com/reel/1861926821900711,1861926821900711
-2026-11-30,Facebook,plays,19,Google Books Blue Origin Launch,2026-11-26,https://www.facebook.com/reel/1524240029520997,1524240029520997
-2026-11-30,Facebook,plays,18,OpenAI and Cisco Launch Shirudo,2026-11-26,https://www.facebook.com/reel/1537999071513311,1537999071513311
-2026-11-30,Facebook,plays,16,CIA System Hit by Breach,2026-11-25,https://www.facebook.com/reel/1455747606076513,1455747606076513
-2026-11-30,Facebook,plays,10,Nvidia Halts Asia Chip Shipments,2026-11-27,https://www.facebook.com/reel/2320844312026980,2320844312026980
-2026-11-30,LinkedIn,impressions,739,Microsoft's Multi-Day Outage and Anthropic's Record IPO,,,
-2026-11-30,LinkedIn,impressions,126,Anthropic Goes Public at $83,2026-11-20,https://www.linkedin.com/feed/update/urn:li:ugcPost:7529414292249395201,
-2026-11-30,LinkedIn,impressions,109,Google Books Blue Origin Launch,2026-11-26,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531528535996338176,
-2026-11-30,LinkedIn,impressions,106,Microsoft Teams Suffers Outage,2026-11-24,https://www.linkedin.com/feed/update/urn:li:ugcPost:7530993190594568194,
-2026-11-30,LinkedIn,impressions,106,Jensen Huang Is Back,2026-11-23,https://www.linkedin.com/feed/update/urn:li:ugcPost:7530680593018437632,
-2026-11-30,LinkedIn,impressions,104,OpenAI Countersues Apple,2026-11-28,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532377531346378752,
-2026-11-30,LinkedIn,impressions,88,OpenAI Pays Locals to Teach AI,2026-11-25,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531299505107951616,
-2026-11-30,LinkedIn,impressions,87,Anthropic Falls Below IPO Price,2026-11-25,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531298811332222976,
-2026-11-30,LinkedIn,impressions,80,CrowdStrike Buys Zscaler: $44B,2026-11-24,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531013979545067520,
-2026-11-30,LinkedIn,impressions,74,OpenAI and Cisco Launch Shirudo,2026-11-26,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531774921501401089,
-2026-11-30,LinkedIn,impressions,63,Microsoft Shares Fall 13%,2026-11-27,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531898991853187073,
-2026-11-30,LinkedIn,impressions,58,Amazon Buys Decart for $7.5B,2026-11-24,https://www.linkedin.com/feed/update/urn:li:ugcPost:7530992597457260545,
-2026-11-30,LinkedIn,impressions,54,Jakub Pachocki Urges AI Limits,2026-11-23,https://www.linkedin.com/feed/update/urn:li:ugcPost:7530586560740880392,
-2026-11-30,LinkedIn,impressions,51,Nvidia Halts Asia Chip Shipments,2026-11-27,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532044544985423872,
-2026-11-30,LinkedIn,impressions,49,Anthropic: AI Can't Fully Forget,2026-11-27,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532011079338516480,
-2026-11-30,LinkedIn,impressions,43,OpenAI Flags Critical PHP Flaws,2026-11-29,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532797998859317249,
-2026-11-30,LinkedIn,impressions,42,Air Force Cloud Hack Reported,2026-11-28,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532405245352665088,
-2026-11-30,LinkedIn,impressions,39,US Air Force Cloud One Breached,2026-11-28,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532257398099644416,
-2026-11-30,LinkedIn,impressions,32,CIA System Hit by Breach,2026-11-25,https://www.linkedin.com/feed/update/urn:li:ugcPost:7531300404215803904,
-2026-11-30,LinkedIn,impressions,18,UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA,,,
+2026-12-07,TikTok,views,1018,OpenAI Flags Critical PHP Flaws,2026-11-29,https://tiktok.com/@aithisweek/video/7713584624735128853,7713584624735128853
+2026-12-07,TikTok,views,474,OpenAI Pays Locals to Teach AI,,,7712166729794833684
+2026-12-07,TikTok,views,461,Anthropic Falls Below IPO Price,,,7712166812586134805
+2026-12-07,TikTok,views,434,US Air Force Cloud One Breached,2026-11-28,https://tiktok.com/@aithisweek/video/7713031030730476807,7713031030730476807
+2026-12-07,TikTok,views,432,#MicrosoftTeams #Microsoft #Outage #Tech,,,7711752983872130325
+2026-12-07,TikTok,views,418,Air Force Cloud Hack Reported,2026-11-28,https://tiktok.com/@aithisweek/video/7713182412078927122,7713182412078927122
+2026-12-07,TikTok,views,382,Nvidia Halts Asia Chip Shipments,2026-11-27,https://tiktok.com/@aithisweek/video/7712812554602450197,7712812554602450197
+2026-12-07,TikTok,views,358,Claude Moves Into Customers' Data Centers,2026-12-03,https://tiktok.com/@aithisweek/video/7714966864039890196,7714966864039890196
+2026-12-07,TikTok,views,332,CIA System Hit by Breach,2026-11-25,https://tiktok.com/@aithisweek/video/7712195163497434369,7712195163497434369
+2026-12-07,TikTok,views,284,Jensen Huang Faces Congress,2026-12-03,https://tiktok.com/@aithisweek/video/7714952665549114631,7714952665549114631
+2026-12-07,TikTok,views,273,OpenAI Revenue Growth Stalls,2026-12-05,https://tiktok.com/@aithisweek/video/7715621416829324551,7715621416829324551
+2026-12-07,TikTok,views,242,DoorDash Data Hit in AI Breach,2026-12-04,https://tiktok.com/@aithisweek/video/7715433703614319892,7715433703614319892
+2026-12-07,TikTok,views,180,Anthropic: AI Can't Fully Forget,2026-11-27,https://tiktok.com/@aithisweek/video/7712778383935196417,7712778383935196417
+2026-12-07,TikTok,views,170,Google Books Blue Origin Launch,2026-11-26,https://tiktok.com/@aithisweek/video/7712284690052287745,7712284690052287745
+2026-12-07,TikTok,views,170,Amazon Buys Decart for $7.5B Amazon is b,,,7711753249707052309
+2026-12-07,TikTok,views,161,"OpenAI Falls Short, WSJ Reports",2026-12-04,https://tiktok.com/@aithisweek/video/7715494564156558610,7715494564156558610
+2026-12-07,TikTok,views,160,Microsoft Shares Fall 13%,2026-11-27,https://tiktok.com/@aithisweek/video/7712663994108103957,7712663994108103957
+2026-12-07,TikTok,views,157,OpenAI Countersues Apple,2026-11-28,https://tiktok.com/@aithisweek/video/7713154301434006791,7713154301434006791
+2026-12-07,TikTok,views,151,OpenAI and Cisco Launch Shirudo,2026-11-26,https://tiktok.com/@aithisweek/video/7712536977274490133,7712536977274490133
+2026-12-07,TikTok,views,149,Sam Altman Urges AI Power Limits,2026-12-01,https://tiktok.com/@aithisweek/video/7714149049141644551,7714149049141644551
+2026-12-07,TikTok,views,142,OpenAI Opens Dots Agent to Plus,2026-12-03,https://tiktok.com/@aithisweek/video/7714953695267523860,7714953695267523860
+2026-12-07,TikTok,views,142,Anthropic Delays AI Model,2026-12-02,https://tiktok.com/@aithisweek/video/7714598242842938645,7714598242842938645
+2026-12-07,TikTok,views,142,CIA System Hit by Breach,,,7712166907071614229
+2026-12-07,TikTok,views,108,"OpenAI, Google Back NSA Warning",2026-12-03,https://tiktok.com/@aithisweek/video/7715065750829976850,7715065750829976850
+2026-12-07,TikTok,views,107,GITEX 2026: What to Watch,2026-12-03,https://tiktok.com/@aithisweek/video/7715020351599660289,7715020351599660289
+2026-12-07,TikTok,views,96,Gemini 4 Live Answers in 0.39 Seconds,2026-12-03,https://tiktok.com/@aithisweek/video/7714980140333419797,7714980140333419797
+2026-12-07,TikTok,views,94,CrowdStrike Buys Zscaler: $44B Full epis,,,7711762587796393237
+2026-12-07,TikTok,views,1,"Microsoft, FAA Hit by Outages",2026-12-04,https://tiktok.com/@aithisweek/video/7715257895322946823,7715257895322946823
+2026-12-07,TikTok,views,1,Google DeepMind Opens CellGemma,2026-12-03,https://tiktok.com/@aithisweek/video/7715107915320806674,7715107915320806674
+2026-12-07,TikTok,views,1,Amazon Opens Its Ergo AI Model,2026-12-03,https://tiktok.com/@aithisweek/video/7715105883478363413,7715105883478363413
+2026-12-07,TikTok,views,0,Groq Names a New CEO,2026-12-03,https://tiktok.com/@aithisweek/video/7715106821752524033,7715106821752524033
+2026-12-07,Instagram,plays,120,Amazon Opens Its Ergo AI Model,2026-12-03,https://www.instagram.com/reel/DgffZCpJG_B/,DgffZCpJG_B
+2026-12-07,Instagram,plays,119,Sam Altman Urges AI Power Limits,2026-12-01,https://www.instagram.com/reel/DgY2h1gBhDa/,DgY2h1gBhDa
+2026-12-07,Instagram,plays,114,Claude Moves Into Customers' Data Centers,2026-12-03,https://www.instagram.com/reel/Dgehs2pKUmE/,Dgehs2pKUmE
+2026-12-07,Instagram,plays,87,Jensen Huang Faces Congress,2026-12-03,https://www.instagram.com/reel/DgebY5Yx1om/,DgebY5Yx1om
+2026-12-07,Instagram,plays,75,OpenAI Flags Critical PHP Flaws,2026-11-29,https://www.instagram.com/reel/DgU72agOUnn/,DgU72agOUnn
+2026-12-07,Instagram,plays,46,Gemini 4 Live Answers in 0.39 Seconds,2026-12-03,https://www.instagram.com/reel/DgenmJlByXO/,DgenmJlByXO
+2026-12-07,Instagram,plays,31,GITEX 2026: What to Watch,2026-12-03,https://www.instagram.com/reel/Dge5exozMjR/,Dge5exozMjR
+2026-12-07,Instagram,plays,30,OpenAI Revenue Growth Stalls,2026-12-05,https://www.instagram.com/reel/DgjEZG3hkHz/,DgjEZG3hkHz
+2026-12-07,Instagram,plays,27,DoorDash Data Hit in AI Breach,2026-12-04,https://www.instagram.com/reel/Dghw9m5ItgY/,Dghw9m5ItgY
+2026-12-07,Instagram,plays,23,"OpenAI, Google Back NSA Warning",2026-12-03,https://www.instagram.com/reel/DgfNmIbKbQA/,DgfNmIbKbQA
+2026-12-07,Instagram,plays,23,Anthropic Delays AI Model,2026-12-02,https://www.instagram.com/reel/Dgb99xFhM5w/,Dgb99xFhM5w
+2026-12-07,Instagram,plays,12,"Microsoft, FAA Hit by Outages",2026-12-04,https://www.instagram.com/reel/Dggi9GcROYy/,Dggi9GcROYy
+2026-12-07,Instagram,plays,7,Groq Names a New CEO,2026-12-03,https://www.instagram.com/reel/Dgff3moB8eu/,Dgff3moB8eu
+2026-12-07,Instagram,plays,6,"OpenAI Falls Short, WSJ Reports",2026-12-04,https://www.instagram.com/reel/DgiMBG0RNm1/,DgiMBG0RNm1
+2026-12-07,Instagram,plays,6,Google DeepMind Opens CellGemma,2026-12-03,https://www.instagram.com/reel/DgfgVj9g6yi/,DgfgVj9g6yi
+2026-12-07,Instagram,plays,3,OpenAI Opens Dots Agent to Plus,2026-12-03,https://www.instagram.com/reel/Dgeb0_goyVF/,Dgeb0_goyVF
+2026-12-07,Facebook,plays,296,OpenAI Flags Critical PHP Flaws,2026-11-29,https://www.facebook.com/reel/1187228960537361,1187228960537361
+2026-12-07,Facebook,plays,194,Jensen Huang Faces Congress,2026-12-03,https://www.facebook.com/reel/1171490918696142,1171490918696142
+2026-12-07,Facebook,plays,99,DoorDash Data Hit in AI Breach,2026-12-04,https://www.facebook.com/reel/1894897395044027,1894897395044027
+2026-12-07,Facebook,plays,91,Air Force Cloud Hack Reported,2026-11-28,https://www.facebook.com/reel/1931959254853739,1931959254853739
+2026-12-07,Facebook,plays,81,Anthropic: AI Can't Fully Forget,2026-11-27,https://www.facebook.com/reel/1533070941976445,1533070941976445
+2026-12-07,Facebook,plays,78,OpenAI Revenue Growth Stalls,2026-12-05,https://www.facebook.com/reel/1446770100509749,1446770100509749
+2026-12-07,Facebook,plays,53,US Air Force Cloud One Breached,2026-11-28,https://www.facebook.com/reel/1801486885314505,1801486885314505
+2026-12-07,Facebook,plays,45,OpenAI Countersues Apple,2026-11-28,https://www.facebook.com/reel/29233641712966588,29233641712966588
+2026-12-07,Facebook,plays,37,Microsoft Shares Fall 13%,2026-11-27,https://www.facebook.com/reel/1861926821900711,1861926821900711
+2026-12-07,Facebook,plays,23,Sam Altman Urges AI Power Limits,2026-12-01,https://www.facebook.com/reel/1794316671668955,1794316671668955
+2026-12-07,Facebook,plays,20,Google Books Blue Origin Launch,2026-11-26,https://www.facebook.com/reel/1524240029520997,1524240029520997
+2026-12-07,Facebook,plays,19,"OpenAI, Google Back NSA Warning",2026-12-03,https://www.facebook.com/reel/2145383672748491,2145383672748491
+2026-12-07,Facebook,plays,19,Claude Moves Into Customers' Data Centers,2026-12-03,https://www.facebook.com/reel/1153328644236349,1153328644236349
+2026-12-07,Facebook,plays,19,OpenAI and Cisco Launch Shirudo,2026-11-26,https://www.facebook.com/reel/1537999071513311,1537999071513311
+2026-12-07,Facebook,plays,18,Gemini 4 Live Answers in 0.39 Seconds,2026-12-03,https://www.facebook.com/reel/1146351874876480,1146351874876480
+2026-12-07,Facebook,plays,18,OpenAI Opens Dots Agent to Plus,2026-12-03,https://www.facebook.com/reel/2115247362457275,2115247362457275
+2026-12-07,Facebook,plays,17,"Microsoft, FAA Hit by Outages",2026-12-04,https://www.facebook.com/reel/2025772131429385,2025772131429385
+2026-12-07,Facebook,plays,17,CIA System Hit by Breach,2026-11-25,https://www.facebook.com/reel/1455747606076513,1455747606076513
+2026-12-07,Facebook,plays,15,Google DeepMind Opens CellGemma,2026-12-03,https://www.facebook.com/reel/1560639475876060,1560639475876060
+2026-12-07,Facebook,plays,15,Amazon Opens Its Ergo AI Model,2026-12-03,https://www.facebook.com/reel/3763950587093171,3763950587093171
+2026-12-07,Facebook,plays,14,Anthropic Delays AI Model,2026-12-02,https://www.facebook.com/reel/1465142925158449,1465142925158449
+2026-12-07,Facebook,plays,13,Microsoft Teams Suffers Outage,2026-11-24,https://www.facebook.com/reel/1844755750062906,1844755750062906
+2026-12-07,Facebook,plays,12,Anthropic Falls Below IPO Price,2026-11-25,https://www.facebook.com/reel/29278396801828739,29278396801828739
+2026-12-07,Facebook,plays,11,Nvidia Halts Asia Chip Shipments,2026-11-27,https://www.facebook.com/reel/2320844312026980,2320844312026980
+2026-12-07,Facebook,plays,11,Amazon Buys Decart for $7.5B,2026-11-24,https://www.facebook.com/reel/1172174975325536,1172174975325536
+2026-12-07,Facebook,plays,9,Groq Names a New CEO,2026-12-03,https://www.facebook.com/reel/1672862714854881,1672862714854881
+2026-12-07,Facebook,plays,9,CrowdStrike Buys Zscaler: $44B,2026-11-24,https://www.facebook.com/reel/2175610143347214,2175610143347214
+2026-12-07,Facebook,plays,8,GITEX 2026: What to Watch,2026-12-03,https://www.facebook.com/reel/1861352828533060,1861352828533060
+2026-12-07,Facebook,plays,6,"OpenAI Falls Short, WSJ Reports",2026-12-04,https://www.facebook.com/reel/1467859088125440,1467859088125440
+2026-12-07,Facebook,plays,6,OpenAI Pays Locals to Teach AI,2026-11-25,https://www.facebook.com/reel/1834872584468411,1834872584468411
+2026-12-07,LinkedIn,impressions,168,,,,
+2026-12-07,LinkedIn,impressions,102,Groq Names a New CEO,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534284572453130240,
+2026-12-07,LinkedIn,impressions,90,,,,
+2026-12-07,LinkedIn,impressions,81,OpenAI Revenue Growth Stalls,2026-12-05,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534787113314041856,
+2026-12-07,LinkedIn,impressions,70,Claude Moves Into Customers' Data Centers,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534147878588485634,
+2026-12-07,LinkedIn,impressions,64,,,,
+2026-12-07,LinkedIn,impressions,52,Sam Altman Urges AI Power Limits,2026-12-01,https://www.linkedin.com/feed/update/urn:li:ugcPost:7533349262865260544,
+2026-12-07,LinkedIn,impressions,48,"OpenAI Falls Short, WSJ Reports",2026-12-04,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534663257987584000,
+2026-12-07,LinkedIn,impressions,47,Google DeepMind Opens CellGemma,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534285552066539520,
+2026-12-07,LinkedIn,impressions,46,OpenAI Flags Critical PHP Flaws,2026-11-29,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532797998859317249,
+2026-12-07,LinkedIn,impressions,43,Amazon Opens Its Ergo AI Model,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534283607440375808,
+2026-12-07,LinkedIn,impressions,43,Air Force Cloud Hack Reported,2026-11-28,https://www.linkedin.com/feed/update/urn:li:ugcPost:7532405245352665088,
+2026-12-07,LinkedIn,impressions,42,"Microsoft, FAA Hit by Outages",2026-12-04,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534432130215624704,
+2026-12-07,LinkedIn,impressions,32,Jensen Huang Faces Congress,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534133990669279232,
+2026-12-07,LinkedIn,impressions,31,GITEX 2026: What to Watch,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534200159791054849,
+2026-12-07,LinkedIn,impressions,29,OpenAI Opens Dots Agent to Plus,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534134801730105344,
+2026-12-07,LinkedIn,impressions,27,"OpenAI, Google Back NSA Warning",2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534244405168365569,
+2026-12-07,LinkedIn,impressions,27,Anthropic Delays AI Model,2026-12-02,https://www.linkedin.com/feed/update/urn:li:ugcPost:7533787679876857856,
+2026-12-07,LinkedIn,impressions,24,DoorDash Data Hit in AI Breach,2026-12-04,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534603877443231744,
+2026-12-07,LinkedIn,impressions,18,Gemini 4 Live Answers in 0.39 Seconds,2026-12-03,https://www.linkedin.com/feed/update/urn:li:ugcPost:7534160820579164160,
