@@ -2,6 +2,9 @@
 # Voiced by the HeyGen Jordanian clone (video.heygen.voice_id) and config/pronunciation.yaml; billed to the API wallet.
 # To go back to the trained ElevenLabs voice, restore the three lines below.
 provider: heygen
+# founder 2026-12-07: test the HeyGen professional Arabic clone (trained on the 29 Ammani recordings).
+# Remove this line to go back to the instant clone (video.heygen.voice_id).
+voice_id: fd0655d1bbc14e56ba30498302a45b0a
 # provider: elevenlabs
 # eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
 # eleven_model: eleven_v4
