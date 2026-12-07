@@ -140,6 +140,64 @@ def heygen_ar_fixes(path: Path | None = None) -> dict[str, str]:
     return {str(k): str(v) for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()}
 
 
+_AR_UNITS = ["", "واحد", "اتنين", "تلاتة", "أربعة", "خمسة", "ستة", "سبعة", "تمانية", "تسعة"]
+_AR_TEENS = ["عشرة", "احدعش", "اتناعش", "تلطعش", "أربعطعش", "خمسطعش", "ستطعش", "سبعطعش", "تمنطعش", "تسعطعش"]
+_AR_TENS = ["", "", "عشرين", "تلاتين", "أربعين", "خمسين", "ستين", "سبعين", "تمانين", "تسعين"]
+_AR_HUNDREDS = ["", "مية", "ميتين", "تلاتمية", "أربعمية", "خمسمية", "ستمية", "سبعمية", "تمنمية", "تسعمية"]
+_EN_DIGITS = "zero one two three four five six seven eight nine".split()
+
+
+def _ammani(n: int) -> str:
+    """0 < n < 3000 in Ammani words, as the presenter says a year: 2025 «ألفين وخمسة وعشرين»."""
+    parts = []
+    if n >= 1000:
+        parts.append(["", "ألف", "ألفين"][n // 1000])
+        n %= 1000
+    if n >= 100:
+        parts.append(_AR_HUNDREDS[n // 100])
+        n %= 100
+    if 10 <= n < 20:
+        parts.append(_AR_TEENS[n - 10])
+    elif n:
+        u, t = _AR_UNITS[n % 10], _AR_TENS[n // 10]
+        parts.append(f"{u} و{t}" if u and t else u or t)
+    return " و".join(p for p in parts if p)
+
+
+def _english_words(n: int) -> str:
+    small = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+             "seventeen eighteen nineteen").split()
+    tens = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if n < 20:
+        return small[n]
+    if n < 100:
+        return tens[n // 10] + ("-" + small[n % 10] if n % 10 else "")
+    return small[n // 100] + " hundred" + (" " + _english_words(n % 100) if n % 100 else "")
+
+
+def _english_number(num: str) -> str:
+    """25 → "twenty-five", 100 → "one hundred", 3.0 → "three point zero"; longer digit runs digit by digit."""
+    whole, _, frac = num.partition(".")
+    said = _english_words(int(whole)) if len(whole) <= 3 else " ".join(_EN_DIGITS[int(d)] for d in whole)
+    return said + (" point " + " ".join(_EN_DIGITS[int(d)] for d in frac) if frac else "")
+
+
+def said_numbers(text: str) -> str:
+    """Digits as the HeyGen Arabic voice should say them (founder 2026-12-07, Gulf 1: "a lot of mistakes in
+    numbers"): a number in or after an English name in English words ("Jais 3" → "Jais three", "K2" → "K two"),
+    a year the Ammani way («2026» → «ألفين وستة وعشرين»), as the style guide says it is read."""
+    # a number glued to Latin letters (K2, R7B, H1, V2) or standing after a Latin word (Fanar 2, Jais 3.0)
+    text = re.sub(r"(?<=[A-Za-z])-(?=\d)", " ", text)              # Fanar-1-9B: Fanar 1-9B
+    text = re.sub(r"(?<=[A-Za-z]) (\d+)-(?=\d)", r" \1 ", text)   # … Fanar 1 9B
+    text = re.sub(r"(?<=[A-Za-z])(\d+(?:\.\d+)?)", lambda m: " " + _english_number(m.group(1)), text)
+    after = re.compile(r"(?<=[A-Za-z]) (\d+(?:\.\d+)?)(?![\d])")
+    while after.search(text):                                       # Fanar 1 9B: each number in turn
+        text = after.sub(lambda m: " " + _english_number(m.group(1)), text)
+    text = re.sub(r"(\b(?:[a-z]+-)?(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|\w+ty|"
+                  r"hundred))(?=[A-Z])", r"\1 ", text)                   # thirtyB: thirty B
+    return re.sub(r"(?<![\d.,])([12]\d{3})(?!\d|%|[.,]\d)", lambda m: _ammani(int(m.group(1))), text)
+
+
 def arabic_said(text: str, names: dict[str, str] | None, pron: dict[str, str] | None = None,
                 own: dict[str, str] | None = None) -> str:
     """What the HeyGen Arabic voice reads (founder 2026-12-06: the ElevenLabs edits carried over). Names glossed in
@@ -151,7 +209,7 @@ def arabic_said(text: str, names: dict[str, str] | None, pron: dict[str, str] | 
     pron = _pronunciation() if pron is None else pron
     own = heygen_ar_fixes() if own is None else own
     text = respell(text, {**(names or {}), **own})
-    return respell(text, {k: v for k, v in pron.items() if re.match(r"[A-Za-z]", k)})
+    return said_numbers(respell(text, {k: v for k, v in pron.items() if re.match(r"[A-Za-z]", k)}))
 
 
 def is_current(path: Path, chunks: list[dict[str, Any]], style: dict[str, Any] | None = None,

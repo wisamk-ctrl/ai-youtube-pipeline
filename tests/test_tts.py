@@ -235,3 +235,18 @@ def test_the_heygen_arabic_voice_says_names_in_latin_like_the_elevenlabs_one(tmp
     assert seen == ["QCRI بالدوحة."]
     assert is_current(dest, chunks, cfg=cfg, names=names)
     assert not is_current(dest, chunks, cfg=cfg)          # voiced before the Latin names: voiced again
+
+
+def test_the_heygen_arabic_voice_hears_numbers_as_words():
+    # founder 2026-12-07, Gulf 1: "a lot of mistakes in numbers". Years are said the Ammani way, and a number in an
+    # English name is said in English ("Jais 3" came out half Arabic).
+    from pipeline.video.tts import arabic_said, said_numbers
+    assert said_numbers("بتموز 2024.") == "بتموز ألفين وأربعة وعشرين."
+    assert said_numbers("سنة 2023، و2026") == "سنة ألفين وتلاتة وعشرين، وألفين وستة وعشرين"
+    assert said_numbers("Jais 3 و Fanar 2 و Fanar 3.0") == "Jais three و Fanar two و Fanar three point zero"
+    assert said_numbers("K2 Think V2 و Command R7B و Falcon-H1") == "K two Think V two و Command R seven B و Falcon-H one"
+    assert said_numbers("LEAP25 و Jais 30B و H100") == "LEAP twenty-five و Jais thirty B و H one hundred"
+    assert said_numbers("فنار Fanar-1-9B") == "فنار Fanar one nine B"
+    assert said_numbers("سنة 1999 و 2000 و 2010") == "سنة ألف وتسعمية وتسعة وتسعين و ألفين و ألفين وعشرة"
+    assert arabic_said("جيس ثري وصل بتشرين الأول 2026.", {"جيس ثري": "Jais 3"}, {}, {}) == \
+        "Jais three وصل بتشرين الأول ألفين وستة وعشرين."

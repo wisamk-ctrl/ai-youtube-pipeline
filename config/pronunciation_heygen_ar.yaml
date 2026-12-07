@@ -4,4 +4,19 @@
 # phrase wrong; pipeline/video/tts.py arabic_said. Vowel marks are no use here: HeyGen strips them.
 خمسة وعشرين: خمس وعشرين   # founder 2026-12-06, the intro's 25 is said "khams" (as in pronunciation_eleven.yaml)
 جيس تو: Jais two            # 2026-12-06 Gulf 1 listening run: «جيس تو» came out as "Jaystone", 4 times
+جيس ثري: Jais three          # 2026-12-07 Gulf 1 (7:50): founder wants "Jais 3" in English
 آب: شهر آب                  # 2026-12-06 Gulf 1: «بآب 2025» was heard as «بأذار» (March), twice; «بشهر آب» to test by ear
+# founder 2026-12-07, Gulf 1 v2 notes: "chatbots" and "models" said in English, as he says them
+الشات بوتات: chatbots
+شات بوتات: chatbots
+للشات بوت: لل chatbot
+الشات بوت: chatbot
+شات بوت: chatbot
+للموديلات: لل models
+للموديل: لل model
+الموديلات: models
+موديلات: models
+الموديل: model
+موديل: model
+يقرأه: يقراه                # 2026-12-07 Gulf 1 (9:50): «يقرأه» came out without its final «ه»
+ليب: Leap twenty-five        # 2026-12-07 Gulf 1 (12:45): «LEAP25» came out letter by letter
