@@ -28,15 +28,15 @@ Names in the title (in 3+ Shorts), by median views against 18 overall:
 Watched furthest (average share viewed):
 - Six US Outages in Six Days (122%)
 - Groq Names a New CEO (92%)
-- OpenAI Falls Short, WSJ Reports (82%)
+- OpenAI Revenue Growth Stalls (89%)
 
 ## Episodes (4 with retention data)
 
 - Microsoft's Multi-Day Outage and Anthropic's Record IPO: 363 views, 16% viewed on average, +37 subscribers
 - ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU: 112 views, 27% viewed on average, +10 subscribers
-- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 88 views, 31% viewed on average, +0 subscribers
+- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 88 views, 27% viewed on average, +0 subscribers
 - NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 26% viewed on average, +3 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 209 of 1766 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 212 of 1841 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
