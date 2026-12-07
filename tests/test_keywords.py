@@ -44,3 +44,12 @@ def test_the_report_gives_tags_hashtags_spelling_and_a_title_check():
 def test_no_answer_is_said_not_guessed():
     res = k.check({"en": ["UAE"]}, ["AE"], lambda *a: [], pause=0)
     assert "did not answer" in k.report(res, PLAN, "2026-W49")
+
+
+def test_whole_words_only_and_no_section_without_a_title():
+    res = k.check({"en": ["Frontier AI"], "ar": ["كلود"]}, ["AE"],
+                  lambda t, l, g: ["frontier airlines", "كلوديا", "كلودا الشمالي"], pause=0)
+    assert not res["en"][0]["searched"] and not res["ar"][0]["searched"]
+    res = k.check({"en": ["UAE"], "ar": ["الإمارات"]}, ["AE"], fake, pause=0)
+    text = k.report(res, {"episode_title_en": "UAE plan"}, "2026-W49-en")
+    assert "### English" in text and "### Arabic" not in text and "at most 20" in text
