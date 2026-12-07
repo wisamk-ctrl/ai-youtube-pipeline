@@ -89,7 +89,8 @@ def check(terms: dict[str, list[str]], regions: list[str],
                 per[g] = fetch(t, lang, g)
                 time.sleep(pause)
             low = t.lower()
-            hits = {g: [s for s in v if s.lower().startswith(low)] for g, v in per.items()}
+            # whole words only: "frontier ai" is not "frontier airlines", «كلود» is not «كلوديا»
+            hits = {g: [s for s in v if s.lower() == low or s.lower().startswith(low + " ")] for g, v in per.items()}
             rows.append({"term": t, "searched": any(hits.values()), "answered": any(per.values()),
                          "interest": sum(len(v) for v in hits.values()),
                          "regions": [g for g, v in hits.items() if v],
@@ -103,14 +104,18 @@ def hashtag(term: str) -> str:
     return "#" + re.sub(r"[^\w]+", "_", term.strip()).strip("_")
 
 
-def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str) -> str:
+def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regions: list[str] | None = None) -> str:
     """The keyword list as a comment for the week's Review issue."""
+    regions = regions or ["AE", "SA"]
     lines = [f"**Keyword list: `{week}`** (YouTube search suggestions, UAE and Saudi Arabia)", "",
              "A term is **searched** when YouTube suggests it as people type it. The number is how many suggestions "
-             "start with it: a rough sign of interest, not a search volume.", ""]
+             f"start with it, at most {10 * len(regions)} (10 per country): a rough sign of interest, not a search "
+             "volume; terms at the top all tie.", ""]
     if not any(r["answered"] for rows in result.values() for r in rows):
         return "\n".join(lines + ["⚠️ YouTube's suggestion service did not answer: nothing was checked this run."])
     for lang, label in (("en", "English"), ("ar", "Arabic")):
+        if not plan.get(f"episode_title_{lang}"):    # an English week has no Arabic title or posts to check
+            continue
         rows = result.get(lang) or []
         hit = [r for r in rows if r["searched"]]
         miss = [r["term"] for r in rows if r["answered"] and not r["searched"]]
@@ -139,4 +144,4 @@ def run(week_dir: Path, cfg: dict[str, Any], fetch=None) -> tuple[dict, str]:
     regions = (cfg.get("keywords") or {}).get("regions") or ["AE", "SA"]
     result = check(seeds(plan), regions, fetch)
     (week_dir / "keywords.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return result, report(result, plan, week_dir.name)
+    return result, report(result, plan, week_dir.name, regions)
