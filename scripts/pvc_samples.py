@@ -50,6 +50,28 @@ def measure(f: Path) -> dict:
             "noise_floor_db": floor[-1] if floor else None, "silence_s": round(sum(map(float, sil)), 1)}
 
 
+def language(f: Path) -> str:
+    """Spoken language of a recording, from five one-minute windows (founder 2026-12-07: only the Arabic recordings
+    may train the Arabic professional voice). "ar 5/5" means every window was Arabic."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return "unknown (faster-whisper not installed)"
+    global _WM
+    if "_WM" not in globals():
+        _WM = WhisperModel("base", device="cpu", compute_type="int8")
+    dur = measure(f)["seconds"]
+    seen = []
+    for k in range(5):
+        clip = WORK / "lang.wav"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(dur * k / 5), "-t", "60", "-i", str(f), str(clip)],
+                       check=True)
+        _, info = _WM.transcribe(str(clip), beam_size=1)
+        seen.append(info.language)
+    top = max(set(seen), key=seen.count)
+    return f"{top} {seen.count(top)}/{len(seen)}"
+
+
 def enhance(src: Path, dest: Path) -> None:
     """Gentle, voice-safe clean-up: rumble cut, light noise reduction, de-ess, even level. No heavy processing that
     would teach the clone artefacts."""
@@ -93,7 +115,7 @@ def main(mode: str) -> None:
             continue
         f.write_bytes(r.content)
         files.append(f)
-        print(f"  {k:02d} {s.get('file_name')}: {measure(f)}")
+        print(f"  {k:02d} {s.get('file_name')}: {measure(f)} language: {language(f)}")
     if not files:
         sys.exit("No recordings could be downloaded")
     total = sum(measure(f)["seconds"] for f in files)
