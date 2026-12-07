@@ -1183,3 +1183,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   `post_title`): Arabic weeks need `linkedin_post_ar` in `reviewed/<week>/meta.yaml`, all Arabic, hashtags included,
   and take `episode_title_ar` as the title. There is no fallback to the English text; the publish render is refused
   without it (`text_fault`). Founder: the English edition has its own post, so the Arabic one is Arabic only.
+
+## 2026-12-07: Arabic voice, professional vs instant clone
+- A HeyGen professional clone trained on all 69 min of the founder's ElevenLabs Ammani recordings (fd0655d1…) sounded
+  flat: professional voices take no expressiveness boost, and speed/pitch-variance changes did not fix it.
+- An instant clone from one 7.5-min file of the names, numbers and tones recordings (2a6c3b66…), boost 1.0, was the
+  founder's pick ("sounds and reads much better"). Gulf 1 uses it via speech.yaml `voice_id`; settings.yaml notes both.
+- Recordings reach HeyGen with `pvc-samples.yml` (mode upload-pro); they never touch the repo.
