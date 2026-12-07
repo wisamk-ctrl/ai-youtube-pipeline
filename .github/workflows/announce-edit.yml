@@ -1,5 +1,5 @@
 name: announce-edit
-# Rewrites the text of an episode's LinkedIn post that is already live, from reviewed/<week>/meta.yaml
+# Rewrites the text of an episode's LinkedIn or Facebook post that is already live, from reviewed/<week>/meta.yaml
 # (scripts/edit_announcement.py). Founder 2026-12-07: the Arabic W49 post had gone out in English.
 on:
   workflow_dispatch:
@@ -7,6 +7,9 @@ on:
       week:
         description: "episode week, e.g. 2026-W49 (Arabic) or 2026-W49-en"
         required: true
+      channel:
+        description: "linkedin, facebook or all"
+        default: linkedin
       dry_run:
         description: "print the text only, do not edit"
         type: boolean
@@ -28,6 +31,11 @@ jobs:
       - run: pip install -q -r requirements.lock
       - env:
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
+          CHANNEL: ${{ inputs.channel }}
           WEEK: ${{ inputs.week }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: python scripts/edit_announcement.py "$WEEK" $DRY
+        run: python scripts/edit_announcement.py "$WEEK" "$CHANNEL" $DRY

@@ -515,6 +515,10 @@ class FacebookPage:
                                files={"source": (path.name, f, "video/mp4")})
         return str(_ok(r, "Facebook video")["id"])
 
+    def edit_post(self, post: str, text: str) -> None:
+        """Replace a Page post's text (Graph API: POST /<page>_<post> with `message`)."""
+        self._post(post.rstrip("/").rsplit("/", 1)[-1], message=text)
+
     def post_link(self, text: str, link: str) -> str:
         return str(self._post(f"{self.page}/feed", message=text, link=link)["id"])
 
@@ -626,6 +630,11 @@ class Composio:
                                    f"Composio: {len(found)} Facebook Pages are connected; set FACEBOOK_PAGE_ID to pick one")
             self.page = found[0]["id"]
         return self.page
+
+    def edit_post(self, post: str, text: str) -> None:
+        """Replace a Page post's text (FACEBOOK_UPDATE_POST). Founder 2026-12-07: the Arabic W49 post went out in
+        English. `post`: the post's address or its `<page>_<post>` id."""
+        self._run("FACEBOOK_UPDATE_POST", post_id=post.rstrip("/").rsplit("/", 1)[-1], message=text)
 
     def _sent(self, what: str, ref: str, slug: str, **arguments) -> dict[str, Any]:
         """The one call that makes a post public. No answer, or an answer without an id, may still be a live

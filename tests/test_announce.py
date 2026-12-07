@@ -121,3 +121,22 @@ def test_a_live_post_is_rewritten_in_its_own_language(tmp_path):
     assert sent["url"].endswith("/rest/posts/urn%3Ali%3AugcPost%3A1")
     assert sent["headers"]["X-RestLi-Method"] == "PARTIAL_UPDATE"
     assert sent["json"] == {"patch": {"$set": {"commentary": text}}}
+
+
+def test_a_facebook_post_is_edited_through_composio():
+    from pipeline.publish.social import Composio
+    sent = {}
+
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"successful": True, "data": {"success": True}}
+
+    class H:
+        def post(self, url, **kw):
+            sent.update(url=url, **kw)
+            return R()
+    Composio("k", http=H()).edit_post("https://www.facebook.com/1_2", "نص")
+    assert sent["url"].endswith("/FACEBOOK_UPDATE_POST")
+    assert sent["json"]["arguments"] == {"post_id": "1_2", "message": "نص"}
