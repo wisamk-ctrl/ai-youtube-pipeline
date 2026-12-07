@@ -2,7 +2,7 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: 'AI Rules in the Gulf: UAE, Saudi and Qatar Laws Explained'
+episode_title_en: "AI Regulation in the Gulf: UAE, Saudi and Qatar Explained"
 cold_open_hook_en: 'In the UAE, one AI tool can fall under any of three data protection laws. This episode maps
   the Gulf''s AI and data rules: the UAE''s three regimes, Saudi Arabia, Qatar, moving data across borders, and
   the banks'' AI guidance.'

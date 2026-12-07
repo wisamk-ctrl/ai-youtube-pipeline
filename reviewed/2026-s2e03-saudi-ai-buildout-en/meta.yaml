@@ -2,7 +2,7 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: What Is HUMAIN? Saudi Arabia's AI Build-Out Explained
+episode_title_en: "HUMAIN AI Explained: Saudi Arabia's AI Build-Out"
 cold_open_hook_en: HUMAIN, Saudi Arabia's national AI company, has announced plans for hundreds of thousands of
   AI chips; US approvals so far cover a fraction. This episode explains how to tell planned AI from plugged-in AI.
 thumbnail_text_en: 600,000 VS 35,000

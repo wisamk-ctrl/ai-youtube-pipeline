@@ -2,7 +2,7 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: What Is a Gigawatt of AI? Gulf Data Centres Explained
+episode_title_en: "AI Data Centers Explained: The Gulf's Gigawatt Build-Out"
 cold_open_hook_en: A single AI data centre can use as much electricity as a hundred thousand homes, and the Gulf
   plans many. This episode explains what a gigawatt of AI means, who is building it, and what heat, water and resilience
   mean for businesses here.
