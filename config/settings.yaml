@@ -281,6 +281,11 @@ ingestion:
     # without the added "AI" word, but `always_flag: false`: a deal is flagged by the usual rule (several outlets
     # carry it), not on sight, so one stock-tip headline with "billion" in it raises no alert.
     - { name: Big deals, query: '(acquire OR acquires OR acquisition OR merger OR buyout) billion (AI OR "artificial intelligence")', raw: true, always_flag: false, max_items: 12 }
+    # GITEX GLOBAL 2026, Dubai, 7-11 Dec (founder 2026-12-07: "follow GITEX for the latest news, Shorts on major
+    # announcements, a wrap-up at the end of the week"). The press office's own releases are flagged on sight; the wider
+    # coverage (#GITEXGLOBAL) is flagged by the usual rule, when several outlets carry the same announcement.
+    - { name: GITEX press office,   query: 'site:gitex.com GITEX GLOBAL 2026', region: gulf, raw: true, max_items: 4 }
+    - { name: GITEX coverage,       query: '"GITEX GLOBAL" OR "GITEX 2026" OR GITEXGLOBAL', region: gulf, raw: true, always_flag: false, max_items: 15 }
     - { name: Ahram Online,       query: 'site:english.ahram.org.eg "artificial intelligence"', region: egypt, max_items: 4 }
     - { name: Daily News Egypt,   query: 'site:dailynewsegypt.com "artificial intelligence"',   region: egypt, max_items: 4 }
     - { name: Morocco World News, query: 'site:moroccoworldnews.com "artificial intelligence"', region: north_africa, max_items: 4 }

@@ -60,6 +60,7 @@ tracks:
           - {name: SDAIA, ar: سدايا, aliases: [ALLaM, Saudi Data and AI Authority], x: SDAIA_SA}
           - {name: MBZUAI, ar: جامعة محمد بن زايد للذكاء الاصطناعي, aliases: [K2 Think], hf: MBZUAI, x: mbzuai}
           - {name: Misraj, ar: مسراج, aliases: [Misraj AI]}
+          - {name: GITEX, ar: جايتكس, aliases: [GITEX GLOBAL, GITEXGLOBAL, Expand North Star], query: '"GITEX GLOBAL" OR "GITEX 2026"', x: GITEX_GLOBAL}   # founder 2026-12-07; said "JY-tex"
           - {name: QCRI, ar: معهد قطر لبحوث الحوسبة, aliases: [Fanar, Qatar Computing Research Institute], query: '"Fanar" OR QCRI'}
 
   agents:
