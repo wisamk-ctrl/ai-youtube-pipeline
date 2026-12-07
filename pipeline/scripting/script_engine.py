@@ -132,7 +132,10 @@ class ScriptEngine:
         lessons = ROOT / "config" / "lessons_editorial.md"   # past episodes' faults, seen by every pass
         playbook = ROOT / "config" / "monetisation_playbook.md"   # founder 2026-11-17: applies to every episode
         views = ROOT / "config" / "founder_views.md"   # founder-approved views, labelled "Wissam's view"
-        for extra in (lessons, playbook, views):
+        # founder 2026-12-07: what drew and held viewers on this channel, for title options and Short hooks
+        feedback = ROOT / "data" / "dashboard" / "packaging_feedback.md"
+        extras = [lessons, playbook, views, *([feedback] if self.cfg.get("packaging_feedback", True) else [])]
+        for extra in extras:
             if extra.exists():
                 self.style_guide += "\n\n" + extra.read_text(encoding="utf-8")
         self.rubric = (ROOT / "config" / "critic_rubric.md").read_text(encoding="utf-8")

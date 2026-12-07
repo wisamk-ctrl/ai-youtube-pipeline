@@ -494,6 +494,8 @@ def report(keep: bool = True) -> None:
                                       published_weeks=posted_weeks, breaking_titles=breaking_titles(),
                                       posted_weeks=posted_weeks, live=live))
         print("dashboard files written to data/dashboard/")
+        from pipeline.publish import packaging   # founder 2026-12-07: the numbers feed next week's titles and hooks
+        packaging.write(ROOT / "data" / "dashboard", NOW.strftime("%Y-%m-%d"))
     except Exception as e:  # noqa: BLE001 — the report itself must still go out
         print(f"dashboard files not written: {e}")
     STATS.parent.mkdir(parents=True, exist_ok=True)
