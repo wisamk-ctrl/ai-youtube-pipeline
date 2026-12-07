@@ -118,6 +118,9 @@ def main(mode: str) -> None:
         print(f"  {k:02d} {s.get('file_name')}: {measure(f)} language: {language(f)}")
     if not files:
         sys.exit("No recordings could be downloaded")
+    if mode == "upload-pro":   # founder 2026-12-07: every recording, untouched, as ≤10 files for a HeyGen professional voice
+        upload_pro(files)
+        return
     total = sum(measure(f)["seconds"] for f in files)
     print(f"Total: {total / 60:.1f} min")
     cleaned = []
@@ -151,6 +154,26 @@ def main(mode: str) -> None:
         r = requests.post("https://api.heygen.com/v3/assets", timeout=600, headers={"X-Api-Key": os.environ["HEYGEN_API_KEY"]},
                           files={"file": (sample.name, fh, "audio/mpeg")})
     print("HeyGen upload:", r.status_code, r.text[:400])
+
+
+def upload_pro(files: list[Path], parts: int = 10) -> None:
+    """The recordings in name order, joined without re-encoding into at most `parts` files (HeyGen's limit for a
+    professional voice), each sent to HeyGen's asset store. Prints the asset ids; the voice is made from them."""
+    names = {f: f.name for f in files}
+    order = sorted(files, key=lambda f: names[f])
+    size = -(-len(order) // parts)
+    for k in range(0, len(order), size):
+        group = order[k:k + size]
+        lst = WORK / f"part{k // size:02d}.txt"
+        lst.write_text("".join(f"file '{g.resolve()}'\n" for g in group))
+        out = WORK / f"wissam_ar_part{k // size + 1:02d}.mp3"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                        str(out)], check=True)
+        with open(out, "rb") as fh:
+            r = requests.post("https://api.heygen.com/v3/assets", timeout=900, headers={"X-Api-Key": os.environ["HEYGEN_API_KEY"]},
+                              files={"file": (out.name, fh, "audio/mpeg")})
+        aid = (r.json().get("data") or {}).get("asset_id") if r.status_code < 300 else None
+        print(f"PRO-ASSET {out.name} {measure(out)['seconds']} s -> {aid or (r.status_code, r.text[:200])}")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [analyze, upload, upload-all]
+        options: [analyze, upload, upload-all, upload-pro]
         default: analyze
 permissions:
   contents: read
