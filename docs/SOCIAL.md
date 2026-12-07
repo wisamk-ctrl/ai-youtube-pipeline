@@ -153,3 +153,9 @@ opens an issue "Community poll: <date>" with the question (English and Arabic), 
 AI stories in the news watch (most outlets first; the biggest regional story keeps a seat), a source for each, and
 the steps to post it from the YouTube app. Reword or swap any option before posting. Actions → community-poll →
 Run workflow (dry run) prints it without opening an issue.
+
+## The episode keyword list (founder 2026-12-07)
+Actions → **keywords** → week. It checks the episode's own terms (tags, story headlines, the show's standing terms)
+against YouTube's search suggestions in the UAE and Saudi Arabia, then comments on the week's Review issue: which terms
+people search, which Arabic spelling wins, whether the title carries a searched term, and suggested tags and hashtags
+to copy into `reviewed/<week>/meta.yaml`. Suggestions show what is searched, not how much: YouTube publishes no volumes.

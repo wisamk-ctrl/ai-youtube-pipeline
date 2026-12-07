@@ -732,6 +732,9 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   hashtags_ar: ["#الذكاء_الاصطناعي", "#ذكاء_اصطناعي", "#تقنية", "#الإمارات", "#السعودية"]   # founder 2026-12-07: Arabic posts carry Arabic tags only (was Arabic + English, 2026-12-06); volumes unverified, check in TikTok Creative Center
   linkedin_hashtags_ar: ["#الذكاء_الاصطناعي", "#التحول_الرقمي", "#الخليج"]
 
+keywords:                     # the episode's keyword list (pipeline/publish/keywords.py; founder 2026-12-07)
+  regions: [AE, SA]           # YouTube search suggestions as typed in these countries
+
 inbox:                        # the daily comment inbox (pipeline/publish/inbox.py, workflow `inbox`)
   model: claude-opus-5-5      # sorts the day's comments and drafts replies, one call a day
   max_per_day: 80             # comments sorted per run; the rest wait a day
