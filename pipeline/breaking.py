@@ -472,6 +472,15 @@ def load_done(path: Path = DONE) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"stories": {}}
 
 
+def daily_limit(b: dict[str, Any], now: datetime) -> int:
+    """`breaking.max_per_day`, raised for a set time by `breaking.event_limit` ({max_per_day, until}: an ISO time
+    with its offset), e.g. 3 a day during GITEX GLOBAL until Friday 11 Dec 2026 (founder 2026-12-08)."""
+    ev = b.get("event_limit") or {}
+    if ev.get("until") and now <= datetime.fromisoformat(str(ev["until"])):
+        return int(ev.get("max_per_day", b.get("max_per_day", 3)))
+    return int(b.get("max_per_day", 3))
+
+
 def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None = None,
         done_path: Path = DONE, root: Path = ROOT) -> str | None:
     """Draft at most one Short per run, at most `breaking.max_per_day`. Returns the folder name, or None."""
@@ -485,12 +494,13 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
              if str(v.get("at", "")).startswith(f"{now:%Y-%m-%d}") and v.get("week") and not v.get("by_hand")}
     recent = recent_titles(done, now, float(b.get("repeat_days", 4)))
     groups = candidates(state, now, set(done["stories"]), float(b.get("hours", 8)), recent)
-    if len(today) >= int(b.get("max_per_day", 3)):
+    limit = daily_limit(b, now)
+    if len(today) >= limit:
         # 2026-11-23: three small stories used the day's limit and "Jensen Huang returns as CEO" (covered by many
         # outlets within the hour) was skipped. A story that big still gets a Short, up to `big_story_extra` more a day.
         big = int(b.get("big_story_sources", 5))
         groups = [g for g in groups if coverage(state, g, now, float(b.get("hours", 8))) >= big]
-        if not groups or len(today) >= int(b.get("max_per_day", 3)) + int(b.get("big_story_extra", 2)):
+        if not groups or len(today) >= limit + int(b.get("big_story_extra", 2)):
             log.info("Breaking: %d Shorts drafted today, the daily limit", len(today))
             return None
         log.info("Breaking: daily limit reached, but %s is a big story: drafting it", groups[0][0]["title"][:80])

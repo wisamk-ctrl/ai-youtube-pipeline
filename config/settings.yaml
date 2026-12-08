@@ -766,6 +766,9 @@ breaking:                     # breaking-news Shorts drafted from the news watch
   max_per_day: 2              # (3 until 2026-11-29: seven Shorts went out on 28 Nov and four had no views; founder 2026-11-24 asked for one or two a day)
                               # drafts a day; nothing posts without the founder's `post <week>` on the issue
   auto_post_until: never      # founder 2026-12-02: on for good. A breaking Short whose video and visual checks pass posts on its own (scripts/breaking_auto.py); one with anything flagged still waits for `post <week>`. A date here (ISO, Dubai offset) would end it
+  event_limit:                # founder 2026-12-08: 3 a day during GITEX GLOBAL (Dubai, 7-11 Dec), then back to max_per_day
+    max_per_day: 3
+    until: "2026-12-11T23:59:59+04:00"
   big_story_sources: 5        # a story carried by this many outlets at once still gets a Short past the daily limit (2026-11-23, Jensen returns)
   big_story_extra: 1          # (2 until 2026-11-29)
                               # ...up to this many extra a day

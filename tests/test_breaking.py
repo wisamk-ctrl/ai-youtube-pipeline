@@ -275,3 +275,12 @@ def test_a_short_asks_one_quick_question_on_screen_and_in_the_folder(tmp_path, m
     meta = yaml.safe_load((tmp_path / "reviewed" / week / "breaking.yaml").read_text())
     assert meta["question"] == "Would your company trust one cloud provider now?"
     assert "question" in breaking.SYSTEM
+
+
+def test_the_gitex_week_limit_ends_on_friday():
+    from datetime import datetime, timezone
+    b = {"max_per_day": 2, "event_limit": {"max_per_day": 3, "until": "2026-12-11T23:59:59+04:00"}}
+    assert breaking.daily_limit(b, datetime(2026, 12, 8, 6, 0, tzinfo=timezone.utc)) == 3
+    assert breaking.daily_limit(b, datetime(2026, 12, 11, 19, 59, tzinfo=timezone.utc)) == 3   # 23:59 Dubai
+    assert breaking.daily_limit(b, datetime(2026, 12, 11, 20, 0, 1, tzinfo=timezone.utc)) == 2
+    assert breaking.daily_limit({"max_per_day": 2}, datetime(2026, 12, 8, tzinfo=timezone.utc)) == 2
