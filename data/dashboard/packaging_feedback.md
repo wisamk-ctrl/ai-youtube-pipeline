@@ -19,8 +19,8 @@ Drew the least:
 - Saudi Arabia's Bunyan Platform (0)
 
 Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Jensen: 45 over 3 Shorts
 - Huang: 45 over 3 Shorts
+- Jensen: 45 over 3 Shorts
 - OpenAI: 25 over 10 Shorts
 - Google: 13 over 3 Shorts
 - Anthropic: 6 over 5 Shorts
@@ -32,7 +32,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (4 with retention data)
 
-- Microsoft's Multi-Day Outage and Anthropic's Record IPO: 363 views, 16% viewed on average, +37 subscribers
+- Microsoft's Multi-Day Outage and Anthropic's Record IPO: 364 views, 16% viewed on average, +37 subscribers
 - ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU: 112 views, 27% viewed on average, +10 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 88 views, 27% viewed on average, +0 subscribers
 - NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 26% viewed on average, +3 subscribers
