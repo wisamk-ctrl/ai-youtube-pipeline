@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 5"
+
+# Publishing (drafted 2026-12-08 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e05-ai-agents-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#وكلاء_الذكاء_الاصطناعي", "#الذكاء_الاصطناعي", "#الوكلاء_الأذكياء"]
+tags: [وكلاء الذكاء الاصطناعي, ما هو وكيل الذكاء الاصطناعي, شرح وكلاء الذكاء الاصطناعي, الوكيل الذكي, حقن الأوامر, الذكاء الاصطناعي للأعمال, الإمارات, السعودية, AI agents]
+linkedin_post_ar: |-
+  روبوت المحادثة يجيب، أما الوكيل الذكي فيتصرّف. لكن في مهام المكتب الطويلة، لم يُكمل أفضل وكيل اختُبر في عام 2026 سوى نحو مهمة واحدة من كل خمس إكمالًا تامًّا.
+
+  حلقة شرح جديدة: ما هم وكلاء الذكاء الاصطناعي، وكيف تعمل دورة التخطيط والتنفيذ والتحقق، وأين يخفقون، ولماذا لا يوجد حتى الآن حل مضمون لحقن الأوامر. مع أمثلة من الإمارات والسعودية.
+
+  ما الخطوة التي لن تسمحوا لوكيل بأن يتخذها وحده أبدًا؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #وكلاء_الذكاء_الاصطناعي #الذكاء_الاصطناعي #الوكلاء_الأذكياء
