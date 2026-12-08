@@ -691,4 +691,4 @@ Saudi Arabia also asks why the data is travelling.
 And again, this is information, not legal advice.
 
 [Face]
-Next in the series: AI beyond the UAE and Saudi Arabia. If this helped, give the video a like, subscribe, and tell me in the comments which country's rules you want a full episode on.
+If this helped, give the video a like, subscribe, and tell me in the comments which country's rules you want a full episode on.

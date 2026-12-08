@@ -1,3 +1,18 @@
 # The explainer identity (founder 2026-11-30): config/themes/paper.yaml and the series badge.
 theme: paper
 series_badge: "AI FOR DECISION-MAKERS · EP 2"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#AIPricing", "#AI", "#ArtificialIntelligence"]
+tags: [how much does AI really cost, AI pricing explained, AI pricing, AI costs, cost of AI, AI budget, AI for business, enterprise AI]
+linkedin_post_en: |-
+  What does AI really cost? Gartner, a research firm, said in 2024 that technology chiefs who misread how AI costs grow could get their sums wrong by as much as 1,000 per cent.
+
+  New explainer: the lines an AI budget really has: the licence, usage and rented computing, the costs below the waterline, and people.
+
+  What does this cost per task, and what happens when usage triples?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

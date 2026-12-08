@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 2"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#LLM", "#AI", "#ArtificialIntelligence"]
+tags: [what is an LLM, large language models explained, LLM explained, AI tokens, context window, AI for business, enterprise AI]
+linkedin_post_en: |-
+  Gemini, Claude, GPT: Google calls these systems "essentially autocomplete". So why can the same text cost up to 15 times more in one language?
+
+  New explainer: what a large language model is, and what tokens, parameters, model size and the context window really mean for your bill.
+
+  Has anyone in your team counted how many tokens your own documents become?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

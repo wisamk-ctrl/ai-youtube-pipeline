@@ -114,7 +114,7 @@ Next, what kinds of data some Gulf rules keep in the country.
 [Pause]
 
 [Visual: stock legal folder of Gulf regulations]
-These are examples, not a full list. Our earlier episode on AI rules in the Gulf covers the laws themselves.
+These are examples, not a full list.
 
 [Visual: stock doctor entering patient records on a computer]
 Health data in the UAE comes first.
@@ -249,7 +249,7 @@ Now the core idea. Where data sits, and where the model works on it, are two dif
 [Visual: stock AI chatbot generating an answer on a laptop]
 Inference is the moment an AI model reads your request and produces an answer.
 [Visual: stock GPU chips on a server board, close-up]
-It runs on GPUs, the specialised chips episode 2 explained.
+It runs on specialised chips called GPUs.
 
 [Pause]
 
@@ -559,6 +559,4 @@ And again, this is not legal advice. The current official text and a qualified l
 [Pause 2s]
 
 [Face]
-Next in AI for Decision-Makers: how to write a company AI policy, so your teams know what they can use, and how.
-
 If this helped, please like the video, then subscribe, and tell me in the comments which question your vendor found hardest to answer.

@@ -10,7 +10,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [On-Screen Text: Training: once, months, hardware + staff | Inference: every request, forever, per token]
 
-The first phase is training. Training is how a model learns. NVIDIA, the AI chipmaker, describes it as a model learning a task by adjusting its "weights" using training data. Weights are the model's internal settings, the parameters from our second episode. Picture a huge panel of tiny dials.
+The first phase is training. Training is how a model learns. NVIDIA, the AI chipmaker, describes it as a model learning a task by adjusting its "weights" using training data. Weights are the model's internal settings, also called parameters. Picture a huge panel of tiny dials.
 
 [Pause] During training, the model sees an example and makes a prediction. Then it compares that prediction with the correct answer, and turns its dials to make the gap smaller. NVIDIA says there are "often millions or billions" of these dials, adjusted over many rounds.
 
@@ -18,7 +18,7 @@ That gap between the prediction and the right answer has a name: the loss. Train
 
 [Pause] Once training ends, the dials are fixed. That clears up a common misconception. The model answering you is not adjusting its dials as you chat. It is applying what it already learned, and that is inference, the second phase.
 
-[Pause] Large language models, the kind of AI that reads and writes text, learn from data "often requiring trillions of tokens", NVIDIA says. Tokens, as our second episode explained, are small pieces of text, often a word or part of a word. [Pause] NVIDIA calls this first big stage "pretraining". It says pretraining is "highly resource-intensive" and is done once, to create a base model. A later stage, post-training, adds specialist skills. NVIDIA compares it to job training after school.
+[Pause] Large language models, the kind of AI that reads and writes text, learn from data "often requiring trillions of tokens", NVIDIA says. Tokens are small pieces of text, often a word or part of a word. [Pause] NVIDIA calls this first big stage "pretraining". It says pretraining is "highly resource-intensive" and is done once, to create a base model. A later stage, post-training, adds specialist skills. NVIDIA compares it to job training after school.
 
 For a company, post-training is the part it may actually do itself. Picture a made-up ministry in Riyadh adapting an existing model to its own Arabic documents. [Pause] That is post-training on someone else's base model. The pretraining, the costly first stage, was already paid for by the model's maker.
 
@@ -62,7 +62,7 @@ Think of a call centre that keeps extra agents on shift for the evening rush. So
 
 [On-Screen Text: Google TPU 8t (training) and TPU 8i (inference), announced April 2026]
 
-[Pause] The chip industry has noticed. Google builds its own AI chips, the TPUs from our first episode. Google says its eighth generation, announced in April 2026, is split into two chips for the first time: one for training, and one for inference.
+[Pause] The chip industry has noticed. Google builds its own AI chips, called TPUs. Google says its eighth generation, announced in April 2026, is split into two chips for the first time: one for training, and one for inference.
 
 Deloitte predicted that the market for chips built for inference would pass 50 billion dollars in 2026.
 
@@ -128,7 +128,7 @@ The IEA puts simple questions in perspective. If every ordinary internet search 
 
 [Pause] But not every question is simple. Epoch AI estimated that feeding a model about 200 pages raises one query to almost 40 watt-hours.
 
-Epoch's middle case helps. A 10,000-token input, a long report, takes about 2.5 watt-hours. [Pause] The pattern is simple: the more text you send, the more the model must process, and the more energy each answer takes. And the IEA says video, reasoning and agents can use hundreds or thousands of times more energy per query. Agents are AI systems that carry out multi-step tasks on their own, the subject of our fifth episode.
+Epoch's middle case helps. A 10,000-token input, a long report, takes about 2.5 watt-hours. [Pause] The pattern is simple: the more text you send, the more the model must process, and the more energy each answer takes. And the IEA says video, reasoning and agents can use hundreds or thousands of times more energy per query. Agents are AI systems that carry out multi-step tasks on their own.
 
 [Pause] Training, by contrast, comes in big bursts. Stanford's AI Index estimates that training GPT-4, in 2023, produced 5,184 tons of emissions. [Pause] The average American, it says, produces 18 tons a year.
 
@@ -160,7 +160,7 @@ And cheaper tokens invite far more use. [Pause] In May 2026, Google's chief exec
 
 So both things are true at once. Each token gets cheaper, and the total bill can still grow, because use can grow faster still.
 
-[Pause] Running AI on your own premises has a price too. Take a single server with eight GPUs, the chips from our first episode that most AI runs on. Deloitte puts it at 300,000 to 500,000 dollars. [Pause] A full rack of 72 GPUs? Three to five million dollars.
+[Pause] Running AI on your own premises has a price too. Take a single server with eight GPUs, the chips that most AI runs on. Deloitte puts it at 300,000 to 500,000 dollars. [Pause] A full rack of 72 GPUs? Three to five million dollars.
 
 So a company faces a choice. It can rent inference from a cloud provider and pay per token, with nothing up front. Or it can buy servers, and pay up front whether traffic is high or low. [Pause] Which is cheaper depends on how heavy and how steady the use is, and how well the company can forecast it.
 
@@ -200,4 +200,4 @@ One: training is the degree, paid once, mostly in hardware and staff. Inference 
 
 [Pause 2s]
 
-Next in AI Explained: open versus closed models. One way to control that running bill is to run the model yourself, and that needs open weights. If this helped, please like the video. Then subscribe, and tell me in the comments how AI is planned where you work.
+If this helped, please like the video. Then subscribe, and tell me in the comments how AI is planned where you work.

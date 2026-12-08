@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 4"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#OpenSourceAI", "#AI", "#ArtificialIntelligence"]
+tags: [open source AI models, open source AI models explained, open weights, open vs closed AI models, open source LLM, AI licences, AI for business]
+linkedin_post_en: |-
+  OpenAI, the company behind ChatGPT, has released AI models anyone can download and use commercially. So what is being given away?
+
+  New explainer: what "open weights" means for your data, costs and lawyers, how open weights differ from open source, and why to read the licence, not the label.
+
+  Could your company name the licence behind every AI model it runs today?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

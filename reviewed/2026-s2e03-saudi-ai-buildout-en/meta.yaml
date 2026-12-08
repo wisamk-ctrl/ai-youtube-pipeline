@@ -6,21 +6,6 @@ episode_title_en: "HUMAIN AI Explained: Saudi Arabia's AI Build-Out"
 cold_open_hook_en: HUMAIN, Saudi Arabia's national AI company, has announced plans for hundreds of thousands of
   AI chips; US approvals so far cover a fraction. This episode explains how to tell planned AI from plugged-in AI.
 thumbnail_text_en: 600,000 VS 35,000
-hashtags:
-- '#SaudiArabia'
-- '#HUMAIN'
-- '#AI'
-- '#Vision2030'
-tags:
-- HUMAIN Saudi Arabia
-- what is HUMAIN
-- HUMAIN NVIDIA
-- Saudi AI strategy
-- SDAIA ALLaM
-- Saudi data centres
-- Aramco HUMAIN
-- Saudi vs UAE AI
-- Saudi AI chips
 chapters_draft:
 - 600,000 chips announced
 - From strategy to HUMAIN
@@ -34,3 +19,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 3"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#HUMAIN", "#AI", "#SaudiArabia"]
+tags: [HUMAIN, HUMAIN AI, HUMAIN Saudi, what is HUMAIN, Saudi Arabia AI, ALLaM, Saudi data centres, Saudi Arabia]
+linkedin_post_en: |-
+  In late 2025, HUMAIN, Saudi Arabia's national AI company, said its NVIDIA project would include about 600,000 chips. US approvals so far cover up to 35,000.
+
+  New explainer: how Saudi Arabia went from a national AI strategy to HUMAIN, the deals, the power, the people, and how to tell how much is actually plugged in.
+
+  Which number would you track: chips approved, megawatts live, or paying customers?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

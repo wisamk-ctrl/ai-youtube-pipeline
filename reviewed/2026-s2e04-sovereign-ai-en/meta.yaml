@@ -7,20 +7,6 @@ cold_open_hook_en: Gulf states say they want their own AI, yet much of the hardw
   from abroad. This episode explains what sovereign AI means, layer by layer, and which layers a country can really
   own.
 thumbnail_text_en: 270-DAY DEADLINE
-hashtags:
-- '#SovereignAI'
-- '#UAE'
-- '#SaudiArabia'
-- '#AI'
-tags:
-- sovereign AI
-- what is sovereign AI
-- AI sovereignty Gulf
-- US chip export controls UAE
-- AI diffusion rule
-- G42 Microsoft
-- UAE A:5 export status
-- Control Steer Depend
 chapters_draft:
 - What sovereign AI means
 - Why every country wants it
@@ -33,3 +19,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 4"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#SovereignAI", "#AI", "#ArtificialIntelligence"]
+tags: [sovereign AI, what is sovereign AI, sovereign AI explained, AI sovereignty, Gulf AI, chip export rules, UAE, Saudi Arabia, Qatar]
+linkedin_post_en: |-
+  The US and China control more than 90 per cent of the world's AI data-centre capacity, the Tony Blair Institute says. So what does a Gulf state own when it says "our own AI"?
+
+  New explainer: what sovereign AI really means, layer by layer, the different routes of the UAE, Saudi Arabia and Qatar, and why advanced chips come with conditions.
+
+  Which layer would you build at home first?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

@@ -32,7 +32,7 @@ It has three arms: the National Center for AI, the National Data Management Offi
 [Visual: stock government cloud servers in a secure data hall]
 SDAIA lists its pillars as regulation, government cloud, national platforms, and what it calls global leadership in Arabic language technologies. [Pause]
 [Visual: title One authority, three jobs]
-So one authority writes data rules, runs government platforms, and builds Arabic AI. Episode six of this series covers the rules side.
+So one authority writes data rules, runs government platforms, and builds Arabic AI.
 
 [Pause]
 
@@ -116,8 +116,6 @@ Amin's ambition, as he told CNBC: "We want to be the third-largest AI provider i
 
 [Visual: stock business executives signing an agreement]
 Next, the partners, and the gap between chips announced and chips approved.
-[Visual: title Episode five: the data centre boom]
-Episode five of this series looks at the data-centre boom behind these deals. Here are the deals themselves.
 
 [Pause]
 
@@ -127,7 +125,7 @@ A GPU is a graphics chip.
 [Visual: stock GPU cluster with blinking lights]
 It does the heavy maths that trains and runs AI.
 [Visual: stock electrical substation power lines]
-Data centre size is measured in power, in megawatts and gigawatts. Episode five explains them; in short, a gigawatt is a thousand megawatts.
+Data centre size is measured in power, in megawatts and gigawatts. In short, a gigawatt is a thousand megawatts.
 
 [On-Screen Text: NVIDIA: up to 500 MW | first phase 18,000 GB300 chips (May 2025)]
 
@@ -370,8 +368,8 @@ Chips are only half the story.
 [Visual: stock team of engineers at computers in an office]
 The other half is models and people.
 
-[Visual: title Episode one: the Arabic AI models compared]
-Episode one of this series explains how ALLaM was trained, and compares it with the region's other Arabic models. Here, the question is who builds and runs them. [Pause]
+[Visual: title Who builds and runs the models]
+Here, the question is who builds and runs the models. [Pause]
 [Visual: stock neural network connections animation]
 Take ALLaM 7B, the public version with seven billion parameters, a rough measure of a model's size.
 [Visual: source 0fbaf8ce67]
@@ -489,14 +487,14 @@ S&P also expects the two countries to hold more than 80 per cent of the region's
 [Visual: title Two ways to organise]
 The two also organise differently. [Pause]
 [Visual: stock several teams working in separate glass meeting rooms]
-In the UAE, as episode two showed, several bodies share the work: G42 builds, MGX invests, MBZUAI and TII do research.
+In the UAE, several bodies share the work: G42 builds, MGX invests, MBZUAI and TII do research.
 [Visual: stock one large team gathered in an open-plan office]
 In Saudi Arabia, the sources describe one national company, HUMAIN, building the whole stack, now backed by PIF and Aramco together.
 
 [Pause]
 
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
-The UAE's 5 gigawatt AI campus, which episode five covers, is anchored by Stargate UAE, a 1 gigawatt cluster. [Pause]
+The UAE's 5 gigawatt AI campus is anchored by Stargate UAE, a 1 gigawatt cluster. [Pause]
 [Visual: number up to 35,000 each | GB300 chips authorised for G42 and HUMAIN, November 2025]
 On chips, the two started level. The November 2025 approvals you heard earlier covered up to 35,000 GB300 chips each, for G42 as well as HUMAIN. [Pause]
 [Visual: title Category A-five]
@@ -531,4 +529,4 @@ The hiring gap and US export approvals are the things to watch.
 [Pause 2s]
 
 [Face]
-Next in this series: Sovereign AI, and why Gulf states want their own. If this helped, give the video a like, subscribe, and tell me in the comments which number you'd track: chips approved, megawatts live, or paying customers.
+If this helped, give the video a like, subscribe, and tell me in the comments which number you'd track: chips approved, megawatts live, or paying customers.

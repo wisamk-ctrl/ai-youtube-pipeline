@@ -1,3 +1,18 @@
 # The explainer identity (founder 2026-11-30): config/themes/paper.yaml and the series badge.
 theme: paper
 series_badge: "AI FOR DECISION-MAKERS · EP 3"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#DataSovereignty", "#AI", "#ArtificialIntelligence"]
+tags: [data sovereignty vs data residency, data sovereignty, data residency, data localisation, AI data residency, AI for business, enterprise AI, UAE]
+linkedin_post_en: |-
+  Your AI vendor says your data stays in the UAE. That promise is often about where it is stored. Where the model actually reads it can be another country.
+
+  New explainer: residency, localisation and sovereignty are different, storage is not processing, and in-country is not the same as resilient. Not legal advice.
+
+  If your regulator asked where the model ran, not just where the data sits, could you show them the page?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

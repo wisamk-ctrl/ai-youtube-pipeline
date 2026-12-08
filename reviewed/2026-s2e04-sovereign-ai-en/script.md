@@ -222,8 +222,6 @@ WAM reports its computing power is reserved for US hyperscalers, the giant cloud
 
 [Visual: source f2a13ffab4]
 Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by OpenAI and Oracle.
-[Visual: title Episode 5: the data centre boom]
-Episode five in this series follows how that build is going, and explains what gigawatts mean in practice.
 
 [Pause]
 
@@ -254,8 +252,8 @@ The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by 
 
 [Pause]
 
-[Visual: title Episode 3: Saudi Arabia's build-out]
-Its partners include NVIDIA, which plans large AI data centres with it. Episode three covers those deals in detail.
+[Visual: title Saudi Arabia's build-out]
+Its partners include NVIDIA, which plans large AI data centres with it.
 [Visual: stock Arabic chatbot conversation on a smartphone]
 HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority.
 
@@ -275,8 +273,6 @@ The news site Middle East AI News wrote that Qatar "has been slower to invest" t
 
 [Visual: number 20 billion dollars | Brookfield and Qai joint venture]
 That same month, Qai and Brookfield, a global investment firm, announced an AI infrastructure joint venture worth 20 billion dollars. [Pause]
-[Visual: title Episode 7: beyond the UAE and Saudi Arabia]
-Episode seven looks at that deal more closely.
 
 [Visual: stock Arabic text on a laptop screen]
 Qatar's own Arabic model, Fanar, launched in December 2024.
@@ -477,7 +473,7 @@ The real question, he says, is "who holds the off-switch."
 [Visual: stock security fence around a data center]
 Then there is physical risk.
 [Visual: source d7c53a0530]
-In March 2026, AWS said two of its UAE facilities were "directly struck" by drones. Episode five covers what followed, in the UAE and in Bahrain.
+In March 2026, AWS said two of its UAE facilities were "directly struck" by drones.
 
 [On-Screen Text: AWS statement, March 2026]
 
@@ -587,6 +583,4 @@ That is why the useful test is which layers you control, and which you rent.
 [Pause]
 
 [Face]
-Next in the series: the Gulf's AI data centre boom. What does a five-gigawatt campus actually mean, and what does it take to power it?
-
 If this helped, give the video a like, then subscribe, and tell me in the comments which layer you'd build at home first.

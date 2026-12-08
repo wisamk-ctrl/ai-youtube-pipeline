@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 1"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#GPU", "#AI", "#ArtificialIntelligence"]
+tags: [CPU vs GPU, CPU vs GPU vs TPU vs NPU, what is a GPU, what is an NPU, AI chips explained, NVIDIA, AI for business]
+linkedin_post_en: |-
+  Four chips, four sets of initials: CPU, GPU, TPU and NPU.
+
+  New explainer: which chip does what, why NVIDIA sits at the centre, and which one your budget really pays for. With examples from Saudi Arabia, Abu Dhabi and Qatar.
+
+  Will our region's real advantage be the chips it buys, or the electricity behind them?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

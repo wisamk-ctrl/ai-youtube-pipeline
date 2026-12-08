@@ -7,22 +7,6 @@ cold_open_hook_en: Arabic is spoken by hundreds of millions, yet it is about hal
   explains why that makes Arabic hard for AI, who builds the region's Arabic models (Jais, Falcon, ALLaM, Fanar),
   and how to read the leaderboard claims.
 thumbnail_text_en: HALF A PERCENT
-hashtags:
-- '#ArabicAI'
-- '#UAE'
-- '#SaudiArabia'
-- '#Qatar'
-tags:
-- Arabic LLM
-- best Arabic AI model
-- Jais vs Falcon
-- Falcon Arabic
-- Jais 2
-- ALLaM HUMAIN
-- Fanar Qatar
-- Open Arabic LLM Leaderboard
-- Arabic tokenization
-- Arabic AI
 chapters_draft:
 - Arabic is half a percent of the web
 - Why Arabic is hard for AI
@@ -36,3 +20,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 1"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#ArabicAI", "#AI", "#ArtificialIntelligence"]
+tags: [Arabic AI models, Arabic LLM, Jais AI, Falcon Arabic, ALLaM, Fanar, Arabic AI, UAE, Saudi Arabia]
+linkedin_post_en: |-
+  Arabic is a whole region's language. Yet Qatar's research institute QCRI says it's half a per cent of web data.
+
+  New explainer: why Arabic is hard for AI, the different roads Jais, Falcon, ALLaM and Fanar take, and how to read every "number one" claim.
+
+  When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model, or a global model that has simply got better at Arabic?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

@@ -7,22 +7,6 @@ cold_open_hook_en: 'In the UAE, one AI tool can fall under any of three data pro
   the Gulf''s AI and data rules: the UAE''s three regimes, Saudi Arabia, Qatar, moving data across borders, and
   the banks'' AI guidance.'
 thumbnail_text_en: ONE TOOL, THREE LAWS
-hashtags:
-- '#UAE'
-- '#SaudiArabia'
-- '#DataProtection'
-- '#AI'
-tags:
-- UAE PDPL explained
-- UAE AI law
-- DIFC Regulation 10
-- DIFC vs ADGM data protection
-- Saudi PDPL
-- SDAIA AI ethics
-- GCC data protection laws
-- AI regulation Middle East
-- CBUAE AI guidance
-- cross-border data transfer UAE
 chapters_draft:
 - One AI tool, three laws
 - Why there is no single Gulf AI law
@@ -37,3 +21,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 6"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#AIRegulation", "#AI", "#ArtificialIntelligence"]
+tags: [AI regulation, AI regulation in the Gulf, UAE AI regulation, DIFC Regulation 10, Saudi PDPL, data protection UAE, AI governance, Qatar]
+linkedin_post_en: |-
+  In the UAE, one AI tool can fall under any of three data protection laws. Which one depends on which side of a free-zone line your company sits.
+
+  New explainer: a map of the Gulf's AI and data rules: the UAE's three systems, DIFC and ADGM, Saudi Arabia, the banks' sector rules, and why moving data is the hard part. Information, not legal advice.
+
+  Which country's rules do you want a full episode on?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

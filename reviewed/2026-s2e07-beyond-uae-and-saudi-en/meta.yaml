@@ -6,21 +6,6 @@ episode_title_en: "AI in the Middle East: Qatar, Egypt, Türkiye and Beyond"
 cold_open_hook_en: Beyond Abu Dhabi and Riyadh, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Türkiye and Morocco
   are each betting on AI in their own way. This episode maps what each is building, and which can show results.
 thumbnail_text_en: THE OTHER AI BETS
-hashtags:
-- '#Qatar'
-- '#Egypt'
-- '#Turkiye'
-- '#AI'
-tags:
-- Qatar AI strategy
-- Egypt Karnak AI
-- Türkiye AI action plan
-- Jordan AI strategy
-- Morocco AI 2030
-- Kuwait Microsoft AI
-- Oman AI
-- Middle East AI countries
-- Fanar
 chapters_draft:
 - 'Qatar: capital and an Arabic voice'
 - Kuwait, Bahrain and Oman
@@ -33,3 +18,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 7"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#MiddleEastAI", "#AI", "#ArtificialIntelligence"]
+tags: [AI in the Middle East, Middle East AI, Qatar AI, Egypt AI, Türkiye AI, Jordan AI, Morocco AI, Fanar]
+linkedin_post_en: |-
+  Jordan has 68 AI projects, and it publishes its progress: 42 are under way or finished. So who else, beyond the UAE and Saudi Arabia, can show results?
+
+  New explainer: what Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Türkiye and Morocco are each betting on, and how to tell results from plans.
+
+  The question I'd ask of any plan: what will actually run on this, and who will measure it?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.
