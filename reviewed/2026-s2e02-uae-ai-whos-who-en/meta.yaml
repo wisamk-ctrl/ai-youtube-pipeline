@@ -6,22 +6,6 @@ episode_title_en: "G42, MGX and MBZUAI Explained: Who Runs AI in the UAE?"
 cold_open_hook_en: 'Three institutions sit at the centre of the UAE''s AI plans: a council, a company and an investment
   firm. This episode maps who sets the rules, who holds the money, who builds, and how the US partnership fits.'
 thumbnail_text_en: WHO RUNS UAE AI?
-hashtags:
-- '#UAE'
-- '#AbuDhabi'
-- '#AI'
-- '#G42'
-tags:
-- G42 explained
-- what is MGX
-- UAE AI strategy 2031
-- Stargate UAE
-- Microsoft G42
-- MBZUAI
-- Falcon TII
-- Abu Dhabi AI companies
-- AIATC
-- UAE AI
 chapters_draft:
 - One council, one company, one fund
 - Who sets the rules
@@ -36,3 +20,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 2"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#G42", "#AI", "#UAE"]
+tags: [G42, G42 explained, MGX, MBZUAI, AI in the UAE, Abu Dhabi AI, Stargate UAE, UAE]
+linkedin_post_en: |-
+  Three institutions sit at the centre of the UAE's AI plans: a council, a company and an investment firm.
+
+  New explainer: who sets the rules, who holds the money, who builds, and where America fits. G42 builds and operates, Mubadala and MGX hold the money, ATRC, TII and MBZUAI do the research, and Dubai drives adoption.
+
+  What would you like explained next?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

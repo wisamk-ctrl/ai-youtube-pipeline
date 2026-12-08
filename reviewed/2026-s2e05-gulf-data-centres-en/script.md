@@ -158,8 +158,6 @@ He said it would add "anywhere between 200 to 500 megawatts per quarter." [Pause
 He said the chips would be mostly NVIDIA's, with some from AMD and Cerebras, two other chipmakers.
 [Visual: source 0fbb2932e5]
 To get export licences for them, G42 gave security assurances to the US government.
-[Visual: title Episode 4: sovereign AI and the export rules]
-Episode four in this series explains those export rules.
 
 [Visual: stock huge data center complex aerial at sunset]
 The goal is the full 5 gigawatts.
@@ -217,7 +215,7 @@ For 2034, the target was 6.6 gigawatts.
 [Visual: number 77 billion dollars | Cost of the 2034 target, per HUMAIN's chief executive]
 Its chief executive said that would cost 77 billion dollars at market rates at the time.
 [Visual: title Targets have moved]
-Episode three covers how those targets have moved since.
+Those targets have moved since.
 
 [On-Screen Text: HUMAIN target: 1.9 GW by 2030, 6.6 GW by 2034 (company, May 2025)]
 
@@ -232,7 +230,7 @@ The target was the second quarter of 2026. Their launch was not confirmed in our
 HUMAIN has also said its land in the Eastern Province could host 10 data centres of 200 megawatts each.
 
 [Visual: stock long row of server cabinets in a cloud data center]
-The partner list is long, and episode three goes through it deal by deal. A few matter here.
+The partner list is long. A few matter here.
 [Visual: number more than 5 billion dollars | HUMAIN and AWS AI Zone]
 HUMAIN announced an "AI Zone" with AWS, Amazon's cloud business, worth more than 5 billion dollars.
 [Visual: stock cloud computing data hall with blue lights]
@@ -270,8 +268,7 @@ Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an 
 
 [Visual: source 91a989ed7b]
 In Qatar, the national AI company Qai formed an AI infrastructure venture worth 20 billion dollars with Brookfield, the investment firm.
-[Visual: title Episode 7 covers Qai]
-That was in December 2025, and episode seven covers it.
+That was in December 2025.
 [Visual: title Syntys breaks ground: 20 MW in Qatar, November 2026]
 In November 2026, Syntys, a data centre company carved out of the telecoms group Ooredoo, broke ground on a 20-megawatt site in Qatar.
 [Visual: stock dense GPU server rack with many cables]
@@ -550,4 +547,4 @@ The 2026 strikes showed that data kept in a single zone can be lost.
 [Pause]
 
 [Face]
-Next in our AI in the Gulf series: AI rules in the Gulf, and what businesses need to know. If this helped, give the video a like, then subscribe and tell me in the comments: if one building went dark, would your systems keep running?
+If this helped, give the video a like, then subscribe and tell me in the comments: if one building went dark, would your systems keep running?

@@ -526,4 +526,4 @@ The useful questions are who measured it, when, against whom, and what the licen
 [Visual: stock Abu Dhabi skyline at night]
 Jais, Falcon and K2 all come from Abu Dhabi.
 [Face]
-Next: the who's who of AI in the UAE, and how G42, TII and MBZUAI fit together. If this helped, give the video a like, then subscribe and tell me in the comments which model you'd test first.
+If this helped, give the video a like, then subscribe and tell me in the comments which model you'd test first.

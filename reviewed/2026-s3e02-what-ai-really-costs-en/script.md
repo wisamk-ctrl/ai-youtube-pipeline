@@ -96,7 +96,7 @@ Microsoft's page warns that some AI features "may result in charges based on usa
 OpenAI lets businesses that hit a usage limit buy extra shared credits.
 
 [Visual: stock text characters streaming on a screen animation]
-That usage is often measured in tokens, the small pieces of text AI is billed by. We covered tokens in AI Explained episodes two and three. [Pause] In a 2026 survey by McKinsey, a management consulting firm, about one in five respondents said these running costs limited their AI use.
+That usage is often measured in tokens, the small pieces of text AI is billed by. [Pause] In a 2026 survey by McKinsey, a management consulting firm, about one in five respondents said these running costs limited their AI use.
 
 [Section: The fuel: rented computing]
 
@@ -154,7 +154,7 @@ Deloitte, the professional services firm, surveyed senior leaders in 2026. [Paus
 [Visual: number 74 per cent | say data residency and in-region compute matter, Deloitte 2026]
 74 per cent said data residency and in-region compute are at least moderately important.
 [Visual: stock storage servers in a regional data center]
-Data residency means where your data is stored, the subject of the next episode; in-region compute means computing power located nearby. [Pause]
+Data residency means where your data is stored; in-region compute means computing power located nearby. [Pause]
 [Visual: number 100 per cent | Abu Dhabi sovereign cloud adoption goal]
 Abu Dhabi's government strategy aims for 100 per cent sovereign cloud adoption.
 [Visual: stock Abu Dhabi government buildings at dusk]
@@ -255,7 +255,7 @@ at 4.44 million dollars.
 [Visual: number about 670,000 dollars | added by a high level of shadow AI]
 A high level of "shadow AI" added about 670,000 dollars on top.
 [Visual: stock employee using an unapproved app on a phone at work]
-Shadow AI means staff using AI tools the company never approved. Episode 4 looks at it closely.
+Shadow AI means staff using AI tools the company never approved.
 
 [Visual: stock access control login on a corporate laptop]
 IBM also found that [Pause]
@@ -533,6 +533,4 @@ And if you can't see your cost per task, you can't tell a good use case from an 
 [Pause 2s]
 
 [Face]
-Once you know what AI costs, the next question is where your data can legally go. Next in AI for Decision-Makers: data residency, and why where your data lives decides which AI you can use.
-
 If this helped, please like the video, then subscribe and tell me in the comments what surprised you most.

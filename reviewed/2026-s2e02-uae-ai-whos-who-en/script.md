@@ -122,8 +122,6 @@ Core42's European headquarters is in Dublin, with computing in Italy and France.
 Inception didn't stay merged. In August 2024, G42 spun it back out to build AI models.
 [Visual: stock open laptop with a colourful programming interface]
 Inception has released 20 open-source Jais models, Arabic AI models that anyone can download and use. [Pause]
-[Visual: title Episode one: the Arabic AI models]
-Episode one of this series covers those models in depth.
 [Visual: title Inception42: a G42 subsidiary]
 By November 2026, Abu Dhabi's Media Office was calling the company Inception42, a G42 subsidiary.
 
@@ -160,7 +158,7 @@ G42 is also building abroad. [Pause] Core42, its cloud arm, says it runs 10 oper
 [Visual: stock New York City skyline at dusk]
 In June 2026, it announced an expansion of its New York site to 60 megawatts. [Pause]
 [Visual: stock high voltage power lines at sunset]
-Megawatts and gigawatts measure electrical power, and AI data centres are now sized by the power they use. Episode five of this series explains them.
+Megawatts and gigawatts measure electrical power, and AI data centres are now sized by the power they use.
 [Visual: stock Ho Chi Minh City skyline aerial]
 In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars.
 [Visual: stock supercomputer cluster with glowing lights]
@@ -460,6 +458,4 @@ Three: American chips and partnerships arrive with security conditions attached.
 [Pause 2s]
 
 [Face]
-Next in this series: Saudi Arabia's AI build-out, explained.
-
 If this helped, give the video a like, then subscribe, and tell me in the comments what you'd like explained next.

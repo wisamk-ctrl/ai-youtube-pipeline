@@ -131,8 +131,6 @@ So a question to a vendor is often also a question about the vendor's own suppli
 
 [Pause]
 
-[Visual: stock chatbot conversation on a laptop screen]
-If terms like large language model or hallucination are new, series one explains them.
 [Visual: title The 10-question scorecard]
 Now, the scorecard.
 
@@ -195,7 +193,7 @@ Question two: where is our data stored, and where is it processed?
 [Pause]
 
 [Visual: stock data center server racks]
-Those are two separate questions. Episode 3 of this series covers them in depth; here is the short version.
+Those are two separate questions. Here is the short version.
 
 [On-Screen Text: Stored ≠ Processed]
 
@@ -208,7 +206,7 @@ Think of leasing a car. It is registered and parked in Dubai. That is your data 
 
 If the engine work happens in another country, the car still crosses the border.
 [Visual: stock GPU chip on a circuit board, close-up]
-That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs, which the next episode explains.
+That engine work is inference: the moment the model actually computes an answer, on powerful chips called GPUs.
 
 [Pause]
 
@@ -243,7 +241,7 @@ It also reported that residency would then apply only to new workspaces. An exis
 [Visual: source 0a140fa9d3]
 Microsoft announced in October 2025 that Microsoft 365 Copilot would process data inside the UAE.
 [Visual: stock Abu Dhabi skyline at night]
-It named data centres in Dubai and Abu Dhabi. Episode 3 follows the dates. As of December 2026, we found no Microsoft confirmation that it is live.
+It named data centres in Dubai and Abu Dhabi. As of December 2026, we found no Microsoft confirmation that it is live.
 [Visual: stock data center corridor with blue server lights]
 Microsoft says data stays in the country "under normal operations".
 [Visual: stock office worker typing a question to an AI assistant]
@@ -559,7 +557,7 @@ A newer UK government guide, its 2025 AI Playbook, warns of hidden costs.
 
 Pricing can also hide in features.
 [Visual: source 4f6cdbf892]
-As of late 2026, OpenAI says data residency comes at no extra cost on Enterprise and Education plans. The next episode goes deep on costs.
+As of late 2026, OpenAI says data residency comes at no extra cost on Enterprise and Education plans.
 
 [Visual: title Q10: Who carries the risk?]
 Question ten: who carries the risk if something infringes or harms someone?
@@ -637,4 +635,4 @@ Ten questions, one scorecard, and a much better contract conversation.
 [Pause 2s]
 
 [Face]
-Next in AI for Decision-Makers: what AI really costs, from licences and cloud to people and hidden costs. If this helped, please like the video, then subscribe and tell me in the comments which question you'll ask first.
+If this helped, please like the video, then subscribe and tell me in the comments which question you'll ask first.

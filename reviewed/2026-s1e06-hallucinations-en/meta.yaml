@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 6"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#AIHallucinations", "#AI", "#ArtificialIntelligence"]
+tags: [AI hallucinations explained, AI hallucination, why does AI hallucinate, why AI makes things up, LLM hallucination, AI for business, enterprise AI]
+linkedin_post_en: |-
+  In one claim before London's High Court, 45 legal citations were examined. 18 did not exist.
+
+  New explainer: what an AI hallucination is, why it happens, and the known guard-rails: ground the model in your documents, check answers automatically, demand citations, and allow "I don't know".
+
+  Would your customers accept fewer answers in exchange for fewer wrong ones?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

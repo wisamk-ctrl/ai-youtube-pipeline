@@ -30,13 +30,13 @@ The design behind these models is called the Transformer, proposed in a 2017 res
 
 That's the whole idea of attention: each word is read in the light of every other word. It's how the model keeps track of who did what, across a long sentence or a long document.
 
-Why did the Transformer take over? Its authors said it was more parallelizable, and needed significantly less time to train. Parallel means many calculations at once, which is exactly what the GPUs from our first episode are built for. [Pause] Their English-to-French translation model trained in three and a half days, on eight GPUs.
+Why did the Transformer take over? Its authors said it was more parallelizable, and needed significantly less time to train. Parallel means many calculations at once, which is exactly what GPUs, the chips that most AI runs on, are built for. [Pause] Their English-to-French translation model trained in three and a half days, on eight GPUs.
 
 Now the catch. A predictor is built to sound plausible, not to be right. [Pause] Google lists the problems plainly. LLMs hallucinate, meaning they confidently state things that are false. They consume enormous computing power and electricity. And they can show bias.
 
 [Pause] Trendyol, a Turkish e-commerce company, says so on its own model's card. The model is "primarily designed to predict the next token" and may produce inaccurate information.
 
-What does this mean for a business? Picture a made-up bank in Riyadh using an assistant to draft replies to customer emails. Every draft is a prediction of what a good reply looks like. [Pause] Most drafts may read well. But the model itself does not check them against the bank's records, so a person or a system still has to. Our episode on hallucinations covers how companies guard against this.
+What does this mean for a business? Picture a made-up bank in Riyadh using an assistant to draft replies to customer emails. Every draft is a prediction of what a good reply looks like. [Pause] Most drafts may read well. But the model itself does not check them against the bank's records, so a person or a system still has to.
 
 [Section: Tokens, the unit you pay for]
 
@@ -60,7 +60,7 @@ Google adds two terms. The full set of tokens a model knows is its vocabulary. S
 
 Here's what that means in practice. Picture a made-up government call centre in the Gulf, answering in Arabic and English. [Pause] If Arabic text becomes more tokens on a given model, each Arabic conversation costs more, runs slower and fills the model's memory sooner. Same service, a different bill by language.
 
-So is your language one of the expensive ones? [Pause] That 15-times figure is the widest gap across many languages, not an Arabic number. The honest answer is to test your own documents. Our episode on Arabic AI models goes deeper.
+So is your language one of the expensive ones? [Pause] That 15-times figure is the widest gap across many languages, not an Arabic number. The honest answer is to test your own documents.
 
 That is also why builders adapt tokenizers, the tools that split text into tokens. Türkiye's Turkcell built a Turkish model on top of an open model called Mistral Seven-B. According to its public fact sheet, the model card, its tokenizer was "specifically extended for Turkish".
 
@@ -98,15 +98,15 @@ The paper says Chinchilla also beat far bigger models of the time, including Meg
 
 [On-Screen Text: Llama 3 8B: ~200B tokens suggested, 15T+ used (Meta, 2024)]
 
-Why train a small model far longer than the rule says? Because training is paid once, while a smaller model is cheaper every time it runs. Our next episode, on training versus inference, unpacks that trade.
+Why train a small model far longer than the rule says? Because training is paid once, while a smaller model is cheaper every time it runs.
 
-[Pause] Our region has been building its own models too. For Arabic, a 2023 research paper introduced Jais, an Arabic-centric open model with 13 billion parameters. It was trained on a mix of Arabic and English text, plus code. [Pause] Its authors say it beat existing open Arabic and multilingual models in Arabic, by a sizable margin. Our AI in the Gulf series covers it in depth.
+[Pause] Our region has been building its own models too. For Arabic, a 2023 research paper introduced Jais, an Arabic-centric open model with 13 billion parameters. It was trained on a mix of Arabic and English text, plus code. [Pause] Its authors say it beat existing open Arabic and multilingual models in Arabic, by a sizable margin.
 
 In the Gulf, the headline number came from Saudi Aramco. It launched METABRAIN at the LEAP technology event in Riyadh, in March 2024. [Pause] At launch, Gulf News and AGBI reported 250 billion parameters, trained on 7 trillion data points from the company's history.
 
 Then the momentum shifted toward small models. [Pause] Abu Dhabi's Technology Innovation Institute, or TII, released Falcon 3 in December 2024. The largest size has 10 billion parameters, and TII says they run on laptops and a single graphics chip.
 
-TII also offers quantized versions. That means the same model with each number stored in less detail, so it needs less memory and computing. Google does the same with its Gemma models. [Pause] It's the trick from our first episode that helps AI run on a laptop's NPU.
+TII also offers quantized versions. That means the same model with each number stored in less detail, so it needs less memory and computing. Google does the same with its Gemma models. [Pause] It's a trick that helps AI run on a laptop's NPU, the chip that takes the core AI maths at low power.
 
 [Pause] Small can go very small. In 2024, a research team described phi-3-mini, a model of 3.8 billion parameters. They say it rivals GPT-3.5 on academic tests, "despite being small enough to be deployed on a phone". That's their own claim, from their own tests.
 
@@ -132,7 +132,7 @@ Parameters are what a model knows. The context window is what it can see while a
 
 Anthropic defines the context window as everything the model can refer to while answering, including its own reply. It calls it a "working memory", separate from training.
 
-That last part matters. What sits in the window is not learned. When you paste your company's policy into a chat, the model can use it for that answer. It does not permanently learn it. [Pause] Teaching a model your own data is a different job, and our episode on RAG and fine-tuning covers it.
+That last part matters. What sits in the window is not learned. When you paste your company's policy into a chat, the model can use it for that answer. It does not permanently learn it. [Pause] Teaching a model your own data is a different job.
 
 [Pause] Picture a seasoned air-traffic controller. Years of training built their instincts. Those are the parameters, fixed before the shift starts. [Pause] The radar screen shows only the flights in range right now. That is the context window.
 
@@ -182,11 +182,11 @@ And prices move. Vendors change them often: one Google list price doubled on 1 D
 
 Even location can change the price. As of late 2026, Anthropic applies a 1.1 times multiplier when its newer models run only in the US. So where a model runs is a cost question too.
 
-[Pause] That brings us to the region. Running a model to get answers is called inference, the subject of our next episode. On 19 October 2026, the bank Emirates NBD and OpenAI made an announcement. [Pause] The bank says it will be the first in the Middle East and North Africa to run GPT models on inference infrastructure inside the UAE.
+[Pause] That brings us to the region. Running a model to get answers is called inference. On 19 October 2026, the bank Emirates NBD and OpenAI made an announcement. [Pause] The bank says it will be the first in the Middle East and North Africa to run GPT models on inference infrastructure inside the UAE.
 
 [On-Screen Text: Emirates NBD: OpenAI GPT models on in-country inference in the UAE (Oct 2026)]
 
-The bank plans to use them for customer service, risk and compliance, workflow automation and staff productivity. It says running inside the UAE supports data residency, privacy and operational resilience. Data residency means keeping data inside a chosen region; our episode on open and closed models covers it.
+The bank plans to use them for customer service, risk and compliance, workflow automation and staff productivity. It says running inside the UAE supports data residency, privacy and operational resilience. Data residency means keeping data inside a chosen region.
 
 So the questions a CIO asks have changed. Which size? Where does it run? And what does it cost per million tokens?
 
@@ -206,4 +206,4 @@ One: a language model predicts the next token. It can sound right and still be w
 
 [Pause 2s]
 
-Next in AI Explained: training versus inference, and why running AI costs so much. If this helped, please like the video, then subscribe and tell me in the comments what you want explained next.
+If this helped, please like the video, then subscribe and tell me in the comments what you want explained next.

@@ -1,3 +1,18 @@
 # The explainer identity (founder 2026-11-30): config/themes/paper.yaml and the series badge.
 theme: paper
 series_badge: "AI FOR DECISION-MAKERS · EP 4"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#AIPolicy", "#AIGovernance", "#AI"]
+tags: [AI policy, AI governance, how to write an AI policy, company AI policy, AI governance basics, shadow AI, NIST AI RMF, ISO 42001, AI for business]
+linkedin_post_en: |-
+  Two in three office workers at big companies say they have used AI tools they believed weren't allowed. That is from a 2026 survey in four countries for PagerDuty, a technology vendor.
+
+  New explainer: the ten building blocks of a company AI policy, drawn from NIST, ISO, the UK, Singapore and Gulf guidance. Guidance, not legal advice.
+
+  If you listed every AI tool in your company, how many would surprise you?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

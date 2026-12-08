@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 3"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#AIInference", "#AI", "#ArtificialIntelligence"]
+tags: [training vs inference, AI inference, AI inference explained, AI training, AI costs, AI for business, enterprise AI]
+linkedin_post_en: |-
+  Building an AI model is a bill you pay once. Using it is a bill that never stops.
+
+  New explainer: training versus inference in plain words. Why inference is overtaking training, and why total bills can still rise while each token gets cheaper.
+
+  Where you work, is AI planned as a one-off purchase, or as a meter that keeps running?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

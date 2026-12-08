@@ -7,21 +7,6 @@ cold_open_hook_en: A single AI data centre can use as much electricity as a hund
   plans many. This episode explains what a gigawatt of AI means, who is building it, and what heat, water and resilience
   mean for businesses here.
 thumbnail_text_en: 5 GIGAWATTS
-hashtags:
-- '#DataCentres'
-- '#UAE'
-- '#SaudiArabia'
-- '#AI'
-tags:
-- Stargate UAE
-- UAE data centres
-- Saudi data centres
-- Gulf AI data centre
-- what is a gigawatt data centre
-- Khazna
-- data centre cooling Middle East
-- AWS UAE region
-- data residency
 chapters_draft:
 - What a gigawatt of AI means
 - Stargate UAE, Khazna and Microsoft
@@ -34,3 +19,18 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 5"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+hashtags: ["#DataCentres", "#AI", "#ArtificialIntelligence"]
+tags: [AI data center, AI data centers explained, gigawatt data center, Gulf data centres, Stargate UAE, HUMAIN, UAE, Saudi Arabia]
+linkedin_post_en: |-
+  A single AI data centre can use as much electricity as 100,000 homes, the IEA says. The Gulf is planning many.
+
+  New explainer: what a gigawatt of AI means, who is building it, where the power comes from, and why heat, water and resilience are part of the bill.
+
+  If one building went dark, would your systems keep running?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

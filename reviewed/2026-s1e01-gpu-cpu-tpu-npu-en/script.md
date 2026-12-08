@@ -92,7 +92,7 @@ Google uses a printing picture. A CPU prints a letter at a time. A GPU, a line. 
 
 [Pause] Then in April 2026, Google announced its eighth generation as two chips: TPU 8t for training, and TPU 8i for inference.
 
-Why split one generation into two chips? Training is a long effort of learning from data. Inference is answering a steady stream of questions, quickly and cheaply. Our third episode explains why those two jobs pull chip design in different directions. [Pause] Google says both new chips deliver up to twice the performance per watt of the previous generation, called Ironwood.
+Why split one generation into two chips? Training is a long effort of learning from data. Inference is answering a steady stream of questions, quickly and cheaply. [Pause] Google says both new chips deliver up to twice the performance per watt of the previous generation, called Ironwood.
 
 [Pause] The catch: Google says TPUs don't suit lots of if-this-then-that decisions, or high-precision arithmetic. In our exam hall, the TPU is an optical mark-reading machine, built only for multiple-choice sheets. Very fast at that. No help with essays.
 
@@ -188,7 +188,7 @@ That climb came between the June and November 2025 lists. The system already ran
 
 NVIDIA's filing says the US licence rules it mentions cover exports of some chips to country groups that include Saudi Arabia and the UAE. [Pause] Ooredoo told CNBC in 2024 that its deal complied with all US regulations.
 
-[Pause] Many of these are announced plans. Our series "AI in the Gulf" covers the region's build-out in depth.
+[Pause] Many of these are announced plans.
 
 [On-Screen Text: Wissam's view]
 
@@ -205,7 +205,5 @@ One: the CPU is the generalist, our professor. It still runs and coordinates eve
 [Pause] Three: NVIDIA sits at the centre because of demand, its CUDA software and complete systems. Its own filing also lists real risks: a few big customers, outside factories and export licences.
 
 [Pause 2s]
-
-Next in AI Explained: what is a large language model? We'll unpack parameters, tokens and model size, in plain words. Every one of these chips is busy running them.
 
 If this helped, please like the video. Then subscribe, and tell me in the comments which chip your budget is paying for.

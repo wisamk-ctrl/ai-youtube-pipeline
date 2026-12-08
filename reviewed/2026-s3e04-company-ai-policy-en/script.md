@@ -103,7 +103,7 @@ Next, where the ten building blocks come from: the frameworks most AI policies d
 [On-Screen Text: NIST AI RMF 1.0 · January 2023 · Govern, Map, Measure, Manage]
 
 [Visual: title NIST AI Risk Management Framework]
-Episode 1 introduced the AI Risk Management Framework from NIST, the US National Institute of Standards and Technology. For a policy, its structure is what counts.
+The first is the AI Risk Management Framework from NIST, the US National Institute of Standards and Technology. For a policy, its structure is what counts.
 [Visual: title Govern, Map, Measure, Manage]
 Its core has four functions: govern, map, measure and manage.
 [Visual: stock leadership team setting company rules in a meeting]
@@ -111,7 +111,7 @@ Its core has four functions: govern, map, measure and manage.
 [Visual: stock team leader briefing staff in a meeting room]
 It means the rules, roles and habits that hold everything else together.
 [Visual: title NIST Generative AI Profile, July 2024]
-[Pause] Its Generative AI Profile, also covered in episode 1, helps organisations spot the risks that are specific to generative AI.
+[Pause] Its Generative AI Profile helps organisations spot the risks that are specific to generative AI.
 [Visual: stock power grid control room with operators at screens]
 In April 2026, NIST also released a concept note for a profile on critical infrastructure.
 [Visual: stock editing a long document on a computer screen]
@@ -120,7 +120,7 @@ As of November 2026, NIST says this framework is being revised as part of the Wh
 [On-Screen Text: ISO/IEC 42001 · published December 2023]
 
 [Visual: title ISO/IEC 42001]
-[Pause] Episode 1 also introduced ISO forty-two thousand and one, from ISO, the International Organization for Standardization. Here is what it means for a policy.
+[Pause] The second is ISO forty-two thousand and one, from ISO, the International Organization for Standardization. Here is what it means for a policy.
 [Visual: stock managers discussing a process on a whiteboard]
 [Pause] A management system standard doesn't regulate any one AI tool.
 [Visual: stock executive leading a team meeting in a glass office]
@@ -148,11 +148,11 @@ NIST's framework is voluntary guidance.
 ISO's standard sets requirements that an independent certification body can audit against.
 
 [Visual: title OECD AI Principles]
-[Pause] Episode 1 also covered the AI Principles of the OECD, an intergovernmental organisation, and who has signed up to them.
+[Pause] The third is the AI Principles of the OECD, an intergovernmental organisation.
 [Visual: title Accountability]
 The last of the five principles is accountability.
 [Visual: title A shared definition of AI]
-[Pause] As episode 1 explained, the EU, the Council of Europe, the US and the UN all use the OECD's definition of an AI system.
+[Pause] The EU, the Council of Europe, the US and the UN all use the OECD's definition of an AI system.
 [Visual: stock legal team reading definitions in a policy draft]
 That matters, because a policy first has to say what counts as AI.
 
@@ -406,7 +406,7 @@ As of September 2026, Oxford's summary said a draft Responsible AI Policy, put o
 
 [On-Screen Text: CBUAE guidance · 23 February 2026]
 
-Episode 1 drew on the UAE central bank's February 2026 AI guidance for licensed financial institutions to frame vendor questions. Here is what it asks inside a firm.
+Take the UAE central bank's February 2026 AI guidance for licensed financial institutions. Here is what it asks inside a firm.
 [Visual: stock board of directors meeting in a bank]
 It says boards and senior management are accountable for AI outcomes.
 [Visual: stock small finance office next to a large bank tower]
@@ -420,13 +420,13 @@ To picture it, one illustrative row might read: customer chatbot, answers card q
 The guidance says this follows the central bank's earlier Model Management Standards, from 2022.
 
 [Visual: source f757e1acd6]
-[Pause] Qatar Central Bank's AI Guideline for the financial sector, from September 2024, came up in episode 1 too.
+[Pause] Qatar Central Bank has its own AI Guideline for the financial sector, from September 2024.
 [Visual: stock Doha financial district office towers]
 The Qatar News Agency reported it was issued in line with Qatar's Third Financial Sector Strategy and its FinTech Strategy.
 [Visual: stock Dubai International Financial Centre business district]
 [Pause] The Dubai International Financial Centre, a financial free zone, enacted Regulation 10 in September 2023.
 [Visual: stock data protection officer working at a computer]
-It covers personal data processed by AI systems. Episode 1 covered the DIFC's AI guidance for buyers.
+It covers personal data processed by AI systems.
 The DIFC calls it the first such enacted regulation in the Middle East, Africa and South Asia.
 [Visual: stock data breach alert on a computer screen]
 The same amendments clarify how personal data breaches are assessed and reported.
@@ -507,4 +507,4 @@ And the PagerDuty gap suggests a policy works only when leaders follow it too.
 [Pause 2s]
 
 [Face]
-Next in AI for Decision-Makers: AI and jobs in the Gulf, and what changes first. If this helped, please like the video, then subscribe and tell me in the comments what your company's AI policy is missing.
+If this helped, please like the video, then subscribe and tell me in the comments what your company's AI policy is missing.

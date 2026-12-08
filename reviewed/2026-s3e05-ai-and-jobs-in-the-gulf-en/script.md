@@ -456,7 +456,7 @@ Which brings us to the region's answer: skilling at scale.
 [On-Screen Text: SAMAI: over 1.2 million graduates (SDAIA, September 2026)]
 
 [Visual: stock Saudi students learning AI in a computer lab]
-Saudi Arabia's SAMAI programme, the "One Million Saudis in AI" scheme from episode 2, launched in September 2024.
+Saudi Arabia's SAMAI programme, the "One Million Saudis in AI" scheme, launched in September 2024.
 [Visual: source f47e363ee6]
 By November 2025, it passed one million trained citizens.
 [Visual: number nine per cent | of the working-age population, per SDAIA]
@@ -603,4 +603,4 @@ Or will high adoption and mass skilling change the story?
 [Pause 2s]
 
 [Face]
-That closes AI for Decision-Makers. If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.
+If this helped, please like the video, then subscribe and tell me in the comments what you're seeing in your organisation.
