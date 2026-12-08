@@ -363,6 +363,7 @@ jobs:
       # 2026-11-21: English captions only align the known script to the voice; small.en does that in about a
       # third of medium's time (W47-en: 315 s). The script/caption similarity check still runs on it.
       WHISPER_MODEL_EN: small.en
+      NO_SPEND: ${{ inputs.test_run && '1' || '' }}   # a test run buys no voice, face clips or sound (pipeline/spend.py)
       MEDIA_CACHE: ${{ github.workspace }}/.media-cache   # stock clips and photos, kept across runs (below); actions/cache refuses ".."
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4

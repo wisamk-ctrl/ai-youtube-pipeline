@@ -23,6 +23,7 @@ from typing import Any, Callable
 import requests
 
 from pipeline.video.tts import text_sha
+from pipeline import spend
 
 log = logging.getLogger(__name__)
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
@@ -59,6 +60,7 @@ def speak(text: str, voice_id: str, key: str, settings: dict[str, Any], http=req
           next_text: str = "") -> tuple[bytes, float, list[dict[str, Any]]]:
     """(mp3 bytes, seconds, words) for `text` in the given voice. `previous_text`/`next_text` are the sentences
     around it, so a sentence voiced on its own keeps the flow (they are not charged)."""
+    spend.guard("ElevenLabs speech")
     model = str(settings.get("model_id", "eleven_multilingual_v2"))
     # The v3/v4 models take no SSML: a break tag would be read out, so the pauses go as "..." (2026-12-05)
     said = ssml_breaks(text) if not model.startswith(("eleven_v3", "eleven_v4")) else re.sub(

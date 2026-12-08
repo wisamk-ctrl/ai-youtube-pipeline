@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import requests
+from pipeline import spend
 
 log = logging.getLogger(__name__)
 BASE = "https://api.heygen.com"
@@ -47,6 +48,7 @@ def make_face(image_url: str, audio_url: str, key: str, http=requests, sleep: Ca
               wait_s: int = 1800, every_s: int = 20, engine: str | None = None) -> str:
     """One face clip: the still picture speaking the sound file. Returns the finished clip's link.
     `engine` names HeyGen's model (heygen-avatar-6); left out, HeyGen uses Avatar IV."""
+    spend.guard("HeyGen face clip")
     h = {"X-Api-Key": key, "Accept": "application/json"}
     once = "face-" + hashlib.sha256(f"{image_url}|{audio_url}{'|' + engine if engine else ''}".encode("utf-8")).hexdigest()[:40]
     r = http.post(f"{BASE}/v3/videos", timeout=120, headers={**h, "Content-Type": "application/json", "Idempotency-Key": once},

@@ -14,6 +14,7 @@ from typing import Any
 
 import numpy as np
 import requests
+from pipeline import spend
 
 API = "https://api.elevenlabs.io/v1/sound-generation"
 
@@ -47,6 +48,7 @@ def generate(items: list[dict[str, Any]], out_dir: Path, key: str, http=requests
     for it in items:
         dest = out_dir / f"{it['name']}.wav"
         if not dest.exists():
+            spend.guard("ElevenLabs sound effect")
             r = http.post(API, json={"text": it["prompt"], "duration_seconds": float(it.get("seconds", 1.0)),
                                      "prompt_influence": float(it.get("influence", 0.5))},
                           headers={"xi-api-key": key, "accept": "audio/mpeg"}, timeout=120)

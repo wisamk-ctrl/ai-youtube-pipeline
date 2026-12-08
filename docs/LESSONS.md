@@ -1224,3 +1224,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Not yet covered:** the visuals and the edited cut still run whole (both now 1–3 min on a cached week); a
   re-voice still re-assembles the talking head. A test run now continues from the last test run of the week
   (`test-week-*`), so two test renders in a row show what is kept.
+
+## 2026-12-08: a test run buys nothing
+- **Fault:** two W49-en timing test runs (segment render) re-voiced chunks 03, 04 and 10 through HeyGen speech, because the
+  script had changed since its last render, and emptied the HeyGen API wallet ($0.02 left; one face clip needed ~$1.30).
+- **Fix:** `pipeline/spend.py` `guard()` stops every paid call (HeyGen speech, face clips and avatar videos, ElevenLabs
+  speech and sound effects, D-ID) when `NO_SPEND` is set; `weekly.yml` sets it on test runs. A test run on a week whose
+  voice is not already made now fails at once with a clear message, spending nothing. Tests: `tests/test_no_spend.py`.
