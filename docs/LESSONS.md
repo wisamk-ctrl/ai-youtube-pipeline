@@ -1231,3 +1231,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Fix:** `pipeline/spend.py` `guard()` stops every paid call (HeyGen speech, face clips and avatar videos, ElevenLabs
   speech and sound effects, D-ID) when `NO_SPEND` is set; `weekly.yml` sets it on test runs. A test run on a week whose
   voice is not already made now fails at once with a clear message, spending nothing. Tests: `tests/test_no_spend.py`.
+
+## 2026-12-08: stock picks repeat from one render to the next
+- **Fault:** two draft renders of s1e05-en 20 minutes apart, same script: Pixabay answered one search differently,
+  one shot changed clip, and the segment render re-encoded 2 of 10 sections it could have kept.
+- **Fix:** before searching, each stock shot takes the clip the last render of the week gave that search
+  (`output/<week>/stock_used.json`, which comes with the week's artifact), unless the clip has since been blocked
+  or shown by another episode. An approved pin (`reviewed/<week>/stock_pins.json`) still comes first.
+  `visual_assets.last_picks` / `next_pin`; test `test_a_re_render_keeps_the_last_renders_stock_clips`.

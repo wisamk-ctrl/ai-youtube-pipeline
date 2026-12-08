@@ -549,3 +549,28 @@ def test_the_network_animation_is_rationed_and_spaced(tmp_path, monkeypatch):
     assert set(clips) == {1, 2}
     assert shots[1].notes[-1].endswith("house network animation")
     assert shots[2].notes[-1].endswith("house backdrop")      # two seconds later: never two networks within a minute
+
+
+def test_a_re_render_keeps_the_last_renders_stock_clips(tmp_path):
+    """2026-12-08: two draft renders of s1e05-en 20 minutes apart, same script: Pixabay answered one search
+    differently, so one shot changed clip and the segment render re-encoded two sections it could have kept.
+    Before any approval (stock_pins.json), each shot keeps the clip the last render of the week gave it, unless
+    that clip has since been blocked or shown by another episode."""
+    import json
+    from pipeline.post import visual_assets as va
+    out = tmp_path / "out" / "W"
+    out.mkdir(parents=True)
+    (out / "stock_used.json").write_text(json.dumps([
+        {"shot": 3, "search": "Robot arm,  factory", "id": "pixabay_1"},
+        {"shot": 9, "search": "robot arm, factory", "id": "pixabay_2"},
+        {"shot": 12, "search": "city at night", "id": "pixabay_3"},
+        {"shot": 14, "search": "no id kept", "id": None}]))
+    last = va.last_picks(out)
+    assert last == {"robot arm, factory": ["pixabay_1", "pixabay_2"], "city at night": ["pixabay_3"]}
+    pins = {"city at night": ["pixabay_9"]}
+    used = {"pixabay_2"}                                          # blocked, or shown elsewhere since
+    assert va.next_pin("robot arm, factory", pins, last, used) == ("pixabay_1", "kept from the last render")
+    assert va.next_pin("Robot arm, factory", pins, last, used) == (None, "")   # pixabay_2 is no longer allowed
+    assert va.next_pin("city at night", pins, last, used) == ("pixabay_9", "pinned")  # an approved pin wins
+    assert va.next_pin("something new", pins, last, used) == (None, "")
+    assert va.last_picks(tmp_path / "none") == {}
