@@ -763,7 +763,7 @@ news_watch:                   # .github/workflows/news-watch.yml, every six hour
 breaking:                     # breaking-news Shorts drafted from the news watch (pipeline/breaking.py; founder 2026-11-18)
   enabled: true
   hours: 8                    # stories flagged in the last 8 hours
-  max_per_day: 2              # (3 until 2026-11-29: seven Shorts went out on 28 Nov and four had no views; founder 2026-11-24 asked for one or two a day)
+  max_per_day: 1              # founder 2026-12-08: fewer, better Shorts (about 30 in 14 days had a median of 18 views in two days). Was 2 (3 until 2026-11-29). The GITEX event_limit below still applies until it ends
                               # drafts a day; nothing posts without the founder's `post <week>` on the issue
   auto_post_until: never      # founder 2026-12-02: on for good. A breaking Short whose video and visual checks pass posts on its own (scripts/breaking_auto.py); one with anything flagged still waits for `post <week>`. A date here (ISO, Dubai offset) would end it
   event_limit:                # founder 2026-12-08: 3 a day during GITEX GLOBAL (Dubai, 7-11 Dec), then back to max_per_day
@@ -784,7 +784,7 @@ breaking:                     # breaking-news Shorts drafted from the news watch
 
 explainer:                    # explainer Shorts drafted from the approved ranking (pipeline/explainer.py; founder 2026-11-23)
   enabled: true
-  max_per_week: 7             # one a day (founder 2026-11-24, was 2); nothing posts without `post <id>`
+  max_per_week: 3             # founder 2026-12-08: fewer, better Shorts (was 7, one a day); nothing posts without `post <id>`
   jobs: [explainer, moment, breaking]   # which of the ranking's Shorts candidates are written up, in this order (the judge rarely says "explainer"; [explainer] restores the narrow rule)
 
 # Daily health check (scripts/health.py): the longest each scheduled workflow may go without a SUCCESSFUL run before

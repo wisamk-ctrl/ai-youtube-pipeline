@@ -66,5 +66,5 @@ def test_the_judge_reads_the_whole_article():
 
 def test_two_breaking_shorts_a_day_with_one_more_for_a_big_story():
     cfg = yaml.safe_load((breaking.ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
-    assert (cfg["breaking"]["max_per_day"], cfg["breaking"]["big_story_extra"]) == (2, 1)
+    assert (cfg["breaking"]["max_per_day"], cfg["breaking"]["big_story_extra"]) == (1, 1)
     assert cfg["breaking"]["max_event_age_days"] == 3
