@@ -230,3 +230,20 @@ def test_comments_count_viewers_not_the_channels_own_first_comment(tmp_path):
     import csv
     got = {r["url"][-3:]: r["comments"] for r in csv.DictReader(open(tmp_path / "youtube_videos.csv"))}
     assert got == {"abc": "2", "def": "2", "ep1": "0"}
+
+
+def test_tiktok_state_follows_what_the_queue_records():
+    """A TikTok record with a link is a public post; only one without a link went to the founder's drafts."""
+    from datetime import datetime, timedelta, timezone
+    at = lambda h: (datetime.now(timezone.utc) - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    public = lambda h: {"status": "posted", "at": at(h), "via": "buffer",  # noqa: E731
+                        "url": "https://tiktok.com/@aithisweek/video/1"}
+    draft = lambda h: {"status": "posted", "at": at(h), "url": "in your TikTok drafts"}  # noqa: E731
+    q = lambda *rs: [{"posts": {"tiktok": r}} for r in rs]  # noqa: E731
+    assert db.live_states(q(public(5), public(3)))["tiktok"] == ("working", "2 posted in the last 14 days")
+    state, note = db.live_states(q(draft(9), public(3)))["tiktok"]
+    assert state == "working" and note.startswith("1 posted") and "1 earlier" in note
+    state, note = db.live_states(q(public(9), draft(3)))["tiktok"]
+    assert state == "manual" and note.startswith("1 sent to your TikTok drafts") and "1 posted public" in note
+    assert db.live_states(q(draft(3)))["tiktok"] == (
+        "manual", "1 sent to your TikTok drafts in 14 days: post them from the app")

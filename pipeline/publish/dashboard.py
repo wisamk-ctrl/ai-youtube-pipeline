@@ -58,7 +58,19 @@ def live_states(queue: list[dict[str, Any]], days: int = 14) -> dict[str, tuple[
         ok = [r for r in recent if r.get("status") == "posted"]
         bad = [r for r in recent if r.get("status") in ("failed", "skipped")]
         if p == "tiktok" and ok:
-            out[p] = ("manual", f"{len(ok)} sent to your TikTok drafts in {days} days: post them from the app")
+            # A record with a link is a public post (through Buffer); one without went to the founder's drafts.
+            # 2026-12-08: 25 public posts in a row were still reported as "sent to your TikTok drafts".
+            public = [r for r in ok if str(r.get("url", "")).startswith("https://")]
+            drafts = len(ok) - len(public)
+            last = max(ok, key=lambda r: str(r.get("at", "")))
+            if not drafts:
+                out[p] = ("working", f"{len(public)} posted in the last {days} days" + (f", {len(bad)} failed" if bad else ""))
+            elif last in public:
+                out[p] = ("working", f"{len(public)} posted in the last {days} days; {drafts} earlier ones went to "
+                                     "your TikTok drafts")
+            else:
+                out[p] = ("manual", f"{drafts} sent to your TikTok drafts in {days} days: post them from the app"
+                                    + (f" ({len(public)} posted public)" if public else ""))
         elif ok:
             out[p] = ("working", f"{len(ok)} posted in the last {days} days" + (f", {len(bad)} failed" if bad else ""))
         elif bad:
