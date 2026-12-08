@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 7"
+
+# Publishing (drafted 2026-12-08 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e07-rag-and-fine-tuning-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الراغ", "#الذكاء_الاصطناعي", "#التدريب_الإضافي"]
+tags: [الراغ, ما هو RAG, شرح RAG, الفرق بين RAG والتدريب الإضافي, التدريب الإضافي للنماذج اللغوية, التوليد المعزز بالاسترجاع, الذكاء الاصطناعي للأعمال, الذكاء الاصطناعي للشركات, RAG]
+linkedin_post_ar: |-
+  الذكاء الاصطناعي الذي يقف وراء روبوت المحادثة في شركتكم لم يقرأ سياسات الشركة قط. فكيف يجيب عن سؤال: «كم رصيدي من الإجازة السنوية؟»
+
+  حلقة شرح جديدة: الراغ (RAG) والتدريب الإضافي بكلام بسيط. الراغ هو امتحان بكتاب مفتوح: يبحث النموذج في مستنداتكم قبل أن يجيب. أما التدريب الإضافي فيغيّر عادات النموذج وشكل إجاباته وأسلوبه. كم يكلّف كلٌّ منهما، ومتى تختارون هذا أو ذاك.
+
+  إذا كان مساعدكم قادرًا على قراءة كل مستند في الشركة، فمن يقرّر ما يراه كل موظف؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الراغ #الذكاء_الاصطناعي #التدريب_الإضافي
