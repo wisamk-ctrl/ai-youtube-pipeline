@@ -6,14 +6,14 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - OpenAI Revenue Growth Stalls (92)
-- Jensen Huang Faces Congress (78)
+- Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
 - GITEX 2026: What to Watch (63)
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- Air Force Cloud Hack Reported (5)
 - OpenAI, Google Back NSA Warning (5)
+- Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 - Anthropic's IPO Under Pressure (1)
 - Saudi Arabia's Bunyan Platform (0)
