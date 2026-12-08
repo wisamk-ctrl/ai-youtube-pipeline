@@ -10,7 +10,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: From chatbot to agent]
 
-First, what turns a chatbot into an agent. Both usually run on a large language model, or LLM. Our second episode explains them; in short, it's an AI trained on huge amounts of text.
+First, what turns a chatbot into an agent. Both usually run on a large language model, or LLM. In short, it's an AI trained on huge amounts of text.
 
 [On-Screen Text: Anthropic: LLM + retrieval + tools + memory]
 
@@ -336,4 +336,4 @@ Three: prompt injection has no proven fool-proof fix. So limit an agent's keys, 
 
 [Pause 2s]
 
-Next in AI Explained: hallucinations, and why AI makes things up. If this helped, please like the video, then subscribe and comment.
+If this helped, please like the video, then subscribe and comment.

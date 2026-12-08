@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 7"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+release_at: "2026-12-15T13:00:00Z"   # proposed: Tuesday 15 December, 17:00 Gulf
+hashtags: ["#RAG", "#AI", "#ArtificialIntelligence"]
+tags: [RAG explained, RAG vs fine tuning, what is RAG, fine tuning LLM, retrieval augmented generation, AI for business, enterprise AI]
+linkedin_post_en: |-
+  The AI behind your company's chatbot never read your company's policies. So how can it answer "How much annual leave do I have?"
+
+  New explainer: RAG and fine-tuning in plain words. RAG is the open-book exam: the model looks up your documents before it answers. Fine-tuning changes the model's habits, format and style. What each costs, and when to use which.
+
+  If your assistant can read every document in the company, who decides what each employee sees?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.

@@ -2,3 +2,18 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 5"
+
+# Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
+release_at: "2026-12-10T13:00:00Z"   # proposed: Thursday 10 December, 17:00 Gulf (the Sunday slot stays with the weekly episode)
+hashtags: ["#AIAgents", "#AI", "#ArtificialIntelligence"]
+tags: [AI agents, what are AI agents, AI agents explained, agentic AI, prompt injection, AI for business, UAE, Saudi Arabia]
+linkedin_post_en: |-
+  A chatbot answers. An agent acts. But on long office tasks, the best agent tested in 2026 fully completed only about one in five.
+
+  New explainer: what AI agents are, how the plan, act and check loop works, where they fail, and why prompt injection still has no fool-proof fix. With examples from the UAE and Saudi Arabia.
+
+  Which action would you never let an agent take alone?
+
+  Watch on YouTube: {url}
+
+  Presented by my AI digital twin, with my consent. Informational only, not financial advice.
