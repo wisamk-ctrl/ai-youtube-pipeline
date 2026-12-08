@@ -1,6 +1,6 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days
 Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,21,13,0,0,0,,
-Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,29,7,4,1,0,,
+Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,32,10,4,1,0,,
 Episode,,"NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles",https://youtu.be/epsMiJaq0E0,67,3,6,0,3,25.9,
 Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,363,1,37,6,37,16.2,
 Episode,,UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA,https://youtu.be/gGpuP0yBZTU,88,0,1,0,0,27.1,
@@ -8,7 +8,6 @@ Episode,,"ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU",https://
 Short,Breaking,Groq Names a New CEO,https://youtu.be/h0z_eKvYZHk,14,2,0,0,0,92.5,12
 Short,Breaking,OpenAI Opens Dots Agent to Plus,https://youtu.be/sSXemyvHu0s,37,1,1,2,0,50.3,25
 Short,Breaking,Air Force Cloud Hack Reported,https://youtu.be/ofX_vqk9BhA,5,1,0,2,0,55.1,1
-Short,Breaking,OpenAI Revenue Growth Stalls,https://youtu.be/PW8sS_E3kzs,93,0,0,0,0,88.7,
 Short,Breaking,"OpenAI Falls Short, WSJ Reports",https://youtu.be/kCoflTQQnNg,56,0,0,0,0,82.4,57
 Short,Breaking,DoorDash Data Hit in AI Breach,https://youtu.be/TkzXiSFJIQE,61,0,1,2,0,40.1,61
 Short,Breaking,"Microsoft, FAA Hit by Outages",https://youtu.be/IvXh_YAZ-6s,42,0,0,0,0,45.6,19
@@ -45,3 +44,4 @@ Short,Episode clip,Saudi Arabia's Bunyan Platform,https://youtu.be/k0c2e_L24SQ,3
 Short,Episode clip,Anthropic's IPO Under Pressure,https://youtu.be/tUCLt4NWJMw,7,0,0,0,0,39.5,1
 Short,Episode clip,Jensen Huang Leaves NVIDIA,https://youtu.be/ObuwVd5P-2o,51,0,0,2,1,34.6,13
 Short,Episode clip,ADNOC and G42 with OpenAI,https://youtu.be/5BTcn7jT9wM,12,0,0,0,0,34.4,8
+Short,Breaking,OpenAI Revenue Growth Stalls,https://youtu.be/PW8sS_E3kzs,92,-1,0,0,0,88.7,

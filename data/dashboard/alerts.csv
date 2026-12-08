@@ -1,1 +1,2 @@
 level,message,link
+bad,The weekly job failed on its last run (2026-12-08 09:50 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/weekly.yml

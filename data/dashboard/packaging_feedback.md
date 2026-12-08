@@ -5,7 +5,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (38 with views; median 18 views in the first two days)
 
 Drew the most:
-- OpenAI Revenue Growth Stalls (93)
+- OpenAI Revenue Growth Stalls (92)
 - Jensen Huang Faces Congress (78)
 - Sam Altman Urges AI Power Limits (76)
 - GITEX 2026: What to Watch (63)
@@ -19,8 +19,8 @@ Drew the least:
 - Saudi Arabia's Bunyan Platform (0)
 
 Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Jensen: 45 over 3 Shorts
 - Huang: 45 over 3 Shorts
+- Jensen: 45 over 3 Shorts
 - OpenAI: 25 over 10 Shorts
 - Google: 13 over 3 Shorts
 - Anthropic: 6 over 5 Shorts
