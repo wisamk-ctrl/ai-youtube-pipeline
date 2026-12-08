@@ -308,6 +308,13 @@ Open founder items, best done in the browser:
 - Numbers: `scripts/channel.py report` writes `data/dashboard/*.csv` via `pipeline/publish/dashboard.py` (tested in
   `tests/test_dashboard.py`); the channel workflow commits them, on manual runs too. Account states and notes that no
   API gives are in `dashboard.ACCOUNTS`: edit there when an account changes (e.g. Instagram/Facebook unblocked).
+- Growth numbers (2026-12-08, `pipeline/publish/growth.py`, `tests/test_growth.py`; live behaviour unverified until
+  a `channel` run): followers for Instagram and Facebook in `platforms.csv`, with a daily history in `followers.csv`.
+  TikTok needs the scope `user.info.stats` (not in `connect.py` TT_SCOPES) and its secrets in `channel.yml`: empty
+  until then. LinkedIn gives a profile no follower count: read by hand. YouTube thumbnail impressions and
+  click-through are not in the Analytics API; they come from the Reporting API's bulk reach report (a job made on
+  the first run, first files about 48 hours later), kept per day in `youtube_reach_daily.csv` and shown as
+  `impressions` and `ctr_pct` in `youtube_videos.csv` and as "Click-through" in `packaging_feedback.md`.
 - Sections (2026-11-20): needs you, YouTube cards, monetisation tracker (12-month watch hours vs 8,000, projected
   date from the last four weeks), week-by-week history, views by video (with Short origin), retention curve with
   chapters, audience by country and traffic source, channels, TikTok, pipeline health.

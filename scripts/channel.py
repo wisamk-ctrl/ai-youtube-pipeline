@@ -463,6 +463,9 @@ def report(keep: bool = True) -> None:
             issue = None
         rf = ROOT / "data" / "releases.json"
         runs = latest_runs()
+        from pipeline.publish import growth   # founder 2026-12-08: followers off YouTube, impressions and CTR
+        reach_file = ROOT / "data" / "dashboard" / "youtube_reach_daily.csv"
+        print("YouTube impressions and click-through:", growth.update_reach(reach_file, tok))
         dashboard.write_files(
             ROOT / "data" / "dashboard", as_of=NOW.strftime("%Y-%m-%d"), channel=ch, analytics=week,
             videos=rows, retention=[(t, dashboard.retention_numbers(c, n)) for t, c, n in curves],
@@ -478,6 +481,7 @@ def report(keep: bool = True) -> None:
             alerts=dashboard.alert_rows(runs, live, week is not None,
                                         f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}"),
             titles={v["id"]: v["snippet"]["title"] for v in vids},
+            followers=growth.followers(os.environ), video_reach=growth.video_reach(growth.read_reach(reach_file)),
             releases=json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else [],
             hours_365=float(year[0][0]) / 60 if year and year[0] else None,
             curves=curves,

@@ -13,7 +13,7 @@ from typing import Any, Iterable
 ACCOUNTS = [
     ("YouTube", "youtube", "@AIThisWeekME", "working", "Episodes and Shorts post automatically"),
     ("TikTok", "tiktok", "@aithisweek", "manual", "Shorts arrive in your TikTok drafts: paste the caption from the issue and tap Post"),
-    ("LinkedIn", "linkedin", "Wissam Kishek (profile)", "working", "Follower count not available to the app"),
+    ("LinkedIn", "linkedin", "Wissam Kishek (profile)", "working", "Followers: read by hand"),
     ("Instagram", "instagram", "@aithisweekme", "working", "Reels post automatically"),
     ("Facebook", "facebook", "AI This Week (Page)", "working", "Reels post automatically"),
     ("WhatsApp", None, "AI This Week (Channel)", "manual", "No API: hourly kit for you to post"),
@@ -45,6 +45,9 @@ MONEY_COLS = ["tier", "metric", "current", "target", "window", "per_day", "neede
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 EPISODE_COLS = ["week", "step", "status", "date", "link"]
 ALERT_COLS = ["level", "message", "link"]
+FOLLOWER_COLS = ["date", "platform", "followers"]
+# A personal LinkedIn profile gets no follower statistics from the API (pipeline/publish/growth.py).
+BY_HAND = {"linkedin": "followers: read by hand"}
 
 
 def live_states(queue: list[dict[str, Any]], days: int = 14) -> dict[str, tuple[str, str]]:
@@ -190,6 +193,20 @@ def append_history(path: Path, row: dict[str, Any]) -> None:
     _write(path, HISTORY_COLS, rows)
 
 
+def append_followers(path: Path, day: str, counts: dict[str, Any]) -> None:
+    """The follower history, one row per day and platform: a later read on the same day replaces that day's row,
+    and a platform that gave no number today keeps its earlier rows and gets none for today."""
+    rows = []
+    if path.exists():
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    got = {p: n for p, n in counts.items() if n not in (None, "")}
+    rows = [r for r in rows if not (r.get("date") == day and r.get("platform") in got)]
+    rows += [{"date": day, "platform": p, "followers": n} for p, n in got.items()]
+    rows.sort(key=lambda r: (r["date"], r["platform"]))
+    _write(path, FOLLOWER_COLS, rows)
+
+
 def own_comment_videos(queue: list[dict[str, Any]], releases: list[dict[str, Any]] | None = None) -> set[str]:
     """Videos under which the channel posted its own first comment (a Short's question, an episode's question), so
     the dashboard counts viewers' comments only (founder 2026-12-01: 3 comments on 3 views was mostly the channel)."""
@@ -308,10 +325,12 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
                 first_days: dict[str, int] | None = None, post_stats: dict[str, dict[str, Any]] | None = None,
                 money: list[dict[str, Any]] | None = None, weekdays: list[dict[str, Any]] | None = None,
                 episode: list[dict[str, Any]] | None = None, alerts: list[dict[str, str]] | None = None,
-                releases: list[dict[str, Any]] | None = None) -> None:
+                releases: list[dict[str, Any]] | None = None, followers: dict[str, Any] | None = None,
+                video_reach: dict[str, dict[str, Any]] | None = None) -> None:
     """analytics: (views, minutes watched, average view s, subscribers gained) for the last 7 days, or None when
     YouTube gave none (left blank, never zero). videos: the report's rows (kind, title, views, change, likes,
-    comments, id). runs: {job, last_run_utc, result} per job."""
+    comments, id). runs: {job, last_run_utc, result} per job. followers: {platform key: count or None} off YouTube
+    (pipeline/publish/growth.py). video_reach: {video id: {impressions, ctr_pct}} from YouTube's reach report."""
     out.mkdir(parents=True, exist_ok=True)
     views7, minutes, avg, gained = analytics if analytics else (None, None, None, None)
     hours = lambda m: None if m is None else f"{float(m) / 60:.1f}"   # noqa: E731
@@ -328,11 +347,14 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
     own = own_comment_videos(queue, releases)
     viewers = lambda i, c: max(0, int(c) - 1) if i in own and str(c).isdigit() else c   # noqa: E731
     _write(out / "youtube_videos.csv", ["type", "origin", "title", "url", "views", "views_7d", "likes", "comments",
-                                        "subscribers_gained", "avg_viewed_pct", "views_first_2_days"],
+                                        "subscribers_gained", "avg_viewed_pct", "views_first_2_days",
+                                        "impressions", "ctr_pct"],
            [{"type": k, "origin": short_origin(i, queue) if k == "Short" else "", "title": full(i, t),
              "url": f"https://youtu.be/{i}", "views": v, "views_7d": d, "likes": l, "comments": viewers(i, c),
              "subscribers_gained": subs.get(i, 0 if video_subs is not None else None),
-             "avg_viewed_pct": pct.get(i), "views_first_2_days": first.get(i)}
+             "avg_viewed_pct": pct.get(i), "views_first_2_days": first.get(i),
+             "impressions": (video_reach or {}).get(i, {}).get("impressions"),
+             "ctr_pct": (video_reach or {}).get(i, {}).get("ctr_pct")}
             for k, t, v, d, l, c, i in videos])
     _write(out / "retention_curve.csv", ["episode", "second", "watching_pct"],
            [r for t, c, n in (curves or []) for r in curve_rows(t, c, n)])
@@ -356,12 +378,15 @@ def write_files(out: Path, *, as_of: str, channel: dict[str, Any], analytics: tu
             elif r.get("status") in ("queued", "failed"):
                 c["waiting"] += 1
     live = live_states(queue)
+    fans = {**(followers or {}), "youtube": channel.get("subscriberCount")}
+    append_followers(out / "followers.csv", as_of, {k: fans.get(k) for k in PLATS})
+    by_hand = lambda key, note: f"{note} · {BY_HAND[key]}" if key in BY_HAND and BY_HAND[key] not in note.lower() else note   # noqa: E731
     _write(out / "platforms.csv", ["platform", "account", "state", "followers", "posted", "waiting", "note"],
            [{"platform": name, "account": acct, "state": live.get(key, (state, note))[0],
-             "followers": channel.get("subscriberCount") if key == "youtube" else None,
+             "followers": fans.get(key) if key else None,
              "posted": counts.get(key, {}).get("posted", 0) if key else None,
              "waiting": counts.get(key, {}).get("waiting", 0) if key else None,
-             "note": live.get(key, (state, note))[1]}
+             "note": by_hand(key, live.get(key, (state, note))[1])}
             for name, key, acct, state, note in ACCOUNTS])
     _write(out / "posts.csv", POST_COLS, post_rows(queue, stats=post_stats))
     _write(out / "monetisation.csv", MONEY_COLS, money or [])

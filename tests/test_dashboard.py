@@ -34,7 +34,7 @@ def test_writes_every_file_with_the_dashboard_columns(tmp_path):
     v = read(tmp_path / "youtube_videos.csv")
     assert v[0] == {"type": "Episode", "origin": "", "title": "Ep one", "url": "https://youtu.be/abc", "views": "50",
                     "views_7d": "10", "likes": "4", "comments": "0", "subscribers_gained": "",
-                    "avg_viewed_pct": "", "views_first_2_days": ""}
+                    "avg_viewed_pct": "", "views_first_2_days": "", "impressions": "", "ctr_pct": ""}
     assert read(tmp_path / "retention.csv")[0]["episode"] == "Ep one"
     p = {r["platform"]: r for r in read(tmp_path / "platforms.csv")}
     assert p["YouTube"]["posted"] == "1" and p["YouTube"]["followers"] == "20" and p["TikTok"]["waiting"] == "1"
