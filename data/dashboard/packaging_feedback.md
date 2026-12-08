@@ -1,4 +1,4 @@
-# What this channel's own numbers say about packaging (2026-12-07)
+# What this channel's own numbers say about packaging (2026-12-08)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
@@ -19,8 +19,8 @@ Drew the least:
 - Saudi Arabia's Bunyan Platform (0)
 
 Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Huang: 45 over 3 Shorts
 - Jensen: 45 over 3 Shorts
+- Huang: 45 over 3 Shorts
 - OpenAI: 25 over 10 Shorts
 - Google: 13 over 3 Shorts
 - Anthropic: 6 over 5 Shorts
