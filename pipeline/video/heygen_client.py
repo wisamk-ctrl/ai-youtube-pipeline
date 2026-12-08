@@ -25,6 +25,7 @@ import requests
 
 from pipeline.config import require_env
 from pipeline.video.common import VideoGenerationError, download, http, http_once, poll_until
+from pipeline import spend
 
 log = logging.getLogger(__name__)
 
@@ -82,6 +83,7 @@ class HeyGenClient:
         }
 
     def submit(self, chunks: list[str], title: str) -> str:
+        spend.guard("HeyGen avatar video")
         resp = http_once(self.session, "POST", f"{BASE}/v2/video/generate", json=self.build_payload(chunks, title))
         body = resp.json()
         if body.get("error") or not body.get("data", {}).get("video_id"):

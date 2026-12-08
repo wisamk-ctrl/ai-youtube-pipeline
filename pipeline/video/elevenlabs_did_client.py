@@ -30,6 +30,7 @@ import requests
 
 from pipeline.config import require_env
 from pipeline.video.common import VideoGenerationError, download, http, http_once, poll_until
+from pipeline import spend
 
 log = logging.getLogger(__name__)
 
@@ -45,6 +46,7 @@ class ElevenLabsVoice:
         self.session.headers.update({"xi-api-key": require_env("ELEVENLABS_API_KEY"), "Accept": "audio/mpeg"})
 
     def synthesize(self, chunks: list[str], dest: Path) -> Path:
+        spend.guard("ElevenLabs speech")
         """Render each chunk and append the MP3 frames into one file.
 
         MP3 is a frame-based format, so byte-concatenating same-encoder output
@@ -93,6 +95,7 @@ class DIDVideo:
         return resp.json()["url"]
 
     def submit(self, audio_url: str) -> str:
+        spend.guard("D-ID face clip")
         payload = {
             "presenter_id": self.presenter_id,
             "script": {"type": "audio", "audio_url": audio_url},

@@ -384,10 +384,21 @@ def _subs_filter(srt_path: str, w: int, h: int, style: str) -> str:
     return f"subtitles='{srt_path}':original_size={w}x{h}:force_style='{style}'"
 
 
+def video_encoder(preset: str, crf: int) -> list[str]:
+    """The final cut's picture encoder (post.final_preset / final_crf)."""
+    return ["-c:v", "libx264", "-crf", str(crf), "-preset", preset, "-pix_fmt", "yuv420p"]
+
+
+def master_encoder(preset: str) -> list[str]:
+    """The upload master's: a lighter preset and a short look-ahead (W46-en: two runs starved the runner)."""
+    return ["-c:v", "libx264", "-preset", preset, "-crf", "18", "-x264-params", "rc-lookahead=20", "-threads", "4",
+            "-pix_fmt", "yuv420p"]
+
+
 def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path | None = None,
             insert: tuple[float, Path] | None = None, tail: Path | None = None,
             master: tuple[Path, int, str] | None = None, preset: str = "slow", crf: int = 18,
-            cards: list | None = None) -> Path:
+            cards: list | None = None, span: tuple[int, int, float] | None = None) -> Path:
     """Hard-code captions in the episode's one final, high-quality encode. libass handles RTL shaping.
 
     `cards` (post/overlays.Card) are the labels: laid on the picture in this same pass, under the captions and
@@ -397,7 +408,10 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
     Captions sit in a translucent navy box (BorderStyle=3), ~54 px on a 1080p frame (PlayRes is set
     to the frame, so sizes are pixels). `audio` replaces the soundtrack (post/audio.master);
     `insert=(t, sting.mp4)` splices the sting's picture in at t, after the captions are drawn, so
-    every caption after it moves with the picture."""
+    every caption after it moves with the picture.
+
+    `span=(first frame, end frame, fps)` encodes only those frames of `video`, picture only, on their own clock
+    (`srt` and `cards` already on it): one piece of the segment render (post/pieces.py)."""
     fps, w, h = _geometry(video)
     scale = h / 1080
     style = (f"PlayResX={w},PlayResY={h},FontName={_font()},FontSize={round(font_size * scale)},PrimaryColour=&H00F4F1EA,"
@@ -406,11 +420,14 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
     iso = _isolated_srt(srt, dest.with_suffix(".isolated.srt"))
     # Escape for ffmpeg's filter parser: ':' and '\' inside the path.
     srt_path = str(iso).replace("\\", "\\\\").replace(":", "\\:")
-    subs = _subs_filter(srt_path, w, h, style)
+    # a piece without captions: libass refuses an empty file
+    subs = _subs_filter(srt_path, w, h, style) if iso.read_text(encoding="utf-8").strip() else "null"
     # -reinit_filter 0: the cut is joined from segments without re-encoding, and a join that changes only
     # colour tags must not rebuild the chain (a label image read once would be lost there; post/overlays.py).
     head = ["-reinit_filter", "0"] if cards else []
     args, n_in = ["-i", str(video)], 1
+    if span:   # 1 ms before the first frame: a float seek never drops it, and the piece starts at 0
+        args = ["-ss", f"{max(0.0, span[0] / span[2] - 0.001):.6f}", *args]
     src, pre = "[0:v]", ""
     if cards:
         from pipeline.post.overlays import card_graph
@@ -436,6 +453,8 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
         n_in += 1
     else:
         amap = ["-map", "0:a?"]
+    if span:
+        amap = []
     if tail:   # the end card (post/packaging.py): its own picture and sound after the programme, no captions
         graph = vmap[1] if vmap[0] == "-filter_complex" else f"[0:v]{subs}[v]"
         a_in = amap[1].rstrip("?")
@@ -447,8 +466,9 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
                   f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo[ta];[pv][pa][tv][ta]concat=n=2:v=1:a=1[vo][ao]")
         vmap, amap = ["-filter_complex", graph, "-map", "[vo]"], ["-map", "[ao]"]
     args = head + args
-    enc = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset, "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
+    frames = ["-frames:v", str(span[1] - span[0])] if span else []
+    enc = [*video_encoder(preset, crf),
+           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", *frames]
     if not master:
         _ffmpeg(*args, *vmap, *amap, *enc, str(dest))
     else:
@@ -458,15 +478,15 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
         big, up, big_preset = master
         graph, label = (f"[0:v]{vmap[1]}[vm]", "[vm]") if vmap[0] == "-vf" else (vmap[1], vmap[3])
         graph += f";{label}split=2[o1][o2];[o2]scale=-2:{up}:flags=lanczos[o4k]"
-        a1 = a2 = amap[1]
-        if amap[1].startswith("["):        # a filter's sound can feed one output only: split it too
+        a1 = a2 = amap[1] if amap else ""
+        if a1.startswith("["):        # a filter's sound can feed one output only: split it too
             graph += f";{amap[1]}asplit=2[oa1][oa2]"
             a1, a2 = "[oa1]", "[oa2]"
         # Lighter preset and a short look-ahead for the 4K encode (W46-en: two runs starved the runner).
-        enc4k = ["-c:v", "libx264", "-preset", big_preset, "-crf", "18", "-x264-params", "rc-lookahead=20",
-                 "-threads", "4", *enc[6:]]
-        _ffmpeg(*args, "-filter_complex", graph, "-map", "[o1]", "-map", a1, *enc, str(dest),
-                "-map", "[o4k]", "-map", a2, *enc4k, str(big))
+        enc4k = [*master_encoder(big_preset), *enc[8:]]
+        m1, m2 = (["-map", a1], ["-map", a2]) if a1 else ([], [])
+        _ffmpeg(*args, "-filter_complex", graph, "-map", "[o1]", *m1, *enc, str(dest),
+                "-map", "[o4k]", *m2, *enc4k, str(big))
     iso.unlink(missing_ok=True)
     return dest
 

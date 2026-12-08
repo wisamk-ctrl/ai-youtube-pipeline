@@ -588,6 +588,7 @@ post:
   final_crf: 16
   upload_preset: superfast    # 4K master final_2160p.mp4 at crf 18 (YouTube re-encodes it); was veryfast
   intermediate: {preset: veryfast, crf: 16}   # working files between passes (the cue-card pass); was medium crf 18
+  segment_render: true        # 2026-12-08: the final pass in pieces at the section starts; a re-render copies every unchanged piece from the week's last final (post/pieces.py)
   workers: 4                  # parallel ffmpeg jobs (edit segments, Shorts); 0 = one per CPU
   size_test: true             # 2026-11-30: before a 4K publish render, a 6 s cut through every picture pass at that size (post/smoke.py)
   numbers_gate: warn          # second check on every on-screen figure (scripts/number_check.py): warn | block | off

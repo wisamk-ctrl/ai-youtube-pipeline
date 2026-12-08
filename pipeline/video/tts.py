@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import requests
+from pipeline import spend
 
 log = logging.getLogger(__name__)
 URL = "https://api.heygen.com/v3/models/audio/tts"
@@ -26,6 +27,7 @@ def speak(text: str, voice_id: str, language: str, key: str, model: str = "heyge
           opts: dict[str, Any] | None = None) -> tuple[str, float]:
     """(audio URL, seconds) for `text` in the cloned voice. `opts` adds delivery fields to the body
     (speed 0.75-1.25, pitch_variance 0.5-2, expressiveness_boost 0-1)."""
+    spend.guard("HeyGen speech")
     body = {"voice_id": voice_id, "text": text, "language": language, "model": model, **(opts or {})}
     wait = 5.0
     for n in range(1, tries + 1):
