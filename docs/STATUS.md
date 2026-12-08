@@ -101,10 +101,10 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   founder makes them from the list in the Review issue). The shot list flags repeated stock and long digital runs.
   First used from W48.
 
-## This week: W50 is a GITEX GLOBAL 2026 special (founder 2026-12-08)
+## This week: a GITEX GLOBAL 2026 wrap-up video on Friday 11 Dec (founder 2026-12-08)
 - **Dates:** GITEX GLOBAL runs in Dubai from 7 to 11 Dec: the Summit on 7 Dec at DWTC, then the expo from 8 to 11 Dec at Expo City.
-- **Sunday's episode:** on 13 Dec, the regular slot carries a GITEX wrap-up, English at 17:00 and Arabic at 18:00 Gulf time. It covers the week's major announcements, each traced to its source, through the usual three beats.
-  - The script is drafted after GITEX closes on Friday 11 Dec.
+- **The wrap-up:** a separate video, published Friday 11 Dec, GITEX's closing day. Sunday's W50 stays a normal weekly episode. The founder changed this on 8 Dec; it had first been planned as Sunday's episode.
+- **Schedule:** the script is drafted Thursday evening and reviewed that night. On Friday morning: voicelisten, then the draft render. With the founder's OK, the final render and publish follow on Friday evening. The proposed slots, English 19:00 and Arabic 20:00 Gulf, still need the founder's OK.
 - **News watch:** follows the GITEX press office, where releases are flagged on sight, and the wider #GITEXGLOBAL coverage, flagged when several outlets carry an announcement. These run as two `google_news_sites` searches, and GITEX is a watched name.
 - **Breaking Shorts:** up to 3 a day until Friday 11 Dec 23:59 Gulf time (`breaking.event_limit`). After that it falls back to `max_per_day`, which is 2.
 
