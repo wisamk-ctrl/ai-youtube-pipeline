@@ -174,3 +174,8 @@ them to the publishing API on 3 December 2025: an optional `trial_params` object
   are followers to compare against.
 To build it later: a `social.instagram_trial` setting (off by default) passed to `Instagram.post_reel` and
 `Composio.post`, tried first on one approved weekly clip with the founder watching.
+
+## Written Arabic on LinkedIn and Facebook: Modern Standard Arabic (founder 2026-12-08)
+The show is spoken in Ammani Arabic, but anything written for LinkedIn or the Facebook Page (the episode post
+`linkedin_post_ar` in `reviewed/<week>/meta.yaml`, the carousel, captions) is in clear Modern Standard Arabic, like
+the on-screen text. The W49 episode post of 2026-12-07 was written in colloquial before this decision.

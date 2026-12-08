@@ -43,7 +43,8 @@ SHOW_NAME = {"ar": "أسبوع الذكاء الاصطناعي", "en": "AI This 
 def post_key(lang: str) -> str:
     """The meta.yaml key holding the announcement in the episode's own language (founder 2026-12-07: the Arabic
     edition's LinkedIn post went out with the English text and title; the Arabic one is all Arabic, title included,
-    since the English edition has its own post). No fallback to the other language."""
+    since the English edition has its own post). No fallback to the other language. The Arabic text is written in
+    Modern Standard Arabic, not the spoken Ammani (founder 2026-12-08)."""
     return "linkedin_post_ar" if lang == "ar" else "linkedin_post_en"
 
 
