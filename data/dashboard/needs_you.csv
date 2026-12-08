@@ -1,1 +1,2 @@
 kind,item,since,link
+Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e07-rag-and-fine-tuning-en)",2026-12-08,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/216
