@@ -104,7 +104,7 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 ## This week: a GITEX GLOBAL 2026 wrap-up video on Friday 11 Dec (founder 2026-12-08)
 - **Dates:** GITEX GLOBAL runs in Dubai from 7 to 11 Dec: the Summit on 7 Dec at DWTC, then the expo from 8 to 11 Dec at Expo City.
 - **The wrap-up:** a separate video, published Friday 11 Dec, GITEX's closing day. Sunday's W50 stays a normal weekly episode. The founder changed this on 8 Dec; it had first been planned as Sunday's episode.
-- **Schedule:** the script is drafted Thursday evening and reviewed that night. On Friday morning: voicelisten, then the draft render. With the founder's OK, the final render and publish follow on Friday evening. The proposed slots, English 19:00 and Arabic 20:00 Gulf, still need the founder's OK.
+- **Schedule:** the script is drafted Thursday evening and reviewed that night. On Friday morning: voicelisten, then the draft render. With the founder's OK, the final render and publish follow on Friday evening. The slots are English 19:00 and Arabic 20:00 Gulf, confirmed by the founder on 8 Dec.
 - **News watch:** follows the GITEX press office, where releases are flagged on sight, and the wider #GITEXGLOBAL coverage, flagged when several outlets carry an announcement. These run as two `google_news_sites` searches, and GITEX is a watched name.
 - **Breaking Shorts:** up to 3 a day until Friday 11 Dec 23:59 Gulf time (`breaking.event_limit`). After that it falls back to `max_per_day`, which is 2.
 
