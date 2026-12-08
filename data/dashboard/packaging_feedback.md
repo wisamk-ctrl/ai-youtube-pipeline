@@ -39,4 +39,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 212 of 1841 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 214 of 1838 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
