@@ -454,9 +454,16 @@ jobs:
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         with:
           script: |
-            const name = `week-${{ inputs.week }}`;
-            const { data } = await github.rest.actions.listArtifactsForRepo({ owner: context.repo.owner, repo: context.repo.repo, name, per_page: 20 });
-            const live = data.artifacts.filter(a => !a.expired).sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+            // A test run continues from the last test run of the week when there is one (2026-12-08: a second
+            // test render then shows what the segment render keeps); never from or into the week's own artifact.
+            const names = ${{ inputs.test_run && 'true' || 'false' }} ? [`test-week-${{ inputs.week }}`, `week-${{ inputs.week }}`] : [`week-${{ inputs.week }}`];
+            let name = names[names.length - 1], live = [];
+            for (const n of names) {
+              const { data } = await github.rest.actions.listArtifactsForRepo({ owner: context.repo.owner, repo: context.repo.repo, name: n, per_page: 20 });
+              live = data.artifacts.filter(a => !a.expired).sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+              if (live.length) { name = n; break; }
+            }
+            core.setOutput('name', name);
             const reviewed = require('fs').existsSync(`reviewed/${{ inputs.week }}/script.md`);
             if (!live.length && reviewed) core.notice(`No artifact named ${name}; rendering reviewed/${{ inputs.week }}/script.md on its own.`);
             else if (!live.length) core.setFailed(`No artifact named ${name}; run phase=script for this week first.`);
@@ -465,7 +472,7 @@ jobs:
         if: steps.art.outputs.run_id != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
         with:
-          name: week-${{ inputs.week }}
+          name: ${{ steps.art.outputs.name }}
           path: output/
           run-id: ${{ steps.art.outputs.run_id }}
           github-token: ${{ github.token }}
@@ -531,6 +538,11 @@ jobs:
           for s in d["stages"]: print(f"| {s['stage']} | {s['seconds']:.0f} |")
           for s in d.get("details", []): print(f"| ↳ {s['stage']} | {s['seconds']:.0f} |")
           print(f"| **total** | **{d['total_s']:.0f}** |")
+          try:
+              p = json.load(open(sys.argv[1].replace("timings.json", "final_pieces.json")))
+              print(f"\nSegment render: {p['reused']} of {p['reused'] + p['encoded']} pieces kept from the last final, {p['encoded']} encoded")
+          except (OSError, ValueError, KeyError):
+              pass
           EOF
       - name: Output check (resolution, length, loudness)
         # Every render: what the founder would check by hand, in the run summary (2026-11-21).

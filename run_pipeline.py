@@ -428,10 +428,22 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         master = (big, up, str(post_cfg.get("upload_preset", "superfast")))
     extra = (audio.duration_of(sting[1]) if sting else 0) + (audio.duration_of(tail) if tail else 0)
 
-    def final_pass(src: Path, cards: list) -> Path:
-        return burn_in(src, cap_srt, out / "final_subtitled.mp4", audio=mix, insert=sting, tail=tail,
-                       master=master, preset=str(post_cfg.get("final_preset", "veryfast")),
-                       crf=int(post_cfg.get("final_crf", 16)), cards=cards or None)
+    enc = dict(audio=mix, insert=sting, tail=tail, master=master, preset=str(post_cfg.get("final_preset", "veryfast")),
+               crf=int(post_cfg.get("final_crf", 16)))
+
+    def final_pass(src: Path, cards: list, whole: bool = False) -> Path:
+        dest = out / "final_subtitled.mp4"
+        if post_cfg.get("segment_render", True) and not whole:
+            # Founder 2026-11-22: a review change re-makes only the segment it touches. The final cut is made in
+            # pieces at the section starts; a piece unchanged since the week's last final is copied from it.
+            from pipeline.post import pieces
+            try:
+                cuts = audio.section_times(script, result["srt"], cfg["scripting"]["words_per_minute"])
+                return pieces.render(src, cap_srt, dest, cuts=cuts, cards=cards or None, **enc)["final"]
+            except Exception as e:  # noqa: BLE001 — the one-pass encode below is the proven path
+                log.warning("Segment render failed (%s); encoding the final cut in one pass", e)
+        (out / "final_pieces.json").unlink(missing_ok=True)    # no record may point at a one-pass final
+        return burn_in(src, cap_srt, dest, cards=cards or None, **enc)
     with TIMER.stage("final pass (labels, captions, sting, end card)"):
         result["final"] = final_pass(base, labels)
         if labels:
@@ -444,7 +456,7 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
                 log.warning("One-pass final cut: %s; laying the labels in their own pass instead", why)
                 base = overlays_mod.overlay(base, labels, out / "with_cards.mp4", enc=overlays_mod.intermediate(cfg))
                 _check_length("with cue cards", base, _dur(video))
-                result["final"] = final_pass(base, [])
+                result["final"] = final_pass(base, [], whole=True)
     _check_length("final (programme + sting + end card)", result["final"], _dur(video) + extra)
     if big:
         import shutil

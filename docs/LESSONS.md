@@ -278,6 +278,7 @@ Add to this file whenever a run teaches something. Editorial lessons for the scr
   episode is ~100–110.
 - **Gap still open:** the render rebuilds the whole episode (~2.5 h) even for a one-segment change; a
   segment render (rebuild the changed segment, splice it at its section boundary) is the next build.
+  Built 2026-12-08 for the final pass (see the 2026-12-08 segment-render entry).
 - **Stock pins:** a re-render re-searched Pixabay and swapped 9 of 59 approved clips. Fixed with
   reviewed/<week>/stock_pins.json (visual_assets.stock_pins / fetch_pinned).
 - **Quality:** the founder rated the generated HeyGen clips (house palette, made for the line) far above
@@ -1204,3 +1205,22 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **File:** `assets/brand/shorts_outro_breaking_ar.wav`. It is 4.4 s, the same length and format as the English breaking outro.
 - **How it is used:** `pipeline/breaking_ar.py` adds it to every Arabic twin once the file exists. It is recorded once, so a Short spends no more credits on it.
 - **How the options were made:** the 10 takes came from `voice-compare` (mode `eleven_test`, folder `lab/eleven_outro_ar`, `deliveries.yaml`), after the founder's `eleven_ok=636`.
+
+## 2026-12-08: segment render — the final pass in pieces
+- **What:** the final pass (12–14 min of a 21–38 min W49 render) is made in pieces cut at the section starts and
+  at the sting, plus the sting and the end card (`post/pieces.py`, `post.segment_render`). Each piece starts on a
+  key frame, so pieces join by copy. `final_pieces.json` records each piece's key and place. A re-render of the
+  week finds the last final in the downloaded artifact and copies every piece whose key is unchanged, wherever
+  it now falls; only changed pieces are encoded. The sound is always the full new mix, muxed once.
+- **The key** is everything that makes a piece's picture: the edited cut's encoded frames over the span (read
+  as bytes, no decode, from the key frame before it to the one after), the captions and labels on the span's own
+  clock, the sting or end-card file, and the encoder settings. A miss only costs time: another machine's
+  encoder or a re-made clip gives new bytes, so the piece is encoded again, never an old picture over new words.
+- **Checks:** a piece with the wrong frame count stops the segment render; any failure falls back to the
+  one-pass encode, which also deletes the manifest so no record points at a one-pass final. The frame and
+  label checks after the final pass are unchanged. Tests: `tests/test_segment_render.py` (a re-voiced middle
+  section re-encodes one piece of three and the last section's decoded frames are identical, a changed caption
+  re-encodes its piece only, sting/end card/upload master, no reuse across settings).
+- **Not yet covered:** the visuals and the edited cut still run whole (both now 1–3 min on a cached week); a
+  re-voice still re-assembles the talking head. A test run now continues from the last test run of the week
+  (`test-week-*`), so two test renders in a row show what is kept.

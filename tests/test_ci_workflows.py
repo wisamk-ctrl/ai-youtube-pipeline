@@ -48,7 +48,7 @@ def test_week_artifacts_kept_90_days_and_partial_work_uploaded_apart():
     partial = [s for s in steps if s.get("with", {}).get("name", "").endswith("partial-week-${{ inputs.week }}")]
     assert partial and partial[0]["if"] == "failure()"
     # The finder asks the API for the exact name, so partial-week-* is never taken for the week.
-    assert "const name = `week-${{ inputs.week }}`" in text and "listArtifactsForRepo" in text
+    assert "`week-${{ inputs.week }}`]" in text and "listArtifactsForRepo" in text and "name: n," in text
 
 
 def test_a_timing_test_run_never_touches_the_weeks_artifact_or_the_founder():
@@ -232,3 +232,14 @@ def test_a_draft_render_is_an_input_and_reaches_the_pipeline():
     assert "DRAFT: ${{ inputs.draft" in (root / ".github/workflows/weekly.yml").read_text(encoding="utf-8")
     src = (root / "run_pipeline.py").read_text(encoding="utf-8")
     assert 'os.environ.get("DRAFT")' in src and '"auto_faces"] = False' in src and "require_face=False" in src
+
+
+def test_a_test_run_continues_from_the_last_test_run_of_the_week():
+    """2026-12-08 (segment render): a second test render reads the first one's final, so it shows what is kept;
+    a real render only ever reads the week's own artifact."""
+    steps = _wf("weekly.yml")["jobs"]["render"]["steps"]
+    find = next(s for s in steps if s.get("id") == "art")["with"]["script"]
+    assert "inputs.test_run && 'true' || 'false'" in find and "[`test-week-${{ inputs.week }}`, `week-${{ inputs.week }}`]" in find
+    assert ": [`week-${{ inputs.week }}`]" in find
+    download = next(s for s in steps if s.get("name") == "Download the week's artifact")
+    assert download["with"]["name"] == "${{ steps.art.outputs.name }}"
