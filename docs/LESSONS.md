@@ -1198,3 +1198,9 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Fix:** `description.hashtag_set` and `social.HASHTAG_LIMITS` (YouTube 3, Instagram 5, TikTok 5, Facebook 3,
   LinkedIn 3; `social.hashtag_limits` overrides). The week's own tags come first; an Arabic post keeps Arabic tags only.
   No reliable volume data exists for the Arabic tags: check them in TikTok Creative Center (regions AE, SA).
+
+## 2026-12-08: the Arabic breaking-Short outro
+- **Pick:** the founder chose C lively from 5 wordings × 2 deliveries, all in the trained ElevenLabs voice: «بدكم القصة كاملة؟ استنّونا الأحد، على أسبوع الذكاء الاصطناعي».
+- **File:** `assets/brand/shorts_outro_breaking_ar.wav`. It is 4.4 s, the same length and format as the English breaking outro.
+- **How it is used:** `pipeline/breaking_ar.py` adds it to every Arabic twin once the file exists. It is recorded once, so a Short spends no more credits on it.
+- **How the options were made:** the 10 takes came from `voice-compare` (mode `eleven_test`, folder `lab/eleven_outro_ar`, `deliveries.yaml`), after the founder's `eleven_ok=636`.

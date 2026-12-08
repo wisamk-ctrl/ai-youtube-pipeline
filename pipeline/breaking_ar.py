@@ -33,7 +33,7 @@ from pipeline import usage
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 EN, AR = "-en", "-ar"
-OUTRO_AR = "assets/brand/shorts_outro_breaking_ar.wav"   # "أكتر عن هالخبر بحلقة الأحد، على أسبوع الذكاء الاصطناعي"
+OUTRO_AR = "assets/brand/shorts_outro_breaking_ar.wav"   # "بدكم القصة كاملة؟ استنّونا الأحد، على أسبوع الذكاء الاصطناعي" (founder pick 2026-12-08: C, lively)
 END_TEXT = "المزيد عن هذا الخبر في حلقة الأحد"     # the closing card, read as text: MSA
 _AR = re.compile(r"[؀-ۿ]")
 # Founder 2026-12-05: «هلّأ», never «هسّا». And spoken words that are formal MSA, not Ammani (style guide §1).
