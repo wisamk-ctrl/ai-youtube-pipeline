@@ -1239,3 +1239,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   (`output/<week>/stock_used.json`, which comes with the week's artifact), unless the clip has since been blocked
   or shown by another episode. An approved pin (`reviewed/<week>/stock_pins.json`) still comes first.
   `visual_assets.last_picks` / `next_pin`; test `test_a_re_render_keeps_the_last_renders_stock_clips`.
+
+## 2026-12-08: the end card keeps its piece
+- **Fault:** with nothing changed, the segment render still re-encoded the end card on every run: it is drawn in
+  Chromium and encoded afresh each time, so its bytes differ, and its piece was keyed on those bytes.
+- **Fix:** `packaging.end_card` writes `end_card.recipe` (what its picture is made of: the card and ring pages, the
+  filter, size, rate, length); `pieces.clip_key` keys a sting or end card on its `.recipe` when there is one.
+  The sound is mixed apart, so it is not part of the key. (Not `.key`: secret scanners and sandboxes hide `*.key`.)
