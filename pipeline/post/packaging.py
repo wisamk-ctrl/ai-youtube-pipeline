@@ -51,12 +51,13 @@ def _ff(*args: str) -> None:
 
 # ── Thumbnail ───────────────────────────────────────────────────────────────
 def thumbnail_html(text: str, show: str, face_jpg: bytes | None = None, w: int = THUMB_W, h: int = THUMB_H,
-                   theme: Theme | None = None, badge: str = "") -> str:
+                   theme: Theme | None = None, badge: str = "", lang: str | None = None) -> str:
     """The thumbnail page. `text` is the plan's 2–4 Arabic words; the presenter still (if any) sits
-    small at the left, the words fill the right (RTL reading start)."""
+    small at the left, the words fill the right (RTL reading start). `lang` "ar" gives an explainer's
+    thumbnail its Arabic labels (the weekly layout already shows the show's name in the episode's language)."""
     t = theme or HOUSE
     if t.wordmark:      # a theme with its own name (the explainers' «paper») has its own layout
-        return explainer_thumbnail_html(text, t, badge, face_jpg, w, h)
+        return explainer_thumbnail_html(text, t, badge, face_jpg, w, h, show=show if lang == "ar" else "")
     # "Days Offline / Record IPO": two stories, one per line, the second in gold (founder 2026-11-23, after
     # YouTube's own suggestions paired both lead stories). Without a slash: one block, last word in gold.
     lines = [part.split() for part in text.split("/") if part.strip()] if "/" in text else []
@@ -102,10 +103,12 @@ def _accent_word(text: str) -> str:
 
 
 def explainer_thumbnail_html(text: str, t: Theme, badge: str = "", face_jpg: bytes | None = None,
-                             w: int = THUMB_W, h: int = THUMB_H) -> str:
+                             w: int = THUMB_W, h: int = THUMB_H, show: str = "") -> str:
     """The explainer series' thumbnail (founder 2026-11-30, «A · Paper»): the series badge in mono on an accent
     plate, the title large in dark type with one accent word, the name «AI This Week · Explained» at the foot.
-    "Line one / line two" breaks the title there; *word* picks the accent word (else the last one)."""
+    "Line one / line two" breaks the title there; *word* picks the accent word (else the last one).
+    An Arabic episode passes `show` («أسبوع الذكاء الاصطناعي»): it replaces the English name at the foot, and the
+    badge and the name are set in the Arabic face with no tracking and no capitals (both break Arabic joining)."""
     from pipeline.language import ui
     lines = [ln.strip() for ln in text.split("/") if ln.strip()] or [text.strip()]
     # sized by the longest line when the title is broken by hand, else by its length (it wraps by itself)
@@ -124,6 +127,12 @@ def explainer_thumbnail_html(text: str, t: Theme, badge: str = "", face_jpg: byt
     side = "right" if d == "rtl" else "left"
     far = "left" if d == "rtl" else "right"
     plate = f'<div class="badge">{html.escape(badge)}</div>' if badge else ""
+    brand, ar_css = f"{html.escape(t.wordmark)} <b>{html.escape(t.wordmark_bold)}</b>", ""
+    if show:            # an Arabic episode: Arabic labels, read right to left
+        plate = plate.replace('class="badge"', 'class="badge" dir="rtl"')
+        brand = f'<b dir="rtl">{html.escape(show)}</b>'
+        ar_css = (f".badge{{font-family:Kufi,{t.mono};font-size:{h * 0.04:.0f}px;letter-spacing:0;text-transform:none;"
+                  f"padding:.42em .75em .5em}}\n.brand{{font-family:Kufi,{t.body};letter-spacing:0}}\n")
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
 body{{background:{t.panel};color:{t.text};font-family:{t.body}}}
@@ -139,8 +148,8 @@ hyphens:none;word-break:keep-all;overflow-wrap:normal}}
 .face{{position:absolute;{far}:{w * 0.055:.0f}px;top:50%;transform:translateY(-50%);width:{h * 0.5:.0f}px;height:{h * 0.5:.0f}px;
 border-radius:50%;overflow:hidden;box-shadow:0 0 0 {h * 0.008:.0f}px {t.line}}}
 .face img{{width:100%;height:100%;object-fit:cover}}
-</style></head><body>{plate}{face}<div class="words" dir="{d}">{title}</div><div class="rule"></div>
-<div class="brand">{html.escape(t.wordmark)} <b>{html.escape(t.wordmark_bold)}</b></div></body></html>"""
+{ar_css}</style></head><body>{plate}{face}<div class="words" dir="{d}">{title}</div><div class="rule"></div>
+<div class="brand">{brand}</div></body></html>"""
 
 
 def _accent_last(words: list[str]) -> str:
@@ -184,7 +193,8 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
     if plan is None:
         p = out_dir / "plan.json"
         plan = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    key = f"thumbnail_text_{cfg.get('language', 'ar')}"       # an English week takes the plan's English words
+    lang = cfg.get("language", "ar")
+    key = f"thumbnail_text_{lang}"       # an English week takes the plan's English words
     text = str(plan.get(key) or "").strip()
     if not text:
         log.warning("No %s in plan.json; thumbnail not made", key)
@@ -194,9 +204,9 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
         face = portrait_still() or (face_still(talking_head, cfg) if talking_head else None)
     from pipeline.post.visual_assets import Renderer
     dest = out_dir / "thumbnail.png"
-    theme, badge = theme_for(cfg, out_dir.name), series_badge(cfg, out_dir.name)
+    theme, badge = theme_for(cfg, out_dir.name), series_badge(cfg, out_dir.name, lang)    # Arabic episode: Arabic badge
     with Renderer(THUMB_W, THUMB_H) as r:
-        r.still(thumbnail_html(text, _show_name(cfg), face, theme=theme, badge=badge), dest)
+        r.still(thumbnail_html(text, _show_name(cfg), face, theme=theme, badge=badge, lang=lang), dest)
         if dest.stat().st_size > YOUTUBE_THUMB_MAX:   # a photo can push a PNG past YouTube's limit
             r.page.screenshot(path=str(out_dir / "thumbnail.jpg"), type="jpeg", quality=90)
     log.info("Thumbnail → %s (%s)", dest, "with presenter still" if face else "text only")
@@ -205,7 +215,8 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
         face_b = None if face else (portrait_still() or (face_still(talking_head, cfg) if talking_head else None))
         if text_b != text or face_b != face:
             with Renderer(THUMB_W, THUMB_H) as r:
-                r.still(thumbnail_html(text_b, _show_name(cfg), face_b, theme=theme, badge=badge), out_dir / "thumbnail_b.png")
+                r.still(thumbnail_html(text_b, _show_name(cfg), face_b, theme=theme, badge=badge, lang=lang),
+                        out_dir / "thumbnail_b.png")
             log.info("Thumbnail B → thumbnail_b.png (%s, %s)", text_b, "with presenter still" if face_b else "text only")
     except Exception as exc:  # noqa: BLE001 — the B side is optional
         log.warning("Thumbnail B not made: %s", exc)

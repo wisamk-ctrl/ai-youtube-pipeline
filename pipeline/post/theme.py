@@ -193,5 +193,21 @@ def theme_for(cfg: dict[str, Any], week: str | None = None) -> Theme:
     return load_theme(week_theme(week) or (cfg.get("visuals") or {}).get("theme"))
 
 
-def series_badge(cfg: dict[str, Any], week: str | None = None) -> str:
-    return str((cfg.get("visuals") or {}).get("series_badge") or "").strip() or week_badge(week)
+def series_badge(cfg: dict[str, Any], week: str | None = None, lang: str | None = None) -> str:
+    """The series badge as written in meta.yaml; with lang "ar", in Arabic («الذكاء الاصطناعي ببساطة · الحلقة 5»)."""
+    badge = str((cfg.get("visuals") or {}).get("series_badge") or "").strip() or week_badge(week)
+    return badge_ar(badge) if lang == "ar" else badge
+
+
+# The series' Arabic names (the terms table in config/style_guide.md; the Arabic scripts sign off with them).
+SERIES_AR = {"AI EXPLAINED": "الذكاء الاصطناعي ببساطة", "AI IN THE GULF": "الذكاء الاصطناعي بالخليج",
+             "AI FOR DECISION-MAKERS": "الذكاء الاصطناعي لأصحاب القرار"}
+_BADGE = re.compile(r"^(?P<series>.+?)\s*·\s*EP\s*(?P<ep>\d+)$", re.IGNORECASE)
+
+
+def badge_ar(badge: str) -> str:
+    """"AI EXPLAINED · EP 5" → «الذكاء الاصطناعي ببساطة · الحلقة 5» (Western digits). A badge in another shape, or of
+    a series with no Arabic name here, comes back unchanged: never a made-up name."""
+    m = _BADGE.match(badge.strip())
+    name = SERIES_AR.get(" ".join(m.group("series").upper().split())) if m else None
+    return f"{name} · الحلقة {int(m.group('ep'))}" if name else badge

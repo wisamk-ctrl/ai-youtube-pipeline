@@ -167,3 +167,85 @@ def test_explainer_end_card_says_more_explainers_not_weekly():
     note = lambda h: re.findall(r'class="note">([^<]*)', h)
     assert note(end_card_html("x", theme=load_theme("paper"))) == [ui("explainers")]
     assert note(end_card_html("x")) == [ui("weekly")]
+
+
+# ── An Arabic explainer's thumbnail carries Arabic labels (founder 2026-12-08) ─────────────────────────────────
+SHOW_AR = "أسبوع الذكاء الاصطناعي"
+
+
+def test_arabic_badge_uses_the_series_arabic_name_and_western_digits():
+    from pipeline.post.theme import ROOT, badge_ar
+    assert badge_ar("AI EXPLAINED · EP 5") == "الذكاء الاصطناعي ببساطة · الحلقة 5"
+    assert badge_ar("AI IN THE GULF · EP 2") == "الذكاء الاصطناعي بالخليج · الحلقة 2"
+    assert badge_ar("AI FOR DECISION-MAKERS · EP 4") == "الذكاء الاصطناعي لأصحاب القرار · الحلقة 4"
+    assert badge_ar("SOME NEW SERIES · EP 1") == "SOME NEW SERIES · EP 1"      # no Arabic name known: never invented
+    assert series_badge({}, "2026-s1e05-ai-agents", "ar") == "الذكاء الاصطناعي ببساطة · الحلقة 5"
+    assert series_badge({}, "2026-s1e05-ai-agents-en", "en") == "AI EXPLAINED · EP 5"
+    assert series_badge({}, "2026-s1e05-ai-agents") == "AI EXPLAINED · EP 5"   # no language asked: as written
+    # every Arabic explainer folder's badge has an Arabic form (a new series needs its name in SERIES_AR)
+    folders = [d for d in sorted((ROOT / "reviewed").glob("2026-s*")) if not d.name.endswith("-en")]
+    assert folders
+    for d in folders:
+        badge = series_badge({}, d.name, "ar")
+        assert "الحلقة" in badge and "EP" not in badge, d.name
+
+
+def test_arabic_explainer_thumbnail_has_arabic_labels_and_the_others_are_unchanged():
+    badge_en = "AI EXPLAINED · EP 5"
+    try:
+        apply_language({}, "2026-s1e05-ai-agents")
+        before = packaging.thumbnail_html("يتصرّف. أتثق به؟", SHOW_AR, None, theme=PAPER, badge=badge_en)
+        page = packaging.thumbnail_html("يتصرّف. أتثق به؟", SHOW_AR, None, theme=PAPER,
+                                        badge=series_badge({"visuals": {"series_badge": badge_en}}, None, "ar"), lang="ar")
+        assert '<div class="badge" dir="rtl">الذكاء الاصطناعي ببساطة · الحلقة 5</div>' in page
+        assert f'<div class="brand"><b dir="rtl">{SHOW_AR}</b></div>' in page
+        for english in ("AI EXPLAINED", "EP 5", "AI This Week", "Explained"):
+            assert english not in page, english
+        # tracking and capitals break Arabic joining: the Arabic labels switch both off and lead with the Arabic face
+        rule = page.split(".badge{font-family:")[1].split("}")[0]
+        assert rule.startswith("Kufi,") and "letter-spacing:0" in rule and "text-transform:none" in rule
+        assert ".brand{font-family:Kufi," in page
+        assert before != page and "AI This Week" in before          # without lang the page is the old one
+    finally:
+        apply_language({}, "2026-s2e02-uae-ai-whos-who-en")
+    # an English explainer: the same page with or without the language, English labels, no Arabic rules
+    en = packaging.thumbnail_html("IT ACTS. TRUST IT?", "AI This Week", None, theme=PAPER, badge=badge_en, lang="en")
+    assert en == packaging.thumbnail_html("IT ACTS. TRUST IT?", "AI This Week", None, theme=PAPER, badge=badge_en)
+    assert '<div class="badge">AI EXPLAINED · EP 5</div>' in en and "AI This Week · <b>Explained</b>" in en
+    assert "Kufi,Mono" not in en and 'dir="rtl"' not in en and "letter-spacing:.18em;text-transform:uppercase" in en
+    # the weekly (house) thumbnail takes no notice of the language argument
+    assert (packaging.thumbnail_html("80 ألف موظف. سنتين.", SHOW_AR, lang="ar")
+            == packaging.thumbnail_html("80 ألف موظف. سنتين.", SHOW_AR))
+
+
+def test_render_thumbnail_asks_for_the_badge_in_the_episode_language(tmp_path, monkeypatch):
+    import json
+    seen = []
+
+    class FakeRenderer:
+        def __init__(self, *a): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def still(self, page, dest):
+            seen.append(page)
+            Path(dest).write_bytes(b"png")
+            return dest
+
+    monkeypatch.setattr(va, "Renderer", FakeRenderer)
+    monkeypatch.setattr(packaging, "portrait_still", lambda: None)
+    try:
+        for week, lang in (("2026-s1e05-ai-agents", "ar"), ("2026-s1e05-ai-agents-en", "en")):
+            out = tmp_path / week
+            out.mkdir()
+            (out / "plan.json").write_text(json.dumps({"thumbnail_text_ar": "يتصرّف. أتثق به؟",
+                                                       "thumbnail_text_en": "IT ACTS. TRUST IT?"}), encoding="utf-8")
+            cfg = apply_theme(apply_language({"scripting": {"channel_name": SHOW_AR, "channel_name_en": "AI This Week"}},
+                                             week), week)
+            assert cfg["language"] == lang
+            seen.clear()
+            packaging.render_thumbnail(out, cfg)
+            arabic = "الذكاء الاصطناعي ببساطة · الحلقة 5" in seen[0] and f">{SHOW_AR}</b>" in seen[0]
+            english = "AI EXPLAINED · EP 5" in seen[0] and "<b>Explained</b>" in seen[0]
+            assert (arabic, english) == ((True, False) if lang == "ar" else (False, True)), week
+    finally:
+        apply_language({}, "2026-s2e02-uae-ai-whos-who-en")

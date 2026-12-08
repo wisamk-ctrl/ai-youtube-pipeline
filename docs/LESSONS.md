@@ -1231,3 +1231,18 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Fix:** `pipeline/spend.py` `guard()` stops every paid call (HeyGen speech, face clips and avatar videos, ElevenLabs
   speech and sound effects, D-ID) when `NO_SPEND` is set; `weekly.yml` sets it on test runs. A test run on a week whose
   voice is not already made now fails at once with a clear message, spending nothing. Tests: `tests/test_no_spend.py`.
+
+## 2026-12-08: an Arabic explainer's thumbnail showed English labels
+- **Fault:** the Arabic "AI Agents" explainer (`reviewed/2026-s1e05-ai-agents`, words «يتصرّف. أتثق به؟») rendered its
+  thumbnail with the badge "AI EXPLAINED · EP 5" and the name "AI This Week · Explained". The badge is written in
+  English in every explainer's `meta.yaml`, and the name comes from the «paper» theme, so both ignored the language.
+- **Fix:** for an Arabic episode (`cfg["language"]`, set from the folder name by `apply_language`: no `-en` ending)
+  `theme.series_badge(..., lang)` gives the badge in Arabic, «الذكاء الاصطناعي ببساطة · الحلقة 5» (the series' names
+  from `config/style_guide.md`, in `theme.SERIES_AR`; Western digits), and `packaging.explainer_thumbnail_html`
+  shows the show's name «أسبوع الذكاء الاصطناعي» at the foot. Both are set in the Arabic face (Kufi) with
+  `letter-spacing:0` and no `text-transform`: wide tracking and capitals are for Latin labels and break Arabic
+  joining. English explainers and the weekly thumbnails are byte-identical to before (PNG hashes compared).
+- **A new series** needs its Arabic name in `SERIES_AR`; until then its badge stays as written, never a made-up
+  name. Tests: `tests/test_theme.py` (every Arabic explainer folder's badge has an Arabic form).
+- **Not covered:** the cards, opening frame and end card inside an Arabic explainer video still carry the theme's
+  English name "AI This Week · Explained" (`visual_assets.wordmark`, `packaging._brand`). Only the thumbnail was asked for.
