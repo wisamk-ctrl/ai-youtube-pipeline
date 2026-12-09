@@ -19,8 +19,8 @@ Drew the least:
 - Saudi Arabia's Bunyan Platform (0)
 
 Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Jensen: 45 over 3 Shorts
 - Huang: 45 over 3 Shorts
+- Jensen: 45 over 3 Shorts
 - OpenAI: 25 over 10 Shorts
 - Google: 13 over 3 Shorts
 - Anthropic: 6 over 5 Shorts
@@ -36,8 +36,8 @@ Watched furthest (average share viewed):
 - ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU: 113 views, 27% viewed on average, +10 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 26% viewed on average, +0 subscribers
 - NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 26% viewed on average, +3 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 40 views, 26% viewed on average, +1 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 32 views, 9% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 41 views, 26% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 34 views, 9% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
