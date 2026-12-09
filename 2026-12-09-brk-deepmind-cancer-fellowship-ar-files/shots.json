@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google DeepMind headquarters",
+  "start": 0.0,
+  "end": 4.92,
+  "seconds": 4.92,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "b2d90ec3a3cb037341506d28.mp4",
+  "line": "غوغل ديب مايند (Google DeepMind) عم تموّل زمالة بالذكاء الاصطناعي لأبحاث السرطان"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Cancer Research UK headquarters",
+  "start": 4.92,
+  "end": 9.27,
+  "seconds": 4.35,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "fc4333fb364b8a4eebc9fefd.mp4",
+  "line": "الوظيفة رح تكون بمعهد كانسر ريسيرتش يو كيه"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open model library, glowing data cubes",
+  "start": 9.27,
+  "end": 13.68,
+  "seconds": 4.41,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "سكوتلاند (Cancer Research UK Scotland Institute) الباحث رح يربط بيانات مبعترة: بيانات الجينوم"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 13.68,
+  "end": 21.6,
+  "seconds": 7.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "والصور الطبية، وبيانات المختبر غوغل (Google) بتقول إنّه الهدف كشف أبكر للمرض وعلاج موجّه أكتر"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Crispin Miller | كريسبين ميلر, مسؤول البيولوجيا الحاسوبية في كانسر ريسيرتش يو كيه اسكتلندا",
+  "start": 21.6,
+  "end": 27.48,
+  "seconds": 5.88,
+  "notes": [
+   "asset failed: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/0/00/Mark_Crispin_Miller.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "asset failed; house backdrop"
+  ],
+  "asset": "e9323161a4b239d29c0a4ba1.mp4",
+  "line": "البروفيسور كريسبين ميلر (Crispin Miller)، اللي ماسك البيولوجيا الحاسوبية هناك، رح يكون مرشد للباحث"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ديب مايند لا توجّه الأبحاث",
+  "start": 27.48,
+  "end": 32.32,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "a28be4111aae213717e321b0.mp4",
+  "line": "وحسب ذا نكست ويب (The Next Web)، ديب مايند ما بتوجّه الأبحاث اللي بتموّلها"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 32.32,
+  "end": 38.97,
+  "seconds": 6.65,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، معاهد البحث بالخليج بترحّب بزمالة ذكاء اصطناعي متلها من شركات التقنية الكبيرة؟"
+ }
+]
