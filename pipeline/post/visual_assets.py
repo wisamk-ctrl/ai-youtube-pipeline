@@ -776,6 +776,32 @@ def stock_pins(out_dir: Path) -> dict[str, list[str]]:
     return pins
 
 
+def last_picks(out_dir: Path) -> dict[str, list[str]]:
+    """The last render's stock_used.json (it comes with the week's artifact): search text → ids in order. A re-render
+    keeps those clips (2026-12-08: Pixabay answered one search differently 20 minutes later, so a shot changed clip
+    and the segment render re-encoded two sections it could have kept)."""
+    import json
+    f = out_dir / "stock_used.json"
+    picks: dict[str, list[str]] = {}
+    for row in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else []):
+        if row.get("id") and row.get("search"):
+            picks.setdefault(" ".join(str(row["search"]).lower().split()), []).append(str(row["id"]))
+    return picks
+
+
+def next_pin(query: str, pins: dict[str, list[str]], last: dict[str, list[str]], used: set[str]) -> tuple[str | None, str]:
+    """The clip a stock shot should take before any search: the approved pin first, then the clip the last render
+    gave this search, unless that one has since been blocked or shown by another episode (`used`)."""
+    key = " ".join(query.lower().split())
+    if pins.get(key):
+        return pins[key].pop(0), "pinned"
+    while last.get(key):
+        pid = last[key].pop(0)
+        if pid not in used:
+            return pid, "kept from the last render"
+    return None, ""
+
+
 def pixabay_by_id(pid: str, key: str) -> list[dict[str, Any]]:
     return _pixabay("", key, 3, "all", ident=pid.removeprefix("pixabay_"))
 
@@ -1032,6 +1058,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     stock_used: list[dict] = []          # which clip went on which shot, so a bad one can be named and blocked
     own = own_clips(out_dir)
     pins = stock_pins(out_dir)
+    last = last_picks(out_dir)           # read before this render writes its own stock_used.json
     # Explainer charts (reviewed/<week>/charts.yaml), read only when a shot asks for one. A wrong file never sinks
     # the episode: its chart shots become house shots, with the reason in the shot list.
     from pipeline.post import charts as charts_mod
@@ -1292,7 +1319,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         s.notes.append("our own generated clip")
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
-                    pin = (pins.get(" ".join(s.payload.lower().split())) or [None]).pop(0) if pins else None
+                    pin, why = next_pin(s.payload, pins, last, used)
                     if pin and os.environ.get("PIXABAY_API_KEY"):
                         try:
                             got = fetch_pinned(pin, s.payload, stock_dir, used,
@@ -1300,7 +1327,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         except Exception as exc:  # noqa: BLE001 — the search takes over
                             log.warning("Pinned clip %s failed: %s", pin, exc)
                         if got:
-                            s.notes.append(f"pinned {pin}")
+                            s.notes.append(f"{why} {pin}")
                     if not got and search:   # fetched per shot: a repeated query gets the next unused clip, not the same one
                         # Never the same clip twice in one episode (W47-en: four clips shown four times each, founder
                         # 2026-11-20): when a search has no unused clip left, the shot gets a generated tech animation.
