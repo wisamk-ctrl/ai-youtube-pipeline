@@ -1,3 +1,22 @@
 # The explainer identity (founder 2026-11-30): config/themes/paper.yaml and the series badge.
 theme: paper
 series_badge: "AI FOR DECISION-MAKERS · EP 3"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s3e03-data-residency-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#الحوسبة_السحابية", "#حماية_البيانات"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): «الذكاء الاصطناعي» 20, «الحوسبة السحابية» 20, «حماية البيانات» 10; «سيادة البيانات», «توطين البيانات» and «إقامة البيانات» scored 0; "data sovereignty" 6
+tags: [data sovereignty, data residency, data sovereignty vs data residency, سيادة البيانات, توطين البيانات, حماية البيانات, حماية البيانات الشخصية, نظام حماية البيانات الشخصية, مراكز البيانات, مراكز البيانات في السعودية, الحوسبة السحابية, الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  يقول مزوّد الذكاء الاصطناعي إن بياناتكم تبقى في الإمارات. هذا الوعد يتعلّق غالبًا بمكان تخزينها. أما المكان الذي يقرؤها فيه النموذج فعلًا فقد يكون بلدًا آخر.
+
+  حلقة شرح جديدة: توطين البيانات والتوطين الإلزامي والسيادة أمور مختلفة، والتخزين ليس المعالجة، ووجود البيانات داخل الدولة لا يعني الصمود. ليست نصيحة قانونية.
+
+  لو سألتكم الجهة الرقابية أين عمل النموذج، لا أين توجد البيانات فحسب، فهل تستطيعون أن تُروها الصفحة؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #الحوسبة_السحابية #حماية_البيانات

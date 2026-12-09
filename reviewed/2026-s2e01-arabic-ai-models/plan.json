@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "Arabic AI Models Explained: Jais, Falcon, ALLaM, Fanar",
+  "episode_title_ar": "شرح الذكاء الاصطناعي العربي: Jais وFalcon وALLaM وFanar",
   "segments": [],
-  "thumbnail_text_en": "HALF A PERCENT"
+  "thumbnail_text_en": "HALF A PERCENT",
+  "thumbnail_text_ar": "نصف بالمئة"
 }

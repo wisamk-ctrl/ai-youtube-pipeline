@@ -6,22 +6,6 @@ episode_title_en: "G42, MGX and MBZUAI Explained: Who Runs AI in the UAE?"
 cold_open_hook_en: 'Three institutions sit at the centre of the UAE''s AI plans: a council, a company and an investment
   firm. This episode maps who sets the rules, who holds the money, who builds, and how the US partnership fits.'
 thumbnail_text_en: WHO RUNS UAE AI?
-hashtags:
-- '#UAE'
-- '#AbuDhabi'
-- '#AI'
-- '#G42'
-tags:
-- G42 explained
-- what is MGX
-- UAE AI strategy 2031
-- Stargate UAE
-- Microsoft G42
-- MBZUAI
-- Falcon TII
-- Abu Dhabi AI companies
-- AIATC
-- UAE AI
 chapters_draft:
 - One council, one company, one fund
 - Who sets the rules
@@ -36,3 +20,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 2"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e02-uae-ai-whos-who-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي_في_الامارات", "#الذكاء_الاصطناعي", "#شركات_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): «الامارات» is typed without the hamza; G42/MGX/MBZUAI are searched in Latin (tags)
+tags: [G42, g42 abu dhabi, g42 ai, MBZUAI, MGX, mgx abu dhabi, الذكاء الاصطناعي في الامارات, وزير الذكاء الاصطناعي في الامارات, شركات الذكاء الاصطناعي, جامعة محمد بن زايد للذكاء الاصطناعي, stargate uae, الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  ثلاث جهات تقع في قلب خطط الإمارات للذكاء الاصطناعي: مجلس، وشركة، وشركة استثمار.
+
+  حلقة شرح جديدة: من يضع القواعد، ومن يمسك بالمال، ومن يبني، وأين موقع أمريكا من ذلك كله. G42 تبني وتشغّل، ومبادلة وMGX تمسكان بالمال، ومجلس أبحاث التكنولوجيا المتطورة (ATRC) ومعهد الابتكار التكنولوجي (TII) وجامعة MBZUAI تتولى الأبحاث، ودبي تدفع نحو الاستخدام.
+
+  ما الذي تودّون أن نشرحه في المرة القادمة؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي_في_الامارات #الذكاء_الاصطناعي #شركات_الذكاء_الاصطناعي

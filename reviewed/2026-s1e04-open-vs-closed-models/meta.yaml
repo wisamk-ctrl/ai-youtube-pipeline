@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 4"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e04-open-vs-closed-models-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#نماذج_الذكاء_الاصطناعي", "#الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); «الأوزان المفتوحة» and «المصدر المفتوح» scored 0
+tags: [نماذج الذكاء الاصطناعي مفتوحة المصدر, نموذج ذكاء اصطناعي مفتوح المصدر, نماذج الذكاء الاصطناعي, ذكاء اصطناعي مفتوح المصدر, ai مفتوح المصدر, open source ai, open source ai models, open source llm, open source ai شرح, open weights, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  أتاحت OpenAI، الشركة التي تقف وراء ChatGPT، نماذج ذكاء اصطناعي يستطيع أي شخص تنزيلها واستخدامها تجاريًّا. فما الذي تمنحه بالضبط؟
+
+  حلقة شرح جديدة: ماذا تعني «الأوزان المفتوحة» لبياناتكم وتكاليفكم ومحاميكم، وما الفرق بين الأوزان المفتوحة والمصدر المفتوح، ولماذا عليكم قراءة الرخصة لا اللافتة.
+
+  هل تستطيع شركتكم أن تسمّي الرخصة التي تقف وراء كل نموذج ذكاء اصطناعي تشغّله اليوم؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #نماذج_الذكاء_الاصطناعي #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي

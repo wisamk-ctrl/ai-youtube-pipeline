@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "What Is an LLM? Large Language Models Explained",
+  "episode_title_ar": "ما هو LLM؟ شرح نماذج الذكاء الاصطناعي اللغوية الكبيرة",
   "segments": [],
-  "thumbnail_text_en": "JUST AUTOCOMPLETE?"
+  "thumbnail_text_en": "JUST AUTOCOMPLETE?",
+  "thumbnail_text_ar": "مجرّد إكمال تلقائي؟"
 }

@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 6"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e06-hallucinations-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#هلوسة_الذكاء_الاصطناعي", "#الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); «هلوسة الذكاء الاصطناعي» scores only 2 but is the one on-topic Arabic form; bare «الهلوسة» (20) is medical
+tags: [هلوسة الذكاء الاصطناعي, الهلوسة في الذكاء الاصطناعي, هلوسات الذكاء الاصطناعي, ai hallucination, ai hallucinations explained, llm hallucination, hallucination شرح, هل الذكاء الاصطناعي يكذب, الذكاء الاصطناعي يكذب, مخاطر الذكاء الاصطناعي, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  في دعوى واحدة أمام المحكمة العليا في لندن، فُحص 45 مرجعًا قانونيًّا. 18 منها لا وجود لها.
+
+  حلقة شرح جديدة: ما هي هلوسة الذكاء الاصطناعي، ولماذا تحدث، وما وسائل الحماية المعروفة: اربطوا النموذج بمستنداتكم، وافحصوا الإجابات آليًّا، واطلبوا المراجع، واسمحوا للنموذج بأن يقول «لا أعرف».
+
+  هل يقبل عملاؤكم إجابات أقل مقابل أخطاء أقل؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #هلوسة_الذكاء_الاصطناعي #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي

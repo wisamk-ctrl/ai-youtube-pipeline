@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "How to Write a Company AI Policy: AI Governance Basics",
+  "episode_title_ar": "كتابة سياسة الذكاء الاصطناعي لشركتك: أساسيات AI Governance",
   "segments": [],
-  "thumbnail_text_en": "YOUR COMPANY'S *AI* RULES"
+  "thumbnail_text_en": "YOUR COMPANY'S *AI* RULES",
+  "thumbnail_text_ar": "قواعد *AI* لشركتك"
 }

@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "Data Sovereignty vs Data Residency: Where AI Data Lives",
+  "episode_title_ar": "Data Sovereignty أم Data Residency؟ شرح الفرق ومكان بياناتك",
   "segments": [],
-  "thumbnail_text_en": "WHERE DOES YOUR *AI* RUN?"
+  "thumbnail_text_en": "WHERE DOES YOUR *AI* RUN?",
+  "thumbnail_text_ar": "أين تعالج *بياناتك*؟"
 }

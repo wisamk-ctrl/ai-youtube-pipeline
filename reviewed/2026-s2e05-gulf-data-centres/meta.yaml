@@ -7,21 +7,6 @@ cold_open_hook_en: A single AI data centre can use as much electricity as a hund
   plans many. This episode explains what a gigawatt of AI means, who is building it, and what heat, water and resilience
   mean for businesses here.
 thumbnail_text_en: 5 GIGAWATTS
-hashtags:
-- '#DataCentres'
-- '#UAE'
-- '#SaudiArabia'
-- '#AI'
-tags:
-- Stargate UAE
-- UAE data centres
-- Saudi data centres
-- Gulf AI data centre
-- what is a gigawatt data centre
-- Khazna
-- data centre cooling Middle East
-- AWS UAE region
-- data residency
 chapters_draft:
 - What a gigawatt of AI means
 - Stargate UAE, Khazna and Microsoft
@@ -34,3 +19,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 5"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e05-gulf-data-centres-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#مراكز_البيانات", "#الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); «مراكز البيانات» 10, "ai data center" 18, «داتا سنتر» 2, «غيغاواط» 0
+tags: [ai data center, ai data centers explained, مراكز البيانات, مراكز بيانات الذكاء الاصطناعي, ما هي مراكز البيانات, مراكز البيانات في السعودية, تبريد مراكز البيانات, شرح الداتا سنتر, ستارغيت الامارات, هيوماين, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  مركز بيانات واحد للذكاء الاصطناعي قد يستهلك من الكهرباء ما يستهلكه 100,000 منزل، بحسب وكالة الطاقة الدولية. والخليج يخطّط لبناء الكثير منها.
+
+  حلقة شرح جديدة: ماذا يعني غيغاواط من الذكاء الاصطناعي، ومن يبنيه، ومن أين تأتي الكهرباء، ولماذا تدخل الحرارة والمياه والصمود في الفاتورة.
+
+  لو انطفأ مبنى واحد، هل تبقى أنظمتكم تعمل؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #مراكز_البيانات #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي

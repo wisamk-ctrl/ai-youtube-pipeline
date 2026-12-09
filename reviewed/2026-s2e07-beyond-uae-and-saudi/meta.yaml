@@ -6,21 +6,6 @@ episode_title_en: "AI in the Middle East: Qatar, Egypt, Türkiye and Beyond"
 cold_open_hook_en: Beyond Abu Dhabi and Riyadh, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Türkiye and Morocco
   are each betting on AI in their own way. This episode maps what each is building, and which can show results.
 thumbnail_text_en: THE OTHER AI BETS
-hashtags:
-- '#Qatar'
-- '#Egypt'
-- '#Turkiye'
-- '#AI'
-tags:
-- Qatar AI strategy
-- Egypt Karnak AI
-- Türkiye AI action plan
-- Jordan AI strategy
-- Morocco AI 2030
-- Kuwait Microsoft AI
-- Oman AI
-- Middle East AI countries
-- Fanar
 chapters_draft:
 - 'Qatar: capital and an Arabic voice'
 - Kuwait, Bahrain and Oman
@@ -33,3 +18,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 7"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e07-beyond-uae-and-saudi-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#نماذج_الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): 20, 14, 20 of 20; «الذكاء الاصطناعي في الشرق الأوسط» and «في قطر» scored 0
+tags: [الذكاء الاصطناعي في مصر, الذكاء الاصطناعي في الاردن, الذكاء الاصطناعي في تركيا, الذكاء الاصطناعي في المغرب, الذكاء الاصطناعي في سلطنة عمان, الذكاء الاصطناعي الكويت, الذكاء الاصطناعي بالعربي, الذكاء الاصطناعي العربي, نماذج الذكاء الاصطناعي, استراتيجية الذكاء الاصطناعي, karnak ai, ai in the middle east]
+linkedin_post_ar: |-
+  لدى الأردن 68 مشروعًا للذكاء الاصطناعي، وهو ينشر ما أحرزه من تقدّم فيها: 42 منها قيد التنفيذ أو مكتملة. فمن غيره، خارج الإمارات والسعودية، يستطيع أن يُظهر نتائج؟
+
+  حلقة شرح جديدة: على ماذا تراهن كلٌّ من قطر والكويت والبحرين وسلطنة عُمان ومصر والأردن وتركيا والمغرب، وكيف نفرّق بين النتائج والخطط.
+
+  السؤال الذي أطرحه على أي خطة: ما الذي سيعمل عليها فعلًا، ومن سيقيسه؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #نماذج_الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي
