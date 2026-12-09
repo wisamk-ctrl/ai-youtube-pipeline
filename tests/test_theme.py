@@ -197,8 +197,11 @@ def test_arabic_explainer_thumbnail_has_arabic_labels_and_the_others_are_unchang
         before = packaging.thumbnail_html("يتصرّف. أتثق به؟", SHOW_AR, None, theme=PAPER, badge=badge_en)
         page = packaging.thumbnail_html("يتصرّف. أتثق به؟", SHOW_AR, None, theme=PAPER,
                                         badge=series_badge({"visuals": {"series_badge": badge_en}}, None, "ar"), lang="ar")
-        assert '<div class="badge" dir="rtl">الذكاء الاصطناعي ببساطة · الحلقة 5</div>' in page
-        assert f'<div class="brand"><b dir="rtl">{SHOW_AR}</b></div>' in page
+        from pipeline.post.theme import DOT_AR
+        assert f'<div class="badge" dir="rtl">الذكاء الاصطناعي ببساطة {DOT_AR} الحلقة 5</div>' in page
+        # the name mirrors the English one: the show in quiet type, the series' word «ببساطة» in bold
+        assert f'<div class="brand"><span dir="rtl">{SHOW_AR} {DOT_AR} <b>ببساطة</b></span></div>' in page
+        assert "font-family:Sans" in DOT_AR and "font-weight:900" in DOT_AR     # Kufi's own «·» is lost at phone size
         for english in ("AI EXPLAINED", "EP 5", "AI This Week", "Explained"):
             assert english not in page, english
         # tracking and capitals break Arabic joining: the Arabic labels switch both off and lead with the Arabic face
@@ -244,8 +247,82 @@ def test_render_thumbnail_asks_for_the_badge_in_the_episode_language(tmp_path, m
             assert cfg["language"] == lang
             seen.clear()
             packaging.render_thumbnail(out, cfg)
-            arabic = "الذكاء الاصطناعي ببساطة · الحلقة 5" in seen[0] and f">{SHOW_AR}</b>" in seen[0]
+            arabic = "الذكاء الاصطناعي ببساطة" in seen[0] and "الحلقة 5" in seen[0] and "<b>ببساطة</b>" in seen[0]
             english = "AI EXPLAINED · EP 5" in seen[0] and "<b>Explained</b>" in seen[0]
             assert (arabic, english) == ((True, False) if lang == "ar" else (False, True)), week
     finally:
         apply_language({}, "2026-s2e02-uae-ai-whos-who-en")
+
+
+# ── Inside the video: cards, opening frame and end card of an Arabic explainer (founder 2026-12-09) ───────────
+ENGLISH_LABELS = ("AI This Week", "Explained", "AI EXPLAINED", "AI IN THE GULF", "DECISION-MAKERS")
+
+
+def _video_pages(lang):
+    """Every in-video page that carries the theme's name, as an episode in `lang` draws it in «paper»."""
+    w, h = 1280, 720
+    cfg = {"language": lang}
+    spec = charts.load_charts(charts.charts_path(Path("output") / "2026-s2e02-uae-ai-whos-who-en"))
+    return {
+        "title": va.title_html("الوكيل يخطّط ثم ينفّذ", w, h, PAPER),
+        "number": va.number_html("1 من 5", "مهام أُنجزت كاملة", w, h, PAPER),
+        "source": va.source_html(_item(), w, h, PAPER),
+        "backdrop": va.backdrop_html("data", w, h, PAPER),
+        "map": charts.chart_html("map", spec["maps"]["g42_family"], w, h, lang, PAPER),
+        "opening": packaging.opening_backdrop_html(packaging._brand(cfg, PAPER), "يتصرّف. أتثق به؟", "سطر", 400, w, h, PAPER, lang),
+        "end": packaging.end_card_html(packaging._brand(cfg, PAPER), w, h, portrait=False, theme=PAPER, lang=lang),
+    }
+
+
+def test_paper_theme_has_an_arabic_name():
+    assert PAPER.mark("ar") == ("أسبوع الذكاء الاصطناعي ·", "ببساطة")
+    assert PAPER.mark("en") == PAPER.mark() == ("AI This Week ·", "Explained")
+    assert HOUSE.mark("ar") == ("", "") and not HOUSE.arabic_mark("ar") and not PAPER.arabic_mark("en")
+    assert packaging._brand({"language": "ar"}, PAPER) == "أسبوع الذكاء الاصطناعي · ببساطة"
+    assert packaging._brand({"language": "en"}, PAPER) == "AI This Week · Explained"
+
+
+def test_arabic_explainer_video_pages_carry_no_english_label():
+    from pipeline.post.theme import DOT_AR
+    try:
+        apply_language({}, "2026-s1e05-ai-agents")
+        pages = _video_pages("ar")
+        for kind, page in pages.items():
+            shown = page.split("</style>")[-1]                 # what the page draws, without its style sheet
+            for english in ENGLISH_LABELS:
+                assert english not in shown, f"{kind} still shows {english}"
+            assert "ببساطة" in shown and SHOW_AR.split()[0] in shown, kind
+        for kind in ("title", "number", "source", "backdrop", "map"):        # the corner name on every card
+            assert f'<div class="tag">{SHOW_AR} {DOT_AR} <b>ببساطة</b></div>' in pages[kind], kind
+            rule = pages[kind].split(".tag{font:500 ")[1].split("}")[0]
+            assert "Kufi," in rule and "letter-spacing:0" in rule and "text-transform:none" in rule and "direction:rtl" in rule
+        assert f'<div class="show">{SHOW_AR} {DOT_AR} ببساطة</div>' in pages["opening"]
+        rule = pages["opening"].split(".show{font-family:")[1].split("}")[0]
+        assert rule.startswith("Kufi,") and "letter-spacing:0" in rule and "text-transform:none" in rule
+        assert f'<div class="show">{SHOW_AR}<br>ببساطة</div>' in pages["end"]
+        assert ".show{font-family:Kufi," in pages["end"] and ".name,.note{font-family:Kufi," in pages["end"]
+        # cards kept from a render with the English name are drawn again; other episodes keep their cards
+        parts = ("title", "x")
+        arabic_key = va.card_key(parts, 1280, 720, 30, PAPER)
+        house_ar = va.card_key(parts, 1280, 720, 30, HOUSE)
+    finally:
+        apply_language({}, "2026-s2e02-uae-ai-whos-who-en")
+    assert arabic_key != va.card_key(parts, 1280, 720, 30, PAPER)
+    assert house_ar == va.card_key(parts, 1280, 720, 30, HOUSE)             # the weekly show: one key in both languages
+
+
+def test_english_explainer_video_pages_are_the_old_ones():
+    pages = _video_pages("en")
+    for kind, page in pages.items():
+        assert "ببساطة" not in page and "Kufi,Sans" not in page and "Kufi,Mono" not in page and "Kufi,Display" not in page, kind
+    for kind in ("title", "number", "source", "backdrop", "map"):
+        assert '<div class="tag">AI This Week · <b>Explained</b></div>' in pages[kind], kind
+    assert '<div class="show">AI This Week · Explained</div>' in pages["opening"]
+    assert '<div class="show">AI This Week · Explained</div>' in pages["end"]
+    # the language argument changes nothing for English or for the house look
+    assert pages["opening"] == packaging.opening_backdrop_html("AI This Week · Explained", "يتصرّف. أتثق به؟", "سطر", 400, 1280, 720, PAPER)
+    assert pages["end"] == packaging.end_card_html("AI This Week · Explained", 1280, 720, portrait=False, theme=PAPER)
+    assert (packaging.end_card_html(SHOW_AR, 1280, 720, portrait=False, lang="ar")
+            == packaging.end_card_html(SHOW_AR, 1280, 720, portrait=False))
+    assert (packaging.opening_backdrop_html(SHOW_AR, "كلمتين", "سطر", 400, 1280, 720, lang="ar")
+            == packaging.opening_backdrop_html(SHOW_AR, "كلمتين", "سطر", 400, 1280, 720))

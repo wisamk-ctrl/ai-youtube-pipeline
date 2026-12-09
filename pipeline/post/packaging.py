@@ -23,7 +23,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from pipeline.post.theme import HOUSE, Theme, series_badge, theme_for
+from pipeline.post.theme import HOUSE, Theme, arabic_label, series_badge, theme_for
 from pipeline.post.visual_assets import _fonts
 from pipeline.script_format import caption_text, extract_cues, spoken_text, spoken_words
 
@@ -41,8 +41,9 @@ def _show_name(cfg: dict[str, Any]) -> str:
 
 
 def _brand(cfg: dict[str, Any], t: Theme) -> str:
-    """The name the end card and the opening frame show: the theme's own («AI This Week · Explained») or the show's."""
-    return f"{t.wordmark} {t.wordmark_bold}".strip() if t.wordmark else _show_name(cfg)
+    """The name the end card and the opening frame show: the theme's own («AI This Week · Explained», on an Arabic
+    episode «أسبوع الذكاء الاصطناعي · ببساطة») or the show's."""
+    return " ".join(t.mark(cfg.get("language", "ar"))).strip() if t.wordmark else _show_name(cfg)
 
 
 def _ff(*args: str) -> None:
@@ -57,7 +58,7 @@ def thumbnail_html(text: str, show: str, face_jpg: bytes | None = None, w: int =
     thumbnail its Arabic labels (the weekly layout already shows the show's name in the episode's language)."""
     t = theme or HOUSE
     if t.wordmark:      # a theme with its own name (the explainers' «paper») has its own layout
-        return explainer_thumbnail_html(text, t, badge, face_jpg, w, h, show=show if lang == "ar" else "")
+        return explainer_thumbnail_html(text, t, badge, face_jpg, w, h, lang=lang)
     # "Days Offline / Record IPO": two stories, one per line, the second in gold (founder 2026-11-23, after
     # YouTube's own suggestions paired both lead stories). Without a slash: one block, last word in gold.
     lines = [part.split() for part in text.split("/") if part.strip()] if "/" in text else []
@@ -103,12 +104,13 @@ def _accent_word(text: str) -> str:
 
 
 def explainer_thumbnail_html(text: str, t: Theme, badge: str = "", face_jpg: bytes | None = None,
-                             w: int = THUMB_W, h: int = THUMB_H, show: str = "") -> str:
+                             w: int = THUMB_W, h: int = THUMB_H, lang: str | None = None) -> str:
     """The explainer series' thumbnail (founder 2026-11-30, «A · Paper»): the series badge in mono on an accent
     plate, the title large in dark type with one accent word, the name «AI This Week · Explained» at the foot.
     "Line one / line two" breaks the title there; *word* picks the accent word (else the last one).
-    An Arabic episode passes `show` («أسبوع الذكاء الاصطناعي»): it replaces the English name at the foot, and the
-    badge and the name are set in the Arabic face with no tracking and no capitals (both break Arabic joining)."""
+    On an Arabic episode (`lang` "ar") the name at the foot is the theme's Arabic one («أسبوع الذكاء الاصطناعي ·
+    ببساطة»), and the badge and the name are set in the Arabic face with no tracking and no capitals (both break
+    Arabic joining)."""
     from pipeline.language import ui
     lines = [ln.strip() for ln in text.split("/") if ln.strip()] or [text.strip()]
     # sized by the longest line when the title is broken by hand, else by its length (it wraps by itself)
@@ -128,9 +130,10 @@ def explainer_thumbnail_html(text: str, t: Theme, badge: str = "", face_jpg: byt
     far = "left" if d == "rtl" else "right"
     plate = f'<div class="badge">{html.escape(badge)}</div>' if badge else ""
     brand, ar_css = f"{html.escape(t.wordmark)} <b>{html.escape(t.wordmark_bold)}</b>", ""
-    if show:            # an Arabic episode: Arabic labels, read right to left
-        plate = plate.replace('class="badge"', 'class="badge" dir="rtl"')
-        brand = f'<b dir="rtl">{html.escape(show)}</b>'
+    if t.arabic_mark(lang):            # an Arabic episode: Arabic labels, read right to left
+        plate = f'<div class="badge" dir="rtl">{arabic_label(badge)}</div>' if badge else ""
+        quiet, bold = t.mark("ar")
+        brand = f'<span dir="rtl">{arabic_label(quiet)} <b>{html.escape(bold)}</b></span>'
         ar_css = (f".badge{{font-family:Kufi,{t.mono};font-size:{h * 0.04:.0f}px;letter-spacing:0;text-transform:none;"
                   f"padding:.42em .75em .5em}}\n.brand{{font-family:Kufi,{t.body};letter-spacing:0}}\n")
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
@@ -225,7 +228,7 @@ def render_thumbnail(out_dir: Path, cfg: dict[str, Any], plan: dict[str, Any] | 
 
 # ── Opening backdrop ────────────────────────────────────────────────────────
 def opening_backdrop_html(show: str, headline: str, line: str, clip_w: int, w: int = 1920, h: int = 1080,
-                          theme: Theme | None = None) -> str:
+                          theme: Theme | None = None, lang: str | None = None) -> str:
     """The frame an upright presenter clip sits in (founder 2026-11-13: the casual, natural look is an
     upright clip): the clip fills the far side at full height, this page is everything else — the show's
     name, the episode's two or three words, one line under them. Also the episode's landing frame."""
@@ -234,6 +237,10 @@ def opening_backdrop_html(show: str, headline: str, line: str, clip_w: int, w: i
     rtl = ui("dir") == "rtl"
     near, far = ("right", "left") if rtl else ("left", "right")
     words = headline.split()
+    name, ar_css = html.escape(show), ""
+    if t.arabic_mark(lang):     # an Arabic explainer: the theme's Arabic name, Arabic face, no tracking, no capitals
+        name = arabic_label(show)
+        ar_css = f".show{{font-family:Kufi,{t.mono};font-size:{h * 0.03:.0f}px;letter-spacing:0;text-transform:none}}\n"
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
 body{{background:{t.ground};color:{t.text};font-family:{t.body}}}
@@ -245,8 +252,8 @@ body{{background:{t.ground};color:{t.text};font-family:{t.body}}}
 hyphens:none;overflow-wrap:normal}}
 .words b{{{t.foil_text};padding-right:.05em}}
 .line{{font:500 {h * 0.036:.0f}px/1.35 {t.body};margin-top:{h * 0.04:.0f}px;color:{t.soft}}}
-</style></head><body><div class="grid"></div><div class="edge"></div>
-<div class="col" dir="{ui('dir')}"><div class="show">{html.escape(show)}</div>
+{ar_css}</style></head><body><div class="grid"></div><div class="edge"></div>
+<div class="col" dir="{ui('dir')}"><div class="show">{name}</div>
 <div class="words">{_accent_last(words)}</div><div class="line">{html.escape(line)}</div></div></body></html>"""
 
 
@@ -261,7 +268,7 @@ def opening_backdrop(out_dir: Path, cfg: dict[str, Any], clip_w: int, w: int, h:
     dest = out_dir / "opening_backdrop.png"
     theme = theme_for(cfg, out_dir.name)
     with Renderer(w, h) as r:
-        r.still(opening_backdrop_html(_brand(cfg, theme), headline, line, clip_w, w, h, theme), dest)
+        r.still(opening_backdrop_html(_brand(cfg, theme), headline, line, clip_w, w, h, theme, lang), dest)
     return dest
 
 
@@ -269,7 +276,8 @@ def opening_backdrop(out_dir: Path, cfg: dict[str, Any], clip_w: int, w: int, h:
 PRESENTER = Path(__file__).resolve().parents[2] / "assets" / "brand" / "presenter" / "look_c_navy_blazer.png"
 
 
-def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True, theme: Theme | None = None) -> str:
+def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True, theme: Theme | None = None,
+                  lang: str | None = None) -> str:
     """The host's portrait in a gold ring at the left (founder 2026-11-17: the card felt empty), the show
     name and «اشترك» in the right column. The middle stays free for YouTube's end-screen video tile, which
     is placed in Studio. The ring's moving marks are a separate layer (`end_ring_html`)."""
@@ -282,6 +290,12 @@ def end_card_html(show: str, w: int = 1920, h: int = 1080, portrait: bool = True
         uri = "data:image/png;base64," + base64.b64encode(PRESENTER.read_bytes()).decode()
         face = (f'<div class="face" style="background-image:url({uri})"></div>'
                 f'<div class="name">{html.escape(ui("host"))}</div>')
+    name, ar_css = html.escape(show), ""
+    if t.arabic_mark(lang):     # an Arabic explainer: the theme's Arabic name; every label in the Arabic face, no tracking
+        quiet, bold = t.mark("ar")          # the series' word on its own line: a «·» would open that line
+        name = f"{html.escape(quiet.rstrip(' ·'))}<br>{html.escape(bold)}"
+        ar_css = (f".show{{font-family:Kufi,{t.display};font-size:{h * 0.068:.0f}px;line-height:1.2;letter-spacing:0}}\n"
+                  f".name,.note{{font-family:Kufi,{t.mono};letter-spacing:0;text-transform:none}}\n")
     return f"""<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
 body{{background:{t.ground};color:{t.text};font-family:{t.body}}}
@@ -296,8 +310,8 @@ justify-content:center;align-items:flex-start;gap:{h * 0.045:.0f}px}}
 .bar{{width:{w * 0.08:.0f}px;height:{h * 0.012:.0f}px;background:{t.rule}}}
 .sub{{font:700 {h * 0.045:.0f}px {t.body};color:{t.ground};background:{t.accent};padding:.3em 1em .36em}}
 .note{{font:500 {h * 0.024:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{"color:" + t.quiet if t.light else "opacity:.75"}}}
-</style></head><body>{face}<div class="col" dir="{ui("dir")}">
-<div class="show">{html.escape(show)}</div><div class="bar"></div><div class="sub">{ui("subscribe")}</div>
+{ar_css}</style></head><body>{face}<div class="col" dir="{ui("dir")}">
+<div class="show">{name}</div><div class="bar"></div><div class="sub">{ui("subscribe")}</div>
 <div class="note">{ui("explainers" if t.wordmark else "weekly")}</div></div></body></html>"""
 
 
@@ -333,7 +347,8 @@ def end_card(cfg: dict[str, Any], out_dir: Path) -> Path | None:
     from pipeline.post.visual_assets import Renderer
     theme = theme_for(cfg, out_dir.name)
     with Renderer(w, h) as r:
-        png = r.still(end_card_html(_brand(cfg, theme), w, h, theme=theme), work / "end_card.png")
+        png = r.still(end_card_html(_brand(cfg, theme), w, h, theme=theme, lang=cfg.get("language", "ar")),
+                      work / "end_card.png")
     ring_px = int(h * 0.60 / 0.87 / 2) * 2                 # the marks sit just outside the portrait
     ring = None
     if PRESENTER.exists():

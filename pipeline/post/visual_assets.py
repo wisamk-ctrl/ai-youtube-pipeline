@@ -49,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # show's name and the key figure; everything else is white. No glows, gradients on backgrounds,
 # particles or circuit lines.
 # The tokens themselves live in pipeline/post/theme.py (one place, so another palette can be dropped in).
-from pipeline.post.theme import HOUSE, Theme
+from pipeline.post.theme import HOUSE, Theme, arabic_label
 
 INK, PAPER, RED, STONE = HOUSE.ground, HOUSE.text, HOUSE.accent, HOUSE.quiet   # ground, text, gold, quiet text
 DEEP = HOUSE.deep                                                       # a darker violet for label plates
@@ -86,6 +86,12 @@ def wordmark(t: Theme) -> tuple[str, str]:
     (house), or the theme's own name, e.g. "AI This Week · **Explained**" (paper, founder 2026-11-30)."""
     if not t.wordmark:
         return f"{ui('show')}<b>.</b>", ""
+    from pipeline import language
+    if t.arabic_mark(language._current):      # an Arabic explainer: the Arabic name, Arabic face, no tracking
+        quiet, bold = t.mark("ar")
+        return (f"{arabic_label(quiet)} <b>{html.escape(bold)}</b>",
+                (f".tag{{font:500 {{size}}px/1 Kufi,{t.body};letter-spacing:0;text-transform:none;direction:rtl;"
+                 f"color:{t.quiet};z-index:2}}.tag b{{font-weight:700;color:{t.text}}}"))
     return (f"{html.escape(t.wordmark)} <b>{html.escape(t.wordmark_bold)}</b>",
             (f".tag{{font:500 {{size}}px/1 {t.body};letter-spacing:0;color:{t.quiet};z-index:2}}"
              f".tag b{{font-weight:700;color:{t.text}}}"))
@@ -988,6 +994,9 @@ def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -
     """The card cache key (card_cache/<key>.mp4): the card's content, the picture size and the theme. The house
     key keeps its old form, so the weekly show's kept cards stay valid."""
     parts = (key_parts, w, h, fps) if theme.name == "house" else (key_parts, w, h, fps, "theme", theme.name)
+    from pipeline import language
+    if theme.arabic_mark(language._current):   # the corner name is Arabic: cards kept with the English one are drawn again
+        parts = (*parts, "mark", *theme.mark("ar"))
     if not CARD_DRIFT:   # still cards (2026-12-06): clips kept from the drifting hold are drawn again
         parts = (*parts, "hold", "still")
     return hashlib.sha256(repr(parts).encode()).hexdigest()[:24]

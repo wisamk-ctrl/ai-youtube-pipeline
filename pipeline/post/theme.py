@@ -61,6 +61,9 @@ class Theme:
     # otherwise `wordmark` in quiet type and `wordmark_bold` after it in bold text (e.g. "AI This Week ·" "Explained")
     wordmark: str = ""
     wordmark_bold: str = ""
+    # the same name on an Arabic episode («أسبوع الذكاء الاصطناعي ·» «ببساطة»); empty = the name above in every language
+    wordmark_ar: str = ""
+    wordmark_bold_ar: str = ""
     # Lane colours for a timeline with several groups, in order. Kept inside the palette: white, lavender and
     # two lighter violets (no red, no green; gold stays the one accent).
     lanes: tuple[str, ...] = ("#FFFFFF", "#B9A9DD", "#9C82E8", "#D7CBF5")
@@ -72,6 +75,16 @@ class Theme:
     @property
     def foil_text(self) -> str:
         return f"background:{self.foil};-webkit-background-clip:text;background-clip:text;color:transparent"
+
+    def mark(self, lang: str | None = None) -> tuple[str, str]:
+        """The theme's own name as (quiet part, bold part) in the episode's language; ("", "") for the house."""
+        if lang == "ar" and self.wordmark_ar:
+            return self.wordmark_ar, self.wordmark_bold_ar
+        return self.wordmark, self.wordmark_bold
+
+    def arabic_mark(self, lang: str | None) -> bool:
+        """True when this episode shows the theme's Arabic name: its labels then follow the Arabic type rules."""
+        return lang == "ar" and bool(self.wordmark_ar)
 
     @property
     def light(self) -> bool:
@@ -203,6 +216,16 @@ def series_badge(cfg: dict[str, Any], week: str | None = None, lang: str | None 
 SERIES_AR = {"AI EXPLAINED": "الذكاء الاصطناعي ببساطة", "AI IN THE GULF": "الذكاء الاصطناعي بالخليج",
              "AI FOR DECISION-MAKERS": "الذكاء الاصطناعي لأصحاب القرار"}
 _BADGE = re.compile(r"^(?P<series>.+?)\s*·\s*EP\s*(?P<ep>\d+)$", re.IGNORECASE)
+
+
+# The «·» between two Arabic names: Kufi's own is too faint at phone size, so it is set in the Latin face, heavy.
+DOT_AR = '<span style="font-family:Sans,sans-serif;font-weight:900;font-size:1.25em;line-height:0;margin:0 .1em">·</span>'
+
+
+def arabic_label(text: str) -> str:
+    """An Arabic label as HTML: escaped, with every «·» made clearly visible (DOT_AR)."""
+    import html
+    return html.escape(text).replace("·", DOT_AR)
 
 
 def badge_ar(badge: str) -> str:
