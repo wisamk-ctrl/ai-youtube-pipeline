@@ -7,20 +7,6 @@ cold_open_hook_en: Gulf states say they want their own AI, yet much of the hardw
   from abroad. This episode explains what sovereign AI means, layer by layer, and which layers a country can really
   own.
 thumbnail_text_en: 270-DAY DEADLINE
-hashtags:
-- '#SovereignAI'
-- '#UAE'
-- '#SaudiArabia'
-- '#AI'
-tags:
-- sovereign AI
-- what is sovereign AI
-- AI sovereignty Gulf
-- US chip export controls UAE
-- AI diffusion rule
-- G42 Microsoft
-- UAE A:5 export status
-- Control Steer Depend
 chapters_draft:
 - What sovereign AI means
 - Why every country wants it
@@ -33,3 +19,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 4"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e04-sovereign-ai-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي", "#السيادة_الرقمية"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); «الذكاء الاصطناعي السيادي» scored 0, "sovereign ai" 20, «السيادة الرقمية» 4
+tags: [sovereign ai, sovereign ai nvidia, الذكاء الاصطناعي السيادي, ما هو الذكاء الاصطناعي السيادي, السيادة الرقمية, الذكاء الاصطناعي في الامارات, الذكاء الاصطناعي في السعودية, رقائق الذكاء الاصطناعي, هيوماين, G42, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  تسيطر أمريكا والصين على أكثر من 90 في المئة من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، بحسب معهد توني بلير. فماذا تملك دولة خليجية حين تقول «ذكاؤنا الاصطناعي»؟
+
+  حلقة شرح جديدة: ماذا يعني الذكاء الاصطناعي السيادي حقًا، طبقةً طبقة، والطرق المختلفة التي تسلكها الإمارات والسعودية وقطر، ولماذا تأتي الشرائح المتقدمة بشروط.
+
+  أي طبقة كنتم ستبنونها في بلدكم أولًا؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي #السيادة_الرقمية
