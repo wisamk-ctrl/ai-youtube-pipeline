@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "Open Source AI Models Explained: Open vs Closed Weights",
+  "episode_title_ar": "نماذج الذكاء الاصطناعي مفتوحة المصدر: أوزان مفتوحة أم مغلقة؟",
   "segments": [],
-  "thumbnail_text_en": "OPEN ≠ FREE"
+  "thumbnail_text_en": "OPEN ≠ FREE",
+  "thumbnail_text_ar": "مفتوح ≠ مجاني"
 }
