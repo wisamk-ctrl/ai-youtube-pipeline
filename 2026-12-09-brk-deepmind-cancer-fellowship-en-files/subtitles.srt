@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:02,950
+Google DeepMind is funding an AI fellowship
+
+2
+00:00:03,000 --> 00:00:04,890
+for cancer research
+
+3
+00:00:04,940 --> 00:00:09,050
+The post will be hosted at the Cancer Research UK Scotland Institute
+
+4
+00:00:09,100 --> 00:00:11,450
+The fellow will join up scattered genomics
+
+5
+00:00:11,500 --> 00:00:13,310
+imaging and lab data
+
+6
+00:00:13,360 --> 00:00:15,730
+Google says the goal is earlier detection and
+
+7
+00:00:15,780 --> 00:00:17,650
+more targeted treatment
+
+8
+00:00:17,700 --> 00:00:19,770
+Professor Crispin Miller, who runs computational
+
+9
+00:00:19,820 --> 00:00:22,370
+biology there, will mentor the fellow
+
+10
+00:00:22,420 --> 00:00:24,830
+The Next Web reports DeepMind does not direct
+
+11
+00:00:24,880 --> 00:00:25,710
+the research it funds
+
+12
+00:00:25,760 --> 00:00:29,030
+Would Gulf research institutes welcome a similar
+
+13
+00:00:29,080 --> 00:00:30,230
+big tech AI fellowship?
