@@ -79,15 +79,22 @@ def elevenlabs_usage(days: int = 20) -> list[str]:
 
 
 def heygen_api() -> str:
+    """The wallet the pipeline's key bills (GET /v3/users/me, as faces.balance reads it), with its billing type and
+    the account it belongs to (2026-12-09: a $30 top-up did not reach the key; this says which account it sees)."""
     key = os.environ.get("HEYGEN_API_KEY")
     if not key:
         return "HeyGen API: no key"
-    r = requests.get("https://api.heygen.com/v2/user/remaining_quota", timeout=60, headers={"X-Api-Key": key})
+    r = requests.get("https://api.heygen.com/v3/users/me", timeout=60, headers={"X-Api-Key": key, "Accept": "application/json"})
     try:
-        d = r.json().get("data") or {}
+        d = (r.json() or {}).get("data") or {}
     except ValueError:
         return f"HeyGen API: HTTP {r.status_code}"
-    return f"HeyGen API balance: {d.get('remaining_quota', '?')} (API units; the web plan's credits are separate)"
+    if r.status_code != 200:
+        return f"HeyGen API: HTTP {r.status_code} {str(r.text)[:200]}"
+    w = d.get("wallet") or {}
+    who = d.get("username") or "?"
+    return (f"HeyGen API (key's account {who}, billing {d.get('billing_type', '?')}): wallet "
+            f"{w.get('remaining_balance', '?')} {w.get('currency', '')} (separate from the web plan's credits)")
 
 
 if __name__ == "__main__":
