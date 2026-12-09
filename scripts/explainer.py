@@ -31,11 +31,11 @@ def dry_ranking(cfg: dict) -> dict:
 
 
 def main(arg: str) -> int:
-    import anthropic
-    from pipeline import explainer
+    from pipeline import budget, explainer
+    budget.set_job("explainer-shorts")
     from pipeline.config import load_settings
     from pipeline.ranking import rank
-    cfg, client = load_settings(), anthropic.Anthropic(max_retries=4)
+    cfg, client = load_settings(), budget.anthropic_client(max_retries=4)
     if arg == "--dry":
         r = dry_ranking(cfg)
         print("## Shorts candidates in this ranking")

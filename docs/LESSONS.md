@@ -1272,3 +1272,39 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Fix:** `packaging.end_card` writes `end_card.recipe` (what its picture is made of: the card and ring pages, the
   filter, size, rate, length); `pieces.clip_key` keys a sting or end card on its `.recipe` when there is one.
   The sound is mixed apart, so it is not part of the key. (Not `.key`: secret scanners and sandboxes hide `*.key`.)
+
+## 2026-12-09: three credit run-outs, and the runs that looked fine (spend guards)
+- **Faults:** Claude's API credit ran out on 1 December and on 5 December; HeyGen's API wallet ran dry from 7 to 9
+  December. (1) The news watch ran `python scripts/breaking.py | tee breaking.log` without pipefail: `tee` succeeded,
+  so 56 runs were green while every draft crashed on "credit balance is too low" (Claude's HTTP 400). (2) Catch-alls
+  written so an outage never stops a week (visual check, rules, second look, critic, director, judge) also swallowed
+  "no credit": the run went on and reported a check as "did not run". (3) A render that failed after voicing left no
+  artifact the next run read (`partial-week-*` is never downloaded), so the next run bought the same speech again.
+  (4) Face clips were keyed on the audio link, so any re-voice of an unchanged line bought a new face, and a clip
+  older than `face_link_days` was bought again because its signed link expires. (5) HeyGen speech went in
+  2,400-character chunks, so one changed word re-bought the whole chunk. (6) Nothing capped what a run could spend on
+  Claude or HeyGen.
+- **Fix (`pipeline/budget.py`, `pipeline/video/store.py`):**
+  - Every workflow: `defaults: run: shell: bash` (= `bash -eo pipefail`); `| grep -q` replaced (under pipefail its
+    early exit kills the writer with SIGPIPE and the test reads false). `tests/test_spend_guards.py` fails on a
+    workflow without it.
+  - `budget.is_billing_error` / `reraise_billing` in every catch-all named above, plus the radar, the English critic
+    and rules, the Arabic twin and the newsletter. An outage still degrades as before; no credit fails the run.
+  - `budget.canary()`: one token from the smallest model (`budget.anthropic.canary_model`) at the start of every
+    Claude job, and in the daily health check. news-watch, weekly-roundup and inbox now also alert on failure
+    (health.yml's failure alerts get a concurrency group of their own so green runs never replace them).
+  - Stores keyed by content, saved to the week's `voice-<week>` release right after each purchase (and in `finally`
+    when the run dies) and merged back by the next run: `eleven_sentences.yaml`, `heygen_sentences.yaml`, `faces.yaml`,
+    `director_cache.yaml`. Each face clip is downloaded once and published on the release.
+  - Claude: every client is `budget.anthropic_client()` (a test fails on a bare `anthropic.Anthropic(`); each call is
+    priced before it is sent (input, images at 1,600 tokens, up to 4,000 output tokens) and stopped with `BudgetStop`
+    past the run's cap or the day's (`data/spend/anthropic/<day>/`, one file per run so two runs never conflict). HeyGen:
+    a pre-flight in phase assemble, and a check before every speech call and face clip.
+  - Approval: `claude_ok` / `heygen_ok` workflow inputs (env `ANTHROPIC_APPROVED_USD`, `HEYGEN_APPROVED_USD`), the
+    number is in the stop message, as `eleven_ok` since 6 December.
+- **Two founder figures were raised** so a normal week is not stopped: the render cap is $1.50 (0.60 proposed; the
+  visual check of a full episode is estimated at $0.5 to $1, not yet measured) and the Claude daily cap $15 (8
+  proposed; Friday's script run alone is $5 to $8). Script runs are capped at $10, not 8, for the same reason. Check
+  the first week's ledger and `usage.json` files and lower them if they hold.
+- **Rule:** a check that may be skipped on an outage must still fail on "no money" (`reraise_billing`), and anything
+  paid for must be saved where the next run reads it before the next paid call.

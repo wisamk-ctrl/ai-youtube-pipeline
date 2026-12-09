@@ -170,7 +170,10 @@ def join_mp3(parts: list[Path], dest: Path) -> float:
         return 0.0
 
 
-class BudgetStop(RuntimeError):
+from pipeline.budget import BudgetStop as _Stop  # noqa: E402 — one kind of stop for every provider
+
+
+class BudgetStop(_Stop):
     """A run that would spend more ElevenLabs credits than allowed without the founder's OK."""
 
 
@@ -244,27 +247,48 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     # Founder 2026-12-06 ("any fix I ask shouldn't re-render the whole thing"): a changed chunk is voiced sentence
     # by sentence, and every sentence voiced before is reused from the week's sentence store, so a one-word fix
     # costs one sentence. The run is checked against the budget before anything is spent.
-    store_f = dest.parent / "eleven_sentences.yaml"
-    store = (yaml.safe_load(store_f.read_text(encoding="utf-8")) or {}) if store_f.exists() else {}
+    from pipeline.video import store as store_mod
+    store_f, tag = dest.parent / "eleven_sentences.yaml", f"voice-{week}"
+    # 2026-12-09: the store is also kept on the week's release and read back from there, so a run that failed after
+    # voicing (it leaves no artifact the next run reads) still hands every voiced sentence to the next run
+    store = store_mod.load(store_f, tag)
     plan = {c["id"]: sentences(c["text"]) for c in todo}
     sig = repr((voice, settings.get("model_id"), {k: settings.get(k) for k in ("stability", "similarity_boost",
                                                                               "style", "speed")}))
     need = [s_ for ss in plan.values() for s_ in ss if sentence_key(s_, sig) not in store]
     budget_check(sum(len(x) for x in dict.fromkeys(need)), cfg, key)
     fetched: dict[str, Path] = {}
+
+    def keep_new() -> None:
+        """Every sentence voiced and not yet on the release goes there now, with the store that lists it."""
+        new_sent = [store[k] for k in store if "file" in store[k]]
+        if not new_sent:
+            return
+        urls_s = publish_fn([work / e["file"] for e in new_sent], tag)
+        for e in new_sent:
+            e["url"] = urls_s[e.pop("file")]
+        store_mod.save(store_f, store, tag, publish_fn)
+    try:
+        for c in todo:
+            ss = plan[c["id"]]
+            for k, sent in enumerate(ss):
+                sk = sentence_key(sent, sig)
+                if sk not in store:
+                    mp3, secs, words = speak_fn(sent, voice, key, settings, previous_text=" ".join(ss[:k]),
+                                                next_text=" ".join(ss[k + 1:]))
+                    f = work / f"s-{sk}.mp3"
+                    f.write_bytes(mp3)
+                    store[sk] = {"file": f.name, "duration": round(secs, 3), "words": words, "text": sent}
+                    fetched[sk] = f
+            keep_new()   # paid for: on the release before the next chunk can fail
+    finally:
+        keep_new()       # a run that dies half-way still hands what it bought to the next run
     for c in todo:
         ss = plan[c["id"]]
         parts: list[Path] = []
-        for k, sent in enumerate(ss):
+        for sent in ss:
             sk = sentence_key(sent, sig)
-            if sk not in store:
-                mp3, secs, words = speak_fn(sent, voice, key, settings, previous_text=" ".join(ss[:k]),
-                                            next_text=" ".join(ss[k + 1:]))
-                f = work / f"s-{sk}.mp3"
-                f.write_bytes(mp3)
-                store[sk] = {"file": f.name, "duration": round(secs, 3), "words": words, "text": sent}
-                fetched[sk] = f
-            elif sk not in fetched:
+            if sk not in fetched:
                 fetched[sk] = _fetch(store[sk]["url"], work / f"s-{sk}.mp3")
             parts.append(fetched[sk])
         f = work / f"{week}-{c['id']}-{text_sha(c['text'])[:8]}.mp3"
@@ -280,13 +304,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
                          "text_sha": text_sha(c["text"], style)}   # the same key tts.is_current checks
         log.info("Voiced %s with ElevenLabs: %.1f s, %d sentences (%d new)", c["id"], secs, len(ss),
                  sum(1 for x in ss if x in need))
-    new_sent = [store[k] for k in store if "file" in store[k]]
-    if new_sent:
-        urls_s = publish_fn([work / e["file"] for e in new_sent], f"voice-{week}")
-        for e in new_sent:
-            e["url"] = urls_s[e.pop("file")]
-        store_f.write_text(yaml.safe_dump(store, sort_keys=False, allow_unicode=True), encoding="utf-8")
-    urls = publish_fn(files, f"voice-{week}") if files else {}
+    urls = publish_fn(files, tag) if files else {}
     new = {cid: {"audio": urls[e.pop("file")], **e} for cid, e in made.items()}
     out = {c["id"]: (kept.get(c["id"]) or new[c["id"]]) for c in chunks}
     dest.write_text("# Voiced automatically through ElevenLabs (pipeline/video/eleven_tts.py).\n"

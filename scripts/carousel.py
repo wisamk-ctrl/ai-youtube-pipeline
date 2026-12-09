@@ -46,7 +46,10 @@ def main() -> None:
     cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     lang, week_dir, link = week_language(week), ROOT / "reviewed" / week, _link(week)
     if action == "draft":
+        from pipeline import budget, usage
+        budget.set_job("carousel", cfg=cfg)
         data = carousel.write(week_dir, cfg, lang)
+        usage.write(week_dir, cfg.get("pricing"))   # 2026-12-09: what the carousel's words cost, beside them
     else:
         data = json.loads((week_dir / "carousel.json").read_text(encoding="utf-8"))
     carousel.render_pdf(data, lang, pdf, link)

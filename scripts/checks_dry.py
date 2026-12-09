@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline import usage  # noqa: E402
+from pipeline import budget, usage  # noqa: E402
 from pipeline.models import NewsItem  # noqa: E402
 from pipeline.scripting import rules, second_look  # noqa: E402
 from pipeline.scripting import source_map as smap  # noqa: E402
@@ -34,7 +34,7 @@ def main() -> int:
     items = [NewsItem.from_dict(d) for d in json.loads(raw)]
     cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     lang = "en" if week.endswith("-en") else "ar"
-    client = anthropic.Anthropic(max_retries=4)
+    client = budget.anthropic_client(max_retries=4)
     usage.reset()
     print(f"## Checks dry run: {week}" + (f" at `{ref}`" if ref else "") + f" ({lang}, {len(items)} items)\n")
     ropts = rules.options(cfg)

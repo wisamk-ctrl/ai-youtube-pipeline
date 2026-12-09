@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from pipeline import budget, usage
 from pipeline.models import NewsItem
 from pipeline.script_format import count_spoken_words, lint_opening, opening_notes
 
@@ -178,6 +179,7 @@ def _write(client, model: str, system: str, user: str) -> str:
     with client.messages.stream(model=model, max_tokens=64000, system=system,
                                 messages=[{"role": "user", "content": user}]) as stream:
         msg = stream.get_final_message()
+    usage.record("explainer_write", model, getattr(msg, "usage", None))   # 2026-12-09: never logged before
     if getattr(msg, "stop_reason", "") == "max_tokens":
         raise RuntimeError("the script was cut off by the token limit")
     return _text(msg)
@@ -188,7 +190,7 @@ def write_episode(ep_dir: Path, cfg: dict[str, Any], series: str, next_title: st
     import anthropic
     from pipeline.scripting import source_map as smap_mod
     from pipeline.scripting.translate import critique_en
-    client = client or anthropic.Anthropic(max_retries=4)
+    client = client or budget.anthropic_client(max_retries=4)
     model = cfg["scripting"]["model"]
     items = load_items(ep_dir)
     research = (ep_dir / "research.md").read_text(encoding="utf-8")
@@ -198,6 +200,7 @@ def write_episode(ep_dir: Path, cfg: dict[str, Any], series: str, next_title: st
     try:
         crit = critique_en(script, cfg, client)
     except Exception as exc:  # noqa: BLE001 — the critic advises; the draft still goes to the founder
+        budget.reraise_billing(exc)   # 2026-12-09: no credit is a failed run, never a draft without its critic
         log.warning("critic unavailable: %s", exc)
         crit = {"error": str(exc)}
     problems = problems_for(script, target_words, crit) + structure_problems(script)
@@ -212,6 +215,7 @@ def write_episode(ep_dir: Path, cfg: dict[str, Any], series: str, next_title: st
         try:   # the score of the draft the founder reads, not of the first one
             crit = {**critique_en(script, cfg, client), "first_draft_minimum": first}
         except Exception as exc:  # noqa: BLE001
+            budget.reraise_billing(exc)
             log.warning("critic unavailable on the revision: %s", exc)
             break
         problems = problems_for(script, target_words, crit) + structure_problems(script)
@@ -223,7 +227,7 @@ def rescore(ep_dir: Path, cfg: dict[str, Any], target_words: int, client=None) -
     one critic round, the source map and the checks (founder 2026-11-29: change only what was discussed)."""
     import anthropic
     from pipeline.scripting.translate import critique_en
-    client = client or anthropic.Anthropic(max_retries=4)
+    client = client or budget.anthropic_client(max_retries=4)
     script = (ep_dir / "script.md").read_text(encoding="utf-8").rstrip("\n")
     old = ep_dir / "critique.json"
     before = json.loads(old.read_text(encoding="utf-8")).get("minimum") if old.exists() else None
@@ -260,6 +264,9 @@ def main(series_dir: str, slugs: list[str]) -> int:
     eps = meta["episodes"]
     titles = {e["slug"]: e["title"] for e in eps}
     order = [e["slug"] for e in eps]
+    # 2026-12-09: Claude's budget is per episode written (budget.anthropic.max_usd_per_run.explainer); the canary first
+    budget.set_job("explainer", units=len(slugs or order), cfg=cfg)
+    budget.canary(cfg)
     for slug in slugs or order:
         k = order.index(slug)
         nxt = titles[order[k + 1]] if k + 1 < len(order) else meta.get("after_series", "the next series on the channel")
@@ -267,6 +274,8 @@ def main(series_dir: str, slugs: list[str]) -> int:
         target = int(ep.get("minutes", meta.get("minutes", 11)) * cfg["scripting"].get("words_per_minute_en", 150))
         s = (rescore(d / slug, cfg, target) if os.environ.get("SCORE_ONLY") == "true"
              else write_episode(d / slug, cfg, meta["title"], nxt, target))
+        usage.write(d / slug, cfg.get("pricing"))   # what this episode's script cost, beside it (2026-12-09)
+        usage.reset()
         print(f"{slug}: {s['words']} words (target {s['target']}), {s['unsourced']} unsourced of {s['claims']} claims, "
               f"critic min {s['critic_min']}, {len(s['open_problems'])} open problem(s)")
     return 0

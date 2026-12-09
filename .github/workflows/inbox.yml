@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "13 5 * * *"       # every day 09:13 Gulf
   workflow_dispatch:
+    inputs:
+      claude_ok:
+        description: "Claude spend approved for this run, in USD (founder 2026-12-09): a run over its budget.anthropic limit stops and says how much; run it again with that number here"
+        default: ""
   issue_comment:
     types: [created]
 
@@ -15,6 +19,12 @@ concurrency:
   group: inbox
   cancel-in-progress: false
 
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   daily:
     if: github.event_name != 'issue_comment'
@@ -22,6 +32,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py (empty on the schedule)
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -38,6 +49,7 @@ jobs:
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add data/inbox.json docs/LESSONS.md 2>/dev/null || true
+          git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0
           git commit -q -m "inbox: $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

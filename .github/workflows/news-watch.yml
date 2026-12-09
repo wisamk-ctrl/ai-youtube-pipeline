@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "37 */2 * * *"     # every two hours: breaking-news Shorts go out within a couple of hours (founder 2026-11-18)
   workflow_dispatch:
+    inputs:
+      claude_ok:
+        description: "Claude spend approved for this run, in USD (founder 2026-12-09): a run over budget.anthropic.max_usd_per_run.news-watch or the daily limit stops and says how much; run it again with that number here"
+        default: ""
 
 permissions:
   contents: write
@@ -14,6 +18,12 @@ permissions:
 concurrency:
   group: news-watch
   cancel-in-progress: false
+
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   watch:
@@ -43,6 +53,7 @@ jobs:
         id: brk
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py; empty on the schedule
         run: |
           python scripts/breaking.py | tee breaking.log
           grep '^BREAKING=' breaking.log | tail -1 >> "$GITHUB_OUTPUT"
@@ -55,6 +66,7 @@ jobs:
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add "reviewed/$WEEK" data/breaking.json
+          git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           if [ -n "$AR" ]; then git add "reviewed/$AR"; fi
           git commit -q -m "breaking: $WEEK drafted${AR:+ (and $AR)}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
@@ -67,10 +79,18 @@ jobs:
             python scripts/breaking_issue.py drafted "$AR"
           fi
       - name: Remember the stories already tried
-        if: steps.brk.outputs.BREAKING == ''
+        # always(): a draft that crashed was written down as tried before it was paid for (2026-12-09); keeping that
+        # record is what stops the next run paying for the same story again
+        if: always() && steps.brk.outputs.BREAKING == ''
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add data/spend 2>/dev/null || true
           git add data/breaking.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "breaking: stories tried $(date -u +'%F %H:%M')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Fail on a spend problem met after the draft
+        # The English Short was saved and its render started above; its Arabic twin ran out of credit or budget.
+        if: always()
+        run: |
+          if [ -s breaking_error.txt ]; then echo "::error::$(cat breaking_error.txt)"; exit 1; fi

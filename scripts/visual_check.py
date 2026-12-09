@@ -16,6 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from pipeline import budget  # noqa: E402
 from pipeline.post import visual_check  # noqa: E402
 
 
@@ -43,7 +44,7 @@ if __name__ == "__main__":
         client = None
         if os.environ.get("ANTHROPIC_API_KEY"):
             import anthropic
-            client = anthropic.Anthropic(max_retries=4)
+            client = budget.anthropic_client(max_retries=4)
         res = visual_check.recheck(out, Path(sys.argv[3]), cfg, client, sys.argv[4] if len(sys.argv) > 4 else "en")
         print((out / "visual_check.md").read_text(encoding="utf-8"))
         print(f"finder doubted {res.get('doubted', 0)} shot(s); {len(res['flags'])} stood after the second look")

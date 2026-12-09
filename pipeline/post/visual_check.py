@@ -257,6 +257,8 @@ def find(recs: list[dict[str, Any]], frames: dict[int, Path], client: Any, model
                                          messages=[{"role": "user", "content": content}],
                                          output_config={"effort": "medium"}, output_format=Findings)
         except Exception as exc:  # noqa: BLE001  an outage must not sink the edit: these shots are unchecked
+            from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+            reraise_billing(exc)
             log.warning("Visual check: finder failed on shots %s: %s", sorted(asked), str(exc)[:300])
             return [], sorted(asked)
         usage.record("visual_find", model, getattr(resp, "usage", None))
@@ -300,6 +302,8 @@ def verify(doubts: list[Finding], recs: list[dict[str, Any]], frames: dict[int, 
             if resp.stop_reason == "end_turn" and resp.parsed_output is not None:
                 return resp.parsed_output.stands, resp.parsed_output.reason or f.why, True
         except Exception as exc:  # noqa: BLE001
+            from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+            reraise_billing(exc)
             log.warning("Visual check: verifier failed on shot %d: %s", f.shot, str(exc)[:300])
         return True, f.why, False
 

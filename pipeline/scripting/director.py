@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import anthropic
-from pipeline import usage
+from pipeline import budget, usage
 from pipeline.models import NewsItem
 from pipeline.script_format import MARKER_RE, PAUSE_RE, extract_shots, spoken_text, spoken_words
 
@@ -141,7 +141,7 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
     vcfg = cfg.get("visuals", {})
     model = vcfg.get("director_model") or cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
     try:
-        client = client or anthropic.Anthropic(max_retries=3)
+        client = client or budget.anthropic_client(max_retries=3)
         system = SYSTEM.format(standard=STANDARD_PATH.read_text(encoding="utf-8"),
                                language="English" if cfg.get("language") == "en" else "Arabic")
         msgs: list[dict[str, Any]] = [{"role": "user", "content":
@@ -162,6 +162,8 @@ def direct(script: str, items: list[NewsItem], cfg: dict[str, Any], client: anth
                       ". Return the full script once more between <script> and </script>, every spoken word "
                       "exactly as given, with no commentary."}]
     except Exception as exc:  # noqa: BLE001 — any failure falls back; the episode must not block
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.warning("Director unavailable (%s); using the rule-based director", exc)
     return auto_direct(script)
 

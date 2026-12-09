@@ -177,13 +177,43 @@ def _charts(out: Path) -> tuple[dict, str]:
         return {}, str(exc)
 
 
-def _directed(cfg: dict, out: Path, script: str) -> str:
-    """The script with shot markers: as written if it has them, otherwise through the director pass."""
+def director_key(cfg: dict, script: str, charts: dict) -> str:
+    """What the director's answer depends on: the undirected script, the model, the language, the charts, and the
+    director's own instructions (its code and the visual standard), so a change to any of them asks again."""
+    import hashlib
+    from pipeline.scripting import director as dmod
+    v = cfg.get("visuals", {})
+    model = v.get("director_model") or cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
+    h = hashlib.sha256()
+    for part in (script.strip(), str(model), str(cfg.get("language", "ar")), json.dumps(charts, sort_keys=True, default=str),
+                 Path(dmod.__file__).read_text(encoding="utf-8"), dmod.STANDARD_PATH.read_text(encoding="utf-8")):
+        h.update(part.encode("utf-8") + b"\0")
+    return h.hexdigest()[:20]
+
+
+def _directed(cfg: dict, out: Path, script: str, fresh: bool = False) -> str:
+    """The script with shot markers: as written if it has them, otherwise through the director pass.
+
+    2026-12-09: the director's answer is kept by a key of the undirected script (director_cache.yaml in the week's
+    folder and on its voice-<week> release), so assemble, voicelisten or post on a hand-edited script that has not
+    changed reuse the same shots instead of asking (and paying) again. `fresh` (phase direct) asks again anyway."""
     from pipeline.script_format import is_directed
     if is_directed(script):
         return script
-    from pipeline.scripting.director import direct
-    directed = direct(script, _items(out), cfg, charts=_charts(out)[0])
+    from pipeline.scripting.director import auto_direct, direct
+    from pipeline.video import store
+    charts = _charts(out)[0]
+    key = director_key(cfg, script, charts)
+    cache_f, tag = out / "director_cache.yaml", f"voice-{out.name}"
+    cache = store.load(cache_f, tag)
+    if not fresh and isinstance(cache.get(key), str) and is_directed(cache[key]):
+        log.info("Director: this script was directed before (%s), its shots are kept", key)
+        directed = cache[key]
+    else:
+        directed = direct(script, _items(out), cfg, charts=charts)
+        if directed != auto_direct(script):   # never keep the rule-based fallback: the next run asks the model again
+            cache[key] = directed
+            store.save(cache_f, cache, tag)
     (out / "script.md").write_text(directed.rstrip("\n") + "\n", encoding="utf-8")
     return directed
 
@@ -512,14 +542,15 @@ def _visual_check(cfg: dict, out: Path, final: Path, shots: list, clips: dict, s
     """A frame of every shot, looked at beside its line (post/visual_check.py). Never sinks the edit: a check
     that fails to run is written down as not run, and the gate at the end of the phase reads that."""
     from pipeline.post import visual_check, visuals
+    from pipeline import budget
     try:
         client = None
         if os.environ.get("ANTHROPIC_API_KEY"):
-            import anthropic
-            client = anthropic.Anthropic(max_retries=4)
+            client = budget.anthropic_client(max_retries=4)
         visual_check.check(out, Path(final), shots, clips, visuals.read_srt(srt), cfg, client,
                            str(cfg.get("language", "ar")), sting=sting)
     except Exception as e:  # noqa: BLE001
+        budget.reraise_billing(e)   # 2026-12-09: no credit is not "the check did not run": the run fails, loudly
         log.warning("Visual check failed: %s", e)
         (out / "visual_check.json").write_text(json.dumps(
             {"ran": False, "why": f"the check crashed: {str(e)[:200]}", "shots": len(shots), "flags": [],
@@ -566,7 +597,8 @@ def phase_direct(cfg: dict, out: Path) -> None:
         sys.exit(f"{out / 'script.md'} not found — run the script phase first.")
     from pipeline.script_format import strip_shots
     # Always a fresh plan: an earlier one (perhaps the rule-based fallback) is discarded.
-    script = _directed(cfg, out, strip_shots((out / "script.md").read_text(encoding="utf-8"), keep_titles=True))
+    script = _directed(cfg, out, strip_shots((out / "script.md").read_text(encoding="utf-8"), keep_titles=True),
+                       fresh=True)
     from pipeline.video.voicefirst import write_voice_pack
     write_voice_pack(script, cfg, out)
     _shotlist(cfg, out, script, count_spoken_words(script) / cfg["scripting"]["words_per_minute"] * 60, None)
@@ -653,6 +685,16 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         # The Arabic twin is the founder's trained voice or nothing: no silent fall-back to the HeyGen Arabic clone.
         sys.exit("phase assemble: the Arabic twin is voiced only through ElevenLabs (reviewed/<week>/speech.yaml "
                  "provider: elevenlabs, and ELEVENLABS_API_KEY). Nothing was voiced or rendered.")
+    hand_made = voice == ROOT / "reviewed" / out.name / "voice.yaml" and voice.exists()
+    faces_on = bool(not listen_only and not hand_made and cfg["video"]["heygen"].get("auto_faces")
+                    and os.environ.get("HEYGEN_API_KEY"))
+    heygen_voice = bool(not voice.exists() and not eleven and os.environ.get("HEYGEN_API_KEY"))
+    if faces_on or heygen_voice:   # founder 2026-12-09: the whole HeyGen bill is checked before anything is bought
+        from pipeline import budget
+        try:
+            _heygen_preflight(cfg, out, chunks, style, heygen_voice, bool(eleven), faces_on)
+        except budget.BudgetStop as exc:
+            sys.exit(f"phase assemble: {exc}")
     if not voice.exists() and eleven:   # founder 2026-11-26: narration from ElevenLabs, HeyGen only for the faces
         from pipeline.video.eleven_tts import voice_week as eleven_week
         from pipeline.script_format import latin_name_map   # founder 2026-12-06: names in Latin for this voice
@@ -835,9 +877,50 @@ def phase_announce(cfg: dict, out: Path, video_id: str = "") -> list[str]:
             subprocess.run([sys.executable, str(ROOT / "scripts" / "review_issue.py"), "note", out.name,
                             newsletter.review_comment(issue, bad)], check=False)
         except Exception as exc:  # noqa: BLE001 — the episode is announced; the newsletter is a draft for the founder
+            from pipeline import budget
+            budget.reraise_billing(exc)   # an empty balance fails the run (2026-12-09), it is not a skipped draft
             log.error("newsletter issue not written: %s", exc)
     return problems
 
+
+
+def _heygen_preflight(cfg: dict, out: Path, chunks: list, style: dict | None, heygen_voice: bool, eleven: bool,
+                      faces_on: bool) -> float:
+    """Before any HeyGen spend (founder 2026-12-09): what this render would buy, the speech characters the week's
+    sentence store does not hold and the seconds of face clips its face store does not hold, priced and checked
+    against the API wallet, the per-run cap and the day's cap (pipeline/budget.py). Raises budget.BudgetStop."""
+    import yaml
+    from pipeline import budget
+    from pipeline.video import faces, tts
+    dest = out / "voice.yaml"
+    wpm = float(cfg.get("scripting", {}).get("words_per_minute_en" if cfg.get("language") == "en"
+                                            else "words_per_minute", 150) or 150)
+
+    def guess(text: str) -> float:   # a line not voiced yet: its length from the words
+        return len(text.split()) / wpm * 60
+
+    chars, entries = 0, {}
+    if heygen_voice:
+        names = heygen_names(out, cfg, style)
+        chars = tts.pending_chars(chunks, cfg, dest, style, names)
+        for p in tts.plan(chunks, cfg, dest, style, names):
+            entries[p["chunk"]["id"]] = p["kept"] or {"text_sha": p["sha"], "duration": guess(p["chunk"]["text"])}
+    elif dest.exists() and not eleven:
+        entries = yaml.safe_load(dest.read_text(encoding="utf-8")) or {}
+    elif eleven:
+        from pipeline.script_format import latin_name_map
+        from pipeline.video.eleven_tts import eleven_fixes, respell
+        script = out / "script.md"
+        fixes = {**(latin_name_map(script.read_text(encoding="utf-8")) if script.exists() else {}), **eleven_fixes()}
+        old = tts._previous(dest)
+        for c in chunks:
+            sha = tts.text_sha(respell(c["text"], fixes), style)
+            entries[c["id"]] = old.get(sha) or {"text_sha": sha, "duration": guess(c["text"])}
+    secs = 0.0
+    if faces_on and cfg["video"]["heygen"].get("face_image"):
+        repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
+        secs = faces.pending_seconds(entries, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main", dest)
+    return budget.heygen_preflight(chars, secs, cfg, os.environ.get("HEYGEN_API_KEY"))
 
 
 def heygen_names(out: Path, cfg: dict, style: dict | None) -> dict[str, str] | None:
@@ -885,7 +968,14 @@ def main() -> None:
     if cfg["language"] == "en" and args.phase in ("ingest", "script", "polish", "score", "all"):
         sys.exit(f"phase {args.phase} is the Arabic writer/critic; for {out.name} re-run phase translate on its Arabic week")
     _RUN["out"] = out                                 # for the top-level error handler
+    _RUN["pricing"] = cfg.get("pricing")
     (out / ERROR_FILE).unlink(missing_ok=True)         # a stale error must not outlive its run
+    # Founder 2026-12-09: Claude spend is capped per run by kind (pipeline/budget.py), and a job that uses Claude
+    # first asks it for one token, so an empty balance fails the run here, with a plain message.
+    from pipeline import budget
+    budget.set_job(PHASE_JOB.get(args.phase, "render"), cfg=cfg)
+    if args.phase in CLAUDE_PHASES:
+        budget.canary(cfg)
 
     _r = _ranking(cfg, out) if cfg["language"] != "en" else None
     approved = bool(_r and _r.get("approved"))         # an approved ranking is not re-ingested or re-ranked
@@ -967,6 +1057,11 @@ def main() -> None:
 
 ERROR_FILE = "error.txt"   # read by .github/workflows/weekly.yml for the run-failed issue
 _RUN: dict = {}
+# Which Claude budget a phase runs under (budget.anthropic.max_usd_per_run in settings.yaml); every other phase: render
+PHASE_JOB = {"ingest": "script", "rank": "script", "script": "script", "all": "script", "polish": "script",
+             "score": "script", "translate": "translate"}
+# Phases that call Claude for certain, so they start with the canary
+CLAUDE_PHASES = {"rank", "script", "all", "polish", "score", "translate", "direct", "assemble", "post", "import"}
 
 
 def write_error(out: Path | None, exc: BaseException) -> Path | None:
@@ -986,15 +1081,30 @@ def write_error(out: Path | None, exc: BaseException) -> Path | None:
         return None
 
 
+def _usage_anyway() -> None:
+    """A failed run's Claude calls are paid too: usage.json is written either way (2026-12-09)."""
+    if _RUN.get("out") is None:
+        return
+    try:
+        usage.write(_RUN["out"], _RUN.get("pricing"))
+    except Exception as exc:  # noqa: BLE001 — a record; the failure itself is what matters
+        log.warning("usage.json not written: %s", exc)
+
+
 def _entry() -> None:
     try:
         main()
     except SystemExit as e:
         if e.code not in (None, 0):
             write_error(_RUN.get("out"), e)
+            _usage_anyway()
         raise
     except BaseException as e:   # noqa: BLE001 — record, then fail as before
+        from pipeline import budget
+        if budget.is_billing_error(e):   # a plain line on top of the traceback (error.txt and the alert)
+            log.error("%s", budget.billing_message(e))
         write_error(_RUN.get("out"), e)
+        _usage_anyway()
         raise
 
 

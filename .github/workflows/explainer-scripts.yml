@@ -14,12 +14,21 @@ on:
         description: "score the scripts as they stand, rewrite nothing (after hand edits)"
         type: boolean
         default: false
+      claude_ok:
+        description: "Claude spend approved for this run, in USD (founder 2026-12-09): a run over budget.anthropic.max_usd_per_run.explainer (per episode) or the daily limit stops and says how much; run it again with that number here"
+        default: ""
 permissions:
   contents: write
   issues: write
 concurrency:
   group: explainer-scripts
   cancel-in-progress: false
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   write:
     runs-on: ubuntu-latest
@@ -30,6 +39,7 @@ jobs:
       SERIES: ${{ inputs.series }}
       SLUGS: ${{ inputs.slugs }}
       SCORE_ONLY: ${{ inputs.score_only }}
+      ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
@@ -47,6 +57,7 @@ jobs:
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add "$SERIES"
+          git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0
           git commit -q -m "explainers: scripts for review ($SERIES)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

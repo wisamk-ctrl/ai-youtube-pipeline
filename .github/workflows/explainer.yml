@@ -21,6 +21,12 @@ concurrency:
   group: explainer
   cancel-in-progress: false
 
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   draft:
     runs-on: ubuntu-latest
@@ -52,6 +58,7 @@ jobs:
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add data/explainer.json
+          git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           for w in $MADE; do git add "reviewed/$w"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "explainer: ${MADE:-none} drafted from $WEEK"

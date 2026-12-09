@@ -119,6 +119,8 @@ def look(claims: list[tuple[int, str, list[str]]], items: list[NewsItem], model:
                     {"type": "text", "text": sources, "cache_control": {"type": "ephemeral"}},
                     {"type": "text", "text": f"<claims>\n{listing}\n</claims>"}]}])
         except Exception as exc:  # noqa: BLE001  an outage must not stop the week: these claims are not re-read
+            from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+            reraise_billing(exc)
             log.warning("Second look failed on claims %s: %s", sorted(asked), str(exc)[:300])
             res.unchecked += sorted(asked)
             res.why = res.why or str(exc)[:120]

@@ -662,6 +662,39 @@ pricing:
   claude-sonnet-5-5: {input: 2,    output: 10,  cache_read: 0.10, cache_write: 2.50,  cache_write_1h: 4}
   claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125, cache_write_1h: 0.20}
 
+# Spend guards (pipeline/budget.py, founder 2026-12-09, after Claude's credit ran out on 1 and 5 December and HeyGen's
+# API wallet on 7 to 9 December). A run that would pass a limit stops BEFORE the call, fails, and names the number to
+# approve: run it again with the workflow input claude_ok=<USD> (Claude) or heygen_ok=<USD> (HeyGen). The day's spend
+# comes from the committed ledger data/spend/<provider>/<day>/ (one file per run, written as each run ends).
+budget:
+  anthropic:
+    # USD a single run may spend on Claude, by job. Checked before every call: what the run has spent plus an
+    # estimate of the call (its input, and up to output_guess_tokens of output).
+    max_usd_per_run:
+      news-watch: 0.50        # one breaking Short and its Arabic twin: $0.08 to $0.18 + about $0.09 (usage.json, 29 Nov to 9 Dec)
+      render: 1.50            # assemble/post: the director when the script is not directed (~$0.2) and the visual check
+                              # (a finder over ~100 frames plus the verifier): an estimate, not measured yet. 0.60
+                              # was proposed; it would stop the visual check of a full episode at its last step
+      script: 10              # the Arabic script run (plan, write, review passes, critic rounds, source map, second
+                              # look): about $5 to $8; 10 leaves room so a normal week never stops half-way
+      translate: 3
+      explainer: 4            # per episode written (explainer-scripts may write several in one run)
+      explainer-shorts: 1
+      inbox: 0.30
+      carousel: 0.50
+      default: 1.00           # anything else (checks, dry runs)
+    daily_usd: 15             # all jobs together in a UTC day. 8 was proposed; a Friday holds the script run ($5 to
+                              # $8) plus the news watch and a render, so 8 would stop a normal Friday
+    canary_model: claude-haiku-5-5   # the one-token check at the start of every Claude job (an empty balance fails it at once)
+    output_guess_tokens: 4000
+  heygen:
+    max_usd_per_run: 8        # one render: speech ($15 per million characters, ~$0.25 an episode) + face clips
+                              # (~54 s on Avatar 6 at $0.10/s, ~$5.40); a week of both languages is about $11
+    daily_usd: 15             # both editions rendered on the same day fit
+    min_wallet_usd: 15        # the health check warns under this (health.heygen_min_usd)
+    margin: 1.25              # the wallet must hold the run's estimate times this before anything is bought
+    speech_usd_per_million_chars: 15
+
 publish:
   host_name_en: "Wissam Kishek"   # the name on a Short's closing card
   require_announcement: true  # 2026-11-30: a publish render is refused without linkedin_post_en (reviewed/<week>/meta.yaml)
@@ -791,7 +824,7 @@ explainer:                    # explainer Shorts drafted from the approved ranki
 # Daily health check (scripts/health.py): the longest each scheduled workflow may go without a SUCCESSFUL run before
 # the "Health: needs a look" issue says so. Every workflow with a schedule needs a line (tests/test_health.py).
 health:
-  heygen_min_usd: 12.5        # warn when the HeyGen API wallet (speech and face clips) falls below this. A week's faces on Avatar 6 in Arabic and English: about $5.40 for the first language, then $6.75 must still be there for the second to start, so about $12.15 (2026-11-23)
+  heygen_min_usd: 15          # warn when the HeyGen API wallet (speech and face clips) falls below this. A week's faces on Avatar 6 in Arabic and English: about $5.40 for the first language, then $6.75 must still be there for the second to start (2026-11-23); raised to 15 to match docs/LESSONS.md (2026-12-09, budget.heygen.min_wallet_usd)
   max_age_hours:
     news-watch: 8             # every two hours
     social: 6                 # hourly

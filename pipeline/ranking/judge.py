@@ -20,7 +20,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from pipeline import usage
+from pipeline import budget, usage
 from pipeline.ingestion import scoring
 
 log = logging.getLogger(__name__)
@@ -147,6 +147,8 @@ def model_judge(stories: list[dict[str, Any]], covered: list[str], model: str, c
         resp = client.messages.parse(model=model, max_tokens=16000, system=SYSTEM,
                                      messages=[{"role": "user", "content": user}], output_format=Judgement)
     except Exception as exc:  # noqa: BLE001  the ranking must never stop the week: fall back to keywords
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.error("Ranking judge failed (%s): %s", model, str(exc)[:300])
         return {}, ""
     usage.record("rank", model, getattr(resp, "usage", None))
@@ -277,7 +279,7 @@ def judge(stories: list[dict[str, Any]], covered: list[str], model: str, client:
     thesis = ""
     if client is None and os.environ.get("ANTHROPIC_API_KEY"):
         import anthropic
-        client = anthropic.Anthropic(max_retries=4)
+        client = budget.anthropic_client(max_retries=4)
     if client is not None and stories:
         answers = [model_judge(stories, covered, model, client, body) for _ in range(max(1, int(runs)))]
         answers = [a for a in answers if a[0]]

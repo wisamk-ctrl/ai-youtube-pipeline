@@ -29,7 +29,7 @@ from typing import Any
 import anthropic
 from pydantic import BaseModel, Field
 
-from pipeline import usage
+from pipeline import budget, usage
 from pipeline.config import ROOT
 from pipeline.models import NewsItem
 from pipeline.script_format import (MARKER_RE, PAUSE_RE, count_spoken_words, has_shots, lint_opening, opening_notes,
@@ -322,7 +322,7 @@ def run(src: Path, dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic |
                     "one shot plan (the English one will be directed on its own otherwise)", src / "script.md")
     items = [NewsItem.from_dict(d) for d in json.loads((src / "items.json").read_text(encoding="utf-8"))]
     plan = json.loads((src / "plan.json").read_text(encoding="utf-8"))
-    client = client or anthropic.Anthropic(max_retries=4)
+    client = client or budget.anthropic_client(max_retries=4)
 
     dst.mkdir(parents=True, exist_ok=True)
     script_en = translate_script(script_ar, _sources(plan, items, script_ar), cfg, client)
@@ -343,6 +343,8 @@ def run(src: Path, dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic |
     try:
         rounds = [critique_en(script_en, cfg, client)]
     except Exception as exc:  # noqa: BLE001 — the critic advises; it never blocks the English week
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.warning("English critic unavailable (%s); critique.json records the error", exc)
         rounds = [{"language": "en", "error": str(exc)}]
     (dst / "critique.json").write_text(json.dumps(rounds, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -355,6 +357,8 @@ def run(src: Path, dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic |
             (dst / "rules.md").write_text(rules_mod.render_md(rep), encoding="utf-8")
             log.info("Rules (English): %s", rules_mod.render_md(rep).splitlines()[2])
         except Exception as exc:  # noqa: BLE001 — the checklist reports; it never blocks the English week
+            from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+            reraise_billing(exc)
             (dst / "rules.md").write_text(f"# Rules check\n\n⚠️ **The rules check did not run** ({str(exc)[:160]}).\n",
                                           encoding="utf-8")
 

@@ -372,6 +372,8 @@ def run(d, en_week: str, cfg: dict[str, Any], client, now: datetime, root: Path 
     try:
         ar = make(d, cfg, client)
     except Exception as exc:  # noqa: BLE001
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.warning("Arabic twin of %s not made: %s", en_week, str(exc)[:300])
         return None
     if ar is None:

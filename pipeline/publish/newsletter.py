@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from pipeline import budget
 from pipeline.script_format import spoken_text
 
 log = logging.getLogger(__name__)
@@ -57,16 +58,17 @@ def sources_block(items: list[dict[str, Any]], script: str, limit: int = 12) -> 
 
 def write(out: Path, cfg: dict[str, Any], url: str, client=None) -> tuple[str, list[str]]:
     """newsletter.md in the week's folder; returns (issue, unsupported figures)."""
-    import anthropic
     script = (out / "script.md").read_text(encoding="utf-8")
     spoken = spoken_text(script)
     items = json.loads((out / "items.json").read_text(encoding="utf-8")) if (out / "items.json").exists() else []
-    client = client or anthropic.Anthropic(max_retries=4)
+    client = client or budget.anthropic_client(max_retries=4)
     model = cfg.get("newsletter", {}).get("model") or cfg["scripting"]["model"]
     msgs = [{"role": "user", "content": f"<script>\n{spoken}\n</script>\n\nEpisode link: {url}"}]
     issue, bad = "", []
     for attempt in range(2):
         resp = client.messages.create(model=model, max_tokens=4000, system=SYSTEM.replace("{url}", url), messages=msgs)
+        from pipeline import usage
+        usage.record("newsletter", model, getattr(resp, "usage", None))   # 2026-12-09: logged
         issue = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
         bad = unsupported_numbers(issue, spoken, url)
         if not bad:

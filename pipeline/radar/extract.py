@@ -28,7 +28,7 @@ import anthropic
 import requests
 from pydantic import BaseModel, Field, ValidationError
 
-from pipeline import usage
+from pipeline import budget, usage
 from pipeline.models import NewsItem
 
 log = logging.getLogger(__name__)
@@ -70,7 +70,7 @@ def _block(items: list[NewsItem]) -> str:
 
 
 def _anthropic_batch(chunk: list[NewsItem], opts: dict[str, Any], client: anthropic.Anthropic | None) -> Batch | None:
-    client = client or anthropic.Anthropic(max_retries=4)
+    client = client or budget.anthropic_client(max_retries=4)
     try:
         resp = client.messages.parse(
             model=opts["model"], max_tokens=16000, system=SYSTEM,
@@ -78,6 +78,8 @@ def _anthropic_batch(chunk: list[NewsItem], opts: dict[str, Any], client: anthro
             output_format=Batch,
         )
     except anthropic.APIError as exc:
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.error("Extraction batch failed (%d items): %s", len(chunk), exc)
         return None
     except (ValidationError, ValueError) as exc:   # truncated / malformed JSON: lose this batch, not the run

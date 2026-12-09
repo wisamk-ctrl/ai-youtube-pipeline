@@ -223,6 +223,8 @@ def run_radar(items: list[NewsItem], watch: Watchlist, cfg: dict[str, Any], week
         tags = extract(items, cache_path=TAGS_PATH,
                        opts=cfg.get("radar", {}).get("extraction"))
     except Exception as exc:  # noqa: BLE001 — no key / API down: the radar degrades, the run continues
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.warning("Radar extraction skipped: %s", exc)
         tags = {}
     signals = collect_signals(cfg)

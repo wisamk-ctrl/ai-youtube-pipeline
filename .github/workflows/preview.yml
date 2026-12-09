@@ -27,6 +27,12 @@ concurrency:
   group: previews-branch-4   # renamed 2026-12-01: runs stuck in a preview.sh loop held the old groups
   cancel-in-progress: false
 
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   preview:
     runs-on: ubuntu-latest

@@ -17,6 +17,9 @@ from typing import Any
 log = logging.getLogger(__name__)
 
 _calls: list[dict[str, Any]] = []
+# The guarded client (pipeline/budget.py) records every call as it returns; the code that made the call then records
+# the same Usage object under its own step name. That second record names the entry instead of adding one.
+_seen: dict[int, tuple[Any, int]] = {}
 
 
 def record(step: str, model: str, usage: Any) -> None:
@@ -25,17 +28,29 @@ def record(step: str, model: str, usage: Any) -> None:
     because each is billed at its own rate (and a 1-hour write costs more than a 5-minute one)."""
     if usage is None:
         return
+    known = _seen.get(id(usage))
+    if known is not None and known[0] is usage:
+        if not step.endswith("(unlabelled)"):
+            _calls[known[1]]["step"] = step
+        return
+    _calls.append(entry(step, model, usage))
+    _seen[id(usage)] = (usage, len(_calls) - 1)
+
+
+def entry(step: str, model: str, usage: Any) -> dict[str, Any]:
+    """One call's tokens, as the meter keeps them."""
     g = lambda o, k: int(getattr(o, k, 0) or 0)  # noqa: E731
     write = g(usage, "cache_creation_input_tokens")
     split = getattr(usage, "cache_creation", None)
     write_1h = min(write, g(split, "ephemeral_1h_input_tokens")) if split is not None else 0
-    _calls.append({"step": step, "model": model, "input": g(usage, "input_tokens"),
-                   "output": g(usage, "output_tokens"), "cache_read": g(usage, "cache_read_input_tokens"),
-                   "cache_write": write, "cache_write_1h": write_1h})
+    return {"step": step, "model": model, "input": g(usage, "input_tokens"),
+            "output": g(usage, "output_tokens"), "cache_read": g(usage, "cache_read_input_tokens"),
+            "cache_write": write, "cache_write_1h": write_1h}
 
 
 def reset() -> None:
     _calls.clear()
+    _seen.clear()
 
 
 def _cost(c: dict[str, Any], p: dict[str, Any] | None) -> float | None:

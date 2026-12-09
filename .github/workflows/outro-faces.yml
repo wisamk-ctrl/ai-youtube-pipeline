@@ -7,6 +7,12 @@ on:
 permissions:
   contents: write
 
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   make:
     runs-on: ubuntu-latest

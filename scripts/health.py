@@ -77,6 +77,10 @@ def gather(gh, repo: str, cfg: dict, state: dict, now: datetime) -> tuple[dict[s
             problems["HeyGen wallet"] = health.wallet_problems(faces.balance(os.environ["HEYGEN_API_KEY"]), float(floor))
         except Exception as exc:  # noqa: BLE001
             problems["HeyGen wallet"] = [f"HeyGen's API wallet could not be read ({type(exc).__name__}: {exc})"]
+    if os.environ.get("ANTHROPIC_API_KEY"):   # 2026-12-09: Claude's balance ran out twice before anyone knew
+        from pipeline import budget
+        problem = budget.canary_problem(cfg)
+        problems["Claude credit"] = [problem] if problem else []
     return problems, ids
 
 

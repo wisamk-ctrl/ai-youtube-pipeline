@@ -3,7 +3,8 @@ name: health
 # Daily: do the sign-ins still reach the right accounts, is the posting queue clean, is the news watch finding
 # items, has every scheduled job succeeded lately. And the moment an on-demand workflow fails: one line on the
 # "Health: needs a look" issue. Scheduled workflows are covered by the daily "last success" check instead (listing
-# them here would start this workflow hundreds of times a day). tests/test_health.py keeps both lists complete.
+# them here would start this workflow hundreds of times a day), except the three that spend money on their own
+# (news-watch, weekly-roundup, inbox; 2026-12-09). tests/test_health.py keeps both lists complete.
 on:
   schedule:
     - cron: "7 3 * * *"        # daily 07:07 Gulf
@@ -12,7 +13,8 @@ on:
     workflows: [approve, brand, breaking-post, channel-trailer, connect, explainer, fetch, heygen-assets, heygen-cost, inspect, outro-faces, preview, publish-pack,
                 radar-decide, rank-dry, sfx, story-decide, thumb-survey, video-check, voice-compare, voice-lab, words,
                 youtube-check, youtube-delete, youtube-partnerships, youtube-short-links, pvc-samples, playlists, quota, explainer-scripts, week-files, visual-check, checks-dry, youtube-private, tests, render-image,
-                set-thumbnail, msa-captions, eleven-voice-delete, announce-edit, carousel, keywords]
+                set-thumbnail, msa-captions, eleven-voice-delete, announce-edit, carousel, keywords,
+                news-watch, weekly-roundup, inbox]   # scheduled, but they spend money: a red run alerts at once (2026-12-09)
     types: [completed]
 
 permissions:
@@ -21,8 +23,16 @@ permissions:
   actions: read
 
 concurrency:
-  group: health-${{ github.event_name }}
+  # A failure gets a group of its own: GitHub keeps one pending run per group, so the many green news-watch and
+  # inbox completions (2026-12-09) must never replace a waiting failure alert.
+  group: health-${{ github.event_name }}-${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.id || 'all' }}
   cancel-in-progress: false
+
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   failed:
@@ -59,6 +69,7 @@ jobs:
       COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
       HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}   # the API wallet's balance
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # one token from the smallest model: is there credit (2026-12-09)
       WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
       CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
     steps:

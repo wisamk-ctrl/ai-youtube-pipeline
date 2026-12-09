@@ -21,6 +21,12 @@ concurrency:
   group: social-queue
   cancel-in-progress: false
 
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   post:
     if: >-
@@ -54,7 +60,7 @@ jobs:
         env:
           BODY: ${{ github.event.comment.body || format('post {0}', inputs.week) }}
         run: |
-          w=$(printf '%s' "$BODY" | head -n1 | sed -E 's/^post[[:space:]]+//; s/[^A-Za-z0-9._-].*$//')
+          w=$(printf '%s' "$BODY" | sed -n 1p | sed -E 's/^post[[:space:]]+//; s/[^A-Za-z0-9._-].*$//')
           if [ ! -f "reviewed/$w/breaking.yaml" ]; then
             echo "No breaking Short named '$w'"
             # said on the issue too (2026-12-03): a run that stops here never reaches the report step below
@@ -106,8 +112,8 @@ jobs:
           # 2026-12-03: two Shorts whose posting step crashed were still reported under "Posted", with nothing below
           # it. A failed step, or a platform that failed, is reported as failed: its own issue, and the alert.
           kind=posted
-          if [ "${{ steps.post.outcome }}" != "success" ] || printf '%s' "$r" | grep -q ": failed"; then kind=failed
+          if [ "${{ steps.post.outcome }}" != "success" ] || printf '%s' "$r" | grep ": failed" >/dev/null; then kind=failed
           # An Arabic twin (founder 2026-12-06) is approved here and goes out an hour after its English Short, with
           # the hourly posting run (social.yml): said as waiting, not as posted.
-          elif [ "${WEEK%-ar}" != "$WEEK" ] && ! printf '%s' "$r" | grep -q ": posted"; then kind=queued; fi
+          elif [ "${WEEK%-ar}" != "$WEEK" ] && ! printf '%s' "$r" | grep ": posted" >/dev/null; then kind=queued; fi
           python scripts/breaking_issue.py "$kind" "$WEEK" "$r"

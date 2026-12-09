@@ -480,3 +480,37 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   and W49's Arabic/English ratio); a later fix re-voices only the changed sentences.
 - Open for the founder: an Arabic spoken outro (none yet, the English one is English); whether on-screen cards should be
   MSA (built so) or Ammani like W49's cards; whether `post <id>-en` should also approve the Arabic once heard.
+
+## Spend guards (built 2026-12-09, founder-approved the same day; not yet run on GitHub)
+Why: Claude's API credit ran out on 1 December and again on 5 December, and HeyGen's API wallet on 7 to 9 December.
+Each time the runs looked fine: 56 news-watch runs stayed green while every draft crashed on "credit balance is too
+low", and failed renders bought the same speech and face clips again on the next run.
+- **Loud failures.** Every workflow runs its steps with `bash -eo pipefail` (`defaults: run: shell: bash`). Billing
+  answers (Claude's "credit balance is too low", HeyGen's 402 `insufficient_credit`, a budget stop) are no longer
+  swallowed by the "the check did not run" catch-alls (`budget.is_billing_error`, `reraise_billing`). Every Claude job
+  first asks the smallest model for one token (`budget.canary`): the news watch (when it has a story to draft), the
+  weekly script and render phases, explainer-scripts, the inbox and the daily health check. An empty balance fails the
+  job at once with a plain line saying where to top up. news-watch, weekly-roundup and inbox now alert the moment a
+  run fails (health.yml), and the HeyGen wallet warning is at $15.
+- **Never paying twice.** Each sentence voiced (HeyGen and ElevenLabs) and each face clip bought is kept in a store in
+  the week's folder and on the week's `voice-<week>` GitHub release, saved as soon as it is bought, also when the run
+  then fails, and read back by the next run. Face clips are keyed by the line's text, the picture and the engine (not
+  the audio link), and each is copied once to the release, so its link never expires and it is never bought again.
+- **Budgets.** `budget:` in `config/settings.yaml`. Claude: a cap per run by kind (news-watch $0.50, render $1.50,
+  script $10, translate $3, explainer $4 per episode, inbox $0.30) and $15 a day for all jobs together, read from the
+  ledger `data/spend/anthropic/<day>/`. HeyGen: before a render buys anything, its speech and face clips are priced and
+  checked against the wallet (×1.25), $8 a run and $15 a day; every speech call and face clip is checked again before
+  it is sent.
+- **How to approve a run over a limit.** The run stops before the call, fails (the alert carries the message) and names
+  the number, for example `claude_ok=12.50` or `heygen_ok=10.40`. Run the same workflow again with that input:
+  weekly-roundup has `claude_ok` and `heygen_ok` (beside `eleven_ok`), news-watch, inbox and explainer-scripts have
+  `claude_ok`. Nothing is approved automatically, ever.
+- **HeyGen speech is now voiced sentence by sentence** (as ElevenLabs since 6 December): a one-line fix or a tone change
+  on one stretch re-voices only those sentences; the sentences are joined with 0.12 s gaps into lossless WAV.
+- **Smaller:** the director's shots are kept per undirected script (`director_cache.yaml`), so assemble or voicelisten
+  on a hand-edited script does not ask again; the explainer scripts, the inbox, the carousel and the newsletter now log
+  what Claude cost, and a failed run still writes `usage.json`; a breaking story is written down as tried before its
+  draft is paid for.
+- Not verified without a live run: the release upload and read-back of the stores on GitHub, the first full HeyGen
+  voicing by sentence (about 200 requests for an episode at HeyGen's 30 a minute), and the render cap (the visual
+  check's cost on a full episode has not been measured; $1.50 is an estimate).

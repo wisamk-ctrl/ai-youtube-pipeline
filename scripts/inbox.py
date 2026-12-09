@@ -29,6 +29,9 @@ def gh(*args: str) -> str:
 
 
 def daily(cfg: dict) -> None:
+    from pipeline import budget, usage
+    budget.set_job("inbox", cfg=cfg)
+    budget.canary(cfg)   # 2026-12-09: no credit fails the job at once, with a plain message
     ic = cfg.get("inbox", {})
     state = inbox.load(STATE)
     fetched, unread = [], []
@@ -39,14 +42,27 @@ def daily(cfg: dict) -> None:
         except Exception as exc:  # noqa: BLE001 — one platform failing must not hide the others
             unread.append(f"{name.capitalize()}: {exc}")
     new = inbox.collect(state, fetched, NOW)
-    labels = {}
+    labels, stop = {}, None
     if new:
-        import anthropic
         try:
             labels = inbox.sort_comments(new[: int(ic.get("max_per_day", 80))], ic.get("model", "claude-opus-5-5"),
-                                         anthropic.Anthropic(max_retries=3))
+                                         budget.anthropic_client(max_retries=3))
         except Exception as exc:  # noqa: BLE001 — unsorted comments still reach the founder
             unread.append(f"Sorting failed, comments listed unsorted: {exc}")
+            if budget.is_billing_error(exc):   # the comments still go out; the job then fails, so it is seen
+                stop = budget.billing_message(exc)
+    try:
+        usage.write(ROOT / "output" / "inbox", cfg.get("pricing"))   # what the sorting cost (2026-12-09)
+    except OSError as exc:
+        print(f"usage not written: {exc}")
+    try:
+        _rest(cfg, ic, state, fetched, new, labels, unread, srcs)
+    finally:
+        if stop:
+            raise SystemExit(stop)
+
+
+def _rest(cfg: dict, ic: dict, state: dict, fetched: list, new: list, labels: dict, unread: list, srcs: dict) -> None:
     inbox.apply_sort(new, labels)
     repliers = {k: v.reply for k, v in srcs.items()}
     thanked = inbox.thank(new, ic.get("thanks", []), repliers, int(ic.get("thanks_per_day", 20))) \

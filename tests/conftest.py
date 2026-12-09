@@ -11,3 +11,22 @@ def _no_eleven_budget_calls(monkeypatch, request):
         return
     from pipeline.video import eleven_tts
     monkeypatch.setattr(eleven_tts, "budget_check", lambda *a, **k: None)
+
+
+@_pytest.fixture(autouse=True)
+def _no_release_or_ledger(monkeypatch, tmp_path_factory, request):
+    """The voice and face stores read and write the week's GitHub release, and the spend guards write a ledger under
+    data/spend: in tests nothing leaves the machine and nothing lands in the repository (tests/test_spend_guards.py
+    tests both with fakes)."""
+    from pipeline import budget
+    from pipeline.video import faces, store
+    monkeypatch.setattr(store, "remote", lambda tag, name: None)
+    monkeypatch.setattr(store, "upload", lambda files, tag: {f.name: f"https://release/{tag}/{f.name}" for f in files})
+    if not request.module.__name__.endswith("test_spend_guards"):
+        monkeypatch.setattr(faces, "keep_clip", lambda url, dest, tag: None)
+    monkeypatch.setenv("SPEND_LEDGER_DIR", str(tmp_path_factory.mktemp("spend")))
+    for var in ("ANTHROPIC_APPROVED_USD", "HEYGEN_APPROVED_USD", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(var, raising=False)
+    budget.reset()
+    yield
+    budget.reset()

@@ -239,6 +239,8 @@ def sort_comments(new: list[dict[str, Any]], model: str, client) -> dict[int, So
         messages=[{"role": "user", "content": "Sort these comments.\n\n<comments>\n"
                    + json.dumps(rows, ensure_ascii=False, indent=1) + "\n</comments>"}],
         output_format=Batch)
+    from pipeline import usage
+    usage.record("inbox", model, getattr(resp, "usage", None))   # 2026-12-09: the inbox's cost was never recorded
     if resp.stop_reason != "end_turn" or resp.parsed_output is None:
         log.warning("Comment sorting stopped early (%s): comments listed unsorted", resp.stop_reason)
         return {}

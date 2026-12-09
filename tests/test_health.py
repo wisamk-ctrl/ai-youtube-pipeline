@@ -80,7 +80,9 @@ def test_every_workflow_is_watched_one_way_or_the_other():
     names = {yaml.safe_load(f.read_text(encoding="utf-8"))["name"] for f in flows.glob("*.yml")}
     doc = yaml.safe_load((flows / "health.yml").read_text(encoding="utf-8"))
     watched = set(doc[True]["workflow_run"]["workflows"])                       # PyYAML reads the key `on` as True
-    assert watched == names - set(health.scheduled_workflows(flows))
+    # 2026-12-09: the scheduled jobs that spend money also alert the moment a run fails
+    spenders = {"news-watch", "weekly-roundup", "inbox"}
+    assert watched == (names - set(health.scheduled_workflows(flows))) | spenders
 
 
 # --- connections ---------------------------------------------------------------------------------------------

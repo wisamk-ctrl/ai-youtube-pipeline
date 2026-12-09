@@ -142,6 +142,8 @@ def check(script: str, rules: list[Rule], model: str, client: Any, lang: str) ->
             output_config={"effort": "high"}, output_format=Answers,
             messages=[{"role": "user", "content": f"<rules>\n{listing}\n</rules>\n\n<script>\n{script}\n</script>"}])
     except Exception as exc:  # noqa: BLE001  the checklist must never stop a script
+        from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+        reraise_billing(exc)
         log.warning("Rules check failed: %s", str(exc)[:300])
         return Report(ran=False, why=str(exc)[:160], total=len(rules), unchecked=[r.id for r in rules])
     usage.record("rules", model, getattr(resp, "usage", None))

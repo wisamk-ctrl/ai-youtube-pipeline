@@ -20,7 +20,7 @@ from typing import Any
 import anthropic
 from pydantic import BaseModel, Field
 
-from pipeline import usage
+from pipeline import budget, usage
 from pipeline.script_format import MARKER_RE
 
 log = logging.getLogger(__name__)
@@ -54,7 +54,7 @@ def strip_harakat(text: str) -> str:
 
 def vocalise(script: str, cfg: dict[str, Any], client: anthropic.Anthropic | None = None) -> str:
     """Return the script with sparse diacritics. Refuses the result if any word changed."""
-    client = client or anthropic.Anthropic(max_retries=3)
+    client = client or budget.anthropic_client(max_retries=3)
     model = cfg["video"].get("tashkeel_model") or cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
     resp = client.messages.parse(model=model, max_tokens=16000, system=SYSTEM,
                                  messages=[{"role": "user", "content": script}], output_format=Vocalised)

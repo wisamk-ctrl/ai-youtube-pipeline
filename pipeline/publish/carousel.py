@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from pipeline.publish.newsletter import numbers
+from pipeline import budget
 from pipeline.script_format import spoken_text
 
 log = logging.getLogger(__name__)
@@ -93,16 +94,17 @@ def _json(text: str) -> dict[str, Any]:
 
 def write(week_dir: Path, cfg: dict[str, Any], lang: str, client=None) -> dict[str, Any]:
     """carousel.json in the week's folder from its script.md; returns it, with `unsupported` figures listed."""
-    import anthropic
     script = spoken_text((week_dir / "script.md").read_text(encoding="utf-8"))
     check = script + "\n" + twin_script(week_dir)
-    client = client or anthropic.Anthropic(max_retries=4)
+    client = client or budget.anthropic_client(max_retries=4)
     model = cfg.get("carousel", {}).get("model") or cfg["scripting"]["model"]
     system = SYSTEM.format(n=MAX_STORIES, lang=_LANG.get(lang, _LANG["en"]))
     msgs = [{"role": "user", "content": f"<script>\n{script}\n</script>"}]
     data, bad = {}, []
     for _ in range(2):
         resp = client.messages.create(model=model, max_tokens=3000, system=system, messages=msgs)
+        from pipeline import usage
+        usage.record("carousel", model, getattr(resp, "usage", None))   # 2026-12-09: logged
         answer = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
         data = _json(answer)
         bad = unsupported(data, check)

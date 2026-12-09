@@ -31,6 +31,9 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 DONE = ROOT / "data" / "breaking.json"
 LIBRARY = ROOT / "config" / "clip_library.yaml"
+# Spend problems met after a Short was already drafted (its Arabic twin ran out of credit or budget): the Short is
+# saved and rendered, then scripts/breaking.py makes the job fail so the founder hears of it (2026-12-09).
+SPEND_ERRORS: list[str] = []
 MIN_TEXT = 600            # an article needs this much collected text to be worth drafting from
 ADVICE = re.compile(r"\b(you should|buy|sell|invest in|shares are a|price target)\b", re.I)
 
@@ -401,6 +404,8 @@ def make(items: list[NewsItem], cfg: dict[str, Any], client, library: list[str],
                     d._checks, problems = notes.text, notes.problems
                     log.info("Breaking: %s", notes.text.replace("\n", " | ")[:600])
                 except Exception as exc:  # noqa: BLE001  the extra look must never lose a Short that passed its checks
+                    from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+                    reraise_billing(exc)
                     d._checks = f"Second look did not run ({str(exc)[:160]})"
                     log.warning("Breaking: %s", d._checks)
         if not problems:
@@ -482,8 +487,9 @@ def daily_limit(b: dict[str, Any], now: datetime) -> int:
 
 
 def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None = None,
-        done_path: Path = DONE, root: Path = ROOT) -> str | None:
-    """Draft at most one Short per run, at most `breaking.max_per_day`. Returns the folder name, or None."""
+        done_path: Path = DONE, root: Path = ROOT, canary=None) -> str | None:
+    """Draft at most one Short per run, at most `breaking.max_per_day`. Returns the folder name, or None.
+    `canary` (scripts/breaking.py: budget.canary) runs once there is a story to draft, before any Claude call."""
     now = now or datetime.now(timezone.utc)
     b = cfg.get("breaking", {})
     if not b.get("enabled", True):
@@ -514,13 +520,27 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
                 "why": "outage with no measured impact in the articles and too few outlets"}
         else:
             kept.append(group)
+    if kept[: int(b.get("tries", 2))] and canary:
+        canary()   # no credit: the job fails here, before a story is marked as tried
     for group in kept[: int(b.get("tries", 2))]:
         key = _norm(group[0]["title"])[:80]
         items = _articles(group)
         from scripts.notify import whatsapp   # founder 2026-11-18: a heads-up while the script is being written
         whatsapp(f"AI This Week: breaking story spotted, writing the Short now.\n{group[0]['title'][:200]}")
-        d = make(items, cfg, client, list(library), now=now)
-        done["stories"][key] = {"at": now.isoformat(timespec="minutes"), "title": group[0]["title"]}
+        # 2026-12-09: the story is written down as tried BEFORE the paid drafting, so a crash half-way does not make
+        # the next run pay for the same story again
+        done["stories"][key] = {"at": now.isoformat(timespec="minutes"), "title": group[0]["title"], "tried": True}
+        done_path.parent.mkdir(parents=True, exist_ok=True)
+        done_path.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
+        try:
+            d = make(items, cfg, client, list(library), now=now)
+        except Exception as exc:
+            from pipeline import budget
+            if budget.is_billing_error(exc):   # no credit or over budget: tried again once topped up or approved
+                done["stories"].pop(key, None)
+                done_path.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")
+            raise
+        done["stories"][key].pop("tried", None)
         if d:
             week = write(d, items, now, library, root)
             keep_usage(root / "reviewed" / week, cfg.get("pricing"))
@@ -528,7 +548,15 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
             # Founder 2026-12-06: every breaking Short gets an Arabic twin, translated from this checked draft
             # (pipeline/breaking_ar.py). It never holds the English Short back.
             from pipeline import breaking_ar
-            twin = breaking_ar.run(d, week, cfg, client, now, root)
+            try:
+                twin = breaking_ar.run(d, week, cfg, client, now, root)
+            except Exception as exc:  # noqa: BLE001 — only a spend stop gets here: the English Short goes on
+                from pipeline import budget
+                if not budget.is_billing_error(exc):
+                    raise
+                SPEND_ERRORS.append(f"The Arabic twin of {week} was not made: {budget.billing_message(exc)}")
+                log.error("%s", SPEND_ERRORS[-1])
+                twin = None
             if twin:
                 keep_usage(root / "reviewed" / twin, cfg.get("pricing"))
                 done["stories"][key]["twin"] = twin

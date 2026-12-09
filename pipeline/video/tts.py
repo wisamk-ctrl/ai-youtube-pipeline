@@ -28,6 +28,8 @@ def speak(text: str, voice_id: str, language: str, key: str, model: str = "heyge
     """(audio URL, seconds) for `text` in the cloned voice. `opts` adds delivery fields to the body
     (speed 0.75-1.25, pitch_variance 0.5-2, expressiveness_boost 0-1)."""
     spend.guard("HeyGen speech")
+    from pipeline import budget        # founder 2026-12-09: the run's HeyGen cap is checked before every paid call
+    budget.heygen_spend(budget.heygen_speech_usd(len(text)), "HeyGen speech")
     body = {"voice_id": voice_id, "text": text, "language": language, "model": model, **(opts or {})}
     wait = 5.0
     for n in range(1, tries + 1):
@@ -293,47 +295,185 @@ def _arabic_voice(pieces, ar, dest: Path, cid: str, sha: str, heygen_fn) -> tupl
     return url, secs
 
 
-def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
-               speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None,
-               names: dict[str, str] | None = None) -> Path:
-    """Voice every chunk of the pack and write voice.yaml (chunk id → audio link). A face chunk is voiced
-    too and stays narration (no presenter video is made automatically)."""
-    import yaml
-    key = key or os.environ.get("HEYGEN_API_KEY", "")
-    if not key:
-        raise RuntimeError("HEYGEN_API_KEY is not set: the voice step cannot run on its own")
+GAP = 0.12   # seconds between two sentences voiced apart (as pipeline/video/eleven_tts.py)
+_TAG = re.compile(r"^\[([^\]\[]{1,40})\]\s*")
+
+
+def tagged_sentences(text: str) -> list[str]:
+    """A styled chunk cut into the sentences that are voiced one by one, each carrying the tone tag in force where
+    it stands (a tag colours the speech after it, so a sentence voiced alone needs its own)."""
+    from pipeline.video.eleven_tts import sentences
+    out, tag = [], None
+    for s in sentences(text):
+        m = _TAG.match(s)
+        if m:
+            tag = m.group(1)
+        elif tag:
+            s = f"[{tag}] {s}"
+        out.append(s)
+    return out
+
+
+def sentence_key(sentence: str, voice: str, model: str, lang: str, opts: dict[str, Any]) -> str:
+    import hashlib
+    sig = f"{' '.join(sentence.split())}|{voice}|{model}|{lang}|{sorted(opts.items())!r}"
+    return hashlib.sha256(sig.encode("utf-8")).hexdigest()[:16]
+
+
+def _setup(cfg: dict[str, Any], style: dict[str, Any] | None) -> tuple[str, str, bool]:
     h = cfg["video"]["heygen"]
     en = cfg.get("language") == "en"
     voice = (os.environ.get("HEYGEN_VOICE_ID_EN") or h.get("voice_id_en")) if en else (os.environ.get("HEYGEN_VOICE_ID") or h.get("voice_id"))
     voice = str((style or {}).get("voice_id") or voice or "")   # reviewed/<week>/speech.yaml may name the week's voice
-    if not voice:
-        raise RuntimeError("no voice id for this language in video.heygen")
-    model = str(h.get("tts_model", "heygen-voice-1"))
-    out: dict[str, Any] = {}
+    return voice, str(h.get("tts_model", "heygen-voice-1")), en
+
+
+def plan(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, style: dict[str, Any] | None = None,
+         names: dict[str, str] | None = None, ar: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """What each chunk is voiced from: its key (text_sha), the earlier voice.yaml entry that already holds it, and
+    the sentences it is voiced in (with their store keys). Shared by voice_week and the budget pre-flight."""
+    voice, model, en = _setup(cfg, style)
     old = _previous(dest)
-    ar = _arabic_setup(cfg, en)   # founder 2026-12-05: Arabic names in the trained ElevenLabs voice, the rest HeyGen
+    opts = speech_opts(style)
+    out = []
     for c in chunks:
-        extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
         pieces = _arabic_split(c["text"], ar)
         sig = _arabic_sig(pieces, ar)
         said = pronounced(c["text"]) if en else (c["text"] if names is None else arabic_said(c["text"], names))
         sha = text_sha(said + sig, style)
-        kept = old.get(sha)
-        if kept:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29: re-render only what changed)
-            out[c["id"]] = kept
-            log.info("Kept %s: unchanged", c["id"])
+        sents = [] if sig else [(s, sentence_key(s, voice, model, "en" if en else "ar", opts))
+                                for s in tagged_sentences(styled(said, style, last=c is chunks[-1]))]
+        out.append({"chunk": c, "said": said, "sha": sha, "sig": sig, "pieces": pieces, "kept": old.get(sha),
+                    "sentences": sents})
+    return out
+
+
+def store_path(dest: Path) -> Path:
+    return dest.parent / "heygen_sentences.yaml"
+
+
+def pending_chars(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, style: dict[str, Any] | None = None,
+                  names: dict[str, str] | None = None, store_fn=None) -> int:
+    """Characters this voicing would buy: the sentences of changed chunks that the week's store does not hold."""
+    from pipeline.video import store as store_mod
+    st = (store_fn or store_mod.load)(store_path(dest), f"voice-{dest.parent.name}")
+    need: dict[str, int] = {}
+    for p in plan(chunks, cfg, dest, style, names, _arabic_setup(cfg, cfg.get("language") == "en")):
+        if p["kept"]:
             continue
-        last = c is chunks[-1]
-        if sig:
-            url, secs = _arabic_voice(pieces, ar, dest, c["id"], sha,
-                                      lambda t: speak_fn(styled(pronounced(t), style, last=last), voice, "en", key,
-                                                         model, **extra)[0])
-            log.info("Voiced %s: %.1f s, with %d Arabic name(s) from ElevenLabs", c["id"], secs,
-                     sum(k == "ar" for k, _ in pieces))
-        else:
-            url, secs = speak_fn(styled(said, style, last=last), voice, "en" if en else "ar", key, model, **extra)
-            log.info("Voiced %s: %.1f s", c["id"], secs)
-        out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha}
+        if p["sig"]:
+            need[p["sha"]] = len(p["said"])
+            continue
+        for s, k in p["sentences"]:
+            if k not in st:
+                need[k] = len(s)
+    return sum(need.values())
+
+
+def _download(url: str, dest: Path) -> Path:
+    if not dest.exists():
+        r = requests.get(url, timeout=300)
+        r.raise_for_status()
+        dest.write_bytes(r.content)
+    return dest
+
+
+def join_audio(parts: list[Path], dest: Path, gap: float = GAP) -> float:
+    """The sentences one after another with a short breath between them, as lossless WAV at 44.1 kHz (the parts may
+    differ in rate or format). Returns the length in seconds, 0 when it cannot be read."""
+    import subprocess
+    n = len(parts)
+    cmd = ["ffmpeg", "-loglevel", "error", "-y"]
+    for p in parts:
+        cmd += ["-i", str(p)]
+    filt = "".join(f"[{i}:a]aresample=44100,aformat=sample_fmts=s16:channel_layouts=mono"
+                   + (f",apad=pad_dur={gap:g}" if i < n - 1 else "") + f"[a{i}];" for i in range(n))
+    filt += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[out]"
+    subprocess.run(cmd + ["-filter_complex", filt, "-map", "[out]", "-c:a", "pcm_s16le", str(dest)], check=True)
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dest)],
+                             capture_output=True, text=True).stdout.strip()
+        return float(out)
+    except (OSError, ValueError):
+        return 0.0
+
+
+def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, key: str | None = None,
+               speak_fn: Callable[..., tuple[str, float]] = speak, style: dict[str, Any] | None = None,
+               names: dict[str, str] | None = None, publish_fn: Callable[[list[Path], str], dict[str, str]] | None = None,
+               fetch_fn: Callable[[str, Path], Path] | None = None,
+               join_fn: Callable[[list[Path], Path], float] | None = None, store_fn=None) -> Path:
+    """Voice every chunk of the pack and write voice.yaml (chunk id → audio link). A face chunk is voiced
+    too and stays narration (no presenter video is made automatically).
+
+    Founder 2026-12-09: sentence by sentence, like the ElevenLabs voice (eleven_tts.voice_week). Every sentence voiced
+    is kept in the week's store (heygen_sentences.yaml, copied to the voice-<week> release after every chunk and when
+    the run fails), so a one-line edit, a change of tone on one stretch or a run that died half-way buys only the
+    sentences it has not got. A chunk of several sentences is joined with short gaps and published on the release; a
+    one-sentence chunk keeps HeyGen's own link, as before."""
+    from pipeline.video import store as store_mod
+    key = key or os.environ.get("HEYGEN_API_KEY", "")
+    if not key:
+        raise RuntimeError("HEYGEN_API_KEY is not set: the voice step cannot run on its own")
+    voice, model, en = _setup(cfg, style)
+    if not voice:
+        raise RuntimeError("no voice id for this language in video.heygen")
+    week, tag = dest.parent.name, f"voice-{dest.parent.name}"
+    publish_fn = publish_fn or store_mod.upload
+    fetch_fn, join_fn = fetch_fn or _download, join_fn or join_audio
+    out: dict[str, Any] = {}
+    ar = _arabic_setup(cfg, en)   # founder 2026-12-05: Arabic names in the trained ElevenLabs voice, the rest HeyGen
+    extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
+    sf = store_path(dest)
+    st = (store_fn or store_mod.load)(sf, tag)
+    dirty = False
+    joined: dict[str, tuple[Path, dict[str, Any]]] = {}
+    work = dest.parent / "heygen"
+    try:
+        for p in plan(chunks, cfg, dest, style, names, ar):
+            c, sha = p["chunk"], p["sha"]
+            if p["kept"]:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29)
+                out[c["id"]] = p["kept"]
+                log.info("Kept %s: unchanged", c["id"])
+                continue
+            last = c is chunks[-1]
+            if p["sig"]:
+                url, secs = _arabic_voice(p["pieces"], ar, dest, c["id"], sha,
+                                          lambda t: speak_fn(styled(pronounced(t), style, last=last), voice, "en", key,
+                                                             model, **extra)[0])
+                log.info("Voiced %s: %.1f s, with %d Arabic name(s) from ElevenLabs", c["id"], secs,
+                         sum(k == "ar" for k, _ in p["pieces"]))
+                out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha}
+                continue
+            new = 0
+            for s, k in p["sentences"]:
+                if k not in st:
+                    url, secs = speak_fn(s, voice, "en" if en else "ar", key, model, **extra)
+                    st[k] = {"url": url, "duration": round(float(secs), 3), "text": s}
+                    dirty, new = True, new + 1
+            ents = [st[k] for _, k in p["sentences"]]
+            if len(ents) == 1:
+                out[c["id"]] = {"audio": ents[0]["url"], "duration": ents[0]["duration"], "text_sha": sha}
+            else:
+                work.mkdir(parents=True, exist_ok=True)
+                files = [fetch_fn(e["url"], work / f"s-{k}{Path(str(e['url']).split('?')[0]).suffix or '.wav'}")
+                         for e, (_, k) in zip(ents, p["sentences"])]
+                f = work / f"{week}-{c['id']}-{sha[:8]}.wav"
+                secs = join_fn(files, f) or (sum(float(e["duration"]) for e in ents) + GAP * (len(ents) - 1))
+                joined[c["id"]] = (f, {"duration": round(secs, 3), "text_sha": sha})
+            log.info("Voiced %s: %d sentences (%d new)", c["id"], len(ents), new)
+            if dirty:   # paid for: its index goes on the release before anything else can fail
+                store_mod.save(sf, st, tag, publish_fn)
+                dirty = False
+    finally:
+        if dirty:
+            store_mod.save(sf, st, tag, publish_fn)
+    if joined:
+        urls = publish_fn([f for f, _ in joined.values()], tag)
+        for cid, (f, e) in joined.items():
+            out[cid] = {"audio": urls[f.name], **e}
+    out = {c["id"]: out[c["id"]] for c in chunks}
+    import yaml
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("# Voiced automatically through the HeyGen API (pipeline/video/tts.py).\n"
                     + yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")

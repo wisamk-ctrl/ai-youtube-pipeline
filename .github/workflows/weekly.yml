@@ -70,6 +70,12 @@ on:
         description: "assemble only: the publish render, natively in 4K (3840x2160), then publish (founder 2026-11-29: 4K only for the version that goes out; previews stay 1080p)"
         type: boolean
         default: false
+      claude_ok:
+        description: "Claude spend approved for this run, in USD (founder 2026-12-09): a run that would pass budget.anthropic.max_usd_per_run for its kind (script, translate, render) or the daily limit stops before the call and says how much; run it again with that number here"
+        default: ""
+      heygen_ok:
+        description: "HeyGen spend approved for this run, in USD (founder 2026-12-09): a render whose speech and face clips would pass budget.heygen.max_usd_per_run or the daily limit stops before buying anything and says how much; run it again with that number here"
+        default: ""
       eleven_ok:
         description: "ElevenLabs credits approved for this run (founder 2026-12-06): a run that needs more than elevenlabs.max_chars_per_run, or would pass the daily limit, stops and says how many; run it again with that number here"
         default: ""
@@ -95,6 +101,12 @@ concurrency:
   # A timing test (test_run) has its own group and artifact names: it never queues behind, or holds up, the week.
   group: weekly-${{ inputs.test_run && 'test-' || '' }}${{ inputs.week || 'scheduled' }}
   cancel-in-progress: false
+
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   script:
@@ -127,7 +139,7 @@ jobs:
                  --jq '[.artifacts[] | select(.expired | not)] | sort_by(.updated_at) | last | .id // empty')
           [ -z "$id" ] && { echo "No artifact week-$W yet."; exit 0; }
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/week.zip"
-          if unzip -l "$RUNNER_TEMP/week.zip" | grep -qE '[ /]talking_head\.mp4$'; then
+          if unzip -l "$RUNNER_TEMP/week.zip" | grep -E '[ /]talking_head\.mp4$' >/dev/null; then   # not -q: pipefail
             echo "::error::week-$W already holds a rendered talking_head.mp4 (artifact $id). A script run would shadow it; re-run with force=true if that is intended."
             exit 1
           fi
@@ -140,6 +152,7 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py (empty on the schedule)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail
           WEEK_ARG=""; [ -n "${{ steps.week.outputs.week }}" ] && WEEK_ARG="--week ${{ steps.week.outputs.week }}"
@@ -159,10 +172,21 @@ jobs:
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add data/radar_state.json data/coverage.json data/youtube_channels.json data/radar_tags.json 2>/dev/null; git add data/radar_state.json data/coverage.json
           [ -d data/ranking ] && git add data/ranking     # the week's ranking: the /story commands read and change it
+          git add data/spend 2>/dev/null || true          # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0
           git commit -q -m "chore: radar state, coverage, youtube channel cache $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep $((i * 5)); done
           echo "::warning::Could not push the radar state; it will be rebuilt next run."
+      - name: Save the spend ledger (failed run)
+        # A failed script run was paid too: its line in data/spend/ (pipeline/budget.py) still counts for the day.
+        if: failure()
+        continue-on-error: true
+        run: |
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add data/spend 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -q -m "spend: script run $(date -u +%F) (failed)"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           # Ingest-only runs have no script.md; name them apart so a render never picks one up.
@@ -444,7 +468,7 @@ jobs:
         if: inputs.test_run
         run: |
           { echo "### Tools ($([ -f /.dockerenv ] && echo 'render image' || echo 'plain machine'))"; echo '```'
-            command -v python ffmpeg git gh; python --version; ffmpeg -hide_banner -version | head -1
+            command -v python ffmpeg git gh; python --version; ffmpeg -hide_banner -version | sed -n 1p
             df -h . | tail -1; echo "shell: $(readlink -f /proc/$$/exe)"
             echo "fallbacks: $(fc-match sans-serif family) / $(fc-match monospace family) / $(fc-match serif family)"
             echo "fonts:"; fc-list : family | sort -u; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
@@ -511,6 +535,8 @@ jobs:
           DRAFT: ${{ inputs.draft && '1' || '' }}        # run_pipeline.py: 720p, no presenter clips
           FINAL_4K: ${{ inputs.final4k && '1' || '' }}   # the publish render in native 4K (run_pipeline.py)
           ELEVEN_APPROVED_CHARS: ${{ inputs.eleven_ok }}   # ElevenLabs credits the founder approved for this run (eleven_tts.budget_check)
+          ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}  # Claude spend the founder approved for this run (pipeline/budget.py)
+          HEYGEN_APPROVED_USD: ${{ inputs.heygen_ok }}     # HeyGen spend the founder approved for this run (pipeline/budget.py)
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail
           SHORTS=""; [ -n "${{ inputs.shorts }}" ] && SHORTS="--shorts ${{ inputs.shorts }}"
@@ -556,7 +582,7 @@ jobs:
               [ -f "$f" ] || continue
               res=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$f")
               len=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
-              lufs=$(ffmpeg -hide_banner -nostats -i "$f" -vn -af ebur128 -f null - 2>&1 | sed -n 's/^ *I: *\(-*[0-9.]*\) LUFS/\1/p' | tail -1)
+              lufs=$(ffmpeg -hide_banner -nostats -i "$f" -vn -af ebur128 -f null - 2>&1 | sed -n 's/^ *I: *\(-*[0-9.]*\) LUFS/\1/p' | tail -1 || true)
               echo "| ${f#$d/} | $(du -h "$f" | cut -f1) | $res | ${len%.*} s | $lufs LUFS |"
             done; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Stock cache after the render
@@ -682,6 +708,19 @@ jobs:
           git commit -q -m "announce: ${{ inputs.week }}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           echo "::error::Could not save data/announced.json: check LinkedIn and Facebook before running announce again."; exit 1
+      - name: Save the spend ledger
+        # pipeline/budget.py writes one small file per run under data/spend/ (what this run spent on Claude and
+        # HeyGen); the day's caps read them. Saved whether the run passed or failed: a failed run was paid too.
+        if: always()
+        continue-on-error: true
+        run: |
+          git config --global --add safe.directory "$PWD"
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add data/spend 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -q -m "spend: ${{ inputs.phase }} ${{ inputs.week }}"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "::warning::Could not save the spend ledger: today's caps will not count this run."
       - name: Keep the partial work (failed run)
         # A failed render/post must not lose what it made (an imported video, heard.json, clips).
         # Its own name: the "find the week's artifact" steps ask the API for the exact name

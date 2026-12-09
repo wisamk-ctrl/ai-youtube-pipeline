@@ -38,7 +38,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from pipeline import usage
+from pipeline import budget, usage
 from pipeline.config import ROOT
 from pipeline.models import NewsItem
 from pipeline.script_format import (count_spoken_words, lint_opening, lint_voice, opening_notes, voice_lint_md,
@@ -126,7 +126,7 @@ class ScriptEngine:
         # The client reads ANTHROPIC_API_KEY from the environment; SDK retries
         # 429/5xx/connection errors twice with backoff by default — bump to 4
         # for an unattended weekly job.
-        self.client = client or anthropic.Anthropic(max_retries=4)
+        self.client = client or budget.anthropic_client(max_retries=4)
         self.target_words = round(self.cfg["target_minutes"] * self.cfg["words_per_minute"])
         self.style_guide = (ROOT / "config" / "style_guide.md").read_text(encoding="utf-8")
         lessons = ROOT / "config" / "lessons_editorial.md"   # past episodes' faults, seen by every pass
@@ -310,6 +310,8 @@ class ScriptEngine:
             log.info("Rules: %s", rules_mod.render_md(rep).splitlines()[2])
             return script, rules_mod.render_md(rep)
         except Exception as exc:  # noqa: BLE001
+            from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
+            reraise_billing(exc)
             log.warning("Rules check crashed: %s", exc)
             return script, f"# Rules check\n\n⚠️ **The rules check did not run** ({str(exc)[:160]}).\n"
 
