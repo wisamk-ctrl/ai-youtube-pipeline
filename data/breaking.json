@@ -674,6 +674,16 @@
    "title": "2026 year in review: The 10 biggest internet outages that brought the world to a standstill",
    "week": "2026-12-09-brk-microsoft-biggest-outage-2026-en",
    "twin": "2026-12-09-brk-microsoft-biggest-outage-2026-ar"
+  },
+  "anthropic tries to block claude ai from being used to crack security systems": {
+   "at": "2026-12-09T14:55+00:00",
+   "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+   "skipped": true
+  },
+  "microsoft calls for urgent action to legally restrict ai before a  crisis": {
+   "at": "2026-12-09T14:55+00:00",
+   "title": "Microsoft calls for urgent action to legally restrict AI before a ‘crisis’",
+   "skipped": true
   }
  }
 }
