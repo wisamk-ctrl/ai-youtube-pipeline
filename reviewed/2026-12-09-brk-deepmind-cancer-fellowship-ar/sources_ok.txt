@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-09-brk-deepmind-cancer-fellowship-en, translated automatically 2026-12-09 20:53 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) غوغل ديب مايند{Google DeepMind} عم تموّل زمالة بالذكاء الاصطناعي لأبحاث السرطان.
+  EN: Google DeepMind is funding an AI fellowship for cancer research.  ← Unite.AI (8a707f5e40), The Tech Buzz (9fe1dcc4a2), The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (2) الوظيفة رح تكون بمعهد كانسر ريسيرتش يو كيه سكوتلاند{Cancer Research UK Scotland Institute}.
+  EN: The post will be hosted at the Cancer Research UK Scotland Institute.  ← Unite.AI (8a707f5e40), The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (3) الباحث رح يربط بيانات مبعترة: بيانات الجينوم، والصور الطبية، وبيانات المختبر.
+  EN: The fellow will join up scattered genomics, imaging and lab data.  ← The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (4) غوغل{Google} بتقول إنّه الهدف كشف أبكر للمرض وعلاج موجّه أكتر.
+  EN: Google says the goal is earlier detection and more targeted treatment.  ← The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (5) البروفيسور كريسبين ميلر{Crispin Miller}، اللي ماسك البيولوجيا الحاسوبية هناك، رح يكون مرشد للباحث.
+  EN: Professor Crispin Miller, who runs computational biology there, will mentor the fellow.  ← Unite.AI (8a707f5e40), The Next Web (9e35cca3b5)
+- (6) وحسب ذا نكست ويب{The Next Web}، ديب مايند ما بتوجّه الأبحاث اللي بتموّلها.
+  EN: The Next Web reports DeepMind does not direct the research it funds.  ← The Next Web (9e35cca3b5)
+- (7) طيب، معاهد البحث بالخليج بترحّب بزمالة ذكاء اصطناعي متلها من شركات التقنية الكبيرة؟
+  EN: Would Gulf research institutes welcome a similar big tech AI fellowship?  ← regional line, no facts

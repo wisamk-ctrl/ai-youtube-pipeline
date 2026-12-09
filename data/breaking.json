@@ -695,6 +695,18 @@
    "title": "US gasoline is down 69 cents in five weeks. What could that mean for Bitcoin?",
    "skipped": true,
    "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "outage reports hit cloudflare as bitcoin fans troll the company": {
+   "at": "2026-12-09T20:53+00:00",
+   "title": "Outage reports hit Cloudflare as bitcoin fans troll the company",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "google deepmind funds fellowship to build ai tools for cancer research": {
+   "at": "2026-12-09T20:53+00:00",
+   "title": "Google DeepMind Funds Fellowship to Build AI Tools for Cancer Research",
+   "week": "2026-12-09-brk-deepmind-cancer-fellowship-en",
+   "twin": "2026-12-09-brk-deepmind-cancer-fellowship-ar"
   }
  }
 }

@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-09 20:53 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Google DeepMind is funding an AI fellowship for cancer research.  ← Unite.AI (8a707f5e40), The Tech Buzz (9fe1dcc4a2), The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (2) The post will be hosted at the Cancer Research UK Scotland Institute.  ← Unite.AI (8a707f5e40), The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (3) The fellow will join up scattered genomics, imaging and lab data.  ← The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (4) Google says the goal is earlier detection and more targeted treatment.  ← The Next Web (9e35cca3b5), blog.google (5ac9c6300c)
+- (5) Professor Crispin Miller, who runs computational biology there, will mentor the fellow.  ← Unite.AI (8a707f5e40), The Next Web (9e35cca3b5)
+- (6) The Next Web reports DeepMind does not direct the research it funds.  ← The Next Web (9e35cca3b5)
+- (7) Would Gulf research institutes welcome a similar big tech AI fellowship?  ← regional line, no facts
