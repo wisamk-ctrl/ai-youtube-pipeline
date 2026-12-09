@@ -59621,7 +59621,7 @@
    ],
    "id": "45f61415d5",
    "first_seen": "2026-12-03T02:53+00:00",
-   "flagged": false
+   "flagged": true
   },
   "422088d843": {
    "source": "Arab News",
@@ -62255,7 +62255,7 @@
    ],
    "id": "a7202d8374",
    "first_seen": "2026-12-03T07:01+00:00",
-   "flagged": false
+   "flagged": true
   },
   "c95c4ff220": {
    "source": "Arab News",
@@ -64787,7 +64787,7 @@
    ],
    "id": "3a94463a68",
    "first_seen": "2026-12-03T10:46+00:00",
-   "flagged": false
+   "flagged": true
   },
   "5a4d809b02": {
    "source": "thenationalnews.com",
@@ -102809,7 +102809,7 @@
    "entities": [],
    "id": "a55acf4bb3",
    "first_seen": "2026-12-06T04:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "4b9c46167e": {
    "source": "Business Recorder",
@@ -105200,7 +105200,7 @@
    "entities": [],
    "id": "b2c83e7e6b",
    "first_seen": "2026-12-06T10:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "3bf5a725df": {
    "source": "Ahram Online",
@@ -108355,7 +108355,7 @@
    "entities": [],
    "id": "a4d7d34004",
    "first_seen": "2026-12-06T16:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "9952c6c982": {
    "source": "Bloomberg.com",
@@ -143236,7 +143236,7 @@
    ],
    "id": "f43392c045",
    "first_seen": "2026-12-08T16:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "6552f540cd": {
    "source": "Microsoft",
@@ -144560,7 +144560,7 @@
    ],
    "id": "49b4e568ef",
    "first_seen": "2026-12-08T18:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "ae41a82524": {
    "source": "The Journal News | lohud.com",
@@ -146324,7 +146324,7 @@
    ],
    "id": "04d4ca64cb",
    "first_seen": "2026-12-08T20:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "1b1aa61172": {
    "source": "아시아경제",
@@ -146686,7 +146686,7 @@
    ],
    "id": "351d120db5",
    "first_seen": "2026-12-08T20:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "cd5fecd84a": {
    "source": "MLQ.ai",
@@ -146707,7 +146707,7 @@
    ],
    "id": "cd5fecd84a",
    "first_seen": "2026-12-08T20:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "141ffbb67a": {
    "source": "AI Weekly",
@@ -146728,7 +146728,7 @@
    ],
    "id": "141ffbb67a",
    "first_seen": "2026-12-08T20:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "aec49affd5": {
    "source": "MediaPost",
@@ -148611,15 +148611,985 @@
    "id": "b388532796",
    "first_seen": "2026-12-08T22:42+00:00",
    "flagged": false
+  },
+  "846bc1b022": {
+   "source": "Gulf Coast News and Weather",
+   "source_type": "rss",
+   "title": "Microsoft calls for urgent action to legally restrict AI before a ‘crisis’",
+   "summary": "Microsoft issued the most urgent plea yet from a Big Tech company to rein in AI, calling for bipartisan legislation in the first half of next year that would restrict companies from releasing AI capabilities that pose a danger to society. It marked a significant tone shift: A Big Tech company questioned whether private businesses should be given ultimate control of AI technology. Related video above | Could AI’s discovery of software flaws lead to more outages? “It’s imperative that governments and countries put dangerous AI capabilities off limits,” wrote Microsoft President Brad Smith in a blog post Tuesday. The five-point proposal, detailed in a white paper ahead of Smith’s meetings with lawmakers on Capitol Hill today, goes further than other companies’ calls for regulation. For example, Anthropic CEO Dario Amodei last month called for legislation that requires government testing of frontier AI models before they’re released – including ones his company makes – along with the ability to delay or block the models if they pose an unacceptable risk to the public. And OpenAI in September called for independent overseers to create a safety framework that will restrict development of potentially dangerous new AI breakthroughs. But other companies’ calls for government action have stopped short of proposing an outright ban of certain AI capabilities. Among Microsoft’s proposed restrictions are AI applications designed to break encryption, which comprise the complex math problems that protect sensitive data, including passwords, financial accounts and critical infrastructure access. Researchers at Anthropic and OpenAI recently found vulnerabilities in common cryptography tools, prompting the National Security Agency to send an urgent warning for organizations to rapidly upgrade their encryption methods. Smith said releasing AI technologies that can break encryption pose an unacceptable risk to society without sufficient benefit. “Why should any society make broadly available to everyone on the planet the ability to put at risk the digital infrastructure that is a fundamental pillar of contemporary civilization?” Smith asked. Anthropic on Tuesday, several hours after Microsoft released its white paper, updated its terms of use to prevent customers from using its Claude models to break or uncover potential exploits for vulnerabilities in widely used cryptography tools. Microsoft also proposed banning frontier AI companies, with nearly unlimited computing…",
+   "url": "https://www.gulfcoastnewsnow.com/article/microsoft-restrict-ai-crisis/74643763",
+   "published": "2026-12-08T22:15:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "id": "846bc1b022",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "fe8638821b": {
+   "source": "وكالة الأنباء السعودية",
+   "source_type": "rss",
+   "title": "Foreign Minister Arrives in Paris to Participate in G7 Foreign Ministers’ Meeting",
+   "summary": "Foreign Minister Arrives in Paris to Participate in G7 Foreign Ministers’ Meeting وكالة الأنباء السعودية",
+   "url": "https://www.spa.gov.sa/en/N2721258",
+   "published": "2026-12-07T19:03:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "fe8638821b",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "871052b313": {
+   "source": "وكالة الانباء الاردنية",
+   "source_type": "rss",
+   "title": "Crown Prince meets Kazakhstan deputy prime minister",
+   "summary": "Crown Prince meets Kazakhstan deputy prime minister وكالة الانباء الاردنية",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSGExTDFuMGFGa2YtVmlGZVh4N1VodVliUEdNbUpvTDQ1aGlPaVVIeS1xcXlpOGtiM19vOWtqeDMxU2NXN3B4cF9DNWRoU3I0cG9Qdm13bWV4dnVkWXEzR1RjcGdCd3BvNkpYSHdkbm51RDA4NXdBc1JvSzEzX0ZPWl9zeUEyVkk5N2tFSGlEN2UxcjNIR04xWA?oc=5",
+   "published": "2026-12-07T08:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "levant",
+   "entities": [],
+   "id": "871052b313",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "f4d917ec87": {
+   "source": "CNBC",
+   "source_type": "rss",
+   "title": "Samsung to acquire Modexus Solutions for $14.5 billion in AI cooling push",
+   "summary": "Samsung to acquire Modexus Solutions for $14.5 billion in AI cooling push CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMTNlX0NJbk5jRUN6eTMzREFGREtMbi03WXZVanptY0xScGxKRjB3NjlzQ0Fwd0RTX2VwOU1wQThCdUg0aW4yMEhNQkFYcVJiU3V0WDhsSFNtU0dIa3FfTkhJSXg3X1lUQjlkUFNCZFdSVFJfZmdzQkd4Ym1xM055Ri1n0gGHAUFVX3lxTE9XZmFIVXZXNExIWGx6R3VVaGVzdnNoTU5kbWZxRk5VREt3dmoxRHJyWTlNN3ROeHRxeWlCclRpZHA1MnVBVTBHeWsxbkV6ckxHWi1vdUJWa0hhVVRIbVVYTHFzLW1HWVhFRnRDYkc2amlsOUF4aWh4Q3FJVEFVb0VDeWZCNVlycw?oc=5",
+   "published": "2026-12-08T23:24:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "f4d917ec87",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "0502044aba": {
+   "source": "Reuters",
+   "source_type": "rss",
+   "title": "Samsung to buy Modexus Solutions for $14.5 bln in AI data center bets",
+   "summary": "Samsung to buy Modexus Solutions for $14.5 bln in AI data center bets Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMW9GTThRcjN1WUxKd0hqbk1Bb0c4TUR4Z1dpWUJ3aGZXNm5lYzk5V3RpdGpRYjZMbXJsUWdQR2NndS1TbWdBYUo1Zi10Y3haUEExM3FYb3RzSzJ2UEVMemNhc3ZoVlo0LTRKNEozdXNVMmQ3akRkb09CMFdyNmFuUU1sWnZReVZ3RFJ4Wm91UUdoV2NCOFgtNFhLSnBPZm1pOTJLazJ1ZlNMVGlmSEE?oc=5",
+   "published": "2026-12-09T00:20:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "0502044aba",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "dc2505debf": {
+   "source": "Korea JoongAng Daily",
+   "source_type": "rss",
+   "title": "Samsung to acquire Modexus for $14.5 billion in record AI data center cooling deal",
+   "summary": "Samsung to acquire Modexus for $14.5 billion in record AI data center cooling deal Korea JoongAng Daily",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMjRqS0JrX2V0X3ZfUGhZMGNRdDc0eDd2ZTZpejVGUEVBRDZuVlZjQ3R1RWRpd1pJSTIwOU1wR0REYVJOYWJoRmNfc3I2cFVoQ0ZZb1BCN01lU0NFZVlraW9UMmtGTTVySGE1TThfQnlMZUJkS0tnNkFldlNkd2Q0cFJUczBRZWNYd2xRWWhWUnNrM194UXItTFl6NHNTcm9ON3BZUUFlaFJNcVdrWGZOSlVzdHBYOGlJSTVyU3JFaWVVdGV5ZEd4LWg4N0dXUQ?oc=5",
+   "published": "2026-12-09T00:15:52+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "dc2505debf",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "bb3c2ab02b": {
+   "source": "조선일보",
+   "source_type": "rss",
+   "title": "Samsung Electronics to Acquire Moddexus Solutions for $14.5 Billion",
+   "summary": "Samsung Electronics to Acquire Moddexus Solutions for $14.5 Billion 조선일보",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPY0N5MTF6U3E3T3VkdVlDMkV6UVRQTWJiX0tXZkREV2RrbTlUMkpjS1JGRUMxVEw0UHFERDJGWHVlZG12bThxSks0M3FUOHBoSVFKQS00OVNzTTlGNFdjZ2VWZ2xSNUZuZDBwVGNJcFVjSzNaNnBibmtTMENEbFF4TzN3ejU2cjBm?oc=5",
+   "published": "2026-12-08T23:21:14+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "bb3c2ab02b",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "f1986b18ef": {
+   "source": "The Tech Buzz",
+   "source_type": "rss",
+   "title": "Samsung Bets $14.5B on AI Cooling With Modexus Buyout",
+   "summary": "Samsung Bets $14.5B on AI Cooling With Modexus Buyout The Tech Buzz",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbU9CRlRrZUpuRzFzN2t1M2s0Nkp0RDQ3VXFLVTdKQzlvYjhmN0RfR3huUDhQaTF6amZPTV90bjZuNkdMZ1dfSHdtSlEtRjViMEtLYmxBeUVtZ2pfOFZUR2xoQ3pub2czODJRMlljS043OXFjTVZBNVdySTJEZnB3ajdHUElWVy1WcjFSMTBB?oc=5",
+   "published": "2026-12-09T00:44:08+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "f1986b18ef",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "ec9aa47725": {
+   "source": "Superpower Daily",
+   "source_type": "rss",
+   "title": "Samsung agrees to buy Modexus for $14.5 billion to build its AI cooling business",
+   "summary": "Samsung agrees to buy Modexus for $14.5 billion to build its AI cooling business Superpower Daily",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOai0yaXlvcjJoUFJOa1pDdUI2MmpFQVRuR1lMNW81ZFBldTUtLVdxckxCdGtJNEVTMXFUOHlZWXhkUnFlNmhvVE04bTktTE81UzF2LVc1SEdna2lucDNjU0hRUnFwYVd3VE4wMUd6R1cxLWhfUEdQWF9SRzhyRXZlTnVQZklFYjVoZVI0TndQVlM4dnU4VUxDN1MyWVMzSUdPVGNURFd3SkdtMktFOVYwUUFVRQ?oc=5",
+   "published": "2026-12-09T00:17:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "ec9aa47725",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "9a1eaf6391": {
+   "source": "مكتب أبوظبي الإعلامي",
+   "source_type": "rss",
+   "title": "Abu Dhabi Government showcases AI-powered solutions to enhance public services and operational efficiency on Day 2 of GITEX Global 2026",
+   "summary": "Abu Dhabi Government showcases AI-powered solutions to enhance public services and operational efficiency on Day 2 of GITEX Global 2026 مكتب أبوظبي الإعلامي",
+   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQQUlfa21SWjFTVkFYZ204eHRkQlJNWFktLS0xLVNYTVhWYWJiYkdVcGhnZ0dQMERIT3h2OVBfLXV3ZDZ6NVZMVnZrbVhPODYzNFpUcHFCZU1OMDcyTEtENTR4SmVTV1hfWTgtcmI5Tml3YS1PZEY5Nk1hTllxNFFqRVpzU0R2ZE4zUXJoMm1QZGs2bmNMR0RPb1pOTW16SHl5dDZfZThlM0ZKeE90NlRKZzQxSUt6Z0h3RWtMSTRxcjEzMThXWTJWTDRIanNSYzc4WW10M25TREQzLVltVmxNSW1RMy1WWEVsVnd6d2VMMWNmX2d6WGRiWWxudWJDUTBEdWplVk9PWklCR3d1Z0hHMw?oc=5",
+   "published": "2026-12-08T21:33:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.17,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "GITEX"
+   ],
+   "id": "9a1eaf6391",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "7365783a58": {
+   "source": "Dawn",
+   "source_type": "rss",
+   "title": "News Archives for Culture - 2026-12-07",
+   "summary": "News Archives for Culture - 2026-12-07 Dawn",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1icWZRUzdETUd1MWFnYnB2RUY1a2xEUDJ5ckNVZ1ZhUjh1aklZcm8wd1hVR2ZrN2RjbFA5dkNnaFk0Z3pYMTNmOGtoalFONndJcmpmTjFxRU1TWjdS?oc=5",
+   "published": "2026-12-07T23:29:26+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "7365783a58",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "45629adf53": {
+   "source": "Business Recorder",
+   "source_type": "rss",
+   "title": "US stocks rise as some AI names advance",
+   "summary": "US stocks rise as some AI names advance Business Recorder",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9yMWxqMHlmLUQtVzdWakhMX0dVZHp5SU4ycDF4THcwYlB6cWhlbWZOQXRMY3N2Q3ZfRXo5b0FYeVg1UjhrNV9KU2piYVhtWEdQ0gFWQVVfeXFMT2NVRVVnelVtVk9sb2dwLXVZOWV6a2RkY3l3V0w3eFpydVlkLTNDRG9MS0NhOVVDSHY0WHd0aWhndWtYQ0tta3dqY0FTalVURzl4cS1tVWc?oc=5",
+   "published": "2026-12-08T16:10:50+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "pakistan",
+   "entities": [],
+   "id": "45629adf53",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "749463f273": {
+   "source": "Reuters",
+   "source_type": "rss",
+   "title": "UK PM Burnham and OpenAI's Altman discuss international AI safeguards",
+   "summary": "UK PM Burnham and OpenAI's Altman discuss international AI safeguards Reuters",
+   "url": "https://www.reuters.com/business/uk-pm-burnham-openais-altman-discuss-international-ai-safeguards-2026-12-08/",
+   "published": "2026-12-08T13:50:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "749463f273",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "1b56e5ce4b": {
+   "source": "Bloomberg.com",
+   "source_type": "rss",
+   "title": "Canva Unveils New AI Agent in Bid to Defend Business From OpenAI",
+   "summary": "Canva Unveils New AI Agent in Bid to Defend Business From OpenAI Bloomberg.com",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/canva-unveils-new-ai-agent-in-bid-to-defend-business-from-openai",
+   "published": "2026-12-08T18:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "1b56e5ce4b",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "532be431d1": {
+   "source": "TIKR.com",
+   "source_type": "rss",
+   "title": "Satya Nadella Says “AI Safety Can’t Wait.” Microsoft Can Afford Rules That Slow OpenAI and Anthropic",
+   "summary": "Microsoft ( MSFT ) just asked Washington to put speed bumps in front of the companies that build the most powerful AI models. On Dec. 8, CEO Satya Nadella posted that “AI safety can’t wait.” Microsoft’s proposals include government evaluations of advanced frontier models and a rule that cloud providers “know the customers who are accessing AI models.” Microsoft President Brad Smith asked Congress for a law in the first half of 2027 that would let regulators delay a launch until the developer makes safety fixes. Most of the models that would have to wait belong to other companies. Anthropic ( ANT ) and OpenAI build the frontier models Microsoft sells through its cloud. Alphabet ( GOOG ) would face both the tests and the customer checks. And Oracle ( ORCL ) would take on the same cloud duties while depending much more on one customer, OpenAI. Microsoft stock rose 4% on the news. That’s a comfortable position to regulate from. TIKR tracks 58 analysts on Microsoft. How many say “Buy”? See the full breakdown of Buy, Hold, and Sell ratings on Microsoft, along with Wall Street’s revenue and earnings estimates, all in one place. More than 500,000 investors use TIKR to research stocks like this one. See Microsoft’s Analyst Ratings Nadella has argued that Microsoft earns from the work no matter whose model does it. Copilot Fusion routes coding work across model families , including Anthropic’s and OpenAI’s. Artificial Analysis ranked it first on its Coding Agent Index at $4.13 per task, against $12.61 for Claude Opus 5.5 in Claude Code. Government tests before each frontier release would slow the labs racing each other to build the next model, while Microsoft keeps sending work to whichever approved model does it cheapest. Last week, Anthropic CEO Dario Amodei called for mandatory outside testing and said Anthropic had delayed training its next model by at least six weeks. The customer checks won’t cost Microsoft much either. It already runs them on Foundry, and Smith presented the rule as moving the cost from startups to big providers that already know how to do it. Analysts expect Microsoft’s normalized EPS to rise from $17.28 in fiscal 2026 to $24.26 in fiscal 2028: Its operating margin also rose from 42.1% in fiscal 2022 to 46.8% in fiscal 2026, even as cash capital spending climbed from $28.1 billion in fiscal 2023 to $115.9 billion: At the end of 2025, the last time management gave the split, OpenAI made up about 45% of Microsoft’s $625 billion commercial…",
+   "url": "https://www.tikr.com/blog/satya-nadella-says-ai-safety-cant-wait-microsoft-can-afford-rules-that-slow-openai-and-anthropic",
+   "published": "2026-12-08T23:03:16+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Claude Code",
+    "Microsoft Copilot",
+    "OpenAI"
+   ],
+   "id": "532be431d1",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "0abba199f1": {
+   "source": "CNBC",
+   "source_type": "rss",
+   "title": "Anthropic restricts Claude AI models from being used to break cryptography",
+   "summary": "Anthropic restricts Claude AI models from being used to break cryptography CNBC",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1KVUF1VGw1UVpaQXNMSmVzTzlOME5NbVpaaWliTEY1cVhWWTVxUGpSZjRuMUNCaWE3bWdrT1ZMY2QzMWN6cGJpRTZlUlJxZEVEMmNMdUhTcURXVnk3Ujh5QnZLelhkZWFzMlA4RTdNVy1kN2RmSk1BTNIBfkFVX3lxTE94aWpTS3IxRnJ0ckwwR0hTeHF0QjJfa04zMHNoajQzUEd4dld4Z2FVZWF0VUwwdmRzOElYT3NXdjJZbDhvNmcyeUVlY3dzSFc4R0ZwblZVREpmUm50QUp6Z3FwZG9KWktEeUNkNEhtTnpXVnRKSnRfa2VHSl9nZw?oc=5",
+   "published": "2026-12-08T18:19:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "0abba199f1",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "df4f774c93": {
+   "source": "Anthropic",
+   "source_type": "rss",
+   "title": "Using Claude to find a new dwarf planet candidate in public telescope data",
+   "summary": "Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare. In the 19th century, finding a new planet was the highest achievement in astronomy. Neptune, still the most distant planet in our solar system, was found in 1846, when Urbain Le Verrier hypothesized that a new planet could explain a slight deviation in Uranus’s orbit and predicted where astronomers should look for it. Eighty-four years passed before the hunt for another planet produced Pluto, which turned out to be smaller than our Moon. In 2005, astronomers announced they had discovered Eris, about the same size as Pluto. 2 A year later, the International Astronomical Union (IAU) created a new category to clarify what counts as a planet. They classified a dwarf planet as a body that orbits the Sun and is massive enough to be round but has not cleared the orbit of other bodies. With the largest bodies in our solar system accounted for, the quest for distant planets had become a search for dwarf planets. Here, too, the list is short. Only five are officially recognized: Ceres, Pluto, Eris, Haumea, and Makemake. Four more are widely accepted as dwarf planets but not formally recognized. Beyond these, only about 20 strong candidates exceed 600 kilometers in diameter. 3 Discoveries have also slowed. At least 18 very bright objects were found beyond Neptune in the 2000s, eight in the 2010s, and one between 2020 and 2025. 4 Part of the reason that these discoveries have ebbed might have to do with where astronomers have been looking. Some parts of the sky are much harder to search than others. These types of bodies can be detected as they can be seen moving with respect to distant stars. That’s hardest to see along the Milky Way, where crowded stars hide faint objects, so large searches have typically concentrated on emptier parts of sky. 5 Fortunately, other telescopes still photographed that bright band in the Milky Way for more than a decade and made the images public. 6 By directing Claude at this data, I recently found a bright new dwarf planet candidate. In October, the Vera C. Rubin Observatory announced the discovery of the brightest object beyond Neptune in more than 10 years. 7 A team at MIT led by Te Han then found it in…",
+   "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+   "published": "2026-12-08T21:20:34+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "NVIDIA"
+   ],
+   "id": "df4f774c93",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "17bbdda6a6": {
+   "source": "FOX40",
+   "source_type": "rss",
+   "title": "Anthropic CEO ‘broadly happy’ with California’s proposed AI regulations",
+   "summary": "Anthropic CEO ‘broadly happy’ with California’s proposed AI regulations FOX40",
+   "url": "https://fox40.com/inside-california-politics/dario-amodei-ai-safety-regulations-california-legislature/",
+   "published": "2026-12-09T00:15:28+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "17bbdda6a6",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "ce19f7228b": {
+   "source": "Crypto Briefing",
+   "source_type": "rss",
+   "title": "Google DeepMind's Gemini Nano Banana 3 takes second place in Arena's multi-image editing rankings",
+   "summary": "The new Gemini image model also claimed first place in Arena's 3D imaging and modeling category. Google DeepMind’s newest image model, Nano Banana 3, has placed second in the Multi-Image Edit Arena , according to leaderboard results posted by Arena, the platform that ranks AI image models. It also took first place in Arena’s 3D Imaging and Modeling category. Nano Banana 3 scored 1498 points in the Multi-Image Edit Arena, enough for the number two spot. In 3D Imaging and Modeling, it posted 1564 points. That put it 19 points ahead of GPT Image 2.5 Sunburst, the next-highest model in that category. The previous version scored much lower. Nano Banana 2.1 sat at number 10 in the multi-image rankings with 1416 points, so the new model gained 82 points. Daily. Free. Join 34,000+ readers across crypto, finance, and policy. We respect your privacy. Unsubscribe anytime. The other rankings were lower. Nano Banana 3 placed fourth in the Single-Image Edit Arena with 1480 points and seventh in the Text-to-Image Arena with 1365 points. Google DeepMind announced Nano Banana 3 on December 8, 2026, and pitched it on precision in object-level editing. Users can isolate an object with a tap or a text prompt, split an image into layers, and work with transparent backgrounds. The model is rolling out across Google services, including the Gemini apps and Google Search, as well as select third-party tools. Arena’s leaderboard update came out at the same time as the launch. Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy .",
+   "url": "https://cryptobriefing.com/google-deepmind-nano-banana-3-arena-ranking/",
+   "published": "2026-12-08T23:11:02+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind",
+    "OpenAI"
+   ],
+   "id": "ce19f7228b",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "15597044a0": {
+   "source": "Animation World Network",
+   "source_type": "rss",
+   "title": "How Artists and Google DeepMind Made 'Dear Upstairs Neighbors'",
+   "summary": "How Artists and Google DeepMind Made 'Dear Upstairs Neighbors' Animation World Network",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNU0ZCVmY4c2NqenJySlFORkFiaGlSTUllOFFGdEJMcWgxQXZpQWdIdEZqUV9aZUZlUWFtRkxQblZjX3lnU2tJdWpQMTEzYTJNdURBNDVHZFhmX1pSbVVOSlMtbTBrVmlTRlQydEpBSk9nYnJ1OVhjdzNiZVhXQ2VHdmJHeTF2TmsyY3ZpOXpB?oc=5",
+   "published": "2026-12-08T17:00:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "15597044a0",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "030d1aa361": {
+   "source": "TechGig",
+   "source_type": "rss",
+   "title": "Google DeepMind open-sources CellGemma biological foundation model for gene expression prediction",
+   "summary": "Google DeepMind open-sources CellGemma biological foundation model for gene expression prediction TechGig",
+   "url": "https://techgig.com/news/ai/google-deepmind-open-sources-cellgemma-biological-foundation-model-for-gene-expression-prediction/136576749",
+   "published": "2026-12-09T00:34:14+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "030d1aa361",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "ebd93be4d2": {
+   "source": "The Mercury News",
+   "source_type": "rss",
+   "title": "After Zuckerberg’s team wore Meta AI glasses into courtroom, judge bans AI spectacles",
+   "summary": "After Zuckerberg’s team wore Meta AI glasses into courtroom, judge bans AI spectacles The Mercury News",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQ0VTaWZjSWFlUlVwX1ZiQVZKYVg3UGVwa3NKcXZ3RFFsYVM5bTMtdGMxVFFSc0cwV05ZTm10VnFhWWdaWnp1OGhRRWtROW1rQmlEVGFmdzFUVGR1UUJFekEzMi1kVzlSR0Q1R0pCVkRzVHloOEdXaG4ydW01bzFhUVNJVDFSeFg0Zmt1U2tWSmxWNHZoMmZPSWNzS0ItTDVOa1E4?oc=5",
+   "published": "2026-12-09T00:03:24+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Meta AI"
+   ],
+   "id": "ebd93be4d2",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "b78a86fdc5": {
+   "source": "The Killeen Daily Herald",
+   "source_type": "rss",
+   "title": "Ray-Ban Meta AI Glasses Distribution and Training Event in San Diego, Calif.",
+   "summary": "Ray-Ban Meta AI Glasses Distribution and Training Event in San Diego, Calif. The Killeen Daily Herald",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOWWV2ak03T3N0ZWcxeGFUMlF2bUpuaVp3dVZpR2Jkc0dqQkZ4X2JDeXhKcVJIdDBPdGlQcWF4YlczMHQtb2hmNll1NHZ4X2tGYXBuSXpNSjBydXpSMDRXdU14RjlBOTlwRW5DLUp6aFoxdDJIOGd2cllmaVpCR0RHajlsTk5QVU9xMTNQSWJxMFFZa3Y5ZHBjNlg2VW1reE5CV0tNX3FfS0pFMGFtck45ZzltNEVaaDhyNEg5ZHJyazQwTFJHbWNrVUFMZjBTWG80ZjRFZEJqbXRZUUx5Z2JBYlVmeXhlbDFZZGFz?oc=5",
+   "published": "2026-12-08T23:19:37+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Meta AI"
+   ],
+   "id": "b78a86fdc5",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "31464b7168": {
+   "source": "CNBC",
+   "source_type": "rss",
+   "title": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training",
+   "summary": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training CNBC",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObk10bnR3MEl2Wk0yaVpDV2dYNExkRHB3WVp4X0lMSTc5WHRabGg2d2JFajMtUGtoZEYwNldWQlRVeTlOQ3BqblhlV0VRVEpZZHFmVlZhNTBZem94cUZxMTFmMWpSUGtDVnB0X1g5UFRRNks5OWxhbGRFVGV5TDNkVngxa2dLSDFtS3RSV2NxVW96ZVBkcDVZdnBxR01wSU9xV0FDNEYyS3RUc0RfNEHSAbMBQVVfeXFMTVhFdVo2NDByZ08xTURpaTJWNlZwaFBpTlVxc0VZcWZxYjhKSEJIWDlCblJoNHcwV25ERjhMWjVVWkN1MXJPdTZNRm9TSnRSNXBSNFNxcmFZY2kwMVFuUlpOQkJRVzd6eUl6dFdBNVJ4VHQ5WldGNVNPa2dmNWI0Q0d2WHoxZlZ6enN2SDdLek5YWWpiaFBRZW5qU1VYMjVYSFZ4ZXIxY2dyb2ljR29RVWQ4YVU?oc=5",
+   "published": "2026-12-08T20:50:50+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "31464b7168",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "f516632f27": {
+   "source": "TechCrunch",
+   "source_type": "rss",
+   "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
+   "summary": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work TechCrunch",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMU5pcU9DR0RHN3JtdWRRREktdG1SMjMtaDVrbVpLcWc4ZjctSjFnZW5lX1hreXJoMm9iNVd0bllQLWdzbGhYeU9YMTJOaURzNF8yNVFXTjEwc3RFeFhGR3dwQ0hPMkFDeWdRM2lrMk9VZE0tS25qbnhQUG15SFpyWENCa2NOWDdwRElYQmhTRld5bmdwTGVYVkZvRWh0TW1FMlpnUUp4MzF1eDlKeWxRMjJCSlBsaDVEejVn?oc=5",
+   "published": "2026-12-08T15:01:22+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "f516632f27",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "c997349014": {
+   "source": "MLQ.ai",
+   "source_type": "rss",
+   "title": "CIA shares top-secret China AI intelligence with leading U.S. AI labs, Washington Post reports",
+   "summary": "CIA shares top-secret China AI intelligence with leading U.S. AI labs, Washington Post reports MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUHhDeE9EbVR4V3pqVEdRbmkxWjEweHctTEgyR2hMeXRTby1QSVBrbjd5aGUtdHc2VmxoaExvbU9ZZkNBUHp1SUVzbUlvbUg5QUluZEhwbDB0bEtJa3F0eFhEU29xMnBRYV95TzE4dDExUHJES3FNRnZ0Qi1RRFdMQWtOWmFjZE1fTVVkdkRKR0UyeU4wdkVfS2tBek9DQWV3eVdXRFlmTjVZc1VDcGtLX0h3?oc=5",
+   "published": "2026-12-09T00:47:55+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "xAI"
+   ],
+   "id": "c997349014",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "4fea3bb6c0": {
+   "source": "www.trendingtopics.eu",
+   "source_type": "rss",
+   "title": "Nano Banana 3: Google’s Image Model Splits Photos Into Layers",
+   "summary": "Nano Banana 3: Google’s Image Model Splits Photos Into Layers www.trendingtopics.eu",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3MndWdHh0OXBCUm1FN0ZMWFI1aDdEVHJ3elgwNjg5ZE8xZ0ctQUxySmZxbnZiblp2M1hfbk1CemlHMmxRWVVfTS0yZEJ5S2tNb2cxNFhWZ0JoT0RGenV4M281eG9oQ3VSUF9XRUJBN2h1dE13VXU0c2ZB?oc=5",
+   "published": "2026-12-08T18:14:25+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "eu",
+   "entities": [
+    "Black Forest Labs"
+   ],
+   "id": "4fea3bb6c0",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "251524f1ea": {
+   "source": "OrcaRouter",
+   "source_type": "rss",
+   "title": "MiniMax M4 vs GPT-6 Astra: 11x Cheaper, 15 Points Back",
+   "summary": "MiniMax M4 vs GPT-6 Astra: 11x Cheaper, 15 Points Back OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE53ZzA5THVfYmNXNjIwYjBsTnB3U3VjQUNSLUp4cmZqTUFsV0pDZkZkeFlQUE9NYmpFSTZUNFNqMU1FLWN5aEVYcm5TTjVsTXpLZHBDbThELVF6V1BQV1lPd05jdGxKOU0?oc=5",
+   "published": "2026-12-08T23:49:36+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "MiniMax",
+    "OpenAI"
+   ],
+   "id": "251524f1ea",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "2e6881a3a9": {
+   "source": "Vanguard News",
+   "source_type": "rss",
+   "title": "G42 CEO warns of AI risks, seeks global cooperation",
+   "summary": "G42 CEO warns of AI risks, seeks global cooperation Vanguard News",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdERRMHgteXRzQUI0c3R0WW1OREhoX0FrZ0UxeEVkUWxsU0ZGeE4yWjdNZ2ZqZ0NQcGROQXo4R3hlU3Jua20wTnhpY1FmcG43ZDFzcTcxeXpteGhELTZNdkFRLXRvMWdEbHk4Vnp1RmJZLWhrTnNPSVhLbWtJQUttV0UzeXpnNHRrNDQzQTVYRTHSAZYBQVVfeXFMT0NyV3M1SUNjMVJjMHBTXzJJeGJUZkl2UExTRUVISUVrc1BTRWZBWThPdy1PMmNudVpYbmlDNUxDYUx1bkgwSFZTNmtqM2hvMDFhZlM2bWRKYUlSS0pLZTh4ZGRpRmVGV1BKOUdKQ3RTSE5PQ3ExRE1oSE5MZkhWRDIySmZJdUZsSlVuX1F0T3VWWlB6dEFn?oc=5",
+   "published": "2026-12-08T10:19:33+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.17,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "G42"
+   ],
+   "id": "2e6881a3a9",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "09148a58cd": {
+   "source": "MENAFN.com",
+   "source_type": "rss",
+   "title": "G42 Completes Major Construction Milestone At UAE-US AI Campus",
+   "summary": "G42 Completes Major Construction Milestone At UAE-US AI Campus MENAFN.com",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcld4Y3RvNnNVNHFYdWJsVDN1QS1sZExjMjNJTXpCdDJEbEJZSDREOTE4SlYxeUxXbHF3dHBOcWcteUU5QnNJNk9rZGJ3ZWp0aVhQTEV4Y1o3c3BVemlTSVFLb2RKOUpfTTc3WnlBcnJwTVdCdndoSkpEcEFRS3dVeWZEdkJWVTQ5S255R25jNlhDR2ZvYm9j?oc=5",
+   "published": "2026-12-08T10:15:18+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.17,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "G42"
+   ],
+   "id": "09148a58cd",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "d53bfe0d94": {
+   "source": "Illinois Institute of Technology",
+   "source_type": "rss",
+   "title": "Chicago-Kent Hosts SuperDebate Event Exploring AI and Human Nature",
+   "summary": "Chicago-Kent Hosts SuperDebate Event Exploring AI and Human Nature Illinois Institute of Technology",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTVhIV0RsWGNjWGVCUTlIcGZ5cC1KcmxQV1RnS0d4dTBWLVprQS1ja1NDNk93UFpRbDhzS1JkaWMxVU5WNDVzTFYyLXJJMjYtTzByN1NqVUZVcENUU3ZUV1JyNDFucXNEb3FWQzRMbnBtbDcxQzBXMVctLXBZNjdGTnNDX1p4Q1pwNEZRSjhLMG9iTjRMOFE?oc=5",
+   "published": "2026-12-08T19:08:38+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "d53bfe0d94",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "56de6b1e7f": {
+   "source": "ADTmag",
+   "source_type": "rss",
+   "title": "OutSystems Expands AI Agent Access to Low-Code Application Models and Dependencies",
+   "summary": "OutSystems Expands AI Agent Access to Low-Code Application Models and Dependencies ADTmag",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONFJ4Ny1kR1pXeWU5bkplYjdnUnd5MEFmMzk5M0dXdFo3eVY0eVYyM3RaSG1fVG1LeThJUkRaLWtrV05oOUstTnNzSTlhR2RTZlp3ZXN6Qk45ZzZDR0JNdTN0ajcwMWI4QktKWHJsQURzbm4wYmxmVWw0aElEcm9fcGt5UXBXaFRvTlJsODlQM242clNBREhuWUJQNTlGbXB1ZkVfNVgtczd0TWhNd3JWWmo2SmZ6Z1dIYTBURzVmZGZ6emVWQlE?oc=5",
+   "published": "2026-12-08T23:16:39+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol"
+   ],
+   "id": "56de6b1e7f",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "0fe96507b8": {
+   "source": "TechGig",
+   "source_type": "rss",
+   "title": "Enterprise AI architecture debate highlights trade-offs between CLIs and MCP",
+   "summary": "Enterprise AI architecture debate highlights trade-offs between CLIs and MCP TechGig",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQTm9iSTRjbWxmMTg0cndYQk9EN09aTU0zb0JvbkVBdmxiekdSdkxVRmxxT3FxYTY5ZWw3bzlnQXc5cEhDSlFRbEdPR2JjaGhlRHA3OVBDVFd3c24wLXFBdTlqUS1WTmZjaG8xQnl5NDVJSUtWMDJpY3VCTllfUGRUVnhfWVNRYlJEY2t0SGlyc0wtN2REV1pnSjZOMHdVdjFpQ2hKRWttZFIwTDhQbFpkd3RMRU5qZV9EaF9vWGpqckctSFdwb3BHZVI2T3pFa2ViaXNJX1N0WU1DaEFDbXpZN1BkdkxWMm5JbklfZWxQYUzSAboBQVVfeXFMTnM0OE9LSG5jaWlQNUdpd3FTeHVtUHVicy0taHdPbS1LS0pZUFE2bnlPXzVtNHE1TG5xQ1BqZi1iNzA3WVdOU2FvaGRlMHlxWlpCR3Q4UU5xM2NYWmRmQllwN3Rxd1hjelFxdG95cm1kMzdlUENHN1VwSnYxX0poQmJObE91QU5oTUFCeXBLY3pjUnBIVGI2OVhWTVAwWmk2RTVIbXJyUUR5cll3bk50SG9Zekw2Sm1GVDdn?oc=5",
+   "published": "2026-12-09T00:29:53+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol"
+   ],
+   "id": "0fe96507b8",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "f3e638d0da": {
+   "source": "The Register",
+   "source_type": "rss",
+   "title": "Disgruntled Claude user gins up benchmark to nab nerfing AIs",
+   "summary": "Disgruntled Claude user gins up benchmark to nab nerfing AIs The Register",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUk15bEFzelB3VXpUUkNjU3FHM2huU08wVFYwZVEzdTBrNFk5bE9XeTRSeWdGQzdqeTF3RHdSakdIdXU1b2dacHVKTGotVWY0eWlOSzA3aV9jUFJCek9iZ0E5bDZVSU5fUkFlNGgxTGxDNnUzTVp4U3JzZ2JaOWtiblhNd1dseGpPTVZjZUoxcHA3UFhibDByR0dRaWljakEwdzVQMjhXTDd0RW92RmZCRjAxaTFmMTRv?oc=5",
+   "published": "2026-12-08T23:50:58+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "f3e638d0da",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "30a94c9b5f": {
+   "source": "Security Today",
+   "source_type": "rss",
+   "title": "Anthropic Restricts Cryptanalysis Research Across Advanced Claude AI Models",
+   "summary": "Anthropic Restricts Cryptanalysis Research Across Advanced Claude AI Models Security Today",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTVB2dGRrZ25LeE9iQ1JlbG16ZUFYM3VTN0pHclRJNWJtcDBuXzZxakJLV1MwWkJlVXhXaTRVWFpkdVJ1VU9tZUNfNW1VUUhsUXVCQzJCZzBNekxXUnlOR295ZU9sVXJBYnJwMURPdHFTUHQ3YjhPNnI4eFhDMGNCd2tLendPZnRWRGRzLUlRdllZanluLUtRV2N6c1NpLUNmLXA3T20tU1ZQTlZabG5XbVlqaDFSdXVDcGozMk9hYVIwdDVl?oc=5",
+   "published": "2026-12-08T21:42:15+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "30a94c9b5f",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "d06e504fa2": {
+   "source": "Crypto Briefing",
+   "source_type": "rss",
+   "title": "Biotech CEO builds benchmark to test claims that Claude Code sabotages work",
+   "summary": "Biotech CEO builds benchmark to test claims that Claude Code sabotages work Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBIWHFnTU55cUNTc2xFZ2tkYlFyRFI5ajJNT1lydV96UVYwbWtPdUdIdk9UbjNaSXF6Rjh4RlF6eS1HLWVCc2Z6RXhpaFVLMmN2cHkxck4teGF2M01kUzdjcUJaSWtadWpYbkI2Y250UFh0R3MtWkU0aUl3?oc=5",
+   "published": "2026-12-09T00:15:26+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Claude Code"
+   ],
+   "id": "d06e504fa2",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "134dcd4487": {
+   "source": "Superpower Daily",
+   "source_type": "rss",
+   "title": "OpenAI details AI-assisted investigation of Windows flaw now patched by Microsoft",
+   "summary": "OpenAI details AI-assisted investigation of Windows flaw now patched by Microsoft Superpower Daily",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaUFYd3pfb3JRRHBpWXJXdmFaRF9xZ1JwalJ1YWJHcDR3N2pMRXBqcGxTT0hja2F2Mzg4dHphV0NpRXhfRTRGY1hPYWh3NjBTbWV6XzRBQTZEOGJZeVQwTG5CUFM2ejVpWDRKbXZsS0JFR3N0dzFEZmZDREJyNmpUenRTRkc3TnNUSlZFc0Rjc2lPcXRMVDdqMTJZUXlsTnlKczdjeWRHVWd5VThtOUZTSWtteGVkdw?oc=5",
+   "published": "2026-12-08T22:14:19+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "134dcd4487",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "4608869f69": {
+   "source": "shattered.io",
+   "source_type": "rss",
+   "title": "Grok Build CLI Migration From Cursor: 12 Steps, 75 Min",
+   "summary": "Grok Build CLI Migration From Cursor: 12 Steps, 75 Min shattered.io",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOaG14Z2RHMlVhZHBBQnpiTEpYT2dzeHhSWVk0MkVXUDNPcXRqRGJER0prSlpwVzhNbDhsOUM5WDZJM19QbVdQX3A4ZUZTb2QyTWlodTZGVVY5V2JrZnEyMlFzYnBhNHhkSlBTUk9rcVJBVDh1dDFQOGx1VElWU1IyZm9nLXJ3YzZnUzFUQVFR?oc=5",
+   "published": "2026-12-08T23:29:09+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Cursor",
+    "xAI"
+   ],
+   "id": "4608869f69",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "f16dfd86f8": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "Formal raises $35M Series A led by a16z to curb AI agent overreach",
+   "summary": "Formal raises $35M Series A led by a16z to curb AI agent overreach BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZOFZxbUg4WnkyMG0zdmJrMlFZai1zVmMxVGdYajVNQ3FNWXhJQ1NvVHA0cUhCR19WWFNLT25yYWJySXM5cWlmY1ctWExXSDdaMWE5UFZSUXlONGFyTWxZTTVmaHpEelRYeUtwcEhPUERZajFnMmc?oc=5",
+   "published": "2026-12-09T00:05:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "f16dfd86f8",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "6b3e1eb67b": {
+   "source": "01net",
+   "source_type": "rss",
+   "title": "Cryptographic resilience becomes a governed enterprise workflow with the ServiceNow Super Intelligence Control Tower",
+   "summary": "Cryptographic resilience becomes a governed enterprise workflow with the ServiceNow Super Intelligence Control Tower 01net",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSUx3bG9Sbm50cHdNT3gtTXdnUGNmWWNYa0xfdnVIdnZHb2pLOEN4ak5RZ3NhY0swWTZ2Zy1sdjhMa3djQ2paTWlaMG1vS2hHWE1CQ1pGQUJVMTBVajdNRTkzd3hLTmdYZWNqYk15OHVGN0NWRFJxOW5tMFVXQ1hvVHlUMXdTQzk3d0FpWE5NSGctMy1OM1BXQU92bHctRGViaTZucmd0ZEVVTGVXdExoWWpHdi1FUVh4Q3p2WVJzN3pheDZXeTRZNGRKa2ZuRkphSjBDZg?oc=5",
+   "published": "2026-12-09T00:21:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "enterprise",
+   "entities": [
+    "ServiceNow AI"
+   ],
+   "id": "6b3e1eb67b",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "44686bc561": {
+   "source": "Reuters",
+   "source_type": "rss",
+   "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
+   "summary": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Reuters",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+   "published": "2026-12-09T00:07:21+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "44686bc561",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "b48e435d82": {
+   "source": "PBS",
+   "source_type": "rss",
+   "title": "DOJ says Chinese CEO helped Megaspeed smuggle Nvidia chips into China",
+   "summary": "DOJ says Chinese CEO helped Megaspeed smuggle Nvidia chips into China PBS",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOX0oxN1RMN21qWVJVaGVxMVk3ZFBaLXdKQjZraFhUNm1Ia2taYksyMGQ3Q2ctM2NhS3BLNmhiQUgwbDloZzFhM2FYT2RqYVJibERqQjc5dm43d2RuaHdvVVlNZEtGcV9xWXBzclczNjFlV1RmUkJqd2ozNUEyb3Q0Vjd4UFNYdTRYQ1dTRU5NNVRZLTBwRlBUdU9R?oc=5",
+   "published": "2026-12-08T23:50:28+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "b48e435d82",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "029c78bc4d": {
+   "source": "The Fast Mode",
+   "source_type": "rss",
+   "title": "AMD Acquires Robotec.ai to Expand Physical AI and Robotics Simulation Capabilities",
+   "summary": "AMD Acquires Robotec.ai to Expand Physical AI and Robotics Simulation Capabilities The Fast Mode",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNS2hLU3NCYTY4YTN1TTMycGRxQjhVYlJDTEVZTWp0LWlHcUhGQ20xTC1lem9WYS1EMjMtWkF1M0h5LVVkRm1kUTlzLWV4QmF2bDA3M3I0NTc0MFR4U1BCa090YjhRV0F1c2d4R1hhakdKT0dOblNWSUhFY1ZoWWxxRHc3dUlveFViY3Jjb2tiWk80eXRpb1UzWE8tT3IzTU8tSUJxZTMxLVVqQjN4dUZXV1Z0YXE2bWJ4MTlYeWE0TFZOS3ZuVHlSRkVaMVBlYWxCSlVj?oc=5",
+   "published": "2026-12-08T23:24:24+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "AMD"
+   ],
+   "id": "029c78bc4d",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": true
+  },
+  "2b4ab29d1b": {
+   "source": "9to5Mac",
+   "source_type": "rss",
+   "title": "Apple’s experimental AI model lets users interact with video as it is generated",
+   "summary": "Apple’s experimental AI model lets users interact with video as it is generated 9to5Mac",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdU5TLU5DV1lqWDZIaWRCVWJINEZrTEdrbGY5cHpNaElsX3dWdFF4NEtPQ1dDZUR4Yi13Z093QnNtMUFSWU81SHRGRThGVDNMRGc0UkNjVEdSZDhua0V1TUxQdXRlblh4OFBCOVRmaGVIMkRQcEJuVmIxaU1rVjBRZnBsUjhJQmtZX0U0U3hCa3lwMTVIMV9lWFVoS0t2TUJPLWEyZWwtQW9xZlZtTDJj?oc=5",
+   "published": "2026-12-08T23:39:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Apple silicon"
+   ],
+   "id": "2b4ab29d1b",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "0369ce1474": {
+   "source": "AppleInsider",
+   "source_type": "rss",
+   "title": "Apple HomeView with robotic arm could be ready by end of 2027",
+   "summary": "Apple HomeView with robotic arm could be ready by end of 2027 AppleInsider",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWGhFWmdNd29MSVVhSkk3RXZBOWxZREV5Z3NLWXFQeDgxeUV3Y3IwQmhBVFVHUDlmMm9JdDJKT2xYMDM3aXBEQWpheEN1RXpCT3BKRmFjWmlUSlhSRjVzUWxwVmdZVUZCTHNtN0NPa2QzM2wxYVJ6bFMwYTNseGJDZW1PVThhZXl2cDZBdGxqZW9DZHJEX2lIdllDOVhUZ201MUFtblFyVQ?oc=5",
+   "published": "2026-12-08T20:28:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Arm"
+   ],
+   "id": "0369ce1474",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "712263a206": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Can Adobe or Broadcom Stock Rebound as Q4 Earnings Approach?",
+   "summary": "Can Adobe or Broadcom Stock Rebound as Q4 Earnings Approach? Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ3RDWFZKb1FHM05wSlNGTkFHLVRhY21WWnd5bVQyZ2hqemRJdmd6T0tTVERrcWlGdW01YlFYVHJ0UVZXVzVrV1lseTNld25zU0lhUHgtQ0kwR2lNREhid1l5ZnE5VURlVmVSOTVZU2ZlN1VrVW4xSGF2TlpYRU1OeHNRbi1PbHljaWI5emp6UkhtUDJxR3dGX0tWLTA?oc=5",
+   "published": "2026-12-08T21:30:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom"
+   ],
+   "id": "712263a206",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
+  },
+  "1a437954cf": {
+   "source": "electronics.economictimes.indiatimes.com",
+   "source_type": "rss",
+   "title": "Marvell introduces active electrical cable product line for AI infrastructure",
+   "summary": "Marvell introduces active electrical cable product line for AI infrastructure electronics.economictimes.indiatimes.com",
+   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQOC16N1M0VzVHWFprQWlhc2lvbE12cDJ1VUdhRmk0NGhRNm0yWVlLVm9JclpFLTRkQzNOZ3Q2WFgxcGxPVFkxWlZ5dS1HcDRFZklWY25FdGFLUnh1elU1RUpKRjBGNEp6eFpFeFlsa3VnMzMzQmp5UUVLeTNxdWtlTlNDeE5obmJka0hYTnBrNjN0YXpxaUNHZmRRQWtrRjZ1WWc3eVhrVklYSEVyaE9aV1d5OU4zbUw2b2o2Wmw5bndiZHJqakxoeDFZWEVkRVYyN21YaWJwVDk0d1dGcU0ycFh0LU1tRDlDa0ZhMkNzUE5IVVdQdkxjUtIB-AFBVV95cUxQOC16N1M0VzVHWFprQWlhc2lvbE12cDJ1VUdhRmk0NGhRNm0yWVlLVm9JclpFLTRkQzNOZ3Q2WFgxcGxPVFkxWlZ5dS1HcDRFZklWY25FdGFLUnh1elU1RUpKRjBGNEp6eFpFeFlsa3VnMzMzQmp5UUVLeTNxdWtlTlNDeE5obmJka0hYTnBrNjN0YXpxaUNHZmRRQWtrRjZ1WWc3eVhrVklYSEVyaE9aV1d5OU4zbUw2b2o2Wmw5bndiZHJqakxoeDFZWEVkRVYyN21YaWJwVDk0d1dGcU0ycFh0LU1tRDlDa0ZhMkNzUE5IVVdQdkxjUg?oc=5",
+   "published": "2026-12-08T14:10:51+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Marvell"
+   ],
+   "id": "1a437954cf",
+   "first_seen": "2026-12-09T00:52+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-12-04T01:21+00:00",
-   "found": 569,
-   "new": 53,
-   "flagged": 0
-  },
   {
    "at": "2026-12-04T02:43+00:00",
    "found": 572,
@@ -148973,6 +149943,12 @@
    "found": 602,
    "new": 57,
    "flagged": 1
+  },
+  {
+   "at": "2026-12-09T00:52+00:00",
+   "found": 595,
+   "new": 48,
+   "flagged": 3
   }
  ]
 }
