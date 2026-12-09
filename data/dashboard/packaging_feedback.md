@@ -8,8 +8,8 @@ Drew the most:
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
 - OpenAI Revenue Growth Stalls (67)
+- OpenAI Countersues Apple (64)
 - GITEX 2026: What to Watch (63)
-- DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
 - OpenAI, Google Back NSA Warning (5)
@@ -37,8 +37,8 @@ Watched furthest (average share viewed):
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 26% viewed on average, +0 subscribers
 - NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 26% viewed on average, +3 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 40 views, 26% viewed on average, +1 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 29 views, 9% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 32 views, 9% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 222 of 1883 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 222 of 1878 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.

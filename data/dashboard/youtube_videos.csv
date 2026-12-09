@@ -1,5 +1,5 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
-Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,29,21,0,0,1,8.8,,,
+Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,32,24,0,0,1,8.8,,,
 Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,40,18,4,1,1,25.7,,,
 Episode,,"NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles",https://youtu.be/epsMiJaq0E0,67,3,6,0,3,25.9,,,
 Episode,,Microsoft's Multi-Day Outage and Anthropic's Record IPO,https://youtu.be/rp0sXtZ9kIc,364,2,37,6,37,16.2,,,
@@ -22,7 +22,7 @@ Short,Breaking,Jensen Huang Faces Congress,https://youtu.be/OVgGFnhq6ow,95,0,0,0
 Short,Breaking,Anthropic Delays AI Model,https://youtu.be/Q905CZpZOYY,17,0,0,0,0,39.2,15,,
 Short,Breaking,Sam Altman Urges AI Power Limits,https://youtu.be/xecpzSffgDw,102,0,1,0,0,52.5,76,,
 Short,Breaking,OpenAI Flags Critical PHP Flaws,https://youtu.be/-5xSKg29lCc,25,0,2,0,0,56.6,25,,
-Short,Breaking,OpenAI Countersues Apple,https://youtu.be/jrsDBg9u4iI,64,0,1,0,0,57.6,61,,
+Short,Breaking,OpenAI Countersues Apple,https://youtu.be/jrsDBg9u4iI,64,0,1,0,0,57.6,,,
 Short,Breaking,Nvidia Halts Asia Chip Shipments,https://youtu.be/6DVZWUKsgZE,0,0,0,0,0,,0,,
 Short,Breaking,Anthropic: AI Can't Fully Forget,https://youtu.be/pjNLUSm2hQo,6,0,1,0,0,46.9,6,,
 Short,Breaking,US Air Force Cloud One Breached,https://youtu.be/ANiVaLJJNVE,15,0,0,0,0,65.0,14,,
