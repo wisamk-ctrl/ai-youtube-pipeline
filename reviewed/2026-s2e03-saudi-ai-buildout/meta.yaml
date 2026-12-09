@@ -6,21 +6,6 @@ episode_title_en: "HUMAIN AI Explained: Saudi Arabia's AI Build-Out"
 cold_open_hook_en: HUMAIN, Saudi Arabia's national AI company, has announced plans for hundreds of thousands of
   AI chips; US approvals so far cover a fraction. This episode explains how to tell planned AI from plugged-in AI.
 thumbnail_text_en: 600,000 VS 35,000
-hashtags:
-- '#SaudiArabia'
-- '#HUMAIN'
-- '#AI'
-- '#Vision2030'
-tags:
-- HUMAIN Saudi Arabia
-- what is HUMAIN
-- HUMAIN NVIDIA
-- Saudi AI strategy
-- SDAIA ALLaM
-- Saudi data centres
-- Aramco HUMAIN
-- Saudi vs UAE AI
-- Saudi AI chips
 chapters_draft:
 - 600,000 chips announced
 - From strategy to HUMAIN
@@ -34,3 +19,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 3"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e03-saudi-ai-buildout-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#هيوماين", "#الذكاء_الاصطناعي_في_السعودية", "#الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): «هيوماين» 10, HUMAIN 17 (tags)
+tags: [هيوماين, HUMAIN, humain ai, humain saudi, هيوماين السعودية, شركة هيوماين, الذكاء الاصطناعي في السعودية, استثمار السعودية في الذكاء الاصطناعي, سدايا, مراكز البيانات في السعودية, طارق أمين هيوماين, صندوق الاستثمارات العامة]
+linkedin_post_ar: |-
+  في أواخر عام 2025، قالت هيوماين (HUMAIN)، الشركة الوطنية للذكاء الاصطناعي في السعودية، إن مشروعها مع NVIDIA سيشمل نحو 600,000 شريحة. أما الموافقات الأمريكية حتى الآن فتغطي ما يصل إلى 35,000.
+
+  حلقة شرح جديدة: كيف انتقلت السعودية من استراتيجية وطنية للذكاء الاصطناعي إلى هيوماين، والصفقات، والكهرباء، والكفاءات، وكيف تعرفون كم من ذلك يعمل فعلًا.
+
+  أي رقم ستتابعون: الشرائح الموافَق عليها، أم الميغاواط العاملة، أم العملاء الذين يدفعون؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #هيوماين #الذكاء_الاصطناعي_في_السعودية #الذكاء_الاصطناعي

@@ -7,22 +7,6 @@ cold_open_hook_en: Arabic is spoken by hundreds of millions, yet it is about hal
   explains why that makes Arabic hard for AI, who builds the region's Arabic models (Jais, Falcon, ALLaM, Fanar),
   and how to read the leaderboard claims.
 thumbnail_text_en: HALF A PERCENT
-hashtags:
-- '#ArabicAI'
-- '#UAE'
-- '#SaudiArabia'
-- '#Qatar'
-tags:
-- Arabic LLM
-- best Arabic AI model
-- Jais vs Falcon
-- Falcon Arabic
-- Jais 2
-- ALLaM HUMAIN
-- Fanar Qatar
-- Open Arabic LLM Leaderboard
-- Arabic tokenization
-- Arabic AI
 chapters_draft:
 - Arabic is half a percent of the web
 - Why Arabic is hard for AI
@@ -36,3 +20,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 1"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e01-arabic-ai-models-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي_العربي", "#الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); the model names score ~0 in Arabic script («جيس», «فنار» return other things)
+tags: [الذكاء الاصطناعي العربي, الذكاء الاصطناعي بالعربي, الذكاء الاصطناعي باللغة العربية, افضل ذكاء اصطناعي عربي, افضل ذكاء اصطناعي, نماذج الذكاء الاصطناعي, شرح الذكاء الاصطناعي, falcon arabic, jais ai, allam ai, humain chat, arabic llm]
+linkedin_post_ar: |-
+  العربية لغة منطقة كاملة. ومع ذلك يقول معهد قطر لبحوث الحوسبة (QCRI) إنها نصف بالمئة فقط من بيانات الإنترنت.
+
+  حلقة شرح جديدة: لماذا تصعب العربية على الذكاء الاصطناعي، والطرق المختلفة التي تسلكها نماذج جيس (Jais) وفالكون (Falcon) وعلّام (ALLaM) وفنار (Fanar)، وكيف يُقرأ كل ادّعاء «رقم واحد».
+
+  حين تختار حكومة خليجية أو بنك ذكاءه الاصطناعي، هل سيختار نموذجًا عربيًّا من صنع المنطقة، أم نموذجًا عالميًّا صار ببساطة أفضل في العربية؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي_العربي #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي
