@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 3"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e03-training-vs-inference-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#تدريب_الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); «الاستدلال» scores 20 but for logic and aptitude tests (noise), «الاستدلال في الذكاء الاصطناعي» 0
+tags: [training vs inference, ai inference, training vs inference ai, model training vs inference, inference ai, تدريب الذكاء الاصطناعي, تدريب نموذج ذكاء اصطناعي, تدريب نماذج الذكاء الاصطناعي, كيف يتم تدريب الذكاء الاصطناعي, machine learning شرح, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  بناء نموذج ذكاء اصطناعي فاتورة تدفعونها مرة واحدة. أما استخدامه ففاتورة لا تتوقف.
+
+  حلقة شرح جديدة: التدريب وتشغيل النموذج (Inference) بكلام بسيط. لماذا صار التشغيل يسبق التدريب، ولماذا قد ترتفع الفاتورة الإجمالية مع أن كل توكن يصبح أرخص.
+
+  في مكان عملكم، هل يُخطَّط للذكاء الاصطناعي كعملية شراء لمرة واحدة، أم كعدّاد لا يتوقف عن الدوران؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #تدريب_الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي

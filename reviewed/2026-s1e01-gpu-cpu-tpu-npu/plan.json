@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "CPU vs GPU vs TPU vs NPU: What's the Difference?",
+  "episode_title_ar": "CPU vs GPU vs TPU vs NPU: الفرق بين شرائح الذكاء الاصطناعي",
   "segments": [],
-  "thumbnail_text_en": "WHICH CHIP RUNS AI?"
+  "thumbnail_text_en": "WHICH CHIP RUNS AI?",
+  "thumbnail_text_ar": "أي شريحة تحتاج؟"
 }

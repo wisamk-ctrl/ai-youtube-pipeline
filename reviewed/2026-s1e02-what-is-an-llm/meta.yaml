@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 2"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e02-what-is-an-llm-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#الذكاء_الاصطناعي_التوليدي", "#نماذج_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09); «النموذج اللغوي الكبير» and «نافذة السياق» scored 0
+tags: [LLM, ما هو LLM, شرح LLM, llm شرح, large language models, النماذج اللغوية الكبيرة, نماذج الذكاء الاصطناعي, نموذج ذكاء اصطناعي, كيف يعمل الذكاء الاصطناعي, الذكاء الاصطناعي التوليدي, context window, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  Gemini وClaude وGPT: تصف Google هذه الأنظمة بأنها «إكمال تلقائي في الأساس». فلماذا قد يكلّف النص نفسه ما يصل إلى 15 ضعفًا في لغة دون أخرى؟
+
+  حلقة شرح جديدة: ما هو النموذج اللغوي الكبير (LLM)، وماذا تعني التوكنات والباراميترات وحجم النموذج ونافذة السياق فعلًا لفاتورتكم.
+
+  هل أحصى أحد في فريقكم عدد التوكنات التي تتحوّل إليها مستنداتكم؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #الذكاء_الاصطناعي_التوليدي #نماذج_الذكاء_الاصطناعي
