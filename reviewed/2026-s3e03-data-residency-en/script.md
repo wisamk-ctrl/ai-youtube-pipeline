@@ -128,7 +128,7 @@ The health data law is Federal Law Number 2 of 2019.
 [Visual: stock hospital medical records system on a monitor]
 Its Article 13 covers health data linked to health services provided inside the UAE.
 [Visual: stock hospital server room]
-That data may not be stored, processed, generated or transformed outside the country.
+That data may not be stored, processed, generated or transferred outside the country.
 [Visual: number 25 years | minimum retention for UAE health data, Article 20]
 The same law, in Article 20, says health data must be kept for at least 25 years after the last health procedure.
 [Visual: stock archived medical files in a hospital records room]
