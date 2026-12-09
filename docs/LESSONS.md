@@ -1232,6 +1232,32 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   speech and sound effects, D-ID) when `NO_SPEND` is set; `weekly.yml` sets it on test runs. A test run on a week whose
   voice is not already made now fails at once with a clear message, spending nothing. Tests: `tests/test_no_spend.py`.
 
+## 2026-12-08: an Arabic explainer's thumbnail showed English labels
+- **Fault:** the Arabic "AI Agents" explainer (`reviewed/2026-s1e05-ai-agents`, words «يتصرّف. أتثق به؟») rendered its
+  thumbnail with the badge "AI EXPLAINED · EP 5" and the name "AI This Week · Explained". The badge is written in
+  English in every explainer's `meta.yaml`, and the name comes from the «paper» theme, so both ignored the language.
+- **Fix:** for an Arabic episode (`cfg["language"]`, set from the folder name by `apply_language`: no `-en` ending)
+  `theme.series_badge(..., lang)` gives the badge in Arabic, «الذكاء الاصطناعي ببساطة · الحلقة 5» (the series' names
+  from `config/style_guide.md`, in `theme.SERIES_AR`; Western digits), and `packaging.explainer_thumbnail_html`
+  shows the Arabic name at the foot. Both are set in the Arabic face (Kufi) with
+  `letter-spacing:0` and no `text-transform`: wide tracking and capitals are for Latin labels and break Arabic
+  joining. English explainers and the weekly thumbnails are byte-identical to before (PNG hashes compared).
+- **A new series** needs its Arabic name in `SERIES_AR`; until then its badge stays as written, never a made-up
+  name. Tests: `tests/test_theme.py` (every Arabic explainer folder's badge has an Arabic form).
+- **Inside the video too (founder 2026-12-09):** the theme now has an Arabic name, `wordmark_ar` /
+  `wordmark_bold_ar` in `config/themes/paper.yaml`: «أسبوع الذكاء الاصطناعي ·» «ببساطة» (the series' own word, for
+  "Explained"). `Theme.mark(lang)` gives the name in the episode's language, and an Arabic explainer shows it in the
+  corner of every card and chart (`visual_assets.wordmark`), on the opening frame and on the end card
+  (`packaging._brand`), and at the foot of the thumbnail (show in quiet type, «ببساطة» in bold). On the end card the
+  word sits on its own line with no «·», which would otherwise open that line.
+- **The «·»** was too faint in Kufi to see at phone size (checked on a 320 px downscale): between two Arabic names
+  it is set in the Latin face, heavy and larger (`theme.DOT_AR`, `theme.arabic_label`).
+- **Kept cards:** the card cache key of an Arabic explainer now carries the Arabic name (`visual_assets.card_key`),
+  so cards kept with the English name are drawn again once. Every other episode's keys are unchanged.
+- **Proof of no change elsewhere:** thumbnail A and B, opening frame, end card, title, number, name and backdrop
+  cards and a chart, rendered from the code before and after for the English explainer and the weekly episode in
+  both languages: every PNG byte-identical.
+- **Not changed:** the Shorts cut from an explainer already took the show's name in the episode's language.
 ## 2026-12-08: stock picks repeat from one render to the next
 - **Fault:** two draft renders of s1e05-en 20 minutes apart, same script: Pixabay answered one search differently,
   one shot changed clip, and the segment render re-encoded 2 of 10 sections it could have kept.

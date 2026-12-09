@@ -28,4 +28,7 @@ motion_dot: "23,20,31"
 motion_pulse: "91,43,214"
 wordmark: "AI This Week ·"
 wordmark_bold: "Explained"
+# The same name on an Arabic episode (founder 2026-12-09): the show's name, then the series' own word «ببساطة».
+wordmark_ar: "أسبوع الذكاء الاصطناعي ·"
+wordmark_bold_ar: "ببساطة"
 lanes: ["#5B2BD6", "#17141F", "#6B6680", "#7A5E0A"]
