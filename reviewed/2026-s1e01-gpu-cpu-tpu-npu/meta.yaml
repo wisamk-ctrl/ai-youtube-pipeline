@@ -2,3 +2,22 @@
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI EXPLAINED · EP 1"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s1e01-gpu-cpu-tpu-npu-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#انفيديا", "#شرح_الذكاء_الاصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): «انفيديا» 15 vs «إنفيديا» 2; «ما هو NPU», «شرح NPU» scored 0
+tags: [CPU vs GPU, cpu vs gpu vs tpu vs npu, شرح cpu و gpu, ما هو gpu, ما هو cpu و gpu, الفرق بين cpu و gpu, gpu, npu, انفيديا, ما هو كرت الشاشة, شرائح الذكاء الاصطناعي, شرح الذكاء الاصطناعي]
+linkedin_post_ar: |-
+  أربع شرائح، وأربعة اختصارات: CPU وGPU وTPU وNPU.
+
+  حلقة شرح جديدة: ماذا تفعل كل شريحة، ولماذا تقف NVIDIA في قلب القصة، وعلى أيّ شريحة تُنفَق ميزانيتكم فعلًا. مع أمثلة من السعودية وأبوظبي وقطر.
+
+  هل ستكون الميزة الحقيقية لمنطقتنا في الشرائح التي تشتريها، أم في الكهرباء التي تقف وراءها؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #انفيديا #شرح_الذكاء_الاصطناعي
