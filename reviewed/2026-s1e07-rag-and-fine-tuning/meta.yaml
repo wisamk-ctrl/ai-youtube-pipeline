@@ -7,8 +7,8 @@ series_badge: "AI EXPLAINED · EP 7"
 # reviewed/2026-s1e07-rag-and-fine-tuning-en/meta.yaml). No release_at: the date is the founder's to set.
 # Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
 # Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
-hashtags: ["#الراغ", "#الذكاء_الاصطناعي", "#التدريب_الإضافي"]
-tags: [الراغ, ما هو RAG, شرح RAG, الفرق بين RAG والتدريب الإضافي, التدريب الإضافي للنماذج اللغوية, التوليد المعزز بالاسترجاع, الذكاء الاصطناعي للأعمال, الذكاء الاصطناعي للشركات, RAG]
+hashtags: ["#الذكاء_الاصطناعي", "#شرح_الذكاء_الاصطناعي", "#ذكاء_اصطناعي"]   # searched forms (YouTube suggestions AE+SA, 2026-12-08); «الراغ» and «التدريب الإضافي» scored 0
+tags: [شرح RAG, ما هو RAG, RAG, rag vs fine tuning, fine tuning, fine tuning شرح, ما هو fine tuning, retrieval augmented generation, rag ai, تدريب نموذج ذكاء اصطناعي, الذكاء الاصطناعي للشركات]
 linkedin_post_ar: |-
   الذكاء الاصطناعي الذي يقف وراء روبوت المحادثة في شركتكم لم يقرأ سياسات الشركة قط. فكيف يجيب عن سؤال: «كم رصيدي من الإجازة السنوية؟»
 
@@ -20,4 +20,4 @@ linkedin_post_ar: |-
 
   يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
 
-  #الراغ #الذكاء_الاصطناعي #التدريب_الإضافي
+  #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي #ذكاء_اصطناعي
