@@ -7,22 +7,6 @@ cold_open_hook_en: 'In the UAE, one AI tool can fall under any of three data pro
   the Gulf''s AI and data rules: the UAE''s three regimes, Saudi Arabia, Qatar, moving data across borders, and
   the banks'' AI guidance.'
 thumbnail_text_en: ONE TOOL, THREE LAWS
-hashtags:
-- '#UAE'
-- '#SaudiArabia'
-- '#DataProtection'
-- '#AI'
-tags:
-- UAE PDPL explained
-- UAE AI law
-- DIFC Regulation 10
-- DIFC vs ADGM data protection
-- Saudi PDPL
-- SDAIA AI ethics
-- GCC data protection laws
-- AI regulation Middle East
-- CBUAE AI guidance
-- cross-border data transfer UAE
 chapters_draft:
 - One AI tool, three laws
 - Why there is no single Gulf AI law
@@ -37,3 +21,22 @@ chapters_draft:
 # thumbnail (pipeline/post/theme.py apply_theme).
 theme: paper
 series_badge: "AI IN THE GULF · EP 6"
+
+# Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
+# reviewed/2026-s2e06-ai-rules-in-the-gulf-en/meta.yaml). No release_at: the date is the founder's to set.
+# Arabic post: Arabic hashtags only (founder 2026-12-07); written text is Modern Standard Arabic, not the spoken
+# Ammani (founder 2026-12-08). The same text goes to LinkedIn and the Facebook Page (phase announce).
+hashtags: ["#الذكاء_الاصطناعي", "#حماية_البيانات", "#قانون_حماية_البيانات_الشخصية"]   # searched forms (YouTube suggestions AE+SA, 2026-12-09): 20, 10, 8 of 20; «قوانين الذكاء الاصطناعي» scored 2, «تنظيم/تشريعات الذكاء الاصطناعي» 0
+tags: [قوانين الذكاء الاصطناعي, قانون الذكاء الاصطناعي, قانون حماية البيانات الشخصية, حماية البيانات الشخصية, حماية البيانات, نظام حماية البيانات الشخصية السعودي, سدايا, حوكمة البيانات, الذكاء الاصطناعي في الامارات, الذكاء الاصطناعي في السعودية, pdpl uae, pdpl saudi, DIFC, ai regulation]
+linkedin_post_ar: |-
+  في الإمارات، قد تخضع أداة ذكاء اصطناعي واحدة لأيٍّ من ثلاثة قوانين لحماية البيانات. وأيّها ينطبق يتوقف على موقع شركتكم: داخل المنطقة الحرة أم خارجها.
+
+  حلقة شرح جديدة: خريطة لقوانين الذكاء الاصطناعي والبيانات في الخليج: أنظمة الإمارات الثلاثة، ومركز دبي المالي العالمي (DIFC) وسوق أبوظبي العالمي (ADGM)، والسعودية، وقواعد القطاع المصرفي، ولماذا يُعدّ نقل البيانات الجزء الأصعب. للمعلومات فقط، وليست نصيحة قانونية.
+
+  قوانين أي دولة تودّون أن نخصّص لها حلقة كاملة؟
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #الذكاء_الاصطناعي #حماية_البيانات #قانون_حماية_البيانات_الشخصية
