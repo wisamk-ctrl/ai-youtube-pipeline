@@ -373,3 +373,11 @@ def test_the_disclosure_moves_off_a_full_screen_card(tmp_path):
     from pipeline.post.overlays import disclosure_card
     d = disclosure_card([], {}, tmp_path, spans=[(0.0, 9.0)])
     assert d.at >= 9.0
+
+
+def test_end_card_key_follows_what_the_picture_is_made_of():
+    k = packaging.end_card_key("<card>", "<ring>", "[0:v]scale", 15.0, 1920, 1080, 30)
+    assert k == packaging.end_card_key("<card>", "<ring>", "[0:v]scale", 15.0, 1920, 1080, 30)
+    assert k != packaging.end_card_key("<card 2>", "<ring>", "[0:v]scale", 15.0, 1920, 1080, 30)
+    assert k != packaging.end_card_key("<card>", "", "[0:v]scale", 15.0, 1920, 1080, 30)
+    assert k != packaging.end_card_key("<card>", "<ring>", "[0:v]scale", 12.0, 1920, 1080, 30)

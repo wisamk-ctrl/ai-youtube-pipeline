@@ -333,6 +333,14 @@ def end_ring_html(size: int, theme: Theme | None = None) -> str:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}">{arc}{"".join(marks)}</svg></body></html>')
 
 
+def end_card_key(card_html: str, ring_html: str, picture: str, secs: float, w: int, h: int, fps: int) -> str:
+    """What the end card's picture is made of. The segment render keys the end card on this (end_card.recipe), not on
+    the file, whose bytes change on every run although nothing on it did (2026-12-08). Its sound is mixed apart."""
+    import hashlib
+    parts = ["end-card-1", card_html, ring_html, picture, f"{secs:.3f}", str(w), str(h), str(fps), "libx264 crf18 medium"]
+    return hashlib.sha256("\x00".join(parts).encode("utf-8")).hexdigest()
+
+
 def end_card(cfg: dict[str, Any], out_dir: Path) -> Path | None:
     """The end card as an MP4 with its own soft music (our generated bed, never licensed music),
     sized to the edit; None when post.end_card.enabled is false."""
@@ -346,15 +354,16 @@ def end_card(cfg: dict[str, Any], out_dir: Path) -> Path | None:
     work.mkdir(parents=True, exist_ok=True)
     from pipeline.post.visual_assets import Renderer
     theme = theme_for(cfg, out_dir.name)
+    card_html = end_card_html(_brand(cfg, theme), w, h, theme=theme, lang=cfg.get("language", "ar"))
     with Renderer(w, h) as r:
-        png = r.still(end_card_html(_brand(cfg, theme), w, h, theme=theme, lang=cfg.get("language", "ar")),
-                      work / "end_card.png")
+        png = r.still(card_html, work / "end_card.png")
     ring_px = int(h * 0.60 / 0.87 / 2) * 2                 # the marks sit just outside the portrait
-    ring = None
+    ring, ring_html = None, ""
     if PRESENTER.exists():
+        ring_html = end_ring_html(ring_px, theme)
         with Renderer(ring_px, ring_px) as r:
             ring = work / "end_ring.png"
-            r.page.set_content(end_ring_html(ring_px, theme), wait_until="load")
+            r.page.set_content(ring_html, wait_until="load")
             r.page.screenshot(path=str(ring), omit_background=True)
     music = str(cfg.get("post", {}).get("audio", {}).get("music", "generated"))
     if music == "none":
@@ -379,6 +388,7 @@ def end_card(cfg: dict[str, Any], out_dir: Path) -> Path | None:
         "-filter_complex", f"{picture};{afilter}",
         "-map", "[v]", "-map", "[a]", "-t", f"{secs:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
         "-pix_fmt", "yuv420p", "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(dest))
+    dest.with_suffix(".recipe").write_text(end_card_key(card_html, ring_html, picture, secs, w, h, fps), encoding="utf-8")
     return dest
 
 

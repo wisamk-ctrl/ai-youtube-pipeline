@@ -190,3 +190,28 @@ def test_no_reuse_from_a_final_made_at_other_settings(week):
     other = pieces.render(cut, srt, out / "final_subtitled.mp4", cuts=[2.0, 4.0], audio=_tone(tmp / "m.wav", 6.0),
                           preset="ultrafast", crf=30)
     assert (other["encoded"], other["reused"]) == (3, 0)
+
+
+@ffmpeg
+def test_an_end_card_made_again_from_the_same_recipe_is_kept(week):
+    """2026-12-08: the end card is drawn and encoded afresh on every run, so its bytes differ although nothing on it
+    changed, and the segment render re-encoded it each time. A clip with a `.recipe` beside it is keyed on that recipe."""
+    tmp, (a, b, c), srt, out = week
+    cut = _cut(tmp, "cut", [a, b, c])
+    tail = tmp / "tail.mp4"
+
+    def card(pattern):                                          # an end card always has its own sound
+        _segment(tmp / "pic.mp4", 1.0, pattern)
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tmp / "pic.mp4"), "-f", "lavfi",
+                        "-i", "sine=frequency=660:sample_rate=48000", "-t", "1", "-c:v", "copy", "-c:a", "aac", str(tail)],
+                       check=True)
+    card("testsrc2")
+    tail.with_suffix(".recipe").write_text("recipe-1")
+    kw = dict(cuts=[2.0, 4.0], tail=tail)
+    _render(tmp, cut, srt, out, **kw)
+    card("rgbtestsrc")                                         # made again: other bytes, same recipe
+    again = _render(tmp, cut, srt, out, **kw)
+    assert (again["encoded"], again["reused"]) == (0, 4)
+    tail.with_suffix(".recipe").write_text("recipe-2")            # the card itself changed
+    changed = _render(tmp, cut, srt, out, **kw)
+    assert (changed["encoded"], changed["reused"]) == (1, 3)

@@ -90,6 +90,13 @@ def cards_window(cards: list | None, a: float, b: float) -> list:
 
 # ── what makes a piece ──────────────────────────────────────────────────────────────────────────────
 
+def clip_key(path: Path) -> str:
+    """A sting or end card's key: the recipe in `<clip>.recipe` when its maker wrote one (the end card is drawn and
+    encoded afresh every run, so its bytes differ although nothing on it changed, 2026-12-08), else its bytes."""
+    k = path.with_suffix(".recipe")
+    return k.read_text(encoding="utf-8").strip() if k.exists() else _sha(path)
+
+
 def _sha(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -237,15 +244,15 @@ def render(base: Path, srt: Path, dest: Path, *, cuts: list[float], audio: Path 
         plan = []      # (kind, key, how to make it)
         for k, m in programme:
             if insert and k == at:
-                plan.append(("sting", piece_key(_sha(insert[1]), "", None, {**settings, "kind": "sting"}), ("clip", insert[1])))
+                plan.append(("sting", piece_key(clip_key(insert[1]), "", None, {**settings, "kind": "sting"}), ("clip", insert[1])))
             a, b = k / fps, m / fps
             win_srt, win_cards = srt_window(caption_text, a, b), cards_window(cards, a, b)
             plan.append(("programme", piece_key(span_digest(pk, a, b), win_srt, win_cards, settings),
                          ("span", (k, m), win_srt, win_cards)))
         if insert and at == frames:       # a sting after the last frame
-            plan.append(("sting", piece_key(_sha(insert[1]), "", None, {**settings, "kind": "sting"}), ("clip", insert[1])))
+            plan.append(("sting", piece_key(clip_key(insert[1]), "", None, {**settings, "kind": "sting"}), ("clip", insert[1])))
         if tail:
-            plan.append(("tail", piece_key(_sha(tail), "", None, {**settings, "kind": "tail"}), ("clip", tail)))
+            plan.append(("tail", piece_key(clip_key(tail), "", None, {**settings, "kind": "tail"}), ("clip", tail)))
 
     kept = _previous(out, dest, big)
     work = out / "pieces"
