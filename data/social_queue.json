@@ -2564,5 +2564,76 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-09-brk-microsoft-biggest-outage-2026-en#1",
+    "week": "2026-12-09-brk-microsoft-biggest-outage-2026-en",
+    "lang": "en",
+    "file": "2026-12-09-brk-microsoft-biggest-outage-2026-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-09-brk-microsoft-biggest-outage-2026-en/2026-12-09-brk-microsoft-biggest-outage-2026-en-short-01.mp4",
+    "title": "Microsoft Tops 2026 Outage List",
+    "due": "2026-12-09T20:06:27Z",
+    "question": "Should Gulf companies keep a backup for their workplace tools?",
+    "cover": "2026-12-09-brk-microsoft-biggest-outage-2026-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-09-brk-microsoft-biggest-outage-2026-en/2026-12-09-brk-microsoft-biggest-outage-2026-en-short-01-cover.png",
+    "cover_jpg": "2026-12-09-brk-microsoft-biggest-outage-2026-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-09-brk-microsoft-biggest-outage-2026-en/2026-12-09-brk-microsoft-biggest-outage-2026-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf companies keep a backup for their workplace tools? Answer in the comments.\n\nMicrosoft Tops 2026 Outage List\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Should Gulf companies keep a backup for their workplace tools? Answer in the comments.\n\nMicrosoft Tops 2026 Outage List\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Should Gulf companies keep a backup for their workplace tools? Answer in the comments.\n\nMicrosoft Tops 2026 Outage List\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Should Gulf companies keep a backup for their workplace tools? Answer in the comments.\n\nMicrosoft Tops 2026 Outage List\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "Microsoft's November outage was the biggest digital disruption of 2026, according to Ookla, the parent company of Downdetector. It generated approximately 3.95 million user reports in a single day and lasted about 20 hours, hitting Outlook, Teams, Microsoft 365 and Copilot, with effects reaching hospitals, government agencies and immigration services. Ookla says major outages are not necessarily becoming more frequent, but their scale is increasing. For Gulf organisations running on the same global platforms, the question is how ready they are when a single provider goes dark.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-09T20:06:28Z",
+        "url": "https://youtube.com/shorts/Fe1mKiZzlKA",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgxgDzOjR6Rw4iaH2Q94AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-09T20:06:28Z",
+        "media_id": "18129826391013966",
+        "url": "https://www.instagram.com/reel/DgvZh7aBCWd/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-09T20:06:28Z",
+        "video_id": "1729141715496271",
+        "url": "https://www.facebook.com/reel/1729141715496271",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-09T20:06:28Z",
+        "buffer_id": "6b19b4fbb612582ec31e6e3b",
+        "url": "https://tiktok.com/@aithisweek/video/7717398431832034566",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-09T20:06:28Z",
+        "post": "urn:li:ugcPost:7536522475078328320",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536522475078328320",
+        "cover": "set"
+      }
+    }
   }
 ]
