@@ -1,6 +1,8 @@
 {
   "language": "ar",
   "episode_title_en": "Training vs Inference: Why AI Inference Costs So Much",
+  "episode_title_ar": "Training vs Inference: لماذا تشغيل الذكاء الاصطناعي مكلف؟",
   "segments": [],
-  "thumbnail_text_en": "THE BILL NEVER STOPS"
+  "thumbnail_text_en": "THE BILL NEVER STOPS",
+  "thumbnail_text_ar": "فاتورة دائمة"
 }
