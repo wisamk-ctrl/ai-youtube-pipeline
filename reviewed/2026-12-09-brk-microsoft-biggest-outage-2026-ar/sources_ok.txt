@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-09-brk-microsoft-biggest-outage-2026-en, translated automatically 2026-12-09 12:59 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) انقطاع مايكروسوفت{Microsoft} بتشرين التاني كان أكبر انقطاع بـ2026. هيك بتقول أوكلا{Ookla}، الشركة اللي بتملك داون ديتيكتور{Downdetector}.
+  EN: Microsoft's November outage was 2026's biggest, says Downdetector owner Ookla.  ← Business News Nigeria (29b8e0715e)
+- (2) وصل لحوالي تلاتة فاصلة خمسة وتسعين مليون بلاغ من المستخدمين بيوم واحد.
+  EN: It drew about 3.95 million user reports in a single day.  ← Business News Nigeria (29b8e0715e)
+- (3) أوتلوك{Outlook} وتيمز{Teams} تضرّروا. وكمان مايكروسوفت تلات مية خمسة وستين{Microsoft 365} وكوبايلوت{Copilot}. والعطل ضل حوالي عشرين ساعة.
+  EN: Outlook, Teams, Microsoft 365 and Copilot were hit for about 20 hours.  ← Business News Nigeria (29b8e0715e)
+- (4) المستشفيات والجهات الحكومية وخدمات الهجرة كمان حسّوا فيه، حسب التقرير.
+  EN: Hospitals, government agencies and immigration services felt it too, the report says.  ← Business News Nigeria (29b8e0715e)
+- (5) يوتيوب{YouTube} إجا تاني، بحوالي اتنين فاصلة سبعة وسبعين مليون بلاغ بشباط.
+  EN: YouTube came second, with about 2.77 million reports in February.  ← Business News Nigeria (29b8e0715e)
+- (6) أوكلا بتقول إنّه الانقطاعات مش بالضرورة صارت تصير أكتر، بس حجمها بيكبر.
+  EN: Ookla says outages aren't necessarily more frequent, but their scale is growing.  ← Business News Nigeria (29b8e0715e)
+- (7) شو رأيكم، الشركات بالخليج تخلّي عندها بديل احتياطي لأدوات الشغل؟
+  EN: Should Gulf companies keep a backup for their workplace tools?  ← regional line, no facts

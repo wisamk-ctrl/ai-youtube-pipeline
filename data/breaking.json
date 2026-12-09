@@ -656,6 +656,24 @@
    "at": "2026-12-05T06:54+00:00",
    "title": "Security upgrades critical to prevent AI intrusions",
    "week": "2026-12-05-brk-nsa-big-tech-warning-en"
+  },
+  "fake cloudflare outage goes viral  sends shares lower": {
+   "at": "2026-12-09T12:59+00:00",
+   "title": "Fake Cloudflare outage goes viral, sends shares lower",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "cloudflare outage disrupts apple services and websites worldwide": {
+   "at": "2026-12-09T12:59+00:00",
+   "title": "Cloudflare Outage Disrupts Apple Services and Websites Worldwide",
+   "skipped": true,
+   "why": "outage with no measured impact in the articles and too few outlets"
+  },
+  "2026 year in review  the 10 biggest internet outages that brought the world to a": {
+   "at": "2026-12-09T12:59+00:00",
+   "title": "2026 year in review: The 10 biggest internet outages that brought the world to a standstill",
+   "week": "2026-12-09-brk-microsoft-biggest-outage-2026-en",
+   "twin": "2026-12-09-brk-microsoft-biggest-outage-2026-ar"
   }
  }
 }
