@@ -2,17 +2,17 @@
 theme: paper
 series_badge: "AI FOR DECISION-MAKERS · EP 1"
 description_block: |
-  The 10 questions from this episode (informational only, not legal advice):
-  1. Will our data be used to train the vendor's models?
-  2. Where is our data stored, and where is it processed?
-  3. Which certificates cover the service, of what type, and for what scope?
-  4. Can we test the system on our own data before we sign?
-  5. How is the system stopped, and who oversees its decisions?
-  6. How are we told about incidents, and about model changes before they happen?
-  7. What audit rights do we, and our regulator, have?
-  8. How do we leave, and in what format do we get our data back?
-  9. How does the price change as our usage grows?
-  10. What does the vendor cover if something goes wrong, and on what conditions?
+  الأسئلة العشرة في هذه الحلقة (للمعلومات فقط، وليست نصيحة قانونية):
+  1. هل ستدرّبون نماذجكم على بياناتنا؟
+  2. أين تُخزَّن بياناتنا، وأين تُعالَج؟
+  3. ما الشهادات التي تستطيعون أن تُرونا إياها، وماذا تغطّي؟
+  4. كيف فحصتم الدقة، وهل نستطيع أن نفحصها بأنفسنا؟
+  5. أين الإنسان في العملية، وهل نستطيع إطفاء النظام؟
+  6. ماذا يحدث حين يفشل النظام، أو حين يتغيّر النموذج؟
+  7. هل نستطيع نحن، والجهة المنظِّمة لنا، أن ندقّق عليكم؟
+  8. كيف نخرج؟
+  9. كم سندفع فعلاً؟
+  10. من يتحمّل المخاطرة، إذا وقع تعدٍّ على حقوق أحد أو ضرر لأحد؟
 
 # Publishing (drafted 2026-12-09 for the founder, mirroring the English twin's block in
 # reviewed/2026-s3e01-questions-for-ai-vendors-en/meta.yaml). No release_at: the date is the founder's to set.
