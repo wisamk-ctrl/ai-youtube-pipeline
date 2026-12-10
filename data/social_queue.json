@@ -2776,5 +2776,75 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-10-brk-nvidia-huang-salary-cut-en#1",
+    "week": "2026-12-10-brk-nvidia-huang-salary-cut-en",
+    "lang": "en",
+    "file": "2026-12-10-brk-nvidia-huang-salary-cut-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-nvidia-huang-salary-cut-en/2026-12-10-brk-nvidia-huang-salary-cut-en-short-01.mp4",
+    "title": "Jensen Huang's Pay Cut to $1",
+    "due": "2026-12-10T09:06:59Z",
+    "question": "Will Gulf firms keep trusting Nvidia for AI chips?",
+    "cover": "2026-12-10-brk-nvidia-huang-salary-cut-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-nvidia-huang-salary-cut-en/2026-12-10-brk-nvidia-huang-salary-cut-en-short-01-cover.png",
+    "cover_jpg": "2026-12-10-brk-nvidia-huang-salary-cut-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-nvidia-huang-salary-cut-en/2026-12-10-brk-nvidia-huang-salary-cut-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Will Gulf firms keep trusting Nvidia for AI chips? Answer in the comments.\n\nJensen Huang's Pay Cut to $1\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Anders Eidesvik, CC BY 4.0; Shealeah Craighead, Public domain, via Wikimedia Commons\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Will Gulf firms keep trusting Nvidia for AI chips? Answer in the comments.\n\nJensen Huang's Pay Cut to $1\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Anders Eidesvik, CC BY 4.0; Shealeah Craighead, Public domain, via Wikimedia Commons\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Will Gulf firms keep trusting Nvidia for AI chips? Answer in the comments.\n\nJensen Huang's Pay Cut to $1\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Anders Eidesvik, CC BY 4.0; Shealeah Craighead, Public domain, via Wikimedia Commons\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Will Gulf firms keep trusting Nvidia for AI chips? Answer in the comments.\n\nJensen Huang's Pay Cut to $1\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Anders Eidesvik, CC BY 4.0; Shealeah Craighead, Public domain, via Wikimedia Commons\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "Nvidia has cut Jensen Huang's salary to $1.\n\nAccording to an 8-K filing, Huang agreed to the $1 base salary and no cash incentives through fiscal year 2028, after his reinstatement as CEO. His 2025 base pay was $1.5 million, and Gulf News reports he forfeits $189 million in stock awards. The move comes as lawmakers question him over allegations of circumventing US export laws, which he and the company are contesting.\n\nFor Gulf governments and businesses building AI capacity on Nvidia hardware, leadership turmoil at their key chip supplier is worth watching closely.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T09:07:00Z",
+        "url": "https://youtube.com/shorts/NqfWBLZmbos",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgzOO2hIKJxESQsTwQx4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T09:07:00Z",
+        "media_id": "18041136158896741",
+        "url": "https://www.instagram.com/reel/Dgwy2VpBIWt/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T09:07:00Z",
+        "video_id": "4617309008541277",
+        "url": "https://www.facebook.com/reel/4617309008541277",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T09:07:00Z",
+        "buffer_id": "6b1a6be6f8bdb4a1b1c5914e",
+        "url": "https://tiktok.com/@aithisweek/video/7717599537988193544",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T09:07:00Z",
+        "post": "urn:li:ugcPost:7536718860117340160",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536718860117340160",
+        "cover": "set"
+      }
+    }
   }
 ]
