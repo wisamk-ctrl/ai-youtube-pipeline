@@ -1,0 +1,13 @@
+Arabic twin of 2026-12-10-brk-g42-uae-us-ai-campus-en, translated automatically 2026-12-10 07:10 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) جي فورتي تو{G42} وصلت لمحطة كبيرة بمجمّع الذكاء الاصطناعي الإماراتي الأمريكي.
+  EN: G42 hits a major milestone at the UAE-US AI Campus.  ← TradeArabia (5e89cb18ce), Middle East AI News (6913e4adaf)
+- (2) خزنة داتا سنترز{Khazna Data Centers} خلّصت أول ميتين ميغاواط من قدرة الحوسبة.
+  EN: Khazna Data Centers has completed the first 200 megawatts of compute capacity.  ← Middle East AI News (6913e4adaf)
+- (3) وهلّأ في مبنيين داتا سنتر هناك داخلين مرحلة التجهيز للتشغيل.
+  EN: Two data centre buildings there are now entering commissioning.  ← Middle East AI News (6913e4adaf)
+- (4) وتريد أرابيا{TradeArabia} بتوصفها إنها محطة بناء كبيرة لجي فورتي تو.
+  EN: TradeArabia calls it a major construction milestone for G42.  ← TradeArabia (5e89cb18ce)
+- (5) يعني ميتين ميغاواط من قوة الحوسبة للذكاء الاصطناعي، مبنية وماشية باتجاه التشغيل.
+  EN: That is 200 megawatts of AI compute, built and moving toward operation.  ← Middle East AI News (6913e4adaf)
+- (6) شو رأيكم، الخليج رح يصير من أهم الأماكن لقوة الحوسبة للذكاء الاصطناعي؟
+  EN: Will the Gulf become a top home for AI compute?  ← regional line, no facts

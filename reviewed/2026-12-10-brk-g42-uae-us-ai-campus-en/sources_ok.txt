@@ -1,0 +1,7 @@
+Drafted automatically 2026-12-10 07:10 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) G42 hits a major milestone at the UAE-US AI Campus.  ← TradeArabia (5e89cb18ce), Middle East AI News (6913e4adaf)
+- (2) Khazna Data Centers has completed the first 200 megawatts of compute capacity.  ← Middle East AI News (6913e4adaf)
+- (3) Two data centre buildings there are now entering commissioning.  ← Middle East AI News (6913e4adaf)
+- (4) TradeArabia calls it a major construction milestone for G42.  ← TradeArabia (5e89cb18ce)
+- (5) That is 200 megawatts of AI compute, built and moving toward operation.  ← Middle East AI News (6913e4adaf)
+- (6) Will the Gulf become a top home for AI compute?  ← regional line, no facts

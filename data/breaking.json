@@ -734,6 +734,12 @@
    "at": "2026-12-10T04:58+00:00",
    "title": "Power outage leaves some FPL customers in the dark in south Lee County",
    "skipped": true
+  },
+  "ifm accelerates pan 2 world model  first 200mw of uae us ai campus": {
+   "at": "2026-12-10T07:10+00:00",
+   "title": "IFM accelerates PAN 2 world model; First 200MW of UAE-US AI Campus",
+   "week": "2026-12-10-brk-g42-uae-us-ai-campus-en",
+   "twin": "2026-12-10-brk-g42-uae-us-ai-campus-ar"
   }
  }
 }
