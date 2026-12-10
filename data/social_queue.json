@@ -2705,5 +2705,76 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-10-brk-g42-uae-us-ai-campus-en#1",
+    "week": "2026-12-10-brk-g42-uae-us-ai-campus-en",
+    "lang": "en",
+    "file": "2026-12-10-brk-g42-uae-us-ai-campus-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-g42-uae-us-ai-campus-en/2026-12-10-brk-g42-uae-us-ai-campus-en-short-01.mp4",
+    "title": "G42 Completes First 200MW Phase",
+    "due": "2026-12-10T07:16:07Z",
+    "question": "Will the Gulf become a top home for AI compute?",
+    "cover": "2026-12-10-brk-g42-uae-us-ai-campus-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-g42-uae-us-ai-campus-en/2026-12-10-brk-g42-uae-us-ai-campus-en-short-01-cover.png",
+    "cover_jpg": "2026-12-10-brk-g42-uae-us-ai-campus-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-g42-uae-us-ai-campus-en/2026-12-10-brk-g42-uae-us-ai-campus-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Will the Gulf become a top home for AI compute? Answer in the comments.\n\nG42 Completes First 200MW Phase\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Will the Gulf become a top home for AI compute? Answer in the comments.\n\nG42 Completes First 200MW Phase\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Will the Gulf become a top home for AI compute? Answer in the comments.\n\nG42 Completes First 200MW Phase\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Will the Gulf become a top home for AI compute? Answer in the comments.\n\nG42 Completes First 200MW Phase\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "The UAE-US AI Campus just passed its first big construction milestone. Middle East AI News reports that Khazna Data Centers has completed the first 200 megawatts of compute capacity at the campus, with two data centre buildings entering commissioning. TradeArabia describes it as a major construction milestone for G42. For the Gulf, it signals that large-scale AI compute capacity is moving from plans to physical buildings in the region.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T07:16:08Z",
+        "url": "https://youtube.com/shorts/b-GIJx23xAs",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Chips and data centres"
+        ],
+        "first_comment": "UgwqG1jGhccLGas7Agx4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T07:16:08Z",
+        "media_id": "18404213101202456",
+        "url": "https://www.instagram.com/reel/DgwmK9iBZAW/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T07:16:08Z",
+        "video_id": "1471686924507360",
+        "url": "https://www.facebook.com/reel/1471686924507360",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T07:16:08Z",
+        "buffer_id": "6b1a51f1eaf8fcd7acae98a8",
+        "url": "https://tiktok.com/@aithisweek/video/7717571006369484052",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T07:16:08Z",
+        "post": "urn:li:ugcPost:7536690731596455936",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536690731596455936",
+        "cover": "set"
+      }
+    }
   }
 ]
