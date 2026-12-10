@@ -7,7 +7,7 @@ Six thousand exhibitors, a hundred and eighty countries, and one question: who c
 GITEX GLOBAL 2026 closes today in Dubai.
 
 [Visual: title GITEX GLOBAL 2026: the wrap-up]
-Here are the three announcements from this week that matter most for the region.
+Here are the announcements from this week that matter most for the region.
 
 [Pause]
 
@@ -83,6 +83,55 @@ Why it matters: most governments test AI behind closed doors. The UAE put its ag
 
 [Pause]
 
+[Section: Abu Dhabi's TAMM Gets GovIQ]
+
+[Visual: title Abu Dhabi: TAMM and GovIQ]
+Abu Dhabi took a different route from the federal government.
+
+[Visual: number 5 million | users of the TAMM government app]
+According to Gulf News and Economy Middle East, the TAMM app has now passed five million users.
+
+[Visual: title GovIQ: a new skill for the TAMM AI Assistant]
+At GITEX, Abu Dhabi launched GovIQ, a new skill for the TAMM AI Assistant.
+
+It checks whether a resident is eligible for a service, explains the result, and lets them test what-if scenarios before they apply.
+
+[Visual: title proactive: the assistant can reach out first]
+Officials describe it as proactive. It can anticipate when someone may need help, reach out before they ask, and act where the resident has given permission.
+
+[Visual: number 2027 | Abu Dhabi's target to be an AI-native government]
+Abu Dhabi says it wants to become the world's first AI-native government by 2027.
+
+[Visual: number 80+ | AI projects Abu Dhabi presented at GITEX]
+More than eighty AI projects were on show from the Abu Dhabi government.
+
+Why it matters: the UAE now has two models side by side. The federal government is testing one assistant, Mira. Abu Dhabi is growing its own, with millions of users already.
+
+[Pause]
+
+[Section: Dubai's Agentic Government]
+
+[Visual: title Dubai Department of Economy and Tourism]
+Dubai's Department of Economy and Tourism showed what agents could do for business.
+
+[Visual: title Invest in Dubai AI Search Bar]
+First, an AI search bar, where an investor asks questions in plain language about licences, business information and government services.
+
+[Visual: title Doing Business AI Advisor]
+Second, an AI advisor that guides a company through setting up, licensing and regulatory requirements in conversation.
+
+[Visual: title Dubai Business Directory: verified company data]
+Third, a Dubai business directory, built on verified company data.
+
+[Visual: number 50+ | entities in the Government of Dubai pavilion]
+More than fifty Dubai entities shared the Government of Dubai pavilion, according to WAM.
+
+According to Zawya, Digital Dubai's director general said the emirate is looking beyond digitalising services, towards redefining how government operates through agentic AI.
+
+Why it matters: for a company setting up in Dubai, the first contact with government may soon be a conversation with an agent, not a form.
+
+[Pause]
+
 [Section: Alibaba Cloud and Emaar]
 
 [Visual: title Alibaba Cloud × Emaar Properties]
@@ -108,12 +157,48 @@ Why it matters: one of the region's best-known companies is choosing a Chinese A
 
 [Pause]
 
+[Section: The Summit Debate: Who Sets the Rules?]
+
+[Visual: title GITEX Summit, 7 December]
+The Summit asked the question the whole week kept returning to: who controls the AI economy?
+
+[Visual: title Gary Marcus, NYU professor emeritus]
+Gary Marcus, the AI researcher and critic, was blunt. Press coverage of his talk says he called AI company valuations unsustainable, and said artificial general intelligence will not arrive by 2027.
+
+[Visual: title proposal: an international regulator, modelled on the FDA]
+He called for an international regulatory mechanism, modelled on the US Food and Drug Administration, to weigh benefits and risks.
+
+[Visual: title George Osborne, OpenAI for Countries]
+George Osborne, who heads OpenAI for Countries, said national governments remain responsible for setting the rules.
+
+[Visual: title what attracts AI infrastructure: four requirements]
+Marcus also named four things a country needs to attract AI infrastructure: data sovereignty policies, affordable power, transparent permitting, and working capital markets.
+
+That is his opinion, reported by the press, and others at the Summit pushed for flexible rules.
+
+Why it matters: the Gulf is building the infrastructure Marcus describes, so the rules debate is also a debate about where AI capacity gets built.
+
+[Pause]
+
+[Section: Quick Hits]
+
+[Visual: title Abu Dhabi Media Office, day 3]
+Two more launches from the Abu Dhabi government.
+
+[Visual: title Fateen: AI-powered government procurement]
+Fateen, an AI-powered platform for government procurement.
+
+[Visual: title Manaa: spotting unsafe and recalled products online]
+And Manaa, a system built to identify potentially unsafe or recalled products on e-commerce platforms.
+
+[Pause]
+
 [Section: My View]
 
 [Face]
 Before we wrap up, a short personal view.
 
-What stood out to me this week was not a single product. It was the shift from showing AI to running it: in government services, in a developer's daily work, in data centres. The big promises have dates now, March 2027 and the end of 2027, and that is the part worth watching in 2027.
+What stood out to me this week was not a single product. It was the shift from showing AI to running it: in government services, in a developer's daily work, in data centres. And the loudest debate was about who sets the rules. The big promises have dates now, March 2027 and the end of 2027, and that is the part worth watching in 2027.
 
 [Pause]
 
