@@ -1,0 +1,97 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 0.0,
+  "end": 4.22,
+  "seconds": 4.22,
+  "notes": [
+   "photo: File:Jensen huang stanford 2026-04-09 033.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "Nvidia has cut CEO Jensen Huang's salary to $1"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$1.5 million | Huang's 2025 base pay",
+  "start": 4.22,
+  "end": 10.0,
+  "seconds": 5.78,
+  "notes": [],
+  "asset": "644db3b496d6f6cb115d9c87.mp4",
+  "line": "His 2025 base pay was $1.5 million, SEC records show"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$189 million | Stock awards forfeited",
+  "start": 10.0,
+  "end": 14.96,
+  "seconds": 4.96,
+  "notes": [],
+  "asset": "ed9155fe89f68e27da35e516.mp4",
+  "line": "Gulf News reports he forfeits $189 million in stock awards"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 14.96,
+  "end": 18.68,
+  "seconds": 3.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "No cash incentives either, through fiscal year 2028"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 18.68,
+  "end": 22.98,
+  "seconds": 4.3,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "He resigned November 12 after admitting an affair, The National reports"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Donald Trump | Donald Trump, US President",
+  "start": 22.98,
+  "end": 29.2,
+  "seconds": 6.22,
+  "notes": [
+   "absorbed a 2.8s visual shot",
+   "photo: File:Donald Trump official portrait (cropped).jpg (Public domain)"
+  ],
+  "asset": "shot_005_photo.mp4",
+  "line": "Trump and Vance lobbied Nvidia's board to bring him back Lawmakers are questioning him over alleged export law breaches"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 29.2,
+  "end": 33.37,
+  "seconds": 4.17,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Will Gulf firms keep trusting Nvidia for AI chips?"
+ }
+]
