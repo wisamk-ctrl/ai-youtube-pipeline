@@ -108,6 +108,35 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - **News watch:** follows the GITEX press office, where releases are flagged on sight, and the wider #GITEXGLOBAL coverage, flagged when several outlets carry an announcement. These run as two `google_news_sites` searches, and GITEX is a watched name.
 - **Breaking Shorts:** up to 3 a day until Friday 11 Dec 23:59 Gulf time (`breaking.event_limit`). After that it falls back to `max_per_day`, which is 2.
 
+## Plan after Sunday 13 Dec: render on the founder's Macs (founder 2026-12-10)
+- **Spare Mac** (2015 15-inch MacBook Pro, 4-core i7, 16 GB, latest macOS through OpenCore, new battery):
+  - **Jobs:** the small scheduled runs (news-watch, social, release, channel) as a self-hosted runner.
+  - **Docker Desktop** runs the Linux render image, so the founder never works in Linux.
+  - **Automatic macOS updates off:** an update can undo OpenCore's patches.
+  - **No sleep.** The Mac stays awake.
+  - **GitHub fallback** when the Mac is offline.
+  - **Time-critical first:** releases at set times are never queued behind news-watch.
+- **Founder's M2 Pro** (14-inch 2023, 16 GB): the weekly 4K final, through one command the founder runs. It is not a runner.
+  - It downloads the approved week's files, renders natively on Apple silicon with the same encoder and settings as GitHub, uploads the master, and release publishes it.
+  - No API keys go on the laptop.
+  - **Test first:** time one real episode against GitHub and compare the two side by side.
+- **Order:**
+  1. Move the published media to separate public storage, since social posting fetches videos from public release links.
+  2. Set up the spare Mac.
+  3. Set up the M2 4K command.
+  4. Make the repo private.
+- **Why private matters here:** a self-hosted runner must never serve a public repo, and private Actions minutes cost money. Today's use is about 21,000 minutes a month, roughly $150–185 a month if private, most of which these steps remove.
+- **Also after Sunday:** the nine quality-neutral savings from the 10 Dec reviews.
+  - News-watch grouping speed-up
+  - Job timeouts
+  - Batch API for calls nobody waits on
+  - Working prompt cache
+  - Lighter quick checks
+  - Shared face store
+  - Health additions
+  - Housekeeping
+  - Repo size
+
 ## Open items for the founder
 1. **Re-record avatar footage in landscape 16:9, mid-chest up** (the current avatar is portrait,
    so face shots show a narrow strip). Guide: `docs/recording_script.md`. Then update
