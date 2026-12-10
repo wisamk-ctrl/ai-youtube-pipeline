@@ -423,6 +423,8 @@ video:
   provider: heygen            # heygen | elevenlabs_did
   voice_provider: heygen      # automatic narration in the voice-first route: heygen | elevenlabs (pipeline/video/eleven_tts.py;
                               # HeyGen still makes the face clips from that audio). Switch once the new ElevenLabs voice is trained
+  voice_provider_ar: elevenlabs   # Arabic weeks (founder 2026-12-06, after the 2:50 J1 test on Avatar 6 Pro): the trained
+                                  # Jordanian voice, elevenlabs.voice_id on eleven_v4; English weeks use voice_provider
   # How [Pause] markers reach the speech engine:
   #   ssml     → <break time="0.8s"/> (ElevenLabs multilingual v2; HeyGen voices that support it)
   #   ellipsis → "..." (works everywhere, less precise)
@@ -490,7 +492,8 @@ video:
     background_color: "#0B1220"
 
   elevenlabs:
-    model_id: eleven_multilingual_v2   # supports Arabic
+    model_id: eleven_v4                # the model the Jordanian clone is fine-tuned on (founder 2026-12-06; was multilingual_v2)
+    voice_id: NW5vltLJuZAumbrfVOUh     # "Wissam – AI This Week" PVC; the ELEVENLABS_VOICE_ID secret holds the same id
     # Arabic names in English episodes (founder 2026-12-05): said by the trained voice in Arabic, spliced into the
     # HeyGen narration; everything else stays HeyGen. Names: config/arabic_names.yaml (pipeline/video/arabic_names.py).
     # Credit guard (founder 2026-12-06, after 73,000 credits went in one hour): voicing is by sentence, kept ones are
