@@ -2635,5 +2635,75 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-10-brk-ai-attacks-unemployment-systems-en#1",
+    "week": "2026-12-10-brk-ai-attacks-unemployment-systems-en",
+    "lang": "en",
+    "file": "2026-12-10-brk-ai-attacks-unemployment-systems-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-ai-attacks-unemployment-systems-en/2026-12-10-brk-ai-attacks-unemployment-systems-en-short-01.mp4",
+    "title": "AI Attacks Hit 17 US Job Systems",
+    "due": "2026-12-10T03:05:40Z",
+    "question": "Should Gulf governments block AI agents from public portals for now?",
+    "cover": "2026-12-10-brk-ai-attacks-unemployment-systems-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-ai-attacks-unemployment-systems-en/2026-12-10-brk-ai-attacks-unemployment-systems-en-short-01-cover.png",
+    "cover_jpg": "2026-12-10-brk-ai-attacks-unemployment-systems-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-ai-attacks-unemployment-systems-en/2026-12-10-brk-ai-attacks-unemployment-systems-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf governments block AI agents from public portals for now? Answer in the comments.\n\nAI Attacks Hit 17 US Job Systems\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Should Gulf governments block AI agents from public portals for now? Answer in the comments.\n\nAI Attacks Hit 17 US Job Systems\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Should Gulf governments block AI agents from public portals for now? Answer in the comments.\n\nAI Attacks Hit 17 US Job Systems\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Should Gulf governments block AI agents from public portals for now? Answer in the comments.\n\nAI Attacks Hit 17 US Job Systems\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "AI-driven attacks have hit at least 17 US states' unemployment systems, the Associated Press reports. At least 7 states took their portals offline, and an official cited spikes in claims from deceased people and unusual changes to claimants' banking details. Haywood Talcove of LexisNexis Risk Solutions Government says government agencies need to block AI agents for now. For Gulf governments running fast-growing digital public services, the question is how their portals would hold up against automated, AI-driven fraud.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T03:05:41Z",
+        "url": "https://youtube.com/shorts/KDU-yQaKImo",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf"
+        ],
+        "first_comment": "UgwIE9L2uv5we43Sm754AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T03:05:41Z",
+        "media_id": "17932923690183456",
+        "url": "https://www.instagram.com/reel/DgwJgnTSaTQ/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T03:05:41Z",
+        "video_id": "1002165262540754",
+        "url": "https://www.facebook.com/reel/1002165262540754",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T03:05:41Z",
+        "buffer_id": "6b1a173cc5322e54eee117b0",
+        "url": "https://tiktok.com/@aithisweek/video/7717506457469521159",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T03:05:41Z",
+        "post": "urn:li:ugcPost:7536627952881602560",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536627952881602560",
+        "cover": "set"
+      }
+    }
   }
 ]
