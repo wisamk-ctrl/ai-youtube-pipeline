@@ -12,15 +12,15 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- Jensen Huang's Pay Cut to $1 (1)
+- Jensen Huang's Pay Cut to $1 (2)
 - Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 - Anthropic's IPO Under Pressure (1)
 - Saudi Arabia's Bunyan Platform (0)
 
 Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Huang: 45 over 3 Shorts
 - Jensen: 45 over 3 Shorts
+- Huang: 45 over 3 Shorts
 - OpenAI: 25 over 10 Shorts
 - Microsoft: 18 over 3 Shorts
 - Google: 13 over 3 Shorts
