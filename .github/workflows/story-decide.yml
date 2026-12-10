@@ -69,7 +69,7 @@ jobs:
           git add data/ranking
           git diff --cached --quiet && exit 0
           git commit -q -m "ranking: $WEEK $KIND"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep $((i * 5)); done
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
           echo "::error::Could not push the decision"; exit 1
       - name: Write the script from the approved list
         if: steps.apply.outputs.kind == 'approve'

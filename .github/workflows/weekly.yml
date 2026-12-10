@@ -14,6 +14,10 @@
 #   YOUTUBE_API_KEY (Data API v3 key; the Atom feeds answer 404 to GitHub's datacenter IPs)
 
 name: weekly-roundup
+# The run's name carries its phase and week (2026-12-10): the runs API shows no inputs, and the final-4K chain must see
+# whether a newer render of the same week is waiting before it dispatches publish (scripts/queued_runs.py reads
+# "week=<week>"; keep that token and the "(test run)" mark).
+run-name: ${{ format('{0} week={1}{2}{3}', inputs.phase || 'script', inputs.week || 'scheduled', inputs.final4k && ' 4K' || '', inputs.test_run && ' (test run)' || '') }}
 
 on:
   schedule:
@@ -175,7 +179,8 @@ jobs:
           git add data/spend 2>/dev/null || true          # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0
           git commit -q -m "chore: radar state, coverage, youtube channel cache $(date -u +%F)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep $((i * 5)); done
+          # push_main.sh pushes to main; this push stays on the dispatched ref's own branch, as before.
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done
           echo "::warning::Could not push the radar state; it will be rebuilt next run."
       - name: Save the spend ledger (failed run)
         # A failed script run was paid too: its line in data/spend/ (pipeline/budget.py) still counts for the day.
@@ -186,7 +191,7 @@ jobs:
           git add data/spend 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "spend: script run $(date -u +%F) (failed)"
-          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          bash scripts/push_main.sh --autostash || echo "::warning::Could not save the spend ledger: today's caps will not count this run."
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           # Ingest-only runs have no script.md; name them apart so a render never picks one up.
@@ -304,9 +309,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
   alert:
-    # A red run with nobody watching is a missed Saturday. One open issue per job type (script /
-    # render), updated on each new failure and closed by the next green run of that job; a render
-    # failure is also posted on the week's review issue, where the founder is looking.
+    # A red run with nobody watching is a missed Saturday. One open issue per job, phase and week (the exact title,
+    # .github/scripts/run_failed.js), updated on each new failure of that run kind and closed by its next green run; a
+    # render failure is also posted on the week's review issue, or on "Breaking Shorts" for a breaking Short, where
+    # the founder is looking.
     needs: [script, render]
     if: always() && !inputs.test_run && (needs.script.result == 'failure' || needs.render.result == 'failure')
     runs-on: ubuntu-latest
@@ -329,12 +335,15 @@ jobs:
             const detail = (which === 'script' ? process.env.SCRIPT_ERROR : process.env.RENDER_ERROR) ||
               '_No error text was captured (the job failed before the pipeline ran); see the run log._';
             const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const prefix = `Run failed: ${which} job`;
-            const title = `${prefix} (${context.eventName}${phase ? `, phase=${phase}` : ''}${week ? `, ${week}` : ''})`;
+            // The exact title, week included (2026-12-09: a prefix match put the English breaking Short's failure on
+            // s1e07's issue #216). Another week's or phase's open alert is never touched.
+            const rf = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/run_failed.js`);
+            const title = rf.title({ which, event: context.eventName, phase, week });
             const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'run-failed', state: 'open', per_page: 100 });
-            const mine = open.data.find(i => i.title.startsWith(prefix));
+            const mine = rf.find(open.data, title);
             const body = clip(`The **${which}** job failed${phase ? ` (phase \`${phase}\`${week ? `, week ${week}` : ''})` : ''}: ${url}\n\n${detail}\n\n` +
-              `Re-run from the Actions tab once the cause is fixed; this issue closes itself when a later ${which} run succeeds.` +
+              `Re-run from the Actions tab once the cause is fixed; this issue closes itself when a later ${which} run ` +
+              (which === 'render' ? `of the same phase and week succeeds.` : `succeeds.`) +
               (which === 'render' && week ? ` Work done before the failure is in the \`partial-week-${week}\` artifact.` : ''));
             if (mine) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: mine.number, body });
             else await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, labels: ['run-failed'], body });
@@ -342,6 +351,19 @@ jobs:
               const reviews = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'script-review', state: 'open', per_page: 50 });
               const review = reviews.data.find(i => i.title.includes(`(${week})`));
               if (review) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: review.number, body });
+              // A breaking Short (or its Arabic twin) has no review issue: its founder-facing thread is the "Breaking
+              // Shorts" issue, found by its exact title as scripts/breaking_issue.py does (2026-12-10).
+              let breaking = false;
+              try {
+                await github.rest.repos.getContent({ owner: context.repo.owner, repo: context.repo.repo, path: `reviewed/${week}/breaking.yaml`, ref: context.sha });
+                breaking = true;
+              } catch (e) { if (e.status !== 404) core.warning(`breaking.yaml check: ${e.message}`); }
+              if (breaking) {
+                const all = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100 });
+                const thread = all.data.find(i => !i.pull_request && i.title === 'Breaking Shorts');
+                if (thread) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: thread.number, body });
+                else core.warning('No open "Breaking Shorts" issue: the failure is on its run-failed issue only.');
+              }
             }
 
   image:
@@ -632,9 +654,25 @@ jobs:
         run: gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="${{ inputs.week }}-en" -f chain=true
       - name: Chain — final 4K render → publish
         if: success() && inputs.final4k && !inputs.test_run && inputs.phase == 'assemble'
+        # 2026-12-06: GitHub keeps one pending run per week (the concurrency group), so dispatching publish cancelled the
+        # founder's corrected render (run 47643973683) that was waiting there. A newer render of the week, queued or
+        # running, holds the publish back: it would publish this older edit and cancel the newer one.
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="${{ inputs.week }}" -f publish_again=${{ inputs.publish_again }}
+          WEEK: ${{ inputs.week }}
+          PUBLISH_AGAIN: ${{ inputs.publish_again }}
+        run: |
+          if ! newer=$(python scripts/queued_runs.py "$WEEK" "$GITHUB_RUN_ID"); then
+            python scripts/review_issue.py note "$WEEK" "**Not published: \`$WEEK\`.** The 4K render finished, but GitHub could not say whether a newer render of this week is waiting, and publishing now could cancel it. Check the Actions tab, then reply \`publish\` again."
+            echo "::error::Could not list the weekly runs: publish not started"; exit 1
+          fi
+          if [ -n "$newer" ]; then
+            python scripts/review_issue.py note "$WEEK" "**Not published: a newer render of \`$WEEK\` is queued.** Publishing this 4K render now would cancel it (GitHub keeps one waiting run per week). Watch the newer one, then reply \`publish\` once it has finished:
+
+          $newer"
+            echo "::warning::A newer render of $WEEK is queued: publish not started ($newer)"; exit 0
+          fi
+          gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=publish -f week="$WEEK" -f publish_again="$PUBLISH_AGAIN"
       - name: Chain — rendered → preview and ask the founder to publish
         if: success() && inputs.chain && !inputs.final4k && !inputs.test_run && inputs.phase == 'assemble' && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) == ''
         env:
@@ -696,7 +734,7 @@ jobs:
           git add data/stock_used.json 2>/dev/null || true     # stock clips shown, never repeated in a later episode
           git diff --cached --quiet && exit 0
           git commit -q -m "release: ${{ inputs.week }} waits for its chapter pictures"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save data/releases.json to main: the uploaded episode is not queued, so nothing will make it public. Make it public in YouTube Studio at the slot, or add its line to data/releases.json by hand"; exit 1; }
       - name: Save the announce record (publish / announce)
         # Which channels already carry the episode: without it, a second run posts the episode again.
         if: always() && (inputs.phase == 'publish' || inputs.phase == 'announce')
@@ -706,8 +744,7 @@ jobs:
           git add data/announced.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "announce: ${{ inputs.week }}"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
-          echo "::error::Could not save data/announced.json: check LinkedIn and Facebook before running announce again."; exit 1
+          bash scripts/push_main.sh || { echo "::error::Could not save data/announced.json: check LinkedIn and Facebook before running announce again."; exit 1; }
       - name: Save the spend ledger
         # pipeline/budget.py writes one small file per run under data/spend/ (what this run spent on Claude and
         # HeyGen); the day's caps read them. Saved whether the run passed or failed: a failed run was paid too.
@@ -719,8 +756,7 @@ jobs:
           git add data/spend 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "spend: ${{ inputs.phase }} ${{ inputs.week }}"
-          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
-          echo "::warning::Could not save the spend ledger: today's caps will not count this run."
+          bash scripts/push_main.sh --autostash || echo "::warning::Could not save the spend ledger: today's caps will not count this run."
       - name: Keep the partial work (failed run)
         # A failed render/post must not lose what it made (an imported video, heard.json, clips).
         # Its own name: the "find the week's artifact" steps ask the API for the exact name
@@ -738,9 +774,16 @@ jobs:
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         with:
           script: |
+            // Only this phase and week's own alert (2026-12-09: the Arabic twin's green render closed the English
+            // Short's #216, and #183-187 and #196 were closed by other weeks' renders).
+            const rf = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/run_failed.js`);
+            const title = rf.title({ which: 'render', event: context.eventName, phase: process.env.PHASE, week: process.env.WEEK });
             const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'run-failed', state: 'open', per_page: 100 });
-            for (const i of open.data.filter(i => i.title.startsWith('Run failed: render job')))
-              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: 'closed', state_reason: 'completed' });
+            const mine = rf.find(open.data, title);
+            if (mine) await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: mine.number, state: 'closed', state_reason: 'completed' });
+        env:
+          WEEK: ${{ inputs.week }}
+          PHASE: ${{ inputs.phase }}
       - name: Upload the English week as its own artifact (translate)
         # The wildcard keeps the folder name in the artifact, so later phases with week <week>-en
         # download it back into output/<week>-en/.

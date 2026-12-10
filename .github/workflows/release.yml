@@ -49,4 +49,4 @@ jobs:
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add data/releases.json; git diff --cached --quiet && exit 0
           git commit -q -m "release: queue update ($(date -u +%FT%H:%MZ))"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save data/releases.json to main: the queue still shows what was just released"; exit 1; }

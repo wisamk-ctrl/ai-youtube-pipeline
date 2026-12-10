@@ -52,7 +52,7 @@ jobs:
           git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0
           git commit -q -m "inbox: $(date -u +%F)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save data/inbox.json to main: the next run reads the same mail again"; exit 1; }
 
   act:
     # Only the repository owner's own comment on an "Inbox:" issue can post replies. The repo is
@@ -84,4 +84,4 @@ jobs:
           git add data/inbox.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "inbox: replies ($(date -u +%F))"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save data/inbox.json to main: the next run acts on the same replies again"; exit 1; }

@@ -1308,3 +1308,29 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   the first week's ledger and `usage.json` files and lower them if they hold.
 - **Rule:** a check that may be skipped on an outage must still fail on "no money" (`reraise_billing`), and anything
   paid for must be saved where the next run reads it before the next paid call.
+
+## 2026-12-10: alerts on the wrong issue, a publish that cancelled a render, saves that failed green
+- **What happened:**
+  - 9 Dec: the English breaking Short's render failure was commented onto #216 (titled for s1e07): the alert took
+    the first open issue whose title *started* "Run failed: render job". The Arabic twin's green render then closed
+    #216, as every green render closed every render alert (#183-187, #196 likewise).
+  - 6 Dec: the final-4K chain dispatched its publish run while the founder's corrected render (run 47643973683) was
+    waiting for the week. GitHub keeps one pending run per concurrency group (`weekly-<week>`) and cancelled the
+    render 2 s later.
+  - The release-queue save looped `git pull --rebase && git push && break; sleep 5` and exited 0 after three failed
+    pushes: the episode was never queued, so it stayed private, on a green run. Twelve more saves had the same loop.
+    7 Dec news-watch 47914303130: a `git pull --rebase` that stopped on a conflict left its markers in
+    `data/breaking.json` for the next step.
+- **Fix:**
+  - Alerts go by the exact title, week and phase included (`.github/scripts/run_failed.js`); a green render closes
+    only its own phase and week's alert. A breaking Short's render failure is also posted on the "Breaking Shorts"
+    issue. `scripts/mac_alert_relay.py` still matches the "Run failed:" prefix.
+  - weekly.yml has a `run-name` ("<phase> week=<week>"); before dispatching publish the chain lists the week's
+    unfinished runs (`scripts/queued_runs.py`) and, if a newer render is there, says so on the review issue instead
+    of publishing. The founder replies `publish` once that render has finished.
+  - Every save to main is `bash scripts/push_main.sh || { echo "::error::…"; exit 1; }` (`::warning::` where a lost
+    save is harmless): three tries, `git rebase --abort` after a failed pull, exit 1 at the end.
+    `tests/test_weekly_alerts_and_saves.py` fails on a push loop that can end green and runs the script against
+    real conflicts.
+- **Rule:** a retry loop ends with an explicit failure, and anything matched across runs (issues, runs) is matched by
+  its full identity, the week included, never by a prefix.

@@ -105,7 +105,7 @@ def test_failures_carry_the_error_and_close_per_job_type():
         fail = [s for s in wf["jobs"][job]["steps"] if s.get("id") == "fail"][0]
         assert fail["if"] == "failure()" and "error.txt" in fail["run"] and "openssl rand" in fail["run"]
         close = [s for s in wf["jobs"][job]["steps"] if str(s.get("name", "")).startswith("Close run-failed")][0]
-        assert f"Run failed: {job} job" in close["with"]["script"]
+        assert f"Run failed: {job} job" in close["with"]["script"] or f"which: '{job}'" in close["with"]["script"]
     alert = wf["jobs"]["alert"]["steps"][-1]
     assert "needs.render.outputs.error" in alert["env"]["RENDER_ERROR"]
     assert "script-review" in alert["with"]["script"]           # render failures reach the review issue

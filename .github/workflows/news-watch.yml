@@ -48,7 +48,7 @@ jobs:
           git add data/news_watch.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "news watch: $(date -u +'%F %H:%M')"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save data/news_watch.json to main"; exit 1; }
       - name: Draft a breaking Short from the strongest new story (founder 2026-11-18)
         id: brk
         env:
@@ -69,7 +69,7 @@ jobs:
           git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           if [ -n "$AR" ]; then git add "reviewed/$AR"; fi
           git commit -q -m "breaking: $WEEK drafted${AR:+ (and $AR)}"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save the breaking draft to main: its render was not started"; exit 1; }
           gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="$WEEK"
           python scripts/breaking_issue.py drafted "$WEEK"
           if [ -n "$AR" ]; then
@@ -88,7 +88,7 @@ jobs:
           git add data/breaking.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "breaking: stories tried $(date -u +'%F %H:%M')"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save data/breaking.json to main: the next run may pay for the same stories again"; exit 1; }
       - name: Fail on a spend problem met after the draft
         # The English Short was saved and its render started above; its Arabic twin ran out of credit or budget.
         if: always()

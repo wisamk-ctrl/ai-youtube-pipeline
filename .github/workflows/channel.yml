@@ -68,4 +68,4 @@ jobs:
           git add data/integrity.json 2>/dev/null || true      # apart: a missing file would make git add skip them all
           git diff --cached --quiet && exit 0
           git commit -q -m "channel: weekly numbers ($(date -u +%F))"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save the channel numbers to main"; exit 1; }

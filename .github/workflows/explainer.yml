@@ -62,7 +62,7 @@ jobs:
           for w in $MADE; do git add "reviewed/$w"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "explainer: ${MADE:-none} drafted from $WEEK"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save the explainer drafts to main: their renders were not started"; exit 1; }
           for w in $MADE; do
             gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" --ref main -f phase=assemble -f week="$w"
             python scripts/breaking_issue.py drafted "$w"
