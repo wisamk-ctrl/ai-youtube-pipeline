@@ -53,4 +53,4 @@ jobs:
           git add "reviewed/${{ inputs.week }}/carousel.json" data/announced.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "carousel: ${{ inputs.action }} ${{ inputs.week }}"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save the carousel draft and data/announced.json to main: a second run would post the carousel again"; exit 1; }

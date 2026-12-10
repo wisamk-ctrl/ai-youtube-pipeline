@@ -60,7 +60,7 @@ jobs:
           git add data/spend 2>/dev/null || true      # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0
           git commit -q -m "explainers: scripts for review ($SERIES)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_main.sh || { echo "::error::Could not save the explainer scripts to main: nothing was saved for review"; exit 1; }
           [ "$SCORE_ONLY" = "true" ] && exit 0   # a re-score reports in the session, not as a new review issue
           {
             echo "**Explainer scripts ready to review** ($SERIES)"; echo
