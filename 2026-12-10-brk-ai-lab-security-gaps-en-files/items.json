@@ -1,0 +1,163 @@
+[
+  {
+    "source": "Crypto Briefing",
+    "source_type": "rss",
+    "title": "Officials warn AI labs like Anthropic and OpenAI keep frontier models in vulnerable offices",
+    "summary": "National security officials told Axios the most powerful AI systems are being built in loosely secured Bay Area buildings exposed to hacking and espionage. Thu 10 Dec 2026 · 05:50 EST · 2 min read The most powerful AI models in the world are being trained in buildings that would not look out of place in a suburban office park. That worries national security officials. Multiple officials told Axios that frontier AI models are being developed in ordinary, loosely secured offices that are highly vulnerable to hacking and espionage. The labs in question include Anthropic , OpenAI and Google . The National Security Agency stress-tests these models. It sometimes slows their release for security reasons. Protecting the training process itself is another matter. That job falls to the companies, which police themselves and secure their own work in their Bay Area offices. Security assessments have placed Anthropic and OpenAI’s frontier models at or below Rand Security Level 3. That level is considered inadequate to fend off attacks from nation-state actors. China is among the countries cited as a concern. Anthropic has been open about this. Its August risk report described advanced nation-state threats as “out of scope” for its current model protections. Daily. Free. Join 34,000+ readers across crypto, finance, and policy. We respect your privacy. Unsubscribe anytime. The company has acknowledged that sophisticated state attackers and zero-day exploits (flaws unknown to the defender) could threaten its key models. A separate issue complicates things. Unreleased models from Anthropic and OpenAI reportedly identified critical weaknesses in current encryption standards. In December 2026, the NSA responded with guidance urging a rapid shift to post-quantum cryptography, which is encryption designed to hold up against future, more powerful methods of attack. Both Anthropic and OpenAI have pledged to move their systems to post-quantum standards by mid-2027. The problem is structural. Washington considers frontier AI sensitive enough to warrant NSA red-teaming and delayed launches, yet the physical and digital security around those models is left largely to the companies. Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy .",
+    "url": "https://cryptobriefing.com/ai-labs-weak-security-espionage-officials/",
+    "published": "2026-12-10T10:50:56+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "5fbd0ee40e"
+  },
+  {
+    "source": "mashdigi.com",
+    "source_type": "rss",
+    "title": "Google Advances Dual-Track AI Agent Strategy: Personal AI Ultra Integrates Third-Party Tools, While Enterprise Gemini Agent Introduces Dedicated Sub-Agents",
+    "summary": "Google Advances Dual-Track AI Agent Strategy: Personal AI Ultra Integrates Third-Party Tools, While Enterprise Gemini Agent Introduces Dedicated Sub-Agents mashdigi.com",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5zZ3VuLWRJcXJGRHF0RUU1aE8xOXFhX0pnZmppUk1CeWZfNlVGUU9sRlRNTlR0VU9heDVlY1Vad0R6WmxtVHA1cURiM2tVN0g3cUZ3a3FpS3JZd0xwSzJVM3FFX1duc3Jndm9BRnNRUlhLdDBlQ3c?oc=5",
+    "published": "2026-12-10T08:16:09+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind"
+    ],
+    "id": "c708b5699e"
+  },
+  {
+    "source": "Tech Times",
+    "source_type": "rss",
+    "title": "Gemini Agent Rollout Gives AI Team Minis Work Email; Google's Posts Don't Say Who Can Email Them",
+    "summary": "Gemini Agent Rollout Gives AI Team Minis Work Email; Google's Posts Don't Say Who Can Email Them Tech Times",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNE9mcUhYZ2Z5Yms5OUE3eFJMaGR1TV93NUJ0Z3d2M0xQbUozVzc5ZGEyVjBqU21vTnhHYk4xVEpOd1kwV0FCQTNNd2E1MjkxQjZtSnhIWlNIRVR1eUpHY0d3YXBJTHVUTDd2VkJBeVNTSmNjTzlmLUFoaDdiR29KNWlIa2dyajBUSWwwdFRDT0RFRWI4WDVWUGZRbElCUlJvdUlrVno1M3dYSklNTUptUjh1QlpjQ1MxRU9NR0lYQ0pocDdIT1JyZWYxRnVzOUZlNWZFQlFPajI1T1J1bjR4T1d3?oc=5",
+    "published": "2026-12-10T06:25:08+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind"
+    ],
+    "id": "e80e5453c3"
+  },
+  {
+    "source": "Technology Org",
+    "source_type": "rss",
+    "title": "Google Rolls Out Gemini Agent Worldwide and Adds ‘Minis’, AI Coworkers With Their Own Email",
+    "summary": "Google Rolls Out Gemini Agent Worldwide and Adds ‘Minis’, AI Coworkers With Their Own Email Technology Org",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaUUyMmM1ZGlNZTJfc25DSTlBV045WTJMQWUxNXRSc0VXeTRFUDlGR04xNTZWckJhNmwwMEFXQ1h5WldMS2dYX1VmWnFEazM1Q3NhZnpCTkM3NGdacUliVk9FZjJKVU9pRVdKcVgxUkZReHJYWnMxLUU4VzZXMlllT2xud2FEUEpDVlBzSmtxVE5YR0lBQkFhSThyNmpOaUtpeGN5VA?oc=5",
+    "published": "2026-12-10T11:13:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Gemini Agent",
+      "Google DeepMind"
+    ],
+    "id": "7174599292"
+  },
+  {
+    "source": "Axios",
+    "source_type": "rss",
+    "title": "Exclusive: Google allows Gemini enterprise agent to tap OpenAI, Anthropic models",
+    "summary": "Exclusive: Google allows Gemini enterprise agent to tap OpenAI, Anthropic models Axios",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBRYms2MVV1dGdxMmNpV2dGa3lQZXlPSXVFV055WURTUjVJeXlUR3hIdEp1VktsQklpRjZWeFpBYUtjVkUyUFdwRDhkVVVXZzdJTDdFMWp5WGJIeElpMGEwaFo0cy1UNFE1T1lmazhtTVZ5RTBlOHFUSw?oc=5",
+    "published": "2026-12-09T14:26:53+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "c53112a1eb"
+  },
+  {
+    "source": "Analytics India Magazine",
+    "source_type": "rss",
+    "title": "Google Brings OpenAI and Anthropic’s Models to Gemini Agent",
+    "summary": "Google Brings OpenAI and Anthropic’s Models to Gemini Agent Analytics India Magazine",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY0d2akdCSzR3cEwtb3lkOHJwa2pGcnBFaVdCaUZ0LXV1QlYwTXNLZlZDWjlVUDU3RGFiMTNMZzFRYjg5Qk1RMGZRRkhxMG1UcG0zcGIxUk9YdDBaNE9jNzA5ZnhRLTV1Y0pEeXlQSWhnaThDYm91QU4tUDRXUUZLd0JaOWwwMTlCNk1WVTBYVHlSV09rclFjQmVkVVA?oc=5",
+    "published": "2026-12-10T06:02:30+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Gemini Agent",
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "45c5d74a71"
+  },
+  {
+    "source": "TestingCatalog AI News",
+    "source_type": "rss",
+    "title": "Google brings AI Ultra plans to third-party coding agents",
+    "summary": "Google brings AI Ultra plans to third-party coding agents TestingCatalog AI News",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUTlGdDR6SWZGYjlNd3o3ZmJTd0pEVlNlaWZua3E4QVhvb08wcTYwSUJGWUE0Ymh4bWwtMEJGck56LVB1Q28yZmF6SW5jeUFmUVFnLU5tVzdDV3g5NkdKOHpmMGZPTE00Rkl2Q1lvVWdGRTRyUV9BbWM1aVlPQjBZYk5JbjNDVS15UWp2cXdQYUhCZjA?oc=5",
+    "published": "2026-12-10T09:34:55+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "agents",
+    "region": "frameworks",
+    "entities": [
+      "OpenClaw"
+    ],
+    "id": "11597c49d5"
+  },
+  {
+    "source": "CNBC",
+    "source_type": "rss",
+    "title": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
+    "summary": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers CNBC",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB4dFAzRFhpVy0zLWVkTzhSTTZmQTlGMzNva196elhSRFdPX3piYjUxeGlLVDFkSkFhX0F4cFJvZno3YmczazgzWVMtWlN2dGpIM1pNVnI0djBZcTVrUFYzRVBRZWkxbXpmdTlRS2VPZ2lSVnBX?oc=5",
+    "published": "2026-12-09T14:30:02+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "aad9d5cd35"
+  }
+]
