@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-10-brk-ai-attacks-unemployment-systems-en, translated automatically 2026-12-10 02:58 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) هجمات بالذكاء الاصطناعي ضربت أنظمة البطالة بسبعتاش ولاية على الأقل، حسب أسوشيتد برس{AP}.
+  EN: AI attacks hit at least 17 states' jobless systems, AP reports.  ← Gulf Coast News and Weather (58175c399a)
+- (2) وسبع ولايات على الأقل سكّرت بوابات البطالة تبعتها.
+  EN: At least 7 states took their unemployment portals offline.  ← Gulf Coast News and Weather (58175c399a)
+- (3) مسؤول حكومي حكى لأسوشيتد برس إنّه الهجمات بلّشت يوم الجمعة.
+  EN: A government official told AP the attacks began Friday.  ← Gulf Coast News and Weather (58175c399a)
+- (4) وصار في قفزة بطلبات باسم ناس متوفّين، مع تغييرات غريبة بتفاصيل الحسابات البنكية.
+  EN: Claims spiked from deceased people, with unusual changes to banking details.  ← Gulf Coast News and Weather (58175c399a)
+- (5) هيوود تالكوف{Haywood Talcove} من ليكسس نيكسس ريسك سوليوشنز غفرنمنت{LexisNexis Risk Solutions Government} بيقول إنّه الهجمات ممكن تكون منتشرة أكتر.
+  EN: Haywood Talcove of LexisNexis Risk Solutions Government says attacks may be more widespread.  ← Gulf Coast News and Weather (58175c399a)
+- (6) وبيقول إنّه المفروض الجهات تمنع الوكلاء الأذكياء بالوقت الحالي.
+  EN: He says agencies should block AI agents for now.  ← Gulf Coast News and Weather (58175c399a)
+- (7) طيب، برأيكم، المفروض حكومات الخليج تمنع الوكلاء الأذكياء من بواباتها العامة بالوقت الحالي؟
+  EN: Should Gulf governments block AI agents from public portals for now?  ← regional line, no facts
