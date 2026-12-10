@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-10 13:00 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) OpenAI and Anthropic models sit in vulnerable offices, officials warn.  ← Crypto Briefing (5fbd0ee40e)
+- (2) Officials told Axios the Bay Area buildings are loosely secured.  ← Crypto Briefing (5fbd0ee40e)
+- (3) Google is among the labs exposed to hacking and espionage.  ← Crypto Briefing (5fbd0ee40e)
+- (4) Assessments put both labs' models at or below Rand Security Level 3.  ← Crypto Briefing (5fbd0ee40e)
+- (5) That level is considered inadequate against nation-state attackers.  ← Crypto Briefing (5fbd0ee40e)
+- (6) Anthropic's August risk report called nation-state threats out of scope.  ← Crypto Briefing (5fbd0ee40e)
+- (7) Both labs pledge post-quantum encryption by mid-2027.  ← Crypto Briefing (5fbd0ee40e)
+- (8) Would your company trust an AI lab with its data now?  ← regional line, no facts

@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-10-brk-ai-lab-security-gaps-en, translated automatically 2026-12-10 13:00 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) مسؤولين بيحذّروا: موديلات أوبن إيه آي{OpenAI} وأنثروبيك{Anthropic} قاعدة بمكاتب مش محمية منيح.
+  EN: OpenAI and Anthropic models sit in vulnerable offices, officials warn.  ← Crypto Briefing (5fbd0ee40e)
+- (2) المسؤولين حكوا لأكسيوس{Axios} إنّه المباني بمنطقة باي إيريا{Bay Area} حمايتها ضعيفة.
+  EN: Officials told Axios the Bay Area buildings are loosely secured.  ← Crypto Briefing (5fbd0ee40e)
+- (3) وجوجل{Google} كمان من المختبرات المعرّضة للاختراق والتجسس.
+  EN: Google is among the labs exposed to hacking and espionage.  ← Crypto Briefing (5fbd0ee40e)
+- (4) التقييمات بتحط موديلات المختبرين عند أو تحت مستوى أمان راند{Rand} رقم تلاتة.
+  EN: Assessments put both labs' models at or below Rand Security Level 3.  ← Crypto Briefing (5fbd0ee40e)
+- (5) وهاد المستوى بيعتبروه مش كافي قدّام هجمات من دول.
+  EN: That level is considered inadequate against nation-state attackers.  ← Crypto Briefing (5fbd0ee40e)
+- (6) تقرير المخاطر تبع أنثروبيك بشهر آب اعتبر تهديدات الدول برّا نطاقه.
+  EN: Anthropic's August risk report called nation-state threats out of scope.  ← Crypto Briefing (5fbd0ee40e)
+- (7) المختبرين بيتعهّدوا بتشفير مقاوم للحوسبة الكمومية لحدّ نُص سنة 2027.
+  EN: Both labs pledge post-quantum encryption by mid-2027.  ← Crypto Briefing (5fbd0ee40e)
+- (8) طيب، شركتك بتثق هلّأ بمختبر ذكاء اصطناعي على بياناتها؟
+  EN: Would your company trust an AI lab with its data now?  ← regional line, no facts
