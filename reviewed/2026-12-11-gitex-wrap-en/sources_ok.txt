@@ -1,0 +1,8 @@
+GITEX wrap-up 2026-12-11, drafted 2026-12-10. Every line traces to items.json:
+- Opening, show size, venue, robotics park, $7 trillion: item 1 (official GITEX / Dubai Media Office release, read in full).
+- Mira Lab: item 2 (Middle East AI News citing WAM, read in full).
+- Alibaba Cloud x Emaar: item 3 (search-result summaries only; full text blocked from this session). FOUNDER CHECK.
+- Summit framing ("who controls the AI economy", power, compute, trust): item 4 and item 1.
+- "The plan we covered last week" (50 per cent in two years): W49-en items.json (WAM, 27 Nov) and item 2.
+- Founder's view: drafted for the founder to rewrite or approve; it is their opinion, not a sourced claim.
+Not used (could not verify): Abu Dhabi TAMM GovIQ / 5m users; Dubai DET agentic services; Huawei product details.

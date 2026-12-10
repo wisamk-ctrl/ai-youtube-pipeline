@@ -1,0 +1,126 @@
+[Section: Opening]
+
+[Face]
+Six thousand exhibitors, a hundred and eighty countries, and one question: who controls the AI economy?
+
+[Visual: number 6,000+ | exhibitors at GITEX GLOBAL 2026]
+GITEX GLOBAL 2026 closes today in Dubai.
+
+[Visual: title GITEX GLOBAL 2026: the wrap-up]
+Here are the three announcements from this week that matter most for the region.
+
+[Pause]
+
+[Face]
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
+
+[Pause 2s]
+
+[Section: A Bigger GITEX, in a New Home]
+
+[Visual: stock exhibition hall crowd, technology show]
+First, the show itself.
+
+[Visual: title Dubai Media Office, 8 December]
+According to the Government of Dubai Media Office, Sheikh Ahmed bin Mohammed bin Rashid Al Maktoum, Second Deputy Ruler of Dubai, opened the 46th edition on Tuesday.
+
+[Visual: title Dubai Exhibition Centre, Expo City Dubai]
+For the first time, it moved to Dubai Exhibition Centre in Expo City Dubai.
+
+[Visual: number 46 | fully booked exhibition halls]
+Together with the startup event Expand North Star, it brought more than six thousand exhibitors and over ten thousand technology brands into forty-six fully booked halls,
+
+[Visual: number 180+ | countries taking part]
+with participants from more than a hundred and eighty countries.
+
+[Visual: number 400+ | government entities exhibiting]
+More than four hundred government entities took part.
+
+[Visual: title New this year: robotics, mobility and data centres]
+The organiser added new shows for robotics and mobility, and for data centres.
+
+[Visual: stock humanoid robot demonstration]
+An outdoor park showed humanoid robots from Unitree,
+
+[Visual: stock electric air taxi]
+and Joby Aviation's all-electric air taxis, which the organiser says are set to launch services in Dubai soon.
+
+[Visual: number $7 trillion | AI infrastructure investment the organiser says is needed]
+The data centre show was built around an estimate, from the organiser, that seven trillion dollars of infrastructure investment is needed for AI to keep growing.
+
+Why it matters: the questions at GITEX have moved from apps to power, chips and data centres. That is where the Gulf is spending.
+
+[Pause]
+
+[Section: Mira Lab: Testing Government Agents in Public]
+
+[Visual: title UAE Government: Mira Lab]
+The second story is the one I would watch most closely.
+
+[Visual: title WAM via Middle East AI News, 9 December]
+The UAE Government launched Mira Lab at GITEX, according to Middle East AI News, citing WAM.
+
+Mira is the government's new AI assistant. Visitors could try services from
+
+[Visual: number 27 | federal entities showing agent-run services]
+twenty-seven federal entities, run by AI agents.
+
+[Visual: title passports · Emirates ID · residence permits · traffic fines]
+Examples include renewing a passport, an Emirates ID or a residence permit, and paying traffic fines.
+
+Visitors rated each service on how easy it was to use, how clear the steps were, and how fast it was.
+
+[Visual: number March 2027 | first phase of Mira goes live]
+The first phase goes live in March 2027,
+
+[Visual: number end of 2027 | all government services due on Mira]
+and all government services are due on Mira by the end of 2027.
+
+[Visual: number 50 per cent | of government services and operations on agentic AI, within two years]
+It is part of the plan we covered last week: half of government services and operations on agentic AI within two years.
+
+Why it matters: most governments test AI behind closed doors. The UAE put its agents in front of the public, at the busiest tech event in the region.
+
+[Pause]
+
+[Section: Alibaba Cloud and Emaar]
+
+[Visual: title Alibaba Cloud × Emaar Properties]
+The third story is a big deal between a Chinese cloud company and a Dubai developer.
+
+[Visual: title WAM, 7 December: multi-year collaboration]
+According to WAM and the companies' own announcement, Alibaba Cloud and Emaar Properties signed a multi-year collaboration at GITEX.
+
+Emaar will use Alibaba Cloud to host internal systems and modernise its enterprise applications.
+
+[Visual: title AI agent tools for selected Emaar employees]
+Selected employees will get Alibaba's agentic AI tools, for daily workflows and for writing software.
+
+[Visual: title DingTalk · Alibaba Mail · Quick BI]
+Emaar will also adopt Alibaba's workplace tools: DingTalk, Alibaba Mail and the Quick BI analytics platform.
+
+[Visual: title Feifei Li, Alibaba Cloud CTO · Mohamed Alabbar, Emaar founder]
+Feifei Li, Alibaba Cloud's chief technology officer, announced it with Emaar's founder, Mohamed Alabbar, at the GITEX Summit.
+
+Neither company disclosed financial terms.
+
+Why it matters: one of the region's best-known companies is choosing a Chinese AI stack for its daily work. In the Gulf, Chinese cloud now competes head to head with the American providers.
+
+[Pause]
+
+[Section: My View]
+
+[Face]
+Before we wrap up, a short personal view.
+
+What stood out to me this week was not a single product. It was the shift from showing AI to running it: in government services, in a developer's daily work, in data centres. The big promises have dates now, March 2027 and the end of 2027, and that is the part worth watching in 2027.
+
+[Pause]
+
+[Section: Closing]
+
+[Visual: title The full week in AI: Sunday 17:00 Gulf]
+That is GITEX 2026. Our full weekly episode is out on Sunday.
+
+[Face]
+Subscribe to the channel and tell us in the comments: which GITEX announcement matters most to you? Thanks for watching.
