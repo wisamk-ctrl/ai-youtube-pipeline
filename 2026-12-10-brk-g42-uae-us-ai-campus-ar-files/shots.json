@@ -1,0 +1,84 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "G42 headquarters",
+  "start": 0.0,
+  "end": 5.53,
+  "seconds": 5.53,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "7f25ccd6de9c4d62737c0cbe.mp4",
+  "line": "جي فورتي تو (G42) وصلت لمحطة كبيرة بمجمّع الذكاء الاصطناعي الإماراتي الأمريكي"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khazna Data Centers headquarters",
+  "start": 5.53,
+  "end": 10.56,
+  "seconds": 5.03,
+  "notes": [
+   "no checked photo; our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "eb3c60bc440ed7573660d6de.mp4",
+  "line": "خزنة داتا سنترز (Khazna Data Centers) خلّصت أول ميتين ميغاواط من قدرة الحوسبة"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 10.56,
+  "end": 14.16,
+  "seconds": 3.6,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "وهلّأ في مبنيين داتا سنتر هناك داخلين مرحلة"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction blueprint, digital animation",
+  "start": 14.16,
+  "end": 20.56,
+  "seconds": 6.4,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "التجهيز للتشغيل وتريد أرابيا (TradeArabia) بتوصفها إنها محطة بناء كبيرة لجي فورتي تو"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 ميغاواط | أول قدرة حوسبة في المجمّع",
+  "start": 20.56,
+  "end": 27.32,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "d38961314331c503a9604d5d.mp4",
+  "line": "يعني ميتين ميغاواط من قوة الحوسبة للذكاء الاصطناعي مبنية وماشية باتجاه التشغيل"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 27.32,
+  "end": 32.68,
+  "seconds": 5.36,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "شو رأيكم، الخليج رح يصير من أهم الأماكن لقوة الحوسبة للذكاء الاصطناعي؟"
+ }
+]
