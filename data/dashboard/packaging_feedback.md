@@ -12,7 +12,7 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- Jensen Huang's Pay Cut to $1 (2)
+- G42 Completes First 200MW Phase (3)
 - Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 - Anthropic's IPO Under Pressure (1)
@@ -24,7 +24,7 @@ Names in the title (in 3+ Shorts), by median views against 18 overall:
 - OpenAI: 25 over 10 Shorts
 - Microsoft: 18 over 3 Shorts
 - Google: 13 over 3 Shorts
-- Anthropic: 5 over 6 Shorts
+- Anthropic: 7 over 6 Shorts
 
 Watched furthest (average share viewed):
 - Six US Outages in Six Days (122%)
@@ -33,11 +33,11 @@ Watched furthest (average share viewed):
 
 ## Episodes (4 with retention data)
 
-- Microsoft's Multi-Day Outage and Anthropic's Record IPO: 364 views, 16% viewed on average, +37 subscribers
+- Microsoft's Multi-Day Outage and Anthropic's Record IPO: 364 views, 17% viewed on average, +37 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 51 views, 21% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 53 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 9% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 224 of 1903 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 229 of 1930 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
