@@ -2846,5 +2846,76 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-10-brk-ai-lab-security-gaps-en#1",
+    "week": "2026-12-10-brk-ai-lab-security-gaps-en",
+    "lang": "en",
+    "file": "2026-12-10-brk-ai-lab-security-gaps-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-ai-lab-security-gaps-en/2026-12-10-brk-ai-lab-security-gaps-en-short-01.mp4",
+    "title": "OpenAI, Anthropic Labs Exposed",
+    "due": "2026-12-10T13:07:39Z",
+    "question": "Would your company trust an AI lab with its data now?",
+    "cover": "2026-12-10-brk-ai-lab-security-gaps-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-ai-lab-security-gaps-en/2026-12-10-brk-ai-lab-security-gaps-en-short-01-cover.png",
+    "cover_jpg": "2026-12-10-brk-ai-lab-security-gaps-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-10-brk-ai-lab-security-gaps-en/2026-12-10-brk-ai-lab-security-gaps-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your company trust an AI lab with its data now? Answer in the comments.\n\nOpenAI, Anthropic Labs Exposed\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Would your company trust an AI lab with its data now? Answer in the comments.\n\nOpenAI, Anthropic Labs Exposed\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Would your company trust an AI lab with its data now? Answer in the comments.\n\nOpenAI, Anthropic Labs Exposed\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Would your company trust an AI lab with its data now? Answer in the comments.\n\nOpenAI, Anthropic Labs Exposed\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "The world's most powerful AI models are being built in loosely secured offices, officials warn. National security officials told Axios that frontier models from labs including Anthropic, OpenAI and Google are developed in Bay Area buildings vulnerable to hacking and espionage, with Anthropic and OpenAI models assessed at or below Rand Security Level 3. Both labs have pledged to move their systems to post-quantum standards by mid-2027. For Gulf organisations building on frontier AI, how these labs protect their models is now a question worth asking every provider.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T13:07:40Z",
+        "url": "https://youtube.com/shorts/l6559kohdLc",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgyBZSwHdkdzi72OPAF4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T13:07:40Z",
+        "media_id": "18137339509665669",
+        "url": "https://www.instagram.com/reel/DgxOZ-Rg1rS/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T13:07:40Z",
+        "video_id": "2361693827978187",
+        "url": "https://www.facebook.com/reel/2361693827978187",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T13:07:40Z",
+        "buffer_id": "6b1aa468b9e57da2b21a6300",
+        "url": "https://tiktok.com/@aithisweek/video/7717661745921133842",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-10T13:07:40Z",
+        "post": "urn:li:ugcPost:7536779531836227585",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536779531836227585",
+        "cover": "set"
+      }
+    }
   }
 ]
