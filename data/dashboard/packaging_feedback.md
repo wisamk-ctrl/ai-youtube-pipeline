@@ -12,7 +12,7 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- AI Attacks Hit 17 US Job Systems (4)
+- OpenAI, Google Back NSA Warning (5)
 - Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 - Anthropic's IPO Under Pressure (1)
@@ -36,7 +36,7 @@ Watched furthest (average share viewed):
 - Microsoft's Multi-Day Outage and Anthropic's Record IPO: 364 views, 16% viewed on average, +37 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 27% viewed on average, +0 subscribers
 - NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 25% viewed on average, +3 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 48 views, 21% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 50 views, 21% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 9% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
