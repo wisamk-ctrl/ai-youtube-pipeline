@@ -12,7 +12,7 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- OpenAI, Google Back NSA Warning (5)
+- G42 Completes First 200MW Phase (1)
 - Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 - Anthropic's IPO Under Pressure (1)
@@ -21,7 +21,7 @@ Drew the least:
 Names in the title (in 3+ Shorts), by median views against 17 overall:
 - Jensen: 45 over 3 Shorts
 - Huang: 45 over 3 Shorts
-- OpenAI: 25 over 10 Shorts
+- OpenAI: 25 over 9 Shorts
 - Microsoft: 18 over 3 Shorts
 - Google: 13 over 3 Shorts
 - Anthropic: 6 over 5 Shorts
@@ -31,11 +31,10 @@ Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
 - OpenAI Revenue Growth Stalls (89%)
 
-## Episodes (5 with retention data)
+## Episodes (4 with retention data)
 
 - Microsoft's Multi-Day Outage and Anthropic's Record IPO: 364 views, 16% viewed on average, +37 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 27% viewed on average, +0 subscribers
-- NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 25% viewed on average, +3 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 50 views, 21% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 9% viewed on average, +1 subscribers
 
