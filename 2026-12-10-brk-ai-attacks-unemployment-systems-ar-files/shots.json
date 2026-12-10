@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "17 | أنظمة بطالة في ولايات تعرّضت للهجوم",
+  "start": 0.0,
+  "end": 7.0,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "a5e962cd28706925ee026aff.mp4",
+  "line": "هجمات بالذكاء الاصطناعي ضربت أنظمة البطالة بسبعتاش ولاية على الأقل، حسب أسوشيتد برس (AP)"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "7 | ولايات أوقفت بواباتها",
+  "start": 7.0,
+  "end": 11.28,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "6acc30c23c720206a98523c7.mp4",
+  "line": "وسبع ولايات على الأقل سكّرت بوابات البطالة تبعتها"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 11.28,
+  "end": 16.2,
+  "seconds": 4.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "مسؤول حكومي حكى لأسوشيتد برس إنّه الهجمات بلّشت يوم الجمعة"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "card in a glass vault, gold tokens leaving",
+  "start": 16.2,
+  "end": 22.64,
+  "seconds": 6.44,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "وصار في قفزة بطلبات باسم ناس متوفّين، مع تغييرات غريبة بتفاصيل الحسابات البنكية"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Haywood Talcove | هيوود تالكوف, الرئيس التنفيذي لليكسس نيكسس ريسك سوليوشنز غفرنمنت",
+  "start": 22.64,
+  "end": 29.8,
+  "seconds": 7.16,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "50f047c69a85ffcd63698998.mp4",
+  "line": "هيوود تالكوف (Haywood Talcove) من ليكسس نيكسس ريسك سوليوشنز غفرنمنت (LexisNexis Risk Solutions Government) بيقول إنّه الهجمات ممكن تكون منتشرة أكتر"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 29.8,
+  "end": 34.8,
+  "seconds": 5.0,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "وبيقول إنّه المفروض الجهات تمنع الوكلاء الأذكياء بالوقت الحالي"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 34.8,
+  "end": 41.6,
+  "seconds": 6.8,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، برأيكم، المفروض حكومات الخليج تمنع الوكلاء الأذكياء من بواباتها العامة بالوقت الحالي؟"
+ }
+]

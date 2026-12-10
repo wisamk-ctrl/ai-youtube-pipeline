@@ -1,0 +1,19 @@
+[
+  {
+    "source": "Gulf Coast News and Weather",
+    "source_type": "rss",
+    "title": "Cyberattacks hit at least 17 states’ unemployment systems, 7 take portals offline, reports say",
+    "summary": "Artificial intelligence attacks hit at least 17 states’ unemployment systems over the last six days, causing at least seven to take their portals offline, a government official told The Associated Press on Wednesday. The official in an affected state who was not authorized to speak publicly about the situation said the U.S. Labor Department was told in a meeting with states on Wednesday about the attacks, which began Friday. Related video above | How safe is your banking information against advanced AI? The official said there have been spikes in unemployment insurance claims from deceased people and an unusual number of changes to claimants’ email and banking information. The actions varied by state. At one point Wednesday evening, the AP found that sites were offline in at least nine states. It’s not clear that all of them were related to attacks. The states were Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin. Some of the states had notices directing people with unemployment claims to call while the sites were down. The Labor Department did not immediately respond to questions from the AP. Haywood Talcove, the CEO at LexisNexis Risk Solutions Government, said he believes that the attacks could soon be — or even are already — more widespread, and that government agencies need to block AI agents for now before problems get worse. He’s particularly worried about the impact on state revenue departments as bad actors — possibly overseas — use AI programs to try to steal from governments. “Now we have a situation for the first time that’s generally public where infrastructure is being attacked, and it is going to cost taxpayers and those in need a lot of money,\" Talcove said. The outages follow several high-profile cyberattacks that appeared to involve artificial intelligence tools, which have grown dramatically in capability. In a span of several days last month, word emerged of cyberattacks on the Canadian government , Britain’s pensions department and an unclassified CIA system . The ability of new, powerful AI models to detect vulnerabilities has set off a scramble to patch software before organizations can be hacked. Updates pushed onto sometimes brittle software, in turn, can lead to a different set of glitches . The Washington Post also reported Wednesday that unemployment sites in multiple states were affected by cyberattacks.",
+    "url": "https://www.gulfcoastnewsnow.com/article/cyberattacks-hit-state-unemployment-portals/74657817",
+    "published": "2026-12-10T01:33:10+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "58175c399a"
+  }
+]
