@@ -1,4 +1,4 @@
-# What this channel's own numbers say about packaging (2026-12-09)
+# What this channel's own numbers say about packaging (2026-12-10)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
@@ -7,12 +7,12 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 Drew the most:
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
-- OpenAI Revenue Growth Stalls (67)
 - GITEX 2026: What to Watch (63)
+- OpenAI Revenue Growth Stalls (62)
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- Microsoft Tops 2026 Outage List (2)
+- OpenAI, Google Back NSA Warning (5)
 - Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 - Anthropic's IPO Under Pressure (1)
@@ -37,8 +37,8 @@ Watched furthest (average share viewed):
 - ADNOC and G42 Sign OpenAI Deal, GPT-6 Cyber, NVIDIA Vera CPU: 113 views, 27% viewed on average, +10 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 26% viewed on average, +0 subscribers
 - NVIDIA Loses Its CEO, Microsoft 365 Goes Dark, Anthropic's IPO Wobbles: 67 views, 25% viewed on average, +3 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 43 views, 9% viewed on average, +1 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 43 views, 21% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 48 views, 21% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 9% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
