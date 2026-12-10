@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-10 08:59 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Nvidia has cut CEO Jensen Huang's salary to $1.  ← The National (43fa39ce5e), NPR (95dc205531)
+- (2) His 2025 base pay was $1.5 million, SEC records show.  ← The National (43fa39ce5e)
+- (3) Gulf News reports he forfeits $189 million in stock awards.  ← Gulf News (cade51adda)
+- (4) No cash incentives either, through fiscal year 2028.  ← The National (43fa39ce5e)
+- (5) He resigned November 12 after admitting an affair, The National reports.  ← The National (43fa39ce5e), NPR (95dc205531)
+- (6) Trump and Vance lobbied Nvidia's board to bring him back.  ← The National (43fa39ce5e)
+- (7) Lawmakers are questioning him over alleged export law breaches.  ← The National (43fa39ce5e), Asharq Al-Awsat English (9d6a8c9ce6)
+- (8) Will Gulf firms keep trusting Nvidia for AI chips?  ← regional line, no facts
