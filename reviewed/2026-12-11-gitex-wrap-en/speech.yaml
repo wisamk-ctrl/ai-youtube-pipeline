@@ -1,8 +1,7 @@
-# GITEX wrap-up (founder 2026-12-08): the same clean English voice and excited tone as W49-en; the founder's
-# view in the serious tone, as in W49.
+# GITEX wrap-up (founder 2026-12-11: the first cut sounded too happy and the name intro too exaggerated).
+# Variant A: the news and the name intro in the clone's plain voice, the founder's view serious, a warm sign-off.
 voice_id: 25dd1b60a483415185d86ecc1465a8ff
-tag: excited
-tag_span: 110
+last_tag: warm
 tones:
 - tag: serious
   from: Before we wrap up, a short personal view.

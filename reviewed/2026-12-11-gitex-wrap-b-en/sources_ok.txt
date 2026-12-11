@@ -1,0 +1,11 @@
+GITEX wrap-up 2026-12-11, drafted 2026-12-10. Every spoken fact traces to items.json:
+- Opening, show size, venue, robotics park, $7 trillion: item 1 (official GITEX / Dubai Media Office release, read in full).
+- Mira Lab: item 2 (Middle East AI News citing WAM, read in full).
+- Alibaba Cloud x Emaar: item 3 (search-result summaries only). FOUNDER CHECK.
+- Abu Dhabi TAMM / GovIQ (5 million users, eligibility and what-if, proactive, AI-native by 2027, 80+ projects): item 5. Several outlets agree (Gulf News, Economy Middle East, TradeArabia, The National headline "Tamm 5.0"). FOUNDER CHECKED 2026-12-11: "looks legit".
+- Dubai DET agentic government (AI search bar, Doing Business AI Advisor, business directory; DG quote; 50+ entities pavilion): item 6 (Zawya press release and MENAFN summaries). FOUNDER CHECKED 2026-12-11: Zawya is a trusted regional source.
+- Summit debate (Marcus: unsustainable valuations, no AGI by 2027, FDA-style regulator, four requirements; Osborne: governments set the rules): item 7. Opinions as reported by the press, attributed in the script. One outlet's "90% of AI investors see no returns" appeared nowhere else and is NOT used. FOUNDER CHECK.
+- Quick hits Fateen and Manaa: item 8 (Abu Dhabi Media Office summary). FOUNDER CHECK.
+- "The plan we covered last week" (50 per cent in two years): W49-en items.json (WAM, 27 Nov) and item 2.
+- Founder's view: drafted for the founder to rewrite or approve; it is their opinion, not a sourced claim.
+Not used (could not verify beyond one source, or only pre-event plans): etisalat AI factory on Nvidia chips (one low-quality outlet); e& and Intel ISAC partnership (one summary); Huawei product launches (only pre-event plans found).
