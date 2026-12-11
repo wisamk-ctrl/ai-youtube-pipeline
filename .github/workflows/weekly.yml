@@ -622,7 +622,9 @@ jobs:
           VURL=(); [ -n "$VIDEO_URL" ] && VURL=(--video-url "$VIDEO_URL")
           python run_pipeline.py ${{ inputs.phase }} --week ${{ inputs.week }} $SHORTS "${VURL[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
-        if: ${{ success() && !contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
+        # A publish of the Mac's render (local_video) uploads the whole week: its 4K final exists only in this run's
+        # output/, and announce posts the video it finds in the week's artifact (2026-12-11).
+        if: ${{ success() && (!contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) || inputs.local_video != '') }}
         with:
           name: ${{ inputs.test_run && 'test-' || '' }}week-${{ inputs.week }}
           path: output/
@@ -631,11 +633,11 @@ jobs:
       - name: The small files only (voicelisten, publish, announce)
         # 2026-12-11: these phases change text files only (voice.yaml, youtube.json, newsletter.md, description.txt...),
         # so the whole output/ (W48-en: 5.5 GB) is not uploaded again: the next run lays these over the week's artifact.
-        if: ${{ success() && contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
+        if: ${{ success() && contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) && inputs.local_video == '' }}
         run: python scripts/week_files.py stage output light-out
       - name: Upload the week's small files (light-week)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
-        if: ${{ success() && contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
+        if: ${{ success() && contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) && inputs.local_video == '' }}
         with:
           name: ${{ inputs.test_run && 'test-' || '' }}light-week-${{ inputs.week }}
           path: light-out/

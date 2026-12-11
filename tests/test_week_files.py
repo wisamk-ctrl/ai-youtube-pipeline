@@ -255,14 +255,16 @@ def _truth(expr: str, ctx: dict) -> bool:
     return ok if status else ok and env["success"]()
 
 
-def _render_steps(phase: str, pick_ok: bool = True, light_newer: bool = False, image: bool = True) -> list[str]:
+def _render_steps(phase: str, pick_ok: bool = True, light_newer: bool = False, image: bool = True,
+                  local_video: str = "") -> list[str]:
     """The names (or uses) of the render job's steps that run for `phase` on a green run."""
     job = _weekly()["jobs"]["render"]
     steps, ran = NS(), []
     art = {"name": f"week-W", "run_id": "1", "artifact_id": "9",
            **({"light_name": "light-week-W", "light_run_id": "2"} if light_newer else {})}
     steps.art = NS(outputs=NS(**art), outcome="success")
-    ctx = {"inputs": NS(phase=phase, week="W", test_run=False, final4k=False, chain=False, draft=False, image=image),
+    ctx = {"inputs": NS(phase=phase, week="W", test_run=False, final4k=False, chain=False, draft=False, image=image,
+                            local_video=local_video),
            "github": NS(event_name="workflow_dispatch"), "needs": NS(image=NS(outputs=NS(ref="ghcr.io/x" if image else ""))),
            "steps": steps, "env": NS()}
     for s in job["steps"]:
@@ -305,6 +307,20 @@ def test_publish_and_announce_download_the_week_but_upload_only_its_small_files(
     assert "Download the week's artifact" in ran and "Only the week's small files (voicelisten)" not in ran
     assert "Cache the Whisper model" not in ran and "Restore stock clips and photos" not in ran
     assert _uploads(phase) == ["${{ inputs.test_run && 'test-' || '' }}light-week-${{ inputs.week }}"]
+
+
+def test_a_publish_of_the_macs_render_uploads_the_whole_week_and_no_light_files():
+    """2026-12-11: the Mac's 4K final is fetched into output/ by the publish run itself. Uploaded only as light-week
+    (text files), the later announce run read GitHub's older render (in the draft-first flow, the 1280x720 draft)
+    and would have posted that to LinkedIn and Facebook."""
+    ran = _render_steps("publish", local_video="final.mp4")
+    assert "Fetch the Mac's render (publish with local_video)" in ran
+    assert "Find the run that holds the week's artifact" not in ran
+    assert _uploads("publish", local_video="final.mp4") == ["${{ inputs.test_run && 'test-' || '' }}week-${{ inputs.week }}"]
+    assert "The small files only (voicelisten, publish, announce)" not in ran
+    # GitHub's own publish (no local_video) is unchanged: the small files only
+    assert _uploads("publish") == ["${{ inputs.test_run && 'test-' || '' }}light-week-${{ inputs.week }}"]
+    assert "Fetch the Mac's render (publish with local_video)" not in _render_steps("publish")
 
 
 @pytest.mark.parametrize("phase", [p for p in PHASES if p not in LIGHT])
