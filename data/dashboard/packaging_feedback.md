@@ -34,9 +34,9 @@ Watched furthest (average share viewed):
 ## Episodes (3 with retention data)
 
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 90 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 56 views, 20% viewed on average, +1 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 9% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 56 views, 19% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 8% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 229 of 1930 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 242 of 1977 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
