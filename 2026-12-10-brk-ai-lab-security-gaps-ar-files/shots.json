@@ -5,23 +5,24 @@
   "kind": "photo",
   "payload": "OpenAI headquarters",
   "start": 0.0,
-  "end": 5.88,
-  "seconds": 5.88,
+  "end": 7.32,
+  "seconds": 7.32,
   "notes": [
    "no checked photo; house network animation"
   ],
   "asset": "fdfb2c27d43f588fc51806c1.mp4",
-  "line": "مسؤولين بيحذّروا: موديلات أوبن إيه آي (OpenAI) وأنثروبيك (Anthropic) قاعدة بمكاتب مش محمية منيح"
+  "line": "مسؤولين بيحذّروا: موديلات الذكاء الاصطناعي تبعت أوبن إيه آي (OpenAI) وأنثروبيك (Anthropic) موجودة بمكاتب حمايتها ضعيفة"
  },
  {
   "n": 2,
   "mode": "visual",
   "kind": "stock",
   "payload": "office tower at night, floors going dark",
-  "start": 5.88,
-  "end": 11.0,
-  "seconds": 5.12,
+  "start": 7.32,
+  "end": 14.66,
+  "seconds": 7.34,
   "notes": [
+   "absorbed a 2.2s visual shot",
    "our own generated clip"
   ],
   "asset": "shot_001_stock.mp4",
@@ -30,53 +31,56 @@
  {
   "n": 3,
   "mode": "visual",
-  "kind": "photo",
-  "payload": "Google headquarters",
-  "start": 11.0,
-  "end": 15.48,
-  "seconds": 4.48,
+  "kind": "number",
+  "payload": "3 | مستوى أمان راند، عنده أو أدنى",
+  "start": 14.66,
+  "end": 19.37,
+  "seconds": 4.71,
   "notes": [
-   "no checked photo; house backdrop"
+   "split: long visual"
   ],
-  "asset": "77a75231e678ddbaeb7e6b15.mp4",
-  "line": "وجوجل (Google) كمان من المختبرات المعرّضة للاختراق والتجسس"
+  "asset": "f3bed2bd79b101373fbf10f1.mp4",
+  "line": "وجوجل (Google) كمان من المختبرات المعرّضة للاختراق والتجسس والتقييمات بتحط موديلات الشركتين عند مستوى"
  },
  {
   "n": 4,
   "mode": "visual",
   "kind": "number",
   "payload": "3 | مستوى أمان راند، عنده أو أدنى",
-  "start": 15.48,
-  "end": 19.16,
-  "seconds": 3.68,
-  "notes": [],
+  "start": 19.37,
+  "end": 24.08,
+  "seconds": 4.71,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
   "asset": "f3bed2bd79b101373fbf10f1.mp4",
-  "line": "التقييمات بتحط موديلات المختبرين عند أو تحت"
+  "line": "الأمان رقم تلاتة حسب مقياس راند (Rand)، أو أقل منه"
  },
  {
   "n": 5,
   "mode": "visual",
   "kind": "stock",
   "payload": "server hall with one dark row of racks",
-  "start": 19.16,
-  "end": 25.8,
-  "seconds": 6.64,
+  "start": 24.08,
+  "end": 28.36,
+  "seconds": 4.28,
   "notes": [
    "our own generated clip"
   ],
   "asset": "shot_004_stock.mp4",
-  "line": "مستوى أمان راند (Rand) رقم تلاتة وهاد المستوى بيعتبروه مش كافي قدّام هجمات من دول"
+  "line": "وهاد المستوى بيعتبروه مش كافي قدّام هجمات من دول"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "photo",
   "payload": "Anthropic headquarters",
-  "start": 25.8,
-  "end": 29.64,
+  "start": 28.36,
+  "end": 32.2,
   "seconds": 3.84,
   "notes": [
-   "no checked photo; house backdrop"
+   "no checked photo; house backdrop",
+   "reused from the last render"
   ],
   "asset": "dbe765e67703ed13d2f38acf.mp4",
   "line": "تقرير المخاطر تبع أنثروبيك بشهر آب اعتبر تهديدات"
@@ -86,25 +90,25 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data center corridor, blue light",
-  "start": 29.64,
-  "end": 38.12,
-  "seconds": 8.48,
+  "start": 32.2,
+  "end": 41.16,
+  "seconds": 8.96,
   "notes": [
    "our own generated clip"
   ],
   "asset": "shot_006_stock.mp4",
-  "line": "الدول برّا نطاقه المختبرين بيتعهّدوا بتشفير مقاوم للحوسبة الكمومية لحدّ نُص سنة 2027"
+  "line": "الدول برّا نطاقه والشركتين بيتعهّدوا يستعملوا تشفير مقاوم للحوسبة الكمومية قبل نُص سنة 2027"
  },
  {
   "n": 8,
   "mode": "visual",
   "kind": "title",
   "payload": "قرارك؟",
-  "start": 38.12,
-  "end": 42.37,
-  "seconds": 4.25,
+  "start": 41.16,
+  "end": 46.77,
+  "seconds": 5.61,
   "notes": [],
   "asset": "469d3ff21dbd59a2c402658b.mp4",
-  "line": "طيب، شركتك بتثق هلّأ بمختبر ذكاء اصطناعي على بياناتها؟"
+  "line": "طيب، بعد ما سمعت هالخبر، شركتك بتأمّن شركات الذكاء الاصطناعي على بياناتها؟"
  }
 ]
