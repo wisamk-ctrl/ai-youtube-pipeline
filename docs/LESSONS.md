@@ -1357,3 +1357,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   accounts into one count line with the names folded; `scripts/mac_alert_relay.py` alerts on `Health:` only for lines
   that are not that noise. The health check also reads the ElevenLabs balance and the LinkedIn token's expiry, and
   closes the bot's daily `Inbox:` / `WhatsApp kit:` issues after 3 days (`scripts/health.py tidy`).
+
+## 2026-12-11 — news watch spent two thirds of each run grouping headlines
+- **Seen:** each two-hourly news watch took about 12 minutes, 8.4 of them in `news_watch.clusters`: some 2.4 million
+  headline pairs on a ten-day store of 7,400, most of them reaching difflib's slow `ratio()`.
+- **Fixed** in `pipeline/ingestion/news_watch.py` (`_Head`, `_lcs`) without changing a single group: a pair is ruled
+  out first by its longest common subsequence (difflib's matches are one common subsequence, so 2·LCS/length is an upper
+  bound of `ratio()`), computed bit-parallel against each story's first headline, which is prepared once; ids are
+  hashed once. Locally on the real store: 403 s to 24 s, the same 4,989 groups.
+- **Enforced in:** `tests/test_news_watch_speed.py` keeps the old rule as `_clusters_reference` and compares group for
+  group on random headlines and on the stored ones (`NEWS_WATCH_FULL=1` for all 7,400). Any later change to the rule
+  changes both, or the test fails.
+- **Not done:** the Google News searches stay one after another. They all go to one host, and its 429s were fixed by
+  spacing them (`_Throttle`); running them side by side would bring the burst back.
