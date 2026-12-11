@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-11 19:29 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft wants cloud compute checked like a bank account.  ← Tom's Hardware (8e48abad10)
+- (2) Tom's Hardware reports it wants banking-style Know Your Customer checks for compute.  ← Tom's Hardware (8e48abad10)
+- (3) In plain words: know who rents the power behind AI.  ← Tom's Hardware (8e48abad10)
+- (4) Microsoft also wants governments able to halt frontier AI releases.  ← Tom's Hardware (8e48abad10)
+- (5) Its president urges mandatory safety testing for advanced models, Khaleej Times reports.  ← Khaleej Times (84f31eff9f)
+- (6) The company says AI will not save itself.  ← Tom's Hardware (8e48abad10)
+- (7) Should Gulf cloud providers vet who rents their AI compute?  ← regional line, no facts

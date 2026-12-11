@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-11 19:29 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft co-engineered a platform to keep sovereign AI rules intact.  ← Middle East AI News (83881de9a2)
+- (2) Can regulated firms use frontier models without moving data?  ← Middle East AI News (83881de9a2)
+- (3) Abu Dhabi's Core42, part of G42, calls it Compass One.  ← Middle East AI News (83881de9a2), Zawya (99d015937e)
+- (4) It routes each AI request by policy, sovereignty, cost and latency.  ← Middle East AI News (83881de9a2)
+- (5) Requests outside sovereign rules are refused, with a reason.  ← Middle East AI News (83881de9a2)
+- (6) Its UAE catalogue includes Jais, K2 and Falcon.  ← Middle East AI News (83881de9a2)
+- (7) Core42 gives no pricing or launch date yet.  ← Middle East AI News (83881de9a2), Gulf News (9dbdef9fdd)
+- (8) In the Gulf, will policy routing be proven live or stay a preview?  ← regional line, no facts

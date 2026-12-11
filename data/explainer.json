@@ -9,6 +9,21 @@
    "at": "2026-11-28T09:03+00:00",
    "title": "Cisco, OpenAI Launch Project to Safeguard Agentic AI",
    "week": "2026-11-28-exp-shirudo-runtime-shields-en"
+  },
+  "2026-W50:s3ad1": {
+   "at": "2026-12-11T19:29+00:00",
+   "title": "Core42 previews Compass One AI platform at Gitex Global",
+   "week": "2026-12-11-exp-core42-compass-one-routing-en"
+  },
+  "2026-W50:s0e07": {
+   "at": "2026-12-11T19:29+00:00",
+   "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+   "skipped": true
+  },
+  "2026-W50:sadc1": {
+   "at": "2026-12-11T19:29+00:00",
+   "title": "As AI governance takes centre stage at GITEX, Microsoft calls for stronger global AI safety safeguards",
+   "week": "2026-12-11-exp-microsoft-cloud-kyc-en"
   }
  }
 }
