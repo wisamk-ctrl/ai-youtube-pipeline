@@ -61,7 +61,7 @@ Tests: `tests/test_social.py`, `test_playlists.py`, `test_facebook.py`, `test_ke
 |---|---|---|
 | One channel for 4 more weeks, then decide | c | The data is collected: `data/dashboard/countries.csv` |
 | Translated title and description both ways | a | `description.localizations`, `publish.localizations` |
-| Arabic titles checked against search, spelling variants | a, partly | `keywords.py` checks Arabic terms and «الذكاء الاصطناعي» against «ذكاء اصطناعي». Brand pairs (ChatGPT against شات جي بي تي) are not compared yet: a small later addition to `report` |
+| Arabic titles checked against search, spelling variants | a, partly | `keywords.py` checks Arabic terms and «الذكاء الاصطناعي» against «ذكاء اصطناعي». A brand name in Latin letters against its Arabic spelling is not compared yet: a small later addition to `report` |
 | Titles in searchable Modern Standard Arabic | c | A decision: see Conflicts |
 | Right-to-left thumbnails (upper right, Western digits, heavy type) | not touched | The thumbnail renderer is in `pipeline/post/`, outside this branch's scope. Proposal only |
 | Keep Sunday 18:00, test 20:00 to 21:00 | c | A slot decision |
