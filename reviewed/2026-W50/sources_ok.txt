@@ -1,11 +1,6 @@
-Founder cleared on 2026-12-11 after the source check refused the W50 listen run. Each line, and why it stands:
-- The presenter's bio («صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية…»): Wissam's own bio, the same line W49 and the GITEX
-  wrap carried. No news item applies.
-- «التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج»: general background, no figure.
-- Anthropic «وسّعت ضوابط الأمن السيبراني على تلات موديلات من كلود»: the three models (Claude Opus 5.5, Fable 5.2 and
-  Mythos 5.2, announced 8 Dec) checked against
-  https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html
-  https://www.coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption
-  https://www.bloomberg.com/news/articles/2026-12-08/anthropic-bans-its-claude-ai-from-attempts-to-break-cryptography
-- «البنوك والجهات الحكومية عنّا بتستخدم نفس أنواع التشفير المنتشرة بالعالم…»: the episode's own "what it means here"
-  analysis, no figure.
+Founder cleared on 2026-12-11 after the source check refused the W50 listen run. Each flagged claim, by its number:
+(7) presenter's bio («صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية…»), checked: Wissam's own bio, the same line W49 and the GITEX wrap carried; no news item applies.
+(9) the same bio in the second introduction, checked: that copy was cut on 2026-12-11 (one introduction now); (7) answers the line that stays.
+(101) «التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج», checked: general background, no figure.
+(117) Anthropic «وسّعت ضوابط الأمن السيبراني على تلات موديلات من كلود», checked: three models (Claude Opus 5.5, Fable 5.2, Mythos 5.2; announced 8 Dec) per https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html , https://www.coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption and https://www.bloomberg.com/news/articles/2026-12-08/anthropic-bans-its-claude-ai-from-attempts-to-break-cryptography
+(128) «البنوك والجهات الحكومية عنّا بتستخدم نفس أنواع التشفير المنتشرة بالعالم…», checked: the episode's own "what it means here" analysis, no figure.
