@@ -19,12 +19,12 @@ Drew the least:
 - Saudi Arabia's Bunyan Platform (0)
 
 Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Huang: 45 over 3 Shorts
 - Jensen: 45 over 3 Shorts
+- Huang: 45 over 3 Shorts
 - OpenAI: 25 over 10 Shorts
 - Microsoft: 18 over 3 Shorts
 - Google: 13 over 3 Shorts
-- Anthropic: 8 over 6 Shorts
+- Anthropic: 9 over 6 Shorts
 
 Watched furthest (average share viewed):
 - Six US Outages in Six Days (122%)
@@ -35,7 +35,7 @@ Watched furthest (average share viewed):
 
 - Microsoft's Multi-Day Outage and Anthropic's Record IPO: 364 views, 17% viewed on average, +37 subscribers
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 89 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 53 views, 20% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 54 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 9% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
