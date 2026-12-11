@@ -276,7 +276,10 @@ def find(recs: list[dict[str, Any]], frames: dict[int, Path], client: Any, model
 
     doubts: list[Finding] = []
     unchecked = [r["n"] for r in recs if r["n"] not in frames]
-    for d, u in _each(one, [have[i:i + batch] for i in range(0, len(have), batch)], workers):
+    groups = [have[i:i + batch] for i in range(0, len(have), batch)]
+    # 2026-12-11: the first group goes alone and the rest after it, so they read the cached instructions it wrote
+    # (groups sent together each paid to write the same cache entry: none can read what another is still writing).
+    for d, u in _each(one, groups[:1], 1) + _each(one, groups[1:], workers):
         doubts += d
         unchecked += u
     return doubts, sorted(set(unchecked))

@@ -1415,3 +1415,29 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - Since sentences are voiced one by one (2026-12-09), a pause after a full stop was sent alone and HeyGen refused it
   (HTTP 400). A pause now rides with its neighbour (tts.tagged_sentences, tested).
 - GitHub now refuses pushes carrying the founder's personal email: commit with the GitHub no-reply address.
+
+## 2026-12-11: half-price batches and a prompt cache that is read (quality-neutral savings)
+- **Seen:** 214 of 228 Claude calls of a week read 0 cache tokens. The critic's samples ran one after another and a
+  medium-effort sample can pass 5 minutes, so the 5-minute cache had expired by the next sample; its voice-lint
+  notes sat inside the rubric, so the ~10k-token brief changed every round. The reviewer's ~11k-token brief was never
+  marked. Single calls (the English critic, a breaking Short's second look) paid cache writes nobody read. The radar,
+  the ranking judge, the inbox and the explainer scripts waited on nobody, yet paid the full price.
+- **Fix (`pipeline/batching.py`, same models, effort, prompts and samples):**
+  - Message Batches at half price for the radar's tagging, the judge's runs, the daily inbox sort and an explainer
+    series written in lockstep (every draft, critique and revision stage as one batch). Each batch goes through the
+    spend guard: `client.messages.batches.create` is priced at the batch price and checked against the run and day
+    caps before it is sent, its estimate is held until the answers are read, and each answer is metered at the
+    batch price (`budget._Batches`, `usage.BATCH_PRICE_FACTOR`). Structured outputs: the schema is sent as
+    `parse()` sends it and the answer validated with the same Pydantic model. A batch not done by its deadline
+    (`batch.sites.<site>.deadline_minutes`) is cancelled, its finished answers kept, the rest sent as normal calls.
+    `batch.enabled: false` (or a site's own switch) puts everything back as it was. Calls with refusal fallbacks
+    (writer, reviewer, director) are never batched.
+  - Cache: the critic's samples start once the first has begun streaming (`batching.staggered`), the brief is kept
+    for an hour and the voice-lint notes go after the script; the reviewer's brief is kept for an hour; the judge's
+    runs share their stories through the cache when they are not batched; the visual finder sends its first group
+    alone; single calls mark nothing.
+- **Check after the first live week:** usage.json `cache_read` on critic and review pass > 0 and `batch_calls` on
+  extract / rank / inbox; and re-score reviewed/2026-W49 (phase `score`) to see the critic's scores do not move now
+  that the lint notes follow the script instead of the rubric.
+- **Rule:** a call nobody waits on goes through `batching.run`; calls that share a prefix start after the first has
+  begun streaming; a cache mark goes only where a second call will read it.

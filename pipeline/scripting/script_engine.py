@@ -184,7 +184,7 @@ class ScriptEngine:
         return plan
 
     # ── Streaming call used by Steps 2 and 3 ──
-    def _generate(self, system: str, user: str, step: str) -> str:
+    def _generate(self, system: str | list[dict[str, Any]], user: str, step: str) -> str:
         with self.client.beta.messages.stream(
             model=self.cfg["model"],
             max_tokens=64000,  # thinking tokens count against this; a 1k-word Arabic script is ~4k, the rest is reasoning room
@@ -248,7 +248,12 @@ class ScriptEngine:
             draft=draft,
             items_block=_items_block(items),
         )
-        return self._generate(prompts.REVIEWER_SYSTEM.replace("{style_guide}", self.style_guide), user, "review pass")
+        # The reviewer's ~11k-token brief is the same in every pass (review, critic fixes, rules), and the passes are
+        # minutes apart (a critic round sits between them): 1-hour cache, so each pass after the first reads it
+        # (2026-12-11; same model, effort and fallbacks in every pass, so they share one cache).
+        system = [{"type": "text", "text": prompts.REVIEWER_SYSTEM.replace("{style_guide}", self.style_guide),
+                   "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
+        return self._generate(system, user, "review pass")
 
     # ── Full chain ──
     def run(self, items: list[NewsItem], week_label: str | None = None) -> ScriptResult:
@@ -322,9 +327,10 @@ class ScriptEngine:
         script, the lint reads what the voice will say."""
         ccfg = self.cfg.get("critic", {})
         notes = "\n\n".join(x for x in (voice_lint_notes(lint_voice(script)), opening_notes(lint_opening(script))) if x)
-        rubric = f"{self.rubric}\n\n## Voice-lint findings for this script\n{notes}" if notes else self.rubric
-        c, samples, stable = critic_mod.consensus(script, self.style_guide, rubric, ccfg,
-                                                  ccfg.get("model", self.cfg["model"]), self.client)
+        # 2026-12-11: the notes go after the script, no longer inside the rubric, so the brief is the same every
+        # round and is read from the cache (critic.critique_request)
+        c, samples, stable = critic_mod.consensus(script, self.style_guide, self.rubric, ccfg,
+                                                  ccfg.get("model", self.cfg["model"]), self.client, notes=notes)
         return c, critic_mod.round_record(c, samples, stable)
 
     def voice_lint(self, script: str, week: str | None = None) -> str:

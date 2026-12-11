@@ -79,7 +79,8 @@ class FakeMessages:
 
 
 def test_the_critic_marks_its_brief_and_the_script_for_caching():
-    """Each round scores the same script two or three times in a row: the second read comes from the cache."""
+    """Each round scores the same script two or three times in a row: the second read comes from the cache. The brief
+    is the same in every round and a reviewer pass sits between rounds, so it is kept for an hour (2026-12-11)."""
     parsed = critic.Critique(scores={a: 9 for a in critic.AXES}, defects=[], top_fixes=[], verdict="ok") \
         if "scores" in critic.Critique.model_fields else None
     reply = NS(stop_reason="end_turn", parsed_output=parsed, usage=None)
@@ -89,7 +90,7 @@ def test_the_critic_marks_its_brief_and_the_script_for_caching():
     except Exception:  # noqa: BLE001  the fake's reply shape is not under test, the request is
         pass
     kw = msgs.calls[0]
-    assert isinstance(kw["system"], list) and kw["system"][-1]["cache_control"] == {"type": "ephemeral"}
+    assert isinstance(kw["system"], list) and kw["system"][-1]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
     assert "guide" in kw["system"][0]["text"] and "rubric" in kw["system"][0]["text"]
     block = kw["messages"][0]["content"][-1]
     assert block["cache_control"] == {"type": "ephemeral"} and "نص" in block["text"]

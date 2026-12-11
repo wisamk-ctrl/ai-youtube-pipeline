@@ -234,11 +234,15 @@ def sort_comments(new: list[dict[str, Any]], model: str, client) -> dict[int, So
         return {}
     rows = [{"n": c["n"], "platform": c["platform"], "episode": c.get("on", ""), "author": c["author"],
              "text": c["text"][:1500]} for c in new]
-    resp = client.messages.parse(
-        model=model, max_tokens=16000, system=SYSTEM,
-        messages=[{"role": "user", "content": "Sort these comments.\n\n<comments>\n"
-                   + json.dumps(rows, ensure_ascii=False, indent=1) + "\n</comments>"}],
-        output_format=Batch)
+    kw = dict(model=model, max_tokens=16000, system=SYSTEM,
+              messages=[{"role": "user", "content": "Sort these comments.\n\n<comments>\n"
+                         + json.dumps(rows, ensure_ascii=False, indent=1) + "\n</comments>"}],
+              output_format=Batch)
+    # 2026-12-11: the daily sort waits for nobody, so it goes as a Message Batch at half the price (same model,
+    # prompt and schema); not back by batch.sites.inbox.deadline_minutes → the normal call (pipeline/batching.py)
+    from pipeline import batching
+    resp = batching.run(client, {"sort": kw}, "inbox", normal=lambda rest: {"sort": client.messages.parse(**kw)},
+                        handle=lambda _k, r: r)["sort"]
     from pipeline import usage
     usage.record("inbox", model, getattr(resp, "usage", None))   # 2026-12-09: the inbox's cost was never recorded
     if resp.stop_reason != "end_turn" or resp.parsed_output is None:

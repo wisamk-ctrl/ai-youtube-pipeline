@@ -137,19 +137,24 @@ def _block(stories: list[dict[str, Any]], body: int = BODY) -> str:
     return "\n".join(out)
 
 
-def model_judge(stories: list[dict[str, Any]], covered: list[str], model: str, client: Any,
-                body: int = BODY) -> tuple[dict[str, dict], str]:
-    """({story_id: judgement}, thesis) from the model. Unknown ids are dropped; a failed call returns ({}, "")."""
+def request(stories: list[dict[str, Any]], covered: list[str], model: str, body: int = BODY,
+            shared: bool = False) -> dict[str, Any]:
+    """One judge call. `shared`: several runs send this same prompt, so the stories (the ~30k tokens every run
+    shares) are marked for the prompt cache, as a block of their own so the mark is the same in a batch."""
     user = (f"Judge these {len(stories)} stories.\n\n<already_covered>\n"
             + ("\n".join(f"- {_clean(t, 200)}" for t in covered) or "(none)")
             + f"\n</already_covered>\n\n<stories>\n{_block(stories, body)}\n</stories>")
-    try:
-        resp = client.messages.parse(model=model, max_tokens=16000, system=SYSTEM,
-                                     messages=[{"role": "user", "content": user}], output_format=Judgement)
-    except Exception as exc:  # noqa: BLE001  the ranking must never stop the week: fall back to keywords
+    content: Any = [{"type": "text", "text": user, "cache_control": {"type": "ephemeral"}}] if shared else user
+    return dict(model=model, max_tokens=16000, system=SYSTEM, messages=[{"role": "user", "content": content}],
+                output_format=Judgement)
+
+
+def answer(stories: list[dict[str, Any]], model: str, resp: Any) -> tuple[dict[str, dict], str]:
+    """({story_id: judgement}, thesis) from one reply (a normal call's or a batch's)."""
+    if isinstance(resp, Exception):   # the ranking must never stop the week: fall back to keywords
         from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
-        reraise_billing(exc)
-        log.error("Ranking judge failed (%s): %s", model, str(exc)[:300])
+        reraise_billing(resp)
+        log.error("Ranking judge failed (%s): %s", model, str(resp)[:300])
         return {}, ""
     usage.record("rank", model, getattr(resp, "usage", None))
     if resp.stop_reason != "end_turn" or resp.parsed_output is None:
@@ -158,6 +163,31 @@ def model_judge(stories: list[dict[str, Any]], covered: list[str], model: str, c
     known = {s["id"] for s in stories}
     return ({j.story_id: j.model_dump() for j in resp.parsed_output.stories if j.story_id in known},
             resp.parsed_output.thesis.strip())
+
+
+def model_judge(stories: list[dict[str, Any]], covered: list[str], model: str, client: Any,
+                body: int = BODY) -> tuple[dict[str, dict], str]:
+    """({story_id: judgement}, thesis) from the model. Unknown ids are dropped; a failed call returns ({}, "")."""
+    try:
+        resp = client.messages.parse(**request(stories, covered, model, body))
+    except Exception as exc:  # noqa: BLE001  the ranking must never stop the week: fall back to keywords
+        return answer(stories, model, exc)
+    return answer(stories, model, resp)
+
+
+def model_runs(stories: list[dict[str, Any]], covered: list[str], model: str, client: Any, runs: int,
+               body: int = BODY) -> list[tuple[dict[str, dict], str]]:
+    """The judge asked `runs` times (2026-12-11): as one Message Batch at half the price (batch.sites.ranking_judge),
+    else as normal calls that share the prompt cache: the first streams, the others start once it has begun and read
+    the ~30k tokens of stories it wrote. Same model, prompt and schema either way."""
+    from pipeline import batching
+    runs = max(1, int(runs))
+    calls = {f"run-{k}": request(stories, covered, model, body, shared=runs > 1) for k in range(runs)}
+    got = batching.run(client, calls, "ranking_judge",
+                       normal=lambda rest: {k: answer(stories, model, r)
+                                            for k, r in batching.staggered(client, rest).items()},
+                       handle=lambda k, resp: answer(stories, model, resp))
+    return [got.get(k, ({}, "")) for k in calls]
 
 
 # ── Deterministic fallback ───────────────────────────────────────────────────
@@ -281,7 +311,7 @@ def judge(stories: list[dict[str, Any]], covered: list[str], model: str, client:
         import anthropic
         client = budget.anthropic_client(max_retries=4)
     if client is not None and stories:
-        answers = [model_judge(stories, covered, model, client, body) for _ in range(max(1, int(runs)))]
+        answers = model_runs(stories, covered, model, client, runs, body)
         answers = [a for a in answers if a[0]]
         got = combine([a[0] for a in answers])
         thesis = answers[0][1] if answers else ""
