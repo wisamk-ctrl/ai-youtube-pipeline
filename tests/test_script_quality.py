@@ -80,7 +80,7 @@ def test_engine_runs_critic_loop_and_source_map():
 
     # style guide reached the writer and the reviewer
     systems = [c.get("system", "") for c in client.calls]
-    assert sum("دليل أسلوب" in s for s in systems) >= 2
+    assert sum("دليل أسلوب" in str(s) for s in systems) >= 2   # the reviewer's brief is a cached block (2026-12-11)
     # critic: round 1 hook 7 (one major + one minor, computed) → reviewer re-run with the fix → round 2 clean
     assert [r["minimum"] for r in result.critique_rounds] == [4, 10]   # one segment, pen 3 → 10-6
     assert result.critique_rounds[0]["scores"]["hook"] == 4 and result.critique_rounds[0]["stable"] is True

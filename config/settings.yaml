@@ -695,6 +695,23 @@ budget:
     margin: 1.25              # the wallet must hold the run's estimate times this before anything is bought
     speech_usd_per_million_chars: 15
 
+# Message Batches (pipeline/batching.py, founder 2026-12-11): calls nobody waits on go as one batch at HALF the price,
+# same model, effort, prompt and schema. Each batch is checked and metered by the spend guard like the calls it holds.
+# A batch not done by its site's deadline is cancelled; every answer that came back is kept and the rest go as normal
+# calls, so a slow batch costs the run at most its deadline. Calls with refusal fallbacks (the writer and reviewer,
+# the director) are never batched. enabled: false turns all of it off; each site has its own switch.
+batch:
+  enabled: true
+  poll_seconds: 20
+  cancel_grace_seconds: 90    # after a cancel, how long to wait for the batch to end so its answers are kept
+  sites:
+    radar_extract: {enabled: true, deadline_minutes: 15}   # ingest (weekly job, 90 min; ingest once took 56)
+    ranking_judge: {enabled: true, deadline_minutes: 10}   # the judge's runs (ranking.judge_runs) in one batch
+    inbox: {enabled: true, deadline_minutes: 45}           # the daily comment sort
+    # an explainer series written in lockstep: every draft, critique and revision stage as one batch. Per stage, and
+    # in all (explainer-scripts.yml has 120 min); a stage that runs out of time ends batching for the rest of the run
+    explainer: {enabled: true, deadline_minutes: 20, total_minutes: 45}
+
 publish:
   host_name_en: "Wissam Kishek"   # the name on a Short's closing card
   require_announcement: true  # 2026-11-30: a publish render is refused without linkedin_post_en (reviewed/<week>/meta.yaml)

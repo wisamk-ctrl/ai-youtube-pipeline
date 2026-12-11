@@ -99,7 +99,8 @@ def settle(c: Check, cited: list[NewsItem]) -> tuple[str, str] | None:
 def look(claims: list[tuple[int, str, list[str]]], items: list[NewsItem], model: str, client: Any,
          batch: int = 30) -> Result:
     """`claims` are (number, sentence, cited item ids). The articles go in one cached block, so every batch
-    after the first reads them at the cache price."""
+    after the first reads them at the cache price. With a single batch nothing reads it again, so it is not marked
+    (2026-12-11: a breaking Short's one call paid a cache write that was never read)."""
     res = Result(asked=len(claims))
     if not claims:
         return res
@@ -108,6 +109,7 @@ def look(claims: list[tuple[int, str, list[str]]], items: list[NewsItem], model:
     sources = "<articles>\n" + "\n\n".join(
         f'<article id="{x}" source="{by_id[x].source}">\n{by_id[x].title}\n{by_id[x].summary}\n</article>' for x in used
     ) + "\n</articles>"
+    shared = len(claims) > batch
     for i in range(0, len(claims), batch):
         group = claims[i:i + batch]
         asked = {n for n, _, _ in group}
@@ -116,7 +118,7 @@ def look(claims: list[tuple[int, str, list[str]]], items: list[NewsItem], model:
             resp = client.messages.parse(
                 model=model, max_tokens=16000, system=SYSTEM, output_config={"effort": "high"}, output_format=Checks,
                 messages=[{"role": "user", "content": [
-                    {"type": "text", "text": sources, "cache_control": {"type": "ephemeral"}},
+                    {"type": "text", "text": sources, **({"cache_control": {"type": "ephemeral"}} if shared else {})},
                     {"type": "text", "text": f"<claims>\n{listing}\n</claims>"}]}])
         except Exception as exc:  # noqa: BLE001  an outage must not stop the week: these claims are not re-read
             from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
