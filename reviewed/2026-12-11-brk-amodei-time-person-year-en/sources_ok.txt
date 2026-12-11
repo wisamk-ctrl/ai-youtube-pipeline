@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-11 01:12 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) TIME names Anthropic's Dario Amodei 2026 Person of the Year.  ← ABC13 Houston (cc95f7d04e), Ahram Online (5fe4bf3c51), Dawn (08a2bae3d9), The Hill (a8bfc3537d)
+- (2) He co-founded Anthropic, the company behind the Claude AI models.  ← ABC13 Houston (cc95f7d04e)
+- (3) His Anthropic bio says he was OpenAI's vice president of research.  ← ABC13 Houston (cc95f7d04e)
+- (4) TIME editor-in-chief Sam Jacobs called him the author of this dizzying moment.  ← ABC13 Houston (cc95f7d04e)
+- (5) He warns of catastrophic AI risk, while touting its benefits.  ← ABC13 Houston (cc95f7d04e)
+- (6) Anthropic began trading on the Nasdaq on November 19, at $111.50 a share.  ← ABC13 Houston (cc95f7d04e)
+- (7) Would Gulf businesses trust an AI firm that warns about AI risk?  ← regional line, no facts

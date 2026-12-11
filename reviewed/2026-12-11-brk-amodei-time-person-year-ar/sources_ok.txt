@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-11-brk-amodei-time-person-year-en, translated automatically 2026-12-11 01:12 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) مجلة تايم{TIME} اختارت داريو أمودي{Dario Amodei} من أنثروبيك{Anthropic} شخصية العام 2026.
+  EN: TIME names Anthropic's Dario Amodei 2026 Person of the Year.  ← ABC13 Houston (cc95f7d04e), Ahram Online (5fe4bf3c51), Dawn (08a2bae3d9), The Hill (a8bfc3537d)
+- (2) هو شارك بتأسيس أنثروبيك، الشركة اللي ورا موديلات كلود{Claude} للذكاء الاصطناعي.
+  EN: He co-founded Anthropic, the company behind the Claude AI models.  ← ABC13 Houston (cc95f7d04e)
+- (3) وحسب سيرته عند أنثروبيك، كان نائب رئيس الأبحاث بأوبن إيه آي{OpenAI}.
+  EN: His Anthropic bio says he was OpenAI's vice president of research.  ← ABC13 Houston (cc95f7d04e)
+- (4) سام جيكوبز{Sam Jacobs}، رئيس تحرير تايم، وصفه إنّه مؤلف هاي اللحظة المدوّخة.
+  EN: TIME editor-in-chief Sam Jacobs called him the author of this dizzying moment.  ← ABC13 Houston (cc95f7d04e)
+- (5) بيحذّر من مخاطر كارثية للذكاء الاصطناعي، وبنفس الوقت بيروّج لفوايده.
+  EN: He warns of catastrophic AI risk, while touting its benefits.  ← ABC13 Houston (cc95f7d04e)
+- (6) أنثروبيك بلّشت تداول بناسداك{Nasdaq} بتسعطعش تشرين التاني، بسعر مية وحداعش دولار وخمسين سنت للسهم.
+  EN: Anthropic began trading on the Nasdaq on November 19, at $111.50 a share.  ← ABC13 Houston (cc95f7d04e)
+- (7) طيب، برأيكم الشركات بالخليج رح تثق بشركة AI بتحذّر من مخاطر الـAI؟
+  EN: Would Gulf businesses trust an AI firm that warns about AI risk?  ← regional line, no facts
