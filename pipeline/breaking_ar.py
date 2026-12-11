@@ -125,9 +125,11 @@ word for word. A listener hears each line once, with no English beside it.
   offices" is «موجودة بمكاتب», "by mid-2027" is «قبل نُص 2027» (never «لحدّ», which means until), "both labs" is
   «الشركتين» (never «المختبرين», heard as "the testers"), "author of this moment" is «اللي صنع هاللحظة».
 - Never a word that is heard two ways or is hard to catch at speed: «عطل» (heard as holidays: say «انقطاع» or
-  «مشكلة»), «تضرّروا» (say «الانقطاع أثّر على…»), «المدوّخة» (say «المذهلة»).
+  «مشكلة»), «تضرّروا» (say «الانقطاع أثّر على…»), «المدوّخة» (say «المذهلة»). «بنا» for construction is read as
+  "with us": say «أعمال الإنشاء». Trusting someone with data is «بتأمّن … على بياناتها», not «بتثق بـ… على».
 - The closing question names what it is about: begin it «طيب، بعد هالخبر،» (or «بعد ما سمعتوا هالخبر،») so it
-  makes sense to someone who only half-heard the story.
+  makes sense to someone who only half-heard the story. A "should…?" question is a full question: «هل المفروض الشركات
+  بالخليج يكون عندها…؟», never the bare «الشركات تخلّي عندها…؟».
 - A spoken line may be several words longer than the English when that is what makes it clear.
 
 Two registers:
