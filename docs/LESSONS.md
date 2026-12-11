@@ -1405,3 +1405,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   Instagram 42, Facebook 41, LinkedIn 47, TikTok 47 (after deleting two duplicates). Instagram shows only the
   account's "AI-generated profile" tag, not a per-Reel "AI info" label: the label requested through Composio does
   not appear to land. Our own Meta app token is the route that sets it.
+
+## 2026-12-11: Gulf 1, a true qaf and a doubled «سّ» on the HeyGen Arabic voice
+- A respelled Arabic word is a guess; HeyGen instant voices take an inline IPA pin, `<pron ipa="/jilqut/">يلقط</pron>`,
+  and say it as written. The founder picked the pinned true (MSA) qaf over the plain spelling by ear. Use a pin when a
+  sound keeps coming out wrong (config/pronunciation_heygen_ar.yaml). Only HeyGen's phone set is accepted: /jɪlqʊtˤ/ was
+  refused, /jilqut/ worked.
+- A shadda is stripped, so a doubled letter is written twice («بيكسسرها»).
+- Since sentences are voiced one by one (2026-12-09), a pause after a full stop was sent alone and HeyGen refused it
+  (HTTP 400). A pause now rides with its neighbour (tts.tagged_sentences, tested).
+- GitHub now refuses pushes carrying the founder's personal email: commit with the GitHub no-reply address.

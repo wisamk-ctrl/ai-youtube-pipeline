@@ -263,10 +263,11 @@ def test_a_plain_tone_stretch_has_no_tag_and_the_main_tag_resumes_after_it():
 
 def test_the_heygen_arabic_voice_fixes_the_qaf_and_the_doubled_s_in_gulf_1():
     """Founder 2026-12-11 ("fix the two"): «رح يلقط» came out «يلغط» (1:08), and «بيكسّرها» lost its doubled «سّ»
-    (3:19). HeyGen strips vowel marks, so the doubled letter is written out, and the qaf is the urban Ammani hamza."""
+    (3:19). HeyGen strips vowel marks, so the doubled letter is written out; the founder chose a true (MSA) qaf, pinned
+    in IPA, which HeyGen instant voices accept inline."""
     from pipeline.video.tts import arabic_said
     said = arabic_said("رح يلقط العربي. فالتوكنايزر بيكسّرها لقطع كتير.", {}, {})
-    assert said == "رح يلأط العربي. ف tokenizer بيكسسرها لقطع كتير."
+    assert said == "رح <pron ipa=\"/jilqut/\">يلقط</pron> العربي. ف tokenizer بيكسسرها لقطع كتير."
 
 
 def test_a_pause_after_a_full_stop_rides_with_the_sentence_before_it():
