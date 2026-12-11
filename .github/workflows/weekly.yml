@@ -425,6 +425,8 @@ jobs:
         run: pip install -r requirements.lock      # exact pins; requirements.txt is the human-edited source
       - name: Cache the Whisper model
         id: whisper
+        # 2026-12-11: voicelisten, publish and announce never transcribe (tests/test_week_files.py): no 1.5 GB restore
+        if: ${{ !contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ~/.cache/huggingface
@@ -515,14 +517,43 @@ jobs:
             const reviewed = require('fs').existsSync(`reviewed/${{ inputs.week }}/script.md`);
             if (!live.length && reviewed) core.notice(`No artifact named ${name}; rendering reviewed/${{ inputs.week }}/script.md on its own.`);
             else if (!live.length) core.setFailed(`No artifact named ${name}; run phase=script for this week first.`);
-            else core.setOutput('run_id', String(live[0].workflow_run.id));
+            else { core.setOutput('run_id', String(live[0].workflow_run.id)); core.setOutput('artifact_id', String(live[0].id)); }
+            // 2026-12-11: voicelisten, publish and announce upload only the week's small files, as light-week-<week>
+            // (scripts/week_files.py). The newest of them is laid over the week's artifact when it is the newer one.
+            const lname = (name.startsWith('test-') ? 'test-' : '') + 'light-week-${{ inputs.week }}';
+            const { data: ld } = await github.rest.actions.listArtifactsForRepo({ owner: context.repo.owner, repo: context.repo.repo, name: lname, per_page: 20 });
+            const light = ld.artifacts.filter(a => !a.expired).sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))[0];
+            if (light && (!live.length || new Date(light.updated_at) > new Date(live[0].updated_at))) {
+              core.setOutput('light_name', lname); core.setOutput('light_run_id', String(light.workflow_run.id));
+            }
+      - name: Only the week's small files (voicelisten)
+        # 2026-12-11: voicelisten reads text files only (the script, voice pack, voice.yaml, items, source map, legal
+        # notes; its audio comes from the voice-<week> release), so it reads them out of the artifact's zip instead of
+        # downloading all of it (W48-en: 5.5 GB). Any doubt: the step fails and the whole artifact comes down below.
+        id: pick
+        if: inputs.phase == 'voicelisten' && steps.art.outputs.artifact_id != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.art.outputs.artifact_id }}
+        run: python scripts/week_files.py pick "$ARTIFACT_ID" output
       - name: Download the week's artifact
-        if: steps.art.outputs.run_id != ''
+        if: steps.art.outputs.run_id != '' && steps.pick.outcome != 'success'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
         with:
           name: ${{ steps.art.outputs.name }}
           path: output/
           run-id: ${{ steps.art.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: The small files of a later light run, over it
+        # What a voicelisten, publish or announce changed after the week's artifact was made (voice.yaml, youtube.json,
+        # newsletter.md...), exactly as a full re-upload would have carried it.
+        if: steps.art.outputs.light_run_id != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        with:
+          name: ${{ steps.art.outputs.light_name }}
+          path: output/
+          run-id: ${{ steps.art.outputs.light_run_id }}
           github-token: ${{ github.token }}
       - name: Apply an edited script, if one was committed
         # Commit your reviewed script to reviewed/<week>/script.md to override the generated one.
@@ -566,11 +597,25 @@ jobs:
           VURL=(); [ -n "$VIDEO_URL" ] && VURL=(--video-url "$VIDEO_URL")
           python run_pipeline.py ${{ inputs.phase }} --week ${{ inputs.week }} $SHORTS "${VURL[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: ${{ success() && !contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
         with:
           name: ${{ inputs.test_run && 'test-' || '' }}week-${{ inputs.week }}
           path: output/
           overwrite: true
           retention-days: ${{ inputs.test_run && 7 || 90 }}     # 90: the maximum for a public repo
+      - name: The small files only (voicelisten, publish, announce)
+        # 2026-12-11: these phases change text files only (voice.yaml, youtube.json, newsletter.md, description.txt...),
+        # so the whole output/ (W48-en: 5.5 GB) is not uploaded again: the next run lays these over the week's artifact.
+        if: ${{ success() && contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
+        run: python scripts/week_files.py stage output light-out
+      - name: Upload the week's small files (light-week)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: ${{ success() && contains(fromJSON('["voicelisten","publish","announce"]'), inputs.phase) }}
+        with:
+          name: ${{ inputs.test_run && 'test-' || '' }}light-week-${{ inputs.week }}
+          path: light-out/
+          overwrite: true
+          retention-days: ${{ inputs.test_run && 7 || 90 }}     # as the week's artifact it completes
       - name: Keyword list for the English edition
         # Founder 2026-12-07: the English edition gets its own list as soon as it exists. Never fails the run.
         if: success() && inputs.phase == 'translate'

@@ -708,6 +708,13 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         voice = voice_week(chunks, cfg, out / "voice.yaml", style=style, names=heygen_names(out, cfg, style))
         log.info("Voice step done automatically → %s", voice)
     if listen_only:
+        if voice == out / "voice.yaml" and cfg["video"]["heygen"].get("auto_faces") and os.environ.get("HEYGEN_API_KEY") \
+                and cfg["video"]["heygen"].get("face_image"):
+            # 2026-12-11: a face line whose clip an earlier episode bought (voice-shared) takes that clip's own audio
+            # in the render (faces.face_week); it is taken now, so the listen file plays what the render will keep.
+            from pipeline.video import faces
+            repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
+            faces.adopt_shared_file(voice, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main")
         _voice_listen(out, voiced_before, listen.read(voice), chunks)
         return
     if voice == out / "voice.yaml" and cfg["video"]["heygen"].get("auto_faces") and os.environ.get("HEYGEN_API_KEY"):

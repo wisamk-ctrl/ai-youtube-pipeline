@@ -11,6 +11,7 @@ HeyGen's face clips can fetch it by URL. Costs one ElevenLabs character per char
 from __future__ import annotations
 
 import base64
+import hashlib
 import logging
 import os
 import random
@@ -255,6 +256,8 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     plan = {c["id"]: sentences(c["text"]) for c in todo}
     sig = repr((voice, settings.get("model_id"), {k: settings.get(k) for k in ("stability", "similarity_boost",
                                                                               "style", "speed")}))
+    # The voice a line was spoken with (2026-12-11): with text_sha, what lets another episode reuse its face clip
+    voice_sig = "elevenlabs:" + hashlib.sha256(sig.encode("utf-8")).hexdigest()[:12]
     need = [s_ for ss in plan.values() for s_ in ss if sentence_key(s_, sig) not in store]
     budget_check(sum(len(x) for x in dict.fromkeys(need)), cfg, key)
     fetched: dict[str, Path] = {}
@@ -301,7 +304,8 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
             at += float(e["duration"]) + GAP
         files.append(f)
         made[c["id"]] = {"file": f.name, "duration": round(secs, 3), "words": words,
-                         "text_sha": text_sha(c["text"], style)}   # the same key tts.is_current checks
+                         "text_sha": text_sha(c["text"], style),   # the same key tts.is_current checks
+                         "voice_sig": voice_sig}
         log.info("Voiced %s with ElevenLabs: %.1f s, %d sentences (%d new)", c["id"], secs, len(ss),
                  sum(1 for x in ss if x in need))
     urls = publish_fn(files, tag) if files else {}

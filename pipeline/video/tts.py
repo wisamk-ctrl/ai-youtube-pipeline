@@ -8,6 +8,7 @@ The request stays open until the audio is ready. 30 requests a minute per member
 retried with backoff (following Retry-After when sent)."""
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import re
@@ -436,6 +437,9 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     out: dict[str, Any] = {}
     ar = _arabic_setup(cfg, en)   # founder 2026-12-05: Arabic names in the trained ElevenLabs voice, the rest HeyGen
     extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
+    # The voice a line was spoken with (2026-12-11): with text_sha, what lets another episode reuse its face clip
+    vsig = "heygen:" + hashlib.sha256(f"{voice}|{model}|{'en' if en else 'ar'}|{sorted((speech_opts(style) or {}).items())!r}"
+                                      .encode("utf-8")).hexdigest()[:12]
     sf = store_path(dest)
     st = (store_fn or store_mod.load)(sf, tag)
     dirty = False
@@ -455,7 +459,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
                                                              model, **extra)[0])
                 log.info("Voiced %s: %.1f s, with %d Arabic name(s) from ElevenLabs", c["id"], secs,
                          sum(k == "ar" for k, _ in p["pieces"]))
-                out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha}
+                out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha, "voice_sig": vsig}
                 continue
             new = 0
             for s, k in p["sentences"]:
@@ -465,14 +469,15 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
                     dirty, new = True, new + 1
             ents = [st[k] for _, k in p["sentences"]]
             if len(ents) == 1:
-                out[c["id"]] = {"audio": ents[0]["url"], "duration": ents[0]["duration"], "text_sha": sha}
+                out[c["id"]] = {"audio": ents[0]["url"], "duration": ents[0]["duration"], "text_sha": sha,
+                                "voice_sig": vsig}
             else:
                 work.mkdir(parents=True, exist_ok=True)
                 files = [fetch_fn(e["url"], work / f"s-{k}{Path(str(e['url']).split('?')[0]).suffix or '.wav'}")
                          for e, (_, k) in zip(ents, p["sentences"])]
                 f = work / f"{week}-{c['id']}-{sha[:8]}.wav"
                 secs = join_fn(files, f) or (sum(float(e["duration"]) for e in ents) + GAP * (len(ents) - 1))
-                joined[c["id"]] = (f, {"duration": round(secs, 3), "text_sha": sha})
+                joined[c["id"]] = (f, {"duration": round(secs, 3), "text_sha": sha, "voice_sig": vsig})
             log.info("Voiced %s: %d sentences (%d new)", c["id"], len(ents), new)
             if dirty:   # paid for: its index goes on the release before anything else can fail
                 store_mod.save(sf, st, tag, publish_fn)
