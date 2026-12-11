@@ -1,0 +1,21 @@
+# GITEX GLOBAL 2026 wrap-up, Arabic edition (written 2026-12-11 from 2026-12-11-gitex-wrap-en). Public on Friday
+# 11 Dec at 20:00 Gulf, one hour after the English (19:00 Gulf); the LinkedIn/Facebook post goes out when it turns
+# public (scripts/release.py). Hashtags: the Arabic ones first; an Arabic post keeps Arabic tags only and each
+# platform its cap (YouTube 3, LinkedIn 3, Facebook 3, Instagram 5, TikTok 5; LESSONS 2026-12-07).
+release_at: "2026-12-11T16:00:00Z"
+hashtags: ["#جايتكس", "#الذكاء_الاصطناعي", "#الإمارات", "#GITEX", "#AI", "#UAE"]
+tags: [جايتكس, جايتكس جلوبال 2026, الذكاء الاصطناعي, وكلاء الذكاء الاصطناعي, الإمارات, دبي, أبوظبي, ميرا, تم, إعمار, علي بابا كلاود, GITEX, GITEX GLOBAL 2026, UAE, AI agents, agentic AI, Mira, TAMM, GovIQ, Alibaba Cloud, Emaar, Dubai]
+# The video description's own block (pipeline/publish/description.py `description_block`): the one place the Latin
+# «GITEX» appears in the Arabic description, so a search for the Latin name finds the video.
+description_block: |
+  حلقة خاصة عن معرض جايتكس جلوبال 2026 (GITEX GLOBAL 2026) في دبي.
+# Founder 2026-12-07: the Arabic post is all Arabic, title and hashtags included (the English edition has its own
+# post). Founder 2026-12-08: Arabic written for LinkedIn and Facebook is Modern Standard Arabic. This text is MSA.
+linkedin_post_ar: |-
+  يُختتم اليوم معرض جايتكس جلوبال 2026 في دبي. أبرز إعلانات هذا الأسبوع التي تهمّ الخليج، في حلقة خاصة من «أسبوع الذكاء الاصطناعي» بصوتي: حكومة الإمارات وضعت وكلاء الذكاء الاصطناعي أمام الجمهور في «مختبر ميرا» (خدمات 27 جهة اتحادية، والمرحلة الأولى في آذار 2027)، وتطبيق «تم» في أبوظبي تجاوز خمسة ملايين مستخدم وأضاف مهارة جديدة لمساعده الذكي، ودبي عرضت وكلاء الذكاء الاصطناعي لخدمة الشركات، وعلي بابا كلاود وإعمار وقّعتا تعاوناً متعدد السنوات في الحوسبة السحابية والذكاء الاصطناعي، والقمة ناقشت من يضع قواعد الذكاء الاصطناعي.
+
+  الحلقة على يوتيوب: {url}
+
+  يقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.
+
+  #جايتكس #الذكاء_الاصطناعي #الإمارات

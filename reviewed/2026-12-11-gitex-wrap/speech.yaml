@@ -1,0 +1,6 @@
+# Arabic edition of the GITEX GLOBAL 2026 wrap-up (2026-12-11-gitex-wrap-en) in the founder's trained ElevenLabs
+# voice, as W49 Arabic; HeyGen makes only the face clips from this audio. The Arabic-names splice stays off
+# (video.elevenlabs.arabic_names: false); no tones (W49 Arabic had none).
+provider: elevenlabs
+eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
+eleven_model: eleven_v4

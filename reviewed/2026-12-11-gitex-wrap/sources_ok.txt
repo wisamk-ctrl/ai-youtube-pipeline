@@ -1,0 +1,20 @@
+Arabic edition of 2026-12-11-gitex-wrap-en, written by hand in a chat session on 11 December 2026 from the English
+script (same stories in the same order, same sources, same figures; spoken in Jordanian Ammani Arabic per
+config/style_guide.md, captions and cards in MSA). No pipeline writer, critic or translation ran. items.json is a
+byte-for-byte copy of the English week's; no claim, figure or name was added. Every spoken fact traces to the same
+items as the English episode (see reviewed/2026-12-11-gitex-wrap-en/sources_ok.txt, whose founder checks carry over):
+- Opening, show size, venue, new shows, robotics park, air taxis, $7 trillion: item 48329b96a5 (official GITEX /
+  Dubai Media Office release, read in full). NOTE: "longevity and health" (new show) is in the English script but
+  not in this item's summary text; it rests on the full release read for the English edition. FOUNDER CHECK.
+- Summit agenda (power, computing, trust): item 894abd9ac5.
+- Mira Lab (27 federal entities, examples, ratings, March 2027, end of 2027): item 726b25c350 (Middle East AI News
+  citing WAM, read in full). 50 per cent in two years: the same item and W49 (WAM, 27 Nov).
+- Abu Dhabi TAMM / GovIQ (5 million users, eligibility and what-if, proactive, AI-native by 2027, 80+ projects): item
+  8c1759a795. FOUNDER CHECKED 2026-12-11 (English edition).
+- Fateen and Manaa: item c1cd1aea61 (Abu Dhabi Media Office summary). FOUNDER CHECK.
+- Dubai DET agentic government (search bar, advisor, directory; Digital Dubai DG; 50+ entities, WAM): item
+  12df6d7792. FOUNDER CHECKED 2026-12-11 (English edition).
+- Alibaba Cloud x Emaar: item 7bebe1e103 (search-result summaries only). FOUNDER CHECK.
+- Summit debate (Marcus, Osborne): item 808ae93cf3, opinions as reported by the press, attributed in the script.
+  FOUNDER CHECK.
+- Founder's view: translated from the English view; it is their opinion, not a sourced claim.

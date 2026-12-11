@@ -1,0 +1,91 @@
+{
+  "language": "ar",
+  "episode_title_en": "GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",
+  "title_options_en": [
+    "GITEX 2026 Wrap-Up: The Announcements That Matter for the Gulf",
+    "UAE Governments Put AI Agents in Public: GITEX 2026 Wrap-Up",
+    "GITEX 2026: Who Controls the AI Economy?"
+  ],
+  "thumbnail_text_en": "GITEX 2026: what mattered",
+  "thumbnail_text_b_en": "27 government agents, live",
+  "cold_open_hook_en": "More than six thousand exhibitors, more than a hundred and eighty countries, and one question: who controls the AI economy?",
+  "segments": [
+    {
+      "headline_en": "A Bigger GITEX, in a New Home",
+      "item_ids": [
+        "48329b96a5",
+        "894abd9ac5"
+      ],
+      "headline_ar": "جايتكس أكبر، في مقرّ جديد"
+    },
+    {
+      "headline_en": "Mira Lab: Testing Government Agents in Public",
+      "item_ids": [
+        "726b25c350"
+      ],
+      "headline_ar": "مختبر ميرا: وكلاء الحكومة أمام الجمهور"
+    },
+    {
+      "headline_en": "Abu Dhabi's TAMM Gets GovIQ",
+      "item_ids": [
+        "8c1759a795",
+        "c1cd1aea61"
+      ],
+      "headline_ar": "أبوظبي: تطبيق «تم» يضيف GovIQ"
+    },
+    {
+      "headline_en": "Dubai's Agentic Government",
+      "item_ids": [
+        "12df6d7792"
+      ],
+      "headline_ar": "دبي: حكومة الوكلاء الأذكياء"
+    },
+    {
+      "headline_en": "Alibaba Cloud and Emaar",
+      "item_ids": [
+        "7bebe1e103"
+      ],
+      "headline_ar": "علي بابا كلاود وإعمار"
+    },
+    {
+      "headline_en": "The Summit Debate: Who Sets the Rules?",
+      "item_ids": [
+        "808ae93cf3",
+        "894abd9ac5"
+      ],
+      "headline_ar": "نقاش القمة: من يضع القواعد؟"
+    }
+  ],
+  "quick_fire_item_ids": [],
+  "hashtags": [
+    "#جايتكس",
+    "#الذكاء_الاصطناعي",
+    "#الإمارات"
+  ],
+  "tags": [
+    "جايتكس",
+    "جايتكس جلوبال 2026",
+    "الذكاء الاصطناعي",
+    "وكلاء الذكاء الاصطناعي",
+    "الإمارات",
+    "دبي",
+    "أبوظبي",
+    "ميرا",
+    "تم",
+    "إعمار",
+    "علي بابا كلاود",
+    "GITEX",
+    "GITEX GLOBAL 2026",
+    "UAE",
+    "AI agents"
+  ],
+  "episode_title_ar": "حصيلة جايتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد",
+  "title_options_ar": [
+    "حصيلة جايتكس 2026: الإعلانات التي تهمّ الخليج",
+    "حكومات الإمارات تضع وكلاء الذكاء الاصطناعي أمام الجمهور في جايتكس 2026",
+    "جايتكس 2026: من يتحكّم في اقتصاد الذكاء الاصطناعي؟"
+  ],
+  "thumbnail_text_ar": "جايتكس 2026: الأهم",
+  "thumbnail_text_b_ar": "وكلاء 27 جهة اتحادية",
+  "cold_open_hook_ar": "أكثر من ستة آلاف عارض، من أكثر من مئة وثمانين دولة، وسؤال واحد: من يتحكّم في اقتصاد الذكاء الاصطناعي؟"
+}

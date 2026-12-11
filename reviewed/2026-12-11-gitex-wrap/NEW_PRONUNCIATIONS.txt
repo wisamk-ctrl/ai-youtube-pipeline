@@ -1,0 +1,47 @@
+Proposed pronunciation additions for the GITEX wrap-up, Arabic edition (2026-12-11). NOT applied: the config files
+were left untouched. Every entry is a guess until heard: run phase `voicelisten` on this week first (CLAUDE.md,
+founder 2026-11-30), then keep only the entries whose word came out wrong.
+
+How the voice text is built (checked in code): speakable() strips every vowel mark except the shadda, then the
+script's braced names are said in Latin (script_format.latin_name_map), then config/pronunciation_eleven.yaml wins
+for any word it lists. So a vowel-marked form only reaches ElevenLabs through config/pronunciation_eleven.yaml, and
+its key must be the word as the voice text holds it (shadda kept, other marks gone). A one-letter prefix (و ب ل ف)
+is handled by eleven_tts.respell.
+
+== config/pronunciation_eleven.yaml (ElevenLabs Arabic voice) ==
+
+# Founder 2026-12-11 (GITEX wrap-up Arabic): the UAE government assistant Mira is "Meera".
+ميرا: مِيرا
+# TAMM, Abu Dhabi's government app: "tamm", one syllable. Written «تمّ» in the script (the shadda stays in the
+# voice text), so the key carries the shadda.
+تمّ: تَمّ
+# Fateen, Abu Dhabi's procurement platform: "fa-TEEN".
+فطين: فَطِين
+# Manaa, Abu Dhabi's unsafe-product system: "ma-NA-'a".
+منعة: مَنَعَة
+# Mohamed Alabbar, Emaar's founder: "al-'ab-BAAR". The voice text keeps the shadda: «العبّار».
+العبّار: العَبّار
+# GovIQ: the script glosses it «جوف آي كيو{GovIQ}», so the voice gets "GovIQ" and may say "gov-ick". Only if it does:
+جوف آي كيو: Gov I Q
+
+Names left to the Latin (said by the voice as written in the braces, no entry proposed unless heard wrong):
+Expo City Dubai, Expand North Star, Unitree, Joby Aviation, Middle East AI News, Gulf News, Economy Middle East,
+Alibaba Cloud, DingTalk, Alibaba Mail, Quick BI, Feifei Li, Gary Marcus, George Osborne, OpenAI.
+- If "Feifei Li" comes out "Fee-fee Lee" and the founder wants the Mandarin "Fay-fay": فيفي لي: Fay-fay Lee
+- If "Joby" comes out "Jobby": جوبي أفييشن: Joe-bee Aviation
+
+Left in Arabic on purpose (no braces, the voice reads the Arabic):
+- جايتكس (GITEX, Arabic Wikipedia spelling; organisers say "JY-tex"). No braces: the Latin "GITEX" came out with a
+  hard G on HeyGen (LESSONS 2026-12-03). Listen to the first «جايتكس» in line 2. If ElevenLabs says it wrong:
+  جايتكس: جَايْتِكْس
+- إعمار (Emaar), زاوية (Zawya), وام (WAM), دبي الرقمية, دائرة الاقتصاد والسياحة: Arabic names, read as Arabic.
+
+== config/arabic_names.yaml (English episodes, only if the Arabic-names splice is ever turned back on; it is off) ==
+"Mohamed Alabbar": "محمد العبّار"
+"Emaar": "إعمار"
+"TAMM": "تمّ"
+"Fateen": "فطين"
+"Manaa": "منعة"
+
+== config/pronunciation.yaml / config/pronunciation_heygen_ar.yaml (HeyGen Arabic voice) ==
+None needed: this edition is voiced by ElevenLabs (speech.yaml provider: elevenlabs).
