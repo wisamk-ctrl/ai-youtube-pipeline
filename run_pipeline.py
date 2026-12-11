@@ -164,7 +164,13 @@ def _load_week(out: Path):
         if not (out / name).exists():
             sys.exit(f"{out / name} not found — run the script phase first.")
     items = [NewsItem.from_dict(d) for d in json.loads((out / "items.json").read_text(encoding="utf-8"))]
-    plan = EditorialPlan.model_validate(json.loads((out / "plan.json").read_text(encoding="utf-8")))
+    raw = json.loads((out / "plan.json").read_text(encoding="utf-8"))   # A/B test only: fill a short plan's gaps
+    raw.setdefault("episode_title_ar", ""); raw.setdefault("cold_open_hook_en", "")
+    raw.setdefault("quick_fire_item_ids", []); raw.setdefault("thumbnail_text_ar", "")
+    for seg in raw.get("segments", []):
+        for k, v in (("track", "other"), ("angle", ""), ("enterprise_impact", ""), ("broll_ideas", []), ("approx_seconds", 0)):
+            seg.setdefault(k, v)
+    plan = EditorialPlan.model_validate(raw)
     script = (out / "script.md").read_text(encoding="utf-8").rstrip("\n")
     rounds = json.loads((out / "critique.json").read_text(encoding="utf-8"))
     return items, plan, script, rounds
