@@ -108,6 +108,16 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - **News watch:** follows the GITEX press office, where releases are flagged on sight, and the wider #GITEXGLOBAL coverage, flagged when several outlets carry an announcement. These run as two `google_news_sites` searches, and GITEX is a watched name.
 - **Breaking Shorts:** up to 3 a day until Friday 11 Dec 23:59 Gulf time (`breaking.event_limit`). After that it falls back to `max_per_day`, which is 2.
 
+## After Sunday 13 Dec: savings merges and the previews cleanup (founder 2026-12-11)
+- **Merge, one at a time with the full suite, after W50 is out:** `savings-claude` (only if the A/B critic score on W49
+  matches the current critic), `savings-render` (lighter quick phases, shared face store), `savings-repo-size`
+  (preview media to the `preview-media` release), `local-render`. Already on main: `savings-ops`, `savings-newswatch`.
+- **Previews cleanup: APPROVED by the founder (2026-12-11)**, to run after `savings-repo-size` is merged and one real
+  preview has landed its media on the `preview-media` release. Copy the media still in the `previews` tree to the
+  release, then replace the branch with one parentless commit holding the text and pictures (keep `lab/`), pushed with
+  `--force-with-lease`. Accepted cost: the branch history and every old `raw/previews/…` video or audio link stop
+  working; only the latest preview per week survives. Plan in the `savings-repo-size` report (LESSONS 2026-12-11).
+
 ## Plan after Sunday 13 Dec: render on the founder's Macs (founder 2026-12-10)
 - **Spare Mac** (2015 15-inch MacBook Pro, 4-core i7, 16 GB, latest macOS through OpenCore, new battery):
   - **Jobs:** the small scheduled runs (news-watch, social, release, channel) as a self-hosted runner.
