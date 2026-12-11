@@ -5,92 +5,93 @@
   "kind": "photo",
   "payload": "Microsoft headquarters",
   "start": 0.0,
-  "end": 8.64,
-  "seconds": 8.64,
+  "end": 7.57,
+  "seconds": 7.57,
   "notes": [
-   "no checked photo; house network animation"
+   "no checked photo; house network animation",
+   "reused from the last render"
   ],
   "asset": "f17627b7d79693299409284c.mp4",
-  "line": "انقطاع مايكروسوفت (Microsoft) بتشرين التاني كان أكبر انقطاع بـ2026 هيك بتقول أوكلا (Ookla)، الشركة اللي بتملك داون ديتيكتور (Downdetector)"
+  "line": "انقطاع مايكروسوفت (Microsoft) بتشرين التاني كان أكبر انقطاع بـ2026 هيك بتقول أوكلا (Ookla)، الشركة اللي بتملك"
  },
  {
   "n": 2,
   "mode": "visual",
   "kind": "number",
   "payload": "3.95 مليون | بلاغ من المستخدمين في يوم واحد",
-  "start": 8.64,
-  "end": 14.72,
-  "seconds": 6.08,
+  "start": 7.57,
+  "end": 15.88,
+  "seconds": 8.31,
   "notes": [],
   "asset": "50174002aeb28f81a0f60d2c.mp4",
-  "line": "وصل لحوالي تلاتة فاصلة خمسة وتسعين مليون بلاغ من المستخدمين بيوم واحد"
+  "line": "داون ديتيكتور (Downdetector) ووصل عدد البلاغات من المستخدمين لحوالي تلاتة فاصلة خمسة وتسعين مليون بلاغ بيوم واحد"
  },
  {
   "n": 3,
   "mode": "visual",
   "kind": "stock",
   "payload": "office tower at night, floors going dark",
-  "start": 14.72,
-  "end": 21.24,
-  "seconds": 6.52,
+  "start": 15.88,
+  "end": 22.88,
+  "seconds": 7.0,
   "notes": [
    "our own generated clip"
   ],
   "asset": "shot_002_stock.mp4",
-  "line": "أوتلوك (Outlook) وتيمز (Teams) تضرّروا وكمان مايكروسوفت تلات مية خمسة وستين (Microsoft 365) وكوبايلوت (Copilot)"
+  "line": "الانقطاع أثّر على خدمات أوتلوك (Outlook) وتيمز (Teams) وكمان مايكروسوفت تلات مية خمسة وستين (Microsoft 365) وكوبايلوت (Copilot)"
  },
  {
   "n": 4,
   "mode": "visual",
   "kind": "stock",
   "payload": "server hall with one dark row of racks",
-  "start": 21.24,
-  "end": 27.72,
-  "seconds": 6.48,
+  "start": 22.88,
+  "end": 29.6,
+  "seconds": 6.72,
   "notes": [
    "our own generated clip"
   ],
   "asset": "shot_003_stock.mp4",
-  "line": "والعطل ضل حوالي عشرين ساعة المستشفيات والجهات الحكومية وخدمات الهجرة كمان"
+  "line": "والمشكلة ضلّت حوالي عشرين ساعة المستشفيات والجهات الحكومية وخدمات الهجرة كمان"
  },
  {
   "n": 5,
   "mode": "visual",
   "kind": "photo",
   "payload": "YouTube headquarters",
-  "start": 27.72,
-  "end": 34.88,
-  "seconds": 7.16,
+  "start": 29.6,
+  "end": 38.42,
+  "seconds": 8.82,
   "notes": [
    "no checked photo; house backdrop"
   ],
   "asset": "8e1500dbd7828e29d9bbe3f2.mp4",
-  "line": "حسّوا فيه، حسب التقرير يوتيوب (YouTube) إجا تاني، بحوالي اتنين فاصلة سبعة وسبعين مليون بلاغ بشباط"
+  "line": "حسّوا فيه، حسب التقرير ويوتيوب (YouTube) إجا بالمركز التاني، بحوالي اتنين فاصلة سبعة وسبعين مليون بلاغ، بانقطاع صار بشباط"
  },
  {
   "n": 6,
   "mode": "visual",
   "kind": "stock",
   "payload": "network traffic jamming at a gateway ring",
-  "start": 34.88,
-  "end": 41.16,
-  "seconds": 6.28,
+  "start": 38.42,
+  "end": 44.24,
+  "seconds": 5.82,
   "notes": [
    "our own generated clip"
   ],
   "asset": "shot_005_stock.mp4",
-  "line": "أوكلا بتقول إنّه الانقطاعات مش بالضرورة صارت تصير أكتر، بس حجمها بيكبر"
+  "line": "أوكلا بتقول إنّه الانقطاعات مش بالضرورة عم تزيد، بس حجمها عم يكبر"
  },
  {
   "n": 7,
   "mode": "visual",
   "kind": "title",
   "payload": "بديل احتياطي لأدوات عملك؟",
-  "start": 41.16,
-  "end": 46.13,
-  "seconds": 4.97,
+  "start": 44.24,
+  "end": 51.28,
+  "seconds": 7.04,
   "notes": [],
   "asset": "5c1132ee830a6c4737c0161c.mp4",
-  "line": "شو رأيكم، الشركات بالخليج تخلّي عندها بديل احتياطي لأدوات الشغل؟"
+  "line": "طيب، بعد هالخبر، شو رأيكم: هل المفروض الشركات بالخليج يكون عندها بديل احتياطي لأدوات الشغل؟"
  }
 ]
