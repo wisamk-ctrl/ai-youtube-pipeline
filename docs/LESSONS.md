@@ -1347,3 +1347,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
   visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
 
+## 2026-12-11: the Arabic closing line never played
+- **What:** the founder picked the Arabic breaking-Short outro on 8 December and `breaking_ar.py` wrote it into every
+  twin's `breaking.yaml`, but `post/shorts.py` mixed a closing line only when the language was `en`. The four Arabic
+  Shorts posted on 11 December ended on a silent card.
+- **Enforced in:** `shorts.outro_for` (a Short's own recording plays in any language; the default English line stays
+  English-only) and `tests/test_shorts_hook.py`. A recording added for a new language needs a render looked at to
+  the last second, not only the file committed.
+

@@ -199,6 +199,16 @@ padding:.12em .45em .22em;border-radius:.35em;text-shadow:{'none' if (theme or H
 
 
 FACE_H = W                         # the presenter's square at the top of the closing card
+def outro_for(breaking: dict | None, cfg: dict) -> Path | None:
+    """The closing line this Short speaks, or None. A Short that names its own recording (breaking.yaml `outro`)
+    plays it in any language; the default recording is English and plays on English weeks only."""
+    own = str((breaking or {}).get("outro") or "")
+    f = Path(own or OUTRO)
+    if not f.is_absolute():
+        f = Path(__file__).resolve().parents[2] / f
+    return f if f.exists() and (own or str(cfg.get("language", "")) == "en") else None
+
+
 FACE_LEAD = 0.3                    # the outro starts this long after the story ends (filter_graph)
 
 
@@ -447,10 +457,13 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
             from pipeline.post import audio as audio_mod
             bed_wav = audio_mod.music_loop(dest_dir / "bed.wav")
             bed_gain = float(s.get("music_lufs", -30)) - audio_mod.measure(bed_wav)["input_i"]
-        # The spoken pointer to the full episode (founder 2026-11-18), English weeks only for now.
+        # The spoken pointer to the full episode (founder 2026-11-18). The default recording is English, so it plays
+        # on English weeks only; a Short that names its own recording (breaking.yaml `outro`, e.g. the Arabic twin's,
+        # founder 2026-12-08) plays that one in any language. Until 2026-12-11 the language test also blocked the
+        # Arabic recording, so no Arabic Short ever spoke its closing line.
         outro_s, outro_gain = 0.0, 0.0
-        outro_file = Path((breaking or {}).get("outro") or OUTRO)
-        if outro_file.exists() and str(cfg.get("language", "")) == "en":
+        outro_file = outro_for(breaking, cfg) or OUTRO
+        if outro_for(breaking, cfg):
             from pipeline.post import audio as audio_mod
             outro_s = audio_mod.duration_of(outro_file)
             outro_gain = min(12.0, -14.0 - audio_mod.measure(outro_file)["input_i"])
