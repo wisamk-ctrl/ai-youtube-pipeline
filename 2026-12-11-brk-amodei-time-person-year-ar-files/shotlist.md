@@ -11,10 +11,10 @@ Face on screen **0%** · 7 shots · 0 source · 2 number · 1 title · 1 stock �
 |---|---|---|
 | 0:00–0:09 | photo | Anthropic headquarters |
 | 0:09–0:14 | photo | OpenAI headquarters |
-| 0:14–0:18 | photo | Sam Jacobs / سام جيكوبز, رئيس تحرير تايم |
-| 0:18–0:24 | stock | glowing sphere of connections, AI model |
-| 0:24–0:29 | number | 111.50 دولار / سعر سهم أنثروبيك عند الإدراج في ناسداك |
-| 0:29–0:34 | number | 111.50 دولار / سعر سهم أنثروبيك عند الإدراج في ناسداك |
-| 0:34–0:40 | title | القرار لكم يا شركات الخليج |
+| 0:14–0:21 | photo | Sam Jacobs / سام جيكوبز, رئيس تحرير تايم |
+| 0:21–0:26 | stock | glowing sphere of connections, AI model |
+| 0:26–0:31 | number | 111.50 دولار / سعر سهم أنثروبيك عند الإدراج في ناسداك |
+| 0:31–0:36 | number | 111.50 دولار / سعر سهم أنثروبيك عند الإدراج في ناسداك |
+| 0:36–0:44 | title | القرار لكم يا شركات الخليج |
 
 </details>
