@@ -646,7 +646,8 @@ jobs:
         # instead of the week's GB-sized artifact.
         if: success() && inputs.phase == 'prepare'
         run: python -m pipeline.local kit "${{ inputs.week }}" "$RUNNER_TEMP/kit"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+      - name: Upload the kit (prepare)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: success() && inputs.phase == 'prepare'
         with:
           name: ${{ inputs.test_run && 'test-' || '' }}kit-week-${{ inputs.week }}   # a timing test never makes the real kit
