@@ -24,7 +24,7 @@ Names in the title (in 3+ Shorts), by median views against 18 overall:
 - OpenAI: 25 over 10 Shorts
 - Microsoft: 18 over 3 Shorts
 - Google: 13 over 3 Shorts
-- Anthropic: 9 over 6 Shorts
+- Anthropic: 10 over 6 Shorts
 
 Watched furthest (average share viewed):
 - Six US Outages in Six Days (122%)
