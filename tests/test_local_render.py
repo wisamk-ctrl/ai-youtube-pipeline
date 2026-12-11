@@ -202,6 +202,30 @@ def test_prepare_records_every_search_the_render_can_make(tmp_path, monkeypatch)
     assert idx["rules"] == va.STOCK_RULES
 
 
+def test_prepare_records_the_searches_of_the_directed_script(tmp_path, on_github, monkeypatch):
+    """2026-12-11: prepare read the searches from script.md as it lay there. A script with no shots yet gave only the
+    house searches, and the Mac's render, which directs it from the kept shots, stopped on the first real one."""
+    import run_pipeline as rp
+    from pipeline.post import visual_assets as va
+    from pipeline.scripting import director
+    out = tmp_path / "2026-W50-en"
+    out.mkdir()
+    plain = "Plain words only, no shots at all here."
+    (out / "script.md").write_text(plain + "\n")
+    directed = "[Visual: stock robot lab]\n" + plain
+    asked, calls = [], []
+    monkeypatch.setattr(director, "direct", lambda *a, **k: calls.append(1) or directed)   # never the real director
+    monkeypatch.setattr(va, "stock_search", lambda cfg: ("test", lambda q: asked.append(q) or [{"id": "pixabay_1"}]))
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    rp._prepare_rest({**_director_cfg(), "visuals": {"enabled": True}}, out)
+    idx = json.loads((out / "stock_index.json").read_text())
+    assert calls == [1] and "robot lab" in idx["searches"] and "robot lab" in asked
+    assert (out / "script.md").read_text().startswith("[Visual: stock robot lab]")   # the kit carries the shots
+    assert (out / "local_kit.json").exists()
+    rp._prepare_rest({**_director_cfg(), "visuals": {"enabled": True}}, out)          # directed already: not asked again
+    assert calls == [1]
+
+
 def test_the_mac_reads_the_recorded_answers_and_stops_on_a_search_it_has_none_for(tmp_path, on_mac):
     from pipeline.post import visual_assets as va
     out = tmp_path / "2026-W50"
@@ -408,6 +432,7 @@ def test_the_mac_render_never_carries_a_paid_key_and_matches_githubs_whisper(mon
     monkeypatch.setenv("NO_SPEND", "1")
     env = rl.child_env("o/r", "final", False, "/opt/ff/bin")
     assert not any(k in env for k in rl.PAID_KEYS) and "NO_SPEND" not in env
+    assert {"ANTHROPIC_API_KEY", "HEYGEN_API_KEY", "ELEVENLABS_API_KEY", "PIXABAY_API_KEY"} <= set(rl.PAID_KEYS)
     assert env["LOCAL_RENDER"] == "1" and env["FINAL_4K"] == "1" and "DRAFT" not in env
     assert env["GITHUB_REPOSITORY"] == "o/r" and env["PATH"].startswith("/opt/ff/bin")
     wf = yaml.safe_load((ROOT / ".github/workflows/weekly.yml").read_text())["jobs"]["render"]["env"]

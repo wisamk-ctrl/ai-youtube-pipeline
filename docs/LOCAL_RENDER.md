@@ -108,6 +108,11 @@ When it finishes, it prints **NEXT:**.
 
 The video is at `~/ai-youtube-pipeline/output/2026-W50/final_subtitled.mp4`. Open it in Finder and watch it.
 
+**The Mac's final is not visually checked on the Mac.** On GitHub a model looks at a frame of every shot beside its
+line (the visual check). That check costs money and needs a key, and the Mac holds none (the command also drops any
+key your shell has, the model's key included), so on the Mac it is written down as "did not run" and nothing is
+flagged. Your own watching in this step is the only check of the picture before it is published.
+
 ### C. Publish (after you have watched it)
 
 ```

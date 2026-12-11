@@ -46,7 +46,8 @@ from scripts import local_release as lr  # noqa: E402
 WEEK_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,80}$")
 # Keys this run must never use, whatever the shell holds (no purchases from the laptop; stock from the recorded
 # answers so the clips are those GitHub's searches gave).
-PAID_KEYS = ("HEYGEN_API_KEY", "ELEVENLABS_API_KEY", "DID_API_KEY", "PIXABAY_API_KEY", "PEXELS_API_KEY")
+PAID_KEYS = ("HEYGEN_API_KEY", "ELEVENLABS_API_KEY", "DID_API_KEY", "PIXABAY_API_KEY", "PEXELS_API_KEY",
+             "ANTHROPIC_API_KEY")   # 2026-12-11: no model is asked from the laptop either (the visual check included)
 ENCODERS = ("libx264", "aac", "libmp3lame", "pcm_s16le")
 FILTERS = ("ass", "subtitles", "drawtext", "loudnorm", "ebur128", "zoompan", "xfade", "overlay", "scale")
 FONTS = ("Noto Naskh Arabic", "Noto Sans Arabic", "Lato")

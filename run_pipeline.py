@@ -791,7 +791,9 @@ def _prepare_rest(cfg: dict, out: Path) -> None:
     from pipeline.post.visual_assets import write_stock_index
     script = (out / "script.md").read_text(encoding="utf-8")
     if cfg.get("visuals", {}).get("enabled"):
-        write_stock_index(script, cfg, out)
+        # 2026-12-11: the searches are those of the directed script, the one the Mac renders. Read from a script with
+        # no shots yet, only the house searches were recorded and the Mac stopped on the first real one.
+        write_stock_index(_directed(cfg, out, script), cfg, out)
     else:
         (out / local.STOCK_INDEX).write_text('{"version": 1, "searches": {}, "ids": {}}\n', encoding="utf-8")
     local.write_manifest(out, ROOT)
