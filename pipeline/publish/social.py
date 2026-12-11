@@ -40,6 +40,7 @@ import requests
 
 log = logging.getLogger(__name__)
 
+from pipeline.publish.pending import lookup_due, via as held_by
 from pipeline.publish.release_status import NEEDS, PLATFORMS
 LI = "https://api.linkedin.com"
 IG = "https://graph.instagram.com"
@@ -78,9 +79,10 @@ class Unconfirmed(RuntimeError):
     """The platform already has the video but did not confirm it went live. Never retried automatically:
     2026-11-17 a retry after such an error posted the same Short to TikTok twice."""
 
-    def __init__(self, message: str, ref: str = ""):
+    def __init__(self, message: str, ref: str = "", via: str = ""):
         super().__init__(message)
         self.ref = ref
+        self.via = via     # "buffer": the service keeps the post under `ref`, so a later run can read how it ended
 
 
 def merge_posts(remote: list[dict[str, Any]], ours: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -96,7 +98,10 @@ def merge_posts(remote: list[dict[str, Any]], ours: list[dict[str, Any]]) -> lis
             continue
         for p, r in o.get("posts", {}).items():
             theirs = e["posts"].get(p, {})
-            if int(r.get("attempts", 0)) > int(theirs.get("attempts", 0)):
+            more, same = (int(r.get("attempts", 0)) > int(theirs.get("attempts", 0)),
+                          int(r.get("attempts", 0)) == int(theirs.get("attempts", 0)))
+            # ...or when this run read how a post left "unconfirmed" ended (confirm_pending): no new attempt
+            if more or (same and theirs.get("status") == "unconfirmed" and r.get("status") != "unconfirmed"):
                 e["posts"][p] = r
     have = {e["id"] for e in remote}
     return remote + [e for e in ours if e["id"] not in have]
@@ -590,9 +595,21 @@ class Buffer:
                                f"Buffer: {len(ids)} {service} channels are connected; keep exactly one")
         return ids[0]
 
-    def post(self, service: str, text: str, video_url: str = "", link: str = "", wait_s: int = 900) -> dict[str, Any]:
+    def state(self, pid: str) -> dict[str, str]:
+        """How a post made earlier stands now (a read, nothing is sent): `status` is Buffer's own word ("sent",
+        "error", "sending", …) or "absent" when Buffer answers that it has no such post. A request that fails
+        raises: not being able to read a post is not the same as the post being gone."""
+        st = self._gql(self.STATUS, id=pid).get("post")
+        if not st:
+            return {"status": "absent", "url": "", "error": ""}
+        return {"status": str(st.get("status") or ""), "url": st.get("externalLink") or "",
+                "error": (st.get("error") or {}).get("message") or ""}
+
+    def post(self, service: str, text: str, video_url: str = "", link: str = "", wait_s: int = 180) -> dict[str, Any]:
         """A Reel from a public video URL, or (Facebook) a post with a link card. Returns the Buffer post id and
-        the post's address on the platform once it is live."""
+        the post's address on the platform once it is live. A post Buffer is still sending after `wait_s` is not
+        waited for (2026-12-11: 900 s held the posting queue for a quarter of an hour and then failed the run):
+        it is raised as Unconfirmed with its id, and the next posting run reads how it ended (confirm_pending)."""
         if video_url:
             meta = ({"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True} if service == "instagram"
                     else {"isAiGenerated": True} if service == "tiktok"   # TikTok's AI-generated label (founder 2026-11-25)
@@ -612,13 +629,15 @@ class Buffer:
             try:
                 st = self._gql(self.STATUS, id=pid)["post"]
             except Exception as exc:  # noqa: BLE001 — the post exists; a failed status read is not a failed post
-                raise Unconfirmed(f"Buffer {service}: post {pid} made, status not read ({exc})", ref=pid) from exc
+                raise Unconfirmed(f"Buffer {service}: post {pid} made, status not read ({exc})", ref=pid,
+                                  via="buffer") from exc
             if st["status"] == "sent":
                 return {"buffer_id": pid, "url": st.get("externalLink") or "", "via": "buffer"}
             if st["status"] == "error":
                 raise RuntimeError(f"Buffer {service}: {(st.get('error') or {}).get('message') or 'publishing failed'}")
             if waited >= wait_s:
-                raise Unconfirmed(f"Buffer {service}: post {pid} still {st['status']} after {waited} s", ref=pid)
+                raise Unconfirmed(f"Buffer {service}: post {pid} still {st['status']} after {waited} s", ref=pid,
+                                  via="buffer")
             self.sleep(15)
             waited += 15
 
@@ -742,6 +761,56 @@ def relay_poster(service: str, via: "Composio | Buffer"):
     return post
 
 
+# ── Posts a service was still sending when the run stopped waiting ─────────────
+HELD = ("Sent to Buffer (post {ref}), not confirmed yet. The next posting run reads how it ended and writes the "
+        "link or the failure here; it is not sent again unless Buffer reports that it failed.")
+
+
+def checkers() -> dict[str, Callable[[str], dict[str, str]]]:
+    """How to read a held post's state, per service: only Buffer keeps a post we can ask about by its id."""
+    key = os.environ.get("BUFFER_API_KEY")
+    return {"buffer": Buffer(key).state} if key else {}
+
+
+def confirm_pending(queue: list[dict[str, Any]], check: dict[str, Callable[[str], dict[str, str]]],
+                    cfg: dict[str, Any] | None = None, now: datetime | None = None) -> list[str]:
+    """Read how every post left "unconfirmed" at Buffer ended, and write it into its record. One line per post.
+
+    sent → posted, with its link. Failed at Buffer, or Buffer no longer has it → failed, so post_due sends it
+    again (the only way an unconfirmed post is ever retried: 2026-11-17, a retry on a guess posted a Short to
+    TikTok twice). Still sending, or the state could not be read → left as it is for the next run."""
+    now = now or datetime.now(timezone.utc)
+    stamp, lines = now.strftime("%Y-%m-%dT%H:%M:%SZ"), []
+    limit = int((cfg or {}).get("social", {}).get("max_attempts", 3))
+    for e in queue:
+        for p, r in e.get("posts", {}).items():
+            if not lookup_due(r, now) or held_by(r) not in check:
+                continue
+            ref = str(r["ref"])
+            try:
+                st = check[held_by(r)](ref)
+            except Exception as exc:  # noqa: BLE001 — not read is not failed: nothing changes, the next run asks again
+                lines.append(f"⏳ {e['id']} {p}: Buffer post {ref} could not be read ({str(exc)[:200]}); "
+                             "not sent again, the next posting run asks again")
+                continue
+            if st["status"] == "sent":
+                r.update(status="posted", buffer_id=ref, url=st.get("url") or "", via="buffer", confirmed=stamp)
+                r.pop("error", None), r.pop("note", None)
+                lines.append(f"✅ {e['id']} {p}: confirmed by Buffer (post {ref}) {r['url']}".rstrip())
+            elif st["status"] in ("error", "absent"):
+                why = (f"Buffer no longer has post {ref}" if st["status"] == "absent"
+                       else f"Buffer reports post {ref} failed: {st.get('error') or 'publishing failed'}")
+                gave_up = int(r.get("attempts", 0)) >= limit
+                r.update(status="skipped" if gave_up else "failed", error=why[:500])
+                r.pop("note", None)
+                lines.append(f"❌ {e['id']} {p}: {why}; gave up after {r.get('attempts')} tries" if gave_up
+                             else f"🔁 {e['id']} {p}: {why}; sending it again")
+            else:
+                r.update(via="buffer", note=HELD.format(ref=ref) + f" Still {st['status']} at {stamp}.")
+                lines.append(f"⏳ {e['id']} {p}: Buffer post {ref} still {st['status']}; not sent again")
+    return lines
+
+
 # ── Posting ──────────────────────────────────────────────────────────────────
 def after_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime) -> bool:
     """An entry with `after` (the Arabic twin of a breaking Short, founder 2026-12-06) waits until the entry it names
@@ -791,6 +860,11 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 res = posters[p](e, local)
             except Unconfirmed as exc:
                 r.update(status="unconfirmed", ref=exc.ref, error=str(exc)[:500], at=stamp)
+                if exc.ref and exc.via == "buffer":   # Buffer keeps the post: its state is read by the next run
+                    r.update(via="buffer", note=HELD.format(ref=exc.ref))
+                    lines.append(f"⏳ {e['id']} {p}: sent to Buffer (post {exc.ref}), not confirmed yet, not sent "
+                                 f"again; the next posting run reads how it ended ({exc})")
+                    continue
                 lines.append(f"⚠️ {e['id']} {p}: may already be live, not sent again; check it by hand ({exc})")
                 continue
             except Exception as exc:  # noqa: BLE001 — one platform failing must not stop the others

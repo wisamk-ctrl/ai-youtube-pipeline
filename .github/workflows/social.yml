@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write          # the report on the "Breaking Shorts" issue (scripts/social.py post --report)
 
 concurrency:
   group: social-queue
@@ -51,20 +52,18 @@ jobs:
       COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
       SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
     steps:
+      # main as it is when this job leaves the queue (2026-12-11): a run that waited behind breaking-post would
+      # otherwise post from the queue as it was when the run was created, and send a Short a second time.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: main
       - name: Anything to do?
         id: due
         run: |
           a="${{ inputs.action || 'post' }}"
           if [ "$a" = post ] && [ -z "${{ inputs.id }}" ]; then
-            python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, pathlib, datetime as d
-          q = pathlib.Path("data/social_queue.json")
-          now = d.datetime.now(d.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-          due = [e for e in (json.loads(q.read_text()) if q.exists() else [])
-                 if e.get("approved") and e["due"] <= now and any(r.get("status") not in ("posted", "skipped", "unconfirmed") for r in e["posts"].values())]
-          print(f"run={'true' if due else 'false'}")
-          PY
+            # an approved entry whose time has come, or a post Buffer was still sending when a run stopped waiting
+            python3 scripts/social_due.py >> "$GITHUB_OUTPUT"
           else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         if: steps.due.outputs.run == 'true'
@@ -97,9 +96,12 @@ jobs:
           ACTION: ${{ inputs.action || 'post' }}
           WEEK: ${{ inputs.week }}
           ONLY: ${{ inputs.id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
         run: |
           case "$ACTION" in
-            post) python scripts/social.py post ${ONLY:+--id "$ONLY"} ;;
+            post) python scripts/social.py post --report ${ONLY:+--id "$ONLY"} ;;
             *) python scripts/social.py "$ACTION" $WEEK ;;
           esac
           # Approving a week also uploads its episode (scheduled, see publish: in settings.yaml); the upload

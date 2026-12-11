@@ -49,7 +49,8 @@ def test_render_dispatches_the_post_and_post_workflow_accepts_it():
     post = yaml.safe_load((ROOT / ".github/workflows/breaking-post.yml").read_text(encoding="utf-8"))
     on = post.get("on") or post.get(True)
     assert "week" in on["workflow_dispatch"]["inputs"]
-    assert "workflow_dispatch" in post["jobs"]["post"]["if"]
+    assert "workflow_dispatch" in post["jobs"]["approve"]["if"]      # the job that records the approval (2026-12-11)
+    assert post["jobs"]["post"]["needs"] == "approve"
 
 
 def test_never_means_on_with_no_end_date():

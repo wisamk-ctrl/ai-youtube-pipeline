@@ -11,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from pipeline.publish.pending import lookup_due
+
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _BROKEN = ("refused", "not usable", "NOT the show's channel", "no Page connected")
 
@@ -31,6 +33,8 @@ def queue_problems(queue: list[dict[str, Any]], now: datetime, stuck_hours: floa
             s, err, tag = r.get("status"), r.get("error", ""), f"{e['id']} on {p}"
             if s == "failed":
                 out.append(f"{tag}: failed, will retry ({err})")
+            elif s == "unconfirmed" and lookup_due(r, now):   # Buffer still has it: the posting run reads its state
+                out.append(f"{tag}: sent to Buffer (post {r['ref']}), not confirmed yet; the posting run reads how it ended")
             elif s == "unconfirmed":
                 out.append(f"{tag}: may already be live and was not sent again; check it by hand ({err})")
             elif s == "skipped" and err and not r.get("note"):
