@@ -70,6 +70,13 @@ def queued_line(week: str, queue: Path = ROOT / "data" / "social_queue.json") ->
     return f"Goes out with the hourly posting run from {e['due'][:16].replace('T', ' ')} UTC.{first}"
 
 
+def short_url(repo: str, week: str) -> str:
+    """The Short's watchable copy: an asset of the `preview-media` release since 2026-12-11 (scripts/preview_media.py),
+    no longer a file on the previews branch."""
+    from scripts.preview_media import url
+    return url(f"{week}-files/short_01.mp4", repo)
+
+
 def main(kind: str, week: str, extra: str = "") -> None:
     repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
     folder = ROOT / "reviewed" / week
@@ -81,7 +88,7 @@ def main(kind: str, week: str, extra: str = "") -> None:
         body = (f"**New {what} drafted: `{week}`**\n\nRendering now (about 5 minutes). The script, line by line "
                 f"with the article each line rests on:\n\n{src}\n\nI'll post the video link here when it's ready.")
     elif kind == "ready":
-        url = f"https://github.com/{repo}/raw/previews/{week}-files/short_01.mp4"
+        url = short_url(repo, week)
         from pipeline.config import load_settings
         from pipeline.publish.social import channels_line
         where = channels_line(load_settings())
@@ -108,7 +115,7 @@ def main(kind: str, week: str, extra: str = "") -> None:
     from scripts.notify import whatsapp
     issue = f"https://github.com/{repo}/issues?q=is%3Aopen+%22Breaking+Shorts%22+in%3Atitle"
     whatsapp({"drafted": f"AI This Week: breaking Short script ready, video rendering (~10 min).\n{week}\nScript and sources: {issue}",
-              "ready": f"AI This Week: breaking Short ready to check.\n▶️ https://github.com/{repo}/raw/previews/{week}-files/short_01.mp4\n"
+              "ready": f"AI This Week: breaking Short ready to check.\n▶️ {short_url(repo, week)}\n"
                        f"To publish, reply on the Breaking Shorts issue: post {week}\n{issue}"}.get(
         kind, f"AI This Week: NOT POSTED {week}. The posting step failed.\n{issue}" if kind == "failed"
         else f"AI This Week: {week} approved. {queued_line(week)}" if kind == "queued"

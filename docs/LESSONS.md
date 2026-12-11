@@ -62,7 +62,7 @@ Add to this file whenever a run teaches something. Editorial lessons for the scr
 | Artifacts | Named `week-<week>`; kept 90 days (the public-repo maximum, was 30); anyone can download them while the repo is public |
 | Cancel stale runs before acting on their output | Repair phrase keys depend on the code version; clips were made only after a run on current code |
 | Parallel agents in one checkout | Unfinished work goes to a `wip/` branch, never main (main is what the weekly run uses); review + full tests before main |
-| This session's sandbox | Cannot download artifacts or HeyGen CDN files → previews come through the `previews` branch |
+| This session's sandbox | Cannot download artifacts or HeyGen CDN files → previews come through the `previews` branch (text, pictures) and the `preview-media` release (videos, Shorts, voice reads; release downloads work here) |
 | Billing | GitHub Actions minutes ran out on a private repo → repo made public (founder: stays public for now) |
 | Two runs for one week race (review #13) | The later upload of `week-<week>` wins → `concurrency:` per week in `weekly.yml` (queue, never cancel); one group for all `preview` runs (they force-push one branch) |
 | A stray script run can shadow a rendered week | The render job takes the *newest* `week-<week>`; a script run's video-less upload would win → the script job refuses when the newest artifact holds `talking_head.mp4`, unless `force: true` |
@@ -1346,4 +1346,22 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   not unfaithful). Captions take the voice's month names in standard spelling.
 - **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
   visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
+
+## 2026-12-11: the repo reached 7.4 GB because of the previews branch
+- **Measured** (REST API): repo size 7,438,300 KB. The `previews` branch held 139 commits (all since 2026-12-01) and
+  2,660 distinct files totalling 7.73 GB, of which 7.55 GB were MP4s (episode previews 6.97 GB, Shorts in
+  `<week>-files/` 0.40 GB, `fetch/` 0.18 GB); its current tree was only 2.43 GB. Video does not compress or delta in
+  git, so every preview (30-90 MB, about ten a day) stayed in the history for good. `main` is 66 MB;
+  `data/news_watch.json` (7.9 MB, 290 commits since 2026-11-17, 12 a day) packs to about 30 KB per version, so it
+  is churn, not size.
+- **Cause:** `scripts/preview.sh`'s 2.5 GB cap bounded the branch's tree, not its history.
+- **Enforced in:** `scripts/preview_media.py` (videos, Shorts and voice reads are assets of the rolling release
+  `preview-media`, replaced in place, the oldest pruned past 20 GB or 900 assets), called by `scripts/preview.sh`
+  before the branch push; the branch keeps text and pictures only, an older copy of a moved file leaves it, and a
+  video-only preview makes no branch commit. Links: `scripts/review_issue.py`, `scripts/breaking_issue.py`;
+  `visual-check.yml` reads the release first. `tests/test_preview_media.py` runs preview.sh against a local remote.
+- **Still to do (founder's approval):** the one-off history cleanup of the branch (a force-push); until then the
+  repo stays at its size, it just stops growing by the videos.
+- **Rule:** nothing binary and recurring is committed; it goes to a release asset (as voice-, listen- and social-
+  releases already do).
 

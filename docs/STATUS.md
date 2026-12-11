@@ -180,7 +180,9 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - Tests: `python -m pytest -q tests` (78 passing)
 - Re-plan shots: weekly-roundup phase `direct`, week `<week>`
 - HeyGen IDs: run the `heygen-assets` workflow
-- Watchable copy of any week: run the `preview` workflow; the MP4 lands on branch `previews`
+- Watchable copy of any week: run the `preview` workflow; the MP4 lands on the release `preview-media`
+  (`https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/preview-media/<week>.mp4`, Shorts as
+  `<week>-files.short_01.mp4`), the text files on branch `previews` (since 2026-12-11)
 
 ## Own-voice route (founder decision 2026-11-08)
 The founder reads the script himself; no avatar, no lip-sync, no HeyGen credits.
@@ -201,7 +203,7 @@ The own-voice edit now follows the approved script (`pipeline/video/guided.py`),
   `guided: false` switches it off.
 - **How to run a recording:** commit the file(s) + `reviewed/<week>/voice.yaml` → weekly-roundup phase
   **`voicecheck`** (minutes: cleaned read + report, no video) → `preview` workflow with `what: voice` →
-  `<week>-voice.mp3` and `<week>-voice.md` on the `previews` branch → founder listens → phase `assemble`.
+  `<week>-voice.mp3` (release `preview-media`) and `<week>-voice.md` (branch `previews`) → founder listens → phase `assemble`.
 - The report lists every cut and the script passages the recogniser did not find (check by ear; a real misread
   is fixed with a pickup). W45 check: all 7 hand-found stumbles found, plus a retake at 6:03 and a swapped
   «Blackwell Ultra / Vera Rubin» at 8:45.
