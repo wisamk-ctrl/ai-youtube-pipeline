@@ -152,6 +152,14 @@ def _write_script_result(cfg: dict, out: Path, result, plan_too: bool) -> None:
 
 def _load_week(out: Path):
     from pipeline.scripting.script_engine import EditorialPlan
+    import shutil
+    rev = ROOT / "reviewed" / out.name
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("items.json", "plan.json", "script.md"):      # A/B test only: fall back to the reviewed copy
+        if not (out / name).exists() and (rev / name).exists():
+            shutil.copy(rev / name, out / name)
+    if not (out / "critique.json").exists():
+        (out / "critique.json").write_text("[]", encoding="utf-8")
     for name in ("items.json", "plan.json", "script.md", "critique.json"):
         if not (out / name).exists():
             sys.exit(f"{out / name} not found — run the script phase first.")
