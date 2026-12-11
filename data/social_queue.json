@@ -28,7 +28,8 @@
         "status": "posted",
         "attempts": 1,
         "at": "2026-11-17T17:20:00Z",
-        "note": "posted privately (SELF_ONLY) by social #104; recorded by hand after the status-key crash"
+        "note": "Uploaded twice on 2026-11-17: the private (SELF_ONLY) copy from social #104 was deleted 2026-12-11; this public post (17 Nov 21:26 Gulf) is the live one.",
+        "url": "https://tiktok.com/@aithisweek/video/7709193093613980980"
       }
     }
   },
@@ -626,14 +627,12 @@
         "via": "composio"
       },
       "tiktok": {
-        "status": "posted",
+        "status": "skipped",
         "attempts": 1,
         "at": "2026-11-23T17:13:36Z",
         "publish_id": "v_inbox_file~v2.7711416544882100232",
         "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nJensen Huang Is Back\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "note": "Never published: sent to the TikTok drafts on 2026-11-23 but not posted, and no longer in Drafts (TikTok Studio checked 2026-12-11). Not retried automatically."
       },
       "linkedin": {
         "status": "posted",
@@ -980,7 +979,8 @@
         "at": "2026-11-25T19:36:05Z",
         "buffer_id": "6b0738a6e6fe52f29f95b461",
         "url": "https://tiktok.com/@aithisweek/video/7712195163497434369",
-        "via": "buffer"
+        "via": "buffer",
+        "note": "A second public upload of this Short (25 Nov 21:46 Gulf, 142 views) was deleted 2026-12-11; this is the live post."
       },
       "linkedin": {
         "status": "posted",
@@ -3183,11 +3183,13 @@
         "via": "composio"
       },
       "tiktok": {
-        "status": "unconfirmed",
+        "status": "posted",
         "attempts": 1,
-        "ref": "6b1baaaa04d05f6a73799beb",
-        "error": "Buffer tiktok: post 6b1baaaa04d05f6a73799beb still sending after 900 s",
-        "at": "2026-12-11T07:46:54Z"
+        "at": "2026-12-11T07:46:54Z",
+        "buffer_id": "6b1baaaa04d05f6a73799beb",
+        "url": "https://tiktok.com/@aithisweek/video/7717957606739823873",
+        "via": "buffer",
+        "note": "Buffer's status check timed out after 900 s; confirmed live and public in TikTok Studio by hand 2026-12-11"
       },
       "linkedin": {
         "status": "posted",
