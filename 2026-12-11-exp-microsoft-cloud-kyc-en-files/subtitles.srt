@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,870
+Microsoft wants cloud compute checked like
+
+2
+00:00:02,920 --> 00:00:04,330
+a bank account
+
+3
+00:00:04,380 --> 00:00:06,310
+Tom's Hardware reports it wants banking-style
+
+4
+00:00:06,360 --> 00:00:08,710
+Know Your Customer checks for compute
+
+5
+00:00:08,760 --> 00:00:12,850
+In plain words: know who rents the power behind AI
+
+6
+00:00:12,900 --> 00:00:15,010
+Microsoft also wants governments able to halt
+
+7
+00:00:15,060 --> 00:00:17,050
+frontier AI releases
+
+8
+00:00:17,100 --> 00:00:19,510
+Its president urges mandatory safety testing
+
+9
+00:00:19,560 --> 00:00:22,770
+for advanced models, Khaleej Times reports
+
+10
+00:00:22,820 --> 00:00:26,110
+The company says AI will not save itself
+
+11
+00:00:26,160 --> 00:00:29,630
+Should Gulf cloud providers vet who rents their AI compute?
