@@ -267,3 +267,13 @@ def test_the_heygen_arabic_voice_fixes_the_qaf_and_the_doubled_s_in_gulf_1():
     from pipeline.video.tts import arabic_said
     said = arabic_said("رح يلقط العربي. فالتوكنايزر بيكسّرها لقطع كتير.", {}, {})
     assert said == "رح يلأط العربي. ف tokenizer بيكسسرها لقطع كتير."
+
+
+def test_a_pause_after_a_full_stop_rides_with_the_sentence_before_it():
+    """2026-12-11 Gulf 1 listen run: since sentences are voiced one by one (2026-12-09), a pause after a full stop
+    became a sentence of its own, and HeyGen refuses it ("text must contain speech outside its break tags")."""
+    from pipeline.video.tts import tagged_sentences
+    b = '<break time="0.8s"/>'
+    assert tagged_sentences(f"رح يلقط العربي. {b} بس لا.") == [f"رح يلقط العربي. {b}", "بس لا."]
+    assert tagged_sentences(f"[excited] أول. {b} {b}") == [f"[excited] أول. {b} {b}"]
+    assert tagged_sentences(f"{b} أول.") == [f"{b} أول."]

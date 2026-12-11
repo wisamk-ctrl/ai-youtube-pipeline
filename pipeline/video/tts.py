@@ -307,8 +307,16 @@ def tagged_sentences(text: str) -> list[str]:
     """A styled chunk cut into the sentences that are voiced one by one, each carrying the tone tag in force where
     it stands (a tag colours the speech after it, so a sentence voiced alone needs its own)."""
     from pipeline.video.eleven_tts import sentences
-    out, tag = [], None
+    out, tag, carry = [], None, ""
     for s in sentences(text):
+        if not re.sub(r"<break[^>]*/>|\[[^\]\[]{1,40}\]|\W", "", s):
+            # a pause alone is no speech, and HeyGen refuses it (2026-12-11): it rides with its neighbour
+            if out:
+                out[-1] = f"{out[-1]} {s}"
+            else:
+                carry = f"{carry}{s} "
+            continue
+        s, carry = carry + s, ""
         m = _TAG.match(s)
         if m:
             tag = m.group(1)
