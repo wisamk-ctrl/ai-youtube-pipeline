@@ -542,6 +542,68 @@ def test_an_explainer_series_is_written_stage_by_stage_in_batches(tmp_path, monk
     assert len(one["calls"]) == len(usage.summary(PRICING, tag="e2")["calls"]) == 4
 
 
+def test_one_episode_that_cannot_be_saved_does_not_cost_the_others_their_scripts(tmp_path, monkeypatch):
+    """2026-12-11: every script is paid for before the first is saved; a source map that raised on episode 1 threw
+    away episodes 2 and 3 as well. Each save stands alone now, and a billing error still stops the run at once."""
+    from pipeline import explainer_episode as xe
+    from pipeline.scripting import source_map
+    from pipeline.scripting.translate import CritiqueEn
+    slugs = ("e1", "e2", "e3")
+    for slug in slugs:
+        (tmp_path / slug).mkdir()
+        (tmp_path / slug / "items.json").write_text(json.dumps([{"id": "a", "title": "T", "source": "S",
+                                                                 "url": "https://s/1", "published": "2025-01-01",
+                                                                 "summary": "Fact."}]))
+        (tmp_path / slug / "research.md").write_text(f"Outline of {slug}.")
+    crit = CritiqueEn.model_validate({**{a: 9 for a in ("hook", "clarity", "pacing", "flow", "arabic", "value")},
+                                      "defects": [], "worst_three": [{"where": "w", "problem": "p", "fix": "f"}],
+                                      "verdict": "v"})
+
+    class Batches(FakeBatches):
+        def create(self, requests):
+            self.answers = {r["custom_id"]: msg(crit.model_dump_json() if "output_config" in r["params"]
+                                                else f"[Section: Opening]\nHook of {r['custom_id']}.\n" + "Fact. " * 40,
+                                                u=U(100, 10)) for r in requests}
+            return super().create(requests)
+    boom: list[BaseException] = [RuntimeError("source map: no answer")]
+
+    def build(script, items, model, client, lang="en"):
+        if "Hook of e1." in script:
+            raise boom[0]
+        return [], None
+    monkeypatch.setattr(source_map, "build", build)
+    monkeypatch.setattr(source_map, "stats", lambda m: {"unsourced": 0, "claims": 3})
+    monkeypatch.setattr(source_map, "render_md", lambda s, m, i: "# map")
+    cfg = {"scripting": {"model": "m", "critic": {"model": "m"}}, "pricing": PRICING,
+           "batch": {"sites": {"explainer": {"deadline_minutes": 20, "total_minutes": 45}}}}
+    jobs = [(s, tmp_path / s, "Series", "Next", 50) for s in slugs]
+    out = xe.write_series(jobs, cfg, budget.GuardedClient(NS(messages=FakeMessages(Batches({})))))
+    assert out["e1"] is boom[0] and not (tmp_path / "e1" / "script.md").exists()
+    for slug in ("e2", "e3"):
+        assert out[slug]["claims"] == 3 and f"Hook of {slug}." in (tmp_path / slug / "script.md").read_text()
+    # the run still fails at the end, naming the episode
+    monkeypatch.setattr(xe, "write_series", lambda jobs, cfg: out)
+    with pytest.raises(RuntimeError, match="episode.s. not written: e1: source map: no answer"):
+        xe._main_lockstep(tmp_path, {"title": "Series", "episodes": [{"slug": s, "title": s} for s in slugs]},
+                          list(slugs), list(slugs), {s: s for s in slugs}, cfg)
+
+
+def test_a_billing_error_while_saving_an_episode_stops_the_series(tmp_path, monkeypatch):
+    from pipeline import explainer_episode as xe
+    (tmp_path / "e1").mkdir()
+    (tmp_path / "e1" / "items.json").write_text("[]")
+    (tmp_path / "e1" / "research.md").write_text("Outline.")
+    stop = budget.BudgetStop("spend stopped")
+    monkeypatch.setattr(xe._Lockstep, "stage", lambda self, calls, normal, handle: {
+        k: {"minimum": 9} if "output_config" in kw or "output_format" in kw else "[Section: Opening]\nHook."
+        for k, kw in calls.items()})
+    monkeypatch.setattr(xe, "_save", lambda *a, **k: (_ for _ in ()).throw(stop))
+    cfg = {"scripting": {"model": "m", "critic": {"model": "m"}},
+           "explainers": {"max_revisions": 0}}
+    with pytest.raises(budget.BudgetStop):
+        xe.write_series([("e1", tmp_path / "e1", "Series", "Next", 50)], cfg, NS())
+
+
 def test_with_batching_off_the_explainer_runs_episode_by_episode(monkeypatch, tmp_path):
     import yaml
 

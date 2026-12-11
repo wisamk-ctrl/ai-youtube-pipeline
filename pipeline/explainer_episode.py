@@ -350,8 +350,11 @@ def write_series(jobs: list[tuple[str, Path, str, str, int]], cfg: dict[str, Any
         if e.error is not None:
             out[e.slug] = e.error
             continue
-        usage.set_tag(e.slug)
-        out[e.slug] = _save(e.dir, e.script, e.crit, e.items, cfg, client, e.target)
+        # each save on its own (2026-12-11): every script is already paid for, so one episode's failed source map
+        # must not cost the later ones their files. The run still fails at the end, naming it (_main_lockstep)
+        out[e.slug] = _guarded(lambda e=e: _save(e.dir, e.script, e.crit, e.items, cfg, client, e.target), e.slug)
+        if isinstance(out[e.slug], Exception):
+            log.error("%s: not saved: %s", e.slug, out[e.slug])
     usage.set_tag(None)
     return out
 
