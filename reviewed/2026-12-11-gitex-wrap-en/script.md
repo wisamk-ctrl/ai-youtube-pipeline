@@ -92,7 +92,7 @@ Abu Dhabi took a different route from the federal government.
 According to Gulf News and Economy Middle East, the TAMM app has now passed five million users.
 
 [Visual: title GovIQ: a new skill for the TAMM AI Assistant]
-At GITEX, Abu Dhabi launched GovIQ, a new skill for the TAMM AI Assistant.
+At GITEX, Abu Dhabi launched GovIQ. It is a new skill for the TAMM AI Assistant.
 
 It checks whether a resident is eligible for a service, explains the result, and lets them test what-if scenarios before they apply.
 
