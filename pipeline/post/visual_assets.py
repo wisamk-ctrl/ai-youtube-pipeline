@@ -529,6 +529,33 @@ def photo_parts(payload: str) -> tuple[str, str, str]:
     return subject.strip(), name.strip(), role.strip()
 
 
+def photo_card_text(payload: str, lang: str, arabic_names: dict[str, str] | None = None) -> tuple[str, str]:
+    """(what to write, "name card" or "title card") for a photo shot whose photo cannot be shown, so the line about
+    a named person or company never runs over an empty backdrop (2026-12-11: the Amodei Short showed 20 s of
+    backdrop; founder 2026-12-01: a card, never a filler). A person: the label's name and role. A building
+    ("OpenAI headquarters"): the company's name alone, in an Arabic episode as the script spells it
+    (`arabic_names`, Latin name → Arabic) and otherwise in Latin. ("", "") when the shot names nobody."""
+    from pipeline.post.photos import _GENERIC, is_place
+    subject, who, role = photo_parts(payload)
+    if lang == "en":                                   # an English episode never shows Arabic (W48-en)
+        who, role = ("" if ARABIC.search(who) else who), ("" if ARABIC.search(role) else role)
+    named = "" if subject.startswith("File:") else subject
+    if named and is_place(named):
+        words = []
+        for x in named.split():
+            if x.strip(",.").lower() in _GENERIC:
+                break
+            words.append(x)
+        company = " ".join(words).strip(" ,")
+        if lang != "en":
+            company = next((ar for latin, ar in (arabic_names or {}).items() if latin.lower() == company.lower()), company)
+        return who or company, "title card"
+    name = who or named
+    if not name:
+        return "", ""
+    return ("، " if ARABIC.search(name + role) else ", ").join(x for x in (name, role) if x), "name card"
+
+
 def name_html(name: str, role: str, w: int, h: int, theme: Theme | None = None) -> str:
     """A lower-third name label on a transparent page, overlaid on a photo."""
     t = theme or HOUSE
@@ -1142,6 +1169,23 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     # a light theme skips the library clips made in the house violet (their description says so)
     lib_left = [c for c in library_clips() if not (theme.light and "violet" in c[0].lower())]
 
+    names_ar: dict[str, str] | None = None
+
+    def arabic_names() -> dict[str, str]:
+        """Latin name → the Arabic spelling this episode's script uses («أوبن إيه آي{OpenAI}»), for a company's
+        title card in an Arabic episode. Read once, and only when a card needs it."""
+        nonlocal names_ar
+        if names_ar is None:
+            names_ar = {}
+            f = out_dir / "script.md"
+            if lang != "en" and f.exists():
+                from pipeline.script_format import latin_name_map
+                try:
+                    names_ar = {latin: ar for ar, latin in latin_name_map(f.read_text(encoding="utf-8")).items()}
+                except Exception as exc:  # noqa: BLE001 — the Latin name is still a correct card
+                    log.warning("Arabic names for title cards not read (%s)", exc)
+        return names_ar
+
     def house(n: int, s, secs: float, dest: Path, seed: str, why: str) -> Path:
         need, frames = round(s.seconds * fps) + hold, round(secs * fps)
         before = reused
@@ -1151,6 +1195,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 s.notes.append("reused from the last render")
             return path
         seed = seed or str(n)
+        if why not in ("house shot", "asset failed"):   # chosen on purpose / already logged with its error
+            log.warning("Shot %d (%s %s): %s; house shot instead", n, s.kind, s.payload[:60], why)
         # the first house shot of an episode is always the network; later ones only within the share and the gap
         if s.start - net["end"] >= net_gap and (net["secs"] == 0 or net["secs"] + s.seconds <= net_share * pic):
             net["secs"] += s.seconds
@@ -1285,13 +1331,14 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                           secs, dest, w, h, fps),
                                       (n, s, secs, dest))
                 elif s.kind == "photo":
-                    from pipeline.post.photos import fetch_photo, used_elsewhere
+                    from pipeline.post.photos import fetch_photo, is_place, used_elsewhere
                     from pipeline.post.photos import needs_pin, pinned
                     subject, who, role = photo_parts(s.payload)
                     avoid = set() if subject.startswith("File:") else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
                     if needs_pin(subject) and not subject.startswith("File:") and not pinned(subject):
                         # a head of state or royal is never a search pick (W48: the Crown Prince shown as his father)
                         s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
+                        log.warning("Shot %d (photo %s): no hand-checked photo pinned; name card instead", n, subject[:60])
                         page = title_html(", ".join(x for x in (who or subject, role) if x), w, h, theme)
                         fdir = work / f"shot_{n:03d}_frames"
                         clips[n] = cached(("card", page), need, made_frames,
@@ -1299,8 +1346,14 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                               fdir, r.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps),
                                           (n, s, secs, dest))
                         continue
-                    with TIMER.detail("visuals: photos"):
-                        got = fetch_photo(subject, photo_dir, avoid=avoid)
+                    got, why = None, "no reusable photo found on Wikimedia Commons"
+                    if is_place(subject) and not subject.startswith("File:") and not pinned(subject):
+                        why = "no hand-checked photo of this building in config/photo_pins.yaml"
+                    try:
+                        with TIMER.detail("visuals: photos"):
+                            got = fetch_photo(subject, photo_dir, avoid=avoid)
+                    except Exception as exc:  # noqa: BLE001 — a refused download (Wikimedia 429) gets a card
+                        why = f"photo not fetched: {str(exc)[:240]}"
                     if got:
                         label = renderer.still(name_html(who, role, w, h, theme), work / f"shot_{n:03d}_name.png",
                                                transparent=True) if who else None
@@ -1308,9 +1361,23 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         if got[1] not in credits:
                             credits.append(got[1])
                         s.notes.append(f"photo: {got[1]['title']} ({got[1]['license']})")
-                    else:     # no checked photo: a house shot, never a lookalike and never a bare
-                        # "<Company> headquarters" name card (founder 2026-11-28: placeholder cards are not production)
-                        clips[n] = house(n, s, secs, dest, subject, "no checked photo")
+                    else:
+                        # No photo to show: the person's name card or the company's title card, never an empty
+                        # backdrop under a line about them (2026-12-11, the Amodei Short; founder 2026-12-01: a card,
+                        # never a filler). The card names the company, not "<Company> headquarters" (2026-11-28).
+                        text, what = photo_card_text(s.payload, lang, arabic_names())
+                        if not text:
+                            clips[n] = house(n, s, secs, dest, subject, f"{why}, and the shot names nobody")
+                        else:
+                            log.warning("Shot %d (photo %s): %s; %s «%s» instead", n, subject[:60], why, what, text)
+                            s.notes.append(f"{why}; {what} instead")
+                            page = title_html(text, w, h, theme)
+                            fdir = work / f"shot_{n:03d}_frames"
+                            clips[n] = cached(("card", page), need, made_frames,
+                                              lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(
+                                                  fdir, r.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps),
+                                              (n, s, secs, dest))
+                            continue
                 elif s.kind == "motion":   # the house shot, chosen on purpose rather than as a fallback
                     clips[n] = house(n, s, secs, dest, s.payload, "house shot")
                 elif s.kind in ("stock", "generated"):

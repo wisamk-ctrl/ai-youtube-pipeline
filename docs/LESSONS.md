@@ -1344,6 +1344,51 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Enforced in:** `pipeline/breaking_ar.py` `SYSTEM` ("Clear before short": say what the English makes certain, idioms
   by meaning, no word heard two ways, the closing question opens «طيب، بعد هالخبر،») and `CHECK` (those few words are
   not unfaithful). Captions take the voice's month names in standard spelling.
-- **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
-  visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
+- **Also seen, fixed the same day (next entry):** photos that fail to download (Wikimedia 429) were replaced by a plain
+  animation and the visual check passed it; the Amodei Short showed no picture of him for about 20 seconds.
 
+## 2026-12-11: a photo that cannot be shown left an empty backdrop (the Amodei Shorts)
+- **What was on screen.** `2026-12-11-brk-amodei-time-person-year-en`: Amodei's photo for 5 s, then 13 s of house
+  animation under the Anthropic, OpenAI and Sam Jacobs lines. Its Arabic twin: 22 s of house animation from the first
+  frame, no photo at all. The log had one warning (the Sam Jacobs 429).
+- **Four causes, one per kind of shot** (read from the renders' `shots.json` on the `previews` branch):
+  1. *Buildings.* "Anthropic headquarters" and "OpenAI headquarters" are not in `config/photo_pins.yaml`, so by rule no
+     photo is searched. The fallback was `house()` (network, then backdrop), written only as a shot note, never logged.
+  2. *A refused download.* Commons found a "Sam Jacobs" file; `upload.wikimedia.org` answered 429 to every try, on three
+     renders six hours apart, while Amodei's 1920 px thumbnail (another host) came through in the same seconds. The
+     exception went to the general "asset failed" handler: house backdrop.
+  3. *The Arabic twin lost its opening photo before any download.* Arabic captions show each name's Latin spelling in
+     brackets («داريو أمودي (Dario Amodei)»). `visuals.word_clock` counted those as spoken words (97 for 88), the clock
+     ran fast, «photo Dario Amodei» ended at 2.4 s instead of 5.7 s, fell under the 3 s minimum and was merged into
+     "Anthropic headquarters" by `_only_faces` with no note. Every Arabic episode with glossed names had its shots cut
+     early by the same drift.
+  4. *The waits were not waited.* `fetch_photo` took Wikimedia's `Retry-After` in place of its own 20/60/120 s, so
+     four tries were over in about 30 s (the timing table shows 32 s of photos in each run).
+- **Now** (`pipeline/post/visual_assets.py` `photo_card_text`, the photo branch of `build`):
+  - a person whose photo cannot be had (no reusable file, or still refused) gets the name card unpinned officials
+    already had: name and role from the label, in the episode's language;
+  - a building with no pin gets a title card with the company's name alone ("OpenAI", never "OpenAI headquarters",
+    which the founder rejected as a placeholder on 2026-11-28); an Arabic episode writes it as its script spells it
+    («أوبن إيه آي{OpenAI}», `script_format.latin_name_map`) and otherwise in Latin. This replaces the 2026-11-28
+    choice of the house animation for these shots: the 2026-12-01 rule (a card, never a filler) is the later one;
+  - every fallback is logged at WARNING with the shot and the reason, `house()` shots included;
+  - `word_clock` leaves the bracketed Latin glosses of an Arabic caption out of the count (English captions unchanged).
+    Arabic episodes rendered again will cut each shot on its own line, up to a few seconds later than before.
+- **Wikimedia 429** (`pipeline/post/photos.py`): the User-Agent now follows Wikimedia's policy (project name, the
+  repository's URL as contact, no email); our wait is the longer of ours and `Retry-After`; a file still refused is
+  asked for once more as a standard 1280 px thumbnail; a fetched file is written whole or not at all. **Not proven:**
+  why that one file was refused. The container that made this change cannot reach Wikimedia, so the cause (the old
+  generic User-Agent, the full-size original on `upload.wikimedia.org`, or two to five Shorts rendering at once from
+  GitHub's shared addresses: the twins start 4 s apart, and the 07:24 batch was five) is inferred from the logs.
+  The `utm_` parameters are Wikimedia's own and were also on the thumbnail that worked.
+- **Check before trusting the search:** the refused file was `Usafa-2025_…_Sam_Jacobs_(1).jpg`. The title matches the
+  name, but "USAFA 2025" suggests another Sam Jacobs than TIME's editor. A common name is not proof of the person:
+  pin people in `config/photo_pins.yaml` when a Short matters.
+- **The visual check disagreed with itself** (flagged the English Short, passed the Arabic one with the same empty
+  frames). Nothing in code said an empty shot under a photo cue is a fault; `no_photo_found` (2026-12-02) even dropped
+  the model's `not_the_subject` doubts on such shots. The English flag survived only because the model filed it under
+  `other`; the Arabic run's doubt was dropped or cleared. Now `visual_check.photo_fallback` reads the edit's own
+  notes: a name or title card is one of our cards (no model call, no flag), and house footage under a photo cue is a
+  `blank` flag made in code (`missing_photos`), major, in every language. The brief also names it.
+- **Rule:** a fallback that changes what the viewer sees is logged where it happens, and a fault code can know is
+  flagged by code, never left to how a model words it.
