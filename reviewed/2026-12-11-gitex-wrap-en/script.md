@@ -12,7 +12,7 @@ Here are the announcements from this week that matter most for the region.
 [Pause]
 
 [Face]
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek, and I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause 2s]
 
