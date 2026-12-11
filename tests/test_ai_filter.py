@@ -138,3 +138,13 @@ def test_every_ai_only_outlet_has_a_known_publisher_tier():
                          published=NOW)
         assert pubs.lookup(probe) is not None, f"{s['name']} has no entry in config/publishers.yaml"
         assert s.get("region"), f"{s['name']} has no region"
+
+
+def test_arabian_business_and_itp_are_read_as_site_searches():
+    """2026-12-11: both feeds answered 405 on every run; they are Google News site searches like The National."""
+    ing = yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8"))["ingestion"]
+    feeds = {f["name"] for f in ing["rss_feeds"]}
+    sites = {s["name"]: s for s in ing["google_news_sites"]}
+    assert not {"Arabian Business", "ITP.net"} & feeds
+    assert sites["Arabian Business"]["query"] == "site:arabianbusiness.com" and sites["Arabian Business"]["region"] == "gulf"
+    assert sites["ITP.net"]["query"] == "site:itp.net" and sites["ITP.net"]["region"] == "gulf"

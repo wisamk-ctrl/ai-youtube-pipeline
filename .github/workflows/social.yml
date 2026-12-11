@@ -34,6 +34,7 @@ defaults:
 jobs:
   social:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # p95 under 1 min, longest 3.4 (685 runs to 2026-12-11); it posts, so a wide margin
     env:
       GH_TOKEN: ${{ github.token }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}

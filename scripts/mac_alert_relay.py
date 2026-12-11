@@ -1,11 +1,12 @@
 #!/usr/bin/python3
-"""Pipeline alerts to the founder's WhatsApp, through the bridge already on his Mac (founder 2026-11-21: "can we use
+"""Pipeline alerts to the founder's WhatsApp, through the bridge already on their Mac (founder 2026-11-21: "can we use
 the same? It's already configured").
 
 GitHub's runners cannot reach the WhatsApp bridge on localhost:8080, so the Mac fetches instead. Every 10 minutes
 (launchd com.wissam.pipeline-alerts) this reads the repo's new issues and comments with the founder's own `gh`
-login and sends, once each, to his WhatsApp self-chat:
-  urgent  Security: channel changed · Show at risk · Run failed  → WhatsApp + a phone alarm (calendar) + a Mac banner
+login and sends, once each, to their WhatsApp self-chat:
+  urgent  Security: channel changed · Show at risk · Run failed · Health: needs a look
+                                                                 → WhatsApp + a phone alarm (calendar) + a Mac banner
   info    Episode ready to check · Breaking Short ready          → WhatsApp
 Only issues and comments written by the repo owner or the pipeline's bot are read: the repo is public, and a
 stranger's comment must never reach the founder's phone.
@@ -28,7 +29,39 @@ REPO = "wisamk-ctrl/ai-youtube-pipeline"
 GH = "/opt/homebrew/bin/gh"
 STATE = Path.home() / "bin" / "state" / "pipeline_alerts.json"
 BOT = "github-actions[bot]"
-URGENT_TITLES = ("Security:", "Show at risk", "Run failed:")
+URGENT_TITLES = ("Security:", "Show at risk", "Run failed:", "Health:")
+# The daily health report's people-posts lines are noise for the phone (founder 2026-12-11): the per-account "went
+# quiet" lines and their count line (pipeline/publish/health.QUIET_MARK / QUIET_COUNT). A Health: issue or comment
+# alerts only when it has a problem line besides these; lines folded in <details> never count.
+_HEALTH_NOISE = re.compile(r"^People posts: .*(the Mac task may be skipping|followed accounts went quiet)")
+
+
+def health_lines(body: str) -> list:
+    """The problem lines of a Health: issue or comment that are worth an alert (bullets outside <details>)."""
+    out, folded = [], False
+    for line in (body or "").splitlines():
+        s = line.strip()
+        if s.startswith("<details"):
+            folded = True
+        if s.startswith("</details"):
+            folded = False
+            continue
+        if folded or not s.startswith("- "):
+            continue
+        if not _HEALTH_NOISE.match(s[2:].strip()):
+            out.append(s[2:].strip())
+    return out
+
+
+def _urgent_text(title: str, body: str):
+    """The alert's extra lines for an urgent title, or None when a Health: report holds only noise."""
+    if not title.startswith("Health:"):
+        return ""
+    lines = health_lines(body)
+    if not lines:
+        return None
+    more = f"\n(+{len(lines) - 3} more)" if len(lines) > 3 else ""
+    return "\n" + "\n".join(f"• {x[:160]}" for x in lines[:3]) + more
 
 
 def _trusted(login: str, owner: str) -> bool:
@@ -41,7 +74,10 @@ def classify_issue(issue: dict, owner: str):
         return None
     title = issue.get("title", "")
     if title.startswith(URGENT_TITLES):
-        return "urgent", f"🔴 AI This Week: {title}\n{issue.get('html_url', '')}"
+        extra = _urgent_text(title, issue.get("body") or "")
+        if extra is None:
+            return None
+        return "urgent", f"🔴 AI This Week: {title}{extra}\n{issue.get('html_url', '')}"
     return None
 
 
@@ -60,7 +96,10 @@ def classify_comment(c: dict, titles: dict, owner: str):
         return "info", f"⚡ Breaking Short ready: {m.group(1)}\nPost it or let it expire.\n{url}"
     title = titles.get(n, "")
     if title.startswith(URGENT_TITLES) and c.get("user", {}).get("login") == BOT:
-        return "urgent", f"🔴 AI This Week — update on «{title}»\n{url}"
+        extra = _urgent_text(title, body)
+        if extra is None:
+            return None
+        return "urgent", f"🔴 AI This Week — update on «{title}»{extra}\n{url}"
     return None
 
 
