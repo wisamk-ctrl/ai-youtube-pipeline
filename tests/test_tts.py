@@ -259,3 +259,11 @@ def test_a_plain_tone_stretch_has_no_tag_and_the_main_tag_resumes_after_it():
              "tones": [{"tag": "plain", "from": "Hook line.", "to": "Name line."}]}
     out = styled("Hook line. Mid line. Name line. News one. News two.", style)
     assert out == "Hook line. Mid line. Name line. [excited] News one. News two."
+
+
+def test_the_heygen_arabic_voice_fixes_the_qaf_and_the_doubled_s_in_gulf_1():
+    """Founder 2026-12-11 ("fix the two"): «رح يلقط» came out «يلغط» (1:08), and «بيكسّرها» lost its doubled «سّ»
+    (3:19). HeyGen strips vowel marks, so the doubled letter is written out, and the qaf is the urban Ammani hamza."""
+    from pipeline.video.tts import arabic_said
+    said = arabic_said("رح يلقط العربي. فالتوكنايزر بيكسّرها لقطع كتير.", {}, {})
+    assert said == "رح يلأط العربي. ف tokenizer بيكسسرها لقطع كتير."
