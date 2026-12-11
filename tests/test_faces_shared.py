@@ -187,3 +187,69 @@ def test_the_voice_step_names_the_voice_of_every_line(tmp_path):
                        publish_fn=publish, store_fn=lambda f, tag: {})
         hey.append({e["voice_sig"] for e in yaml.safe_load(dest.read_text()).values()})
     assert hey[0] == hey[1] != hey[2] and next(iter(hey[0])).startswith("heygen:")
+
+
+# ── a pronunciation fix and the shared clip (review 2026-12-11) ───────────────
+# The review asked whether a fix in a pronunciation table reaches a shared face clip. It does: text_sha is not the
+# script's text but the text sent to the voice after every table is applied (tts.plan: pronounced / arabic_said;
+# eleven_tts.voice_week: respell), and text_sha is in the weekly key and so in the shared one. These tests hold that.
+def _voiced(tmp_path, name, voice, cfg=None, names=None):
+    publish = lambda files, tag: {f.name: f"https://release/{tag}/{f.name}" for f in files}   # noqa: E731
+    dest = tmp_path / name / "voice.yaml"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if voice == "elevenlabs":
+        eleven_tts.voice_week(CHUNKS, {"video": {"elevenlabs": {"voice_id": "v"}}}, dest, "W", key="k",
+                              speak_fn=lambda t, v, k, s, **kw: (b"x", 1.0, [{"word": t, "start": 0, "end": 1}]),
+                              publish_fn=publish)
+    else:
+        said = []
+        tts.voice_week(CHUNKS, cfg, dest, key="k", names=names, publish_fn=publish, store_fn=lambda f, tag: {},
+                       speak_fn=lambda text, v, lang, key, model, **kw: said.append(text) or (f"https://heygen/{len(said)}.wav", 1.0))
+    return dest
+
+
+def _shared_key_of(dest):
+    return faces.shared_key(yaml.safe_load(dest.read_text())["03-face"], IMAGE, None, "pic")
+
+
+def test_a_pronunciation_fix_is_a_new_shared_clip_in_every_voice(tmp_path, monkeypatch):
+    en = {"language": "en", "video": {"heygen": {"voice_id_en": "EN"}}}
+    ar = {"language": "ar", "video": {"heygen": {"voice_id": "AR"}}}
+    for name, how, table, fix in (
+            ("hey-en", lambda n: _voiced(tmp_path, n, "heygen", en), (tts, "pronunciations"), {"host": "/həʊst/"}),
+            ("hey-ar", lambda n: _voiced(tmp_path, n, "heygen", ar, names={}), (tts, "heygen_ar_fixes"), {"host": "hoast"}),
+            ("eleven", lambda n: _voiced(tmp_path, n, "elevenlabs"), (eleven_tts, "eleven_fixes"), {"host": "hoast"})):
+        monkeypatch.setattr(*table, lambda path=None: {})
+        before, again = _shared_key_of(how(name + "-1")), _shared_key_of(how(name + "-2"))
+        monkeypatch.setattr(*table, lambda path=None, fix=fix: fix)
+        after = _shared_key_of(how(name + "-3"))
+        assert before and before == again, name        # the same said text in another episode: the same clip
+        assert after and after != before, name         # the fix changes what is said: never the old clip
+
+
+def test_a_line_revoiced_for_a_pronunciation_fix_is_not_taken_back_to_the_shared_take(tmp_path, monkeypatch):
+    rel, made = Release(), []
+    cfg = {**_cfg(tmp_path, monkeypatch), "language": "en"}
+    cfg["video"]["heygen"]["voice_id_en"] = "EN"
+    monkeypatch.setattr(tts, "pronunciations", lambda path=None: {})
+    publish = lambda files, tag: {f.name: f"https://release/{tag}/{f.name}" for f in files}   # noqa: E731
+
+    def voice(week, take):
+        dest = tmp_path / "output" / week / "voice.yaml"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        return tts.voice_week(CHUNKS, cfg, dest, key="k", publish_fn=publish, store_fn=lambda f, tag: {},
+                              speak_fn=lambda text, v, lang, key, model, **kw: (f"https://heygen/{take}-{len(text)}.wav", 1.0))
+    _run(voice("2026-W49", "a"), cfg, rel, made)                     # bought, and shared
+    w = voice("2026-W50", "b")
+    assert _run(w, cfg, rel, made) == [] and len(made) == 1          # the next episode takes it, audio included
+    shared_audio = yaml.safe_load(w.read_text())["03-face"]["audio"]
+    assert shared_audio.startswith("https://release/voice-shared/")
+    # the founder fixes how "host" is said: the line is voiced again within the week
+    monkeypatch.setattr(tts, "pronunciations", lambda path=None: {"host": "/həʊst/"})
+    w = voice("2026-W50", "c")
+    fixed = yaml.safe_load(w.read_text())["03-face"]
+    assert fixed["audio"].startswith("https://heygen/c-") and "video" not in fixed
+    assert faces.adopt_shared_file(w, CHUNKS, cfg, RAW, store_fn=rel.load, shared_fn=rel.load) == []   # voicelisten
+    assert _run(w, cfg, rel, made) == ["03-face"] and made[-1] == ("2026-W50", fixed["audio"])       # a new clip
+    face = yaml.safe_load(w.read_text())["03-face"]
+    assert face["audio"] == fixed["audio"] != shared_audio

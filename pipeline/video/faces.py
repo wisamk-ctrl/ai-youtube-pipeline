@@ -114,7 +114,8 @@ def picture_id(cfg: dict[str, Any], root: Path | None = None) -> str | None:
 def shared_key(entry: dict[str, Any], image: str, engine: str | None, picture: str | None) -> str | None:
     """A face clip across episodes: the weekly key (text_sha, picture link, engine) plus the picture's bytes, the voice
     that spoke the line and the clip format. None when any of them is unknown (a line voiced before 2026-12-11 names
-    no voice): such a line is never shared."""
+    no voice): such a line is never shared. text_sha is taken from the text sent to the voice, after the
+    pronunciation tables are applied (tts.plan, eleven_tts.voice_week), so a pronunciation fix is another clip."""
     vs, sha = entry.get("voice_sig"), entry.get("text_sha")
     if not (vs and sha and picture):
         return None
