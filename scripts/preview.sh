@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Watchable preview of a week (video, text = the files and Shorts, all = both in one push, voice), pushed to the
-# branch `previews` (each push one commit on top of the last; the oldest files leave the tree near the size cap).
+# Watchable preview of a week (video, text = the files and Shorts, all = both in one push, voice). The video, the
+# Shorts and the voice read go to the release `preview-media` (scripts/preview_media.py: one link per file, replaced
+# in place, the oldest pruned past a size cap); the small files (text, JSON, pictures) to the branch `previews` (each
+# push one commit on top of the last). Since 2026-12-11: every video committed to the branch stayed in its history,
+# and the repo reached 7.4 GB (GitHub warns at 5 GB).
 # Used by preview.yml (any week's artifact) and, since 2026-11-21, by the render job itself straight after the
 # render (no second job re-downloading the 2.6 GB week artifact).
 #
@@ -61,6 +64,11 @@ fi
 echo "Preview build ($what): $(( $(date +%s) - start )) s"
 
 [ "${PREVIEW_PUSH:-1}" = "1" ] || { echo "PREVIEW_PUSH=0: not pushed"; exit 0; }
+# The media first, to the release (never the branch: a commit of a video stays in the repo's history for good).
+# It prints one "MOVED <path>" per file it took out of $out.
+media_log=$(mktemp)
+python3 "$(dirname "$0")/preview_media.py" push "$out" | tee "$media_log"
+moved=$(sed -n 's/^MOVED //p' "$media_log"); rm -f "$media_log"
 # Keep the other weeks' previews, then put the new file on top (never the other way round). Two previews at
 # once (preview.yml and a render job) would drop one week's file with a blind force-push, so the push is
 # leased on the commit it was built on, and retried on top of the newer one.
@@ -76,7 +84,9 @@ for attempt in 1 2 3 4 5; do
   if git fetch -q --depth 1 "$remote" previews 2>/dev/null; then
     base=$(git rev-parse FETCH_HEAD); git reset -q --soft "$base"; git checkout -q FETCH_HEAD -- . 2>/dev/null || true
   fi
-  cp -rf "$here/$out"/* .
+  cp -rf "$here/$out"/. .   # `/.`, not `/*`: a video-only preview leaves nothing here, and an unmatched glob fails
+  # An older copy of a file that now lives on the release leaves the branch, so no link shows a stale cut.
+  for rel in $moved; do [ -e "$rel" ] && echo "now on the release, off the branch: $rel" && rm -f -- "$rel"; done
   # Keep the tree bounded: drop the oldest top-level previews until it fits, test files first, then by name
   # (2026-W.. weekly shows sort before the 2026-s.. series), never the week being pushed.
   cap=$((2500 * 1000 * 1000))   # a bound on what each run fetches; pushes carry only the new file
@@ -85,7 +95,11 @@ for attempt in 1 2 3 4 5; do
     [ -n "$old" ] && [ -e "$old" ] || break   # -d: `ls chaintest*` listed a folder's contents and looped for hours (2026-12-01)
     echo "previews branch over the cap: dropping $old"; rm -rf "$old"
   done
-  git add -A && git commit -q --allow-empty -m "preview: $week ($(date -u +%FT%H:%MZ)) from ${PREVIEW_FROM:-a render}"
+  git add -A
+  if git diff --cached --quiet; then   # a video-only preview with no older copy on the branch: nothing to commit
+    echo "Nothing for the previews branch ($what preview of $week: media on the release)"; cd "$here"; rm -rf .preview-branch; exit 0
+  fi
+  git commit -q -m "preview: $week ($(date -u +%FT%H:%MZ)) from ${PREVIEW_FROM:-a render}"
   if git push -q --force-with-lease="previews:${base}" "$remote" HEAD:previews; then
     echo "Pushed the $what preview of $week (attempt $attempt)"; cd "$here"; rm -rf .preview-branch; exit 0
   fi

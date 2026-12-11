@@ -1,7 +1,7 @@
 name: preview
 # Makes a watchable copy of a week's video: picks the most finished file in the week's artifact
-# (final_subtitled → with_cards → talking_head), transcodes it to 1080p H.264, and pushes it to the
-# branch `previews` (scripts/preview.sh: one small commit on top of the last).
+# (final_subtitled → with_cards → talking_head), transcodes it to 1080p H.264 and uploads it to the release
+# `preview-media` (scripts/preview.sh → scripts/preview_media.py); the text files go to the branch `previews`.
 on:
   workflow_dispatch:
     inputs:
@@ -68,7 +68,7 @@ jobs:
           run-id: ${{ steps.art.outputs.run_id }}
           github-token: ${{ github.token }}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Build the preview and push it to the previews branch
+      - name: Build the preview, upload its media to the preview-media release, push its files to the previews branch
         # scripts/preview.sh: also run by the render job right after a render (weekly.yml)
         env:
           GH_TOKEN: ${{ github.token }}

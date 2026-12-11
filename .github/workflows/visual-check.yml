@@ -1,12 +1,13 @@
 name: visual-check
 # Look at a render that already exists (post/visual_check.py): a frame of every shot beside its line, a finder
-# and a verifier. Reads the week's preview from the previews branch; changes nothing and posts nothing.
+# and a verifier. Reads the week's preview video from the `preview-media` release (an older week's from the previews
+# branch) and its files from the previews branch; changes nothing and posts nothing.
 # The report goes to the run summary and the frames, contact sheet and report to the run's artifact.
 on:
   workflow_dispatch:
     inputs:
       week:
-        description: "Week folder on the previews branch, for example 2026-W48-en"
+        description: "Week of the preview, for example 2026-W48-en"
         required: true
       lang:
         description: "Language of the edition"
@@ -37,7 +38,7 @@ jobs:
       - run: pip install -q -r requirements.lock
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: The render and its files, from the previews branch
+      - name: The render (preview-media release) and its files (previews branch)
         env:
           WEEK: ${{ inputs.week }}
         run: |
@@ -45,7 +46,12 @@ jobs:
           case "$WEEK" in *[!A-Za-z0-9._-]*) echo "bad week name"; exit 1 ;; esac
           git fetch -q --depth 1 origin previews
           mkdir -p "check/$WEEK"
-          git show "origin/previews:$WEEK.mp4" > "check/$WEEK.mp4"
+          # Since 2026-12-11 the video is a release asset (scripts/preview_media.py); an older week's is still a file
+          # on the branch until the one-off cleanup.
+          if ! curl -sSfL -o "check/$WEEK.mp4" "$(python scripts/preview_media.py url "$WEEK.mp4")"; then
+            echo "No $WEEK.mp4 on the preview-media release: reading the previews branch"
+            git show "origin/previews:$WEEK.mp4" > "check/$WEEK.mp4"
+          fi
           for f in shots.json shotlist.md subtitles.srt timeline.json; do
             git show "origin/previews:$WEEK-files/$f" > "check/$WEEK/$f" 2>/dev/null || rm -f "check/$WEEK/$f"
           done
