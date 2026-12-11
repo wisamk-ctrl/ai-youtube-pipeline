@@ -481,6 +481,7 @@ video:
     face_usd_per_second: 0.10   # measured 2026-11-23 on Avatar 6: $0.70 for 7.84 s and $0.90 for 9.2 s, so $0.089 to $0.098 a second. Kept a little high so the wallet guard errs on the safe side
     face_budget_margin: 1.25    # the wallet must hold this many times the estimate before any clip is started
     face_link_days: 5           # a finished clip's link expires: older than this, the clip is fetched again
+    face_shared: true           # 2026-12-11: a face clip bought in one episode is reused, with its own audio, by any episode saying the same line in the same voice and picture (release voice-shared, pipeline/video/faces.py)
     voice_name_en: ""                             # as HeyGen's voice picker shows it, once known
     avatar_style: normal
     voice_speed: 1.0

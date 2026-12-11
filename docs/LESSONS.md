@@ -1347,3 +1347,36 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
   visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
 
+
+## 2026-12-11: savings on the quick phases and on recurring face lines (founder-approved)
+- **What it cost:** `voicelisten` (123 runs) went through the whole render job: the week's artifact downloaded
+  (W48-en: 5.5 GB, 48 to 376 s) and all of output/ zipped and uploaded again; publish and announce uploaded it again
+  too, and all three restored the 1.5 GB Whisper cache they never use. The face store was per week, so a recurring
+  face line was bought again in every episode: the standing host introduction (text 8c244d0c, chunk 03-face) was paid
+  for in three episodes, about $1 each (about 10 s at $0.09 to $0.10 a second).
+- **Lighter quick phases (`weekly.yml`, `scripts/week_files.py`, `tests/test_week_files.py`):**
+  - voicelisten reads text files only (traced, and proved by an audit hook on every file a voicelisten opens): it reads
+    them out of the artifact's zip by HTTP range (`week_files.py pick`). Any doubt fails that step and the whole
+    artifact comes down as before. Its audio comes from the voice-<week> release, never from the artifact.
+  - voicelisten, publish and announce no longer upload output/ again: their text files go up as `light-week-<week>`
+    (youtube.json, the "one upload per week" guard; newsletter.md; voice.yaml; the voice pack). Every render-job run lays
+    the newest of them over the week's artifact when it is newer, so the next run sees exactly what a full re-upload
+    would have carried. Not carried: `linkedin_episode.mp4`, a cache no green announce reads again.
+  - None of the three restores the Whisper cache. They keep the render image: they need ffmpeg (audio join, the listen
+    file, LinkedIn's lighter copy), and the image's setup (44 s) beats apt's (76 s to 9 min).
+  - **A live run must confirm:** the pick's log line ("Picked N small files ... MB read of ... MB": GitHub's storage
+    link honours range requests), the next assemble's "small files of a later light run" step, and that a second
+    `publish` of a week still says "Already uploaded".
+- **Shared face store (`pipeline/video/faces.py`, `tests/test_faces_shared.py`):** release `voice-shared`,
+  `faces_shared.yaml`. Key: the weekly key (text_sha, picture link, engine) plus the picture's own bytes, the voice
+  that spoke the line (`voice_sig`, written by the voice step since today: provider, voice, model, settings) and the
+  clip format. Asked before buying, written after (with a copy of the audio the clip was made from). A clip is reused
+  **with that audio**, its length and word timings, because the picture's lips follow that take; voicelisten takes it
+  too, so the listen file plays what the render keeps. A week that bought its own clip keeps it. Lines voiced before
+  today name no voice and are never shared: the intro is bought once more, then never again. Off with
+  `video.heygen.face_shared: false`.
+- **The founder's standing intro changed on 2026-12-11 for the GITEX wrap only:** that episode's intro is new text, so a
+  new key: bought once for it, and the standing intro keeps its own shared clip for every other week. Never "fix" a
+  shared clip by editing the store: change the line, and it is a new clip.
+- **Rule:** a run that only reads text must not pay for the week's videos, and a clip paid for once is found by every
+  episode that would buy the very same clip.

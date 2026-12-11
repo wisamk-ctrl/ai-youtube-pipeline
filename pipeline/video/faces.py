@@ -10,6 +10,12 @@ Idempotency-Key is the picture and the sound), every finished clip is written to
 is started when the wallet cannot cover the whole episode. `video_url` is a signed link that expires: since
 2026-12-09 each clip is copied once to the week's voice-<week> release and listed in faces.yaml (face_week), so it is
 never bought twice; only a clip from before that, whose link is older than `face_link_days`, is made again.
+
+Since 2026-12-11 a clip is also shared across episodes (the `voice-shared` release, faces_shared.yaml): a recurring
+face line, such as the standing host introduction, was bought again every week (text 8c244d0c, chunk 03-face, three
+episodes). The shared key is the weekly one (the line's text_sha, the picture's link, the engine) plus the picture's
+own bytes, the voice that spoke the line (`voice_sig`, written by the voice step) and the clip format, so only a truly
+identical clip is reused; it is reused with the very audio it was made from, so the lips still match.
 """
 from __future__ import annotations
 
@@ -26,6 +32,9 @@ from pipeline import spend
 
 log = logging.getLogger(__name__)
 BASE = "https://api.heygen.com"
+ROOT = Path(__file__).resolve().parents[2]
+SHARED_TAG = "voice-shared"     # the face clips every episode can use (2026-12-11)
+FACE_FORMAT = "1080p|auto"      # what make_face asks for (resolution, aspect ratio): another format is another clip
 
 
 class WalletShort(RuntimeError):
@@ -86,6 +95,88 @@ def store_path(voice: Path) -> Path:
     return voice.parent / "faces.yaml"
 
 
+def shared_path(voice: Path) -> Path:
+    """The local copy of the cross-episode face store (its release copy is on `voice-shared`)."""
+    return voice.parent / "faces_shared.yaml"
+
+
+def picture_id(cfg: dict[str, Any], root: Path | None = None) -> str | None:
+    """The face picture's own bytes (sha256), so a new picture under the same file name is a new clip. None when the
+    picture is not in the checkout, or sharing is turned off (`video.heygen.face_shared: false`): nothing is shared."""
+    h = cfg["video"]["heygen"]
+    rel = str(h.get("face_image") or "").lstrip("/")
+    f = (root or ROOT) / rel
+    if not rel or not h.get("face_shared", True) or not f.is_file():
+        return None
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+
+
+def shared_key(entry: dict[str, Any], image: str, engine: str | None, picture: str | None) -> str | None:
+    """A face clip across episodes: the weekly key (text_sha, picture link, engine) plus the picture's bytes, the voice
+    that spoke the line and the clip format. None when any of them is unknown (a line voiced before 2026-12-11 names
+    no voice): such a line is never shared."""
+    vs, sha = entry.get("voice_sig"), entry.get("text_sha")
+    if not (vs and sha and picture):
+        return None
+    what = f"{face_key(entry, image, engine)}|{picture}|{vs}|{FACE_FORMAT}"
+    return hashlib.sha256(what.encode("utf-8")).hexdigest()[:20]
+
+
+def adopt_shared(data: dict[str, Any], chunks: list[dict[str, Any]], image: str, engine: str | None,
+                 picture: str | None, shared: dict[str, Any]) -> list[str]:
+    """Face chunks whose clip is in the shared store take it with the audio it was made from (and that audio's
+    length and word timings): the presenter's lips follow that take, not a new one. Returns the ids changed."""
+    took = []
+    for c in chunks:
+        e = data.get(c["id"])
+        if c["role"] != "face" or not isinstance(e, dict):
+            continue
+        sk = shared_key(e, image, engine, picture)
+        s = shared.get(sk) if sk else None
+        if not isinstance(s, dict) or not s.get("video") or not s.get("audio"):
+            continue
+        if e.get("audio") == s["audio"] and e.get("video") == s["video"]:
+            continue
+        e.update(audio=s["audio"], video=s["video"], video_at=s.get("at") or e.get("video_at") or "")
+        if s.get("duration") is not None:
+            e["duration"] = s["duration"]
+        if s.get("words"):
+            e["words"] = s["words"]
+        else:
+            e.pop("words", None)   # the week's own take's timings would not fit the shared take
+        took.append(c["id"])
+    return took
+
+
+def _own_clip(e: Any, st: dict[str, Any], image: str, engine: str | None) -> bool:
+    """This week bought its own clip for the line (made from its own audio): it is kept, never swapped for a shared
+    one. A clip the week took from the shared store is taken again, audio included, if the line was re-voiced."""
+    held = st.get(face_key(e, image, engine)) if isinstance(e, dict) else None
+    return bool(held) and not held.get("shared")
+
+
+def adopt_shared_file(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], raw_base: str,
+                      store_fn=None, shared_fn=None) -> list[str]:
+    """adopt_shared on a voice.yaml (phase voicelisten: the listen file then plays the take the render will use)."""
+    import yaml
+    from pipeline.video import store
+    h = cfg["video"]["heygen"]
+    picture = picture_id(cfg)
+    if not picture or not voice.exists():
+        return []
+    text = voice.read_text(encoding="utf-8")
+    data = yaml.safe_load(text) or {}
+    image, engine = f"{raw_base.rstrip('/')}/{str(h['face_image']).lstrip('/')}", h.get("face_engine") or None
+    st = (store_fn or store.load)(store_path(voice), f"voice-{voice.parent.name}")
+    took = adopt_shared(data, [c for c in chunks if not _own_clip(data.get(c["id"]), st, image, engine)],
+                        image, engine, picture, (shared_fn or store.load)(shared_path(voice), SHARED_TAG))
+    if took:
+        head = "".join(line + "\n" for line in text.splitlines() if line.startswith("#"))
+        voice.write_text(head + yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        log.info("Face clips from earlier episodes, with their audio: %s", ", ".join(took))
+    return took
+
+
 def keep_clip(url: str, dest: Path, tag: str) -> str | None:
     """Downloads a finished clip once and puts it on the week's release, so it never expires and is never bought
     again. Returns the release link, or None when it could not be kept (the signed link is used as before)."""
@@ -102,13 +193,16 @@ def keep_clip(url: str, dest: Path, tag: str) -> str | None:
 
 
 def pending_seconds(entries: dict[str, dict[str, Any]], chunks: list[dict[str, Any]], cfg: dict[str, Any],
-                    raw_base: str, voice: Path, now: datetime | None = None, store_fn=None) -> float:
-    """Seconds of face clips this render would buy: face chunks whose clip is neither in the week's face store
-    nor a fresh link in voice.yaml. `entries` holds each chunk's voice entry (or its estimate: text_sha, duration)."""
+                    raw_base: str, voice: Path, now: datetime | None = None, store_fn=None, shared_fn=None) -> float:
+    """Seconds of face clips this render would buy: face chunks whose clip is neither in the week's face store, nor
+    in the shared one, nor a fresh link in voice.yaml. `entries` holds each chunk's voice entry (or its estimate:
+    text_sha, duration)."""
     from pipeline.video import store
     h = cfg["video"]["heygen"]
     image = f"{raw_base.rstrip('/')}/{str(h.get('face_image') or '').lstrip('/')}"
     st = (store_fn or store.load)(store_path(voice), f"voice-{voice.parent.name}")
+    picture = picture_id(cfg)
+    sh = (shared_fn or store.load)(shared_path(voice), SHARED_TAG) if picture else {}
     now = now or datetime.now(timezone.utc)
     oldest = (now - timedelta(days=float(h.get("face_link_days", 5)))).strftime("%Y-%m-%dT%H:%M:%SZ")
     total = 0.0
@@ -117,6 +211,8 @@ def pending_seconds(entries: dict[str, dict[str, Any]], chunks: list[dict[str, A
         if c["role"] != "face" or not isinstance(e, dict):
             continue
         if face_key(e, image, h.get("face_engine")) in st:
+            continue
+        if shared_key(e, image, h.get("face_engine") or None, picture) in sh:
             continue
         if e.get("video") and str(e.get("video_at") or "9") >= oldest:
             continue
@@ -127,7 +223,7 @@ def pending_seconds(entries: dict[str, dict[str, Any]], chunks: list[dict[str, A
 def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], raw_base: str, key: str | None = None,
               balance_fn: Callable[[str], float | None] = balance, make_fn: Callable[[str, str, str], str] = make_face,
               now: datetime | None = None, keep_fn: Callable[[str, Path, str], str | None] | None = None,
-              store_fn=None, upload_fn=None) -> list[str]:
+              store_fn=None, upload_fn=None, shared_fn=None) -> list[str]:
     """Add a presenter clip to every face chunk of an automatic voice.yaml that has none. Returns the ids it made.
     Raises WalletShort before spending when the wallet is too low.
 
@@ -135,7 +231,11 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
     listed in the week's face store (faces.yaml, also on the release), keyed by the line's text, the picture and the
     engine. A later run takes it from there, whatever happened to the audio link or to the signed HeyGen link, which
     expires: a clip is only bought again when its line, the picture or the engine changed. A clip from before the
-    store with a fresh link is copied to the release now; only an expired one is bought again."""
+    store with a fresh link is copied to the release now; only an expired one is bought again.
+
+    2026-12-11: before buying, the shared store (voice-shared) is asked too: a clip bought in an earlier episode for
+    the same words, picture, engine and voice is taken with its own audio (adopt_shared). Every clip this week holds
+    on a release is then offered to the shared store, with a copy of its audio, so the next episode finds it."""
     import yaml
     from pipeline import budget
     from pipeline.video import store
@@ -158,12 +258,48 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
     sf = store_path(voice)
     st = (store_fn or store.load)(sf, tag)
     work = voice.parent / "faces"
+    picture = picture_id(cfg)
+    sp = shared_path(voice)
+    sh = (shared_fn or store.load)(sp, SHARED_TAG) if picture else {}
 
     def save() -> None:
         voice.write_text(head + yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
         store.save(sf, st, tag, upload_fn)
 
+    def share() -> None:
+        """Every clip this week holds on a release, offered to the other episodes with a copy of its audio."""
+        new = False
+        for c in chunks:
+            e = data.get(c["id"])
+            if c["role"] != "face" or not isinstance(e, dict):
+                continue
+            sk, fk = shared_key(e, image, engine, picture), face_key(e, image, engine)
+            held = st.get(fk) or {}
+            # only a clip known to be made from this very audio (recorded at purchase since 2026-12-11)
+            if not sk or sk in sh or held.get("video") != e.get("video") or not e.get("audio") \
+                    or held.get("audio") != e["audio"]:
+                continue
+            src = str(e["audio"])
+            audio = keep_fn(src, work / f"voice-{sk}{Path(src.split('?')[0]).suffix or '.audio'}", SHARED_TAG)
+            if not audio:
+                continue
+            sh[sk] = {"video": e["video"], "audio": audio, "duration": e.get("duration"), "text_sha": e["text_sha"],
+                      "voice_sig": e["voice_sig"], "week": voice.parent.name, "at": stamp,
+                      **({"words": e["words"]} if e.get("words") else {})}
+            new = True
+        if new:   # merged with the release copy first: another week's run may have added a line meanwhile
+            store.save(sp, {**(shared_fn or store.load)(sp, SHARED_TAG), **sh}, SHARED_TAG, upload_fn)
+
     todo, changed = [], False
+    took = adopt_shared(data, [c for c in chunks if not _own_clip(data.get(c["id"]), st, image, engine)],
+                        image, engine, picture, sh)
+    for i in took:   # bought in an earlier episode: listed in this week's store too, so nothing below buys it
+        fk = face_key(data[i], image, engine)
+        if st.get(fk, {}).get("video") != data[i]["video"]:
+            st[fk] = {"video": data[i]["video"], "at": stamp, "text_sha": data[i].get("text_sha"),
+                      "seconds": data[i].get("duration"), "shared": True}
+        changed = True
+        log.info("Face clip %s taken from an earlier episode, with its audio (not bought)", i)
     for c in chunks:
         e = data.get(c["id"])
         if c["role"] != "face" or not isinstance(e, dict):
@@ -185,6 +321,8 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
     if changed:
         save()
     if not todo:
+        if picture:
+            share()
         return []
     need = cost(sum(float(data[i].get("duration") or 0) for i in todo), cfg) * float(h.get("face_budget_margin", 1.25))
     have = balance_fn(key)
@@ -200,8 +338,11 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
         kept = keep_fn(url, work / f"face-{fk}.mp4", tag)
         data[i].update(video=kept or url, video_at=stamp)
         if kept:
-            st[fk] = {"video": kept, "at": stamp, "text_sha": data[i].get("text_sha"), "seconds": secs}
+            st[fk] = {"video": kept, "at": stamp, "text_sha": data[i].get("text_sha"), "seconds": secs,
+                      "audio": data[i]["audio"]}   # what the lips follow: a shared copy needs this very audio
         save()   # paid: keep it
         made.append(i)
         log.info("Face clip %s made (%.1f s)%s", i, secs, "" if kept else " (not copied to the release: its link expires)")
+    if picture:
+        share()
     return made
