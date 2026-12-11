@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 9.18,
+  "seconds": 9.18,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "35572ca13719e7e4e477f04c.mp4",
+  "line": "مجلة تايم (TIME) اختارت داريو أمودي (Dario Amodei) من أنثروبيك (Anthropic) شخصية العام 2026 هو شارك بتأسيس أنثروبيك، الشركة اللي ورا موديلات"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 9.18,
+  "end": 14.51,
+  "seconds": 5.33,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "69307d023808c73f420d953e.mp4",
+  "line": "كلود (Claude) للذكاء الاصطناعي وحسب سيرته عند أنثروبيك، كان نائب رئيس الأبحاث"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam Jacobs | سام جيكوبز, رئيس تحرير تايم",
+  "start": 14.51,
+  "end": 18.8,
+  "seconds": 4.29,
+  "notes": [
+   "asset failed: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/f/fc/Usafa-2025_54322670402_o_Sam_Jacobs_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "asset failed; house backdrop"
+  ],
+  "asset": "fb3a888579ad0988938d0c33.mp4",
+  "line": "بأوبن إيه آي (OpenAI) سام جيكوبز (Sam Jacobs)، رئيس تحرير تايم، وصفه"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 18.8,
+  "end": 24.88,
+  "seconds": 6.08,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "إنّه مؤلف هاي اللحظة المدوّخة بيحذّر من مخاطر كارثية للذكاء الاصطناعي، وبنفس"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "111.50 دولار | سعر سهم أنثروبيك عند الإدراج في ناسداك",
+  "start": 24.88,
+  "end": 29.6,
+  "seconds": 4.72,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "ebdf2bed4938e03f711d3cf9.mp4",
+  "line": "الوقت بيروّج لفوايده أنثروبيك بلّشت تداول بناسداك (Nasdaq) بتسعطعش"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "111.50 دولار | سعر سهم أنثروبيك عند الإدراج في ناسداك",
+  "start": 29.6,
+  "end": 34.32,
+  "seconds": 4.72,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "ebdf2bed4938e03f711d3cf9.mp4",
+  "line": "تشرين التاني، بسعر مية وحداعش دولار وخمسين سنت للسهم"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "القرار لكم يا شركات الخليج",
+  "start": 34.32,
+  "end": 40.88,
+  "seconds": 6.56,
+  "notes": [],
+  "asset": "4b5a3197502ac6d892d4e4de.mp4",
+  "line": "طيب، برأيكم الشركات بالخليج رح تثق بشركة AI بتحذّر من مخاطر الـAI؟"
+ }
+]
