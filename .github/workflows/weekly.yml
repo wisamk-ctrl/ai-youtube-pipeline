@@ -17,7 +17,8 @@ name: weekly-roundup
 # The run's name carries its phase and week (2026-12-10): the runs API shows no inputs, and the final-4K chain must see
 # whether a newer render of the same week is waiting before it dispatches publish (scripts/queued_runs.py reads
 # "week=<week>"; keep that token and the "(test run)" mark).
-run-name: ${{ format('{0} week={1}{2}{3}', inputs.phase || 'script', inputs.week || 'scheduled', inputs.final4k && ' 4K' || '', inputs.test_run && ' (test run)' || '') }}
+# A publish of the Mac's render (local_video, 2026-12-11) is marked " local".
+run-name: ${{ format('{0} week={1}{2}{3}{4}', inputs.phase || 'script', inputs.week || 'scheduled', inputs.final4k && ' 4K' || '', inputs.test_run && ' (test run)' || '', inputs.local_video && ' local' || '') }}
 
 on:
   schedule:
@@ -25,10 +26,10 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: "script (ingest+script) | ingest (sources only, no Claude) | polish (apply the last critique, re-score) | score (critic only, on reviewed/<week>/script.md if present) | video | post | publish | voicepack (voice-first speech chunks) | shorts (rebuild only the vertical clips from the finished edit) | voicecheck (own voice: the cleaned read alone, minutes, before any video) | voicelisten (the lines voiced again as one audio file, minutes, before any video: run it after a change of words, voice or pronunciation) | assemble (voice-first: reviewed/<week>/voice.yaml → edit) | translate (English version of the Arabic <week> → <week>-en; then run the other phases with week <week>-en)"
+        description: "script (ingest+script) | ingest (sources only, no Claude) | polish (apply the last critique, re-score) | score (critic only, on reviewed/<week>/script.md if present) | video | post | publish | voicepack (voice-first speech chunks) | shorts (rebuild only the vertical clips from the finished edit) | voicecheck (own voice: the cleaned read alone, minutes, before any video) | voicelisten (the lines voiced again as one audio file, minutes, before any video: run it after a change of words, voice or pronunciation) | assemble (voice-first: reviewed/<week>/voice.yaml → edit) | prepare (for the 4K render on the founder's Mac: voice, buy the face clips, keep the director's shots and the stock answers, upload the kit; renders nothing) | translate (English version of the Arabic <week> → <week>-en; then run the other phases with week <week>-en)"
         default: script
         type: choice
-        options: [script, ingest, polish, score, direct, video, import, post, publish, announce, voicepack, voicecheck, voicelisten, assemble, shorts, translate]
+        options: [script, ingest, polish, score, direct, video, import, post, publish, announce, voicepack, voicecheck, voicelisten, assemble, prepare, shorts, translate]
       week:
         description: "Week folder, e.g. 2026-W41 (default: current ISO week)"
         default: ""
@@ -82,6 +83,9 @@ on:
         default: ""
       eleven_ok:
         description: "ElevenLabs credits approved for this run (founder 2026-12-06): a run that needs more than elevenlabs.max_chars_per_run, or would pass the daily limit, stops and says how many; run it again with that number here"
+        default: ""
+      local_video:
+        description: "publish only: publish the 4K final rendered on the founder's Mac, from its draft release final4k-<week> (scripts/render_local.py), instead of a GitHub render. Empty: as before"
         default: ""
       image:
         description: "Render inside the prepared image (docker/render): ffmpeg, the fonts, Chromium and the Python packages are pulled, not installed. On by default since 2026-12-04; untick to install them on the machine as before. If the image is not there the run installs them anyway"
@@ -442,13 +446,13 @@ jobs:
       - name: Cache the ffmpeg + font packages
         # 2026-11-20: one run lost 26 min to a slow apt mirror. The .deb files are kept per runner image, so a
         # hit installs from disk with no `apt-get update` and no download.
-        if: needs.image.outputs.ref == '' && (inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce')
+        if: needs.image.outputs.ref == '' && (inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'prepare' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce')
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ~/apt-debs
           key: apt-ffmpeg-fonts-${{ steps.image.outputs.v }}-v2    # v2 (2026-12-02): a full set, saved again
       - name: Install ffmpeg + Arabic font (post phase)
-        if: needs.image.outputs.ref == '' && (inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce')
+        if: needs.image.outputs.ref == '' && (inputs.phase == 'post' || inputs.phase == 'import' || inputs.phase == 'assemble' || inputs.phase == 'voicecheck' || inputs.phase == 'voicelisten' || inputs.phase == 'prepare' || inputs.phase == 'shorts' || inputs.phase == 'publish' || inputs.phase == 'announce')
         run: |
           D="$HOME/apt-debs"
           # 2026-12-03: installing the kept packages with dpkg (no network at all) was tried for a day and taken out
@@ -497,7 +501,9 @@ jobs:
       - name: Find the run that holds the week's artifact
         # download-artifact only sees the current run unless told which run to read;
         # the week's artifact lives on the script run (or the last render/polish that re-uploaded it).
+        # Not for a publish of the Mac's render (local_video): its files come from the draft release below.
         id: art
+        if: inputs.local_video == ''
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         with:
           script: |
@@ -523,10 +529,29 @@ jobs:
           path: output/
           run-id: ${{ steps.art.outputs.run_id }}
           github-token: ${{ github.token }}
+      - name: Fetch the Mac's render (publish with local_video)
+        # 2026-12-11: the 4K final made on the founder's Mac (scripts/render_local.py) and the week's files, from the
+        # draft release final4k-<week>, every part checked by SHA-256 (scripts/local_release.py).
+        if: inputs.phase == 'publish' && inputs.local_video != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOCAL_VIDEO: ${{ inputs.local_video }}
+          WEEK: ${{ inputs.week }}
+        run: python scripts/local_release.py fetch "$LOCAL_VIDEO" "$WEEK"
       - name: Apply an edited script, if one was committed
         # Commit your reviewed script to reviewed/<week>/script.md to override the generated one.
         run: |
           python scripts/apply_reviewed.py "${{ inputs.week }}"
+      - name: One episode, one upload (publish)
+        # 2026-12-11: the 4K final can come from the founder's Mac or from GitHub's own render (the backup). Whichever
+        # publishes second is refused when data/releases.json on main already has the week's upload
+        # (scripts/publish_guard.py); publish_again is the founder's deliberate second upload.
+        if: inputs.phase == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK: ${{ inputs.week }}
+          PUBLISH_AGAIN: ${{ inputs.publish_again && '1' || '' }}
+        run: python scripts/publish_guard.py "$WEEK"
       - name: Run phase
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -570,6 +595,26 @@ jobs:
           path: output/
           overwrite: true
           retention-days: ${{ inputs.test_run && 7 || 90 }}     # 90: the maximum for a public repo
+      - name: The kit for the Mac's render (prepare)
+        # The week's folder without its media (pipeline/local.py), a few MB: what scripts/render_local.py downloads
+        # instead of the week's GB-sized artifact.
+        if: success() && inputs.phase == 'prepare'
+        run: python -m pipeline.local kit "${{ inputs.week }}" "$RUNNER_TEMP/kit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: success() && inputs.phase == 'prepare'
+        with:
+          name: ${{ inputs.test_run && 'test-' || '' }}kit-week-${{ inputs.week }}   # a timing test never makes the real kit
+          path: ${{ runner.temp }}/kit/
+          overwrite: true
+          retention-days: 90     # as the week's artifact (a few MB)
+      - name: Tell the founder the week is ready for the Mac (prepare)
+        if: success() && inputs.phase == 'prepare' && !inputs.test_run
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK: ${{ inputs.week }}
+        run: |
+          python scripts/review_issue.py note "$WEEK" "**Ready for the Mac: \`$WEEK\`.** The voice and the face clips are bought and kept, nothing was rendered. On the Mac, in the project folder: \`python scripts/render_local.py $WEEK\` (docs/LOCAL_RENDER.md)."
       - name: Keyword list for the English edition
         # Founder 2026-12-07: the English edition gets its own list as soon as it exists. Never fails the run.
         if: success() && inputs.phase == 'translate'

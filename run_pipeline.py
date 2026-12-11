@@ -206,9 +206,13 @@ def _directed(cfg: dict, out: Path, script: str, fresh: bool = False) -> str:
     key = director_key(cfg, script, charts)
     cache_f, tag = out / "director_cache.yaml", f"voice-{out.name}"
     cache = store.load(cache_f, tag)
+    from pipeline import local
     if not fresh and isinstance(cache.get(key), str) and is_directed(cache[key]):
         log.info("Director: this script was directed before (%s), its shots are kept", key)
         directed = cache[key]
+    elif local.on():   # the founder's Mac asks no model: without the kept shots the rule-based ones would differ
+        local.stop(f"the director's shots for this script are not kept (director_cache.yaml, key {key}; the script, "
+                   "the director's code or the visual standard changed after GitHub's prepare run)", out.name)
     else:
         directed = direct(script, _items(out), cfg, charts=charts)
         if directed != auto_direct(script):   # never keep the rule-based fallback: the next run asks the model again
@@ -630,10 +634,12 @@ def _numbers_gate(cfg: dict, out: Path) -> None:
                  f"name each figure in {ok.relative_to(ROOT)} with the source that carries it.")
 
 
-def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: bool = False) -> None:
+def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: bool = False,
+                   prepare_only: bool = False) -> None:
     """Voice-first route, step 3: speech chunks + face videos (reviewed/<week>/voice.yaml) →
     talking_head.mp4, then post-production. `listen_only` (phase voicelisten): the voice step alone, and the
-    lines voiced again as one audio file to hear before any video is made."""
+    lines voiced again as one audio file to hear before any video is made. `prepare_only` (phase prepare): the voice
+    and the face clips bought and kept, the stock answers recorded, and no picture made (pipeline/local.py)."""
     from pipeline.video import voicefirst
     import hashlib
     src = hashlib.sha256((out / "script.md").read_bytes()).hexdigest() if (out / "script.md").exists() else ""
@@ -680,15 +686,18 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     # reviewed/<week>/speech.yaml `provider: elevenlabs` voices one week with ElevenLabs (founder 2026-12-05: the
     # Arabic edition and the Arabic evergreens in the trained voice), whatever video.voice_provider says.
     provider = (style or {}).get("provider") or cfg["video"].get("voice_provider")
-    eleven = provider == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY")
+    from pipeline import local
+    # On the founder's Mac (no keys, 2026-12-11) the provider decides as it does on GitHub; a key is only asked for
+    # when something must be bought (tts / eleven_tts / faces), and there the local render stops instead.
+    eleven = provider == "elevenlabs" and (os.environ.get("ELEVENLABS_API_KEY") or local.on())
     if twin and not voice.exists() and not eleven:
         # The Arabic twin is the founder's trained voice or nothing: no silent fall-back to the HeyGen Arabic clone.
         sys.exit("phase assemble: the Arabic twin is voiced only through ElevenLabs (reviewed/<week>/speech.yaml "
                  "provider: elevenlabs, and ELEVENLABS_API_KEY). Nothing was voiced or rendered.")
     hand_made = voice == ROOT / "reviewed" / out.name / "voice.yaml" and voice.exists()
-    faces_on = bool(not listen_only and not hand_made and cfg["video"]["heygen"].get("auto_faces")
-                    and os.environ.get("HEYGEN_API_KEY"))
-    heygen_voice = bool(not voice.exists() and not eleven and os.environ.get("HEYGEN_API_KEY"))
+    heygen_key = bool(os.environ.get("HEYGEN_API_KEY") or local.on())
+    faces_on = bool(not listen_only and not hand_made and cfg["video"]["heygen"].get("auto_faces") and heygen_key)
+    heygen_voice = bool(not voice.exists() and not eleven and heygen_key)
     if faces_on or heygen_voice:   # founder 2026-12-09: the whole HeyGen bill is checked before anything is bought
         from pipeline import budget
         try:
@@ -702,7 +711,7 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         voice = eleven_week(chunks, cfg, out / "voice.yaml", out.name, style=style, names=names)
         log.info("Voice step done automatically through ElevenLabs → %s", voice)
     if not voice.exists():
-        if not os.environ.get("HEYGEN_API_KEY"):
+        if not heygen_key:
             sys.exit(f"{voice} not found — make the speech and face videos from voice_pack.md first.")
         from pipeline.video.tts import voice_week   # no one in the loop: voice it through the HeyGen API
         voice = voice_week(chunks, cfg, out / "voice.yaml", style=style, names=heygen_names(out, cfg, style))
@@ -710,7 +719,7 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     if listen_only:
         _voice_listen(out, voiced_before, listen.read(voice), chunks)
         return
-    if voice == out / "voice.yaml" and cfg["video"]["heygen"].get("auto_faces") and os.environ.get("HEYGEN_API_KEY"):
+    if voice == out / "voice.yaml" and cfg["video"]["heygen"].get("auto_faces") and heygen_key:
         # No one in the loop: the presenter clips too, through the HeyGen API (pipeline/video/faces.py). Only for a
         # voice file made automatically; one committed under reviewed/ is used exactly as it is.
         from pipeline.video import faces
@@ -731,6 +740,9 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
         entries = voicefirst.load_voice(voice, chunks)
     except ValueError as exc:
         sys.exit(f"phase assemble: {exc}")
+    if prepare_only:   # phase prepare: everything bought and kept; the picture is made elsewhere (the founder's Mac)
+        _prepare_rest(cfg, out)
+        return
     from pipeline.script_format import spoken_text
     spoken = spoken_text((out / "script.md").read_text(encoding="utf-8"))
     read = ROOT / "reviewed" / out.name / "read_script.md"
@@ -763,6 +775,41 @@ def _voice_listen(out: Path, before: dict, after: dict, chunks: list) -> None:
             log.warning("Listen first: the link could not be made (%s); %s is in the artifact", str(exc)[:160], mp3.name)
     (out / "voice_listen.md").write_text(listen.note(ids, after, chunks, out.name, url), encoding="utf-8")
     log.info("Listen first: %d of %d lines voiced again%s", len(ids), len(chunks), f" → {url}" if url else "")
+
+
+def _prepare_rest(cfg: dict, out: Path) -> None:
+    """Phase prepare, after the voice and the face clips: the stock answers the Mac's render will read, and the kit's
+    manifest. The workflow then uploads the kit (pipeline/local.py) as the artifact kit-week-<week>."""
+    from pipeline import local
+    from pipeline.post.visual_assets import write_stock_index
+    script = (out / "script.md").read_text(encoding="utf-8")
+    if cfg.get("visuals", {}).get("enabled"):
+        write_stock_index(script, cfg, out)
+    else:
+        (out / local.STOCK_INDEX).write_text('{"version": 1, "searches": {}, "ids": {}}\n', encoding="utf-8")
+    local.write_manifest(out, ROOT)
+    log.info("Prepared for a local render: the voice, the face clips and the director's shots are kept on the "
+             "voice-%s release, the stock answers in %s. Nothing was rendered.", out.name, local.STOCK_INDEX)
+
+
+def phase_prepare(cfg: dict, out: Path) -> None:
+    """Everything a render on the founder's Mac needs that costs money or a key (founder 2026-12-11), made here on
+    GitHub, where the keys are: the voice, the face clips, the director's shots, the stock answers. No picture."""
+    _announcement_gate(cfg, out)
+    phase_assemble(cfg, out, prepare_only=True)
+
+
+def _announcement_gate(cfg: dict, out: Path) -> None:
+    """The publish render: everything the release needs is asked for now, not after the video is public."""
+    if not cfg.get("publish", {}).get("require_announcement", True):
+        return
+    from pipeline.language import week_language
+    from pipeline.publish.announce import text_fault
+    plan_f = out / "plan.json"
+    why = text_fault(json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}, bool(_breaking(out)),
+                     week_language(out.name))
+    if why:
+        sys.exit(f"phase assemble: {why}. Nothing was voiced or rendered.")
 
 
 def phase_translate(cfg: dict, out: Path) -> None:
@@ -920,6 +967,11 @@ def _heygen_preflight(cfg: dict, out: Path, chunks: list, style: dict | None, he
     if faces_on and cfg["video"]["heygen"].get("face_image"):
         repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
         secs = faces.pending_seconds(entries, chunks, cfg, f"https://raw.githubusercontent.com/{repo}/main", dest)
+    from pipeline import local
+    if local.on() and (chars > 0 or secs > 0):   # the founder's Mac buys nothing (2026-12-11): say what is missing
+        usd = budget.heygen_speech_usd(chars, cfg) + (faces.cost(secs, cfg) if secs > 0 else 0.0)
+        local.needs_purchase(f"HeyGen speech ({chars:,} characters) and {secs:.0f} s of face clips (about ${usd:.2f})",
+                             out.name)
     return budget.heygen_preflight(chars, secs, cfg, os.environ.get("HEYGEN_API_KEY"))
 
 
@@ -936,7 +988,7 @@ def heygen_names(out: Path, cfg: dict, style: dict | None) -> dict[str, str] | N
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("phase", choices=["ingest", "rank", "script", "polish", "score", "direct", "video", "import", "post", "publish", "announce",
-                                     "voicepack", "voicecheck", "voicelisten", "assemble", "shorts", "translate", "all"])
+                                     "voicepack", "voicecheck", "voicelisten", "assemble", "prepare", "shorts", "translate", "all"])
     ap.add_argument("--fixture", help="Copy fixtures/<name>/items.json into the week folder instead of ingesting (offline testing)")
     ap.add_argument("--shorts", help='Comma-separated start-end seconds for vertical cuts, e.g. "12-55,180-240"')
     ap.add_argument("--week", help="Output folder name, default: current ISO week (e.g. 2026-W41)")
@@ -974,8 +1026,11 @@ def main() -> None:
     # first asks it for one token, so an empty balance fails the run here, with a plain message.
     from pipeline import budget
     budget.set_job(PHASE_JOB.get(args.phase, "render"), cfg=cfg)
-    if args.phase in CLAUDE_PHASES:
+    from pipeline import local
+    if args.phase in CLAUDE_PHASES and not local.on():   # the founder's Mac asks no model (2026-12-11)
         budget.canary(cfg)
+    if local.on():
+        log.info("Local render (LOCAL_RENDER): nothing is bought or asked for; a missing piece stops the run")
 
     _r = _ranking(cfg, out) if cfg["language"] != "en" else None
     approved = bool(_r and _r.get("approved"))         # an approved ranking is not re-ingested or re-ranked
@@ -1020,16 +1075,11 @@ def main() -> None:
         phase_assemble(cfg, out, check_only=True)
     if args.phase == "voicelisten":
         phase_assemble(cfg, out, listen_only=True)
+    if args.phase == "prepare":
+        phase_prepare(cfg, out)
     if args.phase == "assemble":
-        if os.environ.get("FINAL_4K") and cfg.get("publish", {}).get("require_announcement", True):
-            # The publish render: everything the release needs is asked for now, not after the video is public.
-            from pipeline.publish.announce import text_fault
-            plan_f = out / "plan.json"
-            from pipeline.language import week_language
-            why = text_fault(json.loads(plan_f.read_text(encoding="utf-8")) if plan_f.exists() else {}, bool(_breaking(out)),
-                             week_language(out.name))
-            if why:
-                sys.exit(f"phase assemble: {why}. Nothing was voiced or rendered.")
+        if os.environ.get("FINAL_4K"):
+            _announcement_gate(cfg, out)
         if os.environ.get("FINAL_4K") and cfg.get("post", {}).get("size_test", True):
             # Before any speech, presenter clip or long encode: a few seconds through every pass at this size.
             from pipeline.post import smoke
@@ -1061,7 +1111,8 @@ _RUN: dict = {}
 PHASE_JOB = {"ingest": "script", "rank": "script", "script": "script", "all": "script", "polish": "script",
              "score": "script", "translate": "translate"}
 # Phases that call Claude for certain, so they start with the canary
-CLAUDE_PHASES = {"rank", "script", "all", "polish", "score", "translate", "direct", "assemble", "post", "import"}
+CLAUDE_PHASES = {"rank", "script", "all", "polish", "score", "translate", "direct", "assemble", "post", "import",
+                 "prepare"}
 
 
 def write_error(out: Path | None, exc: BaseException) -> Path | None:

@@ -226,8 +226,10 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     key = key or os.environ.get("ELEVENLABS_API_KEY", "")
     voice = (str((style or {}).get("eleven_voice_id") or "") or os.environ.get("ELEVENLABS_VOICE_ID")
              or cfg["video"].get("elevenlabs", {}).get("voice_id", ""))   # speech.yaml may name the week's voice
-    if not key or not voice:
+    if not voice:
         raise RuntimeError("ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID are needed for the ElevenLabs voice")
+    # Founder 2026-12-11: the key is checked below, only when a sentence must be bought; a week whose every line is
+    # kept is voiced without one (the founder's Mac has no keys).
     settings = dict(cfg["video"].get("elevenlabs") or {})
     if (style or {}).get("eleven_model"):   # e.g. eleven_v4, the model the trained voice is fine-tuned on
         settings["model_id"] = str(style["eleven_model"])
@@ -256,6 +258,12 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, we
     sig = repr((voice, settings.get("model_id"), {k: settings.get(k) for k in ("stability", "similarity_boost",
                                                                               "style", "speed")}))
     need = [s_ for ss in plan.values() for s_ in ss if sentence_key(s_, sig) not in store]
+    if need and not key:
+        from pipeline import local
+        if local.on():
+            local.needs_purchase(f"ElevenLabs speech ({len(need)} sentence(s), about "
+                                 f"{sum(len(x) for x in dict.fromkeys(need)):,} characters)", week)
+        raise RuntimeError("ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID are needed for the ElevenLabs voice")
     budget_check(sum(len(x) for x in dict.fromkeys(need)), cfg, key)
     fetched: dict[str, Path] = {}
 

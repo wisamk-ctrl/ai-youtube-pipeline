@@ -120,6 +120,15 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   - It downloads the approved week's files, renders natively on Apple silicon with the same encoder and settings as GitHub, uploads the master, and release publishes it.
   - No API keys go on the laptop.
   - **Test first:** time one real episode against GitHub and compare the two side by side.
+  - **Built 2026-12-11, not yet run on the Mac:** `docs/LOCAL_RENDER.md` holds the founder's steps.
+    - One-time: `bash scripts/setup_local_mac.sh`.
+    - Each week, step 1, on GitHub: phase `prepare`. It voices the week, buys the face clips and records the stock
+      answers; it renders nothing.
+    - Step 2, on the Mac: `.venv/bin/python scripts/render_local.py <week>`. It renders the 4K and uploads it to the
+      draft release `final4k-<week>`.
+    - Step 3, on the Mac: `... --publish`. It starts weekly.yml `publish` with `local_video=final4k-<week>`.
+    - Backup: GitHub's own `final4k` works as before.
+    - `scripts/publish_guard.py` refuses a second upload of a week, whichever route comes second.
 - **Order:**
   1. Move the published media to separate public storage, since social posting fetches videos from public release links.
   2. Set up the spare Mac.
