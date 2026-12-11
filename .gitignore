@@ -11,3 +11,7 @@ assets/*.mov
 
 # local agent worktrees
 .claude/worktrees/
+
+# the render on the founder's Mac (scripts/render_local.py, scripts/local_release.py)
+.local-render/
+.local-release/

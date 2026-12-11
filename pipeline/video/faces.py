@@ -239,9 +239,10 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
     import yaml
     from pipeline import budget
     from pipeline.video import store
+    from pipeline import local
+    # Founder 2026-12-11: the key is asked for only when a clip must be bought (below); kept clips are attached
+    # without one, which is how the founder's Mac renders (no keys there).
     key = key or os.environ.get("HEYGEN_API_KEY", "")
-    if not key:
-        raise RuntimeError("HEYGEN_API_KEY is not set: the face clips cannot be made automatically")
     h = cfg["video"]["heygen"]
     if not h.get("face_image"):
         raise RuntimeError("video.heygen.face_image is not set")
@@ -324,6 +325,12 @@ def face_week(voice: Path, chunks: list[dict[str, Any]], cfg: dict[str, Any], ra
         if picture:
             share()
         return []
+    if not key:
+        if local.on():
+            secs = sum(float(data[i].get("duration") or 0) for i in todo)
+            local.needs_purchase(f"{len(todo)} HeyGen face clip(s) ({', '.join(todo)}, about {secs:.0f} s, "
+                                 f"${cost(secs, cfg):.2f})", voice.parent.name)
+        raise RuntimeError("HEYGEN_API_KEY is not set: the face clips cannot be made automatically")
     need = cost(sum(float(data[i].get("duration") or 0) for i in todo), cfg) * float(h.get("face_budget_margin", 1.25))
     have = balance_fn(key)
     if have is not None and have < need:

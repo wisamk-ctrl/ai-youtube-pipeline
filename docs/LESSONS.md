@@ -1493,3 +1493,44 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Rule:** nothing binary and recurring is committed; it goes to a release asset (as voice-, listen- and social-
   releases already do).
 
+## 2026-12-11: the 4K final on the founder's Mac, with no key on the laptop (built, not yet run on the Mac)
+- **What a missing key used to mean:** without `HEYGEN_API_KEY` or `ELEVENLABS_API_KEY`, the render quietly changed
+  route. `eleven` turned off, so the HeyGen voice took over. `faces_on` turned off, so no face clips were attached.
+  `voice_week` and `face_week` refused at once, even when every line and clip was kept. Without `PIXABAY_API_KEY`,
+  every stock shot became a house shot ("no stock key"). Without `ANTHROPIC_API_KEY`, a director cache miss became
+  the rule-based shots. On GitHub the keys are always there, so none of this showed. On a machine without keys the
+  result would have been a different video, with no error.
+- **Rule:** a key decides whether something can be **bought**, never which route a render takes. With `LOCAL_RENDER=1`
+  (`pipeline/local.py`), anything that would have to be bought or asked for stops the run with `local.Stop`. It is a
+  `SystemExit`, so no `except Exception` catch-all can turn it into a fallback. The message names the GitHub step
+  (`prepare`) that fixes it. A shot that fails to download or draw also stops the run. `--allow-fallbacks` accepts
+  the house shot, as GitHub would.
+- **Where it is enforced:**
+  - `tts.voice_week`, `eleven_tts.voice_week` and `faces.face_week` ask for the key only when something must be bought.
+  - `run_pipeline._heygen_preflight` stops on the Mac when anything is pending.
+  - `run_pipeline._directed` stops on a director cache miss.
+  - `visual_assets.offline_stock` replays the stock answers that `prepare` recorded (`stock_index.json`, every search
+    and every pinned or last-picked id). A search it has no answer for stops the run.
+  - Tests: `tests/test_local_render.py`.
+- **Phase `prepare`** (weekly.yml):
+  - It runs the voice and the face clips, the gates and the director, records the stock answers, and renders nothing.
+  - It uploads `kit-week-<week>`: the week's folder without media, a few MB, instead of the 0.2–5 GB week artifact.
+  - `local_kit.json` holds the reviewed script's SHA, so the Mac refuses a kit made for another script.
+- **The Mac's video goes on a DRAFT release `final4k-<week>`:**
+  - Why a draft: `voice-<week>` releases are public, and an episode must not be public before its slot.
+  - The video is cut into parts under GitHub's 2 GiB file limit, each part and the whole checked by SHA-256. The
+    manifest is uploaded last, so an unfinished upload is never published.
+  - The publish run takes the video with `local_video=final4k-<week>` (`scripts/local_release.py fetch`).
+- **One episode, one upload:** `scripts/publish_guard.py` runs before every publish. It reads `data/releases.json` from
+  main through the API, not from the checkout: a queued run's checkout is older than the run before it. It refuses a
+  week that already has a live upload, unless this run's own folder carries that same video (only announcing is left)
+  or `publish_again` is set.
+- **No Apple hardware encoder:** measured on 2026-11-30, it was slower and of lower quality (see that entry).
+- **Not verified:**
+  - anything on the Mac itself: the setup script, Homebrew's ffmpeg filters, fonts under macOS fontconfig, Whisper
+    on arm64;
+  - the render and upload times;
+  - a side-by-side comparison with GitHub's 4K of the same week;
+  - the first `prepare` run on GitHub.
+  - Here, only the 1280x720 test render's card and animation passes ran in local mode. The labels pass did not run:
+    this machine has a Playwright version mismatch.

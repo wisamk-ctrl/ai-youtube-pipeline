@@ -265,7 +265,10 @@ def _arabic_setup(cfg: dict[str, Any], en: bool) -> dict[str, Any] | None:
     if not en or not e.get("arabic_names"):
         return None
     key, vid = os.environ.get("ELEVENLABS_API_KEY", ""), str(e.get("names_voice_id") or "")
-    if not key or not vid:
+    from pipeline import local
+    # On the founder's Mac there is no key (2026-12-11), yet a line is voiced the same way as on GitHub, so its key
+    # (text_sha) matches what is kept: without this a missing key would turn the names off and re-voice the week.
+    if not vid or (not key and not local.on()):
         log.warning("Arabic names: no ELEVENLABS_API_KEY or names_voice_id, HeyGen says them with the pronunciation file")
         return None
     from pipeline.video import arabic_names
@@ -425,9 +428,8 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     sentences it has not got. A chunk of several sentences is joined with short gaps and published on the release; a
     one-sentence chunk keeps HeyGen's own link, as before."""
     from pipeline.video import store as store_mod
+    from pipeline import local
     key = key or os.environ.get("HEYGEN_API_KEY", "")
-    if not key:
-        raise RuntimeError("HEYGEN_API_KEY is not set: the voice step cannot run on its own")
     voice, model, en = _setup(cfg, style)
     if not voice:
         raise RuntimeError("no voice id for this language in video.heygen")
@@ -442,11 +444,20 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
                                       .encode("utf-8")).hexdigest()[:12]
     sf = store_path(dest)
     st = (store_fn or store_mod.load)(sf, tag)
+    plans = plan(chunks, cfg, dest, style, names, ar)
+    # Founder 2026-12-11: the key is needed only when something must be bought. A week whose every line is kept (in
+    # voice.yaml or the sentence store) is voiced without one, which is how the founder's Mac renders (no keys there).
+    buying = [p["chunk"]["id"] for p in plans if not p["kept"]
+              and (p["sig"] or any(k not in st for _, k in p["sentences"]))]
+    if buying and not key:
+        if local.on():
+            local.needs_purchase(f"HeyGen speech for {', '.join(buying)}", week)
+        raise RuntimeError("HEYGEN_API_KEY is not set: the voice step cannot run on its own")
     dirty = False
     joined: dict[str, tuple[Path, dict[str, Any]]] = {}
     work = dest.parent / "heygen"
     try:
-        for p in plan(chunks, cfg, dest, style, names, ar):
+        for p in plans:
             c, sha = p["chunk"], p["sha"]
             if p["kept"]:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29)
                 out[c["id"]] = p["kept"]

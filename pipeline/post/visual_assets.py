@@ -806,6 +806,81 @@ def pixabay_by_id(pid: str, key: str) -> list[dict[str, Any]]:
     return _pixabay("", key, 3, "all", ident=pid.removeprefix("pixabay_"))
 
 
+# ── Recorded stock answers, for the render on the founder's Mac (2026-12-11) ──────────────────────────────────────
+# The Mac has no stock key (no API keys on the laptop). Phase prepare, on GitHub, asks Pixabay every search the
+# week's shots can make and every pinned or last-picked clip id, and keeps the answers (with each clip's file links)
+# in output/<week>/stock_index.json. The Mac's render reads those answers instead of asking, so it chooses the clips
+# exactly as a render asking at that moment would, and downloads them from the links. A search it has no answer for
+# stops the render: it never quietly becomes a house shot.
+def stock_queries(script: str, cfg: dict[str, Any]) -> list[str]:
+    """Every search a render of this directed script can make: the stock and generated shots' terms, the house
+    stock the shot plan may add (visuals._less_face, _cap_cards) and, when allowed, the broader searches."""
+    from pipeline.post.visuals import HOUSE_EXTRA
+    from pipeline.script_format import extract_shots
+    from pipeline.scripting.director import HOUSE_STOCK
+    qs = [m.payload for m in extract_shots(script) if m.kind in ("stock", "generated") and m.payload]
+    qs += list(HOUSE_STOCK) + list(HOUSE_EXTRA)
+    if cfg.get("visuals", {}).get("stock", {}).get("broader_search", False):
+        qs += [b for q in list(qs) for b in broader_queries(q)]
+    return list(dict.fromkeys(qs))
+
+
+def _norm(q: str) -> str:
+    return " ".join(str(q).lower().split())
+
+
+def write_stock_index(script: str, cfg: dict[str, Any], out_dir: Path, search=None, by_id=None) -> Path:
+    """Phase prepare: the answers to every search and clip id this week's render can ask, in stock_index.json.
+    A search that fails fails the phase (an empty answer would quietly turn a shot into a house shot on the Mac)."""
+    if search is None:
+        found = stock_search(cfg)
+        if not found:
+            raise RuntimeError("no stock key (PIXABAY_API_KEY or PEXELS_API_KEY): the stock answers cannot be recorded")
+        provider, search = found
+    else:
+        provider = "test"
+    if by_id is None and os.environ.get("PIXABAY_API_KEY"):
+        by_id = lambda pid: pixabay_by_id(pid, os.environ["PIXABAY_API_KEY"])  # noqa: E731
+    searches = {q: search(q) for q in stock_queries(script, cfg)}
+    ids: dict[str, list] = {}
+    wanted = [i for row in (*stock_pins(out_dir).values(), *last_picks(out_dir).values()) for i in row]
+    for pid in dict.fromkeys(wanted):
+        if pid.startswith("pixabay_") and by_id is not None:
+            ids[pid] = by_id(pid)
+    f = out_dir / "stock_index.json"
+    f.write_text(json.dumps({"version": 1, "rules": STOCK_RULES, "provider": provider, "searches": searches,
+                             "ids": ids}, ensure_ascii=False), encoding="utf-8")
+    log.info("Stock answers recorded for the local render: %d searches, %d clip ids → %s", len(searches), len(ids), f.name)
+    return f
+
+
+def offline_stock(out_dir: Path):
+    """(provider, search(query), by_id(pid)) from the week's stock_index.json; a query or id it does not hold stops
+    the local render (pipeline/local.py)."""
+    from pipeline import local
+    f = out_dir / "stock_index.json"
+    if not f.exists():
+        local.stop(f"no recorded stock answers ({f.name}) for {out_dir.name}", out_dir.name)
+    idx = json.loads(f.read_text(encoding="utf-8"))
+    if idx.get("rules") != STOCK_RULES:
+        local.stop(f"the recorded stock answers were made under other footage rules ({idx.get('rules')}, now "
+                   f"{STOCK_RULES})", out_dir.name)
+    searches = {_norm(k): v for k, v in (idx.get("searches") or {}).items()}
+    ids = idx.get("ids") or {}
+
+    def search(q: str) -> list:
+        if _norm(q) not in searches:
+            local.stop(f"no recorded stock answer for the search «{q}» (the shots changed after GitHub's prepare run)",
+                       out_dir.name)
+        return [dict(v) for v in searches[_norm(q)]]
+
+    def by_id(pid: str) -> list:
+        if pid not in ids:
+            local.stop(f"no recorded answer for the stock clip {pid}", out_dir.name)
+        return [dict(v) for v in ids[pid]]
+    return str(idx.get("provider") or "pixabay"), search, by_id
+
+
 def fetch_pinned(pid: str, query: str, cache: Path, used: set[str], by_id, min_width: int) -> tuple[Path, dict] | None:
     """The pinned clip itself, whatever its tags say; None when it can't be fetched (the search then takes over)."""
     if not pid.startswith("pixabay_"):
@@ -1037,6 +1112,12 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     work.mkdir(parents=True, exist_ok=True)
     by_id = {i.id: i for i in items}
     search = stock_search(cfg)
+    from pipeline import local
+    clip_by_id = (lambda pid: pixabay_by_id(pid, os.environ["PIXABAY_API_KEY"])) if os.environ.get("PIXABAY_API_KEY") else None
+    if search is None and local.on() and any(s.mode != "face" and s.kind in ("stock", "generated") for s in shots):
+        # the founder's Mac: GitHub's recorded answers, never a quiet house shot
+        provider, offline_search, clip_by_id = offline_stock(out_dir)
+        search = (provider, offline_search)
     from pipeline.timing import TIMER
     stock_dir, photo_dir = media_cache("stock"), media_cache("photos")
     if search:   # each search is asked once: the prefetch and every shot share the answer
@@ -1320,10 +1401,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
                     pin, why = next_pin(s.payload, pins, last, used)
-                    if pin and os.environ.get("PIXABAY_API_KEY"):
+                    if pin and clip_by_id is not None:
                         try:
-                            got = fetch_pinned(pin, s.payload, stock_dir, used,
-                                               lambda pid: pixabay_by_id(pid, os.environ["PIXABAY_API_KEY"]), w)
+                            got = fetch_pinned(pin, s.payload, stock_dir, used, clip_by_id, w)
                         except Exception as exc:  # noqa: BLE001 — the search takes over
                             log.warning("Pinned clip %s failed: %s", pin, exc)
                         if got:
@@ -1352,6 +1432,13 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     else:
                         clips[n] = house(n, s, secs, dest, s.payload, "no stock key" if not search else "no stock result")
             except Exception as exc:  # noqa: BLE001 — one bad asset must not sink the episode
+                if local.on() and not local.allow_fallbacks():
+                    # The founder's Mac: a picture that fails here (a download, a missing tool) would most likely
+                    # have worked on GitHub, so the render stops instead of quietly showing something else.
+                    local.stop(f"shot {n} ({s.kind} «{s.payload[:60]}») could not be made: {str(exc)[:200]}",
+                               out_dir.name, fix="Run the same command again (everything made so far is kept); if it "
+                               "fails again, add --allow-fallbacks to accept a house shot there, as GitHub would, "
+                               "or render this week on GitHub.")
                 # Never fall back to the face: its lip sync is why the face is kept to the open and close.
                 log.warning("Shot %d (%s %s) failed: %s; tech animation instead", n, s.kind, s.payload[:40], exc)
                 s.notes.append(f"asset failed: {exc}")
@@ -1381,6 +1468,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             return failed
 
         for n, s, secs, dest, exc in settle():      # as a failure in the loop: one bad asset must not sink the episode
+            if local.on() and not local.allow_fallbacks():
+                local.stop(f"the card for shot {n} ({s.kind} «{s.payload[:60]}») could not be drawn: {str(exc)[:200]}",
+                           out_dir.name, fix="Run the same command again; if it fails again, add --allow-fallbacks "
+                           "to accept a house shot there, as GitHub would, or render this week on GitHub.")
             log.warning("Shot %d (%s %s) failed: %s; tech animation instead", n, s.kind, s.payload[:40], exc)
             s.notes.append(f"asset failed: {exc}")
             try:
