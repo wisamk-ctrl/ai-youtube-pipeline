@@ -88,7 +88,9 @@ def _clock(monkeypatch):
     t = [0.0]
     monkeypatch.setattr(batching, "_now", lambda: t[0])
     monkeypatch.setattr(batching, "_sleep", lambda s: t.__setitem__(0, t[0] + max(s, 0.01)))
-    budget._STATE["cfg"] = {"pricing": PRICING, "budget": {"anthropic": {"max_usd_per_run": {"default": 5.0}}}}
+    # radar_extract is the runner tests' site; it is off in the settings and the defaults since 2026-12-11
+    budget._STATE["cfg"] = {"pricing": PRICING, "budget": {"anthropic": {"max_usd_per_run": {"default": 5.0}}},
+                            "batch": {"sites": {"radar_extract": {"enabled": True}}}}
     usage.reset()
     yield t
     usage.reset()
@@ -217,7 +219,8 @@ def test_switches_turn_batching_off_for_all_or_one_site():
         got = batching.run(client, {"a": kw()}, "inbox", normal=lambda rest: {k: "normal" for k in rest},
                            handle=lambda k, r: "batch", cfg=cfg)
         assert got == {"a": "normal"} and fb.created == []
-    assert batching.site_opts("radar_extract", {"batch": {"sites": {"inbox": {"enabled": False}}}}) is not None
+    assert batching.site_opts("ranking_judge", {"batch": {"sites": {"inbox": {"enabled": False}}}}) is not None
+    assert batching.site_opts("radar_extract", {}) is None      # off unless the settings turn it on
 
 
 def test_the_settings_carry_the_switches():
@@ -227,6 +230,57 @@ def test_the_settings_carry_the_switches():
     assert set(o["sites"]) >= {"radar_extract", "ranking_judge", "inbox", "explainer"}
     # every deadline fits its job: the weekly job has 90 min and ingest once took 56
     assert o["sites"]["radar_extract"]["deadline_minutes"] + o["sites"]["ranking_judge"]["deadline_minutes"] <= 30
+
+
+# What starts each site's calls, as the workflows' `run:` lines name it. A job reaches a site when one of its steps
+# runs one of these (checked by hand 2026-12-11: scripts/inbox.py daily → inbox.sort; rank_dry.py, explainer.py and
+# run_pipeline.py → rank.build → the judge; run_pipeline.py ingest → radar extract; explainer_episode → write_series).
+SITE_STARTS = {
+    "inbox": ["scripts/inbox.py daily"],
+    "ranking_judge": ["scripts/rank_dry.py", "scripts/explainer.py", "run_pipeline.py"],
+    "radar_extract": ["run_pipeline.py"],
+    "explainer": ["pipeline.explainer_episode"],
+}
+HEADROOM_MIN = 4      # the job's setup, and the normal calls that follow a batch that ran out of time
+
+
+def _jobs_reaching(site):
+    """{"file.yml:job": timeout-minutes} for every workflow job with a step that starts the site's calls."""
+    import yaml
+    out = {}
+    for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        for name, job in (yaml.safe_load(wf.read_text(encoding="utf-8")).get("jobs") or {}).items():
+            runs = "\n".join(str(s.get("run", "")) for s in job.get("steps") or [])
+            if any(start in runs for start in SITE_STARTS[site]):
+                out[f"{wf.name}:{name}"] = job.get("timeout-minutes")
+    return out
+
+
+def test_every_batch_deadline_fits_the_shortest_job_that_waits_on_it():
+    """2026-12-11, seen only with the branches merged: inbox waited up to 45 min in a job with 10, the judge 10 min
+    (plus the grace and the normal calls) in jobs with 10 and 15. A job cut off while it waits leaves the batch
+    running and billed, and the spend unrecorded."""
+    from pipeline.config import load_settings
+    o = batching.opts(load_settings())
+    assert set(SITE_STARTS) == set(o["sites"])           # a new site names what starts it, above
+    for site in SITE_STARTS:
+        jobs = _jobs_reaching(site)
+        assert jobs and all(isinstance(t, int) for t in jobs.values()), (site, jobs)
+        s = batching.site_opts(site, load_settings())
+        if s is None:
+            continue
+        wait = float(s.get("total_minutes") or s["deadline_minutes"]) + s["cancel_grace_seconds"] / 60
+        short = min(jobs, key=jobs.get)
+        assert wait + HEADROOM_MIN <= jobs[short], f"{site}: waits {wait:.1f} min, {short} has {jobs[short]}"
+    assert _jobs_reaching("inbox") == {"inbox.yml:daily": 10}
+    assert {"rank-dry.yml:dry", "explainer.yml:draft", "weekly.yml:script"} <= set(_jobs_reaching("ranking_judge"))
+
+
+def test_the_built_in_defaults_are_the_settings():
+    from pipeline.config import load_settings
+    got = (load_settings().get("batch") or {})
+    assert got["sites"] == batching.DEFAULTS["sites"]
+    assert batching.site_opts("radar_extract", load_settings()) is None     # 2.5 cents a week, up to 15 min of the script job
 
 
 def test_no_credit_when_the_batch_is_sent_fails_the_run():

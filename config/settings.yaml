@@ -708,9 +708,13 @@ batch:
   poll_seconds: 20
   cancel_grace_seconds: 90    # after a cancel, how long to wait for the batch to end so its answers are kept
   sites:
-    radar_extract: {enabled: true, deadline_minutes: 15}   # ingest (weekly job, 90 min; ingest once took 56)
-    ranking_judge: {enabled: true, deadline_minutes: 10}   # the judge's runs (ranking.judge_runs) in one batch
-    inbox: {enabled: true, deadline_minutes: 45}           # the daily comment sort
+    # Every deadline (plus cancel_grace_seconds and the normal calls that follow) must fit the shortest job that reaches
+    # the site: a job cut off while it waits leaves the batch running, billed and unrecorded (2026-12-11;
+    # tests/test_batch_and_cache_savings.py holds the table of jobs).
+    # off 2026-12-11: saves about 2.5 cents a week and could add 15 minutes to the weekly script job (90 min; ingest once took 56)
+    radar_extract: {enabled: false, deadline_minutes: 15}
+    ranking_judge: {enabled: true, deadline_minutes: 4}    # the judge's runs (ranking.judge_runs) in one batch; rank-dry.yml has 10 min
+    inbox: {enabled: true, deadline_minutes: 4}            # the daily comment sort; inbox.yml has 10 min
     # an explainer series written in lockstep: every draft, critique and revision stage as one batch. Per stage, and
     # in all (explainer-scripts.yml has 120 min); a stage that runs out of time ends batching for the rest of the run
     explainer: {enabled: true, deadline_minutes: 20, total_minutes: 45}

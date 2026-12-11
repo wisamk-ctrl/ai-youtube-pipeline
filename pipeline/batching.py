@@ -36,10 +36,10 @@ DEFAULTS: dict[str, Any] = {
     "poll_seconds": 20,
     "cancel_grace_seconds": 90,    # after a cancel, wait this long for the batch to end so its answers are kept
     "sites": {
-        "radar_extract": {"enabled": True, "deadline_minutes": 15},
-        "ranking_judge": {"enabled": True, "deadline_minutes": 10},
-        "inbox": {"enabled": True, "deadline_minutes": 45},
-        "explainer": {"enabled": True, "deadline_minutes": 25, "total_minutes": 50},
+        "radar_extract": {"enabled": False, "deadline_minutes": 15},
+        "ranking_judge": {"enabled": True, "deadline_minutes": 4},
+        "inbox": {"enabled": True, "deadline_minutes": 4},
+        "explainer": {"enabled": True, "deadline_minutes": 20, "total_minutes": 45},
     },
 }
 
