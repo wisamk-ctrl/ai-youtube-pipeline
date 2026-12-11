@@ -9,11 +9,11 @@ Face on screen **0%** · 6 shots · 0 source · 1 number · 0 title · 3 stock �
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:05 | photo | G42 headquarters |
-| 0:05–0:10 | photo | Khazna Data Centers headquarters |
-| 0:10–0:14 | stock | data center server racks, blue light, animation |
-| 0:14–0:20 | stock | data center construction blueprint, digital animation |
-| 0:20–0:27 | number | 200 ميغاواط / أول قدرة حوسبة في المجمّع |
-| 0:27–0:32 | stock | data center corridor, blue light |
+| 0:00–0:06 | photo | G42 headquarters |
+| 0:06–0:12 | photo | Khazna Data Centers headquarters |
+| 0:12–0:15 | stock | data center server racks, blue light, animation |
+| 0:15–0:24 | stock | data center construction blueprint, digital animation |
+| 0:24–0:31 | number | 200 ميغاواط / أول قدرة حوسبة في المجمّع |
+| 0:31–0:38 | stock | data center corridor, blue light |
 
 </details>
