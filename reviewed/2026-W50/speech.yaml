@@ -1,0 +1,6 @@
+# Arabic W50 in the founder's trained ElevenLabs voice, as W49 Arabic and the GITEX wrap; HeyGen makes only the face
+# clips from this audio. (The first W50 listen file, 2026-12-11, fell back to the HeyGen voice because this file was
+# missing.)
+provider: elevenlabs
+eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
+eleven_model: eleven_v4
