@@ -1334,3 +1334,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
     real conflicts.
 - **Rule:** a retry loop ends with an explicit failure, and anything matched across runs (issues, runs) is matched by
   its full identity, the week included, never by a prefix.
+
+## 2026-12-11: Arabic breaking Shorts nobody could follow by ear
+- **What the founder heard** in the six twins of 9 to 11 December: «المدوّخة» not understood; «عطل» heard as holidays;
+  «تضرّروا» unclear; "17 states" with no country; «إجا تاني» for "came second"; "milestone" turned into «محطة»; a closing
+  question that meant nothing without «بعد ما سمعت هالخبر». None was posted.
+- **Cause:** the translation prompt asked for line-for-line fidelity with "as many words as the English line", so the
+  model translated words, not meaning.
+- **Enforced in:** `pipeline/breaking_ar.py` `SYSTEM` ("Clear before short": say what the English makes certain, idioms
+  by meaning, no word heard two ways, the closing question opens «طيب، بعد هالخبر،») and `CHECK` (those few words are
+  not unfaithful). Captions take the voice's month names in standard spelling.
+- **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
+  visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
+
