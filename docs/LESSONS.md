@@ -1534,3 +1534,36 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   - the first `prepare` run on GitHub.
   - Here, only the 1280x720 test render's card and animation passes ran in local mode. The labels pass did not run:
     this machine has a Playwright version mismatch.
+
+## 2026-12-11: two faults that only the merged branches showed
+
+Four branches were green on their own (savings on the model calls, savings on the render, the repo size, the Mac render).
+Merged together for one review, two faults appeared that no single branch had.
+
+- **The Mac's 4K final and the announcement (weekly.yml).**
+  - What happened: one branch made `publish` upload only the week's small files (`light-week-<week>`). Another made
+    `publish` fetch the Mac's 4K final into `output/` (`local_video`). Together, the Mac's video existed only inside
+    the publish run. The later `announce` run read the week's older artifact: GitHub's own render, in the draft-first
+    flow the 1280x720 draft. That is the video it would have posted to LinkedIn and Facebook.
+  - Fix: a publish with `local_video` uploads the whole `output/` as `week-<week>` and skips the two light steps.
+  - Enforced by: `tests/test_week_files.py`, the step table for publish with and without `local_video`.
+- **Batch deadlines longer than the job that waits (config/settings.yaml `batch:`).**
+  - What happened: the batch deadlines were set on one branch, the job limits live in the workflows. inbox waited up
+    to 45 minutes in a job with 10 (`inbox.yml`). The judge waited 10 minutes, plus the 90 s grace and the normal
+    calls, in jobs with 10 and 15 (`rank-dry.yml`, `explainer.yml`). A job cut off while it waits leaves the batch
+    running and billed, and the spend is never recorded.
+  - Fix: inbox and ranking_judge wait 4 minutes. radar_extract is off: it saved about 2.5 cents a week and could add
+    15 minutes to the weekly script job (90 minutes). The built-in defaults (`batching.DEFAULTS`) equal the settings.
+  - Enforced by: `tests/test_batch_and_cache_savings.py`. For every site that is on, the wait plus the grace plus
+    4 minutes of headroom must fit the shortest job that starts it. The jobs are read from the workflows' `run:` lines.
+- **Rule:** a green branch says nothing about the other open branches. Before merging several, merge them into one
+  trial branch, run the tests there and read the combined workflow. A setting that makes a job wait (a deadline, a
+  poll) is checked against that job's `timeout-minutes` by a test.
+- **Also fixed in the same review:**
+  - `explainer_episode.write_series`: one episode whose save failed no longer discards the later episodes' paid scripts.
+  - `run_pipeline._prepare_rest`: the stock answers are recorded from the directed script.
+  - `scripts/render_local.py`: the model's key is dropped on the Mac like the others. The Mac's final is therefore
+    not visually checked there (`docs/LOCAL_RENDER.md`).
+- **Looked at and left as it is:** a pronunciation fix does reach a shared face clip. `text_sha` is taken from the
+  text sent to the voice after the tables are applied, and it is part of the shared key
+  (`tests/test_faces_shared.py` holds this for both voices).
