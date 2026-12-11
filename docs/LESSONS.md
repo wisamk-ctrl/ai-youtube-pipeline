@@ -1390,3 +1390,18 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   with its quoted words, on any axis below `critic.min_score`, in both the script loop and `polish`
   (`tests/test_script_quality.py::test_every_major_defect_on_a_below_bar_axis_goes_to_the_rewrite`).
 - **Check on W50:** the critic's pacing in the review issue; it should reach 7.
+
+## 2026-12-11 — a live TikTok Short stayed "unconfirmed"; cross-platform check
+- **Fault:** the Arabic "AI attacks on 17 US states" Short went out through Buffer, but Buffer still said `sending`
+  when the run's 900 s wait ended, so the queue said `unconfirmed`. It was live and public on TikTok; the record was
+  fixed by hand (#259). Six other TikTok records still read "in your TikTok drafts" after being posted (#262).
+- **Fix:** the hourly `social post` run first asks Buffer again about every `unconfirmed` Buffer post
+  (`social.settle_unconfirmed`, `Buffer.status`): sent → posted with its link; Buffer error → an ordinary `failed`,
+  so the usual retry and attempt limit apply; still sending or unreadable → asked again next hour. Unconfirmed posts
+  from other services are left for a person. New `unconfirmed` Buffer records carry `via: buffer`; older ones are
+  recognised by an error that starts with "Buffer ". Tests: `tests/test_social.py` (settle tests),
+  `tests/test_social_settle_run.py`.
+- **Checked live on 11 Dec:** every post the queue records exists on its platform, and nothing extra: YouTube 48,
+  Instagram 42, Facebook 41, LinkedIn 47, TikTok 47 (after deleting two duplicates). Instagram shows only the
+  account's "AI-generated profile" tag, not a per-Reel "AI info" label: the label requested through Composio does
+  not appear to land. Our own Meta app token is the route that sets it.
