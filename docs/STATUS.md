@@ -438,6 +438,10 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   definitions, first-person views or figures that do trace to `research.md`. Council review applied 2026-11-30 (`REVIEW.md`); critic 8–9 after it, no major issues.
 - **Stock filters:** `STOCK_RULES` in `pipeline/post/visual_assets.py` re-picks cached stock whenever the NEVER list
   changes, so the next render of any draft drops the cartoons, chalkboards, calligraphy, flags, mannequins and synthwave.
+- **Arabic explainer voice (founder 2026-12-12):** the trained ElevenLabs voice for all 19; the HeyGen voices "don't
+  sound Ammani", even after the word fixes. No plan upgrade: the 20,454 credits left until the 20 Dec reset go to the
+  W50 and W51 Arabic weeklies and the Arabic Shorts first. Gulf 1 (~19,000 characters) is voiced after the reset,
+  heard by the founder, then the other 18 at about 8 a month next to the weeklies. Do not voice an explainer before then.
 - **Open for the founder:** notes on all drafts; OK on Gulf 1/3/5/7 audio; shorter voice blocks (yes/no); AI Explained
   defaults (QNB name, release order, "Teams I've seen…" line, a benchmark episode); Gulf packaging and calendar;
   council pass on series 3.
