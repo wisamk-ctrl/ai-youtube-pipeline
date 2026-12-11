@@ -1347,3 +1347,42 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
   visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
 
+
+## 2026-12-11: approvals cancelled in the posting queue, and a slow Buffer send that failed a posted Short
+- **What happened:**
+  - Four Arabic breaking Shorts were approved within 16 seconds (07:34:58 to 07:35:14 UTC). `breaking-post.yml`
+    queued whole runs in the `social-queue` concurrency group. GitHub keeps one *waiting* run per group and cancels
+    the older waiting one when a newer arrives, whatever `cancel-in-progress` says (the same rule as 21 Nov and
+    6 Dec): runs 48737521639 and 48737535196 were cancelled 8 s after they were created, with no job started, so
+    two Shorts were never posted and nothing said so. Any comment on any issue starts that workflow too, so a
+    comment elsewhere could cancel a waiting approval the same way.
+  - Run 48739062655 posted `2026-12-10-brk-ai-attacks-unemployment-systems-ar` to YouTube, Instagram, Facebook and
+    LinkedIn, then waited 900 s for Buffer to finish sending it to TikTok ("post 6b1baaaa04d05f6a73799beb still
+    sending after 900 s"). The record was rightly left `unconfirmed` and not sent again, but the run failed, held
+    the posting queue for 16 minutes and opened #258 "Short not posted" for a Short that was out on four platforms.
+    Nothing ever read that Buffer post again.
+- **Fix:**
+  - `breaking-post.yml` has two jobs. `approve` is in no concurrency group: it plans the Short and writes the
+    approval to `data/social_queue.json` on main (each try starts again from main as it is; six tries, then
+    `::error::` and the "NOT posted" comment). `post` is the only part in `social-queue` (still shared with
+    `social.yml`: two posting jobs at once could send a Short twice) and posts *every* approved, due entry on main,
+    not only its own. A waiting job that is cancelled loses nothing: the job that replaced it, or the hourly
+    `social` run, posts its Short, and the daily health check lists an approved Short still waiting after 3 hours.
+  - Both posting jobs check out `ref: main` when they leave the queue. Before, a run that had waited posted from the
+    queue as it was when the run was created.
+  - `scripts/social.py post --report` comments on the "Breaking Shorts" issue for each breaking Short the run sent,
+    tried, or confirmed, whichever run approved it (the hourly run too: `social.yml` has `issues: write`).
+  - Buffer: the wait is 180 s (`Buffer.post`). A post still sending is recorded `unconfirmed` with `via: buffer`,
+    Buffer's post id in `ref` and a note; the run ends green (⏳, not ⚠️). Every posting run first reads those ids
+    (`social.confirm_pending`, `Buffer.state`, a read only): sent → `posted` with its link and a "Posted" comment
+    (which closes the "Short not posted" issue); failed at Buffer, or Buffer no longer has the post → `failed`, and
+    only then is it sent again, within `social.max_attempts`; still sending or unreadable → nothing changes. The
+    hourly run wakes for these for a week (`scripts/social_due.py`, `pipeline/publish/pending.py`), then a person
+    is asked by the health check. An unconfirmed post with no id to look up still fails the run, as before.
+  - Tests: `tests/test_post_queue.py` (the approve step runs against a real remote that moves under it).
+- **Still open:** `social.yml` keeps its workflow-level group, so a hand-started `plan`, `approve` or `status` run
+  that waits can still be cancelled by a newer one (it shows as cancelled; nothing it would have posted is lost).
+  Start those one at a time.
+- **Rule:** nothing that must not be lost waits in a concurrency group. Record the request outside the group first;
+  the job inside the group does everything it finds recorded, so it does not matter which one runs. And a wait that
+  runs out is not a failure when the other side keeps an id: write the id down and read it next time.
