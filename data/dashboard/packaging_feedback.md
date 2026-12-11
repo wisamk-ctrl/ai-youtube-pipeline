@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (41 with views; median 18 views in the first two days)
+## Shorts (41 with views; median 19 views in the first two days)
 
 Drew the most:
 - Jensen Huang Faces Congress (76)
@@ -12,15 +12,15 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
+- Jensen Huang's Pay Cut to $1 (5)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
-- جي42 تكمل أول مرحلة 200 ميغاواط (2)
 - Air Force Cloud Hack Reported (1)
 - Anthropic Goes Public at $83 (1)
 
-Names in the title (in 3+ Shorts), by median views against 18 overall:
-- Jensen: 45 over 3 Shorts
+Names in the title (in 3+ Shorts), by median views against 19 overall:
 - Huang: 45 over 3 Shorts
+- Jensen: 45 over 3 Shorts
 - OpenAI: 25 over 9 Shorts
 - Microsoft: 18 over 3 Shorts
 - Anthropic: 15 over 5 Shorts
