@@ -1,0 +1,97 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Dario Amodei | Dario Amodei, CEO of Anthropic",
+  "start": 0.0,
+  "end": 5.0,
+  "seconds": 5.0,
+  "notes": [
+   "photo: File:Dario Amodei at TechCrunch Disrupt 2023 05.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "TIME names Anthropic's Dario Amodei 2026 Person of the Year"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 5.0,
+  "end": 9.4,
+  "seconds": 4.4,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "35572ca13719e7e4e477f04c.mp4",
+  "line": "He co-founded Anthropic, the company behind the Claude AI models"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 9.4,
+  "end": 13.72,
+  "seconds": 4.32,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "69307d023808c73f420d953e.mp4",
+  "line": "His Anthropic bio says he was OpenAI's vice president of research"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam Jacobs | Sam Jacobs, TIME editor-in-chief",
+  "start": 13.72,
+  "end": 18.34,
+  "seconds": 4.62,
+  "notes": [
+   "asset failed: 429 Client Error: Too Many Requests (015d12c) for url: https://upload.wikimedia.org/wikipedia/commons/f/fc/Usafa-2025_54322670402_o_Sam_Jacobs_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "asset failed; house backdrop"
+  ],
+  "asset": "8a917425ddc149ad089fee0b.mp4",
+  "line": "TIME editor-in-chief Sam Jacobs called him the author of this dizzying moment"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 18.34,
+  "end": 22.52,
+  "seconds": 4.18,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "He warns of catastrophic AI risk, while touting its benefits"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$111.50 | Anthropic's Nasdaq debut share price",
+  "start": 22.52,
+  "end": 27.74,
+  "seconds": 5.22,
+  "notes": [],
+  "asset": "237a27d990e29b0474fcfcd1.mp4",
+  "line": "Anthropic began trading on the Nasdaq on November 19, at $111.50 a share"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Your call, Gulf business",
+  "start": 27.74,
+  "end": 32.77,
+  "seconds": 5.03,
+  "notes": [],
+  "asset": "9bf0c3951f16ef0e20d9bd12.mp4",
+  "line": "Would Gulf businesses trust an AI firm that warns about AI risk?"
+ }
+]
