@@ -2,7 +2,7 @@
 # 11 Dec at 20:00 Gulf, one hour after the English (19:00 Gulf); the LinkedIn/Facebook post goes out when it turns
 # public (scripts/release.py). Hashtags: the Arabic ones first; an Arabic post keeps Arabic tags only and each
 # platform its cap (YouTube 3, LinkedIn 3, Facebook 3, Instagram 5, TikTok 5; LESSONS 2026-12-07).
-release_at: "2026-12-11T16:00:00Z"
+release_at: "2026-12-12T14:00:00Z"
 hashtags: ["#جايتكس", "#الذكاء_الاصطناعي", "#الإمارات", "#GITEX", "#AI", "#UAE"]
 tags: [جايتكس, جايتكس جلوبال 2026, الذكاء الاصطناعي, وكلاء الذكاء الاصطناعي, الإمارات, دبي, أبوظبي, ميرا, تم, إعمار, علي بابا كلاود, GITEX, GITEX GLOBAL 2026, UAE, AI agents, agentic AI, Mira, TAMM, GovIQ, Alibaba Cloud, Emaar, Dubai]
 # The video description's own block (pipeline/publish/description.py `description_block`): the one place the Latin
