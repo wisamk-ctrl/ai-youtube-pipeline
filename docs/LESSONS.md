@@ -1379,3 +1379,14 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   English-only) and `tests/test_shorts_hook.py`. A recording added for a new language needs a render looked at to
   the last second, not only the file committed.
 
+
+## 2026-12-11 — pacing stuck at 5-6 on W49: the rewrite only ever saw three fixes
+- **Seen:** four re-scores of the aired W49 script (two with the current critic, two with the batching branch's)
+  all gave pacing 5 or 6 while hook, flow and Arabic stood at 9-10. The critic named the same cause every time:
+  the Ergo, NVIDIA and GITEX stretches put numbers back to back with no pause. "One figure per breath" was already
+  a house rule (`config/lessons_editorial.md` #8, `config/style_guide.md`), but the fix-and-rescore loop handed the
+  reviewer only the critic's worst three fixes, so an axis carrying a dozen major defects could never reach the bar.
+- **Enforced in:** `pipeline/scripting/critic.fixes_as_instruction(c, min_score)` now also lists every MAJOR defect,
+  with its quoted words, on any axis below `critic.min_score`, in both the script loop and `polish`
+  (`tests/test_script_quality.py::test_every_major_defect_on_a_below_bar_axis_goes_to_the_rewrite`).
+- **Check on W50:** the critic's pacing in the review issue; it should reach 7.
