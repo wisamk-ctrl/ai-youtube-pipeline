@@ -250,3 +250,12 @@ def test_the_heygen_arabic_voice_hears_numbers_as_words():
     assert said_numbers("سنة 1999 و 2000 و 2010") == "سنة ألف وتسعمية وتسعة وتسعين و ألفين و ألفين وعشرة"
     assert arabic_said("جيس ثري وصل بتشرين الأول 2026.", {"جيس ثري": "Jais 3"}, {}, {}) == \
         "Jais three وصل بتشرين الأول ألفين وستة وعشرين."
+
+
+def test_a_plain_tone_stretch_has_no_tag_and_the_main_tag_resumes_after_it():
+    """Founder 2026-12-11: only the opening was too happy; it is read plain, the news after it stays excited."""
+    from pipeline.video.tts import styled
+    style = {"tag": "excited", "tag_span": 1000,
+             "tones": [{"tag": "plain", "from": "Hook line.", "to": "Name line."}]}
+    out = styled("Hook line. Mid line. Name line. News one. News two.", style)
+    assert out == "Hook line. Mid line. Name line. [excited] News one. News two."

@@ -54,6 +54,7 @@ def speak(text: str, voice_id: str, language: str, key: str, model: str = "heyge
     raise RuntimeError("HeyGen speech: no answer")
 
 
+PLAIN_TAGS = ("plain", "none")   # a `tones` stretch with this tag is voiced with no emotion tag (founder 2026-12-11: the opening was too happy)
 TAG_SPAN = 200   # HeyGen: an emotion tag colours about 233 characters of speech after it, so it is repeated
 
 
@@ -81,6 +82,9 @@ def styled(text: str, style: dict[str, Any] | None, last: bool = False) -> str:
             tag, until, fresh = str(hit.get("tag") or base or ""), str(hit.get("to") or ""), True
         if end and k == len(parts) - 1:       # the sign-off in its own tone (one tag at a spot, never two)
             out.append(f"[{end}] {s}")
+        elif tag in PLAIN_TAGS:                # a stretch read in the voice's own plain delivery: no tag at all
+            out.append(s)
+            run = 0
         elif tag and (fresh or not out or run >= span):
             out.append(f"[{tag}] {s}")
             run = 0

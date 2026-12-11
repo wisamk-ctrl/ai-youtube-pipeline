@@ -58,7 +58,7 @@ Why it matters: the Summit agenda was built around power, computing and trust, n
 The second story is the one I would watch most closely.
 
 [Visual: title WAM via Middle East AI News, 9 December]
-The UAE Government launched Mira Lab at the show, according to Middle East AI News, citing WAM.
+The UAE Government launched Mira Lab at GITEX, according to Middle East AI News, citing WAM.
 
 Mira is the government's new AI assistant. Visitors could try services from
 
@@ -92,7 +92,7 @@ Abu Dhabi took a different route from the federal government.
 According to Gulf News and Economy Middle East, the TAMM app has now passed five million users.
 
 [Visual: title GovIQ: a new skill for the TAMM AI Assistant]
-On the show floor, Abu Dhabi launched GovIQ, a new skill for the TAMM AI Assistant.
+At GITEX, Abu Dhabi launched GovIQ, a new skill for the TAMM AI Assistant.
 
 It checks whether a resident is eligible for a service, explains the result, and lets them test what-if scenarios before they apply.
 
@@ -146,7 +146,7 @@ Why it matters: for a company setting up in Dubai, the first contact with govern
 The third story is a big deal between a Chinese cloud company and a Dubai developer.
 
 [Visual: title WAM, 7 December: multi-year collaboration]
-According to WAM and the companies' own announcement, Alibaba Cloud and Emaar Properties signed a multi-year collaboration at the Summit.
+According to WAM and the companies' own announcement, Alibaba Cloud and Emaar Properties signed a multi-year collaboration at GITEX.
 
 Emaar will use Alibaba Cloud to host internal systems and modernise its enterprise applications.
 
@@ -200,7 +200,7 @@ What stood out to me this week was not a single product. It was the shift from s
 [Section: Closing]
 
 [Visual: title The full week in AI: Sunday 17:00 Gulf]
-That is the week at GITEX. Our full weekly episode is out on Sunday.
+That is GITEX 2026. Our full weekly episode is out on Sunday.
 
 [Face]
 Subscribe to the channel and tell us in the comments: which GITEX announcement matters most to you? Thanks for watching.

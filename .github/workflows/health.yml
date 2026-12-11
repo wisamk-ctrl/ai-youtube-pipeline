@@ -14,7 +14,7 @@ on:
                 radar-decide, rank-dry, sfx, story-decide, thumb-survey, video-check, voice-compare, voice-lab, words,
                 youtube-check, youtube-delete, youtube-partnerships, youtube-short-links, pvc-samples, playlists, quota, explainer-scripts, week-files, visual-check, checks-dry, youtube-private, tests, render-image,
                 set-thumbnail, msa-captions, eleven-voice-delete, announce-edit, carousel, keywords,
-                news-watch, weekly-roundup, inbox]   # scheduled, but they spend money: a red run alerts at once (2026-12-09)
+                listen-check, news-watch, weekly-roundup, inbox]   # scheduled, but they spend money: a red run alerts at once (2026-12-09)
     types: [completed]
 
 permissions:

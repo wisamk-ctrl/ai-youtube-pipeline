@@ -1,0 +1,40 @@
+name: listen-check
+# Transcribes a voice-check recording from a listen-* release, so a wrong word can be found without a human ear
+# (scripts/listen_check.py). Costs nothing: the model runs on the runner.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag holding the recording, e.g. listen-2026-12-11-gitex-wrap-en"
+        required: true
+      asset:
+        description: "mp3 name in that release (empty: every mp3 in it)"
+        default: ""
+      lang:
+        description: "Language of the recording: en or ar"
+        default: "en"
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper "av>=15,<19"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          ASSET: ${{ inputs.asset }}
+          LANG_CODE: ${{ inputs.lang }}
+        run: |
+          mkdir -p rec
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir rec --pattern "${ASSET:-*.mp3}"
+          for f in rec/*.mp3; do python scripts/listen_check.py "$f" "$LANG_CODE"; done
