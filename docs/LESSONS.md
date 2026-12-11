@@ -1347,3 +1347,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
   visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
 
+
+## 2026-12-11: three preview runs hung 360 minutes each, and the health report hid its own alerts
+- **What happened:** on 1 December three `preview` runs sat until GitHub's 6-hour default killed them (18 runner-hours
+  for nothing), because no job set its own limit. The daily health report listed 60+ "People posts … may be skipping"
+  lines, so a real problem in it was easy to miss, and the Mac relay did not alert on `Health:` at all.
+- **Enforced in:** every job sets `timeout-minutes` (about three times its 95th-percentile duration, at least 10;
+  `tests/test_ci_workflows.py::test_every_job_has_a_timeout`). `pipeline/publish/health.fold_quiet` turns the quiet
+  accounts into one count line with the names folded; `scripts/mac_alert_relay.py` alerts on `Health:` only for lines
+  that are not that noise. The health check also reads the ElevenLabs balance and the LinkedIn token's expiry, and
+  closes the bot's daily `Inbox:` / `WhatsApp kit:` issues after 3 days (`scripts/health.py tidy`).

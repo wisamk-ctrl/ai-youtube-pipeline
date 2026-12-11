@@ -29,6 +29,7 @@ defaults:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # p95 under 1 min, longest 8.4 (759 runs to 2026-12-11)
     env:
       GH_TOKEN: ${{ github.token }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}

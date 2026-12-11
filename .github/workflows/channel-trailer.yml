@@ -24,6 +24,7 @@ defaults:
 jobs:
   trailer:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # a 4K download and upload; no finished run yet to time
     env:
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}

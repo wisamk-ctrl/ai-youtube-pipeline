@@ -38,6 +38,7 @@ jobs:
   failed:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
@@ -55,6 +56,7 @@ jobs:
   check:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -70,6 +72,8 @@ jobs:
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
       HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}   # the API wallet's balance
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # one token from the smallest model: is there credit (2026-12-09)
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # characters left this period and the reset date (2026-12-11)
+      LINKEDIN_TOKEN_UNTIL: ${{ secrets.LINKEDIN_TOKEN_UNTIL }}   # the LinkedIn token's expiry, warned 14 days ahead (2026-12-11)
       WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
       CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
     steps:
@@ -81,6 +85,12 @@ jobs:
           cache-dependency-path: requirements.lock
       - run: pip install -q -r requirements.lock
       - run: python scripts/health.py check
+      - name: Close the daily Inbox and WhatsApp-kit issues older than 3 days
+        # Only the bot's "Inbox: <day>" and "WhatsApp kit: <title>" issues (pipeline/publish/health.stale_daily_issues);
+        # runs even when the check found problems, and a failure here never hides the check's result.
+        if: always()
+        continue-on-error: true
+        run: python scripts/health.py tidy
       - name: Keep the record
         if: always()
         run: |

@@ -19,6 +19,7 @@ defaults:
 jobs:
   delete:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}

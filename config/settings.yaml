@@ -25,8 +25,8 @@ ingestion:
     # Regional tech and business outlets (founder 2026-11-22: more local coverage). Feeds checked 2026-11-22.
     # They publish far more than AI, so `ai_only: true` passes only their AI stories (pipeline/ingestion/ai_filter.py);
     # `region` feeds the regional seats in scoring. Tiers are in config/publishers.yaml.
-    - {name: Arabian Business,  url: "https://www.arabianbusiness.com/feed",       region: gulf,   ai_only: true}
-    - {name: ITP.net,           url: "https://www.itp.net/feed",                   region: gulf,   ai_only: true}
+    # Arabian Business and ITP.net: their feeds answered 405 on every run, so they are Google News site searches now
+    # (google_news_sites below, 2026-12-11).
     - {name: Gulf News,         url: "https://gulfnews.com/feed",                  region: gulf,   ai_only: true}   # latest 12 only: the news watch catches the rest
     - {name: Saudi Gazette,     url: "https://saudigazette.com.sa/rssFeed/0",      region: gulf,   ai_only: true}
     - {name: Asharq Al-Awsat,   url: "https://aawsat.com/feed",                    region: gulf,   ai_only: true}   # Arabic
@@ -300,6 +300,8 @@ ingestion:
     # Regional outlets with no usable feed (checked 2026-11-22: MAGNiTT, StartupScene and Menabytes have none at all), filtered to AI news like the regional feeds above.
     - { name: Khaleej Times,     query: "site:khaleejtimes.com", region: gulf,   ai_only: true, max_items: 6 }
     - { name: AGBI,              query: "site:agbi.com",         region: gulf,   ai_only: true, max_items: 4 }   # its feed answers 405 to our browser User-Agent (2026-11-22)
+    - { name: Arabian Business,  query: "site:arabianbusiness.com", region: gulf, ai_only: true, max_items: 6 }   # its feed answered 405 on every run (2026-12-11)
+    - { name: ITP.net,           query: "site:itp.net",          region: gulf,   ai_only: true, max_items: 6 }   # likewise (2026-12-11)
     - { name: Gulf Business,     query: "site:gulfbusiness.com", region: gulf,   ai_only: true, max_items: 4 }
     - { name: Wired Middle East, query: "site:wired.me",         region: gulf,   ai_only: true, max_items: 4 }
     - { name: Jordan Times,      query: "site:jordantimes.com",  region: levant, ai_only: true, max_items: 4 }
@@ -825,6 +827,9 @@ explainer:                    # explainer Shorts drafted from the approved ranki
 # the "Health: needs a look" issue says so. Every workflow with a schedule needs a line (tests/test_health.py).
 health:
   heygen_min_usd: 15          # warn when the HeyGen API wallet (speech and face clips) falls below this. A week's faces on Avatar 6 in Arabic and English: about $5.40 for the first language, then $6.75 must still be there for the second to start (2026-11-23); raised to 15 to match docs/LESSONS.md (2026-12-09, budget.heygen.min_wallet_usd)
+  elevenlabs_min_chars: 10000 # warn when fewer ElevenLabs characters are left this period (the report gives the reset date; 2026-12-11)
+  linkedin_warn_days: 14      # warn this many days before the LinkedIn token (secret LINKEDIN_TOKEN_UNTIL) expires (2026-12-11)
+  tidy_after_days: 3          # close the bot's daily "Inbox:" and "WhatsApp kit:" issues once they are this old (2026-12-11)
   max_age_hours:
     news-watch: 8             # every two hours
     social: 6                 # hourly

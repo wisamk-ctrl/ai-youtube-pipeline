@@ -18,6 +18,7 @@ defaults:
 jobs:
   delete:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

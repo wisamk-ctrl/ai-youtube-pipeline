@@ -51,6 +51,29 @@ def test_week_artifacts_kept_90_days_and_partial_work_uploaded_apart():
     assert "`week-${{ inputs.week }}`]" in text and "listArtifactsForRepo" in text and "name: n," in text
 
 
+def test_partial_work_is_kept_14_days_and_3_for_a_timing_test():
+    """2026-12-11 (storage savings): partial-week-* 14 days, test-partial-week-* 3. Every reader (preview, publish-pack,
+    week-files) skips expired artifacts, so an expired partial falls back to week-<week>, never to an error mid-run."""
+    steps = _wf("weekly.yml")["jobs"]["render"]["steps"]
+    partial = [s for s in steps if s.get("with", {}).get("name", "").endswith("partial-week-${{ inputs.week }}")]
+    assert partial[0]["with"]["retention-days"] == "${{ inputs.test_run && 3 || 14 }}"
+    for f in ("preview.yml", "publish-pack.yml", "week-files.yml"):
+        text = (WF / f).read_text(encoding="utf-8")
+        assert "partial-week-" in text and ("!a.expired" in text or "expired|not" in text), f
+
+
+def test_every_job_has_a_timeout():
+    """2026-12-01: three preview runs hung 360 minutes each (GitHub's default). Every job sets its own
+    timeout-minutes, about three times its 95th-percentile duration and at least 10 (2026-12-11)."""
+    missing = []
+    for f in sorted(WF.glob("*.yml")):
+        for name, job in (yaml.safe_load(f.read_text(encoding="utf-8")).get("jobs") or {}).items():
+            t = job.get("timeout-minutes")
+            if not isinstance(t, int) or not 0 < t < 360:
+                missing.append(f"{f.name}:{name}")
+    assert not missing, f"jobs without a timeout-minutes under 360: {missing}"
+
+
 def test_a_timing_test_run_never_touches_the_weeks_artifact_or_the_founder():
     """2026-11-21: a render run to measure speed (test_run) saves as test-week-<week>, and reports, chains,
     previews, alerts and issue closing are all off for it."""
