@@ -1370,3 +1370,12 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   changes both, or the test fails.
 - **Not done:** the Google News searches stay one after another. They all go to one host, and its 429s were fixed by
   spacing them (`_Throttle`); running them side by side would bring the burst back.
+
+## 2026-12-11: the Arabic closing line never played
+- **What:** the founder picked the Arabic breaking-Short outro on 8 December and `breaking_ar.py` wrote it into every
+  twin's `breaking.yaml`, but `post/shorts.py` mixed a closing line only when the language was `en`. The four Arabic
+  Shorts posted on 11 December ended on a silent card.
+- **Enforced in:** `shorts.outro_for` (a Short's own recording plays in any language; the default English line stays
+  English-only) and `tests/test_shorts_hook.py`. A recording added for a new language needs a render looked at to
+  the last second, not only the file committed.
+

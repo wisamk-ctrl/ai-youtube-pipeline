@@ -62,3 +62,15 @@ def test_only_outro_recordings_without_a_clip_are_made(tmp_path):
     for n in ("shorts_outro_en.wav", "shorts_outro_breaking_en.wav", "shorts_outro_breaking_en.mp4", "other.wav"):
         (tmp_path / n).write_bytes(b"x")
     assert [p.name for p in mod.todo(tmp_path)] == ["shorts_outro_en.wav"]
+
+
+
+def test_a_short_speaks_its_own_closing_line_in_any_language():
+    """Founder 2026-12-11: the Arabic twin named its recording, but the language test blocked it, so no Arabic
+    Short ever spoke its closing line."""
+    ar = {"outro": "assets/brand/shorts_outro_breaking_ar.wav"}
+    assert shorts.outro_for(ar, {"language": "ar"}).name == "shorts_outro_breaking_ar.wav"
+    assert shorts.outro_for({"outro": "assets/brand/shorts_outro_breaking_en.wav"}, {"language": "en"}).name == "shorts_outro_breaking_en.wav"
+    assert shorts.outro_for(None, {"language": "en"}) == shorts.OUTRO        # the default line is English
+    assert shorts.outro_for(None, {"language": "ar"}) is None                # ...so an Arabic week without its own stays silent
+    assert shorts.outro_for({"outro": "assets/brand/missing.wav"}, {"language": "ar"}) is None
