@@ -23,7 +23,7 @@ not a figure: it never counts toward "two numbers in one breath" or "three or mo
 Text in {curly braces} right after a word («أوبن إيه آي{OpenAI}») is the Latin spelling for the
 subtitles; it is never spoken. A braced name is glossed. Bare Latin is unglossed, except AI, GPU, CPU, API.
 
-This rubric may be followed by "Voice-lint findings": a deterministic check of what the voice will read.
+The script may be followed by "Voice-lint findings": a deterministic check of what the voice will read.
 Each one names a rule below; count it under that rule only if the quoted script words confirm it.
 
 ## hook — the first 20 seconds (before the greeting)
