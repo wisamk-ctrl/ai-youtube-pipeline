@@ -8,12 +8,12 @@ Face on screen **0%** · 7 shots · 0 source · 2 number · 0 title · 4 stock �
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:07 | number | 17 / أنظمة بطالة في ولايات تعرّضت للهجوم |
-| 0:07–0:11 | number | 7 / ولايات أوقفت بواباتها |
-| 0:11–0:16 | stock | server hall with one dark row of racks |
-| 0:16–0:22 | stock | card in a glass vault, gold tokens leaving |
-| 0:22–0:29 | photo | Haywood Talcove / هيوود تالكوف, الرئيس التنفيذي لليكسس نيكسس ريسك سوليوشنز غفرنمنت |
-| 0:29–0:34 | stock | network traffic jamming at a gateway ring |
-| 0:34–0:41 | stock | office tower at night, floors going dark |
+| 0:00–0:08 | number | 17 ولاية أمريكية / تعرّضت أنظمة البطالة فيها للهجوم |
+| 0:08–0:13 | number | 7 ولايات / أوقفت مواقع إعانات البطالة |
+| 0:13–0:18 | stock | server hall with one dark row of racks |
+| 0:18–0:25 | stock | card in a glass vault, gold tokens leaving |
+| 0:25–0:32 | photo | Haywood Talcove / هيوود تالكوف, الرئيس التنفيذي لليكسس نيكسس ريسك سوليوشنز غفرنمنت |
+| 0:32–0:37 | stock | network traffic jamming at a gateway ring |
+| 0:37–0:44 | stock | office tower at night, floors going dark |
 
 </details>
