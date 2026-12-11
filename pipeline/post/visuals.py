@@ -49,11 +49,19 @@ def read_srt(srt: Path | None) -> list[tuple[float, float, str]]:
     return out
 
 
+_ARABIC = re.compile(r"[\u0600-\u06FF]")
+_GLOSS = re.compile(r"\(\s*[A-Za-z0-9][^()\u0600-\u06FF]*\)")      # script_format.caption_text writes « (Name)»
+
+
 def word_clock(segments: list[tuple[float, float, str]]) -> list[float]:
     """The start time of every transcript word, spreading each segment's words across its span."""
     times: list[float] = []
     for a, b, text in segments:
-        words = text.split() or [""]
+        # An Arabic caption shows a name's Latin spelling in brackets, «داريو أمودي (Dario Amodei)», which nobody
+        # says and the script's word count leaves out. Counted as words, the glosses ran the clock fast: the
+        # Arabic Amodei Short's opening photo ended at 2.4 s instead of 5.7 s and was dropped as a sliver
+        # (2026-12-11). English captions have no such glosses and are read as before.
+        words = (_GLOSS.sub(" ", text) if _ARABIC.search(text) else text).split() or [""]
         step = (b - a) / len(words)
         times += [a + k * step for k in range(len(words))]
     return times

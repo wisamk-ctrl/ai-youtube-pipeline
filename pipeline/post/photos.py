@@ -3,7 +3,8 @@ more animations… digital, then real, then digital").
 
 photo      [Visual: photo <subject>] — a real photo of a named person, building or product from Wikimedia Commons,
            taken only under a licence that allows reuse with credit (CC0, public domain, CC BY, CC BY-SA). The
-           author and licence go into the episode's credits. No such photo: a title card with the subject's name.
+           author and licence go into the episode's credits. No such photo: a card with the person's name and role,
+           or the company's name for a building (visual_assets.photo_card_text; 2026-12-11).
            Never news-agency or press photos (rights unknown), never a generated likeness of a real person.
 generated  [Visual: generated <scene>] — a clip we generate (HeyGen video, Higgsfield models): concept scenes only,
            no real person, logo or event. Made by the founder from the generation pack in the Review issue and
@@ -12,14 +13,21 @@ generated  [Visual: generated <scene>] — a clip we generate (HeyGen video, Hig
 from __future__ import annotations
 
 import html
+import logging
 import re
 from pathlib import Path
 from typing import Any
 
 import requests
 
+log = logging.getLogger(__name__)
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "news-explainer-pipeline/1.0 (editorial photo search)"}
+# Wikimedia's User-Agent policy asks for a descriptive agent with a way to reach the operator; a generic one is
+# rate-limited first (2026-12-11: the Sam Jacobs original answered 429 on three renders, six hours apart, while a
+# scaled thumbnail fetched in the same second came through). The contact is the project's page, never an email.
+PROJECT_URL = "https://github.com/wisamk-ctrl/ai-youtube-pipeline"
+UA = {"User-Agent": f"ai-youtube-pipeline/1.0 ({PROJECT_URL}; editorial photo search, a few files per video)"}
+THUMB_WIDTH = 1280        # a standard Commons thumbnail size, asked for when the first file link is refused
 _REUSABLE = re.compile(r"^(cc0|public domain|pd\b.*|cc[ -]by(-sa)?[ -]\d(\.\d)?.*)$", re.I)
 _NOT_OK = re.compile(r"\b(nc|nd|non-?commercial|no ?deriv|fair use|all rights reserved)\b", re.I)
 DIGITAL, REAL = ("stock", "generated", "motion"), ("photo",)
@@ -140,22 +148,65 @@ def commons_search(subject: str, min_width: int = 1200, http=requests, avoid: se
     return None
 
 
+def _wait(resp, least: float) -> float:
+    """Seconds to wait after a 429: our own back-off or the server's Retry-After, whichever is longer (2026-12-11:
+    a short Retry-After replaced the 20, 60 and 120 s waits, and all four tries were over in about 30 s)."""
+    asked = str((getattr(resp, "headers", None) or {}).get("Retry-After", "")).strip()
+    return max(float(least), min(float(asked), 180.0)) if asked.isdigit() else float(least)
+
+
+def _download(url: str, http, waits: tuple[float, ...]):
+    """The response for `url`, asked again after each wait while the answer is 429. The caller reads the status."""
+    import time
+    resp = http.get(url, timeout=60, headers=UA)
+    for wait in waits:
+        if getattr(resp, "status_code", 200) != 429:
+            break
+        pause = _wait(resp, wait)
+        log.warning("Photo %s: 429 from Wikimedia, asking again in %.0f s", url.split("?")[0].rsplit("/", 1)[-1][:60], pause)
+        time.sleep(pause)
+        resp = http.get(url, timeout=60, headers=UA)
+    return resp
+
+
+def _scaled(title: str, http, width: int = THUMB_WIDTH) -> str:
+    """The link of a standard-size thumbnail of one Commons file, or "" when there is none."""
+    data = _get(http, {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url", "iiurlwidth": width,
+                       "titles": title}) or {}
+    for p in (data.get("query") or {}).get("pages", {}).values():
+        return str(((p.get("imageinfo") or [{}])[0]).get("thumburl") or "")
+    return ""
+
+
 def fetch_photo(subject: str, cache: Path, http=requests, avoid: set[str] | None = None) -> tuple[Path, dict[str, Any]] | None:
+    """(file, credit) for the subject's photo, None when Commons has no reusable one; raises when the file exists
+    but could not be downloaded (the caller draws a name card and logs why). A file fetched before, by this
+    episode or its twin, is read from `cache` and never asked for again."""
     pin = None if subject.startswith("File:") else pinned(subject)
     found = commons_search(pin or subject, http=http, avoid=None if pin else avoid)
     if not found or not found["file"]:
         return None
     cache.mkdir(parents=True, exist_ok=True)
     dest = cache / (re.sub(r"[^\w]+", "_", found["title"])[:80] + Path(found["file"].split("?")[0]).suffix)
-    if not dest.exists():
-        for wait in (20, 60, 120, 0):   # Wikimedia answers 429 when several photos are fetched at once (UAE draft 2026-12-01)
-            img = http.get(found["file"], timeout=60, headers=UA)
-            if getattr(img, "status_code", 200) != 429 or not wait:
-                break
-            import time
-            time.sleep(int(img.headers.get("Retry-After", wait)) if str(img.headers.get("Retry-After", "")).isdigit() else wait)
+    if not dest.exists() or not dest.stat().st_size:
+        # Wikimedia answers 429 when several photos are fetched at once (UAE draft 2026-12-01; the 2026-12-11 Shorts
+        # rendered two to five at a time from GitHub's shared addresses).
+        img = _download(found["file"], http, (20, 60))
+        if getattr(img, "status_code", 200) == 429:
+            # Still refused: the same picture as a standard thumbnail, which Wikimedia serves from its thumbnail
+            # hosts (the refused Sam Jacobs link was the full-size original on upload.wikimedia.org).
+            try:
+                alt = _scaled(found["title"], http)
+            except Exception as exc:  # noqa: BLE001 — the first refusal is the one to report
+                log.warning("Photo %s: no thumbnail link (%s)", found["title"], exc)
+                alt = ""
+            if alt and alt != found["file"]:
+                log.warning("Photo %s: still 429 after the waits; trying its %d px thumbnail", found["title"], THUMB_WIDTH)
+                img = _download(alt, http, (30,))
         img.raise_for_status()
-        dest.write_bytes(img.content)
+        part = dest.with_name(dest.name + ".part")
+        part.write_bytes(img.content)
+        part.replace(dest)
     return dest, found
 
 
