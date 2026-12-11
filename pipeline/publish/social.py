@@ -78,9 +78,9 @@ class Unconfirmed(RuntimeError):
     """The platform already has the video but did not confirm it went live. Never retried automatically:
     2026-11-17 a retry after such an error posted the same Short to TikTok twice."""
 
-    def __init__(self, message: str, ref: str = ""):
+    def __init__(self, message: str, ref: str = "", via: str = ""):
         super().__init__(message)
-        self.ref = ref
+        self.ref, self.via = ref, via       # via "buffer": a later run can ask Buffer again (settle_unconfirmed)
 
 
 def merge_posts(remote: list[dict[str, Any]], ours: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -590,6 +590,12 @@ class Buffer:
                                f"Buffer: {len(ids)} {service} channels are connected; keep exactly one")
         return ids[0]
 
+    def status(self, pid: str) -> dict[str, Any]:
+        """One post's state in Buffer: `{status, url, error}`; status is `sent` once it is live on the platform."""
+        st = self._gql(self.STATUS, id=pid)["post"]
+        return {"status": str(st.get("status") or ""), "url": st.get("externalLink") or "",
+                "error": (st.get("error") or {}).get("message") or ""}
+
     def post(self, service: str, text: str, video_url: str = "", link: str = "", wait_s: int = 900) -> dict[str, Any]:
         """A Reel from a public video URL, or (Facebook) a post with a link card. Returns the Buffer post id and
         the post's address on the platform once it is live."""
@@ -610,15 +616,17 @@ class Buffer:
         pid, waited = str(made["post"]["id"]), 0
         while True:
             try:
-                st = self._gql(self.STATUS, id=pid)["post"]
+                st = self.status(pid)
             except Exception as exc:  # noqa: BLE001 — the post exists; a failed status read is not a failed post
-                raise Unconfirmed(f"Buffer {service}: post {pid} made, status not read ({exc})", ref=pid) from exc
+                raise Unconfirmed(f"Buffer {service}: post {pid} made, status not read ({exc})",
+                                  ref=pid, via="buffer") from exc
             if st["status"] == "sent":
-                return {"buffer_id": pid, "url": st.get("externalLink") or "", "via": "buffer"}
+                return {"buffer_id": pid, "url": st["url"], "via": "buffer"}
             if st["status"] == "error":
-                raise RuntimeError(f"Buffer {service}: {(st.get('error') or {}).get('message') or 'publishing failed'}")
+                raise RuntimeError(f"Buffer {service}: {st['error'] or 'publishing failed'}")
             if waited >= wait_s:
-                raise Unconfirmed(f"Buffer {service}: post {pid} still {st['status']} after {waited} s", ref=pid)
+                raise Unconfirmed(f"Buffer {service}: post {pid} still {st['status']} after {waited} s",
+                                  ref=pid, via="buffer")
             self.sleep(15)
             waited += 15
 
@@ -791,6 +799,8 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 res = posters[p](e, local)
             except Unconfirmed as exc:
                 r.update(status="unconfirmed", ref=exc.ref, error=str(exc)[:500], at=stamp)
+                if exc.via:
+                    r["via"] = exc.via
                 lines.append(f"⚠️ {e['id']} {p}: may already be live, not sent again; check it by hand ({exc})")
                 continue
             except Exception as exc:  # noqa: BLE001 — one platform failing must not stop the others
@@ -806,6 +816,39 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                       if k not in ("at", "attempts")})                    # TikTok returns its own status
             lines.append(f"✅ {e['id']} {p}: {res}")
     return lines + passed_over
+
+
+def settle_unconfirmed(queue: list[dict[str, Any]], buffer: "Buffer") -> list[str]:
+    """Ask Buffer again about posts a run left `unconfirmed` because its status check outlasted the wait
+    (2026-12-11: an Arabic TikTok Short was live while the record said unconfirmed). Sent: recorded as posted
+    with its link. Buffer error: an ordinary `failed`, so the usual retry and attempt limit apply (Buffer says
+    nothing went out). Still sending, or the status cannot be read: left unconfirmed for the next run.
+    Only Buffer posts with a post id are asked; other services' unconfirmed posts stay for a person."""
+    lines = []
+    for e in queue:
+        for p, r in e.get("posts", {}).items():
+            if r.get("status") != "unconfirmed" or not r.get("ref"):
+                continue
+            if r.get("via") != "buffer" and not str(r.get("error", "")).startswith("Buffer "):
+                continue
+            pid = str(r["ref"])
+            try:
+                st = buffer.status(pid)
+            except Exception as exc:  # noqa: BLE001 — try again next run
+                lines.append(f"⏳ {e['id']} {p}: Buffer post {pid} status not read ({str(exc)[:120]}); asking again next run")
+                continue
+            if st["status"] == "sent":
+                for k in ("ref", "error"):
+                    r.pop(k, None)
+                r.update(status="posted", buffer_id=pid, url=st["url"], via="buffer")
+                lines.append(f"✅ {e['id']} {p}: confirmed live through Buffer: {st['url'] or pid}")
+            elif st["status"] == "error":
+                r.pop("ref", None)
+                r.update(status="failed", via="buffer", error=f"Buffer {p}: {st['error'] or 'publishing failed'}"[:500])
+                lines.append(f"❌ {e['id']} {p}: Buffer could not publish it ({st['error'] or 'no reason given'}); retried as usual")
+            else:
+                lines.append(f"⏳ {e['id']} {p}: Buffer post {pid} still {st['status'] or 'unknown'}; asking again next run")
+    return lines
 
 
 def youtube_poster(cfg: dict[str, Any]):

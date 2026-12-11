@@ -734,3 +734,72 @@ def test_the_queue_carries_a_jpeg_cover_for_the_platforms_that_need_one(tmp_path
     (out / "shorts" / "short_01_cover.png").write_bytes(b"x")
     e = social.plan_week(out, CFG, [], lambda f: f"https://x/{f}", datetime(2026, 11, 15, 10, tzinfo=timezone.utc))[0]
     assert e["cover_jpg"] == "2026-W45-en-short-01-cover.jpg" and e["cover_jpg_url"] == "https://x/2026-W45-en-short-01-cover.jpg"
+
+
+# ── Settling "unconfirmed" Buffer posts on a later run (2026-12-11: an Arabic TikTok Short was live while the
+#    record still said unconfirmed, because Buffer's status check outlasted the 900 s wait) ────────────────────
+def test_buffer_unconfirmed_names_buffer_so_a_later_run_can_ask_again():
+    bf, _ = _buffer(_created(), *[_status("sending") for _ in range(4)])
+    with pytest.raises(social.Unconfirmed) as exc:
+        bf.post("instagram", "x", video_url="https://example.com/a.mp4", wait_s=30)
+    assert exc.value.via == "buffer" and exc.value.ref == "p1"
+
+
+def test_post_due_records_which_service_left_a_post_unconfirmed():
+    q = [{"id": "s#1", "approved": True, "due": "2026-12-01T00:00:00Z", "file": "a.mp4", "posts": {"tiktok": {}}}]
+
+    def slow(e, local):
+        raise social.Unconfirmed("Buffer tiktok: post p9 still sending after 900 s", ref="p9", via="buffer")
+    social.post_due(q, CFG, lambda e: Path("a.mp4"), {"tiktok": slow}, now=datetime(2026, 12, 2, tzinfo=timezone.utc))
+    r = q[0]["posts"]["tiktok"]
+    assert r["status"] == "unconfirmed" and r["ref"] == "p9" and r["via"] == "buffer"
+
+
+def _unconfirmed(platform="tiktok", **rec):
+    base = {"status": "unconfirmed", "attempts": 1, "ref": "p1", "at": "2026-12-11T07:46:54Z",
+            "error": "Buffer tiktok: post p1 still sending after 900 s"}
+    return {"id": "s#1", "title": "T", "posts": {platform: {**base, **rec}}}
+
+
+def _status_only(*responses):
+    http = FakeHttp({("POST", "api.buffer.com"): list(responses)})
+    return social.Buffer("key", http=http, sleep=lambda s: None), http
+
+
+def test_settle_records_a_buffer_post_that_went_live_after_the_wait():
+    bf, http = _status_only(_status("sent", externalLink="https://tiktok.com/@aithisweek/video/77"))
+    q = [_unconfirmed()]                                    # an older record: no "via", the error names Buffer
+    lines = social.settle_unconfirmed(q, bf)
+    r = q[0]["posts"]["tiktok"]
+    assert r["status"] == "posted" and r["url"] == "https://tiktok.com/@aithisweek/video/77"
+    assert r["buffer_id"] == "p1" and r["via"] == "buffer" and "ref" not in r and "error" not in r
+    assert r["attempts"] == 1 and r["at"] == "2026-12-11T07:46:54Z"
+    assert lines and lines[0].startswith("✅") and len(http.calls) == 1
+
+
+def test_settle_turns_a_buffer_publishing_error_into_an_ordinary_failure():
+    bf, _ = _status_only(_status("error", error={"message": "TikTok rejected the video"}))
+    q = [_unconfirmed(via="buffer")]
+    lines = social.settle_unconfirmed(q, bf)
+    r = q[0]["posts"]["tiktok"]
+    assert r["status"] == "failed" and "TikTok rejected the video" in r["error"] and "ref" not in r
+    assert lines[0].startswith("❌")
+
+
+def test_settle_leaves_a_post_still_sending_or_unreadable_for_next_time():
+    bf, _ = _status_only(_status("sending"))
+    q = [_unconfirmed(via="buffer")]
+    lines = social.settle_unconfirmed(q, bf)
+    assert q[0]["posts"]["tiktok"]["status"] == "unconfirmed" and lines[0].startswith("⏳")
+    bf, _ = _status_only({"errors": [{"message": "Unauthorized"}]})
+    lines = social.settle_unconfirmed(q, bf)
+    assert q[0]["posts"]["tiktok"]["status"] == "unconfirmed" and lines[0].startswith("⏳")
+
+
+def test_settle_never_touches_unconfirmed_posts_from_other_services():
+    bf, http = _status_only()
+    q = [_unconfirmed("instagram", error="Composio Instagram Reel: published without an id back", ref="c1"),
+         _unconfirmed("youtube", error="YouTube: upload made, status not read", ref="", via=""),
+         {"id": "s#2", "posts": {"tiktok": {"status": "posted", "via": "buffer", "buffer_id": "p2"}}}]
+    assert social.settle_unconfirmed(q, bf) == [] and http.calls == []
+    assert q[0]["posts"]["instagram"]["status"] == "unconfirmed"

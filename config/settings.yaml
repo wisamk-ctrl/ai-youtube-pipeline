@@ -764,9 +764,9 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   hour_utc: 15                # 19:00 Gulf
   require_approval: true      # a week's clips wait for `social` approve <week> (the founder's OK)
   youtube_privacy: public
-  tiktok_privacy: SELF_ONLY   # until TikTok audits the app (it rejects public posts from an unaudited app); then PUBLIC_TO_EVERYONE
-  tiktok_mode: inbox          # Shorts go to the founder's TikTok drafts; he pastes the caption and posts (founder 2026-11-20). "direct" needs an audited app
-  tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner) so Shorts post public with the AI label; while TikTok is not connected in Buffer they still go to the drafts
+  tiktok_privacy: SELF_ONLY   # direct route only (unused while tiktok_via is buffer). PUBLIC_TO_EVERYONE once TikTok approves the app review (submitted, "In review" on 2026-12-11)
+  tiktok_mode: inbox          # direct route only (unused while tiktok_via is buffer): "inbox" sends to the founder's drafts; "direct" needs the approved app
+  tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner): Shorts post public with the AI label (live since 25 Nov). Without BUFFER_API_KEY the direct route above is used. Drop this once the app review is approved (task tiktok-audit-watch)
   instagram_api_version: v23.0
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped

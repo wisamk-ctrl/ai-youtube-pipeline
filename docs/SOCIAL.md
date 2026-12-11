@@ -5,7 +5,7 @@ of their own (Meta's developer sign-up is blocked), so they go through Composio,
 (`social.relay`); this replaces "no third-party posting service" (founder, 2026-11-13). Code:
 `pipeline/publish/social.py`, `scripts/social.py`, `scripts/connect.py`; workflows `social` (hourly) and `connect`.
 
-## What goes where (checked against the code and the repository's secrets, 2026-11-23)
+## What goes where (checked against the code, the repository's secrets and each live account, 2026-12-11)
 What is connected is worked out in one place, `pipeline/publish/release_status.py`, from the settings and the
 secrets that are set. The reply to `publish`, the "ready to check" message and `social.posters` all read it.
 
@@ -13,9 +13,9 @@ secrets that are set. The reply to `publish`, the "ready to check" message and `
 |---|---|---|---|
 | YouTube | Uploaded private, public at the Sunday slot | Automatic | Connected |
 | LinkedIn | Video, once the episode is public | Automatic | Connected |
-| Facebook Page | A link post through Composio. A video only with `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN` | Reel through Composio | No Page token. No Reel has posted yet |
-| Instagram | Never | Reel through Composio | No token. One Reel has posted (W46-en #1) |
-| TikTok | Never | Through Buffer, public, AI label on (`tiktok_via: buffer`, 2026-11-25); to the founder's drafts while TikTok is not connected in Buffer | Connect @aithisweek in Buffer |
+| Facebook Page | A link post through Composio. A video only with `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN` | Reel through Composio, "AI content" label shows | Posting works (41 Reels live on 11 Dec). No Page token of our own yet: Meta developer account registered 11 Dec, app not made |
+| Instagram | Never | Reel through Composio | Posting works (42 Reels live on 11 Dec). No token of our own yet. The per-Reel "AI info" label does not show (checked in the app on 11 Dec; only the account's "AI-generated profile" tag) |
+| TikTok | Never | Through Buffer, public, AI label on (`tiktok_via: buffer`, 2026-11-25) | Posting works (47 posts live on 11 Dec). Our own app is submitted for TikTok's review: "In review" on 11 Dec; the daily task `tiktok-audit-watch` watches Gmail for the decision |
 | WhatsApp (your status) | By hand, from the "WhatsApp kit" issue | By hand, same issue | The AI This Week WhatsApp Channel is no longer promoted (founder 2026-11-28) |
 | WhatsApp alerts to the founder | | | Off: `WHATSAPP_PHONE` and `CALLMEBOT_APIKEY` are not set |
 
@@ -33,9 +33,15 @@ founder 2026-11-28; the WhatsApp Channel link was removed). Instagram and TikTok
 4. Every hour `social` posts what is approved and due, on each connected platform, and records the
    result in the queue. A failed platform is retried next hour (3 tries), the others are not reposted.
 
-TikTok: until TikTok audits our app it rejects direct posts, so each Short goes to your TikTok **drafts**
-(`social.tiktok_mode: inbox`, founder 2026-11-20). Open it in the TikTok app, turn on the AI label, paste the
-caption and post. Apply for the audit in the TikTok developer portal; then set `tiktok_mode: direct`.
+TikTok: Shorts post public through Buffer (`social.tiktok_via: buffer`, since 2026-11-25). Our own app cannot post
+publicly until TikTok approves its review (submitted; "In review" on 2026-12-11). When it is approved: remove
+`tiktok_via: buffer`, set `tiktok_mode: direct` and `tiktok_privacy: PUBLIC_TO_EVERYONE`, test one post, then
+disconnect TikTok in Buffer. Without `BUFFER_API_KEY` the direct route sends each Short to your TikTok drafts
+(`tiktok_mode: inbox`).
+
+A Buffer post whose status is still "sending" when the run's wait ends is recorded `unconfirmed`. The next hourly
+run asks Buffer again (`social.settle_unconfirmed`): sent → recorded as posted with its link; a Buffer error → an
+ordinary failure, retried as usual; still sending → asked again next hour.
 
 ## One-time setup (founder)
 
