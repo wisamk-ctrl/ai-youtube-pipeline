@@ -100,10 +100,34 @@ def latest_episode_url(root: Path = ROOT) -> str:
     return f"https://youtu.be/{public[-1]['video_id']}" if public else ""
 
 
-def first_comment_text(cfg: dict[str, Any], previous_url: str = "") -> str:
-    """The channel's own first comment on a new episode: a question for the comments, and the previous episode."""
+SOURCES_HEAD = ("Sources:", "المصادر:")
+
+
+def description_sources(description: str, limit: int) -> list[str]:
+    """The first `limit` lines of the sources list a published description carries, under its own heading (the
+    heading comes first). [] when the description has no list or `limit` is 0. Nothing is written here: the lines
+    are the ones the description builder already published."""
+    lines = description.splitlines()
+    at = next((n for n, x in enumerate(lines) if x.strip() in SOURCES_HEAD), None)
+    if at is None or limit <= 0:
+        return []
+    got = []
+    for x in lines[at + 1:]:
+        if not x.strip():
+            break
+        got.append(x.strip())
+    return [lines[at].strip(), *got[:limit]] if got else []
+
+
+def first_comment_text(cfg: dict[str, Any], previous_url: str = "", description: str = "") -> str:
+    """The channel's own first comment on a new episode: a question for the comments, and the previous episode.
+    With publish.first_comment.sources set (0 = off, the default) it also lists that many of the episode's sources,
+    read from its published description, so the sourcing shows where viewers talk (channel strategy 2026-12-06)."""
     c = cfg.get("publish", {}).get("first_comment") or {}
     lines = [c.get("question", "Which of this week's stories matters most for your company? Tell us below.")]
+    src = description_sources(description, int(c.get("sources") or 0))
+    if src:
+        lines.append("\n".join(src))
     if previous_url:
         lines.append(f"{c.get('previous', 'Missed last week?')} {previous_url}")
     return "\n\n".join(lines)

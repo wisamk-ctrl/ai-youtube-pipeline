@@ -8,6 +8,7 @@ fails on it so the run is reported.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Callable
 
@@ -66,3 +67,37 @@ def text_fault(plan: dict, breaking: bool = False, lang: str = "en") -> str:
         return ""
     return (f"no announcement text for LinkedIn and Facebook: add `{key}` (with {{url}} where the link goes) "
             "to reviewed/<week>/meta.yaml, or set publish.require_announcement: false to publish without one")
+
+
+HOOK_CHARS = 140       # what LinkedIn shows before "…more"
+_ANNOUNCES = re.compile(r"^\W*(new episode|this week'?s episode|episode \d+ is (out|live)|out now|now live|"
+                        r"حلقة جديدة|الحلقة الجديدة|حلقة هذا الأسبوع)", re.I)
+_AR, _LATIN = re.compile(r"[\u0600-\u06FF]"), re.compile(r"[A-Za-z]")
+_LINK = re.compile(r"https?://|\{url\}")
+
+
+def text_notes(text: str, lang: str = "en", max_hashtags: int = 3) -> list[str]:
+    """What to look at in a written post before it goes out (channel strategy 2026-12-06): notes for the founder,
+    never a refusal, and nothing is rewritten. The opening must be the claim, not "new episode"; LinkedIn uses at
+    most three hashtags; and an Arabic post is laid out right to left by its first strong letter, so a line that
+    opens in Latin letters, or carries a link beside Arabic words, shows with its punctuation on the wrong side."""
+    notes = []
+    text = text.strip()
+    if _ANNOUNCES.search(text[:HOOK_CHARS]):
+        notes.append(f"the first {HOOK_CHARS} characters announce an episode: open with the story's claim instead")
+    tags = re.findall(r"#\w+", text)
+    if len(tags) > max_hashtags:
+        notes.append(f"{len(tags)} hashtags: {max_hashtags} at most")
+    if lang == "ar":
+        latin_tags = [t for t in tags if not _AR.search(t)]
+        if latin_tags:
+            notes.append("Latin hashtags in an Arabic post: " + " ".join(latin_tags))
+        for n, line in enumerate(text.splitlines(), 1):
+            first = next((c for c in line if _AR.match(c) or _LATIN.match(c)), "")
+            if not _AR.search(line) or not first:
+                continue
+            if _LINK.search(line):
+                notes.append(f"line {n}: a link beside Arabic words; put the link on its own line")
+            elif _LATIN.match(first):
+                notes.append(f"line {n}: opens in Latin letters, so it is laid out left to right; start it with an Arabic word")
+    return notes

@@ -733,6 +733,8 @@ publish:
   first_comment:   # posted by the channel when an episode goes public (scripts/release.py); pin it in Studio
     question: "Which of this week's stories matters most for your company? Tell us below."
     previous: "Missed last week's episode?"
+    sources: 0                # channel strategy 2026-12-06: list this many of the episode's sources (read from its published description) in that comment; 0 = none, as today
+  studio_checklist: false     # channel strategy 2026-12-06: true adds the Studio-only steps (pin, end screen, card, Test & Compare, a Short's related video) to the hourly kit issue for each new video
   privacy: private            # uploaded private and scheduled: YouTube makes it public at publish time (founder 2026-11-14)
   chapter_gate: true          # uploaded private, made public at the release time by scripts/release.py (every 20 min)
   chapter_wait_hours: 0       # 0 = public at the release time whatever the chapter list shows. YouTube makes chapter pictures two to five days after publishing (measured 2026-11-23), so waiting for them only delays the episode (W47-en: 18:40 Gulf, not 17:00)
@@ -773,6 +775,9 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#UAE"]   # 2026-12-07: capped per platform (hashtag_limits)
   hashtags_ar: ["#الذكاء_الاصطناعي", "#ذكاء_اصطناعي", "#تقنية", "#الإمارات", "#السعودية"]   # founder 2026-12-07: Arabic posts carry Arabic tags only (was Arabic + English, 2026-12-06); volumes unverified, check in TikTok Creative Center
   linkedin_hashtags_ar: ["#الذكاء_الاصطناعي", "#التحول_الرقمي", "#الخليج"]
+  # Channel strategy 2026-12-06, both off until the founder turns them on. They apply to clips queued afterwards.
+  link_free: []               # platforms whose Short captions carry no link (e.g. [facebook, linkedin]): the episode is named, not linked
+  send_prompt: {en: "", ar: ""}   # one fixed line asking viewers to send the clip on, on Instagram (send_prompt_platforms to widen); the founder's own words, the Arabic one in Modern Standard Arabic
 
 keywords:                     # the episode's keyword list (pipeline/publish/keywords.py; founder 2026-12-07)
   regions: [AE, SA]           # YouTube search suggestions as typed in these countries

@@ -95,3 +95,23 @@ def test_a_brand_new_playlist_answering_404_still_gets_the_video():
     yt.playlistItems = items
     assert pl.place(yt, "v1", "NVIDIA", "", "short", CFG) == ["Shorts", "Chips"]
     assert len(yt.items) == 2
+
+
+DESCRIPTION = "Hook line.\n\nIn this episode:\n00:00 Intro\n\nSources:\n• Reuters: https://r.example/a\n" \
+              "• WAM: https://w.example/b\n• FT: https://f.example/c\n\nAbout the host:\nWissam.\n\n#AI"
+
+
+def test_the_first_comment_lists_sources_only_when_the_switch_says_how_many():
+    """Channel strategy 2026-12-06: sourcing shown where viewers talk. Off by default (publish.first_comment.sources)."""
+    assert pl.first_comment_text({"publish": {}}, "https://youtu.be/old", DESCRIPTION) == \
+        pl.first_comment_text({"publish": {}}, "https://youtu.be/old")
+    cfg = {"publish": {"first_comment": {"question": "Q?", "previous": "Missed it?", "sources": 2}}}
+    text = pl.first_comment_text(cfg, "https://youtu.be/old", DESCRIPTION)
+    assert text == "Q?\n\nSources:\n• Reuters: https://r.example/a\n• WAM: https://w.example/b\n\nMissed it? https://youtu.be/old"
+    assert "Sources" not in pl.first_comment_text(cfg, "", "No list here.\n\n#AI")
+
+
+def test_description_sources_reads_the_arabic_list_and_stops_at_the_blank_line():
+    ar = "افتتاحية\n\nالمصادر:\n• وام: https://w.example/b\n\nعن مقدّم البرنامج:\nوسام"
+    assert pl.description_sources(ar, 5) == ["المصادر:", "• وام: https://w.example/b"]
+    assert pl.description_sources(ar, 0) == [] and pl.description_sources("Sources:\n\nnone", 3) == []

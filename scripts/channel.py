@@ -419,6 +419,8 @@ def report(keep: bool = True) -> None:
         lines += ["", "### Where viewers leave", "", *[f"- **{t}**: {r}" for t, r in ret if r],
                   "", "_Match these times to the script's sections: a drop early in the episode usually means the "
                   "opening runs too long before the first story._"]
+    from pipeline.publish.dashboard import kpi_lines
+    lines += kpi_lines(week, curves)
     lines += ["", *platform_lines()]
     body = "\n".join(lines) + "\n"
     print(body)
@@ -512,7 +514,22 @@ def report(keep: bool = True) -> None:
            f"Weekly numbers {NOW:%Y-%m-%d}", "--body", body)
 
 
-def kit_body(title: str, link: str, clip: str, short: bool, channel_url: str = "") -> str:
+def studio_steps(short: bool) -> list[str]:
+    """The steps only YouTube Studio can do for a video that has just gone public (channel strategy 2026-12-06: the
+    API cannot pin a comment, set an end screen or a card, start Test & Compare, or set a Short's related video)."""
+    if short:
+        return ["### In YouTube Studio", "",
+                "- [ ] Details → Related video: the full episode, or the explainer on the same topic",
+                "- [ ] Comments → the channel's question → ⋮ → Pin"]
+    return ["### In YouTube Studio", "",
+            "- [ ] Comments → the channel's first comment → ⋮ → Pin",
+            "- [ ] End screen (last 20 s): one explainer on this episode's topic, plus Subscribe",
+            "- [ ] Cards: one where the episode names a topic an explainer covers",
+            "- [ ] Thumbnail → Test & Compare: the three thumbnails (and the title options, where offered)",
+            "- [ ] Translations: the other language's title and description are there"]
+
+
+def kit_body(title: str, link: str, clip: str, short: bool, channel_url: str = "", studio: bool = False) -> str:
     """The WhatsApp kit: the video and link for the founder's own status (founder 2026-11-19). Since 2026-11-28
     the AI This Week WhatsApp Channel is no longer used: the founder shares to his status only.
     WhatsApp has no API that posts to a status."""
@@ -525,7 +542,8 @@ def kit_body(title: str, link: str, clip: str, short: bool, channel_url: str = "
         "### 2. Your status", "",
         "WhatsApp → Updates → My status → pick the video → paste:", "",
         "```", head, link, "```", "",
-        "The 10-second way: open the YouTube link → Share → WhatsApp → My status."])
+        "The 10-second way: open the YouTube link → Share → WhatsApp → My status.",
+        *(["", *studio_steps(short)] if studio else [])])
 
 
 def status_kit() -> None:
@@ -537,9 +555,11 @@ def status_kit() -> None:
     queue = json.loads(queue_file.read_text(encoding="utf-8")) if queue_file.exists() else []
     try:
         from pipeline.config import load_settings
-        channel_url = str(load_settings().get("social", {}).get("channel_url", ""))
+        cfg = load_settings()
+        channel_url = str(cfg.get("social", {}).get("channel_url", ""))
+        studio = bool(cfg.get("publish", {}).get("studio_checklist", False))
     except Exception:  # noqa: BLE001
-        channel_url = ""
+        channel_url, studio = "", False
     for v in videos(token(), 10):
         if v["id"] in seen or v["status"].get("privacyStatus") != "public":
             continue
@@ -554,7 +574,7 @@ def status_kit() -> None:
                          if v["id"] in str(((e.get("posts") or {}).get("youtube") or {}).get("url", ""))), "")
         else:
             clip = next((e["url"] for e in reversed(queue) if e["id"].endswith("#1")), "")
-        body = kit_body(title, link, clip, short, channel_url)
+        body = kit_body(title, link, clip, short, channel_url, studio)
         gh("issue", "create", "--repo", os.environ["GITHUB_REPOSITORY"],
            "--title", f"WhatsApp kit: {title.replace('#Shorts', '').strip()[:60]}", "--body", body)
         seen.append(v["id"])

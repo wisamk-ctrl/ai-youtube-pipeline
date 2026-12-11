@@ -70,3 +70,15 @@ def test_whatsapp_kit_is_for_the_status_only():
     b = kit_body("California sues OpenAI #Shorts", "https://youtu.be/x", "https://r/clip.mp4", True, "https://yt/@c")
     assert "WhatsApp Channel" not in b and "My status" in b and "⚡ California sues OpenAI" in b and "#Shorts" not in b
     assert "https://r/clip.mp4" in b
+
+def test_the_kit_lists_the_studio_only_steps_when_the_switch_is_on():
+    """Channel strategy 2026-12-06: end screen, card, Test & Compare, the pin and a Short's related video are
+    Studio-only. Off by default (publish.studio_checklist)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from channel import kit_body
+    assert "YouTube Studio" not in kit_body("Ep", "https://youtu.be/x", "", False)
+    ep = kit_body("Ep", "https://youtu.be/x", "", False, studio=True)
+    assert "End screen" in ep and "Test & Compare" in ep and "Related video" not in ep and "My status" in ep
+    short = kit_body("S #Shorts", "https://youtu.be/y", "https://r/c.mp4", True, studio=True)
+    assert "Related video" in short and "End screen" not in short

@@ -247,3 +247,18 @@ def test_tiktok_state_follows_what_the_queue_records():
     assert state == "manual" and note.startswith("1 sent to your TikTok drafts") and "1 posted public" in note
     assert db.live_states(q(draft(3)))["tiktok"] == (
         "manual", "1 sent to your TikTok drafts in 14 days: post them from the app")
+
+
+def test_kpi_lines_give_thirty_second_retention_and_subscribers_per_thousand_views():
+    """Channel strategy 2026-12-06: the two weekly numbers the Monday report lacked. Read, never estimated."""
+    curve = [(0.0, 1.0), (0.05, 0.62), (0.1, 0.45), (1.0, 0.05)]            # 600 s: 0.05 of it is 0:30
+    assert round(db.watching_at(curve, 600), 3) == 0.62
+    assert round(db.watching_at(curve, 600, 45), 3) == 0.535              # halfway between two points
+    assert db.watching_at([], 600) is None and db.watching_at(curve, 0) is None and db.watching_at(curve, 20, 30) is None
+    lines = db.kpi_lines((2000, 210.0, 100, 5), [("Ep one", curve, 600), ("No data", [], 600)])
+    assert lines[1] == "### Strategy numbers"
+    assert "- **Ep one**: 62% still watching at 0:30" in lines and not any("No data" in x for x in lines)
+    assert "- Subscribers per 1,000 views, last 7 days: 2.5" in lines
+    assert db.kpi_lines((40, 5.0, 30, 1), []) == ["", "### Strategy numbers", "",
+                                                  "- Subscribers per 1,000 views: too few views to read (40 in 7 days)"]
+    assert db.kpi_lines(None, []) == []

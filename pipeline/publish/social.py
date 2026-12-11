@@ -159,7 +159,14 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
     tags = s.get(f"hashtags_{lang}") or cfg["publish"].get("hashtags_en" if lang == "en" else "hashtags", [])
     tags = [*(extra or []), *tags]
     more = s.get(f"more_{lang}", "Full episode on YouTube: link in bio" if lang == "en" else "الحلقة الكاملة على يوتيوب")
-    if platform in ("linkedin", "youtube", "facebook") and s.get("channel_url"):   # these show links: give the real one
+    # social.link_free (off by default): platforms whose captions carry no link at all. A feed that ranks a post
+    # with a link lower still gets the clip, and is told where the episode is by name (channel strategy 2026-12-06).
+    links = platform in ("linkedin", "youtube", "facebook") and platform not in (s.get("link_free") or [])
+    if not links and platform in ("linkedin", "facebook") and f"more_{lang}" not in s:   # no "bio" on these two
+        handle = "@" + str(s.get("channel_url") or "").rsplit("@", 1)[-1] if "@" in str(s.get("channel_url") or "") else ""
+        more = (f"Full episode on YouTube: {handle}".rstrip(": ") if lang == "en"
+                else f"الحلقة الكاملة على يوتيوب: {handle}".rstrip(": "))
+    if links and s.get("channel_url"):   # these show links: give the real one
         more = (f"Full episode: {s['channel_url']}" if lang == "en" else f"الحلقة الكاملة: {s['channel_url']}")
         from pipeline.publish.playlists import latest_episode_url
         ep = latest_episode_url()   # one tap to the newest episode, not the channel page (founder 2026-11-26)
@@ -172,15 +179,19 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
     tags = desc.hashtag_set([t for t in tags if t != "#Shorts"], lang, limits.get(platform))
     if platform == "youtube":
         tags = ["#Shorts", *tags]
-    if platform in ("linkedin", "youtube", "facebook"):   # these show links (founder 2026-11-28: not WhatsApp)
+    if links:   # these show links (founder 2026-11-28: not WhatsApp)
         more += follow_line(s, lang)
     if platform == "youtube" and cfg.get("publish", {}).get("partnerships_email"):
         more += f"\nPartnerships: {cfg['publish']['partnerships_email']}"
     note = desc.DISCLOSURE_EN if lang == "en" else desc.DISCLOSURE_AR
     ask = str(short.get("question") or "").strip()   # founder 2026-11-27: the question comes first, on every platform
     ask = f"{ask} {ASK_EN if lang == 'en' else ASK_AR}" if ask else ""
-    return "\n\n".join(x for x in (ask, desc.clean(short.get("title", "")), more, note, photo_credits(credits, lang),
-                                    " ".join(tags)) if x)
+    # social.send_prompt (empty by default): one fixed line asking viewers to pass the clip on, where shares are the
+    # ranking signal (Instagram unless social.send_prompt_platforms says otherwise). The founder's own words, per language.
+    send = str((s.get("send_prompt") or {}).get(lang) or "").strip()
+    send = send if platform in (s.get("send_prompt_platforms") or ["instagram"]) else ""
+    return "\n\n".join(x for x in (ask, desc.clean(short.get("title", "")), send, more, note,
+                                    photo_credits(credits, lang), " ".join(tags)) if x)
 
 
 def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], asset_url: Callable[[str], str],

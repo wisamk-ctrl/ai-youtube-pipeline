@@ -104,6 +104,32 @@ def hashtag(term: str) -> str:
     return "#" + re.sub(r"[^\w]+", "_", term.strip()).strip("_")
 
 
+TITLE_CHARS = 60       # config/monetisation_playbook.md: about 50 to 60 characters
+TITLE_LEAD = 40        # what a phone and a search result show before they cut the title
+
+
+def title_notes(title: str, in_title: list[str]) -> list[str]:
+    """Where the searched term sits in the title and how long the title is (channel strategy 2026-12-06: the keyword
+    in the first 40 characters, under 60 where possible). Notes on the Review issue; the title is never changed here."""
+    notes = []
+    if len(title) > TITLE_CHARS:
+        notes.append(f"Title length: {len(title)} characters; about {TITLE_CHARS} is what search results show in full.")
+    starts = [title.lower().find(t.lower()) for t in in_title]
+    if starts and min(starts) >= TITLE_LEAD:
+        late = in_title[starts.index(min(starts))]
+        notes.append(f"Title order: «{late}» starts at character {min(starts) + 1}; phones cut a title near "
+                     f"{TITLE_LEAD}, so the searched term reads best before that.")
+    return notes
+
+
+def post_notes(plan: dict[str, Any], lang: str) -> list[str]:
+    """Notes on the week's written LinkedIn and Facebook post, when reviewed/<week>/meta.yaml already has one."""
+    from pipeline.publish import announce
+    text = announce.post_text(plan, lang, "{url}")
+    notes = announce.text_notes(text, lang) if text else []
+    return ["", "LinkedIn and Facebook post: " + "; ".join(notes) + "."] if notes else []
+
+
 def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regions: list[str] | None = None) -> str:
     """The keyword list as a comment for the week's Review issue."""
     regions = regions or ["AE", "SA"]
@@ -128,6 +154,7 @@ def report(result: dict[str, list[dict]], plan: dict[str, Any], week: str, regio
             lines += ["", "Not suggested (people do not search it this way): " + ", ".join(miss[:12])]
         lines += ["", f"Title: «{title}» " + (f"carries {', '.join(in_title)}." if in_title else
                                               "carries **no** searched term; consider one of the top terms."),
+                  *title_notes(title, in_title), *post_notes(plan, lang),
                   "", "Suggested YouTube tags: `" + ", ".join(r["term"] for r in hit[:10]) + "`",
                   "Suggested hashtags (top 3): `" + " ".join(hashtag(r["term"]) for r in hit[:3]) + "`", ""]
     ar = {r["term"]: r for r in result.get("ar") or []}

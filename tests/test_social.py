@@ -803,3 +803,43 @@ def test_settle_never_touches_unconfirmed_posts_from_other_services():
          {"id": "s#2", "posts": {"tiktok": {"status": "posted", "via": "buffer", "buffer_id": "p2"}}}]
     assert social.settle_unconfirmed(q, bf) == [] and http.calls == []
     assert q[0]["posts"]["instagram"]["status"] == "unconfirmed"
+
+
+def test_a_link_free_platform_gets_no_link_and_the_others_keep_theirs(monkeypatch):
+    """Channel strategy 2026-12-06: feeds rank a post with a link lower. Off by default (social.link_free)."""
+    from pipeline.publish import playlists
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: "https://youtu.be/abc")
+    s = {"channel_url": "https://www.youtube.com/@AIThisWeekME", "follow": {"Instagram": "https://www.instagram.com/x"}}
+    before = {p: social.caption({"title": "S"}, {"publish": {}, "social": s}, "en", p) for p in ("facebook", "linkedin")}
+    assert all("https://youtu.be/abc" in c and "Follow us" in c for c in before.values())     # unchanged when unset
+    cfg = {"publish": {}, "social": {**s, "link_free": ["facebook", "linkedin"]}}
+    for platform in ("facebook", "linkedin"):
+        text = social.caption({"title": "S"}, cfg, "en", platform)
+        assert "http" not in text and "link in bio" not in text
+        assert "Full episode on YouTube: @AIThisWeekME" in text and "AI digital twin" in text
+    assert "الحلقة الكاملة على يوتيوب: @AIThisWeekME" in social.caption({"title": "S"}, cfg, "ar", "facebook")
+    assert "https://youtu.be/abc" in social.caption({"title": "S"}, cfg, "en", "youtube")
+
+
+def test_the_send_prompt_goes_on_instagram_only_and_only_when_written(monkeypatch):
+    """Instagram ranks on sends: one fixed line, the founder's words, empty by default (social.send_prompt)."""
+    from pipeline.publish import playlists
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: None)
+    assert social.caption({"title": "S"}, CFG, "en", "instagram") == social.caption(
+        {"title": "S"}, {**CFG, "social": {**CFG["social"], "send_prompt": {"en": "", "ar": ""}}}, "en", "instagram")
+    cfg = {**CFG, "social": {**CFG["social"], "send_prompt": {"en": "Send this to whoever runs IT."}}}
+    text = social.caption({"title": "S", "question": "Q?"}, cfg, "en", "instagram")
+    assert text.split("\n\n")[:3] == ["Q? Answer in the comments.", "S", "Send this to whoever runs IT."]
+    assert "Send this" not in social.caption({"title": "S"}, cfg, "en", "tiktok")
+    assert "Send this" not in social.caption({"title": "S"}, cfg, "ar", "instagram")      # no Arabic line written
+    both = {**cfg, "social": {**cfg["social"], "send_prompt_platforms": ["instagram", "facebook"]}}
+    assert "Send this" in social.caption({"title": "S"}, both, "en", "facebook")
+
+
+def test_the_channel_strategy_switches_ship_off():
+    """Merging the channel-strategy work changes nothing that is posted until the founder turns a switch on."""
+    from pipeline.config import load_settings
+    cfg = load_settings()
+    s, p = cfg["social"], cfg["publish"]
+    assert s["link_free"] == [] and not any(s["send_prompt"].values())
+    assert p["first_comment"]["sources"] == 0 and p["studio_checklist"] is False

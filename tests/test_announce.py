@@ -140,3 +140,24 @@ def test_a_facebook_post_is_edited_through_composio():
     Composio("k", http=H()).edit_post("https://www.facebook.com/1_2", "نص")
     assert sent["url"].endswith("/FACEBOOK_UPDATE_POST")
     assert sent["json"]["arguments"] == {"post_id": "1_2", "message": "نص"}
+
+
+def test_text_notes_flag_an_announcing_opening_and_too_many_hashtags_and_pass_a_claim():
+    """Channel strategy 2026-12-06 (LinkedIn): the first 140 characters are a claim, three hashtags at most."""
+    from pipeline.publish.announce import text_notes
+    assert text_notes("The UAE will train 80,000 staff to work with AI agents.\n\n{url}\n\n#AI #UAE #GCC") == []
+    notes = text_notes("New episode of AI This Week is out now.\n#AI #UAE #GCC #Tech")
+    assert len(notes) == 2 and "announce an episode" in notes[0] and "4 hashtags" in notes[1]
+
+
+def test_text_notes_check_the_right_to_left_layout_of_an_arabic_post_only():
+    from pipeline.publish.announce import text_notes
+    good = "أعلنت الإمارات عن خطة لتدريب 80,000 موظف.\n\nشركة OpenAI ضمن الشركاء.\n\n{url}\n\n#الذكاء_الاصطناعي"
+    assert text_notes(good, "ar") == []
+    bad = "OpenAI أعلنت عن نموذج جديد.\nشاهد الحلقة: https://youtu.be/x\n#AI #الخليج"
+    notes = text_notes(bad, "ar")
+    assert any(n.startswith("line 1: opens in Latin letters") for n in notes)
+    assert any(n.startswith("line 2: a link beside Arabic words") for n in notes)
+    assert any("Latin hashtags in an Arabic post: #AI" in n for n in notes)
+    assert text_notes("OpenAI said so. https://youtu.be/x", "en") == []      # an English post has no such rule
+    assert "announce an episode" in text_notes("حلقة جديدة من البرنامج", "ar")[0]

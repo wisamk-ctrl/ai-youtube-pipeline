@@ -53,3 +53,20 @@ def test_whole_words_only_and_no_section_without_a_title():
     res = k.check({"en": ["UAE"], "ar": ["الإمارات"]}, ["AE"], fake, pause=0)
     text = k.report(res, {"episode_title_en": "UAE plan"}, "2026-W49-en")
     assert "### English" in text and "### Arabic" not in text and "at most 20" in text
+
+
+def test_title_notes_say_when_the_searched_term_comes_late_or_the_title_runs_long():
+    """Channel strategy 2026-12-06: the keyword in the first 40 characters, about 60 in all. Notes only."""
+    assert k.title_notes("The UAE's Plan for AI Agents", ["UAE"]) == []
+    late = "What a very long week of announcements means for teams in the UAE"
+    notes = k.title_notes(late, ["UAE"])
+    assert any("65 characters" in n for n in notes) and any("«UAE» starts at character 63" in n for n in notes)
+    assert k.title_notes("Short title", []) == []                 # no searched term: the report already says so
+
+
+def test_the_report_carries_the_notes_on_the_written_post_when_the_week_has_one():
+    res = k.check(k.seeds(PLAN), ["AE"], fake, pause=0)
+    assert "LinkedIn and Facebook post" not in k.report(res, PLAN, "2026-W49")
+    plan = {**PLAN, "linkedin_post_en": "New episode is out! {url} #AI #UAE #GCC #Tech"}
+    text = k.report(res, plan, "2026-W49")
+    assert "LinkedIn and Facebook post: the first 140 characters announce an episode" in text and "4 hashtags" in text

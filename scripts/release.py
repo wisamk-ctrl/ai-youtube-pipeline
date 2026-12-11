@@ -95,7 +95,7 @@ def after_release(e: dict, q: list[dict], yt=None, cfg: dict | None = None) -> l
             prev = [r for r in q if r.get("status") == "public" and r.get("video_id") != e["video_id"]]
             prev.sort(key=lambda r: str(r.get("at") or r.get("release_at") or ""))
             url = f"https://youtu.be/{prev[-1]['video_id']}" if prev else ""
-            e["first_comment"] = playlists.post_comment(yt, e["video_id"], playlists.first_comment_text(cfg, url))
+            e["first_comment"] = playlists.post_comment(yt, e["video_id"], playlists.first_comment_text(cfg, url, snip.get("description", "")))
             out.append("  first comment posted: pin it in YouTube Studio (Comments → ⋮ → Pin), the API cannot pin")
     except Exception as exc:  # noqa: BLE001 — the episode is public; these are niceties
         out.append(f"  ⚠️ playlists / first comment not done: {str(exc)[:200]}")

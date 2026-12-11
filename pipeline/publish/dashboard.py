@@ -319,6 +319,37 @@ def retention_numbers(curve: list[tuple[float, float]], length_s: float) -> dict
             "steepest_drop_points": int(round(drop[1] * 100)) if drop else ""}
 
 
+KPI_MIN_VIEWS = 100    # below this a per-1,000 rate is noise
+
+
+def watching_at(curve: list[tuple[float, float]], length_s: float, second: float = 30.0) -> float | None:
+    """The share of viewers still watching at `second`, read off YouTube's retention curve [(share of the video,
+    share still watching)] by a straight line between the two points around it. None without a curve or a length."""
+    if not curve or not length_s or second > curve[-1][0] * length_s:
+        return None
+    x = second / length_s
+    for (x0, r0), (x1, r1) in zip(curve, curve[1:]):
+        if x0 <= x <= x1:
+            return r0 if x1 == x0 else r0 + (r1 - r0) * (x - x0) / (x1 - x0)
+    return curve[0][1] if x <= curve[0][0] else None
+
+
+def kpi_lines(analytics: tuple | None, curves: list[tuple] | None) -> list[str]:
+    """The channel strategy's two weekly numbers the report did not carry (2026-12-06): viewers still watching at
+    30 seconds, per recent episode, and subscribers gained per 1,000 views in the last 7 days. Numbers YouTube
+    gave, or a line saying there are too few views to read; never an estimate."""
+    lines = []
+    for title, curve, length_s in curves or []:
+        got = watching_at(curve, length_s)
+        if got is not None:
+            lines.append(f"- **{title}**: {got * 100:.0f}% still watching at 0:30")
+    if analytics and analytics[0] is not None and analytics[3] is not None:
+        views, gained = float(analytics[0]), float(analytics[3])
+        lines.append(f"- Subscribers per 1,000 views, last 7 days: {1000 * gained / views:.1f}" if views >= KPI_MIN_VIEWS
+                     else f"- Subscribers per 1,000 views: too few views to read ({views:.0f} in 7 days)")
+    return ["", "### Strategy numbers", "", *lines] if lines else []
+
+
 def _write(path: Path, cols: list[str], rows: Iterable[dict[str, Any]]) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
