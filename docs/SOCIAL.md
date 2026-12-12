@@ -88,6 +88,8 @@ run `connect` → **facebook** with it as **code** within a few minutes. The run
 - With the token set, Reels post directly, marked AI-generated. A refusal before publishing sends that Reel through
   Composio (noted on the queue entry); a failure at the publish call is `unconfirmed`, never sent again.
 - The episode post becomes a native video on the Page instead of a link post (`phase_announce`): watch the first one.
+- The Page sits in a business portfolio, so Facebook's own list of Pages comes back empty after sign-in. The run then
+  asks for the Page by `social.facebook_page_id`. If that fails too, the run's last line names the permissions granted.
 
 ### 3. TikTok
 developers.tiktok.com → Manage apps → Connect an app → add products **Login Kit** and
