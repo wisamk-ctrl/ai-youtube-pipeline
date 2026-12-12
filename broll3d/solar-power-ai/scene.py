@@ -484,7 +484,7 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     b = t.bsdf(base, 0.4)
     b.inputs['Emission Color'].default_value = col
     b.inputs['Emission Strength'].default_value = strength
-    t.m.emission_sampling = 'NONE'          # tiny distant fixtures: seen, not sampled as lights (render budget)
+    t.m.cycles.emission_sampling = 'NONE'          # tiny distant fixtures: seen, not sampled as lights (render budget)
     return t.done(b)
 
 
@@ -522,7 +522,7 @@ def mat_office_glass():
     b = t.bsdf(t.mix(mull, lin(20, 24, 30), lin(120, 122, 126)), 0.06, 0.0, 0.7)
     b.inputs['Emission Color'].default_value = WARMW
     t.l(t.math('MULTIPLY', e, t.math('SUBTRACT', 1.0, mull)), b.inputs['Emission Strength'])
-    t.m.emission_sampling = 'NONE'
+    t.m.cycles.emission_sampling = 'NONE'
     return t.done(b)
 
 
