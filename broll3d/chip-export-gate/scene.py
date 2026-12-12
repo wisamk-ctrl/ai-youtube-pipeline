@@ -460,11 +460,7 @@ def build_materials():
     def lens(name, color, strength):
         m, b = new_mat(name)
         e = b.node("ShaderNodeEmission", Color=color, Strength=strength)
-        gl = b.node("ShaderNodeBsdfGlossy", Roughness=0.1)
-        add = b.node("ShaderNodeAddShader")
-        b.link(e.outputs[0], add.inputs[0])
-        b.link(gl.outputs[0], add.inputs[1])
-        b.link(add.outputs[0], b.out.inputs[0])
+        b.link(e.outputs[0], b.out.inputs[0])
         return m
     M["lens_amber"] = lens("lens_amber", AMBER, 3.5)
     M["lens_cyan"] = lens("lens_cyan", CYAN, 1.2)
@@ -763,7 +759,7 @@ def barrier(name, lane_y, closed, M):
     if closed:
         lt = bpy.data.lights.new(f"{name}_beacon", "POINT")
         lt.color = AMBER[:3]
-        lt.energy = 60
+        lt.energy = 25
         lt.shadow_soft_size = 0.05
         lo = bpy.data.objects.new(f"{name}_beaconLo", lt)
         lo.location = (BARRIER_X, cab_y, 1.20)
@@ -777,7 +773,7 @@ def barrier(name, lane_y, closed, M):
     arm_len = 1.20
     box(f"{name}_arm", (0.08, arm_len, 0.12), (0, -arm_len / 2, 0), M["arm_amber" if closed else "arm"], bevel=0.018, seg=3, parent=hub)
     box(f"{name}_armled", (0.006, arm_len - 0.1, 0.014), (-0.0415, -arm_len / 2 - 0.02, 0.015), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
-    box(f"{name}_armtop", (0.03, arm_len - 0.1, 0.006), (0, -arm_len / 2 - 0.02, 0.0615), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
+    box(f"{name}_armtop", (0.045, arm_len - 0.1, 0.006), (0, -arm_len / 2 - 0.02, 0.0615), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
     box(f"{name}_tip", (0.06, 0.05, 0.095), (0, -arm_len + 0.02, 0), M["rubber"], bevel=0.012, parent=hub)
     if closed:
         # rest post that the lowered arm sits on, on the near side
@@ -804,7 +800,7 @@ def gantry(M):
     # amber spot from the gantry on the closed lane queue
     sp = bpy.data.lights.new("gan_spot", "SPOT")
     sp.color = AMBER[:3]
-    sp.energy = 700
+    sp.energy = 300
     sp.spot_size = math.radians(38)
     sp.spot_blend = 0.6
     sp.shadow_soft_size = 0.15
@@ -1118,7 +1114,7 @@ def render_setup(args):
     cy.device = "CPU"
     cy.samples = args.samples
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.035 if not args.preview else 0.06
+    cy.adaptive_threshold = 0.05 if not args.preview else 0.08
     cy.adaptive_min_samples = 0
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
@@ -1251,7 +1247,7 @@ def build(args):
         link(lo)
         ld.cycles.is_caustics_light = False
         return lo
-    area("key_amber", AMBER, 1400, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
+    area("key_amber", AMBER, 420, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
     area("key_azure", AZURE, 700, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
     area("key_cyan", CYAN, 350, (-1.0, 2.5, 3.0), 3.0, (0.0, 2.0, 0.8), 1.5)
     area("rim_cool", (0.55, 0.7, 1.0, 1), 250, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
