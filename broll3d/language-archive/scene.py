@@ -374,7 +374,6 @@ x = -AH - 0.04
 while x < AH + 0.04:
     w = 0.15; cuts = sorted({0.0, TRAVEL} | {(rb.uniform(0, TRAVEL)) for _ in range(rb.randint(1, 2))})
     for a, b in zip(cuts[:-1], cuts[1:]):
-        if b - a < 0.25: continue
         tone = jitter(rb.choice(["#5a412c", "#4a3424", "#634830", "#3f2c1f"]), rb, 0.1)
         fb.box(x + 0.001, x + w - 0.001, a + 0.001, b - 0.001, -0.02, 0.0, 0, col=tone)
     x += w
