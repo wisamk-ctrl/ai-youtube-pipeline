@@ -74,7 +74,7 @@ That's the news. Here's what it means.
 
 The UAE is building a lot of computing power.
 
-[Visual: stock government building]
+[Visual: title An official licensing body]
 At the same time, it's putting an official body in charge of licensing the buildings that run that power.
 
 [Pause]
@@ -219,7 +219,7 @@ And it won't go ahead with a booking or a payment until the customer confirms.
 
 That's the news. Now, what does it mean?
 
-[Visual: stock retail tablet]
+[Visual: stock online shopping]
 
 Brands in the region have three options.
 
@@ -230,7 +230,7 @@ Who's going to feel this difference here?
 
 [Pause]
 
-[Visual: stock shop staff]
+[Visual: stock shopping mall]
 Stores and apps, first.
 
 Because the question now is: does the customer reach you through your own app, or through another company's agent?
@@ -251,7 +251,7 @@ So the approval screen and the activity log are now your oversight tools.
 
 [Pause]
 
-[Visual: stock business meeting in a modern office]
+[Visual: title A question for your brand team]
 A question worth asking your brand team: what data does the Meta integration share?
 
 And can you see and audit the orders the agent places?
@@ -291,7 +291,7 @@ And who exactly will the change apply to, and from when? That's what we still ne
 
 That's the news. Here's the read.
 
-[Visual: stock graphics card]
+[Visual: stock computer chip]
 If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're sold outside the US reaches you.
 
 [Visual: stock GPU servers in a data centre rack]
@@ -378,7 +378,7 @@ NVIDIA says that way the data stays fully private.
 
 [Pause]
 
-[Visual: stock cell tower]
+[Visual: title etisalat: sovereignty means control]
 On the other hand, etisalat said at GITEX that sovereign AI means control.
 
 [Visual: stock AI processor on a circuit board close-up]
@@ -454,7 +454,7 @@ And here in the region?
 [Visual: stock digital government services on a laptop]
 Our banks and government bodies use the same kinds of encryption that are common around the world, so the migration question concerns them too.
 
-[Visual: stock research lab]
+[Visual: title Technology Innovation Institute · Abu Dhabi]
 And the Technology Innovation Institute, TII, in Abu Dhabi said it's working on cybersecurity and on encryption that can stand up to quantum computers, and it brought that work to GITEX.
 
 [Pause]
@@ -528,7 +528,7 @@ First: in the UAE, where AI runs has become a licensing question, not just a tec
 [Visual: stock AI assistant chat on a smartphone screen]
 Second: agents now book and order things for us.
 
-[Visual: stock chatbot smartphone]
+[Visual: stock smartphone screen]
 And brands in the region face a decision: be inside someone else's agent, build their own, or both.
 
 [Pause]

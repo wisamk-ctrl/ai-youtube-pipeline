@@ -75,7 +75,7 @@
 
 الإمارات عم تبني قوة حوسبة كبيرة.
 
-[Visual: stock government building]
+[Visual: title جهة رسمية بترخّص]
 وبنفس الوقت، عم تحطّ جهة رسمية بترخّص المباني اللي بتشغّل هاي القوة.
 
 [Visual: stock server room]
@@ -206,7 +206,7 @@
 
 هاد الخبر. هلّأ شو معناه؟
 
-[Visual: stock retail tablet]
+[Visual: stock online shopping]
 
 البراندات بالمنطقة قدّامها تلات خيارات.
 
@@ -217,7 +217,7 @@
 
 [Pause]
 
-[Visual: stock shop staff]
+[Visual: stock shopping mall]
 المتاجر والتطبيقات أول ناس.
 
 لأنه السؤال صار: الزبون بيوصلك من تطبيقك، ولا من وكيل شركة تانية؟
@@ -236,7 +236,7 @@
 
 [Pause]
 
-[Visual: stock business meeting in a modern office]
+[Visual: title سؤال لفريق البراند]
 سؤال بيستاهل ينسأل لفريق البراند: شو البيانات اللي بيشاركها الربط مع ميتا؟
 
 وبتقدر تشوف وتدقّق الطلبات اللي بيعملها الوكيل؟
@@ -274,7 +274,7 @@
 
 خلص الخبر، وهاي القراءة.
 
-[Visual: stock graphics card]
+[Visual: stock computer chip]
 إذا مشروعك، أو الكلاود اللي بتستأجره، شغّال على شرائح إنفيديا، أي تغيير ببيعها برّا أمريكا بيوصلك.
 
 [Visual: stock GPU servers in a data centre rack]
@@ -356,7 +356,7 @@
 
 [Pause]
 
-[Visual: stock cell tower]
+[Visual: title اتصالات: السيادة يعني السيطرة]
 من الناحية التانية، اتصالات{etisalat} قالت بجايتكس إنّه الذكاء الاصطناعي السيادي يعني السيطرة.
 
 [Visual: stock AI processor on a circuit board close-up]
@@ -429,7 +429,7 @@
 [Visual: stock digital government services on a laptop]
 البنوك والجهات الحكومية عنّا بتستخدم نفس أنواع التشفير المنتشرة بالعالم، فسؤال الانتقال بيخصّهم كمان.
 
-[Visual: stock research lab]
+[Visual: title معهد الابتكار التكنولوجي · أبوظبي]
 ومعهد الابتكار التكنولوجي{TII} بأبوظبي قال إنّه شغّال على الأمن السيبراني والتشفير اللي بيصمد قدّام الحواسيب الكمّية، وجاب هالشغل على جايتكس.
 
 [Visual: title التشفير صار عنّا]
@@ -497,7 +497,7 @@
 [Visual: stock AI assistant chat on a smartphone screen]
 تاني إشي: الوكلاء صاروا يحجزوا ويطلبوا عنّا.
 
-[Visual: stock chatbot smartphone]
+[Visual: stock smartphone screen]
 والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين.
 
 [Visual: stock global semiconductor chip supply circuit animation]
