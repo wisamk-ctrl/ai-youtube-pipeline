@@ -370,7 +370,7 @@ class NT:
         return self.m
 
 
-HAZE_SIGMA = 0.0002      # 1/m: aerial perspective of humid Gulf sea air at dusk
+HAZE_SIGMA = 0.0003      # 1/m: aerial perspective of humid Gulf sea air at dusk
 HAZE_TINT = (0.80, 0.80, 1.0, 1.0)
 SKY_STRENGTH = 0.32
 
@@ -434,6 +434,8 @@ def grime(t, base, amt=0.35, scale=0.25, streak=True):
     p = t.pos()
     n1 = t.noise(p, scale, 3.0, 0.6)
     g = t.ss(n1, 0.42, 0.75)
+    rnd = t.n('ShaderNodeObjectInfo').outputs['Random']          # every object weathers differently
+    g = t.math('MULTIPLY', g, t.math('ADD', 0.5, rnd))
     col = t.mix(t.math('MULTIPLY', g, amt), base, t.mix(0.5, base, (0.08, 0.07, 0.06, 1), 'MULTIPLY'))
     if streak:
         px, py, pz = t.xyz(p)
@@ -579,7 +581,7 @@ def mat_water():
     cam = t.n('ShaderNodeCameraData')
     dist = cam.outputs['View Distance']
     k = t.math('SUBTRACT', 1.0, t.ss(dist, 600.0, 3500.0))
-    nb = t.bump(h, t.math('MULTIPLY', k, 0.22), 1.0)
+    nb = t.bump(h, t.math('MULTIPLY', k, 0.32), 1.0)
     rough = t.math('ADD', 0.035, t.math('MULTIPLY', t.ss(dist, 400.0, 6000.0), 0.12))
     b = t.bsdf(lin(8, 20, 26), rough, 0.0, 0.5, IOR=1.333, Normal=nb)
     return t.done(b)
@@ -1340,7 +1342,7 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 7
     c.use_animated_seed = True
-    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1
+    c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 1
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
