@@ -43,7 +43,7 @@ def main():
     LON, LAT = lonlat_grid(TW * 2, TH * 2)
     land = globe.is_land(LAT, LON).astype(np.float32)
     land = land.reshape(TH, 2, TW, 2).mean(axis=(1, 3))
-    Image.fromarray((land * 255).astype(np.uint8)).save(os.path.join(OUT, "land.png"))
+    # (land mask is kept in grids.npz at mesh resolution; no separate image needed)
 
     # ---------------- relief proxy from ETOPO1 tint
     et = np.asarray(Image.open(os.path.join(BD, "etopo1.jpg")).convert("RGB")).astype(np.float32) / 255
@@ -70,7 +70,7 @@ def main():
     elev = np.clip(e, 0, 1) * coastramp * (land > 0.02)
     elev = ndimage.gaussian_filter(elev, 1.5)
     elev = elev / max(elev.max(), 1e-6)
-    Image.fromarray((elev * 65535).astype(np.uint16)).save(os.path.join(OUT, "height.png"))
+    # (the shader reads the elevation from the mesh grid in grids.npz; no separate height texture)
 
     # micro relief detail from the basemap shaded-relief image (high-pass of its hillshade)
     sr = np.asarray(Image.open(os.path.join(BD, "shadedrelief.jpg")).convert("L")).astype(np.float32) / 255
@@ -79,7 +79,9 @@ def main():
     det = ndimage.map_coordinates(sr, [(90 - LATt) * s2 - 0.5, (LONt + 180) * s2 - 0.5], order=1)
     det = det - ndimage.gaussian_filter(det, 12)
     det = np.clip(det * 4 + 0.5, 0, 1) * land + 0.5 * (1 - land)
-    Image.fromarray((det * 255).astype(np.uint8)).save(os.path.join(OUT, "detail.png"))
+    # the source hillshade has ~30 px/deg (about 810 px across the map): store at 1024 wide, Blender upsamples
+    dw = 1024; dh = int(round(dw * TH / TW))
+    Image.fromarray((det * 255).astype(np.uint8)).resize((dw, dh), Image.BOX).save(os.path.join(OUT, "detail.png"), optimize=True)
 
     # ---------------- sea distance from coast (for resin depth tint)
     dist = ndimage.distance_transform_edt(land < 0.5)
@@ -113,8 +115,10 @@ def main():
     GY = int(round(GX * TH / TW))
     def grid(a):
         return np.asarray(Image.fromarray(a.astype(np.float32), mode="F").resize((GX + 1, GY + 1), Image.BOX))
-    np.save(os.path.join(OUT, "grid_land.npy"), grid(land).astype(np.float32))
-    np.save(os.path.join(OUT, "grid_elev.npy"), grid(elev).astype(np.float32))
+    # quantised + compressed: land fraction uint8, elevation uint16 (scene.py rescales to 0..1)
+    np.savez_compressed(os.path.join(OUT, "grids.npz"),
+                        land=np.round(np.clip(grid(land), 0, 1) * 255).astype(np.uint8),
+                        elev=np.round(np.clip(grid(elev), 0, 1) * 65535).astype(np.uint16))
     print("grid", GX, GY)
 
 

@@ -1,0 +1,17 @@
+{
+  "slug": "gulf-relief-map",
+  "version": 3,
+  "key": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "says": "The Gulf as one connected region: Riyadh, Kuwait City, Manama, Doha, Abu Dhabi, Dubai and Muscat linked by data/energy arcs on a physical relief map.",
+  "topics": ["sovereign AI", "Gulf data centres", "GCC region", "regional connectivity", "Saudi Arabia", "UAE", "Qatar", "Oman", "Kuwait", "Bahrain"],
+  "avoid": ["stories about one country only (all 7 capitals glow equally)", "precise border disputes (borders are approximate WDB II)", "maritime/territorial claims"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 72,
+  "sec_per_frame_1440": 83,
+  "timing_note": "Measured on the GitHub runner via gh_preview.sh at 16 spp (1440p: path tracing 59 s, OIDN 15 s, compositor 4 s).",
+  "geography_source": "PyPI only: global-land-mask 1.0.0 (coastline), basemap-data-hires 2.0.0 countries_h (borders), basemap-data 2.0.0 etopo1.jpg (approximate relief from hypsometric tint); baked into geo/ by build_geo.py",
+  "colours": {"arcs": ["#22D3EE", "#3B82F6"], "city lights": "#F2C66A warm gold (near #D9B13B)", "key light": "warm white", "shadow ambient": "indigo #6C5BFF fill / #0D0A2E world"}
+}

@@ -15,7 +15,12 @@
   re-balanced to a raking warm-white museum key from the NW, a dim indigo fill for violet shadows, and a dimmed
   reflection softbox so the resin reads dark blue instead of grey-white.
 - Fixed: relief "crunch" from over-strong hillshade bump; sand colour moved from pink/lavender to warm sand.
+- Fixed: tiny UAE shoals and the resin meniscus bump made dark "mushroom" specks and sparkly coast teeth; coast now
+  uses a 3x3-smoothed land fraction (sub-2 mm shoals stay under the resin) and the meniscus bump is off.
 - Loop: frame 1 vs 300 at 640x360 differ by 0.46/255 mean (drift + pulse are pure functions of the frame).
+- Speed: 313 s -> 83 s per 1440p frame on the runner (48 -> 16 spp, linear texture filtering, no resin coat lobe,
+  bounces 3/1/1, arc filaments excluded from light sampling, fewer noise octaves inside the bump graph).
+  scene.py prints render phases with elapsed time to the log for profiling.
 
 ## What I would still improve
 - Relief is from a colour-tint proxy, not a real DEM: big mountains are right, but plateaus are soft and slightly

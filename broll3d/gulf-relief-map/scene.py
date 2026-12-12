@@ -65,8 +65,9 @@ sc = bpy.context.scene
 COLL = sc.collection
 
 # ---------------- relief mesh from the data grids ----------------
-LAND = np.load(os.path.join(GEO, "grid_land.npy"))
-ELEV = np.load(os.path.join(GEO, "grid_elev.npy"))
+_G = np.load(os.path.join(GEO, "grids.npz"))
+LAND = _G["land"].astype(np.float32) / 255.0
+ELEV = _G["elev"].astype(np.float32) / 65535.0
 GY1, GX1 = LAND.shape
 _Lp = np.pad(LAND, 1, mode="edge")                     # 3x3 box: softer, less stair-stepped coast cliff
 _Lb = sum(_Lp[i:i + LAND.shape[0], j:j + LAND.shape[1]] for i in range(3) for j in range(3)) / 9.0
@@ -136,7 +137,11 @@ def mix_rgb(N, L, fac, c1, c2, blend="MIX"):
 # --- land: cast sand/stone composite (plaster-like), engraved borders
 mland, N, L, P = new_mat("sandstone")
 uvn = N.new("ShaderNodeUVMap"); uvn.uv_map = "UVMap"
-tb = img_node(N, "borders.png"); td = img_node(N, "detail.png"); th = img_node(N, "height.png")
+tb = img_node(N, "borders.png"); td = img_node(N, "detail.png")
+_hi = bpy.data.images.new("height", GX1, GY1, alpha=False, float_buffer=True, is_data=True)   # from the mesh grid
+_hp = np.ones((GY1, GX1, 4), np.float32); _hp[..., :3] = ELEV[::-1, :, None]
+_hi.pixels.foreach_set(_hp.ravel())
+th = N.new("ShaderNodeTexImage"); th.image = _hi; th.interpolation = "Linear"; th.extension = "EXTEND"
 for t in (tb, td, th): L.new(uvn.outputs[0], t.inputs[0])
 tco = N.new("ShaderNodeTexCoord")
 nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 3
