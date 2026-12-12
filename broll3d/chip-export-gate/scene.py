@@ -89,10 +89,10 @@ def make_textures():
             gy = (yy - (cy - pad_area)) / (2 * pad_area) * n
             inside = (gx >= 0) & (gx < n) & (gy >= 0) & (gy < n)
             fx, fy = gx - np.floor(gx), gy - np.floor(gy)
-            pad = inside & (np.hypot(fx - 0.5, fy - 0.5) < 0.31)
+            pad = inside & (np.hypot(fx - 0.5, fy - 0.5) < 0.40)
             # leave a keep-out window in the middle (capacitor island)
             keep = (np.abs(xx - cx) < s * 0.22) & (np.abs(yy - cy) < s * 0.22)
-            pad &= ~keep
+            pad &= ~(keep & False)
             col[pad] = GOLD[:3]
             met[pad] = 1.0
             rgh[pad] = 0.2 + 0.06 * rng.random()
@@ -430,6 +430,16 @@ def build_materials():
     c = b.mix(b.math("MULTIPLY", n.outputs[0], 0.3), c, g(0.2))
     b.bsdf(**{"Base Color": c, "Roughness": 0.35, "Coat Weight": 0.4, "Coat Roughness": 0.1})
     M["arm"] = m
+    # the held lane's arm: amber / charcoal safety paint (reads amber even before its LEDs)
+    m, b = new_mat("arm_amber")
+    co = b.coord("Object")
+    sep = b.node("ShaderNodeSeparateXYZ", Vector=co)
+    stripe = b.math("LESS_THAN", b.math("PINGPONG", sep.outputs[1], 0.2), 0.1)
+    n = b.noise(10, 4, 0.6, co)
+    c = b.mix(stripe, (0.03, 0.03, 0.032, 1), (0.70, 0.36, 0.02, 1))
+    c = b.mix(b.math("MULTIPLY", n.outputs[0], 0.2), c, g(0.15))
+    b.bsdf(**{"Base Color": c, "Roughness": 0.35, "Coat Weight": 0.4, "Coat Roughness": 0.1})
+    M["arm_amber"] = m
 
     # emissive practicals
     def emit(name, color, strength):
@@ -437,13 +447,13 @@ def build_materials():
         e = b.node("ShaderNodeEmission", Color=color, Strength=strength)
         b.link(e.outputs[0], b.out.inputs[0])
         return m
-    M["led_cyan"] = emit("led_cyan", CYAN, 6.0)
-    M["led_azure"] = emit("led_azure", AZURE, 12.0)
-    M["led_amber"] = emit("led_amber", AMBER, 30.0)
-    M["led_amber_soft"] = emit("led_amber_soft", AMBER, 10.0)
-    M["led_magenta"] = emit("led_magenta", MAGENTA, 10.0)
+    M["led_cyan"] = emit("led_cyan", CYAN, 3.0)
+    M["led_azure"] = emit("led_azure", AZURE, 4.0)
+    M["led_amber"] = emit("led_amber", AMBER, 5.0)
+    M["led_amber_soft"] = emit("led_amber_soft", AMBER, 3.0)
+    M["led_magenta"] = emit("led_magenta", MAGENTA, 4.0)
     M["led_warm"] = emit("led_warm", WARM, 18.0)
-    M["scan"] = emit("scan_sheet", AZURE, 9.0)
+    M["scan"] = emit("scan_sheet", AZURE, 4.0)
     M["screen"] = emit("screen_dim", (0.05, 0.25, 0.5, 1), 1.4)
 
     # signal lens: frosted emissive with slight spec
@@ -456,8 +466,8 @@ def build_materials():
         b.link(gl.outputs[0], add.inputs[1])
         b.link(add.outputs[0], b.out.inputs[0])
         return m
-    M["lens_amber"] = lens("lens_amber", AMBER, 9.0)
-    M["lens_cyan"] = lens("lens_cyan", CYAN, 2.5)
+    M["lens_amber"] = lens("lens_amber", AMBER, 3.5)
+    M["lens_cyan"] = lens("lens_cyan", CYAN, 1.2)
     M["black"] = coated("black_plastic", (0.015, 0.015, 0.017, 1), 0.5)
     return M
 
@@ -765,7 +775,7 @@ def barrier(name, lane_y, closed, M):
     link(hub)
     cyl(f"{name}_hubc", 0.07, 0.08, (0, 0.01, 0), M["steel"], axis="X", verts=24, parent=hub)
     arm_len = 1.20
-    box(f"{name}_arm", (0.08, arm_len, 0.12), (0, -arm_len / 2, 0), M["arm"], bevel=0.018, seg=3, parent=hub)
+    box(f"{name}_arm", (0.08, arm_len, 0.12), (0, -arm_len / 2, 0), M["arm_amber" if closed else "arm"], bevel=0.018, seg=3, parent=hub)
     box(f"{name}_armled", (0.006, arm_len - 0.1, 0.014), (-0.0415, -arm_len / 2 - 0.02, 0.015), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
     box(f"{name}_armtop", (0.03, arm_len - 0.1, 0.006), (0, -arm_len / 2 - 0.02, 0.0615), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
     box(f"{name}_tip", (0.06, 0.05, 0.095), (0, -arm_len + 0.02, 0), M["rubber"], bevel=0.012, parent=hub)
@@ -794,7 +804,7 @@ def gantry(M):
     # amber spot from the gantry on the closed lane queue
     sp = bpy.data.lights.new("gan_spot", "SPOT")
     sp.color = AMBER[:3]
-    sp.energy = 260
+    sp.energy = 700
     sp.spot_size = math.radians(38)
     sp.spot_blend = 0.6
     sp.shadow_soft_size = 0.15
@@ -1241,7 +1251,7 @@ def build(args):
         link(lo)
         ld.cycles.is_caustics_light = False
         return lo
-    area("key_amber", AMBER, 650, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
+    area("key_amber", AMBER, 1400, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
     area("key_azure", AZURE, 700, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
     area("key_cyan", CYAN, 350, (-1.0, 2.5, 3.0), 3.0, (0.0, 2.0, 0.8), 1.5)
     area("rim_cool", (0.55, 0.7, 1.0, 1), 250, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
@@ -1250,14 +1260,16 @@ def build(args):
     # warm-white kiss over the sorter so the gold trays read gold, not tinted
     gk = bpy.data.lights.new("gold_kiss", "SPOT")
     gk.color = (1.0, 0.9, 0.78)
-    gk.energy = 450
+    gk.energy = 250
     gk.spot_size = math.radians(40)
     gk.spot_blend = 0.7
     gk.shadow_soft_size = 0.2
     gko = bpy.data.objects.new("gold_kissO", gk)
-    gko.location = (-0.4, 0.4, 3.2)
-    gko.rotation_euler = (Vector((0.3, 1.8, 0.8)) - Vector(gko.location)).to_track_quat("-Z", "Y").to_euler()
+    gko.location = (-0.3, 2.4, 3.2)
+    gko.rotation_euler = (Vector((0.0, 1.8, 0.8)) - Vector(gko.location)).to_track_quat("-Z", "Y").to_euler()
     link(gko)
+    gs = area("gold_soft", (1.0, 0.86, 0.66, 1), 260, (0.6, 4.2, 2.2), 2.4, (0.2, 1.2, 1.0), 1.2)
+    gs.visible_camera = False
     world_and_atmosphere(M)
     frames, u = animate(M, case_me, scan)
     camera_rig(frames, u)

@@ -1,0 +1,15 @@
+{
+  "slug": "chip-export-gate",
+  "key": "AI chip cases stopped at an amber customs barrier",
+  "says": "Advanced AI chips are controlled goods: some shipments flow on to export, one lane is held at the gate.",
+  "topics": ["export controls", "AI chips", "semiconductors", "customs inspection", "supply chain", "trade policy"],
+  "avoid": ["text", "logos", "flags", "faces", "red warning lights", "green PCBs"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 64,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": ["#22D3EE", "#3B82F6", "#D946EF", "#F59E0B", "#D9B13B", "warm white", "indigo ambient"]
+}
