@@ -563,7 +563,7 @@ def mat_window_glow():
     on = t.math('GREATER_THAN', wn.outputs['Value'], 0.7)
     b = t.bsdf((0.05, 0.065, 0.08, 1), 0.08, 0.0, 0.9)
     b.inputs['Emission Color'].default_value = WARMW
-    t.l(t.math('MULTIPLY', on, 0.25), b.inputs['Emission Strength'])
+    t.l(t.math('MULTIPLY', on, 0.0), b.inputs['Emission Strength'])
     return t.done(b)
 
 
@@ -1098,10 +1098,10 @@ def build_shrubs(M):
     X = X[keep]; Y = Y[keep]
     Z = terrain_h(X, Y)
     # base blob: low-poly squashed sphere
-    n_lat, n_lon = 4, 7
+    n_lat, n_lon = 4, 10
     verts = []; faces = []
     for k in range(len(X)):
-        r = rng.uniform(0.8, 2.2); hgt = r * rng.uniform(0.55, 0.9)
+        r = rng.uniform(0.7, 1.5); hgt = r * rng.uniform(0.6, 0.95)
         base = len(verts)
         verts.append((X[k], Y[k], Z[k] + hgt))
         for i in range(1, n_lat + 1):
@@ -1181,7 +1181,10 @@ def build_haze(M):
     sky.sun_elevation = SUN_ELEV; sky.sun_rotation = SUN_ROT
     sky.altitude = 200.0; sky.air_density = 1.15; sky.aerosol_density = 1.6; sky.ozone_density = 2.6
     t.l(nrm.outputs[0], sky.inputs['Vector'])
-    col = t.mix(1.0, sky.outputs[0], (0.78, 0.66, 1.0, 1.0), 'MULTIPLY')
+    col = t.mix(1.0, sky.outputs[0], (0.82, 0.70, 1.0, 1.0), 'MULTIPLY')
+    bw = t.n('ShaderNodeRGBToBW'); t.l(sky.outputs[0], bw.inputs[0])
+    lav = t.mix(1.0, bw.outputs[0], (0.86, 0.70, 1.08, 1.0), 'MULTIPLY')
+    col = t.mix(0.55, col, lav)
     em = t.n('ShaderNodeEmission')
     t.l(col, em.inputs['Color'])
     em.inputs['Strength'].default_value = sigma * WORLD_STRENGTH * 1.05
@@ -1198,6 +1201,7 @@ def build_haze(M):
     ob.visible_shadow = False
     ob.visible_diffuse = False
     ob.visible_glossy = False
+    t.m.cycles.volume_step_rate = 200.0   # optically homogeneous along a ray: no need to march
     return ob
 
 
@@ -1305,6 +1309,7 @@ def setup_render(scene, args):
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
+    c.volume_max_steps = 16
     vs = scene.view_settings
     vs.view_transform = 'AgX'
     try:
