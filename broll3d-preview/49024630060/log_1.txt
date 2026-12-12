@@ -1,0 +1,136 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/open-closed-vault/scene.py:181: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/open-closed-vault/scene.py:290: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/open-closed-vault/scene.py:436: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/open-closed-vault/scene.py:748: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  try: wd.use_nodes = True
+00:03.276  cycles           | WARNING CUEW initialization failed: Error opening the library
+CPU: AMD EPYC 7763 64-Core Processor 4 threads
+     0.0 s  floor
+     0.0 s  skirt
+     0.0 s  cove_cyan
+     0.0 s  cove_cyan_l
+     0.0 s  tray1
+     0.0 s  fx
+     0.0 s  fx.001
+     0.0 s  fx.002
+     0.0 s  diffusers
+     0.0 s  housings
+     0.0 s  scallop
+     0.0 s  scallop.002
+     0.0 s  scallop.003
+     0.0 s  downlights
+     0.0 s  softpanel
+     0.0 s  soft
+     0.0 s  violet_b
+     0.0 s  bg_leds
+     0.0 s  vault_body
+     0.0 s  vault_vents
+     0.0 s  rivets
+     0.0 s  trayled1
+     0.0 s  vault_feet
+     0.0 s  vault_door
+     0.0 s  vault_ring
+     0.0 s  vault_gap
+     0.0 s  vault_wheel
+     0.0 s  vault_hinge
+     0.0 s  keypad_frame
+     0.0 s  keypad_glass
+     0.0 s  keypad_keys
+     0.0 s  glass_frame
+     0.0 s  top_vent
+     0.0 s  back_panel
+     0.0 s  trayled2
+     0.0 s  glass_front
+     0.0 s  glass_side_l
+     0.0 s  glass_handle
+     0.0 s  glass_hinges
+     0.0 s  rails
+     0.0 s  amber_posts
+     0.0 s  amber_post
+     0.0 s  amber_post.001
+     0.0 s  amber_top
+     0.0 s  trayled3
+     0.0 s  tray7
+     0.0 s  trayled7
+     0.0 s  goldstrip
+     0.0 s  gold_kiss
+     0.0 s  c0_0
+     0.0 s  c0_1
+     0.0 s  c1_0
+     0.0 s  c1_1
+     0.0 s  c2_0
+     0.0 s  c2_1
+     0.0 s  c2_2
+     0.0 s  c3_0
+     0.0 s  c3_1
+     0.0 s  c4_0
+     0.0 s  c4_1
+     0.0 s  c4_2
+     0.0 s  c4_3
+     0.0 s  c5_0
+     0.0 s  c5_1
+     0.0 s  c6_0
+     0.0 s  c6_1
+     0.0 s  c6_2
+     0.0 s  c6_3
+     0.0 s  c7_0
+     0.0 s  c7_1
+     0.0 s  c8_0
+     0.0 s  c8_1
+     0.0 s  c8_2
+     0.0 s  c8_3
+     0.0 s  c9_0
+     0.0 s  c9_1
+     0.0 s  c10_0
+     0.0 s  c10_1
+     0.0 s  c10_2
+     0.0 s  c10_3
+     0.0 s  bundle0
+     0.0 s  bundle1
+     0.0 s  bundle2
+     0.0 s  bundle3
+     0.0 s  bundle4
+     0.0 s  bundle5
+     0.0 s  bundle6
+     0.0 s  bundle7
+     0.0 s  bundle8
+     0.0 s  pwr0
+     0.0 s  pwr1
+     0.0 s  pwr2
+     0.0 s  pwr3
+     0.0 s  pwr4
+     0.0 s  pwr5
+     0.0 s  Initializing
+     0.0 s  Waiting for render to start
+     0.0 s  Updating Scene
+     0.0 s  Loading render kernels (may take a few minutes the first time)
+     0.0 s  Updating Procedurals
+     0.0 s  Copying Transformations to device
+     0.0 s  Updating Particle Systems
+     0.0 s  Copying Particles to device
+     0.0 s  Updating Meshes
+     0.0 s  Applying Static Transformations
+     0.0 s  Building BVH
+     0.0 s  Copying BVH to device
+     0.0 s  Computing attributes
+     0.0 s  Copying Attributes to device
+     0.0 s  Computing normals
+     0.1 s  Copying Mesh to device
+     0.1 s  Updating Objects Flags
+     0.1 s  Loading glass_smudge.png
+     0.1 s  Updating Volume
+     0.1 s  Computing distribution
+     0.1 s  Updating Integrator
+     0.1 s  Writing constant memory
+     0.1 s  Loading denoising kernels (may take a few minutes the first time)
+     0.1 s  Sample 0/16
+     4.3 s  Updating Scene
+     4.3 s  Writing constant memory
+     4.3 s  Sample 1/16
+    87.9 s  Finished
+01:31.625  render           | Saved: 'out/frame_0001.png'
+    88.3 s  Time: 01:28.32 (Saving: 00:00.39)
+FRAME 1  88.3 s  1920x1080 samples=16
