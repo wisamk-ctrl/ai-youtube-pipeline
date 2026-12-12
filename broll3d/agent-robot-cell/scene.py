@@ -185,6 +185,7 @@ def belt_texture():
 
 def belt_mat(img):
     m = mat("belt", "#0c0c0d", 0.8); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
+    b.inputs["Specular IOR Level"].default_value = 0.22
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (2.0, 1.0 / 0.56, 1.0)
     L.new(tc.outputs["Object"], mp.inputs["Vector"])
@@ -722,13 +723,12 @@ for k in range(3):
 # =============================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 8
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception as e: print('denoise passes:', e)
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
-cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; wd.light_settings.distance = 3.0
-cy.transparent_max_bounces = 4; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.transparent_max_bounces = 3; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 11
 try: cy.use_light_tree = True
 except Exception: pass
@@ -807,6 +807,7 @@ if A.check:
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
+    sc.cycles.use_denoising = f != 101   # TEMP profiling
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
