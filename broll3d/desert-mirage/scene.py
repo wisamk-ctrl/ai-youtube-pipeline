@@ -438,7 +438,7 @@ def sand_material(name="sand", with_mirage=True):
     e.L.new(bump.outputs[0], b.inputs['Normal'])
     s = b.outputs[0]
     if with_mirage:
-        s = mirage(e, s, pos, dist, flat=e.sstep(0.9965, 0.9995, nz), start=120.0, cheap=True)
+        s = mirage(e, s, pos, dist, flat=e.mul(e.sstep(0.9965, 0.9995, nz), e.sstep(0.6, -0.2, Z)), start=120.0, cheap=True)
     s = haze(e, s, dist)
     e.L.new(s, out.inputs['Surface'])
     return m
@@ -783,7 +783,7 @@ def build_camera():
 def setup_render():
     sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
     sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 4
+    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.085; cy.adaptive_min_samples = 4
     cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
     try:
         cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
@@ -793,7 +793,7 @@ def setup_render():
     cy.caustics_reflective = False; cy.caustics_refractive = False
     cy.use_light_tree = False
     cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 0.5
-    cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
+    cy.use_auto_tile = True; cy.tile_size = 2048; cy.seed = 0
     sc.render.use_persistent_data = True
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
