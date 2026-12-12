@@ -1,2 +1,5 @@
 # Blender as a Python module, for broll3d/<slug>/scene.py (.github/workflows/broll-blender.yml). Python 3.13.
+# Scenes may also use numpy and Pillow (scene contract: bpy, numpy, PIL, stdlib); without Pillow 13 scenes failed (2026-12-12).
+numpy==2.5.3
+pillow==13.0.0
 bpy==5.3.1
