@@ -1,0 +1,15 @@
+{
+  "slug": "language-archive",
+  "key": "endless archive hall, cyan pulses run toward gold",
+  "says": "A language model has in effect read everything: a vast archive of books and paper, with soft pulses of light running along every shelf and gathering toward one gold point in the distance, the model's distilled understanding.",
+  "topics": ["what is an LLM", "large language models", "training data", "pretraining", "reading the internet", "knowledge", "text corpus", "tokens", "how chatbots learn", "Arabic and English text"],
+  "avoid": "Lines about a specific company, model or library; lines about chips, data centres or robots; anything claiming the model remembers or copies individual books word for word.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": null,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": ["#22D3EE", "#D9B13B", "warm white 2700K", "indigo/violet haze #6F4FD8 / #0D0A22"]
+}
