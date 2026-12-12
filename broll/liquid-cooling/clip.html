@@ -1,0 +1,751 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #1E0A47; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+<script>
+  window.ready = new Promise(function (res, rej) { window.__ready = res; window.__fail = rej; });
+</script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const W = 1920, H = 1080, DPR = window.devicePixelRatio || 1;
+const P = 5.6;                       // module pitch along the blade; the camera travels exactly P per loop
+const TAU = Math.PI * 2;
+const V3 = THREE.Vector3;
+const Y = new V3(0, 1, 0), ONE = new V3(1, 1, 1);
+
+// ---------- seeded random ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(DPR);
+renderer.setSize(W, H, false);
+renderer.domElement.style.width = W + 'px'; renderer.domElement.style.height = H + 'px';
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const FOG = new THREE.Color('#130a3e');
+const FOG_D = 0.038;
+const scene = new THREE.Scene();
+scene.background = FOG.clone();
+scene.fog = new THREE.FogExp2(FOG.getHex(), FOG_D);
+
+const camera = new THREE.PerspectiveCamera(27, W / H, 0.5, 70);
+
+// ---------- environment (soft boxes in a violet room, built in code) ----------
+{
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 24, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.016, 0.007, 0.050), side: THREE.BackSide }));
+  env.add(room);
+  const panel = (w, h, x, y, z, rx, ry, r, g, b) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
+  };
+  panel(16, 7, -3, 11.5, 2, Math.PI / 2, 0, 3.4, 3.7, 4.6);      // big top soft box
+  panel(5, 9, -18, 3, 4, 0, Math.PI / 2, 0.5, 1.5, 3.6);         // left, blue-violet
+  panel(22, 1.8, 2, 6.5, -19, 0, 0, 3.2, 0.9, 3.6);              // back rim strip
+  panel(6, 5, 18, 5, -6, 0, -Math.PI / 2, 0.9, 0.5, 1.8);        // right, dim
+  panel(9, 2.2, 6, 9, 17, 0.5, Math.PI, 1.6, 1.4, 2.6);          // behind camera
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(env, 0.03).texture;
+  scene.environmentIntensity = 0.72;
+}
+
+// ---------- lights ----------
+const key = new THREE.DirectionalLight(new THREE.Color('#eaf6ff'), 2.3);
+key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096);
+key.shadow.camera.left = -17; key.shadow.camera.right = 17; key.shadow.camera.top = 12; key.shadow.camera.bottom = -12;
+key.shadow.camera.near = 1; key.shadow.camera.far = 50;
+key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
+scene.add(key, key.target);
+const KEY_DIR = new V3(-0.48, 0.80, 0.36).normalize();
+const rim = new THREE.DirectionalLight(new THREE.Color('#D946EF'), 0.62);
+const RIM_DIR = new V3(0.42, 0.42, -0.80).normalize();
+scene.add(rim, rim.target);
+scene.add(new THREE.HemisphereLight(new THREE.Color('#5b8cf0'), new THREE.Color('#1E0A47'), 0.34));
+
+// ---------- opaque materials ----------
+const std = (hex, metal, rough, extra) => new THREE.MeshStandardMaterial(Object.assign({ color: new THREE.Color(hex), metalness: metal, roughness: rough }, extra || {}));
+const mats = {
+  metalLight: std('#cfc5ee', 1.0, 0.30),
+  metalSatin: std('#a89bd2', 1.0, 0.40),
+  metalFin:   std('#b7abdf', 1.0, 0.33),
+  metalDark:  std('#2a1b60', 0.9, 0.44),
+  anodized:   std('#1a2f8f', 0.9, 0.36),
+  black:      std('#100828', 0.0, 0.55),
+  graphite:   std('#1d1640', 0.15, 0.58),
+  violet:     std('#101f66', 0.1, 0.50),
+  latch:      std('#7f70b8', 0.0, 0.50),
+  ceramic:    std('#b9a9dd', 0.0, 0.55),
+  capTop:     std('#c4b8e6', 0.9, 0.30),
+  rubber:     std('#0b0520', 0.0, 0.85),
+  steel:      std('#8377b8', 1.0, 0.42),
+  gold:       std('#E6C254', 0.55, 0.36, { envMapIntensity: 0.6 }),
+};
+
+// ---------- geometry bins: one merged mesh per material per module, instanced along the blade ----------
+const bins = {};
+function put(key, g, m) {
+  if (g.index) g = g.toNonIndexed();
+  if (m) g.applyMatrix4(m);
+  for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k);
+  (bins[key] || (bins[key] = [])).push(g);
+}
+const TR = (x, y, z) => new THREE.Matrix4().makeTranslation(x, y, z);
+function box(key, w, h, d, x, y, z, r) {
+  const g = r ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d);
+  put(key, g, TR(x, y, z));
+}
+function cyl(key, r, h, x, y, z, seg, axis, r2) {
+  const g = new THREE.CylinderGeometry(r2 === undefined ? r : r2, r, h, seg || 24);
+  if (axis === 'x') g.rotateZ(-Math.PI / 2); else if (axis === 'z') g.rotateX(Math.PI / 2);
+  put(key, g, TR(x, y, z));
+}
+function stackAlong(p, d, parts, s) {       // stack of turned metal parts along direction d from point p
+  s = s || 1;
+  const dir = d.clone().normalize();
+  const q = new THREE.Quaternion().setFromUnitVectors(Y, dir);
+  let off = 0;
+  for (const [key, r, h, seg, r2] of parts) {
+    const g = new THREE.CylinderGeometry((r2 === undefined ? r : r2) * s, r * s, h * s, seg || 28);
+    put(key, g, new THREE.Matrix4().compose(p.clone().addScaledVector(dir, (off + h / 2) * s), q, ONE));
+    off += h;
+  }
+  return off * s;
+}
+function fitting(p, d, s) {                  // compression fitting: flange, hex nut, collar, knurled sleeve, lip
+  return stackAlong(p, d, [
+    ['metalLight', 0.285, 0.045, 32],
+    ['gold', 0.250, 0.150, 6],
+    ['metalLight', 0.200, 0.035, 28],
+    ['metalLight', 0.228, 0.030, 28],
+    ['metalSatin', 0.214, 0.022, 28],
+    ['metalLight', 0.228, 0.030, 28],
+    ['metalSatin', 0.214, 0.022, 28],
+    ['metalLight', 0.228, 0.030, 28],
+    ['metalLight', 0.228, 0.050, 28, 0.185],
+  ], s);
+}
+function screw(x, y, z, r, withSpring) {     // socket screw standing on y; optional coil spring under the head
+  let top = y;
+  if (withSpring) {
+    cyl('metalSatin', r * 0.42, 0.34, x, y + 0.17, z, 14);
+    for (let i = 0; i < 5; i++) {
+      const g = new THREE.TorusGeometry(r * 0.80, 0.020, 8, 22); g.rotateX(Math.PI / 2 + 0.10);
+      put('metalLight', g, TR(x, y + 0.045 + i * 0.062, z));
+    }
+    top = y + 0.34;
+  }
+  cyl('steel', r, 0.085, x, top + 0.0425, z, 24);
+  cyl('steel', r * 1.18, 0.02, x, top + 0.008, z, 24);
+  cyl('rubber', r * 0.52, 0.012, x, top + 0.088, z, 6);          // hex socket
+}
+
+// ---- tubes ----
+const R_SHELL = 0.150, R_LIQ = 0.112;
+const tubeLens = {};
+function tube(binLiq, pts, clampsAt) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new V3(p[0], p[1], p[2])), false, 'centripetal');
+  curve.arcLengthDivisions = 600;
+  tubeLens[binLiq] = curve.getLength();
+  put(binLiq, new THREE.TubeGeometry(curve, 170, R_LIQ, 16, false));
+  put('glass', new THREE.TubeGeometry(curve, 170, R_SHELL, 20, false));
+  for (const u of clampsAt || []) {
+    const p = curve.getPointAt(u), tg = curve.getTangentAt(u).normalize();
+    const q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 0, 1), tg);
+    const band = new THREE.CylinderGeometry(R_SHELL + 0.018, R_SHELL + 0.018, 0.085, 28, 1, true); band.rotateX(Math.PI / 2);
+    put('metalLight', band, new THREE.Matrix4().compose(p, q, ONE));
+    const band2 = new THREE.TorusGeometry(R_SHELL + 0.018, 0.012, 8, 28);
+    put('metalLight', band2.clone(), new THREE.Matrix4().compose(p.clone().addScaledVector(tg, 0.043), q, ONE));
+    put('metalLight', band2, new THREE.Matrix4().compose(p.clone().addScaledVector(tg, -0.043), q, ONE));
+    // worm-screw housing on the side of the band
+    const side = new V3().crossVectors(tg, Y); if (side.lengthSq() < 0.01) side.set(1, 0, 0); side.normalize();
+    const hp = p.clone().addScaledVector(side, R_SHELL + 0.055);
+    const hq = new THREE.Quaternion().setFromUnitVectors(Y, new V3().crossVectors(side, tg).normalize());
+    put('metalSatin', new RoundedBoxGeometry(0.075, 0.15, 0.10, 2, 0.015), new THREE.Matrix4().compose(hp, q, ONE));
+    const sc = new THREE.CylinderGeometry(0.032, 0.032, 0.20, 6);
+    put('metalLight', sc, new THREE.Matrix4().compose(hp, hq, ONE));
+  }
+  return curve;
+}
+
+// =====================================================================================
+//  ONE MODULE (local origin = centre of the processor, PCB top at y = 0)
+// =====================================================================================
+const Z_BACK = -5.5, Z_FRONT = 4.45;
+const SUP = { y: 0.80, z: -3.85, r: 0.30 };       // cool supply manifold
+const RET = { y: 1.58, z: -4.55, r: 0.30 };       // warm return manifold
+
+// --- retention frame, springs and screws
+box('metalDark', 3.30, 0.10, 3.30, 0, 0.05, 0, 0.03);
+box('graphite', 2.9, 0.06, 2.9, 0, 0.11, 0, 0.02);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+  cyl('metalDark', 0.20, 0.05, sx * 1.42, 0.125, sz * 1.42, 24);
+  screw(sx * 1.42, 0.13, sz * 1.42, 0.135, true);
+}
+// --- cold plate: machined base with a pocket, micro-fins, clear top
+box('metalSatin', 2.62, 0.10, 2.62, 0, 0.19, 0, 0.03);
+const WIN = 1.92, WALL = (2.62 - WIN) / 2;
+for (const s of [-1, 1]) {
+  box('metalSatin', 2.62, 0.20, WALL, 0, 0.33, s * (WIN / 2 + WALL / 2), 0.03);
+  box('metalSatin', WALL, 0.20, WIN + 0.02, s * (WIN / 2 + WALL / 2), 0.33, 0, 0.03);
+}
+const NF = 21;
+for (let i = 0; i < NF; i++) {
+  const z = -0.84 + 1.68 * i / (NF - 1);
+  box('metalFin', 1.50, 0.07, 0.016, 0, 0.2765, z);
+}
+{ const g = new THREE.PlaneGeometry(WIN, WIN); g.rotateX(-Math.PI / 2); put('die', g, TR(0, 0.2415, 0)); }
+{ const g = new THREE.PlaneGeometry(WIN, WIN); g.rotateX(-Math.PI / 2); put('flow', g, TR(0, 0.425, 0)); }
+// gasket line
+for (const s of [-1, 1]) {
+  box('rubber', WIN + 0.16, 0.012, 0.035, 0, 0.432, s * (WIN / 2 + 0.06));
+  box('rubber', 0.035, 0.012, WIN + 0.16, s * (WIN / 2 + 0.06), 0.432, 0);
+}
+box('acrylic', 2.62, 0.27, 2.62, 0, 0.568, 0, 0.045);
+const TOP = 0.703;
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) screw(sx * 1.13, TOP - 0.03, sz * 1.13, 0.085, false);
+for (const sz of [-1, 1]) screw(0, TOP - 0.03, sz * 1.13, 0.085, false);
+// --- fittings on the block
+const IN_X = -0.62, OUT_X = 0.62;
+fitting(new V3(IN_X, TOP, 0), Y);
+fitting(new V3(OUT_X, TOP, 0), Y);
+
+// --- manifolds (one pitch of each; they join up module to module)
+function manifold(binLiq, m) {
+  const c = new THREE.LineCurve3(new V3(-P / 2, m.y, m.z), new V3(P / 2, m.y, m.z));
+  put(binLiq, new THREE.TubeGeometry(c, 8, m.r - 0.05, 24, false));
+  put('glass', new THREE.TubeGeometry(c, 8, m.r, 28, false));
+}
+manifold('liqSup', SUP); manifold('liqRet', RET);
+// saddle tees
+const TEE_IN_X = -1.75, TEE_OUT_X = 2.80;
+function tee(x, m) {
+  cyl('metalSatin', m.r + 0.055, 0.62, x, m.y, m.z, 32, 'x');
+  cyl('metalLight', m.r + 0.075, 0.07, x - 0.31, m.y, m.z, 32, 'x');
+  cyl('metalLight', m.r + 0.075, 0.07, x + 0.31, m.y, m.z, 32, 'x');
+  cyl('metalSatin', 0.26, 0.20, x, m.y, m.z + m.r + 0.08, 24, 'z');
+  fitting(new V3(x, m.y, m.z + m.r + 0.16), new V3(0, 0, 1));
+}
+tee(TEE_IN_X, SUP); tee(TEE_OUT_X, RET);
+// manifold brackets
+function bracket(x) {
+  box('metalDark', 0.50, RET.y + 0.45, 0.09, x, (RET.y + 0.45) / 2, RET.z - RET.r - 0.11, 0.02);
+  box('metalDark', 0.50, 0.07, 0.85, x, 0.035, RET.z - 0.05, 0.02);
+  for (const m of [SUP, RET]) {
+    const g = new THREE.TorusGeometry(m.r + 0.03, 0.035, 10, 36); g.rotateY(Math.PI / 2);
+    put('metalLight', g.clone(), TR(x - 0.16, m.y, m.z)); put('metalLight', g, TR(x + 0.16, m.y, m.z));
+  }
+  box('metalDark', 0.50, 0.08, RET.z - SUP.z < 0 ? 0.8 : 0.8, x, SUP.y - SUP.r - 0.07, SUP.z - 0.2, 0.02);
+  box('metalDark', 0.50, SUP.y - SUP.r - 0.03, 0.08, x, (SUP.y - SUP.r - 0.03) / 2, SUP.z + 0.16, 0.02);
+  screw(x, 0.07, RET.z + 0.22, 0.075, false);
+}
+bracket(0.55);
+
+// --- the two hoses of this module
+const T0 = SUP.z + SUP.r + 0.16, T1 = RET.z + RET.r + 0.16;
+tube('liqIn', [
+  [TEE_IN_X, SUP.y, T0], [TEE_IN_X, SUP.y, T0 + 0.45], [TEE_IN_X + 0.02, SUP.y + 0.14, T0 + 0.95], [TEE_IN_X + 0.22, 1.50, -2.05],
+  [-1.22, 1.98, -1.12], [-0.76, 2.02, -0.42], [IN_X, 1.72, -0.06], [IN_X, 1.22, 0], [IN_X, TOP, 0],
+], [0.085, 0.925]);
+tube('liqOut', [
+  [OUT_X, TOP, 0], [OUT_X, 1.22, 0], [OUT_X + 0.02, 1.70, 0.12], [0.98, 2.02, 0.74], [1.62, 1.98, 1.36], [2.36, 1.72, 1.38],
+  [2.74, 1.54, 0.66], [TEE_OUT_X, 1.50, -0.60], [TEE_OUT_X, RET.y, -2.60], [TEE_OUT_X, RET.y, T1 + 0.45], [TEE_OUT_X, RET.y, T1],
+], [0.058, 0.945]);
+// P-clip standoff holding the return hose
+cyl('metalSatin', 0.065, 1.30, TEE_OUT_X, 0.65, -2.25, 6);
+cyl('metalDark', 0.15, 0.05, TEE_OUT_X, 0.025, -2.25, 20);
+box('metalDark', 0.46, 0.05, 0.16, TEE_OUT_X, 1.32, -2.25, 0.015);
+{ const g = new THREE.TorusGeometry(R_SHELL + 0.03, 0.030, 10, 30); put('rubber', g, TR(TEE_OUT_X, RET.y - 0.03, -2.25)); }
+
+// --- memory bank between processors (finned heat spreaders)
+const DIMM_X0 = P / 2;
+for (let i = 0; i < 4; i++) {
+  const x = DIMM_X0 + (i - 1.5) * 0.44;
+  box('black', 0.20, 0.16, 3.00, x, 0.08, 0.15, 0.02);
+  box('violet', 0.045, 0.80, 2.76, x, 0.52, 0.15);
+  box('anodized', 0.105, 0.60, 2.62, x, 0.60, 0.15, 0.02);
+  for (let k = 0; k < 9; k++) box('anodized', 0.135, 0.44, 0.10, x, 0.62, 0.15 - 1.12 + k * 0.28, 0.012);
+  box('anodized', 0.14, 0.05, 2.66, x, 0.925, 0.15, 0.02);
+  for (const s of [-1, 1]) box('latch', 0.15, 0.30, 0.10, x, 0.23, 0.15 + s * 1.50, 0.02);   // latches
+}
+// --- VRM in front of the processor: fin stack, chokes, capacitors
+box('metalSatin', 2.70, 0.07, 0.60, 0, 0.035, 2.12, 0.01);
+for (let i = 0; i < 26; i++) box('metalFin', 0.030, 0.50, 0.58, -1.30 + i * 0.104, 0.32, 2.12);
+for (let i = 0; i < 5; i++) {
+  const x = -1.28 + i * 0.64;
+  box('graphite', 0.52, 0.36, 0.52, x, 0.18, 2.92, 0.05);
+  box('black', 0.30, 0.012, 0.30, x, 0.365, 2.92);
+  for (const s of [-1, 1]) box('metalLight', 0.20, 0.07, 0.04, x, 0.035, 2.92 + s * 0.28);
+}
+for (let i = 0; i < 8; i++) {
+  const x = -1.42 + i * 0.405;
+  cyl('black', 0.145, 0.40, x, 0.20, 3.62, 24);
+  cyl('capTop', 0.140, 0.03, x, 0.412, 3.62, 24);
+  cyl('rubber', 0.155, 0.03, x, 0.015, 3.62, 24);
+}
+// --- behind the processor: a second low fin stack and a row of small packages
+box('metalSatin', 2.90, 0.07, 0.72, 0.35, 0.035, -2.30, 0.01);
+for (let i = 0; i < 24; i++) box('metalFin', 0.030, 0.42, 0.70, -1.05 + i * 0.122, 0.28, -2.30);
+// --- front of the memory bank: controller package with a small heatsink, connector
+box('black', 1.25, 0.09, 1.25, P / 2, 0.045, 2.75, 0.015);
+box('metalSatin', 1.02, 0.06, 1.02, P / 2, 0.12, 2.75, 0.01);
+for (let i = 0; i < 9; i++) box('metalFin', 1.00, 0.30, 0.030, P / 2, 0.30, 2.75 - 0.44 + i * 0.11);
+box('violet', 1.9, 0.26, 0.34, P / 2, 0.13, 3.85, 0.03);
+for (let i = 0; i < 16; i++) box('metalLight', 0.05, 0.03, 0.42, P / 2 - 0.825 + i * 0.11, 0.025, 3.85);
+// --- chassis: front rail (out of focus foreground) and back wall
+box('metalDark', P, 0.78, 0.07, 0, 0.39, Z_FRONT, 0);
+box('metalDark', P, 0.06, 0.34, 0, 0.78, Z_FRONT - 0.14, 0);
+for (let i = 0; i < 4; i++) { cyl('metalLight', 0.07, 0.03, -P / 2 + (i + 0.5) * P / 4, 0.822, Z_FRONT - 0.14, 16); }
+box('metalDark', P, 3.0, 0.08, 0, 1.5, Z_BACK, 0);
+for (let j = 0; j < 4; j++) for (let i = 0; i < 10; i++) box('rubber', 0.40, 0.13, 0.03, -P / 2 + ((i + 0.5 + (j % 2) * 0.5) % 10) * (P / 10), 2.05 + j * 0.24, Z_BACK + 0.05, 0);
+box('metalDark', P, 0.10, 0.22, 0, 1.86, Z_BACK + 0.12, 0);
+// --- small surface-mount parts, seeded, kept clear of the big components
+{
+  const r = rng(90210);
+  const blocked = [[-1.85, 1.85, -1.85, 1.85], [1.95, 3.65, -1.6, 1.9], [-3.65, -1.95, -1.6, 1.9], [-1.5, 1.5, 1.7, 3.9], [-1.25, 1.95, -2.8, -1.85], [1.8, 3.8, 2.0, 4.2], [-3.8, -1.8, 2.0, 4.2],
+                   [-3.5, 3.5, -5.5, -3.3], [2.55, 3.05, -2.5, -2.0], [-3.05, -2.55, -2.5, -2.0], [-3.5, 3.5, 4.1, 4.5]];
+  let n = 0, guard = 0;
+  while (n < 80 && guard++ < 4000) {
+    const x = -P / 2 + 0.1 + r() * (P - 0.2), z = -3.3 + r() * 7.3;
+    if (blocked.some(b => x > b[0] - 0.12 && x < b[1] + 0.12 && z > b[2] - 0.12 && z < b[3] + 0.12)) continue;
+    const rot = r() < 0.5, kind = r();
+    const run = 1 + Math.floor(r() * 4);
+    for (let k = 0; k < run; k++) {
+      const xx = x + (rot ? 0 : k * 0.115), zz = z + (rot ? k * 0.115 : 0);
+      if (Math.abs(xx) > P / 2 - 0.1) continue;
+      const w = rot ? 0.16 : 0.075, d = rot ? 0.075 : 0.16;
+      box(kind < 0.6 ? 'black' : (kind < 0.72 ? 'latch' : 'graphite'), w * 0.62, 0.055, d * 0.62 + (rot ? 0 : 0), xx, 0.0275, zz);
+      box('metalSatin', w, 0.045, d, xx, 0.0225, zz);
+    }
+    n++;
+  }
+}
+
+// ---------- PCB texture (one pitch, tiles along x) ----------
+function pcbTexture() {
+  const TW = 1024, TH = 1440;
+  const SS = 2; const c = document.createElement('canvas'); c.width = TW * SS; c.height = TH * SS;
+  const g = c.getContext('2d'); g.scale(SS, SS);
+  const X = x => (x + P / 2) / P * TW, Z = z => (z - Z_BACK) / (Z_FRONT - Z_BACK) * TH, S = TW / P;
+  g.fillStyle = '#0e2890'; g.fillRect(0, 0, TW, TH);
+  const r = rng(4477);
+  // soft mottling of the solder mask
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${16 + r() * 20 | 0},${50 + r() * 40 | 0},${170 + r() * 60 | 0},0.06)`; const w = 30 + r() * 160; g.fillRect(r() * TW - w / 2, r() * TH, w, 20 + r() * 120); }
+  const wrap = fn => { for (const dx of [-TW, 0, TW]) { g.save(); g.translate(dx, 0); fn(); g.restore(); } };
+  // trace bundles with 45 degree jogs
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let b = 0; b < 46; b++) {
+    const n = 3 + Math.floor(r() * 9), gap = 4.2 + r() * 2.4;
+    const horiz = r() < 0.5;
+    let x0 = r() * TW, y0 = r() * TH;
+    const len1 = 60 + r() * 260, len2 = 50 + r() * 240, jog = (r() < 0.5 ? -1 : 1) * (30 + r() * 110);
+    const a = 0.16 + r() * 0.20;
+    wrap(() => {
+      g.strokeStyle = `rgba(70,140,250,${a + 0.08})`; g.lineWidth = 1.5;
+      for (let i = 0; i < n; i++) {
+        const o = i * gap;
+        g.beginPath();
+        if (horiz) { g.moveTo(x0, y0 + o); g.lineTo(x0 + len1, y0 + o); g.lineTo(x0 + len1 + Math.abs(jog), y0 + o + jog); g.lineTo(x0 + len1 + Math.abs(jog) + len2, y0 + o + jog); }
+        else { g.moveTo(x0 + o, y0); g.lineTo(x0 + o, y0 + len1); g.lineTo(x0 + o + jog, y0 + len1 + Math.abs(jog)); g.lineTo(x0 + o + jog, y0 + len1 + Math.abs(jog) + len2); }
+        g.stroke();
+        const ex = horiz ? x0 + len1 + Math.abs(jog) + len2 : x0 + o + jog, ey = horiz ? y0 + o + jog : y0 + len1 + Math.abs(jog) + len2;
+        g.fillStyle = `rgba(110,180,255,${a + 0.2})`; g.beginPath(); g.arc(ex, ey, 2.6, 0, TAU); g.fill();
+      }
+    });
+  }
+  // vias
+  for (let i = 0; i < 520; i++) {
+    const x = r() * TW, y = r() * TH;
+    wrap(() => { g.fillStyle = 'rgba(96,165,250,0.5)'; g.beginPath(); g.arc(x, y, 2.4, 0, TAU); g.fill(); g.fillStyle = '#050c33'; g.beginPath(); g.arc(x, y, 1.0, 0, TAU); g.fill(); });
+  }
+  // fan-out pad field around the socket
+  g.fillStyle = 'rgba(217,177,59,0.55)';
+  for (let i = -15; i <= 15; i++) for (const s of [-1, 1]) {
+    g.fillRect(X(i * 0.115) - 1.6, Z(s * 1.98) - 5, 3.2, 10); g.fillRect(X(s * 1.98) - 5, Z(i * 0.115) - 1.6, 10, 3.2);
+  }
+  // silkscreen outlines (no characters), thin lilac
+  g.strokeStyle = 'rgba(205,192,245,0.42)'; g.lineWidth = 1.6;
+  const rect = (x0, x1, z0, z1) => g.strokeRect(X(x0), Z(z0), (x1 - x0) * S, Z(z1) - Z(z0));
+  rect(-1.9, 1.9, -1.9, 1.9); rect(-1.55, 1.55, 1.74, 2.5); rect(-1.62, 1.62, 2.6, 3.24); rect(-1.66, 1.66, 3.4, 3.84);
+  rect(-1.2, 1.9, -2.74, -1.9);
+  wrap(() => { rect(1.92, 3.68, -1.45, 1.75); rect(2.08, 3.52, 2.03, 3.47); });
+  // corner ticks and fiducials
+  g.fillStyle = 'rgba(205,192,245,0.5)';
+  for (const [x, z] of [[-2.5, -3.0], [1.75, 4.0], [-2.3, 4.05], [1.9, -3.1]]) { g.beginPath(); g.arc(X(x), Z(z), 5, 0, TAU); g.fill(); }
+  // mounting holes with plated rings
+  for (const [x, z] of [[-2.05, 1.95], [-2.05, -1.95]]) wrap(() => {
+    g.fillStyle = 'rgba(185,169,221,0.55)'; g.beginPath(); g.arc(X(x), Z(z), 15, 0, TAU); g.fill();
+    g.fillStyle = '#080216'; g.beginPath(); g.arc(X(x), Z(z), 8, 0, TAU); g.fill();
+  });
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+  t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+  return t;
+}
+
+// ---------- custom shaders ----------
+const VERT = /* glsl */`
+  varying vec2 vUv; varying vec3 vWN; varying vec3 vWP;
+  void main() {
+    vUv = uv;
+    mat4 mm = modelMatrix;
+    #ifdef USE_INSTANCING
+      mm = modelMatrix * instanceMatrix;
+    #endif
+    vec4 wp = mm * vec4(position, 1.0);
+    vWP = wp.xyz; vWN = normalize(mat3(mm) * normal);
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }`;
+const COMMON = /* glsl */`
+  varying vec2 vUv; varying vec3 vWN; varying vec3 vWP;
+  uniform vec3 uFog; uniform float uFogD; uniform vec3 uL1; uniform vec3 uL2;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+  float fogF() { float d = length(vWP - cameraPosition) * uFogD; return 1.0 - exp(-d * d); }
+  // value noise, periodic in x with period px and in y with period py
+  float pnoise(vec2 p, float px, float py) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    float a = hash(vec2(mod(i.x, px), mod(i.y, py))), b = hash(vec2(mod(i.x + 1.0, px), mod(i.y, py)));
+    float c = hash(vec2(mod(i.x, px), mod(i.y + 1.0, py))), d = hash(vec2(mod(i.x + 1.0, px), mod(i.y + 1.0, py)));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+  // bubbles in a cell grid that is periodic along x with period m; returns (rim, glint)
+  vec2 bubbles(vec2 q, float m, float density, float rmin, float rmax) {
+    vec2 c = floor(q), f = fract(q);
+    vec2 id = vec2(mod(c.x, m), c.y);
+    float h = hash(id + 3.1);
+    if (h > density) return vec2(0.0);
+    vec2 ctr = 0.28 + 0.44 * vec2(hash(id + 1.3), hash(id + 2.7));
+    float r = mix(rmin, rmax, hash(id + 5.1));
+    float d = length(f - ctr);
+    float disc = 1.0 - smoothstep(r * 0.86, r, d);
+    float rimv = disc * smoothstep(r * 0.35, r * 0.95, d);
+    float gl = 1.0 - smoothstep(0.0, r * 0.34, length(f - ctr - vec2(-0.30, 0.32) * r));
+    return vec2(rimv + disc * 0.18, gl);
+  }`;
+const sharedU = () => ({ uFog: { value: FOG.clone() }, uFogD: { value: FOG_D }, uL1: { value: KEY_DIR.clone() }, uL2: { value: RIM_DIR.clone() } });
+const COLD = new THREE.Color('#3fcdf5'), COLD_E = new THREE.Color('#1e63e0');
+const WARM = new THREE.Color('#F59E0B'), WARM_E = new THREE.Color('#d2561c'), FOIL = new THREE.Color('#FFE2A0');
+
+function liquidMat(len, m, cell, t0, t1, speedCells) {
+  return new THREE.ShaderMaterial({
+    uniforms: Object.assign(sharedU(), {
+      uPh: { value: 0 }, uLen: { value: len }, uM: { value: m }, uCell: { value: cell }, uT0: { value: t0 }, uT1: { value: t1 }, uSpeed: { value: speedCells },
+      uCold: { value: COLD }, uColdE: { value: COLD_E }, uWarm: { value: WARM }, uWarmE: { value: WARM_E }, uFoil: { value: FOIL },
+    }),
+    vertexShader: VERT,
+    fragmentShader: COMMON + /* glsl */`
+      uniform float uPh, uLen, uM, uCell, uT0, uT1, uSpeed;
+      uniform vec3 uCold, uColdE, uWarm, uWarmE, uFoil;
+      void main() {
+        vec3 n = normalize(vWN), v = normalize(cameraPosition - vWP);
+        float ndv = clamp(dot(n, v), 0.0, 1.0);
+        float T = mix(uT0, uT1, smoothstep(0.0, 1.0, vUv.x));
+        float a = vUv.x * uLen / uCell - uPh * uSpeed;
+        // long flow streaks and slow density bands
+        float st = pnoise(vec2(a * 0.5, vUv.y * 12.0), uM * 0.5, 12.0);
+        float st2 = pnoise(vec2(a * 0.25 + 7.0, vUv.y * 5.0), uM * 0.25, 5.0);
+        float fil = smoothstep(0.55, 0.95, st);                    // thin bright filaments riding the flow
+        float streak = st * 0.5 + st2 * 0.5;
+        vec2 b = bubbles(vec2(a, vUv.y * 3.0), uM, 0.50, 0.08, 0.19) + 0.8 * bubbles(vec2(a + 0.5, vUv.y * 5.0 + 0.37), uM, 0.34, 0.06, 0.13);
+        vec3 body = mix(uCold, uWarm, T), edge = mix(uColdE, uWarmE, T), hi = mix(vec3(0.85, 0.97, 1.0), uFoil, T);
+        float dl = dot(n, uL1) * 0.5 + 0.5;
+        vec3 col = mix(edge * 0.8, body, pow(ndv, 1.7));
+        col *= 0.50 + 0.50 * dl;
+        col *= 0.74 + 0.52 * streak;
+        // light gathered by the liquid column on the side away from the key
+        col += body * 0.30 * pow(clamp(dot(n, -uL1) * 0.5 + 0.5, 0.0, 1.0), 3.0) * ndv;
+        col += hi * (fil * 0.10 + b.x * 0.34 + b.y * 0.75);
+        col *= mix(0.95, 0.98, T);
+        gl_FragColor = vec4(mix(col, uFog, fogF()), 1.0);
+      }`,
+  });
+}
+function glassMat(base, fres, tint, specK) {
+  return new THREE.ShaderMaterial({
+    uniforms: Object.assign(sharedU(), { uBase: { value: base }, uFres: { value: fres }, uTint: { value: new THREE.Color(tint) }, uSpec: { value: specK } }),
+    vertexShader: VERT,
+    fragmentShader: COMMON + /* glsl */`
+      uniform float uBase, uFres, uSpec; uniform vec3 uTint;
+      void main() {
+        vec3 n = normalize(vWN), v = normalize(cameraPosition - vWP);
+        float ndv = clamp(dot(n, v), 0.0, 1.0);
+        float fr = pow(1.0 - ndv, 2.2);
+        float a = uBase + uFres * (0.30 * fr + 0.85 * pow(1.0 - ndv, 7.0));
+        vec3 r = reflect(-v, n);
+        float s1 = pow(max(dot(r, uL1), 0.0), 70.0) * 1.1 * uSpec;
+        float s1w = pow(max(dot(r, uL1), 0.0), 14.0) * 0.22 * uSpec;
+        float s2 = pow(max(dot(r, uL2), 0.0), 40.0) * 0.38 * uSpec;
+        float top = smoothstep(0.86, 0.985, r.y) * 0.30 * uSpec;         // the big soft box overhead
+        // three long strip lights (along the blade, across it, and a standing one at the side) so that
+        // a tube of any direction carries a clean line highlight
+        float sa = pow(max(dot(normalize(vec3(0.0, r.y, r.z) + 1e-4), normalize(vec3(0.0, 0.86, 0.50))), 0.0), 220.0) * smoothstep(0.75, 0.2, abs(r.x));
+        float sb = pow(max(dot(normalize(vec3(r.x, r.y, 0.0) + 1e-4), normalize(vec3(-0.42, 0.90, 0.0))), 0.0), 220.0) * smoothstep(0.75, 0.2, abs(r.z));
+        float sc = pow(max(dot(normalize(vec3(r.x, 0.0, r.z) + 1e-4), normalize(vec3(-0.80, 0.0, 0.60))), 0.0), 220.0) * smoothstep(0.75, 0.2, abs(r.y));
+        float strip = (sa + sb * 0.8 + sc * 0.8) * 0.75 * uSpec;
+        vec3 col = uTint * a + vec3(1.0) * (s1 + s1w + strip) + vec3(0.96, 0.42, 1.0) * s2 * 1.8 + vec3(0.84, 0.90, 1.0) * top;
+        float alpha = clamp(a + s1 + s1w + s2 + top + strip, 0.0, 1.0);
+        float f = fogF();
+        gl_FragColor = vec4(mix(col, uFog * alpha, f), alpha);
+      }`,
+    transparent: true, depthWrite: false, premultipliedAlpha: true,
+  });
+}
+const dieMat = new THREE.ShaderMaterial({
+  uniforms: Object.assign(sharedU(), { uPh: { value: 0 }, uDeep: { value: new THREE.Color('#c2560f') }, uHot: { value: new THREE.Color('#F3E2A0') } }),
+  vertexShader: VERT,
+  fragmentShader: COMMON + /* glsl */`
+    uniform float uPh; uniform vec3 uDeep, uHot;
+    void main() {
+      vec2 p = vUv - 0.5;
+      float w = 6.2831853 * uPh;
+      float n = 0.5 + 0.25 * sin(p.x * 15.0 + 2.0 * w + 1.6 * sin(p.y * 9.0 + w)) + 0.25 * sin(p.y * 19.0 - 3.0 * w + p.x * 6.0);
+      float r = length(p * vec2(1.0, 1.0)) * 2.0;
+      float g = smoothstep(1.18, 0.12, r);
+      // heat is carried downstream: the glow is offset towards the outlet and thinned at the inlet
+      float carry = smoothstep(-0.55, 0.35, p.x);
+      float e = g * (0.45 + 0.55 * n) * (0.35 + 0.65 * carry);
+      vec3 col = mix(uDeep, uHot, e) * (0.30 + 2.6 * e);
+      gl_FragColor = vec4(mix(col, uFog, fogF()), 1.0);
+    }`,
+});
+const flowMat = new THREE.ShaderMaterial({
+  uniforms: Object.assign(sharedU(), { uPh: { value: 0 }, uCold: { value: COLD }, uWarm: { value: WARM }, uFoil: { value: FOIL } }),
+  vertexShader: VERT,
+  fragmentShader: COMMON + /* glsl */`
+    uniform float uPh; uniform vec3 uCold, uWarm, uFoil;
+    void main() {
+      float T = smoothstep(0.14, 0.74, vUv.x + 0.05 * sin(vUv.y * 9.0));
+      float a = vUv.x * 12.0 - uPh * 48.0;
+      float st = pnoise(vec2(a * 0.5, vUv.y * 34.0), 12.0, 34.0);
+      float st2 = pnoise(vec2(a * 0.25 + 3.0, vUv.y * 13.0), 6.0, 13.0);
+      float s = st * 0.55 + st2 * 0.45;
+      vec2 b = bubbles(vec2(a * 1.5, vUv.y * 16.0), 24.0, 0.20, 0.10, 0.22);
+      vec3 hi = mix(vec3(1.0), uFoil, T);
+      vec3 mid = vec3(0.86, 0.84, 0.95);
+      vec3 ramp = T < 0.5 ? mix(uCold, mid, T * 2.0) : mix(mid, uWarm, T * 2.0 - 1.0);
+      vec3 col = ramp * (0.40 + 0.75 * s) + hi * (b.x * 0.35 + b.y * 0.5);
+      // fade towards the pocket walls so the sheet reads as liquid, not as a card
+      float edge = smoothstep(0.0, 0.05, vUv.x) * smoothstep(1.0, 0.95, vUv.x) * smoothstep(0.0, 0.05, vUv.y) * smoothstep(1.0, 0.95, vUv.y);
+      float alpha = (mix(0.20, 0.34, T) + mix(0.30, 0.42, T) * s + b.x * 0.3) * edge;
+      // soft heat bloom from the die, pulled downstream by the flow
+      vec2 p = vUv - 0.5; float w = 6.2831853 * uPh;
+      float n = 0.5 + 0.25 * sin(p.x * 13.0 + 2.0 * w + 1.6 * sin(p.y * 8.0 + w)) + 0.25 * sin(p.y * 17.0 - 3.0 * w + p.x * 5.0);
+      float glow = smoothstep(1.05, 0.05, length(p + vec2(-0.08, 0.0)) * 2.0) * (0.55 + 0.45 * n) * smoothstep(-0.5, 0.2, p.x) * edge;
+      vec3 outc = col * alpha + vec3(1.0, 0.42, 0.06) * glow * 0.50;
+      float f = fogF();
+      gl_FragColor = vec4(mix(outc, uFog * alpha, f), alpha);
+    }`,
+  transparent: true, depthWrite: false, premultipliedAlpha: true,
+});
+
+// ---------- assemble instanced modules ----------
+const I0 = -2, I1 = 6;
+const liq = {
+  liqIn:  liquidMat(tubeLens.liqIn, 32, 0.35, 0.00, 0.04, 32),
+  liqOut: liquidMat(tubeLens.liqOut, 32, 0.35, 0.86, 1.00, 32),
+  liqSup: liquidMat(P, 16, 0.35, 0.0, 0.0, 32),
+  liqRet: liquidMat(P, 16, 0.35, 1.0, 1.0, 32),
+};
+const customMats = Object.assign({
+  glass: glassMat(0.040, 0.62, '#d6f0ff', 1.25),
+  acrylic: glassMat(0.045, 0.70, '#d6ccf5', 0.9),
+  die: dieMat, flow: flowMat,
+}, liq);
+const order = { die: 1, flow: 2, acrylic: 4, glass: 5 };
+const dummy = new THREE.Matrix4();
+for (const k of Object.keys(bins)) {
+  const geo = mergeGeometries(bins[k], false);
+  const mat = mats[k] || customMats[k];
+  if (!mat) throw new Error('no material ' + k);
+  const im = new THREE.InstancedMesh(geo, mat, I1 - I0 + 1);
+  for (let i = I0; i <= I1; i++) im.setMatrixAt(i - I0, dummy.makeTranslation(i * P, 0, 0));
+  im.frustumCulled = false;
+  const opaque = !!mats[k];
+  im.castShadow = opaque || k.startsWith('liq'); im.receiveShadow = opaque;
+  im.renderOrder = order[k] || 0;
+  scene.add(im);
+}
+{
+  const n = I1 - I0 + 1;
+  const g = new THREE.PlaneGeometry(n * P, Z_FRONT - Z_BACK); g.rotateX(-Math.PI / 2);
+  const tex = pcbTexture(); tex.repeat.set(n, 1);
+  const board = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, metalness: 0.0, roughness: 0.50, envMapIntensity: 0.7 }));
+  board.position.set((I0 + I1) / 2 * P, 0, (Z_FRONT + Z_BACK) / 2);
+  board.receiveShadow = true; scene.add(board);
+}
+
+// ---------- post: depth of field, heat shimmer, grade ----------
+const rw = Math.round(W * DPR), rh = Math.round(H * DPR);
+const rtScene = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 4, depthBuffer: true });
+rtScene.depthTexture = new THREE.DepthTexture(rw, rh); rtScene.depthTexture.type = THREE.UnsignedIntType;
+const hw = Math.max(2, Math.round(rw / 2)), hh = Math.max(2, Math.round(rh / 2));
+const rtA = new THREE.WebGLRenderTarget(hw, hh, { type: THREE.HalfFloatType, depthBuffer: false });
+const rtB = new THREE.WebGLRenderTarget(hw, hh, { type: THREE.HalfFloatType, depthBuffer: false });
+const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null); quad.frustumCulled = false;
+const quadScene = new THREE.Scene(); quadScene.add(quad);
+const QV = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const DEPTHFN = /* glsl */`
+  uniform sampler2D tDepth; uniform float uNear, uFar, uFocus, uAper, uMaxC;
+  float viewZ(vec2 uv) { float d = texture2D(tDepth, uv).x; float z = d * 2.0 - 1.0; return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear)); }
+  float cocOf(float z) { return clamp(uAper * abs(z - uFocus) / z, 0.0, uMaxC); }`;
+const dofU = { tDepth: { value: rtScene.depthTexture }, uNear: { value: camera.near }, uFar: { value: camera.far }, uFocus: { value: 9 }, uAper: { value: 30 }, uMaxC: { value: 17 } };
+const matDown = new THREE.ShaderMaterial({
+  uniforms: Object.assign({ tColor: { value: rtScene.texture }, uPx: { value: new THREE.Vector2(1 / rw, 1 / rh) } }, dofU),
+  vertexShader: QV, depthTest: false, depthWrite: false,
+  fragmentShader: /* glsl */`
+    varying vec2 vUv; uniform sampler2D tColor; uniform vec2 uPx;` + DEPTHFN + /* glsl */`
+    void main() {
+      vec3 c = vec3(0.0); float coc = 0.0;
+      for (int i = 0; i < 4; i++) {
+        vec2 o = (vec2(float(i / 2), float(i - 2 * (i / 2))) - 0.5) * uPx;
+        c += min(texture2D(tColor, vUv + o).rgb, vec3(2.5)); coc += cocOf(viewZ(vUv + o));
+      }
+      gl_FragColor = vec4(c * 0.25, coc * 0.25);
+    }`,
+});
+const matBlur = new THREE.ShaderMaterial({
+  uniforms: { tHalf: { value: rtA.texture }, uPx: { value: new THREE.Vector2(1 / W, 1 / H) } },
+  vertexShader: QV, depthTest: false, depthWrite: false,
+  fragmentShader: /* glsl */`
+    varying vec2 vUv; uniform sampler2D tHalf; uniform vec2 uPx;       // uPx: one 1080p pixel in uv
+    void main() {
+      vec4 c0 = texture2D(tHalf, vUv);
+      float cs = c0.a;
+      vec3 acc = c0.rgb; float tot = 1.0; float cocAcc = c0.a;
+      float rad = 1.2; float ang = 0.0;
+      for (int i = 0; i < 110; i++) {
+        ang += 2.39996323;
+        vec2 o = vec2(cos(ang), sin(ang)) * rad;
+        vec4 s = texture2D(tHalf, vUv + o * uPx);
+        float m = smoothstep(rad - 1.2, rad + 1.2, max(s.a, cs * 0.0 + min(s.a, cs)) );
+        // a sample contributes if its own blur disc reaches this pixel; sharp samples never smear outwards
+        float reach = smoothstep(rad - 1.2, rad + 1.2, s.a);
+        acc += s.rgb * reach; tot += reach; cocAcc += s.a * reach;
+        rad += 0.95 / rad + 0.06;
+        if (rad > 18.0) break;
+      }
+      gl_FragColor = vec4(acc / tot, cocAcc / tot);
+    }`,
+});
+const matSmooth = new THREE.ShaderMaterial({
+  uniforms: { tIn: { value: rtB.texture }, uPx: { value: new THREE.Vector2(1 / W, 1 / H) } },
+  vertexShader: QV, depthTest: false, depthWrite: false,
+  fragmentShader: /* glsl */`
+    varying vec2 vUv; uniform sampler2D tIn; uniform vec2 uPx;
+    void main() {
+      vec4 c0 = texture2D(tIn, vUv);
+      float r = clamp(c0.a * 0.16, 0.0, 1.6);                 // widen with the blur size, in 1080p pixels
+      vec4 acc = c0 * 0.20; float tot = 0.20;
+      for (int i = 0; i < 12; i++) {
+        float a = float(i) * 0.5235988 + 0.26;
+        float rr = (mod(float(i), 2.0) < 0.5) ? r : r * 2.0;
+        float w = (mod(float(i), 2.0) < 0.5) ? 0.09 : 0.045;
+        acc += texture2D(tIn, vUv + vec2(cos(a), sin(a)) * rr * uPx) * w; tot += w;
+      }
+      gl_FragColor = acc / tot;
+    }`,
+});
+const NHOT = 9;
+const hot = []; for (let i = 0; i < NHOT; i++) hot.push(new THREE.Vector3());
+const matFinal = new THREE.ShaderMaterial({
+  uniforms: Object.assign({ tColor: { value: rtScene.texture }, tBlur: { value: rtA.texture }, uHot: { value: hot }, uPh: { value: 0 }, uAspect: { value: W / H } }, dofU),
+  vertexShader: QV, depthTest: false, depthWrite: false,
+  fragmentShader: /* glsl */`
+    varying vec2 vUv; uniform sampler2D tColor, tBlur; uniform vec3 uHot[${NHOT}]; uniform float uPh, uAspect;` + DEPTHFN + /* glsl */`
+    float h21(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main() {
+      // heat shimmer: a few-pixel refraction rising above each cold plate
+      float w = 6.2831853 * uPh;
+      float mask = 0.0;
+      for (int i = 0; i < ${NHOT}; i++) {
+        vec2 d = (vUv - uHot[i].xy) * vec2(uAspect, 1.0);
+        d.y = d.y - uHot[i].z * 0.55;                         // the plume sits above the plate
+        float rr = dot(d / vec2(uHot[i].z * 1.0, uHot[i].z * 0.95), d / vec2(uHot[i].z, uHot[i].z * 0.95));
+        mask += step(0.0001, uHot[i].z) * exp(-rr * 1.6);
+      }
+      mask = clamp(mask, 0.0, 1.0);
+      vec2 q = vUv * vec2(uAspect, 1.0);
+      vec2 wob = vec2(sin(q.y * 95.0 - 7.0 * w + 2.4 * sin(q.x * 41.0 + 2.0 * w)) + 0.6 * sin(q.y * 171.0 - 11.0 * w + q.x * 63.0),
+                      0.5 * sin(q.x * 77.0 + 5.0 * w + q.y * 58.0));
+      vec2 uv = vUv + wob * mask * vec2(0.0016 / uAspect, 0.0011);
+
+      vec3 sharp = texture2D(tColor, uv).rgb;
+      vec4 bl = texture2D(tBlur, uv);
+      float coc = max(cocOf(viewZ(uv)), bl.a * 0.9);
+      vec3 c = mix(sharp, bl.rgb, smoothstep(0.7, 3.2, coc));
+
+      // grade: gentle shoulder, vignette, violet floor
+      c *= 1.0;
+      vec3 over = max(c - 0.55, 0.0);
+      c = min(c, 0.55) + 0.45 * (1.0 - exp(-over / 0.45));
+      c = mix(c, c * c * (3.0 - 2.0 * c), 0.35);
+      vec2 vg = (vUv - 0.5) * vec2(1.0, 0.92);
+      float vig = smoothstep(0.95, 0.22, length(vg));
+      c *= mix(0.42, 1.0, vig) * mix(0.62, 1.0, smoothstep(0.0, 0.30, vUv.y));
+      c = mix(vec3(0.006, 0.005, 0.034), vec3(1.0), c);
+      c = pow(c, vec3(1.0 / 2.2));
+      c += (h21(gl_FragCoord.xy) - 0.5) / 255.0;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+
+// ---------- per-frame ----------
+const tmp = new V3();
+window.draw = function (t, T) {
+  const ph = ((t / T) % 1 + 1) % 1;
+  const w = TAU * ph;
+  const cx = P * ph;
+  // slow macro slide along the blade with a small breathing arc
+  const cp = new V3(cx - 2.6 + 0.10 * Math.sin(w), 3.35 + 0.16 * Math.sin(w + 0.9), 7.0 + 0.20 * Math.cos(w));
+  const tg = new V3(cx + 0.75 + 0.10 * Math.sin(w + 0.5), 0.74, -0.35);
+  camera.position.copy(cp); camera.lookAt(tg); camera.updateMatrixWorld(true);
+  const focus = cp.distanceTo(tg) * (0.985 + 0.02 * Math.sin(w + 2.0));
+  dofU.uFocus.value = focus;
+
+  key.target.position.set(cx + 2.5, 0, -0.5); key.position.copy(key.target.position).addScaledVector(KEY_DIR, 26);
+  rim.target.position.set(cx, 0, 0); rim.position.copy(rim.target.position).addScaledVector(RIM_DIR, 20);
+  key.target.updateMatrixWorld(); rim.target.updateMatrixWorld();
+
+  for (const k of Object.keys(liq)) liq[k].uniforms.uPh.value = ph;
+  dieMat.uniforms.uPh.value = ph; flowMat.uniforms.uPh.value = ph; matFinal.uniforms.uPh.value = ph;
+
+  // screen positions of the processors, for the shimmer
+  const base = Math.floor(cx / P);
+  for (let j = 0; j < NHOT; j++) {
+    const i = j + I0;
+    tmp.set(i * P, 0.75, 0).project(camera);
+    const d = cp.distanceTo(new V3(i * P, 0.75, 0));
+    const ok = tmp.z < 1 && Math.abs(tmp.x) < 1.6 && Math.abs(tmp.y) < 1.6;
+    hot[j].set(tmp.x * 0.5 + 0.5, tmp.y * 0.5 + 0.5, ok ? 1.30 / d : 0);
+  }
+
+  renderer.setRenderTarget(rtScene); renderer.render(scene, camera);
+  quad.material = matDown; renderer.setRenderTarget(rtA); renderer.render(quadScene, quadCam);
+  quad.material = matBlur; renderer.setRenderTarget(rtB); renderer.render(quadScene, quadCam);
+  quad.material = matSmooth; renderer.setRenderTarget(rtA); renderer.render(quadScene, quadCam);
+  quad.material = matFinal; renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
+  renderer.getContext().finish();
+};
+
+try { window.draw(0, 12); window.__ready(); } catch (e) { console.error(String(e && e.stack || e)); window.__fail(e); }
+</script>
+</body>
+</html>

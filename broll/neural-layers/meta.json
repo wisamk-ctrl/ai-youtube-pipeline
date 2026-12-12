@@ -1,0 +1,35 @@
+{
+  "slug": "neural-layers",
+  "key": "hanging glass layer planes, signals sweeping through, gold output",
+  "says": "A deep neural network passes a signal layer by layer, from many inputs to one chosen answer.",
+  "topics": [
+    "neural networks",
+    "deep learning",
+    "how AI works",
+    "model layers",
+    "inference",
+    "model explainers",
+    "AI Explained"
+  ],
+  "episodes": [
+    "2026-s1e02-what-is-an-llm",
+    "2026-s1e03-training-vs-inference"
+  ],
+  "avoid": "Lines about chips, data centres, chatbots talking, or agents taking actions; it shows a model's inner layers, not hardware or products. The camera passes close through a pane around seconds 4.5 to 6, so for a wide establishing shot cut from seconds 0 to 4 or 8.5 to 12.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d (own 3D projection, no libraries)",
+  "best_window": [
+    {
+      "from": 0,
+      "to": 4,
+      "shows": "wide: the layer planes from outside"
+    },
+    {
+      "from": 8.5,
+      "to": 12,
+      "shows": "wide again, after the pass through a pane"
+    }
+  ]
+}

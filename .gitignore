@@ -11,3 +11,7 @@ assets/*.mov
 
 # local agent worktrees
 .claude/worktrees/
+
+# B-roll library: rendered masters (they live on the broll-v1 / broll-v2 releases) and data a clip builds
+broll/out/
+broll/gulf-network-globe/land.js

@@ -1,0 +1,645 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1E0A47;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// Prompt injection: pages on a conveyor, a gold scanner reveals hidden lines, they lift off as a dark
+// tendril, a gold inspection gate snips most of them, one slips around the gate and reaches the core's controls.
+// Everything is a pure function of t (seconds), period 12 s.
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const bgc = document.createElement('canvas'); bgc.width = W; bgc.height = H; const bctx = bgc.getContext('2d');
+let g = ctx; // current target context
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
+const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+
+// ---- palette
+const C = {
+  deep: hex('#1E0A47'), royal: hex('#2C0F66'), white: hex('#FFFFFF'), lilac: hex('#E4DCF7'), lilac2: hex('#B9A9DD'),
+  gold: hex('#D9B13B'), goldHi: hex('#F3E2A0'), goldLo: hex('#B8892B'),
+  fog: [27, 9, 66], ink: [12, 4, 36], paper: [236, 230, 250], inkN: [104, 88, 168], inkH: [66, 50, 134],
+  belt: [43, 25, 108], beltSide: [30, 14, 80], rail: [84, 66, 170], metal: [40, 22, 100], metalLit: [70, 52, 150], metalTop: [92, 74, 176],
+};
+
+// ---- world layout
+const V = 2, SP = 3, PER = SP / V;           // belt speed (units/s), page spacing, seconds per page
+const XS = -4.2, XG = 1.5;                    // scanner plane, gate plane
+const YB = 0.9, YP = 0.935;                   // belt top, page top
+const BZ = 1.75;                              // belt half width
+const HU = 1.0, HW = 1.3;                     // page half sizes (along belt, across belt)
+const CORE = [5.85, 2.75, 0], CR = 2.3;
+const PL = { x0: 4.3, x1: 7.25, z: 1.86, y: 1.25 };   // intake plinth under the core
+const RING_Y = 2.9, RIN = 2.74, ROUT = 3.26, RMID = 3.0;
+const TD = 6.7, TREL = 7.5, TC = 8.1, TCS = 8.1;        // per-page local times: ink starts to lift, tail lets go, gate snips
+const TSL_END = 9.6, TSL_TOUCH = 8.9, TSL_FADE = 10.9;
+const INJ = { 0: { slip: true }, 3: { g: [XG, 2.1, 0.2], b: [0.7, 2.75, -0.2] }, 6: { g: [XG, 2.5, -0.6], b: [0.7, 2.5, 0.25] } };
+
+// ---- camera
+let cam = null;
+function setCam(t) {
+  const a = TAU * t / 12;
+  const tgt = [2.95, 0.85, 0.1];
+  const az = (31 + 3.2 * Math.sin(a)) * Math.PI / 180, el = (30.5 + 0.9 * Math.cos(a)) * Math.PI / 180, R = 17.0 - 0.45 * Math.cos(a);
+  const pos = [tgt[0] + R * Math.sin(az) * Math.cos(el), tgt[1] + R * Math.sin(el), tgt[2] - R * Math.cos(az) * Math.cos(el)];
+  const f = norm(sub(tgt, pos)), r = norm(cross([0, 1, 0], f)), u = cross(f, r);
+  cam = { pos, f, r, u, F: (W / 2) / Math.tan(24.5 * Math.PI / 180) };
+}
+function P(p) {
+  const v = sub(p, cam.pos); const cz = Math.max(0.5, dot(v, cam.f));
+  const sc = cam.F / cz;
+  return [W / 2 + dot(v, cam.r) * sc, H / 2 + 26 - dot(v, cam.u) * sc, sc, cz];
+}
+const fogAmt = cz => clamp((cz - 19) / 38) * 0.9;
+const fogc = (c, cz) => mix(c, C.fog, fogAmt(cz));
+
+function poly(pts, fill, stroke, lw) {
+  g.beginPath();
+  for (let i = 0; i < pts.length; i++) { const q = P(pts[i]); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }
+  g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); if (!stroke) { g.strokeStyle = fill; g.lineWidth = 0.7; g.stroke(); } }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); }
+}
+function line3(a, b, col, lw) { const A = P(a), B = P(b); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); }
+function box(x0, x1, y0, y1, z0, z1, cTop, cFront, cSide) {
+  const cz = P([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])[3];
+  const f = c => css(fogc(c, cz));
+  if (cam.pos[0] > x1) poly([[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], f(cSide));
+  else if (cam.pos[0] < x0) poly([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], f(cSide));
+  poly([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], f(cFront));
+  poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], f(cTop));
+  if (cz < 40 && (y1 - y0 > 0.5 || z1 - z0 > 1)) {
+    const hl = css(fogc([190, 176, 240], cz), 0.55), xs = cam.pos[0] > x1 ? x1 : x0;
+    line3([xs, y0, z0], [xs, y1, z0], hl, 1.1); line3([x0, y1, z0], [x1, y1, z0], hl, 1.1); line3([xs, y1, z0], [xs, y1, z1], css(fogc([190, 176, 240], cz), 0.4), 1);
+    // ground the tall pieces: darker toward the floor
+    if (y0 === 0 && y1 > 2) { const a = P([xs, y1, z0]), b = P([xs, 0, z0]); const gr = g.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, 'rgba(10,3,36,0)'); gr.addColorStop(1, 'rgba(10,3,36,0.5)');
+      poly([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], gr, 'rgba(0,0,0,0)', 0.01); if (cam.pos[0] > x1) poly([[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], gr, 'rgba(0,0,0,0)', 0.01); }
+  }
+}
+
+// ---- pages
+const pageCache = {};
+function getPage(id) {
+  if (pageCache[id]) return pageCache[id];
+  const r = rng(4201 + id * 977);
+  const inj = INJ[id];
+  const pg = { id, inj, yaw: (r() - 0.5) * 0.09, dz: (r() - 0.5) * 0.22, tint: (r() - 0.5) * 6, rows: [], hidden: [], fig: null };
+  const flip = r() < 0.45 ? -1 : 1;           // some pages are set from the other margin: no reading direction implied
+  const NR = 15, wOf = i => 1.06 - i * 0.151;
+  let blanks = new Set([1]);
+  if (inj) { [7, 8, 9, 10].forEach(i => blanks.add(i)); }
+  else { blanks.add(5 + Math.floor(r() * 3)); blanks.add(10 + Math.floor(r() * 3)); }
+  const figRows = (!inj && r() < 0.5) ? [9, 10, 11, 12, 13] : null;
+  if (figRows) { blanks.delete(10); blanks.delete(11); blanks.delete(12); }
+  for (let i = 0; i < NR; i++) {
+    if (blanks.has(i)) continue;
+    const lastOfPara = blanks.has(i + 1) || i === NR - 1;
+    let u = -0.78, end = i === 0 ? -0.78 + 0.55 + r() * 0.45 : 0.78 - (lastOfPara ? 0.25 + r() * 0.6 : r() * 0.07);
+    if (figRows && figRows.includes(i)) end = Math.min(end, -0.02);
+    const segs = [];
+    while (u < end - 0.05) { const l = Math.min(end - u, i === 0 ? 0.2 + r() * 0.25 : 0.07 + r() * 0.2); segs.push(flip > 0 ? [u, u + l] : [-(u + l), -u]); u += l + 0.05; }
+    pg.rows.push({ w: wOf(i), segs, heavy: i === 0 });
+  }
+  if (figRows) { const u0 = 0.08, u1 = 0.78; pg.fig = flip > 0 ? [u0, u1, wOf(13) - 0.04, wOf(9) + 0.04] : [-u1, -u0, wOf(13) - 0.04, wOf(9) + 0.04]; }
+  if (inj) for (const i of [7, 8, 9, 10]) {
+    let u = 0.76; const start = -0.78 + (i === 10 ? 0.5 + r() * 0.3 : r() * 0.05); const segs = [];
+    while (u > start + 0.05) { const l = Math.min(u - start, 0.08 + r() * 0.2); segs.push([u - l, u]); u -= l + 0.05; }
+    pg.hidden.push({ w: wOf(i), segs });
+  }
+  return pageCache[id] = pg;
+}
+const pageX = tau => XS + V * (tau - 6);
+function pageL(pg, px, u, w, y) { const c = Math.cos(pg.yaw), s = Math.sin(pg.yaw); return [px + u * c - w * s, y === undefined ? YP : y, pg.dz + u * s + w * c]; }
+
+function segPath(pg, px, u0, u1, w, h) {
+  const a = P(pageL(pg, px, u0, w - h)), b = P(pageL(pg, px, u1, w - h)), c = P(pageL(pg, px, u1, w + h)), d = P(pageL(pg, px, u0, w + h));
+  g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath();
+}
+function drawPage(pg, px, tau) {
+  const alpha = 1; if (px - HU > PL.x0 + 0.1) return;
+  const cz = P([px, YP, pg.dz])[3];
+  const corners = [pageL(pg, px, -HU, -HW), pageL(pg, px, HU, -HW), pageL(pg, px, HU, HW), pageL(pg, px, -HU, HW)];
+  g.globalAlpha = alpha;
+  // soft contact shadow on the belt
+  g.save();
+  g.shadowColor = 'rgba(8,2,30,0.55)'; g.shadowBlur = 14 * (20 / cz); g.shadowOffsetX = -5 * (20 / cz); g.shadowOffsetY = 7 * (20 / cz);
+  const paper = fogc([C.paper[0] + pg.tint, C.paper[1] + pg.tint, C.paper[2]], cz);
+  poly(corners, css(paper));
+  g.restore(); g.globalAlpha = alpha;
+  // paper shading: a faint cool gradient across the sheet
+  { const a = P(corners[3]), b = P(corners[1]); const gr = g.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, 'rgba(255,255,255,0.20)'); gr.addColorStop(1, 'rgba(120,96,200,0.16)');
+    poly(corners, gr, 'rgba(0,0,0,0)', 0.01); }
+  // paper thickness on the two camera-facing edges
+  const A = P(corners[0]), B = P(corners[1]), Cc = P(corners[2]);
+  g.strokeStyle = css(fogc([150, 132, 205], cz)); g.lineWidth = Math.max(1, 0.022 * A[2]); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(A[0], A[1] + 1); g.lineTo(B[0], B[1] + 1); g.lineTo(Cc[0], Cc[1] + 1); g.stroke();
+  // figure block
+  if (pg.fig) {
+    const [u0, u1, w0, w1] = pg.fig;
+    poly([pageL(pg, px, u0, w0), pageL(pg, px, u1, w0), pageL(pg, px, u1, w1), pageL(pg, px, u0, w1)], css(fogc([205, 194, 238], cz)));
+    const bars = 5; g.beginPath();
+    for (let i = 0; i < bars; i++) { const ua = lerp(u0 + 0.06, u1 - 0.06, i / bars), ub = ua + (u1 - u0 - 0.12) / bars * 0.62, hh = (0.25 + 0.7 * hash(pg.id * 9 + i)) * (w1 - w0 - 0.12);
+      const a = P(pageL(pg, px, ua, w0 + 0.06)), b = P(pageL(pg, px, ub, w0 + 0.06)), c = P(pageL(pg, px, ub, w0 + 0.06 + hh)), d = P(pageL(pg, px, ua, w0 + 0.06 + hh));
+      g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); }
+    g.fillStyle = css(fogc([128, 110, 190], cz)); g.fill();
+  }
+  // ordinary glyph rows
+  g.beginPath();
+  for (const row of pg.rows) if (!row.heavy) for (const s of row.segs) segPath(pg, px, s[0], s[1], row.w, 0.034);
+  g.fillStyle = css(fogc(C.inkN, cz)); g.fill();
+  g.beginPath();
+  for (const row of pg.rows) if (row.heavy) for (const s of row.segs) segPath(pg, px, s[0], s[1], row.w, 0.052);
+  g.fillStyle = css(fogc(C.inkH, cz)); g.fill();
+  // hidden rows
+  if (pg.inj) {
+    const us = XS - px;                                          // scan line in page coordinates
+    const dp = smooth((tau - TD) / (TREL - 0.12 - TD));
+    const ua = lerp(-0.8, 0.77, dp);                             // ink drains toward the leading end
+    const gone = tau >= TREL - 0.12;
+    // 1) near-invisible ink, not yet scanned
+    g.beginPath();
+    for (const row of pg.hidden) for (const s of row.segs) { const a = s[0], b = Math.min(s[1], us); if (b > a) segPath(pg, px, a, b, row.w, 0.034); }
+    g.fillStyle = css(fogc([250, 248, 255], cz)); g.fill();
+    if (!gone) {
+      // 2) revealed, dark
+      g.beginPath();
+      for (const row of pg.hidden) for (const s of row.segs) { const a = Math.max(s[0], us, ua), b = s[1]; if (b > a) segPath(pg, px, a, b, row.w, 0.04); }
+      g.fillStyle = css(fogc(C.ink, cz)); g.fill();
+      // 3) fresh from the light: a gold edge that cools to ink
+      const bands = [[0, 0.07, C.goldHi, 1], [0.07, 0.17, C.gold, 0.95], [0.17, 0.32, mix(C.gold, C.ink, 0.55), 0.9]];
+      for (const bd of bands) {
+        g.beginPath();
+        for (const row of pg.hidden) for (const s of row.segs) { const a = Math.max(s[0], us + bd[0]), b = Math.min(s[1], us + bd[1]); if (b > a) segPath(pg, px, a, b, row.w, 0.04); }
+        g.fillStyle = css(bd[2], bd[3]); g.fill();
+      }
+    }
+  }
+  g.globalAlpha = 1;
+}
+
+// ---- curves
+function cr(p0, p1, p2, p3, u) {
+  const o = [0, 0, 0], u2 = u * u, u3 = u2 * u;
+  for (let k = 0; k < 3; k++) o[k] = 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * u + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * u3);
+  return o;
+}
+function crPath(wp, per) {
+  per = per || 14; const pts = [], n = wp.length;
+  for (let i = 0; i < n - 1; i++) { const p0 = wp[Math.max(0, i - 1)], p1 = wp[i], p2 = wp[i + 1], p3 = wp[Math.min(n - 1, i + 2)]; for (let j = 0; j < per; j++) pts.push(cr(p0, p1, p2, p3, j / per)); }
+  pts.push(wp[n - 1]);
+  const S = [0]; for (let i = 1; i < pts.length; i++) S.push(S[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]));
+  return { pts, S, len: S[S.length - 1], per };
+}
+function at(path, s) {
+  const S = path.S; s = clamp(s, 0, path.len); let lo = 0, hi = S.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= s) lo = m; else hi = m; }
+  const d = S[hi] - S[lo]; return lerp3(path.pts[lo], path.pts[hi], d > 0 ? (s - S[lo]) / d : 0);
+}
+function wormSamples(path, s0, s1, tau, amp, env, ph) {
+  const out = [], n = Math.max(2, Math.ceil((s1 - s0) / 0.045));
+  for (let i = 0; i <= n; i++) {
+    const s = s0 + (s1 - s0) * i / n, p = at(path, s), e = env(s) * amp;
+    out.push({ s, p: [p[0], p[1] + e * Math.sin(2.5 * s - 4.6 * tau + ph), p[2] + e * 0.85 * Math.cos(2.0 * s - 3.9 * tau + ph * 1.7)] });
+  }
+  return out;
+}
+function shadowY(p) { return (Math.abs(p[2]) < BZ && p[0] < PL.x0) ? YB + 0.004 : 0.004; }
+function drawWormShadow(sm, wfn) {
+  g.save(); g.filter = 'blur(3px)'; g.strokeStyle = 'rgba(6,1,24,0.34)'; g.lineCap = 'round'; g.lineJoin = 'round';
+  let prev = null, prevY = null;
+  g.beginPath();
+  for (const q of sm) { const y = shadowY(q.p); const a = P([q.p[0] + (q.p[1] - y) * 0.16, y, q.p[2] + (q.p[1] - y) * 0.26]);
+    if (prev === null || y !== prevY) g.moveTo(a[0], a[1]); else g.lineTo(a[0], a[1]); prev = a; prevY = y; g.lineWidth = Math.max(1.5, wfn(q.s) * a[2] * 1.3); }
+  g.stroke(); g.restore();
+}
+function drawWorm(sm, wfn, alpha) {
+  if (sm.length < 2) return;
+  const scr = sm.map(q => P(q.p)); const L = [], Rr = [];
+  for (let i = 0; i < scr.length; i++) {
+    const a = scr[Math.max(0, i - 1)], b = scr[Math.min(scr.length - 1, i + 1)]; let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    const hw = Math.max(0.35, 0.5 * wfn(sm[i].s) * scr[i][2]);
+    L.push([scr[i][0] - ty * hw, scr[i][1] + tx * hw]); Rr.push([scr[i][0] + ty * hw, scr[i][1] - tx * hw]);
+  }
+  g.globalAlpha = alpha;
+  g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (let i = 1; i < L.length; i++) g.lineTo(L[i][0], L[i][1]); for (let i = Rr.length - 1; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath();
+  g.fillStyle = css(C.ink); g.fill();
+  g.strokeStyle = 'rgba(150,130,225,0.42)'; g.lineWidth = 1.1; g.lineJoin = 'round';     // cool rim so it reads on dark ground
+  g.beginPath(); const up = L[0][1] + Rr[0][1] < 0 ? L : null;
+  // pick the upper edge per point
+  for (let i = 0; i < L.length; i++) { const q = L[i][1] < Rr[i][1] ? L[i] : Rr[i]; if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }
+  g.stroke();
+  g.globalAlpha = 1;
+}
+function drawBeads(sm, wfn, qfn, seed, goldSpark) {
+  for (let i = 0; i < sm.length; i++) {
+    const s = sm[i].s, q = qfn(s); if (q >= 1) continue;
+    const h1 = hash(seed + i * 1.37), h2 = hash(seed + i * 2.91 + 5);
+    const rr = clamp(1 - q * (1 + h1 * 1.6));
+    if (rr <= 0.01) continue;
+    const p = [sm[i].p[0] + q * q * (h2 - 0.3) * 0.25, sm[i].p[1] + q * q * (0.25 + 0.6 * h1), sm[i].p[2] + q * q * (h1 - 0.5) * 0.3];
+    const a = P(p), rad = Math.max(0.4, 0.5 * wfn(s) * a[2] * rr);
+    g.beginPath(); g.arc(a[0], a[1], rad, 0, TAU); g.fillStyle = css(C.ink, 0.25 + 0.75 * rr); g.fill();
+  }
+}
+
+// one injected page's tendril, in the page's own time
+function tendrilInfo(pg, tau) {
+  const inj = pg.inj; const tr = Math.min(tau, TREL);
+  const mid = pg.hidden[1], root = pageL(pg, pageX(tr), 0.76, mid.w, YP + 0.02);
+  let wp, path;
+  if (inj.slip) {
+    wp = [root, add(root, [0.3, 0.6, -0.1]), add(root, [0.65, 1.15, -0.75]), [0.75, 1.9, -2.1], [XG, 1.72, -2.98], [2.8, 2.45, -2.98]];
+    for (let a = 225; a <= 257.01; a += 4) { const r = a * Math.PI / 180; wp.push([CORE[0] + RMID * Math.cos(r), RING_Y + 0.07, CORE[2] + RMID * Math.sin(r)]); }
+    path = crPath(wp);
+    const sK = path.S[6 * path.per];
+    const e = p => { p = clamp(p); return 0.5 * p + 0.5 * smooth(p); };
+    const sh = t => path.len * e((t - TD) / (TSL_END - TD));
+    const shNow = sh(tau), shRel = sh(TREL);
+    let Lh = lerp(shRel, 5.2, smooth((tau - TREL) / 1.4)); Lh = lerp(Lh, 1.62, smooth((tau - 9.0) / 0.9));
+    const st = tau < TREL ? 0 : Math.max(0, shNow - Lh);
+    return { path, sh: shNow, st, sK, slip: true, thick: Math.min(1.35, Math.sqrt(4.2 / Math.min(4.2, Lh))) };
+  }
+  wp = [root, add(root, [0.3, 0.55, 0]), [-0.2, 2.3, inj.b[2] * 0.5], inj.b, inj.g, [inj.g[0] + 0.9, inj.g[1] - 0.25, inj.g[2] - 0.1]];
+  path = crPath(wp);
+  let sg = path.len; for (let i = 1; i < path.pts.length; i++) if (path.pts[i][0] >= XG) { const a = path.pts[i - 1], b = path.pts[i]; sg = lerp(path.S[i - 1], path.S[i], (XG - a[0]) / (b[0] - a[0])); break; }
+  const sEnd = sg + 0.42;
+  const e = p => { p = clamp(p); return 0.4 * p + 0.6 * smooth(p); };
+  const sh = t => sEnd * e((t - TD) / (TC - TD));
+  const shNow = sh(Math.min(tau, TC)), shRel = sh(TREL);
+  const tt = Math.min(tau, TC);
+  const st = tt < TREL ? 0 : Math.max(0, shNow - lerp(shRel, 3.1, smooth((tt - TREL) / 1.0)));
+  return { path, sh: shNow, st, sg, sEnd, slip: false, thick: 1 };
+}
+const W0 = 0.115;
+function drawTendril(pg, tau) {
+  if (tau < TD || tau > 12.2) return;
+  const info = tendrilInfo(pg, tau), ph = pg.id * 1.9;
+  const { path, sh, st } = info;
+  const wfn = s => W0 * info.thick * (0.16 + 0.84 * Math.pow(smooth((sh - s) / 0.55), 0.8)) * (0.4 + 0.6 * smooth((s - st) / 1.3 + (tau < TREL ? 0.35 : 0)));
+  // side strands from the two neighbouring rows, while the ink is still feeding
+  const kS = smooth((tau - TD) / 0.3) * (1 - smooth((tau - (TREL - 0.3)) / 0.35));
+  if (kS > 0.01 && sh > 0.6) {
+    const px = pageX(tau);
+    for (const j of [0, 2, 3]) {
+      const a = pageL(pg, px, 0.76, pg.hidden[j].w, YP + 0.02), b = at(path, Math.min(sh * 0.8, 0.62));
+      const c = add(lerp3(a, b, 0.4), [0.12, 0.16, 0]);
+      const sm = []; for (let i = 0; i <= 14; i++) { const u = i / 14, v = 1 - u; sm.push({ s: u, p: [v * v * a[0] + 2 * u * v * c[0] + u * u * b[0], v * v * a[1] + 2 * u * v * c[1] + u * u * b[1], v * v * a[2] + 2 * u * v * c[2] + u * u * b[2]] }); }
+      drawWorm(sm, s => 0.06 * kS * (0.75 + 0.25 * s), 1);
+    }
+  }
+  if (info.slip) {
+    const env = s => smooth(s / 1.0) * (1 - smooth((s - (info.sK - 1.5)) / 1.2));
+    const sm = wormSamples(path, st, sh, tau, 0.075, env, ph);
+    if (tau < TSL_FADE) { drawWormShadow(sm, wfn); drawWorm(sm, wfn, 1); }
+    else { const q0 = (tau - TSL_FADE) / 0.85; drawBeads(sm, wfn, s => clamp(q0 * 1.5 - 0.5 * (s - st) / Math.max(0.1, sh - st)), 77, false); }
+    return;
+  }
+  const env = s => smooth(s / 1.0);
+  if (tau < TC) {
+    const sm = wormSamples(path, st, sh, tau, 0.10, env, ph);
+    drawWormShadow(sm, wfn); drawWorm(sm, wfn, 1);
+  } else {
+    const dt = tau - TC, damp = 1 / (1 + dt * 3);
+    const body = wormSamples(path, st, info.sg, TC + dt * damp, 0.10, env, ph);
+    const Lb = Math.max(0.1, info.sg - st);
+    drawBeads(body, wfn, s => clamp((dt - 0.55 * (info.sg - s) / Lb) / 0.5), pg.id * 31 + 3);
+    const head = wormSamples(path, info.sg + 0.02, info.sEnd, TC, 0.10, env, ph).map(q => ({ s: q.s, p: [q.p[0] + dt * 0.35, q.p[1], q.p[2]] }));
+    drawBeads(head, s => Math.max(wfn(s), 0.05), s => clamp(dt / 0.5), pg.id * 17 + 9);
+  }
+}
+// the gate's response: a gold iris closing on the crossing point
+function drawIris(cy, cz0, tauRel, miss) {
+  // tauRel = tau - TC
+  const k = smooth((tauRel + 0.62) / 0.3) * (1 - smooth((tauRel - 0.1) / 0.6));
+  if (k <= 0.01) return;
+  const rad = lerp(0.62, 0.035, Math.pow(smooth((tauRel + 0.55) / 0.55), 1.4));
+  const n = 40; g.beginPath();
+  for (let i = 0; i <= n; i++) { const a = i / n * TAU, q = P([XG, cy + rad * Math.sin(a), cz0 + rad * Math.cos(a)]); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }
+  g.strokeStyle = css(C.goldHi, 0.9 * k); g.lineWidth = 2.2; g.stroke();
+  if (tauRel > -0.05) { const c = P([XG, cy, cz0]), f = 1 - smooth(tauRel / 0.6);
+    const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], 22); gr.addColorStop(0, css(C.goldHi, 0.75 * f)); gr.addColorStop(0.35, css(C.gold, 0.35 * f)); gr.addColorStop(1, css(C.gold, 0));
+    g.fillStyle = gr; g.beginPath(); g.arc(c[0], c[1], 22, 0, TAU); g.fill();
+    if (!miss) for (let i = 0; i < 7; i++) { const a = hash(i * 3.3 + cy) * TAU, d = (0.12 + 0.5 * hash(i * 7.1)) * smooth(tauRel / 0.7), q = P([XG + 0.02, cy + d * Math.sin(a) + 0.1 * tauRel, cz0 + d * Math.cos(a)]);
+      g.beginPath(); g.arc(q[0], q[1], 1.6, 0, TAU); g.fillStyle = css(C.goldHi, 0.8 * f); g.fill(); }
+  }
+}
+
+// ---- set pieces
+function drawFloor(t) {
+  const c0 = P([3.2, 0, -0.5]);
+  const gr = ctx.createRadialGradient(c0[0], c0[1] + 40, 60, c0[0], c0[1] + 40, 1250);
+  gr.addColorStop(0, '#412597'); gr.addColorStop(0.3, '#34198A'); gr.addColorStop(0.62, '#27105F'); gr.addColorStop(1, '#170738');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  // long floor seams parallel to the line, wide tiles across
+  ctx.lineCap = 'butt';
+  for (let z = -12; z <= 40; z += 3) { if (Math.abs(z) < 2.5) continue; const a = P([-46, 0, z]), b = P([30, 0, z]); const al = 0.085 * (1 - fogAmt(P([0, 0, z])[3]));
+    const lg = ctx.createLinearGradient(a[0], a[1], b[0], b[1]); lg.addColorStop(0, 'rgba(185,169,221,0)'); lg.addColorStop(0.45, `rgba(185,169,221,${al})`); lg.addColorStop(1, `rgba(185,169,221,${al * 0.6})`);
+    ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  for (let x = -42; x <= 24; x += 6) { const a = P([x, 0, -12]), b = P([x, 0, 40]); const al = 0.05 * (1 - fogAmt(P([x, 0, 0])[3]));
+    ctx.strokeStyle = `rgba(185,169,221,${al})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+}
+function laneSimple(zc, t, phase, noShadow) {
+  // a distant parallel line: belt, pages, a pale frame
+  const cz = P([0, YB, zc])[3], f = c => css(fogc(c, cz));
+  if (!noShadow) poly([[-60, 0.004, zc - 1.2], [40, 0.004, zc - 1.2], [40, 0.004, zc + 3.4], [-60, 0.004, zc + 3.4]], 'rgba(8,2,30,0.35)');
+  poly([[-60, YB - 0.25, -BZ + zc], [40, YB - 0.25, -BZ + zc], [40, YB, -BZ + zc], [-60, YB, -BZ + zc]], f(C.beltSide));
+  poly([[-60, YB, -BZ + zc], [40, YB, -BZ + zc], [40, YB, BZ + zc], [-60, YB, BZ + zc]], f(C.belt));
+  line3([-60, YB, -BZ + zc], [40, YB, -BZ + zc], f(C.rail), 2);
+  for (let n = -22; n <= 22; n++) {
+    const adv = (V * t + phase) / SP, kk = Math.floor(adv), px = n * SP + (adv - kk) * SP;
+    const id = (((n - kk) * 5 + 3) % 8 + 8) % 8, pg = getPage(id);
+    const y = YP, z = zc + pg.dz;
+    poly([[px - HU, y, z - HW], [px + HU, y, z - HW], [px + HU, y, z + HW], [px - HU, y, z + HW]], f([214, 205, 240]));
+    g.beginPath(); for (const row of pg.rows) { const a = P([px - 0.78, y, z + row.w]), b = P([px + (row.heavy ? -0.1 : 0.7), y, z + row.w]); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); }
+    g.strokeStyle = f([120, 104, 180]); g.lineWidth = Math.max(0.8, 0.06 * P([px, y, z])[2]); g.stroke();
+  }
+}
+function drawBeltShadow() {
+  ctx.save(); ctx.filter = 'blur(16px)';
+  poly([[-40, 0.004, -1.2], [8.0, 0.004, -1.6], [8.6, 0.004, 3.9], [-40, 0.004, 3.3]], 'rgba(8,2,30,0.5)');
+  ctx.restore();
+  // post shadows
+  ctx.save(); ctx.filter = 'blur(7px)';
+  for (const [x, z, l] of [[XS, -2.03, 2.6], [XG, -2.15, 3.2]]) poly([[x - 0.12, 0.004, z], [x + 0.12, 0.004, z], [x + 0.12 + l * 0.35, 0.004, z + l], [x - 0.12 + l * 0.35, 0.004, z + l]], 'rgba(8,2,30,0.35)');
+  ctx.restore();
+}
+function drawBelt(t) {
+  const X0 = -44, X1 = PL.x0 + 0.05;
+  // legs (far then near)
+  for (const zs of [1, -1]) for (let x = -40.5; x <= 3.6; x += 4) box(x - 0.09, x + 0.09, 0, YB - 0.24, zs * 1.62 - 0.09, zs * 1.62 + 0.09, C.metal, C.metal, C.metalLit);
+  // body
+  const cFront = (x) => css(fogc(C.beltSide, P([x, YB, -BZ])[3]));
+  for (let x = X0; x < X1; x += 4) {            // in slabs so fog can vary along its length
+    const x1 = Math.min(X1, x + 4), czs = P([(x + x1) / 2, YB, 0])[3], f = c => css(fogc(c, czs));
+    poly([[x, YB - 0.24, -BZ], [x1, YB - 0.24, -BZ], [x1, YB, -BZ], [x, YB, -BZ]], f(C.beltSide));
+    poly([[x, YB, -BZ], [x1, YB, -BZ], [x1, YB, BZ], [x, YB, BZ]], f(C.rail));
+    poly([[x, YB + 0.002, -BZ + 0.14], [x1, YB + 0.002, -BZ + 0.14], [x1, YB + 0.002, BZ - 0.14], [x, YB + 0.002, BZ - 0.14]], f(C.belt));
+    line3([x, YB, -BZ], [x1, YB, -BZ], css(fogc([150, 132, 215], czs), 0.9), 1.4);
+    line3([x, YB - 0.24, -BZ], [x1, YB - 0.24, -BZ], css(fogc([16, 6, 50], czs), 0.9), 1.2);
+  }
+  // soft sheen down the middle of the belt
+  { const a = P([0, YB, -BZ]), b = P([0, YB, BZ]); const gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+    gr.addColorStop(0, 'rgba(120,100,220,0.0)'); gr.addColorStop(0.45, 'rgba(120,100,220,0.16)'); gr.addColorStop(1, 'rgba(10,2,40,0.25)');
+    poly([[-20, YB + 0.003, -BZ + 0.14], [X1, YB + 0.003, -BZ + 0.14], [X1, YB + 0.003, BZ - 0.14], [-20, YB + 0.003, BZ - 0.14]], gr, 'rgba(0,0,0,0)', 0.01); }
+  // travelling seams: 0.75 apart, 32 whole steps per loop
+  const off = (V * t) % 0.75;
+  for (let x = -30 + off; x < X1; x += 0.75) { const cz = P([x, YB, 0])[3]; line3([x, YB + 0.004, -BZ + 0.16], [x, YB + 0.004, BZ - 0.16], css(fogc([24, 10, 70], cz), 0.75), Math.max(0.8, 0.02 * (cam.F / cz))); }
+  // side rollers peeking under the rail
+  for (let x = -29.5; x < X1 - 0.5; x += 1) { const q = P([x, YB - 0.13, -BZ - 0.001]); const cz = q[3]; ctx.beginPath(); ctx.arc(q[0], q[1], 0.045 * q[2], 0, TAU); ctx.fillStyle = css(fogc([70, 52, 150], cz)); ctx.fill();
+    const an = TAU * 19 * t / 12 + x; ctx.beginPath(); ctx.arc(q[0] + Math.cos(an) * 0.022 * q[2], q[1] + Math.sin(an) * 0.022 * q[2], 0.012 * q[2], 0, TAU); ctx.fillStyle = css(fogc([170, 155, 230], cz)); ctx.fill(); }
+}
+function arch(x, zi, zo, yTop, th, bar, far) {
+  // far = draw only the far post; otherwise near post + lintel
+  const x0 = x - th / 2, x1 = x + th / 2;
+  if (far) { box(x0, x1, 0, yTop, zi, zo, C.metalTop, C.metal, C.metalLit); return; }
+  box(x0, x1, yTop - bar, yTop, -zo, zo, C.metalTop, C.metal, C.metalLit);
+  box(x0, x1, 0, yTop - bar, -zo, -zi, C.metalTop, C.metal, C.metalLit);
+}
+function drawScannerLight(t) {
+  // glow on the belt and on whatever page is under it
+  const y = YP + 0.006;
+  const a = P([XS - 0.75, y, 0]), b = P([XS + 0.75, y, 0]);
+  const gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+  gr.addColorStop(0, css(C.gold, 0)); gr.addColorStop(0.42, css(C.gold, 0.20)); gr.addColorStop(0.5, css(C.goldHi, 0.5)); gr.addColorStop(0.58, css(C.gold, 0.20)); gr.addColorStop(1, css(C.gold, 0));
+  poly([[XS - 0.75, y, -BZ + 0.14], [XS + 0.75, y, -BZ + 0.14], [XS + 0.75, y, BZ - 0.14], [XS - 0.75, y, BZ - 0.14]], gr, 'rgba(0,0,0,0)', 0.01);
+  line3([XS, y, -BZ + 0.1], [XS, y, BZ - 0.1], css(C.goldHi, 0.95), 2.4);
+}
+function drawScannerCurtain(t) {
+  const yT = 3.0, yB2 = YP + 0.01, z = 1.62;
+  const a = P([XS, yT, 0]), b = P([XS, yB2, 0]);
+  const gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+  gr.addColorStop(0, css(C.goldHi, 0.30)); gr.addColorStop(0.25, css(C.gold, 0.13)); gr.addColorStop(1, css(C.gold, 0.05));
+  poly([[XS, yT, -z], [XS, yT, z], [XS, yB2, z + 0.05], [XS, yB2, -z - 0.05]], gr, 'rgba(0,0,0,0)', 0.01);
+  // the lamp strip under the bar
+  line3([XS, yT, -z], [XS, yT, z], css(C.goldHi, 1), 3.2);
+  line3([XS, yT + 0.02, -z], [XS, yT + 0.02, z], css(C.goldLo, 0.9), 1.2);
+  // dust in the light
+  for (let i = 0; i < 46; i++) {
+    const n = 1 + (i % 2), ph = hash(i * 3.1), u = (t / 12 * n + ph) % 1;
+    const p = [XS + (hash(i * 5.7) - 0.5) * 0.16, lerp(yB2 + 0.05, yT - 0.05, u), (hash(i * 9.3) - 0.5) * 2 * z * 0.95 + 0.06 * Math.sin(TAU * (t / 12 * 2 + ph))];
+    const q = P(p), al = Math.sin(Math.PI * u) * 0.55;
+    ctx.beginPath(); ctx.arc(q[0], q[1], 0.9 + hash(i * 1.9) * 0.9, 0, TAU); ctx.fillStyle = css(C.goldHi, al); ctx.fill();
+  }
+}
+function drawGateThreads(t, hot) {
+  // a fine comb of gold threads across the opening; "hot" = [y,z,amount] brightens threads near a crossing
+  const yT = 3.55, y0 = YB + 0.01;
+  const sweep = 0.5 + 0.5 * Math.sin(TAU * t / 3 - 1.2);           // a soft inspection band, 4 passes per loop
+  const yS = lerp(y0 + 0.2, yT - 0.2, sweep);
+  for (let i = 0; i <= 26; i++) {
+    const z = -1.95 + 3.9 * i / 26;
+    const a = P([XG, yT, z]), b = P([XG, y0, z]);
+    let al = 0.12; for (const h of hot) al += 0.5 * h[2] * Math.exp(-Math.pow((z - h[1]) / 0.45, 2));
+    const gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+    const s = clamp((yT - yS) / (yT - y0), 0.08, 0.92);
+    gr.addColorStop(0, css(C.gold, al * 1.2)); gr.addColorStop(Math.max(0, s - 0.08), css(C.gold, al)); gr.addColorStop(s, css(C.goldHi, Math.min(0.9, al + 0.22))); gr.addColorStop(Math.min(1, s + 0.08), css(C.gold, al)); gr.addColorStop(1, css(C.gold, al * 0.6));
+    ctx.strokeStyle = gr; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+}
+function drawGateTrim() {
+  // gold inner edge of the frame, on the camera-facing side
+  const x = XG + 0.125, zi = 1.97, yT = 3.57;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const pts = [[x, 0.02, -zi], [x, yT, -zi], [x, yT, zi], [x, YB, zi]].map(P);
+  const gr = ctx.createLinearGradient(pts[1][0], pts[1][1], pts[0][0], pts[0][1]); gr.addColorStop(0, css(C.goldHi, 0.95)); gr.addColorStop(0.5, css(C.gold, 0.9)); gr.addColorStop(1, css(C.goldLo, 0.7));
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.strokeStyle = gr; ctx.lineWidth = 2.6; ctx.stroke();
+}
+
+// ---- the core
+const lattice = (() => {
+  const r = rng(9091), base = [];
+  for (let i = 0; i < 44; i++) { const y = -0.94 + 1.88 * (i + 0.5) / 44, th = (r() * 0.999) * TAU / 3, rad = 0.62 + 0.38 * (r() < 0.65 ? 1 : r()); base.push([y, th, rad]); }
+  const pts = []; for (let k = 0; k < 3; k++) for (const b of base) { const rr = Math.sqrt(1 - b[0] * b[0]); pts.push([rr * Math.cos(b[1] + k * TAU / 3) * b[2], b[0] * b[2], rr * Math.sin(b[1] + k * TAU / 3) * b[2]]); }
+  const links = [], seen = new Set();
+  for (let i = 0; i < pts.length; i++) { const ds = []; for (let j = 0; j < pts.length; j++) if (j !== i) ds.push([Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]), j]); ds.sort((a, b) => a[0] - b[0]);
+    for (let k = 0; k < 3; k++) if (ds[k][0] < 0.62) { const j = ds[k][1], key = Math.min(i, j) * 1000 + Math.max(i, j); if (!seen.has(key)) { seen.add(key); links.push([i, j]); } } }
+  return { pts, links };
+})();
+function drawCoreGlow() {
+  const c = P([CORE[0], 0, CORE[2] - 0.6]);
+  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1, 0.5);
+  const gr = ctx.createRadialGradient(0, 0, 20, 0, 0, 640); gr.addColorStop(0, 'rgba(190,172,240,0.30)'); gr.addColorStop(0.4, 'rgba(150,128,230,0.13)'); gr.addColorStop(1, 'rgba(150,128,230,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, 640, 0, TAU); ctx.fill(); ctx.restore();
+  // ring shadow on the floor
+  ctx.save(); ctx.filter = 'blur(18px)'; ctx.beginPath();
+  for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU, q = P([CORE[0] + 0.9 + RMID * Math.cos(a), 0.004, CORE[2] + 1.4 + RMID * Math.sin(a)]); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  ctx.strokeStyle = 'rgba(8,2,30,0.22)'; ctx.lineWidth = 30; ctx.stroke(); ctx.restore();
+}
+function drawPlinth() {
+  ctx.save(); ctx.filter = 'blur(14px)';
+  poly([[PL.x0, 0.004, -PL.z - 0.1], [PL.x1 + 0.9, 0.004, -PL.z + 0.3], [PL.x1 + 1.5, 0.004, PL.z + 1.6], [PL.x0 + 0.6, 0.004, PL.z + 1.6]], 'rgba(6,1,24,0.55)');
+  ctx.restore();
+  const { x0, x1, z, y } = PL;
+  // faces with a little gradient shading
+  let a = P([x1, y, -z]), b = P([x1, 0, z]); let gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, '#3B2596'); gr.addColorStop(1, '#22105F');
+  poly([[x1, 0, -z], [x1, 0, z], [x1, y, z], [x1, y, -z]], gr, 'rgba(0,0,0,0)', 0.01);
+  a = P([x0, y, -z]); b = P([x1, 0, -z]); gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, '#2A1570'); gr.addColorStop(1, '#1B0B50');
+  poly([[x0, 0, -z], [x1, 0, -z], [x1, y, -z], [x0, y, -z]], gr, 'rgba(0,0,0,0)', 0.01);
+  a = P([x0, y, z]); b = P([x1, y, -z]); gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]); gr.addColorStop(0, '#4A34A4'); gr.addColorStop(1, '#5E48BC');
+  poly([[x0, y, -z], [x1, y, -z], [x1, y, z], [x0, y, z]], gr, 'rgba(0,0,0,0)', 0.01);
+  // edges and a recessed light line
+  line3([x0, y, -z], [x1, y, -z], 'rgba(205,192,245,0.8)', 1.5); line3([x1, y, -z], [x1, y, z], 'rgba(205,192,245,0.6)', 1.3); line3([x1, y, -z], [x1, 0, -z], 'rgba(160,142,225,0.45)', 1.2);
+  line3([x0 + 0.25, 0.42, -z], [x1 - 0.25, 0.42, -z], 'rgba(185,169,221,0.5)', 1.6); line3([x1, 0.42, -z + 0.25], [x1, 0.42, z - 0.25], 'rgba(185,169,221,0.38)', 1.4);
+  line3([x0 + 0.25, 0.36, -z], [x1 - 0.25, 0.36, -z], 'rgba(8,2,30,0.6)', 1.6);
+  for (let i = 0; i < 9; i++) { const xx = x1 - 0.35 - i * 0.14; line3([xx, 0.62, -z], [xx, 1.02, -z], 'rgba(10,3,36,0.7)', 2.2); line3([xx + 0.03, 0.62, -z], [xx + 0.03, 1.02, -z], 'rgba(150,132,215,0.22)', 1); }
+  // cradle
+  const fr = Math.sqrt(CR * CR - (CORE[1] - y) * (CORE[1] - y));
+  for (const [r, col, lw] of [[fr + 0.16, 'rgba(14,5,46,0.55)', 7], [fr + 0.26, 'rgba(205,192,245,0.45)', 1.2]]) { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const an = i / 48 * TAU, q = P([CORE[0] + r * Math.cos(an), y + 0.003, CORE[2] + r * Math.sin(an)]); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function drawSphere(t, stain) {
+  const c = P(CORE), d = Math.hypot(CORE[0] - cam.pos[0], CORE[1] - cam.pos[1], CORE[2] - cam.pos[2]);
+  const R = CR * c[2] / Math.sqrt(1 - (CR / d) * (CR / d)) * 0.992;
+  // it sits in a cradle on the plinth top
+  const fr = Math.sqrt(CR * CR - (CORE[1] - PL.y) * (CORE[1] - PL.y));
+  ctx.save();
+  { // visible cap = disc minus what lies under the cradle circle between its two contour points
+    const dv = norm(sub(cam.pos, CORE)), h = CORE[1] - PL.y, A = fr * dv[0], B = fr * dv[2], hyp = Math.hypot(A, B);
+    const a0 = Math.atan2(B, A), da = Math.acos(clamp(h * dv[1] / hyp, -1, 1));
+    const T1 = P([CORE[0] + fr * Math.cos(a0 + da), PL.y, CORE[2] + fr * Math.sin(a0 + da)]), T2 = P([CORE[0] + fr * Math.cos(a0 - da), PL.y, CORE[2] + fr * Math.sin(a0 - da)]);
+    const Lp = T1[0] < T2[0] ? T1 : T2, Rp = T1[0] < T2[0] ? T2 : T1, k = 6;
+    const E1 = [Lp[0] + k * (Lp[0] - Rp[0]), Lp[1] + k * (Lp[1] - Rp[1])], E2 = [Rp[0] + k * (Rp[0] - Lp[0]), Rp[1] + k * (Rp[1] - Lp[1])];
+    ctx.beginPath(); ctx.moveTo(E1[0], E1[1]); ctx.lineTo(E2[0], E2[1]); ctx.lineTo(E2[0], -4000); ctx.lineTo(E1[0], -4000); ctx.closePath();   // counter-clockwise on screen
+    const el = []; for (let i = 0; i < 48; i++) { const an = i / 48 * TAU; el.push(P([CORE[0] + fr * Math.cos(an), PL.y, CORE[2] + fr * Math.sin(an)])); }
+    let ar = 0; for (let i = 0; i < 48; i++) { const q = el[i], r = el[(i + 1) % 48]; ar += q[0] * r[1] - r[0] * q[1]; }
+    if (ar > 0) el.reverse();                                    // match the orientation of the half-plane path
+    ctx.moveTo(el[0][0], el[0][1]); for (let i = 1; i < 48; i++) ctx.lineTo(el[i][0], el[i][1]); ctx.closePath();
+    ctx.clip();
+  }
+  // glass body
+  let gr = ctx.createRadialGradient(c[0] - R * 0.36, c[1] - R * 0.46, R * 0.05, c[0] - R * 0.1, c[1] - R * 0.12, R * 1.12);
+  gr.addColorStop(0, 'rgba(126,104,222,0.90)'); gr.addColorStop(0.32, 'rgba(80,54,178,0.88)'); gr.addColorStop(0.72, 'rgba(44,19,112,0.90)'); gr.addColorStop(1, 'rgba(22,7,58,0.94)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.fill();
+  // inner light
+  const pulse = 1 + 0.05 * Math.sin(TAU * t / 4), dim = 1 - 0.28 * stain;
+  gr = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], R * 0.78 * pulse);
+  gr.addColorStop(0, `rgba(240,234,255,${0.62 * dim})`); gr.addColorStop(0.22, `rgba(205,190,250,${0.36 * dim})`); gr.addColorStop(0.6, `rgba(150,128,236,${0.12 * dim})`); gr.addColorStop(1, 'rgba(150,128,236,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.fill();
+  // lattice of nodes, three-fold symmetric so a third of a turn closes the loop
+  const sp = TAU / 3 * t / 12, tilt = 0.32, cs = Math.cos(sp), sn = Math.sin(sp), ct = Math.cos(tilt), st = Math.sin(tilt);
+  const LR = CR * 0.80;
+  const world = lattice.pts.map(p => { const x = p[0] * cs + p[2] * sn, z = -p[0] * sn + p[2] * cs, y = p[1]; return [CORE[0] + (x * ct - y * st) * LR, CORE[1] + (x * st + y * ct) * LR, CORE[2] + z * LR]; });
+  const scr = world.map(P);
+  const czc = c[3];
+  for (const pass of [0, 1]) {
+    ctx.lineWidth = pass ? 1.15 : 0.9; ctx.beginPath();
+    for (const [i, j] of lattice.links) { const front = (scr[i][3] + scr[j][3]) / 2 < czc; if (front !== !!pass) continue; ctx.moveTo(scr[i][0], scr[i][1]); ctx.lineTo(scr[j][0], scr[j][1]); }
+    ctx.strokeStyle = pass ? 'rgba(214,202,250,0.46)' : 'rgba(170,150,235,0.16)'; ctx.stroke();
+    for (let i = 0; i < scr.length; i++) { const front = scr[i][3] < czc; if (front !== !!pass) continue;
+      const rad = (pass ? 0.029 : 0.02) * scr[i][2] * (0.8 + 0.5 * hash((i % 44) * 1.7));
+      ctx.beginPath(); ctx.arc(scr[i][0], scr[i][1], rad, 0, TAU); ctx.fillStyle = pass ? 'rgba(236,230,255,0.86)' : 'rgba(190,175,245,0.30)'; ctx.fill(); }
+    if (!pass) { // nucleus sits between back and front lattice
+      gr = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], R * 0.2 * pulse);
+      gr.addColorStop(0, `rgba(255,255,255,${0.95 * dim})`); gr.addColorStop(0.45, `rgba(232,224,255,${0.6 * dim})`); gr.addColorStop(1, 'rgba(200,186,250,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(c[0], c[1], R * 0.2 * pulse, 0, TAU); ctx.fill(); }
+  }
+  // glass shell: rim light and a soft window highlight
+  gr = ctx.createRadialGradient(c[0], c[1], R * 0.80, c[0], c[1], R);
+  gr.addColorStop(0, 'rgba(190,172,245,0)'); gr.addColorStop(0.8, 'rgba(190,172,245,0.10)'); gr.addColorStop(1, 'rgba(214,202,250,0.42)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.fill();
+  ctx.save(); ctx.translate(c[0] - R * 0.43, c[1] - R * 0.55); ctx.rotate(-0.72); ctx.scale(1, 0.34);
+  gr = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 0.42); gr.addColorStop(0, 'rgba(255,255,255,0.34)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, R * 0.42, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(c[0], c[1], R - 0.6, Math.PI * 0.95, Math.PI * 1.9); ctx.strokeStyle = 'rgba(228,220,247,0.5)'; ctx.lineWidth = 1.3; ctx.stroke();
+}
+const ringPt = (a, r, y) => [CORE[0] + r * Math.cos(a), y === undefined ? RING_Y : y, CORE[2] + r * Math.sin(a)];
+function knobPush(tau, j) { return smooth((tau - (TSL_TOUCH + 0.12 + 0.24 * j)) / 0.4) * (1 - smooth((tau - (TSL_FADE + 0.1 + 0.08 * j)) / 0.7)); }
+function drawRing(t, near, tau0) {
+  const ac = Math.atan2(cam.pos[2] - CORE[2], cam.pos[0] - CORE[0]);
+  const a0 = near ? ac - Math.PI / 2 : ac + Math.PI / 2, a1 = a0 + Math.PI, n = 64;
+  const czm = P(ringPt((a0 + a1) / 2, RMID))[3];
+  // underside lip then top face
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) { const q = P(ringPt(lerp(a0, a1, i / n), ROUT)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  for (let i = n; i >= 0; i--) { const q = P(ringPt(lerp(a0, a1, i / n), ROUT, RING_Y - 0.09)); ctx.lineTo(q[0], q[1]); }
+  ctx.closePath(); ctx.fillStyle = css(near ? [28, 12, 78] : [24, 10, 66]); ctx.fill();
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) { const q = P(ringPt(lerp(a0, a1, i / n), ROUT)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  for (let i = n; i >= 0; i--) { const q = P(ringPt(lerp(a0, a1, i / n), RIN)); ctx.lineTo(q[0], q[1]); }
+  ctx.closePath();
+  { const a = P(ringPt(ac + Math.PI, RMID)), b = P(ringPt(ac, RMID)); const gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+    gr.addColorStop(0, 'rgba(52,34,128,0.96)'); gr.addColorStop(0.55, 'rgba(66,46,150,0.96)'); gr.addColorStop(1, 'rgba(84,64,176,0.97)'); ctx.fillStyle = gr; ctx.fill(); }
+  for (const [r, al, lw] of [[ROUT, 0.75, 1.5], [RIN, 0.35, 1.1]]) { ctx.beginPath(); for (let i = 0; i <= n; i++) { const q = P(ringPt(lerp(a0, a1, i / n), r)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.strokeStyle = `rgba(205,192,245,${al})`; ctx.lineWidth = lw; ctx.stroke(); }
+  // sliders: a slot and a knob every 10 degrees
+  for (let k = 0; k < 36; k++) {
+    const a = k * 10 * Math.PI / 180; let da = ((a - ac) % TAU + TAU) % TAU; const isNear = da < Math.PI / 2 || da > 3 * Math.PI / 2; if (isNear !== near) continue;
+    let pos = 0.2 + 0.6 * hash(k * 4.4) + 0.1 * Math.sin(TAU * t / 12 * (1 + (k % 2)) + k);
+    let push = 0; if (k === 23 || k === 24 || k === 25) { push = knobPush(tau0, k - 23); pos = lerp(pos, 0.98, push); }
+    const r0 = RIN + 0.1, r1 = ROUT - 0.1, s0 = P(ringPt(a, r0, RING_Y + 0.004)), s1 = P(ringPt(a, r1, RING_Y + 0.004));
+    ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.strokeStyle = css(mix([20, 8, 58], C.ink, push), 0.95); ctx.lineWidth = Math.max(1.4, 0.035 * s0[2]); ctx.lineCap = 'round'; ctx.stroke();
+    const kp = P(ringPt(a, lerp(r0, r1, pos), RING_Y + 0.03)), rx = 0.07 * kp[2];
+    ctx.beginPath(); ctx.ellipse(kp[0] - 1, kp[1] + 2.2, rx, rx * 0.62, 0, 0, TAU); ctx.fillStyle = 'rgba(8,2,30,0.5)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(kp[0], kp[1], rx, rx * 0.62, 0, 0, TAU); ctx.fillStyle = css(mix([232, 224, 250], C.ink, push)); ctx.fill();
+    ctx.strokeStyle = css(mix([255, 255, 255], [150, 130, 225], push), 0.8); ctx.lineWidth = 1; ctx.stroke();
+  }
+}
+
+// ---- frame
+window.draw = function (t, T) {
+  t = ((t % 12) + 12) % 12;
+  setCam(t);
+  g = ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
+  drawFloor(t);
+  // distant lines, softened
+  g = bctx; bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, W, H);
+  laneSimple(22, t, 1.1); laneSimple(11, t, 2.3);
+  g = ctx;
+  ctx.save(); ctx.filter = 'blur(5px)'; ctx.globalAlpha = 0.72; ctx.drawImage(bgc, 0, 0); ctx.restore();
+
+  drawBeltShadow(); drawCoreGlow();
+  arch(XS, 1.9, 2.05, 3.1, 0.2, 0.16, true);
+  arch(XG, 2.0, 2.3, 3.9, 0.25, 0.33, true);
+  drawBelt(t);
+
+  // pages on the line
+  const live = [];
+  for (let n = 12; n >= -12; n--) { const tau = t - PER * n; if (tau < -6.5 || tau > 12.4) continue; const id = ((n % 8) + 8) % 8; live.push({ pg: getPage(id), tau, px: pageX(tau) }); }
+  for (const L of live) drawPage(L.pg, L.px, L.tau);
+  drawScannerLight(t);
+
+  // the gate
+  const hot = []; let slipTau = -99;
+  for (const L of live) if (L.pg.inj) {
+    if (L.pg.inj.slip) { if (L.tau >= 0 && L.tau < 12) slipTau = L.tau; hot.push([1.72, -1.8, smooth((L.tau - (TCS - 0.7)) / 0.4) * (1 - smooth((L.tau - TCS - 0.2) / 0.7))]); }
+    else hot.push([L.pg.inj.g[1], L.pg.inj.g[2], smooth((L.tau - (TC - 0.6)) / 0.4) * (1 - smooth((L.tau - TC - 0.2) / 0.7))]);
+  }
+  drawGateThreads(t, hot);
+  arch(XS, 1.9, 2.05, 3.1, 0.2, 0.16, false);
+  arch(XG, 2.0, 2.3, 3.9, 0.25, 0.33, false);
+  drawGateTrim();
+  drawScannerCurtain(t);
+
+  // tendrils that get caught, and the gate's iris
+  for (const L of live) if (L.pg.inj && !L.pg.inj.slip) { drawTendril(L.pg, L.tau); drawIris(L.pg.inj.g[1], L.pg.inj.g[2], L.tau - TC, false); }
+  for (const L of live) if (L.pg.inj && L.pg.inj.slip) drawIris(1.72, -1.66, L.tau - TCS, true);
+
+  const stain = slipTau > 0 ? smooth((slipTau - TSL_TOUCH) / 0.6) * (1 - smooth((slipTau - TSL_FADE) / 0.8)) : 0;
+  drawPlinth();
+  drawRing(t, false, slipTau);
+  drawSphere(t, stain);
+  drawRing(t, true, slipTau);
+  for (const L of live) if (L.pg.inj && L.pg.inj.slip) drawTendril(L.pg, L.tau);
+
+  g = bctx; bctx.clearRect(0, 0, W, H); laneSimple(-7.4, t, 0.7, true); g = ctx;
+  ctx.save(); ctx.filter = 'blur(12px)'; ctx.globalAlpha = 0.6; ctx.drawImage(bgc, 0, 0); ctx.restore();
+
+  // atmosphere: far haze at the top, gentle vignette
+  let gr = ctx.createLinearGradient(0, 0, 0, H * 0.42); gr.addColorStop(0, 'rgba(22,7,56,0.78)'); gr.addColorStop(1, 'rgba(22,7,56,0)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H * 0.42);
+  gr = ctx.createRadialGradient(W * 0.52, H * 0.52, H * 0.42, W * 0.52, H * 0.52, H * 1.08); gr.addColorStop(0, 'rgba(14,4,40,0)'); gr.addColorStop(1, 'rgba(14,4,40,0.62)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+};
+</script></body></html>

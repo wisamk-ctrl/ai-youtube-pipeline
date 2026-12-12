@@ -1,0 +1,30 @@
+{
+  "slug": "hallucination-bridge",
+  "key": "bridge laid plank by plank past its gold pillars",
+  "says": "A hallucination is a confident answer with nothing underneath: the walkway keeps being laid at the same smooth pace after the supporting pillars (facts) run out, and the unsupported planks are hollow outlines that quietly drop away.",
+  "topics": [
+    "AI hallucinations",
+    "fabricated citations",
+    "AI making things up",
+    "fake court filings",
+    "fact-checking AI output",
+    "grounding and retrieval",
+    "trust and verification"
+  ],
+  "episodes": [
+    "2026-s1e06-hallucinations",
+    "2026-s1e07-rag-and-fine-tuning"
+  ],
+  "avoid": "Lines praising AI accuracy or reliability; stories about physical infrastructure or construction projects (it would read literally); avoid cutting to only the first 4 seconds, where the deck is still fully on pillars and the gap has not started.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d",
+  "best_window": [
+    {
+      "from": 4,
+      "to": 12,
+      "shows": "the deck runs on past its pillars (the first 4 s still sit on pillars)"
+    }
+  ]
+}

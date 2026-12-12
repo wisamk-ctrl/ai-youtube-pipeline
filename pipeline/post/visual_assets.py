@@ -1047,6 +1047,62 @@ def library_clips(path: Path | None = None) -> list[tuple[str, str]]:
     return [(str(k), str(u)) for k, u in data.items() if str(u).startswith("http")]
 
 
+def library_catalog(path: Path | None = None) -> dict[str, dict]:
+    """The library catalogue (broll/catalog.yaml) by link: each clip's entry under its `url` and its `source_url`
+    (a HeyGen clip's original link, which older weeks' visuals.yaml still use)."""
+    import yaml
+    path = path or ROOT / "broll" / "catalog.yaml"
+    if not path.exists():
+        return {}
+    out: dict[str, dict] = {}
+    for e in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("clips") or []:
+        for f in ("source_url", "url_1080", "url"):
+            if e.get(f):
+                out[str(e[f])] = e
+    return out
+
+
+def library_violet(key: str, url: str, info: dict[str, dict]) -> bool:
+    """A clip made in the house violet: its key says so, or the catalogue gives it the violet ground (every clip made
+    in code, 2026-12-12). A light theme does not take these."""
+    return "violet" in key.lower() or (info.get(url) or {}).get("ground") == "violet"
+
+
+# Words of a library key that describe its look, or name no subject on their own ("data" in "data center", "AI"): a
+# stock search and a clip share a subject only through the other words (2026-12-12, library-first stock shots).
+LIBRARY_LOOK = {"data", "blue", "violet", "gold", "golden", "cyan", "magenta", "orange", "amber", "pink", "white", "dark",
+                "glowing", "glow", "bright", "lit", "lights", "animation", "animated", "digital", "background", "abstract",
+                "ai", "technology", "tech", "concept", "night", "motion", "over", "under", "into", "inside", "through",
+                "across", "around", "beside", "large", "long", "small", "one"}
+
+
+def library_pick(payload: str, lib: list[tuple[str, str]], by_key_only: set[str] = frozenset()) -> tuple[str, str] | None:
+    """The library clip a stock shot should take before any search, or None.
+
+    A shot that names a clip by its key (the director may ask for one: [Visual: stock <key>]) takes it. Otherwise the
+    clip whose key shares the most subject words with the search, when they share at least two and at least half of
+    the search's own subject words; colours, light and "animation" do not count (LIBRARY_LOOK), and relevance()'s
+    rejections (off-topic words, a named country or Gulf place the clip does not show) still apply. Ties go to the
+    earlier clip in the catalogue. A clip whose link is in `by_key_only` (catalogue `by_key_only: true`: it shows one
+    event, such as an outage or a breach) is taken only when asked for by its key."""
+    import math
+    words = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))   # noqa: E731
+    asked = words(payload)
+    for c in lib:
+        if words(c[0]) == asked:
+            return c
+    q = {_stem(w) for w in _words(payload) if w not in LIBRARY_LOOK}
+    need = max(2, math.ceil(len(q) / 2))
+    best, top = None, 0
+    for c in lib:
+        if c[1] in by_key_only or relevance(payload, c[0]) is None:
+            continue
+        score = len(q & {_stem(w) for w in _words(c[0]) if w not in LIBRARY_LOOK})
+        if score >= need and score > top:
+            best, top = c, score
+    return best
+
+
 def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | None:
     urls = own.get(" ".join(payload.lower().split()))
     if not urls:
@@ -1184,9 +1240,21 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         pending[key] = (j, frames)
         waiting.append((j, *shot))
         return hit
+    # Our own clip library (broll/catalog.yaml → config/clip_library.yaml): each clip at most once an episode, shared
+    # by the library-first stock shots and the house fallback. A light theme skips the clips made in the house violet
+    # (their key or their catalogue ground says so); a clip this episode already shows as its own clip (a Short's
+    # visuals.yaml) is not offered again.
+    lib_info = library_catalog()
+    own_urls = {u for us in own.values() for u in us}
+    own_urls |= {str((lib_info.get(u) or {}).get(f)) for u in own_urls for f in ("url", "source_url", "url_1080")}
+    lib_left = [c for c in library_clips() if not (theme.light and library_violet(c[0], c[1], lib_info))
+                and c[1] not in own_urls]
+    by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
+    library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
-            prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")],
+            prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")
+                            and not (s.kind == "stock" and library_pick(s.payload, lib_left, by_key_only))],
                            stock_dir, used, search[1], w, workers=int(v.get("stock", {}).get("download_workers", 8)))
     renderer = Renderer(w, h, theme) if cards_needed else None
     if renderer:
@@ -1199,8 +1267,6 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     pic = sum(s.seconds for s in shots if s.mode != "face") or 1.0
     net = {"secs": 0.0, "end": -1e9}
     net_share, net_gap = float(hv.get("network_share", 0.05)), float(hv.get("network_gap_seconds", 60))
-    # a light theme skips the library clips made in the house violet (their description says so)
-    lib_left = [c for c in library_clips() if not (theme.light and "violet" in c[0].lower())]
 
     fallbacks: list[dict] = []   # founder 2026-12-12: every house shot is listed, and publish refuses them unseen
 
@@ -1258,6 +1324,26 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         return made(cached(("house-backdrop", seed), need, frames, lambda r: still_clip(
             r.still(backdrop_html(seed, w, h, theme), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps),
             (n, s, secs, dest)))
+
+    def library_first(n: int, s, secs: float, dest: Path) -> Path | None:
+        """A stock shot whose search names one of our library clips (library_pick) takes that clip before any search,
+        while the clip is still unused in this episode (founder 2026-12-12: our own clips, old and new)."""
+        pick = library_pick(s.payload, lib_left, by_key_only)
+        while pick:
+            lib_left.remove(pick)
+            key, url = pick
+            try:
+                src = own_clip(key, {" ".join(key.lower().split()): [url]}, work / "own")
+            except Exception as exc:  # noqa: BLE001 — the next library clip, then the stock search
+                log.warning("Library clip %s failed: %s", key, exc)
+                src = None
+            if src:
+                s.notes.append(f"our own library clip «{key}»")
+                library_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
+                                     "search": s.payload, "key": key, "url": url})
+                return stock_clip(src, secs, dest, w, h, fps)
+            pick = library_pick(s.payload, lib_left, by_key_only)
+        return None
 
     try:
         seen: dict[tuple, int] = {}
@@ -1395,6 +1481,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
                     pin, why = next_pin(s.payload, pins, last, used)
+                    # a pinned or kept clip stays; otherwise our own library clip of the same subject comes first
+                    mine = library_first(n, s, secs, dest) if s.kind == "stock" and not pin else None
+                    if mine:
+                        clips[n] = mine
                     if pin and os.environ.get("PIXABAY_API_KEY"):
                         try:
                             got = fetch_pinned(pin, s.payload, stock_dir, used,
@@ -1403,7 +1493,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                             log.warning("Pinned clip %s failed: %s", pin, exc)
                         if got:
                             s.notes.append(f"{why} {pin}")
-                    if not got and search:   # fetched per shot: a repeated query gets the next unused clip, not the same one
+                    if not got and not mine and search:   # fetched per shot: a repeated query gets the next unused clip, not the same one
                         # Never the same clip twice in one episode (W47-en: four clips shown four times each, founder
                         # 2026-11-20): when a search has no unused clip left, the shot gets a generated tech animation.
                         with TIMER.detail("visuals: stock pick (+ late downloads)"):
@@ -1424,7 +1514,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                            "search": s.payload, "id": got[1].get("id"), "url": got[1].get("url")})
                         if got[1] not in credits:
                             credits.append(dict(got[1], provider=search[0]))
-                    else:
+                    elif not mine:
                         clips[n] = house(n, s, secs, dest, s.payload, "no stock key" if not search else "no stock result")
             except Exception as exc:  # noqa: BLE001 — one bad asset must not sink the episode
                 # Never fall back to the face: its lip sync is why the face is kept to the open and close.
@@ -1481,6 +1571,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     for d in (stock_dir, photo_dir):   # the shared cache stays small enough to restore in seconds
         prune_cache(d, int(cap * 1e9))
     (out_dir / "stock_used.json").write_text(json.dumps(stock_used, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / "library_used.json").write_text(json.dumps(library_used, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "fallbacks.json").write_text(json.dumps(fallbacks, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "photos_used.json").write_text(json.dumps(sorted(c["title"] for c in credits if c.get("provider") == "Wikimedia Commons"),

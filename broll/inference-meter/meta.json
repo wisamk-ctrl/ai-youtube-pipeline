@@ -1,0 +1,25 @@
+{
+  "slug": "inference-meter",
+  "key": "machined model core, request capsules, gold coins stacking on conveyor",
+  "says": "Running AI is a permanent bill: every single answer the model gives drops one more small coin on the pile, forever.",
+  "topics": [
+    "inference cost",
+    "training vs inference",
+    "what AI really costs",
+    "token pricing",
+    "API pricing",
+    "AI budgets",
+    "cost per query",
+    "unit economics"
+  ],
+  "episodes": [
+    "2026-s1e03-training-vs-inference",
+    "2026-s3e02-what-ai-really-costs",
+    "2026-W47"
+  ],
+  "avoid": "Lines about one-off training cost, free or open-source models, or AI saving money; also lines about people or jobs (it shows only machinery).",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "three.js (WebGL), canvas2d compositing"
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1E0A47;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const DPR = window.devicePixelRatio || 1;
+cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR); ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+
+// ---------- seeded random + smooth noise ----------
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash2(i,j){let n=Math.imul(i,374761393)+Math.imul(j,668265263)+1013;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296}
+function vnoise(x,y){const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j;
+  const u=fx*fx*fx*(fx*(fx*6-15)+10),v=fy*fy*fy*(fy*(fy*6-15)+10);
+  const a=hash2(i,j),b=hash2(i+1,j),c=hash2(i,j+1),d=hash2(i+1,j+1);
+  return (a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v)*2-1}
+const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const mix=(a,b,t)=>a+(b-a)*t;
+
+// ---------- the loss landscape ----------
+function height(x,y){
+  const r2=x*x+y*y, r=Math.sqrt(r2);
+  let h=0.98*(1-Math.exp(-r2/1.9));                 // broad bowl
+  h-=0.50*Math.exp(-r2/0.11);                        // the deep basin
+  const m=sstep(0.28,1.15,r)*(1+0.9*sstep(1.5,2.9,r));
+  const n1=vnoise(x*0.95+3.7,y*0.95-1.3), n2=vnoise(x*2.1-5.2,y*2.1+8.4), n3=vnoise(x*4.3+1.1,y*4.3+2.2);
+  h+=m*(0.19*n1+0.065*n2+0.018*n3);
+  const nr=vnoise(x*0.8-9.1,y*0.8+4.6), rg=1-Math.sqrt(nr*nr+0.03); // ridged term: crisp crests
+  h+=m*0.24*rg*rg;
+  h-=0.20*Math.exp(-((x-1.02)*(x-1.02)+(y+0.62)*(y+0.62))/0.045); // a shallow local minimum
+  {const dv=(x*0.55+y*0.83+0.05)/0.2;h-=0.13*Math.exp(-dv*dv)*sstep(0.15,0.75,r)*sstep(1.9,0.9,r)*(0.2+0.8*sstep(0.4,-0.4,x*0.83-y*0.55));} // a valley feeding the basin
+  return h;
+}
+const R=3.0, N=176, CS=2*R/N, NV=N+1;
+const HZ=new Float32Array(NV*NV);
+for(let j=0;j<NV;j++)for(let i=0;i<NV;i++)HZ[j*NV+i]=height(-R+i*CS,-R+j*CS);
+function hg(x,y){ // bilinear lookup
+  let fx=(x+R)/CS, fy=(y+R)/CS; fx=clamp(fx,0,N-1e-4); fy=clamp(fy,0,N-1e-4);
+  const i=fx|0,j=fy|0,u=fx-i,v=fy-j,k=j*NV+i;
+  return HZ[k]*(1-u)*(1-v)+HZ[k+1]*u*(1-v)+HZ[k+NV]*(1-u)*v+HZ[k+NV+1]*u*v;
+}
+function grad(x,y){const e=0.012;return[(height(x+e,y)-height(x-e,y))/(2*e),(height(x,y+e)-height(x,y-e))/(2*e)]}
+
+// per-cell static data: base colour, contour segments
+const LIGHT=(()=>{const v=[-0.55,0.45,0.70],l=Math.hypot(...v);return v.map(a=>a/l)})();
+const NC=N*N;
+const cellShade=new Float32Array(NC), cellZ=new Float32Array(NC), cellEdge=new Float32Array(NC), cellFocus=new Float32Array(NC);
+const cellCont=new Array(NC);
+const LEVEL=0.055;
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  const k=j*NV+i, c=j*N+i;
+  const z00=HZ[k],z10=HZ[k+1],z01=HZ[k+NV],z11=HZ[k+NV+1];
+  const dzx=(z10+z11-z00-z01)/(2*CS), dzy=(z01+z11-z00-z10)/(2*CS);
+  const nl=Math.hypot(dzx,dzy,1);
+  const d=(-dzx*LIGHT[0]-dzy*LIGHT[1]+LIGHT[2])/nl;
+  cellShade[c]=clamp(d,0,1);
+  cellZ[c]=(z00+z10+z01+z11)/4;
+  const cx=-R+(i+0.5)*CS, cy=-R+(j+0.5)*CS;
+  cellEdge[c]=1-sstep(2.2,2.95,Math.hypot(cx,cy));cellFocus[c]=0.62+0.5*Math.exp(-(cx*cx+cy*cy)/1.6);
+  // marching squares
+  const zmin=Math.min(z00,z10,z01,z11), zmax=Math.max(z00,z10,z01,z11);
+  const segs=[];
+  for(let L=Math.ceil(zmin/LEVEL);L*LEVEL<zmax;L++){
+    const lv=L*LEVEL, pts=[];
+    const x0=-R+i*CS,y0=-R+j*CS,x1=x0+CS,y1=y0+CS;
+    const edge=(xa,ya,za,xb,yb,zb)=>{if((za<lv)!==(zb<lv)){const t=(lv-za)/(zb-za);pts.push(xa+(xb-xa)*t,ya+(yb-ya)*t)}};
+    edge(x0,y0,z00,x1,y0,z10);edge(x1,y0,z10,x1,y1,z11);edge(x1,y1,z11,x0,y1,z01);edge(x0,y1,z01,x0,y0,z00);
+    if(pts.length>=4)segs.push(pts[0],pts[1],pts[2],pts[3],lv,(L%5===0)?1:0);
+  }
+  cellCont[c]=segs.length?new Float32Array(segs):null;
+}
+
+// ---------- the swarm: paths precomputed by rolling downhill ----------
+const DT=0.01, TSIM=7.0, STEPS=Math.round(TSIM/DT);
+function simulate(x,y){
+  const p=new Float32Array((STEPS+1)*2); let vx=0,vy=0;
+  for(let s=0;s<=STEPS;s++){
+    p[s*2]=x;p[s*2+1]=y;
+    const g=grad(x,y);
+    vx+=(-1.9*g[0]-2.4*vx)*DT; vy+=(-1.9*g[1]-2.4*vy)*DT;
+    x+=vx*DT;y+=vy*DT;
+  }
+  return p;
+}
+const rnd=mulberry(20261212);
+const markers=[];
+function addMarker(x,y,phase,gold,idx){
+  const path=simulate(x,y);
+  const ex=path[STEPS*2],ey=path[STEPS*2+1];
+  const a=idx*2.39996, rr=0.07+0.13*Math.sqrt((idx%37)/37);
+  let sArr=STEPS;for(let q=0;q<=STEPS;q++){if(Math.hypot(path[q*2]-ex,path[q*2+1]-ey)<0.012){sArr=q;break}}
+  const tArr=Math.min(TSIM,sArr*DT*1.12+0.25), dur=gold?8.7:5.2+3.6*rnd();
+  markers.push({keep:gold||idx%3===0,tArr,dur,ex,ey,path,phase,gold,ox:gold?0:Math.cos(a)*rr,oy:gold?0:Math.sin(a)*rr,home:Math.hypot(ex,ey)<0.15,size:gold?1:0.75+0.5*rnd()});
+}
+// gold: pick a long, readable route from the left slopes that reaches the basin
+(function(){
+  let best=null,bl=0;
+  for(let q=0;q<400;q++){
+    const a=Math.PI*(0.62+0.5*rnd()), r=1.25+0.3*rnd();
+    const x=Math.cos(a)*r,y=Math.sin(a)*r, p=simulate(x,y);
+    if(Math.hypot(p[STEPS*2],p[STEPS*2+1])>0.06)continue;
+    let len=0;for(let s=8;s<=STEPS;s+=8)len+=Math.hypot(p[s*2]-p[s*2-16],p[s*2+1]-p[s*2-15]);
+    // must arrive before the end with time to settle
+    const s80=Math.round(STEPS*0.86);
+    if(Math.hypot(p[s80*2],p[s80*2+1])>0.05)continue;
+    if(len>bl){bl=len;best=[x,y]}
+  }
+  if(!best)best=[-1.0,0.8];
+  addMarker(best[0],best[1],0.15,true,0);
+})();
+for(let sw=0;sw<2;sw++){
+  let n=0,tries=0,stray=0;
+  while(n<46&&tries<4000){tries++;
+    const a=rnd()*Math.PI*2, r=0.75+1.0*Math.sqrt(rnd());
+    const x=Math.cos(a)*r,y=Math.sin(a)*r;
+    if(Math.hypot(grad(x,y)[0],grad(x,y)[1])<0.12)continue; // start on a slope, not a flat
+    const pp=simulate(x,y);
+    if(Math.hypot(pp[STEPS*2],pp[STEPS*2+1])>0.15){if(stray>=3)continue;stray++}
+    addMarker(x,y,sw*6+rnd()*1.3,false,markers.length);n++;
+  }
+}
+function markerPos(m,simT,out){
+  const f=clamp(simT/DT,0,STEPS-1e-3), s=f|0, u=f-s, p=m.path;
+  let x=p[s*2]+(p[s*2+2]-p[s*2])*u, y=p[s*2+1]+(p[s*2+3]-p[s*2+1])*u;
+  {const w=sstep(0.42,0.04,Math.hypot(x-m.ex,y-m.ey));x+=m.ox*w;y+=m.oy*w}
+  out[0]=x;out[1]=y;out[2]=hg(x,y);
+}
+
+// ---------- camera ----------
+const cam={px:0,py:0,pz:0,rx:[0,0,0],ry:[0,0,0],rz:[0,0,0],f:1850,cx:W/2,cy:H*0.635};
+function setCam(t,T){
+  const w=2*Math.PI*t/T;
+  const az=-1.92+0.36*Math.sin(w), el=0.78+0.05*Math.cos(w), d=4.25-0.25*Math.cos(w);
+  const tx=0.04,ty=0.0,tz=-0.06;
+  cam.px=tx+d*Math.cos(el)*Math.cos(az);cam.py=ty+d*Math.cos(el)*Math.sin(az);cam.pz=tz+d*Math.sin(el);
+  let fx=tx-cam.px,fy=ty-cam.py,fz=tz-cam.pz;const fl=Math.hypot(fx,fy,fz);fx/=fl;fy/=fl;fz/=fl;
+  let sx=fy,sy=-fx,sz=0;const sl=Math.hypot(sx,sy);sx/=sl;sy/=sl;   // right = f x up
+  const ux=sy*fz-sz*fy, uy=sz*fx-sx*fz, uz=sx*fy-sy*fx;            // up = s x f
+  cam.rx=[sx,sy,sz];cam.ry=[ux,uy,uz];cam.rz=[fx,fy,fz];
+}
+const P=[0,0,0];
+function proj(x,y,z){
+  const dx=x-cam.px,dy=y-cam.py,dz=z-cam.pz;
+  const zc=dx*cam.rz[0]+dy*cam.rz[1]+dz*cam.rz[2];
+  const xc=dx*cam.rx[0]+dy*cam.rx[1]+dz*cam.rx[2];
+  const yc=dx*cam.ry[0]+dy*cam.ry[1]+dz*cam.ry[2];
+  P[2]=zc; const s=cam.f/Math.max(zc,0.05); P[0]=cam.cx+xc*s; P[1]=cam.cy-yc*s; return P;
+}
+function visible(x,y,z){ // soft occlusion test against the heightfield
+  let dx=cam.px-x,dy=cam.py-y,dz=cam.pz-z;const l=Math.hypot(dx,dy,dz);dx/=l;dy/=l;dz/=l;
+  let s=0.03,vis=1;
+  for(let k=0;k<30;k++){
+    const hx=x+dx*s,hy=y+dy*s,hz=z+dz*s;
+    if(hz>1.3)break;
+    const over=hg(hx,hy)-hz;
+    if(over>0){vis=Math.min(vis,1-clamp(over/0.02,0,1));if(vis<=0)return 0}
+    s+=0.03+k*0.004;
+  }
+  return vis;
+}
+
+// ---------- drawing ----------
+const SX=new Float32Array(NV*NV),SY=new Float32Array(NV*NV),SZ=new Float32Array(NV*NV);
+const sortKey=new Float32Array(NC);const order=new Uint32Array(NC), cdepth=new Float32Array(NC);
+for(let i=0;i<NC;i++)order[i]=i;
+const C_DARK=[19,7,52], C_LIT=[78,50,160], C_LOW=[26,22,92], C_LILAC=[185,169,221], C_WHITE=[228,220,247], C_HAZE=[24,22,92], C_NEAR=[14,4,40];
+// height -> colour: cool cyan in the basin, through blue and violet, to magenta and warm amber on the high-loss ridges
+const RAMP=[[-0.50,[34,211,238]],[-0.22,[40,150,246]],[0.04,[40,84,226]],[0.30,[92,58,214]],[0.52,[168,62,232]],[0.72,[217,70,239]],[0.93,[255,79,163]],[1.10,[255,122,69]],[1.28,[245,158,11]],[1.50,[248,184,48]]];
+const _rc=[0,0,0];
+function ramp(z){let q=0;while(q<RAMP.length-2&&z>RAMP[q+1][0])q++;
+  const a=RAMP[q],b=RAMP[q+1],u=sstep(0,1,clamp((z-a[0])/(b[0]-a[0]),0,1));
+  _rc[0]=mix(a[1][0],b[1][0],u);_rc[1]=mix(a[1][1],b[1][1],u);_rc[2]=mix(a[1][2],b[1][2],u);return _rc}
+function rgb(r,g,b){return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')'}
+
+const BGS=[[0,[13,12,48]],[0.16,[24,24,96]],[0.34,[26,16,84]],[0.65,[24,9,60]],[1,[13,8,40]]];
+const _bg=[0,0,0];
+function bgCol(y){const v=clamp(y/H,0,1);let q=0;while(q<BGS.length-2&&v>BGS[q+1][0])q++;
+  const a=BGS[q],b=BGS[q+1],u=clamp((v-a[0])/(b[0]-a[0]),0,1);
+  _bg[0]=mix(a[1][0],b[1][0],u);_bg[1]=mix(a[1][1],b[1][1],u);_bg[2]=mix(a[1][2],b[1][2],u);return _bg}
+function drawBackground(){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  for(let q=0;q<=16;q++){const c=bgCol(q/16*H);g.addColorStop(q/16,rgb(c[0],c[1],c[2]))}
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+
+function drawTerrain(){
+  for(let j=0;j<NV;j++)for(let i=0;i<NV;i++){
+    const k=j*NV+i; proj(-R+i*CS,-R+j*CS,HZ[k]); SX[k]=P[0];SY[k]=P[1];SZ[k]=P[2];
+  }
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*NV+i;cdepth[j*N+i]=SZ[k]+SZ[k+1]+SZ[k+NV]+SZ[k+NV+1]}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=-R+(i+0.5)*CS-cam.px,dy=-R+(j+0.5)*CS-cam.py;sortKey[j*N+i]=dx*dx+dy*dy}
+  order.sort((a,b)=>sortKey[b]-sortKey[a]);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for(let o=0;o<NC;o++){
+    const c=order[o], i=c%N, j=(c/N)|0, k=j*NV+i;
+    const e=cellEdge[c]; if(e<=0.01)continue;
+    const z0=SZ[k],z1=SZ[k+1],z2=SZ[k+NV+1],z3=SZ[k+NV];
+    if(z0<0.35||z1<0.35||z2<0.35||z3<0.35)continue;
+    const x0=SX[k],y0=SY[k],x1=SX[k+1],y1=SY[k+1],x2=SX[k+NV+1],y2=SY[k+NV+1],x3=SX[k+NV],y3=SY[k+NV];
+    const mnx=Math.min(x0,x1,x2,x3),mxx=Math.max(x0,x1,x2,x3),mny=Math.min(y0,y1,y2,y3),mxy=Math.max(y0,y1,y2,y3);
+    if(mxx<-4||mnx>W+4||mxy<-4||mny>H+4)continue;
+    const depth=cdepth[c]*0.25, s=cellShade[c], z=cellZ[c];
+    // material
+    const sh=Math.pow(s,1.5)*cellFocus[c];
+    const rc=ramp(z), cr=rc[0],cg=rc[1],cb=rc[2];
+    const lum=0.13+0.80*sh+0.10*sstep(0.0,-0.5,z)+0.16*sstep(0.75,1.15,z);
+    let r=cr*lum+6, g=cg*lum+3, b=cb*lum+16;
+    const fog=sstep(4.5,7.2,depth)*0.86, near=sstep(3.1,2.0,depth)*0.3;
+    const hz=1-e; // outer rim melts into the haze
+    const F=fog;
+    const wk=(0.13+0.24*sh)*(1-0.55*sstep(4.6,6.2,depth)), lr=mix(cr,255,0.45),lg=mix(cg,255,0.45),lb=mix(cb,255,0.45);
+    let wr=mix(r,lr,wk), wg=mix(g,lg,wk), wb=mix(b,lb,wk);
+    const major=(i%5===0)||(j%5===0)||((i+1)%5===0)||((j+1)%5===0);
+    r=mix(mix(r,C_HAZE[0],F),C_NEAR[0],near);g=mix(mix(g,C_HAZE[1],F),C_NEAR[1],near);b=mix(mix(b,C_HAZE[2],F),C_NEAR[2],near);
+    const wF=Math.min(1,F*1.05+ (depth>5.4?sstep(5.4,7.0,depth)*0.5:0));
+    wr=mix(mix(wr,C_HAZE[0],wF),C_NEAR[0],near);wg=mix(mix(wg,C_HAZE[1],wF),C_NEAR[1],near);wb=mix(mix(wb,C_HAZE[2],wF),C_NEAR[2],near);
+    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.closePath();
+    if(e<0.999){const bc=bgCol((y0+y2)*0.5),q=1-e;r=mix(r,bc[0],q);g=mix(g,bc[1],q);b=mix(b,bc[2],q);wr=mix(wr,bc[0],q);wg=mix(wg,bc[1],q);wb=mix(wb,bc[2],q)}
+    ctx.fillStyle=rgb(r,g,b);ctx.fill();
+    ctx.strokeStyle=rgb(wr,wg,wb);ctx.lineWidth=1.3;ctx.stroke();ctx.globalAlpha=1;
+    if(major&&e>0.5){
+      const a=(0.16+0.30*sh)*(1-wF)*(1-near);
+      if(a>0.02){
+        ctx.strokeStyle='rgba('+(lr|0)+','+(lg|0)+','+(lb|0)+','+a.toFixed(3)+')';ctx.lineWidth=1.5;ctx.beginPath();
+        if(i%5===0){ctx.moveTo(x0,y0);ctx.lineTo(x3,y3)}
+        if((i+1)%5===0){ctx.moveTo(x1,y1);ctx.lineTo(x2,y2)}
+        if(j%5===0){ctx.moveTo(x0,y0);ctx.lineTo(x1,y1)}
+        if((j+1)%5===0){ctx.moveTo(x3,y3);ctx.lineTo(x2,y2)}
+        ctx.stroke();
+      }
+    }
+    const cs=cellCont[c];
+    if(cs){
+      for(let q=0;q<cs.length;q+=6){
+        const lv=cs[q+4], mj=cs[q+5];
+        proj(cs[q],cs[q+1],lv);const ax=P[0],ay=P[1];
+        proj(cs[q+2],cs[q+3],lv);
+        const a=(mj?0.78:0.40)*(0.45+0.55*sh)*(1-wF*0.96)*(1-near*0.9)*e*e;
+        if(a<0.02)continue;
+        ctx.strokeStyle='rgba('+(mix(cr,255,0.62)|0)+','+(mix(cg,255,0.62)|0)+','+(mix(cb,255,0.62)|0)+','+a.toFixed(3)+')';ctx.lineWidth=mj?2.1:1.45;
+        ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(P[0],P[1]);ctx.stroke();
+      }
+    }
+  }
+}
+
+const mp=[0,0,0];
+function drawSwarm(t,T){
+  // soft pool of light resting in the basin (very subtle, sits under the markers)
+  // trails first, then shadows, then markers sorted far-to-near
+  const list=[];
+  for(const m of markers){
+    const tau=((t-m.phase)%T+T)%T;
+    let alpha=sstep(0,0.9,tau)*(1-sstep(10.3,11.7,tau));
+    if(!m.keep)alpha*=1-0.92*sstep(m.dur+0.9,m.dur+2.9,tau);
+    if(alpha<=0.003)continue;
+    const simT=clamp((tau-0.55)/m.dur,0,1)*m.tArr;
+    list.push({m,tau,alpha,simT});
+  }
+  ctx.lineCap='round';ctx.lineJoin='round';
+  // trails
+  for(const it of list){
+    const m=it.m, gold=m.gold;
+    const span=gold?it.simT:Math.min(it.simT,1.25), nseg=gold?Math.max(2,Math.ceil(it.simT/0.035)):14;
+    if(span<0.01)continue;
+    let px=0,py=0,pv=0,have=false;
+    for(let q=0;q<=nseg;q++){
+      const u=q/nseg, st=it.simT-span*(1-u);
+      markerPos(m,st,mp);
+      const v=visible(mp[0],mp[1],mp[2]+0.012);
+      proj(mp[0],mp[1],mp[2]+0.006);
+      if(have){
+        const vis=Math.min(v,pv);
+        if(vis>0.02){
+          let a;
+          if(gold){const age=it.simT-st; a=(0.50+0.45*Math.exp(-age/0.9))*vis*it.alpha; ctx.strokeStyle='rgba(226,190,82,'+a.toFixed(3)+')';ctx.lineWidth=2.0+1.4*Math.exp(-age/0.6);}
+          else{a=0.78*u*u*vis*it.alpha; const tc=ramp(mp[2]); ctx.strokeStyle='rgba('+(mix(tc[0],255,0.5)|0)+','+(mix(tc[1],255,0.5)|0)+','+(mix(tc[2],255,0.5)|0)+','+a.toFixed(3)+')';ctx.lineWidth=1.1+0.6*u;}
+          ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(P[0],P[1]);ctx.stroke();
+        }
+      }
+      px=P[0];py=P[1];pv=v;have=true;
+    }
+  }
+  // gold arrival: one thin ring spreads across the basin floor
+  const g=list.find(it=>it.m.gold);
+  if(g){
+    const k=clamp((g.tau-8.3)/2.6,0,1);
+    if(k>0&&k<1){
+      const rr=0.05+0.42*(1-Math.pow(1-k,2.2)), a=0.55*Math.sin(Math.PI*Math.pow(k,0.7))*g.alpha;
+      ctx.strokeStyle='rgba(226,190,82,'+a.toFixed(3)+')';ctx.lineWidth=1.6;ctx.beginPath();
+      let pen=false;
+      for(let q=0;q<=96;q++){const an=q/96*Math.PI*2,x=Math.cos(an)*rr,y=Math.sin(an)*rr,z=hg(x,y)+0.006;
+        if(visible(x,y,z+0.01)<0.5){pen=false;continue}
+        proj(x,y,z);if(pen)ctx.lineTo(P[0],P[1]);else{ctx.moveTo(P[0],P[1]);pen=true}}
+      ctx.stroke();
+    }
+  }
+  // markers
+  const draw=[];
+  for(const it of list){
+    markerPos(it.m,it.simT,mp);
+    const rad=(it.m.gold?0.034:0.016*it.m.size);
+    const v=visible(mp[0],mp[1],mp[2]+rad);
+    if(v<=0.02)continue;
+    proj(mp[0],mp[1],mp[2]);const gx=P[0],gy=P[1];
+    proj(mp[0],mp[1],mp[2]+rad);
+    const mc=ramp(mp[2]);
+    draw.push({c:[mc[0],mc[1],mc[2]],it,x:P[0],y:P[1],gx,gy,z:P[2],r:rad*cam.f/P[2],v});
+  }
+  draw.sort((a,b)=>(a.it.m.gold?1:0)-(b.it.m.gold?1:0)||b.z-a.z);
+  for(const d of draw){
+    const a=d.it.alpha*d.v, r=d.r, gold=d.it.m.gold;
+    const fade=1-sstep(5.2,7.5,d.z)*0.6;
+    // contact shadow
+    ctx.globalAlpha=a*0.55;
+    const sg=ctx.createRadialGradient(d.gx+r*0.5,d.gy+r*0.15,0,d.gx+r*0.5,d.gy+r*0.15,r*2.4);
+    sg.addColorStop(0,'rgba(6,1,22,0.9)');sg.addColorStop(1,'rgba(6,1,22,0)');
+    ctx.fillStyle=sg;ctx.save();ctx.translate(d.gx+r*0.5,d.gy+r*0.15);ctx.scale(1,0.5);ctx.beginPath();ctx.arc(0,0,r*2.4,0,7);ctx.restore();
+    ctx.save();ctx.translate(0,0);ctx.fill();ctx.restore();
+    if(gold){
+      ctx.globalAlpha=a*0.30;
+      const hl=ctx.createRadialGradient(d.x,d.y,r*0.8,d.x,d.y,r*3.4);
+      hl.addColorStop(0,'rgba(243,226,160,0.55)');hl.addColorStop(1,'rgba(243,226,160,0)');
+      ctx.fillStyle=hl;ctx.beginPath();ctx.arc(d.x,d.y,r*3.4,0,7);ctx.fill();
+    }
+    ctx.globalAlpha=a*fade;
+    const bg=ctx.createRadialGradient(d.x-r*0.38,d.y-r*0.42,r*0.05,d.x,d.y,r);
+    if(gold){bg.addColorStop(0,'#FBF1C4');bg.addColorStop(0.35,'#E9C95C');bg.addColorStop(0.8,'#C0932F');bg.addColorStop(1,'#8E6A1E')}
+    else{const c=d.c;bg.addColorStop(0,'#FFFFFF');bg.addColorStop(0.4,rgb(mix(c[0],255,0.62),mix(c[1],255,0.62),mix(c[2],255,0.62)));bg.addColorStop(0.85,rgb(mix(c[0],255,0.12),mix(c[1],255,0.12),mix(c[2],255,0.12)));bg.addColorStop(1,rgb(c[0]*0.55,c[1]*0.55,c[2]*0.62))}
+    ctx.fillStyle=bg;ctx.beginPath();ctx.arc(d.x,d.y,r,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawFinish(){
+  // vignette + gentle sky haze over the far rim
+  const v=ctx.createRadialGradient(W/2,H*0.52,H*0.42,W/2,H*0.52,W*0.72);
+  v.addColorStop(0,'rgba(10,2,30,0)');v.addColorStop(1,'rgba(10,2,30,0.62)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+
+window.draw=function(t,T){
+  T=T||12; t=((t%T)+T)%T;
+  setCam(t,T);
+  drawBackground();
+  drawTerrain();
+  drawSwarm(t,T);
+  drawFinish();
+};
+window.stats={home:markers.filter(m=>m.home).length,n:markers.length};window.draw(3,12);
+</script></body></html>

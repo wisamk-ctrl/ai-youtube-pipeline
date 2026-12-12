@@ -1,0 +1,48 @@
+{
+  "slug": "data-residency-gates",
+  "key": "miniature border gates, cyan crates cross, gold crates turned back",
+  "says": "Where data lives and is processed matters: some data is inspected and allowed across the border (cyan), while the data that must stay (gold) is scanned, refused at the gate and routed back home to its vault.",
+  "topics": [
+    "data residency",
+    "data sovereignty",
+    "data localisation",
+    "cross-border data transfers",
+    "Gulf data-protection law (PDPL and similar)",
+    "cloud regions and in-country cloud",
+    "sovereign cloud",
+    "regulated and sensitive data (health, finance, government)",
+    "compliance checks on data flows",
+    "vendor due diligence: where is my data stored and processed"
+  ],
+  "episodes": [
+    "2026-s3e03-data-residency",
+    "2026-s2e04-sovereign-ai",
+    "2026-s2e06-ai-rules-in-the-gulf",
+    "2026-s3e01-questions-for-ai-vendors",
+    "2026-s3e04-company-ai-policy"
+  ],
+  "avoid": "Lines about physical trade, customs, chips or export controls (the crates stand for data, not goods); lines about a breach, leak or hack (nothing escapes or is attacked here); lines naming one specific country's borders (the three territories are abstract and unlabelled); lines saying no data may ever leave (the cyan crates do pass).",
+  "seconds": 12,
+  "loop_score": null,
+  "made": "2026-12-12",
+  "width": 3840,
+  "height": 2160,
+  "version": 2,
+  "colours": [
+    "#1D4ED8",
+    "#3B82F6",
+    "#D946EF",
+    "#FF4FA3",
+    "#F59E0B",
+    "#22D3EE",
+    "#D9B13B",
+    "#F3E2A0",
+    "#B8892B",
+    "#B9A9DD",
+    "#FFFFFF",
+    "#1E0A47",
+    "#2C0F66",
+    "#0B0A2A"
+  ],
+  "tools": "three.js r187 (WebGL2, shadow maps, procedural environment map, drawn at devicePixelRatio 2) with a hand-written depth-of-field and grade pass; floor textures painted with canvas2d"
+}

@@ -1,0 +1,496 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1E0A47;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// ---------------------------------------------------------------------------------------------------------------
+// "Work is re-divided": an open-plan floor seen from above. The camera tracks a wave that crosses the floor.
+// Far side = before; in the band the repetitive square tiles slide to a slim unit beside each desk, the seated
+// figure swivels to the remaining tiles and a gold tile lands; near side = after. Everything is a pure function of t.
+// The camera advances exactly ROWS rows per loop and every per-desk variation repeats every ROWS rows: seamless.
+// ---------------------------------------------------------------------------------------------------------------
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const cv = document.getElementById('c');
+const out = cv.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const sceneC = mk(W, H), ctx = sceneC.getContext('2d');
+const blurC = mk(W, H), bctx = blurC.getContext('2d');
+const shC = mk(W / 4, H / 4), sctx = shC.getContext('2d');
+const sh2C = mk(W / 4, H / 4), s2ctx = sh2C.getContext('2d');
+
+const PX = 3.0, PZ = 2.7, ROWS = 3, LOOP = 12;
+const SPEED = ROWS * PZ / LOOP;            // world units per second (camera and wave)
+const KX = 0.55, WAVE0 = 1.3;                            // wave front slope across columns
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const seg = (v, a, b) => clamp((v - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const mod = (a, n) => ((a % n) + n) % n;
+function hash(a, b, c) {
+  let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+  h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+}
+// colours ------------------------------------------------------------------------------------------------------
+const mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const css = (a, al = 1) => `rgba(${a[0] | 0},${a[1] | 0},${a[2] | 0},${al})`;
+const COL = {
+  floorDeep: [30, 10, 71], floor: [44, 15, 102], floorHi: [60, 30, 128],
+  deskTop: [84, 58, 162], deskTop2: [66, 42, 140], deskSide: [58, 36, 128], deskPanel: [40, 20, 96],
+  chair: [50, 29, 114], chairHi: [70, 46, 142],
+  figHi: [246, 242, 255], fig: [206, 194, 236], figSh: [128, 108, 188], figDeep: [86, 66, 150],
+  sq: [185, 169, 221], sqSide: [120, 102, 176],
+  white: [255, 255, 255], whiteSide: [172, 158, 214],
+  unitTop: [70, 72, 160], unitSide: [34, 32, 96], unitLine: [170, 184, 255],
+  gold: [217, 177, 59], goldHi: [243, 226, 160], goldLo: [184, 137, 43], goldDeep: [128, 92, 26],
+  lilac: [185, 169, 221], pale: [228, 220, 247], shadow: [14, 4, 40],
+};
+// camera -------------------------------------------------------------------------------------------------------
+const cam = {};
+function setCam(t) {
+  const a = TAU * t / LOOP;
+  const yaw = 0.60 + 0.045 * Math.sin(a), pitch = 0.74 + 0.012 * Math.sin(a + 1.3), D = 15.2 - 0.6 * Math.cos(a);
+  const tx = 0.9 + 0.35 * Math.sin(a + 0.6), tz = SPEED * t;
+  const st = Math.sin(yaw), ct = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+  cam.f = [st * cp, -sp, ct * cp]; cam.r = [ct, 0, -st]; cam.u = [st * sp, cp, ct * sp];
+  cam.x = tx - D * cam.f[0]; cam.y = -D * cam.f[1]; cam.z = tz - D * cam.f[2];
+  cam.F = (H / 2) / Math.tan(0.262); cam.tz = tz; cam.tx = tx;
+}
+function P(x, y, z) {
+  const dx = x - cam.x, dy = y - cam.y, dz = z - cam.z;
+  const d = dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2];
+  const s = cam.F / d;
+  return [W / 2 + (dx * cam.r[0] + dz * cam.r[2]) * s, H * 0.5 - (dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2]) * s, s, d];
+}
+// light: from the left and slightly behind; shadows fall to the right and towards the viewer
+const LX = -0.86, LZ = 0.5, SHX = 0.52, SHZ = -0.30;
+// shapes (local x,z polygons) ----------------------------------------------------------------------------------
+function rrect(w, d, r, n = 3) {
+  const pts = [], hw = w / 2, hd = d / 2;
+  const cs = [[hw - r, hd - r, 0], [-hw + r, hd - r, 1], [-hw + r, -hd + r, 2], [hw - r, -hd + r, 3]];
+  for (const [cx, cz, q] of cs) for (let i = 0; i <= n; i++) { const a = (q + i / n) * Math.PI / 2; pts.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+  return pts;
+}
+function ngon(n, r, rot = 0) { const p = []; for (let i = 0; i < n; i++) { const a = rot + i / n * TAU; p.push([r * Math.cos(a), r * Math.sin(a)]); } return p; }
+function roundPoly(base, r, n = 3) {          // round the corners of a convex polygon
+  const pts = [], m = base.length;
+  for (let i = 0; i < m; i++) {
+    const p = base[i], a = base[(i + m - 1) % m], b = base[(i + 1) % m];
+    const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const A = [p[0] + (a[0] - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la], B = [p[0] + (b[0] - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb];
+    for (let k = 0; k <= n; k++) { const u = k / n, v = 1 - u; pts.push([v * v * A[0] + 2 * u * v * p[0] + u * u * B[0], v * v * A[1] + 2 * u * v * p[1] + u * u * B[1]]); }
+  }
+  return pts;
+}
+const SH = {
+  square: rrect(0.30, 0.30, 0.045),
+  disc: ngon(26, 0.165),
+  tri: roundPoly(ngon(3, 0.215, Math.PI / 2), 0.07),
+  hex: roundPoly(ngon(6, 0.175, 0), 0.04),
+  pill: rrect(0.42, 0.19, 0.094, 5),
+  half: (() => { const p = []; for (let i = 0; i <= 14; i++) { const a = Math.PI * i / 14; p.push([0.19 * Math.cos(a), 0.19 * Math.sin(a) - 0.08]); } return roundPoly(p, 0.012, 1); })(),
+  gold: roundPoly(ngon(6, 0.215, 0.26), 0.045),
+  desk: rrect(1.78, 0.94, 0.05),
+  unit: rrect(0.24, 0.60, 0.045),
+  slot: rrect(0.32, 0.68, 0.06),
+  seat: rrect(0.46, 0.44, 0.12),
+  back: rrect(0.46, 0.075, 0.035),
+  base: ngon(14, 0.25),
+};
+const OTHERS = ['disc', 'tri', 'pill', 'half'];
+function place(shape, x, z, rot) {
+  const c = Math.cos(rot), s = Math.sin(rot), o = new Array(shape.length);
+  for (let i = 0; i < shape.length; i++) { const p = shape[i]; o[i] = [x + p[0] * c - p[1] * s, z + p[0] * s + p[1] * c]; }
+  return o;
+}
+function pathAt(c, pts, y) {
+  c.beginPath();
+  for (let i = 0; i < pts.length; i++) { const q = P(pts[i][0], y, pts[i][1]); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }
+  c.closePath();
+}
+// extruded convex prism: lit side faces then the top
+function prism(pts, y0, y1, top, side, o = {}) {
+  const n = pts.length; let cx = 0, cz = 0;
+  for (const p of pts) { cx += p[0]; cz += p[1]; } cx /= n; cz /= n;
+  const al = o.alpha === undefined ? 1 : o.alpha;
+  if (y1 - y0 > 1e-4) for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % n], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    let nx = b[1] - a[1], nz = -(b[0] - a[0]);
+    if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; nz = -nz; }
+    if (nx * (cam.x - mx) + nz * (cam.z - mz) <= 0) continue;
+    const l = Math.hypot(nx, nz) || 1, d = (nx * LX + nz * LZ) / l;
+    const k = 0.62 + 0.5 * Math.max(0, d) - 0.12 * Math.max(0, -d);
+    const A = P(a[0], y0, a[1]), B = P(b[0], y0, b[1]), C = P(b[0], y1, b[1]), D = P(a[0], y1, a[1]);
+    const col = css(mul(side, k), al);
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]); ctx.closePath();
+    ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 0.8; ctx.stroke();
+  }
+  pathAt(ctx, pts, y1);
+  ctx.fillStyle = typeof top === 'string' || top instanceof CanvasGradient ? top : css(top, al); ctx.fill();
+  if (o.edge) { ctx.strokeStyle = o.edge; ctx.lineWidth = o.edgeW || 1; ctx.stroke(); }
+}
+function bounds(pts, y) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of pts) { const q = P(p[0], y, p[1]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } return [x0, y0, x1, y1]; }
+// soft capsule / sphere (mannequin forms) -----------------------------------------------------------------------
+function capsule(a, b, r, cHi, cMid, cSh) {
+  const A = P(a[0], a[1], a[2]), B = P(b[0], b[1], b[2]);
+  const wA = r * A[2] * 2, w = wA;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = css(cSh); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+  const ox = -0.16 * w, oy = -0.14 * w;
+  ctx.strokeStyle = css(cMid); ctx.lineWidth = w * 0.70; ctx.beginPath(); ctx.moveTo(A[0] + ox, A[1] + oy); ctx.lineTo(B[0] + ox, B[1] + oy); ctx.stroke();
+  ctx.strokeStyle = css(cHi, 0.75); ctx.lineWidth = w * 0.30; ctx.beginPath(); ctx.moveTo(A[0] + ox * 1.6, A[1] + oy * 1.6); ctx.lineTo(B[0] + ox * 1.6, B[1] + oy * 1.6); ctx.stroke();
+  ctx.lineCap = 'butt';
+}
+function limb(pts3, r, cHi, cMid, cSh) {
+  const q = pts3.map(p => P(p[0], p[1], p[2])), w = r * q[0][2] * 2;
+  const run = (ox, oy) => { ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0] + ox, p[1] + oy) : ctx.moveTo(p[0] + ox, p[1] + oy)); ctx.stroke(); };
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = css(cSh); ctx.lineWidth = w; run(0, 0);
+  const ox = -0.16 * w, oy = -0.14 * w;
+  ctx.strokeStyle = css(cMid); ctx.lineWidth = w * 0.70; run(ox, oy);
+  ctx.strokeStyle = css(cHi, 0.7); ctx.lineWidth = w * 0.28; run(ox * 1.6, oy * 1.6);
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+}
+function ball(p, r, cHi, cMid, cSh, ang = 0, elong = 1) {
+  const q = P(p[0], p[1], p[2]), R = r * q[2];
+  const g = ctx.createRadialGradient(q[0] - R * 0.38, q[1] - R * 0.42, R * 0.05, q[0] - R * 0.1, q[1] - R * 0.1, R * 1.15);
+  g.addColorStop(0, css(cHi)); g.addColorStop(0.5, css(cMid)); g.addColorStop(1, css(cSh));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(q[0], q[1], R * elong, R, ang, 0, TAU); ctx.fill();
+}
+// one desk cluster ----------------------------------------------------------------------------------------------
+const DESK_Y = 0.76, TH = 0.042, UNIT_H = 0.86;
+const STACK = [0.40, 0.20], UNITP = [1.17, 0.0], GOLDP = [-0.16, 0.18];
+const SEAT0 = 0.27, SEAT1 = -0.07;      // the chair rolls along the desk as the figure turns to the other work
+function clusterState(r, c, t) {
+  const X = c * PX, Z = r * PZ, rr = mod(r, ROWS);
+  const h = i => hash(rr, c, i);
+  const waveZ = cam.tz + WAVE0;
+  const tau = (waveZ - (Z + KX * (X - cam.tx)) ) / SPEED + (h(1) - 0.5) * 0.9;
+  return { X, Z, r, c, rr, h, tau, t };
+}
+function drawShadow(s) {
+  const { X, Z, tau } = s;
+  const sp = (pts, hgt) => {
+    const n = pts.length, dx = SHX * hgt, dz = SHZ * hgt;
+    sctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      const A = P(a[0], 0, a[1]), B = P(b[0], 0, b[1]), C = P(b[0] + dx, 0, b[1] + dz), D = P(a[0] + dx, 0, a[1] + dz);
+      sctx.moveTo(A[0], A[1]); sctx.lineTo(B[0], B[1]); sctx.lineTo(C[0], C[1]); sctx.lineTo(D[0], D[1]); sctx.closePath();
+    }
+    for (let i = 0; i < n; i++) { const q = P(pts[i][0] + dx, 0, pts[i][1] + dz); if (i) sctx.lineTo(q[0], q[1]); else sctx.moveTo(q[0], q[1]); }
+    sctx.closePath();
+    sctx.fill('nonzero');
+  };
+  sp(place(SH.desk, X, Z, 0), DESK_Y);
+  sp(place(SH.base, X + lerp(SEAT0, SEAT1, sm(seg(tau, 3.0, 4.6))), Z + 0.78, 0), 1.0);
+  const rise = eo(seg(tau, 0, 1.4));
+  if (rise > 0.01) sp(place(SH.unit, X + UNITP[0], Z + UNITP[1], 0), UNIT_H * rise);
+}
+function goldFill(pts, y, t, hh, al) {
+  const b = bounds(pts, y);
+  const g = ctx.createLinearGradient(b[0], b[1], b[2], b[3]);
+  const m = 0.42 + 0.22 * Math.sin(TAU * (2 * t / LOOP + hh));
+  g.addColorStop(0, css(COL.goldHi, al)); g.addColorStop(clamp(m - 0.18, 0.02, 0.9), css(mix(COL.goldHi, COL.gold, 0.55), al));
+  g.addColorStop(clamp(m, 0.05, 0.95), css(COL.goldHi, al)); g.addColorStop(clamp(m + 0.2, 0.08, 0.98), css(COL.gold, al)); g.addColorStop(1, css(COL.goldLo, al));
+  return g;
+}
+// small glyph-like bars on a tile top (abstract 'content', never letters)
+function bars(x, z, rot, y, rows, col, al, w = 0.15, gap = 0.062) {
+  const c = Math.cos(rot), s = Math.sin(rot);
+  ctx.strokeStyle = css(col, al); ctx.lineCap = 'round';
+  for (let i = 0; i < rows.length; i++) {
+    const lz = (i - (rows.length - 1) / 2) * gap, x0 = -w / 2, x1 = -w / 2 + w * rows[i];
+    const A = P(x + x0 * c - lz * s, y, z + x0 * s + lz * c), B = P(x + x1 * c - lz * s, y, z + x1 * s + lz * c);
+    ctx.lineWidth = Math.max(1, 0.02 * A[2]); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+  }
+  ctx.lineCap = 'butt';
+}
+function drawCluster(s) {
+  const { X, Z, h, tau, t } = s;
+  const nSq = 4;
+  // --- timeline ---
+  const rise = eo(seg(tau, 0, 1.4));
+  const turn = sm(seg(tau, 3.0, 4.6));
+  const wake = sm(seg(tau, 3.5, 4.7));
+  const gU = seg(tau, 4.3, 6.0), gDrop = eo(gU), gAl = sm(seg(tau, 4.3, 4.9));
+  const ring = seg(tau, 5.75, 6.9);
+  const idleA = Math.sin(TAU * (3 * t / LOOP + h(7))), idleB = Math.sin(TAU * (2 * t / LOOP + h(8)));
+  // --- figure pose ---
+  const psi = lerp(0.30, -0.24, turn) - 0.22 * Math.sin(Math.PI * turn) + 0.02 * idleB;
+  const seat = [X + lerp(SEAT0, SEAT1, turn), Z + 0.76];
+  const f = [Math.sin(psi), -Math.cos(psi)], rv = [Math.cos(psi), Math.sin(psi)];
+  const lean = lerp(0.21, 0.14, turn);
+  const chest = [seat[0] + f[0] * lean, 1.03, seat[1] + f[1] * lean];
+  const headC = [chest[0] + f[0] * 0.075, 1.30 - 0.012 * (1 - turn) + 0.004 * idleA, chest[2] + f[1] * 0.075];
+  // garment and hair tones vary per desk: people, not machines
+  const gi = Math.floor(h(15) * 4) % 4;
+  const GB = [[214, 204, 242], [176, 158, 220], [132, 110, 196], [100, 78, 170]][gi];
+  const G = { hi: mix(GB, COL.white, 0.45), mid: GB, sh: mix(GB, COL.figDeep, 0.6), deep: mix(GB, [50, 30, 110], 0.75) };
+  const hi2 = Math.floor(h(16) * 3) % 3, hairStyle = Math.floor(h(17) * 3) % 3;
+  const HB = [[58, 36, 120], [92, 70, 156], [40, 22, 92]][hi2];
+  // --- chair ---
+  const cpsi = psi * 0.85, cf = [Math.sin(cpsi), -Math.cos(cpsi)];
+  pathAt(ctx, place(SH.base, seat[0], seat[1], 0), 0.02); ctx.fillStyle = css(COL.deskPanel); ctx.fill();
+  capsule([seat[0], 0.04, seat[1]], [seat[0], 0.4, seat[1]], 0.035, COL.chairHi, COL.chair, COL.deskPanel);
+  prism(place(SH.back, seat[0] - cf[0] * 0.27, seat[1] - cf[1] * 0.27, cpsi), 0.52, 1.02, COL.chairHi, COL.chair);
+  prism(place(SH.seat, seat[0], seat[1], cpsi), 0.41, 0.48, COL.chairHi, COL.chair);
+  // --- legs (seen under the desk) ---
+  for (const sgn of [-1, 1]) {
+    const kx = seat[0] + f[0] * 0.40 + rv[0] * 0.11 * sgn, kz = seat[1] + f[1] * 0.40 + rv[1] * 0.11 * sgn;
+    capsule([seat[0] + rv[0] * 0.1 * sgn, 0.55, seat[1] + rv[1] * 0.1 * sgn], [kx, 0.55, kz], 0.075, COL.fig, COL.figSh, COL.figDeep);
+    capsule([kx, 0.52, kz], [kx + f[0] * 0.05, 0.09, kz + f[1] * 0.05], 0.06, COL.figSh, COL.figDeep, mul(COL.figDeep, 0.75));
+    capsule([kx + f[0] * 0.05, 0.05, kz + f[1] * 0.05], [kx + f[0] * 0.2, 0.05, kz + f[1] * 0.2], 0.05, COL.figSh, COL.figDeep, mul(COL.figDeep, 0.75));
+  }
+  // --- torso, neck, head ---
+  capsule([seat[0], 0.62, seat[1]], [chest[0], 0.93, chest[2]], 0.19, G.mid, mix(G.mid, G.sh, 0.55), G.deep);
+  capsule([chest[0] - rv[0] * 0.17, 1.03, chest[2] - rv[1] * 0.17], [chest[0] + rv[0] * 0.17, 1.03, chest[2] + rv[1] * 0.17], 0.125, G.hi, G.mid, G.sh);
+  if (hairStyle === 2) capsule([headC[0] - f[0] * 0.09, 1.27, headC[2] - f[1] * 0.09], [chest[0] - f[0] * 0.13, 1.10, chest[2] - f[1] * 0.13], 0.105, mix(HB, COL.lilac, 0.35), HB, mul(HB, 0.8));
+  capsule([chest[0], 1.10, chest[2]], [headC[0], 1.2, headC[2]], 0.045, COL.fig, COL.figSh, COL.figSh);
+  {
+    const a = P(headC[0], headC[1], headC[2]), b = P(headC[0] + f[0] * 0.1, headC[1], headC[2] + f[1] * 0.1);
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), R = 0.128 * a[2];
+    ball(headC, 0.128, COL.figHi, COL.fig, COL.figSh, ang, 1.1);
+    // hair: a soft cap over the crown and the back of the head (no face is ever drawn)
+    const back = [0.062, 0.076, 0.07][hairStyle], upk = [0.08, 0.066, 0.075][hairStyle];
+    const hc = P(headC[0] - f[0] * back, headC[1] + upk, headC[2] - f[1] * back);
+    ctx.save(); ctx.beginPath(); ctx.ellipse(a[0], a[1], R * 1.1 + 0.6, R + 0.6, ang, 0, TAU); ctx.clip();
+    const hg = ctx.createRadialGradient(hc[0] - R * 0.35, hc[1] - R * 0.4, R * 0.05, hc[0], hc[1], R * 1.1);
+    hg.addColorStop(0, css(mix(HB, COL.lilac, 0.45))); hg.addColorStop(0.6, css(HB)); hg.addColorStop(1, css(mul(HB, 0.8)));
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(hc[0], hc[1], R * 1.06, R * 0.93, ang, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  // --- AI unit (rises from a floor slot beside the desk) ---
+  const ux = X + UNITP[0], uz = Z + UNITP[1], uh = UNIT_H * rise;
+  let arrived = 0, pulse = 0;
+  const sqT = [];
+  for (let k = 0; k < nSq; k++) {                // k = order of departure; the top of the stack leaves first
+    const t0 = 1.55 + k * 0.62, u = seg(tau, t0, t0 + 1.2);
+    sqT.push(u); if (u >= 1) arrived++;
+    pulse = Math.max(pulse, tau > t0 + 1.2 ? Math.exp(-(tau - t0 - 1.2) * 1.6) : 0);
+  }
+  if (rise > 0.004) {
+    const up = place(SH.unit, ux, uz, 0);
+    const lit = clamp(0.25 + 0.75 * arrived / nSq) * rise;
+    prism(up, 0, uh, mix(COL.unitSide, COL.unitTop, 0.55 + 0.45 * rise), COL.unitSide, { edge: css(COL.unitLine, 0.22 + 0.3 * lit), edgeW: 1.2 });
+    // inset tray on the top and a slim line of light down the face towards the viewer
+    pathAt(ctx, place(rrect(0.15, 0.50, 0.03), ux, uz, 0), uh); ctx.fillStyle = css(mix(COL.unitSide, COL.unitTop, 0.25)); ctx.fill();
+    const breath = 0.86 + 0.14 * Math.sin(TAU * (4 * t / LOOP + h(9)));
+    const la = clamp((0.30 + 0.55 * lit + 0.35 * pulse) * breath) * rise;
+    const zf = uz - 0.30, A = P(ux, uh * 0.90, zf), B = P(ux, uh * 0.10, zf);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = css(COL.unitLine, la * 0.22); ctx.lineWidth = 0.06 * A[2]; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+    ctx.strokeStyle = css(mix(COL.unitLine, COL.white, 0.35 * lit), la); ctx.lineWidth = Math.max(1.4, 0.018 * A[2]); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+    // second line along the long face that looks at the desk
+    const C1 = P(ux - 0.12, uh * 0.86, uz - 0.22), C2 = P(ux - 0.12, uh * 0.86, uz + 0.22);
+    ctx.strokeStyle = css(COL.unitLine, la * 0.8); ctx.lineWidth = Math.max(1.1, 0.012 * C1[2]); ctx.beginPath(); ctx.moveTo(C1[0], C1[1]); ctx.lineTo(C2[0], C2[1]); ctx.stroke();
+    ctx.lineCap = 'butt';
+  }
+  // --- desk ---
+  prism(place(rrect(0.05, 0.80, 0.01, 1), X + 0.80, Z, 0), 0, DESK_Y - 0.04, COL.deskPanel, COL.deskPanel);
+  prism(place(rrect(0.05, 0.80, 0.01, 1), X - 0.80, Z, 0), 0, DESK_Y - 0.04, COL.deskPanel, mul(COL.deskSide, 0.82));
+  const dp = place(SH.desk, X, Z, 0), db = bounds(dp, DESK_Y);
+  const dg = ctx.createLinearGradient(db[0], db[1], db[2], db[3]);
+  dg.addColorStop(0, css(mix(COL.deskTop, COL.lilac, 0.08 + 0.12 * wake))); dg.addColorStop(1, css(mix(COL.deskTop2, COL.deskTop, 0.5 * wake)));
+  prism(dp, DESK_Y - 0.045, DESK_Y, dg, COL.deskSide, { edge: css(COL.pale, 0.20), edgeW: 1 });
+  // warm tint under the gold tile once it is there
+  const gU0 = 1 - eo(seg(tau, 4.3, 6.0)), gx = X + GOLDP[0] + 0.22 * gU0, gz = Z + GOLDP[1] - 0.62 * gU0;
+  // --- other (non-repetitive) tiles: pushed aside and dim before, brought forward and bright after ---
+  const kinds = [OTHERS[Math.floor(h(2) * 4) % 4]]; kinds.push(OTHERS[(OTHERS.indexOf(kinds[0]) + 1 + Math.floor(h(3) * 3)) % 4]);
+  const before = [[-0.64, 0.24, 0.5], [-0.66, -0.18, -0.3]], after = [[-0.64, 0.19, 0.15], [-0.36, -0.24, -0.1]];
+  const tileShadow = (pts, y, hgt, al) => { pathAt(ctx, pts.map(p => [p[0] + SHX * hgt, p[1] + SHZ * hgt]), y); ctx.fillStyle = css(COL.shadow, al); ctx.fill(); };
+  for (let i = 0; i < 2; i++) {
+    const w = sm(seg(wake, i * 0.25, 0.75 + i * 0.25));
+    const hop = Math.sin(Math.PI * w) * 0.05;
+    const pts = place(SH[kinds[i]], X + lerp(before[i][0], after[i][0], w), Z + lerp(before[i][1], after[i][1], w), lerp(before[i][2] + h(10 + i), after[i][2], w));
+    tileShadow(pts, DESK_Y, TH + hop, 0.30);
+    prism(pts, DESK_Y + hop, DESK_Y + TH + hop, mix(mix(COL.white, COL.deskTop, 0.50), COL.white, w), mix(mix(COL.whiteSide, COL.deskSide, 0.55), COL.whiteSide, w));
+  }
+  // --- repetitive square tiles: stack on the desk -> hop across to the unit ---
+  const sqDraw = [];
+  for (let k = 0; k < nSq; k++) {
+    const i = nSq - 1 - k, u = sm(sqT[k]);         // i = height index in the desk stack
+    const rot0 = (hash(s.rr, s.c, 20 + i) - 0.5) * 0.22, rot1 = (hash(s.rr, s.c, 30 + k) - 0.5) * 0.10;
+    const x0 = X + STACK[0] + (hash(s.rr, s.c, 40 + i) - 0.5) * 0.03, z0 = Z + STACK[1] + (hash(s.rr, s.c, 50 + i) - 0.5) * 0.03;
+    const x = lerp(x0, ux, u), z = lerp(z0, uz + 0.0, u);
+    const y = lerp(DESK_Y + i * TH, UNIT_H + k * TH, u) + Math.sin(Math.PI * u) * 0.17;
+    sqDraw.push({ key: u > 0 ? 10 + k : i, x0, z0, ya: DESK_Y + i * TH, yb: UNIT_H + k * TH, x, z, y, rot: lerp(rot0, rot1 + Math.PI / 2, u), u, i });
+  }
+  sqDraw.sort((a, b) => a.key - b.key);
+  for (const q of sqDraw) {
+    // while crossing the gap a square turns to fit the slim tray (0.30 -> 0.20 wide)
+    const fit = sm(seg(q.u, 0.35, 0.95));
+    const shp = fit > 0 ? rrect(0.30, lerp(0.30, 0.20, fit), 0.045) : SH.square;
+    const pts = place(shp, q.x, q.z, q.rot);
+    if (q.u < 0.5 && q.i === 0 || (q.u > 0 && q.u < 0.6)) tileShadow(pts, DESK_Y, q.y - DESK_Y + TH, 0.26 * (1 - seg(q.u, 0.3, 0.6)));
+    const glow = Math.sin(Math.PI * clamp(q.u));
+    if (q.u > 0.02 && q.u < 0.995) {
+      ctx.lineCap = 'round';
+      for (let j = 0; j < 9; j++) {
+        const u0 = Math.max(0, q.u - 0.34 * (j + 1) / 9), u1 = Math.max(0, q.u - 0.34 * j / 9);
+        const at = u => P(lerp(q.x0, ux, u), lerp(q.ya, q.yb, u) + Math.sin(Math.PI * u) * 0.17 + TH / 2, lerp(q.z0, uz, u));
+        const A = at(u0), B = at(u1);
+        ctx.strokeStyle = css(COL.pale, 0.34 * (1 - j / 9) * glow); ctx.lineWidth = Math.max(1, 0.05 * A[2] * (1 - j / 10));
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      ctx.lineCap = 'butt';
+    }
+    prism(pts, q.y, q.y + TH, mix(COL.sq, COL.pale, 0.12 + 0.5 * glow), COL.sqSide, { edge: css(COL.pale, 0.35), edgeW: 0.8 });
+    bars(q.x, q.z, q.rot, q.y + TH, [1, 1, 1], COL.sqSide, 0.8 * (1 - fit * 0.4), lerp(0.16, 0.14, fit), lerp(0.07, 0.045, fit));
+  }
+  // --- gold tile shadow / tint on the desk ---
+  const gy = DESK_Y + (1 - gDrop) * 0.8;
+  const grot = Math.PI / 4 * 0 + (1 - gDrop) * 1.1 + 0.06 * (h(12) - 0.5);
+  const gp = place(SH.gold, gx, gz, grot);
+  if (gAl > 0.01) {
+    const hg = gy - DESK_Y;
+    const tint = P(gx, DESK_Y, gz), R = 0.55 * tint[2];
+    ctx.save(); pathAt(ctx, dp, DESK_Y); ctx.clip();
+    const tg = ctx.createRadialGradient(tint[0], tint[1], 0, tint[0], tint[1], R);
+    tg.addColorStop(0, css(COL.gold, 0.20 * gDrop * gAl)); tg.addColorStop(1, css(COL.gold, 0));
+    ctx.fillStyle = tg; ctx.fillRect(tint[0] - R, tint[1] - R, 2 * R, 2 * R);
+    pathAt(ctx, gp.map(p => [p[0] + SHX * (hg + TH) * 0.7, p[1] + SHZ * (hg + TH) * 0.7]), DESK_Y);
+    ctx.fillStyle = css(COL.shadow, 0.34 * gAl * (0.35 + 0.65 * gDrop)); ctx.fill();
+    if (ring > 0 && ring < 1) {
+      const k = 1 + 0.9 * eo(ring);
+      pathAt(ctx, place(SH.gold.map(p => [p[0] * k, p[1] * k]), gx, gz, grot), DESK_Y + 0.002);
+      ctx.strokeStyle = css(COL.goldHi, 0.55 * (1 - ring) * (1 - ring)); ctx.lineWidth = 1.4; ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // --- arms: hands rest either side of whatever the figure is working on ---
+  const tgt = [lerp(X + STACK[0], X + GOLDP[0], turn), lerp(Z + STACK[1], Z + GOLDP[1], turn)];
+  const spread = lerp(0.215, 0.235, turn);
+  for (const sgn of [-1, 1]) {
+    const shd = [chest[0] + rv[0] * 0.25 * sgn, 1.0, chest[2] + rv[1] * 0.24 * sgn];
+    const tap = 0.014 * Math.max(0, Math.sin(TAU * ((sgn > 0 ? 6 : 5) * t / LOOP + h(13) + sgn * 0.2))) * (1 - 0.6 * turn);
+    const hand = [tgt[0] + rv[0] * spread * sgn + f[0] * -0.02, DESK_Y + 0.055 + tap, tgt[1] + rv[1] * spread * sgn + f[1] * -0.02];
+    const el = [(shd[0] + hand[0]) / 2 + rv[0] * 0.12 * sgn - f[0] * 0.05, (shd[1] + hand[1]) / 2 + 0.02, (shd[2] + hand[2]) / 2 + rv[1] * 0.12 * sgn - f[1] * 0.05];
+    limb([shd, el, hand], 0.071, G.hi, G.mid, G.sh);
+    ball(hand, 0.066, COL.figHi, COL.fig, COL.figSh);
+  }
+  // --- the gold tile itself ---
+  if (gAl > 0.01) {
+    if (gDrop < 0.995) {
+      const A = P(gx, gy + 0.05, gz), B = P(gx + 0.1, gy + 0.6, gz - 0.3), tg2 = ctx.createLinearGradient(A[0], A[1], B[0], B[1]);
+      tg2.addColorStop(0, css(COL.goldHi, 0.42 * gAl * (1 - gDrop))); tg2.addColorStop(1, css(COL.goldHi, 0));
+      ctx.strokeStyle = tg2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+    }
+    prism(gp, gy, gy + TH * 1.25, goldFill(gp, gy + TH * 1.25, t, h(14), gAl), COL.goldLo, { alpha: gAl, edge: css(COL.goldHi, 0.7 * gAl), edgeW: 1 });
+    bars(gx, gz, grot - 0.26, gy + TH * 1.25, [1, 0.62, 0.85], COL.goldDeep, 0.6 * gAl, 0.2, 0.07);
+  }
+}
+// floor ---------------------------------------------------------------------------------------------------------
+function floorQuad(c, x0, z0, x1, z1) {
+  const a = P(x0, 0, z0), b = P(x1, 0, z0), d = P(x1, 0, z1), e = P(x0, 0, z1);
+  c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath();
+}
+function drawFloor(t, list) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, css(COL.floorDeep)); g.addColorStop(0.45, css(mix(COL.floorDeep, COL.floor, 0.8))); g.addColorStop(1, css(COL.floor));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const waveZ = cam.tz + WAVE0, tz = cam.tz;
+  // wave: the floor behind the front is a little lighter; a soft band trails the front
+  const xa = cam.tx - 22, xb = cam.tx + 24;
+  const strip = (s0, s1, col, al) => {       // s = distance behind the front
+    const A = P(xa, 0, waveZ - s0 - KX * (xa - cam.tx)), B = P(xb, 0, waveZ - s0 - KX * (xb - cam.tx));
+    const C = P(xb, 0, waveZ - s1 - KX * (xb - cam.tx)), D = P(xa, 0, waveZ - s1 - KX * (xa - cam.tx));
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]); ctx.closePath();
+    ctx.fillStyle = css(col, al); ctx.fill();
+  };
+  const NS = 60, S0 = -0.5, S1 = 9;
+  for (let i = 0; i < NS; i++) {
+    const s0 = lerp(S0, S1, i / NS), s1 = lerp(S0, S1, (i + 1) / NS) + 0.02, sc = (s0 + s1) / 2;
+    const al = sc < 0 ? 0.26 * Math.exp(sc / 0.12) : 0.075 + 0.185 * Math.exp(-sc / 1.5);
+    strip(s0, s1, COL.floorHi, al * 1.6);
+  }
+  strip(-0.05, 0.07, COL.lilac, 0.10); strip(-0.012, 0.02, COL.pale, 0.30);
+  // floor line work: tile joints and a slot outline beside every desk
+  ctx.lineWidth = 1;
+  const r0 = Math.floor((tz - 10) / PZ), r1 = Math.ceil((tz + 22) / PZ);
+  ctx.strokeStyle = css(COL.lilac, 0.075);
+  ctx.beginPath();
+  for (let r = r0 * 2; r <= r1 * 2; r++) { const z = (r + 0.5) * PZ / 2 + PZ / 4 * 0; const a = P(xa, 0, z - PZ / 2 * 0 + PZ * 0.5), b = P(xb, 0, z + PZ * 0.5); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+  for (let c = -16; c <= 18; c++) { const x = (c + 0.5) * PX / 2 + 0.52; const a = P(x, 0, tz - 12), b = P(x, 0, tz + 26); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+  ctx.stroke();
+  // pools of light and rugs under each desk
+  for (const s of list) {
+    const q = P(s.X + 0.1, 0, s.Z + 0.15), R = 2.0 * q[2];
+    ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(1, 0.62);
+    const lg = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+    const k = 0.5 + 0.5 * sm(seg(s.tau, 0, 5));
+    lg.addColorStop(0, css(mix(COL.floorHi, COL.lilac, 0.25), 0.30 * k)); lg.addColorStop(1, css(COL.floorHi, 0));
+    ctx.fillStyle = lg; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore();
+    pathAt(ctx, place(rrect(2.75, 2.1, 0.12), s.X + 0.18, s.Z + 0.22, 0), 0);
+    ctx.fillStyle = css(COL.floorDeep, 0.20); ctx.fill();
+    ctx.strokeStyle = css(COL.lilac, 0.13); ctx.lineWidth = 1; ctx.stroke();
+    pathAt(ctx, place(SH.slot, s.X + UNITP[0], s.Z + UNITP[1], 0), 0);
+    ctx.fillStyle = css(COL.shadow, 0.45); ctx.fill();
+    ctx.strokeStyle = css(COL.unitLine, 0.30 + 0.25 * eo(seg(s.tau, -0.4, 1))); ctx.lineWidth = 1.1; ctx.stroke();
+    // cool light from the unit on the floor
+    const rise = eo(seg(s.tau, 0, 1.4));
+    if (rise > 0.01) {
+      const u = P(s.X + UNITP[0] - 0.05, 0, s.Z - 0.42), UR = 0.75 * u[2];
+      ctx.save(); ctx.translate(u[0], u[1]); ctx.scale(1, 0.62);
+      const ug = ctx.createRadialGradient(0, 0, 0, 0, 0, UR);
+      ug.addColorStop(0, css(COL.unitLine, 0.16 * rise)); ug.addColorStop(1, css(COL.unitLine, 0));
+      ctx.fillStyle = ug; ctx.fillRect(-UR, -UR, 2 * UR, 2 * UR); ctx.restore();
+    }
+  }
+  // soft shadows (quarter-res, blurred)
+  sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, W / 4, H / 4); sctx.setTransform(0.25, 0, 0, 0.25, 0, 0);
+  sctx.fillStyle = '#000';
+  for (const s of list) drawShadow(s);
+  s2ctx.clearRect(0, 0, W / 4, H / 4); s2ctx.filter = 'blur(2.6px)'; s2ctx.drawImage(shC, 0, 0); s2ctx.filter = 'none';
+  s2ctx.globalCompositeOperation = 'source-in'; s2ctx.fillStyle = css(COL.shadow); s2ctx.fillRect(0, 0, W / 4, H / 4); s2ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 0.5; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(sh2C, 0, 0, W, H); ctx.globalAlpha = 1;
+}
+// grain (static, seeded) ---------------------------------------------------------------------------------------
+const grainC = mk(256, 256);
+(() => { const g = grainC.getContext('2d'), im = g.createImageData(256, 256); let s = 1234567;
+  for (let i = 0; i < 256 * 256; i++) { s = (Math.imul(s, 1664525) + 1013904223) | 0; const v = ((s >>> 8) & 255); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+  g.putImageData(im, 0, 0); })();
+let grainPat = null;
+// frame ---------------------------------------------------------------------------------------------------------
+window.draw = function (t, T) {
+  setCam(t);
+  const list = [];
+  const r0 = Math.floor((cam.tz - 9) / PZ), r1 = Math.ceil((cam.tz + 20) / PZ);
+  for (let r = r0; r <= r1; r++) for (let c = -7; c <= 9; c++) {
+    const s = clusterState(r, c, t), q = P(s.X, 0.5, s.Z);
+    if (q[3] < 2 || q[0] < -420 || q[0] > W + 420 || q[1] < -260 || q[1] > H + 380) continue;
+    s.depth = q[3]; list.push(s);
+  }
+  list.sort((a, b) => b.depth - a.depth);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  drawFloor(t, list);
+  for (const s of list) drawCluster(s);
+  // atmosphere: far rows sink into the violet
+  const hz = ctx.createLinearGradient(0, 0, 0, H * 0.5);
+  hz.addColorStop(0, css(COL.floorDeep, 0.64)); hz.addColorStop(0.45, css(COL.floorDeep, 0.24)); hz.addColorStop(1, css(COL.floorDeep, 0));
+  ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H * 0.5);
+  // composite with a gentle tilt-shift
+  out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over';
+  out.drawImage(sceneC, 0, 0);
+  bctx.globalCompositeOperation = 'source-over'; bctx.clearRect(0, 0, W, H);
+  bctx.filter = 'blur(4.5px)'; bctx.drawImage(sceneC, 0, 0); bctx.filter = 'none';
+  bctx.globalCompositeOperation = 'destination-in';
+  const mg = bctx.createLinearGradient(0, 0, 0, H);
+  mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(0.16, 'rgba(0,0,0,0.75)'); mg.addColorStop(0.34, 'rgba(0,0,0,0)');
+  mg.addColorStop(0.80, 'rgba(0,0,0,0)'); mg.addColorStop(1, 'rgba(0,0,0,1)');
+  bctx.fillStyle = mg; bctx.fillRect(0, 0, W, H);
+  out.drawImage(blurC, 0, 0);
+  // vignette
+  const vg = out.createRadialGradient(W * 0.5, H * 0.56, H * 0.38, W * 0.5, H * 0.56, H * 1.08);
+  vg.addColorStop(0, 'rgba(14,4,40,0)'); vg.addColorStop(1, 'rgba(14,4,40,0.62)');
+  out.fillStyle = vg; out.fillRect(0, 0, W, H);
+  if (!grainPat) grainPat = out.createPattern(grainC, 'repeat');
+  out.globalCompositeOperation = 'overlay'; out.globalAlpha = 0.05; out.fillStyle = grainPat; out.fillRect(0, 0, W, H);
+  out.globalCompositeOperation = 'source-over'; out.globalAlpha = 1;
+};
+window.draw(0, 12);
+</script></body></html>

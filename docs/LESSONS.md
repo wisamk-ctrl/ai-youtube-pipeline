@@ -1497,3 +1497,27 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   The English My View photo (meant as the government hall) was a robot head: a photo is checked by looking at it, not
   by its gallery name. A `Local:` photo replaced under the same name is now made again (the shot cache keys it by its
   bytes, `visual_assets.shot_cache_key`).
+
+## 2026-12-12 — our own B-roll library: 20 clips made in code, and the HeyGen clips lived only on HeyGen's links
+- **Seen:** the founder asked for a library every video can pick from. Twenty new clips were made in code (HTML +
+  Canvas/WebGL, rendered by headless Chromium and ffmpeg) on one machine, two renders at a time; their sources,
+  masters and notes lived only in that machine's folders. The 20 older HeyGen clips existed only as
+  `resource2.heygen.ai` links in `config/clip_library.yaml`, which HeyGen may expire. The clips' own notes guessed
+  episode names that do not exist (`s2e05-gulf-data-centre-boom`).
+- **Now:** sources in `broll/<slug>/` (npm packages listed, never `node_modules`; generated data built by
+  `npm run build`), the renderer in `scripts/broll_render.py`, one catalogue `broll/catalog.yaml` (40 clips, real
+  reviewed/ folder names in `episodes`, checked by `tests/test_broll_library.py`), and `config/clip_library.yaml`
+  generated from it (`scripts/broll_catalog.py`, `--check-urls` for dead links). Masters go on releases, never git:
+  `broll-v2` (4K), `broll-v1` (1080p), `broll-heygen` (our copies), by `scripts/broll_publish.py` or the
+  `broll-render` workflow (one job per clip). A master counts as finished only when its contact sheet is newer
+  than the mp4 and no render is writing it: the mp4 appears first.
+- **Library first:** a stock shot whose search names a library clip's subject (two or more shared subject words and
+  at least half the search's; colours, light, "data", "animation" do not count) takes the clip before any stock
+  search, each clip at most once an episode, shared with the house fallback. A pinned or kept clip stays; clips
+  that show one event (an outage, a breach) are `by_key_only`; the director sees every key with its "not under"
+  note and may ask by key. A light theme still skips clips on the house violet ground, so the paper explainers
+  do not take the new clips yet (the founder's call).
+- **Blocked in the agent session:** release creation and the HeyGen host were refused there (HTTP 403 from GitHub
+  for releases; the session's network for `resource2.heygen.ai`), so the masters were not uploaded from it.
+  Working rule: a cloud agent session may not be able to create releases; plan the upload through the workflow
+  or a machine where `gh release create` works, and keep the only copy of a render out of a disposable container.

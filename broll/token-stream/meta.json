@@ -1,0 +1,23 @@
+{
+  "slug": "token-stream",
+  "key": "row of glyph tiles extended by gold-picked candidate tile",
+  "says": "A large language model writes by predicting the next piece of text, choosing one from weighted candidates, again and again.",
+  "topics": [
+    "what is an LLM",
+    "next-token prediction",
+    "tokens",
+    "text generation",
+    "model launches",
+    "generative AI basics",
+    "sampling and probability"
+  ],
+  "episodes": [
+    "2026-s1e02-what-is-an-llm",
+    "2026-s3e02-what-ai-really-costs"
+  ],
+  "avoid": "Lines about image or video generation, robotics, chips or data centres; lines claiming the model 'understands' or 'reasons' (the clip shows prediction only).",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d (hand-written perspective projection, layered blur for depth of field)"
+}
