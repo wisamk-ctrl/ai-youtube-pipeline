@@ -1449,6 +1449,10 @@ def main():
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     args = ap.parse_args(argv)
+    PROFILE = 0                                    # TEMP profiling hook: frame >= 1000 selects an ablation
+    if args.start >= 1000:
+        PROFILE = args.start // 1000; args.start %= 1000; args.end = args.start
+    print(f'PROFILE {PROFILE}', flush=True)
     os.makedirs(args.out, exist_ok=True)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -1459,6 +1463,28 @@ def main():
     build_world(scene)
     build_scene(args.preview)
     build_camera(scene)
+    if PROFILE == 1:
+        scene.render.use_motion_blur = False
+    if PROFILE == 2:
+        scene.camera.data.dof.use_dof = False
+    if PROFILE == 3:
+        bpy.data.objects['water'].data.materials[0] = mat_simple('plainwater', (0.004, 0.006, 0.008, 1), 0.05)
+    if PROFILE == 4:
+        for ob in list(bpy.data.objects):
+            if ob.type == 'LIGHT' and ob.name.startswith('lamp'):
+                bpy.data.objects.remove(ob)
+    if PROFILE == 5:
+        for ob in bpy.data.objects:
+            if ob.name.startswith(('tower_', 'midrise', 'lowrise', 'led_bands', 'crown', 'spire')):
+                ob.hide_render = True
+    if PROFILE == 6:
+        for ob in bpy.data.objects:
+            if ob.name.startswith('palm'):
+                ob.hide_render = True
+    if PROFILE == 7:
+        for ob in bpy.data.objects:
+            if ob.name.startswith('dhow_') and ob.type == 'MESH':
+                ob.hide_render = True
 
     import time
     print(f'scene built in {time.time() - T_START:.1f}s', flush=True)
