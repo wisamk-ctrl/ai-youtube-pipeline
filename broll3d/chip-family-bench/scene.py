@@ -62,7 +62,7 @@ WARM = (1.0, 0.90, 0.78)
 
 # chip placements: (x, y, yaw_deg, top_z)  -- y is depth (away from camera)
 CHIPS = {
-    "cpu": (-0.142, 0.016, 9.0, 0.0047),
+    "cpu": (-0.132, 0.016, 9.0, 0.0047),
     "gpu": (-0.030, -0.006, -3.5, 0.0040),
     "tpu": (0.080, 0.014, 11.0, 0.0046),
     "npu": (0.148, -0.010, -16.0, 0.0022),
@@ -919,7 +919,7 @@ def build_scene(preview):
     M["bench"] = mat_bench()
     M["sub"] = mat_simple("pkg_substrate", (0.010, 0.010, 0.014), 0.32, coat=0.8, noise_bump=0.1)
     M["lam"] = mat_simple("laminate_edge", (0.035, 0.032, 0.026), 0.7, noise_bump=0.3)
-    M["nickel"] = mat_lapped_nickel("ihs_nickel", 0.20)
+    M["nickel"] = mat_lapped_nickel("ihs_nickel", 0.24)
     M["nickel_lid"] = mat_lapped_nickel("lid_nickel", 0.24)
     M["ring"] = mat_simple("stiffener", (0.60, 0.60, 0.58), 0.24, metallic=1.0, brushed=True)
     M["gold"] = mat_simple("gold_plating", (0.88, 0.66, 0.32), 0.26, metallic=1.0, noise_bump=0.05)
@@ -1025,8 +1025,9 @@ def build_scene(preview):
         ob.visible_shadow = False
         return ob
 
-    card("card_cyan", (-0.17, 0.40, 0.24), (-0.14, 0.0, 0.0), 0.16, 0.10,
-         mat_emit_card("card_cyan_m", (0.80, 0.92, 1.0), CYAN, 1.6))
+    # its soft lower edge lands on the CPU heat spreader, so the nickel shows a gradient, not a flat tone
+    card("card_cyan", (-0.165, 0.40, 0.262), (-0.13, 0.0, 0.0), 0.16, 0.10,
+         mat_emit_card("card_cyan_m", (0.80, 0.92, 1.0), CYAN, 2.6))
     card("card_gold", (-0.03, 0.40, 0.24), (-0.03, 0.0, 0.0), 0.11, 0.10,
          mat_emit_card("card_gold_m", GOLD, tuple(0.7 * c for c in GOLD), 2.2))
     card("card_azure", (0.12, 0.40, 0.24), (0.11, 0.0, 0.0), 0.18, 0.10,
