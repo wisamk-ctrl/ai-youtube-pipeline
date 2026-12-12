@@ -119,7 +119,7 @@ def sd_poly(x, y, pts, closed=False):
 # layout (metres; X east, Y north, Z up). Site centre at the origin.
 # ----------------------------------------------------------------------------------------------------------------
 SITE = (-270.0, -200.0, 300.0, 200.0)              # graded construction pad
-BLD = (-100.0, -32.0, 100.0, 32.0)                  # data hall footprint
+BLD = (-160.0, -48.0, 160.0, 48.0)                  # data hall footprint
 VILLAGE = (-200.0, 980.0, 340.0, 1300.0)            # Najdi village, graded
 FARM = (440.0, 1300.0, 840.0, 1520.0)               # palm grove / farm plot
 # haul road centreline: from the site's east turning bulb out north-east into the dunes (closed loop is built on it)
@@ -144,14 +144,14 @@ def dune_profile(p):
     return prof ** 1.25
 
 
-def escarp_profile(d):
-    """Tuwaiq-like stepped cliff vs signed distance d (positive = into the plateau)."""
-    talus = 55.0 * smoothstep(-320.0, 40.0, d) ** 1.6
-    low = 85.0 * smoothstep(10.0, 42.0, d)
-    bench = 8.0 * smoothstep(42.0, 150.0, d)
-    up = 75.0 * smoothstep(150.0, 172.0, d)
-    back = 18.0 * smoothstep(172.0, 900.0, d)
-    return talus + low + bench + up + back
+def escarp_profile(d, H=230.0, du=160.0):
+    """Tuwaiq-like cliffed escarpment vs signed distance d (positive = into the plateau)."""
+    talus = 0.26 * H * smoothstep(-320.0, 30.0, d) ** 1.6
+    low = 0.40 * H * smoothstep(10.0, 40.0, d)
+    mid = 0.06 * H * smoothstep(40.0, du, d)
+    up = 0.24 * H * smoothstep(du, du + 28.0, d)
+    back = 0.04 * H * smoothstep(du + 30.0, du + 900.0, d)
+    return talus + low + mid + up + back
 
 
 BUTTES = [(-1500.0, 1900.0, 150.0), (1900.0, 1850.0, 190.0)]
@@ -175,8 +175,12 @@ def terrain_h(x, y):
     h = swell + dunes * (0.15 + 0.85 * plain)
     # escarpment across the northern horizon
     yc = 2350.0 + 230.0 * np.sin(x / 1650.0 + 0.7) + 300.0 * (fbm(x / 1200.0, 0.37 + 0 * x, 3, 23) - 0.5)
-    d = y - yc + 160.0 * (fbm(x / 330.0, y / 330.0, 3, 29) - 0.5)
-    esc = escarp_profile(d) * (0.72 + 0.56 * fbm(x / 2300.0, 1.7 + 0 * x, 2, 77))
+    d = y - yc + 380.0 * (fbm(x / 650.0, y / 650.0, 4, 29) - 0.5)
+    Hh = 170.0 + 110.0 * fbm(x / 2300.0, 1.7 + 0 * x, 2, 77)
+    du = 90.0 + 190.0 * fbm(x / 800.0, y / 800.0, 2, 83)
+    esc = escarp_profile(d, Hh, du)
+    cz = smoothstep(-80.0, 20.0, d) * smoothstep(du + 60.0, 0.0, d)
+    esc = esc - 30.0 * ridged(x / 60.0, y / 260.0, 3, 91) ** 2 * cz
     wadi = smoothstep(0.80, 0.96, ridged(x / 650.0, y / 900.0, 3, 37)) * smoothstep(-40.0, 120.0, d)
     esc = esc * (1.0 - 0.55 * wadi)
     for bx, by, br in BUTTES:
@@ -425,6 +429,8 @@ class NT:
         sh = shader.outputs[0] if hasattr(shader, 'outputs') else shader
         if fog:
             sh = self.fog(sh)
+            # the haze emission is a camera-ray effect only: keep these meshes out of the light tree
+            self.m.cycles.emission_sampling = 'NONE'
         self.l(sh, self.out.inputs['Surface'])
         return self.m
 
@@ -480,11 +486,11 @@ def mat_terrain():
     # limestone escarpment: strata bands in Z, wind-scoured, varnished cap
     mp = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mp.inputs['Vector'])
     mp.inputs['Scale'].default_value = (0.08, 0.08, 1.0)
-    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.09, Distortion=2.5,
+    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.05, Distortion=4.0,
                **{'Detail': 3.0, 'Detail Scale': 1.2})
     t.l(mp.outputs[0], wave.inputs['Vector'])
     strata = wave.outputs['Fac']
-    rock = t.mix(strata, lin(198, 168, 128), lin(150, 116, 86))
+    rock = t.mix(t.math('MULTIPLY', strata, 0.55), lin(198, 168, 128), lin(150, 116, 86))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 1.0, True), rock, lin(214, 190, 150))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.55), 1.0, True), rock, lin(120, 88, 66))
     rmask = t.math('MULTIPLY', t.smooth(0.12, 0.40, slope), t.smooth(22.0, 45.0, pz))
@@ -506,7 +512,7 @@ def mat_terrain():
     t.l(mr.outputs[0], rip.inputs['Vector'])
     h = t.math('MULTIPLY', rip.outputs['Fac'], t.math('MULTIPLY', fade, 0.5))
     h = t.math('ADD', h, t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 6, 0.65), 1.2))
-    h = t.math('ADD', h, t.math('MULTIPLY', t.math('MULTIPLY', strata, rmask), 6.0))
+    h = t.math('ADD', h, t.math('MULTIPLY', t.math('MULTIPLY', strata, rmask), 2.0))
     nrm = t.bump(h, 0.25, 1.0)
     rough = t.math('ADD', 0.86, t.math('MULTIPLY', n3, 0.1))
     b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
@@ -604,7 +610,9 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     b = t.bsdf(base, 0.3)
     b.inputs['Emission Color'].default_value = col
     b.inputs['Emission Strength'].default_value = strength
-    return t.done(b)
+    m = t.done(b)
+    m.cycles.emission_sampling = 'AUTO'
+    return m
 
 
 def mat_glass_dark():
@@ -766,20 +774,20 @@ def build_hall(M):
     D = MB()     # deck
     K = MB()     # concrete
     x0, y0, x1, y1 = BLD
-    XS = np.arange(x0, x1 + 0.1, 10.0)
-    YS = [-32.0, -16.0, 0.0, 16.0, 32.0]
+    XS = np.arange(x0, x1 + 0.1, 16.0)
+    YS = list(np.arange(y0, y1 + 0.1, 16.0))
     Z0 = 0.45; L1 = 10.0; L2 = 20.0
     # slab, pile caps for the unbuilt end, edge kerb
-    K.box(((x0 + 60 + x1) / 2 - 30, 0, Z0 / 2), (x1 - x0 + 4 - 40, y1 - y0 + 4, Z0))
-    K.box((x1 - 18, 0, 0.12), (40, y1 - y0 + 4, 0.24))
+    K.box(((x0 + x1 - 64) / 2, 0, Z0 / 2), (x1 - x0 + 4 - 64, y1 - y0 + 4, Z0))
+    K.box((x1 - 30, 0, 0.12), (64, y1 - y0 + 4, 0.24))
     for x in XS:
         for y in YS:
             K.box((x, y, Z0 + 0.3), (1.4, 1.4, 0.6))
 
     def col_h(x):
-        if x <= 60: return L2
-        if x <= 70: return L2 if rng.random() > 0.3 else L1
-        if x <= 80: return L1
+        if x <= 96: return L2
+        if x <= 112: return L2 if rng.random() > 0.3 else L1
+        if x <= 128: return L1
         return 0.0
     tops = {}
     for x in XS:
@@ -790,7 +798,7 @@ def build_hall(M):
             S.ibeam((x, y, Z0 + 0.6), (x, y, Z0 + h), 0.6, 0.5, mi=0)
             tops[(x, y)] = h
     # first-floor beams (z=L1) and roof-level beams (z=L2)
-    for lev, xmax in ((L1, 80.0), (L2, 60.0)):
+    for lev, xmax in ((L1, 128.0), (L2, 96.0)):
         z = Z0 + lev
         for xa, xb in zip(XS[:-1], XS[1:]):
             if xb > xmax:
@@ -807,20 +815,20 @@ def build_hall(M):
         # secondary floor beams every 2.5 m in finished bays
         if lev == L1:
             for xa in XS[:-1]:
-                if xa + 10 > 30:
+                if xa + 16 > 48:
                     continue
-                for xs_ in np.arange(xa + 2.5, xa + 10, 2.5):
+                for xs_ in np.arange(xa + 2.67, xa + 16, 2.67):
                     S.beam((xs_, y0, z - 0.25), (xs_, y1, z - 0.25), 0.18, 0, 0.5)
     # composite floor deck at L1 for x < -30 (concrete topping)
-    K.box(((x0 + -30) / 2, 0, Z0 + L1 + 0.1), (-30 - x0, y1 - y0, 0.2))
+    K.box(((x0 + -48) / 2, 0, Z0 + L1 + 0.1), (-48 - x0, y1 - y0, 0.2))
     # roof trusses (Warren) across the width at each grid line x <= 30, depth 2.6 m
     zt = Z0 + L2
     for x in XS:
-        if x > 30:
+        if x > 48:
             continue
         S.beam((x, y0, zt + 2.6), (x, y1, zt + 2.6), 0.3, 0, 0.3)
         S.beam((x, y0, zt), (x, y1, zt), 0.3, 0, 0.3)
-        ys_ = np.linspace(y0, y1, 17)
+        ys_ = np.linspace(y0, y1, 25)
         for k_, (ya, yb) in enumerate(zip(ys_[:-1], ys_[1:])):
             za, zb = (zt, zt + 2.6) if k_ % 2 == 0 else (zt + 2.6, zt)
             S.beam((x, ya, za), (x, yb, zb), 0.14, 1)
@@ -832,21 +840,21 @@ def build_hall(M):
         for y in np.arange(y0, y1 + 0.1, 2.0):
             S.beam((xa, y, zt + 2.75), (xb, y, zt + 2.75), 0.12, 1, 0.25)
     # roof deck sheets for x < -40 (some sheets still missing near the working edge)
-    for xa in np.arange(x0, -40.0, 10.0):
+    for xa in np.arange(x0, -64.0, 16.0):
         for y in np.arange(y0, y1, 2.0):
-            if xa > -60 and rng.random() < 0.35:
+            if xa > -100 and rng.random() < 0.35:
                 continue
-            D.box((xa + 5, y + 1, zt + 2.95), (9.96, 1.98, 0.06))
+            D.box((xa + 8, y + 1, zt + 2.95), (15.96, 1.98, 0.06))
     # cross bracing in end bays on the long walls and at the gable
-    for xa in (x0, 50.0):
+    for xa in (x0, 80.0):
         for y in (y0, y1):
             for zl, zh in ((Z0 + 0.6, Z0 + L1), (Z0 + L1, Z0 + L2)):
-                S.beam((xa, y, zl), (xa + 10, y, zh), 0.1, 1)
-                S.beam((xa, y, zh), (xa + 10, y, zl), 0.1, 1)
+                S.beam((xa, y, zl), (xa + 16, y, zh), 0.1, 1)
+                S.beam((xa, y, zh), (xa + 16, y, zl), 0.1, 1)
     # wall girts on long walls where frame is complete but not yet clad
     for y in (y0, y1):
         for xa, xb in zip(XS[:-1], XS[1:]):
-            if xb > 60 or xa < -50:
+            if xb > 96 or xa < -80:
                 continue
             for z in np.arange(Z0 + 2.5, Z0 + L2, 2.5):
                 S.beam((xa, y - 0.25 * np.sign(y), z), (xb, y - 0.25 * np.sign(y), z), 0.12, 1, 0.2)
@@ -857,18 +865,18 @@ def build_hall(M):
             for z in np.arange(Z0 + 0.6, zt_, 2.5):
                 C.box((x + 2.5, y + out * 0.35, z + 1.25), (4.98, 0.12, 2.48))
     full = lambda x: Z0 + L2 + 0.2
-    clad_wall(y0, x0, -50.0, full, -1)
-    clad_wall(y1, x0, -50.0, full, 1)
-    clad_wall(y0, -50.0, -20.0, lambda x: Z0 + 0.6 + 2.5 * (3 if x < -35 else 2), -1)
-    clad_wall(y1, -50.0, -30.0, lambda x: Z0 + 0.6 + 2.5 * 4, 1)
+    clad_wall(y0, x0, -80.0, full, -1)
+    clad_wall(y1, x0, -80.0, full, 1)
+    clad_wall(y0, -80.0, -32.0, lambda x: Z0 + 0.6 + 2.5 * (3 if x < -56 else 2), -1)
+    clad_wall(y1, -80.0, -48.0, lambda x: Z0 + 0.6 + 2.5 * 4, 1)
     for y in np.arange(y0, y1, 5.0):        # west gable
         for z in np.arange(Z0 + 0.6, Z0 + L2 + 0.2, 2.5):
             C.box((x0 - 0.35, y + 2.5, z + 1.25), (0.12, 4.98, 2.48))
     # louvred equipment openings (dark) in the clad gable
-    S.box((x0 - 0.45, -8, Z0 + 5), (0.1, 10, 6), mi=2)
+    S.box((x0 - 0.45, -8, Z0 + 5), (0.1, 14, 6), mi=2)
     # stacked steel members on the ground at the east end, and a few loose bundles
     for k_ in range(7):
-        bx = 116 + (k_ % 4) * 6.0; by = -12 + (k_ // 4) * 22.0
+        bx = x1 + 18 + (k_ % 4) * 6.0; by = -12 + (k_ // 4) * 22.0
         for lyr in range(3):
             for m in range(6):
                 S.box((bx, by + m * 0.7, 0.35 + lyr * 0.65), (12.0, 0.5, 0.6), mi=0)
@@ -882,7 +890,7 @@ def build_hall(M):
         add_bevel(ob, w)
     # scissor lifts / MEWPs along the south wall and two inside
     mw = MB()
-    for (x, y) in ((-44, -38), (-27, -38.5), (-12, -37), (14, -37.5), (-62, -38)):
+    for (x, y) in ((-70, -54), (-43, -54.5), (-19, -53), (22, -53.5), (-99, -54)):
         mw.box((x, y, 0.6), (2.4, 1.2, 1.0), mi=0)
         for lv in range(5):
             mw.beam((x - 1.1, y, 1.1 + lv * 1.6), (x + 1.1, y, 2.7 + lv * 1.6), 0.08, 1)
@@ -1040,11 +1048,11 @@ def build_chiller_yard(M):
                 k += 1
     # installed units on the plant deck along the clad section's north side (on steel stools)
     for i in range(6):
-        x = -95.0 + i * 12.0
-        instance(me, f'chiller_inst_{i}', (x, 44.0, 1.2), math.pi / 2)
-        tm.box((x, 44.0, 0.6), (11.5, 3.0, 1.2))
+        x = -150.0 + i * 12.0
+        instance(me, f'chiller_inst_{i}', (x, 64.0, 1.2), math.pi / 2)
+        tm.box((x, 64.0, 0.6), (11.5, 3.0, 1.2))
     tm.build('dunnage', [M['timber']])
-    pl = MB(); pl.box((-60.0, 44.0, 0.3), (78.0, 6.0, 0.6)); pl.build('plant_pad', [M['concrete']])
+    pl = MB(); pl.box((-120.0, 64.0, 0.3), (78.0, 6.0, 0.6)); pl.build('plant_pad', [M['concrete']])
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1440,9 +1448,9 @@ def build_haze(M):
     ob.visible_shadow = False
 
 
-CAM_LENS = 55.0
-CAM_BASE = (-280.0, -700.0, 150.0)
-CAM_TGT = (170.0, 420.0, -20.0)
+CAM_LENS = 40.0
+CAM_BASE = (-260.0, -560.0, 210.0)
+CAM_TGT = (160.0, 500.0, -20.0)
 CAM_ORBIT = (70.0, 30.0, 6.0)
 
 
@@ -1597,19 +1605,28 @@ def main():
     build_palms(M)
     build_shrubs(M)
     # three tower cranes: different heights so the jibs clear each other; slew swings with distinct phases
-    build_crane(M, 'craneA', (-58.0, 44.0), 60.0, 58.0, 18.0, math.radians(-60), math.radians(28), 0.0, 34.0, 46.0, 'steel')
-    build_crane(M, 'craneB', (22.0, -46.0), 72.0, 64.0, 20.0, math.radians(130), math.radians(24), 2.1, 40.0, 40.0, 'chiller')
-    build_crane(M, 'craneC', (86.0, 42.0), 50.0, 52.0, 17.0, math.radians(200), math.radians(32), 4.0, 26.0, 30.0, None)
+    build_crane(M, 'craneA', (-62.0, 64.0), 60.0, 58.0, 18.0, math.radians(-60), math.radians(28), 0.0, 34.0, 46.0, 'steel')
+    build_crane(M, 'craneB', (30.0, -64.0), 72.0, 64.0, 20.0, math.radians(130), math.radians(24), 2.1, 40.0, 40.0, 'chiller')
+    build_crane(M, 'craneC', (128.0, 62.0), 50.0, 52.0, 17.0, math.radians(200), math.radians(32), 4.0, 26.0, 30.0, None)
     build_camera(scene)
     print(f'scene built in {_t.time() - _tb:.1f} s', flush=True)
     if args.build_only:
         print('build ok', flush=True)
         return
 
+    _last = ['']
+    _t0 = [_t.time()]
+
+    def _stats(st):
+        msg = str(st).split('|')[-1].strip()
+        if msg != _last[0] and 'Sample' not in msg:
+            print(f'  [{_t.time() - _t0[0]:6.1f}s] {msg}', flush=True)
+            _last[0] = msg
+    bpy.app.handlers.render_stats.append(_stats)
     frames = [int(v) for v in args.frames.split(',') if v] or list(range(args.start, args.end + 1))
     import time
     for f in frames:
-        t0 = time.time()
+        t0 = time.time(); _t0[0] = t0
         scene.frame_set(f)
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
