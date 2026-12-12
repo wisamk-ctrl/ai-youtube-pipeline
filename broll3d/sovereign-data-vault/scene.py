@@ -117,6 +117,16 @@ def seam_dist(nb, x, period, offset=0.0):
     t = nb.math('FRACT', nb.math('ADD', nb.math('DIVIDE', x, period), 0.5 + offset))
     return nb.math('MULTIPLY', nb.math('ABSOLUTE', nb.math('SUBTRACT', t, 0.5)), period)
 
+def camera_only_detail(m, base, rough):
+    """speed: the full procedural shader only for camera rays (and rays continuing through the cut-out mesh);
+    bounce and reflection rays see a plain BSDF of the same average colour. Cycles skips the unused branch."""
+    nb = NB(m.node_tree); out = nb.N["Material Output"]; full = nb.N["Principled BSDF"]
+    simple = nb.N.new("ShaderNodeBsdfPrincipled"); simple.inputs["Base Color"].default_value = lin(base)
+    simple.inputs["Roughness"].default_value = rough
+    lp = nb.N.new("ShaderNodeLightPath"); mx = nb.N.new("ShaderNodeMixShader")
+    nb.link(lp.outputs["Is Camera Ray"], mx.inputs[0]); nb.link(simple.outputs[0], mx.inputs[1]); nb.link(full.outputs[0], mx.inputs[2])
+    nb.link(mx.outputs[0], out.inputs["Surface"])
+
 def concrete(name, base="#8b8880", floor=False):
     """cast-in-place concrete: plywood formwork panels (seams with lips, per-panel tone, faint wood grain), snap-tie
     holes, bug holes, rust/water streaks running down from the ties, rising damp at the foot of the walls, mottling.
@@ -198,6 +208,7 @@ def concrete(name, base="#8b8880", floor=False):
         h = nb.math('SUBTRACT', nb.math('MULTIPLY', fine, 0.15), nb.math('MULTIPLY', joint, 1.0))
         h = nb.math('SUBTRACT', h, nb.math('MULTIPLY', pores, 0.3))
         nb.link(nb.bump(h, 0.35, 0.003), b.inputs["Normal"])
+    camera_only_detail(m, base, 0.35 if floor else 0.8)
     return m
 
 def painted_steel(name, col, rough=(0.38, 0.62), scale=6.0, scratches=True):
@@ -217,6 +228,7 @@ def painted_steel(name, col, rough=(0.38, 0.62), scale=6.0, scratches=True):
         h = nb.math('SUBTRACT', h, nb.math('MULTIPLY', sc_, 0.3))
     nb.link(col_out, b.inputs["Base Color"])
     nb.link(nb.bump(h, 0.25, 0.0008), b.inputs["Normal"])
+    camera_only_detail(m, col, sum(rough) / 2)
     return m
 
 def galv(name, rough=0.42):
@@ -232,7 +244,7 @@ def galv(name, rough=0.42):
 def wire_mesh(name, plane, pitch=0.05, wire=0.0042):
     """welded wire mesh as a cut-out: wires opaque galvanised, gaps transparent. Beyond ~9 m the grid is far below a
     pixel, so it fades to a constant partial coverage (no moire, no denoiser crawl)."""
-    m = galv(name, 0.38); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
+    m = mat(name, "#a2a6aa", 0.4, 1.0); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
     tc = nb.N.new("ShaderNodeTexCoord"); p = nb.sep(tc.outputs["Object"])
     a, c = {"YZ": (1, 2), "XZ": (0, 2)}[plane]
     da = seam_dist(nb, p[a], pitch); dc = seam_dist(nb, p[c], pitch)
@@ -319,8 +331,8 @@ M_READER = mat("reader", "#0b0c0e", 0.25, 0.0, coat=0.6)
 M_GLASS_DK = mat("glassdk", "#050506", 0.05, 0.0, coat=1.0)
 M_AMBER_LENS = mat("amberlens", "#000000", 0.3, 0.0, "#F59E0B", 30.0)
 M_WARM_LENS = mat("warmlens", "#000000", 0.4, 0.0, None)
-M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = blackbody(2900)
-M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 9.0
+M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = blackbody(3400)
+M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
 M_COOL_LENS = mat("coollens", "#000000", 0.4, 0.0, "#c9f4fb", 9.0)
 M_CYAN_LENS = mat("cyanlens", "#000000", 0.4, 0.0, "#6fe2f3", 10.0)
 M_LED_C = mat("ledc", "#000000", 0.4, 0, "#22D3EE", 60); M_LED_B = mat("ledb", "#000000", 0.4, 0, "#3B82F6", 60)
@@ -447,7 +459,7 @@ mb.obj("conduits", [M_GALV], MOD, smooth=True)
 # mantrap warm ceiling panel (amber-warm threshold light)
 mb = MB(); mb.box(-0.45, 0.45, 1.5, 3.5, 2.985, 3.0, 0); mb.box(-0.5, 0.5, 1.45, 3.55, 2.995, 3.0, 1)
 mb.obj("mantrap_light", [M_WARM_LENS, M_DARKSTEEL], MOD)
-light(MOD, 'AREA', (0, 2.5, 2.98), 110, blackbody(2700), (0.9, 2.0), (0, 0, 0))
+light(MOD, 'AREA', (0, 2.5, 2.98), 70, blackbody(3400), (0.9, 2.0), (0, 0, 0))
 light(MOD, 'AREA', (0, 2.5, 2.9), 12, lin("#F59E0B"), (1.6, 2.4), (0, 0, 0))
 
 # cage hall: mesh fences, posts, rails; racks; trays; luminaires
@@ -577,7 +589,7 @@ wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
 wd.node_tree.nodes["Background"].inputs[0].default_value = lin("#0B0A2A"); wd.node_tree.nodes["Background"].inputs[1].default_value = 0.2
 for k in KS:      # dim violet cove fill along each hall (soft, sourceless-looking ambient that keeps shadows in brand)
     for xv in (-2.6, 2.6):
-        light(sc.collection, 'AREA', (xv, k * L + 8.6, HH - 0.5), 160, lin("#6a4bdc"), (0.3, 7.6))
+        light(sc.collection, 'AREA', (xv, k * L + 8.6, HH - 0.5), 80, lin("#6a4bdc"), (0.3, 7.6))
 # haze: a mist pass (camera distance) adds a faint violet veil in the compositor; far cheaper than a volume
 wd.mist_settings.start = 1.5; wd.mist_settings.depth = 30.0; wd.mist_settings.falloff = 'LINEAR'
 sc.view_layers[0].use_pass_mist = True
@@ -596,11 +608,11 @@ key_linear(co)
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
 try: cy.use_light_tree = True
