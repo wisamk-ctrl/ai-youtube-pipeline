@@ -491,7 +491,7 @@ LANE_Y, LW, LH = 588.0, 120.0, 104.0
 BX, BY, BW, BH, BSP = 740.0, 185.0, 290.0, 250.0, 320.0
 DL = 0.075              # lift / shift duration (loop units, 0.75 s)
 DG = 0.10               # gold arrival duration
-GSRC = (1320.0 - 60, 310.0 - 52, 120.0, 104.0)
+GSRC = (1320.0 - 4, 310.0 - 3.5, 8.0, 7.0)   # gold grows out of the AI panel from a point
 
 
 def ease(t):
@@ -618,7 +618,7 @@ def hero_ui(frame):
         if k == 'G' and T - ta < DG:
             e = ease3((T - ta) / DG)
             rct = lerp_rect(GSRC, (BX, BY, BW, BH), e)
-            draw_card(cv, 'G', *rct, a=min(1.0, 0.15 + 1.6 * e), glow=e)
+            draw_card(cv, 'G', *rct, a=1.0, glow=e)   # opaque: no gold-over-cyan colour mixing
         elif k != 'G' and T - ta < DL:
             e = ease3((T - ta) / DL)
             rct = lerp_rect((XJ, LANE_Y, LW, LH), (BX, BY, BW, BH), e)
@@ -1688,6 +1688,11 @@ def main():
     hero_img = build_scene(a.preview, a.out)
     setup_render(res, a.samples, a.preview)
     print('[office-ai-work] scene built in %.1fs' % (time.time() - t0), flush=True)
+    try:
+        cpu = [l.split(':', 1)[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')]
+        print('[office-ai-work] cpu %s x%d' % (cpu[0] if cpu else '?', os.cpu_count() or 0), flush=True)
+    except Exception:
+        pass
     frames = [int(v) for v in a.frames.split(',')] if a.frames else range(a.start, a.end + 1)
     scn = bpy.context.scene
     for f in frames:
