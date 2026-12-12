@@ -19,6 +19,7 @@ defaults:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # p95 5.5 min (2026-12-11)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q requests faster-whisper "av>=15,<19"

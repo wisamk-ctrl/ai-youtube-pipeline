@@ -1,0 +1,11 @@
+{
+  "name": "arabic-letters-vectors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B-roll clip arabic-letters-vectors: the npm packages its page loads from ./node_modules",
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/noto-kufi-arabic": "^5.3.1",
+    "@fontsource/noto-naskh-arabic": "^5.3.1"
+  }
+}

@@ -101,6 +101,22 @@ def test_fix_instruction_is_explicit():
     assert "hook" in text and "1. At «w»: p → f" in text
 
 
+def test_every_major_defect_on_a_below_bar_axis_goes_to_the_rewrite():
+    """W49 (2026-12-11): pacing stayed at 5-6 because only three fixes ever reached the rewrite."""
+    c = Critique(hook=9, clarity=9, pacing=5, flow=10, arabic=10, value=8, verdict="numbers pile up",
+                 worst_three=[Fix(where="w", problem="p", fix="f")],
+                 defects=[Defect(axis="pacing", severity="major", rule="two numbers in one breath", quote="عشرة وتسعين"),
+                          Defect(axis="pacing", severity="major", rule="two numbers in one breath", quote="مية وخمسين"),
+                          Defect(axis="pacing", severity="minor", rule="pause after a preposition", quote="لـ خمس"),
+                          Defect(axis="value", severity="major", rule="no regional lens", quote="بس هيك")])
+    text = fixes_as_instruction(c, 7)
+    assert "«عشرة وتسعين»" in text and "«مية وخمسين»" in text
+    assert "«لـ خمس»" not in text            # minor: left to the critic's own three fixes
+    assert "«بس هيك»" not in text            # value 8 already clears the bar of 7
+    assert "1. At «w»: p → f" in text
+    assert "Also fix" not in fixes_as_instruction(c)   # no bar given: the old three-fix instruction
+
+
 def test_polish_applies_last_fixes_and_appends_round():
     client = FakeClient()
     cfg = load_settings()

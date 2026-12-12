@@ -370,6 +370,41 @@ def _isolated_srt(srt: Path, dest: Path) -> Path:
     return dest
 
 
+def _words_of(text: str) -> list[str]:
+    import re
+    return re.findall(r"\w+", text.lower())
+
+
+def drop_question_echo(srt: Path, cards: list | None) -> int:
+    """Remove the captions that repeat a question already shown in its on-screen bar (founder 2026-12-12: the
+    same line twice, bar and caption, read as a mistake). A caption goes only when it overlaps a question card
+    in time and nearly all its words are the question's; a caption that runs on into the next sentence stays.
+    Returns how many were removed. Rewrites `srt` in place."""
+    import re
+    qs = [(c.at, c.at + c.seconds, set(_words_of(c.cue.text))) for c in (cards or [])
+          if getattr(c.cue, "kind", "") == "question"]
+    if not qs:
+        return 0
+    def secs(t: str) -> float:
+        h, m, rest = t.strip().split(":")
+        return int(h) * 3600 + int(m) * 60 + float(rest.replace(",", "."))
+    blocks, kept, dropped = re.split(r"\n\s*\n", srt.read_text(encoding="utf-8").strip()), [], 0
+    for b in blocks:
+        lines = b.splitlines()
+        timing = next((ln for ln in lines if "-->" in ln), "")
+        text = " ".join(ln for ln in lines if ln.strip() and "-->" not in ln and not ln.strip().isdigit())
+        if timing:
+            a, z = (secs(x) for x in timing.split("-->"))
+            words = _words_of(text)
+            if words and any(a < qe and qa < z and sum(w in qw for w in words) >= 0.8 * len(words) for qa, qe, qw in qs):
+                dropped += 1
+                continue
+        kept.append(b)
+    srt.write_text("\n\n".join(f"{n}\n" + "\n".join(ln for ln in b.splitlines() if not ln.strip().isdigit())
+                                for n, b in enumerate(kept, 1)) + "\n", encoding="utf-8")
+    return dropped
+
+
 def _geometry(video: Path) -> tuple[str, int, int]:
     """(frame rate as ffprobe writes it, width, height) of the first video stream."""
     import json
@@ -418,6 +453,8 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
              f"BorderStyle=3,Outline={max(1, round(10 * scale))},OutlineColour=&H50201209,BackColour=&H50201209,"
              f"Shadow=0,MarginV={round(56 * scale)},MarginL={round(120 * scale)},MarginR={round(120 * scale)},Alignment=2")
     iso = _isolated_srt(srt, dest.with_suffix(".isolated.srt"))
+    if cards and drop_question_echo(iso, cards):   # the question bar already shows those words
+        log.info("Captions: a question's caption left out where its bar shows the same words")
     # Escape for ffmpeg's filter parser: ':' and '\' inside the path.
     srt_path = str(iso).replace("\\", "\\\\").replace(":", "\\:")
     # a piece without captions: libass refuses an empty file

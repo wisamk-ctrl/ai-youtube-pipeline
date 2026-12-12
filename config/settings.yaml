@@ -25,8 +25,8 @@ ingestion:
     # Regional tech and business outlets (founder 2026-11-22: more local coverage). Feeds checked 2026-11-22.
     # They publish far more than AI, so `ai_only: true` passes only their AI stories (pipeline/ingestion/ai_filter.py);
     # `region` feeds the regional seats in scoring. Tiers are in config/publishers.yaml.
-    - {name: Arabian Business,  url: "https://www.arabianbusiness.com/feed",       region: gulf,   ai_only: true}
-    - {name: ITP.net,           url: "https://www.itp.net/feed",                   region: gulf,   ai_only: true}
+    # Arabian Business and ITP.net: their feeds answered 405 on every run, so they are Google News site searches now
+    # (google_news_sites below, 2026-12-11).
     - {name: Gulf News,         url: "https://gulfnews.com/feed",                  region: gulf,   ai_only: true}   # latest 12 only: the news watch catches the rest
     - {name: Saudi Gazette,     url: "https://saudigazette.com.sa/rssFeed/0",      region: gulf,   ai_only: true}
     - {name: Asharq Al-Awsat,   url: "https://aawsat.com/feed",                    region: gulf,   ai_only: true}   # Arabic
@@ -300,6 +300,8 @@ ingestion:
     # Regional outlets with no usable feed (checked 2026-11-22: MAGNiTT, StartupScene and Menabytes have none at all), filtered to AI news like the regional feeds above.
     - { name: Khaleej Times,     query: "site:khaleejtimes.com", region: gulf,   ai_only: true, max_items: 6 }
     - { name: AGBI,              query: "site:agbi.com",         region: gulf,   ai_only: true, max_items: 4 }   # its feed answers 405 to our browser User-Agent (2026-11-22)
+    - { name: Arabian Business,  query: "site:arabianbusiness.com", region: gulf, ai_only: true, max_items: 6 }   # its feed answered 405 on every run (2026-12-11)
+    - { name: ITP.net,           query: "site:itp.net",          region: gulf,   ai_only: true, max_items: 6 }   # likewise (2026-12-11)
     - { name: Gulf Business,     query: "site:gulfbusiness.com", region: gulf,   ai_only: true, max_items: 4 }
     - { name: Wired Middle East, query: "site:wired.me",         region: gulf,   ai_only: true, max_items: 4 }
     - { name: Jordan Times,      query: "site:jordantimes.com",  region: levant, ai_only: true, max_items: 4 }
@@ -592,6 +594,8 @@ post:
   workers: 4                  # parallel ffmpeg jobs (edit segments, Shorts); 0 = one per CPU
   size_test: true             # 2026-11-30: before a 4K publish render, a 6 s cut through every picture pass at that size (post/smoke.py)
   numbers_gate: warn          # second check on every on-screen figure (scripts/number_check.py): warn | block | off
+  shot_gate: block            # founder 2026-12-12: assemble refuses a card-heavy shot list or a card padded with filler
+  shot_gate_max_card_share: 0.75   # (pipeline/post/shot_gate.py); reviewed/<week>/visuals_ok.txt with a reason lets one pass
   # The visual check (post/visual_check.py, 2026-11-29): a frame of every shot is looked at beside its line.
   # warn = report on the review issue; block = no preview while a flag is unanswered in reviewed/<week>/visual_ok.txt.
   # Stays on warn (founder 2026-12-04): a wrong flag must never hold the Sunday slot.
@@ -762,10 +766,12 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   hour_utc: 15                # 19:00 Gulf
   require_approval: true      # a week's clips wait for `social` approve <week> (the founder's OK)
   youtube_privacy: public
-  tiktok_privacy: SELF_ONLY   # until TikTok audits the app (it rejects public posts from an unaudited app); then PUBLIC_TO_EVERYONE
-  tiktok_mode: inbox          # Shorts go to the founder's TikTok drafts; he pastes the caption and posts (founder 2026-11-20). "direct" needs an audited app
-  tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner) so Shorts post public with the AI label; while TikTok is not connected in Buffer they still go to the drafts
+  tiktok_privacy: SELF_ONLY   # direct route only (unused while tiktok_via is buffer). PUBLIC_TO_EVERYONE once TikTok approves the app review (submitted, "In review" on 2026-12-11)
+  tiktok_mode: inbox          # direct route only (unused while tiktok_via is buffer): "inbox" sends to the founder's drafts; "direct" needs the approved app
+  tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner): Shorts post public with the AI label (live since 25 Nov). Without BUFFER_API_KEY the direct route above is used. Drop this once the app review is approved (task tiktok-audit-watch)
   instagram_api_version: v23.0
+  instagram_user_id: "17841465579773696"   # @aithisweekme: the account the own-app token (INSTAGRAM_GRAPH_TOKEN, 2026-12-12) posts to; not a secret
+  facebook_page_id: "1536506582869115"   # the AI This Week Page: the sign-in asks for it by id when Facebook lists no Page (2026-12-12); not a secret
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#UAE"]   # 2026-12-07: capped per platform (hashtag_limits)
@@ -825,6 +831,9 @@ explainer:                    # explainer Shorts drafted from the approved ranki
 # the "Health: needs a look" issue says so. Every workflow with a schedule needs a line (tests/test_health.py).
 health:
   heygen_min_usd: 15          # warn when the HeyGen API wallet (speech and face clips) falls below this. A week's faces on Avatar 6 in Arabic and English: about $5.40 for the first language, then $6.75 must still be there for the second to start (2026-11-23); raised to 15 to match docs/LESSONS.md (2026-12-09, budget.heygen.min_wallet_usd)
+  elevenlabs_min_chars: 10000 # warn when fewer ElevenLabs characters are left this period (the report gives the reset date; 2026-12-11)
+  linkedin_warn_days: 14      # warn this many days before the LinkedIn token (secret LINKEDIN_TOKEN_UNTIL) expires (2026-12-11)
+  tidy_after_days: 3          # close the bot's daily "Inbox:" and "WhatsApp kit:" issues once they are this old (2026-12-11)
   max_age_hours:
     news-watch: 8             # every two hours
     social: 6                 # hourly

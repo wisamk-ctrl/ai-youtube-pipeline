@@ -316,6 +316,7 @@ jobs:
     needs: [script, render]
     if: always() && !inputs.test_run && (needs.script.result == 'failure' || needs.render.result == 'failure')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
@@ -767,7 +768,9 @@ jobs:
           name: ${{ inputs.test_run && 'test-' || '' }}partial-week-${{ inputs.week }}
           path: output/
           overwrite: true
-          retention-days: 90
+          # 14 days (3 for a timing test): a failed run is re-run within days, and preview.yml's fallback only reads
+          # the newest unexpired partial (2026-12-11, storage savings; was 90)
+          retention-days: ${{ inputs.test_run && 3 || 14 }}
           if-no-files-found: ignore
       - name: Close run-failed issues (render job only)
         if: ${{ !inputs.test_run }}

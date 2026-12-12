@@ -36,6 +36,7 @@ defaults:
 jobs:
   preview:
     runs-on: ubuntu-latest
+    timeout-minutes: 35   # p95 11 min, longest 21 (230 runs); three runs hung the full 360 min on 2026-12-01
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Find the run that holds the week's artifact

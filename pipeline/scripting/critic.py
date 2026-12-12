@@ -171,12 +171,23 @@ def round_record(c: Critique, samples: list[dict[str, Any]] | None = None, stabl
     return rec
 
 
-def fixes_as_instruction(c: Critique) -> str:
-    """Turn the critic's worst-three into the reviewer's marching orders."""
+def fixes_as_instruction(c: Critique, min_score: int | None = None) -> str:
+    """Turn the critic's worst-three into the reviewer's marching orders.
+
+    With min_score, every MAJOR defect on an axis below it is listed too (2026-12-11): W49 scored pacing 5-6 in
+    four re-scores because a dozen "two numbers in one breath" defects stood in the script while the rewrite only
+    ever received three fixes, so an axis with many defects could never climb to the bar."""
     lines = [f"A listener-side review scored this draft {c.scores} — verdict: {c.verdict}",
              "Apply these three fixes exactly, keeping everything else:"]
     for n, f in enumerate(c.worst_three, 1):
         lines.append(f"{n}. At «{f.where}»: {f.problem} → {f.fix}")
+    low = {k for k, v in c.scores.items() if min_score is not None and v < min_score}
+    major = [d for d in c.defects if d.severity == "major" and d.axis in low]
+    if major:
+        lines.append(f"Also fix every one of these, which keep {', '.join(sorted(low))} below the bar. Change only "
+                     "the words quoted (for pacing: a [Pause] before each important number, one figure per breath, "
+                     "comparisons in words with both numbers on screen):")
+        lines += [f"- {d.axis}: {d.rule} — «{d.quote}»" for d in major]
     return "\n".join(lines)
 
 

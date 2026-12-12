@@ -374,3 +374,34 @@ def run(src: Path, dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic |
         log.warning("%d unsourced claim(s) in the English script — see %s", stats["unsourced"], dst / "source_map.md")
     return {"words": count_spoken_words(script_en), "markers": len(markers(script_en)),
             "critic_min": rounds[0].get("minimum"), "sources": stats, "title": meta["title"]}
+
+
+def score(dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic | None = None,
+          reviewed: Path | None = None) -> dict[str, Any]:
+    """The English critic and the source map on the English script as it stands, without translating again
+    (2026-12-12: W50-en was edited by hand after its translation and there was no way to re-score it; phase
+    score refused every <week>-en). Reads reviewed/<week>-en/script.md when present. The new round is appended
+    to critique.json; source_map.md is rebuilt, so its claim numbers are the ones sources_ok.txt must answer."""
+    from pipeline.scripting import source_map as smap_mod
+
+    for name in ("script.md", "items.json", "plan.json"):
+        if not (dst / name).exists():
+            raise FileNotFoundError(f"{dst / name} not found — run phase translate on the Arabic week first")
+    script_en = (reviewed if reviewed and reviewed.exists() else dst / "script.md").read_text(encoding="utf-8").rstrip("\n")
+    items = [NewsItem.from_dict(d) for d in json.loads((dst / "items.json").read_text(encoding="utf-8"))]
+    plan = json.loads((dst / "plan.json").read_text(encoding="utf-8"))
+    client = client or budget.anthropic_client(max_retries=4)
+    crit_f = dst / "critique.json"
+    rounds = json.loads(crit_f.read_text(encoding="utf-8")) if crit_f.exists() else []
+    rounds.append(critique_en(script_en, cfg, client))
+    crit_f.write_text(json.dumps(rounds, ensure_ascii=False, indent=2), encoding="utf-8")
+    (dst / "script.md").write_text(script_en + "\n", encoding="utf-8")
+    sources = _sources(plan, items, script_en)
+    model = cfg["scripting"].get("aux_model", cfg["scripting"]["model"])
+    from pipeline.scripting import second_look
+    sents, smap = smap_mod.build(script_en, sources, model, client, lang="en", second=second_look.options(cfg))
+    (dst / "source_map.md").write_text(smap_mod.render_md(sents, smap, sources), encoding="utf-8")
+    stats = smap_mod.stats(smap)
+    return {"words": count_spoken_words(script_en), "critic_min": rounds[-1].get("minimum"),
+            "scores": rounds[-1].get("scores"), "sources": stats}
+

@@ -1,0 +1,209 @@
+"""The B-roll library (founder 2026-12-12): one catalogue (broll/catalog.yaml) for every clip we own, the key: url list
+generated from it (config/clip_library.yaml), and library-first stock shots in the episode visuals."""
+from pathlib import Path
+
+import yaml
+
+from pipeline.post import visual_assets, visuals
+from scripts import broll_catalog as cat
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def entry(slug, key, **kw):
+    return {"slug": slug, "key": key, "says": "something", "origin": "code", **kw}
+
+
+# --- the catalogue ------------------------------------------------------------------------------------------
+def test_keys_must_be_unique_whatever_their_case_and_commas():
+    bad = cat.problems([entry("a", "Data center corridor, blue light"), entry("b", "data center corridor blue light")])
+    assert any("same as" in p for p in bad)
+
+
+def test_a_heygen_clip_keeps_its_original_link_and_slugs_are_unique():
+    bad = cat.problems([entry("a", "one", origin="heygen", url="https://github.com/x/a.mp4"), entry("a", "two"),
+                        entry("c", "three", origin="stock")])
+    assert any("source_url" in p for p in bad)
+    assert any("slug used twice" in p for p in bad)
+    assert any("origin must be" in p for p in bad)
+
+
+def test_the_library_list_holds_only_clips_with_a_link_in_catalogue_order():
+    entries = [entry("a", "first clip", url="https://h/a.mp4", note="Relabelled once.\nSecond line."),
+               entry("b", "not uploaded yet"), entry("c", "third clip", url="https://h/c.mp4")]
+    text = cat.library_text(entries)
+    assert list(yaml.safe_load(text)["clips"].items()) == [("first clip", "https://h/a.mp4"), ("third clip", "https://h/c.mp4")]
+    assert "  # Relabelled once.\n  # Second line.\n  first clip:" in text
+
+
+def test_the_real_catalogue_is_valid_and_the_library_is_generated_from_it():
+    entries = cat.load()
+    assert cat.problems(entries) == []
+    assert LIBRARY_TEXT() == cat.library_text(entries), "run python scripts/broll_catalog.py"
+    assert {"code", "heygen"} <= {e["origin"] for e in entries} <= {"code", "heygen", "blender"}
+    for e in entries:
+        if e["origin"] == "code":
+            assert (ROOT / "broll" / e["slug"] / "clip.html").exists()
+            assert not (ROOT / "broll" / e["slug"] / "node_modules").exists()
+        if e["origin"] == "blender":
+            assert (ROOT / "broll3d" / e["slug"] / "scene.py").exists()
+        for week in e.get("episodes") or []:
+            assert (ROOT / "reviewed" / week).is_dir(), f"{e['slug']}: no reviewed/{week}"
+
+
+def LIBRARY_TEXT():
+    return cat.LIBRARY.read_text(encoding="utf-8")
+
+
+def test_every_clip_needing_npm_packages_lists_them():
+    for page in (ROOT / "broll").glob("*/clip*.html"):
+        if "node_modules/" in page.read_text(encoding="utf-8"):
+            pkg = page.parent / "package.json"
+            assert pkg.exists(), f"{page.parent.name}: loads node_modules but has no package.json"
+            assert yaml.safe_load(pkg.read_text(encoding="utf-8")).get("dependencies")
+
+
+def test_a_link_that_does_not_answer_is_reported(monkeypatch):
+    monkeypatch.setattr(cat, "answers", lambda url, timeout=30: (url.endswith("ok.mp4"), "404"))
+    bad = cat.check_urls([entry("a", "one", url="https://h/ok.mp4", url_1080="https://h/gone.mp4")])
+    assert bad == ["a: url_1080 does not answer (404): https://h/gone.mp4"]
+
+
+def test_the_breaking_shorts_still_read_key_and_url():
+    from pipeline import breaking
+    lib = (yaml.safe_load(breaking.LIBRARY.read_text(encoding="utf-8")) or {}).get("clips", {})
+    assert lib and all(str(u).startswith("https://") for u in lib.values())
+
+
+# --- which library clip a stock shot takes --------------------------------------------------------------------
+LIB = [("data center corridor, blue light", "https://h/corridor.mp4"),
+       ("data center server racks, blue light, animation", "https://h/racks.mp4"),
+       ("data center construction blueprint, digital animation", "https://h/blueprint.mp4"),
+       ("server hall with one dark row of racks", "https://h/dark-row.mp4"),
+       ("courier cart circling stations around a crystal core, gold barrier and hand lever", "https://h/agent.mp4")]
+
+
+def test_a_shot_that_names_a_clip_by_its_key_takes_it():
+    assert visual_assets.library_pick("Courier cart circling stations around a crystal core, gold barrier and hand "
+                                      "lever", LIB)[1] == "https://h/agent.mp4"
+
+
+def test_the_same_subject_takes_the_clip_that_shares_most_of_it():
+    assert visual_assets.library_pick("server racks in a data centre, blue light", LIB)[1] == "https://h/racks.mp4"
+    assert visual_assets.library_pick("data centre construction site", LIB)[1] == "https://h/blueprint.mp4"
+
+
+def test_colours_light_and_data_alone_are_not_a_shared_subject():
+    assert visual_assets.library_pick("data center", LIB) is None
+    assert visual_assets.library_pick("blue light animation", LIB) is None
+    assert visual_assets.library_pick("data center security lock, animation", LIB) is None   # one subject word of three
+
+
+def test_a_gulf_place_the_clip_does_not_show_keeps_the_stock_search():
+    assert visual_assets.library_pick("Dubai data center server racks", LIB) is None
+
+
+def test_a_clip_of_one_event_is_taken_only_by_its_key():
+    only = {"https://h/dark-row.mp4"}
+    lib = [c for c in LIB if c[1] != "https://h/racks.mp4"]
+    assert visual_assets.library_pick("rows of server racks in a hall", lib, only) is None
+    assert visual_assets.library_pick("server hall with one dark row of racks", lib, only)[1] == "https://h/dark-row.mp4"
+
+
+def test_a_light_theme_skips_the_clips_made_on_the_house_violet():
+    info = {"https://h/code.mp4": {"ground": "violet"}}
+    assert visual_assets.library_violet("gold chips at a gate", "https://h/code.mp4", info)
+    assert visual_assets.library_violet("GPU server racks close-up, violet and gold", "https://h/x.mp4", {})
+    assert not visual_assets.library_violet("data center corridor, blue light", "https://h/y.mp4", info)
+
+
+# --- library-first in the episode build -----------------------------------------------------------------------
+class NoBrowser:
+    def __init__(self, *a, **k):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _build(tmp_path, monkeypatch, shots, lib, pins=None, theme=None):
+    """build() with the library, the stock search and the encoders faked: what each shot took, and what was searched."""
+    searched, fetched = [], []
+    monkeypatch.setenv("PIXABAY_API_KEY", "x")
+    monkeypatch.setattr(visual_assets, "Renderer", NoBrowser)
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: list(lib))
+    monkeypatch.setattr(visual_assets, "library_catalog", lambda path=None: {"https://h/agent.mp4": {"ground": "violet"}})
+    monkeypatch.setattr(visual_assets, "stock_search", lambda cfg: ("Pixabay", lambda q: searched.append(q) or []))
+    monkeypatch.setattr(visual_assets, "prefetch_stock", lambda shots, *a, **k: searched.extend(q for q, _ in shots))
+    monkeypatch.setattr(visual_assets, "stock_pins", lambda out: {k: list(v) for k, v in (pins or {}).items()})
+
+    def fetch_stock(q, cache, used, search, w, secs):
+        fetched.append(q)
+        f = tmp_path / f"stock{len(fetched)}.mp4"
+        f.write_bytes(b"x")
+        return f, {"id": f"pixabay_{len(fetched)}", "url": "https://pixabay/x"}
+    monkeypatch.setattr(visual_assets, "fetch_stock", fetch_stock)
+    monkeypatch.setattr(visual_assets, "fetch_pinned", lambda pid, q, *a: (tmp_path / "pin.mp4", {"id": pid}))
+
+    def own_clip(payload, table, cache):
+        urls = table.get(" ".join(payload.lower().split()))
+        return tmp_path / Path(urls[0]).name if urls else None
+    monkeypatch.setattr(visual_assets, "own_clip", own_clip)
+    monkeypatch.setattr(visual_assets, "stock_clip", lambda src, secs, dest, w, h, fps: (dest.write_bytes(src.name.encode()), dest)[1])
+    cfg = {"visuals": {"width": 320, "height": 180, "fps": 25, **({"theme": theme} if theme else {})}}
+    out = tmp_path / "2026-W99"
+    out.mkdir(parents=True)
+    clips, _ = visual_assets.build(shots, [], cfg, out)
+    took = {n: Path(c).read_bytes().decode() for n, c in clips.items()}
+    return took, fetched, out
+
+
+def stock(payload, at):
+    return visuals.Shot("visual", "stock", payload, at, at + 2)
+
+
+def test_a_library_clip_comes_before_the_stock_search_and_only_once(tmp_path, monkeypatch):
+    shots = [visuals.Shot("face", "", "", 0, 2), stock("server racks in a data centre", 2),
+             stock("server racks in a data centre", 4), stock("office workers at laptops", 6)]
+    took, fetched, out = _build(tmp_path, monkeypatch, shots, LIB[:2])
+    assert took[1] == "racks.mp4"                       # the library clip, no search
+    assert fetched == ["server racks in a data centre", "office workers at laptops"]   # the repeat is searched
+    assert "our own library clip «data center server racks, blue light, animation»" in shots[1].notes
+    import json
+    used = json.loads((out / "library_used.json").read_text(encoding="utf-8"))
+    assert [u["key"] for u in used] == ["data center server racks, blue light, animation"]
+
+
+def test_a_pinned_clip_keeps_its_shot(tmp_path, monkeypatch):
+    shots = [stock("server racks in a data centre", 0)]
+    took, fetched, _ = _build(tmp_path, monkeypatch, shots, LIB, pins={"server racks in a data centre": ["pixabay_7"]})
+    assert took[0] == "pin.mp4" and fetched == []
+
+
+def test_the_director_can_ask_for_a_clip_by_key_and_a_light_theme_skips_violet_ones(tmp_path, monkeypatch):
+    key = LIB[-1][0]
+    took, fetched, _ = _build(tmp_path, monkeypatch, [stock(key, 0)], LIB)
+    assert took[0] == "agent.mp4" and fetched == []
+    took, fetched, _ = _build(tmp_path / "paper", monkeypatch, [stock(key, 0)], LIB, theme="paper")
+    assert fetched == [key]
+
+
+def test_a_shorts_own_clip_is_not_offered_again_by_the_library(tmp_path, monkeypatch):
+    monkeypatch.setattr(visual_assets, "own_clips", lambda out: {"some short line": ["https://h/racks.mp4"]})
+    shots = [stock("some short line", 0), stock("server racks in a data centre", 2)]
+    took, fetched, _ = _build(tmp_path, monkeypatch, shots, LIB)
+    assert took[0] == "racks.mp4" and took[1] != "racks.mp4"
+
+
+def test_the_director_sees_the_library_keys_with_their_notes(monkeypatch):
+    from pipeline.scripting import director
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: list(LIB[:2]))
+    monkeypatch.setattr(visual_assets, "library_catalog", lambda path=None: {
+        "https://h/corridor.mp4": {"says": "Inside a data centre.", "avoid": "Outage lines."}})
+    block = director.library_block({})
+    assert "- data center corridor, blue light: Inside a data centre. Not under: Outage lines." in block
+    assert "- data center server racks, blue light, animation" in block
+    assert "clip_library" in director.SYSTEM

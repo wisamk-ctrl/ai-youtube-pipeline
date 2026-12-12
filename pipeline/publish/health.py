@@ -74,6 +74,56 @@ def wallet_problems(balance: float | None, min_usd: float) -> list[str]:
     return []
 
 
+def elevenlabs_problems(sub: dict[str, Any] | None, min_left: int) -> tuple[list[str], str]:
+    """ElevenLabs characters left this period (/v1/user/subscription), and a status line with the reset date that is
+    printed every day (founder 2026-12-11)."""
+    try:
+        used, limit = int(sub["character_count"]), int(sub["character_limit"])     # type: ignore[index]
+    except (KeyError, TypeError, ValueError):
+        return [f"ElevenLabs' character balance could not be read ({str(sub)[:120]})"], ""
+    reset = sub.get("next_character_count_reset_unix")                             # type: ignore[union-attr]
+    when = datetime.fromtimestamp(int(reset), timezone.utc).strftime("%Y-%m-%d") if reset else "an unknown date"
+    left = limit - used
+    line = f"ElevenLabs: {left:,} of {limit:,} characters left, resets {when}"
+    if left < min_left:
+        return [f"{left:,} characters left, under the {min_left:,} floor; the allowance resets {when} "
+                f"(a week's voice needs more: top up at elevenlabs.io or wait for the reset)"], line
+    return [], line
+
+
+def linkedin_problems(until: str, now: datetime, warn_days: int) -> list[str]:
+    """The LinkedIn token's expiry (the LINKEDIN_TOKEN_UNTIL secret, written by scripts/connect.py): LinkedIn tokens
+    last 60 days and cannot be refreshed, so say so `warn_days` ahead. No date saved: nothing to say."""
+    if not until:
+        return []
+    try:
+        left = (datetime.strptime(until[:10], "%Y-%m-%d").date() - now.date()).days
+    except ValueError:
+        return [f"The LINKEDIN_TOKEN_UNTIL secret is not a date ({until[:20]!r})"]
+    if left > warn_days:
+        return []
+    say = f"expired on {until[:10]}" if left < 0 else f"expires {until[:10]} (in {left} days)"
+    return [f"The LinkedIn sign-in {say}. Re-connect: Actions → connect → links, click LinkedIn on the Connect "
+            f"accounts issue, then connect → linkedin with the address"]
+
+
+# The per-account "went quiet" lines from pipeline/ingestion/people_posts.quiet_problems: 60+ of them on a day the Mac
+# task skipped buried the real alerts (2026-12-11), so the report shows one count line and folds the names.
+QUIET_MARK = "the Mac task may be skipping it"
+QUIET_COUNT = "People posts: {n} followed accounts went quiet (the Mac task may be skipping them; names folded below)"
+
+
+def fold_quiet(problems: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """(problems with each area's quiet-account lines replaced by one count line, the folded lines per area)."""
+    out, folded = {}, {}
+    for area, items in problems.items():
+        quiet = [p for p in items if QUIET_MARK in p]
+        out[area] = [p for p in items if QUIET_MARK not in p] + ([QUIET_COUNT.format(n=len(quiet))] if quiet else [])
+        if quiet:
+            folded[area] = quiet
+    return out, folded
+
+
 def scheduled_workflows(folder: Path) -> dict[str, str]:
     """Workflow name → file name, for every workflow that runs on a schedule."""
     import yaml
@@ -114,6 +164,41 @@ def connection_problems(report: str, baseline: dict[str, list[str]]) -> list[str
     return out
 
 
-def report(problems: dict[str, list[str]]) -> str:
-    parts = [f"### {area}\n" + "\n".join(f"- {p}" for p in items) for area, items in problems.items() if items]
-    return "\n\n".join(parts) + "\n" if parts else "All clear: connections, posting queue, news watch, scheduled jobs and the HeyGen wallet.\n"
+def report(problems: dict[str, list[str]], folded: dict[str, list[str]] | None = None) -> str:
+    """The issue body: one section per area with problems; `folded` lines go in a closed <details> under their area."""
+    parts = []
+    for area, items in problems.items():
+        if not items:
+            continue
+        part = f"### {area}\n" + "\n".join(f"- {p}" for p in items)
+        if (folded or {}).get(area):
+            part += (f"\n\n<details><summary>{len(folded[area])} quiet accounts</summary>\n\n"   # type: ignore[index]
+                     + "\n".join(f"- {p}" for p in folded[area]) + "\n\n</details>")           # type: ignore[index]
+        parts.append(part)
+    return "\n\n".join(parts) + "\n" if parts else ("All clear: connections, posting queue, news watch, scheduled "
+                                                     "jobs, the HeyGen wallet, ElevenLabs and the LinkedIn sign-in.\n")
+
+
+# The daily issues that go stale on their own (2026-12-11): scripts/inbox.py opens "Inbox: <Fri 11 Dec>" every morning
+# and scripts/channel.py status_kit opens "WhatsApp kit: <title>" for each video that goes public. Both are read the
+# day they open; only these, opened by the pipeline's bot, are ever closed by health.py tidy.
+DAILY_TITLES = re.compile(r"^(Inbox: (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+                          r"|WhatsApp kit: \S.*)$")
+BOT = "github-actions[bot]"
+
+
+def stale_daily_issues(issues: list[dict[str, Any]], now: datetime, days: float = 3) -> list[int]:
+    """Numbers of the open Inbox and WhatsApp-kit issues (GitHub REST issue objects) older than `days`, opened by
+    the bot. Pull requests, other titles and anything a person opened are never returned."""
+    out = []
+    for i in issues:
+        if "pull_request" in i or i.get("state", "open") != "open":
+            continue
+        if (i.get("user") or {}).get("login") != BOT or not DAILY_TITLES.match(str(i.get("title") or "")):
+            continue
+        try:
+            if _when(i["created_at"]) < now - timedelta(days=days):
+                out.append(int(i["number"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out

@@ -62,3 +62,38 @@ def test_a_failed_send_is_retried_next_run(tmp_path):
     relay.run(gh, lambda t: tries.append(t) or True, lambda t: None, state, OWNER, now="2026-11-21T06:20:00Z",
               since_override="2026-11-21T05:00:00Z")
     assert len(tries) == 2
+
+
+# --- Health: alerts, without the people-posts noise (founder 2026-12-11) ----------------------------------------
+QUIET = ("- People posts: A (LinkedIn) has last post 9 days ago; the Mac task may be skipping it (check the run "
+         "report), or set quiet_ok: true")
+COUNT = "- People posts: 62 followed accounts went quiet (the Mac task may be skipping them; names folded below)"
+
+
+def test_a_health_report_of_only_people_posts_noise_sends_nothing():
+    body = f"### People posts\n{COUNT}\n\n<details><summary>62 quiet accounts</summary>\n\n{QUIET}\n\n</details>\n"
+    assert relay.classify_issue({**issue(80, "Health: needs a look"), "body": body}, OWNER) is None
+    assert relay.classify_comment(comment(5, 80, body), {80: "Health: needs a look"}, OWNER) is None
+    assert relay.classify_comment(comment(6, 80, f"### People posts\n{QUIET}\n"), {80: "Health: needs a look"}, OWNER) is None
+
+
+def test_a_health_report_with_a_real_problem_alerts_with_that_line():
+    body = (f"### ElevenLabs\n- 4,500 characters left, under the 10,000 floor\n\n### People posts\n{COUNT}\n"
+            f"<details><summary>1</summary>\n\n- Something folded\n\n</details>\n")
+    level, text = relay.classify_issue({**issue(81, "Health: needs a look"), "body": body}, OWNER)
+    assert level == "urgent" and "4,500 characters" in text and "went quiet" not in text and "folded" not in text
+    level, text = relay.classify_comment(comment(7, 81, "### A run failed\n- **preview**: https://x/runs/1\n"),
+                                         {81: "Health: needs a look"}, OWNER)
+    assert level == "urgent" and "preview" in text
+
+
+def test_a_stale_people_posts_store_still_alerts():
+    body = "### People posts\n- People posts: last read 5 days ago (the Mac task reads LinkedIn and X daily)\n"
+    assert relay.classify_issue({**issue(82, "Health: needs a look"), "body": body}, OWNER)[0] == "urgent"
+
+
+def test_the_relay_noise_matches_the_health_reports_wording():
+    from pipeline.publish import health
+    out, _ = health.fold_quiet({"People posts": [QUIET[2:]]})
+    assert relay.health_lines(health.report(out)) == []
+    assert relay.health_lines("- " + QUIET[2:]) == []

@@ -1,0 +1,23 @@
+{
+  "slug": "gulf-network-globe",
+  "key": "dotted violet globe, gold Gulf hubs, arcs fanning outward",
+  "says": "The Gulf is becoming a hub of AI infrastructure, connected to Europe, Africa, South Asia and East Asia.",
+  "topics": [
+    "AI in the Gulf",
+    "data centres and compute",
+    "regional investment",
+    "sovereign AI",
+    "connectivity",
+    "regional news"
+  ],
+  "episodes": [
+    "2026-s2e07-beyond-uae-and-saudi",
+    "2026-s2e02-uae-ai-whos-who",
+    "2026-s2e04-sovereign-ai"
+  ],
+  "avoid": "Lines about one specific country only, about places outside the frame (the Americas, Australia), or about named routes or deals: the arcs are illustrative links between real cities, not real cables or contracts.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d; land dot mask built from world-atlas land-50m (Natural Earth) with topojson-client"
+}

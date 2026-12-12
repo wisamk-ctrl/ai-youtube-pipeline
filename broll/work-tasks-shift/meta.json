@@ -1,0 +1,41 @@
+{
+  "slug": "work-tasks-shift",
+  "key": "open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land",
+  "says": "AI changes the mix of tasks inside a job before it changes the job: routine work moves to the machine, people stay and take on different, higher-value work.",
+  "topics": [
+    "AI and jobs",
+    "workforce",
+    "skills and reskilling",
+    "enterprise adoption",
+    "productivity",
+    "automation of tasks",
+    "future of work",
+    "Gulf labour market"
+  ],
+  "episodes": [
+    "2026-s3e05-ai-and-jobs-in-the-gulf",
+    "2026-W49"
+  ],
+  "avoid": "Lines about layoffs, job losses or robots replacing staff (nobody leaves in this clip); lines about data centres, chips or model training.",
+  "seconds": 12,
+  "loop_score": null,
+  "made": "2026-12-12",
+  "tools": "canvas2d (hand-written perspective projection, painter's sort, tilt-shift composite)",
+  "width": 3840,
+  "height": 2160,
+  "version": 2,
+  "colours": [
+    "#3B82F6",
+    "#1D4ED8",
+    "#22D3EE",
+    "#FF7A45",
+    "#D946EF",
+    "#FF4FA3",
+    "#F59E0B",
+    "#D9B13B",
+    "#F3E2A0",
+    "#0B1D5C",
+    "#1E0A47",
+    "#2C0F66"
+  ]
+}

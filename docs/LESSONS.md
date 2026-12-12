@@ -1392,3 +1392,177 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   `blank` flag made in code (`missing_photos`), major, in every language. The brief also names it.
 - **Rule:** a fallback that changes what the viewer sees is logged where it happens, and a fault code can know is
   flagged by code, never left to how a model words it.
+
+## 2026-12-11: three preview runs hung 360 minutes each, and the health report hid its own alerts
+- **What happened:** on 1 December three `preview` runs sat until GitHub's 6-hour default killed them (18 runner-hours
+  for nothing), because no job set its own limit. The daily health report listed 60+ "People posts … may be skipping"
+  lines, so a real problem in it was easy to miss, and the Mac relay did not alert on `Health:` at all.
+- **Enforced in:** every job sets `timeout-minutes` (about three times its 95th-percentile duration, at least 10;
+  `tests/test_ci_workflows.py::test_every_job_has_a_timeout`). `pipeline/publish/health.fold_quiet` turns the quiet
+  accounts into one count line with the names folded; `scripts/mac_alert_relay.py` alerts on `Health:` only for lines
+  that are not that noise. The health check also reads the ElevenLabs balance and the LinkedIn token's expiry, and
+  closes the bot's daily `Inbox:` / `WhatsApp kit:` issues after 3 days (`scripts/health.py tidy`).
+
+## 2026-12-11 — news watch spent two thirds of each run grouping headlines
+- **Seen:** each two-hourly news watch took about 12 minutes, 8.4 of them in `news_watch.clusters`: some 2.4 million
+  headline pairs on a ten-day store of 7,400, most of them reaching difflib's slow `ratio()`.
+- **Fixed** in `pipeline/ingestion/news_watch.py` (`_Head`, `_lcs`) without changing a single group: a pair is ruled
+  out first by its longest common subsequence (difflib's matches are one common subsequence, so 2·LCS/length is an upper
+  bound of `ratio()`), computed bit-parallel against each story's first headline, which is prepared once; ids are
+  hashed once. Locally on the real store: 403 s to 24 s, the same 4,989 groups.
+- **Enforced in:** `tests/test_news_watch_speed.py` keeps the old rule as `_clusters_reference` and compares group for
+  group on random headlines and on the stored ones (`NEWS_WATCH_FULL=1` for all 7,400). Any later change to the rule
+  changes both, or the test fails.
+- **Not done:** the Google News searches stay one after another. They all go to one host, and its 429s were fixed by
+  spacing them (`_Throttle`); running them side by side would bring the burst back.
+
+## 2026-12-11: the Arabic closing line never played
+- **What:** the founder picked the Arabic breaking-Short outro on 8 December and `breaking_ar.py` wrote it into every
+  twin's `breaking.yaml`, but `post/shorts.py` mixed a closing line only when the language was `en`. The four Arabic
+  Shorts posted on 11 December ended on a silent card.
+- **Enforced in:** `shorts.outro_for` (a Short's own recording plays in any language; the default English line stays
+  English-only) and `tests/test_shorts_hook.py`. A recording added for a new language needs a render looked at to
+  the last second, not only the file committed.
+
+
+## 2026-12-11 — pacing stuck at 5-6 on W49: the rewrite only ever saw three fixes
+- **Seen:** four re-scores of the aired W49 script (two with the current critic, two with the batching branch's)
+  all gave pacing 5 or 6 while hook, flow and Arabic stood at 9-10. The critic named the same cause every time:
+  the Ergo, NVIDIA and GITEX stretches put numbers back to back with no pause. "One figure per breath" was already
+  a house rule (`config/lessons_editorial.md` #8, `config/style_guide.md`), but the fix-and-rescore loop handed the
+  reviewer only the critic's worst three fixes, so an axis carrying a dozen major defects could never reach the bar.
+- **Enforced in:** `pipeline/scripting/critic.fixes_as_instruction(c, min_score)` now also lists every MAJOR defect,
+  with its quoted words, on any axis below `critic.min_score`, in both the script loop and `polish`
+  (`tests/test_script_quality.py::test_every_major_defect_on_a_below_bar_axis_goes_to_the_rewrite`).
+- **Check on W50:** the critic's pacing in the review issue; it should reach 7.
+
+## 2026-12-11 — a live TikTok Short stayed "unconfirmed"; cross-platform check
+- **Fault:** the Arabic "AI attacks on 17 US states" Short went out through Buffer, but Buffer still said `sending`
+  when the run's 900 s wait ended, so the queue said `unconfirmed`. It was live and public on TikTok; the record was
+  fixed by hand (#259). Six other TikTok records still read "in your TikTok drafts" after being posted (#262).
+- **Fix:** the hourly `social post` run first asks Buffer again about every `unconfirmed` Buffer post
+  (`social.settle_unconfirmed`, `Buffer.status`): sent → posted with its link; Buffer error → an ordinary `failed`,
+  so the usual retry and attempt limit apply; still sending or unreadable → asked again next hour. Unconfirmed posts
+  from other services are left for a person. New `unconfirmed` Buffer records carry `via: buffer`; older ones are
+  recognised by an error that starts with "Buffer ". Tests: `tests/test_social.py` (settle tests),
+  `tests/test_social_settle_run.py`.
+- **Checked live on 11 Dec:** every post the queue records exists on its platform, and nothing extra: YouTube 48,
+  Instagram 42, Facebook 41, LinkedIn 47, TikTok 47 (after deleting two duplicates). Instagram shows only the
+  account's "AI-generated profile" tag, not a per-Reel "AI info" label: the label requested through Composio does
+  not appear to land. Our own Meta app token is the route that sets it.
+
+## 2026-12-11: Gulf 1, a true qaf and a doubled «سّ» on the HeyGen Arabic voice
+- A respelled Arabic word is a guess; HeyGen instant voices take an inline IPA pin, `<pron ipa="/jilqut/">يلقط</pron>`,
+  and say it as written. The founder picked the pinned true (MSA) qaf over the plain spelling by ear. Use a pin when a
+  sound keeps coming out wrong (config/pronunciation_heygen_ar.yaml). Only HeyGen's phone set is accepted: /jɪlqʊtˤ/ was
+  refused, /jilqut/ worked.
+- A shadda is stripped, so a doubled letter is written twice («بيكسسرها»).
+- Since sentences are voiced one by one (2026-12-09), a pause after a full stop was sent alone and HeyGen refused it
+  (HTTP 400). A pause now rides with its neighbour (tts.tagged_sentences, tested).
+- GitHub now refuses pushes carrying the founder's personal email: commit with the GitHub no-reply address.
+
+## 2026-12-12 — Instagram through our own Meta app
+- **Why:** Reels posted through Composio show only the account's "AI-generated profile" tag, not a per-Reel "AI info"
+  label (checked in the app, 11 Dec). Our own app can set `is_ai_generated` itself.
+- **What Meta gives a new app:** no Instagram-login setup, only the unified login. Its token is a Facebook-login
+  token (`EAA…`), served on graph.facebook.com with the account's id, not `me` on graph.instagram.com.
+  `social.Instagram` takes `base` and `uid` for this; `social.instagram_own_app_poster` uses it when
+  `INSTAGRAM_GRAPH_TOKEN` is set and answers. Tests: `tests/test_social.py` (own app), `tests/test_announce.py`.
+- **A new route must not make posting less reliable:** the token is checked at the start of each run, a refusal
+  before publishing falls back to Composio for that Reel, and a failure at the publish call is `unconfirmed`.
+- **Moving a Page between business portfolios cuts off Composio** (its Facebook access is per portfolio). The
+  `connect` check showed "no Page connected" until AI This Week was ticked under Business integrations.
+- **Not yet proven:** a real Reel through the own app, and whether its "AI info" label shows. Check the first one.
+
+## 2026-12-12 — the direct Facebook route sent no AI label
+- **Found before it went live:** `FacebookPage.post_reel` (our own Page token) never sent the AI-generated flag;
+  only the Composio route did. Setting `FACEBOOK_PAGE_TOKEN` would have dropped the "AI content" label from every
+  Page Reel. No Reel went out that way: the token had never been set.
+- **Fix:** the finish call sends `is_ai_generated` (the name Composio's tool exposes for the same Graph call; Meta's
+  reference was not checked). If Facebook refuses the flag the Reel still posts and the record says
+  `ai_label: refused`. `facebook_poster` takes the relay as a fallback for refusals before publishing; a failure at
+  the publish call is `unconfirmed`. Tests: `tests/test_facebook.py`.
+- **Sign-in link:** `publish_video` removed from `FB_SCOPES` (Meta: "Invalid Scopes: publish_video").
+- **Check on the first Reel through the own token:** the "AI content" label on the Page.
+
+## 2026-12-12 — Facebook sign-in accepted, but no Page listed
+- **Seen:** `connect` → `facebook` exchanged the code, then stopped: "No Page named like 'ai this week' among: none".
+  The consent screen cannot continue with no Page ticked, so a Page was granted and `/me/accounts` still listed none.
+- **Likely cause (not confirmed with Meta's reference):** the Page was moved into the AI This Week business portfolio
+  the same day; Pages held through a portfolio are left out of `/me/accounts` unless the sign-in has `business_management`.
+- **Fix:** `connect.facebook_page` asks for the Page by `social.facebook_page_id` when the list has no match, never
+  takes another Page in its place (one listed Page used to be accepted whatever its name), and on failure prints the
+  Pages listed, Facebook's answer for the id and the permissions granted. Tests: `tests/test_connect_facebook.py`.
+- **If the id lookup is refused too:** add `business_management` to the app's Page use case and to `FB_SCOPES`.
+
+## 2026-12-12 — W50 draft: 15 of 59 stock shots were a plain backdrop, and the visual check named a different few each run
+- **Seen:** four draft renders in a row each "fixed" the shots the visual check flagged, and each new check flagged
+  others. The check reads one frame per shot and its verdict varies; the render's own record (`shots.json`, notes
+  "no stock result") listed all 15 from the first draft on. Two tag fixes also went to the wrong line: a clip that
+  runs on into the next sentence belongs to the tag BEFORE the line the check quotes.
+- **Cause, measured** (`scripts/stock_diag.py`, workflow `stock-diag`, read-only): the director asks for "city
+  skylines of the region" and "people at work", and the footage filter dropped exactly those clips: "Dubai skyline"
+  returned 31 Dubai-tagged clips and kept 2 (the rest fell to "cityscape", "sky", "sea"); "retail staff using a
+  tablet in a shop" kept 1 of 40 ("woman"). Long descriptive searches also return few on-topic clips at all.
+- **Enforced in:** `visual_assets.asked_for`: a search that names a city view or people at work lets those tags
+  through for that search only; NEVER, NO_FIGURES, COUNTRIES and the Gulf-place rule are unchanged
+  (`tests/test_visual_assets.py::test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for`).
+- **Working rule:** after a draft render, read `shots.json` for "no stock result" before trusting the visual check,
+  and fix the tag that owns the clip, not the line under the flagged frame.
+
+## 2026-12-12: the GITEX wrap-up skipped the director and rendered as cards and filler
+- **What happened:** the wrap-up was written by hand in a session with its own `[Visual]` lines: 40 of 43 shots
+  were title and number cards. A script with shot markers counts as directed (`_directed` / `is_directed`), so the
+  director never ran and nothing applied the visual standard. Cards whose narration ran past the 11 s hold were
+  padded with a generic house animation. The founder found it plain on release day; it took three renders
+  (photos and animations, then the filler slots) to fix, each needing a new upload and a hand edit of
+  `data/releases.json`.
+- **Fix:** assemble checks the shot list itself before anything is voiced or rendered (`pipeline/post/shot_gate.py`,
+  `run_pipeline._shot_gate`, `tests/test_shot_gate.py`): a long video may be at most 75 % cards
+  (`post.shot_gate_max_card_share`; directed weeks run 31-61 %), and no card may carry more narration than its hold
+  plus one shot. `reviewed/<week>/visuals_ok.txt` with the founder's reason lets one week pass; Shorts and listen
+  runs are not checked.
+- **Also:** a hand-written or special episode goes through phase `direct` like any week. Episode-folder photos now
+  work as `[Visual: photo Local:<file>]` with a credit in `reviewed/<week>/photos/credits.yaml` (the GITEX
+  media-centre photos, founder's choice for this episode only).
+- **Release-list race:** two publish runs failed to save `data/releases.json` because the release job pushed at the
+  same moment; the uploads were fine and were queued by hand. Not fixed yet.
+- **Then the purple slides (same day):** after the long cards were split, the founder still found "multiple places
+  with a plain purple slide". A shot whose stock search or photo came back empty fell back to the house network
+  animation, rationed to 5 % of the picture (`visuals.house.network_share`), then to the still purple backdrop, and
+  only a note in an internal list said so. Now every fallback is logged with its time and written to
+  `fallbacks.json`; publish refuses a render with a house animation or backdrop in it
+  (`shot_gate.publish_faults`, `youtube_upload.run_publish`) unless `visuals_ok.txt` carries the founder's reason.
+- **After release (same day):** the Arabic upload went out titled «جايتكس» with the same spelling in one chapter line,
+  though `reviewed/<week>/plan.json` already said «جيتكس»: `scripts/apply_reviewed.py` copied the reviewed plan only
+  when the output folder had none, and the render reused the earlier run's plan. The reviewed plan now always wins.
+  The chapter line comes from the script's `[Section]` title, not the plan: the earlier «chapter heading» fix had
+  edited the plan, so the script heading stayed «جايتكس». A written heading is MSA spelling even where the spoken line
+  keeps the voice's form.
+  The English My View photo (meant as the government hall) was a robot head: a photo is checked by looking at it, not
+  by its gallery name. A `Local:` photo replaced under the same name is now made again (the shot cache keys it by its
+  bytes, `visual_assets.shot_cache_key`).
+
+## 2026-12-12 — our own B-roll library: 20 clips made in code, and the HeyGen clips lived only on HeyGen's links
+- **Seen:** the founder asked for a library every video can pick from. Twenty new clips were made in code (HTML +
+  Canvas/WebGL, rendered by headless Chromium and ffmpeg) on one machine, two renders at a time; their sources,
+  masters and notes lived only in that machine's folders. The 20 older HeyGen clips existed only as
+  `resource2.heygen.ai` links in `config/clip_library.yaml`, which HeyGen may expire. The clips' own notes guessed
+  episode names that do not exist (`s2e05-gulf-data-centre-boom`).
+- **Now:** sources in `broll/<slug>/` (npm packages listed, never `node_modules`; generated data built by
+  `npm run build`), the renderer in `scripts/broll_render.py`, one catalogue `broll/catalog.yaml` (40 clips, real
+  reviewed/ folder names in `episodes`, checked by `tests/test_broll_library.py`), and `config/clip_library.yaml`
+  generated from it (`scripts/broll_catalog.py`, `--check-urls` for dead links). Masters go on releases, never git:
+  `broll-v2` (4K), `broll-v1` (1080p), `broll-heygen` (our copies), by `scripts/broll_publish.py` or the
+  `broll-render` workflow (one job per clip). A master counts as finished only when its contact sheet is newer
+  than the mp4 and no render is writing it: the mp4 appears first.
+- **Library first:** a stock shot whose search names a library clip's subject (two or more shared subject words and
+  at least half the search's; colours, light, "data", "animation" do not count) takes the clip before any stock
+  search, each clip at most once an episode, shared with the house fallback. A pinned or kept clip stays; clips
+  that show one event (an outage, a breach) are `by_key_only`; the director sees every key with its "not under"
+  note and may ask by key. A light theme still skips clips on the house violet ground, so the paper explainers
+  do not take the new clips yet (the founder's call).
+- **Blocked in the agent session:** release creation and the HeyGen host were refused there (HTTP 403 from GitHub
+  for releases; the session's network for `resource2.heygen.ai`), so the masters were not uploaded from it.
+  Working rule: a cloud agent session may not be able to create releases; plan the upload through the workflow
+  or a machine where `gh release create` works, and keep the only copy of a render out of a disposable container.

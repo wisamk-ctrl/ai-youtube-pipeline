@@ -28,7 +28,8 @@
         "status": "posted",
         "attempts": 1,
         "at": "2026-11-17T17:20:00Z",
-        "note": "posted privately (SELF_ONLY) by social #104; recorded by hand after the status-key crash"
+        "note": "Uploaded twice on 2026-11-17: the private (SELF_ONLY) copy from social #104 was deleted 2026-12-11; this public post (17 Nov 21:26 Gulf) is the live one.",
+        "url": "https://tiktok.com/@aithisweek/video/7709193093613980980"
       }
     }
   },
@@ -572,10 +573,9 @@
         "attempts": 1,
         "at": "2026-11-23T11:00:23Z",
         "publish_id": "v_inbox_file~v2.7711320352127617045",
-        "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nJakub Pachocki Urges AI Limits\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "privacy": "public",
+        "url": "https://tiktok.com/@aithisweek/video/7711739727644331271",
+        "note": "Sent to the TikTok drafts, then posted public by hand (24 Nov 18:10 Gulf); link confirmed in TikTok Studio 2026-12-11."
       },
       "linkedin": {
         "status": "posted",
@@ -626,14 +626,12 @@
         "via": "composio"
       },
       "tiktok": {
-        "status": "posted",
+        "status": "skipped",
         "attempts": 1,
         "at": "2026-11-23T17:13:36Z",
         "publish_id": "v_inbox_file~v2.7711416544882100232",
         "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nJensen Huang Is Back\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "note": "Never published: sent to the TikTok drafts on 2026-11-23 but not posted, and no longer in Drafts (TikTok Studio checked 2026-12-11). Not retried automatically."
       },
       "linkedin": {
         "status": "posted",
@@ -688,10 +686,9 @@
         "attempts": 1,
         "at": "2026-11-24T13:54:01Z",
         "publish_id": "v_inbox_file~v2.7711735942809405441",
-        "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nAmazon Buys Decart for $7.5B\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "privacy": "public",
+        "url": "https://tiktok.com/@aithisweek/video/7711753249707052309",
+        "note": "Sent to the TikTok drafts, then posted public by hand (24 Nov 19:01 Gulf); link confirmed in TikTok Studio 2026-12-11."
       },
       "linkedin": {
         "status": "posted",
@@ -746,10 +743,9 @@
         "attempts": 1,
         "at": "2026-11-24T13:58:16Z",
         "publish_id": "v_inbox_file~v2.7711736514471987218",
-        "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nMicrosoft Teams Suffers Outage\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "privacy": "public",
+        "url": "https://tiktok.com/@aithisweek/video/7711752983872130325",
+        "note": "Sent to the TikTok drafts, then posted public by hand (24 Nov 19:00 Gulf); link confirmed in TikTok Studio 2026-12-11."
       },
       "linkedin": {
         "status": "posted",
@@ -805,10 +801,9 @@
         "attempts": 1,
         "at": "2026-11-24T15:19:15Z",
         "publish_id": "v_inbox_file~v2.7711757698681096213",
-        "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nCrowdStrike Buys Zscaler: $44B\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "privacy": "public",
+        "url": "https://tiktok.com/@aithisweek/video/7711762587796393237",
+        "note": "Sent to the TikTok drafts, then posted public by hand (24 Nov 19:37 Gulf); link confirmed in TikTok Studio 2026-12-11."
       },
       "linkedin": {
         "status": "posted",
@@ -863,10 +858,9 @@
         "attempts": 1,
         "at": "2026-11-25T10:11:24Z",
         "publish_id": "v_inbox_file~v2.7712049566408837138",
-        "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nAnthropic Falls Below IPO Price\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "privacy": "public",
+        "url": "https://tiktok.com/@aithisweek/video/7712166812586134805",
+        "note": "Sent to the TikTok drafts, then posted public by hand (25 Nov 21:46 Gulf); link confirmed in TikTok Studio 2026-12-11."
       },
       "linkedin": {
         "status": "posted",
@@ -921,10 +915,9 @@
         "attempts": 1,
         "at": "2026-11-25T10:13:33Z",
         "publish_id": "v_inbox_file~v2.7712050074670663700",
-        "privacy": "draft",
-        "platform_status": "SEND_TO_USER_INBOX",
-        "url": "in your TikTok drafts",
-        "note": "Open TikTok, tap the inbox notification, turn on the AI-generated label, paste this caption and post:\nOpenAI Pays Locals to Teach AI\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #GenerativeAI #Technology #Innovation #FutureOfWork #ChatGPT #MiddleEast"
+        "privacy": "public",
+        "url": "https://tiktok.com/@aithisweek/video/7712166729794833684",
+        "note": "Sent to the TikTok drafts, then posted public by hand (25 Nov 21:45 Gulf); link confirmed in TikTok Studio 2026-12-11."
       },
       "linkedin": {
         "status": "posted",
@@ -980,7 +973,8 @@
         "at": "2026-11-25T19:36:05Z",
         "buffer_id": "6b0738a6e6fe52f29f95b461",
         "url": "https://tiktok.com/@aithisweek/video/7712195163497434369",
-        "via": "buffer"
+        "via": "buffer",
+        "note": "A second public upload of this Short (25 Nov 21:46 Gulf, 142 views) was deleted 2026-12-11; this is the live post."
       },
       "linkedin": {
         "status": "posted",
@@ -3183,11 +3177,13 @@
         "via": "composio"
       },
       "tiktok": {
-        "status": "unconfirmed",
+        "status": "posted",
         "attempts": 1,
-        "ref": "6b1baaaa04d05f6a73799beb",
-        "error": "Buffer tiktok: post 6b1baaaa04d05f6a73799beb still sending after 900 s",
-        "at": "2026-12-11T07:46:54Z"
+        "at": "2026-12-11T07:46:54Z",
+        "buffer_id": "6b1baaaa04d05f6a73799beb",
+        "url": "https://tiktok.com/@aithisweek/video/7717957606739823873",
+        "via": "buffer",
+        "note": "Buffer's status check timed out after 900 s; confirmed live and public in TikTok Studio by hand 2026-12-11"
       },
       "linkedin": {
         "status": "posted",
@@ -3200,5 +3196,418 @@
     },
     "after": "2026-12-10-brk-ai-attacks-unemployment-systems-en#1",
     "after_minutes": 0
+  },
+  {
+    "id": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
+    "week": "2026-12-12-brk-oracle-ai-spending-openai-en",
+    "lang": "en",
+    "file": "2026-12-12-brk-oracle-ai-spending-openai-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-oracle-ai-spending-openai-en/2026-12-12-brk-oracle-ai-spending-openai-en-short-01.mp4",
+    "title": "Oracle Stock Falls 61% From High",
+    "due": "2026-12-12T01:15:13Z",
+    "question": "Should Gulf data centers rely on one big AI tenant?",
+    "cover": "2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-oracle-ai-spending-openai-en/2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.png",
+    "cover_jpg": "2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-oracle-ai-spending-openai-en/2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "Oracle spent more on capital projects than it earned in revenue over the past year.\n\nYahoo Finance reports Oracle spent $75.66 billion on capital projects over 12 months, more than the $71.78 billion in revenue it collected, with the stock now 61.3% below its 52-week high. About half of its $664 billion backlog reportedly hinges on OpenAI, and the company is funding its AI expansion with borrowed money and new stock. Oracle reports fiscal second-quarter results on December 14.\n\nFor the Gulf's fast-growing data center build-out, it raises a clear question about how much capacity should depend on a single AI tenant.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "url": "https://youtube.com/shorts/sZzQCc3T6p4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgxC7FRVioWd9asL22R4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "media_id": "18144515374617819",
+        "url": "https://www.instagram.com/reel/Dg1Gc07Nnwc/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "video_id": "2077174842875950",
+        "url": "https://www.facebook.com/reel/2077174842875950",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "buffer_id": "6b1ca054e4127730e134206b",
+        "url": "https://tiktok.com/@aithisweek/video/7718220119066938676",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "post": "urn:li:ugcPost:7537324908238827521",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537324908238827521",
+        "cover": "set"
+      }
+    }
+  },
+  {
+    "id": "2026-12-12-brk-copilot-data-deadline-en#1",
+    "week": "2026-12-12-brk-copilot-data-deadline-en",
+    "lang": "en",
+    "file": "2026-12-12-brk-copilot-data-deadline-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-copilot-data-deadline-en/2026-12-12-brk-copilot-data-deadline-en-short-01.mp4",
+    "title": "Microsoft Sets Copilot Deadline",
+    "due": "2026-12-12T07:06:09Z",
+    "question": "Would your business put all its AI work in one Copilot app?",
+    "cover": "2026-12-12-brk-copilot-data-deadline-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-copilot-data-deadline-en/2026-12-12-brk-copilot-data-deadline-en-short-01-cover.png",
+    "cover_jpg": "2026-12-12-brk-copilot-data-deadline-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-copilot-data-deadline-en/2026-12-12-brk-copilot-data-deadline-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your business put all its AI work in one Copilot app? Answer in the comments.\n\nMicrosoft Sets Copilot Deadline\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Would your business put all its AI work in one Copilot app? Answer in the comments.\n\nMicrosoft Sets Copilot Deadline\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Would your business put all its AI work in one Copilot app? Answer in the comments.\n\nMicrosoft Sets Copilot Deadline\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Would your business put all its AI work in one Copilot app? Answer in the comments.\n\nMicrosoft Sets Copilot Deadline\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "Microsoft has set a December 31 deadline for inactive Copilot users.\n\nAccording to Microsoft's support site, users of the previous Copilot service must sign in to the new version by Dec 31, 2026, or risk losing chat histories that will no longer be eligible for migration. The change merges consumer Copilot with Microsoft 365 Copilot, bringing AI chat, image generation, Word, Excel and Outlook into one app; work and school accounts mainly see interface changes, and personal and organisational data stay separate. Computerworld separately reports a December 23 deadline for Copilot Studio customers to preserve real-time AI agent protections.\n\nFor Gulf organisations rolling out Copilot, these consolidations are a reminder to track vendor migration timelines closely.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T07:06:11Z",
+        "url": "https://youtube.com/shorts/VdGTIunOMxg",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgzodNMyZlAGv-CUhOZ4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T07:06:11Z",
+        "media_id": "18144061783625356",
+        "url": "https://www.instagram.com/reel/Dg1unufySGb/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T07:06:11Z",
+        "video_id": "1017041811477796",
+        "url": "https://www.facebook.com/reel/1017041811477796",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T07:06:11Z",
+        "buffer_id": "6b1cf2a8eb81417f37f4a20e",
+        "url": "https://tiktok.com/@aithisweek/video/7718310680549494037",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T07:06:11Z",
+        "post": "urn:li:ugcPost:7537413316613300225",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537413316613300225",
+        "cover": "set"
+      }
+    }
+  },
+  {
+    "id": "2026-12-11-gitex-wrap-en#1",
+    "week": "2026-12-11-gitex-wrap-en",
+    "lang": "en",
+    "file": "2026-12-11-gitex-wrap-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-01.mp4",
+    "title": "A Bigger GITEX, in a New Home",
+    "due": "2026-12-12T17:52:28Z",
+    "question": "Robots or air taxis: which would you see first?",
+    "cover": "2026-12-11-gitex-wrap-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-01-cover.png",
+    "cover_jpg": "2026-12-11-gitex-wrap-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Robots or air taxis: which would you see first? Answer in the comments.\n\nA Bigger GITEX, in a New Home\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#Shorts #GITEX2026 #AIAgents #UAE",
+      "instagram": "Robots or air taxis: which would you see first? Answer in the comments.\n\nA Bigger GITEX, in a New Home\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "facebook": "Robots or air taxis: which would you see first? Answer in the comments.\n\nA Bigger GITEX, in a New Home\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE",
+      "tiktok": "Robots or air taxis: which would you see first? Answer in the comments.\n\nA Bigger GITEX, in a New Home\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "linkedin": "Robots or air taxis: which would you see first? Answer in the comments.\n\nA Bigger GITEX, in a New Home\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T17:53:09Z",
+        "url": "https://youtube.com/shorts/W4Oe-Pmqaw4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "Ugw-0nugme-R4M9kzkt4AaABAg"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "facebook": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "tiktok": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "linkedin": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      }
+    }
+  },
+  {
+    "id": "2026-12-11-gitex-wrap-en#2",
+    "week": "2026-12-11-gitex-wrap-en",
+    "lang": "en",
+    "file": "2026-12-11-gitex-wrap-en-short-02.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-02.mp4",
+    "title": "Mira Lab: Testing Government Agents in Public",
+    "due": "2026-12-13T15:00:00Z",
+    "question": "Would you let an AI agent renew your passport?",
+    "cover": "2026-12-11-gitex-wrap-en-short-02-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-02-cover.png",
+    "cover_jpg": "2026-12-11-gitex-wrap-en-short-02-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-02-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would you let an AI agent renew your passport? Answer in the comments.\n\nMira Lab: Testing Government Agents in Public\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#Shorts #GITEX2026 #AIAgents #UAE",
+      "instagram": "Would you let an AI agent renew your passport? Answer in the comments.\n\nMira Lab: Testing Government Agents in Public\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "facebook": "Would you let an AI agent renew your passport? Answer in the comments.\n\nMira Lab: Testing Government Agents in Public\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE",
+      "tiktok": "Would you let an AI agent renew your passport? Answer in the comments.\n\nMira Lab: Testing Government Agents in Public\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "linkedin": "Would you let an AI agent renew your passport? Answer in the comments.\n\nMira Lab: Testing Government Agents in Public\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "facebook": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "tiktok": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "linkedin": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      }
+    }
+  },
+  {
+    "id": "2026-12-11-gitex-wrap-en#3",
+    "week": "2026-12-11-gitex-wrap-en",
+    "lang": "en",
+    "file": "2026-12-11-gitex-wrap-en-short-03.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-03.mp4",
+    "title": "Abu Dhabi's TAMM Gets GovIQ",
+    "due": "2026-12-14T15:00:00Z",
+    "question": "Should a government app reach out before you ask?",
+    "cover": "2026-12-11-gitex-wrap-en-short-03-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-03-cover.png",
+    "cover_jpg": "2026-12-11-gitex-wrap-en-short-03-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap-en/2026-12-11-gitex-wrap-en-short-03-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#Shorts #GITEX2026 #AIAgents #UAE",
+      "instagram": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "facebook": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE",
+      "tiktok": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE #GITEX #Dubai",
+      "linkedin": "Should a government app reach out before you ask? Answer in the comments.\n\nAbu Dhabi's TAMM Gets GovIQ\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\nPhoto: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0, via Wikimedia Commons\n\n#GITEX2026 #AIAgents #UAE"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "facebook": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "tiktok": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "linkedin": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      }
+    }
+  },
+  {
+    "id": "2026-12-11-gitex-wrap#1",
+    "week": "2026-12-11-gitex-wrap",
+    "lang": "ar",
+    "file": "2026-12-11-gitex-wrap-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-01.mp4",
+    "title": "جيتكس أكبر، في مقرّ جديد",
+    "due": "2026-12-12T17:52:28Z",
+    "question": "الروبوتات أم التاكسي الجوي: أيّهما تزور أولاً؟",
+    "cover": "2026-12-11-gitex-wrap-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-01-cover.png",
+    "cover_jpg": "2026-12-11-gitex-wrap-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "الروبوتات أم التاكسي الجوي: أيّهما تزور أولاً؟ شاركونا رأيكم في التعليقات.\n\nجيتكس أكبر، في مقرّ جديد\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#Shorts #جيتكس_2026 #الذكاء_الاصطناعي #الإمارات",
+      "instagram": "الروبوتات أم التاكسي الجوي: أيّهما تزور أولاً؟ شاركونا رأيكم في التعليقات.\n\nجيتكس أكبر، في مقرّ جديد\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات #جيتكس #دبي",
+      "facebook": "الروبوتات أم التاكسي الجوي: أيّهما تزور أولاً؟ شاركونا رأيكم في التعليقات.\n\nجيتكس أكبر، في مقرّ جديد\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات",
+      "tiktok": "الروبوتات أم التاكسي الجوي: أيّهما تزور أولاً؟ شاركونا رأيكم في التعليقات.\n\nجيتكس أكبر، في مقرّ جديد\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات #جيتكس #دبي",
+      "linkedin": "الروبوتات أم التاكسي الجوي: أيّهما تزور أولاً؟ شاركونا رأيكم في التعليقات.\n\nجيتكس أكبر، في مقرّ جديد\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T17:53:47Z",
+        "url": "https://youtube.com/shorts/HHX2XW56TAU",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgzWpxtglg6BlmnBgdV4AaABAg"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "facebook": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "tiktok": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "linkedin": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      }
+    }
+  },
+  {
+    "id": "2026-12-11-gitex-wrap#2",
+    "week": "2026-12-11-gitex-wrap",
+    "lang": "ar",
+    "file": "2026-12-11-gitex-wrap-short-02.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-02.mp4",
+    "title": "مختبر ميرا: وكلاء الحكومة أمام الجمهور",
+    "due": "2026-12-13T15:00:00Z",
+    "question": "هل تترك وكيلاً ذكياً يجدّد جوازك؟",
+    "cover": "2026-12-11-gitex-wrap-short-02-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-02-cover.png",
+    "cover_jpg": "2026-12-11-gitex-wrap-short-02-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-02-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "هل تترك وكيلاً ذكياً يجدّد جوازك؟ شاركونا رأيكم في التعليقات.\n\nمختبر ميرا: وكلاء الحكومة أمام الجمهور\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#Shorts #جيتكس_2026 #الذكاء_الاصطناعي #الإمارات",
+      "instagram": "هل تترك وكيلاً ذكياً يجدّد جوازك؟ شاركونا رأيكم في التعليقات.\n\nمختبر ميرا: وكلاء الحكومة أمام الجمهور\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات #جيتكس #دبي",
+      "facebook": "هل تترك وكيلاً ذكياً يجدّد جوازك؟ شاركونا رأيكم في التعليقات.\n\nمختبر ميرا: وكلاء الحكومة أمام الجمهور\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات",
+      "tiktok": "هل تترك وكيلاً ذكياً يجدّد جوازك؟ شاركونا رأيكم في التعليقات.\n\nمختبر ميرا: وكلاء الحكومة أمام الجمهور\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات #جيتكس #دبي",
+      "linkedin": "هل تترك وكيلاً ذكياً يجدّد جوازك؟ شاركونا رأيكم في التعليقات.\n\nمختبر ميرا: وكلاء الحكومة أمام الجمهور\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "facebook": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "tiktok": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "linkedin": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      }
+    }
+  },
+  {
+    "id": "2026-12-11-gitex-wrap#3",
+    "week": "2026-12-11-gitex-wrap",
+    "lang": "ar",
+    "file": "2026-12-11-gitex-wrap-short-03.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-03.mp4",
+    "title": "أبوظبي: تطبيق «تم» يضيف GovIQ",
+    "due": "2026-12-14T15:00:00Z",
+    "question": "هل تريد تطبيقاً حكومياً يتواصل معك قبل أن تطلب؟",
+    "cover": "2026-12-11-gitex-wrap-short-03-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-03-cover.png",
+    "cover_jpg": "2026-12-11-gitex-wrap-short-03-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-11-gitex-wrap/2026-12-11-gitex-wrap-short-03-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "هل تريد تطبيقاً حكومياً يتواصل معك قبل أن تطلب؟ شاركونا رأيكم في التعليقات.\n\nأبوظبي: تطبيق «تم» يضيف GovIQ\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#Shorts #جيتكس_2026 #الذكاء_الاصطناعي #الإمارات",
+      "instagram": "هل تريد تطبيقاً حكومياً يتواصل معك قبل أن تطلب؟ شاركونا رأيكم في التعليقات.\n\nأبوظبي: تطبيق «تم» يضيف GovIQ\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات #جيتكس #دبي",
+      "facebook": "هل تريد تطبيقاً حكومياً يتواصل معك قبل أن تطلب؟ شاركونا رأيكم في التعليقات.\n\nأبوظبي: تطبيق «تم» يضيف GovIQ\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات",
+      "tiktok": "هل تريد تطبيقاً حكومياً يتواصل معك قبل أن تطلب؟ شاركونا رأيكم في التعليقات.\n\nأبوظبي: تطبيق «تم» يضيف GovIQ\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات #جيتكس #دبي",
+      "linkedin": "هل تريد تطبيقاً حكومياً يتواصل معك قبل أن تطلب؟ شاركونا رأيكم في التعليقات.\n\nأبوظبي: تطبيق «تم» يضيف GovIQ\n\nآخر حلقة كاملة: https://youtu.be/c-H3qR36iUI\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\nصورة: Yourusernamewillbepublic2, CC0; World Economic Forum on Flickr, CC BY-SA 2.0; Athena Vouloumanos, CC BY 4.0، عبر ويكيميديا كومنز\n\n#جيتكس_2026 #الذكاء_الاصطناعي #الإمارات"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "facebook": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "tiktok": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      },
+      "linkedin": {
+        "status": "skipped",
+        "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
+      }
+    }
   }
 ]

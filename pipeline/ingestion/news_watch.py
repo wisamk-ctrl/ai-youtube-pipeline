@@ -53,6 +53,47 @@ def _words(title: str) -> frozenset[str]:
     return frozenset(w for w in _norm(title).split() if len(w) > 2 and w not in _STOP and not w.isdigit())
 
 
+def _lcs(a: str, masks: dict[str, int], full: int) -> int:
+    """Length of the longest common subsequence of `a` and the headline `masks` was built from (bit-parallel)."""
+    s = full
+    get = masks.get
+    for c in a:
+        u = s & get(c, 0)
+        s = (s + u) | (s - u)               # carries only climb past the top bit, never back: masked once at the end
+    return full.bit_length() - (s & full).bit_count()
+
+
+class _Head:
+    """A story's first headline, prepared once for every comparison against it (2026-12-11): difflib keeps its
+    analysis of the second string between calls, and the character masks give the longest common subsequence."""
+    __slots__ = ("text", "matcher", "masks", "full")
+
+    def __init__(self, text: str):
+        self.text = text
+        self.matcher = SequenceMatcher(None, "", text)
+        self.masks: dict[str, int] = {}
+        for p, c in enumerate(text):
+            self.masks[c] = self.masks.get(c, 0) | (1 << p)
+        self.full = (1 << len(text)) - 1
+
+    def alike(self, a: str, similarity: float) -> bool:
+        """SequenceMatcher(None, a, head).ratio() >= similarity, exactly, but cheaper for headlines that are not.
+
+        difflib's matching blocks run forward in both strings, so together they are a common subsequence and never
+        longer than the longest one: 2*lcs/total bounds ratio() from above, and a pair under it is ruled out before
+        the slow ratio(). Every pair over it still goes through ratio(), so the verdict is the same."""
+        total = len(a) + len(self.text)
+        if not total:
+            return 1.0 >= similarity
+        if 2.0 * min(len(a), len(self.text)) / total < similarity:     # real_quick_ratio, without building anything
+            return False
+        if 2.0 * _lcs(a, self.masks, self.full) / total < similarity:
+            return False
+        m = self.matcher
+        m.set_seq1(a)
+        return m.quick_ratio() >= similarity and m.ratio() >= similarity
+
+
 def clusters(items: list[NewsItem], similarity: float = 0.6, word_score: float = 2.3) -> list[list[NewsItem]]:
     """Items that tell the same story, by headline: near-identical wording, or (2026-12-03) the same uncommon words.
 
@@ -63,8 +104,9 @@ def clusters(items: list[NewsItem], similarity: float = 0.6, word_score: float =
     headline has to 1 for a word only one has, and the sum must reach `word_score` (0 switches this off). Measured
     on 29 Nov to 2 Dec 2026: 23 more stories flagged, the AWS one among them, against 97."""
     out: list[list[NewsItem]] = []
-    norm = {i.id: _norm(i.title) for i in items}
-    words = {i.id: _words(i.title) for i in items}
+    ids = [i.id for i in items]                              # a hash each time it is read: read once
+    norm = {k: _norm(i.title) for k, i in zip(ids, items)}
+    words = {k: _words(i.title) for k, i in zip(ids, items)}
     n = len(items)
     df: dict[str, int] = {}
     for ws in words.values():
@@ -72,32 +114,34 @@ def clusters(items: list[NewsItem], similarity: float = 0.6, word_score: float =
             df[w] = df.get(w, 0) + 1
     weight = {w: math.log(n / c) / math.log(n) for w, c in df.items()} if n > 1 else {}
     heads: dict[str, list[int]] = {}                         # word -> stories whose first headline has it
-    seen: dict[str, list[tuple[NewsItem, int]]] = {}       # word -> (headline, its story) for the headlines placed so far
-    for i in items:
+    seen: dict[str, list[tuple[NewsItem, str, int]]] = {}  # word -> (headline, its id, its story) for those placed so far
+    first: list[_Head] = []                                  # each story's first headline, ready to compare
+    for i, iid in zip(items, ids):
         home = None
+        text = norm[iid]
         # Only stories whose first headline shares two words with this one are compared (one word for a headline of
         # three words or fewer): headlines that read 60 per cent alike share words, and comparing every pair took
         # minutes on a ten-day store.
-        toks = set(norm[i.id].split())
+        toks = set(text.split())
         share: dict[int, int] = {}
         for t in toks:
             for k in heads.get(t, ()):
                 share[k] = share.get(k, 0) + 1
         need = 1 if len(toks) <= 3 else 2
         for k in sorted(k for k, c in share.items() if c >= need) if similarity > 0.5 else range(len(out)):
-            m = SequenceMatcher(None, norm[i.id], norm[out[k][0].id])
-            if m.real_quick_ratio() >= similarity and m.quick_ratio() >= similarity and m.ratio() >= similarity:
+            if first[k].alike(text, similarity):
                 home = k
                 break
-        if home is None and word_score and weight and len(words[i.id]) >= 3:
-            near: dict[str, tuple[NewsItem, int]] = {}
-            for w in words[i.id]:
+        mine = words[iid]
+        if home is None and word_score and weight and len(mine) >= 3:
+            near: dict[str, tuple[NewsItem, str, int]] = {}
+            for w in mine:
                 if weight[w] >= 0.35:                   # a common word alone never brings a candidate
-                    for j, k in seen.get(w, ()):
-                        near[j.id] = (j, k)
+                    for j, jid, k in seen.get(w, ()):
+                        near[jid] = (j, jid, k)
             hits: dict[int, int] = {}
-            for j, k in near.values():
-                shared = words[i.id] & words[j.id]
+            for j, jid, k in near.values():
+                shared = mine & words[jid]
                 if (len(shared) >= 3 and abs((i.published - j.published).total_seconds()) < 48 * 3600
                         and sum(weight[w] for w in shared) >= word_score):
                     hits[k] = hits.get(k, 0) + 1
@@ -105,11 +149,12 @@ def clusters(items: list[NewsItem], similarity: float = 0.6, word_score: float =
         if home is None:
             home = len(out)
             out.append([])
+            first.append(_Head(text))
             for t in toks:
                 heads.setdefault(t, []).append(home)
         out[home].append(i)
-        for w in words[i.id]:
-            seen.setdefault(w, []).append((i, home))
+        for w in mine:
+            seen.setdefault(w, []).append((i, iid, home))
     return out
 
 

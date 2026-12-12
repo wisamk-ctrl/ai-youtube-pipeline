@@ -29,6 +29,7 @@ jobs:
     if: >
       startsWith(github.event.comment.body, '/promote ') || startsWith(github.event.comment.body, '/ignore ')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check the commenter may decide
         if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) }}

@@ -30,6 +30,7 @@ defaults:
 jobs:
   draft:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # p95 4 min (2026-12-11)
     env:
       GH_TOKEN: ${{ github.token }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

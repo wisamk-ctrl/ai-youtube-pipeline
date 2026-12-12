@@ -25,6 +25,7 @@ defaults:
 jobs:
   copy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # longest 6 min (2026-12-11)
     env:
       GH_TOKEN: ${{ github.token }}
       WEEK: ${{ inputs.week }}

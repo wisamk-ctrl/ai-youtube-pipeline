@@ -19,12 +19,16 @@ def main(week: str) -> str:
         return "no reviewed script"
     current = Path("output") / week / "script.md"
     current.parent.mkdir(parents=True, exist_ok=True)
+    # The reviewed plan wins over an older one in the output folder (GITEX 2026-12-12: a title fixed in
+    # reviewed/<week>/plan.json went out with the old spelling, because the render kept the earlier run's plan).
+    if (reviewed.parent / "plan.json").exists():
+        shutil.copy(reviewed.parent / "plan.json", current.parent / "plan.json")
     if current.exists():
         cur, rev = current.read_text(encoding="utf-8"), reviewed.read_text(encoding="utf-8")
         if has_shots(cur) and not has_shots(rev) and spoken_text(cur).split() == spoken_text(rev).split():
             return "kept the directed copy of the reviewed script"
     shutil.copy(reviewed, current)
-    for name in ("items.json", "plan.json"):   # a breaking-news Short has no script run: its sources come from here
+    for name in ("items.json",):   # a breaking-news Short has no script run: its sources come from here
         src = reviewed.parent / name
         if src.exists() and not (current.parent / name).exists():
             shutil.copy(src, current.parent / name)

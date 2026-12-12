@@ -2,6 +2,7 @@
 
     python scripts/health.py check                      # connections, posting queue, news watch, scheduled jobs
     python scripts/health.py failed <workflow> <url>    # a workflow run just failed
+    python scripts/health.py tidy                       # close the bot's daily Inbox / WhatsApp-kit issues after 3 days
 
 One open "Health: needs a look" issue. `check` comments when the list of problems changes and closes the issue when
 everything is clear again; data/health.json keeps who each connection reaches and the last list. A check that cannot
@@ -77,6 +78,19 @@ def gather(gh, repo: str, cfg: dict, state: dict, now: datetime) -> tuple[dict[s
             problems["HeyGen wallet"] = health.wallet_problems(faces.balance(os.environ["HEYGEN_API_KEY"]), float(floor))
         except Exception as exc:  # noqa: BLE001
             problems["HeyGen wallet"] = [f"HeyGen's API wallet could not be read ({type(exc).__name__}: {exc})"]
+    if os.environ.get("ELEVENLABS_API_KEY"):   # founder 2026-12-11: characters left, and when they reset
+        try:
+            import requests
+            sub = requests.get("https://api.elevenlabs.io/v1/user/subscription", timeout=30,
+                               headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}).json()
+            problems["ElevenLabs"], line = health.elevenlabs_problems(
+                sub, int(cfg.get("health", {}).get("elevenlabs_min_chars", 10000)))
+            if line:
+                print(line)
+        except Exception as exc:  # noqa: BLE001
+            problems["ElevenLabs"] = [f"ElevenLabs' character balance could not be read ({type(exc).__name__}: {exc})"]
+    problems["LinkedIn sign-in"] = health.linkedin_problems(     # founder 2026-12-11: 14 days' warning
+        os.environ.get("LINKEDIN_TOKEN_UNTIL", ""), now, int(cfg.get("health", {}).get("linkedin_warn_days", 14)))
     if os.environ.get("ANTHROPIC_API_KEY"):   # 2026-12-09: Claude's balance ran out twice before anyone knew
         from pipeline import budget
         problem = budget.canary_problem(cfg)
@@ -101,8 +115,9 @@ def check() -> int:
     repo, now = os.environ["GITHUB_REPOSITORY"], datetime.now(timezone.utc)
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     problems, ids = gather(gh, repo, load_settings(), state, now)
+    problems, folded = health.fold_quiet(problems)        # 60+ quiet-account lines → one count line, names folded
     flat = sorted(f"{a}: {p}" for a, items in problems.items() for p in items)
-    body = health.report(problems) + alert_note()
+    body = health.report(problems, folded) + alert_note()
     print(body)
     if flat and flat != state.get("problems", []):
         raise_issue(gh, repo, body)
@@ -111,6 +126,29 @@ def check() -> int:
         gh("issue", "close", n, "--repo", repo, "--comment", body)
     STATE.write_text(json.dumps({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "identities": ids, "problems": flat},
                                 ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+def tidy() -> int:
+    """Close the bot's daily Inbox and WhatsApp-kit issues once they are older than health.tidy_after_days (founder
+    2026-12-11). Nothing else is ever closed: pipeline/publish/health.stale_daily_issues is the only matcher."""
+    from pipeline.config import load_settings
+    from pipeline.publish import health
+    from scripts.channel import gh
+    repo, now = os.environ["GITHUB_REPOSITORY"], datetime.now(timezone.utc)
+    days = float(load_settings().get("health", {}).get("tidy_after_days", 3))
+    issues = []
+    for page in range(1, 11):
+        batch = json.loads(gh("api", f"repos/{repo}/issues?state=open&creator=github-actions%5Bbot%5D&sort=created"
+                                     f"&direction=asc&per_page=100&page={page}") or "[]")
+        issues += batch
+        if len(batch) < 100:
+            break
+    numbers = health.stale_daily_issues(issues, now, days)
+    for n in numbers:
+        # No closing comment: a comment on an Inbox issue would start inbox.yml's issue_comment trigger for nothing.
+        gh("issue", "close", str(n), "--repo", repo, "--reason", "completed")
+    print(f"tidy: closed {len(numbers)} daily issue(s) older than {days:g} days: {numbers}")
     return 0
 
 
@@ -123,5 +161,5 @@ def failed(workflow: str, url: str) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(check() if sys.argv[1:2] == ["check"] else failed(*sys.argv[2:4]) if sys.argv[1:2] == ["failed"]
-             else print(__doc__) or 2)
+    sys.exit(check() if sys.argv[1:2] == ["check"] else tidy() if sys.argv[1:2] == ["tidy"]
+             else failed(*sys.argv[2:4]) if sys.argv[1:2] == ["failed"] else print(__doc__) or 2)

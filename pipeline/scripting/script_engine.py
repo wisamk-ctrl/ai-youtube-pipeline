@@ -280,7 +280,7 @@ class ScriptEngine:
             log.info("Critic round %d: min %d (samples %s) — %s", attempt + 1, c.minimum, rec["samples"], c.verdict)
             if c.minimum >= ccfg.get("min_score", 8) or attempt == ccfg.get("max_rounds", 2):
                 break
-            script = self.review(script, sources, extra_instructions=critic_mod.fixes_as_instruction(c))
+            script = self.review(script, sources, extra_instructions=critic_mod.fixes_as_instruction(c, ccfg.get("min_score", 8)))
             words = count_spoken_words(script)
         if rounds[-1]["minimum"] < ccfg.get("min_score", 8):
             log.warning("Script still below the quality bar (min %d) after %d rounds — review the critique", rounds[-1]["minimum"], len(rounds))
@@ -369,9 +369,10 @@ class ScriptEngine:
         """
         if not rounds:
             raise ValueError("polish needs at least one critique round to apply")
-        last = critic_mod.Critique(**rounds[-1]["scores"], worst_three=rounds[-1]["worst_three"], verdict=rounds[-1]["verdict"])
+        last = critic_mod.Critique(**rounds[-1]["scores"], worst_three=rounds[-1]["worst_three"], verdict=rounds[-1]["verdict"],
+                                  defects=rounds[-1].get("defects", []))
         sources = self.selected_items(plan, items)
-        script = self.review(script, sources, extra_instructions=critic_mod.fixes_as_instruction(last))
+        script = self.review(script, sources, extra_instructions=critic_mod.fixes_as_instruction(last, self.cfg.get("critic", {}).get("min_score", 8)))
         words = count_spoken_words(script)
         log.info("Polish: %d spoken words (target %d)", words, self.target_words)
         ccfg = self.cfg.get("critic", {})

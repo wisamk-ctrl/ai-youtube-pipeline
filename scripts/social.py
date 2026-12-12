@@ -118,7 +118,10 @@ def post(only: str | None) -> int:
                 except RuntimeError as exc:
                     print(f"cover not fetched for {e['id']}: {exc}")
         return dest
-    lines = social.post_due(queue, cfg, fetch, social.posters(cfg), only=only)
+    # First ask Buffer again about posts an earlier run left unconfirmed (they are often live by now).
+    settled = (social.settle_unconfirmed(queue, social.Buffer(os.environ["BUFFER_API_KEY"]))
+               if os.environ.get("BUFFER_API_KEY") and not only else [])
+    lines = settled + social.post_due(queue, cfg, fetch, social.posters(cfg), only=only)
     social.save_queue(QUEUE, queue)
     print("\n".join(lines) or "nothing due")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

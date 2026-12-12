@@ -1,0 +1,41 @@
+{
+  "slug": "governance-checks",
+  "key": "gem-like cores pass four colour-lit inspection machines, gold seals",
+  "says": "An AI model has to pass a series of checks and be formally approved before it is put to work.",
+  "topics": [
+    "AI regulation",
+    "AI rules in the Gulf",
+    "company AI policy",
+    "AI governance",
+    "model approval and audit",
+    "questions for AI vendors",
+    "compliance"
+  ],
+  "episodes": [
+    "2026-s3e04-company-ai-policy",
+    "2026-s2e06-ai-rules-in-the-gulf",
+    "2026-s3e01-questions-for-ai-vendors",
+    "2026-12-11-gitex-wrap"
+  ],
+  "avoid": "Lines about speed, hype or unregulated use; lines about manufacturing or factory automation; lines about courts or legal penalties.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "three.js (WebGL), local npm copy",
+  "width": 3840,
+  "height": 2160,
+  "version": 2,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#1D4ED8",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "#F3E2A0",
+    "#B9A9DD",
+    "#FFFFFF",
+    "#0B1D5C",
+    "#1E0A47"
+  ]
+}

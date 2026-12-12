@@ -618,16 +618,34 @@ def _numbers_gate(cfg: dict, out: Path) -> None:
     script = out / "script.md"
     if mode == "off" or not script.exists():
         return
-    from scripts.number_check import check, source_text
+    from scripts.number_check import approved_text, check, source_text
     ok = ROOT / "reviewed" / out.name / "numbers_ok.txt"
     cleared = ok.read_text(encoding="utf-8") if ok.exists() else ""
-    bad = [b for b in check(script.read_text(encoding="utf-8"), source_text(out / "items.json"))
+    cited = source_text(out / "items.json") + "\n" + approved_text(ROOT / "reviewed" / out.name)
+    bad = [b for b in check(script.read_text(encoding="utf-8"), cited)
            if b.split(":")[-1].split()[0] not in cleared.split()]
     for b in bad:
         log.warning("On-screen figure: %s", b)
     if bad and mode == "block":
         sys.exit("phase assemble: on-screen figures failed the second check (see above). Fix the script, or "
                  f"name each figure in {ok.relative_to(ROOT)} with the source that carries it.")
+
+
+def _shot_gate(cfg: dict, out: Path) -> None:
+    """The shot list is checked before anything is voiced or rendered (founder 2026-12-12: the hand-written GITEX
+    wrap-up skipped the director and rendered as cards and filler; pipeline/post/shot_gate.py)."""
+    mode = str(cfg.get("post", {}).get("shot_gate", "block"))
+    script = out / "script.md"
+    if mode == "off" or not script.exists():
+        return
+    from pipeline.post.shot_gate import faults
+    bad = faults(script.read_text(encoding="utf-8"), cfg)
+    for b in bad:
+        log.warning("Shot list: %s", b)
+    ok = ROOT / "reviewed" / out.name / "visuals_ok.txt"
+    if bad and mode == "block" and not (ok.exists() and ok.read_text(encoding="utf-8").strip()):
+        sys.exit("phase assemble: the shot list is not ready to render (see above). Fix reviewed/"
+                 f"{out.name}/script.md, or write the founder's reason to keep it in {ok.relative_to(ROOT)}.")
 
 
 def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: bool = False) -> None:
@@ -646,6 +664,8 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     _numbers_gate(cfg, out)
     from pipeline import breaking_ar
     twin = breaking_ar.is_twin(out.name) and bool(_breaking(out))
+    if not listen_only and not _breaking(out):   # a listen run renders nothing; Shorts are a handful of shots
+        _shot_gate(cfg, out)
     if twin:   # the MSA captions must fit the script before any credit is spent (founder 2026-12-06)
         why = breaking_ar.caption_fault((out / "script.md").read_text(encoding="utf-8"), ROOT / "reviewed" / out.name)
         if why:
@@ -965,7 +985,7 @@ def main() -> None:
         cfg["video"]["heygen"]["auto_faces"] = False     # no paid presenter clips: face chunks play over visuals
         cfg.setdefault("post", {})["upload_height"] = 0
         logging.getLogger(__name__).info("Draft render: 1280x720, voice and visuals only, no presenter clips")
-    if cfg["language"] == "en" and args.phase in ("ingest", "script", "polish", "score", "all"):
+    if cfg["language"] == "en" and args.phase in ("ingest", "script", "polish", "all"):
         sys.exit(f"phase {args.phase} is the Arabic writer/critic; for {out.name} re-run phase translate on its Arabic week")
     _RUN["out"] = out                                 # for the top-level error handler
     _RUN["pricing"] = cfg.get("pricing")
@@ -1009,7 +1029,11 @@ def main() -> None:
     if args.phase == "polish":
         phase_polish(cfg, out)
     if args.phase == "score":
-        phase_score(cfg, out)
+        if cfg["language"] == "en":      # the English critic and source map on the script as it stands (2026-12-12)
+            from pipeline.scripting import translate
+            log.info("English score → %s", translate.score(out, cfg, reviewed=ROOT / "reviewed" / out.name / "script.md"))
+        else:
+            phase_score(cfg, out)
     if args.phase == "direct":
         phase_direct(cfg, out)
     if args.phase == "voicepack":

@@ -1,0 +1,492 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #1E0A47; overflow: hidden; }
+  #stage { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #fg { filter: blur(0.55vw); }
+  #vig { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 78% 78% at 50% 46%, rgba(10,3,30,0) 55%, rgba(10,3,30,0.62) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="main"></canvas>
+  <canvas id="fg"></canvas>
+  <div id="vig"></div>
+</div>
+<script>
+  window.ready = new Promise(function (res) { window.__ready = res; });
+</script>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+
+const TAU = Math.PI * 2;
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const W = window.innerWidth, H = window.innerHeight;
+const canvas = document.getElementById('main');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.autoClear = false;
+
+const FOG = new THREE.Color('#1d1264');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(FOG, 0.0165);
+
+const camera = new THREE.PerspectiveCamera(29, W / H, 0.5, 900);
+
+/* ---------- environment (procedural studio, violet with a little warm) ---------- */
+function makeEnv(r) {
+  const es = new THREE.Scene();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    vertexShader: 'varying vec3 vd; void main(){ vd = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vd; void main(){ float h = vd.y*0.5+0.5; vec3 lo = vec3(0.012,0.010,0.060); vec3 mid = vec3(0.06,0.05,0.24); vec3 hi = vec3(0.20,0.20,0.50); vec3 c = mix(lo, mid, smoothstep(0.0,0.5,h)); c = mix(c, hi, smoothstep(0.5,1.0,h)); gl_FragColor = vec4(c,1.0); }'
+  }));
+  es.add(dome);
+  const panel = (w, h, col, inten, pos) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(inten), side: THREE.DoubleSide }));
+    m.position.set(pos[0], pos[1], pos[2]); m.lookAt(0, 0, 0); es.add(m);
+  };
+  panel(26, 14, '#ffffff', 4.2, [-10, 30, 16]);
+  panel(12, 28, '#3B82F6', 4.0, [-36, 10, 6]);
+  panel(18, 6, '#22D3EE', 3.0, [-22, 5, -32]);
+  panel(12, 26, '#F59E0B', 3.2, [36, 10, 10]);
+  panel(16, 12, '#F3E2A0', 3.4, [20, 24, 28]);
+  panel(22, 5, '#D946EF', 2.6, [14, 6, -38]);
+  const pm = new THREE.PMREMGenerator(r);
+  const tex = pm.fromScene(es, 0.03).texture;
+  pm.dispose();
+  return tex;
+}
+scene.environment = makeEnv(renderer);
+scene.environmentIntensity = 0.6;
+
+/* ---------- sky dome ---------- */
+const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 64, 32), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { cL: { value: new THREE.Color('#0d2a86') }, cR: { value: new THREE.Color('#5a1380') }, cT: { value: new THREE.Color('#0B0A2A') }, cF: { value: FOG } },
+  vertexShader: 'varying vec3 vd; void main(){ vd = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform vec3 cL; uniform vec3 cR; uniform vec3 cT; uniform vec3 cF; varying vec3 vd;
+    void main(){ float y = abs(vd.y); float az = atan(vd.x, -vd.z);
+      vec3 band = mix(cL, cR, smoothstep(-0.55, 0.6, az));
+      vec3 c = mix(cF, band, smoothstep(0.0, 0.07, y) * (1.0 - smoothstep(0.10, 0.42, y)) * 0.85);
+      c = mix(c, cT, smoothstep(0.12, 0.46, y));
+      c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * 0.006;
+      gl_FragColor = vec4(c, 1.0);
+      #include <colorspace_fragment>
+    }`
+}));
+sky.renderOrder = -10;
+scene.add(sky);
+
+/* ---------- lights ---------- */
+const key = new THREE.DirectionalLight('#f4f2ff', 2.3);
+key.position.set(-9, 17, 11);
+key.target.position.set(0, 2, 0);
+key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096);
+const sc = key.shadow.camera; sc.left = -13; sc.right = 13; sc.top = 11; sc.bottom = -9; sc.near = 2; sc.far = 60;
+key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
+scene.add(key, key.target);
+// rim from behind-right: catches the vault's far flank and roof, and the back edges of the open lattice
+const rim = new THREE.DirectionalLight('#FF4FA3', 2.6);
+rim.position.set(15, 8, -9); rim.target.position.set(0, 2.5, 0);
+scene.add(rim, rim.target);
+const fill = new THREE.DirectionalLight('#3B82F6', 0.7);
+fill.position.set(-4, 5, 18); fill.target.position.set(0, 2, 0);
+scene.add(fill, fill.target);
+// the two pendant lamps: cool over the sealed vault, warm over the open lattice
+const LAMP_Y = 7.3;
+const coolL = new THREE.PointLight('#38a8ff', 120, 0, 2); coolL.position.set(-3.7, LAMP_Y - 0.3, 1.2); scene.add(coolL);
+const warmL = new THREE.PointLight('#ffa040', 260, 0, 2); warmL.position.set(3.7, LAMP_Y - 0.3, 1.2); scene.add(warmL);
+const coolF = new THREE.PointLight('#22D3EE', 45, 0, 2); coolF.position.set(-4.0, 3.4, 10.5); scene.add(coolF);
+const warmF = new THREE.PointLight('#ff8a3a', 110, 0, 2); warmF.position.set(5.5, 3.2, 7.5); scene.add(warmF);
+const LIGHTS = [key, rim, fill, coolL, warmL, coolF, warmF].map(l => ({ l, p: l.position.clone() }));
+
+/* ---------- materials ---------- */
+const mBead = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 0.3, roughness: 0.22, flatShading: true });
+const mGold = new THREE.MeshStandardMaterial({ color: '#E9C452', metalness: 0.82, roughness: 0.3, flatShading: true, envMapIntensity: 1.6, emissive: '#B8892B', emissiveIntensity: 0.3 });
+const mRodCool = new THREE.MeshStandardMaterial({ color: '#7fb0f5', metalness: 0.75, roughness: 0.3 });
+const mRodWarm = new THREE.MeshStandardMaterial({ color: '#e9cdbb', metalness: 0.75, roughness: 0.3 });
+const mSteel = new THREE.MeshStandardMaterial({ color: '#1f47b8', metalness: 0.72, roughness: 0.36 });
+const mSteelLight = new THREE.MeshStandardMaterial({ color: '#a9dcf7', metalness: 0.9, roughness: 0.25 });
+const mPlinthCool = new THREE.MeshStandardMaterial({ color: '#122a86', metalness: 0.55, roughness: 0.42 });
+const mPlinthWarm = new THREE.MeshStandardMaterial({ color: '#96701f', metalness: 0.45, roughness: 0.42 });
+const mInlayCool = new THREE.MeshStandardMaterial({ color: '#22D3EE', metalness: 0.6, roughness: 0.3, emissive: '#22D3EE', emissiveIntensity: 0.25 });
+const mInlayWarm = new THREE.MeshStandardMaterial({ color: '#F59E0B', metalness: 0.6, roughness: 0.3, emissive: '#F59E0B', emissiveIntensity: 0.25 });
+const mPost = new THREE.MeshStandardMaterial({ color: '#5b2a8f', metalness: 0.7, roughness: 0.35 });
+const mRail = new THREE.MeshStandardMaterial({ color: '#D946EF', metalness: 0.55, roughness: 0.3, emissive: '#D946EF', emissiveIntensity: 0.4 });
+const mLampBody = new THREE.MeshStandardMaterial({ color: '#1a1648', metalness: 0.8, roughness: 0.35 });
+const palCool = ['#FFFFFF', '#dbe9ff', '#a8c8ff', '#c9dcff'].map(c => new THREE.Color(c));
+const palWarm = ['#fff6ea', '#ffe6c8', '#ffd2a6', '#ffeedd'].map(c => new THREE.Color(c));
+
+const glassMat = () => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  uniforms: { uFog: { value: FOG } },
+  vertexShader: `varying vec3 vN; varying vec3 vW; varying vec2 vU;
+    void main(){ vU = uv; vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vW; varying vec2 vU;
+    void main(){
+      vec3 V = normalize(cameraPosition - vW); vec3 N = normalize(vN); if (dot(N,V) < 0.0) N = -N;
+      float f = pow(1.0 - max(dot(N,V),0.0), 3.0);
+      vec3 R = reflect(-V, N);
+      // soft studio reflections: two broad diagonal bands that slide as the camera moves
+      float s = R.x*1.9 + R.y*1.1 + vW.y*0.05;
+      float band = smoothstep(0.30,0.42,s)*(1.0-smoothstep(0.50,0.66,s));
+      float band2 = smoothstep(-0.55,-0.48,s)*(1.0-smoothstep(-0.44,-0.38,s));
+      float edge = smoothstep(0.0,0.03,vU.x)*smoothstep(0.0,0.03,1.0-vU.x)*smoothstep(0.0,0.03,vU.y)*smoothstep(0.0,0.03,1.0-vU.y);
+      float a = 0.05 + 0.20*f + 0.12*band + 0.06*band2 + (1.0-edge)*0.18;
+      vec3 c = mix(vec3(0.20,0.62,0.98), vec3(0.86,0.97,1.0), clamp(band + f, 0.0, 1.0));
+      gl_FragColor = vec4(c*0.7, clamp(a,0.0,0.8));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+});
+
+/* ---------- world group (mirrored for the floor reflection) ---------- */
+const world = new THREE.Group();
+scene.add(world);
+
+function box(parent, mat, w, h, d, x, y, z, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
+}
+function cyl(parent, mat, r, len, x, y, z, axis = 'y', seg = 20) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+  if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+}
+
+/* ---------- lattice ---------- */
+const beadGeo = new THREE.IcosahedronGeometry(1, 0);
+const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
+const dummy = new THREE.Object3D();
+
+// returns {group, pos(i,j,k) local}
+function lattice(n, sp, br, rr, seed, goldKeys, pal, mRod) {
+  const g = new THREE.Group();
+  const R = rng(seed);
+  const half = (n - 1) * sp / 2;
+  const P = (i, j, k) => new THREE.Vector3(i * sp - half, j * sp, k * sp - half);
+  const plain = [], gold = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+    const rot = [R() * TAU, R() * TAU, R() * TAU], c = pal[Math.floor(R() * pal.length)], s = br * (0.92 + R() * 0.16);
+    const e = { p: P(i, j, k), rot, c, s };
+    (goldKeys && goldKeys.has(i + ',' + j + ',' + k) ? gold : plain).push(e);
+  }
+  const fill = (list, mat, colored) => {
+    if (!list.length) return;
+    const im = new THREE.InstancedMesh(beadGeo, mat, list.length);
+    list.forEach((e, idx) => {
+      dummy.position.copy(e.p); dummy.rotation.set(e.rot[0], e.rot[1], e.rot[2]); dummy.scale.setScalar(e.s); dummy.updateMatrix();
+      im.setMatrixAt(idx, dummy.matrix); if (colored) im.setColorAt(idx, e.c);
+    });
+    im.castShadow = true; im.receiveShadow = true; g.add(im);
+  };
+  fill(plain, mBead, true); fill(gold, mGold, false);
+  // rods
+  const rods = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) {
+    if (i < n - 1) rods.push([P(i, j, k), 'x']);
+    if (j < n - 1) rods.push([P(i, j, k), 'y']);
+    if (k < n - 1) rods.push([P(i, j, k), 'z']);
+  }
+  const rm = new THREE.InstancedMesh(rodGeo, mRod, rods.length);
+  rods.forEach((r, idx) => {
+    dummy.position.copy(r[0]); dummy.rotation.set(0, 0, 0); dummy.scale.set(rr, sp, rr);
+    if (r[1] === 'x') { dummy.position.x += sp / 2; dummy.rotation.z = Math.PI / 2; }
+    if (r[1] === 'y') { dummy.position.y += sp / 2; }
+    if (r[1] === 'z') { dummy.position.z += sp / 2; dummy.rotation.x = Math.PI / 2; }
+    dummy.updateMatrix(); rm.setMatrixAt(idx, dummy.matrix);
+  });
+  rm.castShadow = true; rm.receiveShadow = true; g.add(rm);
+  return { group: g, P, half };
+}
+
+/* ---------- plinth ---------- */
+const PL_H = 0.42;
+function plinth(parent, x, z, size, mPlinth, mInlay) {
+  box(parent, mPlinth, size + 0.5, 0.16, size + 0.5, x, 0.08, z);
+  box(parent, mPlinth, size, PL_H - 0.16, size, x, 0.16 + (PL_H - 0.16) / 2, z);
+  // thin lilac inlay around the top step
+  const t = 0.03, s = size - 0.5, y = PL_H + 0.004;
+  box(parent, mInlay, s, 0.01, t, x, y, z + s / 2, false); box(parent, mInlay, s, 0.01, t, x, y, z - s / 2, false);
+  box(parent, mInlay, t, 0.01, s, x + s / 2, y, z, false); box(parent, mInlay, t, 0.01, s, x - s / 2, y, z, false);
+}
+
+const N = 4, SP = 1.14, BR = 0.2, RR = 0.027;
+const LAT_Y = PL_H + 0.62;
+const XL = -3.7, XR = 3.7;
+
+// shared (gold) beads of the open lattice: top layer + right face
+const goldSrc = [[3, 3, 1], [2, 3, 0], [3, 3, 3], [1, 3, 1], [2, 3, 2], [0, 3, 0], [1, 3, 3]];
+const goldExtra = [[3, 2, 3], [3, 1, 0], [2, 2, 3], [0, 1, 3]];
+const goldKeys = new Set(goldSrc.concat(goldExtra).map(a => a.join(',')));
+
+function legs(parent, L, x, z, mRod) {
+  [[0, 0], [N - 1, 0], [0, N - 1], [N - 1, N - 1]].forEach(([i, k]) => {
+    const p = L.P(i, 0, k);
+    cyl(parent, mRod, RR * 1.3, LAT_Y - PL_H, x + p.x, PL_H + (LAT_Y - PL_H) / 2, z + p.z, 'y', 8);
+    cyl(parent, mSteelLight, 0.09, 0.04, x + p.x, PL_H + 0.02, z + p.z, 'y', 16);
+  });
+}
+
+// closed lattice
+const LC = lattice(N, SP, BR, RR, 7, null, palCool, mRodCool);
+LC.group.position.set(XL, LAT_Y, 0); world.add(LC.group);
+plinth(world, XL, 0, 5.5, mPlinthCool, mInlayCool); legs(world, LC, XL, 0, mRodCool);
+// open lattice (same seed: identical)
+const LO = lattice(N, SP, BR, RR, 7, goldKeys, palWarm, mRodWarm);
+LO.group.position.set(XR, LAT_Y, 0); world.add(LO.group);
+plinth(world, XR, 0, 5.5, mPlinthWarm, mInlayWarm); legs(world, LO, XR, 0, mRodWarm);
+
+/* ---------- vault ---------- */
+const glassList = [];
+(function vault() {
+  const g = new THREE.Group(); g.position.set(XL, PL_H, 0); world.add(g);
+  const hw = 2.45, ht = 4.95, th = 0.24;
+  // sill and cap
+  box(g, mSteel, 2 * hw + th, 0.2, 2 * hw + th, 0, 0.1, 0);
+  box(g, mSteel, 2 * hw + th + 0.12, 0.3, 2 * hw + th + 0.12, 0, ht + 0.15, 0);
+  box(g, mSteelLight, 2 * hw + th + 0.2, 0.03, 2 * hw + th + 0.2, 0, ht + 0.01, 0, false);
+  // corner posts
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, mSteel, th, ht, th, sx * hw, ht / 2, sz * hw);
+  // glass: back, left, right, top
+  const gp = (w, h, x, y, z, ry, rx) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassMat());
+    m.position.set(x, y, z); if (ry) m.rotation.y = ry; if (rx) m.rotation.x = rx; m.renderOrder = 5; g.add(m); glassList.push(m); return m;
+  };
+  const gw = 2 * hw - th, gh = ht - 0.2;
+  gp(gw, gh, 0, 0.2 + gh / 2, -hw, 0);
+  gp(gw, gh, -hw, 0.2 + gh / 2, 0, Math.PI / 2);
+  gp(gw, gh, hw, 0.2 + gh / 2, 0, Math.PI / 2);
+  // mid rails on the side/back walls (fine mullions)
+  for (const [x, z, ax] of [[0, -hw, 'x'], [-hw, 0, 'z'], [hw, 0, 'z']]) {
+    const m = box(g, mSteel, ax === 'x' ? gw : 0.07, 0.07, ax === 'x' ? 0.07 : gw, x, 0.2 + gh * 0.5, z);
+  }
+  // ---- heavy door on the front face ----
+  const d = new THREE.Group(); d.position.set(0, 0, hw + 0.02); g.add(d);
+  const dw = gw - 0.06, dh = gh - 0.06, dt = 0.34, y0 = 0.23;
+  const stL = 0.42, stR = 1.02, rl = 0.46;
+  box(d, mSteel, stL, dh, dt, -dw / 2 + stL / 2, y0 + dh / 2, dt / 2);            // hinge stile
+  box(d, mSteel, stR, dh, dt, dw / 2 - stR / 2, y0 + dh / 2, dt / 2);             // lock stile (wide)
+  const cw = dw - stL - stR, cx = (-dw / 2 + stL + dw / 2 - stR) / 2;
+  box(d, mSteel, cw, rl, dt, cx, y0 + rl / 2, dt / 2);                            // bottom rail
+  box(d, mSteel, cw, rl, dt, cx, y0 + dh - rl / 2, dt / 2);                       // top rail
+  // bevel trim (lighter) around the window
+  const wy = y0 + rl, wh = dh - 2 * rl, tr = 0.05;
+  box(d, mSteelLight, cw, tr, 0.04, cx, wy + tr / 2, dt + 0.01, false); box(d, mSteelLight, cw, tr, 0.04, cx, wy + wh - tr / 2, dt + 0.01, false);
+  box(d, mSteelLight, tr, wh, 0.04, cx - cw / 2 + tr / 2, wy + wh / 2, dt + 0.01, false); box(d, mSteelLight, tr, wh, 0.04, cx + cw / 2 - tr / 2, wy + wh / 2, dt + 0.01, false);
+  const dg = new THREE.Mesh(new THREE.PlaneGeometry(cw, wh), glassMat()); dg.position.set(cx, wy + wh / 2, dt * 0.55); dg.renderOrder = 6; d.add(dg);
+  // hinges
+  for (const hy of [0.16, 0.5, 0.84]) {
+    cyl(d, mSteelLight, 0.085, 0.52, -dw / 2 - 0.02, y0 + dh * hy, dt + 0.03, 'y');
+    box(d, mSteelLight, 0.3, 0.3, 0.03, -dw / 2 + 0.17, y0 + dh * hy, dt + 0.015);
+  }
+  // wheel on the lock stile
+  const wx = dw / 2 - stR / 2 - 0.04, wyc = y0 + dh * 0.5, wz = dt + 0.2;
+  const wheel = new THREE.Group(); wheel.position.set(wx, wyc, wz); d.add(wheel);
+  const tor = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.045, 14, 48), mSteelLight); tor.castShadow = true; wheel.add(tor);
+  for (let i = 0; i < 5; i++) {
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.36, 10), mSteelLight);
+    const a = i / 5 * TAU + 0.3; sp.position.set(Math.cos(a) * 0.18, Math.sin(a) * 0.18, 0); sp.rotation.z = a - Math.PI / 2; sp.castShadow = true; wheel.add(sp);
+  }
+  cyl(wheel, mSteelLight, 0.085, 0.12, 0, 0, 0, 'z', 24);
+  cyl(d, mSteel, 0.06, 0.2, wx, wyc, dt + 0.1, 'z', 16);                       // spindle
+  cyl(d, mSteelLight, 0.2, 0.035, wx, wyc, dt + 0.018, 'z', 32);               // escutcheon
+  // locking bolts into the frame
+  for (const by of [0.2, 0.5, 0.8]) {
+    box(d, mSteelLight, 0.34, 0.2, 0.12, dw / 2 - 0.2, y0 + dh * by, dt + 0.06);
+    cyl(d, mSteelLight, 0.055, 0.5, dw / 2 + 0.03, y0 + dh * by, dt + 0.06, 'x', 16);
+    box(d, mSteel, 0.14, 0.3, 0.2, dw / 2 + 0.2, y0 + dh * by, dt + 0.06);   // keeper on the post
+  }
+  // rivets along the stiles
+  const rv = []; const rg = new THREE.SphereGeometry(0.032, 10, 8);
+  for (let i = 0; i < 12; i++) { const yy = y0 + 0.2 + i * (dh - 0.4) / 11; rv.push([-dw / 2 + stL - 0.08, yy], [dw / 2 - stR + 0.08, yy]); }
+  for (let i = 0; i < 6; i++) { const xx = cx - cw / 2 + 0.2 + i * (cw - 0.4) / 5; rv.push([xx, y0 + 0.12], [xx, y0 + dh - 0.12]); }
+  const rim = new THREE.InstancedMesh(rg, mSteelLight, rv.length);
+  rv.forEach((p, i) => { dummy.position.set(p[0], p[1], dt); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); rim.setMatrixAt(i, dummy.matrix); });
+  d.add(rim);
+  // top glass
+  gp(gw, gw, 0, ht - 0.01, 0, 0, -Math.PI / 2);
+})();
+
+/* ---------- satellites + rails ---------- */
+// first ring: fed straight from the open lattice; second ring: fed from a first-ring satellite (copies of copies)
+const sats = [
+  { x: 11.6, z: -5.6, h: 1.3, from: -1 },
+  { x: 5.6, z: -13, h: 2.9, from: -1 },
+  { x: 14.5, z: -17, h: 1.0, from: -1 },
+  { x: 0.2, z: -19, h: 3.6, from: -1 },
+  { x: 9.5, z: -29, h: 4.4, from: -1 },
+  { x: -6.5, z: -27, h: 2.2, from: -1 },
+  { x: 19.5, z: -31, h: 2.8, from: -1 },
+  { x: 24, z: -45, h: 3.4, from: 2 },
+  { x: 2, z: -44, h: 5.2, from: 3 },
+  { x: -15, z: -46, h: 3.2, from: 5 },
+  { x: 13, z: -52, h: 2.4, from: 4 },
+  { x: -4, z: -62, h: 4.0, from: 5 },
+  { x: 30, z: -64, h: 4.6, from: 6 },
+];
+const SN = 3, SSP = 0.8, SBR = 0.17;
+const rails = [];
+const satInfo = [];
+sats.forEach((s, i) => {
+  const tKey = [[1, 2, 1], [0, 2, 1], [1, 2, 0], [2, 2, 1], [1, 2, 2]][i % 5];
+  const oKey = tKey[0] === 2 ? [0, 2, 0] : [2, 2, 2];       // the bead a second-ring rail leaves from
+  const R = rng(100 + i);
+  const gk = new Set([tKey.join(','), oKey.join(',')]);
+  const extra = 1 + Math.floor(R() * 2);
+  for (let e = 0; e < extra; e++) gk.add([Math.floor(R() * 3), Math.floor(R() * 3), Math.floor(R() * 3)].join(','));
+  const L = lattice(SN, SSP, SBR, RR, 40 + i, gk, palWarm, mRodWarm);
+  const baseY = s.h + 0.3;
+  L.group.position.set(s.x, baseY, s.z); world.add(L.group);
+  const off = new THREE.Vector3(s.x, baseY, s.z);
+  satInfo.push({ out: L.P(...oKey).add(off) });
+  // pedestal
+  cyl(world, mPlinthWarm, 0.5, 0.1, s.x, 0.05, s.z, 'y', 32);
+  cyl(world, mPost, 0.09, s.h, s.x, s.h / 2, s.z, 'y', 16);
+  cyl(world, mPlinthWarm, 1.08, 0.08, s.x, s.h + 0.04, s.z, 'y', 40);
+  cyl(world, mInlayWarm, 1.09, 0.012, s.x, s.h + 0.086, s.z, 'y', 40);
+  for (const [a, b] of [[0, 0], [2, 0], [0, 2], [2, 2]]) { const p = L.P(a, 0, b); cyl(world, mRodWarm, RR, 0.3, s.x + p.x, s.h + 0.15, s.z + p.z, 'y', 6); }
+  // rail: straight up out of the source bead, one long arc, straight down into the target bead
+  const src = s.from < 0 ? LO.P(...goldSrc[i]).add(new THREE.Vector3(XR, LAT_Y, 0)) : satInfo[s.from].out.clone();
+  const dst = L.P(...tKey).add(off);
+  const dist = src.distanceTo(dst);
+  const top = Math.max(src.y, dst.y) + 0.9 + dist * 0.062 + (i % 3) * 0.18;
+  const pts = [src.clone()];
+  const up = 0.85;
+  const a1 = src.clone(); a1.y += up; const b1 = dst.clone(); b1.y += up; pts.push(a1);
+  const K = 7;
+  for (let k = 1; k < K; k++) {
+    const f = k / K, p = a1.clone().lerp(b1, f * f * (3 - 2 * f) * 0.25 + f * 0.75);
+    p.y = a1.y + (b1.y - a1.y) * f + (top - Math.max(a1.y, b1.y) + Math.abs(a1.y - b1.y) * 0.25) * Math.pow(Math.sin(Math.PI * f), 0.8);
+    pts.push(p);
+  }
+  pts.push(b1, dst.clone());
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 320, 0.019, 10, false), mRail);
+  tube.castShadow = true; world.add(tube);
+  const c = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 8, 24), mRail); c.position.copy(src); c.position.y += 0.42; c.rotation.x = Math.PI / 2; world.add(c);
+  rails.push({ curve, phase: (i * 0.381966) % 1 });
+});
+
+(function lamps() {
+  for (const [x, col, hot] of [[XL, '#3B9BFF', '#d6f0ff'], [XR, '#F59E0B', '#ffe9c2']]) {
+    const g = new THREE.Group(); g.position.set(x, LAMP_Y, 0.4); world.add(g);
+    const R0 = 3.05;
+    const body = new THREE.Mesh(new THREE.TorusGeometry(R0, 0.085, 16, 160), mLampBody); body.rotation.x = Math.PI / 2; g.add(body);
+    const trim = new THREE.Mesh(new THREE.TorusGeometry(R0 + 0.085, 0.012, 8, 160), mSteelLight); trim.rotation.x = Math.PI / 2; g.add(trim);
+    const strip = new THREE.Mesh(new THREE.TorusGeometry(R0, 0.05, 10, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).lerp(new THREE.Color(hot), 0.25).multiplyScalar(1.6) }));
+    strip.rotation.x = Math.PI / 2; strip.position.y = -0.055; g.add(strip);
+    for (let k = 0; k < 3; k++) {
+      const a = k / 3 * TAU + 0.5, px = Math.cos(a) * R0, pz = Math.sin(a) * R0;
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 16, 6), mSteelLight); w.position.set(px, 8.05, pz); g.add(w);
+      const cl = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 10), mSteelLight); cl.position.set(px, 0.12, pz); g.add(cl);
+    }
+  }
+})();
+
+const PER = 3;                       // beads per rail; each takes 12 s, one leaves every 4 s
+const movers = new THREE.InstancedMesh(beadGeo, mGold, rails.length * PER);
+movers.castShadow = true; movers.frustumCulled = false; world.add(movers);
+const mvSeed = rng(999); const mvAxis = [];
+for (let i = 0; i < rails.length * PER; i++) mvAxis.push(new THREE.Vector3(mvSeed() - 0.5, mvSeed() - 0.5, mvSeed() - 0.5).normalize());
+const q = new THREE.Quaternion();
+
+/* ---------- floor ---------- */
+function floorTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.scale(2, 2);
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = 'rgba(20,8,60,0.8)'; x.lineWidth = 3; x.strokeRect(0, 0, 512, 512);
+  x.strokeStyle = 'rgba(20,8,60,0.3)'; x.lineWidth = 1.5;
+  for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(i * 128, 0); x.lineTo(i * 128, 512); x.moveTo(0, i * 128); x.lineTo(512, i * 128); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(120, 120); t.anisotropy = 16; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(720, 720), new THREE.MeshStandardMaterial({ color: '#231a72', map: floorTex(), metalness: 0.0, roughness: 0.6, transparent: true, opacity: 0.86 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.renderOrder = -1;
+scene.add(floor);
+// soft pool of light on the floor under the two subjects
+(function pool() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.55)'); g.addColorStop(0.7, 'rgba(255,255,255,0.14)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  window.__pools = [];
+  for (const [col, px, op] of [['#2f6bff', -4.4, 0.26], ['#ff8a3c', 4.6, 0.42]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(24, 22), new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(px, 0.004, 0.5); m.renderOrder = 0; scene.add(m); window.__pools.push(m);
+  }
+})();
+
+/* ---------- foreground (blurred) layer ---------- */
+const fgCanvas = document.getElementById('fg');
+const fgR = new THREE.WebGLRenderer({ canvas: fgCanvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+fgR.setPixelRatio(window.devicePixelRatio); fgR.setSize(W, H, false);
+fgR.outputColorSpace = THREE.SRGBColorSpace; fgR.toneMapping = THREE.ACESFilmicToneMapping; fgR.toneMappingExposure = 0.6;
+fgR.setClearColor(0x000000, 0);
+const fgScene = new THREE.Scene();
+fgScene.environment = makeEnv(fgR); fgScene.environmentIntensity = 0.45;
+const fk = new THREE.DirectionalLight('#FF4FA3', 1.6); fk.position.set(6, 8, -10); fgScene.add(fk);
+(function fg() {
+  // a satellite lattice close to the lens, lower right, mostly below frame; and a rail sweeping past upper left
+
+  const L = lattice(3, 0.78, 0.165, RR, 77, new Set(['1,2,1', '2,1,0']), palWarm, mRodWarm);
+  L.group.position.set(6.6, 0.95, 12.5); fgScene.add(L.group);
+  const c = new THREE.CatmullRomCurve3([new THREE.Vector3(6.6, 2.55, 12.5), new THREE.Vector3(6.6, 3.6, 12.5), new THREE.Vector3(8.2, 5.6, 11.0), new THREE.Vector3(13, 7.2, 7)]);
+  fgScene.add(new THREE.Mesh(new THREE.TubeGeometry(c, 60, 0.017, 6, false), mRail));
+})();
+
+/* ---------- frame ---------- */
+function setMirror(m) {
+  world.scale.y = m ? -1 : 1;
+  const s = m ? -1 : 1;
+  LIGHTS.forEach(o => { o.l.position.set(o.p.x, o.p.y * s, o.p.z); if (o.l.target) o.l.target.position.y = Math.abs(o.l.target.position.y) * s; });
+  key.castShadow = !m; floor.visible = !m; sky.visible = m; window.__pools.forEach(p => p.visible = !m);
+  glassList.forEach(g => g.visible = !m);
+}
+
+window.draw = function (t, T) {
+  const ph = (t / T) % 1, a = ph * TAU;
+  // camera: slow lateral truck left -> right -> left, with a slight push and rise
+  const cx = -4.7 * Math.cos(a);
+  camera.position.set(cx, 3.9 + 0.3 * Math.sin(a), 21.6 - 0.9 * Math.sin(a) * Math.sin(a));
+  camera.lookAt(0.9 - 0.9 * Math.cos(a), 3.3, 0);
+  camera.updateMatrixWorld();
+
+  // travelling copies
+  let n = 0;
+  for (let r = 0; r < rails.length; r++) for (let b = 0; b < PER; b++) {
+    const u = (ph + rails[r].phase + b / PER) % 1;
+    const s = u - 0.62 * Math.sin(TAU * u) / TAU;          // slow out of the lattice, slow into the satellite
+    rails[r].curve.getPointAt(Math.min(Math.max(s, 0), 1), dummy.position);
+    const e = Math.min(u / 0.05, (1 - u) / 0.05, 1);
+    const sc = BR * (0.55 + 0.45 * e * e * (3 - 2 * e)) * 1.0;
+    q.setFromAxisAngle(mvAxis[n], TAU * 2 * s);
+    dummy.quaternion.copy(q); dummy.scale.setScalar(sc); dummy.updateMatrix();
+    movers.setMatrixAt(n++, dummy.matrix);
+  }
+  movers.instanceMatrix.needsUpdate = true;
+
+  renderer.clear();
+  setMirror(true); renderer.render(scene, camera);
+  renderer.clearDepth();
+  setMirror(false); renderer.render(scene, camera);
+
+  fgR.render(fgScene, camera);
+};
+window.__ready();
+</script>
+</body>
+</html>

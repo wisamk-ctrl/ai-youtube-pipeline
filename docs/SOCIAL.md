@@ -5,7 +5,7 @@ of their own (Meta's developer sign-up is blocked), so they go through Composio,
 (`social.relay`); this replaces "no third-party posting service" (founder, 2026-11-13). Code:
 `pipeline/publish/social.py`, `scripts/social.py`, `scripts/connect.py`; workflows `social` (hourly) and `connect`.
 
-## What goes where (checked against the code and the repository's secrets, 2026-11-23)
+## What goes where (checked against the code, the repository's secrets and each live account, 2026-12-11)
 What is connected is worked out in one place, `pipeline/publish/release_status.py`, from the settings and the
 secrets that are set. The reply to `publish`, the "ready to check" message and `social.posters` all read it.
 
@@ -13,9 +13,9 @@ secrets that are set. The reply to `publish`, the "ready to check" message and `
 |---|---|---|---|
 | YouTube | Uploaded private, public at the Sunday slot | Automatic | Connected |
 | LinkedIn | Video, once the episode is public | Automatic | Connected |
-| Facebook Page | A link post through Composio. A video only with `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN` | Reel through Composio | No Page token. No Reel has posted yet |
-| Instagram | Never | Reel through Composio | No token. One Reel has posted (W46-en #1) |
-| TikTok | Never | Through Buffer, public, AI label on (`tiktok_via: buffer`, 2026-11-25); to the founder's drafts while TikTok is not connected in Buffer | Connect @aithisweek in Buffer |
+| Facebook Page | Native video with our own Page token (`FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_TOKEN`); else a link post through Composio | Reel with our own Page token when set (AI label sent, Composio as fallback), else through Composio | Posting works through Composio (41 Reels live on 11 Dec). Own Page token: app permissions added 12 Dec; sign-in (`connect` → `facebook`) is the founder's step |
+| Instagram | Never | Reel through our own Meta app when `INSTAGRAM_GRAPH_TOKEN` answers (2026-12-12), else through Composio | Own app "AI This Week Publisher" made 11 Dec; token saved 12 Dec, first Reel through it not yet seen. Composio stays as the fallback |
+| TikTok | Never | Through Buffer, public, AI label on (`tiktok_via: buffer`, 2026-11-25) | Posting works (47 posts live on 11 Dec). Our own app is submitted for TikTok's review: "In review" on 11 Dec; the daily task `tiktok-audit-watch` watches Gmail for the decision |
 | WhatsApp (your status) | By hand, from the "WhatsApp kit" issue | By hand, same issue | The AI This Week WhatsApp Channel is no longer promoted (founder 2026-11-28) |
 | WhatsApp alerts to the founder | | | Off: `WHATSAPP_PHONE` and `CALLMEBOT_APIKEY` are not set |
 
@@ -33,9 +33,15 @@ founder 2026-11-28; the WhatsApp Channel link was removed). Instagram and TikTok
 4. Every hour `social` posts what is approved and due, on each connected platform, and records the
    result in the queue. A failed platform is retried next hour (3 tries), the others are not reposted.
 
-TikTok: until TikTok audits our app it rejects direct posts, so each Short goes to your TikTok **drafts**
-(`social.tiktok_mode: inbox`, founder 2026-11-20). Open it in the TikTok app, turn on the AI label, paste the
-caption and post. Apply for the audit in the TikTok developer portal; then set `tiktok_mode: direct`.
+TikTok: Shorts post public through Buffer (`social.tiktok_via: buffer`, since 2026-11-25). Our own app cannot post
+publicly until TikTok approves its review (submitted; "In review" on 2026-12-11). When it is approved: remove
+`tiktok_via: buffer`, set `tiktok_mode: direct` and `tiktok_privacy: PUBLIC_TO_EVERYONE`, test one post, then
+disconnect TikTok in Buffer. Without `BUFFER_API_KEY` the direct route sends each Short to your TikTok drafts
+(`tiktok_mode: inbox`).
+
+A Buffer post whose status is still "sending" when the run's wait ends is recorded `unconfirmed`. The next hourly
+run asks Buffer again (`social.settle_unconfirmed`): sent → recorded as posted with its link; a Buffer error → an
+ordinary failure, retried as usual; still sending → asked again next hour.
 
 ## One-time setup (founder)
 
@@ -56,6 +62,34 @@ redirect URI `https://github.com/wisamk-ctrl/ai-youtube-pipeline` → copy the *
 and **secret** into secrets `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET`.
 In the app's permissions, keep **instagram_business_manage_comments** on: the daily inbox reads and answers comments with it.
 No app review is needed while the only account is your own (the app stays in development mode).
+
+### 2b. Instagram through our own Meta app (set up 2026-12-11/12; replaces step 2 for new apps)
+Meta no longer offers "API setup with Instagram login" to new apps, so the app **AI This Week Publisher**
+(developers.facebook.com, app 1171001005891391, business portfolio **AI This Week**) uses the unified login:
+Use cases → Instagram → API setup with Unified login → **Generate token** next to aithisweekme. The token starts
+with `EAA`, belongs to a system user and does not expire. It is shown once: save it as the secret
+`INSTAGRAM_GRAPH_TOKEN`. The account it posts to is `social.instagram_user_id` in `config/settings.yaml`.
+- Every run first asks the token who it is. If it does not answer, Instagram goes through Composio as before.
+- A Reel the own app refuses before publishing goes through Composio instead, with a note on the queue entry.
+  A failure at the publish call is `unconfirmed`: it may be live, so it is never sent again.
+- An Instagram-login token (`INSTAGRAM_TOKEN`, `IGAA…`) still comes first if one is ever set.
+- The template has no insights permission: Reel views still come from the weekly reach read.
+- The Page and the Instagram profile moved from the K25X portfolio to **AI This Week** on 2026-12-12. Composio's
+  Facebook access is tied to a portfolio (Facebook → Settings → Business integrations → Composio): it must list
+  AI This Week, or `connect` check says "Composio, Facebook: no Page connected".
+
+### 2c. Facebook Page through our own Meta app (2026-12-12)
+The same app (**AI This Week Publisher**) has the use case "Manage everything on your Page" with
+`pages_show_list`, `pages_manage_posts` and `pages_read_engagement` (no `publish_video`: Meta answers "Invalid Scopes").
+Secrets `META_APP_ID` (set) and `META_APP_SECRET` (App settings → Basic → Show). Then `connect` → **links**, open the
+Facebook link, continue as the Page's admin and tick the AI This Week Page; copy the whole address GitHub lands on and
+run `connect` → **facebook** with it as **code** within a few minutes. The run stores `FACEBOOK_PAGE_ID` and
+`FACEBOOK_PAGE_TOKEN` itself (a Page token made from a long-lived user token does not expire).
+- With the token set, Reels post directly, marked AI-generated. A refusal before publishing sends that Reel through
+  Composio (noted on the queue entry); a failure at the publish call is `unconfirmed`, never sent again.
+- The episode post becomes a native video on the Page instead of a link post (`phase_announce`): watch the first one.
+- The Page sits in a business portfolio, so Facebook's own list of Pages comes back empty after sign-in. The run then
+  asks for the Page by `social.facebook_page_id`. If that fails too, the run's last line names the permissions granted.
 
 ### 3. TikTok
 developers.tiktok.com → Manage apps → Connect an app → add products **Login Kit** and

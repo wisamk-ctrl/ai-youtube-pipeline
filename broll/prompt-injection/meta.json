@@ -1,0 +1,36 @@
+{
+  "slug": "prompt-injection",
+  "key": "document pages on conveyor, gold scanner, dark tendril, glass core",
+  "says": "A hidden instruction inside something an AI reads can come alive and reach for the model's controls; defences catch most attempts, but one can slip past.",
+  "topics": [
+    "prompt injection",
+    "AI security",
+    "AI agents",
+    "RAG",
+    "untrusted input",
+    "guardrails",
+    "OWASP LLM Top 10",
+    "NIST AI risk"
+  ],
+  "episodes": [
+    "2026-s1e05-ai-agents",
+    "2026-W49"
+  ],
+  "avoid": "Lines claiming a defence is complete or airtight (one tendril visibly gets through near 8-10 s), and general 'AI reads documents' lines with no security angle. The catch happens at about 0.8 s and 5.3 s, the slip at 8-10 s: cut to suit the line.",
+  "seconds": 12,
+  "loop_score": 0.01,
+  "made": "2026-12-12",
+  "tools": "canvas2d",
+  "best_window": [
+    {
+      "from": 0.5,
+      "to": 6.5,
+      "shows": "two injected pages caught by the scanner (about 0.8 s and 5.3 s)"
+    },
+    {
+      "from": 7.5,
+      "to": 10.5,
+      "shows": "one tendril gets through (8 to 10 s)"
+    }
+  ]
+}

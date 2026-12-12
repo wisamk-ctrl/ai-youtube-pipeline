@@ -22,6 +22,7 @@ defaults:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 20   # p95 under 1 min, longest 5.4 (1000 runs to 2026-12-11); it publishes, so a wide margin
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Anything waiting?

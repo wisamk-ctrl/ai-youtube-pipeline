@@ -108,6 +108,16 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - **News watch:** follows the GITEX press office, where releases are flagged on sight, and the wider #GITEXGLOBAL coverage, flagged when several outlets carry an announcement. These run as two `google_news_sites` searches, and GITEX is a watched name.
 - **Breaking Shorts:** up to 3 a day until Friday 11 Dec 23:59 Gulf time (`breaking.event_limit`). After that it falls back to `max_per_day`, which is 2.
 
+## After Sunday 13 Dec: savings merges and the previews cleanup (founder 2026-12-11)
+- **Merge, one at a time with the full suite, after W50 is out:** `savings-claude` (only if the A/B critic score on W49
+  matches the current critic), `savings-render` (lighter quick phases, shared face store), `savings-repo-size`
+  (preview media to the `preview-media` release), `local-render`. Already on main: `savings-ops`, `savings-newswatch`.
+- **Previews cleanup: APPROVED by the founder (2026-12-11)**, to run after `savings-repo-size` is merged and one real
+  preview has landed its media on the `preview-media` release. Copy the media still in the `previews` tree to the
+  release, then replace the branch with one parentless commit holding the text and pictures (keep `lab/`), pushed with
+  `--force-with-lease`. Accepted cost: the branch history and every old `raw/previews/…` video or audio link stop
+  working; only the latest preview per week survives. Plan in the `savings-repo-size` report (LESSONS 2026-12-11).
+
 ## Plan after Sunday 13 Dec: render on the founder's Macs (founder 2026-12-10)
 - **Spare Mac** (2015 15-inch MacBook Pro, 4-core i7, 16 GB, latest macOS through OpenCore, new battery):
   - **Jobs:** the small scheduled runs (news-watch, social, release, channel) as a self-hosted runner.
@@ -428,6 +438,10 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   definitions, first-person views or figures that do trace to `research.md`. Council review applied 2026-11-30 (`REVIEW.md`); critic 8–9 after it, no major issues.
 - **Stock filters:** `STOCK_RULES` in `pipeline/post/visual_assets.py` re-picks cached stock whenever the NEVER list
   changes, so the next render of any draft drops the cartoons, chalkboards, calligraphy, flags, mannequins and synthwave.
+- **Arabic explainer voice (founder 2026-12-12):** the trained ElevenLabs voice for all 19; the HeyGen voices "don't
+  sound Ammani", even after the word fixes. No plan upgrade: the 20,454 credits left until the 20 Dec reset go to the
+  W50 and W51 Arabic weeklies and the Arabic Shorts first. Gulf 1 (~19,000 characters) is voiced after the reset,
+  heard by the founder, then the other 18 at about 8 a month next to the weeklies. Do not voice an explainer before then.
 - **Open for the founder:** notes on all drafts; OK on Gulf 1/3/5/7 audio; shorter voice blocks (yes/no); AI Explained
   defaults (QNB name, release order, "Teams I've seen…" line, a benchmark episode); Gulf packaging and calendar;
   council pass on series 3.

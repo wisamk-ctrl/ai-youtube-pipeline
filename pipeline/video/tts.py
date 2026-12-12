@@ -244,6 +244,11 @@ def _current_shas(text: str, style: dict[str, Any] | None, cfg: dict[str, Any] |
         return (text_sha(pronounced(text) + sig, style),)
     if names is not None and not (cfg and cfg.get("language") == "en"):   # the Arabic voice reads Latin names
         return (text_sha(arabic_said(text, names), style),)
+    if cfg and cfg.get("language") == "en":
+        # Only the key voice_week stores: the text as the voice is given it. The raw-text key was accepted here
+        # too, so a new entry in config/pronunciations_en.yaml left an already-voiced week "current" and the line
+        # was never voiced again (found in the branch review, 2026-12-11; W50-en's Türkiye and Koç, 2026-12-12).
+        return (text_sha(pronounced(text), style),)
     return (text_sha(text, style), text_sha(pronounced(text), style))
 
 
@@ -307,8 +312,16 @@ def tagged_sentences(text: str) -> list[str]:
     """A styled chunk cut into the sentences that are voiced one by one, each carrying the tone tag in force where
     it stands (a tag colours the speech after it, so a sentence voiced alone needs its own)."""
     from pipeline.video.eleven_tts import sentences
-    out, tag = [], None
+    out, tag, carry = [], None, ""
     for s in sentences(text):
+        if not re.sub(r"<break[^>]*/>|\[[^\]\[]{1,40}\]|\W", "", s):
+            # a pause alone is no speech, and HeyGen refuses it (2026-12-11): it rides with its neighbour
+            if out:
+                out[-1] = f"{out[-1]} {s}"
+            else:
+                carry = f"{carry}{s} "
+            continue
+        s, carry = carry + s, ""
         m = _TAG.match(s)
         if m:
             tag = m.group(1)

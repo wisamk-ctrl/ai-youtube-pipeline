@@ -1,0 +1,45 @@
+{
+  "slug": "gigawatt-campus",
+  "key": "aerial desert data-centre campus at dusk, cobalt solar field, pylons, gold energy pulses",
+  "says": "AI capacity is now measured in power: energy flows from a solar field through a substation and along the lines into the data halls, hall by hall.",
+  "topics": [
+    "gulf data centres",
+    "gigawatt",
+    "megawatt",
+    "ai power demand",
+    "energy",
+    "solar",
+    "compute campus",
+    "stargate uae",
+    "humain",
+    "ai infrastructure",
+    "sovereign compute"
+  ],
+  "episodes": [
+    "2026-s2e05-gulf-data-centres",
+    "2026-s2e03-saudi-ai-buildout",
+    "2026-s2e02-uae-ai-whos-who",
+    "2026-W50"
+  ],
+  "avoid": "Lines about chips, models or software alone; water or cooling shortages; nuclear or gas power specifically (the source shown is solar); any named real site where an accurate picture of that site is expected.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d + webgl2 (dune terrain shader)",
+  "width": 3840,
+  "height": 2160,
+  "version": 2,
+  "colours": [
+    "#0B0A2A",
+    "#0B1D5C",
+    "#2C0F66",
+    "#1D4ED8",
+    "#3B82F6",
+    "#22D3EE",
+    "#D946EF",
+    "#FF7A45",
+    "#F59E0B",
+    "#D9B13B",
+    "#F3E2A0"
+  ]
+}

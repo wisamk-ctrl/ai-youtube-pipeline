@@ -1,0 +1,41 @@
+{
+  "slug": "training-descent",
+  "key": "height-coloured contour terrain, marbles rolling into a cyan basin",
+  "says": "Training is a search: many attempts roll downhill on a loss landscape, from warm high-loss ridges to the cool basin, and the gold one is the model we follow.",
+  "topics": [
+    "training",
+    "training vs inference",
+    "fine-tuning",
+    "gradient descent",
+    "optimisation",
+    "model learning",
+    "loss landscape"
+  ],
+  "episodes": [
+    "2026-s1e03-training-vs-inference",
+    "2026-s1e07-rag-and-fine-tuning"
+  ],
+  "avoid": "Lines about inference/serving speed, data centres, chips, agents or anything about people and jobs; it shows learning, not using a model.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d",
+  "width": 3840,
+  "height": 2160,
+  "version": 2,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#2854E2",
+    "#5C3AD6",
+    "#D946EF",
+    "#FF4FA3",
+    "#FF7A45",
+    "#F59E0B",
+    "#D9B13B",
+    "#F3E2A0",
+    "#FFFFFF",
+    "#0B0A2A",
+    "#1E0A47"
+  ]
+}

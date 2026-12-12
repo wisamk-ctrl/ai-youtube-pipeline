@@ -178,6 +178,22 @@ def _scaled(title: str, http, width: int = THUMB_WIDTH) -> str:
     return ""
 
 
+def local_photo(subject: str, folder: Path) -> tuple[Path, dict[str, Any]] | None:
+    """`Local:<file>`: a photo kept in reviewed/<week>/photos/ (founder 2026-12-12: the organiser's own media-centre
+    photos for GITEX), credited from photos/credits.yaml. No file or no credit → None (never shown uncredited)."""
+    import yaml
+    name = subject.removeprefix("Local:").strip()
+    path = folder / name
+    if not name or Path(name).name != name or not path.is_file():
+        return None
+    cred_file = folder / "credits.yaml"
+    entry = (yaml.safe_load(cred_file.read_text(encoding="utf-8")) or {}).get(name) if cred_file.exists() else None
+    if not isinstance(entry, dict) or not entry.get("provider"):
+        return None
+    return path, {"provider": str(entry["provider"]), "title": name, "license": str(entry.get("license", "")),
+                  "author": str(entry.get("author", "")), "url": str(entry.get("url", ""))}
+
+
 def fetch_photo(subject: str, cache: Path, http=requests, avoid: set[str] | None = None) -> tuple[Path, dict[str, Any]] | None:
     """(file, credit) for the subject's photo, None when Commons has no reusable one; raises when the file exists
     but could not be downloaded (the caller draws a name card and logs why). A file fetched before, by this

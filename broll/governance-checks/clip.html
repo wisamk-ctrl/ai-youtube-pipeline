@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #1E0A47; overflow: hidden; }
+  #wrap { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+  #vig { position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 78% 78% at 50% 50%, rgba(20,6,52,0) 55%, rgba(16,4,44,0.38) 100%),
+      linear-gradient(to bottom, rgba(18,5,48,0.22) 0%, rgba(18,5,48,0) 16%, rgba(18,5,48,0) 80%, rgba(18,5,48,0.28) 100%); }
+</style>
+<script>
+  window.ready = new Promise(function (res) { window.__ready = res; });
+</script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="1920" height="1080"></canvas><div id="vig"></div></div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

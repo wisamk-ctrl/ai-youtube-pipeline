@@ -1,0 +1,27 @@
+{
+  "slug": "gpu-die-traces",
+  "key": "low glide over violet chip surface, gold cores lighting",
+  "says": "Inside an AI chip, work sweeps across thousands of cores and memory blocks as signals race along the wiring between them.",
+  "topics": [
+    "chips",
+    "GPU",
+    "CPU",
+    "TPU",
+    "NPU",
+    "semiconductors",
+    "Nvidia",
+    "export controls",
+    "compute",
+    "hardware"
+  ],
+  "episodes": [
+    "2026-s1e01-gpu-cpu-tpu-npu",
+    "2026-W48",
+    "2026-W49"
+  ],
+  "avoid": "Lines about data centres, buildings or cities as such (it reads as a chip, not a facility); lines about software, models or chat products with no hardware angle.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d"
+}
