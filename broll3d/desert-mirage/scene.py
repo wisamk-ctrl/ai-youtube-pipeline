@@ -535,9 +535,15 @@ def build_world():
     sunw = e.pw(e.clamp(e.vm('DOT_PRODUCT', tc.outputs['Generated'], tuple(SUN_DIR))), 6.0)
     warm = e.mixc(e.add(0.35, e.mul(sunw, 0.6)), (1.75, 1.6, 1.9, 1.0), (1.9, 1.37, 0.8, 1.0))
     cl = e.mixc(1.0, col, warm); cl.node.blend_type = 'MULTIPLY'
-    col = e.mixc(e.mul(mask, 0.6), col, cl)
-    bg = e.N.new('ShaderNodeBackground'); e.put(col, bg.inputs['Color']); bg.inputs['Strength'].default_value = BG
-    out = e.N.new('ShaderNodeOutputWorld'); e.L.new(bg.outputs[0], out.inputs['Surface'])
+    colc = e.mixc(e.mul(mask, 0.6), col, cl)
+    # clouds only where they can be seen (camera + mirror rays); light sampling uses the plain sky, so the cloud
+    # noise branch is skipped for the many world light-sample evaluations
+    bg0 = e.N.new('ShaderNodeBackground'); e.put(col, bg0.inputs['Color']); bg0.inputs['Strength'].default_value = BG
+    bg = e.N.new('ShaderNodeBackground'); e.put(colc, bg.inputs['Color']); bg.inputs['Strength'].default_value = BG
+    lp = e.N.new('ShaderNodeLightPath')
+    vis = e.clamp(e.add(lp.outputs['Is Camera Ray'], lp.outputs['Is Glossy Ray']))
+    sh = e.mixs(vis, bg0.outputs[0], bg.outputs[0])
+    out = e.N.new('ShaderNodeOutputWorld'); e.L.new(sh, out.inputs['Surface'])
     sd = bpy.data.lights.new("sun", 'SUN'); sd.energy = 5.5; sd.angle = math.radians(0.6)
     sd.color = (1.0, 0.70, 0.45)
     so = bpy.data.objects.new("sun", sd); COL.objects.link(so)
