@@ -1,0 +1,15 @@
+{
+  "slug": "solar-power-ai",
+  "key": "low drone pass over desert solar trackers, power line, data-centre horizon",
+  "says": "The energy for AI is being built at gigawatt scale in the Gulf desert: endless solar tracker rows feed a high-voltage line that runs straight to a data-centre campus on the horizon.",
+  "topics": ["energy for AI", "AI data centres", "Gulf gigawatt build-out", "solar power", "renewables for data centres", "power grid and transmission", "AI infrastructure investment", "electricity demand of AI", "UAE and Saudi mega-projects"],
+  "avoid": "Lines about a specific named plant, company or country (no identifying landmarks); lines about chips, models or people at work; night or storm imagery.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": ["#22D3EE (inverter status LEDs)", "#3B82F6 (campus entrance canopy)", "#F59E0B (obstruction lights, inverter LEDs)", "#D9B13B (low gold sun on the campus façades and panel dust)", "warm white 2700-3300K (wall packs, office floors)", "violet/indigo shadow and haze bias", "late-afternoon desert sky"]
+}
