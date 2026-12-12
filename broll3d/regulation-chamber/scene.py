@@ -4,7 +4,7 @@
 Frames are 1-based; the clip is frames 1..300 (30 fps, 10 s) and loops seamlessly: the camera travels a closed
 ellipse around the horseshoe (azimuth ~ sin, distance ~ cos of 2*pi*(f-1)/300), so frame 301 == frame 1 and the
 camera never stops or reverses abruptly. The display wall's slow glow drift uses the same phase.
---preview : 640x360, 12 samples (look-dev). Every render goes through the shared lock:
+--preview : 640x360, 12 samples (look-dev). Final: 16 samples (contract floor). Local renders use the shared lock:
   flock /home/user/broll3d/cycles.lock python3 scene.py ...
 
 Built from nothing each run. Only procedural materials plus one numpy-generated mashrabiya mask (tex/).
