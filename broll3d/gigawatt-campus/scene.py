@@ -1396,6 +1396,7 @@ def main():
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     ap.add_argument('--no-haze', action='store_true')
+    ap.add_argument('--dry', action='store_true', help='build the scene only, no render')
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
 
@@ -1406,7 +1407,7 @@ def main():
         scene.render.threads_mode = 'FIXED'; scene.render.threads = args.threads
     M = materials()
     for m in bpy.data.materials:
-        m.emission_sampling = 'NONE'   # fixtures are seen, not used as lights: keeps the light tree tiny
+        m.cycles.emission_sampling = 'NONE'   # fixtures are seen, not used as lights: keeps the light tree tiny
     build_world(scene)
     build_terrain(M, args.preview)
     build_ground_pads(M)
@@ -1422,6 +1423,9 @@ def main():
         build_haze(M)
     build_camera(scene)
 
+    if args.dry:
+        print('dry build ok', len(bpy.data.objects), 'objects')
+        return
     for f in range(args.start, args.end + 1):
         scene.frame_set(f)
         path = os.path.join(args.out, f'frame_{f:04d}.png')
