@@ -618,10 +618,11 @@ def _numbers_gate(cfg: dict, out: Path) -> None:
     script = out / "script.md"
     if mode == "off" or not script.exists():
         return
-    from scripts.number_check import check, source_text
+    from scripts.number_check import approved_text, check, source_text
     ok = ROOT / "reviewed" / out.name / "numbers_ok.txt"
     cleared = ok.read_text(encoding="utf-8") if ok.exists() else ""
-    bad = [b for b in check(script.read_text(encoding="utf-8"), source_text(out / "items.json"))
+    cited = source_text(out / "items.json") + "\n" + approved_text(ROOT / "reviewed" / out.name)
+    bad = [b for b in check(script.read_text(encoding="utf-8"), cited)
            if b.split(":")[-1].split()[0] not in cleared.split()]
     for b in bad:
         log.warning("On-screen figure: %s", b)
