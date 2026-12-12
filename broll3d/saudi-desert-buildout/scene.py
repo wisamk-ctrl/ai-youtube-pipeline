@@ -515,15 +515,10 @@ def mat_terrain():
     padc = t.mix(t.math('MULTIPLY', trk, 0.45), padc, lin(150, 104, 74))
     col = t.mix(t.smooth(0.55, 0.95, pad), col, padc)
     # bump: wind ripples on sand (faded with distance), strata ledges on rock, tracks on pad
-    cam = t.n('ShaderNodeCameraData')
-    fade = t.math('SUBTRACT', 1.0, t.math('DIVIDE', cam.outputs['View Distance'], 1200.0), True)
     mr = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mr.inputs['Vector'])
     mr.inputs['Rotation'].default_value = (0, 0, math.radians(18))
-    rip = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Y', Scale=0.004, Distortion=7.0,
-              **{'Detail': 1.0, 'Detail Scale': 1.5})
-    t.l(mr.outputs[0], rip.inputs['Vector'])
-    h = t.math('MULTIPLY', rip.outputs['Fac'], t.math('MULTIPLY', fade, 0.5))
-    h = t.math('ADD', h, t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 2, 0.65), 1.2))
+    # (wind ripples dropped: invisible beyond ~400 m and the bump node evaluates its input three times)
+    h = t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 2, 0.65), 1.2)
     nrm = t.bump(h, 0.25, 1.0)
     rough = t.math('ADD', 0.86, t.math('MULTIPLY', n3, 0.1))
     b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
