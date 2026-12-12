@@ -5,24 +5,23 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (34 with views; median 24 views in the first two days)
 
 Drew the most:
+- Microsoft Sets Copilot Deadline (112)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
-- Microsoft Sets Copilot Deadline (71)
 - GITEX 2026: What to Watch (63)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
-- Claude Moves Into Customers' Data Centers (7)
-- Anthropic: AI Can't Fully Forget (6)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
+- A Bigger GITEX, in a New Home (2)
+- جيتكس أكبر، في مقرّ جديد (1)
 - Air Force Cloud Hack Reported (1)
 
 Names in the title (in 3+ Shorts), by median views against 24 overall:
 - OpenAI: 26 over 8 Shorts
 - Microsoft: 19 over 3 Shorts
 - Anthropic: 15 over 3 Shorts
-- Google: 13 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
