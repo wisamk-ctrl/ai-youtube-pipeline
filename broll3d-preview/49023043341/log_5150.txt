@@ -1,0 +1,145 @@
+PROFILE 5
+00:00.222  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/qatar-bay-night/scene.py:232: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  self.m.use_nodes = True
+scene built in 0.9s
+[    0.9s] moon
+[    0.9s] water
+[    0.9s] coping
+[    0.9s] coping_face
+[    0.9s] promenade
+[    0.9s] lawn
+[    0.9s] road
+[    0.9s] land
+[    0.9s] lamp0
+[    0.9s] lamp1
+[    0.9s] lamp2
+[    0.9s] lamp4
+[    0.9s] lamp5
+[    0.9s] lamp7
+[    0.9s] lamp9
+[    0.9s] lamp10
+[    0.9s] lamp11
+[    0.9s] lamp12
+[    0.9s] lamp13
+[    0.9s] lamp14
+[    0.9s] lamp16
+[    0.9s] lamp17
+[    0.9s] lamp18
+[    0.9s] lamp19
+[    0.9s] lamp21
+[    0.9s] lamp22
+[    0.9s] lamp24
+[    0.9s] lamp25
+[    0.9s] lamp26
+[    0.9s] lamp27
+[    0.9s] lamp28
+[    0.9s] lamp29
+[    0.9s] lamp30
+[    0.9s] lamp31
+[    0.9s] lamp32
+[    0.9s] lamp33
+[    0.9s] lamp34
+[    0.9s] lamp35
+[    0.9s] lamp36
+[    0.9s] lamp38
+[    0.9s] lamp39
+[    0.9s] lamp40
+[    0.9s] lamp41
+[    0.9s] lamp42
+[    0.9s] lamp43
+[    0.9s] lamp45
+[    0.9s] lamp46
+[    0.9s] lamp47
+[    0.9s] lamp48
+[    0.9s] lamp50
+[    0.9s] lamp51
+[    0.9s] lamp53
+[    0.9s] lamp54
+[    0.9s] lamp56
+[    0.9s] lamp57
+[    0.9s] lamp58
+[    0.9s] dhow_f7_hull
+[    0.9s] lamp61
+[    0.9s] lamp62
+[    0.9s] lamp63
+[    0.9s] lamp64
+[    0.9s] lamp66
+[    0.9s] lamp68
+[    0.9s] lamp69
+[    0.9s] lamp70
+[    0.9s] lamp72
+[    0.9s] lamp73
+[    0.9s] lamp75
+[    0.9s] lamp76
+[    0.9s] lamp77
+[    0.9s] lamp79
+[    0.9s] lamp80
+[    0.9s] lamp81
+[    0.9s] palm0_8
+[    0.9s] palm0_22
+[    0.9s] dhow_f6_parts
+[    0.9s] dhow_f6_hull
+[    0.9s] palm5_8
+[    0.9s] palm8_22
+[    0.9s] dhow_f5_parts
+[    0.9s] dhow_f5_hull
+[    0.9s] dhow_hero_hull
+[    0.9s] dhow_hero_parts
+[    0.9s] dhow_f4_parts
+[    0.9s] dhow_hero_lantern0
+[    0.9s] dhow_hero_lantern1
+[    0.9s] dhow_hero_lantern2
+[    0.9s] dhow_hero_lantern3
+[    0.9s] dhow_f4_hull
+[    0.9s] dhow_r_hull
+[    0.9s] dhow_f3_parts
+[    0.9s] dhow_f3_hull
+[    0.9s] dhow_r_parts
+[    0.9s] dhow_f2_parts
+[    0.9s] dhow_r_lantern0
+[    0.9s] dhow_r_lantern1
+[    0.9s] dhow_l_hull
+[    0.9s] dhow_l_parts
+[    1.0s] dhow_f2_hull
+[    1.0s] dhow_f1_parts
+[    1.0s] dhow_f1_hull
+[    1.0s] dhow_f0_parts
+[    1.0s] dhow_l_lantern0
+[    1.0s] dhow_m0_hull
+[    1.0s] dhow_m0_parts
+[    1.0s] dhow_f0_hull
+[    1.0s] dhow_m1_hull
+[    1.0s] dhow_m1_parts
+[    1.0s] dhow_m2_parts
+[    1.0s] dhow_m2_hull
+[    1.0s] Initializing
+[    1.0s] Waiting for render to start
+[    1.0s] Updating Scene
+[    1.0s] Loading render kernels (may take a few minutes the first time)
+[    1.0s] Updating Procedurals
+[    1.0s] Copying Transformations to device
+[    1.0s] Updating Particle Systems
+[    1.0s] Copying Particles to device
+[    1.0s] Updating Meshes
+[    1.0s] Applying Static Transformations
+[    1.0s] Building BVH
+[    1.0s] Copying BVH to device
+[    1.0s] Computing attributes
+[    1.0s] Copying Attributes to device
+[    1.0s] Computing normals
+[    1.0s] Copying Mesh to device
+[    1.0s] Updating Objects Flags
+[    1.0s] Importance map
+[    1.9s] Computing tree
+[    1.9s] Updating Integrator
+[    1.9s] Writing constant memory
+[    1.9s] Loading denoising kernels (may take a few minutes the first time)
+[    1.9s] Sample 0/16
+[    2.5s] Updating Scene
+[    2.5s] Writing constant memory
+[    2.5s] Sample 1/16
+[   12.3s] Finished
+00:12.594  render           | Saved: 'out/frame_0150.png'
+[   12.4s] Time: 00:11.48 (Saving: 00:00.14)
+wrote out/frame_0150.png in 11.8s

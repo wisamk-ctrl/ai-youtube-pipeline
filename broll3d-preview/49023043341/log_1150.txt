@@ -1,0 +1,161 @@
+PROFILE 1
+00:00.225  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/qatar-bay-night/scene.py:232: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  self.m.use_nodes = True
+scene built in 0.9s
+[    1.0s] moon
+[    1.0s] water
+[    1.0s] coping
+[    1.0s] coping_face
+[    1.0s] promenade
+[    1.0s] lawn
+[    1.0s] road
+[    1.0s] land
+[    1.0s] lamp0
+[    1.0s] lamp1
+[    1.0s] lamp2
+[    1.0s] lamp4
+[    1.0s] lamp6
+[    1.0s] lamp7
+[    1.0s] lamp9
+[    1.0s] lamp10
+[    1.0s] lamp12
+[    1.0s] lamp13
+[    1.0s] lamp14
+[    1.0s] lamp15
+[    1.0s] lamp16
+[    1.0s] lamp17
+[    1.0s] lamp18
+[    1.0s] lamp19
+[    1.0s] lamp20
+[    1.0s] lamp21
+[    1.0s] lamp23
+[    1.0s] lamp24
+[    1.0s] lamp25
+[    1.0s] lamp27
+[    1.0s] lamp28
+[    1.0s] lamp29
+[    1.0s] lamp31
+[    1.0s] lamp32
+[    1.0s] lamp33
+[    1.0s] lamp34
+[    1.0s] lamp36
+[    1.0s] lamp37
+[    1.0s] lamp38
+[    1.0s] lamp39
+[    1.0s] lamp41
+[    1.0s] lamp42
+[    1.0s] lamp43
+[    1.0s] lamp44
+[    1.0s] lamp46
+[    1.0s] lamp47
+[    1.0s] lamp49
+[    1.0s] lamp50
+[    1.0s] lamp51
+[    1.0s] lamp52
+[    1.0s] lamp54
+[    1.0s] lamp55
+[    1.0s] lamp57
+[    1.0s] lamp58
+[    1.0s] lamp59
+[    1.0s] lamp60
+[    1.0s] lamp62
+[    1.0s] lamp63
+[    1.0s] lamp65
+[    1.0s] lamp66
+[    1.0s] lamp67
+[    1.0s] lamp69
+[    1.0s] lamp71
+[    1.0s] lamp72
+[    1.0s] lamp73
+[    1.0s] lamp74
+[    1.0s] lamp76
+[    1.0s] lamp77
+[    1.0s] lamp78
+[    1.0s] lamp79
+[    1.0s] lamp81
+[    1.0s] corniche_lamps
+[    1.0s] dhow_f6_parts
+[    1.0s] palm0_22
+[    1.0s] dhow_f6_hull
+[    1.0s] palm5_8
+[    1.0s] dhow_f5_parts
+[    1.0s] palm8_22
+[    1.0s] dhow_f5_hull
+[    1.0s] tower_twist
+[    1.0s] dhow_f4_parts
+[    1.0s] spire
+[    1.0s] tower_blade
+[    1.0s] tower_crown
+[    1.0s] crown_lattice
+[    1.0s] tower_twinA
+[    1.0s] tower_x0
+[    1.0s] tower_x1
+[    1.0s] tower_x2
+[    1.0s] tower_x4
+[    1.0s] tower_x5
+[    1.0s] tower_x6
+[    1.0s] tower_x7
+[    1.0s] tower_x8
+[    1.0s] tower_x9
+[    1.0s] tower_x10
+[    1.0s] dhow_f3_parts
+[    1.0s] tower_x11
+[    1.0s] tower_x12
+[    1.0s] tower_x13
+[    1.0s] led_bands
+[    1.0s] midrise
+[    1.0s] lowrise
+[    1.0s] dhow_hero_hull
+[    1.0s] dhow_f3_hull
+[    1.0s] dhow_f2_parts
+[    1.0s] dhow_hero_parts
+[    1.0s] dhow_f2_hull
+[    1.0s] dhow_hero_lantern0
+[    1.0s] dhow_hero_lantern1
+[    1.0s] dhow_f1_parts
+[    1.0s] dhow_hero_lantern2
+[    1.0s] dhow_hero_lantern3
+[    1.0s] dhow_r_hull
+[    1.0s] dhow_f1_hull
+[    1.0s] dhow_r_parts
+[    1.0s] dhow_f0_parts
+[    1.0s] dhow_r_lantern0
+[    1.0s] dhow_r_lantern1
+[    1.0s] dhow_l_hull
+[    1.0s] dhow_l_parts
+[    1.0s] dhow_f0_hull
+[    1.0s] dhow_m2_parts
+[    1.0s] dhow_m2_hull
+[    1.0s] dhow_m1_parts
+[    1.0s] dhow_l_lantern0
+[    1.0s] dhow_m0_hull
+[    1.0s] dhow_m0_parts
+[    1.0s] dhow_m1_hull
+[    1.0s] Initializing
+[    1.0s] Waiting for render to start
+[    1.0s] Updating Scene
+[    1.0s] Loading render kernels (may take a few minutes the first time)
+[    1.0s] Updating Procedurals
+[    1.0s] Copying Transformations to device
+[    1.0s] Updating Particle Systems
+[    1.0s] Copying Particles to device
+[    1.0s] Updating Meshes
+[    1.0s] Applying Static Transformations
+[    1.0s] Building BVH
+[    1.0s] Copying BVH to device
+[    1.0s] Computing attributes
+[    1.0s] Copying Attributes to device
+[    1.0s] Computing normals
+[    1.0s] Copying Mesh to device
+[    1.0s] Updating Objects Flags
+[    1.0s] Importance map
+[    1.9s] Computing tree
+[    1.9s] Updating Integrator
+[    1.9s] Writing constant memory
+[    1.9s] Loading denoising kernels (may take a few minutes the first time)
+[    1.9s] Sample 0/16
+[   12.9s] Finished
+00:13.190  render           | Saved: 'out/frame_0150.png'
+[   13.0s] Time: 00:12.07 (Saving: 00:00.14)
+wrote out/frame_0150.png in 12.4s

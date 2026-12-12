@@ -1,0 +1,8 @@
+frame 150 960x540 16spp 15s
+frame 1150 960x540 16spp 14s
+frame 2150 960x540 16spp 15s
+frame 3150 960x540 16spp 13s
+frame 4150 960x540 16spp 13s
+frame 5150 960x540 16spp 13s
+frame 6150 960x540 16spp 15s
+frame 7150 960x540 16spp 11s
