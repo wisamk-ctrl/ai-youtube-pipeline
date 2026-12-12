@@ -22,7 +22,7 @@ from pipeline.post import visual_assets as va  # noqa: E402
 def reasons(query: str, tags: str) -> list[tuple[str, str]]:
     """[(rule, word)] for every rule that rejects these tags for this search; [] when the clip is accepted."""
     q, t = va._words(query), va._words(tags)
-    out = [("off-topic", w) for w in sorted((t & va.OFF_TOPIC) - q)]
+    out = [("off-topic", w) for w in sorted((t & va.OFF_TOPIC) - q - va.asked_for(q))]
     out += [("figures", w) for w in sorted(t & va.NO_FIGURES)]
     out += [("never", w) for w in sorted(t & va.NEVER)]
     out += [("country", w) for w in sorted((t & va.COUNTRIES) - q)]

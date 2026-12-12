@@ -1449,3 +1449,18 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   takes another Page in its place (one listed Page used to be accepted whatever its name), and on failure prints the
   Pages listed, Facebook's answer for the id and the permissions granted. Tests: `tests/test_connect_facebook.py`.
 - **If the id lookup is refused too:** add `business_management` to the app's Page use case and to `FB_SCOPES`.
+
+## 2026-12-12 — W50 draft: 15 of 59 stock shots were a plain backdrop, and the visual check named a different few each run
+- **Seen:** four draft renders in a row each "fixed" the shots the visual check flagged, and each new check flagged
+  others. The check reads one frame per shot and its verdict varies; the render's own record (`shots.json`, notes
+  "no stock result") listed all 15 from the first draft on. Two tag fixes also went to the wrong line: a clip that
+  runs on into the next sentence belongs to the tag BEFORE the line the check quotes.
+- **Cause, measured** (`scripts/stock_diag.py`, workflow `stock-diag`, read-only): the director asks for "city
+  skylines of the region" and "people at work", and the footage filter dropped exactly those clips: "Dubai skyline"
+  returned 31 Dubai-tagged clips and kept 2 (the rest fell to "cityscape", "sky", "sea"); "retail staff using a
+  tablet in a shop" kept 1 of 40 ("woman"). Long descriptive searches also return few on-topic clips at all.
+- **Enforced in:** `visual_assets.asked_for`: a search that names a city view or people at work lets those tags
+  through for that search only; NEVER, NO_FIGURES, COUNTRIES and the Gulf-place rule are unchanged
+  (`tests/test_visual_assets.py::test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for`).
+- **Working rule:** after a draft render, read `shots.json` for "no stock result" before trusting the visual check,
+  and fix the tag that owns the clip, not the line under the flagged frame.

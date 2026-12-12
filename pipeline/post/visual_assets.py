@@ -716,11 +716,28 @@ GULF_PLACES = {
 }
 
 
+# A search that asks for a city view, or for people at work, is asking for the tags such clips always carry
+# (2026-12-12, measured on the W50 draft with scripts/stock_diag.py: "Dubai skyline" returned 31 Dubai clips and
+# kept 2, the rest dropped for "cityscape", "sky" or "sea"; "retail staff using a tablet" kept 1 of 40, the staff
+# clips dropped for "woman". 15 of 59 stock shots became a plain backdrop). Only OFF_TOPIC gives way, and only for
+# that search: NEVER, NO_FIGURES, COUNTRIES and the Gulf-place rule stand as they were.
+CITY_ASK = {"skyline", "cityscape", "city", "tower", "towers"}
+CITY_TAGS = {"cityscape", "skyline", "sky", "clouds", "sunset", "landscape", "sea", "ocean"}
+PEOPLE_ASK = {"staff", "team", "teams", "people", "person", "worker", "workers", "employee", "employees",
+              "researcher", "researchers", "engineer", "engineers", "customer", "customers", "hand", "hands"}
+PEOPLE_TAGS = {"woman", "women", "man", "men", "people", "person"}
+
+
+def asked_for(query_words: set[str]) -> set[str]:
+    """The off-topic tags this search itself asks for (a skyline search wants "cityscape")."""
+    return (CITY_TAGS if query_words & CITY_ASK else set()) | (PEOPLE_TAGS if query_words & PEOPLE_ASK else set())
+
+
 def relevance(query: str, tags: str) -> int | None:
     """How many of the query's words a hit's tags share; None when the hit must be rejected
     (no shared word, or an off-topic subject the query did not ask for)."""
     q, t = _words(query), _words(tags)
-    if (t & OFF_TOPIC) - q or t & NO_FIGURES or t & NEVER or (t & COUNTRIES) - q:
+    if (t & OFF_TOPIC) - q - asked_for(q) or t & NO_FIGURES or t & NEVER or (t & COUNTRIES) - q:
         return None
     if q & GULF_PLACES and not (q & GULF_PLACES) & t:
         return None

@@ -78,3 +78,23 @@ def test_a_gulf_place_in_the_search_must_be_in_the_tags():
     assert relevance("Dubai financial district towers at dusk", "city, towers, dusk, skyline") is None
     assert relevance("Dubai financial district towers at dusk", "dubai, towers, dusk") is not None
     assert relevance("Kuwait City towers at sunset", "kuwait, city, sunset") is not None
+
+
+def test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for():
+    """2026-12-12 (W50 draft, measured with scripts/stock_diag.py): 15 of 59 stock shots became a plain backdrop.
+    "Dubai skyline" kept 2 of 31 Dubai clips (the rest fell to "cityscape", "sky", "sea"); staff clips fell to "woman"."""
+    from pipeline.post.visual_assets import relevance
+    # real tag sets from the measurement
+    assert relevance("Dubai skyline at dusk", "dubai, uae, city, desert, tourism, skyline, sand, arab, urban, cityscape") is not None
+    assert relevance("Dubai skyline", "Dubai, United Arab Emirates, skyline, skyscraper, Burj Al Arab, cityscape, sea") is not None
+    assert relevance("retail staff using a tablet in a shop", "woman, tablet, shop, retail, store") is not None
+    assert relevance("small team working on laptops in a bright office", "office, team, people, laptop") is not None
+    # only for the search that asks: a server search still drops people and city views
+    assert relevance("rows of servers inside a data centre hall", "server, data, woman, rack") is None
+    assert relevance("neural network animation", "network, cityscape, animation") is None
+    # the rules that never give way still stand
+    assert relevance("Dubai skyline", "ufo, alien, dubai, skyline, clouds") is None            # NEVER
+    assert relevance("Dubai skyline at dusk", "city, skyline, sunset, cityscape") is None       # no Dubai tag
+    assert relevance("telecommunications tower against a city skyline", "CN Tower, Toronto, Canada, tower, cityscape") is None   # another country
+    assert relevance("retail staff using a tablet in a shop", "woman, portrait, fashion, shopping") is None   # not asked for
+    assert relevance("office team meeting", "team, office, chart, people") is None              # unvetted figures
