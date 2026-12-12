@@ -1,0 +1,52 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:181: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:594: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mc = bpy.data.materials.new("caustic"); mc.use_nodes = True; t = NT(mc); t.N.remove(t.N["Principled BSDF"])
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:619: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; t = NT(wd)
+00:01.672  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:732: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  sc.compositing_node_group = ng; sc.render.use_compositing = True
+scene built in 1.4 s
+00:01.697  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+  [0.7 s] Mem: 0M | Synchronizing object | seabed_-1
+  [0.7 s] Mem: 0M | Synchronizing object | cable_-1
+  [0.7 s] Mem: 0M | Synchronizing object | sky
+  [0.7 s] Mem: 0M | Synchronizing object | sun
+  [0.7 s] Mem: 0M | Synchronizing object | caustic
+  [0.7 s] Mem: 0M | Synchronizing object | fish_-1_0
+  [0.7 s] Mem: 0M | Synchronizing object | snow_-1
+  [0.7 s] Mem: 0M | Synchronizing object | rubble_-1
+  [0.8 s] Mem: 0M | Initializing
+  [0.8 s] Mem: 0M | Waiting for render to start
+  [0.8 s] Mem: 0M | Updating Scene
+  [0.8 s] Mem: 0M | Loading render kernels (may take a few minutes the first time)
+  [0.8 s] Mem: 1M | Updating Procedurals
+  [0.8 s] Mem: 1M | Updating Objects | Copying Transformations to device
+  [0.8 s] Mem: 1M | Updating Particle Systems
+  [0.8 s] Mem: 1M | Updating Particle Systems | Copying Particles to device
+  [0.8 s] Mem: 1M | Updating Meshes
+  [0.8 s] Mem: 1M | Updating Objects | Applying Static Transformations
+  [0.8 s] Mem: 1M | Updating Geometry BVH fish 6/5 | Building BVH
+  [0.8 s] Mem: 29M | Updating Scene BVH | Copying BVH to device
+  [0.8 s] Mem: 29M | Updating Mesh | Computing attributes
+  [0.9 s] Mem: 29M | Updating Mesh | Copying Attributes to device
+  [0.9 s] Mem: 46M | Updating Mesh | Computing normals
+  [0.9 s] Mem: 46M | Updating Mesh | Copying Mesh to device
+  [0.9 s] Mem: 54M | Updating Objects Flags
+  [0.9 s] Mem: 54M | Updating Lights | Computing tree
+  [0.9 s] Mem: 54M | Updating Integrator
+  [0.9 s] Mem: 54M | Updating Device | Writing constant memory
+  [0.9 s] Mem: 54M | Loading denoising kernels (may take a few minutes the first time)
+  [0.9 s] Mem: 54M | Rendered 0/6 Tiles, Sample 0/16
+  [3.3 s] Remaining: 02:14.28 | Mem: 135M | Updating Scene
+  [3.3 s] Remaining: 02:14.30 | Mem: 135M | Updating Device | Writing constant memory
+  [3.3 s] Remaining: 02:14.30 | Mem: 135M | Rendered 0/6 Tiles, Sample 1/16
+  [99.9 s] Mem: 71M | Finished
+  [99.9 s] Mem: 71M | Reading full buffer from disk
+  [100.1 s] Mem: 71M | ViewLayer | Denoising
+  [132.7 s] Mem: 352M | ViewLayer | Finishing
+  [132.9 s] Compositing
+02:15.948  render           | Saved: '/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/out/frame_0150.png'
+  [134.3 s] Time: 02:14.25 (Saving: 00:00.50)
+FRAME 150  134.3 s  2560x1440 samples=16
