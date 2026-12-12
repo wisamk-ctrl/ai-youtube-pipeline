@@ -1,0 +1,46 @@
+00:00.298  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/desert-mirage/scene.py:516: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("sky"); sc.world = w; w.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/desert-mirage/scene.py:174: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+scene built in 2.4 s
+STAT 1.0  Mem: 0M | Synchronizing object | sun
+STAT 1.0  Mem: 0M | Synchronizing object | road
+STAT 1.0  Mem: 0M | Synchronizing object | post
+STAT 1.0  Mem: 0M | Synchronizing object | phantom_city
+STAT 1.0  Mem: 0M | Synchronizing object | shrub.008
+STAT 1.0  Mem: 0M | Synchronizing object | shrub.002
+STAT 1.0  Mem: 0M | Synchronizing object | shrub
+STAT 1.0  Mem: 0M | Synchronizing object | shrub.001
+STAT 1.0  Mem: 0M | Initializing
+STAT 2.5  Mem: 0M | Waiting for render to start
+STAT 2.5  Mem: 0M | Updating Scene
+STAT 2.5  Mem: 0M | Loading render kernels (may take a few minutes the first time)
+STAT 2.5  Mem: 1M | Updating Procedurals
+STAT 2.5  Mem: 1M | Updating Objects | Copying Transformations to device
+STAT 2.5  Mem: 1M | Updating Particle Systems
+STAT 2.5  Mem: 1M | Updating Particle Systems | Copying Particles to device
+STAT 2.5  Mem: 1M | Updating Meshes
+STAT 2.5  Mem: 1M | Updating Objects | Applying Static Transformations
+STAT 2.5  Mem: 1M | Updating Geometry BVH city 9/8 | Building BVH
+STAT 2.5  Mem: 44M | Updating Scene BVH | Copying BVH to device
+STAT 2.5  Mem: 44M | Updating Mesh | Computing attributes
+STAT 2.6  Mem: 44M | Updating Mesh | Copying Attributes to device
+STAT 2.6  Mem: 64M | Updating Mesh | Computing normals
+STAT 2.6  Mem: 64M | Updating Mesh | Copying Mesh to device
+STAT 2.6  Mem: 74M | Updating Objects Flags
+STAT 2.6  Mem: 74M | Updating Images | Loading road_albedo_v5.png
+STAT 2.7  Mem: 93M | Updating Volume
+STAT 2.7  Mem: 93M | Updating Lights | Importance map
+STAT 5.0  Mem: 158M | Updating Lights | Computing distribution
+STAT 5.1  Mem: 175M | Updating Integrator
+STAT 5.1  Mem: 175M | Updating Device | Writing constant memory
+STAT 5.1  Mem: 175M | Loading denoising kernels (may take a few minutes the first time)
+STAT 5.1  Mem: 175M | Sample 0/16
+STAT 5.5  Remaining: 00:06.74 | Mem: 192M | Updating Scene
+STAT 5.5  Remaining: 00:06.75 | Mem: 192M | Updating Device | Writing constant memory
+STAT 5.5  Remaining: 00:06.75 | Mem: 192M | Sample 1/16
+STAT 13.6  Mem: 192M | Finished
+00:16.411  render           | Saved: 'out/frame_0300.png'
+STAT 13.8  Time: 00:13.27 (Saving: 00:00.11)
+FRAME 300  render 13.7 s  total 13.9 s  640x360 samples=16
