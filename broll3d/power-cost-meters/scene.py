@@ -23,7 +23,7 @@ from mathutils import Vector, Euler
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="frames"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=10)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--check", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--haze", action="store_true"); ap.add_argument("--no-post", action="store_true")
 A = ap.parse_args()
@@ -168,11 +168,11 @@ def copper(name):
     bump(m, noise(m, 60.0, stretch=(0.08, 1.0, 1.0)), 0.08, 0.0005)
     return m
 
-def glass(name, tint=(1, 1, 1), rough=0.03, smudge=0.10):
+def glass(name, tint=(1, 1, 1), rough=0.03, smudge=0.10, spec=1.0):
     """thin glass / polycarbonate (no refraction offset): transparent + fresnel specular, with smudged roughness"""
     m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links
     b = N["Principled BSDF"]; b.inputs["Base Color"].default_value = (0, 0, 0, 1); b.inputs["IOR"].default_value = 1.5
-    b.inputs["Roughness"].default_value = rough
+    b.inputs["Roughness"].default_value = rough; b.inputs["Specular IOR Level"].default_value = 0.5 * spec
     if smudge: L.new(rng_map(m, noise(m, 14.0, detail=8), 0.4, 0.75, rough, rough + smudge), b.inputs["Roughness"])
     tr = N.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (*tint, 1)
     ad = N.new("ShaderNodeAddShader"); L.new(tr.outputs[0], ad.inputs[0]); L.new(b.outputs[0], ad.inputs[1])
@@ -243,14 +243,14 @@ M = dict(
     bezel=rough_var(mat("bezel", "#111113", 0.38), 30.0, 0.3, 0.5), case=rough_var(mat("case", "#2a2c30", 0.4), 20.0, 0.32, 0.5),
     dial_a=img_mat("dial_a", "dial_a.png", 0.42), dial_v=img_mat("dial_v", "dial_v.png", 0.42),
     face=img_mat("face", "kwh_face.png", 0.45, alpha=True), needle=mat("needle", "#0c0c0d", 0.35), cap=mat("cap", "#0b0b0c", 0.25),
-    glass=glass("glass"), poly=glass("poly", (0.96, 0.97, 0.98), 0.04, 0.18), doorglass=glass("doorglass", (0.88, 0.95, 0.97), 0.02, 0.06),
+    glass=glass("glass"), poly=glass("poly", (0.96, 0.97, 0.98), 0.04, 0.08, 0.45), doorglass=glass("doorglass", (0.88, 0.95, 0.97), 0.02, 0.06),
     drum=drum_mat("drum"), drum_d=drum_mat("drum_d", True), disc=disc_mat("disc"), mask=mat("mask", "#070708", 0.6),
     chrome=metal("chrome", [0.86, 0.87, 0.89, 1], 0.12, var=(0.08, 0.2)), steel=metal("steel", [0.70, 0.71, 0.73, 1], 0.33, var=(0.25, 0.45)),
     brass=metal("brass", [0.86, 0.70, 0.38, 1], 0.3, var=(0.22, 0.45), scale=50.0), tin=metal("tin", [0.78, 0.79, 0.80, 1], 0.3, var=(0.22, 0.4)),
     copper=copper("copper"), epoxy=rough_var(mat("epoxy", "#2e2622", 0.35), 20.0, 0.28, 0.45), cable=rough_var(mat("cable", "#121214", 0.5), 15.0, 0.38, 0.6),
     sleeve=mat("sleeve", "#1b1a1e", 0.45), label=mat("label", "#1a1b1e", 0.3),
     knob=rough_var(mat("knob", "#0f0f11", 0.3), 30.0, 0.22, 0.4),
-    lamp_on=lamp_mat("lamp_on", "#F59E0B", 7.0), lamp_gold=lamp_mat("lamp_gold", "#D9B13B", 7.5), lamp_off=lamp_mat("lamp_off", "#F59E0B", 0),
+    lamp_on=lamp_mat("lamp_on", "#F59E0B", 22.0), lamp_gold=lamp_mat("lamp_gold", "#D9B13B", 26.0), lamp_off=lamp_mat("lamp_off", "#F59E0B", 0),
     lamp_cy=lamp_mat("lamp_cy", "#22D3EE", 0), alu=metal("alu", [0.78, 0.79, 0.81, 1], 0.35, aniso=0.5, var=(0.3, 0.45)),
 )
 
@@ -362,14 +362,14 @@ def energy_meter(parent, loc, rnd, revs_disc, revs_drum):
     mb = MB()
     mb.box(-hw, hw, 0, -0.005, -hh, hh, 0)                                           # base flange
     w, h, t = 0.068, 0.085, 0.003                                                    # body walls (open front)
-    mb.box(-w, -w + t, -0.005, -0.050, -h, h, 3); mb.box(w - t, w, -0.005, -0.050, -h, h, 3)
-    mb.box(-w, w, -0.005, -0.050, -h, -h + t, 3); mb.box(-w, w, -0.005, -0.050, h - t, h, 3)
+    mb.box(-w, -w + t, -0.005, -0.050, -h, h, 0); mb.box(w - t, w, -0.005, -0.050, -h, h, 0)
+    mb.box(-w, w, -0.005, -0.050, -h, -h + t, 0); mb.box(-w, w, -0.005, -0.050, h - t, h, 0)
     mb.box(-w, w, -0.0052, -0.0062, -h, h, 1)                                        # dark interior back
     for sx in (-1, 1):                                                               # sealing screws on the flange
         mb.lathe([(0, 0), (0.0035, 0.0), (0.0035, 0.0015), (0.0025, 0.0025), (0, 0.0028)], 14, (sx * 0.06, -0.005, -0.088), '-y', 2)
     mb.obj("kwhbody", [M["case"], M["mask"], M["steel"], M["galv"]], e, bevel=0.001)
     f = MB(); f.quad(-0.065, 0.065, -0.082, 0.082, -0.050, 0); f.obj("face", [M["face"]], e)
-    c = MB(); c.box(-0.0715, 0.0715, -0.0055, -0.080, -0.0885, 0.0885, 0); c.obj("cover", [M["glass"]], e)
+    c = MB(); c.box(-0.0700, 0.0700, -0.046, -0.064, -0.0870, 0.0870, 0); c.obj("cover", [M["glass"]], e)
     # counter drums: 6 drums, rightmost two turn (whole revolutions per loop); blank block marks, no digits
     for i in range(6):
         x = -0.0325 + i * 0.0118; dm = MB()
@@ -486,8 +486,8 @@ def busbars():
             ca.lathe([(0.0135, 0), (0.0135, 0.050)], 24, (xd, yd - 0.016, 0.990), 'z', 0)
             br.lathe([(0.022, 0.0), (0.022, 0.010)], 6, (xd, yd - 0.016, 0.990), 'z', 0, rot0=rnd.uniform(0, 1))
             br.lathe([(0.0195, 0.010), (0.0195, 0.022), (0.0170, 0.030), (0.0140, 0.034)], 24, (xd, yd - 0.016, 0.990), 'z', 0)
-        if i % 2 == 1:                                                              # dim compartment light (practical)
-            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 1.6
+        if True:                                                                    # compartment light (practical, warm)
+            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 4.5
             l.color = (1.0, 0.8, 0.6); lo = bpy.data.objects.new("cl", l); sc.collection.objects.link(lo)
             lo.location = (x0 + 0.3, 0.05, 1.37)
     cu.obj("busbars", [M["copper"]], bevel=0.0015); ins.obj("insul", [M["epoxy"], M["sleeve"]], bevel=0.002)
@@ -523,8 +523,8 @@ def wall_mat(col):
     bump(m, bk.outputs["Fac"], 0.4, 0.003); return m
 M.update(floor=floor_mat(), rubber=mat_rubber(), wall=wall_mat("#7e8086"), ceil=mat("ceil", "#2a2a30", 0.8),
          rack=rough_var(mat("rack", "#0d0d10", 0.45, 0.4), 20.0, 0.35, 0.55), tray=metal("tray", [0.62, 0.63, 0.66, 1], 0.4, var=(0.3, 0.55)),
-         diff=mat("diff", "#000000", 0.5, 0, "#fff1dc", 6.0), cyl=mat("cyled", "#000000", 0.4, 0, "#22D3EE", 60.0),
-         azl=mat("azled", "#000000", 0.4, 0, "#3B82F6", 60.0), cystrip=mat("cystrip", "#000000", 0.5, 0, "#22D3EE", 9.0),
+         diff=mat("diff", "#000000", 0.5, 0, "#fff1dc", 6.0), cyl=mat("cyled", "#000000", 0.4, 0, "#22D3EE", 150.0),
+         azl=mat("azled", "#000000", 0.4, 0, "#3B82F6", 150.0), cystrip=mat("cystrip", "#000000", 0.5, 0, "#22D3EE", 25.0), hallpanel=mat("hallpanel", "#000000", 0.5, 0, "#bff3fb", 7.0),
          seal=mat("seal", "#101012", 0.6))
 
 mb = MB(); mb.box(-3.0, 12.0, -3.0, 2.0, -0.05, 0.0, 0); mb.obj("floor", [M["floor"]])
@@ -590,7 +590,10 @@ rk.box(5.05, 12.5, -3.0, 2.0, 3.0, 3.1, 0); rk.box(12.0, 12.1, -3.0, 2.0, 0, 3.0
 rk.obj("racks", [M["rack"]], bevel=0.002); led.obj("leds", [M["cyl"], M["azl"], M["cystrip"]])
 aimed_area("hall_spill", (5.25, (DOOR_Y0 + DOOR_Y1) / 2, 1.25), (0.5, -0.5, 0.6), 0.8, 180.0, lin("#22D3EE")[:3], sy=1.9)
 for x in (6.5, 8.5, 10.5):
-    aimed_area("hall_top", (x, -1.05, 2.9), (x, -1.05, 0), 1.6, 160.0, lin("#3fc6e6")[:3], sy=0.4)
+    aimed_area("hall_top", (x, -1.05, 2.9), (x, -1.05, 0), 1.6, 380.0, lin("#3fc6e6")[:3], sy=0.4)
+hp = MB()
+for x in (6.5, 8.5, 10.5): hp.box(x - 0.8, x + 0.8, -1.25, -0.85, 2.985, 2.995, 0)
+hp.obj("hallpanels", [M["hallpanel"]])
 
 # haze: thin in the switch room, denser in the server hall (gives the doorway its glow)
 def haze(name, dens, col, box):
@@ -633,8 +636,8 @@ cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold =
 try: cy.denoising_prefilter = 'FAST'
 except Exception: pass
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
-cy.transparent_max_bounces = 10; cy.volume_step_rate = 3.0; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.transparent_max_bounces = 8; cy.volume_step_rate = 3.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
