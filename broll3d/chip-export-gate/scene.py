@@ -477,7 +477,7 @@ def build_materials():
         return m
     M["led_cyan"] = emit("led_cyan", CYAN, 3.0)
     M["led_azure"] = emit("led_azure", AZURE, 4.0)
-    M["led_amber"] = emit("led_amber", AMBER, 5.0)
+    M["led_amber"] = emit("led_amber", AMBER, 3.2)
     M["led_amber_soft"] = emit("led_amber_soft", AMBER, 3.0)
     M["led_magenta"] = emit("led_magenta", MAGENTA, 4.0)
     M["led_warm"] = emit("led_warm", WARM, 18.0)
@@ -1241,7 +1241,7 @@ def render_setup(args):
     compositor(sc)
 
 
-EXPOSURE = 0.15
+EXPOSURE = 0.35
 
 
 def compositor(sc):
