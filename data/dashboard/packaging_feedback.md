@@ -12,7 +12,7 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
-- جي42 تكمل أول مرحلة 200 ميغاواط (6)
+- AI This Week | AI news for decision-makers in the Gulf, the Levant, Türkiye and Africa (6)
 - Anthropic: AI Can't Fully Forget (6)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
@@ -34,8 +34,8 @@ Watched furthest (average share viewed):
 ## Episodes (3 with retention data)
 
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 90 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 56 views, 19% viewed on average, +1 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 45 views, 8% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 57 views, 19% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 46 views, 8% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
