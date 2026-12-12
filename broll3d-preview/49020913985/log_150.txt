@@ -1,0 +1,7 @@
+00:00.308  cycles           | WARNING CUEW initialization failed: Error opening the library
+terrain 1185x1086 = 1286910 verts
+haul loop 2677 m, 28 trucks, 95.6 m spacing = 34 km/h
+palms 903
+scene built in 7.1 s
+04:35.034  render           | Saved: 'out/frame_0150.png'
+wrote out/frame_0150.png in 268.1 s
