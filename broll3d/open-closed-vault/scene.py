@@ -290,7 +290,10 @@ def emis(name, col, strength):
     except Exception: pass
     nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
     e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = lin(col); e.inputs[1].default_value = strength
-    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0]); return m
+    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0])
+    try: m.cycles.emission_sampling = 'NONE'    # emitters are seen, not sampled: area lights do the lighting
+    except Exception: pass
+    return m
 
 class MB:
     """mesh builder: boxes, cylinders, lathes, tori; one material index per part"""
