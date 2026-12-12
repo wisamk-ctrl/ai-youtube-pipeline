@@ -91,8 +91,12 @@ jobs:
       - name: Render the 4K master
         run: |
           python scripts/broll_render.py "$SLUG" --uhd | tee render.log
-          test -s "broll/out/$SLUG.sheet.jpg"
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "broll/out/$SLUG.mp4" | grep -x "3840,2160" >/dev/null
+          ls -la broll/out/
+          # Each check says what failed: on 2026-12-12 fifteen finished masters failed here silently.
+          test -s "broll/out/$SLUG.sheet.jpg" || { echo "::error::no contact sheet beside the master"; exit 1; }
+          res=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "broll/out/$SLUG.mp4" | head -n 1)
+          echo "master resolution: $res"
+          case "$res" in 3840,2160*) ;; *) echo "::error::the master is $res, not 3840x2160"; exit 1 ;; esac
           tail -n 1 render.log >> "$GITHUB_STEP_SUMMARY"
       - name: Upload to broll-v2
         run: gh release upload broll-v2 "broll/out/$SLUG.mp4" --clobber
