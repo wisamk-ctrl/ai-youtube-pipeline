@@ -457,7 +457,7 @@ def busbars():
     for i in range(NCUB):
         x0 = X0 + i * CW; rnd = random.Random(100 + i)
         st.box(x0, x0 + CW, 0.55, 0.56, 0.98, 1.38, 0)                            # back plate
-        st.box(x0, x0 + 0.004, 0.0, 0.10, 0.98, 1.38, 0); st.box(x0, x0 + 0.004, 0.16, 0.56, 0.98, 1.38, 0)   # partition (bars pass through)
+        st.box(x0, x0 + 0.004, 0.0, 0.06, 0.98, 1.38, 0); st.box(x0, x0 + 0.004, 0.11, 0.56, 0.98, 1.38, 0)   # partition (bars pass through)
         st.box(x0, x0 + CW, 0.0, 0.56, 0.985, 0.99, 0); st.box(x0, x0 + CW, 0.0, 0.56, 1.375, 1.38, 0)        # gland plate, roof
         xs = x0 + 0.30
         st.box(xs - 0.03, xs + 0.03, 0.17, 0.21, 1.0, 1.37, 0)                     # support channel
@@ -492,9 +492,10 @@ def busbars():
             l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 28.0
             l.color = (1.0, 0.8, 0.6); lo = bpy.data.objects.new("cl", l); sc.collection.objects.link(lo)
             lo.location = (x0 + 0.3, 0.05, 1.37)
-    cu.obj("busbars", [M["copper"]], bevel=0.0015); ins.obj("insul", [M["epoxy"], M["sleeve"]], bevel=0.002)
-    st.obj("interior", [M["carcass"]]); bo.obj("bolts", [M["steel"]], smooth=True); ca.obj("cables", [M["cable"]], smooth=True)
-    br.obj("glands", [M["brass"]], smooth=True); tn.obj("lugs", [M["tin"]], smooth=True)
+    DY = (0, -0.05, 0)                       # the whole bus system sits 5 cm behind the open door frame
+    cu.obj("busbars", [M["copper"]], bevel=0.0015, loc=DY); ins.obj("insul", [M["epoxy"], M["sleeve"]], bevel=0.002, loc=DY)
+    st.obj("interior", [M["carcass"]]); bo.obj("bolts", [M["steel"]], smooth=True, loc=DY); ca.obj("cables", [M["cable"]], smooth=True, loc=DY)
+    br.obj("glands", [M["brass"]], smooth=True, loc=DY); tn.obj("lugs", [M["tin"]], smooth=True, loc=DY)
 
 rnd = random.Random(11)
 for i in range(NCUB): cubicle(i, rnd)
@@ -682,27 +683,10 @@ if A.check:
               "focus=%.3f" % (co.matrix_world.translation - FOCUS).length)
     raise SystemExit
 
-def _bench(f):
-    """temporary speed probe (only if bench.json exists next to the script): per-frame setting toggles"""
-    p = os.path.join(HERE, "bench.json")
-    if not os.path.exists(p): return
-    import json; v = json.load(open(p)).get(str(f), "")
-    if v == "matov":
-        mo = bpy.data.materials.get("OV") or mat("OV", "#808080", 0.5); bpy.context.view_layer.material_override = mo
-    else: bpy.context.view_layer.material_override = None
-    cam.dof.use_dof = v != "nodof"
-    cy.use_auto_tile = v != "notile"; cy.adaptive_min_samples = 0 if v == "amin0" else 4
-    sc.render.use_motion_blur = v != "nomb"; cy.use_denoising = v != "nodn"; cy.max_bounces = 1 if v == "b1" else 3
-    for o in sc.objects:
-        if o.type == 'MESH' and o.name.split('.')[0] in ("glass", "cover", "doorglass", "face"): o.hide_render = v == "noglass"
-        if o.type == 'LIGHT': o.hide_render = (v == "fewlights" and o.data.type == 'POINT')
-    print("BENCH", f, v, flush=True)
-
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    _bench(f)
     t0 = time.time(); bpy.ops.render.render(write_still=True); t1 = time.time()
     if not A.no_post: post(sc.render.filepath, f)
     print("FRAME %d  %.1f s (render %.1f, post %.1f)  %dx%d samples=%d" % (f, time.time() - t0, t1 - t0, time.time() - t1, W, H, A.samples), flush=True)
