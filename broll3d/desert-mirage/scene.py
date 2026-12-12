@@ -36,7 +36,7 @@ ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, de
 ap.add_argument("--end", type=int, default=1); ap.add_argument("--res", default="1920x1080")
 ap.add_argument("--samples", type=int, default=64); ap.add_argument("--preview", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--no-post", action="store_true")
-ap.add_argument("--build-only", action="store_true")
+ap.add_argument("--build-only", action="store_true"); ap.add_argument("--stats", action="store_true")
 A = ap.parse_args(argv)
 if A.preview:
     A.res, A.samples = "640x360", 12
@@ -895,6 +895,14 @@ def main():
                   "zrange %.2f %.2f" % _zr(ter.data))
         return
     os.makedirs(A.out, exist_ok=True)
+    if not os.environ.get("DM_QUIET"):   # one line per render phase change (sync, BVH, sampling, denoise)
+        _last = {"k": None, "t": time.time()}
+        def _st(txt):
+            k = txt.split("|")[-1].strip().split(" ")[0] if "|" in txt else txt[:20]
+            if k != _last["k"]:
+                print("STAT %.1f  %s" % (time.time() - _last["t"], txt.strip()[-90:]), flush=True)
+                _last["k"] = k
+        bpy.app.handlers.render_stats.append(_st)
     for f in range(A.start, A.end + 1):
         sc.frame_set(f)
         hrow = horizon_row(co)
