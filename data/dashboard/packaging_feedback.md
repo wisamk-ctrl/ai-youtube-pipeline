@@ -1,4 +1,4 @@
-# What this channel's own numbers say about packaging (2026-12-11)
+# What this channel's own numbers say about packaging (2026-12-12)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
