@@ -475,9 +475,9 @@ def lamp(x, y, h=9.0, data=None, pole=True, light=True):
     heads.box(x - 0.35, x + 0.35, y - 0.18, y + 0.18, ZT + h - 0.3, ZT + h - 0.15)
     if pole: poles.box(x - 0.09, x + 0.09, y - 0.09, y + 0.09, ZT, ZT + h - 0.1); poles.box(x - 0.05, x + 0.05, y - 0.05, y + 0.05, ZT + h - 0.15, ZT + h)
 for x in np.arange(-1600, 70, 26): lamp(x, QUAY_Y + 3)
-for x in np.arange(-1590, 70, 34): lamp(x, 568)
+for x in np.arange(-1590, 70, 34): lamp(x, 568, light=False)
 for x in np.arange(PEN_X + 16, 1600, 26): lamp(x, PEN_Y + 3)
-for x in np.arange(PEN_X + 30, 1600, 34): lamp(x, 374)
+for x in np.arange(PEN_X + 30, 1600, 34): lamp(x, 374, light=False)
 for y in np.arange(PEN_Y + 26, QUAY_Y - 10, 26): lamp(PEN_X + 3, y)
 for j in range(0, 7):
     yy = ROAD_Y0 + j * ROAD_DY - RW / 2 - 1.5
@@ -562,8 +562,8 @@ def water_mat(name, wake=False):
         vec = g.xyz(g.m('MULTIPLY', p[0], kx), g.m('MULTIPLY', p[1], ky), g.m('MULTIPLY_ADD', ct, R, off))
         n = g.noise(vec, g.m('MULTIPLY_ADD', st, R, off * 1.7), scale=1.0, detail=detail, rough=0.55)
         return g.m('MULTIPLY', g.m('SUBTRACT', n, 0.5), amp)
-    h = g.m('ADD', layer(1 / 20.0, 1 / 4.0, 0.45, 2.0, 1.0, 0.0), layer(1 / 2.6, 1 / 1.2, 0.8, 3.0, 0.55, 13.0))
-    h = g.m('ADD', h, layer(1 / 0.7, 1 / 0.45, 1.3, 1.0, 0.22, 29.0))
+    h = g.m('ADD', layer(1 / 20.0, 1 / 4.0, 0.45, 1.0, 1.0, 0.0), layer(1 / 2.6, 1 / 1.2, 0.8, 1.0, 0.6, 13.0))
+    h = g.m('ADD', h, layer(1 / 0.7, 1 / 0.45, 1.3, 0.0, 0.25, 29.0))
     d = g.node("ShaderNodeCameraData").outputs["View Distance"]
     foam = None
     if wake:
@@ -717,7 +717,7 @@ col = g.mix(wsun, c_anti, c_sun)
 # thin altocumulus/cirrus streaks catching the last light near the horizon
 inv = g.m('DIVIDE', 1.0, g.m('ADD', t, 0.07))
 cp = g.xyz(g.m('MULTIPLY', g.m('MULTIPLY', dx, inv), 0.55), g.m('MULTIPLY', g.m('MULTIPLY', dy, inv), 2.2), 0.0)
-cn = g.noise(cp, scale=1.6, detail=8, rough=0.62, dims='3D')
+cn = g.noise(cp, scale=1.6, detail=4, rough=0.62, dims='3D')
 cmask = g.m('MULTIPLY', g.mapr(cn, 0.55, 0.78, 0.0, 1.0), g.m('MULTIPLY', g.mapr(t, 0.015, 0.06, 0, 1), g.mapr(t, 0.18, 0.4, 1, 0)))
 ccol = g.mix(wsun, lin("#4a3f66", 0.10), lin("#f0a088", 0.55))
 col = g.mix(g.m('MULTIPLY', cmask, 0.5), col, ccol)
