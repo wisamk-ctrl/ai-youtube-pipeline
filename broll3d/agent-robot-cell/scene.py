@@ -177,14 +177,14 @@ def belt_texture():
     fine = (fine - fine.mean()) / fine.std()
     streak = np.real(np.fft.ifft2(np.fft.fft2(rng.normal(0, 1, (h, w))) * np.exp(-((kx * 0.2) ** 2 + (ky * 30) ** 2) * 2000)))
     streak = (streak - streak.mean()) / (streak.std() + 1e-6)
-    v = 0.055 + 0.010 * fine + 0.012 * np.clip(streak, 0, None)
+    v = 0.035 + 0.008 * fine + 0.010 * np.clip(streak, 0, None)
     img = bpy.data.images.new("belt_tex", w, h, alpha=False, float_buffer=True)
     px = np.ones((h, w, 4), np.float32); px[..., 0] = v; px[..., 1] = v; px[..., 2] = v * 1.04
     img.pixels.foreach_set(px.ravel()); img.pack()
     return img
 
 def belt_mat(img):
-    m = mat("belt", "#111113", 0.62); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
+    m = mat("belt", "#0c0c0d", 0.8); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (2.0, 1.0 / 0.56, 1.0)
     L.new(tc.outputs["Object"], mp.inputs["Vector"])
@@ -192,7 +192,7 @@ def belt_mat(img):
     fc.driver.type = 'SCRIPTED'; fc.driver.expression = "-(frame - 1) * %.10f" % (2.0 * V / FPS)   # texture units / frame
     ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = img; ti.extension = 'REPEAT'; ti.interpolation = 'Cubic'
     L.new(mp.outputs[0], ti.inputs["Vector"]); L.new(ti.outputs["Color"], b.inputs["Base Color"])
-    L.new(mrange(nt, ti.outputs["Color"], 0.04, 0.09, 0.7, 0.45), b.inputs["Roughness"])
+    L.new(mrange(nt, ti.outputs["Color"], 0.04, 0.09, 0.9, 0.62), b.inputs["Roughness"])
     bump(nt, ti.outputs["Color"], 0.25, 0.003)
     return m
 
@@ -494,25 +494,25 @@ ip = MB()
 ip.bx(-0.3, 0.3, -0.3, 0.3, ZB - 0.03, ZB, 0)
 for sx in (-1, 1):
     for sy in (-1, 1): ip.bx(sx * 0.24 - 0.025, sx * 0.24 + 0.025, sy * 0.24 - 0.025, sy * 0.24 + 0.025, 0.0, ZB - 0.03, 1)
-ip.bx(-0.26, 0.26, -0.26, 0.26, 0.18, 0.21, 1)
+ip.bx(-0.22, 0.22, -0.26, -0.22, 0.22, 0.25, 1); ip.bx(-0.22, 0.22, 0.22, 0.26, 0.22, 0.25, 1)
 for sx in (-1, 1):
-    ip.bx(sx * 0.38 - 0.02, sx * 0.38 + 0.02, -0.44, -0.40, 0.0, 1.06, 1)
-    ip.bx(sx * 0.38 - 0.05, sx * 0.38 + 0.05, -0.47, -0.37, 0.0, 0.012, 2)
+    ip.bx(sx * 0.44 - 0.02, sx * 0.44 + 0.02, -0.02, 0.02, 0.0, 0.9, 1)
+    ip.bx(sx * 0.44 - 0.05, sx * 0.44 + 0.05, -0.05, 0.05, 0.0, 0.012, 2)
 ip.obj("plate", [M["plate"], M["alu"], M["steel"]], bevel=0.004, seg=2)
 for sx in (-1, 1):
     hb = MB(); ang = math.atan2(0.42, sx * 0.38) if sx else 0
     hb.bx(-0.03, 0.03, -0.17, 0.17, -0.025, 0.025, 0)
     hb.bx(0.029, 0.033, -0.15, 0.15, -0.012, 0.012, 1)
-    o = hb.obj("visionbar%d" % sx, [M["anod"], M["cyanbar"]], loc=(sx * 0.38, -0.42, 1.09), bevel=0.004, seg=2)
-    yaw = math.atan2(0.42, -sx * 0.38); o.rotation_euler = (0, math.radians(38), yaw)
-    lo = area("vision%d" % sx, (sx * 0.36, -0.40, 1.08), (0, 0, 0), 0.30, 0.03, 26.0, lin("#22D3EE"))
+    o = hb.obj("visionbar%d" % sx, [M["anod"], M["cyanbar"]], loc=(sx * 0.44, 0.0, 0.93), bevel=0.004, seg=2)
+    yaw = 0.0 if sx < 0 else PI; o.rotation_euler = (0, math.radians(35), yaw)
+    lo = area("vision%d" % sx, (sx * 0.42, 0.0, 0.92), (0, 0, 0), 0.30, 0.03, 5.0, lin("#22D3EE"))
     d = Vector((0, 0, ZB + 0.1)) - lo.location
     lo.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 vc = MB()
 vc.bx(-0.05, 0.05, -0.06, 0.06, -0.05, 0.05, 0); vc.cyl((0.0, 0.0, -0.07), 0.028, 0.04, 'Z', 0, seg=24)
 vc.cyl((0.0, 0.0, -0.092), 0.022, 0.004, 'Z', 1, seg=24); vc.cyl((0, 0, -0.094), 0.032, 0.003, 'Z', 2, seg=32, r2=0.03)
-v = vc.obj("visioncam", [M["anod"], M["lens"], M["cyanbar"]], loc=(-0.38, -0.42, 1.17), bevel=0.004, seg=2)
-v.rotation_euler = (Vector((0.38, 0.42, ZB - 1.17)).to_track_quat('-Z', 'Y').to_euler())
+v = vc.obj("visioncam", [M["anod"], M["lens"], M["cyanbar"]], loc=(-0.44, 0.12, 0.98), bevel=0.004, seg=2)
+v.rotation_euler = (Vector((0.44, -0.12, ZB - 0.98)).to_track_quat('-Z', 'Y').to_euler())
 
 # safety fence between the lines, behind the robots
 fy = 1.95
@@ -807,6 +807,11 @@ if A.check:
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
+    PROF = {101: "noblur", 102: "opaquefence", 103: "nocomp"}.get(f, "base")   # TEMP profiling
+    sc.render.use_motion_blur = PROF != "noblur"
+    if PROF == "opaquefence": bpy.data.objects["fence_mesh"].data.materials[0] = M["frame"]; bpy.data.objects["fence_mesh"].hide_render = True
+    sc.render.use_compositing = PROF != "nocomp"
+    print("PROFILE", f, PROF)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
