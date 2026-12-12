@@ -148,7 +148,6 @@ def paint(name, col, grime="#5a5650"):
     """powder-coated steel: orange-peel bump, wipe marks in roughness, grime collecting low and at edges"""
     m = mat(name, col, 0.42, 0.0)
     rough_var(m, 9.0, 0.30, 0.55)
-    bump(m, noise(m, 900.0, detail=2), 0.06, 0.0004)
     g = rng_map(m, noise(m, 4.0, detail=8, rough=0.7), 0.45, 0.85, 0.0, 0.35)
     mixcol(m, g, lin(col), lin(grime))
     return m
@@ -428,7 +427,7 @@ def cubicle(i, rnd):
         mb.lathe([(0, 0), (0.011, 0), (0.011, 0.004), (0.009, 0.006), (0, 0.006)], 20, (CW - 0.04, -0.022, (za + zb) / 2), '-y', 3)
     mb.box(0.20, 0.40, -0.022, -0.024, 2.06, 2.085, 4)                       # blank engraved designation plate
     mb.obj("cub%d" % i, mats, e, bevel=0.0016)
-    gl = MB(); gl.quad(0.07, 0.53, 1.0, 1.35, -0.012, 0); gl.obj("win%d" % i, [M["poly"]], e)
+    # busbar chamber left open behind the door frame (a polycarbonate sheet here only mirrored the cyan spill and hid the copper)
     # instruments
     revs_disc = 6 if hero else rnd.choice([3, 4, 5, 7]); revs_drum = 2 if hero else rnd.choice([1, 1, 2])
     energy_meter(e, (0.155, -0.022, 1.60), rnd, revs_disc, revs_drum)
@@ -641,6 +640,8 @@ cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmissi
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 3.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
+for k in ('cyl', 'azl', 'cystrip', 'hallpanel', 'diff', 'lamp_on', 'lamp_gold'):   # small emitters: their real lights do the lighting
+    M[k].cycles.emission_sampling = 'NONE'
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
