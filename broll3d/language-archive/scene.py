@@ -530,7 +530,7 @@ for f in range(A.start, A.end + 1):
     TIME.outputs[0].default_value = ((f - 1) % NF) / NF
     V = {151: 'B', 152: 'C', 153: 'D', 154: 'E', 155: 'F'}.get(f, 'A'); print("VARIANT", V, flush=True)
     sc.render.use_motion_blur = V != 'B'
-    M_STRIP.emission_sampling = 'NONE' if V == 'C' else 'AUTO'
+    M_STRIP.cycles.emission_sampling = 'NONE' if V == 'C' else 'AUTO'
     so.hide_render = V == 'D'
     cy.use_denoising = V != 'E'
     halo.hide_render = glo.hide_render = V == 'F'
