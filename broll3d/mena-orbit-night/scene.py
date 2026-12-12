@@ -278,54 +278,42 @@ def earth_material(light_strength):
     tot = nb.mixc(1.0, lit, twc, 'ADD')
     nb.link(tot, em.inputs['Color'])
     em.inputs['Strength'].default_value = 1.0
+    # cloud deck folded into the surface (7 km of parallax is sub-pixel from 2,000+ km): one hit per ray, not two
+    c, cbsdf = cloud_layer(nb, tc)
+    ground = nb.n('ShaderNodeMixShader')
+    nb.link(c, ground.inputs[0])
+    nb.link(mix.outputs[0], ground.inputs[1])
+    nb.link(cbsdf, ground.inputs[2])
+    em_k = nb.math('SUBTRACT', 1.0, nb.math('MULTIPLY', c, 0.4))
+    nb.link(em_k, em.inputs['Strength'])
     add = nb.n('ShaderNodeAddShader')
-    nb.link(mix.outputs[0], add.inputs[0])
+    nb.link(ground.outputs[0], add.inputs[0])
     nb.link(em.outputs[0], add.inputs[1])
     out = nb.n('ShaderNodeOutputMaterial')
     nb.link(add.outputs[0], out.inputs['Surface'])
     return mat
 
 
-def cloud_material():
-    mat = bpy.data.materials.new('clouds')
-    try:
-        mat.cycles.emission_sampling = 'NONE'
-    except Exception:
-        pass
-    nb = NB(mat)
+def cloud_layer(nb, tc):
     cov, _ = nb.blended('clouds', 'Non-Color', 'Linear')
     c = nb.sep(cov)[0]
-    tc = nb.n('ShaderNodeTexCoord')
     det = nb.n('ShaderNodeTexNoise')
     det.inputs['Scale'].default_value = 55.0          # ~20-50 km cells and streets
-    det.inputs['Detail'].default_value = 10.0
+    det.inputs['Detail'].default_value = 8.0
     det.inputs['Roughness'].default_value = 0.62
     det.inputs['Distortion'].default_value = 0.4
     nb.link(tc.outputs['Object'], det.inputs['Vector'])
-    det2 = nb.n('ShaderNodeTexNoise')
-    det2.inputs['Scale'].default_value = 260.0
-    det2.inputs['Detail'].default_value = 6.0
-    nb.link(tc.outputs['Object'], det2.inputs['Vector'])
-    n = nb.math('ADD', nb.math('MULTIPLY', det.outputs['Fac'], 0.8), nb.math('MULTIPLY', det2.outputs['Fac'], 0.4))
-    c = nb.math('MULTIPLY', c, nb.math('ADD', 0.1, nb.math('MULTIPLY', n, 1.3)))
+    n = det.outputs['Fac']
+    c = nb.math('MULTIPLY', c, nb.math('ADD', 0.1, nb.math('MULTIPLY', n, 1.7)))
     c = nb.math('MULTIPLY', nb.math('POWER', nb.smooth(c, 0.18, 0.70), 1.4), 0.9)
     bs = nb.n('ShaderNodeBsdfDiffuse')
     bs.inputs['Color'].default_value = (0.80, 0.81, 0.84, 1)
-    bs.inputs['Roughness'].default_value = 1.0
-    # billowed tops: bump from the cloud density itself so low moonlight rakes the cells
     bump = nb.n('ShaderNodeBump')
     bump.inputs['Strength'].default_value = 0.9
     bump.inputs['Distance'].default_value = 0.004
     nb.link(nb.math('MULTIPLY', n, c), bump.inputs['Height'])
     nb.link(bump.outputs['Normal'], bs.inputs['Normal'])
-    tr = nb.n('ShaderNodeBsdfTransparent')
-    mix = nb.n('ShaderNodeMixShader')
-    nb.link(c, mix.inputs[0])
-    nb.link(tr.outputs[0], mix.inputs[1])
-    nb.link(bs.outputs[0], mix.inputs[2])
-    out = nb.n('ShaderNodeOutputMaterial')
-    nb.link(mix.outputs[0], out.inputs['Surface'])
-    return mat
+    return c, bs.outputs[0]
 
 
 def atmosphere_material(k_ray, k_mie, k_glow, k_night):
@@ -435,11 +423,9 @@ def build_scene(preview):
 
     earth = grid_sphere('earth', R)
     earth.data.materials.append(earth_material(light_strength=7.0))
-    clouds = grid_sphere('clouds', R + 0.007, fine=0.25)
-    clouds.data.materials.append(cloud_material())
     atmo = grid_sphere('atmosphere', R + 0.16, fine=0.5, coarse=3.0)
     atmo.data.materials.append(atmosphere_material(k_ray=1.3, k_mie=1.2, k_glow=0.10, k_night=0.10))
-    for ob in (clouds, atmo):
+    for ob in (atmo,):
         try:
             ob.visible_shadow = False          # shadow rays never evaluate the shells (speed)
         except Exception:
