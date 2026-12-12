@@ -1,0 +1,10 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/power-cost-meters/scene.py:109: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/power-cost-meters/scene.py:173: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/power-cost-meters/scene.py:608: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
+00:02.144  cycles           | WARNING CUEW initialization failed: Error opening the library
+BENCH 151 notile
+01:59.504  render           | Saved: 'out/frame_0151.png'
+FRAME 151  119.4 s (render 117.3, post 2.1)  2560x1440 samples=16
