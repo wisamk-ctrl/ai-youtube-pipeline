@@ -793,7 +793,7 @@ def setup_render():
     cy.caustics_reflective = False; cy.caustics_refractive = False
     cy.use_light_tree = False
     cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 0.5
-    cy.use_auto_tile = True; cy.tile_size = 2048; cy.seed = 0
+    cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
     sc.render.use_persistent_data = True
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
