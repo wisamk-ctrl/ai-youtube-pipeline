@@ -21,7 +21,7 @@ from mathutils import Vector, Matrix
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=10)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0)
 A = ap.parse_args()
@@ -351,8 +351,10 @@ mb = MB()
 for side in (-1, 1):
     for k in range(1, NL + 1):
         z = PLINTH + k * PITCH; a, b = sorted((side * (AH - 0.049), side * (AH - 0.071)))
-        for i in range(I0, I1):
-            mb.box(a, b, i * SW + 0.04, (i + 1) * SW, z - 0.0145, z - 0.012, 0)
+        for i in range(I0, I1):                                  # the diffuser face only (a downward quad)
+            y0, y1 = i * SW + 0.04, (i + 1) * SW; zz = z - 0.0125; o = len(mb.v)
+            mb.v += [(a, y0, zz), (a, y1, zz), (b, y1, zz), (b, y0, zz)]; mb.f.append((o, o + 1, o + 2, o + 3))
+            mb.mi.append(0); mb.col.append((1, 1, 1, 1)); mb.rnd.append(0.0)
 st = mb.obj("strips", [M_STRIP])
 
 # ---------------- the bay: floor, ceiling, upper walls, rails, ladders, pendant; instanced every TRAVEL ----------------
@@ -497,10 +499,10 @@ for f in range(-3, NF + 5):
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
-cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'FAST'
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
-cy.transparent_max_bounces = 3; cy.caustics_reflective = cy.caustics_refractive = False
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 6
+cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 5.0; cy.use_auto_tile = True; cy.tile_size = 4096; cy.seed = A.seed
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
