@@ -356,22 +356,20 @@ def mat_solar_glass():
     amt = t.math('ADD', 0.07, t.math('MULTIPLY', rowdust, 0.26))
     amt = t.math('MULTIPLY', amt, t.math('ADD', 0.35, t.math('MULTIPLY', t.math('GREATER_THAN', rowclean, 0.22), 0.65)))
     edge = t.math('POWER', t.math('SUBTRACT', 1.0, v, True), 5.0)
-    blot = t.pnoise(0.9, 5.0, 0.62)
-    streak = t.pnoise(3.0, 3.0, 0.5, offset=17.0)
+    blot = t.pnoise(0.9, 3.0, 0.62)
+    streak = t.pnoise(3.0, 1.0, 0.5, offset=17.0)
     d = t.math('ADD', t.math('MULTIPLY', amt, t.math('ADD', 0.55, t.math('MULTIPLY', t.math('SUBTRACT', blot, 0.5), 1.6))),
                t.math('MULTIPLY', edge, 0.35))
     d = t.math('ADD', d, t.math('MULTIPLY', t.math('SUBTRACT', streak, 0.5), 0.18))
     d = t.math('MULTIPLY', d, 1.0, True)
-    dcol = t.mix(blot, lin(186, 160, 126), lin(206, 184, 150))
-    col = t.mix(t.math('MULTIPLY', d, 0.7), base, dcol)
+    dcol = t.mix(blot, lin(176, 162, 140), lin(198, 186, 164))
+    col = t.mix(t.math('MULTIPLY', d, 0.6), base, dcol)
     rough = t.math('ADD', 0.035, t.math('MULTIPLY', d, 0.55))
     # mounting tolerance tilt + glass waviness + fine dust grain
     tu = t.math('MULTIPLY', t.math('SUBTRACT', r1, 0.5), t.math('SUBTRACT', u, 0.5))
     tv = t.math('MULTIPLY', t.math('SUBTRACT', r2, 0.5), t.math('SUBTRACT', v, 0.5))
     wav = t.math('MULTIPLY', t.math('SINE', t.math('MULTIPLY', v, 18.0)), 0.0006)
     h = t.math('ADD', t.math('MULTIPLY', t.math('ADD', tu, tv), 0.022), wav)
-    grain = t.pnoise(400.0, 2.0, 0.5, offset=5.0)
-    h = t.math('ADD', h, t.math('MULTIPLY', grain, t.math('MULTIPLY', d, 0.0015)))
     nrm = t.bump(h, 1.0, 1.0)
     b = t.bsdf(col, rough, 0.0, 0.55, Normal=nrm)
     b.inputs['IOR'].default_value = 1.5
@@ -387,8 +385,8 @@ def mat_frame():
 
 def mat_galv(name='galv', fade=False):
     t = NT(name)
-    n = t.pnoise(1.2, 5, 0.65)
-    n2 = t.pnoise(12.0, 3, 0.5, offset=3.0)
+    n = t.pnoise(1.2, 3, 0.65)
+    n2 = t.pnoise(12.0, 2, 0.5, offset=3.0)
     col = t.mix(t.math('MULTIPLY', n, 1.0), lin(150, 152, 154), lin(118, 116, 110))
     col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 0.6, True), col, lin(168, 150, 124))
     b = t.bsdf(col, t.math('ADD', 0.38, t.math('MULTIPLY', n2, 0.25)), 0.75, 0.5)
@@ -415,9 +413,9 @@ def mat_ground():
     darker compacted maintenance tracks, east-west service road (by attribute)."""
     t = NT('ground')
     x, y, z = t.xyz(t.pos())
-    n1 = t.pnoise(0.05, 4, 0.6)
-    n2 = t.pnoise(0.6, 4, 0.55, offset=2.0)
-    n3 = t.pnoise(6.0, 3, 0.5, offset=4.0)
+    n1 = t.pnoise(0.05, 3, 0.6)
+    n2 = t.pnoise(0.6, 3, 0.55, offset=2.0)
+    n3 = t.pnoise(6.0, 2, 0.5, offset=4.0)
     base = t.mix(n1, lin(198, 168, 128), lin(214, 186, 146))
     base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.4), 0.9, True), base, lin(178, 146, 108))
     # ruts between rows: two wheel lines per inter-row gap, broken up by noise
@@ -439,8 +437,8 @@ def mat_ground():
     ruts = t.math('MAXIMUM', t.math('MAXIMUM', rut, trut), rrut)
     base = t.mix(t.math('MULTIPLY', ruts, 0.45), base, lin(160, 132, 100))
     # pebbles / grit
-    vor = t.pvoronoi(9.0)
-    peb = t.math('LESS_THAN', vor, t.math('ADD', 0.12, t.math('MULTIPLY', comp, 0.18)))
+    vor = t.pnoise(18.0, 0.0, 0.5, offset=9.0)
+    peb = t.math('LESS_THAN', t.math('SUBTRACT', 1.0, vor), t.math('ADD', 0.12, t.math('MULTIPLY', comp, 0.18)))
     base = t.mix(t.math('MULTIPLY', peb, 0.35), base, lin(120, 104, 86))
     h = t.math('ADD', t.math('MULTIPLY', peb, 0.6), t.math('MULTIPLY', n3, 0.8))
     h = t.math('SUBTRACT', h, t.math('MULTIPLY', ruts, 0.6))
@@ -475,7 +473,7 @@ def mat_container():
     x, y, z = t.xyz(p)
     rib = t.math('SINE', t.math('MULTIPLY', t.math('ADD', x, y), TAU / 0.28))
     n = t.pnoise(1.5, 4, 0.6)
-    col = t.mix(t.math('SUBTRACT', 1.0, t.math('DIVIDE', z, 1.2), True), lin(226, 226, 222), lin(196, 176, 146))
+    col = t.mix(t.math('SUBTRACT', 1.0, t.math('DIVIDE', z, 1.2), True), lin(204, 202, 196), lin(184, 166, 138))
     col = t.mix(t.math('MULTIPLY', n, 0.3), col, lin(200, 196, 188))
     return t.done(t.bsdf(col, 0.45, 0.0, 0.5, Normal=t.bump(rib, 0.25, 0.02)))
 
@@ -499,7 +497,7 @@ def mat_wall():
     louv = t.math('MULTIPLY', t.math('GREATER_THAN', z, 15.5), t.math('LESS_THAN', z, 18.5))
     louv = t.math('MULTIPLY', louv, t.math('LESS_THAN', t.math('FRACT', t.math('DIVIDE', hpos, 24.0)), 0.7))
     n = t.noise(p, 0.05, 4, 0.6)
-    col = t.mix(t.math('MULTIPLY', n, 0.5), lin(206, 204, 198), lin(186, 178, 164))
+    col = t.mix(t.math('MULTIPLY', n, 0.8), lin(168, 166, 160), lin(150, 140, 126))
     col = t.mix(t.math('MAXIMUM', seam, joint), col, lin(150, 148, 144))
     col = t.mix(louv, col, lin(58, 60, 64))
     streak = t.noise(t.comb(t.math('MULTIPLY', hpos, 1.0), 0.0, t.math('MULTIPLY', z, 0.05)), 0.6, 3, 0.5)
@@ -890,6 +888,46 @@ def build_dunes(M, lock):
     ob.parent = lock
 
 
+HAZE_SIGMA = 1.7e-4            # aerial-perspective extinction (1/m): ~6 km visibility in Gulf dust
+
+
+def mat_depth():
+    """Override material for the cheap transmittance pass: emits 0.02 + 0.98*exp(-sigma*distance)."""
+    t = NT('depth_T')
+    cam = t.n('ShaderNodeCameraData')
+    T = t.math('EXPONENT', t.math('MULTIPLY', cam.outputs['View Distance'], -HAZE_SIGMA))
+    v = t.math('ADD', 0.02, t.math('MULTIPLY', T, 0.98))
+    em = t.n('ShaderNodeEmission')
+    t.l(v, em.inputs['Strength'])
+    em.inputs['Color'].default_value = (1, 1, 1, 1)
+    return t.done(em)
+
+
+def render_transmittance(scene, M, path):
+    """Second, very cheap render: per-pixel haze transmittance (sky = 0). Used by post() for aerial perspective
+    instead of a costly volume."""
+    vl = scene.view_layers[0]
+    c = scene.cycles; r = scene.render; vs = scene.view_settings
+    keep = (c.samples, c.use_denoising, c.use_adaptive_sampling, r.use_motion_blur, scene.world, vs.view_transform,
+            vs.look, r.image_settings.color_depth, r.image_settings.color_mode, r.filepath)
+    blackw = bpy.data.worlds.get('black') or bpy.data.worlds.new('black')
+    blackw.color = (0, 0, 0)
+    try:
+        blackw.node_tree.nodes.clear()
+    except Exception:
+        pass
+    vl.material_override = M['depth']
+    scene.world = blackw
+    c.samples = 3; c.use_denoising = False; c.use_adaptive_sampling = False; r.use_motion_blur = False
+    vs.view_transform = 'Standard'; vs.look = 'None'
+    r.image_settings.color_mode = 'BW'; r.image_settings.color_depth = '16'
+    r.filepath = path
+    bpy.ops.render.render(write_still=True)
+    vl.material_override = None
+    (c.samples, c.use_denoising, c.use_adaptive_sampling, r.use_motion_blur, scene.world, vs.view_transform,
+     vs.look, r.image_settings.color_depth, r.image_settings.color_mode, r.filepath) = keep
+
+
 def build_haze(M, lock):
     t = NT('haze')
     vol = t.n('ShaderNodeVolumePrincipled')
@@ -925,7 +963,7 @@ def build_world(scene):
     sky.sun_rotation = SUN_ROT
     sky.altitude = 50.0
     sky.air_density = 1.0
-    sky.aerosol_density = 1.2
+    sky.aerosol_density = 1.0
     sky.ozone_density = 1.5
     bg = nt.nodes.new('ShaderNodeBackground')
     bg.inputs['Strength'].default_value = 0.30
@@ -941,7 +979,7 @@ def build_world(scene):
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
     nt.links.new(mmul.outputs[0], mix.inputs[0])
     nt.links.new(sky.outputs[0], mix.inputs[6])
-    mix.inputs[7].default_value = (0.86, 0.80, 1.08, 1)
+    mix.inputs[7].default_value = (0.92, 0.90, 1.05, 1)
     nt.links.new(mix.outputs[2], bg.inputs['Color'])
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     ld = bpy.data.lights.new('sun', 'SUN')
@@ -1005,7 +1043,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.02
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1013,8 +1051,8 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 23
     c.use_animated_seed = True
-    c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2
-    c.volume_bounces = 0; c.transparent_max_bounces = 8
+    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 1
+    c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
@@ -1084,14 +1122,31 @@ def horizon_line(scene, cam):
     return a, y0 - a * x0
 
 
-def post(path, frame, hz):
+def post(path, frame, hz, tpath=None):
     from PIL import Image
     im = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255.0
     H, W, _ = im.shape
     s = H / 1080.0
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    # heat shimmer: band from just above the horizon to ~50 px (1080p) below it, strongest at the horizon
     a, b = hz
+    if tpath and os.path.exists(tpath):
+        tv = np.asarray(Image.open(tpath)).astype(np.float32)
+        tv = tv[..., 0] if tv.ndim == 3 else tv
+        tv /= 65535.0 if tv.max() > 255 else 255.0
+        tv = np.where(tv <= 0.04045, tv / 12.92, ((tv + 0.055) / 1.055) ** 2.4)        # sRGB -> linear
+        geo = tv > 0.008
+        T = np.clip((tv - 0.02) / 0.98, 0, 1)
+        T = np.where(geo, T, 1.0)
+        lin_im = im ** 2.2
+        # haze colour = the rendered sky just above the horizon (dust-lit), nudged toward violet
+        hrow = (a * xx + b)
+        band = (yy < hrow - 6 * s) & (yy > hrow - 40 * s) & (~geo)
+        hc = np.median(lin_im[band], axis=0) if band.sum() > 50 else np.array([0.55, 0.55, 0.6], np.float32)
+        hc = hc * np.array([0.98, 0.97, 1.04], np.float32)
+        lin_im = lin_im * T[..., None] + hc[None, None, :] * (1.0 - T[..., None])
+        im = np.clip(lin_im, 0, None) ** (1 / 2.2)
+        os.remove(tpath)
+    # heat shimmer: band from just above the horizon to ~50 px (1080p) below it, strongest at the horizon
     d = (yy - (a * xx + b)) / s                       # px below horizon (1080p units)
     wgt = np.clip((d + 6.0) / 6.0, 0, 1) * np.exp(-np.clip(d, 0, None) / 22.0)
     ph = TAU * (frame - 1) / NF
@@ -1156,7 +1211,7 @@ def main():
     build_line(M)
     build_campus(M, lock)
     build_dunes(M, lock)
-    build_haze(M, lock)
+    M['depth'] = mat_depth()
     cam = build_camera(scene)
     print(f'scene built in {time.time() - t0:.1f}s, {n} trackers', flush=True)
     if args.check:
@@ -1173,7 +1228,12 @@ def main():
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
-        post(path, f, hz)
+        tr = time.time()
+        tpath = os.path.join(args.out, f'_trans_{f:04d}.png')
+        render_transmittance(scene, M, tpath)
+        tp = time.time()
+        post(path, f, hz, tpath)
+        print(f'  beauty {tr - tf:.1f}s, haze pass {tp - tr:.1f}s, post {time.time() - tp:.1f}s', flush=True)
         print(f'wrote {path} in {time.time() - tf:.1f}s', flush=True)
 
 
