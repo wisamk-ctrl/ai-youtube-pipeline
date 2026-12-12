@@ -1,0 +1,6 @@
+frame 150 1280x720 16spp 66s
+frame 151 1280x720 16spp 62s
+frame 152 1280x720 16spp 60s
+frame 153 1280x720 16spp 60s
+frame 154 1280x720 16spp 52s
+frame 155 1280x720 16spp 65s
