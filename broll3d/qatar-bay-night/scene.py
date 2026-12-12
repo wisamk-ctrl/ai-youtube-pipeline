@@ -711,8 +711,9 @@ def lantern(mb, hook, mi_glass, mi_brass, sc=1.0, drop=0.28):
     return c
 
 
-def point_light(name, loc, power, col, radius, parent=None):
+def point_light(name, loc, power, col, radius, parent=None, shadow=True):
     ld = bpy.data.lights.new(name, 'POINT')
+    ld.use_shadow = shadow
     ld.energy = power
     ld.color = col[:3]
     ld.shadow_soft_size = radius
@@ -1072,7 +1073,7 @@ def build_shore(M, rng):
             lamps.beam(top, head, 0.06, mi=0)
             lamps.box(head + (0, 0, 0.06), (0.55, 0.55, 0.16), rz=th, mi=0)
             lamps.box(head - (0, 0, 0.04), (0.42, 0.42, 0.04), rz=th, mi=1)
-        point_light(f'lamp{i}', top - (0, 0, 0.35), 260.0, (1.0, 0.80, 0.60), 0.25)
+        point_light(f'lamp{i}', top - (0, 0, 0.35), 260.0, (1.0, 0.80, 0.60), 0.25, shadow=False)
     # street lamps on the road behind (emissive only)
     nr = int((TH1 - TH0) * (R + 40) / 42.0)
     for i in range(nr):
@@ -1358,12 +1359,13 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 5
     c.use_animated_seed = True
-    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1
+    c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
+    c.light_sampling_threshold = 0.03
     try:
         c.volume_step_rate = 4.0
     except Exception:
