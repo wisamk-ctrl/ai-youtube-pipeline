@@ -383,34 +383,16 @@ def mat_sand():
     steep = t.math('SUBTRACT', 1.0, sep.outputs[2])
     base = t.mix(t.math('MULTIPLY', steep, 2.2, True), base, lin(178, 116, 70))
     base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 0.6, True), base, lin(222, 176, 124))
-    # ripples: wind ripples (~0.5 m) faded with distance, plus streaky mid-scale texture
-    cam = t.n('ShaderNodeCameraData')
-    fade = t.math('SUBTRACT', 1.0, t.math('DIVIDE', cam.outputs['View Distance'], 900.0), True)
+    # mid-scale wind streaks (fine ripples are sub-pixel from the air)
     mp = t.n('ShaderNodeMapping', _vector_type='POINT')
     mp.inputs['Rotation'].default_value = (0, 0, math.radians(-35))
+    mp.inputs['Scale'].default_value = (1.0, 0.25, 1.0)
     t.l(p, mp.inputs['Vector'])
-    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='X', Scale=0.0035, Distortion=6.0,
-               **{'Detail': 3.0, 'Detail Scale': 1.5})
-    t.l(mp.outputs[0], wave.inputs['Vector'])
-    wv = t.math('MULTIPLY', wave.outputs['Fac'], fade)
-    streak = t.noise(mp.outputs[0], 0.02, 6, 0.65)
-    h = t.math('ADD', t.math('MULTIPLY', wv, 0.6), t.math('MULTIPLY', streak, 1.4))
+    h = t.noise(mp.outputs[0], 0.02, 3, 0.6)
     nrm = t.bump(h, 0.22, 1.0)
     pad = t.n('ShaderNodeAttribute', _attribute_type='GEOMETRY', _attribute_name='pad').outputs['Fac']
     padn = t.math('MULTIPLY', pad, t.math('ADD', 0.55, t.math('MULTIPLY', n3, 0.6)), True)
     compact = t.mix(n2, lin(186, 158, 124), lin(166, 136, 104))
-    # vehicle tracks and grader marks on the compacted ground (thin streaks along X and Y) + damp/oil patches
-    sp = t.n('ShaderNodeSeparateXYZ'); t.l(p, sp.inputs[0])
-    trk = None
-    for axis, sc in ((0, 0.37), (1, 0.29)):
-        wv = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='X' if axis == 1 else 'Y',
-                 Scale=sc * 0.01, Distortion=2.5, **{'Detail': 2.0, 'Detail Scale': 0.6})
-        t.l(p, wv.inputs['Vector'])
-        band = t.math('GREATER_THAN', wv.outputs['Fac'], 0.93)
-        msk = t.math('GREATER_THAN', t.noise(p, 0.006, 2, 0.5), 0.5)
-        tr = t.math('MULTIPLY', band, msk)
-        trk = tr if trk is None else t.math('MAXIMUM', trk, tr)
-    compact = t.mix(t.math('MULTIPLY', trk, 0.55), compact, lin(140, 114, 88))
     patch = t.math('MULTIPLY', t.math('SUBTRACT', t.noise(p, 0.012, 3, 0.6), 0.58), 2.5, True)
     compact = t.mix(t.math('MULTIPLY', patch, 0.7), compact, lin(150, 124, 98))
     base = t.mix(padn, base, compact)
