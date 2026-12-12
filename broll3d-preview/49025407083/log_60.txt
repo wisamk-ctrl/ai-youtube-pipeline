@@ -1,0 +1,11 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/sovereign-data-vault/scene.py:48: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/sovereign-data-vault/scene.py:660: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
+00:05.842  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/sovereign-data-vault/scene.py:705: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  ng = bpy.data.node_groups.new("grade", "CompositorNodeTree"); sc.compositing_node_group = ng
+00:05.997  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+03:30.788  render           | Saved: 'out/frame_0060.png'
+  render_post at  204.9 s
+FRAME 60  204.9 s  2560x1440 samples=16
