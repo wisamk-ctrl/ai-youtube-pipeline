@@ -328,7 +328,8 @@ def mat_solar_glass():
     (heavier toward the lower edge, varying row to row with the cleaning-robot schedule). Periodic in x."""
     t = NT('solar_glass')
     uvn = t.n('ShaderNodeUVMap'); uvn.uv_map = 'UVMap'
-    u, v, _ = t.xyz(uvn.outputs['UV'])
+    u_raw, v, _ = t.xyz(uvn.outputs['UV'])
+    u = t.math('FRACT', u_raw)
     x, y, z = t.xyz(t.pos())
     # identity of this module: row (period 20 rows = 120 m), tracker along y, module index along the tracker
     row = t.math('MODULO', t.math('FLOOR', t.math('DIVIDE', x, ROW_PITCH)), 20.0)
@@ -414,7 +415,7 @@ def mat_ground():
     darker compacted maintenance tracks, east-west service road (by attribute)."""
     t = NT('ground')
     x, y, z = t.xyz(t.pos())
-    n1 = t.pnoise(0.05, 2, 0.6)
+    n1 = t.pnoise(0.05, 1, 0.6)
     n2 = t.pnoise(0.6, 2, 0.55, offset=2.0)
     n3 = t.pnoise(6.0, 1, 0.5, offset=4.0)
     base = t.mix(n1, lin(204, 166, 120), lin(218, 184, 138))
@@ -649,14 +650,43 @@ def build_trackers(M):
                     continue
                 pts.append((x, y, HUB)); tj.append(float(j))
                 tilt.append(-TILT + (rand_periodic(rid, j, 2) - 0.5) * math.radians(1.6) + (math.radians(9) if r > 0.997 else 0.0))
-    P = np.array(pts, np.float32)
-    me = bpy.data.meshes.new('tracker_pts')
-    me.vertices.add(len(P)); me.vertices.foreach_set('co', P.ravel())
-    a = me.attributes.new('tilt', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.array(tilt, np.float32))
-    a = me.attributes.new('trk', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.array(tj, np.float32))
-    ob = bpy.data.objects.new('tracker_field', me); link(ob)
-    gn_instancer('trackers', ob, [(top, True), (base, False)])
+    P = np.array(pts, np.float32); TL = np.array(tilt, np.float32); TJ = np.array(tj, np.float32)
+    # LOD: beyond LOD_X (world x, a whole number of loop periods) a slab tracker without gaps / purlins / posts.
+    # The boundary drifts 120 m over the loop at 500+ m, where the two LODs are indistinguishable.
+    farm = P[:, 0] > LOD_X
+    ftop = tracker_far_mesh(M)
+    bpy.context.scene.collection.objects.link(ftop)
+    ftop.hide_render = True; ftop.hide_viewport = True; ftop.location = (0, -10000, -500)
+    for nm, sel, protos in (('tracker_field', ~farm, [(top, True), (base, False)]), ('tracker_field_far', farm, [(ftop, True), (base, False)])):
+        me = bpy.data.meshes.new(nm + '_pts')
+        Q = P[sel]
+        me.vertices.add(len(Q)); me.vertices.foreach_set('co', Q.ravel())
+        a = me.attributes.new('tilt', 'FLOAT', 'POINT'); a.data.foreach_set('value', TL[sel])
+        a = me.attributes.new('trk', 'FLOAT', 'POINT'); a.data.foreach_set('value', TJ[sel])
+        ob = bpy.data.objects.new(nm, me); link(ob)
+        gn_instancer(nm, ob, protos)
     return len(P)
+
+
+LOD_X = 480.0
+
+
+def tracker_far_mesh(M):
+    """Far LOD: per half-tracker one glass quad (UV spans all 25 modules so the cell pattern continues), frame
+    edges, back face and the tube."""
+    mb = MB(); mb.fa = {'mid': []}
+    z1 = 0.16; z0 = 0.125; hc = MOD_C / 2
+    for side in (-1, 1):
+        ya = side * 0.5; yb = side * (0.5 + N_MOD_HALF * (MOD_W + MOD_GAP))
+        y0, y1 = min(ya, yb), max(ya, yb)
+        mb.quad([(-hc, y0, z1), (hc, y0, z1), (hc, y1, z1), (-hc, y1, z1)], mi=0,
+                uv=[(0, 0), (0, 1), (N_MOD_HALF, 1), (N_MOD_HALF, 0)], fattr={'mid': 0.0})
+        mb.quad([(-hc, y1, z0), (-hc, y0, z0), (-hc, y0, z1), (-hc, y1, z1)], mi=1)
+        mb.quad([(hc, y0, z0), (hc, y1, z0), (hc, y1, z1), (hc, y0, z1)], mi=1)
+        mb.quad([(-hc, y1, z0), (hc, y1, z0), (hc, y0, z0), (-hc, y0, z0)], mi=2)
+    L = 2 * (0.5 + N_MOD_HALF * (MOD_W + MOD_GAP))
+    mb.box((0, 0, 0), (0.15, L, 0.15), mi=3)
+    return mb.build('tracker_far', [M['glass'], M['frame'], M['back'], M['galv']], do_link=False, with_uv=True)
 
 
 # ----------------------------------------------------------------------------------------------------------------
