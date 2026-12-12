@@ -83,7 +83,9 @@ Problems to report:
   of thing (a street under a person's name, a different company's logo or building sign).
 - invented_chart: stock or generated footage showing charts, tickers, dashboards or numbers that are not one of
   the show's own cards.
-- blank: an empty, near-black or single-colour screen with nothing to look at.
+- blank: an empty, near-black or single-colour screen with nothing to look at. A `photo` shot whose frame shows
+  only the show's plain background (violet or paper, with faint lines, dots or a network) and no picture and no
+  name is blank too: the photo that was asked for is missing.
 - other: anything else a viewer would notice as a mistake (cut-off text, a watermark, a stretched picture).
 
 Rules:
@@ -184,6 +186,8 @@ SKIP_MODES = ("face",)        # the presenter: always fine (BRIEF)
 def looked_at(r: dict[str, Any]) -> bool:
     """Only footage and pictures go to the model; the presenter and the show's own cards cannot be the wrong
     picture (founder 2026-12-02, cost). Their one risk, the wrong script on a card, is checked in code."""
+    if photo_fallback(r):     # a card of ours, or an empty placeholder that missing_photos() flags in code
+        return False
     return r["mode"] not in SKIP_MODES and r["kind"] not in CARDS
 
 
@@ -222,11 +226,38 @@ def _verdicts() -> tuple[Path, dict[str, Any]]:
         return f, {}
 
 
-def no_photo_found(recs: list[dict[str, Any]], n: int) -> bool:
-    """A photo shot where no checked photo of the person existed, so the edit used house footage with no card.
-    Founder 2026-12-02: that is not a fault and must not hold a Short ("carry on with the news")."""
-    r = next((x for x in recs if x["n"] == n), None)
-    return bool(r) and r.get("kind") == "photo" and any(str(x).startswith("no checked photo") for x in r.get("notes") or [])
+_CARD_NOTE = ("name card instead", "title card instead")
+_EMPTY_NOTE = ("house backdrop", "house network animation", "our own library clip")
+
+
+def photo_fallback(r: dict[str, Any]) -> str:
+    """What a photo shot shows when its photo could not be had, read from the edit's own notes: "card" (the
+    person's name card or the company's title card, visual_assets.photo_card_text), "empty" (house footage with
+    no picture and no name), or "" for a real photo. Known in code, so it never depends on how a model words its
+    doubt or on the episode's language (2026-12-11: the same empty frames were flagged in the English Amodei Short
+    and passed in its Arabic twin)."""
+    if r.get("kind") != "photo":
+        return ""
+    notes = " | ".join(str(x) for x in r.get("notes") or [])
+    if any(k in notes for k in _EMPTY_NOTE):
+        return "empty"
+    return "card" if any(k in notes for k in _CARD_NOTE) else ""
+
+
+def missing_photos(recs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A photo was asked for and the viewer gets an empty placeholder: always a flag, in every language. This
+    replaces the 2026-12-02 exemption ("no checked photo" was never a fault): such a shot now shows a name or
+    title card, which is fine, so an empty one means the card failed too."""
+    out = []
+    for r in recs:
+        if photo_fallback(r) != "empty":
+            continue
+        reason = next((str(x) for x in r.get("notes") or [] if any(k in str(x) for k in _EMPTY_NOTE)), "")
+        out.append({"n": r["n"], "problem": "blank", "severity": "major", "confidence": 1.0, "checked_twice": True,
+                    "seen": "house animation, no picture and no name",
+                    "why": f"A photo was asked for ({str(r.get('payload') or '')[:80]}) and the shot shows only the house "
+                           f"animation: no picture, no name card ({reason})."})
+    return out
 
 
 # ── The two looks ────────────────────────────────────────────────────────────
@@ -428,6 +459,7 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
     vcfg = cfg.get("visual_check", {})
     flags = too_short(recs, float(cfg.get("visuals", {}).get("min_shot_seconds", 3.0))) if exact else []
     flags += card_language(recs, lang)
+    flags += missing_photos(recs)
     width = int(vcfg.get("frame_width", 640))
     fdir = out / "frames"
     fdir.mkdir(parents=True, exist_ok=True)
@@ -457,7 +489,6 @@ def check_records(out: Path, video: Path, recs: list[dict[str, Any]], cfg: dict[
         workers = int(vcfg.get("workers", 4))
         doubts, unchecked = find(fresh, frames, client, finder, lang, batch=int(vcfg.get("batch", 16)), workers=workers) \
             if fresh else ([], [])
-        doubts = [d for d in doubts if not (d.problem == "not_the_subject" and no_photo_found(recs, d.shot))]
         new = verify(doubts, recs, frames, client, verifier, lang, workers=workers, confirm_model=confirm)
         prior = [dict(seen[keys[n]], n=n) for n in sorted(reused) if seen.get(keys[n])]
         res.update(ran=not fresh or len(unchecked) < len(fresh), unchecked=unchecked, doubted=len(doubts), flags=flags + prior + new)
