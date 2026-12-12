@@ -550,8 +550,7 @@ def mat_ground():
     tyre = t.math('MULTIPLY', asphalt, t.ss(t.noise(t.vec(px, t.math('MULTIPLY', py, 0.05), pz), 0.6, 3.0, 0.5), 0.5, 0.75))
     col = t.mix(t.math('MULTIPLY', tyre, 0.35), col, (0.25, 0.25, 0.25, 1), 'MULTIPLY')
     rough = t.math('SUBTRACT', 0.85, t.math('MULTIPLY', tyre, 0.25))
-    nb = t.bump(t.noise(p, 2.0, 4.0, 0.6), 0.08, 0.1)
-    b = t.bsdf(col, rough, 0.0, 0.4, Normal=nb)
+    b = t.bsdf(col, rough, 0.0, 0.4)
     return t.done(b)
 
 
@@ -576,8 +575,8 @@ def mat_water():
     o2 = t.vec(t.math('MULTIPLY', sw, -2.5), t.math('MULTIPLY', cw, 2.5), 0.0)
     q1 = t.vmath('ADD', t.vec(t.math('MULTIPLY', px, 0.35), py, 0.0), o1)
     q2 = t.vmath('ADD', t.vec(px, t.math('MULTIPLY', py, 0.6), 0.0), o2)
-    h = t.math('ADD', t.noise(q1, 0.09, 3.0, 0.5, '4D', w=t.math('MULTIPLY', sw, 0.35)),
-               t.math('MULTIPLY', t.noise(q2, 0.45, 3.0, 0.55, '4D', w=t.math('MULTIPLY', cw, 0.35)), 0.45))
+    h = t.math('ADD', t.noise(q1, 0.09, 2.0, 0.5),
+               t.math('MULTIPLY', t.noise(q2, 0.45, 1.0, 0.55), 0.45))
     cam = t.n('ShaderNodeCameraData')
     dist = cam.outputs['View Distance']
     k = t.math('SUBTRACT', 1.0, t.ss(dist, 600.0, 3500.0))
@@ -620,8 +619,8 @@ def mat_deckhouse():
     win = t.math('MULTIPLY', win, t.math('GREATER_THAN', pz, 16.0))
     cell = t.vec(t.math('FLOOR', t.math('DIVIDE', u, 1.6)), t.math('FLOOR', t.math('DIVIDE', pz, 2.9)), 0.0)
     wn = t.n('ShaderNodeTexWhiteNoise', _noise_dimensions='3D'); t.l(cell, wn.inputs['Vector'])
-    lit = t.math('GREATER_THAN', wn.outputs['Value'], 0.72)
-    c = t.mix(win, base, lin(20, 24, 30))
+    lit = t.math('GREATER_THAN', wn.outputs['Value'], 0.9)
+    c = t.mix(t.math('MULTIPLY', win, 0.8), base, lin(26, 30, 36))
     b = t.bsdf(c, t.mixf(win, 0.5, 0.08), 0.0, 0.5,
                **{'Emission Color': WARMW, 'Emission Strength': t.math('MULTIPLY', t.math('MULTIPLY', win, lit), 2.0)})
     return t.done(b)
@@ -1039,14 +1038,19 @@ def build_yard(M, rng, busy_rows):
         nslot = N_SLOT
         # long runs of similar height (stacks are filled by row), some empty slots
         fill = rng.random()
+        run_t = int(rng.integers(1, 4)); run_left = 0
         for s in range(nslot):
+            if run_left <= 0:                      # stacks are built in runs: same height for a few slots
+                run_t = int(rng.choice([0, 1, 2, 2, 3, 3] if xi not in busy_rows else [0, 1, 2, 2]))
+                run_left = int(rng.integers(2, 7))
+            run_left -= 1
             y = YARD_Y0 + 6.4 + s * 12.8
             if xi in busy_rows:
                 maxt = 2
             else:
                 maxt = 3
             u = rng.random()
-            tiers = 0 if u < 0.08 + 0.2 * (1 - fill) else (1 if u < 0.3 else (2 if u < 0.82 else 3))
+            tiers = 0 if u < 0.04 + 0.12 * (1 - fill) else run_t - (1 if (u > 0.9 and run_t > 0) else 0)
             tiers = min(tiers, maxt)
             for k in range(tiers):
                 z = GROUND + BOX40[2] / 2 + k * TIER + 0.01
@@ -1210,14 +1214,17 @@ def build_masts(M):
     xs = [YARD_X0 - 12.0] + [r + 8.5 for r in ROADS] + [-YARD_X0 + 12.0]
     k = 0
     for x in xs:
-        for y in (70.0, YARD_Y1 + 8.0):
+        for y in (70.0, 0.5 * (YARD_Y0 + YARD_Y1), YARD_Y1 + 8.0):
+            if y != 70.0 and y != YARD_Y1 + 8.0 and k % 2:
+                k += 1
+                continue
             mb.cyl((x, y, GROUND + 17.5), 0.45, 35.0, 'z', 10, 0)
             mb.bb(x - 2.2, y - 2.2, GROUND + 35.0, x + 2.2, y + 2.2, GROUND + 35.6, 0)
             for a in range(6):
                 ang = a * TAU / 6
                 lamps.box((x + 1.7 * math.cos(ang), y + 1.7 * math.sin(ang), GROUND + 34.8), (0.9, 0.9, 0.25), 0)
             warm = (k % 3) != 1
-            spot(f'mast_{k}', (x, y, GROUND + 34.5), 26000.0, WARMW if warm else COOLW, 150.0, 0.5, radius=1.2)
+            spot(f'mast_{k}', (x, y, GROUND + 34.5), 52000.0, WARMW if warm else COOLW, 118.0, 0.45, radius=1.2)
             k += 1
     mb.build('masts', [M['galv']])
     lamps.build('mast_lamps', [M['lamp_warm']])
@@ -1228,8 +1235,8 @@ def build_masts(M):
 # ----------------------------------------------------------------------------------------------------------------
 def build_far_terminal(M, rng):
     mb = MB()
-    mb.bb(500.0, -2700.0, -3.0, 4200.0, -1900.0, 4.0, 0)
-    mb.build('far_land', [M['quaywall']])
+    mb.bb(500.0, -2700.0, -3.0, 4200.0, -1900.0, 3.0, 0)
+    mb.build('far_land', [M['hatch']])
     me_up = bpy.data.meshes.get('crane_up')
     for i in range(6):
         ob = link(bpy.data.objects.new(f'far_crane_{i}', me_up))
@@ -1334,15 +1341,15 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.05
+    c.adaptive_threshold = 0.06
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-    c.denoising_prefilter = 'ACCURATE'
+    c.denoising_prefilter = 'FAST'
     c.seed = 7
     c.use_animated_seed = True
-    c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 1
+    c.max_bounces = 1; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 0
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
@@ -1417,7 +1424,7 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=1)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=96)
+    ap.add_argument('--samples', type=int, default=8)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     args = ap.parse_args(argv)
