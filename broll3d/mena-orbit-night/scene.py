@@ -331,9 +331,10 @@ def atmosphere_material(k_ray, k_mie, k_glow, k_night):
     b = nb.vmath('LENGTH', nb.vmath('CROSS_PRODUCT', P, I))
     a = nb.math('SUBTRACT', b, R)
     limb = nb.math('GREATER_THAN', a, 0.0)
+    a0 = nb.math('MAXIMUM', a, 0.0)       # clamp: exp() of a negative altitude overflows -> NaN in the mix
     # limb optical depth: two scale heights
-    tl = nb.math('ADD', nb.math('MULTIPLY', nb.math('EXPONENT', nb.math('DIVIDE', a, -0.0075)), 4.0),
-                 nb.math('MULTIPLY', nb.math('EXPONENT', nb.math('DIVIDE', a, -0.022)), 0.6))
+    tl = nb.math('ADD', nb.math('MULTIPLY', nb.math('EXPONENT', nb.math('DIVIDE', a0, -0.0075)), 4.0),
+                 nb.math('MULTIPLY', nb.math('EXPONENT', nb.math('DIVIDE', a0, -0.022)), 0.6))
     # ground rays: tau0 / mu
     br = nb.math('DIVIDE', b, R)
     mu = nb.math('SQRT', nb.math('MAXIMUM', nb.math('SUBTRACT', 1.0, nb.math('MULTIPLY', br, br)), 0.0))
