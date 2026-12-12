@@ -6,10 +6,13 @@ every P metres along +Y (the cable axis). The seabed, cable, rubble, marine snow
 length P and placed as linked duplicates at k*P; all procedural textures use a periodic embedding of y
 (y -> R cos, R sin with R = P / 2pi) so tiles join without seams. The camera tracks exactly one period from frame 1
 to frame 301; every other motion (caustics, fish, pulse, camera sway, focus) completes whole cycles in 300 frames.
---preview : 640x360, 12 samples (look-dev).  Every render goes through the shared lock:
-  flock /home/user/broll3d/cycles.lock python3 scene.py ...
-Light: Blender sun through a caustic pattern at the surface (light shafts in the water volume, dappled caustics on the
-sand), a downwelling sky that is cyan-teal overhead and indigo-violet near the horizon, and the only coloured
+--preview : 640x360, 12 samples (look-dev). Final: 8 samples, adaptive 0.05 + OpenImageDenoise.
+Only bpy + numpy + stdlib; no external files are read, nothing is written except the frames in --out.
+Water is not a path-traced volume (too slow for the 60 s/frame budget at 2560x1440): Beer-Lambert extinction per
+colour channel is applied in the compositor from the mist pass (true camera distance), with an in-scatter colour
+graded indigo-violet (low) to cyan-teal (overhead) and soft looping light shafts that live only in that in-scatter.
+Light: Blender sun through a caustic pattern at the surface (dappled caustics on sand, cable and rubble), a wide
+violet-blue sky sun for the downwelling ambient (its shadows ignore the caustic sheet), and the only coloured
 practical: a faint electric-cyan pulse travelling along the optical fibres inside a quarter-section cutaway.
 The exposed copper conductor is the warm gold accent.
 """
@@ -258,7 +261,7 @@ def mat_tube():
 def mat_fibre():
     """glass fibres with a faint cyan pulse travelling along +Y (object space, so identical in every tile)"""
     m, t, b = principled("fibre", "#dcebf0", 0.12)
-    b.inputs["Transmission Weight"].default_value = 0.55
+    b.inputs["Transmission Weight"].default_value = 0.0
     b.inputs["Emission Color"].default_value = lin("#22D3EE")
     tc = t.n("ShaderNodeTexCoord"); sp = t.n("ShaderNodeSeparateXYZ"); t.link(tc.outputs["Object"], sp.inputs[0])
     val = t.n("ShaderNodeValue"); val.label = "loopT"
@@ -594,13 +597,8 @@ val = t.n("ShaderNodeValue"); drv(val.outputs[0], "default_value", "(frame - 1) 
 def layer(sign, off, scale):
     vv, ww = t.periodic(phase=t.math('MULTIPLY', val.outputs[0], sign * 2 * math.pi))
     v = t.n("ShaderNodeVectorMath", operation='ADD'); t.link(vv, v.inputs[0]); v.inputs[1].default_value = (off, off * 0.7, -off)
-    wn = t.n("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 0.8; wn.inputs["Detail"].default_value = 2.0
-    t.link(v.outputs[0], wn.inputs["Vector"])
-    wc = t.n("ShaderNodeVectorMath", operation='MULTIPLY_ADD'); t.link(wn.outputs["Color"], wc.inputs[0])
-    wc.inputs[1].default_value = (0.5, 0.5, 0.5); wc.inputs[2].default_value = (-0.25, -0.25, -0.25)
-    wv = t.n("ShaderNodeVectorMath", operation='ADD'); t.link(v.outputs[0], wv.inputs[0]); t.link(wc.outputs[0], wv.inputs[1])
     vo = t.n("ShaderNodeTexVoronoi", voronoi_dimensions='3D', feature='DISTANCE_TO_EDGE'); vo.inputs["Scale"].default_value = scale
-    t.link(wv.outputs[0], vo.inputs["Vector"])
+    vo.inputs["Randomness"].default_value = 0.85; t.link(v.outputs[0], vo.inputs["Vector"])
     return t.maprange(vo.outputs["Distance"], 0.0, 0.06, 1.0, 0.0)
 l1 = layer(1.0, 0.0, 2.6); l2 = layer(-1.0, 3.7, 3.4)
 tr = t.math('ADD', 0.36, t.math('MULTIPLY', t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 0.64), clamp=True)
@@ -629,7 +627,7 @@ bg = t.N["Background"]; t.link(ramp.outputs[0], bg.inputs[0]); bg.inputs[1].defa
 blockers = bpy.data.collections.new("blockers")
 for ob in list(COL.objects):
     if ob.name != "caustic" and ob.type == 'MESH': blockers.objects.link(ob)
-sky = bpy.data.lights.new("sky", 'SUN'); sky.energy = 1.1; sky.angle = math.radians(150); sky.color = (0.42, 0.55, 0.95)
+sky = bpy.data.lights.new("sky", 'SUN'); sky.energy = 1.4; sky.angle = math.radians(150); sky.color = (0.50, 0.50, 1.0)
 sko = bpy.data.objects.new("sky", sky); COL.objects.link(sko); sko.rotation_euler = (math.radians(-8), 0, 0)
 try:
     sko.light_linking.blocker_collection = blockers
