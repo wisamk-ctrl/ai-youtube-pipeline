@@ -223,7 +223,7 @@ def earth_material(light_strength):
         pass
     nb = NB(mat)
     alb, land = nb.blended('albedo', 'sRGB')
-    lights, _ = nb.blended('lights', 'Non-Color', 'Cubic')
+    lights, _ = nb.blended('lights', 'Non-Color', 'Linear')
     lin = nb.mixc(1.0, lights, lights, 'MULTIPLY')                 # sqrt-encoded -> linear
     landf = nb.smooth(land, 0.3, 0.7)
 
@@ -293,7 +293,7 @@ def cloud_material():
     except Exception:
         pass
     nb = NB(mat)
-    cov, _ = nb.blended('clouds', 'Non-Color', 'Cubic')
+    cov, _ = nb.blended('clouds', 'Non-Color', 'Linear')
     c = nb.sep(cov)[0]
     tc = nb.n('ShaderNodeTexCoord')
     det = nb.n('ShaderNodeTexNoise')
@@ -508,7 +508,7 @@ def setup_render(res, samples, preview):
     c.device = 'CPU'
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.03 if not preview else 0.06
+    c.adaptive_threshold = 0.04 if not preview else 0.06
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -517,11 +517,12 @@ def setup_render(res, samples, preview):
         c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     except Exception:
         pass
-    c.max_bounces = 4
-    c.diffuse_bounces = 1
-    c.glossy_bounces = 1
-    c.transmission_bounces = 1
-    c.transparent_max_bounces = 10
+    # every light here is direct (sun, moon, emissive city lights, analytic atmosphere): no indirect bounces needed
+    c.max_bounces = 0
+    c.diffuse_bounces = 0
+    c.glossy_bounces = 0
+    c.transmission_bounces = 0
+    c.transparent_max_bounces = 6
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
     c.sample_clamp_indirect = 2.0
@@ -610,7 +611,7 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=NF)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=48)
+    ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--frames', default=None, help='optional comma list of frames (overrides start/end)')
     a = ap.parse_args(argv)
