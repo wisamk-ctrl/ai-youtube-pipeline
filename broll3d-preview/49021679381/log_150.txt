@@ -1,0 +1,160 @@
+00:00.216  cycles           | WARNING CUEW initialization failed: Error opening the library
+terrain 1185x1086 = 1286910 verts
+haul loop 2677 m, 28 trucks, 95.6 m spacing = 34 km/h
+palms 903
+scene built in 4.9 s
+  [   0.4s] sun
+  [   0.4s] hall_steel
+  [   0.4s] hall_cladding
+  [   0.4s] hall_deck
+  [   0.4s] craneC_slew
+  [   0.4s] craneC_mast
+  [   0.4s] craneB_slew
+  [   0.4s] craneB_mast
+  [   0.4s] craneA_slew
+  [   0.4s] craneA_mast
+  [   0.4s] shrubs
+  [   0.4s] farm_wall
+  [   0.4s] farm_soil
+  [   0.4s] palm_3
+  [   0.4s] palm_2
+  [   0.4s] palm_1
+  [   0.4s] palm_0
+  [   0.4s] najdi_openings
+  [   0.4s] najdi_b
+  [   0.4s] hall_concrete
+  [   0.4s] mewps
+  [   0.4s] chiller_0
+  [   0.4s] dunnage
+  [   0.4s] plant_pad
+  [   0.4s] cabins
+  [   0.4s] batching
+  [   0.4s] aggregate
+  [   0.4s] najdi_a
+  [   0.4s] pickups
+  [   0.4s] haul_road
+  [   0.4s] truck_00
+  [   0.4s] plume_00
+  [   0.5s] Initializing
+  [   0.5s] Waiting for render to start
+  [   0.5s] Updating Scene
+  [   0.5s] Updating Shaders
+  [   0.5s] Loading render kernels (may take a few minutes the first time)
+  [   0.5s] Updating Procedurals
+  [   0.5s] Updating Background
+  [   0.5s] Updating Scene Attribute
+  [   0.5s] Updating Camera
+  [   0.5s] Updating Meshes Flags
+  [   0.5s] Updating Objects
+  [   0.5s] Copying Transformations to device
+  [   0.5s] Updating Particle Systems
+  [   0.5s] Copying Particles to device
+  [   0.5s] Updating Meshes
+  [   0.5s] Applying Static Transformations
+  [   0.5s] Building BVH
+  [   0.5s] Building BVH 0%
+  [   0.5s] Building BVH
+  [   0.5s] Building
+  [   0.5s] Building BVH
+  [   0.7s] Copying BVH to device
+  [   0.7s] Computing attributes
+  [   0.7s] Copying Attributes to device
+  [   0.7s] Computing normals
+  [   0.7s] Copying Mesh to device
+  [   0.7s] Updating Objects Flags
+  [   0.7s] Updating Primitive Offsets
+  [   0.7s] Updating Images
+  [   0.7s] Loading sky_multiple_scattering
+  [   0.8s] Updating Volume
+  [   0.8s] Creating SDF grid for truck_00
+  [   0.8s] Evaluating density for truck_00
+  [   5.3s] Building octree for truck_00
+  [   5.3s] Evaluating density for truck_08
+  [   9.8s] Building octree for truck_08
+  [   9.8s] Evaluating density for truck_09
+  [  14.4s] Building octree for truck_09
+  [  14.4s] Evaluating density for truck_07
+  [  19.1s] Building octree for truck_07
+  [  19.1s] Evaluating density for truck_06
+  [  23.8s] Building octree for truck_06
+  [  23.8s] Evaluating density for truck_01
+  [  28.4s] Building octree for truck_01
+  [  28.4s] Evaluating density for truck_02
+  [  33.1s] Building octree for truck_02
+  [  33.1s] Evaluating density for truck_05
+  [  37.8s] Building octree for truck_05
+  [  37.8s] Evaluating density for truck_04
+  [  42.5s] Building octree for truck_04
+  [  42.5s] Evaluating density for truck_03
+  [  47.1s] Building octree for truck_03
+  [  47.1s] Evaluating density for truck_17
+  [  51.7s] Building octree for truck_17
+  [  51.7s] Evaluating density for truck_13
+  [  56.2s] Building octree for truck_13
+  [  56.2s] Evaluating density for truck_11
+  [  60.8s] Building octree for truck_11
+  [  60.8s] Evaluating density for truck_12
+  [  65.3s] Building octree for truck_12
+  [  65.3s] Evaluating density for truck_16
+  [  69.7s] Building octree for truck_16
+  [  69.7s] Evaluating density for truck_15
+  [  74.2s] Building octree for truck_15
+  [  74.2s] Evaluating density for truck_14
+  [  78.7s] Building octree for truck_14
+  [  78.7s] Evaluating density for truck_10
+  [  83.3s] Building octree for truck_10
+  [  83.3s] Evaluating density for truck_24
+  [  87.8s] Building octree for truck_24
+  [  87.8s] Evaluating density for truck_25
+  [  92.3s] Building octree for truck_25
+  [  92.3s] Evaluating density for truck_23
+  [  96.8s] Building octree for truck_23
+  [  96.8s] Evaluating density for truck_22
+  [ 101.2s] Building octree for truck_22
+  [ 101.2s] Evaluating density for truck_18
+  [ 105.8s] Building octree for truck_18
+  [ 105.8s] Evaluating density for truck_26
+  [ 110.2s] Building octree for truck_26
+  [ 110.2s] Evaluating density for truck_21
+  [ 114.8s] Building octree for truck_21
+  [ 114.8s] Evaluating density for truck_20
+  [ 119.3s] Building octree for truck_20
+  [ 119.3s] Evaluating density for truck_19
+  [ 123.8s] Building octree for truck_19
+  [ 123.8s] Evaluating density for truck_27
+  [ 128.4s] Building octree for truck_27
+  [ 128.4s] Updating Camera Volume
+  [ 128.4s] Updating Lookup Tables
+  [ 128.4s] Updating Lights
+  [ 128.4s] Importance map
+  [ 129.0s] Computing tree
+  [ 129.0s] Updating Integrator
+  [ 129.0s] Updating Film
+  [ 129.0s] Updating Lookup Tables
+  [ 129.0s] Updating Baking
+  [ 129.0s] Writing constant memory
+  [ 129.0s] Loading denoising kernels (may take a few minutes the first time)
+  [ 129.8s] Updating Scene
+  [ 129.8s] Updating Shaders
+  [ 129.8s] Updating Background
+  [ 129.8s] Updating Scene Attribute
+  [ 129.8s] Updating Camera
+  [ 129.8s] Updating Objects
+  [ 129.8s] Updating Particle Systems
+  [ 129.8s] Updating Meshes
+  [ 129.8s] Updating Objects Flags
+  [ 129.8s] Updating Primitive Offsets
+  [ 129.8s] Updating Images
+  [ 129.8s] Updating Volume
+  [ 129.8s] Updating Camera Volume
+  [ 129.8s] Updating Lookup Tables
+  [ 129.8s] Updating Lights
+  [ 129.8s] Updating Integrator
+  [ 129.8s] Updating Film
+  [ 129.8s] Updating Lookup Tables
+  [ 129.8s] Updating Baking
+  [ 129.8s] Writing constant memory
+  [ 143.3s] Finished
+02:28.475  render           | Saved: 'out/frame_0150.png'
+  [ 143.4s] Time: 02:23.18 (Saving: 00:00.11)
+wrote out/frame_0150.png in 143.6 s
