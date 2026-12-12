@@ -51,13 +51,13 @@ George Osborne: جورج أوزبورن
 # ("Jensen Huang") never matches (the first try, 06:25 run: "0 of 8 lines voiced again").
 جنسن هوانغ: جِنْسِن هوانغ
 
-# Founder 2026-12-12 (W50 Arabic draft): "data centres" was said wrong, and the listen file had it two ways
-# («داتا» and «ديتا»). Marked so it is always "daata sinter(aat)". The voice text keeps only the shadda, so each key
-# is the word as written; «ال» forms have their own key (the prefix rule covers only و ب ل ف).
-داتا: دَاتَا
-الداتا: الدَّاتَا
-سنتر: سِنْتَر
-سنترات: سِنْتَرَات
+# Founder 2026-12-12 (W50 Arabic draft, second listen): "data centres" still wrong with vowel marks; "pronounce it
+# in English". The whole term is given in English (the article «ال» is dropped: "data centers" reads as one term).
+# A one-letter prefix (و ب ل ف) stays Arabic before it; «بالداتا» is «ب» + «الداتا».
+الداتا سنترات: data centers
+داتا سنترات: data centers
+الداتا سنتر: data center
+داتا سنتر: data center
 # Founder 2026-12-12: "models" said wrong in some places. «موديل» marked "mo-deel" in every form the script uses.
 موديل: مُودِيل
 الموديل: المُودِيل
