@@ -413,7 +413,8 @@ def cubicle(i, rnd):
     x0 = X0 + i * CW; e = empty("cub%d" % i, (x0, 0, 0)); hero = i == HERO
     mats = [M["paint"], M["carcass"], M["plinth"], M["steel"], M["label"], M["paint_dk"]]
     mb = MB(); g = 0.0018
-    mb.box(0, CW, 0, 0.02, 0, 2.30, 1)                                       # carcass front frame (visible in the seams)
+    mb.box(0, CW, 0, 0.02, 0, 1.0, 1); mb.box(0, CW, 0, 0.02, 1.35, 2.30, 1)   # carcass front frame (visible in the seams),
+    mb.box(0, 0.07, 0, 0.02, 1.0, 1.35, 1); mb.box(0.53, CW, 0, 0.02, 1.0, 1.35, 1)   # open round the busbar window
     mb.box(g, CW - g, -0.004, 0.0, 0, 0.10, 2)                               # plinth
     mb.box(g, CW - g, -0.022, 0.0, 1.422, 2.118, 0)                          # instrument door
     mb.box(g, CW - g, -0.022, 0.0, 0.10 + g, 0.948, 5)                       # lower door
