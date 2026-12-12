@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 import json
 import logging
 import os
+import re
 import subprocess
 import time
 from datetime import datetime, timedelta, timezone
@@ -70,9 +71,40 @@ def load_queue(path: Path) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
 
+_SECRET_NAME = re.compile(r"(TOKEN|KEY|SECRET|PAT)$")
+_IN_TEXT = [(re.compile(r"(access_token=)[^&\s'\"()]+"), r"\1***"),
+            (re.compile(r"\b(OAuth|Bearer)\s+[A-Za-z0-9._~+/=|\-]{8,}"), r"\1 ***")]
+
+
+def scrub(text: str) -> str:
+    """Text without tokens. Instagram and Facebook reads carry the token in the query string, and requests quotes
+    the whole URL when a connection fails; that text was stored in the public queue (2026-12-12 review, H1).
+    Removes every secret-looking environment value and any `access_token=` / OAuth / Bearer value."""
+    if not isinstance(text, str) or not text:
+        return text
+    for name, value in os.environ.items():
+        if len(value) >= 12 and _SECRET_NAME.search(name) and value in text:
+            text = text.replace(value, "***")
+    for rx, sub in _IN_TEXT:
+        text = rx.sub(sub, text)
+    return text
+
+
+def _scrubbed(x: Any) -> Any:
+    if isinstance(x, str):
+        return scrub(x)
+    if isinstance(x, dict):
+        return {k: _scrubbed(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_scrubbed(v) for v in x]
+    return x
+
+
 def save_queue(path: Path, queue: list[dict[str, Any]]) -> None:
+    """Written to the public repo, so every posting record is scrubbed of tokens on the way out."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    clean = [{**e, "posts": _scrubbed(e["posts"])} if isinstance(e.get("posts"), dict) else e for e in queue]
+    path.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 class Unconfirmed(RuntimeError):
@@ -858,7 +890,13 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 e["posts"][p].pop("note", None)
         if not todo:
             continue
-        local = fetch(e)
+        try:
+            local = fetch(e)
+        except Exception as exc:  # noqa: BLE001 — one Short's file must not stop the run (2026-12-12 review, H2)
+            for p in todo:
+                e["posts"][p]["error"] = f"file not fetched: {exc}"[:500]
+            lines.append(f"❌ {e['id']}: file not fetched, nothing sent; tries again next run ({exc})")
+            continue
         for p in todo:
             r = e["posts"][p]
             r["attempts"] = int(r.get("attempts", 0)) + 1
@@ -883,7 +921,7 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
             r.update({("platform_status" if k == "status" else k): v for k, v in dict(res or {}).items()
                       if k not in ("at", "attempts")})                    # TikTok returns its own status
             lines.append(f"✅ {e['id']} {p}: {res}")
-    return lines + passed_over
+    return [scrub(x) for x in lines + passed_over]
 
 
 def settle_unconfirmed(queue: list[dict[str, Any]], buffer: "Buffer") -> list[str]:

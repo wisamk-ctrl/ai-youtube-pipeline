@@ -1581,3 +1581,19 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   Page id; the id is a repo secret, so GitHub dropped the whole `error` output ("Skip output 'error' since it may
   contain secret"). Facebook errors now say `<page>`, and the alert's fallback names both causes.
 - Working rule: a value stored as a secret must never appear in an error message, even one that is not secret.
+
+## 2026-12-12 — review of the week's posting code: a token could reach the public queue, and a crash could double-post
+
+- **Token in the queue (H1).** Instagram and Facebook reads send `access_token` in the query string. When a
+  connection fails, requests quotes the whole URL, and that text was stored as the record's `error` or relay
+  `note` in `data/social_queue.json`, a public file, then copied into issues by `breaking-post.yml`. No token was
+  ever committed. `save_queue` now scrubs every posting record (secret-looking environment values, and any
+  `access_token=` / OAuth / Bearer value), and `post_due`'s run lines are scrubbed too.
+  Still open: moving the token into an `Authorization` header. That needs a live check that graph.instagram.com
+  accepts it.
+- **Lost posts (H2).** A failed file download for one Short escaped `post_due`, and the hourly run saved the queue
+  only at the end, so Shorts already posted that hour were posted again the next hour. A fetch failure now skips
+  that Short only (no attempt counted), and `scripts/social.py` saves the queue in a `finally`.
+- Still open from the same review: a cancelled job (timeout) still loses unsaved records (H3); Composio and Buffer
+  publish errors can be retried into a second post (H4); the settle step rarely runs (M1); a name match can pick
+  the wrong Page (M3); the old `INSTAGRAM_TOKEN` route still wins (M4).
