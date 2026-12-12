@@ -444,8 +444,10 @@ def mat_ground():
     base = t.mix(t.math('MULTIPLY', peb, 0.35), base, lin(120, 104, 86))
     h = t.math('ADD', t.math('MULTIPLY', peb, 0.6), t.math('MULTIPLY', n3, 0.8))
     h = t.math('SUBTRACT', h, t.math('MULTIPLY', ruts, 0.6))
-    nrm = t.bump(h, 0.25, 0.05)
-    b = t.bsdf(base, t.math('SUBTRACT', 0.95, t.math('MULTIPLY', ruts, 0.15)), 0.0, 0.35, Normal=nrm)
+    # no bump node here: it would evaluate the 4D-noise graph three times per sample (render budget); the grit
+    # reads through the colour/roughness variation instead
+    base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', h, 0.6), 0.25, True), base, lin(150, 126, 98))
+    b = t.bsdf(base, t.math('SUBTRACT', 0.95, t.math('MULTIPLY', ruts, 0.15)), 0.0, 0.35)
     return t.done(b)
 
 
@@ -1089,7 +1091,7 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 23
     c.use_animated_seed = True
-    c.max_bounces = 2; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 0
+    c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
