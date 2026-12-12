@@ -417,7 +417,7 @@ def mat_ground():
     n1 = t.pnoise(0.05, 2, 0.6)
     n2 = t.pnoise(0.6, 2, 0.55, offset=2.0)
     n3 = t.pnoise(6.0, 1, 0.5, offset=4.0)
-    base = t.mix(n1, lin(198, 168, 128), lin(214, 186, 146))
+    base = t.mix(n1, lin(204, 166, 120), lin(218, 184, 138))
     base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.4), 0.9, True), base, lin(178, 146, 108))
     # ruts between rows: two wheel lines per inter-row gap, broken up by noise
     xr = t.math('FRACT', t.math('DIVIDE', t.math('SUBTRACT', x, 3.0), ROW_PITCH))         # 0 at a row axis
@@ -487,9 +487,9 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     return t.done(b)
 
 
-def mat_wall():
+def mat_wall(name='dc_wall', c0=(168, 166, 160), c1=(150, 140, 126)):
     """Insulated metal cladding: 1 m vertical seams, 4 m horizontal joints, louvre band, weathering."""
-    t = NT('dc_wall')
+    t = NT(name)
     p = t.objco()
     x, y, z = t.xyz(p)
     hpos = t.math('ADD', x, y)
@@ -498,7 +498,7 @@ def mat_wall():
     louv = t.math('MULTIPLY', t.math('GREATER_THAN', z, 15.5), t.math('LESS_THAN', z, 18.5))
     louv = t.math('MULTIPLY', louv, t.math('LESS_THAN', t.math('FRACT', t.math('DIVIDE', hpos, 24.0)), 0.7))
     n = t.noise(p, 0.05, 4, 0.6)
-    col = t.mix(t.math('MULTIPLY', n, 0.8), lin(168, 166, 160), lin(150, 140, 126))
+    col = t.mix(t.math('MULTIPLY', n, 0.8), lin(*c0), lin(*c1))
     col = t.mix(t.math('MAXIMUM', seam, joint), col, lin(150, 148, 144))
     col = t.mix(louv, col, lin(58, 60, 64))
     streak = t.noise(t.comb(t.math('MULTIPLY', hpos, 1.0), 0.0, t.math('MULTIPLY', z, 0.05)), 0.6, 3, 0.5)
@@ -815,12 +815,17 @@ def build_campus(M, lock):
     halls = [((X + 110, X + 170), (130, 350)), ((X + 110, X + 170), (370, 590)),
              ((X + 230, X + 290), (90, 310)), ((X + 230, X + 290), (330, 550)), ((X + 230, X + 290), (570, 790))]
     lights = []
-    for (x0, x1), (y0, y1) in halls:
-        mb.box(((x0 + x1) / 2, (y0 + y1) / 2, 11.0), (x1 - x0, y1 - y0, 22.0), mi=0)
-        mb.box(((x0 + x1) / 2, (y0 + y1) / 2, 22.6), (x1 - x0 + 0.6, y1 - y0 + 0.6, 1.2), mi=0)   # parapet
+    for hi, ((x0, x1), (y0, y1)) in enumerate(halls):
+        hh = (21.0, 25.0, 19.0, 27.0, 23.0)[hi]
+        wm = (0, 6, 7, 0, 6)[hi]
+        mb.box(((x0 + x1) / 2, (y0 + y1) / 2, hh / 2), (x1 - x0, y1 - y0, hh), mi=wm)
+        mb.box(((x0 + x1) / 2, (y0 + y1) / 2, hh + 0.6), (x1 - x0 + 0.6, y1 - y0 + 0.6, 1.2), mi=1)   # parapet cap
+        # dark louvred plant bays breaking up the long façade
+        for yy in np.arange(y0 + 30, y1 - 20, 55.0):
+            mb.box((x0 - 0.3, yy, hh * 0.45), (0.6, 14.0, hh * 0.9), mi=1)
         # rooftop dry coolers / chiller rows -> serrated skyline
         for yy in np.arange(y0 + 8, y1 - 6, 13.0):
-            mb.box(((x0 + x1) / 2, yy, 24.4), (x1 - x0 - 14, 9.0, 2.6), mi=1)
+            mb.box(((x0 + x1) / 2, yy, hh + 2.4), (x1 - x0 - 14, 9.0, 3.4), mi=1)
         # stair/elevator cores
         mb.box((x0 + 6, y0 + 10, 13.5), (8, 8, 27), mi=0)
         mb.box((x0 + 6, y1 - 10, 13.5), (8, 8, 27), mi=0)
@@ -850,7 +855,7 @@ def build_campus(M, lock):
     lights.append(((mx, my, 48.3), 2)); lights.append(((mx, my, 24.0), 2))
     for (x0, x1), (y0, y1) in halls[:2]:
         lights.append(((x0 + 6, y0 + 10, 27.4), 2))
-    mats = [M['wall'], M['dark_steel'], M['genset'], M['concrete_far'], M['trafo'], M['office_glass']]
+    mats = [M['wall'], M['dark_steel'], M['genset'], M['concrete_far'], M['trafo'], M['office_glass'], M['wall2'], M['wall3']]
     ob = mb.build('campus', mats)
     ob.parent = lock
     # light fixtures (emissive) + small point lamps for the nearest glow
@@ -984,8 +989,8 @@ def build_world(scene):
     nt.links.new(mix.outputs[2], bg.inputs['Color'])
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     ld = bpy.data.lights.new('sun', 'SUN')
-    ld.energy = 6.5
-    ld.color = (1.0, 0.70, 0.44)
+    ld.energy = 7.5
+    ld.color = (1.0, 0.66, 0.40)
     ld.angle = math.radians(0.55)
     sun = bpy.data.objects.new('sun', ld)
     sun.rotation_mode = 'QUATERNION'
@@ -1089,11 +1094,13 @@ def materials():
     M['conductor'] = mat_simple('conductor', lin(150, 150, 148), 0.35, metal=0.9, amt=0.05, nscale=0.2)
     M['conductor_fade'] = M['galv_fade']
     M['wall'] = mat_wall()
+    M['wall2'] = mat_wall('dc_wall2', (176, 158, 130), (150, 132, 108))
+    M['wall3'] = mat_wall('dc_wall3', (118, 122, 128), (98, 100, 104))
     M['genset'] = mat_simple('genset', lin(200, 196, 186), 0.5, nscale=0.1, periodic=False)
     M['office_glass'] = mat_office_glass()
     M['led_cyan'] = mat_emit('led_cyan', CYAN, 40.0)
     M['led_amber'] = mat_emit('led_amber', AMBER, 30.0)
-    M['wallpack'] = mat_emit('wallpack', WARMW, 400.0)
+    M['wallpack'] = mat_emit('wallpack', WARMW, 900.0)
     M['canopy'] = mat_emit('canopy', AZURE, 30.0)
     M['obstruction'] = mat_emit('obstruction', AMBER, 900.0)
     return M
@@ -1143,7 +1150,7 @@ def post(path, frame, hz, tpath=None):
         hrow = (a * xx + b)
         band = (yy < hrow - 6 * s) & (yy > hrow - 40 * s) & (~geo)
         hc = np.median(lin_im[band], axis=0) if band.sum() > 50 else np.array([0.55, 0.55, 0.6], np.float32)
-        hc = hc * np.array([0.98, 0.97, 1.04], np.float32)
+        hc = hc * np.array([1.03, 0.97, 1.02], np.float32)
         lin_im = lin_im * T[..., None] + hc[None, None, :] * (1.0 - T[..., None])
         im = np.clip(lin_im, 0, None) ** (1 / 2.2)
         os.remove(tpath)
@@ -1170,7 +1177,7 @@ def post(path, frame, hz, tpath=None):
     # grade: indigo in the deep shadows, a touch of warmth in the highlights
     lum = (out * np.array([0.2126, 0.7152, 0.0722], np.float32)).sum(-1, keepdims=True)
     sh = np.clip(1.0 - lum / 0.35, 0, 1) ** 2
-    out += sh * np.array([0.010, 0.004, 0.026], np.float32)
+    out += sh * np.array([0.013, 0.003, 0.022], np.float32)
     hi = np.clip((lum - 0.6) / 0.4, 0, 1)
     out *= 1.0 + hi * np.array([0.015, 0.004, -0.02], np.float32)
     # fine grain
