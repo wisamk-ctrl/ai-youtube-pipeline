@@ -959,13 +959,11 @@ def render_transmittance(scene, M, path):
     vl.material_override = M['depth']
     scene.world = blackw
     c.samples = 3; c.use_denoising = False; c.use_adaptive_sampling = False; r.use_motion_blur = False
-    r.resolution_percentage = 50
     vs.view_transform = 'Standard'; vs.look = 'None'
     r.image_settings.color_mode = 'BW'; r.image_settings.color_depth = '16'
     r.filepath = path
     bpy.ops.render.render(write_still=True)
     vl.material_override = None
-    r.resolution_percentage = 100
     (c.samples, c.use_denoising, c.use_adaptive_sampling, r.use_motion_blur, scene.world, vs.view_transform,
      vs.look, r.image_settings.color_depth, r.image_settings.color_mode, r.filepath) = keep
 
