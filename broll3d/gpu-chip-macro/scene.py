@@ -263,7 +263,6 @@ def np_to_image(name, arr):
     img = bpy.data.images.new(name, w, h, alpha=True, float_buffer=True)
     img.colorspace_settings.name = "Non-Color"
     img.pixels.foreach_set(np.ascontiguousarray(arr, dtype=np.float32).ravel())
-    img.pack()
     return img
 
 
@@ -615,6 +614,7 @@ def build_scene(preview):
     m_ring = mat_simple("stiffener_nickel", (0.62, 0.62, 0.60), 0.24, metallic=1.0, brushed=True)
     m_gold = mat_simple("gold_plating", (0.93, 0.68, 0.30), 0.14, metallic=1.0, noise_bump=0.05)
     m_tin = mat_simple("tin_termination", (0.70, 0.70, 0.70), 0.28, metallic=1.0, noise_bump=0.2)
+    m_capgold = mat_simple("gold_termination", (0.90, 0.64, 0.27), 0.22, metallic=1.0, noise_bump=0.2)
     m_cer = mat_simple("mlcc_ceramic", (0.24, 0.17, 0.10), 0.45, noise_bump=0.15)
     m_ferr = mat_simple("inductor_ferrite", (0.025, 0.025, 0.027), 0.55, noise_bump=0.5)
     m_solder = mat_simple("solder", (0.75, 0.75, 0.74), 0.2, metallic=1.0)
@@ -688,7 +688,7 @@ def build_scene(preview):
                 cap_pos.append((x, y, Z_SUB, math.pi / 2))
     bodies, terms = mlcc_list(cap_pos, (0.0010, 0.0005, 0.0005))
     boxes_object("sub_caps_body", bodies, m_cer, bevel=0.00005)
-    boxes_object("sub_caps_term", terms, m_tin, bevel=0.00006)
+    boxes_object("sub_caps_term", terms, m_capgold, bevel=0.00006)
     # gold pads under every cap (visible as a rim) and the empty footprints
     for (x, y, z, rz) in cap_pos:
         R = Matrix.Rotation(rz, 3, "Z")
@@ -845,15 +845,15 @@ def setup_render(scn, args):
     c.device = "CPU"
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.02
-    c.adaptive_min_samples = 0
+    c.adaptive_threshold = 0.04
+    c.adaptive_min_samples = 8
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     c.denoising_prefilter = "ACCURATE"
-    c.max_bounces = 6
-    c.diffuse_bounces = 2
-    c.glossy_bounces = 3
+    c.max_bounces = 4
+    c.diffuse_bounces = 1
+    c.glossy_bounces = 2
     c.transmission_bounces = 2
     c.transparent_max_bounces = 4
     c.volume_bounces = 0
