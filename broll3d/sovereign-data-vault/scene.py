@@ -213,7 +213,7 @@ def concrete(name, base="#8b8880", floor=False):
     camera_only_detail(m, base, 0.35 if floor else 0.8)
     return m
 
-def painted_steel(name, col, rough=(0.38, 0.62), scale=6.0, scratches=True):
+def painted_steel(name, col, rough=(0.38, 0.62), scale=6.0, scratches=True, grime=False):
     """painted steel: roughness smudges, fine orange peel, light scratches that show bare metal"""
     m = mat(name, col, 0.5, 0.0); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
     tc = nb.N.new("ShaderNodeTexCoord"); o = tc.outputs["Object"]
@@ -228,6 +228,16 @@ def painted_steel(name, col, rough=(0.38, 0.62), scale=6.0, scratches=True):
         col_out = nb.mixc(sc_, col_out, lin("#9a9a9e"))
         met = nb.math('MULTIPLY', sc_, 0.9); nb.link(met, b.inputs["Metallic"])
         h = nb.math('SUBTRACT', h, nb.math('MULTIPLY', sc_, 0.3))
+    if grime:   # heavy door: dirt kicked up the lower third, run-down streaks, a lighter worn band at hand height
+        sp = nb.sep(o)
+        low = nb.math('MULTIPLY', nb.mr(sp[2], 0.0, 0.9, 1.0, 0.0, True), nb.mr(nb.noise(o, 3.0, 3, 0.6, '3D'), 0.3, 0.7, 0.4, 1.0))
+        run = nb.mr(nb.noise(nb.comb(nb.math('MULTIPLY', sp[0], 14.0), nb.math('MULTIPLY', sp[2], 0.6), 0.0), 1.0, 3, 0.6, '2D'), 0.55, 0.75, 0.0, 0.6)
+        dirt = nb.math('MAXIMUM', low, run)
+        col_out = nb.mixc(nb.math('MULTIPLY', dirt, 0.7), col_out, lin("#2b2620"))
+        hand = nb.math('MULTIPLY', nb.mr(nb.math('ABSOLUTE', nb.math('SUBTRACT', sp[2], 1.25)), 0.1, 0.35, 1.0, 0.0, True),
+                       nb.mr(nb.math('ABSOLUTE', sp[0]), 0.0, 0.5, 1.0, 0.0, True))
+        col_out = nb.mixc(nb.math('MULTIPLY', hand, 0.35), col_out, lin("#6b7078"))
+        nb.link(nb.math('ADD', nb.mr(sm, 0.35, 0.7, rough[0], rough[1]), nb.math('MULTIPLY', dirt, 0.25)), b.inputs["Roughness"])
     nb.link(col_out, b.inputs["Base Color"])
     nb.link(nb.bump(h, 0.25, 0.0008), b.inputs["Normal"])
     camera_only_detail(m, col, sum(rough) / 2)
@@ -390,8 +400,8 @@ CONCRETE_IMG = concrete_tile()
 
 M_WALL = concrete_tex("concrete_wall", "#8d8a83")
 M_FLOOR = concrete("concrete_floor", "#77746e", floor=True)
-M_DOOR = painted_steel("door_paint", "#3b4049", (0.34, 0.6), 4.0)
-M_DOOR2 = painted_steel("door_trim", "#2b2e34", (0.4, 0.65), 5.0)
+M_DOOR = painted_steel("door_paint", "#454a52", (0.34, 0.6), 4.0, grime=True)
+M_DOOR2 = painted_steel("door_trim", "#2b2e34", (0.4, 0.65), 5.0, grime=True)
 M_JAMB = painted_steel("jamb", "#4a4c50", (0.3, 0.55), 8.0)
 M_STEEL = mat("steel", "#a4a7ab", 0.32, 1.0)
 M_DARKSTEEL = painted_steel("darksteel", "#1c1d21", (0.45, 0.7), 8.0, False)
@@ -404,7 +414,7 @@ M_GLASS_DK = mat("glassdk", "#050506", 0.05, 0.0, coat=1.0)
 M_AMBER_LENS = mat("amberlens", "#000000", 0.3, 0.0, "#F59E0B", 30.0)
 M_WARM_LENS = mat("warmlens", "#000000", 0.4, 0.0, None)
 M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = blackbody(3400)
-M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.3
+M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.5
 M_COOL_LENS = mat("coollens", "#000000", 0.4, 0.0, "#c9f4fb", 9.0)
 M_CYAN_LENS = mat("cyanlens", "#000000", 0.4, 0.0, "#6fe2f3", 10.0)
 M_LED_C = mat("ledc", "#000000", 0.4, 0, "#22D3EE", 60); M_LED_B = mat("ledb", "#000000", 0.4, 0, "#3B82F6", 60)
@@ -532,9 +542,15 @@ for side in (-1, 1):
 mb.obj("conduits", [M_GALV], MOD, smooth=True)
 
 # mantrap warm ceiling panel (amber-warm threshold light)
-mb = MB(); mb.box(-0.45, 0.45, 1.5, 3.5, 2.985, 3.0, 0); mb.box(-0.5, 0.5, 1.45, 3.55, 2.995, 3.0, 1)
+mb = MB()
+for xl in (-0.42, 0.42):                       # recessed linear fittings: frame, opal lens set back, cross louvres
+    mb.box(xl - 0.085, xl + 0.085, 1.58, 3.42, 2.988, 2.992, 0)                          # opal lens
+    for side in (-1, 1): mb.box(xl + side * 0.085, xl + side * 0.11, 1.55, 3.45, 2.968, 3.0, 1)
+    for y0 in (1.55, 3.42): mb.box(xl - 0.11, xl + 0.11, y0, y0 + 0.03, 2.968, 3.0, 1)
+    for k in range(12): y = 1.66 + k * 0.15; mb.box(xl - 0.085, xl + 0.085, y, y + 0.006, 2.97, 2.988, 1)
 mb.obj("mantrap_light", [M_WARM_LENS, M_DARKSTEEL], MOD)
-light(MOD, 'AREA', (0, 2.5, 2.98), 70, blackbody(3400), (0.9, 2.0), (0, 0, 0))
+for xl in (-0.42, 0.42):
+    light(MOD, 'AREA', (xl, 2.5, 2.966), 38, blackbody(3400), (0.16, 1.8), (0, 0, 0))
 light(MOD, 'AREA', (0, 2.5, 2.9), 12, lin("#F59E0B"), (1.6, 2.4), (0, 0, 0))
 
 # cage hall: mesh fences, posts, rails; racks; trays; luminaires
