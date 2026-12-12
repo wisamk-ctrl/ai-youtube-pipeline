@@ -149,7 +149,7 @@ But there's another side worth talking about.
 
 If licensing is complicated or unclear, it slows down small companies and only serves the big players.
 
-[Visual: stock signing documents]
+[Visual: title Clear rules for everyone]
 So what matters is that the rules are published and clear to everyone.
 
 And a licence on its own isn't enough. What matters is what it requires, and who checks that it's actually applied.
@@ -172,7 +172,7 @@ It's called Muse, and it doesn't just answer questions.
 [Visual: stock smartphone app]
 It opens a browser, fills in forms and chases up a refund request.
 
-[Visual: stock delivery app on a smartphone]
+[Visual: title It books, it orders, it follows through]
 It books a ride, reorders your groceries, and keeps working even after you close the app.
 
 [Pause]
@@ -344,7 +344,7 @@ at about $1.8 billion.
 [Visual: stock large data centre building exterior with cooling units]
 And according to TRT World, Koç has its eye on the expansion of AI data centres.
 
-[Visual: stock Dubai skyline]
+[Visual: title Why it matters here]
 Why does this matter to us here in the region?
 
 [Pause]
