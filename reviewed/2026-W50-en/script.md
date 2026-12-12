@@ -90,7 +90,7 @@ So what does this mean for us?
 A company hosting data or AI systems in the UAE may end up dealing with a licensed data centre.
 
 [Visual: stock compliance team reviewing paperwork in an office]
-So procurement, data localisation and compliance could get a clear reference point: the licence itself.
+So procurement, data residency and compliance could get a clear reference point: the licence itself.
 
 [Pause]
 
@@ -98,7 +98,7 @@ So procurement, data localisation and compliance could get a clear reference poi
 And for companies in Africa and Europe, if G42's claim holds up, the UAE becomes a hosting option worth taking seriously.
 
 [Visual: stock employee working on a laptop in an office]
-And you, as an employee? The data centre your tools run on could soon hold a UAE licence, and you can ask about it.
+And you, as an employee? If your tools run in a UAE data centre, it could soon be licensed, and you can ask about it.
 
 [Pause]
 
@@ -111,7 +111,7 @@ And that's the thread running through this whole episode: who controls AI in the
 Here's a question worth asking your hosting provider: is the facility licensed under the new law?
 
 [Visual: stock data centre security door access control]
-And what does the licence require on data localisation and incident reporting?
+And what does the licence require on data residency and incident reporting?
 
 We'll be watching what rules the authority puts out.
 
@@ -162,7 +162,7 @@ And a licence on its own isn't enough. What matters is what it requires, and who
 Now, on to agents.
 
 [Visual: source 10ab170808]
-According to The National, Meta has launched its AI agent in the UAE and the rest of the Gulf.
+Meta says it has launched its AI agent in the UAE and the rest of the Gulf, and The National covered the UAE launch.
 
 [Visual: source 7811feace0]
 It's called Muse, and it doesn't just answer questions.
@@ -192,11 +192,13 @@ Launch partners in the UAE include Careem and Noon.
 
 Also LuLu and Carrefour, among others.
 
+With some partners you link your account; with others, Muse works through their website itself, according to The National.
+
 [Visual: source 2e23d440f5]
 And a few days before that, Muse launched in the European Union.
 
 [Visual: source 6be8f84bf0]
-According to Webrazzi, the Turkish tech site, it's free for most use, with optional subscriptions.
+According to Webrazzi, the Turkish tech site, it's free in the EU for most use, with optional subscriptions.
 
 [Pause]
 
@@ -206,7 +208,7 @@ And here's the regional angle: one day before Muse launched, Careem unveiled its
 It's called AskCareem, and it's still in beta.
 
 [Visual: title AskCareem · Dubai and Amman]
-It's available to Careem Plus subscribers in Dubai, and here in Amman, and it supports
+It's available to Careem Plus subscribers in Dubai and Amman, and it supports
 
 [Pause]
 
@@ -247,6 +249,8 @@ Security teams may start seeing agents filling in forms on their websites.
 [Visual: stock hand holding a smartphone close-up]
 And for you as a user: the agent may be the one placing the order for you.
 
+And since users can also connect email, calendar and Instagram, according to The National, the agent sees more than your orders.
+
 [Visual: title The approval screen and the activity log]
 So the approval screen and the activity log are now your oversight tools.
 
@@ -284,13 +288,13 @@ And a few days earlier, AP wrote that NVIDIA would face more scrutiny after a to
 [Pause]
 
 [Visual: stock semiconductor chips moving on an automated production line]
-According to NVIDIA's published remarks, it wants to lease its systems to cloud providers outside the US instead of selling them, and keep ownership itself.
+According to Huang's prepared remarks, NVIDIA wants to lease its systems to cloud providers outside the US instead of selling them, and keep ownership itself.
 
-And who exactly will the change apply to, and from when? That's what we still need to see.
+And who exactly will the change apply to, and from when? That's not clear yet.
 
 [Pause]
 
-That's the news. Here's the read.
+Those are the facts. Here's the read.
 
 [Visual: stock computer chip]
 If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're sold outside the US reaches you.
@@ -303,6 +307,8 @@ What could change?
 
 [Visual: stock logistics warehouse with shipping containers]
 Possibly more scrutiny of who the end user is, and maybe changes to purchasing channels and timelines.
+
+So a Gulf cloud provider might end up renting NVIDIA's newest systems rather than owning them.
 
 [Visual: stock cargo port]
 So teams planning AI projects may find delivery timelines less predictable.
@@ -352,11 +358,13 @@ Why does this matter to us here in the region?
 [Visual: title Cooling and the Gulf heat]
 Cooling is a big challenge for any data centre, especially with Gulf summer heat.
 
+These are the same buildings the UAE now licenses: the AI race isn't only chips, it's cooling too.
+
 [Visual: stock Istanbul skyline]
 And a group from our region is buying a company in that physical layer.
 
-[Visual: title A question for operators]
-The question for operators: will Güntner's products reach projects in the Gulf and Türkiye?
+[Visual: title What to watch]
+We'll see whether Güntner's products reach projects in the Gulf and Türkiye.
 
 [Pause 2s]
 
@@ -377,6 +385,8 @@ According to NVIDIA, the agent from Perplexity, the AI search engine company, ru
 And there's a version that runs locally on NVIDIA desktop machines, with open models from NVIDIA.
 
 NVIDIA says that way the data stays fully private.
+
+And according to NVIDIA, users can let the local agent hand a task to cloud models when it needs wider research.
 
 [Pause]
 
@@ -399,8 +409,8 @@ Local agents are being pitched as a way to keep control over your data.
 
 But control over data isn't the same as independence in supply.
 
-[Visual: title A question for your agent provider]
-The question for any agent provider: what runs locally, what goes to the cloud, and who decides?
+[Visual: title A question for you]
+And you: do you know what your agents run locally, what they send to the cloud, and who decides?
 
 [Pause 2s]
 
@@ -431,10 +441,12 @@ And they stressed that this isn't an immediate threat to people.
 [Pause]
 
 [Visual: title Joint statement: NSA and CISA]
-A few days earlier, the US National Security Agency, the NSA, together with the US cybersecurity agency, CISA, put out a joint statement.
+Before the companies spoke, the US National Security Agency, the NSA, together with the US cybersecurity agency, CISA, put out a joint statement.
 
 [Visual: stock quantum computing processor close-up]
 The statement called for an immediate move to encryption that can stand up to quantum computers.
+
+The agencies said AI companies had disclosed findings that, on top of the quantum risk, threaten systems protecting sensitive information.
 
 [Pause]
 
@@ -512,7 +524,7 @@ And it rejects anything outside the rules, with a clear reason.
 [Visual: stock language model neural network animation]
 It includes a catalogue of Emirati models, like Jais.
 
-And according to Middle East AI News, there's no price or launch date yet.
+According to Middle East AI News, it was built with Microsoft for governments and regulated sectors, and there's no price or launch date yet.
 
 [Visual: stock fiber optic]
 Why does it matter? Because it turns the question "where does the model run?" into a rule inside the system itself.
