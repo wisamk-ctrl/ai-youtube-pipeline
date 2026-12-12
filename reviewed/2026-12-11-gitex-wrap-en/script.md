@@ -200,7 +200,16 @@ Why it matters: the Gulf is building the infrastructure Marcus describes, so the
 [Face]
 Before we wrap up, a short personal view.
 
-What stood out to me this week was not a single product. It was the shift from showing AI to running it: in government services, in a property company's daily work, in data centres. And the loudest debate was about who sets the rules. The big promises have dates now, March 2027 and the end of 2027, and that is the part worth watching in 2027.
+What stood out to me this week was not a single product.
+
+[Visual: photo Local:gitex2026_govhall.jpg]
+It was the shift from showing AI to running it: in government services, in a property company's daily work, in data centres.
+
+[Visual: title Who sets the rules?]
+And the loudest debate was about who sets the rules.
+
+[Visual: number 2027 | March and year end: the dates worth watching]
+The big promises have dates now, March 2027 and the end of 2027, and that is the part worth watching in 2027.
 
 [Pause]
 
