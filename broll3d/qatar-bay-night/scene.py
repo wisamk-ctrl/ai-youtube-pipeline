@@ -20,6 +20,8 @@ import numpy as np
 import bpy
 
 FPS = 30
+import time as _time
+T_START = _time.time()
 NF = 300
 TAU = 2.0 * math.pi
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -384,7 +386,7 @@ def mat_hull_wood():
     seam_h = t.math('MULTIPLY', ss_node(t, 0.0, 0.06, sfr), ss_node(t, 1.0, 0.94, sfr))
     seam_b = t.math('MULTIPLY', ss_node(t, 0.0, 0.004, segfr), ss_node(t, 1.0, 0.996, segfr))
     seam = t.math('MULTIPLY', seam_h, seam_b)           # 1 on plank face, 0 in seams
-    grain = t.noise(t.n('ShaderNodeMapping', Scale=(0.35, 22.0, 22.0)).outputs[0], 3.0, 6.0, 0.6)
+    grain = t.noise(t.n('ShaderNodeMapping', Scale=(0.35, 22.0, 22.0)).outputs[0], 3.0, 3.0, 0.6)
     t.l(p, grain.node.inputs['Vector'].links[0].from_node.inputs['Vector']) if False else None
     mp = grain.node.inputs['Vector'].links[0].from_node
     t.l(p, mp.inputs['Vector'])
@@ -392,8 +394,8 @@ def mat_hull_wood():
     teak2 = lin(122, 78, 44)
     wood = t.mix(t.math('ADD', t.math('MULTIPLY', pv, 0.7), t.math('MULTIPLY', grain, 0.5)), teak, teak2)
     # weathering: salt-greyed patches and darker oil streaks running down
-    big = t.noise(p, 0.9, 4.0, 0.6)
-    streak = t.noise(t.n('ShaderNodeMapping', Scale=(9.0, 9.0, 0.35)).outputs[0], 2.0, 4.0, 0.6)
+    big = t.noise(p, 0.9, 3.0, 0.6)
+    streak = t.noise(t.n('ShaderNodeMapping', Scale=(9.0, 9.0, 0.35)).outputs[0], 2.0, 2.0, 0.6)
     t.l(p, streak.node.inputs['Vector'].links[0].from_node.inputs['Vector'])
     wood = t.mix(t.math('MULTIPLY', ss_node(t, 0.55, 0.75, big), 0.45), wood, lin(120, 108, 92))
     wood = t.mix(t.math('MULTIPLY', ss_node(t, 0.5, 0.8, streak), 0.5), wood, lin(52, 32, 20))
@@ -404,8 +406,13 @@ def mat_hull_wood():
     chunam = t.mix(t.math('MULTIPLY', big, 0.6), lin(196, 188, 170), lin(150, 140, 120))
     stain = ss_node(t, 0.10, -0.05, pz)
     chunam = t.mix(t.math('MULTIPLY', stain, 0.85), chunam, lin(58, 52, 38))
+    grime = t.math('MULTIPLY', ss_node(t, 0.55, 0.05, pz), t.math('ADD', 0.45, t.math('MULTIPLY', big, 0.5)))
+    wood = t.mix(grime, wood, lin(40, 30, 20))
+    wet = ss_node(t, 0.16, 0.02, pz)
+    wood = t.mix(t.math('MULTIPLY', wet, 0.7), wood, lin(26, 18, 12))
     col = t.mix(below, wood, chunam)
     rough = t.mixf(below, t.math('ADD', 0.38, t.math('MULTIPLY', big, 0.25)), 0.8)
+    rough = t.mixf(wet, rough, 0.12)
     rough = t.math('ADD', rough, t.math('MULTIPLY', t.math('SUBTRACT', 1.0, seam), 0.3))
     h = t.math('ADD', t.math('MULTIPLY', seam, 0.004), t.math('MULTIPLY', grain, 0.0008))
     nrm = t.bump(h, 1.0, 1.0)
@@ -473,7 +480,7 @@ def mat_water():
     T = Tn.outputs[0]
     rng = np.random.default_rng(7)
     wind = math.radians(105.0)
-    h = None
+    sx = sy = None
     nw = 12
     for i in range(nw):
         lam = 0.25 * (10.0 / 0.25) ** (i / (nw - 1))
@@ -484,20 +491,22 @@ def mat_water():
         wf = TAU * ncyc / NF
         steep = 0.06 if lam < 3.0 else 0.042
         amp = steep / k
-        kv = (k * math.cos(ang), k * math.sin(ang), 0.0)
-        d = t.vmath('DOT_PRODUCT', P, kv)
+        kx, ky = k * math.cos(ang), k * math.sin(ang)
+        d = t.vmath('DOT_PRODUCT', P, (kx, ky, 0.0))
         arg = t.math('MULTIPLY_ADD', T, -wf, d)
-        arg = t.math('ADD', arg, float(rng.uniform(0, TAU)))
-        s = t.math('MULTIPLY', t.math('SINE', arg), amp)
-        h = s if h is None else t.math('ADD', h, s)
+        c = t.math('COSINE', t.math('ADD', arg, float(rng.uniform(0, TAU))))
+        # analytic slope of a*sin(k.p - wt): a*k*cos(...) -- no 3x re-evaluation as with a Bump node
+        ax = t.math('MULTIPLY', c, amp * kx); ay = t.math('MULTIPLY', c, amp * ky)
+        sx = ax if sx is None else t.math('ADD', sx, ax)
+        sy = ay if sy is None else t.math('ADD', sy, ay)
+    n0 = t.vmath('NORMALIZE', t.comb(t.math('MULTIPLY', sx, -1.0), t.math('MULTIPLY', sy, -1.0), 1.0))
     # circling capillary detail: offset along a closed circle once per loop
     cs = t.math('COSINE', t.math('MULTIPLY', T, TAU / NF))
     sn = t.math('SINE', t.math('MULTIPLY', T, TAU / NF))
     off = t.comb(t.math('MULTIPLY', cs, 0.9), t.math('MULTIPLY', sn, 0.9), 0.0)
     pz0 = t.vmath('MULTIPLY', P, (1.0, 1.0, 0.0))
-    cap = t.noise(t.vmath('ADD', pz0, off), 2.2, 3.0, 0.5)
-    h = t.math('ADD', h, t.math('MULTIPLY', t.math('SUBTRACT', cap, 0.5), 0.012))
-    nrm = t.bump(h, 1.0, 1.0)
+    cap = t.noise(t.vmath('ADD', pz0, off), 2.2, 2.0, 0.5)
+    nrm = t.bump(t.math('MULTIPLY', cap, 0.012), 1.0, 1.0, normal=n0)
     # wind patches: slightly rougher / calmer areas far out
     patch = t.noise(t.vmath('MULTIPLY', P, (0.004, 0.006, 0.0)), 1.0, 3.0)
     rough = t.math('ADD', 0.025, t.math('MULTIPLY', ss_node(t, 0.4, 0.7, patch), 0.05))
@@ -1349,7 +1358,7 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 5
     c.use_animated_seed = True
-    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1
+    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
@@ -1450,6 +1459,7 @@ def main():
     build_camera(scene)
 
     import time
+    print(f'scene built in {time.time() - T_START:.1f}s', flush=True)
     for f in range(args.start, args.end + 1):
         t0 = time.time()
         scene.frame_set(f)
