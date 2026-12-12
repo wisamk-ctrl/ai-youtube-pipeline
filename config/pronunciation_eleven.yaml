@@ -68,3 +68,6 @@ George Osborne: جورج أوزبورن
 موديلاتهم: models تبعهم
 # The model Jais was heard as "Jace": the Arabic form, marked.
 جيس: جَيْس
+# Founder 2026-12-13 (W50 draft): the telecom company du was unclear; the voice read the script's Latin gloss «du».
+# Said "doo": the vowel-marked Arabic wins over the gloss (this file wins over the script's braces).
+دو: دُو

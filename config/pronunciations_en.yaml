@@ -88,3 +88,4 @@
 # (config/pronunciation.yaml: "ke-sh-ek" with a clear sh, written "Kishshek") and asked for the same choice here.
 # A plain respelling, not IPA: the IPA spelling of 29 November came out wrong and was removed.
 "Kishek": "Kishshek"
+"du": "/duː/"   # founder 2026-12-13 (W50 draft): the UAE telecom company du, said "doo"; it was unclear
