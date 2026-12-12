@@ -189,12 +189,10 @@ def mat_sand():
     c = t.mixc(t.maprange(n1.outputs[0], 0.35, 0.65, 0, 1), lin("#8f8469"), lin("#a89c80"))
     c = t.mixc(t.maprange(n2.outputs[0], 0.4, 0.7, 0, 0.35), c, lin("#b5ab93"))
     c = t.mixc(t.math('MULTIPLY', tr, 0.55, clamp=True), c, lin("#6f6552"))
-    vo = t.voronoi(v, w, 190.0)
-    grit = t.maprange(vo.outputs["Distance"], 0.16, 0.06, 0, 1)
-    gmask = t.maprange(t.noise(v, w, 3.0).outputs[0], 0.5, 0.62, 0, 1)
-    c = t.mixc(t.math('MULTIPLY', grit, gmask), c, lin("#cfc8b8"))
-    t.link(c, b.inputs["Base Color"])
     fine = t.noise(v, w, 380.0, 2, 0.5)
+    grit = t.maprange(fine.outputs[0], 0.62, 0.72, 0, 1)
+    c = t.mixc(t.math('MULTIPLY', grit, 0.5), c, lin("#cfc8b8"))
+    t.link(c, b.inputs["Base Color"])
     hh = t.math('ADD', t.math('MULTIPLY', fine.outputs[0], 1.0), t.math('MULTIPLY', grit, 0.6))
     t.link(t.bump(hh, 0.35, 0.0015), b.inputs["Normal"])
     t.link(t.maprange(n1.outputs[0], 0.3, 0.7, 0.86, 0.97), b.inputs["Roughness"])
@@ -281,7 +279,7 @@ def mat_rock():
     c = t.mixc(alg, c, lin("#6a6340"))
     dust = t.math('MULTIPLY', t.maprange(nsp.outputs[2], 0.55, 0.95, 0, 0.75), t.maprange(n.outputs[0], 0.3, 0.6, 0.4, 1))
     c = t.mixc(dust, c, lin("#a39678")); t.link(c, b.inputs["Base Color"])
-    t.link(t.bump(n.outputs[0], 0.7, 0.004), b.inputs["Normal"])
+    t.link(t.bump(t.math('ADD', n.outputs[0], t.math('MULTIPLY', t.noise(v, w, 45.0, 3, 0.6).outputs[0], 0.5)), 0.8, 0.003), b.inputs["Normal"])
     return m
 
 def mat_coral():
@@ -492,8 +490,9 @@ def build_rubble():
     Vb, Fb = ICO2
     for k in range(80):                                        # rocks
         x, y = pos(); s = 0.012 + 0.05 * rg.random() ** 2.4
-        k_ = rg.normal(0, 1, (5, 3)) * 2.2; a_ = rg.uniform(0.06, 0.16, 5); p_ = rg.uniform(0, 6.28, 5)
+        k_ = rg.normal(0, 1, (9, 3)) * np.array([1.8] * 4 + [4.5] * 5)[:, None]; a_ = np.concatenate([rg.uniform(0.08, 0.18, 4), rg.uniform(0.02, 0.05, 5)]); p_ = rg.uniform(0, 6.28, 9)
         disp = 1 + (a_[None] * np.sin(Vb @ k_.T + p_[None])).sum(1)
+        cutn = rg.normal(0, 1, 3); cutn /= np.linalg.norm(cutn); disp = np.minimum(disp, (0.55 + 0.3 * rg.random()) / np.maximum(Vb @ cutn, 1e-3))
         V0 = Vb * disp[:, None]
         put(V0, Fb, np.array([s * rg.uniform(0.9, 1.4), s * rg.uniform(0.8, 1.2), s * rg.uniform(0.65, 0.95)]), x, y,
             s * 0.18, rotm(rg.uniform(0, 6.28), rg.normal(0, 0.15), rg.normal(0, 0.15)), 0)
@@ -626,7 +625,17 @@ up = t.maprange(sp.outputs[2], -0.1, 0.9, 0, 1)
 ramp = t.n("ShaderNodeValToRGB"); t.link(up, ramp.inputs[0])
 ramp.color_ramp.elements[0].color = lin("#151236"); ramp.color_ramp.elements[1].color = lin("#3f9fb5")
 e = ramp.color_ramp.elements.new(0.35); e.color = lin("#2a2c7a")
-bg = t.N["Background"]; t.link(ramp.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.55
+bg = t.N["Background"]; t.link(ramp.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.0
+blockers = bpy.data.collections.new("blockers")
+for ob in list(COL.objects):
+    if ob.name != "caustic" and ob.type == 'MESH': blockers.objects.link(ob)
+sky = bpy.data.lights.new("sky", 'SUN'); sky.energy = 1.1; sky.angle = math.radians(150); sky.color = (0.42, 0.55, 0.95)
+sko = bpy.data.objects.new("sky", sky); COL.objects.link(sko); sko.rotation_euler = (math.radians(-8), 0, 0)
+try:
+    sko.light_linking.blocker_collection = blockers
+except Exception as ex:
+    print("shadow linking unavailable:", ex)
+
 
 # ============================================================ camera: 32 mm, f/3.2, tracking one period per loop
 cam = bpy.data.cameras.new("cam"); cam.lens = 28; cam.sensor_width = 36; cam.clip_start = 0.05; cam.clip_end = 80
@@ -644,7 +653,7 @@ drv(cam.dof, "focus_distance", "2.35 + 1.05 * cos(2 * pi * %s)" % T_)
 # ============================================================ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
