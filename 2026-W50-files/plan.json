@@ -1,0 +1,140 @@
+{
+  "episode_title_ar": "الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة",
+  "cold_open_hook_en": "Three moves in one week settle who controls AI in the region. First, a new UAE law renames the telecom regulator TDRA and extends its mandate to licensing data centres, as G42 says UAE capacity could serve nearly half of Africa and over half of Europe. Second, Meta's Muse agent goes live in the UAE with Careem, Noon and LuLu, able to book, order and chase refunds for you. Third, Jensen Huang tells US lawmakers Nvidia will overhaul how it sells chips outside the US. The rules are being written now; here is what they mean for you.",
+  "segments": [
+    {
+      "track": "models",
+      "item_ids": [
+        "b0b7a92294",
+        "e350f29851",
+        "4b4c608ce5",
+        "dcf77b4262",
+        "40011ce71d"
+      ],
+      "headline_en": "UAE puts data centres under a licensing regime as G42 pitches capacity for Africa and Europe",
+      "angle": "Lead with what is new: Gulf News and Khaleej Times report a new UAE law that renames the telecom regulator TDRA and extends its mandate to licensing data centres. The same week, WAM carries G42's claim that UAE data centres can serve nearly half of Africa and over half of Europe; du unveils a 'du Data Centres' sub-brand at GITEX (Zawya); Semafor reports G42 hit a milestone in the UAE-US AI campus buildout. Attribute the capacity figure to G42; it is a company claim. Title card «شو يعني؟», spoken line: 'That is the news; now what it means.' Reading: the UAE is pairing a capacity build-out with a regulator that licenses the buildings themselves, so where AI runs becomes a licensed, regulated question. Thesis line: infrastructure and control are being settled here. End-user line: the cloud your company's tools run on may soon carry a UAE licence you can ask about.",
+      "enterprise_impact": "Enterprises hosting AI or data in UAE facilities will deal with a licensed operator under a renamed regulator; procurement, data-residency and compliance checks will need to reference that licence. For North African and European clients, the G42 pitch makes UAE hosting a sourcing option to weigh.",
+      "broll_ideas": [
+        "Map graphic: UAE with arcs to Africa and Europe, captioned 'G42 claim: nearly half of Africa, over half of Europe'",
+        "Title card: old TDRA name crossed to 'new name under new law' with 'mandate: data centre licensing'",
+        "GITEX floor footage with du Data Centres branding"
+      ],
+      "approx_seconds": 150,
+      "story_id": "s83b9",
+      "watch_next": "Ask your hosting provider: is your facility licensed under the new law, and what does the licence require on data residency and incident reporting? Watch for the implementing rules from the renamed regulator."
+    },
+    {
+      "track": "agents",
+      "item_ids": [
+        "10ab170808",
+        "7811feace0",
+        "2e23d440f5",
+        "2359c38cff",
+        "6be8f84bf0"
+      ],
+      "headline_en": "Meta's Muse agent goes live in the UAE with Careem, Noon and LuLu as launch partners",
+      "angle": "Fact (The National): Meta launched Muse, a personal agent powered by Muse Spark, the first model from Meta Superintelligence Labs, in the UAE. It can open a browser, fill forms, chase a refund, book a ride or reorder groceries, keep working after the app closes, and asks approval before emails or purchases. Each Muse runs on its own cloud virtual computer and has no visibility of passwords or payment details. UAE partners include Bayut, Careem, Carrefour, Dubizzle, Landmark Group, LuLu, myAster and Noon. It follows the EU launch on 7 December, free for most use with optional subscriptions (Bloomberg, Webrazzi), and Muse arriving in Messenger as Google launches agent 'minis' (TechCrunch). Regional actor: a day earlier Careem unveiled its own agent, AskCareem, in beta for Careem Plus members in Dubai and Amman, 25 languages, confirming bookings and payments only after the customer does. «شو يعني؟» line, then: regional brands face a buy/build/partner choice: be a connector inside Meta's agent, build your own like Careem, or both, as Careem does. End-user line: your agent may soon be the one placing the order, so approvals and the activity log become your checks.",
+      "enterprise_impact": "Retailers, marketplaces and service apps in the region must decide whether customers reach them through their own app or through a third-party agent, which changes who owns the customer interaction and the data flow. Security teams should expect agent traffic filling forms on their sites.",
+      "broll_ideas": [
+        "Split screen: Muse on phone vs AskCareem in Careem app",
+        "Logo wall of UAE launch partners named by The National",
+        "Flow graphic: user goal → plan → approval prompt → purchase"
+      ],
+      "approx_seconds": 140,
+      "story_id": "s3067",
+      "watch_next": "For a brand team: what data does a Muse connector share with Meta, and can you see and audit agent-initiated orders? For Careem-style builders: how do you keep customers when the same task is available inside Meta's agent?"
+    },
+    {
+      "track": "chips",
+      "item_ids": [
+        "0cd6a6f0c6",
+        "6f1783f7df",
+        "6067b43bec",
+        "0714df1224",
+        "3568053c67"
+      ],
+      "headline_en": "Huang tells lawmakers Nvidia will overhaul chip sales outside the US to prevent smuggling",
+      "angle": "New since earlier export-control coverage: NPR, the BBC and the New York Times report Jensen Huang told US lawmakers Nvidia will overhaul its chip sales model outside the US, a pledge framed around preventing smuggling. CNBC reports lawmakers slammed him after the closed-door hearing; AP says Nvidia faces only more scrutiny after a bruising week in Washington. Keep to what the headlines carry; no details of the new model are in our sources, so say so. «شو يعني؟» line, then: almost every Gulf AI build-out runs on Nvidia, so any change to how Nvidia sells abroad lands directly on regional buyers. Thesis tie-in: while the region settles its own infrastructure rules, the supply rules are being rewritten in Washington.",
+      "enterprise_impact": "GCC and MENA buyers of Nvidia hardware, and of cloud capacity built on it, should expect more checks on who the end user is and possibly changes to purchase channels and timelines. Supply plans for AI projects need slack.",
+      "broll_ideas": [
+        "Capitol Hill exterior and hearing room footage",
+        "Headline collage: NPR, BBC, NYT, CNBC",
+        "Graphic: chip box moving from US through a checkpoint to 'outside the US'"
+      ],
+      "approx_seconds": 130,
+      "story_id": "sb175",
+      "watch_next": "Ask your Nvidia reseller or cloud provider: what will the overhauled sales model require from buyers in the region, and does it change delivery timelines? Watch for Nvidia publishing the details."
+    },
+    {
+      "track": "other",
+      "item_ids": [
+        "4f2dcd648c",
+        "f352a797e1"
+      ],
+      "headline_en": "Türkiye's Koç buys Germany's Güntner for about $1.8bn to bet on data centre cooling",
+      "angle": "Fact: Bloomberg reports Koç will acquire Güntner in a $1.8 billion data centre cooling bet; TRT World puts it at $1.83bn, with an eye on AI data centre expansion. Why it matters here: a Turkish group is buying into the physical layer AI depends on, cooling, which is a hard constraint for data centres in hot climates like the Gulf.",
+      "enterprise_impact": "Cooling is one of the components behind data centre capacity; a regional conglomerate owning a cooling maker adds a supplier with ties to the region as the build-out continues.",
+      "broll_ideas": [
+        "Data centre cooling units footage",
+        "Deal card: Koç → Güntner, $1.83bn (TRT World)"
+      ],
+      "approx_seconds": 40,
+      "story_id": "sddb2",
+      "watch_next": "For data centre operators: will Güntner's offering reach Gulf and Turkish projects under Koç ownership?"
+    },
+    {
+      "track": "agents",
+      "item_ids": [
+        "f86062a39c",
+        "bfacd0bb12",
+        "3b89c653f0"
+      ],
+      "headline_en": "Perplexity's agent runs locally on Nvidia hardware, as etisalat says sovereign AI means control",
+      "angle": "Vendor claim, flagged as such: Nvidia's own blog says Perplexity Computer runs on Nvidia GPUs in the cloud and, through Portable Computer, locally on DGX Spark and RTX machines with Nemotron models, keeping data private for sensitive work. Independent context: Tech Times reports etisalat at GITEX saying sovereign AI means control while its AI factory runs on US Nvidia chips; Bloomberg describes Huang turning Nvidia into the world's gatekeeper of AI computing. Why it matters: on-premises agents are being pitched as the answer to data control, yet the hardware still comes from one supplier.",
+      "enterprise_impact": "Regulated firms can consider local agent deployments for sensitive data, but control of data is not the same as independence of supply.",
+      "broll_ideas": [
+        "Desktop AI machine B-roll with 'vendor claim' label",
+        "Quote card: etisalat 'sovereign AI means control' (Tech Times)"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s5f50",
+      "watch_next": "Ask an agent vendor: what runs locally, what escalates to the cloud, and who decides?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "754c6dfe62",
+        "7f8934d3c9",
+        "b9dbf73b50",
+        "b730381a51",
+        "b6b91bf5b0"
+      ],
+      "headline_en": "Anthropic bars Claude from work on breaking encryption after AI-found cryptography weaknesses",
+      "angle": "Fact (CNBC, BBC, Reuters, AP, Guardian): Anthropic expanded cyber safeguards on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 to stop them advancing methods to break widely used cryptography. It follows a joint Anthropic-OpenAI statement that their models found weaknesses in some cryptography protecting the internet, which they said is not an immediate public threat, and an NSA-CISA statement urging immediate transition to post-quantum cryptography. Users can still fix outdated cipher suites. Why it matters here: banks and governments in the region rely on the same encryption, and the migration advice applies to them too.",
+      "enterprise_impact": "Security teams should treat post-quantum migration as a current task, not a future one.",
+      "broll_ideas": [
+        "Padlock and code graphic with 'post-quantum' label",
+        "Quote card: McCandlish 'safeguards need to keep pace'"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s0e07",
+      "watch_next": "Ask your CISO: do we have an inventory of where we use cryptography and a post-quantum migration plan?"
+    }
+  ],
+  "quick_fire_item_ids": [
+    "0ba471c408",
+    "06bf258487",
+    "8189883b80",
+    "67f3756fdb",
+    "91802f81ba",
+    "b37fba4de8",
+    "7ef76d3ae6",
+    "84f31eff9f",
+    "8e48abad10",
+    "9dbdef9fdd",
+    "99d015937e",
+    "83881de9a2",
+    "c796081c0c"
+  ],
+  "thumbnail_text_ar": "نصف أفريقيا ونصف أوروبا"
+}

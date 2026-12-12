@@ -1,0 +1,1641 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 0.0,
+  "end": 4.73,
+  "seconds": 4.73,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation"
+  ],
+  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "line": "قانون جديد بالإمارات بيحطّ الداتا سنترات تحت ترخيص رسمي"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "glowing digital globe with luminous arcs linking the Gulf to Africa and Europe, slow rotation",
+  "start": 4.73,
+  "end": 12.57,
+  "seconds": 7.84,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "843a24e89e8c21074981f42f.mp4",
+  "line": "وبنفس الأسبوع، جي فورتي تو (G42) بتقول إنّه داتا سنترات الإمارات بتقدر تخدم قرابة نص أفريقيا"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "long data centre corridor with server racks, blue light",
+  "start": 12.57,
+  "end": 17.09,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "shot_002_stock.mp4",
+  "line": "طيب، مين رح يرخّص المكان اللي بيشتغل عليه الذكاء الاصطناعي تبعك؟"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "مين بيكتب القواعد؟",
+  "start": 17.09,
+  "end": 21.1,
+  "seconds": 4.01,
+  "notes": [],
+  "asset": "db6882537d4d11d07f244b25.mp4",
+  "line": "وبالحلقة: مين عم يكتب قواعد الذكاء الاصطناعي بالمنطقة"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 21.1,
+  "end": 31.91,
+  "seconds": 10.81,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop"
+  ],
+  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "line": "أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي» معكم وسام كِشِّك صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ترخيص الداتا سنترات",
+  "start": 31.91,
+  "end": 34.91,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "0110efb0d6b48aa8c846b1cb.mp4",
+  "line": "خلّينا نبلّش بالخبر الأقرب إلنا"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b0b7a92294",
+  "start": 34.91,
+  "end": 38.1,
+  "seconds": 3.19,
+  "notes": [],
+  "asset": "85c2d1a33c5572286e34c8ba.mp4",
+  "line": "بحسب غلف نيوز (Gulf News)، الإمارات أعلنت قانون جديد هالأسبوع"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "e350f29851",
+  "start": 38.1,
+  "end": 41.1,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "b1a0b4a2a3b4d7ce04839786.mp4",
+  "line": "وخليج تايمز (Khaleej Times) نقلت نفس الخبر"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai skyline at dusk",
+  "start": 41.1,
+  "end": 46.63,
+  "seconds": 5.53,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "3d72f14e2c776cd50101178b.mp4",
+  "line": "القانون بيغيّر اسم هيئة تنظيم الاتصالات، اللي بتنعرف باسم تي دي آر إيه (TDRA)"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of servers inside a data centre hall",
+  "start": 46.63,
+  "end": 54.75,
+  "seconds": 8.12,
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "1c3fcc0a817ad57a26f7be0d.mp4",
+  "line": "والأهم إنّه بيوسّع شغلها لترخيص الداتا سنترات وشو بالضبط رح يطلب الترخيص؟ هاد اللي لسّا بدنا نشوفه"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4b4c608ce5",
+  "start": 54.75,
+  "end": 61.75,
+  "seconds": 7.0,
+  "notes": [],
+  "asset": "c12e87b02c5da7d3a56de8c6.mp4",
+  "line": "وبنفس الأسبوع، نقلت وكالة أنباء الإمارات (WAM) كلام لجي فورتي تو، شركة الذكاء الاصطناعي من أبوظبي"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with glowing network connections animation",
+  "start": 61.75,
+  "end": 69.91,
+  "seconds": 8.16,
+  "notes": [],
+  "asset": "shot_011_stock.mp4",
+  "line": "وفوق نص أفريقيا اللي حكينا عنه، الشركة بتقول إنّه نفس الداتا سنترات بتقدر تخدم كمان أكتر من نص أوروبا"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "dcf77b4262",
+  "start": 69.91,
+  "end": 75.71,
+  "seconds": 5.8,
+  "notes": [],
+  "asset": "712a2d28f324b9ea2bd8f1ae.mp4",
+  "line": "ودو (du)، شركة الاتصالات الإماراتية، أطلقت علامة فرعية خاصة بالداتا سنترات"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "technology exhibition hall with large screens",
+  "start": 75.71,
+  "end": 78.91,
+  "seconds": 3.2,
+  "notes": [],
+  "asset": "shot_013_stock.mp4",
+  "line": "الإعلان كان بمعرض جايتكس (GITEX) للتقنية بدبي"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "40011ce71d",
+  "start": 78.91,
+  "end": 84.27,
+  "seconds": 5.36,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "826bef7b063fb229a1d74950.mp4",
+  "line": "بحسب زاوية (Zawya) وموقع سيمافور (Semafor) بيحكي إنّه جي فورتي"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "40011ce71d",
+  "start": 84.27,
+  "end": 89.63,
+  "seconds": 5.36,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "826bef7b063fb229a1d74950.mp4",
+  "line": "تو وصلت لمحطة مهمة ببناء مجمّع الذكاء الاصطناعي الإماراتي الأمريكي هون بيخلص الخبر"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 89.63,
+  "end": 94.19,
+  "seconds": 4.56,
+  "notes": [],
+  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "line": "هلّأ خلّينا نقرأه الإمارات عم تبني قوة حوسبة كبيرة"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government office staff reviewing documents",
+  "start": 94.19,
+  "end": 98.27,
+  "seconds": 4.08,
+  "notes": [],
+  "asset": "shot_017_stock.mp4",
+  "line": "وبنفس الوقت، عم تحطّ جهة رسمية بترخّص المباني"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "وين بيشتغل الموديل؟",
+  "start": 98.27,
+  "end": 102.97,
+  "seconds": 4.7,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "c7ed80f7d714461add442e1a.mp4",
+  "line": "اللي بتشغّل هاي القوة يعني سؤال «وين بيشتغل الموديل؟» صار إله جهة"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "وين بيشتغل الموديل؟",
+  "start": 102.97,
+  "end": 107.67,
+  "seconds": 4.7,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "c7ed80f7d714461add442e1a.mp4",
+  "line": "بترخّص، مش بس سؤال تقني طيب، شو يعني هاد إلنا؟"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "enterprise servers with blinking lights in a data hall",
+  "start": 107.67,
+  "end": 114.43,
+  "seconds": 6.76,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "2222dc32ff26373943597d8f.mp4",
+  "line": "الشركة اللي بتستضيف بيانات أو أنظمة ذكاء اصطناعي بالإمارات ممكن تتعامل مع داتا سنتر مرخّص"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "compliance team reviewing paperwork in an office",
+  "start": 114.43,
+  "end": 120.79,
+  "seconds": 6.36,
+  "notes": [],
+  "asset": "shot_021_stock.mp4",
+  "line": "فالمشتريات وتوطين البيانات والامتثال ممكن يصير إلهم مرجع واضح: الترخيص نفسه"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "world map with glowing data connections",
+  "start": 120.79,
+  "end": 128.11,
+  "seconds": 7.32,
+  "notes": [],
+  "asset": "shot_022_stock.mp4",
+  "line": "وللشركات بأفريقيا وأوروبا، إذا صحّ كلام جي فورتي تو، الإمارات بتصير خيار استضافة بينحسب حسابه"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employee working on a laptop in an office",
+  "start": 128.11,
+  "end": 135.95,
+  "seconds": 7.84,
+  "notes": [],
+  "asset": "shot_023_stock.mp4",
+  "line": "وإنت كموظف؟ الداتا سنتر اللي بتشتغل عليه أدواتك ممكن قريب يكون إله ترخيص إماراتي، وبتقدر تسأل عنه"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "abstract network nodes animation",
+  "start": 135.95,
+  "end": 143.55,
+  "seconds": 7.6,
+  "notes": [],
+  "asset": "shot_024_stock.mp4",
+  "line": "وهاد خيط الحلقة كلها: مين بيتحكّم بالذكاء الاصطناعي بالمنطقة؟ قواعد هاد السؤال عم تنكتب هلّأ"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سؤال لمزوّد الاستضافة",
+  "start": 143.55,
+  "end": 149.35,
+  "seconds": 5.8,
+  "notes": [],
+  "asset": "10f830cc4c1069b7d3a4b6a2.mp4",
+  "line": "السؤال اللي بيستاهل ينسأل لمزوّد الاستضافة المنشأة مرخّصة حسب القانون الجديد؟"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data centre security door access control",
+  "start": 149.35,
+  "end": 157.03,
+  "seconds": 7.68,
+  "notes": [],
+  "asset": "shot_026_stock.mp4",
+  "line": "وشو بيطلب الترخيص بخصوص توطين البيانات والإبلاغ عن الحوادث؟ ورح نراقب شو رح تطلّع الهيئة من قواعد"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رأي وسام",
+  "start": 157.03,
+  "end": 162.71,
+  "seconds": 5.68,
+  "notes": [],
+  "asset": "29cac799a2b95918f0260fe9.mp4",
+  "line": "الجزء الجاي رأيي الشخصي، مش خبر أنا شايف الترخيص خطوة منطقية"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing circuit board macro",
+  "start": 162.71,
+  "end": 166.11,
+  "seconds": 3.4,
+  "notes": [],
+  "asset": "shot_028_stock.mp4",
+  "line": "اللي بيبني منشأة بتشغّل أنظمة حساسة، بيتحمّل"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers walking through a data centre hall",
+  "start": 166.11,
+  "end": 171.59,
+  "seconds": 5.48,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_029_stock.mp4",
+  "line": "مسؤولية اللي بيصير جوّاها زي ما صاحب المصنع مسؤول عن السلامة فيه، صاحب"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers walking through a data centre hall",
+  "start": 171.59,
+  "end": 177.07,
+  "seconds": 5.48,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "552157a81b031144f0fcca6d.mp4",
+  "line": "الداتا سنتر مسؤول عن اللي بيستضيفه والإشي العملي هون إنّه الترخيص بيعطي الشركات"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "checklist and audit documents on a desk",
+  "start": 177.07,
+  "end": 182.95,
+  "seconds": 5.88,
+  "notes": [],
+  "asset": "shot_031_stock.mp4",
+  "line": "سؤال واضح تسأله، بدل وعود عامة وإذا انبنى التدقيق والسجلات من أول يوم، ممكن"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "audit log code scrolling on a monitor",
+  "start": 182.95,
+  "end": 188.19,
+  "seconds": 5.24,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "a815e0ce261c35cde71f8ea1.mp4",
+  "line": "يصير هاد ميزة للمنطقة، مش عبء بس في وجه تاني بيستاهل نحكيه"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small team working on laptops in a bright office",
+  "start": 188.19,
+  "end": 193.11,
+  "seconds": 4.92,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_033_stock.mp4",
+  "line": "الترخيص إذا كان معقّد أو مش واضح، بيبطّئ الشركات"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small team working on laptops in a bright office",
+  "start": 193.11,
+  "end": 198.03,
+  "seconds": 4.92,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_034_stock.mp4",
+  "line": "الصغيرة وبيخدم الكبار بس فالمهم إنّه تكون القواعد منشورة وواضحة للكل"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "القواعد واضحة للكل",
+  "start": 198.03,
+  "end": 202.89,
+  "seconds": 4.86,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a17692a6fde2ec0b49c3efa6.mp4",
+  "line": "والترخيص لحاله ما بيكفي المهم شو بيطلب، ومين بيراجع إنّه انطبّق"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "القواعد واضحة للكل",
+  "start": 202.89,
+  "end": 207.75,
+  "seconds": 4.86,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a17692a6fde2ec0b49c3efa6.mp4",
+  "line": "هلّأ نروح عالوكلاء بحسب صحيفة ذا ناشونال (The National)، ميتا (Meta)"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "10ab170808",
+  "start": 207.75,
+  "end": 214.23,
+  "seconds": 6.48,
+  "notes": [],
+  "asset": "bc291c4c1a14ca74ae0fef27.mp4",
+  "line": "أطلقت وكيلها الذكي بالإمارات وباقي دول الخليج اسمه ميوز (Muse)، ومش بس بيجاوب على أسئلة"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "7811feace0",
+  "start": 214.23,
+  "end": 218.23,
+  "seconds": 4.0,
+  "notes": [],
+  "asset": "ed3c2f6ec0191d96f5c8fe00.mp4",
+  "line": "بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "web browser automation animation on a screen",
+  "start": 218.23,
+  "end": 221.36,
+  "seconds": 3.13,
+  "notes": [],
+  "asset": "shot_039_stock.mp4",
+  "line": "بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "smartphone showing a ride booking app in a city",
+  "start": 221.36,
+  "end": 227.48,
+  "seconds": 6.12,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "9a5550c6fda059d553304200.mp4",
+  "line": "شغله حتى لو سكّرت التطبيق الوكيل شغّال على موديل ميتا بتوصفه بأول موديل"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "glowing neural network core pulsing with light, slow push-in",
+  "start": 227.48,
+  "end": 232.66,
+  "seconds": 5.18,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_041_generated.mp4",
+  "line": "من مختبرات الذكاء الفائق تبعها وحسب ميتا، بيطلب موافقتك قبل ما يبعت إيميل"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "glowing neural network core pulsing with light, slow push-in",
+  "start": 232.66,
+  "end": 237.84,
+  "seconds": 5.18,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_042_generated.mp4",
+  "line": "أو يشتري إشي وحسب ميتا كمان، كل ميوز بيشتغل على كمبيوتر"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing servers animation",
+  "start": 237.84,
+  "end": 246.12,
+  "seconds": 8.28,
+  "notes": [],
+  "asset": "shot_043_stock.mp4",
+  "line": "افتراضي خاص فيه بالكلاود، وما بيشوف كلمات السر ولا تفاصيل الدفع ومن شركاء الإطلاق بالإمارات كريم (Careem) ونون (Noon)"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "online shopping on a smartphone",
+  "start": 246.12,
+  "end": 252.2,
+  "seconds": 6.08,
+  "notes": [],
+  "asset": "shot_044_stock.mp4",
+  "line": "وكمان لولو (LuLu) وكارفور (Carrefour)، وغيرهم وقبلها بأيام، نزل ميوز بالاتحاد الأوروبي"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2e23d440f5",
+  "start": 252.2,
+  "end": 255.2,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "5ee519f941c6110c6270464e.mp4",
+  "line": "بحسب ويبراتزي (Webrazzi)، الموقع التقني التركي"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6be8f84bf0",
+  "start": 255.2,
+  "end": 258.96,
+  "seconds": 3.76,
+  "notes": [],
+  "asset": "56b76295de4ef61f0a8ba26b.mp4",
+  "line": "هو ببلاش لأغلب الاستخدام، مع اشتراكات اختيارية"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "mobile app on a phone on a city street at day",
+  "start": 258.96,
+  "end": 266.12,
+  "seconds": 7.16,
+  "notes": [
+   "split: long visual",
+   "no stock result; house network animation"
+  ],
+  "asset": "2cc57fcceafee4855957ba6a.mp4",
+  "line": "والإشي الإقليمي هون: قبل إطلاق ميوز بيوم، كريم كشفت عن وكيلها الخاص اسمه آسك كريم (AskCareem)، ولسّا تجريبي"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "mobile app on a phone on a city street at day",
+  "start": 266.12,
+  "end": 273.28,
+  "seconds": 7.16,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «mobile network towers over a city at night, gold signal waves»"
+  ],
+  "asset": "397745ff92d7da7b17bce819.mp4",
+  "line": "متاح للمشتركين بكريم بلس (Careem Plus) بدبي وهون بعمّان، وبيدعم 25 لغة"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand tapping confirm on a smartphone screen",
+  "start": 273.28,
+  "end": 277.9,
+  "seconds": 4.62,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_049_stock.mp4",
+  "line": "وما بيمشّي حجز أو دفع إلا بعد ما الزبون يأكّد هاد الخبر"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand tapping confirm on a smartphone screen",
+  "start": 277.9,
+  "end": 282.52,
+  "seconds": 4.62,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_050_stock.mp4",
+  "line": "هلّأ شو معناه؟ البراندات بالمنطقة قدّامها تلات خيارات"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team planning strategy at a whiteboard",
+  "start": 282.52,
+  "end": 287.5,
+  "seconds": 4.98,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_051_stock.mp4",
+  "line": "تكون جوّا وكيل ميتا، أو تبني وكيلها، أو الاتنين مع بعض، زي كريم"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team planning strategy at a whiteboard",
+  "start": 287.5,
+  "end": 292.48,
+  "seconds": 4.98,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_052_stock.mp4",
+  "line": "مين رح يحسّ بهاد الفرق هون؟ المتاجر والتطبيقات أول ناس"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "retail staff using a tablet in a shop",
+  "start": 292.48,
+  "end": 300.21,
+  "seconds": 7.73,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "287c2b9d2197a8f47d99eeae.mp4",
+  "line": "لأنه السؤال صار: الزبون بيوصلك من تطبيقك، ولا من وكيل شركة تانية؟ وهون بيتغيّر مين بيملك علاقة الزبون، ووين بتمشي البيانات"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customer data flowing between devices animation",
+  "start": 300.21,
+  "end": 304.63,
+  "seconds": 4.42,
+  "notes": [],
+  "asset": "shot_054_stock.mp4",
+  "line": "وهون بيتغيّر مين بيملك علاقة الزبون، ووين بتمشي البيانات وفرق الأمن ممكن تشوف وكلاء عم يعبّوا استمارات على مواقعها"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cyber security shield animation",
+  "start": 304.63,
+  "end": 310.96,
+  "seconds": 6.32,
+  "notes": [],
+  "asset": "shot_055_stock.mp4",
+  "line": "وفرق الأمن ممكن تشوف وكلاء عم يعبّوا استمارات على مواقعها وإلك كمستخدم: ممكن الوكيل هو اللي يحطّ الطلب عنك"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand holding a smartphone close-up",
+  "start": 310.96,
+  "end": 315.48,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "shot_056_stock.mp4",
+  "line": "فشاشة الموافقة وسجلّ النشاط صاروا هم أدوات رقابتك"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شاشة الموافقة وسجلّ النشاط",
+  "start": 315.48,
+  "end": 318.64,
+  "seconds": 3.16,
+  "notes": [],
+  "asset": "c9a87379d9b851587c6c29ef.mp4",
+  "line": "سؤال بيستاهل ينسأل لفريق البراند: شو البيانات"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business meeting in a modern office",
+  "start": 318.64,
+  "end": 324.66,
+  "seconds": 6.02,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_058_stock.mp4",
+  "line": "اللي بيشاركها الربط مع ميتا؟ وبتقدر تشوف وتدقّق الطلبات اللي بيعملها الوكيل؟"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business meeting in a modern office",
+  "start": 324.66,
+  "end": 330.68,
+  "seconds": 6.02,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_059_stock.mp4",
+  "line": "وبعالم الشرائح جنسن هوانغ (Jensen Huang)، الرئيس التنفيذي لإنفيديا (NVIDIA)، حكى قدّام مشرّعين أمريكان"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0cd6a6f0c6",
+  "start": 330.68,
+  "end": 337.15,
+  "seconds": 6.47,
+  "notes": [],
+  "asset": "c4514016bfe62daa96a0aa7d.mp4",
+  "line": "بحسب إن بي آر (NPR) وبي بي سي (BBC)، قال إنّه إنفيديا رح تعيد بناء طريقة بيعها للشرائح برّا أمريكا"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6f1783f7df",
+  "start": 337.15,
+  "end": 341.56,
+  "seconds": 4.41,
+  "notes": [],
+  "asset": "c962ee375e989ee90d5ef6ab.mp4",
+  "line": "ونيويورك تايمز (The New York Times) بتحكي إنّه الوعد هدفه منع التهريب"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | جنسن هوانغ، الرئيس التنفيذي لإنفيديا",
+  "start": 341.56,
+  "end": 345.92,
+  "seconds": 4.36,
+  "notes": [
+   "photo: File:Jensen huang stanford 2026-04-09 033.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_062_photo.mp4",
+  "line": "بعد الجلسة المغلقة، مشرّعين هاجموه، بحسب سي إن بي سي (CNBC)"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "3568053c67",
+  "start": 345.92,
+  "end": 354.12,
+  "seconds": 8.2,
+  "notes": [],
+  "asset": "a18ea7425ddb1a02ad03ee69.mp4",
+  "line": "وقبلها بأيام، أسوشيتد برس (AP) كتبت إنّه إنفيديا رح تواجه تدقيق أكتر، بعد أسبوع صعب لهوانغ بواشنطن"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips moving on an automated production line",
+  "start": 354.12,
+  "end": 362.18,
+  "seconds": 8.06,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_064_stock.mp4",
+  "line": "واللي طلع لهلّأ: إنفيديا بدها تأجّر الأنظمة لمزوّدي الكلاود برّا أمريكا بدل ما تبيعها وتضل هي المالكة"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips moving on an automated production line",
+  "start": 362.18,
+  "end": 370.24,
+  "seconds": 8.06,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_065_stock.mp4",
+  "line": "ومين بالضبط رح ينطبق عليه التغيير، ومن إيمتى؟ هاد اللي لسّا بدنا نشوفه خلص الخبر، وهاي القراءة"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 370.24,
+  "end": 374.84,
+  "seconds": 4.6,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "line": "إذا مشروعك، أو الكلاود اللي بتستأجره، شغّال"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "شو يعني؟",
+  "start": 374.84,
+  "end": 379.44,
+  "seconds": 4.6,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "69dfd598012a00d94cd3f233.mp4",
+  "line": "على شرائح إنفيديا، أي تغيير ببيعها برّا أمريكا بيوصلك شو ممكن يتغيّر؟"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "logistics warehouse with shipping containers",
+  "start": 379.44,
+  "end": 385.88,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "shot_068_stock.mp4",
+  "line": "ممكن تدقيق أكتر على مين المستخدم النهائي، ويمكن تغييرات بقنوات الشراء والمواعيد"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly",
+  "start": 385.88,
+  "end": 391.36,
+  "seconds": 5.48,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_069_generated.mp4",
+  "line": "فخطط التوريد لمشاريع الذكاء الاصطناعي بدها هامش وقت"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly",
+  "start": 391.36,
+  "end": 396.84,
+  "seconds": 5.48,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house network animation"
+  ],
+  "asset": "2ed4ffc898fd26dacfa95b4d.mp4",
+  "line": "وبوقت ما المنطقة عم تكتب قواعد بنيتها التحتية قواعد التوريد عم تنكتب بواشنطن"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سؤال للموزّع أو مزوّد الكلاود",
+  "start": 396.84,
+  "end": 402.37,
+  "seconds": 5.53,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "2c60fda3ab61cec6a7d48eb0.mp4",
+  "line": "السؤال اللي بيستاهل ينسأل للموزّع أو مزوّد الكلاود: شو رح تطلب الطريقة الجديدة من المشترين هون؟"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "سؤال للموزّع أو مزوّد الكلاود",
+  "start": 402.37,
+  "end": 407.89,
+  "seconds": 5.52,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "2c60fda3ab61cec6a7d48eb0.mp4",
+  "line": "ورح تأثّر على مواعيد التسليم؟ ورح نراقب إذا إنفيديا نشرت باقي التفاصيل"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data centre cooling fans and industrial units",
+  "start": 407.89,
+  "end": 413.17,
+  "seconds": 5.28,
+  "notes": [],
+  "asset": "shot_073_stock.mp4",
+  "line": "ومن تركيا، خبر عن الطبقة اللي ما حدا بيشوفها الخبر من بلومبيرغ (Bloomberg)"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial cooling equipment in a factory",
+  "start": 413.17,
+  "end": 419.47,
+  "seconds": 6.3,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_074_stock.mp4",
+  "line": "مجموعة كوتش (Koç) التركية رح تشتري خمسة وسبعين بالمية من غونتنر (Güntner)، شركة تبريد ألمانية"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "industrial cooling equipment in a factory",
+  "start": 419.47,
+  "end": 425.77,
+  "seconds": 6.3,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_075_stock.mp4",
+  "line": "والصفقة بتقيّم الشركة كلها، حسب بلومبيرغ، بحوالي 1.8 مليار دولار"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "large data centre building exterior with cooling units",
+  "start": 425.77,
+  "end": 432.89,
+  "seconds": 7.12,
+  "notes": [],
+  "asset": "shot_076_stock.mp4",
+  "line": "وبحسب تي آر تي وورلد (TRT World)، العين على توسّع داتا سنترات الذكاء الاصطناعي ليش هاد بيهمّنا هون بالمنطقة؟"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi skyline in bright daylight",
+  "start": 432.89,
+  "end": 437.89,
+  "seconds": 5.0,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "a278adabb7e5a8d5522e5b1a.mp4",
+  "line": "التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Istanbul skyline at daytime",
+  "start": 437.89,
+  "end": 443.71,
+  "seconds": 5.82,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "d454a4a46687c31ee117a93c.mp4",
+  "line": "ومجموعة من منطقتنا عم تشتري شركة بهاي الطبقة المادية"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Istanbul skyline at daytime",
+  "start": 443.71,
+  "end": 449.53,
+  "seconds": 5.82,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "d454a4a46687c31ee117a93c.mp4",
+  "line": "السؤال للمشغّلين: منتجات غونتنر رح توصل لمشاريع الخليج وتركيا؟ طيب، والخبر التاني عن الوكلاء؟"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f86062a39c",
+  "start": 449.53,
+  "end": 455.13,
+  "seconds": 5.6,
+  "notes": [],
+  "asset": "d4f476768c0555441a9376ef.mp4",
+  "line": "هاد كلام إنفيديا نفسها، على مدوّنتها حسب إنفيديا، وكيل بيربلكسيتي (Perplexity)"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing GPU cloud servers animation",
+  "start": 455.13,
+  "end": 459.61,
+  "seconds": 4.48,
+  "notes": [],
+  "asset": "shot_081_stock.mp4",
+  "line": "شركة محرّك البحث بالذكاء الاصطناعي، بيشتغل على شرائحها بالكلاود"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "desktop workstation computer with a graphics card",
+  "start": 459.61,
+  "end": 466.53,
+  "seconds": 6.92,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_082_stock.mp4",
+  "line": "وفي نسخة منه بتشتغل محلّي على أجهزة إنفيديا المكتبية، مع موديلات مفتوحة من إنفيديا"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "desktop workstation computer with a graphics card",
+  "start": 466.53,
+  "end": 473.45,
+  "seconds": 6.92,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_083_stock.mp4",
+  "line": "وإنفيديا بتقول إنّه هيك البيانات بتضل خاصة بالكامل من الناحية التانية، اتصالات (etisalat) قالت"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "telecommunications tower against a city skyline",
+  "start": 473.45,
+  "end": 478.36,
+  "seconds": 4.91,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "split: long visual",
+   "no stock result; house network animation"
+  ],
+  "asset": "d9a45cc8ae30fbc70362bfbe.mp4",
+  "line": "بجايتكس إنّه الذكاء الاصطناعي السيادي يعني السيطرة"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "telecommunications tower against a city skyline",
+  "start": 478.36,
+  "end": 483.27,
+  "seconds": 4.91,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "178a6831032159187194ebc8.mp4",
+  "line": "ومصنع الذكاء الاصطناعي تبعها شغّال على شرائح إنفيديا الأمريكية، بحسب تك تايمز (Tech Times)"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | جنسن هوانغ، الرئيس التنفيذي لإنفيديا",
+  "start": 483.27,
+  "end": 491.21,
+  "seconds": 7.94,
+  "notes": [
+   "photo: File:Jensen huang stanford 2026-04-09 033.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_086_photo.mp4",
+  "line": "وبلومبيرغ بتوصف هوانغ إنّه عم يحوّل إنفيديا لحارس بوّابة قوة الحوسبة بالعالم طيب، وين الفكرة؟"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "السيطرة على البيانات",
+  "start": 491.21,
+  "end": 499.13,
+  "seconds": 7.92,
+  "notes": [],
+  "asset": "5fb599d7c2dba086350ac257.mp4",
+  "line": "الوكلاء المحليين بينعرضوا كحل للسيطرة على البيانات بس السيطرة على البيانات مش نفس الاستقلال بالتوريد"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code on screen in a software office",
+  "start": 499.13,
+  "end": 504.74,
+  "seconds": 5.61,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_088_stock.mp4",
+  "line": "السؤال لأي مزوّد وكلاء: شو بيشتغل محلّي، وشو بيطلع عالكلاود، ومين بيقرّر؟"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "code on screen in a software office",
+  "start": 504.74,
+  "end": 510.35,
+  "seconds": 5.61,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_089_stock.mp4",
+  "line": "وخبر أخير من عالم الموديلات أنثروبيك (Anthropic)، الشركة اللي بتعمل مساعد"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b6b91bf5b0",
+  "start": 510.35,
+  "end": 514.85,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "7a497073dec011dfabbe87db.mp4",
+  "line": "كلود (Claude)، وسّعت ضوابط الأمن السيبراني على تلات موديلات من كلود"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital lock and binary code animation",
+  "start": 514.85,
+  "end": 521.61,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "shot_091_stock.mp4",
+  "line": "الهدف، حسب الشركة: تمنع الموديلات من تطوير طرق لكسر التشفير المستخدم بالأنظمة الحقيقية"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "754c6dfe62",
+  "start": 521.61,
+  "end": 525.81,
+  "seconds": 4.2,
+  "notes": [],
+  "asset": "a47729a955058631cba939a8.mp4",
+  "line": "بحسب سي إن بي سي، هاد إجا بعد بيان مشترك مع أوبن إيه آي (OpenAI)"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "security vulnerability code highlighted on a screen",
+  "start": 525.81,
+  "end": 531.85,
+  "seconds": 6.04,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "b5fedeb2cd7b79b0bc14a737.mp4",
+  "line": "الشركتين قالوا إنّه موديلاتهم لقت نقاط ضعف ببعض التشفير اللي بيحمي الإنترنت"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "security vulnerability code highlighted on a screen",
+  "start": 531.85,
+  "end": 537.89,
+  "seconds": 6.04,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "b5fedeb2cd7b79b0bc14a737.mp4",
+  "line": "وأكّدوا إنّه هاد مش تهديد فوري للناس وقبلها بأيام، وكالة الأمن القومي الأمريكية (NSA)"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government cybersecurity operations room",
+  "start": 537.89,
+  "end": 541.69,
+  "seconds": 3.8,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "54e55280f886d3698b1a6cc5.mp4",
+  "line": "مع وكالة الأمن السيبراني الأمريكية (CISA) طلّعوا بيان مشترك"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "quantum computing processor close-up",
+  "start": 541.69,
+  "end": 547.17,
+  "seconds": 5.48,
+  "notes": [],
+  "asset": "shot_096_stock.mp4",
+  "line": "البيان دعا لانتقال فوري لتشفير بيصمد قدّام الحواسيب الكمّية"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam Altman | سام ألتمان، الرئيس التنفيذي لأوبن إيه آي",
+  "start": 547.17,
+  "end": 552.33,
+  "seconds": 5.16,
+  "notes": [
+   "photo: File:Sam Altman CropEdit James Tamim.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_097_photo.mp4",
+  "line": "والرئيس التنفيذي لأوبن إيه آي، سام ألتمان (Sam Altman) حكى ببودكاست عن هاد الموضوع"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "06bf258487",
+  "start": 552.33,
+  "end": 558.77,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "d99abdc070bfd99750db7ce0.mp4",
+  "line": "حسب بي بي سي، قال إنّه الحكومة الأمريكية بدها تشرف على شغل التشفير بشركات الذكاء الاصطناعي"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmer editing code in a code editor",
+  "start": 558.77,
+  "end": 566.05,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "shot_099_stock.mp4",
+  "line": "وحسب أنثروبيك، المستخدمين لسّا بيقدروا يصلّحوا إعدادات تشفير قديمة بالكود وهون بالمنطقة؟"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital government services on a laptop",
+  "start": 566.05,
+  "end": 571.21,
+  "seconds": 5.16,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_100_stock.mp4",
+  "line": "البنوك والجهات الحكومية عنّا بتستخدم نفس أنواع"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital government services on a laptop",
+  "start": 571.21,
+  "end": 576.37,
+  "seconds": 5.16,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_101_stock.mp4",
+  "line": "التشفير المنتشرة بالعالم، فسؤال الانتقال بيخصّهم كمان ومعهد الابتكار التكنولوجي (TII) بأبوظبي قال"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "researchers working at computers in a technology lab",
+  "start": 576.37,
+  "end": 583.41,
+  "seconds": 7.04,
+  "notes": [],
+  "asset": "shot_102_stock.mp4",
+  "line": "إنّه شغّال على الأمن السيبراني والتشفير اللي بيصمد قدّام الحواسيب الكمّية، وجاب هالشغل على جايتكس"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التشفير صار عنّا",
+  "start": 583.41,
+  "end": 588.54,
+  "seconds": 5.13,
+  "notes": [],
+  "asset": "3c62f97f92f5b9275f2cde4a.mp4",
+  "line": "يعني موضوع التشفير صار عنّا هون، مش بس بواشنطن"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "information security team at work in an office",
+  "start": 588.54,
+  "end": 595.22,
+  "seconds": 6.68,
+  "notes": [],
+  "asset": "shot_104_stock.mp4",
+  "line": "السؤال لمدير أمن المعلومات: عنّا جرد لوين بنستخدم التشفير؟ وعنّا خطة انتقال؟ رادار الأسبوع، بسرعة"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "رادار الأسبوع",
+  "start": 595.22,
+  "end": 598.22,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "36e82435d30377af3e383685.mp4",
+  "line": "بجايتكس، جورج أوزبورن (George Osborne)، وزير"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "George Osborne | جورج أوزبورن، وزير المالية البريطاني السابق",
+  "start": 598.22,
+  "end": 604.12,
+  "seconds": 5.9,
+  "notes": [
+   "split: long visual",
+   "photo: File:George Osborne and Ed Balls at SXSW London 2025 02.jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_106_photo.mp4",
+  "line": "المالية البريطاني السابق، حكى عن مين ماسك القرار أوزبورن اليوم مسؤول عن ملف الدول بأوبن إيه"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "George Osborne | جورج أوزبورن، وزير المالية البريطاني السابق",
+  "start": 604.12,
+  "end": 610.78,
+  "seconds": 6.66,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:George Osborne and Ed Balls at SXSW London 2025 02.jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_107_photo.mp4",
+  "line": "آي، وقال إنّه الحكومات هي اللي ماسكة القرار وبحسب ذا ناشونال، استشهد بالإمارات كمثال"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0ba471c408",
+  "start": 610.78,
+  "end": 615.7,
+  "seconds": 4.92,
+  "notes": [],
+  "asset": "956e8f7f0e79554ece083e38.mp4",
+  "line": "وهاد بيرجعنا لنفس سؤال السيطرة اللي بلّشنا فيه ومن مايكروسوفت (Microsoft)"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Brad Smith | براد سميث، رئيس مايكروسوفت",
+  "start": 615.7,
+  "end": 622.94,
+  "seconds": 7.24,
+  "notes": [
+   "photo: File:Brad Smith - Microsoft - 01.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_109_photo.mp4",
+  "line": "رئيس الشركة، براد سميث (Brad Smith)، دعا لاختبارات سلامة إلزامية للموديلات المتقدمة، بحسب خليج تايمز"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8e48abad10",
+  "start": 622.94,
+  "end": 629.46,
+  "seconds": 6.52,
+  "notes": [],
+  "asset": "fa0dc3d95b7bd293cc86d29f.mp4",
+  "line": "وحسب تومز هاردوير (Tom's Hardware)، مايكروسوفت دعت كمان لتحقّق من هوية زبائن قوة الحوسبة، زي البنوك"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server rack with network cables in a cloud data centre",
+  "start": 629.46,
+  "end": 633.74,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "shot_111_stock.mp4",
+  "line": "يعني اللي بيأجّر قوة حوسبة ممكن ينطلب منه يعرّف عن حاله"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "99d015937e",
+  "start": 633.74,
+  "end": 638.82,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "b704d234713b77552f74e0a0.mp4",
+  "line": "ومن أبوظبي: كور فورتي تو (Core42)، التابعة لجي فورتي تو، أعلنت منصة جديدة"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing data streams routing through a network animation",
+  "start": 638.82,
+  "end": 647.54,
+  "seconds": 8.72,
+  "notes": [],
+  "asset": "shot_113_stock.mp4",
+  "line": "اسمها كومباس وان (Compass One)، وبتوجّه كل طلب حسب السياسة والسيادة والكلفة وبترفض اللي برّا القواعد، مع سبب واضح"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "language model neural network animation",
+  "start": 647.54,
+  "end": 652.9,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "shot_114_stock.mp4",
+  "line": "وفيها كتالوج موديلات إماراتية، زي جيس (Jais) وبحسب ميدل إيست إيه آي نيوز (Middle East AI News)"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "القاعدة جوّا السيستم",
+  "start": 652.9,
+  "end": 660.3,
+  "seconds": 7.4,
+  "notes": [],
+  "asset": "d54e837879b4121fb099445d.mp4",
+  "line": "ما في لسّا سعر ولا موعد إطلاق ليش بتهمّ؟ لأنها بتحوّل سؤال «وين بيشتغل الموديل» لقاعدة"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "خلاصة الأسبوع",
+  "start": 660.3,
+  "end": 663.3,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "e5fc932e302199100831884a.mp4",
+  "line": "جوّا السيستم نفسه خلاصة الأسبوع بتلات نقاط"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "licensed data centre building exterior",
+  "start": 663.3,
+  "end": 670.58,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "shot_117_stock.mp4",
+  "line": "أول إشي: بالإمارات، مكان تشغيل الذكاء الاصطناعي صار سؤال ترخيص، مش بس سؤال تقني"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI assistant chat on a smartphone screen",
+  "start": 670.58,
+  "end": 675.62,
+  "seconds": 5.04,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_118_stock.mp4",
+  "line": "تاني إشي: الوكلاء صاروا يحجزوا ويطلبوا عنّا"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI assistant chat on a smartphone screen",
+  "start": 675.62,
+  "end": 680.66,
+  "seconds": 5.04,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "9f50ac2f7ca3393e2dcf18db.mp4",
+  "line": "والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "global semiconductor chip supply circuit animation",
+  "start": 680.66,
+  "end": 687.1,
+  "seconds": 6.44,
+  "notes": [],
+  "asset": "shot_120_stock.mp4",
+  "line": "تالت إشي: قواعد بيع الشرائح وقواعد التشفير عم تنكتب برّا، وأثرها بيوصل لهون"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "regulatory documents and a government building interior",
+  "start": 687.1,
+  "end": 691.9,
+  "seconds": 4.8,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_121_stock.mp4",
+  "line": "وشو نراقب؟ القواعد اللي رح تطلّعها الهيئة الإماراتية"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "regulatory documents and a government building interior",
+  "start": 691.9,
+  "end": 696.71,
+  "seconds": 4.81,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_122_stock.mp4",
+  "line": "وتفاصيل طريقة بيع إنفيديا الجديدة ومين من براندات المنطقة رح يبني وكيله الخاص"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 696.71,
+  "end": 705.8,
+  "seconds": 9.09,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "line": "إذا الحلقة فادتكم، اعملوا لايك اشتركوا بالقناة واكتبولنا رأيكم: بتخلّوا وكيل ذكي يطلب عنكم أغراض البيت؟ يعطيكم العافية"
+ }
+]
