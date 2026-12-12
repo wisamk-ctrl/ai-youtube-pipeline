@@ -6,7 +6,7 @@ every P metres along +Y (the cable axis). The seabed, cable, rubble, marine snow
 length P and placed as linked duplicates at k*P; all procedural textures use a periodic embedding of y
 (y -> R cos, R sin with R = P / 2pi) so tiles join without seams. The camera tracks exactly one period from frame 1
 to frame 301; every other motion (caustics, fish, pulse, camera sway, focus) completes whole cycles in 300 frames.
---preview : 640x360, 12 samples (look-dev). Final: 8 samples, adaptive 0.05 + OpenImageDenoise.
+--preview : 640x360, 12 samples (look-dev). Final: 16 samples, adaptive 0.05 + OpenImageDenoise (albedo+normal, accurate prefilter).
 Only bpy + numpy + stdlib; no external files are read, nothing is written except the frames in --out.
 Water is not a path-traced volume (too slow for the 60 s/frame budget at 2560x1440): Beer-Lambert extinction per
 colour channel is applied in the compositor from the mist pass (true camera distance), with an in-scatter colour
@@ -653,6 +653,7 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
