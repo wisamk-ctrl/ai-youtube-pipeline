@@ -496,6 +496,12 @@ def mat_terrain():
     rock = t.mix(t.math('MULTIPLY', strata, 0.3), lin(198, 168, 128), lin(150, 116, 86))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 1.0, True), rock, lin(214, 190, 150))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.55), 1.0, True), rock, lin(120, 88, 66))
+    # desert-varnish streaks running down the cliff faces, and large-scale tonal patches
+    mv = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mv.inputs['Vector'])
+    mv.inputs['Scale'].default_value = (1.0, 1.0, 0.07)
+    vs_ = t.noise(mv.outputs[0], 0.12, 2, 0.5)
+    rock = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.72, vs_), 0.7), rock, lin(118, 86, 64))
+    rock = t.mix(t.math('MULTIPLY', t.smooth(0.4, 0.7, n1), 0.5), rock, lin(176, 128, 92))
     rmask = t.math('MULTIPLY', t.smooth(0.12, 0.40, slope), t.smooth(22.0, 45.0, pz))
     cap = t.math('MULTIPLY', t.smooth(185.0, 205.0, pz), t.smooth(0.12, 0.03, slope))
     col = t.mix(rmask, sand, rock)
@@ -1344,6 +1350,9 @@ def build_trucks(M, P, L):
         link(pl)
         fr = np.arange(-1, NF + 3)
         s = k * sp + (fr - 1) / NF * sp
+        # uneven traffic: a monotonic warp of position along the loop (bunching, slowing in places). It depends
+        # only on loop position, so truck k at frame 301 still lands exactly where truck k+1 was at frame 1.
+        s = s + 40.0 * np.sin(TAU * 3 * s / L) + 12.0 * np.sin(TAU * 7 * s / L + 1.0)
         x, y = at(s); xf, yf = at(s + 3.0); xb, yb = at(s - 3.0)
         hd = np.unwrap(np.arctan2(yf - yb, xf - xb))
         zc = terrain_h(x, y); zf = terrain_h(xf, yf); zb = terrain_h(xb, yb)
@@ -1608,6 +1617,7 @@ def setup_render(scene, args):
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
+    c.use_auto_tile = False                  # one tile: no overlap re-render / per-tile denoise at 2560 px
     try:
         c.volume_step_rate = 4.0; c.volume_max_steps = 256
     except Exception:
@@ -1727,6 +1737,17 @@ def main():
     for f in frames:
         t0 = time.time(); _t0[0] = t0; _seen.clear()
         scene.frame_set(f)
+        # TEMP A/B profiling
+        scene.render.use_motion_blur = (f != 151)
+        scene.cycles.use_denoising = (f != 152)
+        if f == 153:
+            for m in bpy.data.materials:
+                if m.name == 'terrain':
+                    nt = m.node_tree; bs = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+                    for l in list(bs.inputs['Normal'].links): nt.links.remove(l)
+        if f == 154:
+            for o_ in bpy.data.objects:
+                if o_.name.startswith(('palm', 'vpalm', 'plume')): o_.hide_render = True
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
