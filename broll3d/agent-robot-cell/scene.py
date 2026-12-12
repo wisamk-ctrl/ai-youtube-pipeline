@@ -105,9 +105,9 @@ def paint(name, col, rough=0.36, scuff="#7a7c80", grime="#55565a", gamt=0.35, co
     r = mrange(nt, n1.outputs[0], 0.3, 0.75, rough - 0.06, rough + 0.12)
     r2 = math_(nt, 'MAXIMUM', r, mrange(nt, n2.outputs[0], 0.635, 0.665, 0.0, 0.62)); L.new(r2, b.inputs["Roughness"])
     cw = mrange(nt, n2.outputs[0], 0.62, 0.66, coat, 0.0); L.new(cw, b.inputs["Coat Weight"])
-    n3 = noise(nt, 420.0, 1, 0.5, tc.outputs["Object"])
-    h = math_(nt, 'ADD', math_(nt, 'MULTIPLY', n3.outputs[0], 0.25), mrange(nt, n2.outputs[0], 0.63, 0.67, 0.0, -0.6))
-    bump(nt, h, 0.12, 0.002)
+    # (no bump / no coat: the 1440p speed budget; scuffs read through colour and roughness)
+    b.inputs["Coat Weight"].default_value = 0.0
+    for l_ in list(b.inputs["Coat Weight"].links): L.remove(l_)
     return m
 
 def brushed(name, col, rough=0.28, aniso=0.55, axis=(1.0, 40.0, 40.0)):
@@ -117,7 +117,6 @@ def brushed(name, col, rough=0.28, aniso=0.55, axis=(1.0, 40.0, 40.0)):
     L.new(mrange(nt, n.outputs[0], 0.3, 0.7, rough - 0.08, rough + 0.1), b.inputs["Roughness"])
     nd = noise(nt, 3.0, 2, 0.6, tc.outputs["Object"])
     L.new(mixc(nt, mrange(nt, nd.outputs[0], 0.5, 0.75, 0.0, 0.35), lin(col), lin("#5d5f63")), b.inputs["Base Color"])
-    bump(nt, n.outputs[0], 0.05, 0.001)
     return m
 
 def cardboard(name, col):
@@ -204,7 +203,7 @@ M = dict(
     graph_r3=paint("robot_graphite_b", "#303236", 0.4, scuff="#6c6e72", grime="#1d1e21", gamt=0.4),
     steel=brushed("steel", "#a9acb2", 0.3), alu=brushed("alu", "#c3c6cb", 0.32, 0.5),
     anod=mat("anodised", "#3a3d43", 0.35, 0.85),
-    rubber=mat("rubber", "#0d0d0e", 0.7), cable=mat("cable", "#121214", 0.42, coat=0.2), cable2=mat("cable2", "#2b2d33", 0.5),
+    rubber=mat("rubber", "#0d0d0e", 0.7), cable=mat("cable", "#121214", 0.42), cable2=mat("cable2", "#2b2d33", 0.5),
     plinth=paint("plinth", "#232428", 0.5, scuff="#56585c", grime="#131315", gamt=0.5, coat=0.0, scale=0.6),
     frame=paint("frame_black", "#17181b", 0.5, scuff="#4a4c50", grime="#0e0e10", coat=0.0),
     belt=belt_mat(BELT_IMG),
@@ -215,7 +214,7 @@ M = dict(
     mesh=mesh_panel("fence_mesh", "#1d1e22"),
     cab=paint("cabinet", "#2c2e33", 0.45, scuff="#5e6064", grime="#1a1b1e", gamt=0.3, coat=0.1, scale=0.7),
     wall=mat("wall", "#24262c", 0.6, 0.3), conc=mat("column", "#3b3b40", 0.8),
-    dark=mat("dark", "#08080a", 0.6), lens=mat("lens", "#050507", 0.08, coat=1.0),
+    dark=mat("dark", "#08080a", 0.6), lens=mat("lens", "#050507", 0.08),
     linepaint=mat("linepaint", "#b9b7ae", 0.7),
     cyanbar=mat("cyan_led", "#000000", 0.4, 0, "#22D3EE", 14.0),
     taskdiff=mat("task_diffuser", "#000000", 0.4, 0, "#a6eef8", 5.0),
@@ -807,7 +806,6 @@ if A.check:
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
-    sc.cycles.use_denoising = f != 101   # TEMP profiling
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
