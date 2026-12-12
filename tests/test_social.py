@@ -252,7 +252,7 @@ def test_linkedin_uploads_in_parts_waits_for_processing_then_posts(tmp_path):
 
 def test_linkedin_caption_links_the_channel_and_caps_tags_per_platform(tmp_path, monkeypatch):
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: "")
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: "")
     cfg = {"publish": {"hashtags_en": [f"#T{i}" for i in range(12)]},
            "social": {"channel_url": "https://www.youtube.com/@AIThisWeekME",
                       "platforms": ["linkedin", "tiktok"], "require_approval": True}}
@@ -572,7 +572,7 @@ def test_settings_route_tiktok_through_buffer():
 
 def test_captions_link_the_latest_episode_when_one_is_public(monkeypatch):
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: "https://youtu.be/abc")
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: "https://youtu.be/abc")
     cfg = {"publish": {}, "social": {"channel_url": "https://www.youtube.com/@AIThisWeekME"}}
     yt = social.caption({"title": "S"}, cfg, "en", "youtube")
     assert "Latest full episode: https://youtu.be/abc" in yt and "Channel: https://www.youtube.com/@AIThisWeekME" in yt
@@ -582,7 +582,7 @@ def test_captions_link_the_latest_episode_when_one_is_public(monkeypatch):
 def test_a_short_with_a_licensed_photo_credits_its_author_and_licence(tmp_path, monkeypatch):
     """CC BY / BY-SA photos need attribution where they are shown: the Short's own caption."""
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: None)
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: None)
     cfg = {"publish": {}, "social": {}}
     credits = [{"provider": "Wikimedia Commons", "author": "Jane Doe", "license": "CC BY-SA 4.0", "title": "File:a.jpg"},
                {"provider": "pixabay", "author": "someone"}]
@@ -604,7 +604,7 @@ def test_plan_week_reads_the_photo_credits_of_the_render(tmp_path):
 def test_a_short_that_asks_leads_its_caption_with_the_question_and_carries_it_to_the_queue(tmp_path, monkeypatch):
     """Founder 2026-11-27: the question is the caption's first line on every platform."""
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: None)
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: None)
     q = "Would your company trust one cloud provider now?"
     for platform in ("youtube", "tiktok", "instagram", "linkedin", "facebook"):
         text = social.caption({"title": "Six Outages", "question": q}, CFG, "en", platform)

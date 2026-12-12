@@ -163,7 +163,7 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
     if platform in ("linkedin", "youtube", "facebook") and s.get("channel_url"):   # these show links: give the real one
         more = (f"Full episode: {s['channel_url']}" if lang == "en" else f"الحلقة الكاملة: {s['channel_url']}")
         from pipeline.publish.playlists import latest_episode_url
-        ep = latest_episode_url()   # one tap to the newest episode, not the channel page (founder 2026-11-26)
+        ep = latest_episode_url(lang=lang)   # one tap to the newest episode, not the channel page (founder 2026-11-26)
         if ep:
             more = (f"Latest full episode: {ep}\nChannel: {s['channel_url']}" if lang == "en"
                     else f"آخر حلقة كاملة: {ep}\nالقناة: {s['channel_url']}")
