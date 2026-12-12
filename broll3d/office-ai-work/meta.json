@@ -1,0 +1,37 @@
+{
+  "slug": "office-ai-work",
+  "key": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "says": "AI changes the mix of work inside a job rather than removing the people: identical repetitive tasks flow off to the machine, the varied work stays with the person, and something valuable arrives for them.",
+  "topics": [
+    "AI and jobs",
+    "future of work",
+    "workforce",
+    "automation of tasks",
+    "productivity",
+    "enterprise AI adoption",
+    "skills and reskilling",
+    "Gulf labour market",
+    "knowledge work"
+  ],
+  "avoid": "Lines about layoffs, job losses or robots replacing staff (the people stay at their desks); lines about data centres, chips, model training or specific companies.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 107,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "#FF8A5B",
+    "warm white 2700-3300K",
+    "blue-hour sky #0B1A4A-#283A5E"
+  ],
+  "sec_per_frame_1440": 86,
+  "timing_note": "GitHub runner: 1440p 86 s on AMD EPYC 9V45 x4; 1080p stills 106-108 s on the slower AMD EPYC 7763 x4 class, where 1440p is expected around 150-190 s (an earlier identical-config 1440p run took 140 s). Measured per-frame incl. scene sync, OIDN and finishing.",
+  "lens": "50mm f/2.0, 7 blades, focus on the hero screen",
+  "loop_check": "frames 1 vs 300 at 960x540: mean abs diff 4.4/255 (grain + a few px of UI travel); hero UI is exactly periodic (max diff 0.0)"
+}
