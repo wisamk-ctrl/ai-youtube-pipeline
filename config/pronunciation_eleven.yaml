@@ -46,5 +46,7 @@ GITEX: جَايْتِكْس
 # "George Osborne" in Latin letters was heard as «أوسبون»; the Arabic form reads right.
 George Osborne: جورج أوزبورن
 # Founder 2026-12-12 (W50 listen, 5:26): the full name goes to the voice in Latin letters and came out «جانسون هوينغ»;
-# «هوانغ» alone reads right. The Arabic form, with the first name marked.
-Jensen Huang: جِنْسِن هوانغ
+# «هوانغ» alone reads right. The Arabic form, with the first name marked. The key is the Arabic name as the script
+# writes it: the braces' Latin name and this file are applied in one pass over the Arabic text, so a Latin key
+# ("Jensen Huang") never matches (the first try, 06:25 run: "0 of 8 lines voiced again").
+جنسن هوانغ: جِنْسِن هوانغ
