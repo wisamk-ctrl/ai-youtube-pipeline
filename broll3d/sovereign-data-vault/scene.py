@@ -22,7 +22,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "render")); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=64)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--build-only", action="store_true")
 A = ap.parse_args()
@@ -31,7 +31,7 @@ W, H = (int(v) for v in A.res.split("x"))
 
 FPS, NF = 30, 300
 L = 13.0                         # module length (m): blast wall 0..1, mantrap 1..4, gate wall 4..4.3, cage hall 4.3..13
-KS = range(-2, 3)                # modules built
+KS = range(-1, 2)                # modules built (the camera never sees past a closed door into the others)
 HW = 3.2                         # hall half width
 HH = 3.6                         # hall height
 AW, AH = 1.3, 2.9                # door aperture half width / height
@@ -134,9 +134,9 @@ def concrete(name, base="#8b8880", floor=False):
     m = mat(name, base, 0.8); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
     u, v, az, p = planar_uv(nb)
     uv = nb.comb(u, v, 0.0)
-    mott = nb.noise(uv, 1.3, 6, 0.6); mott2 = nb.noise(uv, 9.0, 4, 0.6)
+    mott = nb.noise(uv, 1.3, 3, 0.6, '2D'); mott2 = nb.noise(uv, 9.0, 2, 0.6, '2D')
     pores = nb.mr(nb.vor(uv, 90.0, 1.0), 0.04, 0.10, 1.0, 0.0)            # bug holes (1 inside)
-    fine = nb.noise(uv, 260.0, 3, 0.5)
+    fine = nb.noise(uv, 260.0, 1, 0.5, '2D')
     if not floor:
         su = seam_dist(nb, u, 1.2); sv = seam_dist(nb, v, 0.6 * 4)
         seam = nb.math('MAXIMUM', nb.mr(su, 0.0012, 0.004, 1.0, 0.0), nb.mr(sv, 0.0012, 0.004, 1.0, 0.0))
@@ -151,16 +151,16 @@ def concrete(name, base="#8b8880", floor=False):
         ring = nb.math('SUBTRACT', nb.mr(td, 0.02, 0.05, 1.0, 0.0), hole)
         # streaks: vertical noise stretched along v, strongest just below the ties, fading with patchy noise
         sx = nb.comb(nb.math('MULTIPLY', u, 7.0), nb.math('MULTIPLY', v, 0.35), 3.7)
-        streak = nb.mr(nb.noise(sx, 1.0, 5, 0.6), 0.52, 0.68, 0.0, 1.0)
-        patch = nb.mr(nb.noise(uv, 0.45, 3, 0.5), 0.4, 0.65, 0.0, 1.0)
+        streak = nb.mr(nb.noise(sx, 1.0, 3, 0.6, '2D'), 0.52, 0.68, 0.0, 1.0)
+        patch = nb.mr(nb.noise(uv, 0.45, 2, 0.5, '2D'), 0.4, 0.65, 0.0, 1.0)
         streak = nb.math('MULTIPLY', streak, patch)
         # tie-hole rust tails: thin vertical runs under every tie
         tu = seam_dist(nb, u, 0.6, 0.5)
         tv = nb.math('FRACT', nb.math('DIVIDE', nb.math('SUBTRACT', v, 0.3), 0.6))   # 0 at tie, rises upward
         tail = nb.math('MULTIPLY', nb.mr(tu, 0.004, 0.012, 1.0, 0.0), nb.mr(tv, 0.55, 0.98, 0.0, 1.0))
-        tail = nb.math('MULTIPLY', tail, nb.mr(nb.noise(nb.comb(u, nb.math('MULTIPLY', v, 6.0), 1.0), 3.0, 3), 0.35, 0.7, 0.0, 1.0))
+        tail = nb.math('MULTIPLY', tail, nb.mr(nb.noise(nb.comb(u, nb.math('MULTIPLY', v, 6.0), 1.0), 3.0, 1, 0.5, '2D'), 0.35, 0.7, 0.0, 1.0))
         # rising damp at the base of walls (not on ceilings)
-        dline = nb.math('ADD', 0.28, nb.math('MULTIPLY', nb.noise(nb.comb(nb.math('MULTIPLY', u, 2.0), 0.0, 0.0), 1.0, 4), 0.35))
+        dline = nb.math('ADD', 0.28, nb.math('MULTIPLY', nb.noise(nb.comb(nb.math('MULTIPLY', u, 2.0), 0.0, 0.0), 1.0, 2, 0.5, '2D'), 0.35))
         damp = nb.math('MULTIPLY', nb.mr(nb.math('SUBTRACT', v, dline), -0.05, 0.05, 1.0, 0.0, True), nb.math('SUBTRACT', 1.0, az))
         val = nb.math('MULTIPLY', tone, nb.mr(mott, 0.3, 0.7, 0.86, 1.1))
         val = nb.math('MULTIPLY', val, nb.mr(mott2, 0.3, 0.7, 0.94, 1.05))
@@ -177,7 +177,7 @@ def concrete(name, base="#8b8880", floor=False):
         rough = nb.math('SUBTRACT', nb.mr(mott2, 0.3, 0.7, 0.72, 0.9), nb.math('MULTIPLY', streak, 0.12))
         nb.link(rough, b.inputs["Roughness"])
         grain = nb.N.new("ShaderNodeTexWave"); grain.wave_type = 'BANDS'; grain.bands_direction = 'Y'
-        grain.inputs["Scale"].default_value = 3.0; grain.inputs["Distortion"].default_value = 9.0; grain.inputs["Detail"].default_value = 3
+        grain.inputs["Scale"].default_value = 3.0; grain.inputs["Distortion"].default_value = 9.0; grain.inputs["Detail"].default_value = 1
         nb.link(nb.comb(nb.math('MULTIPLY', u, 0.25), nb.math('MULTIPLY', v, 6.0), 0.0), grain.inputs["Vector"])
         h = nb.math('MULTIPLY', fine, 0.35)
         h = nb.math('ADD', h, nb.math('MULTIPLY', grain.outputs[1], 0.12))
@@ -191,8 +191,8 @@ def concrete(name, base="#8b8880", floor=False):
         jy = seam_dist(nb, p[1], L / 4.0); jx = seam_dist(nb, nb.math('ADD', p[0], 1.5), 3.0)
         joint = nb.math('MAXIMUM', nb.mr(jy, 0.002, 0.0045, 1.0, 0.0), nb.mr(jx, 0.002, 0.0045, 1.0, 0.0))
         spk = nb.mr(nb.vor(uv, 160.0, 1.0, out="Distance"), 0.08, 0.16, 1.0, 0.0)
-        wet = nb.mr(nb.noise(uv, 0.6, 5, 0.62), 0.55, 0.66, 0.0, 1.0)            # damp / cleaned patches
-        scuff = nb.mr(nb.noise(nb.comb(nb.math('MULTIPLY', p[0], 0.8), nb.math('MULTIPLY', p[1], 5.0), 2.0), 2.0, 6, 0.6), 0.55, 0.7, 0.0, 1.0)
+        wet = nb.mr(nb.noise(uv, 0.6, 3, 0.62, '2D'), 0.55, 0.66, 0.0, 1.0)            # damp / cleaned patches
+        scuff = nb.mr(nb.noise(nb.comb(nb.math('MULTIPLY', p[0], 0.8), nb.math('MULTIPLY', p[1], 5.0), 2.0), 2.0, 3, 0.6, '2D'), 0.55, 0.7, 0.0, 1.0)
         val = nb.mr(mott, 0.3, 0.7, 0.82, 1.12)
         val = nb.math('MULTIPLY', val, nb.mr(mott2, 0.3, 0.7, 0.93, 1.06))
         val = nb.math('MULTIPLY', val, nb.math('SUBTRACT', 1.0, nb.math('MULTIPLY', wet, 0.22)))
@@ -200,7 +200,7 @@ def concrete(name, base="#8b8880", floor=False):
         val = nb.math('MULTIPLY', val, nb.math('SUBTRACT', 1.0, nb.math('MULTIPLY', joint, 0.8)))
         val = nb.math('MULTIPLY', val, nb.math('ADD', 1.0, nb.math('MULTIPLY', spk, 0.25)))
         col = nb.mixc(1.0, lin(base), nb.gray(val), 'MULTIPLY'); nb.link(col, b.inputs["Base Color"])
-        rough = nb.mr(nb.noise(uv, 3.0, 4, 0.6), 0.3, 0.7, 0.2, 0.42)
+        rough = nb.mr(nb.noise(uv, 3.0, 2, 0.6, '2D'), 0.3, 0.7, 0.2, 0.42)
         rough = nb.math('SUBTRACT', rough, nb.math('MULTIPLY', wet, 0.12))
         rough = nb.math('ADD', rough, nb.math('MULTIPLY', scuff, 0.15))
         rough = nb.math('ADD', rough, nb.math('MULTIPLY', joint, 0.4))
@@ -332,7 +332,7 @@ M_GLASS_DK = mat("glassdk", "#050506", 0.05, 0.0, coat=1.0)
 M_AMBER_LENS = mat("amberlens", "#000000", 0.3, 0.0, "#F59E0B", 30.0)
 M_WARM_LENS = mat("warmlens", "#000000", 0.4, 0.0, None)
 M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = blackbody(3400)
-M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
+M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
 M_COOL_LENS = mat("coollens", "#000000", 0.4, 0.0, "#c9f4fb", 9.0)
 M_CYAN_LENS = mat("cyanlens", "#000000", 0.4, 0.0, "#6fe2f3", 10.0)
 M_LED_C = mat("ledc", "#000000", 0.4, 0, "#22D3EE", 60); M_LED_B = mat("ledb", "#000000", 0.4, 0, "#3B82F6", 60)
@@ -608,11 +608,11 @@ key_linear(co)
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
 try: cy.use_light_tree = False      # measured: the light tree is slower here (few lights, many instances)
@@ -657,28 +657,8 @@ for m in bpy.data.materials:
     try: m.cycles.emission_sampling = 'NONE'
     except Exception: pass
 
-PROFILE = True   # TEMP: frame-number selects a variant to find the cost
-SIMPLE = {}
-for m in bpy.data.materials:
-    if m.node_tree and "Mix Shader" in m.node_tree.nodes and "Principled BSDF.001" in m.node_tree.nodes:
-        SIMPLE[m.name] = m
-def variant(f):
-    if not PROFILE: return
-    allv = (f == 153)
-    sc.render.use_motion_blur = not (f == 149 or allv)
-    for m in (M_MESH_YZ, M_MESH_XZ):
-        bsdf = m.node_tree.nodes["Principled BSDF"]
-        for l in list(m.node_tree.links):
-            if l.to_socket == bsdf.inputs["Alpha"] and (f == 150 or allv): m.node_tree.links.remove(l)
-    for o in bpy.data.objects:
-        far = abs(o.location.y) > 20
-        if o.instance_type == 'COLLECTION' and o.instance_collection.name == "module" or o.name.startswith(("leaf", "gate")):
-            o.hide_render = far and (f == 151 or allv)
-    cy.use_denoising = not (f == 152 or allv)
-
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
-    variant(f)
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
