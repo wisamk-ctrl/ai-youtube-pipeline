@@ -411,7 +411,13 @@ for gx in np.arange(-8.4, 8.5, 2.8):
 
 # north wall: travertine, with a dark stone surround framing the display wall
 mb = MB(); mb.box((0, ROOM_Y1 + 0.15, ROOM_Z / 2), (ROOM_X1 - ROOM_X0, 0.3, ROOM_Z + 0.6), M_TRAV); mb.obj("north_wall")
-mb = MB(); mb.box((0, ROOM_Y1 - 0.06, 2.95), (10.2, 0.12, 4.3), M_DARKSTONE); mb.obj("display_surround", bevel=0.01)
+mb = MB(); mb.box((0, ROOM_Y1 - 0.06, 2.95), (10.2, 0.12, 4.3), M_DARKSTONE)
+for sx in (-1, 1):     # recessed bronze reveals and a stepped reveal so the surround is not one flat slab
+    mb.box((sx * 5.13, ROOM_Y1 - 0.05, 2.95), (0.05, 0.1, 4.3), M_BRONZE)
+    mb.box((sx * 4.62, ROOM_Y1 - 0.135, 2.95), (0.04, 0.03, 3.3), M_BRONZE)
+mb.box((0, ROOM_Y1 - 0.05, 5.12), (10.3, 0.1, 0.05), M_BRONZE)
+mb.box((0, ROOM_Y1 - 0.16, 1.05), (10.2, 0.2, 0.08), M_DARKSTONE)      # stone sill below the video wall
+mb.obj("display_surround", bevel=0.006)
 # display wall (video wall), 6x3 cabinets, 1.4 x 0.95 m each
 DW, DH, DZ = 8.4, 2.85, 1.55
 me = bpy.data.meshes.new("display"); me.from_pydata([(-DW / 2, 0, DZ), (DW / 2, 0, DZ), (DW / 2, 0, DZ + DH), (-DW / 2, 0, DZ + DH)], [], [[0, 1, 2, 3]])
@@ -439,8 +445,8 @@ OPEN_Y0, OPEN_Y1 = -8.6, 8.4
 mb = MB()
 mb.box((SCREEN_X - 0.35, (ROOM_Y0 + ROOM_Y1) / 2, OPEN_Z0 / 2), (0.5, ROOM_Y1 - ROOM_Y0, OPEN_Z0), M_TRAV)
 mb.box((SCREEN_X - 0.35, (ROOM_Y0 + ROOM_Y1) / 2, (OPEN_Z1 + ROOM_Z + 0.6) / 2), (0.5, ROOM_Y1 - ROOM_Y0, ROOM_Z + 0.6 - OPEN_Z1), M_TRAV)
-mb.box((SCREEN_X - 0.35, (ROOM_Y0 + OPEN_Y0) / 2, ROOM_Z / 2), (0.5, OPEN_Y0 - ROOM_Y0, ROOM_Z), M_TRAV)
-mb.box((SCREEN_X - 0.35, (ROOM_Y1 + OPEN_Y1) / 2, ROOM_Z / 2), (0.5, ROOM_Y1 - OPEN_Y1, ROOM_Z), M_TRAV)
+mb.box((SCREEN_X - 0.35, (ROOM_Y0 + OPEN_Y0) / 2, (OPEN_Z0 + OPEN_Z1) / 2), (0.5, OPEN_Y0 - ROOM_Y0, OPEN_Z1 - OPEN_Z0), M_TRAV)   # piers: no coplanar overlap
+mb.box((SCREEN_X - 0.35, (ROOM_Y1 + OPEN_Y1) / 2, (OPEN_Z0 + OPEN_Z1) / 2), (0.5, ROOM_Y1 - OPEN_Y1, OPEN_Z1 - OPEN_Z0), M_TRAV)
 mb.obj("west_wall")
 NPAN = 8; pw = (OPEN_Y1 - OPEN_Y0) / NPAN
 mb = MB()
@@ -480,7 +486,7 @@ def chair_proto():
     for sx in (-1, 1):
         mb.box((sx * 0.29, 0.02, 0.66), (0.055, 0.36, 0.035), M_LEATHER)
         mb.box((sx * 0.29, -0.06, 0.56), (0.03, 0.03, 0.18), M_ALU)
-    return mb.obj("chair_proto", bevel=0.012, segs=3)
+    return mb.obj("chair_proto", bevel=0.026, segs=3)
 
 def mic_proto(led):
     mb = MB()
@@ -660,6 +666,26 @@ def post(path, frame):
     out += g[..., None] * 0.010 * (0.35 + 0.65 * np.sqrt(np.clip(lum, 0, 1)))
     Image.fromarray((np.clip(out, 0, 1) * 255.0 + 0.5).astype(np.uint8)).save(path, compress_level=6)
 
+# BENCH-START (temporary speed experiments, removed before delivery)
+_bp = os.path.join(HERE, "bench.json")
+if os.path.exists(_bp) and A.start == A.end:
+    import json
+    _b = json.load(open(_bp)).get(str(A.start), "")
+    print("BENCH variant", A.start, _b, flush=True)
+    if _b == "fastprefilter": cy.denoising_prefilter = 'FAST'
+    if _b == "noworld": sc.world.cycles.sampling_method = 'NONE'; bg.inputs["Strength"].default_value = 0.0
+    if _b == "nomblur": sc.render.use_motion_blur = False
+    if _b == "sunonly":
+        for o in sc.objects:
+            if o.type == 'LIGHT' and o.name != "sun": o.hide_render = True
+    if _b == "noalpha":
+        L_ = M_MASH.node_tree.links
+        for l in list(M_MASH.node_tree.nodes["Principled BSDF"].inputs["Alpha"].links): L_.remove(l)
+        mash.hide_render = True
+    if _b == "flatshade":
+        ov = bpy.data.materials.new("ov"); sc.view_layers[0].material_override = ov
+    if _b == "nodenoise": cy.use_denoising = False
+# BENCH-END
 if A.check:
     from bpy_extras.object_utils import world_to_camera_view
     for f in (1, 76, 151, 226):
