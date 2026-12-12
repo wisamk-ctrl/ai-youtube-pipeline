@@ -11,8 +11,8 @@ Only bpy + numpy + stdlib; no external files are read, nothing is written except
 Water is not a path-traced volume (too slow for the 60 s/frame budget at 2560x1440): Beer-Lambert extinction per
 colour channel is applied in the compositor from the mist pass (true camera distance), with an in-scatter colour
 graded indigo-violet (low) to cyan-teal (overhead) and soft looping light shafts that live only in that in-scatter.
-Light: Blender sun through a caustic pattern at the surface (dappled caustics on sand, cable and rubble), a wide
-violet-blue sky sun for the downwelling ambient (its shadows ignore the caustic sheet), and the only coloured
+Light: a teal-filtered Blender sun with moving surface caustics (evaluated in the sand/rubble/cable shaders at the
+point where each sun ray meets the surface), a wide violet-blue sky sun for the downwelling ambient, and the only coloured
 practical: a faint electric-cyan pulse travelling along the optical fibres inside a quarter-section cutaway.
 The exposed copper conductor is the warm gold accent.
 """
@@ -307,8 +307,41 @@ def mat_snow():
     b.inputs["Transmission Weight"].default_value = 0.35
     return m
 
+SURF = 7.5                                    # water surface height above the seabed (m)
+SUN_ROT = (math.radians(-24), 0, math.radians(28))
+import mathutils
+_L = mathutils.Euler(SUN_ROT).to_matrix() @ mathutils.Vector((0, 0, -1))   # direction the sunlight travels
+TO_SUN = (-_L.x, -_L.y, -_L.z)
+
+def add_caustics(m, lo=0.55, hi=1.45):
+    """Sunlight focused by the moving surface: evaluate a two-layer caustic network at the point where the sun ray
+    through this shading point meets the surface, and multiply the albedo by it. Same look as a transparent caustic
+    sheet in the sun's shadow rays, at a fraction of the cost. Loops: each layer drifts one period per clip."""
+    t = NT(m); b = t.N["Principled BSDF"]; src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+    g = t.n("ShaderNodeNewGeometry"); sp = t.n("ShaderNodeSeparateXYZ"); t.link(g.outputs["Position"], sp.inputs[0])
+    k = t.math('DIVIDE', t.math('SUBTRACT', SURF, sp.outputs[2]), TO_SUN[2])
+    xs = t.math('ADD', sp.outputs[0], t.math('MULTIPLY', k, TO_SUN[0])); ys = t.math('ADD', sp.outputs[1], t.math('MULTIPLY', k, TO_SUN[1]))
+    val = t.n("ShaderNodeValue"); drv(val.outputs[0], "default_value", "(frame - 1) / 300")
+    def layer(sign, off, scale):
+        ang = t.math('ADD', t.math('MULTIPLY', ys, 2 * math.pi / P), t.math('MULTIPLY', val.outputs[0], sign * 2 * math.pi))
+        cb = t.n("ShaderNodeCombineXYZ"); t.link(t.math('ADD', xs, off), cb.inputs[0])
+        t.link(t.math('ADD', t.math('MULTIPLY', t.math('COSINE', ang), RP), off * 0.7), cb.inputs[1])
+        t.link(t.math('SUBTRACT', t.math('MULTIPLY', t.math('SINE', ang), RP), off), cb.inputs[2])
+        vo = t.n("ShaderNodeTexVoronoi", voronoi_dimensions='3D', feature='DISTANCE_TO_EDGE'); vo.inputs["Scale"].default_value = scale
+        vo.inputs["Randomness"].default_value = 0.85; t.link(cb.outputs[0], vo.inputs["Vector"])
+        return t.maprange(vo.outputs["Distance"], 0.0, 0.07, 1.0, 0.0)
+    l1 = layer(1.0, 0.0, 2.6); l2 = layer(-1.0, 3.7, 3.4)
+    c = t.maprange(t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 0, 1, lo, hi)
+    mx = t.n("ShaderNodeMix", data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = 1.0
+    if src is not None: t.link(src, mx.inputs[6])
+    else: mx.inputs[6].default_value = b.inputs["Base Color"].default_value
+    cc = t.n("ShaderNodeCombineXYZ"); t.link(c, cc.inputs[0]); t.link(c, cc.inputs[1]); t.link(c, cc.inputs[2])
+    t.link(cc.outputs[0], mx.inputs[7]); t.link(mx.outputs[2], b.inputs["Base Color"])
+    return m
+
 M_SAND, M_SERV, M_ARM, M_CU, M_PE, M_TUBE, M_FIB = mat_sand(), mat_serving(), mat_armour(), mat_copper(), mat_pe(), mat_tube(), mat_fibre()
 M_ROCK, M_CORAL, M_FISH, M_SNOW = mat_rock(), mat_coral(), mat_fish(), mat_snow()
+for _m in (M_SAND, M_ROCK, M_CORAL, M_SERV): add_caustics(_m)
 
 # ============================================================ seabed tile (periodic heights, analytic normals)
 def build_seabed():
@@ -588,33 +621,10 @@ for k in range(-1, 7):
         drv(fo, "location", "%f + 0.08 * sin(2 * pi * 2 * (frame - 1) / 300 + %f)" % (fx, ph), 0)
         drv(fo, "rotation_euler", "0.10 * sin(2 * pi * 24 * (frame - 1) / 300 + %f)" % ph, 2)
 
-SURF = 7.5
-
-# ============================================================ caustic sheet at the surface (shadow rays only)
-mc = bpy.data.materials.new("caustic"); mc.use_nodes = True; t = NT(mc); t.N.remove(t.N["Principled BSDF"])
-val = t.n("ShaderNodeValue"); drv(val.outputs[0], "default_value", "(frame - 1) / 300")
-def layer(sign, off, scale):
-    vv, ww = t.periodic(phase=t.math('MULTIPLY', val.outputs[0], sign * 2 * math.pi))
-    v = t.n("ShaderNodeVectorMath", operation='ADD'); t.link(vv, v.inputs[0]); v.inputs[1].default_value = (off, off * 0.7, -off)
-    vo = t.n("ShaderNodeTexVoronoi", voronoi_dimensions='3D', feature='DISTANCE_TO_EDGE'); vo.inputs["Scale"].default_value = scale
-    vo.inputs["Randomness"].default_value = 0.85; t.link(v.outputs[0], vo.inputs["Vector"])
-    return t.maprange(vo.outputs["Distance"], 0.0, 0.06, 1.0, 0.0)
-l1 = layer(1.0, 0.0, 2.6); l2 = layer(-1.0, 3.7, 3.4)
-tr = t.math('ADD', 0.36, t.math('MULTIPLY', t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 0.64), clamp=True)
-mx = t.n("ShaderNodeMixShader"); dif = t.n("ShaderNodeBsdfDiffuse"); dif.inputs["Color"].default_value = (0, 0, 0, 1)
-tsp = t.n("ShaderNodeBsdfTransparent")
-t.link(tr, mx.inputs[0]); t.link(dif.outputs[0], mx.inputs[1]); t.link(tsp.outputs[0], mx.inputs[2])
-t.link(mx.outputs[0], t.N["Material Output"].inputs["Surface"])
-pme = bpy.data.meshes.new("caustic"); pme.from_pydata([(-30, -30, 0), (30, -30, 0), (30, 70, 0), (-30, 70, 0)], [], [(0, 1, 2, 3)])
-pme.materials.append(mc)
-po = place(pme, "caustic", (0, 0, SURF + 0.3))
-for a in ("visible_camera", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
-    setattr(po, a, False)
-
-# ============================================================ lights: sun through the caustic sheet; downwelling sky
-sun = bpy.data.lights.new("sun", 'SUN'); sun.energy = 6.0; sun.angle = math.radians(1.2); sun.color = (0.62, 0.90, 0.92)
+# ============================================================ lights: sun (caustics are in the surface shaders); downwelling sky
+sun = bpy.data.lights.new("sun", 'SUN'); sun.energy = 4.0; sun.angle = math.radians(1.2); sun.color = (0.62, 0.90, 0.92)
 so = bpy.data.objects.new("sun", sun); COL.objects.link(so)
-so.rotation_euler = (math.radians(-24), 0, math.radians(28))
+so.rotation_euler = SUN_ROT
 
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; t = NT(wd)
 tc = t.n("ShaderNodeTexCoord"); sp = t.n("ShaderNodeSeparateXYZ"); t.link(tc.outputs["Generated"], sp.inputs[0])
@@ -625,7 +635,7 @@ e = ramp.color_ramp.elements.new(0.35); e.color = lin("#2a2c7a")
 bg = t.N["Background"]; t.link(ramp.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.0
 blockers = bpy.data.collections.new("blockers")
 for ob in list(COL.objects):
-    if ob.name != "caustic" and ob.type == 'MESH': blockers.objects.link(ob)
+    if ob.type == 'MESH': blockers.objects.link(ob)
 sky = bpy.data.lights.new("sky", 'SUN'); sky.energy = 1.4; sky.angle = math.radians(150); sky.color = (0.50, 0.50, 1.0)
 sko = bpy.data.objects.new("sky", sky); COL.objects.link(sko); sko.rotation_euler = (math.radians(-8), 0, 0)
 try:
@@ -655,7 +665,7 @@ cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 cy.max_bounces = 2; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
-cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
+cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = False; cy.seed = 0
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
