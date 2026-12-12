@@ -14,7 +14,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--haze", choices=["mist", "volume", "none"], default="mist"); ap.add_argument("--seed", type=int, default=0)
 A = ap.parse_args()
@@ -85,9 +85,6 @@ def perforated_door(name, col):
     op = N.new("ShaderNodeMath"); op.operation = 'MULTIPLY'; L.new(hole, op.inputs[0]); L.new(near.outputs[0], op.inputs[1])
     dk = N.new("ShaderNodeMix"); dk.data_type = 'RGBA'; dk.inputs[6].default_value = lin(col); dk.inputs[7].default_value = (0.004, 0.004, 0.006, 1)
     L.new(hole, dk.inputs[0]); L.new(dk.outputs[2], b.inputs["Base Color"])
-    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.9; bump.inputs["Distance"].default_value = 0.001
-    inv = N.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(hole, inv.inputs[1])
-    L.new(inv.outputs[0], bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"])
     tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
     L.new(op.outputs[0], mx.inputs[0]); L.new(N["Principled BSDF"].outputs[0], mx.inputs[1]); L.new(tr.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], N["Material Output"].inputs["Surface"])
@@ -98,9 +95,6 @@ def perforated_bezel(name, col, scale):
     hole = hole_mask(nt, scale, 0.33)
     mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[6].default_value = lin(col); mx.inputs[7].default_value = (0.002, 0.002, 0.003, 1)
     L.new(hole, mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
-    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.8; bump.inputs["Distance"].default_value = 0.0015
-    inv = N.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(hole, inv.inputs[1])
-    L.new(inv.outputs[0], bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"])
     return m
 
 class MB:
@@ -135,6 +129,8 @@ M = dict(
     door=perforated_door("door", "#1a1a20"), doorframe=wear(mat("doorframe", "#121216", 0.55, 0.4), 20.0, 0.45, 0.7),
     cab_g=mat("cab_g", "#3a3d46", 0.55), cab_b=mat("cab_b", "#2347b8", 0.5), cab_a=mat("cab_a", "#c98a1a", 0.5), mgr=mat("mgr", "#0e0e12", 0.6, 0.3),
 )
+for k in ("ledc", "ledb", "leda", "gold"):
+    M[k].cycles.emission_sampling = 'NONE'        # thousands of tiny emitters: never sample them as lights (big speed-up)
 RMATS = ["frame", "bez", "bez2", "rail", "handle", "blank", "ledc", "ledb", "leda", "gold", "door", "doorframe", "cab_g", "cab_b", "cab_a", "mgr"]
 RI = {k: i for i, k in enumerate(RMATS)}
 
@@ -202,9 +198,6 @@ def tile_mat(name, perf):
         hole = hole_mask(nt, 55.0, 0.30, plane="XY")
         mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[7].default_value = (0.003, 0.003, 0.004, 1)
         L.new(mixc.outputs[2], mx.inputs[6]); L.new(hole, mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
-        bump = N.new("ShaderNodeBump"); bump.inputs["Distance"].default_value = 0.004; bump.inputs["Strength"].default_value = 1.0
-        inv = N.new("ShaderNodeMath"); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(hole, inv.inputs[1])
-        L.new(inv.outputs[0], bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"])
     else:
         L.new(mixc.outputs[2], b.inputs["Base Color"])
     return m
@@ -252,7 +245,7 @@ for side in (-1, 1):
 mb.obj("strips", [M_CYAN, M_MAG])
 
 # overhead fixtures: area lights do the lighting, dim diffuser meshes are what the camera sees
-M_DIFF = mat("diffuser", "#000000", 0.5, 0, "#eef4ff", 4.0); M_HOUS = mat("housing", "#2a2b33", 0.4, 0.8)
+M_DIFF = mat("diffuser", "#000000", 0.5, 0, "#eef4ff", 4.0); M_DIFF.cycles.emission_sampling = 'NONE'; M_HOUS = mat("housing", "#2a2b33", 0.4, 0.8)
 mb = MB(); hb = MB()
 for i in range(I0, I1, 2):
     y = (i + 0.2) * RW
@@ -301,9 +294,9 @@ for fc in curves:
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-cy.denoising_prefilter = 'ACCURATE'
+cy.denoising_prefilter = 'FAST'
 cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; sc.world.light_settings.ao_factor = 1.0; sc.world.light_settings.distance = 3.0
 cy.ao_bounces_render = 1
