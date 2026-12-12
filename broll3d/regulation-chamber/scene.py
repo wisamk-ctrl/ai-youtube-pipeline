@@ -126,7 +126,7 @@ def arc_coords(N, L, radius):
     L.new(sp.outputs[2], out.inputs[2])
     return out.outputs[0]
 
-def wood_mat(name, dark="#3a2417", light="#6b4529", rough=0.38, coat=0.35, curved_r=None):
+def wood_mat(name, dark="#3a2417", light="#6b4529", rough=0.30, coat=0.0, curved_r=None):
     """oiled walnut: long stretched grain with figure, fine pores, wipe-mark roughness variation"""
     m, N, L, b = new_mat(name); pr(m, dark, rough, 0, coat)
     b.inputs["Coat Roughness"].default_value = 0.08
@@ -219,7 +219,7 @@ def leather_mat():
 
 def carpet_mat():
     m, N, L, b = new_mat("carpet"); pr(m, "#20264a", 0.95, 0, 0, 0.2)
-    b.inputs["Sheen Weight"].default_value = 0.6; b.inputs["Sheen Tint"].default_value = lin("#8a90c8")
+    b.inputs["Sheen Weight"].default_value = 0.0; b.inputs["Sheen Tint"].default_value = lin("#8a90c8")
     vec = N.new("ShaderNodeTexCoord").outputs["Object"]
     nz = node(N, "ShaderNodeTexNoise", Scale=400.0, Detail=2.0); L.new(vec, nz.inputs[0])
     nz2 = node(N, "ShaderNodeTexNoise", Scale=3.0, Detail=3.0); L.new(vec, nz2.inputs[0])
@@ -575,7 +575,7 @@ sun.rotation_euler = to_sun.to_track_quat('Z', 'Y').to_euler(); sld.angle = math
 # warm cove light around the ceiling edge of the horseshoe (practical), and an indigo ambient fill
 for (x, y, sx, sy) in ((0, 7.5, 14.0, 0.3), (9.8, 0.0, 0.3, 16.0)):
     light("cove_" + str(x), 'AREA', (x, y, ROOM_Z - 0.15), 180.0 if sx > 1 else 260.0, (1.0, 0.80, 0.60), sx, sy)
-light("indigo_fill", 'AREA', (2.0, -1.0, ROOM_Z - 0.3), 260.0, lin("#4c46c8"), 12.0, 12.0)
+light("indigo_fill", 'AREA', (2.0, -1.0, ROOM_Z - 0.3), 340.0, lin("#4c46c8"), 12.0, 12.0)
 light("display_spill", 'AREA', (0, ROOM_Y1 - 0.6, 3.0), 120.0, lin("#3b5fe0"), 8.0, 2.6, rot=(math.radians(-90), 0, 0))
 # east-wall grazers (warm white, from a hidden bronze slot at floor level)
 light("east_graze", 'AREA', (ROOM_X1 - 0.3, 0, 0.25), 220.0, (1.0, 0.76, 0.52), 0.15, 18.0, rot=(0, math.radians(-20), 0))
@@ -621,7 +621,7 @@ cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold =
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'FAST'
 except Exception: pass
-cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 7
