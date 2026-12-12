@@ -792,7 +792,7 @@ cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; c
 sc.render.use_persistent_data = True
 try: cy.use_guiding = False
 except Exception: pass
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+sc.render.use_motion_blur = False; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'
