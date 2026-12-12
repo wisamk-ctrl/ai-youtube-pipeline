@@ -434,7 +434,7 @@ pivot = empty("binpivot", parent=SH)
 gold_bin = bpy.data.objects.new("goldbin", BIN_ME); sc.collection.objects.link(gold_bin); gold_bin.parent = pivot
 md = gold_bin.modifiers.new("bv", 'BEVEL'); md.width = 0.0016; md.segments = 2; md.limit_method = 'ANGLE'; md.harden_normals = True
 # the gold: a stack of thin gilded data cartridges inside, lit from within
-M_GOLD = mat("goldglow", "#D9B13B", 0.3, 0.0, "#E0A92E", 4.0)
+M_GOLD = mat("goldglow", "#C99A2A", 0.3, 0.0, "#D99A1E", 4.0)
 M_GOLDM = mat("goldmetal", "#D9B13B", 0.22, 1.0)
 gm = MB(); r = random.Random(7)
 for i in range(9):
@@ -442,7 +442,7 @@ for i in range(9):
     gm.box(x, x + 0.04, -0.15, 0.15, 0.016, 0.016 + h, i % 2)
 gc = gm.obj("goldcontents", [M_GOLD, M_GOLDM], bevel=0.002); gc.parent = pivot; gc.location = (0, 0, 0)
 gl = bpy.data.lights.new("goldlight", 'POINT'); gl.color = lin("#E0B54A")[:3]; gl.shadow_soft_size = 0.08
-glo = bpy.data.objects.new("goldlight", gl); sc.collection.objects.link(glo); glo.parent = pivot; glo.location = (0, 0, 0.33)
+glo = bpy.data.objects.new("goldlight", gl); sc.collection.objects.link(glo); glo.parent = pivot; glo.location = (0, 0, 0.25)
 GOLD_EM = M_GOLD.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 
 # background shuttles (they idle and shift further down the aisle)
@@ -502,6 +502,7 @@ l.color = lin("#d8f2ff")[:3]; lo = bpy.data.objects.new("fx", l); sc.collection.
 # violet ambient: long soft coves high above both racks
 for xv in (0.0,):
     l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.6; l.size_y = Y1 - Y0; l.energy = 5200
+    l.use_shadow = False                      # ambient fill: unshadowed (long shadow rays through the aisle are the cost)
     l.color = lin("#7a4fe6")[:3]; lo = bpy.data.objects.new("violet", l); sc.collection.objects.link(lo)
     lo.location = (xv, (Y0 + Y1) / 2, HT + 0.8)
 
@@ -563,8 +564,8 @@ for f in range(-2, NF + 4):
         set_finger(FING, end, amt)
     for _, _, fo in FING: fo.keyframe_insert("rotation_euler", frame=f)
     out = min(1.0, max(0.0, (bx + D) / D))
-    GOLD_EM.default_value = 3.0 + 6.0 * out; GOLD_EM.keyframe_insert("default_value", frame=f)
-    gl.energy = 8.0 + 30.0 * out; gl.keyframe_insert("energy", frame=f)
+    GOLD_EM.default_value = 1.6 + 3.2 * out; GOLD_EM.keyframe_insert("default_value", frame=f)
+    gl.energy = 5.0 + 15.0 * out; gl.keyframe_insert("energy", frame=f)
     for root, y0, amp, ph in BG:
         root.location = (0, bg_y(y0, amp, ph, t), root.location[2]); root.keyframe_insert("location", frame=f)
     p, r_ = cam_pose(t)
@@ -573,10 +574,15 @@ for f in range(-2, NF + 4):
     fd = math.sqrt((0 - p[0]) ** 2 + (y - p[1]) ** 2 + (zl(SL) + 0.2 - p[2]) ** 2)
     cam.dof.focus_distance = fd; cam.keyframe_insert("dof.focus_distance", frame=f)
 
+# decorative emitters are seen, not sampled as lights (the area lights do the lighting)
+for k in ("strip", "diffuser", "led_c", "led_a"):
+    M[k].cycles.emission_sampling = 'NONE'
+bpy.data.materials["amberlamp"].cycles.emission_sampling = 'NONE'
+
 # =============================================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.use_light_tree = False; cy.adaptive_threshold = 0.04
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.use_light_tree = False; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 8
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
