@@ -316,7 +316,77 @@ def blackbody(k):
     return lin("#%02x%02x%02x" % tuple(int(max(0, min(255, c))) for c in (r, g, bl)))
 
 # ---------------- materials ----------------
-M_WALL = concrete("concrete_wall", "#8d8a83")
+
+# ---------------- concrete walls from a texture generated here with numpy (cheaper to render than a noise stack) --------
+import numpy as np
+TILE = 4.8                     # metres covered by one texture tile (4 x 2 formwork panels of 1.2 x 2.4 m)
+def _vnoise(n, cu, cv, rng):
+    """tileable value noise, cu x cv cells over an n x n tile, smoothstep interpolation"""
+    g = rng.random_sample((cv, cu))
+    def axis(c):
+        x = np.arange(n) * c / n; i0 = np.floor(x).astype(int); f = x - i0; f = f * f * (3 - 2 * f)
+        return i0 % c, (i0 + 1) % c, f
+    a0, a1, fu = axis(cu); b0, b1, fv = axis(cv)
+    top = g[b0][:, a0] * (1 - fu) + g[b0][:, a1] * fu
+    bot = g[b1][:, a0] * (1 - fu) + g[b1][:, a1] * fu
+    return top * (1 - fv)[:, None] + bot * fv[:, None]
+def _fbm(n, cu, cv, octaves, rng, gain=0.5):
+    acc = np.zeros((n, n)); amp = 1.0; tot = 0.0
+    for o in range(octaves):
+        acc += amp * _vnoise(n, cu * 2 ** o, cv * 2 ** o, rng); tot += amp; amp *= gain
+    return acc / tot
+def _ramp(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+def concrete_tile(n=2048, seed=7):
+    """RGBA float tile: R = brightness multiplier, G = rust amount, B = height, A = roughness. Rows run up (v)."""
+    rng = np.random.RandomState(seed); px = TILE / n
+    u = (np.arange(n) + 0.5) * px; v = u.copy(); U, V = np.meshgrid(u, v)
+    mott = _fbm(n, 6, 6, 4, rng); mott2 = _fbm(n, 40, 40, 3, rng); fine = _fbm(n, 512, 512, 2, rng)
+    su = np.abs((U / 1.2 + 0.5) % 1 - 0.5) * 1.2; sv = np.abs((V / 2.4 + 0.5) % 1 - 0.5) * 2.4
+    seam = np.maximum(1 - _ramp(su, 0.0012, 0.004), 1 - _ramp(sv, 0.0012, 0.004))
+    lip = np.maximum(1 - _ramp(su, 0.004, 0.02), 1 - _ramp(sv, 0.004, 0.02))
+    tone = 0.9 + 0.18 * rng.random_sample((2, 4))[(V // 2.4).astype(int) % 2, (U // 1.2).astype(int) % 4]
+    du = np.abs((U / 0.6) % 1 - 0.5) * 0.6; dv = np.abs((V / 0.6) % 1 - 0.5) * 0.6
+    td = np.hypot(du, dv); hole = 1 - _ramp(td, 0.016, 0.022); ring = (1 - _ramp(td, 0.02, 0.05)) - hole
+    streak = _ramp(_fbm(n, 34, 2, 3, rng), 0.52, 0.68) * _ramp(_fbm(n, 2, 2, 3, rng), 0.4, 0.65)
+    tv = ((V - 0.3) / 0.6) % 1                                   # 0 at a tie, rising: tails run down from each tie
+    tie_r = rng.random_sample((8, 8))[(V // 0.6).astype(int) % 8, (U // 0.6).astype(int) % 8]   # only some ties bleed
+    tail = (1 - _ramp(du, 0.003, 0.022 + 0.01 * _fbm(n, 8, 40, 2, rng))) * _ramp(tv, 0.6, 0.97) * _ramp(tie_r, 0.6, 0.9)
+    tail *= _ramp(_fbm(n, 10, 6, 3, rng), 0.3, 0.7)
+    pores = (rng.random_sample((n, n)) > 0.9965).astype(float)
+    pores = np.maximum(pores, np.roll(pores, 1, 0) * 0.6); pores = np.maximum(pores, np.roll(pores, 1, 1) * 0.6)
+    grain = np.sin(V * 2 * np.pi * 6.0 + 9.0 * _fbm(n, 3, 24, 2, rng)) * 0.5 + 0.5
+    val = tone * (0.86 + 0.24 * _ramp(mott, 0.3, 0.7)) * (0.94 + 0.11 * _ramp(mott2, 0.3, 0.7))
+    val *= (1 - 0.32 * streak) * (1 - 0.35 * seam) * (1 - 0.75 * hole) * (1 - 0.12 * ring) * (1 - 0.5 * pores)
+    h = 0.35 * fine + 0.10 * grain + 0.5 * lip - 0.6 * seam - 1.6 * hole - 0.8 * pores
+    rough = 0.72 + 0.18 * _ramp(mott2, 0.3, 0.7) - 0.12 * streak
+    img = np.dstack([val, np.clip(tail * 0.35 + streak * 0.08, 0, 1), (h + 2.0) / 3.0, rough]).astype(np.float32)
+    im = bpy.data.images.new("concrete_tile", n, n, alpha=True, float_buffer=True)
+    im.colorspace_settings.name = 'Non-Color'; im.alpha_mode = 'CHANNEL_PACKED'
+    im.pixels.foreach_set(img.ravel()); im.pack()
+    return im
+
+def concrete_tex(name, base):
+    """walls and ceilings: formwork tile texture + procedural rising damp and a large-scale break-up noise"""
+    m = mat(name, base, 0.8); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
+    u, v, az, p = planar_uv(nb)
+    tx = nb.N.new("ShaderNodeTexImage"); tx.image = CONCRETE_IMG; tx.interpolation = 'Linear'; tx.extension = 'REPEAT'
+    nb.link(nb.comb(nb.math('DIVIDE', u, TILE), nb.math('DIVIDE', v, TILE), 0.0), tx.inputs["Vector"])
+    sp = nb.N.new("ShaderNodeSeparateColor"); nb.link(tx.outputs["Color"], sp.inputs[0])
+    big = nb.mr(nb.noise(nb.comb(nb.math('MULTIPLY', u, 0.37), nb.math('MULTIPLY', v, 0.37), 0.0), 1.0, 2, 0.5, '2D'), 0.3, 0.7, 0.9, 1.08)
+    dline = nb.math('ADD', 0.28, nb.math('MULTIPLY', nb.noise(nb.comb(nb.math('MULTIPLY', u, 2.0), 0.0, 0.0), 1.0, 2, 0.5, '2D'), 0.35))
+    damp = nb.math('MULTIPLY', nb.mr(nb.math('SUBTRACT', v, dline), -0.05, 0.05, 1.0, 0.0, True), nb.math('SUBTRACT', 1.0, az))
+    val = nb.math('MULTIPLY', nb.math('MULTIPLY', sp.outputs[0], big), nb.math('SUBTRACT', 1.0, nb.math('MULTIPLY', damp, 0.3)))
+    col = nb.mixc(1.0, lin(base), nb.gray(val), 'MULTIPLY')
+    col = nb.mixc(sp.outputs[1], col, lin("#5a4532"))
+    nb.link(col, b.inputs["Base Color"]); nb.link(tx.outputs["Alpha"], b.inputs["Roughness"])
+    nb.link(nb.bump(sp.outputs[2], 0.5, 0.012), b.inputs["Normal"])
+    camera_only_detail(m, base, 0.8)
+    return m
+CONCRETE_IMG = concrete_tile()
+
+M_WALL = concrete_tex("concrete_wall", "#8d8a83")
 M_FLOOR = concrete("concrete_floor", "#77746e", floor=True)
 M_DOOR = painted_steel("door_paint", "#3b4049", (0.34, 0.6), 4.0)
 M_DOOR2 = painted_steel("door_trim", "#2b2e34", (0.4, 0.65), 5.0)
