@@ -1,0 +1,8 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/regulation-chamber/scene.py:72: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/regulation-chamber/scene.py:591: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  try: w.use_nodes = True
+00:00.465  cycles           | WARNING CUEW initialization failed: Error opening the library
+BENCH variant 2 nomblur
+01:59.500  render           | Saved: 'out/frame_0002.png'
+FRAME 2  118.9 s  2560x1440 samples=16
