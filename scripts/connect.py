@@ -25,7 +25,7 @@ GOOGLE_REDIRECT = "http://localhost"   # the browser shows "can't connect"; the 
 IG_SCOPES = "instagram_business_basic,instagram_business_content_publish,instagram_business_manage_comments,instagram_business_manage_insights"
 TT_SCOPES = "user.info.basic,video.publish,video.upload"
 LI_SCOPES = "openid profile w_member_social"
-FB_SCOPES = "pages_show_list,pages_manage_posts,pages_read_engagement,publish_video"
+FB_SCOPES = "pages_show_list,pages_manage_posts,pages_read_engagement"   # publish_video: "Invalid Scopes" for our app (2026-12-12), and Reels and Page videos do not need it
 FB = "https://graph.facebook.com/v23.0"
 
 

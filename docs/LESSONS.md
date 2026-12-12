@@ -1428,3 +1428,14 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Moving a Page between business portfolios cuts off Composio** (its Facebook access is per portfolio). The
   `connect` check showed "no Page connected" until AI This Week was ticked under Business integrations.
 - **Not yet proven:** a real Reel through the own app, and whether its "AI info" label shows. Check the first one.
+
+## 2026-12-12 — the direct Facebook route sent no AI label
+- **Found before it went live:** `FacebookPage.post_reel` (our own Page token) never sent the AI-generated flag;
+  only the Composio route did. Setting `FACEBOOK_PAGE_TOKEN` would have dropped the "AI content" label from every
+  Page Reel. No Reel went out that way: the token had never been set.
+- **Fix:** the finish call sends `is_ai_generated` (the name Composio's tool exposes for the same Graph call; Meta's
+  reference was not checked). If Facebook refuses the flag the Reel still posts and the record says
+  `ai_label: refused`. `facebook_poster` takes the relay as a fallback for refusals before publishing; a failure at
+  the publish call is `unconfirmed`. Tests: `tests/test_facebook.py`.
+- **Sign-in link:** `publish_video` removed from `FB_SCOPES` (Meta: "Invalid Scopes: publish_video").
+- **Check on the first Reel through the own token:** the "AI content" label on the Page.
