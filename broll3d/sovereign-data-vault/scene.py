@@ -610,7 +610,7 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-try: cy.denoising_prefilter = 'ACCURATE'
+try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
@@ -652,8 +652,24 @@ except Exception as e:
 if A.build_only:
     print("BUILD OK", len(bpy.data.objects), "objects", len([o for o in bpy.data.objects if o.type == 'LIGHT']), "lights"); raise SystemExit
 
+# small emissive parts (LEDs, lenses, diffusers) are seen, not sampled as lights: the area lights do the lighting
+for m in bpy.data.materials:
+    try: m.cycles.emission_sampling = 'NONE'
+    except Exception: pass
+
+PROFILE = True   # TEMP: frame-number selects a variant to find the cost
+def variant(f):
+    if not PROFILE: return
+    cy.use_light_tree = (f != 149)
+    sc.render.use_motion_blur = (f != 150)
+    cy.transparent_max_bounces = 0 if f == 151 else 6
+    sc.render.use_compositing = (f != 152)
+    for o in bpy.data.objects:
+        for md in o.modifiers: md.show_render = (f != 153)
+
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
+    variant(f)
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
