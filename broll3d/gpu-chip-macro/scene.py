@@ -566,13 +566,18 @@ def ring_object(name, outer, inner, z0, h, mat, bevel=0.00025):
 
 
 def spheres_object(name, centers, r, mat):
+    """One low-poly sphere template replicated with numpy (bmesh ops on a growing mesh are quadratic)."""
     bm = bmesh.new()
-    for c in centers:
-        bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r,
-                                  matrix=Matrix.Translation(Vector(c)))
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
+    bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r)
+    tv = np.array([v.co[:] for v in bm.verts])
+    tf = [[v.index for v in f.verts] for f in bm.faces]
     bm.free()
+    nv = len(tv)
+    verts = (np.asarray(centers)[:, None, :] + tv[None]).reshape(-1, 3)
+    faces = [[i + k * nv for i in f] for k in range(len(centers)) for f in tf]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts.tolist(), [], faces)
+    me.update()
     for poly in me.polygons:
         poly.use_smooth = True
     ob = link(bpy.data.objects.new(name, me))
@@ -849,6 +854,7 @@ def setup_render(scn, args):
     c.denoiser = "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     c.denoising_prefilter = "ACCURATE"
+    c.denoising_quality = "BALANCED"
     c.max_bounces = 3
     c.diffuse_bounces = 1
     c.glossy_bounces = 2
@@ -862,7 +868,7 @@ def setup_render(scn, args):
     c.caustics_refractive = False
     c.use_animated_seed = True
     c.seed = 17
-    c.use_light_tree = True
+    c.use_light_tree = False  # only 4 lights; emissive meshes are not sampled
     c.texture_limit_render = "OFF"
     vs = scn.view_settings
     vs.view_transform = "AgX"
@@ -939,11 +945,6 @@ def main():
         t0 = time.time()
         scn.frame_set(f)
         scn.render.filepath = os.path.join(os.path.abspath(args.out), f"frame_{f:04d}.png")
-        dbg = os.path.join(HERE, "debug_profile.txt")
-        if os.path.exists(dbg):  # temporary profiling hook
-            scn.render.use_compositing = (f != 150)
-            scn.cycles.use_denoising = (f != 151)
-            scn.render.use_motion_blur = (f != 152)
         bpy.ops.render.render(write_still=True)
         print(f"frame {f} rendered in {time.time() - t0:.1f}s", flush=True)
 
