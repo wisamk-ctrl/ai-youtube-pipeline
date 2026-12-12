@@ -126,7 +126,7 @@ What comes next is my personal view, not news.
 [Visual: stock glowing circuit board macro]
 I think licensing is a logical step.
 
-[Visual: stock engineers walking through a data centre hall]
+[Visual: title Sensitive systems, clear responsibility]
 If you build a facility that runs sensitive systems, you're responsible for what happens inside it.
 
 [Pause]
@@ -342,6 +342,7 @@ at about $1.8 billion.
 [Visual: stock large data centre building exterior with cooling units]
 And according to TRT World, Koç has its eye on the expansion of AI data centres.
 
+[Visual: title Why it matters here]
 Why does this matter to us here in the region?
 
 [Pause]
@@ -386,6 +387,7 @@ And its AI factory, a data centre built to run AI, runs on American NVIDIA chips
 [Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
 And Bloomberg describes Huang as turning NVIDIA into the world's gatekeeper of computing power.
 
+[Visual: title What's the point?]
 So, what's the point here?
 
 [Pause]
@@ -531,7 +533,7 @@ And brands in the region face a decision: be inside someone else's agent, build 
 
 [Pause]
 
-[Visual: stock global semiconductor chip supply circuit animation]
+[Visual: title Rules written elsewhere, felt here]
 Third: the rules on chip sales and the rules on encryption are being written elsewhere, and their impact reaches us here.
 
 [Pause]
