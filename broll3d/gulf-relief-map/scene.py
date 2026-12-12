@@ -347,6 +347,7 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
 cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"
+cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"
 cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 7
