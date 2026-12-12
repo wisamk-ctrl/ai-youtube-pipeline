@@ -284,8 +284,10 @@
   "start": 114.43,
   "end": 120.79,
   "seconds": 6.36,
-  "notes": [],
-  "asset": "shot_021_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f0d2151b252370d79fe23046.mp4",
   "line": "فالمشتريات وتوطين البيانات والامتثال ممكن يصير إلهم مرجع واضح: الترخيص نفسه"
  },
  {
@@ -310,8 +312,10 @@
   "start": 128.11,
   "end": 135.95,
   "seconds": 7.84,
-  "notes": [],
-  "asset": "shot_023_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "8fc21a401e02f357edb70265.mp4",
   "line": "وإنت كموظف؟ الداتا سنتر اللي بتشتغل عليه أدواتك ممكن قريب يكون إله ترخيص إماراتي، وبتقدر تسأل عنه"
  },
  {
@@ -691,9 +695,10 @@
   "end": 282.52,
   "seconds": 4.62,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_051_stock.mp4",
+  "asset": "c43e8014e5912c69c5a2b610.mp4",
   "line": "هلّأ شو معناه؟ البراندات بالمنطقة قدّامها تلات خيارات"
  },
  {
@@ -720,9 +725,10 @@
   "end": 292.48,
   "seconds": 4.98,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_053_stock.mp4",
+  "asset": "3536fb09b00424c11dd2c1a8.mp4",
   "line": "مين رح يحسّ بهاد الفرق هون؟ المتاجر والتطبيقات أول ناس"
  },
  {
@@ -773,10 +779,8 @@
   "start": 310.96,
   "end": 315.48,
   "seconds": 4.52,
-  "notes": [
-   "no stock result; house network animation"
-  ],
-  "asset": "255dd1aed894607b1ef91c8f.mp4",
+  "notes": [],
+  "asset": "shot_057_stock.mp4",
   "line": "فشاشة الموافقة وسجلّ النشاط صاروا هم أدوات رقابتك"
  },
  {
@@ -1228,7 +1232,8 @@
   "seconds": 5.61,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "770ca88e11b1c74b429e349b.mp4",
   "line": "وخبر أخير من عالم الموديلات أنثروبيك (Anthropic)، الشركة اللي بتعمل مساعد"
