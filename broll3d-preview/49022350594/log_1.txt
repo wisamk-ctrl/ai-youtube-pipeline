@@ -1,0 +1,14 @@
+00:00.259  cycles           | WARNING CUEW initialization failed: Error opening the library
+Traceback (most recent call last):
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/solar-power-ai/scene.py", line 1251, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/solar-power-ai/scene.py", line 1215, in main
+    M = materials()
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/solar-power-ai/scene.py", line 1102, in materials
+    M['office_glass'] = mat_office_glass()
+                        ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/solar-power-ai/scene.py", line 525, in mat_office_glass
+    t.m.emission_sampling = 'NONE'
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Material' object has no attribute 'emission_sampling'
