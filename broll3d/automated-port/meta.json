@@ -1,0 +1,16 @@
+{
+  "slug": "automated-port",
+  "key": "automated container port at dusk, cranes and driverless carriers",
+  "says": "Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the ground.",
+  "topics": ["AI and jobs in the Gulf", "trade", "logistics", "port automation", "autonomous vehicles", "S3.5"],
+  "avoid": ["logos or text on containers", "flags", "faces", "named real ports or operators"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 58,
+  "sec_per_frame_1440": 96,
+  "sec_per_frame_1440_note": "GitHub runner, 16 spp, adaptive 0.05, OIDN accurate: 96 s and 105 s on two runs, 184 s on one slower runner; 1080 stills 56-59 s",
+  "version": 3,
+  "colours": {"cyan #22D3EE": "carrier status strips, crane cab light", "amber #F59E0B": "obstruction lights, carrier beacons", "gold #D9B13B": "hero crane trolley lamp on the lifted box", "warm white": "mast floods, ship lights", "neutral white": "crane floods", "violet/indigo": "dusk haze and shadow toe"}
+}
