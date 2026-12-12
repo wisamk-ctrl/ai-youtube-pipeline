@@ -50,6 +50,7 @@ SUN_EL = math.radians(6.0)
 SUN_ROT = math.radians(325.0)     # azimuth vector (sin r, cos r): ahead-left of the camera (+Y)
 SUN_DIR = Vector((math.sin(SUN_ROT) * math.cos(SUN_EL), math.cos(SUN_ROT) * math.cos(SUN_EL), math.sin(SUN_EL)))
 BG = 0.30                         # sky strength
+MAX_DETAIL = 1.0                  # noise octave cap: shading cost is the render-time budget
 CAM_H = 0.85                      # lens height above asphalt
 LANE = 3.75                       # edge line offset from centre line
 ROAD_HALF = 5.3                   # paved half-width (lanes + shoulders)
@@ -141,7 +142,7 @@ class E:
         n = s.N.new('ShaderNodeTexNoise'); n.noise_dimensions = dim
         s.put(vec, n.inputs['Vector'])
         if dim == '4D': s.put(w, n.inputs['W'])
-        n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = detail
+        n.inputs['Scale'].default_value = 1.0; n.inputs['Detail'].default_value = min(detail, MAX_DETAIL)
         n.inputs['Roughness'].default_value = rough; n.inputs['Distortion'].default_value = distortion
         return n.outputs['Color'] if color else n.outputs['Factor']
 
@@ -246,8 +247,8 @@ def road_material():
     X, Y, Z = e.sep(pos)
     ax = e.abs(X)
     # aggregate: rounded stones + speckle + blotchy stains
-    agg = e.vor(e.per(X, Y, 70.0, 70.0, 0.0), e.mul(Z, 70.0), 'F1')
-    stones = e.sstep(0.62, 0.05, agg)
+    agg = e.noise(e.per(X, Y, 90.0, 90.0, 0.0), 0.0, 0.0)
+    stones = e.sstep(0.5, 0.72, agg)
     speck = e.noise(e.per(X, Y, 22.0, 22.0, 11.0), 0.5, 3.0, 0.6)
     stain = e.noise(e.per(X, Y, 0.3, 0.3, 37.0), 1.7, 4.0, 0.6)
     # wheel paths (polished, darker), oil drip line in lane centre
@@ -283,8 +284,6 @@ def road_material():
     wob = e.mul(e.sub(e.noise(e.per(0.0, Y, 0.0, 0.9, 131.0), 0.0, 3.0, 0.6), 0.5), 0.07)
     joint = e.abs(e.sub(X, wob))
     crack = e.mx(crack, e.mul(e.sstep(0.005, 0.0015, joint), e.sstep(0.35, 0.5, e.noise(e.per(0.0, Y, 0.0, 0.2, 141.0), 0.2))))
-    edgec = e.abs(e.sub(ax, e.add(4.55, e.mul(wob, 2.5))))
-    crack = e.mx(crack, e.mul(e.sstep(0.006, 0.0015, edgec), e.sstep(0.4, 0.55, e.noise(e.per(X, Y, 0.1, 0.3, 151.0), 0.6))))
     # tar snakes: glossy black crack sealant along some cracks and the centre joint
     tv = wiggle(e.per(X, Y, 0.42, 0.42, 161.0), 0.25, 2.0, 171.0)
     td = e.vor(tv, 0.0, 'DISTANCE_TO_EDGE')
@@ -292,7 +291,7 @@ def road_material():
     tw = e.remap(tsn, 0.3, 0.7, 0.008, 0.02)
     tar = e.mul(e.sstep(tw, e.mul(tw, 0.55), td), e.sstep(0.53, 0.6, e.noise(e.per(X, Y, 0.07, 0.07, 181.0), 0.0, 2.0)))
     tar = e.mx(tar, e.mul(e.sstep(0.045, 0.028, joint), e.sstep(0.45, 0.56, e.noise(e.per(0.0, Y, 0.0, 0.12, 191.0), 0.0, 2.0))))
-    tar = e.mx(tar, seam)
+    tar = e.mx(tar, e.mul(seam, 0.6))
     crack = e.mul(crack, e.one_minus(tar))
     # paint: dashed centre line (3 m dash, 7 m gap) and solid edge lines, worn and sanded
     fy = e.fmod(Y, 10.0)
@@ -318,7 +317,7 @@ def road_material():
     base = e.mixc(e.remap(stain, 0.35, 0.65, 0.0, 0.35), base, lin('#33312e'))
     base = e.mixc(e.mul(tr, 0.6), base, lin('#2f2d2b'))
     base = e.mixc(e.mul(oil, 0.35), base, lin('#3a3734'))
-    base = e.mixc(patch, base, lin('#34322f'))
+    base = e.mixc(patch, base, lin('#2a2826'))
     base = e.mixc(crack, base, lin('#1d1b19'))
     base = e.mixc(tar, base, lin('#101010'))
     base = e.mixc(e.mul(dust, 0.45), base, lin('#a98b69'))
@@ -326,8 +325,9 @@ def road_material():
     sc_ = sand_color(e, X, Y)
     base = e.mixc(sandF, base, sc_)
     rough = e.remap(speck, 0.0, 1.0, 0.78, 0.9)
+    rough = e.mixc(patch, rough, 0.7)
     rough = e.sub(rough, e.mul(tr, 0.16))
-    rough = e.mixc(tar, rough, 0.32); rough = e.mixc(paint, rough, 0.62); rough = e.mixc(sandF, rough, 0.95)
+    rough = e.mixc(tar, rough, 0.45); rough = e.mixc(paint, rough, 0.62); rough = e.mixc(sandF, rough, 0.95)
     height = e.mul(stones, 0.0022)
     height = e.sub(height, e.mul(crack, 0.004))
     height = e.add(height, e.mul(tar, 0.0012))
@@ -358,11 +358,15 @@ def sand_material(name="sand", with_mirage=True):
     col = e.mixc(e.mul(gmask, 0.7), col, lin('#6d5a47'))
     dark = e.sstep(0.5, 0.7, e.noise(e.per(X, Y, 0.09, 0.09, 421.0), 0.0, 3.0, 0.6))   # wind-sorted coarse patches
     col = e.mixc(e.mul(dark, 0.22), col, lin('#9c7551'))
+    streak = e.noise(e.per(X, Y, 0.035, 0.5, 431.0), 0.0, 1.0)
+    col = e.mixc(e.mul(e.sub(streak, 0.5), 0.9), col, lin('#e0b886'))
     rip = ripple(e, X, Y, 8.0)
     rip2 = ripple(e, e.mul(X, 0.27), Y, 8.0)
+    mega = ripple(e, e.mul(X, 0.11), Y, 8.0)
     fade = e.mul(e.sstep(45.0, 12.0, dist), e.sstep(0.80, 0.97, nz))
     height = e.mul(e.add(e.mul(rip, 0.004), e.mul(rip2, 0.006)), fade)
     height = e.add(height, e.mul(gmask, 0.0015))
+    height = e.add(height, e.mul(mega, e.mul(0.035, e.mul(e.sstep(260.0, 60.0, dist), e.sstep(0.75, 0.93, nz)))))
     bump = e.N.new('ShaderNodeBump'); bump.inputs['Distance'].default_value = 1.0
     e.put(height, bump.inputs['Height'])
     b = e.N.new('ShaderNodeBsdfPrincipled')
@@ -683,8 +687,8 @@ def cloud_material():
     warp = e.noise(e.comb(e.mul(X, 0.00012), e.mul(Y, 0.00025), 2.0), 0.0, 2.0, 0.5)
     big = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 9000.0)), 0.00009), e.mul(Y, 0.0006), 5.0), 0.0, 4.0, 0.6)
     fib = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 6000.0)), 0.0006), e.mul(Y, 0.009), 9.0), 0.0, 5.0, 0.65)
-    mask = e.mul(e.sstep(0.53, 0.7, big), e.remap(fib, 0.3, 0.75, 0.15, 1.0))
-    mask = e.mul(mask, e.sstep(32000.0, 9000.0, cam.outputs['View Distance']))
+    mask = e.mul(e.sstep(0.47, 0.66, big), e.remap(fib, 0.3, 0.75, 0.15, 1.0))
+    mask = e.mul(mask, e.sstep(75000.0, 30000.0, cam.outputs['View Distance']))
     vx, vy, vz = e.sep(view_dir(e))
     sky = sky_node(nt, e.vm('NORMALIZE', e.comb(vx, vy, e.mx(vz, 0.02))))
     sunw = e.pw(e.clamp(e.vm('DOT_PRODUCT', view_dir(e), tuple(SUN_DIR))), 6.0)
@@ -699,7 +703,7 @@ def cloud_material():
 
 
 def build_clouds(mat):
-    me = mesh_from_np("cirrus", np.array([[-40000, -6000, 2600], [40000, -6000, 2600], [40000, 60000, 2600], [-40000, 60000, 2600]], float),
+    me = mesh_from_np("cirrus", np.array([[-40000, -6000, 2600], [40000, -6000, 2600], [40000, 90000, 2600], [-40000, 90000, 2600]], float),
                       np.array([[0, 1, 2, 3]]))
     me.materials.append(mat)
     ob = bpy.data.objects.new("cirrus", me); COL.objects.link(ob)
@@ -727,11 +731,11 @@ def build_camera():
 def setup_render():
     sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
     sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.035
     cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
     try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     except Exception: pass
-    cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 1
+    cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 0
     cy.volume_bounces = 0; cy.transparent_max_bounces = 4
     cy.caustics_reflective = False; cy.caustics_refractive = False
     cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 0.5
