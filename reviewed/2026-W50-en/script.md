@@ -131,7 +131,7 @@ If you build a facility that runs sensitive systems, you're responsible for what
 
 [Pause]
 
-[Visual: stock factory safety]
+[Visual: title The responsibility sits with the facility owner]
 Just as a factory owner is responsible for safety there, a data centre owner is responsible for what it hosts.
 
 [Visual: stock checklist and audit documents on a desk]

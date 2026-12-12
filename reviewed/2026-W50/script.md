@@ -124,7 +124,7 @@
 [Visual: stock engineers walking through a data centre hall]
 اللي بيبني منشأة بتشغّل أنظمة حساسة، بيتحمّل مسؤولية اللي بيصير جوّاها.
 
-[Visual: stock factory safety]
+[Visual: title المسؤولية على صاحب المنشأة]
 زي ما صاحب المصنع مسؤول عن السلامة فيه، صاحب الداتا سنتر مسؤول عن اللي بيستضيفه.
 
 [Visual: stock checklist and audit documents on a desk]
