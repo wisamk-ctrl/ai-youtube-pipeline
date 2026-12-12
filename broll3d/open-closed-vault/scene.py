@@ -217,7 +217,7 @@ def steel_wear_tex(nt, scale=0.7, coord="Object"):
     tc = nt.nodes["Texture Coordinate"] if "Texture Coordinate" in nt.nodes else nt.nodes.new("ShaderNodeTexCoord")
     mp = node(nt, "ShaderNodeMapping"); mp.inputs["Scale"].default_value = (scale, scale, scale)
     nt.links.new(tc.outputs[coord], mp.inputs[0])
-    im = node(nt, "ShaderNodeTexImage", image=IMG_STEEL, projection='BOX', projection_blend=0.25)
+    im = node(nt, "ShaderNodeTexImage", image=IMG_STEEL, projection='BOX', projection_blend=0.0)
     nt.links.new(mp.outputs[0], im.inputs[0])
     sp = node(nt, "ShaderNodeSeparateColor"); nt.links.new(im.outputs[0], sp.inputs[0])
     return tc, sp.outputs[0], sp.outputs[1], sp.outputs[2]
@@ -253,8 +253,8 @@ def brushed(name, col="#b4b8bf", r_lo=0.16, r_hi=0.32, brush="x", aniso=0.75, da
         vm = node(nt, "ShaderNodeVectorMath", operation='MULTIPLY')
         vm.inputs[1].default_value = (3.0, 700.0, 700.0) if brush == "x" else (700.0, 700.0, 3.0)
         L.new(tc.outputs["Object"], vm.inputs[0]); sv = vm.outputs[0]
-    nz = node(nt, "ShaderNodeTexNoise", i_Scale=1.0, i_Detail=4.0, i_Roughness=0.6); L.new(sv, nz.inputs["Vector"])
-    h = math_(nt, 'SUBTRACT', math_(nt, 'MULTIPLY', nz.outputs[0], 1.0), math_(nt, 'MULTIPLY', scr, 0.8))
+    nz = node(nt, "ShaderNodeTexNoise", i_Scale=1.0, i_Detail=2.0, i_Roughness=0.6); L.new(sv, nz.inputs["Vector"])
+    h = nz.outputs[0]                     # grain only: scratches live in roughness/colour (keeps the bump cheap)
     bp = node(nt, "ShaderNodeBump", i_Strength=streak, i_Distance=0.0004); L.new(h, bp.inputs["Height"])
     L.new(bp.outputs[0], b.inputs["Normal"])
     return m
@@ -441,9 +441,9 @@ def glass_mat(name, w, h, off=(0, 0)):
     im = node(nt, "ShaderNodeTexImage", image=IMG_GLASS, extension='REPEAT'); L.new(uv.outputs[0], im.inputs[0])
     sp = node(nt, "ShaderNodeSeparateColor"); L.new(im.outputs[0], sp.inputs[0])
     smud, dust = sp.outputs[0], sp.outputs[1]
-    L.new(math_(nt, 'ADD', math_(nt, 'MULTIPLY', smud, 0.32), math_(nt, 'MULTIPLY', dust, 0.2), clamp=True), b.inputs["Roughness"])
+    L.new(math_(nt, 'ADD', math_(nt, 'MULTIPLY', smud, 0.45), math_(nt, 'MULTIPLY', dust, 0.2), clamp=True), b.inputs["Roughness"])
     film = node(nt, "ShaderNodeBsdfDiffuse"); film.inputs[0].default_value = lin("#c9c6bf")
-    fac = math_(nt, 'ADD', math_(nt, 'MULTIPLY', smud, 0.05), math_(nt, 'MULTIPLY', dust, 0.25), clamp=True)
+    fac = math_(nt, 'ADD', math_(nt, 'MULTIPLY', smud, 0.14), math_(nt, 'MULTIPLY', dust, 0.25), clamp=True)
     mx = nt.nodes.new("ShaderNodeMixShader"); L.new(fac, mx.inputs[0]); L.new(b.outputs[0], mx.inputs[1]); L.new(film.outputs[0], mx.inputs[2])
     # frit border: distance to the pane edge in metres
     fx = math_(nt, 'MINIMUM', math_(nt, 'MULTIPLY', sep.outputs[0], w), math_(nt, 'MULTIPLY', math_(nt, 'SUBTRACT', 1.0, sep.outputs[0]), w))
@@ -459,8 +459,8 @@ def glass_mat(name, w, h, off=(0, 0)):
 # =====================================================================================================================
 fl = mat("floor", "#7d7f85", 0.3); nt = fl.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
 tcf = nt.nodes.new("ShaderNodeTexCoord")
-n1 = node(nt, "ShaderNodeTexNoise", i_Scale=1.6, i_Detail=10.0, i_Roughness=0.62); L.new(tcf.outputs["Object"], n1.inputs["Vector"])
-n2 = node(nt, "ShaderNodeTexNoise", i_Scale=40.0, i_Detail=6.0, i_Roughness=0.7); L.new(tcf.outputs["Object"], n2.inputs["Vector"])
+n1 = node(nt, "ShaderNodeTexNoise", i_Scale=1.6, i_Detail=5.0, i_Roughness=0.62); L.new(tcf.outputs["Object"], n1.inputs["Vector"])
+n2 = node(nt, "ShaderNodeTexNoise", i_Scale=40.0, i_Detail=2.0, i_Roughness=0.7); L.new(tcf.outputs["Object"], n2.inputs["Vector"])
 vor = node(nt, "ShaderNodeTexVoronoi", i_Scale=300.0); L.new(tcf.outputs["Object"], vor.inputs["Vector"])   # aggregate flecks
 col = mixcol(nt, maprange(nt, n1.outputs[0], 0.35, 0.68, 0, 1), lin("#8b8d93"), lin("#5f6168"))
 col = mixcol(nt, math_(nt, 'MULTIPLY', maprange(nt, vor.outputs["Distance"], 0.0, 0.25, 1, 0), 0.25), col, lin("#b3b2ad"))
@@ -471,11 +471,11 @@ cut = math_(nt, 'MAXIMUM', sawcut(sepf.outputs[0], 1.5), sawcut(math_(nt, 'ADD',
 L.new(mixcol(nt, math_(nt, 'MULTIPLY', cut, 0.85), col, lin("#202124")), b.inputs["Base Color"])
 L.new(math_(nt, 'ADD', maprange(nt, n2.outputs[0], 0.3, 0.75, 0.1, 0.42), math_(nt, 'MULTIPLY', cut, 0.5), clamp=True), b.inputs["Roughness"])
 bpf = node(nt, "ShaderNodeBump", i_Strength=0.25, i_Distance=0.002)
-L.new(math_(nt, 'SUBTRACT', math_(nt, 'MULTIPLY', n2.outputs[0], 0.3), cut), bpf.inputs["Height"]); L.new(bpf.outputs[0], b.inputs["Normal"])
+L.new(math_(nt, 'SUBTRACT', 0.0, cut), bpf.inputs["Height"]); L.new(bpf.outputs[0], b.inputs["Normal"])
 mb = MB(); mb.box(-8, 8, -9, 2.6, -0.05, 0.0); mb.obj("floor", [fl])
 
 M_WALL = perforated("wall", "#606067", 70.0, 0.22, "XZ", 0.0, 0.75); nt = M_WALL.node_tree
-nw = node(nt, "ShaderNodeTexNoise", i_Scale=6.0, i_Detail=6.0); tw = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tw.outputs["Object"], nw.inputs["Vector"])
+nw = node(nt, "ShaderNodeTexNoise", i_Scale=6.0, i_Detail=3.0); tw = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tw.outputs["Object"], nw.inputs["Vector"])
 bc = nt.nodes["Principled BSDF"].inputs["Base Color"].links[0].from_node      # vary the panel paint under the holes
 nt.links.new(mixcol(nt, maprange(nt, nw.outputs[0], 0.4, 0.6, 0, 0.3), lin("#66666c"), lin("#4a4a50")), bc.inputs[6])
 M_SKIRT = brushed("skirt", "#6d7077", 0.25, 0.4, "x", 0.5, prints=0.2)
@@ -507,6 +507,15 @@ for (x, y, ln) in ((0.0, -0.9, 2.4), (0.0, -3.6, 2.4), (-2.6, -1.8, 2.0), (2.6, 
     hb.box(x - 0.06, x + 0.06, y - ln / 2 - 0.02, y + ln / 2 + 0.02, CZ - 0.058, CZ, 0)
     area("fx", (1.0, 0.93, 0.84), 110 if y > -2 else 70, 0.08, (x, y, CZ - 0.065), size_y=ln, spread=110)
 mb.obj("diffusers", [M_DIFF]); hb.obj("housings", [M_HOUS])
+# recessed warm downlights close to the back wall: scallops of light falling off down the panels
+for x in (-2.7, -0.9, 0.9, 2.7):
+    sp = bpy.data.lights.new("scallop", 'SPOT'); sp.energy = 60; sp.color = (1.0, 0.86, 0.68); sp.spot_size = math.radians(70)
+    sp.spot_blend = 0.6; sp.shadow_soft_size = 0.03
+    so = bpy.data.objects.new("scallop", sp); sc.collection.objects.link(so); so.location = (x, WY - 0.35, CZ - 0.02)
+    so.rotation_euler = (math.radians(20), 0, 0)        # aimed slightly toward the wall
+mb = MB()
+for x in (-2.7, -0.9, 0.9, 2.7): mb.cyl((x, WY - 0.35, CZ - 0.004), (x, WY - 0.35, CZ - 0.001), 0.04, 24, 0)
+mb.obj("downlights", [emis("dl", "#ffe2c0", 3.0)])
 # a big soft panel high behind the camera: gives the steel and glass a believable highlight to reflect
 # (kept well off to the left: centred behind the camera its mirror image sat on the front glass as a milky slab)
 mb = MB(); mb.box(-4.6, -2.6, -7.95, -7.9, 1.4, 2.9, 0); mb.obj("softpanel", [emis("softpanel", "#f4efe8", 0.45)])
@@ -776,7 +785,7 @@ try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = '
 except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
-cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
+cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 2560; cy.seed = 0
 sc.render.use_persistent_data = True
 try: cy.use_guiding = False
 except Exception: pass
