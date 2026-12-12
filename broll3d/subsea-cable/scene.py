@@ -542,7 +542,7 @@ def build_snow():
     F0 = [(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)]
     n = 2200
     X = rg.uniform(-3.2, 3.6, n); Y = rg.uniform(0, P, n); Z = 0.06 + 2.4 * rg.random(n) ** 1.3
-    Sz = 0.0006 + 0.0022 * rg.random(n) ** 3
+    Sz = 0.0010 + 0.0030 * rg.random(n) ** 3
     for i in range(n):
         s = Sz[i] * rg.uniform(0.6, 1.4, 3); V = V0 * s + [X[i], Y[i], Z[i]]
         acc.add(V, F0, V0, np.zeros((6, 2)), 0)
@@ -577,10 +577,7 @@ ME_SEA, ME_CAB, ME_RUB, ME_SNOW, ME_FISH = build_seabed(), build_cable(), build_
 for k in TILES:
     place(ME_SEA, "seabed_%d" % k, (0, k * P, 0)); place(ME_CAB, "cable_%d" % k, (0, k * P, 0))
     place(ME_RUB, "rubble_%d" % k, (0, k * P, 0))
-    so = place(ME_SNOW, "snow_%d" % k, (0, k * P, 0))
-    drv(so, "location", "0.04 * sin(2 * pi * (frame - 1) / 300)", 0)
-    drv(so, "location", "%f + 0.0 * frame" % (k * P), 1)
-    drv(so, "location", "0.035 * sin(2 * pi * (frame - 1) / 300 + 1.3)", 2)
+    place(ME_SNOW, "snow_%d" % k, (0, k * P, 0))   # static: it drifts past by parallax, and keeps the motion BVH small
 frg = np.random.default_rng(13)
 FISH = [(frg.uniform(-1.6, 2.4), frg.uniform(0, P), frg.uniform(0.45, 1.1), frg.uniform(0, 6.28), frg.uniform(0.75, 1.15)) for _ in range(6)]
 for k in range(-1, 7):
@@ -656,7 +653,7 @@ sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
-cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.max_bounces = 2; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
