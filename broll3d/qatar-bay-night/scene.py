@@ -339,6 +339,10 @@ class NT:
             self.l(f, mx.inputs[0]); self.l(sock, mx.inputs[1]); self.l(em.outputs[0], mx.inputs[2])
             sock = mx.outputs[0]
         self.l(sock, self.out.inputs['Surface'])
+        try:
+            self.m.cycles.emission_sampling = 'NONE'
+        except Exception:
+            pass
         return self.m
 
 
@@ -395,10 +399,10 @@ def mat_hull_wood():
     wood = t.mix(t.math('MULTIPLY', ss_node(t, 0.5, 0.8, streak), 0.5), wood, lin(52, 32, 20))
     wood = t.mix(t.math('SUBTRACT', 1.0, seam), wood, lin(20, 12, 8))
     # chunam below the line, with a dirty band at the water
-    wl = t.math('ADD', 0.28, t.math('MULTIPLY', t.math('SUBTRACT', t.noise(p, 3.0, 2.0), 0.5), 0.08))
+    wl = t.math('ADD', 0.06, t.math('MULTIPLY', t.math('SUBTRACT', t.noise(p, 3.0, 2.0), 0.5), 0.08))
     below = t.math('LESS_THAN', pz, wl)
     chunam = t.mix(t.math('MULTIPLY', big, 0.6), lin(196, 188, 170), lin(150, 140, 120))
-    stain = ss_node(t, 0.22, -0.02, pz)
+    stain = ss_node(t, 0.10, -0.05, pz)
     chunam = t.mix(t.math('MULTIPLY', stain, 0.85), chunam, lin(58, 52, 38))
     col = t.mix(below, wood, chunam)
     rough = t.mixf(below, t.math('ADD', 0.38, t.math('MULTIPLY', big, 0.25)), 0.8)
@@ -559,8 +563,8 @@ def mat_facade(name, seed, lit=0.4, warm=0.75, fh=3.9, bay=1.6, htop=1e5, diag=F
         wm = t.math('MULTIPLY', wm, t.math('SUBTRACT', 1.0, t.math('MULTIPLY', lines, 0.8)))
     wcol = t.mix(t.math('LESS_THAN', sc.outputs['Green'], warm), COOLW, WARMW)
     wcol = t.mix(t.math('LESS_THAN', sc.outputs['Red'], 0.1), wcol, WARMW2)
-    bright = t.math('MULTIPLY_ADD', sc.outputs['Blue'], 1.1, 0.3)
-    es = t.math('MULTIPLY', t.math('MULTIPLY', litm, wm), t.math('MULTIPLY', bright, estr))
+    bright = t.math('MULTIPLY_ADD', t.math('POWER', sc.outputs['Blue'], 1.6), 0.9, 0.25)
+    es = t.math('MULTIPLY', t.math('MULTIPLY', t.math('MAXIMUM', litm, 0.07), wm), t.math('MULTIPLY', bright, estr))
     panel = panel or lin(70, 74, 80)
     base = t.mix(wm, panel, (0.012, 0.014, 0.02, 1))
     rough = t.mixf(wm, 0.38, 0.06)
@@ -944,7 +948,7 @@ def build_world(scene):
     # off-screen corniche floodlight behind the camera: soft warm fill that lets the hulls read as wood
     fl = bpy.data.lights.new('quay_fill', 'AREA')
     fl.shape = 'RECTANGLE'; fl.size = 8.0; fl.size_y = 2.0
-    fl.energy = 9000.0
+    fl.energy = 5500.0
     fl.color = (1.0, 0.74, 0.50)
     fo = bpy.data.objects.new('quay_fill', fl)
     fo.location = (-3.0, -32.0, 6.5)
