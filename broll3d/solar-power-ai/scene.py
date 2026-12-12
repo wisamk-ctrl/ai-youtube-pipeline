@@ -484,6 +484,7 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     b = t.bsdf(base, 0.4)
     b.inputs['Emission Color'].default_value = col
     b.inputs['Emission Strength'].default_value = strength
+    t.m.emission_sampling = 'NONE'          # tiny distant fixtures: seen, not sampled as lights (render budget)
     return t.done(b)
 
 
@@ -521,6 +522,7 @@ def mat_office_glass():
     b = t.bsdf(t.mix(mull, lin(20, 24, 30), lin(120, 122, 126)), 0.06, 0.0, 0.7)
     b.inputs['Emission Color'].default_value = WARMW
     t.l(t.math('MULTIPLY', e, t.math('SUBTRACT', 1.0, mull)), b.inputs['Emission Strength'])
+    t.m.emission_sampling = 'NONE'
     return t.done(b)
 
 
@@ -1062,7 +1064,7 @@ def setup_render(scene, args):
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
-    c.use_light_tree = True
+    c.use_light_tree = False                # only the sun + sky light the scene
     vs = scene.view_settings
     vs.view_transform = 'AgX'
     try:
