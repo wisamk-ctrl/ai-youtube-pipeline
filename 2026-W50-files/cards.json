@@ -2,7 +2,7 @@
   {
     "kind": "disclosure",
     "text": "توأم رقمي لوسام — بموافقة وسام",
-    "at": 4.0,
+    "at": 21.6,
     "seconds": 6.0,
     "png": "card_00_disclosure.png"
   },
@@ -47,13 +47,6 @@
     "at": 408.29,
     "seconds": 38.39999999999999,
     "png": "topic_04.png"
-  },
-  {
-    "kind": "question",
-    "text": "ليش هاد بيهمّنا هون بالمنطقة؟",
-    "at": 430.77,
-    "seconds": 3.307692307692308,
-    "png": "question_06.png"
   },
   {
     "kind": "topic",

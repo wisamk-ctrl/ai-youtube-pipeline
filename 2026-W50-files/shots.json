@@ -18,16 +18,13 @@
  {
   "n": 2,
   "mode": "visual",
-  "kind": "generated",
-  "payload": "glowing digital globe with luminous arcs linking the Gulf to Africa and Europe, slow rotation",
+  "kind": "source",
+  "payload": "4b4c608ce5",
   "start": 4.73,
   "end": 12.57,
   "seconds": 7.84,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "843a24e89e8c21074981f42f.mp4",
+  "notes": [],
+  "asset": "c12e87b02c5da7d3a56de8c6.mp4",
   "line": "وبنفس الأسبوع، جي فورتي تو (G42) بتقول إنّه داتا سنترات الإمارات بتقدر تخدم قرابة نص أفريقيا"
  },
  {
@@ -111,16 +108,13 @@
  {
   "n": 9,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "Dubai skyline at dusk",
+  "kind": "title",
+  "payload": "الهيئة بتغيّر اسمها",
   "start": 41.1,
   "end": 46.63,
   "seconds": 5.53,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "3d72f14e2c776cd50101178b.mp4",
+  "notes": [],
+  "asset": "106086360bf5ce8f90708b79.mp4",
   "line": "القانون بيغيّر اسم هيئة تنظيم الاتصالات، اللي بتنعرف باسم تي دي آر إيه (TDRA)"
  },
  {
@@ -273,16 +267,13 @@
  {
   "n": 21,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "enterprise servers with blinking lights in a data hall",
+  "kind": "title",
+  "payload": "داتا سنتر مرخّص",
   "start": 107.67,
   "end": 114.43,
   "seconds": 6.76,
-  "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "2222dc32ff26373943597d8f.mp4",
+  "notes": [],
+  "asset": "a7587a20e6ddeedcd9138721.mp4",
   "line": "الشركة اللي بتستضيف بيانات أو أنظمة ذكاء اصطناعي بالإمارات ممكن تتعامل مع داتا سنتر مرخّص"
  },
  {
@@ -293,10 +284,8 @@
   "start": 114.43,
   "end": 120.79,
   "seconds": 6.36,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "f0d2151b252370d79fe23046.mp4",
+  "notes": [],
+  "asset": "shot_021_stock.mp4",
   "line": "فالمشتريات وتوطين البيانات والامتثال ممكن يصير إلهم مرجع واضح: الترخيص نفسه"
  },
  {
@@ -321,10 +310,8 @@
   "start": 128.11,
   "end": 135.95,
   "seconds": 7.84,
-  "notes": [
-   "reused from the last render"
-  ],
-  "asset": "8fc21a401e02f357edb70265.mp4",
+  "notes": [],
+  "asset": "shot_023_stock.mp4",
   "line": "وإنت كموظف؟ الداتا سنتر اللي بتشتغل عليه أدواتك ممكن قريب يكون إله ترخيص إماراتي، وبتقدر تسأل عنه"
  },
  {
@@ -439,16 +426,13 @@
  {
   "n": 33,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "audit log code scrolling on a monitor",
+  "kind": "title",
+  "payload": "التدقيق من أول يوم",
   "start": 182.95,
   "end": 188.19,
   "seconds": 5.24,
-  "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "a815e0ce261c35cde71f8ea1.mp4",
+  "notes": [],
+  "asset": "9df7fe8d845e2bbbfae15230.mp4",
   "line": "يصير هاد ميزة للمنطقة، مش عبء بس في وجه تاني بيستاهل نحكيه"
  },
  {
@@ -707,10 +691,9 @@
   "end": 282.52,
   "seconds": 4.62,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "c43e8014e5912c69c5a2b610.mp4",
+  "asset": "shot_051_stock.mp4",
   "line": "هلّأ شو معناه؟ البراندات بالمنطقة قدّامها تلات خيارات"
  },
  {
@@ -737,24 +720,21 @@
   "end": 292.48,
   "seconds": 4.98,
   "notes": [
-   "split: part 2 of a long visual",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "3536fb09b00424c11dd2c1a8.mp4",
+  "asset": "shot_053_stock.mp4",
   "line": "مين رح يحسّ بهاد الفرق هون؟ المتاجر والتطبيقات أول ناس"
  },
  {
   "n": 55,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "retail staff using a tablet in a shop",
+  "kind": "title",
+  "payload": "مين بيملك علاقة الزبون؟",
   "start": 292.48,
   "end": 300.21,
   "seconds": 7.73,
-  "notes": [
-   "no stock result; house network animation"
-  ],
-  "asset": "7a086a189e660baae52db215.mp4",
+  "notes": [],
+  "asset": "1e9f7a711b4f7139c3d268c9.mp4",
   "line": "لأنه السؤال صار: الزبون بيوصلك من تطبيقك، ولا من وكيل شركة تانية؟ وهون بيتغيّر مين بيملك علاقة الزبون، ووين بتمشي البيانات"
  },
  {
@@ -794,9 +774,9 @@
   "end": 315.48,
   "seconds": 4.52,
   "notes": [
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "f7ab6d872ea7d0f12c064613.mp4",
+  "asset": "255dd1aed894607b1ef91c8f.mp4",
   "line": "فشاشة الموافقة وسجلّ النشاط صاروا هم أدوات رقابتك"
  },
  {
@@ -1080,31 +1060,25 @@
  {
   "n": 79,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "rows of servers inside a data centre hall",
+  "kind": "title",
+  "payload": "التبريد وحرارة الخليج",
   "start": 432.89,
   "end": 437.89,
   "seconds": 5.0,
-  "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "2675f7de8b4e80c422cc7df8.mp4",
+  "notes": [],
+  "asset": "646dd23dbd63dcdffbb95b5c.mp4",
   "line": "التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج"
  },
  {
   "n": 80,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "Istanbul skyline at daytime",
+  "kind": "title",
+  "payload": "شركة من منطقتنا بالطبقة المادية",
   "start": 437.89,
   "end": 442.09,
   "seconds": 4.2,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "d454a4a46687c31ee117a93c.mp4",
+  "notes": [],
+  "asset": "bce1390cd30c2910728f37b7.mp4",
   "line": "ومجموعة من منطقتنا عم تشتري شركة بهاي الطبقة المادية"
  },
  {
@@ -1176,34 +1150,30 @@
  {
   "n": 86,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "telecommunications tower against a city skyline",
+  "kind": "title",
+  "payload": "اتصالات: السيادة يعني السيطرة",
   "start": 473.45,
   "end": 478.36,
   "seconds": 4.91,
   "notes": [
    "absorbed a 2.7s visual shot",
-   "split: long visual",
-   "no stock result; our own library clip «mobile network towers over a city at night, gold signal waves»",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "397745ff92d7da7b17bce819.mp4",
+  "asset": "08d8944d4d95133dca141c7a.mp4",
   "line": "بجايتكس إنّه الذكاء الاصطناعي السيادي يعني السيطرة"
  },
  {
   "n": 87,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "telecommunications tower against a city skyline",
+  "kind": "title",
+  "payload": "اتصالات: السيادة يعني السيطرة",
   "start": 478.36,
   "end": 483.27,
   "seconds": 4.91,
   "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "178a6831032159187194ebc8.mp4",
+  "asset": "08d8944d4d95133dca141c7a.mp4",
   "line": "ومصنع الذكاء الاصطناعي تبعها شغّال على شرائح إنفيديا الأمريكية، بحسب تك تايمز (Tech Times)"
  },
  {
@@ -1258,9 +1228,9 @@
   "seconds": 5.61,
   "notes": [
    "split: part 2 of a long visual",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "619e40a8ddd803be6baa878d.mp4",
+  "asset": "770ca88e11b1c74b429e349b.mp4",
   "line": "وخبر أخير من عالم الموديلات أنثروبيك (Anthropic)، الشركة اللي بتعمل مساعد"
  },
  {
@@ -1304,16 +1274,13 @@
  {
   "n": 95,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "security vulnerability code highlighted on a screen",
+  "kind": "title",
+  "payload": "نقاط ضعف ببعض التشفير",
   "start": 525.81,
   "end": 534.77,
   "seconds": 8.96,
-  "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
-  ],
-  "asset": "b5fedeb2cd7b79b0bc14a737.mp4",
+  "notes": [],
+  "asset": "a9d006ff7b2da9601ec5e59a.mp4",
   "line": "الشركتين قالوا إنّه موديلاتهم لقت نقاط ضعف ببعض التشفير اللي بيحمي الإنترنت وأكّدوا إنّه هاد مش تهديد فوري للناس"
  },
  {
@@ -1629,9 +1596,10 @@
   "end": 670.58,
   "seconds": 7.28,
   "notes": [
-   "no stock result; our own library clip «server hall with one dark row of racks»"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
-  "asset": "65456221ee9db1d6277a4fa5.mp4",
+  "asset": "2675f7de8b4e80c422cc7df8.mp4",
   "line": "أول إشي: بالإمارات، مكان تشغيل الذكاء الاصطناعي صار سؤال ترخيص، مش بس سؤال تقني"
  },
  {
@@ -1640,10 +1608,9 @@
   "kind": "stock",
   "payload": "AI assistant chat on a smartphone screen",
   "start": 670.58,
-  "end": 675.62,
-  "seconds": 5.04,
+  "end": 674.14,
+  "seconds": 3.56,
   "notes": [
-   "split: long visual",
    "reused from the last render"
   ],
   "asset": "f16c11cac96d349d9ab0b150.mp4",
@@ -1652,16 +1619,13 @@
  {
   "n": 121,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "AI assistant chat on a smartphone screen",
-  "start": 675.62,
+  "kind": "title",
+  "payload": "تبني وكيلك، أو تكون جوّا غيره؟",
+  "start": 674.14,
   "end": 680.66,
-  "seconds": 5.04,
-  "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; house network animation"
-  ],
-  "asset": "0f86fb672388557dd2d8eb1a.mp4",
+  "seconds": 6.52,
+  "notes": [],
+  "asset": "d8983a8e8d77332e1f6384d3.mp4",
   "line": "والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين"
  },
  {
@@ -1681,33 +1645,29 @@
  {
   "n": 123,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "Dubai skyline at dusk",
+  "kind": "title",
+  "payload": "قواعد الهيئة · بيع إنفيديا · وكلاء البراندات",
   "start": 687.1,
   "end": 691.9,
   "seconds": 4.8,
   "notes": [
-   "split: long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "3d72f14e2c776cd50101178b.mp4",
+  "asset": "afffc9a835559448dea1cf37.mp4",
   "line": "وشو نراقب؟ القواعد اللي رح تطلّعها الهيئة الإماراتية"
  },
  {
   "n": 124,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "Dubai skyline at dusk",
+  "kind": "title",
+  "payload": "قواعد الهيئة · بيع إنفيديا · وكلاء البراندات",
   "start": 691.9,
   "end": 696.71,
   "seconds": 4.81,
   "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "3d72f14e2c776cd50101178b.mp4",
+  "asset": "afffc9a835559448dea1cf37.mp4",
   "line": "وتفاصيل طريقة بيع إنفيديا الجديدة ومين من براندات المنطقة رح يبني وكيله الخاص"
  },
  {

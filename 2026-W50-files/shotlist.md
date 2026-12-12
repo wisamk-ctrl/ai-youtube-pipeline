@@ -1,28 +1,27 @@
 ## Shot list
 
-Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 stock · 6 photo · 3 generated · 3 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 125 shots · 21 source · 2 number · 47 title · 44 stock · 6 photo · 2 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s motion shot at 21s (max 9s; the clip will loop or hold)
 - 9s motion shot at 697s (max 9s; the clip will loop or hold)
 - stock search «long data centre corridor with server racks, blue light» used 2 times
-- stock search «dubai skyline at dusk» used 2 times
-- stock search «rows of servers inside a data centre hall» used 3 times
-- 28 digital shots in a row before a real one (aim for no more than 2)
+- stock search «rows of servers inside a data centre hall» used 2 times
+- 23 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
 | 0:00–0:04 | motion | house animation |
-| 0:04–0:12 | generated | glowing digital globe with luminous arcs linking the Gulf to Africa and Europe, slow rotation |
+| 0:04–0:12 | source | www.wam.ae: UAE data centres capable of serving nearly half of Africa, over half of Europe: G42 |
 | 0:12–0:17 | stock | long data centre corridor with server racks, blue light |
 | 0:17–0:21 | title | مين بيكتب القواعد؟ |
 | 0:21–0:31 | motion | house animation |
 | 0:31–0:34 | title | ترخيص الداتا سنترات |
 | 0:34–0:38 | source | Gulf News: UAE announces major changes to data centre regulation, renames TDRA under new law |
 | 0:38–0:41 | source | Khaleej Times: UAE telecom authority rebrands, extends mandate to licensing data centres |
-| 0:41–0:46 | stock | Dubai skyline at dusk |
+| 0:41–0:46 | title | الهيئة بتغيّر اسمها |
 | 0:46–0:54 | stock | rows of servers inside a data centre hall |
 | 0:54–1:01 | source | www.wam.ae: UAE data centres capable of serving nearly half of Africa, over half of Europe: G42 |
 | 1:01–1:09 | stock | digital globe with glowing network connections animation |
@@ -34,7 +33,7 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 | 1:34–1:38 | title | جهة رسمية بترخّص |
 | 1:38–1:42 | title | وين بيشتغل الموديل؟ |
 | 1:42–1:47 | title | وين بيشتغل الموديل؟ |
-| 1:47–1:54 | stock | enterprise servers with blinking lights in a data hall |
+| 1:47–1:54 | title | داتا سنتر مرخّص |
 | 1:54–2:00 | stock | compliance team reviewing paperwork in an office |
 | 2:00–2:08 | stock | world map with glowing data connections |
 | 2:08–2:15 | stock | employee working on a laptop in an office |
@@ -46,7 +45,7 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 | 2:47–2:52 | title | المسؤولية على صاحب المنشأة |
 | 2:52–2:57 | title | المسؤولية على صاحب المنشأة |
 | 2:57–3:02 | stock | checklist and audit documents on a desk |
-| 3:02–3:08 | stock | audit log code scrolling on a monitor |
+| 3:02–3:08 | title | التدقيق من أول يوم |
 | 3:08–3:13 | stock | small team working on laptops in a bright office |
 | 3:13–3:18 | stock | small team working on laptops in a bright office |
 | 3:18–3:22 | title | القواعد واضحة للكل |
@@ -68,7 +67,7 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 | 4:37–4:42 | stock | hand tapping confirm on a smartphone screen |
 | 4:42–4:47 | stock | business team planning strategy at a whiteboard |
 | 4:47–4:52 | stock | business team planning strategy at a whiteboard |
-| 4:52–5:00 | stock | retail staff using a tablet in a shop |
+| 4:52–5:00 | title | مين بيملك علاقة الزبون؟ |
 | 5:00–5:04 | stock | customer data flowing between devices animation |
 | 5:04–5:10 | stock | cyber security shield animation |
 | 5:10–5:15 | stock | hand holding a smartphone close-up |
@@ -92,15 +91,15 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 | 6:53–6:59 | number | 75% / حصة كوتش من غونتنر |
 | 6:59–7:05 | number | 75% / حصة كوتش من غونتنر |
 | 7:05–7:12 | stock | large data centre building exterior with cooling units |
-| 7:12–7:17 | stock | rows of servers inside a data centre hall |
-| 7:17–7:22 | stock | Istanbul skyline at daytime |
+| 7:12–7:17 | title | التبريد وحرارة الخليج |
+| 7:17–7:22 | title | شركة من منطقتنا بالطبقة المادية |
 | 7:22–7:29 | title | سؤال للمشغّلين |
 | 7:29–7:35 | source | NVIDIA: Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA |
 | 7:35–7:39 | stock | long data centre corridor with server racks, blue light |
 | 7:39–7:46 | title | نسخة محلّية على جهازك |
 | 7:46–7:53 | title | نسخة محلّية على جهازك |
-| 7:53–7:58 | stock | telecommunications tower against a city skyline |
-| 7:58–8:03 | stock | telecommunications tower against a city skyline |
+| 7:53–7:58 | title | اتصالات: السيادة يعني السيطرة |
+| 7:58–8:03 | title | اتصالات: السيادة يعني السيطرة |
 | 8:03–8:11 | photo | Jensen Huang / جنسن هوانغ، الرئيس التنفيذي لإنفيديا |
 | 8:11–8:19 | title | السيطرة على البيانات |
 | 8:19–8:24 | stock | code on screen in a software office |
@@ -108,7 +107,7 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 | 8:30–8:34 | source | Reuters: Anthropic bars Claude use for new methods to break encryption |
 | 8:34–8:41 | stock | digital lock and binary code animation |
 | 8:41–8:45 | source | CNBC: Anthropic restricts Claude AI models from being used to break cryptography |
-| 8:45–8:54 | stock | security vulnerability code highlighted on a screen |
+| 8:45–8:54 | title | نقاط ضعف ببعض التشفير |
 | 8:54–8:57 | title | مش تهديد فوري للناس |
 | 8:57–9:01 | title | بيان مشترك: NSA و CISA |
 | 9:01–9:07 | stock | quantum computing processor close-up |
@@ -133,11 +132,11 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 | 10:52–11:00 | title | القاعدة جوّا السيستم |
 | 11:00–11:03 | title | خلاصة الأسبوع |
 | 11:03–11:10 | stock | rows of servers inside a data centre hall |
-| 11:10–11:15 | stock | AI assistant chat on a smartphone screen |
-| 11:15–11:20 | stock | AI assistant chat on a smartphone screen |
+| 11:10–11:14 | stock | AI assistant chat on a smartphone screen |
+| 11:14–11:20 | title | تبني وكيلك، أو تكون جوّا غيره؟ |
 | 11:20–11:27 | stock | global semiconductor chip supply circuit animation |
-| 11:27–11:31 | stock | Dubai skyline at dusk |
-| 11:31–11:36 | stock | Dubai skyline at dusk |
+| 11:27–11:31 | title | قواعد الهيئة · بيع إنفيديا · وكلاء البراندات |
+| 11:31–11:36 | title | قواعد الهيئة · بيع إنفيديا · وكلاء البراندات |
 | 11:36–11:45 | motion | house animation |
 
 </details>
@@ -147,7 +146,6 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 st
 
 Generated clips to make (16:9, 5–8 s, no real person, logo or readable text; tech/AI house look):
 
-1. glowing digital globe with luminous arcs linking the Gulf to Africa and Europe, slow rotation
-2. glowing neural network core pulsing with light, slow push-in
+1. glowing neural network core pulsing with light, slow push-in
 
 Then commit reviewed/<week>/visuals.yaml with each prompt as a key and the clip's link as its value. Until a clip is listed, the shot uses stock footage for the same words.

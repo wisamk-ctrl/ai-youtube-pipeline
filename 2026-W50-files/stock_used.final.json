@@ -34,8 +34,8 @@
     "start": 114.4,
     "end": 120.8,
     "search": "compliance team reviewing paperwork in an office",
-    "id": "pixabay_137264",
-    "url": "https://pixabay.com/videos/id-137264/",
+    "id": "pixabay_137253",
+    "url": "https://pixabay.com/videos/id-137253/",
     "final_start": 119.4,
     "final_end": 125.8
   },
@@ -54,8 +54,8 @@
     "start": 128.1,
     "end": 135.9,
     "search": "employee working on a laptop in an office",
-    "id": "pixabay_46283",
-    "url": "https://pixabay.com/videos/id-46283/",
+    "id": "pixabay_273927",
+    "url": "https://pixabay.com/videos/id-273927/",
     "final_start": 133.1,
     "final_end": 140.9
   },
@@ -174,8 +174,8 @@
     "start": 277.9,
     "end": 282.5,
     "search": "hand tapping confirm on a smartphone screen",
-    "id": "pixabay_131161",
-    "url": "https://pixabay.com/videos/id-131161/",
+    "id": "pixabay_1110",
+    "url": "https://pixabay.com/videos/id-1110/",
     "final_start": 282.9,
     "final_end": 287.5
   },
@@ -194,8 +194,8 @@
     "start": 287.5,
     "end": 292.5,
     "search": "business team planning strategy at a whiteboard",
-    "id": "pixabay_137253",
-    "url": "https://pixabay.com/videos/id-137253/",
+    "id": "pixabay_137254",
+    "url": "https://pixabay.com/videos/id-137254/",
     "final_start": 292.5,
     "final_end": 297.5
   },
@@ -218,16 +218,6 @@
     "url": "https://pixabay.com/videos/id-27239/",
     "final_start": 309.6,
     "final_end": 316.0
-  },
-  {
-    "shot": 57,
-    "start": 311.0,
-    "end": 315.5,
-    "search": "hand holding a smartphone close-up",
-    "id": "pixabay_1110",
-    "url": "https://pixabay.com/videos/id-1110/",
-    "final_start": 316.0,
-    "final_end": 320.5
   },
   {
     "shot": 59,
@@ -318,16 +308,6 @@
     "url": "https://pixabay.com/videos/id-4733/",
     "final_start": 504.1,
     "final_end": 509.7
-  },
-  {
-    "shot": 90,
-    "start": 504.7,
-    "end": 510.4,
-    "search": "code on screen in a software office",
-    "id": "pixabay_31392",
-    "url": "https://pixabay.com/videos/id-31392/",
-    "final_start": 509.7,
-    "final_end": 515.4
   },
   {
     "shot": 92,
@@ -422,12 +402,12 @@
   {
     "shot": 119,
     "start": 670.6,
-    "end": 675.6,
+    "end": 674.1,
     "search": "AI assistant chat on a smartphone screen",
     "id": "pixabay_735",
     "url": "https://pixabay.com/videos/id-735/",
     "final_start": 675.6,
-    "final_end": 680.6
+    "final_end": 679.1
   },
   {
     "shot": 121,
