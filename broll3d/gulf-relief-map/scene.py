@@ -166,7 +166,7 @@ mres, N, L, P = new_mat("resin")
 uvn = N.new("ShaderNodeUVMap"); uvn.uv_map = "UVMap"
 ts = img_node(N, "seadist.png"); L.new(uvn.outputs[0], ts.inputs[0])
 sh = mathn(N, L, "POWER", ts.outputs[0], 0.45)
-rcol = mix_rgb(N, L, sh, lin("#1D5F86"), lin("#0A1F4D"))
+rcol = mix_rgb(N, L, sh, lin("#0B3150"), lin("#020818"))
 L.new(rcol, P.inputs["Base Color"])
 tco = N.new("ShaderNodeTexCoord")
 wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 3.0; wn.inputs["Detail"].default_value = 4
@@ -199,7 +199,7 @@ mtab, N, L, P = new_mat("slate")
 tco = N.new("ShaderNodeTexCoord")
 sn = N.new("ShaderNodeTexNoise"); sn.inputs["Scale"].default_value = 5; sn.inputs["Detail"].default_value = 10
 L.new(tco.outputs["Object"], sn.inputs["Vector"])
-L.new(mix_rgb(N, L, sn.outputs["Fac"], lin("#121216"), lin("#22222A")), P.inputs["Base Color"])
+L.new(mix_rgb(N, L, sn.outputs["Fac"], lin("#0A0A0E"), lin("#16151C")), P.inputs["Base Color"])
 sr = N.new("ShaderNodeMapRange"); sr.inputs["To Min"].default_value = 0.35; sr.inputs["To Max"].default_value = 0.7
 L.new(sn.outputs["Fac"], sr.inputs["Value"]); L.new(sr.outputs[0], P.inputs["Roughness"])
 
@@ -225,8 +225,8 @@ pulse = mathn(N, L, "POWER", w, 14.0)
 ends = mathn(N, L, "MINIMUM", mathn(N, L, "MULTIPLY", sep.outputs[0], 12.0), mathn(N, L, "MULTIPLY", mathn(N, L, "SUBTRACT", 1.0, sep.outputs[0]), 12.0))
 ends = mathn(N, L, "MINIMUM", ends, 1.0)
 strength = mathn(N, L, "MULTIPLY", mathn(N, L, "ADD", mathn(N, L, "MULTIPLY", pulse, 9.0), 2.2), ends)
-ecol = mix_rgb(N, L, pulse, lin("#3B82F6"), lin("#7FE6F6"))
-ecol = mix_rgb(N, L, 0.55, ecol, lin("#22D3EE"))
+ecol = mix_rgb(N, L, pulse, lin("#3B82F6"), lin("#22D3EE"))
+ecol = mix_rgb(N, L, 0.35, ecol, lin("#22D3EE"))
 em = N.new("ShaderNodeEmission"); L.new(ecol, em.inputs["Color"]); L.new(strength, em.inputs["Strength"])
 L.new(em.outputs[0], N["Material Output"].inputs["Surface"])
 fc = phase.outputs[0].driver_add("default_value"); fc.driver.type = "SCRIPTED"
@@ -314,14 +314,14 @@ def add_light(name, kind, loc, target, energy, color, size=0.1, spot=None, blend
     return o
 
 
-add_light("key", "SPOT", (-1.7, 1.5, 2.1), (0.15, 0.05, 0), 300, lin("#FFF0DF"), 0.12, 46, 0.55)
-add_light("key2", "SPOT", (1.9, 1.1, 2.4), (0.2, 0.15, 0), 90, lin("#FFEBD6"), 0.18, 42, 0.7)
+add_light("key", "SPOT", (-2.3, 1.7, 1.45), (0.15, 0.05, 0), 130, lin("#FFF0DF"), 0.12, 46, 0.55)
+add_light("key2", "SPOT", (1.9, 1.1, 2.4), (0.2, 0.15, 0), 30, lin("#FFEBD6"), 0.18, 42, 0.7)
 add_light("fill", "AREA", (0.2, -2.2, 1.8), (0.1, 0.1, 0), 30, lin("#6C5BFF"), 2.5)
-add_light("softbox", "AREA", (0.25, 1.9, 1.75), (0.25, 0.3, 0), 45, lin("#E8EEFF"), 3.2, size_y=1.4)
+add_light("softbox", "AREA", (0.25, 1.9, 1.75), (0.25, 0.3, 0), 14, lin("#E8EEFF"), 3.2, size_y=1.4)
 
 # world: deep indigo room
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
-bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0D0A2E"); bg.inputs[1].default_value = 0.35
+bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0D0A2E"); bg.inputs[1].default_value = 0.18
 
 # ---------------- camera: 50 mm, f/4, loops one slow orbit-like drift per 10 s ----------------
 TX, TY = ll2xy(24.4, 50.2)
@@ -359,7 +359,7 @@ sc.view_settings.view_transform = "AgX"
 for look in ("AgX - Medium High Contrast", "Medium High Contrast"):
     try: sc.view_settings.look = look; break
     except Exception: pass
-sc.view_settings.exposure = 0.2
+sc.view_settings.exposure = -0.3
 
 
 def compositor():
