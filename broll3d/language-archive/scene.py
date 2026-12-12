@@ -38,6 +38,7 @@ LP, PULSE_TRAVEL = 10.8, 14.4                       # pulse spacing per row and 
 I0, I1 = -6, 104                                    # section index range (y = i * SW)
 J0, J1 = I0 // PERIOD - 1, I1 // PERIOD + 1         # bay index range
 GOLD_AHEAD = 36.0
+STRIP_I1 = 72                                       # strips beyond ~65 m are lost in the mist: not built (speed)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -193,13 +194,18 @@ def strip_mat():
     e2 = N.new("ShaderNodeEmission"); e2.inputs["Color"].default_value = lin("#22D3EE")
     L.new(math_(N, L, 'MULTIPLY', p, STRIP_PEAK), e2.inputs["Strength"])
     ad = N.new("ShaderNodeAddShader"); L.new(e1.outputs[0], ad.inputs[0]); L.new(e2.outputs[0], ad.inputs[1])
-    L.new(ad.outputs[0], N["Material Output"].inputs["Surface"])
+    # fade out with distance from the camera before the strips end (they stop at STRIP_I1 for speed), so the
+    # hard end never shows and the image stays exactly periodic
+    cd = N.new("ShaderNodeCameraData"); fade = mrange(N, L, cd.outputs["View Distance"], 44.0, 58.0, 1.0, 0.0, smooth=True)
+    bl = N.new("ShaderNodeBsdfTransparent"); bl.inputs[0].default_value = (0, 0, 0, 1)
+    mxf = N.new("ShaderNodeMixShader"); L.new(fade, mxf.inputs[0]); L.new(bl.outputs[0], mxf.inputs[1]); L.new(ad.outputs[0], mxf.inputs[2])
+    L.new(mxf.outputs[0], N["Material Output"].inputs["Surface"])
     return m, tv
 
-STRIP_BASE, STRIP_PEAK = 0.4, 34.0
+STRIP_BASE, STRIP_PEAK = 1.2, 34.0
 M = dict(
     wood=walnut("walnut"), book=book_mat(), pages=page_mat("pages", 'Y'), paper=page_mat("paper", 'Z'),
-    gilt=mat("gilt", "#7d6236", 0.42, 0.85), kraft=card_mat("kraft", "#8a6a48", 0.85, 0.3),
+    gilt=mat("gilt", "#5e4a2c", 0.5, 0.6), kraft=card_mat("kraft", "#8a6a48", 0.85, 0.3),
     card=card_mat("card", "#8f8676", 0.8, 0.1), string=mat("string", "#6b5a43", 0.9),
     hole=mat("hole", "#050404", 0.9), alu=mat("alu", "#8c8c90", 0.4, 1.0),
 )
@@ -282,7 +288,7 @@ def make_section(seed):
                 u += r.uniform(0.03, 0.16); continue
             if kind == "books":                                         # a run of a set: similar height and binding
                 n = r.randint(4, 18); base = r.choice(BOOKCOLS); hh = clear * r.uniform(0.58, 0.94); dd = r.uniform(0.17, 0.30)
-                banded = r.random() < 0.45; th0 = r.uniform(0.022, 0.05); sb = r.uniform(0.008, 0.04)
+                banded = r.random() < 0.22; th0 = r.uniform(0.022, 0.05); sb = r.uniform(0.008, 0.04)
                 for b in range(n):
                     t = th0 * r.uniform(0.8, 1.25)
                     if u + t > uend: break
@@ -351,7 +357,7 @@ mb = MB()
 for side in (-1, 1):
     for k in range(1, NL + 1):
         z = PLINTH + k * PITCH; a, b = sorted((side * (AH - 0.049), side * (AH - 0.071)))
-        for i in range(I0, I1):                                  # the diffuser face only (a downward quad)
+        for i in range(I0, STRIP_I1):                            # the diffuser face only (a downward quad)
             y0, y1 = i * SW + 0.04, (i + 1) * SW; zz = z - 0.0125; o = len(mb.v)
             mb.v += [(a, y0, zz), (a, y1, zz), (b, y1, zz), (b, y0, zz)]; mb.f.append((o, o + 1, o + 2, o + 3))
             mb.mi.append(0); mb.col.append((1, 1, 1, 1)); mb.rnd.append(0.0)
@@ -450,7 +456,7 @@ glo = bpy.data.objects.new("goldl", gl); sc.collection.objects.link(glo)
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
 bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0d0a22"); bg.inputs[1].default_value = 0.25
 for xv in (0.0,):                                              # violet cove light high along the aisle
-    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.3; l.size_y = (I1 - I0) * SW; l.energy = 2400
+    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.3; l.size_y = (I1 - I0) * SW; l.energy = 1400
     l.color = lin("#6f4fd8")[:3]; lo = bpy.data.objects.new("violet", l); sc.collection.objects.link(lo)
     lo.location = (xv, (I0 + I1) / 2 * SW, CZ - 0.5)
 # aisle haze is a mist pass in the compositor (cheap, see the speed budget); the gold point sits in a soft
@@ -501,7 +507,7 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 6
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.max_bounces = 2; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 5.0; cy.use_auto_tile = True; cy.tile_size = 4096; cy.seed = A.seed
 sc.render.use_persistent_data = True
