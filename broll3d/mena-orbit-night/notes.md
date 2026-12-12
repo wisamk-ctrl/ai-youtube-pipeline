@@ -16,12 +16,12 @@ and no labels. The camera drifts on a closed path (about 0.4 deg lat/lon), so fr
 - Terrain detail: luminance high-pass of `basemap-data`'s Natural Earth shaded relief (`shadedrelief.jpg`).
 - City lights: real city coordinates with approximate metro populations, listed in `geo_textures.py`. Gas flares
   sit on real oil and gas fields.
-- Everything is baked into `tex/*.png` (16 MB total) by `geo_textures.py`. `scene.py` only reads those PNGs, so
+- Everything is baked into `tex/*.png` (~17 MB total; cloud coverage rides in the lights alpha) by `geo_textures.py`. `scene.py` only reads those PNGs, so
   the runner needs just bpy, numpy and PIL.
 
 ## Look decisions
 - The atmosphere is analytic (an emissive and transparent shell computed from the ray's impact parameter). There is
-  no volume, so it is fast and has no noise.
+  no volume, so it is fast and has no noise. The back faces of the shell skip the whole graph.
 - Clouds are folded into the surface shader, since 7 km of parallax is under a pixel from orbit. City lights under
   clouds are pre-diffused in the texture.
 - All lighting is direct: sun, moon, emissive lights and the analytic sky. Bounces are 0 and transparent bounces 6.

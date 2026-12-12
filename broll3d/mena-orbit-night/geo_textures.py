@@ -535,14 +535,38 @@ REGION = (18.0, 62.0, 12.0, 48.0, 80)      # lon0, lon1, lat0, lat1, pixels per 
 WIDE = (-20.0, 110.0, -20.0, 72.0, 16)
 
 
+AMBER = np.array([1.0, 0.52, 0.16])
+WHITE = np.array([1.0, 0.80, 0.55])
+
+
+def pack(albedo_rgba, lights_rgba):
+    """repo limit is 2 MB per file: albedo -> JPEG (q92, no chroma subsampling); everything else -> one RGBA PNG:
+    R = sqrt light intensity, G = LED-white fraction (8 levels), B = cloud cover (32 levels), A = land (16 levels).
+    The shader rebuilds light colour as R^2 * mix(amber, warm white, G)."""
+    def q(a, n):
+        return (np.round(a.astype(np.float64) / 255 * (n - 1)) * (255 / (n - 1))).astype(np.uint8)
+    li = lights_rgba
+    r = (li[..., 0] / 255.0) ** 2
+    bl = (li[..., 2] / 255.0) ** 2
+    w = np.clip((bl / np.maximum(r, 1e-6) - AMBER[2]) / (WHITE[2] - AMBER[2]), 0, 1)
+    w[li[..., 0] < 16] = 0
+    data = np.dstack([li[..., 0], q(np.round(w * 255).astype(np.uint8), 8), q(li[..., 3], 32),
+                      q(albedo_rgba[..., 3], 16)])
+    return albedo_rgba[..., :3], data
+
+
+def save_packed(texdir, tag, albedo_rgba, lights_rgba):
+    rgb, data = pack(albedo_rgba, lights_rgba)
+    Image.fromarray(rgb, 'RGB').save(os.path.join(texdir, 'albedo_%s.jpg' % tag), quality=92, subsampling=0,
+                                     optimize=True)
+    Image.fromarray(data, 'RGBA').save(os.path.join(texdir, 'data_%s.png' % tag), optimize=True)
+
+
 def build_all(texdir, log=print):
     os.makedirs(texdir, exist_ok=True)
     for tag, (lo0, lo1, la0, la1, ppd), seed in (('reg', REGION, 7), ('wide', WIDE, 8)):
         m = gen_maps(lo0, lo1, la0, la1, ppd, seed, log=log)
-        Image.fromarray(m['albedo'], 'RGBA').save(os.path.join(texdir, 'albedo_%s.png' % tag), optimize=True)
-        # lights (sqrt-encoded RGB) + cloud coverage in alpha: one texture lookup instead of two
-        Image.fromarray(np.dstack([m['lights'], m['clouds']]), 'RGBA').save(
-            os.path.join(texdir, 'lights_%s.png' % tag), optimize=True)
+        save_packed(texdir, tag, m['albedo'], np.dstack([m['lights'], m['clouds']]))
         log('wrote %s' % tag)
 
 

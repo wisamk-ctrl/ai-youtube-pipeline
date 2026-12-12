@@ -185,6 +185,8 @@ class NB:
     def image(self, path, colorspace, uvname, interp='Linear'):
         img = bpy.data.images.load(path, check_existing=True)
         img.colorspace_settings.name = colorspace
+        if colorspace == 'Non-Color':
+            img.alpha_mode = 'CHANNEL_PACKED'        # alpha is data (land mask), never premultiply
         nd = self.n('ShaderNodeTexImage', interpolation=interp, extension='EXTEND')
         nd.image = img
         uv = self.n('ShaderNodeUVMap', uv_map=uvname)
@@ -199,9 +201,9 @@ class NB:
                       self.math('MINIMUM', v, self.math('SUBTRACT', 1.0, v)))
         return self.smooth(m, 0.004, 0.03)
 
-    def blended(self, name, colorspace, interp='Linear'):
-        a = self.image(os.path.join(TEX, '%s_wide.png' % name), colorspace, 'wide', interp)
-        b = self.image(os.path.join(TEX, '%s_reg.png' % name), colorspace, 'reg', interp)
+    def blended(self, name, colorspace, interp='Linear', ext='png'):
+        a = self.image(os.path.join(TEX, '%s_wide.%s' % (name, ext)), colorspace, 'wide', interp)
+        b = self.image(os.path.join(TEX, '%s_reg.%s' % (name, ext)), colorspace, 'reg', interp)
         if not hasattr(self, '_rmask'):
             self._rmask = self.region_mask()
         m = self._rmask
@@ -224,9 +226,13 @@ def earth_material(light_strength):
     except Exception:
         pass
     nb = NB(mat)
-    alb, land = nb.blended('albedo', 'sRGB')
-    lights, cloud_a = nb.blended('lights', 'Non-Color', 'Linear')
-    lin = nb.mixc(1.0, lights, lights, 'MULTIPLY')                 # sqrt-encoded -> linear
+    alb, _ = nb.blended('albedo', 'sRGB', ext='jpg')
+    # packed data: R = sqrt light intensity, G = LED-white fraction, B = cloud cover, A = land
+    data, land = nb.blended('data', 'Non-Color', 'Linear')
+    d_i, d_w, cloud_a = nb.sep(data)
+    inten = nb.math('MULTIPLY', d_i, d_i)                           # sqrt-encoded -> linear
+    lcol = nb.mixc(d_w, (1.0, 0.52, 0.16, 1), (1.0, 0.80, 0.55, 1))
+    lin = nb.mixc(1.0, lcol, nb.combine(inten, inten, inten), 'MULTIPLY')
     landf = nb.smooth(land, 0.3, 0.7)
 
     tc = nb.n('ShaderNodeTexCoord')
@@ -586,7 +592,7 @@ def finish(raw_path, out_path, frame):
 
 
 def ensure_textures():
-    need = ['%s_%s.png' % (n, t) for n in ('albedo', 'lights') for t in ('reg', 'wide')]
+    need = ['albedo_%s.jpg' % t for t in ('reg', 'wide')] + ['data_%s.png' % t for t in ('reg', 'wide')]
     if all(os.path.exists(os.path.join(TEX, f)) for f in need):
         return
     # only reached on a machine without the committed textures (needs: pip install global-land-mask basemap-data
