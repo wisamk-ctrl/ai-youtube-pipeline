@@ -308,9 +308,16 @@ def cloud_material():
     nb.link(tc.outputs['Object'], det2.inputs['Vector'])
     n = nb.math('ADD', nb.math('MULTIPLY', det.outputs['Fac'], 0.8), nb.math('MULTIPLY', det2.outputs['Fac'], 0.4))
     c = nb.math('MULTIPLY', c, nb.math('ADD', 0.1, nb.math('MULTIPLY', n, 1.3)))
-    c = nb.math('MULTIPLY', nb.smooth(c, 0.22, 0.62), 0.88)
+    c = nb.math('MULTIPLY', nb.math('POWER', nb.smooth(c, 0.18, 0.70), 1.4), 0.9)
     bs = nb.n('ShaderNodeBsdfDiffuse')
     bs.inputs['Color'].default_value = (0.80, 0.81, 0.84, 1)
+    bs.inputs['Roughness'].default_value = 1.0
+    # billowed tops: bump from the cloud density itself so low moonlight rakes the cells
+    bump = nb.n('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.9
+    bump.inputs['Distance'].default_value = 0.004
+    nb.link(nb.math('MULTIPLY', n, c), bump.inputs['Height'])
+    nb.link(bump.outputs['Normal'], bs.inputs['Normal'])
     tr = nb.n('ShaderNodeBsdfTransparent')
     mix = nb.n('ShaderNodeMixShader')
     nb.link(c, mix.inputs[0])
@@ -434,7 +441,7 @@ def build_scene(preview):
     atmo.data.materials.append(atmosphere_material(k_ray=1.3, k_mie=1.2, k_glow=0.10, k_night=0.10))
     for ob in (clouds, atmo):
         try:
-            ob.visible_shadow = ob is clouds
+            ob.visible_shadow = False          # shadow rays never evaluate the shells (speed)
         except Exception:
             pass
 
@@ -529,6 +536,10 @@ def setup_render(res, samples, preview):
     c.blur_glossy = 1.0
     c.caustics_reflective = False
     c.caustics_refractive = False
+    try:
+        c.use_light_tree = False          # two distant lights only
+    except Exception:
+        pass
     c.use_animated_seed = True
     c.seed = 23
     try:

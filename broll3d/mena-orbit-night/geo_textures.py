@@ -502,7 +502,7 @@ def gen_maps(lon0, lon1, lat0, lat1, ppd, seed, with_relief=True, log=print):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     wsc = 1.6 * ppd
     cl = bilinear(base, yy + (warp_a - 0.5) * wsc, xx + (warp_b - 0.5) * wsc * 1.6)
-    region = (0.40 * smoothstep(37.5, 42.0, LAT) +                                      # Turkiye, Black Sea
+    region = (0.30 * smoothstep(38.0, 42.5, LAT) +                                      # Turkiye, Black Sea
               0.40 * smoothstep(3.0, 0.5, np.hypot((LAT - 34.2) / 1.1, (LON - 24.0) / 3.0)) +   # Crete front
               0.35 * smoothstep(2.5, 0.5, np.hypot((LAT - 34.0) / 1.5, (LON - 47.5) / 2.2)) +   # Zagros
               0.30 * smoothstep(2.5, 0.3, np.hypot((LAT - 19.5) / 2.0, (LON - 59.0) / 2.0)) +   # Arabian Sea
