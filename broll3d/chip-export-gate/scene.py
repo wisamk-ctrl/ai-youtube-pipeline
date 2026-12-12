@@ -1283,6 +1283,9 @@ def build(args):
     link(gko)
     # amber pool on the floor beside the held lane (reads before anything else)
     area("amber_floor", AMBER, 120, (BARRIER_X - 0.8, -0.9, 1.2), 1.8, (BARRIER_X - 0.8, -0.9, 0.0), 0.5)
+    # cool keys light the cases but stay out of reflections: gold under cyan/azure mirrors reads green
+    for nm in ("key_azure", "key_cyan", "rim_cool", "fill_cam", "sky_indigo"):
+        bpy.data.objects[nm + "O"].visible_glossy = False
     gs = area("gold_soft", (1.0, 0.84, 0.62, 1), 420, (0.6, 4.2, 2.2), 2.4, (0.2, 1.2, 1.0), 1.2)
     gs.visible_camera = False
     world_and_atmosphere(M)
