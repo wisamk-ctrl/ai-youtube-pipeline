@@ -1,0 +1,62 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/language-archive/scene.py:51: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/language-archive/scene.py:173: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new("strip"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/language-archive/scene.py:448: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/language-archive/scene.py:456: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mh = bpy.data.materials.new("halo"); mh.use_nodes = True; nh = mh.node_tree.nodes; lh = mh.node_tree.links; nh.remove(nh["Principled BSDF"])
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/language-archive/scene.py:473: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  ng = bpy.data.node_groups.new("comp", 'CompositorNodeTree'); sc.compositing_node_group = ng
+00:00.693  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:01.021  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+  [0.2s] sec13
+  [0.2s] sec14
+  [0.2s] sec11
+  [0.3s] sec12
+  [0.3s] sec17
+  [0.3s] sec18
+  [0.3s] sec15
+  [0.3s] sec16
+  [0.3s] planks
+  [0.3s] strips
+  [0.3s] subfloor
+  [0.3s] upper
+  [0.3s] rails
+  [0.3s] ladders
+  [0.3s] pendant
+  [0.3s] bulb
+  [0.3s] pend
+  [0.3s] endwall
+  [0.3s] goldl
+  [0.3s] violet
+  [0.3s] Initializing
+  [0.3s] Waiting for render to start
+  [0.3s] Updating Scene
+  [0.3s] Loading render kernels (may take a few minutes the first time)
+  [0.3s] Updating Procedurals
+  [0.3s] Copying Transformations to device
+  [0.3s] Updating Particle Systems
+  [0.3s] Copying Particles to device
+  [0.3s] Updating Meshes
+  [0.3s] Applying Static Transformations
+  [0.3s] Building BVH
+  [0.3s] Copying BVH to device
+  [0.3s] Computing attributes
+  [0.3s] Copying Attributes to device
+  [0.3s] Computing normals
+  [0.3s] Copying Mesh to device
+  [0.3s] Updating Objects Flags
+  [0.3s] Computing tree
+  [0.4s] Updating Integrator
+  [0.4s] Writing constant memory
+  [0.4s] Loading denoising kernels (may take a few minutes the first time)
+  [0.4s] Sample 0/10
+  [13.9s] Updating Scene
+  [13.9s] Writing constant memory
+  [13.9s] Sample 1/10
+  [138.5s] Finished
+  [138.5s] Compositing
+02:20.248  render           | Saved: 'out/frame_0150.png'
+  [139.4s] Time: 02:19.39 (Saving: 00:00.68)
+FRAME 150  139.4 s  2560x1440 samples=10
