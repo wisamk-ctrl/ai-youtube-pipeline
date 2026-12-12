@@ -175,6 +175,7 @@ class NB:
         return m.outputs[2]
 
     def noise(self, scale, detail=4.0, rough=0.5, vec=None, dim="3D"):
+        detail = min(detail, 2.0)  # speed budget: octaves dominate shading cost on the runners
         nz = self.node("ShaderNodeTexNoise", _noise_dimensions=dim, Scale=scale, Detail=detail, Roughness=rough)
         if vec is not None:
             self.set(nz, "Vector", vec)
@@ -858,14 +859,14 @@ def building(M):
     box("ceiling", (WALL_X + 25, 30, 0.2), ((WALL_X - 25) / 2, 0, H + 0.1), M["wall"], bevel=0.0)
     for x in np.arange(-10, WALL_X, 4.0):
         box("truss", (0.25, 24, 0.5), (x, 0, H - 0.4), M["frame"], bevel=0.0)
-    lamp_pos = [(x, y) for x in (-5.0, -1.0, 3.0, 6.2) for y in (-1.2, 2.2, 5.5)]
+    lamp_pos = [(x, y) for x in (-1.0, 3.0, 6.2) for y in (-0.8, 3.2)]
     for i, (x, y) in enumerate(lamp_pos):
         cyl(f"hb_body{i}", 0.28, 0.2, (x, y, 6.3), M["mid_paint"], verts=24)
         cyl(f"hb_disk{i}", 0.25, 0.01, (x, y, 6.195), M["led_warm"], verts=24)
         cyl(f"hb_rod{i}", 0.01, 0.9, (x, y, 6.85), M["steel"], verts=6)
         sp = bpy.data.lights.new(f"hb{i}", "SPOT")
         sp.color = (0.86, 0.92, 1.0)
-        sp.energy = 110
+        sp.energy = 150
         sp.spot_size = math.radians(95)
         sp.spot_blend = 0.8
         sp.shadow_soft_size = 0.25
@@ -1114,19 +1115,19 @@ def render_setup(args):
     cy.device = "CPU"
     cy.samples = args.samples
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.05 if not args.preview else 0.08
+    cy.adaptive_threshold = 0.06 if not args.preview else 0.08
     cy.adaptive_min_samples = 0
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
     cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    cy.denoising_prefilter = "ACCURATE"
+    cy.denoising_prefilter = "FAST"
     cy.seed = 11
     cy.use_animated_seed = False
-    cy.max_bounces = 4
-    cy.diffuse_bounces = 2
-    cy.glossy_bounces = 2
-    cy.transmission_bounces = 2
-    cy.transparent_max_bounces = 6
+    cy.max_bounces = 3
+    cy.diffuse_bounces = 1
+    cy.glossy_bounces = 1
+    cy.transmission_bounces = 1
+    cy.transparent_max_bounces = 4
     cy.volume_bounces = 0
     cy.sample_clamp_direct = 0.0
     cy.sample_clamp_indirect = 3.0
@@ -1193,6 +1194,10 @@ def compositor(sc):
     em.inputs["Size"].default_value = (1.25, 1.2)
     bl = N.new("CompositorNodeBlur")
     bl.inputs["Size"].default_value = (260, 260)
+    try:
+        bl.inputs["Type"].default_value = "Fast Gaussian"
+    except Exception:
+        pass
     Lk.new(em.outputs[0], bl.inputs["Image"])
     mx = N.new("ShaderNodeMix")
     mx.data_type = "RGBA"
@@ -1247,7 +1252,7 @@ def build(args):
         link(lo)
         ld.cycles.is_caustics_light = False
         return lo
-    area("key_amber", AMBER, 420, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
+    area("key_amber", AMBER, 620, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
     area("key_azure", AZURE, 700, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
     area("key_cyan", CYAN, 350, (-1.0, 2.5, 3.0), 3.0, (0.0, 2.0, 0.8), 1.5)
     area("rim_cool", (0.55, 0.7, 1.0, 1), 250, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
