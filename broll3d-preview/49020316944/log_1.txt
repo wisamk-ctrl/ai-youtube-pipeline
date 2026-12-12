@@ -1,0 +1,4 @@
+00:00.223  cycles           | WARNING CUEW initialization failed: Error opening the library
+scene built in 0.4s, 6454 trackers
+05:47.688  render           | Saved: 'out/frame_0001.png'
+wrote out/frame_0001.png in 349.4s
