@@ -316,23 +316,51 @@ def build_materials():
     n = b.noise(40.0, 3, 0.6, co)
     b.bsdf(**{"Base Color": (0.022, 0.022, 0.024, 1), "Roughness": b.math("ADD", 0.62, b.math("MULTIPLY", n.outputs[0], 0.2))})
     M["rubber"] = m
+    m, b = new_mat("foam")
+    n = b.noise(300.0, 2, 0.6, b.coord("Object"))
+    b.bsdf(**{"Base Color": (0.012, 0.012, 0.013, 1), "Roughness": 0.95, "Normal": b.bump(n.outputs[0], 0.4, 0.001)})
+    M["foam"] = m
 
-    # case shell: dark grey textured polymer, scuffs on edges, dust on top
+    # case shell: anti-static dark grey polymer, fine pebble grain, slight gloss, scuffs and edge rub
     m, b = new_mat("case_shell")
     co = b.coord("Object")
     geo = b.node("ShaderNodeNewGeometry")
-    fine = b.noise(160.0, 2, 0.5, co)
-    big = b.noise(4.0, 4, 0.6, co)
-    edge = b.math("MULTIPLY", b.math("SUBTRACT", geo.outputs["Pointiness"], 0.52), 10.0, clamp=True)
-    c = b.mix(b.math("MULTIPLY", big.outputs[0], 0.4), (0.040, 0.043, 0.048, 1), (0.03, 0.032, 0.036, 1))
-    c = b.mix(b.math("MULTIPLY", edge, 0.35), c, g(0.075))
-    sepn = b.node("ShaderNodeSeparateXYZ", Vector=geo.outputs["Normal"])
-    up = b.math("MULTIPLY", b.math("GREATER_THAN", sepn.outputs[2], 0.8), b.math("GREATER_THAN", big.outputs[0], 0.5))
-    c = b.mix(b.math("MULTIPLY", up, 0.25), c, g(0.08))
-    r = b.math("ADD", 0.42, b.math("ADD", b.math("MULTIPLY", edge, 0.2), b.math("MULTIPLY", up, 0.25)))
-    b.bsdf(**{"Base Color": c, "Roughness": r, "Coat Weight": 0.15, "Coat Roughness": 0.3,
-              "Normal": b.bump(fine.outputs[0], 0.12, 0.0008)})
+    peb = b.node("ShaderNodeTexVoronoi", Scale=700.0)
+    b.set(peb, "Vector", co)
+    sep = b.node("ShaderNodeSeparateXYZ", Vector=co)
+    scv = b.node("ShaderNodeCombineXYZ", X=b.math("MULTIPLY", sep.outputs[0], 1.5), Y=b.math("MULTIPLY", sep.outputs[1], 1.5),
+                 Z=b.math("MULTIPLY", sep.outputs[2], 60.0))
+    scr = b.noise(9.0, 2, 0.5, scv.outputs[0])
+    scuff = b.math("MULTIPLY", b.math("SUBTRACT", scr.outputs[0], 0.62), 8.0, clamp=True)
+    big = b.noise(3.0, 2, 0.6, co)
+    edge = b.math("MULTIPLY", b.math("SUBTRACT", geo.outputs["Pointiness"], 0.53), 9.0, clamp=True)
+    c = b.mix(b.math("MULTIPLY", big.outputs[0], 0.5), (0.058, 0.060, 0.064, 1), (0.045, 0.047, 0.050, 1))
+    c = b.mix(b.math("MULTIPLY", edge, 0.5), c, g(0.12))
+    c = b.mix(b.math("MULTIPLY", scuff, 0.45), c, g(0.13))
+    r = b.math("ADD", 0.30, b.math("ADD", b.math("MULTIPLY", edge, 0.25), b.math("MULTIPLY", scuff, 0.3)))
+    r = b.math("ADD", r, b.math("MULTIPLY", big.outputs[0], 0.08))
+    b.bsdf(**{"Base Color": c, "Roughness": r, "Specular IOR Level": 0.55,
+              "Normal": b.bump(peb.outputs["Distance"], 0.18, 0.0006)})
     M["shell"] = m
+
+    # galvanised roller tubes: spangle roughness, grime and bearing grease toward the ends
+    m, b = new_mat("galvanised")
+    co = b.coord("Object")
+    sep = b.node("ShaderNodeSeparateXYZ", Vector=co)
+    spg = b.node("ShaderNodeTexVoronoi", Scale=45.0)
+    b.set(spg, "Vector", co)
+    endm = b.math("MULTIPLY", b.math("SUBTRACT", b.math("ABSOLUTE", sep.outputs[1]), 0.20), 9.0, clamp=True)
+    gn = b.noise(18.0, 2, 0.6, co)
+    grime = b.math("MULTIPLY", endm, b.math("ADD", 0.5, gn.outputs[0]), clamp=True)
+    mid = b.math("MULTIPLY", b.math("SUBTRACT", gn.outputs[0], 0.55), 3.0, clamp=True)  # belt-polish streaks
+    c = b.mix(b.math("MULTIPLY", spg.outputs["Distance"], 0.6), (0.62, 0.63, 0.64, 1), (0.48, 0.49, 0.50, 1))
+    c = b.mix(grime, c, (0.05, 0.045, 0.04, 1))
+    r = b.math("ADD", 0.2, b.math("MULTIPLY", spg.outputs["Distance"], 0.35))
+    r = b.math("SUBTRACT", r, b.math("MULTIPLY", mid, 0.1))
+    r = b.math("ADD", r, b.math("MULTIPLY", grime, 0.5))
+    met = b.math("SUBTRACT", 1.0, b.math("MULTIPLY", grime, 0.85))
+    b.bsdf(**{"Base Color": c, "Roughness": r, "Metallic": met})
+    M["galv"] = m
 
     # case window glass: fresnel glossy over transparent (lets light reach the tray, no caustics needed)
     m, b = new_mat("glass")
@@ -454,6 +482,8 @@ def build_materials():
     M["led_magenta"] = emit("led_magenta", MAGENTA, 4.0)
     M["led_warm"] = emit("led_warm", WARM, 18.0)
     M["scan"] = emit("scan_sheet", AZURE, 4.0)
+    M["led_white"] = emit("led_white", (0.85, 0.92, 1.0, 1), 6.0)
+    M["lens_off"] = emit("lens_off", (0.02, 0.02, 0.025, 1), 0.3)
     M["screen"] = emit("screen_dim", (0.05, 0.25, 0.5, 1), 1.4)
 
     # signal lens: frosted emissive with slight spec
@@ -588,7 +618,7 @@ def join(objs, name):
 # ---------------------------------------------------------------------------------- the case
 def build_case_mesh(M):
     parts = []
-    body = box("c_body", (CASE_L, CASE_W, CASE_H), (0, 0, CASE_H / 2), M["shell"], bevel=0.028, seg=4)
+    body = box("c_body", (CASE_L, CASE_W, CASE_H), (0, 0, CASE_H / 2), M["shell"], bevel=0.012, seg=3)
     cutter = box("c_cut", (0.40, 0.25, 0.06), (0, 0, CASE_H + 0.012), None, bevel=0.012, seg=3)
     md = body.modifiers.new("cut", "BOOLEAN")
     md.object = cutter
@@ -597,8 +627,8 @@ def build_case_mesh(M):
     bpy.context.view_layer.update()
     parts.append(body)
     # lid seam ridge
-    parts.append(box("c_seam", (CASE_L + 0.012, CASE_W + 0.012, 0.018), (0, 0, CASE_H * 0.64), M["shell"], bevel=0.008, seg=2))
-    parts.append(box("c_seam2", (CASE_L + 0.004, CASE_W + 0.004, 0.006), (0, 0, CASE_H * 0.64 - 0.014), M["black"], bevel=0.002, seg=1))
+    parts.append(box("c_seam", (CASE_L + 0.010, CASE_W + 0.010, 0.016), (0, 0, CASE_H * 0.64 + 0.012), M["shell"], bevel=0.004, seg=2))
+    parts.append(box("c_seam2", (CASE_L + 0.003, CASE_W + 0.003, 0.007), (0, 0, CASE_H * 0.64 - 0.001), M["foam"], bevel=0.001, seg=1))
     # moulded ribs on the long sides
     for sy in (-1, 1):
         for i in range(5):
@@ -654,7 +684,7 @@ def roller_conveyor(name, x0, x1, y, M, led, width=0.72, legs=True, led_both=Tru
         array(br, max(1, int((L - 0.6) / 1.2) + 1), (1.2, 0, 0))
     # rollers: rubber sleeve + steel shaft
     n = int(L / 0.1)
-    sleeve = cyl(f"{name}_sleeve", 0.030, width - 0.10, (x0 + 0.05, y, Z_TOP - 0.03), M["rubber"], axis="Y", verts=16)
+    sleeve = cyl(f"{name}_sleeve", 0.030, width - 0.10, (x0 + 0.05, y, Z_TOP - 0.03), M["galv"], axis="Y", verts=16)
     array(sleeve, n, (0.1, 0, 0))
     shaft = cyl(f"{name}_shaft", 0.011, width + 0.01, (x0 + 0.05, y, Z_TOP - 0.03), M["steel"], axis="Y", verts=8)
     array(shaft, n, (0.1, 0, 0))
@@ -748,67 +778,82 @@ def xray_tunnel(M):
 
 
 # ---------------------------------------------------------------------------------- barriers & signals
+def stack_light(name, x, y, z0, lit, M):
+    """Industrial stack light: thin pole, three slim tiers, only the top tier lit."""
+    cyl(f"{name}_pole", 0.011, 0.30, (x, y, z0 + 0.15), M["steel"], verts=12)
+    cyl(f"{name}_foot", 0.035, 0.02, (x, y, z0 + 0.01), M["black"], verts=20)
+    for i in range(3):
+        z = z0 + 0.32 + i * 0.058
+        mat = M[lit] if i == 2 else M["lens_off"]
+        cyl(f"{name}_tier{i}", 0.032, 0.052, (x, y, z), mat, verts=24)
+        cyl(f"{name}_ring{i}", 0.034, 0.006, (x, y, z + 0.029), M["black"], verts=24)
+    cyl(f"{name}_cap", 0.03, 0.02, (x, y, z0 + 0.32 + 3 * 0.058 - 0.01), M["black"], verts=24)
+    return (x, y, z0 + 0.32 + 2 * 0.058)
+
+
 def barrier(name, lane_y, closed, M):
-    cab_y = lane_y + 0.62
-    box(f"{name}_cab", (0.28, 0.28, 1.10), (BARRIER_X, cab_y, 0.55), M["mid_paint"], bevel=0.02, seg=3)
-    box(f"{name}_plinth", (0.36, 0.36, 0.05), (BARRIER_X, cab_y, 0.025), M["steel"], bevel=0.004)
-    box(f"{name}_band", (0.006, 0.20, 0.016), (BARRIER_X - 0.142, cab_y, 0.98), M["led_amber" if closed else "led_cyan"], bevel=0.0)
-    # beacon
-    cyl(f"{name}_bbase", 0.06, 0.04, (BARRIER_X, cab_y, 1.12), M["black"], verts=24)
-    cyl(f"{name}_bdome", 0.05, 0.11, (BARRIER_X, cab_y, 1.195), M["lens_amber" if closed else "lens_cyan"], verts=24)
+    cab_y = lane_y + 0.55
+    cab_h = 0.92
+    box(f"{name}_cab", (0.22, 0.24, cab_h), (BARRIER_X, cab_y, cab_h / 2), M["light_paint"], bevel=0.006, seg=2)
+    box(f"{name}_door", (0.004, 0.18, 0.62), (BARRIER_X - 0.111, cab_y, 0.42), M["black"], bevel=0.0)
+    box(f"{name}_lock", (0.01, 0.02, 0.03), (BARRIER_X - 0.115, cab_y + 0.07, 0.55), M["steel"], bevel=0.002)
+    vent = box(f"{name}_vent", (0.004, 0.14, 0.006), (BARRIER_X - 0.112, cab_y, 0.82), M["black"], bevel=0.0)
+    array(vent, 4, (0, 0, -0.018))
+    box(f"{name}_plinth", (0.30, 0.30, 0.02), (BARRIER_X, cab_y, 0.01), M["steel"], bevel=0.003)
+    for dx in (-0.11, 0.11):
+        for dy in (-0.11, 0.11):
+            cyl(f"{name}_anchor", 0.008, 0.02, (BARRIER_X + dx, cab_y + dy, 0.025), M["steel"], verts=6)
+    top = stack_light(f"{name}_sl", BARRIER_X + 0.04, cab_y + 0.04, cab_h, "lens_amber" if closed else "lens_cyan", M)
     if closed:
+        # the beacon really lights the held cases
         lt = bpy.data.lights.new(f"{name}_beacon", "POINT")
         lt.color = AMBER[:3]
-        lt.energy = 25
-        lt.shadow_soft_size = 0.05
+        lt.energy = 140
+        lt.shadow_soft_size = 0.03
         lo = bpy.data.objects.new(f"{name}_beaconLo", lt)
-        lo.location = (BARRIER_X, cab_y, 1.20)
+        lo.location = top
         link(lo)
-    # arm pivot hub at the lane side of the cabinet
+    # thin round boom on a pivot
     hub = bpy.data.objects.new(f"{name}_hub", None)
-    hub.location = (BARRIER_X, cab_y - 0.15, 1.0)
-    hub.rotation_euler = (0 if closed else math.radians(-84), 0, 0)
+    hub.location = (BARRIER_X - 0.13, cab_y - 0.05, 0.86)
+    hub.rotation_euler = (0 if closed else math.radians(-86), 0, 0)
     link(hub)
-    cyl(f"{name}_hubc", 0.07, 0.08, (0, 0.01, 0), M["steel"], axis="X", verts=24, parent=hub)
-    arm_len = 1.20
-    box(f"{name}_arm", (0.08, arm_len, 0.12), (0, -arm_len / 2, 0), M["arm_amber" if closed else "arm"], bevel=0.018, seg=3, parent=hub)
-    box(f"{name}_armled", (0.006, arm_len - 0.1, 0.014), (-0.0415, -arm_len / 2 - 0.02, 0.015), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
-    box(f"{name}_armtop", (0.045, arm_len - 0.1, 0.006), (0, -arm_len / 2 - 0.02, 0.0615), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
-    box(f"{name}_tip", (0.06, 0.05, 0.095), (0, -arm_len + 0.02, 0), M["rubber"], bevel=0.012, parent=hub)
+    cyl(f"{name}_hubc", 0.045, 0.05, (0.0, 0.0, 0.0), M["steel"], axis="X", verts=24, parent=hub)
+    box(f"{name}_clamp", (0.05, 0.12, 0.07), (0, -0.07, 0), M["mid_paint"], bevel=0.006, parent=hub)
+    arm_len = 1.25
+    cyl(f"{name}_arm", 0.026, arm_len, (0, -0.1 - arm_len / 2, 0), M["arm_amber" if closed else "arm"], axis="Y", verts=20, parent=hub)
+    box(f"{name}_armled", (0.008, arm_len - 0.12, 0.008), (0, -0.1 - arm_len / 2, 0.026), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
+    cyl(f"{name}_tip", 0.03, 0.05, (0, -0.1 - arm_len, 0), M["rubber"], axis="Y", verts=20, parent=hub)
     if closed:
-        # rest post that the lowered arm sits on, on the near side
-        box(f"{name}_rest", (0.08, 0.08, 0.92), (BARRIER_X, lane_y - 0.55, 0.46), M["mid_paint"], bevel=0.008)
-        box(f"{name}_restcap", (0.10, 0.10, 0.04), (BARRIER_X, lane_y - 0.55, 0.94), M["rubber"], bevel=0.008)
+        # fork rest that the lowered boom sits in, on the near side
+        cyl(f"{name}_rest", 0.022, 0.82, (BARRIER_X - 0.13, lane_y - 0.62, 0.41), M["light_paint"], verts=16)
+        box(f"{name}_fork", (0.06, 0.02, 0.06), (BARRIER_X - 0.13, lane_y - 0.62 - 0.03, 0.84), M["rubber"], bevel=0.004)
+        box(f"{name}_fork2", (0.06, 0.02, 0.06), (BARRIER_X - 0.13, lane_y - 0.62 + 0.03, 0.84), M["rubber"], bevel=0.004)
 
 
 def gantry(M):
-    """Steel portal across all lanes just beyond the barriers, with one signal lamp per lane."""
-    gx = BARRIER_X + 1.1
-    ys = [-0.35, 3.75]
-    y = ys[1]
-    box("gan_post", (0.2, 0.2, 2.9), (gx, y, 1.45), M["frame"], bevel=0.008)
-    box("gan_base", (0.45, 0.45, 0.03), (gx, y, 0.015), M["steel"], bevel=0.004)
-    box("gan_guard", (0.34, 0.34, 0.9), (gx, y, 0.45), M["guard"], bevel=0.02)
-    brace = box("gan_brace", (0.08, 1.6, 0.08), (gx, y - 0.7, 2.45), M["frame"], bevel=0.004)
-    brace.rotation_euler = (math.radians(-32), 0, 0)
-    box("gan_beam", (0.18, ys[1] - ys[0] + 0.16, 0.22), (gx, (ys[0] + ys[1]) / 2, 2.95), M["frame"], bevel=0.01)
+    """Slim steel bridge beyond the barriers carrying a cable tray and one linear LED high-bay per lane."""
+    gx = BARRIER_X + 1.3
+    y0, y1 = -0.8, 3.9
+    box("gan_post", (0.12, 0.12, 3.1), (gx, y1, 1.55), M["frame"], bevel=0.004)
+    box("gan_base", (0.3, 0.3, 0.02), (gx, y1, 0.01), M["steel"], bevel=0.003)
+    box("gan_guard", (0.26, 0.26, 0.8), (gx, y1, 0.4), M["guard"], bevel=0.01)
+    box("gan_beam", (0.1, y1 - y0, 0.14), (gx, (y0 + y1) / 2, 3.1), M["frame"], bevel=0.004)
+    cyl("gan_hanger", 0.008, 4.4, (gx, y0 + 0.05, 5.3), M["steel"], verts=6)
+    # cable ladder tray on the bridge
+    for s_ in (-1, 1):
+        box("gan_tray", (0.004, y1 - y0, 0.05), (gx + s_ * 0.12, (y0 + y1) / 2, 3.2), M["steel"], bevel=0.0)
+    rung = box("gan_rung", (0.24, 0.02, 0.01), (gx, y0 + 0.1, 3.18), M["steel"], bevel=0.0)
+    array(rung, int((y1 - y0) / 0.25), (0, 0.25, 0))
+    for i, dy in enumerate((-0.07, 0.0, 0.06)):
+        cyl("gan_cable", 0.014, y1 - y0, (gx + dy, (y0 + y1) / 2, 3.2), M["black"], axis="Y", verts=10)
     for name, y in LANES.items():
-        closed = name == "closed"
-        box(f"sig_{name}_hood", (0.16, 0.34, 0.34), (gx - 0.12, y, 2.62), M["black"], bevel=0.02)
-        cyl(f"sig_{name}_lamp", 0.12, 0.02, (gx - 0.205, y, 2.62), M["lens_amber" if closed else "lens_cyan"], axis="X", verts=32)
-        box(f"sig_{name}_visor", (0.16, 0.30, 0.012), (gx - 0.26, y, 2.80), M["black"], bevel=0.003, rot=(0, math.radians(-12), 0))
-    # amber spot from the gantry on the closed lane queue
-    sp = bpy.data.lights.new("gan_spot", "SPOT")
-    sp.color = AMBER[:3]
-    sp.energy = 300
-    sp.spot_size = math.radians(38)
-    sp.spot_blend = 0.6
-    sp.shadow_soft_size = 0.15
-    so = bpy.data.objects.new("gan_spotO", sp)
-    so.location = (gx - 0.2, 0.0, 2.75)
-    so.rotation_euler = (0, math.radians(-30), 0)
-    so.rotation_euler = (Vector((BARRIER_X - 1.0 - gx, 0, 1.0 - 2.75))).to_track_quat("-Z", "Y").to_euler()
-    link(so)
+        # linear LED high-bay hung on chains below the bridge
+        fx = gx - 0.9
+        box(f"hb_{name}_body", (1.2, 0.16, 0.05), (fx, y, 2.95), M["mid_paint"], bevel=0.008)
+        box(f"hb_{name}_diff", (1.14, 0.12, 0.006), (fx, y, 2.922), M["led_white"], bevel=0.0)
+        for dx in (-0.5, 0.5):
+            cyl(f"hb_{name}_chain", 0.004, 0.12, (fx + dx, y, 3.03), M["steel"], verts=6)
 
 
 # ---------------------------------------------------------------------------------- building
@@ -840,6 +885,34 @@ def building(M):
     for y in np.arange(-13, 14, 3.0):
         if not (doorB[0] < y < doorB[1] or doorA[0] < y < doorA[1]):
             box("wall_joint", (0.01, 0.02, H), (WALL_X - 0.003, y, H / 2), M["black"], bevel=0.0)
+    # services on the dock wall: sprinkler main with drops, a conduit run, a cable ladder, wall-pack lights
+    cyl("spr_main", 0.05, 22.0, (WALL_X - 0.25, 0.0, 3.55), M["mid_paint"], axis="Y", verts=16)
+    for yy in np.arange(-9.0, 10.0, 2.4):
+        cyl("spr_drop", 0.016, 0.25, (WALL_X - 0.25, yy, 3.42), M["mid_paint"], verts=8)
+        cyl("spr_head", 0.022, 0.02, (WALL_X - 0.25, yy, 3.29), M["steel"], verts=10)
+        box("spr_clamp", (0.02, 0.03, 0.12), (WALL_X - 0.2, yy + 0.6, 3.62), M["steel"], bevel=0.0)
+    for zc, r in ((3.3, 0.022), (3.38, 0.016)):
+        cyl("dock_conduit", r, 22.0, (WALL_X - 0.06, 0.0, zc), M["steel"], axis="Y", verts=10)
+    for s_ in (-1, 1):
+        box("dock_tray", (0.004, 22.0, 0.06), (WALL_X - 0.45 + s_ * 0.15, 0.0, 3.85), M["steel"], bevel=0.0)
+    rung = box("dock_rung", (0.3, 0.02, 0.01), (WALL_X - 0.45, -10.8, 3.83), M["steel"], bevel=0.0)
+    array(rung, 72, (0, 0.3, 0))
+    for i, dy in enumerate((-0.09, -0.02, 0.05, 0.1)):
+        cyl("dock_cable", 0.016 if i % 2 else 0.012, 22.0, (WALL_X - 0.45 + dy, 0.0, 3.85), M["black"], axis="Y", verts=10)
+    for nm, (y0, y1, h), e in (("A", doorA, 160), ("B", doorB, 60)):
+        yc = (y0 + y1) / 2
+        box(f"wp_{nm}", (0.14, 0.3, 0.18), (WALL_X - 0.07, yc, h + 0.55), M["mid_paint"], bevel=0.01)
+        box(f"wp_{nm}_lens", (0.1, 0.26, 0.006), (WALL_X - 0.08, yc, h + 0.458), M["led_white"], bevel=0.0)
+        wl = bpy.data.lights.new(f"wp_{nm}L", "SPOT")
+        wl.color = (0.8, 0.88, 1.0)
+        wl.energy = e
+        wl.spot_size = math.radians(100)
+        wl.spot_blend = 0.6
+        wl.shadow_soft_size = 0.08
+        wo = bpy.data.objects.new(f"wp_{nm}O", wl)
+        wo.location = (WALL_X - 0.15, yc, h + 0.44)
+        wo.rotation_euler = (0, math.radians(25), 0)
+        link(wo)
     # roller shutter, closed, on door B
     box("shutter", (0.06, doorB[1] - doorB[0] - 0.3, doorB[2] - 0.15), (WALL_X - 0.02, (doorB[0] + doorB[1]) / 2, (doorB[2] - 0.15) / 2), M["shutter"], bevel=0.0)
     box("shutter_box", (0.4, doorB[1] - doorB[0], 0.45), (WALL_X - 0.2, (doorB[0] + doorB[1]) / 2, doorB[2] + 0.1), M["mid_paint"], bevel=0.02)
@@ -875,7 +948,7 @@ def building(M):
         cyl(f"hb_rod{i}", 0.01, 0.9, (x, y, 6.85), M["steel"], verts=6)
         sp = bpy.data.lights.new(f"hb{i}", "SPOT")
         sp.color = (0.86, 0.92, 1.0)
-        sp.energy = 150
+        sp.energy = 40
         sp.spot_size = math.radians(95)
         sp.spot_blend = 0.8
         sp.shadow_soft_size = 0.25
@@ -1090,7 +1163,7 @@ def world_and_atmosphere(M):
     w.use_nodes = True
     nt = w.node_tree
     bg = nt.nodes["Background"]
-    bg.inputs["Color"].default_value = (0.010, 0.006, 0.030, 1)
+    bg.inputs["Color"].default_value = (0.005, 0.0035, 0.016, 1)
     bg.inputs["Strength"].default_value = 1.0
     bpy.context.scene.world = w
     # hall haze: a low-density homogeneous volume gives light falloff and depth
@@ -1264,30 +1337,45 @@ def build(args):
         link(lo)
         ld.cycles.is_caustics_light = False
         return lo
-    area("key_amber", AMBER, 560, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
-    area("key_azure", AZURE, 1100, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
-    area("key_cyan", AZURE, 420, (0.6, 2.6, 2.8), 3.5, (0.8, 2.2, 0.8), 1.6)
-    area("rim_cool", (0.55, 0.7, 1.0, 1), 250, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
-    area("fill_cam", (0.42, 0.36, 1.0, 1), 70, (-2.5, -5.0, 3.0), 3.0, (2.0, 0.5, 0.9), 2.0)
-    area("sky_indigo", (0.30, 0.22, 1.0, 1), 500, (1.0, 1.5, 6.8), 12.0, (1.0, 1.5, 0.0), 8.0)
-    # warm-white kiss over the sorter so the gold trays read gold, not tinted
-    gk = bpy.data.lights.new("gold_kiss", "SPOT")
-    gk.color = (1.0, 0.9, 0.78)
-    gk.energy = 150
-    gk.spot_size = math.radians(40)
-    gk.spot_blend = 0.7
-    gk.shadow_soft_size = 0.2
-    gko = bpy.data.objects.new("gold_kissO", gk)
-    gko.location = (-0.3, 2.4, 3.2)
-    gko.rotation_euler = (Vector((0.0, 1.8, 0.8)) - Vector(gko.location)).to_track_quat("-Z", "Y").to_euler()
-    link(gko)
-    # amber pool on the floor beside the held lane (reads before anything else)
-    area("amber_floor", AMBER, 120, (BARRIER_X - 0.8, -0.9, 1.2), 1.8, (BARRIER_X - 0.8, -0.9, 0.0), 0.5)
-    # cool keys light the cases but stay out of reflections: gold under cyan/azure mirrors reads green
-    for nm in ("key_azure", "key_cyan", "rim_cool", "fill_cam", "sky_indigo"):
+    def spot(nm, color, energy, loc, aim, size_deg, blend=0.35, soft=0.12):
+        sd = bpy.data.lights.new(nm, "SPOT")
+        sd.color = color[:3]
+        sd.energy = energy
+        sd.spot_size = math.radians(size_deg)
+        sd.spot_blend = blend
+        sd.shadow_soft_size = soft
+        so = bpy.data.objects.new(nm + "O", sd)
+        so.location = loc
+        so.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        link(so)
+        return so
+    # one hard overhead pool per lane from the linear high-bays, falling off to dark between lanes
+    fx = BARRIER_X + 0.4
+    spot("pool_open_a", (0.62, 0.80, 1.0, 1), 520, (fx, LANES["open_a"], 2.9), (fx - 0.6, LANES["open_a"], 0.8), 46)
+    spot("pool_open_b", (0.62, 0.80, 1.0, 1), 520, (fx, LANES["open_b"], 2.9), (fx - 0.4, LANES["open_b"], 0.8), 46)
+    spot("pool_closed", AMBER, 300, (fx, LANES["closed"], 2.9), (fx - 1.4, LANES["closed"], 0.8), 44)
+    spot("pool_up_a", AZURE, 280, (0.0, LANES["open_a"], 3.2), (0.2, LANES["open_a"], 0.8), 40)
+    spot("pool_up_b", AZURE, 280, (0.4, LANES["open_b"], 3.2), (0.6, LANES["open_b"], 0.8), 40)
+    # cool practical spill out of the X-ray tunnel exit
+    tl = area("tunnel_spill", (0.55, 0.75, 1.0, 1), 90, (TUN_X1 + 0.03, MAIN_Y, Z_TOP + 0.3), 0.8,
+              (TUN_X1 + 2.0, MAIN_Y, Z_TOP - 0.2), 0.5)
+    tl.visible_camera = False
+    area("rim_cool", (0.55, 0.7, 1.0, 1), 70, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
+    area("sky_indigo", (0.30, 0.22, 1.0, 1), 110, (1.0, 1.5, 6.8), 12.0, (1.0, 1.5, 0.0), 8.0)
+    for nm in ("rim_cool", "sky_indigo", "pool_up_a", "pool_up_b"):
         bpy.data.objects[nm + "O"].visible_glossy = False
-    gs = area("gold_soft", (1.0, 0.84, 0.62, 1), 420, (0.6, 4.2, 2.2), 2.4, (0.2, 1.2, 1.0), 1.2)
-    gs.visible_camera = False
+    # small hard spec light in the mirror direction of the case windows: gold glints, nothing else lit
+    for i, loc in enumerate(((2.7, 2.2, 2.35), (1.6, 3.4, 2.5))):
+        gd = bpy.data.lights.new(f"glint{i}", "POINT")
+        gd.color = (1.0, 0.93, 0.82)
+        gd.energy = 160
+        gd.shadow_soft_size = 0.015
+        go = bpy.data.objects.new(f"glint{i}O", gd)
+        go.location = loc
+        go.visible_diffuse = False
+        go.visible_camera = False
+        go.visible_transmission = False
+        link(go)
     world_and_atmosphere(M)
     frames, u = animate(M, case_me, scan)
     camera_rig(frames, u)

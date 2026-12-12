@@ -2,14 +2,38 @@
   "slug": "chip-export-gate",
   "key": "AI chip cases stopped at an amber customs barrier",
   "says": "Advanced AI chips are controlled goods: some shipments flow on to export, one lane is held at the gate.",
-  "topics": ["export controls", "AI chips", "semiconductors", "customs inspection", "supply chain", "trade policy"],
-  "avoid": ["text", "logos", "flags", "faces", "red warning lights", "green PCBs"],
+  "topics": [
+    "export controls",
+    "AI chips",
+    "semiconductors",
+    "customs inspection",
+    "supply chain",
+    "trade policy"
+  ],
+  "avoid": [
+    "text",
+    "logos",
+    "flags",
+    "faces",
+    "red warning lights",
+    "green PCBs"
+  ],
   "seconds": 10,
   "fps": 30,
   "loop": true,
-  "samples": 64,
-  "sec_per_frame_1080": null,
-  "sec_per_frame_1440": null,
+  "samples": 16,
+  "sec_per_frame_1080": 61,
+  "sec_per_frame_1440": 105,
   "version": 3,
-  "colours": ["#22D3EE", "#3B82F6", "#D946EF", "#F59E0B", "#D9B13B", "warm white", "indigo ambient"]
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "warm white",
+    "indigo ambient"
+  ],
+  "sec_per_frame_note": "measured on the GitHub runner (timing.txt); 1440p is over the 90 s budget at the 16 spp floor, see notes.md",
+  "loop_check": "frames 1 vs 300 at 640x360: mean abs diff 4.4/255 (one frame of motion), camera and layout match"
 }
