@@ -156,10 +156,9 @@
 [Visual: source 7811feace0]
 اسمه ميوز{Muse}، ومش بس بيجاوب على أسئلة.
 
-[Visual: stock web browser automation animation on a screen]
+[Visual: title ميوز: بيحجز، بيطلب، وبيكمّل]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
-[Visual: title ميوز: بيحجز، بيطلب، وبيكمّل]
 بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.
 
 [Pause]
@@ -187,7 +186,7 @@
 
 [Pause]
 
-[Visual: stock mobile app on a phone on a city street at day]
+[Visual: title كريم: وكيل خاص قبل ميوز بيوم]
 والإشي الإقليمي هون: قبل إطلاق ميوز بيوم، كريم كشفت عن وكيلها الخاص.
 
 اسمه آسك كريم{AskCareem}، ولسّا تجريبي.
