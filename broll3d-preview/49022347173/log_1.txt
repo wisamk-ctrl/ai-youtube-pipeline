@@ -1,0 +1,13 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:181: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:597: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mc = bpy.data.materials.new("caustic"); mc.use_nodes = True; t = NT(mc); t.N.remove(t.N["Principled BSDF"])
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:622: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; t = NT(wd)
+00:02.239  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:735: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  sc.compositing_node_group = ng; sc.render.use_compositing = True
+scene built in 1.9 s
+00:02.274  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:47.318  render           | Saved: '/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/out/frame_0001.png'
+FRAME 1  105.1 s  1920x1080 samples=16
