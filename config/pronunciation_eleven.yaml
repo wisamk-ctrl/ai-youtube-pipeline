@@ -58,12 +58,13 @@ George Osborne: جورج أوزبورن
 داتا سنترات: data centers
 الداتا سنتر: data center
 داتا سنتر: data center
-# Founder 2026-12-12: "models" said wrong in some places. «موديل» marked "mo-deel" in every form the script uses.
-موديل: مُودِيل
-الموديل: المُودِيل
-موديلات: مُودِيلَات
-الموديلات: المُودِيلَات
-للموديلات: لِلمُودِيلَات
-موديلاتهم: مُودِيلَاتهم
+# Founder 2026-12-12: "models" said wrong in some places; vowel marks did not settle it: "say models in English too".
+# As with data centres, the article is dropped; «موديلاتهم» keeps "their" in Arabic after the English word.
+موديل: model
+الموديل: model
+موديلات: models
+الموديلات: models
+للموديلات: ل models
+موديلاتهم: models تبعهم
 # The model Jais was heard as "Jace": the Arabic form, marked.
 جيس: جَيْس
