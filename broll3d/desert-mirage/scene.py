@@ -207,7 +207,7 @@ def mirage(e, shader, pos, dist, flat=None, start=26.0):
     layer), with ragged, breathing edges. Two shimmer layers drift at integer periods per loop."""
     X, Y, Z = e.sep(pos)
     t = e.time()
-    sh1 = e.noise(e.per(X, Y, 0.9, 0.35, 3.0, e.mul(t, -3.0 * PERIOD)), e.mul(e.m('SINE', e.mul(t, TWO_PI)), 0.4), 3.0, 0.55, dim='4D')
+    sh1 = e.noise(e.per(X, Y, 0.9, 0.35, 3.0, e.mul(t, -3.0 * PERIOD)), 0.0, 3.0, 0.55)
     sh2 = e.noise(e.per(X, Y, 2.6, 0.9, 17.0, e.mul(t, 5.0 * PERIOD)), 1.3, 2.0, 0.5)
     sh = e.madd(sh1, 0.65, e.mul(sh2, 0.35))
     m0 = e.sstep(start, start * 2.9, dist)
@@ -244,7 +244,7 @@ def ripple(e, X, Y, k=9.0):
 # ------------------------------------------------------------------------------------------------ road textures
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX_DIR = os.path.join(HERE, "tex")
-TEX_VER = 3
+TEX_VER = 4
 RX0, RXW, RES = -5.4, 10.8, 0.02          # road texture covers x in [-5.4, 5.4], 2 cm texels, 80 m period in y
 
 
@@ -359,7 +359,7 @@ def road_textures():
     base = mix(base, paint, L('#d4cfc1'))
     base = mix(base, sand, L('#c99a6a'))
     rough = 0.78 + 0.12 * speck - 0.16 * tr
-    rough = rough * (1 - tar) + 0.42 * tar; rough = rough * (1 - paint) + 0.62 * paint; rough = rough * (1 - sand) + 0.95 * sand
+    rough = rough * (1 - tar) + 0.62 * tar; rough = rough * (1 - paint) + 0.62 * paint; rough = rough * (1 - sand) + 0.95 * sand
     height = -0.004 * crack + 0.0012 * tar + 0.0008 * paint + 0.006 * sand + 0.0006 * (speck - 0.5)
     hn = np.clip((height + 0.005) / 0.017, 0, 1)
     Image.fromarray((_to_srgb(base) * 255 + 0.5).astype(np.uint8)).save(fa)
@@ -412,8 +412,8 @@ def sand_material(name="sand", with_mirage=True):
     col = sand_color(e, X, Y)
     slope = e.sstep(0.98, 0.75, nz)                # steeper slip faces: richer, darker
     col = e.mixc(e.mul(slope, 0.35), col, lin('#b07a4c'))
-    grit = e.vor(e.per(X, Y, 28.0, 28.0, 401.0), e.mul(Z, 28.0), 'F1')
-    gmask = e.mul(e.sstep(0.16, 0.08, grit), e.sstep(0.45, 0.62, e.noise(e.per(X, Y, 0.6, 0.6, 411.0), 0.0, 2.0)))
+    grit = e.noise(e.per(X, Y, 40.0, 40.0, 401.0), 0.0, 0.0)
+    gmask = e.mul(e.sstep(0.68, 0.78, grit), e.sstep(0.45, 0.62, e.noise(e.per(X, Y, 0.6, 0.6, 411.0), 0.0, 2.0)))
     col = e.mixc(e.mul(gmask, 0.7), col, lin('#6d5a47'))
     dark = e.sstep(0.5, 0.7, e.noise(e.per(X, Y, 0.09, 0.09, 421.0), 0.0, 3.0, 0.6))   # wind-sorted coarse patches
     col = e.mixc(e.mul(dark, 0.22), col, lin('#9c7551'))
@@ -493,9 +493,9 @@ def city_material():
     d = e.vm('NORMALIZE', e.comb(vx, vy, e.mx(e.abs(vz), 0.03)))
     sky = sky_node(nt, d)
     base = e.mixc(1.0, sky, (1, 1, 1, 1)); base.node.blend_type = 'MULTIPLY'
-    base.node.inputs[7].default_value = (0.30 * BG, 0.36 * BG, 0.62 * BG, 1.0)
+    base.node.inputs[7].default_value = (0.16 * BG, 0.22 * BG, 0.50 * BG, 1.0)
     sunf = e.clamp(e.vm('DOT_PRODUCT', g.outputs['Normal'], tuple(SUN_DIR)))
-    gold = e.mixc(e.mul(sunf, 0.7), base, (lin('#D9B13B')[0] * 0.42, lin('#D9B13B')[1] * 0.42, lin('#D9B13B')[2] * 0.42, 1))
+    gold = e.mixc(e.mul(sunf, 0.9), base, (lin('#D9B13B')[0] * 0.42, lin('#D9B13B')[1] * 0.42, lin('#D9B13B')[2] * 0.42, 1))
     X, Y, Z = e.sep(g.outputs['Position'])
     win = e.vor(e.comb(e.mul(X, 0.25), e.mul(Y, 0.25), e.mul(Z, 0.33)), 0.0, 'F1', 0.0, '3D')
     wsel = e.noise(e.comb(e.mul(X, 0.9), e.mul(Y, 0.9), e.mul(Z, 0.9)), 0.0, 1.0, 0.5, dim='3D')
@@ -519,6 +519,19 @@ def build_world():
     away = e.sstep(0.3, -0.6, e.vm('DOT_PRODUCT', tc.outputs['Generated'], tuple(SUN_DIR)))
     tint = e.mixc(e.mul(hi, e.add(0.55, e.mul(away, 0.45))), (1.0, 1.0, 1.0, 1.0), (0.72, 0.62, 1.15, 1.0))
     col = e.mixc(1.0, sky, tint); col.node.blend_type = 'MULTIPLY'
+    # high cirrus on a plane 2.6 km up, projected along the view direction (clouds at infinity: loop-safe),
+    # lit from behind by the low sun; evaluated in the world shader so it costs no extra ray hit
+    k = e.m('DIVIDE', 2600.0, e.mx(vz, 0.012))
+    X = e.mul(vx, k); Y = e.mul(vy, k)
+    warp = e.noise(e.comb(e.mul(X, 0.00012), e.mul(Y, 0.00025), 2.0), 0.0, 2.0, 0.5)
+    big = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 9000.0)), 0.00009), e.mul(Y, 0.0006), 5.0), 0.0, 4.0, 0.6)
+    fib = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 6000.0)), 0.0006), e.mul(Y, 0.009), 9.0), 0.0, 5.0, 0.65)
+    mask = e.mul(e.sstep(0.47, 0.66, big), e.remap(fib, 0.3, 0.75, 0.15, 1.0))
+    mask = e.mul(mask, e.mul(e.sstep(75000.0, 30000.0, k), e.sstep(0.0, 0.03, vz)))
+    sunw = e.pw(e.clamp(e.vm('DOT_PRODUCT', tc.outputs['Generated'], tuple(SUN_DIR))), 6.0)
+    warm = e.mixc(e.add(0.35, e.mul(sunw, 0.6)), (1.75, 1.6, 1.9, 1.0), (1.9, 1.37, 0.8, 1.0))
+    cl = e.mixc(1.0, col, warm); cl.node.blend_type = 'MULTIPLY'
+    col = e.mixc(e.mul(mask, 0.75), col, cl)
     bg = e.N.new('ShaderNodeBackground'); e.put(col, bg.inputs['Color']); bg.inputs['Strength'].default_value = BG
     out = e.N.new('ShaderNodeOutputWorld'); e.L.new(bg.outputs[0], out.inputs['Surface'])
     sd = bpy.data.lights.new("sun", 'SUN'); sd.energy = 5.5; sd.angle = math.radians(0.6)
@@ -746,39 +759,6 @@ def build_city(mat):
     follow_camera(ob)
 
 
-def cloud_material():
-    """high cirrus streaks, lit from behind by the low sun: emission sampled from the sky itself, warmed,
-    over a transparent base. Lives in camera-relative space (clouds at ~infinity)."""
-    m, nt, out, e = new_mat("cirrus")
-    tc = e.N.new('ShaderNodeTexCoord'); cam = e.N.new('ShaderNodeCameraData')
-    X, Y, Z = e.sep(tc.outputs['Object'])
-    warp = e.noise(e.comb(e.mul(X, 0.00012), e.mul(Y, 0.00025), 2.0), 0.0, 2.0, 0.5)
-    big = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 9000.0)), 0.00009), e.mul(Y, 0.0006), 5.0), 0.0, 4.0, 0.6)
-    fib = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 6000.0)), 0.0006), e.mul(Y, 0.009), 9.0), 0.0, 5.0, 0.65)
-    mask = e.mul(e.sstep(0.47, 0.66, big), e.remap(fib, 0.3, 0.75, 0.15, 1.0))
-    mask = e.mul(mask, e.sstep(75000.0, 30000.0, cam.outputs['View Distance']))
-    vx, vy, vz = e.sep(view_dir(e))
-    sky = sky_node(nt, e.vm('NORMALIZE', e.comb(vx, vy, e.mx(vz, 0.02))))
-    sunw = e.pw(e.clamp(e.vm('DOT_PRODUCT', view_dir(e), tuple(SUN_DIR))), 6.0)
-    warm = e.mixc(e.add(0.35, e.mul(sunw, 0.6)), (0.92, 0.84, 1.0, 1.0), (1.0, 0.72, 0.42, 1.0))
-    col = e.mixc(1.0, sky, warm); col.node.blend_type = 'MULTIPLY'
-    em = e.N.new('ShaderNodeEmission'); e.put(col, em.inputs['Color'])
-    em.inputs['Strength'].default_value = BG * 1.9
-    tr = e.N.new('ShaderNodeBsdfTransparent')
-    s = e.mixs(e.mul(mask, 0.75), tr.outputs[0], em.outputs[0])
-    e.L.new(s, out.inputs['Surface'])
-    return m
-
-
-def build_clouds(mat):
-    me = mesh_from_np("cirrus", np.array([[-40000, -6000, 2600], [40000, -6000, 2600], [40000, 90000, 2600], [-40000, 90000, 2600]], float),
-                      np.array([[0, 1, 2, 3]]))
-    me.materials.append(mat)
-    ob = bpy.data.objects.new("cirrus", me); COL.objects.link(ob)
-    ob.visible_shadow = False; ob.visible_diffuse = False
-    follow_camera(ob)
-
-
 def build_camera():
     cam = bpy.data.cameras.new("cam"); cam.lens = 50.0; cam.sensor_width = 36.0; cam.sensor_fit = 'HORIZONTAL'
     cam.clip_start = 0.05; cam.clip_end = 120000.0
@@ -799,12 +779,12 @@ def build_camera():
 def setup_render():
     sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
     sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
+    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07
     cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
     try:
         cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
     except Exception: pass
-    cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0
+    cy.max_bounces = 2; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 0
     cy.volume_bounces = 0; cy.transparent_max_bounces = 3
     cy.caustics_reflective = False; cy.caustics_refractive = False
     cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 0.5
@@ -891,26 +871,6 @@ def _zr(me):
     return float(z.min()), float(z.max())
 
 
-_ORIG = {}
-def _variant(v):
-    plain = bpy.data.materials.get("plain") or bpy.data.materials.new("plain")
-    for name in ("road", "terrain"):
-        ob = bpy.data.objects[name]
-        _ORIG.setdefault(name, ob.data.materials[0])
-        ob.data.materials[0] = _ORIG[name]
-    for ob in bpy.data.objects:
-        ob.hide_render = False
-    sc.render.use_motion_blur = True; sc.camera.data.dof.use_dof = True
-    if v == 2: bpy.data.objects["road"].data.materials[0] = plain
-    if v == 3: bpy.data.objects["terrain"].data.materials[0] = plain
-    if v == 4: bpy.data.objects["cirrus"].hide_render = True
-    if v == 5: sc.render.use_motion_blur = False; sc.camera.data.dof.use_dof = False
-    if v == 6:
-        for ob in bpy.data.objects:
-            if ob.name.startswith(("shrub", "post")): ob.hide_render = True
-    if v == 7: bpy.data.objects["phantom_city"].hide_render = True
-
-
 def main():
     t0 = time.time()
     setup_render()
@@ -923,7 +883,6 @@ def main():
     build_posts(post_m)
     build_shrubs(sand_near, shrub)
     build_city(city)
-    build_clouds(cloud_material())
     co = build_camera()
     print("scene built in %.1f s" % (time.time() - t0), flush=True)
     if A.build_only:
@@ -937,11 +896,7 @@ def main():
         return
     os.makedirs(A.out, exist_ok=True)
     for f in range(A.start, A.end + 1):
-        if f > 1000:   # TEMP profiling variants
-            _variant(f - 1000)
-            sc.frame_set(150)
-        else:
-            sc.frame_set(f)
+        sc.frame_set(f)
         hrow = horizon_row(co)
         path = os.path.join(A.out, "frame_%04d.png" % f)
         sc.render.filepath = path
