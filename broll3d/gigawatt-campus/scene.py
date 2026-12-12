@@ -1306,7 +1306,8 @@ def setup_render(scene, args):
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 4.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
-    c.use_light_tree = True
+    c.use_light_tree = False          # only the sun + sky light the scene; fixtures are not sampled
+    c.use_auto_tile = False
     c.volume_max_steps = 16
     vs = scene.view_settings
     vs.view_transform = 'AgX'
