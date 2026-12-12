@@ -252,7 +252,7 @@ M = dict(
     rail=rail_mat(),
     bin=powder_bin(), rim=worn_rim(),
     label=wear(mat("label", "#d9d6cc", 0.7, 0.0), 80.0, 0.55, 0.8, grime=0.35, grime_col="#a39d90"),
-    sleeve=mat("sleeve", "#d6d4ce", 0.12, 0.0),
+    sleeve=mat("sleeve", "#dcdad3", 0.38, 0.0),
     kraft=wear(mat("kraft", "#9a7a52", 0.8, 0.0), 25.0, 0.7, 0.9, grime=0.4, grime_col="#7a5f3e"),
     tape=mat("tape", "#b8965f", 0.35, 0.0),
     bag=wear(mat("bag", "#5c6066", 0.35, 0.3), 40.0, 0.25, 0.5),
@@ -434,15 +434,15 @@ pivot = empty("binpivot", parent=SH)
 gold_bin = bpy.data.objects.new("goldbin", BIN_ME); sc.collection.objects.link(gold_bin); gold_bin.parent = pivot
 md = gold_bin.modifiers.new("bv", 'BEVEL'); md.width = 0.0016; md.segments = 2; md.limit_method = 'ANGLE'; md.harden_normals = True
 # the gold: a stack of thin gilded data cartridges inside, lit from within
-M_GOLD = mat("goldglow", "#D9B13B", 0.3, 0.0, "#D9B13B", 4.0)
+M_GOLD = mat("goldglow", "#D9B13B", 0.3, 0.0, "#E0A92E", 4.0)
 M_GOLDM = mat("goldmetal", "#D9B13B", 0.22, 1.0)
 gm = MB(); r = random.Random(7)
 for i in range(9):
-    x = -0.23 + i * 0.054; h = 0.24 + r.uniform(-0.025, 0.012)
+    x = -0.23 + i * 0.054; h = 0.285 + r.uniform(-0.03, 0.01)
     gm.box(x, x + 0.04, -0.15, 0.15, 0.016, 0.016 + h, i % 2)
 gc = gm.obj("goldcontents", [M_GOLD, M_GOLDM], bevel=0.002); gc.parent = pivot; gc.location = (0, 0, 0)
 gl = bpy.data.lights.new("goldlight", 'POINT'); gl.color = lin("#E0B54A")[:3]; gl.shadow_soft_size = 0.08
-glo = bpy.data.objects.new("goldlight", gl); sc.collection.objects.link(glo); glo.parent = pivot; glo.location = (0, 0, 0.2)
+glo = bpy.data.objects.new("goldlight", gl); sc.collection.objects.link(glo); glo.parent = pivot; glo.location = (0, 0, 0.33)
 GOLD_EM = M_GOLD.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 
 # background shuttles (they idle and shift further down the aisle)
@@ -479,13 +479,13 @@ lo = bpy.data.objects.new("amberwall", la); sc.collection.objects.link(lo); lo.l
 Y0, Y1 = K0 * BAY, K1 * BAY
 mb = MB(); db = MB()
 for side in (-1, 1):
-    for l in (3, 7, 11):
+    for l in (3, 9):
         z = zl(l) - 0.075
         a, b2 = sorted((side * 0.50, side * 0.545))
         mb.box(a, b2, Y0, Y1, z - 0.028, z, 0)
         db.box(a + 0.008, b2 - 0.008, Y0, Y1, z - 0.031, z - 0.028, 0)
         L_ = bpy.data.lights.new("cyan", 'AREA'); L_.shape = 'RECTANGLE'; L_.size = 0.03; L_.size_y = Y1 - Y0
-        L_.energy = 150 if l == 3 else 220; L_.color = lin("#22D3EE")[:3]
+        L_.energy = 150 if l == 3 else 300; L_.color = lin("#22D3EE")[:3]
         lo = bpy.data.objects.new("cyan", L_); sc.collection.objects.link(lo); lo.location = (side * 0.522, (Y0 + Y1) / 2, z - 0.035)
         lo.rotation_euler = (0, math.radians(side * 28), 0)      # aimed down and into the aisle / opposite rack face
 mb.obj("striphousing", [M["housing"]], bevel=0.002); db.obj("stripdiffuser", [M["strip"]])
@@ -495,14 +495,13 @@ mb = MB(); hb = MB()
 for j in range(-1, 12):
     y = j * 3.8 + 0.5
     mb.box(-0.06, 0.06, y, y + 1.5, HT + 0.395, HT + 0.4, 0); hb.box(-0.075, 0.075, y - 0.01, y + 1.51, HT + 0.4, HT + 0.46, 0)
-    l = bpy.data.lights.new("fx", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.12; l.size_y = 1.5; l.energy = 150
-    l.color = lin("#d8f2ff")[:3]
-    lo = bpy.data.objects.new("fx", l); sc.collection.objects.link(lo); lo.location = (0, y + 0.75, HT + 0.39)
 mb.obj("diffusers", [M["diffuser"]]); hb.obj("housings", [M["housing"]])
+l = bpy.data.lights.new("fx", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.12; l.size_y = 49.4; l.energy = 1950   # one line source
+l.color = lin("#d8f2ff")[:3]; lo = bpy.data.objects.new("fx", l); sc.collection.objects.link(lo); lo.location = (0, 20.0, HT + 0.39)
 
 # violet ambient: long soft coves high above both racks
-for xv in (-0.28, 0.28):
-    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.3; l.size_y = Y1 - Y0; l.energy = 2600
+for xv in (0.0,):
+    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.6; l.size_y = Y1 - Y0; l.energy = 5200
     l.color = lin("#7a4fe6")[:3]; lo = bpy.data.objects.new("violet", l); sc.collection.objects.link(lo)
     lo.location = (xv, (Y0 + Y1) / 2, HT + 0.8)
 
@@ -564,8 +563,8 @@ for f in range(-2, NF + 4):
         set_finger(FING, end, amt)
     for _, _, fo in FING: fo.keyframe_insert("rotation_euler", frame=f)
     out = min(1.0, max(0.0, (bx + D) / D))
-    GOLD_EM.default_value = 5.0 + 13.0 * out; GOLD_EM.keyframe_insert("default_value", frame=f)
-    gl.energy = 6.0 + 16.0 * out; gl.keyframe_insert("energy", frame=f)
+    GOLD_EM.default_value = 3.0 + 6.0 * out; GOLD_EM.keyframe_insert("default_value", frame=f)
+    gl.energy = 8.0 + 30.0 * out; gl.keyframe_insert("energy", frame=f)
     for root, y0, amp, ph in BG:
         root.location = (0, bg_y(y0, amp, ph, t), root.location[2]); root.keyframe_insert("location", frame=f)
     p, r_ = cam_pose(t)
@@ -577,14 +576,14 @@ for f in range(-2, NF + 4):
 # =============================================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.use_light_tree = False; cy.adaptive_threshold = 0.04
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
 try: cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
-cy.transparent_max_bounces = 8; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 cy.blur_glossy = 0.5
 sc.render.use_persistent_data = True
