@@ -3359,7 +3359,15 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T17:53:09Z",
+        "url": "https://youtube.com/shorts/W4Oe-Pmqaw4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "Ugw-0nugme-R4M9kzkt4AaABAg"
       },
       "instagram": {
         "status": "skipped",
