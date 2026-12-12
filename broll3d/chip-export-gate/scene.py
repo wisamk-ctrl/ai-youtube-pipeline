@@ -1377,6 +1377,10 @@ def build(args):
     world_and_atmosphere(M)
     frames, u = animate(M, case_me, scan)
     camera_rig(frames, u)
+    # magenta is a background accent only: keep it out of reflections (gold mirroring magenta reads red)
+    for o in bpy.data.objects:
+        if o.name.startswith(("side_led", "yard_wall_led", "yard_magenta")):
+            o.visible_glossy = False
     # floor decals: camera and glossy only (no shadow/diffuse traversal through their transparent wear)
     for o in bpy.data.objects:
         if o.name.startswith("mk_"):
