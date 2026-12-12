@@ -58,7 +58,8 @@ def test_a_long_search_needs_two_shared_words():
     # 2026-12-01 drafts: a DNA helix (tag "research") under a research-institute line
     assert relevance("modern research institute building", "dna, research, biology") is None
     assert relevance("modern research institute building", "building, research, modern") == 3
-    assert relevance("data centre", "data, server") == 1
+    assert relevance("data centre", "data, server") is None             # 2026-12-12: a two-word search needs both
+    assert relevance("data centre", "data center, server") == 2         # British search, US-spelled tags
 
 
 def test_pixabay_asks_for_film_even_when_animations_came_back(monkeypatch):
@@ -122,3 +123,15 @@ def test_the_arabic_edition_shows_a_translated_headline_marked_as_a_translation(
     q = NewsItem(title="Meta's Muse goes live: what can it do?", url="https://gulfnews.com/x", source="Gulf News",
                  source_type="rss", summary="", published=datetime(2026, 12, 10))
     assert "تقرير من Gulf News" in source_html(q, 1280, 720, translated="", lang="ar")     # a question headline is never shown
+
+
+def test_a_two_word_search_needs_both_words_in_the_tags():
+    """2026-12-12 (W50-en draft): each of these clips shared only the ambiguous word."""
+    from pipeline.post.visual_assets import relevance
+    assert relevance("retail tablet", "pills, tablet, medicine, capsule") is None
+    assert relevance("shop staff", "music, staff, notes, melody") is None
+    assert relevance("graphics card", "thank you, card, ending, text") is None
+    assert relevance("cell tower", "dna, cell, biology, blood") is None
+    assert relevance("cell tower", "cell tower, antenna, telecommunication") == 2
+    assert relevance("data center", "data center, server, rack") == 2
+    assert relevance("microchip", "microchip, processor") == 1          # one word: one is enough

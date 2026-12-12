@@ -714,7 +714,11 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z]+", text.lower()) if w not in _STOP and len(w) > 1}
 
 
+_SPELLING = {"centre": "center", "centres": "centers", "colour": "color", "colours": "colors"}   # tags are US-spelled
+
+
 def _stem(w: str) -> str:
+    w = _SPELLING.get(w, w)
     return w[:-1] if len(w) > 3 and w.endswith("s") else w
 
 
@@ -766,8 +770,10 @@ def relevance(query: str, tags: str) -> int | None:
     qs, ts = {_stem(w) for w in q}, {_stem(w) for w in t}
     score = len(qs & ts)
     # A search of three or more words needs two of them in the tags: one shared word put a DNA helix under a
-    # research institute, grass and a login screen under Arabic AI lines (2026-12-01 drafts).
-    return score if score >= (2 if len(qs) >= 3 else 1) else None
+    # research institute, grass and a login screen under Arabic AI lines (2026-12-01 drafts). A two-word search
+    # needs both (2026-12-12, W50-en: "retail tablet" took pills, "shop staff" a musical staff, "graphics card" a
+    # "thank you" card, "cell tower" blood cells: the one shared word was the other meaning).
+    return score if score >= min(2, len(qs)) else None
 
 
 def keyed(clip: Path, share: float = 0.2) -> bool:
