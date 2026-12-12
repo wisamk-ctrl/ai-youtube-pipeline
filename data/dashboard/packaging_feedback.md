@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (38 with views; median 20 views in the first two days)
+## Shorts (34 with views; median 22 views in the first two days)
 
 Drew the most:
 - Jensen Huang Faces Congress (76)
@@ -12,17 +12,17 @@ Drew the most:
 - DoorDash Data Hit in AI Breach (61)
 
 Drew the least:
+- Claude Moves Into Customers' Data Centers (7)
 - Anthropic: AI Can't Fully Forget (6)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
-- Microsoft Sets Copilot Deadline (1)
 - Air Force Cloud Hack Reported (1)
 
-Names in the title (in 3+ Shorts), by median views against 20 overall:
-- OpenAI: 25 over 9 Shorts
-- Anthropic: 20 over 4 Shorts
+Names in the title (in 3+ Shorts), by median views against 22 overall:
+- OpenAI: 26 over 8 Shorts
+- Anthropic: 15 over 3 Shorts
 - Google: 13 over 3 Shorts
-- Microsoft: 8 over 3 Shorts
+- Microsoft: 9 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
@@ -31,7 +31,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (3 with retention data)
 
-- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 90 views, 27% viewed on average, +0 subscribers
+- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 91 views, 27% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 57 views, 19% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 46 views, 8% viewed on average, +1 subscribers
 
