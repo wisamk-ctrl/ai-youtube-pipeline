@@ -23,7 +23,7 @@ from mathutils import Vector, Euler
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="frames"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=10)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=8)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--check", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--haze", action="store_true"); ap.add_argument("--no-post", action="store_true")
 A = ap.parse_args()
@@ -115,7 +115,8 @@ def mat(name, col, rough=0.5, metal=0.0, emit=None, estr=0.0, coat=0.0):
 
 def nn(m): return m.node_tree.nodes, m.node_tree.links, m.node_tree.nodes["Principled BSDF"]
 
-def noise(m, scale, coord="Object", detail=6, rough=0.6, stretch=None):
+def noise(m, scale, coord="Object", detail=2, rough=0.6, stretch=None):
+    detail = min(detail, 3)                 # keep procedural shading cheap (1440p budget)
     N, L, _ = nn(m); tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = detail; nz.inputs["Roughness"].default_value = rough
     if stretch:
@@ -181,7 +182,7 @@ def glass(name, tint=(1, 1, 1), rough=0.03, smudge=0.10, spec=1.0):
 
 def img_mat(name, file, rough=0.45, alpha=False):
     m = mat(name, "#ffffff", rough); N, L, b = nn(m)
-    it = N.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(os.path.join(TEX, file)); it.interpolation = 'Cubic'
+    it = N.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(os.path.join(TEX, file)); it.interpolation = 'Linear'
     L.new(it.outputs["Color"], b.inputs["Base Color"])
     if alpha: L.new(it.outputs["Alpha"], b.inputs["Alpha"])
     rough_var(m, 40.0, rough - 0.08, rough + 0.08)
@@ -487,11 +488,11 @@ def busbars():
             br.lathe([(0.022, 0.0), (0.022, 0.010)], 6, (xd, yd - 0.016, 0.990), 'z', 0, rot0=rnd.uniform(0, 1))
             br.lathe([(0.0195, 0.010), (0.0195, 0.022), (0.0170, 0.030), (0.0140, 0.034)], 24, (xd, yd - 0.016, 0.990), 'z', 0)
         if True:                                                                    # compartment light (practical, warm)
-            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 4.5
+            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 9.0
             l.color = (1.0, 0.8, 0.6); lo = bpy.data.objects.new("cl", l); sc.collection.objects.link(lo)
             lo.location = (x0 + 0.3, 0.05, 1.37)
     cu.obj("busbars", [M["copper"]], bevel=0.0015); ins.obj("insul", [M["epoxy"], M["sleeve"]], bevel=0.002)
-    st.obj("interior", [M["galv"]]); bo.obj("bolts", [M["steel"]], smooth=True); ca.obj("cables", [M["cable"]], smooth=True)
+    st.obj("interior", [M["carcass"]]); bo.obj("bolts", [M["steel"]], smooth=True); ca.obj("cables", [M["cable"]], smooth=True)
     br.obj("glands", [M["brass"]], smooth=True); tn.obj("lugs", [M["tin"]], smooth=True)
 
 rnd = random.Random(11)
@@ -632,11 +633,11 @@ anim(co, "location", 2, lambda f: CAM0.z + 0.006 * math.sin(TAU * (f - 1) / NF))
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.045; cy.adaptive_min_samples = 6
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 4
 try: cy.denoising_prefilter = 'FAST'
 except Exception: pass
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 3.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
