@@ -959,11 +959,13 @@ def render_transmittance(scene, M, path):
     vl.material_override = M['depth']
     scene.world = blackw
     c.samples = 3; c.use_denoising = False; c.use_adaptive_sampling = False; r.use_motion_blur = False
+    r.resolution_percentage = 50
     vs.view_transform = 'Standard'; vs.look = 'None'
     r.image_settings.color_mode = 'BW'; r.image_settings.color_depth = '16'
     r.filepath = path
     bpy.ops.render.render(write_still=True)
     vl.material_override = None
+    r.resolution_percentage = 100
     (c.samples, c.use_denoising, c.use_adaptive_sampling, r.use_motion_blur, scene.world, vs.view_transform,
      vs.look, r.image_settings.color_depth, r.image_settings.color_mode, r.filepath) = keep
 
@@ -1091,7 +1093,8 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 23
     c.use_animated_seed = True
-    c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0
+    # sky reflections in the glass come from direct (MIS) sampling of the world, so glossy bounces can be 0
+    c.max_bounces = 1; c.diffuse_bounces = 1; c.glossy_bounces = 0; c.transmission_bounces = 0
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
@@ -1175,6 +1178,8 @@ def post(path, frame, hz, tpath=None):
         tv = np.asarray(Image.open(tpath)).astype(np.float32)
         tv = tv[..., 0] if tv.ndim == 3 else tv
         tv /= 65535.0 if tv.max() > 255 else 255.0
+        if tv.shape != (H, W):                               # half-res pass -> full res
+            tv = np.asarray(Image.fromarray(tv.astype(np.float32), mode='F').resize((W, H), Image.BILINEAR))
         tv = np.where(tv <= 0.04045, tv / 12.92, ((tv + 0.055) / 1.055) ** 2.4)        # sRGB -> linear
         geo = tv > 0.008
         T = np.clip((tv - 0.02) / 0.98, 0, 1)
