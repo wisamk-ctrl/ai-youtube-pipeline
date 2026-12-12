@@ -1,0 +1,31 @@
+{
+  "slug": "rag-retrieval-shuttle",
+  "key": "robot shuttle pulls glowing gold bin from storage aisle",
+  "says": "A system that fetches exactly the right item from a huge store of company knowledge when it is needed, instead of memorising everything: retrieval brings the one relevant piece forward, then puts it back.",
+  "topics": [
+    "RAG",
+    "retrieval-augmented generation",
+    "fine-tuning vs RAG",
+    "enterprise AI on company data",
+    "knowledge bases",
+    "vector search",
+    "document retrieval",
+    "data infrastructure"
+  ],
+  "avoid": "Lines about physical warehouses, logistics, e-commerce fulfilment or robots replacing workers; lines implying the model is retrained (nothing in the shot changes the store itself).",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 56,
+  "sec_per_frame_1440": 110,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#D9B13B",
+    "#F59E0B",
+    "violet ambient #7A4FE6 / haze #2A1C5A",
+    "cool white #D8F2FF"
+  ],
+  "timing_note": "GitHub runner, 16 spp adaptive (threshold 0.05, min 8), OIDN albedo+normal accurate; 1440p measured 106-110 s across two runs (over the 90 s target); 1080p 53-59 s"
+}

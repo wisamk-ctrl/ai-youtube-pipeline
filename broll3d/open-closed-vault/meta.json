@@ -1,0 +1,32 @@
+{
+  "slug": "open-closed-vault",
+  "key": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "says": "Two ways to ship an AI model: closed, where the weights stay locked inside the provider's vault, and open, where anyone can look inside, inspect and run them. The camera arcs between the sealed vault and the glass cabinet whose working internals are in plain view.",
+  "topics": [
+    "open vs closed AI models",
+    "open weights",
+    "open-source AI",
+    "model transparency",
+    "proprietary models",
+    "model access and licensing",
+    "self-hosting models",
+    "AI security and control"
+  ],
+  "avoid": "Lines about hacking, theft or breaking into a vault (the vault stays shut and nobody touches it); lines naming specific companies or models; lines about data-centre scale, power or cooling.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 93,
+  "version": 3,
+  "colours": [
+    "#F59E0B",
+    "#D9B13B",
+    "#3B82F6",
+    "#22D3EE",
+    "violet fill #7B4FE0",
+    "warm white 2800-4000K"
+  ],
+  "sec_per_frame_1440": 161,
+  "sec_per_frame_note": "GitHub runner (AMD EPYC 7763, 4 threads), 16 spp adaptive + OIDN accurate. 1440p measured 127-168 s across 4 runs of near-identical settings; over the 90 s budget."
+}
