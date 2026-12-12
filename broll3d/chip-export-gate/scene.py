@@ -648,7 +648,7 @@ def roller_conveyor(name, x0, x1, y, M, led, width=0.72, legs=True, led_both=Tru
         # lip
         box(f"{name}_lip{s}", (L, 0.012, 0.02), (xc, y + s * (width / 2 + 0.045), Z_TOP - 0.004), M["frame"], bevel=0.003)
         if led is not None and (led_both or s == -1):
-            box(f"{name}_led{s}", (L, 0.006, 0.012), (xc, y + s * (width / 2 + 0.0485), Z_TOP - 0.065), M[led], bevel=0.0)
+            box(f"{name}_led{s}", (L, 0.006, 0.02), (xc, y + s * (width / 2 + 0.0485), Z_TOP - 0.065), M[led], bevel=0.0)
         # guide rail tube + brackets
         cyl(f"{name}_guide{s}", 0.014, L, (xc, y + s * (width / 2 + 0.015), Z_TOP + 0.085), M["alu"], axis="X", verts=12)
         br = box(f"{name}_gbr{s}", (0.02, 0.012, 0.09), (x0 + 0.3, y + s * (width / 2 + 0.03), Z_TOP + 0.04), M["steel"], bevel=0.002)
@@ -1115,8 +1115,8 @@ def render_setup(args):
     cy.device = "CPU"
     cy.samples = args.samples
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.08 if not args.preview else 0.1
-    cy.adaptive_min_samples = 0
+    cy.adaptive_threshold = 0.06 if not args.preview else 0.1
+    cy.adaptive_min_samples = 10  # auto would be >= 34 here, i.e. no adaptivity at 16 spp
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
     cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
@@ -1223,7 +1223,7 @@ def build(args):
     case_me = build_case_mesh(M)
     roller_conveyor("main", -16.0, TUN_X0 + 0.05, MAIN_Y, M, "led_azure")
     for name, y in LANES.items():
-        led = "led_amber_soft" if name == "closed" else "led_cyan"
+        led = "led_amber" if name == "closed" else "led_cyan"
         roller_conveyor(f"lane_{name}", SORT_X1, LANE_X1 if name == "closed" else WALL_X + 0.3, y, M, led)
     # telescopic boom into the container for the two open lanes
     for name in ("open_a", "open_b"):
@@ -1252,16 +1252,16 @@ def build(args):
         link(lo)
         ld.cycles.is_caustics_light = False
         return lo
-    area("key_amber", AMBER, 620, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
-    area("key_azure", AZURE, 700, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
-    area("key_cyan", CYAN, 350, (-1.0, 2.5, 3.0), 3.0, (0.0, 2.0, 0.8), 1.5)
+    area("key_amber", AMBER, 1000, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
+    area("key_azure", AZURE, 1100, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
+    area("key_cyan", CYAN, 650, (0.6, 2.6, 2.8), 3.5, (0.8, 2.2, 0.8), 1.6)
     area("rim_cool", (0.55, 0.7, 1.0, 1), 250, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
     area("fill_cam", (0.42, 0.36, 1.0, 1), 70, (-2.5, -5.0, 3.0), 3.0, (2.0, 0.5, 0.9), 2.0)
     area("sky_indigo", (0.30, 0.22, 1.0, 1), 500, (1.0, 1.5, 6.8), 12.0, (1.0, 1.5, 0.0), 8.0)
     # warm-white kiss over the sorter so the gold trays read gold, not tinted
     gk = bpy.data.lights.new("gold_kiss", "SPOT")
     gk.color = (1.0, 0.9, 0.78)
-    gk.energy = 250
+    gk.energy = 150
     gk.spot_size = math.radians(40)
     gk.spot_blend = 0.7
     gk.shadow_soft_size = 0.2
@@ -1269,6 +1269,8 @@ def build(args):
     gko.location = (-0.3, 2.4, 3.2)
     gko.rotation_euler = (Vector((0.0, 1.8, 0.8)) - Vector(gko.location)).to_track_quat("-Z", "Y").to_euler()
     link(gko)
+    # amber pool on the floor beside the held lane (reads before anything else)
+    area("amber_floor", AMBER, 300, (BARRIER_X - 0.8, -0.9, 1.2), 1.8, (BARRIER_X - 0.8, -0.9, 0.0), 0.5)
     gs = area("gold_soft", (1.0, 0.86, 0.66, 1), 260, (0.6, 4.2, 2.2), 2.4, (0.2, 1.2, 1.0), 1.2)
     gs.visible_camera = False
     world_and_atmosphere(M)
