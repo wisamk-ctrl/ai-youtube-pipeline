@@ -24,7 +24,6 @@ Let's start with the story closest to home.
 [Visual: source b0b7a92294]
 The details come from Gulf News.
 
-[Visual: source e350f29851]
 Khaleej Times reported the same story.
 
 [Pause]
@@ -68,7 +67,7 @@ And Semafor reports that G42 has hit a milestone in building the UAE-US AI campu
 
 That's the news. Here's what it means.
 
-[Visual: stock aerial view of a large data centre campus at night]
+[Visual: title The UAE is building computing power]
 
 The UAE is building a lot of computing power.
 
@@ -77,7 +76,7 @@ At the same time, it's putting an official body in charge of licensing the build
 
 [Pause]
 
-[Visual: stock server racks with blinking lights behind a secure glass door]
+[Visual: title Where the model runs now needs a licence]
 So the question "where does the model run?" now has a licensing authority behind it. It's not just a technical question anymore.
 
 So what does this mean for us?
@@ -135,7 +134,7 @@ The practical part is that a licence gives companies a clear question to ask, in
 
 [Pause]
 
-[Visual: stock log entries scrolling on a monitor in a server room]
+[Visual: title Audits and logs from day one]
 And if auditing and logs are built in from day one, this could become an advantage for the region, not a burden.
 
 [Pause]
@@ -165,7 +164,7 @@ It's called Muse, and it doesn't just answer questions.
 
 [Pause]
 
-[Visual: stock filling in an online form in a web browser close-up]
+[Visual: title It browses, fills in forms, chases refunds]
 It opens a browser, fills in forms and chases up a refund request.
 
 [Visual: title It books, it orders, it follows through]
@@ -183,11 +182,12 @@ Also according to Meta, each Muse runs on its own virtual computer in the cloud,
 
 [Pause]
 
-[Visual: stock online shopping on a smartphone]
+[Visual: title Launch partners: Careem, Noon, LuLu, Carrefour]
 Launch partners in the UAE include Careem and Noon.
 
 Also LuLu and Carrefour, among others.
 
+[Visual: title Link your account, or Muse uses the site itself]
 With some partners you link your account; with others, Muse works through their website itself, according to The National.
 
 [Visual: source 2e23d440f5]
@@ -292,7 +292,7 @@ And who exactly will the change apply to, and from when? That's not clear yet.
 
 Those are the facts. Here's the read.
 
-[Visual: stock graphics card GPU board close-up]
+[Visual: title NVIDIA chips: any change reaches you]
 If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're sold outside the US reaches you.
 
 [Visual: title What could change?]
@@ -372,7 +372,7 @@ One more agent story, this time on your own device.
 [Visual: source f86062a39c]
 This is NVIDIA's own account, on its blog.
 
-[Visual: stock cloud GPU server racks with blinking status lights]
+[Visual: title Perplexity's agent runs on NVIDIA chips in the cloud]
 According to NVIDIA, the agent from Perplexity, the AI search engine company, runs on NVIDIA chips in the cloud.
 
 [Pause]
@@ -429,7 +429,7 @@ The goal, according to the company: to stop the models from developing ways to b
 [Visual: source 754c6dfe62]
 According to CNBC, this came after a joint statement with OpenAI.
 
-[Visual: stock cracked digital encryption key animation]
+[Visual: title Models found weak spots in encryption]
 The two companies said their models found weaknesses in some of the encryption that protects the internet.
 
 [Visual: title Not an immediate threat to people]

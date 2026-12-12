@@ -72,7 +72,7 @@
 [Visual: title جهة رسمية للترخيص]
 وبنفس الوقت، عم تحطّ جهة رسمية بترخّص المباني اللي بتشغّل هاي القوة.
 
-[Visual: stock server racks with blinking lights behind a secure glass door]
+[Visual: title من يرخّص مكان تشغيل النموذج؟]
 يعني سؤال «وين بيشتغل الموديل؟» صار إله جهة بترخّص، مش بس سؤال تقني.
 
 طيب، شو يعني هاد إلنا؟
@@ -122,7 +122,7 @@
 [Visual: stock checklist and audit documents on a desk]
 والإشي العملي هون إنّه الترخيص بيعطي الشركات سؤال واضح تسأله، بدل وعود عامة.
 
-[Visual: stock log entries scrolling on a monitor in a server room]
+[Visual: title التدقيق والسجلات منذ اليوم الأول]
 وإذا انبنى التدقيق والسجلات من أول يوم، ممكن يصير هاد ميزة للمنطقة، مش عبء.
 
 [Visual: stock small team working on laptops in a bright office]
@@ -148,7 +148,7 @@
 [Visual: title ميوز: وكيل ميتا الذكي]
 اسمه ميوز{Muse}، ومش بس بيجاوب على أسئلة.
 
-[Visual: stock filling in an online form in a web browser close-up]
+[Visual: title يفتح المتصفح، ويملأ الاستمارات، ويتابع الاسترداد]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
 [Visual: title يحجز، ويطلب، ويُكمل المهمة]
@@ -171,6 +171,7 @@
 
 وكمان لولو{LuLu} وكارفور{Carrefour}، وغيرهم.
 
+[Visual: title ربط الحساب، أو ميوز يستخدم الموقع بنفسه]
 مع بعض الشركاء بتربط حسابك، ومع غيرهم ميوز بيدخل على موقعهم وبيكمّل المهمة بنفسه، حسب ذا ناشونال.
 
 [Visual: source 2e23d440f5]
@@ -271,7 +272,7 @@
 
 خلص الخبر، وهاي القراءة.
 
-[Visual: stock graphics card GPU board close-up]
+[Visual: title شرائح إنفيديا: أي تغيير يصل إليك]
 إذا مشروعك، أو الكلاود اللي بتستأجره، شغّال على شرائح إنفيديا، أي تغيير ببيعها برّا أمريكا بيوصلك.
 
 [Visual: title ما الذي قد يتغيّر؟]
