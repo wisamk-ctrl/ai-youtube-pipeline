@@ -23,7 +23,7 @@ from mathutils import Vector, Euler
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="frames"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=8)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--check", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--haze", action="store_true"); ap.add_argument("--no-post", action="store_true")
 A = ap.parse_args()
@@ -633,7 +633,7 @@ anim(co, "location", 2, lambda f: CAM0.z + 0.006 * math.sin(TAU * (f - 1) / NF))
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 4
-try: cy.denoising_prefilter = 'FAST'
+try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
@@ -680,10 +680,22 @@ if A.check:
               "focus=%.3f" % (co.matrix_world.translation - FOCUS).length)
     raise SystemExit
 
+def _bench(f):
+    """temporary speed probe (only if bench.json exists next to the script): per-frame setting toggles"""
+    p = os.path.join(HERE, "bench.json")
+    if not os.path.exists(p): return
+    import json; v = json.load(open(p)).get(str(f), "")
+    sc.render.use_motion_blur = v != "nomb"; cy.use_denoising = v != "nodn"; cy.max_bounces = 1 if v == "b1" else 3
+    for o in sc.objects:
+        if o.type == 'MESH' and o.name.split('.')[0] in ("glass", "cover", "doorglass", "face"): o.hide_render = v == "noglass"
+        if o.type == 'LIGHT': o.hide_render = (v == "fewlights" and o.data.type == 'POINT')
+    print("BENCH", f, v, flush=True)
+
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True)
+    _bench(f)
+    t0 = time.time(); bpy.ops.render.render(write_still=True); t1 = time.time()
     if not A.no_post: post(sc.render.filepath, f)
-    print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
+    print("FRAME %d  %.1f s (render %.1f, post %.1f)  %dx%d samples=%d" % (f, time.time() - t0, t1 - t0, time.time() - t1, W, H, A.samples), flush=True)
