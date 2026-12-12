@@ -470,15 +470,15 @@ def mat_water():
     rng = np.random.default_rng(7)
     wind = math.radians(105.0)
     h = None
-    nw = 20
+    nw = 12
     for i in range(nw):
-        lam = 0.22 * (11.0 / 0.22) ** (i / (nw - 1))
+        lam = 0.25 * (10.0 / 0.25) ** (i / (nw - 1))
         k = TAU / lam
         ang = wind + rng.normal(0.0, 0.55)
         omega = math.sqrt(9.81 * k)
         ncyc = max(1, int(round(omega * 10.0 / TAU)))
         wf = TAU * ncyc / NF
-        steep = 0.05 if lam < 3.0 else 0.035
+        steep = 0.06 if lam < 3.0 else 0.042
         amp = steep / k
         kv = (k * math.cos(ang), k * math.sin(ang), 0.0)
         d = t.vmath('DOT_PRODUCT', P, kv)
@@ -602,7 +602,7 @@ def materials():
     M['rubber'] = mat_simple('rubber', lin(18, 18, 19), 0.7, nscale=8.0, namt=0.2)
     M['lantern_gold'] = mat_emit('lantern_gold', tuple(0.55 * a + 0.45 * b for a, b in zip(GOLD[:3], LANTERN[:3])) + (1,), 26.0)
     M['lantern_amber'] = mat_emit('lantern_amber', LANTERN, 22.0)
-    M['bulb_warm'] = mat_emit('bulb_warm', WARMW, 32.0)
+    M['bulb_warm'] = mat_emit('bulb_warm', WARMW, 20.0)
     M['bulb_amber'] = mat_emit('bulb_amber', AMBER, 34.0)
     M['bulb_cyan'] = mat_emit('bulb_cyan', CYAN, 26.0)
     M['bulb_azure'] = mat_emit('bulb_azure', AZURE, 34.0)
@@ -880,7 +880,7 @@ def build_dhow(name, M, L, B, loc, heading, detail, palette, phase, lantern_mat=
     parts = mb.build(name + '_parts', mats)
     parts.parent = root
     for i, c in enumerate(lights_at[:nlights]):
-        point_light(f'{name}_lantern{i}', c, 28.0 if i < 2 else 18.0, LANTERN, 0.05, parent=root)
+        point_light(f'{name}_lantern{i}', c, 70.0 if i < 2 else 40.0, LANTERN, 0.06, parent=root)
     return root
 
 
@@ -935,12 +935,24 @@ def build_world(scene):
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     # moonlight: weak, cool, from behind the camera's right shoulder
     ld = bpy.data.lights.new('moon', 'SUN')
-    ld.energy = 0.07
+    ld.energy = 0.16
     ld.color = (0.72, 0.80, 1.0)
     ld.angle = math.radians(0.6)
     sun = bpy.data.objects.new('moon', ld)
     sun.rotation_euler = (math.radians(52), 0.0, math.radians(-145))
     link(sun)
+    # off-screen corniche floodlight behind the camera: soft warm fill that lets the hulls read as wood
+    fl = bpy.data.lights.new('quay_fill', 'AREA')
+    fl.shape = 'RECTANGLE'; fl.size = 8.0; fl.size_y = 2.0
+    fl.energy = 9000.0
+    fl.color = (1.0, 0.74, 0.50)
+    fo = bpy.data.objects.new('quay_fill', fl)
+    fo.location = (-3.0, -32.0, 6.5)
+    d = np.array([-2.0, 40.0, 0.8]) - np.array(fo.location)
+    from mathutils import Vector
+    fo.rotation_mode = 'QUATERNION'
+    fo.rotation_quaternion = Vector(-d).to_track_quat('Z', 'Y')
+    link(fo)
 
 
 def build_haze():
@@ -1325,7 +1337,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.02
+    c.adaptive_threshold = 0.04
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1333,7 +1345,7 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 5
     c.use_animated_seed = True
-    c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 2
+    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 1
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 3.0
     c.blur_glossy = 1.0
