@@ -114,9 +114,11 @@ def check() -> str:
     elif e.get("INSTAGRAM_GRAPH_TOKEN"):   # our own Meta app's Facebook-login token (social.instagram_own_app_poster)
         from pipeline.publish import social
         uid = e.get("INSTAGRAM_USER_ID", "")
-        if not uid:
-            from pipeline.config import load_settings
-            uid = str(load_settings().get("social", {}).get("instagram_user_id") or "")
+        if not uid:   # read the one line, not the settings loader: this workflow installs only `requests`
+            import re
+            cfg_file = Path(__file__).resolve().parents[1] / "config" / "settings.yaml"
+            m = re.search(r'^\s*instagram_user_id:\s*"?(\d+)"?', cfg_file.read_text(encoding="utf-8"), re.M)
+            uid = m.group(1) if m else ""
         try:
             name = social.Instagram(e["INSTAGRAM_GRAPH_TOKEN"], base=social.FB_GRAPH, uid=uid).whoami()
             out.append(f"- Instagram (own app): connected as **@{name}**")
