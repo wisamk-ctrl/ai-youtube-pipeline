@@ -15,6 +15,9 @@
 --heygen: downloads each HeyGen clip in the catalogue (`source_url`) and uploads it to `broll-heygen`, so the link no
   longer depends on HeyGen keeping it; `url` then points at our copy. An expired link is reported, not fatal.
 --from-release v1|v2: records in the catalogue what the release already holds (the broll-render workflow runs this).
+--from-release v3 [--checks DIR]: the same for the Blender clips (broll3d/<slug>/scene.py, origin `blender`) on
+  `broll-v3`, which .github/workflows/broll-blender.yml renders; their notes come from broll3d/<slug>/meta.json and
+  their loop seam from the assembly's <slug>.check.json files in --checks.
 --clips DIR: also copies each published clip's sources (clip.html, extra .js/.html, meta.json, package.json and
   package-lock.json; never node_modules or files over 1 MB, which `npm run build` makes) into broll/<slug>/.
 
@@ -38,12 +41,16 @@ from scripts import broll_catalog as cat  # noqa: E402
 
 ROOT = cat.ROOT
 BROLL = ROOT / "broll"
-TAGS = {"v1": "broll-v1", "v2": "broll-v2", "heygen": "broll-heygen"}
-TITLES = {"v1": "B-roll library v1 (1080p)", "v2": "B-roll library v2 (4K)", "heygen": "B-roll library: HeyGen clips (our copies)"}
+BROLL3D = ROOT / "broll3d"
+TAGS = {"v1": "broll-v1", "v2": "broll-v2", "v3": "broll-v3", "heygen": "broll-heygen"}
+TITLES = {"v1": "B-roll library v1 (1080p)", "v2": "B-roll library v2 (4K)", "v3": "B-roll library v3 (Blender, 4K)",
+          "heygen": "B-roll library: HeyGen clips (our copies)"}
 NOTES = {
     "v1": "The first pass of the show's own code-made B-roll clips: 1920x1080, 30 fps, 12 s seamless loops, violet and gold.",
     "v2": "The show's own code-made B-roll clips, second pass: 3840x2160, 30 fps, 12 s seamless loops, more colour. "
           "Re-rendered by .github/workflows/broll-render.yml.",
+    "v3": "The show's production B-roll, rendered in Blender Cycles from broll3d/<slug>/scene.py: 30 fps, 10 s seamless "
+          "loops, 3840x2160 unless the run kept its render size. Rendered by .github/workflows/broll-blender.yml.",
     "heygen": "Copies of the HeyGen-generated library clips, so they no longer depend on HeyGen's links.",
 }
 SOURCE_SUFFIXES = {".html", ".js", ".mjs", ".css", ".json", ".glsl", ".frag", ".vert", ".svg"}
@@ -124,11 +131,20 @@ def finished(out: Path, slug: str, version: str) -> tuple[dict | None, str]:
     return p, ""
 
 
-def entry_for(entries: list[dict], slug: str) -> dict:
+def entry_for(entries: list[dict], slug: str, origin: str = "code") -> dict:
     for e in entries:
         if e.get("slug") == slug:
+            if e.get("origin") == "code" and origin == "blender":
+                # the production clip of the same subject replaces the code-drawn one (founder 2026-12-12); its
+                # earlier link stays on the entry as url_v2 / url_1080
+                if e.get("url") and "/broll-v2/" in str(e["url"]):
+                    e["url_v2"] = e["url"]
+                e["origin"] = origin
+            if e.get("origin") != origin:
+                raise SystemExit(f"{slug}: the catalogue already has a {e.get('origin')} clip of that name; "
+                                 f"a {origin} clip needs a slug of its own")
             return e
-    e = {"slug": slug, "origin": "code"}
+    e = {"slug": slug, "origin": origin}
     entries.append(e)
     return e
 
@@ -235,7 +251,42 @@ def publish_masters(version: str, out: Path, clips: Path | None, dry: bool, repo
     return 1 if failed else 0
 
 
-def record_release(version: str, repo: str = cat.REPO) -> int:
+def read_checks(folder: Path | None) -> dict[str, dict]:
+    """The assembly's <slug>.check.json files (scripts/broll3d.py assemble), by clip."""
+    out: dict[str, dict] = {}
+    for f in sorted(folder.rglob("*.check.json")) if folder and folder.is_dir() else []:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        out[d.get("slug") or f.name.removesuffix(".check.json")] = d
+    return out
+
+
+def record_v3(entries: list[dict], have: set[str], checks: dict[str, dict], repo: str = cat.REPO,
+              probe_fn=None) -> int:
+    """Every Blender clip with <slug>.mp4 on broll-v3: its link, size and length (read from the file itself), its
+    notes from broll3d/<slug>/meta.json and the seam the assembly measured. Never on the violet ground."""
+    probe_fn = probe_fn or probe
+    n = 0
+    for slug in sorted(p.parent.name for p in BROLL3D.glob("*/scene.py")):
+        if f"{slug}.mp4" not in have:
+            continue
+        e = entry_for(entries, slug, "blender")
+        url = cat.release_url(TAGS["v3"], f"{slug}.mp4", repo)
+        meta_f = BROLL3D / slug / "meta.json"
+        meta = json.loads(meta_f.read_text(encoding="utf-8")) if meta_f.exists() else {}
+        apply_meta(e, meta)
+        p = probe_fn(url) or {}
+        c = checks.get(slug) or {}
+        p = p or {k: c[k] for k in ("width", "height", "seconds") if k in c}
+        e.update(url=url, version=3, **p)
+        if "seam" in c:
+            e["loop_score"] = c["seam"]
+        e["loop"] = bool(meta.get("loop", True))
+        e.pop("ground", None)
+        n += 1
+    return n
+
+
+def record_release(version: str, repo: str = cat.REPO, checks: Path | None = None) -> int:
     """The catalogue catches up with what a release already holds (after .github/workflows/broll-render.yml, or an
     upload made elsewhere): every code clip with <slug>.mp4 on the release gets its link, and its size and length
     read from the file itself."""
@@ -244,6 +295,13 @@ def record_release(version: str, repo: str = cat.REPO) -> int:
         print(f"no {TAGS[version]} release")
         return 1
     entries = cat.load()
+    if version == "v3":
+        n = record_v3(entries, have, read_checks(checks), repo)
+        cat.save(entries)
+        if not cat.problems(entries):
+            cat.write_library(entries)
+        print(f"{n} clips recorded from {TAGS[version]}")
+        return 0
     n = 0
     for slug in sorted(p.parent.name for p in BROLL.glob("*/clip.html")):
         if f"{slug}.mp4" not in have:
@@ -323,17 +381,18 @@ def publish_heygen(dry: bool, repo: str = cat.REPO) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--version", choices=["v1", "v2"])
-    ap.add_argument("--from-release", choices=["v1", "v2"], help="record what a release already holds; upload nothing")
+    ap.add_argument("--from-release", choices=["v1", "v2", "v3"], help="record what a release already holds; upload nothing")
+    ap.add_argument("--checks", type=Path, help="v3: the folder of the assembly's <slug>.check.json files")
     ap.add_argument("--heygen", action="store_true", help="copy the HeyGen clips to the broll-heygen release")
     ap.add_argument("--out", type=Path, help="the folder of masters (default broll/out, or broll/out/v1 for v1)")
     ap.add_argument("--clips", type=Path, help="a folder of clip sources to copy into broll/<slug>/")
     ap.add_argument("--dry-run", action="store_true", help="say what would be uploaded; change nothing")
     a = ap.parse_args(argv)
     if not a.version and not a.heygen and not a.from_release:
-        ap.error("give --version v1|v2, --from-release v1|v2 and/or --heygen")
+        ap.error("give --version v1|v2, --from-release v1|v2|v3 and/or --heygen")
     rc = 0
     if a.from_release:
-        rc |= record_release(a.from_release)
+        rc |= record_release(a.from_release, checks=a.checks)
     if a.version:
         out = a.out or (BROLL / "out" / ("v1" if a.version == "v1" else ""))
         rc |= publish_masters(a.version, out, a.clips, a.dry_run)

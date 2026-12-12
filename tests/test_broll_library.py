@@ -40,11 +40,13 @@ def test_the_real_catalogue_is_valid_and_the_library_is_generated_from_it():
     entries = cat.load()
     assert cat.problems(entries) == []
     assert LIBRARY_TEXT() == cat.library_text(entries), "run python scripts/broll_catalog.py"
-    assert {e["origin"] for e in entries} == {"code", "heygen"}
+    assert {"code", "heygen"} <= {e["origin"] for e in entries} <= {"code", "heygen", "blender"}
     for e in entries:
         if e["origin"] == "code":
             assert (ROOT / "broll" / e["slug"] / "clip.html").exists()
             assert not (ROOT / "broll" / e["slug"] / "node_modules").exists()
+        if e["origin"] == "blender":
+            assert (ROOT / "broll3d" / e["slug"] / "scene.py").exists()
         for week in e.get("episodes") or []:
             assert (ROOT / "reviewed" / week).is_dir(), f"{e['slug']}: no reviewed/{week}"
 

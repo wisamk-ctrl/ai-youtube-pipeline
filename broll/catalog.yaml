@@ -1,7 +1,8 @@
 # The B-roll library: every clip we own, one entry each (founder 2026-12-12). See broll/README.md.
 # origin code: made in code (sources in broll/<slug>/, masters on the broll-v2 (4K) and broll-v1 (1080p) releases).
 # origin heygen: generated with HeyGen earlier; our copy goes on the broll-heygen release, the HeyGen link stays as
-# source_url. `url` is the best master we hold a link to (4K when there is one); `url_1080` the 1080p first pass.
+# source_url. origin blender: rendered in Blender Cycles (sources in broll3d/<slug>/scene.py, masters on broll-v3).
+# `url` is the best master we hold a link to (4K when there is one); `url_1080` the 1080p first pass.
 # A clip with no url yet (master not uploaded) is listed but not offered to the pipeline.
 # key: what is SEEN, plainly (the director and the Short drafts ask for clips by key; keys are unique).
 # episodes: reviewed/ folders it suits (or was used in, for the HeyGen clips). best_window: the seconds to cut

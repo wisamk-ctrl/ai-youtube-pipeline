@@ -1,0 +1,208 @@
+name: broll-blender
+
+# Renders the production B-roll clips made in Blender Cycles (broll3d/<slug>/scene.py, the scene contract in
+# broll3d/README.md; founder 2026-12-12: "I need them to be production level"). Each clip is 300 frames, split into
+# chunks of `chunks` frames, one runner job per chunk side by side; each chunk becomes a near-lossless segment. Then
+# one job per clip joins its segments, scales them to `upscale_to` with lanczos, encodes the master, checks the loop
+# seam and the length, draws a contact sheet and puts <slug>.mp4 on the broll-v3 release (replacing the one there).
+# Last, the catalogue on main records them (broll/catalog.yaml, config/clip_library.yaml; scripts/broll_publish.py).
+# Spends nothing: bpy (Blender as a Python module) and ffmpeg on GitHub's free runners.
+# Segments a machine rendered beforehand (scripts/broll3d_local.py --upload, the broll-v3-parts release) at the same
+# res and samples are not rendered again: they are joined in.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Clips to render: slugs from broll3d/, separated by spaces or commas, or 'all'"
+        required: true
+        default: all
+      res:
+        description: "Render size, WxH"
+        default: 2560x1440
+      samples:
+        description: "Cycles samples per pixel (adaptive sampling and the denoiser are on)"
+        default: "64"
+      chunks:
+        description: "Frames per render job (300 frames a clip; 15 makes 20 jobs a clip)"
+        default: "15"
+      upscale_to:
+        description: "Master size, WxH, scaled with lanczos; empty keeps the render size"
+        default: 3840x2160
+        required: false
+      max_parallel:
+        description: "Render jobs at a time (at most 20)"
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: broll-blender
+  cancel-in-progress: false
+
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      slugs: ${{ steps.plan.outputs.slugs }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      max_parallel: ${{ steps.plan.outputs.max_parallel }}
+      res: ${{ steps.plan.outputs.res }}
+      upscale: ${{ steps.plan.outputs.upscale }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUGS: ${{ inputs.slugs }}
+      RES: ${{ inputs.res }}
+      SAMPLES: ${{ inputs.samples }}
+      CHUNK: ${{ inputs.chunks }}
+      UPSCALE: ${{ inputs.upscale_to }}
+      MAX_PARALLEL: ${{ inputs.max_parallel }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - id: plan
+        name: Which chunks
+        # (slug, start, end) for every 300-frame clip, minus frames already on broll-v3-parts at this size and samples
+        run: |
+          python3 scripts/broll3d.py plan --slugs "$SLUGS" --chunk "$CHUNK" --res "$RES" --samples "$SAMPLES" \
+            --upscale "$UPSCALE" --max-parallel "$MAX_PARALLEL" 2> plan.txt >> "$GITHUB_OUTPUT" || { cat plan.txt; exit 1; }
+          tee -a "$GITHUB_STEP_SUMMARY" < plan.txt
+      - name: The release exists before the clips arrive
+        # made once here, so the parallel assembly jobs do not race to create it
+        run: |
+          gh release view broll-v3 >/dev/null 2>&1 || gh release create broll-v3 --title "B-roll library v3 (Blender, 4K)" \
+            --notes "The show's production B-roll, rendered in Blender Cycles from broll3d/<slug>/scene.py: 30 fps, 10 s seamless loops. Rendered by .github/workflows/broll-blender.yml."
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.chunks != '0'
+    runs-on: ubuntu-latest
+    # 15 frames at 2560x1440 and 64 samples; a job that passes 5 hours has a scene too slow for its chunk size
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      # 12 at a time by default: the account runs at most 20 jobs at once, and the show's own workflows (news watch,
+      # social posting, release, the Sunday weekly render) must still find runners while a clip renders.
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SLUG: ${{ matrix.slug }}
+      START: ${{ matrix.start }}
+      END: ${{ matrix.end }}
+      RES: ${{ needs.plan.outputs.res }}
+      SAMPLES: ${{ inputs.samples }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: broll3d/requirements.txt
+      - name: Blender (bpy) and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1
+          pip install -q -r broll3d/requirements.txt
+          python -c "import bpy; print('Blender', bpy.app.version_string)"
+      - name: Render the chunk
+        run: |
+          t0=$(date +%s)
+          python "broll3d/$SLUG/scene.py" --out frames --start "$START" --end "$END" --res "$RES" --samples "$SAMPLES"
+          took=$(( $(date +%s) - t0 ))
+          echo "$SLUG frames $START-$END at $RES, $SAMPLES samples: ${took}s, $(( took / (END - START + 1) ))s a frame" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Encode the segment
+        run: |
+          name=$(printf 'seg-%s-%04d-%04d.mp4' "$SLUG" "$START" "$END")
+          python scripts/broll3d.py segment --frames frames --start "$START" --end "$END" --out "segs/$name"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: seg-${{ matrix.slug }}-${{ matrix.start }}
+          path: segs/
+          retention-days: 7
+          compression-level: 0
+
+  assemble:
+    needs: [plan, render]
+    # after every chunk: a clip with a failed chunk stops here with the missing frames named
+    if: always() && needs.plan.result == 'success' && needs.render.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
+      matrix:
+        slug: ${{ fromJSON(needs.plan.outputs.slugs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ matrix.slug }}
+      RES: ${{ needs.plan.outputs.res }}
+      SAMPLES: ${{ inputs.samples }}
+      UPSCALE: ${{ needs.plan.outputs.upscale }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        continue-on-error: true   # none when a machine rendered every chunk; missing frames are named by the assembly
+        with:
+          pattern: seg-${{ matrix.slug }}-*
+          path: segs
+          merge-multiple: true
+      - name: Segments rendered on a machine
+        run: |
+          gh release download broll-v3-parts -D segs -p "seg-$SLUG-*-$RES-s$SAMPLES.mp4" 2>/dev/null || echo "none on broll-v3-parts"
+          ls segs | wc -l
+      - name: Join, scale and encode the master; check the seam and the length; contact sheet
+        run: |
+          python scripts/broll3d.py assemble "$SLUG" --segs segs --out broll3d/out --upscale "$UPSCALE" | tee assemble.log
+          test -s "broll3d/out/$SLUG.sheet.jpg"
+          head -n 1 assemble.log >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload to broll-v3
+        run: gh release upload broll-v3 "broll3d/out/$SLUG.mp4" --clobber
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: check-${{ matrix.slug }}
+          path: |
+            broll3d/out/${{ matrix.slug }}.sheet.jpg
+            broll3d/out/${{ matrix.slug }}.check.json
+          retention-days: 14
+
+  record:
+    # one job records every clip: assembly jobs pushing the catalogue side by side would conflict on it
+    needs: [plan, assemble]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q requests pyyaml
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        continue-on-error: true   # the checks only add the loop seam; the release itself is what gets recorded
+        with:
+          pattern: check-*
+          path: checks
+          merge-multiple: true
+      - name: Record the release's masters in the catalogue
+        run: python scripts/broll_publish.py --from-release v3 --checks checks
+      - name: Save the catalogue
+        run: |
+          python scripts/broll_catalog.py
+          git config user.name "broll-blender[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add broll/catalog.yaml config/clip_library.yaml
+          git diff --cached --quiet && exit 0
+          git commit -q -m "broll: record the Blender masters on broll-v3"
+          bash scripts/push_main.sh || { echo "::error::Could not save broll/catalog.yaml to main: the masters are on broll-v3 but not in the catalogue. Run python scripts/broll_publish.py --from-release v3 and commit"; exit 1; }
