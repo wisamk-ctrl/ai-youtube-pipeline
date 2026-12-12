@@ -614,7 +614,7 @@ try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBED
 except Exception: pass
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
-cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
+cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = False; cy.tile_size = 4096; cy.seed = A.seed
 try: cy.use_light_tree = False      # measured: the light tree is slower here (few lights, many instances)
 except Exception: pass
 sc.render.use_persistent_data = True
@@ -658,8 +658,15 @@ for m in bpy.data.materials:
     except Exception: pass
 
 os.makedirs(A.out, exist_ok=True)
+T0 = [time.time(), ""]
+def _stats(sc_, *a):                    # log each render phase change with its time (sync / path tracing / denoise)
+    st = a[0] if a and isinstance(a[0], str) else ""
+    ph = st.split("|")[-1].strip().split(" ")[0] if st else ""
+    if ph != T0[1]: print("  phase %-12s at %6.1f s" % (ph, time.time() - T0[0]), flush=True); T0[1] = ph
+bpy.app.handlers.render_stats.append(_stats)
+bpy.app.handlers.render_post.append(lambda *a: print("  render_post at %6.1f s" % (time.time() - T0[0]), flush=True))
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True)
+    t0 = T0[0] = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
