@@ -26,7 +26,7 @@ WIDE = (-20.0, 110.0, -20.0, 72.0)    # must match geo_textures.WIDE
 # camera: above the western Black Sea, looking south-south-east over Turkiye, the Levant, the Nile and Arabia
 CAM = dict(lat=44.5, lon=29.0, alt=2.35, tlat=31.2, tlon=37.0, lens=17.0)
 # sun below the eastern horizon: subsolar point far to the east (dawn line over Pakistan / eastern Iran)
-SUN_LAT, SUN_LON = -20.0, 144.5
+SUN_LAT, SUN_LON = -20.0, 140.0
 # moon: placed so its glint falls on the eastern Mediterranean
 GLINT_LAT, GLINT_LON = 33.4, 27.6
 
@@ -258,8 +258,8 @@ def earth_material(light_strength):
     nb.link(wind.outputs['Fac'], rough.inputs['Value'])
     rough.inputs['From Min'].default_value = 0.35
     rough.inputs['From Max'].default_value = 0.65
-    rough.inputs['To Min'].default_value = 0.10
-    rough.inputs['To Max'].default_value = 0.26
+    rough.inputs['To Min'].default_value = 0.18
+    rough.inputs['To Max'].default_value = 0.34
     nb.link(rough.outputs['Result'], sea.inputs['Roughness'])
 
     mix = nb.n('ShaderNodeMixShader')
@@ -297,12 +297,18 @@ def cloud_material():
     c = nb.sep(cov)[0]
     tc = nb.n('ShaderNodeTexCoord')
     det = nb.n('ShaderNodeTexNoise')
-    det.inputs['Scale'].default_value = 400.0
-    det.inputs['Detail'].default_value = 8.0
-    det.inputs['Roughness'].default_value = 0.6
+    det.inputs['Scale'].default_value = 55.0          # ~20-50 km cells and streets
+    det.inputs['Detail'].default_value = 10.0
+    det.inputs['Roughness'].default_value = 0.62
+    det.inputs['Distortion'].default_value = 0.4
     nb.link(tc.outputs['Object'], det.inputs['Vector'])
-    c = nb.math('MULTIPLY', c, nb.math('ADD', 0.55, nb.math('MULTIPLY', det.outputs['Fac'], 0.9)), clamp=True)
-    c = nb.math('MULTIPLY', c, 0.85)
+    det2 = nb.n('ShaderNodeTexNoise')
+    det2.inputs['Scale'].default_value = 260.0
+    det2.inputs['Detail'].default_value = 6.0
+    nb.link(tc.outputs['Object'], det2.inputs['Vector'])
+    n = nb.math('ADD', nb.math('MULTIPLY', det.outputs['Fac'], 0.8), nb.math('MULTIPLY', det2.outputs['Fac'], 0.4))
+    c = nb.math('MULTIPLY', c, nb.math('ADD', 0.1, nb.math('MULTIPLY', n, 1.3)))
+    c = nb.math('MULTIPLY', nb.smooth(c, 0.22, 0.62), 0.88)
     bs = nb.n('ShaderNodeBsdfDiffuse')
     bs.inputs['Color'].default_value = (0.80, 0.81, 0.84, 1)
     tr = nb.n('ShaderNodeBsdfTransparent')
@@ -421,11 +427,11 @@ def build_scene(preview):
     scn.world = world
 
     earth = grid_sphere('earth', R)
-    earth.data.materials.append(earth_material(light_strength=6.0))
+    earth.data.materials.append(earth_material(light_strength=7.0))
     clouds = grid_sphere('clouds', R + 0.007, fine=0.25)
     clouds.data.materials.append(cloud_material())
     atmo = grid_sphere('atmosphere', R + 0.16, fine=0.5, coarse=3.0)
-    atmo.data.materials.append(atmosphere_material(k_ray=2.2, k_mie=1.8, k_glow=0.10, k_night=0.10))
+    atmo.data.materials.append(atmosphere_material(k_ray=1.3, k_mie=1.2, k_glow=0.10, k_night=0.10))
     for ob in (clouds, atmo):
         try:
             ob.visible_shadow = ob is clouds
@@ -448,9 +454,9 @@ def build_scene(preview):
     v = (g - c0).normalized()
     mdir = (v - 2 * v.dot(n) * n).normalized()
     md = bpy.data.lights.new('moon', 'SUN')
-    md.energy = 0.4
+    md.energy = 0.14
     md.angle = math.radians(0.52)
-    md.color = (0.78, 0.82, 1.0)
+    md.color = (0.70, 0.70, 1.0)
     moon = bpy.data.objects.new('moon', md)
     scn.collection.objects.link(moon)
     moon.rotation_euler = mdir.to_track_quat('Z', 'Y').to_euler()
