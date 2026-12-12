@@ -664,16 +664,17 @@ for m in bpy.data.materials:
         SIMPLE[m.name] = m
 def variant(f):
     if not PROFILE: return
-    for m in SIMPLE.values():
-        nt = m.node_tree; src = nt.nodes["Principled BSDF.001"] if f in (149, 152) else nt.nodes["Mix Shader"]
-        nt.links.new(src.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-    for m in bpy.data.materials:
-        if f == 152 and m.name not in SIMPLE and m.node_tree and not m.name.startswith(("led", "mesh_", "amberlens", "warmlens", "coollens", "cyanlens")):
-            for l in list(m.node_tree.links):
-                if l.to_node.name == "Principled BSDF" and l.to_socket.name != "Alpha": m.node_tree.links.remove(l)
-    cy.diffuse_bounces = 1 if f == 151 else 2; cy.max_bounces = 3 if f == 151 else 4
+    allv = (f == 153)
+    sc.render.use_motion_blur = not (f == 149 or allv)
+    for m in (M_MESH_YZ, M_MESH_XZ):
+        bsdf = m.node_tree.nodes["Principled BSDF"]
+        for l in list(m.node_tree.links):
+            if l.to_socket == bsdf.inputs["Alpha"] and (f == 150 or allv): m.node_tree.links.remove(l)
     for o in bpy.data.objects:
-        if o.instance_type == 'COLLECTION' and o.instance_collection.name.startswith("rack"): o.hide_render = (f == 150)
+        far = abs(o.location.y) > 20
+        if o.instance_type == 'COLLECTION' and o.instance_collection.name == "module" or o.name.startswith(("leaf", "gate")):
+            o.hide_render = far and (f == 151 or allv)
+    cy.use_denoising = not (f == 152 or allv)
 
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
