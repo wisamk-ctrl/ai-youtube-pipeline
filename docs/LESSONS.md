@@ -1464,3 +1464,27 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   (`tests/test_visual_assets.py::test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for`).
 - **Working rule:** after a draft render, read `shots.json` for "no stock result" before trusting the visual check,
   and fix the tag that owns the clip, not the line under the flagged frame.
+
+## 2026-12-12: the GITEX wrap-up skipped the director and rendered as cards and filler
+- **What happened:** the wrap-up was written by hand in a session with its own `[Visual]` lines: 40 of 43 shots
+  were title and number cards. A script with shot markers counts as directed (`_directed` / `is_directed`), so the
+  director never ran and nothing applied the visual standard. Cards whose narration ran past the 11 s hold were
+  padded with a generic house animation. The founder found it plain on release day; it took three renders
+  (photos and animations, then the filler slots) to fix, each needing a new upload and a hand edit of
+  `data/releases.json`.
+- **Fix:** assemble checks the shot list itself before anything is voiced or rendered (`pipeline/post/shot_gate.py`,
+  `run_pipeline._shot_gate`, `tests/test_shot_gate.py`): a long video may be at most 75 % cards
+  (`post.shot_gate_max_card_share`; directed weeks run 31-61 %), and no card may carry more narration than its hold
+  plus one shot. `reviewed/<week>/visuals_ok.txt` with the founder's reason lets one week pass; Shorts and listen
+  runs are not checked.
+- **Also:** a hand-written or special episode goes through phase `direct` like any week. Episode-folder photos now
+  work as `[Visual: photo Local:<file>]` with a credit in `reviewed/<week>/photos/credits.yaml` (the GITEX
+  media-centre photos, founder's choice for this episode only).
+- **Release-list race:** two publish runs failed to save `data/releases.json` because the release job pushed at the
+  same moment; the uploads were fine and were queued by hand. Not fixed yet.
+- **Then the purple slides (same day):** after the long cards were split, the founder still found "multiple places
+  with a plain purple slide". A shot whose stock search or photo came back empty fell back to the house network
+  animation, rationed to 5 % of the picture (`visuals.house.network_share`), then to the still purple backdrop, and
+  only a note in an internal list said so. Now every fallback is logged with its time and written to
+  `fallbacks.json`; publish refuses a render with a house animation or backdrop in it
+  (`shot_gate.publish_faults`, `youtube_upload.run_publish`) unless `visuals_ok.txt` carries the founder's reason.

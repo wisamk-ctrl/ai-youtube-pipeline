@@ -630,6 +630,23 @@ def _numbers_gate(cfg: dict, out: Path) -> None:
                  f"name each figure in {ok.relative_to(ROOT)} with the source that carries it.")
 
 
+def _shot_gate(cfg: dict, out: Path) -> None:
+    """The shot list is checked before anything is voiced or rendered (founder 2026-12-12: the hand-written GITEX
+    wrap-up skipped the director and rendered as cards and filler; pipeline/post/shot_gate.py)."""
+    mode = str(cfg.get("post", {}).get("shot_gate", "block"))
+    script = out / "script.md"
+    if mode == "off" or not script.exists():
+        return
+    from pipeline.post.shot_gate import faults
+    bad = faults(script.read_text(encoding="utf-8"), cfg)
+    for b in bad:
+        log.warning("Shot list: %s", b)
+    ok = ROOT / "reviewed" / out.name / "visuals_ok.txt"
+    if bad and mode == "block" and not (ok.exists() and ok.read_text(encoding="utf-8").strip()):
+        sys.exit("phase assemble: the shot list is not ready to render (see above). Fix reviewed/"
+                 f"{out.name}/script.md, or write the founder's reason to keep it in {ok.relative_to(ROOT)}.")
+
+
 def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: bool = False) -> None:
     """Voice-first route, step 3: speech chunks + face videos (reviewed/<week>/voice.yaml) →
     talking_head.mp4, then post-production. `listen_only` (phase voicelisten): the voice step alone, and the
@@ -646,6 +663,8 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     _numbers_gate(cfg, out)
     from pipeline import breaking_ar
     twin = breaking_ar.is_twin(out.name) and bool(_breaking(out))
+    if not listen_only and not _breaking(out):   # a listen run renders nothing; Shorts are a handful of shots
+        _shot_gate(cfg, out)
     if twin:   # the MSA captions must fit the script before any credit is spent (founder 2026-12-06)
         why = breaking_ar.caption_fault((out / "script.md").read_text(encoding="utf-8"), ROOT / "reviewed" / out.name)
         if why:

@@ -594,6 +594,8 @@ post:
   workers: 4                  # parallel ffmpeg jobs (edit segments, Shorts); 0 = one per CPU
   size_test: true             # 2026-11-30: before a 4K publish render, a 6 s cut through every picture pass at that size (post/smoke.py)
   numbers_gate: warn          # second check on every on-screen figure (scripts/number_check.py): warn | block | off
+  shot_gate: block            # founder 2026-12-12: assemble refuses a card-heavy shot list or a card padded with filler
+  shot_gate_max_card_share: 0.75   # (pipeline/post/shot_gate.py); reviewed/<week>/visuals_ok.txt with a reason lets one pass
   # The visual check (post/visual_check.py, 2026-11-29): a frame of every shot is looked at beside its line.
   # warn = report on the review issue; block = no preview while a flag is unanswered in reviewed/<week>/visual_ok.txt.
   # Stays on warn (founder 2026-12-04): a wrong flag must never hold the Sunday slot.

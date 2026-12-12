@@ -1159,9 +1159,17 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     # a light theme skips the library clips made in the house violet (their description says so)
     lib_left = [c for c in library_clips() if not (theme.light and "violet" in c[0].lower())]
 
+    fallbacks: list[dict] = []   # founder 2026-12-12: every house shot is listed, and publish refuses them unseen
+
     def house(n: int, s, secs: float, dest: Path, seed: str, why: str) -> Path:
         need, frames = round(s.seconds * fps) + hold, round(secs * fps)
         before = reused
+
+        def rec(result: str) -> None:
+            fallbacks.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1), "kind": s.kind,
+                              "payload": s.payload, "why": why, "result": result})
+            log.warning("Shot %d at %d:%02d (%s «%s»): %s → %s", n, int(s.start // 60), int(s.start % 60), s.kind,
+                        s.payload[:60], why, result)
 
         def made(path: Path) -> Path:      # cached like the cards: a re-voice keeps the house shot it already has
             if reused > before:
@@ -1173,6 +1181,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             net["secs"] += s.seconds
             net["end"] = s.end
             s.notes.append(f"{why}; house network animation")
+            rec("house network animation")
             fdir = work / f"shot_{n:03d}_motion"
 
             def network(r) -> Path:
@@ -1198,9 +1207,11 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 continue
             if src:
                 s.notes.append(f"{why}; our own library clip «{key}»")
+                rec(f"library clip «{key}»")
                 return made(cached(("house-library", url), need, frames, lambda r: stock_clip(src, secs, dest, w, h, fps),
                                    (n, s, secs, dest)))
         s.notes.append(f"{why}; house backdrop")
+        rec("house backdrop (still purple)")
         return made(cached(("house-backdrop", seed), need, frames, lambda r: still_clip(
             r.still(backdrop_html(seed, w, h, theme), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps),
             (n, s, secs, dest)))
@@ -1428,6 +1439,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     for d in (stock_dir, photo_dir):   # the shared cache stays small enough to restore in seconds
         prune_cache(d, int(cap * 1e9))
     (out_dir / "stock_used.json").write_text(json.dumps(stock_used, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / "fallbacks.json").write_text(json.dumps(fallbacks, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "photos_used.json").write_text(json.dumps(sorted(c["title"] for c in credits if c.get("provider") == "Wikimedia Commons"),
                                                          ensure_ascii=False), encoding="utf-8")
