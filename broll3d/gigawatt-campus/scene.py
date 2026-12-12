@@ -320,7 +320,7 @@ class NT:
         return self.n('ShaderNodeNewGeometry').outputs['Position']
 
     def noise(self, vec, scale, detail=4.0, rough=0.55, dims='3D', out='Fac'):
-        node = self.n('ShaderNodeTexNoise', Scale=scale, Detail=detail, Roughness=rough, _noise_dimensions=dims)
+        node = self.n('ShaderNodeTexNoise', Scale=scale, Detail=min(detail, 3.0), Roughness=rough, _noise_dimensions=dims)
         self.l(vec, node.inputs['Vector'])
         return node.outputs[out]
 
@@ -1088,6 +1088,37 @@ def build_solar(M):
     posts.build('solar_structure', [M['galv'], M['genset']])
 
 
+def build_shrubs(M):
+    """Sparse desert scrub (Calligonum / Haloxylon-like clumps) on the flats: gives the sand a true scale cue."""
+    rng = np.random.default_rng(23)
+    N = 2600
+    X = rng.uniform(-1700.0, 1700.0, N); Y = rng.uniform(-1300.0, 1800.0, N)
+    m = flat_mask(X, Y)
+    keep = (m < 0.05) & (rng.random(N) < 0.75)
+    X = X[keep]; Y = Y[keep]
+    Z = terrain_h(X, Y)
+    # base blob: low-poly squashed sphere
+    n_lat, n_lon = 4, 7
+    verts = []; faces = []
+    for k in range(len(X)):
+        r = rng.uniform(0.8, 2.2); hgt = r * rng.uniform(0.55, 0.9)
+        base = len(verts)
+        verts.append((X[k], Y[k], Z[k] + hgt))
+        for i in range(1, n_lat + 1):
+            ph = math.pi * 0.5 * i / n_lat
+            for j in range(n_lon):
+                th = TAU * j / n_lon + k
+                rr = r * math.sin(ph) * rng.uniform(0.8, 1.15)
+                verts.append((X[k] + rr * math.cos(th), Y[k] + rr * math.sin(th), Z[k] - 0.2 + hgt * math.cos(ph)))
+        for j in range(n_lon):
+            faces.append((base, base + 1 + j, base + 1 + (j + 1) % n_lon))
+        for i in range(n_lat - 1):
+            a0 = base + 1 + i * n_lon; a1 = a0 + n_lon
+            for j in range(n_lon):
+                faces.append((a0 + j, a1 + j, a1 + (j + 1) % n_lon, a0 + (j + 1) % n_lon))
+    mesh_object('shrubs', np.array(verts), faces, [M['shrub']], smooth=True)
+
+
 def build_world(scene):
     w = bpy.data.worlds.new('sky')
     scene.world = w
@@ -1150,7 +1181,7 @@ def build_haze(M):
     sky.sun_elevation = SUN_ELEV; sky.sun_rotation = SUN_ROT
     sky.altitude = 200.0; sky.air_density = 1.15; sky.aerosol_density = 1.6; sky.ozone_density = 2.6
     t.l(nrm.outputs[0], sky.inputs['Vector'])
-    col = t.mix(1.0, sky.outputs[0], (0.90, 0.80, 1.0, 1.0), 'MULTIPLY')
+    col = t.mix(1.0, sky.outputs[0], (0.78, 0.66, 1.0, 1.0), 'MULTIPLY')
     em = t.n('ShaderNodeEmission')
     t.l(col, em.inputs['Color'])
     em.inputs['Strength'].default_value = sigma * WORLD_STRENGTH * 1.05
@@ -1260,7 +1291,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1268,7 +1299,7 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 11
     c.use_animated_seed = True
-    c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 1; c.transmission_bounces = 2
+    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
     c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 4.0
     c.blur_glossy = 1.0
@@ -1319,6 +1350,7 @@ def materials():
     M['paint_sand'] = mat_paint('paint_sand', lin(190, 172, 140))
     M['car_glass'] = mat_glass_dark()
     M['tyre'] = mat_simple('tyre', lin(24, 24, 24), 0.85, noise_amt=0.02)
+    M['shrub'] = mat_simple('shrub', lin(92, 84, 60), 0.9, noise_amt=0.25, nscale=2.0, darker=lin(70, 58, 44))
     return M
 
 
@@ -1373,6 +1405,8 @@ def main():
     if args.threads:
         scene.render.threads_mode = 'FIXED'; scene.render.threads = args.threads
     M = materials()
+    for m in bpy.data.materials:
+        m.emission_sampling = 'NONE'   # fixtures are seen, not used as lights: keeps the light tree tiny
     build_world(scene)
     build_terrain(M, args.preview)
     build_ground_pads(M)
@@ -1381,6 +1415,7 @@ def main():
     build_vehicles(M)
     build_substation(M)
     build_solar(M)
+    build_shrubs(M)
     build_lines(M)
     build_feeders(M)
     if not args.no_haze:
