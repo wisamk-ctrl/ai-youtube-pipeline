@@ -1,0 +1,9 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/office-ai-work/scene.py:144: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/office-ai-work/scene.py:928: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:02.484  cycles           | WARNING CUEW initialization failed: Error opening the library
+[office-ai-work] scene built in 2.3s
+01:06.517  render           | Saved: 'out/.raw_0150.png'
+[office-ai-work] exp 3 render-only 63.7s
+[office-ai-work] frame 150 66.2s
