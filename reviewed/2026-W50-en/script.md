@@ -86,7 +86,7 @@ So what does this mean for us?
 
 [Pause]
 
-[Visual: stock engineer server rack]
+[Visual: title A licensed data centre]
 A company hosting data or AI systems in the UAE may end up dealing with a licensed data centre.
 
 [Visual: stock compliance team reviewing paperwork in an office]
@@ -172,6 +172,7 @@ It's called Muse, and it doesn't just answer questions.
 [Visual: stock smartphone app]
 It opens a browser, fills in forms and chases up a refund request.
 
+[Visual: stock delivery app on a smartphone]
 It books a ride, reorders your groceries, and keeps working even after you close the app.
 
 [Pause]
@@ -219,7 +220,7 @@ And it won't go ahead with a booking or a payment until the customer confirms.
 
 That's the news. Now, what does it mean?
 
-[Visual: stock online shopping]
+[Visual: title Three options for brands]
 
 Brands in the region have three options.
 
@@ -295,6 +296,7 @@ That's the news. Here's the read.
 If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're sold outside the US reaches you.
 
 [Visual: stock GPU servers in a data centre rack]
+[Visual: title What could change?]
 What could change?
 
 [Pause]
@@ -347,7 +349,7 @@ Why does this matter to us here in the region?
 
 [Pause]
 
-[Visual: stock industrial cooling equipment in a factory]
+[Visual: title Cooling and the Gulf heat]
 Cooling is a big challenge for any data centre, especially with Gulf summer heat.
 
 [Visual: stock Istanbul skyline]
@@ -528,7 +530,7 @@ First: in the UAE, where AI runs has become a licensing question, not just a tec
 [Visual: stock AI assistant chat on a smartphone screen]
 Second: agents now book and order things for us.
 
-[Visual: stock smartphone screen]
+[Visual: title Build your own agent, or live inside someone else's?]
 And brands in the region face a decision: be inside someone else's agent, build their own, or both.
 
 [Pause]
