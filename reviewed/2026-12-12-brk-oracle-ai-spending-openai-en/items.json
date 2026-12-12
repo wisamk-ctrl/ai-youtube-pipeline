@@ -1,0 +1,62 @@
+[
+  {
+    "source": "Yahoo Finance",
+    "source_type": "rss",
+    "title": "Oracle Stock Is Down 61% Before Earnings. Buy the Dip?",
+    "summary": "Oracle (ORCL) spent $76 billion on capital projects over 12 months, more than its $72 billion in revenue, leaving free cash flow deeply negative. About half of Oracle's $664 billion backlog reportedly hinges on OpenAI, so a pullback would strand debt-financed data centers built around one tenant. Nvidia (NVDA) trades at 9 times forward earnings and carries almost no debt, offering AI exposure without Oracle's funding strain. Read: Building a portfolio and living off one are two completely different skills, and almost nobody teaches the second. This problem is what The Definitive Guide to Retirement Income helps with, and it is free today. Read more here . Over the past 12 months, Oracle ( NYSE:ORCL ) spent $75.66 billion on capital projects. That is more than the $71.78 billion in revenue it collected over the same period. Shares closed Thursday at $96.76, and the average analyst price target is $224.33. Reaching that target would require a gain of about 131.8%, a gap wide enough to treat with suspicion. The stock sits 61.3% below its 52-week high of $250.25. Oracle reports fiscal second-quarter 2027 results after the close on Monday, December 14. Oracle is still growing fast and still earning real profits. But it is paying for an AI expansion with borrowed money and new stock, and much of its backlog depends on one customer. Oracle fell 2.61% on Thursday, leaving it with a market value of $301.67 billion. After hours, it slipped to $95.58 at 7:59 p.m. ET, down another 1.22%. The latest decline began on Friday, December 4, when the stock fell 9.44% to $97.52. On Monday, shares touched a 52-week low of $92.27 and closed at $94.80, the lowest close of the run. Worries about how AI data centers get financed weighed on the whole market, but Oracle took heavy damage. The stock is down 56.32% over 52 weeks. Over a different window, year-to-date, the S&P 500 is up 3.16%. Many successful investors eventually reach the same moment. The saving is done, the portfolio is built, and the question quietly changes from how much can I grow this to how much can I take out? Get that second question wrong and decades of good investing can come apart in a handful of years. That is exactly what The Definitive Guide to Retirement Income helps answer. It covers what your retirement could actually cost, which income sources are worth using, and the withdrawal math that decides whether the money lasts. It is free today from Fisher Investments. Read More Here › In fiscal Q1 2027,…",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-down-61-earnings-142242100.html",
+    "published": "2026-12-11T14:22:42+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "NVIDIA",
+      "OpenAI"
+    ],
+    "id": "9153cfe505"
+  },
+  {
+    "source": "BigGo Finance",
+    "source_type": "rss",
+    "title": "AMD Trades at 54 Times Forward Earnings, Qualcomm at 17. As AI Bubble Fears Build, the Cheaper Chip Stock Wins the 2027 Debate",
+    "summary": "AMD Trades at 54 Times Forward Earnings, Qualcomm at 17. As AI Bubble Fears Build, the Cheaper Chip Stock Wins the 2027 Debate BigGo Finance",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUNXhqa0NSSzFxbGpwbUdBdS1NekxtckUxTU1NUXNmSXVOelBKUHZUa0N4elBSTjNZRmdvOXJWMmpodzVYRVpoWk1OeXZLN1hWZGZMOHVBZnlHd1ZkTFh2TFMwNDZ0b1B1eG5JMVhsRmhBV0JnQWc?oc=5",
+    "published": "2026-12-11T17:55:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "AMD",
+      "Qualcomm"
+    ],
+    "id": "8aded6b2b5"
+  },
+  {
+    "source": "24/7 Wall St.",
+    "source_type": "rss",
+    "title": "AMD Is Down 19% in a Month as NVIDIA's Turmoil Hits AI Chip Stocks. What Will It Take to Get AMD Stock Back to $500?",
+    "summary": "AMD Is Down 19% in a Month as NVIDIA's Turmoil Hits AI Chip Stocks. What Will It Take to Get AMD Stock Back to $500? 24/7 Wall St.",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOa3ZPNDZueVM1STk4VWZLUGJ3eHZmbV92SUVvbHYtb1R4VlhfVDlqZzFHSmVBNDR4eTZOZzJTVjBySlZQNzlsTHpKWGlPZFhjNnBiQlUwMkZJQnFNRjM3dkNlTEpRMG82MWdhRFlNejNRUzFPWGFaTi01eG1fdGlNQjRfOEpsMDBkSVlRVnhpVjItdXQzMTNIcFBqSzFXdklyUlc2Xy1BYlBNYWsxdlZZWndfc2JqNHJqZ3p2VGJlZ1NqcjF6R0NsU1lTZExjT1o3WWZldTZIRXNtMWF4NFBocVdJcWI4ZkwtLXVN?oc=5",
+    "published": "2026-12-11T20:09:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "AMD",
+      "NVIDIA"
+    ],
+    "id": "9ee0ba7857"
+  }
+]

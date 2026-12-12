@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-12-brk-oracle-ai-spending-openai-en, translated automatically 2026-12-12 01:05 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) سهم شركة أوراكل{Oracle} هلّأ أقل بواحد وستين فاصلة تلاتة بالمية من أعلى سعر وصله بآخر تنين وخمسين أسبوع.
+  EN: Oracle stock is 61.3% below its 52-week high.  ← Yahoo Finance (9153cfe505)
+- (2) خلال اتناشر شهر، أوراكل صرفت خمسة وسبعين مليار وستمية وستين مليون دولار على مشاريع رأسمالية.
+  EN: Over 12 months, Oracle spent $75.66 billion on capital projects.  ← Yahoo Finance (9153cfe505)
+- (3) وهاد أكتر من الإيرادات اللي جمعتها، واللي كانت واحد وسبعين مليار وسبعمية وتمانين مليون دولار.
+  EN: That is more than the $71.78 billion in revenue it collected.  ← Yahoo Finance (9153cfe505)
+- (4) وحسب التقارير، تقريباً نُص العقود اللي لسّا ما تنفّذت عندها، واللي قيمتها ستمية وأربعة وستين مليار دولار، معتمد على شركة أوبن إيه آي{OpenAI}.
+  EN: About half of its $664 billion backlog reportedly hinges on OpenAI.  ← Yahoo Finance (9153cfe505)
+- (5) وموقع ياهو فاينانس{Yahoo Finance} بيقول إنّه أوراكل بتموّل توسّعها بالذكاء الاصطناعي بالديون وبإصدار أسهم جديدة.
+  EN: Yahoo Finance says Oracle funds its AI push with debt and new stock.  ← Yahoo Finance (9153cfe505)
+- (6) وأوراكل رح تعلن نتايجها الفصلية بعد إغلاق السوق، يوم الاتنين أربعتاش كانون الأول.
+  EN: Oracle reports quarterly results after the close on Monday, December 14.  ← Yahoo Finance (9153cfe505)
+- (7) طيب، بعد هالخبر، هل المفروض الداتا سنترات بالخليج تعتمد على مستأجر واحد كبير من شركات الذكاء الاصطناعي؟
+  EN: Should Gulf data centers rely on one big AI tenant?  ← regional line, no facts
