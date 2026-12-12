@@ -741,6 +741,7 @@ def _stats(sc_, *a):                    # log each render phase change with its 
 bpy.app.handlers.render_stats.append(_stats)
 bpy.app.handlers.render_post.append(lambda *a: print("  render_post at %6.1f s" % (time.time() - T0[0]), flush=True))
 for f in range(A.start, A.end + 1):
+    if f == 151: cy.auto_scrambling_distance = True; cy.adaptive_min_samples = 0      # TEMP variant
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = T0[0] = time.time(); bpy.ops.render.render(write_still=True)
