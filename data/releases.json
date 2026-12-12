@@ -107,8 +107,11 @@
     "week": "2026-12-11-gitex-wrap",
     "video_id": "c-H3qR36iUI",
     "release_at": "2026-12-12T14:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-12T13:45Z: frame previews not made yet"
+    "status": "public",
+    "last_check": "2026-12-12T13:45Z: frame previews not made yet",
+    "at": "2026-12-12T14:11:27Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgwuAFrULrrWtT7QiqN4AaABAg"
   },
   {
     "week": "2026-12-11-gitex-wrap-en",
