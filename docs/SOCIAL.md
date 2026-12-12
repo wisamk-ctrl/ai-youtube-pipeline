@@ -13,7 +13,7 @@ secrets that are set. The reply to `publish`, the "ready to check" message and `
 |---|---|---|---|
 | YouTube | Uploaded private, public at the Sunday slot | Automatic | Connected |
 | LinkedIn | Video, once the episode is public | Automatic | Connected |
-| Facebook Page | A link post through Composio. A video only with `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN` | Reel through Composio, "AI content" label shows | Posting works (41 Reels live on 11 Dec). No Page token of our own yet: Meta developer account registered 11 Dec, app not made |
+| Facebook Page | Native video with our own Page token (`FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_TOKEN`); else a link post through Composio | Reel with our own Page token when set (AI label sent, Composio as fallback), else through Composio | Posting works through Composio (41 Reels live on 11 Dec). Own Page token: app permissions added 12 Dec; sign-in (`connect` → `facebook`) is the founder's step |
 | Instagram | Never | Reel through our own Meta app when `INSTAGRAM_GRAPH_TOKEN` answers (2026-12-12), else through Composio | Own app "AI This Week Publisher" made 11 Dec; token saved 12 Dec, first Reel through it not yet seen. Composio stays as the fallback |
 | TikTok | Never | Through Buffer, public, AI label on (`tiktok_via: buffer`, 2026-11-25) | Posting works (47 posts live on 11 Dec). Our own app is submitted for TikTok's review: "In review" on 11 Dec; the daily task `tiktok-audit-watch` watches Gmail for the decision |
 | WhatsApp (your status) | By hand, from the "WhatsApp kit" issue | By hand, same issue | The AI This Week WhatsApp Channel is no longer promoted (founder 2026-11-28) |
@@ -77,6 +77,17 @@ with `EAA`, belongs to a system user and does not expire. It is shown once: save
 - The Page and the Instagram profile moved from the K25X portfolio to **AI This Week** on 2026-12-12. Composio's
   Facebook access is tied to a portfolio (Facebook → Settings → Business integrations → Composio): it must list
   AI This Week, or `connect` check says "Composio, Facebook: no Page connected".
+
+### 2c. Facebook Page through our own Meta app (2026-12-12)
+The same app (**AI This Week Publisher**) has the use case "Manage everything on your Page" with
+`pages_show_list`, `pages_manage_posts` and `pages_read_engagement` (no `publish_video`: Meta answers "Invalid Scopes").
+Secrets `META_APP_ID` (set) and `META_APP_SECRET` (App settings → Basic → Show). Then `connect` → **links**, open the
+Facebook link, continue as the Page's admin and tick the AI This Week Page; copy the whole address GitHub lands on and
+run `connect` → **facebook** with it as **code** within a few minutes. The run stores `FACEBOOK_PAGE_ID` and
+`FACEBOOK_PAGE_TOKEN` itself (a Page token made from a long-lived user token does not expire).
+- With the token set, Reels post directly, marked AI-generated. A refusal before publishing sends that Reel through
+  Composio (noted on the queue entry); a failure at the publish call is `unconfirmed`, never sent again.
+- The episode post becomes a native video on the Page instead of a link post (`phase_announce`): watch the first one.
 
 ### 3. TikTok
 developers.tiktok.com → Manage apps → Connect an app → add products **Login Kit** and

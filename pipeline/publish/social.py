@@ -529,6 +529,7 @@ def _ok(r, who: str) -> dict[str, Any]:
 class FacebookPage:
     """A Facebook Page, posted to with its Page access token (scripts/connect.py makes and stores it)."""
     GRAPH = "https://graph.facebook.com"
+    ai_label, stage = "", ""
 
     def __init__(self, page_id: str, token: str, version: str = "v23.0", http=requests, sleep=time.sleep):
         self.page, self.token, self.v, self.http, self.sleep = page_id, token, version, http, sleep
@@ -539,7 +540,9 @@ class FacebookPage:
 
     def post_reel(self, video_url: str, text: str, wait_s: int = 600) -> str:
         """A Page Reel from a public video URL: start an upload, hand Facebook the URL, then publish."""
+        self.stage = "start"         # where a failure happened: nothing is public before "publish"
         vid = str(self._post(f"{self.page}/video_reels", upload_phase="start")["video_id"])
+        self.stage = "upload"
         r = self.http.post(f"https://rupload.facebook.com/video-upload/{self.v}/{vid}", timeout=300,
                            headers={"Authorization": f"OAuth {self.token}", "file_url": video_url})
         _ok(r, "Facebook upload")
@@ -554,8 +557,24 @@ class FacebookPage:
                 raise RuntimeError(f"Facebook reel {vid}: upload failed")
             self.sleep(10)
             waited += 10
-        self._post(f"{self.page}/video_reels", upload_phase="finish", video_id=vid, video_state="PUBLISHED",
-                   description=text)
+        # The twin is AI-generated: say so on the Reel, as the relay does (2026-12-12; the direct route sent no
+        # label). If Facebook refuses the flag the Reel still goes out and `ai_label` says the label is missing.
+        finish = dict(upload_phase="finish", video_id=vid, video_state="PUBLISHED", description=text)
+        self.ai_label, self.stage = "set", "publish"
+        try:
+            try:
+                self._post(f"{self.page}/video_reels", **finish, is_ai_generated="true")
+            except RuntimeError as exc:
+                if "is_ai_generated" not in str(exc):
+                    raise
+                self.ai_label = f"refused: {exc}"[:200]
+                log.warning("Facebook AI label refused, posting without it: %s", exc)
+                self._post(f"{self.page}/video_reels", **finish)
+        except RuntimeError as exc:
+            if ": HTTP 4" in str(exc):       # a plain refusal: nothing was published
+                self.stage = "refused"
+            raise
+        self.stage = "done"
         return vid
 
     def post_video(self, path: Path, title: str, text: str) -> str:
@@ -938,7 +957,7 @@ def instagram_own_app_poster(cfg: dict[str, Any], fallback: Callable | None = No
     def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
         try:
             mid = ig.post_reel(e["url"], e["captions"]["instagram"], cover_url=e.get("cover_jpg_url", ""))
-        except RuntimeError as exc:
+        except Exception as exc:  # noqa: BLE001 — a network error at the publish call is as unsure as an API one
             if ig.stage == "publish":
                 raise Unconfirmed(f"Instagram own app: publish call failed, the Reel may be live ({exc})") from exc
             if not fallback:
@@ -952,14 +971,28 @@ def instagram_own_app_poster(cfg: dict[str, Any], fallback: Callable | None = No
     return post
 
 
-def facebook_poster(cfg: dict[str, Any]):
+def facebook_poster(cfg: dict[str, Any], fallback: Callable | None = None):
+    """Page Reels with our own Page token. A refusal before anything is published sends that Reel through
+    `fallback` (the relay) instead; a failure at the publish call may have gone out, so it is `Unconfirmed`
+    and never sent again (2026-12-12)."""
     fb = FacebookPage(os.environ["FACEBOOK_PAGE_ID"], os.environ["FACEBOOK_PAGE_TOKEN"],
                       cfg.get("social", {}).get("facebook_api_version", "v23.0"))
 
-    def post(e: dict[str, Any], _local: Path) -> dict[str, Any]:
+    def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
         text = e["captions"].get("facebook") or e["captions"].get("instagram") or e.get("title", "")
-        vid = fb.post_reel(e["url"], text)
-        return {"video_id": vid, "url": f"https://www.facebook.com/reel/{vid}"}
+        try:
+            vid = fb.post_reel(e["url"], text)
+        except Exception as exc:  # noqa: BLE001
+            if fb.stage == "publish":
+                raise Unconfirmed(f"Facebook own token: publish call failed, the Reel may be live ({exc})") from exc
+            if not fallback:
+                raise
+            log.warning("Facebook own token refused the Reel before publishing, using the relay: %s", exc)
+            res = dict(fallback(e, local) or {})
+            res["note"] = f"own token refused ({exc})"[:300] + "; went through the relay"
+            return res
+        return {"video_id": vid, "url": f"https://www.facebook.com/reel/{vid}",
+                **({"via": "own app", "ai_label": fb.ai_label} if fb.ai_label else {})}
     return post
 
 
@@ -1029,6 +1062,8 @@ def posters(cfg: dict[str, Any]) -> dict[str, Callable]:
     for p in cfg.get("social", {}).get("platforms", PLATFORMS):
         if p == "tiktok" and cfg.get("social", {}).get("tiktok_via") == "buffer" and os.environ.get("BUFFER_API_KEY"):
             out[p] = buffer_tiktok_poster(cfg, Buffer(os.environ["BUFFER_API_KEY"]))
+        elif p == "facebook" and all(os.environ.get(k) for k in need[p]):
+            out[p] = facebook_poster(cfg, relay_poster(p, via) if via else None)   # the relay stays as its fallback
         elif all(os.environ.get(k) for k in need[p]):
             try:
                 out[p] = make[p](cfg)
