@@ -1,0 +1,7 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/liquid-cooling/scene.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/liquid-cooling/scene.py:225: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; N, L = wd.node_tree.nodes, wd.node_tree.links
+00:01.322  cycles           | WARNING CUEW initialization failed: Error opening the library
+03:33.862  render           | Saved: 'out/frame_0150.png'
+FRAME 150  212.5 s  2560x1440 samples=16
