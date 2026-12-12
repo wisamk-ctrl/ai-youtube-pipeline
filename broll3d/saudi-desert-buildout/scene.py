@@ -1599,7 +1599,7 @@ def setup_render(scene, args):
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
-    c.use_light_tree = False
+    c.use_light_tree = True
     try:
         c.volume_step_rate = 4.0; c.volume_max_steps = 256
     except Exception:
@@ -1692,6 +1692,10 @@ def main():
     build_crane(M, 'craneC', (128.0, 62.0), 50.0, 52.0, 17.0, math.radians(200), math.radians(32), 4.0, 26.0, 30.0, None)
     build_camera(scene)
     print(f'scene built in {_t.time() - _tb:.1f} s', flush=True)
+    try:
+        print('cpu:', [l for l in open('/proc/cpuinfo') if l.startswith('model name')][0].strip(), os.cpu_count(), flush=True)
+    except Exception:
+        pass
     if args.build_only:
         print('build ok', flush=True)
         return
