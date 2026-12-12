@@ -984,7 +984,7 @@ def main() -> None:
         cfg["video"]["heygen"]["auto_faces"] = False     # no paid presenter clips: face chunks play over visuals
         cfg.setdefault("post", {})["upload_height"] = 0
         logging.getLogger(__name__).info("Draft render: 1280x720, voice and visuals only, no presenter clips")
-    if cfg["language"] == "en" and args.phase in ("ingest", "script", "polish", "score", "all"):
+    if cfg["language"] == "en" and args.phase in ("ingest", "script", "polish", "all"):
         sys.exit(f"phase {args.phase} is the Arabic writer/critic; for {out.name} re-run phase translate on its Arabic week")
     _RUN["out"] = out                                 # for the top-level error handler
     _RUN["pricing"] = cfg.get("pricing")
@@ -1028,7 +1028,11 @@ def main() -> None:
     if args.phase == "polish":
         phase_polish(cfg, out)
     if args.phase == "score":
-        phase_score(cfg, out)
+        if cfg["language"] == "en":      # the English critic and source map on the script as it stands (2026-12-12)
+            from pipeline.scripting import translate
+            log.info("English score → %s", translate.score(out, cfg, reviewed=ROOT / "reviewed" / out.name / "script.md"))
+        else:
+            phase_score(cfg, out)
     if args.phase == "direct":
         phase_direct(cfg, out)
     if args.phase == "voicepack":
