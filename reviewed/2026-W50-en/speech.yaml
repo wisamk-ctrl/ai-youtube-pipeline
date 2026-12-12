@@ -1,7 +1,7 @@
-# English W50, as the GITEX wrap-up (founder 2026-12-11): the clean voice with the "excited" tone, the hook and the
-# name intro read plain, Wissam's view in the serious voice.
+# English W50: the clean voice, the news in the "warm" tone (founder 2026-12-12: "excited" sounded too happy), the
+# hook and the name intro read plain, Wissam's view in the serious voice.
 voice_id: 25dd1b60a483415185d86ecc1465a8ff
-tag: excited
+tag: warm          # founder 2026-12-12: the excited tone was too happy; warm for the news, a little calmer
 tag_span: 110
 tones:
 - {tag: plain, from: "A new UAE law puts data centres under official licensing.", to: "across the Middle East, Türkiye and Africa."}
