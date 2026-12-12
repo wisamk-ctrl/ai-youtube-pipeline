@@ -1,0 +1,45 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:181: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:629: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; t = NT(wd)
+00:01.830  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/subsea-cable/scene.py:742: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  sc.compositing_node_group = ng; sc.render.use_compositing = True
+scene built in 1.4 s
+00:01.859  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+  [1.4 s] Mem: 0M | Synchronizing object | seabed_-1
+  [1.4 s] Mem: 0M | Synchronizing object | rubble_-1
+  [1.4 s] Mem: 0M | Synchronizing object | sky
+  [1.4 s] Mem: 0M | Synchronizing object | sun
+  [1.4 s] Mem: 0M | Synchronizing object | fish_-1_0
+  [1.4 s] Mem: 0M | Synchronizing object | snow_-1
+  [1.5 s] Mem: 0M | Initializing
+  [1.5 s] Mem: 0M | Waiting for render to start
+  [1.5 s] Mem: 0M | Updating Scene
+  [1.5 s] Mem: 0M | Loading render kernels (may take a few minutes the first time)
+  [1.5 s] Mem: 1M | Updating Procedurals
+  [1.5 s] Mem: 1M | Updating Objects | Copying Transformations to device
+  [1.5 s] Mem: 1M | Updating Particle Systems
+  [1.5 s] Mem: 1M | Updating Particle Systems | Copying Particles to device
+  [1.5 s] Mem: 1M | Updating Meshes
+  [1.5 s] Mem: 1M | Updating Objects | Applying Static Transformations
+  [1.5 s] Mem: 1M | Updating Geometry BVH fish 6/5 | Building BVH
+  [1.5 s] Mem: 29M | Updating Scene BVH | Copying BVH to device
+  [1.5 s] Mem: 29M | Updating Mesh | Computing attributes
+  [1.5 s] Mem: 29M | Updating Mesh | Copying Attributes to device
+  [1.5 s] Mem: 46M | Updating Mesh | Computing normals
+  [1.5 s] Mem: 46M | Updating Mesh | Copying Mesh to device
+  [1.5 s] Mem: 54M | Updating Objects Flags
+  [1.5 s] Mem: 54M | Updating Lights | Computing tree
+  [1.5 s] Mem: 54M | Updating Integrator
+  [1.5 s] Mem: 54M | Updating Device | Writing constant memory
+  [1.5 s] Mem: 54M | Loading denoising kernels (may take a few minutes the first time)
+  [1.5 s] Mem: 54M | Sample 0/16
+  [7.5 s] Remaining: 01:28.92 | Mem: 335M | Updating Scene
+  [7.5 s] Remaining: 01:28.93 | Mem: 335M | Updating Device | Writing constant memory
+  [7.5 s] Remaining: 01:28.93 | Mem: 335M | Sample 1/16
+  [126.7 s] Mem: 335M | Finished
+  [126.7 s] Compositing
+02:09.944  render           | Saved: '/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/out/frame_0150.png'
+  [128.1 s] Time: 02:08.09 (Saving: 00:00.51)
+FRAME 150  128.1 s  2560x1440 samples=16
