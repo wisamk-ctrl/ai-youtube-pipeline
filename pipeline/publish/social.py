@@ -568,7 +568,15 @@ class FacebookPage:
 
     def _post(self, path: str, **data) -> dict[str, Any]:
         r = self.http.post(f"{self.GRAPH}/{self.v}/{path}", data={**data, "access_token": self.token}, timeout=120)
-        return _ok(r, "Facebook")
+        return self._ok(r, "Facebook")
+
+    def _ok(self, r, who: str) -> dict[str, Any]:
+        """_ok without the Page id: it is stored as a secret, and an error quoting it makes GitHub withhold the
+        whole failure text from the alert (2026-12-12, #281)."""
+        try:
+            return _ok(r, who)
+        except RuntimeError as exc:
+            raise RuntimeError(str(exc).replace(self.page, "<page>") if self.page else str(exc)) from None
 
     def post_reel(self, video_url: str, text: str, wait_s: int = 600) -> str:
         """A Page Reel from a public video URL: start an upload, hand Facebook the URL, then publish."""
@@ -577,12 +585,12 @@ class FacebookPage:
         self.stage = "upload"
         r = self.http.post(f"https://rupload.facebook.com/video-upload/{self.v}/{vid}", timeout=300,
                            headers={"Authorization": f"OAuth {self.token}", "file_url": video_url})
-        _ok(r, "Facebook upload")
+        self._ok(r, "Facebook upload")
         waited = 0
         while True:   # Facebook fetches the file itself; publish once it has it
             st = self.http.get(f"{self.GRAPH}/{self.v}/{vid}", timeout=60,
                                params={"fields": "status", "access_token": self.token})
-            phase = ((_ok(st, "Facebook status").get("status") or {}).get("uploading_phase") or {}).get("status")
+            phase = ((self._ok(st, "Facebook status").get("status") or {}).get("uploading_phase") or {}).get("status")
             if phase in ("complete", None) or waited >= wait_s:
                 break
             if phase == "error":
@@ -610,12 +618,31 @@ class FacebookPage:
         return vid
 
     def post_video(self, path: Path, title: str, text: str) -> str:
-        """The full episode as a native Page video (one request; Facebook takes files up to 1 GB this way)."""
+        """The full episode as a native Page video, uploaded in the chunks Facebook asks for (upload_phase start →
+        transfer → finish, Page Videos reference). One request was refused with HTTP 413 for the GITEX wrap
+        (2026-12-12). Nothing is public before `finish`."""
+        url = f"https://graph-video.facebook.com/{self.v}/{self.page}/videos"
+
+        def call(what: str, files=None, **data) -> dict[str, Any]:
+            r = self.http.post(url, data={**data, "access_token": self.token}, files=files, timeout=900)
+            return self._ok(r, f"Facebook video {what}")
+
+        s = call("start", upload_phase="start", file_size=str(path.stat().st_size))
+        session, vid = str(s["upload_session_id"]), str(s["video_id"])
+        start, end = int(s["start_offset"]), int(s["end_offset"])
         with open(path, "rb") as f:
-            r = self.http.post(f"https://graph-video.facebook.com/{self.v}/{self.page}/videos", timeout=3600,
-                               data={"title": title, "description": text, "access_token": self.token},
-                               files={"source": (path.name, f, "video/mp4")})
-        return str(_ok(r, "Facebook video")["id"])
+            while start < end:
+                f.seek(start)
+                t = call("transfer", files={"video_file_chunk": (path.name, f.read(end - start), "application/octet-stream")},
+                         upload_phase="transfer", upload_session_id=session, start_offset=str(start))
+                nxt, end = int(t["start_offset"]), int(t["end_offset"])
+                if nxt <= start:
+                    raise RuntimeError(f"Facebook video transfer: no progress at byte {start}")
+                start = nxt
+        fin = call("finish", upload_phase="finish", upload_session_id=session, title=title, description=text)
+        if fin.get("success") is False:
+            raise RuntimeError(f"Facebook video finish: not accepted for video {vid}")
+        return vid
 
     def edit_post(self, post: str, text: str) -> None:
         """Replace a Page post's text (Graph API: POST /<page>_<post> with `message`)."""

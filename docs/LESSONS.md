@@ -1522,6 +1522,21 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   Working rule: a cloud agent session may not be able to create releases; plan the upload through the workflow
   or a machine where `gh release create` works, and keep the only copy of a render out of a disposable container.
 
+## 2026-12-12 — the GITEX wrap's announce failed twice, for three separate reasons
+
+- **English (#278): a YouTube id can start with `-`.** `--video-url -JWxjh1YUh8` reads to argparse as a new option,
+  so the phase died before doing anything. The render step now passes `--video-url=<id>` as one word; a test runs
+  the workflow's own line with such an id.
+- **Arabic (#281): Facebook refused the episode as one request (HTTP 413)** on the first run of the native Page-video
+  path. LinkedIn had already posted. `FacebookPage.post_video` now uploads in the chunks Facebook asks for
+  (`upload_phase` start → transfer → finish, in Meta's Page Videos reference), which needs only the Page token.
+  Meta's newer Resumable Upload API was not used: its docs show a user token, which the pipeline does not keep.
+  Meta documents no single-request size limit. Unverified until the next announce runs.
+- **The alert said "failed before the pipeline ran", and it had.** The error quoted the Graph path, which holds the
+  Page id; the id is a repo secret, so GitHub dropped the whole `error` output ("Skip output 'error' since it may
+  contain secret"). Facebook errors now say `<page>`, and the alert's fallback names both causes.
+- Working rule: a value stored as a secret must never appear in an error message, even one that is not secret.
+
 ## 2026-12-12 — review of the week's posting code: a token could reach the public queue, and a crash could double-post
 
 - **Token in the queue (H1).** Instagram and Facebook reads send `access_token` in the query string. When a
