@@ -75,7 +75,8 @@ jobs:
           mkdir -p "broll3d-preview/$RUN" && cp out/* "broll3d-preview/$RUN/"
           git config user.name "broll3d-preview[bot]" && git config user.email "bot@users.noreply.github.com"
           git add "broll3d-preview/$RUN" && git commit -q -m "preview $SLUG run $RUN"
-          for i in 1 2 3; do git pull -q --rebase origin "$REF" && git push -q origin "HEAD:$REF" && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase origin "$REF" && git push -q origin "HEAD:$REF" && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "::error::could not push the frames to $REF"; exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: preview-${{ inputs.slug }}-${{ github.run_id }}
