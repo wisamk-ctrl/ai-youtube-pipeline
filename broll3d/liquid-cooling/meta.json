@@ -1,0 +1,36 @@
+{
+ "slug": "liquid-cooling",
+ "key": "macro of liquid-cooled server blade, glass coolant tubes, amber and cyan",
+ "says": "AI chips run so hot that liquid carries the heat away: cool coolant goes in, warm coolant comes out.",
+ "topics": [
+  "liquid cooling",
+  "data-centre heat",
+  "chip density",
+  "energy and power",
+  "water use",
+  "AI hardware",
+  "Gulf data centres"
+ ],
+ "avoid": "Lines about software or policy with no hardware angle; lines about air cooling or chips failing.",
+ "seconds": 10,
+ "fps": 30,
+ "loop": true,
+ "samples": 16,
+ "sec_per_frame_1080": 54,
+ "sec_per_frame_1440": 140,
+ "sec_per_frame_note": "GitHub runner (4 cores), 16 samples, adaptive 0.06, OIDN albedo+normal ACCURATE. 1440p is over the 90 s budget (65 s at 8 samples); cost is glass/metal/DOF path tracing, linear in samples.",
+ "version": 3,
+ "renderer": "Blender 5.3 Cycles CPU (bpy), built from nothing by scene.py",
+ "colours": [
+  "#45C8FF",
+  "#22D3EE",
+  "#FFAD2E",
+  "#F59E0B",
+  "#D946EF",
+  "#3B82F6",
+  "#1D4ED8",
+  "#A02A86",
+  "#D9B13B",
+  "#0B1430"
+ ]
+}
