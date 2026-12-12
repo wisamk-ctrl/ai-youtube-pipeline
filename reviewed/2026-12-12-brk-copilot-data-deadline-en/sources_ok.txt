@@ -1,0 +1,8 @@
+Drafted automatically 2026-12-12 06:57 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft: inactive Copilot users must sign in by December 31.  ← Bangkok Post (f84884853c)
+- (2) Miss it, and old chats and data may not migrate, Bangkok Post reports.  ← Bangkok Post (f84884853c)
+- (3) Microsoft is merging consumer Copilot with Microsoft 365 Copilot.  ← Bangkok Post (f84884853c)
+- (4) Chats, image generation, Word, Excel and Outlook move into one app.  ← Bangkok Post (f84884853c)
+- (5) It mainly hits personal accounts, including ones linked to Google or Apple.  ← Bangkok Post (f84884853c)
+- (6) Copilot Studio customers face a December 23 deadline too, Computerworld reports.  ← Computerworld (9f50ec9fa7)
+- (7) Would your business put all its AI work in one Copilot app?  ← regional line, no facts
