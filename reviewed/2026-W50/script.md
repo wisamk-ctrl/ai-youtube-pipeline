@@ -3,7 +3,7 @@
 [Face]
 قانون جديد بالإمارات بيحطّ الداتا سنترات تحت ترخيص رسمي.
 
-[Visual: generated glowing digital globe with luminous arcs linking the Gulf to Africa and Europe, slow rotation]
+[Visual: source 4b4c608ce5]
 وبنفس الأسبوع، جي فورتي تو{G42} بتقول إنّه داتا سنترات الإمارات بتقدر تخدم
 
 [Pause]
@@ -36,7 +36,7 @@
 
 [Pause]
 
-[Visual: stock Dubai skyline at dusk]
+[Visual: title الهيئة بتغيّر اسمها]
 القانون بيغيّر اسم هيئة تنظيم الاتصالات، اللي بتنعرف باسم تي دي آر إيه{TDRA}.
 
 [Visual: stock rows of servers inside a data centre hall]
@@ -85,7 +85,7 @@
 
 [Pause]
 
-[Visual: stock enterprise servers with blinking lights in a data hall]
+[Visual: title داتا سنتر مرخّص]
 الشركة اللي بتستضيف بيانات أو أنظمة ذكاء اصطناعي بالإمارات ممكن تتعامل مع داتا سنتر مرخّص.
 
 [Visual: stock compliance team reviewing paperwork in an office]
@@ -130,7 +130,7 @@
 [Visual: stock checklist and audit documents on a desk]
 والإشي العملي هون إنّه الترخيص بيعطي الشركات سؤال واضح تسأله، بدل وعود عامة.
 
-[Visual: stock audit log code scrolling on a monitor]
+[Visual: title التدقيق من أول يوم]
 وإذا انبنى التدقيق والسجلات من أول يوم، ممكن يصير هاد ميزة للمنطقة، مش عبء.
 
 [Visual: stock small team working on laptops in a bright office]
@@ -217,7 +217,7 @@
 
 [Pause]
 
-[Visual: stock retail staff using a tablet in a shop]
+[Visual: title مين بيملك علاقة الزبون؟]
 المتاجر والتطبيقات أول ناس.
 
 لأنه السؤال صار: الزبون بيوصلك من تطبيقك، ولا من وكيل شركة تانية؟
@@ -327,10 +327,10 @@
 
 [Pause]
 
-[Visual: stock rows of servers inside a data centre hall]
+[Visual: title التبريد وحرارة الخليج]
 التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج.
 
-[Visual: stock Istanbul skyline at daytime]
+[Visual: title شركة من منطقتنا بالطبقة المادية]
 ومجموعة من منطقتنا عم تشتري شركة بهاي الطبقة المادية.
 
 [Visual: title سؤال للمشغّلين]
@@ -356,7 +356,7 @@
 
 [Pause]
 
-[Visual: stock telecommunications tower against a city skyline]
+[Visual: title اتصالات: السيادة يعني السيطرة]
 من الناحية التانية، اتصالات{etisalat} قالت بجايتكس إنّه الذكاء الاصطناعي السيادي يعني السيطرة.
 
 [Visual: stock AI processor on a circuit board close-up]
@@ -397,7 +397,7 @@
 [Visual: source 754c6dfe62]
 بحسب سي إن بي سي، هاد إجا بعد بيان مشترك مع أوبن إيه آي{OpenAI}.
 
-[Visual: stock security vulnerability code highlighted on a screen]
+[Visual: title نقاط ضعف ببعض التشفير]
 الشركتين قالوا إنّه موديلاتهم لقت نقاط ضعف ببعض التشفير اللي بيحمي الإنترنت.
 
 [Visual: title مش تهديد فوري للناس]
@@ -497,6 +497,7 @@
 [Visual: stock AI assistant chat on a smartphone screen]
 تاني إشي: الوكلاء صاروا يحجزوا ويطلبوا عنّا.
 
+[Visual: title تبني وكيلك، أو تكون جوّا غيره؟]
 والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين.
 
 [Visual: stock global semiconductor chip supply circuit animation]
@@ -507,7 +508,7 @@
 
 [Pause]
 
-[Visual: stock Dubai skyline at dusk]
+[Visual: title قواعد الهيئة · بيع إنفيديا · وكلاء البراندات]
 القواعد اللي رح تطلّعها الهيئة الإماراتية، وتفاصيل طريقة بيع إنفيديا الجديدة.
 
 ومين من براندات المنطقة رح يبني وكيله الخاص.
