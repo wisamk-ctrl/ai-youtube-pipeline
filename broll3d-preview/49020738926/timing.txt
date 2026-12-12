@@ -1,0 +1,2 @@
+frame 60 2560x1440 24spp 424s
+frame 160 2560x1440 24spp 435s
