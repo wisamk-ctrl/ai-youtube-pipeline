@@ -1,12 +1,12 @@
 ## Shot list
 
-Face on screen **0%** · 151 shots · 22 source · 3 number · 56 title · 56 stock · 8 photo · 2 generated · 4 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 151 shots · 22 source · 3 number · 60 title · 53 stock · 7 photo · 2 generated · 4 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 13s motion shot at 15s (max 9s; the clip will loop or hold)
 - 14s motion shot at 877s (max 9s; the clip will loop or hold)
 - stock search «long data centre corridor with server racks, blue light» used 2 times
-- 23 digital shots in a row before a real one (aim for no more than 2)
+- 22 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
@@ -45,7 +45,7 @@ Face on screen **0%** · 151 shots · 22 source · 3 number · 56 title · 56 st
 | 2:59–3:08 | stock | data centre security door access control |
 | 3:08–3:12 | title | Wissam's view |
 | 3:12–3:16 | stock | glowing circuit board macro |
-| 3:16–3:23 | stock | engineers walking through a data centre hall |
+| 3:16–3:23 | title | Sensitive systems, clear responsibility |
 | 3:23–3:31 | title | The responsibility sits with the facility owner |
 | 3:31–3:38 | stock | checklist and audit documents on a desk |
 | 3:38–3:45 | title | Auditing from day one |
@@ -104,8 +104,8 @@ Face on screen **0%** · 151 shots · 22 source · 3 number · 56 title · 56 st
 | 8:36–8:41 | number | 75% / Koç's stake in Güntner |
 | 8:41–8:47 | number | 75% / Koç's stake in Güntner |
 | 8:47–8:52 | number | $1.8 billion / Valuation of the whole company |
-| 8:52–8:57 | stock | large data centre building exterior with cooling units |
-| 8:57–9:02 | stock | large data centre building exterior with cooling units |
+| 8:52–8:59 | stock | large data centre building exterior with cooling units |
+| 8:59–9:02 | title | Why it matters here |
 | 9:02–9:08 | title | Cooling and the Gulf heat |
 | 9:08–9:13 | title | A company from our region in the physical layer |
 | 9:13–9:19 | title | A question for operators |
@@ -116,8 +116,8 @@ Face on screen **0%** · 151 shots · 22 source · 3 number · 56 title · 56 st
 | 9:42–9:48 | title | A local version on your device |
 | 9:48–9:54 | title | etisalat: sovereignty means control |
 | 9:54–10:03 | stock | AI processor on a circuit board close-up |
-| 10:03–10:08 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
-| 10:08–10:13 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
+| 10:03–10:10 | photo | Jensen Huang / Jensen Huang, CEO of NVIDIA |
+| 10:10–10:13 | title | What's the point? |
 | 10:13–10:18 | title | Control over data |
 | 10:18–10:23 | title | Control over data |
 | 10:23–10:30 | title | A question for your agent provider |
@@ -158,7 +158,7 @@ Face on screen **0%** · 151 shots · 22 source · 3 number · 56 title · 56 st
 | 13:56–14:04 | title | A licensing question, not just a technical one |
 | 14:04–14:08 | stock | AI assistant chat on a smartphone screen |
 | 14:08–14:15 | title | Build your own agent, or live inside someone else's? |
-| 14:15–14:23 | stock | global semiconductor chip supply circuit animation |
+| 14:15–14:23 | title | Rules written elsewhere, felt here |
 | 14:23–14:26 | title | What to watch |
 | 14:26–14:31 | title | The authority's rules · NVIDIA's sales model · Brand agents |
 | 14:31–14:37 | title | The authority's rules · NVIDIA's sales model · Brand agents |

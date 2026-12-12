@@ -130,16 +130,6 @@
     "final_end": 201.7
   },
   {
-    "shot": 33,
-    "start": 196.7,
-    "end": 203.4,
-    "search": "engineers walking through a data centre hall",
-    "id": "pixabay_1887",
-    "url": "https://pixabay.com/videos/id-1887/",
-    "final_start": 201.7,
-    "final_end": 208.4
-  },
-  {
     "shot": 35,
     "start": 211.5,
     "end": 218.9,
@@ -372,22 +362,12 @@
   {
     "shot": 92,
     "start": 532.6,
-    "end": 537.7,
+    "end": 539.3,
     "search": "large data centre building exterior with cooling units",
     "id": "pixabay_123945",
     "url": "https://pixabay.com/videos/id-123945/",
     "final_start": 537.6,
-    "final_end": 542.7
-  },
-  {
-    "shot": 93,
-    "start": 537.7,
-    "end": 542.8,
-    "search": "large data centre building exterior with cooling units",
-    "id": "pixabay_120416",
-    "url": "https://pixabay.com/videos/id-120416/",
-    "final_start": 542.7,
-    "final_end": 547.8
+    "final_end": 544.3
   },
   {
     "shot": 99,
@@ -548,15 +528,5 @@
     "url": "https://pixabay.com/videos/id-735/",
     "final_start": 849.3,
     "final_end": 853.4
-  },
-  {
-    "shot": 146,
-    "start": 855.7,
-    "end": 863.7,
-    "search": "global semiconductor chip supply circuit animation",
-    "id": "pixabay_27433",
-    "url": "https://pixabay.com/videos/id-27433/",
-    "final_start": 860.7,
-    "final_end": 868.7
   }
 ]

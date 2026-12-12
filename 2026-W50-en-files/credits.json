@@ -104,14 +104,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "engineers walking through a data centre hall",
-    "id": "pixabay_1887",
-    "url": "https://pixabay.com/videos/id-1887/",
-    "author": "LeeMurfittDesigns",
-    "author_url": "https://pixabay.com/users/LeeMurfittDesigns-981025/",
-    "provider": "pixabay"
-  },
-  {
     "query": "checklist and audit documents on a desk",
     "id": "pixabay_131993",
     "url": "https://pixabay.com/videos/id-131993/",
@@ -312,14 +304,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "large data centre building exterior with cooling units",
-    "id": "pixabay_120416",
-    "url": "https://pixabay.com/videos/id-120416/",
-    "author": "Florian_Delee",
-    "author_url": "https://pixabay.com/users/Florian_Delee-26562557/",
-    "provider": "pixabay"
-  },
-  {
     "query": "long data centre corridor with server racks, blue light",
     "id": "pixabay_169483",
     "url": "https://pixabay.com/videos/id-169483/",
@@ -469,14 +453,6 @@
     "url": "https://pixabay.com/videos/id-735/",
     "author": "elchao",
     "author_url": "https://pixabay.com/users/elchao-230475/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "global semiconductor chip supply circuit animation",
-    "id": "pixabay_27433",
-    "url": "https://pixabay.com/videos/id-27433/",
-    "author": "FreeCreativeStuff",
-    "author_url": "https://pixabay.com/users/FreeCreativeStuff-6346290/",
     "provider": "pixabay"
   }
 ]

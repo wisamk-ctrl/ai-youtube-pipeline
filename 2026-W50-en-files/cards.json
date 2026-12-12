@@ -49,13 +49,6 @@
     "png": "topic_05.png"
   },
   {
-    "kind": "question",
-    "text": "So, what's the point here?",
-    "at": 610.5,
-    "seconds": 3.0,
-    "png": "question_08.png"
-  },
-  {
     "kind": "topic",
     "text": "Anthropic and breaking encryption",
     "at": 630.96,

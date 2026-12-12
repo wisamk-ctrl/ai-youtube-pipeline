@@ -104,14 +104,6 @@
     "url": "https://pixabay.com/videos/id-177376/"
   },
   {
-    "shot": 33,
-    "start": 196.7,
-    "end": 203.4,
-    "search": "engineers walking through a data centre hall",
-    "id": "pixabay_1887",
-    "url": "https://pixabay.com/videos/id-1887/"
-  },
-  {
     "shot": 35,
     "start": 211.5,
     "end": 218.9,
@@ -298,18 +290,10 @@
   {
     "shot": 92,
     "start": 532.6,
-    "end": 537.7,
+    "end": 539.3,
     "search": "large data centre building exterior with cooling units",
     "id": "pixabay_123945",
     "url": "https://pixabay.com/videos/id-123945/"
-  },
-  {
-    "shot": 93,
-    "start": 537.7,
-    "end": 542.8,
-    "search": "large data centre building exterior with cooling units",
-    "id": "pixabay_120416",
-    "url": "https://pixabay.com/videos/id-120416/"
   },
   {
     "shot": 99,
@@ -438,13 +422,5 @@
     "search": "AI assistant chat on a smartphone screen",
     "id": "pixabay_735",
     "url": "https://pixabay.com/videos/id-735/"
-  },
-  {
-    "shot": 146,
-    "start": 855.7,
-    "end": 863.7,
-    "search": "global semiconductor chip supply circuit animation",
-    "id": "pixabay_27433",
-    "url": "https://pixabay.com/videos/id-27433/"
   }
 ]
