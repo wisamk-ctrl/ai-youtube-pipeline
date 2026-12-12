@@ -143,14 +143,14 @@ L.new(tco.outputs["Object"], gr.inputs["Vector"])
 vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 260; vo.feature = "F1"
 L.new(tco.outputs["Object"], vo.inputs["Vector"])
 # colour: low = warmer sand, high = paler stone; detail/noise modulate
-c_low, c_high = lin("#BFA888"), lin("#DDD2BF")
+c_low, c_high = lin("#B08E62"), lin("#CDB894")
 col = mix_rgb(N, L, th.outputs[0], c_low, c_high)
 var = mathn(N, L, "ADD", mathn(N, L, "MULTIPLY", nz.outputs["Fac"], 0.35), 0.82)
 dmul = mathn(N, L, "ADD", mathn(N, L, "MULTIPLY", td.outputs[0], 0.35), 0.83)
 shade = mathn(N, L, "MULTIPLY", var, dmul)
 col2 = mix_rgb(N, L, 1.0, col, (1, 1, 1, 1), "MULTIPLY"); L.new(shade, col2.node.inputs[7])
 # engraved border groove: darker (shadowed, slightly dusty) inside
-groove_col = mix_rgb(N, L, tb.outputs[0], col2, lin("#5E4C38"))
+groove_col = mix_rgb(N, L, mathn(N, L, "MULTIPLY", tb.outputs[0], 0.75), col2, lin("#6A5640"))
 L.new(groove_col, P.inputs["Base Color"])
 P.inputs["Roughness"].default_value = 0.88
 P.inputs["Specular IOR Level"].default_value = 0.35
@@ -314,17 +314,17 @@ def add_light(name, kind, loc, target, energy, color, size=0.1, spot=None, blend
     return o
 
 
-add_light("key", "SPOT", (-2.3, 1.7, 1.45), (0.15, 0.05, 0), 130, lin("#FFF0DF"), 0.12, 46, 0.55)
+add_light("key", "SPOT", (-2.3, 1.7, 1.45), (0.15, 0.05, 0), 105, lin("#FFF0DF"), 0.12, 46, 0.55)
 add_light("key2", "SPOT", (1.9, 1.1, 2.4), (0.2, 0.15, 0), 30, lin("#FFEBD6"), 0.18, 42, 0.7)
-add_light("fill", "AREA", (0.2, -2.2, 1.8), (0.1, 0.1, 0), 30, lin("#6C5BFF"), 2.5)
-add_light("softbox", "AREA", (0.25, 1.9, 1.75), (0.25, 0.3, 0), 14, lin("#E8EEFF"), 3.2, size_y=1.4)
+add_light("fill", "AREA", (0.2, -2.2, 1.8), (0.1, 0.1, 0), 12, lin("#6C5BFF"), 2.5)
+add_light("softbox", "AREA", (0.25, 1.9, 1.75), (0.25, 0.3, 0), 10, lin("#E8EEFF"), 2.6, size_y=0.5)
 
 # world: deep indigo room
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
 bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0D0A2E"); bg.inputs[1].default_value = 0.18
 
 # ---------------- camera: 50 mm, f/4, loops one slow orbit-like drift per 10 s ----------------
-TX, TY = ll2xy(24.4, 50.2)
+TX, TY = ll2xy(25.0, 50.4)
 tgt = bpy.data.objects.new("cam_target", None); COLL.objects.link(tgt); tgt.location = (TX, TY, 0.01)
 fx_, fy_ = ll2xy(25.9, 50.9)
 foc = bpy.data.objects.new("focus", None); COLL.objects.link(foc); foc.location = (fx_, fy_, height_at(fx_, fy_) + 0.01)
