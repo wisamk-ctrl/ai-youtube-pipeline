@@ -18,7 +18,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="out"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=20)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--haze", action="store_true"); ap.add_argument("--build-only", action="store_true")
 A = ap.parse_args()
@@ -232,7 +232,7 @@ def brushed(name, col="#b4b8bf", r_lo=0.16, r_hi=0.32, brush="x", aniso=0.75, da
     rough = math_(nt, 'ADD', maprange(nt, gr2, 0, 1, r_lo, r_hi), math_(nt, 'MULTIPLY', scr, 0.12))
     rough = math_(nt, 'ADD', rough, math_(nt, 'MULTIPLY', fp, 0.25 * prints), clamp=True)
     L.new(rough, b.inputs["Roughness"])
-    c = mixcol(nt, math_(nt, 'MULTIPLY', gr2, 0.35), lin(col), lin(dark))
+    c = mixcol(nt, math_(nt, 'MULTIPLY', gr2, 0.18), lin(col), lin(dark))
     c = mixcol(nt, math_(nt, 'MULTIPLY', fp, 0.25 * prints), c, lin("#8a8578"))
     c = mixcol(nt, math_(nt, 'MULTIPLY', scr, 0.12), c, lin("#cfd2d8"))
     L.new(c, b.inputs["Base Color"])
@@ -363,8 +363,8 @@ def area(name, col, energy, size, loc, rot=(0, 0, 0), size_y=None, spread=None):
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; return o
 
 def cable(name, pts, r, m, coll=None):
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 3
-    cu.resolution_u = 10; cu.use_fill_caps = True
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 2
+    cu.resolution_u = 6; cu.use_fill_caps = True
     sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
     for bp, p in zip(sp.bezier_points, pts):
         bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'
@@ -410,7 +410,7 @@ M["led_gold"] = emis("led_gold", "#D9B13B", 14.0)
 M["diff_amber"] = emis("diff_amber", "#F59E0B", 10.0)
 M["cab_black"] = mat("cab_black", "#0e0e10", 0.5)
 M["cab_blue"] = mat("cab_blue", "#1f3f9e", 0.45)
-M["cab_aqua"] = mat("cab_aqua", "#2a8fc4", 0.45)
+M["cab_grey"] = mat("cab_grey", "#8f9299", 0.5)
 M["cab_yellow"] = mat("cab_yellow", "#d9a21c", 0.5)
 pcb = mat("pcb", "#0d1b3d", 0.32, 0.0, coat=0.3); nt = pcb.node_tree
 tcp = nt.nodes.new("ShaderNodeTexCoord"); ip = node(nt, "ShaderNodeTexImage", image=IMG_PCB)
@@ -497,7 +497,7 @@ mb = MB(); mb.box(-8, 8, WY - 0.005, WY, 0.10, 0.135, 0); mb.obj("cove_cyan", [e
 area("cove_cyan_l", "#22D3EE", 90, 10.0, (0, WY - 0.03, 0.12), (math.radians(-100), 0, 0), size_y=0.02)
 # azure wall wash from a ceiling slot along the back wall
 mb = MB(); mb.box(-8, 8, WY - 0.12, WY - 0.02, CZ - 0.012, CZ, 0); mb.obj("slot_azure", [emis("azure_slot", "#3B82F6", 6.0)])
-area("wash_azure", "#3B82F6", 70, 10.0, (0, WY - 0.08, CZ - 0.02), (math.radians(-12), 0, 0), size_y=0.06, spread=70)
+area("wash_azure", "#3B82F6", 50, 10.0, (0, WY - 0.08, CZ - 0.02), (math.radians(-12), 0, 0), size_y=0.06, spread=70)
 
 # ceiling: linear fixtures (dim diffuser mesh + area light), warm-neutral white
 M_DIFF = emis("diffuser", "#fff3e6", 5.0); M_HOUS = anodised("housing", "#232429", 0.4)
@@ -508,10 +508,11 @@ for (x, y, ln) in ((0.0, -0.9, 2.4), (0.0, -3.6, 2.4), (-2.6, -1.8, 2.0), (2.6, 
     area("fx", (1.0, 0.93, 0.84), 110 if y > -2 else 70, 0.08, (x, y, CZ - 0.065), size_y=ln, spread=110)
 mb.obj("diffusers", [M_DIFF]); hb.obj("housings", [M_HOUS])
 # a big soft panel high behind the camera: gives the steel and glass a believable highlight to reflect
-mb = MB(); mb.box(-1.4, 1.4, -7.95, -7.9, 1.4, 2.9, 0); mb.obj("softpanel", [emis("softpanel", "#f4efe8", 0.45)])
-area("soft", (1.0, 0.95, 0.9), 120, 2.8, (0, -7.85, 2.15), (math.radians(90), 0, 0), size_y=1.5)
+# (kept well off to the left: centred behind the camera its mirror image sat on the front glass as a milky slab)
+mb = MB(); mb.box(-4.6, -2.6, -7.95, -7.9, 1.4, 2.9, 0); mb.obj("softpanel", [emis("softpanel", "#f4efe8", 0.45)])
+area("soft", (1.0, 0.95, 0.9), 120, 2.0, (-3.6, -7.85, 2.15), (math.radians(90), 0, 0), size_y=1.5)
 # violet fill: long low-energy sources above and behind, keeps the shadows in the brand
-area("violet_a", "#7b4fe0", 170, 6.0, (0, 1.2, CZ - 0.1), size_y=1.5)
+area("violet_a", "#7b4fe0", 120, 6.0, (0, 1.2, CZ - 0.1), size_y=1.5)
 area("violet_b", "#6a46d6", 120, 6.0, (0, -3.0, CZ - 0.1), size_y=2.0)
 
 # background racks, far and out of focus, with a few small LEDs (bokeh)
@@ -712,7 +713,7 @@ for i, z in enumerate(TZ):
 area("gold_kiss", "#D9B13B", 14, 0.3, (GX, -0.2, TZ[GOLD_I] + 0.13), size_y=0.3)      # warm gold light on the gold tray
 
 # cables: from front ports, sagging forward and across to a vertical bundle on the right post
-rc = random.Random(21); cmats = [M["cab_black"], M["cab_black"], M["cab_blue"], M["cab_aqua"], M["cab_yellow"]]
+rc = random.Random(21); cmats = [M["cab_black"], M["cab_black"], M["cab_blue"], M["cab_grey"], M["cab_yellow"]]
 BX = GX + 0.30
 for i, z in enumerate(TZ):
     for k in range(rc.randint(2, 4)):
@@ -769,14 +770,16 @@ linearise(co); linearise(cam)
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 4
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 5; cy.volume_bounces = 0
+cy.max_bounces = 5; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
+try: cy.use_guiding = False
+except Exception: pass
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
