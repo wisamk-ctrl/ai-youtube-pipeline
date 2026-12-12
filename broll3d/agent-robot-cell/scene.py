@@ -23,7 +23,7 @@ from mathutils import Matrix, Vector
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=24)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--check", action="store_true")
 ap.add_argument("--threads", type=int, default=0)
 A = ap.parse_args(argv)
@@ -722,12 +722,13 @@ for k in range(3):
 # =============================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
-cy.transparent_max_bounces = 8; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; wd.light_settings.distance = 3.0
+cy.transparent_max_bounces = 4; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 11
 try: cy.use_light_tree = True
 except Exception: pass
@@ -764,12 +765,15 @@ def compositor():
         cols[0].default_value = (0.99, 0.985, 1.025, 1); cols[2].default_value = (1.02, 1.0, 0.975, 1)
     except Exception: pass
     cbn.inputs["Factor"].default_value = 1.0; Lk.new(ld.outputs[0], cbn.inputs["Image"])
-    em = Nn.new("CompositorNodeEllipseMask"); em.inputs["Size"].default_value = (1.25, 1.15)
-    bl = Nn.new("CompositorNodeBlur"); bl.inputs["Size"].default_value = (int(W * 0.13), int(W * 0.13)); Lk.new(em.outputs[0], bl.inputs["Image"])
-    mp = Nn.new("ShaderNodeMapRange"); mp.inputs["To Min"].default_value = 0.74; mp.inputs["To Max"].default_value = 1.0
-    Lk.new(bl.outputs[0], mp.inputs["Value"])
+    # soft vignette as a numpy-made image (a large compositor blur is very slow on CPU at 1440p)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r2 = ((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (W / 2)) ** 2
+    vg = (1.0 - 0.26 * np.clip(r2 / 1.25, 0, 1) ** 1.5).astype(np.float32)
+    vim = bpy.data.images.new("vignette", W, H, alpha=False, float_buffer=True)
+    px = np.repeat(vg.ravel(), 4); px[3::4] = 1.0; vim.pixels.foreach_set(px)
+    vin = Nn.new("CompositorNodeImage"); vin.image = vim
     mxn = Nn.new("ShaderNodeMix"); mxn.data_type = "RGBA"; mxn.blend_type = "MULTIPLY"; mxn.inputs["Factor"].default_value = 1.0
-    Lk.new(cbn.outputs[0], mxn.inputs[6]); Lk.new(mp.outputs[0], mxn.inputs[7])
+    Lk.new(cbn.outputs[0], mxn.inputs[6]); Lk.new(vin.outputs[0], mxn.inputs[7])
     go = Nn.new("NodeGroupOutput"); Lk.new(mxn.outputs[2], go.inputs[0])
     sc.render.use_compositing = True
 try: compositor()
