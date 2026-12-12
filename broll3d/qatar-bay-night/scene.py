@@ -1492,7 +1492,10 @@ def main():
 
     def _stats(st):     # phase log for profiling on the runner: prints each new Cycles phase with a timestamp
         msg = str(st).split('|')[-1].strip()
-        key = msg.split(' ')[0] if not msg.startswith('Sample') else 'Sample'
+        import re
+        key = re.sub(r'[0-9]+', '#', msg)
+        if msg.startswith('Sample') and int(re.findall(r'[0-9]+', msg)[0]) % 4:
+            key = _last[0]
         if key != _last[0]:
             _last[0] = key
             print(f'[{time.time() - T_START:7.1f}s] {msg}', flush=True)
