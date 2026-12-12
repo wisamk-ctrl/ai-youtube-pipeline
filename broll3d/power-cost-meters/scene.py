@@ -385,13 +385,15 @@ def energy_meter(parent, loc, rnd, revs_disc, revs_drum):
     ph = rnd.uniform(0, TAU); anim(do, "rotation_euler", 2, lambda fr: ph + TAU * revs_disc * fr / NF)
     return e
 
+def loc_world_x(o): return o.location.x
+
 def pilot_lamp(parent, loc, mname, light_col=None, energy=0.0):
     e = empty("lamp", loc, parent); mb = MB()
     mb.lathe([(0, 0), (0.0145, 0.0), (0.0145, 0.0022), (0.0138, 0.0036), (0.0112, 0.0042), (0.0105, 0.0030)], 40, (0, 0, 0), '-y', 0)
     mb.obj("lampring", [M["chrome"]], e, smooth=True)
     ln = MB(); ln.lathe([(0.0106, 0.0030), (0.0102, 0.0065), (0.0085, 0.0100), (0.0055, 0.0121), (0, 0.0130)], 36, (0, 0, 0), '-y', 0)
     ln.obj("lens", [M[mname]], e, smooth=True)
-    if light_col:
+    if light_col and loc_world_x(parent) < 1.5:          # only the nearer lamps need a real light for their spill
         l = bpy.data.lights.new("lampl", 'POINT'); l.energy = energy; l.shadow_soft_size = 0.008; l.color = lin(light_col)[:3]
         lo = bpy.data.objects.new("lampl", l); sc.collection.objects.link(lo); lo.parent = e; lo.location = (0, -0.022, 0)
     return e
@@ -487,7 +489,7 @@ def busbars():
             br.lathe([(0.022, 0.0), (0.022, 0.010)], 6, (xd, yd - 0.016, 0.990), 'z', 0, rot0=rnd.uniform(0, 1))
             br.lathe([(0.0195, 0.010), (0.0195, 0.022), (0.0170, 0.030), (0.0140, 0.034)], 24, (xd, yd - 0.016, 0.990), 'z', 0)
         if True:                                                                    # compartment light (practical, warm)
-            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 9.0
+            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 28.0
             l.color = (1.0, 0.8, 0.6); lo = bpy.data.objects.new("cl", l); sc.collection.objects.link(lo)
             lo.location = (x0 + 0.3, 0.05, 1.37)
     cu.obj("busbars", [M["copper"]], bevel=0.0015); ins.obj("insul", [M["epoxy"], M["sleeve"]], bevel=0.002)
@@ -616,7 +618,7 @@ LENS = 40
 if os.environ.get("CAMP"):
     _p = [float(v) for v in os.environ["CAMP"].split(",")]; CAM0, TGT, LENS = Vector(_p[0:3]), Vector(_p[3:6]), _p[6]
 cam = bpy.data.cameras.new("cam"); cam.lens = LENS; cam.sensor_width = 36; cam.sensor_fit = 'HORIZONTAL'
-cam.dof.use_dof = True; cam.dof.aperture_fstop = 2.2; cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = 0.2
+cam.dof.use_dof = True; cam.dof.aperture_fstop = 2.8; cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = 0.2
 cam.clip_start = 0.02
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 co.rotation_euler = (TGT - CAM0).to_track_quat('-Z', 'Y').to_euler()
@@ -632,7 +634,7 @@ anim(co, "location", 2, lambda f: CAM0.z + 0.006 * math.sin(TAU * (f - 1) / NF))
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 4
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 4
 try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
