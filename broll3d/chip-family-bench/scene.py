@@ -42,7 +42,7 @@ def parse_args():
     p.add_argument("--start", type=int, default=1)
     p.add_argument("--end", type=int, default=1)
     p.add_argument("--res", default="1920x1080")
-    p.add_argument("--samples", type=int, default=128)
+    p.add_argument("--samples", type=int, default=16)
     p.add_argument("--preview", action="store_true")
     return p.parse_args(argv)
 
@@ -288,9 +288,9 @@ def mat_bench():
     grain_map = nb.n("ShaderNodeMapping")
     grain_map.inputs["Scale"].default_value = (1.0, 140.0, 1.0)
     nb.l(tc.outputs["Object"], grain_map.inputs[0])
-    grain = nb.n("ShaderNodeTexNoise", i_Scale=260.0, i_Detail=6.0, i_Roughness=0.65)
+    grain = nb.n("ShaderNodeTexNoise", i_Scale=260.0, i_Detail=2.0, i_Roughness=0.65)
     nb.l(grain_map.outputs[0], grain.inputs["Vector"])
-    smudge = nb.n("ShaderNodeTexNoise", i_Scale=9.0, i_Detail=4.0, i_Roughness=0.6)
+    smudge = nb.n("ShaderNodeTexNoise", i_Scale=9.0, i_Detail=2.0, i_Roughness=0.6)
     nb.l(tc.outputs["Object"], smudge.inputs["Vector"])
     smr = nb.smooth(smudge.outputs["Fac"], 0.48, 0.70)
     # dust specks
@@ -346,7 +346,7 @@ def mat_board(name, img, W, H, mask_col, trace_col, coat=1.0, matte=0.38):
     trace = nb.math("MAXIMUM", sp.outputs[0], 0.0)
     hole = nb.math("LESS_THAN", sp.outputs[0], -0.5)
     goldm = nb.math("MINIMUM", tex.outputs["Alpha"], 1.0)
-    noise = nb.n("ShaderNodeTexNoise", i_Scale=50.0, i_Detail=5.0, i_Roughness=0.55)
+    noise = nb.n("ShaderNodeTexNoise", i_Scale=50.0, i_Detail=2.0, i_Roughness=0.55)
     nb.l(tc.outputs["Object"], noise.inputs["Vector"])
     col = nb.mix(trace, mask_col, trace_col)
     col = nb.mix(nb.math("MULTIPLY_ADD", noise.outputs["Fac"], 0.5, -0.1), col,
@@ -993,14 +993,14 @@ def build_scene(preview):
 
     # soft overhead key (warm white, low) and cool rims grazing from behind
     area("key_soft", (0.0, -0.10, 0.45), (0.0, 0.02, 0.0), 0.60, WARM, 2.5, size_y=0.25)
-    area("rim_cyan", (-0.22, 0.34, 0.06), (-0.10, 0.0, 0.003), 0.35, CYAN, 2.4, size_y=0.05)
+    area("rim_cyan", (-0.22, 0.34, 0.06), (-0.10, 0.0, 0.003), 0.35, CYAN, 1.9, size_y=0.05)
     area("rim_azure", (0.24, 0.34, 0.07), (0.10, 0.0, 0.003), 0.35, AZURE, 2.8, size_y=0.05)
     area("side_azure", (0.42, -0.05, 0.05), (0.1, 0.0, 0.0), 0.15, AZURE, 1.5, size_y=0.05)
     # gold accent on the GPU: a snooted spot from behind-right
     gx, gy = CHIPS["gpu"][0], CHIPS["gpu"][1]
     sd = bpy.data.lights.new("gold_spot", "SPOT")
     sd.color = GOLD
-    sd.energy = 9.0
+    sd.energy = 6.0
     sd.spot_size = math.radians(11)
     sd.spot_blend = 0.6
     sd.shadow_soft_size = 0.02
@@ -1097,7 +1097,7 @@ def setup_render(scn, args):
     c.device = "CPU"
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
@@ -1106,6 +1106,7 @@ def setup_render(scn, args):
     c.max_bounces = 4
     c.diffuse_bounces = 1
     c.glossy_bounces = 2
+    c.max_bounces = 3
     c.transmission_bounces = 2
     c.transparent_max_bounces = 4
     c.volume_bounces = 0
@@ -1150,6 +1151,10 @@ def setup_compositor(scn):
         ell.inputs["Size"].default_value = (0.95, 0.85)
         blur = N("CompositorNodeBlur")
         blur.inputs["Size"].default_value = (300, 300)
+        try:
+            blur.filter_type = "FAST_GAUSS"
+        except Exception:
+            pass
         L(ell.outputs[0], blur.inputs["Image"])
         vig = N("ShaderNodeMath"); vig.operation = "MULTIPLY_ADD"
         vig.inputs[1].default_value = 0.30
