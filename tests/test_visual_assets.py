@@ -98,3 +98,12 @@ def test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for
     assert relevance("telecommunications tower against a city skyline", "CN Tower, Toronto, Canada, tower, cityscape") is None   # another country
     assert relevance("retail staff using a tablet in a shop", "woman, portrait, fashion, shopping") is None   # not asked for
     assert relevance("office team meeting", "team, office, chart, people") is None              # unvetted figures
+
+
+def test_green_as_a_colour_tag_no_longer_drops_a_clip_but_key_plates_still_do():
+    """2026-12-12 (founder): "green" dropped 132 clips across 30 W50 searches; keyed() checks the pixels instead."""
+    from pipeline.post.visual_assets import OFF_TOPIC, relevance
+    assert relevance("AI processor on a circuit board close-up", "circuit board, processor, chip, green, technology") is not None
+    assert "green" not in OFF_TOPIC
+    for tag in ("greenscreen", "chroma", "chromakey", "keying"):     # a tagged key plate is still refused outright
+        assert relevance("server room data center", f"server, data, center, {tag}") is None

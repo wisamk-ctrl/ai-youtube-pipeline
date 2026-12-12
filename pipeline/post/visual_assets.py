@@ -649,7 +649,10 @@ OFF_TOPIC = {
     "flag", "flags", "germany", "spaceship", "cockpit", "spacecraft", "clouds", "sky", "barcode", "stickman", "figure",
     "skyline", "cityscape", "manhattan", "newyork", "icons", "icon", "apps", "logo", "logos", "social",
     "candle", "candles", "spa", "bedroom", "interior", "relax", "relaxation", "cozy",
-    "greenscreen", "green", "chroma", "chromakey", "keying", "subscribe", "share", "like", "button", "youtube",
+    # "green" left this list on 2026-12-12 (founder): as a tag it is mostly a colour (132 clips dropped across 30
+    # W50 searches, measured with scripts/stock_diag.py); a real key plate is caught by keyed(), which looks at
+    # the downloaded clip's pixels.
+    "greenscreen", "chroma", "chromakey", "keying", "subscribe", "share", "like", "button", "youtube",
     "youtuber", "instagram", "tiktok", "notification", "bell", "ninja", "cartoon",
     "mermaid", "fantasy", "fairy", "angel", "unicorn", "dragon", "witch", "magic", "princess",
     "strawberry", "strawberries", "fruit", "fruits", "food", "cake", "coffee", "drink", "cooking", "vegetable",
