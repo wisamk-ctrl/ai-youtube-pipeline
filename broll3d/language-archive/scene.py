@@ -508,6 +508,7 @@ cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold =
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.max_bounces = 2; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
+cy.use_light_tree = False; cy.light_sampling_threshold = 0.1   # measured on the runner: ~40% faster, same noise here
 cy.sample_clamp_indirect = 5.0; cy.use_auto_tile = True; cy.tile_size = 4096; cy.seed = A.seed
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
@@ -521,6 +522,8 @@ for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
 sc.view_settings.exposure = 0.0
 
 os.makedirs(A.out, exist_ok=True)
+try: print("CPU", [l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0], os.cpu_count(), flush=True)
+except Exception: pass
 _t0 = [time.time(), ""]
 def _stats(st):                      # progress log: phase changes with elapsed time (sync / BVH / samples)
     ph = st.split("|")[-1].strip().split(" ")[0] if "|" in st else st
@@ -528,14 +531,6 @@ def _stats(st):                      # progress log: phase changes with elapsed 
 bpy.app.handlers.render_stats.append(_stats)
 for f in range(A.start, A.end + 1):
     TIME.outputs[0].default_value = ((f - 1) % NF) / NF
-    print("CPU", [l for l in open("/proc/cpuinfo") if l.startswith("model name")][:1], os.cpu_count(), flush=True)
-    V = {151: 'B', 152: 'C', 153: 'D', 154: 'E', 155: 'F'}.get(f, 'A'); print("VARIANT", V, flush=True)
-    cy.use_light_tree = V != 'B'
-    for o in bpy.data.objects:
-        if "bv" in o.modifiers: o.modifiers["bv"].show_render = V != 'C'
-    cy.glossy_bounces = 0 if V == 'D' else 1
-    cy.light_sampling_threshold = 0.1 if V == 'E' else 0.01
-    cam.dof.use_dof = V != 'F'
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); _t0[0] = t0; bpy.ops.render.render(write_still=True)
