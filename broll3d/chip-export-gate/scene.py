@@ -1115,19 +1115,19 @@ def render_setup(args):
     cy.device = "CPU"
     cy.samples = args.samples
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.06 if not args.preview else 0.08
+    cy.adaptive_threshold = 0.08 if not args.preview else 0.1
     cy.adaptive_min_samples = 0
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
     cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    cy.denoising_prefilter = "FAST"
+    cy.denoising_prefilter = "ACCURATE"
     cy.seed = 11
     cy.use_animated_seed = False
-    cy.max_bounces = 3
+    cy.max_bounces = 2
     cy.diffuse_bounces = 1
     cy.glossy_bounces = 1
     cy.transmission_bounces = 1
-    cy.transparent_max_bounces = 4
+    cy.transparent_max_bounces = 3
     cy.volume_bounces = 0
     cy.sample_clamp_direct = 0.0
     cy.sample_clamp_indirect = 3.0
@@ -1135,7 +1135,7 @@ def render_setup(args):
     cy.caustics_reflective = False
     cy.caustics_refractive = False
     cy.volume_step_rate = 4.0
-    cy.light_sampling_threshold = 0.01
+    cy.light_sampling_threshold = 0.03
     cy.use_light_tree = True
     r.motion_blur_position = "CENTER"
     try:
