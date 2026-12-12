@@ -1587,7 +1587,7 @@ def setup_render(scene, args):
     c.samples = args.samples
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.06
-    c.adaptive_min_samples = 0
+    c.adaptive_min_samples = 6
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
@@ -1595,7 +1595,7 @@ def setup_render(scene, args):
     c.seed = 11
     c.use_animated_seed = True
     c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
-    c.volume_bounces = 0; c.transparent_max_bounces = 6
+    c.volume_bounces = 0; c.transparent_max_bounces = 4
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
