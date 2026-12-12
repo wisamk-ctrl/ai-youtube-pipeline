@@ -516,9 +516,14 @@ for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
 sc.view_settings.exposure = 0.0
 
 os.makedirs(A.out, exist_ok=True)
+_t0 = [time.time(), ""]
+def _stats(st):                      # progress log: phase changes with elapsed time (sync / BVH / samples)
+    ph = st.split("|")[-1].strip().split(" ")[0] if "|" in st else st
+    if ph != _t0[1]: print("  [%.1fs] %s" % (time.time() - _t0[0], st.split("|")[-1].strip()), flush=True); _t0[1] = ph
+bpy.app.handlers.render_stats.append(_stats)
 for f in range(A.start, A.end + 1):
     TIME.outputs[0].default_value = ((f - 1) % NF) / NF
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True)
+    t0 = time.time(); _t0[0] = t0; bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
