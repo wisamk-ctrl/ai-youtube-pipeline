@@ -1,0 +1,85 @@
+00:00.322  cycles           | WARNING CUEW initialization failed: Error opening the library
+scene built in 0.4s, 6454 trackers
+  [0.1s] Mem: 0M | Synchronizing object | sun
+  [0.1s] Mem: 0M | Synchronizing object | ground
+  [0.1s] Mem: 0M | Synchronizing object | tracker_field
+  [0.1s] Mem: 0M | Synchronizing object | tracker_base
+  [0.1s] Mem: 0M | Synchronizing object | tracker_top
+  [0.1s] Mem: 0M | Synchronizing object | tracker_field_far
+  [0.1s] Mem: 0M | Synchronizing object | tracker_far
+  [0.1s] Mem: 0M | Synchronizing object | skids
+  [0.1s] Mem: 0M | Synchronizing object | dunes
+  [0.1s] Mem: 0M | Synchronizing object | pylon_12
+  [0.1s] Mem: 0M | Synchronizing object | conductors
+  [0.1s] Mem: 0M | Synchronizing object | conductors_fade
+  [0.1s] Mem: 0M | Synchronizing object | campus
+  [0.1s] Mem: 0M | Synchronizing object | campus_lights
+  [0.1s] Mem: 0M | Initializing
+  [0.1s] Mem: 0M | Waiting for render to start
+  [0.1s] Mem: 0M | Updating Scene
+  [0.1s] Mem: 0M | Loading render kernels (may take a few minutes the first time)
+  [0.1s] Mem: 1M | Updating Procedurals
+  [0.1s] Mem: 1M | Updating Objects | Copying Transformations to device
+  [0.1s] Mem: 4M | Updating Particle Systems
+  [0.1s] Mem: 4M | Updating Particle Systems | Copying Particles to device
+  [0.1s] Mem: 4M | Updating Meshes
+  [0.1s] Mem: 4M | Updating Objects | Applying Static Transformations
+  [0.1s] Mem: 4M | Updating Geometry BVH tracker_base 2/7 | Building BVH
+  [0.2s] Mem: 17M | Updating Scene BVH | Copying BVH to device
+  [0.2s] Mem: 17M | Updating Mesh | Computing attributes
+  [0.2s] Mem: 17M | Updating Mesh | Copying Attributes to device
+  [0.2s] Mem: 20M | Updating Mesh | Computing normals
+  [0.2s] Mem: 20M | Updating Mesh | Copying Mesh to device
+  [0.2s] Mem: 22M | Updating Objects Flags
+  [0.2s] Mem: 22M | Updating Images | Loading sky_multiple_scattering
+  [0.3s] Mem: 24M | Updating Volume
+  [0.3s] Mem: 25M | Updating Lights | Importance map
+  [1.2s] Mem: 89M | Updating Lights | Computing distribution
+  [1.2s] Mem: 89M | Updating Integrator
+  [1.2s] Mem: 89M | Updating Device | Writing constant memory
+  [1.2s] Mem: 89M | Loading denoising kernels (may take a few minutes the first time)
+  [1.2s] Mem: 89M | Sample 0/16
+  [6.1s] Remaining: 01:13.46 | Mem: 356M | Updating Scene
+  [6.1s] Remaining: 01:13.48 | Mem: 356M | Updating Device | Writing constant memory
+  [6.1s] Remaining: 01:13.48 | Mem: 356M | Sample 1/16
+  [100.9s] Mem: 356M | Finished
+01:42.181  render           | Saved: 'out/frame_0001.png'
+  [101.5s] Time: 01:41.44 (Saving: 00:00.57)
+  [101.5s] Mem: 356M | Synchronizing object | sun
+  [101.5s] Mem: 356M | Synchronizing object | ground
+  [101.5s] Mem: 356M | Synchronizing object | tracker_field
+  [101.5s] Mem: 356M | Synchronizing object | tracker_base
+  [101.5s] Mem: 356M | Synchronizing object | tracker_top
+  [101.5s] Mem: 356M | Synchronizing object | tracker_field_far
+  [101.5s] Mem: 356M | Synchronizing object | tracker_far
+  [101.5s] Mem: 356M | Synchronizing object | skids
+  [101.5s] Mem: 356M | Synchronizing object | pylon_12
+  [101.5s] Mem: 356M | Synchronizing object | dunes
+  [101.5s] Mem: 356M | Synchronizing object | conductors
+  [101.5s] Mem: 356M | Synchronizing object | conductors_fade
+  [101.5s] Mem: 356M | Synchronizing object | campus
+  [101.5s] Mem: 356M | Synchronizing object | campus_lights
+  [101.5s] Mem: 356M | Initializing
+  [101.5s] Mem: 356M | Waiting for render to start
+  [101.5s] Mem: 356M | Updating Scene
+  [101.5s] Mem: 356M | Loading render kernels (may take a few minutes the first time)
+  [101.5s] Mem: 356M | Updating Procedurals
+  [101.5s] Mem: 343M | Updating Objects | Copying Transformations to device
+  [101.5s] Mem: 347M | Updating Particle Systems
+  [101.5s] Mem: 342M | Updating Objects | Applying Static Transformations
+  [101.5s] Mem: 342M | Updating Geometry BVH tracker_base 2/4 | Building BVH
+  [101.5s] Mem: 354M | Updating Scene BVH | Copying BVH to device
+  [101.5s] Mem: 354M | Updating Mesh | Computing attributes
+  [101.5s] Mem: 354M | Updating Mesh | Copying Attributes to device
+  [101.5s] Mem: 355M | Updating Mesh | Computing normals
+  [101.5s] Mem: 355M | Updating Mesh | Copying Mesh to device
+  [101.5s] Mem: 357M | Updating Objects Flags
+  [101.5s] Mem: 291M | Updating Lights | Computing distribution
+  [102.1s] Mem: 553M | Updating Integrator
+  [102.1s] Mem: 553M | Updating Device | Writing constant memory
+  [102.2s] Mem: 553M | Sample 0/3
+  [104.8s] Mem: 342M | Finished
+01:45.683  render           | Saved: 'out/_trans_0001.png'
+  [105.0s] Time: 00:03.49 (Saving: 00:00.19)
+  beauty 101.5s, haze pass 3.5s, post 3.2s
+wrote out/frame_0001.png in 108.1s
