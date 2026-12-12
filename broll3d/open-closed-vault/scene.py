@@ -512,7 +512,7 @@ for (x, y, ln) in ((0.0, -0.9, 2.4), (0.0, -3.6, 2.4), (-2.6, -1.8, 2.0), (2.6, 
 mb.obj("diffusers", [M_DIFF]); hb.obj("housings", [M_HOUS])
 # recessed warm downlights close to the back wall: scallops of light falling off down the panels
 for x in (-2.7, -0.9, 0.9, 2.7):
-    sp = bpy.data.lights.new("scallop", 'SPOT'); sp.energy = 60; sp.color = (1.0, 0.86, 0.68); sp.spot_size = math.radians(70)
+    sp = bpy.data.lights.new("scallop", 'SPOT'); sp.energy = 40; sp.color = (1.0, 0.86, 0.68); sp.spot_size = math.radians(70)
     sp.spot_blend = 0.6; sp.shadow_soft_size = 0.03
     so = bpy.data.objects.new("scallop", sp); sc.collection.objects.link(so); so.location = (x, WY - 0.35, CZ - 0.02)
     so.rotation_euler = (math.radians(20), 0, 0)        # aimed slightly toward the wall
@@ -782,17 +782,17 @@ linearise(co); linearise(cam)
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4; cy.light_sampling_threshold = 0.05
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.1; cy.adaptive_min_samples = 4; cy.light_sampling_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
+cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 4; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 2560; cy.seed = 0
 sc.render.use_persistent_data = True
 try: cy.use_guiding = False
 except Exception: pass
-sc.render.use_motion_blur = False; sc.render.motion_blur_shutter = 0.5
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'
