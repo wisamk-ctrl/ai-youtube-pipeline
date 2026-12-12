@@ -148,8 +148,6 @@ def concrete_floor():
     tire = noise(nt, 1.2, 2, 0.5, tc.outputs["Object"])     # polished paths vs matte areas
     r = mrange(nt, tire.outputs[0], 0.4, 0.62, 0.22, 0.6)
     r = math_(nt, 'ADD', r, mrange(nt, n3.outputs[0], 0.4, 0.7, -0.05, 0.08)); L.new(r, b.inputs["Roughness"])
-    h = math_(nt, 'SUBTRACT', math_(nt, 'MULTIPLY', n3.outputs[0], 0.4), br.outputs["Factor"])
-    bump(nt, h, 0.12, 0.004)
     return m
 
 def mesh_panel(name, col, cell=0.05, wire=0.006):
@@ -224,6 +222,11 @@ M = dict(
     warmdiff=mat("warm_diffuser", "#000000", 0.5, 0, "#ffcf9a", 2.0),
     azure=mat("azure_led", "#000000", 0.5, 0, "#3B82F6", 3.0),
 )
+# emissive meshes are fixtures the camera sees; the real lamps light the scene, so do not sample them as lights
+for m_ in bpy.data.materials:
+    if m_.name in ("cyan_led", "task_diffuser", "amber_lens", "amber_led", "warm_diffuser", "azure_led"):
+        try: m_.cycles.emission_sampling = 'NONE'
+        except Exception as e: print("emission sampling:", e)
 # floor line paint: worn, partly see-through to the concrete
 nt = M["linepaint"].node_tree; tc = nt.nodes.new("ShaderNodeTexCoord"); nz = noise(nt, 6.0, 4, 0.7, tc.outputs["Object"])
 nt.links.new(mixc(nt, mrange(nt, nz.outputs[0], 0.45, 0.62, 0.0, 1.0), lin("#b9b7ae"), lin("#4b4b50")), nt.nodes["Principled BSDF"].inputs["Base Color"])
@@ -605,9 +608,6 @@ for lvl in (0.15, 1.75, 3.35):
                 hh = rng.uniform(0.6, 1.2); rbx.bx(x + 0.1 + k, x + k + wdt, 11.05, 12.05, lvl + 0.12, lvl + 0.12 + hh, int(rng.random() < 0.5))
             k += wdt + 0.08
 rk.obj("racking", [M["frame"], M["plinth"]], smooth=False); rbx.obj("rackboxes", [mat("rackbox_a", "#5e5245", 0.85), mat("rackbox_b", "#4a4540", 0.85)], smooth=False)
-for x in (-9.0, -3.0, 3.0, 9.0):
-    for y in (6.0, 12.0):
-        area("highbay", (x, y, 7.5), (0, 0, 0), 0.6, 0.6, 70.0, lin("#ffcf9a"), shape='DISK')
 for x in (-10.0, -4.0, 2.0, 8.0):
     area("wallwash", (x, 14.6, 0.3), (math.radians(-80), 0, 0), 1.2, 0.08, 40.0, lin("#3B82F6"))
 wwm = MB()
