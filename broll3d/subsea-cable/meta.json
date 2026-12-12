@@ -1,0 +1,16 @@
+{
+  "slug": "subsea-cable",
+  "key": "armoured subsea fibre cable on Gulf seabed, cyan pulse",
+  "says": "The internet and Gulf data flows physically run through armoured fibre cables lying on the seabed: light pulses carry the data inside a cable you could touch.",
+  "topics": ["subsea cables", "connectivity", "Gulf data centres", "data residency", "data sovereignty", "internet infrastructure", "fibre optics", "S2.5", "S3.3"],
+  "avoid": "Lines naming specific cable systems, operators, landing stations or countries (no geography is shown); cable cuts, sabotage or damage stories (the cutaway is an illustrative cross-section, not a break); anything about wireless or satellites.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 75,
+  "sec_per_frame_1440": 148,
+  "sec_per_frame_note": "GitHub runner, 16 spp, adaptive 0.05, OIDN albedo+normal ACCURATE. 1080p stills: 50-53 s on one runner, 74-78 s on another, 105-108 s on a third (same scene class). 1440p: 128-148 s measured; best-case estimate from the fastest 1080 runner is ~89 s. Phases at 1440p: path tracing ~95-125 s, denoise ~25-33 s, compositor ~2 s. Over the 90 s budget on typical runners; not reduced below the 16 spp floor.",
+  "version": 3,
+  "colours": {"cyan #22D3EE": "light pulse travelling along the optical fibres in the cutaway", "gold/copper #D9B13B-#C9894F": "exposed copper power conductor (the one warm accent)", "teal water #3F9FB5-#5FC3D4": "overhead in-scatter and light shafts", "indigo-violet #1B1846/#22507A + violet-blue sky fill": "low in-scatter and shadow ambient", "teal-filtered sun": "key light with soft surface caustics"}
+}
