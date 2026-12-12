@@ -384,6 +384,7 @@ And there's a version that runs locally on NVIDIA desktop machines, with open mo
 
 NVIDIA says that way the data stays fully private.
 
+[Visual: title Local first, cloud when needed]
 And according to NVIDIA, users can let the local agent hand a task to cloud models when it needs wider research.
 
 [Pause]
