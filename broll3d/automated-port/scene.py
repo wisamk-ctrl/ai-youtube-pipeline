@@ -496,7 +496,7 @@ def mat_container():
     top = t.ss(nz, 0.5, 0.9)
     dust_n = t.noise(t.pos(), 0.9, 1.0, 0.6)
     base = t.mix(t.math('MULTIPLY', top, t.mixf(dust_n, 0.25, 0.65)), base, lin(170, 158, 140))
-    c, n1 = grime(t, base, 0.35, 0.6)
+    c, n1 = grime(t, base, 0.35, 0.6, streak=False)
     r = t.math('ADD', 0.48, t.math('MULTIPLY', n1, 0.3))
     b = t.bsdf(c, r, 0.0, 0.45)
     return t.done(b)
@@ -1141,7 +1141,6 @@ CARRIED = []
 
 def add_carrier(name, me, x, y, hd, M, light=False, box=False, box_i=None):
     ob = link(bpy.data.objects.new(name, me))
-    add_bevel(ob, 0.04)
     if box:
         hz = CARRY_HZ[me.name]
         bi = box_i if box_i is not None else len(bpy.data.objects) % len(CARRIED)
@@ -1356,6 +1355,7 @@ def setup_render(scene, args):
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
+    c.light_sampling_threshold = 0.05
     vs = scene.view_settings
     vs.view_transform = 'AgX'
     try:
