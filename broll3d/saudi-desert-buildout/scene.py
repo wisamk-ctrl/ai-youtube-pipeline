@@ -1737,17 +1737,6 @@ def main():
     for f in frames:
         t0 = time.time(); _t0[0] = t0; _seen.clear()
         scene.frame_set(f)
-        # TEMP A/B profiling
-        scene.render.use_motion_blur = (f != 151)
-        scene.cycles.use_denoising = (f != 152)
-        if f == 153:
-            for m in bpy.data.materials:
-                if m.name == 'terrain':
-                    nt = m.node_tree; bs = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
-                    for l in list(bs.inputs['Normal'].links): nt.links.remove(l)
-        if f == 154:
-            for o_ in bpy.data.objects:
-                if o_.name.startswith(('palm', 'vpalm', 'plume')): o_.hide_render = True
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
