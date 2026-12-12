@@ -215,7 +215,7 @@ def painted_steel(name, col, rough=(0.38, 0.62), scale=6.0, scratches=True):
     """painted steel: roughness smudges, fine orange peel, light scratches that show bare metal"""
     m = mat(name, col, 0.5, 0.0); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
     tc = nb.N.new("ShaderNodeTexCoord"); o = tc.outputs["Object"]
-    sm = nb.noise(o, scale, 6, 0.65); nb.link(nb.mr(sm, 0.35, 0.7, rough[0], rough[1]), b.inputs["Roughness"])
+    sm = nb.noise(o, scale, 3, 0.65); nb.link(nb.mr(sm, 0.35, 0.7, rough[0], rough[1]), b.inputs["Roughness"])
     peel = nb.noise(o, 400.0, 2, 0.5); h = nb.math('MULTIPLY', peel, 0.2)
     col_out = nb.mixc(nb.mr(sm, 0.3, 0.7, 0.0, 0.25), lin(col), lin("#2a2a2c"))
     if scratches:
@@ -239,20 +239,6 @@ def galv(name, rough=0.42):
     bw = nb.N.new("ShaderNodeRGBToBW"); nb.link(sp, bw.inputs[0])
     nb.link(nb.mr(bw.outputs[0], 0.0, 1.0, rough - 0.12, rough + 0.15), b.inputs["Roughness"])
     nb.link(nb.mixc(nb.mr(nb.noise(o, 4.0, 4), 0.3, 0.7, 0.0, 1.0), lin("#a5a9ad"), lin("#7d8085")), b.inputs["Base Color"])
-    return m
-
-def wire_mesh(name, plane, pitch=0.05, wire=0.0042):
-    """welded wire mesh as a cut-out: wires opaque galvanised, gaps transparent. Beyond ~9 m the grid is far below a
-    pixel, so it fades to a constant partial coverage (no moire, no denoiser crawl)."""
-    m = mat(name, "#a2a6aa", 0.4, 1.0); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]
-    tc = nb.N.new("ShaderNodeTexCoord"); p = nb.sep(tc.outputs["Object"])
-    a, c = {"YZ": (1, 2), "XZ": (0, 2)}[plane]
-    da = seam_dist(nb, p[a], pitch); dc = seam_dist(nb, p[c], pitch)
-    w = nb.math('MAXIMUM', nb.mr(da, wire * 0.5 - 0.0006, wire * 0.5 + 0.0006, 1.0, 0.0), nb.mr(dc, wire * 0.5 - 0.0006, wire * 0.5 + 0.0006, 1.0, 0.0))
-    cd = nb.N.new("ShaderNodeCameraData"); far = nb.mr(cd.outputs["View Distance"], 7.0, 10.0, 0.0, 1.0)
-    cov = 2 * wire / pitch
-    alpha = nb.math('ADD', nb.math('MULTIPLY', w, nb.math('SUBTRACT', 1.0, far)), nb.math('MULTIPLY', far, cov * 1.15))
-    nb.link(alpha, b.inputs["Alpha"])
     return m
 
 class MB:
@@ -294,6 +280,20 @@ class MB:
         if bevel or smooth:
             for p in me.polygons: p.use_smooth = True
         return o
+
+def wire_grid(mb, plane, at, a0, a1, z0, z1, pitch=0.05, w=0.0045, m=0):
+    """welded wire mesh as real geometry (thin square wires): verticals on one side of the plane, horizontals
+    on the other, welded where they cross. Rays simply miss the gaps, so it costs far less than a cut-out shader."""
+    a0, a1 = sorted((a0, a1)); h = w / 2
+    def bx(aa0, aa1, n0, n1, zz0, zz1):
+        if plane == "YZ": mb.box(at + n0, at + n1, aa0, aa1, zz0, zz1, m)
+        else: mb.box(aa0, aa1, at + n0, at + n1, zz0, zz1, m)
+    k = 1
+    while a0 + k * pitch < a1 - 0.01:
+        a = a0 + k * pitch; bx(a - h, a + h, -w, 0.0, z0, z1); k += 1
+    k = 1
+    while z0 + k * pitch < z1 - 0.01:
+        z = z0 + k * pitch; bx(a0, a1, 0.0, w, z - h, z + h); k += 1
 
 def light(coll, kind, loc, energy, col, size=(0.1, 0.1), rot=(0, 0, 0), spot=None, shadow_soft=None):
     l = bpy.data.lights.new("l", kind); l.energy = energy; l.color = col[:3]
@@ -394,7 +394,7 @@ M_JAMB = painted_steel("jamb", "#4a4c50", (0.3, 0.55), 8.0)
 M_STEEL = mat("steel", "#a4a7ab", 0.32, 1.0)
 M_DARKSTEEL = painted_steel("darksteel", "#1c1d21", (0.45, 0.7), 8.0, False)
 M_GALV = galv("galv")
-M_MESH_YZ = wire_mesh("mesh_yz", "YZ"); M_MESH_XZ = wire_mesh("mesh_xz", "XZ")
+M_WIRE = galv("wire", 0.4)
 M_CHECKER = galv("checker", 0.35)
 M_RUBBER = mat("rubber", "#141416", 0.85)
 M_READER = mat("reader", "#0b0c0e", 0.25, 0.0, coat=0.6)
@@ -412,8 +412,11 @@ M_RACK = painted_steel("rack", "#151519", (0.45, 0.7), 10.0, False)
 M_CABLE_B = mat("cable_b", "#1d3f9e", 0.5); M_CABLE_K = mat("cable_k", "#16171a", 0.55); M_CABLE_Y = mat("cable_y", "#b98a2a", 0.5)
 
 def hole_mask(nb, scale, radius, a, c):
+    """1 inside the holes of a regular round-hole grid (cell = 1/scale) in object space; pure math, no textures"""
     tc = nb.N.new("ShaderNodeTexCoord"); p = nb.sep(tc.outputs["Object"])
-    d = nb.vor(nb.comb(p[a], p[c], 0.0), scale, 0.0)
+    da = nb.math('SUBTRACT', nb.math('FRACT', nb.math('MULTIPLY', p[a], scale)), 0.5)
+    dc = nb.math('SUBTRACT', nb.math('FRACT', nb.math('MULTIPLY', p[c], scale)), 0.5)
+    d = nb.math('SQRT', nb.math('ADD', nb.math('MULTIPLY', da, da), nb.math('MULTIPLY', dc, dc)))
     return nb.mr(d, radius + 0.03, radius - 0.03, 0.0, 1.0)
 
 def perf_bezel(name, col, scale):
@@ -541,11 +544,11 @@ for side in (-1, 1):
     for y in ys: mb.box(xf - 0.025, xf + 0.025, y - 0.025, y + 0.025, 0.0, 2.65, 0); mb.box(xf - 0.05, xf + 0.05, y - 0.05, y + 0.05, 0.0, 0.008, 0)
     for z in (0.08, 1.35, 2.62): mb.box(xf - 0.02, xf + 0.02, Y0, Y1, z - 0.02, z + 0.02, 0)
     mb.box(xf - 0.02 + side * 0.0, xf + 0.02, Y0 - 0.025, Y0 + 0.025, 0.0, 2.65, 0)
-    mm.quad([(xf, Y0, 0.08), (xf, Y1, 0.08), (xf, Y1, 2.62), (xf, Y0, 2.62)], 0)
+    wire_grid(mm, "YZ", xf, Y0, Y1, 0.08, 2.62)
     # end panels of the cage back to the hall wall
     for y in (Y0, Y1):
         mb.box(side * 1.15, side * HW, y - 0.02, y + 0.02, 2.6, 2.64, 0)
-        mm.quad([(side * 1.15, y, 0.08), (side * (HW - 0.02), y, 0.08), (side * (HW - 0.02), y, 2.62), (side * 1.15, y, 2.62)], 1)
+        wire_grid(mm, "XZ", y, side * 1.15, side * (HW - 0.02), 0.08, 2.62)
     # top cable ladder over the racks with cable bundles
     xt = side * 2.0
     for dx in (-0.2, 0.2): mb.box(xt + dx - 0.006, xt + dx + 0.006, Y0, Y1, 2.66, 2.74, 0)
@@ -553,8 +556,7 @@ for side in (-1, 1):
     for k in range(7): cx = xt - 0.17 + k * 0.05; mb.box(cx, cx + 0.034, Y0, Y1, 2.675, 2.70 + 0.012 * (k % 3), 1 + k % 3)
     for i in range(4): y = Y0 + 0.3 + i * 1.2; mb.box(xt - 0.008, xt + 0.008, y, y + 0.016, 2.74, HH - 0.45 if abs(y - 6.9) < 0.3 or abs(y - 9.5) < 0.3 else HH, 0)
 mb.obj("cage", [M_GALV, M_CABLE_K, M_CABLE_B, M_CABLE_Y], MOD, bevel=0.003)
-mo = mm.obj("cagemesh", [M_MESH_YZ, M_MESH_XZ], MOD)
-mo.visible_shadow = False; mo.visible_diffuse = False      # speed: wire shadows are sub-pixel soft anyway
+mo = mm.obj("cagemesh", [M_WIRE], MOD)
 rr = random.Random(11); idx = 0
 for side in (-1, 1):
     for i in range(12):
@@ -612,7 +614,7 @@ def gate_leaf(side):
     mb.box(0, s * 0.05, y0, y1, 0.02, 2.88, 0); mb.box(s * (Wl - 0.05), s * Wl, y0, y1, 0.02, 2.88, 0)
     for z in (0.02, 1.4, 2.83): mb.box(0, s * Wl, y0, y1, z, z + 0.05, 0)
     mb.box(s * 0.05, s * 0.07, y1, y1 + 0.03, 1.05, 1.15, 1)
-    mm.quad([(0, 4.335, 0.07), (s * Wl, 4.335, 0.07), (s * Wl, 4.335, 2.83), (0, 4.335, 2.83)][:: (1 if s > 0 else -1)], 0)
+    wire_grid(mm, "XZ", 4.335, 0.0, s * Wl, 0.07, 2.83)
     return mb, mm
 
 DOOR_MATS = [M_DOOR, M_DOOR2, M_STEEL, M_GALV]
@@ -623,7 +625,7 @@ for s in (-1, 1):
 gate_me = {}
 for s in (-1, 1):
     a, b = gate_leaf(s)
-    oa = a.obj("gateproto%d" % s, [M_JAMB, M_STEEL]); ob = b.obj("gatemesh%d" % s, [M_MESH_XZ])
+    oa = a.obj("gateproto%d" % s, [M_JAMB, M_STEEL]); ob = b.obj("gatemesh%d" % s, [M_WIRE])
     gate_me[s] = (oa.data, ob.data); bpy.data.objects.remove(oa); bpy.data.objects.remove(ob)
 
 def smooth01(t):
@@ -648,7 +650,6 @@ for k in KS:
         DOORS.append((o, k * L, s, blast_open, 1.42))
         ga = bpy.data.objects.new("gate%d_%d" % (k, s), gate_me[s][0]); sc.collection.objects.link(ga)
         gm = bpy.data.objects.new("gatem%d_%d" % (k, s), gate_me[s][1]); sc.collection.objects.link(gm); gm.parent = ga
-        gm.visible_shadow = False; gm.visible_diffuse = False
         DOORS.append((ga, k * L + 4.15, s, gate_open, 1.3))
 for o, yd, s, fn, travel in DOORS:            # door meshes are in module coordinates: the object sits at the module origin
     for f in range(0, NF + 3):
