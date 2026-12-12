@@ -383,7 +383,7 @@ def mat_silicon(name, floor_img=None, base_film=380.0, film_amp=90.0, aniso=0.5,
     if floor_img is not None:
         fi = nb.n("ShaderNodeTexImage", image=floor_img, interpolation="Linear", extension="EXTEND")
         nb.l(tc.outputs["Generated"], fi.inputs[0])
-        film = nb.math("MULTIPLY_ADD", fi.outputs["Color"], 70.0, nb.math("SUBTRACT", film, 35.0))
+        film = nb.math("MULTIPLY_ADD", fi.outputs["Color"], 40.0, nb.math("SUBTRACT", film, 20.0))
         rough_f = nb.math("MULTIPLY_ADD", fi.outputs["Color"], 0.05, 0.045)
     nb.l(film, p.inputs["Thin Film Thickness"])
     sm = nb.n("ShaderNodeTexNoise", i_Scale=6.0, i_Detail=5.0, i_Roughness=0.6)
@@ -571,12 +571,19 @@ def boolean_cut(ob, cut, bevel=0.0002, segs=3):
 
 
 def spheres_object(name, centers, r, mat, parent=None):
+    """Many small spheres in one mesh: one template sphere, tiled with numpy (fast for thousands of balls)."""
     bm = bmesh.new()
-    for c in centers:
-        bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r, matrix=Matrix.Translation(Vector(c)))
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
+    bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r)
+    tv = np.array([v.co[:] for v in bm.verts])
+    tf = [[v.index for v in f.verts] for f in bm.faces]
     bm.free()
+    C = np.asarray(centers, float)
+    nv = len(tv)
+    verts = (C[:, None, :] + tv[None, :, :]).reshape(-1, 3)
+    faces = [[i + k * nv for i in f] for k in range(len(C)) for f in tf]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts.tolist(), [], faces)
+    me.update()
     for poly in me.polygons:
         poly.use_smooth = True
     ob = link(bpy.data.objects.new(name, me))
@@ -912,7 +919,7 @@ def build_scene(preview):
     M["bench"] = mat_bench()
     M["sub"] = mat_simple("pkg_substrate", (0.010, 0.010, 0.014), 0.32, coat=0.8, noise_bump=0.1)
     M["lam"] = mat_simple("laminate_edge", (0.035, 0.032, 0.026), 0.7, noise_bump=0.3)
-    M["nickel"] = mat_lapped_nickel("ihs_nickel", 0.14)
+    M["nickel"] = mat_lapped_nickel("ihs_nickel", 0.20)
     M["nickel_lid"] = mat_lapped_nickel("lid_nickel", 0.24)
     M["ring"] = mat_simple("stiffener", (0.60, 0.60, 0.58), 0.24, metallic=1.0, brushed=True)
     M["gold"] = mat_simple("gold_plating", (0.93, 0.68, 0.30), 0.16, metallic=1.0, noise_bump=0.05)
@@ -927,10 +934,10 @@ def build_scene(preview):
     M["steel"] = mat_simple("stainless", (0.55, 0.55, 0.56), 0.22, metallic=1.0, brushed=True)
     M["ink"] = mat_simple("ink_grey", (0.35, 0.35, 0.35), 0.6)
     M["die"] = mat_silicon("gpu_die", np_to_image("gpu_floor", make_die_floorplan(11, 760, 1000, 8, 10)),
-                           base_film=430.0, film_amp=70.0)
-    M["hbm"] = mat_silicon("hbm_si", None, base_film=320.0, film_amp=50.0, aniso=0.35)
+                           base_film=95.0, film_amp=25.0)
+    M["hbm"] = mat_silicon("hbm_si", None, base_film=80.0, film_amp=20.0, aniso=0.35)
     M["npu_die"] = mat_silicon("npu_die", np_to_image("npu_floor", make_die_floorplan(
-        23, 700, 640, 5, 4, npu_block=(0.52, 0.12, 0.92, 0.62))), base_film=520.0, film_amp=60.0,
+        23, 700, 640, 5, 4, npu_block=(0.52, 0.12, 0.92, 0.62))), base_film=110.0, film_amp=25.0,
         wafer_off=(-0.07, 0.04))
 
     # board artwork
@@ -985,16 +992,16 @@ def build_scene(preview):
         return ob
 
     # soft overhead key (warm white, low) and cool rims grazing from behind
-    area("key_soft", (0.0, -0.10, 0.45), (0.0, 0.02, 0.0), 0.60, WARM, 4.0, size_y=0.25)
-    area("rim_cyan", (-0.22, 0.34, 0.06), (-0.10, 0.0, 0.003), 0.35, CYAN, 3.5, size_y=0.05)
-    area("rim_azure", (0.24, 0.34, 0.07), (0.10, 0.0, 0.003), 0.35, AZURE, 4.0, size_y=0.05)
+    area("key_soft", (0.0, -0.10, 0.45), (0.0, 0.02, 0.0), 0.60, WARM, 2.5, size_y=0.25)
+    area("rim_cyan", (-0.22, 0.34, 0.06), (-0.10, 0.0, 0.003), 0.35, CYAN, 3.0, size_y=0.05, spread=55.0)
+    area("rim_azure", (0.24, 0.34, 0.07), (0.10, 0.0, 0.003), 0.35, AZURE, 3.4, size_y=0.05, spread=55.0)
     area("side_azure", (0.42, -0.05, 0.05), (0.1, 0.0, 0.0), 0.15, AZURE, 1.5, size_y=0.05)
     # gold accent on the GPU: a snooted spot from behind-right
     gx, gy = CHIPS["gpu"][0], CHIPS["gpu"][1]
     sd = bpy.data.lights.new("gold_spot", "SPOT")
     sd.color = GOLD
-    sd.energy = 14.0
-    sd.spot_size = math.radians(20)
+    sd.energy = 9.0
+    sd.spot_size = math.radians(11)
     sd.spot_blend = 0.6
     sd.shadow_soft_size = 0.02
     so = link(bpy.data.objects.new("gold_spot", sd))
@@ -1019,11 +1026,11 @@ def build_scene(preview):
         return ob
 
     card("card_cyan", (-0.17, 0.40, 0.24), (-0.14, 0.0, 0.0), 0.16, 0.10,
-         mat_emit_card("card_cyan_m", CYAN, AZURE, 0.35))
+         mat_emit_card("card_cyan_m", CYAN, (0.85, 0.9, 1.0), 0.30))
     card("card_gold", (-0.03, 0.40, 0.24), (-0.03, 0.0, 0.0), 0.11, 0.10,
          mat_emit_card("card_gold_m", GOLD, tuple(0.7 * c for c in GOLD), 0.6))
     card("card_azure", (0.12, 0.40, 0.24), (0.11, 0.0, 0.0), 0.18, 0.10,
-         mat_emit_card("card_azure_m", AZURE, CYAN, 0.35))
+         mat_emit_card("card_azure_m", (0.85, 0.9, 1.0), AZURE, 0.30))
 
     # world: deep indigo ambient
     w = bpy.data.worlds.new("world")
@@ -1114,7 +1121,7 @@ def setup_render(scn, args):
     vs = scn.view_settings
     vs.view_transform = "AgX"
     vs.look = "AgX - Medium High Contrast"
-    vs.exposure = 0.25
+    vs.exposure = 0.1
     scn.view_layers[0].use_pass_mist = True
     setup_compositor(scn)
 
