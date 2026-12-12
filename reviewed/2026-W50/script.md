@@ -111,8 +111,6 @@
 
 [Visual: title رأي وسام]
 
-[DRAFT VIEW: founder to confirm]
-
 الجزء الجاي رأيي الشخصي، مش خبر.
 
 [Visual: stock glowing circuit board macro]

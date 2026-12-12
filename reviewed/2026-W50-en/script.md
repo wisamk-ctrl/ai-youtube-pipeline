@@ -119,8 +119,6 @@ We'll be watching what rules the authority puts out.
 
 [Visual: title Wissam's view]
 
-[DRAFT VIEW: founder to confirm]
-
 What comes next is my personal view, not news.
 
 [Visual: stock glowing circuit board macro]
