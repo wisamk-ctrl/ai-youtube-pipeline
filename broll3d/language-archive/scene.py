@@ -190,16 +190,15 @@ def strip_mat():
     gate = math_(N, L, 'GREATER_THAN', spc.outputs[1], 0.45)
     amp = mrange(N, L, spc.outputs[2], 0.0, 1.0, 0.6, 1.0)
     p = math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY', p, gate), amp)
-    e1 = N.new("ShaderNodeEmission"); e1.inputs["Color"].default_value = (1.0, 0.70, 0.42, 1); e1.inputs["Strength"].default_value = STRIP_BASE
-    e2 = N.new("ShaderNodeEmission"); e2.inputs["Color"].default_value = lin("#22D3EE")
-    L.new(math_(N, L, 'MULTIPLY', p, STRIP_PEAK), e2.inputs["Strength"])
-    ad = N.new("ShaderNodeAddShader"); L.new(e1.outputs[0], ad.inputs[0]); L.new(e2.outputs[0], ad.inputs[1])
     # fade out with distance from the camera before the strips end (they stop at STRIP_I1 for speed), so the
-    # hard end never shows and the image stays exactly periodic
+    # hard end never shows and the image stays exactly periodic (pure emission, no transparency: cheap shadows)
     cd = N.new("ShaderNodeCameraData"); fade = mrange(N, L, cd.outputs["View Distance"], 44.0, 58.0, 1.0, 0.0, smooth=True)
-    bl = N.new("ShaderNodeBsdfTransparent"); bl.inputs[0].default_value = (0, 0, 0, 1)
-    mxf = N.new("ShaderNodeMixShader"); L.new(fade, mxf.inputs[0]); L.new(bl.outputs[0], mxf.inputs[1]); L.new(ad.outputs[0], mxf.inputs[2])
-    L.new(mxf.outputs[0], N["Material Output"].inputs["Surface"])
+    e1 = N.new("ShaderNodeEmission"); e1.inputs["Color"].default_value = (1.0, 0.70, 0.42, 1)
+    L.new(math_(N, L, 'MULTIPLY', fade, STRIP_BASE), e1.inputs["Strength"])
+    e2 = N.new("ShaderNodeEmission"); e2.inputs["Color"].default_value = lin("#22D3EE")
+    L.new(math_(N, L, 'MULTIPLY', math_(N, L, 'MULTIPLY', p, STRIP_PEAK), fade), e2.inputs["Strength"])
+    ad = N.new("ShaderNodeAddShader"); L.new(e1.outputs[0], ad.inputs[0]); L.new(e2.outputs[0], ad.inputs[1])
+    L.new(ad.outputs[0], N["Material Output"].inputs["Surface"])
     return m, tv
 
 STRIP_BASE, STRIP_PEAK = 1.2, 34.0
