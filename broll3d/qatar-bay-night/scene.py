@@ -416,7 +416,7 @@ def mat_hull_wood():
     rough = t.math('ADD', rough, t.math('MULTIPLY', t.math('SUBTRACT', 1.0, seam), 0.3))
     h = t.math('ADD', t.math('MULTIPLY', seam, 0.004), t.math('MULTIPLY', grain, 0.0008))
     nrm = t.bump(h, 1.0, 1.0)
-    return t.done(t.bsdf(col, rough, 0.0, 0.45, Normal=nrm, **{'Coat Weight': 0.15, 'Coat Roughness': 0.25}))
+    return t.done(t.bsdf(col, rough, 0.0, 0.45, Normal=nrm))
 
 
 def ss_node(t, e0, e1, x):
@@ -481,18 +481,23 @@ def mat_water():
     rng = np.random.default_rng(7)
     wind = math.radians(105.0)
     sx = sy = None
+    # domain warp: bends the straight crests of the directional waves into irregular, breaking lines
+    wn = t.n('ShaderNodeTexNoise', Scale=1.0, Detail=1.0, Roughness=0.5)
+    t.l(t.vmath('MULTIPLY', P, (0.11, 0.05, 0.0)), wn.inputs['Vector'])
+    warp = t.vmath('MULTIPLY', t.vmath('SUBTRACT', wn.outputs['Color'], (0.5, 0.5, 0.5)), (3.2, 3.2, 0.0))
+    PW = t.vmath('ADD', P, warp)
     nw = 12
     for i in range(nw):
         lam = 0.25 * (10.0 / 0.25) ** (i / (nw - 1))
         k = TAU / lam
-        ang = wind + rng.normal(0.0, 0.55)
+        ang = wind + rng.normal(0.0, 0.95)
         omega = math.sqrt(9.81 * k)
         ncyc = max(1, int(round(omega * 10.0 / TAU)))
         wf = TAU * ncyc / NF
         steep = 0.06 if lam < 3.0 else 0.042
         amp = steep / k
         kx, ky = k * math.cos(ang), k * math.sin(ang)
-        d = t.vmath('DOT_PRODUCT', P, (kx, ky, 0.0))
+        d = t.vmath('DOT_PRODUCT', PW, (kx, ky, 0.0))
         arg = t.math('MULTIPLY_ADD', T, -wf, d)
         c = t.math('COSINE', t.math('ADD', arg, float(rng.uniform(0, TAU))))
         # analytic slope of a*sin(k.p - wt): a*k*cos(...) -- no 3x re-evaluation as with a Bump node
@@ -506,7 +511,7 @@ def mat_water():
     off = t.comb(t.math('MULTIPLY', cs, 0.9), t.math('MULTIPLY', sn, 0.9), 0.0)
     pz0 = t.vmath('MULTIPLY', P, (1.0, 1.0, 0.0))
     cap = t.noise(t.vmath('ADD', pz0, off), 2.2, 2.0, 0.5)
-    nrm = t.bump(t.math('MULTIPLY', cap, 0.012), 1.0, 1.0, normal=n0)
+    nrm = t.bump(t.math('MULTIPLY', cap, 0.02), 1.0, 1.0, normal=n0)
     # wind patches: slightly rougher / calmer areas far out
     patch = t.noise(t.vmath('MULTIPLY', P, (0.004, 0.006, 0.0)), 1.0, 3.0)
     rough = t.math('ADD', 0.025, t.math('MULTIPLY', ss_node(t, 0.4, 0.7, patch), 0.05))
@@ -1445,14 +1450,10 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=1)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=128)
+    ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     args = ap.parse_args(argv)
-    PROFILE = 0                                    # TEMP profiling hook: frame >= 1000 selects an ablation
-    if args.start >= 1000:
-        PROFILE = args.start // 1000; args.start %= 1000; args.end = args.start
-    print(f'PROFILE {PROFILE}', flush=True)
     os.makedirs(args.out, exist_ok=True)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -1463,43 +1464,8 @@ def main():
     build_world(scene)
     build_scene(args.preview)
     build_camera(scene)
-    if PROFILE == 1:
-        scene.render.use_motion_blur = False
-    if PROFILE == 2:
-        scene.camera.data.dof.use_dof = False
-    if PROFILE == 3:
-        bpy.data.objects['water'].data.materials[0] = mat_simple('plainwater', (0.004, 0.006, 0.008, 1), 0.05)
-    if PROFILE == 4:
-        for ob in list(bpy.data.objects):
-            if ob.type == 'LIGHT' and ob.name.startswith('lamp'):
-                bpy.data.objects.remove(ob)
-    if PROFILE == 5:
-        for ob in bpy.data.objects:
-            if ob.name.startswith(('tower_', 'midrise', 'lowrise', 'led_bands', 'crown', 'spire')):
-                ob.hide_render = True
-    if PROFILE == 6:
-        for ob in bpy.data.objects:
-            if ob.name.startswith('palm'):
-                ob.hide_render = True
-    if PROFILE == 7:
-        for ob in bpy.data.objects:
-            if ob.name.startswith('dhow_') and ob.type == 'MESH':
-                ob.hide_render = True
-
     import time
     print(f'scene built in {time.time() - T_START:.1f}s', flush=True)
-    _last = ['']
-
-    def _stats(st):     # phase log for profiling on the runner: prints each new Cycles phase with a timestamp
-        msg = str(st).split('|')[-1].strip()
-        import re
-        key = re.sub(r'[0-9]+', '#', msg)
-        if msg.startswith('Sample') and int(re.findall(r'[0-9]+', msg)[0]) % 4:
-            key = _last[0]
-        if key != _last[0]:
-            _last[0] = key
-            print(f'[{time.time() - T_START:7.1f}s] {msg}', flush=True)
-    bpy.app.handlers.render_stats.append(_stats)
     for f in range(args.start, args.end + 1):
         t0 = time.time()
         scene.frame_set(f)
