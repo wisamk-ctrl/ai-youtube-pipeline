@@ -160,10 +160,10 @@ class NT:
         cb = self.n("ShaderNodeCombineXYZ"); self.link(sp.outputs[0], cb.inputs[0]); self.link(c, cb.inputs[1]); self.link(s, cb.inputs[2])
         return cb.outputs[0], sp.outputs[2]
     def noise(self, vec, w, scale, detail=4.0, rough=0.55):
-        x = self.n("ShaderNodeTexNoise", noise_dimensions='4D'); self.link(vec, x.inputs["Vector"]); self.set(x.inputs["W"], w)
+        x = self.n("ShaderNodeTexNoise", noise_dimensions='3D'); self.link(vec, x.inputs["Vector"])
         x.inputs["Scale"].default_value = scale; x.inputs["Detail"].default_value = detail; x.inputs["Roughness"].default_value = rough
         return x
-    def voronoi(self, vec, w, scale, feature='F1', dims='4D'):
+    def voronoi(self, vec, w, scale, feature='F1', dims='3D'):
         x = self.n("ShaderNodeTexVoronoi", voronoi_dimensions=dims, feature=feature); self.link(vec, x.inputs["Vector"])
         if dims == '4D': self.set(x.inputs["W"], w)
         x.inputs["Scale"].default_value = scale
@@ -273,21 +273,23 @@ def mat_fibre():
     return m
 
 def mat_rock():
-    m, t, b = principled("rock", "#6d6656", 0.88)
+    m, t, b = principled("rock", "#8a816d", 0.88)
     v, w = t.periodic(); n = t.noise(v, w, 9.0, 5, 0.62); n2 = t.noise(v, w, 2.0, 3, 0.5)
     geo = t.n("ShaderNodeNewGeometry"); nsp = t.n("ShaderNodeSeparateXYZ"); t.link(geo.outputs["Normal"], nsp.inputs[0])
-    c = t.mixc(t.maprange(n.outputs[0], 0.3, 0.7, 0, 1), lin("#5a544a"), lin("#8a8270"))
+    c = t.mixc(t.maprange(n.outputs[0], 0.3, 0.7, 0, 1), lin("#77705f"), lin("#a39a84"))
     alg = t.math('MULTIPLY', t.maprange(nsp.outputs[2], 0.2, 0.9, 0, 1), t.maprange(n2.outputs[0], 0.45, 0.6, 0, 0.8))
-    c = t.mixc(alg, c, lin("#55502f")); t.link(c, b.inputs["Base Color"])
+    c = t.mixc(alg, c, lin("#6a6340"))
+    dust = t.math('MULTIPLY', t.maprange(nsp.outputs[2], 0.55, 0.95, 0, 0.75), t.maprange(n.outputs[0], 0.3, 0.6, 0.4, 1))
+    c = t.mixc(dust, c, lin("#a39678")); t.link(c, b.inputs["Base Color"])
     t.link(t.bump(n.outputs[0], 0.7, 0.004), b.inputs["Normal"])
     return m
 
 def mat_coral():
-    m, t, b = principled("coral", "#cdc2a8", 0.9)
+    m, t, b = principled("coral", "#a89e88", 0.92)
     v, w = t.periodic(); n = t.noise(v, w, 12.0, 4, 0.6)
     vo = t.voronoi(v, w, 420.0)
     pit = t.maprange(vo.outputs["Distance"], 0.0, 0.3, 0, 1)
-    c = t.mixc(t.maprange(n.outputs[0], 0.35, 0.7, 0, 1), lin("#b8ab8e"), lin("#ddd4c0"))
+    c = t.mixc(t.maprange(n.outputs[0], 0.35, 0.7, 0, 1), lin("#91876f"), lin("#b9b09b"))
     c = t.mixc(t.maprange(n.outputs[0], 0.68, 0.8, 0, 0.7), c, lin("#7a7055"))
     t.link(c, b.inputs["Base Color"])
     t.link(t.bump(t.math('ADD', pit, t.math('MULTIPLY', n.outputs[0], 0.6)), 0.6, 0.0012), b.inputs["Normal"])
@@ -339,8 +341,8 @@ class Acc:
     def add(self, V, F, Nn, UV, mi):
         o = self.nv; self.V.append(V); self.F.append([tuple(int(v) + o for v in f) for f in F]); self.N.append(Nn); self.UV.append(UV)
         self.MI.append(np.full(len(F), mi)); self.nv += len(V)
-    def build(self, name, mats):
-        V = np.concatenate(self.V); Nn = np.concatenate(self.N); UV = np.concatenate(self.UV)
+    def build(self, name, mats, custom_normals=True):
+        V = np.concatenate(self.V); Nn = np.concatenate(self.N) if custom_normals else None; UV = np.concatenate(self.UV)
         F = [f for arr in self.F for f in arr]
         return mesh_obj(name, V, F, mats, np.concatenate(self.MI), Nn, UV)
 
@@ -493,22 +495,22 @@ def build_rubble():
         k_ = rg.normal(0, 1, (5, 3)) * 2.2; a_ = rg.uniform(0.06, 0.16, 5); p_ = rg.uniform(0, 6.28, 5)
         disp = 1 + (a_[None] * np.sin(Vb @ k_.T + p_[None])).sum(1)
         V0 = Vb * disp[:, None]
-        put(V0, Fb, np.array([s * rg.uniform(0.9, 1.4), s * rg.uniform(0.8, 1.2), s * rg.uniform(0.45, 0.7)]), x, y,
-            s * 0.22, rotm(rg.uniform(0, 6.28), rg.normal(0, 0.15), rg.normal(0, 0.15)), 0)
+        put(V0, Fb, np.array([s * rg.uniform(0.9, 1.4), s * rg.uniform(0.8, 1.2), s * rg.uniform(0.65, 0.95)]), x, y,
+            s * 0.18, rotm(rg.uniform(0, 6.28), rg.normal(0, 0.15), rg.normal(0, 0.15)), 0)
     Vg, Fg = ICO1
     for k in range(380):                                       # gravel and shell grit
         x, y = pos(); s = 0.004 + 0.009 * rg.random() ** 2
         disp = 1 + 0.15 * np.sin(Vg @ rg.normal(0, 2.5, 3) + rg.uniform(0, 6))
         put(Vg * disp[:, None], Fg, np.array([s, s * rg.uniform(0.7, 1.1), s * 0.55]), x, y, s * 0.2,
             rotm(rg.uniform(0, 6.28), 0, 0), int(rg.random() < 0.6))
-    for k in range(130):                                       # branching coral rubble sticks
-        x, y = pos(); L = 0.04 + 0.13 * rg.random() ** 1.5; r = 0.0045 + 0.007 * rg.random()
+    for k in range(100):                                       # branching coral rubble sticks
+        x, y = pos(); L = 0.03 + 0.09 * rg.random() ** 1.7; r = 0.0045 + 0.007 * rg.random()
         yaw = rg.uniform(0, 6.28); z0 = seabed_h(np.array([x]), np.array([y]))[0] + r * 0.45
         def stick(p0, d, L, r):
             n = max(4, int(L / 0.008)); t = np.linspace(0, 1, n)
             bend = np.cross(d, [0, 0, 1.0]); bend /= np.linalg.norm(bend) + 1e-9
             pts = p0[None] + t[:, None] * L * d[None] + (np.sin(t * 3.1) * rg.normal(0, 0.15) * L)[:, None] * bend[None]
-            rr = r * (1 - 0.35 * t) * (1 + 0.12 * np.sin(t * 23 + rg.uniform(0, 6)))
+            rr = r * (1 - 0.35 * t) * (1 + 0.22 * np.sin(t * 31 + rg.uniform(0, 6)) * np.sin(t * 13 + rg.uniform(0, 6)))
             nseg = 7; a = 2 * np.pi * np.arange(nseg) / nseg
             N1 = bend; N2 = np.cross(d, N1)
             dirs = np.cos(a)[:, None] * N1[None] + np.sin(a)[:, None] * N2[None]
@@ -527,7 +529,7 @@ def build_rubble():
             m_ = pts[len(pts) // 2]; yaw2 = yaw + rg.choice([-1, 1]) * rg.uniform(0.4, 0.8)
             d2 = np.array([math.cos(yaw2), math.sin(yaw2), rg.uniform(0.0, 0.25)]); d2 /= np.linalg.norm(d2)
             stick(m_, d2, L * rg.uniform(0.35, 0.6), r * 0.75)
-    return acc.build("rubble", [M_ROCK, M_CORAL])
+    return acc.build("rubble", [M_ROCK, M_CORAL], False)
 
 # ============================================================ marine snow and fish
 def build_snow():
@@ -540,7 +542,7 @@ def build_snow():
     for i in range(n):
         s = Sz[i] * rg.uniform(0.6, 1.4, 3); V = V0 * s + [X[i], Y[i], Z[i]]
         acc.add(V, F0, V0, np.zeros((6, 2)), 0)
-    return acc.build("snow", [M_SNOW])
+    return acc.build("snow", [M_SNOW], False)
 
 def build_fish():
     L = 0.20; ns, nr = 22, 10
@@ -602,7 +604,7 @@ def layer(sign, off, scale):
     t.link(wv.outputs[0], vo.inputs["Vector"])
     return t.maprange(vo.outputs["Distance"], 0.0, 0.06, 1.0, 0.0)
 l1 = layer(1.0, 0.0, 2.6); l2 = layer(-1.0, 3.7, 3.4)
-tr = t.math('ADD', 0.50, t.math('MULTIPLY', t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 0.50), clamp=True)
+tr = t.math('ADD', 0.36, t.math('MULTIPLY', t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 0.64), clamp=True)
 mx = t.n("ShaderNodeMixShader"); dif = t.n("ShaderNodeBsdfDiffuse"); dif.inputs["Color"].default_value = (0, 0, 0, 1)
 tsp = t.n("ShaderNodeBsdfTransparent")
 t.link(tr, mx.inputs[0]); t.link(dif.outputs[0], mx.inputs[1]); t.link(tsp.outputs[0], mx.inputs[2])
@@ -642,10 +644,10 @@ drv(cam.dof, "focus_distance", "2.35 + 1.05 * cos(2 * pi * %s)" % T_)
 # ============================================================ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
-cy.transparent_max_bounces = 8; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
@@ -713,11 +715,10 @@ try:
     cb = N_.new("CompositorNodeColorBalance"); cols = [x for x in cb.inputs if x.type == "RGBA"]
     cols[0].default_value = (0.99, 0.985, 1.02, 1); cols[2].default_value = (1.02, 1.0, 0.98, 1)
     cb.inputs["Factor"].default_value = 1.0; L_.new(ld.outputs[0], cb.inputs["Image"])
-    em = N_.new("CompositorNodeEllipseMask"); em.inputs["Size"].default_value = (1.2, 1.15)
-    bl = N_.new("CompositorNodeBlur"); bl.inputs["Size"].default_value = (int(W * 0.14), int(W * 0.14))
-    L_.new(em.outputs[0], bl.inputs["Image"])
-    mp = N_.new("ShaderNodeMapRange"); mp.inputs["To Min"].default_value = 0.68; mp.inputs["To Max"].default_value = 1.0
-    L_.new(bl.outputs[0], mp.inputs["Value"])
+    r2 = cm('ADD', cm('POWER', cm('MULTIPLY', cm('SUBTRACT', u, 0.5), 1.0), 2.0), cm('POWER', cm('MULTIPLY', cm('SUBTRACT', v, 0.5), 0.75), 2.0))
+    vig = cm('SUBTRACT', 1.0, cm('MULTIPLY', cm('POWER', r2, 1.3), 1.15), clamp=True)
+    mp = N_.new("ShaderNodeMapRange"); mp.inputs["From Min"].default_value = 0.0; mp.inputs["To Min"].default_value = 0.70
+    L_.new(vig, mp.inputs["Value"])
     mxn = N_.new("ShaderNodeMix"); mxn.data_type = "RGBA"; mxn.blend_type = "MULTIPLY"; mxn.inputs["Factor"].default_value = 1.0
     L_.new(cb.outputs[0], mxn.inputs[6]); L_.new(mp.outputs[0], mxn.inputs[7])
     go = N_.new("NodeGroupOutput"); L_.new(mxn.outputs[2], go.inputs[0])
