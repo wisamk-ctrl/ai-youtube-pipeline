@@ -98,10 +98,15 @@ def make_textures():
             rgh[pad] = 0.2 + 0.06 * rng.random()
             hgt[pad] = 0.82
             # tiny capacitor island: steel-ish specks
-            capi = keep & ((np.floor(gx * 1.7) + np.floor(gy * 0.9)) % 3 == 0) & (fx < 0.6) & (fy < 0.35)
-            col[capi] = [0.35, 0.33, 0.30]
-            met[capi] = 0.8
-            rgh[capi] = 0.3
+            # gold-plated lid over the die area (the thing that glints)
+            lid = (np.abs(xx - cx) < s * 0.58) & (np.abs(yy - cy) < s * 0.58)
+            brush = 0.04 * np.sin(yy * 0.9 + rng.random() * 6.0)
+            col[lid] = GOLD[:3]
+            met[lid] = 1.0
+            rgh[lid] = (0.16 + brush)[lid]
+            hgt[lid] = 0.95
+            edge_l = lid & ~((np.abs(xx - cx) < s * 0.55) & (np.abs(yy - cy) < s * 0.55))
+            col[edge_l] = np.array(GOLD[:3]) * 0.55
             # gold frame ring
             ring = pkg & ~((np.abs(xx - cx) < s * 0.95) & (np.abs(yy - cy) < s * 0.95))
             col[ring] = GOLD[:3]
@@ -842,6 +847,16 @@ def building(M):
     box("leveller", (1.2, doorA[1] - doorA[0] - 0.35, 0.03), (WALL_X - 0.3, (doorA[0] + doorA[1]) / 2, 0.015), M["steel"], bevel=0.003)
     # side wall (far, +y) with columns and a magenta wall-wash accent high up
     box("side_wall", (40, 0.3, H), (0, 8.2, H / 2), M["wall"], bevel=0.0)
+    # insulated-panel seams, a dado band, conduits and electrical boxes so the wall is not a flat slab
+    for x in np.arange(-14.0, WALL_X, 1.2):
+        box("sw_seam", (0.012, 0.02, H), (x, 8.045, H / 2), M["black"], bevel=0.0)
+    box("sw_dado", (WALL_X + 14, 0.03, 0.12), ((WALL_X - 14) / 2, 8.03, 1.25), M["mid_paint"], bevel=0.004)
+    for zc, r in ((3.6, 0.03), (3.75, 0.022), (3.86, 0.022)):
+        cyl("sw_conduit", r, WALL_X + 14, ((WALL_X - 14) / 2, 8.0, zc), M["steel"], axis="X", verts=12)
+    for i, x in enumerate((-5.6, -3.4, -0.6, 2.2)):
+        box("sw_panel", (0.6, 0.22, 0.8 + 0.2 * (i % 2)), (x, 7.93, 1.95), M["light_paint"], bevel=0.015)
+        box("sw_panel_led", (0.03, 0.01, 0.03), (x + 0.2, 7.815, 2.25), M["led_cyan"] if i % 2 else M["led_amber"], bevel=0.0)
+        cyl("sw_drop", 0.018, 3.6 - 2.35, (x, 7.96, 2.35 + (3.6 - 2.35) / 2), M["steel"], verts=10)
     box("side_led", (10, 0.04, 0.05), (WALL_X - 5.5, 8.03, 5.2), M["led_magenta"], bevel=0.0)
     for x in (-6.0, -1.0, 4.0):
         for y in (7.7,):
@@ -883,8 +898,17 @@ def building(M):
     for i, x in enumerate((-4.5, -2.9, 3.6, 5.2)):
         y = 6.6
         box("pal", (1.2, 1.0, 0.14), (x, y, 0.07), M["wood"], bevel=0.005)
-        h = 1.1 + 0.35 * (i % 2)
-        box("pal_load", (1.16, 0.96, h), (x, y, 0.14 + h / 2), M["cardboard"], bevel=0.03, seg=2)
+        layers = 3 + (i % 2)
+        for lz in range(layers):
+            for cx_ in (-0.29, 0.29):
+                for cy_ in (-0.24, 0.24):
+                    jx = 0.012 * math.sin(i * 7 + lz * 3 + cx_ * 11)
+                    jy = 0.012 * math.cos(i * 5 + lz * 2 + cy_ * 13)
+                    box("carton", (0.56, 0.46, 0.33), (x + cx_ + jx, y + cy_ + jy, 0.14 + 0.165 + lz * 0.335),
+                        M["cardboard"], bevel=0.012, seg=2)
+            # strapping bands
+        for cx_ in (-0.3, 0.3):
+            box("strap", (0.025, 0.985, 0.006), (x + cx_, y, 0.14 + layers * 0.335 + 0.002), M["black"], bevel=0.0)
     # bollards on the near walkway
     for x in (5.4,):
         cyl("bollard", 0.07, 1.0, (x, -1.6, 0.5), M["guard"], verts=20)
