@@ -1,0 +1,12 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/agent-robot-cell/scene.py:50: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/agent-robot-cell/scene.py:625: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; N, L = wd.node_tree.nodes, wd.node_tree.links
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/agent-robot-cell/scene.py:635: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mv = bpy.data.materials.new("haze"); mv.use_nodes = True; nv = mv.node_tree.nodes; nv.remove(nv["Principled BSDF"])
+00:00.631  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/agent-robot-cell/scene.py:749: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  sc.compositing_node_group = ng; Nn, Lk = ng.nodes, ng.links
+00:00.827  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:30.017  render           | Saved: 'out/frame_0150.png'
+FRAME 150  149.3 s  2560x1440 samples=16
