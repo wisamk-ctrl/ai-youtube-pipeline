@@ -180,7 +180,9 @@ def terrain_h(x, y):
     du = 90.0 + 190.0 * fbm(x / 800.0, y / 800.0, 2, 83)
     esc = escarp_profile(d, Hh, du)
     cz = smoothstep(-80.0, 20.0, d) * smoothstep(du + 60.0, 0.0, d)
-    esc = esc - 30.0 * ridged(x / 60.0, y / 260.0, 3, 91) ** 2 * cz
+    gw = 40.0 * (fbm(x / 300.0, y / 300.0, 2, 93) - 0.5)
+    gm = smoothstep(0.35, 0.75, fbm(x / 450.0, y / 450.0, 2, 95))
+    esc = esc - 26.0 * ridged((x + gw) / 75.0, y / 220.0, 3, 91) ** 2.5 * cz * (0.3 + 0.7 * gm)
     wadi = smoothstep(0.80, 0.96, ridged(x / 650.0, y / 900.0, 3, 37)) * smoothstep(-40.0, 120.0, d)
     esc = esc * (1.0 - 0.55 * wadi)
     for bx, by, br in BUTTES:
@@ -501,6 +503,15 @@ def mat_terrain():
     pad = t.n('ShaderNodeAttribute', _attribute_type='GEOMETRY', _attribute_name='pad').outputs['Fac']
     padc = t.mix(n2, lin(196, 150, 110), lin(176, 128, 92))
     padc = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 1.2, True), padc, lin(160, 112, 80))
+    trk = 0
+    for rot in (0.0, 90.0, 34.0):
+        mpt = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mpt.inputs['Vector'])
+        mpt.inputs['Rotation'].default_value = (0, 0, math.radians(rot))
+        mpt.inputs['Scale'].default_value = (0.012, 1.0, 1.0)
+        tn = t.noise(mpt.outputs[0], 0.35, 3, 0.5)
+        tm_ = t.smooth(0.62, 0.78, tn)
+        trk = tm_ if trk == 0 else t.math('MAXIMUM', trk, tm_)
+    padc = t.mix(t.math('MULTIPLY', trk, 0.45), padc, lin(150, 104, 74))
     col = t.mix(t.smooth(0.55, 0.95, pad), col, padc)
     # bump: wind ripples on sand (faded with distance), strata ledges on rock, tracks on pad
     cam = t.n('ShaderNodeCameraData')
@@ -666,32 +677,33 @@ def mat_palm_frond():
 
 
 def mat_dust_plume():
-    """Dust raised by a truck: plume shape in the truck's local space, density detail in world space (so the dust
-    hangs in the air where it was raised while the truck drives on)."""
+    """Dust raised by a truck, as a soft translucent shell (a volume per truck cost ~4 s of octree build each).
+    Opacity: plume shape along the truck's local axis x facing ratio (thick in the middle, soft at the
+    silhouette) x world-anchored lumps, so the dust hangs where it was raised while the truck drives on."""
     t = NT('dust_plume')
     tc = t.n('ShaderNodeTexCoord')
     lx, ly, lz = t.xyz(tc.outputs['Object'])
-    u = t.math('SUBTRACT', 0.0, lx)                              # metres behind the truck origin
+    u = t.math('SUBTRACT', 0.0, lx)
     ub = t.math('MAXIMUM', t.math('SUBTRACT', u, 3.0), 0.0)
-    w = t.math('ADD', 1.4, t.math('MULTIPLY', ub, 0.28))
-    hh = t.math('ADD', 0.9, t.math('MULTIPLY', ub, 0.20))
-    fy = t.math('EXPONENT', t.math('MULTIPLY', -1.0, t.math('POWER', t.math('DIVIDE', ly, w), 2.0)))
-    fz = t.math('EXPONENT', t.math('MULTIPLY', -1.0, t.math('DIVIDE', lz, hh)))
-    fu = t.math('MULTIPLY', t.math('EXPONENT', t.math('DIVIDE', ub, -20.0)), t.smooth(2.0, 5.0, u))
-    shape = t.math('MULTIPLY', t.math('MULTIPLY', fy, fz), fu)
-    shape = t.math('DIVIDE', shape, t.math('SQRT', t.math('MULTIPLY', w, 0.7)))
+    fu = t.math('MULTIPLY', t.math('EXPONENT', t.math('DIVIDE', ub, -22.0)), t.smooth(3.0, 9.0, u))
+    geo = t.n('ShaderNodeNewGeometry')
+    dp = t.n('ShaderNodeVectorMath', _operation='DOT_PRODUCT')
+    t.l(geo.outputs['Incoming'], dp.inputs[0]); t.l(geo.outputs['Normal'], dp.inputs[1])
+    fac = t.math('POWER', t.math('ABSOLUTE', dp.outputs['Value']), 1.8)
     wp = t.pos()
-    n1 = t.noise(wp, 0.09, 5, 0.6)
-    n2 = t.noise(wp, 0.35, 3, 0.55)
-    det = t.math('MULTIPLY', t.smooth(0.30, 0.75, n1), t.math('ADD', 0.6, t.math('MULTIPLY', n2, 0.8)))
-    dens = t.math('MULTIPLY', t.math('MULTIPLY', shape, det), 0.55)
-    vol = t.n('ShaderNodeVolumePrincipled')
-    vol.inputs['Color'].default_value = lin(222, 180, 140)
-    vol.inputs['Anisotropy'].default_value = 0.35
-    vol.inputs['Absorption Color'].default_value = lin(200, 150, 110)
-    t.l(dens, vol.inputs['Density'])
-    t.l(vol.outputs[0], t.out.inputs['Volume'])
-    return t.m
+    n1 = t.noise(wp, 0.08, 5, 0.6)
+    n2 = t.noise(wp, 0.4, 3, 0.55)
+    det = t.math('MULTIPLY', t.smooth(0.28, 0.72, n1), t.math('ADD', 0.55, t.math('MULTIPLY', n2, 0.7)))
+    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 0.85), 0.9)
+    col = t.mix(n2, lin(214, 168, 128), lin(230, 196, 160))
+    dif = t.n('ShaderNodeBsdfDiffuse'); t.l(col, dif.inputs['Color'])
+    trl = t.n('ShaderNodeBsdfTranslucent'); t.l(col, trl.inputs['Color'])
+    m1 = t.n('ShaderNodeMixShader'); m1.inputs[0].default_value = 0.45
+    t.l(dif.outputs[0], m1.inputs[1]); t.l(trl.outputs[0], m1.inputs[2])
+    tr = t.n('ShaderNodeBsdfTransparent')
+    m2 = t.n('ShaderNodeMixShader')
+    t.l(alpha, m2.inputs[0]); t.l(tr.outputs[0], m2.inputs[1]); t.l(m1.outputs[0], m2.inputs[2])
+    return t.done(m2)
 
 
 def materials():
@@ -718,7 +730,13 @@ def materials():
     M['win_azure'] = mat_cabin_window('win_azure', AZURE, 2.4)
     M['beacon'] = mat_emit('beacon', AMBER, 6.0)
     M['silo'] = mat_paint('silo', lin(196, 198, 196), dust=0.5)
-    M['fence'] = mat_simple('fence', lin(196, 186, 168), 0.7, noise_amt=0.15, nscale=0.5, dust=0.4)
+    t = NT('fence_mesh')
+    fb = t.bsdf((0.42, 0.43, 0.44, 1), 0.4, 1.0)
+    ftr = t.n('ShaderNodeBsdfTransparent')
+    fms = t.n('ShaderNodeMixShader'); fms.inputs[0].default_value = 0.75
+    t.l(fb.outputs[0], fms.inputs[1]); t.l(ftr.outputs[0], fms.inputs[2])
+    M['fence'] = t.done(fms)
+    M['louvre'] = mat_simple('louvre', lin(74, 76, 80), 0.45, 0.6, noise_amt=0.1, nscale=2.0, dust=0.3)
     M['adobe1'] = mat_adobe('adobe1', lin(178, 128, 88))
     M['adobe2'] = mat_adobe('adobe2', lin(196, 152, 108))
     M['palm_trunk'] = mat_simple('palm_trunk', lin(104, 86, 66), 0.9, nscale=3.0, bump=0.5)
@@ -726,6 +744,10 @@ def materials():
     M['dust'] = mat_dust_plume()
     M['pickup'] = mat_paint('pickup', lin(232, 232, 230), dust=0.4, rough=0.25)
     M['wood_door'] = mat_simple('wood_door', lin(92, 62, 40), 0.8)
+    M['ct_rust'] = mat_paint('ct_rust', lin(120, 66, 46), dust=0.5, rough=0.6)
+    M['ct_blue'] = mat_paint('ct_blue', lin(58, 76, 98), dust=0.5, rough=0.6)
+    M['ct_white'] = mat_paint('ct_white', lin(210, 208, 200), dust=0.5, rough=0.6)
+    M['ct_sand'] = mat_paint('ct_sand', lin(176, 150, 112), dust=0.5, rough=0.6)
     return M
 
 
@@ -882,7 +904,23 @@ def build_hall(M):
                 S.box((bx, by + m * 0.7, 0.35 + lyr * 0.65), (12.0, 0.5, 0.6), mi=0)
             S.box((bx - 4, by + 1.8, 0.05 + lyr * 0.65), (0.25, 4.6, 0.2), mi=3)
             S.box((bx + 4, by + 1.8, 0.05 + lyr * 0.65), (0.25, 4.6, 0.2), mi=3)
-    sm = S.build('hall_steel', [M['steel'], M['galv'], M['dark'], M['timber']])
+    # facade articulation on the clad section: column pilasters, a louvre band, parapet, rooftop plant
+    for y, out in ((y0, -1), (y1, 1)):
+        for x in XS:
+            if x > -80:
+                continue
+            S.box((x, y + out * 0.55, Z0 + 10.6), (0.9, 0.5, 20.6), mi=4)
+        S.box(((x0 - 80) / 2, y + out * 0.47, Z0 + 15.5), (-80 - x0, 0.3, 2.2), mi=4)
+        S.box(((x0 - 80) / 2, y + out * 0.5, Z0 + 21.6), (-80 - x0, 0.5, 1.3), mi=4)
+    S.box((x0 - 0.5, 0, Z0 + 15.5), (0.3, y1 - y0, 2.2), mi=4)
+    for xa in np.arange(x0 + 8, -88.0, 16.0):
+        for yy in (-30.0, -10.0, 10.0, 30.0):
+            if rng.random() < 0.25:
+                continue
+            S.cyl((xa, yy, zt + 3.0), 1.1, 1.4, 12, mi=1)
+            S.cyl((xa, yy, zt + 4.4), 1.3, 0.25, 12, mi=4)
+        S.box((xa + 6, 0, zt + 4.0), (4.0, 9.0, 2.0), mi=1)
+    sm = S.build('hall_steel', [M['steel'], M['galv'], M['dark'], M['timber'], M['louvre']])
     cm = C.build('hall_cladding', [M['clad']])
     dm = D.build('hall_deck', [M['deck']])
     km = K.build('hall_concrete', [M['concrete']])
@@ -1006,6 +1044,7 @@ def build_crane(M, name, base, mast_h, jib_len, cjib_len, slew0, amp, phase, tro
 
 
 CHILLER_ME = None
+TRUCK_ME = None
 
 
 def chiller_mesh(M):
@@ -1121,6 +1160,29 @@ def build_site(M):
             for sy in (-1.7, 1.6):
                 pk.box((x + sx, y + sy, 0.38), (0.3, 0.76, 0.76), mi=2)
     pk.build('pickups', [M['pickup'], M['glass'], M['tyre']])
+    # shipping containers (muted real-world liveries), stacked up to two high
+    ct = MB()
+    for i in range(22):
+        row = i // 8
+        x = -150.0 + (i % 8) * 6.6 + rng.uniform(-0.3, 0.3)
+        y = -142.0 - row * 13.0
+        lv = 1 if (i % 5 == 1 and row == 0) else 0
+        ct.box((x, y, 1.3), (2.44, 12.19, 2.59), mi=int(rng.integers(0, 4)))
+        if lv:
+            ct.box((x, y, 3.9), (2.44, 12.19, 2.59), mi=int(rng.integers(0, 4)))
+    cto = ct.build('containers', [M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand']])
+    add_bevel(cto, 0.05)
+    # spoil heaps and sand stockpiles from the foundation dig
+    hp = MB()
+    for (hx, hy, hr, hh) in ((215.0, 120.0, 14.0, 6.0), (240.0, 150.0, 10.0, 4.5), (190.0, 160.0, 12.0, 5.0),
+                             (-250.0, 60.0, 11.0, 4.0), (60.0, 150.0, 16.0, 6.5), (-40.0, 160.0, 9.0, 3.5)):
+        hp.cyl((hx, hy, 0.0), hr, hh, 16, mi=0, r2=hr * 0.28)
+    hpo = hp.build('heaps', [M['load']], smooth=True)
+    sub = hpo.modifiers.new('sub', 'SUBSURF'); sub.levels = 2; sub.render_levels = 2
+    # parked tippers and a mixer line-up near the batching plant
+    for i, (x, y, r) in enumerate(((-170.0, 105.0, 0.2), (-170.0, 92.0, 0.15), (-160.0, 80.0, 0.3), (210.0, -95.0, 1.7),
+                                   (222.0, -96.0, 1.6), (234.0, -94.0, 1.65))):
+        instance(TRUCK_ME, f'parked_{i}', (x, y, 0.08), r)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1226,9 +1288,27 @@ def truck_mesh(M):
 
 
 def plume_mesh():
-    v = [(-75, -22, 0), (2, -22, 0), (2, 22, 0), (-75, 22, 0), (-75, -22, 22), (2, -22, 22), (2, 22, 22), (-75, 22, 22)]
+    """Widening, slightly rising tube of dust behind the truck (local -X), resting on the ground."""
+    rings = []
+    us = np.concatenate([np.linspace(2.5, 10, 5), np.linspace(12, 72, 16)])
+    n = 14
+    for u in us:
+        ub = max(u - 3.0, 0.0)
+        ry = 1.3 + 0.26 * ub; rz = 0.9 + 0.17 * ub
+        cz = rz * 0.55
+        a = np.linspace(0, TAU, n, endpoint=False)
+        rings.append(np.stack([np.full(n, -u), ry * np.cos(a), cz + rz * np.sin(a)], 1))
+    V = np.vstack(rings)
+    F = []
+    for i in range(len(us) - 1):
+        for j in range(n):
+            F.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
+    F.append(tuple(range(n - 1, -1, -1)))
+    k = (len(us) - 1) * n
+    F.append(tuple(range(k, k + n)))
     me = bpy.data.meshes.new('plume')
-    me.from_pydata(v, [], MB.BOXF)
+    me.from_pydata([tuple(v) for v in V], [], F)
+    me.shade_smooth()
     return me
 
 
@@ -1236,7 +1316,7 @@ def build_trucks(M, P, L):
     spacing_target = 95.0
     N = int(round(L / spacing_target))
     sp = L / N
-    tm = truck_mesh(M)
+    tm = TRUCK_ME
     pm = plume_mesh(); pm.materials.append(M['dust'])
     seg = np.linalg.norm(np.diff(np.vstack([P, P[:1]]), axis=0), axis=1)
     s_cum = np.concatenate([[0], np.cumsum(seg)])
@@ -1252,6 +1332,7 @@ def build_trucks(M, P, L):
         link(tr)
         pl = bpy.data.objects.new(f'plume_{k:02d}', pm)
         pl.parent = tr
+        pl.visible_shadow = False
         link(pl)
         fr = np.arange(-1, NF + 3)
         s = k * sp + (fr - 1) / NF * sp
@@ -1567,7 +1648,7 @@ def post(path, frame):
 
 # ----------------------------------------------------------------------------------------------------------------
 def main():
-    global CHILLER_ME
+    global CHILLER_ME, TRUCK_ME
     argv = sys.argv[1:]
     if '--' in argv:
         argv = argv[argv.index('--') + 1:]
@@ -1594,6 +1675,7 @@ def main():
     M = materials()
     M['led_cyan'] = mat_emit('led_cyan', CYAN, 12.0)
     CHILLER_ME = chiller_mesh(M)
+    TRUCK_ME = truck_mesh(M)
     build_world(scene)
     build_terrain(M, args.preview)
     build_hall(M)
