@@ -433,7 +433,7 @@ def time_value(t):
 def grime(t, base, amt=0.35, scale=0.25, streak=True):
     """darkening dirt + vertical run-off streaks in world space"""
     p = t.pos()
-    n1 = t.noise(p, scale, 3.0, 0.6)
+    n1 = t.noise(p, scale, 2.0, 0.6)
     g = t.ss(n1, 0.42, 0.75)
     rnd = t.n('ShaderNodeObjectInfo').outputs['Random']          # every object weathers differently
     g = t.math('MULTIPLY', g, t.math('ADD', 0.5, rnd))
@@ -441,7 +441,7 @@ def grime(t, base, amt=0.35, scale=0.25, streak=True):
     if streak:
         px, py, pz = t.xyz(p)
         sp = t.vec(t.math('MULTIPLY', px, 3.0), t.math('MULTIPLY', py, 3.0), t.math('MULTIPLY', pz, 0.12))
-        s = t.ss(t.noise(sp, 1.0, 2.0, 0.5), 0.5, 0.72)
+        s = t.ss(t.noise(sp, 1.0, 1.0, 0.5), 0.5, 0.72)
         col = t.mix(t.math('MULTIPLY', s, amt * 0.6), col, (0.18, 0.12, 0.08, 1), 'MULTIPLY')
     return col, n1
 
@@ -494,7 +494,7 @@ def mat_container():
     # dust on roofs
     nz = t.xyz(t.geo('Normal'))[2]
     top = t.ss(nz, 0.5, 0.9)
-    dust_n = t.noise(t.pos(), 0.9, 4.0, 0.6)
+    dust_n = t.noise(t.pos(), 0.9, 1.0, 0.6)
     base = t.mix(t.math('MULTIPLY', top, t.mixf(dust_n, 0.25, 0.65)), base, lin(170, 158, 140))
     c, n1 = grime(t, base, 0.35, 0.6)
     r = t.math('ADD', 0.48, t.math('MULTIPLY', n1, 0.3))
@@ -515,8 +515,8 @@ def mat_ground():
     block = t.math('MULTIPLY', t.math('MULTIPLY', inblk_x, inx), iny)
     asphalt = t.math('MULTIPLY', t.math('SUBTRACT', 1.0, apron), t.math('SUBTRACT', 1.0, block))
     # base colours with large-scale variation
-    big = t.noise(p, 0.012, 3.0, 0.5)
-    mid = t.noise(p, 0.15, 5.0, 0.6)
+    big = t.noise(p, 0.012, 1.0, 0.5)
+    mid = t.noise(p, 0.15, 2.0, 0.6)
     conc = t.mix(big, lin(150, 145, 136), lin(176, 170, 160))
     conc = t.mix(t.math('MULTIPLY', t.ss(mid, 0.45, 0.7), 0.35), conc, lin(120, 114, 104))
     asph = t.mix(big, lin(62, 61, 60), lin(84, 82, 80))
@@ -541,14 +541,14 @@ def mat_ground():
     lanes = t.math('MAXIMUM', t.math('MAXIMUM', hline(36.2), hline(44.0)), t.math('MAXIMUM', hline(52.0), hline(60.0, 0.1, False)))
     lanes = t.math('MAXIMUM', lanes, hline(BACK_LANE - 6.0))
     lanes = t.math('MAXIMUM', lanes, hline(BACK_LANE + 6.0))
-    wear = t.ss(t.noise(t.vec(t.math('MULTIPLY', px, 0.3), py, pz), 0.5, 4.0, 0.6), 0.35, 0.65)
+    wear = t.ss(t.noise(t.vec(t.math('MULTIPLY', px, 0.3), py, pz), 0.5, 1.0, 0.6), 0.35, 0.65)
     paint = t.math('MULTIPLY', t.math('MAXIMUM', slot, lanes), t.math('MULTIPLY', wear, 0.55))
     col = t.mix(paint, col, lin(208, 204, 192))
     # yellow safety line at the quay edge
     ql = t.math('SUBTRACT', 1.0, t.ss(t.math('ABSOLUTE', t.math('SUBTRACT', py, 1.4)), 0.12, 0.18))
     col = t.mix(t.math('MULTIPLY', ql, 0.7), col, lin(190, 150, 50))
     # tyre polish along driving lanes (darker, slightly glossier)
-    tyre = t.math('MULTIPLY', asphalt, t.ss(t.noise(t.vec(px, t.math('MULTIPLY', py, 0.05), pz), 0.6, 3.0, 0.5), 0.5, 0.75))
+    tyre = t.math('MULTIPLY', asphalt, t.ss(t.noise(t.vec(px, t.math('MULTIPLY', py, 0.05), pz), 0.6, 1.0, 0.5), 0.5, 0.75))
     col = t.mix(t.math('MULTIPLY', tyre, 0.35), col, (0.25, 0.25, 0.25, 1), 'MULTIPLY')
     rough = t.math('SUBTRACT', 0.85, t.math('MULTIPLY', tyre, 0.25))
     b = t.bsdf(col, rough, 0.0, 0.4)
@@ -576,8 +576,8 @@ def mat_water():
     o2 = t.vec(t.math('MULTIPLY', sw, -2.5), t.math('MULTIPLY', cw, 2.5), 0.0)
     q1 = t.vmath('ADD', t.vec(t.math('MULTIPLY', px, 0.35), py, 0.0), o1)
     q2 = t.vmath('ADD', t.vec(px, t.math('MULTIPLY', py, 0.6), 0.0), o2)
-    h = t.math('ADD', t.noise(q1, 0.09, 2.0, 0.5),
-               t.math('MULTIPLY', t.noise(q2, 0.45, 1.0, 0.55), 0.45))
+    h = t.math('ADD', t.noise(q1, 0.09, 1.0, 0.5),
+               t.math('MULTIPLY', t.noise(q2, 0.45, 0.0, 0.55), 0.45))
     cam = t.n('ShaderNodeCameraData')
     dist = cam.outputs['View Distance']
     k = t.math('SUBTRACT', 1.0, t.ss(dist, 600.0, 3500.0))
@@ -1342,12 +1342,12 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.08
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-    c.denoising_prefilter = 'FAST'
+    c.denoising_prefilter = 'ACCURATE'
     c.seed = 7
     c.use_animated_seed = True
     c.max_bounces = 1; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 0
@@ -1433,7 +1433,7 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=1)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=6)
+    ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     args = ap.parse_args(argv)
