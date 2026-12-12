@@ -398,7 +398,21 @@ def mat_sand():
     nrm = t.bump(h, 0.22, 1.0)
     pad = t.n('ShaderNodeAttribute', _attribute_type='GEOMETRY', _attribute_name='pad').outputs['Fac']
     padn = t.math('MULTIPLY', pad, t.math('ADD', 0.55, t.math('MULTIPLY', n3, 0.6)), True)
-    compact = t.mix(n2, lin(186, 158, 124), lin(170, 140, 106))
+    compact = t.mix(n2, lin(186, 158, 124), lin(166, 136, 104))
+    # vehicle tracks and grader marks on the compacted ground (thin streaks along X and Y) + damp/oil patches
+    sp = t.n('ShaderNodeSeparateXYZ'); t.l(p, sp.inputs[0])
+    trk = None
+    for axis, sc in ((0, 0.37), (1, 0.29)):
+        wv = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='X' if axis == 1 else 'Y',
+                 Scale=sc * 0.01, Distortion=2.5, **{'Detail': 2.0, 'Detail Scale': 0.6})
+        t.l(p, wv.inputs['Vector'])
+        band = t.math('GREATER_THAN', wv.outputs['Fac'], 0.93)
+        msk = t.math('GREATER_THAN', t.noise(p, 0.006, 2, 0.5), 0.5)
+        tr = t.math('MULTIPLY', band, msk)
+        trk = tr if trk is None else t.math('MAXIMUM', trk, tr)
+    compact = t.mix(t.math('MULTIPLY', trk, 0.55), compact, lin(140, 114, 88))
+    patch = t.math('MULTIPLY', t.math('SUBTRACT', t.noise(p, 0.012, 3, 0.6), 0.58), 2.5, True)
+    compact = t.mix(t.math('MULTIPLY', patch, 0.7), compact, lin(150, 124, 98))
     base = t.mix(padn, base, compact)
     nrm = t.bump(t.math('MULTIPLY', h, t.math('SUBTRACT', 1.0, t.math('MULTIPLY', pad, 0.8))), 0.22, 1.0)
     b = t.bsdf(base, 0.93, spec=0.35, Normal=nrm)
@@ -433,7 +447,7 @@ def mat_wall():
     cell = t.n('ShaderNodeCombineXYZ')
     t.l(t.math('FLOOR', hor), cell.inputs[0]); t.l(t.math('FLOOR', t.math('DIVIDE', sep.outputs[2], 3.5)), cell.inputs[1])
     wn = t.n('ShaderNodeTexWhiteNoise', _noise_dimensions='3D'); t.l(cell.outputs[0], wn.inputs['Vector'])
-    base = t.mix(t.math('MULTIPLY', wn.outputs['Value'], 0.35), lin(206, 204, 198), lin(186, 184, 178))
+    base = t.mix(t.math('MULTIPLY', wn.outputs['Value'], 0.45), lin(184, 180, 170), lin(162, 158, 148))
     # streaks (vertical stretched noise) and sand dust at the base
     mp = t.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 0.06); t.l(p, mp.inputs['Vector'])
     st = t.noise(mp.outputs[0], 0.9, 4, 0.6)
@@ -452,7 +466,9 @@ def mat_roof():
     seam = t.math('LESS_THAN', t.math('FRACT', t.math('DIVIDE', sep.outputs[0], 2.0)), 0.04)
     n1 = t.noise(p, 0.05, 4, 0.6)
     n2 = t.noise(p, 0.8, 3, 0.5)
-    c = t.mix(n1, lin(178, 176, 170), lin(160, 156, 148))
+    c = t.mix(n1, lin(168, 164, 156), lin(142, 138, 130))
+    obi = t.n('ShaderNodeObjectInfo')
+    c = t.mix(t.math('MULTIPLY', obi.outputs['Random'], 0.5), c, lin(150, 140, 124))   # per-hall weathering
     c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.55), 1.2, True), c, lin(190, 160, 120))   # sand drifts
     nrm = t.bump(seam, 0.3, 0.05)
     return t.done(t.bsdf(c, 0.55, 0.0, 0.45, Normal=nrm))
@@ -1146,7 +1162,7 @@ def build_world(scene):
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
     nt.links.new(mr.outputs[0], mix.inputs[0])
     nt.links.new(sky.outputs[0], mix.inputs[6])
-    mix.inputs[7].default_value = (1.0, 0.70, 1.12, 1)
+    mix.inputs[7].default_value = (0.92, 0.70, 1.22, 1)
     mmul = nt.nodes.new('ShaderNodeMath'); mmul.operation = 'MULTIPLY'
     nt.links.new(mr.outputs[0], mmul.inputs[0]); mmul.inputs[1].default_value = 0.85
     nt.links.new(mmul.outputs[0], mix.inputs[0])
@@ -1397,7 +1413,7 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=1)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=128)
+    ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     ap.add_argument('--no-haze', action='store_true')
