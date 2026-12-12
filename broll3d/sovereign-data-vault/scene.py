@@ -28,6 +28,8 @@ ap.add_argument("--seed", type=int, default=0); ap.add_argument("--build-only", 
 A = ap.parse_args()
 if A.preview: A.res, A.samples = "640x360", 12
 W, H = (int(v) for v in A.res.split("x"))
+try: print("CPU:", [l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0], os.cpu_count(), "threads")
+except Exception: pass
 
 FPS, NF = 30, 300
 L = 13.0                         # module length (m): blast wall 0..1, mantrap 1..4, gate wall 4..4.3, cage hall 4.3..13
@@ -456,7 +458,7 @@ def make_rack(seed, gold=False):
     mb.box(-0.03, 0.01, 0.262, 0.29, 0.1, Hh - 0.08, 0)
     for k in range(5): mb.box(-0.004, 0.0, 0.265 + k * 0.004, 0.268 + k * 0.004, 0.1, Hh - 0.1, [9, 8, 9, 10, 9][k])
     coll = bpy.data.collections.new("rack%d" % seed)
-    mb.obj("rack%d" % seed, RACK_MATS, coll, bevel=0.0015)
+    mb.obj("rack%d" % seed, RACK_MATS, coll, bevel=0.0015, seg=1)
     return coll
 RACKS = [make_rack(i) for i in range(5)]; RACK_GOLD = make_rack(77, gold=True)
 
@@ -475,7 +477,7 @@ mb.box(-HW - 0.25, HW + 0.25, 4.3, L, HH, HH + 0.3, 0)
 for yb in (6.9, 9.5): mb.box(-HW, HW, yb - 0.2, yb + 0.2, HH - 0.45, HH, 0)
 # floor (whole module)
 mb.box(-HW - 0.25, HW + 0.25, 0.0, L, -0.25, 0.0, 1)
-mb.obj("concrete", [M_WALL, M_FLOOR], MOD, bevel=0.012, seg=3)
+mb.obj("concrete", [M_WALL, M_FLOOR], MOD, bevel=0.012, seg=2)
 
 # steel: jamb lining of both apertures, threshold plates, door track, floor guide
 mb = MB()   # 0 jamb paint, 1 galv, 2 dark steel, 3 checker, 4 steel
@@ -497,8 +499,8 @@ for xb in (-2.1, 2.1):
     for k in range(4): mb.box(xb - 0.14 + k * 0.093, xb - 0.13 + k * 0.093, -0.135, -0.10, 3.31, 3.47, 0)
 mb.obj("bulkheads", [M_DARKSTEEL, M_AMBER_LENS], MOD, bevel=0.004)
 for xb in (-2.1, 2.1):
-    light(MOD, 'AREA', (xb, -0.16, 3.39), 90, blackbody(1900), (0.26, 0.13), (math.radians(-40), 0, 0))   # down and out
-    light(MOD, 'AREA', (xb * 0.6, -0.5, 3.5), 18, lin("#F59E0B"), (0.5, 0.2), (math.radians(-20), 0, 0))
+    # guarded bulkheads throw a cone down onto the door leaves and the threshold, not into the hall
+    light(MOD, 'SPOT', (xb, -0.2, 3.33), 260, lin("#F59E0B"), (0.06, 0.06), (math.radians(-22), 0, 0), (math.radians(75), 0.55))
 
 # card reader pedestal in front of the blast door and readers on mantrap walls (blank: no text, small status LED)
 mb = MB()   # 0 darksteel, 1 reader body, 2 dark glass, 3 led amber, 4 led cyan, 5 galv
