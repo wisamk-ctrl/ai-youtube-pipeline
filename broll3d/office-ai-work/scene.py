@@ -1313,9 +1313,12 @@ def build_person(M, name, loc, rot_deg, style):
     hair = None
     skin = None
     if style == 'kandura':
-        bm_ellip(head, P(0, 0.075, 1.345), (0.094, 0.107, 0.118))
-        bm_ellip(head, P(0, 0.005, 1.17), (0.15, 0.045, 0.15), Euler((math.radians(10), 0, 0)).to_matrix())
-        bm_ellip(head, P(0, 0.04, 1.26), (0.105, 0.075, 0.08))
+        # ghutra: cloth over the crown, then a flat wedge widening down the back to the shoulder blades
+        bm_ellip(head, P(0, 0.075, 1.345), (0.088, 0.1, 0.112))
+        for i in range(9):
+            t = i / 8.0
+            bm_ellip(head, P(0, 0.02 - 0.085 * t, 1.37 - 0.36 * t), (0.085 + 0.105 * t, 0.022, 0.05),
+                     Euler((math.radians(-12), 0, 0)).to_matrix())
         agal = bmesh.new()
         bm_torus(agal, P(0, 0.07, 1.41), 0.088, 0.011, rot=Euler((math.radians(-12), 0, 0)).to_matrix())
         bm_torus(agal, P(0, 0.07, 1.385), 0.092, 0.011, rot=Euler((math.radians(-12), 0, 0)).to_matrix())
@@ -1412,7 +1415,7 @@ CAM_BASE = Vector((-0.05, -0.15, 1.25))
 def cam_state(f):
     th = 2 * math.pi * ((f - 1) % NF) / NF
     pos = CAM_BASE + Vector((0.20 * math.sin(th), 0.07 * (math.cos(th) - 1) * 0.5, 0.01 * math.sin(2 * th)))
-    yaw = math.radians(8.0 - 5.0 * math.sin(th))
+    yaw = math.radians(5.5 + 4.0 * math.sin(th))   # partial pan that follows the hero monitor
     pitch = math.radians(-4.5 + 0.3 * math.cos(th))
     return pos, yaw, pitch
 
@@ -1580,7 +1583,7 @@ def setup_render(res, samples, preview):
     c.device = 'CPU'
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.05 if not preview else 0.07
+    c.adaptive_threshold = 0.06 if not preview else 0.08
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1598,6 +1601,13 @@ def setup_render(res, samples, preview):
     c.sample_clamp_direct = 0.0
     c.sample_clamp_indirect = 4.0
     c.blur_glossy = 1.0
+    try:
+        c.use_fast_gi = True            # AO-style approximation for indirect light: large speed win
+        c.fast_gi_method = 'REPLACE'
+        c.ao_bounces_render = 1
+        scn.world.light_settings.distance = 6.0
+    except Exception:
+        pass
     c.caustics_reflective = False
     c.caustics_refractive = False
     c.use_animated_seed = True
