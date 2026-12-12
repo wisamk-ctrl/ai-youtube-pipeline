@@ -435,7 +435,7 @@ def glass_mat(name, w, h, off=(0, 0)):
     try: m.use_nodes = True
     except Exception: pass
     nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = lin("#f2f7f5"); b.inputs["Transmission Weight"].default_value = 1.0
+    b.inputs["Base Color"].default_value = lin("#f2f7f5"); b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["Thin Wall"].default_value = True
     b.inputs["IOR"].default_value = 1.52; b.inputs["Roughness"].default_value = 0.0
     tc = nt.nodes.new("ShaderNodeTexCoord"); sep = node(nt, "ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sep.inputs[0])
     uv = node(nt, "ShaderNodeCombineXYZ")
@@ -637,8 +637,9 @@ tp = MB(); tp.box(gx0 + 0.05, gx1 - 0.05, gy0 + 0.05, gy1 - 0.05, CH + 0.0005, C
 bk = MB(); bk.box(gx0 + P, gx1 - P, gy1 - 0.03, gy1 - 0.025, 0.1, CH - 0.09, 0); bk.obj("back_panel", [M["back_perf"]])
 # glass panes: built in local XZ (x = width, z = height), 8 mm thick
 def pane(name, w, h, loc, rotz, off):
-    pb = MB(); pb.box(0, w, -0.004, 0.004, 0, h, 0)
-    o = pb.obj(name, [glass_mat(name + "_m", w, h, off)], bevel=0.0015, seg=2)
+    # one quad shaded as thin-walled 8 mm glass: half the intersections of a solid slab (render budget)
+    pb = MB(); pb.v = [(0, 0, 0), (w, 0, 0), (w, 0, h), (0, 0, h)]; pb.f = [(0, 1, 2, 3)]; pb.mi = [0]; pb.sm = [False]
+    o = pb.obj(name, [glass_mat(name + "_m", w, h, off)])
     o.location = loc; o.rotation_euler = (0, 0, rotz); return o
 DW, DH = CW - 0.03, CH - 0.2
 pane("glass_front", DW, DH, (gx0 + 0.015, gy0 - 0.012, 0.105), 0.0, (0.0, 0.0))
@@ -786,7 +787,7 @@ cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold =
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 4; cy.volume_bounces = 0
+cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 3; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 2560; cy.seed = 0
 sc.render.use_persistent_data = True
