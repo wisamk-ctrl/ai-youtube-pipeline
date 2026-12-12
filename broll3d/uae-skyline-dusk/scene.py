@@ -120,7 +120,7 @@ def grime(m, scale=0.08, lo=0.3, hi=0.7, dark=0.75):
 
 # ------------------------------------------------------------------ atmosphere (aerial perspective) on every material
 DF, HF, FMAX = 1600.0, 380.0, 0.9
-FOG_LOW, FOG_HIGH, FOG_S = lin("#d29a7e"), lin("#5e5a94"), 0.27
+FOG_LOW, FOG_HIGH, FOG_S = lin("#c08c92"), lin("#5e5a94"), 0.24
 def fogwrap(m):
     nt = m.node_tree; g = G(nt); out = nt.nodes["Material Output"]
     if not out.inputs["Surface"].links: return
@@ -285,7 +285,7 @@ def inst(coll, loc, rot=(0, 0, 0), scale=1.0, parent_coll=None):
 
 # ------------------------------------------------------------------ reflective curtain-wall glass (main towers): sky and neighbours in the glass,
 # interior light only on some floors, seen dimly through tinted glass (no window-cell grid)
-def glass_mat(name, tint, litfrac=0.16, inten=0.5, fh=4.0, bw=1.5, diagrid=0.0, metal=0.85):
+def glass_mat(name, tint, litfrac=0.16, inten=0.3, fh=4.0, bw=1.5, diagrid=0.0, metal=0.85):
     m, g, b = new_mat(name)
     uv = g.sep(g.node("ShaderNodeUVMap").outputs[0]); u, v = uv[0], uv[1]
     seed = g.m('MULTIPLY', g.node("ShaderNodeObjectInfo").outputs["Random"], 997.0)
@@ -295,8 +295,8 @@ def glass_mat(name, tint, litfrac=0.16, inten=0.5, fh=4.0, bw=1.5, diagrid=0.0, 
     fa, fc = g.wn(g.xyz(seed, fl, 7.0)); fcs = g.sep(fc)
     T = g.node("ShaderNodeValue"); TIME_NODES.append(T)
     on = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', g.m('ADD', T.outputs[0], fcs[1]), TAU)), 1.6, 0.5, clamp=True)
-    lit = g.m('MAXIMUM', g.m('LESS_THAN', fa, litfrac), g.m('MULTIPLY', g.m('GREATER_THAN', fa, 0.965), on))
-    var = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', u, 0.06), g.m('MULTIPLY', fl, 0.37), seed), scale=1.0, detail=2.0), 0.35, 0.68, 0.0, 1.0)
+    lit = g.m('MAXIMUM', g.m('LESS_THAN', fa, litfrac * 0.7), g.m('MULTIPLY', g.m('GREATER_THAN', fa, 0.965), on))
+    var = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', u, 0.06), g.m('MULTIPLY', fl, 0.37), seed), scale=1.0, detail=2.0), 0.45, 0.72, 0.0, 1.0)
     col = g.ramp(fcs[0], [(0.0, lin("#ffc27e")), (0.5, lin("#ffdcb0")), (0.85, lin("#fff2e0")), (1.0, lin("#e8eeff"))])
     k = g.m('MULTIPLY', g.m('MULTIPLY', lit, var), g.m('MULTIPLY', g.m('SUBTRACT', 1.0, g.m('MAXIMUM', slab, mul)), g.m('MULTIPLY_ADD', fcs[2], inten, 0.35 * inten)))
     line = None
@@ -354,7 +354,7 @@ def stone_mat(name, col, win=0.0, shop=0.0, inten=0.8, glow=0.0):
     if shop:
         sb = g.m('MULTIPLY', g.m('LESS_THAN', v, 4.6), g.m('GREATER_THAN', g.m('FRACT', g.m('DIVIDE', u, 7.0)), 0.1))
         rv2, _ = g.wn(g.xyz(g.m('FLOOR', g.m('DIVIDE', u, 7.0)), seed, 3.0))
-        se = g.v('SCALE', lin("#ffd6a4"), scale=g.m('MULTIPLY', sb, g.m('MULTIPLY_ADD', rv2, shop, 0.3 * shop)))
+        se = g.v('SCALE', lin("#ffc890"), scale=g.m('MULTIPLY', sb, g.m('MULTIPLY_ADD', rv2, shop, 0.3 * shop)))
         emis = se if emis is None else g.v('ADD', emis, se)
         base = g.mix(sb, base, lin("#151a20"))
     if glow:   # floodlit from below by ground fixtures: brighter near the base
@@ -366,11 +366,11 @@ def stone_mat(name, col, win=0.0, shop=0.0, inten=0.8, glow=0.0):
     return m
 
 ST = {
-    "st_sand":  stone_mat("st_sand",  "#c9b18c", win=0.16),
-    "st_white": stone_mat("st_white", "#dcd4c4", win=0.18),
-    "st_beige": stone_mat("st_beige", "#b8a184", win=0.13),
+    "st_sand":  stone_mat("st_sand",  "#c9b18c", win=0.16, glow=0.06),
+    "st_white": stone_mat("st_white", "#dcd4c4", win=0.18, glow=0.06),
+    "st_beige": stone_mat("st_beige", "#b8a184", win=0.13, glow=0.06),
 }
-POD = [stone_mat("pod_sand", "#c8b089", win=0.10, shop=1.3), stone_mat("pod_stone", "#d6ccb8", win=0.08, shop=1.3)]
+POD = [stone_mat("pod_sand", "#c8b089", win=0.10, shop=0.55, glow=0.05), stone_mat("pod_stone", "#d6ccb8", win=0.08, shop=0.55, glow=0.05)]
 
 def lens(a, b, n=20):
     R = (a * a + b * b) / (2 * b); pts = []
@@ -497,7 +497,7 @@ def place_tower(x, y, H, size, style=None, led=None, crown=None, kind=None, hero
 # two generic mosques in the low city along the waterfront (dome, drum, two minarets, floodlit from below)
 M_MOSQ = stone_mat("mosque", "#ddd2bc", glow=0.22)
 M_DOME = stone_mat("dome", "#e4dccb", glow=0.30)
-M_LANT = emit_mat("lantern", "#ffcf96", 3.0)
+M_LANT = emit_mat("lantern", "#ffcf96", 1.1)
 def mosque(x, y, rot, s=1.0):
     OCC.append((x, y, 34 * s)); mb = MB()
     loft(mb, rrect(36 * s, 30 * s, 1.0, 2), [(0, 1, 1, rot, 0), (11 * s, 1, 1, rot, 0), (12 * s, 1.02, 1.02, rot, 0)], True, cap_mi=3)
