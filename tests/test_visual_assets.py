@@ -107,3 +107,18 @@ def test_green_as_a_colour_tag_no_longer_drops_a_clip_but_key_plates_still_do():
     assert "green" not in OFF_TOPIC
     for tag in ("greenscreen", "chroma", "chromakey", "keying"):     # a tagged key plate is still refused outright
         assert relevance("server room data center", f"server, data, center, {tag}") is None
+
+
+def test_the_arabic_edition_shows_a_translated_headline_marked_as_a_translation(tmp_path):
+    """Founder 2026-12-12: the Arabic edition's source cards were in English."""
+    from datetime import datetime
+    from pipeline.models import NewsItem
+    from pipeline.post.visual_assets import source_html
+    item = NewsItem(title="Meta launches Muse personal AI agent in the UAE", url="https://thenationalnews.com/x",
+                    source="The National", source_type="rss", summary="", published=datetime(2026, 12, 10))
+    page = source_html(item, 1280, 720, translated="ميتا تطلق وكيل الذكاء الاصطناعي الشخصي Muse في الإمارات", lang="ar")
+    assert "ميتا تطلق وكيل" in page and "ترجمة" in page and "Meta launches" not in page
+    assert "ترجمة" not in source_html(item, 1280, 720)                                    # English edition: as published
+    q = NewsItem(title="Meta's Muse goes live: what can it do?", url="https://gulfnews.com/x", source="Gulf News",
+                 source_type="rss", summary="", published=datetime(2026, 12, 10))
+    assert "تقرير من Gulf News" in source_html(q, 1280, 720, translated="", lang="ar")     # a question headline is never shown

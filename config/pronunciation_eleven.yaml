@@ -50,3 +50,20 @@ George Osborne: جورج أوزبورن
 # writes it: the braces' Latin name and this file are applied in one pass over the Arabic text, so a Latin key
 # ("Jensen Huang") never matches (the first try, 06:25 run: "0 of 8 lines voiced again").
 جنسن هوانغ: جِنْسِن هوانغ
+
+# Founder 2026-12-12 (W50 Arabic draft): "data centres" was said wrong, and the listen file had it two ways
+# («داتا» and «ديتا»). Marked so it is always "daata sinter(aat)". The voice text keeps only the shadda, so each key
+# is the word as written; «ال» forms have their own key (the prefix rule covers only و ب ل ف).
+داتا: دَاتَا
+الداتا: الدَّاتَا
+سنتر: سِنْتَر
+سنترات: سِنْتَرَات
+# Founder 2026-12-12: "models" said wrong in some places. «موديل» marked "mo-deel" in every form the script uses.
+موديل: مُودِيل
+الموديل: المُودِيل
+موديلات: مُودِيلَات
+الموديلات: المُودِيلَات
+للموديلات: لِلمُودِيلَات
+موديلاتهم: مُودِيلَاتهم
+# The model Jais was heard as "Jace": the Arabic form, marked.
+جيس: جَيْس

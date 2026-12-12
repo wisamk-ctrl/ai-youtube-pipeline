@@ -71,21 +71,21 @@
 
 هون بيخلص الخبر. هلّأ خلّينا نقرأه.
 
-[Visual: title شو يعني؟]
+[Visual: stock data center]
 
 الإمارات عم تبني قوة حوسبة كبيرة.
 
-[Visual: title جهة رسمية بترخّص]
+[Visual: stock government building]
 وبنفس الوقت، عم تحطّ جهة رسمية بترخّص المباني اللي بتشغّل هاي القوة.
 
-[Visual: title وين بيشتغل الموديل؟]
+[Visual: stock server room]
 يعني سؤال «وين بيشتغل الموديل؟» صار إله جهة بترخّص، مش بس سؤال تقني.
 
 طيب، شو يعني هاد إلنا؟
 
 [Pause]
 
-[Visual: title داتا سنتر مرخّص]
+[Visual: stock engineer server rack]
 الشركة اللي بتستضيف بيانات أو أنظمة ذكاء اصطناعي بالإمارات ممكن تتعامل مع داتا سنتر مرخّص.
 
 [Visual: stock compliance team reviewing paperwork in an office]
@@ -124,13 +124,13 @@
 [Visual: stock engineers walking through a data centre hall]
 اللي بيبني منشأة بتشغّل أنظمة حساسة، بيتحمّل مسؤولية اللي بيصير جوّاها.
 
-[Visual: title المسؤولية على صاحب المنشأة]
+[Visual: stock factory safety]
 زي ما صاحب المصنع مسؤول عن السلامة فيه، صاحب الداتا سنتر مسؤول عن اللي بيستضيفه.
 
 [Visual: stock checklist and audit documents on a desk]
 والإشي العملي هون إنّه الترخيص بيعطي الشركات سؤال واضح تسأله، بدل وعود عامة.
 
-[Visual: title التدقيق من أول يوم]
+[Visual: stock source code]
 وإذا انبنى التدقيق والسجلات من أول يوم، ممكن يصير هاد ميزة للمنطقة، مش عبء.
 
 [Visual: stock small team working on laptops in a bright office]
@@ -138,7 +138,7 @@
 
 الترخيص إذا كان معقّد أو مش واضح، بيبطّئ الشركات الصغيرة وبيخدم الكبار بس.
 
-[Visual: title القواعد واضحة للكل]
+[Visual: stock signing documents]
 فالمهم إنّه تكون القواعد منشورة وواضحة للكل.
 
 والترخيص لحاله ما بيكفي. المهم شو بيطلب، ومين بيراجع إنّه انطبّق.
@@ -156,7 +156,7 @@
 [Visual: source 7811feace0]
 اسمه ميوز{Muse}، ومش بس بيجاوب على أسئلة.
 
-[Visual: title ميوز: بيحجز، بيطلب، وبيكمّل]
+[Visual: stock smartphone app]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
 بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.
@@ -206,7 +206,7 @@
 
 هاد الخبر. هلّأ شو معناه؟
 
-[Visual: title شو يعني؟]
+[Visual: stock retail tablet]
 
 البراندات بالمنطقة قدّامها تلات خيارات.
 
@@ -217,7 +217,7 @@
 
 [Pause]
 
-[Visual: title مين بيملك علاقة الزبون؟]
+[Visual: stock shop staff]
 المتاجر والتطبيقات أول ناس.
 
 لأنه السؤال صار: الزبون بيوصلك من تطبيقك، ولا من وكيل شركة تانية؟
@@ -274,7 +274,7 @@
 
 خلص الخبر، وهاي القراءة.
 
-[Visual: title شو يعني؟]
+[Visual: stock graphics card]
 إذا مشروعك، أو الكلاود اللي بتستأجره، شغّال على شرائح إنفيديا، أي تغيير ببيعها برّا أمريكا بيوصلك.
 
 [Visual: stock GPU servers in a data centre rack]
@@ -285,7 +285,7 @@
 [Visual: stock logistics warehouse with shipping containers]
 ممكن تدقيق أكتر على مين المستخدم النهائي، ويمكن تغييرات بقنوات الشراء والمواعيد.
 
-[Visual: title مواعيد التسليم: أصعب تتوقّعها]
+[Visual: stock cargo port]
 فاللي بيخطّط لمشاريع ذكاء اصطناعي ممكن يلاقي إنّه مواعيد التسليم صار أصعب يتوقّعها.
 
 وبوقت ما المنطقة عم تكتب قواعد بنيتها التحتية، قواعد التوريد عم تنكتب بواشنطن.
@@ -327,10 +327,10 @@
 
 [Pause]
 
-[Visual: title التبريد وحرارة الخليج]
+[Visual: stock industrial cooling equipment in a factory]
 التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج.
 
-[Visual: title شركة من منطقتنا بالطبقة المادية]
+[Visual: stock Istanbul skyline]
 ومجموعة من منطقتنا عم تشتري شركة بهاي الطبقة المادية.
 
 [Visual: title سؤال للمشغّلين]
@@ -340,7 +340,7 @@
 
 [Section: وكيل على جهازك]
 
-[Visual: title كلام الشركة نفسها]
+[Visual: stock laptop desk]
 طيب، والخبر التاني عن الوكلاء؟
 
 [Visual: source f86062a39c]
@@ -356,7 +356,7 @@
 
 [Pause]
 
-[Visual: title اتصالات: السيادة يعني السيطرة]
+[Visual: stock cell tower]
 من الناحية التانية، اتصالات{etisalat} قالت بجايتكس إنّه الذكاء الاصطناعي السيادي يعني السيطرة.
 
 [Visual: stock AI processor on a circuit board close-up]
@@ -369,7 +369,7 @@
 
 [Pause]
 
-[Visual: title السيطرة على البيانات]
+[Visual: stock data security]
 الوكلاء المحليين بينعرضوا كحل للسيطرة على البيانات.
 
 بس السيطرة على البيانات مش نفس الاستقلال بالتوريد.
@@ -397,7 +397,7 @@
 [Visual: source 754c6dfe62]
 بحسب سي إن بي سي، هاد إجا بعد بيان مشترك مع أوبن إيه آي{OpenAI}.
 
-[Visual: title نقاط ضعف ببعض التشفير]
+[Visual: stock cybersecurity]
 الشركتين قالوا إنّه موديلاتهم لقت نقاط ضعف ببعض التشفير اللي بيحمي الإنترنت.
 
 [Visual: title مش تهديد فوري للناس]
@@ -429,7 +429,7 @@
 [Visual: stock digital government services on a laptop]
 البنوك والجهات الحكومية عنّا بتستخدم نفس أنواع التشفير المنتشرة بالعالم، فسؤال الانتقال بيخصّهم كمان.
 
-[Visual: title معهد الابتكار التكنولوجي · أبوظبي]
+[Visual: stock research lab]
 ومعهد الابتكار التكنولوجي{TII} بأبوظبي قال إنّه شغّال على الأمن السيبراني والتشفير اللي بيصمد قدّام الحواسيب الكمّية، وجاب هالشغل على جايتكس.
 
 [Visual: title التشفير صار عنّا]
@@ -481,7 +481,7 @@
 
 وبحسب ميدل إيست إيه آي نيوز{Middle East AI News}، ما في لسّا سعر ولا موعد إطلاق.
 
-[Visual: title القاعدة جوّا السيستم]
+[Visual: stock fiber optic]
 ليش بتهمّ؟ لأنها بتحوّل سؤال «وين بيشتغل الموديل» لقاعدة جوّا السيستم نفسه.
 
 [Pause 2s]
@@ -497,7 +497,7 @@
 [Visual: stock AI assistant chat on a smartphone screen]
 تاني إشي: الوكلاء صاروا يحجزوا ويطلبوا عنّا.
 
-[Visual: title تبني وكيلك، أو تكون جوّا غيره؟]
+[Visual: stock chatbot smartphone]
 والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين.
 
 [Visual: stock global semiconductor chip supply circuit animation]

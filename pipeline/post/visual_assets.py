@@ -148,15 +148,33 @@ OFF_HEADLINE = re.compile(r"\b(iran\w*|israel\w*|war|wars|wartime|missiles?|bomb
                           r"airstrikes?|will it|is it|should you|can it)\b|\?\s*$", re.IGNORECASE)
 
 
-def card_headline(item: NewsItem) -> str:
-    """The headline a source card shows: the item's own, unless it breaks the rule above."""
+def card_headline(item: NewsItem, translated: str = "", lang: str = "en") -> str:
+    """The headline a source card shows: the item's own (or its checked Arabic translation in the Arabic edition),
+    unless it breaks the rule above."""
     if not OFF_HEADLINE.search(item.title or ""):
-        return card_title(item.title)
+        return card_title(translated or item.title)
+    if lang == "ar":
+        return f"تقرير من {item.source}"
     when = item.published.strftime("%B %Y") if item.published else ""
     return ", ".join(x for x in (f"Report by {item.source}", when) if x)
 
 
-def source_html(item: NewsItem, w: int, h: int, theme: Theme | None = None) -> str:
+def headlines_ar(out_dir: Path) -> dict[str, str]:
+    """reviewed/<week>/headlines_ar.yaml: item id -> the outlet's headline translated into Arabic (founder
+    2026-12-12: the Arabic edition showed English headlines on its source cards). A missing id keeps the original."""
+    import yaml
+    f = ROOT / "reviewed" / out_dir.name / "headlines_ar.yaml"
+    try:
+        data = yaml.safe_load(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return {str(k): str(v).strip() for k, v in (data or {}).items() if str(v).strip()}
+
+
+def source_html(item: NewsItem, w: int, h: int, theme: Theme | None = None, translated: str = "",
+                lang: str = "en") -> str:
+    """A press clipping. With `translated` (the Arabic edition), the headline is shown in Arabic and the outlet line
+    says it is a translation, so the card never passes our words off as the outlet's own."""
     t = theme or HOUSE
     domain = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", item.url or ""))
     if "news.google.com" in domain:
@@ -173,8 +191,9 @@ box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {t.card_shadow}}}
 .hl{{font:700 {h * 0.062:.0f}px/1.14 {t.display};letter-spacing:-.02em;margin:.5em 0 .5em;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}}
 .meta{{font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.08em;color:{t.card_meta}}}
 .credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{credit}}}"""
-    body = f"""<div class="clip"><div class="pub">{html.escape(item.source)}</div>
-<div class="hl" dir="auto">{html.escape(card_headline(item))}</div>
+    pub = html.escape(item.source) + (" · ترجمة" if translated and not OFF_HEADLINE.search(item.title or "") else "")
+    body = f"""<div class="clip"><div class="pub" dir="auto">{pub}</div>
+<div class="hl" dir="auto">{html.escape(card_headline(item, translated, lang))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>
 <div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(item.source)}</div>"""
     return _page(body, w, h, css + edge, theme=t)
@@ -1065,6 +1084,7 @@ def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -
 def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path) -> tuple[dict[int, Path], list[dict]]:
     """A clip for every non-face shot that can be made; missing ones fall back to the face."""
     lang = cfg.get("language", "ar")
+    heads_ar = headlines_ar(out_dir) if lang == "ar" else {}
     v = cfg.get("visuals", {})
     w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
     work = out_dir / "visuals"
@@ -1295,7 +1315,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         s.notes.append(f"unknown source id {s.payload}; title card instead")
                         page = title_html(ui("source"), w, h, theme)
                     else:
-                        page = source_html(item, w, h, theme)
+                        page = source_html(item, w, h, theme, (heads_ar.get(item.id, "") if lang == "ar" else ""), lang)
                     fdir = work / f"shot_{n:03d}_frames"
                     clips[n] = cached(("card", page), need, made_frames,
                                       lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(
