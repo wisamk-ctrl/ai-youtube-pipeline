@@ -685,6 +685,10 @@ def _bench(f):
     p = os.path.join(HERE, "bench.json")
     if not os.path.exists(p): return
     import json; v = json.load(open(p)).get(str(f), "")
+    if v == "matov":
+        mo = bpy.data.materials.get("OV") or mat("OV", "#808080", 0.5); bpy.context.view_layer.material_override = mo
+    else: bpy.context.view_layer.material_override = None
+    cam.dof.use_dof = v != "nodof"
     cy.use_auto_tile = v != "notile"; cy.adaptive_min_samples = 0 if v == "amin0" else 4
     sc.render.use_motion_blur = v != "nomb"; cy.use_denoising = v != "nodn"; cy.max_bounces = 1 if v == "b1" else 3
     for o in sc.objects:
