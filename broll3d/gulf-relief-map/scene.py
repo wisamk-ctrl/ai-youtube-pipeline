@@ -317,7 +317,7 @@ def add_light(name, kind, loc, target, energy, color, size=0.1, spot=None, blend
 add_light("key", "SPOT", (-2.3, 1.7, 1.45), (0.15, 0.05, 0), 105, lin("#FFF0DF"), 0.12, 46, 0.55)
 add_light("key2", "SPOT", (1.9, 1.1, 2.4), (0.2, 0.15, 0), 30, lin("#FFEBD6"), 0.18, 42, 0.7)
 add_light("fill", "AREA", (0.2, -2.2, 1.8), (0.1, 0.1, 0), 12, lin("#6C5BFF"), 2.5)
-add_light("softbox", "AREA", (0.25, 1.9, 1.75), (0.25, 0.3, 0), 10, lin("#E8EEFF"), 2.6, size_y=0.5)
+add_light("softbox", "AREA", (0.25, 1.9, 1.75), (0.25, 0.3, 0), 4, lin("#C9D6FF"), 2.6, size_y=0.5)
 
 # world: deep indigo room
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
@@ -345,7 +345,7 @@ tc = co.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEG
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
 cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"
 cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
