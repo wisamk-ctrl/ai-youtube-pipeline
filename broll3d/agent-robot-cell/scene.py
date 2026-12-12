@@ -23,7 +23,7 @@ from mathutils import Matrix, Vector
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--check", action="store_true")
 ap.add_argument("--threads", type=int, default=0)
 A = ap.parse_args(argv)
@@ -96,16 +96,16 @@ def paint(name, col, rough=0.36, scuff="#7a7c80", grime="#55565a", gamt=0.35, co
     """industrial enamel: low-frequency grime, sharp scuffs/chips (rougher, different colour), orange-peel bump"""
     m = mat(name, col, rough, metal, coat=coat); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    n1 = noise(nt, 2.2 * scale, 8, 0.62, tc.outputs["Object"])
+    n1 = noise(nt, 2.2 * scale, 3, 0.62, tc.outputs["Object"])
     g = mrange(nt, n1.outputs[0], 0.48, 0.78, 0.0, gamt)
     mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 1.0, 3.5); L.new(tc.outputs["Object"], mp.inputs["Vector"])
-    n2 = noise(nt, 14.0 * scale, 14, 0.78, mp.outputs[0])
+    n2 = noise(nt, 14.0 * scale, 5, 0.78, mp.outputs[0])
     s = mrange(nt, n2.outputs[0], 0.635, 0.665, 0.0, 1.0)
     c = mixc(nt, g, lin(col), lin(grime)); c = mixc(nt, s, c, lin(scuff)); L.new(c, b.inputs["Base Color"])
     r = mrange(nt, n1.outputs[0], 0.3, 0.75, rough - 0.06, rough + 0.12)
     r2 = math_(nt, 'MAXIMUM', r, mrange(nt, n2.outputs[0], 0.635, 0.665, 0.0, 0.62)); L.new(r2, b.inputs["Roughness"])
     cw = mrange(nt, n2.outputs[0], 0.62, 0.66, coat, 0.0); L.new(cw, b.inputs["Coat Weight"])
-    n3 = noise(nt, 420.0, 3, 0.5, tc.outputs["Object"])
+    n3 = noise(nt, 420.0, 1, 0.5, tc.outputs["Object"])
     h = math_(nt, 'ADD', math_(nt, 'MULTIPLY', n3.outputs[0], 0.25), mrange(nt, n2.outputs[0], 0.63, 0.67, 0.0, -0.6))
     bump(nt, h, 0.12, 0.002)
     return m
@@ -113,9 +113,9 @@ def paint(name, col, rough=0.36, scuff="#7a7c80", grime="#55565a", gamt=0.35, co
 def brushed(name, col, rough=0.28, aniso=0.55, axis=(1.0, 40.0, 40.0)):
     m = mat(name, col, rough, 1.0, aniso=aniso); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = axis
-    L.new(tc.outputs["Object"], mp.inputs["Vector"]); n = noise(nt, 6.0, 10, 0.7, mp.outputs[0])
+    L.new(tc.outputs["Object"], mp.inputs["Vector"]); n = noise(nt, 6.0, 4, 0.7, mp.outputs[0])
     L.new(mrange(nt, n.outputs[0], 0.3, 0.7, rough - 0.08, rough + 0.1), b.inputs["Roughness"])
-    nd = noise(nt, 3.0, 6, 0.6, tc.outputs["Object"])
+    nd = noise(nt, 3.0, 2, 0.6, tc.outputs["Object"])
     L.new(mixc(nt, mrange(nt, nd.outputs[0], 0.5, 0.75, 0.0, 0.35), lin(col), lin("#5d5f63")), b.inputs["Base Color"])
     bump(nt, n.outputs[0], 0.05, 0.001)
     return m
@@ -124,7 +124,7 @@ def cardboard(name, col):
     m = mat(name, col, 0.86); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
     b.inputs["Specular IOR Level"].default_value = 0.35
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    n1 = noise(nt, 9.0, 10, 0.6, tc.outputs["Object"]); n2 = noise(nt, 60.0, 8, 0.7, tc.outputs["Object"])
+    n1 = noise(nt, 9.0, 3, 0.6, tc.outputs["Object"]); n2 = noise(nt, 60.0, 3, 0.7, tc.outputs["Object"])
     c = mixc(nt, mrange(nt, n1.outputs[0], 0.35, 0.7, 0.0, 1.0), lin(col), lin("#7d5a36"))
     c = mixc(nt, mrange(nt, n2.outputs[0], 0.62, 0.7, 0.0, 0.5), c, lin("#5f4328"))       # scuffs / dirt specks
     L.new(c, b.inputs["Base Color"])
@@ -136,8 +136,8 @@ def cardboard(name, col):
 def concrete_floor():
     m = mat("floor", "#4b4b50", 0.45); nt = m.node_tree; L = nt.links; b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    n1 = noise(nt, 0.35, 8, 0.6, tc.outputs["Object"]); n2 = noise(nt, 4.0, 10, 0.62, tc.outputs["Object"])
-    n3 = noise(nt, 40.0, 6, 0.6, tc.outputs["Object"])
+    n1 = noise(nt, 0.35, 3, 0.6, tc.outputs["Object"]); n2 = noise(nt, 4.0, 5, 0.62, tc.outputs["Object"])
+    n3 = noise(nt, 40.0, 3, 0.6, tc.outputs["Object"])
     ca = mixc(nt, mrange(nt, n2.outputs[0], 0.35, 0.7, 0.0, 1.0), lin("#57575c"), lin("#3a3a3f"))
     cb = mixc(nt, mrange(nt, n1.outputs[0], 0.4, 0.65, 0.0, 1.0), ca, lin("#46454a"))
     br = _n(nt, "ShaderNodeTexBrick", Scale=1.0); br.offset = 0.0; br.squash = 1.0
@@ -146,7 +146,7 @@ def concrete_floor():
     br.inputs["Mortar"].default_value = lin("#1d1d20")
     L.new(cb, br.inputs["Color1"]); L.new(mixc(nt, 0.25, cb, lin("#616066")), br.inputs["Color2"])
     L.new(tc.outputs["Object"], br.inputs["Vector"]); L.new(br.outputs["Color"], b.inputs["Base Color"])
-    tire = noise(nt, 1.2, 4, 0.5, tc.outputs["Object"])     # polished paths vs matte areas
+    tire = noise(nt, 1.2, 2, 0.5, tc.outputs["Object"])     # polished paths vs matte areas
     r = mrange(nt, tire.outputs[0], 0.4, 0.62, 0.22, 0.6)
     r = math_(nt, 'ADD', r, mrange(nt, n3.outputs[0], 0.4, 0.7, -0.05, 0.08)); L.new(r, b.inputs["Roughness"])
     h = math_(nt, 'SUBTRACT', math_(nt, 'MULTIPLY', n3.outputs[0], 0.4), br.outputs["Factor"])
@@ -225,7 +225,7 @@ M = dict(
     azure=mat("azure_led", "#000000", 0.5, 0, "#3B82F6", 3.0),
 )
 # floor line paint: worn, partly see-through to the concrete
-nt = M["linepaint"].node_tree; tc = nt.nodes.new("ShaderNodeTexCoord"); nz = noise(nt, 6.0, 10, 0.7, tc.outputs["Object"])
+nt = M["linepaint"].node_tree; tc = nt.nodes.new("ShaderNodeTexCoord"); nz = noise(nt, 6.0, 4, 0.7, tc.outputs["Object"])
 nt.links.new(mixc(nt, mrange(nt, nz.outputs[0], 0.45, 0.62, 0.0, 1.0), lin("#b9b7ae"), lin("#4b4b50")), nt.nodes["Principled BSDF"].inputs["Base Color"])
 
 # =============================================================================== mesh builder
@@ -724,8 +724,8 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-except Exception: pass
+try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
+except Exception as e: print('denoise passes:', e)
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; wd.light_settings.distance = 3.0
 cy.transparent_max_bounces = 4; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
@@ -807,11 +807,14 @@ if A.check:
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
-    PROF = {101: "noblur", 102: "opaquefence", 103: "nocomp"}.get(f, "base")   # TEMP profiling
-    sc.render.use_motion_blur = PROF != "noblur"
-    if PROF == "opaquefence": bpy.data.objects["fence_mesh"].data.materials[0] = M["frame"]; bpy.data.objects["fence_mesh"].hide_render = True
-    sc.render.use_compositing = PROF != "nocomp"
-    print("PROFILE", f, PROF)
+    if f == 101:   # TEMP profiling
+        for o in bpy.data.objects:
+            if o.name.startswith(("highbay", "wallwash")): o.hide_render = True
+    if f == 102:
+        for o in bpy.data.objects:
+            if o.name.startswith(("highbay", "wallwash")): o.hide_render = False
+            for m in o.modifiers:
+                if m.type == 'BEVEL': m.show_render = False
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
