@@ -91,14 +91,16 @@
     "week": "2026-12-11-gitex-wrap",
     "video_id": "uMqsx8geR_Q",
     "release_at": "2026-12-12T14:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-12T10:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "held",
+    "last_check": "2026-12-12T10:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12 15:20 Gulf: held, plain purple fallback slides to fix first"
   },
   {
     "week": "2026-12-11-gitex-wrap-en",
     "video_id": "yE8zE1YTXMs",
     "release_at": "2026-12-12T13:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-12T10:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "held",
+    "last_check": "2026-12-12T10:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12 15:20 Gulf: held, plain purple fallback slides to fix first"
   }
 ]
