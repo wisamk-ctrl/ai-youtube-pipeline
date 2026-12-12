@@ -939,6 +939,11 @@ def main():
         t0 = time.time()
         scn.frame_set(f)
         scn.render.filepath = os.path.join(os.path.abspath(args.out), f"frame_{f:04d}.png")
+        dbg = os.path.join(HERE, "debug_profile.txt")
+        if os.path.exists(dbg):  # temporary profiling hook
+            scn.render.use_compositing = (f != 150)
+            scn.cycles.use_denoising = (f != 151)
+            scn.render.use_motion_blur = (f != 152)
         bpy.ops.render.render(write_still=True)
         print(f"frame {f} rendered in {time.time() - t0:.1f}s", flush=True)
 
