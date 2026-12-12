@@ -769,6 +769,7 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner): Shorts post public with the AI label (live since 25 Nov). Without BUFFER_API_KEY the direct route above is used. Drop this once the app review is approved (task tiktok-audit-watch)
   instagram_api_version: v23.0
   instagram_user_id: "17841465579773696"   # @aithisweekme: the account the own-app token (INSTAGRAM_GRAPH_TOKEN, 2026-12-12) posts to; not a secret
+  facebook_page_id: "1536506582869115"   # the AI This Week Page: the sign-in asks for it by id when Facebook lists no Page (2026-12-12); not a secret
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#UAE"]   # 2026-12-07: capped per platform (hashtag_limits)

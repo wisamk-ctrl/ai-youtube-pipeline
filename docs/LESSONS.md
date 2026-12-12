@@ -1439,3 +1439,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   the publish call is `unconfirmed`. Tests: `tests/test_facebook.py`.
 - **Sign-in link:** `publish_video` removed from `FB_SCOPES` (Meta: "Invalid Scopes: publish_video").
 - **Check on the first Reel through the own token:** the "AI content" label on the Page.
+
+## 2026-12-12 — Facebook sign-in accepted, but no Page listed
+- **Seen:** `connect` → `facebook` exchanged the code, then stopped: "No Page named like 'ai this week' among: none".
+  The consent screen cannot continue with no Page ticked, so a Page was granted and `/me/accounts` still listed none.
+- **Likely cause (not confirmed with Meta's reference):** the Page was moved into the AI This Week business portfolio
+  the same day; Pages held through a portfolio are left out of `/me/accounts` unless the sign-in has `business_management`.
+- **Fix:** `connect.facebook_page` asks for the Page by `social.facebook_page_id` when the list has no match, never
+  takes another Page in its place (one listed Page used to be accepted whatever its name), and on failure prints the
+  Pages listed, Facebook's answer for the id and the permissions granted. Tests: `tests/test_connect_facebook.py`.
+- **If the id lookup is refused too:** add `business_management` to the app's Page use case and to `FB_SCOPES`.

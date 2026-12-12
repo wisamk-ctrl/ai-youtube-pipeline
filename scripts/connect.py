@@ -85,6 +85,49 @@ def code_of(text: str) -> str:
     return text.split("#")[0].strip()
 
 
+def setting(name: str) -> str:
+    """One id from config/settings.yaml, read as text: the connect workflow installs only `requests`, not PyYAML."""
+    import re
+    text = (Path(__file__).resolve().parents[1] / "config" / "settings.yaml").read_text(encoding="utf-8")
+    m = re.search(rf'^\s*{re.escape(name)}:\s*"?(\d+)"?', text, re.M)
+    return m.group(1) if m else ""
+
+
+def facebook_page(token: str, want: str, page_id: str = "", get=None) -> dict:
+    """The Page to post to, with its token. `/me/accounts` lists nothing for a Page held through a business
+    portfolio (2026-12-12: the sign-in was accepted and the list came back empty), so the Page is then asked for
+    by its id. Another Page is never taken in its place; a failure says what Facebook granted, never a token."""
+    get = get or requests.get
+    pages = _json(get(f"{FB}/me/accounts", timeout=60, params={
+        "fields": "id,name,access_token", "access_token": token}), "Facebook pages").get("data", [])
+    page = next((pg for pg in pages if want in pg.get("name", "").lower() or (page_id and pg.get("id") == page_id)), None)
+    why = ""
+    if not page and page_id:
+        r = get(f"{FB}/{page_id}", timeout=60, params={"fields": "id,name,access_token", "access_token": token})
+        try:
+            d = r.json()
+        except ValueError:
+            d = {}
+        if r.status_code < 400 and d.get("access_token"):
+            page = d
+        else:
+            why = (d.get("error") or {}).get("message") or ("no Page token in the answer" if r.status_code < 400
+                                                               else f"HTTP {r.status_code}")
+    elif not page and len(pages) == 1:   # no id to go by: the only Page ticked
+        page = pages[0]
+    if page:
+        return page
+    try:
+        granted = [x.get("permission", "") for x in get(f"{FB}/me/permissions", timeout=60, params={
+            "access_token": token}).json().get("data", []) if x.get("status") == "granted"]
+    except Exception:  # noqa: BLE001
+        granted = []
+    sys.exit(f"No Page named like '{want}'. Pages listed: {', '.join(pg.get('name', '') for pg in pages) or 'none'}."
+             + (f" Asked for Page {page_id} by id: {why}." if page_id else "")
+             + f" Permissions granted: {', '.join(granted) or 'unknown'}."
+             " Sign in again and tick the AI This Week Page.")
+
+
 def _json(r, who):
     try:
         data = r.json()
@@ -114,11 +157,7 @@ def check() -> str:
     elif e.get("INSTAGRAM_GRAPH_TOKEN"):   # our own Meta app's Facebook-login token (social.instagram_own_app_poster)
         from pipeline.publish import social
         uid = e.get("INSTAGRAM_USER_ID", "")
-        if not uid:   # read the one line, not the settings loader: this workflow installs only `requests`
-            import re
-            cfg_file = Path(__file__).resolve().parents[1] / "config" / "settings.yaml"
-            m = re.search(r'^\s*instagram_user_id:\s*"?(\d+)"?', cfg_file.read_text(encoding="utf-8"), re.M)
-            uid = m.group(1) if m else ""
+        uid = uid or setting("instagram_user_id")
         try:
             name = social.Instagram(e["INSTAGRAM_GRAPH_TOKEN"], base=social.FB_GRAPH, uid=uid).whoami()
             out.append(f"- Instagram (own app): connected as **@{name}**")
@@ -216,14 +255,10 @@ def exchange(platform: str, raw: str) -> None:
         long = _json(requests.get(f"{FB}/oauth/access_token", timeout=60, params={
             "grant_type": "fb_exchange_token", "client_id": e["META_APP_ID"], "client_secret": e["META_APP_SECRET"],
             "fb_exchange_token": short["access_token"]}), "Facebook long-lived")
-        pages = _json(requests.get(f"{FB}/me/accounts", timeout=60, params={
-            "fields": "id,name,access_token", "access_token": long["access_token"]}), "Facebook pages").get("data", [])
-        want = (e.get("FACEBOOK_PAGE_NAME") or "AI This Week").lower()
-        page = next((pg for pg in pages if want in pg.get("name", "").lower()), pages[0] if len(pages) == 1 else None)
-        if not page:   # a Page token made from a long-lived user token does not expire
-            sys.exit(f"No Page named like '{want}' among: {', '.join(pg.get('name', '') for pg in pages) or 'none'}. "
-                     "Sign in again and tick the AI This Week Page.")
-        print(f"Facebook Page: {page['name']}")
+        # a Page token made from a long-lived user token does not expire
+        page = facebook_page(long["access_token"], (e.get("FACEBOOK_PAGE_NAME") or "AI This Week").lower(),
+                             e.get("FACEBOOK_PAGE_ID") or setting("facebook_page_id"))
+        print(f"Facebook Page: {page.get('name', page['id'])}")
         ok = store_secret("FACEBOOK_PAGE_ID", page["id"]) and store_secret("FACEBOOK_PAGE_TOKEN", page["access_token"])
     elif platform == "tiktok":
         d = _json(requests.post("https://open.tiktokapis.com/v2/oauth/token/", timeout=60,
