@@ -253,9 +253,10 @@ mb = MB(); hb = MB()
 for i in range(I0, I1, 2):
     y = (i + 0.2) * RW
     mb.box(-0.055, 0.055, y, y + 1.0, 3.315, 3.32, 0); hb.box(-0.07, 0.07, y - 0.01, y + 1.01, 3.32, 3.36, 0)
-    l = bpy.data.lights.new("fx", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.11; l.size_y = 1.0; l.energy = 32
+    if i % PERIOD: continue                # one long area light per three fixtures (one per loop period, same power)
+    l = bpy.data.lights.new("fx", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.11; l.size_y = 3.4; l.energy = 96
     l.color = (0.93, 0.96, 1.0); l.use_shadow = True
-    lo = bpy.data.objects.new("fx", l); sc.collection.objects.link(lo); lo.location = (0, y + 0.5, 3.31)
+    lo = bpy.data.objects.new("fx", l); sc.collection.objects.link(lo); lo.location = (0, y + 1.7, 3.31)
 mb.obj("diffusers", [M_DIFF]); hb.obj("housings", [M_HOUS])
 
 # violet ambient fill from above the aisle (a long soft source, like a coloured cove light)
@@ -297,7 +298,7 @@ for fc in curves:
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'ACCURATE'
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
