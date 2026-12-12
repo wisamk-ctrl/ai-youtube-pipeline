@@ -19,7 +19,7 @@ from mathutils import Vector
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0)
 A = ap.parse_args()
@@ -50,21 +50,53 @@ def liquid(name, col, dens):
     nt.links.new(va.outputs[0], nt.nodes["Material Output"].inputs["Volume"]); return m
 
 def pcb_mat():
+    """deep-blue solder mask over copper traces, gold pads and vias. The pattern is a numpy image generated in memory
+    each run (deterministic), one module wide and repeating in x, so the board tiles seamlessly with the module
+    pitch P. Image lookups are far cheaper on CPU than the procedural voronoi/wave version (and bump costs 3 lookups)."""
+    import numpy as np
+    TW, TH = 1024, 2560                                   # x spans P (0.22 m), y spans the board depth (0.54 m)
+    h = np.zeros((TH, TW), np.float32); pad = np.zeros((TH, TW), np.float32)
+    r = random.Random(5)
+    def seg(x, y, l, horiz, w):
+        if horiz:
+            xs = np.arange(x, x + l) % TW; h[max(0, y):min(TH, y + w)][:, xs] = 1.0
+        else:
+            xs = np.arange(x, x + w) % TW; h[max(0, y):min(TH, y + l)][:, xs] = 1.0
+    for k in range(900):                                  # Manhattan traces with 45-degree-free doglegs
+        x, y = r.randrange(TW), r.randrange(TH); w = r.choice([2, 2, 3, 3, 5])
+        for j in range(r.randint(1, 4)):
+            l = r.randint(20, 260); horiz = r.random() < 0.5
+            seg(x, y, l, horiz, w)
+            if horiz: x = (x + l) % TW
+            else: y = min(TH - 1, y + l)
+    for k in range(1400):                                 # vias and pads (exposed gold)
+        x, y = r.randrange(TW), r.randrange(TH - 8); s_ = r.choice([4, 5, 6, 9])
+        xs = np.arange(x, x + s_) % TW; pad[y:y + s_][:, xs] = 1.0
+        if s_ <= 6: pad[y + s_ // 2 - 1:y + s_ // 2 + 1][:, (np.arange(x + s_ // 2 - 1, x + s_ // 2 + 1) % TW)] = 0.0
+    base = np.array(lin("#0b1430")[:3], np.float32); tr = np.array(lin("#1c2d66")[:3], np.float32); gd = np.array(lin("#b8892b")[:3], np.float32)
+    col = base[None, None] * (1 - h[..., None]) + tr[None, None] * h[..., None]
+    col = col * (1 - pad[..., None]) + gd[None, None] * pad[..., None]
+    def img(name, rgb):
+        im = bpy.data.images.new(name, TW, TH, float_buffer=True); im.colorspace_settings.name = 'Non-Color'
+        px = np.concatenate([rgb, np.ones((TH, TW, 1), np.float32)], axis=2)
+        im.pixels.foreach_set(px.ravel()); im.pack(); return im
+    imc = img("pcb_col", col); imd = img("pcb_dat", np.stack([np.maximum(h, pad), pad, np.zeros_like(h)], axis=2))
     m = mat("pcb", "#0b1430", 0.5, 0.0, coat=0.5); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     b.inputs["Coat Roughness"].default_value = 0.15
-    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (240, 240, 1)
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / P, 1 / 0.54, 1); mp.inputs["Location"].default_value = (0, 0.24 / 0.54, 0)
     L.new(tc.outputs["Object"], mp.inputs[0])
-    v = N.new("ShaderNodeTexVoronoi"); v.feature = 'DISTANCE_TO_EDGE'; v.distance = 'CHEBYCHEV'; v.voronoi_dimensions = '2D'
-    L.new(mp.outputs[0], v.inputs["Vector"])
-    tr = N.new("ShaderNodeMapRange"); tr.inputs[1].default_value = 0.035; tr.inputs[2].default_value = 0.0; L.new(v.outputs["Distance"], tr.inputs[0])
-    weave = N.new("ShaderNodeTexWave"); weave.inputs["Scale"].default_value = 1400; weave.inputs["Distortion"].default_value = 0.4
-    L.new(tc.outputs["Object"], weave.inputs["Vector"])
-    mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[6].default_value = lin("#0b1430"); mx.inputs[7].default_value = lin("#1c2d66")
-    L.new(tr.outputs[0], mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
-    h = N.new("ShaderNodeMath"); h.operation = 'MULTIPLY_ADD'; h.inputs[1].default_value = 0.08
-    L.new(weave.outputs["Fac"], h.inputs[0]); L.new(tr.outputs[0], h.inputs[2])
-    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35; bump.inputs["Distance"].default_value = 0.0001
-    L.new(h.outputs[0], bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"]); L.new(bump.outputs[0], b.inputs["Coat Normal"])
+    tc_ = N.new("ShaderNodeTexImage"); tc_.image = imc; tc_.extension = 'REPEAT'; L.new(mp.outputs[0], tc_.inputs[0])
+    td = N.new("ShaderNodeTexImage"); td.image = imd; td.extension = 'REPEAT'; L.new(mp.outputs[0], td.inputs[0])
+    L.new(tc_.outputs["Color"], b.inputs["Base Color"])
+    sp = N.new("ShaderNodeSeparateColor"); L.new(td.outputs["Color"], sp.inputs[0])
+    L.new(sp.outputs[1], b.inputs["Metallic"])
+    ro = N.new("ShaderNodeMapRange"); ro.inputs[3].default_value = 0.5; ro.inputs[4].default_value = 0.25; L.new(sp.outputs[1], ro.inputs[0])
+    L.new(ro.outputs[0], b.inputs["Roughness"])
+    co = N.new("ShaderNodeMapRange"); co.inputs[3].default_value = 0.5; co.inputs[4].default_value = 0.0; L.new(sp.outputs[1], co.inputs[0])
+    L.new(co.outputs[0], b.inputs["Coat Weight"])            # pads are bare metal, no solder-mask coat
+    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35; bump.inputs["Distance"].default_value = 0.00005
+    L.new(sp.outputs[0], bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"]); L.new(bump.outputs[0], b.inputs["Coat Normal"])
     return m
 
 def smudge(m, lo, hi, scale=60.0):
@@ -91,6 +123,7 @@ M = dict(pcb=pcb_mat(), nickel=brushed("nickel", "#c9ccd2", 0.16), copper=mat("c
          tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 380.0),
          warm=liquid("warm", "#FFD27A", 380.0), acryl=smudge(mat("acrylic", "#ffffff", 0.02, 0.0, trans=1.0, ior=1.49), 0.02, 0.2, 70.0),
          smd=mat("smd", "#8f7f66", 0.5), led=mat("led", "#000000", 0.3, 0.0, "#22D3EE", 30))
+M["led"].cycles.emission_sampling = 'NONE'
 
 class MB:
     def __init__(s): s.v, s.f, s.mi = [], [], []
@@ -234,9 +267,9 @@ L.new(mx.outputs[0], N["World Output"].inputs[0])
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.use_persistent_data = True; cy_clamp = 8.0
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.sample_clamp_indirect = cy_clamp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03; cy.adaptive_min_samples = 0
-cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
-cy.max_bounces = 8; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 8; cy.transparent_max_bounces = 4
+cy.samples = A.samples; cy.sample_clamp_indirect = cy_clamp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'FAST'
+cy.max_bounces = 6; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 6; cy.transparent_max_bounces = 4
 cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; sc.world.light_settings.distance = 0.05
 cy.caustics_reflective = cy.caustics_refractive = False; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
