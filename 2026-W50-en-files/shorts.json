@@ -1,0 +1,32 @@
+[
+  {
+    "title": "The UAE licenses data centres",
+    "start": 30.92,
+    "end": 58.95,
+    "file": "short_01.mp4",
+    "episode_start": 35.92,
+    "hook": "Who licenses the building your AI runs in?",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "Meta's agent arrives in the UAE",
+    "start": 254.22,
+    "end": 284.65,
+    "file": "short_02.mp4",
+    "episode_start": 259.22,
+    "hook": "An AI agent that orders for you?",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "NVIDIA before lawmakers",
+    "start": 409.14,
+    "end": 441.13,
+    "file": "short_03.mp4",
+    "episode_start": 414.14,
+    "hook": "NVIDIA's CEO faced lawmakers. What changes for chips?",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

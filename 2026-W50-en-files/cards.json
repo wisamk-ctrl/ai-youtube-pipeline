@@ -1,0 +1,100 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 15.2,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The UAE licenses data centres",
+    "at": 28.16,
+    "seconds": 222.98,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Meta's agent arrives in the UAE",
+    "at": 251.94,
+    "seconds": 155.6,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "And can you see and audit the orders the agent places?",
+    "at": 403.06,
+    "seconds": 5.4,
+    "png": "question_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "NVIDIA before lawmakers",
+    "at": 408.34,
+    "seconds": 101.02,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Koç buys Güntner",
+    "at": 510.16,
+    "seconds": 49.300000000000026,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "An agent on your device",
+    "at": 560.26,
+    "seconds": 69.89999999999993,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "question",
+    "text": "So, what's the point here?",
+    "at": 610.5,
+    "seconds": 3.0,
+    "png": "question_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Anthropic and breaking encryption",
+    "at": 630.96,
+    "seconds": 114.28000000000004,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "question",
+    "text": "And here in the region?",
+    "at": 702.64,
+    "seconds": 3.0,
+    "png": "question_09.png"
+  },
+  {
+    "kind": "question",
+    "text": "And do we have a migration plan?",
+    "at": 741.1,
+    "seconds": 3.8000000000000003,
+    "png": "question_10.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The week's radar",
+    "at": 746.04,
+    "seconds": 86.71999999999998,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The week in summary",
+    "at": 833.56,
+    "seconds": 43.219999999999985,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Closing",
+    "at": 877.58,
+    "seconds": 13.653333000000043,
+    "png": "topic_09.png"
+  }
+]

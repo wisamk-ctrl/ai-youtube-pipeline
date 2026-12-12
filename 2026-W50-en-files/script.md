@@ -35,7 +35,7 @@ Khaleej Times reported the same story.
 The law gives the telecom regulator, the TDRA, a new name: the National Telecommunications Authority.
 
 [Visual: stock rows of servers inside a data centre hall]
-More importantly, it expands the authority's mandate to licensing data centres.
+More importantly, licensing data centres now falls to that renamed authority.
 
 And what exactly will the licence require? That's what we still need to see.
 
@@ -302,8 +302,8 @@ What could change?
 [Visual: stock logistics warehouse with shipping containers]
 Possibly more scrutiny of who the end user is, and maybe changes to purchasing channels and timelines.
 
-[Visual: title Build time buffers into supply plans]
-So supply plans for AI projects need some buffer time.
+[Visual: title Delivery timelines: less predictable]
+So teams planning AI projects may find delivery timelines less predictable.
 
 And while the region writes the rules for its infrastructure, the rules for supply are being written in Washington.
 
@@ -366,7 +366,7 @@ One more agent story, this time on your own device.
 This is NVIDIA's own account, on its blog.
 
 [Visual: stock long data centre corridor with server racks, blue light]
-According to NVIDIA, the agent from Perplexity, the AI search engine company, runs on its chips in the cloud.
+According to NVIDIA, the agent from Perplexity, the AI search engine company, runs on NVIDIA chips in the cloud.
 
 [Pause]
 

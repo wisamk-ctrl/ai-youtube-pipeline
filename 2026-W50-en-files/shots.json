@@ -1,0 +1,1990 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 0.0,
+  "end": 4.7,
+  "seconds": 4.7,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation"
+  ],
+  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "line": "A new UAE law puts data centres under official licensing"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "long data centre corridor with server racks, blue light",
+  "start": 4.7,
+  "end": 9.3,
+  "seconds": 4.6,
+  "notes": [],
+  "asset": "shot_001_stock.mp4",
+  "line": "So who's going to license the place where your AI actually runs?"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Who's writing the rules?",
+  "start": 9.3,
+  "end": 14.7,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "500163a6ecb531550960b4c3.mp4",
+  "line": "In this episode: who's writing the rules for AI in our region"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 14.7,
+  "end": 27.76,
+  "seconds": 13.06,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop"
+  ],
+  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek, and I've spent 25 years in enterprise software, across the Middle East Türkiye and Africa"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Licensing data centres",
+  "start": 27.76,
+  "end": 31.28,
+  "seconds": 3.52,
+  "notes": [],
+  "asset": "87fe42c281fa0ba59662afce.mp4",
+  "line": "Let's start with the story closest to home"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b0b7a92294",
+  "start": 31.28,
+  "end": 34.28,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "e036a362b61400e006d6969c.mp4",
+  "line": "The details come from Gulf News"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "e350f29851",
+  "start": 34.28,
+  "end": 38.04,
+  "seconds": 3.76,
+  "notes": [],
+  "asset": "4d961926b0bdaa13be7e1ad6.mp4",
+  "line": "Khaleej Times reported the same story"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The authority gets a new name",
+  "start": 38.04,
+  "end": 46.4,
+  "seconds": 8.36,
+  "notes": [],
+  "asset": "dfd4d066ecc780ba6fc7339d.mp4",
+  "line": "The law gives the telecom regulator, the TDRA a new name: the National Telecommunications Authority"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of servers inside a data centre hall",
+  "start": 46.4,
+  "end": 52.7,
+  "seconds": 6.3,
+  "notes": [
+   "split: long visual",
+   "no stock result; our own library clip «data center server racks, blue light, animation»"
+  ],
+  "asset": "1c3fcc0a817ad57a26f7be0d.mp4",
+  "line": "More importantly, licensing data centres now falls to that renamed authority"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "rows of servers inside a data centre hall",
+  "start": 52.7,
+  "end": 59.0,
+  "seconds": 6.3,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; our own library clip «server hall with one dark row of racks»"
+  ],
+  "asset": "65456221ee9db1d6277a4fa5.mp4",
+  "line": "And what exactly will the licence require? That's what we still need to see"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4b4c608ce5",
+  "start": 59.0,
+  "end": 67.28,
+  "seconds": 8.28,
+  "notes": [],
+  "asset": "0346abbf7ef42a7f64613993.mp4",
+  "line": "The same week, the Emirates News Agency, WAM carried remarks from G42, the Abu Dhabi AI company"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with glowing network connections animation",
+  "start": 67.28,
+  "end": 73.06,
+  "seconds": 5.78,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_011_stock.mp4",
+  "line": "The company says the UAE's data centres could"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital globe with glowing network connections animation",
+  "start": 73.06,
+  "end": 78.84,
+  "seconds": 5.78,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_012_stock.mp4",
+  "line": "serve nearly half of Africa, and more than half of Europe"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "dcf77b4262",
+  "start": 78.84,
+  "end": 85.88,
+  "seconds": 7.04,
+  "notes": [],
+  "asset": "ebcdede15f57e88801252dc1.mp4",
+  "line": "And du, the UAE telecom company, launched a sub-brand dedicated to data centres"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "technology exhibition hall with large screens",
+  "start": 85.88,
+  "end": 91.24,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "shot_014_stock.mp4",
+  "line": "The announcement came at the GITEX tech show in Dubai, according to Zawya"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "40011ce71d",
+  "start": 91.24,
+  "end": 98.01,
+  "seconds": 6.77,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "0da65e171f79fd63a84103f7.mp4",
+  "line": "And Semafor reports that G42 has hit a milestone in building the UAE-US AI campus"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "40011ce71d",
+  "start": 98.01,
+  "end": 104.78,
+  "seconds": 6.77,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "0da65e171f79fd63a84103f7.mp4",
+  "line": "That's the news Here's what it means"
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What does it mean?",
+  "start": 104.78,
+  "end": 108.88,
+  "seconds": 4.1,
+  "notes": [],
+  "asset": "3ba1ce727a3335b5e086a450.mp4",
+  "line": "The UAE is building a lot of computing power"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "An official licensing body",
+  "start": 108.88,
+  "end": 115.52,
+  "seconds": 6.64,
+  "notes": [],
+  "asset": "af179cf0748a5110ed1ecca8.mp4",
+  "line": "At the same time, it's putting an official body in charge of licensing the buildings that run that power"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where does the model run?",
+  "start": 115.52,
+  "end": 122.15,
+  "seconds": 6.63,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "713fdd94a9ceddcc4f6ebde2.mp4",
+  "line": "So the question \"where does the model run?\" now has a licensing authority behind it"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Where does the model run?",
+  "start": 122.15,
+  "end": 128.78,
+  "seconds": 6.63,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "713fdd94a9ceddcc4f6ebde2.mp4",
+  "line": "It's not just a technical question anymore So what does this mean for us?"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A licensed data centre",
+  "start": 128.78,
+  "end": 136.04,
+  "seconds": 7.26,
+  "notes": [],
+  "asset": "00b10e75140c1ba1aaeacf0a.mp4",
+  "line": "A company hosting data or AI systems in the UAE may end up dealing with a licensed data centre"
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "compliance team reviewing paperwork in an office",
+  "start": 136.04,
+  "end": 144.14,
+  "seconds": 8.1,
+  "notes": [],
+  "asset": "shot_022_stock.mp4",
+  "line": "So procurement, data localisation and compliance could get a clear reference point: the licence itself"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "world map with glowing data connections",
+  "start": 144.14,
+  "end": 148.77,
+  "seconds": 4.63,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_023_stock.mp4",
+  "line": "And for companies in Africa and Europe, if"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "world map with glowing data connections",
+  "start": 148.77,
+  "end": 153.4,
+  "seconds": 4.63,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_024_stock.mp4",
+  "line": "G42's claim holds up, the UAE becomes a hosting option worth taking seriously"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employee working on a laptop in an office",
+  "start": 153.4,
+  "end": 158.24,
+  "seconds": 4.84,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_025_stock.mp4",
+  "line": "And you, as an employee? The data centre your tools run on could soon"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "employee working on a laptop in an office",
+  "start": 158.24,
+  "end": 163.08,
+  "seconds": 4.84,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_026_stock.mp4",
+  "line": "hold a UAE licence, and you can ask about it"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "abstract network nodes animation",
+  "start": 163.08,
+  "end": 168.17,
+  "seconds": 5.09,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_027_stock.mp4",
+  "line": "And that's the thread running through this whole episode: who controls AI in the region?"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "abstract network nodes animation",
+  "start": 168.17,
+  "end": 173.26,
+  "seconds": 5.09,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_028_stock.mp4",
+  "line": "The rules on that question are being written right now"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A question for your hosting provider",
+  "start": 173.26,
+  "end": 179.68,
+  "seconds": 6.42,
+  "notes": [],
+  "asset": "ceed18ef6a161c32940c995d.mp4",
+  "line": "Here's a question worth asking your hosting provider: is the facility licensed under the new law?"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data centre security door access control",
+  "start": 179.68,
+  "end": 188.54,
+  "seconds": 8.86,
+  "notes": [],
+  "asset": "shot_030_stock.mp4",
+  "line": "And what does the licence require on data localisation and incident reporting? We'll be watching what rules the authority puts out"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Wissam's view",
+  "start": 188.54,
+  "end": 192.96,
+  "seconds": 4.42,
+  "notes": [],
+  "asset": "6cd8b9abe212e2deb8a4fddc.mp4",
+  "line": "What comes next is my personal view, not news"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing circuit board macro",
+  "start": 192.96,
+  "end": 196.7,
+  "seconds": 3.74,
+  "notes": [],
+  "asset": "shot_032_stock.mp4",
+  "line": "I think licensing is a logical step"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers walking through a data centre hall",
+  "start": 196.7,
+  "end": 203.44,
+  "seconds": 6.74,
+  "notes": [],
+  "asset": "shot_033_stock.mp4",
+  "line": "If you build a facility that runs sensitive systems, you're responsible for what happens inside it"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The responsibility sits with the facility owner",
+  "start": 203.44,
+  "end": 211.46,
+  "seconds": 8.02,
+  "notes": [],
+  "asset": "63cc184bdb940aff98cb69d2.mp4",
+  "line": "Just as a factory owner is responsible for safety there, a data centre owner is responsible for what it hosts"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "checklist and audit documents on a desk",
+  "start": 211.46,
+  "end": 218.92,
+  "seconds": 7.46,
+  "notes": [],
+  "asset": "shot_035_stock.mp4",
+  "line": "The practical part is that a licence gives companies a clear question to ask, instead of general promises"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Auditing from day one",
+  "start": 218.92,
+  "end": 225.96,
+  "seconds": 7.04,
+  "notes": [],
+  "asset": "cbf7351057cda87e0af637e0.mp4",
+  "line": "And if auditing and logs are built in from day one, this could become an advantage for the region, not a burden"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small team working on laptops in a bright office",
+  "start": 225.96,
+  "end": 231.6,
+  "seconds": 5.64,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_037_stock.mp4",
+  "line": "But there's another side worth talking about If licensing is complicated or unclear, it"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "small team working on laptops in a bright office",
+  "start": 231.6,
+  "end": 237.24,
+  "seconds": 5.64,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_038_stock.mp4",
+  "line": "slows down small companies and only serves the big players"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Clear rules for everyone",
+  "start": 237.24,
+  "end": 242.74,
+  "seconds": 5.5,
+  "notes": [
+   "card held 11s",
+   "split: long visual"
+  ],
+  "asset": "cad4ebd6847c673cfabb57a4.mp4",
+  "line": "So what matters is that the rules are published and clear to everyone"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Clear rules for everyone",
+  "start": 242.74,
+  "end": 248.24,
+  "seconds": 5.5,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "cad4ebd6847c673cfabb57a4.mp4",
+  "line": "And a licence on its own isn't enough What matters is what it requires, and who checks"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 248.24,
+  "end": 251.54,
+  "seconds": 3.3,
+  "notes": [
+   "after a card: house animation",
+   "house shot; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "line": "that it's actually applied"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AI agents",
+  "start": 251.54,
+  "end": 254.6,
+  "seconds": 3.06,
+  "notes": [],
+  "asset": "e4d4842414817f6af1d004ee.mp4",
+  "line": "Now, on to agents"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "10ab170808",
+  "start": 254.6,
+  "end": 261.44,
+  "seconds": 6.84,
+  "notes": [],
+  "asset": "52e8b9a81f4b6bb5059f767b.mp4",
+  "line": "According to The National, Meta has launched its AI agent in the UAE and the rest of the Gulf"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "7811feace0",
+  "start": 261.44,
+  "end": 265.78,
+  "seconds": 4.34,
+  "notes": [],
+  "asset": "b39d673f5283cc26e27a1e7f.mp4",
+  "line": "It's called Muse, and it doesn't just answer questions"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Muse: it books, it orders, it follows through",
+  "start": 265.78,
+  "end": 271.68,
+  "seconds": 5.9,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "39ff1140b4665f3a3a507d08.mp4",
+  "line": "It opens a browser, fills in forms and chases up a refund request"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Muse: it books, it orders, it follows through",
+  "start": 271.68,
+  "end": 277.58,
+  "seconds": 5.9,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "39ff1140b4665f3a3a507d08.mp4",
+  "line": "It books a ride, reorders your groceries, and keeps working even after you close the app"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "glowing neural network core pulsing with light, slow push-in",
+  "start": 277.58,
+  "end": 284.4,
+  "seconds": 6.82,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_047_generated.mp4",
+  "line": "The agent runs on a Meta model that the company describes as the first model from its superintelligence labs"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "generated",
+  "payload": "glowing neural network core pulsing with light, slow push-in",
+  "start": 284.4,
+  "end": 291.22,
+  "seconds": 6.82,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_048_generated.mp4",
+  "line": "And according to Meta, it asks for your approval before it sends an email or buys anything"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing servers animation",
+  "start": 291.22,
+  "end": 296.1,
+  "seconds": 4.88,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_049_stock.mp4",
+  "line": "Also according to Meta, each Muse runs on its"
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cloud computing servers animation",
+  "start": 296.1,
+  "end": 300.98,
+  "seconds": 4.88,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_050_stock.mp4",
+  "line": "own virtual computer in the cloud, and it doesn't see passwords or payment details"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "online shopping on a smartphone",
+  "start": 300.98,
+  "end": 309.68,
+  "seconds": 8.7,
+  "notes": [],
+  "asset": "shot_051_stock.mp4",
+  "line": "Launch partners in the UAE include Careem and Noon Also LuLu and Carrefour, among others"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "2e23d440f5",
+  "start": 309.68,
+  "end": 314.52,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "54d7199d21774768754c03dc.mp4",
+  "line": "And a few days before that, Muse launched in the European Union"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6be8f84bf0",
+  "start": 314.52,
+  "end": 321.44,
+  "seconds": 6.92,
+  "notes": [],
+  "asset": "fa34fc0d598904bcc14f9058.mp4",
+  "line": "According to Webrazzi, the Turkish tech site it's free for most use, with optional subscriptions"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Careem: its own agent, a day before Muse",
+  "start": 321.44,
+  "end": 326.97,
+  "seconds": 5.53,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "adf71cf0c1bd3f1797f46237.mp4",
+  "line": "And here's the regional angle: one day before Muse launched, Careem unveiled its own agent"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Careem: its own agent, a day before Muse",
+  "start": 326.97,
+  "end": 332.5,
+  "seconds": 5.53,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "adf71cf0c1bd3f1797f46237.mp4",
+  "line": "It's called AskCareem, and it's still in beta"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AskCareem · Dubai and Amman",
+  "start": 332.5,
+  "end": 337.19,
+  "seconds": 4.69,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "55a326ac5c8cd33c2a2b974b.mp4",
+  "line": "It's available to Careem Plus subscribers in"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "AskCareem · Dubai and Amman",
+  "start": 337.19,
+  "end": 341.88,
+  "seconds": 4.69,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "55a326ac5c8cd33c2a2b974b.mp4",
+  "line": "Dubai, and here in Amman, and it supports 25 languages"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand tapping confirm on a smartphone screen",
+  "start": 341.88,
+  "end": 347.63,
+  "seconds": 5.75,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_058_stock.mp4",
+  "line": "And it won't go ahead with a booking or a payment until the customer confirms"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand tapping confirm on a smartphone screen",
+  "start": 347.63,
+  "end": 353.38,
+  "seconds": 5.75,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_059_stock.mp4",
+  "line": "That's the news Now, what does it mean?"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What does it mean?",
+  "start": 353.38,
+  "end": 356.5,
+  "seconds": 3.12,
+  "notes": [],
+  "asset": "3ba1ce727a3335b5e086a450.mp4",
+  "line": "Brands in the region have three options"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team planning strategy at a whiteboard",
+  "start": 356.5,
+  "end": 361.33,
+  "seconds": 4.83,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_061_stock.mp4",
+  "line": "Be inside Meta's agent, build their own agent or do both, like Careem"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team planning strategy at a whiteboard",
+  "start": 361.33,
+  "end": 366.16,
+  "seconds": 4.83,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_062_stock.mp4",
+  "line": "Who's going to feel this difference here?"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Who owns the customer relationship?",
+  "start": 366.16,
+  "end": 370.88,
+  "seconds": 4.72,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a220ea7373575a656a0ae8b0.mp4",
+  "line": "Stores and apps, first Because the question now is: does the customer"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Who owns the customer relationship?",
+  "start": 370.88,
+  "end": 375.6,
+  "seconds": 4.72,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a220ea7373575a656a0ae8b0.mp4",
+  "line": "reach you through your own app, or through another company's agent?"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customer data flowing between devices animation",
+  "start": 375.6,
+  "end": 381.84,
+  "seconds": 6.24,
+  "notes": [],
+  "asset": "shot_065_stock.mp4",
+  "line": "And that changes who owns the customer relationship and where the data flows"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "cyber security shield animation",
+  "start": 381.84,
+  "end": 386.6,
+  "seconds": 4.76,
+  "notes": [],
+  "asset": "shot_066_stock.mp4",
+  "line": "Security teams may start seeing agents filling in forms on their websites"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hand holding a smartphone close-up",
+  "start": 386.6,
+  "end": 391.84,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "shot_067_stock.mp4",
+  "line": "And for you as a user: the agent may be the one placing the order for you"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The approval screen and the activity log",
+  "start": 391.84,
+  "end": 397.58,
+  "seconds": 5.74,
+  "notes": [],
+  "asset": "147552a7dc3de8a01c8351fb.mp4",
+  "line": "So the approval screen and the activity log are now your oversight tools"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business meeting in a modern office",
+  "start": 397.58,
+  "end": 403.54,
+  "seconds": 5.96,
+  "notes": [
+   "absorbed a 1.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "shot_069_stock.mp4",
+  "line": "A question worth asking your brand team: what data does the Meta integration share?"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business meeting in a modern office",
+  "start": 403.54,
+  "end": 409.5,
+  "seconds": 5.96,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_070_stock.mp4",
+  "line": "And can you see and audit the orders the agent places? Next, chips"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 409.5,
+  "end": 415.04,
+  "seconds": 5.54,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "7bd5119405dbb89faa3a2472.mp4",
+  "line": "Jensen Huang, the CEO of NVIDIA, spoke before US lawmakers"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0cd6a6f0c6",
+  "start": 415.04,
+  "end": 422.12,
+  "seconds": 7.08,
+  "notes": [],
+  "asset": "02d8ed0cdbbbbbcfeb085823.mp4",
+  "line": "According to NPR and the BBC, he said NVIDIA will overhaul the way it sells chips outside the US"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "6f1783f7df",
+  "start": 422.12,
+  "end": 427.36,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "9218c6ec02e8014ff3be8777.mp4",
+  "line": "And The New York Times says the pledge is aimed at preventing smuggling"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 427.36,
+  "end": 433.26,
+  "seconds": 5.9,
+  "notes": [
+   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_074_photo.mp4",
+  "line": "After the closed-door hearing, lawmakers slammed him, according to CNBC"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "3568053c67",
+  "start": 433.26,
+  "end": 441.18,
+  "seconds": 7.92,
+  "notes": [],
+  "asset": "a85fbba092535747256e8399.mp4",
+  "line": "And a few days earlier, AP wrote that NVIDIA would face more scrutiny after a tough week for Huang in Washington"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips moving on an automated production line",
+  "start": 441.18,
+  "end": 448.81,
+  "seconds": 7.63,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_076_stock.mp4",
+  "line": "According to NVIDIA's published remarks, it wants to lease its systems to cloud providers outside the US instead of selling them, and"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips moving on an automated production line",
+  "start": 448.81,
+  "end": 456.45,
+  "seconds": 7.63,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_077_stock.mp4",
+  "line": "keep ownership itself And who exactly will the change apply to, and from when?"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "semiconductor chips moving on an automated production line",
+  "start": 456.45,
+  "end": 464.08,
+  "seconds": 7.63,
+  "notes": [
+   "split: part 3 of a long visual"
+  ],
+  "asset": "shot_078_stock.mp4",
+  "line": "That's what we still need to see That's the news Here's the read"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What does it mean?",
+  "start": 464.08,
+  "end": 469.1,
+  "seconds": 5.02,
+  "notes": [
+   "absorbed a 2.1s visual shot",
+   "split: long visual"
+  ],
+  "asset": "3ba1ce727a3335b5e086a450.mp4",
+  "line": "If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What does it mean?",
+  "start": 469.1,
+  "end": 474.12,
+  "seconds": 5.02,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "3ba1ce727a3335b5e086a450.mp4",
+  "line": "sold outside the US reaches you What could change?"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "logistics warehouse with shipping containers",
+  "start": 474.12,
+  "end": 481.46,
+  "seconds": 7.34,
+  "notes": [],
+  "asset": "shot_081_stock.mp4",
+  "line": "Possibly more scrutiny of who the end user is, and maybe changes to purchasing channels and timelines"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Delivery timelines: less predictable",
+  "start": 481.46,
+  "end": 487.88,
+  "seconds": 6.42,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "b20d8513637d24df86c70e76.mp4",
+  "line": "So teams planning AI projects may find delivery timelines less predictable"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Delivery timelines: less predictable",
+  "start": 487.88,
+  "end": 494.3,
+  "seconds": 6.42,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "b20d8513637d24df86c70e76.mp4",
+  "line": "And while the region writes the rules for its infrastructure, the rules for supply are being written in Washington"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A question for your distributor or cloud provider",
+  "start": 494.3,
+  "end": 499.57,
+  "seconds": 5.27,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a1b04a7fbc0839084168b6cd.mp4",
+  "line": "The question worth asking your distributor or cloud provider: what will the new approach"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A question for your distributor or cloud provider",
+  "start": 499.57,
+  "end": 504.84,
+  "seconds": 5.27,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a1b04a7fbc0839084168b6cd.mp4",
+  "line": "require from buyers here? And will it affect delivery timelines?"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network cables connected to a server switch",
+  "start": 504.84,
+  "end": 509.76,
+  "seconds": 4.92,
+  "notes": [],
+  "asset": "shot_086_stock.mp4",
+  "line": "We'll be watching whether NVIDIA publishes the rest of the details"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data centre cooling fans and industrial units",
+  "start": 509.76,
+  "end": 513.6,
+  "seconds": 3.84,
+  "notes": [],
+  "asset": "shot_087_stock.mp4",
+  "line": "From Türkiye, a story about the layer nobody sees"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "4f2dcd648c",
+  "start": 513.6,
+  "end": 516.6,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "c8f31d90ddb0cd0b7a52e38b.mp4",
+  "line": "This one's from Bloomberg"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "75% | Koç's stake in Güntner",
+  "start": 516.6,
+  "end": 521.92,
+  "seconds": 5.32,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "264a0130e37db3abad459ad7.mp4",
+  "line": "Türkiye's Koç Group is buying 75% of Güntner"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "75% | Koç's stake in Güntner",
+  "start": 521.92,
+  "end": 527.24,
+  "seconds": 5.32,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "264a0130e37db3abad459ad7.mp4",
+  "line": "a German cooling company And the deal values the whole company, according"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$1.8 billion | Valuation of the whole company",
+  "start": 527.24,
+  "end": 532.56,
+  "seconds": 5.32,
+  "notes": [],
+  "asset": "e010f2a76d16c2b753138b50.mp4",
+  "line": "to Bloomberg, at about $1.8 billion"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "large data centre building exterior with cooling units",
+  "start": 532.56,
+  "end": 537.68,
+  "seconds": 5.12,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_092_stock.mp4",
+  "line": "And according to TRT World, Koç has its eye on the expansion of AI data centres"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "large data centre building exterior with cooling units",
+  "start": 537.68,
+  "end": 542.8,
+  "seconds": 5.12,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_093_stock.mp4",
+  "line": "Why does this matter to us here in the region?"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Cooling and the Gulf heat",
+  "start": 542.8,
+  "end": 548.54,
+  "seconds": 5.74,
+  "notes": [],
+  "asset": "0878daa50e63b232a9710681.mp4",
+  "line": "Cooling is a big challenge for any data centre especially with Gulf summer heat"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A company from our region in the physical layer",
+  "start": 548.54,
+  "end": 553.78,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "b83db4843b6fa2abee2b0b8e.mp4",
+  "line": "And a group from our region is buying a company in that physical layer"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A question for operators",
+  "start": 553.78,
+  "end": 559.86,
+  "seconds": 6.08,
+  "notes": [],
+  "asset": "93cec1f1f70745d84ee8eb90.mp4",
+  "line": "The question for operators: will Güntner's products reach projects in the Gulf and Türkiye?"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The company's own words",
+  "start": 559.86,
+  "end": 564.38,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "79595a4a396e1c51c3186c28.mp4",
+  "line": "One more agent story, this time on your own device"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "f86062a39c",
+  "start": 564.38,
+  "end": 568.72,
+  "seconds": 4.34,
+  "notes": [],
+  "asset": "ebad98d54e161a7db9e79a0a.mp4",
+  "line": "This is NVIDIA's own account, on its blog"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "long data centre corridor with server racks, blue light",
+  "start": 568.72,
+  "end": 577.12,
+  "seconds": 8.4,
+  "notes": [],
+  "asset": "shot_099_stock.mp4",
+  "line": "According to NVIDIA, the agent from Perplexity the AI search engine company, runs on NVIDIA chips in the cloud"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A local version on your device",
+  "start": 577.12,
+  "end": 582.85,
+  "seconds": 5.73,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "4ba074218fea39c960fd83a5.mp4",
+  "line": "And there's a version that runs locally on NVIDIA desktop machines, with open models from NVIDIA"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A local version on your device",
+  "start": 582.85,
+  "end": 588.58,
+  "seconds": 5.73,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "4ba074218fea39c960fd83a5.mp4",
+  "line": "NVIDIA says that way the data stays fully private"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "etisalat: sovereignty means control",
+  "start": 588.58,
+  "end": 594.66,
+  "seconds": 6.08,
+  "notes": [],
+  "asset": "e568ac85b919c8be773517bf.mp4",
+  "line": "On the other hand, etisalat said at GITEX that sovereign AI means control"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI processor on a circuit board close-up",
+  "start": 594.66,
+  "end": 603.36,
+  "seconds": 8.7,
+  "notes": [],
+  "asset": "shot_103_stock.mp4",
+  "line": "And its AI factory, a data centre built to run AI, runs on American NVIDIA chips, according to Tech Times"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 603.36,
+  "end": 608.57,
+  "seconds": 5.21,
+  "notes": [
+   "split: long visual",
+   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_104_photo.mp4",
+  "line": "And Bloomberg describes Huang as turning NVIDIA into the world's gatekeeper of computing power"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 608.57,
+  "end": 613.78,
+  "seconds": 5.21,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_105_photo.mp4",
+  "line": "So, what's the point here?"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Control over data",
+  "start": 613.78,
+  "end": 618.55,
+  "seconds": 4.77,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "a833db96f5386f3aa12a131d.mp4",
+  "line": "Local agents are being pitched as a way to keep control over your data"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Control over data",
+  "start": 618.55,
+  "end": 623.32,
+  "seconds": 4.77,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "a833db96f5386f3aa12a131d.mp4",
+  "line": "But control over data isn't the same as independence in supply"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A question for your agent provider",
+  "start": 623.32,
+  "end": 630.56,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "207fff35a029b53f889ff52b.mp4",
+  "line": "The question for any agent provider: what runs locally, what goes to the cloud, and who decides?"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "padlock encryption digital animation",
+  "start": 630.56,
+  "end": 634.28,
+  "seconds": 3.72,
+  "notes": [],
+  "asset": "shot_109_stock.mp4",
+  "line": "One last story, from the world of models"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "b6b91bf5b0",
+  "start": 634.28,
+  "end": 642.4,
+  "seconds": 8.12,
+  "notes": [],
+  "asset": "4f0ed33d6ebcb8b820df0b91.mp4",
+  "line": "Anthropic, the company behind the Claude assistant has expanded its cybersecurity safeguards on three Claude models"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital lock and binary code animation",
+  "start": 642.4,
+  "end": 650.82,
+  "seconds": 8.42,
+  "notes": [],
+  "asset": "shot_111_stock.mp4",
+  "line": "The goal, according to the company: to stop the models from developing ways to break the encryption used in real-world systems"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "754c6dfe62",
+  "start": 650.82,
+  "end": 656.22,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "c0f4911d7c4cfcaf24a300b7.mp4",
+  "line": "According to CNBC, this came after a joint statement with OpenAI"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Weaknesses in some encryption",
+  "start": 656.22,
+  "end": 662.34,
+  "seconds": 6.12,
+  "notes": [],
+  "asset": "95d0ebf14b8c039420b4702f.mp4",
+  "line": "The two companies said their models found weaknesses in some of the encryption that protects the internet"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Not an immediate threat to people",
+  "start": 662.34,
+  "end": 666.76,
+  "seconds": 4.42,
+  "notes": [],
+  "asset": "b81ed2f805c6788c22ed9bff.mp4",
+  "line": "And they stressed that this isn't an immediate threat to people"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Joint statement: NSA and CISA",
+  "start": 666.76,
+  "end": 672.09,
+  "seconds": 5.33,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "80fddb441c493ae559a6fab8.mp4",
+  "line": "A few days earlier, the US National Security Agency"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Joint statement: NSA and CISA",
+  "start": 672.09,
+  "end": 677.42,
+  "seconds": 5.33,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "80fddb441c493ae559a6fab8.mp4",
+  "line": "the NSA, together with the US cybersecurity agency, CISA, put out a joint statement"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "quantum computing processor close-up",
+  "start": 677.42,
+  "end": 683.68,
+  "seconds": 6.26,
+  "notes": [],
+  "asset": "shot_117_stock.mp4",
+  "line": "The statement called for an immediate move to encryption that can stand up to quantum computers"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Sam Altman | Sam Altman, CEO of OpenAI",
+  "start": 683.68,
+  "end": 688.92,
+  "seconds": 5.24,
+  "notes": [
+   "photo: File:Sam Altman CropEdit James Tamim.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_118_photo.mp4",
+  "line": "And OpenAI's CEO, Sam Altman, talked about this on a podcast"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "06bf258487",
+  "start": 688.92,
+  "end": 696.54,
+  "seconds": 7.62,
+  "notes": [],
+  "asset": "a3a1354a2ab354f3af35be81.mp4",
+  "line": "According to the BBC, he said the US government wants to oversee AI companies' work on encryption"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmer editing code in a code editor",
+  "start": 696.54,
+  "end": 701.27,
+  "seconds": 4.73,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_120_stock.mp4",
+  "line": "And according to Anthropic, users can still fix old encryption settings in their code"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "programmer editing code in a code editor",
+  "start": 701.27,
+  "end": 706.0,
+  "seconds": 4.73,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_121_stock.mp4",
+  "line": "And here in the region?"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "digital government services on a laptop",
+  "start": 706.0,
+  "end": 714.42,
+  "seconds": 8.42,
+  "notes": [],
+  "asset": "shot_122_stock.mp4",
+  "line": "Our banks and government bodies use the same kinds of encryption that are common around the world, so the migration question concerns them too"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Technology Innovation Institute · Abu Dhabi",
+  "start": 714.42,
+  "end": 721.15,
+  "seconds": 6.73,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "b3b4b5ac63869a372cb3e812.mp4",
+  "line": "And the Technology Innovation Institute, TII in Abu Dhabi said it's working on cybersecurity"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Technology Innovation Institute · Abu Dhabi",
+  "start": 721.15,
+  "end": 727.88,
+  "seconds": 6.73,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "b3b4b5ac63869a372cb3e812.mp4",
+  "line": "and on encryption that can stand up to quantum computers, and it brought that work to GITEX"
+ },
+ {
+  "n": 126,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Encryption is our issue now",
+  "start": 727.88,
+  "end": 733.28,
+  "seconds": 5.4,
+  "notes": [],
+  "asset": "c7db3552a10de54db8bf5d48.mp4",
+  "line": "So encryption is now an issue right here, not just in Washington"
+ },
+ {
+  "n": 127,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "information security team at work in an office",
+  "start": 733.28,
+  "end": 739.46,
+  "seconds": 6.18,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_126_stock.mp4",
+  "line": "The question for your chief information security officer, your CISO: do we have an inventory"
+ },
+ {
+  "n": 128,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "information security team at work in an office",
+  "start": 739.46,
+  "end": 745.64,
+  "seconds": 6.18,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_127_stock.mp4",
+  "line": "of where we use encryption? And do we have a migration plan?"
+ },
+ {
+  "n": 129,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The week's radar",
+  "start": 745.64,
+  "end": 748.64,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "56b40e1fa27748d06470750e.mp4",
+  "line": "The week's radar, quickly"
+ },
+ {
+  "n": 130,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "George Osborne | George Osborne, former UK finance minister",
+  "start": 748.64,
+  "end": 755.59,
+  "seconds": 6.95,
+  "notes": [
+   "split: long visual",
+   "no checked photo; house network animation"
+  ],
+  "asset": "9cb7b8c20f7cc5e2b13ade84.mp4",
+  "line": "At GITEX, George Osborne, the former UK finance minister, talked about who's really making the call"
+ },
+ {
+  "n": 131,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "George Osborne | George Osborne, former UK finance minister",
+  "start": 755.59,
+  "end": 762.62,
+  "seconds": 7.03,
+  "notes": [
+   "split: part 2 of a long visual",
+   "photo: File:Ed Balls and George Osborne at SXSW London 2025 01.jpg (CC BY-SA 4.0)"
+  ],
+  "asset": "shot_130_photo.mp4",
+  "line": "Osborne now leads OpenAI's work with countries and he said it's governments that are making the call"
+ },
+ {
+  "n": 132,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0ba471c408",
+  "start": 762.62,
+  "end": 768.57,
+  "seconds": 5.95,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "650f3578e0c76d3454cd306e.mp4",
+  "line": "And according to The National, he pointed to the UAE as an example"
+ },
+ {
+  "n": 133,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "0ba471c408",
+  "start": 768.57,
+  "end": 774.52,
+  "seconds": 5.95,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "650f3578e0c76d3454cd306e.mp4",
+  "line": "Which brings us back to the same question of control we started with And from Microsoft"
+ },
+ {
+  "n": 134,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Brad Smith | Brad Smith, President of Microsoft",
+  "start": 774.52,
+  "end": 782.74,
+  "seconds": 8.22,
+  "notes": [
+   "photo: File:Brad Smith - Microsoft - 01.jpg (CC BY 2.0)"
+  ],
+  "asset": "shot_133_photo.mp4",
+  "line": "The company's president, Brad Smith, called for mandatory safety testing for advanced models according to Khaleej Times"
+ },
+ {
+  "n": 135,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "8e48abad10",
+  "start": 782.74,
+  "end": 790.96,
+  "seconds": 8.22,
+  "notes": [],
+  "asset": "d3a78b8188e08ff014a39c32.mp4",
+  "line": "And according to Tom's Hardware, Microsoft also called for identity checks on customers of computing power, like banks do"
+ },
+ {
+  "n": 136,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server rack with network cables in a cloud data centre",
+  "start": 790.96,
+  "end": 796.34,
+  "seconds": 5.38,
+  "notes": [],
+  "asset": "shot_135_stock.mp4",
+  "line": "So anyone renting computing power might be asked to identify themselves"
+ },
+ {
+  "n": 137,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "99d015937e",
+  "start": 796.34,
+  "end": 802.34,
+  "seconds": 6.0,
+  "notes": [],
+  "asset": "565441e7dcf8b713240c6159.mp4",
+  "line": "And from Abu Dhabi: Core42, part of G42, announced a new platform"
+ },
+ {
+  "n": 138,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing data streams routing through a network animation",
+  "start": 802.34,
+  "end": 808.45,
+  "seconds": 6.11,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_137_stock.mp4",
+  "line": "It's called Compass One, and it routes every request based on policy, sovereignty and cost"
+ },
+ {
+  "n": 139,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing data streams routing through a network animation",
+  "start": 808.45,
+  "end": 814.56,
+  "seconds": 6.11,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_138_stock.mp4",
+  "line": "And it rejects anything outside the rules with a clear reason"
+ },
+ {
+  "n": 140,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "language model neural network animation",
+  "start": 814.56,
+  "end": 819.49,
+  "seconds": 4.93,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "shot_139_stock.mp4",
+  "line": "It includes a catalogue of Emirati models, like Jais"
+ },
+ {
+  "n": 141,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "language model neural network animation",
+  "start": 819.49,
+  "end": 824.42,
+  "seconds": 4.93,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "shot_140_stock.mp4",
+  "line": "And according to Middle East AI News, there's no price or launch date yet"
+ },
+ {
+  "n": 142,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The rule inside the system",
+  "start": 824.42,
+  "end": 833.16,
+  "seconds": 8.74,
+  "notes": [],
+  "asset": "5e4c8965922c9571786529e6.mp4",
+  "line": "Why does it matter? Because it turns the question \"where does the model run?\" into a rule inside the system itself"
+ },
+ {
+  "n": 143,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The week in summary",
+  "start": 833.16,
+  "end": 836.72,
+  "seconds": 3.56,
+  "notes": [],
+  "asset": "a5a17723e3927591f5239b80.mp4",
+  "line": "The week in three points"
+ },
+ {
+  "n": 144,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A licensing question, not just a technical one",
+  "start": 836.72,
+  "end": 844.32,
+  "seconds": 7.6,
+  "notes": [],
+  "asset": "057328c84b361a40257b9eb2.mp4",
+  "line": "First: in the UAE, where AI runs has become a licensing question, not just a technical one"
+ },
+ {
+  "n": 145,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI assistant chat on a smartphone screen",
+  "start": 844.32,
+  "end": 848.42,
+  "seconds": 4.1,
+  "notes": [],
+  "asset": "shot_144_stock.mp4",
+  "line": "Second: agents now book and order things for us"
+ },
+ {
+  "n": 146,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Build your own agent, or live inside someone else's?",
+  "start": 848.42,
+  "end": 855.7,
+  "seconds": 7.28,
+  "notes": [],
+  "asset": "bbba611a032da0274db3c13d.mp4",
+  "line": "And brands in the region face a decision: be inside someone else's agent, build their own, or both"
+ },
+ {
+  "n": 147,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "global semiconductor chip supply circuit animation",
+  "start": 855.7,
+  "end": 863.7,
+  "seconds": 8.0,
+  "notes": [],
+  "asset": "shot_146_stock.mp4",
+  "line": "Third: the rules on chip sales and the rules on encryption are being written elsewhere and their impact reaches us here"
+ },
+ {
+  "n": 148,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "What to watch",
+  "start": 863.7,
+  "end": 866.7,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "a0ca3fe1a609ad36941a53fb.mp4",
+  "line": "So what are we watching?"
+ },
+ {
+  "n": 149,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The authority's rules · NVIDIA's sales model · Brand agents",
+  "start": 866.7,
+  "end": 871.94,
+  "seconds": 5.24,
+  "notes": [
+   "split: long visual"
+  ],
+  "asset": "12cf8288820d89e9eb5d4509.mp4",
+  "line": "The rules the UAE authority will put out, and the details of NVIDIA's new way of selling"
+ },
+ {
+  "n": 150,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The authority's rules · NVIDIA's sales model · Brand agents",
+  "start": 871.94,
+  "end": 877.18,
+  "seconds": 5.24,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "12cf8288820d89e9eb5d4509.mp4",
+  "line": "And which brands in the region will build their own agent"
+ },
+ {
+  "n": 151,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 877.18,
+  "end": 891.64,
+  "seconds": 14.46,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation"
+  ],
+  "asset": "2b553d59af9d90bc3443b052.mp4",
+  "line": "If you found this episode useful, hit like Subscribe to the channel and tell us what you think: would you let an AI agent order your household shopping for you? Take care, and see you next week"
+ }
+]
