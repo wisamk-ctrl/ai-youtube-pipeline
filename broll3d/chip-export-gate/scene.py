@@ -227,10 +227,9 @@ def build_materials():
     co = b.coord("Object")
     n1 = b.noise(0.35, 6, 0.6, co)
     n2 = b.noise(3.0, 8, 0.55, co)
-    n3 = b.noise(28.0, 4, 0.7, co)
     c1 = b.ramp(n1.outputs[0], [(0.3, g(0.135)), (0.5, g(0.17)), (0.72, g(0.12))])
     c2 = b.mix(b.math("MULTIPLY", n2.outputs[0], 0.35), c1, g(0.085), "MULTIPLY")
-    stain = b.math("MAXIMUM", b.math("SUBTRACT", b.noise(0.12, 3, 0.5, co).outputs[0], 0.55), 0.0)
+    stain = b.math("MAXIMUM", b.math("SUBTRACT", n1.outputs[0], 0.62), 0.0)
     c3 = b.mix(b.math("MULTIPLY", stain, 3.5, clamp=True), c2, g(0.05))
     # scuff streaks along the forklift aisle direction (x)
     sep = b.node("ShaderNodeSeparateXYZ", Vector=co)
@@ -243,9 +242,9 @@ def build_materials():
     jy = b.math("PINGPONG", sep.outputs[1], 3.0)
     joint = b.math("MAXIMUM", b.math("LESS_THAN", jx, 0.006), b.math("LESS_THAN", jy, 0.006))
     c5 = b.mix(b.math("MULTIPLY", joint, 0.8), c4, g(0.02))
-    rough = b.ramp(b.noise(0.22, 4, 0.5, co).outputs[0], [(0.38, g(0.16)), (0.55, g(0.42)), (0.7, g(0.7))])
+    rough = b.ramp(n1.outputs[0], [(0.36, g(0.16)), (0.5, g(0.42)), (0.68, g(0.7))])
     rough2 = b.math("ADD", rough, b.math("MULTIPLY", scuff, 0.15))
-    bmp = b.bump(b.math("ADD", n3.outputs[0], b.math("MULTIPLY", joint, -1.0)), 0.12, 0.004)
+    bmp = b.bump(b.math("ADD", n2.outputs[0], b.math("MULTIPLY", joint, -1.0)), 0.08, 0.004)
     b.bsdf(**{"Base Color": c5, "Roughness": rough2, "Normal": bmp})
     M["concrete"] = m
 
@@ -282,12 +281,11 @@ def build_materials():
         n = b.noise(14.0, 5, 0.6, co)
         edge = b.math("MULTIPLY", b.math("SUBTRACT", geo.outputs["Pointiness"], 0.56), 8.0, clamp=True)
         edge = b.math("MULTIPLY", b.math("MULTIPLY", edge, b.math("GREATER_THAN", n.outputs[0], 0.62)), 0.35)
-        dirt = b.noise(2.2, 5, 0.6, co)
+        dirt = n
         c = b.mix(b.math("MULTIPLY", dirt.outputs[0], 0.5), color, (color[0] * 0.55, color[1] * 0.55, color[2] * 0.55, 1), "MIX")
         c = b.mix(edge, c, g(0.5))
         r = b.math("ADD", rough, b.math("MULTIPLY", n.outputs[0], 0.18))
-        b.bsdf(**{"Base Color": c, "Roughness": r, "Metallic": b.math("MULTIPLY", edge, 1.0),
-                  "Normal": b.bump(n.outputs[0], 0.05, 0.002)})
+        b.bsdf(**{"Base Color": c, "Roughness": r, "Metallic": b.math("MULTIPLY", edge, 1.0)})
         return m
     M["frame"] = coated("frame_steel", (0.055, 0.062, 0.075, 1))
     M["light_paint"] = coated("light_paint", (0.42, 0.43, 0.44, 1), 0.38)
@@ -303,10 +301,7 @@ def build_materials():
                       Z=b.math("MULTIPLY", sep.outputs[2], 300.0))
         st = b.noise(1.0, 2, 0.5, comb.outputs[0])
         r = b.math("ADD", rough, b.math("MULTIPLY", st.outputs[0], 0.12))
-        smudge = b.noise(3.0, 4, 0.6, co)
-        r = b.math("ADD", r, b.math("MULTIPLY", b.math("GREATER_THAN", smudge.outputs[0], 0.62), 0.15))
-        b.bsdf(**{"Base Color": color, "Metallic": 1.0, "Roughness": r, "Anisotropic": 0.7,
-                  "Normal": b.bump(st.outputs[0], 0.03, 0.001)})
+        b.bsdf(**{"Base Color": color, "Metallic": 1.0, "Roughness": r, "Anisotropic": 0.7})
         return m
     M["steel"] = brushed("brushed_steel", (0.62, 0.62, 0.62, 1))
     M["alu"] = brushed("aluminium", (0.80, 0.81, 0.83, 1), 0.24)
@@ -314,8 +309,7 @@ def build_materials():
     m, b = new_mat("rubber")
     co = b.coord("Object")
     n = b.noise(40.0, 3, 0.6, co)
-    b.bsdf(**{"Base Color": (0.022, 0.022, 0.024, 1), "Roughness": b.math("ADD", 0.62, b.math("MULTIPLY", n.outputs[0], 0.2)),
-              "Normal": b.bump(n.outputs[0], 0.08, 0.002)})
+    b.bsdf(**{"Base Color": (0.022, 0.022, 0.024, 1), "Roughness": b.math("ADD", 0.62, b.math("MULTIPLY", n.outputs[0], 0.2))})
     M["rubber"] = m
 
     # case shell: dark grey textured polymer, scuffs on edges, dust on top
@@ -388,7 +382,7 @@ def build_materials():
     n2 = b.noise(12, 4, 0.6, co)
     c = b.ramp(n.outputs[0], [(0.35, g(0.07)), (0.65, g(0.10))])
     c = b.mix(b.math("MULTIPLY", n2.outputs[0], 0.3), c, g(0.05))
-    b.bsdf(**{"Base Color": c, "Roughness": 0.85, "Normal": b.bump(n2.outputs[0], 0.15, 0.01)})
+    b.bsdf(**{"Base Color": c, "Roughness": 0.85})
     M["wall"] = m
 
     # corrugated steel (container, shutter), corrugation axis chosen by coordinate
