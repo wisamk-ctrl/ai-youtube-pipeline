@@ -152,4 +152,6 @@ def test_eleven_respells_the_family_name():
 def test_eleven_says_claude_in_english_with_arabic_prefixes():
     from pipeline.video import eleven_tts
     fixes = eleven_tts.eleven_fixes()
-    assert eleven_tts.respell("كلود، وكلود، بكلود، وجوجل كلاود", fixes) == "Claude، و Claude، ب Claude، وجوجل كلاود"
+    # 2026-12-12: "Claude" was still heard as "cloud" in half of W49 Arabic's mentions; "Clawed" is the same sound.
+    assert eleven_tts.respell("كلود، وكلود، بكلود، وجوجل كلاود", fixes) == "Clawed، و Clawed، ب Clawed، وجوجل كلاود"
+    assert eleven_tts.respell("مساعد Claude، وسّعت", fixes) == "مساعد Clawed، وسّعت"

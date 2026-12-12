@@ -29,3 +29,19 @@ Kishshek: كِشِّك
 فطين: فَطِين
 منعة: مَنَعَة
 العبّار: العَبّار
+
+# Founder 2026-12-12, after the transcript check of W49 Arabic and the GITEX wrap-up (docs/LESSONS.md): four names
+# that came out wrong in more than one take. Guesses until heard in the W50 listen file; keep only those that
+# come out right.
+# «كلود» → Latin "Claude" (5 Dec) was still heard as "cloud" in about half the mentions; "Clawed" is the same
+# sound in English and cannot be read as "cloud".
+كلود: Clawed
+Claude: Clawed
+# «جايتكس» came out "jee-tex" in two of five places («بقمة جايتكس»); marked so it is always "jai-tex". The Latin
+# form (from «جايتكس{GITEX}») gets the same word.
+جايتكس: جَايْتِكْس
+GITEX: جَايْتِكْس
+# «جنسن» was heard as «جنسون».
+جنسن: جِنْسِن
+# "George Osborne" in Latin letters was heard as «أوسبون»; the Arabic form reads right.
+George Osborne: جورج أوزبورن
