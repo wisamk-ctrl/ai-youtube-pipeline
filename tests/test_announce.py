@@ -140,3 +140,21 @@ def test_a_facebook_post_is_edited_through_composio():
     Composio("k", http=H()).edit_post("https://www.facebook.com/1_2", "نص")
     assert sent["url"].endswith("/FACEBOOK_UPDATE_POST")
     assert sent["json"]["arguments"] == {"post_id": "1_2", "message": "نص"}
+
+
+def test_connection_report_says_which_account_the_own_app_token_reaches(monkeypatch):
+    from pipeline.publish import social
+    from scripts import connect
+    for k in ("LINKEDIN_TOKEN", "INSTAGRAM_TOKEN", "FACEBOOK_PAGE_TOKEN", "FACEBOOK_PAGE_ID", "BUFFER_API_KEY",
+              "YOUTUBE_REFRESH_TOKEN", "TIKTOK_REFRESH_TOKEN", "COMPOSIO_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("INSTAGRAM_GRAPH_TOKEN", "EAAtoken")
+    monkeypatch.setenv("INSTAGRAM_USER_ID", "1784")
+    monkeypatch.setattr(social.Instagram, "whoami", lambda self: "aithisweekme")
+    text = connect.check()
+    assert "- Instagram (own app): connected as **@aithisweekme**" in text and "- Instagram: not connected" not in text
+
+    def refused(self):
+        raise RuntimeError("Instagram: HTTP 400 [190]: Invalid OAuth access token")
+    monkeypatch.setattr(social.Instagram, "whoami", refused)
+    assert "- Instagram (own app): the saved token was refused" in connect.check()

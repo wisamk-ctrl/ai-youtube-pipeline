@@ -1415,3 +1415,16 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - Since sentences are voiced one by one (2026-12-09), a pause after a full stop was sent alone and HeyGen refused it
   (HTTP 400). A pause now rides with its neighbour (tts.tagged_sentences, tested).
 - GitHub now refuses pushes carrying the founder's personal email: commit with the GitHub no-reply address.
+
+## 2026-12-12 — Instagram through our own Meta app
+- **Why:** Reels posted through Composio show only the account's "AI-generated profile" tag, not a per-Reel "AI info"
+  label (checked in the app, 11 Dec). Our own app can set `is_ai_generated` itself.
+- **What Meta gives a new app:** no Instagram-login setup, only the unified login. Its token is a Facebook-login
+  token (`EAA…`), served on graph.facebook.com with the account's id, not `me` on graph.instagram.com.
+  `social.Instagram` takes `base` and `uid` for this; `social.instagram_own_app_poster` uses it when
+  `INSTAGRAM_GRAPH_TOKEN` is set and answers. Tests: `tests/test_social.py` (own app), `tests/test_announce.py`.
+- **A new route must not make posting less reliable:** the token is checked at the start of each run, a refusal
+  before publishing falls back to Composio for that Reel, and a failure at the publish call is `unconfirmed`.
+- **Moving a Page between business portfolios cuts off Composio** (its Facebook access is per portfolio). The
+  `connect` check showed "no Page connected" until AI This Week was ticked under Business integrations.
+- **Not yet proven:** a real Reel through the own app, and whether its "AI info" label shows. Check the first one.
