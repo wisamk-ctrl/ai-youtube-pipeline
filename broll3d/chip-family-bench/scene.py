@@ -311,7 +311,7 @@ def mat_bench():
     col = nb.mix(chamf, col, (0.025, 0.025, 0.028))
     col = nb.mix(hole, col, (0.002, 0.002, 0.002))
     col = nb.mix(speck, col, (0.16, 0.16, 0.17))
-    p = principled(nb, Metallic=0.15, Roughness=0.6, Anisotropic=0.5, IOR=1.5)
+    p = principled(nb, Metallic=0.15, Roughness=0.6, IOR=1.5)
     nb.l(col, p.inputs["Base Color"])
     rough = nb.math("MULTIPLY_ADD", grain.outputs["Fac"], 0.14, 0.50)
     rough = nb.math("SUBTRACT", rough, nb.math("MULTIPLY", smr, 0.10))
@@ -1147,37 +1147,33 @@ def setup_compositor(scn):
         lens.inputs["Dispersion"].default_value = 0.010
         lens.inputs["Fit"].default_value = False
         L(haze.outputs[2], lens.inputs["Image"])
-        ell = N("CompositorNodeEllipseMask")
-        ell.inputs["Size"].default_value = (0.95, 0.85)
-        blur = N("CompositorNodeBlur")
-        blur.inputs["Size"].default_value = (300, 300)
-        try:
-            blur.filter_type = "FAST_GAUSS"
-        except Exception:
-            pass
-        L(ell.outputs[0], blur.inputs["Image"])
-        vig = N("ShaderNodeMath"); vig.operation = "MULTIPLY_ADD"
-        vig.inputs[1].default_value = 0.30
-        vig.inputs[2].default_value = 0.70
-        L(blur.outputs[0], vig.inputs[0])
-        mul = N("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"
-        mul.inputs[0].default_value = 1.0
-        L(lens.outputs[0], mul.inputs[6])
-        vc = N("CompositorNodeCombineColor")
-        for i in range(3):
-            L(vig.outputs[0], vc.inputs[i])
-        L(vc.outputs[0], mul.inputs[7])
+        # vignette is applied in numpy after the render (cheap at any resolution)
         cb = N("CompositorNodeColorBalance")
         cb.inputs["Factor"].default_value = 1.0
         cb.inputs[4].default_value = (0.99, 0.985, 1.02, 1)
         cb.inputs[6].default_value = (1.0, 1.0, 1.0, 1)
         cb.inputs[8].default_value = (1.03, 1.0, 0.975, 1)
-        L(mul.outputs[2], cb.inputs["Image"])
+        L(lens.outputs[0], cb.inputs["Image"])
         L(cb.outputs[0], out.inputs[0])
         scn.compositing_node_group = ng
         scn.render.use_compositing = True
     except Exception as e:
         print("compositor setup skipped:", e)
+
+
+def vignette(path, strength=0.30):
+    """Soft optical vignette: elliptical falloff, darkens the corners by ~30 %, applied to the saved PNG."""
+    from PIL import Image
+    im = np.asarray(Image.open(path).convert("RGB")).astype(np.float32) / 255.0
+    h, w = im.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx = (xx / (w - 1) - 0.5) / 0.62
+    ny = (yy / (h - 1) - 0.5) / 0.55
+    r2 = nx * nx + ny * ny
+    v = 1.0 - strength * np.clip(r2, 0, 1.6) ** 1.4 / 1.6 ** 1.4
+    lin = np.where(im <= 0.04045, im / 12.92, ((im + 0.055) / 1.055) ** 2.4) * v[..., None]
+    out = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(np.maximum(lin, 0), 1 / 2.4) - 0.055)
+    Image.fromarray((np.clip(out, 0, 1) * 255.0 + 0.5).astype(np.uint8)).save(path)
 
 
 def main():
@@ -1192,6 +1188,7 @@ def main():
         scn.frame_set(f)
         scn.render.filepath = os.path.join(os.path.abspath(args.out), f"frame_{f:04d}.png")
         bpy.ops.render.render(write_still=True)
+        vignette(scn.render.filepath)
         print(f"frame {f} rendered in {time.time() - t0:.1f}s", flush=True)
 
 
