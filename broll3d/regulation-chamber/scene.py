@@ -160,7 +160,7 @@ def marble_mat():
     # veins: distorted noise, offset per tile so tiles don't continue each other
     off = N.new("ShaderNodeVectorMath"); off.operation = 'MULTIPLY_ADD'
     L.new(wn.outputs["Color"], off.inputs[0]); off.inputs[1].default_value = (37.0, 53.0, 11.0); L.new(vec, off.inputs[2])
-    vn = node(N, "ShaderNodeTexNoise", Scale=0.7, Detail=10.0, Roughness=0.62, Distortion=1.4); L.new(off.outputs[0], vn.inputs[0])
+    vn = node(N, "ShaderNodeTexNoise", Scale=0.7, Detail=6.0, Roughness=0.62, Distortion=1.4); L.new(off.outputs[0], vn.inputs[0])
     vein = maprange(N, L, math_n(N, L, 'ABSOLUTE', math_n(N, L, 'SUBTRACT', vn.outputs[0], 0.5)), 0.0, 0.018, 1.0, 0.0)
     vein2 = maprange(N, L, math_n(N, L, 'ABSOLUTE', math_n(N, L, 'SUBTRACT', vn.outputs[0], 0.5)), 0.0, 0.07, 0.35, 0.0)
     v = math_n(N, L, 'MAXIMUM', vein, vein2)
@@ -368,7 +368,7 @@ M_ALU = simple("brushed_alu", "#b9bcc0", 0.28, 1.0, aniso=0.6)
 M_BRONZE = simple("bronze", "#6a4a2c", 0.35, 1.0, noise_rough=0.08)
 M_BLACK = simple("black_satin", "#0c0c0e", 0.45, 0.0, noise_rough=0.08)
 M_FOAM = simple("mic_foam", "#101012", 0.9)
-M_GLASS_BLK = simple("black_glass", "#030305", 0.05, 0.0, 1.0)
+M_GLASS_BLK = simple("black_glass", "#050506", 0.18, 0.0, 0.0, noise_rough=0.06)
 M_PLASTER = simple("plaster", "#d8cfc2", 0.85, noise_rough=0.05)
 M_CEIL = wood_mat("ceiling_slats", dark="#2a1a10", light="#3e2717", rough=0.6, coat=0.0)
 M_LED_OFF = simple("led_off", "#1a1a1c", 0.3)
@@ -379,6 +379,12 @@ M_COVE = emissive("cove_warm", (1.0, 0.78, 0.55, 1), 6.0)
 M_MASH = mashrabiya_mat()
 M_DISP, DISP_PHASE = display_mat()
 M_SAND = simple("sand_ground", "#c8a77c", 0.9)
+
+# speed: small/complex emitters are seen by the camera and in reflections but are not light-sampled
+# (the display's glow on the room comes from the matching display_spill area light; the downlights and LEDs are
+# far too small to light anything). This keeps the heavy display shader out of every shadow ray.
+for _m in (M_DISP, M_COVE, M_LED_AZ, M_LED_GOLD, M_LED_CYAN):
+    _m.cycles.emission_sampling = 'NONE'
 
 # ================================================================== architecture
 def plane_obj(name, verts, mat):
@@ -560,6 +566,7 @@ def light(name, kind, loc, energy, col, size=1.0, size_y=None, rot=(0, 0, 0)):
     if kind == 'AREA':
         ld.shape = 'RECTANGLE'; ld.size = size; ld.size_y = size_y or size
     o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
+    o.visible_camera = False
     return o, ld
 
 to_sun = Vector((SUN_H[0] * math.cos(SUN_EL), SUN_H[1] * math.cos(SUN_EL), math.sin(SUN_EL)))
@@ -612,9 +619,9 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.045
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
+try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'FAST'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 7
