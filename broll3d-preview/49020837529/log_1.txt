@@ -1,0 +1,4 @@
+00:00.307  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:58.948  render           | Saved: 'out/frame_0001.png'
+render_seconds 1 113.7
+wrote out/frame_0001.png
