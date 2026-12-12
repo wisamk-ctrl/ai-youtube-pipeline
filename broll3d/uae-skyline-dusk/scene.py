@@ -117,8 +117,8 @@ def grime(m, scale=0.08, lo=0.3, hi=0.7, dark=0.75):
     return m
 
 # ------------------------------------------------------------------ atmosphere (aerial perspective) on every material
-DF, HF, FMAX = 1500.0, 520.0, 0.9
-FOG_LOW, FOG_HIGH, FOG_S = lin("#a57d8c"), lin("#56558f"), 0.24
+DF, HF, FMAX = 1900.0, 520.0, 0.9
+FOG_LOW, FOG_HIGH, FOG_S = lin("#a57d8c"), lin("#56558f"), 0.21
 def fogwrap(m):
     nt = m.node_tree; g = G(nt); out = nt.nodes["Material Output"]
     if not out.inputs["Surface"].links: return
@@ -150,6 +150,7 @@ def facade_mat(name, fh, bw, room, sp, glass, spand, litfrac, inten, metal=0.35,
     fa, _ = g.wn(g.xyz(seed, fl, 7.0))
     fz, _ = g.wn(g.xyz(seed, g.m('FLOOR', g.m('DIVIDE', fl, 6.0)), 3.0))   # whole zones of floors busy / dark
     thr = g.m('MULTIPLY', litfrac, g.m('MULTIPLY', g.m('MULTIPLY_ADD', fa, 1.2, 0.3), g.m('MULTIPLY_ADD', fz, 0.8, 0.6)))
+    thr = g.m('ADD', g.m('MULTIPLY', thr, 0.8), g.m('MULTIPLY', g.m('GREATER_THAN', fa, 0.92), 0.75))   # some fully lit office floors
     static = g.m('LESS_THAN', r1[0], thr)
     istog = g.m('LESS_THAN', c2v, 0.06)
     on = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', g.m('ADD', T.outputs[0], r2[1]), TAU)), 1.6, 0.5, clamp=True)
@@ -160,12 +161,12 @@ def facade_mat(name, fh, bw, room, sp, glass, spand, litfrac, inten, metal=0.35,
     vert = g.m('MULTIPLY_ADD', win, 0.55, 0.45)                                    # ceiling lights: brighter at the top
     blind = g.m('GREATER_THAN', win, g.m('MULTIPLY_ADD', r2[2], 0.7, 0.45))       # some blinds half down
     vert = g.m('MULTIPLY', vert, g.m('SUBTRACT', 1.0, g.m('MULTIPLY', blind, 0.6)))
-    k = g.m('MULTIPLY', g.m('MULTIPLY', lit, g.m('SUBTRACT', 1.0, opq)), g.m('MULTIPLY', vert, g.m('MULTIPLY_ADD', r1[2], 1.3 * inten, 0.3 * inten)))
+    k = g.m('MULTIPLY', g.m('MULTIPLY', lit, g.m('SUBTRACT', 1.0, opq)), g.m('MULTIPLY', vert, g.m('MULTIPLY_ADD', g.m('POWER', r1[2], 2.2), 1.9 * inten, 0.12 * inten)))
     emis = g.v('ADD', g.v('SCALE', col, scale=k), g.v('SCALE', (0.010, 0.012, 0.020), scale=g.m('SUBTRACT', 1.0, opq)))
     g.set(b.inputs["Emission Color"], emis); b.inputs["Emission Strength"].default_value = 1.0
     base = g.mix(spm, lin(glass), lin(spand)); base = g.mix(mul, base, lin(mullcol))
     g.set(b.inputs["Base Color"], base)
-    g.set(b.inputs["Metallic"], g.mix(opq, (metal,) * 3 + (1,), (0.6, 0.6, 0.6, 1)))
+    g.set(b.inputs["Metallic"], g.mix(opq, (min(metal + 0.2, 0.7),) * 3 + (1,), (0.25, 0.25, 0.25, 1)))
     rn = g.noise(g.node("ShaderNodeNewGeometry").outputs["Position"], scale=0.03, detail=3)
     g.set(b.inputs["Roughness"], g.m('ADD', g.m('MULTIPLY', opq, 0.3), g.mapr(rn, 0.3, 0.7, 0.025, 0.07)))
     _, cp = g.wn(g.xyz(bay, fl, g.m('ADD', seed, 5.0)))                          # per-panel tilt: imperfect reflections
@@ -724,9 +725,9 @@ below = g.mapr(dz, -0.08, 0.0, 0.25, 1.0)
 bg = wd.node_tree.nodes["Background"]; g.set(bg.inputs[0], g.v('SCALE', col, scale=below)); bg.inputs[1].default_value = 1.0
 
 for m in list(bpy.data.materials): fogwrap(m)
-# speed: only real fixtures are sampled as lights; windows, fog and road glow are seen directly, not light sources
+# speed: emissive surfaces (windows, LED crowns, lamp heads, fog, road glow) are seen directly, never sampled as lights
 for m in bpy.data.materials:
-    m.cycles.emission_sampling = 'AUTO' if (m.name.startswith("led_") or m.name in ("lamphead",)) else 'NONE'
+    m.cycles.emission_sampling = 'NONE'     # the ~220 waterfront point lights + sky do all the lighting
 
 # ------------------------------------------------------------------ camera: drone on a closed ellipse, 26 mm, one revolution per clip
 cam = bpy.data.cameras.new("cam"); cam.lens = 26; cam.sensor_width = 36; cam.clip_start = 1.0; cam.clip_end = 20000
