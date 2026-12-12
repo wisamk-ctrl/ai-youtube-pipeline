@@ -18,7 +18,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="out"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=24)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--dry", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--no-post", action="store_true"); ap.add_argument("--frames", default="")
@@ -179,13 +179,13 @@ def facade_mat(name, fh, bw, room, sp, glass, spand, litfrac, inten, metal=0.35,
     return m
 
 F = {
-    "blue":   facade_mat("f_blue",   4.0, 1.5, 4, 0.28, "#2d4357", "#1b2027", 0.33, 2.0, warmk=0.8),
-    "silver": facade_mat("f_silver", 4.2, 1.6, 3, 0.32, "#4a525c", "#2a2d33", 0.30, 2.0, warmk=0.7, metal=0.45),
-    "dark":   facade_mat("f_dark",   4.0, 1.5, 5, 0.22, "#151d27", "#121418", 0.26, 2.4, warmk=1.0),
+    "blue":   facade_mat("f_blue",   4.0, 1.5, 2, 0.28, "#2d4357", "#1b2027", 0.33, 2.0, warmk=0.8),
+    "silver": facade_mat("f_silver", 4.2, 1.6, 2, 0.32, "#4a525c", "#2a2d33", 0.30, 2.0, warmk=0.7, metal=0.45),
+    "dark":   facade_mat("f_dark",   4.0, 1.5, 3, 0.22, "#151d27", "#121418", 0.26, 2.4, warmk=1.0),
     "bronze": facade_mat("f_bronze", 3.8, 1.8, 3, 0.30, "#3b3328", "#2b241c", 0.34, 2.0, warmk=1.6, mullcol="#6e5e48"),
-    "resi":   facade_mat("f_resi",   3.3, 1.4, 3, 0.38, "#28343f", "#8a8274", 0.46, 1.5, warmk=2.2, metal=0.2),
+    "resi":   facade_mat("f_resi",   3.3, 1.4, 2, 0.38, "#28343f", "#8a8274", 0.46, 1.5, warmk=2.2, metal=0.2),
     "white":  facade_mat("f_white",  3.4, 2.0, 2, 0.42, "#2a3440", "#b4b0a6", 0.50, 1.4, warmk=2.5, metal=0.15, mullcol="#c8c6c0"),
-    "teal":   facade_mat("f_teal",   4.0, 1.5, 4, 0.26, "#21434a", "#1a2224", 0.30, 2.1, warmk=0.9, fins=3.0),
+    "teal":   facade_mat("f_teal",   4.0, 1.5, 2, 0.26, "#21434a", "#1a2224", 0.30, 2.1, warmk=0.9, fins=3.0),
     "retail": facade_mat("f_retail", 9.0, 3.0, 1, 0.18, "#1e2730", "#2b2b2e", 0.85, 2.6, warmk=1.4),
 }
 M_ROOF = grime(mat("roof", "#3b3b3d", 0.85), 0.05)
@@ -561,7 +561,7 @@ def water_mat(name, wake=False):
         vec = g.xyz(g.m('MULTIPLY', p[0], kx), g.m('MULTIPLY', p[1], ky), g.m('MULTIPLY_ADD', ct, R, off))
         n = g.noise(vec, g.m('MULTIPLY_ADD', st, R, off * 1.7), scale=1.0, detail=detail, rough=0.55)
         return g.m('MULTIPLY', g.m('SUBTRACT', n, 0.5), amp)
-    h = g.m('ADD', layer(1 / 11.0, 1 / 4.0, 0.45, 2.0, 1.0, 0.0), layer(1 / 2.6, 1 / 1.2, 0.8, 3.0, 0.55, 13.0))
+    h = g.m('ADD', layer(1 / 20.0, 1 / 4.0, 0.45, 2.0, 1.0, 0.0), layer(1 / 2.6, 1 / 1.2, 0.8, 3.0, 0.55, 13.0))
     h = g.m('ADD', h, layer(1 / 0.7, 1 / 0.45, 1.3, 1.0, 0.22, 29.0))
     d = g.node("ShaderNodeCameraData").outputs["View Distance"]
     foam = None
@@ -570,10 +570,10 @@ def water_mat(name, wake=False):
         g.L.new(g.node("ShaderNodeUVMap").outputs[0], tex.inputs[0]); rgb = g.sep(tex.outputs["Color"])
         h = g.m('ADD', h, g.m('MULTIPLY', g.m('SUBTRACT', rgb[0], 0.5), 2.4)); foam = rgb[1]
     bmp = g.node("ShaderNodeBump"); g.set(bmp.inputs["Height"], h); bmp.inputs["Distance"].default_value = 0.12
-    g.set(bmp.inputs["Strength"], g.mapr(d, 150.0, 900.0, 0.55, 0.3))
+    g.set(bmp.inputs["Strength"], g.mapr(d, 150.0, 900.0, 0.32, 0.16))
     g.set(b.inputs["Normal"], bmp.outputs[0])
     b.inputs["IOR"].default_value = 1.333
-    rough = g.mapr(d, 150.0, 900.0, 0.012, 0.06)
+    rough = g.mapr(d, 150.0, 900.0, 0.01, 0.04)
     base = lin("#03090d")
     if foam is not None:
         g.set(b.inputs["Base Color"], g.mix(g.m('MULTIPLY', foam, 0.9), base, lin("#b9c0c8")))
@@ -718,12 +718,15 @@ inv = g.m('DIVIDE', 1.0, g.m('ADD', t, 0.07))
 cp = g.xyz(g.m('MULTIPLY', g.m('MULTIPLY', dx, inv), 0.55), g.m('MULTIPLY', g.m('MULTIPLY', dy, inv), 2.2), 0.0)
 cn = g.noise(cp, scale=1.6, detail=8, rough=0.62, dims='3D')
 cmask = g.m('MULTIPLY', g.mapr(cn, 0.55, 0.78, 0.0, 1.0), g.m('MULTIPLY', g.mapr(t, 0.015, 0.06, 0, 1), g.mapr(t, 0.18, 0.4, 1, 0)))
-ccol = g.mix(wsun, lin("#3c3552", 0.08), lin("#f0a088", 0.55))
-col = g.mix(g.m('MULTIPLY', cmask, 0.75), col, ccol)
+ccol = g.mix(wsun, lin("#4a3f66", 0.10), lin("#f0a088", 0.55))
+col = g.mix(g.m('MULTIPLY', cmask, 0.5), col, ccol)
 below = g.mapr(dz, -0.08, 0.0, 0.25, 1.0)
 bg = wd.node_tree.nodes["Background"]; g.set(bg.inputs[0], g.v('SCALE', col, scale=below)); bg.inputs[1].default_value = 1.0
 
 for m in list(bpy.data.materials): fogwrap(m)
+# speed: only real fixtures are sampled as lights; windows, fog and road glow are seen directly, not light sources
+for m in bpy.data.materials:
+    m.cycles.emission_sampling = 'AUTO' if (m.name.startswith("led_") or m.name in ("lamphead",)) else 'NONE'
 
 # ------------------------------------------------------------------ camera: drone on a closed ellipse, 26 mm, one revolution per clip
 cam = bpy.data.cameras.new("cam"); cam.lens = 26; cam.sensor_width = 36; cam.clip_start = 1.0; cam.clip_end = 20000
@@ -746,7 +749,7 @@ tc = co.constraints.new('TRACK_TO'); tc.target = tgt; tc.track_axis = 'TRACK_NEG
 # ------------------------------------------------------------------ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.035
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
@@ -780,8 +783,9 @@ def post(path, f):
         out[..., ch] = bilinear(im[..., ch], cy_ + (yy - cy_) / k, cx + (xx - cx) / k)
     lum = out @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     hi = np.clip(lum - 0.72, 0, None)[..., None] * out
-    sig = 5.0 * w / 1920
-    hal = np.stack([gblur(hi[..., c], sig) + 0.6 * gblur(hi[..., c], sig * 4) for c in range(3)], -1)
+    sig = 2.5 * w / 1920; hs = hi[::2, ::2]
+    hal = np.stack([gblur(hs[..., c], sig) + 0.6 * gblur(hs[..., c], sig * 4) for c in range(3)], -1)
+    hal = np.repeat(np.repeat(hal, 2, 0), 2, 1)[:h, :w]
     out = out + hal * np.array([0.55, 0.42, 0.36], np.float32)
     out *= (1.0 - 0.22 * r2 ** 1.3)[..., None]
     rs = np.random.RandomState(1000 + f)
