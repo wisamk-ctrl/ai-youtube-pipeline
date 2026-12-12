@@ -1109,7 +1109,7 @@ def render_setup(args):
     cy.device = "CPU"
     cy.samples = args.samples
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.06 if not args.preview else 0.1
+    cy.adaptive_threshold = 0.1 if not args.preview else 0.12
     cy.adaptive_min_samples = 10  # auto would be >= 34 here, i.e. no adaptivity at 16 spp
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
@@ -1264,6 +1264,12 @@ def build(args):
     world_and_atmosphere(M)
     frames, u = animate(M, case_me, scan)
     camera_rig(frames, u)
+    # floor decals: camera and glossy only (no shadow/diffuse traversal through their transparent wear)
+    for o in bpy.data.objects:
+        if o.name.startswith("mk_"):
+            o.visible_shadow = False
+            o.visible_diffuse = False
+            o.visible_transmission = False
     render_setup(args)
 
 
