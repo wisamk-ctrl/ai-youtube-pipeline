@@ -1460,6 +1460,15 @@ def main():
 
     import time
     print(f'scene built in {time.time() - T_START:.1f}s', flush=True)
+    _last = ['']
+
+    def _stats(st):     # phase log for profiling on the runner: prints each new Cycles phase with a timestamp
+        msg = str(st).split('|')[-1].strip()
+        key = msg.split(' ')[0] if not msg.startswith('Sample') else 'Sample'
+        if key != _last[0]:
+            _last[0] = key
+            print(f'[{time.time() - T_START:7.1f}s] {msg}', flush=True)
+    bpy.app.handlers.render_stats.append(_stats)
     for f in range(args.start, args.end + 1):
         t0 = time.time()
         scene.frame_set(f)
