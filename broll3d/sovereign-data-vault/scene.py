@@ -494,13 +494,13 @@ mb.obj("doorsteel", [M_JAMB, M_GALV, M_DARKSTEEL, M_CHECKER, M_STEEL], MOD, beve
 
 # amber threshold bulkheads above the blast door, on the hall side (guarded oval bulkheads)
 mb = MB()
-for xb in (-2.1, 2.1):
-    mb.box(xb - 0.16, xb + 0.16, -0.10, 0.0, 3.30, 3.48, 0); mb.box(xb - 0.13, xb + 0.13, -0.12, -0.10, 3.32, 3.46, 1)
-    for k in range(4): mb.box(xb - 0.14 + k * 0.093, xb - 0.13 + k * 0.093, -0.135, -0.10, 3.31, 3.47, 0)
+for xb in (-1.75, 1.75):                     # mounted on the front web of the track beam
+    mb.box(xb - 0.16, xb + 0.16, -0.57, -0.47, 3.04, 3.22, 0); mb.box(xb - 0.13, xb + 0.13, -0.59, -0.57, 3.06, 3.20, 1)
+    for k in range(4): mb.box(xb - 0.14 + k * 0.093, xb - 0.13 + k * 0.093, -0.605, -0.57, 3.05, 3.21, 0)
 mb.obj("bulkheads", [M_DARKSTEEL, M_AMBER_LENS], MOD, bevel=0.004)
-for xb in (-2.1, 2.1):
-    # guarded bulkheads throw a cone down onto the door leaves and the threshold, not into the hall
-    light(MOD, 'SPOT', (xb, -0.2, 3.33), 260, lin("#F59E0B"), (0.06, 0.06), (math.radians(-22), 0, 0), (math.radians(75), 0.55))
+for xb in (-1.75, 1.75):
+    # guarded bulkheads throw a cone down across the door leaves and the threshold, not into the hall
+    light(MOD, 'SPOT', (xb, -0.62, 3.0), 220, lin("#F59E0B"), (0.06, 0.06), (math.radians(12), 0, 0), (math.radians(80), 0.6))
 
 # card reader pedestal in front of the blast door and readers on mantrap walls (blank: no text, small status LED)
 mb = MB()   # 0 darksteel, 1 reader body, 2 dark glass, 3 led amber, 4 led cyan, 5 galv
@@ -741,7 +741,6 @@ def _stats(sc_, *a):                    # log each render phase change with its 
 bpy.app.handlers.render_stats.append(_stats)
 bpy.app.handlers.render_post.append(lambda *a: print("  render_post at %6.1f s" % (time.time() - T0[0]), flush=True))
 for f in range(A.start, A.end + 1):
-    if f == 151: cy.auto_scrambling_distance = True; cy.adaptive_min_samples = 0      # TEMP variant
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = T0[0] = time.time(); bpy.ops.render.render(write_still=True)
