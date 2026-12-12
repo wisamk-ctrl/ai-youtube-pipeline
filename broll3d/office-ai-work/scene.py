@@ -1415,7 +1415,7 @@ CAM_BASE = Vector((-0.05, -0.15, 1.25))
 def cam_state(f):
     th = 2 * math.pi * ((f - 1) % NF) / NF
     pos = CAM_BASE + Vector((0.20 * math.sin(th), 0.07 * (math.cos(th) - 1) * 0.5, 0.01 * math.sin(2 * th)))
-    yaw = math.radians(5.5 + 4.0 * math.sin(th))   # partial pan that follows the hero monitor
+    yaw = math.radians(2.5 + 5.0 * math.sin(th))   # partial pan that follows the hero monitor
     pitch = math.radians(-4.5 + 0.3 * math.cos(th))
     return pos, yaw, pitch
 
@@ -1583,8 +1583,8 @@ def setup_render(res, samples, preview):
     c.device = 'CPU'
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.06 if not preview else 0.08
-    c.adaptive_min_samples = 0
+    c.adaptive_threshold = 0.05 if not preview else 0.08
+    c.adaptive_min_samples = 8   # auto-min would equal 16 here and disable adaptive stopping
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     try:
