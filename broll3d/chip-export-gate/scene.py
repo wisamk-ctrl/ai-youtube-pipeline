@@ -1240,9 +1240,9 @@ def build(args):
         link(lo)
         ld.cycles.is_caustics_light = False
         return lo
-    area("key_amber", AMBER, 1000, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
+    area("key_amber", AMBER, 560, (BARRIER_X - 0.9, -0.1, 2.4), 2.4, (BARRIER_X - 0.9, 0.0, 0.8), 0.5)
     area("key_azure", AZURE, 1100, (BARRIER_X + 1.5, 2.3, 3.6), 6.0, (BARRIER_X + 1.5, 2.25, 0.8), 1.2)
-    area("key_cyan", CYAN, 650, (0.6, 2.6, 2.8), 3.5, (0.8, 2.2, 0.8), 1.6)
+    area("key_cyan", AZURE, 420, (0.6, 2.6, 2.8), 3.5, (0.8, 2.2, 0.8), 1.6)
     area("rim_cool", (0.55, 0.7, 1.0, 1), 250, (WALL_X - 1.0, 1.5, 3.2), 3.0, (2.0, 0.5, 1.0), 2.0)
     area("fill_cam", (0.42, 0.36, 1.0, 1), 70, (-2.5, -5.0, 3.0), 3.0, (2.0, 0.5, 0.9), 2.0)
     area("sky_indigo", (0.30, 0.22, 1.0, 1), 500, (1.0, 1.5, 6.8), 12.0, (1.0, 1.5, 0.0), 8.0)
@@ -1258,8 +1258,8 @@ def build(args):
     gko.rotation_euler = (Vector((0.0, 1.8, 0.8)) - Vector(gko.location)).to_track_quat("-Z", "Y").to_euler()
     link(gko)
     # amber pool on the floor beside the held lane (reads before anything else)
-    area("amber_floor", AMBER, 300, (BARRIER_X - 0.8, -0.9, 1.2), 1.8, (BARRIER_X - 0.8, -0.9, 0.0), 0.5)
-    gs = area("gold_soft", (1.0, 0.86, 0.66, 1), 260, (0.6, 4.2, 2.2), 2.4, (0.2, 1.2, 1.0), 1.2)
+    area("amber_floor", AMBER, 120, (BARRIER_X - 0.8, -0.9, 1.2), 1.8, (BARRIER_X - 0.8, -0.9, 0.0), 0.5)
+    gs = area("gold_soft", (1.0, 0.84, 0.62, 1), 420, (0.6, 4.2, 2.2), 2.4, (0.2, 1.2, 1.0), 1.2)
     gs.visible_camera = False
     world_and_atmosphere(M)
     frames, u = animate(M, case_me, scan)
