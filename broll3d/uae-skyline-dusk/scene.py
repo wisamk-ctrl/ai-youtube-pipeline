@@ -285,7 +285,7 @@ def inst(coll, loc, rot=(0, 0, 0), scale=1.0, parent_coll=None):
 
 # ------------------------------------------------------------------ reflective curtain-wall glass (main towers): sky and neighbours in the glass,
 # interior light only on some floors, seen dimly through tinted glass (no window-cell grid)
-def glass_mat(name, tint, litfrac=0.16, inten=0.3, fh=4.0, bw=1.5, diagrid=0.0, metal=0.85):
+def glass_mat(name, tint, litfrac=0.16, inten=0.3, fh=4.0, bw=1.5, diagrid=0.0, metal=0.9):
     m, g, b = new_mat(name)
     uv = g.sep(g.node("ShaderNodeUVMap").outputs[0]); u, v = uv[0], uv[1]
     seed = g.m('MULTIPLY', g.node("ShaderNodeObjectInfo").outputs["Random"], 997.0)
@@ -319,13 +319,13 @@ def glass_mat(name, tint, litfrac=0.16, inten=0.3, fh=4.0, bw=1.5, diagrid=0.0, 
     return m
 
 GL = {
-    "blue":   glass_mat("g_blue",   "#7a8cc8", 0.15),
-    "violet": glass_mat("g_violet", "#8c86c4", 0.13),
-    "teal":   glass_mat("g_teal",   "#6f9cae", 0.16),
-    "silver": glass_mat("g_silver", "#a2aabd", 0.14, metal=0.8),
-    "bronze": glass_mat("g_bronze", "#ae9572", 0.18),
-    "dark":   glass_mat("g_dark",   "#5a6486", 0.12),
-    "diag":   glass_mat("g_diag",   "#8090c4", 0.14, diagrid=16.0),
+    "blue":   glass_mat("g_blue",   "#94a6e2", 0.15),
+    "violet": glass_mat("g_violet", "#a49ede", 0.13),
+    "teal":   glass_mat("g_teal",   "#86b4c6", 0.16),
+    "silver": glass_mat("g_silver", "#b8c0d4", 0.14, metal=0.85),
+    "bronze": glass_mat("g_bronze", "#c4aa86", 0.18),
+    "dark":   glass_mat("g_dark",   "#6e789c", 0.12),
+    "diag":   glass_mat("g_diag",   "#9aaade", 0.14, diagrid=16.0),
 }
 GL_PICK = ["blue", "blue", "violet", "violet", "teal", "silver", "bronze", "dark", "diag"]
 
