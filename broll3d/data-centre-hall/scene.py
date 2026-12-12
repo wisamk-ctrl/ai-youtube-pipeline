@@ -23,7 +23,7 @@ W, H = (int(v) for v in A.res.split("x"))
 
 FPS, NF = 30, 300
 RW = 0.6; PERIOD = 6; TRAVEL = PERIOD * RW
-I0, I1 = -4, 64
+I0, I1 = -4, 84
 LEN0, LEN1 = I0 * RW, I1 * RW
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -187,7 +187,7 @@ for side in (-1, 1):
 
 # ---------------- raised floor: individual tiles with gaps; perforated tiles in front of the racks ----------------
 def tile_mat(name, perf):
-    m = mat(name, "#9ea3b2", 0.32, 0.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
+    m = mat(name, "#868b99", 0.32, 0.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900.0
     smg = N.new("ShaderNodeTexNoise"); smg.inputs["Scale"].default_value = 3.0; smg.inputs["Detail"].default_value = 3
@@ -195,7 +195,7 @@ def tile_mat(name, perf):
     mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.35; mr.inputs[2].default_value = 0.7
     mr.inputs[3].default_value = 0.16; mr.inputs[4].default_value = 0.5        # scuffs and wipe marks
     L.new(smg.outputs[0], mr.inputs[0]); L.new(mr.outputs[0], b.inputs["Roughness"])
-    mixc = N.new("ShaderNodeMix"); mixc.data_type = 'RGBA'; mixc.inputs[6].default_value = lin("#a3a8b6"); mixc.inputs[7].default_value = lin("#8c919f")
+    mixc = N.new("ShaderNodeMix"); mixc.data_type = 'RGBA'; mixc.inputs[6].default_value = lin("#8a8f9d"); mixc.inputs[7].default_value = lin("#767b88")
     L.new(nz.outputs[0], mixc.inputs[0])
     if perf:
         hole = hole_mask(nt, 55.0, 0.30, plane="XY")
@@ -297,13 +297,13 @@ for fc in curves:
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'FAST'
-cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; sc.world.light_settings.ao_factor = 1.0; sc.world.light_settings.distance = 3.0
 cy.ao_bounces_render = 1
-cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
+cy.transparent_max_bounces = 4; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 8.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
@@ -318,12 +318,12 @@ sc.view_settings.exposure = 0.0
 
 if A.haze == "mist":                    # depth haze from the mist pass, mixed in the compositor (scene-linear)
     sc.view_layers[0].use_pass_mist = True
-    ms = sc.world.mist_settings; ms.start = 1.0; ms.depth = 45.0; ms.falloff = 'LINEAR'
+    ms = sc.world.mist_settings; ms.start = 1.0; ms.depth = 32.0; ms.falloff = 'LINEAR'
     ng = bpy.data.node_groups.new("fog", 'CompositorNodeTree'); sc.compositing_node_group = ng
     ng.interface.new_socket("Image", in_out='OUTPUT', socket_type='NodeSocketColor')
     Nn, Ll = ng.nodes, ng.links
     rl = Nn.new('CompositorNodeRLayers'); out = Nn.new('NodeGroupOutput')
-    amt = Nn.new('ShaderNodeMapRange'); amt.inputs["To Max"].default_value = 0.85
+    amt = Nn.new('ShaderNodeMapRange'); amt.inputs["To Max"].default_value = 0.95
     Ll.new(rl.outputs["Mist"], amt.inputs["Value"])
     mx = Nn.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
     mx.inputs[7].default_value = [c * 0.55 for c in lin("#6a58c8")[:3]] + [1.0]     # violet-blue haze glow
