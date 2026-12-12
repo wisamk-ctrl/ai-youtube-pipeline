@@ -1,0 +1,172 @@
+00:00.306  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/qatar-bay-night/scene.py:232: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  self.m.use_nodes = True
+scene built in 1.3s
+[    1.3s] moon
+[    1.3s] water
+[    1.3s] coping
+[    1.3s] coping_face
+[    1.3s] promenade
+[    1.3s] lawn
+[    1.3s] road
+[    1.3s] land
+[    1.3s] lamp0
+[    1.4s] lamp1
+[    1.4s] lamp3
+[    1.4s] lamp4
+[    1.4s] lamp6
+[    1.4s] lamp7
+[    1.4s] lamp8
+[    1.4s] lamp9
+[    1.4s] lamp10
+[    1.4s] lamp11
+[    1.4s] lamp12
+[    1.4s] lamp13
+[    1.4s] lamp14
+[    1.4s] lamp16
+[    1.4s] lamp18
+[    1.4s] lamp19
+[    1.4s] lamp20
+[    1.4s] lamp21
+[    1.4s] lamp22
+[    1.4s] lamp23
+[    1.4s] dhow_f7_parts
+[    1.4s] lamp24
+[    1.4s] lamp25
+[    1.4s] lamp26
+[    1.4s] lamp27
+[    1.4s] lamp28
+[    1.4s] lamp29
+[    1.4s] lamp30
+[    1.4s] lamp31
+[    1.4s] lamp33
+[    1.4s] lamp34
+[    1.4s] lamp35
+[    1.4s] lamp36
+[    1.4s] lamp37
+[    1.4s] dhow_f7_hull
+[    1.4s] lamp40
+[    1.4s] lamp41
+[    1.4s] lamp42
+[    1.4s] lamp43
+[    1.4s] lamp44
+[    1.4s] lamp45
+[    1.4s] lamp46
+[    1.4s] lamp47
+[    1.4s] lamp48
+[    1.4s] lamp49
+[    1.4s] lamp50
+[    1.4s] lamp51
+[    1.4s] lamp52
+[    1.4s] lamp53
+[    1.4s] lamp54
+[    1.4s] lamp55
+[    1.4s] lamp56
+[    1.4s] lamp57
+[    1.4s] lamp58
+[    1.4s] lamp59
+[    1.4s] lamp60
+[    1.4s] lamp61
+[    1.4s] lamp62
+[    1.4s] lamp63
+[    1.4s] lamp64
+[    1.4s] lamp65
+[    1.4s] lamp66
+[    1.4s] lamp67
+[    1.4s] lamp68
+[    1.4s] lamp69
+[    1.4s] lamp71
+[    1.4s] lamp72
+[    1.4s] dhow_f6_parts
+[    1.4s] lamp73
+[    1.4s] lamp74
+[    1.4s] lamp75
+[    1.4s] lamp76
+[    1.4s] lamp77
+[    1.4s] lamp78
+[    1.4s] lamp79
+[    1.4s] lamp80
+[    1.4s] corniche_lamps
+[    1.4s] palm0_8
+[    1.4s] dhow_f6_hull
+[    1.4s] palm0_22
+[    1.4s] dhow_f5_parts
+[    1.4s] dhow_f5_hull
+[    1.4s] palm5_8
+[    1.4s] dhow_f4_parts
+[    1.4s] palm8_22
+[    1.4s] tower_twist
+[    1.4s] tower_bullet
+[    1.4s] dhow_f4_hull
+[    1.4s] spire
+[    1.4s] tower_blade
+[    1.4s] dhow_f3_parts
+[    1.4s] tower_crown
+[    1.4s] crown_lattice
+[    1.4s] tower_twinB
+[    1.4s] tower_x0
+[    1.4s] tower_x2
+[    1.4s] tower_x3
+[    1.4s] tower_x4
+[    1.4s] tower_x6
+[    1.4s] dhow_f3_hull
+[    1.4s] tower_x8
+[    1.4s] tower_x10
+[    1.4s] tower_x11
+[    1.4s] dhow_f2_parts
+[    1.4s] tower_x13
+[    1.4s] led_bands
+[    1.4s] lowrise
+[    1.4s] dhow_hero_hull
+[    1.4s] dhow_f2_hull
+[    1.4s] dhow_hero_parts
+[    1.4s] dhow_f1_parts
+[    1.4s] dhow_f1_hull
+[    1.4s] dhow_hero_lantern0
+[    1.4s] dhow_f0_parts
+[    1.4s] dhow_hero_lantern1
+[    1.4s] dhow_hero_lantern2
+[    1.4s] dhow_hero_lantern3
+[    1.4s] dhow_r_parts
+[    1.4s] dhow_f0_hull
+[    1.4s] dhow_r_lantern0
+[    1.4s] dhow_m2_parts
+[    1.4s] dhow_r_lantern1
+[    1.4s] dhow_l_hull
+[    1.4s] dhow_m2_hull
+[    1.4s] dhow_m1_parts
+[    1.4s] dhow_l_parts
+[    1.4s] dhow_l_lantern0
+[    1.4s] dhow_m0_hull
+[    1.4s] dhow_m0_parts
+[    1.4s] dhow_m1_hull
+[    1.4s] Initializing
+[    1.4s] Waiting for render to start
+[    1.4s] Updating Scene
+[    1.4s] Loading render kernels (may take a few minutes the first time)
+[    1.4s] Updating Procedurals
+[    1.4s] Copying Transformations to device
+[    1.4s] Updating Particle Systems
+[    1.4s] Copying Particles to device
+[    1.4s] Updating Meshes
+[    1.4s] Applying Static Transformations
+[    1.4s] Building BVH
+[    1.4s] Copying BVH to device
+[    1.4s] Computing attributes
+[    1.4s] Copying Attributes to device
+[    1.4s] Computing normals
+[    1.4s] Copying Mesh to device
+[    1.4s] Updating Objects Flags
+[    1.4s] Importance map
+[    2.7s] Computing tree
+[    2.7s] Updating Integrator
+[    2.7s] Writing constant memory
+[    2.7s] Loading denoising kernels (may take a few minutes the first time)
+[    2.7s] Sample 0/16
+[   11.4s] Updating Scene
+[   11.4s] Writing constant memory
+[   11.4s] Sample 1/16
+[  179.1s] Finished
+02:59.971  render           | Saved: 'out/frame_0150.png'
+[  179.7s] Time: 02:58.40 (Saving: 00:00.56)
+wrote out/frame_0150.png in 180.9s
