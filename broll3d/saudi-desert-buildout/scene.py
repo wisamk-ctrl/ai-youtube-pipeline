@@ -45,6 +45,10 @@ MAGENTA = srgb('#D946EF')
 AMBER = srgb('#F59E0B')
 GOLD = srgb('#D9B13B')
 WARMW = (1.0, 0.80, 0.62, 1.0)
+FOG_DIST = 6500.0                       # metres for 63 % haze
+FOG_COOL = (0.62, 0.58, 0.80, 1.0)      # shadowed-side haze: violet-indigo (brand ambient)
+FOG_WARM = (1.0, 0.74, 0.52, 1.0)       # toward the sun: warm dust
+FOG_I0, FOG_I1 = 0.22, 0.30
 
 # winter morning sun over Najd: azimuth ~100 deg (east, slightly south), 10 deg high
 SUN_ELEV = math.radians(10.0)
@@ -116,8 +120,8 @@ def sd_poly(x, y, pts, closed=False):
 # ----------------------------------------------------------------------------------------------------------------
 SITE = (-270.0, -200.0, 300.0, 200.0)              # graded construction pad
 BLD = (-100.0, -32.0, 100.0, 32.0)                  # data hall footprint
-VILLAGE = (-320.0, 980.0, 220.0, 1300.0)            # Najdi village, graded
-FARM = (270.0, 1000.0, 640.0, 1260.0)               # palm grove / farm plot
+VILLAGE = (-200.0, 980.0, 340.0, 1300.0)            # Najdi village, graded
+FARM = (440.0, 1300.0, 840.0, 1520.0)               # palm grove / farm plot
 # haul road centreline: from the site's east turning bulb out north-east into the dunes (closed loop is built on it)
 HAUL_C = [(262.0, -20.0), (330.0, 60.0), (430.0, 210.0), (560.0, 420.0), (700.0, 640.0), (820.0, 860.0),
           (900.0, 1060.0)]
@@ -150,7 +154,7 @@ def escarp_profile(d):
     return talus + low + bench + up + back
 
 
-BUTTES = [(-1300.0, 1850.0, 180.0), (650.0, 1950.0, 120.0), (1700.0, 1750.0, 220.0), (-2300.0, 2000.0, 260.0)]
+BUTTES = [(-1500.0, 1900.0, 150.0), (1900.0, 1850.0, 190.0)]
 
 
 def terrain_h(x, y):
@@ -172,11 +176,11 @@ def terrain_h(x, y):
     # escarpment across the northern horizon
     yc = 2350.0 + 230.0 * np.sin(x / 1650.0 + 0.7) + 300.0 * (fbm(x / 1200.0, 0.37 + 0 * x, 3, 23) - 0.5)
     d = y - yc + 160.0 * (fbm(x / 330.0, y / 330.0, 3, 29) - 0.5)
-    esc = escarp_profile(d)
+    esc = escarp_profile(d) * (0.72 + 0.56 * fbm(x / 2300.0, 1.7 + 0 * x, 2, 77))
     wadi = smoothstep(0.80, 0.96, ridged(x / 650.0, y / 900.0, 3, 37)) * smoothstep(-40.0, 120.0, d)
     esc = esc * (1.0 - 0.55 * wadi)
     for bx, by, br in BUTTES:
-        dd = br - np.hypot(x - bx, (y - by) * 1.3) + 60.0 * (fbm(x / 140.0, y / 140.0, 2, 51) - 0.5)
+        dd = br - np.hypot((x - bx) * 0.6, (y - by) * 1.4) + 110.0 * (fbm(x / 120.0, y / 120.0, 3, 51) - 0.5)
         esc = np.maximum(esc, 0.82 * escarp_profile(dd - 5.0))
     pl = smoothstep(-260.0, 60.0, d)
     h = h * (1.0 - 0.8 * pl) + esc + 3.0 * (fbm(x / 160.0, y / 160.0, 3, 61) - 0.5) * smoothstep(150, 300, d)
@@ -417,9 +421,32 @@ class NT:
             self.l(normal, node.inputs['Normal'])
         return node.outputs['Normal']
 
-    def done(self, shader):
-        self.l(shader.outputs[0] if hasattr(shader, 'outputs') else shader, self.out.inputs['Surface'])
+    def done(self, shader, fog=True):
+        sh = shader.outputs[0] if hasattr(shader, 'outputs') else shader
+        if fog:
+            sh = self.fog(sh)
+        self.l(sh, self.out.inputs['Surface'])
         return self.m
+
+    def fog(self, sh):
+        """Aerial perspective for camera rays: blend toward an in-scattered dust-haze radiance that is warm toward
+        the sun and violet-grey away from it. Cheap stand-in for a volume over the whole valley."""
+        cam = self.n('ShaderNodeCameraData')
+        d = cam.outputs['View Distance']
+        f = self.math('SUBTRACT', 1.0, self.math('EXPONENT', self.math('DIVIDE', d, -FOG_DIST)))
+        lp = self.n('ShaderNodeLightPath')
+        f = self.math('MULTIPLY', f, lp.outputs['Is Camera Ray'])
+        geo = self.n('ShaderNodeNewGeometry')
+        dp = self.n('ShaderNodeVectorMath', _operation='DOT_PRODUCT')
+        self.l(geo.outputs['Incoming'], dp.inputs[0])
+        dp.inputs[1].default_value = (-SUN_DIR.x, -SUN_DIR.y, -SUN_DIR.z)
+        tow = self.smooth(-0.4, 1.0, dp.outputs['Value'])
+        col = self.mix(tow, FOG_COOL, FOG_WARM)
+        em = self.n('ShaderNodeEmission'); self.l(col, em.inputs['Color'])
+        self.l(self.math('ADD', FOG_I0, self.math('MULTIPLY', tow, FOG_I1)), em.inputs['Strength'])
+        ms = self.n('ShaderNodeMixShader')
+        self.l(f, ms.inputs[0]); self.l(sh, ms.inputs[1]); self.l(em.outputs[0], ms.inputs[2])
+        return ms.outputs[0]
 
 
 def dust_over(t, base, amount=0.55, col=lin(196, 150, 112)):
@@ -453,14 +480,14 @@ def mat_terrain():
     # limestone escarpment: strata bands in Z, wind-scoured, varnished cap
     mp = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mp.inputs['Vector'])
     mp.inputs['Scale'].default_value = (0.08, 0.08, 1.0)
-    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.012, Distortion=1.5,
+    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.09, Distortion=2.5,
                **{'Detail': 3.0, 'Detail Scale': 1.2})
     t.l(mp.outputs[0], wave.inputs['Vector'])
     strata = wave.outputs['Fac']
     rock = t.mix(strata, lin(198, 168, 128), lin(150, 116, 86))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 1.0, True), rock, lin(214, 190, 150))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.55), 1.0, True), rock, lin(120, 88, 66))
-    rmask = t.math('MULTIPLY', t.smooth(0.10, 0.30, slope), t.smooth(22.0, 45.0, pz))
+    rmask = t.math('MULTIPLY', t.smooth(0.12, 0.40, slope), t.smooth(22.0, 45.0, pz))
     cap = t.math('MULTIPLY', t.smooth(185.0, 205.0, pz), t.smooth(0.12, 0.03, slope))
     col = t.mix(rmask, sand, rock)
     col = t.mix(t.math('MULTIPLY', cap, 0.8), col, t.mix(n3, lin(128, 96, 74), lin(104, 76, 58)))
@@ -681,7 +708,7 @@ def materials():
     M['cabin'] = mat_paint('cabin', lin(214, 210, 198), dust=0.5, rough=0.5)
     M['win_cyan'] = mat_cabin_window('win_cyan', CYAN, 2.2)
     M['win_azure'] = mat_cabin_window('win_azure', AZURE, 2.4)
-    M['beacon'] = mat_emit('beacon', AMBER, 30.0)
+    M['beacon'] = mat_emit('beacon', AMBER, 6.0)
     M['silo'] = mat_paint('silo', lin(196, 198, 196), dust=0.5)
     M['fence'] = mat_simple('fence', lin(196, 186, 168), 0.7, noise_amt=0.15, nscale=0.5, dust=0.4)
     M['adobe1'] = mat_adobe('adobe1', lin(178, 128, 88))
@@ -1268,12 +1295,12 @@ def build_village(M):
         if h > 7 and rng.random() < 0.4:      # roof stair-house
             mb.box((x + w / 4, y + d / 4, h + 1.6), (3.5, 3.5, 3.2))
     # watchtowers (tapered round mud towers) and a low compound wall
-    for (tx, ty) in ((-280.0, 1010.0), (180.0, 1270.0), (-20.0, 995.0)):
+    for (tx, ty) in ((-160.0, 1010.0), (300.0, 1270.0), (100.0, 995.0)):
         A.cyl((tx, ty, 0), 3.4, 13.0, 18, r2=2.6)
         for k in range(14):
             a = k * TAU / 14
             A.pyramid((tx + 2.4 * math.cos(a), ty + 2.4 * math.sin(a), 13.0), 0.25, 0.8)
-    for (ax, ay), (bx, by) in (((-300, 990), (200, 990)), ((200, 990), (200, 1290)), ((-300, 990), (-300, 1290))):
+    for (ax, ay), (bx, by) in (((-180, 990), (320, 990)), ((320, 990), (320, 1290)), ((-180, 990), (-180, 1290))):
         L = math.hypot(bx - ax, by - ay)
         A.beam((ax, ay, 1.6), (bx, by, 1.6), 0.8, 0, 3.2)
     for ob in (A.build('najdi_a', [M['adobe1']]), B.build('najdi_b', [M['adobe2']])):
@@ -1368,10 +1395,10 @@ def build_world(scene):
     sky.sun_rotation = SUN_ROT
     sky.altitude = 600.0                     # Najd plateau
     sky.air_density = 1.0
-    sky.aerosol_density = 2.2                # dusty morning air
+    sky.aerosol_density = 1.3                # dusty morning air
     sky.ozone_density = 2.0
     bg = nt.nodes.new('ShaderNodeBackground')
-    bg.inputs['Strength'].default_value = 0.30
+    bg.inputs['Strength'].default_value = 0.34
     out = nt.nodes.new('ShaderNodeOutputWorld')
     # a whisper of violet high in the sky away from the sun (kept in the brand's indigo family)
     tc = nt.nodes.new('ShaderNodeTexCoord')
@@ -1413,9 +1440,15 @@ def build_haze(M):
     ob.visible_shadow = False
 
 
+CAM_LENS = 55.0
+CAM_BASE = (-280.0, -700.0, 150.0)
+CAM_TGT = (170.0, 420.0, -20.0)
+CAM_ORBIT = (70.0, 30.0, 6.0)
+
+
 def build_camera(scene):
     cd = bpy.data.cameras.new('cam')
-    cd.lens = 40.0
+    cd.lens = CAM_LENS
     cd.sensor_width = 36.0
     cd.clip_start = 1.0; cd.clip_end = 60000.0
     cd.dof.use_dof = True
@@ -1428,17 +1461,17 @@ def build_camera(scene):
     cd.dof.focus_object = tgt
     # slow orbiting drone move: closed ellipse around the site (mostly tangential), one loop per 10 s
     w = f'((frame-1)*{TAU / NF:.12f})'
-    base = Vector((-270.0, -590.0, 128.0))
+    base = Vector(CAM_BASE)
     piv = Vector((40.0, 30.0, 6.0))
     fwd = (piv - base); fwd.z = 0; fwd.normalize()
     side = Vector((fwd.y, -fwd.x, 0.0))
-    A, Bf, Cz = 70.0, 32.0, 7.0
+    A, Bf, Cz = CAM_ORBIT
     for i in range(3):
         e = f'{base[i]:.3f} + {A * side[i]:.4f}*sin({w}) + {Bf * fwd[i]:.4f}*(cos({w})-1)'
         if i == 2:
             e = f'{base[2]:.3f} + {Cz}*sin({w} + 1.2)'
         fc = cam.driver_add('location', i); fc.driver.type = 'SCRIPTED'; fc.driver.expression = e
-    tb = Vector((60.0, 260.0, -38.0))
+    tb = Vector(CAM_TGT)
     for i in range(3):
         e = f'{tb[i]:.3f} + {-14.0 * side[i]:.4f}*sin({w})'
         fc = tgt.driver_add('location', i); fc.driver.type = 'SCRIPTED'; fc.driver.expression = e
@@ -1464,7 +1497,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.02
+    c.adaptive_threshold = 0.04
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1472,7 +1505,7 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 11
     c.use_animated_seed = True
-    c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 4
+    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
     c.volume_bounces = 0; c.transparent_max_bounces = 8
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 4.0
     c.blur_glossy = 1.0
@@ -1543,6 +1576,8 @@ def main():
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
 
+    import time as _t
+    _tb = _t.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     setup_render(scene, args)
@@ -1565,8 +1600,8 @@ def main():
     build_crane(M, 'craneA', (-58.0, 44.0), 60.0, 58.0, 18.0, math.radians(-60), math.radians(28), 0.0, 34.0, 46.0, 'steel')
     build_crane(M, 'craneB', (22.0, -46.0), 72.0, 64.0, 20.0, math.radians(130), math.radians(24), 2.1, 40.0, 40.0, 'chiller')
     build_crane(M, 'craneC', (86.0, 42.0), 50.0, 52.0, 17.0, math.radians(200), math.radians(32), 4.0, 26.0, 30.0, None)
-    build_haze(M)
     build_camera(scene)
+    print(f'scene built in {_t.time() - _tb:.1f} s', flush=True)
     if args.build_only:
         print('build ok', flush=True)
         return
