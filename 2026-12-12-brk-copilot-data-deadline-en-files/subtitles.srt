@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,430
+Microsoft: inactive Copilot users must sign
+
+2
+00:00:03,480 --> 00:00:05,790
+in by December 31
+
+3
+00:00:05,840 --> 00:00:08,690
+Miss it, and old chats and data may not migrate
+
+4
+00:00:08,740 --> 00:00:10,410
+Bangkok Post reports
+
+5
+00:00:10,460 --> 00:00:13,050
+Microsoft is merging consumer Copilot with
+
+6
+00:00:13,100 --> 00:00:15,850
+Microsoft 365 Copilot
+
+7
+00:00:15,900 --> 00:00:19,290
+Chats, image generation, Word, Excel and Outlook
+
+8
+00:00:19,340 --> 00:00:21,190
+move into one app
+
+9
+00:00:21,240 --> 00:00:23,370
+It mainly hits personal accounts, including
+
+10
+00:00:23,420 --> 00:00:25,350
+ones linked to Google or Apple
+
+11
+00:00:25,400 --> 00:00:28,670
+Copilot Studio customers face a December 23
+
+12
+00:00:28,720 --> 00:00:31,270
+deadline too, Computerworld reports
+
+13
+00:00:31,320 --> 00:00:33,550
+Would your business put all its AI work in
+
+14
+00:00:33,600 --> 00:00:34,550
+one Copilot app?
