@@ -497,8 +497,8 @@ for xb in (-2.1, 2.1):
     for k in range(4): mb.box(xb - 0.14 + k * 0.093, xb - 0.13 + k * 0.093, -0.135, -0.10, 3.31, 3.47, 0)
 mb.obj("bulkheads", [M_DARKSTEEL, M_AMBER_LENS], MOD, bevel=0.004)
 for xb in (-2.1, 2.1):
-    light(MOD, 'AREA', (xb, -0.16, 3.39), 90, blackbody(1900), (0.26, 0.13), (math.radians(115), 0, 0))
-    light(MOD, 'AREA', (xb * 0.6, -0.5, 3.5), 18, lin("#F59E0B"), (0.5, 0.2), (math.radians(160), 0, 0))
+    light(MOD, 'AREA', (xb, -0.16, 3.39), 90, blackbody(1900), (0.26, 0.13), (math.radians(-40), 0, 0))   # down and out
+    light(MOD, 'AREA', (xb * 0.6, -0.5, 3.5), 18, lin("#F59E0B"), (0.5, 0.2), (math.radians(-20), 0, 0))
 
 # card reader pedestal in front of the blast door and readers on mantrap walls (blank: no text, small status LED)
 mb = MB()   # 0 darksteel, 1 reader body, 2 dark glass, 3 led amber, 4 led cyan, 5 galv
@@ -563,7 +563,7 @@ for side in (-1, 1):
         y = Y0 + 0.13 + 0.3 + i * 0.6
         if y > Y1 - 0.3: break
         src = RACK_GOLD if (side == 1 and i == 4) else RACKS[rr.randrange(len(RACKS))]
-        instance(src, (side * 1.48, y, 0.0), (0, 0, 0 if side == -1 else math.pi), MOD)
+        instance(src, (side * 1.48, y, 0.0), (0, 0, 0 if side == -1 else math.pi), MOD).visible_diffuse = False
 
 # hall luminaires: a cool aisle line and cyan-tinted linear lights over each cage
 mb = MB()
@@ -572,10 +572,10 @@ for y in (5.3, 7.9, 10.5):
     light(MOD, 'AREA', (0, y + 0.6, HH - 0.075), 30 if y > Y1 else 55, lin("#e2f1ff"), (0.12, 1.2))
     if y > Y1: continue
     for side in (-1, 1):
-        x = side * 2.0
+        x = side * 1.36                                   # over the gap between mesh and rack fronts
         mb.box(x - 0.05, x + 0.05, y, y + 1.2, 3.0, 3.01, 2); mb.box(x - 0.065, x + 0.065, y - 0.01, y + 1.21, 3.01, 3.07, 0)
         mb.box(x - 0.005, x + 0.005, y + 0.1, y + 0.11, 3.07, HH, 0); mb.box(x - 0.005, x + 0.005, y + 1.09, y + 1.1, 3.07, HH, 0)
-        light(MOD, 'AREA', (x, y + 0.6, 2.995), 70, lin("#5fd8ec"), (0.1, 1.2))
+        light(MOD, 'AREA', (x, y + 0.6, 2.995), 80, lin("#5fd8ec"), (0.1, 1.2), (0, math.radians(-side * 28), 0))
 mb.obj("luminaires", [M_DARKSTEEL, M_COOL_LENS, M_CYAN_LENS], MOD, bevel=0.002)
 
 # floor drain grate along the aisle centre and a painted walkway edge? (no paint: bare concrete reads more real)
@@ -681,7 +681,7 @@ key_linear(co)
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 8
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
