@@ -183,6 +183,7 @@ def mat(name, col, rough=0.5, metal=0.0, emit=None, estr=0.0, coat=0.0):
     b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = lin(col); b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metal; b.inputs["Coat Weight"].default_value = coat
+    b.distribution = 'GGX'
     if emit: b.inputs["Emission Color"].default_value = lin(emit); b.inputs["Emission Strength"].default_value = estr
     return m
 
@@ -464,9 +465,7 @@ fl = mat("floor", "#7d7f85", 0.3); nt = fl.node_tree; L = nt.links; b = nt.nodes
 tcf = nt.nodes.new("ShaderNodeTexCoord")
 n1 = node(nt, "ShaderNodeTexNoise", i_Scale=1.6, i_Detail=5.0, i_Roughness=0.62); L.new(tcf.outputs["Object"], n1.inputs["Vector"])
 n2 = node(nt, "ShaderNodeTexNoise", i_Scale=40.0, i_Detail=2.0, i_Roughness=0.7); L.new(tcf.outputs["Object"], n2.inputs["Vector"])
-vor = node(nt, "ShaderNodeTexVoronoi", i_Scale=300.0); L.new(tcf.outputs["Object"], vor.inputs["Vector"])   # aggregate flecks
 col = mixcol(nt, maprange(nt, n1.outputs[0], 0.35, 0.68, 0, 1), lin("#8b8d93"), lin("#5f6168"))
-col = mixcol(nt, math_(nt, 'MULTIPLY', maprange(nt, vor.outputs["Distance"], 0.0, 0.25, 1, 0), 0.25), col, lin("#b3b2ad"))
 sepf = node(nt, "ShaderNodeSeparateXYZ"); L.new(tcf.outputs["Object"], sepf.inputs[0])
 def sawcut(v, pitch):
     return maprange(nt, math_(nt, 'ABSOLUTE', math_(nt, 'SUBTRACT', math_(nt, 'FRACT', math_(nt, 'DIVIDE', v, pitch)), 0.5)), 0.4985, 0.4995, 0, 1)
@@ -810,6 +809,8 @@ except Exception: pass
 
 if A.build_only:
     print("built:", len(bpy.data.objects), "objects"); raise SystemExit
+try: print("CPU:", [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0], os.cpu_count(), "threads")
+except Exception: pass
 _t0 = [time.time(), ""]
 def _stats(st):                       # timing breakdown in the log: print each new render phase with elapsed time
     ph = st.split("|")[-1].strip().split(" ")[0] if "|" in st else st
