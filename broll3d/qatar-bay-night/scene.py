@@ -1060,7 +1060,7 @@ def build_shore(M, rng):
     ring_strip('road', M['asphalt'], R + 30.0, R + 50.0, 1.8, 1.8, n=600)
     ring_strip('land', M['land'], R + 50.0, R + 4200.0, 1.8, 1.8, n=400)   # the bay mouth (camera side) stays open water
 
-    # corniche lamps every 30 m along the water's edge; warm point lights under the heads
+    # corniche lamps every 30 m along the water's edge
     lamps = MB()
     arc = (TH1 - TH0) * R
     nl = int(arc / 30.0)
@@ -1078,7 +1078,7 @@ def build_shore(M, rng):
             lamps.beam(top, head, 0.06, mi=0)
             lamps.box(head + (0, 0, 0.06), (0.55, 0.55, 0.16), rz=th, mi=0)
             lamps.box(head - (0, 0, 0.04), (0.42, 0.42, 0.04), rz=th, mi=1)
-        point_light(f'lamp{i}', top - (0, 0, 0.35), 260.0, (1.0, 0.80, 0.60), 0.25, shadow=False)
+        # (no point lights here: at 500 m+ their pools on the promenade are invisible; heads are emissive)
     # street lamps on the road behind (emissive only)
     nr = int((TH1 - TH0) * (R + 40) / 42.0)
     for i in range(nr):
@@ -1356,7 +1356,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
