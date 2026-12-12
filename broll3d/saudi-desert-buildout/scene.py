@@ -475,9 +475,9 @@ def mat_terrain():
     geo = t.n('ShaderNodeNewGeometry')
     _, _, nz = t.xyz(geo.outputs['Normal'])
     slope = t.math('SUBTRACT', 1.0, nz)
-    n1 = t.noise(p, 0.0035, 5, 0.6)
-    n2 = t.noise(p, 0.025, 4, 0.55)
-    n3 = t.noise(p, 0.3, 3, 0.5)
+    n1 = t.noise(p, 0.0035, 3, 0.6)
+    n2 = t.noise(p, 0.025, 3, 0.55)
+    n3 = t.noise(p, 0.3, 2, 0.5)
     # red Najdi sand: deep orange-red, paler on crests, darker iron streaks
     sand = t.mix(n1, lin(176, 88, 50), lin(214, 132, 80))
     sand = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.40), 1.2, True), sand, lin(164, 80, 46))
@@ -490,7 +490,7 @@ def mat_terrain():
     mp = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mp.inputs['Vector'])
     mp.inputs['Scale'].default_value = (0.08, 0.08, 1.0)
     wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.05, Distortion=4.0,
-               **{'Detail': 3.0, 'Detail Scale': 1.2})
+               **{'Detail': 1.0, 'Detail Scale': 1.2})
     t.l(mp.outputs[0], wave.inputs['Vector'])
     strata = wave.outputs['Fac']
     rock = t.mix(t.math('MULTIPLY', strata, 0.3), lin(198, 168, 128), lin(150, 116, 86))
@@ -505,11 +505,11 @@ def mat_terrain():
     padc = t.mix(n2, lin(196, 150, 110), lin(176, 128, 92))
     padc = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 1.2, True), padc, lin(160, 112, 80))
     trk = 0
-    for rot in (0.0, 90.0, 34.0):
+    for rot in (0.0, 90.0):
         mpt = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mpt.inputs['Vector'])
         mpt.inputs['Rotation'].default_value = (0, 0, math.radians(rot))
         mpt.inputs['Scale'].default_value = (0.012, 1.0, 1.0)
-        tn = t.noise(mpt.outputs[0], 0.35, 3, 0.5)
+        tn = t.noise(mpt.outputs[0], 0.35, 1, 0.5)
         tm_ = t.smooth(0.62, 0.78, tn)
         trk = tm_ if trk == 0 else t.math('MAXIMUM', trk, tm_)
     padc = t.mix(t.math('MULTIPLY', trk, 0.45), padc, lin(150, 104, 74))
@@ -523,8 +523,7 @@ def mat_terrain():
               **{'Detail': 1.0, 'Detail Scale': 1.5})
     t.l(mr.outputs[0], rip.inputs['Vector'])
     h = t.math('MULTIPLY', rip.outputs['Fac'], t.math('MULTIPLY', fade, 0.5))
-    h = t.math('ADD', h, t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 3, 0.65), 1.2))
-    h = t.math('ADD', h, t.math('MULTIPLY', t.math('MULTIPLY', strata, rmask), 0.6))
+    h = t.math('ADD', h, t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 2, 0.65), 1.2))
     nrm = t.bump(h, 0.25, 1.0)
     rough = t.math('ADD', 0.86, t.math('MULTIPLY', n3, 0.1))
     b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
@@ -1178,9 +1177,8 @@ def build_site(M):
     hp = MB()
     for (hx, hy, hr, hh) in ((215.0, 120.0, 14.0, 6.0), (240.0, 150.0, 10.0, 4.5), (190.0, 160.0, 12.0, 5.0),
                              (-250.0, 60.0, 11.0, 4.0), (60.0, 150.0, 16.0, 6.5), (-40.0, 160.0, 9.0, 3.5)):
-        hp.cyl((hx, hy, 0.0), hr, hh, 16, mi=0, r2=hr * 0.28)
-    hpo = hp.build('heaps', [M['load']], smooth=True)
-    sub = hpo.modifiers.new('sub', 'SUBSURF'); sub.levels = 2; sub.render_levels = 2
+        hp.cyl((hx, hy, 0.0), hr, hh, 9, mi=0, r2=hr * 0.18)
+    hpo = hp.build('heaps', [M['load']], smooth=False)
     # parked tippers and a mixer line-up near the batching plant
     for i, (x, y, r) in enumerate(((-170.0, 105.0, 0.2), (-170.0, 92.0, 0.15), (-160.0, 80.0, 0.3), (210.0, -95.0, 1.7),
                                    (222.0, -96.0, 1.6), (234.0, -94.0, 1.65))):
@@ -1601,7 +1599,7 @@ def setup_render(scene, args):
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
-    c.use_light_tree = True
+    c.use_light_tree = False
     try:
         c.volume_step_rate = 4.0; c.volume_max_steps = 256
     except Exception:
