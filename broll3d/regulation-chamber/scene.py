@@ -345,13 +345,15 @@ class MB:
             except Exception: pass
         return o
 
+_BAKED = {}
 def inst(src, name, loc, rotz):
-    o = bpy.data.objects.new(name, src.data); sc.collection.objects.link(o)
+    """true instance: the prototype's modifiers (bevel, weighted normals) are applied once into a shared mesh,
+    so Cycles builds one BVH per prototype instead of one per copy"""
+    if src.name not in _BAKED:
+        dg = bpy.context.evaluated_depsgraph_get()
+        _BAKED[src.name] = bpy.data.meshes.new_from_object(src.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    o = bpy.data.objects.new(name, _BAKED[src.name]); sc.collection.objects.link(o)
     o.location = loc; o.rotation_euler = (0, 0, rotz)
-    for md in src.modifiers:
-        n = o.modifiers.new(md.name, md.type)
-        for attr in ("width", "segments", "limit_method", "angle_limit", "keep_sharp"):
-            if hasattr(md, attr): setattr(n, attr, getattr(md, attr))
     return o
 
 # ================================================================== materials
@@ -372,7 +374,7 @@ M_GLASS_BLK = simple("black_glass", "#050506", 0.18, 0.0, 0.0, noise_rough=0.06)
 M_PLASTER = simple("plaster", "#d8cfc2", 0.85, noise_rough=0.05)
 M_CEIL = wood_mat("ceiling_slats", dark="#2a1a10", light="#3e2717", rough=0.6, coat=0.0)
 M_LED_OFF = simple("led_off", "#1a1a1c", 0.3)
-M_LED_AZ = emissive("led_azure", "#3b82f6", 14.0)
+M_LED_AZ = emissive("led_azure", "#3b82f6", 5.0)
 M_LED_GOLD = emissive("led_gold", "#d9b13b", 22.0)
 M_LED_CYAN = emissive("led_cyan", "#22d3ee", 6.0)
 M_COVE = emissive("cove_warm", (1.0, 0.78, 0.55, 1), 6.0)
@@ -623,11 +625,11 @@ for f in range(-2, NF + 4):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 6   # flat walls/floor/display stop early
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 6   # flat walls/floor/display stop early
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
+cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = True; cy.tile_size = 2048; cy.seed = 7
@@ -666,26 +668,6 @@ def post(path, frame):
     out += g[..., None] * 0.010 * (0.35 + 0.65 * np.sqrt(np.clip(lum, 0, 1)))
     Image.fromarray((np.clip(out, 0, 1) * 255.0 + 0.5).astype(np.uint8)).save(path, compress_level=6)
 
-# BENCH-START (temporary speed experiments, removed before delivery)
-_bp = os.path.join(HERE, "bench.json")
-if os.path.exists(_bp) and A.start == A.end:
-    import json
-    _b = json.load(open(_bp)).get(str(A.start), "")
-    print("BENCH variant", A.start, _b, flush=True)
-    if _b == "fastprefilter": cy.denoising_prefilter = 'FAST'
-    if _b == "noworld": sc.world.cycles.sampling_method = 'NONE'; bg.inputs["Strength"].default_value = 0.0
-    if _b == "nomblur": sc.render.use_motion_blur = False
-    if _b == "sunonly":
-        for o in sc.objects:
-            if o.type == 'LIGHT' and o.name != "sun": o.hide_render = True
-    if _b == "noalpha":
-        L_ = M_MASH.node_tree.links
-        for l in list(M_MASH.node_tree.nodes["Principled BSDF"].inputs["Alpha"].links): L_.remove(l)
-        mash.hide_render = True
-    if _b == "flatshade":
-        ov = bpy.data.materials.new("ov"); sc.view_layers[0].material_override = ov
-    if _b == "nodenoise": cy.use_denoising = False
-# BENCH-END
 if A.check:
     from bpy_extras.object_utils import world_to_camera_view
     for f in (1, 76, 151, 226):
