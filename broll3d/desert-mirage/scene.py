@@ -241,108 +241,166 @@ def ripple(e, X, Y, k=9.0):
 
 
 # ------------------------------------------------------------------------------------------------ materials
+# ------------------------------------------------------------------------------------------------ road textures
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEX_DIR = os.path.join(HERE, "tex")
+TEX_VER = 3
+RX0, RXW, RES = -5.4, 10.8, 0.02          # road texture covers x in [-5.4, 5.4], 2 cm texels, 80 m period in y
+
+
+def _sstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def _vnoise(rng, Hp, Wp, ny, nx):
+    """value noise, ny cells over the 80 m period (wraps in y), nx cells across the road"""
+    G = rng.random((ny, nx + 2)).astype(np.float32)
+    yy = np.arange(Hp, dtype=np.float32) * ny / Hp; xx = np.arange(Wp, dtype=np.float32) * nx / Wp
+    y0 = np.floor(yy).astype(np.int32); fy = _sstep(0, 1, yy - y0)[:, None]; y1 = (y0 + 1) % ny
+    x0 = np.floor(xx).astype(np.int32); fx = _sstep(0, 1, xx - x0)[None, :]; x1 = x0 + 1
+    a = G[y0][:, x0] * (1 - fx) + G[y0][:, x1] * fx
+    b = G[y1][:, x0] * (1 - fx) + G[y1][:, x1] * fx
+    return a * (1 - fy) + b * fy
+
+
+def _fbm(rng, Hp, Wp, cy, cx, oct=4, g=0.5):
+    """fractal value noise in [0,1]; cy/cx = cell size in metres (y cell count is forced to divide the period)"""
+    out = np.zeros((Hp, Wp), np.float32); amp, tot = 1.0, 0.0
+    for o in range(oct):
+        ny = max(1, int(round(PERIOD / cy * 2 ** o))); nx = max(1, int(math.ceil(RXW / cx * 2 ** o)))
+        out += amp * _vnoise(rng, Hp, Wp, ny, nx); tot += amp; amp *= g
+    return out / tot
+
+
+def _vor_edge(rng, X, Y, cell, wig=None):
+    """distance (m) to the nearest voronoi edge, cells wrap in y over the period"""
+    ny = int(round(PERIOD / cell)); cs = PERIOD / ny; nx = int(math.ceil(RXW / cs)) + 3
+    P = rng.random((ny, nx, 2)).astype(np.float32)
+    px = (X - RX0) / cs + 1.0; py = Y / cs
+    if wig is not None:
+        px = px + wig[0] / cs; py = py + wig[1] / cs
+    ci = np.floor(px).astype(np.int32); cj = np.floor(py).astype(np.int32)
+    f1 = np.full(X.shape, 1e9, np.float32); f2 = np.full(X.shape, 1e9, np.float32)
+    for dj in (-1, 0, 1):
+        for di in (-1, 0, 1):
+            jj = cj + dj; ii = np.clip(ci + di, 0, nx - 1)
+            pt = P[jj % ny, ii]
+            d = np.hypot(ii + pt[..., 0] - px, jj + pt[..., 1] - py)
+            f2 = np.where(d < f1, f1, np.minimum(f2, d)); f1 = np.minimum(f1, d)
+    return (f2 - f1) * 0.5 * cs
+
+
+def _to_srgb(c):
+    c = np.clip(c, 0, 1)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
+
+
+def road_textures():
+    """bake the large-scale road surface (80 m tile): albedo (sRGB) and data (R roughness, G height, B sand)."""
+    fa = os.path.join(TEX_DIR, "road_albedo_v%d.png" % TEX_VER); fd = os.path.join(TEX_DIR, "road_data_v%d.png" % TEX_VER)
+    if os.path.exists(fa) and os.path.exists(fd):
+        return fa, fd
+    from PIL import Image
+    os.makedirs(TEX_DIR, exist_ok=True)
+    t0 = time.time()
+    rng = np.random.default_rng(1601)
+    Wp, Hp = int(round(RXW / RES)), int(round(PERIOD / RES))
+    X, Y = np.meshgrid(RX0 + (np.arange(Wp) + 0.5) * RES, (np.arange(Hp) + 0.5) * RES)
+    X = X.astype(np.float32); Y = Y.astype(np.float32); ax = np.abs(X)
+    F = lambda cy, cx, o=4, g=0.5: _fbm(rng, Hp, Wp, cy, cx, o, g)
+    speck = F(0.08, 0.08, 3, 0.6); stain = F(3.0, 3.0, 4, 0.55)
+    tr = np.maximum(_sstep(0.5, 0.12, np.abs(ax - 0.98)), _sstep(0.5, 0.12, np.abs(ax - 2.72)))
+    tr *= 0.55 + 0.45 * _sstep(0.3, 0.7, F(4.0, 1.2, 3))
+    oil = _sstep(0.38, 0.05, np.abs(ax - 1.85)) * _sstep(0.45, 0.7, F(1.5, 0.35, 3))
+    # block cracks (wiggly voronoi edges) in patches of distress
+    wig = ((F(0.5, 0.5, 3) - 0.5) * 0.45, (F(0.5, 0.5, 3) - 0.5) * 0.45)
+    cd = _vor_edge(rng, X, Y, 0.95, wig)
+    cw = 0.0025 + 0.003 * F(1.0, 1.0, 2)
+    crack = _sstep(cw, cw * 0.3, cd) * _sstep(0.47, 0.6, F(9.0, 9.0, 3))
+    # alligator cracking in the wheel paths
+    wig2 = ((F(0.12, 0.12, 2) - 0.5) * 0.08, (F(0.12, 0.12, 2) - 0.5) * 0.08)
+    ad = _vor_edge(rng, X, Y, 0.24, wig2)
+    crack = np.maximum(crack, _sstep(0.004, 0.001, ad) * tr * _sstep(0.5, 0.64, F(6.0, 6.0, 3)))
+    # longitudinal construction joint near the centre line
+    wob = (F(1.2, 50.0, 3)[:, :1] - 0.5) * 0.07
+    joint = np.abs(X - wob)
+    crack = np.maximum(crack, _sstep(0.005, 0.0015, joint) * _sstep(0.35, 0.5, F(6.0, 50.0, 2)[:, :1]))
+    # tar snakes: crack sealant on some cracks and along the joint, slightly glossy
+    wig3 = ((F(1.5, 1.5, 3) - 0.5) * 0.6, (F(1.5, 1.5, 3) - 0.5) * 0.6)
+    td = _vor_edge(rng, X, Y, 2.6, wig3)
+    tw = 0.009 + 0.012 * F(2.0, 2.0, 2)
+    tar = _sstep(tw, tw * 0.55, td) * _sstep(0.53, 0.6, F(14.0, 14.0, 3))
+    tar = np.maximum(tar, _sstep(0.045, 0.028, joint) * _sstep(0.45, 0.56, F(9.0, 50.0, 2)[:, :1]))
+    crack *= 1 - tar
+    # paint: 3 m dash / 7 m gap centre line, solid edge lines; worn, cracked, sanded
+    fy = np.mod(Y, 10.0)
+    dash = _sstep(0.082, 0.072, np.abs(X)) * _sstep(0.0, 0.02, fy) * _sstep(3.0, 2.98, fy)
+    edge = _sstep(0.082, 0.072, np.abs(ax - LANE))
+    wear = _sstep(0.3, 0.46, F(0.12, 0.12, 4, 0.6) + (F(2.0, 2.0, 3) - 0.5) * 0.5)
+    paint = np.maximum(dash, edge) * wear * (1 - 0.9 * crack)
+    # sand: ragged drift along the edges, tongues blown across from the windward (left) side
+    en = F(1.8, 1.8, 4, 0.6)
+    edgeS = _sstep(4.25, 5.2, ax + (en - 0.5) * 1.4)
+    tong = _sstep(0.6, 0.71, F(1.1, 5.0, 4, 0.62) + (en - 0.5) * 0.15) * _sstep(3.0, -4.8, X)
+    sand = np.clip(np.maximum(edgeS, tong), 0, 1)
+    dust = np.clip(_sstep(0.45, 0.75, F(1.1, 1.1, 3)) * 0.35 + _sstep(2.6, 4.6, ax) * 0.35 + crack * 0.25, 0, 1)
+
+    def L(h): return np.array(lin(h)[:3], np.float32)
+
+    def mix(c, f, col): return c * (1 - f[..., None]) + col * f[..., None]
+    base = mix(np.broadcast_to(L('#403d3a'), X.shape + (3,)).copy(), np.clip((speck - 0.2) / 0.6, 0, 1), L('#545049'))
+    base = mix(base, _sstep(0.35, 0.65, stain) * 0.35, L('#33312e'))
+    base = mix(base, tr * 0.6, L('#2f2d2b'))
+    base = mix(base, oil * 0.35, L('#3a3734'))
+    base = mix(base, crack, L('#1d1b19'))
+    base = mix(base, tar, L('#101010'))
+    base = mix(base, dust * 0.45, L('#a98b69'))
+    base = mix(base, paint, L('#d4cfc1'))
+    base = mix(base, sand, L('#c99a6a'))
+    rough = 0.78 + 0.12 * speck - 0.16 * tr
+    rough = rough * (1 - tar) + 0.42 * tar; rough = rough * (1 - paint) + 0.62 * paint; rough = rough * (1 - sand) + 0.95 * sand
+    height = -0.004 * crack + 0.0012 * tar + 0.0008 * paint + 0.006 * sand + 0.0006 * (speck - 0.5)
+    hn = np.clip((height + 0.005) / 0.017, 0, 1)
+    Image.fromarray((_to_srgb(base) * 255 + 0.5).astype(np.uint8)).save(fa)
+    data = np.stack([np.clip(rough, 0, 1), hn, sand], -1)
+    Image.fromarray((data * 255 + 0.5).astype(np.uint8)).save(fd)
+    print("road textures %dx%d in %.1f s" % (Wp, Hp, time.time() - t0), flush=True)
+    return fa, fd
+
+
 def road_material():
+    fa, fd = road_textures()
     m, nt, out, e = new_mat("asphalt")
     g = e.N.new('ShaderNodeNewGeometry'); cam = e.N.new('ShaderNodeCameraData')
     pos = g.outputs['Position']; dist = cam.outputs['View Distance']
     X, Y, Z = e.sep(pos)
-    ax = e.abs(X)
-    # aggregate: rounded stones + speckle + blotchy stains
+    uv = e.comb(e.mul(e.sub(X, RX0), 1.0 / RXW), e.mul(Y, 1.0 / PERIOD), 0.0)
+    def img(path, cs):
+        n = e.N.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(path, check_existing=True)
+        n.image.colorspace_settings.name = cs; n.interpolation = 'Linear'; n.extension = 'REPEAT'
+        e.L.new(uv, n.inputs['Vector']); return n
+    ia = img(fa, 'sRGB'); idt = img(fd, 'Non-Color')
+    rr, hh, sd = e.sep(idt.outputs['Color'])
+    # fine aggregate: one cheap procedural layer for the sub-texel detail close to the lens
     agg = e.noise(e.per(X, Y, 90.0, 90.0, 0.0), 0.0, 0.0)
     stones = e.sstep(0.5, 0.72, agg)
-    speck = e.noise(e.per(X, Y, 22.0, 22.0, 11.0), 0.5, 3.0, 0.6)
-    stain = e.noise(e.per(X, Y, 0.3, 0.3, 37.0), 1.7, 4.0, 0.6)
-    # wheel paths (polished, darker), oil drip line in lane centre
-    tr = e.mx(e.sstep(0.5, 0.12, e.abs(e.sub(ax, 0.98))), e.sstep(0.5, 0.12, e.abs(e.sub(ax, 2.72))))
-    trn = e.noise(e.per(X, Y, 0.8, 0.25, 51.0), 0.1, 3.0, 0.6)
-    tr = e.mul(tr, e.remap(trn, 0.3, 0.7, 0.55, 1.0))
-    oil = e.mul(e.sstep(0.38, 0.05, e.abs(e.sub(ax, 1.85))), e.sstep(0.45, 0.7, e.noise(e.per(X, Y, 3.0, 0.6, 61.0), 0.4)))
-    # repair patches, fixed places within every 80 m block (square-cut, a sealed seam around each)
-    ym = e.fmod(Y, PERIOD)
-    patch = 0.0; seam = 0.0
-    for (x0, x1, y0, y1) in ((-3.35, -0.35, 12.0, 19.5), (0.45, 3.6, 46.0, 51.2), (-2.1, 1.3, 66.0, 68.4), (1.9, 3.3, 29.0, 31.0)):
-        def rect(gr):
-            a = e.mul(e.sstep(x0 - gr, x0 + 0.004 - gr, X), e.sstep(x1 + gr, x1 - 0.004 + gr, X))
-            b = e.mul(e.sstep(y0 - gr, y0 + 0.004 - gr, ym), e.sstep(y1 + gr, y1 - 0.004 + gr, ym))
-            return e.mul(a, b)
-        inner = rect(0.0); outer = rect(0.035)
-        patch = inner if isinstance(patch, float) else e.mx(patch, inner)
-        ring = e.sub(outer, inner)
-        seam = ring if isinstance(seam, float) else e.mx(seam, ring)
-    seam = e.mul(seam, e.sstep(0.3, 0.5, e.noise(e.per(X, Y, 4.0, 4.0, 71.0), 0.9)))
-    # cracks: block cracking (voronoi edges, wiggled), alligator cracks in wheel paths, longitudinal joint crack
-    def wiggle(vec, amt, sx, off):
-        nc = e.noise(e.per(X, Y, sx, sx, off), 0.3, 3.0, 0.6, color=True)
-        return e.vm('ADD', vec, e.vm('SCALE', e.vm('SUBTRACT', nc, (0.5, 0.5, 0.5)), scale=amt))
-    cv = wiggle(e.per(X, Y, 1.1, 1.1, 5.0), 0.35, 5.0, 81.0)
-    cd = e.vor(cv, 0.0, 'DISTANCE_TO_EDGE')
-    cmask = e.sstep(0.47, 0.6, e.noise(e.per(X, Y, 0.11, 0.11, 91.0), 0.0, 3.0, 0.6))
-    crack = e.mul(e.sstep(0.011, 0.002, cd), cmask)
-    av = wiggle(e.per(X, Y, 4.5, 4.5, 101.0), 0.3, 14.0, 111.0)
-    ad = e.vor(av, 0.0, 'DISTANCE_TO_EDGE')
-    amask = e.mul(tr, e.sstep(0.5, 0.64, e.noise(e.per(X, Y, 0.18, 0.18, 121.0), 0.5, 3.0)))
-    crack = e.mx(crack, e.mul(e.sstep(0.03, 0.006, ad), amask))
-    wob = e.mul(e.sub(e.noise(e.per(0.0, Y, 0.0, 0.9, 131.0), 0.0, 3.0, 0.6), 0.5), 0.07)
-    joint = e.abs(e.sub(X, wob))
-    crack = e.mx(crack, e.mul(e.sstep(0.005, 0.0015, joint), e.sstep(0.35, 0.5, e.noise(e.per(0.0, Y, 0.0, 0.2, 141.0), 0.2))))
-    # tar snakes: glossy black crack sealant along some cracks and the centre joint
-    tv = wiggle(e.per(X, Y, 0.42, 0.42, 161.0), 0.25, 2.0, 171.0)
-    td = e.vor(tv, 0.0, 'DISTANCE_TO_EDGE')
-    tsn = e.noise(e.per(X, Y, 0.6, 0.6, 175.0), 0.0, 2.0, 0.5)
-    tw = e.remap(tsn, 0.3, 0.7, 0.008, 0.02)
-    tar = e.mul(e.sstep(tw, e.mul(tw, 0.55), td), e.sstep(0.53, 0.6, e.noise(e.per(X, Y, 0.07, 0.07, 181.0), 0.0, 2.0)))
-    tar = e.mx(tar, e.mul(e.sstep(0.045, 0.028, joint), e.sstep(0.45, 0.56, e.noise(e.per(0.0, Y, 0.0, 0.12, 191.0), 0.0, 2.0))))
-    tar = e.mx(tar, e.mul(seam, 0.6))
-    crack = e.mul(crack, e.one_minus(tar))
-    # paint: dashed centre line (3 m dash, 7 m gap) and solid edge lines, worn and sanded
-    fy = e.fmod(Y, 10.0)
-    dash = e.mul(e.sstep(0.082, 0.072, e.abs(X)), e.mul(e.sstep(0.0, 0.02, fy), e.sstep(3.0, 2.98, fy)))
-    edge = e.sstep(0.082, 0.072, e.abs(e.sub(ax, LANE)))
-    pw_ = e.noise(e.per(X, Y, 7.0, 7.0, 201.0), 0.0, 4.0, 0.65)
-    pw2 = e.noise(e.per(X, Y, 0.5, 0.5, 207.0), 0.0, 2.0, 0.5)
-    wear = e.sstep(0.3, 0.46, e.add(pw_, e.mul(e.sub(pw2, 0.5), 0.5)))
-    paint = e.mul(e.mul(e.mx(dash, edge), wear), e.one_minus(e.mul(crack, 0.9)))
-    paint = e.mul(paint, e.one_minus(patch))
-    # sand: ragged drift along the edges, tongues blown across from the windward (left) side, dust in cracks
-    en = e.noise(e.per(X, Y, 0.55, 0.55, 211.0), 0.0, 4.0, 0.6)
-    edgeS = e.sstep(4.25, 5.2, e.add(ax, e.mul(e.sub(en, 0.5), 1.4)))
-    tn = e.noise(e.per(X, Y, 0.2, 0.9, 221.0), 0.0, 4.0, 0.62)
-    tong = e.mul(e.sstep(0.6, 0.71, e.add(tn, e.mul(e.sub(en, 0.5), 0.15))), e.sstep(3.0, -4.8, X))
-    sandF = e.clamp(e.mx(edgeS, tong))
-    dust = e.clamp(e.add(e.mul(e.sstep(0.45, 0.75, e.noise(e.per(X, Y, 0.9, 0.9, 231.0), 0.0, 3.0)), 0.35),
-                         e.mul(e.sstep(2.6, 4.6, ax), 0.35)))
+    keep = e.one_minus(sd)
+    base = e.mixc(e.mul(e.mul(stones, 0.35), keep), ia.outputs['Color'], lin('#6e6963'))
+    base = e.mixc(e.mul(sd, 0.6), base, sand_color(e, X, Y, 0.6))
     rip = ripple(e, X, Y, 9.0)
-    # colours
-    base = e.mixc(e.remap(speck, 0.3, 0.7, 0.0, 1.0), lin('#403d3a'), lin('#585450'))
-    base = e.mixc(e.mul(stones, 0.45), base, lin('#6e6963'))
-    base = e.mixc(e.remap(stain, 0.35, 0.65, 0.0, 0.35), base, lin('#33312e'))
-    base = e.mixc(e.mul(tr, 0.6), base, lin('#2f2d2b'))
-    base = e.mixc(e.mul(oil, 0.35), base, lin('#3a3734'))
-    base = e.mixc(patch, base, lin('#2a2826'))
-    base = e.mixc(crack, base, lin('#1d1b19'))
-    base = e.mixc(tar, base, lin('#101010'))
-    base = e.mixc(e.mul(dust, 0.45), base, lin('#a98b69'))
-    base = e.mixc(paint, base, lin('#d4cfc1'))
-    sc_ = sand_color(e, X, Y)
-    base = e.mixc(sandF, base, sc_)
-    rough = e.remap(speck, 0.0, 1.0, 0.78, 0.9)
-    rough = e.mixc(patch, rough, 0.7)
-    rough = e.sub(rough, e.mul(tr, 0.16))
-    rough = e.mixc(tar, rough, 0.45); rough = e.mixc(paint, rough, 0.62); rough = e.mixc(sandF, rough, 0.95)
-    height = e.mul(stones, 0.0022)
-    height = e.sub(height, e.mul(crack, 0.004))
-    height = e.add(height, e.mul(tar, 0.0012))
-    height = e.add(height, e.mul(paint, 0.0008))
-    height = e.add(height, e.mul(sandF, e.add(0.006, e.mul(rip, 0.0035))))
+    height = e.add(e.madd(hh, 0.017, -0.005), e.mul(e.mul(stones, 0.0018), keep))
+    height = e.add(height, e.mul(sd, e.mul(rip, 0.0035)))
     bump = e.N.new('ShaderNodeBump'); bump.inputs['Distance'].default_value = 1.0; bump.inputs['Strength'].default_value = 1.0
     e.put(height, bump.inputs['Height'])
     b = e.N.new('ShaderNodeBsdfPrincipled')
-    e.put(base, b.inputs['Base Color']); e.put(rough, b.inputs['Roughness'])
+    e.put(base, b.inputs['Base Color']); e.put(rr, b.inputs['Roughness'])
     e.L.new(bump.outputs[0], b.inputs['Normal'])
     s = mirage(e, b.outputs[0], pos, dist)
     s = haze(e, s, dist)
     e.L.new(s, out.inputs['Surface'])
     return m
+
 
 
 def sand_material(name="sand", with_mirage=True):
@@ -496,6 +554,15 @@ def graded(lo, hi, base, ratio):
 
 
 def build_terrain(mat):
+    global MAX_DETAIL
+    _md, MAX_DETAIL = MAX_DETAIL, 4.0
+    try:
+        return _build_terrain(mat)
+    finally:
+        MAX_DETAIL = _md
+
+
+def _build_terrain(mat):
     ys = graded(-14.0, 4600.0, 0.25, 0.017); ys = ys[ys >= -14.0]
     xs = graded(-2200.0, 2200.0, 0.18, 0.017)
     nx, ny = len(xs), len(ys)
@@ -659,11 +726,11 @@ def build_city(mat):
     import bmesh
     rng = np.random.default_rng(23)
     bm = bmesh.new()
-    for i in range(46):
-        x = rng.normal(0, 120.0); y = rng.uniform(1900.0, 2500.0)
-        h = float(np.clip(rng.lognormal(3.4, 0.45), 14.0, 130.0))
-        if abs(x) < 70: h *= 1.35
-        w = rng.uniform(14.0, 38.0); dpt = rng.uniform(14.0, 34.0)
+    for i in range(70):
+        x = rng.normal(0, 140.0); y = rng.uniform(1900.0, 2500.0)
+        h = float(np.clip(rng.lognormal(3.7, 0.55), 16.0, 220.0))
+        if abs(x) < 80: h *= 1.3
+        w = rng.uniform(9.0, 26.0); dpt = rng.uniform(9.0, 24.0)
         res = bmesh.ops.create_cube(bm, size=1.0)
         for v in res['verts']:
             v.co.x = x + v.co.x * w; v.co.y = y + v.co.y * dpt; v.co.z = -1.0 + (v.co.z + 0.5) * h
@@ -714,7 +781,7 @@ def build_clouds(mat):
 
 def build_camera():
     cam = bpy.data.cameras.new("cam"); cam.lens = 50.0; cam.sensor_width = 36.0; cam.sensor_fit = 'HORIZONTAL'
-    cam.clip_start = 0.05; cam.clip_end = 12000.0
+    cam.clip_start = 0.05; cam.clip_end = 120000.0
     cam.dof.use_dof = True; cam.dof.focus_distance = 30.0; cam.dof.aperture_fstop = 4.0
     cam.dof.aperture_blades = 7; cam.dof.aperture_ratio = 1.0
     co = bpy.data.objects.new("cam", cam); COL.objects.link(co); sc.camera = co
@@ -732,12 +799,13 @@ def build_camera():
 def setup_render():
     sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
     sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.035
+    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
     cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-    try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+    try:
+        cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
     except Exception: pass
-    cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 0
-    cy.volume_bounces = 0; cy.transparent_max_bounces = 4
+    cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0
+    cy.volume_bounces = 0; cy.transparent_max_bounces = 3
     cy.caustics_reflective = False; cy.caustics_refractive = False
     cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 0.5
     cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
