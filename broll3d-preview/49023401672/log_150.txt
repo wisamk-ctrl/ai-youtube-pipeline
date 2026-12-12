@@ -1,0 +1,129 @@
+PROFILE 0
+00:00.214  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/qatar-bay-night/scene.py:232: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  self.m.use_nodes = True
+scene built in 0.8s
+[    0.8s] moon
+[    0.8s] water
+[    0.8s] coping
+[    0.8s] coping_face
+[    0.8s] promenade
+[    0.8s] lawn
+[    0.8s] road
+[    0.8s] land
+[    0.8s] lamp0
+[    0.8s] dhow_f7_parts
+[    0.8s] lamp45
+[    0.8s] dhow_f7_hull
+[    0.8s] lamp70
+[    0.8s] dhow_f6_parts
+[    0.8s] lamp78
+[    0.8s] corniche_lamps
+[    0.8s] palm0_8
+[    0.8s] dhow_f6_hull
+[    0.8s] dhow_f5_parts
+[    0.8s] palm5_8
+[    0.8s] dhow_f5_hull
+[    0.8s] dhow_f4_parts
+[    0.8s] tower_twist
+[    0.8s] tower_bullet
+[    0.8s] spire
+[    0.8s] tower_blade
+[    0.8s] dhow_f4_hull
+[    0.8s] tower_crown
+[    0.8s] crown_lattice
+[    0.8s] tower_twinB
+[    0.8s] dhow_f3_parts
+[    0.8s] tower_x0
+[    0.8s] led_bands
+[    0.8s] midrise
+[    0.8s] lowrise
+[    0.8s] dhow_f3_hull
+[    0.8s] dhow_hero_hull
+[    0.8s] dhow_f2_parts
+[    0.8s] dhow_hero_parts
+[    0.8s] dhow_f2_hull
+[    0.8s] dhow_f1_parts
+[    0.8s] dhow_hero_lantern0
+[    0.8s] dhow_r_hull
+[    0.8s] dhow_f1_hull
+[    0.8s] dhow_f0_parts
+[    0.8s] dhow_r_parts
+[    0.8s] dhow_f0_hull
+[    0.8s] dhow_r_lantern0
+[    0.8s] dhow_m2_parts
+[    0.8s] dhow_l_hull
+[    0.8s] dhow_l_parts
+[    0.8s] dhow_m2_hull
+[    0.8s] dhow_m1_parts
+[    0.8s] dhow_l_lantern0
+[    0.8s] dhow_m0_hull
+[    0.8s] dhow_m0_parts
+[    0.8s] dhow_m1_hull
+[    0.8s] Initializing
+[    0.8s] Waiting for render to start
+[    0.8s] Updating Scene
+[    0.8s] Updating Shaders
+[    0.8s] Loading render kernels (may take a few minutes the first time)
+[    0.8s] Updating Procedurals
+[    0.8s] Updating Background
+[    0.8s] Updating Scene Attribute
+[    0.8s] Updating Camera
+[    0.8s] Updating Meshes Flags
+[    0.8s] Updating Objects
+[    0.8s] Copying Transformations to device
+[    0.8s] Updating Particle Systems
+[    0.8s] Copying Particles to device
+[    0.8s] Updating Meshes
+[    0.8s] Applying Static Transformations
+[    0.8s] Building BVH
+[    0.8s] Building BVH 0%
+[    0.8s] Building BVH
+[    0.8s] Building
+[    0.8s] Building BVH
+[    0.8s] Copying BVH to device
+[    0.8s] Computing attributes
+[    0.8s] Copying Attributes to device
+[    0.8s] Computing normals
+[    0.8s] Copying Mesh to device
+[    0.8s] Updating Objects Flags
+[    0.8s] Updating Primitive Offsets
+[    0.8s] Updating Images
+[    0.8s] Updating Volume
+[    0.8s] Updating Camera Volume
+[    0.8s] Updating Lookup Tables
+[    0.8s] Updating Lights
+[    0.8s] Importance map
+[    1.6s] Computing tree
+[    1.6s] Updating Integrator
+[    1.6s] Updating Film
+[    1.6s] Updating Lookup Tables
+[    1.6s] Updating Baking
+[    1.6s] Writing constant memory
+[    1.6s] Loading denoising kernels (may take a few minutes the first time)
+[    1.6s] Sample 0/16
+[    6.3s] Updating Scene
+[    6.3s] Updating Shaders
+[    6.3s] Updating Background
+[    6.3s] Updating Scene Attribute
+[    6.3s] Updating Camera
+[    6.3s] Updating Objects
+[    6.3s] Updating Particle Systems
+[    6.3s] Updating Meshes
+[    6.3s] Updating Objects Flags
+[    6.3s] Updating Primitive Offsets
+[    6.3s] Updating Images
+[    6.3s] Updating Volume
+[    6.3s] Updating Camera Volume
+[    6.3s] Updating Lookup Tables
+[    6.3s] Updating Lights
+[    6.3s] Updating Integrator
+[    6.3s] Updating Film
+[    6.3s] Updating Lookup Tables
+[    6.3s] Updating Baking
+[    6.3s] Writing constant memory
+[   89.4s] Sample 16/16
+[   89.4s] Finished
+01:29.988  render           | Saved: 'out/frame_0150.png'
+[   89.8s] Time: 01:29.03 (Saving: 00:00.43)
+wrote out/frame_0150.png in 90.7s
