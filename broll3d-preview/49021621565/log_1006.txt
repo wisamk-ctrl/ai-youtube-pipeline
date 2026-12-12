@@ -1,0 +1,8 @@
+00:00.245  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/desert-mirage/scene.py:454: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("sky"); sc.world = w; w.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/desert-mirage/scene.py:174: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+scene built in 3.0 s
+00:46.013  render           | Saved: 'out/frame_1006.png'
+FRAME 1006  render 42.8 s  total 43.1 s  960x540 samples=16

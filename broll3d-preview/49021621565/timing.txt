@@ -1,0 +1,7 @@
+frame 1001 960x540 16spp 47s
+frame 1002 960x540 16spp 25s
+frame 1003 960x540 16spp 42s
+frame 1004 960x540 16spp 47s
+frame 1005 960x540 16spp 45s
+frame 1006 960x540 16spp 47s
+frame 1007 960x540 16spp 47s
