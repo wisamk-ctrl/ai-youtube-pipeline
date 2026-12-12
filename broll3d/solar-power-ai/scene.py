@@ -356,8 +356,11 @@ def mat_solar_glass():
     amt = t.math('ADD', 0.07, t.math('MULTIPLY', rowdust, 0.26))
     amt = t.math('MULTIPLY', amt, t.math('ADD', 0.35, t.math('MULTIPLY', t.math('GREATER_THAN', rowclean, 0.22), 0.65)))
     edge = t.math('POWER', t.math('SUBTRACT', 1.0, v, True), 5.0)
-    blot = t.pnoise(0.9, 3.0, 0.62)
-    streak = t.pnoise(3.0, 1.0, 0.5, offset=17.0)
+    # dust noise in module space (keyed by the periodic module identity: cheap 3D noise, still loop-exact)
+    mvec = t.comb(t.math('ADD', t.math('MULTIPLY', u, MOD_W), t.math('MULTIPLY', mid, MOD_W + MOD_GAP)),
+                  t.math('MULTIPLY', v, MOD_C), t.math('ADD', t.math('MULTIPLY', row, 7.31), t.math('MULTIPLY', trk, 3.17)))
+    blot = t.noise(mvec, 0.9, 2.0, 0.62)
+    streak = t.noise(t.comb(t.math('MULTIPLY', u, 3.0), mid, t.math('ADD', row, trk)), 4.0, 0.0, 0.5)
     d = t.math('ADD', t.math('MULTIPLY', amt, t.math('ADD', 0.55, t.math('MULTIPLY', t.math('SUBTRACT', blot, 0.5), 1.6))),
                t.math('MULTIPLY', edge, 0.35))
     d = t.math('ADD', d, t.math('MULTIPLY', t.math('SUBTRACT', streak, 0.5), 0.18))
@@ -378,15 +381,13 @@ def mat_solar_glass():
 
 def mat_frame():
     t = NT('alu_frame')
-    n = t.pnoise(2.0, 4, 0.6)
-    col = t.mix(t.math('MULTIPLY', n, 0.8), lin(188, 190, 192), lin(176, 160, 136))
-    return t.done(t.bsdf(col, t.math('ADD', 0.28, t.math('MULTIPLY', n, 0.2)), 0.9, 0.5))
+    return t.done(t.bsdf(lin(184, 182, 176), 0.34, 0.9, 0.5))
 
 
 def mat_galv(name='galv', fade=False):
     t = NT(name)
-    n = t.pnoise(1.2, 3, 0.65)
-    n2 = t.pnoise(12.0, 2, 0.5, offset=3.0)
+    n = t.pnoise(1.2, 2, 0.65)
+    n2 = n
     col = t.mix(t.math('MULTIPLY', n, 1.0), lin(150, 152, 154), lin(118, 116, 110))
     col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 0.6, True), col, lin(168, 150, 124))
     b = t.bsdf(col, t.math('ADD', 0.38, t.math('MULTIPLY', n2, 0.25)), 0.75, 0.5)
@@ -413,9 +414,9 @@ def mat_ground():
     darker compacted maintenance tracks, east-west service road (by attribute)."""
     t = NT('ground')
     x, y, z = t.xyz(t.pos())
-    n1 = t.pnoise(0.05, 3, 0.6)
-    n2 = t.pnoise(0.6, 3, 0.55, offset=2.0)
-    n3 = t.pnoise(6.0, 2, 0.5, offset=4.0)
+    n1 = t.pnoise(0.05, 2, 0.6)
+    n2 = t.pnoise(0.6, 2, 0.55, offset=2.0)
+    n3 = t.pnoise(6.0, 1, 0.5, offset=4.0)
     base = t.mix(n1, lin(198, 168, 128), lin(214, 186, 146))
     base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.4), 0.9, True), base, lin(178, 146, 108))
     # ruts between rows: two wheel lines per inter-row gap, broken up by noise
