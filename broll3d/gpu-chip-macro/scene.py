@@ -343,7 +343,7 @@ def mat_pcb(tex_img):
     mix_c.inputs[7].default_value = (0.010, 0.022, 0.060, 1)
     nb.l(trace, mix_c.inputs[0])
     # large-scale mottling of the mask thickness
-    noise = nb.n("ShaderNodeTexNoise", i_Scale=60.0, i_Detail=6.0, i_Roughness=0.55)
+    noise = nb.n("ShaderNodeTexNoise", i_Scale=60.0, i_Detail=2.0, i_Roughness=0.55)
     mott = nb.math("MULTIPLY_ADD", noise.outputs["Fac"], 0.5, 0.75)
     col = nb.n("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
     col.inputs[0].default_value = 1.0
@@ -387,10 +387,6 @@ def mat_pcb(tex_img):
     bump = nb.n("ShaderNodeBump", i_Strength=0.35, i_Distance=0.00003)
     nb.l(bump_h, bump.inputs["Height"])
     nb.l(bump.outputs[0], p.inputs["Normal"])
-    peel = nb.n("ShaderNodeTexNoise", i_Scale=4000.0, i_Detail=1.0)
-    cb = nb.n("ShaderNodeBump", i_Strength=0.06, i_Distance=0.00001)
-    nb.l(peel.outputs["Fac"], cb.inputs["Height"])
-    nb.l(cb.outputs[0], p.inputs["Coat Normal"])
 
     # data pulses travelling along traces toward the package (seamless: integer cycles per loop)
     tval = nb.n("ShaderNodeValue")
@@ -434,7 +430,7 @@ def mat_silicon(name, floor_img=None, base_film=380.0, film_amp=120.0, aniso=0.5
         rough_f = nb.math("ADD", 0.0, 0.08)
     nb.l(film, p.inputs["Thin Film Thickness"])
     # handling smudges: low-frequency roughness blotches
-    sm = nb.n("ShaderNodeTexNoise", i_Scale=7.0, i_Detail=5.0, i_Roughness=0.6)
+    sm = nb.n("ShaderNodeTexNoise", i_Scale=7.0, i_Detail=2.0, i_Roughness=0.6)
     nb.l(tc.outputs["Generated"], sm.inputs["Vector"])
     smr = nb.n("ShaderNodeMapRange")
     smr.inputs[1].default_value = 0.55
@@ -464,7 +460,7 @@ def mat_simple(name, color, rough, metallic=0.0, coat=0.0, noise_bump=0.0, aniso
                    Anisotropic=aniso)
     tc = nb.n("ShaderNodeTexCoord")
     if noise_bump > 0:
-        nz = nb.n("ShaderNodeTexNoise", i_Scale=3000.0, i_Detail=3.0)
+        nz = nb.n("ShaderNodeTexNoise", i_Scale=3000.0, i_Detail=1.0)
         nb.l(tc.outputs["Object"], nz.inputs["Vector"])
         b = nb.n("ShaderNodeBump", i_Strength=noise_bump, i_Distance=0.00001)
         nb.l(nz.outputs["Fac"], b.inputs["Height"])
@@ -476,10 +472,10 @@ def mat_simple(name, color, rough, metallic=0.0, coat=0.0, noise_bump=0.0, aniso
         mp = nb.n("ShaderNodeMapping")
         mp.inputs["Scale"].default_value = (1.0, 60.0, 1.0)
         nb.l(tc.outputs["Object"], mp.inputs[0])
-        nz = nb.n("ShaderNodeTexNoise", i_Scale=900.0, i_Detail=8.0, i_Roughness=0.7)
+        nz = nb.n("ShaderNodeTexNoise", i_Scale=900.0, i_Detail=3.0, i_Roughness=0.7)
         nb.l(mp.outputs[0], nz.inputs["Vector"])
         rr = nb.math("MULTIPLY_ADD", nz.outputs["Fac"], 0.18, rough - 0.07)
-        sc = nb.n("ShaderNodeTexWave", wave_type="BANDS", i_Scale=3.0, i_Distortion=25.0, i_Detail=4.0)
+        sc = nb.n("ShaderNodeTexWave", wave_type="BANDS", i_Scale=3.0, i_Distortion=25.0, i_Detail=2.0)
         nb.l(tc.outputs["Object"], sc.inputs["Vector"])
         scr = nb.math("GREATER_THAN", sc.outputs["Fac"], 0.985)
         nb.l(nb.math("MULTIPLY_ADD", scr, 0.15, rr), p.inputs["Roughness"])
@@ -852,11 +848,11 @@ def setup_render(scn, args):
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    c.denoising_prefilter = "FAST"
-    c.max_bounces = 4
+    c.denoising_prefilter = "ACCURATE"
+    c.max_bounces = 3
     c.diffuse_bounces = 1
     c.glossy_bounces = 2
-    c.transmission_bounces = 2
+    c.transmission_bounces = 0
     c.transparent_max_bounces = 4
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
