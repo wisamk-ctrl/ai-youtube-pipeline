@@ -394,10 +394,7 @@ def road_material():
     stones = e.sstep(0.5, 0.72, agg)
     keep = e.one_minus(sd)
     base = e.mixc(e.mul(e.mul(stones, 0.35), keep), ia.outputs['Color'], lin('#6e6963'))
-    base = e.mixc(e.mul(sd, 0.6), base, sand_color(e, X, Y, 0.6))
-    rip = ripple(e, X, Y, 9.0)
     height = e.add(e.madd(hh, 0.017, -0.005), e.mul(e.mul(stones, 0.0018), keep))
-    height = e.add(height, e.mul(sd, e.mul(rip, 0.0035)))
     bump = e.N.new('ShaderNodeBump'); bump.inputs['Distance'].default_value = 1.0; bump.inputs['Strength'].default_value = 1.0
     e.put(height, bump.inputs['Height'])
     b = e.N.new('ShaderNodeBsdfPrincipled')
@@ -425,14 +422,14 @@ def sand_material(name="sand", with_mirage=True):
     dark = e.sstep(0.5, 0.7, e.noise(e.per(X, Y, 0.09, 0.09, 421.0), 0.0, 3.0, 0.6))   # wind-sorted coarse patches
     col = e.mixc(e.mul(dark, 0.22), col, lin('#9c7551'))
     streak = e.noise(e.per(X, Y, 0.035, 0.5, 431.0), 0.0, 1.0)
-    col = e.mixc(e.mul(e.sub(streak, 0.5), 0.9), col, lin('#e0b886'))
+    col = e.mixc(e.mul(e.sub(streak, 0.5), 1.3), col, lin('#e4be8e'))
     rip = ripple(e, X, Y, 8.0)
     rip2 = ripple(e, e.mul(X, 0.27), Y, 8.0)
     mega = ripple(e, e.mul(X, 0.11), Y, 8.0)
     fade = e.mul(e.sstep(45.0, 12.0, dist), e.sstep(0.80, 0.97, nz))
     height = e.mul(e.add(e.mul(rip, 0.004), e.mul(rip2, 0.006)), fade)
     height = e.add(height, e.mul(gmask, 0.0015))
-    height = e.add(height, e.mul(mega, e.mul(0.035, e.mul(e.sstep(260.0, 60.0, dist), e.sstep(0.75, 0.93, nz)))))
+    height = e.add(height, e.mul(mega, e.mul(0.06, e.mul(e.sstep(450.0, 80.0, dist), e.sstep(0.72, 0.92, nz)))))
     bump = e.N.new('ShaderNodeBump'); bump.inputs['Distance'].default_value = 1.0
     e.put(height, bump.inputs['Height'])
     b = e.N.new('ShaderNodeBsdfPrincipled')
@@ -531,14 +528,14 @@ def build_world():
     k = e.m('DIVIDE', 2600.0, e.mx(vz, 0.012))
     X = e.mul(vx, k); Y = e.mul(vy, k)
     warp = e.noise(e.comb(e.mul(X, 0.00012), e.mul(Y, 0.00025), 2.0), 0.0, 2.0, 0.5)
-    big = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 9000.0)), 0.00009), e.mul(Y, 0.0006), 5.0), 0.0, 4.0, 0.6)
-    fib = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 6000.0)), 0.0006), e.mul(Y, 0.009), 9.0), 0.0, 5.0, 0.65)
-    mask = e.mul(e.sstep(0.47, 0.66, big), e.remap(fib, 0.3, 0.75, 0.15, 1.0))
+    big = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 9000.0)), 0.00016), e.mul(Y, 0.00045), 5.0), 0.0, 4.0, 0.6)
+    fib = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 14000.0)), 0.0011), e.mul(e.add(Y, e.mul(warp, 5000.0)), 0.0042), 9.0), 0.0, 5.0, 0.65)
+    mask = e.mul(e.sstep(0.55, 0.72, big), e.remap(fib, 0.35, 0.8, 0.25, 1.0))
     mask = e.mul(mask, e.mul(e.sstep(75000.0, 30000.0, k), e.sstep(0.0, 0.03, vz)))
     sunw = e.pw(e.clamp(e.vm('DOT_PRODUCT', tc.outputs['Generated'], tuple(SUN_DIR))), 6.0)
     warm = e.mixc(e.add(0.35, e.mul(sunw, 0.6)), (1.75, 1.6, 1.9, 1.0), (1.9, 1.37, 0.8, 1.0))
     cl = e.mixc(1.0, col, warm); cl.node.blend_type = 'MULTIPLY'
-    col = e.mixc(e.mul(mask, 0.75), col, cl)
+    col = e.mixc(e.mul(mask, 0.6), col, cl)
     bg = e.N.new('ShaderNodeBackground'); e.put(col, bg.inputs['Color']); bg.inputs['Strength'].default_value = BG
     out = e.N.new('ShaderNodeOutputWorld'); e.L.new(bg.outputs[0], out.inputs['Surface'])
     sd = bpy.data.lights.new("sun", 'SUN'); sd.energy = 5.5; sd.angle = math.radians(0.6)
@@ -615,7 +612,7 @@ def _build_terrain(mat):
     ridge = e.pw(e.clamp(e.remap(n1, 0.32, 0.78, 0.0, 1.0)), 1.7)
     n2 = e.noise(e.per(X, Y, 0.03, 0.05, 523.0), 0.4, 3.0, 0.5)
     cr = e.one_minus(e.abs(e.sub(e.mul(n2, 2.0), 1.0)))          # sharp crests
-    hn = e.add(e.mul(ridge, 19.0), e.mul(e.pw(cr, 2.0), 2.6))
+    hn = e.add(e.mul(ridge, 19.0), e.mul(e.pw(cr, 3.0), 6.5))
     modn = e.noise(e.comb(e.mul(X, 0.0022), e.mul(YL, 0.0015), 7.0), 0.0, 1.0, 0.5, dim='3D')   # camera-relative, slow
     hn = e.mul(hn, e.remap(modn, 0.3, 0.7, 0.45, 1.35))
     cw = e.add(15.0, e.mul(e.mx(YL, 0.0), 0.06))
@@ -786,7 +783,7 @@ def build_camera():
 def setup_render():
     sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
     sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07
+    cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 4
     cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
     try:
         cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
