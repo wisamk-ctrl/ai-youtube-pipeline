@@ -1,0 +1,7 @@
+frame 1 2560x1440 16spp 171s
+frame 2 2560x1440 16spp 143s
+frame 3 2560x1440 16spp 164s
+frame 4 2560x1440 16spp 160s
+frame 5 2560x1440 16spp 160s
+frame 6 2560x1440 16spp 130s
+frame 7 2560x1440 16spp 135s
