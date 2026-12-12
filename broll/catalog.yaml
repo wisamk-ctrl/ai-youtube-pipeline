@@ -1,0 +1,1211 @@
+# The B-roll library: every clip we own, one entry each (founder 2026-12-12). See broll/README.md.
+# origin code: made in code (sources in broll/<slug>/, masters on the broll-v2 (4K) and broll-v1 (1080p) releases).
+# origin heygen: generated with HeyGen earlier; our copy goes on the broll-heygen release, the HeyGen link stays as
+# source_url. `url` is the best master we hold a link to (4K when there is one); `url_1080` the 1080p first pass.
+# A clip with no url yet (master not uploaded) is listed but not offered to the pipeline.
+# key: what is SEEN, plainly (the director and the Short drafts ask for clips by key; keys are unique).
+# episodes: reviewed/ folders it suits (or was used in, for the HeyGen clips). best_window: the seconds to cut
+# from, where the clip's maker noted them. ground violet: made on the house violet ground (a light theme skips it).
+# config/clip_library.yaml is generated from this file: python scripts/broll_catalog.py
+
+clips:
+- slug: heygen-empty-boardroom-table-dark-blue
+  key: empty boardroom table, dark blue light
+  says: A company's leadership, the board and the decision behind a story.
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-19-brk-microsoft-outage-class-actions-en
+  - 2026-11-20-brk-microsoft-365-outage-en
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-22-brk-microsoft-to-do-shutdown-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-24-brk-crowdstrike-buys-zscaler-en
+  - 2026-11-24-brk-microsoft-teams-outage-en
+  - 2026-11-25-brk-anthropic-below-ipo-price-en
+  - 2026-11-25-brk-openai-openworks-pilot-en
+  - 2026-11-26-brk-openai-cisco-shirudo-en
+  - 2026-11-27-brk-anthropic-unlearning-study-en
+  - 2026-11-27-brk-microsoft-ai-spending-selloff-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-11-28-brk-openai-countersues-apple-en
+  - 2026-11-28-exp-uae-mira-ai-agent-en
+  - 2026-11-30-brk-anthropic-claude-sabotage-claims-en
+  - 2026-11-30-brk-huang-reinstatement-white-house-en
+  - 2026-12-01-brk-anthropic-model-delay-en
+  - 2026-12-03-brk-openai-dots-plus-rollout-en
+  - 2026-12-10-brk-nvidia-huang-salary-cut-en
+  - 2026-12-11-exp-microsoft-cloud-kyc-en
+  - 2026-12-12-brk-oracle-ai-spending-openai-ar
+  - 2026-12-12-brk-oracle-ai-spending-openai-en
+  - 2026-W46-en
+  avoid: Lines that are not about a company's leadership or a board decision.
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a4-2f2b-707b-adab-367d1d7c0b78.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a4-2f2b-707b-adab-367d1d7c0b78.mp4
+  by_key_only: true
+- slug: heygen-data-center-server-racks-blue
+  key: data center server racks, blue light, animation
+  says: 'Where AI runs: rows of servers in a data centre.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-19-brk-microsoft-outage-class-actions-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-19-brk-us-tech-outage-wave-en
+  - 2026-11-20-brk-anthropic-ipo-debut-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-22-brk-claude-riemann-proof-en
+  - 2026-11-23-brk-clayton-patching-outages-en
+  - 2026-11-24-brk-amazon-buys-decart-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-26-brk-google-orbital-ai-compute-en
+  - 2026-11-26-brk-openai-cisco-shirudo-en
+  - 2026-11-27-brk-microsoft-ai-spending-selloff-en
+  - 2026-11-27-brk-nvidia-halts-asia-shipments-en
+  - 2026-11-28-brk-air-force-cloud-breach-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-11-29-brk-openai-php-flaws-en
+  - 2026-12-02-brk-aws-anthropic-claude-on-premises-en
+  - 2026-12-03-brk-openai-dots-plus-rollout-en
+  - 2026-12-03-brk-post-quantum-encryption-warning-en
+  - 2026-12-03-brk-sample-neurovia-ai-en
+  - 2026-12-04-brk-openai-revenue-shortfall-en
+  - 2026-12-09-brk-deepmind-cancer-fellowship-ar
+  - 2026-12-09-brk-deepmind-cancer-fellowship-en
+  - 2026-12-10-brk-g42-uae-us-ai-campus-ar
+  - 2026-12-10-brk-g42-uae-us-ai-campus-en
+  - 2026-12-11-exp-microsoft-cloud-kyc-en
+  - 2026-12-12-brk-copilot-data-deadline-en
+  - 2026-12-12-brk-oracle-ai-spending-openai-ar
+  - 2026-12-12-brk-oracle-ai-spending-openai-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-8f29-72fa-beae-7a775b0f3379.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-8f29-72fa-beae-7a775b0f3379.mp4
+- slug: heygen-desk-bell-table-empty-dark
+  key: desk bell on a table in an empty dark hall, blue light
+  says: A desk bell waiting in an empty hall (filed until 2026-12-02 as falling coins; not about money).
+  topics: []
+  episodes:
+  - 2026-11-20-brk-anthropic-ipo-debut-en
+  - 2026-11-21-brk-anthropic-shares-fall-en
+  - 2026-11-22-brk-claude-riemann-proof-en
+  - 2026-11-25-brk-anthropic-below-ipo-price-en
+  - 2026-11-27-brk-microsoft-ai-spending-selloff-en
+  - 2026-W46-en
+  avoid: Anything about money or markets (it is not coins); used only when asked for by key.
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9695-7d91-a362-362ac669bcfd.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9695-7d91-a362-362ac669bcfd.mp4
+  by_key_only: true
+  note: 'Relabelled 2026-12-02 (founder): filed as "coins falling, dark background, animation", but the clip is a desk
+
+    bell on a table in an empty dark hall (seen over the s3e03 sign-off). Earlier weeks'' visuals.yaml still use it
+
+    under the old name.'
+- slug: heygen-data-center-construction-blueprint-digital
+  key: data center construction blueprint, digital animation
+  says: A data centre being planned and built.
+  topics: []
+  episodes:
+  - 2026-11-20-brk-anthropic-ipo-debut-en
+  - 2026-11-21-brk-anthropic-shares-fall-en
+  - 2026-11-27-brk-nvidia-halts-asia-shipments-en
+  - 2026-12-05-brk-openai-revenue-stalls-en
+  - 2026-12-10-brk-g42-uae-us-ai-campus-ar
+  - 2026-12-10-brk-g42-uae-us-ai-campus-en
+  - 2026-12-12-brk-oracle-ai-spending-openai-ar
+  - 2026-12-12-brk-oracle-ai-spending-openai-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9e92-73e3-b192-a43969252d56.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9e92-73e3-b192-a43969252d56.mp4
+- slug: heygen-data-center-corridor-blue-light
+  key: data center corridor, blue light
+  says: 'Inside a data centre: the aisle between the racks.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-19-brk-microsoft-outage-class-actions-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-19-brk-us-tech-outage-wave-en
+  - 2026-11-20-brk-microsoft-365-global-outage-en
+  - 2026-11-20-brk-microsoft-365-outage-en
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-22-brk-microsoft-to-do-shutdown-en
+  - 2026-11-22-brk-tech-outages-truth-questions-en
+  - 2026-11-23-brk-clayton-patching-outages-en
+  - 2026-11-23-brk-microsoft-outage-apology-en
+  - 2026-11-23-brk-openai-shared-ai-limits-en
+  - 2026-11-24-brk-amazon-buys-decart-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-24-brk-microsoft-teams-outage-en
+  - 2026-11-25-brk-anthropic-below-ipo-price-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-26-brk-google-orbital-ai-compute-en
+  - 2026-11-26-brk-openai-cisco-shirudo-en
+  - 2026-11-27-brk-microsoft-ai-spending-selloff-en
+  - 2026-11-28-brk-air-force-cloud-breach-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-11-28-exp-shirudo-runtime-shields-en
+  - 2026-11-28-exp-uae-mira-ai-agent-en
+  - 2026-11-29-brk-eisman-ai-revenue-concentration-en
+  - 2026-11-29-brk-openai-php-flaws-en
+  - 2026-12-01-brk-anthropic-model-delay-en
+  - 2026-12-01-brk-openai-superintelligence-limits-en
+  - 2026-12-02-brk-nvidia-huang-china-chips-en
+  - 2026-12-03-brk-post-quantum-encryption-warning-en
+  - 2026-12-03-brk-sample-wialon-en
+  - 2026-12-04-brk-november-outages-microsoft-faa-en
+  - 2026-12-05-brk-nsa-big-tech-warning-en
+  - 2026-12-10-brk-ai-lab-security-gaps-ar
+  - 2026-12-10-brk-ai-lab-security-gaps-en
+  - 2026-12-10-brk-g42-uae-us-ai-campus-ar
+  - 2026-12-10-brk-g42-uae-us-ai-campus-en
+  - 2026-12-11-exp-core42-compass-one-routing-en
+  - 2026-12-11-exp-microsoft-cloud-kyc-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-a23e-7e66-9637-6f2902bdcd19.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-a23e-7e66-9637-6f2902bdcd19.mp4
+- slug: heygen-digital-payment-animation-glowing-cards
+  key: digital payment animation, glowing cards and network
+  says: Digital payments moving over a network.
+  topics: []
+  episodes:
+  - 2026-11-18-brk-week-of-outages-en
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-aa15-7798-bb1a-1fa304621816.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-aa15-7798-bb1a-1fa304621816.mp4
+- slug: heygen-layered-technology-stack-animation-chips
+  key: layered technology stack animation, chips and data centers
+  says: The AI stack in layers, from chips to data centres.
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-week-of-outages-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-23-brk-jensen-back-en
+  - 2026-11-23-brk-microsoft-outage-apology-en
+  - 2026-11-24-brk-amazon-buys-decart-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-25-brk-openai-openworks-pilot-en
+  - 2026-11-26-brk-openai-cisco-shirudo-en
+  - 2026-11-28-brk-air-force-cloud-breach-en
+  - 2026-12-02-brk-aws-anthropic-claude-on-premises-en
+  - 2026-12-04-brk-openai-revenue-shortfall-en
+  - 2026-12-12-brk-copilot-data-deadline-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-ae38-775b-a188-a93b5fb3fff5.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-ae38-775b-a188-a93b5fb3fff5.mp4
+- slug: heygen-open-model-library-glowing-data
+  key: open model library, glowing data cubes
+  says: Open models offered as a library anyone can take from.
+  topics: []
+  episodes:
+  - 2026-11-23-brk-openai-shared-ai-limits-en
+  - 2026-11-24-brk-amazon-buys-decart-en
+  - 2026-11-27-brk-anthropic-unlearning-study-en
+  - 2026-12-02-brk-deepmind-cellgemma-open-model-en
+  - 2026-12-03-brk-amazon-ergo-open-weights-en
+  - 2026-12-09-brk-deepmind-cancer-fellowship-ar
+  - 2026-12-09-brk-deepmind-cancer-fellowship-en
+  - 2026-12-11-exp-core42-compass-one-routing-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea03-9828-71fa-a9da-3ef2772e6932.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea03-9828-71fa-a9da-3ef2772e6932.mp4
+- slug: heygen-gpu-server-racks-close-up
+  key: GPU server racks close-up, violet and gold
+  says: GPU servers, the compute behind AI.
+  topics: []
+  episodes:
+  - 2026-11-21-brk-anthropic-shares-fall-en
+  - 2026-11-22-brk-claude-riemann-proof-en
+  - 2026-11-23-brk-jensen-back-en
+  - 2026-11-23-brk-openai-shared-ai-limits-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-25-brk-anthropic-below-ipo-price-en
+  - 2026-11-26-brk-google-orbital-ai-compute-en
+  - 2026-11-27-brk-nvidia-halts-asia-shipments-en
+  - 2026-11-30-brk-huang-reinstatement-white-house-en
+  - 2026-12-01-brk-openai-superintelligence-limits-en
+  - 2026-12-02-brk-aws-anthropic-claude-on-premises-en
+  - 2026-12-05-brk-openai-revenue-stalls-en
+  - 2026-12-10-brk-nvidia-huang-salary-cut-en
+  - 2026-12-11-exp-microsoft-cloud-kyc-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-72e4-73d6-a6e9-9a65e1e79889.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-72e4-73d6-a6e9-9a65e1e79889.mp4
+- slug: heygen-glass-payment-cards-linked-gold
+  key: glass payment cards linked by gold light
+  says: 'Payment cards linked together: a payments network.'
+  topics: []
+  episodes:
+  - 2026-11-19-brk-us-tech-outage-wave-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-7afb-796c-9018-047c326b343a.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-7afb-796c-9018-047c326b343a.mp4
+- slug: heygen-office-tower-night-floors-going
+  key: office tower at night, floors going dark
+  says: 'An outage: a building''s floors going dark one by one.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-outages-en
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-18-brk-week-of-outages-en
+  - 2026-11-19-brk-microsoft-outage-class-actions-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-19-brk-us-tech-outage-wave-en
+  - 2026-11-20-brk-microsoft-365-global-outage-en
+  - 2026-11-20-brk-microsoft-365-outage-en
+  - 2026-11-21-brk-anthropic-shares-fall-en
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-11-22-brk-microsoft-to-do-shutdown-en
+  - 2026-11-22-brk-tech-outages-truth-questions-en
+  - 2026-11-23-brk-clayton-patching-outages-en
+  - 2026-11-23-brk-microsoft-outage-apology-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-24-brk-microsoft-teams-outage-en
+  - 2026-11-25-brk-anthropic-below-ipo-price-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-25-brk-openai-openworks-pilot-en
+  - 2026-11-28-brk-air-force-cloud-breach-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-12-09-brk-microsoft-biggest-outage-2026-ar
+  - 2026-12-09-brk-microsoft-biggest-outage-2026-en
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-ar
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-en
+  - 2026-12-10-brk-ai-lab-security-gaps-ar
+  - 2026-12-10-brk-ai-lab-security-gaps-en
+  - 2026-12-10-brk-nvidia-huang-salary-cut-en
+  - 2026-12-12-brk-copilot-data-deadline-en
+  - 2026-W46-en
+  avoid: 'Lines that are not about an outage or a shutdown: the floors go dark.'
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-82b1-72ea-aa07-093b0a148a59.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-82b1-72ea-aa07-093b0a148a59.mp4
+  by_key_only: true
+- slug: heygen-network-traffic-jamming-gateway-ring
+  key: network traffic jamming at a gateway ring
+  says: 'Network congestion: traffic stuck at a gateway.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-outages-en
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-19-brk-us-tech-outage-wave-en
+  - 2026-11-20-brk-microsoft-365-global-outage-en
+  - 2026-11-20-brk-microsoft-365-outage-en
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-22-brk-microsoft-to-do-shutdown-en
+  - 2026-11-22-brk-tech-outages-truth-questions-en
+  - 2026-11-23-brk-clayton-patching-outages-en
+  - 2026-11-23-brk-microsoft-outage-apology-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-24-brk-crowdstrike-buys-zscaler-en
+  - 2026-11-24-brk-microsoft-teams-outage-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-27-brk-nvidia-halts-asia-shipments-en
+  - 2026-11-28-brk-air-force-cloud-breach-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-11-28-exp-shirudo-runtime-shields-en
+  - 2026-11-29-brk-openai-php-flaws-en
+  - 2026-11-30-brk-anthropic-claude-sabotage-claims-en
+  - 2026-12-04-brk-november-outages-microsoft-faa-en
+  - 2026-12-05-brk-openai-revenue-stalls-en
+  - 2026-12-09-brk-microsoft-biggest-outage-2026-ar
+  - 2026-12-09-brk-microsoft-biggest-outage-2026-en
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-ar
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-en
+  - 2026-W46-en
+  avoid: Lines that are not about congestion, an outage or an attack on a network.
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-8a6a-7ad5-bbfa-85bc53a87368.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-8a6a-7ad5-bbfa-85bc53a87368.mp4
+  by_key_only: true
+- slug: heygen-server-hall-one-dark-row
+  key: server hall with one dark row of racks
+  says: 'A failure inside a data centre: one row of racks goes dark.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-outages-en
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-18-brk-week-of-outages-en
+  - 2026-11-19-brk-microsoft-outage-class-actions-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-19-brk-us-tech-outage-wave-en
+  - 2026-11-20-brk-microsoft-365-global-outage-en
+  - 2026-11-20-brk-microsoft-365-outage-en
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-22-brk-microsoft-to-do-shutdown-en
+  - 2026-11-22-brk-tech-outages-truth-questions-en
+  - 2026-11-23-brk-clayton-patching-outages-en
+  - 2026-11-23-brk-microsoft-outage-apology-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-24-brk-microsoft-teams-outage-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-26-brk-google-orbital-ai-compute-en
+  - 2026-11-26-brk-openai-cisco-shirudo-en
+  - 2026-11-27-brk-anthropic-unlearning-study-en
+  - 2026-11-27-brk-nvidia-halts-asia-shipments-en
+  - 2026-11-28-brk-air-force-cloud-breach-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-11-28-exp-shirudo-runtime-shields-en
+  - 2026-11-29-brk-eisman-ai-revenue-concentration-en
+  - 2026-11-29-brk-openai-php-flaws-en
+  - 2026-12-04-brk-doordash-ai-breach-en
+  - 2026-12-05-brk-nsa-big-tech-warning-en
+  - 2026-12-09-brk-microsoft-biggest-outage-2026-ar
+  - 2026-12-09-brk-microsoft-biggest-outage-2026-en
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-ar
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-en
+  - 2026-12-10-brk-ai-lab-security-gaps-ar
+  - 2026-12-10-brk-ai-lab-security-gaps-en
+  - 2026-12-11-exp-core42-compass-one-routing-en
+  - 2026-W46-en
+  avoid: 'Lines about data centres working normally: one row visibly fails.'
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9348-7d34-aa0a-7633af3cfbc0.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9348-7d34-aa0a-7633af3cfbc0.mp4
+  by_key_only: true
+- slug: heygen-three-data-centers-linked-bridges
+  key: three data centers linked by bridges of light
+  says: 'Data centres connected to each other: cloud regions, links, redundancy.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-outages-en
+  - 2026-11-20-brk-anthropic-ipo-debut-en
+  - 2026-11-20-brk-microsoft-365-global-outage-en
+  - 2026-11-21-brk-anthropic-shares-fall-en
+  - 2026-11-21-brk-nsa-network-outage-en
+  - 2026-11-22-brk-tech-outages-truth-questions-en
+  - 2026-11-23-brk-clayton-patching-outages-en
+  - 2026-11-24-brk-aws-outage-alert-delay-en
+  - 2026-11-24-brk-crowdstrike-buys-zscaler-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-26-brk-google-orbital-ai-compute-en
+  - 2026-11-27-brk-microsoft-ai-spending-selloff-en
+  - 2026-11-28-brk-air-force-cloud-hack-en
+  - 2026-11-29-brk-eisman-ai-revenue-concentration-en
+  - 2026-12-01-brk-openai-superintelligence-limits-en
+  - 2026-12-02-brk-aws-anthropic-claude-on-premises-en
+  - 2026-12-11-exp-core42-compass-one-routing-en
+  - 2026-12-12-brk-oracle-ai-spending-openai-ar
+  - 2026-12-12-brk-oracle-ai-spending-openai-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9a42-7605-9a6d-324c97409a15.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9a42-7605-9a6d-324c97409a15.mp4
+- slug: heygen-silicon-wafer-under-gold-light
+  key: silicon wafer under gold light, robotic arm
+  says: 'Chip manufacturing: a wafer handled by a robot arm.'
+  topics: []
+  episodes:
+  - 2026-11-23-brk-jensen-back-en
+  - 2026-11-24-brk-amazon-buys-decart-en
+  - 2026-11-26-brk-gitex-preview-en
+  - 2026-11-26-brk-google-orbital-ai-compute-en
+  - 2026-11-28-brk-openai-countersues-apple-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc9c-7a9e-86d8-778f68f97625.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc9c-7a9e-86d8-778f68f97625.mp4
+- slug: heygen-chips-linked-beams-gold-light
+  key: chips linked by beams of gold light
+  says: 'Chips working together: interconnect and clusters.'
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-22-brk-claude-riemann-proof-en
+  - 2026-11-23-brk-jensen-back-en
+  - 2026-11-23-brk-openai-shared-ai-limits-en
+  - 2026-11-24-brk-amazon-buys-decart-en
+  - 2026-11-27-brk-anthropic-unlearning-study-en
+  - 2026-11-27-brk-nvidia-halts-asia-shipments-en
+  - 2026-11-30-brk-huang-reinstatement-white-house-en
+  - 2026-12-02-brk-nvidia-huang-china-chips-en
+  - 2026-12-03-brk-groq-names-sachin-gupta-ceo-en
+  - 2026-12-04-brk-doordash-ai-breach-en
+  - 2026-12-05-brk-nsa-big-tech-warning-en
+  - 2026-12-10-brk-nvidia-huang-salary-cut-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc5e-7e9f-90a7-52231fdabf65.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc5e-7e9f-90a7-52231fdabf65.mp4
+- slug: heygen-glowing-sphere-connections-ai-model
+  key: glowing sphere of connections, AI model
+  says: An AI model as a sphere of connections.
+  topics: []
+  episodes:
+  - 2026-11-18-brk-california-sues-openai-en
+  - 2026-11-18-brk-us-tech-outages-wave-en
+  - 2026-11-18-brk-week-of-outages-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-20-brk-anthropic-ipo-debut-en
+  - 2026-11-22-brk-claude-riemann-proof-en
+  - 2026-11-23-brk-openai-shared-ai-limits-en
+  - 2026-11-24-brk-crowdstrike-buys-zscaler-en
+  - 2026-11-24-trailer-en
+  - 2026-11-25-brk-anthropic-below-ipo-price-en
+  - 2026-11-25-brk-cia-system-breach-en
+  - 2026-11-25-brk-openai-openworks-pilot-en
+  - 2026-11-26-brk-gitex-preview-en
+  - 2026-11-26-brk-openai-cisco-shirudo-en
+  - 2026-11-27-brk-anthropic-unlearning-study-en
+  - 2026-11-27-brk-microsoft-ai-spending-selloff-en
+  - 2026-11-28-brk-openai-countersues-apple-en
+  - 2026-11-28-exp-shirudo-runtime-shields-en
+  - 2026-11-28-exp-uae-mira-ai-agent-en
+  - 2026-11-29-brk-eisman-ai-revenue-concentration-en
+  - 2026-11-29-brk-openai-php-flaws-en
+  - 2026-11-30-brk-anthropic-claude-sabotage-claims-en
+  - 2026-12-01-brk-anthropic-model-delay-en
+  - 2026-12-01-brk-openai-superintelligence-limits-en
+  - 2026-12-02-brk-deepmind-cellgemma-open-model-en
+  - 2026-12-03-brk-openai-dots-plus-rollout-en
+  - 2026-12-03-brk-post-quantum-encryption-warning-en
+  - 2026-12-04-brk-doordash-ai-breach-en
+  - 2026-12-04-brk-november-outages-microsoft-faa-en
+  - 2026-12-04-brk-openai-revenue-shortfall-en
+  - 2026-12-05-brk-nsa-big-tech-warning-en
+  - 2026-12-05-brk-openai-revenue-stalls-en
+  - 2026-12-09-brk-deepmind-cancer-fellowship-ar
+  - 2026-12-09-brk-deepmind-cancer-fellowship-en
+  - 2026-12-11-brk-amodei-time-person-year-ar
+  - 2026-12-11-brk-amodei-time-person-year-en
+  - 2026-12-11-exp-core42-compass-one-routing-en
+  - 2026-12-11-exp-microsoft-cloud-kyc-en
+  - 2026-12-12-brk-copilot-data-deadline-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-d834-7e9f-bbb0-0f45f1b03b5c.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-d834-7e9f-bbb0-0f45f1b03b5c.mp4
+- slug: heygen-smartphone-shield-light-secure-checkout
+  key: smartphone with a shield of light, secure checkout
+  says: A secure payment or login on a phone.
+  topics: []
+  episodes:
+  - 2026-11-21-brk-fbi-usda-hacked-en
+  - 2026-11-24-brk-crowdstrike-buys-zscaler-en
+  - 2026-11-28-exp-uae-mira-ai-agent-en
+  - 2026-12-03-brk-openai-dots-plus-rollout-en
+  - 2026-12-04-brk-doordash-ai-breach-en
+  - 2026-12-12-brk-copilot-data-deadline-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-9232-7d52-ac44-6bf53aa80157.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-9232-7d52-ac44-6bf53aa80157.mp4
+- slug: heygen-mobile-network-towers-over-city
+  key: mobile network towers over a city at night, gold signal waves
+  says: Mobile networks and telecoms over a city.
+  topics: []
+  episodes:
+  - 2026-11-18-brk-week-of-outages-en
+  - 2026-11-19-brk-tech-outages-cluster-en
+  - 2026-11-24-trailer-en
+  - 2026-11-25-brk-openai-openworks-pilot-en
+  - 2026-11-28-exp-uae-mira-ai-agent-en
+  - 2026-W46-en
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-96a9-7a7a-8321-3136e534b85b.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-96a9-7a7a-8321-3136e534b85b.mp4
+- slug: heygen-card-glass-vault-gold-tokens
+  key: card in a glass vault, gold tokens leaving
+  says: 'Value or data leaving a vault: a breach or a drain on funds.'
+  topics: []
+  episodes:
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-ar
+  - 2026-12-10-brk-ai-attacks-unemployment-systems-en
+  - 2026-W46-en
+  avoid: Lines that are not about a breach, theft or money draining away.
+  origin: heygen
+  loop: false
+  url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ebd4-6cb0-73be-a560-609cac500b8c.mp4
+  source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ebd4-6cb0-73be-a560-609cac500b8c.mp4
+  by_key_only: true
+- slug: agent-loop
+  key: courier cart circling stations around a crystal core, gold barrier and hand lever
+  says: 'An AI agent acts rather than just answers: it plans a route, picks up a tool, uses it, checks the result and reports
+    back, and a human approves the big step before it goes ahead.'
+  topics:
+  - ai agents
+  - agentic ai
+  - tool use
+  - human in the loop
+  - human approval
+  - automation
+  - ai oversight
+  - workflows
+  episodes:
+  - 2026-s1e05-ai-agents
+  - 2026-W47
+  - 2026-W48
+  - 2026-W49
+  - 2026-W50
+  - 2026-12-11-gitex-wrap
+  avoid: Lines about chatbots that only answer questions, model training or chips, or fully autonomous AI with no human
+    oversight (the gold hand lever visibly gates the loop).
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: arabic-letters-vectors
+  key: gold Arabic letters dissolving into a point-cloud embedding space
+  says: An AI model learns Arabic by turning its letters and words into coordinates in a vector space, and can build language
+    back out of them.
+  topics:
+  - Arabic AI models
+  - Arabic LLMs (Jais, Falcon, ALLaM, Fanar)
+  - embeddings and tokenisation
+  - language models and Arabic
+  - AI in the Gulf
+  - sovereign / regional AI
+  episodes:
+  - 2026-s2e01-arabic-ai-models
+  - 2026-s1e02-what-is-an-llm
+  avoid: Lines about English-only or non-language AI (robots, chips, image generation); lines about a specific Arabic word
+    or sentence, since only isolated letters (ain, qaf, dad) appear.
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.02
+- slug: chip-export-gate
+  key: cased gold chips at control gate, cyan lanes open, orange lane shuttered
+  says: 'Advanced AI chips are controlled goods: every shipment is weighed and scanned at a control gate, most lanes are
+    released toward the cargo containers, and one lane is stopped and its cases are sent back.'
+  topics:
+  - AI chip export controls
+  - export rules and licences
+  - Nvidia and GPU supply
+  - chip supply chain
+  - sovereign AI
+  - access to compute
+  - AI in the Gulf
+  - 'weekly news: chip export and supply items'
+  episodes:
+  - 2026-s2e04-sovereign-ai
+  - 2026-W47
+  - 2026-W49
+  - 2026-W50
+  avoid: Lines that name which country is blocked or approved (the lanes are deliberately anonymous); lines about chip design
+    or manufacturing (the fab hall is out of frame in this version); lines about smuggling or enforcement raids (the held
+    cases are calmly returned, nothing is seized); lines about software, models or data rather than physical hardware.
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#22D3EE'
+  - '#FF8A2A'
+  - '#D9B13B'
+  - '#F3E2A0'
+  - '#1D4ED8'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#C83A9A'
+  - '#2C0F66'
+  - '#1E0A47'
+  - '#FFFFFF'
+  ground: violet
+- slug: data-centre-hall
+  key: data centre aisle, cyan lights, magenta trays, distant gold racks
+  says: 'AI runs in vast halls of servers: load moves through row after row of racks, and a few of them (the gold ones,
+    far down the hall) are working flat out.'
+  topics:
+  - data centres
+  - AI infrastructure
+  - compute capacity
+  - GPU clusters
+  - cloud and hyperscalers
+  - data centre investment and construction
+  - energy and cooling demand of AI
+  - sovereign compute
+  - AI in the Gulf
+  - 'weekly news: data-centre deals'
+  episodes:
+  - 2026-s2e05-gulf-data-centres
+  - 2026-s1e01-gpu-cpu-tpu-npu
+  - 2026-W48
+  - 2026-W50
+  avoid: Lines about one named company's or country's facility (the hall is generic and fictional), about liquid or immersion
+    cooling specifically (this hall is air-cooled, with ceiling ducts and floor vents), or about outages and failures (nothing
+    here goes dark or wrong).
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#1E0A47'
+  - '#2C0F66'
+  - '#0B1D5C'
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#F3E2A0'
+  ground: violet
+- slug: data-residency-gates
+  key: miniature border gates, cyan crates cross, gold crates turned back
+  says: 'Where data lives and is processed matters: some data is inspected and allowed across the border (cyan), while the
+    data that must stay (gold) is scanned, refused at the gate and routed back home to its vault.'
+  topics:
+  - data residency
+  - data sovereignty
+  - data localisation
+  - cross-border data transfers
+  - Gulf data-protection law (PDPL and similar)
+  - cloud regions and in-country cloud
+  - sovereign cloud
+  - regulated and sensitive data (health, finance, government)
+  - compliance checks on data flows
+  - 'vendor due diligence: where is my data stored and processed'
+  episodes:
+  - 2026-s3e03-data-residency
+  - 2026-s2e04-sovereign-ai
+  - 2026-s2e06-ai-rules-in-the-gulf
+  - 2026-s3e01-questions-for-ai-vendors
+  - 2026-s3e04-company-ai-policy
+  avoid: Lines about physical trade, customs, chips or export controls (the crates stand for data, not goods); lines about
+    a breach, leak or hack (nothing escapes or is attacked here); lines naming one specific country's borders (the three
+    territories are abstract and unlabelled); lines saying no data may ever leave (the cyan crates do pass).
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#1D4ED8'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#FF4FA3'
+  - '#F59E0B'
+  - '#22D3EE'
+  - '#D9B13B'
+  - '#F3E2A0'
+  - '#B8892B'
+  - '#B9A9DD'
+  - '#FFFFFF'
+  - '#1E0A47'
+  - '#2C0F66'
+  - '#0B0A2A'
+  ground: violet
+- slug: gigawatt-campus
+  key: aerial desert data-centre campus at dusk, cobalt solar field, pylons, gold energy pulses
+  says: 'AI capacity is now measured in power: energy flows from a solar field through a substation and along the lines
+    into the data halls, hall by hall.'
+  topics:
+  - gulf data centres
+  - gigawatt
+  - megawatt
+  - ai power demand
+  - energy
+  - solar
+  - compute campus
+  - stargate uae
+  - humain
+  - ai infrastructure
+  - sovereign compute
+  episodes:
+  - 2026-s2e05-gulf-data-centres
+  - 2026-s2e03-saudi-ai-buildout
+  - 2026-s2e02-uae-ai-whos-who
+  - 2026-W50
+  avoid: Lines about chips, models or software alone; water or cooling shortages; nuclear or gas power specifically (the
+    source shown is solar); any named real site where an accurate picture of that site is expected.
+  origin: code
+  version: 2
+  width: 3840
+  height: 2160
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#0B0A2A'
+  - '#0B1D5C'
+  - '#2C0F66'
+  - '#1D4ED8'
+  - '#3B82F6'
+  - '#22D3EE'
+  - '#D946EF'
+  - '#FF7A45'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#F3E2A0'
+  ground: violet
+  loop_score: 0.0
+- slug: governance-checks
+  key: gem-like cores pass four colour-lit inspection machines, gold seals
+  says: An AI model has to pass a series of checks and be formally approved before it is put to work.
+  topics:
+  - AI regulation
+  - AI rules in the Gulf
+  - company AI policy
+  - AI governance
+  - model approval and audit
+  - questions for AI vendors
+  - compliance
+  episodes:
+  - 2026-s3e04-company-ai-policy
+  - 2026-s2e06-ai-rules-in-the-gulf
+  - 2026-s3e01-questions-for-ai-vendors
+  - 2026-12-11-gitex-wrap
+  avoid: Lines about speed, hype or unregulated use; lines about manufacturing or factory automation; lines about courts
+    or legal penalties.
+  origin: code
+  version: 2
+  width: 3840
+  height: 2160
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#1D4ED8'
+  - '#D946EF'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#F3E2A0'
+  - '#B9A9DD'
+  - '#FFFFFF'
+  - '#0B1D5C'
+  - '#1E0A47'
+  ground: violet
+  loop_score: 0.0
+- slug: gpu-die-traces
+  key: low glide over violet chip surface, gold cores lighting
+  says: Inside an AI chip, work sweeps across thousands of cores and memory blocks as signals race along the wiring between
+    them.
+  topics:
+  - chips
+  - GPU
+  - CPU
+  - TPU
+  - NPU
+  - semiconductors
+  - Nvidia
+  - export controls
+  - compute
+  - hardware
+  episodes:
+  - 2026-s1e01-gpu-cpu-tpu-npu
+  - 2026-W48
+  - 2026-W49
+  avoid: Lines about data centres, buildings or cities as such (it reads as a chip, not a facility); lines about software,
+    models or chat products with no hardware angle.
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: gulf-network-globe
+  key: dotted violet globe, gold Gulf hubs, arcs fanning outward
+  says: The Gulf is becoming a hub of AI infrastructure, connected to Europe, Africa, South Asia and East Asia.
+  topics:
+  - AI in the Gulf
+  - data centres and compute
+  - regional investment
+  - sovereign AI
+  - connectivity
+  - regional news
+  episodes:
+  - 2026-s2e07-beyond-uae-and-saudi
+  - 2026-s2e02-uae-ai-whos-who
+  - 2026-s2e04-sovereign-ai
+  avoid: 'Lines about one specific country only, about places outside the frame (the Americas, Australia), or about named
+    routes or deals: the arcs are illustrative links between real cities, not real cables or contracts.'
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: hallucination-bridge
+  key: bridge laid plank by plank past its gold pillars
+  says: 'A hallucination is a confident answer with nothing underneath: the walkway keeps being laid at the same smooth
+    pace after the supporting pillars (facts) run out, and the unsupported planks are hollow outlines that quietly drop
+    away.'
+  topics:
+  - AI hallucinations
+  - fabricated citations
+  - AI making things up
+  - fake court filings
+  - fact-checking AI output
+  - grounding and retrieval
+  - trust and verification
+  episodes:
+  - 2026-s1e06-hallucinations
+  - 2026-s1e07-rag-and-fine-tuning
+  avoid: Lines praising AI accuracy or reliability; stories about physical infrastructure or construction projects (it would
+    read literally); avoid cutting to only the first 4 seconds, where the deck is still fully on pillars and the gap has
+    not started.
+  best_window:
+  - from: 4
+    to: 12
+    shows: the deck runs on past its pillars (the first 4 s still sit on pillars)
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: inference-meter
+  key: machined model core, request capsules, gold coins stacking on conveyor
+  says: 'Running AI is a permanent bill: every single answer the model gives drops one more small coin on the pile, forever.'
+  topics:
+  - inference cost
+  - training vs inference
+  - what AI really costs
+  - token pricing
+  - API pricing
+  - AI budgets
+  - cost per query
+  - unit economics
+  episodes:
+  - 2026-s1e03-training-vs-inference
+  - 2026-s3e02-what-ai-really-costs
+  - 2026-W47
+  avoid: Lines about one-off training cost, free or open-source models, or AI saving money; also lines about people or jobs
+    (it shows only machinery).
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: liquid-cooling
+  key: liquid-cooled server chips, clear coolant tubes, violet and gold
+  says: 'AI chips run so hot that liquid has to carry the heat away: coolant enters pale and cool, crosses the processor''s
+    cold plate and leaves warm and gold.'
+  topics:
+  - data-centre heat
+  - liquid cooling
+  - water use
+  - chip density
+  - energy and power
+  - infrastructure resilience
+  - AI hardware
+  - Gulf data centres
+  episodes:
+  - 2026-s2e05-gulf-data-centres
+  - 2026-s1e01-gpu-cpu-tpu-npu
+  - 2026-W50
+  avoid: Lines about software, models, chatbots or policy with no hardware angle; lines about air cooling or about chips
+    failing or overheating (the clip shows cooling working calmly).
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: neural-layers
+  key: hanging glass layer planes, signals sweeping through, gold output
+  says: A deep neural network passes a signal layer by layer, from many inputs to one chosen answer.
+  topics:
+  - neural networks
+  - deep learning
+  - how AI works
+  - model layers
+  - inference
+  - model explainers
+  - AI Explained
+  episodes:
+  - 2026-s1e02-what-is-an-llm
+  - 2026-s1e03-training-vs-inference
+  avoid: Lines about chips, data centres, chatbots talking, or agents taking actions; it shows a model's inner layers, not
+    hardware or products. The camera passes close through a pane around seconds 4.5 to 6, so for a wide establishing shot
+    cut from seconds 0 to 4 or 8.5 to 12.
+  best_window:
+  - from: 0
+    to: 4
+    shows: 'wide: the layer planes from outside'
+  - from: 8.5
+    to: 12
+    shows: wide again, after the pass through a pane
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: open-closed-weights
+  key: bead lattice in glass vault beside open lattice sharing gold beads
+  says: A closed model keeps its weights sealed where you can only look, while an open-weight model lets anyone copy the
+    weights and build their own.
+  topics:
+  - open-weight models
+  - open vs closed models
+  - open source AI
+  - model licensing
+  - model releases
+  - model weights
+  - sovereign AI
+  - self-hosting
+  episodes:
+  - 2026-s1e04-open-vs-closed-models
+  - 2026-W43
+  avoid: Lines about data leaks, theft or security breaches (the gold beads leaving read as deliberate sharing, not exfiltration);
+    lines about training or chips.
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: prompt-injection
+  key: document pages on conveyor, gold scanner, dark tendril, glass core
+  says: A hidden instruction inside something an AI reads can come alive and reach for the model's controls; defences catch
+    most attempts, but one can slip past.
+  topics:
+  - prompt injection
+  - AI security
+  - AI agents
+  - RAG
+  - untrusted input
+  - guardrails
+  - OWASP LLM Top 10
+  - NIST AI risk
+  episodes:
+  - 2026-s1e05-ai-agents
+  - 2026-W49
+  avoid: 'Lines claiming a defence is complete or airtight (one tendril visibly gets through near 8-10 s), and general ''AI
+    reads documents'' lines with no security angle. The catch happens at about 0.8 s and 5.3 s, the slip at 8-10 s: cut
+    to suit the line.'
+  best_window:
+  - from: 0.5
+    to: 6.5
+    shows: two injected pages caught by the scanner (about 0.8 s and 5.3 s)
+  - from: 7.5
+    to: 10.5
+    shows: one tendril gets through (8 to 10 s)
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.01
+- slug: rag-retrieval
+  key: curved violet archive, gold-edged pages fan beside faceted core
+  says: 'Retrieval-augmented generation is an open-book exam: the model looks things up in your own documents before it
+    answers.'
+  topics:
+  - RAG
+  - retrieval-augmented generation
+  - RAG vs fine-tuning
+  - enterprise AI
+  - company knowledge bases
+  - document search
+  - grounding and citations
+  - data strategy
+  episodes:
+  - 2026-s1e07-rag-and-fine-tuning
+  - 2026-s1e06-hallucinations
+  avoid: Lines about training or fine-tuning a model on data (nothing here changes the model), about web search or live
+    internet data, or about hallucination with no mention of documents.
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: sovereign-ai-layers
+  key: exploded isometric tower of four slabs, gold cables
+  says: 'Sovereign AI is a stack of layers (land and power, data hall, chips, model) and the question is who owns each one:
+    some outside dependencies come home, others stay.'
+  topics:
+  - sovereign AI
+  - national AI strategy
+  - AI in the Gulf
+  - chip export controls
+  - AI supply chain
+  - compute infrastructure
+  - data centres
+  - dependence on foreign suppliers
+  episodes:
+  - 2026-s2e04-sovereign-ai
+  - 2026-s2e03-saudi-ai-buildout
+  - 2026-s2e02-uae-ai-whos-who
+  avoid: Lines about consumer apps, chatbots or individual productivity; lines claiming full independence (several tethers
+    stay outside); the last ~2 s (cables retract and gold fades to close the loop) should not sit under a line about ownership
+    being secured.
+  best_window:
+  - from: 0
+    to: 10
+    shows: the tower with its cables; the last 2 s retract them to close the loop
+  origin: code
+  version: 1
+  width: 1920
+  height: 1080
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: token-stream
+  key: row of glyph tiles extended by gold-picked candidate tile
+  says: A large language model writes by predicting the next piece of text, choosing one from weighted candidates, again
+    and again.
+  topics:
+  - what is an LLM
+  - next-token prediction
+  - tokens
+  - text generation
+  - model launches
+  - generative AI basics
+  - sampling and probability
+  episodes:
+  - 2026-s1e02-what-is-an-llm
+  - 2026-s3e02-what-ai-really-costs
+  avoid: Lines about image or video generation, robotics, chips or data centres; lines claiming the model 'understands'
+    or 'reasons' (the clip shows prediction only).
+  origin: code
+  version: 2
+  width: 3840
+  height: 2160
+  seconds: 12.0
+  loop: true
+  ground: violet
+  loop_score: 0.0
+- slug: training-descent
+  key: height-coloured contour terrain, marbles rolling into a cyan basin
+  says: 'Training is a search: many attempts roll downhill on a loss landscape, from warm high-loss ridges to the cool basin,
+    and the gold one is the model we follow.'
+  topics:
+  - training
+  - training vs inference
+  - fine-tuning
+  - gradient descent
+  - optimisation
+  - model learning
+  - loss landscape
+  episodes:
+  - 2026-s1e03-training-vs-inference
+  - 2026-s1e07-rag-and-fine-tuning
+  avoid: Lines about inference/serving speed, data centres, chips, agents or anything about people and jobs; it shows learning,
+    not using a model.
+  origin: code
+  version: 2
+  width: 3840
+  height: 2160
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#2854E2'
+  - '#5C3AD6'
+  - '#D946EF'
+  - '#FF4FA3'
+  - '#FF7A45'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#F3E2A0'
+  - '#FFFFFF'
+  - '#0B0A2A'
+  - '#1E0A47'
+  ground: violet
+  loop_score: 0.0
+- slug: work-tasks-shift
+  key: open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land
+  says: 'AI changes the mix of tasks inside a job before it changes the job: routine work moves to the machine, people stay
+    and take on different, higher-value work.'
+  topics:
+  - AI and jobs
+  - workforce
+  - skills and reskilling
+  - enterprise adoption
+  - productivity
+  - automation of tasks
+  - future of work
+  - Gulf labour market
+  episodes:
+  - 2026-s3e05-ai-and-jobs-in-the-gulf
+  - 2026-W49
+  avoid: Lines about layoffs, job losses or robots replacing staff (nobody leaves in this clip); lines about data centres,
+    chips or model training.
+  origin: code
+  version: 2
+  width: 3840
+  height: 2160
+  seconds: 12.0
+  loop: true
+  colours:
+  - '#3B82F6'
+  - '#1D4ED8'
+  - '#22D3EE'
+  - '#FF7A45'
+  - '#D946EF'
+  - '#FF4FA3'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#F3E2A0'
+  - '#0B1D5C'
+  - '#1E0A47'
+  - '#2C0F66'
+  ground: violet

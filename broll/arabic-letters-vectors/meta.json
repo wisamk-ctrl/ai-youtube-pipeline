@@ -1,0 +1,22 @@
+{
+  "slug": "arabic-letters-vectors",
+  "key": "gold Arabic letters dissolving into a point-cloud embedding space",
+  "says": "An AI model learns Arabic by turning its letters and words into coordinates in a vector space, and can build language back out of them.",
+  "topics": [
+    "Arabic AI models",
+    "Arabic LLMs (Jais, Falcon, ALLaM, Fanar)",
+    "embeddings and tokenisation",
+    "language models and Arabic",
+    "AI in the Gulf",
+    "sovereign / regional AI"
+  ],
+  "episodes": [
+    "2026-s2e01-arabic-ai-models",
+    "2026-s1e02-what-is-an-llm"
+  ],
+  "avoid": "Lines about English-only or non-language AI (robots, chips, image generation); lines about a specific Arabic word or sentence, since only isolated letters (ain, qaf, dad) appear.",
+  "seconds": 12,
+  "loop_score": 0.02,
+  "made": "2026-12-12",
+  "tools": "canvas2d (Amiri font via @fontsource/amiri, glyph outlines sampled from an offscreen canvas)"
+}

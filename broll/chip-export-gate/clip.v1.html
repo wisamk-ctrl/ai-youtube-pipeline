@@ -1,0 +1,573 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#1a083e;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#vig{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;
+ background:radial-gradient(ellipse 78% 78% at 50% 48%, rgba(20,6,52,0) 55%, rgba(14,4,40,.38) 86%, rgba(10,2,30,.62) 100%)}
+</style></head><body>
+<div id="vig"></div>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+
+// ---------------------------------------------------------------- basics
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio || 1);
+renderer.setSize(W, H, false);
+renderer.domElement.style.width = W + 'px'; renderer.domElement.style.height = H + 'px';
+document.body.insertBefore(renderer.domElement, document.getElementById('vig'));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+const BG = 0x1a083e;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.fog = new THREE.Fog(BG, 33, 74);
+const camera = new THREE.PerspectiveCamera(23.5, W / H, 5, 200);
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sst = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+// ---------------------------------------------------------------- environment map (soft studio, violet)
+{
+  const es = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: 0x24125c, side: THREE.BackSide }));
+  es.add(room);
+  const pan = (w, h, x, y, z, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
+  pan(16, 8, -6, 9.5, 6, 0xe4dcf7, 3.2);
+  pan(10, 5, 14, 5, 12, 0xb9a9dd, 1.6);
+  pan(12, 4, -16, 3, -8, 0x6f7cf0, 1.2);
+  pan(8, 3, 6, 8, -15, 0xf3e2a0, 1.4);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(es, 0.03).texture;
+  scene.environmentIntensity = 0.3;
+}
+
+// ---------------------------------------------------------------- lights
+scene.add(new THREE.HemisphereLight(0xc9aef5, 0x2c0f66, 0.42));
+const key = new THREE.DirectionalLight(0xfff2f8, 4.2);
+key.position.set(-24, 34, 18); key.target.position.set(-2, 0, -1); scene.add(key, key.target);
+key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+Object.assign(key.shadow.camera, { left: -42, right: 42, top: 26, bottom: -26, near: 5, far: 110 });
+key.shadow.bias = -0.0002; key.shadow.normalBias = 0.02; key.shadow.radius = 2.5;
+const rim = new THREE.DirectionalLight(0x8a7bff, 0.55); rim.position.set(20, 12, -18); scene.add(rim);
+
+// ---------------------------------------------------------------- batching helpers
+const BOX = new THREE.BoxGeometry(1, 1, 1);
+const CYLZ = new THREE.CylinderGeometry(1, 1, 1, 10).rotateX(Math.PI / 2);   // axis along Z
+const CYLY = new THREE.CylinderGeometry(1, 1, 1, 12);
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
+class Batch {
+  constructor(mat, geo = BOX, cast = true) { this.mat = mat; this.geo = geo; this.cast = cast; this.items = []; }
+  add(w, h, d, x, y, z, color = 0xffffff, ry = 0, rx = 0, rz = 0) { this.items.push([w, h, d, x, y, z, color, ry, rx, rz]); return this; }
+  build() {
+    const im = new THREE.InstancedMesh(this.geo, this.mat, this.items.length);
+    this.items.forEach((it, i) => {
+      _e.set(it[8], it[7], it[9], 'YXZ'); _q.setFromEuler(_e);
+      _m.compose(_p.set(it[3], it[4], it[5]), _q, _s.set(it[0], it[1], it[2]));
+      im.setMatrixAt(i, _m); im.setColorAt(i, _c.set(it[6]));
+    });
+    im.castShadow = this.cast; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im;
+  }
+}
+const matte = new Batch(new THREE.MeshStandardMaterial({ roughness: 0.78, metalness: 0.05 }));
+const metal = new Batch(new THREE.MeshStandardMaterial({ roughness: 0.38, metalness: 0.75 }));
+const flat = new Batch(new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 }), BOX, false);     // floor decals
+const rollers = new Batch(new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0.85 }), CYLZ);
+const pipes = new Batch(new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.6 }), CYLY);
+const glow = new Batch(new THREE.MeshBasicMaterial({ toneMapped: false }), BOX, false);
+const glassMat = new THREE.MeshStandardMaterial({ color: 0xcfc6ff, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.16, depthWrite: false });
+const glass = new Batch(glassMat, BOX, false);
+
+// dynamic instanced prototypes (trays, cases)
+class Proto {
+  constructor(n) { this.n = n; this.parts = []; }
+  part(mat, w, h, d, ox, oy, oz, geo = BOX, cast = true) {
+    const im = new THREE.InstancedMesh(geo, mat, this.n); im.castShadow = cast; im.receiveShadow = true; im.frustumCulled = false;
+    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im);
+    this.parts.push({ im, w, h, d, ox, oy, oz }); return this;
+  }
+  begin() { this.i = 0; }
+  put(x, y, z, yaw = 0) {
+    if (this.i >= this.n) return; const c = Math.cos(yaw), s = Math.sin(yaw);
+    _q.setFromAxisAngle(_p.set(0, 1, 0), yaw);
+    for (const p of this.parts) {
+      _m.compose(_p.set(x + p.ox * c + p.oz * s, y + p.oy, z - p.ox * s + p.oz * c), _q, _s.set(p.w, p.h, p.d));
+      p.im.setMatrixAt(this.i, _m);
+    }
+    this.i++;
+  }
+  end() { for (const p of this.parts) { p.im.count = this.i; p.im.instanceMatrix.needsUpdate = true; } }
+}
+
+// palette
+const C = {
+  floor: 0x2a0f62, floor2: 0x2c0f66, deep: 0x160838, dark: 0x21104f, steel: 0x54469a, steelL: 0x7a6bbd, lilac: 0xb9a9dd,
+  pale: 0xe4dcf7, white: 0xffffff, indigo: 0x3f2f9c, blue: 0x4a48b4, violet: 0x5a3fb0, gold: 0xd9b13b
+};
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xf0c64e, roughness: 0.34, metalness: 0.9, emissive: 0xd9a52b, emissiveIntensity: 0.42 });
+const M = (color, rough = 0.7, metalness = 0.05, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness, ...extra });
+
+// ---------------------------------------------------------------- layout constants
+const Y = 0.8;                               // conveyor deck height
+const LZ = [-4.5, -1.5, 1.5, 4.5];           // lane centres; lane 3 (nearest) is the held lane
+const HELD = 3, RZ = 7.5;                    // return belt z
+const X_HALL = -9.6, X_PK0 = -5.6, X_PK1 = -2.4, X_FAN0 = -0.5, X_FAN1 = 5.5, X_PAD = 8, X_GATE = 14, X_DOCK = 19.2, X_CON = 19.7;
+const SLOT = [12.2, 11.2, 10.2, 9.2];
+
+// ---------------------------------------------------------------- floor
+{
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const g = cv.getContext('2d');
+  g.fillStyle = '#5a4a8c'; g.fillRect(0, 0, 1024, 512);
+  const pool = (x, z, rx, rz, a) => { const px = (x + 60) / 120 * 1024, pz = (z + 30) / 60 * 512; g.save(); g.translate(px, pz); g.scale(rx / 120 * 1024, rz / 60 * 512);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.55, `rgba(255,255,255,${a * 0.45})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
+  pool(11, 1, 14, 11, 0.5); pool(-3, 1, 11, 8, 0.42); pool(21, 0, 10, 10, 0.3); pool(4, 6, 22, 6, 0.18);
+  let sd = 11; for (let i = 0; i < 5000; i++) { sd = (sd * 16807) % 2147483647; const x = sd % 1024; sd = (sd * 16807) % 2147483647; const y = sd % 512; g.fillStyle = (i % 2) ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.05)'; g.fillRect(x, y, 2, 1); }
+  const ft = new THREE.CanvasTexture(cv); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 8;
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(120, 60), new THREE.MeshStandardMaterial({ color: 0x42157c, map: ft, roughness: 0.9, metalness: 0 }));
+  f.rotation.x = -Math.PI / 2; f.receiveShadow = true; scene.add(f);
+  const f2 = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), M(0x180838, 0.95, 0)); f2.rotation.x = -Math.PI / 2; f2.position.y = -0.02; scene.add(f2);
+  // slab joints
+  for (let x = -60; x <= 60; x += 6) flat.add(0.05, 0.01, 60, x, 0.004, -2, 0x1c0b48);
+  for (let z = -26; z <= 22; z += 6) flat.add(130, 0.01, 0.05, 0, 0.004, z, 0x1c0b48);
+  // lane guide lines
+  for (const z of LZ) for (const s of [-1, 1]) flat.add(X_DOCK - 5.2, 0.012, 0.07, (X_DOCK + 5.2) / 2, 0.006, z + s * 1.02, 0x5b4aa6);
+  for (const s of [-1, 1]) flat.add(54, 0.012, 0.07, -13, 0.006, RZ + s * 1.02, 0x4a3b92);
+  // hatched keep-clear band before the gate
+  for (let i = 0; i < 46; i++) flat.add(0.09, 0.012, 1.0, X_GATE - 0.9 + 0.0 * i, 0.007, -6.6 + i * 0.29, 0x6a59b4, 0.7);
+  flat.add(0.08, 0.012, 13.6, X_GATE - 1.45, 0.007, 0.1, 0x7767c0); flat.add(0.08, 0.012, 13.6, X_GATE - 0.35, 0.007, 0.1, 0x7767c0);
+  // walkway dashes in the foreground
+  for (let x = -40; x < 44; x += 2.4) flat.add(1.3, 0.012, 0.12, x, 0.006, 9.6, 0x4a3b92);
+}
+
+// ---------------------------------------------------------------- conveyors
+function conv(x0, x1, z, opt = {}) {
+  const skip = opt.skip || [];
+  for (let x = x0 + 0.12; x < x1; x += 0.24) {
+    if (skip.some(s => x > s[0] && x < s[1])) continue;
+    rollers.add(0.066, 0.066, 1.08, x, Y - 0.068, z, (Math.round((x - x0) / 0.24) % 6 == 0) ? 0xcabdf0 : 0x9d8fd6);
+  }
+  const L = x1 - x0, xm = (x0 + x1) / 2;
+  for (const s of [-1, 1]) {
+    metal.add(L, 0.17, 0.06, xm, Y - 0.06, z + s * 0.6, C.steelL);
+    metal.add(L, 0.035, 0.1, xm, Y + 0.045, z + s * 0.61, C.lilac);
+  }
+  matte.add(L, 0.03, 1.1, xm, Y - 0.16, z, C.deep);                         // drip pan
+  for (let x = x0 + 0.5; x <= x1 - 0.3; x += 2.2) {
+    for (const s of [-1, 1]) { metal.add(0.08, Y - 0.15, 0.08, x, (Y - 0.15) / 2, z + s * 0.56, C.steel); matte.add(0.2, 0.03, 0.2, x, 0.015, z + s * 0.56, C.dark); }
+    metal.add(0.05, 0.05, 1.12, x, 0.28, z, C.steel);
+  }
+}
+conv(-36, X_PK0 + 0.05, 0);                                                // tray line (through the hall)
+for (let k = 0; k < 4; k++) conv(X_FAN1, X_CON - 0.1, LZ[k], { skip: [[X_PAD - 0.68, X_PAD + 0.68]] });
+conv(-40, SLOT[0] + 0.62, RZ);                                           // return line
+metal.add(0.08, 0.3, 1.24, SLOT[0] + 0.66, Y + 0.02, RZ, C.steelL);         // end stop
+
+// belt texture (moving cleat lines)
+function beltTex() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = '#1b0d45'; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#2f1f6c'; g.fillRect(0, 0, 5, 64); g.fillStyle = '#241458'; g.fillRect(30, 0, 3, 64);
+  g.fillStyle = '#3a2a80'; g.fillRect(0, 0, 64, 3); g.fillRect(0, 61, 64, 3);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const beltMap = beltTex();
+const beltMat = new THREE.MeshStandardMaterial({ map: beltMap, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide });
+const railMat = new THREE.MeshStandardMaterial({ color: C.steelL, roughness: 0.4, metalness: 0.7, side: THREE.DoubleSide });
+const fanZ = (k, u) => LZ[k] * (u * u * (3 - 2 * u));
+const fanPath = k => u => ({ x: X_FAN0 + (X_FAN1 - X_FAN0) * u, z: fanZ(k, u) });
+function ribbon(path, u0, u1, N, off0, off1, y0, y1, mat, cast = true) {
+  // strip between lateral offsets off0 (at height y0) and off1 (at height y1)
+  const pos = [], uv = [], idx = []; let len = 0, prev = null;
+  for (let i = 0; i <= N; i++) {
+    const u = lerp(u0, u1, i / N), p = path(u), a = path(u - 1e-3), b = path(u + 1e-3);
+    let tx = b.x - a.x, tz = b.z - a.z; const tl = Math.hypot(tx, tz); tx /= tl; tz /= tl;
+    if (prev) len += Math.hypot(p.x - prev.x, p.z - prev.z); prev = p;
+    pos.push(p.x - tz * off0, y0, p.z + tx * off0, p.x - tz * off1, y1, p.z + tx * off1);
+    uv.push(len / 0.6, 0, len / 0.6, 1);
+    if (i < N) { const j = i * 2; idx.push(j, j + 2, j + 1, j + 1, j + 2, j + 3); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m;
+}
+// main belt out of the packer + four fan belts
+ribbon(u => ({ x: lerp(X_PK1 - 0.3, X_FAN0 + 0.02, u), z: 0 }), 0, 1, 4, 0.5, -0.5, Y, Y, beltMat);
+for (const s of [-1, 1]) ribbon(u => ({ x: lerp(X_PK1, X_FAN0, u), z: 0 }), 0, 1, 2, s * 0.56, s * 0.56, Y - 0.16, Y + 0.09, railMat);
+matte.add(X_FAN0 - X_PK1, 0.5, 0.9, (X_FAN0 + X_PK1) / 2, 0.42, 0, C.dark);
+for (let k = 0; k < 4; k++) {
+  ribbon(fanPath(k), 0, 1, 48, 0.5, -0.5, Y + 0.002 * k, Y + 0.002 * k, beltMat);
+  ribbon(fanPath(k), 0, 1, 48, 0.5, -0.5, Y - 0.14, Y - 0.14, M(C.deep, 0.9, 0, { side: THREE.DoubleSide }));
+  for (const s of [-1, 1]) {
+    // rail only where this side is free of the neighbouring belt
+    const nb = k + (s > 0 ? 1 : -1); let us = 0;
+    if (nb >= 0 && nb < 4) { for (us = 0; us < 1; us += 0.01) if (Math.abs(fanZ(k, us) - fanZ(nb, us)) > 1.22) break; }
+    if ((LZ[k] > 0) !== (s > 0) && nb >= 0 && nb < 4) us = Math.max(us, 0);
+    ribbon(fanPath(k), us, 1, 40, s * 0.56 * Math.sign(1), s * 0.56, Y - 0.16, Y + 0.09, railMat);
+  }
+  for (const u of [0.42, 0.62, 0.82, 0.97]) {
+    const p = fanPath(k)(u); if (Math.abs(p.z) < 0.4 && u < 0.6) continue;
+    metal.add(0.09, Y - 0.14, 0.09, p.x, (Y - 0.14) / 2, p.z + 0.45, C.steel); metal.add(0.09, Y - 0.14, 0.09, p.x, (Y - 0.14) / 2, p.z - 0.45, C.steel);
+  }
+}
+matte.add(2.2, Y - 0.2, 1.3, X_FAN0 + 1.0, (Y - 0.2) / 2, 0, C.dark);       // switch base
+metal.add(0.5, 0.5, 0.5, X_FAN0 + 0.9, 0.3, 1.05, C.steel); matte.add(0.3, 0.3, 0.52, X_FAN0 + 0.9, 0.42, 1.06, C.lilac);
+
+// ---------------------------------------------------------------- fabrication hall (left, runs off-frame)
+{
+  const x0 = -46, x1 = X_HALL, zf = 2.3, zb = -9.5, Hh = 5.6, L = x1 - x0, xm = (x0 + x1) / 2;
+  const wall = 0x3a2a86, wall2 = 0x4a399a, trim = 0x8676c8;
+  // front (+Z) wall: plinth, window band, upper cladding
+  matte.add(L, 1.0, 0.25, xm, 0.5, zf, 0x2d1d72);
+  matte.add(L, Hh - 3.1, 0.25, xm, (Hh + 3.1) / 2, zf, wall);
+  for (let x = x1 - 0.1; x > x0; x -= 2.4) { matte.add(0.14, 2.1, 0.3, x, 2.05, zf, trim); matte.add(0.06, Hh - 3.2, 0.3, x, (Hh + 3.1) / 2, zf + 0.02, wall2); }
+  matte.add(L, 0.1, 0.34, xm, 1.03, zf, trim); matte.add(L, 0.1, 0.34, xm, 3.08, zf, trim);
+  glass.add(L, 2.0, 0.04, xm, 2.05, zf, 0xffffff);
+  // end (+X) wall with the exit slot, back wall, roof
+  matte.add(0.25, Hh, zf - 1.0, x1, Hh / 2, (zf + 1.0) / 2, wall); matte.add(0.25, Hh, -1.0 - zb, x1, Hh / 2, (zb - 1.0) / 2, wall);
+  matte.add(0.25, Hh - 1.9, 2.0, x1, (Hh + 1.9) / 2, 0, wall); matte.add(0.25, 0.55, 2.0, x1, 0.275, 0, wall);
+  matte.add(L, Hh, 0.25, xm, Hh / 2, zb, wall);
+  matte.add(L + 0.5, 0.3, zf - zb + 0.6, xm, Hh + 0.15, (zf + zb) / 2, 0x1d0d4c);
+  for (let x = x1 - 1.2; x > x0; x -= 1.2) matte.add(0.05, 0.04, zf - zb + 0.2, x, Hh + 0.31, (zf + zb) / 2, 0x2a1866);
+  matte.add(L + 0.6, 0.18, 0.2, xm, Hh + 0.33, zf + 0.25, 0x6a5ab4); matte.add(0.2, 0.18, zf - zb + 0.6, x1 + 0.2, Hh + 0.33, (zf + zb) / 2, 0x6a5ab4);
+  // roof plant: ducts, units, skylights
+  for (let i = 0; i < 6; i++) {
+    const x = x1 - 2.6 - i * 5.2;
+    matte.add(2.6, 0.9, 1.8, x, Hh + 0.75, -5.6, 0x3a2a86); metal.add(2.2, 0.08, 1.4, x, Hh + 1.24, -5.6, C.steelL);
+    for (let j = 0; j < 5; j++) matte.add(0.06, 0.6, 1.7, x - 0.9 + j * 0.45, Hh + 0.75, -5.58, 0x2a1b6c);
+    glow.add(3.0, 0.02, 0.9, x - 0.4, Hh + 0.34, 0.2, 0x7466cc);              // skylight
+    matte.add(3.2, 0.1, 1.1, x - 0.4, Hh + 0.3, 0.2, 0x54469a);
+    pipes.add(0.22, 1.5, 0.22, x + 1.9, Hh + 1.0, -2.2, C.steelL); pipes.add(0.3, 0.12, 0.3, x + 1.9, Hh + 1.8, -2.2, C.lilac);
+  }
+  metal.add(L, 0.4, 0.5, xm, Hh + 0.5, -2.9, C.steel); metal.add(L, 0.2, 0.2, xm, Hh + 0.4, 1.6, C.steel);
+  // exit hood over the conveyor
+  matte.add(1.7, 0.12, 2.1, x1 + 0.85, 2.0, 0, 0x3a2a86); for (let i = 0; i < 6; i++) matte.add(0.08, 0.05, 2.0, x1 + 0.2 + i * 0.27, 2.08, 0, 0x6a5ab4); matte.add(1.7, 1.1, 0.08, x1 + 0.85, 1.45, 1.02, 0x4a399a); matte.add(1.7, 1.1, 0.08, x1 + 0.85, 1.45, -1.02, 0x4a399a);
+  metal.add(0.1, 2.0, 0.1, x1 + 1.6, 1.0, 1.02, C.steelL); metal.add(0.1, 2.0, 0.1, x1 + 1.6, 1.0, -1.02, C.steelL);
+  glow.add(1.2, 0.03, 0.12, x1 + 0.85, 1.93, 0, 0xcfc4f5);
+  // interior: floor tone, tools along the line, ceiling strips
+  flat.add(L, 0.012, zf - zb, xm, 0.008, (zf + zb) / 2, 0x33207a);
+  for (let i = 0; i < 9; i++) {
+    const x = x1 - 2.0 - i * 3.6;
+    matte.add(2.6, 2.6, 1.8, x, 1.3, -2.6, i % 2 ? 0x8f80cf : 0xa697de); glass.add(1.6, 0.9, 0.05, x, 1.8, -1.68, 0xffffff);
+    matte.add(1.7, 1.0, 0.08, x, 1.8, -1.72, 0x2a1a6a); metal.add(2.7, 0.12, 1.9, x, 2.66, -2.6, C.pale);
+    glow.add(0.5, 0.05, 0.03, x - 0.8, 0.8, -1.68, 0xb9a9dd);
+    glow.add(2.6, 0.04, 0.16, x, Hh - 0.6, 0.9, 0xf0eaff); metal.add(2.8, 0.1, 0.3, x, Hh - 0.52, 0.9, C.steelL);
+    // overhead arm over the line
+    metal.add(0.12, 0.12, 2.4, x + 1.5, 2.3, -0.6, C.steelL); metal.add(0.2, 0.9, 0.2, x + 1.5, 1.85, 0, C.lilac);
+  }
+  for (let i = 0; i < 5; i++) { const pl = new THREE.PointLight(0xd9ccff, 70, 13, 1.6); pl.position.set(x1 - 2.5 - i * 6.5, 4.6, 0.6); scene.add(pl); }
+}
+
+// ---------------------------------------------------------------- packing station
+const press = new THREE.Group(); scene.add(press);
+{
+  const xm = (X_PK0 + X_PK1) / 2, L = X_PK1 - X_PK0;
+  matte.add(L, 0.62, 2.1, xm, 0.31, 0, 0x4a399a);                                  // plinth
+  matte.add(L + 0.1, 0.1, 2.2, xm, 0.05, 0, C.dark);
+  matte.add(L, 0.9, 2.1, xm, 2.15, 0, 0xcfc4f0);                                   // head unit
+  for (let i = 0; i < 6; i++) matte.add(0.04, 0.6, 2.12, X_PK0 + 0.3 + i * 0.52, 2.15, 0, 0x8676c8);
+  for (let i = 0; i < 5; i++) matte.add(0.02, 0.07, 1.2, X_PK0 - 0.005, 1.9 + i * 0.13, 0, 0x54469a);
+  glow.add(0.02, 0.06, 0.5, X_PK0 - 0.01, 2.5, -0.6, 0xf0eaff);
+  matte.add(L + 0.08, 0.1, 2.18, xm, 1.68, 0, 0x8676c8); matte.add(L + 0.08, 0.08, 2.18, xm, 2.62, 0, C.lilac);
+  matte.add(1.34, 0.95, 2.1, X_PK1 - 0.67, 1.22, 0, 0xb9a9dd);                       // closed sealing section (exit side)
+  matte.add(L, 0.95, 0.08, xm, 1.22, -1.01, 0xcfc4f0);                             // back wall
+  for (const x of [X_PK0 + 0.05, X_PK0 + 1.86]) metal.add(0.1, 1.0, 0.1, x, 1.2, 1.0, C.steelL);
+  glass.add(1.8, 0.95, 0.04, X_PK0 + 0.95, 1.2, 1.01, 0xffffff);
+  matte.add(0.08, 0.35, 2.1, X_PK0 + 0.02, 1.5, 0, C.pale);                        // entry lintel
+  glow.add(1.5, 0.03, 0.1, X_PK0 + 0.95, 1.64, 0.2, 0xf0eaff);
+  // top: reel of case blanks, ducts
+  matte.add(1.5, 0.5, 1.2, xm + 0.5, 2.9, -0.2, 0x8676c8); metal.add(1.6, 0.06, 1.3, xm + 0.5, 3.17, -0.2, C.lilac);
+  pipes.add(0.16, 1.3, 0.16, xm - 1.0, 3.2, -0.6, C.steelL); pipes.add(0.16, 1.0, 0.16, xm - 0.6, 3.05, -0.6, C.steelL);
+  // control cabinet with indicator blocks (abstract, no glyphs)
+  matte.add(0.7, 1.6, 0.5, X_PK1 + 0.2, 0.8, 1.55, 0x54469a); matte.add(0.6, 0.5, 0.04, X_PK1 + 0.2, 1.2, 1.81, C.deep);
+  for (let i = 0; i < 4; i++) glow.add(0.09, 0.05 + 0.05 * ((i * 7) % 3), 0.02, X_PK1 + 0.02 + i * 0.12, 1.12 + 0.025 * ((i * 7) % 3), 1.835, i == 2 ? 0xe4dcf7 : 0x8f84d8);
+  // sealing head seen through the window
+  const hm = M(0x6a58a8, 0.4, 0.7); const a = new THREE.Mesh(BOX, hm); a.scale.set(0.5, 0.16, 0.9); a.position.y = 1.36; press.add(a);
+  const b = new THREE.Mesh(BOX, M(C.pale, 0.4, 0.3)); b.scale.set(0.12, 0.3, 0.12); b.position.y = 1.56; press.add(b);
+  const r = new THREE.Mesh(CYLZ, M(0xb9a9dd, 0.3, 0.8)); r.scale.set(0.06, 0.06, 0.86); r.position.set(0, 1.26, 0); press.add(r);
+  metal.add(1.7, 0.06, 0.06, X_PK0 + 0.95, 1.6, 0, C.steelL);
+}
+
+// ---------------------------------------------------------------- weigh pads, scan arms, indicators
+const lanes = LZ.map((z, k) => {
+  const L = { z, k, held: k === HELD };
+  // weigh plate (dynamic: dips under load)
+  L.plate = new THREE.Mesh(BOX, M(0xcfc4f0, 0.35, 0.7)); L.plate.scale.set(1.26, 0.05, 1.12); L.plate.castShadow = L.plate.receiveShadow = true; scene.add(L.plate);
+  matte.add(1.36, 0.5, 1.2, X_PAD, Y - 0.36, z, C.dark);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) pipes.add(0.07, 0.1, 0.07, X_PAD + sx * 0.55, Y - 0.08, z + sz * 0.48, C.lilac);
+  // scan arm: post, yaw pivot, boom, head
+  const px = X_PAD - 0.05, pz = z - 1.02;
+  metal.add(0.16, 2.0, 0.16, px, 1.0, pz, C.steelL); matte.add(0.36, 0.12, 0.36, px, 0.06, pz, C.dark); pipes.add(0.14, 0.22, 0.14, px, 2.1, pz, C.pale);
+  const piv = new THREE.Group(); piv.position.set(px, 2.12, pz); scene.add(piv);
+  const mk = (geo, mat, sx, sy, sz, x, y, zz) => { const m = new THREE.Mesh(geo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, zz); m.castShadow = true; piv.add(m); return m; };
+  mk(BOX, M(C.pale, 0.45, 0.3), 0.12, 0.12, 1.15, 0, 0, 0.52);
+  mk(BOX, M(0x7a6bbd, 0.4, 0.7), 0.06, 0.06, 0.9, 0, 0.14, 0.45);
+  mk(BOX, M(0x54469a, 0.5, 0.4), 0.2, 0.34, 0.2, 0, -0.2, 1.04);
+  L.head = mk(BOX, M(C.pale, 0.4, 0.3), 0.34, 0.16, 0.46, 0, -0.44, 1.04);
+  L.lens = mk(BOX, new THREE.MeshBasicMaterial({ color: 0xb9a9dd, toneMapped: false }), 0.26, 0.02, 0.38, 0, -0.53, 1.04); L.lens.castShadow = false;
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.72, 4, 1, true).rotateY(Math.PI / 4), new THREE.MeshBasicMaterial({ color: 0xcfc4ff, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+  cone.scale.set(0.45, 1, 0.8); cone.position.set(0, -0.9, 1.04); piv.add(cone); L.cone = cone; L.piv = piv;
+  // scan line that crosses the case lid
+  L.line = new THREE.Mesh(BOX, new THREE.MeshBasicMaterial({ color: 0xf3eeff, transparent: true, opacity: 0, toneMapped: false })); L.line.scale.set(0.035, 0.012, 0.6); scene.add(L.line);
+  // level indicator column
+  const ix = X_PAD + 0.95, iz = z - 1.02;
+  metal.add(0.1, 1.25, 0.1, ix, 0.62, iz, C.steelL); matte.add(0.14, 0.72, 0.36, ix - 0.02, 1.5, iz, C.deep, 0.5);
+  L.bars = [];
+  for (let i = 0; i < 5; i++) {
+    const m = new THREE.Mesh(BOX, new THREE.MeshBasicMaterial({ color: 0x3a2a80, toneMapped: false })); m.scale.set(0.02, 0.085, 0.26);
+    m.position.set(ix - 0.02 - 0.075 * Math.cos(0.5), 1.24 + i * 0.13, iz + 0.075 * Math.sin(0.5)); m.rotation.y = 0.5; scene.add(m); L.bars.push(m);
+  }
+  // photo-eyes
+  for (const x of [X_FAN1 + 0.8, X_GATE - 1.9, X_GATE + 2.6]) for (const s of [-1, 1]) { metal.add(0.05, 0.36, 0.05, x, Y + 0.2, z + s * 0.68, C.steel); glow.add(0.06, 0.05, 0.03, x, Y + 0.34, z + s * 0.655, 0xb9a9dd); }
+  return L;
+});
+
+// ---------------------------------------------------------------- control gate
+{
+  const x = X_GATE, zs = [-6, -3, 0, 3, 6];
+  for (const z of zs) {
+    metal.add(0.34, 3.5, 0.34, x, 1.75, z, 0x6a5ab4); matte.add(0.7, 0.3, 0.7, x, 0.15, z, 0x33237c); matte.add(0.44, 0.5, 0.44, x, 0.55, z, C.pale);
+    metal.add(0.06, 3.2, 0.36, x - 0.19, 1.9, z, C.lilac);
+  }
+  matte.add(0.8, 0.62, 12.9, x, 3.8, 0, 0x4a399a); metal.add(0.9, 0.08, 13.0, x, 4.14, 0, C.lilac); metal.add(0.86, 0.06, 12.96, x, 3.47, 0, 0x8676c8);
+  for (let z = -6.2; z <= 6.21; z += 0.62) matte.add(0.82, 0.5, 0.04, x, 3.8, z, 0x3a2a86);
+  // roof plant and cable tray
+  metal.add(0.3, 0.14, 12.4, x + 0.5, 4.26, 0, C.steel);
+  for (const z of [-4.5, 1.5]) { matte.add(0.6, 0.42, 1.2, x, 4.4, z, 0x54469a); for (let j = 0; j < 4; j++) matte.add(0.62, 0.3, 0.04, x, 4.4, z - 0.4 + j * 0.27, 0x2a1b6c); }
+  // lane signal bars: lit for released lanes, dark for the held lane
+  LZ.forEach((z, k) => {
+    matte.add(0.14, 0.4, 1.7, x - 0.44, 3.8, z, C.deep);
+    if (k !== HELD) { glow.add(0.03, 0.14, 1.36, x - 0.52, 3.8, z, 0xf0eaff); glow.add(0.03, 0.05, 1.36, x - 0.52, 3.66, z, 0xb9a9dd); }
+    else { glow.add(0.03, 0.14, 1.36, x - 0.52, 3.8, z, 0x33237c); for (let j = 0; j < 5; j++) glow.add(0.03, 0.14, 0.08, x - 0.525, 3.8, z - 0.56 + j * 0.28, 0x54469a); }
+    // side scanner panels on the posts
+    matte.add(0.1, 1.4, 0.08, x - 0.7, 1.7, z - 1.3, 0x54469a); glow.add(0.03, 1.1, 0.02, x - 0.72, 1.7, z - 1.25, k !== HELD ? 0x9d93e6 : 0x3a2a80);
+  });
+}
+{
+  for (const z of [-3, 0, 3]) { metal.add(X_GATE - X_FAN1 - 1.6, 0.05, 0.22, (X_GATE + X_FAN1) / 2 + 0.7, 0.2, z, 0x3d2e8a); for (let x = X_FAN1 + 1.8; x < X_GATE; x += 1.6) metal.add(0.05, 0.2, 0.05, x, 0.1, z, 0x3d2e8a);
+    pipes.add(0.03, X_GATE - X_FAN1 - 1.6, 0.03, (X_GATE + X_FAN1) / 2 + 0.7, 0.26, z + 0.05, 0x8676c8, 0, 0, Math.PI / 2); pipes.add(0.022, X_GATE - X_FAN1 - 1.6, 0.022, (X_GATE + X_FAN1) / 2 + 0.7, 0.25, z - 0.05, C.pale, 0, 0, Math.PI / 2);
+    matte.add(0.36, 0.5, 0.26, X_PAD - 1.4, 0.45, z, 0x54469a); glow.add(0.02, 0.05, 0.14, X_PAD - 1.585, 0.56, z, 0xb9a9dd); }
+  for (const z of [-6.9, 6.9]) for (const dx of [-2.2, -1.1, 1.1, 2.2]) { pipes.add(0.11, 0.7, 0.11, X_GATE + dx, 0.35, z, C.pale); pipes.add(0.115, 0.1, 0.115, X_GATE + dx, 0.56, z, 0x3a2494); }
+}
+// barrier arms
+const barriers = LZ.map((z, k) => {
+  const bx = X_GATE - 0.62, bz = z - 1.22;
+  matte.add(0.36, 1.12, 0.36, bx, 0.56, bz, C.pale); matte.add(0.4, 0.1, 0.4, bx, 1.16, bz, 0x54469a); matte.add(0.44, 0.08, 0.44, bx, 0.04, bz, C.dark);
+  glow.add(0.02, 0.2, 0.12, bx - 0.19, 0.86, bz, k !== HELD ? 0xd8cffa : 0x3a2a80);
+  const g = new THREE.Group(); g.position.set(bx - 0.24, 1.06, bz); scene.add(g);
+  const N = 7, len = 2.52;
+  for (let i = 0; i < N; i++) {
+    const m = new THREE.Mesh(BOX, M(i % 2 ? 0x3a2494 : 0xf4f0ff, 0.5, 0.1)); m.scale.set(0.11, 0.17, len / N); m.position.set(0, 0, 0.12 + (i + 0.5) * len / N); m.castShadow = true; g.add(m);
+  }
+  const cw = new THREE.Mesh(BOX, M(0x54469a, 0.5, 0.5)); cw.scale.set(0.1, 0.2, 0.42); cw.position.set(0, 0, -0.16); cw.castShadow = true; g.add(cw);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 14).rotateZ(Math.PI / 2), M(C.lilac, 0.3, 0.8)); g.add(hub);
+  // rest cradle on the far post
+  metal.add(0.07, 0.98, 0.07, bx - 0.24, 0.49, bz + 2.5, C.steelL); metal.add(0.2, 0.05, 0.14, bx - 0.24, 0.975, bz + 2.5, C.lilac);
+  return g;
+});
+
+// ---------------------------------------------------------------- held-lane diverter: pusher + cross transfer to the return line
+const pusher = new THREE.Group(); scene.add(pusher);
+{
+  const x = SLOT[0], z = LZ[HELD];
+  const cr = new Batch(rollers.mat, new THREE.CylinderGeometry(1, 1, 1, 10).rotateZ(Math.PI / 2));
+  for (let zz = z + 0.78; zz < RZ - 0.62; zz += 0.22) cr.add(1.1, 0.06, 0.06, x, Y - 0.066, zz, 0xb1a4e4);
+  cr.build();
+  for (const s of [-1, 1]) metal.add(0.06, 0.17, RZ - z - 1.3, x + s * 0.6, Y - 0.06, (z + RZ) / 2, C.steelL);
+  matte.add(1.1, 0.03, RZ - z - 1.3, x, Y - 0.16, (z + RZ) / 2, C.deep);
+  for (const s of [-1, 1]) metal.add(0.08, Y - 0.15, 0.08, x + s * 0.5, (Y - 0.15) / 2, (z + RZ) / 2, C.steel);
+  // pneumatic pusher on the far side of the lane
+  matte.add(0.5, 0.9, 0.5, x, 0.45, z - 1.25, 0x54469a); metal.add(0.3, 0.26, 0.9, x, 1.06, z - 1.2, C.pale);
+  pusher.position.set(x, Y + 0.24, z - 0.72);
+  const pl = new THREE.Mesh(BOX, M(0x8676c8, 0.4, 0.6)); pl.scale.set(0.8, 0.34, 0.05); pl.castShadow = true; pusher.add(pl);
+  const rod = new THREE.Mesh(BOX, M(0xe4dcf7, 0.25, 0.9)); rod.scale.set(0.06, 0.06, 1.0); rod.position.z = -0.5; pusher.add(rod);
+}
+
+// ---------------------------------------------------------------- loading dock + cargo containers
+function container(x0, y0, z, col, open, dim = 1) {
+  const Lc = 6.06, Wc = 2.44, Hc = 2.59, xm = x0 + Lc / 2; const c = new THREE.Color(col).multiplyScalar(dim).getHex(), cd = new THREE.Color(col).multiplyScalar(dim * 0.72).getHex(), ci = new THREE.Color(col).multiplyScalar(0.3).getHex();
+  matte.add(Lc, 0.18, Wc, xm, y0 + 0.09, z, open ? 0x3a2f6c : cd);                              // floor
+  matte.add(Lc, 0.06, Wc, xm, y0 + Hc - 0.03, z, c);
+  for (const s of [-1, 1]) matte.add(Lc, Hc - 0.2, 0.05, xm, y0 + Hc / 2 + 0.05, z + s * (Wc / 2 - 0.03), c);
+  matte.add(0.05, Hc - 0.2, Wc - 0.1, x0 + Lc - 0.03, y0 + Hc / 2 + 0.05, z, cd);
+  if (open) {  // dark inner lining so the interior reads as depth
+    for (const s of [-1, 1]) matte.add(Lc - 0.1, Hc - 0.3, 0.02, xm, y0 + Hc / 2 + 0.05, z + s * (Wc / 2 - 0.07), ci);
+    matte.add(Lc - 0.1, 0.02, Wc - 0.14, xm, y0 + Hc - 0.08, z, ci); matte.add(0.02, Hc - 0.3, Wc - 0.14, x0 + Lc - 0.07, y0 + Hc / 2 + 0.05, z, ci);
+  } else matte.add(0.05, Hc - 0.2, Wc - 0.1, x0 + 0.03, y0 + Hc / 2 + 0.05, z, cd);
+  // corrugation ribs (sides + roof), frame rails, corner castings
+  for (let x = x0 + 0.22; x < x0 + Lc - 0.1; x += 0.29) {
+    for (const s of [-1, 1]) matte.add(0.13, Hc - 0.36, 0.045, x, y0 + Hc / 2 + 0.03, z + s * (Wc / 2 + 0.005), cd);
+    matte.add(0.13, 0.035, Wc - 0.24, x, y0 + Hc + 0.005, z, cd);
+  }
+  for (const s of [-1, 1]) { matte.add(Lc, 0.14, 0.1, xm, y0 + 0.1, z + s * (Wc / 2), cd); matte.add(Lc, 0.12, 0.1, xm, y0 + Hc - 0.06, z + s * (Wc / 2), c);
+    for (const xx of [x0 + 0.05, x0 + Lc - 0.05]) { matte.add(0.12, Hc, 0.12, xx, y0 + Hc / 2, z + s * (Wc / 2 - 0.02), c); metal.add(0.17, 0.12, 0.17, xx, y0 + Hc - 0.05, z + s * (Wc / 2 - 0.02), C.steelL); metal.add(0.17, 0.12, 0.17, xx, y0 + 0.06, z + s * (Wc / 2 - 0.02), C.steelL); } }
+  matte.add(0.1, 0.12, Wc, x0 + 0.05, y0 + Hc - 0.06, z, c);
+  if (open) {
+    // door leaves swung open, parallel to the lanes, with lock rods
+    for (const s of [-1, 1]) {
+      const a = s * 0.12, dz = z + s * (Wc / 2 + 0.02), dl = 1.2;
+      const cx = x0 - Math.cos(a) * dl / 2, cz = dz + Math.sin(a) * dl / 2;
+      matte.add(dl, Hc - 0.24, 0.05, cx, y0 + Hc / 2, cz, c, a);
+      for (const f of [0.3, 0.7]) metal.add(0.035, Hc - 0.3, 0.035, x0 - Math.cos(a) * dl * f, y0 + Hc / 2, dz + Math.sin(a) * dl * f - s * 0.045, C.lilac);
+      for (const hh of [0.5, 1.3, 2.1]) matte.add(dl - 0.1, 0.07, 0.07, cx, y0 + hh, cz, cd, a);
+    }
+    glow.add(Lc - 1.4, 0.02, 0.07, xm, y0 + Hc - 0.1, z, 0x6a5cc0);                              // dim interior strip
+  } else {
+    for (const zz of [-0.6, -0.2, 0.2, 0.6]) metal.add(0.03, Hc - 0.3, 0.035, x0 - 0.01, y0 + Hc / 2, z + zz, C.steelL);
+    matte.add(0.02, Hc - 0.3, 0.03, x0 - 0.005, y0 + Hc / 2, z, C.deep);
+  }
+}
+{
+  const dx0 = X_DOCK, dx1 = 34, dh = 0.62;
+  matte.add(dx1 - dx0, dh, 14.4, (dx0 + dx1) / 2, dh / 2, 0, 0x33237c);
+  matte.add(0.1, dh, 14.44, dx0 - 0.03, dh / 2, 0, 0x2a1b6c); flat.add(0.3, 0.012, 14.4, dx0 + 0.2, dh + 0.007, 0, 0x8676c8);
+  matte.add(dx1 - dx0, 0.1, 0.12, (dx0 + dx1) / 2, dh - 0.05, 7.22, 0x8676c8);
+  for (let z = -6.6; z < 7; z += 1.1) matte.add(0.16, 0.42, 0.5, dx0 - 0.1, 0.34, z, C.deep);   // dock bumpers
+  const cols = [C.indigo, C.violet, C.blue, 0x6b58bd];
+  LZ.forEach((z, k) => container(X_CON + 0.5, dh, z, cols[k], true));
+  // second row waiting behind on the dock
+  LZ.forEach((z, k) => container(X_CON + 7.4, dh, z, cols[(k + 2) % 4], false, 0.85));
+  // dock lamps
+  for (const z of [-7]) { metal.add(0.14, 5.2, 0.14, dx0 + 0.6, dh + 2.6, z, C.steel); metal.add(1.0, 0.08, 0.3, dx0 + 0.3, dh + 5.2, z, C.steelL); glow.add(0.6, 0.03, 0.2, dx0 + 0.1, dh + 5.15, z, 0xf0eaff); }
+}
+
+// ---------------------------------------------------------------- background: container yard, foreground: rail
+{
+  const cols = [0x35247c, 0x432a8c, 0x2c2a78, 0x4a3290, 0x3a2274];
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 11; i++) {
+    const x = -9.5 + i * 6.5 + r * 1.2, z = -10.2 - r * 3.4, hgt = 1 + Math.floor(rnd() * 2.6) + r;
+    for (let h = 0; h < hgt; h++) container(x + (rnd() - 0.5) * 0.12, h * 2.59, z, cols[Math.floor(rnd() * cols.length)], false, 0.42 - r * 0.08);
+  }
+  // yard light masts
+  for (const x of [-6, 13, 32]) { metal.add(0.2, 11, 0.2, x, 5.5, -8.2, 0x3a2a86); metal.add(0.3, 0.12, 2.2, x, 11, -7.4, 0x4a399a); }
+  // foreground safety rail + service duct
+  for (let x = -40; x <= 44; x += 2.0) { metal.add(0.07, 1.05, 0.07, x, 0.52, 10.9, 0x3d2e8a); matte.add(0.18, 0.04, 0.18, x, 0.02, 10.9, C.deep); }
+  metal.add(86, 0.06, 0.06, 2, 1.05, 10.9, 0x54469a); metal.add(86, 0.045, 0.045, 2, 0.6, 10.9, 0x3d2e8a);
+  matte.add(86, 0.26, 0.5, 2, 0.13, 12.2, 0x2a1b6c);
+  for (let x = -40; x <= 44; x += 3.4) matte.add(0.12, 0.3, 0.56, x, 0.15, 12.2, 0x3d2e8a);
+}
+
+// ---------------------------------------------------------------- build static batches
+[matte, metal, flat, rollers, pipes, glow, glass].forEach(b => b.build());
+
+// ---------------------------------------------------------------- dynamic prototypes
+const goldHi = new THREE.MeshStandardMaterial({ color: 0xf3e2a0, roughness: 0.25, metalness: 0.9, emissive: 0xe6c56a, emissiveIntensity: 0.5 });
+const mTrayBase = M(0x9a8bd2, 0.45, 0.5), mWell = M(0x150a36, 0.8, 0.1), mSub = M(0x3a3190, 0.5, 0.2), mFrame = M(0xe4dcf7, 0.35, 0.3);
+const lidMat = new THREE.MeshStandardMaterial({ color: 0xe8e2ff, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.13, depthWrite: false });
+const trays = new Proto(34);
+trays.part(mTrayBase, 0.96, 0.05, 0.8, 0, 0.025, 0).part(mWell, 0.88, 0.05, 0.72, 0, 0.065, 0);
+for (const cx of [-0.28, 0, 0.28]) for (const cz of [-0.17, 0.17]) {
+  trays.part(mSub, 0.235, 0.02, 0.27, cx, 0.1, cz, BOX, false);
+  trays.part(goldMat, 0.175, 0.03, 0.2, cx, 0.123, cz, BOX, false);
+  trays.part(goldHi, 0.09, 0.008, 0.1, cx, 0.141, cz, BOX, false);
+}
+for (const s of [-1, 1]) { trays.part(mFrame, 0.96, 0.1, 0.03, 0, 0.1, s * 0.385); trays.part(mFrame, 0.03, 0.1, 0.8, s * 0.465, 0.1, 0); }
+trays.part(lidMat, 0.9, 0.012, 0.74, 0, 0.152, 0, BOX, false);
+
+const mCase = M(0xe9e2fa, 0.55, 0.05), mCaseLid = M(0xf7f3ff, 0.5, 0.05), mSeam = M(0x2a1a6a, 0.6, 0.1), mCorner = M(0x4b3aa0, 0.5, 0.3), mLatch = M(0x8676c8, 0.35, 0.7);
+const cases = new Proto(90);
+cases.part(mCase, 0.74, 0.34, 0.56, 0, 0.17, 0).part(mSeam, 0.745, 0.03, 0.565, 0, 0.355, 0, BOX, false).part(mCaseLid, 0.76, 0.16, 0.58, 0, 0.45, 0);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) cases.part(mCorner, 0.07, 0.535, 0.07, sx * 0.355, 0.2675, sz * 0.265, BOX, false);
+for (const sx of [-0.2, 0.2]) cases.part(mLatch, 0.09, 0.13, 0.03, sx, 0.36, 0.295, BOX, false);
+cases.part(mCorner, 0.05, 0.035, 0.3, -0.24, 0.548, 0, BOX, false);                        // handle
+cases.part(mSeam, 0.36, 0.012, 0.38, 0.13, 0.532, 0, BOX, false);                             // window recess
+cases.part(goldMat, 0.25, 0.014, 0.27, 0.13, 0.538, 0, BOX, false);                         // the chip inside
+cases.part(goldHi, 0.13, 0.006, 0.14, 0.13, 0.547, 0, BOX, false);
+cases.part(lidMat, 0.36, 0.008, 0.38, 0.13, 0.55, 0, BOX, false);
+
+// ---------------------------------------------------------------- motion
+function prof(segs, s) {          // segs: [type, duration, a, b]; returns value at time s
+  let v = segs[0][2];
+  for (const [ty, d, a, b] of segs) {
+    if (s <= 0) return v; const u = clamp(s / d);
+    if (ty === 'hold') { /* keep v */ } else if (ty === 'lin') v = lerp(a, b, u); else if (ty === 'out') v = lerp(a, b, 1 - (1 - u) * (1 - u));
+    else if (ty === 'in') v = lerp(a, b, u * u); else v = lerp(a, b, u * u * (3 - 2 * u));
+    if (s < d) return v; s -= d;
+  }
+  return v;
+}
+const V_MAIN = 1.2, X_SPAWN = X_PK1 - 0.5;
+const T_MAIN = (X_FAN0 - X_SPAWN) / V_MAIN, T_FAN = (X_FAN1 - X_FAN0) / V_MAIN, T_PRE = T_MAIN + T_FAN;
+const xOpen = [['lin', 1.9, X_FAN1, 7.4], ['out', 1.2, 7.4, 8.0], ['hold', 1.6], ['in', 1.2, 8.0, 8.6], ['lin', 17.2, 8.6, 25.8]];
+const xHeld = [['lin', 1.9, X_FAN1, 7.4], ['out', 1.2, 7.4, 8.0], ['hold', 1.6], ['ss', 1.4, 8.0, SLOT[3]], ['hold', 2.7], ['ss', 1.2, SLOT[3], SLOT[2]], ['hold', 2.8],
+  ['ss', 1.2, SLOT[2], SLOT[1]], ['hold', 2.8], ['ss', 1.2, SLOT[1], SLOT[0]], ['hold', 1.0 + 1.9], ['in', 1.2, SLOT[0], SLOT[0] - 0.6], ['lin', 50, SLOT[0] - 0.6, SLOT[0] - 50.6]];
+const S_PUSH = 19.0;
+const zHeld = [['hold', S_PUSH, LZ[HELD], LZ[HELD]], ['ss', 1.9, LZ[HELD], RZ]];
+const LANE_OF = [1, 3, 0, 2];
+const MAXAGE = T_PRE + 72;
+
+function update(t) {
+  // camera: slow slide along the line, there and back in one loop
+  const sl = 0.5 - 0.5 * Math.cos(TAU * t / 12);
+  const cx = lerp(1.0, 9.0, sl), cz = 0.6, d = lerp(1.0, 0.95, sl);
+  camera.position.set(cx - 8.5 * d, 1.0 + 23.0 * d, cz + 31.0 * d); camera.lookAt(cx, 1.0, cz);
+
+  // belts
+  beltMap.offset.x = -((t * V_MAIN / 0.6) % 1);
+  beltMap.needsUpdate = false;
+
+  // trays on the fab line
+  const fr = t - Math.floor(t);
+  trays.begin();
+  for (let j = 0; j < 30; j++) trays.put(-3.25 - 1.2 * (j + 1 - fr), Y, 0, 0);
+  trays.end();
+  press.position.set(X_PK0 + 1.0 + 0.12 * Math.sin(TAU * t), 0.02 * Math.sin(TAU * t * 2), 0);
+
+  // cases
+  for (const L of lanes) { L.open = 0; L.scan = -1; L.onPad = 0; }
+  let push = 0;
+  cases.begin();
+  const n1 = Math.floor(t);
+  for (let n = n1; n > n1 - MAXAGE - 1; n--) {
+    const age = t - n; if (age < 0 || age > MAXAGE) continue;
+    const k = LANE_OF[((n % 4) + 4) % 4], L = lanes[k];
+    let x, z = 0, yaw = 0, y = Y;
+    if (age < T_MAIN) { x = X_SPAWN + V_MAIN * age; }
+    else if (age < T_PRE) {
+      const u = (age - T_MAIN) / T_FAN; x = lerp(X_FAN0, X_FAN1, u); z = fanZ(k, u);
+      yaw = -Math.atan2(LZ[k] * 6 * u * (1 - u), X_FAN1 - X_FAN0);
+    } else {
+      const s = age - T_PRE; z = LZ[k];
+      if (s > 2.2 && s < 5.6) { L.scan = s; }
+      L.onPad = Math.max(L.onPad, sst(2.5, 3.1, s) * (1 - sst(4.7, 5.3, s)));
+      if (!L.held) {
+        x = prof(xOpen, s); if (x > 25.6) continue;
+        L.open = Math.max(L.open, sst(11.7, 12.9, x) * (1 - sst(14.95, 15.75, x)));
+      } else {
+        x = prof(xHeld, s); z = prof(zHeld, s); if (x < -36) continue;
+        push = Math.max(push, sst(S_PUSH - 0.05, S_PUSH + 0.75, s) * (1 - sst(S_PUSH + 0.9, S_PUSH + 2.1, s)));
+      }
+      y = Y - 0.022 * sst(2.6, 3.2, s) * (1 - sst(4.7, 5.0, s)) * (Math.abs(x - X_PAD) < 0.7 ? 1 : 0);
+    }
+    cases.put(x, y, z, yaw);
+  }
+  cases.end();
+
+  // lane machinery
+  lanes.forEach((L, k) => {
+    const s = L.scan, act = s < 0 ? 0 : sst(2.3, 3.1, s) * (1 - sst(4.6, 5.5, s));
+    const sw = s < 0 ? 0 : clamp((s - 3.05) / 1.55);                       // sweep progress during the hold
+    const swe = sw * sw * (3 - 2 * sw);
+    L.piv.rotation.y = lerp(1.25, lerp(0.42, -0.42, swe), act);            // parked alongside -> sweeping over the pad
+    const on = s < 0 ? 0 : sst(3.0, 3.25, s) * (1 - sst(4.45, 4.7, s));
+    L.cone.material.opacity = 0.11 * on; L.cone.visible = on > 0.01;
+    L.lens.material.color.setHex(0x54469a).lerp(_c.set(0xf3eeff), on);
+    // scan line under the head
+    const ang = L.piv.rotation.y, hx = L.piv.position.x + Math.sin(ang) * 1.04;
+    L.line.position.set(clamp(hx, X_PAD - 0.36, X_PAD + 0.36), Y + 0.535, L.z); L.line.material.opacity = 0.75 * on; L.line.visible = on > 0.01;
+    L.plate.position.set(X_PAD, Y - 0.025 - 0.022 * L.onPad, L.z);
+    const lvl = s < 0 ? 0 : clamp((s - 3.0) / 1.3) * 5 * (1 - sst(5.0, 5.5, s));
+    L.bars.forEach((b, i) => b.material.color.setHex(0x33237c).lerp(_c.set(i === 4 ? 0xf3eeff : 0xb9a9dd), clamp(lvl - i)));
+    barriers[k].rotation.x = -1.42 * L.open;
+  });
+  pusher.position.z = LZ[HELD] - 0.72 + 0.62 * push;
+}
+
+window.draw = (t, T) => { update(((t % T) + T) % T); renderer.render(scene, camera); };
+window.draw(0, 12);
+</script></body></html>

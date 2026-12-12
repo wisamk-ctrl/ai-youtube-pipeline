@@ -1,0 +1,564 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1E0A47;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// ---------------------------------------------------------------- constants
+const DPR = window.devicePixelRatio || 1, W = Math.round(1920 * DPR), H = Math.round(1080 * DPR), TS = DPR > 1.4 ? 2 : 1;
+const BAY = 0.6, NB = 4, CH = BAY * NB;      // one chunk = 4 rack bays; the world repeats every chunk
+const RH = 2.1, AX = 0.9;                    // rack height, aisle half-width
+const NCH = 21;                              // chunks drawn ahead
+const VFOV = 46 * Math.PI / 180, PITCH = 2.6 * Math.PI / 180, CAMY = 1.34;
+const FOC = 1 / Math.tan(VFOV / 2);
+
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); return { c, x, w, h }; }
+function rr(x, a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, r); }
+
+// ---------------------------------------------------------------- textures: rack doors (colour + solid mask)
+const TW = 640 * TS, TH = 2048 * TS;
+function paintDoor(variant) {
+  const C = mk(TW, TH), M = mk(TW, TH), g = C.x, k = M.x, R = rng(11 + variant * 7);
+  g.scale(TW / 600, TH / 2100); k.scale(TW / 600, TH / 2100);
+  let lg = g.createLinearGradient(0, 0, 600, 0);
+  lg.addColorStop(0, '#2a1c58'); lg.addColorStop(0.08, '#1d1242'); lg.addColorStop(0.5, '#231649'); lg.addColorStop(0.93, '#1c1140'); lg.addColorStop(1, '#30226a');
+  g.fillStyle = lg; g.fillRect(0, 0, 600, 2100);
+  // brushed metal streaks
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${R() < .5 ? '185,169,221' : '8,3,24'},${0.015 + R() * 0.03})`; g.fillRect(R() * 600, 0, 0.6 + R() * 1.6, 2100); }
+  k.fillStyle = '#fff'; k.fillRect(0, 0, 600, 2100);
+  const zones = variant === 0 ? [[38, 122, 478, 1856]] : [[34, 122, 228, 1856], [338, 122, 228, 1856]];
+  const ribs = variant === 0 ? [742, 1372] : [590, 1052, 1514];
+  for (const [zx, zy, zw, zh] of zones) {
+    const ys = [zy, ...ribs.flatMap(r => [r - 11, r + 11]), zy + zh];
+    for (let i = 0; i < ys.length; i += 2) {
+      const y0 = ys[i], y1 = ys[i + 1];
+      // recess shadow + sheet
+      g.fillStyle = '#0b0520'; rr(g, zx - 3, y0 - 3, zw + 6, y1 - y0 + 6, 8); g.fill();
+      let sg = g.createLinearGradient(zx, 0, zx + zw, 0); sg.addColorStop(0, '#2d2060'); sg.addColorStop(0.5, '#35276c'); sg.addColorStop(1, '#2a1d59');
+      g.fillStyle = sg; rr(g, zx, y0, zw, y1 - y0, 6); g.fill();
+      let sh = g.createLinearGradient(0, y0, 0, y0 + 26); sh.addColorStop(0, 'rgba(4,1,14,0.75)'); sh.addColorStop(1, 'rgba(4,1,14,0)');
+      g.fillStyle = sh; g.fillRect(zx, y0, zw, 26);
+      g.strokeStyle = 'rgba(190,176,232,0.55)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(zx + 4, y1 + 3.2); g.lineTo(zx + zw - 4, y1 + 3.2); g.stroke();
+      g.strokeStyle = 'rgba(190,176,232,0.22)'; g.beginPath(); g.moveTo(zx + zw + 3.2, y0 + 4); g.lineTo(zx + zw + 3.2, y1 - 4); g.stroke();
+      k.fillStyle = '#000'; rr(k, zx, y0, zw, y1 - y0, 6); k.fill();
+    }
+    // rib highlight
+    for (const r of ribs) { let rg = g.createLinearGradient(0, r - 11, 0, r + 11); rg.addColorStop(0, '#3d2e7c'); rg.addColorStop(0.35, '#2a1c58'); rg.addColorStop(1, '#150b33'); g.fillStyle = rg; g.fillRect(zx, r - 8, zw, 16); }
+  }
+  // header: status-light slot, vent slots
+  g.fillStyle = '#080318'; rr(g, 56, 38, 250, 12, 3); g.fill();
+  g.strokeStyle = 'rgba(185,169,221,0.35)'; g.lineWidth = 1; rr(g, 56, 38, 250, 12, 3); g.stroke();
+  for (let i = 0; i < 14; i++) { g.fillStyle = '#090419'; rr(g, 352 + i * 14, 30, 7, 30, 3); g.fill(); g.fillStyle = 'rgba(185,169,221,0.3)'; g.fillRect(352 + i * 14 + 7.3, 33, 0.9, 24); }
+  g.fillStyle = 'rgba(6,2,18,0.8)'; g.fillRect(0, 86, 600, 2.2); g.fillStyle = 'rgba(185,169,221,0.28)'; g.fillRect(0, 88.4, 600, 1.2);
+  // kick plate
+  let kg = g.createLinearGradient(0, 1994, 0, 2100); kg.addColorStop(0, '#07031a'); kg.addColorStop(0.06, '#2b1d5c'); kg.addColorStop(0.2, '#1a0f3c'); kg.addColorStop(1, '#0c0522');
+  g.fillStyle = kg; g.fillRect(0, 1994, 600, 106);
+  for (let i = 0; i < 22; i++) { g.fillStyle = '#060214'; rr(g, 70 + i * 21, 2030, 12, 5, 2); g.fill(); rr(g, 70 + i * 21, 2044, 12, 5, 2); g.fill(); }
+  g.fillStyle = '#05020f'; g.fillRect(20, 2082, 70, 18); g.fillRect(510, 2082, 70, 18);
+  // handles
+  function handle(hx, hy, hw, hh) {
+    g.fillStyle = 'rgba(3,1,10,0.55)'; rr(g, hx + 2, hy + 3, hw, hh, 7); g.fill();
+    let hg = g.createLinearGradient(hx, 0, hx + hw, 0); hg.addColorStop(0, '#5a4b97'); hg.addColorStop(0.45, '#33256a'); hg.addColorStop(1, '#171038');
+    g.fillStyle = hg; rr(g, hx, hy, hw, hh, 7); g.fill();
+    g.strokeStyle = 'rgba(228,220,247,0.5)'; g.lineWidth = 1; rr(g, hx + .5, hy + .5, hw - 1, hh - 1, 7); g.stroke();
+    // lever
+    const lx = hx + hw * 0.24, lw = hw * 0.52, ly = hy + 12, lh = hh * 0.62;
+    g.fillStyle = 'rgba(3,1,10,0.7)'; rr(g, lx + 2.5, ly + 3, lw, lh, 5); g.fill();
+    let l2 = g.createLinearGradient(lx, 0, lx + lw, 0); l2.addColorStop(0, '#cfc3ee'); l2.addColorStop(0.3, '#8f80c8'); l2.addColorStop(1, '#4a3b88');
+    g.fillStyle = l2; rr(g, lx, ly, lw, lh, 5); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(lx + 1.6, ly + 6, 1.3, lh - 12);
+    // lock
+    g.fillStyle = '#0a0520'; g.beginPath(); g.arc(hx + hw / 2, hy + hh - 26, 7.5, 0, 7); g.fill();
+    g.strokeStyle = '#a495d6'; g.lineWidth = 1.6; g.beginPath(); g.arc(hx + hw / 2, hy + hh - 26, 7.5, 0, 7); g.stroke();
+    g.fillStyle = '#6f61ad'; g.fillRect(hx + hw / 2 - 0.9, hy + hh - 31, 1.8, 10);
+  }
+  if (variant === 0) handle(531, 948, 36, 204); else { handle(268, 962, 27, 176); handle(305, 962, 27, 176); g.fillStyle = '#05020f'; g.fillRect(299, 90, 2.4, 1904); g.fillStyle = 'rgba(185,169,221,0.3)'; g.fillRect(301.6, 90, 1, 1904); }
+  // hinges
+  const hingeX = variant === 0 ? [5] : [5, 581];
+  for (const hx of hingeX) for (const hy of [230, 1020, 1810]) { let hg = g.createLinearGradient(hx, 0, hx + 14, 0); hg.addColorStop(0, '#6c5eaa'); hg.addColorStop(1, '#241752'); g.fillStyle = hg; rr(g, hx, hy, 14, 78, 5); g.fill(); g.fillStyle = 'rgba(5,2,14,.7)'; g.fillRect(hx, hy + 25, 14, 1.4); g.fillRect(hx, hy + 52, 14, 1.4); }
+  // screws
+  for (const [sx, sy] of [[18, 16], [582, 16], [18, 2012], [582, 2012], [18, 104], [582, 104], [300, 16]]) { g.fillStyle = '#0a0520'; g.beginPath(); g.arc(sx, sy, 4.2, 0, 7); g.fill(); g.fillStyle = '#8576bd'; g.beginPath(); g.arc(sx - .7, sy - .8, 2.5, 0, 7); g.fill(); }
+  // rack edge: gap to neighbour + bevels
+  g.fillStyle = '#04010c'; g.fillRect(0, 0, 2.2, 2100); g.fillRect(597.8, 0, 2.2, 2100);
+  g.fillStyle = 'rgba(200,188,240,0.42)'; g.fillRect(2.2, 0, 1.5, 2100); g.fillStyle = 'rgba(200,188,240,0.2)'; g.fillRect(595.6, 0, 1.4, 2100);
+  g.fillStyle = 'rgba(200,188,240,0.4)'; g.fillRect(0, 0, 600, 1.8);
+  const cd = g.getImageData(0, 0, TW, TH).data, md = k.getImageData(0, 0, TW, TH).data;
+  for (let i = 0; i < cd.length; i += 4) cd[i + 3] = md[i];
+  return new Uint8Array(cd.buffer);
+}
+
+// ---------------------------------------------------------------- textures: what sits behind the door (servers) + LED lists
+const CABLE = ['#B9A9DD', '#3B82F6', '#E4DCF7', '#1D4ED8', '#22D3EE', '#D946EF', '#4a3a94', '#F59E0B'];
+function paintBack(variant) {
+  const C = mk(TW, TH), g = C.x, R = rng(101 + variant * 13), leds = [];
+  g.scale(TW / 600, TH / 2100);
+  g.fillStyle = '#080318'; g.fillRect(0, 0, 600, 2100);
+  let ig = g.createLinearGradient(0, 0, 0, 2100); ig.addColorStop(0, 'rgba(60,44,120,0.35)'); ig.addColorStop(1, 'rgba(10,4,30,0)'); g.fillStyle = ig; g.fillRect(0, 0, 600, 2100);
+  // mounting rails with square holes
+  for (const rx of [34, 544]) {
+    let rg = g.createLinearGradient(rx, 0, rx + 22, 0); rg.addColorStop(0, '#5d4f9c'); rg.addColorStop(1, '#30235f'); g.fillStyle = rg; g.fillRect(rx, 60, 22, 1960);
+    g.fillStyle = '#070214'; for (let y = 70; y < 2010; y += 14.8) g.fillRect(rx + 7, y, 8, 8);
+  }
+  const X0 = 60, X1 = 540, U = 44.45; let y = 118, u = 0;
+  const led = (x, yy, kind, size) => leds.push([x, yy, kind, size || 5, R(), R(), R()]);
+  function bezel(h, tone) {
+    const hh = h * U - 2.4;
+    let bg = g.createLinearGradient(0, y, 0, y + hh); bg.addColorStop(0, tone[0]); bg.addColorStop(0.12, tone[1]); bg.addColorStop(1, tone[2]);
+    g.fillStyle = bg; rr(g, X0, y, X1 - X0, hh, 2.5); g.fill();
+    g.fillStyle = 'rgba(228,220,247,0.42)'; g.fillRect(X0 + 2, y + 0.4, X1 - X0 - 4, 1.1);
+    // ears + screws
+    for (const ex of [X0 - 22, X1 + 2]) { g.fillStyle = '#4b3d88'; g.fillRect(ex, y, 20, hh); g.fillStyle = '#0b0522'; g.beginPath(); g.arc(ex + 10, y + 9, 3.6, 0, 7); g.fill(); g.beginPath(); g.arc(ex + 10, y + hh - 9, 3.6, 0, 7); g.fill(); g.fillStyle = '#a99bdc'; g.beginPath(); g.arc(ex + 9.4, y + 8.4, 2, 0, 7); g.fill(); g.beginPath(); g.arc(ex + 9.4, y + hh - 9.6, 2, 0, 7); g.fill(); }
+    return hh;
+  }
+  function honey(x0, y0, w, h, p) { g.fillStyle = '#0a0420'; let row = 0; for (let yy = y0 + p / 2; yy < y0 + h - p / 3; yy += p * 0.866, row++) for (let xx = x0 + p / 2 + (row % 2) * p / 2; xx < x0 + w - p / 3; xx += p) { g.beginPath(); g.arc(xx, yy, p * 0.36, 0, 7); g.fill(); } }
+  function carrier(x, yy, w, h, withLed) {
+    g.fillStyle = '#120a2e'; rr(g, x, yy, w, h, 2); g.fill();
+    g.strokeStyle = 'rgba(185,169,221,0.75)'; g.lineWidth = 0.9; rr(g, x + .5, yy + .5, w - 1, h - 1, 2); g.stroke();
+    honey(x + 12, yy + 3, w - 34, h - 6, 5.2);
+    g.fillStyle = '#7b6cc0'; g.fillRect(x + 3, yy + 3, 6, h - 6);
+    if (withLed) led(x + w - 9, yy + h / 2, 1, 4.2);
+  }
+  const T1 = ['#6a5cab', '#463886', '#33266a'], T2 = ['#5a4c9c', '#3a2c78', '#2a1e5c'], T3 = ['#4a3c88', '#2c2060', '#1f1548'];
+  const units = {
+    s1() { const hh = bezel(1, T1); led(X0 + 12, y + hh / 2 - 7, 0, 4); led(X0 + 12, y + hh / 2 + 7, 1, 4); g.fillStyle = '#150c34'; rr(g, X0 + 24, y + 5, 150, hh - 10, 2); g.fill(); honey(X0 + 26, y + 6, 146, hh - 12, 6.5); for (let i = 0; i < 4; i++) carrier(X0 + 184 + i * 72, y + 6, 68, hh - 12, true); return 1; },
+    s2() { const hh = bezel(2, T2); led(X0 + 10, y + 14, 0, 4); led(X0 + 10, y + 28, 1, 4); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) carrier(X0 + 22 + c * 113, y + 5 + r * ((hh - 8) / 3), 109, (hh - 8) / 3 - 2.5, true); return 2; },
+    g4() {
+      const hh = bezel(4, T3);
+      for (let i = 0; i < 8; i++) carrier(X0 + 26 + i * 53.5, y + 6, 50, 30, true);
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
+        const cx = X0 + 62 + c * 71.5, cy = y + 78 + r * 62;
+        g.fillStyle = '#0c0524'; rr(g, cx - 32, cy - 29, 64, 58, 5); g.fill();
+        g.strokeStyle = 'rgba(185,169,221,0.5)'; g.lineWidth = 0.9; rr(g, cx - 32, cy - 29, 64, 58, 5); g.stroke();
+        g.strokeStyle = '#6858b0'; g.lineWidth = 1.6; g.beginPath(); g.arc(cx, cy, 25, 0, 7); g.stroke();
+        g.strokeStyle = 'rgba(140,125,205,0.75)'; g.lineWidth = 2.2; for (let b = 0; b < 7; b++) { const a = b / 7 * 6.283 + c + r; g.beginPath(); g.arc(cx + Math.cos(a) * 6, cy + Math.sin(a) * 6, 17, a - 0.2, a + 0.75); g.stroke(); }
+        g.fillStyle = '#8d7fd0'; g.beginPath(); g.arc(cx, cy, 6.5, 0, 7); g.fill(); g.fillStyle = '#1a0f3c'; g.beginPath(); g.arc(cx, cy, 3, 0, 7); g.fill();
+      }
+      for (let i = 0; i < 5; i++) led(X0 + 12, y + 56 + i * 20, i === 0 ? 0 : 1, 4.2);
+      for (let i = 0; i < 4; i++) led(X1 - 12, y + 66 + i * 26, 1, 4.2);
+      // pull handles
+      g.strokeStyle = '#b3a5e4'; g.lineWidth = 3; g.lineCap = 'round'; for (const hx of [X0 + 14, X1 - 14]) { g.beginPath(); g.moveTo(hx, y + hh - 34); g.lineTo(hx, y + hh - 9); g.stroke(); }
+      return 4;
+    },
+    sw() { const hh = bezel(1, ['#33276a', '#1e1446', '#150d35']); for (let i = 0; i < 24; i++) { const px = X0 + 26 + i * 18 + Math.floor(i / 6) * 7; g.fillStyle = '#04010c'; g.fillRect(px, y + 7, 13, 11); g.fillRect(px, y + 22, 13, 11); g.strokeStyle = 'rgba(160,146,220,0.8)'; g.lineWidth = 0.7; g.strokeRect(px, y + 7, 13, 11); g.strokeRect(px, y + 22, 13, 11); led(px + 6.5, y + 20, 1, 3.2); } led(X1 - 12, y + hh / 2, 0, 4); return 1; },
+    pp() {
+      const hh = bezel(1, ['#4d3f8c', '#2d2162', '#221750']); const ports = [];
+      for (let i = 0; i < 24; i++) { const px = X0 + 30 + i * 18 + Math.floor(i / 6) * 6; g.fillStyle = '#04010c'; g.fillRect(px, y + 14, 12, 12); g.strokeStyle = 'rgba(185,169,221,0.75)'; g.lineWidth = 0.7; g.strokeRect(px, y + 14, 12, 12); ports.push(px + 6); }
+      // patch cables sweep to the side bundle
+      g.lineCap = 'round';
+      for (const px of ports) { if (R() < 0.2) continue; g.strokeStyle = CABLE[Math.floor(R() * CABLE.length)]; g.globalAlpha = 0.9; g.lineWidth = 3.1; const sag = 26 + R() * 46; g.beginPath(); g.moveTo(px, y + 22); g.bezierCurveTo(px, y + 22 + sag, X1 - 60, y + 30 + sag * 1.1, X1 - 20 - R() * 16, y + 62 + sag); g.stroke(); g.globalAlpha = 1; g.fillStyle = '#e9e2fa'; g.fillRect(px - 3, y + 16, 6, 8); }
+      return 1;
+    },
+    bl() { const hh = bezel(1, ['#3b2e76', '#231850', '#1a113f']); for (let i = 0; i < 30; i++) { g.fillStyle = '#0a0420'; rr(g, X0 + 40 + i * 13.4, y + 12, 6, hh - 24, 2.5); g.fill(); } return 1; },
+  };
+  const plans = [
+    ['sw', 'pp', 'bl', 'g4', 'g4', 'g4', 'g4', 'bl', 'sw', 'pp', 'g4', 'g4', 'g4', 'g4', 'bl', 's2', 's2', 's1'],
+    ['pp', 'sw', 's2', 's2', 's2', 's2', 's1', 's1', 'bl', 'g4', 'g4', 's2', 's2', 's2', 'sw', 'pp', 's1', 's1', 's1', 's1', 's2', 's2', 's2', 'bl', 's1', 's1', 'bl'],
+    ['sw', 'sw', 'pp', 'g4', 'g4', 's1', 's1', 's1', 's1', 'bl', 'g4', 'g4', 'g4', 's2', 's2', 'pp', 'sw', 's1', 's1', 's2', 's2', 's1', 'bl', 's1'],
+  ];
+  for (const name of plans[variant]) { const h = units[name](); y += h * U; u += h; if (u >= 42) break; }
+  // vertical cable bundle with ties on the right
+  g.lineCap = 'butt';
+  for (let i = 0; i < 9; i++) { const bx = X1 - 34 + i * 3.6; g.strokeStyle = CABLE[(i * 3 + variant) % 7]; g.globalAlpha = 0.92; g.lineWidth = 3.3; g.beginPath(); g.moveTo(bx, 100); for (let yy = 100; yy <= 2000; yy += 60) g.lineTo(bx + Math.sin(yy * 0.011 + i) * 2.2, yy); g.stroke(); }
+  g.globalAlpha = 1;
+  for (let yy = 190; yy < 1990; yy += 148) { g.fillStyle = '#0a0420'; g.fillRect(X1 - 38, yy, 38, 7); g.fillStyle = 'rgba(228,220,247,0.5)'; g.fillRect(X1 - 38, yy, 38, 1.2); }
+  // shadow cast by the door frame
+  let s1 = g.createLinearGradient(0, 100, 0, 190); s1.addColorStop(0, 'rgba(3,1,10,0.8)'); s1.addColorStop(1, 'rgba(3,1,10,0)'); g.fillStyle = s1; g.fillRect(0, 100, 600, 90);
+  return { canvas: C.c, leds };
+}
+
+// ---------------------------------------------------------------- textures: atlas for ceiling services
+const AT = 2048;
+const REG = { trayB: [0, 8, 2048, 256], trayS: [0, 280, 2048, 64], ductB: [0, 360, 2048, 256], ductS: [0, 632, 2048, 208], ceil: [0, 856, 2048, 256], lightB: [8, 1128, 700, 100], lightS: [724, 1128, 700, 40], wall: [1440, 1128, 64, 256], rod: [1524, 1132, 24, 24], mag: [1564, 1132, 24, 24], drop0: [8, 1400, 180, 420], drop1: [208, 1400, 180, 420], drop2: [408, 1400, 180, 420], drop3: [608, 1400, 180, 420], topbox: [820, 1400, 600, 200] };
+function paintAtlas() {
+  const C = mk(AT * TS, AT * TS), g = C.x, R = rng(77); g.scale(TS, TS);
+  const inR = (name, fn) => { const [x, y, w, h] = REG[name]; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); fn(w, h); g.restore(); };
+  // cable tray seen from below: cables lying lengthwise over a wire basket
+  inR('trayB', (w, h) => {
+    g.fillStyle = '#05020f'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 46; i++) { const yy = 10 + i * (h - 20) / 46 + R() * 3; g.strokeStyle = CABLE[Math.floor(R() * CABLE.length)]; g.globalAlpha = 0.5 + R() * 0.25; g.lineWidth = 3.4 + R() * 2.4; const ph = R() * 6.283, n = 1 + Math.floor(R() * 3); g.beginPath(); for (let xx = 0; xx <= w; xx += 32) g.lineTo(xx, yy + Math.sin(xx / w * 6.283 * n + ph) * 2.6); g.stroke(); }
+    g.globalAlpha = 1;
+    for (let i = 0; i <= 24; i++) { const xx = i * w / 24; g.fillStyle = '#8c7dc8'; g.fillRect(xx - 2.2, 0, 4.4, h); g.fillStyle = 'rgba(4,1,12,.6)'; g.fillRect(xx + 2.2, 0, 2.5, h); }
+    for (let j = 0; j <= 9; j++) { const yy = 4 + j * (h - 8) / 9; g.fillStyle = '#a394dc'; g.fillRect(0, yy - 1.8, w, 3.6); }
+    let sh = g.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, 'rgba(4,1,12,0)'); sh.addColorStop(1, 'rgba(4,1,12,0.6)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  });
+  inR('trayS', (w, h) => {
+    g.fillStyle = '#080318'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 7; i++) { g.strokeStyle = CABLE[Math.floor(R() * CABLE.length)]; g.globalAlpha = 0.6; g.lineWidth = 7; const yy = 10 + i * 7.5; g.beginPath(); g.moveTo(0, yy); g.lineTo(w, yy); g.stroke(); }
+    g.globalAlpha = 1;
+    for (let i = 0; i <= 48; i++) { const xx = i * w / 48; g.fillStyle = '#9d8ed8'; g.fillRect(xx - 1.6, 0, 3.2, h); }
+    g.fillStyle = '#d6ccf3'; g.fillRect(0, 0, w, 5); g.fillStyle = '#a394dc'; g.fillRect(0, h / 2 - 1.5, w, 3); g.fillStyle = '#b9a9dd'; g.fillRect(0, h - 6, w, 6);
+  });
+  function duct(w, h, bottom) {
+    let lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, bottom ? '#4a3c8c' : '#5d4fa2'); lg.addColorStop(1, bottom ? '#2c1f62' : '#2a1d5c'); g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${R() < .5 ? '228,220,247' : '6,2,18'},${0.02 + R() * 0.03})`; g.fillRect(R() * w, R() * h, 30 + R() * 120, 1.2); }
+    const seg = w / 2;
+    for (let s = 0; s < 2; s++) {
+      const x0 = s * seg, x1 = x0 + seg;
+      // cross-break creases
+      g.lineWidth = 1.6; g.strokeStyle = 'rgba(228,220,247,0.2)'; g.beginPath(); g.moveTo(x0 + 12, 6); g.lineTo(x1 - 12, h - 6); g.stroke(); g.beginPath(); g.moveTo(x0 + 12, h - 6); g.lineTo(x1 - 12, 6); g.stroke();
+      g.strokeStyle = 'rgba(6,2,18,0.3)'; g.beginPath(); g.moveTo(x0 + 12, 9); g.lineTo(x1 - 12, h - 3); g.stroke(); g.beginPath(); g.moveTo(x0 + 12, h - 3); g.lineTo(x1 - 12, 9); g.stroke();
+    }
+    for (let s = 0; s <= 2; s++) { // flanges with bolts (wrap at both ends)
+      const xx = s * seg; g.fillStyle = '#0a0420'; g.fillRect(xx - 9, 0, 18, h); g.fillStyle = '#8576c4'; g.fillRect(xx - 7, 0, 5.5, h); g.fillRect(xx + 1.5, 0, 5.5, h); g.fillStyle = '#d6ccf3'; g.fillRect(xx - 7, 0, 1.4, h); g.fillRect(xx + 1.5, 0, 1.4, h);
+      for (let b = 0; b < 5; b++) { g.fillStyle = '#150c34'; g.beginPath(); g.arc(xx - 4.2, 14 + b * (h - 28) / 4, 2.4, 0, 7); g.fill(); g.beginPath(); g.arc(xx + 4.2, 14 + b * (h - 28) / 4, 2.4, 0, 7); g.fill(); }
+    }
+    if (bottom) for (let s = 0; s < 2; s++) { // supply diffuser grilles
+      const gx = (s + 0.5) * w / 2 - 300, gy = 38, gw = 600, gh = h - 76;
+      g.fillStyle = '#090419'; rr(g, gx - 8, gy - 8, gw + 16, gh + 16, 5); g.fill(); g.strokeStyle = '#a99bdc'; g.lineWidth = 2.4; rr(g, gx - 8, gy - 8, gw + 16, gh + 16, 5); g.stroke();
+      for (let i = 0; i < 12; i++) { const yy = gy + i * gh / 12; g.fillStyle = '#6a5bb0'; g.fillRect(gx, yy + 2, gw, gh / 12 - 7); g.fillStyle = '#c9bef0'; g.fillRect(gx, yy + 2, gw, 1.6); }
+      g.fillStyle = '#090419'; g.fillRect(gx + gw / 2 - 3, gy, 6, gh);
+    } else { g.fillStyle = 'rgba(228,220,247,0.5)'; g.fillRect(0, h - 4, w, 4); let sh = g.createLinearGradient(0, 0, 0, h * 0.5); sh.addColorStop(0, 'rgba(4,1,12,0.6)'); sh.addColorStop(1, 'rgba(4,1,12,0)'); g.fillStyle = sh; g.fillRect(0, 0, w, h * 0.5); }
+  }
+  inR('ductB', (w, h) => duct(w, h, true)); inR('ductS', (w, h) => duct(w, h, false));
+  inR('ceil', (w, h) => {
+    g.fillStyle = '#0d0626'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i <= 4; i++) { const xx = i * w / 4; g.fillStyle = '#1c1142'; g.fillRect(xx - 14, 0, 28, h); g.fillStyle = '#34276c'; g.fillRect(xx - 14, 0, 3, h); }
+    for (let j = 1; j < 8; j++) { g.fillStyle = '#170d38'; g.fillRect(0, j * h / 8 - 2, w, 4); }
+  });
+  inR('lightB', (w, h) => {
+    g.fillStyle = '#1b103f'; g.fillRect(0, 0, w, h);
+    let lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, '#8fc4f2'); lg.addColorStop(0.5, '#eef8ff'); lg.addColorStop(1, '#8fc4f2');
+    g.fillStyle = lg; rr(g, 10, 12, w - 20, h - 24, 10); g.fill();
+    for (let i = 1; i < 12; i++) { g.fillStyle = 'rgba(120,104,190,0.22)'; g.fillRect(10 + i * (w - 20) / 12, 12, 1.5, h - 24); }
+  });
+  inR('lightS', (w, h) => { let lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, '#191040'); lg.addColorStop(0.75, '#2c3c8a'); lg.addColorStop(1, '#bfe0fa'); g.fillStyle = lg; g.fillRect(0, 0, w, h); });
+  inR('wall', (w, h) => { let lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, '#0a0420'); lg.addColorStop(1, '#130a30'); g.fillStyle = lg; g.fillRect(0, 0, w, h); });
+  inR('rod', (w, h) => { g.fillStyle = '#9486cf'; g.fillRect(0, 0, w, h); });
+  inR('mag', (w, h) => { let lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, '#D946EF'); lg.addColorStop(0.5, '#f7b6fb'); lg.addColorStop(1, '#D946EF'); g.fillStyle = lg; g.fillRect(0, 0, w, h); });
+  // top-of-rack fascia (cable entry box) between rack top and tray
+  inR('topbox', (w, h) => {
+    let lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, '#0d0626'); lg.addColorStop(1, '#1d1244'); g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#07031a'; rr(g, 60, 110, w - 120, 60, 8); g.fill(); g.strokeStyle = 'rgba(185,169,221,0.45)'; g.lineWidth = 2; rr(g, 60, 110, w - 120, 60, 8); g.stroke();
+    for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(185,169,221,0.25)'; g.fillRect(75 + i * ((w - 150) / 26), 118, 3, 44); }
+    g.fillStyle = 'rgba(200,188,240,0.4)'; g.fillRect(0, h - 3, w, 3); g.fillStyle = '#04010c'; g.fillRect(0, 0, 3, h); g.fillRect(w - 3, 0, 3, h);
+  });
+  for (let v = 0; v < 4; v++) inR('drop' + v, (w, h) => { // cable waterfalls from tray into rack
+    const n = 9 + v * 2; g.lineCap = 'butt';
+    for (let i = 0; i < n; i++) {
+      const f = i / (n - 1), xt = 12 + f * (w - 24), xb = w / 2 + (f - 0.5) * (w * 0.34) + (R() - .5) * 6;
+      g.strokeStyle = 'rgba(4,1,12,0.7)'; g.lineWidth = 12; g.beginPath(); g.moveTo(xt + 3, -4); g.bezierCurveTo(xt + 3, h * 0.45, xb + 3, h * 0.5, xb + 3, h + 4); g.stroke();
+      const col = CABLE[(i * 5 + v * 3) % CABLE.length]; g.strokeStyle = col; g.lineWidth = 9.5; g.beginPath(); g.moveTo(xt, -4); g.bezierCurveTo(xt, h * 0.45, xb, h * 0.5, xb, h + 4); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.32)'; g.lineWidth = 2; g.beginPath(); g.moveTo(xt - 2.4, -4); g.bezierCurveTo(xt - 2.4, h * 0.45, xb - 2.4, h * 0.5, xb - 2.4, h + 4); g.stroke();
+    }
+    g.fillStyle = '#0a0420'; g.fillRect(w * 0.29, h * 0.72, w * 0.42, 13); g.fillStyle = 'rgba(228,220,247,0.6)'; g.fillRect(w * 0.29, h * 0.72, w * 0.42, 2.2);
+    g.fillStyle = '#0a0420'; g.fillRect(w * 0.31, h * 0.9, w * 0.38, 11);
+  });
+  return C.c;
+}
+
+// ---------------------------------------------------------------- GL setup
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const gl = cv.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+function prog(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const sh = gl.createShader(t); gl.shaderSource(sh, '#version 300 es\nprecision highp float;precision highp sampler2DArray;\n' + s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) + '\n' + s); gl.attachShader(p, sh); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+  return { p, u };
+}
+const COMMON_V = `
+uniform vec3 uCam; uniform vec2 uPC; uniform vec2 uF; uniform float uMirror; uniform float uOffZ; uniform float uChunk; uniform float uCamBay; uniform float uGoldT;
+vec4 proj(vec3 P, out float zv){ P.y*=uMirror; vec3 d=P-uCam; float yv=d.y*uPC.y+d.z*uPC.x; zv=-d.y*uPC.x+d.z*uPC.y; return vec4(d.x*uF.x, yv*uF.y, zv*1.0011-0.10005, zv); }
+float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
+float vn(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h1(i),h1(i+1.),f); }
+float goldness(float cls, float rel){ return smoothstep(uGoldT, uGoldT+0.02, vn(rel*0.105+cls*31.7+4.0))*smoothstep(7.0,10.5,rel); }
+`;
+const COMMON_F = `
+uniform vec2 uRes; uniform vec2 uVP; uniform vec3 uCamS;
+vec3 fogCol(){ vec2 q=(gl_FragCoord.xy/uRes-uVP)*vec2(1.78,1.0); float r2=dot(q,q); float glow=exp(-r2*9.0); float wide=exp(-r2*1.6);
+  return vec3(0.046,0.026,0.165)+vec3(0.012,0.060,0.215)*wide+vec3(0.09,0.25,0.45)*glow; }
+float fogAmt(float d){ float x=d*0.047; return 1.0-exp(-x*x); }
+float cocOf(float dz){ return clamp((2.5-abs(dz))/2.0,0.0,1.0); }
+float pool(float z){ return 0.5+0.5*cos(6.2831853*(z-0.6)/1.2); }
+const vec3 GOLD=vec3(0.851,0.694,0.231); const vec3 GOLDHI=vec3(0.953,0.886,0.627); const vec3 LILAC=vec3(0.725,0.663,0.867); const vec3 CYAN=vec3(0.133,0.827,0.933); const vec3 AZURE=vec3(0.231,0.510,0.965); const vec3 MAG=vec3(0.851,0.275,0.937); const vec3 AMBER=vec3(0.961,0.620,0.043);
+`;
+
+// --- rack doors
+const P_RACK = prog(COMMON_V + `
+layout(location=0) in vec3 aPos; layout(location=1) in vec2 aUV; layout(location=2) in vec4 aInfo;
+out vec2 vUV; out vec3 vW; out float vZv; flat out vec4 vInfo; flat out float vG;
+void main(){ vec3 P=aPos; P.z+=uOffZ; vW=P; vUV=aUV; vInfo=aInfo; vG=goldness(aInfo.z, uChunk*4.0+aInfo.w-uCamBay); gl_Position=proj(P,vZv); }`,
+COMMON_F + `
+in vec2 vUV; in vec3 vW; in float vZv; flat in vec4 vInfo; flat in float vG; uniform sampler2DArray uTex; out vec4 o;
+void main(){
+  vec3 d=vW-uCamS; float adx=max(abs(d.x),1e-3); float dist=length(d); float cosT=adx/dist;
+  vec2 s=d.zy*(0.055/adx); float sl=length(s); s*=min(1.0,0.045/max(sl,1e-5));
+  vec2 uvb=vUV+vec2(s.x/0.6,-s.y/2.1);
+  vec4 door=texture(uTex,vec3(vUV,vInfo.x));
+  vec3 back=texture(uTex,vec3(uvb,vInfo.y)).rgb;
+  // perforation: hex lattice of round holes, analytically anti-aliased
+  vec2 q=vec2(vUV.x*0.6,vUV.y*2.1)/0.0072; vec2 r=vec2(1.0,1.7320508);
+  vec2 a=mod(q,r)-r*0.5, b=mod(q-r*0.5,r)-r*0.5; float dd=min(length(a),length(b));
+  float fw=length(vec2(length(dFdx(q)),length(dFdy(q))))*0.75;
+  float hole=1.0-smoothstep(0.37-fw,0.37+fw,dd); hole=mix(hole,0.50,smoothstep(0.22,0.65,fw));
+  float rim=smoothstep(0.37,0.37+max(fw,0.08),dd)*(1.0-smoothstep(0.46,0.56,dd))*(1.0-smoothstep(0.1,0.4,fw));
+  float see=smoothstep(0.035,0.30,cosT);
+  float open=(1.0-door.a)*hole*see;
+  float g=vG;
+  float nearF=mix(0.70,1.0,smoothstep(0.4,5.5,abs(d.z)));
+  float L=(0.46+0.54*pool(vW.z))*mix(0.50,1.06,smoothstep(0.0,1.6,vW.y))*(1.0-0.25*smoothstep(1.75,2.1,vW.y))*nearF;
+  float perf=1.0-door.a;
+  vec3 dc=door.rgb*vec3(1.0,0.90,1.10)*L*1.38;
+  float topL=smoothstep(1.2,2.1,vW.y); topL*=topL; float lowL=1.0-smoothstep(0.0,0.75,vW.y); lowL*=lowL;
+  dc+=nearF*(mix(door.rgb,vec3(dot(door.rgb,vec3(0.3333))),0.75)*vec3(1.0,0.22,0.80)*topL*3.6+door.rgb*CYAN*lowL*1.1); dc+=rim*perf*vec3(0.05,0.035,0.08)*L;
+  float lum=dot(door.rgb,vec3(0.3333));
+  dc=mix(dc,lum*L*vec3(2.9,2.45,0.80),g*mix(0.30,0.55,perf));
+  vec3 inner=back*mix((vec3(0.66,0.70,1.12)+MAG*topL*1.6+CYAN*lowL*0.6)*nearF,vec3(2.55,2.05,0.66),g)*(0.7+0.3*pool(vW.z));
+  vec3 col=mix(dc,inner,open);
+  col+=perf*(1.0-open)*g*vec3(0.86,0.56,0.07)*(0.55+0.45*hole)*(0.45+2.2*dot(back,vec3(0.333)));   // warm light leaking through the mesh
+  vec3 fc=fogCol();
+  float F=pow(1.0-cosT,5.0);
+  col+=mix(fc,fc*vec3(1.7,1.3,0.5),g*0.6)*F*0.40*(1.0-open);
+  // status-light bar in the header
+  vec2 uvm=vec2(vUV.x*600.0,vUV.y*2100.0); vec2 fwm=fwidth(uvm)+0.001;
+  float bar=smoothstep(58.0-fwm.x,58.0+fwm.x,uvm.x)*(1.0-smoothstep(304.0-fwm.x,304.0+fwm.x,uvm.x))*smoothstep(40.0-fwm.y,40.0+fwm.y,uvm.y)*(1.0-smoothstep(48.0-fwm.y,48.0+fwm.y,uvm.y));
+  col=mix(col,mix(CYAN*1.05,GOLDHI,g),bar*0.95);
+  col=mix(col,fc,fogAmt(dist));
+  o=vec4(col,cocOf(d.z));
+}`);
+
+// --- ceiling services etc.
+const P_MISC = prog(COMMON_V + `
+layout(location=0) in vec3 aPos; layout(location=1) in vec2 aUV; layout(location=2) in vec4 aInfo;
+out vec2 vUV; out vec3 vW; flat out vec4 vInfo;
+void main(){ vec3 P=aPos; P.z+=uOffZ; vW=P; vUV=aUV; vInfo=aInfo; float zv; gl_Position=proj(P,zv); }`,
+COMMON_F + `
+in vec2 vUV; in vec3 vW; flat in vec4 vInfo; uniform sampler2D uTex; uniform float uAlphaMode; out vec4 o;
+void main(){ vec4 t=texture(uTex,vUV); if(t.a<0.02) discard; vec3 d=vW-uCamS; float dist=length(d);
+  float L=vInfo.y*(0.6+0.4*pool(vW.z))*mix(0.5,1.0,smoothstep(0.4,6.0,abs(d.z))); vec3 col=mix(t.rgb*vec3(1.0,0.92,1.10)*L, t.rgb, vInfo.x); col+=mix(t.rgb,vec3(dot(t.rgb,vec3(0.3333))),0.6)*vec3(1.0,0.24,0.82)*vInfo.z*mix(0.5,1.0,smoothstep(0.4,6.0,abs(d.z)));
+  col=mix(col,fogCol(),fogAmt(dist)); o=vec4(col,mix(cocOf(d.z),t.a,uAlphaMode)); }`);
+
+// --- floor
+const P_FLOOR = prog(COMMON_V + `
+layout(location=0) in vec3 aPos;
+out vec3 vW;
+void main(){ vec3 P=aPos; P.z+=uOffZ; vW=P; float zv; gl_Position=proj(P,zv); }`,
+COMMON_F + `
+in vec3 vW; uniform sampler2D uRefl; uniform float uChunk; uniform float uCamBay; uniform float uGoldT; out vec4 o;
+float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
+float vn(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h1(i),h1(i+1.),f); }
+float goldness(float cls, float rel){ return smoothstep(uGoldT, uGoldT+0.02, vn(rel*0.105+cls*31.7+4.0))*smoothstep(7.0,10.5,rel); }
+float sideGold(float side, float zl){ float zc=zl/0.6-0.5; float i=floor(zc), t=fract(zc); t=t*t*(3.-2.*t);
+  return mix(goldness(side*4.0+mod(i,4.0),uChunk*4.0+i-uCamBay), goldness(side*4.0+mod(i+1.0,4.0),uChunk*4.0+i+1.0-uCamBay), t); }
+float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+void main(){
+  vec3 d=vW-uCamS; float dist=length(d); float cosT=abs(d.y)/dist;
+  vec2 tc=vec2((vW.x+0.9)/0.6, vW.z/0.6); vec2 id=floor(tc); vec2 f=fract(tc);
+  vec2 idp=vec2(id.x, mod(id.y,4.0));
+  vec2 fw=fwidth(tc)+1e-5;
+  // seams
+  vec2 e=min(f,1.0-f); float seamW=0.0045;
+  float sx=1.0-smoothstep(seamW,seamW+fw.x,e.x), sy=1.0-smoothstep(seamW,seamW+fw.y,e.y);
+  float seam=max(sx,sy); seam*=1.0-smoothstep(0.05,0.5,max(fw.x,fw.y))*0.75;
+  float bev=max((1.0-smoothstep(seamW,seamW+0.012+fw.x,f.x)),(1.0-smoothstep(seamW,seamW+0.012+fw.y,f.y)))*(1.0-seam);
+  // vent tiles: centre column, most rows
+  float row=idp.y; float isVent=step(0.5,idp.x)*step(idp.x,1.5)*(1.0-step(1.5,row)*step(row,2.5));
+  isVent=max(isVent, step(idp.x,0.5)*step(1.5,row)*step(row,2.5));
+  vec2 g2=(f-0.5)*vec2(1.0,1.0);
+  float inPanel=step(abs(g2.x),0.40)*step(abs(g2.y),0.40);
+  vec2 sc=vec2(f.x*26.0, f.y*4.0); vec2 sf=fract(sc); vec2 sfw=fwidth(sc)+1e-5;
+  float slot=smoothstep(0.22-sfw.x,0.22+sfw.x,sf.x)*(1.0-smoothstep(0.78-sfw.x,0.78+sfw.x,sf.x))*smoothstep(0.09-sfw.y,0.09+sfw.y,sf.y)*(1.0-smoothstep(0.91-sfw.y,0.91+sfw.y,sf.y));
+  slot=mix(slot,0.46,smoothstep(0.25,0.8,max(sfw.x,sfw.y)));
+  float vent=isVent*inPanel*slot;
+  // corner screws
+  vec2 cq=(abs(f-0.5)-0.435)*0.6; float cd=length(cq); float cfw=fw.x*0.6;
+  float screw=(1.0-smoothstep(0.0055,0.0055+cfw,cd))*(1.0-smoothstep(0.02,0.2,fw.y));
+  // lighting
+  float tone=0.92+0.16*h2(idp+3.0);
+  float Lz=0.60+0.40*pool(vW.z); float Lx=1.0-0.45*smoothstep(0.25,0.9,abs(vW.x));
+  float ao=mix(0.45,1.0,smoothstep(0.0,0.30,0.9-abs(vW.x)));
+  float nearF=mix(0.55,1.0,smoothstep(2.5,7.0,abs(d.z))); vec3 base=vec3(0.125,0.100,0.310)*tone*Lz*Lx*ao*nearF;
+  base+=bev*vec3(0.06,0.05,0.10)*ao;
+  base=mix(base,vec3(0.018,0.008,0.05),seam);
+  float ventGlow=isVent*inPanel*(0.55+0.45*pool(vW.z+0.3));
+  base+=CYAN*0.050*ventGlow*(1.0-slot);                                   // cool light on the grille bars
+  vec3 slotC=mix(vec3(0.010,0.050,0.085),vec3(0.040,0.460,0.580),sf.y*(1.0-sf.y)*4.0*0.55+0.25);
+  base=mix(base,slotC,vent*0.95);
+  float zl=vW.z-uChunk*2.4;
+  float spill=sideGold(0.0,zl)*exp(-(vW.x+0.9)*2.3)+sideGold(1.0,zl)*exp(-(0.9-vW.x)*2.3);
+  base+=AMBER*0.95*spill*tone*(1.0-vent)*(1.0-seam);                      // warm spill from busy racks
+  base=mix(base,vec3(0.30,0.26,0.50)*Lz,screw*0.8);
+  // glossy reflection, broken per tile
+  vec2 suv=gl_FragCoord.xy/uRes;
+  vec2 tilt=(vec2(h2(idp+11.0),h2(idp+29.0))-0.5)*vec2(0.006,0.010);
+  vec3 refl=vec3(0.0); float wsum=0.0;
+  float spread=0.0045+0.010*cosT;
+  for(int i=-4;i<=4;i++){ float fi=float(i); float w=exp(-fi*fi*0.16); refl+=texture(uRefl,suv+tilt+vec2(fi*0.0006*sin(fi*2.3),fi*spread*0.33)).rgb*w; wsum+=w; }
+  refl/=wsum;
+  float R=0.16+0.70*pow(1.0-cosT,2.4); R*=(1.0-vent)*(1.0-seam)*(0.9+0.2*h2(idp+7.0));
+  vec3 col=base*(1.0-R*0.6)+refl*R*1.05;
+  col=mix(col,fogCol(),fogAmt(dist));
+  o=vec4(col,cocOf(d.z));
+}`);
+
+// --- status lights (points)
+const P_LED = prog(COMMON_V + `
+layout(location=0) in vec3 aPos; layout(location=1) in vec4 aRnd; layout(location=2) in vec4 aInfo;
+uniform float uTau; uniform float uFpx; uniform vec3 uCamS;
+out vec4 vCol;
+const vec3 GOLD=vec3(0.851,0.694,0.231); const vec3 GOLDHI=vec3(0.953,0.886,0.627);
+void main(){
+  vec3 Q=aPos; Q.z+=uOffZ;
+  // parallax: the lights sit behind the perforated door, on the equipment
+  vec3 d=Q-uCamS; float adx=max(abs(d.x),1e-3); vec2 s=d.zy*(0.055/(adx+0.055)); float sl=length(s); s*=min(1.0,0.045/max(sl,1e-5));
+  vec3 P=Q; P.z-=s.x; P.y-=s.y;
+  float zv; gl_Position=proj(P,zv);
+  float rel=uChunk*4.0+aInfo.w-uCamBay; float g=goldness(aInfo.z,rel);
+  float relz=(Q.z-uCamS.z)/0.6; float side=aInfo.y;
+  float w1=sin(6.2831853*(relz/13.0-3.0*uTau)+Q.y*1.5+side*2.1);
+  float w2=sin(6.2831853*(relz/7.0-2.0*uTau)-Q.y*2.6+side*0.7+1.3);
+  float w=0.48+0.36*w1+0.22*w2+0.42*g;
+  float kind=aInfo.x; float I;
+  float flick=0.72+0.28*sin(6.2831853*(floor(3.0+aRnd.y*9.0)*uTau+aRnd.z));
+  if(kind<0.5) I=0.7; else I=(0.06+0.94*smoothstep(aRnd.x-0.14,aRnd.x+0.14,w))*flick;
+  vec3 cool=mix(vec3(0.133,0.827,0.933),vec3(0.231,0.510,0.965),smoothstep(0.35,0.75,aRnd.y)); cool=mix(cool,vec3(0.86,0.95,1.0),step(0.84,aRnd.z)); cool*=1.12;
+  vec3 col=mix(cool,mix(GOLD,GOLDHI,aRnd.y)*1.08,g);
+  float px=aRnd.w*0.00115*uFpx/max(zv,0.05)*3.0; float mn=2.6*uFpx/1272.0+0.6;
+  gl_PointSize=max(px,mn);
+  float cov=min(1.0,(px*px)/(mn*mn));
+  float x=length(d)*0.047; float fog=exp(-x*x);
+  float cosT=adx/length(d);
+  vCol=vec4(col,I*sqrt(cov)*fog*1.85*mix(0.75,1.0,smoothstep(0.05,0.4,cosT)));
+  if(zv<0.1) gl_Position=vec4(2.0,2.0,2.0,1.0);
+}`, `
+in vec4 vCol; out vec4 o;
+void main(){ float d=length(gl_PointCoord-0.5)*2.0; float core=1.0-smoothstep(0.24,0.44,d); float halo=exp(-d*d*4.5)*0.34*(1.0-smoothstep(0.8,1.0,d));
+  o=vec4(vCol.rgb*(core*0.95+halo)*vCol.a,1.0); }`);
+
+// --- background + post
+const FS_V = `out vec2 vUV; void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); vUV=p; gl_Position=vec4(p*2.0-1.0,0.9999,1.0); }`;
+const P_BG = prog(FS_V, COMMON_F + `in vec2 vUV; out vec4 o; void main(){ o=vec4(fogCol(),0.0); }`);
+const P_POST = prog(FS_V, `in vec2 vUV; uniform sampler2D uTex; uniform vec2 uRes; uniform float uDpr; out vec4 o;
+float hh(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+void main(){ vec4 c0=texture(uTex,vUV); vec3 c=c0.rgb;
+  float rad=c0.a*c0.a*11.0*uDpr;                 // shallow focus: only the racks beside the lens go soft
+  if(rad>0.35*uDpr){ vec3 acc=c; float ws=1.0; for(int i=0;i<24;i++){ float fi=float(i)+0.5; float r=sqrt(fi/24.0)*rad; float a=fi*2.39996323; vec4 sm=texture(uTex,vUV+vec2(cos(a),sin(a))*r/uRes); float w=0.25+sm.a; acc+=sm.rgb*w; ws+=w; } c=acc/ws; }
+  vec2 q=vUV-0.5; float v=1.0-dot(q*vec2(1.05,1.25),q*vec2(1.05,1.25))*0.95; c*=mix(0.52,1.0,smoothstep(0.0,1.0,v));
+  c=c*(1.0+0.06*c);                         // gentle shoulder lift
+  c=pow(c,vec3(1.07));
+  c+=(hh(gl_FragCoord.xy)-0.5)/255.0*1.6;   // static dither against banding
+  o=vec4(c,1.0); }`);
+
+// ---------------------------------------------------------------- upload textures
+gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+function texParams(target) { gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(target, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(target, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(target, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (aniso) gl.texParameterf(target, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+const backs = [paintBack(0), paintBack(1), paintBack(2)];
+const rackTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, rackTex);
+gl.texStorage3D(gl.TEXTURE_2D_ARRAY, TS > 1 ? 13 : 12, gl.RGBA8, TW, TH, 5);
+for (let v = 0; v < 2; v++) gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, v, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, paintDoor(v));
+for (let v = 0; v < 3; v++) gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 2 + v, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, backs[v].canvas);
+gl.generateMipmap(gl.TEXTURE_2D_ARRAY); texParams(gl.TEXTURE_2D_ARRAY);
+const atlasTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, atlasTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paintAtlas()); gl.generateMipmap(gl.TEXTURE_2D); texParams(gl.TEXTURE_2D);
+
+// ---------------------------------------------------------------- geometry for one chunk
+function vao(data, stride, attrs) { const v = gl.createVertexArray(); gl.bindVertexArray(v); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); let off = 0; attrs.forEach((n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); off += n; }); gl.bindVertexArray(null); return { v, n: data.length / stride }; }
+const DOORV = [[0, 1, 0, 0], [1, 0, 0, 1]];
+const BACKV = [[0, 1, 2, 0], [1, 2, 0, 2]];
+// racks
+const rackData = [];
+function quad(arr, p, uv, info) { const idx = [0, 1, 2, 0, 2, 3]; for (const i of idx) arr.push(...p[i], ...uv[i], ...info); }
+for (let side = 0; side < 2; side++) { const x = side ? AX : -AX; for (let r = 0; r < NB; r++) { const z0 = r * BAY, z1 = z0 + BAY; quad(rackData, [[x, 0, z0], [x, 0, z1], [x, RH, z1], [x, RH, z0]], [[0, 1], [1, 1], [1, 0], [0, 0]], [DOORV[side][r], 2 + BACKV[side][r], side * NB + r, r]); } }
+const V_RACK = vao(rackData, 9, [3, 2, 4]);
+// floor
+const V_FLOOR = vao([-AX, 0, 0, AX, 0, 0, AX, 0, CH, -AX, 0, 0, AX, 0, CH, -AX, 0, CH], 3, [3]);
+// misc (opaque) and alpha (cable drops)
+const misc = [], alph = [];
+function reg(name, flipU) { const [x, y, w, h] = REG[name]; const u0 = (x + 0.75) / AT, u1 = (x + w - 0.75) / AT, v0 = (y + 0.75) / AT, v1 = (y + h - 0.75) / AT; return flipU ? [[u1, v1], [u0, v1], [u0, v0], [u1, v0]] : [[u0, v1], [u1, v1], [u1, v0], [u0, v0]]; }
+const R2 = rng(5);
+for (let side = 0; side < 2; side++) {
+  const s = side ? 1 : -1;
+  // top-of-rack fascia and dark wall behind
+  for (let r = 0; r < NB; r++) quad(misc, [[s * AX, RH, r * BAY], [s * AX, RH, (r + 1) * BAY], [s * AX, RH + 0.20, (r + 1) * BAY], [s * AX, RH + 0.20, r * BAY]], reg('topbox'), [0, 0.8, 3.0, 0]);
+  quad(misc, [[s * 1.5, RH, 0], [s * 1.5, RH, CH], [s * 1.5, 3.5, CH], [s * 1.5, 3.5, 0]], reg('wall'), [0, 0.6, 1.2, 0]);
+  // cable tray: underside + inner rail
+  quad(misc, [[s * 0.94, 2.44, 0], [s * 0.94, 2.44, CH], [s * 1.46, 2.44, CH], [s * 1.46, 2.44, 0]], reg('trayB'), [0, 0.62, 0.9, 0]);
+  quad(misc, [[s * 0.94, 2.44, 0], [s * 0.94, 2.44, CH], [s * 0.94, 2.55, CH], [s * 0.94, 2.55, 0]], reg('trayS'), [0, 0.8, 1.2, 0]);
+  quad(misc, [[s * 0.936, 2.412, 0], [s * 0.936, 2.412, CH], [s * 0.936, 2.44, CH], [s * 0.936, 2.44, 0]], reg('mag'), [1, 1, 0, 0]);
+  // cooling duct: underside + inner wall
+  quad(misc, [[s * 0.36, 2.96, 0], [s * 0.36, 2.96, CH], [s * 0.88, 2.96, CH], [s * 0.88, 2.96, 0]], reg('ductB'), [0, 0.72, 0.30, 0]);
+  quad(misc, [[s * 0.36, 2.96, 0], [s * 0.36, 2.96, CH], [s * 0.36, 3.36, CH], [s * 0.36, 3.36, 0]], reg('ductS'), [0, 0.62, 0.22, 0]);
+  // hanger rods for the tray and the duct
+  for (const z of [0.0, 1.2]) {
+    quad(misc, [[s * 0.94 - 0.007, 2.44, z + 0.01], [s * 0.94 + 0.007, 2.44, z + 0.01], [s * 0.94 + 0.007, 3.5, z + 0.01], [s * 0.94 - 0.007, 3.5, z + 0.01]], reg('rod'), [0, 0.7, 0, 0]);
+    quad(misc, [[s * 0.33 - 0.006, 2.93, z + 0.6], [s * 0.33 + 0.006, 2.93, z + 0.6], [s * 0.33 + 0.006, 3.5, z + 0.6], [s * 0.33 - 0.006, 3.5, z + 0.6]], reg('rod'), [0, 0.6, 0, 0]);
+    quad(misc, [[s * 0.33, 2.93, z + 0.6], [s * 0.90, 2.93, z + 0.6], [s * 0.90, 2.955, z + 0.6], [s * 0.33, 2.955, z + 0.6]], reg('rod'), [0, 0.5, 0, 0]);
+  }
+  // cable waterfalls, one or two per rack
+  for (let r = 0; r < NB; r++) {
+    const n = R2() < 0.35 ? 2 : 1;
+    for (let j = 0; j < n; j++) { const zc = r * BAY + (n === 1 ? 0.3 + (R2() - .5) * 0.2 : 0.17 + j * 0.27), v = Math.floor(R2() * 4), hw = 0.085; quad(alph, [[s * (AX - 0.004), RH + 0.10, zc - hw], [s * (AX - 0.004), RH + 0.10, zc + hw], [s * (AX + 0.03), 2.45, zc + hw], [s * (AX + 0.03), 2.45, zc - hw]], reg('drop' + v, R2() < .5), [0, 0.95, 0.7, 0]); }
+  }
+}
+quad(misc, [[-1.5, 3.5, 0], [-1.5, 3.5, CH], [1.5, 3.5, CH], [1.5, 3.5, 0]], reg('ceil'), [0, 0.8, 0, 0]);
+for (const z of [0.175, 1.375]) { // linear light fittings over the aisle centre
+  const LB = reg('lightB'), LS = reg('lightS'), z1 = z + 0.85;
+  quad(misc, [[-0.075, 2.86, z], [-0.075, 2.86, z1], [0.075, 2.86, z1], [0.075, 2.86, z]], LB, [1, 1, 0, 0]);
+  for (const s of [-1, 1]) quad(misc, [[s * 0.075, 2.86, z], [s * 0.075, 2.86, z1], [s * 0.075, 2.92, z1], [s * 0.075, 2.92, z]], LS, [0.5, 1, 0, 0]);
+  for (const zz of [z + 0.07, z + 0.78]) quad(misc, [[-0.004, 2.92, zz], [0.004, 2.92, zz], [0.004, 3.5, zz], [-0.004, 3.5, zz]], reg('rod'), [0, 0.6, 0, 0]);
+}
+const V_MISC = vao(misc, 9, [3, 2, 4]), V_ALPHA = vao(alph, 9, [3, 2, 4]);
+// status lights
+const ledData = [];
+for (let side = 0; side < 2; side++) for (let r = 0; r < NB; r++) { const x = side ? AX : -AX; for (const [lx, ly, kind, size, a, b, c] of backs[BACKV[side][r]].leds) ledData.push(x, RH - ly / 1000, r * BAY + lx / 1000, a, b, c, size, kind, side, side * NB + r, r); }
+const V_LED = vao(ledData, 11, [3, 4, 4]);
+
+// ---------------------------------------------------------------- framebuffers
+function target(w, h, msaa) {
+  const t = { w, h, fb: gl.createFramebuffer(), tex: gl.createTexture() };
+  gl.bindTexture(gl.TEXTURE_2D, t.tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t.tex, 0);
+  if (msaa) { t.ms = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, t.ms); const c = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, msaa, gl.RGBA8, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, c); const d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, msaa, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); }
+  else { const d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); }
+  return t;
+}
+const T_MAIN = target(W, H, 4), T_REFL = target(Math.round(W / 2), Math.round(H / 2), 0);
+
+// ---------------------------------------------------------------- frame
+const GOLD_T = 0.88;
+function scenePass(tg, mirror, cam, camBay, tau) {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, tg.ms || tg.fb); gl.viewport(0, 0, tg.w, tg.h);
+  gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+  gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const vp = [0.5, 0.5 + 0.5 * Math.tan(PITCH) * FOC];
+  const common = (P) => {
+    gl.useProgram(P.p); const u = P.u;
+    gl.uniform3f(u.uCam, cam[0], cam[1], cam[2]); gl.uniform2f(u.uPC, Math.sin(PITCH), Math.cos(PITCH)); gl.uniform2f(u.uF, FOC * H / W, FOC);
+    gl.uniform1f(u.uMirror, mirror); gl.uniform1f(u.uCamBay, camBay); gl.uniform1f(u.uGoldT, GOLD_T);
+    gl.uniform2f(u.uRes, tg.w, tg.h); gl.uniform2f(u.uVP, vp[0], vp[1]); gl.uniform3f(u.uCamS, cam[0], cam[1] * mirror, cam[2]);
+    return u;
+  };
+  const chunks = (P, V, order, mode) => { gl.bindVertexArray(V.v); for (let j = 0; j < NCH; j++) { const i = order > 0 ? j - 1 : NCH - 2 - j; gl.uniform1f(P.u.uOffZ, i * CH); gl.uniform1f(P.u.uChunk, i); gl.drawArrays(mode === undefined ? gl.TRIANGLES : mode, 0, V.n); } };
+  // racks
+  let u = common(P_RACK); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, rackTex); gl.uniform1i(u.uTex, 0); chunks(P_RACK, V_RACK, 1);
+  // services
+  u = common(P_MISC); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(u.uTex, 0); gl.uniform1f(u.uAlphaMode, 0); chunks(P_MISC, V_MISC, 1);
+  // floor (main pass only)
+  if (mirror > 0) { u = common(P_FLOOR); gl.bindTexture(gl.TEXTURE_2D, T_REFL.tex); gl.uniform1i(u.uRefl, 0); chunks(P_FLOOR, V_FLOOR, 1); }
+  // background haze where nothing was drawn
+  u = common(P_BG); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // cable drops, blended far to near
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false);
+  u = common(P_MISC); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(u.uTex, 0); gl.uniform1f(u.uAlphaMode, 1); chunks(P_MISC, V_ALPHA, -1);
+  // status lights
+  gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE); gl.disable(gl.DEPTH_TEST);
+  u = common(P_LED); gl.uniform1f(u.uTau, tau); gl.uniform1f(u.uFpx, FOC * tg.h / 2); chunks(P_LED, V_LED, 1, gl.POINTS);
+  gl.disable(gl.BLEND); gl.depthMask(true); gl.bindVertexArray(null);
+  if (tg.ms) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, tg.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, tg.fb); gl.blitFramebuffer(0, 0, tg.w, tg.h, 0, 0, tg.w, tg.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
+}
+window.draw = function (t, T) {
+  let tau = t / T; tau -= Math.floor(tau);
+  const ph = tau * 2 * Math.PI;
+  const camZ = tau * CH, camBay = camZ / BAY;
+  const cam = [-0.13 + 0.10 * Math.sin(ph), CAMY + 0.012 * Math.sin(2 * ph + 0.6), camZ];
+  scenePass(T_REFL, -1, cam, camBay, tau);
+  scenePass(T_MAIN, 1, cam, camBay, tau);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(P_POST.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T_MAIN.tex); gl.uniform1i(P_POST.u.uTex, 0); gl.uniform2f(P_POST.u.uRes, W, H); gl.uniform1f(P_POST.u.uDpr, DPR);
+  gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.finish();
+};
+window.draw(0, 12);
+</script></body></html>

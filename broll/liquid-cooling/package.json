@@ -1,0 +1,9 @@
+{
+  "name": "liquid-cooling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B-roll clip liquid-cooling: the npm packages its page loads from ./node_modules",
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

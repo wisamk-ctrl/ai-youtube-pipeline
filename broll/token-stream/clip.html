@@ -1,0 +1,437 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1E0A47;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// token-stream: a line of abstract token tiles is extended one tile at a time.
+// Everything is a pure function of t; the loop closes because 6 tokens are written in 12 s
+// and every row's content is 6-periodic.
+const W = 1920, H = 1080, F = 1600, CX = W / 2, CY = H / 2;
+const NC = 6, D = 2, LAND = 0.9;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); const ctx = cv.getContext('2d');
+const sc = document.createElement('canvas'); sc.width = cv.width; sc.height = cv.height; const sctx = sc.getContext('2d'); sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+const HUES = [[34, 211, 238], [59, 130, 246], [217, 70, 239], [255, 79, 163], [255, 122, 69]];
+const WHITE = [255, 255, 255];
+const hueOf = (i, n) => HUES[n === 5 ? i : [0, 1, 2, 4][i]];
+
+// ---------- helpers ----------
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const mod = (a, n) => ((a % n) + n) % n;
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a.toFixed(3) + ')';
+const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+// ---------- camera ----------
+const cam = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1] };
+function setCam(t) {
+  const a = 2 * Math.PI * t / 12;
+  const p = [3.7 + 2.6 * Math.sin(a), 3.9 + 0.35 * Math.sin(a + 1.3), 12.6 - 1.0 * Math.cos(a)];
+  const tg = [0.35 + 0.5 * Math.sin(a), 2.5, 0];
+  let f = [tg[0] - p[0], tg[1] - p[1], tg[2] - p[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(r[0], r[2]); r = r.map(v => v / rl);   // cross(f, up)
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  cam.p = p; cam.f = f; cam.r = r; cam.u = u;
+}
+function P(x, y, z) {
+  const dx = x - cam.p[0], dy = y - cam.p[1], dz = z - cam.p[2];
+  const zc = dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2];
+  const xc = dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2];
+  const yc = dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2];
+  const zz = Math.max(zc, 0.05);
+  return [CX + F * xc / zz, CY - F * yc / zz, zc];
+}
+
+// ---------- glyph patterns (abstract, no letterforms) ----------
+function makePattern(seed, nMin, nMax) {
+  const r = rng(seed); const n = nMin + Math.floor(r() * (nMax - nMin + 1));
+  const st = []; let x = 0.24, prev = -1;
+  for (let i = 0; i < n; i++) {
+    let k = Math.floor(r() * 7); if (k === prev) k = (k + 1 + Math.floor(r() * 5)) % 7; prev = k;
+    let w, parts;
+    if (k === 0) { w = 0.17 + r() * 0.08; parts = [[0.30, 0.70]]; }
+    else if (k === 1) { w = 0.15; parts = [[0.30, 0.84]]; }
+    else if (k === 2) { w = 0.15; parts = [[0.16, 0.70]]; }
+    else if (k === 3) { w = 0.15; parts = [[0.425, 0.575]]; }
+    else if (k === 4) { w = 0.34 + r() * 0.14; parts = [[0.30, 0.70]]; }
+    else if (k === 5) { w = 0.30; parts = [[0.30, 0.44], [0.56, 0.70]]; }
+    else { w = 0.28; parts = [[0.30, 0.43]]; }
+    for (const pq of parts) st.push([x, pq[0], w, pq[1] - pq[0]]);
+    x += w + 0.10;
+  }
+  return { st, w: x - 0.10 + 0.24 };
+}
+
+// ---------- rows ----------
+let WTOT = 0;
+function makeRow(seed, o) {
+  const r = rng(seed * 7919 + 13);
+  let tiles = [], sum = 0;
+  for (let tries = 0; tries < 400; tries++) {
+    tiles = []; sum = 0;
+    for (let i = 0; i < NC; i++) { const p = makePattern(seed * 101 + i * 17 + 5 + tries * 1009, 2, 5); tiles.push(p); sum += p.w + 0.2; }
+    if (!WTOT || Math.abs(sum / WTOT - 1) < 0.035) break;
+  }
+  const row = Object.assign({ tiles, sum, n: 5, z: 0, off: 0, phase: 0 }, o);
+  if (!WTOT) WTOT = sum;
+  row.s = WTOT / sum; row.gap = 0.2 * row.s;
+  row.X = []; let x = 0; for (let i = 0; i < NC; i++) { row.X.push(x); x += (tiles[i].w + 0.2) * row.s; }
+  row.tok = [];
+  for (let k = 0; k < NC; k++) {
+    const n = row.n, c = Math.floor(r() * n), pats = [], p = [], q = [];
+    for (let i = 0; i < n; i++) {
+      pats.push(i === c ? tiles[k] : makePattern(seed * 977 + k * 31 + i * 7 + 400, 2, 4));
+      p.push(0.14 + r() * 0.44); q.push(0.3 + r() * 0.6);
+    }
+    p[c] = 1.0;
+    if (k % 3 === 1) { p[c] = 0.74; p[(c + 1 + Math.floor(r() * (n - 1))) % n] = 1.0; }  // sampling: not always the top one
+    row.tok.push({ c, pats, p, q });
+  }
+  return row;
+}
+const rowX = (row, j) => Math.floor(j / NC) * WTOT + row.X[mod(j, NC)];
+
+const MAIN = makeRow(3, { z: 0, off: 0.9, phase: 0, n: 5 });
+const BG = [
+  makeRow(11, { z: -8.5, off: 10.5, phase: 0.37, n: 4 }),
+  makeRow(12, { z: -14.5, off: -7.5, phase: 0.71, n: 4 }),
+  makeRow(13, { z: -21, off: 15.0, phase: 0.18, n: 4 }),
+  makeRow(14, { z: -28, off: -1.0, phase: 0.55, n: 4 }),
+  makeRow(15, { z: -36, off: 24.0, phase: 0.86, n: 4 }),
+  makeRow(16, { z: -45, off: -17.0, phase: 0.29, n: 4 }),
+  makeRow(17, { z: -56, off: 10.0, phase: 0.63, n: 4 }),
+  makeRow(18, { z: -70, off: -30.0, phase: 0.05, n: 4 }),
+  makeRow(19, { z: -88, off: 30.0, phase: 0.47, n: 4 }),
+];
+const FG = makeRow(21, { z: 6.2, off: 40, phase: 0.45, n: 4 });
+
+// ---------- materials ----------
+const LILAC = { edge: WHITE, top: [244, 240, 255], bot: [176, 166, 232], side: [86, 72, 196], sideHi: [190, 214, 255], glyph: [44, 15, 102], glyphA: 0.92, faceA: 1, solid: 1, edgeA: 0.55, hi: 0.5, back: 0 };
+const GOLD = { edge: WHITE, top: [247, 232, 170], bot: [201, 154, 48], side: [138, 100, 30], sideHi: [250, 238, 190], glyph: [56, 24, 86], glyphA: 0.95, faceA: 1, solid: 1, edgeA: 0.7, hi: 0.55, back: 0 };
+const DARK = { edge: WHITE, top: [128, 108, 190], bot: [70, 48, 136], side: [48, 28, 104], sideHi: [140, 120, 200], glyph: [30, 10, 71], glyphA: 0.9, faceA: 1, solid: 1, edgeA: 0.3, hi: 0.2, back: 0 };
+function glass(p, hue) { hue = hue || [200, 188, 236]; return { edge: mixc(hue, WHITE, 0.35), top: mixc(hue, WHITE, 0.22), bot: hue, side: mixc(hue, [20, 8, 60], 0.5), sideHi: mixc(hue, WHITE, 0.5), glyph: mixc(hue, WHITE, 0.8), glyphA: 0.6 + 0.4 * p, faceA: 0.20 + 0.30 * p, solid: 0, edgeA: 0.65 + 0.35 * p, hi: 0, back: 0.6 }; }
+function tinted(hue, k) { const m = Object.assign({}, LILAC); m.top = mixc(LILAC.top, hue, k * 0.6); m.bot = mixc(LILAC.bot, hue, k); m.side = mixc(LILAC.side, mixc(hue, [20, 8, 70], 0.45), k); m.sideHi = mixc(LILAC.sideHi, hue, k * 0.5); m.glyph = mixc(LILAC.glyph, [14, 10, 60], 0.5); return m; }
+function mixm(a, b, k) {
+  if (k <= 0) return a; if (k >= 1) return b;
+  const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? mixc(a[key], b[key], k) : lerp(a[key], b[key], k);
+  return o;
+}
+
+// ---------- drawing primitives ----------
+function rr(c, x0, y0, x1, y1, r, z, seg) {
+  r = Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2);
+  const cs = [[x1 - r, y1 - r, 0], [x0 + r, y1 - r, 1], [x0 + r, y0 + r, 2], [x1 - r, y0 + r, 3]];
+  c.beginPath(); let first = true;
+  for (const q of cs) for (let i = 0; i <= seg; i++) {
+    const a = (q[2] + i / seg) * Math.PI / 2, p = P(q[0] + r * Math.cos(a), q[1] + r * Math.sin(a), z);
+    if (first) { c.moveTo(p[0], p[1]); first = false; } else c.lineTo(p[0], p[1]);
+  }
+  c.closePath();
+}
+// slab standing in the xy-plane: front face at z, thickness th going back
+function slab(c, x, y, z, w, h, th, m, alpha, pat, ps, lod) {
+  const seg = lod > 1 ? 4 : 2, r = 0.15 * h, x1 = x + w, y1 = y + h;
+  const pt = P(x, y1, z), pb = P(x, y, z);
+  if (m.solid > 0.01) {
+    const g = c.createLinearGradient(0, pt[1] - 6, 0, pb[1]);
+    g.addColorStop(0, rgba(m.sideHi, alpha * m.solid)); g.addColorStop(0.14, rgba(m.side, alpha * m.solid)); g.addColorStop(1, rgba(mixc(m.side, [20, 6, 50], 0.45), alpha * m.solid));
+    c.fillStyle = g; const nl = lod > 1 ? 5 : 2;
+    for (let i = 0; i < nl; i++) { rr(c, x, y, x1, y1, r, z - th * (1 - i / nl), seg); c.fill(); }
+  }
+  if (m.back > 0.01) { rr(c, x, y, x1, y1, r, z, seg); c.fillStyle = rgba([13, 9, 52], alpha * m.back); c.fill(); }
+  const g2 = c.createLinearGradient(0, pt[1], 0, pb[1]);
+  g2.addColorStop(0, rgba(m.top, alpha * m.faceA)); g2.addColorStop(1, rgba(m.bot, alpha * m.faceA));
+  rr(c, x, y, x1, y1, r, z, seg); c.fillStyle = g2; c.fill();
+  if (lod > 0) { c.lineWidth = lod > 1 ? 1.4 : 1; c.strokeStyle = rgba(m.edge, alpha * m.edgeA * 0.85); c.stroke(); }
+  if (!pat) return;
+  for (const s of pat.st) {
+    const gx = x + s[0] * ps, gy = y + s[1] * h, gw = s[2] * ps, gh = s[3] * h, gr = 0.035 * h;
+    if (lod > 1 && m.hi > 0.02) { rr(c, gx, gy - 0.016 * h, gx + gw, gy + gh - 0.016 * h, gr, z, 2); c.fillStyle = rgba([255, 255, 255], alpha * m.hi); c.fill(); }
+    rr(c, gx, gy, gx + gw, gy + gh, gr, z, lod > 1 ? 2 : 1); c.fillStyle = rgba(m.glyph, alpha * m.glyphA); c.fill();
+  }
+}
+function floorQuad(c, x0, x1, z0, z1) {
+  const a = P(x0, 0, z0), b = P(x1, 0, z0), d = P(x1, 0, z1), e = P(x0, 0, z1);
+  c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath();
+}
+function layer(fn, blur, alpha, bbox) {
+  let x = 0, y = 0, w = W, h = H;
+  if (bbox) { const pad = blur * 3 + 4; x = Math.max(0, Math.floor(bbox[0] - pad)); y = Math.max(0, Math.floor(bbox[1] - pad)); w = Math.min(W, Math.ceil(bbox[2] + pad)) - x; h = Math.min(H, Math.ceil(bbox[3] + pad)) - y; if (w <= 0 || h <= 0) return; }
+  sctx.clearRect(x, y, w, h); fn(sctx);
+  ctx.save(); if (blur > 0.3) ctx.filter = 'blur(' + (blur * DPR).toFixed(2) + 'px)'; ctx.globalAlpha = alpha;
+  ctx.drawImage(sc, x * DPR, y * DPR, w * DPR, h * DPR, x, y, w, h); ctx.restore();
+}
+
+// ---------- fan of candidates for token k at local phase s (-0.1 .. LAND) ----------
+function fanGeom(row, k, shift) {
+  const tk = row.tok[mod(k, NC)], S = row.s, n = row.n, cs = 0.72;
+  const sx = rowX(row, k) + shift, sw = row.tiles[mod(k, NC)].w * S;
+  const fx = sx + sw / 2 + 1.25 * S;
+  let tot = 0; const ws = tk.pats.map(p => p.w * S * cs); ws.forEach(w => tot += w); const gap = 0.42 * S; tot += gap * (n - 1);
+  const c = []; let x = fx - tot / 2;
+  for (let i = 0; i < n; i++) {
+    const o = (i - (n - 1) / 2) / ((n - 1) / 2);
+    c.push({ x, y: (2.72 + 0.62 * (1 - o * o)) * S, z: row.z - 0.55 * o * o * S, w: ws[i], h: cs * S, o });
+    x += ws[i] + gap;
+  }
+  return { tk, c, sx, sw, S, cs };
+}
+function drawFan(c, row, k, s, shift, lod, goldK) {
+  const g = fanGeom(row, k, shift), tk = g.tk, S = g.S, n = row.n, z0 = row.z;
+  const piv = [g.sx + g.sw / 2, 1.0 * S + 0.1 * S, z0];
+  const sel = smooth((s - 0.42) / 0.14);            // choice is made
+  const fly = clamp((s - 0.6) / 0.3);               // chosen drops into the line
+  const others = 1 - smooth((s - 0.6) / 0.2);
+  // ghost slot
+  const ga = smooth((s + 0.12) / 0.2) * (1 - smooth((s - 0.78) / 0.12));
+  if (ga > 0.01) {
+    rr(c, g.sx, 0, g.sx + g.sw, S, 0.15 * S, z0, 3);
+    c.fillStyle = rgba([228, 220, 247], 0.05 * ga); c.fill();
+    c.lineWidth = lod > 1 ? 1.5 : 1; c.setLineDash(lod > 1 ? [7, 7] : [3, 3]); c.strokeStyle = rgba([228, 220, 247], 0.5 * ga); c.stroke(); c.setLineDash([]);
+  }
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) {
+    const ch = i === tk.c; if ((pass === 1) !== ch) continue;
+    const q = g.c[i], hue = hueOf(i, n);
+    const ap = smooth((s + 0.40 - 0.03 * Math.abs(i - (n - 1) / 2)) / 0.30);
+    if (ap <= 0.003) continue;
+    const vis = ap * (ch ? 1 : others * (1 - 0.45 * sel));
+    if (vis <= 0.003) continue;
+    const settle = smooth((s - 0.0) / 0.36);
+    let v = lerp(tk.q[i], tk.p[i], settle) * eout((s + 0.26 - 0.03 * i) / 0.46);
+    const rise = (1 - ap) * 0.45 * S + (ch ? 0 : (1 - others) * 0.35 * S);
+    let x = q.x, y = q.y - (ch ? (1 - ap) * 0.45 * S : -(1 - others) * 0.35 * S + (1 - ap) * 0.45 * S), z = q.z, w = q.w, h = q.h, sc2 = g.cs;
+    // branch from the insertion point
+    const bA = vis * (0.16 + 0.5 * v) * (ch ? 1 - smooth((s - 0.56) / 0.1) : 1);
+    if (bA > 0.01 && lod > 0) {
+      const ex = x + w / 2, ey = y - 0.06 * S;
+      c.beginPath();
+      for (let j = 0; j <= 14; j++) {
+        const u = j / 14, e2 = u * u * (3 - 2 * u);
+        const p = P(lerp(piv[0], ex, e2), lerp(piv[1], ey, u), lerp(piv[2], z, u));
+        j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]);
+      }
+      c.lineWidth = lod > 1 ? 1.1 + 1.5 * v : 1;
+      c.strokeStyle = rgba(ch ? mixc(mixc(hue, WHITE, 0.25), [228, 190, 80], sel) : mixc(hue, WHITE, 0.25), Math.min(1, bA * 1.25)); c.stroke();
+      if (lod > 1) for (let d = 0; d < 2; d++) {
+        const u = mod((s + 0.4) * 1.6 + d * 0.5 + i * 0.23, 1), e2 = u * u * (3 - 2 * u);
+        const p = P(lerp(piv[0], ex, e2), lerp(piv[1], ey, u), lerp(piv[2], z, u));
+        c.beginPath(); c.arc(p[0], p[1], 1.6 + 1.6 * v, 0, 6.2832);
+        c.fillStyle = rgba(ch ? mixc(mixc(hue, WHITE, 0.6), [243, 226, 160], sel) : mixc(hue, WHITE, 0.6), Math.min(1, bA * 1.6) * Math.sin(Math.PI * u)); c.fill();
+      }
+    }
+    let m = glass(lerp(tk.q[i], tk.p[i], settle), hue);
+    if (ch) {
+      m = mixm(m, goldK > 0 ? GOLD : LILAC, sel);
+      if (goldK < 1 && goldK > 0) m = mixm(mixm(glass(1, hue), row.mat || LILAC, sel), m, goldK);
+      const xg = eio(fly / 0.85), yg = eio(fly);
+      x = lerp(x, g.sx, xg); y = lerp(y, 0, yg); z = lerp(z, z0, xg); sc2 = lerp(g.cs, 1, xg); w = tk.pats[i].w * S * sc2; h = S * sc2;
+    }
+    // probability bar above the candidate
+    const bF = ch ? 1 - smooth((s - 0.55) / 0.1) : 1;
+    if (bF > 0.01) {
+      const bw = 0.3 * S, bx = q.x + q.w / 2 - bw / 2, by = y + q.h + 0.22 * S, bh = 1.62 * S;
+      rr(c, bx, by, bx + bw, by + bh, bw / 2, z, 3);
+      c.fillStyle = rgba(hue, 0.07 * vis * bF); c.fill();
+      if (lod > 0) { c.lineWidth = 1; c.strokeStyle = rgba(mixc(hue, WHITE, 0.3), 0.36 * vis * bF); c.stroke(); }
+      const fh = Math.max(bw * 0.9, bh * v) * (ch ? bF : 1);
+      const hT = mixc(hue, WHITE, 0.5), colT = ch ? mixc(hT, [247, 232, 170], sel) : hT;
+      const hB = mixc(hue, [30, 20, 120], 0.12), colB = ch ? mixc(hB, [196, 148, 44], sel) : hB;
+      const t1 = P(bx, by + fh, z), b1 = P(bx, by, z);
+      if (lod > 1) { rr(c, bx, by, bx + bw, by + fh, bw / 2, z - 0.1 * S, 3); c.fillStyle = rgba(mixc(colB, [30, 10, 71], 0.5), vis * bF * 0.9); c.fill(); }
+      const gr = c.createLinearGradient(0, t1[1], 0, b1[1]);
+      gr.addColorStop(0, rgba(colT, vis * bF * (0.7 + 0.3 * v))); gr.addColorStop(1, rgba(colB, vis * bF * (0.7 + 0.3 * v)));
+      rr(c, bx, by, bx + bw, by + fh, bw / 2, z, 3); c.fillStyle = gr; c.fill();
+    }
+    slab(c, x, y, z, w, h, 0.2 * S * sc2, m, vis, tk.pats[i], S * sc2, lod);
+  }
+}
+
+function drawSpill(c, row, k, s, shift) {
+  const g = fanGeom(row, k, shift), tk = g.tk, n = row.n;
+  const sel = smooth((s - 0.42) / 0.14), others = 1 - smooth((s - 0.6) / 0.2), fly = eio((s - 0.6) / 0.3);
+  for (let i = 0; i < n; i++) {
+    const ch = i === tk.c, q = g.c[i];
+    const ap = smooth((s + 0.40 - 0.03 * Math.abs(i - (n - 1) / 2)) / 0.30);
+    const vis = ap * (ch ? 1 : others * (1 - 0.45 * sel)); if (vis < 0.01) continue;
+    const v = lerp(tk.q[i], tk.p[i], smooth(s / 0.36));
+    const col = ch ? mixc(hueOf(i, n), [240, 196, 80], sel) : hueOf(i, n);
+    const cx0 = ch ? lerp(q.x + q.w / 2, g.sx + g.sw / 2, fly) : q.x + q.w / 2, rad = (0.75 + 0.5 * v) * (ch ? 1 + 0.5 * fly : 1);
+    c.beginPath();
+    for (let j = 0; j <= 28; j++) { const a = j / 28 * 6.2832, p = P(cx0 + rad * Math.cos(a), 0, row.z + 0.25 + rad * 0.85 * Math.sin(a)); j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
+    c.closePath(); c.fillStyle = rgba(col, vis * (0.16 + 0.2 * v) * (ch ? 1 + 0.6 * fly : 1)); c.fill();
+  }
+}
+// ---------- one row: floor pass + tiles + fan ----------
+function rowState(row, t) {
+  const tau = t / D + row.phase, kf = Math.floor(tau + 1e-9), s = tau - kf;
+  return { tau, kf, s, shift: row.off - WTOT * tau / NC };
+}
+function visTiles(row, st, xmin) {
+  const out = []; let j = st.s >= LAND ? st.kf : st.kf - 1;
+  for (let n = 0; n < 90; n++, j--) {
+    const x = rowX(row, j) + st.shift, w = row.tiles[mod(j, NC)].w * row.s;
+    if (x + w < xmin) break;
+    out.push({ j, x, w, age: st.tau - (j + LAND) });
+  }
+  return out.reverse();
+}
+function drawFloorPass(c, row, tiles, st, strength) {
+  const S = row.s, z = row.z;
+  for (const tl of tiles) {
+    const land = smooth(tl.age / 0.08);
+    // reflection of the front face, fading away from the contact line
+    const a = P(tl.x, 0, z), b = P(tl.x, -0.9 * S, z);
+    const gr = c.createLinearGradient(0, a[1], 0, b[1]);
+    const gk = 1 - smooth((tl.age - 0.1) / 0.9), col = mixc([176, 160, 222], [222, 180, 70], row.gold ? gk * row.gold : 0);
+    gr.addColorStop(0, rgba(col, 0.34 * strength * land)); gr.addColorStop(1, rgba(col, 0));
+    rr(c, tl.x, -0.95 * S, tl.x + tl.w, 0, 0.15 * S, z, 2); c.fillStyle = gr; c.fill();
+    // contact shadow
+    floorQuad(c, tl.x - 0.02 * S, tl.x + tl.w + 0.1 * S, z - 0.2 * S, z + 0.2 * S);
+    c.fillStyle = rgba([10, 2, 34], 0.6 * strength * land); c.fill();
+  }
+}
+function drawRule(c, row, st, alpha, ticks) {
+  const z = row.z + 0.62 * row.s, cxw = cam.p[0];
+  const a = P(cxw - 140, 0, z), b = P(cxw + 140, 0, z);
+  c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineWidth = 1; c.strokeStyle = rgba([185, 169, 221], alpha); c.stroke();
+  if (!ticks) return;
+  const sp = WTOT / 12, base = st.shift;
+  c.beginPath();
+  for (let i = -24; i <= 24; i++) {
+    const x = mod(base, sp) + i * sp + Math.round(cam.p[0] / sp) * 0 ;
+    const p0 = P(x, 0, z), p1 = P(x, 0, z + 0.14);
+    c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]);
+  }
+  c.strokeStyle = rgba([185, 169, 221], alpha * 0.9); c.stroke();
+}
+function tileMat(row, age) {
+  const base = row.mat || LILAC; if (!row.gold) return base;
+  return mixm(base, GOLD, (1 - smooth((age - 0.1) / 0.95)) * row.gold);
+}
+function drawRowObjects(c, row, st, tiles, lod, fogA) {
+  for (const tl of tiles) slab(c, tl.x, 0, row.z, tl.w, row.s, 0.2 * row.s, tileMat(row, tl.age), 1, row.tiles[mod(tl.j, NC)], row.s, lod);
+  if (row.noFan) return;
+  if (st.s < LAND) drawFan(c, row, st.kf, st.s, st.shift, lod, row.gold);
+  if (st.s > 0.58) drawFan(c, row, st.kf + 1, st.s - 1, st.shift, lod, row.gold);
+}
+
+// ---------- background ----------
+let grain = null;
+function makeGrain() {
+  const g = document.createElement('canvas'); g.width = g.height = 256; const x = g.getContext('2d'), im = x.createImageData(256, 256), r = rng(99);
+  for (let i = 0; i < 256 * 256; i++) { const v = r(); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v > 0.5 ? 255 : 0; im.data[i * 4 + 3] = Math.abs(v - 0.5) * 22; }
+  x.putImageData(im, 0, 0); grain = ctx.createPattern(g, 'repeat');
+}
+function drawGround(t, focus) {
+  const hz = P(cam.p[0] + cam.f[0] * 4000, 0, cam.p[2] + cam.f[2] * 4000)[1];
+  let g = ctx.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, '#0B0A2A'); g.addColorStop(0.55, '#1A0A45'); g.addColorStop(1, '#34187c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz + 1);
+  g = ctx.createLinearGradient(0, hz, 0, H);
+  g.addColorStop(0, '#321878'); g.addColorStop(0.18, '#280f64'); g.addColorStop(0.6, '#1a0b48'); g.addColorStop(1, '#0F0830');
+  ctx.fillStyle = g; ctx.fillRect(0, hz, W, H - hz);
+  g = ctx.createRadialGradient(-80, hz + 60, 0, -80, hz + 60, 1250);
+  g.addColorStop(0, 'rgba(29,98,236,0.50)'); g.addColorStop(0.55, 'rgba(22,60,190,0.16)'); g.addColorStop(1, 'rgba(22,60,190,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(W + 60, hz + 20, 0, W + 60, hz + 20, 1150);
+  g.addColorStop(0, 'rgba(217,70,239,0.34)'); g.addColorStop(0.55, 'rgba(190,60,220,0.10)'); g.addColorStop(1, 'rgba(190,60,220,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // horizon haze
+  g = ctx.createLinearGradient(0, hz - 170, 0, hz + 120);
+  g.addColorStop(0, 'rgba(122,96,204,0)'); g.addColorStop(0.58, 'rgba(122,96,204,0.20)'); g.addColorStop(1, 'rgba(122,96,204,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, hz - 170, W, 290);
+  // soft key light behind the subject
+  g = ctx.createRadialGradient(focus[0], focus[1] - 90, 0, focus[0], focus[1] - 90, 820);
+  g.addColorStop(0, 'rgba(112,84,206,0.30)'); g.addColorStop(0.5, 'rgba(96,70,190,0.11)'); g.addColorStop(1, 'rgba(96,70,190,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  return hz;
+}
+
+MAIN.gold = 1;
+const BGH = [[59, 130, 246], [217, 70, 239], [34, 211, 238], [29, 78, 216], [255, 79, 163], [59, 130, 246], [217, 70, 239], [34, 211, 238], [29, 78, 216]];
+BG.forEach((r, i) => { r.gold = 0.45; r.mat = tinted(BGH[i], 0.72); });
+FG.mat = DARK; FG.noFan = true; FG.gold = 0;
+
+window.draw = function (t, T) {
+  t = mod(t, 12);
+  if (!grain) makeGrain();
+  setCam(t);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  const ms = rowState(MAIN, t);
+  const headX = rowX(MAIN, ms.kf) + ms.shift;
+  const focus = P(1.4, 2.6, 0);
+  drawGround(t, focus);
+
+  // background rows, far to near
+  for (let i = BG.length - 1; i >= 0; i--) {
+    const row = BG[i], st = rowState(row, t), depth = cam.p[2] - row.z;
+    const hw = depth * (W / 2 / F) * 1.25 + 6;
+    const tiles = visTiles(row, st, cam.p[0] - hw - 14);
+    const fog = Math.exp(-(-row.z) * 0.036) * 0.62, blur = clamp(2.0 + (-row.z) * 0.06, 0, 5.5);
+    drawRule(ctx, row, st, 0.22 * fog, false);
+    layer(c => drawFloorPass(c, row, tiles, st, 1), blur + 3, fog * 0.8);
+    layer(c => drawRowObjects(c, row, st, tiles, i < 3 ? 1 : 0), blur, fog);
+  }
+
+  // floor light pool under the writing head + landing ripple
+  {
+    const lx = headX + 0.6, pc = P(lx, 0, 0.3), pr = P(lx + 5.5, 0, 0.3), pz = P(lx, 0, 3.2);
+    const rx = Math.abs(pr[0] - pc[0]), ry = Math.abs(pz[1] - pc[1]) * 1.5;
+    ctx.save(); ctx.translate(pc[0], pc[1]); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, 'rgba(70,150,255,0.26)'); g.addColorStop(0.5, 'rgba(59,130,246,0.09)'); g.addColorStop(1, 'rgba(59,130,246,0)');
+    ctx.fillStyle = g; ctx.fillRect(-rx, -rx, 2 * rx, 2 * rx); ctx.restore();
+  }
+  layer(c => { if (ms.s < LAND) drawSpill(c, MAIN, ms.kf, ms.s, ms.shift); if (ms.s > 0.58) drawSpill(c, MAIN, ms.kf + 1, ms.s - 1, ms.shift); }, 18, 0.6);
+  const mt = visTiles(MAIN, ms, cam.p[0] - 22);
+  drawRule(ctx, MAIN, ms, 0.34, true);
+  {
+    const nw = mt[mt.length - 1];
+    if (nw && nw.age < 0.5) {
+      const e = eout(nw.age / 0.5), cxw = nw.x + nw.w / 2, rad = 0.7 + 2.3 * e;
+      ctx.beginPath();
+      for (let j = 0; j <= 48; j++) { const a = j / 48 * 2 * Math.PI, p = P(cxw + rad * Math.cos(a) * 1.25, 0, 0.1 + rad * Math.sin(a) * 0.8); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+      ctx.closePath(); ctx.lineWidth = 1.6; ctx.strokeStyle = rgba([232, 198, 96], 0.42 * (1 - e) * smooth(nw.age / 0.05)); ctx.stroke();
+    }
+  }
+  layer(c => drawFloorPass(c, MAIN, mt, ms, 1), 5, 1);
+  // shadow under the descending tile
+  if (ms.s > 0.6 && ms.s < LAND) {
+    const g = fanGeom(MAIN, ms.kf, ms.shift), k = eio((ms.s - 0.6) / 0.3);
+    layer(c => { floorQuad(c, g.sx - 0.1, g.sx + g.sw + 0.2, -0.35, 0.4); c.fillStyle = rgba([10, 2, 34], 0.5 * k); c.fill(); }, 14 - 8 * k, 1, [P(g.sx, 0, 0)[0] - 60, P(g.sx, 0, 0)[1] - 60, P(g.sx + g.sw, 0, 0)[0] + 60, P(g.sx, 0, 0)[1] + 60]);
+  }
+  // main line: tiles soften and fade as they recede from the writing head
+  for (const tl of mt) {
+    const dist = headX - (tl.x + tl.w);
+    const blur = clamp((dist - 5.5) / 9) * 5, al = 1 - 0.55 * smooth((dist - 6) / 11);
+    const m = tileMat(MAIN, tl.age);
+    if (blur < 0.3) slab(ctx, tl.x, 0, 0, tl.w, 1, 0.2, m, al, MAIN.tiles[mod(tl.j, NC)], 1, 2);
+    else {
+      const a = P(tl.x, 1, -0.2), b = P(tl.x + tl.w, 0, 0), d = P(tl.x + tl.w, 1, -0.2), e = P(tl.x, 0, 0);
+      const bb = [Math.min(a[0], e[0]) - 4, Math.min(a[1], d[1]) - 4, Math.max(b[0], d[0]) + 4, Math.max(b[1], e[1]) + 4];
+      if (bb[2] < -40 || bb[0] > W + 40) continue;
+      layer(c => slab(c, tl.x, 0, 0, tl.w, 1, 0.2, m, 1, MAIN.tiles[mod(tl.j, NC)], 1, 2), blur, al, bb);
+    }
+  }
+  if (ms.s < LAND) drawFan(ctx, MAIN, ms.kf, ms.s, ms.shift, 2, 1);
+  if (ms.s > 0.58) drawFan(ctx, MAIN, ms.kf + 1, ms.s - 1, ms.shift, 2, 1);
+
+  // foreground row, out of focus
+  {
+    const st = rowState(FG, t), tiles = visTiles(FG, st, cam.p[0] - 14);
+    const FH = [[29, 78, 216], [217, 70, 239], [34, 211, 238], [59, 130, 246], [255, 79, 163], [29, 78, 216]];
+    layer(c => { for (const tl of tiles) { rr(c, tl.x, 0.02, tl.x + tl.w, FG.s, 0.16 * FG.s, FG.z, 5); c.fillStyle = rgba(mixc(FH[mod(tl.j, NC)], [40, 20, 110], 0.35), 1); c.fill(); } }, 11, 0.30);
+  }
+
+  // vignette + grain
+  let g = ctx.createRadialGradient(CX, CY * 0.95, 420, CX, CY, 1220);
+  g.addColorStop(0, 'rgba(12,3,34,0)'); g.addColorStop(1, 'rgba(12,3,34,0.62)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = grain; ctx.fillRect(0, 0, cv.width, cv.height);
+};
+</script></body></html>

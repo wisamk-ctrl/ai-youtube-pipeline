@@ -1,0 +1,25 @@
+{
+  "slug": "liquid-cooling",
+  "key": "liquid-cooled server chips, clear coolant tubes, violet and gold",
+  "says": "AI chips run so hot that liquid has to carry the heat away: coolant enters pale and cool, crosses the processor's cold plate and leaves warm and gold.",
+  "topics": [
+    "data-centre heat",
+    "liquid cooling",
+    "water use",
+    "chip density",
+    "energy and power",
+    "infrastructure resilience",
+    "AI hardware",
+    "Gulf data centres"
+  ],
+  "episodes": [
+    "2026-s2e05-gulf-data-centres",
+    "2026-s1e01-gpu-cpu-tpu-npu",
+    "2026-W50"
+  ],
+  "avoid": "Lines about software, models, chatbots or policy with no hardware angle; lines about air cooling or about chips failing or overheating (the clip shows cooling working calmly).",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "three.js (WebGL2), custom GLSL shaders, canvas2d texture"
+}
