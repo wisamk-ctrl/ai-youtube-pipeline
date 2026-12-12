@@ -528,6 +528,12 @@ def _stats(st):                      # progress log: phase changes with elapsed 
 bpy.app.handlers.render_stats.append(_stats)
 for f in range(A.start, A.end + 1):
     TIME.outputs[0].default_value = ((f - 1) % NF) / NF
+    V = {151: 'B', 152: 'C', 153: 'D', 154: 'E', 155: 'F'}.get(f, 'A'); print("VARIANT", V, flush=True)
+    sc.render.use_motion_blur = V != 'B'
+    M_STRIP.emission_sampling = 'NONE' if V == 'C' else 'AUTO'
+    so.hide_render = V == 'D'
+    cy.use_denoising = V != 'E'
+    halo.hide_render = glo.hide_render = V == 'F'
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); _t0[0] = t0; bpy.ops.render.render(write_still=True)
