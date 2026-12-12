@@ -97,6 +97,9 @@ def main() -> None:
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=GL_ARGS)
         page = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale)
+        # A heavy 4K frame on software WebGL can take longer than Playwright's 30 s default (data-residency-gates,
+        # 2026-12-12): no time limit per frame; the job's own timeout still bounds the run.
+        page.set_default_timeout(0)
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
         page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
