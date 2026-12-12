@@ -241,7 +241,7 @@ def mashrabiya_mat():
     sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sp.inputs[0])
     yz = N.new("ShaderNodeCombineXYZ"); L.new(sp.outputs[1], yz.inputs[0]); L.new(sp.outputs[2], yz.inputs[1])
     L.new(yz.outputs[0], mp.inputs[0])
-    it = N.new("ShaderNodeTexImage"); it.image = img; it.interpolation = 'Cubic'; L.new(mp.outputs[0], it.inputs[0])
+    it = N.new("ShaderNodeTexImage"); it.image = img; it.interpolation = 'Linear'; L.new(mp.outputs[0], it.inputs[0])
     L.new(maprange(N, L, it.outputs["Color"], 0.35, 0.65), b.inputs["Alpha"])
     nz = node(N, "ShaderNodeTexNoise", Scale=12.0, Detail=5.0); L.new(tc.outputs["Object"], nz.inputs[0])
     L.new(mixc(N, L, maprange(N, L, nz.outputs[0], 0.3, 0.7), lin("#6b5038"), lin("#4a3627")), b.inputs["Base Color"])
@@ -254,7 +254,7 @@ def display_mat():
     """video wall: dark glass, 6x3 tiles with hairline seams, a soft idle glow (azure/indigo, a breath of magenta)
     that drifts in a closed loop. No text, no imagery."""
     m, N, L, b = new_mat("display"); pr(m, "#020308", 0.06, 0, 0, 0.6)
-    b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Coat Roughness"].default_value = 0.03
+    b.inputs["Coat Weight"].default_value = 0.55; b.inputs["Coat Roughness"].default_value = 0.07
     tc = N.new("ShaderNodeTexCoord"); gen = tc.outputs["Generated"]          # 0..1 across the wall
     sp = N.new("ShaderNodeSeparateXYZ"); L.new(gen, sp.inputs[0])
     u, v = sp.outputs[0], sp.outputs[2]
@@ -278,7 +278,7 @@ def display_mat():
     inten = math_n(N, L, 'MULTIPLY', math_n(N, L, 'ADD', math_n(N, L, 'MULTIPLY', hz, 1.0), 0.18), math_n(N, L, 'SUBTRACT', 1.0, seam))
     inten = math_n(N, L, 'MULTIPLY', inten, math_n(N, L, 'ADD', math_n(N, L, 'MULTIPLY', blob, 0.8), 0.35))
     L.new(col, b.inputs["Emission Color"])
-    L.new(math_n(N, L, 'MULTIPLY', inten, 2.4), b.inputs["Emission Strength"])
+    L.new(math_n(N, L, 'MULTIPLY', inten, 1.9), b.inputs["Emission Strength"])
     return m, phase
 
 # ================================================================== geometry helpers
@@ -394,6 +394,14 @@ y = ROOM_Y0 + 0.1
 while y < ROOM_Y1:
     mb.box((0, y, ROOM_Z + 0.1), (ROOM_X1 - ROOM_X0, 0.05, 0.16), M_CEIL); y += 0.14
 mb.obj("ceiling")
+
+# recessed downlights in the slatted ceiling (practical fixtures, warm white, emissive lenses only)
+mb = MB(); mb.cyl((0, 0, 0.02), 0.11, 0.04, M_BRONZE, 24); mb.cyl((0, 0, -0.002), 0.075, 0.01, M_COVE, 24)
+DL = mb.obj("downlight_proto", bevel=0.004); DL.hide_render = True; DL.hide_viewport = True
+k = 0
+for gx in np.arange(-8.4, 8.5, 2.8):
+    for gy in np.arange(-7.5, 8.0, 2.5):
+        inst(DL, "downlight_%d" % k, (float(gx), float(gy), ROOM_Z - 0.02), 0.0); k += 1
 
 # north wall: travertine, with a dark stone surround framing the display wall
 mb = MB(); mb.box((0, ROOM_Y1 + 0.15, ROOM_Z / 2), (ROOM_X1 - ROOM_X0, 0.3, ROOM_Z + 0.6), M_TRAV); mb.obj("north_wall")
@@ -602,12 +610,12 @@ for f in range(-2, NF + 4):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.045
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
-cy.transparent_max_bounces = 8; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
+cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 7
 sc.render.use_persistent_data = True
