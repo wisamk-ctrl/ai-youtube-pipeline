@@ -18,12 +18,12 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="out"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=10)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--dry", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--no-post", action="store_true"); ap.add_argument("--frames", default="")
 A = ap.parse_args()
-if A.preview: A.res, A.samples = "640x360", 12
+if A.preview: A.res, A.samples = "640x360", 16
 W, H = (int(v) for v in A.res.split("x"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, NF = 30, 300
@@ -751,8 +751,7 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-try: cy.denoising_prefilter = 'FAST'
-except Exception: pass
+cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.seed = A.seed
