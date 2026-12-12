@@ -66,9 +66,10 @@ Mira is the government's new AI assistant. Visitors could try services from
 [Visual: number 27 | federal entities showing agent-run services]
 twenty-seven federal entities, run by AI agents.
 
-[Visual: stock passport]
+[Visual: title passports · Emirates ID · residence permits · traffic fines]
 Examples include renewing a passport, an Emirates ID or a residence permit, and paying traffic fines.
 
+[Visual: photo Local:gitex2026_visitors.jpg]
 Visitors rated each service on how easy it was to use, how clear the steps were, and how fast it was.
 
 [Visual: number March 2027 | first phase of Mira goes live]
@@ -93,12 +94,13 @@ Abu Dhabi took a different route from the federal government.
 [Visual: number 5 million | users of the TAMM government app]
 According to Gulf News and Economy Middle East, the TAMM app has now passed five million users.
 
-[Visual: stock smartphone app]
+[Visual: title GovIQ: a new skill for the TAMM AI Assistant]
 Abu Dhabi launched GovIQ at GITEX. It is a new skill for the TAMM AI Assistant.
 
+[Visual: title eligibility · the result explained · what-if scenarios]
 It checks whether a resident is eligible for a service, explains the result, and lets them test what-if scenarios before they apply.
 
-[Visual: stock notification bell]
+[Visual: title proactive: the assistant can reach out first]
 Officials describe it as proactive. It can anticipate when someone may need help, reach out before they ask, and act where the resident has given permission.
 
 [Visual: number 2027 | Abu Dhabi's target to be an AI-native government]
@@ -112,9 +114,10 @@ Abu Dhabi also launched two more tools.
 [Visual: stock digital contract documents animation]
 Fateen, an AI-powered platform for government procurement.
 
-[Visual: stock online shopping]
+[Visual: title Manaa: spotting unsafe and recalled products online]
 And Manaa, a system built to identify potentially unsafe or recalled products on e-commerce platforms.
 
+[Visual: photo Local:gitex2026_abudhabi.jpg]
 Why it matters: the UAE now has two models side by side. The federal government is testing one assistant, Mira. Abu Dhabi is growing its own, with millions of users already.
 
 [Pause]
@@ -139,7 +142,7 @@ More than fifty Dubai entities shared the Government of Dubai pavilion, accordin
 [Visual: stock AI agent digital interface animation]
 According to Zawya, Digital Dubai's director general said the emirate is looking beyond digitalising services, towards redefining how government operates through agentic AI.
 
-[Visual: stock voice assistant]
+[Visual: title First contact with government: an agent, not a form]
 Why it matters: for a company setting up in Dubai, the first contact with government may soon be a conversation with an agent, not a form.
 
 [Pause]
