@@ -698,7 +698,8 @@ def mat_dust_plume():
     tr = t.n('ShaderNodeBsdfTransparent')
     m2 = t.n('ShaderNodeMixShader')
     t.l(alpha, m2.inputs[0]); t.l(tr.outputs[0], m2.inputs[1]); t.l(m1.outputs[0], m2.inputs[2])
-    return t.done(m2)
+    # no fog blend here: an emissive fog term would make the whole (mostly transparent) shell visible
+    return t.done(m2, fog=False)
 
 
 def materials():
@@ -730,7 +731,7 @@ def materials():
     ftr = t.n('ShaderNodeBsdfTransparent')
     fms = t.n('ShaderNodeMixShader'); fms.inputs[0].default_value = 0.75
     t.l(fb.outputs[0], fms.inputs[1]); t.l(ftr.outputs[0], fms.inputs[2])
-    M['fence'] = t.done(fms)
+    M['fence'] = t.done(fms, fog=False)
     M['louvre'] = mat_simple('louvre', lin(74, 76, 80), 0.45, 0.6, noise_amt=0.1, nscale=2.0, dust=0.3)
     M['adobe1'] = mat_adobe('adobe1', lin(178, 128, 88))
     M['adobe2'] = mat_adobe('adobe2', lin(196, 152, 108))
@@ -1170,10 +1171,25 @@ def build_site(M):
     add_bevel(cto, 0.05)
     # spoil heaps and sand stockpiles from the foundation dig
     hp = MB()
-    for (hx, hy, hr, hh) in ((215.0, 120.0, 14.0, 6.0), (240.0, 150.0, 10.0, 4.5), (190.0, 160.0, 12.0, 5.0),
-                             (-250.0, 60.0, 11.0, 4.0), (60.0, 150.0, 16.0, 6.5), (-40.0, 160.0, 9.0, 3.5)):
-        hp.cyl((hx, hy, 0.0), hr, hh, 9, mi=0, r2=hr * 0.18)
-    hpo = hp.build('heaps', [M['load']], smooth=False)
+    for k_, (hx, hy, hr, hh) in enumerate(((215.0, 120.0, 14.0, 6.0), (240.0, 150.0, 10.0, 4.5), (190.0, 160.0, 12.0, 5.0),
+                                           (-250.0, 60.0, 11.0, 4.0), (60.0, 150.0, 16.0, 6.5), (-40.0, 160.0, 9.0, 3.5))):
+        # tipped heap: lumpy, slumped, elongated along the tipping direction
+        nr, ns = 10, 28
+        rr = np.linspace(0, 1, nr + 1)[1:]
+        aa = np.linspace(0, TAU, ns, endpoint=False)
+        R_, A_ = np.meshgrid(rr, aa, indexing='ij')
+        lob = 1.0 + 0.22 * np.sin(2 * A_ + k_) + 0.12 * np.sin(5 * A_ + 2 * k_)
+        X_ = hx + hr * R_ * lob * np.cos(A_) * 1.3; Y_ = hy + hr * R_ * lob * np.sin(A_)
+        bump_ = 0.5 * (fbm(X_ / 3.0, Y_ / 3.0, 3, 300 + k_) - 0.5) * (1 - R_)
+        Z_ = hh * np.clip(1 - R_, 0, 1) ** 0.85 + hh * bump_ - 0.05
+        V_ = np.vstack([[hx, hy, hh * 1.0]] + [np.stack([X_.ravel(), Y_.ravel(), Z_.ravel()], 1)])
+        F_ = [(0, 1 + j, 1 + (j + 1) % ns) for j in range(ns)]
+        for i in range(nr - 1):
+            for j in range(ns):
+                a0 = 1 + i * ns + j; a1 = 1 + i * ns + (j + 1) % ns
+                F_.append((a0, a0 + ns, a1 + ns, a1))
+        hp._add(V_, F_, 0)
+    hpo = hp.build('heaps', [M['load']], smooth=True)
     # parked tippers and a mixer line-up near the batching plant
     for i, (x, y, r) in enumerate(((-170.0, 105.0, 0.2), (-170.0, 92.0, 0.15), (-160.0, 80.0, 0.3), (210.0, -95.0, 1.7),
                                    (222.0, -96.0, 1.6), (234.0, -94.0, 1.65))):
@@ -1298,10 +1314,7 @@ def plume_mesh():
     for i in range(len(us) - 1):
         for j in range(n):
             F.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
-    F.append(tuple(range(n - 1, -1, -1)))
-    k = (len(us) - 1) * n
-    F.append(tuple(range(k, k + n)))
-    me = bpy.data.meshes.new('plume')
+    me = bpy.data.meshes.new('plume')       # open tube: no end caps
     me.from_pydata([tuple(v) for v in V], [], F)
     me.shade_smooth()
     return me
@@ -1698,16 +1711,21 @@ def main():
     _last = ['']
     _t0 = [_t.time()]
 
+    import re as _re
+    _seen = set()
+
     def _stats(st):
+        # log each render stage once (digits stripped) with its start time, for profiling on the runner
         msg = str(st).split('|')[-1].strip()
-        if msg != _last[0] and 'Sample' not in msg:
+        key = _re.sub(r'[0-9.]+', '#', msg)
+        if key not in _seen or ('Sample' in msg and msg.endswith('/' + str(args.samples))):
+            _seen.add(key)
             print(f'  [{_t.time() - _t0[0]:6.1f}s] {msg}', flush=True)
-            _last[0] = msg
     bpy.app.handlers.render_stats.append(_stats)
     frames = [int(v) for v in args.frames.split(',') if v] or list(range(args.start, args.end + 1))
     import time
     for f in frames:
-        t0 = time.time(); _t0[0] = t0
+        t0 = time.time(); _t0[0] = t0; _seen.clear()
         scene.frame_set(f)
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
