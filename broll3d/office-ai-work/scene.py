@@ -704,9 +704,9 @@ def build_materials():
     # polished concrete floor with saw-cut joints, aggregate and wear
     m, nt, out = new_mat('concrete_floor')
     p = geo_pos(nt)
-    big = NOISE(nt, p, 0.35, 6, 0.6)[0]
-    mid = NOISE(nt, p, 3.0, 8, 0.6)[0]
-    fine = NOISE(nt, p, 60.0, 4, 0.5)[0]
+    big = NOISE(nt, p, 0.35, 3, 0.6)[0]
+    mid = NOISE(nt, p, 3.0, 3, 0.6)[0]
+    fine = NOISE(nt, p, 60.0, 1, 0.5)[0]
     vor = nt.nodes.new('ShaderNodeTexVoronoi')
     vor.inputs['Scale'].default_value = 140
     link(nt, p, vor.inputs['Vector'])
@@ -719,7 +719,7 @@ def build_materials():
     jy = MATH(nt, 'PINGPONG', MATH(nt, 'ADD', sx[1], 0.7), 1.5)
     joint = MATH(nt, 'MAXIMUM', MATH(nt, 'LESS_THAN', jx, 0.004), MATH(nt, 'LESS_THAN', jy, 0.004))
     base = MIXC(nt, MATH(nt, 'MULTIPLY', joint, 0.85), base, hexl('#2E2C2A'))
-    rough = MATH(nt, 'ADD', 0.16, MATH(nt, 'MULTIPLY', NOISE(nt, p, 1.4, 5, 0.65)[0], 0.28))
+    rough = MATH(nt, 'ADD', 0.16, MATH(nt, 'MULTIPLY', NOISE(nt, p, 1.4, 2, 0.65)[0], 0.28))
     rough = MATH(nt, 'MAXIMUM', rough, MATH(nt, 'MULTIPLY', joint, 0.8))
     h = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', fine, 0.25), MATH(nt, 'MULTIPLY', joint, -1.0))
     nrm = BUMP(nt, h, 0.06, 0.01)
@@ -735,9 +735,9 @@ def build_materials():
     w.bands_direction = 'Y'
     w.inputs['Scale'].default_value = 2.2
     w.inputs['Distortion'].default_value = 14.0
-    w.inputs['Detail'].default_value = 3.0
+    w.inputs['Detail'].default_value = 1.5
     link(nt, MIXVEC(nt, oc, (0.6, 9.0, 1.0)), w.inputs['Vector'])
-    n2 = NOISE(nt, oc, 30, 3)[0]
+    n2 = NOISE(nt, oc, 30, 1)[0]
     fac = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.75), MATH(nt, 'MULTIPLY', n2, 0.25))
     col = RAMP(nt, fac, [(0.15, hexl('#7E6650')), (0.55, hexl('#9A8166')), (0.9, hexl('#AE977C'))])
     b = principled(nt, **{'Base Color': col, 'Roughness': MATH(nt, 'ADD', 0.32, MATH(nt, 'MULTIPLY', n2, 0.2)),
@@ -824,7 +824,7 @@ def keyboard_mat():
 def pot_mat():
     m, nt, out = new_mat('pot')
     oc = obj_coords(nt)
-    n1 = NOISE(nt, oc, 8, 6, 0.6)[0]
+    n1 = NOISE(nt, oc, 8, 2, 0.6)[0]
     col = RAMP(nt, n1, [(0.35, hexl('#3B3936')), (0.65, hexl('#4C4945'))])
     b = principled(nt, **{'Base Color': col, 'Roughness': 0.7, 'Normal': BUMP(nt, NOISE(nt, oc, 90, 3)[0], 0.08, 0.005)})
     link(nt, b.outputs[0], out.inputs[0])
@@ -856,7 +856,7 @@ def fabric_mat(name, col, rough, wscale, sheen=0.4, wrinkle=0.2):
     w.inputs['Distortion'].default_value = 6
     w.inputs['Detail'].default_value = 2
     link(nt, oc, w.inputs['Vector'])
-    weave = NOISE(nt, oc, 900, 1)[0]
+    weave = NOISE(nt, oc, 900, 0)[0]
     h = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], wrinkle), MATH(nt, 'MULTIPLY', weave, 0.05))
     b = principled(nt, **{'Base Color': col, 'Roughness': rough, 'Sheen Weight': sheen, 'Sheen Roughness': 0.4,
                           'Normal': BUMP(nt, h, 0.5, 0.01)})
@@ -905,7 +905,7 @@ def screen_mat(name, img, strength):
     m, nt, out = new_mat(name)
     tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image = img
-    tex.interpolation = 'Cubic'
+    tex.interpolation = 'Linear'
     tc = nt.nodes.new('ShaderNodeTexCoord')
     link(nt, tc.outputs['UV'], tex.inputs[0])
     b = principled(nt, **{'Base Color': (0.004, 0.004, 0.005, 1), 'Roughness': 0.14, 'Specular IOR Level': 0.35,
@@ -1543,9 +1543,9 @@ def build_scene(preview, ui_dir):
     build_snake_plant(M, 'snake2', (-2.15, 7.85, 0), 0.8, rng)
 
     # ceiling downlights
-    for x in (-2.6, 0.5, 3.4):
-        for y in (0.6, 3.1, 5.6):
-            add_downlight(M, x, y, 120.0)
+    for x in (-2.4, 1.0):
+        for y in (1.0, 3.4, 5.8):
+            add_downlight(M, x, y, 130.0)
 
     # camera
     camd = bpy.data.cameras.new('cam')
@@ -1596,7 +1596,7 @@ def setup_render(res, samples, preview):
     c.diffuse_bounces = 1
     c.glossy_bounces = 1
     c.transmission_bounces = 1
-    c.transparent_max_bounces = 8
+    c.transparent_max_bounces = 6
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
     c.sample_clamp_indirect = 4.0
@@ -1692,13 +1692,6 @@ def main():
     scn = bpy.context.scene
     for f in frames:
         t1 = time.time()
-        fo = f
-        exp, f = divmod(f, 1000)   # TEMP profiling hook
-        c = scn.cycles
-        c.use_denoising = exp != 1
-        c.samples = 1 if exp == 2 else a.samples
-        scn.render.use_motion_blur = (exp != 3) and not a.preview
-        c.denoising_prefilter = 'FAST' if exp == 4 else 'ACCURATE'
         scn.frame_set(f)
         uip = os.path.join(a.out, '.ui_%04d.png' % f)
         np_to_image('hero_ui', hero_ui(f), hero_img, path=uip)
@@ -1706,8 +1699,8 @@ def main():
         scn.render.filepath = raw
         t2 = time.time()
         bpy.ops.render.render(write_still=True)
-        print('[office-ai-work] exp %d render-only %.1fs' % (exp, time.time() - t2), flush=True)
-        finish(raw, os.path.join(a.out, 'frame_%04d.png' % fo), f)
+        print('[office-ai-work] render-only %.1fs' % (time.time() - t2), flush=True)
+        finish(raw, os.path.join(a.out, 'frame_%04d.png' % f), f)
         os.remove(raw)
         os.remove(uip)
         print('[office-ai-work] frame %d %.1fs' % (f, time.time() - t1), flush=True)
