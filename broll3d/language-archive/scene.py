@@ -21,7 +21,7 @@ from mathutils import Vector, Matrix
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=10)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0)
 A = ap.parse_args()
@@ -102,29 +102,27 @@ def walnut(name, c1="#1b120c", c2="#3a2617", rough=(0.38, 0.6)):
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (6.0, 1.0, 0.25)
     L.new(tc.outputs["Object"], mp.inputs["Vector"])
     wv = N.new("ShaderNodeTexWave"); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs["Scale"].default_value = 3.0
-    wv.inputs["Distortion"].default_value = 7.0; wv.inputs["Detail"].default_value = 3.0; L.new(mp.outputs[0], wv.inputs["Vector"])
-    n1 = noise(N, L, 30.0, 8, 0.6)
+    wv.inputs["Distortion"].default_value = 7.0; wv.inputs["Detail"].default_value = 2.0; L.new(mp.outputs[0], wv.inputs["Vector"])
+    n1 = noise(N, L, 30.0, 3, 0.6)
     g = math_(N, L, 'MULTIPLY', wv.outputs["Fac"], n1)
     col = mix(N, L, mrange(N, L, g, 0.1, 0.55, 0.0, 1.0), lin(c1), lin(c2))
     L.new(col, b.inputs["Base Color"])
-    L.new(mrange(N, L, noise(N, L, 9.0, 5, 0.6), 0.3, 0.7, rough[0], rough[1]), b.inputs["Roughness"])
-    bump(N, L, b, g, 0.08, 0.001)
+    L.new(mrange(N, L, noise(N, L, 9.0, 2, 0.6), 0.3, 0.7, rough[0], rough[1]), b.inputs["Roughness"])
     return m
 
 def book_mat():
     """leather / bookcloth: per-book colour from the face attribute 'col', mottling, scuffed roughness, grain bump"""
     m = mat("book", "#4a2a20", 0.6); nt, N, L, b = nodes(m)
     base = attr(N, "col"); rnd = attr(N, "rnd", 'Fac')
-    mot = noise(N, L, 55.0, 8, 0.65)
+    mot = noise(N, L, 55.0, 3, 0.65)
     dark = mix(N, L, 0.55, base, [0, 0, 0, 1])
     lite = mix(N, L, 0.25, base, lin("#cdbb98"))
     c = mix(N, L, mrange(N, L, mot, 0.3, 0.7, 0.0, 1.0), dark, base)
-    sc_ = noise(N, L, 140.0, 4, 0.7)                                          # scuffs that catch light
+    sc_ = noise(N, L, 140.0, 2, 0.7)                                          # scuffs that catch light
     c = mix(N, L, mrange(N, L, sc_, 0.62, 0.75, 0.0, 0.6), c, lite)
     L.new(c, b.inputs["Base Color"])
     r = mrange(N, L, mot, 0.3, 0.7, 0.42, 0.78); r = math_(N, L, 'ADD', r, math_(N, L, 'MULTIPLY', rnd, 0.12))
     L.new(r, b.inputs["Roughness"]); b.inputs["Sheen Weight"].default_value = 0.25
-    bump(N, L, b, noise(N, L, 900.0, 2, 0.5), 0.12, 0.0004)
     return m
 
 def page_mat(name, axis):
@@ -132,23 +130,23 @@ def page_mat(name, axis):
     m = mat(name, "#d6c9a8", 0.75); nt, N, L, b = nodes(m)
     tc = N.new("ShaderNodeTexCoord")
     wv = N.new("ShaderNodeTexWave"); wv.bands_direction = axis; wv.inputs["Scale"].default_value = 260.0
-    wv.inputs["Distortion"].default_value = 2.0; wv.inputs["Detail"].default_value = 2.0; L.new(tc.outputs["Object"], wv.inputs["Vector"])
-    dirt = noise(N, L, 18.0, 6, 0.6)
+    wv.inputs["Distortion"].default_value = 2.0; wv.inputs["Detail"].default_value = 0.0; L.new(tc.outputs["Object"], wv.inputs["Vector"])
+    dirt = noise(N, L, 18.0, 2, 0.6)
     c = mix(N, L, mrange(N, L, dirt, 0.35, 0.75, 0.0, 0.7), lin("#ddd0b0"), lin("#9a8461"))
     c = mix(N, L, mrange(N, L, wv.outputs["Fac"], 0.0, 0.5, 0.35, 0.0), c, lin("#6e5c44"))
-    L.new(c, b.inputs["Base Color"]); bump(N, L, b, wv.outputs["Fac"], 0.25, 0.0005)
+    L.new(c, b.inputs["Base Color"])
     return m
 
 def card_mat(name, col, rough=0.8, wrinkle=0.15):
     m = mat(name, col, rough); nt, N, L, b = nodes(m)
-    var = attr(N, "col"); n1 = noise(N, L, 25.0, 7, 0.6)
+    var = attr(N, "col"); n1 = noise(N, L, 25.0, 2, 0.6)
     c = mix(N, L, mrange(N, L, n1, 0.3, 0.7, 0.0, 0.5), var, mix(N, L, 0.6, var, [0, 0, 0, 1]))
-    L.new(c, b.inputs["Base Color"]); bump(N, L, b, noise(N, L, 70.0, 6, 0.65), wrinkle, 0.001)
+    L.new(c, b.inputs["Base Color"])
     return m
 
 def brass(name, rough=0.28):
     m = mat(name, "#b28f57", rough, 1.0); nt, N, L, b = nodes(m)
-    n1 = noise(N, L, 12.0, 6, 0.6)
+    n1 = noise(N, L, 12.0, 2, 0.6)
     t = mrange(N, L, n1, 0.45, 0.7, 0.0, 1.0)
     L.new(mix(N, L, t, lin("#c09a5e"), lin("#6f5530")), b.inputs["Base Color"])
     L.new(mrange(N, L, n1, 0.45, 0.7, rough, rough + 0.3), b.inputs["Roughness"])
@@ -161,13 +159,12 @@ def floor_mat():
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (14.0, 0.6, 14.0)
     L.new(tc.outputs["Object"], mp.inputs["Vector"])
     wv = N.new("ShaderNodeTexWave"); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs["Scale"].default_value = 1.6
-    wv.inputs["Distortion"].default_value = 9.0; wv.inputs["Detail"].default_value = 4.0; L.new(mp.outputs[0], wv.inputs["Vector"])
+    wv.inputs["Distortion"].default_value = 9.0; wv.inputs["Detail"].default_value = 2.0; L.new(mp.outputs[0], wv.inputs["Vector"])
     base = attr(N, "col")
     c = mix(N, L, mrange(N, L, wv.outputs["Fac"], 0.2, 0.8, 0.0, 0.55), base, mix(N, L, 0.5, base, [0, 0, 0, 1]))
     L.new(c, b.inputs["Base Color"])
-    wear = noise(N, L, 1.6, 6, 0.6)
+    wear = noise(N, L, 1.6, 2, 0.6)
     L.new(mrange(N, L, wear, 0.35, 0.7, 0.22, 0.55), b.inputs["Roughness"])
-    bump(N, L, b, wv.outputs["Fac"], 0.06, 0.001)
     return m
 
 def strip_mat():
@@ -354,7 +351,8 @@ mb = MB()
 for side in (-1, 1):
     for k in range(1, NL + 1):
         z = PLINTH + k * PITCH; a, b = sorted((side * (AH - 0.049), side * (AH - 0.071)))
-        mb.box(a, b, I0 * SW, I1 * SW, z - 0.0145, z - 0.012, 0)
+        for i in range(I0, I1):
+            mb.box(a, b, i * SW + 0.04, (i + 1) * SW, z - 0.0145, z - 0.012, 0)
 st = mb.obj("strips", [M_STRIP])
 
 # ---------------- the bay: floor, ceiling, upper walls, rails, ladders, pendant; instanced every TRAVEL ----------------
@@ -429,7 +427,7 @@ bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, ra
 me = bpy.data.meshes.new("bulb"); bm.to_mesh(me); bm.free(); me.materials.append(M_BULB)
 for p in me.polygons: p.use_smooth = True
 bo = bpy.data.objects.new("bulb", me); bo.location = (0, py, PZ + 0.03); bay.objects.link(bo)
-sl = bpy.data.lights.new("pend", 'SPOT'); sl.energy = 260; sl.color = (1.0, 0.68, 0.40); sl.spot_size = math.radians(95)
+sl = bpy.data.lights.new("pend", 'SPOT'); sl.energy = 320; sl.color = (1.0, 0.68, 0.40); sl.spot_size = math.radians(95)
 sl.spot_blend = 0.6; sl.shadow_soft_size = 0.05
 so = bpy.data.objects.new("pend", sl); so.location = (0, py, PZ + 0.0); bay.objects.link(so)
 for j in range(J0, J1):
@@ -450,7 +448,7 @@ glo = bpy.data.objects.new("goldl", gl); sc.collection.objects.link(glo)
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
 bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0d0a22"); bg.inputs[1].default_value = 0.25
 for xv in (0.0,):                                              # violet cove light high along the aisle
-    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.3; l.size_y = (I1 - I0) * SW; l.energy = 3600
+    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.3; l.size_y = (I1 - I0) * SW; l.energy = 2400
     l.color = lin("#6f4fd8")[:3]; lo = bpy.data.objects.new("violet", l); sc.collection.objects.link(lo)
     lo.location = (xv, (I0 + I1) / 2 * SW, CZ - 0.5)
 # aisle haze is a mist pass in the compositor (cheap, see the speed budget); the gold point sits in a soft
@@ -500,10 +498,10 @@ for f in range(-3, NF + 5):
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
-cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_prefilter = 'FAST'
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 3; cy.caustics_reflective = cy.caustics_refractive = False
-cy.sample_clamp_indirect = 5.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
+cy.sample_clamp_indirect = 5.0; cy.use_auto_tile = True; cy.tile_size = 4096; cy.seed = A.seed
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
