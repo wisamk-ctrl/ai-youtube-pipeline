@@ -1253,6 +1253,15 @@ def main():
     build_dunes(M, lock)
     M['depth'] = mat_depth()
     cam = build_camera(scene)
+    if True:                                   # phase timings into the render log (cheap)
+        _last = {'k': None, 't': time.time()}
+
+        def _stats(st):
+            k = st.split('|')[-1].strip().split(' ')[0] if '|' in st else st[:20]
+            if k != _last['k']:
+                print(f'  [{time.time() - _last["t"]:.1f}s] {st.strip()[:140]}', flush=True)
+                _last['k'] = k
+        bpy.app.handlers.render_stats.append(_stats)
     print(f'scene built in {time.time() - t0:.1f}s, {n} trackers', flush=True)
     if args.check:
         scene.frame_set(1)
