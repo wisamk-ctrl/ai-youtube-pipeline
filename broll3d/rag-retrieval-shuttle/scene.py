@@ -4,8 +4,7 @@
 Frames are 1-based; the clip is frames 1..300 (30 fps, 10 s) and loops seamlessly: every animated value is a function
 of t = ((frame - 1) / 30) mod 10, keyed on every frame from -2 to 303 with linear interpolation, so frame 301 == frame 1
 (motion blur at the loop point included).
---preview : 640x360, 12 samples (look-dev). Run every render through the shared lock:
-  flock /home/user/broll3d/cycles.lock python3 scene.py ...
+--preview : 640x360, 12 samples (look-dev). Final: --samples 16 (adaptive, OIDN albedo+normal, accurate prefilter).
 
 What is seen: a tall, narrow aisle of galvanised pallet-style shelving filled with sheet-steel storage bins (blank label
 cards). A multi-level shuttle runs on worn steel rails at the third level: its telescopic arms reach into the left rack,
@@ -486,6 +485,7 @@ for side in (-1, 1):
         db.box(a + 0.008, b2 - 0.008, Y0, Y1, z - 0.031, z - 0.028, 0)
         L_ = bpy.data.lights.new("cyan", 'AREA'); L_.shape = 'RECTANGLE'; L_.size = 0.03; L_.size_y = Y1 - Y0
         L_.energy = 150 if l == 3 else 300; L_.color = lin("#22D3EE")[:3]
+        L_.use_shadow = False       # aimed straight at the opposite rack face: shadows barely visible, shadow rays costly
         lo = bpy.data.objects.new("cyan", L_); sc.collection.objects.link(lo); lo.location = (side * 0.522, (Y0 + Y1) / 2, z - 0.035)
         lo.rotation_euler = (0, math.radians(side * 28), 0)      # aimed down and into the aisle / opposite rack face
 mb.obj("striphousing", [M["housing"]], bevel=0.002); db.obj("stripdiffuser", [M["strip"]])
