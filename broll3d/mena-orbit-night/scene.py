@@ -202,7 +202,9 @@ class NB:
     def blended(self, name, colorspace, interp='Linear'):
         a = self.image(os.path.join(TEX, '%s_wide.png' % name), colorspace, 'wide', interp)
         b = self.image(os.path.join(TEX, '%s_reg.png' % name), colorspace, 'reg', interp)
-        m = self.region_mask()
+        if not hasattr(self, '_rmask'):
+            self._rmask = self.region_mask()
+        m = self._rmask
         col = self.mixc(m, a.outputs['Color'], b.outputs['Color'])
         alpha = self.mixf(m, a.outputs['Alpha'], b.outputs['Alpha'])
         return col, alpha
@@ -223,7 +225,7 @@ def earth_material(light_strength):
         pass
     nb = NB(mat)
     alb, land = nb.blended('albedo', 'sRGB')
-    lights, _ = nb.blended('lights', 'Non-Color', 'Linear')
+    lights, cloud_a = nb.blended('lights', 'Non-Color', 'Linear')
     lin = nb.mixc(1.0, lights, lights, 'MULTIPLY')                 # sqrt-encoded -> linear
     landf = nb.smooth(land, 0.3, 0.7)
 
@@ -237,7 +239,7 @@ def earth_material(light_strength):
     # sea: dark water + GGX glint (wind-roughened); cheaper than a full Principled
     wind = nb.n('ShaderNodeTexNoise')
     wind.inputs['Scale'].default_value = 3.0
-    wind.inputs['Detail'].default_value = 3.0
+    wind.inputs['Detail'].default_value = 2.0
     nb.link(tc.outputs['Object'], wind.inputs['Vector'])
     rough = nb.n('ShaderNodeMapRange')
     nb.link(wind.outputs['Fac'], rough.inputs['Value'])
@@ -274,7 +276,7 @@ def earth_material(light_strength):
     nb.link(tot, em.inputs['Color'])
     em.inputs['Strength'].default_value = 1.0
     # cloud deck folded into the surface (7 km of parallax is sub-pixel from 2,000+ km): one hit per ray, not two
-    c, cbsdf = cloud_layer(nb, tc)
+    c, cbsdf = cloud_layer(nb, tc, cloud_a)
     ground = nb.n('ShaderNodeMixShader')
     nb.link(c, ground.inputs[0])
     nb.link(mix.outputs[0], ground.inputs[1])
@@ -289,12 +291,10 @@ def earth_material(light_strength):
     return mat
 
 
-def cloud_layer(nb, tc):
-    cov, _ = nb.blended('clouds', 'Non-Color', 'Linear')
-    c = nb.sep(cov)[0]
+def cloud_layer(nb, tc, c):
     det = nb.n('ShaderNodeTexNoise')
     det.inputs['Scale'].default_value = 55.0          # ~20-50 km cells and streets
-    det.inputs['Detail'].default_value = 5.0
+    det.inputs['Detail'].default_value = 4.0
     det.inputs['Roughness'].default_value = 0.62
     det.inputs['Distortion'].default_value = 0.4
     nb.link(tc.outputs['Object'], det.inputs['Vector'])
@@ -369,18 +369,21 @@ def atmosphere_material(k_ray, k_mie, k_glow, k_night):
     nk = nb.math('MULTIPLY', nb.math('SUBTRACT', 1.0, nb.math('EXPONENT', nb.math('MULTIPLY', tau, -0.5))), k_night)
     ncol = nb.mixc(1.0, (0.16, 0.10, 0.42, 1), nb.combine(nk, nk, nk), 'MULTIPLY')
     em_c = nb.mixc(1.0, nb.mixc(1.0, rcol, mcol, 'ADD'), nb.mixc(1.0, gcol, ncol, 'ADD'), 'ADD')
-    front = nb.math('SUBTRACT', 1.0, geo.outputs['Backfacing'])
-    em_c = nb.mixc(1.0, em_c, nb.combine(front, front, front), 'MULTIPLY')
     em = nb.n('ShaderNodeEmission')
     nb.link(em_c, em.inputs['Color'])
     tr = nb.n('ShaderNodeBsdfTransparent')
-    tcol = nb.mixc(geo.outputs['Backfacing'], nb.combine(*ext), (1.0, 1.0, 1.0, 1))
-    nb.link(tcol, tr.inputs['Color'])
+    nb.link(nb.combine(*ext), tr.inputs['Color'])
     add = nb.n('ShaderNodeAddShader')
     nb.link(tr.outputs[0], add.inputs[0])
     nb.link(em.outputs[0], add.inputs[1])
+    # back faces: plain clear transparency; the mix closure lets Cycles skip the front-face graph there
+    clear = nb.n('ShaderNodeBsdfTransparent')
+    sel = nb.n('ShaderNodeMixShader')
+    nb.link(geo.outputs['Backfacing'], sel.inputs[0])
+    nb.link(add.outputs[0], sel.inputs[1])
+    nb.link(clear.outputs[0], sel.inputs[2])
     out = nb.n('ShaderNodeOutputMaterial')
-    nb.link(add.outputs[0], out.inputs['Surface'])
+    nb.link(sel.outputs[0], out.inputs['Surface'])
     return mat
 
 
@@ -415,7 +418,7 @@ def build_scene(preview):
 
     earth = grid_sphere('earth', R)
     earth.data.materials.append(earth_material(light_strength=7.0))
-    atmo = grid_sphere('atmosphere', R + 0.16, fine=0.5, coarse=3.0)
+    atmo = grid_sphere('atmosphere', R + 0.125, fine=0.5, coarse=3.0)
     atmo.data.materials.append(atmosphere_material(k_ray=1.3, k_mie=1.2, k_glow=0.10, k_night=0.10))
     for ob in (atmo,):
         try:
@@ -493,7 +496,7 @@ def setup_render(res, samples, preview):
     c.device = 'CPU'
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04 if not preview else 0.06
+    c.adaptive_threshold = 0.06 if not preview else 0.08
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -583,7 +586,7 @@ def finish(raw_path, out_path, frame):
 
 
 def ensure_textures():
-    need = ['%s_%s.png' % (n, t) for n in ('albedo', 'lights', 'clouds') for t in ('reg', 'wide')]
+    need = ['%s_%s.png' % (n, t) for n in ('albedo', 'lights') for t in ('reg', 'wide')]
     if all(os.path.exists(os.path.join(TEX, f)) for f in need):
         return
     # only reached on a machine without the committed textures (needs: pip install global-land-mask basemap-data

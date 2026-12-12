@@ -540,8 +540,9 @@ def build_all(texdir, log=print):
     for tag, (lo0, lo1, la0, la1, ppd), seed in (('reg', REGION, 7), ('wide', WIDE, 8)):
         m = gen_maps(lo0, lo1, la0, la1, ppd, seed, log=log)
         Image.fromarray(m['albedo'], 'RGBA').save(os.path.join(texdir, 'albedo_%s.png' % tag), optimize=True)
-        Image.fromarray(m['lights'], 'RGB').save(os.path.join(texdir, 'lights_%s.png' % tag), optimize=True)
-        Image.fromarray(m['clouds'], 'L').save(os.path.join(texdir, 'clouds_%s.png' % tag), optimize=True)
+        # lights (sqrt-encoded RGB) + cloud coverage in alpha: one texture lookup instead of two
+        Image.fromarray(np.dstack([m['lights'], m['clouds']]), 'RGBA').save(
+            os.path.join(texdir, 'lights_%s.png' % tag), optimize=True)
         log('wrote %s' % tag)
 
 
