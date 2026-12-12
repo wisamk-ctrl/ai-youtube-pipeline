@@ -243,8 +243,8 @@ def earth_material(light_strength):
     nb.link(wind.outputs['Fac'], rough.inputs['Value'])
     rough.inputs['From Min'].default_value = 0.35
     rough.inputs['From Max'].default_value = 0.65
-    rough.inputs['To Min'].default_value = 0.18
-    rough.inputs['To Max'].default_value = 0.34
+    rough.inputs['To Min'].default_value = 0.09
+    rough.inputs['To Max'].default_value = 0.20
     gl = nb.n('ShaderNodeBsdfGlossy', distribution='GGX')
     gl.inputs['Color'].default_value = (1, 1, 1, 1)
     nb.link(rough.outputs['Result'], gl.inputs['Roughness'])

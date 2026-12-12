@@ -416,7 +416,8 @@ def gen_maps(lon0, lon1, lat0, lat1, ppd, seed, with_relief=True, log=print):
         la = lat1 - (yy + rng.random(n)) / ppd
         lo = lon0 + (xx + rng.random(n)) / ppd
         for a, o in zip(la, lo):
-            city(a, o, popmax * rng.random() ** 3 + 0.003, white, bright, pts_scale=1.0)
+            bi = bright * min(float(rng.lognormal(-0.35, 0.9)), 4.0)   # towns differ a lot in brightness
+            city(a, o, popmax * rng.random() ** 3 + 0.003, white, bi, pts_scale=1.0)
 
     dscale = (80.0 / ppd) ** 2           # villages per pixel scale with pixel area
     scatter_mask(nile * land, 0.08 * dscale, .2, 0.35, 0.05)
@@ -427,7 +428,7 @@ def gen_maps(lon0, lon1, lat0, lat1, ppd, seed, with_relief=True, log=print):
     for a0, a1, o0, o1, dens, br in RURAL:
         m = ((LAT > a0) & (LAT < a1) & (LON > o0) & (LON < o1)).astype(np.float32) * land
         m *= (0.3 + 1.4 * smoothstep(0.35, 0.75, n2))
-        scatter_mask(m, 0.7 * dens / (ppd * ppd), .3, br * 0.22, 0.03)
+        scatter_mask(m, 0.55 * dens / (ppd * ppd), .3, br * 0.22, 0.03)
     log('cities + villages done')
     # roads
     for (a0, o0), (a1, o1) in ROADS:
@@ -491,6 +492,8 @@ def gen_maps(lon0, lon1, lat0, lat1, ppd, seed, with_relief=True, log=print):
     rgb = (lum[..., None] * ((1 - fw[..., None]) * amber + fw[..., None] * white))
     rgb = rgb * (1 - core[..., None] * 0.5) + lum[..., None] * hot * core[..., None] * 0.5
     rgb += halo[..., None] * amber * 0.9
+    # faint continuous wash between settlements (roads, farms, small lights below one pixel)
+    rgb += (gblur(lum, 3.0 * ppd / 80) * 0.22 + gblur(lum, 9 * ppd / 80) * 0.10)[..., None] * amber
     fl = 1 - np.exp(-df)
     rgb += fl[..., None] * np.array([1.0, 0.45, 0.12], np.float32) + gblur(fl, 2 * ppd / 80)[..., None] * \
         np.array([1.0, 0.4, 0.1], np.float32) * 0.4
