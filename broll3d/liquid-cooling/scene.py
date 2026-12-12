@@ -44,8 +44,9 @@ def mat(name, col, rough=0.5, metal=0.0, emit=None, estr=0.0, coat=0.0, trans=0.
     if emit: b.inputs["Emission Color"].default_value = lin(emit); b.inputs["Emission Strength"].default_value = estr
     return m
 
-def liquid(name, col, dens):
-    m = mat(name, "#ffffff", 0.0, 0.0, trans=1.0, ior=1.33); nt = m.node_tree
+def liquid(name, col, dens, tint="#ffffff"):
+    """clear coolant: transmission tinted per interface (reads at low bounce counts) + light volume absorption"""
+    m = mat(name, tint, 0.0, 0.0, trans=1.0, ior=1.33); nt = m.node_tree
     va = nt.nodes.new("ShaderNodeVolumeAbsorption"); va.inputs["Color"].default_value = lin(col); va.inputs["Density"].default_value = dens
     nt.links.new(va.outputs[0], nt.nodes["Material Output"].inputs["Volume"]); return m
 
@@ -120,8 +121,8 @@ M = dict(pcb=pcb_mat(), nickel=brushed("nickel", "#c9ccd2", 0.16), copper=mat("c
          chrome=smudge(mat("chrome", "#e8e8ee", 0.06, 1.0), 0.05, 0.16, 90.0), brass=mat("brass", "#D9B13B", 0.2, 1.0),
          black=mat("blackplastic", "#0c0b12", 0.45, 0.0, coat=0.2), chip=mat("chip", "#141419", 0.3),
          alu=brushed("alu", "#a7adb8", 0.3), sc=mat("spreadc", "#1D4ED8", 0.3, 1.0), sm=mat("spreadm", "#a02a86", 0.3, 1.0),
-         tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 380.0),
-         warm=liquid("warm", "#FFD27A", 380.0), acryl=smudge(mat("acrylic", "#ffffff", 0.02, 0.0, trans=1.0, ior=1.49), 0.02, 0.2, 70.0),
+         tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 150.0, tint="#5fe0f2"),
+         warm=liquid("warm", "#FFD27A", 150.0, tint="#ffc457"), acryl=smudge(mat("acrylic", "#ffffff", 0.02, 0.0, trans=1.0, ior=1.49), 0.02, 0.2, 70.0),
          smd=mat("smd", "#8f7f66", 0.5), led=mat("led", "#000000", 0.3, 0.0, "#22D3EE", 30))
 M["led"].cycles.emission_sampling = 'NONE'
 
@@ -267,7 +268,7 @@ L.new(mx.outputs[0], N["World Output"].inputs[0])
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.use_persistent_data = True; cy_clamp = 8.0
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.sample_clamp_indirect = cy_clamp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.sample_clamp_indirect = cy_clamp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'FAST'
 cy.max_bounces = 5; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 4
 cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; sc.world.light_settings.distance = 0.05
