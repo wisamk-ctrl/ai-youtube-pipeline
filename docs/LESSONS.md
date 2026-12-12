@@ -1491,6 +1491,9 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **After release (same day):** the Arabic upload went out titled «جايتكس» with the same spelling in one chapter line,
   though `reviewed/<week>/plan.json` already said «جيتكس»: `scripts/apply_reviewed.py` copied the reviewed plan only
   when the output folder had none, and the render reused the earlier run's plan. The reviewed plan now always wins.
+  The chapter line comes from the script's `[Section]` title, not the plan: the earlier «chapter heading» fix had
+  edited the plan, so the script heading stayed «جايتكس». A written heading is MSA spelling even where the spoken line
+  keeps the voice's form.
   The English My View photo (meant as the government hall) was a robot head: a photo is checked by looking at it, not
   by its gallery name. A `Local:` photo replaced under the same name is now made again (the shot cache keys it by its
   bytes, `visual_assets.shot_cache_key`).
