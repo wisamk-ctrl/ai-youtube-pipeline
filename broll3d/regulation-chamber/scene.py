@@ -133,17 +133,17 @@ def wood_mat(name, dark="#3a2417", light="#6b4529", rough=0.30, coat=0.0, curved
     if curved_r: vec = arc_coords(N, L, curved_r)
     else: vec = N.new("ShaderNodeTexCoord").outputs["Object"]
     mp = node(N, "ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.2, 26.0, 26.0); L.new(vec, mp.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=6.0, Roughness=0.55, Distortion=0.6); L.new(mp.outputs[0], n1.inputs[0])
-    wv = node(N, "ShaderNodeTexWave", Scale=0.9, Distortion=7.0, Detail=3.0); wv.wave_type = 'BANDS'; wv.bands_direction = 'Y'
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=3.0, Roughness=0.55, Distortion=0.6); L.new(mp.outputs[0], n1.inputs[0])
+    wv = node(N, "ShaderNodeTexWave", Scale=0.9, Distortion=7.0, Detail=2.0); wv.wave_type = 'BANDS'; wv.bands_direction = 'Y'
     L.new(mp.outputs[0], wv.inputs[0])
     g = math_n(N, L, 'MULTIPLY', n1.outputs[0], wv.outputs[1])
     g = maprange(N, L, g, 0.05, 0.55)
     col = mixc(N, L, g, lin(dark), lin(light))
     L.new(col, b.inputs["Base Color"])
     mp2 = node(N, "ShaderNodeMapping"); mp2.inputs["Scale"].default_value = (8.0, 600.0, 600.0); L.new(vec, mp2.inputs[0])
-    pores = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=2.0); L.new(mp2.outputs[0], pores.inputs[0])
+    pores = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=0.0); L.new(mp2.outputs[0], pores.inputs[0])
     bump(N, L, b, math_n(N, L, 'ADD', pores.outputs[0], g), 0.12, 0.0015)
-    sm = node(N, "ShaderNodeTexNoise", Scale=2.5, Detail=4.0); L.new(vec, sm.inputs[0])
+    sm = node(N, "ShaderNodeTexNoise", Scale=2.5, Detail=1.0); L.new(vec, sm.inputs[0])
     L.new(maprange(N, L, sm.outputs[0], 0.35, 0.7, rough - 0.08, rough + 0.12), b.inputs["Roughness"])
     return m
 
@@ -160,11 +160,11 @@ def marble_mat():
     # veins: distorted noise, offset per tile so tiles don't continue each other
     off = N.new("ShaderNodeVectorMath"); off.operation = 'MULTIPLY_ADD'
     L.new(wn.outputs["Color"], off.inputs[0]); off.inputs[1].default_value = (37.0, 53.0, 11.0); L.new(vec, off.inputs[2])
-    vn = node(N, "ShaderNodeTexNoise", Scale=0.7, Detail=6.0, Roughness=0.62, Distortion=1.4); L.new(off.outputs[0], vn.inputs[0])
+    vn = node(N, "ShaderNodeTexNoise", Scale=0.7, Detail=4.0, Roughness=0.62, Distortion=1.4); L.new(off.outputs[0], vn.inputs[0])
     vein = maprange(N, L, math_n(N, L, 'ABSOLUTE', math_n(N, L, 'SUBTRACT', vn.outputs[0], 0.5)), 0.0, 0.018, 1.0, 0.0)
     vein2 = maprange(N, L, math_n(N, L, 'ABSOLUTE', math_n(N, L, 'SUBTRACT', vn.outputs[0], 0.5)), 0.0, 0.07, 0.35, 0.0)
     v = math_n(N, L, 'MAXIMUM', vein, vein2)
-    cloud = node(N, "ShaderNodeTexNoise", Scale=1.6, Detail=5.0); L.new(off.outputs[0], cloud.inputs[0])
+    cloud = node(N, "ShaderNodeTexNoise", Scale=1.6, Detail=2.0); L.new(off.outputs[0], cloud.inputs[0])
     base = mixc(N, L, maprange(N, L, cloud.outputs[0], 0.3, 0.7), lin("#ece3d3"), lin("#d9cbb4"))
     tint = mixc(N, L, math_n(N, L, 'MULTIPLY', wn.outputs["Value"], 0.5), base, lin("#cdbfa8"))
     col = mixc(N, L, v, tint, lin("#9d917f"))
@@ -174,7 +174,7 @@ def marble_mat():
     joint = maprange(N, L, j, 0.0015, 0.003, 1.0, 0.0)
     col = mixc(N, L, joint, col, lin("#8a8072"))
     L.new(col, b.inputs["Base Color"])
-    sm = node(N, "ShaderNodeTexNoise", Scale=0.9, Detail=6.0, Roughness=0.7); L.new(vec, sm.inputs[0])
+    sm = node(N, "ShaderNodeTexNoise", Scale=0.9, Detail=2.0, Roughness=0.7); L.new(vec, sm.inputs[0])
     r = maprange(N, L, sm.outputs[0], 0.3, 0.75, 0.09, 0.26)
     L.new(math_n(N, L, 'MAXIMUM', r, math_n(N, L, 'MULTIPLY', joint, 0.6)), b.inputs["Roughness"])
     bump(N, L, b, math_n(N, L, 'SUBTRACT', 1.0, joint), 0.25, 0.0015)
@@ -189,7 +189,7 @@ def stone_mat(name="travertine", col="#cdbca0", tile=(1.6, 0.8), rough=0.6):
     jx = math_n(N, L, 'PINGPONG', h, tile[0] / 2); jz = math_n(N, L, 'PINGPONG', sp.outputs[2], tile[1] / 2)
     joint = maprange(N, L, math_n(N, L, 'MINIMUM', jx, jz), 0.002, 0.004, 1.0, 0.0)
     st = N.new("ShaderNodeMapping"); st.inputs["Scale"].default_value = (3.0, 3.0, 14.0); L.new(vec, st.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.5, Detail=8.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.5, Detail=4.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
     pores = node(N, "ShaderNodeTexVoronoi", Scale=90.0); L.new(vec, pores.inputs["Vector"])
     pore = maprange(N, L, pores.outputs["Distance"], 0.02, 0.08, 1.0, 0.0)
     c = mixc(N, L, maprange(N, L, n1.outputs[0], 0.35, 0.7), lin(col), [x * 0.86 for x in lin(col)[:3]] + [1])
@@ -203,7 +203,7 @@ def simple(name, col, rough=0.5, metal=0.0, coat=0.0, noise_rough=0.0, aniso=0.0
     m, N, L, b = new_mat(name); pr(m, col, rough, metal, coat)
     if aniso: b.inputs["Anisotropic"].default_value = aniso
     if noise_rough:
-        nz = node(N, "ShaderNodeTexNoise", Scale=18.0, Detail=5.0); L.new(N.new("ShaderNodeTexCoord").outputs["Object"], nz.inputs[0])
+        nz = node(N, "ShaderNodeTexNoise", Scale=18.0, Detail=2.0); L.new(N.new("ShaderNodeTexCoord").outputs["Object"], nz.inputs[0])
         L.new(maprange(N, L, nz.outputs[0], 0.3, 0.7, rough - noise_rough, rough + noise_rough), b.inputs["Roughness"])
         bump(N, L, b, nz.outputs[0], 0.03, 0.001)
     return m
@@ -243,7 +243,7 @@ def mashrabiya_mat():
     L.new(yz.outputs[0], mp.inputs[0])
     it = N.new("ShaderNodeTexImage"); it.image = img; it.interpolation = 'Linear'; L.new(mp.outputs[0], it.inputs[0])
     L.new(maprange(N, L, it.outputs["Color"], 0.35, 0.65), b.inputs["Alpha"])
-    nz = node(N, "ShaderNodeTexNoise", Scale=12.0, Detail=5.0); L.new(tc.outputs["Object"], nz.inputs[0])
+    nz = node(N, "ShaderNodeTexNoise", Scale=12.0, Detail=2.0); L.new(tc.outputs["Object"], nz.inputs[0])
     L.new(mixc(N, L, maprange(N, L, nz.outputs[0], 0.3, 0.7), lin("#6b5038"), lin("#4a3627")), b.inputs["Base Color"])
     L.new(maprange(N, L, nz.outputs[0], 0.3, 0.7, 0.32, 0.55), b.inputs["Roughness"])
     try: m.surface_render_method = 'DITHERED'
@@ -573,12 +573,12 @@ to_sun = Vector((SUN_H[0] * math.cos(SUN_EL), SUN_H[1] * math.cos(SUN_EL), math.
 sun, sld = light("sun", 'SUN', (0, 0, 20), 11.0, (1.0, 0.74, 0.50))
 sun.rotation_euler = to_sun.to_track_quat('Z', 'Y').to_euler(); sld.angle = math.radians(0.35)
 # warm cove light around the ceiling edge of the horseshoe (practical), and an indigo ambient fill
-for (x, y, sx, sy) in ((0, 7.5, 14.0, 0.3), (9.8, 0.0, 0.3, 16.0)):
+for (x, y, sx, sy) in ((0, 7.5, 14.0, 0.3),):
     light("cove_" + str(x), 'AREA', (x, y, ROOM_Z - 0.15), 180.0 if sx > 1 else 260.0, (1.0, 0.80, 0.60), sx, sy)
 light("indigo_fill", 'AREA', (2.0, -1.0, ROOM_Z - 0.3), 340.0, lin("#4c46c8"), 12.0, 12.0)
 light("display_spill", 'AREA', (0, ROOM_Y1 - 0.6, 3.0), 120.0, lin("#3b5fe0"), 8.0, 2.6, rot=(math.radians(-90), 0, 0))
 # east-wall grazers (warm white, from a hidden bronze slot at floor level)
-light("east_graze", 'AREA', (ROOM_X1 - 0.3, 0, 0.25), 220.0, (1.0, 0.76, 0.52), 0.15, 18.0, rot=(0, math.radians(-20), 0))
+if False: light("east_graze", 'AREA', (ROOM_X1 - 0.3, 0, 0.25), 220.0, (1.0, 0.76, 0.52), 0.15, 18.0, rot=(0, math.radians(-20), 0))
 
 # world: Nishita sky, sun direction matched to the lamp (disc off; the lamp carries the direct light)
 w = bpy.data.worlds.new("sky"); sc.world = w
@@ -617,14 +617,14 @@ for f in range(-2, NF + 4):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.045
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'FAST'
+try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0
-cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 7
+cy.use_auto_tile = True; cy.tile_size = 2048; cy.seed = 7
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
