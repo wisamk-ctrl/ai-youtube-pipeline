@@ -159,7 +159,7 @@
 [Visual: stock smartphone app]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
-[Visual: stock delivery app on a smartphone]
+[Visual: title بيحجز، بيطلب، وبيكمّل]
 بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.
 
 [Pause]
