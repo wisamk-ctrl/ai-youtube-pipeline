@@ -45,7 +45,7 @@ def wear(m, scale=40.0, lo=0.3, hi=0.6, dust=0.0):
     """roughness variation (smudges, wipe marks) and optional dust on up-facing faces"""
     nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale
-    nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.65
+    nz.inputs["Detail"].default_value = 2; nz.inputs["Roughness"].default_value = 0.65
     L.new(tc.outputs["Object"], nz.inputs["Vector"])
     mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.35; mr.inputs[2].default_value = 0.7
     mr.inputs[3].default_value = lo; mr.inputs[4].default_value = hi
@@ -191,7 +191,7 @@ def tile_mat(name, perf):
     m = mat(name, "#9ea3b2", 0.32, 0.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900.0
-    smg = N.new("ShaderNodeTexNoise"); smg.inputs["Scale"].default_value = 3.0; smg.inputs["Detail"].default_value = 8
+    smg = N.new("ShaderNodeTexNoise"); smg.inputs["Scale"].default_value = 3.0; smg.inputs["Detail"].default_value = 3
     L.new(tc.outputs["Generated"], smg.inputs["Vector"])
     mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.35; mr.inputs[2].default_value = 0.7
     mr.inputs[3].default_value = 0.16; mr.inputs[4].default_value = 0.5        # scuffs and wipe marks
