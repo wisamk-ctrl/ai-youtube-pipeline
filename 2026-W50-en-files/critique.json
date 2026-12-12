@@ -155,5 +155,78 @@
     ],
     "stable": true,
     "language": "en"
+  },
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 10,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 9,
+    "verdict": "Clean, well-paced and properly sourced; fix the ambiguous 'its chips', label or soften the buffer-time advice, and stop the first story echoing the hook, then record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of carrying on",
+        "quote": "it expands the authority's mandate to licensing data centres"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two different things",
+        "quote": "the agent from Perplexity, the AI search engine company, runs on its chips"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "said it's working on cybersecurity and on encryption that can stand up to quantum computers"
+      },
+      {
+        "axis": "flow",
+        "severity": "minor",
+        "rule": "Transition that reads as translated",
+        "quote": "Who's going to feel this difference here?"
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Personal view not labelled as Wissam's view, mixed into analysis",
+        "quote": "So supply plans for AI projects need some buffer time."
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "runs on its chips",
+        "problem": "A listener cannot tell whether 'its chips' means Perplexity's or NVIDIA's chips, and it is the core fact of the story.",
+        "fix": "Rewrite as: 'According to NVIDIA, the agent from Perplexity, the AI search engine company, runs on NVIDIA chips in the cloud.'"
+      },
+      {
+        "where": "supply plans for AI projects",
+        "problem": "The presenter slips an unlabelled recommendation into the reported analysis, so it sounds like news rather than opinion.",
+        "fix": "Make it conditional and descriptive: 'So teams planning AI projects may find delivery timelines less predictable.' Or move the buffer-time advice into a labelled 'Wissam's view' segment."
+      },
+      {
+        "where": "expands the authority's mandate to licensing",
+        "problem": "The listener hears the hook's licensing fact again instead of something new, so the first story feels like it is repeating itself.",
+        "fix": "Build on the hook rather than repeat it: 'Licensing data centres now falls to that renamed authority, a first for the country's digital infrastructure.' Lead with the rename and who now holds the power."
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 9,
+        "pacing": 10,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
   }
 ]

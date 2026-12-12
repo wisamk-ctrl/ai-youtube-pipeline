@@ -1,14 +1,9 @@
 [Section: Opening]
 
 [Face]
-A new law in the UAE puts data centres under official licensing.
-
-[Visual: source 4b4c608ce5]
-And the same week, G42 says the UAE's data centres can serve
+A new UAE law puts data centres under official licensing.
 
 [Pause]
-
-nearly half of Africa.
 
 [Visual: stock long data centre corridor with server racks, blue light]
 So who's going to license the place where your AI actually runs?
@@ -19,7 +14,7 @@ So who's going to license the place where your AI actually runs?
 In this episode: who's writing the rules for AI in our region.
 
 [Face]
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Turkey and Africa.
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek, and I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause 2s]
 
@@ -29,7 +24,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 Let's start with the story closest to home.
 
 [Visual: source b0b7a92294]
-According to Gulf News, the UAE announced a new law this week.
+The details come from Gulf News.
 
 [Visual: source e350f29851]
 Khaleej Times reported the same story.
@@ -37,7 +32,7 @@ Khaleej Times reported the same story.
 [Pause]
 
 [Visual: title The authority gets a new name]
-The law renames the Telecommunications Regulatory Authority, known as the TDRA.
+The law gives the telecom regulator, the TDRA, a new name: the National Telecommunications Authority.
 
 [Visual: stock rows of servers inside a data centre hall]
 More importantly, it expands the authority's mandate to licensing data centres.
@@ -50,11 +45,15 @@ And what exactly will the licence require? That's what we still need to see.
 The same week, the Emirates News Agency, WAM, carried remarks from G42, the Abu Dhabi AI company.
 
 [Visual: stock digital globe with glowing network connections animation]
-On top of the nearly half of Africa we mentioned, the company says those same data centres could also serve
+The company says the UAE's data centres could serve
 
 [Pause]
 
-more than half of Europe.
+nearly half of Africa,
+
+[Pause]
+
+and more than half of Europe.
 
 [On-Screen Text: G42's claim: nearly half of Africa and more than half of Europe]
 
@@ -69,7 +68,7 @@ And Semafor reports that G42 has hit a milestone in building the UAE-US AI campu
 
 [Pause]
 
-That's the news. Now let's read it.
+That's the news. Here's what it means.
 
 [Visual: title What does it mean?]
 
@@ -77,6 +76,8 @@ The UAE is building a lot of computing power.
 
 [Visual: title An official licensing body]
 At the same time, it's putting an official body in charge of licensing the buildings that run that power.
+
+[Pause]
 
 [Visual: title Where does the model run?]
 So the question "where does the model run?" now has a licensing authority behind it. It's not just a technical question anymore.
@@ -91,11 +92,15 @@ A company hosting data or AI systems in the UAE may end up dealing with a licens
 [Visual: stock compliance team reviewing paperwork in an office]
 So procurement, data localisation and compliance could get a clear reference point: the licence itself.
 
+[Pause]
+
 [Visual: stock world map with glowing data connections]
 And for companies in Africa and Europe, if G42's claim holds up, the UAE becomes a hosting option worth taking seriously.
 
 [Visual: stock employee working on a laptop in an office]
 And you, as an employee? The data centre your tools run on could soon hold a UAE licence, and you can ask about it.
+
+[Pause]
 
 [Visual: stock abstract network nodes animation]
 And that's the thread running through this whole episode: who controls AI in the region? The rules on that question are being written right now.
@@ -124,14 +129,20 @@ I think licensing is a logical step.
 [Visual: stock engineers walking through a data centre hall]
 If you build a facility that runs sensitive systems, you're responsible for what happens inside it.
 
+[Pause]
+
 [Visual: title The responsibility sits with the facility owner]
 Just as a factory owner is responsible for safety there, a data centre owner is responsible for what it hosts.
 
 [Visual: stock checklist and audit documents on a desk]
 The practical part is that a licence gives companies a clear question to ask, instead of general promises.
 
+[Pause]
+
 [Visual: title Auditing from day one]
 And if auditing and logs are built in from day one, this could become an advantage for the region, not a burden.
+
+[Pause]
 
 [Visual: stock small team working on laptops in a bright office]
 But there's another side worth talking about.
@@ -155,6 +166,8 @@ According to The National, Meta has launched its AI agent in the UAE and the res
 
 [Visual: source 7811feace0]
 It's called Muse, and it doesn't just answer questions.
+
+[Pause]
 
 [Visual: title Muse: it books, it orders, it follows through]
 It opens a browser, fills in forms and chases up a refund request.
@@ -225,6 +238,8 @@ Because the question now is: does the customer reach you through your own app, o
 [Visual: stock customer data flowing between devices animation]
 And that changes who owns the customer relationship, and where the data flows.
 
+[Pause]
+
 [Visual: stock cyber security shield animation]
 Security teams may start seeing agents filling in forms on their websites.
 
@@ -246,7 +261,7 @@ And can you see and audit the orders the agent places?
 [Section: NVIDIA before lawmakers]
 
 [Visual: stock computer chip under light macro]
-Now, the world of chips.
+Next, chips.
 
 [Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
 Jensen Huang, the CEO of NVIDIA, spoke before US lawmakers.
@@ -265,8 +280,10 @@ After the closed-door hearing, lawmakers slammed him, according to CNBC.
 [Visual: source 3568053c67]
 And a few days earlier, AP wrote that NVIDIA would face more scrutiny after a tough week for Huang in Washington.
 
+[Pause]
+
 [Visual: stock semiconductor chips moving on an automated production line]
-What's come out so far: NVIDIA wants to lease its systems to cloud providers outside the US instead of selling them, and keep ownership itself.
+According to NVIDIA's published remarks, it wants to lease its systems to cloud providers outside the US instead of selling them, and keep ownership itself.
 
 And who exactly will the change apply to, and from when? That's what we still need to see.
 
@@ -290,6 +307,8 @@ So supply plans for AI projects need some buffer time.
 
 And while the region writes the rules for its infrastructure, the rules for supply are being written in Washington.
 
+[Pause]
+
 [Visual: title A question for your distributor or cloud provider]
 The question worth asking your distributor or cloud provider: what will the new approach require from buyers here?
 
@@ -303,13 +322,13 @@ We'll be watching whether NVIDIA publishes the rest of the details.
 [Section: Koç buys Güntner]
 
 [Visual: stock data centre cooling fans and industrial units]
-From Turkey, a story about the layer nobody sees.
+From Türkiye, a story about the layer nobody sees.
 
 [Visual: source 4f2dcd648c]
 This one's from Bloomberg.
 
 [Visual: number 75% | Koç's stake in Güntner]
-Turkey's Koç Group is buying 75% of Güntner, a German cooling company.
+Türkiye's Koç Group is buying 75% of Güntner, a German cooling company.
 
 And the deal values the whole company, according to Bloomberg,
 
@@ -321,7 +340,7 @@ at about $1.8 billion.
 [On-Screen Text: Koç → 75% of Güntner · Whole-company valuation: $1.8 billion (Bloomberg) · $1.83 billion (TRT World)]
 
 [Visual: stock large data centre building exterior with cooling units]
-And according to TRT World, the eye is on the expansion of AI data centres.
+And according to TRT World, Koç has its eye on the expansion of AI data centres.
 
 Why does this matter to us here in the region?
 
@@ -334,20 +353,22 @@ Cooling is a big challenge for any data centre, especially with Gulf summer heat
 And a group from our region is buying a company in that physical layer.
 
 [Visual: title A question for operators]
-The question for operators: will Güntner's products reach projects in the Gulf and Turkey?
+The question for operators: will Güntner's products reach projects in the Gulf and Türkiye?
 
 [Pause 2s]
 
 [Section: An agent on your device]
 
 [Visual: title The company's own words]
-So, what about the other agent story?
+One more agent story, this time on your own device.
 
 [Visual: source f86062a39c]
 This is NVIDIA's own account, on its blog.
 
 [Visual: stock long data centre corridor with server racks, blue light]
 According to NVIDIA, the agent from Perplexity, the AI search engine company, runs on its chips in the cloud.
+
+[Pause]
 
 [Visual: title A local version on your device]
 And there's a version that runs locally on NVIDIA desktop machines, with open models from NVIDIA.
@@ -360,7 +381,7 @@ NVIDIA says that way the data stays fully private.
 On the other hand, etisalat said at GITEX that sovereign AI means control.
 
 [Visual: stock AI processor on a circuit board close-up]
-And its AI factory runs on American NVIDIA chips, according to Tech Times.
+And its AI factory, a data centre built to run AI, runs on American NVIDIA chips, according to Tech Times.
 
 [Visual: photo Jensen Huang | Jensen Huang, CEO of NVIDIA]
 And Bloomberg describes Huang as turning NVIDIA into the world's gatekeeper of computing power.
@@ -411,6 +432,8 @@ A few days earlier, the US National Security Agency, the NSA, together with the 
 [Visual: stock quantum computing processor close-up]
 The statement called for an immediate move to encryption that can stand up to quantum computers.
 
+[Pause]
+
 [Visual: photo Sam Altman | Sam Altman, CEO of OpenAI]
 And OpenAI's CEO, Sam Altman, talked about this on a podcast.
 
@@ -432,11 +455,13 @@ Our banks and government bodies use the same kinds of encryption that are common
 [Visual: title Technology Innovation Institute · Abu Dhabi]
 And the Technology Innovation Institute, TII, in Abu Dhabi said it's working on cybersecurity and on encryption that can stand up to quantum computers, and it brought that work to GITEX.
 
+[Pause]
+
 [Visual: title Encryption is our issue now]
 So encryption is now an issue right here, not just in Washington.
 
 [Visual: stock information security team at work in an office]
-The question for your CISO: do we have an inventory of where we use encryption? And do we have a migration plan?
+The question for your chief information security officer, your CISO: do we have an inventory of where we use encryption? And do we have a migration plan?
 
 [Pause 2s]
 
@@ -449,6 +474,8 @@ The week's radar, quickly.
 At GITEX, George Osborne, the former UK finance minister, talked about who's really making the call.
 
 Osborne now leads OpenAI's work with countries, and he said it's governments that are making the call.
+
+[Pause]
 
 [Visual: source 0ba471c408]
 And according to The National, he pointed to the UAE as an example. Which brings us back to the same question of control we started with.
@@ -476,6 +503,8 @@ It's called Compass One, and it routes every request based on policy, sovereignt
 
 And it rejects anything outside the rules, with a clear reason.
 
+[Pause]
+
 [Visual: stock language model neural network animation]
 It includes a catalogue of Emirati models, like Jais.
 
@@ -500,8 +529,12 @@ Second: agents now book and order things for us.
 [Visual: title Build your own agent, or live inside someone else's?]
 And brands in the region face a decision: be inside someone else's agent, build their own, or both.
 
+[Pause]
+
 [Visual: stock global semiconductor chip supply circuit animation]
 Third: the rules on chip sales and the rules on encryption are being written elsewhere, and their impact reaches us here.
+
+[Pause]
 
 [Visual: title What to watch]
 So what are we watching?
