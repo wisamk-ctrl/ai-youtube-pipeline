@@ -808,7 +808,7 @@ def barrier(name, lane_y, closed, M):
         # the beacon really lights the held cases
         lt = bpy.data.lights.new(f"{name}_beacon", "POINT")
         lt.color = AMBER[:3]
-        lt.energy = 140
+        lt.energy = 380
         lt.shadow_soft_size = 0.03
         lo = bpy.data.objects.new(f"{name}_beaconLo", lt)
         lo.location = top
@@ -821,8 +821,8 @@ def barrier(name, lane_y, closed, M):
     cyl(f"{name}_hubc", 0.045, 0.05, (0.0, 0.0, 0.0), M["steel"], axis="X", verts=24, parent=hub)
     box(f"{name}_clamp", (0.05, 0.12, 0.07), (0, -0.07, 0), M["mid_paint"], bevel=0.006, parent=hub)
     arm_len = 1.25
-    cyl(f"{name}_arm", 0.026, arm_len, (0, -0.1 - arm_len / 2, 0), M["arm_amber" if closed else "arm"], axis="Y", verts=20, parent=hub)
-    box(f"{name}_armled", (0.008, arm_len - 0.12, 0.008), (0, -0.1 - arm_len / 2, 0.026), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
+    cyl(f"{name}_arm", 0.034, arm_len, (0, -0.1 - arm_len / 2, 0), M["arm_amber" if closed else "arm"], axis="Y", verts=20, parent=hub)
+    box(f"{name}_armled", (0.012, arm_len - 0.12, 0.008), (0, -0.1 - arm_len / 2, 0.034), M["led_amber" if closed else "led_cyan"], bevel=0.0, parent=hub)
     cyl(f"{name}_tip", 0.03, 0.05, (0, -0.1 - arm_len, 0), M["rubber"], axis="Y", verts=20, parent=hub)
     if closed:
         # fork rest that the lowered boom sits in, on the near side
@@ -1241,7 +1241,7 @@ def render_setup(args):
     compositor(sc)
 
 
-EXPOSURE = -0.4
+EXPOSURE = 0.15
 
 
 def compositor(sc):
@@ -1353,7 +1353,7 @@ def build(args):
     fx = BARRIER_X + 0.4
     spot("pool_open_a", (0.62, 0.80, 1.0, 1), 520, (fx, LANES["open_a"], 2.9), (fx - 0.6, LANES["open_a"], 0.8), 46)
     spot("pool_open_b", (0.62, 0.80, 1.0, 1), 520, (fx, LANES["open_b"], 2.9), (fx - 0.4, LANES["open_b"], 0.8), 46)
-    spot("pool_closed", AMBER, 300, (fx, LANES["closed"], 2.9), (fx - 1.4, LANES["closed"], 0.8), 44)
+    spot("pool_closed", AMBER, 650, (fx, LANES["closed"], 2.9), (fx - 1.4, LANES["closed"], 0.8), 44)
     spot("pool_up_a", AZURE, 280, (0.0, LANES["open_a"], 3.2), (0.2, LANES["open_a"], 0.8), 40)
     spot("pool_up_b", AZURE, 280, (0.4, LANES["open_b"], 3.2), (0.6, LANES["open_b"], 0.8), 40)
     # cool practical spill out of the X-ray tunnel exit
