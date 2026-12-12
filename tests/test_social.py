@@ -803,3 +803,95 @@ def test_settle_never_touches_unconfirmed_posts_from_other_services():
          {"id": "s#2", "posts": {"tiktok": {"status": "posted", "via": "buffer", "buffer_id": "p2"}}}]
     assert social.settle_unconfirmed(q, bf) == [] and http.calls == []
     assert q[0]["posts"]["instagram"]["status"] == "unconfirmed"
+
+
+# ── Instagram through our own Meta app (2026-12-12): a Facebook-login token (EAA…) on graph.facebook.com ─────
+IG_CFG = {**CFG, "social": {**CFG["social"], "platforms": ["instagram"], "instagram_user_id": "1784"}}
+IG_ENTRY = {"url": "https://example.com/a.mp4", "title": "Clip", "captions": {"instagram": "IG text"}}
+
+
+def test_instagram_with_a_given_account_posts_on_the_facebook_graph_host():
+    http = FakeHttp({("POST", "/1784/media_publish"): {"id": "M1"}, ("POST", "/1784/media"): {"id": "C1"},
+                     ("GET", "/C1"): {"status_code": "FINISHED"}, ("GET", "/M1"): {"permalink": "https://www.instagram.com/reel/X/"},
+                     ("GET", "/1784"): {"username": "aithisweekme"}})
+    ig = social.Instagram("tok", base=social.FB_GRAPH, uid="1784", http=http, sleep=lambda s: None)
+    assert ig.whoami() == "aithisweekme"
+    assert ig.post_reel("https://x/v.mp4", "caption") == "M1" and ig.stage == "done"
+    assert ig.permalink("M1") == "https://www.instagram.com/reel/X/"
+    assert all(u.startswith("https://graph.facebook.com/v23.0/") for m, u, kw in http.calls)
+    assert not any(u.endswith("/me") for m, u, kw in http.calls)          # the account is given, not looked up
+
+
+def _own_app(monkeypatch, whoami=lambda self: "aithisweekme"):
+    for k in ("INSTAGRAM_TOKEN", "BUFFER_API_KEY", "COMPOSIO_API_KEY", "INSTAGRAM_USER_ID"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("INSTAGRAM_GRAPH_TOKEN", "EAAtoken")
+    monkeypatch.setattr(social.Instagram, "whoami", whoami)
+    monkeypatch.setattr(social.Instagram, "permalink", lambda self, mid: f"https://www.instagram.com/reel/{mid}/")
+
+
+def test_own_app_token_posts_the_reel_and_records_its_link(monkeypatch):
+    _own_app(monkeypatch)
+    seen = {}
+
+    def reel(self, url, text, cover_url="", **kw):
+        seen.update(base=self.base, uid=self.uid, url=url, text=text)
+        self.ai_label, self.cover, self.stage = "set", "no cover", "done"
+        return "M1"
+    monkeypatch.setattr(social.Instagram, "post_reel", reel)
+    res = social.posters(IG_CFG)["instagram"](IG_ENTRY, None)
+    assert res == {"media_id": "M1", "url": "https://www.instagram.com/reel/M1/", "via": "own app", "ai_label": "set"}
+    assert seen == {"base": social.FB_GRAPH, "uid": "1784", "url": "https://example.com/a.mp4", "text": "IG text"}
+
+
+def test_own_app_token_that_does_not_answer_leaves_instagram_with_the_relay(monkeypatch):
+    def refused(self):
+        raise RuntimeError("Instagram: HTTP 400 [190]: Invalid OAuth access token")
+    _own_app(monkeypatch, whoami=refused)
+    assert "instagram" not in social.posters(IG_CFG)                       # no relay either: not connected
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: {"via": "composio"})
+    assert social.posters(IG_CFG)["instagram"](IG_ENTRY, None) == {"via": "composio"}
+
+
+def test_own_app_needs_the_account_id_or_the_relay_carries_it(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: {"via": "composio"})
+    cfg = {**IG_CFG, "social": {k: v for k, v in IG_CFG["social"].items() if k != "instagram_user_id"}}
+    assert social.posters(cfg)["instagram"](IG_ENTRY, None) == {"via": "composio"}
+
+
+def test_own_app_refusing_before_anything_is_published_falls_back_to_the_relay(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: {"via": "composio"})
+
+    def refuses_container(self, url, text, cover_url="", **kw):
+        self.stage = "create"
+        raise RuntimeError("Instagram: HTTP 400 [100]: Invalid parameter")
+    monkeypatch.setattr(social.Instagram, "post_reel", refuses_container)
+    res = social.posters(IG_CFG)["instagram"](IG_ENTRY, None)
+    assert res["via"] == "composio" and res["note"].startswith("own app refused")
+
+
+def test_own_app_failing_at_publish_is_never_sent_again_through_the_relay(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    sent = []
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: sent.append(a) or {"via": "composio"})
+
+    def fails_at_publish(self, url, text, cover_url="", **kw):
+        self.stage = "publish"
+        raise RuntimeError("Instagram: HTTP 500: unknown")
+    monkeypatch.setattr(social.Instagram, "post_reel", fails_at_publish)
+    with pytest.raises(social.Unconfirmed):
+        social.posters(IG_CFG)["instagram"](IG_ENTRY, None)
+    assert sent == []
+
+
+def test_an_instagram_login_token_still_comes_first(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("INSTAGRAM_TOKEN", "IGAAtoken")
+    monkeypatch.setattr(social, "instagram_poster", lambda cfg: "login-route")
+    assert social.posters(IG_CFG)["instagram"] == "login-route"

@@ -43,6 +43,7 @@ log = logging.getLogger(__name__)
 from pipeline.publish.release_status import NEEDS, PLATFORMS
 LI = "https://api.linkedin.com"
 IG = "https://graph.instagram.com"
+FB_GRAPH = "https://graph.facebook.com"     # Instagram with a Facebook-login token (EAA…) is served here
 TT = "https://open.tiktokapis.com"
 BUFFER = "https://api.buffer.com"
 COMPOSIO = "https://backend.composio.dev/api/v3.1/tools/execute"
@@ -224,24 +225,42 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
 
 # ── Instagram ────────────────────────────────────────────────────────────────
 class Instagram:
-    def __init__(self, token: str, version: str = "v23.0", http=requests, sleep=time.sleep):
-        self.token, self.v, self.http, self.sleep = token, version, http, sleep
+    """Reels on the Instagram API. Two sign-ins reach it: an Instagram-login token (IGAA…) on graph.instagram.com,
+    where the account is `me`; or a Facebook-login token from our own Meta app (EAA…) on graph.facebook.com
+    (`base=FB_GRAPH`), where the account's id must be given (`uid`)."""
+    ai_label, cover, stage = "", "", ""
+
+    def __init__(self, token: str, version: str = "v23.0", http=requests, sleep=time.sleep, base: str = IG, uid: str = ""):
+        self.token, self.v, self.http, self.sleep, self.base, self.uid = token, version, http, sleep, base, str(uid)
 
     def _get(self, path: str, **params) -> dict[str, Any]:
-        r = self.http.get(f"{IG}/{self.v}/{path}", params={**params, "access_token": self.token}, timeout=60)
+        r = self.http.get(f"{self.base}/{self.v}/{path}", params={**params, "access_token": self.token}, timeout=60)
         return _ok(r, "Instagram")
 
     def _post(self, path: str, **params) -> dict[str, Any]:
-        r = self.http.post(f"{IG}/{self.v}/{path}", data={**params, "access_token": self.token}, timeout=120)
+        r = self.http.post(f"{self.base}/{self.v}/{path}", data={**params, "access_token": self.token}, timeout=120)
         return _ok(r, "Instagram")
 
     def user_id(self) -> str:
-        return str(self._get("me", fields="user_id,username")["user_id"])
+        return self.uid or str(self._get("me", fields="user_id,username")["user_id"])
+
+    def whoami(self) -> str:
+        """The account this token reaches (its username): a cheap check that the token still answers."""
+        return str(self._get(self.uid or "me", fields="username")["username"])
+
+    def permalink(self, media_id: str) -> str:
+        """The Reel's address on Instagram, or "" when it cannot be read (the Reel is out either way)."""
+        try:
+            return str(self._get(str(media_id), fields="permalink").get("permalink") or "")
+        except Exception as exc:  # noqa: BLE001
+            log.info("Instagram permalink not read: %s", exc)
+            return ""
 
     def post_reel(self, video_url: str, text: str, wait_s: int = 600, cover_url: str = "") -> str:
         """A Reel from a public video URL: create the container, wait until Instagram has fetched and processed
         it, publish. Returns the media id. `cover_url`: a public JPEG for the Reel's cover; if Instagram refuses
         it the Reel goes out without (the container is not yet a post), and `self.cover` says which."""
+        self.stage = "create"        # where a failure happened: nothing is public before "publish"
         uid = self.user_id()
         base = dict(media_type="REELS", video_url=video_url, caption=text, share_to_feed="true",
                     is_ai_generated="true")
@@ -268,7 +287,7 @@ class Instagram:
             self.cover = f"refused: {exc}"[:200]
             log.warning("Instagram cover refused, posting without it: %s", exc)
             cid = create()
-        waited = 0
+        waited, self.stage = 0, "wait"
         while True:
             st = self._get(str(cid), fields="status_code,status").get("status_code")
             if st == "FINISHED":
@@ -277,7 +296,10 @@ class Instagram:
                 raise RuntimeError(f"Instagram container {cid}: {st} after {waited} s")
             self.sleep(15)
             waited += 15
-        return str(self._post(f"{uid}/media_publish", creation_id=cid)["id"])
+        self.stage = "publish"
+        mid = str(self._post(f"{uid}/media_publish", creation_id=cid)["id"])
+        self.stage = "done"
+        return mid
 
     @staticmethod
     def refresh(token: str, http=requests) -> str:
@@ -895,6 +917,41 @@ def facebook_page() -> "FacebookPage":
     return FacebookPage(os.environ["FACEBOOK_PAGE_ID"], os.environ["FACEBOOK_PAGE_TOKEN"])
 
 
+def instagram_own_app_poster(cfg: dict[str, Any], fallback: Callable | None = None):
+    """Reels through our own Meta app (2026-12-12): the Facebook-login token `INSTAGRAM_GRAPH_TOKEN` (EAA…, a
+    system-user token with no expiry) on graph.facebook.com, for the account `social.instagram_user_id`.
+    Returns None when the account id is missing or the token does not answer, so the relay keeps carrying
+    Instagram. A refusal before anything is published sends that Reel through `fallback` (the relay) instead;
+    a failure at the publish call may have gone out, so it is `Unconfirmed` and never sent again."""
+    s = cfg.get("social", {})
+    uid = str(s.get("instagram_user_id") or os.environ.get("INSTAGRAM_USER_ID") or "")
+    if not uid:
+        log.warning("Instagram own app: no account id (social.instagram_user_id): not used")
+        return None
+    ig = Instagram(os.environ["INSTAGRAM_GRAPH_TOKEN"], s.get("instagram_api_version", "v23.0"), base=FB_GRAPH, uid=uid)
+    try:
+        ig.whoami()
+    except Exception as exc:  # noqa: BLE001 — a refused token must not stop Instagram: the relay carries it
+        log.warning("Instagram own app not available this run: %s", exc)
+        return None
+
+    def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
+        try:
+            mid = ig.post_reel(e["url"], e["captions"]["instagram"], cover_url=e.get("cover_jpg_url", ""))
+        except RuntimeError as exc:
+            if ig.stage == "publish":
+                raise Unconfirmed(f"Instagram own app: publish call failed, the Reel may be live ({exc})") from exc
+            if not fallback:
+                raise
+            log.warning("Instagram own app refused the Reel before publishing, using the relay: %s", exc)
+            res = dict(fallback(e, local) or {})
+            res["note"] = f"own app refused ({exc})"[:300] + "; went through the relay"
+            return res
+        return {"media_id": mid, "url": ig.permalink(mid), "via": "own app", "ai_label": ig.ai_label,
+                **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
+    return post
+
+
 def facebook_poster(cfg: dict[str, Any]):
     fb = FacebookPage(os.environ["FACEBOOK_PAGE_ID"], os.environ["FACEBOOK_PAGE_TOKEN"],
                       cfg.get("social", {}).get("facebook_api_version", "v23.0"))
@@ -977,6 +1034,9 @@ def posters(cfg: dict[str, Any]) -> dict[str, Callable]:
                 out[p] = make[p](cfg)
             except Exception as exc:  # noqa: BLE001 — a broken token on one platform must not stop the others
                 log.warning("%s not available this run: %s", p, exc)
+        elif p == "instagram" and os.environ.get("INSTAGRAM_GRAPH_TOKEN") and (
+                own := instagram_own_app_poster(cfg, relay_poster(p, via) if via else None)):
+            out[p] = own                               # our own Meta app; the relay stays as its fallback
         elif via and p in ("instagram", "facebook"):   # no token of its own: through Composio or Buffer
             out[p] = relay_poster(p, via)
         else:

@@ -4,7 +4,7 @@
 # platform its cap (YouTube 3, LinkedIn 3, Facebook 3, Instagram 5, TikTok 5; LESSONS 2026-12-07).
 release_at: "2026-12-12T14:00:00Z"
 hashtags: ["#جيتكس_2026", "#الذكاء_الاصطناعي", "#الإمارات", "#جيتكس", "#دبي", "#GITEX", "#AI", "#UAE"]   # founder 2026-12-12: UAE media write «جيتكس»
-tags: [جايتكس, جايتكس جلوبال 2026, الذكاء الاصطناعي, وكلاء الذكاء الاصطناعي, الإمارات, دبي, أبوظبي, ميرا, تم, إعمار, علي بابا كلاود, GITEX, GITEX GLOBAL 2026, UAE, AI agents, agentic AI, Mira, TAMM, GovIQ, Alibaba Cloud, Emaar, Dubai]
+tags: [جيتكس, جيتكس جلوبال 2026, الذكاء الاصطناعي, وكلاء الذكاء الاصطناعي, الإمارات, دبي, أبوظبي, ميرا, تم, إعمار, علي بابا كلاود, GITEX, GITEX GLOBAL 2026, UAE, AI agents, agentic AI, Mira, TAMM, GovIQ, Alibaba Cloud, Emaar, Dubai]
 # The video description's own block (pipeline/publish/description.py `description_block`): the one place the Latin
 # «GITEX» appears in the Arabic description, so a search for the Latin name finds the video.
 description_block: |

@@ -111,6 +111,19 @@ def check() -> str:
         d = r.json() if r.status_code == 200 else {}
         out.append(f"- Instagram: connected as **@{d.get('username')}** ({d.get('account_type')})" if d else
                    f"- Instagram: the saved token was refused (HTTP {r.status_code}). Make a new one.")
+    elif e.get("INSTAGRAM_GRAPH_TOKEN"):   # our own Meta app's Facebook-login token (social.instagram_own_app_poster)
+        from pipeline.publish import social
+        uid = e.get("INSTAGRAM_USER_ID", "")
+        if not uid:   # read the one line, not the settings loader: this workflow installs only `requests`
+            import re
+            cfg_file = Path(__file__).resolve().parents[1] / "config" / "settings.yaml"
+            m = re.search(r'^\s*instagram_user_id:\s*"?(\d+)"?', cfg_file.read_text(encoding="utf-8"), re.M)
+            uid = m.group(1) if m else ""
+        try:
+            name = social.Instagram(e["INSTAGRAM_GRAPH_TOKEN"], base=social.FB_GRAPH, uid=uid).whoami()
+            out.append(f"- Instagram (own app): connected as **@{name}**")
+        except Exception as exc:  # noqa: BLE001
+            out.append(f"- Instagram (own app): the saved token was refused ({str(exc)[:160]}). Reels go through the relay.")
     elif not relayed:   # carried by Composio or Buffer: their lines below say who it reaches
         out.append("- Instagram: not connected (no `INSTAGRAM_TOKEN` secret)")
     if e.get("FACEBOOK_PAGE_TOKEN") and e.get("FACEBOOK_PAGE_ID"):
