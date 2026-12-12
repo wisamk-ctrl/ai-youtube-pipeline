@@ -23,7 +23,7 @@ on:
         default: "32"
 
 permissions:
-  contents: read
+  contents: write    # pushes the frames back to the scratch branch (artifact downloads are blocked where the designers work)
 
 defaults:
   run:
@@ -50,7 +50,7 @@ jobs:
       - name: Blender (bpy)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1
+          sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgl1-mesa-dri libgles2
           pip install -q -r broll3d/requirements.txt numpy pillow
       - name: Render the frames
         run: |
@@ -66,6 +66,16 @@ jobs:
               echo "frame $f FAILED (see log_$f.txt)" | tee -a out/timing.txt; tail -n 20 "out/log_$f.txt"
             fi
           done
+      - name: Push the frames back to the scratch branch
+        env:
+          REF: ${{ inputs.ref }}
+          RUN: ${{ github.run_id }}
+        run: |
+          case "$REF" in broll3d-wip/*) ;; *) echo "::warning::not a broll3d-wip/ branch: frames only in the artifact"; exit 0 ;; esac
+          mkdir -p "broll3d-preview/$RUN" && cp out/* "broll3d-preview/$RUN/"
+          git config user.name "broll3d-preview[bot]" && git config user.email "bot@users.noreply.github.com"
+          git add "broll3d-preview/$RUN" && git commit -q -m "preview $SLUG run $RUN"
+          for i in 1 2 3; do git pull -q --rebase origin "$REF" && git push -q origin "HEAD:$REF" && break; sleep 5; done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: preview-${{ inputs.slug }}-${{ github.run_id }}
