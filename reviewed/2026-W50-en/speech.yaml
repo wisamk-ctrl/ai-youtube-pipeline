@@ -1,0 +1,8 @@
+# English W50, as the GITEX wrap-up (founder 2026-12-11): the clean voice with the "excited" tone, the hook and the
+# name intro read plain, Wissam's view in the serious voice.
+voice_id: 25dd1b60a483415185d86ecc1465a8ff
+tag: excited
+tag_span: 110
+tones:
+- {tag: plain, from: "A new UAE law puts data centres under official licensing.", to: "across the Middle East, Türkiye and Africa."}
+- {tag: serious, from: "What comes next is my personal view, not news.", to: "and who checks that it's actually applied."}
