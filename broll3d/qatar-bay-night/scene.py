@@ -935,7 +935,7 @@ def build_world(scene):
     mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 5.0)
     nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2
-    nz.inputs['Detail'].default_value = 6.0; nz.inputs['Roughness'].default_value = 0.6
+    nz.inputs['Detail'].default_value = 3.0; nz.inputs['Roughness'].default_value = 0.6
     nt.links.new(mp.outputs[0], nz.inputs['Vector'])
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.42; mr.inputs['From Max'].default_value = 0.72
     mr.inputs['To Min'].default_value = 0.8; mr.inputs['To Max'].default_value = 1.45
@@ -950,6 +950,10 @@ def build_world(scene):
     bg = nt.nodes.new('ShaderNodeBackground')
     bg.inputs['Strength'].default_value = 1.0
     nt.links.new(mul.outputs[2], bg.inputs['Color'])
+    try:
+        w.cycles.sampling_method = 'NONE'     # dim night sky: not worth a shadow ray per bounce
+    except Exception:
+        pass
     out = nt.nodes.new('ShaderNodeOutputWorld')
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     # moonlight: weak, cool, from behind the camera's right shoulder
@@ -1058,7 +1062,17 @@ def build_shore(M, rng):
     ring_strip('promenade', M['paving'], R + 0.7, R + 15.0, 1.9, 1.9, n=900)
     ring_strip('lawn', M['grass'], R + 15.0, R + 30.0, 1.85, 1.85, n=600)
     ring_strip('road', M['asphalt'], R + 30.0, R + 50.0, 1.8, 1.8, n=600)
-    ring_strip('land', M['land'], R + 50.0, R + 4200.0, 1.8, 1.8, n=400)   # the bay mouth (camera side) stays open water
+    # land behind: near-square cells (long sliver triangles would wreck the BVH), the bay mouth stays open water
+    nth = 320
+    rr = (R + 50.0) * (1.0 + (TH1 - TH0) / nth) ** np.arange(0, 400)
+    rr = rr[rr < R + 4300.0]
+    th = np.linspace(TH0, TH1, nth + 1)
+    X = BAY_C[0] + rr[:, None] * np.cos(th)[None, :]
+    Y = BAY_C[1] + rr[:, None] * np.sin(th)[None, :]
+    V = np.stack([X, Y, np.full_like(X, 1.8)], -1).reshape(-1, 3)
+    nr, nc = len(rr), nth + 1
+    F = [(i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j) for i in range(nr - 1) for j in range(nc - 1)]
+    mesh_object('land', V, F, [M['land']])
 
     # corniche lamps every 30 m along the water's edge
     lamps = MB()
