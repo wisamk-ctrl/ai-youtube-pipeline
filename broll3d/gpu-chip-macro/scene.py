@@ -410,6 +410,7 @@ def mat_pcb(tex_img):
     em = nb.math("MULTIPLY", nb.math("MULTIPLY", pulse, gate), nb.math("MULTIPLY", fade.outputs[0], tracecore))
     nb.l(nb.math("MULTIPLY", em, 6.0), p.inputs["Emission Strength"])
     p.inputs["Emission Color"].default_value = (*CYAN, 1)
+    m.cycles.emission_sampling = "NONE"  # pulses are tiny; never treat the board as a light
     return m
 
 
@@ -509,6 +510,7 @@ def mat_emit_card(name, c0, c1, strength):
     nb.l(ramp.outputs[0], em.inputs[0])
     nb.l(nb.math("MULTIPLY", nb.math("MULTIPLY", e1, e2), strength), em.inputs[1])
     nb.l(em.outputs[0], nb.out.inputs["Surface"])
+    m.cycles.emission_sampling = "NONE"  # only seen in glossy reflections
     return m
 
 
@@ -750,8 +752,8 @@ def build_scene(preview):
 
     key_col = tuple(0.55 * a + 0.45 * c for a, c in zip(AZURE, CYAN))
     area("key_azure", (-0.16, -0.20, 0.26), (0, 0, 0), 0.22, key_col, 5.0, size_y=0.12)
-    area("rim_magenta", (0.22, 0.20, 0.07), (0, 0, 0.002), 0.18, MAGENTA, 1.1, size_y=0.05)
-    area("kick_amber", (-0.25, 0.10, 0.05), (0, 0, 0.002), 0.10, AMBER, 3.5, size_y=0.04)
+    area("rim_magenta", (0.22, 0.20, 0.07), (0, 0, 0.002), 0.18, MAGENTA, 0.7, size_y=0.05)
+    area("kick_amber", (-0.25, 0.10, 0.05), (0, 0, 0.002), 0.10, AMBER, 5.0, size_y=0.04)
     area("fill_warm", (0.10, -0.28, 0.20), (0, 0, 0), 0.30, (1.0, 0.92, 0.82), 0.25)
 
     # reflection cards (camera-invisible): the die's mirror picks up these gradients
@@ -773,7 +775,7 @@ def build_scene(preview):
         return ob
 
     card("card_far", (0.06, 0.30, 0.17), (0, 0, 0), 0.55, 0.05,
-         mat_emit_card("card_far_m", tuple(c * 1.0 for c in CYAN), MAGENTA, 1.6))
+         mat_emit_card("card_far_m", tuple(c * 1.0 for c in CYAN), MAGENTA, 0.9))
     card("card_strip", (-0.02, 0.16, 0.24), (0, 0, 0), 0.30, 0.012,
          mat_emit_card("card_strip_m", (0.85, 0.95, 1.0), CYAN, 2.5))
     card("card_side", (-0.30, 0.02, 0.12), (0, 0, 0), 0.30, 0.12,
@@ -845,12 +847,12 @@ def setup_render(scn, args):
     c.device = "CPU"
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 8
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    c.denoising_prefilter = "ACCURATE"
+    c.denoising_prefilter = "FAST"
     c.max_bounces = 4
     c.diffuse_bounces = 1
     c.glossy_bounces = 2
@@ -896,16 +898,20 @@ def setup_compositor(scn):
         lens.inputs["Dispersion"].default_value = 0.012
         lens.inputs["Fit"].default_value = False
         L(haze.outputs[2], lens.inputs["Image"])
-        # vignette
-        ell = N("CompositorNodeEllipseMask")
-        ell.inputs["Size"].default_value = (0.95, 0.85)
-        blur = N("CompositorNodeBlur")
-        blur.inputs["Size"].default_value = (300, 300)
-        L(ell.outputs[0], blur.inputs["Image"])
+        # vignette from normalised image coordinates (resolution independent, no blur pass)
+        ic = N("CompositorNodeImageCoordinates")
+        L(rl.outputs["Image"], ic.inputs[0])
+        vl = N("ShaderNodeVectorMath"); vl.operation = "LENGTH"
+        L(ic.outputs["Normalized"], vl.inputs[0])
+        v1 = N("ShaderNodeMath"); v1.operation = "MULTIPLY_ADD"
+        v1.inputs[1].default_value = 1.1; v1.inputs[2].default_value = -0.6; v1.use_clamp = True
+        L(vl.outputs["Value"], v1.inputs[0])
+        v2 = N("ShaderNodeMath"); v2.operation = "POWER"; v2.inputs[1].default_value = 1.8
+        L(v1.outputs[0], v2.inputs[0])
         vig = N("ShaderNodeMath"); vig.operation = "MULTIPLY_ADD"
-        vig.inputs[1].default_value = 0.32
-        vig.inputs[2].default_value = 0.68
-        L(blur.outputs[0], vig.inputs[0])
+        vig.inputs[1].default_value = -0.38
+        vig.inputs[2].default_value = 1.0
+        L(v2.outputs[0], vig.inputs[0])
         mul = N("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"
         mul.inputs[0].default_value = 1.0
         L(lens.outputs[0], mul.inputs[6])
