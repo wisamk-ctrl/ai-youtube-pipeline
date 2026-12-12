@@ -993,8 +993,8 @@ def build_scene(preview):
 
     # soft overhead key (warm white, low) and cool rims grazing from behind
     area("key_soft", (0.0, -0.10, 0.45), (0.0, 0.02, 0.0), 0.60, WARM, 2.5, size_y=0.25)
-    area("rim_cyan", (-0.22, 0.34, 0.06), (-0.10, 0.0, 0.003), 0.35, CYAN, 3.0, size_y=0.05, spread=55.0)
-    area("rim_azure", (0.24, 0.34, 0.07), (0.10, 0.0, 0.003), 0.35, AZURE, 3.4, size_y=0.05, spread=55.0)
+    area("rim_cyan", (-0.22, 0.34, 0.06), (-0.10, 0.0, 0.003), 0.35, CYAN, 2.4, size_y=0.05)
+    area("rim_azure", (0.24, 0.34, 0.07), (0.10, 0.0, 0.003), 0.35, AZURE, 2.8, size_y=0.05)
     area("side_azure", (0.42, -0.05, 0.05), (0.1, 0.0, 0.0), 0.15, AZURE, 1.5, size_y=0.05)
     # gold accent on the GPU: a snooted spot from behind-right
     gx, gy = CHIPS["gpu"][0], CHIPS["gpu"][1]
@@ -1026,23 +1026,11 @@ def build_scene(preview):
         return ob
 
     card("card_cyan", (-0.17, 0.40, 0.24), (-0.14, 0.0, 0.0), 0.16, 0.10,
-         mat_emit_card("card_cyan_m", CYAN, (0.85, 0.9, 1.0), 1.0))
+         mat_emit_card("card_cyan_m", (0.80, 0.92, 1.0), CYAN, 1.6))
     card("card_gold", (-0.03, 0.40, 0.24), (-0.03, 0.0, 0.0), 0.11, 0.10,
          mat_emit_card("card_gold_m", GOLD, tuple(0.7 * c for c in GOLD), 2.2))
     card("card_azure", (0.12, 0.40, 0.24), (0.11, 0.0, 0.0), 0.18, 0.10,
-         mat_emit_card("card_azure_m", (0.85, 0.9, 1.0), AZURE, 1.0))
-
-    # the softbox cards light the parts, not the bench (light linking): keeps the anodised plate black
-    try:
-        nocard = bpy.data.collections.new("bench_only")
-        nocard.objects.link(bench)
-        for cname in ("card_cyan", "card_gold", "card_azure"):
-            co = bpy.data.objects[cname]
-            co.light_linking.receiver_collection = nocard
-        for item in nocard.collection_objects:
-            item.light_linking.link_state = "EXCLUDE"
-    except Exception as e:
-        print("light linking skipped:", e)
+         mat_emit_card("card_azure_m", (0.85, 0.9, 1.0), AZURE, 1.6))
 
     # world: deep indigo ambient
     w = bpy.data.worlds.new("world")
@@ -1109,15 +1097,15 @@ def setup_render(scn, args):
     c.device = "CPU"
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.02
+    c.adaptive_threshold = 0.04
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     c.denoising_prefilter = "ACCURATE"
-    c.max_bounces = 6
-    c.diffuse_bounces = 2
-    c.glossy_bounces = 3
+    c.max_bounces = 4
+    c.diffuse_bounces = 1
+    c.glossy_bounces = 2
     c.transmission_bounces = 2
     c.transparent_max_bounces = 4
     c.volume_bounces = 0
