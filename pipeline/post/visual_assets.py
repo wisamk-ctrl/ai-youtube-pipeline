@@ -1036,6 +1036,20 @@ def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | Non
     return dest
 
 
+def shot_cache_key(kind: str, payload: str, rep: int, w: int, h: int, fps: int, theme_name: str,
+                   photos_dir: Path) -> str:
+    """The shot cache key (card_cache/<key>.mp4) for a stock, generated or photo shot. A photo carries its name plate,
+    drawn in the theme, so a change of theme makes it again. An episode's own photo (`Local:<file>`) is also keyed by
+    the file's bytes: a photo replaced under the same name is made again (GITEX 2026-12-12, the My View photo)."""
+    key: tuple = ("shot", kind, payload, rep, w, h, fps) + ((theme_name,) if kind == "photo" else ())
+    if kind == "photo" and payload.startswith("Local:"):
+        name = photo_parts(payload)[0].removeprefix("Local:").strip()
+        f = photos_dir / name if name and Path(name).name == name else None
+        if f and f.is_file():
+            key += (hashlib.sha256(f.read_bytes()).hexdigest(),)
+    return hashlib.sha256(repr(key).encode()).hexdigest()[:24]
+
+
 def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -> str:
     """The card cache key (card_cache/<key>.mp4): the card's content, the picture size and the theme. The house
     key keeps its old form, so the weekly show's kept cards stay valid."""
@@ -1233,9 +1247,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             shot_key = None
             if s.kind in ("stock", "generated", "photo"):
                 rep = seen[(s.kind, s.payload)] = seen.get((s.kind, s.payload), 0) + 1
-                # a photo carries its name plate, drawn in the theme: a change of identity makes it again
-                key = ("shot", s.kind, s.payload, rep, w, h, fps) + ((theme.name,) if s.kind == "photo" else ())
-                shot_key = hashlib.sha256(repr(key).encode()).hexdigest()[:24]
+                shot_key = shot_cache_key(s.kind, s.payload, rep, w, h, fps, theme.name,
+                                          ROOT / "reviewed" / out_dir.name / "photos")
                 hit, meta_f = store / f"{shot_key}.mp4", store / f"{shot_key}.json"
                 kept_keys.update({hit.name, meta_f.name})
                 if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):

@@ -204,3 +204,16 @@ def test_a_local_photo_without_its_file_or_credit_is_not_shown(tmp_path):
     (d / "nocredit.jpg").write_bytes(b"jpg")
     assert photos.local_photo("Local:nocredit.jpg", d) is None   # never on screen without a credit
     assert photos.local_photo("Local:../escape.jpg", d) is None
+
+
+def test_a_replaced_local_photo_is_not_served_from_the_shot_cache(tmp_path):
+    # GITEX 2026-12-12: the My View photo file was swapped under the same name; the cache must not replay the old one
+    from pipeline.post.visual_assets import shot_cache_key
+    (tmp_path / "hall.jpg").write_bytes(b"robot head")
+    first = shot_cache_key("photo", "Local:hall.jpg", 1, 1920, 1080, 30, "house", tmp_path)
+    assert first == shot_cache_key("photo", "Local:hall.jpg", 1, 1920, 1080, 30, "house", tmp_path)
+    (tmp_path / "hall.jpg").write_bytes(b"government hall")
+    assert shot_cache_key("photo", "Local:hall.jpg", 1, 1920, 1080, 30, "house", tmp_path) != first
+    # other shots keep their key whatever the folder holds
+    assert shot_cache_key("stock", "server racks", 1, 1920, 1080, 30, "house", tmp_path) == \
+        shot_cache_key("stock", "server racks", 1, 1920, 1080, 30, "house", tmp_path / "nowhere")
