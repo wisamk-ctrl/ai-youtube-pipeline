@@ -685,6 +685,7 @@ def _bench(f):
     p = os.path.join(HERE, "bench.json")
     if not os.path.exists(p): return
     import json; v = json.load(open(p)).get(str(f), "")
+    cy.use_auto_tile = v != "notile"; cy.adaptive_min_samples = 0 if v == "amin0" else 4
     sc.render.use_motion_blur = v != "nomb"; cy.use_denoising = v != "nodn"; cy.max_bounces = 1 if v == "b1" else 3
     for o in sc.objects:
         if o.type == 'MESH' and o.name.split('.')[0] in ("glass", "cover", "doorglass", "face"): o.hide_render = v == "noglass"
