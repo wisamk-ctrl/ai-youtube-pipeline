@@ -1,0 +1,8 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/mena-orbit-night/scene.py:418: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/mena-orbit-night/scene.py:90: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:01.004  cycles           | WARNING CUEW initialization failed: Error opening the library
+[mena-orbit-night] scene built in 0.7s
+02:16.015  render           | Saved: 'out/.raw_0001.png'
+[mena-orbit-night] frame 1 137.3s
