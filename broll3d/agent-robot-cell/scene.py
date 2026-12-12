@@ -807,14 +807,6 @@ if A.check:
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
-    if f == 101:   # TEMP profiling
-        for o in bpy.data.objects:
-            if o.name.startswith(("highbay", "wallwash")): o.hide_render = True
-    if f == 102:
-        for o in bpy.data.objects:
-            if o.name.startswith(("highbay", "wallwash")): o.hide_render = False
-            for m in o.modifiers:
-                if m.type == 'BEVEL': m.show_render = False
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
