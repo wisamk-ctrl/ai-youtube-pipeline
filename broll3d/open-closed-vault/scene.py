@@ -790,7 +790,7 @@ cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmissi
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 2560; cy.seed = 0
 sc.render.use_persistent_data = True
-try: cy.use_guiding = False
+try: cy.use_guiding = False; cy.use_light_tree = False
 except Exception: pass
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
