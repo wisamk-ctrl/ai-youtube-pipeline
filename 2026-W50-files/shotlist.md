@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 stock · 6 photo · 3 generated · 3 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 125 shots · 20 source · 2 number · 32 title · 59 stock · 6 photo · 3 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s motion shot at 21s (max 9s; the clip will loop or hold)
@@ -8,7 +8,7 @@ Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 st
 - stock search «long data centre corridor with server racks, blue light» used 2 times
 - stock search «dubai skyline at dusk» used 2 times
 - stock search «rows of servers inside a data centre hall» used 3 times
-- 32 digital shots in a row before a real one (aim for no more than 2)
+- 30 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
@@ -31,7 +31,7 @@ Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 st
 | 1:18–1:24 | source | Semafor: G42 hits milestone in UAE-US AI campus buildout |
 | 1:24–1:29 | source | Semafor: G42 hits milestone in UAE-US AI campus buildout |
 | 1:29–1:34 | title | شو يعني؟ |
-| 1:34–1:38 | stock | government office staff reviewing documents |
+| 1:34–1:38 | title | جهة رسمية بترخّص |
 | 1:38–1:42 | title | وين بيشتغل الموديل؟ |
 | 1:42–1:47 | title | وين بيشتغل الموديل؟ |
 | 1:47–1:54 | stock | enterprise servers with blinking lights in a data hall |
@@ -54,15 +54,16 @@ Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 st
 | 3:27–3:34 | source | The National: Meta launches Muse personal AI agent in the UAE |
 | 3:34–3:38 | source | Gulf News: Meta's Muse AI agent goes live in the UAE: What can it do and how to use it? |
 | 3:38–3:41 | stock | web browser automation animation on a screen |
-| 3:41–3:47 | stock | person using a smartphone |
+| 3:41–3:47 | title | ميوز: بيحجز، بيطلب، وبيكمّل |
 | 3:47–3:52 | generated | glowing neural network core pulsing with light, slow push-in |
 | 3:52–3:57 | generated | glowing neural network core pulsing with light, slow push-in |
 | 3:57–4:06 | stock | cloud computing servers animation |
 | 4:06–4:12 | stock | online shopping on a smartphone |
 | 4:12–4:15 | source | Bloomberg.com: Meta Brings Muse AI Assistant to the EU, Upping Global Rivalry |
 | 4:15–4:18 | source | Webrazzi: Meta, kişisel yapay zeka agent'ı Muse'u Avrupa Birliği'nde kullanıma sundu |
-| 4:18–4:26 | stock | mobile app on a phone on a city street at day |
-| 4:26–4:33 | stock | mobile app on a phone on a city street at day |
+| 4:18–4:24 | stock | mobile app on a phone on a city street at day |
+| 4:24–4:29 | stock | mobile app on a phone on a city street at day |
+| 4:29–4:33 | title | آسك كريم · دبي وعمّان |
 | 4:33–4:37 | stock | hand tapping confirm on a smartphone screen |
 | 4:37–4:42 | stock | hand tapping confirm on a smartphone screen |
 | 4:42–4:47 | stock | business team planning strategy at a whiteboard |
@@ -92,8 +93,8 @@ Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 st
 | 6:59–7:05 | number | 75% / حصة كوتش من غونتنر |
 | 7:05–7:12 | stock | large data centre building exterior with cooling units |
 | 7:12–7:17 | stock | rows of servers inside a data centre hall |
-| 7:17–7:23 | stock | Istanbul skyline at daytime |
-| 7:23–7:29 | stock | Istanbul skyline at daytime |
+| 7:17–7:22 | stock | Istanbul skyline at daytime |
+| 7:22–7:29 | title | سؤال للمشغّلين |
 | 7:29–7:35 | source | NVIDIA: Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA |
 | 7:35–7:39 | stock | long data centre corridor with server racks, blue light |
 | 7:39–7:46 | title | نسخة محلّية على جهازك |
@@ -107,9 +108,9 @@ Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 st
 | 8:30–8:34 | source | Reuters: Anthropic bars Claude use for new methods to break encryption |
 | 8:34–8:41 | stock | digital lock and binary code animation |
 | 8:41–8:45 | source | CNBC: Anthropic restricts Claude AI models from being used to break cryptography |
-| 8:45–8:51 | stock | security vulnerability code highlighted on a screen |
-| 8:51–8:57 | stock | security vulnerability code highlighted on a screen |
-| 8:57–9:01 | stock | government cybersecurity operations room |
+| 8:45–8:54 | stock | security vulnerability code highlighted on a screen |
+| 8:54–8:57 | title | مش تهديد فوري للناس |
+| 8:57–9:01 | title | بيان مشترك: NSA و CISA |
 | 9:01–9:07 | stock | quantum computing processor close-up |
 | 9:07–9:12 | photo | Sam Altman / سام ألتمان، الرئيس التنفيذي لأوبن إيه آي |
 | 9:12–9:18 | source | BBC: OpenAI's Sam Altman says US government wants to oversee AI firms' work on cryptography |

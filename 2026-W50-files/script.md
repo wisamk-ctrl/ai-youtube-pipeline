@@ -75,7 +75,7 @@
 
 الإمارات عم تبني قوة حوسبة كبيرة.
 
-[Visual: stock government office staff reviewing documents]
+[Visual: title جهة رسمية بترخّص]
 وبنفس الوقت، عم تحطّ جهة رسمية بترخّص المباني اللي بتشغّل هاي القوة.
 
 [Visual: title وين بيشتغل الموديل؟]
@@ -159,7 +159,7 @@
 [Visual: stock web browser automation animation on a screen]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
-[Visual: stock person using a smartphone]
+[Visual: title ميوز: بيحجز، بيطلب، وبيكمّل]
 بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.
 
 [Pause]
@@ -192,6 +192,7 @@
 
 اسمه آسك كريم{AskCareem}، ولسّا تجريبي.
 
+[Visual: title آسك كريم · دبي وعمّان]
 متاح للمشتركين بكريم بلس{Careem Plus} بدبي، وهون بعمّان، وبيدعم
 
 [Pause]
@@ -333,6 +334,7 @@
 [Visual: stock Istanbul skyline at daytime]
 ومجموعة من منطقتنا عم تشتري شركة بهاي الطبقة المادية.
 
+[Visual: title سؤال للمشغّلين]
 السؤال للمشغّلين: منتجات غونتنر رح توصل لمشاريع الخليج وتركيا؟
 
 [Pause 2s]
@@ -399,11 +401,12 @@
 [Visual: stock security vulnerability code highlighted on a screen]
 الشركتين قالوا إنّه موديلاتهم لقت نقاط ضعف ببعض التشفير اللي بيحمي الإنترنت.
 
+[Visual: title مش تهديد فوري للناس]
 وأكّدوا إنّه هاد مش تهديد فوري للناس.
 
 [Pause]
 
-[Visual: stock government cybersecurity operations room]
+[Visual: title بيان مشترك: NSA و CISA]
 وقبلها بأيام، وكالة الأمن القومي الأمريكية{NSA}، مع وكالة الأمن السيبراني الأمريكية{CISA}، طلّعوا بيان مشترك.
 
 [Visual: stock quantum computing processor close-up]
