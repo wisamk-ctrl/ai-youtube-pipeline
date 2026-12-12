@@ -1,0 +1,6 @@
+# GITEX GLOBAL media centre photos (founder 2026-12-12: use the organiser's own photos for the taxi and robots).
+# Source: https://www.gitex.com/media/photo-gallery
+gitex2026_hall.jpg: {provider: GITEX GLOBAL, author: GITEX GLOBAL media centre, license: press photo, url: "https://www.gitex.com/media/Uploads/Posts/gallery/_R3_9273.jpg"}
+gitex2026_entrance.jpg: {provider: GITEX GLOBAL, author: GITEX GLOBAL media centre, license: press photo, url: "https://www.gitex.com/media/Uploads/Posts/gallery/_R4_0321.jpg"}
+gitex2026_robots.jpg: {provider: GITEX GLOBAL, author: GITEX GLOBAL media centre, license: press photo, url: "https://www.gitex.com/media/Uploads/Posts/gallery/_R4_9032.jpg"}
+gitex2026_joby.jpg: {provider: GITEX GLOBAL, author: GITEX GLOBAL media centre, license: press photo, url: "https://www.gitex.com/media/Uploads/Posts/gallery/_R3_9888.jpg"}

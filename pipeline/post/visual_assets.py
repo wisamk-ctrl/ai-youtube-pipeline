@@ -1288,8 +1288,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     from pipeline.post.photos import fetch_photo, used_elsewhere
                     from pipeline.post.photos import needs_pin, pinned
                     subject, who, role = photo_parts(s.payload)
-                    avoid = set() if subject.startswith("File:") else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
-                    if needs_pin(subject) and not subject.startswith("File:") and not pinned(subject):
+                    exact = subject.startswith(("File:", "Local:"))
+                    avoid = set() if exact else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
+                    if needs_pin(subject) and not exact and not pinned(subject):
                         # a head of state or royal is never a search pick (W48: the Crown Prince shown as his father)
                         s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
                         page = title_html(", ".join(x for x in (who or subject, role) if x), w, h, theme)
@@ -1300,7 +1301,11 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                           (n, s, secs, dest))
                         continue
                     with TIMER.detail("visuals: photos"):
-                        got = fetch_photo(subject, photo_dir, avoid=avoid)
+                        if subject.startswith("Local:"):   # the episode's own photos (reviewed/<week>/photos/)
+                            from pipeline.post.photos import local_photo
+                            got = local_photo(subject, ROOT / "reviewed" / out_dir.name / "photos")
+                        else:
+                            got = fetch_photo(subject, photo_dir, avoid=avoid)
                     if got:
                         label = renderer.still(name_html(who, role, w, h, theme), work / f"shot_{n:03d}_name.png",
                                                transparent=True) if who else None

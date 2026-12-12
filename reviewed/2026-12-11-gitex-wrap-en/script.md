@@ -18,13 +18,13 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek, and I've spent 25 years
 
 [Section: A Bigger GITEX, in a New Home]
 
-[Visual: stock exhibition hall crowd, technology show]
+[Visual: photo Local:gitex2026_hall.jpg]
 First, the show itself. The GITEX Summit opened it on Monday, the seventh.
 
 [Visual: title Dubai Media Office, 8 December]
 According to the Government of Dubai Media Office, Sheikh Ahmed bin Mohammed bin Rashid Al Maktoum, Second Deputy Ruler of Dubai, opened the 46th edition on Tuesday.
 
-[Visual: title Dubai Exhibition Centre, Expo City Dubai]
+[Visual: photo Local:gitex2026_entrance.jpg | Dubai Exhibition Centre, Expo City Dubai]
 For the first time, it moved to Dubai Exhibition Centre in Expo City Dubai.
 
 [Visual: number 46 | fully booked exhibition halls]
@@ -39,10 +39,10 @@ More than four hundred government entities took part.
 [Visual: title New this year: robotics, mobility and data centres]
 The organiser added new shows this year, for robotics and mobility, and for longevity and health.
 
-[Visual: stock humanoid robot demonstration]
+[Visual: photo Local:gitex2026_robots.jpg | Humanoid robots, GITEX GLOBAL 2026]
 An outdoor park showed humanoid robots from Unitree,
 
-[Visual: stock electric air taxi]
+[Visual: photo Local:gitex2026_joby.jpg | Joby air taxi, GITEX GLOBAL 2026]
 and Joby Aviation's all-electric air taxis, which the organiser says are set to launch services in Dubai soon.
 
 [Visual: number $7 trillion | AI infrastructure investment the organiser says is needed]
@@ -65,7 +65,7 @@ Mira is the government's new AI assistant. Visitors could try services from
 [Visual: number 27 | federal entities showing agent-run services]
 twenty-seven federal entities, run by AI agents.
 
-[Visual: title passports · Emirates ID · residence permits · traffic fines]
+[Visual: stock passport and identity card close-up]
 Examples include renewing a passport, an Emirates ID or a residence permit, and paying traffic fines.
 
 Visitors rated each service on how easy it was to use, how clear the steps were, and how fast it was.
@@ -91,12 +91,12 @@ Abu Dhabi took a different route from the federal government.
 [Visual: number 5 million | users of the TAMM government app]
 According to Gulf News and Economy Middle East, the TAMM app has now passed five million users.
 
-[Visual: title GovIQ: a new skill for the TAMM AI Assistant]
+[Visual: stock smartphone app AI assistant chat]
 Abu Dhabi launched GovIQ at GITEX. It is a new skill for the TAMM AI Assistant.
 
 It checks whether a resident is eligible for a service, explains the result, and lets them test what-if scenarios before they apply.
 
-[Visual: title proactive: the assistant can reach out first]
+[Visual: stock smartphone notification alert animation]
 Officials describe it as proactive. It can anticipate when someone may need help, reach out before they ask, and act where the resident has given permission.
 
 [Visual: number 2027 | Abu Dhabi's target to be an AI-native government]
@@ -107,10 +107,10 @@ More than eighty AI projects were on show from the Abu Dhabi government.
 
 Abu Dhabi also launched two more tools.
 
-[Visual: title Fateen: AI-powered government procurement]
+[Visual: stock digital contract documents animation]
 Fateen, an AI-powered platform for government procurement.
 
-[Visual: title Manaa: spotting unsafe and recalled products online]
+[Visual: stock online shopping product safety check]
 And Manaa, a system built to identify potentially unsafe or recalled products on e-commerce platforms.
 
 Why it matters: the UAE now has two models side by side. The federal government is testing one assistant, Mira. Abu Dhabi is growing its own, with millions of users already.
@@ -122,10 +122,10 @@ Why it matters: the UAE now has two models side by side. The federal government 
 [Visual: title Dubai Department of Economy and Tourism]
 Dubai's Department of Economy and Tourism showed what agents could do for business.
 
-[Visual: title Invest in Dubai AI Search Bar]
+[Visual: stock search bar typing animation]
 First, an AI search bar, where an investor asks questions in plain language about licences, business information and government services.
 
-[Visual: title Doing Business AI Advisor]
+[Visual: stock chatbot conversation on laptop screen]
 Second, an AI advisor that guides a company through setting up, licensing and regulatory requirements in conversation.
 
 [Visual: title Dubai Business Directory: verified company data]
@@ -150,13 +150,13 @@ According to WAM and the companies' own announcement, Alibaba Cloud and Emaar Pr
 
 Emaar will use Alibaba Cloud to host internal systems and modernise its enterprise applications.
 
-[Visual: title AI agent tools for selected Emaar employees]
+[Visual: stock office team using AI on laptops]
 Selected employees will get Alibaba's agentic AI tools, for daily workflows and for writing software.
 
 [Visual: title DingTalk · Alibaba Mail · Quick BI]
 Emaar will also adopt Alibaba's workplace tools: DingTalk, Alibaba Mail and the Quick BI analytics platform.
 
-[Visual: title Feifei Li, Alibaba Cloud CTO · Mohamed Alabbar, Emaar founder]
+[Visual: photo Mohammed bin Ali Al Abbar | Mohamed Alabbar, Emaar founder]
 Feifei Li, Alibaba Cloud's chief technology officer, announced it with Emaar's founder, Mohamed Alabbar, at the GITEX Summit.
 
 Neither company disclosed financial terms.
@@ -170,10 +170,10 @@ Why it matters: one of the region's best-known companies is putting its cloud, i
 [Visual: title GITEX Summit, 7 December]
 The Summit asked the question the whole week kept returning to: who controls the AI economy?
 
-[Visual: title Gary Marcus, NYU professor emeritus]
+[Visual: photo File:Gary Marcus.JPG | Gary Marcus, NYU professor emeritus]
 Gary Marcus, the AI researcher and critic, was blunt. Press coverage of his talk says he called AI company valuations unsustainable, and said artificial general intelligence will not arrive by 2027.
 
-[Visual: title proposal: an international regulator, modelled on the FDA]
+[Visual: stock regulation law gavel close-up]
 He called for an international regulatory mechanism, modelled on the US Food and Drug Administration, to weigh benefits and risks.
 
 [Visual: title George Osborne, OpenAI for Countries]
