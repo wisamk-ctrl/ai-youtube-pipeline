@@ -1,3 +1,1 @@
 level,message,link
-bad,The weekly job failed on its last run (2026-12-11 20:57 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/weekly.yml
-bad,The breaking-post job failed on its last run (2026-12-11 07:46 UTC),https://github.com/wisamk-ctrl/ai-youtube-pipeline/actions/workflows/breaking-post.yml
