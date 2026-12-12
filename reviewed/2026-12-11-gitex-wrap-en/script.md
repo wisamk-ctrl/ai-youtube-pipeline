@@ -48,6 +48,7 @@ and Joby Aviation's all-electric air taxis, which the organiser says are set to 
 [Visual: number $7 trillion | AI infrastructure investment the organiser says is needed]
 The data centre show was built around the organiser's estimate that seven trillion dollars of infrastructure investment is needed for AI to keep growing.
 
+[Visual: stock power transmission lines at sunset]
 Why it matters: the Summit agenda was built around power, computing and trust, not apps.
 
 [Pause]
@@ -79,6 +80,7 @@ and all government services are due on Mira by the end of 2027.
 [Visual: number 50 per cent | of government services and operations on agentic AI, within two years]
 It is part of the plan we covered on Sunday: half of government services and operations on agentic AI within two years.
 
+[Visual: photo Local:gitex2026_crowd.jpg]
 Why it matters: most governments test AI behind closed doors. The UAE put its agents in front of the public, at the busiest tech event in the region.
 
 [Pause]
@@ -134,8 +136,10 @@ Third, a Dubai business directory, built on verified company data.
 [Visual: number 50+ | entities in the Government of Dubai pavilion]
 More than fifty Dubai entities shared the Government of Dubai pavilion, according to WAM.
 
+[Visual: stock AI agent digital interface animation]
 According to Zawya, Digital Dubai's director general said the emirate is looking beyond digitalising services, towards redefining how government operates through agentic AI.
 
+[Visual: stock person talking to voice assistant on smartphone]
 Why it matters: for a company setting up in Dubai, the first contact with government may soon be a conversation with an agent, not a form.
 
 [Pause]
@@ -148,6 +152,7 @@ The third story is a big deal between a Chinese cloud company and a Dubai develo
 [Visual: title WAM, 7 December: multi-year collaboration]
 According to WAM and the companies' own announcement, Alibaba Cloud and Emaar Properties signed a multi-year collaboration at GITEX.
 
+[Visual: photo File:View of Emaar Square from At The Top Burj Khalifa.jpg | Emaar Square, Dubai]
 Emaar will use Alibaba Cloud to host internal systems and modernise its enterprise applications.
 
 [Visual: stock office team using AI on laptops]
@@ -182,8 +187,10 @@ George Osborne, who heads OpenAI for Countries, said national governments remain
 [Visual: title what attracts AI infrastructure: four requirements]
 Marcus also named four things a country needs to attract AI infrastructure: data sovereignty policies, affordable power, transparent permitting, and working capital markets.
 
+[Visual: stock conference panel discussion on stage]
 That is his opinion, reported by the press, and others at the Summit pushed for flexible rules.
 
+[Visual: stock server racks in a data centre, slow dolly]
 Why it matters: the Gulf is building the infrastructure Marcus describes, so the rules debate is also a debate about where AI capacity gets built.
 
 [Pause]
