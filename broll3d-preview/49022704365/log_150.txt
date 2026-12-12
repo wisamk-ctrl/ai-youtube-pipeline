@@ -1,0 +1,7 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/gulf-relief-map/scene.py:104: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+Traceback (most recent call last):
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/gulf-relief-map/scene.py", line 232, in <module>
+    marc.emission_sampling = "NONE"             # filaments are seen, not used as light sources (speed)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Material' object has no attribute 'emission_sampling'
