@@ -137,7 +137,7 @@ class E:
         xs = s.madd(x, sx, xoff) if not isinstance(x, (int, float)) else x * sx + xoff
         return s.comb(xs, s.mul(s.m('COSINE', th), R), s.mul(s.m('SINE', th), R))
 
-    def noise(s, vec, w=0.0, detail=2.0, rough=0.5, dim='4D', distortion=0.0, color=False):
+    def noise(s, vec, w=0.0, detail=2.0, rough=0.5, dim='3D', distortion=0.0, color=False):
         n = s.N.new('ShaderNodeTexNoise'); n.noise_dimensions = dim
         s.put(vec, n.inputs['Vector'])
         if dim == '4D': s.put(w, n.inputs['W'])
@@ -145,7 +145,7 @@ class E:
         n.inputs['Roughness'].default_value = rough; n.inputs['Distortion'].default_value = distortion
         return n.outputs['Color'] if color else n.outputs['Factor']
 
-    def vor(s, vec, w=0.0, feature='F1', rand=1.0, dim='4D'):
+    def vor(s, vec, w=0.0, feature='F1', rand=1.0, dim='3D'):
         n = s.N.new('ShaderNodeTexVoronoi'); n.voronoi_dimensions = dim; n.feature = feature
         s.put(vec, n.inputs['Vector'])
         if dim == '4D': s.put(w, n.inputs['W'])
@@ -206,7 +206,7 @@ def mirage(e, shader, pos, dist, flat=None, start=26.0):
     layer), with ragged, breathing edges. Two shimmer layers drift at integer periods per loop."""
     X, Y, Z = e.sep(pos)
     t = e.time()
-    sh1 = e.noise(e.per(X, Y, 0.9, 0.35, 3.0, e.mul(t, -3.0 * PERIOD)), e.mul(e.m('SINE', e.mul(t, TWO_PI)), 0.4), 3.0, 0.55)
+    sh1 = e.noise(e.per(X, Y, 0.9, 0.35, 3.0, e.mul(t, -3.0 * PERIOD)), e.mul(e.m('SINE', e.mul(t, TWO_PI)), 0.4), 3.0, 0.55, dim='4D')
     sh2 = e.noise(e.per(X, Y, 2.6, 0.9, 17.0, e.mul(t, 5.0 * PERIOD)), 1.3, 2.0, 0.5)
     sh = e.madd(sh1, 0.65, e.mul(sh2, 0.35))
     m0 = e.sstep(start, start * 2.9, dist)
@@ -542,6 +542,9 @@ def build_terrain(mat):
     ss = e.N.new('GeometryNodeSetShadeSmooth'); e.L.new(sp.outputs[0], ss.inputs['Mesh'])
     e.L.new(ss.outputs[0], go.inputs[0])
     mod = ob.modifiers.new("dunes", 'NODES'); mod.node_group = ng
+    # transform blur only: the mesh rides with the camera and shading is in world space, so the sand still blurs
+    # correctly; skipping deformation blur avoids re-evaluating the dunes at every motion step.
+    ob.cycles.use_deform_motion = False
     return ob
 
 
@@ -671,6 +674,39 @@ def build_city(mat):
     follow_camera(ob)
 
 
+def cloud_material():
+    """high cirrus streaks, lit from behind by the low sun: emission sampled from the sky itself, warmed,
+    over a transparent base. Lives in camera-relative space (clouds at ~infinity)."""
+    m, nt, out, e = new_mat("cirrus")
+    tc = e.N.new('ShaderNodeTexCoord'); cam = e.N.new('ShaderNodeCameraData')
+    X, Y, Z = e.sep(tc.outputs['Object'])
+    warp = e.noise(e.comb(e.mul(X, 0.00012), e.mul(Y, 0.00025), 2.0), 0.0, 2.0, 0.5)
+    big = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 9000.0)), 0.00009), e.mul(Y, 0.0006), 5.0), 0.0, 4.0, 0.6)
+    fib = e.noise(e.comb(e.mul(e.add(X, e.mul(warp, 6000.0)), 0.0006), e.mul(Y, 0.009), 9.0), 0.0, 5.0, 0.65)
+    mask = e.mul(e.sstep(0.53, 0.7, big), e.remap(fib, 0.3, 0.75, 0.15, 1.0))
+    mask = e.mul(mask, e.sstep(32000.0, 9000.0, cam.outputs['View Distance']))
+    vx, vy, vz = e.sep(view_dir(e))
+    sky = sky_node(nt, e.vm('NORMALIZE', e.comb(vx, vy, e.mx(vz, 0.02))))
+    sunw = e.pw(e.clamp(e.vm('DOT_PRODUCT', view_dir(e), tuple(SUN_DIR))), 6.0)
+    warm = e.mixc(e.add(0.35, e.mul(sunw, 0.6)), (0.92, 0.84, 1.0, 1.0), (1.0, 0.72, 0.42, 1.0))
+    col = e.mixc(1.0, sky, warm); col.node.blend_type = 'MULTIPLY'
+    em = e.N.new('ShaderNodeEmission'); e.put(col, em.inputs['Color'])
+    em.inputs['Strength'].default_value = BG * 1.9
+    tr = e.N.new('ShaderNodeBsdfTransparent')
+    s = e.mixs(e.mul(mask, 0.75), tr.outputs[0], em.outputs[0])
+    e.L.new(s, out.inputs['Surface'])
+    return m
+
+
+def build_clouds(mat):
+    me = mesh_from_np("cirrus", np.array([[-40000, -6000, 2600], [40000, -6000, 2600], [40000, 60000, 2600], [-40000, 60000, 2600]], float),
+                      np.array([[0, 1, 2, 3]]))
+    me.materials.append(mat)
+    ob = bpy.data.objects.new("cirrus", me); COL.objects.link(ob)
+    ob.visible_shadow = False; ob.visible_diffuse = False
+    follow_camera(ob)
+
+
 def build_camera():
     cam = bpy.data.cameras.new("cam"); cam.lens = 50.0; cam.sensor_width = 36.0; cam.sensor_fit = 'HORIZONTAL'
     cam.clip_start = 0.05; cam.clip_end = 12000.0
@@ -794,6 +830,7 @@ def main():
     build_posts(post_m)
     build_shrubs(sand_near, shrub)
     build_city(city)
+    build_clouds(cloud_material())
     co = build_camera()
     print("scene built in %.1f s" % (time.time() - t0), flush=True)
     if A.build_only:
