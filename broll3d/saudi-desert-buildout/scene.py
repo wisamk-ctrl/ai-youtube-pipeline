@@ -144,17 +144,17 @@ def dune_profile(p):
     return prof ** 1.25
 
 
-def escarp_profile(d, H=230.0, du=160.0):
+def escarp_profile(d, H=230.0, du=160.0, upk=1.0):
     """Tuwaiq-like cliffed escarpment vs signed distance d (positive = into the plateau)."""
     talus = 0.26 * H * smoothstep(-320.0, 30.0, d) ** 1.6
     low = 0.40 * H * smoothstep(10.0, 40.0, d)
     mid = 0.06 * H * smoothstep(40.0, du, d)
-    up = 0.24 * H * smoothstep(du, du + 28.0, d)
+    up = 0.24 * H * smoothstep(du, du + 28.0, d) * upk
     back = 0.04 * H * smoothstep(du + 30.0, du + 900.0, d)
     return talus + low + mid + up + back
 
 
-BUTTES = [(-1500.0, 1900.0, 150.0), (1900.0, 1850.0, 190.0)]
+BUTTES = [(-1700.0, 1950.0, 140.0)]
 
 
 def terrain_h(x, y):
@@ -172,13 +172,14 @@ def terrain_h(x, y):
     p2 = v / 70.0 + 3.0 * wy
     dunes += (0.6 + 1.6 * smoothstep(200.0, 900.0, r)) * dune_profile(p2) * smoothstep(0.4, 0.7, fbm(u / 120, v / 160, 2, 41))
     plain = smoothstep(0.30, 0.55, fbm(x / 1900.0 + 3.1, y / 1900.0, 2, 11))   # gravel plain patches
-    h = swell + dunes * (0.15 + 0.85 * plain)
+    h = swell + dunes * (0.45 + 0.55 * plain)
     # escarpment across the northern horizon
     yc = 2350.0 + 230.0 * np.sin(x / 1650.0 + 0.7) + 300.0 * (fbm(x / 1200.0, 0.37 + 0 * x, 3, 23) - 0.5)
     d = y - yc + 380.0 * (fbm(x / 650.0, y / 650.0, 4, 29) - 0.5)
     Hh = 170.0 + 110.0 * fbm(x / 2300.0, 1.7 + 0 * x, 2, 77)
     du = 90.0 + 190.0 * fbm(x / 800.0, y / 800.0, 2, 83)
-    esc = escarp_profile(d, Hh, du)
+    upk = 0.25 + 0.75 * smoothstep(0.35, 0.62, fbm(x / 700.0 + 9.1, y / 700.0, 3, 87))
+    esc = escarp_profile(d, Hh, du, upk)
     cz = smoothstep(-80.0, 20.0, d) * smoothstep(du + 60.0, 0.0, d)
     gw = 40.0 * (fbm(x / 300.0, y / 300.0, 2, 93) - 0.5)
     gm = smoothstep(0.35, 0.75, fbm(x / 450.0, y / 450.0, 2, 95))
@@ -478,7 +479,7 @@ def mat_terrain():
     n2 = t.noise(p, 0.025, 4, 0.55)
     n3 = t.noise(p, 0.3, 3, 0.5)
     # red Najdi sand: deep orange-red, paler on crests, darker iron streaks
-    sand = t.mix(n1, lin(188, 98, 56), lin(206, 124, 74))
+    sand = t.mix(n1, lin(176, 88, 50), lin(214, 132, 80))
     sand = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.40), 1.2, True), sand, lin(164, 80, 46))
     sand = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.5), 0.8, True), sand, lin(214, 138, 88))
     # gravel plain (desert pavement) on the flats between dunes
@@ -492,7 +493,7 @@ def mat_terrain():
                **{'Detail': 3.0, 'Detail Scale': 1.2})
     t.l(mp.outputs[0], wave.inputs['Vector'])
     strata = wave.outputs['Fac']
-    rock = t.mix(t.math('MULTIPLY', strata, 0.55), lin(198, 168, 128), lin(150, 116, 86))
+    rock = t.mix(t.math('MULTIPLY', strata, 0.3), lin(198, 168, 128), lin(150, 116, 86))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 1.0, True), rock, lin(214, 190, 150))
     rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.55), 1.0, True), rock, lin(120, 88, 66))
     rmask = t.math('MULTIPLY', t.smooth(0.12, 0.40, slope), t.smooth(22.0, 45.0, pz))
@@ -519,11 +520,11 @@ def mat_terrain():
     mr = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mr.inputs['Vector'])
     mr.inputs['Rotation'].default_value = (0, 0, math.radians(18))
     rip = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Y', Scale=0.004, Distortion=7.0,
-              **{'Detail': 3.0, 'Detail Scale': 1.5})
+              **{'Detail': 1.0, 'Detail Scale': 1.5})
     t.l(mr.outputs[0], rip.inputs['Vector'])
     h = t.math('MULTIPLY', rip.outputs['Fac'], t.math('MULTIPLY', fade, 0.5))
-    h = t.math('ADD', h, t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 6, 0.65), 1.2))
-    h = t.math('ADD', h, t.math('MULTIPLY', t.math('MULTIPLY', strata, rmask), 2.0))
+    h = t.math('ADD', h, t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 3, 0.65), 1.2))
+    h = t.math('ADD', h, t.math('MULTIPLY', t.math('MULTIPLY', strata, rmask), 0.6))
     nrm = t.bump(h, 0.25, 1.0)
     rough = t.math('ADD', 0.86, t.math('MULTIPLY', n3, 0.1))
     b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
@@ -689,12 +690,12 @@ def mat_dust_plume():
     geo = t.n('ShaderNodeNewGeometry')
     dp = t.n('ShaderNodeVectorMath', _operation='DOT_PRODUCT')
     t.l(geo.outputs['Incoming'], dp.inputs[0]); t.l(geo.outputs['Normal'], dp.inputs[1])
-    fac = t.math('POWER', t.math('ABSOLUTE', dp.outputs['Value']), 1.8)
+    fac = t.math('POWER', t.math('ABSOLUTE', dp.outputs['Value']), 1.2)
     wp = t.pos()
     n1 = t.noise(wp, 0.08, 5, 0.6)
     n2 = t.noise(wp, 0.4, 3, 0.55)
     det = t.math('MULTIPLY', t.smooth(0.28, 0.72, n1), t.math('ADD', 0.55, t.math('MULTIPLY', n2, 0.7)))
-    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 0.85), 0.9)
+    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 1.7), 0.92)
     col = t.mix(n2, lin(214, 168, 128), lin(230, 196, 160))
     dif = t.n('ShaderNodeBsdfDiffuse'); t.l(col, dif.inputs['Color'])
     trl = t.n('ShaderNodeBsdfTranslucent'); t.l(col, trl.inputs['Color'])
@@ -1147,7 +1148,8 @@ def build_site(M):
                 continue                                       # access gate
             rz = math.atan2(by - ay, bx - ax)
             fm.box((px, py, 1.25), (2.96, 0.05, 2.5), rz=rz)
-    fm.build('fence', [M['fence']])
+    fo = fm.build('fence', [M['fence']])
+    fo.visible_shadow = False
     # parked pickups and a couple of concrete mixers near the offices
     pk = MB()
     for i in range(14):
@@ -1586,7 +1588,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04
+    c.adaptive_threshold = 0.06
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1594,9 +1596,9 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 11
     c.use_animated_seed = True
-    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
-    c.volume_bounces = 0; c.transparent_max_bounces = 8
-    c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 4.0
+    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
+    c.volume_bounces = 0; c.transparent_max_bounces = 6
+    c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
