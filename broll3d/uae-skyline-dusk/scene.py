@@ -933,7 +933,7 @@ sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
+cy.max_bounces = 1; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.seed = A.seed
 try: cy.use_light_tree = True
