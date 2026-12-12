@@ -61,7 +61,7 @@ def nodes(m):
 
 def noise(N, L, vec, scale, detail=6.0, rough=0.6):
     n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale
-    n.inputs["Detail"].default_value = detail; n.inputs["Roughness"].default_value = rough
+    n.inputs["Detail"].default_value = min(detail, 2.5)       # detail octaves are the main shading cost; n.inputs["Roughness"].default_value = rough
     if vec is not None: L.new(vec, n.inputs["Vector"])
     return n.outputs[0]
 
@@ -232,8 +232,6 @@ def rail_mat():
     r2 = mixc(N, L, marks, r, (0.75, 0.75, 0.75, 1))
     L.new(r2, b.inputs["Roughness"])
     L.new(mrange(N, L, marks, 0, 1, 1.0, 0.1), b.inputs["Metallic"])
-    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25; bump.inputs["Distance"].default_value = 0.0004
-    L.new(st, bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"])
     return m
 
 def concrete():
@@ -244,8 +242,6 @@ def concrete():
     col = mixc(N, L, mrange(N, L, n2, 0.4, 0.8, 0, 0.35), col, lin("#45464a"))
     L.new(col, b.inputs["Base Color"])
     L.new(mrange(N, L, math_(N, L, 'ADD', n3, math_(N, L, 'MULTIPLY', n2, 0.3)), 0.45, 0.95, 0.18, 0.7), b.inputs["Roughness"])
-    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.08; bump.inputs["Distance"].default_value = 0.002
-    L.new(n2, bump.inputs["Height"]); L.new(bump.outputs[0], b.inputs["Normal"])
     return m
 
 M = dict(
@@ -260,7 +256,7 @@ M = dict(
     kraft=wear(mat("kraft", "#9a7a52", 0.8, 0.0), 25.0, 0.7, 0.9, grime=0.4, grime_col="#7a5f3e"),
     tape=mat("tape", "#b8965f", 0.35, 0.0),
     bag=wear(mat("bag", "#5c6066", 0.35, 0.3), 40.0, 0.25, 0.5),
-    back=perforate(mat("backmesh", "#2a2c31", 0.6, 0.6), 60.0, 0.3, "YZ"),
+    back=mat("backmesh", "#16171b", 0.7, 0.3),
     graphite=wear(mat("graphite", "#1e2025", 0.45, 0.2), 25.0, 0.38, 0.6, grime=0.3, grime_col="#34353a"),
     alu=wear(mat("alu", "#b4b8bf", 0.3, 1.0, aniso=0.6), 20.0, 0.22, 0.4),
     steel=mat("steel", "#9fa3aa", 0.28, 1.0),
@@ -446,7 +442,7 @@ for i in range(9):
     gm.box(x, x + 0.04, -0.15, 0.15, 0.016, 0.016 + h, i % 2)
 gc = gm.obj("goldcontents", [M_GOLD, M_GOLDM], bevel=0.002); gc.parent = pivot; gc.location = (0, 0, 0)
 gl = bpy.data.lights.new("goldlight", 'POINT'); gl.color = lin("#E0B54A")[:3]; gl.shadow_soft_size = 0.08
-glo = bpy.data.objects.new("goldlight", gl); sc.collection.objects.link(glo); glo.parent = pivot; glo.location = (0, 0, 0.27)
+glo = bpy.data.objects.new("goldlight", gl); sc.collection.objects.link(glo); glo.parent = pivot; glo.location = (0, 0, 0.2)
 GOLD_EM = M_GOLD.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 
 # background shuttles (they idle and shift further down the aisle)
@@ -489,7 +485,7 @@ for side in (-1, 1):
         mb.box(a, b2, Y0, Y1, z - 0.028, z, 0)
         db.box(a + 0.008, b2 - 0.008, Y0, Y1, z - 0.031, z - 0.028, 0)
         L_ = bpy.data.lights.new("cyan", 'AREA'); L_.shape = 'RECTANGLE'; L_.size = 0.03; L_.size_y = Y1 - Y0
-        L_.energy = 240 if l == 3 else 340; L_.color = lin("#22D3EE")[:3]
+        L_.energy = 150 if l == 3 else 220; L_.color = lin("#22D3EE")[:3]
         lo = bpy.data.objects.new("cyan", L_); sc.collection.objects.link(lo); lo.location = (side * 0.522, (Y0 + Y1) / 2, z - 0.035)
         lo.rotation_euler = (0, math.radians(side * 28), 0)      # aimed down and into the aisle / opposite rack face
 mb.obj("striphousing", [M["housing"]], bevel=0.002); db.obj("stripdiffuser", [M["strip"]])
@@ -505,8 +501,8 @@ for j in range(-1, 12):
 mb.obj("diffusers", [M["diffuser"]]); hb.obj("housings", [M["housing"]])
 
 # violet ambient: long soft coves high above both racks
-for xv in (-1.6, 1.6):
-    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.8; l.size_y = Y1 - Y0; l.energy = 4200
+for xv in (-0.28, 0.28):
+    l = bpy.data.lights.new("violet", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.3; l.size_y = Y1 - Y0; l.energy = 2600
     l.color = lin("#7a4fe6")[:3]; lo = bpy.data.objects.new("violet", l); sc.collection.objects.link(lo)
     lo.location = (xv, (Y0 + Y1) / 2, HT + 0.8)
 
@@ -568,8 +564,8 @@ for f in range(-2, NF + 4):
         set_finger(FING, end, amt)
     for _, _, fo in FING: fo.keyframe_insert("rotation_euler", frame=f)
     out = min(1.0, max(0.0, (bx + D) / D))
-    GOLD_EM.default_value = 4.0 + 10.0 * out; GOLD_EM.keyframe_insert("default_value", frame=f)
-    gl.energy = 14.0 + 46.0 * out; gl.keyframe_insert("energy", frame=f)
+    GOLD_EM.default_value = 5.0 + 13.0 * out; GOLD_EM.keyframe_insert("default_value", frame=f)
+    gl.energy = 6.0 + 16.0 * out; gl.keyframe_insert("energy", frame=f)
     for root, y0, amp, ph in BG:
         root.location = (0, bg_y(y0, amp, ph, t), root.location[2]); root.keyframe_insert("location", frame=f)
     p, r_ = cam_pose(t)
@@ -585,7 +581,9 @@ cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold =
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+try: cy.denoising_prefilter = 'ACCURATE'
+except Exception: pass
+cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 cy.blur_glossy = 0.5
@@ -609,7 +607,7 @@ def compositor():
         rl = N("CompositorNodeRLayers"); out = N("NodeGroupOutput")
         hz = N("ShaderNodeMath"); hz.operation = "POWER"; hz.inputs[1].default_value = 0.8
         L(rl.outputs["Mist"], hz.inputs[0])
-        hf = N("ShaderNodeMath"); hf.operation = "MULTIPLY"; hf.inputs[1].default_value = 0.62; L(hz.outputs[0], hf.inputs[0])
+        hf = N("ShaderNodeMath"); hf.operation = "MULTIPLY"; hf.inputs[1].default_value = 0.72; L(hz.outputs[0], hf.inputs[0])
         haze = N("ShaderNodeMix"); haze.data_type = "RGBA"; haze.blend_type = "MIX"
         L(hf.outputs[0], haze.inputs[0]); L(rl.outputs["Image"], haze.inputs[6])
         haze.inputs[7].default_value = (0.055, 0.032, 0.15, 1)       # violet / indigo air
@@ -618,19 +616,10 @@ def compositor():
         try: lens.inputs["Fit"].default_value = True
         except Exception: pass
         L(haze.outputs[2], lens.inputs["Image"])
-        ell = N("CompositorNodeEllipseMask"); ell.inputs["Size"].default_value = (1.05, 0.95)
-        blur = N("CompositorNodeBlur"); s = int(300 * W / 1920); blur.inputs["Size"].default_value = (s, s)
-        L(ell.outputs[0], blur.inputs["Image"])
-        vig = N("ShaderNodeMath"); vig.operation = "MULTIPLY_ADD"; vig.inputs[1].default_value = 0.3; vig.inputs[2].default_value = 0.7
-        L(blur.outputs[0], vig.inputs[0])
-        vc = N("CompositorNodeCombineColor")
-        for i in range(3): L(vig.outputs[0], vc.inputs[i])
-        mul = N("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs[0].default_value = 1.0
-        L(lens.outputs[0], mul.inputs[6]); L(vc.outputs[0], mul.inputs[7])
         cb = N("CompositorNodeColorBalance"); cb.inputs["Factor"].default_value = 1.0
         cols = [s_ for s_ in cb.inputs if s_.type == "RGBA"]
         cols[0].default_value = (0.99, 0.985, 1.025, 1); cols[1].default_value = (1, 1, 1, 1); cols[2].default_value = (1.02, 1.0, 0.98, 1)
-        L(mul.outputs[2], cb.inputs["Image"]); L(cb.outputs[0], out.inputs[0])
+        L(lens.outputs[0], cb.inputs["Image"]); L(cb.outputs[0], out.inputs[0])
         sc.compositing_node_group = ng; sc.render.use_compositing = True
     except Exception as ex:
         print("compositor setup skipped:", ex)
@@ -644,6 +633,9 @@ def grain(path, f):
         im = np.asarray(Image.open(path).convert("RGB")).astype(np.float32) / 255.0
         rng = np.random.default_rng(1000 + ((f - 1) % NF))
         n = rng.normal(0.0, 1.0, im.shape[:2]).astype(np.float32)
+        yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(np.float32)
+        r2 = ((xx / im.shape[1] - 0.5) / 0.62) ** 2 + ((yy / im.shape[0] - 0.5) / 0.55) ** 2
+        im = im * (1.0 - 0.28 * np.clip(r2, 0, 1.6) ** 1.5 / 1.6 ** 1.5)[..., None]      # soft optical vignette
         lum = im.mean(axis=2)
         amp = (0.010 + 0.012 * np.sqrt(np.clip(lum, 0, 1)) * (1 - lum)) * (W / 1920) ** 0.0
         im = np.clip(im + (n * amp)[..., None], 0, 1)
