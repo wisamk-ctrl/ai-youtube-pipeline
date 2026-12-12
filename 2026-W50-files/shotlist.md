@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **0%** · 125 shots · 20 source · 2 number · 32 title · 59 stock · 6 photo · 3 generated · 3 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 125 shots · 20 source · 2 number · 35 title · 56 stock · 6 photo · 3 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s motion shot at 21s (max 9s; the clip will loop or hold)
@@ -8,7 +8,7 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 32 title · 59 st
 - stock search «long data centre corridor with server racks, blue light» used 2 times
 - stock search «dubai skyline at dusk» used 2 times
 - stock search «rows of servers inside a data centre hall» used 3 times
-- 30 digital shots in a row before a real one (aim for no more than 2)
+- 28 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
@@ -53,16 +53,16 @@ Face on screen **0%** · 125 shots · 20 source · 2 number · 32 title · 59 st
 | 3:22–3:27 | title | القواعد واضحة للكل |
 | 3:27–3:34 | source | The National: Meta launches Muse personal AI agent in the UAE |
 | 3:34–3:38 | source | Gulf News: Meta's Muse AI agent goes live in the UAE: What can it do and how to use it? |
-| 3:38–3:41 | stock | web browser automation animation on a screen |
-| 3:41–3:47 | title | ميوز: بيحجز، بيطلب، وبيكمّل |
+| 3:38–3:42 | title | ميوز: بيحجز، بيطلب، وبيكمّل |
+| 3:42–3:47 | title | ميوز: بيحجز، بيطلب، وبيكمّل |
 | 3:47–3:52 | generated | glowing neural network core pulsing with light, slow push-in |
 | 3:52–3:57 | generated | glowing neural network core pulsing with light, slow push-in |
 | 3:57–4:06 | stock | cloud computing servers animation |
 | 4:06–4:12 | stock | online shopping on a smartphone |
 | 4:12–4:15 | source | Bloomberg.com: Meta Brings Muse AI Assistant to the EU, Upping Global Rivalry |
 | 4:15–4:18 | source | Webrazzi: Meta, kişisel yapay zeka agent'ı Muse'u Avrupa Birliği'nde kullanıma sundu |
-| 4:18–4:24 | stock | mobile app on a phone on a city street at day |
-| 4:24–4:29 | stock | mobile app on a phone on a city street at day |
+| 4:18–4:24 | title | كريم: وكيل خاص قبل ميوز بيوم |
+| 4:24–4:29 | title | كريم: وكيل خاص قبل ميوز بيوم |
 | 4:29–4:33 | title | آسك كريم · دبي وعمّان |
 | 4:33–4:37 | stock | hand tapping confirm on a smartphone screen |
 | 4:37–4:42 | stock | hand tapping confirm on a smartphone screen |

@@ -536,28 +536,30 @@
  {
   "n": 40,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "web browser automation animation on a screen",
+  "kind": "title",
+  "payload": "ميوز: بيحجز، بيطلب، وبيكمّل",
   "start": 218.23,
-  "end": 221.36,
-  "seconds": 3.13,
+  "end": 222.85,
+  "seconds": 4.62,
   "notes": [
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "c95042a3497c61fd3239c50a.mp4",
-  "line": "بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل"
+  "asset": "e2212932dd4497d8e372bb86.mp4",
+  "line": "بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق"
  },
  {
   "n": 41,
   "mode": "visual",
   "kind": "title",
   "payload": "ميوز: بيحجز، بيطلب، وبيكمّل",
-  "start": 221.36,
+  "start": 222.85,
   "end": 227.48,
-  "seconds": 6.12,
-  "notes": [],
+  "seconds": 4.62,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
   "asset": "e2212932dd4497d8e372bb86.mp4",
-  "line": "شغله حتى لو سكّرت التطبيق الوكيل شغّال على موديل ميتا بتوصفه بأول موديل"
+  "line": "الوكيل شغّال على موديل ميتا بتوصفه بأول موديل"
  },
  {
   "n": 42,
@@ -644,33 +646,29 @@
  {
   "n": 48,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "mobile app on a phone on a city street at day",
+  "kind": "title",
+  "payload": "كريم: وكيل خاص قبل ميوز بيوم",
   "start": 258.96,
   "end": 264.26,
   "seconds": 5.3,
   "notes": [
-   "split: long visual",
-   "no stock result; house network animation",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "2cc57fcceafee4855957ba6a.mp4",
+  "asset": "8f98fe75a84bad63f310238d.mp4",
   "line": "والإشي الإقليمي هون: قبل إطلاق ميوز بيوم، كريم كشفت عن وكيلها الخاص"
  },
  {
   "n": 49,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "mobile app on a phone on a city street at day",
+  "kind": "title",
+  "payload": "كريم: وكيل خاص قبل ميوز بيوم",
   "start": 264.26,
   "end": 269.56,
   "seconds": 5.3,
   "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; our own library clip «mobile network towers over a city at night, gold signal waves»",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "397745ff92d7da7b17bce819.mp4",
+  "asset": "8f98fe75a84bad63f310238d.mp4",
   "line": "اسمه آسك كريم (AskCareem)، ولسّا تجريبي متاح للمشتركين بكريم بلس (Careem Plus) بدبي"
  },
  {
@@ -754,10 +752,9 @@
   "end": 300.21,
   "seconds": 7.73,
   "notes": [
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "287c2b9d2197a8f47d99eeae.mp4",
+  "asset": "7a086a189e660baae52db215.mp4",
   "line": "لأنه السؤال صار: الزبون بيوصلك من تطبيقك، ولا من وكيل شركة تانية؟ وهون بيتغيّر مين بيملك علاقة الزبون، ووين بتمشي البيانات"
  },
  {
@@ -1187,10 +1184,10 @@
   "notes": [
    "absorbed a 2.7s visual shot",
    "split: long visual",
-   "no stock result; house backdrop",
+   "no stock result; our own library clip «mobile network towers over a city at night, gold signal waves»",
    "reused from the last render"
   ],
-  "asset": "178a6831032159187194ebc8.mp4",
+  "asset": "397745ff92d7da7b17bce819.mp4",
   "line": "بجايتكس إنّه الذكاء الاصطناعي السيادي يعني السيطرة"
  },
  {
@@ -1313,7 +1310,8 @@
   "end": 534.77,
   "seconds": 8.96,
   "notes": [
-   "no stock result; house backdrop"
+   "no stock result; house backdrop",
+   "reused from the last render"
   ],
   "asset": "b5fedeb2cd7b79b0bc14a737.mp4",
   "line": "الشركتين قالوا إنّه موديلاتهم لقت نقاط ضعف ببعض التشفير اللي بيحمي الإنترنت وأكّدوا إنّه هاد مش تهديد فوري للناس"
@@ -1631,9 +1629,9 @@
   "end": 670.58,
   "seconds": 7.28,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; our own library clip «server hall with one dark row of racks»"
   ],
-  "asset": "2675f7de8b4e80c422cc7df8.mp4",
+  "asset": "65456221ee9db1d6277a4fa5.mp4",
   "line": "أول إشي: بالإمارات، مكان تشغيل الذكاء الاصطناعي صار سؤال ترخيص، مش بس سؤال تقني"
  },
  {
@@ -1661,10 +1659,9 @@
   "seconds": 5.04,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house backdrop",
-   "reused from the last render"
+   "no stock result; house network animation"
   ],
-  "asset": "9f50ac2f7ca3393e2dcf18db.mp4",
+  "asset": "0f86fb672388557dd2d8eb1a.mp4",
   "line": "والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين"
  },
  {
