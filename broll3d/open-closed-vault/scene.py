@@ -18,7 +18,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="out"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=8)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--haze", action="store_true"); ap.add_argument("--build-only", action="store_true")
 A = ap.parse_args()
@@ -772,7 +772,7 @@ sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4; cy.light_sampling_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
@@ -797,9 +797,14 @@ except Exception: pass
 
 if A.build_only:
     print("built:", len(bpy.data.objects), "objects"); raise SystemExit
+_t0 = [time.time(), ""]
+def _stats(st):                       # timing breakdown in the log: print each new render phase with elapsed time
+    ph = st.split("|")[-1].strip().split(" ")[0] if "|" in st else st
+    if ph != _t0[1]: _t0[1] = ph; print("  %6.1f s  %s" % (time.time() - _t0[0], st.split("|")[-1].strip()[:80]), flush=True)
+bpy.app.handlers.render_stats.append(_stats)
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True)
+    t0 = time.time(); _t0[0] = t0; bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
