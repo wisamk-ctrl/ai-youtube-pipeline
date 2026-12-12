@@ -162,7 +162,7 @@ def copper(name):
     """laminated busbar copper: bright where wiped, tarnished brown-violet in patches, fine drawn-bar streaks"""
     m = mat(name, [0.93, 0.56, 0.40, 1], 0.24, 1.0)
     st = noise(m, 8.0, stretch=(0.05, 1.0, 1.0), detail=10)                 # drawn streaks along the bar (x)
-    _, L, b = nn(m); L.new(rng_map(m, st, 0.3, 0.7, 0.16, 0.42), b.inputs["Roughness"])
+    _, L, b = nn(m); L.new(rng_map(m, st, 0.3, 0.7, 0.30, 0.50), b.inputs["Roughness"])
     t = rng_map(m, noise(m, 6.0, detail=8, rough=0.7), 0.5, 0.75, 0.0, 1.0)
     mixcol(m, t, [0.93, 0.56, 0.40, 1], [0.52, 0.27, 0.20, 1])
     bump(m, noise(m, 60.0, stretch=(0.08, 1.0, 1.0)), 0.08, 0.0005)
@@ -490,7 +490,7 @@ def busbars():
             br.lathe([(0.022, 0.0), (0.022, 0.010)], 6, (xd, yd - 0.016, 0.990), 'z', 0, rot0=rnd.uniform(0, 1))
             br.lathe([(0.0195, 0.010), (0.0195, 0.022), (0.0170, 0.030), (0.0140, 0.034)], 24, (xd, yd - 0.016, 0.990), 'z', 0)
         if True:                                                                    # compartment light (practical, warm)
-            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.35; l.size_y = 0.05; l.shape = 'RECTANGLE'; l.energy = 28.0
+            l = bpy.data.lights.new("cl", 'AREA'); l.size = 0.42; l.size_y = 0.28; l.shape = 'RECTANGLE'; l.energy = 22.0
             l.color = (1.0, 0.8, 0.6); lo = bpy.data.objects.new("cl", l); sc.collection.objects.link(lo)
             lo.location = (x0 + 0.3, 0.05, 1.37)
     DY = (0, -0.05, 0)                       # the whole bus system sits 5 cm behind the open door frame
@@ -642,7 +642,7 @@ except Exception: pass
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 3.0; cy.caustics_reflective = cy.caustics_refractive = False
-cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
+cy.sample_clamp_indirect = 3.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
 for k in ('cyl', 'azl', 'cystrip', 'hallpanel', 'diff', 'lamp_on', 'lamp_gold'):   # small emitters: their real lights do the lighting
     M[k].cycles.emission_sampling = 'NONE'
