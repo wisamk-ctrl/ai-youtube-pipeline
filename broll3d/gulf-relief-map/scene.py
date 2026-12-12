@@ -21,7 +21,7 @@ ap.add_argument("--out", default="out")
 ap.add_argument("--start", type=int, default=1)
 ap.add_argument("--end", type=int, default=1)
 ap.add_argument("--res", default="1920x1080")
-ap.add_argument("--samples", type=int, default=48)
+ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--preview", action="store_true")
 ap.add_argument("--threads", type=int, default=0)
 A = ap.parse_args()
@@ -108,7 +108,7 @@ def new_mat(name):
 def img_node(N, fname, noncolor=True):
     t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(GEO, fname))
     if noncolor: t.image.colorspace_settings.name = "Non-Color"
-    t.interpolation = "Cubic"; t.extension = "EXTEND"; return t
+    t.interpolation = "Linear"; t.extension = "EXTEND"; return t
 
 
 def mathn(N, L, op, a, b=None, val=None):
@@ -174,7 +174,7 @@ L.new(tco.outputs["Object"], wn.inputs["Vector"])
 rr = N.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.025; rr.inputs["To Max"].default_value = 0.09
 rr.inputs["From Min"].default_value = 0.35; rr.inputs["From Max"].default_value = 0.75
 L.new(wn.outputs["Fac"], rr.inputs["Value"]); L.new(rr.outputs[0], P.inputs["Roughness"])
-P.inputs["Coat Weight"].default_value = 0.6; P.inputs["Coat Roughness"].default_value = 0.02
+P.inputs["Specular IOR Level"].default_value = 0.6
 # meniscus: resin climbs the coastline a hair; very slow large-scale pour waviness
 men = mathn(N, L, "POWER", mathn(N, L, "SUBTRACT", 1.0, ts.outputs[0]), 30.0)
 wv = N.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value = 6.0; wv.inputs["Detail"].default_value = 2
@@ -229,6 +229,7 @@ ecol = mix_rgb(N, L, pulse, lin("#3B82F6"), lin("#22D3EE"))
 ecol = mix_rgb(N, L, 0.35, ecol, lin("#22D3EE"))
 em = N.new("ShaderNodeEmission"); L.new(ecol, em.inputs["Color"]); L.new(strength, em.inputs["Strength"])
 L.new(em.outputs[0], N["Material Output"].inputs["Surface"])
+marc.emission_sampling = "NONE"             # filaments are seen, not used as light sources (speed)
 fc = phase.outputs[0].driver_add("default_value"); fc.driver.type = "SCRIPTED"
 fc.driver.expression = "2*(frame-1)/300"                    # two passes per loop
 
@@ -345,10 +346,10 @@ tc = co.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEG
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.03
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
 cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"
 cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"; cy.denoising_prefilter = "ACCURATE"
-cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 7
 sc.render.use_persistent_data = True
