@@ -59,4 +59,7 @@ def publish_faults(out, root) -> list[str]:
         return f"{int(x // 60)}:{int(x % 60):02d}"
     return [f"{ts(float(f.get('start', 0)))}–{ts(float(f.get('end', 0)))} {f.get('kind', '')} «{f.get('payload', '')}»: "
             f"{f.get('why', '')} → {f.get('result', '')}" for f in json.loads(rec.read_text(encoding="utf-8"))
-            if str(f.get("result", "")).startswith("house")]   # an on-topic library clip is real footage
+            if str(f.get("result", "")).startswith("house")   # an on-topic library clip is real footage
+            and not (f.get("why") == "house shot" and f.get("result") == "house network animation")]
+    # ↑ a deliberate house shot (the presenter's own line with no face clip, founder 2026-12-02) that got the moving
+    # network animation passes; a failed photo or stock search, or any still purple backdrop, does not

@@ -105,3 +105,16 @@ def test_publish_stops_before_uploading_a_render_with_purple_filler(tmp_path, mo
     with pytest.raises(RuntimeError) as stop:
         youtube_upload.run_publish(out, {}, yt=object())
     assert "1:15" in str(stop.value) and "Gary Marcus" in str(stop.value) and "servers" not in str(stop.value)
+
+
+def test_a_deliberate_house_shot_with_the_moving_animation_passes(tmp_path):
+    import json
+    out = tmp_path / "output" / "wk"
+    out.mkdir(parents=True)
+    rows = [{"start": 455, "end": 470, "kind": "motion", "payload": "house animation", "why": "house shot",
+             "result": "house network animation"}]
+    (out / "fallbacks.json").write_text(json.dumps(rows))
+    assert shot_gate.publish_faults(out, tmp_path) == []
+    rows[0]["result"] = "house backdrop (still purple)"
+    (out / "fallbacks.json").write_text(json.dumps(rows))
+    assert shot_gate.publish_faults(out, tmp_path)

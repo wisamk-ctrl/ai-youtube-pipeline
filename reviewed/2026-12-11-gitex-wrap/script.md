@@ -66,7 +66,7 @@
 [Visual: number 27 | جهة اتحادية تعرض خدمات يديرها وكلاء الذكاء الاصطناعي]
 والزوار قدروا يجرّبوا خدمات من سبعة وعشرين جهة اتحادية، بيشغّلها وكلاء أذكياء.
 
-[Visual: stock passport and identity card close-up]
+[Visual: stock passport]
 مثلاً تجديد الجواز، أو الهوية الإماراتية، أو الإقامة، ودفع مخالفات السير.
 
 وكل زائر قيّم الخدمة على سهولتها، ووضوح خطواتها، وسرعتها.
@@ -93,12 +93,12 @@
 [Visual: number 5 | ملايين مستخدم لتطبيق «تم» الحكومي]
 حسب غلف نيوز{Gulf News} وإيكونومي ميدل إيست{Economy Middle East}، تطبيق تمّ عدّى خمس ملايين مستخدم.
 
-[Visual: stock smartphone app AI assistant chat]
+[Visual: stock smartphone app]
 وبالمعرض، أبوظبي أطلقت جوف آي كيو{GovIQ}، مهارة جديدة لمساعد تمّ الذكي.
 
 بيفحص إذا الشخص مؤهّل للخدمة، وبيشرحله النتيجة، وبيخلّيه يجرّب «شو بيصير لو» قبل ما يقدّم.
 
-[Visual: stock smartphone notification alert animation]
+[Visual: stock notification bell]
 والمسؤولين بيوصفوه إنه استباقي: بيقدر يتوقّع إمتى الشخص ممكن يحتاج مساعدة، ويتواصل معه قبل ما يطلب، ويتصرّف وين الشخص معطيه إذن.
 
 [Visual: number 2027 | هدف أبوظبي: أول حكومة في العالم قائمة بالكامل على الذكاء الاصطناعي]
@@ -112,7 +112,7 @@
 [Visual: stock digital contract documents animation]
 فطين، منصة للمشتريات الحكومية شغّالة بالذكاء الاصطناعي.
 
-[Visual: stock online shopping product safety check]
+[Visual: stock online shopping]
 ومنعة، نظام بيكشف المنتجات اللي ممكن تكون مش آمنة، أو اللي انسحبت من السوق، على مواقع البيع أونلاين.
 
 شو يعني هاد؟ صار عند الإمارات طريقتين جنب بعض. الحكومة الاتحادية بتجرّب مساعد واحد، ميرا. وأبوظبي بتكبّر مساعدها، وعنده ملايين المستخدمين من هلّأ.
@@ -124,7 +124,7 @@
 [Visual: title دائرة الاقتصاد والسياحة في دبي]
 دائرة الاقتصاد والسياحة بدبي عرضت شو ممكن يعملوا الوكلاء الأذكياء للشركات.
 
-[Visual: stock search bar typing animation]
+[Visual: stock search engine]
 أول إشي، شريط بحث بالذكاء الاصطناعي، المستثمر بيسأل فيه بكلام عادي عن الرخص، ومعلومات الشركات، والخدمات الحكومية.
 
 [Visual: stock chatbot conversation on laptop screen]
@@ -139,7 +139,7 @@
 [Visual: stock AI agent digital interface animation]
 وحسب زاوية، المدير العام لدبي الرقمية قال إنه الإمارة بتطّلع لأبعد من رقمنة الخدمات، لإعادة تعريف طريقة شغل الحكومة، عن طريق الوكلاء الأذكياء.
 
-[Visual: stock person talking to voice assistant on smartphone]
+[Visual: stock voice assistant]
 طيب، شو يعني هاد للشركات؟ الشركة اللي بتتأسّس بدبي، ممكن قريباً يكون أول تواصل إلها مع الحكومة محادثة مع وكيل ذكي، مش فورم.
 
 [Pause]
@@ -161,7 +161,7 @@
 [Visual: title DingTalk · Alibaba Mail · Quick BI]
 وإعمار رح تعتمد كمان أدوات الشغل تبعت علي بابا: دينغ توك{DingTalk}، وعلي بابا ميل{Alibaba Mail}، ومنصة التحليلات كويك بي آي{Quick BI}.
 
-[Visual: photo Mohammed bin Ali Al Abbar | محمد العبّار، مؤسس إعمار]
+[Visual: photo File:Mohammed bin Ali Al Abbar at the World Economic Forum Summit on the Global Agenda 2008.jpg | محمد العبّار، مؤسس إعمار]
 فيفي لي{Feifei Li}، المدير التقني لعلي بابا كلاود، أعلن عنها مع مؤسس إعمار، محمد العبّار، بقمة جايتكس.
 
 والشركتين ما كشفوا الشروط المالية.

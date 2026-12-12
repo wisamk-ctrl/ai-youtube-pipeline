@@ -66,7 +66,7 @@ Mira is the government's new AI assistant. Visitors could try services from
 [Visual: number 27 | federal entities showing agent-run services]
 twenty-seven federal entities, run by AI agents.
 
-[Visual: stock passport and identity card close-up]
+[Visual: stock passport]
 Examples include renewing a passport, an Emirates ID or a residence permit, and paying traffic fines.
 
 Visitors rated each service on how easy it was to use, how clear the steps were, and how fast it was.
@@ -93,12 +93,12 @@ Abu Dhabi took a different route from the federal government.
 [Visual: number 5 million | users of the TAMM government app]
 According to Gulf News and Economy Middle East, the TAMM app has now passed five million users.
 
-[Visual: stock smartphone app AI assistant chat]
+[Visual: stock smartphone app]
 Abu Dhabi launched GovIQ at GITEX. It is a new skill for the TAMM AI Assistant.
 
 It checks whether a resident is eligible for a service, explains the result, and lets them test what-if scenarios before they apply.
 
-[Visual: stock smartphone notification alert animation]
+[Visual: stock notification bell]
 Officials describe it as proactive. It can anticipate when someone may need help, reach out before they ask, and act where the resident has given permission.
 
 [Visual: number 2027 | Abu Dhabi's target to be an AI-native government]
@@ -112,7 +112,7 @@ Abu Dhabi also launched two more tools.
 [Visual: stock digital contract documents animation]
 Fateen, an AI-powered platform for government procurement.
 
-[Visual: stock online shopping product safety check]
+[Visual: stock online shopping]
 And Manaa, a system built to identify potentially unsafe or recalled products on e-commerce platforms.
 
 Why it matters: the UAE now has two models side by side. The federal government is testing one assistant, Mira. Abu Dhabi is growing its own, with millions of users already.
@@ -124,7 +124,7 @@ Why it matters: the UAE now has two models side by side. The federal government 
 [Visual: title Dubai Department of Economy and Tourism]
 Dubai's Department of Economy and Tourism showed what agents could do for business.
 
-[Visual: stock search bar typing animation]
+[Visual: stock search engine]
 First, an AI search bar, where an investor asks questions in plain language about licences, business information and government services.
 
 [Visual: stock chatbot conversation on laptop screen]
@@ -139,7 +139,7 @@ More than fifty Dubai entities shared the Government of Dubai pavilion, accordin
 [Visual: stock AI agent digital interface animation]
 According to Zawya, Digital Dubai's director general said the emirate is looking beyond digitalising services, towards redefining how government operates through agentic AI.
 
-[Visual: stock person talking to voice assistant on smartphone]
+[Visual: stock voice assistant]
 Why it matters: for a company setting up in Dubai, the first contact with government may soon be a conversation with an agent, not a form.
 
 [Pause]
@@ -161,7 +161,7 @@ Selected employees will get Alibaba's agentic AI tools, for daily workflows and 
 [Visual: title DingTalk · Alibaba Mail · Quick BI]
 Emaar will also adopt Alibaba's workplace tools: DingTalk, Alibaba Mail and the Quick BI analytics platform.
 
-[Visual: photo Mohammed bin Ali Al Abbar | Mohamed Alabbar, Emaar founder]
+[Visual: photo File:Mohammed bin Ali Al Abbar at the World Economic Forum Summit on the Global Agenda 2008.jpg | Mohamed Alabbar, Emaar founder]
 Feifei Li, Alibaba Cloud's chief technology officer, announced it with Emaar's founder, Mohamed Alabbar, at the GITEX Summit.
 
 Neither company disclosed financial terms.
