@@ -211,7 +211,8 @@ def mirage(e, shader, pos, dist, flat=None, start=26.0):
     sh2 = e.noise(e.per(X, Y, 2.6, 0.9, 17.0, e.mul(t, 5.0 * PERIOD)), 1.3, 2.0, 0.5)
     sh = e.madd(sh1, 0.65, e.mul(sh2, 0.35))
     m0 = e.sstep(start, start * 2.9, dist)
-    m1 = e.sstep(0.42, 0.62, e.madd(e.sub(sh, 0.5), 0.75, m0))
+    edge_n = e.noise(e.per(X, Y, 0.25, 0.08, 29.0), 0.0, 1.0)
+    m1 = e.sstep(0.42, 0.62, e.add(e.madd(e.sub(sh, 0.5), 0.8, m0), e.mul(e.sub(edge_n, 0.5), 0.9)))
     m = e.mul(m1, e.sstep(start * 0.7, start * 1.15, dist))
     if flat is not None:
         m = e.mul(m, flat)
@@ -434,9 +435,9 @@ def city_material():
     d = e.vm('NORMALIZE', e.comb(vx, vy, e.mx(e.abs(vz), 0.03)))
     sky = sky_node(nt, d)
     base = e.mixc(1.0, sky, (1, 1, 1, 1)); base.node.blend_type = 'MULTIPLY'
-    base.node.inputs[7].default_value = (0.58 * BG, 0.62 * BG, 0.80 * BG, 1.0)
+    base.node.inputs[7].default_value = (0.30 * BG, 0.36 * BG, 0.62 * BG, 1.0)
     sunf = e.clamp(e.vm('DOT_PRODUCT', g.outputs['Normal'], tuple(SUN_DIR)))
-    gold = e.mixc(e.mul(sunf, 0.55), base, (lin('#D9B13B')[0] * 0.42, lin('#D9B13B')[1] * 0.42, lin('#D9B13B')[2] * 0.42, 1))
+    gold = e.mixc(e.mul(sunf, 0.7), base, (lin('#D9B13B')[0] * 0.42, lin('#D9B13B')[1] * 0.42, lin('#D9B13B')[2] * 0.42, 1))
     X, Y, Z = e.sep(g.outputs['Position'])
     win = e.vor(e.comb(e.mul(X, 0.25), e.mul(Y, 0.25), e.mul(Z, 0.33)), 0.0, 'F1', 0.0, '3D')
     wsel = e.noise(e.comb(e.mul(X, 0.9), e.mul(Y, 0.9), e.mul(Z, 0.9)), 0.0, 1.0, 0.5, dim='3D')
@@ -822,6 +823,26 @@ def _zr(me):
     return float(z.min()), float(z.max())
 
 
+_ORIG = {}
+def _variant(v):
+    plain = bpy.data.materials.get("plain") or bpy.data.materials.new("plain")
+    for name in ("road", "terrain"):
+        ob = bpy.data.objects[name]
+        _ORIG.setdefault(name, ob.data.materials[0])
+        ob.data.materials[0] = _ORIG[name]
+    for ob in bpy.data.objects:
+        ob.hide_render = False
+    sc.render.use_motion_blur = True; sc.camera.data.dof.use_dof = True
+    if v == 2: bpy.data.objects["road"].data.materials[0] = plain
+    if v == 3: bpy.data.objects["terrain"].data.materials[0] = plain
+    if v == 4: bpy.data.objects["cirrus"].hide_render = True
+    if v == 5: sc.render.use_motion_blur = False; sc.camera.data.dof.use_dof = False
+    if v == 6:
+        for ob in bpy.data.objects:
+            if ob.name.startswith(("shrub", "post")): ob.hide_render = True
+    if v == 7: bpy.data.objects["phantom_city"].hide_render = True
+
+
 def main():
     t0 = time.time()
     setup_render()
@@ -848,7 +869,11 @@ def main():
         return
     os.makedirs(A.out, exist_ok=True)
     for f in range(A.start, A.end + 1):
-        sc.frame_set(f)
+        if f > 1000:   # TEMP profiling variants
+            _variant(f - 1000)
+            sc.frame_set(150)
+        else:
+            sc.frame_set(f)
         hrow = horizon_row(co)
         path = os.path.join(A.out, "frame_%04d.png" % f)
         sc.render.filepath = path
