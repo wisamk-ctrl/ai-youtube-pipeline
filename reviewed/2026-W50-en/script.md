@@ -70,23 +70,23 @@ And Semafor reports that G42 has hit a milestone in building the UAE-US AI campu
 
 That's the news. Here's what it means.
 
-[Visual: title What does it mean?]
+[Visual: stock data center]
 
 The UAE is building a lot of computing power.
 
-[Visual: title An official licensing body]
+[Visual: stock government building]
 At the same time, it's putting an official body in charge of licensing the buildings that run that power.
 
 [Pause]
 
-[Visual: title Where does the model run?]
+[Visual: stock server room]
 So the question "where does the model run?" now has a licensing authority behind it. It's not just a technical question anymore.
 
 So what does this mean for us?
 
 [Pause]
 
-[Visual: title A licensed data centre]
+[Visual: stock engineer server rack]
 A company hosting data or AI systems in the UAE may end up dealing with a licensed data centre.
 
 [Visual: stock compliance team reviewing paperwork in an office]
@@ -126,12 +126,12 @@ What comes next is my personal view, not news.
 [Visual: stock glowing circuit board macro]
 I think licensing is a logical step.
 
-[Visual: title Sensitive systems, clear responsibility]
+[Visual: stock network switch]
 If you build a facility that runs sensitive systems, you're responsible for what happens inside it.
 
 [Pause]
 
-[Visual: title The responsibility sits with the facility owner]
+[Visual: stock factory safety]
 Just as a factory owner is responsible for safety there, a data centre owner is responsible for what it hosts.
 
 [Visual: stock checklist and audit documents on a desk]
@@ -139,7 +139,7 @@ The practical part is that a licence gives companies a clear question to ask, in
 
 [Pause]
 
-[Visual: title Auditing from day one]
+[Visual: stock source code]
 And if auditing and logs are built in from day one, this could become an advantage for the region, not a burden.
 
 [Pause]
@@ -149,7 +149,7 @@ But there's another side worth talking about.
 
 If licensing is complicated or unclear, it slows down small companies and only serves the big players.
 
-[Visual: title Clear rules for everyone]
+[Visual: stock signing documents]
 So what matters is that the rules are published and clear to everyone.
 
 And a licence on its own isn't enough. What matters is what it requires, and who checks that it's actually applied.
@@ -169,7 +169,7 @@ It's called Muse, and it doesn't just answer questions.
 
 [Pause]
 
-[Visual: title Muse: it books, it orders, it follows through]
+[Visual: stock smartphone app]
 It opens a browser, fills in forms and chases up a refund request.
 
 It books a ride, reorders your groceries, and keeps working even after you close the app.
@@ -219,7 +219,7 @@ And it won't go ahead with a booking or a payment until the customer confirms.
 
 That's the news. Now, what does it mean?
 
-[Visual: title What does it mean?]
+[Visual: stock retail tablet]
 
 Brands in the region have three options.
 
@@ -230,7 +230,7 @@ Who's going to feel this difference here?
 
 [Pause]
 
-[Visual: title Who owns the customer relationship?]
+[Visual: stock shop staff]
 Stores and apps, first.
 
 Because the question now is: does the customer reach you through your own app, or through another company's agent?
@@ -291,7 +291,7 @@ And who exactly will the change apply to, and from when? That's what we still ne
 
 That's the news. Here's the read.
 
-[Visual: title What does it mean?]
+[Visual: stock graphics card]
 If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're sold outside the US reaches you.
 
 [Visual: stock GPU servers in a data centre rack]
@@ -302,7 +302,7 @@ What could change?
 [Visual: stock logistics warehouse with shipping containers]
 Possibly more scrutiny of who the end user is, and maybe changes to purchasing channels and timelines.
 
-[Visual: title Delivery timelines: less predictable]
+[Visual: stock cargo port]
 So teams planning AI projects may find delivery timelines less predictable.
 
 And while the region writes the rules for its infrastructure, the rules for supply are being written in Washington.
@@ -342,15 +342,15 @@ at about $1.8 billion.
 [Visual: stock large data centre building exterior with cooling units]
 And according to TRT World, Koç has its eye on the expansion of AI data centres.
 
-[Visual: title Why it matters here]
+[Visual: stock Dubai skyline]
 Why does this matter to us here in the region?
 
 [Pause]
 
-[Visual: title Cooling and the Gulf heat]
+[Visual: stock industrial cooling equipment in a factory]
 Cooling is a big challenge for any data centre, especially with Gulf summer heat.
 
-[Visual: title A company from our region in the physical layer]
+[Visual: stock Istanbul skyline]
 And a group from our region is buying a company in that physical layer.
 
 [Visual: title A question for operators]
@@ -360,7 +360,7 @@ The question for operators: will Güntner's products reach projects in the Gulf 
 
 [Section: An agent on your device]
 
-[Visual: title The company's own words]
+[Visual: stock laptop desk]
 One more agent story, this time on your own device.
 
 [Visual: source f86062a39c]
@@ -378,7 +378,7 @@ NVIDIA says that way the data stays fully private.
 
 [Pause]
 
-[Visual: title etisalat: sovereignty means control]
+[Visual: stock cell tower]
 On the other hand, etisalat said at GITEX that sovereign AI means control.
 
 [Visual: stock AI processor on a circuit board close-up]
@@ -392,7 +392,7 @@ So, what's the point here?
 
 [Pause]
 
-[Visual: title Control over data]
+[Visual: stock data security]
 Local agents are being pitched as a way to keep control over your data.
 
 But control over data isn't the same as independence in supply.
@@ -420,7 +420,7 @@ The goal, according to the company: to stop the models from developing ways to b
 [Visual: source 754c6dfe62]
 According to CNBC, this came after a joint statement with OpenAI.
 
-[Visual: title Weaknesses in some encryption]
+[Visual: stock cybersecurity]
 The two companies said their models found weaknesses in some of the encryption that protects the internet.
 
 [Visual: title Not an immediate threat to people]
@@ -454,7 +454,7 @@ And here in the region?
 [Visual: stock digital government services on a laptop]
 Our banks and government bodies use the same kinds of encryption that are common around the world, so the migration question concerns them too.
 
-[Visual: title Technology Innovation Institute · Abu Dhabi]
+[Visual: stock research lab]
 And the Technology Innovation Institute, TII, in Abu Dhabi said it's working on cybersecurity and on encryption that can stand up to quantum computers, and it brought that work to GITEX.
 
 [Pause]
@@ -512,7 +512,7 @@ It includes a catalogue of Emirati models, like Jais.
 
 And according to Middle East AI News, there's no price or launch date yet.
 
-[Visual: title The rule inside the system]
+[Visual: stock fiber optic]
 Why does it matter? Because it turns the question "where does the model run?" into a rule inside the system itself.
 
 [Pause 2s]
@@ -528,12 +528,12 @@ First: in the UAE, where AI runs has become a licensing question, not just a tec
 [Visual: stock AI assistant chat on a smartphone screen]
 Second: agents now book and order things for us.
 
-[Visual: title Build your own agent, or live inside someone else's?]
+[Visual: stock chatbot smartphone]
 And brands in the region face a decision: be inside someone else's agent, build their own, or both.
 
 [Pause]
 
-[Visual: title Rules written elsewhere, felt here]
+[Visual: stock microchip]
 Third: the rules on chip sales and the rules on encryption are being written elsewhere, and their impact reaches us here.
 
 [Pause]
