@@ -1385,6 +1385,7 @@ def setup_render(scene, args):
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
     c.light_sampling_threshold = 0.03
+    c.use_auto_tile = False                   # one tile: no tile stitching / disk round trip before denoising
     try:
         c.volume_step_rate = 4.0
     except Exception:
