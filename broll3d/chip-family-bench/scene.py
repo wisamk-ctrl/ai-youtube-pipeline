@@ -311,9 +311,9 @@ def mat_bench():
     col = nb.mix(chamf, col, (0.025, 0.025, 0.028))
     col = nb.mix(hole, col, (0.002, 0.002, 0.002))
     col = nb.mix(speck, col, (0.16, 0.16, 0.17))
-    p = principled(nb, Metallic=0.15, Roughness=0.55, Anisotropic=0.5, IOR=1.5)
+    p = principled(nb, Metallic=0.15, Roughness=0.6, Anisotropic=0.5, IOR=1.5)
     nb.l(col, p.inputs["Base Color"])
-    rough = nb.math("MULTIPLY_ADD", grain.outputs["Fac"], 0.14, 0.42)
+    rough = nb.math("MULTIPLY_ADD", grain.outputs["Fac"], 0.14, 0.50)
     rough = nb.math("SUBTRACT", rough, nb.math("MULTIPLY", smr, 0.10))
     rough = nb.math("ADD", rough, nb.math("MULTIPLY", speck, 0.4))
     rough = nb.math("SUBTRACT", rough, nb.math("MULTIPLY", chamf, 0.12))
@@ -1026,11 +1026,23 @@ def build_scene(preview):
         return ob
 
     card("card_cyan", (-0.17, 0.40, 0.24), (-0.14, 0.0, 0.0), 0.16, 0.10,
-         mat_emit_card("card_cyan_m", CYAN, (0.85, 0.9, 1.0), 0.30))
+         mat_emit_card("card_cyan_m", CYAN, (0.85, 0.9, 1.0), 1.0))
     card("card_gold", (-0.03, 0.40, 0.24), (-0.03, 0.0, 0.0), 0.11, 0.10,
-         mat_emit_card("card_gold_m", GOLD, tuple(0.7 * c for c in GOLD), 0.6))
+         mat_emit_card("card_gold_m", GOLD, tuple(0.7 * c for c in GOLD), 2.2))
     card("card_azure", (0.12, 0.40, 0.24), (0.11, 0.0, 0.0), 0.18, 0.10,
-         mat_emit_card("card_azure_m", (0.85, 0.9, 1.0), AZURE, 0.30))
+         mat_emit_card("card_azure_m", (0.85, 0.9, 1.0), AZURE, 1.0))
+
+    # the softbox cards light the parts, not the bench (light linking): keeps the anodised plate black
+    try:
+        nocard = bpy.data.collections.new("bench_only")
+        nocard.objects.link(bench)
+        for cname in ("card_cyan", "card_gold", "card_azure"):
+            co = bpy.data.objects[cname]
+            co.light_linking.receiver_collection = nocard
+        for item in nocard.collection_objects:
+            item.light_linking.link_state = "EXCLUDE"
+    except Exception as e:
+        print("light linking skipped:", e)
 
     # world: deep indigo ambient
     w = bpy.data.worlds.new("world")
@@ -1136,7 +1148,7 @@ def setup_compositor(scn):
         rl = N("CompositorNodeRLayers")
         out = N("NodeGroupOutput")
         haze = N("ShaderNodeMix"); haze.data_type = "RGBA"; haze.blend_type = "SCREEN"
-        mf = N("ShaderNodeMath"); mf.operation = "MULTIPLY"; mf.inputs[1].default_value = 0.30
+        mf = N("ShaderNodeMath"); mf.operation = "MULTIPLY"; mf.inputs[1].default_value = 0.15
         L(rl.outputs["Mist"], mf.inputs[0])
         L(mf.outputs[0], haze.inputs[0])
         L(rl.outputs["Image"], haze.inputs[6])
