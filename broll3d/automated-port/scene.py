@@ -12,6 +12,7 @@ Scale is real (metres): 40 ft boxes 12.19 x 2.44 x 2.59, STS cranes with 65 m ou
 a 360 m x 48 m container ship, straddle carriers ~9.4 m long and ~14 m tall.
 """
 import argparse
+import time
 import math
 import os
 import sys
@@ -1341,7 +1342,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.06
+    c.adaptive_threshold = 0.08
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1368,29 +1369,37 @@ def setup_render(scene, args):
 # ----------------------------------------------------------------------------------------------------------------
 # post: gentle lens imperfections and grade (vignette, faint lateral CA, fine grain, indigo toe)
 # ----------------------------------------------------------------------------------------------------------------
+_POST = {}
+
+
 def post(path, frame):
     from PIL import Image
-    im = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255.0
-    H, W, _ = im.shape
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    nx = (xx - W / 2) / (W / 2); ny = (yy - H / 2) / (H / 2)
-    vig = 1.0 - 0.18 * (0.75 * (nx * nx + ny * ny)) ** 1.3
-    out = np.empty_like(im)
-    for ch, k in ((0, 1.0 + 0.0006), (1, 1.0), (2, 1.0 - 0.0006)):
-        sx = (xx - W / 2) * k + W / 2; sy = (yy - H / 2) * k + H / 2
-        x0 = np.clip(np.floor(sx).astype(int), 0, W - 2); y0 = np.clip(np.floor(sy).astype(int), 0, H - 2)
-        fx = np.clip(sx - x0, 0, 1); fy = np.clip(sy - y0, 0, 1)
-        c = im[..., ch]
-        out[..., ch] = (c[y0, x0] * (1 - fx) * (1 - fy) + c[y0, x0 + 1] * fx * (1 - fy) +
-                        c[y0 + 1, x0] * (1 - fx) * fy + c[y0 + 1, x0 + 1] * fx * fy)
-    out *= vig[..., None]
+    img = Image.open(path).convert('RGB')
+    W, H = img.size
+    if (W, H) not in _POST:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        nx = (xx - W / 2) / (W / 2); ny = (yy - H / 2) / (H / 2)
+        _POST[(W, H)] = (1.0 - 0.18 * (0.75 * (nx * nx + ny * ny)) ** 1.3)[..., None]
+    vig = _POST[(W, H)]
+    # faint lateral chromatic aberration: red scaled up, blue down by ~0.06 % about the centre (C resampler)
+    r, g, b = img.split()
+    def scaled(ch, k):
+        w2, h2 = int(round(W * k)), int(round(H * k))
+        big = ch.resize((w2, h2), Image.BILINEAR)
+        if k >= 1:
+            x0 = (w2 - W) // 2; y0 = (h2 - H) // 2
+            return big.crop((x0, y0, x0 + W, y0 + H))
+        out = ch.copy(); out.paste(big, ((W - w2) // 2, (H - h2) // 2)); return out
+    img = Image.merge('RGB', (scaled(r, 1.0012), g, scaled(b, 0.9988)))
+    out = np.asarray(img).astype(np.float32) / 255.0
+    out *= vig
     lum = out.mean(-1, keepdims=True)
     toe = (1.0 - np.clip(lum / 0.35, 0, 1)) ** 2
     out += toe * np.array([0.010, 0.004, 0.026], np.float32)          # indigo in the deep shadows
     rng = np.random.default_rng(1000 + frame)
-    g = rng.normal(0.0, 1.0, (H, W)).astype(np.float32)
-    out += g[..., None] * 0.011 * (0.35 + 0.65 * np.sqrt(np.clip(lum, 0, 1)))
-    Image.fromarray((np.clip(out, 0, 1) * 255.0 + 0.5).astype(np.uint8)).save(path, compress_level=6)
+    gr = rng.standard_normal((H, W), dtype=np.float32)
+    out += gr[..., None] * (0.011 * (0.35 + 0.65 * np.sqrt(np.clip(lum, 0, 1))))
+    Image.fromarray((np.clip(out, 0, 1) * 255.0 + 0.5).astype(np.uint8)).save(path, compress_level=2)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1424,23 +1433,25 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=1)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=8)
+    ap.add_argument('--samples', type=int, default=6)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
+    T_START = time.time()
     scene = build_scene(args)
     if args.threads:
         scene.render.threads_mode = 'FIXED'; scene.render.threads = args.threads
-    import time
     for f in range(args.start, args.end + 1):
         t0 = time.time()
         scene.frame_set(f)
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
+        t1 = time.time()
         post(path, f)
-        print(f'wrote {path} in {time.time() - t0:.1f}s', flush=True)
+        print(f'wrote {path} in {time.time() - t0:.1f}s (render {t1 - t0:.1f}s, post {time.time() - t1:.1f}s, '
+              f'build {t0 - T_START:.1f}s)', flush=True)
 
 
 if __name__ == '__main__':
