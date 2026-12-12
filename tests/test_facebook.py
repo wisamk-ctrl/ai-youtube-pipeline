@@ -35,14 +35,6 @@ def test_reel_is_started_fetched_and_published():
     assert finish["upload_phase"] == "finish" and finish["video_state"] == "PUBLISHED" and finish["description"] == "Caption"
 
 
-def test_episode_upload(tmp_path):
-    f = tmp_path / "ep.mp4"
-    f.write_bytes(b"x")
-    h = Http()
-    assert FacebookPage("123", "tok", http=h).post_video(f, "Title", "Text") == "EP1"
-    assert "graph-video.facebook.com" in h.calls[0][1]
-
-
 def test_facebook_caption_carries_the_channel_link():
     cfg = {"social": {"channel_url": "https://youtube.com/@x"}, "publish": {"hashtags_en": ["#AI"]}}
     assert "https://youtube.com/@x" in caption({"title": "T"}, cfg, "en", "facebook")
@@ -156,3 +148,54 @@ def test_a_plain_refusal_at_the_finish_call_is_marked_as_not_published():
     with pytest.raises(RuntimeError, match="Permissions error"):
         fb.post_reel("https://x/clip.mp4", "Caption")
     assert fb.stage == "refused"          # so the poster may send it through the relay instead
+
+
+class ChunkHttp:
+    """Facebook's chunked Page-video upload: start → transfer (offsets from Facebook) → finish."""
+    def __init__(self, size, step=4, fail=None):
+        self.size, self.step, self.fail, self.calls = size, step, fail, []
+    def post(self, url, data=None, headers=None, files=None, timeout=None):
+        chunk = files["video_file_chunk"][1] if files else None
+        self.calls.append((url, dict(data or {}), chunk))
+        if self.fail and self.fail(url, data):
+            return R(413, {}, url)
+        ph = (data or {}).get("upload_phase")
+        if ph == "start":
+            return R(data={"upload_session_id": "S1", "video_id": "EP9", "start_offset": "0", "end_offset": str(min(self.step, self.size))})
+        if ph == "transfer":
+            nxt = int(data["start_offset"]) + len(chunk)
+            return R(data={"start_offset": str(nxt), "end_offset": str(min(nxt + self.step, self.size))})
+        if ph == "finish":
+            return R(data={"success": True})
+        return R(data={"id": "EP1"})
+
+
+def test_episode_goes_up_in_chunks_facebook_sizes(tmp_path):
+    """2026-12-12: the GITEX wrap (a few hundred MB) got HTTP 413 as one request. The Page video now uses the
+    chunked upload (upload_phase start/transfer/finish, still in Meta's Page Videos reference), with the
+    offsets Facebook returns, and needs only the Page token."""
+    f = tmp_path / "ep.mp4"
+    f.write_bytes(b"0123456789")
+    h = ChunkHttp(10, step=4)
+    assert FacebookPage("123", "tok", http=h).post_video(f, "Title", "Text") == "EP9"
+    phases = [c[1].get("upload_phase") for c in h.calls]
+    assert phases == ["start", "transfer", "transfer", "transfer", "finish"]
+    assert h.calls[0][1]["file_size"] == "10"
+    assert b"".join(c[2] for c in h.calls if c[2] is not None) == b"0123456789"
+    assert all("graph-video.facebook.com" in c[0] and c[0].endswith("/123/videos") for c in h.calls)
+    fin = h.calls[-1][1]
+    assert fin["upload_session_id"] == "S1" and fin["title"] == "Title" and fin["description"] == "Text"
+    assert all(c[1]["access_token"] == "tok" for c in h.calls)
+
+
+def test_a_refused_chunk_names_no_page_id(tmp_path):
+    """The Page id is stored as a secret, so an error that quotes it makes GitHub withhold the whole failure
+    text from the alert (2026-12-12, #281). Facebook errors say <page> instead."""
+    f = tmp_path / "ep.mp4"
+    f.write_bytes(b"0123456789")
+    h = ChunkHttp(10, fail=lambda url, data: data.get("upload_phase") == "transfer")
+    import pytest
+    with pytest.raises(RuntimeError) as e:
+        FacebookPage("1536506582869115", "tok", http=h).post_video(f, "T", "X")
+    assert "1536506582869115" not in str(e.value) and "<page>" in str(e.value) and "413" in str(e.value)
+    assert "tok" not in str(e.value)
