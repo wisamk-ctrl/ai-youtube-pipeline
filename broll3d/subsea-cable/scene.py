@@ -11,7 +11,7 @@ Only bpy + numpy + stdlib; no external files are read, nothing is written except
 Water is not a path-traced volume (too slow for the 60 s/frame budget at 2560x1440): Beer-Lambert extinction per
 colour channel is applied in the compositor from the mist pass (true camera distance), with an in-scatter colour
 graded indigo-violet (low) to cyan-teal (overhead) and soft looping light shafts that live only in that in-scatter.
-Light: a teal-filtered Blender sun with moving surface caustics (evaluated in the sand/rubble/cable shaders at the
+Light: a teal-filtered Blender sun with soft moving surface caustics (evaluated in the sand and rock shaders at the
 point where each sun ray meets the surface), a wide violet-blue sky sun for the downwelling ambient, and the only coloured
 practical: a faint electric-cyan pulse travelling along the optical fibres inside a quarter-section cutaway.
 The exposed copper conductor is the warm gold accent.
@@ -187,12 +187,12 @@ def principled(name, col, rough=0.5, metal=0.0):
 def mat_sand():
     m, t, b = principled("sand", "#9d9178", 0.92)
     v, w = t.periodic()
-    n1 = t.noise(v, w, 0.9, 4, 0.6)
+    n1 = t.noise(v, w, 0.9, 3, 0.6)
     tr = t.n("ShaderNodeAttribute", attribute_name="trough").outputs["Fac"]
     c = t.mixc(t.maprange(n1.outputs[0], 0.35, 0.65, 0, 1), lin("#8f8469"), lin("#a89c80"))
     c = t.mixc(t.maprange(n1.outputs[0], 0.55, 0.75, 0, 0.3), c, lin("#b5ab93"))
     c = t.mixc(t.math('MULTIPLY', tr, 0.55, clamp=True), c, lin("#6f6552"))
-    fine = t.noise(v, w, 380.0, 2, 0.5)
+    fine = t.noise(v, w, 380.0, 1, 0.5)
     grit = t.maprange(fine.outputs[0], 0.62, 0.72, 0, 1)
     c = t.mixc(t.math('MULTIPLY', grit, 0.5), c, lin("#cfc8b8"))
     t.link(c, b.inputs["Base Color"])
@@ -313,7 +313,7 @@ import mathutils
 _L = mathutils.Euler(SUN_ROT).to_matrix() @ mathutils.Vector((0, 0, -1))   # direction the sunlight travels
 TO_SUN = (-_L.x, -_L.y, -_L.z)
 
-def add_caustics(m, lo=0.55, hi=1.45):
+def add_caustics(m, lo=0.80, hi=1.22):
     """Sunlight focused by the moving surface: evaluate a two-layer caustic network at the point where the sun ray
     through this shading point meets the surface, and multiply the albedo by it. Same look as a transparent caustic
     sheet in the sun's shadow rays, at a fraction of the cost. Loops: each layer drifts one period per clip."""
@@ -329,9 +329,10 @@ def add_caustics(m, lo=0.55, hi=1.45):
         t.link(t.math('SUBTRACT', t.math('MULTIPLY', t.math('SINE', ang), RP), off), cb.inputs[2])
         vo = t.n("ShaderNodeTexVoronoi", voronoi_dimensions='3D', feature='DISTANCE_TO_EDGE'); vo.inputs["Scale"].default_value = scale
         vo.inputs["Randomness"].default_value = 0.85; t.link(cb.outputs[0], vo.inputs["Vector"])
-        return t.maprange(vo.outputs["Distance"], 0.0, 0.07, 1.0, 0.0)
+        return t.maprange(vo.outputs["Distance"], 0.0, 0.16, 1.0, 0.0)
     l1 = layer(1.0, 0.0, 2.6); l2 = layer(-1.0, 3.7, 3.4)
-    c = t.maprange(t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 0, 1, lo, hi)
+    net = t.math('POWER', t.math('MAXIMUM', l1, t.math('MULTIPLY', l2, 0.8)), 1.6)
+    c = t.maprange(net, 0, 1, lo, hi)
     mx = t.n("ShaderNodeMix", data_type='RGBA', blend_type='MULTIPLY'); mx.inputs[0].default_value = 1.0
     if src is not None: t.link(src, mx.inputs[6])
     else: mx.inputs[6].default_value = b.inputs["Base Color"].default_value
@@ -341,7 +342,7 @@ def add_caustics(m, lo=0.55, hi=1.45):
 
 M_SAND, M_SERV, M_ARM, M_CU, M_PE, M_TUBE, M_FIB = mat_sand(), mat_serving(), mat_armour(), mat_copper(), mat_pe(), mat_tube(), mat_fibre()
 M_ROCK, M_CORAL, M_FISH, M_SNOW = mat_rock(), mat_coral(), mat_fish(), mat_snow()
-for _m in (M_SAND, M_ROCK, M_CORAL, M_SERV): add_caustics(_m)
+for _m in (M_SAND, M_ROCK): add_caustics(_m)
 
 # ============================================================ seabed tile (periodic heights, analytic normals)
 def build_seabed():
