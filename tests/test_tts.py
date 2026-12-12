@@ -278,3 +278,18 @@ def test_a_pause_after_a_full_stop_rides_with_the_sentence_before_it():
     assert tagged_sentences(f"رح يلقط العربي. {b} بس لا.") == [f"رح يلقط العربي. {b}", "بس لا."]
     assert tagged_sentences(f"[excited] أول. {b} {b}") == [f"[excited] أول. {b} {b}"]
     assert tagged_sentences(f"{b} أول.") == [f"{b} أول."]
+
+
+def test_a_new_english_respelling_makes_an_already_voiced_week_stale(tmp_path, monkeypatch):
+    """2026-12-12: after "Koç" got a respelling, W50-en's voice.yaml must not read as current (the raw-text key
+    was accepted, so the line would never have been voiced again)."""
+    import yaml
+    from pipeline.video import tts
+    cfg = {"language": "en"}
+    chunks = [{"id": "01-voice", "text": "Koç is buying a cooling company."}]
+    monkeypatch.setattr(tts, "pronounced", lambda t: t)                     # voiced before the respelling existed
+    f = tmp_path / "voice.yaml"
+    f.write_text(yaml.safe_dump({"01-voice": {"text_sha": tts.text_sha(tts.pronounced(chunks[0]["text"]), None)}}), encoding="utf-8")
+    assert tts.is_current(f, chunks, None, cfg)
+    monkeypatch.setattr(tts, "pronounced", lambda t: t.replace("Koç", "Kotch"))   # the respelling is added
+    assert not tts.is_current(f, chunks, None, cfg)

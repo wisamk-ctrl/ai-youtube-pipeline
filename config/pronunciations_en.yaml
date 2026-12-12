@@ -40,7 +40,11 @@
 "Dakhla": "/ˈdɑːklə/"
 "Siraj": "/sɪˈrɑːdʒ/"
 "Seeb": "/siːb/"
-"Türkiye": "/ˈtɜːrkiˌjeɪ/"
+# Founder 2026-12-12 (W50-en listen): the IPA "/ˈtɜːrkiˌjeɪ/" gave three sounds in one episode ("Turkey",
+# "Türkiye", "Trikeet"). The Turkish way, as a plain respelling spoken in place of the word (as GITEX).
+"Türkiye": "Turkiyeh"
+# Founder 2026-12-12 (W50-en listen): Koç Holding came out "Koch"; in Turkish it is "kotch".
+"Koç": "Kotch"
 
 # Series 1 explainers, episodes 5-7 (2026-11-30, council voice review; check by ear)
 "OWASP": "/ˈoʊwæsp/"

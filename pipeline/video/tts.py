@@ -244,6 +244,11 @@ def _current_shas(text: str, style: dict[str, Any] | None, cfg: dict[str, Any] |
         return (text_sha(pronounced(text) + sig, style),)
     if names is not None and not (cfg and cfg.get("language") == "en"):   # the Arabic voice reads Latin names
         return (text_sha(arabic_said(text, names), style),)
+    if cfg and cfg.get("language") == "en":
+        # Only the key voice_week stores: the text as the voice is given it. The raw-text key was accepted here
+        # too, so a new entry in config/pronunciations_en.yaml left an already-voiced week "current" and the line
+        # was never voiced again (found in the branch review, 2026-12-11; W50-en's Türkiye and Koç, 2026-12-12).
+        return (text_sha(pronounced(text), style),)
     return (text_sha(text, style), text_sha(pronounced(text), style))
 
 
