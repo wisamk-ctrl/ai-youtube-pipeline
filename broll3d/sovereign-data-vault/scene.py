@@ -332,7 +332,7 @@ M_GLASS_DK = mat("glassdk", "#050506", 0.05, 0.0, coat=1.0)
 M_AMBER_LENS = mat("amberlens", "#000000", 0.3, 0.0, "#F59E0B", 30.0)
 M_WARM_LENS = mat("warmlens", "#000000", 0.4, 0.0, None)
 M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = blackbody(3400)
-M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
+M_WARM_LENS.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.3
 M_COOL_LENS = mat("coollens", "#000000", 0.4, 0.0, "#c9f4fb", 9.0)
 M_CYAN_LENS = mat("cyanlens", "#000000", 0.4, 0.0, "#6fe2f3", 10.0)
 M_LED_C = mat("ledc", "#000000", 0.4, 0, "#22D3EE", 60); M_LED_B = mat("ledb", "#000000", 0.4, 0, "#3B82F6", 60)
@@ -484,6 +484,7 @@ for side in (-1, 1):
     for i in range(4): y = Y0 + 0.3 + i * 1.2; mb.box(xt - 0.008, xt + 0.008, y, y + 0.016, 2.74, HH - 0.45 if abs(y - 6.9) < 0.3 or abs(y - 9.5) < 0.3 else HH, 0)
 mb.obj("cage", [M_GALV, M_CABLE_K, M_CABLE_B, M_CABLE_Y], MOD, bevel=0.003)
 mo = mm.obj("cagemesh", [M_MESH_YZ, M_MESH_XZ], MOD)
+mo.visible_shadow = False; mo.visible_diffuse = False      # speed: wire shadows are sub-pixel soft anyway
 rr = random.Random(11); idx = 0
 for side in (-1, 1):
     for i in range(12):
@@ -577,6 +578,7 @@ for k in KS:
         DOORS.append((o, k * L, s, blast_open, 1.42))
         ga = bpy.data.objects.new("gate%d_%d" % (k, s), gate_me[s][0]); sc.collection.objects.link(ga)
         gm = bpy.data.objects.new("gatem%d_%d" % (k, s), gate_me[s][1]); sc.collection.objects.link(gm); gm.parent = ga
+        gm.visible_shadow = False; gm.visible_diffuse = False
         DOORS.append((ga, k * L + 4.15, s, gate_open, 1.3))
 for o, yd, s, fn, travel in DOORS:            # door meshes are in module coordinates: the object sits at the module origin
     for f in range(0, NF + 3):
@@ -608,11 +610,11 @@ key_linear(co)
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_prefilter = 'ACCURATE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
-cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = False; cy.tile_size = 4096; cy.seed = A.seed
 try: cy.use_light_tree = False      # measured: the light tree is slower here (few lights, many instances)
