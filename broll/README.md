@@ -9,6 +9,9 @@ explainers, breaking Shorts) can use them. No AI image or video service, no stoc
   `clip.v1.html`, where present, is the first-pass page the 1080p master was made from.
 - `broll/catalog.yaml`: the one catalogue, every clip old and new. `config/clip_library.yaml` (the `key: url` list
   the pipeline reads) is generated from it by `python scripts/broll_catalog.py`.
+- `broll3d/<slug>/scene.py`: the production clips (v3), Blender scenes rendered with Cycles on GitHub in parallel
+  chunks (`.github/workflows/broll-blender.yml`); masters on `broll-v3`, `origin: blender` in the catalogue. See
+  `broll3d/README.md`.
 - Masters are GitHub release assets, never git: `broll-v2` (3840x2160), `broll-v1` (1920x1080 first pass),
   `broll-heygen` (our copies of the HeyGen clips). The repository is public, so they are public files.
 

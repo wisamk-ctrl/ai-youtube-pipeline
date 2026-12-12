@@ -7,10 +7,12 @@
 
 broll/catalog.yaml holds every clip we own, old and new (founder 2026-12-12): the clips made in code (sources in
 broll/<slug>/, masters on the broll-v2 / broll-v1 releases) and the earlier HeyGen clips (a copy on the broll-heygen
-release, the HeyGen link kept as `source_url`). config/clip_library.yaml stays the `key: url` list the existing
-code reads (breaking Shorts, explainer Shorts, the house fallback, library-first stock shots), generated from the
-catalogue: never edit it by hand. A clip without a `url` (its master not uploaded yet) is in the catalogue but not
-in the list. Keys must be unique: the director and the Short drafts ask for a clip by its key.
+release, the HeyGen link kept as `source_url`) and, from 2026-12-12, the production clips rendered in Blender Cycles
+(origin `blender`, sources in broll3d/<slug>/scene.py, masters on the broll-v3 release, version 3).
+config/clip_library.yaml stays the `key: url` list the existing code reads (breaking Shorts, explainer Shorts, the
+house fallback, library-first stock shots), generated from the catalogue: never edit it by hand. A clip without a
+`url` (its master not uploaded yet) is in the catalogue but not in the list. Keys must be unique: the director and
+the Short drafts ask for a clip by its key.
 """
 from __future__ import annotations
 
@@ -26,10 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "broll" / "catalog.yaml"
 LIBRARY = ROOT / "config" / "clip_library.yaml"
 REPO = os.environ.get("GITHUB_REPOSITORY") or "wisamk-ctrl/ai-youtube-pipeline"
-ORIGINS = {"code", "heygen"}
+ORIGINS = {"code", "heygen", "blender"}
 REQUIRED = ("slug", "key", "says", "origin")
 FIELD_ORDER = ("slug", "key", "says", "topics", "episodes", "avoid", "best_window", "origin", "version", "width", "height",
-               "seconds", "loop", "url", "url_1080", "source_url", "colours", "ground", "by_key_only", "loop_score", "note")
+               "seconds", "loop", "url", "url_v2", "url_1080", "source_url", "colours", "ground", "by_key_only", "loop_score", "note")
 HEADER = """# The B-roll library (catalogue: broll/catalog.yaml). A clip a script asks for by its exact key, or whose key
 # names the same subject as a stock search, is used before the search, at most once an episode; a breaking Short
 # picks from these by key. A light theme skips the clips made on the house violet ground.
@@ -74,7 +76,7 @@ def problems(entries: list[dict]) -> list[str]:
             out.append(f"{name}: origin must be one of {sorted(ORIGINS)}")
         if e.get("origin") == "heygen" and not e.get("source_url"):
             out.append(f"{name}: a HeyGen clip keeps its original link as source_url")
-        for f in ("url", "url_1080", "source_url"):
+        for f in ("url", "url_v2", "url_1080", "source_url"):
             if e.get(f) and not str(e[f]).startswith("https://"):
                 out.append(f"{name}: {f} is not an https link")
         if e.get("slug"):
@@ -151,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         write_library(entries, a.library)
     with_url = sum(1 for e in entries if e.get("url"))
     print(f"{len(entries)} clips in the catalogue ({sum(e.get('origin') == 'code' for e in entries)} made in code, "
+          f"{sum(e.get('origin') == 'blender' for e in entries)} Blender, "
           f"{sum(e.get('origin') == 'heygen' for e in entries)} HeyGen), {with_url} with a url in {a.library.name}")
     return 1 if bad else 0
 

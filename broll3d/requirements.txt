@@ -1,0 +1,2 @@
+# Blender as a Python module, for broll3d/<slug>/scene.py (.github/workflows/broll-blender.yml). Python 3.13.
+bpy==5.3.1
