@@ -80,14 +80,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "engineers walking through a data centre hall",
-    "id": "pixabay_1887",
-    "url": "https://pixabay.com/videos/id-1887/",
-    "author": "LeeMurfittDesigns",
-    "author_url": "https://pixabay.com/users/LeeMurfittDesigns-981025/",
-    "provider": "pixabay"
-  },
-  {
     "query": "checklist and audit documents on a desk",
     "id": "pixabay_131993",
     "url": "https://pixabay.com/videos/id-131993/",
@@ -117,6 +109,14 @@
     "url": "https://pixabay.com/videos/id-3975/",
     "author": "PIRO4D",
     "author_url": "https://pixabay.com/users/PIRO4D-2707530/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "person using a smartphone",
+    "id": "pixabay_9490",
+    "url": "https://pixabay.com/videos/id-9490/",
+    "author": "chayka1270",
+    "author_url": "https://pixabay.com/users/chayka1270-5469348/",
     "provider": "pixabay"
   },
   {
@@ -256,35 +256,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly",
-    "id": "pixabay_98476",
-    "url": "https://pixabay.com/videos/id-98476/",
-    "author": "bellergy",
-    "author_url": "https://pixabay.com/users/bellergy-1846871/",
-    "provider": "pixabay"
-  },
-  {
     "query": "data centre cooling fans and industrial units",
     "id": "pixabay_8064",
     "url": "https://pixabay.com/videos/id-8064/",
     "author": "Felix-Mittermeier",
     "author_url": "https://pixabay.com/users/Felix-Mittermeier-4397258/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "industrial cooling equipment in a factory",
-    "id": "pixabay_61695",
-    "url": "https://pixabay.com/videos/id-61695/",
-    "author": "Gam-Ol",
-    "author_url": "https://pixabay.com/users/Gam-Ol-2829280/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "industrial cooling equipment in a factory",
-    "id": "pixabay_3984",
-    "url": "https://pixabay.com/videos/id-3984/",
-    "author": "PIRO4D",
-    "author_url": "https://pixabay.com/users/PIRO4D-2707530/",
     "provider": "pixabay"
   },
   {
@@ -296,28 +272,20 @@
     "provider": "pixabay"
   },
   {
-    "query": "glowing GPU cloud servers animation",
-    "id": "pixabay_199558",
-    "url": "https://pixabay.com/videos/id-199558/",
-    "author": "skarletmotion",
-    "author_url": "https://pixabay.com/users/skarletmotion-6385614/",
+    "query": "long data centre corridor with server racks, blue light",
+    "id": "pixabay_169483",
+    "url": "https://pixabay.com/videos/id-169483/",
+    "author": "olenchic",
+    "author_url": "https://pixabay.com/users/olenchic-16658974/",
     "provider": "pixabay"
   },
   {
-    "query": "desktop workstation computer with a graphics card",
-    "id": "pixabay_87307",
-    "url": "https://pixabay.com/videos/id-87307/",
-    "author": "1tamara2",
-    "author_url": "https://pixabay.com/users/1tamara2-15516491/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "desktop workstation computer with a graphics card",
-    "id": "pixabay_7529",
-    "url": "https://pixabay.com/videos/id-7529/",
-    "author": "Loubens77",
-    "author_url": "https://pixabay.com/users/Loubens77-3874277/",
-    "provider": "pixabay"
+    "provider": "Wikimedia Commons",
+    "title": "File:Jensen huang stanford 2026-04-30 011.jpg",
+    "license": "CC BY 4.0",
+    "author": "Anders Eidesvik",
+    "url": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_011.jpg",
+    "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jensen_huang_stanford_2026-04-30_011.jpg/1920px-Jensen_huang_stanford_2026-04-30_011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "query": "code on screen in a software office",
@@ -384,14 +352,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "researchers working at computers in a technology lab",
-    "id": "pixabay_542",
-    "url": "https://pixabay.com/videos/id-542/",
-    "author": "geralt",
-    "author_url": "https://pixabay.com/users/geralt-9301/",
-    "provider": "pixabay"
-  },
-  {
     "query": "information security team at work in an office",
     "id": "pixabay_273922",
     "url": "https://pixabay.com/videos/id-273922/",
@@ -406,6 +366,14 @@
     "author": "DavidPMaynard",
     "url": "https://commons.wikimedia.org/wiki/File:George_Osborne_and_Ed_Balls_at_SXSW_London_2025_02.jpg",
     "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/George_Osborne_and_Ed_Balls_at_SXSW_London_2025_02.jpg/1920px-George_Osborne_and_Ed_Balls_at_SXSW_London_2025_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "provider": "Wikimedia Commons",
+    "title": "File:Ed Balls and George Osborne at SXSW London 2025 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "DavidPMaynard",
+    "url": "https://commons.wikimedia.org/wiki/File:Ed_Balls_and_George_Osborne_at_SXSW_London_2025_01.jpg",
+    "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Ed_Balls_and_George_Osborne_at_SXSW_London_2025_01.jpg/1920px-Ed_Balls_and_George_Osborne_at_SXSW_London_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "provider": "Wikimedia Commons",
@@ -440,14 +408,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "licensed data centre building exterior",
-    "id": "pixabay_120416",
-    "url": "https://pixabay.com/videos/id-120416/",
-    "author": "Florian_Delee",
-    "author_url": "https://pixabay.com/users/Florian_Delee-26562557/",
-    "provider": "pixabay"
-  },
-  {
     "query": "AI assistant chat on a smartphone screen",
     "id": "pixabay_735",
     "url": "https://pixabay.com/videos/id-735/",
@@ -461,22 +421,6 @@
     "url": "https://pixabay.com/videos/id-84086/",
     "author": "don89gfx",
     "author_url": "https://pixabay.com/users/don89gfx-22808586/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "regulatory documents and a government building interior",
-    "id": "pixabay_17847",
-    "url": "https://pixabay.com/videos/id-17847/",
-    "author": "Louis-de-Funes",
-    "author_url": "https://pixabay.com/users/Louis-de-Funes-9076487/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "regulatory documents and a government building interior",
-    "id": "pixabay_3735",
-    "url": "https://pixabay.com/videos/id-3735/",
-    "author": "Skylent",
-    "author_url": "https://pixabay.com/users/Skylent-2646302/",
     "provider": "pixabay"
   }
 ]

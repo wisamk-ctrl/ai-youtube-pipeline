@@ -1,10 +1,13 @@
 ## Shot list
 
-Face on screen **0%** · 124 shots · 20 source · 0 number · 19 title · 71 stock · 6 photo · 5 generated · 3 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 124 shots · 20 source · 2 number · 26 title · 64 stock · 6 photo · 3 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s motion shot at 21s (max 9s; the clip will loop or hold)
 - 9s motion shot at 697s (max 9s; the clip will loop or hold)
+- stock search «long data centre corridor with server racks, blue light» used 2 times
+- stock search «dubai skyline at dusk» used 2 times
+- stock search «rows of servers inside a data centre hall» used 3 times
 - 32 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
@@ -39,9 +42,9 @@ Face on screen **0%** · 124 shots · 20 source · 0 number · 19 title · 71 st
 | 2:23–2:29 | title | سؤال لمزوّد الاستضافة |
 | 2:29–2:37 | stock | data centre security door access control |
 | 2:37–2:42 | title | رأي وسام |
-| 2:42–2:46 | stock | glowing circuit board macro |
-| 2:46–2:51 | stock | engineers walking through a data centre hall |
-| 2:51–2:57 | stock | engineers walking through a data centre hall |
+| 2:42–2:47 | stock | glowing circuit board macro |
+| 2:47–2:52 | title | المسؤولية على صاحب المنشأة |
+| 2:52–2:57 | title | المسؤولية على صاحب المنشأة |
 | 2:57–3:02 | stock | checklist and audit documents on a desk |
 | 3:02–3:08 | stock | audit log code scrolling on a monitor |
 | 3:08–3:13 | stock | small team working on laptops in a bright office |
@@ -51,7 +54,7 @@ Face on screen **0%** · 124 shots · 20 source · 0 number · 19 title · 71 st
 | 3:27–3:34 | source | The National: Meta launches Muse personal AI agent in the UAE |
 | 3:34–3:38 | source | Gulf News: Meta's Muse AI agent goes live in the UAE: What can it do and how to use it? |
 | 3:38–3:41 | stock | web browser automation animation on a screen |
-| 3:41–3:47 | stock | smartphone showing a ride booking app in a city |
+| 3:41–3:47 | stock | person using a smartphone |
 | 3:47–3:52 | generated | glowing neural network core pulsing with light, slow push-in |
 | 3:52–3:57 | generated | glowing neural network core pulsing with light, slow push-in |
 | 3:57–4:06 | stock | cloud computing servers animation |
@@ -80,21 +83,21 @@ Face on screen **0%** · 124 shots · 20 source · 0 number · 19 title · 71 st
 | 6:10–6:14 | title | شو يعني؟ |
 | 6:14–6:19 | title | شو يعني؟ |
 | 6:19–6:25 | stock | logistics warehouse with shipping containers |
-| 6:25–6:31 | generated | stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly |
-| 6:31–6:36 | generated | stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly |
+| 6:25–6:31 | title | هامش وقت لخطط التوريد |
+| 6:31–6:36 | title | هامش وقت لخطط التوريد |
 | 6:36–6:42 | title | سؤال للموزّع أو مزوّد الكلاود |
 | 6:42–6:47 | title | سؤال للموزّع أو مزوّد الكلاود |
 | 6:47–6:53 | stock | data centre cooling fans and industrial units |
-| 6:53–6:59 | stock | industrial cooling equipment in a factory |
-| 6:59–7:05 | stock | industrial cooling equipment in a factory |
+| 6:53–6:59 | number | 75% / حصة كوتش من غونتنر |
+| 6:59–7:05 | number | 75% / حصة كوتش من غونتنر |
 | 7:05–7:12 | stock | large data centre building exterior with cooling units |
-| 7:12–7:17 | stock | Abu Dhabi skyline in bright daylight |
+| 7:12–7:17 | stock | rows of servers inside a data centre hall |
 | 7:17–7:23 | stock | Istanbul skyline at daytime |
 | 7:23–7:29 | stock | Istanbul skyline at daytime |
 | 7:29–7:35 | source | NVIDIA: Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA |
-| 7:35–7:39 | stock | glowing GPU cloud servers animation |
-| 7:39–7:46 | stock | desktop workstation computer with a graphics card |
-| 7:46–7:53 | stock | desktop workstation computer with a graphics card |
+| 7:35–7:39 | stock | long data centre corridor with server racks, blue light |
+| 7:39–7:46 | title | نسخة محلّية على جهازك |
+| 7:46–7:53 | title | نسخة محلّية على جهازك |
 | 7:53–7:58 | stock | telecommunications tower against a city skyline |
 | 7:58–8:03 | stock | telecommunications tower against a city skyline |
 | 8:03–8:11 | photo | Jensen Huang / جنسن هوانغ، الرئيس التنفيذي لإنفيديا |
@@ -113,7 +116,7 @@ Face on screen **0%** · 124 shots · 20 source · 0 number · 19 title · 71 st
 | 9:18–9:26 | stock | programmer editing code in a code editor |
 | 9:26–9:31 | stock | digital government services on a laptop |
 | 9:31–9:36 | stock | digital government services on a laptop |
-| 9:36–9:43 | stock | researchers working at computers in a technology lab |
+| 9:36–9:43 | title | معهد الابتكار التكنولوجي · أبوظبي |
 | 9:43–9:48 | title | التشفير صار عنّا |
 | 9:48–9:55 | stock | information security team at work in an office |
 | 9:55–9:58 | title | رادار الأسبوع |
@@ -128,12 +131,12 @@ Face on screen **0%** · 124 shots · 20 source · 0 number · 19 title · 71 st
 | 10:47–10:52 | stock | language model neural network animation |
 | 10:52–11:00 | title | القاعدة جوّا السيستم |
 | 11:00–11:03 | title | خلاصة الأسبوع |
-| 11:03–11:10 | stock | licensed data centre building exterior |
+| 11:03–11:10 | stock | rows of servers inside a data centre hall |
 | 11:10–11:15 | stock | AI assistant chat on a smartphone screen |
 | 11:15–11:20 | stock | AI assistant chat on a smartphone screen |
 | 11:20–11:27 | stock | global semiconductor chip supply circuit animation |
-| 11:27–11:31 | stock | regulatory documents and a government building interior |
-| 11:31–11:36 | stock | regulatory documents and a government building interior |
+| 11:27–11:31 | stock | Dubai skyline at dusk |
+| 11:31–11:36 | stock | Dubai skyline at dusk |
 | 11:36–11:45 | motion | house animation |
 
 </details>
@@ -145,6 +148,5 @@ Generated clips to make (16:9, 5–8 s, no real person, logo or readable text; t
 
 1. glowing digital globe with luminous arcs linking the Gulf to Africa and Europe, slow rotation
 2. glowing neural network core pulsing with light, slow push-in
-3. stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly
 
 Then commit reviewed/<week>/visuals.yaml with each prompt as a key and the clip's link as its value. Until a clip is listed, the shot uses stock footage for the same words.

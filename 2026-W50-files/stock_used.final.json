@@ -92,22 +92,12 @@
   {
     "shot": 28,
     "start": 162.7,
-    "end": 166.1,
+    "end": 167.9,
     "search": "glowing circuit board macro",
     "id": "pixabay_177376",
     "url": "https://pixabay.com/videos/id-177376/",
     "final_start": 167.7,
-    "final_end": 171.1
-  },
-  {
-    "shot": 29,
-    "start": 166.1,
-    "end": 171.6,
-    "search": "engineers walking through a data centre hall",
-    "id": "pixabay_1887",
-    "url": "https://pixabay.com/videos/id-1887/",
-    "final_start": 171.1,
-    "final_end": 176.6
+    "final_end": 172.9
   },
   {
     "shot": 31,
@@ -148,6 +138,16 @@
     "url": "https://pixabay.com/videos/id-3975/",
     "final_start": 223.2,
     "final_end": 226.4
+  },
+  {
+    "shot": 40,
+    "start": 221.4,
+    "end": 227.5,
+    "search": "person using a smartphone",
+    "id": "pixabay_9490",
+    "url": "https://pixabay.com/videos/id-9490/",
+    "final_start": 226.4,
+    "final_end": 232.5
   },
   {
     "shot": 41,
@@ -310,16 +310,6 @@
     "final_end": 390.9
   },
   {
-    "shot": 69,
-    "start": 385.9,
-    "end": 391.4,
-    "search": "stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly",
-    "id": "pixabay_98476",
-    "url": "https://pixabay.com/videos/id-98476/",
-    "final_start": 390.9,
-    "final_end": 396.4
-  },
-  {
     "shot": 73,
     "start": 407.9,
     "end": 413.2,
@@ -328,26 +318,6 @@
     "url": "https://pixabay.com/videos/id-8064/",
     "final_start": 412.9,
     "final_end": 418.2
-  },
-  {
-    "shot": 74,
-    "start": 413.2,
-    "end": 419.5,
-    "search": "industrial cooling equipment in a factory",
-    "id": "pixabay_61695",
-    "url": "https://pixabay.com/videos/id-61695/",
-    "final_start": 418.2,
-    "final_end": 424.5
-  },
-  {
-    "shot": 75,
-    "start": 419.5,
-    "end": 425.8,
-    "search": "industrial cooling equipment in a factory",
-    "id": "pixabay_3984",
-    "url": "https://pixabay.com/videos/id-3984/",
-    "final_start": 424.5,
-    "final_end": 430.8
   },
   {
     "shot": 76,
@@ -363,31 +333,11 @@
     "shot": 81,
     "start": 455.1,
     "end": 459.6,
-    "search": "glowing GPU cloud servers animation",
-    "id": "pixabay_199558",
-    "url": "https://pixabay.com/videos/id-199558/",
+    "search": "long data centre corridor with server racks, blue light",
+    "id": "pixabay_169483",
+    "url": "https://pixabay.com/videos/id-169483/",
     "final_start": 460.1,
     "final_end": 464.6
-  },
-  {
-    "shot": 82,
-    "start": 459.6,
-    "end": 466.5,
-    "search": "desktop workstation computer with a graphics card",
-    "id": "pixabay_87307",
-    "url": "https://pixabay.com/videos/id-87307/",
-    "final_start": 464.6,
-    "final_end": 471.5
-  },
-  {
-    "shot": 83,
-    "start": 466.5,
-    "end": 473.4,
-    "search": "desktop workstation computer with a graphics card",
-    "id": "pixabay_7529",
-    "url": "https://pixabay.com/videos/id-7529/",
-    "final_start": 471.5,
-    "final_end": 478.4
   },
   {
     "shot": 88,
@@ -460,16 +410,6 @@
     "final_end": 581.4
   },
   {
-    "shot": 102,
-    "start": 576.4,
-    "end": 583.4,
-    "search": "researchers working at computers in a technology lab",
-    "id": "pixabay_542",
-    "url": "https://pixabay.com/videos/id-542/",
-    "final_start": 581.4,
-    "final_end": 588.4
-  },
-  {
     "shot": 104,
     "start": 588.5,
     "end": 595.2,
@@ -510,16 +450,6 @@
     "final_end": 657.9
   },
   {
-    "shot": 117,
-    "start": 663.3,
-    "end": 670.6,
-    "search": "licensed data centre building exterior",
-    "id": "pixabay_120416",
-    "url": "https://pixabay.com/videos/id-120416/",
-    "final_start": 668.3,
-    "final_end": 675.6
-  },
-  {
     "shot": 118,
     "start": 670.6,
     "end": 675.6,
@@ -538,25 +468,5 @@
     "url": "https://pixabay.com/videos/id-84086/",
     "final_start": 685.7,
     "final_end": 692.1
-  },
-  {
-    "shot": 121,
-    "start": 687.1,
-    "end": 691.9,
-    "search": "regulatory documents and a government building interior",
-    "id": "pixabay_17847",
-    "url": "https://pixabay.com/videos/id-17847/",
-    "final_start": 692.1,
-    "final_end": 696.9
-  },
-  {
-    "shot": 122,
-    "start": 691.9,
-    "end": 696.7,
-    "search": "regulatory documents and a government building interior",
-    "id": "pixabay_3735",
-    "url": "https://pixabay.com/videos/id-3735/",
-    "final_start": 696.9,
-    "final_end": 701.7
   }
 ]

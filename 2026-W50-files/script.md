@@ -124,6 +124,7 @@
 [Visual: stock engineers walking through a data centre hall]
 اللي بيبني منشأة بتشغّل أنظمة حساسة، بيتحمّل مسؤولية اللي بيصير جوّاها.
 
+[Visual: title المسؤولية على صاحب المنشأة]
 زي ما صاحب المصنع مسؤول عن السلامة فيه، صاحب الداتا سنتر مسؤول عن اللي بيستضيفه.
 
 [Visual: stock checklist and audit documents on a desk]
@@ -158,7 +159,7 @@
 [Visual: stock web browser automation animation on a screen]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
-[Visual: stock smartphone showing a ride booking app in a city]
+[Visual: stock person using a smartphone]
 بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.
 
 [Pause]
@@ -284,7 +285,7 @@
 [Visual: stock logistics warehouse with shipping containers]
 ممكن تدقيق أكتر على مين المستخدم النهائي، ويمكن تغييرات بقنوات الشراء والمواعيد.
 
-[Visual: generated stylised crates of chips gliding through a scanning checkpoint, clean tech animation, slow dolly]
+[Visual: title هامش وقت لخطط التوريد]
 فخطط التوريد لمشاريع الذكاء الاصطناعي بدها هامش وقت.
 
 وبوقت ما المنطقة عم تكتب قواعد بنيتها التحتية، قواعد التوريد عم تنكتب بواشنطن.
@@ -307,7 +308,7 @@
 [Visual: source 4f2dcd648c]
 الخبر من بلومبيرغ{Bloomberg}.
 
-[Visual: stock industrial cooling equipment in a factory]
+[Visual: number 75% | حصة كوتش من غونتنر]
 مجموعة كوتش{Koç} التركية رح تشتري خمسة وسبعين بالمية من غونتنر{Güntner}، شركة تبريد ألمانية.
 
 والصفقة بتقيّم الشركة كلها، حسب بلومبيرغ،
@@ -326,7 +327,7 @@
 
 [Pause]
 
-[Visual: stock Abu Dhabi skyline in bright daylight]
+[Visual: stock rows of servers inside a data centre hall]
 التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج.
 
 [Visual: stock Istanbul skyline at daytime]
@@ -344,10 +345,10 @@
 [Visual: source f86062a39c]
 هاد كلام إنفيديا نفسها، على مدوّنتها.
 
-[Visual: stock glowing GPU cloud servers animation]
+[Visual: stock long data centre corridor with server racks, blue light]
 حسب إنفيديا، وكيل بيربلكسيتي{Perplexity}، شركة محرّك البحث بالذكاء الاصطناعي، بيشتغل على شرائحها بالكلاود.
 
-[Visual: stock desktop workstation computer with a graphics card]
+[Visual: title نسخة محلّية على جهازك]
 وفي نسخة منه بتشتغل محلّي على أجهزة إنفيديا المكتبية، مع موديلات مفتوحة من إنفيديا.
 
 وإنفيديا بتقول إنّه هيك البيانات بتضل خاصة بالكامل.
@@ -426,7 +427,7 @@
 [Visual: stock digital government services on a laptop]
 البنوك والجهات الحكومية عنّا بتستخدم نفس أنواع التشفير المنتشرة بالعالم، فسؤال الانتقال بيخصّهم كمان.
 
-[Visual: stock researchers working at computers in a technology lab]
+[Visual: title معهد الابتكار التكنولوجي · أبوظبي]
 ومعهد الابتكار التكنولوجي{TII} بأبوظبي قال إنّه شغّال على الأمن السيبراني والتشفير اللي بيصمد قدّام الحواسيب الكمّية، وجاب هالشغل على جايتكس.
 
 [Visual: title التشفير صار عنّا]
@@ -488,7 +489,7 @@
 [Visual: title خلاصة الأسبوع]
 خلاصة الأسبوع بتلات نقاط.
 
-[Visual: stock licensed data centre building exterior]
+[Visual: stock rows of servers inside a data centre hall]
 أول إشي: بالإمارات، مكان تشغيل الذكاء الاصطناعي صار سؤال ترخيص، مش بس سؤال تقني.
 
 [Visual: stock AI assistant chat on a smartphone screen]
@@ -504,7 +505,7 @@
 
 [Pause]
 
-[Visual: stock regulatory documents and a government building interior]
+[Visual: stock Dubai skyline at dusk]
 القواعد اللي رح تطلّعها الهيئة الإماراتية، وتفاصيل طريقة بيع إنفيديا الجديدة.
 
 ومين من براندات المنطقة رح يبني وكيله الخاص.
