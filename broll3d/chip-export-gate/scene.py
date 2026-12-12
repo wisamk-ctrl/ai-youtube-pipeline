@@ -306,7 +306,7 @@ def build_materials():
                       Z=b.math("MULTIPLY", sep.outputs[2], 300.0))
         st = b.noise(1.0, 2, 0.5, comb.outputs[0])
         r = b.math("ADD", rough, b.math("MULTIPLY", st.outputs[0], 0.12))
-        b.bsdf(**{"Base Color": color, "Metallic": 1.0, "Roughness": r, "Anisotropic": 0.7})
+        b.bsdf(**{"Base Color": color, "Metallic": 1.0, "Roughness": r, "Anisotropic": 0.3})
         return m
     M["steel"] = brushed("brushed_steel", (0.62, 0.62, 0.62, 1))
     M["alu"] = brushed("aluminium", (0.80, 0.81, 0.83, 1), 0.24)
@@ -353,7 +353,7 @@ def build_materials():
     mid = b.math("MULTIPLY", b.math("SUBTRACT", gn.outputs[0], 0.55), 3.0, clamp=True)  # belt-polish streaks
     c = b.mix(b.math("MULTIPLY", spg.outputs[0], 0.6), (0.62, 0.63, 0.64, 1), (0.48, 0.49, 0.50, 1))
     c = b.mix(grime, c, (0.05, 0.045, 0.04, 1))
-    r = b.math("ADD", 0.12, b.math("MULTIPLY", spg.outputs[0], 0.35))
+    r = b.math("ADD", 0.30, b.math("MULTIPLY", spg.outputs[0], 0.3))
     r = b.math("SUBTRACT", r, b.math("MULTIPLY", mid, 0.1))
     r = b.math("ADD", r, b.math("MULTIPLY", grime, 0.5))
     met = b.math("SUBTRACT", 1.0, b.math("MULTIPLY", grime, 0.85))
@@ -1363,7 +1363,7 @@ def build(args):
     for nm in ("rim_cool", "sky_indigo", "pool_up_a", "pool_up_b"):
         bpy.data.objects[nm + "O"].visible_glossy = False
     # small hard spec light in the mirror direction of the case windows: gold glints, nothing else lit
-    for i, loc in enumerate(((2.7, 2.2, 2.35), (1.6, 3.4, 2.5))):
+    for i, loc in enumerate(((2.4, 2.4, 2.4),)):
         gd = bpy.data.lights.new(f"glint{i}", "POINT")
         gd.color = (1.0, 0.93, 0.82)
         gd.energy = 160
