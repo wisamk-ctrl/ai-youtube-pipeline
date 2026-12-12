@@ -121,7 +121,7 @@ M = dict(pcb=pcb_mat(), nickel=brushed("nickel", "#c9ccd2", 0.16), copper=mat("c
          chrome=smudge(mat("chrome", "#e8e8ee", 0.06, 1.0), 0.05, 0.16, 90.0), brass=mat("brass", "#D9B13B", 0.2, 1.0),
          black=mat("blackplastic", "#0c0b12", 0.45, 0.0, coat=0.2), chip=mat("chip", "#141419", 0.3),
          alu=brushed("alu", "#a7adb8", 0.3), sc=mat("spreadc", "#1D4ED8", 0.3, 1.0), sm=mat("spreadm", "#a02a86", 0.3, 1.0),
-         tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 0, tint="#2fd2ec"),
+         tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 0, tint="#45c8ff"),
          warm=liquid("warm", "#FFD27A", 0, tint="#ffad2e"), acryl=smudge(mat("acrylic", "#ffffff", 0.02, 0.0, trans=1.0, ior=1.49), 0.02, 0.2, 70.0),
          smd=mat("smd", "#8f7f66", 0.5), led=mat("led", "#000000", 0.3, 0.0, "#22D3EE", 30))
 M["led"].cycles.emission_sampling = 'NONE'
