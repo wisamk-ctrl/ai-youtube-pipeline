@@ -202,11 +202,18 @@ def haze(e, shader, dist, k=1.0):
     return e.mixs(f, shader, em.outputs[0])
 
 
-def mirage(e, shader, pos, dist, flat=None, start=26.0):
+def mirage(e, shader, pos, dist, flat=None, start=26.0, cheap=False):
     """the heat mirage: beyond ~30 m the surface turns into a rippling mirror (total reflection of the hot air
     layer), with ragged, breathing edges. Two shimmer layers drift at integer periods per loop."""
     X, Y, Z = e.sep(pos)
     t = e.time()
+    if cheap:   # sand flats far away: one shimmer layer, no edge breakup
+        sh = e.noise(e.per(X, Y, 1.2, 0.5, 17.0, e.mul(t, 5.0 * PERIOD)), 1.3, 2.0, 0.5)
+        m = e.mul(e.sstep(start, start * 2.9, dist), flat)
+        bump = e.N.new('ShaderNodeBump'); bump.inputs['Distance'].default_value = 0.0035; e.put(sh, bump.inputs['Height'])
+        gl = e.N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.012
+        gl.inputs['Color'].default_value = (0.86, 0.88, 0.93, 1.0); e.L.new(bump.outputs[0], gl.inputs['Normal'])
+        return e.mixs(e.mul(m, 0.97), shader, gl.outputs[0])
     sh1 = e.noise(e.per(X, Y, 0.9, 0.35, 3.0, e.mul(t, -3.0 * PERIOD)), 0.0, 3.0, 0.55)
     sh2 = e.noise(e.per(X, Y, 2.6, 0.9, 17.0, e.mul(t, 5.0 * PERIOD)), 1.3, 2.0, 0.5)
     sh = e.madd(sh1, 0.65, e.mul(sh2, 0.35))
@@ -244,7 +251,7 @@ def ripple(e, X, Y, k=9.0):
 # ------------------------------------------------------------------------------------------------ road textures
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX_DIR = os.path.join(HERE, "tex")
-TEX_VER = 4
+TEX_VER = 5
 RX0, RXW, RES = -5.4, 10.8, 0.02          # road texture covers x in [-5.4, 5.4], 2 cm texels, 80 m period in y
 
 
@@ -349,7 +356,7 @@ def road_textures():
     def L(h): return np.array(lin(h)[:3], np.float32)
 
     def mix(c, f, col): return c * (1 - f[..., None]) + col * f[..., None]
-    base = mix(np.broadcast_to(L('#403d3a'), X.shape + (3,)).copy(), np.clip((speck - 0.2) / 0.6, 0, 1), L('#545049'))
+    base = mix(np.broadcast_to(L('#48443f'), X.shape + (3,)).copy(), np.clip((speck - 0.2) / 0.6, 0, 1), L('#5e5953'))
     base = mix(base, _sstep(0.35, 0.65, stain) * 0.35, L('#33312e'))
     base = mix(base, tr * 0.6, L('#2f2d2b'))
     base = mix(base, oil * 0.35, L('#3a3734'))
@@ -358,7 +365,7 @@ def road_textures():
     base = mix(base, dust * 0.45, L('#a98b69'))
     base = mix(base, paint, L('#d4cfc1'))
     base = mix(base, sand, L('#c99a6a'))
-    rough = 0.78 + 0.12 * speck - 0.16 * tr
+    rough = 0.70 + 0.12 * speck - 0.16 * tr
     rough = rough * (1 - tar) + 0.62 * tar; rough = rough * (1 - paint) + 0.62 * paint; rough = rough * (1 - sand) + 0.95 * sand
     height = -0.004 * crack + 0.0012 * tar + 0.0008 * paint + 0.006 * sand + 0.0006 * (speck - 0.5)
     hn = np.clip((height + 0.005) / 0.017, 0, 1)
@@ -430,11 +437,11 @@ def sand_material(name="sand", with_mirage=True):
     e.put(height, bump.inputs['Height'])
     b = e.N.new('ShaderNodeBsdfPrincipled')
     e.put(col, b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.93
-    b.inputs['Specular IOR Level'].default_value = 0.35
+    b.inputs['Specular IOR Level'].default_value = 0.0   # matte sand: no specular lobe, no glossy bounce rays
     e.L.new(bump.outputs[0], b.inputs['Normal'])
     s = b.outputs[0]
     if with_mirage:
-        s = mirage(e, s, pos, dist, flat=e.sstep(0.9965, 0.9995, nz), start=120.0)
+        s = mirage(e, s, pos, dist, flat=e.sstep(0.9965, 0.9995, nz), start=120.0, cheap=True)
     s = haze(e, s, dist)
     e.L.new(s, out.inputs['Surface'])
     return m
@@ -739,11 +746,11 @@ def build_city(mat):
     import bmesh
     rng = np.random.default_rng(23)
     bm = bmesh.new()
-    for i in range(70):
-        x = rng.normal(0, 140.0); y = rng.uniform(1900.0, 2500.0)
+    for i in range(90):
+        x = rng.normal(0, 260.0); y = rng.uniform(3500.0, 4200.0)
         h = float(np.clip(rng.lognormal(3.7, 0.55), 16.0, 220.0))
-        if abs(x) < 80: h *= 1.3
-        w = rng.uniform(9.0, 26.0); dpt = rng.uniform(9.0, 24.0)
+        if abs(x) < 150: h *= 1.3
+        w = rng.uniform(14.0, 40.0); dpt = rng.uniform(14.0, 36.0)
         res = bmesh.ops.create_cube(bm, size=1.0)
         for v in res['verts']:
             v.co.x = x + v.co.x * w; v.co.y = y + v.co.y * dpt; v.co.z = -1.0 + (v.co.z + 0.5) * h
@@ -787,6 +794,7 @@ def setup_render():
     cy.max_bounces = 2; cy.diffuse_bounces = 0; cy.glossy_bounces = 1; cy.transmission_bounces = 0
     cy.volume_bounces = 0; cy.transparent_max_bounces = 3
     cy.caustics_reflective = False; cy.caustics_refractive = False
+    cy.use_light_tree = False
     cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 0.5
     cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
     sc.render.use_persistent_data = True
