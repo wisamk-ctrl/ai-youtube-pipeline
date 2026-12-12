@@ -1692,6 +1692,13 @@ def main():
     scn = bpy.context.scene
     for f in frames:
         t1 = time.time()
+        fo = f
+        exp, f = divmod(f, 1000)   # TEMP profiling hook
+        c = scn.cycles
+        c.use_denoising = exp != 1
+        c.samples = 1 if exp == 2 else a.samples
+        scn.render.use_motion_blur = (exp != 3) and not a.preview
+        c.denoising_prefilter = 'FAST' if exp == 4 else 'ACCURATE'
         scn.frame_set(f)
         uip = os.path.join(a.out, '.ui_%04d.png' % f)
         np_to_image('hero_ui', hero_ui(f), hero_img, path=uip)
@@ -1699,8 +1706,8 @@ def main():
         scn.render.filepath = raw
         t2 = time.time()
         bpy.ops.render.render(write_still=True)
-        print('[office-ai-work] render-only %.1fs' % (time.time() - t2), flush=True)
-        finish(raw, os.path.join(a.out, 'frame_%04d.png' % f), f)
+        print('[office-ai-work] exp %d render-only %.1fs' % (exp, time.time() - t2), flush=True)
+        finish(raw, os.path.join(a.out, 'frame_%04d.png' % fo), f)
         os.remove(raw)
         os.remove(uip)
         print('[office-ai-work] frame %d %.1fs' % (f, time.time() - t1), flush=True)
