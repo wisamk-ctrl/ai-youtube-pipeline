@@ -1,0 +1,85 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/gulf-relief-map/scene.py:108: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/gulf-relief-map/scene.py:333: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
+00:01.264  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/gulf-relief-map/scene.py:380: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  sc.compositing_node_group = ng
+00:01.274  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+  phase relief         at 1.6 s
+  phase tray_n         at 1.6 s
+  phase tray_s         at 1.6 s
+  phase softbox        at 1.6 s
+  phase fill           at 1.6 s
+  phase key2           at 1.6 s
+  phase key            at 1.6 s
+  phase arc_9          at 1.6 s
+  phase arc_8          at 1.6 s
+  phase arc_7          at 1.6 s
+  phase arc_6          at 1.6 s
+  phase arc_5          at 1.6 s
+  phase arc_4          at 1.6 s
+  phase arc_3          at 1.6 s
+  phase arc_2          at 1.6 s
+  phase arc_1          at 1.6 s
+  phase arc_0          at 1.6 s
+  phase pl_muscat      at 1.6 s
+  phase bead_muscat    at 1.6 s
+  phase collar_muscat  at 1.6 s
+  phase pl_dubai       at 1.6 s
+  phase bead_dubai     at 1.6 s
+  phase collar_dubai   at 1.6 s
+  phase pl_abudhabi    at 1.6 s
+  phase bead_abudhabi  at 1.6 s
+  phase tray_w         at 1.6 s
+  phase collar_abudhabi at 1.6 s
+  phase tray_e         at 1.6 s
+  phase pl_doha        at 1.6 s
+  phase bead_doha      at 1.6 s
+  phase table          at 1.6 s
+  phase collar_doha    at 1.6 s
+  phase pl_manama      at 1.6 s
+  phase bead_manama    at 1.6 s
+  phase collar_manama  at 1.6 s
+  phase pl_kuwait      at 1.6 s
+  phase bead_kuwait    at 1.6 s
+  phase collar_kuwait  at 1.6 s
+  phase pl_riyadh      at 1.6 s
+  phase bead_riyadh    at 1.6 s
+  phase collar_riyadh  at 1.6 s
+  phase Initializing   at 1.7 s
+  phase Loading        at 1.7 s
+  phase Waiting        at 1.7 s
+  phase Updating       at 1.7 s
+  phase Loading        at 1.7 s
+  phase Updating       at 1.7 s
+  phase Copying        at 1.7 s
+  phase Updating       at 1.7 s
+  phase Copying        at 1.7 s
+  phase Updating       at 1.7 s
+  phase Applying       at 1.7 s
+  phase Building       at 1.7 s
+  phase Copying        at 1.9 s
+  phase Computing      at 1.9 s
+  phase Copying        at 1.9 s
+  phase Computing      at 1.9 s
+  phase Copying        at 1.9 s
+  phase Updating       at 1.9 s
+  phase Loading        at 1.9 s
+  phase Updating       at 2.0 s
+  phase Computing      at 2.0 s
+  phase Updating       at 2.0 s
+  phase Writing        at 2.0 s
+  phase Loading        at 2.0 s
+  phase Rendered       at 2.0 s
+  phase Updating       at 3.6 s
+  phase Writing        at 3.6 s
+  phase Rendered       at 3.6 s
+  phase Finished       at 48.0 s
+  phase Reading        at 48.0 s
+  phase Denoising      at 48.1 s
+  phase Finishing      at 59.1 s
+  phase Compositing    at 59.2 s
+01:04.539  render           | Saved: 'out/frame_0150.png'
+  phase Time:          at 63.3 s
+FRAME 150  63.3 s  1920x1080 samples=16
