@@ -85,7 +85,7 @@
 
 [Pause]
 
-[Visual: stock engineer server rack]
+[Visual: title داتا سنتر مرخّص]
 الشركة اللي بتستضيف بيانات أو أنظمة ذكاء اصطناعي بالإمارات ممكن تتعامل مع داتا سنتر مرخّص.
 
 [Visual: stock compliance team reviewing paperwork in an office]
@@ -138,7 +138,7 @@
 
 الترخيص إذا كان معقّد أو مش واضح، بيبطّئ الشركات الصغيرة وبيخدم الكبار بس.
 
-[Visual: stock signing documents]
+[Visual: title القواعد واضحة للكل]
 فالمهم إنّه تكون القواعد منشورة وواضحة للكل.
 
 والترخيص لحاله ما بيكفي. المهم شو بيطلب، ومين بيراجع إنّه انطبّق.
@@ -159,6 +159,7 @@
 [Visual: stock smartphone app]
 بيفتح متصفّح، وبيعبّي استمارات، وبيلاحق طلب استرداد مصاري.
 
+[Visual: stock delivery app on a smartphone]
 بيحجز مشوار، وبيعيد طلب أغراض البقالة، وبيكمّل شغله حتى لو سكّرت التطبيق.
 
 [Pause]
@@ -327,7 +328,7 @@
 
 [Pause]
 
-[Visual: stock industrial cooling equipment in a factory]
+[Visual: title التبريد وحرارة الخليج]
 التبريد تحدّي كبير لأي داتا سنتر، وبالذات مع حرارة صيف الخليج.
 
 [Visual: stock Istanbul skyline]
