@@ -779,8 +779,10 @@
   "start": 310.96,
   "end": 315.48,
   "seconds": 4.52,
-  "notes": [],
-  "asset": "shot_057_stock.mp4",
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f7ab6d872ea7d0f12c064613.mp4",
   "line": "فشاشة الموافقة وسجلّ النشاط صاروا هم أدوات رقابتك"
  },
  {
@@ -1209,33 +1211,30 @@
  {
   "n": 90,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "code on screen in a software office",
+  "kind": "title",
+  "payload": "سؤال لمزوّد الوكلاء",
   "start": 499.13,
   "end": 504.74,
   "seconds": 5.61,
   "notes": [
    "absorbed a 2.6s visual shot",
-   "split: long visual",
-   "reused from the last render"
+   "split: long visual"
   ],
-  "asset": "e3f9a8634a5e845ebe6f8ff5.mp4",
+  "asset": "7036e4d32a447a5352d59c80.mp4",
   "line": "السؤال لأي مزوّد وكلاء: شو بيشتغل محلّي، وشو بيطلع عالكلاود، ومين بيقرّر؟"
  },
  {
   "n": 91,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "code on screen in a software office",
+  "kind": "title",
+  "payload": "سؤال لمزوّد الوكلاء",
   "start": 504.74,
   "end": 510.35,
   "seconds": 5.61,
   "notes": [
-   "split: part 2 of a long visual",
-   "no stock result; house network animation",
-   "reused from the last render"
+   "split: part 2 of a long visual"
   ],
-  "asset": "770ca88e11b1c74b429e349b.mp4",
+  "asset": "7036e4d32a447a5352d59c80.mp4",
   "line": "وخبر أخير من عالم الموديلات أنثروبيك (Anthropic)، الشركة اللي بتعمل مساعد"
  },
  {
@@ -1595,16 +1594,13 @@
  {
   "n": 119,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "rows of servers inside a data centre hall",
+  "kind": "title",
+  "payload": "سؤال ترخيص، مش بس تقني",
   "start": 663.3,
   "end": 670.58,
   "seconds": 7.28,
-  "notes": [
-   "no stock result; house network animation",
-   "reused from the last render"
-  ],
-  "asset": "2675f7de8b4e80c422cc7df8.mp4",
+  "notes": [],
+  "asset": "e33833b7be700187f1b92bb9.mp4",
   "line": "أول إشي: بالإمارات، مكان تشغيل الذكاء الاصطناعي صار سؤال ترخيص، مش بس سؤال تقني"
  },
  {
@@ -1685,10 +1681,9 @@
   "seconds": 9.09,
   "notes": [
    "voice-first: no face here",
-   "house shot; house backdrop",
-   "reused from the last render"
+   "house shot; house network animation"
   ],
-  "asset": "9d8c0b2f76e765ce7e0a632b.mp4",
+  "asset": "2b553d59af9d90bc3443b052.mp4",
   "line": "إذا الحلقة فادتكم، اعملوا لايك اشتركوا بالقناة واكتبولنا رأيكم: بتخلّوا وكيل ذكي يطلب عنكم أغراض البيت؟ يعطيكم العافية"
  }
 ]

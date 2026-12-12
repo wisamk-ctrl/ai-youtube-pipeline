@@ -1,12 +1,11 @@
 ## Shot list
 
-Face on screen **0%** · 125 shots · 21 source · 2 number · 47 title · 44 stock · 6 photo · 2 generated · 3 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 125 shots · 21 source · 2 number · 50 title · 41 stock · 6 photo · 2 generated · 3 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s motion shot at 21s (max 9s; the clip will loop or hold)
 - 9s motion shot at 697s (max 9s; the clip will loop or hold)
 - stock search «long data centre corridor with server racks, blue light» used 2 times
-- stock search «rows of servers inside a data centre hall» used 2 times
 - 23 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
@@ -102,8 +101,8 @@ Face on screen **0%** · 125 shots · 21 source · 2 number · 47 title · 44 st
 | 7:58–8:03 | title | اتصالات: السيادة يعني السيطرة |
 | 8:03–8:11 | photo | Jensen Huang / جنسن هوانغ، الرئيس التنفيذي لإنفيديا |
 | 8:11–8:19 | title | السيطرة على البيانات |
-| 8:19–8:24 | stock | code on screen in a software office |
-| 8:24–8:30 | stock | code on screen in a software office |
+| 8:19–8:24 | title | سؤال لمزوّد الوكلاء |
+| 8:24–8:30 | title | سؤال لمزوّد الوكلاء |
 | 8:30–8:34 | source | Reuters: Anthropic bars Claude use for new methods to break encryption |
 | 8:34–8:41 | stock | digital lock and binary code animation |
 | 8:41–8:45 | source | CNBC: Anthropic restricts Claude AI models from being used to break cryptography |
@@ -131,7 +130,7 @@ Face on screen **0%** · 125 shots · 21 source · 2 number · 47 title · 44 st
 | 10:47–10:52 | stock | language model neural network animation |
 | 10:52–11:00 | title | القاعدة جوّا السيستم |
 | 11:00–11:03 | title | خلاصة الأسبوع |
-| 11:03–11:10 | stock | rows of servers inside a data centre hall |
+| 11:03–11:10 | title | سؤال ترخيص، مش بس تقني |
 | 11:10–11:14 | stock | AI assistant chat on a smartphone screen |
 | 11:14–11:20 | title | تبني وكيلك، أو تكون جوّا غيره؟ |
 | 11:20–11:27 | stock | global semiconductor chip supply circuit animation |

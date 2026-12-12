@@ -374,7 +374,7 @@
 
 بس السيطرة على البيانات مش نفس الاستقلال بالتوريد.
 
-[Visual: stock code on screen in a software office]
+[Visual: title سؤال لمزوّد الوكلاء]
 السؤال لأي مزوّد وكلاء: شو بيشتغل محلّي، وشو بيطلع عالكلاود، ومين بيقرّر؟
 
 [Pause 2s]
@@ -491,7 +491,7 @@
 [Visual: title خلاصة الأسبوع]
 خلاصة الأسبوع بتلات نقاط.
 
-[Visual: stock rows of servers inside a data centre hall]
+[Visual: title سؤال ترخيص، مش بس تقني]
 أول إشي: بالإمارات، مكان تشغيل الذكاء الاصطناعي صار سؤال ترخيص، مش بس سؤال تقني.
 
 [Visual: stock AI assistant chat on a smartphone screen]
