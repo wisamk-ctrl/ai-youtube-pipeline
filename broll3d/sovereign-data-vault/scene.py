@@ -399,7 +399,7 @@ mb.box(-HW, -AW, 4.0, 4.3, 0.0, HH, 0); mb.box(AW, HW, 4.0, 4.3, 0.0, HH, 0); mb
 # cage hall y 4.3..L: side walls, ceiling, a downstand beam every 2.6 m
 mb.box(-HW - 0.25, -HW, 4.3, L, 0.0, HH + 0.2, 0); mb.box(HW, HW + 0.25, 4.3, L, 0.0, HH + 0.2, 0)
 mb.box(-HW - 0.25, HW + 0.25, 4.3, L, HH, HH + 0.3, 0)
-for yb in (6.9, 9.5, 12.1): mb.box(-HW, HW, yb - 0.2, yb + 0.2, HH - 0.45, HH, 0)
+for yb in (6.9, 9.5): mb.box(-HW, HW, yb - 0.2, yb + 0.2, HH - 0.45, HH, 0)
 # floor (whole module)
 mb.box(-HW - 0.25, HW + 0.25, 0.0, L, -0.25, 0.0, 1)
 mb.obj("concrete", [M_WALL, M_FLOOR], MOD, bevel=0.012, seg=3)
@@ -424,7 +424,7 @@ for xb in (-2.1, 2.1):
     for k in range(4): mb.box(xb - 0.14 + k * 0.093, xb - 0.13 + k * 0.093, -0.135, -0.10, 3.31, 3.47, 0)
 mb.obj("bulkheads", [M_DARKSTEEL, M_AMBER_LENS], MOD, bevel=0.004)
 for xb in (-2.1, 2.1):
-    light(MOD, 'AREA', (xb, -0.16, 3.39), 55, blackbody(1900), (0.26, 0.13), (math.radians(115), 0, 0))
+    light(MOD, 'AREA', (xb, -0.16, 3.39), 90, blackbody(1900), (0.26, 0.13), (math.radians(115), 0, 0))
     light(MOD, 'AREA', (xb * 0.6, -0.5, 3.5), 18, lin("#F59E0B"), (0.5, 0.2), (math.radians(160), 0, 0))
 
 # card reader pedestal in front of the blast door and readers on mantrap walls (blank: no text, small status LED)
@@ -481,7 +481,7 @@ for side in (-1, 1):
     for dx in (-0.2, 0.2): mb.box(xt + dx - 0.006, xt + dx + 0.006, Y0, Y1, 2.66, 2.74, 0)
     for i in range(int((Y1 - Y0) / 0.3)): y = Y0 + i * 0.3; mb.box(xt - 0.2, xt + 0.2, y, y + 0.02, 2.66, 2.675, 0)
     for k in range(7): cx = xt - 0.17 + k * 0.05; mb.box(cx, cx + 0.034, Y0, Y1, 2.675, 2.70 + 0.012 * (k % 3), 1 + k % 3)
-    for i in range(4): y = Y0 + 0.3 + i * 1.2; mb.box(xt - 0.008, xt + 0.008, y, y + 0.016, 2.74, HH - 0.45 if abs(y - 6.9) < 0.3 or abs(y - 9.5) < 0.3 or abs(y - 12.1) < 0.3 else HH, 0)
+    for i in range(4): y = Y0 + 0.3 + i * 1.2; mb.box(xt - 0.008, xt + 0.008, y, y + 0.016, 2.74, HH - 0.45 if abs(y - 6.9) < 0.3 or abs(y - 9.5) < 0.3 else HH, 0)
 mb.obj("cage", [M_GALV, M_CABLE_K, M_CABLE_B, M_CABLE_Y], MOD, bevel=0.003)
 mo = mm.obj("cagemesh", [M_MESH_YZ, M_MESH_XZ], MOD)
 rr = random.Random(11); idx = 0
@@ -589,7 +589,7 @@ wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
 wd.node_tree.nodes["Background"].inputs[0].default_value = lin("#0B0A2A"); wd.node_tree.nodes["Background"].inputs[1].default_value = 0.2
 for k in KS:      # dim violet cove fill along each hall (soft, sourceless-looking ambient that keeps shadows in brand)
     for xv in (-2.6, 2.6):
-        light(sc.collection, 'AREA', (xv, k * L + 8.6, HH - 0.5), 80, lin("#6a4bdc"), (0.3, 7.6))
+        light(sc.collection, 'AREA', (xv, k * L + 8.6, HH - 0.5), 45, lin("#6a4bdc"), (0.3, 7.6))
 # haze: a mist pass (camera distance) adds a faint violet veil in the compositor; far cheaper than a volume
 wd.mist_settings.start = 1.5; wd.mist_settings.depth = 30.0; wd.mist_settings.falloff = 'LINEAR'
 sc.view_layers[0].use_pass_mist = True
@@ -615,7 +615,7 @@ except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.volume_step_rate = 4.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = A.seed
-try: cy.use_light_tree = True
+try: cy.use_light_tree = False      # measured: the light tree is slower here (few lights, many instances)
 except Exception: pass
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
@@ -658,14 +658,22 @@ for m in bpy.data.materials:
     except Exception: pass
 
 PROFILE = True   # TEMP: frame-number selects a variant to find the cost
+SIMPLE = {}
+for m in bpy.data.materials:
+    if m.node_tree and "Mix Shader" in m.node_tree.nodes and "Principled BSDF.001" in m.node_tree.nodes:
+        SIMPLE[m.name] = m
 def variant(f):
     if not PROFILE: return
-    cy.use_light_tree = (f != 149)
-    sc.render.use_motion_blur = (f != 150)
-    cy.transparent_max_bounces = 0 if f == 151 else 6
-    sc.render.use_compositing = (f != 152)
+    for m in SIMPLE.values():
+        nt = m.node_tree; src = nt.nodes["Principled BSDF.001"] if f in (149, 150) else nt.nodes["Mix Shader"]
+        nt.links.new(src.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    for m in bpy.data.materials:
+        if f == 150 and m.name not in SIMPLE and m.node_tree and not m.name.startswith(("led", "mesh_", "amberlens", "warmlens", "coollens", "cyanlens")):
+            for l in list(m.node_tree.links):
+                if l.to_node.name == "Principled BSDF" and l.to_socket.name != "Alpha": m.node_tree.links.remove(l)
+    cy.diffuse_bounces = 1 if f == 151 else 2; cy.max_bounces = 3 if f == 151 else 4
     for o in bpy.data.objects:
-        for md in o.modifiers: md.show_render = (f != 153)
+        if o.instance_type == 'COLLECTION' and o.instance_collection.name.startswith("rack"): o.hide_render = (f == 152)
 
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
