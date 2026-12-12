@@ -1,0 +1,14 @@
+{
+  "slug": "office-ai-work",
+  "key": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "says": "AI changes the mix of work inside a job rather than removing the people: identical repetitive tasks flow off to the machine, the varied work stays with the person, and something valuable arrives for them.",
+  "topics": ["AI and jobs", "future of work", "workforce", "automation of tasks", "productivity", "enterprise AI adoption", "skills and reskilling", "Gulf labour market", "knowledge work"],
+  "avoid": "Lines about layoffs, job losses or robots replacing staff (the people stay at their desks); lines about data centres, chips, model training or specific companies.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": null,
+  "sec_per_frame_1080": null,
+  "version": 3,
+  "colours": ["#22D3EE", "#3B82F6", "#D946EF", "#F59E0B", "#D9B13B", "#FF8A5B", "warm white 2700-3300K", "blue-hour sky #0B1A4A-#283A5E"]
+}
