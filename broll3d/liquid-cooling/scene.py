@@ -46,9 +46,9 @@ def mat(name, col, rough=0.5, metal=0.0, emit=None, estr=0.0, coat=0.0, trans=0.
 
 def liquid(name, col, dens, tint="#ffffff"):
     """clear coolant: transmission tinted per interface (reads at low bounce counts) + light volume absorption"""
-    m = mat(name, tint, 0.0, 0.0, trans=1.0, ior=1.33); nt = m.node_tree
-    va = nt.nodes.new("ShaderNodeVolumeAbsorption"); va.inputs["Color"].default_value = lin(col); va.inputs["Density"].default_value = dens
-    nt.links.new(va.outputs[0], nt.nodes["Material Output"].inputs["Volume"]); return m
+    # one refractive surface per tube (the wall is not modelled separately) and no volume: any volume in the scene
+    # makes every transmission path track a volume stack, which cost ~2x here. The colour comes from the tint.
+    m = mat(name, tint, 0.02, 0.0, trans=1.0, ior=1.40); return smudge(m, 0.01, 0.1, 40.0)
 
 def pcb_mat():
     """deep-blue solder mask over copper traces, gold pads and vias. The pattern is a numpy image generated in memory
@@ -121,8 +121,8 @@ M = dict(pcb=pcb_mat(), nickel=brushed("nickel", "#c9ccd2", 0.16), copper=mat("c
          chrome=smudge(mat("chrome", "#e8e8ee", 0.06, 1.0), 0.05, 0.16, 90.0), brass=mat("brass", "#D9B13B", 0.2, 1.0),
          black=mat("blackplastic", "#0c0b12", 0.45, 0.0, coat=0.2), chip=mat("chip", "#141419", 0.3),
          alu=brushed("alu", "#a7adb8", 0.3), sc=mat("spreadc", "#1D4ED8", 0.3, 1.0), sm=mat("spreadm", "#a02a86", 0.3, 1.0),
-         tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 150.0, tint="#5fe0f2"),
-         warm=liquid("warm", "#FFD27A", 150.0, tint="#ffc457"), acryl=smudge(mat("acrylic", "#ffffff", 0.02, 0.0, trans=1.0, ior=1.49), 0.02, 0.2, 70.0),
+         tube=smudge(mat("tubewall", "#ffffff", 0.03, 0.0, trans=1.0, ior=1.5), 0.02, 0.12, 40.0), cool=liquid("cool", "#7FEFFA", 0, tint="#2fd2ec"),
+         warm=liquid("warm", "#FFD27A", 0, tint="#ffad2e"), acryl=smudge(mat("acrylic", "#ffffff", 0.02, 0.0, trans=1.0, ior=1.49), 0.02, 0.2, 70.0),
          smd=mat("smd", "#8f7f66", 0.5), led=mat("led", "#000000", 0.3, 0.0, "#22D3EE", 30))
 M["led"].cycles.emission_sampling = 'NONE'
 
@@ -199,7 +199,7 @@ for dx, liq, by, h in ((-0.018, "cool", 0.20, 0.10), (0.018, "warm", 0.235, 0.08
     for k in range(3): ring("chrome", 0.0068, 0.0007, (x, y, 0.0435 + k * 0.004))
     s = 1 if dx > 0 else 0
     pts = [(x, y, 0.052), (x, y + 0.005, 0.075), (x + 0.01 * s, y + 0.05, h), (x + 0.02 * s, by, h - 0.01)]
-    tube(pts, 0.0062, "tube", MOD); tube(pts, 0.0050, liq, MOD)
+    tube(pts, 0.0062, liq, MOD)
 slots, mc, mm, tops = MB(), MB(), MB(), MB()
 for k in range(8):
     x = 0.07 + k * 0.0075; y0, y1 = -0.065, 0.195
@@ -223,7 +223,7 @@ b = MB(); b.box(X0, X1, -0.24, 0.30, -0.0016, 0.0); b.obj("pcb", ["pcb"])
 b = MB(); b.box(X0, X1, 0.30, 0.33, -0.002, 0.03); b.box(X0, X1, 0.33, 0.36, -0.05, 0.25, 1); b.obj("chassis", ["alu", "black"])
 for y, z, liq in ((0.20, 0.09, "cool"), (0.235, 0.075, "warm")):
     p = [(X0, y, z), ((X0 + X1) / 2, y, z), (X1, y, z)]
-    tube(p, 0.011, "tube", sc.collection); tube(p, 0.0095, liq, sc.collection)
+    tube(p, 0.011, liq, sc.collection)
     n = int((X1 - X0) / (P / 2))
     for k in range(n + 1):
         x = KS[0] * P + k * P / 2 - P
@@ -268,7 +268,7 @@ L.new(mx.outputs[0], N["World Output"].inputs[0])
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.use_persistent_data = True; cy_clamp = 8.0
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.sample_clamp_indirect = cy_clamp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.sample_clamp_indirect = cy_clamp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 cy.max_bounces = 5; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.transparent_max_bounces = 4
 cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; sc.world.light_settings.distance = 0.05
