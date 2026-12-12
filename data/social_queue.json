@@ -3196,5 +3196,74 @@
     },
     "after": "2026-12-10-brk-ai-attacks-unemployment-systems-en#1",
     "after_minutes": 0
+  },
+  {
+    "id": "2026-12-12-brk-oracle-ai-spending-openai-en#1",
+    "week": "2026-12-12-brk-oracle-ai-spending-openai-en",
+    "lang": "en",
+    "file": "2026-12-12-brk-oracle-ai-spending-openai-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-oracle-ai-spending-openai-en/2026-12-12-brk-oracle-ai-spending-openai-en-short-01.mp4",
+    "title": "Oracle Stock Falls 61% From High",
+    "due": "2026-12-12T01:15:13Z",
+    "question": "Should Gulf data centers rely on one big AI tenant?",
+    "cover": "2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-oracle-ai-spending-openai-en/2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.png",
+    "cover_jpg": "2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-12-brk-oracle-ai-spending-openai-en/2026-12-12-brk-oracle-ai-spending-openai-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Should Gulf data centers rely on one big AI tenant? Answer in the comments.\n\nOracle Stock Falls 61% From High\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "Oracle spent more on capital projects than it earned in revenue over the past year.\n\nYahoo Finance reports Oracle spent $75.66 billion on capital projects over 12 months, more than the $71.78 billion in revenue it collected, with the stock now 61.3% below its 52-week high. About half of its $664 billion backlog reportedly hinges on OpenAI, and the company is funding its AI expansion with borrowed money and new stock. Oracle reports fiscal second-quarter results on December 14.\n\nFor the Gulf's fast-growing data center build-out, it raises a clear question about how much capacity should depend on a single AI tenant.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/UKQ4Lp-nZPc\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "url": "https://youtube.com/shorts/sZzQCc3T6p4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgxC7FRVioWd9asL22R4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "media_id": "18144515374617819",
+        "url": "https://www.instagram.com/reel/Dg1Gc07Nnwc/",
+        "via": "composio",
+        "ai_label": "refused: Composio INSTAGRAM_POST_IG_USER_MEDIA: Invalid request data provided\n- Extra inputs are not permitted on parameter `is_ai_generated`",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "video_id": "2077174842875950",
+        "url": "https://www.facebook.com/reel/2077174842875950",
+        "via": "composio"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "buffer_id": "6b1ca054e4127730e134206b",
+        "url": "https://tiktok.com/@aithisweek/video/7718220119066938676",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-12T01:15:14Z",
+        "post": "urn:li:ugcPost:7537324908238827521",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537324908238827521",
+        "cover": "set"
+      }
+    }
   }
 ]
