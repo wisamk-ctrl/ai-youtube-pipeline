@@ -18,7 +18,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="out"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=8)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--haze", action="store_true"); ap.add_argument("--build-only", action="store_true")
 A = ap.parse_args()
@@ -382,9 +382,9 @@ def linearise(idb):
 # materials
 # =====================================================================================================================
 M = {}
-M["vault_front"] = brushed("vault_front", "#b6b9bf", 0.14, 0.3, "x", 0.8, wear_scale=1.1)
-M["vault_side"] = brushed("vault_side", "#a9adb4", 0.18, 0.34, "z", 0.75, wear_scale=1.0, prints=0.4)
-M["vault_door"] = brushed("vault_door", "#bfc2c8", 0.12, 0.28, "radial", 0.85, wear_scale=1.4)
+M["vault_front"] = brushed("vault_front", "#b6b9bf", 0.2, 0.27, "x", 0.8, wear_scale=1.1, prints=0.35)
+M["vault_side"] = brushed("vault_side", "#a9adb4", 0.22, 0.32, "z", 0.75, wear_scale=1.0, prints=0.25)
+M["vault_door"] = brushed("vault_door", "#bfc2c8", 0.14, 0.26, "radial", 0.85, wear_scale=1.4, prints=0.5)
 M["vault_dark"] = brushed("vault_dark", "#3a3c41", 0.3, 0.5, "x", 0.4, dark="#1b1c1f", prints=0.3)
 M["chrome"] = brushed("chrome", "#d4d6db", 0.07, 0.18, "radial", 0.4, wear_scale=2.0, streak=0.02)
 M["bolt"] = mat("bolt", "#8e9198", 0.3, 1.0)
@@ -497,7 +497,7 @@ mb = MB(); mb.box(-8, 8, WY - 0.005, WY, 0.10, 0.135, 0); mb.obj("cove_cyan", [e
 area("cove_cyan_l", "#22D3EE", 90, 10.0, (0, WY - 0.03, 0.12), (math.radians(-100), 0, 0), size_y=0.02)
 # azure wall wash from a ceiling slot along the back wall
 mb = MB(); mb.box(-8, 8, WY - 0.12, WY - 0.02, CZ - 0.012, CZ, 0); mb.obj("slot_azure", [emis("azure_slot", "#3B82F6", 6.0)])
-area("wash_azure", "#3B82F6", 50, 10.0, (0, WY - 0.08, CZ - 0.02), (math.radians(-12), 0, 0), size_y=0.06, spread=70)
+area("wash_azure", "#3B82F6", 28, 10.0, (0, WY - 0.08, CZ - 0.02), (math.radians(-12), 0, 0), size_y=0.06, spread=70)
 
 # ceiling: linear fixtures (dim diffuser mesh + area light), warm-neutral white
 M_DIFF = emis("diffuser", "#fff3e6", 5.0); M_HOUS = anodised("housing", "#232429", 0.4)
@@ -512,7 +512,7 @@ mb.obj("diffusers", [M_DIFF]); hb.obj("housings", [M_HOUS])
 mb = MB(); mb.box(-4.6, -2.6, -7.95, -7.9, 1.4, 2.9, 0); mb.obj("softpanel", [emis("softpanel", "#f4efe8", 0.45)])
 area("soft", (1.0, 0.95, 0.9), 120, 2.0, (-3.6, -7.85, 2.15), (math.radians(90), 0, 0), size_y=1.5)
 # violet fill: long low-energy sources above and behind, keeps the shadows in the brand
-area("violet_a", "#7b4fe0", 120, 6.0, (0, 1.2, CZ - 0.1), size_y=1.5)
+area("violet_a", "#7b4fe0", 85, 6.0, (0, 1.2, CZ - 0.1), size_y=1.5)
 area("violet_b", "#6a46d6", 120, 6.0, (0, -3.0, CZ - 0.1), size_y=2.0)
 
 # background racks, far and out of focus, with a few small LEDs (bokeh)
@@ -736,7 +736,7 @@ wd = bpy.data.worlds.new("w"); sc.world = wd
 try: wd.use_nodes = True
 except Exception: pass
 N, L = wd.node_tree.nodes, wd.node_tree.links
-N["Background"].inputs[0].default_value = lin("#0d0b26"); N["Background"].inputs[1].default_value = 0.3
+N["Background"].inputs[0].default_value = lin("#0d0b26"); N["Background"].inputs[1].default_value = 0.2
 
 if A.haze:                               # optional; off for the final (render budget)
     mv = bpy.data.materials.new("haze")
@@ -770,11 +770,11 @@ linearise(co); linearise(cam)
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 4
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 4; cy.light_sampling_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 except Exception: pass
-cy.max_bounces = 5; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
+cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 4; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.volume_step_rate = 6.0; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
