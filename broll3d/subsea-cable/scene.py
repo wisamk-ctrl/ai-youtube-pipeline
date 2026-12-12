@@ -736,11 +736,17 @@ try:
 except Exception as ex:
     print("compositor setup FAILED:", ex); raise
 
+_last = {"k": None, "t": time.time()}
+def _stats(st):                 # log render phases (path tracing / denoising / compositing) with timestamps
+    k = st.split("|")[-1].strip().split(" ")[0] if "|" in st else st[:20]
+    if k != _last["k"]:
+        print("  [%.1f s] %s" % (time.time() - _last["t"], st.strip()[-90:]), flush=True); _last["k"] = k
+bpy.app.handlers.render_stats.append(_stats)
 print("scene built in %.1f s" % (time.time() - t_build), flush=True)
 os.makedirs(A.out, exist_ok=True)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     if SHAFT_T is not None: SHAFT_T.outputs[0].default_value = (f - 1) / 300.0
     sc.render.filepath = os.path.join(os.path.abspath(A.out), "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True)
+    t0 = time.time(); _last["t"] = t0; bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
