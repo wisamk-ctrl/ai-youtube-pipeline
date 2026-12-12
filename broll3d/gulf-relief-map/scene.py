@@ -68,7 +68,10 @@ COLL = sc.collection
 LAND = np.load(os.path.join(GEO, "grid_land.npy"))
 ELEV = np.load(os.path.join(GEO, "grid_elev.npy"))
 GY1, GX1 = LAND.shape
-ZG = Z_SEA + np.clip(LAND * 1.15, 0, 1) * ((Z_LAND - Z_SEA) + Z_RELIEF * ELEV)
+_Lp = np.pad(LAND, 1, mode="edge")                     # 3x3 box: softer, less stair-stepped coast cliff
+_Lb = sum(_Lp[i:i + LAND.shape[0], j:j + LAND.shape[1]] for i in range(3) for j in range(3)) / 9.0
+_t = np.clip((_Lb - 0.3) / 0.4, 0, 1); LANDF = _t * _t * (3 - 2 * _t)   # sub-2 mm shoals stay under the resin
+ZG = Z_SEA + LANDF * ((Z_LAND - Z_SEA) + Z_RELIEF * ELEV)
 
 
 def height_at(x, y):
@@ -229,7 +232,7 @@ ecol = mix_rgb(N, L, pulse, lin("#3B82F6"), lin("#22D3EE"))
 ecol = mix_rgb(N, L, 0.35, ecol, lin("#22D3EE"))
 em = N.new("ShaderNodeEmission"); L.new(ecol, em.inputs["Color"]); L.new(strength, em.inputs["Strength"])
 L.new(em.outputs[0], N["Material Output"].inputs["Surface"])
-marc.emission_sampling = "NONE"             # filaments are seen, not used as light sources (speed)
+marc.cycles.emission_sampling = "NONE"             # filaments are seen, not used as light sources (speed)
 fc = phase.outputs[0].driver_add("default_value"); fc.driver.type = "SCRIPTED"
 fc.driver.expression = "2*(frame-1)/300"                    # two passes per loop
 
@@ -269,7 +272,8 @@ box("table", (5.0, 4.0, 0.08), (0, 0, TAB_Z - 0.04), mtab, 0.01)
 # ---------------- cities: brass collar + frosted bead + tiny warm practical light ----------------
 CXY = {}
 for name, (la, lo) in CITIES.items():
-    x, y = ll2xy(la, lo); z = height_at(x, y); CXY[name] = (x, y, z)
+    x, y = ll2xy(la, lo)                     # bead rests on the highest ground under its 3 mm collar
+    z = max(height_at(x + dx, y + dy) for dx in (-0.0017, 0, 0.0017) for dy in (-0.0017, 0, 0.0017)); CXY[name] = (x, y, z)
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.0034, depth=0.0016, location=(x, y, z + 0.0004))
     c = bpy.context.active_object; c.name = "collar_" + name; c.data.materials.append(mbrass)
     md = c.modifiers.new("bv", "BEVEL"); md.width = 0.0005; md.segments = 2
