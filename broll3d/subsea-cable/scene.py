@@ -22,7 +22,7 @@ import bpy, bmesh
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=64)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 A = ap.parse_args()
 if A.preview: A.res, A.samples = "640x360", 12
@@ -187,10 +187,10 @@ def principled(name, col, rough=0.5, metal=0.0):
 def mat_sand():
     m, t, b = principled("sand", "#9d9178", 0.92)
     v, w = t.periodic()
-    n1 = t.noise(v, w, 0.9, 4, 0.6); n2 = t.noise(v, w, 7.0, 3, 0.5)
+    n1 = t.noise(v, w, 0.9, 4, 0.6)
     tr = t.n("ShaderNodeAttribute", attribute_name="trough").outputs["Fac"]
     c = t.mixc(t.maprange(n1.outputs[0], 0.35, 0.65, 0, 1), lin("#8f8469"), lin("#a89c80"))
-    c = t.mixc(t.maprange(n2.outputs[0], 0.4, 0.7, 0, 0.35), c, lin("#b5ab93"))
+    c = t.mixc(t.maprange(n1.outputs[0], 0.55, 0.75, 0, 0.3), c, lin("#b5ab93"))
     c = t.mixc(t.math('MULTIPLY', tr, 0.55, clamp=True), c, lin("#6f6552"))
     fine = t.noise(v, w, 380.0, 2, 0.5)
     grit = t.maprange(fine.outputs[0], 0.62, 0.72, 0, 1)
@@ -271,6 +271,8 @@ def mat_fibre():
     fr = t.math('FRACT', ph)
     g = t.math('EXPONENT', t.math('MULTIPLY', t.math('POWER', t.math('DIVIDE', t.math('SUBTRACT', fr, 0.5), 0.13), 2.0), -1.0))
     t.link(t.math('ADD', t.math('MULTIPLY', g, 9.0), 0.35), b.inputs["Emission Strength"])
+    try: m.cycles.emission_sampling = 'NONE'   # seen directly; not worth light-sampling 12 thin tubes
+    except Exception: pass
     return m
 
 def mat_rock():
@@ -654,7 +656,7 @@ sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
 cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = True; cy.tile_size = 1024; cy.seed = 0
 sc.render.use_persistent_data = True
