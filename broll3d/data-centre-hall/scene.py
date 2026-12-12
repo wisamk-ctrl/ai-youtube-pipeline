@@ -14,7 +14,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=8)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--haze", choices=["mist", "volume", "none"], default="mist"); ap.add_argument("--seed", type=int, default=0)
 A = ap.parse_args()
@@ -60,16 +60,19 @@ def wear(m, scale=40.0, lo=0.3, hi=0.6, dust=0.0):
     return m
 
 def hole_mask(nt, scale, radius, plane="YZ"):
-    """1 inside the holes of a regular round-hole grid (zero-randomness voronoi) on a plane of object space"""
+    """1 inside the holes of a regular round-hole grid on a plane of object space: length(fract(uv*scale)-0.5) with
+    plain math nodes (much cheaper per shading point than a voronoi cell search)"""
     N, L = nt.nodes, nt.links
     tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); com = N.new("ShaderNodeCombineXYZ")
     L.new(tc.outputs["Object"], sep.inputs[0])
     a, b = {"YZ": (1, 2), "XY": (0, 1), "XZ": (0, 2)}[plane]
     L.new(sep.outputs[a], com.inputs[0]); L.new(sep.outputs[b], com.inputs[1])
-    v = N.new("ShaderNodeTexVoronoi"); v.voronoi_dimensions = '2D'; v.inputs["Scale"].default_value = scale
-    v.inputs["Randomness"].default_value = 0.0; L.new(com.outputs[0], v.inputs["Vector"])
+    sc_ = N.new("ShaderNodeVectorMath"); sc_.operation = 'SCALE'; sc_.inputs["Scale"].default_value = scale; L.new(com.outputs[0], sc_.inputs[0])
+    fr = N.new("ShaderNodeVectorMath"); fr.operation = 'FRACTION'; L.new(sc_.outputs[0], fr.inputs[0])
+    sub = N.new("ShaderNodeVectorMath"); sub.operation = 'SUBTRACT'; sub.inputs[1].default_value = (0.5, 0.5, 0.0); L.new(fr.outputs[0], sub.inputs[0])
+    ln = N.new("ShaderNodeVectorMath"); ln.operation = 'LENGTH'; L.new(sub.outputs[0], ln.inputs[0])
     r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = radius + 0.02; r.inputs[2].default_value = radius - 0.02
-    L.new(v.outputs["Distance"], r.inputs[0])
+    L.new(ln.outputs["Value"], r.inputs[0])
     return r.outputs[0]
 
 def perforated_door(name, col):
@@ -294,7 +297,7 @@ for fc in curves:
 # ---------------- render settings ----------------
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'FAST'
 cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
