@@ -2,14 +2,32 @@
   "slug": "uae-skyline-dusk",
   "key": "glass towers over a calm creek at blue hour, drone glide",
   "says": "The Gulf's skyline at blue hour: a dense cluster of glass supertall towers on a waterfront, window lights on, boats crossing the creek. It stands for the UAE as a fast-moving, ambitious hub, a neutral establishing shot for stories set in the Emirates.",
-  "topics": ["UAE", "Dubai and Abu Dhabi", "Who runs AI in the UAE", "Gulf tech hub", "sovereign AI", "national AI strategy", "investment in the Gulf", "smart cities", "MENA tech ecosystem"],
+  "topics": [
+    "UAE",
+    "Dubai and Abu Dhabi",
+    "Who runs AI in the UAE",
+    "Gulf tech hub",
+    "sovereign AI",
+    "national AI strategy",
+    "investment in the Gulf",
+    "smart cities",
+    "MENA tech ecosystem"
+  ],
   "avoid": "Lines naming a specific building, company headquarters or city district (the towers are invented, not landmarks); lines about deserts, oil or data centres; anything needing daylight.",
   "seconds": 10,
   "fps": 30,
   "loop": true,
-  "samples": 24,
-  "sec_per_frame_1080": null,
-  "sec_per_frame_1440": null,
+  "samples": 16,
+  "sec_per_frame_1080": 50,
+  "sec_per_frame_1440": 90,
   "version": 3,
-  "colours": ["#D9B13B (gold crown on the hero tower)", "#22D3EE", "#3B82F6", "#D946EF (one crown)", "#F59E0B / sodium amber 2000K streets", "warm white 2700-4000K windows", "violet-indigo blue-hour sky #161B52-#A8649C, peach afterglow #F6A868"]
+  "colours": [
+    "#D9B13B (gold crown on the hero tower)",
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF (one crown)",
+    "#F59E0B / sodium amber 2000K streets",
+    "warm white 2700-4000K windows",
+    "violet-indigo blue-hour sky #161B52-#A8649C, peach afterglow #F6A868"
+  ]
 }

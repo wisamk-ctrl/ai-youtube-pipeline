@@ -57,7 +57,9 @@ class G:
         return n
     def set(s, sock, x):
         if isinstance(x, bpy.types.NodeSocket): s.L.new(x, sock)
-        else: sock.default_value = x
+        else:
+            try: sock.default_value = x
+            except (ValueError, TypeError): sock.default_value = x[:3]
     def m(s, op, a, b=0.0, c=0.0, clamp=False):
         n = s.node("ShaderNodeMath", operation=op, use_clamp=clamp)
         s.set(n.inputs[0], a); s.set(n.inputs[1], b); s.set(n.inputs[2], c); return n.outputs[0]
@@ -117,8 +119,8 @@ def grime(m, scale=0.08, lo=0.3, hi=0.7, dark=0.75):
     return m
 
 # ------------------------------------------------------------------ atmosphere (aerial perspective) on every material
-DF, HF, FMAX = 1900.0, 520.0, 0.9
-FOG_LOW, FOG_HIGH, FOG_S = lin("#a57d8c"), lin("#56558f"), 0.21
+DF, HF, FMAX = 1600.0, 380.0, 0.9
+FOG_LOW, FOG_HIGH, FOG_S = lin("#d29a7e"), lin("#5e5a94"), 0.27
 def fogwrap(m):
     nt = m.node_tree; g = G(nt); out = nt.nodes["Material Output"]
     if not out.inputs["Surface"].links: return
@@ -136,7 +138,7 @@ TIME_NODES = []      # value nodes set to t = (frame-1)/300 before each render
 
 # ------------------------------------------------------------------ curtain-wall facade (UV in metres: u along perimeter, v = height)
 def facade_mat(name, fh, bw, room, sp, glass, spand, litfrac, inten, metal=0.35, mull=0.07, warmk=1.0, mullcol="#7d828c", fins=0.0):
-    m, g, b = new_mat(name); litfrac *= 0.5; inten *= 0.42
+    m, g, b = new_mat(name); litfrac *= 0.3; inten *= 0.42
     uv = g.sep(g.node("ShaderNodeUVMap").outputs[0]); u, v = uv[0], uv[1]
     seed = g.m('MULTIPLY', g.node("ShaderNodeObjectInfo").outputs["Random"], 997.0)
     fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
@@ -253,8 +255,9 @@ def ring_pts(prof, sx, sy, rot):
 def loft(mb, prof, rings, smooth=True, cap_mi=None):
     """rings: list of (z, sx, sy, rot, mi). Equal consecutive z -> ledge annulus (mi of the second ring)."""
     n = len(prof); idx_prev = None; P_prev = None; cum_prev = None
-    for (z, sx, sy, rot, mi) in rings:
-        P = ring_pts(prof, sx, sy, rot); o = len(mb.v); mb.v += [(x, y, z) for x, y in P]
+    for rr in rings:
+        z, sx, sy, rot, mi = rr[:5]; ox, oy = (rr[5], rr[6]) if len(rr) > 5 else (0.0, 0.0)
+        P = [(px + ox, py + oy) for px, py in ring_pts(prof, sx, sy, rot)]; o = len(mb.v); mb.v += [(x, y, z) for x, y in P]
         cum = [0.0]
         for i in range(n): cum.append(cum[-1] + math.dist(P[i], P[(i + 1) % n]))
         if idx_prev is not None:
@@ -276,9 +279,110 @@ def led_band(mb, prof, z0, z1, sx, sy, rot, mi, out=0.35):
     k = 1.0 + out / size
     loft(mb, prof, [(z0, sx * k, sy * k, rot, mi), (z1, sx * k, sy * k, rot, mi)], smooth=True)
 
+def inst(coll, loc, rot=(0, 0, 0), scale=1.0, parent_coll=None):
+    e = bpy.data.objects.new("i", None); e.instance_type = 'COLLECTION'; e.instance_collection = coll
+    e.location = loc; e.rotation_euler = rot; e.scale = (scale,) * 3; (parent_coll or sc.collection).objects.link(e); return e
+
+# ------------------------------------------------------------------ reflective curtain-wall glass (main towers): sky and neighbours in the glass,
+# interior light only on some floors, seen dimly through tinted glass (no window-cell grid)
+def glass_mat(name, tint, litfrac=0.16, inten=0.5, fh=4.0, bw=1.5, diagrid=0.0, metal=0.85):
+    m, g, b = new_mat(name)
+    uv = g.sep(g.node("ShaderNodeUVMap").outputs[0]); u, v = uv[0], uv[1]
+    seed = g.m('MULTIPLY', g.node("ShaderNodeObjectInfo").outputs["Random"], 997.0)
+    fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
+    fu = g.m('DIVIDE', u, bw); bay = g.m('FLOOR', fu); fuf = g.m('FRACT', fu)
+    slab = g.m('LESS_THAN', fvf, 0.13); mul = g.m('LESS_THAN', fuf, 0.035)
+    fa, fc = g.wn(g.xyz(seed, fl, 7.0)); fcs = g.sep(fc)
+    T = g.node("ShaderNodeValue"); TIME_NODES.append(T)
+    on = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', g.m('ADD', T.outputs[0], fcs[1]), TAU)), 1.6, 0.5, clamp=True)
+    lit = g.m('MAXIMUM', g.m('LESS_THAN', fa, litfrac), g.m('MULTIPLY', g.m('GREATER_THAN', fa, 0.965), on))
+    var = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', u, 0.06), g.m('MULTIPLY', fl, 0.37), seed), scale=1.0, detail=2.0), 0.35, 0.68, 0.0, 1.0)
+    col = g.ramp(fcs[0], [(0.0, lin("#ffc27e")), (0.5, lin("#ffdcb0")), (0.85, lin("#fff2e0")), (1.0, lin("#e8eeff"))])
+    k = g.m('MULTIPLY', g.m('MULTIPLY', lit, var), g.m('MULTIPLY', g.m('SUBTRACT', 1.0, g.m('MAXIMUM', slab, mul)), g.m('MULTIPLY_ADD', fcs[2], inten, 0.35 * inten)))
+    line = None
+    if diagrid:
+        a1 = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('ADD', u, v), diagrid)), 0.03)
+        a2 = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('SUBTRACT', u, v), diagrid)), 0.03)
+        line = g.m('MAXIMUM', a1, a2); k = g.m('MULTIPLY', k, g.m('SUBTRACT', 1.0, line))
+    g.set(b.inputs["Emission Color"], g.v('ADD', g.v('SCALE', col, scale=k), (0.003, 0.0035, 0.006)))
+    b.inputs["Emission Strength"].default_value = 1.0
+    base = g.mix(slab, lin(tint), lin(tint, 0.35)); base = g.mix(mul, base, lin("#9aa0aa"))
+    met = g.mix(slab, (metal, metal, metal, 1), (0.45, 0.45, 0.45, 1))
+    rn = g.noise(g.node("ShaderNodeNewGeometry").outputs["Position"], scale=0.02, detail=3)
+    rough = g.m('ADD', g.mapr(rn, 0.3, 0.7, 0.012, 0.05), g.m('MULTIPLY', slab, 0.25))
+    if line is not None:
+        base = g.mix(line, base, lin("#b4b8c0")); rough = g.m('ADD', rough, g.m('MULTIPLY', line, 0.25))
+    g.set(b.inputs["Base Color"], base); g.set(b.inputs["Metallic"], met); g.set(b.inputs["Roughness"], rough)
+    _, cp = g.wn(g.xyz(bay, fl, g.m('ADD', seed, 5.0)))
+    tilt = g.v('SCALE', g.v('SUBTRACT', cp, (0.5, 0.5, 0.5)), scale=0.05)
+    g.set(b.inputs["Normal"], g.v('NORMALIZE', g.v('ADD', g.node("ShaderNodeNewGeometry").outputs["Normal"], tilt)))
+    return m
+
+GL = {
+    "blue":   glass_mat("g_blue",   "#7a8cc8", 0.15),
+    "violet": glass_mat("g_violet", "#8c86c4", 0.13),
+    "teal":   glass_mat("g_teal",   "#6f9cae", 0.16),
+    "silver": glass_mat("g_silver", "#a2aabd", 0.14, metal=0.8),
+    "bronze": glass_mat("g_bronze", "#ae9572", 0.18),
+    "dark":   glass_mat("g_dark",   "#5a6486", 0.12),
+    "diag":   glass_mat("g_diag",   "#8090c4", 0.14, diagrid=16.0),
+}
+GL_PICK = ["blue", "blue", "violet", "violet", "teal", "silver", "bronze", "dark", "diag"]
+
+# ------------------------------------------------------------------ sand / stone masonry (podiums, low-rise, villas, mosques)
+def stone_mat(name, col, win=0.0, shop=0.0, inten=0.8, glow=0.0):
+    m, g, b = new_mat(name)
+    uv = g.sep(g.node("ShaderNodeUVMap").outputs[0]); u, v = uv[0], uv[1]
+    seed = g.m('MULTIPLY', g.node("ShaderNodeObjectInfo").outputs["Random"], 991.0)
+    P = g.node("ShaderNodeNewGeometry").outputs["Position"]
+    nz = g.noise(P, scale=0.18, detail=5)
+    base = g.mix(g.mapr(nz, 0.3, 0.7, 0, 1), lin(col), lin(col, 0.72))
+    band = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', v, 4.2)), 0.06)
+    base = g.mix(g.m('MULTIPLY', band, 0.5), base, lin(col, 0.5))
+    emis = None
+    if win:
+        bay = g.m('FLOOR', g.m('DIVIDE', u, 4.5)); fl = g.m('FLOOR', g.m('DIVIDE', v, 4.2))
+        fu = g.m('FRACT', g.m('DIVIDE', u, 4.5)); fvv = g.m('FRACT', g.m('DIVIDE', v, 4.2))
+        opn = g.m('MULTIPLY', g.m('MULTIPLY', g.m('GREATER_THAN', fu, 0.3), g.m('LESS_THAN', fu, 0.72)),
+                  g.m('MULTIPLY', g.m('GREATER_THAN', fvv, 0.32), g.m('LESS_THAN', fvv, 0.82)))
+        opn = g.m('MULTIPLY', opn, g.m('GREATER_THAN', v, 5.0))
+        rv, rc = g.wn(g.xyz(bay, fl, seed)); rcs = g.sep(rc)
+        lit = g.m('MULTIPLY', opn, g.m('LESS_THAN', rv, win))
+        wc = g.ramp(rcs[0], [(0.0, lin("#ffb064")), (0.6, lin("#ffd4a0")), (1.0, lin("#fff0dc"))])
+        emis = g.v('SCALE', wc, scale=g.m('MULTIPLY', lit, g.m('MULTIPLY_ADD', g.m('POWER', rcs[1], 2.0), 1.4 * inten, 0.15 * inten)))
+        base = g.mix(opn, base, lin("#141820"))
+    if shop:
+        sb = g.m('MULTIPLY', g.m('LESS_THAN', v, 4.6), g.m('GREATER_THAN', g.m('FRACT', g.m('DIVIDE', u, 7.0)), 0.1))
+        rv2, _ = g.wn(g.xyz(g.m('FLOOR', g.m('DIVIDE', u, 7.0)), seed, 3.0))
+        se = g.v('SCALE', lin("#ffd6a4"), scale=g.m('MULTIPLY', sb, g.m('MULTIPLY_ADD', rv2, shop, 0.3 * shop)))
+        emis = se if emis is None else g.v('ADD', emis, se)
+        base = g.mix(sb, base, lin("#151a20"))
+    if glow:   # floodlit from below by ground fixtures: brighter near the base
+        fe = g.v('SCALE', lin("#ffc890"), scale=g.mapr(v, 0.0, 40.0, glow, glow * 0.25))
+        emis = fe if emis is None else g.v('ADD', emis, fe)
+    if emis is not None:
+        g.set(b.inputs["Emission Color"], emis); b.inputs["Emission Strength"].default_value = 1.0
+    g.set(b.inputs["Base Color"], base); g.set(b.inputs["Roughness"], g.mapr(nz, 0.3, 0.7, 0.62, 0.9))
+    return m
+
+ST = {
+    "st_sand":  stone_mat("st_sand",  "#c9b18c", win=0.16),
+    "st_white": stone_mat("st_white", "#dcd4c4", win=0.18),
+    "st_beige": stone_mat("st_beige", "#b8a184", win=0.13),
+}
+POD = [stone_mat("pod_sand", "#c8b089", win=0.10, shop=1.3), stone_mat("pod_stone", "#d6ccb8", win=0.08, shop=1.3)]
+
+def lens(a, b, n=20):
+    R = (a * a + b * b) / (2 * b); pts = []
+    for k in range(n):
+        x = a - 2 * a * k / n; pts.append((x, math.sqrt(max(R * R - x * x, 0)) - (R - b)))
+    for k in range(n):
+        x = -a + 2 * a * k / n; pts.append((x, -(math.sqrt(max(R * R - x * x, 0)) - (R - b))))
+    return pts
+
 TOWER_MATS = None
-def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.0, setbacks=(), rot=0.0, podium=True, z0=2.2, seed=0):
-    """facade/roof/LED/fin/retail/spire material slots: 0 facade, 1 roof, 2 LED, 3 fin, 4 retail, 5 spire"""
+def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.0, setbacks=(), rot=0.0, podium=True, z0=2.2, seed=0, lean=0.0, retail=None):
+    """material slots: 0 facade, 1 roof, 2 LED, 3 fin, 4 retail band, 5 spire. lean: sail-like offset of upper floors"""
     r = random.Random(seed); mb = MB()
     prof, smooth = shape
     sb = sorted(setbacks)
@@ -313,25 +417,37 @@ def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.
         for k in range(1, 4):
             t = k / 3; rings.append((zc + hc * t, sT * (1 - 0.72 * t), sT * (1 - 0.72 * t), rT, 3))
         top = H
+    elif crown == "blade":                       # sloped, knife-edge top: rings shrink in one axis only
+        hc = H - zc
+        for k in range(1, 4):
+            t = k / 3; rings.append((zc + hc * t * 1.6, sT * (1 - 0.85 * t), sT, rT, 0))
+        top = zc + hc * 1.6
     elif crown == "flat":
         rings.append((zc + 2.5, sT, sT, rT, 3)); top = zc + 2.5
     elif crown == "spire":
         rings.append((zc + 3.0, sT, sT, rT, 3)); top = zc + 3.0
+    if lean:
+        rings = [rr[:5] + (lean * (rr[0] / H) ** 2, 0.0) for rr in rings]
     loft(mb, prof, rings, smooth, cap_mi=1)
-    sTop = rings[-1][1]
-    if led:
+    if led and not lean:
         if crown == "slope": led_band(mb, prof, zc + 0.3, zc + 1.6, sT, sT, rT, 2)
         elif crown == "fins": led_band(mb, prof, H - 1.4, H, sT, sT, rT, 2); led_band(mb, prof, zc, zc + 1.0, sT, sT, rT, 2)
-        else: led_band(mb, prof, top - 1.2, top, sT, sT, rT, 2)
+        elif crown != "blade": led_band(mb, prof, top - 1.2, top, sT, sT, rT, 2)
     if crown == "spire":
-        sh = r.uniform(45, 80); cp = ellipse(2.4, 2.4, 16)
-        loft(mb, cp, [(top, 1.0, 1.0, 0, 5), (top + sh * 0.5, 0.6, 0.6, 0, 5), (top + sh, 0.12, 0.12, 0, 5)], True, cap_mi=5)
-        if led: led_band(mb, cp, top + 0.5, top + 2.0, 1.0, 1.0, 0, 2, out=0.25)
-    mats = [fac, M_ROOF, LED[led] if led else M_ROOF, M_FIN, F["retail"], M_SPIRE]
+        sh = r.uniform(45, 95); cp = ellipse(2.4, 2.4, 16); ox = lean if lean else 0.0
+        loft(mb, cp, [(top, 1.0, 1.0, 0, 5, ox, 0), (top + sh * 0.5, 0.6, 0.6, 0, 5, ox, 0), (top + sh, 0.12, 0.12, 0, 5, ox, 0)], True, cap_mi=5)
+        if led and not lean: led_band(mb, cp, top + 0.5, top + 2.0, 1.0, 1.0, 0, 2, out=0.25)
+    mats = [fac, M_ROOF, LED[led] if led else M_ROOF, M_FIN, retail or F["retail"], M_SPIRE]
     o = mb.obj(name, mats, loc=(x, y, z0))
     return o
 
+def podium_block(x, y, w, d, hp, rot, seed):
+    mb = MB(); pf = rrect(w, d, 3.0, 3)
+    loft(mb, pf, [(0.0, 1, 1, rot, 0), (hp, 1, 1, rot, 0), (hp + 1.2, 1.01, 1.01, rot, 0)], True, cap_mi=1)
+    mb.obj("pod%d" % seed, [POD[seed % 2], M_ROOF], loc=(x, y, ZT0))
+
 # ------------------------------------------------------------------ city layout
+ZT0 = 2.2
 ROAD_Y0, ROAD_DY, ROAD_X0, ROAD_DX, RW = 650.0, 150.0, -1500.0, 170.0, 16.0
 QUAY_Y, PEN_Y, PEN_X = 520.0, 330.0, 90.0
 rng = random.Random(7)
@@ -339,7 +455,7 @@ OCC = []
 def free(x, y, r):
     return all(math.hypot(x - a, y - b) > r + c + 6 for a, b, c in OCC)
 
-SHAPES = ["box", "box", "rbox", "ellipse", "tri", "oct", "hex", "rbox"]
+SHAPES = ["box", "rbox", "ellipse", "tri", "oct", "hex", "rbox", "blade", "sail", "box"]
 def make_shape(kind, w, d):
     if kind == "box": return rrect(w, d, 0.8, 2), True
     if kind == "rbox": return rrect(w, d, min(w, d) * 0.28, 5), True
@@ -347,32 +463,71 @@ def make_shape(kind, w, d):
     if kind == "tri": return rpoly(3, w * 0.62, w * 0.14, 6), True
     if kind == "oct": return rpoly(8, w * 0.55, 2.0, 2, 22.5), True
     if kind == "hex": return rpoly(6, w * 0.55, 3.0, 3, 0), True
+    if kind in ("blade", "sail"): return lens(w * 0.62, d * 0.28), True
     return rrect(w, d, 1.0, 2), True
 
 n_t = 0
 def place_tower(x, y, H, size, style=None, led=None, crown=None, kind=None, hero=False, r_=rng):
     global n_t
-    kind = kind or r_.choice(SHAPES)
-    w = size; d = size * r_.uniform(0.7, 1.0) if kind in ("box", "rbox", "ellipse") else size
+    big = H >= 110
+    kind = kind or (r_.choice(SHAPES) if big else "box")
+    w = size; d = size * r_.uniform(0.7, 1.0) if kind in ("box", "rbox", "ellipse", "blade", "sail") else size
     if not free(x, y, max(w, d) * 0.6): return None
     OCC.append((x, y, max(w, d) * 0.6))
-    fac = F[style or r_.choice(["blue", "silver", "dark", "bronze", "teal", "blue", "dark"])]
-    if crown is None: crown = r_.choice(["flat", "fins", "fins", "slope", "spire"]) if H > 220 else r_.choice(["flat", "flat", "fins"])
-    twist = math.radians(r_.uniform(8, 24)) * r_.choice([-1, 1]) if (kind in ("ellipse", "tri", "rbox") and r_.random() < 0.3 and not hero) else 0.0
-    taper = r_.uniform(0.78, 1.0) if r_.random() < 0.5 else 1.0
+    if big: fac = GL[style if style in GL else r_.choice(GL_PICK)]
+    else: fac = (ST.get(style) or F.get(style)) if style else ST[r_.choice(list(ST))]
+    if crown is None:
+        crown = r_.choice(["flat", "fins", "slope", "spire", "spire", "blade"]) if H > 200 else r_.choice(["flat", "flat", "fins", "slope"])
+        if kind in ("blade", "sail") and r_.random() < 0.6: crown = "blade"
+    twist = 0.0
+    if kind in ("ellipse", "tri", "rbox", "blade", "oct") and r_.random() < 0.35 and not hero and big:
+        twist = math.radians(r_.uniform(18, 45)) * r_.choice([-1, 1])
+    taper = r_.choice([1.0, 1.0, r_.uniform(0.6, 0.85), r_.uniform(0.85, 0.97)]) if big else 1.0
     sb = []
-    if H > 160 and r_.random() < 0.6:
-        for k in range(r_.randint(1, 3)): sb.append((H * r_.uniform(0.45, 0.85), r_.uniform(0.86, 0.94)))
-    rot = math.radians(r_.choice([0, 0, 0, r_.uniform(-40, 40)]))
+    if H > 150 and r_.random() < 0.55:
+        for k in range(r_.randint(1, 3)): sb.append((H * r_.uniform(0.4, 0.85), r_.uniform(0.8, 0.92)))
+    lean = (size * r_.uniform(0.35, 0.6) * r_.choice([-1, 1])) if kind == "sail" else 0.0
+    rot = math.radians(r_.uniform(-50, 50)) if kind in ("blade", "sail") else math.radians(r_.choice([0, 0, 0, r_.uniform(-40, 40)]))
     n_t += 1
-    return tower("t%d" % n_t, x, y, H, make_shape(kind, w, d), fac, crown, led, twist, taper, sb, rot, seed=n_t)
+    if big and not hero and r_.random() < 0.8:
+        podium_block(x, y, w * 1.7, d * 1.6 + 8, r_.uniform(10, 22), rot if kind not in ("blade", "sail") else 0.0, n_t)
+    return tower("t%d" % n_t, x, y, H, make_shape(kind, w, d), fac, crown, led if not lean else None, twist, taper, sb, rot,
+                 podium=not big, seed=n_t, lean=lean, retail=POD[n_t % 2] if not big else None)
+
+# two generic mosques in the low city along the waterfront (dome, drum, two minarets, floodlit from below)
+M_MOSQ = stone_mat("mosque", "#ddd2bc", glow=0.22)
+M_DOME = stone_mat("dome", "#e4dccb", glow=0.30)
+M_LANT = emit_mat("lantern", "#ffcf96", 3.0)
+def mosque(x, y, rot, s=1.0):
+    OCC.append((x, y, 34 * s)); mb = MB()
+    loft(mb, rrect(36 * s, 30 * s, 1.0, 2), [(0, 1, 1, rot, 0), (11 * s, 1, 1, rot, 0), (12 * s, 1.02, 1.02, rot, 0)], True, cap_mi=3)
+    oc = rpoly(8, 10 * s, 0.5, 1, 22.5)
+    loft(mb, oc, [(12 * s, 1, 1, rot, 0), (16 * s, 1, 1, rot, 0)], True)
+    rings = []
+    for k in range(9):
+        ph = (math.pi / 2) * k / 8; rings.append((16 * s + 10.5 * s * math.sin(ph), 1.05 * math.cos(ph) + 0.02, 1.05 * math.cos(ph) + 0.02, rot, 1))
+    loft(mb, ellipse(10 * s, 10 * s, 28), rings, True, cap_mi=1)
+    mb.box(-0.15, 0.15, -0.15, 0.15, 26.4 * s, 29.5 * s, 2)
+    c, sn = math.cos(rot), math.sin(rot)
+    for sx_ in (-1, 1):
+        px, py = sx_ * 20 * s, -13 * s; mx, my = px * c - py * sn, px * sn + py * c
+        mp = [(a + mx, b + my) for a, b in rpoly(8, 2.3 * s, 0.3, 1, 22.5)]
+        loft(mb, mp, [(0, 1, 1, 0, 0), (32 * s, 1, 1, 0, 0), (32 * s, 1, 1, 0, 0)], True)
+        bp = [(a + mx, b + my) for a, b in rpoly(8, 3.4 * s, 0.3, 1, 22.5)]
+        loft(mb, bp, [(32 * s, 1, 1, 0, 0), (33.2 * s, 1, 1, 0, 0)], True, cap_mi=0)
+        up = [(a + mx, b + my) for a, b in rpoly(8, 1.8 * s, 0.3, 1, 22.5)]
+        loft(mb, up, [(33.2 * s, 1, 1, 0, 0), (40 * s, 1, 1, 0, 2), (41 * s, 1, 1, 0, 0), (48 * s, 0.08, 0.08, 0, 0)], True, cap_mi=0)
+    mb.box(-18 * s, 18 * s, -16.2 * s, -15.6 * s, 0.0, 0.35, 2)          # ground floodlight fixtures (the stone glow)
+    mb.obj("mosque", [M_MOSQ, M_DOME, M_LANT, M_ROOF], loc=(x, y, ZT0))
+mosque(-300, 615, 0.0); mosque(-40, 617, 0.0, 0.85)
 
 # hero tower: the one gold crown, centre-left of the cluster
 place_tower(-95, 1095, 430, 52, "blue", "gold", "fins", "rbox", hero=True)
-specials = [(-330, 1240, 360, 46, "dark", "azure", "spire", "box"), (210, 1010, 330, 44, "silver", "cyan", "slope", "ellipse"),
-            (420, 1270, 300, 40, "bronze", "white", "fins", "oct"), (-520, 980, 255, 42, "teal", "white", "flat", "box"),
-            (80, 1330, 345, 40, "dark", "azure", "fins", "hex"), (-230, 900, 230, 40, "silver", None, "flat", "tri"),
-            (600, 1050, 240, 38, "blue", "magenta", "slope", "rbox"), (-700, 1300, 280, 44, "bronze", "white", "spire", "box")]
+specials = [(-330, 1240, 360, 46, "dark", "azure", "spire", "box"), (210, 1010, 330, 46, "violet", None, "blade", "sail"),
+            (420, 1270, 300, 40, "diag", "white", "fins", "oct"), (-520, 980, 255, 42, "teal", None, "blade", "blade"),
+            (80, 1330, 345, 36, "silver", "azure", "spire", "hex"), (-230, 900, 230, 40, "bronze", None, "flat", "tri"),
+            (600, 1050, 240, 38, "violet", "magenta", "slope", "rbox"), (-700, 1300, 280, 44, "blue", "white", "spire", "box"),
+            (330, 880, 210, 30, "teal", "cyan", "spire", "ellipse")]
 for sx_, sy_, sh_, ss_, st_, sl_, sc_, sk_ in specials: place_tower(sx_, sy_, sh_, ss_, st_, sl_, sc_, sk_)
 # cluster: one building per city block, taller toward the centre
 for j in range(0, 6):
@@ -384,32 +539,51 @@ for j in range(0, 6):
             rr = math.hypot((x + 60) / 1.3, y - 1120)
             Hh = 60 + 250 * math.exp(-rr ** 2 / (2 * 420 ** 2)) * rng.uniform(0.3, 1.0) ** 1.6
             led = rng.choice([None, None, None, "white", "azure", "cyan"]) if Hh > 200 else None
-            place_tower(x, y, Hh, rng.uniform(26, 44), led=led)
-# waterfront row (mainland) and peninsula: residential mid-rises
+            place_tower(x, y, Hh, rng.uniform(24, 42), led=led)
+# waterfront row (mainland) and peninsula: stone/sand mid-rises
 for x in np.arange(-1400, 60, 48):
     xx = x + rng.uniform(-6, 6)
-    place_tower(xx, 608 + rng.uniform(-6, 6), rng.uniform(22, 78), rng.uniform(22, 34), rng.choice(["resi", "white", "resi", "silver"]), crown="flat", kind=rng.choice(["box", "box", "rbox"]))
+    place_tower(xx, 608 + rng.uniform(-6, 6), rng.uniform(18, 66), rng.uniform(22, 34), rng.choice(["st_sand", "st_white", "resi", "st_beige", "white"]), crown="flat", kind=rng.choice(["box", "box", "rbox"]))
 for x in np.arange(150, 1500, 46):
     for y in (420.0, 495.0):
-        place_tower(x + rng.uniform(-8, 8), y + rng.uniform(-8, 8), rng.uniform(26, 92) * (1.15 if y > 450 else 0.9), rng.uniform(22, 34),
-                    rng.choice(["resi", "white", "resi", "blue"]), crown=rng.choice(["flat", "flat", "fins"]), kind=rng.choice(["box", "rbox", "box"]))
+        place_tower(x + rng.uniform(-8, 8), y + rng.uniform(-8, 8), rng.uniform(22, 80) * (1.15 if y > 450 else 0.9), rng.uniform(22, 34),
+                    rng.choice(["st_sand", "st_white", "resi", "st_beige", "white"]), crown="flat", kind=rng.choice(["box", "rbox", "box"]))
 # background city receding into haze
 for j in range(4, 20):
     for i in range(-6, 26):
         bx = ROAD_X0 + i * ROAD_DX + ROAD_DX / 2; by = ROAD_Y0 + j * ROAD_DY + ROAD_DY / 2
-        if rng.random() < 0.35: continue
-        Hh = rng.uniform(40, 120) + (rng.uniform(80, 200) if rng.random() < 0.35 else 0)
+        if rng.random() < 0.45: continue
+        Hh = rng.uniform(30, 90) + (rng.uniform(80, 220) if rng.random() < 0.3 else 0)
         if math.hypot(bx, by - 1100) < 900: Hh = min(Hh, rng.uniform(60, 160))
-        place_tower(bx + rng.uniform(-30, 30), by + rng.uniform(-30, 30), Hh, rng.uniform(26, 46),
+        place_tower(bx + rng.uniform(-30, 30), by + rng.uniform(-30, 30), Hh, rng.uniform(24, 44),
                     led=("white" if (Hh > 220 and rng.random() < 0.3) else None))
-# low fill between towers (podium blocks and 6-15 storey buildings)
+# low fill between towers: sand and stone 4-12 storey blocks
 for j in range(0, 8):
     for i in range(-2, 22):
         bx = ROAD_X0 + i * ROAD_DX + ROAD_DX / 2; by = ROAD_Y0 + j * ROAD_DY + ROAD_DY / 2
         for k in range(3):
-            place_tower(bx + rng.uniform(-55, 55), by + rng.uniform(-48, 48), rng.uniform(14, 48), rng.uniform(16, 28),
-                        rng.choice(["resi", "white", "silver", "bronze"]), crown="flat", kind="box")
+            place_tower(bx + rng.uniform(-55, 55), by + rng.uniform(-48, 48), rng.uniform(12, 40), rng.uniform(16, 28),
+                        rng.choice(["st_sand", "st_white", "st_beige", "st_sand"]), crown="flat", kind="box")
 print("towers:", n_t, flush=True)
+
+# low-rise villas (instanced): two storeys, roof terraces, parapets
+M_VILLA = [stone_mat("villa_a", "#ddd3bf", win=0.22, inten=0.7), stone_mat("villa_b", "#cbb491", win=0.2, inten=0.7)]
+def villa(seed):
+    r = random.Random(seed); mb = MB(); w, d = r.uniform(12, 18), r.uniform(10, 15)
+    loft(mb, rrect(w, d, 0.2, 1), [(0, 1, 1, 0, 0), (7.4, 1, 1, 0, 0), (8.4, 1, 1, 0, 0)], True, cap_mi=1)
+    ox = r.uniform(-2, 2)
+    loft(mb, [(a + ox, b) for a, b in rrect(w * 0.55, d * 0.6, 0.2, 1)], [(8.4, 1, 1, 0, 0), (11.8, 1, 1, 0, 0), (12.6, 1, 1, 0, 0)], True, cap_mi=1)
+    coll = bpy.data.collections.new("villa%d" % seed); mb.obj("villa%d" % seed, [M_VILLA[seed % 2], M_ROOF], coll)
+    return coll
+VILLAS = [villa(s) for s in range(6)]
+vr = random.Random(23); nv = 0
+for k in range(2600):
+    x, y = vr.uniform(-2600, 2600), vr.uniform(640, 2900)
+    if not free(x, y, 9): continue
+    if (abs(((y - ROAD_Y0 + RW / 2) % ROAD_DY)) < RW + 9) or (abs(((x - ROAD_X0 + RW / 2) % ROAD_DX)) < RW + 9): continue
+    OCC.append((x, y, 9)); nv += 1
+    inst(VILLAS[vr.randrange(len(VILLAS))], (x, y, ZT0), (0, 0, vr.choice([0, math.pi / 2, math.pi, -math.pi / 2])))
+print("villas:", nv, flush=True)
 
 # ------------------------------------------------------------------ land, quay walls, roads
 def land_mat():
@@ -490,7 +664,15 @@ heads.obj("lampheads", [M_LHEAD]); poles.obj("poles", [M_POLE])
 print("lamps:", len(LAMPS), flush=True)
 
 # ------------------------------------------------------------------ palms along the promenades
-M_TRUNK = grime(mat("trunk", "#5a4a3c", 0.9), 2.0, 0.8, 0.95, 0.7); M_FROND = mat("frond", "#36402a", 0.6)
+M_TRUNK = grime(mat("trunk", "#6a5846", 0.9), 2.0, 0.8, 0.95, 0.7); M_FROND = mat("frond", "#3e4a30", 0.6)
+M_UPL = emit_mat("uplight", "#ffd8a8", 12.0)
+def uplit(m, col, top):
+    g = G(m.node_tree); b = m.node_tree.nodes["Principled BSDF"]
+    z = g.sep(g.node("ShaderNodeNewGeometry").outputs["Position"])[2]
+    nz = g.sep(g.node("ShaderNodeNewGeometry").outputs["Normal"])[2]
+    k = g.m('MULTIPLY', g.mapr(z, 0.0, top, 1.0, 0.25), g.mapr(nz, 0.3, -0.6, 0.35, 1.0))
+    g.set(b.inputs["Emission Color"], g.v('SCALE', lin(col), scale=k)); b.inputs["Emission Strength"].default_value = 1.0
+uplit(M_TRUNK, "#4a3018", 14.0); uplit(M_FROND, "#5a4422", 16.0)
 M_FROND.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.0
 def make_palm(seed):
     r = random.Random(seed); mb = MB(); h = r.uniform(8, 12); lean = r.uniform(-0.6, 0.6)
@@ -513,16 +695,14 @@ def make_palm(seed):
         for s in range(seg):
             b0 = o + 3 * s; b1 = b0 + 3
             mb.face([b0, b1, b1 + 2, b0 + 2], 1, smooth=True); mb.face([b0 + 2, b1 + 2, b1 + 1, b0 + 1], 1, smooth=True)
-    coll = bpy.data.collections.new("palm%d" % seed); mb.obj("palm%d" % seed, [M_TRUNK, M_FROND], coll)
+    mb.box(-0.25, 0.25, -0.25, 0.25, 0.0, 0.12, 2)                       # ground uplight at the trunk
+    coll = bpy.data.collections.new("palm%d" % seed); mb.obj("palm%d" % seed, [M_TRUNK, M_FROND, M_UPL], coll)
     return coll
 PALMS = [make_palm(s) for s in range(4)]
-def inst(coll, loc, rot=(0, 0, 0), scale=1.0, parent_coll=None):
-    e = bpy.data.objects.new("i", None); e.instance_type = 'COLLECTION'; e.instance_collection = coll
-    e.location = loc; e.rotation_euler = rot; e.scale = (scale,) * 3; (parent_coll or sc.collection).objects.link(e); return e
 pr = random.Random(11)
-for x in np.arange(-1600, 70, 13): inst(pr.choice(PALMS), (x + pr.uniform(-2, 2), QUAY_Y + 9 + pr.uniform(-1, 1), ZT), (0, 0, pr.uniform(0, TAU)), pr.uniform(0.85, 1.1))
-for x in np.arange(PEN_X + 10, 1600, 13): inst(pr.choice(PALMS), (x + pr.uniform(-2, 2), PEN_Y + 9 + pr.uniform(-1, 1), ZT), (0, 0, pr.uniform(0, TAU)), pr.uniform(0.85, 1.1))
-for y in np.arange(PEN_Y + 18, QUAY_Y - 10, 14): inst(pr.choice(PALMS), (PEN_X + 9, y, ZT), (0, 0, pr.uniform(0, TAU)), pr.uniform(0.85, 1.1))
+for x in np.arange(-1600, 70, 9): inst(pr.choice(PALMS), (x + pr.uniform(-1.5, 1.5), QUAY_Y + 9 + pr.uniform(-1, 1), ZT), (0, 0, pr.uniform(0, TAU)), pr.uniform(1.25, 1.5))
+for x in np.arange(PEN_X + 10, 1600, 9): inst(pr.choice(PALMS), (x + pr.uniform(-1.5, 1.5), PEN_Y + 9 + pr.uniform(-1, 1), ZT), (0, 0, pr.uniform(0, TAU)), pr.uniform(1.25, 1.5))
+for y in np.arange(PEN_Y + 18, QUAY_Y - 10, 10): inst(pr.choice(PALMS), (PEN_X + 9, y, ZT), (0, 0, pr.uniform(0, TAU)), pr.uniform(1.2, 1.45))
 
 # ------------------------------------------------------------------ water (looping 4D noise ripples) and wakes
 def make_wake_texture(path):
@@ -784,11 +964,11 @@ def post(path, f):
     for ch, k in ((0, 1.0 + 0.00045), (2, 1.0 - 0.00045)):
         out[..., ch] = bilinear(im[..., ch], cy_ + (yy - cy_) / k, cx + (xx - cx) / k)
     lum = out @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    hi = np.clip(lum - 0.72, 0, None)[..., None] * out
-    sig = 2.5 * w / 1920; hs = hi[::2, ::2]
-    hal = np.stack([gblur(hs[..., c], sig) + 0.6 * gblur(hs[..., c], sig * 4) for c in range(3)], -1)
+    hi = np.clip(lum - 0.55, 0, None)[..., None] * out
+    sig = 2.0 * w / 1920; hs = hi[::2, ::2]
+    hal = np.stack([gblur(hs[..., c], sig) + 0.8 * gblur(hs[..., c], sig * 5) + 0.5 * gblur(hs[..., c], sig * 16) for c in range(3)], -1)
     hal = np.repeat(np.repeat(hal, 2, 0), 2, 1)[:h, :w]
-    out = out + hal * np.array([0.55, 0.42, 0.36], np.float32)
+    out = out + hal * np.array([0.95, 0.78, 0.66], np.float32)
     out *= (1.0 - 0.22 * r2 ** 1.3)[..., None]
     rs = np.random.RandomState(1000 + f)
     gr = gblur(rs.randn(h, w).astype(np.float32), 0.6) * (0.010 * (1.0 + 0.0 * lum))

@@ -16,10 +16,14 @@ the west and thin lit cloud streaks. Haze is a per-material aerial-perspective m
   cycles.
 
 ## Speed decisions
-- Emissive surfaces (windows, LED crowns, lamp heads, haze, road glow) are never sampled as lights. The ~220
-  waterfront sodium point lights plus the sky do all the lighting; city-grid lamps are fixtures only, and the
-  roads carry a faint sodium glow instead.
-- Bounces 3 / diffuse 1 / glossy 2, clamp 6, adaptive 0.05, OIDN accurate with albedo+normal, 16 spp.
+- Emissive surfaces (windows, LED crowns, lamp heads, haze, road glow) are never sampled as lights. About 130
+  promenade sodium point lights plus the sky do all the lighting; road-side and city-grid lamps are fixtures
+  only, and the roads carry a faint sodium glow instead.
+- Water ripples use 4D noise with few octaves (the bump node evaluates it 3x per hit); cloud noise is 4 octaves.
+- Bounces 2 / diffuse 1 / glossy 1, clamp 6, adaptive 0.05, OIDN accurate with albedo+normal, 16 spp.
+- GitHub runner timing: 50 s/frame at 1920x1080, 90 s/frame at 2560x1440 (16 spp). Runners vary by up to
+  ~1.6x between runs, so a slow runner can exceed 90 s.
+- Loop check (640x360, frames 1 and 300): mean difference 2.9/255, i.e. one frame of motion plus grain.
 - Post (numpy only): vignette, 0.045% lateral CA, half-res halation on practicals, per-frame seeded grain.
 
 ## What I would still improve
