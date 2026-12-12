@@ -4,3 +4,6 @@
 provider: elevenlabs
 eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
 eleven_model: eleven_v4
+
+# Founder 2026-12-13: "speed up the narration by 1.2": the channel tempo (1.0) x 1.2, pitch kept (voice-first tempo)
+tempo: 1.2

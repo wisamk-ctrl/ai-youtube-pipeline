@@ -44,7 +44,9 @@ GITEX: جَايْتِكْس
 # «جنسن» was heard as «جنسون».
 جنسن: جِنْسِن
 # "George Osborne" in Latin letters was heard as «أوسبون»; the Arabic form reads right.
-George Osborne: جورج أوزبورن
+# 2026-12-13: the Latin key above never matched (the script's braces and this file are applied in one pass over the
+# Arabic text), so the voice still said the Latin name. The Arabic key wins over the brace map.
+جورج أوزبورن: جورج أوزبورن
 # Founder 2026-12-12 (W50 listen, 5:26): the full name goes to the voice in Latin letters and came out «جانسون هوينغ»;
 # «هوانغ» alone reads right. The Arabic form, with the first name marked. The key is the Arabic name as the script
 # writes it: the braces' Latin name and this file are applied in one pass over the Arabic text, so a Latin key
@@ -71,3 +73,13 @@ George Osborne: جورج أوزبورن
 # Founder 2026-12-13 (W50 draft): the telecom company du was unclear; the voice read the script's Latin gloss «du».
 # Said "doo": the vowel-marked Arabic wins over the gloss (this file wins over the script's braces).
 دو: دُو
+# Founder 2026-12-13 (W50 review): brand names glossed in Latin are said in Latin, respelled so the voice reads them the
+# Arabic way, not as English words ("care-eem", "car-ree-four", a word "TDRA"). Arabic keys: they win over the braces.
+كريم: Kareem
+آسك كريم: Ask Kareem
+كريم بلس: Kareem Plus
+كارفور: Carfour
+تي دي آر إيه: T D R A
+غونتنر: Goontner
+زاوية: Zawiya
+اتصالات: Etisalaat

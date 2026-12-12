@@ -6,3 +6,6 @@ tag_span: 110
 tones:
 - {tag: plain, from: "A new UAE law puts data centres under official licensing.", to: "across the Middle East, Türkiye and Africa."}
 - {tag: serious, from: "What comes next is my personal view, not news.", to: "and who checks that it's actually applied."}
+
+# Founder 2026-12-13: "speed up the narration by 1.2": the English tempo (0.94) x 1.2, pitch kept (voice-first tempo)
+tempo: 1.13

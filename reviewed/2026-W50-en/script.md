@@ -10,8 +10,6 @@ So who's going to license the place where your AI actually runs?
 
 [Pause]
 
-[Visual: title Who's writing the rules?]
-In this episode: who's writing the rules for AI in our region.
 
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek, and I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
@@ -57,10 +55,10 @@ and more than half of Europe.
 
 [On-Screen Text: G42's claim: nearly half of Africa and more than half of Europe]
 
-[Visual: source dcf77b4262]
+[Visual: stock technology exhibition hall with large screens]
 And du, the UAE telecom company, launched a sub-brand dedicated to data centres.
 
-[Visual: stock technology exhibition hall with large screens]
+[Visual: source dcf77b4262]
 The announcement came at the GITEX tech show in Dubai, according to Zawya.
 
 [Visual: source 40011ce71d]
@@ -70,7 +68,7 @@ And Semafor reports that G42 has hit a milestone in building the UAE-US AI campu
 
 That's the news. Here's what it means.
 
-[Visual: stock data center]
+[Visual: stock aerial view of a large data centre campus at night]
 
 The UAE is building a lot of computing power.
 
@@ -79,7 +77,7 @@ At the same time, it's putting an official body in charge of licensing the build
 
 [Pause]
 
-[Visual: stock server room]
+[Visual: stock server racks with blinking lights behind a secure glass door]
 So the question "where does the model run?" now has a licensing authority behind it. It's not just a technical question anymore.
 
 So what does this mean for us?
@@ -124,7 +122,7 @@ What comes next is my personal view, not news.
 [Visual: stock glowing circuit board macro]
 I think licensing is a logical step.
 
-[Visual: stock network switch]
+[Visual: title Who runs sensitive systems answers for them]
 If you build a facility that runs sensitive systems, you're responsible for what happens inside it.
 
 [Pause]
@@ -137,7 +135,7 @@ The practical part is that a licence gives companies a clear question to ask, in
 
 [Pause]
 
-[Visual: stock source code]
+[Visual: stock log entries scrolling on a monitor in a server room]
 And if auditing and logs are built in from day one, this could become an advantage for the region, not a burden.
 
 [Pause]
@@ -162,12 +160,12 @@ Now, on to agents.
 [Visual: source 10ab170808]
 Meta says it has launched its AI agent in the UAE and the rest of the Gulf, and The National covered the UAE launch.
 
-[Visual: source 7811feace0]
+[Visual: title Muse: Meta's AI agent]
 It's called Muse, and it doesn't just answer questions.
 
 [Pause]
 
-[Visual: stock smartphone app]
+[Visual: stock filling in an online form in a web browser close-up]
 It opens a browser, fills in forms and chases up a refund request.
 
 [Visual: title It books, it orders, it follows through]
@@ -193,7 +191,7 @@ Also LuLu and Carrefour, among others.
 With some partners you link your account; with others, Muse works through their website itself, according to The National.
 
 [Visual: source 2e23d440f5]
-And a few days before that, Muse launched in the European Union.
+And a few days before that, according to Bloomberg, Muse launched in the European Union.
 
 [Visual: source 6be8f84bf0]
 According to Webrazzi, the Turkish tech site, it's free in the EU for most use, with optional subscriptions.
@@ -231,7 +229,7 @@ Who's going to feel this difference here?
 
 [Pause]
 
-[Visual: stock shopping mall]
+[Visual: stock retail store shelves with products, no people]
 Stores and apps, first.
 
 Because the question now is: does the customer reach you through your own app, or through another company's agent?
@@ -294,10 +292,9 @@ And who exactly will the change apply to, and from when? That's not clear yet.
 
 Those are the facts. Here's the read.
 
-[Visual: stock computer chip]
+[Visual: stock graphics card GPU board close-up]
 If your project, or the cloud you rent, runs on NVIDIA chips, any change to how they're sold outside the US reaches you.
 
-[Visual: stock GPU servers in a data centre rack]
 [Visual: title What could change?]
 What could change?
 
@@ -308,7 +305,7 @@ Possibly more scrutiny of who the end user is, and maybe changes to purchasing c
 
 So a Gulf cloud provider might end up renting NVIDIA's newest systems rather than owning them.
 
-[Visual: stock cargo port]
+[Visual: stock container ship loading at a port, aerial]
 So teams planning AI projects may find delivery timelines less predictable.
 
 And while the region writes the rules for its infrastructure, the rules for supply are being written in Washington.
@@ -325,7 +322,7 @@ We'll be watching whether NVIDIA publishes the rest of the details.
 
 [Pause 2s]
 
-[Section: Koç buys Güntner]
+[Section: Koç buys 75% of Güntner]
 
 [Visual: stock data centre cooling fans and industrial units]
 From Türkiye, a story about the layer nobody sees.
@@ -343,10 +340,11 @@ And the deal values the whole company, according to Bloomberg,
 [Visual: number $1.8 billion | Valuation of the whole company]
 at about $1.8 billion.
 
-[On-Screen Text: Koç → 75% of Güntner · Whole-company valuation: $1.8 billion (Bloomberg) · $1.83 billion (TRT World)]
 
 [Visual: stock large data centre building exterior with cooling units]
 And according to TRT World, Koç has its eye on the expansion of AI data centres.
+
+[On-Screen Text: Koç → 75% of Güntner · Whole-company valuation: $1.8 billion (Bloomberg) · $1.83 billion (TRT World)]
 
 [Visual: title Why it matters here]
 Why does this matter to us here in the region?
@@ -368,18 +366,18 @@ We'll see whether Güntner's products reach projects in the Gulf and Türkiye.
 
 [Section: An agent on your device]
 
-[Visual: stock laptop desk]
+[Visual: stock AI assistant running on a desktop computer screen animation]
 One more agent story, this time on your own device.
 
 [Visual: source f86062a39c]
 This is NVIDIA's own account, on its blog.
 
-[Visual: stock long data centre corridor with server racks, blue light]
+[Visual: stock cloud GPU server racks with blinking status lights]
 According to NVIDIA, the agent from Perplexity, the AI search engine company, runs on NVIDIA chips in the cloud.
 
 [Pause]
 
-[Visual: title A local version on your device]
+[Visual: title A local version on NVIDIA desktops]
 And there's a version that runs locally on NVIDIA desktop machines, with open models from NVIDIA.
 
 NVIDIA says that way the data stays fully private.
@@ -389,7 +387,7 @@ And according to NVIDIA, users can let the local agent hand a task to cloud mode
 
 [Pause]
 
-[Visual: title etisalat: sovereignty means control]
+[Visual: title etisalat: sovereign AI means control]
 On the other hand, etisalat said at GITEX that sovereign AI means control.
 
 [Visual: stock AI processor on a circuit board close-up]
@@ -403,7 +401,7 @@ So, what's the point here?
 
 [Pause]
 
-[Visual: stock data security]
+[Visual: stock private data vault digital animation]
 Local agents are being pitched as a way to keep control over your data.
 
 But control over data isn't the same as independence in supply.
@@ -419,7 +417,7 @@ And you: do you know what your agents run locally, what they send to the cloud, 
 One last story, from the world of models.
 
 [Visual: source b6b91bf5b0]
-Anthropic, the company behind the Claude assistant, has expanded its cybersecurity safeguards on three Claude models.
+According to Reuters, Anthropic, the company behind the Claude assistant, has expanded its cybersecurity safeguards on three Claude models.
 
 [On-Screen Text: Claude Opus 5.5 · Fable 5.2 · Mythos 5.2]
 
@@ -431,7 +429,7 @@ The goal, according to the company: to stop the models from developing ways to b
 [Visual: source 754c6dfe62]
 According to CNBC, this came after a joint statement with OpenAI.
 
-[Visual: stock cybersecurity]
+[Visual: stock cracked digital encryption key animation]
 The two companies said their models found weaknesses in some of the encryption that protects the internet.
 
 [Visual: title Not an immediate threat to people]
@@ -511,7 +509,7 @@ So anyone renting computing power might be asked to identify themselves.
 [Pause]
 
 [Visual: source 99d015937e]
-And from Abu Dhabi: Core42, part of G42, announced a new platform.
+And from Abu Dhabi, according to Zawya: Core42, part of G42, announced a new platform.
 
 [Visual: stock glowing data streams routing through a network animation]
 It's called Compass One, and it routes every request based on policy, sovereignty and cost.
@@ -525,7 +523,7 @@ It includes a catalogue of Emirati models, like Jais.
 
 According to Middle East AI News, it was built with Microsoft for governments and regulated sectors, and there's no price or launch date yet.
 
-[Visual: stock fiber optic]
+[Visual: stock network router with glowing data paths animation]
 Why does it matter? Because it turns the question "where does the model run?" into a rule inside the system itself.
 
 [Pause 2s]
@@ -541,12 +539,12 @@ First: in the UAE, where AI runs has become a licensing question, not just a tec
 [Visual: stock AI assistant chat on a smartphone screen]
 Second: agents now book and order things for us.
 
-[Visual: title Build your own agent, or live inside someone else's?]
+[Visual: title Someone else's agent, your own, or both?]
 And brands in the region face a decision: be inside someone else's agent, build their own, or both.
 
 [Pause]
 
-[Visual: stock microchip]
+[Visual: title Chip and encryption rules are written abroad]
 Third: the rules on chip sales and the rules on encryption are being written elsewhere, and their impact reaches us here.
 
 [Pause]
@@ -572,4 +570,4 @@ Subscribe to the channel and tell us what you think: would you let an AI agent o
 
 [Pause]
 
-Take care, and see you next week.
+Take care.
