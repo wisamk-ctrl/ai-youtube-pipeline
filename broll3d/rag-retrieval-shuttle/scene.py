@@ -27,7 +27,7 @@ W, H = (int(v) for v in A.res.split("x"))
 
 FPS, NF, SEC = 30, 300, 10.0
 BAY = 1.9                      # bay length along the aisle (upright centre to upright centre)
-K0, K1 = -2, 22                # bays k0..k1-1  -> y from -3.8 to 41.8
+K0, K1 = -2, 17                # bays k0..k1-1  -> y from -3.8 to 32.3
 NLEV = 16; Z0 = 0.15; DZ = 0.42  # shelf levels: z_l = Z0 + l * DZ
 XF = 0.50                      # rack front face (aisle half width)
 BIN_X = 0.82                   # bin centre distance from aisle centre when stored
@@ -460,19 +460,19 @@ mb = MB(); mb.box(-6, 6, -8, 50, -0.4, -0.19, 0); mb.obj("subfloor", [mat("joint
 HT = zl(NLEV - 1) + 0.42
 mb = MB()
 mb.box(-6, 6, -8, 50, HT + 0.9, HT + 1.0, 0)                    # roof deck
-mb.box(-6, 6, 44.0, 44.2, 0, HT + 1.0, 1)                       # end wall
+mb.box(-6, 6, 34.5, 34.7, 0, HT + 1.0, 1)                       # end wall
 mb.box(-6, 6, -8.2, -8.0, 0, HT + 1.0, 1)
 for side in (-1, 1): mb.box(side * 2.6, side * 2.7, -8, 50, 0, HT + 1.0, 1)
 mb.obj("building", [M["wall"], M["wall"]])
 
 # safety mesh frame + maintenance door at the far end of the aisle with an amber wall light (practical)
 mb = MB()
-mb.box(-0.45, 0.45, 43.9, 44.0, 0, 2.1, 0); mb.box(-0.5, 0.5, 43.85, 43.95, 2.1, 2.18, 1)
-mb.box(-0.5, -0.45, 43.85, 43.95, 0, 2.18, 1); mb.box(0.45, 0.5, 43.85, 43.95, 0, 2.18, 1)
+mb.box(-0.45, 0.45, 34.4, 34.5, 0, 2.1, 0); mb.box(-0.5, 0.5, 34.35, 34.45, 2.1, 2.18, 1)
+mb.box(-0.5, -0.45, 34.35, 34.45, 0, 2.18, 1); mb.box(0.45, 0.5, 34.35, 34.45, 0, 2.18, 1)
 mb.obj("door", [mat("doorleaf", "#3a3d44", 0.5, 0.3), M["housing"]], bevel=0.004)
-mb = MB(); mb.box(-0.12, 0.12, 43.8, 43.9, 2.35, 2.45, 0); mb.obj("walllamp", [mat("amberlamp", "#000000", 0.5, 0, "#F59E0B", 12.0)])
+mb = MB(); mb.box(-0.12, 0.12, 34.3, 34.4, 2.35, 2.45, 0); mb.obj("walllamp", [mat("amberlamp", "#000000", 0.5, 0, "#F59E0B", 12.0)])
 la = bpy.data.lights.new("amberwall", 'AREA'); la.size = 0.24; la.size_y = 0.1; la.energy = 60; la.color = lin("#F59E0B")[:3]
-lo = bpy.data.objects.new("amberwall", la); sc.collection.objects.link(lo); lo.location = (0, 43.75, 2.4); lo.rotation_euler = (math.radians(-60), 0, 0)
+lo = bpy.data.objects.new("amberwall", la); sc.collection.objects.link(lo); lo.location = (0, 34.25, 2.4); lo.rotation_euler = (math.radians(-60), 0, 0)
 
 # cyan linear LED fixtures under the front beams (housing + diffuser + a long area light that does the lighting)
 Y0, Y1 = K0 * BAY, K1 * BAY
@@ -492,12 +492,12 @@ mb.obj("striphousing", [M["housing"]], bevel=0.002); db.obj("stripdiffuser", [M[
 
 # overhead cool-white line fixtures above the aisle
 mb = MB(); hb = MB()
-for j in range(-1, 12):
+for j in range(-1, 9):
     y = j * 3.8 + 0.5
     mb.box(-0.06, 0.06, y, y + 1.5, HT + 0.395, HT + 0.4, 0); hb.box(-0.075, 0.075, y - 0.01, y + 1.51, HT + 0.4, HT + 0.46, 0)
 mb.obj("diffusers", [M["diffuser"]]); hb.obj("housings", [M["housing"]])
-l = bpy.data.lights.new("fx", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.12; l.size_y = 49.4; l.energy = 1950   # one line source
-l.color = lin("#d8f2ff")[:3]; lo = bpy.data.objects.new("fx", l); sc.collection.objects.link(lo); lo.location = (0, 20.0, HT + 0.39)
+l = bpy.data.lights.new("fx", 'AREA'); l.shape = 'RECTANGLE'; l.size = 0.12; l.size_y = 36.0; l.energy = 1450   # one line source
+l.color = lin("#d8f2ff")[:3]; l.use_shadow = False; lo = bpy.data.objects.new("fx", l); sc.collection.objects.link(lo); lo.location = (0, 14.0, HT + 0.39)
 
 # violet ambient: long soft coves high above both racks
 for xv in (0.0,):
@@ -512,7 +512,7 @@ bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#1a1040
 
 # haze: a violet mist pass mixed in the compositor (cheap; volumetrics were too slow for the 1440p budget)
 sc.view_layers[0].use_pass_mist = True
-wd.mist_settings.start = 1.5; wd.mist_settings.depth = 46.0; wd.mist_settings.falloff = 'LINEAR'
+wd.mist_settings.start = 1.5; wd.mist_settings.depth = 36.0; wd.mist_settings.falloff = 'LINEAR'
 
 # =============================================================================================== animation
 def sstep(a, b, t):
