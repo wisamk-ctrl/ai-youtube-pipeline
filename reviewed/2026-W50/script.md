@@ -24,7 +24,6 @@
 [Visual: source b0b7a92294]
 التفاصيل من غلف نيوز{Gulf News}.
 
-[Visual: source e350f29851]
 وخليج تايمز{Khaleej Times} نقلت نفس الخبر.
 
 [Pause]
@@ -116,7 +115,7 @@
 [Visual: stock glowing circuit board macro]
 أنا شايف الترخيص خطوة منطقية.
 
-[Visual: stock engineers walking through a data centre hall]
+[Visual: title أنظمة حساسة، ومسؤولية كاملة]
 اللي بيبني منشأة بتشغّل أنظمة حساسة، بيتحمّل مسؤولية اللي بيصير جوّاها.
 
 [Visual: title المسؤولية على صاحب المنشأة]
@@ -204,7 +203,7 @@
 
 هاد الخبر. هلّأ شو معناه؟
 
-[Visual: stock online shopping]
+[Visual: title ثلاثة خيارات أمام العلامات التجارية]
 
 البراندات بالمنطقة قدّامها تلات خيارات.
 
@@ -510,7 +509,7 @@
 [Visual: stock smartphone screen]
 والبراندات بالمنطقة قدّامها قرار: تكون جوّا وكيل غيرها، أو تبني وكيلها، أو الاتنين.
 
-[Visual: stock global semiconductor chip supply circuit animation]
+[Visual: title قواعد الشرائح والتشفير تُكتب في الخارج]
 تالت إشي: قواعد بيع الشرائح وقواعد التشفير عم تنكتب برّا، وأثرها بيوصل لهون.
 
 [Visual: title شو نراقب؟]
