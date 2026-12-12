@@ -21,7 +21,7 @@ ap.add_argument("--out", default="out")
 ap.add_argument("--start", type=int, default=1)
 ap.add_argument("--end", type=int, default=1)
 ap.add_argument("--res", default="1920x1080")
-ap.add_argument("--samples", type=int, default=128)
+ap.add_argument("--samples", type=int, default=48)
 ap.add_argument("--preview", action="store_true")
 ap.add_argument("--threads", type=int, default=0)
 A = ap.parse_args()
@@ -359,7 +359,7 @@ sc.view_settings.view_transform = "AgX"
 for look in ("AgX - Medium High Contrast", "Medium High Contrast"):
     try: sc.view_settings.look = look; break
     except Exception: pass
-sc.view_settings.exposure = -0.3
+sc.view_settings.exposure = -0.15
 
 
 def compositor():
