@@ -24,7 +24,7 @@ REGION = (18.0, 62.0, 12.0, 48.0)     # must match geo_textures.REGION
 WIDE = (-20.0, 110.0, -20.0, 72.0)    # must match geo_textures.WIDE
 
 # camera: above the western Black Sea, looking south-south-east over Turkiye, the Levant, the Nile and Arabia
-CAM = dict(lat=44.5, lon=29.0, alt=2.35, tlat=31.2, tlon=37.0, lens=17.0)
+CAM = dict(lat=44.5, lon=29.0, alt=2.35, tlat=34.0, tlon=36.0, lens=17.0)
 # sun below the eastern horizon: subsolar point far to the east (dawn line over Pakistan / eastern Iran)
 SUN_LAT, SUN_LON = -20.0, 140.0
 # moon: placed so its glint falls on the eastern Mediterranean
@@ -231,28 +231,13 @@ def earth_material(light_strength):
     nrm = nb.vmath('NORMALIZE', tc.outputs['Object'])
     s = nb.vmath('DOT_PRODUCT', nrm, vec_const(nb, sun_dir()))
 
-    land_b = nb.n('ShaderNodeBsdfPrincipled')
-    nb.link(alb, land_b.inputs['Base Color'])
-    land_b.inputs['Roughness'].default_value = 0.93
-    land_b.inputs['Specular IOR Level'].default_value = 0.25
-    # fine relief bump so grazing dawn light rakes the desert
-    noise = nb.n('ShaderNodeTexNoise')
-    noise.inputs['Scale'].default_value = 900.0
-    noise.inputs['Detail'].default_value = 6.0
-    nb.link(tc.outputs['Object'], noise.inputs['Vector'])
-    bump = nb.n('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.25
-    bump.inputs['Distance'].default_value = 0.002
-    nb.link(noise.outputs['Fac'], bump.inputs['Height'])
-    nb.link(bump.outputs['Normal'], land_b.inputs['Normal'])
+    land_b = nb.n('ShaderNodeBsdfDiffuse')
+    nb.link(alb, land_b.inputs['Color'])
 
-    sea = nb.n('ShaderNodeBsdfPrincipled')
-    sea.inputs['Base Color'].default_value = (0.0035, 0.0065, 0.016, 1)
-    sea.inputs['IOR'].default_value = 1.333
-    sea.inputs['Specular IOR Level'].default_value = 0.5
+    # sea: dark water + GGX glint (wind-roughened); cheaper than a full Principled
     wind = nb.n('ShaderNodeTexNoise')
     wind.inputs['Scale'].default_value = 3.0
-    wind.inputs['Detail'].default_value = 5.0
+    wind.inputs['Detail'].default_value = 3.0
     nb.link(tc.outputs['Object'], wind.inputs['Vector'])
     rough = nb.n('ShaderNodeMapRange')
     nb.link(wind.outputs['Fac'], rough.inputs['Value'])
@@ -260,7 +245,17 @@ def earth_material(light_strength):
     rough.inputs['From Max'].default_value = 0.65
     rough.inputs['To Min'].default_value = 0.18
     rough.inputs['To Max'].default_value = 0.34
-    nb.link(rough.outputs['Result'], sea.inputs['Roughness'])
+    gl = nb.n('ShaderNodeBsdfGlossy', distribution='GGX')
+    gl.inputs['Color'].default_value = (1, 1, 1, 1)
+    nb.link(rough.outputs['Result'], gl.inputs['Roughness'])
+    sd = nb.n('ShaderNodeBsdfDiffuse')
+    sd.inputs['Color'].default_value = (0.0035, 0.0065, 0.016, 1)
+    fr = nb.n('ShaderNodeFresnel')
+    fr.inputs['IOR'].default_value = 1.333
+    sea = nb.n('ShaderNodeMixShader')
+    nb.link(fr.outputs[0], sea.inputs[0])
+    nb.link(sd.outputs[0], sea.inputs[1])
+    nb.link(gl.outputs[0], sea.inputs[2])
 
     mix = nb.n('ShaderNodeMixShader')
     nb.link(landf, mix.inputs[0])
@@ -299,20 +294,17 @@ def cloud_layer(nb, tc):
     c = nb.sep(cov)[0]
     det = nb.n('ShaderNodeTexNoise')
     det.inputs['Scale'].default_value = 55.0          # ~20-50 km cells and streets
-    det.inputs['Detail'].default_value = 8.0
+    det.inputs['Detail'].default_value = 5.0
     det.inputs['Roughness'].default_value = 0.62
     det.inputs['Distortion'].default_value = 0.4
     nb.link(tc.outputs['Object'], det.inputs['Vector'])
     n = det.outputs['Fac']
     c = nb.math('MULTIPLY', c, nb.math('ADD', 0.1, nb.math('MULTIPLY', n, 1.7)))
     c = nb.math('MULTIPLY', nb.math('POWER', nb.smooth(c, 0.18, 0.70), 1.4), 0.9)
+    # billowed look without a bump node: darker cell gaps, brighter tops (tonal, no re-evaluation)
+    tone = nb.math('ADD', 0.45, nb.math('MULTIPLY', nb.smooth(n, 0.3, 0.75), 0.7))
     bs = nb.n('ShaderNodeBsdfDiffuse')
-    bs.inputs['Color'].default_value = (0.80, 0.81, 0.84, 1)
-    bump = nb.n('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.9
-    bump.inputs['Distance'].default_value = 0.004
-    nb.link(nb.math('MULTIPLY', n, c), bump.inputs['Height'])
-    nb.link(bump.outputs['Normal'], bs.inputs['Normal'])
+    nb.link(nb.mixc(1.0, (0.80, 0.81, 0.84, 1), nb.combine(tone, tone, tone), 'MULTIPLY'), bs.inputs['Color'])
     return c, bs.outputs[0]
 
 
