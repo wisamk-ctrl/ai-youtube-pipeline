@@ -1161,14 +1161,8 @@ def compositor(sc):
     N = ng.nodes
     Lk = ng.links
     rl = N.new("CompositorNodeRLayers")
-    ld = N.new("CompositorNodeLensdist")
-    ld.inputs["Distortion"].default_value = -0.012
-    ld.inputs["Dispersion"].default_value = 0.012
-    try:
-        ld.inputs["Fit"].default_value = True
-    except Exception:
-        pass
-    Lk.new(rl.outputs["Image"], ld.inputs["Image"])
+    # (lens-distortion dispersion dropped: ~10 s/frame at 1440p on the runners; DOF + 7-blade bokeh stay)
+    src = rl.outputs["Image"]
     cb = N.new("CompositorNodeColorBalance")
     # lift/gamma/gain duplicated sockets: first are colour inputs
     cols = [s for s in cb.inputs if s.type == "RGBA"]
@@ -1187,25 +1181,25 @@ def compositor(sc):
     hmul.inputs[1].default_value = 0.55
     Lk.new(rl.outputs["Mist"], hmul.inputs[0])
     Lk.new(hmul.outputs[0], hz.inputs["Factor"])
-    Lk.new(ld.outputs[0], hz.inputs[6])
+    Lk.new(src, hz.inputs[6])
     hz.inputs[7].default_value = (0.020, 0.016, 0.060, 1)   # indigo night air
     Lk.new(hz.outputs[2], cb.inputs["Image"])
-    em = N.new("CompositorNodeEllipseMask")
-    em.inputs["Size"].default_value = (1.25, 1.2)
-    bl = N.new("CompositorNodeBlur")
-    bl.inputs["Size"].default_value = (260, 260)
-    try:
-        bl.inputs["Type"].default_value = "Fast Gaussian"
-    except Exception:
-        pass
-    Lk.new(em.outputs[0], bl.inputs["Image"])
+    # analytic vignette (no blur): 1 - 0.26 * smoothstep(0.55, 1.45, |uv|)
+    ic = N.new("CompositorNodeImageCoordinates")
+    Lk.new(src, ic.inputs["Image"])
+    vl = N.new("ShaderNodeVectorMath")
+    vl.operation = "LENGTH"
+    Lk.new(ic.outputs["Normalized"], vl.inputs[0])
     mx = N.new("ShaderNodeMix")
     mx.data_type = "RGBA"
     mx.blend_type = "MULTIPLY"
     mp = N.new("ShaderNodeMapRange")
-    mp.inputs["To Min"].default_value = 0.72
-    mp.inputs["To Max"].default_value = 1.0
-    Lk.new(bl.outputs[0], mp.inputs["Value"])
+    mp.interpolation_type = "SMOOTHSTEP"
+    mp.inputs["From Min"].default_value = 0.55
+    mp.inputs["From Max"].default_value = 1.45
+    mp.inputs["To Min"].default_value = 1.0
+    mp.inputs["To Max"].default_value = 0.74
+    Lk.new(vl.outputs["Value"], mp.inputs["Value"])
     mx.inputs["Factor"].default_value = 1.0
     Lk.new(cb.outputs[0], mx.inputs[6])
     Lk.new(mp.outputs[0], mx.inputs[7])
