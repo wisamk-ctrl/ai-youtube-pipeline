@@ -18,7 +18,7 @@ import bpy
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="out"); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
-ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=12)
+ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=10)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--dry", action="store_true")
 ap.add_argument("--threads", type=int, default=0); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--no-post", action="store_true"); ap.add_argument("--frames", default="")
@@ -192,7 +192,7 @@ M_ROOF = grime(mat("roof", "#3b3b3d", 0.85), 0.05)
 M_FIN = grime(mat("fin", "#5c6068", 0.35, 0.8), 0.04, 0.25, 0.45, 0.85)
 M_SPIRE = mat("spire", "#a4a9b0", 0.25, 1.0)
 LED = {k: emit_mat("led_" + k, c, s) for k, (c, s) in dict(
-    cyan=("#22D3EE", 5.0), azure=("#3B82F6", 6.0), white=("#fff1de", 4.0), magenta=("#D946EF", 4.0), gold=("#D9B13B", 9.0)).items()}
+    cyan=("#22D3EE", 2.6), azure=("#3B82F6", 3.2), white=("#fff1de", 2.2), magenta=("#D946EF", 2.4), gold=("#D9B13B", 3.4)).items()}
 
 # ------------------------------------------------------------------ mesh builder (with UVs)
 class MB:
@@ -589,7 +589,7 @@ mb.obj("water", [M_WATER])
 M_GEL = grime(mat("gelcoat", "#e4e3de", 0.22, 0.0, coat=0.6), 0.6, 0.18, 0.3, 0.92)
 M_HULLDK = mat("hulldark", "#1c2430", 0.3, 0.0, coat=0.5)
 M_BGLASS = mat("boatglass", "#0b0f14", 0.05, 0.3)
-M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 3.5)
+M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 1.1)
 M_NAVW = emit_mat("navwhite", "#fff3e2", 30.0)
 M_WOOD = grime(mat("wood", "#5b3b22", 0.55, 0.0, coat=0.3), 1.5, 0.45, 0.65, 0.8)
 M_CANOPY = mat("canopy", "#d8d2c4", 0.7)
@@ -749,9 +749,11 @@ tc = co.constraints.new('TRACK_TO'); tc.target = tgt; tc.track_axis = 'TRACK_NEG
 # ------------------------------------------------------------------ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+try: cy.denoising_prefilter = 'FAST'
+except Exception: pass
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 0; cy.volume_bounces = 0
 cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.blur_glossy = 1.0; cy.seed = A.seed
 try: cy.use_light_tree = True
