@@ -139,9 +139,9 @@ uvn = N.new("ShaderNodeUVMap"); uvn.uv_map = "UVMap"
 tb = img_node(N, "borders.png"); td = img_node(N, "detail.png"); th = img_node(N, "height.png")
 for t in (tb, td, th): L.new(uvn.outputs[0], t.inputs[0])
 tco = N.new("ShaderNodeTexCoord")
-nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 8
+nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 3
 nz.inputs["Roughness"].default_value = 0.6; L.new(tco.outputs["Object"], nz.inputs["Vector"])
-gr = N.new("ShaderNodeTexNoise"); gr.inputs["Scale"].default_value = 1400; gr.inputs["Detail"].default_value = 2
+gr = N.new("ShaderNodeTexNoise"); gr.inputs["Scale"].default_value = 1400; gr.inputs["Detail"].default_value = 0
 L.new(tco.outputs["Object"], gr.inputs["Vector"])
 vo = N.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 260; vo.feature = "F1"
 L.new(tco.outputs["Object"], vo.inputs["Vector"])
@@ -200,7 +200,7 @@ P.inputs["Anisotropic"].default_value = 0.4
 # --- table: dark honed slate with faint wear
 mtab, N, L, P = new_mat("slate")
 tco = N.new("ShaderNodeTexCoord")
-sn = N.new("ShaderNodeTexNoise"); sn.inputs["Scale"].default_value = 5; sn.inputs["Detail"].default_value = 10
+sn = N.new("ShaderNodeTexNoise"); sn.inputs["Scale"].default_value = 5; sn.inputs["Detail"].default_value = 4
 L.new(tco.outputs["Object"], sn.inputs["Vector"])
 L.new(mix_rgb(N, L, sn.outputs["Fac"], lin("#0A0A0E"), lin("#16151C")), P.inputs["Base Color"])
 sr = N.new("ShaderNodeMapRange"); sr.inputs["To Min"].default_value = 0.35; sr.inputs["To Max"].default_value = 0.7
@@ -403,8 +403,14 @@ except Exception as e:
     print("compositor skipped:", e)
 
 os.makedirs(A.out, exist_ok=True)
+_T0 = [time.time(), ""]
+def _stats(_s):                                  # print render phases with elapsed time (speed profiling)
+    ph = str(_s).split("|")[-1].strip().split(" ")[0] if _s else ""
+    if ph != _T0[1]:
+        print("  phase %-14s at %.1f s" % (ph, time.time() - _T0[0]), flush=True); _T0[1] = ph
+bpy.app.handlers.render_stats.append(_stats)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True)
+    t0 = _T0[0] = time.time(); bpy.ops.render.render(write_still=True)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, time.time() - t0, W, H, A.samples), flush=True)
