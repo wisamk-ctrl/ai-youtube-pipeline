@@ -1,0 +1,15 @@
+{
+  "slug": "sovereign-data-vault",
+  "key": "concrete vault blast door opens onto caged server racks",
+  "says": "Data that stays in the country is physically guarded: layers of concrete, blast doors, mantraps and locked cages stand between the outside world and the servers, and you only get through one controlled layer at a time.",
+  "topics": ["data sovereignty", "data residency", "sovereign AI", "in-country data centres", "national AI infrastructure", "data localisation law", "security and access control", "Gulf sovereign cloud", "critical infrastructure"],
+  "avoid": "Lines about hacking, breaches or theft (nothing is attacked here), lines about cloud being borderless, specific companies, countries' flags or named facilities.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": null,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": ["#22D3EE", "#3B82F6", "#F59E0B", "#D9B13B", "warm white 2700-2900K", "amber bulkheads ~1900K", "violet ambient #6A4BDC / haze #0B0A2A"]
+}
