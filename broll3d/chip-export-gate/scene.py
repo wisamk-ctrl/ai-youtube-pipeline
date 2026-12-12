@@ -325,8 +325,7 @@ def build_materials():
     m, b = new_mat("case_shell")
     co = b.coord("Object")
     geo = b.node("ShaderNodeNewGeometry")
-    peb = b.node("ShaderNodeTexVoronoi", Scale=700.0)
-    b.set(peb, "Vector", co)
+    peb = b.noise(650.0, 1, 0.5, co)  # pebble grain (noise: far cheaper than voronoi on the runners)
     sep = b.node("ShaderNodeSeparateXYZ", Vector=co)
     scv = b.node("ShaderNodeCombineXYZ", X=b.math("MULTIPLY", sep.outputs[0], 1.5), Y=b.math("MULTIPLY", sep.outputs[1], 1.5),
                  Z=b.math("MULTIPLY", sep.outputs[2], 60.0))
@@ -340,22 +339,21 @@ def build_materials():
     r = b.math("ADD", 0.30, b.math("ADD", b.math("MULTIPLY", edge, 0.25), b.math("MULTIPLY", scuff, 0.3)))
     r = b.math("ADD", r, b.math("MULTIPLY", big.outputs[0], 0.08))
     b.bsdf(**{"Base Color": c, "Roughness": r, "Specular IOR Level": 0.55,
-              "Normal": b.bump(peb.outputs["Distance"], 0.18, 0.0006)})
+              "Normal": b.bump(peb.outputs[0], 0.15, 0.0006)})
     M["shell"] = m
 
     # galvanised roller tubes: spangle roughness, grime and bearing grease toward the ends
     m, b = new_mat("galvanised")
     co = b.coord("Object")
     sep = b.node("ShaderNodeSeparateXYZ", Vector=co)
-    spg = b.node("ShaderNodeTexVoronoi", Scale=45.0)
-    b.set(spg, "Vector", co)
+    spg = b.noise(30.0, 1, 0.5, co)  # zinc spangle variation
     endm = b.math("MULTIPLY", b.math("SUBTRACT", b.math("ABSOLUTE", sep.outputs[1]), 0.20), 9.0, clamp=True)
     gn = b.noise(18.0, 2, 0.6, co)
     grime = b.math("MULTIPLY", endm, b.math("ADD", 0.5, gn.outputs[0]), clamp=True)
     mid = b.math("MULTIPLY", b.math("SUBTRACT", gn.outputs[0], 0.55), 3.0, clamp=True)  # belt-polish streaks
-    c = b.mix(b.math("MULTIPLY", spg.outputs["Distance"], 0.6), (0.62, 0.63, 0.64, 1), (0.48, 0.49, 0.50, 1))
+    c = b.mix(b.math("MULTIPLY", spg.outputs[0], 0.6), (0.62, 0.63, 0.64, 1), (0.48, 0.49, 0.50, 1))
     c = b.mix(grime, c, (0.05, 0.045, 0.04, 1))
-    r = b.math("ADD", 0.2, b.math("MULTIPLY", spg.outputs["Distance"], 0.35))
+    r = b.math("ADD", 0.12, b.math("MULTIPLY", spg.outputs[0], 0.35))
     r = b.math("SUBTRACT", r, b.math("MULTIPLY", mid, 0.1))
     r = b.math("ADD", r, b.math("MULTIPLY", grime, 0.5))
     met = b.math("SUBTRACT", 1.0, b.math("MULTIPLY", grime, 0.85))
