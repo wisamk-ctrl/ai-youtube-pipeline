@@ -392,7 +392,7 @@ def channel_mat(length):
         tot = pk if tot is None else mth(N, L, 'MAXIMUM', tot, pk)
     # across the lens: brighter centre line, soft edges
     ac = maprange(N, L, mth(N, L, 'ABSOLUTE', mth(N, L, 'SUBTRACT', gy, 0.5)), 0.15, 0.5, 1.0, 0.35)
-    base = 0.06
+    base = 0.025
     inten = mth(N, L, 'MULTIPLY', mth(N, L, 'ADD', base, mth(N, L, 'MULTIPLY', tot, 7.0)), ac)
     col = mixc(N, L, mth(N, L, 'MINIMUM', tot, 1.0), lin("#3b82f6"), lin("#22d3ee"))
     L.new(col, b.inputs["Emission Color"]); L.new(inten, b.inputs["Emission Strength"])
@@ -771,10 +771,11 @@ def light(name, kind, loc, energy, col, size=1.0, size_y=None, rot=(0, 0, 0), gl
 WARM = (1.0, 0.76, 0.52)
 for i, (sx, sy) in enumerate(SPOTS):
     o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 2600.0 if i else 2000.0, WARM)
-    ld.spot_size = math.radians(44); ld.spot_blend = 0.38; ld.shadow_soft_size = 0.05
+    ld.spot_size = math.radians(46); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.05
 # wall-washers: scalloped warm pools on the travertine above the back office and on the fluted staff wall
-for i, wx in enumerate((-6.0, -3.5, -1.0, 1.5, 4.0, 6.5)):
-    o, ld = light("wash_back_%d" % i, 'SPOT', (wx, Y1 - 0.55, RZ - 0.1), 700.0, WARM, rot=(math.radians(24), 0, 0))
+for i, (wx, pw) in enumerate(((-6.0, 640.0), (-3.5, 760.0), (-1.0, 560.0), (1.5, 720.0), (4.0, 820.0), (6.5, 600.0))):
+    o, ld = light("wash_back_%d" % i, 'SPOT', (wx, Y1 - 0.55, RZ - 0.1), pw, WARM,
+                  rot=(math.radians(24 + 3 * (hash01(i, 3) - 0.5)), math.radians(4 * (hash01(i, 5) - 0.5)), 0))
     ld.spot_size = math.radians(70); ld.spot_blend = 0.45; ld.shadow_soft_size = 0.04
 for i, wy in enumerate((1.5, 5.0, 8.5, 12.0)):
     o, ld = light("wash_staff_%d" % i, 'SPOT', (X0 + 0.55, wy, RZ - 0.1), 450.0, WARM, rot=(0, math.radians(22), 0))
@@ -783,7 +784,7 @@ for i, wy in enumerate((1.5, 5.0, 8.5, 12.0)):
 scr_w = SCREEN.matrix_world if False else None
 kM = Matrix.Translation(K) @ Euler((0, 0, K_ROT)).to_matrix().to_4x4()
 sp_loc = kM @ head_pt((0, -0.10, 0.02))
-o, ld = light("screen_spill", 'AREA', tuple(sp_loc), 14.0, lin("#3d8bf0"), SW_M, SH_M, rot=(math.pi / 2 + TILT, 0, K_ROT), glossy=False)
+o, ld = light("screen_spill", 'AREA', tuple(sp_loc), 32.0, lin("#3d8bf0"), SW_M, SH_M, rot=(math.pi / 2 + TILT, 0, K_ROT), glossy=False)
 # back office: warm ceiling panel + the rack's own cool glow
 light("office_fill", 'AREA', (-1.5, 18.4, PART_Z - 0.03), 160.0, (1.0, 0.82, 0.62), 1.8, 1.6)
 light("rack_glow", 'AREA', (RACK.x, RACK.y - 0.75, 1.0), 10.0, lin("#2fb6e0"), 0.5, 1.8, rot=(math.pi / 2, 0, 0), glossy=False)
