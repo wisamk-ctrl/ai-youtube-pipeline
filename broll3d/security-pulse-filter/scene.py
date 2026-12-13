@@ -196,7 +196,7 @@ M_LEDW = mat("ledw", "#000000", 0.4, 0, "#9fe8ff", 20)
 
 def anodised(name, col):
     """dark anodised aluminium: brushed along local Y (stretched noise bump), slight mottling"""
-    m = mat(name, col, 0.3, 1.0); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]; oc = nb.coord("Object")
+    m = mat(name, col, 0.3, 0.55); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]; oc = nb.coord("Object")
     st = nb.v('MULTIPLY', oc, (3000.0, 30.0, 3000.0))
     br = nb.noise(st, 1.0, 3.0, 0.6)
     bp = nb.N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12; bp.inputs["Distance"].default_value = 0.0001
@@ -205,8 +205,8 @@ def anodised(name, col):
     nb.L.new(nb.rng(mo, 0.3, 0.7, 0.34, 0.5), b.inputs["Roughness"])
     nb.L.new(nb.mix(nb.rng(mo, 0.4, 0.7, 0, 1), lin(col), [c * 1.25 for c in lin(col)[:3]] + [1]), b.inputs["Base Color"])
     return m
-M_FILTER = anodised("filterbody", "#5a5e66")
-M_FILTER2 = anodised("filterlid", "#3a3d44")
+M_FILTER = anodised("filterbody", "#5e5d60")
+M_FILTER2 = anodised("filterlid", "#403f43")
 
 # pulse cord: dark smoke jacket; the light core shows as a centre-weighted glow
 def pulse_material():
@@ -489,7 +489,7 @@ ring.tube([ra - FA * 0.0003, ra + FA * 0.0006], lambda f, u: 0.0020, 20, 0)
 ring.obj("ambering", [M_RING], smooth_=True)
 
 # ------------------------------------------------------------------ cage: welded mesh between camera and rack, frame tube
-M_MESH = worn(mat("cagemesh", "#151619", 0.55, 0.3), 120.0, 0.4, 0.7, dust=0.3)
+M_MESH = worn(mat("cagemesh", "#2e2f33", 0.5, 0.5), 120.0, 0.4, 0.7, dust=0.3)
 cage = MB(); YC = -0.226
 for i in range(-8, 14):
     x = i * 0.05 + 0.012
