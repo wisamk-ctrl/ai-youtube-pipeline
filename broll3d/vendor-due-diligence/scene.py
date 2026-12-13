@@ -936,6 +936,7 @@ def lens_glass_mat():
     m, nt, out = new_mat('lens_glass')
     b = principled(nt, **{'Base Color': (0.95, 0.97, 0.96, 1), 'Roughness': 0.02, 'Transmission Weight': 1.0,
                           'IOR': 1.5, 'Coat Weight': 0.0})
+    b.inputs['Thin Wall'].default_value = True
     link(nt, b.outputs[0], out.inputs[0])
     return m
 
@@ -1148,10 +1149,7 @@ def build_glasses(M, parent, loc, rz):
         bm = bmesh.new()
         lv = [bm.verts.new((cx + sx * x * 0.96, 0.0, y * 0.95)) for (x, y) in rim]
         bm.faces.new(lv)
-        lo = obj_from_bm('lens', bm, M['lens'], g, smooth=True)
-        s = lo.modifiers.new('solid', 'SOLIDIFY')
-        s.thickness = 0.0016
-        s.offset = 0
+        obj_from_bm('lens', bm, M['lens'], g, smooth=True)    # thin-wall glass: one surface, one bounce
         # hinge block
         box('hinge', (0.004, 0.007, 0.006), (sx * 0.060, 0.003, 0.010), M['tortoise'], g, 0.0012, seg=2)
     curve_obj('bridge', [(-0.0095, 0.0, 0.006), (0.0, -0.002, 0.010), (0.0095, 0.0, 0.006)], 0.0019,
@@ -1425,6 +1423,16 @@ def build_lights(M):
     o.rotation_euler = (math.radians(-90), 0, 0)
     o.rotation_euler = (math.radians(90), 0, math.radians(180))
 
+    # soft warm fill from behind camera-left (a lamp in the room): gives the buyer's back and the cup fronts form
+    F = bpy.data.lights.new('back_fill', 'AREA')
+    F.shape = 'DISK'
+    F.size = 0.6
+    F.energy = 28.0
+    F.color = kelvin(2700)
+    fo = link_obj(bpy.data.objects.new('back_fill', F))
+    fo.location = (-0.45, -1.95, 1.65)
+    fo.rotation_euler = (Vector((0.0, 0.3, 0.95)) - Vector(fo.location)).to_track_quat('-Z', 'Y').to_euler()
+
 
 def build_world():
     w = bpy.data.worlds.new('night')
@@ -1616,7 +1624,7 @@ def setup_render(res, samples, preview):
     c.max_bounces = 3
     c.diffuse_bounces = 1
     c.glossy_bounces = 1
-    c.transmission_bounces = 2
+    c.transmission_bounces = 1
     c.transparent_max_bounces = 4
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
