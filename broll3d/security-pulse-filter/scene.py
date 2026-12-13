@@ -178,10 +178,10 @@ def catmull(pts, step=0.0025):
     return out
 
 # ------------------------------------------------------------------ materials
-M_POWDER = worn(mat("powder", "#121317", 0.45, 0.0), 260.0, 0.32, 0.62, bump=0.25, dust=0.45, smudge=0.6)
+M_POWDER = worn(mat("powder", "#2a2b30", 0.45, 0.0), 260.0, 0.32, 0.62, bump=0.25, dust=0.45, smudge=0.6)
 M_RAIL = worn(mat("zinc", "#8e9196", 0.32, 1.0), 180.0, 0.22, 0.48, dust=0.3, smudge=0.4)
-M_PLAST = worn(mat("plastic", "#0d0d10", 0.38, 0.0), 400.0, 0.3, 0.5, dust=0.35)
-M_PLAST2 = worn(mat("plastic2", "#1c1d22", 0.42, 0.0), 400.0, 0.32, 0.55, dust=0.3)
+M_PLAST = worn(mat("plastic", "#202125", 0.38, 0.0), 400.0, 0.3, 0.5, dust=0.35)
+M_PLAST2 = worn(mat("plastic2", "#2a2b30", 0.42, 0.0), 400.0, 0.32, 0.55, dust=0.3)
 M_HOLE = mat("hole", "#030304", 0.8)
 M_CAP = worn(mat("dustcap", "#0a0a0c", 0.5), 500.0, 0.4, 0.65, dust=0.6)
 M_CONN = worn(mat("lcbody", "#24262c", 0.35), 600.0, 0.28, 0.45)
@@ -190,7 +190,7 @@ M_FERR = mat("ferrule", "#c9c6bd", 0.25, 0.0)
 M_STEEL = worn(mat("steel", "#b8bcc4", 0.25, 1.0), 900.0, 0.18, 0.38)
 M_SFP = worn(mat("sfp", "#9a9ea6", 0.3, 1.0), 400.0, 0.22, 0.42)
 JACKETS = [worn(mat("jacket%d" % i, c, r), 220.0, r - 0.08, r + 0.1, dust=0.35)
-           for i, (c, r) in enumerate([("#0a0a0c", 0.5), ("#141519", 0.46), ("#0e1220", 0.44), ("#18181a", 0.52), ("#101114", 0.48)])]
+           for i, (c, r) in enumerate([("#1b1b1e", 0.5), ("#242529", 0.46), ("#161b2c", 0.44), ("#2a2a2d", 0.52), ("#1e1f23", 0.48)])]
 M_LEDC = mat("ledc", "#000000", 0.4, 0, "#22D3EE", 60); M_LEDB = mat("ledb", "#000000", 0.4, 0, "#3B82F6", 60)
 M_LEDW = mat("ledw", "#000000", 0.4, 0, "#9fe8ff", 20)
 
@@ -205,8 +205,8 @@ def anodised(name, col):
     nb.L.new(nb.rng(mo, 0.3, 0.7, 0.24, 0.4), b.inputs["Roughness"])
     nb.L.new(nb.mix(nb.rng(mo, 0.4, 0.7, 0, 1), lin(col), [c * 1.25 for c in lin(col)[:3]] + [1]), b.inputs["Base Color"])
     return m
-M_FILTER = anodised("filterbody", "#2b2d33")
-M_FILTER2 = anodised("filterlid", "#1d1f24")
+M_FILTER = anodised("filterbody", "#5a5e66")
+M_FILTER2 = anodised("filterlid", "#3a3d44")
 
 # pulse cord: dark smoke jacket; the light core shows as a centre-weighted glow
 def pulse_material():
@@ -238,7 +238,7 @@ def pulse_material():
     col = nb.v('ADD', nb.v('SCALE', cc, scale=Ic), nb.v('SCALE', lin("#F59E0B")[:3], scale=Ia))
     lw = nb.N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
     core = nb.m('ADD', nb.m('POWER', nb.m('SUBTRACT', 1.0, lw.outputs["Facing"]), 2.0), 0.12)
-    nb.L.new(col, b.inputs["Emission Color"]); nb.put(nb.m('MULTIPLY', core, 70.0), b.inputs["Emission Strength"])
+    nb.L.new(col, b.inputs["Emission Color"]); nb.put(nb.m('MULTIPLY', core, 55.0), b.inputs["Emission Strength"])
     nb.L.new(nb.rng(nb.noise(nb.coord("Object"), 200.0), 0.3, 0.7, 0.32, 0.5), b.inputs["Roughness"])
     return m
 M_PULSE = pulse_material()
@@ -389,9 +389,9 @@ def route_down(x, zc, zm, k, out_x):
     return pts
 
 # filter module placement
-FA = Vector((-0.10, 0.78, 0.62)).normalized()                    # cord direction through the filter (rising back)
-FC = Vector((0.0365, -0.106, -0.017))                              # filter centre
-FW = (Vector((1, 0, 0)) - FA * FA.x).normalized(); FT = FW.cross(FA)   # width axis, thickness axis
+FA = Vector((0.80, 0.42, 0.43)).normalized()                    # cord direction through the filter (rising back)
+FC = Vector((0.020, -0.110, -0.024))                              # filter centre
+FW = FA.cross(Vector((0, -0.45, 1.0)).normalized()).normalized(); FT = FW.cross(FA)   # width axis, thickness axis
 FLEN, FWID, FTH = 0.046, 0.036, 0.015
 FILTER_PORTS = [12, 13, 14, 15]
 AMBER_CH = 1
@@ -404,10 +404,10 @@ for k, (x, zc) in enumerate(ports0):
     if idx in FILTER_PORTS:
         ch = FILTER_PORTS.index(idx); off = (ch - 1.5) * 0.0074
         E = FC - FA * (FLEN / 2) + FW * off; X = FC + FA * (FLEN / 2) + FW * off
-        far = Vector((0.03 + off * 2.2 + ch * 0.01, -0.205, -0.26))
-        pts = [far, E - FA * 0.075 + FW * off * 0.6 + jitter(0.002), E - FA * 0.022, E - FA * 0.010, E, X, X + FA * 0.011,
+        far = E - FA * 0.30 + FW * off * 2.5 + Vector((0, -0.01, -0.035))
+        pts = [far, E - FA * 0.16 + FW * off * 1.4 + Vector((0, 0, -0.012)) + jitter(0.002), E - FA * 0.07 + FW * off * 0.4 + Vector((0, 0, -0.003)), E - FA * 0.022, E - FA * 0.010, E, X, X + FA * 0.011,
                Vector(((X.x + x) / 2, -0.061, zc - 0.007)), Vector((x, -0.049, zc - 0.0007)), Vector((x, -0.040, zc))]
-        spec = dict(pS=0.30 + ch * 0.04, pn=[11, 9, 10, 8][ch], poff=ch * 0.071, ptail=0.03, pbr=1.0, ptype=ch % 2)
+        spec = dict(pS=0.30 + ch * 0.04, pn=[11, 9, 10, 8][ch], poff=ch * 0.071, ptail=0.02, pbr=1.0, ptype=ch % 2)
         if ch == AMBER_CH: spec.update(amber=1.0, va=0.16, pbr=0.75)
         c = cord(pts, 0.002, spec); filter_entries.append((ch, E, c))
     else:
@@ -430,7 +430,7 @@ extra = 0
 for (x, zc), zm in [(ports0[2], -U / 2), (ports1[5], 2.5 * U), (ports0[8], -U / 2), (ports1[11], 2.5 * U), (ports2[6], 2.5 * U)]:
     pts = route_down(x, zc, zm, 0, 0.34); pts.reverse()          # u runs from the channel end toward the port
     S = R.uniform(0.32, 0.42)
-    cord(pts, 0.0025, dict(pS=S, pn=R.choice([6, 7, 8]), poff=R.uniform(0, S), ptail=0.018, pbr=R.uniform(0.45, 0.8), ptype=extra % 2))
+    cord(pts, 0.0025, dict(pS=S, pn=R.choice([6, 7, 8]), poff=R.uniform(0, S), ptail=0.012, pbr=R.uniform(0.45, 0.8), ptype=extra % 2))
     extra += 1
 
 AMBER_UF = None
@@ -442,7 +442,7 @@ for ci, (c, spec) in enumerate(pulse_cords):
     for ch, E, cc in filter_entries:
         if cc is c:
             j = min(range(len(c)), key=lambda i: (c[i] - E).length); uf = us[j]
-            o["uf"] = uf + 0.008                      # the light runs ~8 mm into the strain-relief before it dies
+            o["uf"] = uf - 0.0105                     # stops dead at the tip of the input strain-relief boot
             if spec.get("amber"):
                 o["ua0"] = o["uf"] - spec["va"] * 5.0 * 0.62     # stops at 62% of its 5 s cycle
                 AMBER_UF = (E, c[min(j + 3, len(c) - 1)])
@@ -474,7 +474,7 @@ for i in range(7):
 for ch in range(4):
     off = (ch - 1.5) * 0.0074
     for sy in (-1, 1):
-        a = FC + FW * off + FA * (sy * hl); b = a + FA * (sy * 0.016)
+        a = FC + FW * off + FA * (sy * hl); b = a + FA * (sy * (0.010 if sy < 0 else 0.016))
         bb = MB(); bb.tube(catmull([a, b], 0.0006), lambda f, u: (0.0031 - 0.0014 * f) * (1.0 + 0.08 * math.sin(u * 2600.0) * (f > 0.12)), 14, 0)
         bb.obj("fboot%d%d" % (ch, sy > 0), [M_BOOT], smooth_=True)
 fo = fm.obj("filter", [M_FILTER, M_FILTER2], bevel=0.0006); fo.modifiers["bv"].segments = 3
@@ -484,8 +484,8 @@ fd = fmd.obj("filterlid", [M_FILTER2, M_HOLE], bevel=0.0004)
 M_RING = mat("ambering", "#000000", 0.4, 0, "#F59E0B", 0.0)
 ring = MB()
 offA = (AMBER_CH - 1.5) * 0.0074
-ra = FC + FW * offA - FA * (hl + 0.0002)
-ring.tube([ra - FA * 0.00025, ra + FA * 0.0004], lambda f, u: 0.0036, 20, 0)
+ra = FC + FW * offA - FA * (hl + 0.0102)
+ring.tube([ra - FA * 0.0003, ra + FA * 0.0006], lambda f, u: 0.0020, 20, 0)
 ring.obj("ambering", [M_RING], smooth_=True)
 
 # ------------------------------------------------------------------ cage: welded mesh between camera and rack, frame tube
@@ -530,7 +530,7 @@ add_light("key", 'SPOT', (-0.30, -0.42, 0.42), 55.0, warm, 0.006, aim=(0.02, -0.
 add_light("rim", 'AREA', (0.06, -0.03, 0.34), 7.0, [0.55, 0.75, 1.0], (0.35, 0.06), aim=(0.03, -0.06, 0.0))
 add_light("violet", 'AREA', (-0.55, 0.10, 0.25), 4.0, lin("#6A4BDC"), (0.5, 0.5), aim=(0.0, -0.05, 0.0))
 add_light("bounce", 'AREA', (0.30, -0.25, -0.25), 1.5, lin("#3B82F6"), (0.3, 0.3), aim=(0.02, -0.08, -0.03))
-amb = add_light("amberglow", 'POINT', tuple(ra - FA * 0.006 + FT * 0.004), 0.0, lin("#F59E0B"), 0.0015)
+amb = add_light("amberglow", 'POINT', tuple(ra - FA * 0.004 + FT * 0.003), 0.0, lin("#F59E0B"), 0.0015)
 
 # ------------------------------------------------------------------ world: deep violet, faint
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
@@ -540,7 +540,7 @@ bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0B0A2A
 cam = bpy.data.cameras.new("cam"); cam.lens = 50; cam.sensor_width = 36
 cam.dof.use_dof = True; cam.dof.aperture_fstop = 3.2; cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = math.radians(12)
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
-TG0 = Vector((0.028, -0.066, -0.013))
+TG0 = Vector((0.010, -0.075, -0.016))
 DIR = Vector((0.60, -0.74, 0.32)).normalized()
 P_FOCUS_PANEL = Vector((0.032, -0.024, 0.0222))
 P_FOCUS_FILTER = FC - FA * (FLEN * 0.30) + FT * ht
@@ -614,7 +614,7 @@ if A.norender:
     from bpy_extras.object_utils import world_to_camera_view
     for f in (1, 75, 100, 150, 225, 290, 300, 301):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
-        pts = dict(filter=FC, entry=ra, panelport=P_FOCUS_PANEL, port_left=Vector((-0.19, -0.03, 0.022)),
+        pts = dict(filter=FC, entry=ra, in7=ra - FA * 0.06, in16=ra - FA * 0.15, panelport=P_FOCUS_PANEL, port_left=Vector((-0.19, -0.03, 0.022)),
                    port_right=Vector((0.2, -0.03, 0.022)), mgr=Vector((0.03, -0.06, -0.022)), p2=Vector((0.03, -0.03, 0.155)))
         s = "  ".join("%s=(%.2f,%.2f)" % (k, *world_to_camera_view(sc, co, v)[:2]) for k, v in pts.items())
         print("f%d cam=%s fd=%.3f amber=%.2f  %s" % (f, tuple(round(c, 3) for c in co.location), cam.dof.focus_distance, amb.data.energy, s))
