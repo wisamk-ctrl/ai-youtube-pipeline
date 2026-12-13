@@ -705,7 +705,7 @@ def build_scene(preview):
     M["cabinet"] = mat_simple("cabinet", (0.09, 0.09, 0.095), 0.5)
     M["bg_azure"] = mat_emit("bg_led_azure", AZURE, 30.0, diffuse=(0.1, 0.1, 0.1))
     M["bg_cyan"] = mat_emit("bg_led_cyan", CYAN, 25.0, diffuse=(0.1, 0.1, 0.1))
-    M["bg_screen"] = mat_emit("bg_screen", mixc(AZURE, (0.6, 0.7, 1.0), 0.4), 0.6, diffuse=(0.02, 0.02, 0.02))
+    M["bg_screen"] = mat_emit("bg_screen", mixc(AZURE, (0.6, 0.7, 1.0), 0.25), 0.3, diffuse=(0.02, 0.02, 0.02))
     M["bg_warm"] = mat_emit("bg_warm", WARM, 18.0, diffuse=(0.5, 0.5, 0.5))
     M["bg_cool"] = mat_emit("bg_cool", mixc(CYAN, (1, 1, 1), 0.5), 2.5, diffuse=(0.05, 0.05, 0.05))
 
@@ -755,10 +755,8 @@ def build_scene(preview):
         bm, u_segments=48, v_segments=24, radius=0.0125, matrix=Matrix.Translation((0.25, 0.27, 0.118))),
         mat_simple("ref_ceramic", (0.62, 0.62, 0.60), 0.32))
 
-    # CMM Y-rail along the back edge of the plate and the bridge's far leg (mostly out of frame)
-    mesh_obj("rail", lambda bm: bm_box(bm, (0, 0.66, 0.03), (1.7, 0.05, 0.06)), M["alu_dark"], bevel=0.002)
 
-    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), CYAN, 0.45), 8.0, size_y=0.30)
+    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), CYAN, 0.45), 4.5, size_y=0.30)
     probe = build_probe(M)
     # light linking: the amber softbox only reaches the stopped station and the probe; the cool back light
     # reaches everything except the stopped station. So the passed parts carry cool sheen, the stopped one amber.
@@ -845,7 +843,7 @@ def setup_render(scn, args):
     c.device = "CPU"
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.05
+    c.adaptive_threshold = 0.07
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
