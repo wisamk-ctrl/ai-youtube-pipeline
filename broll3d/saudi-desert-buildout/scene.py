@@ -524,19 +524,19 @@ def mat_ground():
     t = NT('ground')
     p = t.pos()
     px, py, pz = t.xyz(p)
-    n1 = t.noise(p, 0.004, 3, 0.6)
-    n2 = t.noise(p, 0.03, 3, 0.55)
-    n3 = t.noise(p, 0.35, 3, 0.5)
+    n1 = t.noise(p, 0.004, 3, 0.6, '2D')
+    n2 = t.noise(p, 0.03, 3, 0.55, '2D')
+    n3 = t.noise(p, 0.35, 3, 0.5, '2D')
     # pebbles: voronoi cells with random tone (dark varnished flint, pale limestone, rusty ironstone)
-    vor = t.n('ShaderNodeTexVoronoi', Scale=2.6, _feature='F1'); t.l(p, vor.inputs['Vector'])
+    vor = t.n('ShaderNodeTexVoronoi', Scale=2.6, _feature='F1', _voronoi_dimensions='2D'); t.l(p, vor.inputs['Vector'])
     pc = vor.outputs['Color']
     pcs = t.xyz(pc)
     peb = t.smooth(0.42, 0.2, vor.outputs['Distance'])
     # natural plain
     plain = t.mix(n1, lin(128, 96, 70), lin(166, 124, 86))
-    streak = t.noise(t.mapping(p, (0.05, 1.0, 1.0)), 0.02, 3, 0.6)                    # wind streaks along X
+    streak = t.noise(t.mapping(p, (0.05, 1.0, 1.0)), 0.02, 3, 0.6, '2D')                    # wind streaks along X
     plain = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.75, streak), 0.6), plain, lin(196, 160, 116))
-    drift = t.smooth(0.55, 0.72, t.noise(p, 0.006, 3, 0.6))                             # orange sand drifts
+    drift = t.smooth(0.55, 0.72, t.noise(p, 0.006, 3, 0.6, '2D'))                             # orange sand drifts
     plain = t.mix(t.math('MULTIPLY', drift, 0.85), plain, lin(204, 140, 84))
     pebc = t.mix(pcs[0], lin(84, 64, 50), lin(196, 184, 160))
     pebc = t.mix(t.smooth(0.8, 0.9, pcs[1]), pebc, lin(140, 78, 50))
@@ -554,7 +554,7 @@ def mat_ground():
     padc = t.mix(t.math('MULTIPLY', grader, 0.22), padc, lin(196, 178, 150))
     trk = None
     for k, (rot, sc) in enumerate(((0.0, 0.010), (90.0, 0.012), (33.0, 0.008), (-58.0, 0.009))):
-        tn = t.noise(t.mapping(p, (sc, 1.0, 1.0), (0, 0, math.radians(rot))), 0.32, 1, 0.5)
+        tn = t.noise(t.mapping(p, (sc, 1.0, 1.0), (0, 0, math.radians(rot))), 0.32, 1, 0.5, '2D')
         tm_ = t.math('MULTIPLY', t.smooth(0.58, 0.64, tn), t.smooth(0.74, 0.66, tn))
         trk = tm_ if trk is None else t.math('MAXIMUM', trk, tm_)
     padc = t.mix(t.math('MULTIPLY', trk, 0.8), padc, lin(96, 80, 64))
@@ -564,7 +564,7 @@ def mat_ground():
     rd = t.attr('road')
     rut = t.attr('rut')
     roadc = t.mix(t.math('MULTIPLY', rut, 0.85), col, lin(92, 74, 58))
-    wet = t.math('MULTIPLY', t.smooth(0.48, 0.6, t.noise(t.mapping(p, (0.2, 1.0, 1.0)), 0.03, 3, 0.6)), rd)
+    wet = t.math('MULTIPLY', t.smooth(0.48, 0.6, t.noise(t.mapping(p, (0.2, 1.0, 1.0)), 0.03, 3, 0.6, '2D')), rd)
     roadc = t.mix(t.math('MULTIPLY', wet, 0.85), roadc, lin(66, 52, 42))
     col = t.mix(rd, col, roadc)
     # spoil / fresh fill: slightly redder and looser
@@ -1532,6 +1532,11 @@ def build_site(M):
     for (x, y, rz, on) in towers:
         c, s = math.cos(rz), math.sin(rz)
         pl.box((x, y, 0.85), (3.2, 1.5, 1.3), rz=rz, mi=0)
+        pl.box((x - 0.4 * s, y + 0.4 * c, 1.0), (2.4, 0.04, 0.9), rz=rz, mi=2)   # access panel
+        for o in (-1.4, 1.4):                                                   # outrigger jacks
+            for q in (-1.3, 1.3):
+                pl.beam((x + o * c - q * s * 0.55, y + o * s + q * c * 0.55, 0.6),
+                        (x + o * c - q * s, y + o * s + q * c, 0.05), 0.1, 1)
         for ax in (-0.5,):
             pl.cylx((x, y, 0.35), 0.35, 1.8, 10, mi=3)
         pl.beam((x, y, 1.5), (x, y, 9.2), 0.16, 1)
@@ -1543,8 +1548,13 @@ def build_site(M):
             pl.box((px_ + 0.13 * c, py_ + 0.13 * s, 9.55), (0.02, 0.36, 0.3), rz=rz, mi=6 if on else 4)
     # generators and site welfare cabins
     for (x, y, rz) in ((-34.0, -14.0, 0.0), (52.0, -16.0, 0.0), (180.0, 96.0, 0.3)):
+        c_, s_ = math.cos(rz), math.sin(rz)
         pl.box((x, y, 1.1), (4.2, 1.6, 2.0), rz=rz, mi=0)
         pl.box((x, y, 2.15), (4.0, 1.4, 0.1), rz=rz, mi=1)
+        for o in (-1.2, 0.0, 1.2):                                      # louvred doors
+            pl.box((x + o * c_ + 0.81 * s_, y + o * s_ - 0.81 * c_, 1.05), (0.9, 0.04, 1.5), rz=rz, mi=2)
+        pl.box((x + 1.5 * c_, y + 1.5 * s_, 2.6), (0.18, 0.18, 0.9), mi=2)  # exhaust stack
+        pl.box((x, y, 0.08), (4.6, 1.8, 0.16), rz=rz, mi=1)              # skid / bund
     cab = MB()   # 0 cabin, 1 glass, 2 container colours, 3, 4, 5, 6 screen
     for i in range(7):
         x = -40.0 + i * 6.4
@@ -1757,8 +1767,8 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.05
-    c.adaptive_min_samples = 6
+    c.adaptive_threshold = 0.08
+    c.adaptive_min_samples = 4
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
