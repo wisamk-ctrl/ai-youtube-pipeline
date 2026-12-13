@@ -27,19 +27,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PERIOD = 300
 
 # ------------------------------------------------------------------------------------------------- camera
-SLIDE_A = 0.15           # slider half travel (m)
-AIM = (0.02, 0.0, 0.105)  # aim point at the slider centre
-CAM_DIST = 2.30
-CAM_EL = math.radians(7.0)
+SLIDE_A = 0.08           # slider half travel (m)
+AIM = (0.03, 0.0, 0.125)  # aim point at the slider centre
+CAM_DIST = 1.80
+CAM_EL = math.radians(3.2)
 CAM_YAW = math.radians(-6.0)  # slight look to the right (camera sits a little left of centre)
-LENS = 50.0
-FSTOP = 2.2
+LENS = 38.0
+FSTOP = 1.8
 
 # unit placements: (x centre, y of front face, yaw deg)
 UNITS = {
-    "S": (-0.505, -0.115, 3.0),
-    "M": (-0.105, -0.060, -1.2),
-    "L": (0.405, -0.030, 1.0),
+    "S": (-0.455, -0.115, 4.0),
+    "M": (-0.085, -0.060, -1.2),
+    "L": (0.415, -0.030, 1.0),
 }
 
 
@@ -278,7 +278,7 @@ def mat_esd_mat():
     m = new_mat("esd_mat")
     nb = NB(m)
     tc, sep = obj_coords(nb)
-    base = (0.040, 0.052, 0.068)
+    base = (0.016, 0.020, 0.027)
     mott = nb.noise(tc.outputs["Object"], 40.0, 4.0, 0.6)
     fine = nb.noise(tc.outputs["Object"], 900.0, 2.0)
     wipe = nb.smooth(nb.noise(tc.outputs["Object"], 3.0, 3.0, 0.6), 0.50, 0.66)
@@ -290,13 +290,13 @@ def mat_esd_mat():
     nb.l(tc.outputs["Object"], vor.inputs["Vector"])
     dust = nb.math("MULTIPLY", nb.math("LESS_THAN", vor.outputs["Distance"], 0.05),
                    nb.math("GREATER_THAN", nb.noise(tc.outputs["Object"], 12.0), 0.5))
-    col = nb.mix(nb.math("MULTIPLY_ADD", mott, 0.7, -0.2), base, (0.060, 0.072, 0.088))
-    col = nb.mix(nb.math("MULTIPLY", wipe, 0.4), col, (0.030, 0.038, 0.050))
-    col = nb.mix(scuff, col, (0.11, 0.12, 0.13))
+    col = nb.mix(nb.math("MULTIPLY_ADD", mott, 0.7, -0.2), base, (0.026, 0.031, 0.040))
+    col = nb.mix(nb.math("MULTIPLY", wipe, 0.4), col, (0.012, 0.015, 0.020))
+    col = nb.mix(scuff, col, (0.05, 0.055, 0.06))
     col = nb.mix(dust, col, (0.22, 0.22, 0.22))
     p = principled(nb, Roughness=0.72)
     nb.l(col, p.inputs["Base Color"])
-    r = nb.math("SUBTRACT", nb.math("MULTIPLY_ADD", fine, 0.12, 0.66), nb.math("MULTIPLY", wipe, 0.26))
+    r = nb.math("SUBTRACT", nb.math("MULTIPLY_ADD", fine, 0.12, 0.70), nb.math("MULTIPLY", wipe, 0.22))
     r = nb.math("ADD", r, nb.math("MULTIPLY", dust, 0.3))
     nb.l(r, p.inputs["Roughness"])
     bump = nb.n("ShaderNodeBump", i_Strength=0.3, i_Distance=0.0003)
@@ -719,10 +719,10 @@ def build_scene(preview):
         "fan": mat_simple("fan", (0.010, 0.010, 0.011), 0.45),
         "sticker": mat_simple("sticker", (0.55, 0.55, 0.53), 0.45, smudge=0.15),
         "led": mat_led("led"),
-        "patch": mat_simple("patch", (0.16, 0.30, 0.48), 0.48, bumpscale=900.0),
+        "patch": mat_simple("patch", (0.08, 0.17, 0.32), 0.48, bumpscale=900.0),
         "power": mat_simple("power", (0.010, 0.010, 0.011), 0.5, bumpscale=900.0),
         "plug": mat_simple("plug", (0.55, 0.58, 0.60), 0.15, coat=0.0),
-        "steel": mat_powder("bench_steel", (0.045, 0.047, 0.052), rough=0.45),
+        "steel": mat_powder("bench_steel", (0.045, 0.047, 0.052), rough=0.45, scuff=0.0),
         "wood": mat_simple("wood_core", (0.05, 0.04, 0.03), 0.7),
         "mat": mat_esd_mat(),
         "wall": mat_block_wall(),
@@ -731,7 +731,7 @@ def build_scene(preview):
     }
 
     # ------------------------------------------------------------------ bench
-    BX0, BX1, BY0, BY1 = -1.35, 1.45, -0.45, 0.95
+    BX0, BX1, BY0, BY1 = -1.35, 1.45, -1.45, 0.95
     boxes_object("bench_top", [(((BX0 + BX1) / 2, (BY0 + BY1) / 2, -0.022), (BX1 - BX0, BY1 - BY0, 0.036))],
                  M["wood"], bevel=0.003, parent=None)
     boxes_object("esd_mat", [(((BX0 + BX1) / 2 - 0.05, (BY0 + BY1) / 2 + 0.005, -0.0015),
@@ -786,7 +786,7 @@ def build_scene(preview):
         coil.append((-0.86 + rr * math.cos(a) * 1.15, 0.42 + rr * math.sin(a), 0.0038 + 0.0055 * (k / 60)))
     cable("coil", coil, 0.0028, M["power"])
     sd = link(bpy.data.objects.new("screwdriver", None))
-    sd.location = (-0.30, -0.27, 0.0)
+    sd.location = (-0.12, -0.36, 0.0)
     sd.rotation_euler = (0, 0, math.radians(-28))
     cyl_object("sd_handle", [((0, 0.0, 0.0115), 0.0115, 0.095)], M["plastic"], segs=6, axis="X", parent=sd, bevel=0.002)
     cyl_object("sd_shaft", [((0.105, 0.0, 0.0115), 0.0028, 0.12)], M["chrome"], segs=16, axis="X", parent=sd)
@@ -835,26 +835,26 @@ def build_scene(preview):
 
     # warm overhead pool on the bench (soft spot, strong falloff to the edges)
     sd_ = bpy.data.lights.new("key_spot", "SPOT")
-    sd_.energy = 520.0
+    sd_.energy = 300.0
     sd_.color = WARM
-    sd_.spot_size = math.radians(58)
-    sd_.spot_blend = 0.85
+    sd_.spot_size = math.radians(44)
+    sd_.spot_blend = 0.9
     sd_.shadow_soft_size = 0.22
     key = link(bpy.data.objects.new("key_spot", sd_))
-    key.location = (0.05, 0.10, 1.75)
+    key.location = (0.05, 0.25, 1.75)
     aim(key, (0.0, 0.05, 0.0))
     # cyan rim from behind-left, grazing the lids and fins
-    rim = area("rim_cyan", (-1.3, 1.3, 0.75), (0, 0, 0), 0.8, 90.0, CYAN, spread=70, sy=0.3)
-    aim(rim, (-0.1, 0.1, 0.12))
+    rim = area("rim_cyan", (-1.1, 1.2, 0.95), (0, 0, 0), 0.6, 45.0, CYAN, spread=40, sy=0.25)
+    aim(rim, (-0.05, 0.2, 0.20))
     # azure kicker from behind-right
-    kick = area("kick_azure", (1.4, 1.1, 0.45), (0, 0, 0), 0.6, 55.0, AZURE, spread=80, sy=0.3)
-    aim(kick, (0.3, 0.1, 0.10))
+    kick = area("kick_azure", (1.3, 1.1, 0.70), (0, 0, 0), 0.5, 35.0, AZURE, spread=45, sy=0.25)
+    aim(kick, (0.35, 0.2, 0.18))
     # low soft front fill so the faceplates read (very weak, cool)
-    fill = area("fill", (0.0, -1.6, 0.55), (0, 0, 0), 1.6, 14.0, (0.72, 0.78, 1.0), spread=90, sy=0.6)
+    fill = area("fill", (0.0, -1.5, 0.45), (0, 0, 0), 1.6, 6.0, (0.72, 0.78, 1.0), spread=60, sy=0.5)
     aim(fill, (0.0, 0.0, 0.10))
     # wall wash: soft azure/indigo pool on the block wall behind the units
     ww = bpy.data.lights.new("wall_wash", "SPOT")
-    ww.energy = 260.0
+    ww.energy = 120.0
     ww.color = (0.40, 0.42, 1.0)
     ww.spot_size = math.radians(55)
     ww.spot_blend = 1.0
@@ -873,7 +873,7 @@ def build_scene(preview):
         d.spread = math.radians(120)
         ob = link(bpy.data.objects.new("spill_" + key_, d))
         ob.location = world_of(g, loc)
-        ob.rotation_euler = (math.radians(90), 0, math.radians(UNITS[key_][2]))   # facing -Y
+        ob.rotation_euler = (math.radians(-90), 0, math.radians(UNITS[key_][2]))   # facing -Y
         ob.visible_camera = False
         ob.visible_glossy = False
         SPILL[key_] = (d, pw)
@@ -885,7 +885,7 @@ def build_scene(preview):
     bg = w.node_tree.nodes.get("Background")
     bg.inputs[0].default_value = (0.0050, 0.0038, 0.0140, 1)
     bg.inputs[1].default_value = 1.0
-    w.mist_settings.start = 2.6
+    w.mist_settings.start = 2.2
     w.mist_settings.depth = 2.4
     w.mist_settings.falloff = "LINEAR"
 
