@@ -278,7 +278,7 @@ def mat_esd_mat():
     m = new_mat("esd_mat")
     nb = NB(m)
     tc, sep = obj_coords(nb)
-    base = (0.016, 0.020, 0.027)
+    base = (0.015, 0.016, 0.019)
     mott = nb.noise(tc.outputs["Object"], 40.0, 4.0, 0.6)
     fine = nb.noise(tc.outputs["Object"], 900.0, 2.0)
     wipe = nb.smooth(nb.noise(tc.outputs["Object"], 3.0, 3.0, 0.6), 0.50, 0.66)
@@ -290,10 +290,10 @@ def mat_esd_mat():
     nb.l(tc.outputs["Object"], vor.inputs["Vector"])
     dust = nb.math("MULTIPLY", nb.math("LESS_THAN", vor.outputs["Distance"], 0.05),
                    nb.math("GREATER_THAN", nb.noise(tc.outputs["Object"], 12.0), 0.5))
-    col = nb.mix(nb.math("MULTIPLY_ADD", mott, 0.7, -0.2), base, (0.026, 0.031, 0.040))
+    col = nb.mix(nb.math("MULTIPLY_ADD", mott, 0.7, -0.2), base, (0.022, 0.023, 0.027))
     col = nb.mix(nb.math("MULTIPLY", wipe, 0.4), col, (0.012, 0.015, 0.020))
     col = nb.mix(scuff, col, (0.05, 0.055, 0.06))
-    col = nb.mix(dust, col, (0.12, 0.12, 0.12))
+    col = nb.mix(nb.math("MULTIPLY", dust, 0.35), col, (0.08, 0.08, 0.08))
     p = principled(nb, Roughness=0.85)
     p.inputs["Specular IOR Level"].default_value = 0.22
     nb.l(col, p.inputs["Base Color"])
@@ -684,7 +684,7 @@ def build_large(M):
         rails.append(((x - sw * 0.30, -0.0070 - seat, sz0 + 0.0090), (0.0030, 0.004, 0.009)))
         rails.append(((x + sw * 0.30, -0.0070 - seat, sz0 + 0.0090), (0.0030, 0.004, 0.009)))
         led_boxes(f"L_sled_pipe{i}", [(x - sw * 0.33, -0.0054 - seat, (sz0 + sz1) / 2 + 0.010)],
-                  (0.0016, 0.0010, 0.088), M, g, "L", 0.05 + 0.085 * i, 0.10, 0.8)
+                  (0.0024, 0.0010, 0.088), M, g, "L", 0.05 + 0.085 * i, 0.10, 1.0)
         led_boxes(f"L_sled_led{i}", [(x + sw * 0.30, -0.0054 - seat, sz1 - 0.010 - j * 0.0065) for j in range(3)],
                   (0.0034, 0.0010, 0.0022), M, g, "L", 0.05 + 0.085 * i, 0.16, 1.0)
     boxes_object("L_sleds", faces, M["chassis_dark"], bevel=0.0006, segs=1, parent=g, front_mat=M["perf_coarse"])
@@ -844,12 +844,12 @@ def build_scene(preview):
     sd_ = bpy.data.lights.new("key_spot", "SPOT")
     sd_.energy = 300.0
     sd_.color = WARM
-    sd_.spot_size = math.radians(44)
+    sd_.spot_size = math.radians(38)
     sd_.spot_blend = 0.9
     sd_.shadow_soft_size = 0.22
     key = link(bpy.data.objects.new("key_spot", sd_))
-    key.location = (0.05, 0.25, 1.75)
-    aim(key, (0.0, 0.05, 0.0))
+    key.location = (0.05, 0.45, 1.75)
+    aim(key, (0.0, 0.12, 0.0))
     # cyan rim from behind-left, grazing the lids and fins
     rim = area("rim_cyan", (-1.1, 1.2, 0.95), (0, 0, 0), 0.6, 30.0, CYAN, spread=40, sy=0.25)
     aim(rim, (-0.05, 0.2, 0.20))
@@ -934,7 +934,7 @@ def update_frame(scn, ctx, f):
     for key, (d, pw) in ctx["spill"].items():
         wv = warm(t, *WIN[key])
         d.color = tuple((1 - wv) * c0 + wv * c1 for c0, c1 in zip((0.35, 0.85, 1.0), (1.0, 0.58, 0.18)))
-        d.energy = pw * (0.8 + 30.0 * wv)
+        d.energy = pw * (0.6 + 13.0 * wv)
     # rack focus: small unit at the loop start/end, then the mid, then the big chassis, and back
     wS = 1 - ss(0.14, 0.22, t) + ss(0.76, 0.86, t)
     wM = ss(0.14, 0.22, t) * (1 - ss(0.28, 0.36, t)) + ss(0.64, 0.72, t) * (1 - ss(0.76, 0.86, t))
