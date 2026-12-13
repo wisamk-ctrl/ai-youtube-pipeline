@@ -222,10 +222,10 @@ def wood_mat(name, dark="#311d12", light="#62402a", rough=0.32, coat=0.15, scale
     b.inputs["Coat Roughness"].default_value = 0.12
     vec = N.new("ShaderNodeTexCoord").outputs["Object"]
     mp = node(N, "ShaderNodeMapping"); mp.inputs["Scale"].default_value = scale; L.new(vec, mp.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=3.0, Roughness=0.55, Distortion=0.6); L.new(mp.outputs[0], n1.inputs[0])
-    wv = node(N, "ShaderNodeTexWave", Scale=0.9, Distortion=7.0, Detail=2.0); wv.wave_type = 'BANDS'; wv.bands_direction = 'Y'
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.6, Detail=2.0, Roughness=0.55, Distortion=1.4); L.new(mp.outputs[0], n1.inputs[0])
+    wv = node(N, "ShaderNodeTexWave", Scale=0.55, Distortion=14.0, Detail=1.5); wv.wave_type = 'BANDS'; wv.bands_direction = 'Y'
     L.new(mp.outputs[0], wv.inputs[0])
-    g = maprange(N, L, math_n(N, L, 'MULTIPLY', n1.outputs[0], wv.outputs[1]), 0.05, 0.55)
+    g = maprange(N, L, math_n(N, L, 'MULTIPLY', math_n(N, L, 'ADD', n1.outputs[0], 0.25), wv.outputs[1]), 0.05, 0.75)
     col = mixc(N, L, g, lin(dark), lin(light))
     big = node(N, "ShaderNodeTexNoise", Scale=3.0, Detail=2.0); L.new(vec, big.inputs[0])
     col = mixc(N, L, maprange(N, L, big.outputs[0], 0.4, 0.7, 0.0, 0.35), col, lin("#24150d"))
@@ -703,7 +703,7 @@ def ribbon_points(ph):
     ds = FREE_LEN / NR_FREE
     for k in range(NR_FREE):
         s = (k + 1) / NR_FREE
-        ax = (s ** 1.2) * (0.30 * math.sin(ph) + 0.10 * math.sin(2 * ph + 0.7) + 0.04 * math.sin(3 * ph + 2.0))
+        ax = 0.10 * s + (s ** 1.2) * (0.30 * math.sin(ph) + 0.10 * math.sin(2 * ph + 0.7) + 0.04 * math.sin(3 * ph + 2.0))
         ay = 0.32 * (1 - s) ** 3 * 1.0 - (s ** 1.3) * (0.10 + 0.07 * math.sin(ph + 1.3) + 0.03 * math.sin(2 * ph + 0.2))
         d = Vector((math.sin(ax), -math.sin(-ay) if False else math.sin(ay), -1.0)).normalized()
         p = p + d * ds
@@ -734,7 +734,7 @@ def set_verts(obj, V):
 
 # ------------------------------------------------------------------ dust motes drifting through the sun
 rng = np.random.default_rng(5)
-NM = 40
+NM = 0
 MOTE_BASE = np.stack([rng.uniform(-0.75, 0.55, NM), rng.uniform(-0.35, 0.9, NM), rng.uniform(1.12, 1.75, NM)], 1)
 MOTE_PH = rng.uniform(0, 2 * math.pi, (NM, 3)); MOTE_R = rng.uniform(0.01, 0.035, (NM, 3)); MOTE_SZ = rng.uniform(0.0003, 0.0007, NM)
 bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
@@ -833,11 +833,11 @@ def pose(f):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 8
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 6
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 3; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = 7
