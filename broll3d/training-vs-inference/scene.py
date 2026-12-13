@@ -277,7 +277,7 @@ def fan_glow(m):
     br = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', T, 2 * math.pi / 5.0)), 0.06, 1.0)
     vert = g.mr(ps[2], 0.4, 4.2, 0.7, 1.15)
     g.L.new(g.mix(g.mr(ps[2], 0.5, 4.2, 0.0, 1.0), lin("#F59E0B"), lin("#f7b347")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY', nz, br), g.m('MULTIPLY', vert, 3.6)), g.b.inputs["Emission Strength"])
+    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY', nz, br), g.m('MULTIPLY', vert, 2.8)), g.b.inputs["Emission Strength"])
 fan_glow(M_GLOW)
 
 # fibre: dark translucent jacket; cyan request pulses travel along the path distance d = (YW - y) + (ZT - z)
@@ -350,8 +350,6 @@ mb = MB()
 for x in (-6.0, 2.5, 7.0):
     mb.rod((x, -8, 5.75), (x, 29, 5.75), 0.05, 0, 10)
     for y in range(-6, 29, 3): mb.rod((x, y, 5.75), (x, y, 5.45), 0.012, 0, 6); mb.box(x - 0.02, x + 0.02, y - 0.02, y + 0.02, 5.4, 5.45, 1)
-for x in (-2.0, -0.4):
-    mb.rod((x, -8, 5.2), (x, 29, 5.2), 0.025, 0, 8)
 mb.obj("pipes", [M_GALV, M_STEEL], smooth=True)
 
 # ======================= training pod =======================
@@ -555,8 +553,9 @@ for y in (8.0, 15.0, 22.0):
     d = Vector((PX1 - 0.3, y + 1.0, 1.0)) - Vector((0.2, y, 5.4))
     light('SPOT', "podkey", (0.2, y, 5.4), d.to_track_quat('-Z', 'Y').to_euler(), 700, WARMW, spot_size=math.radians(50), spot_blend=0.8, shadow_soft_size=0.15)
 # violet ambient from the roof (keeps the shadows in the brand) and an azure back light at the far wall
-light('AREA', "violet", (0.0, 12.0, 6.3), (0, 0, 0), 1400, lin("#6a4fd0"), shape='RECTANGLE', size=20.0, size_y=30.0)
-light('AREA', "back", (2.0, 28.6, 3.0), (math.radians(-90), 0, 0), 700, lin("#3B82F6"), shape='RECTANGLE', size=22.0, size_y=5.0)
+vl_ = light('AREA', "violet", (0.0, 12.0, 6.3), (0, 0, 0), 1400, lin("#6a4fd0"), shape='RECTANGLE', size=20.0, size_y=30.0)
+bk_ = light('AREA', "back", (2.0, 28.6, 3.0), (math.radians(-90), 0, 0), 700, lin("#3B82F6"), shape='RECTANGLE', size=22.0, size_y=5.0)
+for o_ in (vl_, bk_): o_.visible_camera = False; o_.visible_glossy = False
 
 # ======================= world =======================
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
