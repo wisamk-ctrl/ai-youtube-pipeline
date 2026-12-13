@@ -1365,14 +1365,7 @@ def build_room(M):
     a.use_constant_offset = True
     a.constant_offset_displace = (0, 0.065, 0)
     box('cove', (0.03, 7.2, 0.02), (WALL_X + 0.08, 0.4, CEIL - 0.05), M['cove'], None, 0)
-    L = bpy.data.lights.new('cove', 'AREA')
-    L.shape = 'RECTANGLE'
-    L.size, L.size_y = 0.08, 7.0
-    L.energy = 110.0
-    L.color = hexl('#7C5CF0')[:3]
-    lo = link_obj(bpy.data.objects.new('cove_light', L))
-    lo.location = (WALL_X + 0.12, 0.4, CEIL - 0.08)
-    lo.rotation_euler = (0, math.radians(-160), 0)
+    # (the violet cove is an emissive strip only: its wall is out of shot, a light there cost time for nothing)
     # back wall behind the camera (for reflections in the glass)
     plane('wall_back', 8, CEIL, M['plaster'], loc=(0, -2.8, CEIL / 2), rot=(math.radians(-90), 0, 0))
     # linear ceiling slot over the table (dim)
@@ -1407,9 +1400,7 @@ def spot(name, loc, energy, angle_deg, blend, temp=3000, size=0.03, target=None)
 def build_lights(M):
     # hero pool on the contract: tight, warm, hard falloff
     spot('hero_spot', (0.10, 0.55, CEIL - 0.02), 950.0, 26, 0.55, 3000, 0.025, target=(0.03, 0.50, TZ))
-    spot('dallah_spot', (-0.40, 1.30, CEIL - 0.02), 320.0, 30, 0.6, 2900, 0.03, target=(-0.40, 1.30, TZ))
-    spot('far_spot', (0.25, 2.45, CEIL - 0.02), 160.0, 34, 0.7, 3100, 0.03, target=(0.25, 2.45, TZ))
-    spot('buyer_spot', (-0.35, -0.30, CEIL - 0.02), 180.0, 40, 0.8, 3000, 0.04, target=(-0.27, -0.55, 1.0))
+    spot('dallah_spot', (-0.30, 1.55, CEIL - 0.02), 380.0, 44, 0.6, 2900, 0.03, target=(-0.40, 1.30, TZ))
     for (x, y) in ((0.10, 0.55), (-0.40, 1.30), (0.25, 2.45), (-0.35, -0.30), (1.2, 1.6)):
         cyl('downlight_disc', 0.04, 0.004, (x, y, CEIL - 0.003), M['down_disc'], seg=24)
     # cool city fill through the glass (wide, dim)
@@ -1621,7 +1612,7 @@ def setup_render(res, samples, preview):
     except Exception:
         pass
     c.use_auto_tile = False
-    c.max_bounces = 3
+    c.max_bounces = 2
     c.diffuse_bounces = 1
     c.glossy_bounces = 1
     c.transmission_bounces = 1
