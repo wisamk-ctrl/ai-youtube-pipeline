@@ -128,13 +128,16 @@
     "video_id": "D6PsiGxf1a4",
     "release_at": "2026-12-13T14:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-13T12:48Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-13T13:11Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   },
   {
     "week": "2026-W50-en",
     "video_id": "sTbbYVGVeFk",
     "release_at": "2026-12-13T13:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-13T12:48Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "public",
+    "last_check": "2026-12-13T12:48Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-13T13:11:01Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgxsOgRTzJqWsPyYgq14AaABAg"
   }
 ]
