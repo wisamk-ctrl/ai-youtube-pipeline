@@ -3410,7 +3410,15 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T15:29:13Z",
+        "url": "https://youtube.com/shorts/iOr_HcecdRY",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "UgxwyfX06HOVj3-9vX14AaABAg"
       },
       "instagram": {
         "status": "skipped",
@@ -3547,7 +3555,15 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T15:29:13Z",
+        "url": "https://youtube.com/shorts/u0lEd_kZ3e4",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts"
+        ],
+        "first_comment": "Ugwo4_qbo8bX8-d6b2N4AaABAg"
       },
       "instagram": {
         "status": "skipped",
