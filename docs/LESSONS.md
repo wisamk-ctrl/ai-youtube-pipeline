@@ -1604,3 +1604,10 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - Still open from the same review: a cancelled job (timeout) still loses unsaved records (H3); Composio and Buffer
   publish errors can be retried into a second post (H4); the settle step rarely runs (M1); a name match can pick
   the wrong Page (M3); the old `INSTAGRAM_TOKEN` route still wins (M4).
+
+## W50 first comments linked the wrong episode (2026-12-13)
+- The Arabic W50 comment was in English and linked the English W50 (its own twin); the English one linked the Arabic
+  GITEX wrap. `scripts/release.py` took the newest public episode in any language, and the text had no Arabic.
+- Fixed: the link is the newest public episode in the same language and not the same story
+  (`week_language`, `story_week`); the Arabic edition's comment uses `publish.first_comment.ar` (written Arabic).
+  Enforced by `tests/test_release_first_comment.py`. Before pinning a first comment, read it.

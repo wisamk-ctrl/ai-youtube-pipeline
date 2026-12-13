@@ -104,9 +104,13 @@ def latest_episode_url(root: Path = ROOT, lang: str | None = None) -> str:
     return f"https://youtu.be/{public[-1]['video_id']}" if public else ""
 
 
-def first_comment_text(cfg: dict[str, Any], previous_url: str = "") -> str:
-    """The channel's own first comment on a new episode: a question for the comments, and the previous episode."""
+def first_comment_text(cfg: dict[str, Any], previous_url: str = "", lang: str = "en") -> str:
+    """The channel's own first comment on a new episode: a question for the comments, and the previous episode.
+    The Arabic edition's comment is in Arabic (`first_comment.ar`)."""
     c = cfg.get("publish", {}).get("first_comment") or {}
+    if lang == "ar":
+        c = c.get("ar") or {"question": "أيّ أخبار هذا الأسبوع يهمّ شركتك أكثر؟ أخبرنا في التعليقات.",
+                             "previous": "فاتتك حلقة الأسبوع الماضي؟"}
     lines = [c.get("question", "Which of this week's stories matters most for your company? Tell us below.")]
     if previous_url:
         lines.append(f"{c.get('previous', 'Missed last week?')} {previous_url}")
