@@ -667,11 +667,12 @@ clips:
   avoid: Lines about English-only or non-language AI (robots, chips, image generation); lines about a specific Arabic word
     or sentence, since only isolated letters (ain, qaf, dad) appear.
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/arabic-letters-vectors.mp4
   ground: violet
   loop_score: 0.02
 - slug: chip-export-gate
@@ -738,11 +739,12 @@ clips:
     cooling specifically (this hall is air-cooled, with ceiling ducts and floor vents), or about outages and failures (nothing
     here goes dark or wrong).
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/data-centre-hall.mp4
   colours:
   - '#1E0A47'
   - '#2C0F66'
@@ -779,11 +781,12 @@ clips:
     a breach, leak or hack (nothing escapes or is attacked here); lines naming one specific country's borders (the three
     territories are abstract and unlabelled); lines saying no data may ever leave (the cyan crates do pass).
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/data-residency-gates.mp4
   colours:
   - '#1D4ED8'
   - '#3B82F6'
@@ -829,6 +832,7 @@ clips:
   height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gigawatt-campus.mp4
   colours:
   - '#0B0A2A'
   - '#0B1D5C'
@@ -903,11 +907,12 @@ clips:
   avoid: Lines about data centres, buildings or cities as such (it reads as a chip, not a facility); lines about software,
     models or chat products with no hardware angle.
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gpu-die-traces.mp4
   ground: violet
   loop_score: 0.0
 - slug: gulf-network-globe
@@ -927,11 +932,12 @@ clips:
   avoid: 'Lines about one specific country only, about places outside the frame (the Americas, Australia), or about named
     routes or deals: the arcs are illustrative links between real cities, not real cables or contracts.'
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gulf-network-globe.mp4
   ground: violet
   loop_score: 0.0
 - slug: hallucination-bridge
@@ -958,11 +964,12 @@ clips:
     to: 12
     shows: the deck runs on past its pillars (the first 4 s still sit on pillars)
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/hallucination-bridge.mp4
   ground: violet
   loop_score: 0.0
 - slug: inference-meter
@@ -984,11 +991,12 @@ clips:
   avoid: Lines about one-off training cost, free or open-source models, or AI saving money; also lines about people or jobs
     (it shows only machinery).
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/inference-meter.mp4
   ground: violet
   loop_score: 0.0
 - slug: liquid-cooling
@@ -1043,11 +1051,12 @@ clips:
     to: 12
     shows: wide again, after the pass through a pane
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/neural-layers.mp4
   ground: violet
   loop_score: 0.0
 - slug: open-closed-weights
@@ -1069,11 +1078,12 @@ clips:
   avoid: Lines about data leaks, theft or security breaches (the gold beads leaving read as deliberate sharing, not exfiltration);
     lines about training or chips.
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/open-closed-weights.mp4
   ground: violet
   loop_score: 0.0
 - slug: prompt-injection
@@ -1103,11 +1113,12 @@ clips:
     to: 10.5
     shows: one tendril gets through (8 to 10 s)
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/prompt-injection.mp4
   ground: violet
   loop_score: 0.01
 - slug: rag-retrieval
@@ -1129,11 +1140,12 @@ clips:
   avoid: Lines about training or fine-tuning a model on data (nothing here changes the model), about web search or live
     internet data, or about hallucination with no mention of documents.
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/rag-retrieval.mp4
   ground: violet
   loop_score: 0.0
 - slug: sovereign-ai-layers
@@ -1161,11 +1173,12 @@ clips:
     to: 10
     shows: the tower with its cables; the last 2 s retract them to close the loop
   origin: code
-  version: 1
-  width: 1920
-  height: 1080
+  version: 2
+  width: 3840
+  height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/sovereign-ai-layers.mp4
   ground: violet
   loop_score: 0.0
 - slug: token-stream
@@ -1216,6 +1229,7 @@ clips:
   height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/training-descent.mp4
   colours:
   - '#22D3EE'
   - '#3B82F6'
@@ -1256,6 +1270,7 @@ clips:
   height: 2160
   seconds: 12.0
   loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/work-tasks-shift.mp4
   colours:
   - '#3B82F6'
   - '#1D4ED8'
