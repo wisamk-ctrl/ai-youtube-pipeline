@@ -1,0 +1,15 @@
+{
+  "slug": "bank-branch-after-hours",
+  "key": "empty marble bank hall at night, one terminal glowing",
+  "says": "A modern Gulf bank branch after closing: the marble hall is empty, the counters are dark and the waiting seats unused, but one self-service terminal is still awake. Its screen shows only abstract shapes, and faint light pulses leave it and run along a floor channel to the glazed back office, where a single rack breathes. The service keeps running when the people have gone home.",
+  "topics": ["customer assistants", "chatbots", "AI in banking", "customer service automation", "branch and call-centre staff", "a made-up bank in Dubai or Riyadh", "self-service and digital channels", "enterprise AI adoption", "always-on service", "back-office automation"],
+  "avoid": "Lines that name a real bank, brand or product (the branch is generic, no logos); lines about staff being fired or customers queueing (the hall is empty); lines about chips, data centres, model training or power; lines about fraud, robbery or security breaches (the calm night mood would undercut them); lines about phones, apps or laptops in people's hands.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": ["#22D3EE (pulses, screen ripple, card-reader LED)", "#3B82F6 (terminal screen, channel base glow)", "#D9B13B (gold ring on the terminal screen: the one thing that matters)", "#F59E0B (a few rack status LEDs)", "warm white 3000K (downlight pools, back-office panel)", "indigo #4C46C8 ambient and #4A5FD8 city glow through the windows"]
+}

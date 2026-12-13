@@ -327,7 +327,7 @@ def frosted_glass():
     except Exception: pass
     N, L = m.node_tree.nodes, m.node_tree.links; N.clear()
     out = N.new("ShaderNodeOutputMaterial")
-    tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs[0].default_value = (0.75, 0.75, 0.73, 1)
+    tl = N.new("ShaderNodeBsdfTranslucent"); tl.inputs[0].default_value = (0.45, 0.45, 0.44, 1)
     tr = N.new("ShaderNodeBsdfTransparent")
     gl = N.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.08
     a = N.new("ShaderNodeMixShader"); a.inputs[0].default_value = 0.45; L.new(tl.outputs[0], a.inputs[1]); L.new(tr.outputs[0], a.inputs[2])
@@ -392,7 +392,7 @@ def channel_mat(length):
         tot = pk if tot is None else mth(N, L, 'MAXIMUM', tot, pk)
     # across the lens: brighter centre line, soft edges
     ac = maprange(N, L, mth(N, L, 'ABSOLUTE', mth(N, L, 'SUBTRACT', gy, 0.5)), 0.15, 0.5, 1.0, 0.35)
-    base = 0.22
+    base = 0.06
     inten = mth(N, L, 'MULTIPLY', mth(N, L, 'ADD', base, mth(N, L, 'MULTIPLY', tot, 7.0)), ac)
     col = mixc(N, L, mth(N, L, 'MINIMUM', tot, 1.0), lin("#3b82f6"), lin("#22d3ee"))
     L.new(col, b.inputs["Emission Color"]); L.new(inten, b.inputs["Emission Strength"])
@@ -553,7 +553,7 @@ mb = MB(); mb.cyl((0, 0, 0.02), 0.10, 0.04, M_BRONZE, 24); mb.cyl((0, 0, -0.003)
 DL_ON = proto(mb.obj("dl_on_proto", bevel=0.004))
 CX_ = [(BX[i] + BX[i + 1]) / 2 for i in range(len(BX) - 1)]
 CY_ = [(BY[i] + BY[i + 1]) / 2 for i in range(len(BY) - 1)]
-SPOTS = [(1.25, 1.75), (-6.25, 4.25), (-6.25, 9.25), (-3.75, 6.75), (3.75, 6.75), (-1.25, 14.25), (6.25, 11.75)]
+SPOTS = [(1.25, 2.25), (-6.25, 4.75), (-6.25, 9.75), (-3.75, 7.25), (3.75, 7.25), (-1.25, 14.75), (6.25, 12.25)]
 k = 0
 for cx in CX_:
     for cy in CY_:
@@ -723,9 +723,9 @@ HEAD_C = Vector((0, 0.03, 1.43))
 def head_pt(local):     # a point given relative to the head centre in the head's tilted frame
     return HEAD_C + Euler((TILT, 0, 0)).to_matrix() @ Vector(local)
 mb = MB()
-mb.box((0, 0, 0.03), (0.66, 0.52, 0.06), M_STEEL_D)                                   # plinth
-mb.box((0, 0.02, 0.56), (0.56, 0.44, 1.0), M_STEEL)                                    # body
-mb.box((0, -0.196, 0.50), (0.46, 0.02, 0.72), M_GLASS_BLK)                             # lower front panel
+mb.box((0, 0.02, 0.03), (0.54, 0.42, 0.06), M_STEEL_D)                                   # plinth
+mb.box((0, 0.03, 0.56), (0.46, 0.34, 1.0), M_STEEL)                                    # body
+mb.box((0, -0.141, 0.50), (0.36, 0.02, 0.72), M_GLASS_BLK)                             # lower front panel
 mb.box((0, -0.10, 1.045), (0.60, 0.40, 0.035), M_DARKSTONE)                            # granite ledge
 for i in range(4):                                                                     # keypad 3x4 (steel keys)
     for j in range(3):
@@ -733,13 +733,13 @@ for i in range(4):                                                              
 mb.box((0.13, -0.199, 1.064), (0.095, 0.115, 0.004), M_BLACK)
 mb.box((-0.14, -0.22, 1.08), (0.10, 0.06, 0.035), M_BLACK)                              # card reader
 mb.box((-0.14, -0.2515, 1.085), (0.07, 0.003, 0.004), M_CARD_LED)
-mb.box((0, -0.207, 0.93), (0.14, 0.01, 0.012), M_BLACK)                                # receipt slot
+mb.box((0, -0.150, 0.93), (0.14, 0.01, 0.012), M_BLACK)                                # receipt slot
 mb.box(tuple(HEAD_C), (0.54, 0.16, 0.76), M_STEEL, rot=(TILT, 0, 0))                   # head
 mb.box(tuple(head_pt((0, -0.082, 0))), (0.50, 0.006, 0.72), M_GLASS_BLK, rot=(TILT, 0, 0))   # bezel glass
 for sx in (-1, 1):                                                                     # privacy hood fins
     mb.box(tuple(head_pt((sx * 0.262, -0.12, 0.0))), (0.018, 0.09, 0.74), M_STEEL, rot=(TILT, 0, 0))
 mb.box(tuple(head_pt((0, -0.12, 0.372))), (0.54, 0.09, 0.018), M_STEEL, rot=(TILT, 0, 0))
-KIOSK = mb.obj("kiosk", loc=tuple(K), rot=(0, 0, K_ROT), bevel=0.006)
+KIOSK = mb.obj("kiosk", loc=tuple(K), rot=(0, 0, K_ROT), bevel=0.012, segs=3)
 sw, shh = SW_M / 2, SH_M / 2
 me = bpy.data.meshes.new("kiosk_screen")
 me.from_pydata([(-sw, 0, -shh), (sw, 0, -shh), (sw, 0, shh), (-sw, 0, shh)], [], [[0, 1, 2, 3]]); me.materials.append(M_SCREEN)
@@ -770,8 +770,15 @@ def light(name, kind, loc, energy, col, size=1.0, size_y=None, rot=(0, 0, 0), gl
 
 WARM = (1.0, 0.76, 0.52)
 for i, (sx, sy) in enumerate(SPOTS):
-    o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 1500.0 if i else 1300.0, WARM)
-    ld.spot_size = math.radians(48); ld.spot_blend = 0.55; ld.shadow_soft_size = 0.05
+    o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 2600.0 if i else 2000.0, WARM)
+    ld.spot_size = math.radians(44); ld.spot_blend = 0.38; ld.shadow_soft_size = 0.05
+# wall-washers: scalloped warm pools on the travertine above the back office and on the fluted staff wall
+for i, wx in enumerate((-6.0, -3.5, -1.0, 1.5, 4.0, 6.5)):
+    o, ld = light("wash_back_%d" % i, 'SPOT', (wx, Y1 - 0.55, RZ - 0.1), 700.0, WARM, rot=(math.radians(24), 0, 0))
+    ld.spot_size = math.radians(70); ld.spot_blend = 0.45; ld.shadow_soft_size = 0.04
+for i, wy in enumerate((1.5, 5.0, 8.5, 12.0)):
+    o, ld = light("wash_staff_%d" % i, 'SPOT', (X0 + 0.55, wy, RZ - 0.1), 450.0, WARM, rot=(0, math.radians(22), 0))
+    ld.spot_size = math.radians(70); ld.spot_blend = 0.45; ld.shadow_soft_size = 0.04
 # terminal screen spill (the screen itself is not light-sampled)
 scr_w = SCREEN.matrix_world if False else None
 kM = Matrix.Translation(K) @ Euler((0, 0, K_ROT)).to_matrix().to_4x4()
@@ -782,7 +789,7 @@ light("office_fill", 'AREA', (-1.5, 18.4, PART_Z - 0.03), 160.0, (1.0, 0.82, 0.6
 light("rack_glow", 'AREA', (RACK.x, RACK.y - 0.75, 1.0), 10.0, lin("#2fb6e0"), 0.5, 1.8, rot=(math.pi / 2, 0, 0), glossy=False)
 # cool city glow through the windows and an indigo ambient fill (keeps the shadows in the brand)
 light("window_glow", 'AREA', (X1 + 0.6, 5.5, 2.9), 900.0, lin("#4a5fd8"), 20.0, 5.0, rot=(0, math.radians(-90), 0), glossy=False)
-light("indigo_fill", 'AREA', (0.0, 6.0, RZ - 0.5), 260.0, lin("#4c46c8"), 12.0, 16.0)
+light("indigo_fill", 'AREA', (0.0, 6.0, RZ - 0.5), 120.0, lin("#4c46c8"), 12.0, 16.0)
 # pulse lights: a small cyan point light rides with each pulse to throw a faint pool on the marble
 PULSE_L = []
 for k in range(3):
@@ -853,7 +860,7 @@ for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
 sc.view_settings.exposure = 0.0
 
 # cheap haze: mist pass in the compositor, an indigo veil that thickens with distance (no volumes)
-HAZE = (0.030, 0.028, 0.070)
+HAZE = (0.018, 0.017, 0.046)
 try:
     sc.view_layers[0].use_pass_mist = True
     ng = bpy.data.node_groups.new("haze_comp", "CompositorNodeTree")
