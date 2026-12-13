@@ -934,19 +934,26 @@ def _stats(st):
     key = txt.split("|")[-1].strip().split(" ")[0] if "|" in txt else txt[:20]
     if key != _T["last"]:
         _T["last"] = key; print("  [%.1f s] %s" % (time.time() - _T["t0"], txt.split("|")[-1].strip()[:70]), flush=True)
+def _plain(m, col):
+    nt = m.node_tree; N = nt.nodes
+    out = [n for n in N if n.bl_idname == "ShaderNodeOutputMaterial"][0]
+    for n in list(N):
+        if n is not out: N.remove(n)
+    b = N.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = lin(col); b.inputs["Roughness"].default_value = 0.6
+    nt.links.new(b.outputs[0], out.inputs["Surface"])
 def variant(v):
     # TEMP profiling: frames > 300 render frame ((f-1)%300)+1 with one cost knob changed
-    if v == 1: sc.render.use_motion_blur = False
-    if v == 2: cy.diffuse_bounces = 0
+    if v == 1:
+        for m in (M_FLOOR, M_WALL, M_CEIL, M_PLASTER): _plain(m, "#a08a6a")
+    if v == 2:
+        for m in (M_PAGE_L, M_PAGE_RU, M_EDGE): _plain(m, "#e0d6c0")
     if v == 3:
-        for o in sc.objects:
-            if o.name.startswith("screen_"): o.visible_shadow = False
-    if v == 4: cy.use_denoising = False
-    if v == 5:
-        for m in bpy.data.materials:
-            for n in list(m.node_tree.nodes) if m.node_tree else []:
-                if n.bl_idname == "ShaderNodeBump": m.node_tree.nodes.remove(n)
-    if v == 6: cy.adaptive_threshold = 0.2
+        for o in list(sc.objects):
+            if o.type == 'LIGHT' and o.name not in ("sun", "indigo_fill"): bpy.data.objects.remove(o)
+    if v == 4: cam_d.dof.use_dof = False
+    if v == 5: cy.max_bounces = 2; cy.transmission_bounces = 0; cy.transparent_max_bounces = 2
+    if v == 6:
+        for m in (M_WALNUT, M_WALNUT_V): _plain(m, "#3a2417")
 for f in range(A.start, A.end + 1):
     v = (f - 1) // NF
     if v: variant(v)
