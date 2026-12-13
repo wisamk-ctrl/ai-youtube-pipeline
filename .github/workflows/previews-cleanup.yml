@@ -1,0 +1,42 @@
+name: previews-cleanup
+# One-off (2026-12-13): moves the media still on the `previews` branch to the `preview-media` release and replaces
+# the branch with one commit without history. Run it with apply=false first and read the list. scripts/previews_cleanup.py
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "true uploads, commits and pushes; false only lists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: previews-branch-4   # the same group as every job that pushes `previews`
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          path: main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: previews
+          path: work/previews
+      - name: Move the media and drop the history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work/previews
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 ../../main/scripts/previews_cleanup.py . ${{ inputs.apply && '--apply' || '' }}
