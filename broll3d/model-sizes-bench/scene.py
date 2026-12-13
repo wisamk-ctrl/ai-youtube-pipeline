@@ -296,7 +296,7 @@ def mat_esd_mat():
     col = nb.mix(dust, col, (0.22, 0.22, 0.22))
     p = principled(nb, Roughness=0.72)
     nb.l(col, p.inputs["Base Color"])
-    r = nb.math("SUBTRACT", nb.math("MULTIPLY_ADD", fine, 0.12, 0.70), nb.math("MULTIPLY", wipe, 0.22))
+    r = nb.math("SUBTRACT", nb.math("MULTIPLY_ADD", fine, 0.10, 0.80), nb.math("MULTIPLY", wipe, 0.10))
     r = nb.math("ADD", r, nb.math("MULTIPLY", dust, 0.3))
     nb.l(r, p.inputs["Roughness"])
     bump = nb.n("ShaderNodeBump", i_Strength=0.3, i_Distance=0.0003)
@@ -322,7 +322,7 @@ def mat_block_wall():
     patch = nb.noise(tc.outputs["Object"], 1.6, 3.0, 0.6)
     base = (0.050, 0.052, 0.060)
     col = nb.mix(nb.math("MULTIPLY_ADD", patch, 0.9, -0.3), base, (0.032, 0.034, 0.042))
-    col = nb.mix(grout, col, (0.020, 0.020, 0.024))
+    col = nb.mix(nb.math("MULTIPLY", grout, 0.6), col, (0.026, 0.027, 0.032))
     p = principled(nb, Roughness=0.85)
     nb.l(col, p.inputs["Base Color"])
     bump = nb.n("ShaderNodeBump", i_Strength=0.6, i_Distance=0.004)
@@ -331,7 +331,7 @@ def mat_block_wall():
     return m
 
 
-def mat_led(name, strength=40.0, idle=(0.25, 0.80, 0.95)):
+def mat_led(name, strength=60.0, idle=(0.25, 0.80, 0.95)):
     """LED lens. Object colour drives it: R = warm (0 idle cyan .. 1 gold), G = brightness."""
     m = new_mat(name)
     nb = NB(m)
@@ -580,8 +580,8 @@ def build_small(M):
     led_boxes("S_led", [(0.047, -0.0004, 0.0095), (0.054, -0.0004, 0.0095), (0.040, -0.0004, 0.0095)],
               (0.0022, 0.0012, 0.0016), M, g, "S", 0.0, 0.22, 1.25)
     # rear power lead and the antenna stub of the edge box
-    cyl_object("S_antenna", [((-W * 0.42, D - 0.004, H + 0.003 + 0.030), 0.0042, 0.060)], M["rubber"], axis="Z",
-               parent=g)
+    # light-pipe strip along the lower front edge
+    led_boxes("S_pipe", [(-0.006, -0.0003, 0.0052)], (0.100, 0.0010, 0.0016), M, g, "S", 0.05, 0.12, 1.0)
     return g
 
 
@@ -604,7 +604,7 @@ def build_mid(M):
     bay_x0, bay_x1 = -0.170, 0.190
     n = 16
     bw = (bay_x1 - bay_x0) / n
-    trays, latches, leds = [], [], []
+    trays, latches, leds, pipes = [], [], [], []
     rng = np.random.default_rng(3)
     for i in range(n):
         x = bay_x0 + (i + 0.5) * bw
@@ -612,10 +612,13 @@ def build_mid(M):
         trays.append(((x, -0.002 - seat, H / 2 - 0.004), (bw - 0.0016, 0.004, H - 0.022)))
         latches.append(((x + bw * 0.30, -0.0045 - seat, H / 2 - 0.006), (0.0040, 0.0016, H - 0.034)))
         leds.append((x - bw * 0.22, -0.0043 - seat, H - 0.0135))
+        pipes.append((x - bw * 0.36, -0.0042 - seat, H / 2 - 0.006))
     boxes_object("M_trays", trays, M["chassis_dark"], bevel=0.0005, segs=1, parent=g, front_mat=M["perf_fine"])
     boxes_object("M_latches", latches, M["plastic"], bevel=0.0006, segs=2, parent=g)
     for k in range(4):
         led_boxes(f"M_led{k}", leds[k * 4:(k + 1) * 4], (0.0026, 0.0010, 0.0016), M, g, "M", 0.10 + 0.22 * k)
+        led_boxes(f"M_pipe{k}", pipes[k * 4:(k + 1) * 4], (0.0013, 0.0010, 0.046), M, g, "M", 0.10 + 0.22 * k,
+                  0.10, 0.75)
     # left control panel: power button, three status LEDs, a USB port; right: vent slot plate
     cyl_object("M_button", [((-0.200, -0.001, H * 0.66), 0.0036, 0.002)], M["chrome"], segs=24, parent=g)
     led_boxes("M_panel_led", [(-0.200, -0.0006, H * 0.44), (-0.200, -0.0006, H * 0.36), (-0.200, -0.0006, H * 0.28)],
@@ -639,6 +642,11 @@ def build_large(M):
                  M["chassis"], bevel=0.0004, segs=1, parent=g)
     cyl_object("L_screws", [((x, y, H + 0.0011), 0.0030, 0.0012) for x in (-0.19, -0.06, 0.06, 0.19)
                             for y in (0.03, 0.26)], M["tin"], axis="Z", parent=g)
+    # side intake vents (perforated panels on both flanks)
+    boxes_object("L_sidevent", [((sx * (W / 2 + 0.0004), 0.20, 0.135), (0.0012, 0.30, 0.17)) for sx in (-1, 1)],
+                 M["perf_side"], bevel=0.0, smooth=False, parent=g)
+    boxes_object("M_sideseam", [((sx * (W / 2 + 0.0003), 0.40, 0.131), (0.0008, 0.004, 0.25)) for sx in (-1, 1)],
+                 M["black"], bevel=0.0, parent=g)
     # blank sticker (asset tag, no print) on the lid
     boxes_object("L_sticker", [((0.12, 0.10, H + 0.00125), (0.050, 0.022, 0.0002))], M["sticker"], bevel=0.0,
                  parent=g)
@@ -674,6 +682,8 @@ def build_large(M):
         pulls.append(((x, -0.0105 - seat, sz0 + 0.012), (sw * 0.66, 0.006, 0.0055)))
         rails.append(((x - sw * 0.30, -0.0070 - seat, sz0 + 0.0090), (0.0030, 0.004, 0.009)))
         rails.append(((x + sw * 0.30, -0.0070 - seat, sz0 + 0.0090), (0.0030, 0.004, 0.009)))
+        led_boxes(f"L_sled_pipe{i}", [(x - sw * 0.33, -0.0054 - seat, (sz0 + sz1) / 2 + 0.010)],
+                  (0.0016, 0.0010, 0.088), M, g, "L", 0.05 + 0.085 * i, 0.10, 0.8)
         led_boxes(f"L_sled_led{i}", [(x + sw * 0.30, -0.0054 - seat, sz1 - 0.010 - j * 0.0065) for j in range(3)],
                   (0.0034, 0.0010, 0.0022), M, g, "L", 0.05 + 0.085 * i, 0.16, 1.0)
     boxes_object("L_sleds", faces, M["chassis_dark"], bevel=0.0006, segs=1, parent=g, front_mat=M["perf_coarse"])
@@ -709,6 +719,7 @@ def build_scene(preview):
         "chassis_dark": mat_powder("chassis_dark", (0.018, 0.019, 0.022), rough=0.45),
         "perf_fine": mat_perf("perf_fine", pitch=0.0026, r=0.0010),
         "perf_coarse": mat_perf("perf_coarse", pitch=0.0042, r=0.00165),
+        "perf_side": mat_perf("perf_side", base=(0.05, 0.052, 0.058), pitch=0.0050, r=0.0019, axis="YZ"),
         "perf_see": mat_perf("perf_see", pitch=0.0050, r=0.0021, transparent=True),
         "black": mat_simple("black", (0.006, 0.006, 0.007), 0.6),
         "rubber": mat_simple("rubber", (0.012, 0.012, 0.013), 0.75, bumpscale=600.0),
@@ -785,11 +796,6 @@ def build_scene(preview):
         rr = 0.075 + 0.004 * math.sin(k * 1.7)
         coil.append((-0.86 + rr * math.cos(a) * 1.15, 0.42 + rr * math.sin(a), 0.0038 + 0.0055 * (k / 60)))
     cable("coil", coil, 0.0028, M["power"])
-    sd = link(bpy.data.objects.new("screwdriver", None))
-    sd.location = (-0.12, -0.36, 0.0)
-    sd.rotation_euler = (0, 0, math.radians(-28))
-    cyl_object("sd_handle", [((0, 0.0, 0.0115), 0.0115, 0.095)], M["plastic"], segs=6, axis="X", parent=sd, bevel=0.002)
-    cyl_object("sd_shaft", [((0.105, 0.0, 0.0115), 0.0028, 0.12)], M["chrome"], segs=16, axis="X", parent=sd)
 
     # ------------------------------------------------------------------ background: shelving left, rack right
     shelf = []
@@ -844,7 +850,7 @@ def build_scene(preview):
     key.location = (0.05, 0.25, 1.75)
     aim(key, (0.0, 0.05, 0.0))
     # cyan rim from behind-left, grazing the lids and fins
-    rim = area("rim_cyan", (-1.1, 1.2, 0.95), (0, 0, 0), 0.6, 45.0, CYAN, spread=40, sy=0.25)
+    rim = area("rim_cyan", (-1.1, 1.2, 0.95), (0, 0, 0), 0.6, 30.0, CYAN, spread=40, sy=0.25)
     aim(rim, (-0.05, 0.2, 0.20))
     # azure kicker from behind-right
     kick = area("kick_azure", (1.3, 1.1, 0.70), (0, 0, 0), 0.5, 35.0, AZURE, spread=45, sy=0.25)
@@ -854,7 +860,7 @@ def build_scene(preview):
     aim(fill, (0.0, 0.0, 0.10))
     # wall wash: soft azure/indigo pool on the block wall behind the units
     ww = bpy.data.lights.new("wall_wash", "SPOT")
-    ww.energy = 120.0
+    ww.energy = 80.0
     ww.color = (0.40, 0.42, 1.0)
     ww.spot_size = math.radians(55)
     ww.spot_blend = 1.0
@@ -870,10 +876,10 @@ def build_scene(preview):
         d.shape = "RECTANGLE"
         d.size = {"S": 0.03, "M": 0.36, "L": 0.38}[key_]
         d.size_y = {"S": 0.01, "M": 0.06, "L": 0.13}[key_]
-        d.spread = math.radians(120)
+        d.spread = math.radians(100)
         ob = link(bpy.data.objects.new("spill_" + key_, d))
         ob.location = world_of(g, loc)
-        ob.rotation_euler = (math.radians(-90), 0, math.radians(UNITS[key_][2]))   # facing -Y
+        ob.rotation_euler = (math.radians(-58), 0, math.radians(UNITS[key_][2]))   # facing -Y
         ob.visible_camera = False
         ob.visible_glossy = False
         SPILL[key_] = (d, pw)
@@ -927,7 +933,7 @@ def update_frame(scn, ctx, f):
     for key, (d, pw) in ctx["spill"].items():
         wv = warm(t, *WIN[key])
         d.color = tuple((1 - wv) * c0 + wv * c1 for c0, c1 in zip((0.35, 0.85, 1.0), (1.0, 0.70, 0.30)))
-        d.energy = pw * (0.6 + 9.0 * wv)
+        d.energy = pw * (0.8 + 30.0 * wv)
     # rack focus: small unit at the loop start/end, then the mid, then the big chassis, and back
     wS = 1 - ss(0.14, 0.22, t) + ss(0.76, 0.86, t)
     wM = ss(0.14, 0.22, t) * (1 - ss(0.28, 0.36, t)) + ss(0.64, 0.72, t) * (1 - ss(0.76, 0.86, t))
