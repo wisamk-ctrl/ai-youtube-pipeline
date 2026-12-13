@@ -292,7 +292,8 @@ def fibre(m):
     head = g.mr(f, 0.0, 0.006, 0.3, 1.0)                                           # soft head
     e = g.m('MULTIPLY', g.m('MULTIPLY', gate, g.m('EXPONENT', g.m('MULTIPLY', f, -LAM / 0.09))), head)
     g.L.new(g.mix(g.m('GREATER_THAN', h2, 0.8), lin("#22D3EE"), lin("#3B82F6")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY_ADD', e, 16.0, 0.035), g.b.inputs["Emission Strength"])
+    drop = g.mr(ps[2], ZT - 0.25, ZT - 0.05, 0.5, 1.0)                              # vertical drops: dimmer pulses
+    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY_ADD', e, 16.0, 0.035), drop), g.b.inputs["Emission Strength"])
 fibre(M_FIB)
 
 # inference server light bar: when a pulse reaches this cabinet, one server (chosen by the slot hash) lights and fades

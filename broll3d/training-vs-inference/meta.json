@@ -1,0 +1,17 @@
+{
+  "slug": "training-vs-inference",
+  "key": "giant amber training pod beside cyan request-lit inference cabinets",
+  "says": "Two kinds of AI compute in one dark hall. On the left, one enormous training pod runs flat out: a wall of spinning exhaust fans glowing amber from the hot interior, and a long side lined with amber status lights. On the right, rows of small inference cabinets are fed by overhead fibres; cyan request pulses stream in along them, and each time one arrives a single server lights up briefly and fades. One big steady burn versus a never-ending stream of small requests.",
+  "topics": ["training vs inference", "cost of AI inference", "per-token cost", "AI compute demand", "pretraining", "serving AI models", "requests and tokens", "inference chips", "data-centre energy", "amortising training cost"],
+  "avoid": "Lines about liquid or immersion cooling (the pod is air-cooled), about one named company, chip or country, or about a model learning while it answers (the inference side only serves requests).",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 43,
+  "sec_per_frame_1440": 79,
+  "sec_per_frame_note": "GitHub runner, 16 spp, adaptive 0.07, OIDN albedo+normal ACCURATE, auto-tile off. 1080p 43 s on Intel Xeon 6975P-C x4; 1440p 79 s on AMD EPYC 9V45 x4. Runner CPUs vary: the same 1440p frame took 136-181 s on slower runner hardware (log_*.txt now prints the CPU model).",
+  "version": 3,
+  "renderer": "Blender 5.3 Cycles CPU (bpy), built from nothing by scene.py",
+  "colours": ["#F59E0B (pod interior glow, status LEDs, floor pool)", "#D9B13B (a few gold LEDs in the pod's status wall)", "#22D3EE (request pulses, server light bars)", "#3B82F6 (standby LEDs, far-wall back light)", "#6A4FD0 (violet roof ambient)", "#5A4CC0 (violet-blue mist)", "#0B0A2A (world)", "cool white pendant spots, warm white grazing spots"]
+}
