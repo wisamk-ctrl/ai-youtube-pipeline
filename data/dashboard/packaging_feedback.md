@@ -2,7 +2,7 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (34 with views; median 25 views in the first two days)
+## Shorts (34 with views; median 24 views in the first two days)
 
 Drew the most:
 - Microsoft Sets Copilot Deadline (116)
@@ -18,8 +18,8 @@ Drew the least:
 - G42 Completes First 200MW Phase (3)
 - Air Force Cloud Hack Reported (1)
 
-Names in the title (in 3+ Shorts), by median views against 25 overall:
-- OpenAI: 26 over 8 Shorts
+Names in the title (in 3+ Shorts), by median views against 24 overall:
+- OpenAI: 25 over 8 Shorts
 - Microsoft: 19 over 3 Shorts
 - Anthropic: 15 over 3 Shorts
 
