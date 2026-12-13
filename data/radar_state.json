@@ -6777,6 +6777,19 @@
    }
   }
  },
+ "aratako": {
+  "first_seen": "2026-12-13",
+  "name": "Aratako",
+  "status": "candidate",
+  "weeks": {
+   "2026-W51": {
+    "score": 0.54,
+    "signals": 1,
+    "sources": 0,
+    "track": "models"
+   }
+  }
+ },
  "arborares1983h": {
   "first_seen": "2026-11-20",
   "name": "ARBOR ARES-1983H",
@@ -10115,6 +10128,19 @@
     "signals": 1,
     "sources": 0,
     "track": "agents"
+   }
+  }
+ },
+ "bienenelfemini": {
+  "first_seen": "2026-12-13",
+  "name": "Bienenelfe-Mini",
+  "status": "candidate",
+  "weeks": {
+   "2026-W51": {
+    "score": 2.0,
+    "signals": 0,
+    "sources": 2,
+    "track": "models"
    }
   }
  },
@@ -33514,9 +33540,9 @@
     "track": "other"
    },
    "2026-W51": {
-    "score": 2.0,
+    "score": 1.0,
     "signals": 0,
-    "sources": 2,
+    "sources": 1,
     "track": "other"
    }
   }
@@ -45007,7 +45033,7 @@
     "track": "models"
    },
    "2026-W51": {
-    "score": 0.86,
+    "score": 0.78,
     "signals": 1,
     "sources": 0,
     "track": "models"
@@ -45843,9 +45869,9 @@
     "track": "other"
    },
    "2026-W51": {
-    "score": 4.0,
+    "score": 5.0,
     "signals": 0,
-    "sources": 4,
+    "sources": 5,
     "track": "other"
    }
   }
@@ -46724,8 +46750,8 @@
     "track": "agents"
    },
    "2026-W51": {
-    "score": 1.21,
-    "signals": 2,
+    "score": 0.71,
+    "signals": 1,
     "sources": 0,
     "track": "agents"
    }
@@ -48447,9 +48473,9 @@
     "track": "other"
    },
    "2026-W51": {
-    "score": 1.0,
+    "score": 2.0,
     "signals": 0,
-    "sources": 1,
+    "sources": 2,
     "track": "other"
    }
   }
@@ -56028,9 +56054,9 @@
     "track": "other"
    },
    "2026-W51": {
-    "score": 3.0,
+    "score": 4.0,
     "signals": 0,
-    "sources": 3,
+    "sources": 4,
     "track": "other"
    }
   }
@@ -56577,7 +56603,7 @@
     "track": "models"
    },
    "2026-W51": {
-    "score": 1.18,
+    "score": 1.14,
     "signals": 1,
     "sources": 0,
     "track": "models"
@@ -61589,7 +61615,7 @@
     "track": "agents"
    },
    "2026-W51": {
-    "score": 1.83,
+    "score": 1.84,
     "signals": 1,
     "sources": 0,
     "track": "agents"
@@ -71846,9 +71872,9 @@
     "track": "other"
    },
    "2026-W51": {
-    "score": 37.0,
+    "score": 36.0,
     "signals": 0,
-    "sources": 37,
+    "sources": 36,
     "track": "other"
    }
   }
@@ -74174,7 +74200,7 @@
     "track": "models"
    },
    "2026-W51": {
-    "score": 0.82,
+    "score": 0.86,
     "signals": 1,
     "sources": 0,
     "track": "models"
@@ -82716,7 +82742,7 @@
   "status": "candidate",
   "weeks": {
    "2026-W51": {
-    "score": 0.98,
+    "score": 0.99,
     "signals": 1,
     "sources": 0,
     "track": "agents"

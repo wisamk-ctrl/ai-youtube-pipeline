@@ -3736,37 +3736,6 @@
    }
   ]
  },
- "24cb740d75": {
-  "item_id": "24cb740d75",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Siri AI",
-    "kind": "product",
-    "track": "agents",
-    "role": "subject"
-   },
-   {
-    "name": "Apple",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   },
-   {
-    "name": "Apple Intelligence",
-    "kind": "product",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "iPhone 18",
-    "kind": "product",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
  "5281c4c4f0": {
   "item_id": "5281c4c4f0",
   "event": "regulation",
@@ -7568,25 +7537,6 @@
   "mentions": [
    {
     "name": "Intel",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   }
-  ]
- },
- "057d28cd34": {
-  "item_id": "057d28cd34",
-  "event": "opinion",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Intel",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "Nvidia",
     "kind": "org",
     "track": "chips",
     "role": "subject"
@@ -14101,113 +14051,6 @@
    }
   ]
  },
- "0e311d470b": {
-  "item_id": "0e311d470b",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "YouTube",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
-   }
-  ]
- },
- "d8568b7e23": {
-  "item_id": "d8568b7e23",
-  "event": "opinion",
-  "region": "unknown",
-  "mentions": []
- },
- "eda5c871ae": {
-  "item_id": "eda5c871ae",
-  "event": "other",
-  "region": "unknown",
-  "mentions": []
- },
- "3496608a1d": {
-  "item_id": "3496608a1d",
-  "event": "partnership",
-  "region": "other",
-  "mentions": [
-   {
-    "name": "Sewilam",
-    "kind": "person",
-    "track": "other",
-    "role": "subject"
-   }
-  ]
- },
- "3fa1de0dec": {
-  "item_id": "3fa1de0dec",
-  "event": "opinion",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Hugging Face",
-    "kind": "org",
-    "track": "models",
-    "role": "subject"
-   }
-  ]
- },
- "bbd19abcc7": {
-  "item_id": "bbd19abcc7",
-  "event": "opinion",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Anthropic",
-    "kind": "org",
-    "track": "models",
-    "role": "subject"
-   },
-   {
-    "name": "Nvidia",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "Claude",
-    "kind": "model",
-    "track": "models",
-    "role": "mentioned"
-   }
-  ]
- },
- "deb1d2e376": {
-  "item_id": "deb1d2e376",
-  "event": "partnership",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "SpaceX",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "Grok",
-    "kind": "model",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "Anthropic",
-    "kind": "org",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "Alphabet",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
  "61bbc8eb80": {
   "item_id": "61bbc8eb80",
   "event": "research",
@@ -14230,82 +14073,6 @@
     "name": "Apple",
     "kind": "org",
     "track": "other",
-    "role": "subject"
-   }
-  ]
- },
- "be70246ea0": {
-  "item_id": "be70246ea0",
-  "event": "research",
-  "region": "cn",
-  "mentions": [
-   {
-    "name": "DeepSeek",
-    "kind": "org",
-    "track": "models",
-    "role": "subject"
-   }
-  ]
- },
- "20e3a9cddc": {
-  "item_id": "20e3a9cddc",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Devin Singletary",
-    "kind": "person",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "New York Giants",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   },
-   {
-    "name": "San Francisco 49ers",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
- "62acc2b0d2": {
-  "item_id": "62acc2b0d2",
-  "event": "opinion",
-  "region": "cn",
-  "mentions": [
-   {
-    "name": "Huawei",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "Nvidia",
-    "kind": "org",
-    "track": "chips",
-    "role": "mentioned"
-   },
-   {
-    "name": "Gavin Baker",
-    "kind": "person",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
- "58f17a0c92": {
-  "item_id": "58f17a0c92",
-  "event": "research",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Qualcomm",
-    "kind": "org",
-    "track": "chips",
     "role": "subject"
    }
   ]
@@ -14679,12 +14446,6 @@
    }
   ]
  },
- "f270cad52b": {
-  "item_id": "f270cad52b",
-  "event": "other",
-  "region": "other",
-  "mentions": []
- },
  "972534bd79": {
   "item_id": "972534bd79",
   "event": "launch",
@@ -14707,25 +14468,6 @@
     "kind": "org",
     "track": "models",
     "role": "mentioned"
-   }
-  ]
- },
- "98504c1384": {
-  "item_id": "98504c1384",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "OpenAI",
-    "kind": "org",
-    "track": "models",
-    "role": "subject"
-   },
-   {
-    "name": "Anthropic",
-    "kind": "org",
-    "track": "models",
-    "role": "subject"
    }
   ]
  },
@@ -14763,31 +14505,6 @@
     "kind": "org",
     "track": "other",
     "role": "subject"
-   }
-  ]
- },
- "f9cc88ba26": {
-  "item_id": "f9cc88ba26",
-  "event": "opinion",
-  "region": "cn",
-  "mentions": [
-   {
-    "name": "Gavin Baker",
-    "kind": "person",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "Huawei",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "Nvidia",
-    "kind": "org",
-    "track": "chips",
-    "role": "mentioned"
    }
   ]
  },
@@ -15904,25 +15621,6 @@
    }
   ]
  },
- "5c1587c14f": {
-  "item_id": "5c1587c14f",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Slade Nagle",
-    "kind": "person",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "Florida State University",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
  "603e7333ed": {
   "item_id": "603e7333ed",
   "event": "other",
@@ -16084,25 +15782,6 @@
     "name": "Nvidia",
     "kind": "org",
     "track": "chips",
-    "role": "mentioned"
-   }
-  ]
- },
- "da3fd77e53": {
-  "item_id": "da3fd77e53",
-  "event": "research",
-  "region": "other",
-  "mentions": [
-   {
-    "name": "Arm",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "SoftBank",
-    "kind": "org",
-    "track": "other",
     "role": "mentioned"
    }
   ]
@@ -29800,12 +29479,6 @@
     "role": "subject"
    }
   ]
- },
- "211ceeba28": {
-  "item_id": "211ceeba28",
-  "event": "other",
-  "region": "other",
-  "mentions": []
  },
  "a95874f5b2": {
   "item_id": "a95874f5b2",
@@ -69663,49 +69336,6 @@
   "region": "unknown",
   "mentions": []
  },
- "02be5c62da": {
-  "item_id": "02be5c62da",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Meta",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "Muse",
-    "kind": "product",
-    "track": "agents",
-    "role": "mentioned"
-   },
-   {
-    "name": "OpenAI",
-    "kind": "org",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "Jony Ive",
-    "kind": "person",
-    "track": "other",
-    "role": "mentioned"
-   },
-   {
-    "name": "Sam Altman",
-    "kind": "person",
-    "track": "other",
-    "role": "mentioned"
-   },
-   {
-    "name": "Apple",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
  "1c27263cf0": {
   "item_id": "1c27263cf0",
   "event": "other",
@@ -69999,37 +69629,6 @@
    }
   ]
  },
- "9c72c030bf": {
-  "item_id": "9c72c030bf",
-  "event": "benchmark",
-  "region": "unknown",
-  "mentions": [
-   {
-    "name": "Google",
-    "kind": "org",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "Moonshot AI",
-    "kind": "org",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "Kimi Delta Attention",
-    "kind": "product",
-    "track": "models",
-    "role": "mentioned"
-   },
-   {
-    "name": "MoonViT-V2",
-    "kind": "model",
-    "track": "models",
-    "role": "mentioned"
-   }
-  ]
- },
  "701753381c": {
   "item_id": "701753381c",
   "event": "opinion",
@@ -70178,19 +69777,6 @@
     "kind": "org",
     "track": "models",
     "role": "mentioned"
-   }
-  ]
- },
- "7737346fb5": {
-  "item_id": "7737346fb5",
-  "event": "other",
-  "region": "eu",
-  "mentions": [
-   {
-    "name": "Hetzner",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
    }
   ]
  },
@@ -70971,25 +70557,6 @@
    }
   ]
  },
- "3d75360807": {
-  "item_id": "3d75360807",
-  "event": "other",
-  "region": "unknown",
-  "mentions": [
-   {
-    "name": "OpenClaw",
-    "kind": "product",
-    "track": "agents",
-    "role": "mentioned"
-   },
-   {
-    "name": "Hostinger",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
-   }
-  ]
- },
  "5a8e4183f6": {
   "item_id": "5a8e4183f6",
   "event": "launch",
@@ -71226,12 +70793,6 @@
    }
   ]
  },
- "a7961fe021": {
-  "item_id": "a7961fe021",
-  "event": "other",
-  "region": "unknown",
-  "mentions": []
- },
  "f07de7d064": {
   "item_id": "f07de7d064",
   "event": "other",
@@ -71431,19 +70992,6 @@
     "kind": "org",
     "track": "other",
     "role": "mentioned"
-   }
-  ]
- },
- "42c08ebbd5": {
-  "item_id": "42c08ebbd5",
-  "event": "other",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Cursor",
-    "kind": "product",
-    "track": "agents",
-    "role": "subject"
    }
   ]
  },
@@ -71993,25 +71541,6 @@
    }
   ]
  },
- "4a5fb22e63": {
-  "item_id": "4a5fb22e63",
-  "event": "opinion",
-  "region": "us",
-  "mentions": [
-   {
-    "name": "Broadcom",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "Marvell Technology",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   }
-  ]
- },
  "c3069ed9a2": {
   "item_id": "c3069ed9a2",
   "event": "acquisition",
@@ -72028,25 +71557,6 @@
     "kind": "org",
     "track": "other",
     "role": "mentioned"
-   }
-  ]
- },
- "e59ea93cc8": {
-  "item_id": "e59ea93cc8",
-  "event": "other",
-  "region": "cn",
-  "mentions": [
-   {
-    "name": "Huawei",
-    "kind": "org",
-    "track": "chips",
-    "role": "subject"
-   },
-   {
-    "name": "Ascend",
-    "kind": "chip",
-    "track": "chips",
-    "role": "subject"
    }
   ]
  },
@@ -72588,12 +72098,6 @@
    }
   ]
  },
- "876e4a43ca": {
-  "item_id": "876e4a43ca",
-  "event": "other",
-  "region": "unknown",
-  "mentions": []
- },
  "6ad748d7e6": {
   "item_id": "6ad748d7e6",
   "event": "benchmark",
@@ -72688,31 +72192,6 @@
    },
    {
     "name": "Council on Foreign Relations",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
- "29de6d5221": {
-  "item_id": "29de6d5221",
-  "event": "other",
-  "region": "unknown",
-  "mentions": [
-   {
-    "name": "Amazon",
-    "kind": "org",
-    "track": "models",
-    "role": "subject"
-   },
-   {
-    "name": "Meta",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   },
-   {
-    "name": "DeepLearning.AI",
     "kind": "org",
     "track": "other",
     "role": "mentioned"
@@ -72986,50 +72465,6 @@
    }
   ]
  },
- "00940e2de3": {
-  "item_id": "00940e2de3",
-  "event": "other",
-  "region": "other",
-  "mentions": [
-   {
-    "name": "IEC",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "Jordan News Agency",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
- "70d10155a5": {
-  "item_id": "70d10155a5",
-  "event": "other",
-  "region": "other",
-  "mentions": [
-   {
-    "name": "Nour Abu Ghoush",
-    "kind": "person",
-    "track": "other",
-    "role": "subject"
-   },
-   {
-    "name": "United Nations",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   },
-   {
-    "name": "Jordan News Agency",
-    "kind": "org",
-    "track": "other",
-    "role": "mentioned"
-   }
-  ]
- },
  "9a83dac2f1": {
   "item_id": "9a83dac2f1",
   "event": "other",
@@ -73291,19 +72726,6 @@
    }
   ]
  },
- "7c06652f4b": {
-  "item_id": "7c06652f4b",
-  "event": "other",
-  "region": "gulf",
-  "mentions": [
-   {
-    "name": "GITEX Global",
-    "kind": "org",
-    "track": "other",
-    "role": "subject"
-   }
-  ]
- },
  "b68058f1b4": {
   "item_id": "b68058f1b4",
   "event": "other",
@@ -73451,12 +72873,6 @@
     "role": "subject"
    }
   ]
- },
- "a7a32ee3f5": {
-  "item_id": "a7a32ee3f5",
-  "event": "other",
-  "region": "unknown",
-  "mentions": []
  },
  "516319fb18": {
   "item_id": "516319fb18",
@@ -73721,12 +73137,6 @@
     "role": "subject"
    }
   ]
- },
- "1607e8e0c8": {
-  "item_id": "1607e8e0c8",
-  "event": "opinion",
-  "region": "gulf",
-  "mentions": []
  },
  "a2b3a30911": {
   "item_id": "a2b3a30911",
@@ -97555,6 +96965,934 @@
    },
    {
     "name": "Baseten",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "33420a9078": {
+  "item_id": "33420a9078",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Muse Ember 1.1",
+    "kind": "model",
+    "track": "models",
+    "role": "subject"
+   },
+   {
+    "name": "Meta AI",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "9ed54f2bb3": {
+  "item_id": "9ed54f2bb3",
+  "event": "other",
+  "region": "unknown",
+  "mentions": []
+ },
+ "d75ac12f67": {
+  "item_id": "d75ac12f67",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Apple",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Apple Intelligence",
+    "kind": "product",
+    "track": "models",
+    "role": "subject"
+   },
+   {
+    "name": "VoiceOver",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Image Explorer",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "ChatGPT Voice Mode",
+    "kind": "product",
+    "track": "models",
+    "role": "mentioned"
+   },
+   {
+    "name": "Gemini Live",
+    "kind": "product",
+    "track": "models",
+    "role": "mentioned"
+   },
+   {
+    "name": "Vision Pro",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Engadget",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "b8bb30cd22": {
+  "item_id": "b8bb30cd22",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "Aleph Alpha",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Bienenelfe-Mini",
+    "kind": "model",
+    "track": "models",
+    "role": "subject"
+   }
+  ]
+ },
+ "5667306b70": {
+  "item_id": "5667306b70",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "Aleph Alpha",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Bienenelfe-Mini",
+    "kind": "model",
+    "track": "models",
+    "role": "subject"
+   }
+  ]
+ },
+ "14875e9d84": {
+  "item_id": "14875e9d84",
+  "event": "opinion",
+  "region": "unknown",
+  "mentions": [
+   {
+    "name": "Skype",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "25f04be317": {
+  "item_id": "25f04be317",
+  "event": "research",
+  "region": "unknown",
+  "mentions": []
+ },
+ "01a78de029": {
+  "item_id": "01a78de029",
+  "event": "opinion",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Microsoft",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   }
+  ]
+ },
+ "7056379854": {
+  "item_id": "7056379854",
+  "event": "opinion",
+  "region": "cn",
+  "mentions": [
+   {
+    "name": "Huawei",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   }
+  ]
+ },
+ "3e65297d4d": {
+  "item_id": "3e65297d4d",
+  "event": "partnership",
+  "region": "gulf",
+  "mentions": [
+   {
+    "name": "Magna AI",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "OmniOps",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   }
+  ]
+ },
+ "1292208577": {
+  "item_id": "1292208577",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Google",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Gemini 4 Neon",
+    "kind": "model",
+    "track": "models",
+    "role": "subject"
+   }
+  ]
+ },
+ "ed320b91d2": {
+  "item_id": "ed320b91d2",
+  "event": "other",
+  "region": "unknown",
+  "mentions": []
+ },
+ "e01d765dc1": {
+  "item_id": "e01d765dc1",
+  "event": "benchmark",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "BAPCo",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "CrossMark 2",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Windows 11",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "macOS",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Apple Silicon",
+    "kind": "chip",
+    "track": "chips",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "abc7a81461": {
+  "item_id": "abc7a81461",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Marvell",
+    "kind": "org",
+    "track": "chips",
+    "role": "subject"
+   }
+  ]
+ },
+ "4a423acbb9": {
+  "item_id": "4a423acbb9",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Broadcom",
+    "kind": "org",
+    "track": "chips",
+    "role": "subject"
+   },
+   {
+    "name": "Google",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Nvidia",
+    "kind": "org",
+    "track": "chips",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "777ae0d88b": {
+  "item_id": "777ae0d88b",
+  "event": "opinion",
+  "region": "other",
+  "mentions": [
+   {
+    "name": "Nour Abu Ghoush",
+    "kind": "person",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "United Nations",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "7eed096454": {
+  "item_id": "7eed096454",
+  "event": "other",
+  "region": "other",
+  "mentions": [
+   {
+    "name": "IEC",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   }
+  ]
+ },
+ "c94ce81ba4": {
+  "item_id": "c94ce81ba4",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Microsoft",
+    "kind": "org",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Microsoft Outlook",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Anthropic",
+    "kind": "org",
+    "track": "models",
+    "role": "mentioned"
+   },
+   {
+    "name": "New York City Emergency Management Department",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "d176f4ac47": {
+  "item_id": "d176f4ac47",
+  "event": "launch",
+  "region": "other",
+  "mentions": []
+ },
+ "7836f35dac": {
+  "item_id": "7836f35dac",
+  "event": "other",
+  "region": "other",
+  "mentions": []
+ },
+ "00f3eef5f2": {
+  "item_id": "00f3eef5f2",
+  "event": "other",
+  "region": "other",
+  "mentions": [
+   {
+    "name": "Donald Trump",
+    "kind": "person",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "Recep Tayyip Erdoğan",
+    "kind": "person",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "S-400",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "55d3a3c9bd": {
+  "item_id": "55d3a3c9bd",
+  "event": "launch",
+  "region": "unknown",
+  "mentions": [
+   {
+    "name": "OpenClaw",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "GPT-6.3 Astra",
+    "kind": "model",
+    "track": "models",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "d345884e45": {
+  "item_id": "d345884e45",
+  "event": "launch",
+  "region": "unknown",
+  "mentions": [
+   {
+    "name": "OpenClaw",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   }
+  ]
+ },
+ "cc1f19d0be": {
+  "item_id": "cc1f19d0be",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "LangGraph",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "LangChain",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "0829b6b241": {
+  "item_id": "0829b6b241",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "LangGraph SDK",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "LangSmith",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "LangGraph",
+    "kind": "product",
+    "track": "agents",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "0732ea9167": {
+  "item_id": "0732ea9167",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "LangGraph CLI",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "LangGraph API",
+    "kind": "product",
+    "track": "agents",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "1a0fb07d74": {
+  "item_id": "1a0fb07d74",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "LangGraph",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "LangGraph SDK",
+    "kind": "product",
+    "track": "agents",
+    "role": "mentioned"
+   },
+   {
+    "name": "LangChain",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "738fbc44fc": {
+  "item_id": "738fbc44fc",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "LangGraph",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "langchain-core",
+    "kind": "product",
+    "track": "agents",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "04f63ecf47": {
+  "item_id": "04f63ecf47",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "CrewAI",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Serper",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Brave Search",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Tavily",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "299621f09e": {
+  "item_id": "299621f09e",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "CrewAI",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   }
+  ]
+ },
+ "e9f4f48e59": {
+  "item_id": "e9f4f48e59",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "n8n",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "PostgreSQL",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "5da1f47524": {
+  "item_id": "5da1f47524",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "n8n",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   }
+  ]
+ },
+ "29974e70af": {
+  "item_id": "29974e70af",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "n8n",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   }
+  ]
+ },
+ "db119bd96a": {
+  "item_id": "db119bd96a",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "n8n",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "PostgreSQL",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "e47a895dcd": {
+  "item_id": "e47a895dcd",
+  "event": "launch",
+  "region": "eu",
+  "mentions": [
+   {
+    "name": "n8n",
+    "kind": "product",
+    "track": "other",
+    "role": "subject"
+   },
+   {
+    "name": "MySQL",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "3817a4ff4e": {
+  "item_id": "3817a4ff4e",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Microsoft AutoGen",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Microsoft",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "0a5f9d5bee": {
+  "item_id": "0a5f9d5bee",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Microsoft AutoGen",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Microsoft",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Foundry",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Milvus",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "53ea7966c3": {
+  "item_id": "53ea7966c3",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Claude Code",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "OpenTelemetry",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "3f1000d169": {
+  "item_id": "3f1000d169",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Claude Code",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Anthropic",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Fable 5.2",
+    "kind": "model",
+    "track": "models",
+    "role": "mentioned"
+   },
+   {
+    "name": "Opus 5.5",
+    "kind": "model",
+    "track": "models",
+    "role": "mentioned"
+   },
+   {
+    "name": "OpenTelemetry",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "e2ecec11e3": {
+  "item_id": "e2ecec11e3",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Claude Code",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Anthropic",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "VS Code",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "3b83c62d31": {
+  "item_id": "3b83c62d31",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Claude Code",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Anthropic",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Google",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Google Vertex AI",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Claude Desktop",
+    "kind": "product",
+    "track": "agents",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "fa04f5328e": {
+  "item_id": "fa04f5328e",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "Claude Code",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "Anthropic",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Haiku 5.5",
+    "kind": "model",
+    "track": "models",
+    "role": "mentioned"
+   },
+   {
+    "name": "Amazon Bedrock",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Google Vertex AI",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "c0ce63c7f8": {
+  "item_id": "c0ce63c7f8",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "OpenAI Codex",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "OpenAI",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "9b95591301": {
+  "item_id": "9b95591301",
+  "event": "launch",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "GPT-6.3 Astra",
+    "kind": "model",
+    "track": "models",
+    "role": "subject"
+   },
+   {
+    "name": "OpenAI Codex",
+    "kind": "product",
+    "track": "agents",
+    "role": "mentioned"
+   },
+   {
+    "name": "OpenAI",
+    "kind": "org",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Amazon Bedrock",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   },
+   {
+    "name": "Google Vertex AI",
+    "kind": "product",
+    "track": "other",
+    "role": "mentioned"
+   }
+  ]
+ },
+ "b18e8171c0": {
+  "item_id": "b18e8171c0",
+  "event": "other",
+  "region": "us",
+  "mentions": [
+   {
+    "name": "OpenAI Codex",
+    "kind": "product",
+    "track": "agents",
+    "role": "subject"
+   },
+   {
+    "name": "OpenAI",
     "kind": "org",
     "track": "other",
     "role": "mentioned"
