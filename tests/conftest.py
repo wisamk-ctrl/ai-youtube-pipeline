@@ -30,3 +30,12 @@ def _no_release_or_ledger(monkeypatch, tmp_path_factory, request):
     budget.reset()
     yield
     budget.reset()
+
+
+@_pytest.fixture(autouse=True)
+def _no_council_calls(monkeypatch, request):
+    """The review panel calls Claude and the outside models; only its own tests (test_council*) run it."""
+    if request.module.__name__.split(".")[-1].startswith("test_council"):
+        return
+    from pipeline.scripting import council
+    monkeypatch.setattr(council, "run", lambda *a, **k: None)

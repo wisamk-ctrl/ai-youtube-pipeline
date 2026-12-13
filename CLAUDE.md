@@ -34,6 +34,10 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
 - **Hear a voice change before rendering it** (founder 2026-11-30). After any change of words, delivery or
   pronunciation, run phase `voicelisten` first: it voices only the changed lines and returns one audio file. Render
   only after the founder has heard it.
+- **Review every episode twice** (founder 2026-12-13). The script gets the review panel in the pipeline
+  (`council.md`: five advisors, peer review, a chairman's verdict, plus GPT / Gemini / DeepSeek when their keys
+  are set; advisory, on the review issue). When a draft lands, run the x10 pass on the rendered video in a
+  session: `docs/X10_REVIEW.md`. `/ultrareview` is for pipeline code changes only.
 
 ## Current state
 Read `docs/STATUS.md` first: what is done, this week's episode, and the founder's open items.

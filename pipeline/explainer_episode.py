@@ -394,6 +394,8 @@ def _save(ep_dir: Path, script: str, crit: Any, items: list[NewsItem], cfg: dict
         "# Checks\n\n" + "\n".join(f"- **{k}**: {v}" for k, v in summary.items() if k != "open_problems")
         + ("\n\n## Still open\n" + "\n".join(f"- {p}" for p in left) if left else "\n\nNo open length or opening problems.")
         + "\n", encoding="utf-8")
+    from pipeline.scripting import council
+    council.run_safely(ep_dir, cfg, script)            # the review panel's verdict → council.md (advisory)
     return summary
 
 

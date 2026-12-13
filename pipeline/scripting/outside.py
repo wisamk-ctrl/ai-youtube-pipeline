@@ -1,0 +1,77 @@
+"""Outside readers for the review panel (founder 2026-12-13): GPT, Gemini and DeepSeek each read the script
+beside the Claude council (pipeline/scripting/council.py).
+
+Each provider runs only when its key (repo secret) AND its model (settings.yaml scripting.council.<p>_model)
+are set; otherwise it is "not run", never an error. A timeout or an HTTP error is "not run" too: the panel is
+advisory and must never stop a week.
+
+Standing rule: the founder's name and the channel name never go to an outside AI tool. `scrub` replaces them
+(after dropping Arabic diacritics, which would hide «كِشِّك» from a plain match) before any request is built.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from typing import Any, Callable
+
+import requests
+
+PROVIDERS: dict[str, tuple[str, str]] = {
+    "openai": ("OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions"),
+    "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"),
+    "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com/chat/completions"),
+}
+_DIACRITICS = re.compile(r"[ً-ْٰـ]")     # harakat, superscript alef, tatweel
+_SHOW_WORDS = ("ai this week", "أسبوع الذكاء الاصطناعي")
+
+
+def scrub(text: str, terms: list[str]) -> str:
+    """The text with the host's name → "the host" and the channel's name → "the show". Longest terms first,
+    so "Wissam Kishek" goes before "Wissam"; a name already replaced is not replaced again."""
+    out = _DIACRITICS.sub("", text)
+    for term in sorted({t for t in terms if t}, key=len, reverse=True):
+        word = "the show" if any(s in term.lower() for s in _SHOW_WORDS) else "the host"
+        out = re.sub(re.escape(_DIACRITICS.sub("", term)), word, out, flags=re.IGNORECASE)
+    return re.sub(r"the host(\s+the host)+", "the host", out)
+
+
+def _request(provider: str, model: str, brief: str, script: str, key: str) -> tuple[str, dict, dict]:
+    env, url = PROVIDERS[provider]
+    if provider == "gemini":
+        return (url.format(model=model), {"x-goog-api-key": key, "Content-Type": "application/json"},
+                {"systemInstruction": {"parts": [{"text": brief}]},
+                 "contents": [{"role": "user", "parts": [{"text": script}]}]})
+    return (url, {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            {"model": model, "messages": [{"role": "system", "content": brief}, {"role": "user", "content": script}]})
+
+
+def _text(provider: str, body: dict) -> str:
+    if provider == "gemini":
+        return "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
+    return body["choices"][0]["message"]["content"]
+
+
+def review(provider: str, brief: str, script: str, model: str | None, timeout: int,
+           post: Callable[..., Any] = requests.post) -> tuple[str, str]:
+    """(review text, status). `script` must already be scrubbed. Status is "ok" or "not run: <reason>"."""
+    env, _ = PROVIDERS[provider]
+    key = os.environ.get(env, "")
+    if not key:
+        return "", f"not run: no {env}"
+    if not model:
+        return "", f"not run: no {provider}_model in settings"
+    url, headers, body = _request(provider, model, brief, script, key)
+    try:
+        resp = post(url, headers=headers, json=body, timeout=timeout)
+    except requests.Timeout:
+        return "", "not run: timeout"
+    except requests.RequestException as exc:
+        return "", f"not run: {type(exc).__name__}"
+    if resp.status_code != 200:
+        return "", f"not run: HTTP {resp.status_code}"
+    try:
+        text = _text(provider, resp.json()).strip()
+    except (KeyError, IndexError, TypeError, ValueError):
+        return "", "not run: unreadable reply"
+    return (text, "ok") if text else ("", "not run: empty reply")

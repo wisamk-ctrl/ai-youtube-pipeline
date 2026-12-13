@@ -267,6 +267,9 @@ jobs:
             const bar = Number((fs.readFileSync('config/settings.yaml', 'utf8').match(/critic:[\s\S]*?min_score:\s*(\d+)/) || [])[1] || 8);
             const below = last && last.minimum < bar ? `\n\n⚠️ **Below the quality bar** (min ${last.minimum} < ${bar} after ${crit.length} rounds) — read critique.json in the artifact; the critic's last three fixes are the edit list.` : '';
             const quality = last ? `**Listener review** (round ${crit.length}): ${Object.entries(last.scores).map(([k, v]) => `${k} ${v}`).join(' · ')} — _${last.verdict}_${below}` : '';
+            const councilMd = fs.existsSync(`${dir}/council.md`) ? fs.readFileSync(`${dir}/council.md`, 'utf8') : '';
+            const councilV = (councilMd.match(/## Council verdict\n([\s\S]*?)(?=\n<details>|$)/) || [])[1];
+            const councilLine = councilV ? `<details open><summary><b>Council verdict</b> (advisory; every advisor's response is in council.md in the artifact)</summary>\n\n${councilV.trim().slice(0, 6000)}\n</details>` : '';
             const smap = fs.existsSync(`${dir}/source_map.md`) ? fs.readFileSync(`${dir}/source_map.md`, 'utf8') : '';
             const unsourced = (smap.match(/\*\*(\d+) unsourced claims\*\*/) || [])[1];
             const usage = fs.existsSync(`${dir}/usage.json`) ? JSON.parse(fs.readFileSync(`${dir}/usage.json`, 'utf8')) : null;
@@ -283,7 +286,7 @@ jobs:
               title: `Review: ${plan.episode_title_ar} (${dir.replace('output/','').replace('/','')})`,
               labels: ['script-review'],
               body: clip(`Artifact run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
-                    `${quality}\n\n${sourceLine}\n\n${legalLine}\n\n${rulesLine}\n\n${usageLine}\n\n` +
+                    `${quality}\n\n${councilLine}\n\n${sourceLine}\n\n${legalLine}\n\n${rulesLine}\n\n${usageLine}\n\n` +
                     `When approved: render in HeyGen's web app from the paste pack below, then run **weekly-roundup** with phase=\`import\`, this week, and the video's link in \`video_url\`. (With API credits, phase=\`video\` renders it automatically instead.)\n\n` +
                     (shotlist ? `${shotlist}\n` : '') +
                     (paste ? `<details><summary>HeyGen paste pack (copy scene by scene)</summary>\n\n${paste}\n</details>\n\n` : '') +

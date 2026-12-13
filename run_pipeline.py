@@ -116,6 +116,8 @@ def phase_script(cfg: dict, out: Path) -> None:
     engine.covered = cov.recent(cov.STATE, out.name)
     result = engine.run(items, week_label=out.name)
     _write_script_result(cfg, out, result, plan_too=True)
+    from pipeline.scripting import council
+    council.run_safely(out, cfg, result.script)      # the review panel's verdict → council.md (advisory)
     used = {i for s in result.plan.segments for i in s.item_ids}
     cov.record(cov.STATE, out.name, [i.title for i in items if i.id in used])
     if cfg.get("visuals", {}).get("enabled"):
@@ -870,6 +872,8 @@ def phase_translate(cfg: dict, out: Path) -> None:
     if cfg.get("visuals", {}).get("enabled"):
         from pipeline.script_format import count_spoken_words
         _shotlist(cfg_en, dst, script, count_spoken_words(script) / cfg["scripting"]["words_per_minute"] * 60, None)
+    from pipeline.scripting import council
+    council.run_safely(dst, cfg_en, script)           # the review panel on the English edition (advisory)
     log.info("English version → %s: %s", dst, summary)
 
 

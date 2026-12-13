@@ -7,6 +7,10 @@ Where the channel stands, so any new session (cloud or on the founder's computer
 here. Standards live in `CLAUDE.md`, `config/style_guide.md` and `config/visual_standard.md`.
 
 ## Done and working
+- **Review panel on every episode script** (2026-12-13, `pipeline/scripting/council.py`, `council.md`, verdict on
+  the review issue). Open for the founder: add `OPENAI_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY` (gh secret
+  set) and then each provider's model id in `scripting.council.*_model`; until then those three show "not run".
+  The x10 pass on drafts: `docs/X10_REVIEW.md`.
 - **Pipeline end to end on GitHub Actions** (repo is public, so Actions minutes are free):
   ingest → plan → Jordanian script → critic → source map → director → (HeyGen render) →
   import → edit → cue cards → script-exact subtitles → preview.

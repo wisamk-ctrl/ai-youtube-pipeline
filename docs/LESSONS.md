@@ -1771,3 +1771,9 @@ Merged together for one review, two faults appeared that no single branch had.
 - Subscribe element in the striped gap above it, between the portrait ring and the title. Not at the right edge: the
   circle is too big for the margin and covers the title or the Subscribe/«اشترك» button (the Arabic column is
   right-aligned, so the bottom-right corner hides «اشترك» entirely).
+
+## Council and x10 made standard (2026-12-13)
+- Both caught real faults when run by hand (W47 x10: blank source cards, purple fallbacks, off-tone clips; W50
+  council: opening and story logic). Now the council runs on every script in the pipeline
+  (`pipeline/scripting/council.py`, tests `tests/test_council*.py`) and the x10 is a session checklist
+  (`docs/X10_REVIEW.md`). Outside models see only scrubbed text (`outside.scrub`, tested with diacritics).
