@@ -117,7 +117,7 @@ def emit_mat(name, col, strength):
 def grime(m, scale=0.08, lo=0.3, hi=0.7, dark=0.75):
     """world-space roughness/albedo variation: stains, wear, weathering"""
     g = G(m.node_tree); b = m.node_tree.nodes["Principled BSDF"]
-    nz = g.noise(g.pos(), scale=scale, detail=6, rough=0.6)
+    nz = g.noise(g.pos(), scale=scale, detail=3, rough=0.6)
     g.set(b.inputs["Roughness"], g.mapr(nz, 0.3, 0.7, lo, hi))
     base = tuple(b.inputs["Base Color"].default_value)
     g.set(b.inputs["Base Color"], g.mix(g.mapr(nz, 0.35, 0.75, 0, 1), base, tuple(c * dark for c in base[:3]) + (1,)))
@@ -132,7 +132,7 @@ T_LIN = lambda t: t
 # ------------------------------------------------------------------ atmosphere: humid aerial perspective on every material
 # (a shader-side mist: distance + height falloff toward a warm haze lit by the city, bluer higher up)
 DF, HF, FMAX = 2100.0, 330.0, 0.93
-FOG_LOW, FOG_HIGH, FOG_S = lin("#c4a2ac"), lin("#7c88bc"), 0.23
+FOG_LOW, FOG_HIGH, FOG_S = lin("#c4a2ac"), lin("#7c88bc"), 0.33
 def fogwrap(m):
     nt = m.node_tree; g = G(nt); out = nt.nodes["Material Output"]
     if not out.inputs["Surface"].links: return
@@ -283,31 +283,33 @@ def crown_mat(name, col, strength):
     k = g.m('MULTIPLY', g.mapr(nz, 0.3, 0.7, 0.55, 1.15), strength)
     g.set(b.inputs["Emission Color"], g.v('SCALE', lin(col), scale=k)); b.inputs["Emission Strength"].default_value = 1.0
     return m
-CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 1.6), "azure": crown_mat("crown_azure", "#3B82F6", 1.1),
-         "cyan": crown_mat("crown_cyan", "#22D3EE", 0.9), "white": crown_mat("crown_white", "#fff1de", 0.6)}
+CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 0.55), "azure": crown_mat("crown_azure", "#3B82F6", 0.45),
+         "cyan": crown_mat("crown_cyan", "#22D3EE", 0.4), "white": crown_mat("crown_white", "#fff1de", 0.6)}
 
 # ------------------------------------------------------------------ office glass (towers): sky and neighbours in the glass, floors lit in
 # irregular zones (offices at dusk: a third to a half of the floor plates still on), cool and warm mixed
-def glass_mat(name, tint, litfrac=0.40, fh=4.1, bw=1.5, diagrid=0.0, metal=0.55, inten=0.55, warm=0.5):
+def glass_mat(name, tint, litfrac=0.40, fh=4.1, bw=1.5, diagrid=0.0, metal=0.6, inten=0.34, warm=0.5):
     m, g, b = new_mat(name)
     u, v = g.uv(); seed = g.seed()
     fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
     fuf = g.m('FRACT', g.m('DIVIDE', u, bw)); bay = g.m('FLOOR', g.m('DIVIDE', u, bw))
     slab = g.m('LESS_THAN', fvf, 0.16); mul = g.m('LESS_THAN', fuf, 0.04)
     rf, _ = g.wn(g.xyz(seed, fl, 1.7)); rf2, _ = g.wn(g.xyz(seed, fl, 4.1))
-    zw = g.m('MULTIPLY_ADD', rf2, 16.0, 7.0)
+    zw = g.m('MULTIPLY_ADD', rf2, 30.0, 14.0)
     zone = g.m('FLOOR', g.m('DIVIDE', g.m('MULTIPLY_ADD', rf, 60.0, u), zw))
     rv, rc = g.wn(g.xyz(zone, fl, seed)); r = g.sep(rc)
-    occ = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', seed, 0.37), g.m('MULTIPLY', fl, 0.11), 2.0), scale=1.0, detail=1.0), 0.3, 0.7, 0.3, 1.5)
+    occ = g.mapr(g.wn(g.xyz(seed, g.m('FLOOR', g.m('DIVIDE', fl, 5.0)), 6.0))[0], 0.0, 1.0, 0.3, 1.5)
     T = tnode(g, T_LIN)
     istog = g.m('LESS_THAN', r[2], 0.035)
     on = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', g.m('ADD', T, r[1]), TAU)), 1.6, 0.5, clamp=True)
     lit = g.m('ADD', g.m('MULTIPLY', g.m('LESS_THAN', rv, g.m('MULTIPLY', occ, litfrac)), g.m('SUBTRACT', 1.0, istog)), g.m('MULTIPLY', on, istog))
     col = g.ramp(g.m('POWER', r[0], warm / 0.5), [(0.0, lin("#ffc790")), (0.35, lin("#ffdfba")), (0.7, lin("#f6f1e8")), (1.0, lin("#dfe8ff"))])
-    iv = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', u, 0.32), g.m('MULTIPLY', fl, 1.9), seed), scale=1.0, detail=1.0), 0.3, 0.7, 0.4, 1.2)
+    iv = g.mapr(g.wn(g.xyz(g.m('FLOOR', g.m('DIVIDE', u, 3.5)), fl, g.m('ADD', seed, 11.0)))[0], 0.0, 1.0, 0.72, 1.1)
     vy = g.mapr(fvf, 0.16, 1.0, 0.55, 1.0)
+    dim = g.m('MULTIPLY', g.m('SUBTRACT', 1.0, lit), g.m('MULTIPLY', g.m('LESS_THAN', r[2], 0.45), 0.12))   # corridor / night lighting
+    lit = g.m('ADD', lit, dim)
     k = g.m('MULTIPLY', g.m('MULTIPLY', lit, g.m('SUBTRACT', 1.0, g.m('MAXIMUM', slab, mul))),
-            g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 1.3 * inten, 0.3 * inten)))
+            g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 0.8 * inten, 0.45 * inten)))
     line = None
     if diagrid:
         a1 = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('ADD', u, v), diagrid)), 0.035)
@@ -317,8 +319,7 @@ def glass_mat(name, tint, litfrac=0.40, fh=4.1, bw=1.5, diagrid=0.0, metal=0.55,
     b.inputs["Emission Strength"].default_value = 1.0
     base = g.mix(slab, lin(tint), lin(tint, 0.3)); base = g.mix(mul, base, lin("#8d939c"))
     met = g.mix(slab, (metal, metal, metal, 1), (0.4, 0.4, 0.4, 1))
-    rn = g.noise(g.pos(), scale=0.02, detail=3)
-    rough = g.m('ADD', g.mapr(rn, 0.3, 0.7, 0.012, 0.045), g.m('MULTIPLY', slab, 0.25))
+    rough = g.m('ADD', 0.025, g.m('MULTIPLY', slab, 0.25))
     if line is not None:
         base = g.mix(line, base, lin("#b4b8c0")); rough = g.m('ADD', rough, g.m('MULTIPLY', line, 0.25))
     g.set(b.inputs["Base Color"], base); g.set(b.inputs["Metallic"], met); g.set(b.inputs["Roughness"], rough)
@@ -335,14 +336,14 @@ GL = {
     "bronze": glass_mat("g_bronze", "#b8a084", 0.46, warm=0.8),
     "dark":   glass_mat("g_dark",   "#6a7290", 0.34),
     "diag":   glass_mat("g_diag",   "#94a4d0", 0.36, diagrid=16.0),
-    "resi":   glass_mat("g_resi",   "#8c98ac", 0.55, fh=3.4, bw=1.3, warm=0.85, inten=0.6),
+    "resi":   glass_mat("g_resi",   "#8c98ac", 0.55, fh=3.4, bw=1.3, warm=0.85, inten=0.4),
 }
 GL_PICK = ["blue", "blue", "violet", "teal", "silver", "bronze", "dark", "diag", "resi", "resi"]
 
 # ------------------------------------------------------------------ mid-rise facades: ribbon glazing between floor slabs; lighting by apartment
 # unit (random widths and offsets per floor: no window grid), curtains, lamp pools, occupancy zones; optional
 # mashrabiya screen panels (eight-point-star lattice with light behind) and warm floodlight on the stone
-def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, glass="#202a36", inten=1.0, warm=1.0, glow=0.0, wallrough=0.72):
+def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, glass="#202a36", inten=0.65, warm=1.0, glow=0.0, wallrough=0.72):
     m, g, b = new_mat(name)
     u, v = g.uv(); seed = g.seed(); P = g.pos()
     fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
@@ -353,20 +354,18 @@ def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, gl
     uw = g.m('MULTIPLY_ADD', rf2, 7.0, 4.5)
     unit = g.m('FLOOR', g.m('DIVIDE', g.m('MULTIPLY_ADD', rf, 50.0, u), uw))
     rv, rc = g.wn(g.xyz(unit, fl, seed)); r = g.sep(rc)
-    occ = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', seed, 0.29), g.m('MULTIPLY', fl, 0.17), 0.5), scale=1.0, detail=1.0), 0.3, 0.7, 0.45, 1.45)
+    occ = g.mapr(g.wn(g.xyz(seed, g.m('FLOOR', g.m('DIVIDE', fl, 4.0)), 0.5))[0], 0.0, 1.0, 0.5, 1.4)
     lit = g.m('LESS_THAN', rv, g.m('MULTIPLY', occ, litfrac))
     col = g.ramp(g.m('POWER', r[0], warm), [(0.0, lin("#ffb46c")), (0.45, lin("#ffd29c")), (0.8, lin("#ffeedc")), (1.0, lin("#e6edff"))])
-    iv = g.mapr(g.noise(g.xyz(g.m('MULTIPLY', u, 0.45), g.m('MULTIPLY', fl, 2.3), seed), scale=1.0, detail=1.0), 0.3, 0.7, 0.3, 1.25)
+    iv = g.mapr(g.wn(g.xyz(g.m('FLOOR', g.m('DIVIDE', u, 2.6)), fl, g.m('ADD', seed, 17.0)))[0], 0.0, 1.0, 0.6, 1.15)
     curt = g.m('GREATER_THAN', r[2], 0.62)                                        # curtains drawn: soft, even glow
     iv = g.m('ADD', g.m('MULTIPLY', iv, g.m('SUBTRACT', 1.0, curt)), g.m('MULTIPLY', curt, 0.75))
     vy = g.mapr(fvf, s0, s0 + gz, 0.6, 1.0)
     win = g.m('MULTIPLY', gl, g.m('SUBTRACT', 1.0, mul))
-    k = g.m('MULTIPLY', g.m('MULTIPLY', lit, win), g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 1.5 * inten, 0.22 * inten)))
+    k = g.m('MULTIPLY', g.m('MULTIPLY', lit, win), g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 0.9 * inten, 0.3 * inten)))
     emis = g.v('SCALE', col, scale=k)
-    nz = g.noise(P, scale=0.2, detail=5)
+    nz = g.noise(P, scale=0.2, detail=2)
     wallc = g.mix(g.mapr(nz, 0.3, 0.75, 0, 1), lin(wall), lin(wall, 0.7))
-    streak = g.noise(g.xyz(g.m('MULTIPLY', u, 0.9), g.m('MULTIPLY', v, 0.04), seed), scale=1.0, detail=3)  # rain/dust streaks
-    wallc = g.mix(g.mapr(streak, 0.55, 0.8, 0, 0.5), wallc, lin(wall, 0.55))
     base = g.mix(win, wallc, lin(glass))
     rough = g.mix(win, (wallrough,) * 3 + (1,), (0.05,) * 3 + (1,))
     metal = g.m('MULTIPLY', win, 0.45)
@@ -430,7 +429,7 @@ def plaster_mat(name, col, glow=0.12, win=0.0, top=16.0):
     """sand plaster / limestone, floodlit warm from ground fixtures (world height), optional arched windows"""
     m, g, b = new_mat(name)
     P = g.pos(); p = g.sep(P); u, v = g.uv(); seed = g.seed(71.0)
-    nz = g.noise(P, scale=0.35, detail=6)
+    nz = g.noise(P, scale=0.35, detail=3)
     base = g.mix(g.mapr(nz, 0.3, 0.7, 0, 1), lin(col), lin(col, 0.72))
     emis = g.v('SCALE', lin("#ffc488"), scale=g.mapr(p[2], 2.2, 2.2 + top, glow, glow * 0.18))
     if win:
@@ -458,7 +457,7 @@ M_LANT = emit_mat("lantern", "#ffcf96", 1.4)
 
 def barjeel_mat():
     m, g, b = new_mat("barjeel"); u, v = g.uv(); P = g.pos()
-    nz = g.noise(P, scale=0.5, detail=5)
+    nz = g.noise(P, scale=0.5, detail=2)
     fu = g.m('FRACT', g.m('DIVIDE', u, 1.133))
     slot = g.m('MULTIPLY', g.m('MULTIPLY', g.m('GREATER_THAN', fu, 0.3), g.m('LESS_THAN', fu, 0.7)), g.m('MULTIPLY', g.m('GREATER_THAN', v, 3.6), g.m('LESS_THAN', v, 7.0)))
     g.set(b.inputs["Base Color"], g.mix(slot, g.mix(g.mapr(nz, 0.3, 0.7, 0, 1), lin("#d4bb95"), lin("#b59e7a")), lin("#140f0a")))
@@ -801,7 +800,7 @@ for (dist, daz, Hh, size, st, led, cr, kd) in [
         (990, 17, 200, 32, "resi", None, "flat", "ellipse"), (2100, -6, 290, 40, "dark", None, "fins", "rbox")]:
     place_tower(*polar(dist, daz), Hh, size, st, led, cr, kd)
 cr_ = random.Random(3)
-for k in range(140):
+for k in range(100):
     dist = cr_.uniform(700, 2300); daz = cr_.uniform(-32, 36)
     x, y = polar(dist, daz)
     rr = math.hypot((daz + 3) / 22.0, (dist - 1250) / 650.0)
@@ -811,10 +810,10 @@ for k in range(140):
         continue
     place_tower(x, y, Hh, cr_.uniform(26, 42), r_=cr_)
 # a second, lower cluster far along the corniche (the marina) and tall silhouettes deep in the haze
-for k in range(40):
+for k in range(25):
     x, y = cr_.uniform(1700, 3400), cr_.uniform(330, 900)
     place_tower(x, y, cr_.uniform(130, 270), cr_.uniform(26, 38), r_=cr_)
-for k in range(30):
+for k in range(18):
     dist = cr_.uniform(2400, 3600); daz = cr_.uniform(-30, 40); x, y = polar(dist, daz)
     place_tower(x, y, cr_.uniform(140, 330), cr_.uniform(28, 44), r_=cr_)
 print("towers:", n_t, "instanced mid-rises:", nvar, flush=True)
@@ -861,7 +860,7 @@ PROM_LAMP, ROAD_LAMP, LIGHT_X = 24.0, 32.0, 760.0    # lamps beyond LIGHT_X are 
 def land_mat():
     m, g, b = new_mat("land")
     P = g.pos(); p = g.sep(P); x, y = p[0], p[1]
-    nz = g.noise(P, scale=0.12, detail=5); nzm = g.mapr(nz, 0.3, 0.7, 0, 1)
+    nz = g.noise(P, scale=0.12, detail=2); nzm = g.mapr(nz, 0.3, 0.7, 0, 1)
     def band(a, b_): return g.m('MULTIPLY', g.m('GREATER_THAN', y, a), g.m('LESS_THAN', y, b_))
     coping = band(-1.0, 1.0); prom = band(1.0, 17.0); road = g.m('MAXIMUM', band(19.5, 27.5), band(30.0, 38.0)); med = band(27.5, 30.0)
     walk = band(38.0, 46.0)
@@ -887,13 +886,13 @@ def land_mat():
     pools = g.m('MULTIPLY', far, g.m('ADD', g.m('MULTIPLY', pool(PROM_LAMP, 3.0, 6.0), 0.9), pool(ROAD_LAMP, 28.75, 8.5)))
     gx = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('ADD', x, 37.0), 160.0)), 0.1); gy = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', y, 140.0)), 0.11)
     grid = g.m('MULTIPLY', g.m('MAXIMUM', gx, gy), g.m('GREATER_THAN', y, 320.0))
-    k = g.m('ADD', g.m('MULTIPLY', pools, 0.18), g.m('MULTIPLY', grid, g.m('MULTIPLY_ADD', nzm, 0.08, 0.06)))
+    k = g.m('ADD', g.m('MULTIPLY', pools, 0.18), g.m('MULTIPLY', grid, g.m('MULTIPLY_ADD', nzm, 0.03, 0.02)))
     g.set(b.inputs["Emission Color"], g.v('SCALE', lin("#ffb878"), scale=k)); b.inputs["Emission Strength"].default_value = 1.0
     return m
 def quay_mat():
     m, g, b = new_mat("quay"); P = g.pos(); p = g.sep(P)
     seam = g.m('MAXIMUM', g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', p[0], 2.4)), 0.012), g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', p[2], 0.8)), 0.03))
-    nz = g.noise(P, scale=0.4, detail=6)
+    nz = g.noise(P, scale=0.4, detail=3)
     wet = g.mapr(p[2], 0.1, 0.9, 1.0, 0.0)
     c = g.mix(g.mapr(nz, 0.3, 0.7, 0, 1), lin("#a69c8a"), lin("#857c6c"))
     c = g.mix(g.m('MULTIPLY', wet, 0.85), c, lin("#2a2d29")); c = g.mix(g.m('MULTIPLY', seam, 0.7), c, lin("#4a4338"))
@@ -1068,7 +1067,7 @@ mb.obj("water", [M_WATER])
 M_GEL = grime(mat("gelcoat", "#e4e3de", 0.22, 0.0, coat=0.6), 0.6, 0.18, 0.3, 0.92)
 M_HULLDK = mat("hulldark", "#1c2430", 0.3, 0.0, coat=0.5)
 M_BGLASS = mat("boatglass", "#0b0f14", 0.05, 0.3)
-M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 1.4)
+M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 0.45)
 M_NAVW = emit_mat("navwhite", "#fff3e2", 30.0)
 M_WOOD = grime(mat("wood", "#5b3b22", 0.55, 0.0, coat=0.3), 1.5, 0.45, 0.65, 0.8)
 M_CANOPY = mat("canopy", "#d8d2c4", 0.7)
@@ -1184,12 +1183,12 @@ dome = g.m('MULTIPLY', g.mapr(az_c, 0.2, 0.9, 0.0, 1.0), g.m('EXPONENT', g.m('DI
 col = g.v('ADD', col, g.v('SCALE', lin("#d49870", 0.07), scale=dome))
 inv = g.m('DIVIDE', 1.0, g.m('ADD', t, 0.07))
 cp = g.xyz(g.m('MULTIPLY', g.m('MULTIPLY', dx, inv), 0.5), g.m('MULTIPLY', g.m('MULTIPLY', dy, inv), 2.4), 0.0)
-cn = g.noise(cp, scale=1.4, detail=5, rough=0.6, dims='3D')
+cn = g.noise(cp, scale=1.4, detail=3, rough=0.6, dims='3D')
 cmask = g.m('MULTIPLY', g.mapr(cn, 0.58, 0.8, 0.0, 1.0), g.m('MULTIPLY', g.mapr(t, 0.02, 0.07, 0, 1), g.mapr(t, 0.2, 0.42, 1, 0)))
 ccol = g.mix(wsun, lin("#4c4a70", 0.08), lin("#e8a28c", 0.42))
-col = g.mix(g.m('MULTIPLY', cmask, 0.35), col, ccol)
+col = g.mix(g.m('MULTIPLY', cmask, 0.18), col, ccol)
 below = g.mapr(dz, -0.08, 0.0, 0.25, 1.0)
-bg = wd.node_tree.nodes["Background"]; g.set(bg.inputs[0], g.v('SCALE', col, scale=below)); bg.inputs[1].default_value = 1.0
+bg = wd.node_tree.nodes["Background"]; g.set(bg.inputs[0], g.v('SCALE', col, scale=below)); bg.inputs[1].default_value = 1.5
 
 for m in list(bpy.data.materials):
     if not m.get("nofog"): fogwrap(m)
