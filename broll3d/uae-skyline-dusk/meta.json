@@ -1,7 +1,7 @@
 {
   "slug": "uae-skyline-dusk",
-  "key": "glass towers over a calm creek at blue hour, drone glide",
-  "says": "The Gulf's skyline at blue hour: a dense cluster of glass supertall towers on a waterfront, window lights on, boats crossing the creek. It stands for the UAE as a fast-moving, ambitious hub, a neutral establishing shot for stories set in the Emirates.",
+  "key": "Gulf glass skyline over a calm creek at blue hour",
+  "says": "A Gulf waterfront city at blue hour: reflective blue-violet glass supertalls in varied forms (tapered, stepped, twisted, blade and sail shapes, spires), sand-stone podiums and mid-rises, domes and minarets in the low city, palms along a sodium-lit corniche, boats crossing the creek. A neutral establishing shot for stories set in the UAE.",
   "topics": [
     "UAE",
     "Dubai and Abu Dhabi",
@@ -18,16 +18,18 @@
   "fps": 30,
   "loop": true,
   "samples": 16,
-  "sec_per_frame_1080": 50,
-  "sec_per_frame_1440": 90,
+  "sec_per_frame_1080": 77,
+  "sec_per_frame_1440": 176,
   "version": 3,
   "colours": [
     "#D9B13B (gold crown on the hero tower)",
     "#22D3EE",
     "#3B82F6",
     "#D946EF (one crown)",
-    "#F59E0B / sodium amber 2000K streets",
-    "warm white 2700-4000K windows",
-    "violet-indigo blue-hour sky #161B52-#A8649C, peach afterglow #F6A868"
-  ]
+    "sodium amber ~2000K streets and corniche",
+    "warm white 2700-4000K interior floors and windows",
+    "blue-violet glass reflecting a violet-indigo sky #161B52-#A8649C",
+    "warm rose horizon haze #C08C92, peach afterglow #F6A868"
+  ],
+  "sec_per_frame_1440_note": "GitHub runner speed varied ~2x across runs: 94, 138, 159 s on the previous build (diffuse bounce 1) and 176 s on the final build (diffuse 0), whose 1080p frames took 77 s; above the 90 s target at the 16 spp floor."
 }
