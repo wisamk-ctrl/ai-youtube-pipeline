@@ -959,10 +959,9 @@ def finjan_mat():
     sx = SEP(nt, oc)
     z = sx[2]
     rim = MATH(nt, 'MULTIPLY', MATH(nt, 'GREATER_THAN', z, 0.0405), MATH(nt, 'LESS_THAN', z, 0.0445))
-    ang = nt.nodes.new('ShaderNodeVectorMath')
-    band = MATH(nt, 'MULTIPLY', MATH(nt, 'GREATER_THAN', z, 0.028), MATH(nt, 'LESS_THAN', z, 0.035))
+    band = MATH(nt, 'MULTIPLY', MATH(nt, 'GREATER_THAN', z, 0.031), MATH(nt, 'LESS_THAN', z, 0.034))
     at = MATH(nt, 'ARCTAN2', sx[1], sx[0])
-    pat = MATH(nt, 'GREATER_THAN', MATH(nt, 'SINE', MATH(nt, 'MULTIPLY', at, 12.0)), 0.2)
+    pat = MATH(nt, 'GREATER_THAN', MATH(nt, 'SINE', MATH(nt, 'MULTIPLY', at, 28.0)), 0.0)
     band = MATH(nt, 'MULTIPLY', band, pat)
     col = MIXC(nt, band, hexl('#F1EEE8'), hexl('#3E5C8C'))
     col = MIXC(nt, rim, col, hexl('#C9A24E'))
@@ -1418,11 +1417,13 @@ def build_lights(M):
     F = bpy.data.lights.new('back_fill', 'AREA')
     F.shape = 'DISK'
     F.size = 0.6
-    F.energy = 28.0
-    F.color = kelvin(2700)
+    F.energy = 14.0
+    F.color = kelvin(3400)
     fo = link_obj(bpy.data.objects.new('back_fill', F))
     fo.location = (-0.45, -1.95, 1.65)
     fo.rotation_euler = (Vector((0.0, 0.3, 0.95)) - Vector(fo.location)).to_track_quat('-Z', 'Y').to_euler()
+    fo.visible_glossy = False         # never seen as a disc in the glazing or the table lacquer
+    fo.visible_transmission = False
 
 
 def build_world():
@@ -1527,7 +1528,7 @@ def build_scene(preview):
 
     # people: the buyer in the foreground (from behind, soft), a colleague turned to the window
     people = []
-    _, b1 = build_person(M, 'buyer', (-0.19, -0.58, 0.0), 6.0, 'kandura', chair=False)
+    _, b1 = build_person(M, 'buyer', (-0.27, -0.58, 0.0), 6.0, 'kandura', chair=False)
     people.append(b1)
     _, b2 = build_person(M, 'colleague', (0.95, 3.25, 0.0), -42.0, 'suit')
     people.append(b2)
