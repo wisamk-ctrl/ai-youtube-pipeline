@@ -33,7 +33,7 @@ FPS, NF, TAU = 30, 300, 2 * math.pi
 NPULSE = 5; CYC = NF / FPS / NPULSE            # 2.0 s per feed cycle
 FEED = 0.06; PERIOD = FEED * NPULSE            # 6 cm per feed, texture period 30 cm
 PW = 0.080                                     # paper width (80 mm roll)
-PHASE = 0.35                                   # s: where in the feed cycle frame 1 sits
+PHASE = 0.60                                   # s: where in the feed cycle frame 1 sits
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -123,7 +123,7 @@ def wear(m, scale=40.0, lo=0.3, hi=0.6, dust=0.0, dustcol="#6a6a70", bump=0.0, b
         pos = N.new("ShaderNodeSeparateXYZ"); L.new(geo.outputs["Position"], pos.inputs[0])
         low = maprange(nt, pos.outputs[2], 0.02, 0.22, low_dust, 0.0)
         ad = node(nt, "ShaderNodeMath", op='ADD'); L.new(up, ad.inputs[0]); L.new(low, ad.inputs[1])
-        dn = node(nt, "ShaderNodeTexNoise", Scale=scale * 4, Detail=2.0, Roughness=0.7); L.new(tc.outputs["Object"], dn.inputs["Vector"])
+        dn = node(nt, "ShaderNodeTexNoise", Scale=scale * 12, Detail=2.0, Roughness=0.7); L.new(tc.outputs["Object"], dn.inputs["Vector"])
         k = node(nt, "ShaderNodeMath", op='MULTIPLY'); L.new(ad.outputs[0], k.inputs[0]); L.new(maprange(nt, dn.outputs[0], 0.4, 0.65, 0.0, 1.0), k.inputs[1])
         mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = base; mx.inputs[7].default_value = lin(dustcol)
         L.new(k.outputs[0], mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
@@ -173,7 +173,7 @@ def galvanised(name):
     m = mat(name, "#a7abb2", 0.35, 1.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
     vo = node(nt, "ShaderNodeTexVoronoi", Scale=170.0); L.new(tc.outputs["Object"], vo.inputs["Vector"])
-    L.new(maprange(nt, vo.outputs["Color"], 0.0, 1.0, 0.31, 0.38), b.inputs["Roughness"])
+    L.new(maprange(nt, vo.outputs["Color"], 0.0, 1.0, 0.33, 0.37), b.inputs["Roughness"])
     mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = lin("#a4a8ae"); mx.inputs[7].default_value = lin("#acafb5")
     L.new(vo.outputs["Distance"], mx.inputs[0])
     nz = node(nt, "ShaderNodeTexNoise", Scale=18.0, Detail=2.0); L.new(tc.outputs["Object"], nz.inputs["Vector"])
@@ -262,7 +262,7 @@ M = dict(
     rail=mat("rail", "#9a9ca6", 0.3, 1.0), handle=mat("handle", "#d0d2da", 0.22, 1.0), blank=mat("blank", "#111117", 0.6, 0.2),
     ledc=emit_mat("ledc", "#22D3EE", 60), ledb=emit_mat("ledb", "#3B82F6", 60), leda=emit_mat("leda", "#F59E0B", 50),
     door=perforated_door("door", "#1a1a20"), doorframe=wear(mat("doorframe", "#121216", 0.55, 0.4), 20.0, 0.45, 0.7, dust=0.4),
-    cab_g=mat("cab_g", "#3a3d46", 0.55), cab_b=mat("cab_b", "#2347b8", 0.5), cab_a=mat("cab_a", "#c98a1a", 0.5), mgr=mat("mgr", "#0e0e12", 0.6, 0.3),
+    cab_g=mat("cab_g", "#26282e", 0.6), cab_b=mat("cab_b", "#1b2b5e", 0.6), cab_a=mat("cab_a", "#5a3f14", 0.6), mgr=mat("mgr", "#0e0e12", 0.6, 0.3),
 )
 RMATS = list(M.keys()); RI = {k: i for i, k in enumerate(RMATS)}
 U = 0.0445; RW = 0.6
@@ -335,7 +335,7 @@ def bar_mat():
     ng = node(nt, "ShaderNodeMath", op='MULTIPLY'); L.new(q2.outputs[0], ng.inputs[0]); ng.inputs[1].default_value = -1.0
     ex = node(nt, "ShaderNodeMath", op='EXPONENT'); L.new(ng.outputs[0], ex.inputs[0])
     e2 = node(nt, "ShaderNodeMath", op='MULTIPLY'); L.new(ex.outputs[0], e2.inputs[0]); L.new(pulse_env.outputs[0], e2.inputs[1])
-    st = node(nt, "ShaderNodeMath", op='MULTIPLY_ADD'); L.new(e2.outputs[0], st.inputs[0]); st.inputs[1].default_value = 34.0; st.inputs[2].default_value = 1.6
+    st = node(nt, "ShaderNodeMath", op='MULTIPLY_ADD'); L.new(e2.outputs[0], st.inputs[0]); st.inputs[1].default_value = 34.0; st.inputs[2].default_value = 0.55
     L.new(st.outputs[0], b.inputs["Emission Strength"])
     return m
 M_BAR = bar_mat()
@@ -368,7 +368,7 @@ PX, PY, PZ = -0.150, 0.100, SH_Z + 0.004
 BW, BD, BH = 0.145, 0.190, 0.108
 def plastic(name, col, lo, hi, dust):
     return wear(mat(name, col, (lo + hi) / 2, 0.0), 30.0, lo, hi, dust=dust, dustcol="#7a7a7e", bump=0.10, bscale=1400.0)
-M_ABS = plastic("abs", "#28292d", 0.42, 0.62, 0.55); M_LID = plastic("lid", "#2d2e33", 0.38, 0.58, 0.7)
+M_ABS = plastic("abs", "#28292d", 0.42, 0.62, 0.18); M_LID = plastic("lid", "#2d2e33", 0.38, 0.58, 0.22)
 M_PIANO = wear(mat("piano", "#060608", 0.12, 0.0, coat=0.6), 50.0, 0.08, 0.25)
 M_RUB = mat("rubber", "#141416", 0.75); M_STEEL = wear(mat("tearbar", "#8e9198", 0.32, 1.0), 120.0, 0.25, 0.45)
 M_GOLD = emit_mat("goldled", "#D9B13B", 6.0, sample=False)
@@ -537,7 +537,7 @@ UJ = np.cross(np.array([0, 0, 1.0]), WJ)
 if np.dot(UJ, np.array([-0.78, -0.62, 0.0])) < 0: UJ = -UJ      # lies down toward the lens
 RJ = ZJ - 0.0012
 NARC = int(math.pi / 2 * RJ / DS) + 1
-main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.17, lambda s, t: 0.0),
+main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.10, lambda s, t: 0.0),
                  roll_segs(0.065, 0.05, 0.55)], -math.pi / 2)
 main2d[NARC:, 1] *= 0.55                                       # the loop has slumped
 side = 1.0 if np.dot(np.cross(UJ, np.array([0, 0, 1.0])), WJ) > 0 else -1.0
@@ -548,16 +548,17 @@ o, _ = ribbon("pile_main", P3, np.repeat(WJ[None, :], len(P3), 0), [M_PILE], v0=
 E3 = np.concatenate([P3 + WJ * PW / 2, P3 - WJ * PW / 2])
 foot = [(E3[:, 0].min() - 0.01, E3[:, 0].max() + 0.01, E3[:, 1].min() - 0.01, E3[:, 1].max() + 0.01)]
 
-def free_piece(seed, cx, cy, yaw, kind):
+def free_piece(seed, cx, cy, yaw, kind, lift=0.0):
     r = random.Random(seed)
     Uv = np.array([math.cos(yaw), math.sin(yaw), 0.0]); Wv = np.array([-math.sin(yaw), math.cos(yaw), 0.0])
     if kind == "flat":                                     # a length lying almost flat, with soft lifts where it was folded
         n = int(r.uniform(0.18, 0.32) / DS); ph = r.uniform(0, 6)
-        q = np.array([[k * DS, 0.0009 + 0.010 * max(0, math.sin(k * DS * r.uniform(14, 22) + ph)) ** 3] for k in range(n)])
-        z0 = 0.0
+        fq = r.uniform(14, 22)
+        q = np.array([[k * DS, 0.008 * max(0, math.sin(k * DS * fq + ph)) ** 2] for k in range(n)])
+        z0 = 0.0007 * (seed - 99)                              # each older length at its own height: no z-fighting
     else:
         segs = [(r.uniform(0.04, 0.16), lambda s, t: 0.0), roll_segs(r.uniform(0.035, 0.075), r.uniform(0.024, 0.04), r.uniform(0.7, 1.6))]
-        q = turtle(segs, 0.0); z0 = 0.0011 if kind == "rollon" else 0.0
+        q = turtle(segs, 0.0); z0 = lift
         q[:, 1] *= r.uniform(0.45, 0.9)                         # loops slump under their own weight
     q[:, 0] -= q[:, 0].mean()
     beta = r.uniform(-0.45, 0.45) if kind != "flat" else 0.0   # loops lean over sideways
@@ -571,8 +572,9 @@ def free_piece(seed, cx, cy, yaw, kind):
 
 def overlaps(a, b): return not (a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2])
 rr = random.Random(5); CXP, CYP = J[0] - 0.02, J[1] - 0.10
+flats = []
 for k in range(6):                                            # older flat lengths underneath
-    free_piece(100 + k, CXP + rr.uniform(-0.22, 0.22), CYP + rr.uniform(-0.10, 0.22), rr.uniform(0, math.pi), "flat")
+    flats.append(free_piece(100 + k, CXP + rr.uniform(-0.22, 0.22), CYP + rr.uniform(-0.10, 0.22), rr.uniform(0, math.pi), "flat")[1])
 placed = 0; tries = 0
 while placed < 10 and tries < 1500:
     tries += 1
@@ -581,6 +583,8 @@ while placed < 10 and tries < 1500:
     near = (cx - J[0]) * -0.78 + (cy - J[1]) * -0.62 > 0.04                 # nothing big between the lens and the strip
     if near or any(overlaps(fp, f) for f in foot) or fp[3] > -0.005 and fp[0] > -0.02:   # keep clear of the rack front
         bpy.data.objects.remove(ob); continue
+    if any(overlaps(fp, f) for f in flats):                   # resting on the older lengths
+        bpy.data.objects.remove(ob); ob, fp = free_piece(200 + tries, cx, cy, yaw, "rollon", lift=0.0052)
     foot.append(fp); placed += 1
 
 # =====================================================================================================================
@@ -642,7 +646,6 @@ WARM = (1.0, 0.80, 0.60)
 light("key", 'SPOT', (-0.40, -0.46, 2.25), 520, WARM, 0.05, aim=(-0.16, -0.08, 0.45), spot=38, blend=0.55)
 light("rim", 'AREA', (-0.30, 0.75, 1.85), 9, lin("#3B82F6"), 0.25, aim=(-0.15, -0.08, 0.55), size_y=0.25)
 light("fill", 'AREA', (-1.8, -1.6, 2.4), 30, lin("#a052e8"), 2.0, aim=(-0.1, 0.0, 0.6))
-light("aisle", 'AREA', (2.2, -0.9, 3.1), 160, (0.88, 0.93, 1.0), 0.5, aim=(2.2, -0.9, 0.0), size_y=4.0)
 pl = light("pulse", 'POINT', (BX, -0.075, 2.0), 0.0, lin("#22D3EE"), 0.012)
 
 # world: studio HDRI (bundled with Blender) for reflections at low strength; the camera sees deep indigo
@@ -724,12 +727,12 @@ for idb in [co, tg, pl, pl.data, hang.data.shape_keys] + [m.node_tree for m in (
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.09; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
-cy.transparent_max_bounces = 6; cy.caustics_reflective = cy.caustics_refractive = False
+cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.transparent_max_bounces = 4; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = A.seed
 sc.render.use_persistent_data = True
