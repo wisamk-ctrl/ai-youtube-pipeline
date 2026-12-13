@@ -1611,3 +1611,11 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - Fixed: the link is the newest public episode in the same language and not the same story
   (`week_language`, `story_week`); the Arabic edition's comment uses `publish.first_comment.ar` (written Arabic).
   Enforced by `tests/test_release_first_comment.py`. Before pinning a first comment, read it.
+
+## End screens: where the two elements fit on our end card (2026-12-13, W50)
+- Added in Studio (Editor → End screen) over the 15 s end card only: start = duration − 15 s.
+- Video element "Best for viewer" (not "Most recent upload": that can be the other language's edition), at its
+  minimum size, low in the middle between the portrait and the right column.
+- Subscribe element in the striped gap above it, between the portrait ring and the title. Not at the right edge: the
+  circle is too big for the margin and covers the title or the Subscribe/«اشترك» button (the Arabic column is
+  right-aligned, so the bottom-right corner hides «اشترك» entirely).
