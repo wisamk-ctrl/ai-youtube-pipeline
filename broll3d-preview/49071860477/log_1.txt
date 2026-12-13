@@ -1,0 +1,86 @@
+00:00.264  cycles           | WARNING CUEW initialization failed: Error opening the library
+ground 1011x1006 = 1017066 verts
+escarpment 406x1143 = 464058 verts
+haul loop 4159 m, 67 trucks, 62.1 m spacing = 22 km/h
+scene built in 4.1 s
+cpu: model name	: AMD EPYC 9V74 80-Core Processor 4
+  [   0.0s] sun
+  [   0.0s] escarpment
+  [   0.0s] hall_steel
+  [   0.0s] craneB_hook
+  [   0.0s] craneB_slew
+  [   0.0s] craneB_mast
+  [   0.0s] craneA_hook
+  [   0.0s] craneA_slew
+  [   0.0s] craneA_mast
+  [   0.0s] tagline
+  [   0.0s] mcrane_hook
+  [   0.0s] mcrane_super
+  [   0.0s] mcrane_carrier
+  [   0.0s] plume_00
+  [   0.0s] truck_00
+  [   0.0s] shrubs
+  [   0.0s] mixer_b_drum
+  [   0.0s] mixer_b
+  [   0.0s] mixer_a_drum
+  [   0.0s] mixer_a
+  [   0.0s] pickups
+  [   0.0s] mewps
+  [   0.0s] plant
+  [   0.0s] barriers
+  [   0.0s] laydown
+  [   0.0s] cabins
+  [   0.0s] walker_6_limb3
+  [   0.0s] walker_6
+  [   0.0s] worker_028
+  [   0.0s] formwork
+  [   0.0s] rebar
+  [   0.0s] hall_concrete
+  [   0.1s] Initializing
+  [   0.2s] Waiting for render to start
+  [   0.2s] Updating Scene
+  [   0.2s] Updating Shaders
+  [   0.2s] Loading render kernels (may take a few minutes the first time)
+  [   0.2s] Updating Procedurals
+  [   0.2s] Updating Background
+  [   0.2s] Updating Scene Attribute
+  [   0.2s] Updating Camera
+  [   0.2s] Updating Meshes Flags
+  [   0.2s] Updating Objects
+  [   0.2s] Copying Transformations to device
+  [   0.2s] Updating Particle Systems
+  [   0.2s] Copying Particles to device
+  [   0.2s] Updating Meshes
+  [   0.2s] Applying Static Transformations
+  [   0.2s] Building BVH
+  [   0.2s] Building BVH 0%
+  [   0.2s] Building
+  [   0.5s] Copying BVH to device
+  [   0.5s] Computing attributes
+  [   0.5s] Copying Attributes to device
+  [   0.5s] Computing normals
+  [   0.5s] Copying Mesh to device
+  [   0.5s] Updating Objects Flags
+  [   0.5s] Updating Primitive Offsets
+  [   0.5s] Updating Images
+  [   0.5s] Loading sky_multiple_scattering
+  [   0.6s] Updating Volume
+  [   0.6s] Updating Camera Volume
+  [   0.6s] Updating Lookup Tables
+  [   0.6s] Updating Lights
+  [   0.6s] Importance map
+  [   1.6s] Computing tree
+  [   1.6s] Updating Integrator
+  [   1.6s] Updating Film
+  [   1.6s] Updating Baking
+  [   1.6s] Writing constant memory
+  [   1.6s] Loading denoising kernels (may take a few minutes the first time)
+  [   1.6s] Sample 0/16
+  [   6.6s] Sample 1/16
+  [   6.6s] Sample 1/16
+  [  45.0s] Sample 9/16
+  [  97.2s] Sample 16/16
+  [  97.2s] Finished
+01:41.888  render           | Saved: 'out/frame_0001.png'
+  [  97.5s] Time: 01:37.52 (Saving: 00:00.29)
+wrote out/frame_0001.png in 98.8 s
