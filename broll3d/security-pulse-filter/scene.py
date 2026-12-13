@@ -233,12 +233,12 @@ def pulse_material():
     Ia = nb.m('EXPONENT', nb.m('MULTIPLY', nb.m('DIVIDE', nb.m('MAXIMUM', d, 0.0), teff), -1.0))
     fade = nb.m('POWER', nb.m('MAXIMUM', nb.m('SUBTRACT', 1.0, nb.m('DIVIDE', since, 1.4)), 0.0), 2.0)
     before = nb.m('LESS_THAN', u, uf)
-    Ia = nb.m('MULTIPLY', nb.m('MULTIPLY', nb.m('MULTIPLY', Ia, behind), nb.m('MULTIPLY', fade, before)), nb.m('MULTIPLY', nb.attr("amber"), 1.6))
+    Ia = nb.m('MULTIPLY', nb.m('MULTIPLY', nb.m('MULTIPLY', Ia, behind), nb.m('MULTIPLY', fade, before)), nb.m('MULTIPLY', nb.attr("amber"), 2.4))
     cc = nb.mix(nb.attr("ptype"), lin("#22D3EE"), lin("#3B82F6"))
     col = nb.v('ADD', nb.v('SCALE', cc, scale=Ic), nb.v('SCALE', lin("#F59E0B")[:3], scale=Ia))
     lw = nb.N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
     core = nb.m('ADD', nb.m('POWER', nb.m('SUBTRACT', 1.0, lw.outputs["Facing"]), 2.0), 0.12)
-    nb.L.new(col, b.inputs["Emission Color"]); nb.put(nb.m('MULTIPLY', core, 26.0), b.inputs["Emission Strength"])
+    nb.L.new(col, b.inputs["Emission Color"]); nb.put(nb.m('MULTIPLY', core, 70.0), b.inputs["Emission Strength"])
     nb.L.new(nb.rng(nb.noise(nb.coord("Object"), 200.0), 0.3, 0.7, 0.32, 0.5), b.inputs["Roughness"])
     return m
 M_PULSE = pulse_material()
@@ -317,7 +317,7 @@ def manager(z0):
     mgr.box(-0.2413, 0.2413, -0.003, 0.0, z0 + 0.0003, z0 + U - 0.0003, 0)
     for x in FING:
         mgr.box(x - 0.0028, x + 0.0028, -0.072, -0.003, z0 + 0.0025, z0 + U - 0.0025, 0)
-        mgr.box(x - 0.007, x + 0.007, -0.072, -0.066, z0 + 0.0025, z0 + U - 0.0025, 0)          # T-shaped finger tip
+        mgr.box(x - 0.0045, x + 0.0045, -0.072, -0.068, z0 + 0.0025, z0 + U - 0.0025, 0)          # T-shaped finger tip
     for sx in (-1, 1):
         for oz in (0.00635, 0.0381): screw(scr2, sx * RAILX, -0.003, z0 + oz)
 scr2 = MB()
@@ -405,9 +405,9 @@ for k, (x, zc) in enumerate(ports0):
         ch = FILTER_PORTS.index(idx); off = (ch - 1.5) * 0.0074
         E = FC - FA * (FLEN / 2) + FW * off; X = FC + FA * (FLEN / 2) + FW * off
         far = Vector((0.03 + off * 2.2 + ch * 0.01, -0.205, -0.26))
-        pts = [far, E - FA * 0.075 + FW * off * 0.6 + jitter(0.002), E - FA * 0.022, E - FA * 0.010, E, X, X + FA * 0.010, X + FA * 0.022,
-               Vector((x, -0.074, zc - 0.012)) + jitter(0.0012), Vector((x, -0.052, zc - 0.0012)), Vector((x, -0.040, zc))]
-        spec = dict(pS=0.30 + ch * 0.04, pn=[11, 9, 10, 8][ch], poff=ch * 0.071, ptail=0.022, pbr=1.0, ptype=ch % 2)
+        pts = [far, E - FA * 0.075 + FW * off * 0.6 + jitter(0.002), E - FA * 0.022, E - FA * 0.010, E, X, X + FA * 0.011,
+               Vector(((X.x + x) / 2, -0.061, zc - 0.007)), Vector((x, -0.049, zc - 0.0007)), Vector((x, -0.040, zc))]
+        spec = dict(pS=0.30 + ch * 0.04, pn=[11, 9, 10, 8][ch], poff=ch * 0.071, ptail=0.03, pbr=1.0, ptype=ch % 2)
         if ch == AMBER_CH: spec.update(amber=1.0, va=0.16, pbr=0.75)
         c = cord(pts, 0.002, spec); filter_entries.append((ch, E, c))
     else:
@@ -489,7 +489,7 @@ ring.tube([ra - FA * 0.00025, ra + FA * 0.0004], lambda f, u: 0.0036, 20, 0)
 ring.obj("ambering", [M_RING], smooth_=True)
 
 # ------------------------------------------------------------------ cage: welded mesh between camera and rack, frame tube
-M_MESH = worn(mat("cagemesh", "#2a2b2f", 0.5, 0.3), 120.0, 0.4, 0.7, dust=0.3)
+M_MESH = worn(mat("cagemesh", "#151619", 0.55, 0.3), 120.0, 0.4, 0.7, dust=0.3)
 cage = MB(); YC = -0.226
 for i in range(-8, 14):
     x = i * 0.05 + 0.012
@@ -526,15 +526,15 @@ def add_light(name, kind, loc, energy, col, size=0.01, aim=None, spot=None):
     return o
 
 warm = (1.0, 0.83, 0.66)
-add_light("key", 'SPOT', (-0.30, -0.42, 0.42), 26.0, warm, 0.006, aim=(0.02, -0.06, -0.01), spot=(26, 0.55))
+add_light("key", 'SPOT', (-0.30, -0.42, 0.42), 55.0, warm, 0.006, aim=(0.02, -0.06, -0.01), spot=(26, 0.55))
 add_light("rim", 'AREA', (0.06, -0.03, 0.34), 7.0, [0.55, 0.75, 1.0], (0.35, 0.06), aim=(0.03, -0.06, 0.0))
-add_light("violet", 'AREA', (-0.45, -0.35, -0.10), 9.0, lin("#6A4BDC"), (0.5, 0.5), aim=(0.0, -0.05, 0.0))
+add_light("violet", 'AREA', (-0.55, 0.10, 0.25), 4.0, lin("#6A4BDC"), (0.5, 0.5), aim=(0.0, -0.05, 0.0))
 add_light("bounce", 'AREA', (0.30, -0.25, -0.25), 1.5, lin("#3B82F6"), (0.3, 0.3), aim=(0.02, -0.08, -0.03))
 amb = add_light("amberglow", 'POINT', tuple(ra - FA * 0.006 + FT * 0.004), 0.0, lin("#F59E0B"), 0.0015)
 
 # ------------------------------------------------------------------ world: deep violet, faint
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
-bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0B0A2A"); bg.inputs[1].default_value = 0.35
+bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0B0A2A"); bg.inputs[1].default_value = 0.10
 
 # ------------------------------------------------------------------ camera: 60 mm macro, f/3.2; periodic dolly + rack focus
 cam = bpy.data.cameras.new("cam"); cam.lens = 50; cam.sensor_width = 36
@@ -607,7 +607,7 @@ rl = Nn.new('CompositorNodeRLayers'); out = Nn.new('NodeGroupOutput')
 amt = Nn.new('ShaderNodeMapRange'); amt.inputs["To Max"].default_value = 0.7
 Ll.new(rl.outputs["Mist"], amt.inputs["Value"])
 mx = Nn.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
-mx.inputs[7].default_value = [c * 0.30 for c in lin("#5a48c0")[:3]] + [1.0]
+mx.inputs[7].default_value = [c * 0.18 for c in lin("#5a48c0")[:3]] + [1.0]
 Ll.new(amt.outputs[0], mx.inputs[0]); Ll.new(rl.outputs["Image"], mx.inputs[6]); Ll.new(mx.outputs[2], out.inputs[0])
 
 if A.norender:
