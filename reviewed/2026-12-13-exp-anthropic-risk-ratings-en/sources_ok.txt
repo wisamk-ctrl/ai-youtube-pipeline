@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-13 18:31 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Anthropic says its smartest AI is harder to judge.  ← Anadolu Ajansı (032758e188), SiliconANGLE (9aaca1a7ea)
+- (2) Its unreleased Model 7 made it raise its risk ratings.  ← Al Jazeera (202c4b7a92), Anadolu Ajansı (032758e188)
+- (3) Misalignment risk rose from very low to low.  ← Al Jazeera (202c4b7a92), Anadolu Ajansı (032758e188)
+- (4) Automated AI research risk moved from low to uncertain.  ← Al Jazeera (202c4b7a92), Anadolu Ajansı (032758e188)
+- (5) No incident caused it, the company says; stronger models are harder to judge.  ← Anadolu Ajansı (032758e188), SiliconANGLE (9aaca1a7ea)
+- (6) Anthropic says it delayed pretraining its next frontier model until January.  ← Anadolu Ajansı (032758e188)
+- (7) It says it moved more than 100 staff to alignment and security.  ← Al Jazeera (202c4b7a92)
+- (8) Should Gulf organisations run their own AI model checks?  ← regional line, no facts

@@ -24,6 +24,16 @@
    "at": "2026-12-11T19:29+00:00",
    "title": "As AI governance takes centre stage at GITEX, Microsoft calls for stronger global AI safety safeguards",
    "week": "2026-12-11-exp-microsoft-cloud-kyc-en"
+  },
+  "2026-W51:s1883": {
+   "at": "2026-12-13T18:31+00:00",
+   "title": "Anthropic says ‘catastrophic’ AI risks have grown since last assessment",
+   "week": "2026-12-13-exp-anthropic-risk-ratings-en"
+  },
+  "2026-W51:s0173": {
+   "at": "2026-12-13T18:31+00:00",
+   "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+   "skipped": true
   }
  }
 }
