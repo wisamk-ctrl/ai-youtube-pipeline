@@ -1,0 +1,12 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/usage-bill-printer/scene.py:93: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/usage-bill-printer/scene.py:187: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/usage-bill-printer/scene.py:652: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; N, L = wd.node_tree.nodes, wd.node_tree.links
+00:09.555  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/usage-bill-printer/scene.py:752: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  ng = bpy.data.node_groups.new("post", 'CompositorNodeTree'); sc.compositing_node_group = ng
+00:09.667  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:23.075  render           | Saved: 'out/frame_0290.png'
+FRAME 290  73.5 s  1920x1080 samples=16
