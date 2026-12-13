@@ -18,6 +18,7 @@ white pools from pendant spots, violet ambient and violet-blue mist.
 import argparse, math, os, random, time
 import bpy
 from mathutils import Vector
+T_START = time.time()
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
@@ -617,6 +618,10 @@ Ll.new(last, out.inputs[0])
 
 # ======================= render =======================
 os.makedirs(A.out, exist_ok=True)
+try:
+    cpu = [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")]
+    print("CPU %s x%d  build %.1f s" % (cpu[0] if cpu else "?", os.cpu_count() or 0, time.time() - T_START), flush=True)
+except Exception: pass
 for f in range(A.start, A.end + 1):
     sc.frame_set(f)
     for n in CLOCKS: n.outputs[0].default_value = (f - 1) / FPS
