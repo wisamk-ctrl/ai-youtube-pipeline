@@ -180,8 +180,8 @@ def marble_mat():
     sk.inputs["Rotation"].default_value = (0, 0, 0.6); L.new(off.outputs[0], sk.inputs[0])
     vn = node(N, "ShaderNodeTexNoise", Scale=0.55, Detail=5.0, Roughness=0.62, Distortion=1.6); L.new(sk.outputs[0], vn.inputs[0])
     dv = mth(N, L, 'ABSOLUTE', mth(N, L, 'SUBTRACT', vn.outputs[0], 0.5))
-    vein = maprange(N, L, dv, 0.0, 0.012, 1.0, 0.0)
-    vein2 = maprange(N, L, dv, 0.0, 0.06, 0.30, 0.0)
+    vein = maprange(N, L, dv, 0.0, 0.007, 0.55, 0.0)
+    vein2 = maprange(N, L, dv, 0.0, 0.09, 0.28, 0.0)
     v = mth(N, L, 'MAXIMUM', vein, vein2)
     cloud = node(N, "ShaderNodeTexNoise", Scale=1.4, Detail=3.0); L.new(off.outputs[0], cloud.inputs[0])
     base = mixc(N, L, maprange(N, L, cloud.outputs[0], 0.3, 0.7), lin("#ebe1cf"), lin("#d4c5ad"))
@@ -355,7 +355,7 @@ def screen_mat():
     fade = mth(N, L, 'POWER', mth(N, L, 'SUBTRACT', 1.0, f3), 1.6)
     ring = mth(N, L, 'MULTIPLY', mth(N, L, 'MULTIPLY', ring, fade), 0.55)
     # gold ring (the one thing that matters), breathing gently once per loop
-    dg = mth(N, L, 'DIVIDE', mth(N, L, 'SUBTRACT', r, 0.205), 0.0045)
+    dg = mth(N, L, 'DIVIDE', mth(N, L, 'SUBTRACT', r, 0.205), 0.008)
     gring = mth(N, L, 'EXPONENT', mth(N, L, 'MULTIPLY', mth(N, L, 'MULTIPLY', dg, dg), -1.0))
     breathe = mth(N, L, 'ADD', 0.75, mth(N, L, 'MULTIPLY', mth(N, L, 'COSINE', mth(N, L, 'MULTIPLY', ph, 2 * math.pi)), 0.25))
     gring = mth(N, L, 'MULTIPLY', gring, breathe)
@@ -364,7 +364,7 @@ def screen_mat():
     cr = N.new("ShaderNodeMix"); cr.data_type = 'RGBA'; cr.blend_type = 'MULTIPLY'; cr.inputs[0].default_value = 1.0
     cr.inputs[6].default_value = lin("#22d3ee"); L.new(ring, cr.inputs[7]); L.new(cr.outputs[2], col.inputs[7])
     cg = N.new("ShaderNodeMix"); cg.data_type = 'RGBA'; cg.blend_type = 'MULTIPLY'; cg.inputs[0].default_value = 1.0
-    cg.inputs[6].default_value = [c * 1.6 for c in lin("#d9b13b")[:3]] + [1]; L.new(gring, cg.inputs[7])
+    cg.inputs[6].default_value = [c * 2.4 for c in lin("#d9b13b")[:3]] + [1]; L.new(gring, cg.inputs[7])
     col2 = N.new("ShaderNodeMix"); col2.data_type = 'RGBA'; col2.blend_type = 'ADD'; col2.inputs[0].default_value = 1.0
     L.new(col.outputs[2], col2.inputs[6]); L.new(cg.outputs[2], col2.inputs[7])
     L.new(col2.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 3.2
@@ -725,7 +725,12 @@ def head_pt(local):     # a point given relative to the head centre in the head'
 mb = MB()
 mb.box((0, 0.02, 0.03), (0.54, 0.42, 0.06), M_STEEL_D)                                   # plinth
 mb.box((0, 0.03, 0.56), (0.46, 0.34, 1.0), M_STEEL)                                    # body
-mb.box((0, -0.141, 0.50), (0.36, 0.02, 0.72), M_GLASS_BLK)                             # lower front panel
+mb.box((0, -0.141, 0.62), (0.36, 0.02, 0.40), M_STEEL_D)                              # recessed lower door
+mb.box((0, -0.143, 0.415), (0.37, 0.022, 0.006), M_BLACK)                                # door seam
+for j in range(9):                                                                     # vent slots
+    mb.box((0, -0.1435, 0.16 + j * 0.022), (0.30, 0.02, 0.008), M_BLACK)
+mb.box((0, -0.143, 0.83), (0.30, 0.022, 0.09), M_GLASS_BLK)                             # receipt window
+for sx in (-1, 1): mb.box((sx * 0.231, 0.03, 0.56), (0.004, 0.30, 0.98), M_BLACK)       # side panel seams
 mb.box((0, -0.10, 1.045), (0.60, 0.40, 0.035), M_DARKSTONE)                            # granite ledge
 for i in range(4):                                                                     # keypad 3x4 (steel keys)
     for j in range(3):
@@ -749,7 +754,7 @@ SCREEN.parent = KIOSK; SCREEN.location = head_pt((0, -0.0862, 0.02)); SCREEN.rot
 # floor channel: brushed-steel trims either side of a frosted lens, flush with the marble
 d = CH_B - CH_A; ang = math.atan2(d.y, d.x); mid = (CH_A + CH_B) / 2
 mb = MB()
-for s in (-1, 1): mb.box((0, s * 0.033, -0.004), (CH_LEN + 0.02, 0.012, 0.012), M_STEEL)
+for s in (-1, 1): mb.box((0, s * 0.033, -0.004), (CH_LEN + 0.02, 0.012, 0.012), M_STEEL_D)
 mb.box((-CH_LEN / 2 - 0.006, 0, -0.004), (0.012, 0.078, 0.012), M_STEEL)
 mb.box((CH_LEN / 2 + 0.006, 0, -0.004), (0.012, 0.078, 0.012), M_STEEL)
 mb.obj("channel_trim", loc=(mid.x, mid.y, 0.0), rot=(0, 0, ang), bevel=0.002)
