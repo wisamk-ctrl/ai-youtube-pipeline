@@ -8,8 +8,8 @@ Drew the most:
 - Microsoft Sets Copilot Deadline (116)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
+- Oracle Stock Falls 61% From High (65)
 - GITEX 2026: What to Watch (63)
-- OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
 - Claude Moves Into Customers' Data Centers (7)
@@ -30,7 +30,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (3 with retention data)
 
-- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 91 views, 27% viewed on average, +0 subscribers
+- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 93 views, 27% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 60 views, 18% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 48 views, 8% viewed on average, +1 subscribers
 

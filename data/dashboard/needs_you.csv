@@ -1,4 +1,8 @@
 kind,item,since,link
+Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s1e04-open-vs-closed-models)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/317
+Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s3e01-questions-for-ai-vendors)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/316
+Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e02-uae-ai-whos-who)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/315
+Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e05-gulf-data-centres)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/314
 Fix,"Run failed: render job (workflow_dispatch, phase=publish, 2026-W50-en)",2026-12-13,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/310
 Approve,Review: episode (2026-12-11-gitex-wrap),2026-12-12,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/280
 Fix,"Run failed: render job (workflow_dispatch, phase=announce, 2026-12-11-gitex-wrap-en)",2026-12-12,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/278
