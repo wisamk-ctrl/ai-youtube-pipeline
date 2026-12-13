@@ -384,8 +384,8 @@ def page_edge_mat():
 def ribbon_mat():
     """woven silk ribbon, gold: anisotropic sheen along the weave, faint ribs"""
     m, N, L, b = new_mat("ribbon"); pr(m, "#d9b13b", 0.36, 0.0, 0.0, 0.7)
-    b.inputs["Base Color"].default_value = [x * 0.55 for x in lin("#d9b13b")[:3]] + [1]
-    b.inputs["Sheen Weight"].default_value = 0.6; b.inputs["Sheen Tint"].default_value = lin("#ffe7a0")
+    b.inputs["Base Color"].default_value = [x * 0.42 for x in lin("#d9b13b")[:3]] + [1]
+    b.inputs["Sheen Weight"].default_value = 0.35; b.inputs["Sheen Tint"].default_value = lin("#ffe7a0")
     b.inputs["Sheen Roughness"].default_value = 0.35
     b.inputs["Anisotropic"].default_value = 0.7
     uv = N.new("ShaderNodeUVMap"); uv.uv_map = "UVMap"
@@ -462,7 +462,7 @@ def plane_obj(name, verts, mat):
 
 # ================================================================== materials
 M_WALNUT = wood_mat("walnut")
-M_WALNUT_V = wood_mat("walnut_vert", scale=(26.0, 26.0, 1.2))      # grain running vertically (column, carcass sides)
+M_WALNUT_V = wood_mat("walnut_vert", scale=(14.0, 9.0, 1.6))      # grain running vertically (column, carcass sides)
 M_FLOOR = stone_mat("floor_limestone", "#bfa985", (0.9, 0.9), 0.40, 'floor', 0.0)
 M_WALL = stone_mat("wall_limestone", "#b39c7a", (1.1, 0.55), 0.7, 'wall', 0.0)
 M_LEATHER = leather_mat()
@@ -783,7 +783,8 @@ for _i, (_y0, _y1) in [(1, OPENINGS[1])]:
                    OPEN_Z1 - OPEN_Z0, _y1 - _y0, rot=(0, D(-90), 0)); _.energy = 40.0
     _so.visible_glossy = False
 # stand-in for the warm light bouncing off the sunlit floor pools and wall back onto the book (diffuse bounces are off)
-_wb, _ = light("warm_bounce", 'AREA', (0.9, -1.1, 1.6), 22.0, (1.0, 0.72, 0.46), 1.6, 1.0)
+_wb, _wbl = light("warm_bounce", 'SPOT', (0.9, -1.1, 1.7), 9.0, (1.0, 0.70, 0.44))
+_wbl.spot_size = D(24); _wbl.spot_blend = 1.0; _wbl.shadow_soft_size = 0.5
 _wb.rotation_euler = (MBK @ Vector((0, PH / 2, 0)) - _wb.location).to_track_quat('-Z', 'Y').to_euler()
 _wb.visible_glossy = False
 light("corridor", 'AREA', ((DX0 + DX1) / 2, ROOM_Y1 + 2.6, 2.85), 90.0, (1.0, 0.72, 0.48), 0.8, 2.0)
