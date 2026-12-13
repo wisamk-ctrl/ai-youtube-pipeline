@@ -555,7 +555,7 @@ def build_probe(M):
     mesh_obj("ruby", lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=BALL_R),
              M["ruby"], parent=root)
     SL = 0.024
-    mesh_obj("stylus", lambda bm: bm_cyl(bm, (0, 0, z + SL / 2), 0.0007, SL, segs=16, r2=0.0012),
+    mesh_obj("stylus", lambda bm: bm_cyl(bm, (0, 0, z + SL / 2), 0.0009, SL, segs=16, r2=0.0013),
              M["carbide"], parent=root)
     z += SL
     mesh_obj("stylus_base", lambda bm: bm_cyl(bm, (0, 0, z + 0.002), 0.0022, 0.004, segs=20),
@@ -853,10 +853,10 @@ def setup_render(scn, args):
         c.use_auto_tile = False
     except Exception:
         pass
-    c.max_bounces = 3
+    c.max_bounces = 2
     c.diffuse_bounces = 1
-    c.glossy_bounces = 2
-    c.transmission_bounces = 1
+    c.glossy_bounces = 1
+    c.transmission_bounces = 0
     c.transparent_max_bounces = 2
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
