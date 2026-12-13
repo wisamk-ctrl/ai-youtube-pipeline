@@ -691,7 +691,7 @@ def mat_deck():
     px, py, pz = t.xyz(p)
     rib = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('MULTIPLY', py, TAU / 0.3))), 6.0)
     n1 = t.noise(p, 0.08, 4, 0.6)
-    c = t.mix(n1, lin(176, 178, 180), lin(146, 148, 150))
+    c = t.mix(n1, lin(132, 134, 138), lin(104, 106, 110))
     c = dust_over(t, c, 0.5)
     return t.done(t.bsdf(c, 0.36, 0.85, 0.5, Normal=t.bump(rib, 0.4, 0.03)))
 
@@ -739,7 +739,7 @@ def mat_dust_plume():
     n1 = t.noise(wp, 0.09, 5, 0.6)
     n2 = t.noise(wp, 0.45, 3, 0.55)
     det = t.math('MULTIPLY', t.smooth(0.28, 0.72, n1), t.math('ADD', 0.55, t.math('MULTIPLY', n2, 0.7)))
-    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 1.6), 0.8)
+    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 2.6), 0.85)
     col = t.mix(n2, lin(222, 182, 138), lin(240, 210, 172))
     dif = t.n('ShaderNodeBsdfDiffuse'); t.l(col, dif.inputs['Color'])
     trl = t.n('ShaderNodeBsdfTranslucent'); t.l(col, trl.inputs['Color'])
@@ -1777,7 +1777,7 @@ def setup_render(scene, args):
         vs.look = 'AgX - Medium High Contrast'
     except TypeError:
         pass
-    vs.exposure = 0.0
+    vs.exposure = -0.15
     scene.display_settings.display_device = 'sRGB'
 
 
@@ -1794,7 +1794,7 @@ def post(path, frame):
     im = im + sh * np.array([0.004, -0.004, 0.022], np.float32) + hi * np.array([0.010, 0.004, -0.012], np.float32)
     # a touch of contrast in the mids (drone footage straight from a log-to-709 LUT)
     im = np.clip(im, 0, 1)
-    im = im + 0.06 * (im - 0.5) * (1 - np.abs(2 * im - 1))
+    im = im + 0.10 * (im - 0.5) * (1 - np.abs(2 * im - 1))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     nx = (xx - W / 2) / (W / 2); ny = (yy - H / 2) / (H / 2)
     r2 = (nx * nx * 0.75 + ny * ny * 0.75)
