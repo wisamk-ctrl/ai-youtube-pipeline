@@ -774,7 +774,7 @@ def sun_dir(ph):
 sun, sld = light("sun", 'SUN', (0, 0, 10), 9.5, (1.0, 0.60, 0.30))
 sld.angle = D(0.3)
 # indigo ambient from the ceiling (keeps shadows in the brand), warm-white practical down the corridor
-_fo, _ = light("indigo_fill", 'AREA', (0.8, -0.5, ROOM_Z - 0.35), 55.0, lin("#4c46c8"), 5.0, 7.0)
+_fo, _ = light("indigo_fill", 'AREA', (0.8, -0.5, ROOM_Z - 0.35), 40.0, lin("#4c46c8"), 5.0, 7.0)
 _fo.visible_glossy = False
 # sky through the screens: portal-like area lights just inside each opening (cheaper than sampling the world
 # through the alpha screens); the world itself is seen only by camera and glossy rays
@@ -783,8 +783,8 @@ for _i, (_y0, _y1) in [(1, OPENINGS[1])]:
                    OPEN_Z1 - OPEN_Z0, _y1 - _y0, rot=(0, D(-90), 0)); _.energy = 40.0
     _so.visible_glossy = False
 # stand-in for the warm light bouncing off the sunlit floor pools and wall back onto the book (diffuse bounces are off)
-_wb, _wbl = light("warm_bounce", 'SPOT', (0.9, -1.1, 1.7), 9.0, (1.0, 0.70, 0.44))
-_wbl.spot_size = D(24); _wbl.spot_blend = 1.0; _wbl.shadow_soft_size = 0.5
+_wb, _wbl = light("warm_bounce", 'SPOT', (0.9, -1.1, 1.7), 30.0, (1.0, 0.70, 0.44))
+_wbl.spot_size = D(34); _wbl.spot_blend = 1.0; _wbl.shadow_soft_size = 0.5
 _wb.rotation_euler = (MBK @ Vector((0, PH / 2, 0)) - _wb.location).to_track_quat('-Z', 'Y').to_euler()
 _wb.visible_glossy = False
 light("corridor", 'AREA', ((DX0 + DX1) / 2, ROOM_Y1 + 2.6, 2.85), 90.0, (1.0, 0.72, 0.48), 0.8, 2.0)
