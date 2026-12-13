@@ -273,11 +273,11 @@ pod_led(M_PLED)
 M_GLOW = mat("fan_glow", "#000000", 0.6, 0.0, "#F59E0B", 1.0)
 def fan_glow(m):
     g = G(m); T = clock(g); p = g.pos(); ps = g.sep(p)
-    nz = g.mr(g.noise(p, 0.8, 2.0), 0.3, 0.7, 0.6, 1.25)
+    nz = g.mr(g.noise(p, 1.7, 3.0), 0.3, 0.7, 0.45, 1.3)
     br = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', T, 2 * math.pi / 5.0)), 0.06, 1.0)
     vert = g.mr(ps[2], 0.4, 4.2, 0.7, 1.15)
     g.L.new(g.mix(g.mr(ps[2], 0.5, 4.2, 0.0, 1.0), lin("#F59E0B"), lin("#f7b347")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY', nz, br), g.m('MULTIPLY', vert, 6.0)), g.b.inputs["Emission Strength"])
+    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY', nz, br), g.m('MULTIPLY', vert, 3.6)), g.b.inputs["Emission Strength"])
 fan_glow(M_GLOW)
 
 # fibre: dark translucent jacket; cyan request pulses travel along the path distance d = (YW - y) + (ZT - z)
@@ -394,9 +394,14 @@ leds.obj("pod_leds", [M_PLED])
 
 # fan wall: housings (static, one mesh), rotors (instanced, animated), amber glow behind
 fh = MB(); SEG = 32; R0 = 0.27
+BLANKED = {(2, 1), (7, 4), (9, 0), (4, 6)}            # dead / blanked-off fan modules break the grid
 for ix in range(NFX):
     for iz in range(NFZ):
         cx, cz = fx0 + (ix + 0.5) * FP, fz0 + (iz + 0.5) * FP; y = PY0 - 0.04
+        if (ix, iz) in BLANKED:
+            fh.box(cx - FP / 2 + 0.004, cx + FP / 2 - 0.004, y - 0.01, y + 0.01, cz - FP / 2 + 0.004, cz + FP / 2 - 0.004, 2)
+            for k in range(9): fh.box(cx - 0.22, cx + 0.22, y - 0.016, y - 0.01, cz - 0.2 + k * 0.05, cz - 0.185 + k * 0.05, 1)
+            continue
         verts, faces = [], []
         for s in range(SEG):
             a = 2 * math.pi * s / SEG; ca, sa = math.cos(a), math.sin(a)
@@ -431,6 +436,7 @@ rb.obj("rotor", [M_BLADE], rotor_c, smooth=True)
 rr = random.Random(5)
 for ix in range(NFX):
     for iz in range(NFZ):
+        if (ix, iz) in BLANKED: continue
         e = instance(rotor_c, (fx0 + (ix + 0.5) * FP, PY0 - 0.04, fz0 + (iz + 0.5) * FP))
         ph = rr.random() * 2 * math.pi; rev = rr.choice([38, 40, 42, 44, 46])        # whole turns per loop
         e.rotation_euler = (0, ph, 0); e.keyframe_insert("rotation_euler", index=1, frame=1)
