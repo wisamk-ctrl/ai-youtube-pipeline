@@ -1,8 +1,9 @@
 # أسبوع الذكاء الاصطناعي — intro sting: shot list
 5 s · 128 bpm · 10.7 beats (period 0.469 s) · formats: 16x9 (primary)
 Music: synth house, D minor, 128 bpm (`audio/music.wav`) · VO: none
-Palette: navy #0B1220 (same as the HeyGen avatar background, so the cut into the presenter is seamless),
-paper #F4F1EA, one accent gold #E9B44C, muted #5C6B86. Display: Noto Kufi Arabic · UI: Noto Naskh Arabic.
+Palette (config/brand.md, re-rendered 2026-12-13): flat royal violet #2C0F66, white #FFFFFF, one accent gold
+#D9B13B, muted #6B52A8; one thin gold ring draws itself behind the title. No glow, gradient, circuit lines or particles.
+Display: Noto Kufi Arabic · UI: Noto Naskh Arabic.
 Arabic is drawn word-by-word (never per glyph: canvas shapes a whole word, per-glyph drawing would break
 the letter joins), laid out right-to-left from the right edge of the safe area.
 
