@@ -202,7 +202,7 @@ def anodised(name, col):
     bp = nb.N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12; bp.inputs["Distance"].default_value = 0.0001
     nb.L.new(br, bp.inputs["Height"]); nb.L.new(bp.outputs[0], b.inputs["Normal"])
     mo = nb.noise(oc, 90.0, 3.0, 0.6)
-    nb.L.new(nb.rng(mo, 0.3, 0.7, 0.24, 0.4), b.inputs["Roughness"])
+    nb.L.new(nb.rng(mo, 0.3, 0.7, 0.34, 0.5), b.inputs["Roughness"])
     nb.L.new(nb.mix(nb.rng(mo, 0.4, 0.7, 0, 1), lin(col), [c * 1.25 for c in lin(col)[:3]] + [1]), b.inputs["Base Color"])
     return m
 M_FILTER = anodised("filterbody", "#5a5e66")
@@ -238,7 +238,7 @@ def pulse_material():
     col = nb.v('ADD', nb.v('SCALE', cc, scale=Ic), nb.v('SCALE', lin("#F59E0B")[:3], scale=Ia))
     lw = nb.N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
     core = nb.m('ADD', nb.m('POWER', nb.m('SUBTRACT', 1.0, lw.outputs["Facing"]), 2.0), 0.12)
-    nb.L.new(col, b.inputs["Emission Color"]); nb.put(nb.m('MULTIPLY', core, 55.0), b.inputs["Emission Strength"])
+    nb.L.new(col, b.inputs["Emission Color"]); nb.put(nb.m('MULTIPLY', core, 40.0), b.inputs["Emission Strength"])
     nb.L.new(nb.rng(nb.noise(nb.coord("Object"), 200.0), 0.3, 0.7, 0.32, 0.5), b.inputs["Roughness"])
     return m
 M_PULSE = pulse_material()
@@ -407,7 +407,7 @@ for k, (x, zc) in enumerate(ports0):
         far = E - FA * 0.30 + FW * off * 2.5 + Vector((0, -0.01, -0.035))
         pts = [far, E - FA * 0.16 + FW * off * 1.4 + Vector((0, 0, -0.012)) + jitter(0.002), E - FA * 0.07 + FW * off * 0.4 + Vector((0, 0, -0.003)), E - FA * 0.022, E - FA * 0.010, E, X, X + FA * 0.011,
                Vector(((X.x + x) / 2, -0.061, zc - 0.007)), Vector((x, -0.049, zc - 0.0007)), Vector((x, -0.040, zc))]
-        spec = dict(pS=0.30 + ch * 0.04, pn=[11, 9, 10, 8][ch], poff=ch * 0.071, ptail=0.02, pbr=1.0, ptype=ch % 2)
+        spec = dict(pS=0.30 + ch * 0.04, pn=[11, 9, 10, 8][ch], poff=ch * 0.071, ptail=0.014, pbr=1.0, ptype=ch % 2)
         if ch == AMBER_CH: spec.update(amber=1.0, va=0.16, pbr=0.75)
         c = cord(pts, 0.002, spec); filter_entries.append((ch, E, c))
     else:
@@ -526,8 +526,8 @@ def add_light(name, kind, loc, energy, col, size=0.01, aim=None, spot=None):
     return o
 
 warm = (1.0, 0.83, 0.66)
-add_light("key", 'SPOT', (-0.30, -0.42, 0.42), 55.0, warm, 0.006, aim=(0.02, -0.06, -0.01), spot=(26, 0.55))
-add_light("rim", 'AREA', (0.06, -0.03, 0.34), 7.0, [0.55, 0.75, 1.0], (0.35, 0.06), aim=(0.03, -0.06, 0.0))
+add_light("key", 'SPOT', (-0.30, -0.42, 0.42), 180.0, warm, 0.006, aim=(0.02, -0.07, -0.01), spot=(22, 0.45))
+add_light("rim", 'AREA', (0.06, -0.03, 0.34), 3.0, [0.75, 0.86, 1.0], (0.35, 0.06), aim=(0.03, -0.06, 0.0))
 add_light("violet", 'AREA', (-0.55, 0.10, 0.25), 4.0, lin("#6A4BDC"), (0.5, 0.5), aim=(0.0, -0.05, 0.0))
 add_light("bounce", 'AREA', (0.30, -0.25, -0.25), 1.5, lin("#3B82F6"), (0.3, 0.3), aim=(0.02, -0.08, -0.03))
 amb = add_light("amberglow", 'POINT', tuple(ra - FA * 0.004 + FT * 0.003), 0.0, lin("#F59E0B"), 0.0015)
@@ -571,7 +571,7 @@ for f in range(0, NF + 3):
     co.location = pos; co.rotation_euler = rot; cam.dof.focus_distance = fd
     co.keyframe_insert("location", frame=f); co.keyframe_insert("rotation_euler", frame=f); cam.keyframe_insert("dof.focus_distance", frame=f)
     e = amber_env(t)
-    amb.data.energy = 0.10 * e; amb.data.keyframe_insert("energy", frame=f)
+    amb.data.energy = 0.30 * e; amb.data.keyframe_insert("energy", frame=f)
     st = M_RING.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; st.default_value = 9.0 * e; st.keyframe_insert("default_value", frame=f)
 for owner in (co, cam, amb.data, M_RING.node_tree): linearise(owner)
 
