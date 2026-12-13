@@ -237,7 +237,7 @@ def wood_mat(name, dark="#311d12", light="#62402a", rough=0.32, coat=0.15, scale
     mp3.inputs["Rotation"].default_value = (0, 0, 0.5)
     scr = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=1.0); L.new(mp3.outputs[0], scr.inputs[0])
     scr_m = maprange(N, L, scr.outputs[0], 0.62, 0.70, 0.0, 1.0)
-    bump(N, L, b, math_n(N, L, 'SUBTRACT', math_n(N, L, 'ADD', pores.outputs[0], g), math_n(N, L, 'MULTIPLY', scr_m, 0.4)), 0.10, 0.0015)
+    bump(N, L, b, math_n(N, L, 'SUBTRACT', pores.outputs[0], math_n(N, L, 'MULTIPLY', scr_m, 0.4)), 0.10, 0.0015)
     sm = node(N, "ShaderNodeTexNoise", Scale=4.0, Detail=2.0); L.new(vec, sm.inputs[0])
     r = maprange(N, L, sm.outputs[0], 0.35, 0.7, rough - 0.10, rough + 0.16)
     L.new(math_n(N, L, 'MAXIMUM', r, math_n(N, L, 'MULTIPLY', scr_m, 0.6)), b.inputs["Roughness"])
@@ -277,7 +277,7 @@ def stone_mat(name, col="#c8b597", tile=(1.2, 0.6), rough=0.62, plane='wall', bu
         sm = node(N, "ShaderNodeTexNoise", Scale=1.1, Detail=3.0, Roughness=0.65); L.new(vec, sm.inputs[0])
         r = maprange(N, L, sm.outputs[0], 0.3, 0.75, rough - 0.25, rough + 0.12)
         L.new(math_n(N, L, 'MAXIMUM', r, math_n(N, L, 'MULTIPLY', joint, 0.8)), b.inputs["Roughness"])
-    bump(N, L, b, math_n(N, L, 'SUBTRACT', math_n(N, L, 'SUBTRACT', 1.0, joint), math_n(N, L, 'MULTIPLY', pore, 0.25)), bumpk, 0.004)
+    if bumpk: bump(N, L, b, math_n(N, L, 'SUBTRACT', math_n(N, L, 'SUBTRACT', 1.0, joint), math_n(N, L, 'MULTIPLY', pore, 0.25)), bumpk, 0.004)
     return m
 
 def simple(name, col, rough=0.5, metal=0.0, coat=0.0, noise_rough=0.0, aniso=0.0, nscale=18.0):
@@ -345,7 +345,6 @@ def page_mat(name, img_front, img_back=None, translucent=0.30):
     col = mixc(N, L, inkv, paper, lin("#2b2420"))
     L.new(col, b.inputs["Base Color"])
     L.new(maprange(N, L, inkv, 0.0, 1.0, 0.66, 0.42), b.inputs["Roughness"])
-    bump(N, L, b, math_n(N, L, 'ADD', fib, math_n(N, L, 'MULTIPLY', inkv, -0.4)), 0.05, 0.0004)
     if translucent:
         out = [n for n in N if n.bl_idname == "ShaderNodeOutputMaterial"][0]
         tr = N.new("ShaderNodeBsdfTranslucent"); L.new(mixc(N, L, 0.25, col, lin("#f3d9a8")), tr.inputs["Color"])
@@ -455,8 +454,8 @@ def plane_obj(name, verts, mat):
 # ================================================================== materials
 M_WALNUT = wood_mat("walnut")
 M_WALNUT_V = wood_mat("walnut_vert", scale=(26.0, 26.0, 1.2))      # grain running vertically (column, carcass sides)
-M_FLOOR = stone_mat("floor_limestone", "#bfa985", (0.9, 0.9), 0.40, 'floor', 0.25)
-M_WALL = stone_mat("wall_limestone", "#b39c7a", (1.1, 0.55), 0.7, 'wall', 0.45)
+M_FLOOR = stone_mat("floor_limestone", "#bfa985", (0.9, 0.9), 0.40, 'floor', 0.0)
+M_WALL = stone_mat("wall_limestone", "#b39c7a", (1.1, 0.55), 0.7, 'wall', 0.0)
 M_LEATHER = leather_mat()
 M_BRONZE = simple("bronze", "#5e4129", 0.38, 1.0, noise_rough=0.1)
 M_CEIL = wood_mat("ceiling_timber", dark="#1d120b", light="#2e1d12", rough=0.7, coat=0.0)
@@ -917,9 +916,17 @@ if A.check:
     print("objects", len(sc.objects)); sys.exit(0)
 
 os.makedirs(A.out, exist_ok=True)
+_T = {"t0": time.time(), "last": ""}
+def _stats(st):
+    try: txt = str(st)
+    except Exception: return
+    key = txt.split("|")[-1].strip().split(" ")[0] if "|" in txt else txt[:20]
+    if key != _T["last"]:
+        _T["last"] = key; print("  [%.1f s] %s" % (time.time() - _T["t0"], txt.split("|")[-1].strip()[:70]), flush=True)
+bpy.app.handlers.render_stats.append(_stats)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f); pose(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
-    t0 = time.time(); bpy.ops.render.render(write_still=True); dt = time.time() - t0
+    t0 = time.time(); _T["t0"] = t0; bpy.ops.render.render(write_still=True); dt = time.time() - t0
     if not A.no_post: post(sc.render.filepath, f)
     print("FRAME %d  %.1f s  %dx%d samples=%d" % (f, dt, W, H, A.samples), flush=True)
