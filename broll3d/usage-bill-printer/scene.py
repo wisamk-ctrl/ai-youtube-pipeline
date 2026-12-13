@@ -114,7 +114,7 @@ def wear(m, scale=40.0, lo=0.3, hi=0.6, dust=0.0, dustcol="#6a6a70", bump=0.0, b
     """roughness variation (smudges, wipe marks), dust on up-facing faces (and near the floor), fine surface bump"""
     nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
-    nz = node(nt, "ShaderNodeTexNoise", Scale=scale, Detail=3.0, Roughness=0.6); L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nz = node(nt, "ShaderNodeTexNoise", Scale=scale, Detail=2.0, Roughness=0.6); L.new(tc.outputs["Object"], nz.inputs["Vector"])
     L.new(maprange(nt, nz.outputs[0], 0.35, 0.7, lo, hi), b.inputs["Roughness"])
     base = b.inputs["Base Color"].default_value[:]
     if dust or low_dust:
@@ -123,7 +123,7 @@ def wear(m, scale=40.0, lo=0.3, hi=0.6, dust=0.0, dustcol="#6a6a70", bump=0.0, b
         pos = N.new("ShaderNodeSeparateXYZ"); L.new(geo.outputs["Position"], pos.inputs[0])
         low = maprange(nt, pos.outputs[2], 0.02, 0.22, low_dust, 0.0)
         ad = node(nt, "ShaderNodeMath", op='ADD'); L.new(up, ad.inputs[0]); L.new(low, ad.inputs[1])
-        dn = node(nt, "ShaderNodeTexNoise", Scale=scale * 4, Detail=4.0, Roughness=0.7); L.new(tc.outputs["Object"], dn.inputs["Vector"])
+        dn = node(nt, "ShaderNodeTexNoise", Scale=scale * 4, Detail=2.0, Roughness=0.7); L.new(tc.outputs["Object"], dn.inputs["Vector"])
         k = node(nt, "ShaderNodeMath", op='MULTIPLY'); L.new(ad.outputs[0], k.inputs[0]); L.new(maprange(nt, dn.outputs[0], 0.4, 0.65, 0.0, 1.0), k.inputs[1])
         mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = base; mx.inputs[7].default_value = lin(dustcol)
         L.new(k.outputs[0], mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
@@ -173,10 +173,10 @@ def galvanised(name):
     m = mat(name, "#a7abb2", 0.35, 1.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
     vo = node(nt, "ShaderNodeTexVoronoi", Scale=170.0); L.new(tc.outputs["Object"], vo.inputs["Vector"])
-    L.new(maprange(nt, vo.outputs["Color"], 0.0, 1.0, 0.30, 0.42), b.inputs["Roughness"])
-    mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = lin("#a2a6ad"); mx.inputs[7].default_value = lin("#b3b6bc")
+    L.new(maprange(nt, vo.outputs["Color"], 0.0, 1.0, 0.31, 0.38), b.inputs["Roughness"])
+    mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = lin("#a4a8ae"); mx.inputs[7].default_value = lin("#acafb5")
     L.new(vo.outputs["Distance"], mx.inputs[0])
-    nz = node(nt, "ShaderNodeTexNoise", Scale=18.0, Detail=4.0); L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nz = node(nt, "ShaderNodeTexNoise", Scale=18.0, Detail=2.0); L.new(tc.outputs["Object"], nz.inputs["Vector"])
     mx2 = node(nt, "ShaderNodeMix", dt='RGBA'); mx2.inputs[7].default_value = lin("#6d7078")
     L.new(mx.outputs[2], mx2.inputs[6]); L.new(maprange(nt, nz.outputs[0], 0.55, 0.75, 0.0, 0.6), mx2.inputs[0])
     L.new(mx2.outputs[2], b.inputs["Base Color"])
@@ -203,7 +203,7 @@ def paper_mat(name, scroll=None, tint=0.0):
     L.new(tn.outputs[2], mx.inputs[6]); L.new(ink, mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
     tc = N.new("ShaderNodeTexCoord")                    # paper fibre and handling crinkle
     fb = node(nt, "ShaderNodeTexNoise", Scale=2500.0, Detail=1.0); L.new(tc.outputs["Object"], fb.inputs["Vector"])
-    cr = node(nt, "ShaderNodeTexNoise", Scale=40.0, Detail=3.0, Roughness=0.7); L.new(tc.outputs["Object"], cr.inputs["Vector"])
+    cr = node(nt, "ShaderNodeTexNoise", Scale=40.0, Detail=2.0, Roughness=0.7); L.new(tc.outputs["Object"], cr.inputs["Vector"])
     hs = node(nt, "ShaderNodeMath", op='MULTIPLY_ADD'); L.new(cr.outputs[0], hs.inputs[0]); hs.inputs[1].default_value = 0.6; L.new(fb.outputs[0], hs.inputs[2])
     bp = node(nt, "ShaderNodeBump", Strength=0.12, Distance=0.0003); L.new(hs.outputs[0], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     L.new(maprange(nt, cr.outputs[0], 0.3, 0.7, 0.36, 0.5), b.inputs["Roughness"])
@@ -304,7 +304,7 @@ def make_rack(seed, door=True):
     return coll
 
 ROT = (0, 0, -math.pi / 2)
-hero_rack = make_rack(1, door=True)
+hero_rack = make_rack(1, door=False)
 protos = [make_rack(s, door=False) for s in (2, 3, 4)] + [make_rack(5, door=True)]
 instance(hero_rack, (0.3, 0.0, 0.0), ROT)                               # row A: x 0..6, fronts at y=0 facing -y
 for i in range(1, 10): instance(protos[(i * 7) % 4], (0.3 + i * RW, 0.0, 0.0), ROT)
@@ -367,7 +367,7 @@ mb.obj("shelf", [M_GALV, M_BOLT], bevel=0.0008)
 PX, PY, PZ = -0.150, 0.100, SH_Z + 0.004
 BW, BD, BH = 0.145, 0.190, 0.108
 def plastic(name, col, lo, hi, dust):
-    return wear(mat(name, col, (lo + hi) / 2, 0.0), 30.0, lo, hi, dust=dust, dustcol="#7a7a7e", bump=0.35, bscale=1400.0)
+    return wear(mat(name, col, (lo + hi) / 2, 0.0), 30.0, lo, hi, dust=dust, dustcol="#7a7a7e", bump=0.10, bscale=1400.0)
 M_ABS = plastic("abs", "#28292d", 0.42, 0.62, 0.55); M_LID = plastic("lid", "#2d2e33", 0.38, 0.58, 0.7)
 M_PIANO = wear(mat("piano", "#060608", 0.12, 0.0, coat=0.6), 50.0, 0.08, 0.25)
 M_RUB = mat("rubber", "#141416", 0.75); M_STEEL = wear(mat("tearbar", "#8e9198", 0.32, 1.0), 120.0, 0.25, 0.45)
@@ -534,7 +534,7 @@ def roll_segs(r0, r1, turns):
 M_PILE = paper_mat("paper_pile", tint=0.55)
 J = HP[-1]; WJ = Wf[-1]; WJ = WJ - WJ[2] * np.array([0, 0, 1.0]); WJ /= np.linalg.norm(WJ)
 UJ = np.cross(np.array([0, 0, 1.0]), WJ)
-if np.dot(UJ, np.array([-1.0, 0.25, 0.0])) < 0: UJ = -UJ
+if np.dot(UJ, np.array([-0.62, 0.78, 0.0])) < 0: UJ = -UJ
 RJ = ZJ - 0.0012
 NARC = int(math.pi / 2 * RJ / DS) + 1
 main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.13, lambda s, t: 0.0),
@@ -590,13 +590,13 @@ def tile_mat(name, perf):
     m = mat(name, "#868b99", 0.36, 0.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
     sp = node(nt, "ShaderNodeTexNoise", Scale=1400.0, Detail=1.0); L.new(tc.outputs["Object"], sp.inputs["Vector"])
-    smg = node(nt, "ShaderNodeTexNoise", Scale=5.0, Detail=4.0, Roughness=0.65); L.new(tc.outputs["Object"], smg.inputs["Vector"])
-    scf = node(nt, "ShaderNodeTexWave", Scale=9.0, Distortion=14.0, Detail=4.0); L.new(tc.outputs["Object"], scf.inputs["Vector"])
+    smg = node(nt, "ShaderNodeTexNoise", Scale=5.0, Detail=2.0, Roughness=0.65); L.new(tc.outputs["Object"], smg.inputs["Vector"])
+    scf = node(nt, "ShaderNodeTexWave", Scale=9.0, Distortion=14.0, Detail=2.0); L.new(tc.outputs["Object"], scf.inputs["Vector"])
     rr_ = node(nt, "ShaderNodeMath", op='MULTIPLY'); L.new(maprange(nt, smg.outputs[0], 0.35, 0.7, 0.2, 0.55), rr_.inputs[0])
     L.new(maprange(nt, scf.outputs[0], 0.0, 0.25, 1.35, 1.0), rr_.inputs[1]); L.new(rr_.outputs[0], b.inputs["Roughness"])
-    mixc = node(nt, "ShaderNodeMix", dt='RGBA'); mixc.inputs[6].default_value = lin("#8d919e"); mixc.inputs[7].default_value = lin("#6b6f7b")
+    mixc = node(nt, "ShaderNodeMix", dt='RGBA'); mixc.inputs[6].default_value = lin("#686c77"); mixc.inputs[7].default_value = lin("#4f525c")
     L.new(maprange(nt, sp.outputs[0], 0.45, 0.6, 0.0, 1.0), mixc.inputs[0])
-    dmx = node(nt, "ShaderNodeMix", dt='RGBA'); dmx.inputs[7].default_value = lin("#a09c96")
+    dmx = node(nt, "ShaderNodeMix", dt='RGBA'); dmx.inputs[7].default_value = lin("#8a8680")
     L.new(mixc.outputs[2], dmx.inputs[6]); L.new(maprange(nt, smg.outputs[0], 0.55, 0.8, 0.0, 0.35), dmx.inputs[0])
     out = dmx.outputs[2]
     if perf:
@@ -679,7 +679,7 @@ def gold(t):
     tc = cyc(t)
     b = 1.0 - smooth((tc - FEED_T1) / 0.5) if tc > FEED_T1 else smooth((tc - 0.5) / 0.15)
     return 2.2 + 9.0 * b
-CAM_TOP = (Vector((-0.86, -0.60, 1.15)), Vector((-0.12, -0.05, 1.0)))
+CAM_TOP = (Vector((-0.88, -0.60, 1.15)), Vector((-0.145, -0.05, 1.0)))
 CAM_BOT = (Vector((-0.75, -0.55, 0.38)), Vector((-0.16, -0.11, 0.07)))
 def cam(t):
     c = 0.5 * (1 + math.cos(TAU * t / 10.0)); c = smooth(c) * 0.5 + c * 0.5     # linger a little at both ends
@@ -724,11 +724,11 @@ for idb in [co, tg, pl, pl.data, hang.data.shape_keys] + [m.node_tree for m in (
 # =====================================================================================================================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 4
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 6; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = A.seed
