@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,230
+OpenAI and Anthropic models sit in vulnerable
+
+2
+00:00:03,280 --> 00:00:05,650
+offices, officials warn
+
+3
+00:00:05,700 --> 00:00:08,410
+Officials told Axios the Bay Area buildings
+
+4
+00:00:08,460 --> 00:00:10,270
+are loosely secured
+
+5
+00:00:10,320 --> 00:00:14,010
+Google is among the labs exposed to hacking and espionage
+
+6
+00:00:14,060 --> 00:00:16,770
+Assessments put both labs' models at or below
+
+7
+00:00:16,820 --> 00:00:18,670
+Rand Security Level 3
+
+8
+00:00:18,720 --> 00:00:20,830
+That level is considered inadequate against
+
+9
+00:00:20,880 --> 00:00:22,750
+nation-state attackers
+
+10
+00:00:22,800 --> 00:00:25,630
+Anthropic's August risk report called nation-state
+
+11
+00:00:25,680 --> 00:00:27,400
+threats out of scope
+
+12
+00:00:27,450 --> 00:00:31,730
+Both labs pledge post-quantum encryption by mid-2027
+
+13
+00:00:31,780 --> 00:00:34,550
+Would your company trust an AI lab with its data now?

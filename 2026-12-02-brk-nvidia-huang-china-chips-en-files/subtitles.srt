@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,610
+NVIDIA's Jensen Huang reportedly admits chips
+
+2
+00:00:02,660 --> 00:00:04,350
+were diverted to China
+
+3
+00:00:04,400 --> 00:00:06,530
+The Times of India says he said it in a closed-door
+
+4
+00:00:06,580 --> 00:00:07,970
+congressional interview
+
+5
+00:00:08,020 --> 00:00:11,310
+That interview reportedly lasted nearly 12 hours
+
+6
+00:00:11,360 --> 00:00:12,650
+Representative Gregory Meeks says it marks
+
+7
+00:00:12,700 --> 00:00:14,650
+a shift from earlier denials
+
+8
+00:00:14,700 --> 00:00:16,910
+Huang reportedly did not plead the Fifth, but
+
+9
+00:00:16,960 --> 00:00:18,890
+often could not recall details
+
+10
+00:00:18,940 --> 00:00:20,890
+Congress now wants testimony from Trump administration
+
+11
+00:00:20,940 --> 00:00:23,030
+officials and NVIDIA board members
+
+12
+00:00:23,080 --> 00:00:25,330
+Will this slow AI chip deliveries to the Gulf?

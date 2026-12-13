@@ -1,0 +1,83 @@
+[
+  {
+    "source": "Yahoo Finance",
+    "source_type": "rss",
+    "title": "OpenAI revenue worries rattle AI trade, chip and neocloud stocks tumble",
+    "summary": "The AI trade came under pressure on Friday after The Wall Street Journal reported that OpenAI is falling short of its internal fourth quarter revenue targets, raising questions about the sustainability of its growth ahead of a potential IPO next year. The ChatGPT maker ended November with about $50 billion in annualized revenue, according to people familiar with the matter cited by the Journal. That was roughly unchanged from two months earlier and nearly 20% below the company's internal target for the quarter. The report added to pressure on chip stocks, with Nvidia ( NVDA ) shares falling 7% and extending their losses after Semafor reported that the AI chip giant would again delay its 10-Q filing, which had been expected Friday. Nvidia typically releases the detailed financial disclosures alongside its earnings, but CFO Colette Kress said last month that the filing would come later. Pressure on shares of Nvidia also followed a heated congressional hearing on Thursday, during which CEO Jensen Huang faced questions from lawmakers about concerns that Nvidia chips had reached China. Peers Broadcom ( AVGO ) and AMD ( AMD ) also fell, along with memory chipmakers Micron Technology ( MU ) and SK Hynix ( SKHY ). Storage companies Seagate ( STX ), Western Digital ( WDC ), and SanDisk ( SNDK ) also traded lower. The pullback extended to other corners of the AI trade, including neocloud providers CoreWeave ( CRWV ) and Nebius ( NBIS ), both of which fell more than 8% and reversed gains from the previous session. Concerns about OpenAI's ability to generate sufficient revenue to meet its enormous computing commitments could add pressure on an already shaky AI trade. The company has projected spending around $750 billion on computing power through 2030, as it races to secure the infrastructure needed to develop and run its AI models. OpenAI is targeting a potential IPO in 2027, but its mounting cash burn and questions about whether revenue can keep pace with spending could complicate those plans. The company is projected to burn through $45 billion in cash this year, according to The Information. Meanwhile, rival Anthropic went public in November, just as investor concerns about the sustainability of the AI boom were growing. Anthropic ( ANT ) shares were little changed on Friday as the AI developer is set to join the Nasdaq-100 ( ^NDX ) later this month. Dario Amodei's AI company will be added to the list of tech-focused stock market index prior to the market open…",
+    "url": "https://finance.yahoo.com/markets/article/openai-revenue-worries-rattles-ai-trade-chips-and-neocloud-stocks-tumble-132809991.html",
+    "published": "2026-12-04T14:31:28+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "AMD",
+      "Anthropic",
+      "Broadcom",
+      "NVIDIA",
+      "OpenAI"
+    ],
+    "id": "1fbfaefa8f"
+  },
+  {
+    "source": "qz.com",
+    "source_type": "rss",
+    "title": "How Cursor became Grok Build at SpaceX and OpenAI reversed its cutoff, in a timeline",
+    "summary": "How Cursor became Grok Build at SpaceX and OpenAI reversed its cutoff, in a timeline qz.com",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNX2dqT216cVVRdjViTzRtTlh2X21teDJSc2QyOXhvNUUxbnUxTExiS0s1S3k4ZnktY2dPQ1AzQUEyX0F0VFIxaV9qaTlpS0JlSnk5RlZqVUJkNzZtT3AxRkotNndiVExKTDYyT2JoMjI3R29nb1JTMElLRnNFN2o2V2VpeWwwQjktRFN3TjhYZGxSbndCRmlEZWw0RTM2a1E?oc=5",
+    "published": "2026-12-04T15:05:18+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Cursor",
+      "OpenAI",
+      "xAI"
+    ],
+    "id": "f0879506e0"
+  },
+  {
+    "source": "AI Insider",
+    "source_type": "rss",
+    "title": "OpenAI Reverses Cursor Cutoff After Reaching New Deal with SpaceX",
+    "summary": "OpenAI Reverses Cursor Cutoff After Reaching New Deal with SpaceX AI Insider",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOeTVTOFE4cF9wSnVFSlZtazMycnVwb0JzMFItTmxhWUZMWHozUEVGeEFFU21QWVR2ODNscERwUDdlSnBxYXg1SUhVcXNzZkVmY2VSMUE1djVtLUJfXzBWUWxnQVZXWXVNX19WRnc3MTk5WEdyT2dsUmMzV1RPaE05QThib1lxTHpQZUMxRThQNzMtbXV2MHNSd1h0WlpnbzRldHN1YTVB?oc=5",
+    "published": "2026-12-04T08:42:59+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Cursor",
+      "OpenAI"
+    ],
+    "id": "9fd9a72a01"
+  },
+  {
+    "source": "ProPakistani",
+    "source_type": "rss",
+    "title": "PM Shehbaz Lands in Iran After Sealing 16 Deals With Russia",
+    "summary": "PM Shehbaz Lands in Iran After Sealing 16 Deals With Russia ProPakistani",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT0xrLUZZcEExNHA0Xy00X2RoanE0Y2NCVUFrUGhDbmZJQVc3aC10NWdFcWRxaVJET1dZZWZEVW9VSDFIU2hubXRiRWJlekwtaVB6eDctZjZFNzVTWmo3X3F4eDNURjRsdFJBT0VHdDZUZDhjZUFJUHpkU1lXaVVhZ1Q4Ty1QY0ZSTC1VdHpoWHNVeEpDRDBmalN0VdIBoAFBVV95cUxNb1JNVXRrdm9EU0lzOVE0SnJjblR0d3lRS1p0S2FBZzhZdy1fZk84bkRYMlExUTA1OFFoSEtjM0Ffc0M1MEN1VE1DOGtpbkNWbkc4eHZPVXE1bDQ1WHVwQjQwWjFTTjJkTGZuLUxXTUFST041VzI5ZzNMeFBkdWg2YU9WMjVRbnpzZTVyLTVwckpGazFaZy02WVpDeS0talFV?oc=5",
+    "published": "2026-12-04T09:59:29+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "pakistan",
+    "entities": [],
+    "id": "4bb79fa87f"
+  }
+]

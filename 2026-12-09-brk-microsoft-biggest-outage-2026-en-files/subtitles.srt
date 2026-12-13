@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,890
+Microsoft's November outage was 2026's biggest
+
+2
+00:00:03,940 --> 00:00:05,910
+says Downdetector owner Ookla
+
+3
+00:00:05,960 --> 00:00:09,050
+It drew about 3.95 million user reports in
+
+4
+00:00:09,100 --> 00:00:10,330
+a single day
+
+5
+00:00:10,380 --> 00:00:14,030
+Outlook, Teams, Microsoft 365 and Copilot were
+
+6
+00:00:14,080 --> 00:00:15,750
+hit for about 20 hours
+
+7
+00:00:15,800 --> 00:00:17,910
+Hospitals, government agencies and immigration
+
+8
+00:00:17,960 --> 00:00:20,550
+services felt it too, the report says
+
+9
+00:00:20,600 --> 00:00:23,890
+YouTube came second, with about 2.77 million
+
+10
+00:00:23,940 --> 00:00:25,390
+reports in February
+
+11
+00:00:25,440 --> 00:00:27,550
+Ookla says outages aren't necessarily more
+
+12
+00:00:27,600 --> 00:00:29,290
+frequent, but their scale is growing
+
+13
+00:00:29,340 --> 00:00:31,770
+Should Gulf companies keep a backup for their
+
+14
+00:00:31,820 --> 00:00:32,450
+workplace tools?

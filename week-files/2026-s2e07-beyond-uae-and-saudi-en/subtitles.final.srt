@@ -1,0 +1,1035 @@
+1
+00:00:00,000 --> 00:00:03,030
+Egypt has launched its own Arabic model
+
+2
+00:00:03,080 --> 00:00:06,670
+Türkiye wants a gigawatt of AI capacity
+
+3
+00:00:06,720 --> 00:00:10,250
+Jordan publishes how many of its 68 AI projects are done
+
+4
+00:00:10,300 --> 00:00:12,370
+By the end, you'll know what each of them is
+
+5
+00:00:12,420 --> 00:00:14,990
+betting on, and which can show results
+
+6
+00:00:15,040 --> 00:00:17,370
+Hi everyone, welcome to AI This Week
+
+7
+00:00:17,420 --> 00:00:18,830
+I'm Wissam Kishek
+
+8
+00:00:18,880 --> 00:00:21,370
+I've spent 25 years in enterprise software
+
+9
+00:00:21,420 --> 00:00:24,296
+across the Middle East, Türkiye and Africa
+
+10
+00:00:29,640 --> 00:00:32,130
+First stop: Qatar, which writes big cheques
+
+11
+00:00:32,180 --> 00:00:34,550
+and also builds its own Arabic model
+
+12
+00:00:34,600 --> 00:00:37,950
+Qatar's national AI strategy started in a research lab
+
+13
+00:00:38,000 --> 00:00:40,110
+The Qatar Computing Research Institute, or
+
+14
+00:00:40,160 --> 00:00:42,810
+QCRI, wrote the blueprint, and the government
+
+15
+00:00:42,860 --> 00:00:45,350
+announced it in October 2019
+
+16
+00:00:45,400 --> 00:00:47,370
+The ministry called it the first strategy of
+
+17
+00:00:47,420 --> 00:00:49,510
+its kind written jointly by a government and
+
+18
+00:00:49,560 --> 00:00:51,130
+a research institute
+
+19
+00:00:51,180 --> 00:00:54,210
+In May 2024, the communications minister pointed
+
+20
+00:00:54,260 --> 00:00:57,270
+to a nine-billion-riyal digital incentive package
+
+21
+00:00:57,320 --> 00:01:00,370
+from His Highness Sheikh Tamim bin Hamad Al Thani
+
+22
+00:01:00,420 --> 00:01:01,490
+Amir of Qatar
+
+23
+00:01:01,540 --> 00:01:05,610
+He also cited a billion-dollar fund for regional entrepreneurs
+
+24
+00:01:05,660 --> 00:01:07,330
+Then the money got bigger
+
+25
+00:01:07,380 --> 00:01:10,650
+In December 2025, Brookfield, a global investment
+
+26
+00:01:10,700 --> 00:01:13,910
+firm, and Qai, the AI company of Qatar's sovereign
+
+27
+00:01:13,960 --> 00:01:16,610
+wealth fund, announced a 20-billion-dollar
+
+28
+00:01:16,660 --> 00:01:18,550
+AI infrastructure venture
+
+29
+00:01:18,600 --> 00:01:20,890
+We met it in the sovereign AI episode
+
+30
+00:01:20,940 --> 00:01:23,730
+It covers Qatar and some international markets
+
+31
+00:01:23,780 --> 00:01:25,550
+Brookfield's chief executive called it the
+
+32
+00:01:25,600 --> 00:01:28,110
+firm's first AI infrastructure investment in
+
+33
+00:01:28,160 --> 00:01:29,110
+the Middle East
+
+34
+00:01:29,160 --> 00:01:32,170
+The wealth fund also buys into AI companies
+
+35
+00:01:32,220 --> 00:01:34,050
+It says it has joined three straight funding
+
+36
+00:01:34,100 --> 00:01:36,690
+rounds in Anthropic, the maker of Claude
+
+37
+00:01:36,740 --> 00:01:40,270
+The latest, in May 2026, valued Anthropic at
+
+38
+00:01:40,320 --> 00:01:44,150
+965 billion dollars, by the fund's own figure
+
+39
+00:01:44,200 --> 00:01:45,670
+Now the Arabic voice
+
+40
+00:01:45,720 --> 00:01:48,770
+Fanar is Qatar's Arabic AI platform, built
+
+41
+00:01:48,820 --> 00:01:51,610
+in-house by QCRI with ministry sponsorship
+
+42
+00:01:51,660 --> 00:01:53,610
+We compared it with Jais and Falcon in the
+
+43
+00:01:53,660 --> 00:01:55,270
+Arabic models episode
+
+44
+00:01:55,320 --> 00:01:57,790
+According to QCRI's paper, the first Fanar
+
+45
+00:01:57,840 --> 00:01:59,710
+release had two models
+
+46
+00:01:59,760 --> 00:02:02,370
+The one built from scratch has 7 billion parameters
+
+47
+00:02:02,420 --> 00:02:05,650
+and learned from nearly a trillion tokens of text
+
+48
+00:02:05,700 --> 00:02:09,690
+The other, with 9 billion, was built on Google's Gemma
+
+49
+00:02:09,740 --> 00:02:13,410
+QCRI announced Fanar 2.0 in December 2025
+
+50
+00:02:13,460 --> 00:02:16,110
+with 27 billion parameters
+
+51
+00:02:16,160 --> 00:02:20,710
+Its director said Fanar 3.0 was planned for December 2026
+
+52
+00:02:20,760 --> 00:02:22,910
+Qatar also rents global capacity
+
+53
+00:02:22,960 --> 00:02:26,330
+PwC cites Microsoft's 2024 expansion of its
+
+54
+00:02:26,380 --> 00:02:28,110
+Qatar cloud region
+
+55
+00:02:28,160 --> 00:02:30,890
+As of October 2026, ministry figures cited
+
+56
+00:02:30,940 --> 00:02:34,210
+by PwC showed more than 8,000 active users
+
+57
+00:02:34,260 --> 00:02:37,750
+of Microsoft's Copilot assistant, and 96 AI
+
+58
+00:02:37,800 --> 00:02:39,210
+agent use cases
+
+59
+00:02:39,260 --> 00:02:41,410
+So Qatar does two things at once
+
+60
+00:02:41,460 --> 00:02:42,610
+Think of housing
+
+61
+00:02:42,660 --> 00:02:45,610
+Renting a furnished flat gets you living there fast
+
+62
+00:02:45,660 --> 00:02:49,450
+That's a giant cloud provider, or a big data-centre partner
+
+63
+00:02:49,500 --> 00:02:51,370
+Building your own house takes longer
+
+64
+00:02:51,420 --> 00:02:54,150
+But it fits how your family lives, and it stays
+
+65
+00:02:54,200 --> 00:02:54,850
+in the family
+
+66
+00:02:54,900 --> 00:02:57,370
+Qatar is doing both
+
+67
+00:02:57,420 --> 00:02:59,850
+Next, three smaller Gulf states, each with
+
+68
+00:02:59,900 --> 00:03:01,430
+a different playbook
+
+69
+00:03:01,480 --> 00:03:03,050
+Kuwait chose partnership
+
+70
+00:03:03,100 --> 00:03:06,050
+In March 2025, Microsoft signed a strategic
+
+71
+00:03:06,100 --> 00:03:08,230
+partnership with Kuwait's government, through
+
+72
+00:03:08,280 --> 00:03:11,690
+its Central Agency for IT and the regulator CITRA
+
+73
+00:03:11,740 --> 00:03:14,810
+Microsoft said it intends to build an AI-powered Azure
+
+74
+00:03:14,860 --> 00:03:17,530
+region there, a cluster of Microsoft data centres
+
+75
+00:03:17,580 --> 00:03:18,810
+in the country
+
+76
+00:03:18,860 --> 00:03:20,830
+Under the deal, government employees are to
+
+77
+00:03:20,880 --> 00:03:24,050
+get Microsoft 365 Copilot, an AI assistant
+
+78
+00:03:24,100 --> 00:03:25,750
+inside office apps
+
+79
+00:03:25,800 --> 00:03:30,930
+In November 2026, Microsoft opened a Digital Innovation Center in Kuwait
+
+80
+00:03:30,980 --> 00:03:33,250
+Kuwait's wealth fund also looks abroad
+
+81
+00:03:33,300 --> 00:03:37,270
+In June 2025, the trade publication DatacenterDynamics
+
+82
+00:03:37,320 --> 00:03:40,610
+citing Bloomberg, reported that the Kuwait Investment Authority
+
+83
+00:03:40,660 --> 00:03:43,050
+would join the AI Infrastructure Partnership
+
+84
+00:03:43,100 --> 00:03:46,910
+founded by BlackRock with Microsoft and MGX
+
+85
+00:03:46,960 --> 00:03:49,510
+Kuwait's contribution was not disclosed
+
+86
+00:03:49,560 --> 00:03:52,350
+On rules, the AI Regulation Map tracker says
+
+87
+00:03:52,400 --> 00:03:55,930
+that, as of November 2026, Kuwait's national
+
+88
+00:03:55,980 --> 00:03:59,070
+AI strategy was still a draft, with no AI-specific
+
+89
+00:03:59,120 --> 00:04:01,170
+law imposing obligations
+
+90
+00:04:01,220 --> 00:04:04,650
+A 2026 ministerial decision did make AI services
+
+91
+00:04:04,700 --> 00:04:07,070
+a licensable business activity
+
+92
+00:04:07,120 --> 00:04:08,850
+Bahrain went rules first
+
+93
+00:04:08,900 --> 00:04:11,890
+In July 2025, its Information and eGovernment
+
+94
+00:04:11,940 --> 00:04:14,250
+Authority launched a National Policy for the
+
+95
+00:04:14,300 --> 00:04:15,270
+Use of AI
+
+96
+00:04:15,320 --> 00:04:19,290
+It also adopted the GCC guiding manual on AI ethics
+
+97
+00:04:19,340 --> 00:04:22,390
+The policy has four pillars: legal compliance
+
+98
+00:04:22,440 --> 00:04:25,930
+adoption, public awareness, and cooperation
+
+99
+00:04:25,980 --> 00:04:29,710
+It ties AI use to Bahrain's Personal Data Protection Law
+
+100
+00:04:29,760 --> 00:04:31,790
+Oman is building national pieces
+
+101
+00:04:31,840 --> 00:04:34,900
+In September 2024, it launched a national AI
+
+102
+00:04:34,950 --> 00:04:37,390
+programme running to 2026
+
+103
+00:04:37,440 --> 00:04:40,950
+In September 2025, Oman announced Maeen, an
+
+104
+00:04:41,000 --> 00:04:44,210
+Omani language model to support government institutions
+
+105
+00:04:44,260 --> 00:04:46,920
+It also announced an AI studio and a national
+
+106
+00:04:46,970 --> 00:04:48,350
+open-data portal
+
+107
+00:04:48,400 --> 00:04:52,410
+In 2026, a Royal Decree created an AI Special Zone
+
+108
+00:04:52,460 --> 00:04:56,970
+in Seeb, Muscat, of about 104,000 square metres
+
+109
+00:04:57,020 --> 00:05:01,790
+It is aimed at semiconductors, robotics, AI and startups
+
+110
+00:05:01,840 --> 00:05:04,730
+So what changes for a company working across the Gulf?
+
+111
+00:05:04,780 --> 00:05:07,330
+It meets three starting points: a Microsoft
+
+112
+00:05:07,380 --> 00:05:10,330
+cloud in Kuwait, a written policy in Bahrain
+
+113
+00:05:10,380 --> 00:05:12,330
+and home-grown pieces in Oman
+
+114
+00:05:12,380 --> 00:05:14,750
+Now to Egypt and Jordan, where the story is
+
+115
+00:05:14,800 --> 00:05:16,530
+people and delivery
+
+116
+00:05:16,580 --> 00:05:18,930
+Egypt's National Council for AI launched the
+
+117
+00:05:18,980 --> 00:05:21,450
+second edition of its national strategy, covering
+
+118
+00:05:21,500 --> 00:05:23,770
+2025 to 2030
+
+119
+00:05:23,820 --> 00:05:26,070
+Its initiatives include national AI models
+
+120
+00:05:26,120 --> 00:05:27,910
+and Arabic datasets
+
+121
+00:05:27,960 --> 00:05:31,230
+The 2030 targets include more than 30,000 trained
+
+122
+00:05:31,280 --> 00:05:33,130
+AI specialists
+
+123
+00:05:33,180 --> 00:05:35,710
+At the launch, Microsoft pledged to train and
+
+124
+00:05:35,760 --> 00:05:39,230
+certify 100,000 people in AI in Egypt, and
+
+125
+00:05:39,280 --> 00:05:42,870
+Capgemini announced an AI centre of excellence in Cairo
+
+126
+00:05:42,920 --> 00:05:45,030
+Fast Company Middle East reports Egypt aims
+
+127
+00:05:45,080 --> 00:05:49,270
+for an estimated 42.7 billion dollars in AI-related
+
+128
+00:05:49,320 --> 00:05:51,090
+value by 2030
+
+129
+00:05:51,140 --> 00:05:52,550
+Then came the model
+
+130
+00:05:52,600 --> 00:05:56,310
+In February 2026, Egypt launched Karnak, which
+
+131
+00:05:56,360 --> 00:05:58,730
+officials called its first nationally developed
+
+132
+00:05:58,780 --> 00:06:02,590
+large language model, the engine inside a chatbot
+
+133
+00:06:02,640 --> 00:06:04,950
+Officials said Karnak tops Arabic models in
+
+134
+00:06:05,000 --> 00:06:07,830
+the 30-to-40-billion-parameter class
+
+135
+00:06:07,880 --> 00:06:10,410
+Its exact size has not been confirmed
+
+136
+00:06:10,460 --> 00:06:13,570
+In August 2026, the ministry launched a pilot
+
+137
+00:06:13,620 --> 00:06:15,290
+of Karnak Chat
+
+138
+00:06:15,340 --> 00:06:17,750
+Karnak was built by enhancing open-source models
+
+139
+00:06:17,800 --> 00:06:20,450
+whose designs are published for anyone to use
+
+140
+00:06:20,500 --> 00:06:23,090
+It targets Modern Standard Arabic and Egyptian
+
+141
+00:06:23,140 --> 00:06:24,630
+colloquial Arabic
+
+142
+00:06:24,680 --> 00:06:27,030
+It can run inside local data centres
+
+143
+00:06:27,080 --> 00:06:29,490
+And a free version sits on Hugging Face, a
+
+144
+00:06:29,540 --> 00:06:31,990
+public library of AI models
+
+145
+00:06:32,040 --> 00:06:33,450
+Jordan's lesson is tracking
+
+146
+00:06:33,500 --> 00:06:37,430
+Jordan's AI plan started in 2023 and runs to 2027
+
+147
+00:06:37,480 --> 00:06:39,350
+It has 68 projects
+
+148
+00:06:39,400 --> 00:06:43,350
+In October 2026, His Excellency Sami Smeirat
+
+149
+00:06:43,400 --> 00:06:45,550
+Minister of Digital Economy and Entrepreneurship
+
+150
+00:06:45,600 --> 00:06:49,510
+said 42 of them had reached implementation or completion
+
+151
+00:06:49,560 --> 00:06:50,930
+That's about 62 per cent
+
+152
+00:06:50,980 --> 00:06:55,110
+Jordan's 2025 progress report counted 14 projects done
+
+153
+00:06:55,160 --> 00:06:56,910
+Another 28 were underway
+
+154
+00:06:56,960 --> 00:06:59,230
+The projects are practical: the Siraj education
+
+155
+00:06:59,280 --> 00:07:02,610
+platform, electricity load forecasting, farm
+
+156
+00:07:02,660 --> 00:07:05,670
+water efficiency and AI traffic management
+
+157
+00:07:05,720 --> 00:07:07,770
+What do Egypt and Jordan have in common?
+
+158
+00:07:07,820 --> 00:07:10,070
+Both are betting on people and finished projects
+
+159
+00:07:10,120 --> 00:07:12,070
+more than on giant data centres
+
+160
+00:07:12,120 --> 00:07:14,930
+And Jordan counts its projects in public
+
+161
+00:07:14,980 --> 00:07:17,800
+Next, Türkiye, with an industrial-scale plan
+
+162
+00:07:17,850 --> 00:07:21,910
+Türkiye published its AI Action Plan in August 2026
+
+163
+00:07:21,960 --> 00:07:23,630
+It runs to 2030
+
+164
+00:07:23,680 --> 00:07:27,090
+It has 16 actions under four pillars: Recognise
+
+165
+00:07:27,140 --> 00:07:29,470
+Benefit, Produce and Govern
+
+166
+00:07:29,520 --> 00:07:32,490
+It targets at least one gigawatt of AI and
+
+167
+00:07:32,540 --> 00:07:33,970
+data-centre capacity
+
+168
+00:07:34,020 --> 00:07:36,650
+A gigawatt measures power, here how much electricity
+
+169
+00:07:36,700 --> 00:07:38,410
+those data centres can draw
+
+170
+00:07:38,460 --> 00:07:40,810
+It also targets at least 10 billion dollars
+
+171
+00:07:40,860 --> 00:07:42,970
+of mainly private investment
+
+172
+00:07:43,020 --> 00:07:46,590
+On skills, it aims for 10,000 advanced AI specialists
+
+173
+00:07:46,640 --> 00:07:50,470
+and 100,000 AI application professionals
+
+174
+00:07:50,520 --> 00:07:52,810
+Mehmet Fatih Kacır, Türkiye's Minister of Industry
+
+175
+00:07:52,860 --> 00:07:55,810
+and Technology, said the plan includes AI literacy
+
+176
+00:07:55,860 --> 00:07:58,150
+training for 5 million people
+
+177
+00:07:58,200 --> 00:08:00,650
+A National AI Board, chaired by the President
+
+178
+00:08:00,700 --> 00:08:01,750
+sits on top
+
+179
+00:08:01,800 --> 00:08:04,200
+Türkiye also builds its own models, some with
+
+180
+00:08:04,250 --> 00:08:06,330
+defence firms involved
+
+181
+00:08:06,380 --> 00:08:09,500
+T3AI, from the T3 Foundation and defence firm
+
+182
+00:08:09,550 --> 00:08:13,410
+Baykar, came out as an open-source beta in July 2025
+
+183
+00:08:13,460 --> 00:08:16,130
+It drew on 1,792 volunteers
+
+184
+00:08:16,180 --> 00:08:22,290
+Kumru, from the startup VNGRS, has 7.4 billion parameters
+
+185
+00:08:22,340 --> 00:08:24,830
+It runs on a consumer graphics card with 16
+
+186
+00:08:24,880 --> 00:08:26,090
+gigabytes of memory
+
+187
+00:08:26,140 --> 00:08:28,810
+That suits regulated sectors that need AI on
+
+188
+00:08:28,860 --> 00:08:30,410
+their own premises
+
+189
+00:08:30,460 --> 00:08:33,010
+HAVELSAN, a Turkish defence-technology company
+
+190
+00:08:33,060 --> 00:08:35,210
+has a platform called MAIN
+
+191
+00:08:35,260 --> 00:08:39,110
+It contains a 9-billion-parameter Turkish-focused model
+
+192
+00:08:39,160 --> 00:08:42,090
+And in November 2026, the minister said a first
+
+193
+00:08:42,140 --> 00:08:45,170
+version of BİLGE, a home-grown Turkish model
+
+194
+00:08:45,220 --> 00:08:47,370
+would soon open to developers
+
+195
+00:08:47,420 --> 00:08:49,310
+And Turkcell and Google Cloud data centres
+
+196
+00:08:49,360 --> 00:08:53,450
+in Ankara are expected to be fully operational by 2028
+
+197
+00:08:53,500 --> 00:08:54,800
+Why does this matter for the region?
+
+198
+00:08:54,850 --> 00:08:57,110
+Türkiye is choosing to build its own models
+
+199
+00:08:57,160 --> 00:08:58,390
+not only rent them
+
+200
+00:08:58,440 --> 00:09:00,910
+It is the same choice Qatar faces
+
+201
+00:09:00,960 --> 00:09:04,430
+Finally, Morocco, and then the scorecard
+
+202
+00:09:04,480 --> 00:09:07,350
+Morocco wants AI to add 100 billion dirhams
+
+203
+00:09:07,400 --> 00:09:08,970
+to GDP by 2030
+
+204
+00:09:09,020 --> 00:09:10,710
+That's about 10 billion dollars
+
+205
+00:09:10,760 --> 00:09:14,410
+It also targets 50,000 jobs and 200,000 people
+
+206
+00:09:14,460 --> 00:09:16,630
+trained and certified in AI
+
+207
+00:09:16,680 --> 00:09:20,330
+The work runs through a network of AI institutes called JAZARI
+
+208
+00:09:20,380 --> 00:09:22,710
+The government wants a large local model that
+
+209
+00:09:22,760 --> 00:09:25,610
+understands Darija, Morocco's spoken Arabic
+
+210
+00:09:25,660 --> 00:09:28,390
+and Amazigh, the language of Morocco's Amazigh people
+
+211
+00:09:28,440 --> 00:09:32,470
+Morocco plans close to a gigawatt of data-centre capacity
+
+212
+00:09:32,520 --> 00:09:34,710
+That includes a planned Dakhla complex of up
+
+213
+00:09:34,760 --> 00:09:38,110
+to 500 megawatts, on renewable energy
+
+214
+00:09:38,160 --> 00:09:41,430
+Named partners include Mistral AI, Oracle
+
+215
+00:09:41,480 --> 00:09:43,250
+Nokia and Orange Business
+
+216
+00:09:43,300 --> 00:09:46,210
+And for citizens, there's Idarati AI, an assistant
+
+217
+00:09:46,260 --> 00:09:48,070
+for administrative procedures
+
+218
+00:09:48,120 --> 00:09:49,570
+So, the scorecard
+
+219
+00:09:49,620 --> 00:09:52,110
+Capital: Qatar and Kuwait use wealth funds
+
+220
+00:09:52,160 --> 00:09:53,770
+to buy into compute
+
+221
+00:09:53,820 --> 00:09:56,310
+Rules: Bahrain writes policy first
+
+222
+00:09:56,360 --> 00:10:01,710
+National models: Qatar, Egypt, Oman, Türkiye and Morocco
+
+223
+00:10:01,760 --> 00:10:04,930
+Skills at scale: Egypt, Türkiye and Morocco
+
+224
+00:10:04,980 --> 00:10:07,750
+And publishing delivery progress: Jordan
+
+225
+00:10:07,800 --> 00:10:11,230
+This next part is my personal view, not my employer's
+
+226
+00:10:11,280 --> 00:10:13,730
+On models, I don't think it's either-or
+
+227
+00:10:13,780 --> 00:10:16,450
+Renting a global cloud gets you moving quickly
+
+228
+00:10:16,500 --> 00:10:18,990
+A national model earns its place when it understands
+
+229
+00:10:19,040 --> 00:10:21,550
+how people actually speak, and when sensitive
+
+230
+00:10:21,600 --> 00:10:23,270
+data must stay at home
+
+231
+00:10:23,320 --> 00:10:25,290
+And I'm proud to see so many countries in this
+
+232
+00:10:25,340 --> 00:10:27,990
+region building AI in their own languages
+
+233
+00:10:28,040 --> 00:10:30,030
+Headline numbers get the attention, but the
+
+234
+00:10:30,080 --> 00:10:32,030
+number I'd watch is usage
+
+235
+00:10:32,080 --> 00:10:34,430
+Jordan counting finished projects, and Qatar
+
+236
+00:10:34,480 --> 00:10:37,790
+reporting active users, show the right instinct
+
+237
+00:10:37,840 --> 00:10:40,490
+So the question I'd ask of any plan is simple
+
+238
+00:10:40,540 --> 00:10:43,310
+What will actually run on this, and who will measure it?
+
+239
+00:10:43,360 --> 00:10:44,310
+That's my view
+
+240
+00:10:44,360 --> 00:10:45,630
+I'd like to hear yours
+
+241
+00:10:45,680 --> 00:10:47,110
+Three things to remember
+
+242
+00:10:47,160 --> 00:10:50,070
+One: beyond the UAE and Saudi Arabia, countries
+
+243
+00:10:50,120 --> 00:10:51,690
+take different paths
+
+244
+00:10:51,740 --> 00:10:54,710
+Some lead with capital, some with rules, some
+
+245
+00:10:54,760 --> 00:10:56,470
+with models or skills
+
+246
+00:10:56,520 --> 00:10:58,190
+Two: several mix both
+
+247
+00:10:58,240 --> 00:11:00,370
+They rent global compute, and they build their
+
+248
+00:11:00,420 --> 00:11:03,170
+own models in their own language and dialects
+
+249
+00:11:03,220 --> 00:11:05,990
+Three: the plans are big, but many pieces are
+
+250
+00:11:06,040 --> 00:11:07,490
+still announced or planned
+
+251
+00:11:07,540 --> 00:11:09,770
+The real test is delivery, and whether people
+
+252
+00:11:09,820 --> 00:11:11,650
+use what gets built
+
+253
+00:11:11,700 --> 00:11:14,350
+That's the whole AI in the Gulf series, and
+
+254
+00:11:14,400 --> 00:11:16,830
+every episode is in the playlist
+
+255
+00:11:16,880 --> 00:11:21,110
+Next, in AI Explained: what GPUs, models and
+
+256
+00:11:21,160 --> 00:11:23,330
+AI agents actually are
+
+257
+00:11:23,380 --> 00:11:25,730
+If this helped, give the video a like, then
+
+258
+00:11:25,780 --> 00:11:27,730
+subscribe and tell me in the comments which
+
+259
+00:11:27,780 --> 00:11:29,050
+country I should go deeper on

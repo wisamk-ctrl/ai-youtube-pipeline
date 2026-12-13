@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Oracle headquarters",
+  "start": 0.0,
+  "end": 5.36,
+  "seconds": 5.36,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "925f77e9c872f177aea76ab3.mp4",
+  "line": "Oracle stock is 61.3% below its 52-week high"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$75.66 billion | Oracle capital spending over 12 months",
+  "start": 5.36,
+  "end": 11.34,
+  "seconds": 5.98,
+  "notes": [],
+  "asset": "0fe93813c305da2c27eb03d5.mp4",
+  "line": "Over 12 months, Oracle spent $75.66 billion on capital projects"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction blueprint, digital animation",
+  "start": 11.34,
+  "end": 16.98,
+  "seconds": 5.64,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "That is more than the $71.78 billion in revenue it collected"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 16.98,
+  "end": 22.94,
+  "seconds": 5.96,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "69307d023808c73f420d953e.mp4",
+  "line": "About half of its $664 billion backlog reportedly hinges on OpenAI"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 22.94,
+  "end": 27.4,
+  "seconds": 4.46,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Yahoo Finance says Oracle funds its AI push with debt and new stock"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 27.4,
+  "end": 32.66,
+  "seconds": 5.26,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Oracle reports quarterly results after the close on Monday, December 14"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 32.66,
+  "end": 36.15,
+  "seconds": 3.49,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Should Gulf data centers rely on one big AI tenant?"
+ }
+]

@@ -1,0 +1,45 @@
+# Voiced automatically through the HeyGen API (pipeline/video/tts.py).
+01-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=d4d73cd5734c4b59bb62368117d573d7.wav
+  duration: 2.865
+  text_sha: 6365c92fb8cc1398
+02-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=8eacb3d2e80b47399e65c80b70b2a761.wav
+  duration: 10.562
+  text_sha: a16c41721b2dffe6
+03-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=34a345d7b9e946bd9c8e693fbb422d87.wav
+  duration: 3.631
+  text_sha: 73fba061a6f15938
+04-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=230b2234f13c4fd9a066fbb7ffa33b25.wav
+  duration: 143.575
+  text_sha: '5184853152107459'
+05-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=bb54227c0d924924a79bcd67c67bfe91.wav
+  duration: 146.489
+  text_sha: ce7140b39ad68870
+06-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=19d0b63f4f5f410fb11606b30d6065f4.wav
+  duration: 143.556
+  text_sha: ee54f37fc3df7991
+07-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=ccaf22348f4f48cc8ef5746bbd7bafde.wav
+  duration: 144.938
+  text_sha: 75ef6ebcab8c2b3e
+08-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=0053f6e70e88457aa4f69aadf25b7839.wav
+  duration: 29.18
+  text_sha: 4cc669067ad5aa55
+09-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=b88b35a7861c44b1ab6cca5ad56d1954.wav
+  duration: 4.432
+  text_sha: 04b50ef9fcb2da40
+10-voice:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=9450e985cab54b51ab9b158adbf6e9b3.wav
+  duration: 5.848
+  text_sha: 0c6f68005760f6ae
+11-face:
+  audio: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=2e2a7a4c12a9439a9e36b7ce668e3a2e.wav
+  duration: 6.011
+  text_sha: 3db231e7259c934b

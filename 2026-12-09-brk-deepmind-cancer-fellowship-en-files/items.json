@@ -1,0 +1,81 @@
+[
+  {
+    "source": "Unite.AI",
+    "source_type": "rss",
+    "title": "Google DeepMind Funds Fellowship to Build AI Tools for Cancer Research",
+    "summary": "Google DeepMind is funding an independent three-year postdoctoral fellowship to help cancer researchers connect fragmented genomics, imaging and laboratory data and build AI tools around them. Announced on December 9, 2026 , the position will be hosted at the Cancer Research UK Scotland Institute, with further fellowship and application details expected in the new year. The Google DeepMind Fellowship in AI and Cancer Research is supported by CRUK and the University of Glasgow. Working alongside bench and clinical scientists, the fellow will develop research infrastructure and models. Google DeepMind describes earlier detection, more targeted treatments and improved diagnoses and patient outcomes as goals for the work. The institute uses advanced genomics and imaging technologies to capture multimodal data describing tumour cells and their environment. Its research produces high-resolution tissue images, tumour maps, genomic data and de-identified clinical records, held within a secure research environment. The institute says these datasets are often disconnected and difficult to analyse despite their research potential. They cover preclinical mouse models, organoids and cell lines as well as richly annotated patient cohorts. The institute expects integration of these resources to help researchers examine how laboratory discoveries translate into patient benefit and how observations in patients can feed back into laboratory research. The fellow will build local AI infrastructure and systems within CRUK that connect datasets spanning laboratory models and samples, while preparing genomics, imaging and laboratory information for use in AI. The institute expects the resulting tools to serve CRUK scientists and the wider cancer research community, helping them ask new questions, identify patterns across biological scales and generate hypotheses for further investigation. The technical work includes new foundation models and agentic workflows that draw on openly available scientific AI models. Professor Crispin Miller and a multidisciplinary team working across pancreatic, colorectal and liver cancer will mentor the fellow. The fellowship also includes optional personal-development mentorship from a Google DeepMind researcher. Alongside their research, the fellow will support AI capacity building and outreach across the wider cancer research community. The new position sits within Google DeepMind’s established postdoctoral fellowship program . Under its terms,…",
+    "url": "https://www.unite.ai/google-deepmind-funds-fellowship-to-build-ai-tools-for-cancer-research/",
+    "published": "2026-12-09T17:26:01+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "8a707f5e40"
+  },
+  {
+    "source": "The Tech Buzz",
+    "source_type": "rss",
+    "title": "Google DeepMind Launches Cancer Research Fellowship for AI Agents",
+    "summary": "Google DeepMind just announced a new data science fellowship with Cancer Research UK aimed at building agentic AI tools that can autonomously accelerate cancer research. The partnership marks a significant push to apply enterprise AI infrastructure to one of medicine's most complex challenges, following DeepMind's recent breakthroughs in protein folding and genetic mapping. The fellowship will fund researchers developing AI agents capable of analyzing vast datasets, identifying patterns in tumor biology, and potentially shortening the timeline from discovery to treatment. Google DeepMind is betting that autonomous AI agents can crack cancer's code faster than human researchers alone. The company announced today a new fellowship program with Cancer Research UK designed to fund data scientists building agentic AI tools—systems that can independently plan, execute research tasks, and adapt their approach based on findings. The timing isn't coincidental. Google's recent unveiling of TPU 8tx and 8i Max chips gave the company infrastructure purpose-built for exactly these kinds of complex, multi-step AI workloads. Cancer research generates petabytes of genomic, imaging, and clinical trial data—the kind of scale where agentic AI can shine by autonomously connecting patterns across datasets that would take human teams years to correlate. The fellowship represents a shift from DeepMind's previous cancer work, which focused on prediction models. AlphaGenome 2, released last month , could map how genetic mutations affect different cell types—a breakthrough for understanding how cancers develop. But that system still required human researchers to frame questions and interpret results. The new agentic tools aim to close that loop, with AI agents that can formulate hypotheses, design computational experiments, and iterate on findings without constant human oversight. Cancer Research UK brings decades of clinical data and research infrastructure to the partnership. The organization has been digitizing patient records, tumor samples, and treatment outcomes—creating exactly the kind of rich, longitudinal dataset that agentic AI needs to learn causal relationships rather than just correlations. According to the announcement on Google's Keyword blog , fellows will have access to DeepMind's AI development tools and Cancer Research UK's anonymized patient data under strict privacy protocols. The competitive landscape is heating up fast. Amazon's recent deployment of agentic…",
+    "url": "https://www.techbuzz.ai/articles/google-deepmind-launches-cancer-research-fellowship-for-ai-agents",
+    "published": "2026-12-09T17:37:08+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind",
+      "Google TPU"
+    ],
+    "id": "9fe1dcc4a2"
+  },
+  {
+    "source": "The Next Web",
+    "source_type": "rss",
+    "title": "Google DeepMind funds an AI fellow to join up Cancer Research UK’s data",
+    "summary": "Google DeepMind is funding a three-year postdoctoral fellowship at the Cancer Research UK Scotland Institute in Glasgow. The fellow will turn disconnected genomics, imaging and lab data into AI-ready formats and build tools for cancer researchers. DeepMind does not direct the research. Recruitment details come in the new year. Google DeepMind is paying for a three-year research post that will use AI to join up scattered cancer data, the lab said on Wednesday. The fellow will work at the Cancer Research UK (CRUK) Scotland Institute in Glasgow. The institute holds genomics data, tissue images, lab results and anonymised patient records. They are often kept apart and hard to analyse together, it says. The fellow will turn them into formats AI can use, then build tools that help scientists spot patterns and test new ideas. Google says the goal is earlier detection and more targeted treatment of cancer. The fellow will work with lab and clinical scientists, and the post also has support from the University of Glasgow. Professor Crispin Miller, who runs the institute’s computational biology group, will mentor the fellow. Google DeepMind does not direct the research of fellows it funds. Details on how to apply will follow in the new year. The post is part of Google DeepMind’s wider academic fellowship scheme, which already funds AI researchers at UK institutions such as the Wellcome Sanger Institute and Imperial College London. Neither Google nor CRUK disclosed how much the fellowship is worth. In October, Google DeepMind also joined a $1.8B push for AI biology data led by Biohub. Google’s AI work in biology has drawn mixed reviews. A Google model built on its Gemma family found a cancer therapy pathway that was confirmed in living cells, the company said in August. This week, a startup said Google DeepMind’s new CellGemma model barely beat chance at predicting how drugs harm cells. Get the most important tech news in your inbox each week. Get the most important tech news in your inbox each week.",
+    "url": "https://thenextweb.com/news/google-deepmind-cancer-research-uk-ai-fellowship-glasgow",
+    "published": "2026-12-09T18:51:13+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind",
+      "Together AI"
+    ],
+    "id": "9e35cca3b5"
+  },
+  {
+    "source": "blog.google",
+    "source_type": "rss",
+    "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
+    "summary": "Progress in cancer research depends on making sense of large amounts of disconnected data. Today, Google DeepMind is announcing funding for a three-year independent postdoctoral fellowship , hosted at the Cancer Research UK (CRUK) Scotland Institute, in support of CRUK's data science strategy . The fellow will work alongside bench and clinical scientists to build agentic tools to bring critical research information together. This will help CRUK researchers spot hidden patterns, test new hypotheses, and accelerate earlier detection and more targeted treatments. By turning fragmented genomics, imaging, and laboratory data into AI-ready formats, the fellow will help build lasting AI capacity in the community and develop models that aim to accelerate and support critical cancer research — with the goal of improving diagnoses, treatments, and patient outcomes. Find out more about the Fellowship at CRUK Scotland Institute’s news site and follow Cancer Research UK Scotland Institute on LinkedIn for recruitment updates.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
+    "published": "2026-12-09T17:08:13+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind",
+      "Together AI"
+    ],
+    "id": "5ac9c6300c"
+  }
+]

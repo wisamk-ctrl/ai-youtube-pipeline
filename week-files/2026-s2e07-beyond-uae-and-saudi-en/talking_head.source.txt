@@ -1,0 +1,13 @@
+voice-first assemble
+01-face: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=d4d73cd5734c4b59bb62368117d573d7.wav
+02-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=8eacb3d2e80b47399e65c80b70b2a761.wav
+03-face: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=34a345d7b9e946bd9c8e693fbb422d87.wav
+04-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=230b2234f13c4fd9a066fbb7ffa33b25.wav
+05-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=bb54227c0d924924a79bcd67c67bfe91.wav
+06-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=19d0b63f4f5f410fb11606b30d6065f4.wav
+07-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=ccaf22348f4f48cc8ef5746bbd7bafde.wav
+08-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=0053f6e70e88457aa4f69aadf25b7839.wav
+09-face: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=b88b35a7861c44b1ab6cca5ad56d1954.wav
+10-voice: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=9450e985cab54b51ab9b158adbf6e9b3.wav
+11-face: https://resource2.heygen.ai/text_to_speech/2f16236adaa04e91bb62e1a24f311c5b/e1412c8894c9462eb3aa8bc8ad1f6e26/id=2e2a7a4c12a9439a9e36b7ce668e3a2e.wav
+{"duration": 684.469, "width": 1280, "height": 720, "faces": 0}

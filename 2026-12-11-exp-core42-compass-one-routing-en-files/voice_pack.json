@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-11-exp-core42-compass-one-routing-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Microsoft co-engineered a platform to keep sovereign AI rules intact. Can regulated firms use frontier models without moving data? Abu Dhabi's Core42, part of G42, calls it Compass One. It routes each AI request by policy, sovereignty, cost and latency. Requests outside sovereign rules are refused, with a reason. Its UAE catalogue includes Jais, K2 and Falcon. Core42 gives no pricing or launch date yet. In the Gulf, will policy routing be proven live or stay a preview?"
+    }
+  ]
+}

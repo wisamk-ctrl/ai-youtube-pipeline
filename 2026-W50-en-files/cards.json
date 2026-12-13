@@ -1,0 +1,93 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 21.13,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The UAE licenses data centres",
+    "at": 31.64,
+    "seconds": 180.55999999999997,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "G42's claim: nearly half of Africa and more than half of Europe",
+    "at": 69.68,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Meta's agent arrives in the UAE",
+    "at": 213.0,
+    "seconds": 147.46,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "Who's going to feel this difference here?",
+    "at": 315.02,
+    "seconds": 3.8000000000000003,
+    "png": "question_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "NVIDIA before lawmakers",
+    "at": 361.26,
+    "seconds": 89.64,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Koç buys 75% of Güntner",
+    "at": 451.7,
+    "seconds": 46.62000000000002,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "An agent on your device",
+    "at": 499.12,
+    "seconds": 64.32000000000001,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Anthropic and breaking encryption",
+    "at": 564.24,
+    "seconds": 106.30000000000003,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "question",
+    "text": "And here in the region?",
+    "at": 634.19,
+    "seconds": 3.0,
+    "png": "question_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The week's radar",
+    "at": 671.34,
+    "seconds": 77.45,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The week in summary",
+    "at": 749.59,
+    "seconds": 45.169999999999916,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Closing",
+    "at": 795.56,
+    "seconds": 9.139666999999985,
+    "png": "topic_09.png"
+  }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 5.96,
+  "seconds": 5.96,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "460657234b25542b360f214a.mp4",
+  "line": "موظفين سابقين بفرق الأمان بأوبن إيه آي (OpenAI) وأنثروبيك (Anthropic) صاروا هلّأ يستهدفوا المشرّعين"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "خبراء أمان ينضمون إلى إنكود",
+  "start": 5.96,
+  "end": 13.6,
+  "seconds": 7.64,
+  "notes": [],
+  "asset": "c1189e6b2df2f54f3373d1b7.mp4",
+  "line": "الاتنين انضمّوا لإنكود (Encode)، منظمة غير ربحية بتدفع باتجاه ذكاء اصطناعي مسؤول، حسب موقع تك كرانش (TechCrunch)"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Gavin Weinberg | غافن واينبرغ, موظف أمان سابق في أنثروبيك",
+  "start": 13.6,
+  "end": 17.21,
+  "seconds": 3.61,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "e7d4d57187016101bbe8e907.mp4",
+  "line": "غافن واينبرغ (Gavin Weinberg) استقال من أنثروبيك عشان ينضمّ للمنظمة"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jasmine Wang | جاسمين وانغ, موظفة أمان سابقة في أوبن إيه آي",
+  "start": 17.21,
+  "end": 22.24,
+  "seconds": 5.03,
+  "notes": [
+   "no reusable photo found on Wikimedia Commons; name card instead"
+  ],
+  "asset": "5c2b0f96623e4c813821432f.mp4",
+  "line": "جاسمين وانغ (Jasmine Wang) بتحكي إنّه أوبن إيه آي فصلتها بظروف مشبوهة"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 22.24,
+  "end": 27.68,
+  "seconds": 5.44,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "واينبرغ بيقول إنّه شركات الذكاء الاصطناعي عالقة بسباق مع بعض"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 27.68,
+  "end": 32.68,
+  "seconds": 5.0,
+  "notes": [
+   "split: long visual",
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "إنكود بتشارك برعاية مشروع قانون بولاية كاليفورنيا (California)"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 32.68,
+  "end": 37.68,
+  "seconds": 5.0,
+  "notes": [
+   "split: part 2 of a long visual",
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "اسمه إس بي سبعة وعشرين (SB 27)، قانون الحفاظ على سيطرة الإنسان على الذكاء الاصطناعي"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 37.68,
+  "end": 45.48,
+  "seconds": 7.8,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "القانون ممكن يسمح للولاية تحدّ من قوة الحوسبة المخصّصة لأبحاث الذكاء الاصطناعي الأكثر تقدّماً"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 45.48,
+  "end": 53.4,
+  "seconds": 7.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_008_stock.mp4",
+  "line": "طيب، بعد هالخبر، هل المفروض الشركات بالخليج تثق إنّه شركات الذكاء الاصطناعي بتقدر تراقب حالها بحالها؟"
+ }
+]

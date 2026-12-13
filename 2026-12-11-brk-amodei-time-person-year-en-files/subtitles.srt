@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,830
+TIME names Anthropic's Dario Amodei 2026 Person
+
+2
+00:00:03,880 --> 00:00:04,950
+of the Year
+
+3
+00:00:05,000 --> 00:00:07,470
+He co-founded Anthropic, the company behind
+
+4
+00:00:07,520 --> 00:00:09,350
+the Claude AI models
+
+5
+00:00:09,400 --> 00:00:11,790
+His Anthropic bio says he was OpenAI's vice
+
+6
+00:00:11,840 --> 00:00:13,670
+president of research
+
+7
+00:00:13,720 --> 00:00:15,670
+TIME editor-in-chief Sam Jacobs called him
+
+8
+00:00:15,720 --> 00:00:18,290
+the author of this dizzying moment
+
+9
+00:00:18,340 --> 00:00:22,470
+He warns of catastrophic AI risk, while touting its benefits
+
+10
+00:00:22,520 --> 00:00:25,020
+Anthropic began trading on the Nasdaq on November
+
+11
+00:00:25,070 --> 00:00:27,690
+19, at $111.50 a share
+
+12
+00:00:27,740 --> 00:00:31,010
+Would Gulf businesses trust an AI firm that
+
+13
+00:00:31,060 --> 00:00:32,330
+warns about AI risk?

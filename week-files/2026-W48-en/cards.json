@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 4.0,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Mira · First services: March 2027",
+    "at": 12.12,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Mira: the UAE Government's Agent",
+    "at": 21.6,
+    "seconds": 140.44,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "question",
+    "text": "So who's going to feel this first?",
+    "at": 107.4,
+    "seconds": 3.8000000000000003,
+    "png": "question_02.png"
+  },
+  {
+    "kind": "question",
+    "text": "They may get asked: where do the models and agents run, and who holds the records?",
+    "at": 111.6,
+    "seconds": 7.4,
+    "png": "question_03.png"
+  },
+  {
+    "kind": "question",
+    "text": "And how easy is it to reach a human when the agent gets it wrong?",
+    "at": 137.54,
+    "seconds": 7.0,
+    "png": "question_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Wissam's Take",
+    "at": 162.84,
+    "seconds": 43.980000000000004,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Trump's Tax and Data Centers",
+    "at": 207.62,
+    "seconds": 152.48,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "question",
+    "text": "So what's at stake here?",
+    "at": 225.12,
+    "seconds": 3.0,
+    "png": "question_05.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "G42 · OpenAI · Oracle · NVIDIA · Cisco · SoftBank",
+    "at": 259.5,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "Who's going to feel this here?",
+    "at": 326.78,
+    "seconds": 3.4,
+    "png": "question_06.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Jensen Huang's Return",
+    "at": 360.9,
+    "seconds": 105.82000000000001,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "question",
+    "text": "What changes for you if your project runs on NVIDIA chips?",
+    "at": 451.3,
+    "seconds": 5.4,
+    "png": "question_08.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Who's Renting the Chips?",
+    "at": 467.52,
+    "seconds": 44.16000000000004,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "question",
+    "text": "Why does this matter for us here in the region?",
+    "at": 498.24,
+    "seconds": 5.0,
+    "png": "question_10.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Anthropic and Cybersecurity",
+    "at": 512.48,
+    "seconds": 56.219999999999985,
+    "png": "topic_06.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Claude Mythos 5.1 · Zscaler Endpoint AI Security",
+    "at": 524.44,
+    "seconds": 6.0,
+    "png": "card_05_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "So what does this mean for us?",
+    "at": 545.08,
+    "seconds": 3.8000000000000003,
+    "png": "question_11.png"
+  },
+  {
+    "kind": "topic",
+    "text": "CrowdStrike and Zscaler",
+    "at": 569.5,
+    "seconds": 63.899999999999935,
+    "png": "topic_07.png"
+  },
+  {
+    "kind": "question",
+    "text": "So what changes for companies here?",
+    "at": 605.18,
+    "seconds": 3.4,
+    "png": "question_12.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Radar of the Week",
+    "at": 634.2,
+    "seconds": 48.92000000000003,
+    "png": "topic_08.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "12 × used NVIDIA V100 · DeepSeek V4.1 Flash",
+    "at": 657.08,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The Week in Summary",
+    "at": 683.92,
+    "seconds": 40.459999999999994,
+    "png": "topic_09.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Closing",
+    "at": 725.18,
+    "seconds": 23.70400000000002,
+    "png": "topic_10.png"
+  }
+]

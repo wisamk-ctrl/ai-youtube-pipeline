@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,410
+DoorDash says hackers used AI tools to reach customer data
+
+2
+00:00:04,460 --> 00:00:07,210
+Names, emails, phone numbers and delivery addresses
+
+3
+00:00:07,260 --> 00:00:09,350
+were exposed, the company says
+
+4
+00:00:09,400 --> 00:00:11,650
+DoorDash has not said how many customers were hit
+
+5
+00:00:11,700 --> 00:00:15,210
+No passwords or payment details were accessed, DoorDash says
+
+6
+00:00:15,260 --> 00:00:18,110
+A day earlier, Apple, Google, Microsoft and
+
+7
+00:00:18,160 --> 00:00:20,930
+OpenAI backed new US encryption guidance
+
+8
+00:00:20,980 --> 00:00:23,090
+The NSA warns advancing AI models threaten
+
+9
+00:00:23,140 --> 00:00:24,570
+today's cryptography
+
+10
+00:00:24,620 --> 00:00:27,450
+Would your company trust AI to guard customer data?

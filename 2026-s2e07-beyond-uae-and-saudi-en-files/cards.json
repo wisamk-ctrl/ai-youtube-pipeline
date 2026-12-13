@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 4.0,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Anthropic valuation, per QIA: $183bn (Sep 2025) · $965bn (May 2026)",
+    "at": 81.14,
+    "seconds": 6.0,
+    "png": "card_03_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Kuwait, Bahrain, Oman: three playbooks",
+    "at": 179.64,
+    "seconds": 135.89999999999998,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Egypt and Jordan: talent and delivery",
+    "at": 316.34,
+    "seconds": 121.30000000000003,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Türkiye: the industrial-scale plan",
+    "at": 438.44,
+    "seconds": 104.53999999999998,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Morocco and the scorecard",
+    "at": 543.78,
+    "seconds": 102.42000000000003,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 609.84,
+    "seconds": 6.0,
+    "png": "card_11_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 647.0,
+    "seconds": 42.79199999999999,
+    "png": "topic_05.png"
+  }
+]

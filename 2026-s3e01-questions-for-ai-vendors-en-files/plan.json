@@ -1,0 +1,9 @@
+{
+  "language": "en",
+  "episode_title_en": "10 questions to ask any AI vendor before you buy",
+  "segments": [],
+  "thumbnail_text_en": "10 QUESTIONS BEFORE YOU BUY *AI*",
+  "theme": "paper",
+  "series_badge": "AI FOR DECISION-MAKERS · EP 1",
+  "description_block": "The 10 questions from this episode (informational only, not legal advice):\n1. Will our data be used to train the vendor's models?\n2. Where is our data stored, and where is it processed?\n3. Which certificates cover the service, of what type, and for what scope?\n4. Can we test the system on our own data before we sign?\n5. How is the system stopped, and who oversees its decisions?\n6. How are we told about incidents, and about model changes before they happen?\n7. What audit rights do we, and our regulator, have?\n8. How do we leave, and in what format do we get our data back?\n9. How does the price change as our usage grows?\n10. What does the vendor cover if something goes wrong, and on what conditions?\n"
+}

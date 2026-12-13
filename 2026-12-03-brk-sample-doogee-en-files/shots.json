@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "DOOGEE at GITEX Global 2026",
+  "start": 0.0,
+  "end": 4.66,
+  "seconds": 4.66,
+  "notes": [],
+  "asset": "bc35ef7aa105dc4e33aa92d6.mp4",
+  "line": "DOOGEE is coming to GITEX Global with a phone built wide"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Wide Core: a 6.38-inch, 16:10 screen",
+  "start": 4.66,
+  "end": 10.68,
+  "seconds": 6.02,
+  "notes": [],
+  "asset": "56209457145e476947d4ed13.mp4",
+  "line": "The Wide Core has a 6.38-inch screen in a 16 by 10 shape, for a tablet-like view in one hand"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "6,500 mAh | battery in the Wide Core",
+  "start": 10.68,
+  "end": 16.24,
+  "seconds": 5.56,
+  "notes": [],
+  "asset": "4ff6e0afa09671ad68c5cd49.mp4",
+  "line": "It fits a 6,500 milliamp-hour battery into a body 8.5 millimetres thin"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Wide Lite and Wide Mini",
+  "start": 16.24,
+  "end": 20.46,
+  "seconds": 4.22,
+  "notes": [],
+  "asset": "3b53c6004f98e2d3185b41c7.mp4",
+  "line": "Two smaller versions, Wide Lite and Wide Mini follow the same idea"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Tablets, rugged phones, home devices",
+  "start": 20.46,
+  "end": 25.1,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "74b1483d3a4c7a5e07ac8c02.mp4",
+  "line": "Also on the stand: tablets from 7 to 14 inches rugged phones and home devices"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Booth H42-A10 · 8–11 December",
+  "start": 25.1,
+  "end": 30.57,
+  "seconds": 5.47,
+  "notes": [],
+  "asset": "2e30dabf7dddda4a81e9a5f0.mp4",
+  "line": "Find DOOGEE at Booth H42-A10, December 8th to 11th"
+ }
+]

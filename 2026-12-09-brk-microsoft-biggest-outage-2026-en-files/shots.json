@@ -1,0 +1,96 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 5.96,
+  "seconds": 5.96,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "f17627b7d79693299409284c.mp4",
+  "line": "Microsoft's November outage was 2026's biggest says Downdetector owner Ookla"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3.95 million | user reports in a single day",
+  "start": 5.96,
+  "end": 10.38,
+  "seconds": 4.42,
+  "notes": [],
+  "asset": "cf4f2ffc81579d813de327c3.mp4",
+  "line": "It drew about 3.95 million user reports in a single day"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 10.38,
+  "end": 15.8,
+  "seconds": 5.42,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Outlook, Teams, Microsoft 365 and Copilot were hit for about 20 hours"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 15.8,
+  "end": 20.6,
+  "seconds": 4.8,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Hospitals, government agencies and immigration services felt it too, the report says"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "YouTube headquarters",
+  "start": 20.6,
+  "end": 25.44,
+  "seconds": 4.84,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "8e1500dbd7828e29d9bbe3f2.mp4",
+  "line": "YouTube came second, with about 2.77 million reports in February"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 25.44,
+  "end": 29.34,
+  "seconds": 3.9,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Ookla says outages aren't necessarily more frequent, but their scale is growing"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Backup for your workplace tools?",
+  "start": 29.34,
+  "end": 32.87,
+  "seconds": 3.53,
+  "notes": [],
+  "asset": "f0f54ef2d096717faf10766e.mp4",
+  "line": "Should Gulf companies keep a backup for their workplace tools?"
+ }
+]

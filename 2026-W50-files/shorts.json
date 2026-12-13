@@ -1,0 +1,32 @@
+[
+  {
+    "title": "الإمارات بترخّص الداتا سنترات",
+    "start": 23.72,
+    "end": 53.78,
+    "file": "short_01.mp4",
+    "episode_start": 23.72,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "وكيل ميتا وصل الإمارات",
+    "start": 195.31,
+    "end": 223.27,
+    "file": "short_02.mp4",
+    "episode_start": 200.31,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "إنفيديا قدّام المشرّعين",
+    "start": 332.57,
+    "end": 363.07,
+    "file": "short_03.mp4",
+    "episode_start": 337.57,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]

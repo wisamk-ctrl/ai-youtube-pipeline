@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,950
+OpenAI is giving its Dots agent to ChatGPT Plus subscribers
+
+2
+00:00:04,000 --> 00:00:06,890
+Dots runs on its own virtual computer and works
+
+3
+00:00:06,940 --> 00:00:07,570
+around the clock
+
+4
+00:00:07,620 --> 00:00:10,730
+It can book tables, order groceries or draft emails
+
+5
+00:00:10,780 --> 00:00:13,770
+In the U.S., Plus subscribers can let Dots
+
+6
+00:00:13,820 --> 00:00:15,650
+make purchases through ChatGPT's Wallet
+
+7
+00:00:15,700 --> 00:00:18,350
+Salesforce is also bringing its sales and marketing
+
+8
+00:00:18,400 --> 00:00:20,070
+workflows into ChatGPT and Dots
+
+9
+00:00:20,120 --> 00:00:24,570
+OpenAI says ChatGPT now has 1.2 billion weekly active users
+
+10
+00:00:24,620 --> 00:00:28,030
+Would Gulf companies hand routine work to an AI agent?

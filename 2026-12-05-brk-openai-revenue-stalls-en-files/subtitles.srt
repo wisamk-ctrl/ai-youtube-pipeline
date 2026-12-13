@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,570
+OpenAI's revenue stalled in November, the Wall Street Journal reports
+
+2
+00:00:04,620 --> 00:00:08,410
+The ChatGPT maker hit $50 billion in annualized revenue
+
+3
+00:00:08,460 --> 00:00:12,130
+That is almost 20% below its internal fourth-quarter target
+
+4
+00:00:12,180 --> 00:00:14,310
+Growth was essentially flat since September
+
+5
+00:00:14,360 --> 00:00:15,650
+the report says
+
+6
+00:00:15,700 --> 00:00:20,150
+Oracle stock fell 8.7% on Friday, Yahoo Finance reports
+
+7
+00:00:20,200 --> 00:00:23,530
+OpenAI is Oracle's anchor AI cloud customer
+
+8
+00:00:23,580 --> 00:00:28,090
+Broadcom fell 8.4% and Intel 7% as chip stocks slid
+
+9
+00:00:28,140 --> 00:00:32,110
+Will Gulf data center plans slow if AI demand cools?

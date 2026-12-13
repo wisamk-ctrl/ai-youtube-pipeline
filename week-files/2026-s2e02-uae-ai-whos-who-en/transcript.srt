@@ -1,0 +1,1359 @@
+1
+00:00:00,000 --> 00:00:02,380
+Three institutions sit at the center of the
+
+2
+00:00:02,380 --> 00:00:05,920
+UAE's AI plans, a council, a company, and an
+
+3
+00:00:05,920 --> 00:00:06,640
+investment firm.
+
+4
+00:00:07,580 --> 00:00:08,600
+And they are closely linked.
+
+5
+00:00:09,100 --> 00:00:11,060
+By the end, you'll know who sets the rules,
+
+6
+00:00:11,400 --> 00:00:13,740
+who holds the money, who builds, and where
+
+7
+00:00:13,740 --> 00:00:14,380
+America fits.
+
+8
+00:00:15,360 --> 00:00:17,380
+Hi everyone, welcome to AI This Week.
+
+9
+00:00:17,760 --> 00:00:18,660
+I'm with Sam Kisek.
+
+10
+00:00:19,020 --> 00:00:21,620
+I've spent 25 years in enterprise software
+
+11
+00:00:21,620 --> 00:00:24,140
+across the Middle East, Turkey, and Africa.
+
+12
+00:00:24,860 --> 00:00:27,000
+To see how the three came together, start in
+
+13
+00:00:27,000 --> 00:00:29,180
+2017, before any of them existed.
+
+14
+00:00:29,180 --> 00:00:31,120
+There are two layers of government.
+
+15
+00:00:31,580 --> 00:00:34,460
+Go back to October 2017, years before chat
+
+16
+00:00:34,460 --> 00:00:34,920
+GPT.
+
+17
+00:00:35,640 --> 00:00:38,300
+The UAE appoints His Excellency Omar Sultanahloma
+
+18
+00:00:38,300 --> 00:00:40,640
+as Minister of State for Artificial Intelligence.
+
+19
+00:00:41,260 --> 00:00:43,480
+According to the US Commerce Department, it
+
+20
+00:00:43,480 --> 00:00:45,540
+was the first country to appoint a Federal
+
+21
+00:00:45,540 --> 00:00:46,480
+Minister of AI.
+
+22
+00:00:47,160 --> 00:00:49,820
+That same month, the UAE announced its National
+
+23
+00:00:49,820 --> 00:00:52,280
+Strategy for Artificial Intelligence, 2031.
+
+24
+00:00:52,940 --> 00:00:55,280
+The aim is for the UAE to be one of the world's
+
+25
+00:00:55,280 --> 00:00:56,760
+AI leaders by 2031.
+
+26
+00:00:56,760 --> 00:01:00,020
+The strategy has eight objectives, from AI
+
+27
+00:01:00,020 --> 00:01:02,260
+across government services to training talent.
+
+28
+00:01:02,760 --> 00:01:04,760
+The UAE AI office runs it.
+
+29
+00:01:05,240 --> 00:01:07,360
+The Minister is also Deputy Managing Director
+
+30
+00:01:07,360 --> 00:01:09,840
+of the Dubai Future Foundation, a link between
+
+31
+00:01:09,840 --> 00:01:11,220
+the federal level and Dubai.
+
+32
+00:01:11,840 --> 00:01:14,200
+Now the second layer, the Emirate of Abu Dhabi.
+
+33
+00:01:14,760 --> 00:01:18,180
+On 22 January 2024, an Abu Dhabi law created
+
+34
+00:01:18,180 --> 00:01:20,720
+the Artificial Intelligence and Advanced Technology
+
+35
+00:01:20,720 --> 00:01:22,720
+Council, or AIATC.
+
+36
+00:01:23,100 --> 00:01:25,640
+The Council sets policy and strategy for AI
+
+37
+00:01:25,640 --> 00:01:28,220
+research, infrastructure, and investment in
+
+38
+00:01:28,220 --> 00:01:28,520
+Abu Dhabi.
+
+39
+00:01:29,120 --> 00:01:31,480
+At its founding, the members included Their
+
+40
+00:01:31,480 --> 00:01:34,400
+Excellencies Khaldun al-Mubarak, Jassim al
+
+41
+00:01:34,400 --> 00:01:38,180
+-Zabi and Faisal al-Bani, and G42's Chief Executive,
+
+42
+00:01:38,560 --> 00:01:38,980
+Peng Shao.
+
+43
+00:01:39,620 --> 00:01:41,120
+The Council has changed since then.
+
+44
+00:01:41,620 --> 00:01:44,680
+It was reconstituted in February 2025, and
+
+45
+00:01:44,680 --> 00:01:45,580
+again that October.
+
+46
+00:01:46,360 --> 00:01:48,840
+Abu Dhabi's media office now lists 11 people
+
+47
+00:01:48,840 --> 00:01:49,280
+on it.
+
+48
+00:01:49,900 --> 00:01:52,200
+Khaldun al-Mubarak became its Secretary General.
+
+49
+00:01:52,720 --> 00:01:54,780
+The media office calls it Abu Dhabi's supreme
+
+50
+00:01:54,780 --> 00:01:57,860
+authority for AI projects, investments, and
+
+51
+00:01:57,860 --> 00:01:58,260
+research.
+
+52
+00:01:58,920 --> 00:02:00,960
+Its stated goal is what it calls the world's
+
+53
+00:02:00,960 --> 00:02:04,360
+first fully AI-native government by 2027.
+
+54
+00:02:04,640 --> 00:02:06,680
+Remember those names? You'll see them again
+
+55
+00:02:06,680 --> 00:02:08,800
+because they connect the institutions in this
+
+56
+00:02:08,800 --> 00:02:09,140
+story.
+
+57
+00:02:09,680 --> 00:02:12,180
+And roles change, so every post I mention is
+
+58
+00:02:12,180 --> 00:02:13,560
+as of late 2026.
+
+59
+00:02:14,340 --> 00:02:15,380
+Next, the builder.
+
+60
+00:02:16,060 --> 00:02:18,600
+Picture an airline group, a board, a treasury,
+
+61
+00:02:18,900 --> 00:02:20,000
+and an operating airline.
+
+62
+00:02:20,500 --> 00:02:21,300
+You've met the board.
+
+63
+00:02:22,040 --> 00:02:25,480
+G42 is the airline, and it is a family of companies.
+
+64
+00:02:26,320 --> 00:02:29,140
+Fortune reports that G42 was founded in 2018,
+
+65
+00:02:29,780 --> 00:02:31,600
+and that it's named after the Hitchhiker's
+
+66
+00:02:31,600 --> 00:02:32,280
+Guide to the Galaxy.
+
+67
+00:02:33,160 --> 00:02:35,100
+G42 lists four investors.
+
+68
+00:02:35,740 --> 00:02:38,360
+One is from home, Mobadala, one of Abu Dhabi's
+
+69
+00:02:38,360 --> 00:02:39,380
+state investment funds.
+
+70
+00:02:39,860 --> 00:02:41,820
+The other three are American, the technology
+
+71
+00:02:41,820 --> 00:02:44,960
+investor Silver Lake, Microsoft, and the family
+
+72
+00:02:44,960 --> 00:02:46,600
+office of the investor Ray Dalio.
+
+73
+00:02:47,340 --> 00:02:50,500
+In November 2025, Abu Dhabi's media office
+
+74
+00:02:50,500 --> 00:02:53,040
+described Microsoft as a minority shareholder.
+
+75
+00:02:53,680 --> 00:02:56,440
+Microsoft's Brad Smith sits on G42's board.
+
+76
+00:02:57,180 --> 00:03:00,040
+G42 calls itself a NeoCloud, a new kind of
+
+77
+00:03:00,040 --> 00:03:02,300
+cloud provider built specifically to rent out
+
+78
+00:03:02,300 --> 00:03:03,080
+AI computing.
+
+79
+00:03:03,780 --> 00:03:04,560
+Start with Core42.
+
+80
+00:03:04,960 --> 00:03:08,480
+In October 2023, G42 merged three units into
+
+81
+00:03:08,480 --> 00:03:08,680
+it.
+
+82
+00:03:09,240 --> 00:03:12,060
+Core42 offers sovereign cloud, meaning computing
+
+83
+00:03:12,060 --> 00:03:14,680
+kept under national control for government
+
+84
+00:03:14,680 --> 00:03:16,000
+and regulated industries.
+
+85
+00:03:16,600 --> 00:03:19,760
+If you work in a bank, a ministry, or a telecoms
+
+86
+00:03:19,760 --> 00:03:22,360
+company here, this is the part of G42 you are
+
+87
+00:03:22,360 --> 00:03:23,380
+most likely to meet.
+
+88
+00:03:23,880 --> 00:03:25,100
+Inception didn't stay merged.
+
+89
+00:03:25,540 --> 00:03:29,100
+In August 2024, G42 spun it back out to build
+
+90
+00:03:29,100 --> 00:03:29,760
+AI models.
+
+91
+00:03:30,500 --> 00:03:33,080
+Inception has released 20 open-source JISe
+
+92
+00:03:33,080 --> 00:03:35,300
+models, meaning anyone can download and use
+
+93
+00:03:35,300 --> 00:03:35,600
+them.
+
+94
+00:03:36,200 --> 00:03:39,320
+Presite is G42's big data analytics company.
+
+95
+00:03:39,840 --> 00:03:41,980
+It listed on the Abu Dhabi Securities Exchange
+
+96
+00:03:41,980 --> 00:03:45,920
+in March 2023, raising $496 million.
+
+97
+00:03:46,820 --> 00:03:49,260
+KASNA builds data centers, the warehouses of
+
+98
+00:03:49,260 --> 00:03:50,880
+servers that AI runs on.
+
+99
+00:03:51,520 --> 00:03:53,180
+G42 calls it a subsidiary.
+
+100
+00:03:53,840 --> 00:03:57,500
+KASNA lists G42, MGX, and Silver Lake as shareholders.
+
+101
+00:03:58,200 --> 00:04:00,660
+Mobadala says it worked with G42 on KASNA,
+
+102
+00:04:01,080 --> 00:04:04,260
+on M42 in health technology, and on Space42
+
+103
+00:04:04,260 --> 00:04:05,080
+in geospatial.
+
+104
+00:04:05,700 --> 00:04:07,560
+G42 is also building abroad.
+
+105
+00:04:07,980 --> 00:04:11,480
+Core42, its cloud arm, says it runs 10 operational
+
+106
+00:04:11,480 --> 00:04:12,360
+sites worldwide.
+
+107
+00:04:12,930 --> 00:04:16,200
+In June 2026, it announced an expansion of
+
+108
+00:04:16,200 --> 00:04:18,240
+its New York site to 60 megawatts.
+
+109
+00:04:18,960 --> 00:04:22,700
+In February 2026, G42 signed a framework in
+
+110
+00:04:22,700 --> 00:04:23,060
+Vietnam.
+
+111
+00:04:23,640 --> 00:04:25,780
+It is backed by consumption commitments of
+
+112
+00:04:25,780 --> 00:04:26,920
+up to $1 billion.
+
+113
+00:04:27,980 --> 00:04:31,420
+In May 2026, it agreed terms with India's government
+
+114
+00:04:31,420 --> 00:04:34,420
+for an AI supercomputer, Kondor Galaxy India.
+
+115
+00:04:35,040 --> 00:04:38,040
+G42 also offers what it calls digital embassies.
+
+116
+00:04:38,580 --> 00:04:40,320
+Under government-to-government agreements,
+
+117
+00:04:40,900 --> 00:04:43,260
+a country's own laws govern its data, even
+
+118
+00:04:43,260 --> 00:04:44,100
+on servers abroad.
+
+119
+00:04:44,680 --> 00:04:45,300
+So step back.
+
+120
+00:04:45,720 --> 00:04:48,900
+One group has had a hand in cloud, data, health,
+
+121
+00:04:49,240 --> 00:04:49,620
+and space.
+
+122
+00:04:50,240 --> 00:04:52,260
+Now the money, including a deal worth about
+
+123
+00:04:52,260 --> 00:04:52,760
+$40 billion.
+
+124
+00:04:53,480 --> 00:04:54,220
+Then the research.
+
+125
+00:04:54,800 --> 00:04:59,220
+On 11 March 2024, the AIATC announced MGX,
+
+126
+00:04:59,500 --> 00:05:00,860
+a technology investment company.
+
+127
+00:05:01,280 --> 00:05:04,060
+Its founding partners are Mobadala and G42.
+
+128
+00:05:04,400 --> 00:05:07,900
+It focuses on AI infrastructure, semiconductors,
+
+129
+00:05:08,180 --> 00:05:10,320
+and core AI technologies and applications.
+
+130
+00:05:10,880 --> 00:05:13,820
+MGX's vice chair is Khaldun Al Mubarak, a name
+
+131
+00:05:13,820 --> 00:05:14,400
+from the council.
+
+132
+00:05:14,980 --> 00:05:17,520
+And how big is Mobadala itself? It reports
+
+133
+00:05:17,520 --> 00:05:21,120
+1.2 trillion dirhams in assets under management
+
+134
+00:05:21,120 --> 00:05:21,840
+for 2024.
+
+135
+00:05:22,600 --> 00:05:25,040
+That's a portfolio of $330 billion.
+
+136
+00:05:26,020 --> 00:05:29,120
+Mobadala says MGX has invested in the AI labs,
+
+137
+00:05:29,520 --> 00:05:32,340
+OpenAI and Anthropic, and in the data software
+
+138
+00:05:32,340 --> 00:05:33,360
+company Databricks.
+
+139
+00:05:34,120 --> 00:05:36,580
+MGX also helped set up the AI Infrastructure
+
+140
+00:05:36,580 --> 00:05:39,800
+Partnership, or AIP, in September 2024.
+
+141
+00:05:40,680 --> 00:05:42,440
+Partners include the American asset manager
+
+142
+00:05:42,440 --> 00:05:44,620
+BlackRock, its infrastructure-armed global
+
+143
+00:05:44,620 --> 00:05:47,340
+infrastructure partners, Microsoft, and NVIDIA.
+
+144
+00:05:47,980 --> 00:05:51,080
+AIP aims to mobilize $30 billion of equity
+
+145
+00:05:51,080 --> 00:05:53,680
+and up to $100 billion, including debt.
+
+146
+00:05:54,140 --> 00:05:56,540
+Its first deal closed in July 2026.
+
+147
+00:05:57,200 --> 00:05:59,660
+With MGX and global infrastructure partners,
+
+148
+00:05:59,660 --> 00:06:02,320
+it bought aligned data centers at an enterprise
+
+149
+00:06:02,320 --> 00:06:04,140
+value of about $40 billion.
+
+150
+00:06:04,740 --> 00:06:08,220
+Aligned has 51 campuses, with more than 6.4
+
+151
+00:06:08,220 --> 00:06:10,000
+gigawatts operational and planned.
+
+152
+00:06:10,720 --> 00:06:13,260
+A gigawatt measures electrical power, and AI
+
+153
+00:06:13,260 --> 00:06:15,380
+data centers are now sized by the power they
+
+154
+00:06:15,380 --> 00:06:15,680
+use.
+
+155
+00:06:16,060 --> 00:06:16,680
+Notice the pattern.
+
+156
+00:06:17,160 --> 00:06:18,900
+Abu Dhabi's capital is also invested in the
+
+157
+00:06:18,900 --> 00:06:20,120
+AI supply chain abroad.
+
+158
+00:06:20,760 --> 00:06:22,060
+And MGX keeps investing.
+
+159
+00:06:22,700 --> 00:06:26,180
+Its board said in May 2026 that MGX co-led
+
+160
+00:06:26,180 --> 00:06:30,060
+OpenAI's latest funding round, worth $122 billion.
+
+161
+00:06:31,120 --> 00:06:34,140
+In October 2026, the board reported taking
+
+162
+00:06:34,140 --> 00:06:36,880
+part in Anthropic's round of $65 billion.
+
+163
+00:06:37,820 --> 00:06:40,620
+MGX also expects its portfolio companies to
+
+164
+00:06:40,620 --> 00:06:43,440
+pass 8 gigawatts of contracted capacity by
+
+165
+00:06:43,440 --> 00:06:44,600
+the end of 2026.
+
+166
+00:06:45,260 --> 00:06:47,680
+In France, it is a partner with BIPI France,
+
+167
+00:06:48,160 --> 00:06:50,880
+Mistral, and NVIDIA in a planned AI campus
+
+168
+00:06:50,880 --> 00:06:51,480
+near Paris.
+
+169
+00:06:52,240 --> 00:06:52,900
+Now the research.
+
+170
+00:06:53,440 --> 00:06:56,140
+The Advanced Technology Research Council, or
+
+171
+00:06:56,140 --> 00:06:58,540
+ATRC, was set up in 2020.
+
+172
+00:06:59,180 --> 00:07:02,260
+By February 2024, it had 10 research centers.
+
+173
+00:07:02,800 --> 00:07:05,880
+They employed 851 researchers from more than
+
+174
+00:07:05,880 --> 00:07:06,740
+70 countries.
+
+175
+00:07:07,240 --> 00:07:09,780
+Its applied research arm, the Technology Innovation
+
+176
+00:07:09,780 --> 00:07:11,300
+Institute, built Falcon.
+
+177
+00:07:12,000 --> 00:07:15,460
+Falcon is a large language model, or LLM, software
+
+178
+00:07:15,460 --> 00:07:17,800
+trained on huge amounts of text to understand
+
+179
+00:07:17,800 --> 00:07:18,740
+and write language.
+
+180
+00:07:19,380 --> 00:07:22,740
+TII open sourced Falcon 40B and 180B.
+
+181
+00:07:23,280 --> 00:07:27,700
+In November 2023, ATRC launched AI71 to sell
+
+182
+00:07:27,700 --> 00:07:30,160
+Falcon to businesses, letting clients host
+
+183
+00:07:30,160 --> 00:07:32,240
+it themselves and keep control of their data.
+
+184
+00:07:32,760 --> 00:07:35,380
+It started with the medical, education, and
+
+185
+00:07:35,380 --> 00:07:36,080
+legal sectors.
+
+186
+00:07:36,840 --> 00:07:40,660
+Then there's MBZUAI, set up in 2019 in Masdar
+
+187
+00:07:40,660 --> 00:07:40,920
+City.
+
+188
+00:07:41,420 --> 00:07:43,840
+It calls itself the world's first graduate
+
+189
+00:07:43,840 --> 00:07:46,300
+level research-based AI university.
+
+190
+00:07:47,000 --> 00:07:49,640
+Its first cohort arrived in January 2021.
+
+191
+00:07:49,640 --> 00:07:53,460
+Since February 2025, Khaldun Al Mubarak has
+
+192
+00:07:53,460 --> 00:07:54,160
+chaired its board.
+
+193
+00:07:54,920 --> 00:07:56,400
+These labs keep releasing models.
+
+194
+00:07:56,800 --> 00:08:01,160
+In January 2026, TII released Falcon H1 Arabic
+
+195
+00:08:01,160 --> 00:08:02,300
+in three sizes.
+
+196
+00:08:02,820 --> 00:08:05,460
+At launch, TII said it ranked first on the
+
+197
+00:08:05,460 --> 00:08:07,240
+open Arabic LLM leaderboard.
+
+198
+00:08:07,920 --> 00:08:12,720
+In September 2025, MBZUAI and G42 released
+
+199
+00:08:12,720 --> 00:08:15,940
+K2 Think, a reasoning model with 32 billion
+
+200
+00:08:15,940 --> 00:08:16,540
+parameters.
+
+201
+00:08:17,600 --> 00:08:19,820
+They say it is fully open, from training data
+
+202
+00:08:19,820 --> 00:08:20,320
+to code.
+
+203
+00:08:20,760 --> 00:08:26,220
+By February 2026, MBZUAI reported 653 students
+
+204
+00:08:26,220 --> 00:08:28,060
+from 59 nationalities.
+
+205
+00:08:28,680 --> 00:08:30,600
+How does this all fit? Back to the airline
+
+206
+00:08:30,600 --> 00:08:30,940
+group.
+
+207
+00:08:31,460 --> 00:08:34,120
+The board, the AIATC, sets strategy.
+
+208
+00:08:34,420 --> 00:08:37,340
+The treasury, Mobadala and MGX, buy stakes
+
+209
+00:08:37,340 --> 00:08:39,060
+in airlines and plane makers abroad.
+
+210
+00:08:39,660 --> 00:08:42,520
+The operating airline is G42, with its companies
+
+211
+00:08:42,520 --> 00:08:44,800
+Core42, KASNA, and Precite.
+
+212
+00:08:45,280 --> 00:08:46,120
+It flies the routes.
+
+213
+00:08:46,500 --> 00:08:49,580
+The flight school, MBZUAI, and the engineering
+
+214
+00:08:49,580 --> 00:08:53,000
+workshop, TII, train pilots and design parts.
+
+215
+00:08:53,760 --> 00:08:56,120
+And remember the names from the council? Khaldun
+
+216
+00:08:56,120 --> 00:08:58,500
+Al Mubarak is the council's secretary general,
+
+217
+00:08:58,760 --> 00:09:02,280
+sits on G42's board, is vice chair of MGX,
+
+218
+00:09:02,540 --> 00:09:04,140
+and chairs the university's board.
+
+219
+00:09:04,860 --> 00:09:07,840
+Peng Shao, G42's chief executive, is on the
+
+220
+00:09:07,840 --> 00:09:10,440
+council, the MGX board, and the university's
+
+221
+00:09:10,440 --> 00:09:10,660
+board.
+
+222
+00:09:11,420 --> 00:09:12,980
+So far, that's mostly Abu Dhabi.
+
+223
+00:09:13,680 --> 00:09:14,780
+Dubai plays a different role.
+
+224
+00:09:15,440 --> 00:09:18,700
+In June 2023, Dubai launched the Dubai Center
+
+225
+00:09:18,700 --> 00:09:19,980
+for Artificial Intelligence.
+
+226
+00:09:20,420 --> 00:09:22,240
+It sits under the Dubai Future Foundation.
+
+227
+00:09:23,000 --> 00:09:25,560
+It aimed to train 1,000 government employees
+
+228
+00:09:25,560 --> 00:09:28,140
+from more than 30 entities in generative AI.
+
+229
+00:09:28,840 --> 00:09:32,460
+In spring 2024, he unveiled the Dubai Universal
+
+230
+00:09:32,460 --> 00:09:35,720
+Blueprint for AI, a yearly plan tied to Dubai's
+
+231
+00:09:35,720 --> 00:09:37,480
+D33 economic agenda.
+
+232
+00:09:38,120 --> 00:09:40,880
+The target is 100 billion dirhams a year from
+
+233
+00:09:40,880 --> 00:09:41,780
+the digital economy.
+
+234
+00:09:42,420 --> 00:09:44,660
+It also seeks a 50% rise in productivity.
+
+235
+00:09:45,600 --> 00:09:46,960
+Phase one has practical steps.
+
+236
+00:09:47,620 --> 00:09:49,600
+Every Dubai government entity gets a chief
+
+237
+00:09:49,600 --> 00:09:51,840
+AI officer, with candidates assessed by the
+
+238
+00:09:51,840 --> 00:09:52,940
+Dubai Center for AI.
+
+239
+00:09:53,560 --> 00:09:55,740
+For anyone working with Dubai government, that
+
+240
+00:09:55,740 --> 00:09:58,320
+is a named counterpart for AI in every entity.
+
+241
+00:09:58,880 --> 00:10:01,360
+There are incubators for AI and Web3, meaning
+
+242
+00:10:01,360 --> 00:10:03,080
+blockchain-based internet services.
+
+243
+00:10:03,880 --> 00:10:06,140
+There's a Dubai commercial license for AI and
+
+244
+00:10:06,140 --> 00:10:07,700
+fast-track land for data centers.
+
+245
+00:10:08,220 --> 00:10:10,020
+Put those together and you can see a division
+
+246
+00:10:10,020 --> 00:10:10,420
+of labor.
+
+247
+00:10:11,120 --> 00:10:13,440
+Dubai concentrates on using AI in government
+
+248
+00:10:13,440 --> 00:10:14,760
+and attracting companies.
+
+249
+00:10:15,620 --> 00:10:17,540
+Abu Dhabi's institutions hold the computing
+
+250
+00:10:17,540 --> 00:10:19,740
+power, the capital, and the research.
+
+251
+00:10:20,500 --> 00:10:21,560
+Finally, the chips.
+
+252
+00:10:22,120 --> 00:10:24,420
+They come from America and they come with conditions.
+
+253
+00:10:25,180 --> 00:10:27,540
+Advanced AI chips are subject to US export
+
+254
+00:10:27,540 --> 00:10:30,100
+controls, rules on which countries and companies
+
+255
+00:10:30,100 --> 00:10:30,960
+may receive them.
+
+256
+00:10:31,460 --> 00:10:35,780
+In April 2024, Microsoft announced a $1.5 billion
+
+257
+00:10:35,780 --> 00:10:37,480
+investment in G42.
+
+258
+00:10:38,100 --> 00:10:41,460
+G42 agreed to run its AI applications on Microsoft's
+
+259
+00:10:41,460 --> 00:10:42,000
+Azure Cloud.
+
+260
+00:10:42,340 --> 00:10:44,580
+The deal sits under an Intergovernmental Assurance
+
+261
+00:10:44,580 --> 00:10:46,760
+Agreement with the US and UAE governments.
+
+262
+00:10:47,960 --> 00:10:50,540
+Microsoft says it covers cybersecurity, export
+
+263
+00:10:50,540 --> 00:10:53,560
+controls, responsible AI, and checks on who
+
+264
+00:10:53,560 --> 00:10:54,440
+the customers are.
+
+265
+00:10:55,040 --> 00:10:57,660
+Microsoft says it will invest $15.2 billion
+
+266
+00:10:57,660 --> 00:10:58,760
+in the UAE.
+
+267
+00:10:59,480 --> 00:11:01,700
+That covers 2023 to 2029.
+
+268
+00:11:02,080 --> 00:11:04,680
+The chips are GPUs, the processors that do
+
+269
+00:11:04,680 --> 00:11:05,840
+the heavy maths of AI.
+
+270
+00:11:06,660 --> 00:11:08,680
+Microsoft says earlier licenses brought in
+
+271
+00:11:08,680 --> 00:11:12,400
+the equivalent of 21,500 NVIDIA A100 chips.
+
+272
+00:11:13,140 --> 00:11:15,880
+Licenses approved in September 2025 add the
+
+273
+00:11:15,880 --> 00:11:18,280
+equivalent of 60,400 more.
+
+274
+00:11:18,280 --> 00:11:21,340
+According to Bloomberg, the US Commerce Department
+
+275
+00:11:21,340 --> 00:11:23,920
+then approved chip sales to G42 itself.
+
+276
+00:11:24,500 --> 00:11:28,620
+The volume equaled 35,000 NVIDIA GB300s under
+
+277
+00:11:28,620 --> 00:11:30,780
+rigorous security and reporting requirements.
+
+278
+00:11:31,420 --> 00:11:35,760
+In May 2025, the UAE and USAI campus, a five
+
+279
+00:11:35,760 --> 00:11:38,060
+gigawatt site, was unveiled in Abu Dhabi.
+
+280
+00:11:38,420 --> 00:11:39,700
+G42 builds it.
+
+281
+00:11:40,140 --> 00:11:42,560
+Its computing is reserved for US hyperscalers,
+
+282
+00:11:42,920 --> 00:11:45,360
+the giant cloud providers, and approved cloud
+
+283
+00:11:45,360 --> 00:11:45,880
+providers.
+
+284
+00:11:46,600 --> 00:11:48,740
+Under the same agreement, the White House says
+
+285
+00:11:48,740 --> 00:11:50,340
+the UAE made a commitment.
+
+286
+00:11:50,820 --> 00:11:53,440
+It will back US data centers at least as large
+
+287
+00:11:53,440 --> 00:11:55,080
+and as powerful as those in the UAE.
+
+288
+00:11:55,760 --> 00:11:58,520
+Inside the campus sits Stargate UAE, a one
+
+289
+00:11:58,520 --> 00:11:59,440
+gigawatt cluster.
+
+290
+00:12:00,260 --> 00:12:02,660
+CASNA builds it, OpenAI and Oracle operate
+
+291
+00:12:02,660 --> 00:12:04,460
+it, and NVIDIA supplies the chips.
+
+292
+00:12:05,300 --> 00:12:08,020
+OpenAI calls it its first OpenAI for countries
+
+293
+00:12:08,020 --> 00:12:10,880
+partnership, and says the UAE will be the first
+
+294
+00:12:10,880 --> 00:12:13,120
+country to enable chat GPT nationwide.
+
+295
+00:12:13,740 --> 00:12:16,400
+Reuters puts the first phase at $30 billion,
+
+296
+00:12:17,020 --> 00:12:18,040
+two newer steps.
+
+297
+00:12:18,920 --> 00:12:22,280
+In July 2026, the US Commerce Department moved
+
+298
+00:12:22,280 --> 00:12:24,960
+the UAE into a closer export control group.
+
+299
+00:12:25,540 --> 00:12:28,200
+G42 says it, and core42 were approved to receive
+
+300
+00:12:28,200 --> 00:12:28,860
+advanced chips.
+
+301
+00:12:29,620 --> 00:12:32,600
+On the 2nd of November 2026, a binge signed
+
+302
+00:12:32,600 --> 00:12:34,380
+four agreements with OpenAI.
+
+303
+00:12:35,100 --> 00:12:37,500
+Abu Dhabi's media office says one makes Adnok
+
+304
+00:12:37,500 --> 00:12:40,180
+the first energy company to deploy OpenAI's
+
+305
+00:12:40,180 --> 00:12:41,140
+frontier technology.
+
+306
+00:12:41,800 --> 00:12:44,880
+As of late November 2026, we found no official
+
+307
+00:12:44,880 --> 00:12:47,380
+announcement that Stargate's first 200 megawatts
+
+308
+00:12:47,380 --> 00:12:47,840
+are live.
+
+309
+00:12:48,240 --> 00:12:49,720
+This next part is my personal view.
+
+310
+00:12:50,320 --> 00:12:52,480
+And nothing in this episode is investment advice.
+
+311
+00:12:53,120 --> 00:12:55,360
+I've spent 25 years in enterprise software
+
+312
+00:12:55,360 --> 00:12:57,760
+across this region, and I'm proud of what the
+
+313
+00:12:57,760 --> 00:12:58,560
+UAE has built.
+
+314
+00:12:59,240 --> 00:13:02,340
+The council, the fund, the operator, and the
+
+315
+00:13:02,340 --> 00:13:03,900
+university are closely aligned.
+
+316
+00:13:04,460 --> 00:13:06,740
+I think that alignment is a big part of why
+
+317
+00:13:06,740 --> 00:13:08,860
+projects of this size moved so quickly.
+
+318
+00:13:08,860 --> 00:13:11,480
+The international partnerships come with published
+
+319
+00:13:11,480 --> 00:13:13,320
+commitments, and they are worth reading.
+
+320
+00:13:13,980 --> 00:13:16,180
+So if you want to work in this ecosystem, start
+
+321
+00:13:16,180 --> 00:13:18,820
+by understanding how the pieces fit, and read
+
+322
+00:13:18,820 --> 00:13:20,940
+the published terms of each partnership as
+
+323
+00:13:20,940 --> 00:13:22,220
+closely as the press releases.
+
+324
+00:13:23,080 --> 00:13:23,980
+Three things to remember.
+
+325
+00:13:24,440 --> 00:13:26,060
+One, there are two layers.
+
+326
+00:13:26,580 --> 00:13:29,240
+A federal minister and strategy since 2017,
+
+327
+00:13:29,640 --> 00:13:33,180
+and Abu Dhabi's AIATC since 2024, with several
+
+328
+00:13:33,180 --> 00:13:35,000
+of the same people on more than one board.
+
+329
+00:13:35,480 --> 00:13:37,360
+Two, each player has a role.
+
+330
+00:13:37,820 --> 00:13:39,280
+G42 builds and operates.
+
+331
+00:13:39,840 --> 00:13:41,600
+Mobadala and MGX hold the money.
+
+332
+00:13:42,440 --> 00:13:46,120
+ATRC, TII, and MBZUAI do the research.
+
+333
+00:13:47,000 --> 00:13:47,880
+Dubai drives adoption.
+
+334
+00:13:48,380 --> 00:13:50,940
+Three, American chips and partnerships arrive
+
+335
+00:13:50,940 --> 00:13:52,560
+with security conditions attached.
+
+336
+00:13:53,440 --> 00:13:56,460
+Next in this series, Saudi Arabia's AI buildout
+
+337
+00:13:56,460 --> 00:13:57,120
+explained.
+
+338
+00:13:57,840 --> 00:14:00,260
+If this helped, give the video a like, then
+
+339
+00:14:00,260 --> 00:14:02,460
+subscribe, and tell me in the comments what
+
+340
+00:14:02,460 --> 00:14:03,560
+you'd like explained next.

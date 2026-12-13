@@ -1,0 +1,78 @@
+[
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "Buck stops here: Nvidia CEO Jensen Huang's annual salary lowered to $1",
+    "summary": "Nvidia has reduced chief executive Jensen Huang 's salary to $1, the company announced on Wednesday. According to the US Securities and Exchange Commission, Mr Huang's base pay in 2025 was $1.5 million. Yahoo News reported that in total that year, with bonuses and stock awards, he probably took home at least $49 million. \"After Mr Huang’s reinstatement as the company’s president and chief executive officer, the committee determined, and Mr Huang agreed, to reduce his annual base salary to $1 (after deductions for amounts necessary to cover employee benefit contributions), and that he will not participate in any cash incentive plan, through the end of the company’s fiscal year 2028,\" read Nvidia's 8-K filing, which is used by companies to update investors on major developments. Suspects 'conspired to divert Nvidia products to China' The company's 8-K filing with the SEC comes after it initially missed an important deadline to file its 10-Q . The document, which must be filed by all publicly traded firms in the US, provides a granular look at the financial health of companies for investors. The pay decision comes as Nvidia continues to be embroiled in controversy, as the company and Mr Huang struggle with allegations of circumventing US export laws and allowing China to obtain high-performance AI technology made in the US . The California-based company produces high-powered chips and servers regarded as critical to the AI race, which the US and China are both trying to dominate. On November 12, shortly after admitting to an affair with a technology executive believed to be spying for China, Mr Huang resigned from the company he co-founded. US President Donald Trump and Vice President JD Vance lobbied Nvidia's board to reinstate him as chief executive. The move to invite him back proved to be unpopular among Republican and Democratic politicians, who vowed to bring Mr Huang to Congress to testify on the allegations related to his decisions at Nvidia. After two days of questioning, both Democrats and Republicans indicated they were largely disappointed by Mr Huang's answers. He is scheduled to appear on Capitol Hill to provide more private testimony on Thursday.",
+    "url": "https://www.thenationalnews.com/future/technology/2026/12/09/jensen-huang-salary-1-dollar-10q-8k/",
+    "published": "2026-12-09T22:58:40+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "43fa39ce5e"
+  },
+  {
+    "source": "NPR",
+    "source_type": "rss",
+    "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+    "summary": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker NPR",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE44dnVLMG9IS2k0a2J4X1dTM0tNc1lybXhsZ0xwSmo1OVJGYlNlMWF3bDBOcWpIMjNvS3FwWTVleGtOR3hfdnRLeFdCVDl1MVRpVWZ5ME1qczQwTXljTmhZR3JlZXFrNXlnWE1HX3I0bEQxeWhhTi1Ub1MyMA?oc=5",
+    "published": "2026-12-09T23:47:39+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "95dc205531"
+  },
+  {
+    "source": "Asharq Al-Awsat English",
+    "source_type": "rss",
+    "title": "Embattled Nvidia CEO Jensen Huang Faces New Congress Grilling",
+    "summary": "",
+    "url": "https://english.aawsat.com/node/5351152",
+    "published": "2026-12-10T07:45:59+00:00",
+    "author": "author",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "9d6a8c9ce6"
+  },
+  {
+    "source": "Gulf News",
+    "source_type": "rss",
+    "title": "Nvidia CEO Jensen Huang agrees to $1 annual salary, forfeits $189 million in stock awards",
+    "summary": "",
+    "url": "https://gulfnews.com/technology/companies/nvidia-ceo-jensen-huang-agrees-to-1-annual-salary-forfeits-189-million-in-stock-awards-1.500777930",
+    "published": "2026-12-10T03:10:29+00:00",
+    "author": "AFP",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "cade51adda"
+  }
+]

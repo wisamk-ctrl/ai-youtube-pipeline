@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-01-brk-openai-superintelligence-limits-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "OpenAI's Sam Altman wants limits on superintelligence. Altman, Greg Brockman and others posted the call on Monday. First principle: limit how smart superintelligence becomes compared with people. Second: show sufficient safeguards before models cross certain capability thresholds. Shared standards, they say, stop cautious firms falling behind. Anthropic CEO Dario Amodei said its next model slips at least 6 weeks. Amodei says it was proactive, not after any incident. Should Gulf AI developers adopt shared superintelligence safety standards?"
+    }
+  ]
+}

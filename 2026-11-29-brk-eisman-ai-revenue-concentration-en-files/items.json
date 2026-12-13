@@ -1,0 +1,105 @@
+[
+  {
+    "source": "Yahoo Finance",
+    "source_type": "rss",
+    "title": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI”",
+    "summary": "Steve Eisman says 70% of Microsoft, Amazon and Alphabet's AI revenue comes from Anthropic and OpenAI. That makes the hyperscalers' AI growth a concentrated bet on whether two customers can keep raising money. Microsoft's capex reached $116 billion in fiscal 2026, and Broadcom's AI chip growth depends on the same buildout. Anthropic's $93.5 billion IPO eases the risk for now, which leaves OpenAI, about 45% of Microsoft's backlog at the end of 2025, as the lab to watch. Microsoft ( MSFT:NASDAQ ) , Amazon ( AMZN:NASDAQ ) and Alphabet ( GOOG ) have spent hundreds of billions of dollars on AI data centers. According to Steve Eisman, most of the AI revenue meant to pay for them comes from just two customers. On the Nov. 27 weekly wrap of his podcast, The Real Eisman Playbook, the investor made famous by The Big Short said: \"According to varied Wall Street reports, 70% of the three large hyperscalers AI revenue is from just Anthropic and OpenAI.\" One of those baskets, Anthropic ( ANT:NASDAQ ) , went public this month. The same two labs also matter to Broadcom ( AVGO:NASDAQ ) , which designs Google's TPU chips, supplies TPU computing capacity to Anthropic and has started shipping OpenAI's first custom AI chip. Eisman's bigger worry is what the two labs have promised to pay. He says both lose a lot of money, have no moats and are now in a price war, and that their compute commitments sit in footnotes, off everyone's balance sheet. His summary: \"combined, they have $2 trillion in future commitments. They are the Achilles heel of the AI story.\" If either lab stumbles, he expects the whole buildout to feel it: \"If either Anthropic or OpenAI fail, then AI CapEx would slow down enormously.\" TIKR tracks 58 analysts on Microsoft. How many say \"Buy\"? See the full breakdown of Buy, Hold, and Sell ratings on Microsoft, along with Wall Street's revenue and earnings estimates, all in one place. More than 500,000 investors use TIKR to research stocks like this one. See Microsoft's Analyst Ratings The spending those labs are supposed to pay for has already been made. Microsoft's capital spending grew almost 5x in four fiscal years: That counts only cash spent on property and equipment. Microsoft's own capex figure is bigger, because it also includes finance leases for data center sites. Amazon's free cash flow was still positive in 2025, but it fell to $7.7 billion from $32.9 billion in 2024: It has since turned negative. On its own measure, Amazon reported a free cash outflow…",
+    "url": "https://finance.yahoo.com/technology/ai/articles/big-short-steve-eisman-70-110527610.html",
+    "published": "2026-11-29T11:05:27+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Broadcom",
+      "Google TPU",
+      "OpenAI"
+    ],
+    "id": "9a7806d8c7"
+  },
+  {
+    "source": "Sustainability Magazine",
+    "source_type": "rss",
+    "title": "Microsoft, Google and OpenAI Lead the Ethical AI Companies",
+    "summary": "Microsoft tops Sustainability Magazine's Top 10 Ethical AI Companies, published in November 2026, ahead of Google, OpenAI and Anthropic. The list ranks the companies that treat responsible AI as a core business priority, from frontier labs to the cloud platforms and enterprise vendors that put guardrails into customers' hands. Between them, they have watermarked more than 10 billion pieces of AI content, put frontier models through formal safety reviews before release and built governance tools now sold as products. For sustainability leaders, the list shows where trustworthy AI is being built, and how to judge it. The ten fall into three groups. Four are AI labs or model builders, Microsoft, Google, OpenAI and Anthropic, which publish safety frameworks for their own frontier models. Three are platforms, NVIDIA, Amazon Web Services and Salesforce, which build guardrails into the infrastructure and software their customers use. The last three, IBM, Accenture and DataRobot, help enterprises govern AI they deploy themselves, through toolkits, consulting and model-governance software. What links them is a shift from published principles to working controls: pre-release safety reviews, watermarking, content filters and audit trails. That matters for sustainability leaders, because the same questions of transparency, accountability and human oversight now sit in AI policies, supplier reviews and regulation such as the EU AI Act. Microsoft first published its responsible AI principles in 2018, covering fairness, reliability and safety, privacy and security, inclusiveness, transparency and accountability. They are enforced through responsible AI teams, a Sensitive Uses and Emerging Technologies team that advises on high-impact uses and tools such as Azure AI Content Safety and Microsoft Purview. In June 2025 Microsoft published its second annual Responsible AI Transparency Report. It says every flagship model added to the Azure OpenAI Service and every Phi model release went through pre-deployment review and red teaming, and that its tooling now covers images, audio, video and agentic systems as well as text. Its AI Principles set out how it designs and deploys AI, with commitments on avoiding harm, fairness and accountability. A responsibility team and review processes oversee model releases, and Google publishes model cards that document capabilities and limitations. Google created SynthID to embed invisible watermarks in AI-generated media. By May 2025 more…",
+    "url": "https://sustainabilitymag.com/news/microsoft-google-and-openai-lead-the-ethical-ai-companies",
+    "published": "2026-11-29T09:21:32+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "Microsoft Copilot",
+      "NVIDIA",
+      "OpenAI"
+    ],
+    "id": "3a3f0b1081"
+  },
+  {
+    "source": "Engadget",
+    "source_type": "rss",
+    "title": "6 Downsides Of Switching From Microsoft To Google",
+    "summary": "Switching from Microsoft to Google comes with trade-offs that are easy to miss until the move is underway. Microsoft's recent outage has a lot of people wondering about leaving. Outlook, Teams and Microsoft 365 Copilot were disrupted for almost a full day, and Microsoft later traced the problem to a bug that had gone unnoticed in its systems since July. Google Workspace is the obvious place to look next, and Google even publishes guides for people switching over. But Google's apps don't work exactly like Microsoft's. They mostly live in a browser, they sort email differently and a few tools you may use every day work another way or have no direct equivalent. We went through Google's own switching guides and help pages to see what changes. Before you move your whole team, it helps to know where the friction is. Here are six downsides worth weighing. The first thing you'll notice is where your email lives. Outlook is usually an installed app, while Gmail runs in a web browser, so your inbox becomes a tab. The second thing is how mail is organized. Gmail has no folders. It uses labels and search filters instead, and you can drag a message onto a label much as you'd drag it into a folder. A single message can carry several labels at once, which works well once you get used to it, but it also means a folder tree you spent years building won't carry over one-to-one. If you migrate with Google's tools, your folders and subfolders become labels, and a message that sat in several Outlook folders turns into one message with several labels. A few other habits change too. Outlook rules become Gmail filters, attachments can be saved to Google Drive instead of your computer, and a shared mailbox is replaced by delegation or a collaborative inbox. If your team lives in Excel, check for macros before you switch. Google's help page lists macros as unsupported in Docs, Sheets and Slides, and says you can rebuild them in Google Apps Script instead of VBA. Google also offers a Macro Converter add-on for Excel files with VBA code. It requires a Google Workspace Enterprise Plus or Education Plus account, and Google says some VBA calls won't convert and items like UserForms may need to be recreated by hand. Size limits are different too. An Excel worksheet holds up to 1,048,576 rows by 16,384 columns. Google Sheets counts every cell in the file instead, with a cap of 20 million cells or 100MB. A tab with 50 columns of data would reach that cap at 400,000 rows, so very large…",
+    "url": "https://www.engadget.com/2326084/downsides-switching-from-microsoft-to-google/",
+    "published": "2026-11-29T14:15:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "1504f71a4a"
+  },
+  {
+    "source": "TIKR.com",
+    "source_type": "rss",
+    "title": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI”",
+    "summary": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI” TIKR.com",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPNWRxM21UTjRYcHNfaXNSMVJpTTJoX1hOaWJiRHBWek1oVGpSQnVEbTdCNDlOSVBhcEh2NjNLVkVxczFRLXExRlZJM2Z0OHlQQTBNSlloWnozRHVVZ1IyOFRSaW1jSTNMX001eGdUMWZzQnpIaXA0WmIxN3FpWDdTZkFvNXhvcE5QYUJVV0VFRE9JeFhMbXJjOEtkcUZfSnhBLVgxS0xwWVB5SlI4T1hVZkZGalB2NUM1bGc3VWhZOGtfbGVLN01tSmVYSTA4RzNHOUtHcnFSQlF2RTFZT0FhMmVkRGl6ZUxLVTlfUENZczNFSDVGR0JVTzVPeWlaWXc?oc=5",
+    "published": "2026-11-29T11:36:55+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "373fbf168a"
+  },
+  {
+    "source": "TIKR.com",
+    "source_type": "rss",
+    "title": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI”",
+    "summary": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI” TIKR.com",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQbDVGbXUta3hKdnFkeWRKMWx6RmNITlRwUHVNckUwNE44bmVIRUpHRmdQeDg1cG1RdXphLUt1SkZZSVNDT2JvQXpVQTJLNno4TG9fSDNxRjlfcEVxTlN2bXhEcDYyUF9Fcmp1Unl5V3FGWVBtZDBGRUFtNHJoNTJHemxPcGNCOUJKU1pORFZNclJVREd0bDhUaTlIdWszZGFPaFRUWld6OVlxYkFKY08xQ0h3azB6WnMwV3lTUWFvdzlqZzgxcUlDZnlQUzV4VXpiX2l2Z3p6S3FXUQ?oc=5",
+    "published": "2026-11-29T13:18:12+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "83b2108b55"
+  }
+]

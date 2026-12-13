@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 4.0,
+  "seconds": 4.0,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "6bd420eb5da897bccb9f947f.mp4",
+  "line": "OpenAI is giving its Dots agent to ChatGPT Plus subscribers"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 4.0,
+  "end": 7.62,
+  "seconds": 3.62,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Dots runs on its own virtual computer and works around the clock"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 7.62,
+  "end": 10.78,
+  "seconds": 3.16,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "It can book tables, order groceries or draft emails"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "smartphone with a shield of light, secure checkout",
+  "start": 10.78,
+  "end": 15.7,
+  "seconds": 4.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "In the U.S., Plus subscribers can let Dots make purchases through ChatGPT's Wallet"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Salesforce headquarters",
+  "start": 15.7,
+  "end": 20.12,
+  "seconds": 4.42,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "69814c3d41f0acfeaa461aee.mp4",
+  "line": "Salesforce is also bringing its sales and marketing workflows into ChatGPT and Dots"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "1.2 billion | ChatGPT weekly active users",
+  "start": 20.12,
+  "end": 24.62,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "d840c0fae26ef3cf21c61498.mp4",
+  "line": "OpenAI says ChatGPT now has 1.2 billion weekly active users"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 24.62,
+  "end": 28.55,
+  "seconds": 3.93,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would Gulf companies hand routine work to an AI agent?"
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "What sovereign AI means",
+      "start": 0.0
+    },
+    {
+      "title": "Why every country wants it",
+      "start": 135.8
+    },
+    {
+      "title": "Three Gulf playbooks",
+      "start": 190.52
+    },
+    {
+      "title": "How US export rules work",
+      "start": 326.4
+    },
+    {
+      "title": "Owned and rented layers",
+      "start": 447.02
+    },
+    {
+      "title": "The bottom line",
+      "start": 562.94
+    }
+  ],
+  "sting": {
+    "at": 21.426,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 610.45,
+    "seconds": 15.0
+  },
+  "duration": 625.45
+}

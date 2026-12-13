@@ -1,0 +1,119 @@
+[
+  {
+    "source": "TechCrunch",
+    "source_type": "rss",
+    "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
+    "summary": "OpenAI said on Wednesday that subscribers to ChatGPT Plus will be able to use its Dots agent, which first launched in September in response to other popular AI assistants such as Instinct, Meta’s Muse, and Fo. Users in the European Economic Area (EEA), the U.K., and Switzerland will also be able to use Dots, the company said. Dots has its own virtual computer through which it can fetch and execute tasks. The assistant uses context from your previous conversations with ChatGPT and Codex to remember your preferences. The agent can use more than 10,000 plug-ins, including Slack, Google Drive, Gmail, OpenTable, Figma, Atlassian, and Instacart, and can even use data from those services. For instance, Dots can book a table for you, order groceries, or draft an email on your behalf on a specific topic. It can also monitor pages or accounts to flag updates and changes in schedules, collect customer feedback, or watch for price drops. OpenAI said it is also bringing new features to Dots. First, users can now monitor ongoing tasks through a new activity view and stop any of them if they need to. A user’s Dot can access their password through password managers like 1Password to sign in to a website on their behalf, and U.S-based subscribers on the ChatGPT Plus tier can also use ChatGPT’s Wallet function to let Dots make purchases. The company said Dots will soon have their own email addresses so they can do stuff like managing schedules in a conversation thread, read emails that users forward, or join meetings and answer questions proactively. Notably, ChatGPT already has a meeting recording feature , but OpenAI wants to offer live assistance with Dots in meetings instead of simply providing summaries and post-conversational insights. OpenAI is also rolling out a new ChatGPT experience on mobile, which was under testing, with a new tab for Dots, and the ability to pin a function to the tab bar. OpenAI said ChatGPT now has 1.2 billion weekly active users and more than 100 million paying subscribers. OpenAI is also rolling out Dots to its business and premium plans. OpenAI is still keeping the ability to text Dots limited to some Pro users in the U.S., Canada, and Mexico. When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence. Ivan covers global consumer tech developments at TechCrunch. He is based out of India and has previously worked at publications including Huffington Post and The Next Web.…",
+    "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+    "published": "2026-12-02T14:35:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "AMD",
+      "OpenAI"
+    ],
+    "id": "073df83ef7"
+  },
+  {
+    "source": "OpenAI",
+    "source_type": "rss",
+    "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+    "summary": "Teams can work with Salesforce in ChatGPT and dots, while Salesforce builds more products with OpenAI models and expands its use of ChatGPT and Codex. We’re expanding our partnership with Salesforce to bring new sales, marketing and revenue operations workflows into ChatGPT and power more Salesforce products with OpenAI models. Additionally, Salesforce will make ChatGPT Enterprise and Codex available to all of its developers and knowledge workers. With the enhanced Salesforce plugin now in beta, go-to-market teams can talk through customer information by voice in ChatGPT and delegate ongoing work to dots, OpenAI’s proactive agents. The enhanced Salesforce plugin adds workflows from Marketing Cloud and Revenue Cloud alongside new Sales Cloud skills. Teams that already use Salesforce can spend less time pulling together customer information and more time responding to customer needs, improving campaigns and moving deals forward, without having to move their data or replace the processes they already use. Dots are personal AI agents that can take on ongoing work and keep making progress between conversations. Teams can assign them work in ChatGPT or Slack, including in shared channels. Dots can use Salesforce customer information to prepare materials, carry out tasks and follow up as work progresses. This gives teams a way to delegate routine coordination while retaining responsibility for decisions. For example, a seller preparing for a customer meeting could talk through what’s changed on the account by voice in ChatGPT, ask a follow-up, then ask a dot to keep the briefing up to date. If a support issue escalates before the meeting, the dot could pull the latest details from Salesforce, update the briefing and proactively flag the change in Slack, giving the seller time to decide how to address it with the customer. Across sales, marketing and revenue operations, the enhanced Salesforce plugin helps teams use the customer information and workflows already in Salesforce to move from analysis to next steps: Sales : Review pipeline risks, prepare for meetings, draft follow-ups and prepare opportunity updates using Sales Cloud information. Marketing : Use Marketing Cloud information to prepare targeted campaigns for review, assess performance and identify improvements. Revenue operations : Use Revenue Cloud product and pricing data to build or revise quotes and route them through Salesforce’s approval process. At OpenAI, our go-to-market teams use ChatGPT with…",
+    "url": "https://openai.com/index/expanding-our-salesforce-partnership/",
+    "published": "2026-12-02T21:18:30+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI",
+      "Together AI"
+    ],
+    "id": "be0a96cbe1"
+  },
+  {
+    "source": "PYMNTS.com",
+    "source_type": "rss",
+    "title": "OpenAI Wants to Connect Dots AI Agent to New Users",
+    "summary": "OpenAI says it is expanding its artificial intelligence (AI) agent, “dots,” to more users. The AI company announced Wednesday (Dec. 2) that it would begin offering dots to customers who pay for its $20-per-month ChatGPT Plus subscription. In addition, it will extend the offering to ChatGPT users in Europe who pay for its Plus/Pro plans but didn’t have access before. “Since introducing dots in September⁠, we’ve expanded the family of models that power them and made them faster and more reliable,” OpenAI wrote in a blog post. “Your dot is better at following your instructions and remembering how you like to work. Your dot is also better at knowing when to follow through and when to check in. It’s less likely to ask for permission you’ve already given while still checking with you before taking important actions – so it acts on your terms.” OpenAI said it is also introducing an “updated mobile experience” for Plus, Pro, and Business users that makes it faster to access their dot and the part of ChatGPT they use most often. The company debuted dots in late September, calling it an AI agent “built to handle everything.” Powered by OpenAI’s GPT-6 Astra, dots have their own cloud computer, learn from feedback over time, can operate 24/7 and link to thousands more than 4,000 apps through OpenAI’s ecosystem of plugins, the company said. In related news, PYMNTS CEO Karen Webster wrote Wednesday about consumer use of AI agents, citing PYMNTS Intelligence research showing that 62% of American consumers expect to shop using AI agents at least occasionally within two years. That’s good news, she argued, as it likely indicates that consumers are getting sick of search that requires too much time to comb through the sponsored links to get a response. This is top-of-the-funnel stuff, more like browsing in a smarter, faster way, though it is not the same thing as giving an agent the key to make a choice before checking out. “For now, that’s the all-elusive bottom-of-the-funnel stuff. Like handing the whole key ring with your house and office keys on it to the valet you’ve never met and probably won’t ever see again,” Webster wrote. “For now, that’s the all-elusive bottom-of-the-funnel stuff. Like handing the whole key ring with your house and office keys on it to the valet you’ve never met and probably won’t ever see again.” What Happens When a Borrower Tells AI ‘Still Too Much’? Google AI Vet Jeff Dean’s Discovery Loop Raises $1.2 Billion Radisson Uses AI to Match Lower…",
+    "url": "https://www.pymnts.com/news/artificial-intelligence/2026/openai-wants-to-connect-dots-ai-agent-to-new-users/",
+    "published": "2026-12-02T20:57:26+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind",
+      "OpenAI"
+    ],
+    "id": "e142612c47"
+  },
+  {
+    "source": "Bloomberg.com",
+    "source_type": "rss",
+    "title": "OpenAI Rolls Out Its Always-On Agent, Dots, to More Users",
+    "summary": "OpenAI Rolls Out Its Always-On Agent, Dots, to More Users Bloomberg.com",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-02/openai-rolls-out-its-always-on-agent-dots-to-more-users",
+    "published": "2026-12-02T14:30:17+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "9405a86694"
+  },
+  {
+    "source": "PYMNTS.com",
+    "source_type": "rss",
+    "title": "OpenAI Wants to Connect Dots AI Agent to New Users",
+    "summary": "OpenAI Wants to Connect Dots AI Agent to New Users PYMNTS.com",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQY21oNVkxQVZTMnhKRnllVF9VbWhuNHo5SmNOR2laNHptcWhFYjRvZTZOcGM4dkctZDJKWjdpRHVraXMtTkFBTzl5Um5ydEQtNHllT1h2RGNud1UzWU8xb0RfcXA3enBsUmdZZFJqY2tnVTFoM2ViX0hsRGlmQ1E0YUpWRDVaUmg5T0loRjdZMnR0MjVWTmdFejgxOV9WeENvdnU0SDFZQlVHN0dy?oc=5",
+    "published": "2026-12-02T20:57:26+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "77900b681f"
+  },
+  {
+    "source": "TechCrunch",
+    "source_type": "rss",
+    "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
+    "summary": "OpenAI rolls out Dots agent to ChatGPT Plus TechCrunch",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQVl5cXF4cVl6RVVrM29aQ09mQW1FRjloaVNPcC1JOWFDZ0RVb3RpOFVoSTNnd1pKc0dCN1JiMmpPX1RTWWZsMkNPUTM0LURPQndFN3NhOWlMdlk4dU03QzFBaVBZcWFQaTZ2a3U3QTcwU3VxcndERWhFY3FaZndOUy01XzU?oc=5",
+    "published": "2026-12-02T14:35:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "OpenAI"
+    ],
+    "id": "00a551a7f4"
+  }
+]

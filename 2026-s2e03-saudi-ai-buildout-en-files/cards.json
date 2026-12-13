@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "onscreen",
+    "text": "~600,000 GPUs planned (Nov 2025)",
+    "at": 0.0,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "disclosure",
+    "text": "Wissam's AI digital twin — with his consent",
+    "at": 17.14,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The deal sheet",
+    "at": 120.2,
+    "seconds": 172.67749999999995,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "HUMAIN + NVIDIA, Oct 2026: ~27,000 GPUs | up to 84 MW | from Q4 2026",
+    "at": 277.86,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Power, land and money",
+    "at": 293.68,
+    "seconds": 183.68,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 440.56,
+    "seconds": 6.0,
+    "png": "card_12_onscreen.png"
+  },
+  {
+    "kind": "question",
+    "text": "How many approved chips are racked and running?",
+    "at": 465.74,
+    "seconds": 4.2,
+    "png": "question_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Arabic AI and the people problem",
+    "at": 478.16,
+    "seconds": 69.84999999999998,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "topic",
+    "text": "Saudi and the UAE: two playbooks",
+    "at": 548.81,
+    "seconds": 55.00000000000007,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "topic",
+    "text": "The bottom line",
+    "at": 604.61,
+    "seconds": 44.652332999999956,
+    "png": "topic_05.png"
+  }
+]

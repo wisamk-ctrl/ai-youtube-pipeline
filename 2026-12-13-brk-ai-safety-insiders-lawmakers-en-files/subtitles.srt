@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,230
+Former OpenAI and Anthropic safety staff now
+
+2
+00:00:03,280 --> 00:00:05,010
+target lawmakers
+
+3
+00:00:05,060 --> 00:00:07,810
+Both joined Encode, a nonprofit pushing responsible
+
+4
+00:00:07,860 --> 00:00:10,270
+AI, TechCrunch reports
+
+5
+00:00:10,320 --> 00:00:13,910
+Gavin Weinberg resigned from Anthropic to join the group
+
+6
+00:00:13,960 --> 00:00:18,530
+Jasmine Wang says OpenAI fired her under suspicious circumstances
+
+7
+00:00:18,580 --> 00:00:21,790
+Weinberg says the labs are locked in a race
+
+8
+00:00:21,840 --> 00:00:25,410
+Encode co-sponsors California's SB 27, the
+
+9
+00:00:25,460 --> 00:00:27,790
+Keeping Human Control of AI Act
+
+10
+00:00:27,840 --> 00:00:31,930
+It could let the state limit compute for frontier AI research
+
+11
+00:00:31,980 --> 00:00:34,810
+Should Gulf firms trust AI labs to police themselves?

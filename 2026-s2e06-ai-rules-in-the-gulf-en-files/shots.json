@@ -1,0 +1,1770 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 0.0,
+  "end": 5.92,
+  "seconds": 5.92,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house network animation"
+  ],
+  "asset": "a7b8b418be8324ef91943ac6.mp4",
+  "line": "In the UAE, one AI tool can fall under any of three data protection laws"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai financial district towers at dusk",
+  "start": 5.92,
+  "end": 9.54,
+  "seconds": 3.62,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "3fec2619ae3e7065db2e0464.mp4",
+  "line": "Which one depends on which side of a free-zone line your company sits"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "legal documents and a laptop on a desk, close-up",
+  "start": 9.54,
+  "end": 14.12,
+  "seconds": 4.58,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0ca1f1a299c21a325d7d55a4.mp4",
+  "line": "By the end, you'll have a clear map of the Gulf's AI and data rules"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 14.12,
+  "end": 23.56,
+  "seconds": 9.44,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop"
+  ],
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
+  "line": "Hi everyone, welcome to AI This Week I'm Wissam Kishek I've spent 25 years in enterprise software across the Middle East, Türkiye and Africa"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Information, not legal advice",
+  "start": 23.56,
+  "end": 29.12,
+  "seconds": 5.56,
+  "notes": [
+   "absorbed a 2.5s visual shot"
+  ],
+  "asset": "b3bd1c00bf67ae6ff2f4a0a1.mp4",
+  "line": "Quick note: this is information, not legal advice Rules change, so check the current text with a lawyer"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "stack of law books on a table",
+  "start": 29.12,
+  "end": 34.66,
+  "seconds": 5.54,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4d8cb6fcdec85b9d8f81953f.mp4",
+  "line": "First, why there is no single \"Gulf AI law.\" Start with one country"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "law firm meeting room with lawyers talking",
+  "start": 34.66,
+  "end": 40.4,
+  "seconds": 5.74,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "db649ce5428621a767db8ec3.mp4",
+  "line": "The law firm Stephenson Harwood counts four data protection regimes across the UAE and Saudi Arabia"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 | Data protection regimes in the UAE alone",
+  "start": 40.4,
+  "end": 43.4,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "1d34d86b6653cdd1af099d8e.mp4",
+  "line": "Three are in the UAE alone"
+ },
+ {
+  "n": 9,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "personal data files on a computer screen in an office",
+  "start": 43.4,
+  "end": 47.28,
+  "seconds": 3.88,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "444e89a2df1d11c7d0715aed.mp4",
+  "line": "A regime is a set of rules on personal data plus a regulator to enforce them"
+ },
+ {
+  "n": 10,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai Sheikh Zayed Road skyline",
+  "start": 47.28,
+  "end": 50.48,
+  "seconds": 3.2,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "5d80768d02be913517c71871.mp4",
+  "line": "One covers the mainland, what lawyers call onshore"
+ },
+ {
+  "n": 11,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "DIFC Gate building in Dubai",
+  "start": 50.48,
+  "end": 57.2,
+  "seconds": 6.72,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "reused from the last render"
+  ],
+  "asset": "06b0ea4ac4a3ed03c0c2a66c.mp4",
+  "line": "One covers the Dubai International Financial Centre, or DIFC And one covers Abu Dhabi Global Market, or ADGM"
+ },
+ {
+  "n": 12,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office worker sending files from a laptop",
+  "start": 57.2,
+  "end": 63.98,
+  "seconds": 6.78,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "absorbed a 1.3s visual shot",
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "b67d7b0e7d6a0bfff3315d89.mp4",
+  "line": "Here's what that means in practice Move personal data from a mainland Dubai company to one inside the DIFC, and the law treats"
+ },
+ {
+  "n": 13,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office worker sending files from a laptop",
+  "start": 63.98,
+  "end": 70.76,
+  "seconds": 6.78,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "fa95435f339c679530ab0223.mp4",
+  "line": "it as a cross-border transfer Same city We'll get to why Saudi Arabia is the fourth"
+ },
+ {
+  "n": 14,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government building entrance with columns",
+  "start": 70.76,
+  "end": 73.92,
+  "seconds": 3.16,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "129841ab6137f802415749da.mp4",
+  "line": "Each regime has its own law and its own regulator"
+ },
+ {
+  "n": 15,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "One size does not fit all",
+  "start": 73.92,
+  "end": 80.52,
+  "seconds": 6.6,
+  "notes": [],
+  "asset": "8d3178385fa662e7fe43f5d8.mp4",
+  "line": "The law firm HFW warns that a \"one size fits all\" Gulf strategy raises the risk of breaking the rules somewhere"
+ },
+ {
+  "n": 16,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "customer filling in a consent form on a tablet",
+  "start": 80.52,
+  "end": 87.14,
+  "seconds": 6.62,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "4b16c083488a34c67efc113f.mp4",
+  "line": "Here's how different they are Ask a basic question When can you use someone's personal data without their consent?"
+ },
+ {
+  "n": 17,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Legitimate interests",
+  "start": 87.14,
+  "end": 91.06,
+  "seconds": 3.92,
+  "notes": [],
+  "asset": "6dbed2ca71c7011228369038.mp4",
+  "line": "DIFC and ADGM allow \"legitimate interests.\""
+ },
+ {
+  "n": 18,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business manager weighing papers at a desk",
+  "start": 91.06,
+  "end": 95.46,
+  "seconds": 4.4,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ea4ff316549f19614994be9e.mp4",
+  "line": "That means a genuine business reason, balanced against the person's rights"
+ },
+ {
+  "n": 19,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "10 exceptions | Onshore UAE, no legitimate-interests basis",
+  "start": 95.46,
+  "end": 103.66,
+  "seconds": 8.2,
+  "notes": [
+   "absorbed a 2.0s visual shot"
+  ],
+  "asset": "129ee03058b5248e8855ea6e.mp4",
+  "line": "According to Stephenson Harwood, onshore UAE has no such basis, only a list of ten exceptions Saudi Arabia allows a narrow version"
+ },
+ {
+  "n": 20,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Four regimes, three answers",
+  "start": 103.66,
+  "end": 106.66,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "8c2d96212169d41343d0daf9.mp4",
+  "line": "Four regimes, three answers"
+ },
+ {
+  "n": 21,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "judge's gavel on a wooden desk",
+  "start": 106.66,
+  "end": 110.42,
+  "seconds": 3.76,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "fe3aa44a250e7ae7bcad9643.mp4",
+  "line": "Now the most important split for AI Data protection laws are binding"
+ },
+ {
+  "n": 22,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "printed guidelines booklet on an office desk",
+  "start": 110.42,
+  "end": 115.14,
+  "seconds": 4.72,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "e00ee5a365fdb563f74b56d3.mp4",
+  "line": "The AI ethics documents we look at here are mostly voluntary, often called \"soft law.\""
+ },
+ {
+  "n": 23,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Only the DIFC names AI",
+  "start": 115.14,
+  "end": 120.28,
+  "seconds": 5.14,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "split: long visual"
+  ],
+  "asset": "2780066c97718a8e90770644.mp4",
+  "line": "According to Stephenson Harwood, of those four regimes, only the DIFC has data rules written"
+ },
+ {
+  "n": 24,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Only the DIFC names AI",
+  "start": 120.28,
+  "end": 125.42,
+  "seconds": 5.14,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "2780066c97718a8e90770644.mp4",
+  "line": "specifically for AI The others reach AI indirectly"
+ },
+ {
+  "n": 25,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "risk assessment checklist on a clipboard",
+  "start": 125.42,
+  "end": 131.66,
+  "seconds": 6.24,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9c8415b49277502e4d70bb77.mp4",
+  "line": "They do it through impact assessments for new technology, and rules on decisions made purely by machines"
+ },
+ {
+  "n": 26,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Kuwait City towers at sunset",
+  "start": 131.66,
+  "end": 136.41,
+  "seconds": 4.75,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "3ce9dbe20f1aa3100d408acb.mp4",
+  "line": "And not every state has a general law According to a 2026 Chambers practice guide"
+ },
+ {
+  "n": 27,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Kuwait City towers at sunset",
+  "start": 136.41,
+  "end": 141.16,
+  "seconds": 4.75,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "f3c63d6a78632589f7b5d4cc.mp4",
+  "line": "Kuwait has no single data protection law and no dedicated AI law"
+ },
+ {
+  "n": 28,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "internet service provider network cabinet with fibre cables",
+  "start": 141.16,
+  "end": 146.42,
+  "seconds": 5.26,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "25ed2c364751e643d1f2338b.mp4",
+  "line": "Its data privacy regulation covers telecom and internet providers"
+ },
+ {
+  "n": 29,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Abu Dhabi skyline from the water",
+  "start": 146.42,
+  "end": 150.88,
+  "seconds": 4.46,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "5b68d7b705e2dacf6cb98844.mp4",
+  "line": "Next, the UAE mainland, and a law whose detailed rules are still to come"
+ },
+ {
+  "n": 30,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Personal Data Protection Law",
+  "start": 150.88,
+  "end": 154.92,
+  "seconds": 4.04,
+  "notes": [],
+  "asset": "85c6b7027febf1378aa4de81.mp4",
+  "line": "It is the federal Personal Data Protection Law, or PDPL"
+ },
+ {
+  "n": 31,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "official documents with a stamp, close-up",
+  "start": 154.92,
+  "end": 163.5,
+  "seconds": 8.58,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "da223ec66c26ac3ce84ac1d5.mp4",
+  "line": "The official portal says it was issued in September 2021 and took effect in January 2022 But a law like this needs Executive Regulations"
+ },
+ {
+  "n": 32,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person reading detailed rules in a printed document",
+  "start": 163.5,
+  "end": 166.84,
+  "seconds": 3.34,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "c6800dee7d3c14ac01db5796.mp4",
+  "line": "Those are the detailed rules on how it works in practice"
+ },
+ {
+  "n": 33,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Executive Regulations: not yet published",
+  "start": 166.84,
+  "end": 174.9,
+  "seconds": 8.06,
+  "notes": [
+   "absorbed a 2.6s visual shot"
+  ],
+  "asset": "074e0c1bf55d5c0444a504dc.mp4",
+  "line": "As of late November 2026, they had not been published on the official legislation portal The law firm ABS Partners also says they are"
+ },
+ {
+  "n": 34,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government cabinet meeting room with empty chairs",
+  "start": 174.9,
+  "end": 179.48,
+  "seconds": 4.58,
+  "notes": [
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "bef83be81102707b416a1d10.mp4",
+  "line": "\"yet to be issued.\" Penalty amounts come separately The law leaves them to a Cabinet decision"
+ },
+ {
+  "n": 35,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "government cabinet meeting room with empty chairs",
+  "start": 179.48,
+  "end": 184.06,
+  "seconds": 4.58,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "bef83be81102707b416a1d10.mp4",
+  "line": "and as of November 2026 our sources show none published"
+ },
+ {
+  "n": 36,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "signing a consent form with a pen",
+  "start": 184.06,
+  "end": 190.25,
+  "seconds": 6.19,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "absorbed a 2.9s visual shot",
+   "absorbed a 2.0s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop"
+  ],
+  "asset": "e648325c9bfecee9514f79e4.mp4",
+  "line": "The law's text already lists duties You need consent, unless an exception applies"
+ },
+ {
+  "n": 37,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "signing a consent form with a pen",
+  "start": 190.25,
+  "end": 196.44,
+  "seconds": 6.19,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "e648325c9bfecee9514f79e4.mp4",
+  "line": "You keep a record of the data you process You secure it, with measures such as encryption And if there's a breach, you tell the regulator"
+ },
+ {
+  "n": 38,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "compliance officer working at a desk with files",
+  "start": 196.44,
+  "end": 203.34,
+  "seconds": 6.9,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "0cbb729b49e32f1f8d41cf94.mp4",
+  "line": "It also asks for a Data Protection Officer the person responsible for compliance, for high-risk processing"
+ },
+ {
+  "n": 39,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person writing a risk assessment on paper",
+  "start": 203.34,
+  "end": 208.94,
+  "seconds": 5.6,
+  "notes": [
+   "absorbed a 3.0s visual shot",
+   "absorbed a 2.7s visual shot",
+   "split: long visual",
+   "reused from the last render"
+  ],
+  "asset": "e5d0996ef1dea5566aaff9b3.mp4",
+  "line": "It requires impact assessments, meaning a written risk check, before certain high-risk processing"
+ },
+ {
+  "n": 40,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person writing a risk assessment on paper",
+  "start": 208.94,
+  "end": 214.54,
+  "seconds": 5.6,
+  "notes": [
+   "split: part 2 of a long visual",
+   "reused from the last render"
+  ],
+  "asset": "66a5644da5c1f22e319ae060.mp4",
+  "line": "And people get a right to object to automated decisions It doesn't cover everything Government data is out"
+ },
+ {
+  "n": 41,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "hospital corridor with medical staff",
+  "start": 214.54,
+  "end": 221.78,
+  "seconds": 7.24,
+  "notes": [
+   "absorbed a 1.0s visual shot",
+   "reused from the last render"
+  ],
+  "asset": "2d443fc490bbc86b4a159202.mp4",
+  "line": "So are health and banking data with their own laws, and free-zone companies like those in DIFC and ADGM Then there's the regulator"
+ },
+ {
+  "n": 42,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Artificial Intelligence and Data Authority",
+  "start": 221.78,
+  "end": 228.34,
+  "seconds": 6.56,
+  "notes": [],
+  "asset": "16927f64e1f1752ef08e2c21.mp4",
+  "line": "In June 2026, the UAE approved a new Artificial Intelligence and Data Authority"
+ },
+ {
+  "n": 43,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "officials meeting in a government conference room",
+  "start": 228.34,
+  "end": 235.6,
+  "seconds": 7.26,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "4d0e134cd4fa528f5d8a3646.mp4",
+  "line": "The announcement called it \"the single national body\" for data, AI and digital government reporting directly to the Cabinet"
+ },
+ {
+  "n": 44,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office staff moving to a new government workplace",
+  "start": 235.6,
+  "end": 240.24,
+  "seconds": 4.64,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "850399a6a33a0de40bec0913.mp4",
+  "line": "It takes over functions from three bodies including the UAE Data Office"
+ },
+ {
+  "n": 45,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI",
+  "start": 240.24,
+  "end": 245.6,
+  "seconds": 5.36,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "4b275e657a98339a2aca67fe.mp4",
+  "line": "His Excellency Omar Sultan Al Olama, the UAE's minister for AI, was appointed to chair it"
+ },
+ {
+  "n": 46,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "policy documents on a desk, close-up",
+  "start": 245.6,
+  "end": 251.04,
+  "seconds": 5.44,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "7511fa3c207fc2defd97bdb7.mp4",
+  "line": "Its mandate includes proposing policies and laws, and setting standards for data and AI"
+ },
+ {
+  "n": 47,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "UAE AI Charter",
+  "start": 251.04,
+  "end": 257.6,
+  "seconds": 6.56,
+  "notes": [],
+  "asset": "7a10c41dec76f71bcf02cb5a.mp4",
+  "line": "Finally, the principles documents The UAE AI Charter was issued in June 2024"
+ },
+ {
+  "n": 48,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "12 principles | UAE AI Charter, June 2024",
+  "start": 257.6,
+  "end": 264.36,
+  "seconds": 6.76,
+  "notes": [],
+  "asset": "757bb8ddecf4e5d4f2d8fed6.mp4",
+  "line": "It has twelve principles, including safety algorithmic bias, privacy and human oversight"
+ },
+ {
+  "n": 49,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "8 principles | UAE AI Office ethics guidelines, 2022",
+  "start": 264.36,
+  "end": 269.34,
+  "seconds": 4.98,
+  "notes": [],
+  "asset": "8bbb43c0124eaa2b5f4ff1cd.mp4",
+  "line": "The UAE AI Office's 2022 ethics guidelines set eight principles"
+ },
+ {
+  "n": 50,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "printed guidelines on a meeting table",
+  "start": 269.34,
+  "end": 272.98,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "shot_049_stock.mp4",
+  "line": "They say plainly: \"The guidelines are non-binding.\""
+ },
+ {
+  "n": 51,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai International Financial Centre at night",
+  "start": 272.98,
+  "end": 276.72,
+  "seconds": 3.74,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "6739624db60f369e5797a0aa.mp4",
+  "line": "So where do the rules actually name AI? In the financial free zones"
+ },
+ {
+  "n": 52,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "DIFC Regulation 10",
+  "start": 276.72,
+  "end": 284.26,
+  "seconds": 7.54,
+  "notes": [
+   "absorbed a 2.5s visual shot"
+  ],
+  "asset": "e7ce555e862ca9f1a63c32b2.mp4",
+  "line": "The DIFC's Regulation 10 was enacted in September 2023 It covers personal data processed by \"autonomous"
+ },
+ {
+  "n": 53,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "AI neural network data animation",
+  "start": 284.26,
+  "end": 288.52,
+  "seconds": 4.26,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "ed8140bf64f61f70b2de06b9.mp4",
+  "line": "and semi-autonomous systems.\" In plain words, AI"
+ },
+ {
+  "n": 54,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "financial district office towers in Dubai",
+  "start": 288.52,
+  "end": 293.44,
+  "seconds": 4.92,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "bfdf2e575eab1b4cc762bb34.mp4",
+  "line": "According to Stephenson Harwood, it moved to full enforcement from January 2026"
+ },
+ {
+  "n": 55,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Provider, Operator, Deployer",
+  "start": 293.44,
+  "end": 301.84,
+  "seconds": 8.4,
+  "notes": [
+   "absorbed a 2.2s visual shot",
+   "absorbed a 1.5s visual shot",
+   "absorbed a 3.0s visual shot"
+  ],
+  "asset": "0c9e4e16ab9447d29487f464.mp4",
+  "line": "It assigns three roles The Provider builds or sells the system The Operator runs it The Deployer directs it or benefits from it"
+ },
+ {
+  "n": 56,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "user reading a notice on a smartphone screen",
+  "start": 301.84,
+  "end": 305.9,
+  "seconds": 4.06,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "9a3da6b4d64496bfd5a27ae1.mp4",
+  "line": "Deployers or Operators must give users clear notice the first time they use the system"
+ },
+ {
+  "n": 57,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person tapping options on a mobile app",
+  "start": 305.9,
+  "end": 312.86,
+  "seconds": 6.96,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "f99f0444146e28468d580ccf.mp4",
+  "line": "That notice covers how the AI system affects their rights to correct, erase or object"
+ },
+ {
+  "n": 58,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office worker updating a register in a binder",
+  "start": 312.86,
+  "end": 316.02,
+  "seconds": 3.16,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "82621772c994281f6d10e881.mp4",
+  "line": "Firms must also keep a register of AI processing activities"
+ },
+ {
+  "n": 59,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "auditor inspecting computer equipment with a checklist",
+  "start": 316.02,
+  "end": 321.84,
+  "seconds": 5.82,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "33f320d4db1576d02daf985b.mp4",
+  "line": "High-risk systems can't be sold commercially unless they meet the regulator's audit and certification requirements"
+ },
+ {
+  "n": 60,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "security officer monitoring computer systems in an office",
+  "start": 321.84,
+  "end": 327.78,
+  "seconds": 5.94,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "513830c870657ab991481fa1.mp4",
+  "line": "High-risk processing also needs an \"autonomous systems officer,\" a role similar to a Data Protection Officer"
+ },
+ {
+  "n": 61,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "inspector reviewing files at a desk",
+  "start": 327.78,
+  "end": 333.94,
+  "seconds": 6.16,
+  "notes": [
+   "no stock result; house network animation",
+   "reused from the last render"
+  ],
+  "asset": "5546bd357ac36b260ba7ee9a.mp4",
+  "line": "And the regulator is checking Stephenson Harwood describes a review under Regulation 10 in 2025"
+ },
+ {
+  "n": 62,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "601 assessments | Regulation 10 review, 2025",
+  "start": 333.94,
+  "end": 336.98,
+  "seconds": 3.04,
+  "notes": [],
+  "asset": "72f01801b94ddf7168f6a5b8.mp4",
+  "line": "The regulator sent out 601 assessments"
+ },
+ {
+  "n": 63,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "28 million US dollars | ADGM fine ceiling",
+  "start": 336.98,
+  "end": 341.48,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "1a4f4e23cb9d139a0ff8e6af.mp4",
+  "line": "Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars"
+ },
+ {
+  "n": 64,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Two published enforcement actions",
+  "start": 341.48,
+  "end": 345.74,
+  "seconds": 4.26,
+  "notes": [],
+  "asset": "fc283e3a94aa42b61d8e6e4a.mp4",
+  "line": "The same firm counts two published enforcement actions so far"
+ },
+ {
+  "n": 65,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "20,000 dollars | ADGM fine, May 2024",
+  "start": 345.74,
+  "end": 349.2,
+  "seconds": 3.46,
+  "notes": [],
+  "asset": "f1640cb9baf54e61af11f6d5.mp4",
+  "line": "One was a 20,000-dollar fine in May 2024"
+ },
+ {
+  "n": 66,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "team assessing a new technology in a meeting room",
+  "start": 349.2,
+  "end": 354.68,
+  "seconds": 5.48,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "da6fd3e7ddf2f51c4a637218.mp4",
+  "line": "On AI, ADGM's guidance names it as a new technology that calls for an impact assessment"
+ },
+ {
+  "n": 67,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "lawyer signing a contract with standard clauses",
+  "start": 354.68,
+  "end": 359.26,
+  "seconds": 4.58,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ebcbf6906b5a6331719abcc7.mp4",
+  "line": "And ADGM publishes its own standard contract clauses for transfers"
+ },
+ {
+  "n": 68,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data flowing through fibre optic cables between cities",
+  "start": 359.26,
+  "end": 363.16,
+  "seconds": 3.9,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "dcd83765a41b3783a1b7c4a9.mp4",
+  "line": "Now the rule behind that opening example: moving data across borders"
+ },
+ {
+  "n": 69,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Data with a passport",
+  "start": 363.16,
+  "end": 366.16,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "73dc3643e56f52c241a01a29.mp4",
+  "line": "Think of personal data as a passenger with a passport"
+ },
+ {
+  "n": 70,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "The adequacy list",
+  "start": 366.16,
+  "end": 371.52,
+  "seconds": 5.36,
+  "notes": [],
+  "asset": "1cc94dd5fe88dd72527e8a9f.mp4",
+  "line": "Some destinations are visa-free That's the \"adequacy list,\" places a regulator trusts"
+ },
+ {
+  "n": 71,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "contract with safeguards being signed at a desk",
+  "start": 371.52,
+  "end": 375.02,
+  "seconds": 3.5,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9f37ccc2a68c7c940881f368.mp4",
+  "line": "Everywhere else needs a visa, meaning a contract or safeguard"
+ },
+ {
+  "n": 72,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Doha West Bay skyline at dusk",
+  "start": 375.02,
+  "end": 380.14,
+  "seconds": 5.12,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "08f137130b3540ee92b796e3.mp4",
+  "line": "In January 2026, the Qatar Financial Centre"
+ },
+ {
+  "n": 73,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Doha West Bay skyline at dusk",
+  "start": 380.14,
+  "end": 385.26,
+  "seconds": 5.12,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "08f137130b3540ee92b796e3.mp4",
+  "line": "ADGM and DIFC put each other on their adequacy lists Data moves between them without extra paperwork"
+ },
+ {
+  "n": 74,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Not on the list: onshore UAE, Saudi Arabia",
+  "start": 385.26,
+  "end": 390.26,
+  "seconds": 5.0,
+  "notes": [],
+  "asset": "d3059a268b41ebbab9ebcee1.mp4",
+  "line": "But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia"
+ },
+ {
+  "n": 75,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office employee sending a customer file from a laptop",
+  "start": 390.26,
+  "end": 396.2,
+  "seconds": 5.94,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "477bc61c19c77d499beaeac5.mp4",
+  "line": "So picture a firm in the DIFC sending a customer file to its own affiliate on the Dubai mainland"
+ },
+ {
+  "n": 76,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai downtown towers in daylight",
+  "start": 396.2,
+  "end": 403.1,
+  "seconds": 6.9,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "no stock result; house backdrop"
+  ],
+  "asset": "f5edd1362482635563b549ed.mp4",
+  "line": "Same company, same city, and that file still needs a visa Onshore UAE has written visa rules into law"
+ },
+ {
+  "n": 77,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blank contract template on a desk with a pen",
+  "start": 403.1,
+  "end": 407.92,
+  "seconds": 4.82,
+  "notes": [
+   "no stock result; house network animation"
+  ],
+  "asset": "ec3227dac7b33d4c1c49bf35.mp4",
+  "line": "But so far it has published no visa-free list and no standard contract clauses"
+ },
+ {
+  "n": 78,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Riyadh skyline at dusk",
+  "start": 407.92,
+  "end": 411.26,
+  "seconds": 3.34,
+  "notes": [
+   "no stock result; house backdrop"
+  ],
+  "asset": "996cbaa7b7b16610e4d97a7f.mp4",
+  "line": "Now Saudi Arabia, where enforcement is already under way"
+ },
+ {
+  "n": 79,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Saudi PDPL",
+  "start": 411.26,
+  "end": 414.84,
+  "seconds": 3.58,
+  "notes": [],
+  "asset": "7b8402873fc112da06be7ffb.mp4",
+  "line": "The Saudi PDPL took effect in September 2023"
+ },
+ {
+  "n": 80,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "business team working on compliance in an office",
+  "start": 414.84,
+  "end": 418.12,
+  "seconds": 3.28,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "7e40ebfacb3b3baebea01364.mp4",
+  "line": "Businesses generally had until September 2024 to comply"
+ },
+ {
+  "n": 81,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "00e2a01e03",
+  "start": 418.12,
+  "end": 422.48,
+  "seconds": 4.36,
+  "notes": [],
+  "asset": "148bd8e73aa2cb43a74fd93e.mp4",
+  "line": "The regulator is SDAIA, the Saudi Data and AI Authority"
+ },
+ {
+  "n": 82,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "international business offices with computers",
+  "start": 422.48,
+  "end": 428.26,
+  "seconds": 5.78,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "d4022797e06d953dfff959ac.mp4",
+  "line": "The law also reaches companies abroad that process data of people living in the Kingdom of Saudi Arabia"
+ },
+ {
+  "n": 83,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "72 hours | Saudi PDPL breach report deadline",
+  "start": 428.26,
+  "end": 431.58,
+  "seconds": 3.32,
+  "notes": [],
+  "asset": "563034a18c98a990b912756e.mp4",
+  "line": "Breaches must reach SDAIA within 72 hours"
+ },
+ {
+  "n": 84,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "5 million riyals | Maximum fine per breach, Saudi PDPL",
+  "start": 431.58,
+  "end": 436.42,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "c52611aae3183739c200f83b.mp4",
+  "line": "Fines reach 5 million riyals per breach and can double for repeat violations"
+ },
+ {
+  "n": 85,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "48 decisions | SDAIA actions against violators, 2025",
+  "start": 436.42,
+  "end": 442.88,
+  "seconds": 6.46,
+  "notes": [],
+  "asset": "8cdbc77d5343e597d12fdfb4.mp4",
+  "line": "And it is being enforced SDAIA says it issued 48 decisions against violators in 2025"
+ },
+ {
+  "n": 86,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "company lawyer writing a formal reply letter",
+  "start": 442.88,
+  "end": 446.08,
+  "seconds": 3.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "34c390d79f31b0d59f66c531.mp4",
+  "line": "A company gets five days to answer an alleged violation"
+ },
+ {
+  "n": 87,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Why is the data travelling?",
+  "start": 446.08,
+  "end": 450.92,
+  "seconds": 4.84,
+  "notes": [],
+  "asset": "a1e76411f28950eeacea9de8.mp4",
+  "line": "Back to our passport Saudi Arabia also asks why the passenger is travelling"
+ },
+ {
+  "n": 88,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "security guard at a data center entrance",
+  "start": 450.92,
+  "end": 455.36,
+  "seconds": 4.44,
+  "notes": [
+   "no stock result; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "8e34fed13cf53909415208af.mp4",
+  "line": "Data can leave only for listed purposes, and never against national security"
+ },
+ {
+  "n": 89,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineer setting up encrypted network connections",
+  "start": 455.36,
+  "end": 460.56,
+  "seconds": 5.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "81222d02cab5b47a4e0bdc4c.mp4",
+  "line": "With no adequacy list published so far, every transfer currently needs a safeguard"
+ },
+ {
+  "n": 90,
+  "mode": "visual",
+  "kind": "source",
+  "payload": "bc082f297a",
+  "start": 460.56,
+  "end": 465.8,
+  "seconds": 5.24,
+  "notes": [],
+  "asset": "ed181aac9f85c2b609e702d2.mp4",
+  "line": "On AI, SDAIA published ethics principles in 2023 They set seven principles"
+ },
+ {
+  "n": 91,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Four risk levels",
+  "start": 465.8,
+  "end": 468.8,
+  "seconds": 3.0,
+  "notes": [],
+  "asset": "9f2fdc5076c7ba8d80fb3f1b.mp4",
+  "line": "They also sort AI into four risk levels"
+ },
+ {
+  "n": 92,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Unacceptable risk: not allowed",
+  "start": 468.8,
+  "end": 477.15,
+  "seconds": 8.35,
+  "notes": [],
+  "asset": "5bfb5ebfd12d1ca0871f7bb1.mp4",
+  "line": "The top level, unacceptable risk, includes social profiling and child exploitation Those are \"not allowed.\" Under the principles"
+ },
+ {
+  "n": 93,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "engineers testing an AI system in a lab",
+  "start": 477.15,
+  "end": 483.8,
+  "seconds": 6.65,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "a77fec79556a238d550c63eb.mp4",
+  "line": "high-risk systems are to undergo conformity assessments, meaning formal checks, before and after deployment"
+ },
+ {
+  "n": 94,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "officials reviewing draft amendments at a table",
+  "start": 483.8,
+  "end": 488.75,
+  "seconds": 4.95,
+  "notes": [
+   "absorbed a 2.4s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "05984c1955c10da4a41e0ecd.mp4",
+  "line": "The rules keep moving In October 2026, SDAIA consulted on amendments"
+ },
+ {
+  "n": 95,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "officials reviewing draft amendments at a table",
+  "start": 488.75,
+  "end": 493.7,
+  "seconds": 4.95,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "05984c1955c10da4a41e0ecd.mp4",
+  "line": "that could mean more breaches must be reported Next, Qatar, which was first"
+ },
+ {
+  "n": 96,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Qatar: first general data law, 2016",
+  "start": 493.7,
+  "end": 502.02,
+  "seconds": 8.32,
+  "notes": [],
+  "asset": "9ac5ff2b681fb822b5b3def7.mp4",
+  "line": "According to the international law firm DLA Piper its 2016 law made Qatar the first Gulf state with a general data protection law"
+ },
+ {
+  "n": 97,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT team investigating a security incident at night",
+  "start": 502.02,
+  "end": 505.38,
+  "seconds": 3.36,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "1541184968bf77fe0b03b817.mp4",
+  "line": "Breaches likely to cause damage must be reported within 72 hours"
+ },
+ {
+  "n": 98,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Muscat Oman city view with mountains",
+  "start": 505.38,
+  "end": 512.86,
+  "seconds": 7.48,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "d703d790203625ef2aa8ee25.mp4",
+  "line": "And in Oman, according to HFW, people generally must give express consent before their data leaves the country"
+ },
+ {
+  "n": 99,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank building facade in a modern city",
+  "start": 512.86,
+  "end": 516.98,
+  "seconds": 4.12,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "25b141b49957318504b7bafb.mp4",
+  "line": "Now the most detailed AI guidance we found It is written for banks"
+ },
+ {
+  "n": 100,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "CBUAE AI guidance note",
+  "start": 516.98,
+  "end": 524.34,
+  "seconds": 7.36,
+  "notes": [],
+  "asset": "479869e3c1939339f02ae20b.mp4",
+  "line": "The Central Bank of the UAE published an AI guidance note in February 2026, for licensed financial institutions"
+ },
+ {
+  "n": 101,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank board meeting in a boardroom",
+  "start": 524.34,
+  "end": 531.22,
+  "seconds": 6.88,
+  "notes": [
+   "absorbed a 2.1s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "401541afcc395777bcd0950f.mp4",
+  "line": "The note says boards and senior management are accountable for AI outcomes Banks \"should not employ AI models that they"
+ },
+ {
+  "n": 102,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "analyst listing software models in a register on a laptop",
+  "start": 531.22,
+  "end": 537.42,
+  "seconds": 6.2,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "06009182ca62f353c66b5717.mp4",
+  "line": "have no control over.\" They should keep an inventory of every model, with its purpose and risk rating"
+ },
+ {
+  "n": 103,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data scientist testing a model on a laptop",
+  "start": 537.42,
+  "end": 545.14,
+  "seconds": 7.72,
+  "notes": [
+   "no stock result; our own library clip «open model library, glowing data cubes»",
+   "reused from the last render"
+  ],
+  "asset": "a6cd0a4e6dbaa70f0a576573.mp4",
+  "line": "Models should be bias-tested, meaning checked for unfair outcomes, at least once a year or whenever a model is materially changed"
+ },
+ {
+  "n": 104,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank customer reading a letter at home",
+  "start": 545.14,
+  "end": 552.22,
+  "seconds": 7.08,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "b5b5fd9331bef7b7181e631e.mp4",
+  "line": "The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision"
+ },
+ {
+  "n": 105,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT engineer pressing a power switch on a server",
+  "start": 552.22,
+  "end": 558.1,
+  "seconds": 5.88,
+  "notes": [],
+  "asset": "shot_104_stock.mp4",
+  "line": "The note says banks stay responsible for outsourced AI and should always be able to switch a model off"
+ },
+ {
+  "n": 106,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "automated process running on bank computers",
+  "start": 558.1,
+  "end": 561.24,
+  "seconds": 3.14,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "ea6f6f754a5dce92db441d9b.mp4",
+  "line": "Fully autonomous AI is for low-risk processes only"
+ },
+ {
+  "n": 107,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bank data center with secured racks",
+  "start": 561.24,
+  "end": 565.74,
+  "seconds": 4.5,
+  "notes": [
+   "no stock result; our own library clip «data center construction blueprint, digital animation»",
+   "reused from the last render"
+  ],
+  "asset": "0213b1cfbe04b510bf1326c7.mp4",
+  "line": "It also says personal data must follow the rules on data being retained in the country"
+ },
+ {
+  "n": 108,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "software sales meeting with bank managers",
+  "start": 565.74,
+  "end": 569.48,
+  "seconds": 3.74,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "667d6a6519af0d8ebaa2910f.mp4",
+  "line": "So if you sell AI to a bank here, expect these questions"
+ },
+ {
+  "n": 109,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Can the bank switch it off?",
+  "start": 569.48,
+  "end": 574.16,
+  "seconds": 4.68,
+  "notes": [],
+  "asset": "e5f3b706aaeba76725093e3b.mp4",
+  "line": "Can the bank switch it off? Where is the bias test? What is the model's risk rating?"
+ },
+ {
+  "n": 110,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "professional working at a laptop by a window",
+  "start": 574.16,
+  "end": 577.86,
+  "seconds": 3.7,
+  "notes": [
+   "reused from the last render"
+  ],
+  "asset": "17bcf231417f1c3686582dc6.mp4",
+  "line": "What follows is my personal view It is not legal advice"
+ },
+ {
+  "n": 111,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "salesman presenting software to bankers in a meeting",
+  "start": 577.86,
+  "end": 585.44,
+  "seconds": 7.58,
+  "notes": [
+   "absorbed a 2.3s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "0801e8af5bc78f11126aa83a.mp4",
+  "line": "I sold software to banks in this region for many years, and I noticed one pattern Banks are where rules get rehearsed"
+ },
+ {
+  "n": 112,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person reading a regulatory guidance document",
+  "start": 585.44,
+  "end": 590.04,
+  "seconds": 4.6,
+  "notes": [
+   "absorbed a 1.3s visual shot",
+   "absorbed a 2.3s visual shot",
+   "split: long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "85d3314c32c52e394a1660ba.mp4",
+  "line": "If you want a sense of where AI governance may go next, the central bank notes are a good"
+ },
+ {
+  "n": 113,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "person reading a regulatory guidance document",
+  "start": 590.04,
+  "end": 594.64,
+  "seconds": 4.6,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "85d3314c32c52e394a1660ba.mp4",
+  "line": "place to start A list of every model A human who can press stop"
+ },
+ {
+  "n": 114,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "bilingual printed document in Arabic and English",
+  "start": 594.64,
+  "end": 600.3,
+  "seconds": 5.66,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "8c5063b44591565a1032b5d2.mp4",
+  "line": "Explanations in Arabic and English I think those are sensible habits for any serious company"
+ },
+ {
+  "n": 115,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "businessman thinking at his desk",
+  "start": 600.3,
+  "end": 604.82,
+  "seconds": 4.52,
+  "notes": [],
+  "asset": "shot_114_stock.mp4",
+  "line": "My second view is about patience I wouldn't wait for every detail"
+ },
+ {
+  "n": 116,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "client consulting a lawyer in an office",
+  "start": 604.82,
+  "end": 609.22,
+  "seconds": 4.4,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "bb3149bfb9065754fde6eb2e.mp4",
+  "line": "The law's text is published, and a lawyer can tell you what applies to you today"
+ },
+ {
+  "n": 117,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "officials discussing a draft policy at a round table",
+  "start": 609.22,
+  "end": 614.34,
+  "seconds": 5.12,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "96ea3b8e0d751d08c046a893.mp4",
+  "line": "And I like the direction Regulators here publish, consult and update"
+ },
+ {
+  "n": 118,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "IT manager reviewing where company servers are located",
+  "start": 614.34,
+  "end": 620.82,
+  "seconds": 6.48,
+  "notes": [
+   "absorbed a 0.8s visual shot",
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "45ba73fef86b0c96e7ce1b78.mp4",
+  "line": "The companies that will feel most at home already know where their data sits, and which AI touches it Three things to remember"
+ },
+ {
+  "n": 119,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "No single Gulf AI law",
+  "start": 620.82,
+  "end": 624.82,
+  "seconds": 4.0,
+  "notes": [],
+  "asset": "56989e600a1712bb4793333f.mp4",
+  "line": "One: there is no single Gulf AI law"
+ },
+ {
+  "n": 120,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Dubai and Abu Dhabi business districts aerial",
+  "start": 624.82,
+  "end": 630.1,
+  "seconds": 5.28,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "9c10797593866eabd512347c.mp4",
+  "line": "Several data regimes apply, and in the UAE where your company sits decides which one"
+ },
+ {
+  "n": 121,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Regulation 10 and the banks",
+  "start": 630.1,
+  "end": 635.46,
+  "seconds": 5.36,
+  "notes": [
+   "absorbed a 2.6s visual shot",
+   "split: long visual"
+  ],
+  "asset": "06d9b81a972183596cb3f1bb.mp4",
+  "line": "Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the"
+ },
+ {
+  "n": 122,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Regulation 10 and the banks",
+  "start": 635.46,
+  "end": 640.82,
+  "seconds": 5.36,
+  "notes": [
+   "split: part 2 of a long visual"
+  ],
+  "asset": "06d9b81a972183596cb3f1bb.mp4",
+  "line": "central banks' guidance for banks The ethics documents are mostly voluntary"
+ },
+ {
+  "n": 123,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Moving data is the hard part",
+  "start": 640.82,
+  "end": 647.86,
+  "seconds": 7.04,
+  "notes": [
+   "absorbed a 2.4s visual shot"
+  ],
+  "asset": "67e77959cf935fcae8d0d7b2.mp4",
+  "line": "Three: moving data is the hard part Think passport and visa Saudi Arabia also asks why the data is travelling"
+ },
+ {
+  "n": 124,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "closing a legal folder on a desk",
+  "start": 647.86,
+  "end": 651.66,
+  "seconds": 3.8,
+  "notes": [
+   "no stock result; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "28e805dcc2e74ac3b07f8b38.mp4",
+  "line": "And again, this is information, not legal advice"
+ },
+ {
+  "n": 125,
+  "mode": "visual",
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 651.66,
+  "end": 663.3,
+  "seconds": 11.64,
+  "notes": [
+   "voice-first: no face here",
+   "house shot; house backdrop"
+  ],
+  "asset": "a57bd17478b21fdf1f41dd55.mp4",
+  "line": "Next in the series: AI beyond the UAE and Saudi Arabia If this helped, give the video a like, subscribe and tell me in the comments which country's rules you want a full episode on"
+ }
+]

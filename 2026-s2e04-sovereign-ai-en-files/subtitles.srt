@@ -1,0 +1,915 @@
+1
+00:00:00,000 --> 00:00:03,030
+Gulf states say they want their own AI
+
+2
+00:00:03,080 --> 00:00:05,650
+Yet much of the hardware, the cloud and the
+
+3
+00:00:05,700 --> 00:00:07,870
+rules that govern them come from abroad
+
+4
+00:00:07,920 --> 00:00:10,330
+By the end, you'll know what sovereign AI really
+
+5
+00:00:10,380 --> 00:00:12,650
+means, layer by layer
+
+6
+00:00:12,700 --> 00:00:15,030
+Hi everyone, welcome to AI This Week
+
+7
+00:00:15,080 --> 00:00:16,190
+I'm Wissam Kishek
+
+8
+00:00:16,240 --> 00:00:18,430
+I've spent 25 years in enterprise software
+
+9
+00:00:18,480 --> 00:00:21,830
+across the Middle East, Türkiye and Africa
+
+10
+00:00:21,880 --> 00:00:23,730
+First, what the phrase actually means
+
+11
+00:00:23,780 --> 00:00:27,430
+NVIDIA, the chipmaker, defines sovereign AI
+
+12
+00:00:27,480 --> 00:00:30,690
+as "a nation's domestic capability to produce
+
+13
+00:00:30,740 --> 00:00:33,630
+artificial intelligence using its own infrastructure
+
+14
+00:00:33,680 --> 00:00:37,190
+data, workforce, and business networks." NVIDIA
+
+15
+00:00:37,240 --> 00:00:40,110
+says the goal is to protect local languages
+
+16
+00:00:40,160 --> 00:00:43,090
+values, culture and history
+
+17
+00:00:43,140 --> 00:00:45,770
+Jensen Huang, NVIDIA's chief executive, said
+
+18
+00:00:45,820 --> 00:00:49,410
+in a May 2025 statement: "AI, like electricity
+
+19
+00:00:49,460 --> 00:00:52,130
+and internet, is essential infrastructure for
+
+20
+00:00:52,180 --> 00:00:55,630
+every nation." To see what "your own AI" involves
+
+21
+00:00:55,680 --> 00:00:58,730
+picture AI as a stack, six layers high
+
+22
+00:00:58,780 --> 00:01:01,190
+At the bottom are chips, the specialised processors
+
+23
+00:01:01,240 --> 00:01:03,850
+called GPUs that do the heavy maths
+
+24
+00:01:03,900 --> 00:01:06,130
+Above them sit data centres, the buildings
+
+25
+00:01:06,180 --> 00:01:07,670
+full of those chips
+
+26
+00:01:07,720 --> 00:01:09,830
+Then comes the cloud, the service that rents
+
+27
+00:01:09,880 --> 00:01:11,190
+that computing out
+
+28
+00:01:11,240 --> 00:01:14,270
+Then the models, the AI systems themselves
+
+29
+00:01:14,320 --> 00:01:15,950
+Then the data they learn from
+
+30
+00:01:16,000 --> 00:01:18,690
+And finally, the people who build all of it
+
+31
+00:01:18,740 --> 00:01:20,270
+Or think of a restaurant you own
+
+32
+00:01:20,320 --> 00:01:23,170
+The building is yours, and so is the menu
+
+33
+00:01:23,220 --> 00:01:24,590
+in your own language
+
+34
+00:01:24,640 --> 00:01:27,130
+But the ovens come from one supplier, who decides
+
+35
+00:01:27,180 --> 00:01:30,090
+which chefs may use them and can inspect your kitchen
+
+36
+00:01:30,140 --> 00:01:32,950
+So you own the restaurant, but not quite the cooking
+
+37
+00:01:33,000 --> 00:01:35,170
+That is why the think tanks treat sovereignty
+
+38
+00:01:35,220 --> 00:01:38,150
+as a spectrum, not an on-off switch
+
+39
+00:01:38,200 --> 00:01:40,070
+Brookings calls it a range of strategies for
+
+40
+00:01:40,120 --> 00:01:42,790
+making independent decisions about AI, "rather
+
+41
+00:01:42,840 --> 00:01:46,000
+than literal autarky." Autarky means total
+
+42
+00:01:46,050 --> 00:01:46,790
+self-sufficiency
+
+43
+00:01:46,840 --> 00:01:48,830
+The Tony Blair Institute says it "is about
+
+44
+00:01:48,880 --> 00:01:52,970
+strategic agency, not self-sufficiency." And Muhanad Seloom
+
+45
+00:01:53,020 --> 00:01:55,430
+writing for the Middle East Council on Global Affairs
+
+46
+00:01:55,480 --> 00:01:57,190
+offers a clear test
+
+47
+00:01:57,240 --> 00:02:00,330
+Sovereignty, he writes, is "the capacity to
+
+48
+00:02:00,380 --> 00:02:02,810
+make consequential choices without another
+
+49
+00:02:02,860 --> 00:02:05,550
+party's permission." If no country can own
+
+50
+00:02:05,600 --> 00:02:08,310
+every layer, why is everyone chasing it?
+
+51
+00:02:08,360 --> 00:02:11,370
+Brookings lists four motives: national security
+
+52
+00:02:11,420 --> 00:02:13,470
+economic competitiveness, getting your language
+
+53
+00:02:13,520 --> 00:02:17,170
+and culture into AI, and influence over global AI rules
+
+54
+00:02:17,220 --> 00:02:21,910
+Carnegie says these share one underlying worry: dependence
+
+55
+00:02:21,960 --> 00:02:23,330
+The numbers show why
+
+56
+00:02:23,380 --> 00:02:25,750
+The Tony Blair Institute said in early 2026
+
+57
+00:02:25,800 --> 00:02:28,370
+that the US and China control more than ninety
+
+58
+00:02:28,420 --> 00:02:31,950
+per cent of global AI data-centre capacity
+
+59
+00:02:32,000 --> 00:02:34,610
+Carnegie cites a report by CNAS, a Washington
+
+60
+00:02:34,660 --> 00:02:36,210
+security think tank
+
+61
+00:02:36,260 --> 00:02:38,785
+It says NVIDIA alone supplied the chips for
+
+62
+00:02:38,835 --> 00:02:41,210
+fifty-two per cent of tracked AI infrastructure
+
+63
+00:02:41,260 --> 00:02:42,930
+projects worldwide
+
+64
+00:02:42,980 --> 00:02:43,750
+Language matters too
+
+65
+00:02:43,800 --> 00:02:47,030
+NVIDIA argues that local models trained on
+
+66
+00:02:47,080 --> 00:02:49,470
+local data can reflect regional dialects and
+
+67
+00:02:49,520 --> 00:02:50,730
+cultural context
+
+68
+00:02:50,780 --> 00:02:53,790
+In the Gulf, that would mean Arabic and its dialects
+
+69
+00:02:53,840 --> 00:02:56,110
+The Gulf also has a natural edge
+
+70
+00:02:56,160 --> 00:02:58,610
+The Tony Blair Institute names the UAE and
+
+71
+00:02:58,660 --> 00:03:00,790
+Saudi Arabia among countries with structural
+
+72
+00:03:00,840 --> 00:03:02,730
+energy advantages for AI
+
+73
+00:03:02,780 --> 00:03:05,470
+AI runs on electricity, and lots of it
+
+74
+00:03:05,520 --> 00:03:08,530
+Now, how three Gulf states are actually doing it
+
+75
+00:03:08,580 --> 00:03:09,830
+The UAE started early
+
+76
+00:03:09,880 --> 00:03:14,250
+In 2017, WAM, the state news agency, reports
+
+77
+00:03:14,300 --> 00:03:16,850
+it appointed the world's first federal Minister
+
+78
+00:03:16,900 --> 00:03:20,250
+of Artificial Intelligence, His Excellency Omar Sultan Al Olama
+
+79
+00:03:20,300 --> 00:03:24,190
+It founded the university MBZUAI in 2019
+
+80
+00:03:24,240 --> 00:03:26,290
+Its national strategy aims to make it a leading
+
+81
+00:03:26,340 --> 00:03:28,430
+AI nation by 2031
+
+82
+00:03:28,480 --> 00:03:31,422
+In April 2024, Microsoft invested one and a
+
+83
+00:03:31,472 --> 00:03:35,730
+half billion dollars in G42, Abu Dhabi's AI champion
+
+84
+00:03:35,780 --> 00:03:38,930
+G42 agreed to run its AI on Microsoft's Azure cloud
+
+85
+00:03:38,980 --> 00:03:41,070
+The deal sits under an agreement developed
+
+86
+00:03:41,120 --> 00:03:43,790
+with both the UAE and US governments
+
+87
+00:03:43,840 --> 00:03:48,130
+In May 2025, a five-gigawatt UAE-US AI Campus
+
+88
+00:03:48,180 --> 00:03:49,970
+was unveiled in Abu Dhabi
+
+89
+00:03:50,020 --> 00:03:52,090
+A gigawatt is a unit of electrical power
+
+90
+00:03:52,140 --> 00:03:55,790
+Here, it signals how much computing a site can run
+
+91
+00:03:55,840 --> 00:03:57,830
+WAM reports its computing power is reserved
+
+92
+00:03:57,880 --> 00:04:01,210
+for US hyperscalers, the giant cloud providers
+
+93
+00:04:01,260 --> 00:04:03,210
+and other approved providers
+
+94
+00:04:03,260 --> 00:04:06,230
+Inside it sits Stargate UAE, a one-gigawatt
+
+95
+00:04:06,280 --> 00:04:10,690
+cluster built by G42 and operated by OpenAI and Oracle
+
+96
+00:04:10,740 --> 00:04:14,330
+In 2025, G42 said it expected the first 200
+
+97
+00:04:14,380 --> 00:04:17,050
+megawatts to go live in 2026
+
+98
+00:04:17,100 --> 00:04:20,070
+The sources we checked do not confirm it is operating
+
+99
+00:04:20,120 --> 00:04:22,910
+The UAE has also released open-weight Arabic-capable
+
+100
+00:04:22,960 --> 00:04:26,300
+models: Falcon, Jais and K2 Think
+
+101
+00:04:26,350 --> 00:04:29,450
+Open-weight means anyone can download and run them
+
+102
+00:04:29,500 --> 00:04:31,150
+Saudi Arabia took a different route
+
+103
+00:04:31,200 --> 00:04:34,570
+In May 2025, Saudi Arabia launched HUMAIN under
+
+104
+00:04:34,620 --> 00:04:35,750
+the Public Investment Fund
+
+105
+00:04:35,800 --> 00:04:39,010
+The fund says HUMAIN builds "the entire AI
+
+106
+00:04:39,060 --> 00:04:41,830
+stack," and supports Vision 2030 "by reducing
+
+107
+00:04:41,880 --> 00:04:44,610
+reliance on oil." NVIDIA and HUMAIN announced
+
+108
+00:04:44,660 --> 00:04:48,290
+plans for up to 500 megawatts of "AI factories,"
+
+109
+00:04:48,340 --> 00:04:50,490
+meaning large AI data centres
+
+110
+00:04:50,540 --> 00:04:53,270
+The first phase is a supercomputer with 18,000
+
+111
+00:04:53,320 --> 00:04:55,510
+of NVIDIA's GB300 chips
+
+112
+00:04:55,560 --> 00:04:58,510
+HUMAIN's Arabic model, ALLaM, was co-developed
+
+113
+00:04:58,560 --> 00:05:01,010
+with Saudi Arabia's data and AI authority
+
+114
+00:05:01,060 --> 00:05:04,310
+Qatar's national AI company, Qai, launched
+
+115
+00:05:04,360 --> 00:05:08,390
+in December 2025, under the Qatar Investment Authority
+
+116
+00:05:08,440 --> 00:05:10,390
+That same month came a twenty-billion-dollar
+
+117
+00:05:10,440 --> 00:05:12,850
+AI infrastructure joint venture
+
+118
+00:05:12,900 --> 00:05:15,130
+The partners are Brookfield, a global investment
+
+119
+00:05:15,180 --> 00:05:17,130
+firm, and Qai
+
+120
+00:05:17,180 --> 00:05:21,350
+Qatar's own Arabic model, Fanar, launched in December 2024
+
+121
+00:05:21,400 --> 00:05:23,870
+Next, the rulebook that decides who gets the
+
+122
+00:05:23,920 --> 00:05:26,830
+chips, and a deadline that runs to April 2027
+
+123
+00:05:26,880 --> 00:05:29,670
+Export controls are rules on which countries
+
+124
+00:05:29,720 --> 00:05:31,770
+may buy sensitive technology
+
+125
+00:05:31,820 --> 00:05:34,950
+In January 2025, the Biden administration issued
+
+126
+00:05:35,000 --> 00:05:36,830
+the AI Diffusion Rule
+
+127
+00:05:36,880 --> 00:05:39,130
+It sorted countries into three tiers
+
+128
+00:05:39,180 --> 00:05:40,470
+Countries in the middle tier would have faced
+
+129
+00:05:40,520 --> 00:05:43,050
+chip limits, many for the first time
+
+130
+00:05:43,100 --> 00:05:44,610
+It was never enforced
+
+131
+00:05:44,660 --> 00:05:47,950
+In May 2025, the Commerce Department told officials
+
+132
+00:05:48,000 --> 00:05:49,550
+not to enforce it
+
+133
+00:05:49,600 --> 00:05:51,610
+Instead came country-by-country deals
+
+134
+00:05:51,660 --> 00:05:55,850
+In November 2025, the data-centre trade publication
+
+135
+00:05:55,900 --> 00:05:58,690
+DCD carried a Wall Street Journal report
+
+136
+00:05:58,740 --> 00:06:02,130
+It said the US approved up to 35,000 GB300
+
+137
+00:06:02,180 --> 00:06:05,290
+systems each for HUMAIN and G42
+
+138
+00:06:05,340 --> 00:06:07,390
+Commerce said approvals were conditioned on
+
+139
+00:06:07,440 --> 00:06:10,250
+"rigorous security and reporting requirements."
+
+140
+00:06:10,300 --> 00:06:11,990
+It did not say what those were
+
+141
+00:06:12,040 --> 00:06:15,230
+In July 2026, under a US Commerce Department
+
+142
+00:06:15,280 --> 00:06:18,430
+rule, the UAE's export status was upgraded
+
+143
+00:06:18,480 --> 00:06:22,470
+The rule cited the UAE's role as a Major Defense Partner
+
+144
+00:06:22,520 --> 00:06:25,430
+a formal US status for close military partners
+
+145
+00:06:25,480 --> 00:06:28,070
+UAE government agencies and approved companies
+
+146
+00:06:28,120 --> 00:06:30,950
+can receive advanced chips without a licence
+
+147
+00:06:31,000 --> 00:06:33,370
+The approved companies include eight US firms
+
+148
+00:06:33,420 --> 00:06:36,510
+among them Microsoft and OpenAI
+
+149
+00:06:36,560 --> 00:06:41,070
+G42 and its subsidiary Core42 got 270 days
+
+150
+00:06:41,120 --> 00:06:44,510
+After that, they must "become US companies" or reapply
+
+151
+00:06:44,560 --> 00:06:48,910
+Then, in November 2026, a new US rule formally
+
+152
+00:06:48,960 --> 00:06:51,050
+rescinded the Diffusion Rule
+
+153
+00:06:51,100 --> 00:06:53,950
+Instead of tiers, it controls specific destinations
+
+154
+00:06:54,000 --> 00:06:56,690
+and data centres selling large amounts of compute
+
+155
+00:06:56,740 --> 00:06:58,770
+to China-headquartered firms
+
+156
+00:06:58,820 --> 00:07:02,010
+According to the consultancy EY, the UAE still
+
+157
+00:07:02,060 --> 00:07:04,990
+needs a licence, but approval is presumed
+
+158
+00:07:05,040 --> 00:07:07,710
+And its approved companies keep their exemption
+
+159
+00:07:07,760 --> 00:07:09,850
+The Tony Blair Institute sums up the bargain
+
+160
+00:07:09,900 --> 00:07:13,110
+The UAE gets "secure access to US frontier
+
+161
+00:07:13,160 --> 00:07:15,830
+compute by accepting export controls and limits
+
+162
+00:07:15,880 --> 00:07:18,370
+on Chinese collaboration." Frontier compute
+
+163
+00:07:18,420 --> 00:07:21,970
+means the most advanced AI chips and data centres
+
+164
+00:07:22,020 --> 00:07:24,730
+Finally, the hard question: which layers can
+
+165
+00:07:24,780 --> 00:07:26,450
+a country really own?
+
+166
+00:07:26,500 --> 00:07:29,190
+Brookings warns that sovereign AI can become
+
+167
+00:07:29,240 --> 00:07:32,990
+"a vehicle for protectionism," fragmented standards
+
+168
+00:07:33,040 --> 00:07:35,890
+and "stranded public investment." And analysts
+
+169
+00:07:35,940 --> 00:07:38,290
+at the IISS and Carnegie note that the new
+
+170
+00:07:38,340 --> 00:07:40,540
+partnerships also create new dependencies
+
+171
+00:07:40,590 --> 00:07:43,590
+Seloom puts it in two short lines
+
+172
+00:07:43,640 --> 00:07:45,310
+"The chips are American
+
+173
+00:07:45,360 --> 00:07:47,770
+The cloud that runs them is, in most of these
+
+174
+00:07:47,820 --> 00:07:50,990
+deals, operated by American firms." The real
+
+175
+00:07:51,040 --> 00:07:54,390
+question, he says, is "who holds the off-switch."
+
+176
+00:07:54,440 --> 00:07:55,990
+Then there is physical risk
+
+177
+00:07:56,040 --> 00:07:59,970
+In March 2026, AWS said two of its UAE facilities
+
+178
+00:08:00,020 --> 00:08:02,890
+were "directly struck" by drones, and that
+
+179
+00:08:02,940 --> 00:08:05,930
+a strike near a Bahrain facility caused physical impacts
+
+180
+00:08:05,980 --> 00:08:07,390
+And people
+
+181
+00:08:07,440 --> 00:08:10,150
+The Atlantic Council and Seloom both name talent
+
+182
+00:08:10,200 --> 00:08:11,120
+as a constraint
+
+183
+00:08:11,170 --> 00:08:13,410
+Seloom calls the shortage of engineers the
+
+184
+00:08:13,460 --> 00:08:15,110
+region's real limit
+
+185
+00:08:15,160 --> 00:08:17,290
+So what does a working plan look like?
+
+186
+00:08:17,340 --> 00:08:20,330
+The Tony Blair Institute offers a simple tool
+
+187
+00:08:20,380 --> 00:08:22,730
+control, steer, depend
+
+188
+00:08:22,780 --> 00:08:25,850
+Control critical systems, such as sensitive data
+
+189
+00:08:25,900 --> 00:08:28,810
+Steer through regulation, procurement and standards
+
+190
+00:08:28,860 --> 00:08:31,690
+And depend on others where there is no choice
+
+191
+00:08:31,740 --> 00:08:34,690
+but in negotiated, diversified ways
+
+192
+00:08:34,740 --> 00:08:36,710
+This next part is my personal view
+
+193
+00:08:36,760 --> 00:08:39,470
+And nothing in this episode is investment advice
+
+194
+00:08:39,520 --> 00:08:41,390
+From my years selling software across this
+
+195
+00:08:41,440 --> 00:08:44,290
+region, I don't think "rented" is an insult
+
+196
+00:08:44,340 --> 00:08:46,430
+Every enterprise I've worked with rents most
+
+197
+00:08:46,480 --> 00:08:47,450
+of its stack
+
+198
+00:08:47,500 --> 00:08:49,690
+Nobody builds their own database engine
+
+199
+00:08:49,740 --> 00:08:52,530
+The serious question is the one every CIO asks
+
+200
+00:08:52,580 --> 00:08:55,430
+a vendor: what happens if this relationship changes?
+
+201
+00:08:55,480 --> 00:08:58,870
+For chips, most countries everywhere rely on
+
+202
+00:08:58,920 --> 00:09:00,110
+a few suppliers
+
+203
+00:09:00,160 --> 00:09:02,050
+But Seloom himself points to the layers that
+
+204
+00:09:02,100 --> 00:09:06,390
+can be owned: data, open-weight Arabic models, and people
+
+205
+00:09:06,440 --> 00:09:08,870
+That is where I'd look for real sovereignty
+
+206
+00:09:08,920 --> 00:09:10,810
+And it makes me proud that Arabic models are
+
+207
+00:09:10,860 --> 00:09:13,710
+already being built here, by teams in this region
+
+208
+00:09:13,760 --> 00:09:15,010
+The building is impressive
+
+209
+00:09:15,060 --> 00:09:17,890
+The team that knows how to cook is what lasts
+
+210
+00:09:17,940 --> 00:09:19,470
+Three things to remember
+
+211
+00:09:19,520 --> 00:09:22,750
+First, sovereign AI is a spectrum, not total
+
+212
+00:09:22,800 --> 00:09:23,350
+self-sufficiency
+
+213
+00:09:23,400 --> 00:09:26,070
+As Brookings put it, it's about independent
+
+214
+00:09:26,120 --> 00:09:28,490
+decisions, not autarky
+
+215
+00:09:28,540 --> 00:09:31,750
+Second, the UAE, Saudi Arabia and Qatar each
+
+216
+00:09:31,800 --> 00:09:34,650
+have a national AI company, big compute plans
+
+217
+00:09:34,700 --> 00:09:36,330
+and Arabic models
+
+218
+00:09:36,380 --> 00:09:37,730
+Their routes differ
+
+219
+00:09:37,780 --> 00:09:40,490
+Third, advanced chips come with conditions
+
+220
+00:09:40,540 --> 00:09:43,810
+and for G42 and Core42, a clock that runs to
+
+221
+00:09:43,860 --> 00:09:45,910
+6 April 2027
+
+222
+00:09:45,960 --> 00:09:48,070
+That is why the useful test is which layers
+
+223
+00:09:48,120 --> 00:09:49,710
+you control, and which you rent
+
+224
+00:09:49,760 --> 00:09:53,950
+Next in the series: the Gulf's AI data centre boom
+
+225
+00:09:54,000 --> 00:09:56,650
+What does a five-gigawatt campus actually mean
+
+226
+00:09:56,700 --> 00:09:58,990
+and what does it take to power it?
+
+227
+00:09:59,040 --> 00:10:01,350
+If this helped, give the video a like, then
+
+228
+00:10:01,400 --> 00:10:03,590
+subscribe, and tell me in the comments which
+
+229
+00:10:03,640 --> 00:10:04,990
+layer you'd build at home first

@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 5.22,
+  "seconds": 5.22,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "f17627b7d79693299409284c.mp4",
+  "line": "Microsoft co-engineered a platform to keep sovereign AI rules intact"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 5.22,
+  "end": 9.0,
+  "seconds": 3.78,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Can regulated firms use frontier models without moving data?"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Core42 headquarters",
+  "start": 9.0,
+  "end": 13.7,
+  "seconds": 4.7,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "eafdfc10c7b351823c44854c.mp4",
+  "line": "Abu Dhabi's Core42, part of G42, calls it Compass One"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 13.7,
+  "end": 19.2,
+  "seconds": 5.5,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "It routes each AI request by policy, sovereignty cost and latency"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 19.2,
+  "end": 22.96,
+  "seconds": 3.76,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Requests outside sovereign rules are refused with a reason"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "open model library, glowing data cubes",
+  "start": 22.96,
+  "end": 26.93,
+  "seconds": 3.97,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Its UAE catalogue includes Jais, K2 and Falcon"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "A preview, no launch date",
+  "start": 26.93,
+  "end": 30.6,
+  "seconds": 3.67,
+  "notes": [],
+  "asset": "09abed31adfc88cef8531a9c.mp4",
+  "line": "Core42 gives no pricing or launch date yet"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 30.6,
+  "end": 34.73,
+  "seconds": 4.13,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "In the Gulf, will policy routing be proven live or stay a preview?"
+ }
+]

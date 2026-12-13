@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:03,410
+Apple, Google, Microsoft and OpenAI issued
+
+2
+00:00:03,460 --> 00:00:04,670
+a joint warning
+
+3
+00:00:04,720 --> 00:00:07,750
+It follows a warning from the US National Security Agency
+
+4
+00:00:07,800 --> 00:00:10,070
+They say AI-driven threats can overcome existing
+
+5
+00:00:10,120 --> 00:00:11,590
+security measures
+
+6
+00:00:11,640 --> 00:00:14,930
+Amazon, Anthropic and Oracle also urge organisations
+
+7
+00:00:14,980 --> 00:00:16,610
+to update fast
+
+8
+00:00:16,660 --> 00:00:18,750
+Neither the NSA nor the companies specified
+
+9
+00:00:18,800 --> 00:00:20,010
+their findings
+
+10
+00:00:20,060 --> 00:00:22,650
+The NSA points to post-quantum cryptography
+
+11
+00:00:22,700 --> 00:00:25,270
+built to withstand quantum computer attacks
+
+12
+00:00:25,320 --> 00:00:27,270
+Britain's cyber centre targets completion of
+
+13
+00:00:27,320 --> 00:00:28,710
+that migration by 2035
+
+14
+00:00:28,760 --> 00:00:31,630
+Will Gulf organisations speed up their switch
+
+15
+00:00:31,680 --> 00:00:32,850
+to post-quantum encryption?

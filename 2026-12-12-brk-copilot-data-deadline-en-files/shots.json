@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 5.84,
+  "seconds": 5.84,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "f17627b7d79693299409284c.mp4",
+  "line": "Microsoft: inactive Copilot users must sign in by December 31"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Copilot Deadline: December 31",
+  "start": 5.84,
+  "end": 10.46,
+  "seconds": 4.62,
+  "notes": [],
+  "asset": "0375598068466f93e6e478b9.mp4",
+  "line": "Miss it, and old chats and data may not migrate Bangkok Post reports"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "layered technology stack animation, chips and data centers",
+  "start": 10.46,
+  "end": 15.9,
+  "seconds": 5.44,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Microsoft is merging consumer Copilot with Microsoft 365 Copilot"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 15.9,
+  "end": 21.24,
+  "seconds": 5.34,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Chats, image generation, Word, Excel and Outlook move into one app"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "smartphone with a shield of light, secure checkout",
+  "start": 21.24,
+  "end": 25.4,
+  "seconds": 4.16,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "It mainly hits personal accounts, including ones linked to Google or Apple"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 25.4,
+  "end": 31.32,
+  "seconds": 5.92,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Copilot Studio customers face a December 23 deadline too, Computerworld reports"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 31.32,
+  "end": 34.91,
+  "seconds": 3.59,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Would your business put all its AI work in one Copilot app?"
+ }
+]

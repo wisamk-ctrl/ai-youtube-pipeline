@@ -1,0 +1,21 @@
+[
+  {
+    "source": "Business News Nigeria",
+    "source_type": "rss",
+    "title": "2026 year in review: The 10 biggest internet outages that brought the world to a standstill",
+    "summary": "The global digital economy experienced some of its most disruptive service interruptions in 2026, as outages affecting Microsoft, YouTube, Meta, X and other major technology platforms temporarily disrupted access to workplace tools, social media, streaming services, banking applications and online gaming. An analysis by Ookla, the parent company of Downdetector, identified Microsoft’s November outage as the biggest global digital service disruption of the year, generating approximately 3.95 million user reports in a single day. The findings, covering January 1 to November 15, 2026, showed that three outages involving Microsoft, YouTube and Meta each attracted more than one million reports in a single day, highlighting the growing scale of disruptions affecting widely used digital platforms. According to the report, major outages are not necessarily becoming more frequent, but their scale is increasing. Ookla noted that the largest internet infrastructure outages in 2025 generated approximately 10 times as many reports as the biggest disruptions recorded in 2022. Read also: Third-party tech vendors emerge as weakest link in West Africa’s digital banking security Microsoft: 3.95m reports as global services grind to a halt Microsoft’s November disruption topped the global ranking after users experienced difficulties accessing Outlook, Microsoft 365, Microsoft Store, Teams and Copilot. The incident generated 3.95 million reports on its busiest day, while combined reports across five affected Microsoft services exceeded seven million over the two days covered by the company’s previous analysis. The disruption lasted approximately 20 hours, more than twice as long as any other outage in the global top 10. Its effects extended beyond individual users, reaching hospitals, government agencies and immigration services. Some hospitals in the United Kingdom rescheduled medical procedures, Japan’s government information technology agency experienced email problems, while Immigration New Zealand temporarily suspended visa processing. YouTube: 2.77m reports after recommendations system failure YouTube recorded the second-largest outage of the year, with approximately 2.77 million reports in February after problems with its recommendations system prevented videos from appearing on users’ homepages and applications. Although the disruption lasted less than two hours, its scale reflected the platform’s enormous global audience, with more than 2.5 billion monthly users. The…",
+    "url": "https://businessday.ng/technology/article/2026-year-in-review-the-10-biggest-internet-outages-that-brought-the-world-to-a-standstill/?amp",
+    "published": "2026-12-09T10:46:14+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "29b8e0715e"
+  }
+]

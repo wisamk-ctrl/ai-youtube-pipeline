@@ -1,0 +1,85 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "G42 headquarters",
+  "start": 0.0,
+  "end": 6.52,
+  "seconds": 6.52,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "7f25ccd6de9c4d62737c0cbe.mp4",
+  "line": "شركة جي فورتي تو (G42) حقّقت إنجاز كبير بمشروع المجمّع الإماراتي الأمريكي للذكاء الاصطناعي"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Khazna Data Centers headquarters",
+  "start": 6.52,
+  "end": 12.08,
+  "seconds": 5.56,
+  "notes": [
+   "no checked photo; our own library clip «data center server racks, blue light, animation»",
+   "reused from the last render"
+  ],
+  "asset": "eb3c60bc440ed7573660d6de.mp4",
+  "line": "وشركة خزنة داتا سنترز (Khazna Data Centers) خلّصت أول ميتين ميغاواط من قدرة الحوسبة هناك"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 12.08,
+  "end": 15.36,
+  "seconds": 3.28,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "وهلّأ في مبنيين من مباني الداتا سنتر، دخلوا"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction blueprint, digital animation",
+  "start": 15.36,
+  "end": 24.08,
+  "seconds": 8.72,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "مرحلة التجهيز قبل التشغيل وموقع تريد أرابيا (TradeArabia) بيوصف هالخطوة بإنها إنجاز كبير بأعمال الإنشاء لجي فورتي تو"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "200 ميغاواط | أول قدرة حوسبة في المجمّع",
+  "start": 24.08,
+  "end": 31.32,
+  "seconds": 7.24,
+  "notes": [],
+  "asset": "d38961314331c503a9604d5d.mp4",
+  "line": "يعني ميتين ميغاواط من قدرة الحوسبة المخصّصة للذكاء الاصطناعي صارت جاهزة، وقرّبت تشتغل"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 31.32,
+  "end": 38.2,
+  "seconds": 6.88,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "طيب، بعد هالخبر، شو رأيكم: الخليج رح يصير من أهم مراكز قدرة الحوسبة للذكاء الاصطناعي؟"
+ }
+]

@@ -1,0 +1,115 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Oracle headquarters",
+  "start": 0.0,
+  "end": 7.56,
+  "seconds": 7.56,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "925f77e9c872f177aea76ab3.mp4",
+  "line": "سهم شركة أوراكل (Oracle) هلّأ أقل بواحد وستين فاصلة تلاتة بالمية من أعلى سعر وصله بآخر تنين وخمسين أسبوع"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "75.66 مليار دولار | إنفاق أوراكل الرأسمالي خلال 12 شهراً",
+  "start": 7.56,
+  "end": 15.04,
+  "seconds": 7.48,
+  "notes": [],
+  "asset": "135254e12ab4880657d38bd1.mp4",
+  "line": "خلال اتناشر شهر، أوراكل صرفت خمسة وسبعين مليار وستمية وستين مليون دولار على مشاريع رأسمالية"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center construction blueprint, digital animation",
+  "start": 15.04,
+  "end": 21.8,
+  "seconds": 6.76,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "وهاد أكتر من الإيرادات اللي جمعتها، واللي كانت واحد وسبعين مليار وسبعمية وتمانين مليون دولار"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 21.8,
+  "end": 26.74,
+  "seconds": 4.94,
+  "notes": [
+   "split: long visual",
+   "no checked photo; house backdrop"
+  ],
+  "asset": "69307d023808c73f420d953e.mp4",
+  "line": "وحسب التقارير، تقريباً نُص العقود اللي لسّا ما تنفّذت عندها، واللي قيمتها ستمية وأربعة"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 26.74,
+  "end": 31.68,
+  "seconds": 4.94,
+  "notes": [
+   "split: part 2 of a long visual",
+   "no checked photo; house backdrop",
+   "reused from the last render"
+  ],
+  "asset": "69307d023808c73f420d953e.mp4",
+  "line": "وستين مليار دولار، معتمد على شركة أوبن إيه آي (OpenAI)"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 31.68,
+  "end": 39.22,
+  "seconds": 7.54,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "وموقع ياهو فاينانس (Yahoo Finance) بيقول إنّه أوراكل بتموّل توسّعها بالذكاء الاصطناعي بالديون وبإصدار أسهم جديدة"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 39.22,
+  "end": 45.6,
+  "seconds": 6.38,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "وأوراكل رح تعلن نتايجها الفصلية بعد إغلاق السوق يوم الاتنين أربعتاش كانون الأول"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 45.6,
+  "end": 53.6,
+  "seconds": 8.0,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، هل المفروض الداتا سنترات بالخليج تعتمد على مستأجر واحد كبير من شركات الذكاء الاصطناعي؟"
+ }
+]

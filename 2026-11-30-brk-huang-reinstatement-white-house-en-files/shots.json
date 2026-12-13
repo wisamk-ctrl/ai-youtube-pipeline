@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Jensen Huang | Jensen Huang, CEO of NVIDIA",
+  "start": 0.0,
+  "end": 3.98,
+  "seconds": 3.98,
+  "notes": [
+   "photo: File:Jensen huang stanford 2026-04-30 011.jpg (CC BY 4.0)"
+  ],
+  "asset": "shot_000_photo.mp4",
+  "line": "The White House defends Jensen Huang's return as NVIDIA CEO"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "NVIDIA headquarters",
+  "start": 3.98,
+  "end": 7.1,
+  "seconds": 3.12,
+  "notes": [
+   "no checked photo; tech animation instead"
+  ],
+  "asset": "shot_001_photo.mp4",
+  "line": "NVIDIA's board voted unanimously last week to reinstate him"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "empty boardroom table, dark blue light",
+  "start": 7.1,
+  "end": 13.32,
+  "seconds": 6.22,
+  "notes": [
+   "absorbed a 2.5s visual shot",
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "He had resigned after affairs that raised national security concerns President Donald Trump personally intervened to bring him back"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Kevin Hassett | Kevin Hassett, National Economic Council Director",
+  "start": 13.32,
+  "end": 19.88,
+  "seconds": 6.56,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "photo: File:Kevin Hassett official photo.jpg (Public domain)"
+  ],
+  "asset": "shot_003_photo.mp4",
+  "line": "Adviser Kevin Hassett says the board had all the correct information Lawmakers from both parties have criticised the move"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Huang Faces Senate Hearing",
+  "start": 19.88,
+  "end": 23.2,
+  "seconds": 3.32,
+  "notes": [],
+  "asset": "shot_004_title.mp4",
+  "line": "Huang testifies publicly to the Senate Banking Committee on Thursday"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "GPU server racks close-up, violet and gold",
+  "start": 23.2,
+  "end": 26.47,
+  "seconds": 3.27,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "Does Huang's return change how Gulf firms view NVIDIA?"
+ }
+]

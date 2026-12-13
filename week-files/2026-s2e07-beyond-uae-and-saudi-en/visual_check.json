@@ -1,0 +1,270 @@
+{
+ "ran": true,
+ "why": "",
+ "shots": 132,
+ "flags": [
+  {
+   "n": 2,
+   "problem": "off_topic",
+   "why": "The frame shows an abstract neon kaleidoscope-like light tunnel with no server racks, data centre or anything linked to Türkiye's AI capacity, so viewers would see it as unrelated to the line.",
+   "severity": "minor",
+   "confidence": 0.4,
+   "seen": "Abstract neon pink and blue light tunnel with a lower-third card reading \"Wissam's AI digital twin — with his consent\".",
+   "checked_twice": true
+  },
+  {
+   "n": 6,
+   "problem": "invented_chart",
+   "why": "This stock illustration clearly shows invented charts: large line graphs drawn across the background and a monitor with a line-and-bar chart, none of which are the show's own cards.",
+   "severity": "major",
+   "confidence": 0.5,
+   "seen": "Flat illustration of factory workers, a crane and a chart with line graphs on a monitor.",
+   "checked_twice": true
+  },
+  {
+   "n": 7,
+   "problem": "not_the_subject",
+   "why": "The line names Qatar and the editor asked for a Doha skyline, but the frame shows only the show's abstract violet network background with no place at all, so viewers see a filler graphic where the country should be.",
+   "severity": "major",
+   "confidence": 0.6,
+   "seen": "Violet background with a gold-and-white network of dots and lines and an \"AI This Week.\" logo in the corner.",
+   "checked_twice": true
+  },
+  {
+   "n": 8,
+   "problem": "off_topic",
+   "why": "A glowing DNA helix is genetics imagery with no link to an AI strategy or a computing research institute, so viewers would see it as mismatched with the line.",
+   "severity": "major",
+   "confidence": 0.55,
+   "seen": "Glowing DNA double helix on blue background.",
+   "checked_twice": true
+  },
+  {
+   "n": 9,
+   "problem": "off_topic",
+   "why": "A glowing DNA double helix is genetics imagery with no link to a computing research institute writing a national AI strategy, and it is clearly not the researchers at computers the editor asked for.",
+   "severity": "major",
+   "confidence": 0.8,
+   "seen": "Glowing cyan DNA double helix on a dark background.",
+   "checked_twice": true
+  },
+  {
+   "n": 13,
+   "problem": "off_topic",
+   "why": "The frame is only an abstract wave of glowing blue particles, kaleidoscope-like filler with no people, workspace, money or anything tied to a fund for regional entrepreneurs, so it has nothing to do with the line.",
+   "severity": "minor",
+   "confidence": 0.6,
+   "seen": "Abstract blue glowing particle waves on a dark background.",
+   "checked_twice": true
+  },
+  {
+   "n": 17,
+   "problem": "off_topic",
+   "why": "The frame shows a close-up of a camera lens, which has nothing to do with Brookfield's AI infrastructure investment in the Middle East and is not the requested office-tower footage, so a viewer would notice the mismatch.",
+   "severity": "major",
+   "confidence": 0.8,
+   "seen": "Close-up of a dark camera lens with a title card about Brookfield and Qai overlaid.",
+   "checked_twice": true
+  },
+  {
+   "n": 20,
+   "problem": "off_topic",
+   "why": "The frame shows only blurred light streaks with no characters, text, technology or anything tied to Fanar, Qatar or Arabic AI, so like a kaleidoscope it has nothing to do with the line.",
+   "severity": "minor",
+   "confidence": 0.5,
+   "seen": "Blurred colourful light streaks on a dark background, no characters or text visible.",
+   "checked_twice": true
+  },
+  {
+   "n": 21,
+   "problem": "off_topic",
+   "why": "The frame shows a generic cartoon refresh/recycle arrow icon, which has nothing to do with AI language models like Jais and Falcon and is not the circuit board that was asked for, so a viewer would see it as unrelated clip art.",
+   "severity": "major",
+   "confidence": 0.85,
+   "seen": "Blue recycling-style circular arrows inside a yellow ring on a blue gradient.",
+   "checked_twice": true
+  },
+  {
+   "n": 26,
+   "problem": "invented_chart",
+   "why": "The stock clip plainly shows an invented holographic dashboard, with a yellow bar chart labelled 'CHART 05' and numeric readouts such as '4599918' and coordinates, which are not the show's own cards.",
+   "severity": "minor",
+   "confidence": 0.6,
+   "seen": "Person typing on a laptop with a glowing holographic overlay of a body figure, keypad, DNA icon and a bar chart labelled 'CHART 05'.",
+   "checked_twice": true
+  },
+  {
+   "n": 33,
+   "problem": "off_topic",
+   "why": "The frame is an abstract dark render of a circular machine with blue-tipped robotic arms, which has nothing to do with building a family house and shows no construction site or crane.",
+   "severity": "major",
+   "confidence": 0.85,
+   "seen": "Dark 3D render of a circular mechanical tunnel with blue-tipped robotic arms.",
+   "checked_twice": true
+  },
+  {
+   "n": 38,
+   "problem": "off_topic",
+   "why": "The frame shows random glowing neon letters on black, which has nothing to do with Microsoft's Azure data centre region and is clearly off-topic for the line.",
+   "severity": "major",
+   "confidence": 0.85,
+   "seen": "Black screen with scattered neon letters (A, D, E, G, J, P, T, U, Z) floating.",
+   "checked_twice": true
+  },
+  {
+   "n": 46,
+   "problem": "off_topic",
+   "why": "The frame is a cybersecurity graphic of a fingerprint and an administrator username/password login box, which has nothing to do with a line about a draft AI strategy and the lack of AI-specific law, so it reads as an unrelated hacking/security picture rather than policy or regulation.",
+   "severity": "major",
+   "confidence": 0.6,
+   "seen": "Blue cyber graphic with a fingerprint, binary digits and a username/password login box.",
+   "checked_twice": true
+  },
+  {
+   "n": 55,
+   "problem": "off_topic",
+   "why": "The frame shows a gold star on a flat blue background, which has nothing to do with an AI studio or an open-data portal, so a viewer would notice the picture is off-topic.",
+   "severity": "major",
+   "confidence": 0.9,
+   "seen": "A spinning gold star on a flat bright blue green-screen-style background.",
+   "checked_twice": true
+  },
+  {
+   "n": 64,
+   "problem": "off_topic",
+   "why": "The frame shows only a white silhouette of a woman jogging on a black background, which has no connection to Capgemini, AI or a Cairo centre of excellence, and is not the requested classroom shot.",
+   "severity": "major",
+   "confidence": 0.85,
+   "seen": "White silhouette of a running woman on a black background.",
+   "checked_twice": true
+  },
+  {
+   "n": 71,
+   "problem": "off_topic",
+   "why": "The frame shows only an abstract blue-and-red knotted ring on black, with no phone, chat or ministry, so it has nothing to do with a line about launching the Karnak Chat pilot.",
+   "severity": "minor",
+   "confidence": 0.6,
+   "seen": "Abstract blue and red knotted ring on black background, no phone or chatbot.",
+   "checked_twice": true
+  },
+  {
+   "n": 72,
+   "problem": "off_topic",
+   "why": "The frame shows only abstract purple light streaks on black, with no code, monitor or anything else tied to open-source models, so a viewer would see a decorative picture unrelated to the line.",
+   "severity": "minor",
+   "confidence": 0.6,
+   "seen": "Abstract purple light streaks on black, resembling a speeding shape.",
+   "checked_twice": true
+  },
+  {
+   "n": 79,
+   "problem": "other",
+   "why": "The shot was meant to be a photo of Minister Sami Smeirat, but the frame shows only the show's generic violet network-dot filler with no person, so the requested picture is visibly missing.",
+   "severity": "minor",
+   "confidence": 0.45,
+   "seen": "Same violet network-dot background, no person shown.",
+   "checked_twice": true
+  },
+  {
+   "n": 84,
+   "problem": "off_topic",
+   "why": "The frame shows a glowing spotlight scattering colourful musical notes, which has nothing to do with a line about betting on people and finished projects rather than data centres.",
+   "severity": "major",
+   "confidence": 0.9,
+   "seen": "Animated glowing spotlight with colourful musical notes on a blue-purple background.",
+   "checked_twice": true
+  },
+  {
+   "n": 85,
+   "problem": "off_topic",
+   "why": "An animated vinyl turntable with music notes has nothing to do with Jordan's public project counts or Türkiye's industrial-scale plan, so viewers would see it as an unrelated picture.",
+   "severity": "major",
+   "confidence": 0.92,
+   "seen": "Animated vinyl record turntable with music notes on teal background.",
+   "checked_twice": true
+  },
+  {
+   "n": 89,
+   "problem": "off_topic",
+   "why": "The frame shows a stormy illustrated scene of silhouetted palm trees and an animal in the rain, which has nothing to do with data centres, server cooling or electricity draw.",
+   "severity": "major",
+   "confidence": 0.95,
+   "seen": "Dark silhouetted palm trees, a bird and an animal under a stormy rainy sky, like an illustration.",
+   "checked_twice": true
+  },
+  {
+   "n": 98,
+   "problem": "off_topic",
+   "why": "The frame shows only an abstract pink-to-green particle cloud with no graphics card, hardware or computing element, so like the kaleidoscope example it has nothing to do with a line about a consumer graphics card.",
+   "severity": "minor",
+   "confidence": 0.6,
+   "seen": "Abstract pink-to-green particle cloud on black, no graphics card or fans.",
+   "checked_twice": true
+  },
+  {
+   "n": 103,
+   "problem": "off_topic",
+   "why": "The frame is an almost-black field of faint pink particles with no chip or anything tied to Türkiye building its own AI models, so viewers would see an abstract, near-blank filler rather than a picture that fits the line.",
+   "severity": "minor",
+   "confidence": 0.5,
+   "seen": "Dark background with faint pink particles, no chip visible.",
+   "checked_twice": true
+  },
+  {
+   "n": 104,
+   "problem": "other",
+   "why": "The burned-in caption reads 'Finally, Morocco, and then the scorecard' while the line spoken under this title card is about Qatar's choice, so viewers would see captions that do not match the audio.",
+   "severity": "major",
+   "confidence": 0.55,
+   "seen": "Title card reading Build, not only rent, while the caption says Finally, Morocco, and then the scorecard.",
+   "checked_twice": true
+  },
+  {
+   "n": 113,
+   "problem": "off_topic",
+   "why": "The frame shows an X-ray-style graphic of engine pistons with a wrench icon, which has nothing to do with citizens using the Idarati AI assistant for administrative procedures.",
+   "severity": "major",
+   "confidence": 0.9,
+   "seen": "Blue transparent engine pistons with a wrench icon in a highlighted box.",
+   "checked_twice": true
+  },
+  {
+   "n": 116,
+   "problem": "off_topic",
+   "why": "The frame shows only a neon 'SUBSCRIBE' sign on a brick wall, which has nothing to do with national AI models in Qatar, Egypt, Oman, Türkiye and Morocco and reads as a stray channel promo.",
+   "severity": "major",
+   "confidence": 0.95,
+   "seen": "Neon 'SUBSCRIBE' sign on a dark brick wall.",
+   "checked_twice": true
+  },
+  {
+   "n": 119,
+   "problem": "off_topic",
+   "why": "Three blank smartphone renders on a dark background show nothing of cloud computing, servers or data, so they do not fit a line about renting a global cloud.",
+   "severity": "major",
+   "confidence": 0.8,
+   "seen": "Three smartphones lying flat on a dark background, one blue.",
+   "checked_twice": true
+  },
+  {
+   "n": 121,
+   "problem": "not_the_subject",
+   "why": "The map's outline is unmistakably India, not the Gulf or Levant, so Gulf and Levant viewers would notice that the picture under a line about 'this region' shows the wrong country.",
+   "severity": "major",
+   "confidence": 0.93,
+   "seen": "Glowing blue map of India with network dots, not the Middle East.",
+   "checked_twice": true
+  },
+  {
+   "n": 123,
+   "problem": "off_topic",
+   "why": "Abstract spinning gears on black, much like the kaleidoscope example, have nothing to do with Jordan counting finished projects or Qatar reporting active users, and show none of the requested project team or office.",
+   "severity": "minor",
+   "confidence": 0.6,
+   "seen": "Teal and red 3D gears spinning on black, no people or office.",
+   "checked_twice": true
+  }
+ ],
+ "unchecked": [],
+ "doubted": 65
+}

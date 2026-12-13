@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,230
+OpenAI, Google and Apple just backed an NSA
+
+2
+00:00:03,280 --> 00:00:04,430
+encryption warning
+
+3
+00:00:04,480 --> 00:00:06,750
+The NSA says AI discoveries threaten systems
+
+4
+00:00:06,800 --> 00:00:08,950
+protecting sensitive information
+
+5
+00:00:09,000 --> 00:00:11,230
+Amazon, Microsoft and Oracle signed too
+
+6
+00:00:11,280 --> 00:00:13,110
+They urge a move to post-quantum cryptography
+
+7
+00:00:13,160 --> 00:00:14,710
+as soon as possible
+
+8
+00:00:14,760 --> 00:00:16,710
+Anthropic says Claude found a way to crack
+
+9
+00:00:16,760 --> 00:00:18,770
+a decades-old math problem
+
+10
+00:00:18,820 --> 00:00:20,730
+Anthropic says it poses no immediate threat
+
+11
+00:00:20,780 --> 00:00:22,330
+to today's systems
+
+12
+00:00:22,380 --> 00:00:26,130
+Cloudflare CEO Matthew Prince warned: do not ignore this
+
+13
+00:00:26,180 --> 00:00:28,170
+Will Gulf governments switch to post-quantum
+
+14
+00:00:28,220 --> 00:00:29,450
+encryption by next year?

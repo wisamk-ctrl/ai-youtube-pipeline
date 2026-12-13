@@ -1,0 +1,88 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Neurovia AI at GITEX Global 2026",
+  "start": 0.0,
+  "end": 6.3,
+  "seconds": 6.3,
+  "notes": [],
+  "asset": "a6aeee9494efde2b12f25757.mp4",
+  "line": "Neurovia AI, an Abu Dhabi company, is bringing its visual data technology to GITEX Global"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 6.3,
+  "end": 10.9,
+  "seconds": 4.6,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "The problem it tackles: video from cameras keeps filling up storage and networks"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "95% | less storage for visual data, Neurovia says",
+  "start": 10.9,
+  "end": 15.54,
+  "seconds": 4.64,
+  "notes": [],
+  "asset": "f3402d90e2fdf2d04b2ccf5c.mp4",
+  "line": "Neurovia says its NeuroStream technology cuts visual data storage by up to 95 per cent"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Visually lossless, under tested conditions",
+  "start": 15.54,
+  "end": 19.86,
+  "seconds": 4.32,
+  "notes": [],
+  "asset": "407cb5cd64f1e44d9d074588.mp4",
+  "line": "And it says quality stays visually lossless under its tested conditions"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Live CCTV demos, side by side",
+  "start": 19.86,
+  "end": 25.38,
+  "seconds": 5.52,
+  "notes": [],
+  "asset": "aa0ed9d989210a0ede687fb1.mp4",
+  "line": "At the stand: live CCTV demos, with original and optimised video side by side"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Public safety · Transport · Media · Education",
+  "start": 25.38,
+  "end": 29.02,
+  "seconds": 3.64,
+  "notes": [],
+  "asset": "d9ddd22eb892b887b3bbce4b.mp4",
+  "line": "It is aimed at public safety, transport, media and education"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Stand H33-C30 · 8–11 December",
+  "start": 29.02,
+  "end": 34.94,
+  "seconds": 5.92,
+  "notes": [],
+  "asset": "529df20351babc1f31df76ad.mp4",
+  "line": "Find Neurovia AI at Stand H33-C30, December 8th to 11th"
+ }
+]

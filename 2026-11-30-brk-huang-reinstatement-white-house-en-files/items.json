@@ -1,0 +1,41 @@
+[
+  {
+    "source": "www.thenationalnews.com",
+    "source_type": "rss",
+    "title": "White House official defends Jensen Huang's reinstatement as Nvidia CEO",
+    "summary": "A top White House official on Sunday defended Nvidia 's decision to reinstate Jensen Huang as chief executive after he resigned following multiple extramarital affairs, including one with a former executive suspected by US officials of links to Chinese intelligence. Nvidia's board last week voted unanimously to reinstate Mr Huang despite national security concerns over an affair involving Alice Huang , a former executive at Singapore firm Megaspeed. President Donald Trump had personally intervened to bring Mr Huang back. “What the President did is that he got everybody together and he made sure that the board of Nvidia had all the correct information they needed to make a judgment at this matter,” National Economic Council Director Kevin Hassett told CNN's State of the Union. Nvidia's board of directors said that, after talks with senior levels of the US government, it was confident Mr Huang's return does not pose a national security risk. Mr Trump has also dismissed national security concerns. “Based on information and belief, I think he’s absolutely fine,” Mr Trump told reporters outside Mar-a-Lago on Thursday. Mr Hassett also dismissed fears that China could have gained access to Nvidia's most powerful chips as a result of Mr Huang's affair. Mr Trump's top economic adviser told CNN that even if China had acquired chips, they would soon be dated anyway. “Those chips are actually soon going to be outdated and reproduced with better chips that are going to have even closer scrutiny,” he said, adding US export controls would be “tightened up” if AI chips did end up in Chinese hands. Mr Hassett also told CNN that the Commerce Department referred the issue to the Justice Department more than a year ago. US Commerce Secretary Howard Lutnick has been under criticism over his department's handling of export controls on Nvidia's chips. The company's decision to reinstate Mr Huang at Nvidia – and Mr Trump's intervention – has sparked bipartisan criticism from US lawmakers. Mr Huang is scheduled for a closed-door interview with three US House committees on Tuesday, before Nvidia general counsel Tim Teter appears before the same panels on Wednesday. Mr Huang will then give public testimony to the Senate Banking Committee on Thursday at a hearing entitled “Protecting America's AI Advantage: Oversight of US Export Controls”. Republican US Senator Pete Ricketts, who sits on the banking committee, told Fox News “there’s a lot of questions that have to be answered”.…",
+    "url": "https://www.thenationalnews.com/news/us/2026/11/29/jensen-huang-nvidia-kevin-hassett/",
+    "published": "2026-11-29T18:50:18+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA",
+      "Together AI"
+    ],
+    "id": "f4a03cd7c7"
+  },
+  {
+    "source": "The Washington Post",
+    "source_type": "rss",
+    "title": "GOP House member criticizes Trump intervention for Huang’s Nvidia reinstatement",
+    "summary": "GOP House member criticizes Trump intervention for Huang’s Nvidia reinstatement The Washington Post",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcjRRV3Qyd0tEUGdJVi12WmZEc1VkbWpfZmFTQUhSNEFWbWdLWDVwbmw1VVQtOHRfaTZJcU5ZRmZjTW9pV09WZmJRZ2gxRnlOekE5RjNqTlQzZnAtYnFvRXFFeTljMktra1FoOEtnbW11VTlmbV9OVkk5RG9ZWlh2Z21ZZUJDSWxGOU1MSW1JSG1TOFBVNXdmMHdxbjhfeC1iU1BMdElJQnlRc3d2bW5UY3QzaGl2OXVJVnd1N29oSHpYVUha?oc=5",
+    "published": "2026-11-29T17:31:27+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "makers",
+    "entities": [
+      "NVIDIA"
+    ],
+    "id": "67441066a4"
+  }
+]

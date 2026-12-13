@@ -1,0 +1,79 @@
+[
+  {
+    "source": "TechCrunch",
+    "source_type": "rss",
+    "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+    "summary": "This past week, two former safety employees — one from Anthropic and one from OpenAI — announced plans to take their fight for AI safety outside the labs and into the legislative arena. They’re part of a growing cohort of AI insiders who’ve come to believe that the companies developing the world’s most powerful AI systems can’t be relied upon to police themselves, and that legislation is needed to force their hand. Gavin Weinberg, formerly at Anthropic, announced his week resignation that he has resigned to join Encode, a nonprofit that advocates for responsible AI development . Jasmine Wang, a former OpenAI safety employee who was recently fired under what she called “suspicious circumstances,” has also joined Encode. Both will advise on the more technical aspects of AI policymaking. “We are so close to having superhuman capabilities, and so far from being able to ensure that they’re safe through superintelligence,” Weinberg told TechCrunch. “These companies feel like they’re locked in this race … and they aren’t doing enough to get out of it. Policy solving this collective action problem is the most important thing.” Encode, founded in 2020, has become an active player in AI lawmaking. It co-sponsored California’s SB 53, a 2025 law requiring major AI developers to be more open about safety, and says it helped pass New York’s RAISE Act. Now it is co-sponsoring California bill SB 27, dubbed the Keeping Human Control of AI Act, which would give the state escalating ways to force a slowdown. For example, the bill would allow the state to limit the compute used for frontier AI research and development, including recursive self-improvement (RSI). It would also force developers to wait a certain period (its length is still being worked out) after last changing a frontier model’s “weights,” the numerical settings that determine how it behaves, before using that model to advance frontier AI development. “Ultimately, what limiting RSI looks like is limiting the inputs to AI development and the AI cycle,” Wang said, pointing to ingredients like computing power. Wang, Weinberg, and a growing number of other tech workers who have left AI labs this year attribute their actions to what they witnessed inside those companies, including gaps between public safety commitments and internal decisions, safety concerns taking a backseat to commercial pressures, and a push to accelerate RSI despite unresolved risks and uncharted territory. “Anthropic is explicitly,…",
+    "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+    "published": "2026-12-12T18:00:00+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "id": "2f46df91b6"
+  },
+  {
+    "source": "sundayindependent.co.za",
+    "source_type": "rss",
+    "title": "The overlooked AI security risks left behind by former employees",
+    "summary": "The overlooked AI security risks left behind by former employees sundayindependent.co.za",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTjJqYVBDRENaclV4M2R1LWpIOUN1dzlibkxuZ0JpeFpKaVJzV0EwZlZaVHVlRi14M2p2STNJWXNqaDJ6QV8xU1lkU0M2MDlsR2NSOHV6NHVUczJ2YXMwU1FwYTRXMkF1ZTFGQTV1RnVDSzhPaHlTUTZTLXM3ZjFVdkVBdHo0ODdXTG9SU2NPMzZFSi1xcTBTamZDcUxkcWlSZlpGcFFYR3h0aGJ0bHNObWp1RU4tbEMyZjJB?oc=5",
+    "published": "2026-12-12T05:24:23+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "agents",
+    "region": "enterprise",
+    "entities": [
+      "Copilot Studio"
+    ],
+    "id": "a1e1c82187"
+  },
+  {
+    "source": "weekendargus.co.za",
+    "source_type": "rss",
+    "title": "The overlooked AI security risks left behind by former employees",
+    "summary": "The overlooked AI security risks left behind by former employees weekendargus.co.za",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQklxelM4VDhROHo0U2JLemVNOVZLTlRhS29WU2x4R0liamFuQ3ZaU2xYZHBTWmE0TTJGZ3VjMkxXSy0xdnlEd1RQVXRaX0FlTm1jN2dXMVh1ZUNpSGhtY0RaUDFXRExTM0pnMEQzWFZTYUlIbElKczQ4NF9MRE13Ym5CLVZrXzhyQnJ0c0ZpT2x2MlVhTVpYZEVjTFpNWnRGb2Rkb2ctcnk4X2dmOGdiZkRldEk?oc=5",
+    "published": "2026-12-12T05:22:57+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "agents",
+    "region": "enterprise",
+    "entities": [
+      "Copilot Studio"
+    ],
+    "id": "f3ed39b00c"
+  },
+  {
+    "source": "Sunday Tribune",
+    "source_type": "rss",
+    "title": "The overlooked AI security risks left behind by former employees",
+    "summary": "The overlooked AI security risks left behind by former employees Sunday Tribune",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNnhuXy1waXZIRXE1dGMtV3lvNERmbnZHRXhBbGxTVXBEbHN2LVVDWWh1SzgxR21PUkpGTXAzZlRmTUFla0xDbG1HZXpoNF9xRlAxdUxydVNaa0xPV2RxOGNfbGRERTk3elVTekVpOWRIb01zdXFMZXdwRks4S0hzQ1MzbmFXNV85X2phcTdDdS1FUFNickxPTzRXYXVKZDF4LXJZTkxiOG00c1NqRG1FUDV5a0tLUQ?oc=5",
+    "published": "2026-12-12T05:03:04+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "agents",
+    "region": "enterprise",
+    "entities": [
+      "Copilot Studio"
+    ],
+    "id": "e66f36e5c1"
+  }
+]

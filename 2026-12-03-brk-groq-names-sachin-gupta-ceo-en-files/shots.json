@@ -1,0 +1,88 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Groq names a new CEO",
+  "start": 0.0,
+  "end": 4.7,
+  "seconds": 4.7,
+  "notes": [],
+  "asset": "150cca5cd5d5c78ace7869c0.mp4",
+  "line": "Groq, the AI chip and cloud company, has a new chief executive"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Sachin Gupta, Chief Executive Officer, Groq",
+  "start": 4.7,
+  "end": 9.04,
+  "seconds": 4.34,
+  "notes": [],
+  "asset": "804c0172aff10d2b3274db3d.mp4",
+  "line": "He is Sachin Gupta, until now a vice president and general manager at Google Cloud"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "chips linked by beams of gold light",
+  "start": 9.04,
+  "end": 13.58,
+  "seconds": 4.54,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Groq invented the LPU, a chip built to make AI models answer fast"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "54 megawatts | live capacity across 13 data centres",
+  "start": 13.58,
+  "end": 18.08,
+  "seconds": 4.5,
+  "notes": [],
+  "asset": "debae4b57cc971b06a0aa93e.mp4",
+  "line": "It runs about 54 megawatts of capacity across 13 data centres"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "$1 billion | equity funding, and no debt",
+  "start": 18.08,
+  "end": 22.4,
+  "seconds": 4.32,
+  "notes": [],
+  "asset": "cb1651afbc68b3271f2fb675.mp4",
+  "line": "Gupta says Groq has 1 billion dollars in equity funding, and no debt"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Next: new Nvidia systems in 2027",
+  "start": 22.4,
+  "end": 27.48,
+  "seconds": 5.08,
+  "notes": [],
+  "asset": "8c96e7d3be8f2023f16f6910.mp4",
+  "line": "After its licence deal with Nvidia, it plans to add new Nvidia systems in 2027"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Faster AI clouds for the Gulf?",
+  "start": 27.48,
+  "end": 31.17,
+  "seconds": 3.69,
+  "notes": [],
+  "asset": "d09d47bf5e89a275b81a0230.mp4",
+  "line": "Would faster AI clouds change what Gulf companies build?"
+ }
+]

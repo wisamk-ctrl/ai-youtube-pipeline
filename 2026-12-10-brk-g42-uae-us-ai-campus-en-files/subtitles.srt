@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,040
+G42 hits a major milestone at the UAE-US AI Campus
+
+2
+00:00:05,090 --> 00:00:07,690
+Khazna Data Centers has completed the first
+
+3
+00:00:07,740 --> 00:00:10,470
+200 megawatts of compute capacity
+
+4
+00:00:10,520 --> 00:00:13,590
+Two data centre buildings there are now entering commissioning
+
+5
+00:00:13,640 --> 00:00:17,930
+TradeArabia calls it a major construction milestone for G42
+
+6
+00:00:17,980 --> 00:00:21,170
+That is 200 megawatts of AI compute, built
+
+7
+00:00:21,220 --> 00:00:23,410
+and moving toward operation
+
+8
+00:00:23,460 --> 00:00:25,810
+Will the Gulf become a top home for AI compute?

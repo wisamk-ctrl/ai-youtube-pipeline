@@ -1,0 +1,1163 @@
+1
+00:00:00,000 --> 00:00:03,930
+Your AI vendor says your data stays in the UAE
+
+2
+00:00:03,980 --> 00:00:06,550
+That promise is often about where it is stored
+
+3
+00:00:06,600 --> 00:00:09,330
+Where the model actually reads it can be another country
+
+4
+00:00:09,380 --> 00:00:12,270
+By the end, you'll know how to tell those apart
+
+5
+00:00:12,320 --> 00:00:14,630
+Hi everyone, welcome to AI This Week
+
+6
+00:00:14,680 --> 00:00:15,770
+I'm Wissam Kishek
+
+7
+00:00:15,820 --> 00:00:18,050
+I've spent 25 years in enterprise software
+
+8
+00:00:18,100 --> 00:00:21,370
+across the Middle East, Türkiye and Africa
+
+9
+00:00:21,420 --> 00:00:22,510
+One note first
+
+10
+00:00:22,560 --> 00:00:24,590
+This episode describes what published rules
+
+11
+00:00:24,640 --> 00:00:26,230
+and vendor terms say
+
+12
+00:00:26,280 --> 00:00:27,350
+It is not legal advice
+
+13
+00:00:27,400 --> 00:00:30,130
+Rules change, so the current official text
+
+14
+00:00:30,180 --> 00:00:32,790
+and a qualified lawyer have the final word
+
+15
+00:00:32,840 --> 00:00:35,330
+First, three words people use as if they meant
+
+16
+00:00:35,380 --> 00:00:36,490
+the same thing
+
+17
+00:00:36,540 --> 00:00:38,270
+Start with localisation
+
+18
+00:00:38,320 --> 00:00:40,710
+The OECD, an international organisation of
+
+19
+00:00:40,760 --> 00:00:44,490
+governments, says there is no single or official definition
+
+20
+00:00:44,540 --> 00:00:47,670
+For a 2022 study, it used this one: a rule
+
+21
+00:00:47,720 --> 00:00:50,650
+that data must be stored, processed, or both
+
+22
+00:00:50,700 --> 00:00:52,290
+inside the country
+
+23
+00:00:52,340 --> 00:00:54,870
+The OECD sorts these rules into three types
+
+24
+00:00:54,920 --> 00:00:58,350
+One: keep a copy at home, but copies can travel
+
+25
+00:00:58,400 --> 00:01:00,350
+and processing can happen abroad
+
+26
+00:01:00,400 --> 00:01:03,650
+Two: store at home, and send or process abroad
+
+27
+00:01:03,700 --> 00:01:05,790
+only under defined conditions
+
+28
+00:01:05,840 --> 00:01:08,930
+Three: store and process at home, with transfers
+
+29
+00:01:08,980 --> 00:01:11,590
+banned except for case-by-case exceptions
+
+30
+00:01:11,640 --> 00:01:15,250
+The OECD counted 92 such measures by 2021
+
+31
+00:01:15,300 --> 00:01:17,670
+They were spread across 39 countries
+
+32
+00:01:17,720 --> 00:01:20,450
+More than half had appeared in the previous five years
+
+33
+00:01:20,500 --> 00:01:22,150
+Now the other two words
+
+34
+00:01:22,200 --> 00:01:25,510
+IBM, the US technology company, defines data
+
+35
+00:01:25,560 --> 00:01:28,810
+residency as the geographical location of data
+
+36
+00:01:28,860 --> 00:01:31,310
+In plain words, it is the physical place of
+
+37
+00:01:31,360 --> 00:01:33,490
+the servers that store or handle it
+
+38
+00:01:33,540 --> 00:01:36,110
+Data sovereignty, IBM says, is the principle
+
+39
+00:01:36,160 --> 00:01:38,570
+that nations have legal authority over data
+
+40
+00:01:38,620 --> 00:01:41,510
+generated or processed within their borders
+
+41
+00:01:41,560 --> 00:01:43,610
+Sovereignty is a legal idea
+
+42
+00:01:43,660 --> 00:01:45,830
+Residency is a geographical one
+
+43
+00:01:45,880 --> 00:01:48,270
+IBM adds that residency often comes from a
+
+44
+00:01:48,320 --> 00:01:50,410
+company's own policy or contracts
+
+45
+00:01:50,460 --> 00:01:53,230
+Localisation is a legal requirement
+
+46
+00:01:53,280 --> 00:01:56,450
+Residency alone does not settle whose law applies
+
+47
+00:01:56,500 --> 00:01:58,790
+Where data was collected, and who it is about
+
+48
+00:01:58,840 --> 00:02:00,550
+can matter too
+
+49
+00:02:00,600 --> 00:02:02,710
+For a Gulf buyer, this matters
+
+50
+00:02:02,760 --> 00:02:05,710
+Several rules coming up are localisation rules
+
+51
+00:02:05,760 --> 00:02:08,910
+while a vendor's residency promise is a company policy
+
+52
+00:02:08,960 --> 00:02:10,850
+So here is a working shorthand
+
+53
+00:02:10,900 --> 00:02:12,560
+Residency is where it sits
+
+54
+00:02:12,610 --> 00:02:15,650
+Localisation is a rule that it must sit here
+
+55
+00:02:15,700 --> 00:02:17,910
+Sovereignty is whose law, and whose hands
+
+56
+00:02:17,960 --> 00:02:18,850
+can reach it
+
+57
+00:02:18,900 --> 00:02:22,070
+Next, what kinds of data some Gulf rules keep
+
+58
+00:02:22,120 --> 00:02:23,050
+in the country
+
+59
+00:02:23,100 --> 00:02:25,410
+These are examples, not a full list
+
+60
+00:02:25,460 --> 00:02:27,750
+Our earlier episode on AI rules in the Gulf
+
+61
+00:02:27,800 --> 00:02:29,730
+covers the laws themselves
+
+62
+00:02:29,780 --> 00:02:32,250
+Health data in the UAE comes first
+
+63
+00:02:32,300 --> 00:02:36,150
+The health data law is Federal Law Number 2 of 2019
+
+64
+00:02:36,200 --> 00:02:38,750
+Its Article 13 covers health data linked to
+
+65
+00:02:38,800 --> 00:02:41,630
+health services provided inside the UAE
+
+66
+00:02:41,680 --> 00:02:44,970
+That data may not be stored, processed, generated
+
+67
+00:02:45,020 --> 00:02:46,830
+or transformed outside the country
+
+68
+00:02:46,880 --> 00:02:49,390
+The exception is a resolution from the health
+
+69
+00:02:49,440 --> 00:02:52,570
+authority, in coordination with the Ministry
+
+70
+00:02:52,620 --> 00:02:55,510
+Breaking that rule carries a penalty of between
+
+71
+00:02:55,560 --> 00:02:58,830
+500,000 and 700,000 dirhams
+
+72
+00:02:58,880 --> 00:03:02,130
+Latham and Watkins, an international law firm
+
+73
+00:03:02,180 --> 00:03:04,770
+reports that a 2021 ministerial decision kept
+
+74
+00:03:04,820 --> 00:03:07,690
+the in-country default but added exemptions
+
+75
+00:03:07,740 --> 00:03:10,730
+These include overseas treatment, research
+
+76
+00:03:10,780 --> 00:03:13,690
+insurance claims, remote care and patient consent
+
+77
+00:03:13,740 --> 00:03:16,310
+Several still require a copy of the data to
+
+78
+00:03:16,360 --> 00:03:17,910
+stay in the UAE
+
+79
+00:03:17,960 --> 00:03:19,130
+Now banks
+
+80
+00:03:19,180 --> 00:03:21,270
+The Central Bank of the UAE has an outsourcing
+
+81
+00:03:21,320 --> 00:03:24,890
+regulation, in force since July 2021
+
+82
+00:03:24,940 --> 00:03:27,130
+It says banks must keep the Master System of
+
+83
+00:03:27,180 --> 00:03:29,890
+Record, which includes all confidential data
+
+84
+00:03:29,940 --> 00:03:32,730
+continuously stored in the UAE
+
+85
+00:03:32,780 --> 00:03:35,590
+Think of it as the bank's official book of record
+
+86
+00:03:35,640 --> 00:03:37,710
+Customer confidential data may not be shared
+
+87
+00:03:37,760 --> 00:03:40,010
+outside the UAE without Central Bank approval
+
+88
+00:03:40,060 --> 00:03:42,710
+and the customer's prior written consent
+
+89
+00:03:42,760 --> 00:03:46,090
+Those duties reach the provider's subcontractors too
+
+90
+00:03:46,140 --> 00:03:48,570
+In Qatar, the newspaper Gulf Times reports
+
+91
+00:03:48,620 --> 00:03:51,130
+on a Qatar Central Bank regulation from February
+
+92
+00:03:51,180 --> 00:03:54,830
+2025, on data handling and protection
+
+93
+00:03:54,880 --> 00:03:57,070
+Supervised financial institutions must keep
+
+94
+00:03:57,120 --> 00:04:00,290
+their main environment for customer data inside Qatar
+
+95
+00:04:00,340 --> 00:04:02,650
+An environment abroad needs the central bank's
+
+96
+00:04:02,700 --> 00:04:04,210
+explicit approval
+
+97
+00:04:04,260 --> 00:04:07,490
+Saudi Arabia works differently, and its rules are moving
+
+98
+00:04:07,540 --> 00:04:09,790
+According to King and Spalding, a law firm
+
+99
+00:04:09,840 --> 00:04:12,870
+the Personal Data Protection Law allows transfers
+
+100
+00:04:12,920 --> 00:04:14,730
+abroad under conditions
+
+101
+00:04:14,780 --> 00:04:17,190
+A transfer needs a permitted purpose, and must
+
+102
+00:04:17,240 --> 00:04:19,810
+not harm national security or the Kingdom's
+
+103
+00:04:19,860 --> 00:04:21,310
+vital interests
+
+104
+00:04:21,360 --> 00:04:23,510
+The destination needs adequate protection
+
+105
+00:04:23,560 --> 00:04:27,350
+as judged by SDAIA, the Saudi data and AI authority
+
+106
+00:04:27,400 --> 00:04:29,530
+King and Spalding says SDAIA has not yet published
+
+107
+00:04:29,580 --> 00:04:31,530
+its list of adequate countries
+
+108
+00:04:31,580 --> 00:04:33,070
+Then there is a proposal
+
+109
+00:04:33,120 --> 00:04:36,130
+In October 2026, SDAIA opened a consultation
+
+110
+00:04:36,180 --> 00:04:37,510
+on draft rules
+
+111
+00:04:37,560 --> 00:04:38,970
+It closed on the fifth of November
+
+112
+00:04:39,020 --> 00:04:42,550
+Draft Article 23 would add an express requirement
+
+113
+00:04:42,600 --> 00:04:44,890
+to store personal data inside the Kingdom
+
+114
+00:04:44,940 --> 00:04:47,670
+while still allowing lawful transfers
+
+115
+00:04:47,720 --> 00:04:51,430
+Reed Smith, another law firm, says the wording is ambiguous
+
+116
+00:04:51,480 --> 00:04:53,610
+It might mean a local copy must always be kept
+
+117
+00:04:53,660 --> 00:04:55,670
+or it might change nothing
+
+118
+00:04:55,720 --> 00:04:59,090
+As of recording, our sources do not show it adopted
+
+119
+00:04:59,140 --> 00:05:00,510
+Now the core idea
+
+120
+00:05:00,560 --> 00:05:02,670
+Where data sits, and where the model works
+
+121
+00:05:02,720 --> 00:05:04,390
+on it, are two different questions
+
+122
+00:05:04,440 --> 00:05:07,410
+Inference is the moment an AI model reads your
+
+123
+00:05:07,460 --> 00:05:09,490
+request and produces an answer
+
+124
+00:05:09,540 --> 00:05:12,390
+It runs on GPUs, specialised chips built for
+
+125
+00:05:12,440 --> 00:05:13,470
+that heavy maths
+
+126
+00:05:13,520 --> 00:05:15,870
+OpenAI separates the two
+
+127
+00:05:15,920 --> 00:05:19,130
+Data residency, in its terms, means your content
+
+128
+00:05:19,180 --> 00:05:23,230
+is stored at rest, sitting on disk, in a chosen region
+
+129
+00:05:23,280 --> 00:05:25,770
+Inference residency means the model's GPU work
+
+130
+00:05:25,820 --> 00:05:28,890
+on that content also runs only in that region
+
+131
+00:05:28,940 --> 00:05:31,150
+Think of a bank safe-deposit box
+
+132
+00:05:31,200 --> 00:05:33,070
+Your documents sit in a vault in Dubai
+
+133
+00:05:33,120 --> 00:05:35,150
+That is residency
+
+134
+00:05:35,200 --> 00:05:37,510
+But suppose every time you want one read, a
+
+135
+00:05:37,560 --> 00:05:39,650
+courier takes it to an office abroad, opens
+
+136
+00:05:39,700 --> 00:05:41,710
+it, and brings back a summary
+
+137
+00:05:41,760 --> 00:05:44,030
+Your documents still crossed the border
+
+138
+00:05:44,080 --> 00:05:46,090
+Inference residency means the reading happens
+
+139
+00:05:46,140 --> 00:05:48,230
+in the same building as the vault
+
+140
+00:05:48,280 --> 00:05:50,730
+Even then, the courier's address label may
+
+141
+00:05:50,780 --> 00:05:52,010
+be printed abroad
+
+142
+00:05:52,060 --> 00:05:54,130
+That label is the small print
+
+143
+00:05:54,180 --> 00:05:57,190
+OpenAI says that even with UAE inference residency
+
+144
+00:05:57,240 --> 00:05:59,730
+some steps may happen or be stored outside the region
+
+145
+00:05:59,780 --> 00:06:02,070
+These include pulling text out of uploaded
+
+146
+00:06:02,120 --> 00:06:06,670
+PDFs, routing requests, logins, analytics and billing
+
+147
+00:06:06,720 --> 00:06:09,050
+They also include outside connections, such
+
+148
+00:06:09,100 --> 00:06:11,530
+as apps and web search
+
+149
+00:06:11,580 --> 00:06:15,870
+As of November 2026, OpenAI lists three inference-residency
+
+150
+00:06:15,920 --> 00:06:19,110
+regions for ChatGPT Enterprise: Europe, the
+
+151
+00:06:19,160 --> 00:06:21,350
+United States and the UAE
+
+152
+00:06:21,400 --> 00:06:23,850
+At the time of recording, the UAE option has
+
+153
+00:06:23,900 --> 00:06:25,250
+fewer features
+
+154
+00:06:25,300 --> 00:06:27,950
+If you buy through AWS Marketplace, Amazon's
+
+155
+00:06:28,000 --> 00:06:30,550
+software store, inference residency is available
+
+156
+00:06:30,600 --> 00:06:32,930
+only in the United States
+
+157
+00:06:32,980 --> 00:06:35,150
+OpenAI's developer documentation puts it in
+
+158
+00:06:35,200 --> 00:06:38,070
+one sentence: "Support for regional storage
+
+159
+00:06:38,120 --> 00:06:41,190
+does not imply support for regional processing."
+
+160
+00:06:41,240 --> 00:06:42,770
+A dated example
+
+161
+00:06:42,820 --> 00:06:46,250
+On the nineteenth of October 2026, Emirates NBD
+
+162
+00:06:46,300 --> 00:06:49,850
+a Dubai-based bank, announced a deal with OpenAI
+
+163
+00:06:49,900 --> 00:06:51,910
+The bank says it will be the first in the Middle East
+
+164
+00:06:51,960 --> 00:06:54,950
+and North Africa to run GPT models on in-country
+
+165
+00:06:55,000 --> 00:06:56,710
+inference in the UAE
+
+166
+00:06:56,760 --> 00:07:00,370
+Microsoft, in October 2025, announced in-country
+
+167
+00:07:00,420 --> 00:07:03,910
+processing for Microsoft 365 Copilot for qualified
+
+168
+00:07:03,960 --> 00:07:07,310
+UAE organisations, for early 2026
+
+169
+00:07:07,360 --> 00:07:09,570
+It says the data is stored and processed in
+
+170
+00:07:09,620 --> 00:07:12,270
+the UAE "under normal operations"
+
+171
+00:07:12,320 --> 00:07:15,570
+As of December 2026, we found no Microsoft
+
+172
+00:07:15,620 --> 00:07:17,550
+confirmation that it is live
+
+173
+00:07:17,600 --> 00:07:19,890
+Other vendors use different switches
+
+174
+00:07:19,940 --> 00:07:22,270
+Anthropic, the company behind the Claude models
+
+175
+00:07:22,320 --> 00:07:24,990
+offers an inference setting of United States
+
+176
+00:07:25,040 --> 00:07:26,890
+only, or global
+
+177
+00:07:26,940 --> 00:07:29,690
+Global can run in any available geography
+
+178
+00:07:29,740 --> 00:07:32,450
+Google Cloud says a request to a global endpoint
+
+179
+00:07:32,500 --> 00:07:34,790
+the web address your software calls, may be
+
+180
+00:07:34,840 --> 00:07:36,730
+processed anywhere in the world
+
+181
+00:07:36,780 --> 00:07:40,030
+As of November 2026, neither company's processing
+
+182
+00:07:40,080 --> 00:07:43,410
+documentation that we read lists a Gulf option
+
+183
+00:07:43,460 --> 00:07:46,310
+Next, a short timeline, so you know what exists
+
+184
+00:07:46,360 --> 00:07:48,410
+and what is only announced
+
+185
+00:07:48,460 --> 00:07:50,410
+A cloud region is a cluster of data centres
+
+186
+00:07:50,460 --> 00:07:51,310
+in one area
+
+187
+00:07:51,360 --> 00:07:54,710
+An availability zone is a separate site inside it
+
+188
+00:07:54,760 --> 00:07:57,070
+Microsoft's UAE regions in Dubai and Abu Dhabi
+
+189
+00:07:57,120 --> 00:07:59,250
+opened in 2019
+
+190
+00:07:59,300 --> 00:08:02,210
+AWS, Amazon's cloud arm, launched its Bahrain
+
+191
+00:08:02,260 --> 00:08:04,070
+region the same year
+
+192
+00:08:04,120 --> 00:08:07,930
+In August 2022, AWS added a UAE region and
+
+193
+00:08:07,980 --> 00:08:10,420
+Microsoft opened one in Qatar
+
+194
+00:08:10,470 --> 00:08:13,410
+DatacenterDynamics, a trade publication, reports
+
+195
+00:08:13,460 --> 00:08:16,870
+Google launched regions in Doha and in Dammam
+
+196
+00:08:16,920 --> 00:08:19,250
+Saudi Arabia, in 2023
+
+197
+00:08:19,300 --> 00:08:22,770
+Oracle lists four Gulf regions: Riyadh, Jeddah
+
+198
+00:08:22,820 --> 00:08:24,770
+Abu Dhabi and Dubai
+
+199
+00:08:24,820 --> 00:08:26,830
+So a Gulf buyer already has several choices
+
+200
+00:08:26,880 --> 00:08:28,810
+of where data is stored
+
+201
+00:08:28,860 --> 00:08:31,810
+Where the AI itself runs is the harder question
+
+202
+00:08:31,860 --> 00:08:33,750
+Microsoft said its Saudi region would open
+
+203
+00:08:33,800 --> 00:08:38,470
+in November 2026; AWS said its own was on track for December
+
+204
+00:08:38,520 --> 00:08:40,890
+As of early December, we found no official
+
+205
+00:08:40,940 --> 00:08:43,170
+confirmation that either is open
+
+206
+00:08:43,220 --> 00:08:45,570
+Regional companies offer in-country AI too
+
+207
+00:08:45,620 --> 00:08:48,910
+HUMAIN is a Saudi AI company, majority-owned
+
+208
+00:08:48,960 --> 00:08:50,750
+by the Public Investment Fund
+
+209
+00:08:50,800 --> 00:08:53,910
+In August 2025, HUMAIN and its partner Groq
+
+210
+00:08:53,960 --> 00:08:56,790
+announced OpenAI's openly released models running
+
+211
+00:08:56,840 --> 00:08:59,470
+in HUMAIN's data centres in Saudi Arabia
+
+212
+00:08:59,520 --> 00:09:01,470
+These are models a company calls from its own
+
+213
+00:09:01,520 --> 00:09:03,717
+software, not ChatGPT
+
+214
+00:09:03,767 --> 00:09:07,210
+Core42 is G42's cloud and AI company, based
+
+215
+00:09:07,260 --> 00:09:08,370
+in Abu Dhabi
+
+216
+00:09:08,420 --> 00:09:11,550
+In February 2026, the Central Bank of the UAE
+
+217
+00:09:11,600 --> 00:09:13,930
+announced it had partnered with Core42 to build
+
+218
+00:09:13,980 --> 00:09:16,050
+a sovereign financial cloud
+
+219
+00:09:16,100 --> 00:09:18,330
+It is meant for licensed financial institutions
+
+220
+00:09:18,380 --> 00:09:21,430
+Our sources do not confirm that it is live
+
+221
+00:09:21,480 --> 00:09:24,710
+So the same two questions apply as with the US vendors
+
+222
+00:09:24,760 --> 00:09:25,650
+Where is the data stored?
+
+223
+00:09:25,700 --> 00:09:28,150
+And where does the model actually run?
+
+224
+00:09:28,200 --> 00:09:31,110
+Finally, what to ask a vendor, and why in-country
+
+225
+00:09:31,160 --> 00:09:32,830
+is not the same as safe
+
+226
+00:09:32,880 --> 00:09:37,130
+One: where is my data stored at rest, including backups?
+
+227
+00:09:37,180 --> 00:09:40,670
+Two: where does inference run, and on which models?
+
+228
+00:09:40,720 --> 00:09:43,610
+Three: which steps still run outside the country?
+
+229
+00:09:43,660 --> 00:09:47,070
+Four: does the answer change if I buy through a marketplace?
+
+230
+00:09:47,120 --> 00:09:50,430
+Five: if the in-country site goes down, where
+
+231
+00:09:50,480 --> 00:09:53,350
+is the copy, and do our rules allow it there?
+
+232
+00:09:53,400 --> 00:09:55,150
+Here is why the fifth matters
+
+233
+00:09:55,200 --> 00:09:58,710
+On the first of March 2026, AWS said a UAE
+
+234
+00:09:58,760 --> 00:10:01,370
+availability zone was impacted by objects that
+
+235
+00:10:01,420 --> 00:10:02,990
+struck the data centre
+
+236
+00:10:03,040 --> 00:10:05,970
+AWS later said two UAE facilities were directly
+
+237
+00:10:06,020 --> 00:10:07,450
+struck by drones
+
+238
+00:10:07,500 --> 00:10:10,570
+With two of its three UAE zones impaired, even
+
+239
+00:10:10,620 --> 00:10:13,330
+storage built to survive losing one zone saw
+
+240
+00:10:13,380 --> 00:10:14,410
+high failure rates
+
+241
+00:10:14,460 --> 00:10:18,070
+AWS advised customers to back up data and consider
+
+242
+00:10:18,120 --> 00:10:20,930
+moving workloads to other regions
+
+243
+00:10:20,980 --> 00:10:23,910
+In September 2026, it said it could not restore
+
+244
+00:10:23,960 --> 00:10:27,330
+data held only in one UAE zone, or only in
+
+245
+00:10:27,380 --> 00:10:29,070
+its Bahrain region
+
+246
+00:10:29,120 --> 00:10:32,710
+AWS says a Bahrain update is due in early 2027
+
+247
+00:10:32,760 --> 00:10:35,850
+Now set that beside the bank rule: store in the UAE
+
+248
+00:10:35,900 --> 00:10:38,810
+And beside the advice: move to other regions
+
+249
+00:10:38,860 --> 00:10:40,830
+They can pull in opposite directions
+
+250
+00:10:40,880 --> 00:10:42,510
+This next part is my personal view
+
+251
+00:10:42,560 --> 00:10:45,970
+I feel proud seeing in-country AI arrive in
+
+252
+00:10:46,020 --> 00:10:48,430
+this region, with a Dubai bank announcing it
+
+253
+00:10:48,480 --> 00:10:51,390
+will run these models on infrastructure in the country
+
+254
+00:10:51,440 --> 00:10:53,890
+When I was selling, many clients asked in writing
+
+255
+00:10:53,940 --> 00:10:56,530
+where the servers sit and what happens to the data
+
+256
+00:10:56,580 --> 00:10:58,930
+They asked where the data is stored, where
+
+257
+00:10:58,980 --> 00:11:02,510
+it is processed, and how it is secured and encrypted
+
+258
+00:11:02,560 --> 00:11:05,030
+With AI, those questions matter even more
+
+259
+00:11:05,080 --> 00:11:07,330
+because the model may run somewhere else
+
+260
+00:11:07,380 --> 00:11:08,790
+Here is something practical
+
+261
+00:11:08,840 --> 00:11:11,150
+A useful habit is to get those five answers
+
+262
+00:11:11,200 --> 00:11:14,410
+in writing, model by model and feature by feature
+
+263
+00:11:14,460 --> 00:11:16,830
+And to read them with compliance and IT in
+
+264
+00:11:16,880 --> 00:11:17,670
+the same room
+
+265
+00:11:17,720 --> 00:11:19,790
+Those two teams often read the same document
+
+266
+00:11:19,840 --> 00:11:21,390
+and hear different things
+
+267
+00:11:21,440 --> 00:11:24,110
+What goes into a contract is a question for your lawyer
+
+268
+00:11:24,160 --> 00:11:25,830
+So my question to you is this
+
+269
+00:11:25,880 --> 00:11:28,310
+If your regulator asked where the model ran
+
+270
+00:11:28,360 --> 00:11:30,410
+not just where the data sits, could you show
+
+271
+00:11:30,460 --> 00:11:31,650
+them the page?
+
+272
+00:11:31,700 --> 00:11:32,910
+Three things to remember
+
+273
+00:11:32,960 --> 00:11:37,210
+First, residency, localisation and sovereignty are different
+
+274
+00:11:37,260 --> 00:11:40,070
+Where data sits, a rule that it must sit there
+
+275
+00:11:40,120 --> 00:11:41,890
+and whose law reaches it
+
+276
+00:11:41,940 --> 00:11:44,590
+Second, storage is not processing
+
+277
+00:11:44,640 --> 00:11:46,590
+Two questions follow for any vendor: where
+
+278
+00:11:46,640 --> 00:11:48,750
+does it sit, and where does it run?
+
+279
+00:11:48,800 --> 00:11:51,490
+Third, in-country is not the same as resilient
+
+280
+00:11:51,540 --> 00:11:54,290
+The AWS outage shows what else matters: how
+
+281
+00:11:54,340 --> 00:11:56,550
+many separate sites hold the data, and where
+
+282
+00:11:56,600 --> 00:11:57,790
+the backup lives
+
+283
+00:11:57,840 --> 00:12:00,210
+And again, this is not legal advice
+
+284
+00:12:00,260 --> 00:12:02,550
+The current official text and a qualified lawyer
+
+285
+00:12:02,600 --> 00:12:04,230
+have the final word
+
+286
+00:12:04,280 --> 00:12:07,490
+Next in «AI for Decision-Makers»: how to write
+
+287
+00:12:07,540 --> 00:12:10,030
+a company AI policy, so your teams know what
+
+288
+00:12:10,080 --> 00:12:11,950
+they can use, and how
+
+289
+00:12:12,000 --> 00:12:14,690
+If this helped, please like the video, then
+
+290
+00:12:14,740 --> 00:12:16,950
+subscribe, and tell me in the comments which
+
+291
+00:12:17,000 --> 00:12:19,030
+question your vendor found hardest to answer

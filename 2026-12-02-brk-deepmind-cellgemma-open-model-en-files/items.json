@@ -1,0 +1,78 @@
+[
+  {
+    "source": "Tech Times",
+    "source_type": "rss",
+    "title": "Google DeepMind Releases CellGemma: Three of Five Ranked Drugs Raised GPNMB Protein in Thyroid Cells",
+    "summary": "Google DeepMind's open CellGemma model ranked drugs for a lab test of whether thyroid cancer cells could be made visible to CAR T cells that target GPNMB, a tumor surface protein, and the preprint released with it shows only five compounds were tested : three raised GPNMB on the cells, and two did nothing. Only one drug, NVP-BHG712, raised the target in all three cell lines and boosted CAR T killing in two of them. That small cell-culture experiment is the only prospective test in a release that otherwise rests on benchmark scores DeepMind chose, so it sets the realistic expectation for researchers and drug-discovery teams downloading a free model that runs on one workstation GPU . DeepMind released CellGemma on Tuesday with weights on Hugging Face under Apache 2.0 , in an announcement written by researchers Shekoofeh Azizi and Joelle Barral . The model predicts how gene activity in a human cell shifts across four intervention types: a small-molecule drug, an immune signaling protein called a cytokine, a CRISPR edit, or a treatment recorded in a patient tumor dataset. Google's announcement credits only unnamed academic partners, while the preprint names the University of Pennsylvania and the University of Michigan and says a Penn-based lab led the experimental validation. Google released a larger model, Cell2Sentence-Scale 27B, in October 2025 with Yale University. That model flagged the drug silmitasertib as a conditional immune amplifier and, according to Google, lifted antigen presentation by roughly 50% with low-dose interferon in lab tests. The new model has 4.5 billion effective parameters , about one-sixth the size of that 27-billion-parameter model. The virtual screens behind the test covered a genome-wide knockdown of 19,880 genes and 15,000 compounds , with 10 prediction repeats per perturbation and more than one million predicted cell profiles. The team scored each drug by how closely its predicted effect matched the genetic screen results for the drug's targets, then filtered for consistency across replicates, a predicted rise in GPNMB, and compounds with cell toxicity or essential targets. From the top ten leads, researchers chose five based on target diversity and compound availability and the investigators' interests, not on rank alone. The results did not follow the ranking. NVP-BHG712, ranked first by the screen, raised surface GPNMB in all three GPNMB-low or negative lines (B-CPAP, IHH-4 and TPC-1) and enhanced CAR T killing in B-CPAP…",
+    "url": "https://www.techtimes.com/articles/332008/20261202/google-deepmind-releases-cellgemma-three-five-ranked-drugs-raised-gpnmb-protein-thyroid-cells.htm",
+    "published": "2026-12-02T08:01:07+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "88b26d019a"
+  },
+  {
+    "source": "TweakTown",
+    "source_type": "rss",
+    "title": "Google DeepMind's CellGemma predicts cell drug responses, helps CAR T kill resistant tumors",
+    "summary": "Google DeepMind's CellGemma predicts cell drug responses, helps CAR T kill resistant tumors TweakTown",
+    "url": "https://www.tweaktown.com/news/115054/google-deepminds-cellgemma-predicts-cell-drug-responses-helps-car-t-kill-resistant-tumors/index.html?utm_source=rss&utm_medium=feed&utm_campaign=news-mf",
+    "published": "2026-12-02T10:20:05+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "779c9e0c6a"
+  },
+  {
+    "source": "news.lavx.hu",
+    "source_type": "rss",
+    "title": "Amazon releases Ergo, its first open-weight AI model for enterprise agents",
+    "summary": "Amazon releases Ergo, its first open-weight AI model for enterprise agents news.lavx.hu",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcElNS1NjT2NpazIxZmVIaXVUN2F0azdJZEthdXRMODlOdjZjMmpQRWJ5bklTM1YzXzVDMG9jSEd2V28xNTcwYkdEVkpyTXhmYy03RDVpc183QUZUMU0waHowd0dfa0ROYnNFYkV2SlJWY2M3YWR5endWallIUmlDc3YzS1llYWI4N1pORmZvOW1jNXBNM0NoQTRNWUNqOXl1aVhlRA?oc=5",
+    "published": "2026-12-01T18:38:04+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "chips",
+    "region": "hyperscalers",
+    "entities": [
+      "AWS Trainium"
+    ],
+    "id": "74b05e7688"
+  },
+  {
+    "source": "MarkTechPost",
+    "source_type": "rss",
+    "title": "Google DeepMind Releases CellGemma, an Open Model for Cell Drug Response",
+    "summary": "Google DeepMind Releases CellGemma, an Open Model for Cell Drug Response MarkTechPost",
+    "url": "https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/",
+    "published": "2026-12-02T06:54:35+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Google DeepMind"
+    ],
+    "id": "2fd80dc5c6"
+  }
+]

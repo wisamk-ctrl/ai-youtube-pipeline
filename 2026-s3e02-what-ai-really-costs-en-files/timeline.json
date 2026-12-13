@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "The sticker price",
+      "start": 0.0
+    },
+    {
+      "title": "Renting the engine",
+      "start": 164.12
+    },
+    {
+      "title": "The iceberg",
+      "start": 296.56
+    },
+    {
+      "title": "People are 70 per cent",
+      "start": 426.1
+    },
+    {
+      "title": "Where the money is lost, and found",
+      "start": 543.9
+    },
+    {
+      "title": "The bottom line",
+      "start": 687.7
+    }
+  ],
+  "sting": {
+    "at": 23.531,
+    "seconds": 5.0
+  },
+  "end_card": {
+    "start": 734.25,
+    "seconds": 15.0
+  },
+  "duration": 749.25
+}

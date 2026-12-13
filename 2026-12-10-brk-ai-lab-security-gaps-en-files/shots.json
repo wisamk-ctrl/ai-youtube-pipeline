@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 0.0,
+  "end": 5.7,
+  "seconds": 5.7,
+  "notes": [
+   "no checked photo; house network animation"
+  ],
+  "asset": "fdfb2c27d43f588fc51806c1.mp4",
+  "line": "OpenAI and Anthropic models sit in vulnerable offices, officials warn"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 5.7,
+  "end": 10.32,
+  "seconds": 4.62,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "Officials told Axios the Bay Area buildings are loosely secured"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Google headquarters",
+  "start": 10.32,
+  "end": 14.06,
+  "seconds": 3.74,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "77a75231e678ddbaeb7e6b15.mp4",
+  "line": "Google is among the labs exposed to hacking and espionage"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "3 | Rand Security Level, at or below",
+  "start": 14.06,
+  "end": 18.72,
+  "seconds": 4.66,
+  "notes": [],
+  "asset": "ac92f4ed883dc962093af873.mp4",
+  "line": "Assessments put both labs' models at or below Rand Security Level 3"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 18.72,
+  "end": 22.8,
+  "seconds": 4.08,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "That level is considered inadequate against nation-state attackers"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 22.8,
+  "end": 27.45,
+  "seconds": 4.65,
+  "notes": [
+   "no checked photo; house backdrop"
+  ],
+  "asset": "dbe765e67703ed13d2f38acf.mp4",
+  "line": "Anthropic's August risk report called nation-state threats out of scope"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 27.45,
+  "end": 31.78,
+  "seconds": 4.33,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "Both labs pledge post-quantum encryption by mid-2027"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "Your Call?",
+  "start": 31.78,
+  "end": 34.88,
+  "seconds": 3.1,
+  "notes": [],
+  "asset": "7f3be91866374bd71583154a.mp4",
+  "line": "Would your company trust an AI lab with its data now?"
+ }
+]
