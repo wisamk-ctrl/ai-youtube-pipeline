@@ -934,7 +934,22 @@ def _stats(st):
     key = txt.split("|")[-1].strip().split(" ")[0] if "|" in txt else txt[:20]
     if key != _T["last"]:
         _T["last"] = key; print("  [%.1f s] %s" % (time.time() - _T["t0"], txt.split("|")[-1].strip()[:70]), flush=True)
+def variant(v):
+    # TEMP profiling: frames > 300 render frame ((f-1)%300)+1 with one cost knob changed
+    if v == 1: sc.render.use_motion_blur = False
+    if v == 2: cy.diffuse_bounces = 0
+    if v == 3:
+        for o in sc.objects:
+            if o.name.startswith("screen_"): o.visible_shadow = False
+    if v == 4: cy.use_denoising = False
+    if v == 5:
+        for m in bpy.data.materials:
+            for n in list(m.node_tree.nodes) if m.node_tree else []:
+                if n.bl_idname == "ShaderNodeBump": m.node_tree.nodes.remove(n)
+    if v == 6: cy.adaptive_threshold = 0.2
 for f in range(A.start, A.end + 1):
+    v = (f - 1) // NF
+    if v: variant(v)
     sc.frame_set(f); pose(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); _T["t0"] = t0; bpy.ops.render.render(write_still=True); dt = time.time() - t0
