@@ -61,7 +61,8 @@ def apply_meta(week: str, out_dir: Path | None = None) -> str:
         return "no reviewed title or description"
     data = json.loads(plan.read_text(encoding="utf-8"))
     over = yaml.safe_load(meta.read_text(encoding="utf-8")) or {}
-    data.update({k: v for k, v in over.items() if isinstance(v, (str, list))})
+    # a number too (hashtag_limit, founder 2026-12-13), not a nested block
+    data.update({k: v for k, v in over.items() if isinstance(v, (str, list, int)) and not isinstance(v, bool)})
     plan.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return "using reviewed " + ", ".join(sorted(over))
 

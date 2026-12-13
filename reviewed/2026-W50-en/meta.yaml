@@ -1,7 +1,11 @@
 # W50-en: public Sunday 13 December at 17:00 Gulf (the standing slot); the LinkedIn/Facebook post goes out when it
 # turns public (scripts/release.py). Drafted 2026-12-12 for the founder to read before then.
 release_at: "2026-12-13T13:00:00Z"
-hashtags: ["#UAE", "#DataCentres", "#AIAgents"]
+# Founder 2026-12-13: top hashtags, by videos on each YouTube hashtag page that morning: #AI 40M, #ArtificialIntelligence
+# 4.2M, #UAE 3.2M, #Cybersecurity 1.7M, #TechNews 1.6M, #NVIDIA 1.2M, #AIAgents 463k, #AINews 306k, #DataCenter 141k
+# (#DataCentres only 8.6k). The first three show above the title.
+hashtags: ["#AI", "#UAE", "#DataCenter", "#AIAgents", "#ArtificialIntelligence", "#NVIDIA", "#TechNews", "#Cybersecurity", "#AINews"]
+hashtag_limit: 9
 tags: [UAE, data centres, data center licensing, TDRA, National Telecommunications Authority, Meta Muse, AI agents, Careem, NVIDIA, Jensen Huang, Anthropic, encryption, G42, Core42]
 linkedin_post_en: |-
   New episode of AI This Week: a new UAE law puts data centres under official licensing, under the renamed National Telecommunications Authority. Meta says its Muse agent is live across the Gulf, Careem has launched its own, NVIDIA's CEO faced US lawmakers over chip sales abroad, and Anthropic tightened safeguards on breaking encryption.
