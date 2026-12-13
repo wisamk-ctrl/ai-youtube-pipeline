@@ -181,7 +181,7 @@ def catmull(pts, step=0.0025):
 M_POWDER = worn(mat("powder", "#2a2b30", 0.45, 0.0), 260.0, 0.32, 0.62, bump=0.25, dust=0.45, smudge=0.6)
 M_RAIL = worn(mat("zinc", "#8e9196", 0.32, 1.0), 180.0, 0.22, 0.48, dust=0.3, smudge=0.4)
 M_PLAST = worn(mat("plastic", "#202125", 0.38, 0.0), 400.0, 0.3, 0.5, dust=0.35)
-M_PLAST2 = worn(mat("plastic2", "#2a2b30", 0.42, 0.0), 400.0, 0.32, 0.55, dust=0.3)
+M_PLAST2 = worn(mat("plastic2", "#222327", 0.5, 0.0), 300.0, 0.38, 0.68, bump=0.45, bscale=1600.0, dust=0.7, smudge=0.7)
 M_HOLE = mat("hole", "#030304", 0.8)
 M_CAP = worn(mat("dustcap", "#0a0a0c", 0.5), 500.0, 0.4, 0.65, dust=0.6)
 M_CONN = worn(mat("lcbody", "#24262c", 0.35), 600.0, 0.28, 0.45)
@@ -189,7 +189,7 @@ M_BOOT = worn(mat("boot", "#0b0b0d", 0.5), 500.0, 0.42, 0.62, dust=0.25)
 M_FERR = mat("ferrule", "#c9c6bd", 0.25, 0.0)
 M_STEEL = worn(mat("steel", "#b8bcc4", 0.25, 1.0), 900.0, 0.18, 0.38)
 M_SFP = worn(mat("sfp", "#9a9ea6", 0.3, 1.0), 400.0, 0.22, 0.42)
-JACKETS = [worn(mat("jacket%d" % i, c, r), 220.0, r - 0.08, r + 0.1, dust=0.35)
+JACKETS = [worn(mat("jacket%d" % i, c, r), 220.0, r - 0.08, r + 0.1, bump=0.12, bscale=2600.0, dust=0.45, smudge=0.5)
            for i, (c, r) in enumerate([("#1b1b1e", 0.5), ("#242529", 0.46), ("#161b2c", 0.44), ("#2a2a2d", 0.52), ("#1e1f23", 0.48)])]
 M_LEDC = mat("ledc", "#000000", 0.4, 0, "#22D3EE", 60); M_LEDB = mat("ledb", "#000000", 0.4, 0, "#3B82F6", 60)
 M_LEDW = mat("ledw", "#000000", 0.4, 0, "#9fe8ff", 20)
@@ -315,14 +315,17 @@ mgr = MB()
 FING = [-0.205 + i * 0.0355 for i in range(13)]
 def manager(z0):
     mgr.box(-0.2413, 0.2413, -0.003, 0.0, z0 + 0.0003, z0 + U - 0.0003, 0)
-    for x in FING:
-        mgr.box(x - 0.0028, x + 0.0028, -0.072, -0.003, z0 + 0.0025, z0 + U - 0.0025, 0)
-        mgr.box(x - 0.0045, x + 0.0045, -0.072, -0.068, z0 + 0.0025, z0 + U - 0.0025, 0)          # T-shaped finger tip
+    for x in FING:                                  # moulded fingers: tapered, slightly uneven (warped by cable load)
+        dep = -0.066 + R.uniform(-0.003, 0.003); sag = R.uniform(-0.0015, 0.0008); xx = x + R.uniform(-0.0008, 0.0008)
+        mgr.box(xx - 0.0022, xx + 0.0022, dep + 0.004, -0.003, z0 + 0.004, z0 + U - 0.004, 0)
+        mgr.box(xx - 0.0016, xx + 0.0016, dep + 0.004, -0.02, z0 + 0.0025, z0 + 0.004, 0)
+        mgr.box(xx - 0.0042, xx + 0.0042, dep, dep + 0.004, z0 + 0.006 + sag, z0 + U - 0.006 + sag, 0)          # rounded tip
+        mgr.box(xx - 0.0030, xx + 0.0030, dep + 0.004, dep + 0.009, z0 + U - 0.009 + sag, z0 + U - 0.006 + sag, 0)  # retaining hook
     for sx in (-1, 1):
         for oz in (0.00635, 0.0381): screw(scr2, sx * RAILX, -0.003, z0 + oz)
 scr2 = MB()
 manager(-U); manager(2 * U)
-mgr.obj("managers", [M_PLAST2], bevel=0.0012)
+mgr.obj("managers", [M_PLAST2], bevel=0.0014)
 scr2.obj("screws2", [M_STEEL, M_HOLE], smooth_=True)
 
 # switch below: SFP cages in two rows with port LEDs
@@ -366,7 +369,7 @@ pulse_cords = []        # (pts, props)
 def cord(pts, step=0.0025, pulse=None):
     c = catmull(pts, step)
     if pulse is None:
-        dark[R.randrange(len(dark))].tube(c, lambda f, u: 0.0016, 8, 0)
+        rr = R.uniform(0.00145, 0.0017); dark[R.randrange(len(dark))].tube(c, lambda f, u, rr=rr: rr, 8, 0)
     else:
         pulse_cords.append((c, pulse))
     return c
@@ -578,10 +581,10 @@ for owner in (co, cam, amb.data, M_RING.node_tree): linearise(owner)
 # ------------------------------------------------------------------ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'ACCURATE'
-cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 6.0; cy.use_auto_tile = False; cy.seed = A.seed
 try: cy.use_light_tree = False
