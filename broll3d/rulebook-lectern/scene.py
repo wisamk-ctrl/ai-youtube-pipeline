@@ -238,8 +238,7 @@ def wood_mat(name, dark="#311d12", light="#62402a", rough=0.32, coat=0.15, scale
     scr = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=1.0); L.new(mp3.outputs[0], scr.inputs[0])
     scr_m = maprange(N, L, scr.outputs[0], 0.62, 0.70, 0.0, 1.0)
     bump(N, L, b, math_n(N, L, 'SUBTRACT', pores.outputs[0], math_n(N, L, 'MULTIPLY', scr_m, 0.4)), 0.10, 0.0015)
-    sm = node(N, "ShaderNodeTexNoise", Scale=4.0, Detail=2.0); L.new(vec, sm.inputs[0])
-    r = maprange(N, L, sm.outputs[0], 0.35, 0.7, rough - 0.10, rough + 0.16)
+    r = maprange(N, L, big.outputs[0], 0.35, 0.7, rough - 0.10, rough + 0.16)
     L.new(math_n(N, L, 'MAXIMUM', r, math_n(N, L, 'MULTIPLY', scr_m, 0.6)), b.inputs["Roughness"])
     return m
 
@@ -839,7 +838,7 @@ def pose(f):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 6
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.10; cy.adaptive_min_samples = 6
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
@@ -923,6 +922,11 @@ if A.check:
     print("objects", len(sc.objects)); sys.exit(0)
 
 os.makedirs(A.out, exist_ok=True)
+try:
+    _cpu = [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")]
+    _t = time.time(); _x = np.random.default_rng(0).random((900, 900)); [_x @ _x for _ in range(6)]
+    print("CPU %s x%d  bench %.2f s" % (_cpu[0] if _cpu else "?", len(_cpu), time.time() - _t), flush=True)
+except Exception: pass
 _T = {"t0": time.time(), "last": ""}
 def _stats(st):
     try: txt = str(st)
