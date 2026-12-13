@@ -766,13 +766,13 @@ _fo, _ = light("indigo_fill", 'AREA', (0.8, -0.5, ROOM_Z - 0.35), 70.0, lin("#4c
 _fo.visible_glossy = False
 # sky through the screens: portal-like area lights just inside each opening (cheaper than sampling the world
 # through the alpha screens); the world itself is seen only by camera and glossy rays
-for _i, (_y0, _y1) in enumerate(OPENINGS):
+for _i, (_y0, _y1) in [(1, OPENINGS[1])]:
     _so, _ = light("skyport_%d" % _i, 'AREA', (WX + 0.02, (_y0 + _y1) / 2, (OPEN_Z0 + OPEN_Z1) / 2), 22.0, lin("#9fb8e8"),
-                   OPEN_Z1 - OPEN_Z0, _y1 - _y0, rot=(0, D(-90), 0))
+                   OPEN_Z1 - OPEN_Z0, _y1 - _y0, rot=(0, D(-90), 0)); _.energy = 40.0
     _so.visible_glossy = False
 light("corridor", 'AREA', ((DX0 + DX1) / 2, ROOM_Y1 + 2.6, 2.85), 90.0, (1.0, 0.72, 0.48), 0.8, 2.0)
 # soft warm bounce from the sunlit floor pools onto the lectern underside (cheap stand-in for a 2nd bounce)
-light("floor_bounce", 'AREA', (0.6, -0.6, 0.05), 10.0, (1.0, 0.75, 0.52), 1.6, 1.6)
+
 
 w = bpy.data.worlds.new("sky"); sc.world = w
 try: w.use_nodes = True
@@ -838,12 +838,12 @@ def pose(f):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.10; cy.adaptive_min_samples = 6
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 6
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
 cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
-cy.transparent_max_bounces = 3; cy.caustics_reflective = cy.caustics_refractive = False
+cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = 7
 sc.render.use_persistent_data = True
@@ -934,30 +934,8 @@ def _stats(st):
     key = txt.split("|")[-1].strip().split(" ")[0] if "|" in txt else txt[:20]
     if key != _T["last"]:
         _T["last"] = key; print("  [%.1f s] %s" % (time.time() - _T["t0"], txt.split("|")[-1].strip()[:70]), flush=True)
-def _plain(m, col):
-    nt = m.node_tree; N = nt.nodes
-    out = [n for n in N if n.bl_idname == "ShaderNodeOutputMaterial"][0]
-    for n in list(N):
-        if n is not out: N.remove(n)
-    b = N.new("ShaderNodeBsdfPrincipled"); b.inputs["Base Color"].default_value = lin(col); b.inputs["Roughness"].default_value = 0.6
-    nt.links.new(b.outputs[0], out.inputs["Surface"])
-def variant(v):
-    # TEMP profiling: frames > 300 render frame ((f-1)%300)+1 with one cost knob changed
-    if v == 1:
-        for m in (M_FLOOR, M_WALL, M_CEIL, M_PLASTER): _plain(m, "#a08a6a")
-    if v == 2:
-        for m in (M_PAGE_L, M_PAGE_RU, M_EDGE): _plain(m, "#e0d6c0")
-    if v == 3:
-        for o in list(sc.objects):
-            if o.type == 'LIGHT' and o.name not in ("sun", "indigo_fill"): bpy.data.objects.remove(o)
-    if v == 4: cam_d.dof.use_dof = False
-    if v == 5: cy.max_bounces = 2; cy.transmission_bounces = 0; cy.transparent_max_bounces = 2
-    if v == 6:
-        for m in (M_WALNUT, M_WALNUT_V): _plain(m, "#3a2417")
 for f in range(A.start, A.end + 1):
-    v = (f - 1) // NF
-    if v: variant(v)
-    sc.frame_set(f); pose(f)
+    sc.frame_set((f - 1) % NF + 1); pose(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
     t0 = time.time(); _T["t0"] = t0; bpy.ops.render.render(write_still=True); dt = time.time() - t0
     if not A.no_post: post(sc.render.filepath, f)
