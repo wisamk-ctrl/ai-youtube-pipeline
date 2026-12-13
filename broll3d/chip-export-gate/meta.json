@@ -1,0 +1,39 @@
+{
+  "slug": "chip-export-gate",
+  "key": "AI chip cases stopped at an amber customs barrier",
+  "says": "Advanced AI chips are controlled goods: some shipments flow on to export, one lane is held at the gate.",
+  "topics": [
+    "export controls",
+    "AI chips",
+    "semiconductors",
+    "customs inspection",
+    "supply chain",
+    "trade policy"
+  ],
+  "avoid": [
+    "text",
+    "logos",
+    "flags",
+    "faces",
+    "red warning lights",
+    "green PCBs"
+  ],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 64,
+  "sec_per_frame_1440": 108,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "cool white",
+    "deep indigo ambient"
+  ],
+  "sec_per_frame_note": "GitHub runner timing.txt after the realism pass: 1440p 108 s (run 49026900267), 1080p 64-71 s (run 49027949901). Runner speed varies up to ~2x between runs (the same scene measured 19 s and 34 s at 960x540).",
+  "loop_check": "frames 1 vs 300 at 640x360 (run 49028442516): mean abs diff 4.0/255, i.e. one frame of motion; camera and layout match"
+}

@@ -37,7 +37,24 @@ jobs:
             case "$url" in https://*) curl -sSfL --max-filesize 100000000 -o "out/fetch/$name" "$url" ;; *) echo "skipped $name" ;; esac
           done
           ls -la out/fetch
+      # Also kept as a 7-day artifact, so the files survive when the push to the previews branch fails
+      # (2026-12-13: two pushes failed with HTTP 500 after the downloads had worked).
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: fetch
+          path: out/fetch
+          retention-days: 7
+      # A small branch of its own, replaced each run: fetching the large previews branch failed with HTTP 500
+      # (2026-12-13), and a session can read this one with the contents API.
+      - name: Push to the fetch-files branch
+        run: |
+          mkdir -p small && cd small && git init -q
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          cp -rf ../out/* .
+          git add -A && git commit -q -m "fetch: $(date -u +%FT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:fetch-files
       - name: Push to the previews branch
+        continue-on-error: true
         run: |
           mkdir -p branch && cd branch && git init -q
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"

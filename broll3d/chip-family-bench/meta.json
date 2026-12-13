@@ -1,0 +1,16 @@
+{
+  "slug": "chip-family-bench",
+  "key": "CPU, GPU, TPU and phone NPU chips on lab bench",
+  "says": "Four kinds of AI-era chips side by side: a desktop CPU under its heat spreader, a GPU module with HBM around the die (gold accent), a TPU-style accelerator card and a phone SoC whose die holds the NPU.",
+  "topics": ["CPU vs GPU vs TPU vs NPU", "AI accelerators", "chips", "semiconductors", "HBM", "on-device AI"],
+  "avoid": ["any specific brand or product claim", "using it for a single-vendor story", "close-ups that imply a real product's die layout"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 45,
+  "sec_per_frame_1440": 76,
+  "timing_note": "measured on the GitHub runner (gh_preview.sh), 16 spp, adaptive threshold 0.05, OIDN albedo+normal ACCURATE",
+  "version": 3,
+  "colours": {"cyan": "#22D3EE", "azure": "#3B82F6", "gold": "#D9B13B", "warm_white": "key softbox", "indigo": "ambient/haze"}
+}

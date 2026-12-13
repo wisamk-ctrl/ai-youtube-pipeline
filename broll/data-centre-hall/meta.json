@@ -1,0 +1,42 @@
+{
+  "slug": "data-centre-hall",
+  "key": "data centre aisle, cyan lights, magenta trays, distant gold racks",
+  "says": "AI runs in vast halls of servers: load moves through row after row of racks, and a few of them (the gold ones, far down the hall) are working flat out.",
+  "topics": [
+    "data centres",
+    "AI infrastructure",
+    "compute capacity",
+    "GPU clusters",
+    "cloud and hyperscalers",
+    "data centre investment and construction",
+    "energy and cooling demand of AI",
+    "sovereign compute",
+    "AI in the Gulf",
+    "weekly news: data-centre deals"
+  ],
+  "episodes": [
+    "2026-s2e05-gulf-data-centres",
+    "2026-s1e01-gpu-cpu-tpu-npu",
+    "2026-W48",
+    "2026-W50"
+  ],
+  "avoid": "Lines about one named company's or country's facility (the hall is generic and fictional), about liquid or immersion cooling specifically (this hall is air-cooled, with ceiling ducts and floor vents), or about outages and failures (nothing here goes dark or wrong).",
+  "seconds": 12,
+  "loop_score": null,
+  "made": "2026-12-12",
+  "width": 3840,
+  "height": 2160,
+  "version": 2,
+  "colours": [
+    "#1E0A47",
+    "#2C0F66",
+    "#0B1D5C",
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "#F3E2A0"
+  ],
+  "tools": "webgl2 (hand-written shaders, no libraries); rack, server and ceiling textures painted with canvas2d at load, at 2x for the 4K master"
+}

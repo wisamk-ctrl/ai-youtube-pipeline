@@ -46,6 +46,15 @@ def source_text(items_json: Path) -> str:
     return "\n".join(f"{i.get('title', '')}\n{i.get('summary', '')}" for i in items)
 
 
+def approved_text(reviewed_week: Path) -> str:
+    """The founder's checked claims (reviewed/<week>/sources_ok.txt), read as source text: a figure checked there
+    against a named source counts as cited (2026-12-12: W50-en's 75% for Koç and Güntner was checked there, yet
+    warned on every render because the ingested articles never carried it). A figure on screen but never spoken
+    is still flagged: a source approval does not cover that."""
+    f = reviewed_week / "sources_ok.txt"
+    return f.read_text(encoding="utf-8") if f.exists() else ""
+
+
 if __name__ == "__main__":
     src = Path(sys.argv[2])
     bad = check(Path(sys.argv[1]).read_text(encoding="utf-8"),

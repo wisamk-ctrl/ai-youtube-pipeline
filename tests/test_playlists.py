@@ -95,3 +95,15 @@ def test_a_brand_new_playlist_answering_404_still_gets_the_video():
     yt.playlistItems = items
     assert pl.place(yt, "v1", "NVIDIA", "", "short", CFG) == ["Shorts", "Chips"]
     assert len(yt.items) == 2
+
+
+def test_the_latest_episode_link_matches_the_shorts_language(tmp_path):
+    # GITEX wrap 2026-12-12: the Arabic edition went out an hour after the English one, so the English Shorts
+    # would have linked to the Arabic episode.
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "releases.json").write_text(json.dumps([
+        {"week": "2026-12-11-gitex-wrap-en", "video_id": "en1", "status": "public", "at": "2026-12-12T13:11:00Z"},
+        {"week": "2026-12-11-gitex-wrap", "video_id": "ar1", "status": "public", "at": "2026-12-12T14:11:00Z"}]))
+    assert pl.latest_episode_url(tmp_path, lang="en") == "https://youtu.be/en1"
+    assert pl.latest_episode_url(tmp_path, lang="ar") == "https://youtu.be/ar1"
+    assert pl.latest_episode_url(tmp_path) == "https://youtu.be/ar1"

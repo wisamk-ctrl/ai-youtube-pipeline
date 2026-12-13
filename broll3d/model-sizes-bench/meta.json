@@ -1,0 +1,16 @@
+{
+  "slug": "model-sizes-bench",
+  "key": "small edge box, 2U server and big GPU chassis on bench",
+  "says": "Bigger model, more compute: three machines of clearly graded size stand side by side on a lab bench; the palm-sized edge box wakes first, then the rack server, then the multi-GPU chassis brings its sleds up one by one.",
+  "topics": ["model size", "parameter counts", "small vs large models", "on-device and edge AI", "quantisation and distillation", "mixture of experts", "inference efficiency", "compute requirements", "GPU servers"],
+  "avoid": ["lines about one named company's or product's hardware", "lines about chip design or chip types (use chip-family-bench)", "lines about whole data centres, energy or cooling at scale", "lines about phones or laptops specifically (no consumer device is shown)", "lines about prices, bills or costs"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 68,
+  "sec_per_frame_1440": 79,
+  "timing_note": "measured on the GitHub runner (gh_preview.sh), 16 spp, adaptive threshold 0.05, OIDN albedo+normal ACCURATE; runner timings vary about +-15% between runs",
+  "version": 3,
+  "colours": {"cyan": "#22D3EE", "azure": "#3B82F6", "gold": "#D9B13B", "amber": "#F59E0B", "warm_white": "overhead key spot", "indigo": "ambient, wall wash and mist haze"}
+}

@@ -595,6 +595,8 @@ post:
   workers: 4                  # parallel ffmpeg jobs (edit segments, Shorts); 0 = one per CPU
   size_test: true             # 2026-11-30: before a 4K publish render, a 6 s cut through every picture pass at that size (post/smoke.py)
   numbers_gate: warn          # second check on every on-screen figure (scripts/number_check.py): warn | block | off
+  shot_gate: block            # founder 2026-12-12: assemble refuses a card-heavy shot list or a card padded with filler
+  shot_gate_max_card_share: 0.75   # (pipeline/post/shot_gate.py); reviewed/<week>/visuals_ok.txt with a reason lets one pass
   # The visual check (post/visual_check.py, 2026-11-29): a frame of every shot is looked at beside its line.
   # warn = report on the review issue; block = no preview while a flag is unanswered in reviewed/<week>/visual_ok.txt.
   # Stays on warn (founder 2026-12-04): a wrong flag must never hold the Sunday slot.
@@ -755,6 +757,9 @@ publish:
   first_comment:   # posted by the channel when an episode goes public (scripts/release.py); pin it in Studio
     question: "Which of this week's stories matters most for your company? Tell us below."
     previous: "Missed last week's episode?"
+    ar:                       # the Arabic edition's comment, written Arabic (MSA)
+      question: "أيّ أخبار هذا الأسبوع يهمّ شركتك أكثر؟ أخبرنا في التعليقات."
+      previous: "فاتتك حلقة الأسبوع الماضي؟"
   privacy: private            # uploaded private and scheduled: YouTube makes it public at publish time (founder 2026-11-14)
   chapter_gate: true          # uploaded private, made public at the release time by scripts/release.py (every 20 min)
   chapter_wait_hours: 0       # 0 = public at the release time whatever the chapter list shows. YouTube makes chapter pictures two to five days after publishing (measured 2026-11-23), so waiting for them only delays the episode (W47-en: 18:40 Gulf, not 17:00)
@@ -790,6 +795,8 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   tiktok_mode: inbox          # direct route only (unused while tiktok_via is buffer): "inbox" sends to the founder's drafts; "direct" needs the approved app
   tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner): Shorts post public with the AI label (live since 25 Nov). Without BUFFER_API_KEY the direct route above is used. Drop this once the app review is approved (task tiktok-audit-watch)
   instagram_api_version: v23.0
+  instagram_user_id: "17841465579773696"   # @aithisweekme: the account the own-app token (INSTAGRAM_GRAPH_TOKEN, 2026-12-12) posts to; not a secret
+  facebook_page_id: "1536506582869115"   # the AI This Week Page: the sign-in asks for it by id when Facebook lists no Page (2026-12-12); not a secret
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#UAE"]   # 2026-12-07: capped per platform (hashtag_limits)

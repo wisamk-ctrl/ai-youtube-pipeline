@@ -1,0 +1,28 @@
+{
+  "slug": "agent-loop",
+  "key": "courier cart circling stations around a crystal core, gold barrier and hand lever",
+  "says": "An AI agent acts rather than just answers: it plans a route, picks up a tool, uses it, checks the result and reports back, and a human approves the big step before it goes ahead.",
+  "topics": [
+    "ai agents",
+    "agentic ai",
+    "tool use",
+    "human in the loop",
+    "human approval",
+    "automation",
+    "ai oversight",
+    "workflows"
+  ],
+  "episodes": [
+    "2026-s1e05-ai-agents",
+    "2026-W47",
+    "2026-W48",
+    "2026-W49",
+    "2026-W50",
+    "2026-12-11-gitex-wrap"
+  ],
+  "avoid": "Lines about chatbots that only answer questions, model training or chips, or fully autonomous AI with no human oversight (the gold hand lever visibly gates the loop).",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "three.js (WebGL)"
+}

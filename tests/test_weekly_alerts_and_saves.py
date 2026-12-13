@@ -294,3 +294,30 @@ def test_the_release_queue_save_fails_the_run():
     for name in ("news-watch.yml", "release.yml", "inbox.yml", "carousel.yml"):
         text = (WF / name).read_text(encoding="utf-8")
         assert "scripts/push_main.sh ||" in text, name
+
+
+def test_push_main_merges_a_release_queue_changed_on_main_meanwhile(repos):
+    """2026-12-13 (run 49081565147): the publish run added W50-en to data/releases.json while the release job had
+    rewritten the queue on main; every pull stopped on a conflict, the push gave up and the episode was not queued."""
+    origin, ours, theirs = repos
+    a = {"week": "W1", "video_id": "A", "release_at": "2026-12-13T13:00:00Z", "status": "waiting"}
+    for d in (theirs, ours):
+        _git(d, "pull", "-q", "origin", "main")
+    (theirs / ".gitattributes").write_text("data/releases.json merge=jsonq\n")
+    (theirs / "data" / "releases.json").write_text(json.dumps([a], indent=2))
+    _git(theirs, "add", ".")
+    _git(theirs, "commit", "-qm", "queue A")
+    _git(theirs, "push", "-q", "origin", "main")
+    _git(ours, "pull", "-q", "origin", "main")
+    # the release job marks A public and saves it...
+    (theirs / "data" / "releases.json").write_text(json.dumps([{**a, "status": "public", "at": "x"}], indent=2))
+    _git(theirs, "commit", "-qam", "release A")
+    _git(theirs, "push", "-q", "origin", "main")
+    # ...while the publish run, from the older checkout, queues B
+    b = {"week": "W2", "video_id": "B", "release_at": "2026-12-13T14:00:00Z", "status": "waiting"}
+    (ours / "data" / "releases.json").write_text(json.dumps([a, b], indent=2))
+    _git(ours, "commit", "-qam", "queue B")
+    res = _push(ours)
+    assert res.returncode == 0, res.stderr
+    got = json.loads(_git(origin, "show", "main:data/releases.json"))
+    assert got == [{**a, "status": "public", "at": "x"}, b]

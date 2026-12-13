@@ -1,0 +1,19 @@
+{
+  "slug": "gigawatt-campus",
+  "key": "aerial desert AI data-centre campus at golden hour, pylons, solar",
+  "says": "AI capacity is now measured in power: high-voltage lines cross the dunes into a substation and on into the data halls, with a solar field beside them, while gold pulses carry the energy hall by hall.",
+  "topics": ["gulf data centres", "gigawatt", "megawatt", "ai power demand", "energy", "solar", "compute campus", "stargate uae", "humain", "ai infrastructure", "sovereign compute"],
+  "avoid": "Lines about chips, models or software alone; water or cooling shortages; nuclear or gas power specifically; any named real site where an accurate picture of that site is expected.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 54,
+  "sec_per_frame_1080_note": "GitHub runner, run 49022468454, timing.txt (render only 48 s). Local lock machine not used for the final measurement per the 20:10 contract change.",
+  "sec_per_frame_1440": 89,
+  "sec_per_frame_1440_note": "GitHub runner, run 49023403033, timing.txt (render only 83 s). Runner speed varies: one earlier runner took 177 s for the same frame.",
+  "version": 3,
+  "colours": ["#22D3EE", "#3B82F6", "#D946EF", "#F59E0B", "#D9B13B", "warm white"],
+  "made": "2026-12-12",
+  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL"
+}

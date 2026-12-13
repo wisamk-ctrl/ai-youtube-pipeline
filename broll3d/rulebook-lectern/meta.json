@@ -1,0 +1,36 @@
+{
+  "slug": "rulebook-lectern",
+  "key": "thick open law book on a walnut lectern, lattice sunlight across pages",
+  "says": "The rule itself: a thick bound statute volume lies open on an old walnut lectern in a quiet stone hall. Late sun through a mashrabiya screen lays a geometric pattern of light across the pages, which crawls slowly; a draught lifts one leaf, which glows as the sun shines through it, then lets it settle, and the gold ribbon marker sways below the desk edge. The camera pushes in from the lectern to the page edge and drifts back out. The pages carry dense two-column 'type' that cannot be read (ruled blocks and glyph-like texture only). No country, flag, emblem or title.",
+  "topics": [
+    "AI law",
+    "AI regulation",
+    "the EU AI Act and other AI legislation",
+    "regulators' guidance",
+    "standards and frameworks",
+    "compliance requirements",
+    "company AI policy",
+    "terms of use and acceptable-use policies",
+    "copyright and data-protection law",
+    "government rules for AI",
+    "what the law says",
+    "governance and accountability"
+  ],
+  "avoid": "Lines that name a specific country, ruler, parliament or ministry and need that place on screen (the volume is deliberately generic); lines about debate, voting, hearings or people deciding (no people, no chamber); lines about something being broken, leaked or attacked (the mood is calm and orderly); lines about fast change, launches or hype (the shot is slow and still); lines about chips, data centres, compute or model training; lines that quote a specific clause, since the text cannot be read.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 47,
+  "sec_per_frame_1440": 85,
+  "timing_note": "GitHub runner timing.txt, 16 spp, final build. Xeon 6975P runner: 1080p 40-47 s, 1440p 75 s (wide) / 85 s (close-up, frame 150). The runner pool varies about 2x: EPYC 9V74 / Xeon 8573C ran 1080p in 66-77 s, and the slowest class (EPYC 7763) took 150-168 s at 1440p with the same render settings. On that class the clip is over the 120 s ceiling. Samples were not lowered below the 16 floor.",
+  "version": 3,
+  "renderer": "Blender 5.3 Cycles CPU (bpy), built from nothing by scene.py",
+  "colours": [
+    "#F59E0B (late sun through the mashrabiya, amber)",
+    "#D9B13B (gold silk ribbon marker, the one thing that matters)",
+    "#4C46C8 (indigo ambient fill in the shadows and mist)",
+    "warm white (lantern down the corridor, paper)",
+    "cool sky blue (sky light through the screen holes, faint)"
+  ]
+}

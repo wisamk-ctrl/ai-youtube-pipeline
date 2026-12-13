@@ -1,0 +1,15 @@
+{
+  "slug": "desert-mirage",
+  "key": "low glide down desert highway into a shimmering mirage",
+  "says": "What looks like water and a city on the road ahead is a heat mirage: the eye confidently sees something that is not there, the way an AI model can produce a fluent, convincing answer that has no basis in reality.",
+  "topics": ["AI hallucinations", "why AI makes things up", "confabulation", "fluent but false answers", "trust and verification", "fact-checking AI output", "large language models", "grounding and reliability"],
+  "avoid": "Lines about real cities, specific roads or countries, or travel; lines claiming the city is real or naming a skyline; data-centre, chip or company lines.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 60,
+  "sec_per_frame_1440": 90,
+  "version": 3,
+  "colours": ["#F59E0B", "#D9B13B", "#3B82F6", "#22D3EE", "golden-hour sun ~2400K", "indigo/violet sky dome in the shadows", "desert sand #C99A6A", "sun-bleached asphalt #5E5953"]
+}

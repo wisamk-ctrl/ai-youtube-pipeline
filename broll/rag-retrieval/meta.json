@@ -1,0 +1,24 @@
+{
+  "slug": "rag-retrieval",
+  "key": "curved violet archive, gold-edged pages fan beside faceted core",
+  "says": "Retrieval-augmented generation is an open-book exam: the model looks things up in your own documents before it answers.",
+  "topics": [
+    "RAG",
+    "retrieval-augmented generation",
+    "RAG vs fine-tuning",
+    "enterprise AI",
+    "company knowledge bases",
+    "document search",
+    "grounding and citations",
+    "data strategy"
+  ],
+  "episodes": [
+    "2026-s1e07-rag-and-fine-tuning",
+    "2026-s1e06-hallucinations"
+  ],
+  "avoid": "Lines about training or fine-tuning a model on data (nothing here changes the model), about web search or live internet data, or about hallucination with no mention of documents.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d"
+}

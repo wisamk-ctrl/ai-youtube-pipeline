@@ -1,0 +1,37 @@
+{
+  "slug": "vendor-due-diligence",
+  "key": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "says": "Before you buy AI, you read the contract: the vendor's polished demo glows further down the table, but the shot pushes in on the tabbed, highlighted contract, the pen and the reading glasses. Scrutiny, not the sales pitch, is the hero.",
+  "topics": [
+    "AI procurement",
+    "questions for AI vendors",
+    "vendor due diligence",
+    "AI contracts and terms",
+    "enterprise AI buying",
+    "data use and training clauses",
+    "AI governance for business leaders",
+    "Gulf boardrooms",
+    "risk review before signing"
+  ],
+  "avoid": "Lines about signing or closing a deal (nobody signs here), lines about a specific vendor, product or regulator, and anything about data centres, chips or model training hardware.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 71,
+  "sec_per_frame_1440": 86,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "#7C5CF0",
+    "warm white 2700-3000K",
+    "night city sodium 2100K / LED 4300K"
+  ],
+  "lens": "50mm f/2.0, 7 blades, focus on the highlighted clause of the top page",
+  "timing_note": "GitHub runner, 16 spp (adaptive 0.06 / min 8, OIDN albedo+normal, ACCURATE prefilter), whole process incl. ~6 s scene build. 1440p: 86 s on AMD EPYC 9V45 x4. 1080p stills: 69-72 s on Intel Xeon Platinum 8573C x4 (48 s on EPYC 9V45 for a near-identical config). On the slow EPYC 7763 class an earlier, heavier config took 175 s at 1440p; the final config is expected around 120-140 s there.",
+  "loop_check": "frames 1 vs 300 at 640x360: mean abs diff 2.25/255 (one frame of camera travel + grain); camera and sway are exact functions of (frame-1) mod 300"
+}

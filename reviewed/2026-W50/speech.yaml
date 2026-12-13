@@ -4,3 +4,5 @@
 provider: elevenlabs
 eleven_voice_id: NW5vltLJuZAumbrfVOUh   # "Wissam – AI This Week", professional clone, fine-tuned for eleven_v4
 eleven_model: eleven_v4
+
+# Founder 2026-12-13: x1.2 was too fast in Arabic; back to the channel tempo (1.0). English stays at x1.2.

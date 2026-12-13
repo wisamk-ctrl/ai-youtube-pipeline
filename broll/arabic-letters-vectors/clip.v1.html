@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "AmiriLocal"; font-weight: 400; src: url("node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "KufiLocal"; font-weight: 400; src: url("node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2"); }
+html, body { margin: 0; background: #1E0A47; overflow: hidden; }
+canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const W = 1920, H = 1080, CX = 960, CY = 540, F = 1500;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const TAU = Math.PI * 2;
+
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); }
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const ease = (x) => { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const mod = (a, n) => ((a % n) + n) % n;
+
+// ---------------------------------------------------------------- scene constants
+const HERO = ["ع", "ق", "ض"];             // ain, qaf, dad (isolated forms)
+const BGL = ["ك", "ه", "ن", "ب", "ي", "س", "م", "ح", "و", "ط", "ل", "ف", "ر", "ص"];
+const NG = HERO.length, SEG = 4.0;                        // 3 letters x 4 s = 12 s
+const NP = 5200;                                          // points per letter
+const NPERM = 3600;                                       // permanent constellation points
+const L0 = { x: -405, y: 10, z: 0 };                      // letter stage (world)
+const BOX = { x: 405, y: 0, z: 230 }, S = 290;            // embedding space centre and half size
+const TG = 1.55, TD = 2.25;                               // flight durations in / out
+
+let heroes = [], perm, clusters, links, bgs = [], noiseCv, tmpCv, tmpCtx, bgCv;
+
+// ---------------------------------------------------------------- glyph sampling
+function sampleGlyph(ch, seed) {
+  const N = 1300, oc = document.createElement("canvas"); oc.width = oc.height = N;
+  const o = oc.getContext("2d");
+  o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "alphabetic";
+  o.font = "400 640px AmiriLocal";
+  o.fillText(ch, N / 2, 760);
+  const d = o.getImageData(0, 0, N, N).data;
+  let x0 = N, y0 = N, x1 = 0, y1 = 0; const ins = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const a = d[(y * N + x) * 4 + 3];
+    if (a > 110) { ins.push(y * N + x); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  const gw = x1 - x0 + 1, gh = y1 - y0 + 1;
+  const k = Math.min(500 / gw, 520 / gh);                  // world units per glyph pixel
+  const r = rng(seed);
+  // edge distance (cheap): count of inside neighbours at radius 5 -> edge bias
+  const pts = [];
+  let guard = 0;
+  while (pts.length < NP && guard++ < NP * 40) {
+    const id = ins[(r() * ins.length) | 0], px = id % N, py = (id / N) | 0;
+    let nIn = 0;
+    for (let q = 0; q < 8; q++) { const xx = px + Math.round(Math.cos(q * TAU / 8) * 7), yy = py + Math.round(Math.sin(q * TAU / 8) * 7); if (d[(yy * N + xx) * 4 + 3] > 110) nIn++; }
+    const edge = nIn < 8;
+    if (!edge && r() > 0.62) continue;                    // bias a little toward the contour
+    const xn = (px - x0) / gw;
+    pts.push({ x: (px + r() - 0.5 - (x0 + gw / 2)) * k, y: (py + r() - 0.5 - (y0 + gh / 2)) * k, xn, edge });
+  }
+  // gold foil sprite, cropped to bbox with padding
+  const pad = 6, sw = gw + pad * 2, sh = gh + pad * 2;
+  const sp = document.createElement("canvas"); sp.width = sw; sp.height = sh;
+  const s = sp.getContext("2d");
+  const g = s.createLinearGradient(0, 0, sw * 0.55, sh);
+  g.addColorStop(0, "#F3E2A0"); g.addColorStop(0.3, "#E2C05A"); g.addColorStop(0.55, "#D9B13B");
+  g.addColorStop(0.8, "#B8892B"); g.addColorStop(1, "#D4AC3F");
+  s.fillStyle = g; s.fillRect(0, 0, sw, sh);
+  // soft sheen band
+  const g2 = s.createLinearGradient(0, sh * 0.15, sw, sh * 0.6);
+  g2.addColorStop(0.35, "rgba(255,248,214,0)"); g2.addColorStop(0.5, "rgba(255,248,214,0.38)"); g2.addColorStop(0.65, "rgba(255,248,214,0)");
+  s.fillStyle = g2; s.fillRect(0, 0, sw, sh);
+  // fine foil grain
+  const fr = rng(seed + 5), gi = s.getImageData(0, 0, sw, sh), gd = gi.data;
+  for (let i = 0; i < gd.length; i += 4) { const n = (fr() - 0.5) * 16; gd[i] += n; gd[i + 1] += n; gd[i + 2] += n * 0.7; }
+  s.putImageData(gi, 0, 0);
+  s.globalCompositeOperation = "destination-in";
+  s.drawImage(oc, x0 - pad, y0 - pad, sw, sh, 0, 0, sw, sh);
+  // inner bevel: shadow of the inverse mask falls inside the glyph
+  const inv = document.createElement("canvas"); inv.width = sw + 200; inv.height = sh + 200;
+  const iv = inv.getContext("2d"); iv.fillStyle = "#000"; iv.fillRect(0, 0, sw + 200, sh + 200);
+  iv.globalCompositeOperation = "destination-out"; iv.drawImage(oc, x0 - pad, y0 - pad, sw, sh, 100, 100, sw, sh);
+  s.globalCompositeOperation = "source-atop";
+  s.shadowColor = "rgba(96,62,8,0.75)"; s.shadowBlur = 9; s.shadowOffsetX = -5; s.shadowOffsetY = -6; s.drawImage(inv, -100, -100);
+  s.shadowColor = "rgba(255,246,206,0.85)"; s.shadowBlur = 5; s.shadowOffsetX = 3; s.shadowOffsetY = 3; s.drawImage(inv, -100, -100);
+  s.shadowColor = "transparent";
+  return { pts, sprite: sp, k, sw, sh, w: gw * k, h: gh * k };
+}
+
+function glyphSprite(ch, font, mode, blur, color) {
+  const N = 620, oc = document.createElement("canvas"); oc.width = oc.height = N;
+  const o = oc.getContext("2d");
+  o.textAlign = "center"; o.textBaseline = "alphabetic"; o.font = "400 330px " + font;
+  // centre on the ink box
+  const m = o.measureText(ch);
+  const cx = N / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+  const cy = N / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  if (blur > 0) o.filter = "blur(" + blur + "px)";
+  if (mode === "fill") { o.fillStyle = color; o.fillText(ch, cx, cy); }
+  else { o.strokeStyle = color; o.lineWidth = 2.2; o.lineJoin = "round"; o.strokeText(ch, cx, cy); }
+  return oc;
+}
+
+// ---------------------------------------------------------------- init
+function init() {
+  const r = rng(20261212);
+  // clusters of the embedding space (box-local coords)
+  clusters = [];
+  for (let i = 0; i < 17; i++) {
+    let p;
+    for (let tries = 0; tries < 60; tries++) {
+      p = { x: (r() * 2 - 1) * S * 0.78, y: (r() * 2 - 1) * S * 0.72, z: (r() * 2 - 1) * S * 0.78 };
+      let ok = true; for (const c of clusters) { const dx = c.x - p.x, dy = c.y - p.y, dz = c.z - p.z; if (dx * dx + dy * dy + dz * dz < 150 * 150) ok = false; }
+      if (ok) break;
+    }
+    p.s = 26 + r() * 30; clusters.push(p);
+  }
+  // links between near clusters
+  links = [];
+  for (let i = 0; i < clusters.length; i++) {
+    const ds = clusters.map((c, j) => ({ j, d: Math.hypot(c.x - clusters[i].x, c.y - clusters[i].y, c.z - clusters[i].z) })).sort((a, b) => a.d - b.d);
+    for (let q = 1; q <= 2; q++) { const j = ds[q].j; if (!links.some(l => (l[0] === j && l[1] === i))) links.push([i, j]); }
+  }
+  function clusterPoint(ci, rr, tight) {
+    const c = clusters[ci], s = c.s * tight;
+    // anisotropic blobs
+    const ax = 0.7 + 0.8 * ((ci * 37 % 10) / 10), ay = 0.6 + 0.6 * ((ci * 53 % 10) / 10), az = 0.7 + 0.8 * ((ci * 71 % 10) / 10);
+    return { x: clamp(c.x + gauss(rr) * s * ax, -S * 0.97, S * 0.97), y: clamp(c.y + gauss(rr) * s * ay, -S * 0.97, S * 0.97), z: clamp(c.z + gauss(rr) * s * az, -S * 0.97, S * 0.97) };
+  }
+  // permanent points: clusters, filaments along links, sparse scatter
+  perm = [];
+  for (let i = 0; i < NPERM; i++) {
+    const u = r(); let p;
+    if (u < 0.62) p = clusterPoint((r() * clusters.length) | 0, r, 1.0);
+    else if (u < 0.86) { const l = links[(r() * links.length) | 0], a = clusters[l[0]], b = clusters[l[1]], v = r(); p = { x: a.x + (b.x - a.x) * v + gauss(r) * 9, y: a.y + (b.y - a.y) * v + gauss(r) * 9, z: a.z + (b.z - a.z) * v + gauss(r) * 9 }; }
+    else p = { x: (r() * 2 - 1) * S * 0.95, y: (r() * 2 - 1) * S * 0.95, z: (r() * 2 - 1) * S * 0.95 };
+    p.r = 0.75 + Math.pow(r(), 3) * 1.6; p.a = 0.35 + r() * 0.5; p.w = r() < 0.12 ? 1 : 0;
+    perm.push(p);
+  }
+  // hero letters
+  for (let g = 0; g < NG; g++) {
+    const gl = sampleGlyph(HERO[g], 1000 + g * 77), rr = rng(555 + g * 91);
+    const own = []; for (let q = 0; q < 6; q++) own.push((g * 5 + q * 3 + 1) % clusters.length);
+    const n = gl.pts.length;
+    const P = { n, ax: new Float32Array(n), ay: new Float32Array(n), xn: new Float32Array(n), bx: new Float32Array(n), by: new Float32Array(n), bz: new Float32Array(n),
+      gs: new Float32Array(n), ds: new Float32Array(n), ox: new Float32Array(n), oy: new Float32Array(n), ph: new Float32Array(n), rad: new Float32Array(n), ed: new Uint8Array(n) };
+    for (let i = 0; i < n; i++) {
+      const p = gl.pts[i];
+      P.ax[i] = p.x; P.ay[i] = p.y; P.xn[i] = p.xn; P.ed[i] = p.edge ? 1 : 0;
+      const b = clusterPoint(own[(rr() * own.length) | 0], rr, 0.85);
+      P.bx[i] = b.x; P.by[i] = b.y; P.bz[i] = b.z;
+      const j1 = rr(), j2 = rr();
+      P.gs[i] = 0.0 + 1.0 * (1 - p.xn) + 0.32 * j1;                 // leave the constellation (right-to-left stroke order)
+      P.ds[i] = SEG + 1.15 * (1 - p.xn) + 0.34 * j2;                // leave the letter
+      const rad = Math.abs(gauss(rr)) * 46 + 6;
+      P.ox[i] = rad; P.ph[i] = rr() * TAU; P.oy[i] = 0.6 + rr() * 0.9;
+      P.rad[i] = 0.95 + Math.pow(rr(), 2.5) * 0.9;
+    }
+    heroes.push({ gl, P });
+  }
+  // background letters (screen-anchored layout, world depth)
+  const lay = [
+    [170, 250, 900, "fill", 5, 0], [420, 880, 1500, "line", 0, 1], [760, 150, 2100, "fill", 8, 2], [1090, 930, 1250, "fill", 6, 3],
+    [1760, 210, 1700, "line", 0, 4], [1800, 840, 1000, "fill", 5, 5], [60, 620, 1900, "line", 0, 6], [1250, 90, 2500, "fill", 9, 7],
+    [930, 560, 2600, "fill", 10, 8], [1560, 1010, 2300, "line", 0, 9], [300, 80, 2600, "fill", 10, 10], [690, 1010, 2400, "fill", 9, 11],
+    [1900, 520, 2500, "line", 0, 12], [560, 420, 2900, "line", 0, 13]
+  ];
+  for (const [sx, sy, z, mode, blur, li] of lay) {
+    const font = "AmiriLocal";
+    bgs.push({ x: (sx - CX) * (z + F) / F, y: (sy - CY) * (z + F) / F, z, mode,
+      sp: glyphSprite(BGL[li], font, mode, blur, mode === "fill" ? "#B9A9DD" : "#CFC3EE"),
+      size: 520 + r() * 260, a: (mode === "fill" ? 0.24 : 0.42) * clamp(1.15 - z / 4200, 0.3, 1),
+      p1: r() * TAU, p2: r() * TAU, p3: r() * TAU, ax: 40 + r() * 70, ay: 30 + r() * 50, az: 120 + r() * 160, rot: (r() - 0.5) * 0.14 });
+  }
+  // two out-of-focus foreground letters (dark, large) for depth
+  bgs.push({ x: (120 - CX) * 0.5, y: (1000 - CY) * 0.5, z: -750, mode: "fg", sp: glyphSprite("س", "AmiriLocal", "fill", 16, "#4A2AA0"), size: 470, a: 0.5, p1: 1.1, p2: 2.0, p3: 0.4, ax: 26, ay: 16, az: 40, rot: 0.05 });
+  bgs.push({ x: (1840 - CX) * 0.47, y: (60 - CY) * 0.47, z: -800, mode: "fg", sp: glyphSprite("ن", "AmiriLocal", "fill", 18, "#452697"), size: 430, a: 0.45, p1: 4.0, p2: 0.7, p3: 2.2, ax: 22, ay: 18, az: 40, rot: -0.06 });
+  bgs.sort((a, b) => b.z - a.z);
+
+  // static background plate
+  bgCv = document.createElement("canvas"); bgCv.width = W; bgCv.height = H;
+  const b = bgCv.getContext("2d");
+  b.fillStyle = "#1E0A47"; b.fillRect(0, 0, W, H);
+  let g = b.createRadialGradient(W * 0.44, H * 0.46, 0, W * 0.44, H * 0.46, 1250);
+  g.addColorStop(0, "#30116E"); g.addColorStop(0.3, "#2A0F62"); g.addColorStop(0.62, "#1F0A49"); g.addColorStop(1, "#140532");
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(W * 0.70, H * 0.5, 0, W * 0.70, H * 0.5, 620);
+  g.addColorStop(0, "rgba(84,60,176,0.16)"); g.addColorStop(1, "rgba(84,60,176,0)");
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  // fine dither to stop banding
+  const id = b.getImageData(0, 0, W, H), dd = id.data, nr = rng(99);
+  for (let i = 0; i < dd.length; i += 4) { const n = (nr() - 0.5) * 5; dd[i] += n; dd[i + 1] += n; dd[i + 2] += n; }
+  b.putImageData(id, 0, 0);
+
+  tmpCv = document.createElement("canvas"); tmpCv.width = 900; tmpCv.height = 900; tmpCtx = tmpCv.getContext("2d");
+}
+
+// ---------------------------------------------------------------- camera
+let cyaw, syaw, cpit, spit, camD, bc, bs;
+function setCam(t, T) {
+  const w = TAU * t / T;
+  const yaw = 0.105 * Math.sin(w), pit = 0.035 * Math.sin(w + 1.3);
+  cyaw = Math.cos(yaw); syaw = Math.sin(yaw); cpit = Math.cos(pit); spit = Math.sin(pit);
+  camD = F - 85 * Math.cos(w);
+  const ba = 0.42 + 0.34 * Math.sin(w + 0.9);
+  bc = Math.cos(ba); bs = Math.sin(ba);
+}
+// world -> camera space
+function toCam(x, y, z, out) {
+  const x1 = x * cyaw - z * syaw, z1 = x * syaw + z * cyaw;
+  const y2 = y * cpit - z1 * spit, z2 = y * spit + z1 * cpit;
+  out[0] = x1; out[1] = y2; out[2] = z2 + camD;
+}
+// box-local -> camera
+function boxToCam(x, y, z, out) {
+  toCam(BOX.x + x * bc - z * bs, BOX.y + y, BOX.z + x * bs + z * bc, out);
+}
+const v = [0, 0, 0], v2 = [0, 0, 0];
+
+// ---------------------------------------------------------------- drawing helpers
+const COLS = [];
+(function () { const a = [205, 192, 238], b = [236, 203, 104]; for (let i = 0; i <= 6; i++) { const k = i / 6; COLS.push([Math.round(a[0] + (b[0] - a[0]) * k), Math.round(a[1] + (b[1] - a[1]) * k), Math.round(a[2] + (b[2] - a[2]) * k)]); } })();
+const NA = 5;
+let dotB, strB;
+function resetBuckets() { dotB = []; strB = []; for (let i = 0; i < 8 * NA; i++) { dotB.push([]); strB.push([]); } }
+function pushDot(ci, alpha, x, y, r) {
+  if (alpha <= 0.02) return; const ai = Math.min(NA - 1, (alpha * NA) | 0);
+  dotB[ci * NA + ai].push(x, y, r);
+}
+function pushStreak(ci, alpha, x, y, x0, y0, wdt) {
+  if (alpha <= 0.02) return; const ai = Math.min(NA - 1, (alpha * NA) | 0);
+  strB[ci * NA + ai].push(x, y, x0, y0, wdt);
+}
+function flushBuckets() {
+  for (let ci = 0; ci < 8; ci++) for (let ai = 0; ai < NA; ai++) {
+    const c = ci === 7 ? [255, 255, 255] : COLS[ci], al = (ai + 0.7) / NA;
+    const col = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + al.toFixed(3) + ")";
+    const s = strB[ci * NA + ai];
+    if (s.length) { ctx.strokeStyle = col; ctx.lineCap = "round"; ctx.lineWidth = 1.1; ctx.beginPath(); for (let i = 0; i < s.length; i += 5) { ctx.moveTo(s[i + 2], s[i + 3]); ctx.lineTo(s[i], s[i + 1]); } ctx.stroke(); }
+    const d = dotB[ci * NA + ai];
+    if (d.length) { ctx.fillStyle = col; ctx.beginPath(); for (let i = 0; i < d.length; i += 3) { const r = d[i + 2]; if (r < 1.05) ctx.rect(d[i] - r, d[i + 1] - r, r * 2, r * 2); else { ctx.moveTo(d[i] + r, d[i + 1]); ctx.arc(d[i], d[i + 1], r, 0, TAU); } } ctx.fill(); }
+  }
+}
+function line3(a, b, alpha, wdt, col) {
+  boxToCam(a[0], a[1], a[2], v); boxToCam(b[0], b[1], b[2], v2);
+  const s1 = F / v[2], s2 = F / v2[2];
+  ctx.strokeStyle = "rgba(" + (col || "200,188,236") + "," + alpha + ")"; ctx.lineWidth = wdt;
+  ctx.beginPath(); ctx.moveTo(CX + v[0] * s1, CY + v[1] * s1); ctx.lineTo(CX + v2[0] * s2, CY + v2[1] * s2); ctx.stroke();
+}
+
+function drawBgLetters(t, T, front) {
+  const w = TAU * t / T;
+  for (const b of bgs) {
+    if ((b.mode === "fg") !== front) continue;
+    const x = b.x + b.ax * Math.sin(w + b.p1), y = b.y + b.ay * Math.sin(w + b.p2), z = b.z + b.az * Math.sin(w + b.p3);
+    toCam(x, y, z, v); const s = F / v[2], size = b.size * s;
+    ctx.save(); ctx.globalAlpha = b.a;
+    ctx.translate(CX + v[0] * s, CY + v[1] * s); ctx.rotate(b.rot * Math.sin(w + b.p2 + 1));
+    ctx.drawImage(b.sp, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  }
+}
+
+function drawSpace() {
+  // floor grid
+  const n = 8;
+  for (let i = 0; i <= n; i++) {
+    const q = -S + (2 * S * i) / n, a = (i === 0 || i === n) ? 0.20 : 0.085;
+    line3([q, S, -S], [q, S, S], a, 1); line3([-S, S, q], [S, S, q], a, 1);
+  }
+  // back walls: sparse verticals / horizontals
+  for (let i = 0; i <= 4; i++) {
+    const q = -S + (2 * S * i) / 4;
+    line3([q, -S, S], [q, S, S], 0.055, 1); line3([-S, q, S], [S, q, S], 0.055, 1);
+    line3([-S, -S, q], [-S, S, q], 0.045, 1); line3([-S, q, -S], [-S, q, S], 0.045, 1);
+  }
+  // three axes from the back-left-bottom corner, with ticks
+  const O = [-S, S, S], E = S * 2 + 46;
+  line3(O, [-S + E, S, S], 0.62, 1.4, "228,220,247"); line3(O, [-S, S - E, S], 0.62, 1.4, "228,220,247"); line3(O, [-S, S, S - E], 0.62, 1.4, "228,220,247");
+  for (let i = 1; i <= 8; i++) {
+    const q = (2 * S * i) / 8, tk = i % 2 === 0 ? 11 : 6;
+    line3([-S + q, S, S], [-S + q, S - tk, S], 0.5, 1.1, "228,220,247");
+    line3([-S, S - q, S], [-S + tk, S - q, S], 0.5, 1.1, "228,220,247");
+    line3([-S, S, S - q], [-S, S - tk, S - q], 0.5, 1.1, "228,220,247");
+  }
+  // constellation links
+  for (const l of links) { const a = clusters[l[0]], b = clusters[l[1]]; line3([a.x, a.y, a.z], [b.x, b.y, b.z], 0.16, 0.9); }
+  // coordinate stems: cluster centre down to the floor, with a small foot ring
+  for (let i = 0; i < clusters.length; i++) {
+    const c = clusters[i];
+    line3([c.x, c.y, c.z], [c.x, S, c.z], 0.11, 0.8);
+    ctx.strokeStyle = "rgba(200,188,236,0.26)"; ctx.lineWidth = 0.9; ctx.beginPath();
+    for (let q = 0; q <= 20; q++) { const an = q * TAU / 20; boxToCam(c.x + Math.cos(an) * 9, S, c.z + Math.sin(an) * 9, v); const s = F / v[2]; if (q === 0) ctx.moveTo(CX + v[0] * s, CY + v[1] * s); else ctx.lineTo(CX + v[0] * s, CY + v[1] * s); }
+    ctx.stroke();
+  }
+}
+
+// cubic bezier scalar
+function bz(a, b, c, d, u) { const m = 1 - u; return m * m * m * a + 3 * m * m * u * b + 3 * m * u * u * c + u * u * u * d; }
+
+// ---------------------------------------------------------------- frame
+window.draw = function (t, T) {
+  setCam(t, T);
+  const w = TAU * t / T;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  ctx.drawImage(bgCv, 0, 0);
+  drawBgLetters(t, T, false);
+
+  // soft pool of light behind the letter stage
+  toCam(L0.x, L0.y, L0.z, v); const ls = F / v[2], lx = CX + v[0] * ls, ly = CY + v[1] * ls, lzc = v[2];
+  const Lc = [v[0], v[1], v[2]];
+  let g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 470);
+  g.addColorStop(0, "rgba(92,56,178,0.26)"); g.addColorStop(0.6, "rgba(70,40,150,0.09)"); g.addColorStop(1, "rgba(70,40,150,0)");
+  ctx.fillStyle = g; ctx.fillRect(lx - 480, ly - 480, 960, 960);
+
+  drawSpace();
+  resetBuckets();
+
+  // permanent constellation points
+  for (let i = 0; i < perm.length; i++) {
+    const p = perm[i]; boxToCam(p.x, p.y, p.z, v); const s = F / v[2];
+    const dep = clamp(1.5 - (v[2] - 1350) / 620, 0.35, 1.15);
+    pushDot(p.w ? 7 : 0, p.a * dep, CX + v[0] * s, CY + v[1] * s, p.r * s * (0.85 + 0.25 * dep));
+  }
+
+  // flight control points (camera space)
+  const c1o = [0, 0, 0], c2o = [0, 0, 0], c1i = [0, 0, 0], c2i = [0, 0, 0];
+  toCam(L0.x + 210, L0.y - 440, L0.z - 120, c1o); toCam(BOX.x - 330, BOX.y - 420, BOX.z - 60, c2o);   // out: over the top
+  toCam(BOX.x - 300, BOX.y + 430, BOX.z - 320, c1i); toCam(L0.x + 260, L0.y + 430, L0.z - 260, c2i);  // in: under, nearer the lens
+
+  const fills = [];
+  for (let gI = 0; gI < NG; gI++) {
+    const hero = heroes[gI], P = hero.P, tau = mod(t - gI * SEG, T);
+    const active = tau < SEG + 1.6 + TD + 2.2;
+    for (let i = 0; i < P.n; i++) {
+      boxToCam(P.bx[i], P.by[i], P.bz[i], v); const bx = v[0], by = v[1], bzz = v[2];
+      const gs = P.gs[i], ds = P.ds[i];
+      let x, y, z, col = 0, fly = 0, u = 0, inLetter = false, rest = false;
+      if (!active || tau < gs) { rest = true; }
+      else if (tau < gs + TG) { fly = 1; u = ease((tau - gs) / TG); col = smooth(u * 1.25); }
+      else if (tau < ds) { inLetter = true; col = 1; }
+      else if (tau < ds + TD) { fly = 2; u = ease((tau - ds) / TD); col = 1; }
+      else { rest = true; col = 1 - smooth((tau - ds - TD) / 2.0); }
+
+      if (rest) {
+        const s = F / bzz, dep = clamp(1.5 - (bzz - 1350) / 620, 0.35, 1.15);
+        pushDot(Math.round(col * 6), (0.5 + 0.35 * col) * dep, CX + bx * s, CY + by * s, P.rad[i] * s * (0.85 + 0.25 * dep) * (1 + 0.25 * col));
+        continue;
+      }
+      const axc = Lc[0] + P.ax[i], ayc = Lc[1] + P.ay[i], azc = Lc[2];
+      if (inLetter) {
+        // settle shimmer just after arriving
+        const k = 1 - smooth((tau - gs - TG) / 0.5);
+        const s = F / azc;
+        const fa = fillAlphaAt(tau, P.xn[i]);
+        pushDot(6, (P.ed[i] ? 0.95 : 0.8) * (1 - 0.72 * fa), CX + (axc + Math.cos(P.ph[i]) * 5 * k) * s, CY + (ayc + Math.sin(P.ph[i]) * 5 * k) * s, (1.15 + 0.5 * k) * s);
+        continue;
+      }
+      // flight
+      for (let pass = 0; pass < 2; pass++) {
+        const uu = pass === 0 ? u : Math.max(0, u - 0.006 - 0.014 * Math.sin(Math.PI * u));
+        let px, py, pz;
+        if (fly === 1) { const q = uu; px = bz(bx, c1i[0], c2i[0], axc, q); py = bz(by, c1i[1], c2i[1], ayc, q); pz = bz(bzz, c1i[2], c2i[2], azc, q); }
+        else { const q = uu; px = bz(axc, c1o[0], c2o[0], bx, q); py = bz(ayc, c1o[1], c2o[1], by, q); pz = bz(azc, c1o[2], c2o[2], bzz, q); }
+        const bump = Math.pow(Math.sin(Math.PI * uu), 1.3), an = P.ph[i] + uu * 4.2 * P.oy[i];
+        px += Math.cos(an) * P.ox[i] * bump; py += Math.sin(an) * P.ox[i] * bump * 0.8; pz += Math.sin(an * 0.7 + 1) * P.ox[i] * bump * 1.2;
+        const s = F / pz;
+        if (pass === 0) { x = CX + px * s; y = CY + py * s; z = pz; v2[0] = s; }
+        else { v2[1] = CX + px * s; v2[2] = CY + py * s; }
+      }
+      const s = v2[0], ci = Math.round(col * 6);
+      const near = clamp(1.25 - (z - 1150) / 900, 0.45, 1.2);
+      const mid = Math.sin(Math.PI * u);
+      pushStreak(ci, 0.5 * mid * near, x, y, v2[1], v2[2], 1.2);
+      pushDot(ci, (0.62 + 0.3 * col) * near, x, y, (1.05 + 0.5 * mid) * s * (0.9 + 0.2 * near));
+    }
+    // solid foil glyph, wiped in / out right to left
+    const a = clamp((tau - 1.55) / 1.0, 0, 1), b2 = tau > SEG - 0.15 + 1.5 ? 0 : 1;
+    if (tau > 1.5 && tau < SEG + 1.5) fills.push({ hero, tau });
+  }
+
+  // foil glyph(s) under the dots
+  for (const f of fills) drawFill(f.hero, f.tau, lx, ly, ls);
+  flushBuckets();
+
+  drawBgLetters(t, T, true);
+
+  // vignette
+  g = ctx.createRadialGradient(CX, CY, 520, CX, CY, 1180);
+  g.addColorStop(0, "rgba(12,3,34,0)"); g.addColorStop(1, "rgba(12,3,34,0.62)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+};
+
+// fill wipe: appears from the right edge leftward once points have landed; leaves the same way
+const IN0 = 1.72, IN_SPAN = 1.0, OUT0 = SEG - 0.12, OUT_SPAN = 1.15, SOFT = 0.16;
+function fillAlphaAt(tau, xn) {
+  const fin = 1 - (tau - IN0) / IN_SPAN;                    // visible where xn > fin
+  const fout = 1 - (tau - OUT0) / OUT_SPAN;                 // visible where xn < fout
+  return smooth((xn - fin) / SOFT) * smooth((fout - xn) / SOFT);
+}
+function drawFill(hero, tau, lx, ly, ls) {
+  const gl = hero.gl, sw = gl.sw, sh = gl.sh;
+  const fin = 1 - (tau - IN0) / IN_SPAN, fout = 1 - (tau - OUT0) / OUT_SPAN;
+  if (fin > 1.05 || fout < -SOFT) return;
+  tmpCtx.setTransform(1, 0, 0, 1, 0, 0); tmpCtx.globalCompositeOperation = "source-over";
+  tmpCtx.clearRect(0, 0, 900, 900);
+  tmpCtx.drawImage(gl.sprite, 0, 0);
+  tmpCtx.globalCompositeOperation = "source-atop";
+  { const q = (tau - 1.9) / 3.0, sx0 = sw * (1.25 - 1.7 * q), bw = sw * 0.22;
+    const sg = tmpCtx.createLinearGradient(sx0 - bw, 0, sx0 + bw, bw * 1.2);
+    sg.addColorStop(0, "rgba(255,249,222,0)"); sg.addColorStop(0.5, "rgba(255,249,222,0.34)"); sg.addColorStop(1, "rgba(255,249,222,0)");
+    tmpCtx.fillStyle = sg; tmpCtx.fillRect(0, 0, sw, sh); }
+  tmpCtx.globalCompositeOperation = "destination-in";
+  const pad = 6, gw = sw - pad * 2;
+  const X = (xn) => pad + xn * gw;
+  if (fin > -SOFT) {
+    const g = tmpCtx.createLinearGradient(X(fin), 0, X(fin + SOFT), 0);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
+    tmpCtx.fillStyle = g; tmpCtx.fillRect(0, 0, 900, 900);
+  }
+  if (fout < 1 + SOFT) {
+    const g = tmpCtx.createLinearGradient(X(fout - SOFT), 0, X(fout), 0);
+    g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    tmpCtx.fillStyle = g; tmpCtx.fillRect(0, 0, 900, 900);
+  }
+  const k = gl.k * ls, dw = sw * k, dh = sh * k;
+  ctx.save();
+  ctx.globalAlpha = 0.94;
+  ctx.shadowColor = "rgba(9,2,28,0.55)"; ctx.shadowBlur = 34; ctx.shadowOffsetX = -10; ctx.shadowOffsetY = 26;
+  ctx.drawImage(tmpCv, 0, 0, sw, sh, lx - dw / 2, ly - dh / 2, dw, dh);
+  ctx.restore();
+}
+
+window.ready = Promise.all([
+  document.fonts.load('400 100px "AmiriLocal"', "عقض"),
+  document.fonts.load('400 100px "KufiLocal"', "ه")
+]).then(init);
+</script>
+</body>
+</html>

@@ -769,6 +769,24 @@
    "at": "2026-12-11T20:47+00:00",
    "title": "Better AI Stock for 2027: SpaceX vs. Anthropic",
    "skipped": true
+  },
+  "oracle stock is down 61  before earnings  buy the dip": {
+   "at": "2026-12-12T01:05+00:00",
+   "title": "Oracle Stock Is Down 61% Before Earnings. Buy the Dip?",
+   "week": "2026-12-12-brk-oracle-ai-spending-openai-en",
+   "twin": "2026-12-12-brk-oracle-ai-spending-openai-ar"
+  },
+  "microsoft urges inactive copilot users to log in by dec 31 to save data": {
+   "at": "2026-12-12T06:57+00:00",
+   "title": "Microsoft urges inactive Copilot users to log in by Dec 31 to save data",
+   "week": "2026-12-12-brk-copilot-data-deadline-en",
+   "twin_skipped": true
+  },
+  "ex openai and anthropic safety insiders turn to lawmakers to rein in former empl": {
+   "at": "2026-12-13T01:08+00:00",
+   "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+   "week": "2026-12-13-brk-ai-safety-insiders-lawmakers-en",
+   "twin": "2026-12-13-brk-ai-safety-insiders-lawmakers-ar"
   }
  }
 }

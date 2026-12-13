@@ -1,0 +1,33 @@
+{
+  "slug": "security-pulse-filter",
+  "key": "macro patch cords, one pulse stopped at an inline filter",
+  "says": "Network traffic is checked at a control point: light pulses run along fibre patch cords in a caged rack, most pass straight through a small inline filter module, and one differently coloured pulse reaches it and stops dead. Security here is a control on the wire, quiet and deliberate, not a dramatic hack.",
+  "topics": [
+    "cybersecurity",
+    "firewalls and network filtering",
+    "blocked attacks",
+    "AI security testing and red-teaming",
+    "data poisoning and malicious inputs",
+    "security controls and guardrails",
+    "national cyber security agencies",
+    "zero trust",
+    "critical infrastructure protection"
+  ],
+  "avoid": "Lines about a breach that succeeded, data that was stolen or leaked, or damage done (here the attack is stopped). Lines about physical security, data sovereignty or where data is stored (use sovereign-data-vault). Lines about prompt injection inside documents or chat. Lines about speed, bandwidth or connectivity growth with no security angle. Specific named companies, products or agencies.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 44,
+  "sec_per_frame_1440": 77,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#F59E0B",
+    "warm white key ~4000K",
+    "violet ambient #6A4BDC / haze #5a48c0 on #0B0A2A"
+  ],
+  "timing_note": "GitHub runner, 16 spp, wall time per frame including the ~3 s scene build. 1080p: 41-48 s on the final stills run (an earlier run of a heavier version took 79-88 s on a slower runner). 1440p: 74-79 s on the final timing run; one run of the same settings on a slow runner took 146 s. Render-only: 72-78 s at 1440p.",
+  "amber_stop_frames": "the amber pulse stops at frames ~94 and ~244 and fades out over ~1.4 s"
+}

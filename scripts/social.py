@@ -119,10 +119,12 @@ def post(only: str | None) -> int:
                     print(f"cover not fetched for {e['id']}: {exc}")
         return dest
     # First ask Buffer again about posts an earlier run left unconfirmed (they are often live by now).
-    settled = (social.settle_unconfirmed(queue, social.Buffer(os.environ["BUFFER_API_KEY"]))
-               if os.environ.get("BUFFER_API_KEY") and not only else [])
-    lines = settled + social.post_due(queue, cfg, fetch, social.posters(cfg), only=only)
-    social.save_queue(QUEUE, queue)
+    try:
+        settled = (social.settle_unconfirmed(queue, social.Buffer(os.environ["BUFFER_API_KEY"]))
+                   if os.environ.get("BUFFER_API_KEY") and not only else [])
+        lines = settled + social.post_due(queue, cfg, fetch, social.posters(cfg), only=only)
+    finally:   # what already went out is saved even if the run breaks: unsaved, it is posted again next hour (H2)
+        social.save_queue(QUEUE, queue)
     print("\n".join(lines) or "nothing due")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary and lines:

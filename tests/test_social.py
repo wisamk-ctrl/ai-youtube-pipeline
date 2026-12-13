@@ -252,7 +252,7 @@ def test_linkedin_uploads_in_parts_waits_for_processing_then_posts(tmp_path):
 
 def test_linkedin_caption_links_the_channel_and_caps_tags_per_platform(tmp_path, monkeypatch):
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: "")
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: "")
     cfg = {"publish": {"hashtags_en": [f"#T{i}" for i in range(12)]},
            "social": {"channel_url": "https://www.youtube.com/@AIThisWeekME",
                       "platforms": ["linkedin", "tiktok"], "require_approval": True}}
@@ -572,7 +572,7 @@ def test_settings_route_tiktok_through_buffer():
 
 def test_captions_link_the_latest_episode_when_one_is_public(monkeypatch):
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: "https://youtu.be/abc")
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: "https://youtu.be/abc")
     cfg = {"publish": {}, "social": {"channel_url": "https://www.youtube.com/@AIThisWeekME"}}
     yt = social.caption({"title": "S"}, cfg, "en", "youtube")
     assert "Latest full episode: https://youtu.be/abc" in yt and "Channel: https://www.youtube.com/@AIThisWeekME" in yt
@@ -582,7 +582,7 @@ def test_captions_link_the_latest_episode_when_one_is_public(monkeypatch):
 def test_a_short_with_a_licensed_photo_credits_its_author_and_licence(tmp_path, monkeypatch):
     """CC BY / BY-SA photos need attribution where they are shown: the Short's own caption."""
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: None)
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: None)
     cfg = {"publish": {}, "social": {}}
     credits = [{"provider": "Wikimedia Commons", "author": "Jane Doe", "license": "CC BY-SA 4.0", "title": "File:a.jpg"},
                {"provider": "pixabay", "author": "someone"}]
@@ -604,7 +604,7 @@ def test_plan_week_reads_the_photo_credits_of_the_render(tmp_path):
 def test_a_short_that_asks_leads_its_caption_with_the_question_and_carries_it_to_the_queue(tmp_path, monkeypatch):
     """Founder 2026-11-27: the question is the caption's first line on every platform."""
     from pipeline.publish import playlists
-    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None: None)
+    monkeypatch.setattr(playlists, "latest_episode_url", lambda root=None, **k: None)
     q = "Would your company trust one cloud provider now?"
     for platform in ("youtube", "tiktok", "instagram", "linkedin", "facebook"):
         text = social.caption({"title": "Six Outages", "question": q}, CFG, "en", platform)
@@ -803,3 +803,95 @@ def test_settle_never_touches_unconfirmed_posts_from_other_services():
          {"id": "s#2", "posts": {"tiktok": {"status": "posted", "via": "buffer", "buffer_id": "p2"}}}]
     assert social.settle_unconfirmed(q, bf) == [] and http.calls == []
     assert q[0]["posts"]["instagram"]["status"] == "unconfirmed"
+
+
+# ── Instagram through our own Meta app (2026-12-12): a Facebook-login token (EAA…) on graph.facebook.com ─────
+IG_CFG = {**CFG, "social": {**CFG["social"], "platforms": ["instagram"], "instagram_user_id": "1784"}}
+IG_ENTRY = {"url": "https://example.com/a.mp4", "title": "Clip", "captions": {"instagram": "IG text"}}
+
+
+def test_instagram_with_a_given_account_posts_on_the_facebook_graph_host():
+    http = FakeHttp({("POST", "/1784/media_publish"): {"id": "M1"}, ("POST", "/1784/media"): {"id": "C1"},
+                     ("GET", "/C1"): {"status_code": "FINISHED"}, ("GET", "/M1"): {"permalink": "https://www.instagram.com/reel/X/"},
+                     ("GET", "/1784"): {"username": "aithisweekme"}})
+    ig = social.Instagram("tok", base=social.FB_GRAPH, uid="1784", http=http, sleep=lambda s: None)
+    assert ig.whoami() == "aithisweekme"
+    assert ig.post_reel("https://x/v.mp4", "caption") == "M1" and ig.stage == "done"
+    assert ig.permalink("M1") == "https://www.instagram.com/reel/X/"
+    assert all(u.startswith("https://graph.facebook.com/v23.0/") for m, u, kw in http.calls)
+    assert not any(u.endswith("/me") for m, u, kw in http.calls)          # the account is given, not looked up
+
+
+def _own_app(monkeypatch, whoami=lambda self: "aithisweekme"):
+    for k in ("INSTAGRAM_TOKEN", "BUFFER_API_KEY", "COMPOSIO_API_KEY", "INSTAGRAM_USER_ID"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("INSTAGRAM_GRAPH_TOKEN", "EAAtoken")
+    monkeypatch.setattr(social.Instagram, "whoami", whoami)
+    monkeypatch.setattr(social.Instagram, "permalink", lambda self, mid: f"https://www.instagram.com/reel/{mid}/")
+
+
+def test_own_app_token_posts_the_reel_and_records_its_link(monkeypatch):
+    _own_app(monkeypatch)
+    seen = {}
+
+    def reel(self, url, text, cover_url="", **kw):
+        seen.update(base=self.base, uid=self.uid, url=url, text=text)
+        self.ai_label, self.cover, self.stage = "set", "no cover", "done"
+        return "M1"
+    monkeypatch.setattr(social.Instagram, "post_reel", reel)
+    res = social.posters(IG_CFG)["instagram"](IG_ENTRY, None)
+    assert res == {"media_id": "M1", "url": "https://www.instagram.com/reel/M1/", "via": "own app", "ai_label": "set"}
+    assert seen == {"base": social.FB_GRAPH, "uid": "1784", "url": "https://example.com/a.mp4", "text": "IG text"}
+
+
+def test_own_app_token_that_does_not_answer_leaves_instagram_with_the_relay(monkeypatch):
+    def refused(self):
+        raise RuntimeError("Instagram: HTTP 400 [190]: Invalid OAuth access token")
+    _own_app(monkeypatch, whoami=refused)
+    assert "instagram" not in social.posters(IG_CFG)                       # no relay either: not connected
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: {"via": "composio"})
+    assert social.posters(IG_CFG)["instagram"](IG_ENTRY, None) == {"via": "composio"}
+
+
+def test_own_app_needs_the_account_id_or_the_relay_carries_it(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: {"via": "composio"})
+    cfg = {**IG_CFG, "social": {k: v for k, v in IG_CFG["social"].items() if k != "instagram_user_id"}}
+    assert social.posters(cfg)["instagram"](IG_ENTRY, None) == {"via": "composio"}
+
+
+def test_own_app_refusing_before_anything_is_published_falls_back_to_the_relay(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: {"via": "composio"})
+
+    def refuses_container(self, url, text, cover_url="", **kw):
+        self.stage = "create"
+        raise RuntimeError("Instagram: HTTP 400 [100]: Invalid parameter")
+    monkeypatch.setattr(social.Instagram, "post_reel", refuses_container)
+    res = social.posters(IG_CFG)["instagram"](IG_ENTRY, None)
+    assert res["via"] == "composio" and res["note"].startswith("own app refused")
+
+
+def test_own_app_failing_at_publish_is_never_sent_again_through_the_relay(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("COMPOSIO_API_KEY", "c")
+    sent = []
+    monkeypatch.setattr(social.Composio, "post", lambda self, *a, **kw: sent.append(a) or {"via": "composio"})
+
+    def fails_at_publish(self, url, text, cover_url="", **kw):
+        self.stage = "publish"
+        raise RuntimeError("Instagram: HTTP 500: unknown")
+    monkeypatch.setattr(social.Instagram, "post_reel", fails_at_publish)
+    with pytest.raises(social.Unconfirmed):
+        social.posters(IG_CFG)["instagram"](IG_ENTRY, None)
+    assert sent == []
+
+
+def test_an_instagram_login_token_still_comes_first(monkeypatch):
+    _own_app(monkeypatch)
+    monkeypatch.setenv("INSTAGRAM_TOKEN", "IGAAtoken")
+    monkeypatch.setattr(social, "instagram_poster", lambda cfg: "login-route")
+    assert social.posters(IG_CFG)["instagram"] == "login-route"

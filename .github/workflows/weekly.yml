@@ -338,7 +338,7 @@ jobs:
             const which = '${{ needs.script.result }}' === 'failure' ? 'script' : 'render';
             const { WEEK: week, PHASE: phase } = process.env;
             const detail = (which === 'script' ? process.env.SCRIPT_ERROR : process.env.RENDER_ERROR) ||
-              '_No error text was captured (the job failed before the pipeline ran); see the run log._';
+              '_No error text reached this alert. Either GitHub withheld it because it may contain secret values (the run log shows "Skip output ... may contain secret"), or the job failed before the pipeline ran. See the run log._';
             const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             // The exact title, week included (2026-12-09: a prefix match put the English breaking Short's failure on
             // s1e07's issue #216). Another week's or phase's open alert is never touched.
@@ -619,7 +619,7 @@ jobs:
         run: |
           exec > >(tee -a "$RUNNER_TEMP/phase.log") 2>&1   # the alert quotes the log's tail
           SHORTS=""; [ -n "${{ inputs.shorts }}" ] && SHORTS="--shorts ${{ inputs.shorts }}"
-          VURL=(); [ -n "$VIDEO_URL" ] && VURL=(--video-url "$VIDEO_URL")
+          VURL=(); [ -n "$VIDEO_URL" ] && VURL=("--video-url=$VIDEO_URL")   # one word: an id can start with "-" (2026-12-12)
           python run_pipeline.py ${{ inputs.phase }} --week ${{ inputs.week }} $SHORTS "${VURL[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         # A publish of the Mac's render (local_video) uploads the whole week: its 4K final exists only in this run's

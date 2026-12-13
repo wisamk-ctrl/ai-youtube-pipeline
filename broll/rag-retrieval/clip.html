@@ -1,0 +1,481 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0d0424;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+"use strict";
+// Retrieval-augmented generation as an open-book exam: an archive, a question, a look-up, an answer.
+// Everything is a pure function of t. Canvas 2D with a hand-rolled perspective camera.
+const W=1920,H=1080,DPR=window.devicePixelRatio||1,cv=document.getElementById('c');cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);let ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);
+function mk(){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);return [c,g];}
+const [fxC,fx]=mk();
+const PI=Math.PI,TAU=PI*2,DEG=PI/180;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,u)=>a+(b-a)*u;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const easeS=u=>.5-.5*Math.cos(PI*u);
+const sstep=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), norm=a=>mul(a,1/(len(a)||1));
+const mix3=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const rgb=(c,a)=>a===undefined?`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`:`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const UP=[0,1,0];
+// palette
+const AMBER=[245,158,11], CYAN=[34,211,238], MAG=[217,70,239], PINK=[255,79,163], COBALT=[29,78,216], AZURE=[59,130,246];
+const FOG=[22,10,62], LILAC=[185,169,221], PALE=[228,220,247], GOLD=[217,177,59], GOLDL=[243,226,160], GOLDD=[184,137,43];
+
+// ---------- camera ----------
+const CAM0=[0,1.75,6.7], F=1500;
+let cam={pos:CAM0,r:[1,0,0],u:[0,1,0],f:[0,0,-1]};
+function setCam(t,T){
+  const a=TAU*t/T;
+  const b=TAU*(t-7)/T, pos=[0.14*Math.sin(a)+0.02,1.75+0.04*Math.sin(a+1.1),6.72-0.44*Math.cos(b)];
+  const tgt=[0.05*Math.sin(a),2.32,-6];
+  const f=norm(sub(tgt,pos)), r=norm(cross(f,UP)), u=cross(r,f);
+  cam={pos,r,u,f};
+}
+function P(p){ // -> [sx,sy,z] or null
+  const dx=p[0]-cam.pos[0],dy=p[1]-cam.pos[1],dz=p[2]-cam.pos[2];
+  const z=dx*cam.f[0]+dy*cam.f[1]+dz*cam.f[2]; if(z<0.15) return null;
+  const x=dx*cam.r[0]+dy*cam.r[1]+dz*cam.r[2], y=dx*cam.u[0]+dy*cam.u[1]+dz*cam.u[2];
+  return [W/2+F*x/z, H/2-F*y/z, z];
+}
+function poly(pts){ // 3D points -> path; false if clipped
+  let q=P(pts[0]); if(!q) return false; ctx.beginPath(); ctx.moveTo(q[0],q[1]);
+  for(let i=1;i<pts.length;i++){q=P(pts[i]); if(!q) return false; ctx.lineTo(q[0],q[1]);}
+  ctx.closePath(); return true;
+}
+const cyl=(R,th,y)=>[R*Math.sin(th),y,-R*Math.cos(th)];
+
+// ---------- archive geometry (static, seeded) ----------
+const R1=9, R2=14.6, TH=0.5, Y0=0.14, T1=11, T2=24, BAY=15*DEG, PERIOD=19.5*DEG, ARC1=4, DEPTH=0.32;
+const ring1Top=Y0+T1*TH+0.06;
+function bayOf(th){const k=Math.round(th/PERIOD); return {k,off:th-k*PERIOD};}
+function fogCol(c,p,bright){
+  const d=len(sub(p,CAM0)); let f=1-Math.exp(-(d-3)/32); f=clamp(f);
+  const far=Math.hypot(p[0],p[2])>12, hf=1-(far?0.72:0.6)*sstep(far?4.5:4,12.5,p[1]);
+  const th=Math.atan2(p[0],-p[2])/DEG; bright*=0.95+0.5*Math.exp(-(th/45)*(th/45))*(1-0.4*sstep(2.2,6.5,p[1]));
+  if(far) c=mix3(mul(c,1.15),[34,84,214],0.42);
+  const o=mix3(c,far?[12,26,84]:FOG,f); return [o[0]*hf*bright,o[1]*hf*bright,o[2]*hf*bright];
+}
+const FAM=[[76,46,160],[100,64,192],[36,74,196],[60,116,232],[150,52,170],[154,134,210],[40,28,104],[204,190,236],[214,140,44],[226,112,84]];
+const FAMW=[.20,.17,.16,.07,.09,.10,.10,.04,.04,.03];
+const lampI=(k,tier)=>{const h=Math.abs(Math.sin(k*12.9898+tier*78.233)*43758.5453)%1; return h<0.08?0.3:0.62+0.38*h;};
+function pickFam(r){let x=r(),i=0;for(;i<FAMW.length-1;i++){x-=FAMW[i];if(x<0)break}return i;}
+const pre1=[],slabs1=[],post1=[],slabs2=[],post2=[],refl=[],lamps=[],strips=[],spills=[];
+function quadCyl(R,a,b,ya,yb){return [cyl(R,a,ya),cyl(R,b,ya),cyl(R,b,yb),cyl(R,a,yb)];}
+function hidden2(p){ // ring-2 point hidden behind a ring-1 bay (from base camera)
+  const dx=p[0]-CAM0[0],dz=p[2]-CAM0[2];
+  const A=dx*dx+dz*dz,B=2*(CAM0[0]*dx+CAM0[2]*dz),C=CAM0[0]*CAM0[0]+CAM0[2]*CAM0[2]-R1*R1;
+  const s=(-B+Math.sqrt(B*B-4*A*C))/(2*A); if(!(s>0&&s<1)) return false;
+  const x=CAM0[0]+s*dx,z=CAM0[2]+s*dz,y=CAM0[1]+s*(p[1]-CAM0[1]);
+  if(y>ring1Top-0.15) return false;
+  const th=Math.atan2(x,-z), b=bayOf(th);
+  return Math.abs(b.k)<=ARC1 && Math.abs(b.off)<BAY/2-2.2*DEG;
+}
+function fillShelf(R,th0,th1,y,tier,ringIdx,r,out,opts){
+  // fill one shelf run with slabs; believable variation: series runs, gaps, leaners, flat stacks
+  let th=th0+0.004; const maxH=TH-0.07;
+  const shade=(c,p,br,top)=>{ let o=fogCol(c,p,br); if(opts.lamp){const L=opts.lamp*(0.5+0.5*clamp(top)); o=mix3(mul(o,1+0.32*L),[250,176,70],0.24*L);} return o; };
+  while(th<th1-0.006){
+    const kind=r();
+    if(kind<0.085){ th+=(0.03+r()*0.12)/R; continue; }               // gap
+    if(kind<0.14 && ringIdx===1){                                      // flat stack
+      const w=(0.26+r()*0.08)/R; if(th+w>th1) break; const n=2+(r()*4|0); let yy=y;
+      for(let i=0;i<n;i++){const tk=0.03+r()*0.025, fam=pickFam(r), ww=w*(0.82+r()*0.18), o=(w-ww)*r();
+        const q=quadCyl(R+0.02,th+o,th+o+ww,yy,yy+tk-0.004);
+        out.push({p:q,c:shade(FAM[fam],q[0],0.9+r()*0.25,(yy-y)/maxH),th:th+w/2,tier,ring:ringIdx}); yy+=tk;}
+      th+=w+0.012/R; continue;
+    }
+    const n=1+(r()*r()*16|0), fam=pickFam(r), baseH=maxH*(0.58+r()*0.42), baseTk=opts.tk*(0.7+r()*0.75);
+    const series=r()<0.55, bandY=0.12+r()*0.5, hasBand=r()<0.5, setb=0.01+r()*0.05;
+    for(let i=0;i<n;i++){
+      const tk=baseTk*(series?1:0.75+r()*0.6)/R; if(th+tk>th1-0.004) break;
+      const h=clamp(baseH*(series?1-r()*0.03:0.8+r()*0.25),0.18,maxH);
+      const lean=(i===n-1&&r()<0.16)?(r()<.5?-1:1)*(0.04+r()*0.07)*h/R:0;
+      const Rs=R+setb+(series?0:r()*0.03), g=tk*0.13;
+      const q=[cyl(Rs,th+g,y),cyl(Rs,th+tk-g,y),cyl(Rs,th+tk-g+lean,y+h),cyl(Rs,th+g+lean,y+h)];
+      const br=(0.84+r()*0.3)*opts.bright;
+      const s={p:q,c:shade(FAM[fam],q[0],br,h/maxH),th:th+tk/2,tier,ring:ringIdx,h,tk:tk*R,Rs,y};
+      if(ringIdx===1){
+        if(y+h<1.55) s.top=[q[3],q[2],cyl(Rs+0.24,th+tk-g+lean,y+h),cyl(Rs+0.24,th+g+lean,y+h)], s.tc=shade(mix3(FAM[fam],LILAC,.25),q[0],br*1.15,h/maxH);
+        if(hasBand&&(series||r()<.4)){const by=y+h*bandY,bh=0.03+0.02*(fam%3), b2=r()<0.35;
+          s.band=[cyl(Rs,th+g,by),cyl(Rs,th+tk-g,by),cyl(Rs,th+tk-g,by+bh),cyl(Rs,th+g,by+bh)];
+          s.bc=shade(mix3(FAM[fam],fam===7?FAM[0]:(fam===2||fam===3?[190,226,250]:PALE),.45),q[0],br,bandY);
+          if(b2){const y2=by+bh+0.012; s.band2=[cyl(Rs,th+g,y2),cyl(Rs,th+tk-g,y2),cyl(Rs,th+tk-g,y2+0.008),cyl(Rs,th+g,y2+0.008)];}}
+      }
+      out.push(s); th+=tk;
+    }
+    if(r()<0.25) th+=0.01/R;
+  }
+}
+(function build(){
+  const r=rng(20261212);
+  // ring 1: bays with aisles
+  for(let k=-ARC1;k<=ARC1;k++){
+    const a=k*PERIOD-BAY/2,b=k*PERIOD+BAY/2,SUB=6;
+    for(let i=0;i<SUB;i++){const u0=lerp(a,b,i/SUB),u1=lerp(a,b,(i+1)/SUB);
+      const q=quadCyl(R1+DEPTH,u0,u1,0,ring1Top); pre1.push({p:q,c:fogCol([52,24,56],q[0],1)});}
+    for(let tier=0;tier<=T1;tier++){
+      const y=Y0+tier*TH;
+      for(let i=0;i<SUB;i++){const u0=lerp(a,b,i/SUB),u1=lerp(a,b,(i+1)/SUB);
+        if(y<1.7){const q=[cyl(R1-0.02,u0,y),cyl(R1-0.02,u1,y),cyl(R1+DEPTH,u1,y),cyl(R1+DEPTH,u0,y)]; pre1.push({p:q,c:fogCol([40,26,92],q[0],1)});}
+        if(tier>0){const q=quadCyl(R1+0.012,u0,u1,y-0.17,y-0.045); post1.push({p:q,c:[8,3,24],a:0.10,ao:1});}
+        let q=quadCyl(R1-0.02,u0,u1,y-0.045,y-0.009); post1.push({p:q,c:fogCol([78,58,150],q[0],1),tier});
+        q=quadCyl(R1-0.02,u0,u1,y-0.011,y); post1.push({p:q,c:fogCol([150,134,208],q[0],1),tier});
+      }
+      if(tier<T1){ const L=lampI(k,tier); fillShelf(R1,a+0.004,b-0.004,y,tier,1,r,slabs1,{tk:0.036,bright:1,lamp:L});
+        const yt=y+TH-0.045, top=[],bot=[]; for(let i=0;i<=SUB;i++){const u=lerp(a,b,i/SUB); top.push(cyl(R1+0.008,u,yt)); bot.unshift(cyl(R1+0.008,u,y));}
+        lamps.push({p:top.concat(bot),A:cyl(R1,k*PERIOD,yt),B:cyl(R1,k*PERIOD,y),I:L});
+        const la=lerp(a,b,0.14), lb=lerp(a,b,0.86), q=quadCyl(R1-0.012,la,lb,yt-0.016,yt-0.002); strips.push({p:q,c:mul(mix3(AMBER,[255,232,180],.55),0.55+0.45*L)}); }
+    }
+    spills.push({p:[cyl(R1-0.02,a,0),cyl(R1-0.02,b,0),cyl(R1-2.3,b,0),cyl(R1-2.3,a,0)],A:cyl(R1,k*PERIOD,0),B:cyl(R1-2.3,k*PERIOD,0)});
+    // uprights: aisle-facing side panels + front edges
+    for(const [th,sgn] of [[a,-1],[b,1]]){
+      const q=[cyl(R1-0.02,th,0),cyl(R1+DEPTH,th,0),cyl(R1+DEPTH,th,ring1Top),cyl(R1-0.02,th,ring1Top)];
+      post1.push({p:q,c:fogCol([44,26,96],q[0],1),side:1,n:mul([Math.cos(th),0,Math.sin(th)],sgn)});
+      const e=0.045/R1, q2=sgn<0?quadCyl(R1-0.025,th,th+e,0,ring1Top):quadCyl(R1-0.025,th-e,th,0,ring1Top);
+      post1.push({p:q2,c:fogCol([112,96,182],q2[0],1)});
+    }
+  }
+  // ring 2: continuous, taller, recedes upward into the dark
+  const A2=64*DEG,BW=8*DEG,r2=rng(77);
+  for(let tier=0;tier<T2;tier++){
+    const y=Y0+tier*TH;
+    for(let th=-A2;th<A2-1e-6;th+=BW){
+      const tmp=[]; fillShelf(R2,th+0.003,th+BW-0.003,y,tier,2,r2,tmp,{tk:0.062,bright:1.25});
+      for(const s of tmp){ if(!hidden2(s.p[0])&&!hidden2(s.p[2])){} else continue; slabs2.push(s);}
+      for(let i=0;i<2;i++){const u0=th+BW*i/2,u1=th+BW*(i+1)/2,q=quadCyl(R2-0.02,u0,u1,y-0.04,y);
+        if(!hidden2(q[0])||!hidden2(q[2])) post2.push({p:q,c:fogCol([92,110,210],q[0],1)});}
+    }
+  }
+  for(let th=-A2;th<=A2+1e-6;th+=BW){
+    for(let j=0;j<T2;j+=2){const y=Y0+j*TH,e=0.05/R2,q=quadCyl(R2-0.03,th-e,th+e,y-0.04,y+2*TH-0.04);
+      if(!hidden2(q[0])||!hidden2(q[2])) post2.push({p:q,c:fogCol([80,96,200],[q[0][0],y+TH,q[0][2]],1)});}
+  }
+  // floor reflection of the lowest tiers of ring 1
+  for(const s of slabs1) if(s.tier<3){ refl.push({p:s.p.map(v=>[v[0],-v[1],v[2]]),c:s.c,a:[.2,.12,.06][s.tier]}); }
+})();
+
+// near shelf ends, far out of focus, framing the shot (pure parallax dressing)
+const fore=[];
+(function(){ const r=rng(41);
+  for(const [xa,xb,z,sg] of [[-2.7,-1.68,4.3,-1],[1.74,2.8,4.2,1]]){
+    const q=(x0,x1,y0,y1,c)=>fore.push({p:[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],c});
+    q(xa,xb,-0.2,4.4,[10,4,28]);
+    const e=sg<0?xb:xa; q(e-0.03,e+0.03,-0.2,4.4,[40,28,92]);
+    for(let k=0;k<9;k++){ const y=0.02+k*0.47; q(xa,xb,y-0.035,y,[150,92,34]);
+      let x=sg<0?xa:xa+0.05; const end=sg<0?xb-0.05:xb; while(x<end-0.03){ if(r()<0.12){x+=0.05+r()*0.1;continue;} const w=0.022+r()*0.03,h=0.24+r()*0.16; const f=FAM[pickFam(r)];
+        q(x+0.003,Math.min(x+w,end)-0.003,y,y+h,mul(f,0.4+r()*0.25)); x+=w; } } }
+})();
+// ---------- the story: timings ----------
+const PROBE0=[0,3.0,0.6];
+const SW0=-66*DEG,SW1=66*DEG,SWA=0.8,SWB=2.7;
+const sweepAng=t=>lerp(SW0,SW1,easeS(seg(t,SWA,SWB)));
+const sweepTime=th=>SWA+(SWB-SWA)*Math.acos(1-2*clamp((th-SW0)/(SW1-SW0)))/PI;
+// chosen slabs: nearest tall slab to each target
+const TARGETS=[[-41.5,6],[-22,8],[-3,7],[16.5,9],[37,6]];
+const chosen=[];
+TARGETS.forEach(([td,tier],i)=>{
+  let best=null,bd=1e9;
+  for(const s of slabs1){ if(s.tier!==tier||!s.h||s.h<0.36||s.chosen!==undefined) continue; const d=Math.abs(s.th-td*DEG); if(d<bd){bd=d;best=s;} }
+  best.chosen=i; const ts=sweepTime(best.th);
+  chosen.push({s:best,i,k:i-2,ts,a:ts+0.2,ret:9.7+0.07*i});
+});
+// candidates: slabs the sweep "considers"
+(function(){const r=rng(5); let n=0;
+  for(const s of slabs1){ if(s.h&&s.chosen===undefined&&s.tier>=3&&Math.abs(s.th)<60*DEG&&r()<0.012){s.cand=sweepTime(s.th);n++;} }
+})();
+
+// reading stand, core
+const PIV=[-0.50,0.84,3.70], CORE=[1.04,1.78,3.42], CR=0.29;
+const fanN=norm(add(norm(sub(CAM0,add(PIV,[0,0.95,0]))),[0,0.16,0]));
+const fanR=norm(cross(UP,fanN)), fanU=cross(fanN,fanR);
+function fanPose(k,g){
+  const ang=k*15.5*DEG*g;
+  const a1=add(mul(fanU,Math.cos(ang)),mul(fanR,Math.sin(ang)));
+  const c=add(add(PIV,mul(a1,1.05)),mul(fanN,0.014*k+0.05));
+  return {c,a0:fanN,a1,a2:cross(a1,fanN)};
+}
+function bez(p0,p1,p2,p3,u){const v=1-u;return [0,1,2].map(i=>v*v*v*p0[i]+3*v*v*u*p1[i]+3*v*u*u*p2[i]+u*u*u*p3[i]);}
+function slabState(ch,t){
+  const s=ch.s, th=s.th;
+  const out=ease(seg(t,ch.a,ch.a+0.5))-ease(seg(t,ch.ret+1.25,ch.ret+1.72));
+  const fly=ease(seg(t,ch.a+0.35,ch.a+1.75))-ease(seg(t,ch.ret,ch.ret+1.45));
+  const fan=ease(seg(t,3.95+0.04*ch.i,4.7+0.04*ch.i))-ease(seg(t,9.15,9.8));
+  const gold=sstep(ch.ts-0.05,ch.ts+0.3,t)*(1-sstep(ch.ret+1.5,ch.ret+1.9,t));
+  const d=0.30,h=s.h,Rc=s.Rs+d/2;
+  const rad=[Math.sin(th),0,-Math.cos(th)], tan=[Math.cos(th),0,Math.sin(th)];
+  const home=[Rc*rad[0],s.y+h/2,Rc*rad[2]];
+  const p0=add(home,mul(rad,-0.75*out));
+  const st=fanPose(ch.k,0), fp=fanPose(ch.k,fan);
+  const p1=add(add(home,mul(rad,-4.2)),[0,0.5,0]), p2=add(st.c,[0,1.15,-1.7]);
+  let c=bez(p0,p1,p2,st.c,fly); c=add(c,mul(sub(fp.c,st.c),fly));
+  let a0=norm(mix3(tan,fp.a0,fly)), a1=mix3(UP,fp.a1,fly);
+  a1=norm(sub(a1,mul(a0,dot(a1,a0)))); const a2=cross(a1,a0);
+  c=add(c,mul(fp.a1,0.012*fan*Math.sin(TAU*t/4+ch.i*1.3)));
+  const sc=lerp(1,1.44,fly);
+  return {c,a0,a1,a2,hs:[lerp(s.tk*0.37,0.006,fly),h/2*sc,d/2*sc],out,fly,fan,gold,ch};
+}
+// glyph layouts
+const pages=chosen.map((ch,i)=>{const r=rng(900+i*17),rows=[];const n=10+(r()*2|0);
+  for(let j=0;j<n;j++){const blocks=[];let x=(j>0&&r()<0.18)?0.1:0; const end=(r()<0.25)?0.45+r()*0.35:1;
+    while(x<end-0.08){const w=Math.min(0.08+r()*0.24,end-x);blocks.push([x,w]);x+=w+0.035;}
+    rows.push(blocks);}
+  const hi=1+(r()*3|0), hi2=hi+3+(r()*(n-hi-5)|0); return {rows,n,hi,hi2,head:0.3+r()*0.3};});
+
+// core mesh: icosphere (5-fold symmetric about the spin axis so the spin loops)
+function ico(){
+  const v=[[0,1,0]],lat=Math.atan(0.5);
+  for(let i=0;i<5;i++){const a=i*72*DEG;v.push([Math.cos(lat)*Math.cos(a),Math.sin(lat),Math.cos(lat)*Math.sin(a)]);}
+  for(let i=0;i<5;i++){const a=(i*72+36)*DEG;v.push([Math.cos(lat)*Math.cos(a),-Math.sin(lat),Math.cos(lat)*Math.sin(a)]);}
+  v.push([0,-1,0]); const f=[];
+  for(let i=0;i<5;i++){const j=(i+1)%5;f.push([0,1+j,1+i],[1+i,1+j,6+i],[1+j,6+j,6+i],[6+i,6+j,11]);}
+  return {v,f};
+}
+function subdiv(m){const v=m.v.slice(),f=[],c={};
+  const mid=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;if(c[k]===undefined){c[k]=v.length;v.push(norm(add(v[a],v[b])));}return c[k];};
+  for(const [a,b,d] of m.f){const ab=mid(a,b),bd=mid(b,d),da=mid(d,a);f.push([a,ab,da],[b,bd,ab],[d,da,bd],[ab,bd,da]);}
+  return {v,f};}
+const ICO0=ico(), ICO1=subdiv(ICO0);
+function rotMesh(m,spin,tilt,R,c){
+  const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(tilt),st=Math.sin(tilt);
+  return m.v.map(p=>{const x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs,y=p[1];
+    const y2=y*ct-z*st,z2=y*st+z*ct; const x3=x*Math.cos(.25)-y2*Math.sin(.25),y3=x*Math.sin(.25)+y2*Math.cos(.25);
+    return [c[0]+R*x3,c[1]+R*y3,c[2]+R*z2];});
+}
+
+// ---------- drawing ----------
+const [bgC,bgG]=mk();
+(function(){const g=bgG;const l=g.createLinearGradient(0,0,0,H);
+  l.addColorStop(0,'#070a28');l.addColorStop(.32,'#0b1648');l.addColorStop(.62,'#1c0a44');l.addColorStop(1,'#12052e');
+  g.fillStyle=l;g.fillRect(0,0,W,H);})();
+const [vigC,vigG]=mk();
+(function(){const g=vigG;const r=g.createRadialGradient(W/2,H*.56,H*.38,W/2,H*.56,H*1.08);
+  r.addColorStop(0,'rgba(6,3,24,0)');r.addColorStop(.6,'rgba(6,3,24,.16)');r.addColorStop(1,'rgba(6,3,24,.62)');
+  g.fillStyle=r;g.fillRect(0,0,W,H);
+  const l=g.createLinearGradient(0,0,0,H*.3);l.addColorStop(0,'rgba(6,3,24,.42)');l.addColorStop(1,'rgba(6,1,18,0)');
+  g.fillStyle=l;g.fillRect(0,0,W,H*.3);
+  // fine static grain to avoid banding
+  const r2=rng(3),id=g.getImageData(0,0,vigC.width,vigC.height),d=id.data; for(let i=0;i<d.length;i+=4){const n=(r2()-.5)*5; d[i]=clamp(d[i]+n,0,255);d[i+1]=clamp(d[i+1]+n,0,255);d[i+2]=clamp(d[i+2]+n*1.3,0,255);} g.putImageData(id,0,0);
+})();
+function fillQ(it){ if(!poly(it.p)) return; ctx.fill(); }
+function drawQuads(list){ for(const it of list){
+    if(it.side){ if(dot(it.n,sub(cam.pos,it.p[0]))<=0) continue; }
+    ctx.fillStyle=it.a!==undefined?rgb(it.c,it.a):rgb(it.c); fillQ(it); } }
+function glow(p,rad,col,a){ const q=P(p); if(!q) return; const r=rad*F/q[2];
+  const g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r); g.addColorStop(0,rgb(col,a)); g.addColorStop(.35,rgb(col,a*.35)); g.addColorStop(1,rgb(col,0));
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(q[0],q[1],r,0,TAU); ctx.fill(); return q; }
+function floorCircle(c,r,n=72,a0=0,a1=TAU){ ctx.beginPath(); let st=false;
+  for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n),q=P([c[0]+r*Math.sin(a),c[1],c[2]-r*Math.cos(a)]); if(!q){st=false;continue;} if(!st){ctx.moveTo(q[0],q[1]);st=true;} else ctx.lineTo(q[0],q[1]);} }
+function drawFloor(t,sw){
+  const hz=P([0,0,-60]); const y0=hz?hz[1]:H*.5;
+  const g=ctx.createLinearGradient(0,y0,0,H); g.addColorStop(0,'#1a0b46');g.addColorStop(.25,'#24105a');g.addColorStop(.7,'#1b0d4c');g.addColorStop(1,'#100830');
+  ctx.fillStyle=g; ctx.fillRect(0,y0,W,H-y0);
+  // light pool under the reading area
+  ctx.save(); const c=P([0.1,0,3.2]); if(c){ ctx.translate(c[0],c[1]); ctx.scale(1,0.2); const R=900;
+    const rg=ctx.createRadialGradient(0,0,0,0,0,R); rg.addColorStop(0,'rgba(70,110,230,.26)'); rg.addColorStop(.5,'rgba(60,80,200,.10)'); rg.addColorStop(1,'rgba(60,80,200,0)');
+    ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.fill(); } ctx.restore();
+  // warm spill from the bay reading lights
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  for(const sp of spills){ const A=P(sp.A),B=P(sp.B); if(!A||!B||!poly(sp.p)) continue; const g=ctx.createLinearGradient(A[0],A[1],B[0],B[1]);
+    g.addColorStop(0,rgb(AMBER,.20)); g.addColorStop(.4,rgb(AMBER,.07)); g.addColorStop(1,rgb(AMBER,0)); ctx.fillStyle=g; ctx.fill(); }
+  ctx.restore();
+  // inlaid rings and radial joints
+  ctx.lineWidth=1.2;
+  for(const [r,a] of [[1.6,.20],[3.2,.17],[5.2,.14],[7.2,.11],[8.6,.16],[11.6,.07]]){ floorCircle([0,0,0],r,120); ctx.strokeStyle=rgb([120,170,250],a*1.15); ctx.stroke(); }
+  for(let k=-9;k<=9;k++){ const th=(k+.5)*PERIOD/2*1; const a=P(cyl(3.2,th,0)),b=P(cyl(8.6,th,0)); if(!a||!b) continue;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=rgb(LILAC,.07);ctx.stroke(); }
+  // search sweep on the floor: a soft sector of light turning around the probe's foot
+  if(sw.env>0.002){ ctx.save(); ctx.globalCompositeOperation='lighter';
+    const N=14; for(let i=0;i<N;i++){ const d0=-24+i*2.0, d1=d0+2.0, w=i<N-2?Math.pow((i+1)/(N-2),2.2):(N-i)/3;
+      const a0=sw.ang+d0*DEG,a1=sw.ang+d1*DEG; const pts=[cyl(0.5,a0,0),cyl(R1-0.1,a0,0),cyl(R1-0.1,a1,0),cyl(0.5,a1,0)];
+      if(poly(pts)){ ctx.fillStyle=rgb(CYAN,0.20*w*sw.env); ctx.fill(); } }
+    ctx.restore(); }
+}
+function sweepBoost(th,sw){ if(sw.env<=0) return 0; const d=(th-sw.ang)/DEG; return sw.env*(d>0?Math.exp(-(d/2.2)*(d/2.2)):Math.exp(d/9)); }
+function drawSlabs(list,t,sw,k){
+  for(const s of list){
+    if(s.chosen!==undefined) continue;
+    let c=s.c; const b=sweepBoost(s.th,sw);
+    if(b>0.01){ const hf=1-0.7*sstep(4,11,s.p[0][1]); c=mix3(c,k===1?[120,228,244]:[70,190,236],b*(k===1?0.62:0.5)*hf); }
+    if(s.cand!==undefined && t>s.cand && t<s.cand+2.2){ const e=Math.exp(-(t-s.cand)/0.55)*sstep(0,0.12,t-s.cand); c=mix3(c,[190,246,255],0.9*e); }
+    if(!poly(s.p)) continue; ctx.fillStyle=rgb(c); ctx.fill();
+    if(s.band){ if(poly(s.band)){ctx.fillStyle=rgb(b>0.01?mix3(s.bc,[200,244,252],b*.5):s.bc); ctx.fill();} if(s.band2&&poly(s.band2)){ctx.fill();} }
+    if(s.top){ if(poly(s.top)){ctx.fillStyle=rgb(s.tc); ctx.fill();} }
+  }
+}
+function box(st,faceFn){ // oriented box; returns visible faces drawn far->near
+  const {c,a0,a1,a2,hs}=st, ax=[a0,a1,a2], faces=[];
+  for(let i=0;i<3;i++) for(const sg of [-1,1]){
+    const n=mul(ax[i],sg), fc=add(c,mul(n,hs[i]));
+    if(dot(n,sub(cam.pos,fc))<=0) continue;
+    const j=(i+1)%3,k=(i+2)%3, u=mul(ax[j],hs[j]), v=mul(ax[k],hs[k]);
+    faces.push({i,sg,n,fc,pts:[sub(sub(fc,u),v),sub(add(fc,u),v),add(add(fc,u),v),add(sub(fc,u),v)],d:len(sub(fc,cam.pos))});
+  }
+  faces.sort((a,b)=>b.d-a.d); for(const f of faces) faceFn(f);
+}
+const LIGHT=norm([-0.35,0.75,0.55]);
+function drawSlab(st,t){
+  const ch=st.ch, pg=pages[ch.i], dist=len(sub(st.c,CAM0));
+  const fog=clamp(1-Math.exp(-(dist-3)/24))*0.85, g=st.gold;
+  // faint trail while flying
+  if(st.fly>0.02&&st.fly<0.98){ ctx.save(); ctx.lineCap='round';
+    const dir=(t<6)?-1:1; let prev=P(st.c);
+    for(let i=1;i<=10;i++){ const s2=slabState(ch,t+dir*i*0.035), q=P(s2.c); if(!q||!prev) break;
+      ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(q[0],q[1]); ctx.strokeStyle=rgb(GOLDL,0.22*(1-i/10)*Math.sin(PI*st.fly)); ctx.lineWidth=1.4; ctx.stroke(); prev=q; }
+    ctx.restore(); }
+  box(st,f=>{
+    const sh=0.62+0.38*Math.max(0,dot(f.n,LIGHT));
+    if(!poly(f.pts)) return;
+    if(f.i===0){ // the broad face: the page
+      const paper=mix3([218,209,243],FOG,fog), A=P(add(st.c,mul(st.a1,st.hs[1]))), B=P(sub(st.c,mul(st.a1,st.hs[1])));
+      if(A&&B){ const gr=ctx.createLinearGradient(A[0],A[1],B[0],B[1]); gr.addColorStop(0,rgb(mul(paper,Math.min(1.06,sh+0.05)))); gr.addColorStop(1,rgb(mul(mix3(paper,[255,200,120],0.16*st.fly),sh*0.88))); ctx.fillStyle=gr; } else ctx.fillStyle=rgb(mul(paper,sh));
+      if(st.fly>0.5){ ctx.save(); ctx.shadowColor='rgba(6,1,20,'+(0.55*sstep(0.5,1,st.fly))+')'; ctx.shadowBlur=30*DPR; ctx.shadowOffsetX=-6*DPR; ctx.shadowOffsetY=14*DPR; ctx.fill(); ctx.restore(); }
+      ctx.fill();
+      ctx.strokeStyle=rgb(mix3(GOLD,GOLDL,.35),0.95*g); ctx.lineWidth=clamp(1.2+2.2*3/dist*0.4,1.1,2.4); ctx.lineJoin='round'; ctx.stroke();
+      // glyph lines (drawn on whichever broad side faces the camera)
+      const ga=sstep(0.25,0.95,st.fly); if(ga<=0.01) return;
+      const hh=st.hs[1],hw=st.hs[2], mx=hw*0.2,my=hh*0.15, x0=-hw+mx, wid=2*hw-2*mx, top=hh-my, rowH=(2*hh-2*my-hh*0.2)/pg.n;
+      const right=mul(st.a2,f.sg), o=add(st.c,mul(st.a0,f.sg*(st.hs[0]+0.0006)));
+      const rect=(x,y,w,h)=>poly([add(add(o,mul(right,x)),mul(st.a1,y)),add(add(o,mul(right,x+w)),mul(st.a1,y)),add(add(o,mul(right,x+w)),mul(st.a1,y-h)),add(add(o,mul(right,x)),mul(st.a1,y-h))]);
+      // heading
+      if(rect(x0,top,wid*pg.head,hh*0.11)){ctx.fillStyle=rgb([29,66,190],0.92*ga);ctx.fill();}
+      const read=sstep(4.7+0.2*ch.i,5.5+0.2*ch.i,t)*(1-sstep(8.9,9.35,t))*st.fan, read2=sstep(6.3+0.2*ch.i,7.1+0.2*ch.i,t)*(1-sstep(8.9,9.35,t))*st.fan;
+      for(let j=0;j<pg.n;j++){ const y=top-hh*0.2-j*rowH, h1=(j===pg.hi||j===pg.hi+1), h2=(j===pg.hi2||j===pg.hi2+1), isHi=h1||h2, rd=h1?read:read2;
+        if(isHi&&rd>0.01){ if(rect(x0-mx*0.35,y+rowH*0.14,wid+mx*0.7,rowH*0.86)){ctx.fillStyle=rgb(GOLDL,0.55*rd);ctx.fill();}
+          if(rect(x0-mx*0.62,y+rowH*0.14,mx*0.16,rowH*0.86)){ctx.fillStyle=rgb(GOLD,0.95*rd);ctx.fill();} }
+        for(const [bx,bw] of pg.rows[j]){ if(!rect(x0+bx*wid,y,bw*wid,rowH*0.52)) continue;
+          ctx.fillStyle=isHi?rgb(mix3([62,58,170],[168,116,24],rd*0.95),0.88*ga):rgb(j%4===3?[60,96,200]:[86,66,170],0.74*ga); ctx.fill(); }
+      }
+    } else {
+      const edge=mix3(mix3([70,48,140],FOG,fog),mix3(GOLD,GOLDL,sh-0.5),g*0.9);
+      ctx.fillStyle=rgb(mul(edge,0.6+0.4*sh)); ctx.fill();
+    }
+  });
+}
+function column(base,top,r0,r1,c0,c1){
+  const a=P(base),b=P(top); if(!a||!b) return; const w0=r0*F/a[2],w1=r1*F/b[2];
+  const g=ctx.createLinearGradient(a[0]-w0,0,a[0]+w0,0); g.addColorStop(0,rgb(c0)); g.addColorStop(.38,rgb(c1)); g.addColorStop(1,rgb(mul(c0,.55)));
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(a[0]-w0,a[1]);ctx.lineTo(a[0]+w0,a[1]);ctx.lineTo(b[0]+w1,b[1]);ctx.lineTo(b[0]-w1,b[1]);ctx.closePath();ctx.fill();
+}
+function disc(c,r,fill,stroke,lw){ floorCircle(c,r,48); ctx.closePath(); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.2;ctx.stroke();} }
+function shadow(c,r,a){ const q=P(c); if(!q) return; ctx.save(); ctx.translate(q[0],q[1]); const R=r*F/q[2]; ctx.scale(1,0.22);
+  const g=ctx.createRadialGradient(0,0,0,0,0,R); g.addColorStop(0,`rgba(5,1,16,${a})`); g.addColorStop(.55,`rgba(5,1,16,${a*.45})`); g.addColorStop(1,'rgba(5,1,16,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.fill(); ctx.restore(); }
+function pedestal(b,h,rc,rd,tint,lit){
+  shadow(b,1.2,.5);
+  { const q=P(b); if(q){ ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(q[0],q[1]); ctx.scale(1,0.2); const R=1.5*F/q[2];
+    const g=ctx.createRadialGradient(0,0,0,0,0,R); g.addColorStop(0,rgb(tint,0.26*lit)); g.addColorStop(.45,rgb(tint,0.10*lit)); g.addColorStop(1,rgb(tint,0));
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.fill(); ctx.restore(); } }
+  disc([b[0],0,b[2]],rd*1.6,'#1a0b40',rgb(LILAC,.25)); disc([b[0],0.035,b[2]],rd*1.45,'#2a1562',rgb(LILAC,.5),1.3);
+  disc([b[0],0.05,b[2]],rc*2.2,'#3a2380',rgb(LILAC,.35),1);
+  column([b[0],0.04,b[2]],[b[0],h-0.03,b[2]],rc,rc*0.62,[60,44,130],[142,124,206]);
+  column([b[0],h-0.03,b[2]],[b[0],h,b[2]],rc*0.62,rd*0.9,[66,48,138],[150,132,212]);
+  disc([b[0],h,b[2]],rd,rgb(mix3([46,28,104],tint,lit*.3)),rgb(mix3(LILAC,tint,lit*.85),.85),1.5);
+  disc([b[0],h+0.004,b[2]],rd*0.72,null,rgb(mix3(LILAC,tint,lit*.6),.28),1);
+  disc([b[0],h+0.006,b[2]],rd*0.5,rgb(mix3([74,54,154],tint,lit*.55)),null);
+}
+function drawStand(lit){ pedestal([PIV[0],0,PIV[2]],1.10,0.055,0.30,AMBER,0.25+0.75*lit,[250,190,90]); }
+function drawCore(t,T,warm){
+  pedestal([CORE[0],0,CORE[2]],1.22,0.06,0.19,MAG,0.55+0.45*warm);
+  const spin=TAU/5*t/T, toCam=norm(sub(cam.pos,CORE)), toFan=norm(sub(add(PIV,[0,0.95,0]),CORE));
+  // halo (subtle)
+  glow(CORE,CR*2.0,MAG,0.10+0.08*warm);
+  const V=rotMesh(ICO1,spin,0.35,CR,CORE), faces=ICO1.f.map(f=>{const a=V[f[0]],b2=V[f[1]],c=V[f[2]],ctr=mul(add(add(a,b2),c),1/3);let n=norm(sub(ctr,CORE));return {p:[a,b2,c],n,fz:dot(n,toCam)};});
+  // orbit ring, back half
+  const ring=(front)=>{ ctx.beginPath(); let st=false; for(let i=0;i<=96;i++){const a=i/96*TAU; const lp=[Math.cos(a)*CR*1.5,Math.sin(a)*CR*1.5*0.34,Math.sin(a)*CR*1.5]; const wp=[CORE[0]+lp[0]*Math.cos(.3)-lp[1]*Math.sin(.3),CORE[1]+lp[0]*Math.sin(.3)+lp[1]*Math.cos(.3),CORE[2]+lp[2]];
+      const isF=dot(sub(wp,CORE),toCam)>0; if(isF!==front){st=false;continue;} const q=P(wp); if(!q){st=false;continue;} if(!st){ctx.moveTo(q[0],q[1]);st=true;} else ctx.lineTo(q[0],q[1]); }
+    ctx.strokeStyle=rgb(mix3([255,150,215],GOLDL,warm*.4),front?.8:.35); ctx.lineWidth=front?1.5:1.1; ctx.stroke(); };
+  ring(false);
+  for(const f of faces){ if(f.fz>=0) continue; if(!poly(f.p)) continue; ctx.fillStyle=rgb([62,14,92],.85); ctx.fill(); ctx.strokeStyle=rgb(PINK,.16); ctx.lineWidth=.8; ctx.stroke(); }
+  // nucleus
+  const V0=rotMesh(ICO0,-spin,0.9,CR*0.44,CORE), nf=ICO0.f.map(f=>{const a=V0[f[0]],b2=V0[f[1]],c=V0[f[2]],ctr=mul(add(add(a,b2),c),1/3),n=norm(sub(ctr,CORE));return {p:[a,b2,c],n,fz:dot(n,toCam)};}).filter(f=>f.fz>0);
+  glow(CORE,CR*0.95,mix3(MAG,[255,190,235],warm),0.26+0.26*warm);
+  for(const f of nf){ if(!poly(f.p)) continue; const sh=0.45+0.55*Math.max(0,dot(f.n,LIGHT));
+    ctx.fillStyle=rgb(mul(mix3(mix3([150,40,190],MAG,sh),mix3(PINK,[255,214,236],sh),warm),0.6+0.45*sh)); ctx.fill(); ctx.strokeStyle=rgb([255,200,236],.55); ctx.lineWidth=.8; ctx.stroke(); }
+  // glass shell, front
+  for(const f of faces){ if(f.fz<0) continue; if(!poly(f.p)) continue;
+    const lam=Math.max(0,dot(f.n,LIGHT)), rim=Math.pow(1-f.fz,2.2), wf=Math.max(0,dot(f.n,toFan))*warm;
+    let c=mix3([120,26,160],[236,100,244],lam*.7+rim*.5); c=mix3(c,GOLDL,wf*.4);
+    ctx.fillStyle=rgb(c,0.30+0.42*rim+0.18*lam); ctx.fill();
+    ctx.strokeStyle=rgb(mix3([255,190,236],GOLDL,wf),0.2+0.32*rim); ctx.lineWidth=.9; ctx.stroke(); }
+  ring(true);
+}
+function probeDraw(p,a,sz,col,hot){ hot=hot||[255,255,255]; if(a<=0.003) return; ctx.save(); ctx.globalCompositeOperation='lighter';
+  glow(p,0.34*sz,col||CYAN,0.30*a); const q=glow(p,0.09*sz,hot,0.95*a);
+  if(q){ ctx.beginPath(); ctx.arc(q[0],q[1],0.022*sz*F/q[2],0,TAU); ctx.fillStyle=rgb(hot,a); ctx.fill();
+    ctx.beginPath(); ctx.arc(q[0],q[1],0.15*sz*F/q[2],0,TAU); ctx.strokeStyle=rgb(col?[255,170,225]:[160,238,250],.4*a); ctx.lineWidth=1; ctx.stroke(); }
+  ctx.restore(); }
+
+window.draw=function(t,T){
+  t=((t%T)+T)%T; setCam(t,T);
+  ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  ctx.drawImage(bgC,0,0,W,H);
+  const sw={ang:sweepAng(t),env:sstep(SWA-0.1,SWA+0.5,t)*(1-sstep(SWB-0.25,SWB+0.45,t))};
+  drawFloor(t,sw);
+  // archive, far ring then near ring
+  { const main=ctx; ctx=fx; fx.clearRect(0,0,W,H); drawSlabs(slabs2,t,sw,2); drawQuads(post2); ctx=main;
+    ctx.save(); ctx.filter='blur('+(1.1*DPR)+'px)'; ctx.drawImage(fxC,0,0,W,H); ctx.restore(); }
+  drawQuads(pre1); drawSlabs(slabs1,t,sw,1);
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  for(const L of lamps){ const A=P(L.A),B=P(L.B); if(!A||!B||!poly(L.p)) continue; const g=ctx.createLinearGradient(A[0],A[1],B[0],B[1]);
+    g.addColorStop(0,rgb(AMBER,.50*L.I)); g.addColorStop(.4,rgb(AMBER,.15*L.I)); g.addColorStop(1,rgb(AMBER,0)); ctx.fillStyle=g; ctx.fill(); }
+  ctx.restore();
+  // sweep also lifts the shelf edges a little
+  for(const it of post1){ if(it.side){ if(dot(it.n,sub(cam.pos,it.p[0]))<=0) continue; }
+    let c=it.c; if(!it.ao&&!it.side&&sw.env>0){const th=Math.atan2(it.p[0][0],-it.p[0][2]),b=sweepBoost(th,sw); if(b>0.01) c=mix3(c,[150,236,250],b*.5);}
+    ctx.fillStyle=it.a!==undefined?rgb(it.c,it.a):rgb(c); fillQ(it); }
+  for(const it of strips){ ctx.fillStyle=rgb(it.c); fillQ(it); }
+  for(const it of refl){ ctx.fillStyle=rgb(it.c,it.a); fillQ(it); }
+  if(sw.env>0.002){ ctx.save(); ctx.globalCompositeOperation='lighter';
+    const N=16; for(let i=0;i<N;i++){ const d0=-20+i*1.5, d1=d0+1.5, w=i<N-2?Math.pow((i+1)/(N-2),2.4):(N-i)/3;
+      for(let j=0;j<4;j++){ const ya=j*ring1Top/4, yb=(j+1)*ring1Top/4; if(poly(quadCyl(R1-0.03,sw.ang+d0*DEG,sw.ang+d1*DEG,ya,yb))){ ctx.fillStyle=rgb(CYAN,0.16*w*sw.env*(1-j*0.2)); ctx.fill(); } } }
+    ctx.restore(); }
+  // states
+  const sts=chosen.map(ch=>slabState(ch,t));
+  // empty slots keep a small gold marker; shelved chosen slabs show a gold spine
+  for(const st of sts){ const s=st.ch.s;
+    if(st.out<0.02&&st.fly<0.02){ if(poly(s.p)){ ctx.fillStyle=rgb(mix3(s.c,mix3(GOLD,GOLDL,.3),st.gold)); ctx.fill(); } }
+    else { const q=[s.p[0],s.p[1],add(s.p[1],[0,0.02,0]),add(s.p[0],[0,0.02,0])]; if(poly(q)){ctx.fillStyle=rgb(GOLD,.8*st.gold);ctx.fill();} } }
+  // probe (the question)
+  const arr=ease(seg(t,0.05,0.95)), toCore=ease(seg(t,3.9,5.0));
+  let pp=bez([-1.9,3.9,5.2],[-1.2,3.9,3.2],[-0.2,3.3,1.4],PROBE0,arr);
+  pp=bez(pp,add(PROBE0,[0.5,-0.3,1.2]),add(CORE,[-0.1,0.9,-0.2]),CORE,toCore);
+  const pa=sstep(0.05,0.5,t)*(1-sstep(4.7,5.05,t)), ps=(1+0.06*Math.sin(TAU*t*0.5))*lerp(1,0.6,toCore);
+  // slabs in transit that are still far (behind the stand) draw before the furniture
+  const moving=sts.filter(s=>s.out>=0.02||s.fly>=0.02).sort((a,b)=>len(sub(b.c,cam.pos))-len(sub(a.c,cam.pos)));
+  for(const st of moving) if(st.fly<0.9) drawSlab(st,t);
+  if(toCore<0.5) probeDraw(pp,pa,ps);
+  const read=sstep(4.7,5.4,t)*(1-sstep(8.9,9.35,t));
+  const warm=sstep(4.8,5.9,t)*(1-sstep(9.6,10.9,t));
+  const present=sts.reduce((a,s)=>a+s.fly,0)/5;
+  drawStand(present);
+  // fanned pages (left to right so they overlap like a hand of cards)
+  for(const st of moving.filter(s=>s.fly>=0.9).sort((a,b)=>a.ch.k-b.ch.k)) drawSlab(st,t);
+  // strands: the core draws from the highlighted passages
+  if(read>0.01){ ctx.save(); ctx.lineCap='round';
+    for(const st of sts){ const pg=pages[st.ch.i], hh=st.hs[1], top=hh-hh*0.15, rowH=(2*hh-2*hh*0.15-hh*0.2)/pg.n;
+      const src=add(add(st.c,mul(st.a1,top-hh*0.2-(pg.hi+0.5)*rowH)),mul(st.a0,0.01));
+      const mid=add(mul(add(src,CORE),.5),[0,0.55+0.06*st.ch.k,0.25]);
+      const pt=u=>{const v=1-u;return [0,1,2].map(i=>v*v*src[i]+2*v*u*mid[i]+u*u*CORE[i]);};
+      const on=sstep(4.7+0.2*st.ch.i,5.4+0.2*st.ch.i,t)*(1-sstep(8.9,9.35,t));
+      ctx.beginPath(); for(let i=0;i<=28;i++){const q=P(pt(i/28*0.93)); if(!q) continue; if(i===0)ctx.moveTo(q[0],q[1]); else ctx.lineTo(q[0],q[1]);}
+      ctx.strokeStyle=rgb(GOLDL,0.5*on); ctx.lineWidth=1.5; ctx.stroke();
+      for(let m=0;m<4;m++){ let u=((t-4.7)*0.42+m/4+st.ch.i*0.13)%1; u=u*0.93; const q=P(pt(u)); if(!q) continue; const a=Math.sin(PI*u/0.93)*on;
+        ctx.beginPath(); ctx.arc(q[0],q[1],3.8,0,TAU); ctx.fillStyle=rgb(GOLDL,.95*a); ctx.fill();
+        ctx.beginPath(); ctx.arc(q[0],q[1],8,0,TAU); ctx.fillStyle=rgb(GOLD,.2*a); ctx.fill(); } }
+    ctx.restore(); }
+  drawCore(t,T,warm);
+  if(toCore>=0.5) probeDraw(pp,pa,ps);
+  // the answer leaves the core
+  { const u=seg(t,8.4,10.3), e=ease(u); if(u>0&&u<1){ const p=bez(CORE,add(CORE,[0.0,0.8,0.1]),add(CORE,[-0.2,1.5,0.5]),[0.45,3.25,4.4],e);
+      probeDraw(p,Math.sin(PI*u)**0.8,lerp(0.55,1.0,e),MAG,[255,214,240]); } }
+  { const main=ctx; ctx=fx; fx.clearRect(0,0,W,H); for(const it of fore){ ctx.fillStyle=rgb(it.c); fillQ(it); } ctx=main;
+    ctx.save(); ctx.filter='blur('+(9*DPR)+'px)'; ctx.drawImage(fxC,0,0,W,H); ctx.restore(); }
+  ctx.drawImage(vigC,0,0,W,H);
+};
+</script></body></html>

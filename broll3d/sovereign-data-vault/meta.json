@@ -1,0 +1,34 @@
+{
+  "slug": "sovereign-data-vault",
+  "key": "concrete vault blast door opens onto caged server racks",
+  "says": "Data that stays in the country is physically guarded: layers of concrete, blast doors, mantraps and locked cages stand between the outside world and the servers, and you only get through one controlled layer at a time.",
+  "topics": [
+    "data sovereignty",
+    "data residency",
+    "sovereign AI",
+    "in-country data centres",
+    "national AI infrastructure",
+    "data localisation law",
+    "security and access control",
+    "Gulf sovereign cloud",
+    "critical infrastructure"
+  ],
+  "avoid": "Lines about hacking, breaches or theft (nothing is attacked here), lines about cloud being borderless, specific companies, countries' flags or named facilities.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 59,
+  "sec_per_frame_1440": 169,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#F59E0B",
+    "#D9B13B",
+    "warm white ~3400K (mantrap)",
+    "amber bulkheads ~1900K",
+    "violet ambient #6A4BDC / haze #0B0A2A"
+  ],
+  "timing_note": "GitHub runner (AMD EPYC 7763, 4 threads), 16 spp. 1080p: 58-60 s on the final stills run. 1440p: 169 s on the final timing run; the same scene measured 104-107 s at 1440p on a less loaded runner earlier and ~105 s is implied by the 1080p run. Over the 90 s budget at the 16 spp floor."
+}

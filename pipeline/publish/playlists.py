@@ -91,18 +91,26 @@ def place(yt, video_id: str, title: str, text: str, kind: str, cfg: dict[str, An
         return [f"error: {str(exc)[:200]}"]
 
 
-def latest_episode_url(root: Path = ROOT) -> str:
-    """The newest public episode on YouTube (data/releases.json), or ''."""
+def latest_episode_url(root: Path = ROOT, lang: str | None = None) -> str:
+    """The newest public episode on YouTube (data/releases.json), or ''. With `lang`, the newest in that language
+    (2026-12-12: the English GITEX Shorts would have linked to the Arabic edition, released an hour later)."""
     f = root / "data" / "releases.json"
     rel = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
     public = [r for r in rel if r.get("status") == "public" and r.get("video_id")]
+    if lang:
+        from pipeline.language import week_language
+        public = [r for r in public if week_language(str(r.get("week") or "")) == lang] or public
     public.sort(key=lambda r: str(r.get("at") or r.get("release_at") or ""))
     return f"https://youtu.be/{public[-1]['video_id']}" if public else ""
 
 
-def first_comment_text(cfg: dict[str, Any], previous_url: str = "") -> str:
-    """The channel's own first comment on a new episode: a question for the comments, and the previous episode."""
+def first_comment_text(cfg: dict[str, Any], previous_url: str = "", lang: str = "en") -> str:
+    """The channel's own first comment on a new episode: a question for the comments, and the previous episode.
+    The Arabic edition's comment is in Arabic (`first_comment.ar`)."""
     c = cfg.get("publish", {}).get("first_comment") or {}
+    if lang == "ar":
+        c = c.get("ar") or {"question": "أيّ أخبار هذا الأسبوع يهمّ شركتك أكثر؟ أخبرنا في التعليقات.",
+                             "previous": "فاتتك حلقة الأسبوع الماضي؟"}
     lines = [c.get("question", "Which of this week's stories matters most for your company? Tell us below.")]
     if previous_url:
         lines.append(f"{c.get('previous', 'Missed last week?')} {previous_url}")

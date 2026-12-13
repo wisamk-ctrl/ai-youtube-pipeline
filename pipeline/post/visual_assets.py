@@ -148,15 +148,33 @@ OFF_HEADLINE = re.compile(r"\b(iran\w*|israel\w*|war|wars|wartime|missiles?|bomb
                           r"airstrikes?|will it|is it|should you|can it)\b|\?\s*$", re.IGNORECASE)
 
 
-def card_headline(item: NewsItem) -> str:
-    """The headline a source card shows: the item's own, unless it breaks the rule above."""
+def card_headline(item: NewsItem, translated: str = "", lang: str = "en") -> str:
+    """The headline a source card shows: the item's own (or its checked Arabic translation in the Arabic edition),
+    unless it breaks the rule above."""
     if not OFF_HEADLINE.search(item.title or ""):
-        return card_title(item.title)
+        return card_title(translated or item.title)
+    if lang == "ar":
+        return f"تقرير من {item.source}"
     when = item.published.strftime("%B %Y") if item.published else ""
     return ", ".join(x for x in (f"Report by {item.source}", when) if x)
 
 
-def source_html(item: NewsItem, w: int, h: int, theme: Theme | None = None) -> str:
+def headlines_ar(out_dir: Path) -> dict[str, str]:
+    """reviewed/<week>/headlines_ar.yaml: item id -> the outlet's headline translated into Arabic (founder
+    2026-12-12: the Arabic edition showed English headlines on its source cards). A missing id keeps the original."""
+    import yaml
+    f = ROOT / "reviewed" / out_dir.name / "headlines_ar.yaml"
+    try:
+        data = yaml.safe_load(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return {str(k): str(v).strip() for k, v in (data or {}).items() if str(v).strip()}
+
+
+def source_html(item: NewsItem, w: int, h: int, theme: Theme | None = None, translated: str = "",
+                lang: str = "en") -> str:
+    """A press clipping. With `translated` (the Arabic edition), the headline is shown in Arabic and the outlet line
+    says it is a translation, so the card never passes our words off as the outlet's own."""
     t = theme or HOUSE
     domain = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", item.url or ""))
     if "news.google.com" in domain:
@@ -173,8 +191,9 @@ box-shadow:{h * 0.02:.0f}px {h * 0.02:.0f}px 0 {t.card_shadow}}}
 .hl{{font:700 {h * 0.062:.0f}px/1.14 {t.display};letter-spacing:-.02em;margin:.5em 0 .5em;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}}
 .meta{{font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.08em;color:{t.card_meta}}}
 .credit{{position:absolute;top:{h * 0.115:.0f}px;right:{w * 0.045:.0f}px;font:500 {h * 0.022:.0f}px {t.mono};letter-spacing:.1em;text-transform:uppercase;{credit}}}"""
-    body = f"""<div class="clip"><div class="pub">{html.escape(item.source)}</div>
-<div class="hl" dir="auto">{html.escape(card_headline(item))}</div>
+    pub = html.escape(item.source) + (" · ترجمة" if translated and not OFF_HEADLINE.search(item.title or "") else "")
+    body = f"""<div class="clip"><div class="pub" dir="auto">{pub}</div>
+<div class="hl" dir="auto">{html.escape(card_headline(item, translated, lang))}</div>
 <div class="meta" dir="ltr">{html.escape(" · ".join(x for x in (domain, date) if x))}</div></div>
 <div class="credit" dir="{ui("dir")}">{ui("source")}: {html.escape(item.source)}</div>"""
     return _page(body, w, h, css + edge, theme=t)
@@ -529,6 +548,33 @@ def photo_parts(payload: str) -> tuple[str, str, str]:
     return subject.strip(), name.strip(), role.strip()
 
 
+def photo_card_text(payload: str, lang: str, arabic_names: dict[str, str] | None = None) -> tuple[str, str]:
+    """(what to write, "name card" or "title card") for a photo shot whose photo cannot be shown, so the line about
+    a named person or company never runs over an empty backdrop (2026-12-11: the Amodei Short showed 20 s of
+    backdrop; founder 2026-12-01: a card, never a filler). A person: the label's name and role. A building
+    ("OpenAI headquarters"): the company's name alone, in an Arabic episode as the script spells it
+    (`arabic_names`, Latin name → Arabic) and otherwise in Latin. ("", "") when the shot names nobody."""
+    from pipeline.post.photos import _GENERIC, is_place
+    subject, who, role = photo_parts(payload)
+    if lang == "en":                                   # an English episode never shows Arabic (W48-en)
+        who, role = ("" if ARABIC.search(who) else who), ("" if ARABIC.search(role) else role)
+    named = "" if subject.startswith("File:") else subject
+    if named and is_place(named):
+        words = []
+        for x in named.split():
+            if x.strip(",.").lower() in _GENERIC:
+                break
+            words.append(x)
+        company = " ".join(words).strip(" ,")
+        if lang != "en":
+            company = next((ar for latin, ar in (arabic_names or {}).items() if latin.lower() == company.lower()), company)
+        return who or company, "title card"
+    name = who or named
+    if not name:
+        return "", ""
+    return ("، " if ARABIC.search(name + role) else ", ").join(x for x in (name, role) if x), "name card"
+
+
 def name_html(name: str, role: str, w: int, h: int, theme: Theme | None = None) -> str:
     """A lower-third name label on a transparent page, overlaid on a photo."""
     t = theme or HOUSE
@@ -649,7 +695,10 @@ OFF_TOPIC = {
     "flag", "flags", "germany", "spaceship", "cockpit", "spacecraft", "clouds", "sky", "barcode", "stickman", "figure",
     "skyline", "cityscape", "manhattan", "newyork", "icons", "icon", "apps", "logo", "logos", "social",
     "candle", "candles", "spa", "bedroom", "interior", "relax", "relaxation", "cozy",
-    "greenscreen", "green", "chroma", "chromakey", "keying", "subscribe", "share", "like", "button", "youtube",
+    # "green" left this list on 2026-12-12 (founder): as a tag it is mostly a colour (132 clips dropped across 30
+    # W50 searches, measured with scripts/stock_diag.py); a real key plate is caught by keyed(), which looks at
+    # the downloaded clip's pixels.
+    "greenscreen", "chroma", "chromakey", "keying", "subscribe", "share", "like", "button", "youtube",
     "youtuber", "instagram", "tiktok", "notification", "bell", "ninja", "cartoon",
     "mermaid", "fantasy", "fairy", "angel", "unicorn", "dragon", "witch", "magic", "princess",
     "strawberry", "strawberries", "fruit", "fruits", "food", "cake", "coffee", "drink", "cooking", "vegetable",
@@ -692,7 +741,11 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z]+", text.lower()) if w not in _STOP and len(w) > 1}
 
 
+_SPELLING = {"centre": "center", "centres": "centers", "colour": "color", "colours": "colors"}   # tags are US-spelled
+
+
 def _stem(w: str) -> str:
+    w = _SPELLING.get(w, w)
     return w[:-1] if len(w) > 3 and w.endswith("s") else w
 
 
@@ -716,19 +769,38 @@ GULF_PLACES = {
 }
 
 
+# A search that asks for a city view, or for people at work, is asking for the tags such clips always carry
+# (2026-12-12, measured on the W50 draft with scripts/stock_diag.py: "Dubai skyline" returned 31 Dubai clips and
+# kept 2, the rest dropped for "cityscape", "sky" or "sea"; "retail staff using a tablet" kept 1 of 40, the staff
+# clips dropped for "woman". 15 of 59 stock shots became a plain backdrop). Only OFF_TOPIC gives way, and only for
+# that search: NEVER, NO_FIGURES, COUNTRIES and the Gulf-place rule stand as they were.
+CITY_ASK = {"skyline", "cityscape", "city", "tower", "towers"}
+CITY_TAGS = {"cityscape", "skyline", "sky", "clouds", "sunset", "landscape", "sea", "ocean"}
+PEOPLE_ASK = {"staff", "team", "teams", "people", "person", "worker", "workers", "employee", "employees",
+              "researcher", "researchers", "engineer", "engineers", "customer", "customers", "hand", "hands"}
+PEOPLE_TAGS = {"woman", "women", "man", "men", "people", "person"}
+
+
+def asked_for(query_words: set[str]) -> set[str]:
+    """The off-topic tags this search itself asks for (a skyline search wants "cityscape")."""
+    return (CITY_TAGS if query_words & CITY_ASK else set()) | (PEOPLE_TAGS if query_words & PEOPLE_ASK else set())
+
+
 def relevance(query: str, tags: str) -> int | None:
     """How many of the query's words a hit's tags share; None when the hit must be rejected
     (no shared word, or an off-topic subject the query did not ask for)."""
     q, t = _words(query), _words(tags)
-    if (t & OFF_TOPIC) - q or t & NO_FIGURES or t & NEVER or (t & COUNTRIES) - q:
+    if (t & OFF_TOPIC) - q - asked_for(q) or t & NO_FIGURES or t & NEVER or (t & COUNTRIES) - q:
         return None
     if q & GULF_PLACES and not (q & GULF_PLACES) & t:
         return None
     qs, ts = {_stem(w) for w in q}, {_stem(w) for w in t}
     score = len(qs & ts)
     # A search of three or more words needs two of them in the tags: one shared word put a DNA helix under a
-    # research institute, grass and a login screen under Arabic AI lines (2026-12-01 drafts).
-    return score if score >= (2 if len(qs) >= 3 else 1) else None
+    # research institute, grass and a login screen under Arabic AI lines (2026-12-01 drafts). A two-word search
+    # needs both (2026-12-12, W50-en: "retail tablet" took pills, "shop staff" a musical staff, "graphics card" a
+    # "thank you" card, "cell tower" blood cells: the one shared word was the other meaning).
+    return score if score >= min(2, len(qs)) else None
 
 
 def keyed(clip: Path, share: float = 0.2) -> bool:
@@ -1077,6 +1149,63 @@ def library_clips(path: Path | None = None) -> list[tuple[str, str]]:
     return [(str(k), str(u)) for k, u in data.items() if str(u).startswith("http")]
 
 
+def library_catalog(path: Path | None = None) -> dict[str, dict]:
+    """The library catalogue (broll/catalog.yaml) by link: each clip's entry under its `url` and its `source_url`
+    (a HeyGen clip's original link, which older weeks' visuals.yaml still use)."""
+    import yaml
+    path = path or ROOT / "broll" / "catalog.yaml"
+    if not path.exists():
+        return {}
+    out: dict[str, dict] = {}
+    for e in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("clips") or []:
+        for f in ("source_url", "url_1080", "url"):
+            if e.get(f):
+                out[str(e[f])] = e
+    return out
+
+
+def library_violet(key: str, url: str, info: dict[str, dict]) -> bool:
+    """A clip made in the house violet: its key says so, or the catalogue gives it the violet ground (every clip made
+    in code, 2026-12-12). Every theme takes these (founder 2026-12-13, paper option C): on a light theme they play
+    only as a full-screen shot (stock_clip fills the frame), never framed or inset on the paper."""
+    return "violet" in key.lower() or (info.get(url) or {}).get("ground") == "violet"
+
+
+# Words of a library key that describe its look, or name no subject on their own ("data" in "data center", "AI"): a
+# stock search and a clip share a subject only through the other words (2026-12-12, library-first stock shots).
+LIBRARY_LOOK = {"data", "blue", "violet", "gold", "golden", "cyan", "magenta", "orange", "amber", "pink", "white", "dark",
+                "glowing", "glow", "bright", "lit", "lights", "animation", "animated", "digital", "background", "abstract",
+                "ai", "technology", "tech", "concept", "night", "motion", "over", "under", "into", "inside", "through",
+                "across", "around", "beside", "large", "long", "small", "one"}
+
+
+def library_pick(payload: str, lib: list[tuple[str, str]], by_key_only: set[str] = frozenset()) -> tuple[str, str] | None:
+    """The library clip a stock shot should take before any search, or None.
+
+    A shot that names a clip by its key (the director may ask for one: [Visual: stock <key>]) takes it. Otherwise the
+    clip whose key shares the most subject words with the search, when they share at least two and at least half of
+    the search's own subject words; colours, light and "animation" do not count (LIBRARY_LOOK), and relevance()'s
+    rejections (off-topic words, a named country or Gulf place the clip does not show) still apply. Ties go to the
+    earlier clip in the catalogue. A clip whose link is in `by_key_only` (catalogue `by_key_only: true`: it shows one
+    event, such as an outage or a breach) is taken only when asked for by its key."""
+    import math
+    words = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))   # noqa: E731
+    asked = words(payload)
+    for c in lib:
+        if words(c[0]) == asked:
+            return c
+    q = {_stem(w) for w in _words(payload) if w not in LIBRARY_LOOK}
+    need = max(2, math.ceil(len(q) / 2))
+    best, top = None, 0
+    for c in lib:
+        if c[1] in by_key_only or relevance(payload, c[0]) is None:
+            continue
+        score = len(q & {_stem(w) for w in _words(c[0]) if w not in LIBRARY_LOOK})
+        if score >= need and score > top:
+            best, top = c, score
+    return best
+
+
 def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | None:
     urls = own.get(" ".join(payload.lower().split()))
     if not urls:
@@ -1089,6 +1218,20 @@ def own_clip(payload: str, own: dict[str, list[str]], cache: Path) -> Path | Non
         r.raise_for_status()
         dest.write_bytes(r.content)
     return dest
+
+
+def shot_cache_key(kind: str, payload: str, rep: int, w: int, h: int, fps: int, theme_name: str,
+                   photos_dir: Path) -> str:
+    """The shot cache key (card_cache/<key>.mp4) for a stock, generated or photo shot. A photo carries its name plate,
+    drawn in the theme, so a change of theme makes it again. An episode's own photo (`Local:<file>`) is also keyed by
+    the file's bytes: a photo replaced under the same name is made again (GITEX 2026-12-12, the My View photo)."""
+    key: tuple = ("shot", kind, payload, rep, w, h, fps) + ((theme_name,) if kind == "photo" else ())
+    if kind == "photo" and payload.startswith("Local:"):
+        name = photo_parts(payload)[0].removeprefix("Local:").strip()
+        f = photos_dir / name if name and Path(name).name == name else None
+        if f and f.is_file():
+            key += (hashlib.sha256(f.read_bytes()).hexdigest(),)
+    return hashlib.sha256(repr(key).encode()).hexdigest()[:24]
 
 
 def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -> str:
@@ -1106,6 +1249,7 @@ def card_key(key_parts: tuple, w: int, h: int, fps: int, theme: Theme = HOUSE) -
 def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path) -> tuple[dict[int, Path], list[dict]]:
     """A clip for every non-face shot that can be made; missing ones fall back to the face."""
     lang = cfg.get("language", "ar")
+    heads_ar = headlines_ar(out_dir) if lang == "ar" else {}
     v = cfg.get("visuals", {})
     w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
     work = out_dir / "visuals"
@@ -1205,9 +1349,21 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         pending[key] = (j, frames)
         waiting.append((j, *shot))
         return hit
+    # Our own clip library (broll/catalog.yaml → config/clip_library.yaml): each clip at most once an episode, shared
+    # by the library-first stock shots and the house fallback. Every theme takes the dark clips made in the house
+    # violet (founder 2026-12-13, paper option C: on the light paper they play full-screen, as every library clip does
+    # through stock_clip, never framed on the page); a clip this episode already shows as its own clip (a Short's
+    # visuals.yaml) is not offered again.
+    lib_info = library_catalog()
+    own_urls = {u for us in own.values() for u in us}
+    own_urls |= {str((lib_info.get(u) or {}).get(f)) for u in own_urls for f in ("url", "source_url", "url_1080")}
+    lib_left = [c for c in library_clips() if c[1] not in own_urls]
+    by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
+    library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
-            prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")],
+            prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")
+                            and not (s.kind == "stock" and library_pick(s.payload, lib_left, by_key_only))],
                            stock_dir, used, search[1], w, workers=int(v.get("stock", {}).get("download_workers", 8)))
     renderer = Renderer(w, h, theme) if cards_needed else None
     if renderer:
@@ -1220,23 +1376,49 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     pic = sum(s.seconds for s in shots if s.mode != "face") or 1.0
     net = {"secs": 0.0, "end": -1e9}
     net_share, net_gap = float(hv.get("network_share", 0.05)), float(hv.get("network_gap_seconds", 60))
-    # a light theme skips the library clips made in the house violet (their description says so)
-    lib_left = [c for c in library_clips() if not (theme.light and "violet" in c[0].lower())]
+
+    fallbacks: list[dict] = []   # founder 2026-12-12: every house shot is listed, and publish refuses them unseen
+
+    names_ar: dict[str, str] | None = None
+
+    def arabic_names() -> dict[str, str]:
+        """Latin name → the Arabic spelling this episode's script uses («أوبن إيه آي{OpenAI}»), for a company's
+        title card in an Arabic episode. Read once, and only when a card needs it."""
+        nonlocal names_ar
+        if names_ar is None:
+            names_ar = {}
+            f = out_dir / "script.md"
+            if lang != "en" and f.exists():
+                from pipeline.script_format import latin_name_map
+                try:
+                    names_ar = {latin: ar for ar, latin in latin_name_map(f.read_text(encoding="utf-8")).items()}
+                except Exception as exc:  # noqa: BLE001 — the Latin name is still a correct card
+                    log.warning("Arabic names for title cards not read (%s)", exc)
+        return names_ar
 
     def house(n: int, s, secs: float, dest: Path, seed: str, why: str) -> Path:
         need, frames = round(s.seconds * fps) + hold, round(secs * fps)
         before = reused
+
+        def rec(result: str) -> None:
+            fallbacks.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1), "kind": s.kind,
+                              "payload": s.payload, "why": why, "result": result})
+            log.warning("Shot %d at %d:%02d (%s «%s»): %s → %s", n, int(s.start // 60), int(s.start % 60), s.kind,
+                        s.payload[:60], why, result)
 
         def made(path: Path) -> Path:      # cached like the cards: a re-voice keeps the house shot it already has
             if reused > before:
                 s.notes.append("reused from the last render")
             return path
         seed = seed or str(n)
+        if why not in ("house shot", "asset failed"):   # chosen on purpose / already logged with its error
+            log.warning("Shot %d (%s %s): %s; house shot instead", n, s.kind, s.payload[:60], why)
         # the first house shot of an episode is always the network; later ones only within the share and the gap
         if s.start - net["end"] >= net_gap and (net["secs"] == 0 or net["secs"] + s.seconds <= net_share * pic):
             net["secs"] += s.seconds
             net["end"] = s.end
             s.notes.append(f"{why}; house network animation")
+            rec("house network animation")
             fdir = work / f"shot_{n:03d}_motion"
 
             def network(r) -> Path:
@@ -1262,12 +1444,34 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 continue
             if src:
                 s.notes.append(f"{why}; our own library clip «{key}»")
+                rec(f"library clip «{key}»")
                 return made(cached(("house-library", url), need, frames, lambda r: stock_clip(src, secs, dest, w, h, fps),
                                    (n, s, secs, dest)))
         s.notes.append(f"{why}; house backdrop")
+        rec("house backdrop (still purple)")
         return made(cached(("house-backdrop", seed), need, frames, lambda r: still_clip(
             r.still(backdrop_html(seed, w, h, theme), work / f"shot_{n:03d}_backdrop.png"), secs, dest, w, h, fps),
             (n, s, secs, dest)))
+
+    def library_first(n: int, s, secs: float, dest: Path) -> Path | None:
+        """A stock shot whose search names one of our library clips (library_pick) takes that clip before any search,
+        while the clip is still unused in this episode (founder 2026-12-12: our own clips, old and new)."""
+        pick = library_pick(s.payload, lib_left, by_key_only)
+        while pick:
+            lib_left.remove(pick)
+            key, url = pick
+            try:
+                src = own_clip(key, {" ".join(key.lower().split()): [url]}, work / "own")
+            except Exception as exc:  # noqa: BLE001 — the next library clip, then the stock search
+                log.warning("Library clip %s failed: %s", key, exc)
+                src = None
+            if src:
+                s.notes.append(f"our own library clip «{key}»")
+                library_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
+                                     "search": s.payload, "key": key, "url": url})
+                return stock_clip(src, secs, dest, w, h, fps)
+            pick = library_pick(s.payload, lib_left, by_key_only)
+        return None
 
     try:
         seen: dict[tuple, int] = {}
@@ -1283,9 +1487,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
             shot_key = None
             if s.kind in ("stock", "generated", "photo"):
                 rep = seen[(s.kind, s.payload)] = seen.get((s.kind, s.payload), 0) + 1
-                # a photo carries its name plate, drawn in the theme: a change of identity makes it again
-                key = ("shot", s.kind, s.payload, rep, w, h, fps) + ((theme.name,) if s.kind == "photo" else ())
-                shot_key = hashlib.sha256(repr(key).encode()).hexdigest()[:24]
+                shot_key = shot_cache_key(s.kind, s.payload, rep, w, h, fps, theme.name,
+                                          ROOT / "reviewed" / out_dir.name / "photos")
                 hit, meta_f = store / f"{shot_key}.mp4", store / f"{shot_key}.json"
                 kept_keys.update({hit.name, meta_f.name})
                 if hit.exists() and hit.stat().st_size > 0 and long_enough(meta_f, need):
@@ -1332,7 +1535,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         s.notes.append(f"unknown source id {s.payload}; title card instead")
                         page = title_html(ui("source"), w, h, theme)
                     else:
-                        page = source_html(item, w, h, theme)
+                        page = source_html(item, w, h, theme, (heads_ar.get(item.id, "") if lang == "ar" else ""), lang)
                     fdir = work / f"shot_{n:03d}_frames"
                     clips[n] = cached(("card", page), need, made_frames,
                                       lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(
@@ -1366,13 +1569,15 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                           secs, dest, w, h, fps),
                                       (n, s, secs, dest))
                 elif s.kind == "photo":
-                    from pipeline.post.photos import fetch_photo, used_elsewhere
+                    from pipeline.post.photos import fetch_photo, is_place, used_elsewhere
                     from pipeline.post.photos import needs_pin, pinned
                     subject, who, role = photo_parts(s.payload)
-                    avoid = set() if subject.startswith("File:") else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
-                    if needs_pin(subject) and not subject.startswith("File:") and not pinned(subject):
+                    exact = subject.startswith(("File:", "Local:"))
+                    avoid = set() if exact else used_elsewhere(ROOT / "data" / "photos_used.json", out_dir.name)
+                    if needs_pin(subject) and not exact and not pinned(subject):
                         # a head of state or royal is never a search pick (W48: the Crown Prince shown as his father)
                         s.notes.append(f"{subject}: no hand-checked photo pinned; name card instead")
+                        log.warning("Shot %d (photo %s): no hand-checked photo pinned; name card instead", n, subject[:60])
                         page = title_html(", ".join(x for x in (who or subject, role) if x), w, h, theme)
                         fdir = work / f"shot_{n:03d}_frames"
                         clips[n] = cached(("card", page), need, made_frames,
@@ -1380,8 +1585,19 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                               fdir, r.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps),
                                           (n, s, secs, dest))
                         continue
-                    with TIMER.detail("visuals: photos"):
-                        got = fetch_photo(subject, photo_dir, avoid=avoid)
+                    got, why = None, "no reusable photo found on Wikimedia Commons"
+                    if is_place(subject) and not exact and not pinned(subject):
+                        why = "no hand-checked photo of this building in config/photo_pins.yaml"
+                    try:
+                        with TIMER.detail("visuals: photos"):
+                            if subject.startswith("Local:"):   # the episode's own photos (reviewed/<week>/photos/)
+                                from pipeline.post.photos import local_photo
+                                why = "no such photo with a credit in reviewed/<week>/photos/"
+                                got = local_photo(subject, ROOT / "reviewed" / out_dir.name / "photos")
+                            else:
+                                got = fetch_photo(subject, photo_dir, avoid=avoid)
+                    except Exception as exc:  # noqa: BLE001 — a refused download (Wikimedia 429) gets a card
+                        why = f"photo not fetched: {str(exc)[:240]}"
                     if got:
                         label = renderer.still(name_html(who, role, w, h, theme), work / f"shot_{n:03d}_name.png",
                                                transparent=True) if who else None
@@ -1389,9 +1605,23 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         if got[1] not in credits:
                             credits.append(got[1])
                         s.notes.append(f"photo: {got[1]['title']} ({got[1]['license']})")
-                    else:     # no checked photo: a house shot, never a lookalike and never a bare
-                        # "<Company> headquarters" name card (founder 2026-11-28: placeholder cards are not production)
-                        clips[n] = house(n, s, secs, dest, subject, "no checked photo")
+                    else:
+                        # No photo to show: the person's name card or the company's title card, never an empty
+                        # backdrop under a line about them (2026-12-11, the Amodei Short; founder 2026-12-01: a card,
+                        # never a filler). The card names the company, not "<Company> headquarters" (2026-11-28).
+                        text, what = photo_card_text(s.payload, lang, arabic_names())
+                        if not text:
+                            clips[n] = house(n, s, secs, dest, subject, f"{why}, and the shot names nobody")
+                        else:
+                            log.warning("Shot %d (photo %s): %s; %s «%s» instead", n, subject[:60], why, what, text)
+                            s.notes.append(f"{why}; {what} instead")
+                            page = title_html(text, w, h, theme)
+                            fdir = work / f"shot_{n:03d}_frames"
+                            clips[n] = cached(("card", page), need, made_frames,
+                                              lambda r, page=page, fdir=fdir, secs=secs, dest=dest: card_clip(
+                                                  fdir, r.animate(page, fdir, round(secs * fps), fps), secs, dest, w, h, fps),
+                                              (n, s, secs, dest))
+                            continue
                 elif s.kind == "motion":   # the house shot, chosen on purpose rather than as a fallback
                     clips[n] = house(n, s, secs, dest, s.payload, "house shot")
                 elif s.kind in ("stock", "generated"):
@@ -1401,6 +1631,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
                     pin, why = next_pin(s.payload, pins, last, used)
+                    # a pinned or kept clip stays; otherwise our own library clip of the same subject comes first
+                    mine = library_first(n, s, secs, dest) if s.kind == "stock" and not pin else None
+                    if mine:
+                        clips[n] = mine
                     if pin and clip_by_id is not None:
                         try:
                             got = fetch_pinned(pin, s.payload, stock_dir, used, clip_by_id, w)
@@ -1408,7 +1642,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                             log.warning("Pinned clip %s failed: %s", pin, exc)
                         if got:
                             s.notes.append(f"{why} {pin}")
-                    if not got and search:   # fetched per shot: a repeated query gets the next unused clip, not the same one
+                    if not got and not mine and search:   # fetched per shot: a repeated query gets the next unused clip, not the same one
                         # Never the same clip twice in one episode (W47-en: four clips shown four times each, founder
                         # 2026-11-20): when a search has no unused clip left, the shot gets a generated tech animation.
                         with TIMER.detail("visuals: stock pick (+ late downloads)"):
@@ -1429,7 +1663,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                            "search": s.payload, "id": got[1].get("id"), "url": got[1].get("url")})
                         if got[1] not in credits:
                             credits.append(dict(got[1], provider=search[0]))
-                    else:
+                    elif not mine:
                         clips[n] = house(n, s, secs, dest, s.payload, "no stock key" if not search else "no stock result")
             except Exception as exc:  # noqa: BLE001 — one bad asset must not sink the episode
                 if local.on() and not local.allow_fallbacks():
@@ -1497,6 +1731,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     for d in (stock_dir, photo_dir):   # the shared cache stays small enough to restore in seconds
         prune_cache(d, int(cap * 1e9))
     (out_dir / "stock_used.json").write_text(json.dumps(stock_used, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / "library_used.json").write_text(json.dumps(library_used, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / "fallbacks.json").write_text(json.dumps(fallbacks, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "photos_used.json").write_text(json.dumps(sorted(c["title"] for c in credits if c.get("provider") == "Wikimedia Commons"),
                                                          ensure_ascii=False), encoding="utf-8")
