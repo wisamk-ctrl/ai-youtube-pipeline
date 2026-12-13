@@ -779,18 +779,17 @@ def walnut_mat(name, wear_img=None, coat=True, tint=1.0):
     oc = obj_coords(nt)
     w = nt.nodes.new('ShaderNodeTexWave')
     w.wave_type = 'BANDS'
-    w.bands_direction = 'Y'
-    w.inputs['Scale'].default_value = 1.4
-    w.inputs['Distortion'].default_value = 12.0
+    w.bands_direction = 'X'
+    w.inputs['Scale'].default_value = 9.0
+    w.inputs['Distortion'].default_value = 7.0
     w.inputs['Detail'].default_value = 3.0
     w.inputs['Detail Roughness'].default_value = 0.6
-    link(nt, MIXVEC(nt, oc, (7.0, 0.35, 7.0)), w.inputs['Vector'])
-    pores = NOISE(nt, MIXVEC(nt, oc, (90.0, 4.0, 90.0)), 6.0, 2)[0]
+    link(nt, MIXVEC(nt, oc, (1.0, 0.06, 1.0)), w.inputs['Vector'])
+    pores = NOISE(nt, MIXVEC(nt, oc, (4.0, 0.12, 4.0)), 60.0, 2)[0]
     n2 = NOISE(nt, oc, 3.5, 3)[0]
     fac = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.7), MATH(nt, 'MULTIPLY', n2, 0.3))
-    col = RAMP(nt, fac, [(0.10, hexl('#24160F')), (0.45, hexl('#3B2619')), (0.75, hexl('#523624')),
-                         (0.95, hexl('#6A4830'))])
-    col = MIXC(nt, MATH(nt, 'MULTIPLY', pores, 0.25), col, hexl('#1A0F09'))
+    col = RAMP(nt, fac, [(0.10, hexl('#2E1D14')), (0.5, hexl('#3A261A')), (0.9, hexl('#4A3122'))])
+    col = MIXC(nt, MATH(nt, 'MULTIPLY', pores, 0.15), col, hexl('#1A0F09'))
     if tint != 1.0:
         col = MIXC(nt, 1.0, col, (tint, tint, tint, 1.0), 'MULTIPLY')
     coat_r = 0.10
@@ -1411,7 +1410,8 @@ def build_lights(M):
     spot('hero_spot', (0.10, 0.55, CEIL - 0.02), 950.0, 26, 0.55, 3000, 0.025, target=(0.03, 0.50, TZ))
     spot('dallah_spot', (-0.40, 1.30, CEIL - 0.02), 320.0, 30, 0.6, 2900, 0.03, target=(-0.40, 1.30, TZ))
     spot('far_spot', (0.25, 2.45, CEIL - 0.02), 160.0, 34, 0.7, 3100, 0.03, target=(0.25, 2.45, TZ))
-    for (x, y) in ((0.10, 0.55), (-0.40, 1.30), (0.25, 2.45), (-0.9, -0.9), (1.2, 1.6)):
+    spot('buyer_spot', (-0.35, -0.30, CEIL - 0.02), 180.0, 40, 0.8, 3000, 0.04, target=(-0.27, -0.55, 1.0))
+    for (x, y) in ((0.10, 0.55), (-0.40, 1.30), (0.25, 2.45), (-0.35, -0.30), (1.2, 1.6)):
         cyl('downlight_disc', 0.04, 0.004, (x, y, CEIL - 0.003), M['down_disc'], seg=24)
     # cool city fill through the glass (wide, dim)
     L = bpy.data.lights.new('city_fill', 'AREA')
@@ -1512,7 +1512,7 @@ def build_scene(preview):
     croot, top_sheet = build_contract(M, (0.03, 0.50, TZ), math.radians(-7))
     build_pen(M, croot, (0.010, -0.030, 0.0145 + 0.0072), math.radians(38))
     build_glasses(M, tbl, (-0.205, 0.43, 0.0185), math.radians(16))
-    build_finjan(M, tbl, (0.235, 0.36, 0.0))
+    build_finjan(M, tbl, (0.205, 0.40, 0.0))
     # coffee service further along: brass tray, dallah, two finjans
     tray = lathe('tray', [(0.0, 0.0), (0.185, 0.0), (0.195, 0.004), (0.205, 0.016), (0.201, 0.017),
                           (0.190, 0.006), (0.0, 0.005)], M['brass_tray'], tbl, loc=(-0.38, 1.30, 0.0), seg=72)
@@ -1633,7 +1633,7 @@ def setup_render(res, samples, preview):
             break
         except Exception:
             continue
-    vs.exposure = 0.9
+    vs.exposure = 1.25
     vs.gamma = 1.0
     try:
         vs.use_white_balance = True
