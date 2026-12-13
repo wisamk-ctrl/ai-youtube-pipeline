@@ -711,15 +711,15 @@ def mat_rebar_mat():
 
     def lines(c, off):
         f = t.math('FRACT', t.math('ADD', t.math('DIVIDE', c, 0.4), off))
-        return t.smooth(0.16, 0.04, t.math('ABSOLUTE', t.math('SUBTRACT', f, 0.5)))
+        return t.smooth(0.21, 0.09, t.math('ABSOLUTE', t.math('SUBTRACT', f, 0.5)))
     bot = t.math('MAXIMUM', lines(px, 0.0), lines(py, 0.0))
     top = t.math('MULTIPLY', t.math('MAXIMUM', lines(px, 0.5), lines(py, 0.5)), dense)
     bar = t.math('MAXIMUM', bot, top)
     n = t.noise(p, 3.0, 2, 0.6, '2D')
-    rust = t.mix(n, lin(104, 58, 38), lin(70, 44, 32))
-    gap = t.mix(dense, lin(112, 106, 98), lin(70, 62, 56))
+    rust = t.mix(n, lin(150, 88, 56), lin(96, 56, 38))
+    gap = t.mix(dense, lin(156, 150, 140), lin(126, 118, 108))      # blinding showing between the bars
     col = t.mix(bar, gap, rust)
-    return t.done(t.bsdf(col, 0.8, 0.25, 0.4, Normal=t.bump(bar, 0.4, 0.03)))
+    return t.done(t.bsdf(col, 0.8, 0.25, 0.4, Normal=t.bump(bar, 0.8, 0.03)))
 
 
 def mat_rebar():
