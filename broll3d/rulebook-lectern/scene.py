@@ -228,7 +228,7 @@ def bump(N, L, b, h, strength, dist=0.002):
     bn.inputs["Distance"].default_value = dist; L.new(h, bn.inputs["Height"]); L.new(bn.outputs[0], b.inputs["Normal"])
     return bn
 
-def wood_mat(name, dark="#311d12", light="#62402a", rough=0.32, coat=0.15, scale=(1.2, 26.0, 26.0)):
+def wood_mat(name, dark="#311d12", light="#62402a", rough=0.30, coat=0.0, scale=(1.2, 26.0, 26.0)):
     """oiled walnut: long stretched grain with figure, pores, wipe-mark roughness, darker handled patina"""
     m, N, L, b = new_mat(name); pr(m, dark, rough, 0, coat)
     b.inputs["Coat Roughness"].default_value = 0.12
@@ -854,10 +854,13 @@ cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold =
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
-cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
+cy.max_bounces = 2; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
 cy.transparent_max_bounces = 2; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = 7
+for _k, _v in (('use_light_tree', False), ('use_guiding', False)):
+    try: setattr(cy, _k, _v)
+    except Exception: pass
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
