@@ -1,0 +1,2 @@
+frame 1 640x360 16spp 12s
+frame 300 640x360 16spp 12s
