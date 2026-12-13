@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,390
+Anthropic says its smartest AI is harder to judge
+
+2
+00:00:04,440 --> 00:00:08,450
+Its unreleased Model 7 made it raise its risk ratings
+
+3
+00:00:08,500 --> 00:00:11,830
+Misalignment risk rose from very low to low
+
+4
+00:00:11,880 --> 00:00:15,870
+Automated AI research risk moved from low to uncertain
+
+5
+00:00:15,920 --> 00:00:18,910
+No incident caused it, the company says; stronger
+
+6
+00:00:18,960 --> 00:00:20,710
+models are harder to judge
+
+7
+00:00:20,760 --> 00:00:23,130
+Anthropic says it delayed pretraining its next
+
+8
+00:00:23,180 --> 00:00:25,370
+frontier model until January
+
+9
+00:00:25,420 --> 00:00:29,250
+It says it moved more than 100 staff to alignment and security
+
+10
+00:00:29,300 --> 00:00:32,930
+Should Gulf organisations run their own AI model checks?
