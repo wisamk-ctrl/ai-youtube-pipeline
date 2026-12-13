@@ -1,0 +1,38 @@
+{
+  "slug": "saudi-desert-buildout",
+  "key": "low drone pass over data-hall steel frame rising in Saudi desert",
+  "says": "Saudi Arabia's AI build-out is happening now, on the ground: crews tying rebar and setting steel, a mobile crane placing the next column, tower cranes flying roof trusses, and tippers raising dust along the haul road, with a desert escarpment behind.",
+  "topics": [
+    "HUMAIN",
+    "Saudi Arabia AI",
+    "AI infrastructure build-out",
+    "data-centre construction",
+    "sovereign AI",
+    "Gulf AI investment",
+    "compute capacity",
+    "Vision 2030",
+    "construction speed",
+    "AI campus"
+  ],
+  "avoid": "Lines about a finished or operating facility, servers, chips or cooling plant (the hall is a bare steel frame on its slab), specific named projects or locations being shown, cities or skylines, night or neon imagery.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 70,
+  "sec_per_frame_1080_note": "After the speed cuts, frame 150, 16 spp: 69 s on AMD EPYC 9V45 (run 49073646212) and 70 s on Intel Xeon 6975P-C (run 49073869786), both rendered with the trial rebar plane. The approved stills (run 49071860477, before the cuts) took 104-108 s on AMD EPYC 9V74.",
+  "sec_per_frame_1440": 226,
+  "sec_per_frame_1440_note": "After the speed cuts, frame 150, 16 spp: 226 s on AMD EPYC 7763, the slowest class (run 49073234521; it was 254 s on the same class before the cuts). From the 1080p runs this is about 120-130 s on EPYC 9V45 or Xeon 6975P. That meets the 120 s ceiling on no runner class reliably. Shipped code puts the rebar back as geometry (look), so it is untimed but within a few percent of these numbers.",
+  "version": 4,
+  "colours": [
+    "#F59E0B (steady amber beacons on crane heads, tippers and the mobile crane)",
+    "#22D3EE (one lit screen pane in the site-office row)",
+    "#D9B13B (low winter sun raking the steel and dust)",
+    "warm white (two light-tower lamp bars still on from the night shift)",
+    "violet-indigo haze in the shadowed distance #A89CD1",
+    "Nishita morning sky with a dust horizon",
+    "surface colours: compacted grey-beige marl, brown gravel plain, orange sand drifts, rust rebar, yellow formwork"
+  ],
+  "made": "2026-12-13",
+  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL"
+}
