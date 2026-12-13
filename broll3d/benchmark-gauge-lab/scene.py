@@ -477,6 +477,11 @@ def build_part_mesh(M):
                 bm_cyl(bm, (sx * 0.029, sy * 0.020, PART_Z), 0.0056, 0.0094, segs=32)
         bm_box(bm, (0, PART_Y / 2, PART_Z), (PART_X * 1.2, 0.024, 0.024))       # shoulder, 12 x 12 mm
         bm_box(bm, (-PART_X / 2, 0, PART_Z), (0.024, 0.016, 0.012))            # end slot
+        for sy in (-1, 1):                                                       # tapped holes in both ends
+            for sx in (-1, 1):
+                bm_cyl(bm, (sx * PART_X / 2, sy * 0.017, 0.012), 0.0024, 0.020, segs=20, axis="X")
+                bm_cyl(bm, (sx * PART_X / 2, sy * 0.017, 0.012), 0.0031, 0.0012, segs=20, axis="X")
+        bm_cyl(bm, (0, -PART_Y / 2, 0.011), 0.0045, 0.022, segs=28, axis="Y")     # cross port, front face
     cutter = mesh_obj("part_cut", cut, None)
     cutter.hide_render = True
     bo = blk.modifiers.new("bool", "BOOLEAN")
@@ -690,7 +695,8 @@ def build_scene(preview):
                             scale=3.0)
     M["alu_dark"] = mat_simple("alu_anodised_grey", (0.12, 0.12, 0.13), 0.30, metallic=1.0, noise_bump=0.2,
                                aniso=0.3)
-    M["ceramic"] = mat_simple("ram_ceramic", (0.30, 0.298, 0.29), 0.42, noise_bump=0.15, smudges=0.10, scale=2.0)
+    M["ceramic"] = mat_simple("ram_alu", (0.55, 0.55, 0.56), 0.34, metallic=1.0, noise_bump=0.15, smudges=0.10,
+                              scale=2.0, aniso=0.4)
     M["cable"] = mat_simple("cable_pvc", (0.012, 0.012, 0.013), 0.55)
     M["lamp_ok"] = mat_emit("lamp_cyan", CYAN, 9.0, diffuse=(0.35, 0.55, 0.6))
     M["lamp_stop"] = mat_emit("lamp_amber", AMBER, 30.0, diffuse=(0.6, 0.45, 0.2))
