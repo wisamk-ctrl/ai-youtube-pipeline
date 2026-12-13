@@ -1,0 +1,8 @@
+frame 151 1280x720 16spp 34s
+frame 451 FAILED (see log_451.txt)
+frame 751 FAILED (see log_751.txt)
+frame 1051 1280x720 16spp 26s
+frame 1351 1280x720 16spp 26s
+frame 1651 1280x720 16spp 25s
+frame 1951 FAILED (see log_1951.txt)
+frame 151 1280x720 16spp 30s

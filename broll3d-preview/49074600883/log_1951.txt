@@ -1,0 +1,19 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:174: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:778: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  try: w.use_nodes = True
+00:00.323  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:864: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  try: sc.compositing_node_group = ng
+CPU AMD EPYC 9V45 96-Core Processor x4  bench 0.05 s
+Traceback (most recent call last):
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py", line 959, in <module>
+    if v: variant(v)
+          ~~~~~~~^^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py", line 956, in variant
+    for m in (M_WALNUT, M_WALNUT_V): _plain(m, "#3a2417")
+                                     ~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py", line 943, in _plain
+    nt.links.new(b.outputs[0], out.inputs["Surface"])
+                               ~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "Surface" not found'
