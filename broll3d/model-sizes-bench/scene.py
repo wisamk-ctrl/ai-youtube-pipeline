@@ -284,7 +284,7 @@ def mat_esd_mat():
     wipe = nb.smooth(nb.noise(tc.outputs["Object"], 3.0, 3.0, 0.6), 0.50, 0.66)
     sc = nb.n("ShaderNodeTexWave", wave_type="BANDS", i_Scale=5.0, i_Distortion=22.0, i_Detail=4.0)
     nb.l(tc.outputs["Object"], sc.inputs["Vector"])
-    scuff = nb.math("MULTIPLY", nb.math("GREATER_THAN", sc.outputs["Fac"], 0.990),
+    scuff = nb.math("MULTIPLY", nb.math("GREATER_THAN", sc.outputs["Fac"], 0.996),
                     nb.math("GREATER_THAN", nb.noise(tc.outputs["Object"], 4.0), 0.52))
     vor = nb.n("ShaderNodeTexVoronoi", i_Scale=300.0)
     nb.l(tc.outputs["Object"], vor.inputs["Vector"])
@@ -292,7 +292,7 @@ def mat_esd_mat():
                    nb.math("GREATER_THAN", nb.noise(tc.outputs["Object"], 12.0), 0.5))
     col = nb.mix(nb.math("MULTIPLY_ADD", mott, 0.7, -0.2), base, (0.022, 0.023, 0.027))
     col = nb.mix(nb.math("MULTIPLY", wipe, 0.4), col, (0.012, 0.015, 0.020))
-    col = nb.mix(scuff, col, (0.05, 0.055, 0.06))
+    col = nb.mix(nb.math("MULTIPLY", scuff, 0.5), col, (0.035, 0.037, 0.040))
     col = nb.mix(nb.math("MULTIPLY", dust, 0.35), col, (0.08, 0.08, 0.08))
     p = principled(nb, Roughness=0.85)
     p.inputs["Specular IOR Level"].default_value = 0.22
@@ -851,13 +851,13 @@ def build_scene(preview):
     key.location = (0.05, 0.45, 1.75)
     aim(key, (0.0, 0.12, 0.0))
     # cyan rim from behind-left, grazing the lids and fins
-    rim = area("rim_cyan", (-1.1, 1.2, 0.95), (0, 0, 0), 0.6, 30.0, CYAN, spread=40, sy=0.25)
+    rim = area("rim_cyan", (-0.9, 1.2, 1.25), (0, 0, 0), 0.6, 22.0, CYAN, spread=40, sy=0.25)
     aim(rim, (-0.05, 0.2, 0.20))
     # azure kicker from behind-right
     kick = area("kick_azure", (1.3, 1.1, 0.70), (0, 0, 0), 0.5, 35.0, AZURE, spread=45, sy=0.25)
     aim(kick, (0.35, 0.2, 0.18))
     # low soft front fill so the faceplates read (very weak, cool)
-    fill = area("fill", (0.0, -1.5, 0.45), (0, 0, 0), 1.6, 6.0, (0.72, 0.78, 1.0), spread=60, sy=0.5)
+    fill = area("fill", (0.0, -1.3, 0.9), (0, 0, 0), 1.2, 3.5, (0.72, 0.78, 1.0), spread=60, sy=0.5)
     aim(fill, (0.0, 0.0, 0.10))
     # wall wash: soft azure/indigo pool on the block wall behind the units
     ww = bpy.data.lights.new("wall_wash", "SPOT")
