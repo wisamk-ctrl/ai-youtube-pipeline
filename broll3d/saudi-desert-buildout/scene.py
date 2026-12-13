@@ -156,7 +156,7 @@ def terrain_h(x, y):
     z = z + berm * smoothstep(-640.0, -600.0, x) * smoothstep(680.0, 640.0, x)
     # spoil heaps: lumpy tipped mounds
     z = np.array(np.broadcast_to(z, np.broadcast(x, y).shape), float)
-    z = z - 0.62 * smoothstep(0.6, -0.6, sd_box(x, y, (GX[0] - 8.0, -1.2, POUR_X, 85.2)))
+    z -= 0.62 * smoothstep(0.6, -0.6, sd_box(x, y, (GX[0] - 8.0, -1.2, POUR_X, 85.2)))
     xb = np.broadcast_to(x, z.shape); yb = np.broadcast_to(y, z.shape)
     for k, (hx, hy, r, hh) in enumerate(HEAPS):
         m = (np.abs(xb - hx) < r * 1.5) & (np.abs(yb - hy) < r * 1.3)
