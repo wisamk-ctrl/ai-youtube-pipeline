@@ -1,0 +1,37 @@
+{
+  "slug": "vendor-due-diligence",
+  "key": "tabbed contract under lamp, vendor laptop, Gulf boardroom night",
+  "says": "Before you buy AI, you read the contract: the vendor's polished demo glows further down the table, but the shot pushes in on the tabbed, highlighted contract, the pen and the reading glasses. Scrutiny, not the sales pitch, is the hero.",
+  "topics": [
+    "AI procurement",
+    "questions for AI vendors",
+    "vendor due diligence",
+    "AI contracts and terms",
+    "enterprise AI buying",
+    "data use and training clauses",
+    "AI governance for business leaders",
+    "Gulf boardrooms",
+    "risk review before signing"
+  ],
+  "avoid": "Lines about signing or closing a deal (nobody signs here), lines about a specific vendor, product or regulator, and anything about data centres, chips or model training hardware.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "#7C5CF0",
+    "warm white 2700-3000K",
+    "night city sodium 2100K / LED 4300K"
+  ],
+  "lens": "50mm f/2.0, 7 blades, focus on the highlighted clause of the top page",
+  "timing_note": null,
+  "loop_check": null
+}
