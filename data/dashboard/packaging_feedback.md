@@ -1,11 +1,11 @@
-# What this channel's own numbers say about packaging (2026-12-12)
+# What this channel's own numbers say about packaging (2026-12-13)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- Microsoft Sets Copilot Deadline (115)
+- Microsoft Sets Copilot Deadline (116)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
 - GITEX 2026: What to Watch (63)
@@ -31,8 +31,8 @@ Watched furthest (average share viewed):
 ## Episodes (3 with retention data)
 
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 91 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 59 views, 18% viewed on average, +1 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 46 views, 8% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 60 views, 18% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 48 views, 8% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
