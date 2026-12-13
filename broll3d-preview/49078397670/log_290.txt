@@ -1,0 +1,11 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:186: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:795: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  try: w.use_nodes = True
+00:00.383  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:884: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  try: sc.compositing_node_group = ng
+CPU Intel(R) Xeon(R) 6975P-C x4  bench 0.06 s
+00:00.460  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:38.605  render           | Saved: 'out/frame_0290.png'
+FRAME 290  38.2 s  1920x1080 samples=16
