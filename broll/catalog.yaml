@@ -1780,3 +1780,272 @@ clips:
     'teal water #3F9FB5-#5FC3D4': overhead in-scatter and light shafts
     'indigo-violet #1B1846/#22507A + violet-blue sky fill': low in-scatter and shadow ambient
     teal-filtered sun: key light with soft surface caustics
+- slug: bank-branch-after-hours
+  key: empty marble bank hall at night, one terminal glowing
+  says: 'A modern Gulf bank branch after closing: the marble hall is empty, the counters are dark and the waiting seats
+    unused, but one self-service terminal is still awake. Its screen shows only abstract shapes, and faint light pulses
+    leave it and run along a floor channel to the glazed back office, where a single rack breathes. The service keeps running
+    when the people have gone home.'
+  topics:
+  - customer assistants
+  - chatbots
+  - AI in banking
+  - customer service automation
+  - branch and call-centre staff
+  - a made-up bank in Dubai or Riyadh
+  - self-service and digital channels
+  - enterprise AI adoption
+  - always-on service
+  - back-office automation
+  avoid: Lines that name a real bank, brand or product (the branch is generic, no logos); lines about staff being fired
+    or customers queueing (the hall is empty); lines about chips, data centres, model training or power; lines about fraud,
+    robbery or security breaches (the calm night mood would undercut them); lines about phones, apps or laptops in people's
+    hands.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/bank-branch-after-hours.mp4
+  colours:
+  - '#22D3EE (pulses, screen ripple, card-reader LED)'
+  - '#3B82F6 (terminal screen, channel base glow)'
+  - '#D9B13B (gold ring on the terminal screen: the one thing that matters)'
+  - '#F59E0B (a few rack status LEDs)'
+  - warm white 3000K (downlight pools, back-office panel)
+  - 'indigo #4C46C8 ambient and #4A5FD8 city glow through the windows'
+- slug: benchmark-gauge-lab
+  key: CMM probe checks a row of machined parts; one stopped
+  says: 'A metrology lab at part height: a coordinate-measuring machine''s touch probe re-measures one machined aluminium
+    block in a row of identical parts on a granite surface plate. The passed parts sit in cool light with small cool status
+    lamps; the one that stopped sits in a warm amber pool with an amber lamp. Calm, precise, slow slider move, shallow focus.
+    Measuring things against a standard.'
+  topics:
+  - AI benchmarks
+  - evaluations and test sets
+  - leaderboards
+  - measuring model accuracy
+  - testing AI systems
+  - quality control and verification
+  - one result that fails the test
+  - standards and reproducibility
+  - how scores are produced
+  avoid: Lines that quote a specific score, percentage or rank (put the number on a card; the clip shows no numbers); lines
+    about approval, sign-off, regulation or governance (use the governance or regulation clips); lines about chips, data
+    centres or training compute; lines about a named company's benchmark claim; lines about people or researchers at work
+    (no one is in the shot); lines about factories or manufacturing output as a topic in itself.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/benchmark-gauge-lab.mp4
+  colours:
+  - '#22D3EE (status lamps on the passed fixtures, cool tint of the overhead spots and back light, background indicator
+    LEDs)'
+  - '#F59E0B (the stopped part: amber spot, amber rim softbox, amber status lamp)'
+  - '#3B82F6 (background cabinet LEDs and a defocused monitor glow)'
+  - indigo ambient world + mist haze
+  - warm white (a far task lamp, bokeh only)
+  loop_score: 0.52
+- slug: model-sizes-bench
+  key: small edge box, 2U server and big GPU chassis on bench
+  says: 'Bigger model, more compute: three machines of clearly graded size stand side by side on a lab bench; the palm-sized
+    edge box wakes first, then the rack server, then the multi-GPU chassis brings its sleds up one by one.'
+  topics:
+  - model size
+  - parameter counts
+  - small vs large models
+  - on-device and edge AI
+  - quantisation and distillation
+  - mixture of experts
+  - inference efficiency
+  - compute requirements
+  - GPU servers
+  avoid:
+  - lines about one named company's or product's hardware
+  - lines about chip design or chip types (use chip-family-bench)
+  - lines about whole data centres, energy or cooling at scale
+  - lines about phones or laptops specifically (no consumer device is shown)
+  - lines about prices, bills or costs
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/model-sizes-bench.mp4
+  colours:
+    cyan: '#22D3EE'
+    azure: '#3B82F6'
+    gold: '#D9B13B'
+    amber: '#F59E0B'
+    warm_white: overhead key spot
+    indigo: ambient, wall wash and mist haze
+- slug: security-pulse-filter
+  key: macro patch cords, one pulse stopped at an inline filter
+  says: 'Network traffic is checked at a control point: light pulses run along fibre patch cords in a caged rack, most pass
+    straight through a small inline filter module, and one differently coloured pulse reaches it and stops dead. Security
+    here is a control on the wire, quiet and deliberate, not a dramatic hack.'
+  topics:
+  - cybersecurity
+  - firewalls and network filtering
+  - blocked attacks
+  - AI security testing and red-teaming
+  - data poisoning and malicious inputs
+  - security controls and guardrails
+  - national cyber security agencies
+  - zero trust
+  - critical infrastructure protection
+  avoid: Lines about a breach that succeeded, data that was stolen or leaked, or damage done (here the attack is stopped).
+    Lines about physical security, data sovereignty or where data is stored (use sovereign-data-vault). Lines about prompt
+    injection inside documents or chat. Lines about speed, bandwidth or connectivity growth with no security angle. Specific
+    named companies, products or agencies.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/security-pulse-filter.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#F59E0B'
+  - warm white key ~4000K
+  - 'violet ambient #6A4BDC / haze #5a48c0 on #0B0A2A'
+- slug: training-vs-inference
+  key: giant amber training pod beside cyan request-lit inference cabinets
+  says: 'Two kinds of AI compute in one dark hall. On the left, one enormous training pod runs flat out: a wall of spinning
+    exhaust fans glowing amber from the hot interior, and a long side lined with amber status lights. On the right, rows
+    of small inference cabinets are fed by overhead fibres; cyan request pulses stream in along them, and each time one
+    arrives a single server lights up briefly and fades. One big steady burn versus a never-ending stream of small requests.'
+  topics:
+  - training vs inference
+  - cost of AI inference
+  - per-token cost
+  - AI compute demand
+  - pretraining
+  - serving AI models
+  - requests and tokens
+  - inference chips
+  - data-centre energy
+  - amortising training cost
+  avoid: Lines about liquid or immersion cooling (the pod is air-cooled), about one named company, chip or country, or about
+    a model learning while it answers (the inference side only serves requests).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/training-vs-inference.mp4
+  colours:
+  - '#F59E0B (pod interior glow, status LEDs, floor pool)'
+  - '#D9B13B (a few gold LEDs in the pod''s status wall)'
+  - '#22D3EE (request pulses, server light bars)'
+  - '#3B82F6 (standby LEDs, far-wall back light)'
+  - '#6A4FD0 (violet roof ambient)'
+  - '#5A4CC0 (violet-blue mist)'
+  - '#0B0A2A (world)'
+  - cool white pendant spots, warm white grazing spots
+- slug: uae-skyline-dusk
+  key: Drone over a Gulf corniche at blue hour
+  says: 'Blue-hour drone footage of a Gulf waterfront: the corniche with palms and lamps runs from a heritage quarter (wind
+    towers, a mosque) past balconied mid-rise residences, glass towers with lit office floors rise behind, cranes work on
+    new towers, boats cross the rippling water. A neutral establishing shot for stories set in the UAE.'
+  topics:
+  - UAE
+  - Dubai and Abu Dhabi
+  - Who runs AI in the UAE
+  - Gulf tech hub
+  - sovereign AI
+  - national AI strategy
+  - investment in the Gulf
+  - smart cities
+  - MENA tech ecosystem
+  - Gulf construction boom
+  avoid: Lines naming a specific building, company headquarters or city district (all towers are invented, not landmarks);
+    lines about deserts, oil or data centres; anything needing daylight.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/uae-skyline-dusk.mp4
+  colours:
+  - '#D9B13B (gold crown wash on the hero tower)'
+  - '#3B82F6 (azure crown wash)'
+  - '#22D3EE (cyan crown wash)'
+  - warm-white 2700-3200K street lamps, shopfronts and apartments; cooler 4000-5000K office floors
+  - '#F0472C orange-red aircraft warning lights (not pure red)'
+  - 'blue-hour sky #17275C zenith to lavender #9088AC low sky, peach afterglow #F2A072'
+  - 'warm humid haze #C4A2AC low, #7C88BC higher'
+- slug: usage-bill-printer
+  key: receipt printer beside server rack feeding blank paper onto a floor pile
+  says: 'Using AI runs up a bill: every pulse of compute through the rack prints a little more receipt, and the paper keeps
+    piling up on the floor.'
+  topics:
+  - price of AI
+  - price per token
+  - usage-based pricing
+  - API bills
+  - seat licences and subscriptions
+  - AI budgets
+  - rising cloud costs
+  - GPU-as-a-service
+  - inference cost
+  - pay-as-you-go compute
+  avoid: Lines quoting a specific price, figure or company's bill (the receipt is blank); lines about electricity or energy
+    cost (use power-cost-meters); lines about savings, falling prices or free tiers; lines about investment, funding or
+    deal sizes.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/usage-bill-printer.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D9B13B'
+  - 'violet/indigo ambient #A052E8 / #160B30'
+  - warm white key ~3200K
+  loop_score: 1.72
+- slug: vendor-due-diligence
+  key: tabbed contract under lamp, vendor laptop, Gulf boardroom night
+  says: 'Before you buy AI, you read the contract: the vendor''s polished demo glows further down the table, but the shot
+    pushes in on the tabbed, highlighted contract, the pen and the reading glasses. Scrutiny, not the sales pitch, is the
+    hero.'
+  topics:
+  - AI procurement
+  - questions for AI vendors
+  - vendor due diligence
+  - AI contracts and terms
+  - enterprise AI buying
+  - data use and training clauses
+  - AI governance for business leaders
+  - Gulf boardrooms
+  - risk review before signing
+  avoid: Lines about signing or closing a deal (nobody signs here), lines about a specific vendor, product or regulator,
+    and anything about data centres, chips or model training hardware.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/vendor-due-diligence.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#7C5CF0'
+  - warm white 2700-3000K
+  - night city sodium 2100K / LED 4300K
