@@ -1,0 +1,94 @@
+00:00.310  cycles           | WARNING CUEW initialization failed: Error opening the library
+ground 1011x1006 = 1017066 verts
+escarpment 406x1143 = 464058 verts
+plumes on 18 trucks in view
+haul loop 4159 m, 67 trucks, 62.1 m spacing = 22 km/h
+scene built in 5.6 s
+cpu: model name	: AMD EPYC 7763 64-Core Processor 4
+  [   0.0s] sun
+  [   0.0s] escarpment
+  [   0.0s] rebar_mats
+  [   0.0s] hall_steel
+  [   0.0s] craneB_hook
+  [   0.0s] craneB_slew
+  [   0.0s] craneB_mast
+  [   0.0s] craneA_hook
+  [   0.0s] craneA_slew
+  [   0.0s] craneA_mast
+  [   0.0s] tagline
+  [   0.0s] mcrane_hook
+  [   0.0s] mcrane_super
+  [   0.0s] mcrane_carrier
+  [   0.0s] plume_07
+  [   0.0s] truck_00
+  [   0.0s] shrubs
+  [   0.1s] mixer_b_drum
+  [   0.1s] mixer_b
+  [   0.1s] mixer_a_drum
+  [   0.1s] hall_concrete
+  [   0.1s] mixer_a
+  [   0.1s] pickups
+  [   0.1s] mewps
+  [   0.1s] plant
+  [   0.1s] barriers
+  [   0.1s] laydown
+  [   0.1s] cabins
+  [   0.1s] walker_6_limb3
+  [   0.1s] walker_6
+  [   0.1s] worker_028
+  [   0.1s] formwork
+  [   0.1s] rebar
+  [   0.2s] Initializing
+  [   0.2s] Waiting for render to start
+  [   0.2s] Updating Scene
+  [   0.2s] Updating Shaders
+  [   0.2s] Loading render kernels (may take a few minutes the first time)
+  [   0.2s] Updating Procedurals
+  [   0.2s] Updating Background
+  [   0.2s] Updating Scene Attribute
+  [   0.2s] Updating Camera
+  [   0.2s] Updating Meshes Flags
+  [   0.2s] Updating Objects
+  [   0.2s] Copying Transformations to device
+  [   0.2s] Updating Particle Systems
+  [   0.2s] Copying Particles to device
+  [   0.2s] Updating Meshes
+  [   0.2s] Applying Static Transformations
+  [   0.2s] Building BVH
+  [   0.2s] Building BVH 0%
+  [   0.2s] Building
+  [   0.5s] Copying BVH to device
+  [   0.5s] Computing attributes
+  [   0.6s] Copying Attributes to device
+  [   0.6s] Computing normals
+  [   0.6s] Copying Mesh to device
+  [   0.6s] Updating Objects Flags
+  [   0.6s] Updating Primitive Offsets
+  [   0.6s] Updating Images
+  [   0.6s] Loading sky_multiple_scattering
+  [   0.7s] Updating Volume
+  [   0.7s] Updating Camera Volume
+  [   0.7s] Updating Lookup Tables
+  [   0.7s] Updating Lights
+  [   0.7s] Importance map
+  [   2.0s] Computing distribution
+  [   2.0s] Updating Integrator
+  [   2.0s] Updating Film
+  [   2.0s] Updating Baking
+  [   2.0s] Writing constant memory
+  [   2.0s] Loading denoising kernels (may take a few minutes the first time)
+  [   2.0s] Sample 0/16
+  [  12.9s] Sample 1/16
+  [  12.9s] Sample 1/16
+  [  34.9s] Sample 3/16
+  [  56.5s] Sample 5/16
+  [  78.4s] Sample 7/16
+  [ 100.4s] Sample 9/16
+  [ 122.0s] Sample 11/16
+  [ 143.7s] Sample 13/16
+  [ 165.8s] Sample 15/16
+  [ 216.2s] Sample 16/16
+  [ 216.2s] Finished
+03:42.610  render           | Saved: 'out/frame_0150.png'
+  [ 216.7s] Time: 03:36.72 (Saving: 00:00.57)
+wrote out/frame_0150.png in 219.4 s
