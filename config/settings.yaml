@@ -418,7 +418,7 @@ scripting:
     chairman_effort: high
     outside: [openai, gemini, deepseek]   # DeepSeek's API stores data in China: its key is the founder's opt-in
     openai_model: ""
-    gemini_model: ""
+    gemini_model: gemini-4-carbon     # Google: "our strongest reasoning model" (aistudio.google.com/docs/models, 2026-12-13)
     deepseek_model: ""
     timeout_s: 120
     private_terms: ["Wissam Kishek", "Wissam", "Kishek", "وسام كشك", "وسام", "كشك", "كِشِّك", "AI This Week", "أسبوع الذكاء الاصطناعي"]
