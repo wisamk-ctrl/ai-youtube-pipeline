@@ -734,8 +734,9 @@ def build_scene(preview):
         if stop:
             spot(f"spot_{i}", (x + 0.20, -0.30, 0.56), (x, 0.0, 0.03), AMBER, 150.0, 20.0, 0.75, 0.04)
             # low amber softbox behind the stopped part: seen in its top face, rims the stylus and head
-            area("amber_rim", (x + 0.30, 0.07, 0.10), (x, 0.0, 0.05), 0.12, AMBER, 9.0, size_y=0.05,
-                 spread=40.0)
+            amber_rim = area("amber_rim", (x + 0.30, 0.07, 0.10), (x, 0.0, 0.05), 0.12, AMBER, 9.0,
+                             size_y=0.05, spread=40.0)
+            stop_objs = [o for o in g.children]
         else:
             e = 40.0 * float(rng.uniform(0.85, 1.1))
             spot(f"spot_{i}", (x + 0.03, -0.07, 0.62), (x, 0.0, 0.02), COOL, e, 17.0, 0.7, 0.03)
@@ -751,7 +752,24 @@ def build_scene(preview):
     # CMM Y-rail along the back edge of the plate and the bridge's far leg (mostly out of frame)
     mesh_obj("rail", lambda bm: bm_box(bm, (0, 0.66, 0.03), (1.7, 0.05, 0.06)), M["alu_dark"], bevel=0.002)
 
+    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), CYAN, 0.45), 8.0, size_y=0.30)
     probe = build_probe(M)
+    # light linking: the amber softbox only reaches the stopped station and the probe; the cool back light
+    # reaches everything except the stopped station. So the passed parts carry cool sheen, the stopped one amber.
+    try:
+        amber_set = bpy.data.collections.new("amber_receivers")
+        for o in stop_objs + list(probe.children):
+            amber_set.objects.link(o)
+        amber_rim.light_linking.receiver_collection = amber_set
+        cool_ex = bpy.data.collections.new("cool_excluded")
+        for o in stop_objs:
+            cool_ex.objects.link(o)
+        back = bpy.data.objects["back_soft"]
+        back.light_linking.receiver_collection = cool_ex
+        for it in cool_ex.collection_objects:
+            it.light_linking.link_state = "EXCLUDE"
+    except Exception as e:
+        print("light linking skipped:", e)
     stop_x = 0.0
     for f in range(0, PERIOD + 2):
         p = probe_tip(f)
@@ -762,7 +780,6 @@ def build_scene(preview):
 
     # --------------------------------------------------------------------------------------- lights
     area("key_fill", (-1.1, -1.0, 0.75), (0.0, 0.0, 0.05), 1.2, (0.86, 0.90, 1.0), 12.0, size_y=0.6)
-    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), AZURE, 0.35), 6.0, size_y=0.30)
     area("ram_side", (-0.35, -0.55, 0.30), (0.0, 0.0, 0.12), 0.25, (0.9, 0.93, 1.0), 2.5, size_y=0.5)
     area("ceiling", (0.8, 0.2, 2.6), (0.8, 0.2, 0.0), 2.5, (0.85, 0.88, 1.0), 8.0, size_y=0.4)
 
