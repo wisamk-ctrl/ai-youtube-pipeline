@@ -538,7 +538,7 @@ def laptop_ui(w=1440, h=900):
     return srgb_to_lin(a)
 
 
-def table_wear(w=2048, h=512, seed=3):
+def table_wear(w=640, h=1500, seed=3):
     """Wear mask for the table top (x across, y along). R: smudge/fingerprint haze, G: cup rings, B: scratches."""
     from PIL import Image, ImageDraw, ImageFilter
     rng = np.random.default_rng(seed)
@@ -564,11 +564,11 @@ def table_wear(w=2048, h=512, seed=3):
     rg = rg.filter(ImageFilter.GaussianBlur(0.8))
     sc = Image.new('L', (w, h), 0)
     d = ImageDraw.Draw(sc)
-    for _ in range(900):
+    for _ in range(1400):
         x, y = rng.uniform(0, w), rng.uniform(0, h)
-        L = rng.uniform(5, 60)
-        a = rng.normal(0.0, 0.5) + (math.pi / 2 if rng.random() < 0.3 else 0.0)
-        d.line((x, y, x + L * math.cos(a), y + L * math.sin(a)), fill=int(rng.uniform(60, 200)), width=1)
+        L = rng.uniform(2, 14)
+        a = rng.uniform(0, math.pi)
+        d.line((x, y, x + L * math.cos(a), y + L * math.sin(a)), fill=int(rng.uniform(25, 90)), width=1)
     arr = np.stack([np.asarray(sm, np.float32), np.asarray(rg, np.float32), np.asarray(sc, np.float32)], -1) / 255.0
     return arr
 
@@ -805,11 +805,11 @@ def walnut_mat(name, wear_img=None, coat=True, tint=1.0):
         t = img_node(nt, wear_img, gen)
         ch = SEP(nt, t.outputs['Color'])
         smudge, ring, scratch = ch[0], ch[1], ch[2]
-        cr = MATH(nt, 'ADD', coat_r, MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', smudge, 0.28),
-                                          MATH(nt, 'MULTIPLY', scratch, 0.35)))
+        cr = MATH(nt, 'ADD', coat_r, MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', smudge, 0.22),
+                                          MATH(nt, 'MULTIPLY', scratch, 0.12)))
         cr = MATH(nt, 'ADD', cr, MATH(nt, 'MULTIPLY', NOISE(nt, oc, 1.2, 2)[0], 0.06))
         link(nt, cr, b.inputs['Coat Roughness'])
-        cn = BUMP(nt, MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', scratch, -1.0), MATH(nt, 'MULTIPLY', ring, -0.6)), 0.08, 0.002)
+        cn = BUMP(nt, MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', scratch, -1.0), MATH(nt, 'MULTIPLY', ring, -0.6)), 0.03, 0.002)
         link(nt, cn, b.inputs['Coat Normal'])
         col2 = MIXC(nt, MATH(nt, 'MULTIPLY', ring, 0.35), col, hexl('#5C4634'))
         link(nt, col2, b.inputs['Base Color'])
@@ -829,7 +829,7 @@ def leather_mat(name, col, rough=0.45):
     wear = MATH(nt, 'GREATER_THAN', NOISE(nt, oc, 4.0, 4)[0], 0.62)
     base = MIXC(nt, MATH(nt, 'MULTIPLY', wear, 0.4), col, MIXC(nt, 1.0, col, (1.5, 1.4, 1.3, 1), 'MULTIPLY'))
     b = principled(nt, **{'Base Color': base, 'Roughness': MATH(nt, 'ADD', rough, MATH(nt, 'MULTIPLY', wear, -0.12)),
-                          'Normal': BUMP(nt, h, 0.25, 0.002), 'Sheen Weight': 0.15})
+                          'Normal': BUMP(nt, h, 0.25, 0.002)})
     link(nt, b.outputs[0], out.inputs[0])
     return m
 
@@ -876,13 +876,7 @@ def paper_mat(name, img):
     b = principled(nt, **{'Base Color': t.outputs['Color'], 'Roughness': 0.72, 'Specular IOR Level': 0.35,
                           'Subsurface Weight': 0.0, 'Normal': BUMP(nt, fib, 0.06, 0.001)})
     # thin paper: a little light comes through (cheap translucency)
-    tl = nt.nodes.new('ShaderNodeBsdfTranslucent')
-    link(nt, t.outputs['Color'], tl.inputs['Color'])
-    mx = nt.nodes.new('ShaderNodeMixShader')
-    mx.inputs[0].default_value = 0.12
-    link(nt, b.outputs[0], mx.inputs[1])
-    link(nt, tl.outputs[0], mx.inputs[2])
-    link(nt, mx.outputs[0], out.inputs[0])
+    link(nt, b.outputs[0], out.inputs[0])
     return m
 
 
@@ -942,7 +936,7 @@ def glazing_mat():
 def lens_glass_mat():
     m, nt, out = new_mat('lens_glass')
     b = principled(nt, **{'Base Color': (0.95, 0.97, 0.96, 1), 'Roughness': 0.02, 'Transmission Weight': 1.0,
-                          'IOR': 1.5, 'Coat Weight': 0.0, 'Thin Film Thickness': 280.0, 'Thin Film IOR': 1.38})
+                          'IOR': 1.5, 'Coat Weight': 0.0})
     link(nt, b.outputs[0], out.inputs[0])
     return m
 
@@ -1323,7 +1317,7 @@ def build_city_backdrop():
     m, nt, out = new_mat('city')
     no_light(m)
     uv = nt.nodes.new('ShaderNodeTexCoord').outputs['UV']
-    t = img_node(nt, img, uv, interp='Cubic')
+    t = img_node(nt, img, uv, interp='Linear')
     em = nt.nodes.new('ShaderNodeEmission')
     em.inputs['Strength'].default_value = 1.0
     link(nt, t.outputs['Color'], em.inputs['Color'])
@@ -1376,7 +1370,7 @@ def build_room(M):
     L = bpy.data.lights.new('cove', 'AREA')
     L.shape = 'RECTANGLE'
     L.size, L.size_y = 0.08, 7.0
-    L.energy = 70.0
+    L.energy = 110.0
     L.color = hexl('#7C5CF0')[:3]
     lo = link_obj(bpy.data.objects.new('cove_light', L))
     lo.location = (WALL_X + 0.12, 0.4, CEIL - 0.08)
@@ -1414,16 +1408,16 @@ def spot(name, loc, energy, angle_deg, blend, temp=3000, size=0.03, target=None)
 
 def build_lights(M):
     # hero pool on the contract: tight, warm, hard falloff
-    spot('hero_spot', (0.10, 0.55, CEIL - 0.02), 115.0, 24, 0.55, 3000, 0.025, target=(0.03, 0.50, TZ))
-    spot('dallah_spot', (-0.40, 1.30, CEIL - 0.02), 45.0, 30, 0.6, 2900, 0.03, target=(-0.40, 1.30, TZ))
-    spot('far_spot', (0.25, 2.45, CEIL - 0.02), 32.0, 34, 0.7, 3100, 0.03, target=(0.25, 2.45, TZ))
+    spot('hero_spot', (0.10, 0.55, CEIL - 0.02), 950.0, 26, 0.55, 3000, 0.025, target=(0.03, 0.50, TZ))
+    spot('dallah_spot', (-0.40, 1.30, CEIL - 0.02), 320.0, 30, 0.6, 2900, 0.03, target=(-0.40, 1.30, TZ))
+    spot('far_spot', (0.25, 2.45, CEIL - 0.02), 160.0, 34, 0.7, 3100, 0.03, target=(0.25, 2.45, TZ))
     for (x, y) in ((0.10, 0.55), (-0.40, 1.30), (0.25, 2.45), (-0.9, -0.9), (1.2, 1.6)):
         cyl('downlight_disc', 0.04, 0.004, (x, y, CEIL - 0.003), M['down_disc'], seg=24)
     # cool city fill through the glass (wide, dim)
     L = bpy.data.lights.new('city_fill', 'AREA')
     L.shape = 'RECTANGLE'
     L.size, L.size_y = 5.0, 2.2
-    L.energy = 70.0
+    L.energy = 22.0
     L.color = (0.42, 0.52, 1.0)
     o = link_obj(bpy.data.objects.new('city_fill', L))
     o.location = (0.3, GLASS_Y + 0.4, 1.3)
