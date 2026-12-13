@@ -1526,7 +1526,13 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   work as `[Visual: photo Local:<file>]` with a credit in `reviewed/<week>/photos/credits.yaml` (the GITEX
   media-centre photos, founder's choice for this episode only).
 - **Release-list race:** two publish runs failed to save `data/releases.json` because the release job pushed at the
-  same moment; the uploads were fine and were queued by hand. Not fixed yet.
+  same moment; the uploads were fine and were queued by hand. Fixed 2026-12-13 after it hit W50-en too (run
+  49081565147): the render's checkout is hours old, the release job rewrites the queue every 20 minutes, and both
+  edit one JSON array, so every `git pull --rebase` stopped on a conflict. `scripts/push_main.sh` now registers a
+  git merge driver (`scripts/json_merge.py`, files named in `.gitattributes`: the release queue, `stock_used.json`,
+  `photos_used.json`) that merges entry by entry; a released entry beats a waiting one. Test:
+  `test_push_main_merges_a_release_queue_changed_on_main_meanwhile`. A new JSON file several jobs save goes in
+  `.gitattributes` too.
 - **Then the purple slides (same day):** after the long cards were split, the founder still found "multiple places
   with a plain purple slide". A shot whose stock search or photo came back empty fell back to the house network
   animation, rationed to 5 % of the picture (`visuals.house.network_share`), then to the still purple backdrop, and
