@@ -555,7 +555,7 @@ def build_probe(M):
     mesh_obj("ruby", lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=BALL_R),
              M["ruby"], parent=root)
     SL = 0.024
-    mesh_obj("stylus", lambda bm: bm_cyl(bm, (0, 0, z + SL / 2), 0.0009, SL, segs=16, r2=0.0013),
+    mesh_obj("stylus", lambda bm: bm_cyl(bm, (0, 0, z + SL / 2), 0.0011, SL, segs=20, r2=0.0016),
              M["carbide"], parent=root)
     z += SL
     mesh_obj("stylus_base", lambda bm: bm_cyl(bm, (0, 0, z + 0.002), 0.0022, 0.004, segs=20),
@@ -689,7 +689,7 @@ def build_scene(preview):
     M["void"] = mat_simple("void", (0.0, 0.0, 0.0), 0.9)
     M["chrome"] = mat_simple("probe_steel", (0.62, 0.62, 0.63), 0.12, metallic=1.0, smudges=0.12, scale=4.0,
                              aniso=0.5)
-    M["carbide"] = mat_simple("carbide", (0.30, 0.30, 0.31), 0.18, metallic=1.0)
+    M["carbide"] = mat_simple("carbide", (0.40, 0.40, 0.41), 0.32, metallic=1.0)
     M["ruby"] = mat_simple("ruby", (0.24, 0.012, 0.085), 0.04, coat=1.0)
     M["paint"] = mat_simple("head_paint", (0.020, 0.020, 0.023), 0.36, coat=0.25, noise_bump=0.25, smudges=0.12,
                             scale=3.0)
