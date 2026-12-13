@@ -179,6 +179,7 @@ jobs:
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           git add data/radar_state.json data/coverage.json data/youtube_channels.json data/radar_tags.json 2>/dev/null; git add data/radar_state.json data/coverage.json
+          git add data/covered.json 2>/dev/null || true   # the stories each episode used: the next ranking marks them down (lost W48-W50 until 2026-12-13)
           [ -d data/ranking ] && git add data/ranking     # the week's ranking: the /story commands read and change it
           git add data/spend 2>/dev/null || true          # the Claude spend ledger (pipeline/budget.py)
           git diff --cached --quiet && exit 0

@@ -603,3 +603,9 @@ def test_a_failed_run_still_writes_its_usage(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError):
         rp._entry()
     assert json.loads((tmp_path / "usage.json").read_text())["models"]["m"]["calls"] == 1
+
+
+def test_the_weekly_run_keeps_the_stories_each_episode_used():
+    """2026-12-13: data/covered.json was written in the runner and never committed, so W48-W50 were forgotten and
+    the W51 ranking brought W50's stories back."""
+    assert "git add data/covered.json" in (WF / "weekly.yml").read_text(encoding="utf-8")
