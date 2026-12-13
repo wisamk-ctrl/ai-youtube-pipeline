@@ -44,7 +44,17 @@ jobs:
           name: fetch
           path: out/fetch
           retention-days: 7
+      # A small branch of its own, replaced each run: fetching the large previews branch failed with HTTP 500
+      # (2026-12-13), and a session can read this one with the contents API.
+      - name: Push to the fetch-files branch
+        run: |
+          mkdir -p small && cd small && git init -q
+          git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
+          cp -rf ../out/* .
+          git add -A && git commit -q -m "fetch: $(date -u +%FT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:fetch-files
       - name: Push to the previews branch
+        continue-on-error: true
         run: |
           mkdir -p branch && cd branch && git init -q
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
