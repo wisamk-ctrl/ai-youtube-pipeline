@@ -260,7 +260,7 @@ def stone_mat(name, col="#c8b597", tile=(1.2, 0.6), rough=0.62, plane='wall', bu
     jx = math_n(N, L, 'PINGPONG', hu_off, tile[0] / 2); jz = math_n(N, L, 'PINGPONG', hv, tile[1] / 2)
     joint = maprange(N, L, math_n(N, L, 'MINIMUM', jx, jz), 0.0018, 0.0045, 1.0, 0.0)
     st = node(N, "ShaderNodeMapping"); st.inputs["Scale"].default_value = (2.5, 2.5, 6.0); L.new(vec, st.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.3, Detail=2.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.3, Detail=1.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
     pores = node(N, "ShaderNodeTexNoise", Scale=160.0, Detail=0.0); L.new(vec, pores.inputs[0])
     pore = maprange(N, L, pores.outputs[0], 0.62, 0.72, 0.0, 1.0)
     base = lin(col); dk = [x * 0.80 for x in base[:3]] + [1]
@@ -400,8 +400,6 @@ def mashrabiya_mat():
     L.new(yz.outputs[0], mp.inputs[0])
     it = N.new("ShaderNodeTexImage"); it.image = img; it.interpolation = 'Linear'; L.new(mp.outputs[0], it.inputs[0])
     L.new(maprange(N, L, it.outputs["Color"], 0.35, 0.65), b.inputs["Alpha"])
-    nz = node(N, "ShaderNodeTexNoise", Scale=9.0, Detail=2.0); L.new(tc.outputs["Object"], nz.inputs[0])
-    L.new(mixc(N, L, maprange(N, L, nz.outputs[0], 0.3, 0.7), lin("#5a4130"), lin("#38281c")), b.inputs["Base Color"])
     try: m.surface_render_method = 'DITHERED'
     except Exception: pass
     return m
@@ -822,6 +820,15 @@ for f in range(-2, NF + 4):
         o.location = mote_pos(i, ph); o.keyframe_insert("location", frame=f)
     sun.rotation_euler = sun_dir(ph).to_track_quat('Z', 'Y').to_euler(); sun.keyframe_insert("rotation_euler", frame=f)
 
+def bake_modifiers():
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in list(sc.objects):
+        if o.type != 'MESH' or not o.modifiers or o in (RIBBON,): continue
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        o.modifiers.clear(); old = o.data; o.data = me
+        if old.users == 0: bpy.data.meshes.remove(old)
+bake_modifiers()
+
 def pose(f):
     ph = 2 * math.pi * (f - 1) / NF
     l1, l2 = leaf_params(ph)
@@ -923,7 +930,6 @@ def _stats(st):
     key = txt.split("|")[-1].strip().split(" ")[0] if "|" in txt else txt[:20]
     if key != _T["last"]:
         _T["last"] = key; print("  [%.1f s] %s" % (time.time() - _T["t0"], txt.split("|")[-1].strip()[:70]), flush=True)
-bpy.app.handlers.render_stats.append(_stats)
 for f in range(A.start, A.end + 1):
     sc.frame_set(f); pose(f)
     sc.render.filepath = os.path.join(A.out, "frame_%04d.png" % f)
