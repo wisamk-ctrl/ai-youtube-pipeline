@@ -1,0 +1,22 @@
+00:00.311  cycles           | WARNING CUEW initialization failed: Error opening the library
+ground 1011x1006 = 1017066 verts
+escarpment 406x1143 = 464058 verts
+Traceback (most recent call last):
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/saudi-desert-buildout/scene.py", line 1893, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/saudi-desert-buildout/scene.py", line 1852, in main
+    build_walkers(M, meshes)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/saudi-desert-buildout/scene.py", line 1151, in build_walkers
+    bake(body, pose)
+    ~~~~^^^^^^^^^^^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/saudi-desert-buildout/scene.py", line 378, in bake
+    vals = fn(float(f))
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/saudi-desert-buildout/scene.py", line 1147, in pose
+    z = (0.0 if p[0] >= POUR_X else -0.1) if on_hall else float(terrain_h(p[0], p[1]))
+                                                                ~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/saudi-desert-buildout/scene.py", line 176, in terrain_h
+    z[m] += -1.8 * inside + 1.3 * sp * (0.8 + 0.4 * fbm(xm / 3.0, ym, 2, 50))
+    ~^^^
+TypeError: 'numpy.float64' object does not support item assignment
