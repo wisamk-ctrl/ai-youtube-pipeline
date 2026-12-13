@@ -58,6 +58,25 @@ def _text(provider: str, body: dict) -> str:
     return body["choices"][0]["message"]["content"]
 
 
+_KEYLIKE = re.compile(r"[A-Za-z0-9_\-]{20,}")
+
+
+def _error_text(resp: Any) -> str:
+    """The provider's own reason (OpenAI, DeepSeek and Gemini all send {"error": {"message", "type"|"code"|"status"}}),
+    so a 429 reads as "insufficient_quota" or a rate limit, not a bare number. Anything key-shaped (20+ letters,
+    digits, - or _ in a row) is masked: OpenAI's wrong-key error echoes part of the key."""
+    try:
+        err = (resp.json() or {}).get("error") or {}
+    except (ValueError, AttributeError, TypeError):
+        return ""
+    if not isinstance(err, dict):
+        return ""
+    kind = str(err.get("code") or err.get("type") or err.get("status") or "")
+    msg = str(err.get("message") or "")
+    text = f"{kind}: {msg}" if kind and kind not in msg else msg or kind
+    return _KEYLIKE.sub("…", text).strip()[:200]
+
+
 def review(provider: str, brief: str, script: str, model: str | None, timeout: int,
            post: Callable[..., Any] = requests.post) -> tuple[str, str]:
     """(review text, status). `script` must already be scrubbed. Status is "ok" or "not run: <reason>"."""
@@ -75,7 +94,8 @@ def review(provider: str, brief: str, script: str, model: str | None, timeout: i
     except requests.RequestException as exc:
         return "", f"not run: {type(exc).__name__}"
     if resp.status_code != 200:
-        return "", f"not run: HTTP {resp.status_code}"
+        why = _error_text(resp)
+        return "", f"not run: HTTP {resp.status_code}" + (f" ({why})" if why else "")
     try:
         text = _text(provider, resp.json()).strip()
     except (KeyError, IndexError, TypeError, ValueError):

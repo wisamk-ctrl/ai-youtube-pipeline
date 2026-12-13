@@ -87,3 +87,25 @@ def test_openai_uses_the_responses_api(keys):
     outside.review("openai", "the brief", "the script", "m", 10, post=post)
     assert sent["url"].endswith("/v1/responses")
     assert sent["body"] == {"model": "m", "instructions": "the brief", "input": "the script"}
+
+
+def test_an_error_reply_shows_the_providers_own_message(keys):
+    quota = {"error": {"message": "You exceeded your current quota, please check your plan and billing details.",
+                       "type": "insufficient_quota", "code": "insufficient_quota"}}
+    status = outside.review("openai", "b", "s", "m", 10, post=lambda *a, **k: Resp(429, quota))[1]
+    assert status.startswith("not run: HTTP 429") and "insufficient_quota" in status and "exceeded your current quota" in status
+    status = outside.review("deepseek", "b", "s", "m", 10, post=lambda *a, **k: Resp(402, {"error": {"message": "Insufficient Balance"}}))[1]
+    assert status == "not run: HTTP 402 (Insufficient Balance)"
+
+
+def test_a_key_echoed_in_an_error_is_masked(keys):
+    body = {"error": {"message": "Incorrect API key provided: sk-proj-AbCdEf1234567890GhIjKlMnOpQrSt. Find your key."}}
+    status = outside.review("openai", "b", "s", "m", 10, post=lambda *a, **k: Resp(401, body))[1]
+    assert "AbCdEf1234567890" not in status and "Incorrect API key provided" in status
+
+
+def test_an_error_reply_that_is_not_json_still_reports_the_code(keys):
+    class Bad(Resp):
+        def json(self):
+            raise ValueError("not json")
+    assert outside.review("gemini", "b", "s", "m", 10, post=lambda *a, **k: Bad(503, None))[1] == "not run: HTTP 503"
