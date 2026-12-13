@@ -127,6 +127,7 @@
     "week": "2026-W50",
     "video_id": "D6PsiGxf1a4",
     "release_at": "2026-12-13T14:00:00Z",
-    "status": "waiting"
+    "status": "waiting",
+    "last_check": "2026-12-13T07:12Z: frame previews not made yet"
   }
 ]
