@@ -596,7 +596,8 @@ for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
     except Exception: pass
 sc.view_settings.exposure = 0.0
 
-# compositor: violet-blue depth haze from the mist pass, a touch of lateral dispersion, soft vignette
+# compositor: violet-blue depth haze from the mist pass and a touch of lateral dispersion (a blurred-ellipse vignette
+# was dropped: at 2560 px its large blur cost more than the path tracing)
 sc.view_layers[0].use_pass_mist = True
 ms_ = sc.world.mist_settings; ms_.start = 3.0; ms_.depth = 34.0; ms_.falloff = 'QUADRATIC'
 ng = bpy.data.node_groups.new("grade", 'CompositorNodeTree'); sc.compositing_node_group = ng
@@ -612,14 +613,6 @@ try:
     ld = Nn.new('CompositorNodeLensdist'); ld.inputs["Dispersion"].default_value = 0.006
     Ll.new(last, ld.inputs["Image"]); last = ld.outputs[0]
 except Exception as e: print("lensdist skipped:", e)
-try:
-    el = Nn.new('CompositorNodeEllipseMask'); el.inputs["Size"].default_value = (1.25, 1.15)
-    bl = Nn.new('CompositorNodeBlur'); bl.inputs["Size"].default_value = (max(4, W // 6), max(4, W // 6)) if hasattr(bl.inputs["Size"].default_value, "__len__") else max(4, W // 6)
-    Ll.new(el.outputs[0], bl.inputs["Image"])
-    vg = Nn.new('ShaderNodeMapRange'); vg.inputs["To Min"].default_value = 0.72; Ll.new(bl.outputs[0], vg.inputs["Value"])
-    mul = Nn.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1.0
-    Ll.new(last, mul.inputs[6]); Ll.new(vg.outputs[0], mul.inputs[7]); last = mul.outputs[2]
-except Exception as e: print("vignette skipped:", e)
 Ll.new(last, out.inputs[0])
 
 # ======================= render =======================
