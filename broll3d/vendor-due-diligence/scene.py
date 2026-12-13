@@ -794,7 +794,7 @@ def walnut_mat(name, wear_img=None, coat=True, tint=1.0):
         col = MIXC(nt, 1.0, col, (tint, tint, tint, 1.0), 'MULTIPLY')
     coat_r = 0.10
     rough = MATH(nt, 'ADD', 0.38, MATH(nt, 'MULTIPLY', n2, 0.15))
-    nrm = BUMP(nt, MATH(nt, 'ADD', w.outputs['Fac'], MATH(nt, 'MULTIPLY', pores, 0.6)), 0.03, 0.01)
+    nrm = BUMP(nt, MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', n2, 0.3), pores), 0.012, 0.004)
     kw = {'Base Color': col, 'Roughness': rough, 'Normal': nrm}
     if coat:
         kw.update({'Coat Weight': 0.9, 'Coat Roughness': coat_r, 'Coat IOR': 1.5})
@@ -1527,7 +1527,7 @@ def build_scene(preview):
 
     # people: the buyer in the foreground (from behind, soft), a colleague turned to the window
     people = []
-    _, b1 = build_person(M, 'buyer', (-0.27, -0.55, 0.0), 6.0, 'kandura')
+    _, b1 = build_person(M, 'buyer', (-0.19, -0.58, 0.0), 6.0, 'kandura')
     people.append(b1)
     _, b2 = build_person(M, 'colleague', (0.95, 3.25, 0.0), -42.0, 'suit')
     people.append(b2)
@@ -1591,6 +1591,7 @@ def setup_render(res, samples, preview):
     r.image_settings.file_format = 'PNG'
     r.image_settings.color_depth = '16'
     r.image_settings.color_mode = 'RGB'
+    r.image_settings.compression = 0
     c = scn.cycles
     c.device = 'CPU'
     c.samples = samples
