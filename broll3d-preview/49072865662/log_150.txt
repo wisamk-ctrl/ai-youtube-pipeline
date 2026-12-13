@@ -1,0 +1,11 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/benchmark-gauge-lab/scene.py:178: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/benchmark-gauge-lab/scene.py:792: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:00.635  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/benchmark-gauge-lab/scene.py:906: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  scn.compositing_node_group = ng
+scene built in 0.4s
+00:00.651  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:33.326  render           | Saved: '/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/out/frame_0150.png'
+frame 150 rendered in 93.7s
