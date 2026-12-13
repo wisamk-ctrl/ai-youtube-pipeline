@@ -1,0 +1,16 @@
+{
+  "slug": "benchmark-gauge-lab",
+  "key": "CMM probe checks a row of machined parts; one stopped",
+  "says": "A metrology lab at part height: a coordinate-measuring machine's touch probe re-measures one machined aluminium block in a row of identical parts on a granite surface plate. The passed parts sit in cool light with small cool status lamps; the one that stopped sits in a warm amber pool with an amber lamp. Calm, precise, slow slider move, shallow focus. Measuring things against a standard.",
+  "topics": ["AI benchmarks", "evaluations and test sets", "leaderboards", "measuring model accuracy", "testing AI systems", "quality control and verification", "one result that fails the test", "standards and reproducibility", "how scores are produced"],
+  "avoid": "Lines that quote a specific score, percentage or rank (put the number on a card; the clip shows no numbers); lines about approval, sign-off, regulation or governance (use the governance or regulation clips); lines about chips, data centres or training compute; lines about a named company's benchmark claim; lines about people or researchers at work (no one is in the shot); lines about factories or manufacturing output as a topic in itself.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 75,
+  "sec_per_frame_1440": 89,
+  "timing_note": "Measured on the GitHub runner (gh_preview.sh), 16 spp, adaptive threshold 0.1, OIDN albedo+normal ACCURATE, auto-tile off. Runner speed varies a lot between runs (the same 1080p frame took 55 s on one runner and 110 s on another; 1440p of the final scene took 89 s on its run). 1080 value is from the final-stills run.",
+  "version": 3,
+  "colours": ["#22D3EE (status lamps on the passed fixtures, cool tint of the overhead spots and back light, background indicator LEDs)", "#F59E0B (the stopped part: amber spot, amber rim softbox, amber status lamp)", "#3B82F6 (background cabinet LEDs and a defocused monitor glow)", "indigo ambient world + mist haze", "warm white (a far task lamp, bokeh only)"]
+}
