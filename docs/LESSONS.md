@@ -1560,8 +1560,9 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
   at least half the search's; colours, light, "data", "animation" do not count) takes the clip before any stock
   search, each clip at most once an episode, shared with the house fallback. A pinned or kept clip stays; clips
   that show one event (an outage, a breach) are `by_key_only`; the director sees every key with its "not under"
-  note and may ask by key. A light theme still skips clips on the house violet ground, so the paper explainers
-  do not take the new clips yet (the founder's call).
+  note and may ask by key. A light theme once skipped clips on the house violet ground; since the founder's call
+  on 2026-12-13 (paper option C) the paper explainers take them as dark full-screen shots, and the director's
+  list marks them so.
 - **Blocked in the agent session:** release creation and the HeyGen host were refused there (HTTP 403 from GitHub
   for releases; the session's network for `resource2.heygen.ai`), so the masters were not uploaded from it.
   Working rule: a cloud agent session may not be able to create releases; plan the upload through the workflow

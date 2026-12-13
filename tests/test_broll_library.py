@@ -183,12 +183,13 @@ def test_a_pinned_clip_keeps_its_shot(tmp_path, monkeypatch):
     assert took[0] == "pin.mp4" and fetched == []
 
 
-def test_the_director_can_ask_for_a_clip_by_key_and_a_light_theme_skips_violet_ones(tmp_path, monkeypatch):
+def test_the_director_can_ask_for_a_clip_by_key_and_a_light_theme_takes_violet_ones_full_screen(tmp_path, monkeypatch):
+    # founder 2026-12-13, paper option C: the dark clips play on the paper explainers too, as full-screen shots
     key = LIB[-1][0]
     took, fetched, _ = _build(tmp_path, monkeypatch, [stock(key, 0)], LIB)
     assert took[0] == "agent.mp4" and fetched == []
     took, fetched, _ = _build(tmp_path / "paper", monkeypatch, [stock(key, 0)], LIB, theme="paper")
-    assert fetched == [key]
+    assert took[0] == "agent.mp4" and fetched == []
 
 
 def test_a_shorts_own_clip_is_not_offered_again_by_the_library(tmp_path, monkeypatch):
@@ -207,3 +208,15 @@ def test_the_director_sees_the_library_keys_with_their_notes(monkeypatch):
     assert "- data center corridor, blue light: Inside a data centre. Not under: Outage lines." in block
     assert "- data center server racks, blue light, animation" in block
     assert "clip_library" in director.SYSTEM
+
+
+def test_a_paper_director_sees_the_violet_clips_marked_full_screen(monkeypatch):
+    # founder 2026-12-13, paper option C
+    from pipeline.scripting import director
+    from pipeline.post import theme as theme_mod
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: list(LIB))
+    monkeypatch.setattr(visual_assets, "library_catalog", lambda path=None: {"https://h/agent.mp4": {"ground": "violet"}})
+    monkeypatch.setattr(theme_mod, "theme_for", lambda cfg: theme_mod.load_theme("paper"))
+    block = director.library_block({})
+    assert f"- {LIB[-1][0]} (Dark clip: plays full-screen.)" in block
+    assert "Dark clip" not in block.replace(f"- {LIB[-1][0]} (Dark clip: plays full-screen.)", "")
