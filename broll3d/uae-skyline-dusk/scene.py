@@ -283,7 +283,7 @@ def crown_mat(name, col, strength):
     k = g.m('MULTIPLY', g.mapr(nz, 0.3, 0.7, 0.55, 1.15), strength)
     g.set(b.inputs["Emission Color"], g.v('SCALE', lin(col), scale=k)); b.inputs["Emission Strength"].default_value = 1.0
     return m
-CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 0.55), "azure": crown_mat("crown_azure", "#3B82F6", 0.45),
+CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 0.22), "azure": crown_mat("crown_azure", "#3B82F6", 0.25),
          "cyan": crown_mat("crown_cyan", "#22D3EE", 0.4), "white": crown_mat("crown_white", "#fff1de", 0.6)}
 
 # ------------------------------------------------------------------ office glass (towers): sky and neighbours in the glass, floors lit in
@@ -789,6 +789,10 @@ x = 1100.0
 while x < 4200:
     var_at(x, mr.uniform(190, 260), mr.uniform(1.0, 1.4), mr.choice([0, math.pi])); x += mr.uniform(50, 90)
 
+fr_ = random.Random(29)
+for k in range(70):
+    x, y = fr_.uniform(-450, 520), fr_.uniform(300, 950)
+    var_at(x, y, fr_.uniform(0.9, 1.35), fr_.choice([0, math.pi / 2, math.pi]))
 # glass towers: the hero (one gold crown) and a cluster behind the corniche
 hx, hy = polar(1180, -3.0)
 place_tower(hx, hy, 430, 52, "blue", "gold", "fins", "rbox", hero=True)
@@ -856,7 +860,7 @@ skyline_card("far_a", 3400, -28, 80, 12, 55, 0.06, 1, M_FAR1)
 skyline_card("far_b", 5200, -32, 82, 20, 80, 0.08, 2, M_FAR2)
 
 # ------------------------------------------------------------------ land: corniche promenade, road, plots, far street grid
-PROM_LAMP, ROAD_LAMP, LIGHT_X = 24.0, 32.0, 760.0    # lamps beyond LIGHT_X are emission + painted light pools only
+PROM_LAMP, ROAD_LAMP, LIGHT_X = 24.0, 32.0, 430.0    # lamps beyond LIGHT_X are emission + painted light pools only
 def land_mat():
     m, g, b = new_mat("land")
     P = g.pos(); p = g.sep(P); x, y = p[0], p[1]
@@ -932,9 +936,6 @@ for yy in (-20.0, -46.0, -68.0): lamp(PIER_X + 2.2, yy, 4.0, lamp_p)
 heads.obj("lampheads", [M_LHEAD]); poles.obj("poles", [M_POLE])
 print("point lights:", NL, flush=True)
 # construction floodlights (cool) on the site
-for p in ((-10, 250, ZT + 30), (cx2, cy2 - 18, ZT + 150)):
-    ld = bpy.data.lights.new("flood", 'POINT'); ld.energy = 25000 if p[2] < 100 else 60000; ld.color = (0.85, 0.92, 1.0); ld.shadow_soft_size = 0.5
-    lo = bpy.data.objects.new("F", ld); lo.location = p; lights_coll.objects.link(lo)
 
 # ------------------------------------------------------------------ palms: promenade row and road median, uplit from the ground
 M_TRUNK = grime(mat("trunk", "#6a5846", 0.9), 2.0, 0.8, 0.95, 0.7); M_FROND = mat("frond", "#45522f", 0.6)
@@ -1160,8 +1161,8 @@ CARS = [car(s) for s in range(6)]
 cr = random.Random(5)
 for (y, dirx, v) in ((21.5, 1, 15.0), (25.3, 1, 13.0), (32.2, -1, 14.0), (36.0, -1, 16.0)):
     D = v * 10
-    for slot in range(3):
-        mover(cr.choice(CARS), (0.0, y), (dirx, 0.0), D, range(-int(500 / D) - 1, int(2600 / D) + 2), ZT, cr.uniform(0, D))
+    for slot in range(2):
+        mover(cr.choice(CARS), (0.0, y), (dirx, 0.0), D, range(-int(400 / D) - 1, int(1900 / D) + 2), ZT, cr.uniform(0, D))
 
 # ------------------------------------------------------------------ sky: blue hour (deep blue zenith, lavender low sky, a thin warm afterglow
 # behind the city, a faint amber light dome over the city), sparse thin cloud
@@ -1182,11 +1183,11 @@ az_c = g.m('DIVIDE', g.m('ADD', g.m('MULTIPLY', dx, math.sin(YAW)), g.m('MULTIPL
 dome = g.m('MULTIPLY', g.mapr(az_c, 0.2, 0.9, 0.0, 1.0), g.m('EXPONENT', g.m('DIVIDE', t, -0.045)))
 col = g.v('ADD', col, g.v('SCALE', lin("#d49870", 0.07), scale=dome))
 inv = g.m('DIVIDE', 1.0, g.m('ADD', t, 0.07))
-cp = g.xyz(g.m('MULTIPLY', g.m('MULTIPLY', dx, inv), 0.5), g.m('MULTIPLY', g.m('MULTIPLY', dy, inv), 2.4), 0.0)
+cp = g.xyz(g.m('MULTIPLY', g.m('MULTIPLY', dx, inv), 0.7), g.m('MULTIPLY', g.m('MULTIPLY', dy, inv), 1.3), 0.0)
 cn = g.noise(cp, scale=1.4, detail=3, rough=0.6, dims='3D')
 cmask = g.m('MULTIPLY', g.mapr(cn, 0.58, 0.8, 0.0, 1.0), g.m('MULTIPLY', g.mapr(t, 0.02, 0.07, 0, 1), g.mapr(t, 0.2, 0.42, 1, 0)))
 ccol = g.mix(wsun, lin("#4c4a70", 0.08), lin("#e8a28c", 0.42))
-col = g.mix(g.m('MULTIPLY', cmask, 0.18), col, ccol)
+col = g.mix(g.m('MULTIPLY', cmask, 0.1), col, ccol)
 below = g.mapr(dz, -0.08, 0.0, 0.25, 1.0)
 bg = wd.node_tree.nodes["Background"]; g.set(bg.inputs[0], g.v('SCALE', col, scale=below)); bg.inputs[1].default_value = 1.5
 
@@ -1309,6 +1310,12 @@ if A.dry or A.layout:
         os.makedirs(A.out, exist_ok=True); im.save(os.path.join(A.out, "layout_%04d.png" % A.start)); print("layout written", flush=True)
     raise SystemExit
 
+_ph = {"last": None, "t": time.time()}
+def _stats(_s):
+    st = str(_s); key = next((k for k in ("Synchroniz", "Building", "Loading", "Updating", "Sample", "Denois", "Finished") if k in st), None)
+    if key and key != _ph["last"]:
+        now = time.time(); print("  phase %-10s +%.1f s  (%s)" % (key, now - _ph["t"], st[:90].replace("\n", " ")), flush=True); _ph["last"] = key; _ph["t"] = now
+bpy.app.handlers.render_stats.append(_stats)
 os.makedirs(A.out, exist_ok=True)
 FR = [int(x) for x in A.frames.split(',')] if A.frames else range(A.start, A.end + 1)
 for f in FR:
