@@ -35,3 +35,10 @@ def test_every_episode_path_calls_the_panel():
 def test_review_issue_shows_the_council_verdict():
     wf = (ROOT / ".github" / "workflows" / "weekly.yml").read_text(encoding="utf-8")
     assert "council.md" in wf and "Council verdict" in wf
+
+
+def test_the_script_steps_pass_the_outside_readers_keys():
+    for wf in ("weekly.yml", "explainer-scripts.yml"):
+        text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
+        for key in ("OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
+            assert f"{key}: ${{{{ secrets.{key} }}}}" in text, (wf, key)

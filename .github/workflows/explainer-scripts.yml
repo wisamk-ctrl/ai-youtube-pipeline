@@ -36,6 +36,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # review panel's outside readers (council.py); unset = not run
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       SERIES: ${{ inputs.series }}
       SLUGS: ${{ inputs.slugs }}
       SCORE_ONLY: ${{ inputs.score_only }}
