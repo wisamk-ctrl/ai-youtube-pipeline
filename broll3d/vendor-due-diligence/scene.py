@@ -1225,7 +1225,7 @@ def build_laptop(M, parent, loc, rz, ui_mat):
     lo = link_obj(bpy.data.objects.new('lap_spill', L))
     lo.parent = hinge
     lo.location = (0, -0.01, 0.106)
-    lo.rotation_euler = (math.radians(90), 0, 0)     # emits toward -Y (in front of the screen)
+    lo.rotation_euler = (math.radians(-90), 0, 0)    # emits toward -Y (in front of the screen)
     return lp
 
 
@@ -1536,7 +1536,7 @@ def build_scene(preview):
     build_finjan(M, tray, (0.12, -0.10, 0.005), 0.0)
     # the vendor's kit: open laptop with the demo, a small edge device, a closed proposal folder
     ui = float_image('laptop_ui', laptop_ui())
-    build_laptop(M, tbl, (0.30, 1.78, 0.0), math.radians(158), screen_mat('laptop_screen', ui, 1.8))
+    build_laptop(M, tbl, (0.30, 1.78, 0.0), math.radians(-14), screen_mat('laptop_screen', ui, 1.8))
     build_device(M, tbl, (0.02, 1.52, 0.0), math.radians(20))
     box('folder', (0.23, 0.31, 0.006), (0.36, 2.35, 0.003), M['leather'], tbl, 0.002, rot=(0, 0, math.radians(12)))
 
