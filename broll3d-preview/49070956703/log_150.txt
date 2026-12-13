@@ -1,0 +1,10 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/uae-skyline-dusk/scene.py:102: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+detailed mid-rises: 28
+towers: 100 instanced mid-rises: 94
+point lights: 81
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/uae-skyline-dusk/scene.py:1169: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("sky"); sc.world = wd; wd.use_nodes = True; g = G(wd.node_tree)
+00:02.073  cycles           | WARNING CUEW initialization failed: Error opening the library
+02:02.613  render           | Saved: 'out/frame_0150.png'
+FRAME 150  120.5 s  2560x1440 samples=16
