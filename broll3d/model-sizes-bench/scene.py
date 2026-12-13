@@ -293,10 +293,11 @@ def mat_esd_mat():
     col = nb.mix(nb.math("MULTIPLY_ADD", mott, 0.7, -0.2), base, (0.026, 0.031, 0.040))
     col = nb.mix(nb.math("MULTIPLY", wipe, 0.4), col, (0.012, 0.015, 0.020))
     col = nb.mix(scuff, col, (0.05, 0.055, 0.06))
-    col = nb.mix(dust, col, (0.22, 0.22, 0.22))
-    p = principled(nb, Roughness=0.72)
+    col = nb.mix(dust, col, (0.12, 0.12, 0.12))
+    p = principled(nb, Roughness=0.85)
+    p.inputs["Specular IOR Level"].default_value = 0.22
     nb.l(col, p.inputs["Base Color"])
-    r = nb.math("SUBTRACT", nb.math("MULTIPLY_ADD", fine, 0.10, 0.80), nb.math("MULTIPLY", wipe, 0.10))
+    r = nb.math("SUBTRACT", nb.math("MULTIPLY_ADD", fine, 0.08, 0.84), nb.math("MULTIPLY", wipe, 0.08))
     r = nb.math("ADD", r, nb.math("MULTIPLY", dust, 0.3))
     nb.l(r, p.inputs["Roughness"])
     bump = nb.n("ShaderNodeBump", i_Strength=0.3, i_Distance=0.0003)
@@ -331,14 +332,14 @@ def mat_block_wall():
     return m
 
 
-def mat_led(name, strength=60.0, idle=(0.25, 0.80, 0.95)):
+def mat_led(name, strength=14.0, idle=(0.25, 0.80, 0.95)):
     """LED lens. Object colour drives it: R = warm (0 idle cyan .. 1 gold), G = brightness."""
     m = new_mat(name)
     nb = NB(m)
     oi = nb.n("ShaderNodeObjectInfo")
     sp = nb.n("ShaderNodeSeparateColor")
     nb.l(oi.outputs["Color"], sp.inputs[0])
-    col = nb.mix(sp.outputs[0], idle, (1.0, 0.62, 0.16))
+    col = nb.mix(sp.outputs[0], idle, (1.0, 0.50, 0.09))
     p = principled(nb, Base_Color=(0.02, 0.02, 0.02, 1), Roughness=0.15, Coat_Weight=0.0)
     nb.l(col, p.inputs["Emission Color"])
     nb.l(nb.math("MULTIPLY", sp.outputs[1], strength), p.inputs["Emission Strength"])
@@ -578,7 +579,7 @@ def build_small(M):
     boxes_object("S_ports_metal", metal, M["tin"], bevel=0.0001, segs=1, parent=g)
     cyl_object("S_button", [((0.047, -0.0006, 0.0175), 0.0028, 0.0016)], M["chrome"], segs=24, parent=g)
     led_boxes("S_led", [(0.047, -0.0004, 0.0095), (0.054, -0.0004, 0.0095), (0.040, -0.0004, 0.0095)],
-              (0.0022, 0.0012, 0.0016), M, g, "S", 0.0, 0.22, 1.25)
+              (0.0030, 0.0012, 0.0022), M, g, "S", 0.0, 0.22, 1.5)
     # rear power lead and the antenna stub of the edge box
     # light-pipe strip along the lower front edge
     led_boxes("S_pipe", [(-0.006, -0.0003, 0.0052)], (0.100, 0.0010, 0.0016), M, g, "S", 0.05, 0.12, 1.0)
@@ -870,11 +871,11 @@ def build_scene(preview):
     aim(wwo, (0.35, 1.9, 0.35))
     # per-unit spill from the status lights (gold when warm), scaled with the size of the unit
     SPILL = {}
-    for key_, g, loc, pw in (("S", S, (0.045, -0.020, 0.012), 0.25), ("M", Mi, (0.0, -0.030, 0.06), 1.0),
+    for key_, g, loc, pw in (("S", S, (0.0, -0.020, 0.012), 0.7), ("M", Mi, (0.0, -0.030, 0.06), 1.0),
                              ("L", L, (0.0, -0.040, 0.12), 2.6)):
         d = bpy.data.lights.new("spill_" + key_, "AREA")
         d.shape = "RECTANGLE"
-        d.size = {"S": 0.03, "M": 0.36, "L": 0.38}[key_]
+        d.size = {"S": 0.10, "M": 0.36, "L": 0.38}[key_]
         d.size_y = {"S": 0.01, "M": 0.06, "L": 0.13}[key_]
         d.spread = math.radians(100)
         ob = link(bpy.data.objects.new("spill_" + key_, d))
@@ -932,7 +933,7 @@ def update_frame(scn, ctx, f):
         ob.color = (wv, li + (lw - li) * wv, 0.0, 1.0)
     for key, (d, pw) in ctx["spill"].items():
         wv = warm(t, *WIN[key])
-        d.color = tuple((1 - wv) * c0 + wv * c1 for c0, c1 in zip((0.35, 0.85, 1.0), (1.0, 0.70, 0.30)))
+        d.color = tuple((1 - wv) * c0 + wv * c1 for c0, c1 in zip((0.35, 0.85, 1.0), (1.0, 0.58, 0.18)))
         d.energy = pw * (0.8 + 30.0 * wv)
     # rack focus: small unit at the loop start/end, then the mid, then the big chassis, and back
     wS = 1 - ss(0.14, 0.22, t) + ss(0.76, 0.86, t)
