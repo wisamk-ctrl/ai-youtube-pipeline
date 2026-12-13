@@ -199,10 +199,14 @@ def mat_granite():
     nb.l(co, v1.inputs["Vector"])
     s1 = nb.n("ShaderNodeSeparateColor")
     nb.l(v1.outputs["Color"], s1.inputs[0])
-    v2 = nb.n("ShaderNodeTexVoronoi", i_Scale=950.0)
-    nb.l(co, v2.inputs["Vector"])
+    # fine grain: white noise per small cell (much cheaper than a second Voronoi)
+    fg = nb.n("ShaderNodeVectorMath", operation="SNAP")
+    fg.inputs[1].default_value = (0.0011, 0.0011, 0.0011)
+    nb.l(co, fg.inputs[0])
+    wn2 = nb.n("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
+    nb.l(fg.outputs[0], wn2.inputs["Vector"])
     s2 = nb.n("ShaderNodeSeparateColor")
-    nb.l(v2.outputs["Color"], s2.inputs[0])
+    nb.l(wn2.outputs["Color"], s2.inputs[0])
     mott = nb.n("ShaderNodeTexNoise", i_Scale=4.0, i_Detail=4.0, i_Roughness=0.6)
     nb.l(co, mott.inputs["Vector"])
     light = nb.math("GREATER_THAN", s1.outputs[0], 0.86)
@@ -233,11 +237,9 @@ def mat_granite():
     nb.l(wm.outputs[0], wn.inputs["Vector"])
     wipe = nb.smooth(wn.outputs["Fac"], 0.50, 0.68)
     # dust
-    dv = nb.n("ShaderNodeTexVoronoi", i_Scale=420.0)
-    nb.l(co, dv.inputs["Vector"])
     dn = nb.n("ShaderNodeTexNoise", i_Scale=12.0, i_Detail=2.0)
     nb.l(co, dn.inputs["Vector"])
-    dust = nb.math("MULTIPLY", nb.math("LESS_THAN", dv.outputs["Distance"], 0.06),
+    dust = nb.math("MULTIPLY", nb.math("GREATER_THAN", s2.outputs[1], 0.985),
                    nb.math("GREATER_THAN", dn.outputs["Fac"], 0.55))
     col = nb.mix(nb.math("MULTIPLY", dust, 0.7), col, (0.30, 0.30, 0.31))
     p = principled(nb, Roughness=0.3, IOR=1.55)
@@ -843,7 +845,7 @@ def setup_render(scn, args):
     c.device = "CPU"
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.07
+    c.adaptive_threshold = 0.1
     c.adaptive_min_samples = 0
     c.use_denoising = True
     c.denoiser = "OPENIMAGEDENOISE"
