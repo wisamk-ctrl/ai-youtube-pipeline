@@ -677,46 +677,44 @@ clips:
   ground: violet
   loop_score: 0.02
 - slug: chip-export-gate
-  key: cased gold chips at control gate, cyan lanes open, orange lane shuttered
-  says: 'Advanced AI chips are controlled goods: every shipment is weighed and scanned at a control gate, most lanes are
-    released toward the cargo containers, and one lane is stopped and its cases are sent back.'
+  key: AI chip cases stopped at an amber customs barrier
+  says: 'Advanced AI chips are controlled goods: some shipments flow on to export, one lane is held at the gate.'
   topics:
-  - AI chip export controls
-  - export rules and licences
-  - Nvidia and GPU supply
-  - chip supply chain
-  - sovereign AI
-  - access to compute
-  - AI in the Gulf
-  - 'weekly news: chip export and supply items'
+  - export controls
+  - AI chips
+  - semiconductors
+  - customs inspection
+  - supply chain
+  - trade policy
   episodes:
   - 2026-s2e04-sovereign-ai
   - 2026-W47
   - 2026-W49
   - 2026-W50
-  avoid: Lines that name which country is blocked or approved (the lanes are deliberately anonymous); lines about chip design
-    or manufacturing (the fab hall is out of frame in this version); lines about smuggling or enforcement raids (the held
-    cases are calmly returned, nothing is seized); lines about software, models or data rather than physical hardware.
-  origin: code
-  version: 2
+  avoid:
+  - text
+  - logos
+  - flags
+  - faces
+  - red warning lights
+  - green PCBs
+  origin: blender
+  version: 3
   width: 3840
   height: 2160
-  seconds: 12.0
+  seconds: 10.0
   loop: true
-  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/chip-export-gate.mp4
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/chip-export-gate.mp4
+  url_v2: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/chip-export-gate.mp4
   colours:
   - '#22D3EE'
-  - '#FF8A2A'
-  - '#D9B13B'
-  - '#F3E2A0'
-  - '#1D4ED8'
   - '#3B82F6'
   - '#D946EF'
-  - '#C83A9A'
-  - '#2C0F66'
-  - '#1E0A47'
-  - '#FFFFFF'
-  ground: violet
+  - '#F59E0B'
+  - '#D9B13B'
+  - cool white
+  - deep indigo ambient
+  loop_score: 3.6
 - slug: data-centre-hall
   key: cold aisle between server racks, cyan and magenta LED strips, violet haze
   says: AI runs in vast halls of servers; a few racks (amber/gold status lights) are working flat out.
@@ -1409,3 +1407,376 @@ clips:
   - '#FF8A5B'
   - warm white 2700-3300K
   - 'blue-hour sky #0B1A4A-#283A5E'
+- slug: agent-robot-cell
+  key: three robot arms pick, inspect and place parcels
+  says: 'AI agents in the physical world already run real, repetitive multi-step tasks end to end: pick an item, check it,
+    hand it to the next station, and repeat reliably without a person in the loop.'
+  topics:
+  - AI agents
+  - what agents can really do
+  - automation
+  - robotics
+  - warehouse and logistics
+  - manufacturing
+  - multi-step tasks
+  - agent handoffs
+  - reliability
+  - physical AI
+  - Gulf logistics hubs
+  avoid: Lines about humanoid robots, robots replacing named workers or jobs, chatbots or screens, specific companies or
+    products, or anything dangerous or out of control (the cell is calm and fenced).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/agent-robot-cell.mp4
+  colours:
+  - '#22D3EE'
+  - '#F59E0B'
+  - '#3B82F6'
+  - 'cyan-white #93E7F4'
+  - 'warm white #FFD3A3'
+  - 'violet/indigo haze #3A2F78 / #6D4BE0'
+  - 'indigo #0B0A24'
+- slug: desert-mirage
+  key: low glide down desert highway into a shimmering mirage
+  says: 'What looks like water and a city on the road ahead is a heat mirage: the eye confidently sees something that is
+    not there, the way an AI model can produce a fluent, convincing answer that has no basis in reality.'
+  topics:
+  - AI hallucinations
+  - why AI makes things up
+  - confabulation
+  - fluent but false answers
+  - trust and verification
+  - fact-checking AI output
+  - large language models
+  - grounding and reliability
+  avoid: Lines about real cities, specific roads or countries, or travel; lines claiming the city is real or naming a skyline;
+    data-centre, chip or company lines.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/desert-mirage.mp4
+  colours:
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#3B82F6'
+  - '#22D3EE'
+  - golden-hour sun ~2400K
+  - indigo/violet sky dome in the shadows
+  - 'desert sand #C99A6A'
+  - 'sun-bleached asphalt #5E5953'
+  loop_score: 1.14
+- slug: gulf-relief-map
+  key: museum relief model of Arabian Peninsula, Gulf capitals linked by light
+  says: 'The Gulf as one connected region: Riyadh, Kuwait City, Manama, Doha, Abu Dhabi, Dubai and Muscat linked by data/energy
+    arcs on a physical relief map.'
+  topics:
+  - sovereign AI
+  - Gulf data centres
+  - GCC region
+  - regional connectivity
+  - Saudi Arabia
+  - UAE
+  - Qatar
+  - Oman
+  - Kuwait
+  - Bahrain
+  avoid:
+  - stories about one country only (all 7 capitals glow equally)
+  - precise border disputes (borders are approximate WDB II)
+  - maritime/territorial claims
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gulf-relief-map.mp4
+  colours:
+    arcs:
+    - '#22D3EE'
+    - '#3B82F6'
+    city lights: '#F2C66A warm gold (near #D9B13B)'
+    key light: warm white
+    shadow ambient: 'indigo #6C5BFF fill / #0D0A2E world'
+- slug: language-archive
+  key: endless archive hall, cyan pulses run toward gold
+  says: 'A language model has in effect read everything: a vast archive of books and paper, with soft pulses of light running
+    along every shelf and gathering toward one gold point in the distance, the model''s distilled understanding.'
+  topics:
+  - what is an LLM
+  - large language models
+  - training data
+  - pretraining
+  - reading the internet
+  - knowledge
+  - text corpus
+  - tokens
+  - how chatbots learn
+  - Arabic and English text
+  avoid: Lines about a specific company, model or library; lines about chips, data centres or robots; anything claiming
+    the model remembers or copies individual books word for word.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/language-archive.mp4
+  colours:
+  - '#22D3EE'
+  - '#D9B13B'
+  - warm white 2700K
+  - 'indigo/violet haze #6F4FD8 / #0D0A22'
+  loop_score: 3.78
+- slug: mena-orbit-night
+  key: Middle East at night seen from orbit, dawn limb
+  says: 'Earth from orbit at night over the Middle East: the Nile ribbon and delta, Istanbul and Türkiye, the Levant, Riyadh
+    and the Gulf coast glow as warm amber city lights under a thin azure atmosphere, with dawn breaking on the eastern limb.'
+  topics:
+  - AI in the Middle East
+  - Qatar
+  - Egypt
+  - Türkiye
+  - Saudi Arabia
+  - UAE
+  - Gulf
+  - region
+  - connectivity
+  - S2.7
+  avoid:
+  - borders or political maps
+  - any claim about a specific country's data
+  - close-ups needing street-level detail
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/mena-orbit-night.mp4
+  colours:
+    'amber #F59E0B': sodium city lights, gas flares
+    warm white: LED city cores (Gulf, Türkiye, Levant)
+    'azure #3B82F6': atmosphere limb and dawn haze
+    'electric cyan #22D3EE': thin airglow line on the night limb
+    indigo/violet: moonlit shadows and night-side haze
+- slug: open-closed-vault
+  key: sealed steel vault cabinet beside a lit glass server cabinet
+  says: 'Two ways to ship an AI model: closed, where the weights stay locked inside the provider''s vault, and open, where
+    anyone can look inside, inspect and run them. The camera arcs between the sealed vault and the glass cabinet whose working
+    internals are in plain view.'
+  topics:
+  - open vs closed AI models
+  - open weights
+  - open-source AI
+  - model transparency
+  - proprietary models
+  - model access and licensing
+  - self-hosting models
+  - AI security and control
+  avoid: Lines about hacking, theft or breaking into a vault (the vault stays shut and nobody touches it); lines naming
+    specific companies or models; lines about data-centre scale, power or cooling.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/open-closed-vault.mp4
+  colours:
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#3B82F6'
+  - '#22D3EE'
+  - 'violet fill #7B4FE0'
+  - warm white 2800-4000K
+- slug: power-cost-meters
+  key: switch room energy meters spinning, copper busbars, cyan server-hall door
+  says: 'Every AI answer is metered somewhere: the electricity feeding the compute cluster is counted turn by turn in the
+    switch room, and that running energy bill is the real cost of AI.'
+  topics:
+  - cost of AI
+  - AI energy use
+  - electricity and data centres
+  - compute cost
+  - power grid demand
+  - inference cost
+  - data centre operations
+  - energy prices
+  - sustainability of AI
+  avoid: Lines naming specific companies, utilities, tariffs or exact figures (no readable numbers are on the meters); lines
+    about chips, models or people.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/power-cost-meters.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#F59E0B'
+  - '#D9B13B'
+  - 'violet/indigo ambient #6a4ce0'
+  - warm white 3000-3500K
+  loop_score: 1.2
+- slug: qatar-bay-night
+  key: lantern-lit dhows moored before a Gulf skyline at night
+  says: 'The Gulf at night: heritage and the modern city in one frame. Traditional wooden dhows with lanterns rock gently
+    in a crescent bay while a cluster of new towers glows across the water, the old trade and the new economy side by side.'
+  topics:
+  - Qatar
+  - Doha
+  - Gulf states
+  - Middle East AI ambitions
+  - national AI strategy
+  - smart cities
+  - investment in the Gulf
+  - heritage and modernisation
+  - regional tech hubs
+  avoid: Lines naming a specific building, company or landmark (the towers are invented forms); lines about deserts, oil
+    fields, data centres or chips; anything implying a specific event or date.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/qatar-bay-night.mp4
+  colours:
+  - '#D9B13B (hero lantern glass)'
+  - '#F59E0B'
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D946EF'
+  - warm white 2400-2900K
+  - 'violet-indigo night sky / haze #2A1C3C-#0B0C1E'
+- slug: rag-retrieval-shuttle
+  key: robot shuttle pulls glowing gold bin from storage aisle
+  says: 'A system that fetches exactly the right item from a huge store of company knowledge when it is needed, instead
+    of memorising everything: retrieval brings the one relevant piece forward, then puts it back.'
+  topics:
+  - RAG
+  - retrieval-augmented generation
+  - fine-tuning vs RAG
+  - enterprise AI on company data
+  - knowledge bases
+  - vector search
+  - document retrieval
+  - data infrastructure
+  avoid: Lines about physical warehouses, logistics, e-commerce fulfilment or robots replacing workers; lines implying the
+    model is retrained (nothing in the shot changes the store itself).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/rag-retrieval-shuttle.mp4
+  colours:
+  - '#22D3EE'
+  - '#D9B13B'
+  - '#F59E0B'
+  - 'violet ambient #7A4FE6 / haze #2A1C5A'
+  - 'cool white #D8F2FF'
+- slug: regulation-chamber
+  key: empty Gulf council chamber, mashrabiya sunlight, glowing display wall
+  says: 'Where the rules get written: an empty, modern Gulf council chamber in late-afternoon sun. Curved walnut desks with
+    microphones wait in a horseshoe before a softly glowing display wall, and the light through the mashrabiya screens lays
+    an Islamic geometric pattern across marble and stone. Calm, formal and deliberate; one gold microphone light marks the
+    presiding seat.'
+  topics:
+  - AI regulation in the Gulf
+  - AI governance
+  - AI policy
+  - government and AI
+  - legislation and rule-making
+  - company AI policy
+  - compliance
+  - national AI strategy
+  - oversight and accountability
+  - public sector AI
+  avoid: Lines about a specific named country, ruler, parliament or ministry (the room is generic, no flags or emblems);
+    lines about debate, voting or people speaking (the chamber is empty); lines about chips, data centres or model training.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/regulation-chamber.mp4
+  colours:
+  - '#F59E0B (late-afternoon sun, amber-warm)'
+  - '#3B82F6 (display wall glow, standby mic LEDs)'
+  - '#22D3EE (delegate-unit standby LEDs)'
+  - '#D946EF/violet hint (display corner, indigo ambient #4C46C8)'
+  - '#D9B13B (gold LED on the presiding microphone)'
+  - warm white 3000K (cove and downlights)
+- slug: solar-power-ai
+  key: low drone pass over desert solar trackers, power line, data-centre horizon
+  says: 'The energy for AI is being built at gigawatt scale in the Gulf desert: endless solar tracker rows feed a high-voltage
+    line that runs straight to a data-centre campus on the horizon.'
+  topics:
+  - energy for AI
+  - AI data centres
+  - Gulf gigawatt build-out
+  - solar power
+  - renewables for data centres
+  - power grid and transmission
+  - AI infrastructure investment
+  - electricity demand of AI
+  - UAE and Saudi mega-projects
+  avoid: Lines about a specific named plant, company or country (no identifying landmarks); lines about chips, models or
+    people at work; night or storm imagery.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/solar-power-ai.mp4
+  colours:
+  - '#22D3EE (inverter status LEDs)'
+  - '#3B82F6 (campus entrance canopy)'
+  - '#F59E0B (obstruction lights, inverter LEDs)'
+  - '#D9B13B (low gold sun on the campus façades and panel dust)'
+  - warm white 2700-3300K (wall packs, office floors)
+  - violet/indigo shadow and haze bias
+  - late-afternoon desert sky
+- slug: subsea-cable
+  key: armoured subsea fibre cable on Gulf seabed, cyan pulse
+  says: 'The internet and Gulf data flows physically run through armoured fibre cables lying on the seabed: light pulses
+    carry the data inside a cable you could touch.'
+  topics:
+  - subsea cables
+  - connectivity
+  - Gulf data centres
+  - data residency
+  - data sovereignty
+  - internet infrastructure
+  - fibre optics
+  - S2.5
+  - S3.3
+  avoid: Lines naming specific cable systems, operators, landing stations or countries (no geography is shown); cable cuts,
+    sabotage or damage stories (the cutaway is an illustrative cross-section, not a break); anything about wireless or satellites.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/subsea-cable.mp4
+  colours:
+    'cyan #22D3EE': light pulse travelling along the optical fibres in the cutaway
+    'gold/copper #D9B13B-#C9894F': exposed copper power conductor (the one warm accent)
+    'teal water #3F9FB5-#5FC3D4': overhead in-scatter and light shafts
+    'indigo-violet #1B1846/#22507A + violet-blue sky fill': low in-scatter and shadow ambient
+    teal-filtered sun: key light with soft surface caustics
