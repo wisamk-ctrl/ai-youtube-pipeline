@@ -3609,5 +3609,76 @@
         "note": "founder 2026-12-12: GITEX wrap Shorts approved for YouTube only"
       }
     }
+  },
+  {
+    "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
+    "week": "2026-12-13-brk-ai-safety-insiders-lawmakers-en",
+    "lang": "en",
+    "file": "2026-12-13-brk-ai-safety-insiders-lawmakers-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-13-brk-ai-safety-insiders-lawmakers-en/2026-12-13-brk-ai-safety-insiders-lawmakers-en-short-01.mp4",
+    "title": "Ex-OpenAI Staff Lobby Lawmakers",
+    "due": "2026-12-13T01:15:51Z",
+    "question": "Should Gulf firms trust AI labs to police themselves?",
+    "cover": "2026-12-13-brk-ai-safety-insiders-lawmakers-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-13-brk-ai-safety-insiders-lawmakers-en/2026-12-13-brk-ai-safety-insiders-lawmakers-en-short-01-cover.png",
+    "cover_jpg": "2026-12-13-brk-ai-safety-insiders-lawmakers-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-13-brk-ai-safety-insiders-lawmakers-en/2026-12-13-brk-ai-safety-insiders-lawmakers-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Should Gulf firms trust AI labs to police themselves? Answer in the comments.\n\nEx-OpenAI Staff Lobby Lawmakers\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #AI #AINews #ArtificialIntelligence",
+      "instagram": "Should Gulf firms trust AI labs to police themselves? Answer in the comments.\n\nEx-OpenAI Staff Lobby Lawmakers\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "facebook": "Should Gulf firms trust AI labs to police themselves? Answer in the comments.\n\nEx-OpenAI Staff Lobby Lawmakers\n\nLatest full episode: https://youtu.be/-JWxjh1YUh8\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence",
+      "tiktok": "Should Gulf firms trust AI labs to police themselves? Answer in the comments.\n\nEx-OpenAI Staff Lobby Lawmakers\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#AI #AINews #ArtificialIntelligence #TechNews #UAE",
+      "linkedin": "Former AI safety insiders say the labs cannot police themselves.\n\nTechCrunch reports that Gavin Weinberg, who resigned from Anthropic, and Jasmine Wang, a former OpenAI safety employee who says she was fired under suspicious circumstances, have joined the nonprofit Encode. Encode is co-sponsoring California bill SB 27, the Keeping Human Control of AI Act, which would let the state limit compute used for frontier AI development. Weinberg says the companies feel locked in a race and are not doing enough to get out of it.\n\nFor Gulf businesses and governments building on frontier models, the question of who oversees AI safety is becoming part of every vendor decision.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/c-H3qR36iUI\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T01:15:53Z",
+        "url": "https://youtube.com/shorts/xHpm-fgktfQ",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "Ugw5Y4NuFkT1ux9SUCl4AaABAg"
+      },
+      "instagram": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T01:15:53Z",
+        "media_id": "18108629018381321",
+        "url": "https://www.instagram.com/reel/Dg3rUvpThj0/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set"
+      },
+      "facebook": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T01:15:53Z",
+        "video_id": "1883206832879064",
+        "url": "https://www.facebook.com/reel/1883206832879064",
+        "via": "own app",
+        "ai_label": "set"
+      },
+      "tiktok": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T01:15:53Z",
+        "buffer_id": "6b1df21acc218f1d97786884",
+        "url": "https://tiktok.com/@aithisweek/video/7718591456159583540",
+        "via": "buffer"
+      },
+      "linkedin": {
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-13T01:15:53Z",
+        "post": "urn:li:ugcPost:7537687587164086272",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537687587164086272",
+        "cover": "set"
+      }
+    }
   }
 ]
