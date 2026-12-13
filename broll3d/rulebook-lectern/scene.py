@@ -102,7 +102,21 @@ def make_page_png(path, seed, gutter_left):
     xl = gin if gutter_left else gout; xr = PW * 1000 - (gout if gutter_left else gin)
     def bar(x0, y0, x1, h, v=255):
         dr.rounded_rectangle([mm(x0), mm(y0 - h), max(mm(x0) + 1, mm(x1)), mm(y0)], radius=max(1, mm(h) // 3), fill=v)
-    def line_words(x0, x1, y, h, v, frac=1.0, gap=1.05):
+    def word(x0, y, x1, h, v):
+        # a word as a run of glyph-sized cells: x-height, ascender or descender blocks, hairline gaps.
+        # Random shapes, never letterforms: it reads as type texture only once blurred by distance/DOF.
+        px0, px1, py = int(round(x0 * S)), int(round(x1 * S)), int(round(y * S)); hx = max(2, int(round(h * S)))
+        x = px0
+        while x < px1:
+            gw = int(rng.integers(2, 6)); xe = min(px1, x + gw)
+            r = rng.random(); val = int(v * rng.uniform(0.78, 1.0))
+            if r < 0.20: top, btm = py - int(hx * 1.42), py
+            elif r < 0.29: top, btm = py - hx, py + int(hx * 0.42)
+            else: top, btm = py - hx, py
+            if r > 0.93: top = py - int(hx * 0.55)
+            dr.rectangle([x, top, max(x, xe - 1), btm], fill=val)
+            x = xe + (1 if rng.random() < 0.8 else 0)
+    def line_words(x0, x1, y, h, v, frac=1.0, gap=1.15):
         L = (x1 - x0) * frac; ws = []; acc = 0.0
         while acc < L:
             w = float(np.clip(rng.lognormal(1.45, 0.55), 0.9, 13.0)); ws.append(w); acc += w + gap
@@ -112,9 +126,7 @@ def make_page_png(path, seed, gutter_left):
         x = x0
         for w in ws:
             if x + w > x0 + L + 0.01: w = x0 + L - x
-            if w > 0.4:
-                hh = h * (1.0 + (0.28 if rng.random() < 0.18 else 0.0))      # ascender-ish bumps
-                bar(x, y, x + w, hh, v)
+            if w > 0.4: word(x, y, x + w, h, v)
             x += w + sp
     # running head (centred, light) + rule
     cx = (xl + xr) / 2
@@ -157,14 +169,14 @@ def make_page_png(path, seed, gutter_left):
     # folio
     fx = (xr - 6) if gutter_left else xl
     bar(fx, PH * 1000 - bot + 9.0, fx + 6, 1.3, 220)
-    im = im.filter(ImageFilter.GaussianBlur(0.65))
+    im = im.filter(ImageFilter.GaussianBlur(0.55))
     im.save(path, optimize=True)
 
 MASH_PNG = os.path.join(TEX, "mashrabiya.png")
 if not os.path.exists(MASH_PNG): make_mashrabiya_png(MASH_PNG)
 PAGES = {}
 for key, seed, gl in (("left", 11, False), ("right_under", 23, True), ("right_top", 37, True), ("back", 41, False)):
-    p = os.path.join(TEX, "page_%s.png" % key)
+    p = os.path.join(TEX, "page2_%s.png" % key)
     if not os.path.exists(p): make_page_png(p, seed, gl)
     PAGES[key] = p
 
@@ -674,7 +686,7 @@ def leaf_params(ph):
 # ------------------------------------------------------------------ ribbon marker (rebuilt every frame)
 RIB_W = 0.0065
 NR_LIE, NR_OVER, NR_FREE = 22, 10, 30
-FREE_LEN = 0.13
+FREE_LEN = 0.085
 def ribbon_points(ph):
     """centre points + width vectors (world) for the ribbon: lies in the gutter from head to tail, rolls over the
     tail of the block and the ledge, then hangs free below the desk edge and swings/twists in the draught"""
@@ -838,7 +850,7 @@ def pose(f):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 6
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.10; cy.adaptive_min_samples = 6
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
