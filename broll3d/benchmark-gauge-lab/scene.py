@@ -29,9 +29,9 @@ PERIOD = 300
 # camera
 LENS = 50.0
 FSTOP = 2.5
-CAM_BASE = Vector((-0.74, -0.215, 0.078))
+CAM_BASE = Vector((-0.74, -0.215, 0.115))
 CAM_SLIDE = 0.065          # half travel along the row (m)
-AIM = Vector((0.02, 0.0, 0.086))
+AIM = Vector((0.02, 0.0, 0.078))
 
 # parts row
 PITCH = 0.15
@@ -240,9 +240,9 @@ def mat_granite():
     dust = nb.math("MULTIPLY", nb.math("LESS_THAN", dv.outputs["Distance"], 0.06),
                    nb.math("GREATER_THAN", dn.outputs["Fac"], 0.55))
     col = nb.mix(nb.math("MULTIPLY", dust, 0.7), col, (0.30, 0.30, 0.31))
-    p = principled(nb, Roughness=0.26, IOR=1.55)
+    p = principled(nb, Roughness=0.3, IOR=1.55)
     nb.l(col, p.inputs["Base Color"])
-    r = nb.math("MULTIPLY_ADD", mott.outputs["Fac"], 0.10, 0.17)
+    r = nb.math("MULTIPLY_ADD", mott.outputs["Fac"], 0.10, 0.24)
     r = nb.math("ADD", r, nb.math("MULTIPLY", wipe, 0.14))
     r = nb.math("ADD", r, nb.math("MULTIPLY", dust, 0.5))
     r = nb.math("SUBTRACT", r, nb.math("MULTIPLY", ring, 0.05))
@@ -734,7 +734,7 @@ def build_scene(preview):
                  rz=pj, parent=g)
         # light pools: cool-white spots on passed parts, amber on the stopped one (angled past the ram)
         if stop:
-            spot(f"spot_{i}", (x + 0.20, -0.30, 0.56), (x, 0.0, 0.03), AMBER, 60.0, 20.0, 0.75, 0.04)
+            spot(f"spot_{i}", (x + 0.20, -0.30, 0.56), (x, 0.0, 0.03), AMBER, 150.0, 20.0, 0.75, 0.04)
         else:
             e = 22.0 * float(rng.uniform(0.85, 1.1))
             spot(f"spot_{i}", (x + 0.03, -0.07, 0.62), (x, 0.0, 0.02), COOL, e, 17.0, 0.7, 0.03)
@@ -760,10 +760,10 @@ def build_scene(preview):
     build_background(M)
 
     # --------------------------------------------------------------------------------------- lights
-    area("key_fill", (-1.1, -1.0, 0.75), (0.0, 0.0, 0.05), 1.2, (0.86, 0.90, 1.0), 26.0, size_y=0.6)
-    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), AZURE, 0.35), 11.0, size_y=0.30)
+    area("key_fill", (-1.1, -1.0, 0.75), (0.0, 0.0, 0.05), 1.2, (0.86, 0.90, 1.0), 12.0, size_y=0.6)
+    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), AZURE, 0.35), 6.0, size_y=0.30)
     area("ram_side", (-0.35, -0.55, 0.30), (0.0, 0.0, 0.12), 0.25, (0.9, 0.93, 1.0), 2.5, size_y=0.5)
-    area("ceiling", (0.8, 0.2, 2.6), (0.8, 0.2, 0.0), 2.5, (0.85, 0.88, 1.0), 40.0, size_y=0.4)
+    area("ceiling", (0.8, 0.2, 2.6), (0.8, 0.2, 0.0), 2.5, (0.85, 0.88, 1.0), 8.0, size_y=0.4)
 
     w = bpy.data.worlds.new("world")
     scn.world = w
