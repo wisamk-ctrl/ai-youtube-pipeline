@@ -288,10 +288,10 @@ def fibre(m):
     at = g.N.new("ShaderNodeAttribute"); at.attribute_type = 'GEOMETRY'; at.attribute_name = "cab"
     key = key_of(g, at.outputs["Vector"])
     f, gate, h2 = pulse_slot(g, key, d, T)
-    head = g.mr(f, 0.0, 0.012, 0.25, 1.0)                                           # soft head
-    e = g.m('MULTIPLY', g.m('MULTIPLY', gate, g.m('EXPONENT', g.m('MULTIPLY', f, -LAM / 0.22))), head)
+    head = g.mr(f, 0.0, 0.006, 0.3, 1.0)                                           # soft head
+    e = g.m('MULTIPLY', g.m('MULTIPLY', gate, g.m('EXPONENT', g.m('MULTIPLY', f, -LAM / 0.09))), head)
     g.L.new(g.mix(g.m('GREATER_THAN', h2, 0.8), lin("#22D3EE"), lin("#3B82F6")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY_ADD', e, 38.0, 0.04), g.b.inputs["Emission Strength"])
+    g.L.new(g.m('MULTIPLY_ADD', e, 16.0, 0.015), g.b.inputs["Emission Strength"])
 fibre(M_FIB)
 
 # inference server light bar: when a pulse reaches this cabinet, one server (chosen by the slot hash) lights and fades
@@ -533,13 +533,14 @@ def light(kind, name, loc, rot, energy, col, **kw):
 
 AMB = lin("#F59E0B"); COOL = (0.82, 0.9, 1.0); WARMW = (1.0, 0.84, 0.66)
 # heat glow from the fan wall onto the floor in front of the pod
-light('AREA', "fanglow", ((fx0 + fx0 + NFX * FP) / 2, PY0 - 0.3, fz0 + NFZ * FP / 2), (math.radians(-90), 0, 0), 900, AMB,
+fl_ = light('AREA', "fanglow", ((fx0 + fx0 + NFX * FP) / 2, PY0 - 0.3, fz0 + NFZ * FP / 2), (math.radians(-90), 0, 0), 900, AMB,
       shape='RECTANGLE', size=NFX * FP, size_y=NFZ * FP, spread=math.radians(110))
+fl_.visible_camera = False; fl_.visible_glossy = False
 # pendant spots over the inference field: strong pools with falloff
 pend = MB()
 for x in (2.6, 6.8):
     for y in (4.9, 9.7, 14.5, 19.3):
-        light('SPOT', "pend", (x, y, 5.0), (0, 0, 0), 520, COOL, spot_size=math.radians(62), spot_blend=0.75, shadow_soft_size=0.12)
+        light('SPOT', "pend", (x, y, 5.0), (0, 0, 0), 1500, COOL, spot_size=math.radians(62), spot_blend=0.75, shadow_soft_size=0.12)
         pend.rod((x, y, 5.0), (x, y, 5.32), 0.11, 0, 16); pend.rod((x, y, 5.32), (x, y, 6.0), 0.006, 1, 6)
         pend.add([(x + 0.09 * math.cos(a), y + 0.09 * math.sin(a), 4.995) for a in [2 * math.pi * i / 16 for i in range(16)]], [tuple(range(16))], 2)
 pend.obj("pendants", [M_PAINT, M_STEEL, M_LENS], smooth=True)
@@ -559,7 +560,7 @@ bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0B0A2A
 cam = bpy.data.cameras.new("cam"); cam.lens = 30; cam.sensor_width = 36
 cam.dof.use_dof = True; cam.dof.focus_distance = 11.0; cam.dof.aperture_fstop = 1.6; cam.dof.aperture_blades = 7; cam.dof.aperture_ratio = 1.0
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
-C0 = Vector((0.55, -3.2, 2.95)); TGT = Vector((-0.6, 14.0, 1.05))
+C0 = Vector((0.55, -3.2, 2.95)); TGT = Vector((0.5, 14.0, 1.2))
 for f in range(-2, NF + 4):
     th = 2 * math.pi * (f - 1) / NF
     p = C0 + Vector((0.42 * math.sin(th), 0.3 * (math.cos(th) - 1), 0.06 * math.sin(2 * th)))
