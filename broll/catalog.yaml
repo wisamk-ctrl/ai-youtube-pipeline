@@ -2049,3 +2049,68 @@ clips:
   - '#7C5CF0'
   - warm white 2700-3000K
   - night city sodium 2100K / LED 4300K
+- slug: saudi-desert-buildout
+  key: low drone pass over data-hall steel frame rising in Saudi desert
+  says: 'Saudi Arabia''s AI build-out is happening now, on the ground: crews tying rebar and setting steel, a mobile crane
+    placing the next column, tower cranes flying roof trusses, and tippers raising dust along the haul road, with a desert
+    escarpment behind.'
+  topics:
+  - HUMAIN
+  - Saudi Arabia AI
+  - AI infrastructure build-out
+  - data-centre construction
+  - sovereign AI
+  - Gulf AI investment
+  - compute capacity
+  - Vision 2030
+  - construction speed
+  - AI campus
+  avoid: Lines about a finished or operating facility, servers, chips or cooling plant (the hall is a bare steel frame on
+    its slab), specific named projects or locations being shown, cities or skylines, night or neon imagery.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/saudi-desert-buildout.mp4
+  colours:
+  - '#F59E0B (steady amber beacons on crane heads, tippers and the mobile crane)'
+  - '#22D3EE (one lit screen pane in the site-office row)'
+  - '#D9B13B (low winter sun raking the steel and dust)'
+  - warm white (two light-tower lamp bars still on from the night shift)
+  - 'violet-indigo haze in the shadowed distance #A89CD1'
+  - Nishita morning sky with a dust horizon
+  - 'surface colours: compacted grey-beige marl, brown gravel plain, orange sand drifts, rust rebar, yellow formwork'
+- slug: sovereign-data-vault
+  key: concrete vault blast door opens onto caged server racks
+  says: 'Data that stays in the country is physically guarded: layers of concrete, blast doors, mantraps and locked cages
+    stand between the outside world and the servers, and you only get through one controlled layer at a time.'
+  topics:
+  - data sovereignty
+  - data residency
+  - sovereign AI
+  - in-country data centres
+  - national AI infrastructure
+  - data localisation law
+  - security and access control
+  - Gulf sovereign cloud
+  - critical infrastructure
+  avoid: Lines about hacking, breaches or theft (nothing is attacked here), lines about cloud being borderless, specific
+    companies, countries' flags or named facilities.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/sovereign-data-vault.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#F59E0B'
+  - '#D9B13B'
+  - warm white ~3400K (mantrap)
+  - amber bulkheads ~1900K
+  - 'violet ambient #6A4BDC / haze #0B0A2A'
+  loop_score: 9.37
