@@ -3,6 +3,8 @@
     python scripts/carousel.py draft <week> [out.pdf]   write reviewed/<week>/carousel.json and the PDF to check
     python scripts/carousel.py render <week> [out.pdf]  only render the PDF from carousel.json (no model, no post)
     python scripts/carousel.py post <week> [out.pdf]    render the PDF from carousel.json and post it on LinkedIn
+    python scripts/carousel.py instagram <week> [out.pdf]  the same slides as JPEGs, posted as an Instagram carousel
+                                                        (2026-12-13), once (data/announced.json, instagram_carousel)
 
 The draft's text can be edited in carousel.json before posting. A week's carousel posts once
 (data/announced.json, key linkedin_carousel).
@@ -39,6 +41,34 @@ def post_text(data: dict, cfg: dict, lang: str, link: str) -> str:
     return "\n\n".join(x for x in (data["post"].strip(), more, " ".join(tags)) if x)
 
 
+def instagram_text(data: dict, cfg: dict, lang: str) -> str:
+    """The Instagram caption: the post's text (it ends on the question), the bio-link line and place tags."""
+    from pipeline.publish.description import hashtag_set
+    s = cfg.get("social", {})
+    tags = hashtag_set([*data.get("hashtags", []), *s.get(f"hashtags_{lang}", [])], lang,
+                       (s.get("hashtag_limits") or {}).get("instagram", 5))
+    more = "Full episode on YouTube: link in bio" if lang == "en" else "الحلقة الكاملة على يوتيوب: الرابط في الصفحة"
+    return "\n\n".join(x for x in (data["post"].strip(), more, " ".join(tags)) if x)
+
+
+def post_instagram(week: str, data: dict, cfg: dict, lang: str, link: str) -> str:
+    """Render the slides, put them on the preview-media release (public links Instagram fetches), post them."""
+    import tempfile
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import preview_media as pm
+    from pipeline.publish.social import FB_GRAPH, Instagram
+    with tempfile.TemporaryDirectory() as tmp:
+        imgs = carousel.render_images(data, lang, Path(tmp), f"{week}-carousel", link)
+        pm.release_id()
+        pm._gh(["release", "upload", pm.TAG, "--repo", pm.repo(), "--clobber", *map(str, imgs)])
+        urls = [pm.url(f.name) for f in imgs]
+    s = cfg.get("social", {})
+    ig = Instagram(os.environ["INSTAGRAM_GRAPH_TOKEN"], s.get("instagram_api_version", "v23.0"), base=FB_GRAPH,
+                   uid=str(s.get("instagram_user_id") or ""))
+    mid = ig.post_carousel(urls[:10], instagram_text(data, cfg, lang))
+    return ig.permalink(mid) or mid
+
+
 def main() -> None:
     import yaml
     action, week = sys.argv[1], sys.argv[2]
@@ -57,10 +87,19 @@ def main() -> None:
     print(f"{week}: {len(data['stories'])} stories, PDF {pdf}\n---\n{text}\n---")
     if data.get("unsupported"):
         print(f"FIGURES NOT IN THE SCRIPT: {', '.join(data['unsupported'])}")
-    if action != "post":
+    if action not in ("post", "instagram"):
         return
     record = ROOT / "data" / "announced.json"
     done = an.load(record, week)
+    if action == "instagram":
+        if done.get("instagram_carousel"):
+            print(f"already posted: {done['instagram_carousel']}")
+            return
+        print(instagram_text(data, cfg, lang))
+        done["instagram_carousel"] = post_instagram(week, data, cfg, lang, link)
+        an.save(record, week, done)
+        print(f"posted: {done['instagram_carousel']}")
+        return
     if done.get("linkedin_carousel"):
         print(f"already posted: {done['linkedin_carousel']}")
         return

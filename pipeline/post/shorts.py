@@ -316,10 +316,40 @@ def hooks_for(out_dir: Path) -> dict[str, str]:
     return {k: v for k, v in found.items() if k and v}
 
 
+def _plan_hooks(out_dir: Path) -> list[dict]:
+    plan = out_dir / "plan.json"
+    return list(json.loads(plan.read_text(encoding="utf-8")).get("short_hooks") or []) if plan.exists() else []
+
+
 def questions_for(out_dir: Path) -> dict[str, str]:
-    """Closing questions by section title (`questions` in `reviewed/<week>/shorts.yaml`): shown on that Short's
-    end card. Until 2026-12-12 only a breaking Short could ask, so episode Shorts ended without a question."""
-    return {k: v for k, v in _reviewed(out_dir, "questions").items() if k and v}
+    """Closing questions by section title: the plan's `short_hooks` (written with the hooks, 2026-12-13), then
+    `questions` in `reviewed/<week>/shorts.yaml`, which wins. Shown on that Short's end card. Until 2026-12-12 only a
+    breaking Short could ask, so episode Shorts ended without a question."""
+    found = {str(h.get("section", "")).strip().lower(): str(h.get("question") or "").strip() for h in _plan_hooks(out_dir)}
+    found.update(_reviewed(out_dir, "questions"))
+    return {k: v for k, v in found.items() if k and v}
+
+
+def extras_for(out_dir: Path, breaking: dict | None = None) -> dict[str, dict]:
+    """Per section title, what goes with the Short's question on the platforms (Instagram review 2026-12-13): the
+    channel's own pick for the first comment (`answer`) and the Short's own hashtags (its place, company or regulator).
+    From the plan's `short_hooks`, then `answers` / `tags` in `reviewed/<week>/shorts.yaml`; a breaking Short's
+    breaking.yaml applies to every section."""
+    out: dict[str, dict] = {}
+    for h in _plan_hooks(out_dir):
+        k = str(h.get("section", "")).strip().lower()
+        out[k] = {"answer": str(h.get("answer") or "").strip(), "hashtags": list(h.get("hashtags") or [])}
+    own = REVIEWED / out_dir.name / "shorts.yaml"
+    if own.exists():
+        import yaml
+        doc = yaml.safe_load(own.read_text(encoding="utf-8")) or {}
+        for k, v in (doc.get("answers") or {}).items():
+            out.setdefault(str(k).strip().lower(), {})["answer"] = str(v).strip()
+        for k, v in (doc.get("tags") or {}).items():
+            out.setdefault(str(k).strip().lower(), {})["hashtags"] = list(v or [])
+    if breaking:
+        out["*"] = {"answer": str(breaking.get("answer") or "").strip(), "hashtags": list(breaking.get("hashtags") or [])}
+    return out
 
 
 def _short_srt(srt: Path, a: float, b: float, dest: Path) -> Path:
@@ -468,6 +498,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         ask = str((breaking or {}).get("question") or "").strip() or None
         hooks = hooks_for(out_dir)
         questions = questions_for(out_dir)
+        extras = extras_for(out_dir, breaking)
         bed_wav, bed_gain = None, 0.0
         if str(cfg.get("post", {}).get("audio", {}).get("music", "generated")) == "generated":
             from pipeline.post import audio as audio_mod
@@ -581,8 +612,10 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                     dest.unlink(missing_ok=True)
                     return None
                 log.info("Short %d written: %s", k, dest.name)
+                more = {k: v for k, v in (extras.get(sp.title.strip().lower()) or extras.get("*") or {}).items() if v}
                 return dict(asdict(sp), file=dest.name, episode_start=round(to_final(sp.start, sting), 2), hook=hook_text,
-                            **({"question": q_k} if q_k else {}))
+                            **({"question": q_k} if q_k else {}), **(more if q_k else
+                                                                     {k: v for k, v in more.items() if k == "hashtags"}))
             jobs_.append(encode)
         # The Shorts are independent encodes: side by side (2026-11-21; W47-en: 3 × ~65 s one after another).
         from pipeline.post.jobs import run_all, workers

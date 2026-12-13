@@ -135,20 +135,31 @@ def merge_posts(remote: list[dict[str, Any]], ours: list[dict[str, Any]]) -> lis
     return remote + [e for e in ours if e["id"] not in have]
 
 
-def due_times(first: datetime, count: int, days: list[int], hour_utc: int) -> list[datetime]:
+def due_times(first: datetime, count: int, days: list[int], hour_utc: int,
+              taken: set[str] | None = None) -> list[datetime]:
     """`count` slots on the given weekdays (0 = Monday) at hour_utc, the first after `first`."""
     out, d = [], first.replace(minute=0, second=0, microsecond=0)
     d = d.replace(hour=hour_utc)
     if d <= first:
         d += timedelta(days=1)
     while len(out) < count:
-        if d.weekday() in days:
+        if d.weekday() in days and f"{d:%Y-%m-%d}" not in (taken or set()):
             out.append(d)
         d += timedelta(days=1)
     return out
 
 
 ASK_EN, ASK_AR = "Answer in the comments.", "شاركونا رأيكم في التعليقات."
+
+
+def first_comment_line(entry: dict[str, Any]) -> str:
+    """The Short's question (and the channel's own answer, when it has one) as the channel's first comment."""
+    q = str(entry.get("question") or "").strip()
+    if not q:
+        return ""
+    text = f"{q} {ASK_EN if entry.get('lang', 'en') == 'en' else ASK_AR}"
+    a = str(entry.get("answer") or "").strip()
+    return f"{text}\n\n{a}" if a else text
 
 
 def ask_first(yt, video_id: str, entry: dict[str, Any]) -> str:
@@ -159,7 +170,7 @@ def ask_first(yt, video_id: str, entry: dict[str, Any]) -> str:
         return ""
     try:
         from pipeline.publish.playlists import post_comment
-        return post_comment(yt, video_id, f"{q} {ASK_EN if entry.get('lang', 'en') == 'en' else ASK_AR}")
+        return post_comment(yt, video_id, first_comment_line(entry))
     except Exception as exc:  # noqa: BLE001 — the Short is already live
         log.warning("First comment on %s not posted: %s", video_id, exc)
         return ""
@@ -190,7 +201,12 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
     from pipeline.publish import description as desc
     s = cfg.get("social", {})
     tags = s.get(f"hashtags_{lang}") or cfg["publish"].get("hashtags_en" if lang == "en" else "hashtags", [])
-    tags = [*(extra or []), *tags]
+    # The Short's own tags (its place, company or regulator) first, then the week's, then the defaults; a tag on
+    # social.topic_only only when the Short names it (Instagram review 2026-12-13: #ChatGPT on a G42 story).
+    tags = [*(short.get("hashtags") or []), *(extra or []), *tags]
+    told = f"{short.get('title', '')} {short.get('question', '')}".lower()
+    only = {str(t).lower() for t in s.get("topic_only") or []}
+    tags = [t for t in tags if str(t).lower() not in only or str(t).lstrip("#").lower() in told]
     more = s.get(f"more_{lang}", "Full episode on YouTube: link in bio" if lang == "en" else "الحلقة الكاملة على يوتيوب")
     # social.link_free (off by default): platforms whose captions carry no link at all. A feed that ranks a post
     # with a link lower still gets the clip, and is told where the episode is by name (channel strategy 2026-12-06).
@@ -239,8 +255,9 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
     meta = out_dir / "shorts" / "shorts.json"
     shorts = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else []
     s = cfg.get("social", {})
+    taken = {str(e.get("due", ""))[:10] for e in queue}   # one clip a day across both editions (2026-12-13)
     slots = due_times(start or datetime.now(timezone.utc), len(shorts), list(s.get("days", [0, 2, 4])),
-                      int(s.get("hour_utc", 15)))
+                      int(s.get("hour_utc", 15)), taken)
     platforms = [p for p in s.get("platforms", PLATFORMS) if p in PLATFORMS]
     cred = out_dir / "credits.json"
     credits = json.loads(cred.read_text(encoding="utf-8")) if cred.exists() else []
@@ -255,6 +272,7 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
             "id": f"{week}#{n}", "week": week, "lang": lang, "file": name, "url": asset_url(name),
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
+            **({"answer": sh["answer"]} if sh.get("answer") else {}),
             **({"cover": cover, "cover_url": asset_url(cover)} if cover else {}),
             **({"cover_jpg": Path(cover).stem + ".jpg", "cover_jpg_url": asset_url(Path(cover).stem + ".jpg")}
                if cover else {}),          # Instagram takes a JPEG only (scripts/social.py makes it)
@@ -290,6 +308,15 @@ class Instagram:
     def whoami(self) -> str:
         """The account this token reaches (its username): a cheap check that the token still answers."""
         return str(self._get(self.uid or "me", fields="username")["username"])
+
+    def comment(self, media_id: str, text: str) -> str:
+        """The channel's own first comment under a Reel: its question and its answer (Instagram review 2026-12-13:
+        0 comments on 45 Reels). Needs the comments permission on the token; never fails the post."""
+        try:
+            return str(self._post(f"{media_id}/comments", message=text[:2200]).get("id") or "")
+        except Exception as exc:  # noqa: BLE001 — the Reel is out either way
+            log.info("Instagram first comment not posted: %s", exc)
+            return ""
 
     def permalink(self, media_id: str) -> str:
         """The Reel's address on Instagram, or "" when it cannot be read (the Reel is out either way)."""
@@ -339,6 +366,26 @@ class Instagram:
                 raise RuntimeError(f"Instagram container {cid}: {st} after {waited} s")
             self.sleep(15)
             waited += 15
+        self.stage = "publish"
+        mid = str(self._post(f"{uid}/media_publish", creation_id=cid)["id"])
+        self.stage = "done"
+        return mid
+
+    def post_carousel(self, image_urls: list[str], text: str, wait_s: int = 300) -> str:
+        """An image carousel (2 to 10 public JPEGs, in order): one container per image, then the carousel's own
+        container, then publish. Returns the media id (Instagram review 2026-12-13: a slide people save)."""
+        if not 2 <= len(image_urls) <= 10:
+            raise ValueError(f"an Instagram carousel takes 2 to 10 images, not {len(image_urls)}")
+        self.stage = "create"
+        uid = self.user_id()
+        kids = [str(self._post(f"{uid}/media", image_url=u, is_carousel_item="true")["id"]) for u in image_urls]
+        cid = str(self._post(f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=text)["id"])
+        waited, self.stage = 0, "wait"
+        while (st := self._get(cid, fields="status_code").get("status_code")) != "FINISHED":
+            if st in ("ERROR", "EXPIRED") or waited >= wait_s:
+                raise RuntimeError(f"Instagram carousel {cid}: {st} after {waited} s")
+            self.sleep(10)
+            waited += 10
         self.stage = "publish"
         mid = str(self._post(f"{uid}/media_publish", creation_id=cid)["id"])
         self.stage = "done"
@@ -875,19 +922,63 @@ def after_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime) -> b
     return now >= at + timedelta(minutes=int(e.get("after_minutes", 60)))
 
 
+def _ts(x: str) -> datetime:
+    return datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def story_key(entry_id: str) -> str:
+    """The same story in both languages: `2026-W51#1` and `2026-W51-en#1`, `…-brk-x-en#1` and `…-brk-x-ar#1`."""
+    return re.sub(r"-(en|ar)(?=#|$)", "", entry_id)
+
+
+def last_posted(e: dict[str, Any]) -> datetime | None:
+    ats = [_ts(r["at"]) for r in e.get("posts", {}).values() if r.get("status") == "posted" and r.get("at")]
+    return max(ats) if ats else None
+
+
+def spacing_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime, s: dict[str, Any]) -> str:
+    """Empty when `e` may go out now; else why it waits (Instagram review 2026-12-13: three Reels in eight minutes
+    on 3 Dec drew 120, 7 and 6 views). At most one clip per `min_gap_hours` across the queue, and the other
+    language's version of the same story at least `twin_gap_hours` after the first. An entry already out on a
+    platform is never held: its other platforms finish."""
+    if last_posted(e):
+        return ""
+    gap, twin = float(s.get("min_gap_hours", 20)), float(s.get("twin_gap_hours", 24))
+    key = story_key(e["id"])
+    for x in queue:
+        at = last_posted(x) if x is not e else None
+        if not at:
+            continue
+        if now - at < timedelta(hours=gap):
+            return f"{x['id']} went out {at:%a %H:%M} UTC; one clip per {gap:g} h"
+        if story_key(x["id"]) == key and now - at < timedelta(hours=twin):
+            return f"its other-language version went out {at:%a %H:%M} UTC; {twin:g} h apart"
+    return ""
+
+
 def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[dict[str, Any]], Path],
              posters: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]],
              now: datetime | None = None, only: str | None = None) -> list[str]:
     """Post every approved, due entry on each platform not yet done. Returns one line per attempt."""
     now = now or datetime.now(timezone.utc)
     lines, passed_over = [], []
-    for e in queue:
+    s = cfg.get("social", {})
+    # Breaking Shorts first (news goes stale), then by due time: with one clip a day, the oldest weekly clip waits.
+    order = sorted(queue, key=lambda e: ("-brk-" not in e["id"], e.get("due", "")))
+    for e in order:
         if only and e["id"] != only:
             continue
-        if not e.get("approved") or datetime.strptime(e["due"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) > now:
+        if not e.get("approved") or _ts(e["due"]) > now:
             continue
         if not after_ok(e, queue, now):   # an Arabic twin goes out after its English Short (founder 2026-12-06)
             continue
+        held = spacing_ok(e, queue, now, s)
+        if held:
+            if e.get("held") != held:
+                lines.append(f"⏸️ {e['id']}: waits, {held}")
+            e["held"] = held
+            continue
+        e.pop("held", None)
         # "unconfirmed": the platform may already show it, so only a person decides whether to send it again.
         waiting = [p for p, r in e["posts"].items() if r.get("status") not in ("posted", "skipped", "unconfirmed")]
         todo = [p for p in waiting if p in posters]
@@ -1004,7 +1095,9 @@ def instagram_poster(cfg: dict[str, Any]):
 
     def post(e: dict[str, Any], _local: Path) -> dict[str, Any]:
         mid = ig.post_reel(e["url"], e["captions"]["instagram"], cover_url=e.get("cover_jpg_url", ""))
-        return {"media_id": mid, "ai_label": ig.ai_label, **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
+        first = ig.comment(mid, first_comment_line(e)) if first_comment_line(e) else ""
+        return {"media_id": mid, "ai_label": ig.ai_label, **({"cover": ig.cover} if e.get("cover_jpg_url") else {}),
+                **({"first_comment": first} if first else {})}
     return post
 
 
@@ -1042,8 +1135,10 @@ def instagram_own_app_poster(cfg: dict[str, Any], fallback: Callable | None = No
             res = dict(fallback(e, local) or {})
             res["note"] = f"own app refused ({exc})"[:300] + "; went through the relay"
             return res
+        first = ig.comment(mid, first_comment_line(e)) if first_comment_line(e) else ""
         return {"media_id": mid, "url": ig.permalink(mid), "via": "own app", "ai_label": ig.ai_label,
-                **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
+                **({"cover": ig.cover} if e.get("cover_jpg_url") else {}),
+                **({"first_comment": first} if first else {})}
     return post
 
 

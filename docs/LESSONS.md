@@ -1795,3 +1795,15 @@ Merged together for one review, two faults appeared that no single branch had.
   Test: `tests/test_voicefirst.py::test_an_opening_shot_plays_in_the_lead_in_and_the_face_follows`.
 - **Reaching HeyGen files from a session:** resource2.heygen.ai is blocked here; the `fetch` workflow downloads them
   onto the `fetch-files` branch (replaced each run), which the contents API can read.
+
+## 2026-12-13 — Instagram review (45 Reels, 13 Nov–12 Dec): reach without retention or replies
+- **Seen:** 92.5% of views from non-followers, but a 50–65% skip in the first 3 s, 0 comments, 0 shares, 2 saves;
+  Reels posted in bursts (3 in 8 minutes on 3 Dec: 120, 7 and 6 views); "Should Gulf governments…?" drew no answers.
+- **Spacing:** one clip per 20 h across the whole queue, breaking Shorts first; a story's other language 24 h after the
+  first (`social.spacing_ok`, `min_gap_hours`, `twin_gap_hours`); the week's clips are planned one a day, Mon–Sat.
+- **Questions:** a forced choice about the viewer's own organisation, and the channel's own pick ("Our pick: …") as
+  its first comment on YouTube and Instagram (`breaking.QUESTION`, `translate.ShortHook`, `social.first_comment_line`).
+- **Hooks:** the first line states the consequence with its figure; the Gulf angle by the third line (`breaking.SHAPE`).
+- **Hashtags:** the Short's own place, company or regulator tags first; `social.topic_only` tags only when named.
+- **Carousel:** a question slide about the reader's company, and `carousel` action `instagram` posts the slides.
+- Tests: `tests/test_social_spacing.py`, `tests/test_carousel.py`.

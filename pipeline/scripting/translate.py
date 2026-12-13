@@ -205,9 +205,18 @@ class EnglishMeta(BaseModel):
 
 class ShortHook(BaseModel):
     section: str = Field(description="The section title exactly as written in its [Section: …] marker")
-    hook: str = Field(description="A new line of at most 8 words that makes a viewer stop scrolling: a question or "
-                      "a plain statement of the stake. Not a sentence from the script, no hype words, no figure "
-                      "the script does not state, no advice")
+    hook: str = Field(description="A new line of at most 8 words that makes a viewer stop scrolling: the concrete "
+                      "consequence, who did what, with the section's figure when it has one ('AI agents hit benefits "
+                      "in 17 US states'). Not a sentence from the script, no show name, no hype words, no figure the "
+                      "script does not state, no advice")
+    question: str = Field(default="", description="The question for the comments, at most 12 words, ending with '?': "
+                          "a forced choice about the viewer's OWN organisation or work, two or three named options or "
+                          "yes/no ('Cloud or on-premises: where would your company run it?'), never on behalf of "
+                          "governments; never about money, investing, law, tax or health")
+    answer: str = Field(default="", description="The channel's own pick for its first comment: 'Our pick: <one option>, "
+                        "because <one reason from the script>', at most 20 words, no advice, no political verdict")
+    hashtags: list[str] = Field(default_factory=list, description="2-3 hashtags specific to the section: the place, "
+                                "company, regulator or topic it names (#UAE, #G42, #DataSovereignty); never generic ones")
 
 
 EnglishMeta.model_rebuild()

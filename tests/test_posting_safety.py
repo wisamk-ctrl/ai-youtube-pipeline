@@ -64,8 +64,9 @@ def test_a_file_that_cannot_be_fetched_skips_that_short_only(tmp_path):
             raise RuntimeError("gh release download: HTTP 502")
         return tmp_path / e["file"]
 
-    lines = social.post_due(q, {"social": {}}, fetch, {"instagram": lambda e, f: sent.append(e["id"]) or {"url": "u"}},
-                            now=NOW)
+    # spacing off: this is about a fetch failure, not the one-clip-a-day rule (tests/test_social_spacing.py)
+    lines = social.post_due(q, {"social": {"min_gap_hours": 0, "twin_gap_hours": 0}}, fetch,
+                            {"instagram": lambda e, f: sent.append(e["id"]) or {"url": "u"}}, now=NOW)
     assert sent == ["s1#1"]
     assert q[0]["posts"]["instagram"]["status"] == "posted"
     r2 = q[1]["posts"]["instagram"]

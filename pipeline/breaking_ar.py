@@ -92,6 +92,8 @@ class ArDraft(BaseModel):
     hook: str = Field(description="The opening card in Modern Standard Arabic, at most 8 words, same meaning as the English")
     question: str = Field(description="The English question for the comments in Modern Standard Arabic, at most 12 "
                           "words, ending with '؟'")
+    answer: str = Field(default="", description="The English 'Our pick: …' first comment in Modern Standard Arabic "
+                        "(«اختيارنا: …»), same option and reason; empty when the English has none")
     lines: list[ArLine]
     linkedin: str = Field(description="The English LinkedIn post in Modern Standard Arabic, same facts, no hashtags, "
                           "no links")
@@ -174,6 +176,7 @@ def _english(d) -> str:
                 "photo": f"photo of {head}" + (f", label {label!r}" if label else " (no label)")}.get(kind, kind)
         rows.append(f"{n}. [{card}] {ln.text}")
     return (f"<title>{d.title}</title>\n<hook>{d.hook}</hook>\n<question>{d.question}</question>\n"
+            f"<answer>{getattr(d, 'answer', '')}</answer>\n"
             f"<lines>\n" + "\n".join(rows) + f"\n</lines>\n<linkedin>\n{d.linkedin}\n</linkedin>")
 
 
@@ -350,6 +353,7 @@ def write(ar: ArDraft, d, en_week: str, cfg: dict[str, Any], now: datetime, root
                                                  ensure_ascii=False, indent=2), encoding="utf-8")
     (folder / "breaking.yaml").write_text(yaml.safe_dump({
         "title": ar.title.strip(), "end_text": END_TEXT, "question": ar.question.strip(),
+        **({"answer": ar.answer.strip()} if ar.answer.strip() else {}),
         "linkedin": ar.linkedin.strip(), "drafted": "automatically", "lang": "ar", "twin_of": en_week,
         # the spoken outro in the trained voice (founder 2026-12-06), once the founder has heard and kept it
         **({"outro": OUTRO_AR} if (ROOT / OUTRO_AR).exists() else {}),

@@ -52,12 +52,18 @@ class Draft(BaseModel):
     slug: str = Field(description="2-4 lowercase words joined by hyphens")
     title: str = Field(description="Title band, at most 32 characters: who did what, with the person's or company's "
                        "name first (2026-11-19: 'Jensen Huang Leaves NVIDIA' drew 7x the views of the others)")
-    hook: str = Field(description="Opening card, at most 8 words, a fact or a fair question, no clickbait")
+    hook: str = Field(description="Opening card, at most 8 words: the concrete consequence, who and what changed, "
+                      "with the story's figure when it has one ('AI agents hit benefits in 17 US states'), never the "
+                      "show's name or a warm-up; no clickbait")
     lines: list[Line]
     question: str = Field(description="The question for the comments, shown on the end card, as the channel's first "
                           "comment and first in the caption: at most 12 words, ends with '?', answerable in a word or "
                           "two (yes or no, one of two options, or a prediction), e.g. 'Would your company trust one "
                           "cloud provider now?'. The last spoken line asks the same question.")
+    answer: str = Field(default="", description="The channel's own pick, its first comment: 'Our pick: <one of the "
+                        "question's options>, because <one reason from the story>', at most 20 words, no advice")
+    hashtags: list[str] = Field(default_factory=list, description="2-3 hashtags specific to the story (place, company, "
+                                "regulator or topic it names), e.g. #UAE #G42 #DataSovereignty")
     linkedin: str = Field(description="LinkedIn post: hook line, 2-3 factual sentences, one sentence on what it means "
                                       "for the Gulf; no hashtags, no links")
     event_date: str = Field(default="", description="The day the event itself happened, YYYY-MM-DD, as the articles "
@@ -76,9 +82,11 @@ class Verdict(BaseModel):
 # end more often and are pushed further by the Shorts feed). One rule for breaking and explainer Shorts; mechanical()
 # enforces it with a little slack. More, shorter lines also mean a new picture every three to four seconds.
 SHAPE = ("- 55 to 80 spoken words in total, 6 to 9 lines. One short, punchy sentence a line, 14 words at most. The first "
-         "line is at most 10 words and goes straight to the point: no warm-up, no scene-setting. It names the "
-         "best-known company, product or person in the story (OpenAI, NVIDIA, Apple, a named CEO): a global name "
-         "stops the scroll, and the regional angle comes after it.")
+         "line is at most 10 words and goes straight to the point: no warm-up, no scene-setting, no show name. It "
+         "states the concrete consequence, who did what and to whom, with the story's figure when the articles give "
+         "one ('AI agents hit benefit systems in 17 US states'), and names the best-known company, product or person "
+         "in the story (OpenAI, NVIDIA, Apple, a named CEO). The Gulf angle comes by the third line, about 10 seconds "
+         "in (Instagram review 2026-12-13: 50-65% of viewers left in the first 3 seconds).")
 LINES, LINE_WORDS, FIRST_WORDS = (5, 10), 18, 12
 WORDS = (45, 95)
 
@@ -94,9 +102,17 @@ VISUALS = """- Visuals: one per line. When a line names a person, show them: 'ph
 
 # Comments (founder 2026-11-27: the Shorts get traction, invite people to take part). Open questions ("what do you
 # think?") get few answers; one a viewer can answer in a word or two gets many. One rule for both kinds of Short.
-QUESTION = """- question: one question for the comments, at most 12 words, ending with '?', that a viewer can answer in
-  a word or two: yes or no, one of two named options, or a prediction ("Will others follow by June?"). It is about
-  the story, never about money, investing, law, tax or health. The last spoken line asks this same question.
+QUESTION = """- question: one question for the comments, at most 12 words, ending with '?', about the viewer's OWN
+  organisation, team or work, never on behalf of governments or other companies ("Should Gulf governments…?" drew
+  0 comments on 45 Reels, Instagram review 2026-12-13). A forced choice they can answer in one word: two or three
+  named options ("Block, restrict or monitor: which would your portal pick?", "Cloud or on-premises: where would
+  your company run it?"), or yes or no. It is about the story, never about money, investing, law, tax or health.
+  The last spoken line asks this same question.
+- answer: the channel's own pick, posted as its first comment: at most 20 words, starting "Our pick:" and naming one of
+  the question's options with one reason taken from the story. Never advice on money, law, tax or health, never a
+  political verdict.
+- hashtags: 2 or 3 hashtags specific to this story: the place, company, regulator or topic it names (#UAE, #G42,
+  #DataSovereignty). Never generic ones such as #ChatGPT or #FutureOfWork unless the story is about them.
 """
 ASK_WORDS = 12
 OFF_LIMITS = re.compile(r"\b(money|invest\w*|stocks?|shares?|buy|sell|price|law|legal|lawsuit|sue|tax\w*|health|medical)\b", re.I)
@@ -452,6 +468,8 @@ def write(d: Draft, items: list[NewsItem], now: datetime, library: dict[str, str
                                                   "thumbnail_text_en": d.title}, indent=2), encoding="utf-8")
     (folder / "breaking.yaml").write_text(yaml.safe_dump({
         "title": d.title, "end_text": end_text, "question": d.question.strip(),
+        **({"answer": d.answer.strip()} if getattr(d, "answer", "").strip() else {}),
+        **({"hashtags": [h for h in d.hashtags if str(h).startswith("#")][:3]} if getattr(d, "hashtags", None) else {}),
         "outro": "assets/brand/shorts_outro_breaking_en.wav", "linkedin": d.linkedin, "drafted": "automatically",
     }, sort_keys=False, allow_unicode=True), encoding="utf-8")
     (folder / "shorts.yaml").write_text(yaml.safe_dump({"hooks": {d.title: d.hook}}, allow_unicode=True), encoding="utf-8")

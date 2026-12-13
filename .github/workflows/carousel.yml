@@ -1,5 +1,5 @@
 name: carousel
-# The weekly LinkedIn carousel (scripts/carousel.py; founder 2026-12-07). `draft` writes reviewed/<week>/carousel.json
+# The weekly carousel (scripts/carousel.py; founder 2026-12-07; on Instagram too since 2026-12-13, action instagram). `draft` writes reviewed/<week>/carousel.json
 # from the approved script and attaches the PDF to this run; `post` renders it from that file and posts it on LinkedIn.
 on:
   workflow_dispatch:
@@ -8,9 +8,9 @@ on:
         description: "episode week, e.g. 2026-W49-en (English) or 2026-W49 (Arabic)"
         required: true
       action:
-        description: "draft or post"
+        description: "draft, post (LinkedIn) or instagram (the same slides as an Instagram carousel)"
         type: choice
-        options: [draft, post]
+        options: [draft, post, instagram]
         default: draft
 
 permissions:
@@ -41,6 +41,8 @@ jobs:
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          INSTAGRAM_GRAPH_TOKEN: ${{ secrets.INSTAGRAM_GRAPH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           WEEK: ${{ inputs.week }}
           ACTION: ${{ inputs.action }}
         run: python scripts/carousel.py "$ACTION" "$WEEK" "$WEEK-carousel.pdf"

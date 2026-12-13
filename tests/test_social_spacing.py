@@ -1,0 +1,57 @@
+"""Instagram review 2026-12-13: one clip a day, the two languages of a story a day apart, place tags over generic
+ones, and the channel's own answer under its question."""
+from datetime import datetime, timezone
+
+from pipeline.publish import social
+
+NOW = datetime(2026, 12, 15, 15, 30, tzinfo=timezone.utc)
+
+
+def _e(id_, at=None, due="2026-12-15T15:00:00Z"):
+    posts = {"instagram": {"status": "posted", "at": at}} if at else {"instagram": {"status": "queued"}}
+    return {"id": id_, "week": id_.split("#")[0], "lang": "en", "due": due, "approved": True, "posts": posts,
+            "captions": {"instagram": "x"}}
+
+
+def test_a_second_clip_waits_a_day():
+    queue = [_e("2026-W51#1", at="2026-12-15T09:00:00Z"), _e("2026-W51#2")]
+    assert "one clip per 20 h" in social.spacing_ok(queue[1], queue, NOW, {})
+    assert social.spacing_ok(queue[1], queue, datetime(2026, 12, 16, 5, 1, tzinfo=timezone.utc), {}) == ""
+
+
+def test_the_other_language_of_a_story_waits_24_hours():
+    queue = [_e("2026-W51#1", at="2026-12-14T09:00:00Z"), _e("2026-W51-en#1")]
+    later = datetime(2026, 12, 15, 6, 0, tzinfo=timezone.utc)          # 21 h: past the daily gap, not the twin one
+    assert "24 h apart" in social.spacing_ok(queue[1], queue, later, {})
+    assert social.story_key("2026-12-13-brk-x-en#1") == social.story_key("2026-12-13-brk-x-ar#1")
+
+
+def test_post_due_holds_a_clip_and_posts_breaking_news_first():
+    queue = [_e("2026-W51#2", due="2026-12-15T10:00:00Z"), _e("2026-12-15-brk-chips-en#1", due="2026-12-15T14:00:00Z")]
+    sent = []
+    lines = social.post_due(queue, {"social": {}}, lambda e: None,
+                            {"instagram": lambda e, local: sent.append(e["id"]) or {}}, now=NOW)
+    assert sent == ["2026-12-15-brk-chips-en#1"]
+    assert queue[0]["posts"]["instagram"]["status"] == "queued" and "waits" in "\n".join(lines)
+
+
+def test_the_plan_gives_each_clip_its_own_day():
+    taken = {"2026-12-15", "2026-12-16"}
+    got = social.due_times(datetime(2026, 12, 14, 16, tzinfo=timezone.utc), 3, [0, 1, 2, 3, 4, 5], 15, taken)
+    assert [f"{d:%Y-%m-%d}" for d in got] == ["2026-12-17", "2026-12-18", "2026-12-19"]
+
+
+def test_topic_tags_only_when_the_short_names_them_and_its_own_tags_lead():
+    cfg = {"publish": {}, "social": {"hashtags_en": ["#ChatGPT", "#UAE", "#AI"], "topic_only": ["#ChatGPT"]}}
+    cap = social.caption({"title": "G42 opens a 200MW phase", "hashtags": ["#G42", "#DataSovereignty"]},
+                         cfg, "en", "instagram")
+    assert cap.splitlines()[-1] == "#G42 #DataSovereignty #UAE #AI"
+    cap = social.caption({"title": "ChatGPT adds agents"}, cfg, "en", "instagram")
+    assert "#ChatGPT" in cap
+
+
+def test_the_first_comment_carries_the_channels_answer():
+    e = {"lang": "en", "question": "Block, restrict or monitor: which would your portal pick?",
+         "answer": "Our pick: monitor, because 17 states saw agents file claims."}
+    assert social.first_comment_line(e).endswith("\n\nOur pick: monitor, because 17 states saw agents file claims.")
+    assert social.first_comment_line({"lang": "en"}) == ""

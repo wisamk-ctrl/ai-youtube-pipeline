@@ -90,3 +90,41 @@ def test_a_document_post_uploads_waits_and_posts():
     post = [s for s in seen if s[0] == "post" and s[1].endswith("/rest/posts")][0][2]
     assert post["content"]["media"] == {"title": "Title", "id": "urn:li:document:D"}
     assert res["url"].endswith("urn:li:share:1") and ("put", "https://up") in seen
+
+
+def test_the_readers_choice_gets_its_own_slide_before_the_close():
+    from pipeline.publish import carousel as c
+    data = {"cover": "Your data, their cloud, whose rules?", "close": "Full episode on YouTube",
+            "question": "Cloud or on-premises: which would your company trust?",
+            "stories": [{"headline": "G42 opens a phase", "what": "a", "why": "b", "gulf": "c"}]}
+    page = c.render_html(data, "en")
+    assert page.count('<section class="page') == 4
+    assert page.index("which would your company trust?") < page.index("Full episode on YouTube</h1>")
+
+
+def test_instagram_carousel_posts_each_slide_then_the_carousel():
+    from pipeline.publish.social import Instagram
+
+    class Http:
+        def __init__(self):
+            self.posts = []
+
+        def post(self, url, data, timeout):
+            self.posts.append((url.rsplit("/", 1)[-1], {k: v for k, v in data.items() if k != "access_token"}))
+            return R({"id": f"c{len(self.posts)}"})
+
+        def get(self, url, params, timeout):
+            return R({"status_code": "FINISHED", "permalink": "https://instagram.com/p/x"})
+
+    class R:
+        def __init__(self, body):
+            self.body, self.status_code, self.ok = body, 200, True
+
+        def json(self):
+            return self.body
+
+    http = Http()
+    ig = Instagram("t", http=http, sleep=lambda s: None, uid="17")
+    assert ig.post_carousel(["https://x/1.jpg", "https://x/2.jpg"], "caption") == "c4"
+    assert [p[1].get("media_type") for p in http.posts] == [None, None, "CAROUSEL", None]
+    assert http.posts[2][1]["children"] == "c1,c2" and http.posts[3][1] == {"creation_id": "c3"}
