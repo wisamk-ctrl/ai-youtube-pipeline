@@ -224,7 +224,7 @@ M_PAINT2 = wear(mat("pod_paint2", "#2a2b31", 0.5, 0.3), 9.0, 0.35, 0.65, dust=0.
 M_STEEL = wear(mat("steel", "#8d9098", 0.3, 1.0), 25.0, 0.22, 0.5)
 M_GALV = wear(mat("galv", "#9a9ea6", 0.35, 1.0), 6.0, 0.25, 0.6, dust=0.35)
 M_RUBBER = wear(mat("rubber", "#0d0d0f", 0.62), 30.0, 0.5, 0.75)
-M_BLADE = mat("blade", "#26272c", 0.45)
+M_BLADE = mat("blade", "#101114", 0.35)
 M_DUCT = wear(mat("duct", "#5e6168", 0.4, 0.9), 4.0, 0.3, 0.6, dust=0.5)
 M_CEIL = wear(mat("deck", "#2a2b31", 0.6, 0.5), 3.0, 0.45, 0.75)
 M_BEAM = wear(mat("beam", "#3b3d45", 0.5, 0.4), 6.0, 0.4, 0.7, dust=0.4)
@@ -277,7 +277,7 @@ def fan_glow(m):
     br = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', T, 2 * math.pi / 5.0)), 0.06, 1.0)
     vert = g.mr(ps[2], 0.4, 4.2, 0.7, 1.15)
     g.L.new(g.mix(g.mr(ps[2], 0.5, 4.2, 0.0, 1.0), lin("#F59E0B"), lin("#f7b347")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY', nz, br), g.m('MULTIPLY', vert, 3.2)), g.b.inputs["Emission Strength"])
+    g.L.new(g.m('MULTIPLY', g.m('MULTIPLY', nz, br), g.m('MULTIPLY', vert, 6.0)), g.b.inputs["Emission Strength"])
 fan_glow(M_GLOW)
 
 # fibre: dark translucent jacket; cyan request pulses travel along the path distance d = (YW - y) + (ZT - z)
@@ -291,7 +291,7 @@ def fibre(m):
     head = g.mr(f, 0.0, 0.006, 0.3, 1.0)                                           # soft head
     e = g.m('MULTIPLY', g.m('MULTIPLY', gate, g.m('EXPONENT', g.m('MULTIPLY', f, -LAM / 0.09))), head)
     g.L.new(g.mix(g.m('GREATER_THAN', h2, 0.8), lin("#22D3EE"), lin("#3B82F6")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY_ADD', e, 16.0, 0.12), g.b.inputs["Emission Strength"])
+    g.L.new(g.m('MULTIPLY_ADD', e, 16.0, 0.035), g.b.inputs["Emission Strength"])
 fibre(M_FIB)
 
 # inference server light bar: when a pulse reaches this cabinet, one server (chosen by the slot hash) lights and fades
@@ -432,7 +432,7 @@ rr = random.Random(5)
 for ix in range(NFX):
     for iz in range(NFZ):
         e = instance(rotor_c, (fx0 + (ix + 0.5) * FP, PY0 - 0.04, fz0 + (iz + 0.5) * FP))
-        ph = rr.random() * 2 * math.pi; rev = rr.choice([80, 84, 88, 92, 96])        # whole turns per loop
+        ph = rr.random() * 2 * math.pi; rev = rr.choice([38, 40, 42, 44, 46])        # whole turns per loop
         e.rotation_euler = (0, ph, 0); e.keyframe_insert("rotation_euler", index=1, frame=1)
         e.rotation_euler = (0, ph - 2 * math.pi * rev, 0); e.keyframe_insert("rotation_euler", index=1, frame=NF + 1)
         lin_curves(e)
@@ -533,8 +533,8 @@ def light(kind, name, loc, rot, energy, col, **kw):
 
 AMB = lin("#F59E0B"); COOL = (0.82, 0.9, 1.0); WARMW = (1.0, 0.84, 0.66)
 # heat glow from the fan wall onto the floor in front of the pod
-fl_ = light('AREA', "fanglow", ((fx0 + fx0 + NFX * FP) / 2, PY0 - 0.3, fz0 + NFZ * FP / 2), (math.radians(-90), 0, 0), 900, AMB,
-      shape='RECTANGLE', size=NFX * FP, size_y=NFZ * FP, spread=math.radians(110))
+fl_ = light('AREA', "fanglow", ((fx0 + fx0 + NFX * FP) / 2, PY0 - 0.35, 1.3), (math.radians(-55), 0, 0), 700, AMB,
+      shape='RECTANGLE', size=NFX * FP, size_y=1.2, spread=math.radians(90))
 fl_.visible_camera = False; fl_.visible_glossy = False; fl_.visible_transmission = False
 # pendant spots over the inference field: strong pools with falloff
 pend = MB()
