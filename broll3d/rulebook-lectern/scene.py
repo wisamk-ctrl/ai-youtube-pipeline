@@ -683,14 +683,14 @@ def ribbon_points(ph):
     """centre points + width vectors (world) for the ribbon: lies in the gutter from head to tail, rolls over the
     tail of the block and the ledge, then hangs free below the desk edge and swings/twists in the draught"""
     P, Wv = [], []
-    gx = 0.0045
-    zg = float(zb_top(X0 + 0.0015) + prof(X0 + 0.0015)) + 0.0009
+    gx = -0.034
+    zg = float(zb_top(gx) + prof(gx)) + 0.0007
     # lying in the gutter (book frame), slight lift near the tail where the draught catches it
     for k in range(NR_LIE):
         t = k / (NR_LIE - 1)
         y = YBLK + PH * 0.86 * (1 - t) + 0.004
         lift = 0.0018 * smooth(0.7, 1.0, t) * (0.6 + 0.4 * math.sin(ph + 0.6))
-        P.append(MBK @ Vector((gx + 0.0012 * math.sin(7 * t), y, zg + lift))); Wv.append((MBK.to_3x3() @ Vector((1, 0, 0))))
+        P.append(MBK @ Vector((gx + 0.0025 * math.sin(5 * t + 0.4), y, zg + lift))); Wv.append((MBK.to_3x3() @ Vector((1, 0, 0))))
     # over the tail of the block, down onto the ledge top, over its front edge (desk frame)
     ztail = zg; yl = YBLK
     pts = [(yl - 0.002, ztail - 0.002), (yl - 0.005, ztail - 0.006), (yl - 0.008, LEDGE_H + 0.0012),
@@ -703,11 +703,11 @@ def ribbon_points(ph):
     ds = FREE_LEN / NR_FREE
     for k in range(NR_FREE):
         s = (k + 1) / NR_FREE
-        ax = (s ** 1.4) * (0.16 * math.sin(ph) + 0.06 * math.sin(2 * ph + 0.7) + 0.025 * math.sin(3 * ph + 2.0))
+        ax = (s ** 1.2) * (0.30 * math.sin(ph) + 0.10 * math.sin(2 * ph + 0.7) + 0.04 * math.sin(3 * ph + 2.0))
         ay = 0.32 * (1 - s) ** 3 * 1.0 - (s ** 1.3) * (0.10 + 0.07 * math.sin(ph + 1.3) + 0.03 * math.sin(2 * ph + 0.2))
         d = Vector((math.sin(ax), -math.sin(-ay) if False else math.sin(ay), -1.0)).normalized()
         p = p + d * ds
-        tw = s * (0.55 * math.sin(ph + 0.4) + 0.2 * math.sin(2 * ph + 1.1))
+        tw = s * (0.9 * math.sin(ph + 0.4) + 0.3 * math.sin(2 * ph + 1.1))
         wv = Vector((math.cos(tw), math.sin(tw) * 0.9, 0.0))
         wv = (wv - d * wv.dot(d)).normalized()
         P.append(p.copy()); Wv.append(wv)
@@ -734,7 +734,7 @@ def set_verts(obj, V):
 
 # ------------------------------------------------------------------ dust motes drifting through the sun
 rng = np.random.default_rng(5)
-NM = 70
+NM = 40
 MOTE_BASE = np.stack([rng.uniform(-0.75, 0.55, NM), rng.uniform(-0.35, 0.9, NM), rng.uniform(1.12, 1.75, NM)], 1)
 MOTE_PH = rng.uniform(0, 2 * math.pi, (NM, 3)); MOTE_R = rng.uniform(0.01, 0.035, (NM, 3)); MOTE_SZ = rng.uniform(0.0003, 0.0007, NM)
 bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
@@ -763,8 +763,8 @@ def sun_dir(ph):
     az = SUN_AZ + D(0.55) * math.sin(ph)          # the pattern crawls a few cm across the pages and back
     el = SUN_EL + D(0.25) * math.sin(ph + 1.0)
     return Vector((-math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
-sun, sld = light("sun", 'SUN', (0, 0, 10), 9.0, (1.0, 0.70, 0.45))
-sld.angle = D(0.6)
+sun, sld = light("sun", 'SUN', (0, 0, 10), 9.5, (1.0, 0.60, 0.30))
+sld.angle = D(0.3)
 # indigo ambient from the ceiling (keeps shadows in the brand), warm-white practical down the corridor
 _fo, _ = light("indigo_fill", 'AREA', (0.8, -0.5, ROOM_Z - 0.35), 70.0, lin("#4c46c8"), 5.0, 7.0)
 _fo.visible_glossy = False
@@ -782,15 +782,13 @@ w = bpy.data.worlds.new("sky"); sc.world = w
 try: w.use_nodes = True
 except Exception: pass
 WN, WL = w.node_tree.nodes, w.node_tree.links; WN.clear()
-sky = WN.new("ShaderNodeTexSky")
-try: sky.sky_type = 'MULTIPLE_SCATTERING'
-except Exception:
-    try: sky.sky_type = 'NISHITA'
-    except Exception: pass
-sky.sun_disc = False; sky.sun_elevation = SUN_EL; sky.sun_rotation = math.atan2(-math.cos(SUN_AZ), math.sin(SUN_AZ))
-try: sky.altitude = 100.0; sky.air_density = 1.2; sky.aerosol_density = 2.5
-except Exception: pass
-bg = WN.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 0.22
+_tc = WN.new("ShaderNodeTexCoord"); _sp = WN.new("ShaderNodeSeparateXYZ"); WL.new(_tc.outputs["Generated"], _sp.inputs[0])
+_ramp = WN.new("ShaderNodeValToRGB"); WL.new(_sp.outputs[2], _ramp.inputs[0])
+_ramp.color_ramp.elements[0].position = 0.0; _ramp.color_ramp.elements[0].color = (1.0, 0.70, 0.42, 1)
+_ramp.color_ramp.elements[1].position = 0.45; _ramp.color_ramp.elements[1].color = (0.45, 0.58, 0.85, 1)
+class _Sky: outputs = [_ramp.outputs[0]]
+sky = _Sky
+bg = WN.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 2.2
 try: w.visibility.diffuse = False; w.visibility.shadow = False
 except Exception: pass
 WL.new(sky.outputs[0], bg.inputs[0]); out = WN.new("ShaderNodeOutputWorld"); WL.new(bg.outputs[0], out.inputs[0])
@@ -802,7 +800,7 @@ cam_d.lens = 50.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.cli
 cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.0; cam_d.dof.aperture_blades = 8; cam_d.dof.aperture_rotation = 0.2
 BOOK_C = MBK @ Vector((0.0, PH * 0.45, 0.03))
 SPINE_P = MBK @ Vector((0.0, PH * 0.62, float(zb_top(X0)) + 0.005))
-RIB_P = MBK @ Vector((0.006, -0.02, LEDGE_H))
+RIB_P = MBK @ Vector((-0.034, 0.02, LEDGE_H + 0.01))
 EDGE_P = MBK @ Vector((PW * 0.62, PH * 0.30, T_BLOCK + 0.012))
 AZ0, AZ_A = D(24.0), D(9.0)
 def cam_at(f):
@@ -840,7 +838,7 @@ cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.volume_bounces = 0
-cy.transparent_max_bounces = 6; cy.caustics_reflective = cy.caustics_refractive = False
+cy.transparent_max_bounces = 3; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = 7
 sc.render.use_persistent_data = True
