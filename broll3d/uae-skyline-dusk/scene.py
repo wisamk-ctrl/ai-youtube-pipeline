@@ -283,12 +283,12 @@ def crown_mat(name, col, strength):
     k = g.m('MULTIPLY', g.mapr(nz, 0.3, 0.7, 0.55, 1.15), strength)
     g.set(b.inputs["Emission Color"], g.v('SCALE', lin(col), scale=k)); b.inputs["Emission Strength"].default_value = 1.0
     return m
-CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 0.22), "azure": crown_mat("crown_azure", "#3B82F6", 0.25),
+CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 0.09), "azure": crown_mat("crown_azure", "#3B82F6", 0.25),
          "cyan": crown_mat("crown_cyan", "#22D3EE", 0.4), "white": crown_mat("crown_white", "#fff1de", 0.6)}
 
 # ------------------------------------------------------------------ office glass (towers): sky and neighbours in the glass, floors lit in
 # irregular zones (offices at dusk: a third to a half of the floor plates still on), cool and warm mixed
-def glass_mat(name, tint, litfrac=0.40, fh=4.1, bw=1.5, diagrid=0.0, metal=0.6, inten=0.34, warm=0.5):
+def glass_mat(name, tint, litfrac=0.33, fh=4.1, bw=1.5, diagrid=0.0, metal=0.75, inten=0.34, warm=0.5):
     m, g, b = new_mat(name)
     u, v = g.uv(); seed = g.seed()
     fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
@@ -343,7 +343,7 @@ GL_PICK = ["blue", "blue", "violet", "teal", "silver", "bronze", "dark", "diag",
 # ------------------------------------------------------------------ mid-rise facades: ribbon glazing between floor slabs; lighting by apartment
 # unit (random widths and offsets per floor: no window grid), curtains, lamp pools, occupancy zones; optional
 # mashrabiya screen panels (eight-point-star lattice with light behind) and warm floodlight on the stone
-def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, glass="#202a36", inten=0.65, warm=1.0, glow=0.0, wallrough=0.72):
+def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, glass="#202a36", inten=0.48, warm=1.0, glow=0.0, wallrough=0.72):
     m, g, b = new_mat(name)
     u, v = g.uv(); seed = g.seed(); P = g.pos()
     fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
@@ -360,7 +360,7 @@ def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, gl
     iv = g.mapr(g.wn(g.xyz(g.m('FLOOR', g.m('DIVIDE', u, 2.6)), fl, g.m('ADD', seed, 17.0)))[0], 0.0, 1.0, 0.6, 1.15)
     curt = g.m('GREATER_THAN', r[2], 0.62)                                        # curtains drawn: soft, even glow
     iv = g.m('ADD', g.m('MULTIPLY', iv, g.m('SUBTRACT', 1.0, curt)), g.m('MULTIPLY', curt, 0.75))
-    vy = g.mapr(fvf, s0, s0 + gz, 0.6, 1.0)
+    vy = g.mapr(fvf, s0, s0 + gz, 0.45, 1.0)
     win = g.m('MULTIPLY', gl, g.m('SUBTRACT', 1.0, mul))
     k = g.m('MULTIPLY', g.m('MULTIPLY', lit, win), g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 0.9 * inten, 0.3 * inten)))
     emis = g.v('SCALE', col, scale=k)
@@ -932,7 +932,8 @@ def lamp(x, y, h, data, light=True, arms=1):
     if arms == 2: poles.box(x - 0.05, x + 0.05, y - 1.7, y + 1.7, ZT + h - 0.15, ZT + h)
 for x in np.arange(-300, 4200, PROM_LAMP): lamp(x, 3.0, 6.5, lamp_p, light=(x <= LIGHT_X))
 for x in np.arange(-300, 4200, ROAD_LAMP): lamp(x + 8, 28.75, 10.0, lamp_r, light=(x + 8 <= LIGHT_X), arms=2)
-for yy in (-20.0, -46.0, -68.0): lamp(PIER_X + 2.2, yy, 4.0, lamp_p)
+lamp_pier = bpy.data.lights.new("lamp_pier", 'POINT'); lamp_pier.energy = 110; lamp_pier.color = LAMPC; lamp_pier.shadow_soft_size = 0.2
+for yy in (-20.0, -46.0, -68.0): lamp(PIER_X + 2.2, yy, 4.0, lamp_pier)
 heads.obj("lampheads", [M_LHEAD]); poles.obj("poles", [M_POLE])
 print("point lights:", NL, flush=True)
 # construction floodlights (cool) on the site
@@ -1068,7 +1069,7 @@ mb.obj("water", [M_WATER])
 M_GEL = grime(mat("gelcoat", "#e4e3de", 0.22, 0.0, coat=0.6), 0.6, 0.18, 0.3, 0.92)
 M_HULLDK = mat("hulldark", "#1c2430", 0.3, 0.0, coat=0.5)
 M_BGLASS = mat("boatglass", "#0b0f14", 0.05, 0.3)
-M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 0.45)
+M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 0.25)
 M_NAVW = emit_mat("navwhite", "#fff3e2", 30.0)
 M_WOOD = grime(mat("wood", "#5b3b22", 0.55, 0.0, coat=0.3), 1.5, 0.45, 0.65, 0.8)
 M_CANOPY = mat("canopy", "#d8d2c4", 0.7)
