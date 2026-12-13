@@ -576,9 +576,10 @@ for k in range(3):                                            # older flat lengt
 placed = 0; tries = 0
 while placed < 6 and tries < 400:
     tries += 1
-    cx, cy = CXP + rr.uniform(-0.32, 0.22), CYP + rr.uniform(-0.12, 0.24); yaw = rr.uniform(0, TAU)
+    cx, cy = CXP + rr.uniform(-0.30, 0.25), CYP + rr.uniform(-0.12, 0.30); yaw = rr.uniform(0, TAU)
     ob, fp = free_piece(200 + tries, cx, cy, yaw, "rollon")
-    if any(overlaps(fp, f) for f in foot) or fp[3] > -0.005 and fp[0] > -0.02:   # keep clear of the rack front
+    near = (cx - J[0]) * -0.78 + (cy - J[1]) * -0.62 > 0.04                 # nothing big between the lens and the strip
+    if near or any(overlaps(fp, f) for f in foot) or fp[3] > -0.005 and fp[0] > -0.02:   # keep clear of the rack front
         bpy.data.objects.remove(ob); continue
     foot.append(fp); placed += 1
 
@@ -678,8 +679,8 @@ def gold(t):
     tc = cyc(t)
     b = 1.0 - smooth((tc - FEED_T1) / 0.5) if tc > FEED_T1 else smooth((tc - 0.5) / 0.15)
     return 2.2 + 9.0 * b
-CAM_TOP = (Vector((-0.66, -0.84, 1.14)), Vector((-0.13, -0.05, 1.005)))
-CAM_BOT = (Vector((-0.58, -0.74, 0.37)), Vector((-0.17, -0.13, 0.07)))
+CAM_TOP = (Vector((-0.86, -0.60, 1.15)), Vector((-0.12, -0.05, 1.0)))
+CAM_BOT = (Vector((-0.75, -0.55, 0.38)), Vector((-0.16, -0.11, 0.07)))
 def cam(t):
     c = 0.5 * (1 + math.cos(TAU * t / 10.0)); c = smooth(c) * 0.5 + c * 0.5     # linger a little at both ends
     lat = 0.035 * math.sin(TAU * t / 10.0)
