@@ -535,7 +535,7 @@ AMB = lin("#F59E0B"); COOL = (0.82, 0.9, 1.0); WARMW = (1.0, 0.84, 0.66)
 # heat glow from the fan wall onto the floor in front of the pod
 fl_ = light('AREA', "fanglow", ((fx0 + fx0 + NFX * FP) / 2, PY0 - 0.3, fz0 + NFZ * FP / 2), (math.radians(-90), 0, 0), 900, AMB,
       shape='RECTANGLE', size=NFX * FP, size_y=NFZ * FP, spread=math.radians(110))
-fl_.visible_camera = False; fl_.visible_glossy = False
+fl_.visible_camera = False; fl_.visible_glossy = False; fl_.visible_transmission = False
 # pendant spots over the inference field: strong pools with falloff
 pend = MB()
 for x in (2.6, 6.8):
