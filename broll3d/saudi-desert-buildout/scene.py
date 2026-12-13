@@ -518,28 +518,42 @@ def dust_over(t, base, amount=0.55, col=lin(190, 160, 128)):
     return t.mix(t.math('MULTIPLY', up, amount, True), base, col)
 
 
-def mat_ground():
+PEB_MEAN = 0.3                       # mean pebble coverage / tone the near shader fades to with distance
+PEBC_MEAN = lin(138, 118, 98)
+FAR_R = 470.0                        # ground faces further than this from the camera get the cheap shader
+
+
+def mat_ground(far=False):
     """Najd ground: gravel plain (desert pavement with wind streaks and sand drifts), a compacted grey-beige site
-    pad with grader lines and tyre tracks, a haul road with wheel ruts and water-bowser damp patches."""
-    t = NT('ground')
+    pad with grader lines and tyre tracks, a haul road with wheel ruts and water-bowser damp patches.
+    far=True: the cheap version for distant faces (no voronoi pebbles, 2 track layers, no bump); the near version
+    fades its pebbles, extra tracks and bump to exactly that by 450 m, so there is no seam."""
+    t = NT('ground_far' if far else 'ground')
     p = t.pos()
     px, py, pz = t.xyz(p)
     n1 = t.noise(p, 0.004, 3, 0.6, '2D')
     n2 = t.noise(p, 0.03, 3, 0.55, '2D')
     n3 = t.noise(p, 0.35, 3, 0.5, '2D')
-    # pebbles: voronoi cells with random tone (dark varnished flint, pale limestone, rusty ironstone)
-    vor = t.n('ShaderNodeTexVoronoi', Scale=2.6, _feature='F1', _voronoi_dimensions='2D'); t.l(p, vor.inputs['Vector'])
-    pc = vor.outputs['Color']
-    pcs = t.xyz(pc)
-    peb = t.smooth(0.42, 0.2, vor.outputs['Distance'])
+    if far:
+        fade = 1.0
+        peb = PEB_MEAN; pebc = PEBC_MEAN
+    else:
+        cam = t.n('ShaderNodeCameraData')
+        fade = t.smooth(300.0, 450.0, cam.outputs['View Distance'])
+        # pebbles: voronoi cells with random tone (dark varnished flint, pale limestone, rusty ironstone)
+        vor = t.n('ShaderNodeTexVoronoi', Scale=2.6, _feature='F1', _voronoi_dimensions='2D'); t.l(p, vor.inputs['Vector'])
+        pcs = t.xyz(vor.outputs['Color'])
+        peb = t.smooth(0.42, 0.2, vor.outputs['Distance'])
+        pebc = t.mix(pcs[0], lin(84, 64, 50), lin(196, 184, 160))
+        pebc = t.mix(t.smooth(0.8, 0.9, pcs[1]), pebc, lin(140, 78, 50))
+        peb = t.math('ADD', t.math('MULTIPLY', peb, t.math('SUBTRACT', 1.0, fade)), t.math('MULTIPLY', fade, PEB_MEAN))
+        pebc = t.mix(fade, pebc, PEBC_MEAN)
     # natural plain
     plain = t.mix(n1, lin(128, 96, 70), lin(166, 124, 86))
     streak = t.noise(t.mapping(p, (0.05, 1.0, 1.0)), 0.02, 3, 0.6, '2D')                    # wind streaks along X
     plain = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.75, streak), 0.6), plain, lin(196, 160, 116))
     drift = t.smooth(0.55, 0.72, t.noise(p, 0.006, 3, 0.6, '2D'))                             # orange sand drifts
     plain = t.mix(t.math('MULTIPLY', drift, 0.85), plain, lin(204, 140, 84))
-    pebc = t.mix(pcs[0], lin(84, 64, 50), lin(196, 184, 160))
-    pebc = t.mix(t.smooth(0.8, 0.9, pcs[1]), pebc, lin(140, 78, 50))
     plain = t.mix(t.math('MULTIPLY', peb, t.math('MULTIPLY', t.math('SUBTRACT', 1.0, drift), 0.55)), plain, pebc)
     # dunes (steeper or higher): cleaner orange sand
     dune = t.math('MULTIPLY', t.smooth(4.0, 8.0, pz), 0.8)
@@ -554,8 +568,12 @@ def mat_ground():
     padc = t.mix(t.math('MULTIPLY', grader, 0.22), padc, lin(196, 178, 150))
     trk = None
     for k, (rot, sc) in enumerate(((0.0, 0.010), (90.0, 0.012), (33.0, 0.008), (-58.0, 0.009))):
+        if far and k >= 2:
+            break
         tn = t.noise(t.mapping(p, (sc, 1.0, 1.0), (0, 0, math.radians(rot))), 0.32, 1, 0.5, '2D')
         tm_ = t.math('MULTIPLY', t.smooth(0.58, 0.64, tn), t.smooth(0.74, 0.66, tn))
+        if k >= 2:
+            tm_ = t.math('MULTIPLY', tm_, t.math('SUBTRACT', 1.0, fade))
         trk = tm_ if trk is None else t.math('MAXIMUM', trk, tm_)
     padc = t.mix(t.math('MULTIPLY', trk, 0.8), padc, lin(96, 80, 64))
     padc = t.mix(t.math('MULTIPLY', peb, 0.25), padc, pebc)
@@ -570,12 +588,17 @@ def mat_ground():
     # spoil / fresh fill: slightly redder and looser
     sp = t.attr('spoil')
     col = t.mix(t.math('MULTIPLY', sp, 0.8), col, t.mix(n3, lin(196, 140, 96), lin(170, 120, 82)))
-    # bump evaluates its height input three times: keep it to one noise + the pebbles + the rut attribute
-    h = t.math('ADD', t.math('MULTIPLY', n3, 0.6), t.math('MULTIPLY', peb, 0.5))
-    h = t.math('SUBTRACT', h, t.math('MULTIPLY', rut, 0.5))
-    nrm = t.bump(h, 0.35, 0.08)
     rough = t.math('SUBTRACT', t.math('ADD', 0.9, t.math('MULTIPLY', n3, 0.08)), t.math('MULTIPLY', wet, 0.35))
-    b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
+    if far:
+        b = t.bsdf(col, rough, spec=0.35)
+    else:
+        # bump evaluates its height input three times: one noise + the pebbles + the rut attribute; fades by 450 m
+        h = t.math('ADD', t.math('MULTIPLY', n3, 0.6), t.math('MULTIPLY', peb, 0.5))
+        h = t.math('SUBTRACT', h, t.math('MULTIPLY', rut, 0.5))
+        bn = t.n('ShaderNodeBump', Distance=0.08)
+        t.l(h, bn.inputs['Height'])
+        t.l(t.math('MULTIPLY', t.math('SUBTRACT', 1.0, fade), 0.35), bn.inputs['Strength'])
+        b = t.bsdf(col, rough, spec=0.35, Normal=bn.outputs['Normal'])
     b.inputs['Sheen Weight'].default_value = 0.1
     b.inputs['Sheen Tint'].default_value = lin(255, 220, 186)
     return t.done(b)
@@ -674,8 +697,29 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     b.inputs['Emission Color'].default_value = col
     b.inputs['Emission Strength'].default_value = strength
     m = t.done(b, fog=False)
-    m.cycles.emission_sampling = 'AUTO'
+    m.cycles.emission_sampling = 'NONE'      # glows to the camera but stays out of the light tree
     return m
+
+
+def mat_rebar_mat():
+    """Rebar mat as a shaded plane: two crossing bar grids (0.4 m pitch, offset top layer) over the blinding,
+    bars widened to ~1 px and soft-edged so they do not alias; gaps darkened (the mat shades the blinding)."""
+    t = NT('rebar_mat')
+    p = t.pos()
+    px, py, _ = t.xyz(p)
+    dense = t.attr('dense')
+
+    def lines(c, off):
+        f = t.math('FRACT', t.math('ADD', t.math('DIVIDE', c, 0.4), off))
+        return t.smooth(0.16, 0.04, t.math('ABSOLUTE', t.math('SUBTRACT', f, 0.5)))
+    bot = t.math('MAXIMUM', lines(px, 0.0), lines(py, 0.0))
+    top = t.math('MULTIPLY', t.math('MAXIMUM', lines(px, 0.5), lines(py, 0.5)), dense)
+    bar = t.math('MAXIMUM', bot, top)
+    n = t.noise(p, 3.0, 2, 0.6, '2D')
+    rust = t.mix(n, lin(104, 58, 38), lin(70, 44, 32))
+    gap = t.mix(dense, lin(112, 106, 98), lin(70, 62, 56))
+    col = t.mix(bar, gap, rust)
+    return t.done(t.bsdf(col, 0.8, 0.25, 0.4, Normal=t.bump(bar, 0.4, 0.03)))
 
 
 def mat_rebar():
@@ -783,11 +827,13 @@ def mat_dust_bank():
 def materials():
     M = {}
     M['ground'] = mat_ground()
+    M['ground_far'] = mat_ground(far=True)
     M['rock'] = mat_rock()
     M['steel'] = mat_steel()
     M['concrete'] = mat_concrete()
     M['blinding'] = mat_concrete('blinding', fresh=False)
     M['rebar'] = mat_rebar()
+    M['rebar_mat'] = mat_rebar_mat()
     M['deck'] = mat_deck()
     M['clad'] = mat_cladding()
     M['form'] = mat_formwork()
@@ -844,7 +890,7 @@ def axis(core, ds1, mid, ds2, lo, hi, grow=1.07):
     return np.array(out_l[::-1] + left + pts + right + out_r)
 
 
-def grid_mesh(name, xs, ys, zf, mat, attrs_f=None):
+def grid_mesh(name, xs, ys, zf, mat, attrs_f=None, far_mat=None):
     X, Y = np.meshgrid(xs, ys)
     Z = zf(X, Y)
     nx = len(xs); ny = len(ys)
@@ -853,7 +899,12 @@ def grid_mesh(name, xs, ys, zf, mat, attrs_f=None):
     a = (i[None, :] + j[:, None] * nx)
     quads = np.stack([a, a + 1, a + nx + 1, a + nx], -1).reshape(-1, 4)
     attrs = attrs_f(X, Y) if attrs_f else None
-    ob = mesh_object(name, verts, quads, [mat], smooth=True, attrs=attrs)
+    mats = [mat]; mi = None
+    if far_mat is not None:
+        q = verts[quads[:, 0]]
+        mi = (np.hypot(q[:, 0] - CAM_POS[0], q[:, 1] - CAM_POS[1]) > FAR_R).astype(np.int32)
+        mats = [mat, far_mat]
+    ob = mesh_object(name, verts, quads, mats, mat_idx=mi, smooth=True, attrs=attrs)
     print(f'{name} {nx}x{ny} = {nx * ny} verts', flush=True)
     return ob
 
@@ -875,7 +926,7 @@ def build_terrain(M, preview):
     k = 1.6 if preview else 1.0
     xs = axis((-100.0, 150.0), 0.6 * k, (-300.0, 800.0), 2.0 * k, -3000.0, 3000.0, 1.05)
     ys = axis((-110.0, 130.0), 0.6 * k, (-400.0, 600.0), 2.0 * k, -9000.0, 12000.0, 1.05)
-    grid_mesh('ground', xs, ys, terrain_h, M['ground'], ground_attrs)
+    grid_mesh('ground', xs, ys, terrain_h, M['ground'], ground_attrs, M['ground_far'])
     ex = np.concatenate([np.arange(2950.0, 5400.0, 7.0 * k), axis((5400.0, 5401.0), 1, (5400.0, 5401.0), 30.0, 5399.0, 30000.0, 1.08)[2:]])
     ey = np.arange(-2600.0, 5400.0, 7.0 * k)
     grid_mesh('escarpment', ex, ey, esc_h, M['rock'])
@@ -916,13 +967,15 @@ def build_hall(M):
     # rebar mats: two layers on chairs; the westmost bays only part-laid
     zb, zt = -0.33, -0.12
     xa, xb = POUR_X - 50.0, POUR_X - 0.5
-    for y in np.arange(-0.6, 84.6, 0.4):
-        rb.beam((xa if y < 50 else xa + 14, y, zb), (xb, y, zb), 0.035)
-        rb.beam((xa + 12 if y < 30 else xa + 26, y, zt), (xb, y, zt), 0.035)
-    for x in np.arange(xa, xb, 0.4):
-        rb.beam((x, -0.6, zb + 0.035), (x, 84.6 if x > xa + 14 else 50.0, zb + 0.035), 0.035)
-        if x > xa + 12:
-            rb.beam((x, -0.6 if x > xa + 26 else 30.0, zt + 0.035), (x, 84.6, zt + 0.035), 0.035)
+    # (shaded grid planes, not ~1,100 bar meshes: opaque, no alpha. 'dense' 1 = both layers laid)
+    mats_v, mats_f, dense = [], [], []
+    for (x0_, x1_, y0_, y1_, z_, d_) in ((xa + 26, xb, -0.6, 84.6, zt, 1.0), (xa + 12, xa + 26, 30.0, 84.6, zt, 1.0),
+                                         (xa + 12, xa + 26, -0.6, 30.0, zb, 0.0), (xa, xa + 12, -0.6, 50.0, zb, 0.0),
+                                         (xa + 14 - 2, xa + 12, 50.0, 84.6, zb, 0.0)):
+        n0 = len(mats_v)
+        mats_v += [(x0_, y0_, z_), (x1_, y0_, z_), (x1_, y1_, z_), (x0_, y1_, z_)]
+        mats_f.append((n0, n0 + 1, n0 + 2, n0 + 3)); dense += [d_] * 4
+    mesh_object('rebar_mats', mats_v, mats_f, [M['rebar_mat']], attrs={'dense': dense})
     # loose bars laid out on the blinding beyond the mats
     for i in range(70):
         x = xa - 2 - rng.random() * 12; y = rng.random() * 84
@@ -1463,13 +1516,10 @@ def build_trucks(M):
         s = s % L
         return np.interp(s, s_cum, Q[:, 0]), np.interp(s, s_cum, Q[:, 1])
 
+    nplume = 0
     for k in range(N):
         tr = bpy.data.objects.new(f'truck_{k:02d}', tm)
         link(tr)
-        pl = bpy.data.objects.new(f'plume_{k:02d}', pm)
-        pl.parent = tr
-        pl.visible_shadow = False
-        link(pl)
 
         def fn(f, k=k):
             s = k * sp + (f - 1) / NF * sp
@@ -1480,9 +1530,21 @@ def build_trucks(M):
             z = max(zc, 0.5 * (zf + zb)) + 0.06
             return {'location': (float(x), float(y), z), 'rotation_euler': (0.0, -math.atan2(zf - zb, 6.0), hd)}
         tr.rotation_mode = 'XYZ'
-        # unwrap heading against frame f-1 is handled by baking consecutive frames only (no wrap in 3 keys)
         bake(tr, fn)
-        fc = None
+        # dust plume only where it can be seen: the truck (and its 80 m trail behind it) near the visible road.
+        # The return leg and the far turn are out of frame; their shells only cost transparent bounces.
+        vis = False
+        for f in KEYF:
+            x, y, _ = fn(float(f))['location']
+            if -175.0 < x < 900.0 and y > -280.0:
+                vis = True
+        if vis:
+            pl = bpy.data.objects.new(f'plume_{k:02d}', pm)
+            pl.parent = tr
+            pl.visible_shadow = False
+            link(pl)
+            nplume += 1
+    print(f'plumes on {nplume} trucks in view', flush=True)
     print(f'haul loop {L:.0f} m, {N} trucks, {sp:.1f} m spacing = {sp / 10 * 3.6:.0f} km/h', flush=True)
 
 
@@ -1767,20 +1829,20 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.08
-    c.adaptive_min_samples = 4
+    c.adaptive_threshold = 0.05
+    c.adaptive_min_samples = 8
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 11
     c.use_animated_seed = True
-    c.max_bounces = 3; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 2
+    c.max_bounces = 2; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 2
     c.volume_bounces = 0; c.transparent_max_bounces = 8
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
-    c.use_light_tree = True
+    c.use_light_tree = False                 # one sun + world; no sampled emitters left
     c.use_auto_tile = False
     vs = scene.view_settings
     vs.view_transform = 'AgX'

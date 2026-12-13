@@ -1,7 +1,7 @@
 {
   "slug": "saudi-desert-buildout",
-  "key": "aerial orbit over data-centre construction in red Saudi desert",
-  "says": "Saudi Arabia is building AI infrastructure at national scale, fast: a huge data-centre frame rising out of the red Najdi desert under tower cranes, with cooling plant stacked and waiting and trucks hauling around the clock.",
+  "key": "low drone pass over data-hall steel frame rising in Saudi desert",
+  "says": "Saudi Arabia's AI build-out is happening now, on the ground: crews tying rebar and setting steel, a mobile crane placing the next column, tower cranes flying roof trusses, and tippers raising dust along the haul road, with a desert escarpment behind.",
   "topics": [
     "HUMAIN",
     "Saudi Arabia AI",
@@ -11,25 +11,28 @@
     "Gulf AI investment",
     "compute capacity",
     "Vision 2030",
-    "AI campus",
-    "cooling and power for AI"
+    "construction speed",
+    "AI campus"
   ],
-  "avoid": "Lines about a finished or operating facility, servers or chips inside (the building is a bare frame under construction), specific named projects or locations being shown, cities or skylines, and night or neon imagery.",
+  "avoid": "Lines about a finished or operating facility, servers, chips or cooling plant (the hall is a bare steel frame on its slab), specific named projects or locations being shown, cities or skylines, night or neon imagery.",
   "seconds": 10,
   "fps": 30,
   "loop": true,
   "samples": 16,
-  "sec_per_frame_1080": 58,
-  "sec_per_frame_1440": 98,
-  "version": 3,
+  "sec_per_frame_1080": 106,
+  "sec_per_frame_1080_note": "GitHub runner run 49071860477 (final stills, frames 1/150/290): 104, 108, 104 s on AMD EPYC 9V74 (the slow class), scene build ~5 s included.",
+  "sec_per_frame_1440": 254,
+  "sec_per_frame_1440_note": "GitHub runner run 49072401710, frame 150, 16 spp: 254 s on AMD EPYC 7763 (slowest class). OVER the 90 s target and the 120 s ceiling. An earlier 1440p run of a slightly heavier build took 145 s on Xeon 6975P; estimated ~130 s on EPYC 9V45. See notes.md for the cuts still available.",
+  "version": 4,
   "colours": [
-    "#F59E0B (amber steady beacons on trucks and crane jibs)",
-    "#22D3EE (chiller status LEDs, site-office screens)",
-    "#3B82F6 (site-office screens)",
-    "#D9B13B (low winter sun raking the steel frame)",
-    "violet-indigo haze in shadowed distance #9E94CC",
-    "Nishita morning sky",
-    "red Najdi sand #B0583A-#D6844F (surface colour)"
+    "#F59E0B (steady amber beacons on crane heads, tippers and the mobile crane)",
+    "#22D3EE (one lit screen pane in the site-office row)",
+    "#D9B13B (low winter sun raking the steel and dust)",
+    "warm white (two light-tower lamp bars still on from the night shift)",
+    "violet-indigo haze in the shadowed distance #A89CD1",
+    "Nishita morning sky with a dust horizon",
+    "surface colours: compacted grey-beige marl, brown gravel plain, orange sand drifts, rust rebar, yellow formwork"
   ],
-  "timing_note": "GitHub runner, 16 spp, AMD EPYC 9V45 (4 vCPU): 1440p 96-98 s, 1080p 57-60 s. Slower runner classes seen: EPYC 9V74 1440p ~178 s, EPYC 7763 1080p ~108 s. About 75% path tracing, about 25% OIDN (ACCURATE prefilter)."
+  "made": "2026-12-13",
+  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL"
 }

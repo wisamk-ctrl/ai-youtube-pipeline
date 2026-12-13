@@ -1,73 +1,76 @@
-# saudi-desert-buildout: notes
+# saudi-desert-buildout: notes (v4, third pass)
 
-## What it shows
-An aerial view slowly orbiting a giant AI data-centre construction site in red Najdi desert on a winter morning
-(sun 10 degrees up, from the east-south-east). It shows:
-- the steel frame of a 320 m x 96 m two-storey data hall going up on its slab: the west third is clad, with
-  pilasters, a louvre band, a parapet and rooftop fans; the middle has its frame, girts and roof trusses; the east
-  end has bare columns and pile caps
-- three tower cranes slewing back and forth, one swing per loop: one carries a chiller module, one a steel bundle
-- stacked air-cooled chiller modules on timber dunnage, plus six already set on the plant pad
-- containers, site offices, a batching plant, spoil heaps and parked tippers
-- 28 dump trucks on a closed haul loop out into the dunes, each trailing dust
-- a low earth-toned Najdi village with shurfat crenellations and mud watchtowers, and a palm farm
-- a cliffed limestone escarpment on the horizon
+## Why it was rebuilt
+The reviewer held v3 because it read as an architectural miniature: a high, wide orbit over an even pink sand plain,
+a layer-cake escarpment and a toy-like site, too close to gigawatt-campus (a finished campus seen from high up).
+v4 is a new scene. The only things kept from v3 are the helpers, the truck and plume tricks and the post grade.
 
-## How the loop works
-- Camera: a closed ellipse that completes in 300 frames, using drivers on the frame number.
-- Cranes: slew = base + A*sin(2*pi*(f-1)/300 + phase).
-- Trucks: keyframed along a 2.7 km closed loop at 28 evenly spaced slots. In 10 s each truck moves exactly one
-  slot, so frame 301 matches frame 1. Traffic is made uneven by a monotonic warp of position along the loop
-  (trucks bunch and slow in places). The warp depends only on loop position, so the loop stays exact.
-- Dust: the plume shape moves with each truck, but its detail noise is anchored in world space, so the dust hangs
-  where it was raised.
-- Loop check on GitHub (640x360, frames 1 and 300, final code): mean absolute difference 3.07/255, which is
-  grain and denoise noise only. The camera, cranes and trucks match.
+## What it shows now
+A drone 38 m up with a 50 mm lens looks east along the work front of a 430 m data hall on a winter morning. The sun
+is 15 degrees up in the east-south-east, so the light comes from the front right (3/4 backlight).
+- Foreground, the unpoured bays: two layers of rebar mats on blinding, pile caps with starter bars, yellow edge
+  formwork and a plywood stop end at the pour line. Rebar crews are crouched and bent over the mats, and a few
+  people walk short beats with their legs swinging.
+- Behind them, the poured slab with anchor bolts. An all-terrain mobile crane on outriggers is setting the next
+  column, which hangs on slings with a tag line. The load sways slightly and the superstructure slews a little.
+- Then the frame rises in stages: level-1 columns, full-height columns with beams, bracing and scissor or boom
+  lifts with workers, roof trusses, purlins, mezzanine and roof deck, and cladding at the far end. Ironworkers
+  stand on the beams.
+- Tower crane A flies a 28 m roof truss and tower crane B works the far end. Both slew, and the hooks sway.
+- On the right, a haul road with a convoy of tippers, each trailing dust that hangs where it was raised. The road
+  has wheel ruts and dark damp patches from the water bowser, windrow berms and a line of orange and white water
+  barriers. Beyond it is a laydown with steel stacks, rebar bundles and containers, light towers (two still on),
+  generators, toilets, mixer trucks with turning drums, and pickups.
+- The ground: a compacted grey-beige pad with grader lines and crossing tyre tracks, lumpy spoil heaps, and a
+  trench with its spoil windrow. Outside the pad is a brown gravel plain with pebbles, wind streaks, orange sand
+  drifts and shrubs.
+- The horizon is a hazy Tuwaiq-style escarpment, about 230-270 m high and 4 km away, with a talus apron, gullies,
+  re-entrant wadis and alluvial fans at their mouths. Its west face is in shadow, so mostly the outline reads.
 
-## Speed decisions (budget: 90 s per frame at 2560x1440, 16 spp)
-- Volumetrics were too slow. Each truck's dust volume spent about 4.5 s building its density octree, about 127 s
-  per frame in total. The plumes are now soft translucent shells whose opacity comes from the facing ratio, which
-  costs almost nothing.
-- There is no haze volume. Aerial perspective is a camera-ray-only blend inside every surface shader: warm toward
-  the sun, violet-indigo away from it. The materials that carry it have emission sampling off, so they stay out of
-  the light tree.
-- Bounces are capped at diffuse 0, glossy 1 and transmission 2. Sky and sun still arrive as direct light through
-  NEE; the warm bounce from the sand into the shadows is lost.
-- Adaptive threshold is 0.06, with OIDN (albedo + normal, ACCURATE prefilter).
+How it differs from gigawatt-campus: that clip is a finished campus with pylons, a substation and solar, seen from
+high and wide. This one is a low, long-lens shot of construction activity, with people, rebar, cranes and dust.
 
-## Measured timing (GitHub runner, 16 spp, final code)
-- 2560x1440: 98 s per frame on AMD EPYC 9V45 (4 vCPU). That is 8 s over the 90 s budget. Earlier runs of the
-  same scene on slower runner classes: EPYC 9V74 at about 178 s, EPYC 7763 at about 108 s for 1080p.
-- 1920x1080: 57-60 s per frame on EPYC 9V45.
-- An A/B test on one runner at 720p showed:
-  - motion blur, terrain bump, and the 1000 palms together with the plumes are each under 3% of the cost
-  - diffuse bounces made no difference
-  - OIDN with the ACCURATE prefilter is about 25%; the rest is primary path tracing
-  Getting to 90 s would mean going below 16 spp or dropping the denoise prefilter, both of which the contract
-  forbids.
+## Loop
+Every motion is a periodic function of w = 2*pi*(f-1)/300:
+- the camera's lateral ellipse, height breathing, counter-yaw and micro-jitter
+- the crane slews
+- the load sway (integer harmonics only)
+- the mixer drums (one turn per loop)
+- the walkers: their beats are multiples of 0.75 m, so the stride phase also closes
 
-## Self-review fixes made in the final round
-1. Glitch: dark wedges behind bunched trucks. Overlapping dust shells ran out of transparent bounces and went
-   black. Transparent bounces went from 4 to 12, and the fog emission was removed from the shells (it made the
-   whole transparent shell visible as a crescent).
-2. Fake-looking items:
-   - the spoil heaps were perfect pyramids and are now lumpy tipped heaps
-   - the escarpment was an evenly striped layer cake and now has gullies, varying tier heights, an intermittent
-     upper tier and varnish streaks
-   - the convoy was evenly spaced and now runs as uneven traffic
+The tippers run a 4.2 km closed loop with 67 evenly spaced slots, and each tipper moves exactly one slot in 10 s.
+The return leg is out of frame. Keyframes are baked only at f-1, f and f+1 of the frames being rendered. They come
+from closed-form functions, so each frame is deterministic and the build stays at about 5 s.
 
-## What I would still improve
-1. The escarpment is still a little "layer cake": two continuous cliff tiers with very even tops. Real Tuwaiq
-   cliffs have deeper re-entrant wadis, rock-fall fans and darker varnish streaks. This needs a real erosion pass
-   on the heightfield and a higher-resolution band of the grid.
-2. The site pad is too clean and uniform for a project this size. It needs graded terraces, rutted haul tracks
-   as real geometry, puddled curing water, rebar mats on the unbuilt slab, and people-scale clutter such as
-   barriers, light towers and generators.
-3. The cranes are pure geometry with no rope sag. The hook loads hang perfectly still, while real loads sway
-   slightly and rotate on the slings.
-4. The dust shells read well from this distance but would look like shells close up. Nearer shots would need a
-   proper (baked) volume.
-5. With diffuse bounce 0 there is no red-sand bounce light in the shadows. A cheap fix would be a large warm
-   area light below the horizon, or an AO-style fill in the materials.
-6. The village is generic boxes with crenellations. It needs courtyards, wind towers and tonal variation per
-   building, and the palm farm would look better with irrigation rows and gaps.
+Loop check on GitHub (run 49072837701, 640x360, frames 1 vs 300): mean absolute difference 4.2/255. The difference
+image is thin edges only. That is the one-frame step from 300 to 301, plus grain and denoise noise. Nothing jumps.
+
+## Timing (GitHub runners, 16 spp, adaptive 0.08, OIDN albedo+normal ACCURATE)
+- 1920x1080, final stills: 104-108 s per frame on EPYC 9V74.
+- 2560x1440: 254 s on EPYC 7763, which is the slowest class. A heavier earlier build took 145 s on Xeon 6975P.
+  The estimate on EPYC 9V45 is about 130 s.
+- This is over the 90 s target and the 120 s ceiling. All 16 samples run at a flat cost of about 8-15 s per sample
+  at 1440p, so adaptive sampling is barely stopping early.
+- Already done to cut time: diffuse bounces 0, 2D noise and voronoi in the ground shader, a lighter bump input,
+  transparent bounces 8, no dust-bank shells, terrain build optimised (20 s down to 5 s).
+- Remaining cuts, in the order I would try them:
+  1. Merge the rebar mats (about 1,100 thin beams) into a textured plane with an alpha-free bump. This would cut
+     BVH traversal in the lower left.
+  2. Plume shells only on the trucks that can be on screen, with an end-on fade.
+  3. Ground shader: drop the voronoi pebbles beyond about 300 m. Fold the 4 tyre-track noises into 2.
+  4. Set the beacon and lamp emissive meshes to emission_sampling NONE, so they glow but stay out of the light tree.
+  5. Adaptive threshold 0.1 if the denoiser stays stable in motion.
+
+## Self-review against the bar
+Now it reads as footage: low long-lens perspective, people for scale with long shadows, rebar mats, formwork, real
+dust trails, a varied ground with ruts and damp patches, hard sun with long shadows, and haze with depth.
+
+What still gives it away as CG:
+1. The steel is too clean and uniform: identical sections, no connection plates, bolts or temporary bracing, and
+   every member is on the grid.
+2. Small plant is still box-like: generators, trailers, toilets and the mixer cab have little detail up close.
+3. The roof deck and cladding at the far end read as flat bright planes.
+4. The truss on tower crane A is hard to read at this angle.
+5. The dust is shell-based. It reads well at this distance, but it does not billow and has no volumetric light.
+6. The sky is a plain haze gradient with no high cloud.
+7. The escarpment's shadowed face shows little relief.
