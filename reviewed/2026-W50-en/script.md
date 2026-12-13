@@ -36,7 +36,7 @@ The details come from Gulf News.
 [Visual: title The authority gets a new name]
 The law gives the telecom regulator, the TDRA, a new name: the National Telecommunications Authority.
 
-[Visual: stock rows of servers inside a data centre hall]
+[Visual: title Data-centre licences now go through the authority]
 More importantly, licensing data centres now falls to that renamed authority.
 
 And what exactly will the licence require? That's what we still need to see.
