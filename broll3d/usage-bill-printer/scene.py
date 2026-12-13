@@ -534,10 +534,12 @@ def roll_segs(r0, r1, turns):
 M_PILE = paper_mat("paper_pile", tint=0.55)
 J = HP[-1]; WJ = Wf[-1]; WJ = WJ - WJ[2] * np.array([0, 0, 1.0]); WJ /= np.linalg.norm(WJ)
 UJ = np.cross(np.array([0, 0, 1.0]), WJ)
-if np.dot(UJ, np.array([-0.35, -1.0, 0.0])) < 0: UJ = -UJ
+if np.dot(UJ, np.array([-1.0, 0.25, 0.0])) < 0: UJ = -UJ
 RJ = ZJ - 0.0012
-main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.11, lambda s, t: 0.6 * math.sin(s * 40) * 0.0),
-                 roll_segs(0.052, 0.030, 2.35)], -math.pi / 2)
+NARC = int(math.pi / 2 * RJ / DS) + 1
+main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.13, lambda s, t: 0.0),
+                 roll_segs(0.068, 0.044, 1.25)], -math.pi / 2)
+main2d[NARC:, 1] *= 0.7                                       # the loop has slumped
 side = 1.0 if np.dot(np.cross(UJ, np.array([0, 0, 1.0])), WJ) > 0 else -1.0
 P3 = J[None, :] + main2d[:, 0:1] * UJ[None, :] + main2d[:, 1:2] * np.array([0, 0, 1.0])[None, :]
 P3[:, 2] = np.maximum(P3[:, 2], 0.0009)
@@ -638,7 +640,7 @@ def light(name, kind, loc, energy, col, size=0.1, aim=None, spot=None, blend=0.6
 WARM = (1.0, 0.80, 0.60)
 light("key", 'SPOT', (-0.40, -0.46, 2.25), 520, WARM, 0.05, aim=(-0.16, -0.08, 0.45), spot=38, blend=0.55)
 light("rim", 'AREA', (-0.30, 0.75, 1.85), 9, lin("#3B82F6"), 0.25, aim=(-0.15, -0.08, 0.55), size_y=0.25)
-light("fill", 'AREA', (-1.8, -1.6, 2.4), 22, lin("#7b4fe0"), 2.0, aim=(-0.1, 0.0, 0.6))
+light("fill", 'AREA', (-1.8, -1.6, 2.4), 30, lin("#a052e8"), 2.0, aim=(-0.1, 0.0, 0.6))
 light("aisle", 'AREA', (2.2, -0.9, 3.1), 160, (0.88, 0.93, 1.0), 0.5, aim=(2.2, -0.9, 0.0), size_y=4.0)
 pl = light("pulse", 'POINT', (BX, -0.075, 2.0), 0.0, lin("#22D3EE"), 0.012)
 
@@ -648,7 +650,7 @@ bg = N["Background"]; env = N.new("ShaderNodeTexEnvironment")
 hdr = os.path.join(os.path.dirname(bpy.__file__), "%d.%d" % bpy.app.version[:2], "datafiles", "studiolights", "world", "interior.exr")
 if os.path.exists(hdr): env.image = bpy.data.images.load(hdr); L.new(env.outputs[0], bg.inputs[0])
 bg.inputs[1].default_value = 0.06
-lp = N.new("ShaderNodeLightPath"); bg2 = N.new("ShaderNodeBackground"); bg2.inputs[0].default_value = lin("#0B0A2A"); bg2.inputs[1].default_value = 0.4
+lp = N.new("ShaderNodeLightPath"); bg2 = N.new("ShaderNodeBackground"); bg2.inputs[0].default_value = lin("#160b30"); bg2.inputs[1].default_value = 0.4
 mx = N.new("ShaderNodeMixShader"); L.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); L.new(bg.outputs[0], mx.inputs[1]); L.new(bg2.outputs[0], mx.inputs[2])
 L.new(mx.outputs[0], N["World Output"].inputs[0])
 
@@ -742,14 +744,14 @@ sc.view_settings.exposure = 0.35
 
 if not A.no_post:     # mist pass -> violet haze (scene-linear), slight lateral chromatic aberration
     sc.view_layers[0].use_pass_mist = True
-    ms = sc.world.mist_settings; ms.start = 0.9; ms.depth = 5.5; ms.falloff = 'QUADRATIC'
+    ms = sc.world.mist_settings; ms.start = 0.7; ms.depth = 4.5; ms.falloff = 'QUADRATIC'
     ng = bpy.data.node_groups.new("post", 'CompositorNodeTree'); sc.compositing_node_group = ng
     ng.interface.new_socket("Image", in_out='OUTPUT', socket_type='NodeSocketColor')
     Nn, Ll = ng.nodes, ng.links
     rl = Nn.new('CompositorNodeRLayers'); out = Nn.new('NodeGroupOutput')
-    amt = Nn.new('ShaderNodeMapRange'); amt.inputs["To Max"].default_value = 0.6; Ll.new(rl.outputs["Mist"], amt.inputs["Value"])
+    amt = Nn.new('ShaderNodeMapRange'); amt.inputs["To Max"].default_value = 0.75; Ll.new(rl.outputs["Mist"], amt.inputs["Value"])
     mxh = Nn.new('ShaderNodeMix'); mxh.data_type = 'RGBA'; mxh.blend_type = 'SCREEN'
-    mxh.inputs[7].default_value = [c * 0.30 for c in lin("#6a58c8")[:3]] + [1.0]
+    mxh.inputs[7].default_value = [c * 0.30 for c in lin("#7a52d0")[:3]] + [1.0]
     Ll.new(amt.outputs[0], mxh.inputs[0]); Ll.new(rl.outputs["Image"], mxh.inputs[6])
     ld = Nn.new('CompositorNodeLensdist')
     try: ld.inputs["Dispersion"].default_value = 0.008; ld.inputs["Distortion"].default_value = 0.0
