@@ -156,6 +156,7 @@ def terrain_h(x, y):
     z = z + berm * smoothstep(-640.0, -600.0, x) * smoothstep(680.0, 640.0, x)
     # spoil heaps: lumpy tipped mounds
     z = np.array(np.broadcast_to(z, np.broadcast(x, y).shape), float)
+    z = z - 0.62 * smoothstep(0.6, -0.6, sd_box(x, y, (GX[0] - 8.0, -1.2, POUR_X, 85.2)))
     xb = np.broadcast_to(x, z.shape); yb = np.broadcast_to(y, z.shape)
     for k, (hx, hy, r, hh) in enumerate(HEAPS):
         m = (np.abs(xb - hx) < r * 1.5) & (np.abs(yb - hy) < r * 1.3)
@@ -569,8 +570,8 @@ def mat_ground():
     # spoil / fresh fill: slightly redder and looser
     sp = t.attr('spoil')
     col = t.mix(t.math('MULTIPLY', sp, 0.8), col, t.mix(n3, lin(196, 140, 96), lin(170, 120, 82)))
-    h = t.math('ADD', t.math('MULTIPLY', t.noise(p, 0.4, 3, 0.6), 0.6), t.math('MULTIPLY', peb, 0.5))
-    h = t.math('SUBTRACT', h, t.math('MULTIPLY', trk, t.math('MULTIPLY', padv, 0.6)))
+    # bump evaluates its height input three times: keep it to one noise + the pebbles + the rut attribute
+    h = t.math('ADD', t.math('MULTIPLY', n3, 0.6), t.math('MULTIPLY', peb, 0.5))
     h = t.math('SUBTRACT', h, t.math('MULTIPLY', rut, 0.5))
     nrm = t.bump(h, 0.35, 0.08)
     rough = t.math('SUBTRACT', t.math('ADD', 0.9, t.math('MULTIPLY', n3, 0.08)), t.math('MULTIPLY', wet, 0.35))
@@ -1582,7 +1583,7 @@ def build_site(M):
     br.build('barriers', [M['barrier_o'], M['barrier_w']])
     # portable toilets, skips
     for (x, y) in ((-46.0, -17.0), (-44.6, -17.0), (90.0, -16.0), (91.4, -16.0)):
-        pl.box((x, y, 1.15), (1.2, 1.2, 2.3), mi=0)
+        pl.box((x, y, 1.15), (1.2, 1.2, 2.3), mi=1)
     for (x, y) in ((-16.0, -20.0), (140.0, 96.0)):
         pl.box((x, y, 0.8), (5.0, 2.2, 1.6), mi=1)
     pl.build('plant', [M['ct_sand'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'], M['lamp'], M['crane_yel']])
@@ -1684,7 +1685,7 @@ def build_world(scene):
     nt.links.new(fs3.outputs[0], fog.inputs[7])
     skys = nt.nodes.new('ShaderNodeMix'); skys.data_type = 'RGBA'; skys.blend_type = 'MULTIPLY'
     skys.inputs[0].default_value = 1.0
-    nt.links.new(sky.outputs[0], skys.inputs[6]); skys.inputs[7].default_value = (0.17, 0.165, 0.20, 1)
+    nt.links.new(sky.outputs[0], skys.inputs[6]); skys.inputs[7].default_value = (0.20, 0.19, 0.235, 1)
     hz = nt.nodes.new('ShaderNodeMapRange'); hz.interpolation_type = 'SMOOTHSTEP'
     hz.inputs['From Min'].default_value = 0.16; hz.inputs['From Max'].default_value = -0.005
     nt.links.new(sep.outputs[2], hz.inputs['Value'])
@@ -1764,8 +1765,8 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 11
     c.use_animated_seed = True
-    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
-    c.volume_bounces = 0; c.transparent_max_bounces = 16
+    c.max_bounces = 3; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 2
+    c.volume_bounces = 0; c.transparent_max_bounces = 8
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
@@ -1851,7 +1852,6 @@ def main():
     build_walkers(M, meshes)
     build_site(M)
     build_trucks(M)
-    build_dust_banks(M)
     build_mobile_crane(M)
     # tower crane A flies a roof truss to grid line 96; crane B works the far end
     build_tower_crane(M, 'craneA', (110.0, -15.0), 46.0, 60.0, 18.0, math.radians(118), math.radians(7), 0.0,
