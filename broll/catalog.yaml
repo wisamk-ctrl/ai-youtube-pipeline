@@ -718,46 +718,41 @@ clips:
   - '#FFFFFF'
   ground: violet
 - slug: data-centre-hall
-  key: data centre aisle, cyan lights, magenta trays, distant gold racks
-  says: 'AI runs in vast halls of servers: load moves through row after row of racks, and a few of them (the gold ones,
-    far down the hall) are working flat out.'
+  key: cold aisle between server racks, cyan and magenta LED strips, violet haze
+  says: AI runs in vast halls of servers; a few racks (amber/gold status lights) are working flat out.
   topics:
   - data centres
   - AI infrastructure
   - compute capacity
   - GPU clusters
   - cloud and hyperscalers
-  - data centre investment and construction
-  - energy and cooling demand of AI
   - sovereign compute
   - AI in the Gulf
-  - 'weekly news: data-centre deals'
+  - energy demand of AI
   episodes:
   - 2026-s2e05-gulf-data-centres
   - 2026-s1e01-gpu-cpu-tpu-npu
   - 2026-W48
   - 2026-W50
-  avoid: Lines about one named company's or country's facility (the hall is generic and fictional), about liquid or immersion
-    cooling specifically (this hall is air-cooled, with ceiling ducts and floor vents), or about outages and failures (nothing
-    here goes dark or wrong).
-  origin: code
-  version: 2
+  avoid: Lines about one named company's or country's facility, about liquid/immersion cooling specifically (this hall is
+    air-cooled), or about outages.
+  origin: blender
+  version: 3
   width: 3840
   height: 2160
-  seconds: 12.0
+  seconds: 10.0
   loop: true
-  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/data-centre-hall.mp4
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/data-centre-hall.mp4
+  url_v2: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/data-centre-hall.mp4
   colours:
-  - '#1E0A47'
-  - '#2C0F66'
-  - '#0B1D5C'
   - '#22D3EE'
   - '#3B82F6'
   - '#D946EF'
   - '#F59E0B'
   - '#D9B13B'
-  - '#F3E2A0'
-  ground: violet
+  - '#7B4FE0'
+  - '#6A58C8'
+  - '#0B0A2A'
 - slug: data-residency-gates
   key: miniature border gates, cyan crates cross, gold crates turned back
   says: 'Where data lives and is processed matters: some data is inspected and allowed across the border (cyan), while the
@@ -806,9 +801,9 @@ clips:
   - '#0B0A2A'
   ground: violet
 - slug: gigawatt-campus
-  key: aerial desert data-centre campus at dusk, cobalt solar field, pylons, gold energy pulses
-  says: 'AI capacity is now measured in power: energy flows from a solar field through a substation and along the lines
-    into the data halls, hall by hall.'
+  key: aerial desert AI data-centre campus at golden hour, pylons, solar
+  says: 'AI capacity is now measured in power: high-voltage lines cross the dunes into a substation and on into the data
+    halls, with a solar field beside them, while gold pulses carry the energy hall by hall.'
   topics:
   - gulf data centres
   - gigawatt
@@ -826,28 +821,23 @@ clips:
   - 2026-s2e03-saudi-ai-buildout
   - 2026-s2e02-uae-ai-whos-who
   - 2026-W50
-  avoid: Lines about chips, models or software alone; water or cooling shortages; nuclear or gas power specifically (the
-    source shown is solar); any named real site where an accurate picture of that site is expected.
-  origin: code
-  version: 2
+  avoid: Lines about chips, models or software alone; water or cooling shortages; nuclear or gas power specifically; any
+    named real site where an accurate picture of that site is expected.
+  origin: blender
+  version: 3
   width: 3840
   height: 2160
-  seconds: 12.0
+  seconds: 10.0
   loop: true
-  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gigawatt-campus.mp4
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gigawatt-campus.mp4
+  url_v2: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gigawatt-campus.mp4
   colours:
-  - '#0B0A2A'
-  - '#0B1D5C'
-  - '#2C0F66'
-  - '#1D4ED8'
-  - '#3B82F6'
   - '#22D3EE'
+  - '#3B82F6'
   - '#D946EF'
-  - '#FF7A45'
   - '#F59E0B'
   - '#D9B13B'
-  - '#F3E2A0'
-  ground: violet
+  - warm white
   loop_score: 0.0
 - slug: governance-checks
   key: gem-like cores pass four colour-lit inspection machines, gold seals
@@ -1003,32 +993,40 @@ clips:
   ground: violet
   loop_score: 0.0
 - slug: liquid-cooling
-  key: liquid-cooled server chips, clear coolant tubes, violet and gold
-  says: 'AI chips run so hot that liquid has to carry the heat away: coolant enters pale and cool, crosses the processor''s
-    cold plate and leaves warm and gold.'
+  key: macro of liquid-cooled server blade, glass coolant tubes, amber and cyan
+  says: 'AI chips run so hot that liquid carries the heat away: cool coolant goes in, warm coolant comes out.'
   topics:
-  - data-centre heat
   - liquid cooling
-  - water use
+  - data-centre heat
   - chip density
   - energy and power
-  - infrastructure resilience
+  - water use
   - AI hardware
   - Gulf data centres
   episodes:
   - 2026-s2e05-gulf-data-centres
   - 2026-s1e01-gpu-cpu-tpu-npu
   - 2026-W50
-  avoid: Lines about software, models, chatbots or policy with no hardware angle; lines about air cooling or about chips
-    failing or overheating (the clip shows cooling working calmly).
-  origin: code
-  version: 2
+  avoid: Lines about software or policy with no hardware angle; lines about air cooling or chips failing.
+  origin: blender
+  version: 3
   width: 3840
   height: 2160
-  seconds: 12.0
+  seconds: 10.0
   loop: true
-  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/liquid-cooling.mp4
-  ground: violet
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/liquid-cooling.mp4
+  url_v2: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/liquid-cooling.mp4
+  colours:
+  - '#45C8FF'
+  - '#22D3EE'
+  - '#FFAD2E'
+  - '#F59E0B'
+  - '#D946EF'
+  - '#3B82F6'
+  - '#1D4ED8'
+  - '#A02A86'
+  - '#D9B13B'
+  - '#0B1430'
   loop_score: 0.0
 - slug: neural-layers
   key: hanging glass layer planes, signals sweeping through, gold output
@@ -1290,3 +1288,124 @@ clips:
   - '#1E0A47'
   - '#2C0F66'
   ground: violet
+- slug: automated-port
+  key: automated container port at dusk, cranes and driverless carriers
+  says: 'Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the
+    ground.'
+  topics:
+  - AI and jobs in the Gulf
+  - trade
+  - logistics
+  - port automation
+  - autonomous vehicles
+  - S3.5
+  avoid:
+  - logos or text on containers
+  - flags
+  - faces
+  - named real ports or operators
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/automated-port.mp4
+  colours:
+    'cyan #22D3EE': carrier status strips, crane cab light
+    'amber #F59E0B': obstruction lights, carrier beacons
+    'gold #D9B13B': hero crane trolley lamp on the lifted box
+    warm white: mast floods, ship lights
+    neutral white: crane floods
+    violet/indigo: dusk haze and shadow toe
+- slug: chip-family-bench
+  key: CPU, GPU, TPU and phone NPU chips on lab bench
+  says: 'Four kinds of AI-era chips side by side: a desktop CPU under its heat spreader, a GPU module with HBM around the
+    die (gold accent), a TPU-style accelerator card and a phone SoC whose die holds the NPU.'
+  topics:
+  - CPU vs GPU vs TPU vs NPU
+  - AI accelerators
+  - chips
+  - semiconductors
+  - HBM
+  - on-device AI
+  avoid:
+  - any specific brand or product claim
+  - using it for a single-vendor story
+  - close-ups that imply a real product's die layout
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/chip-family-bench.mp4
+  colours:
+    cyan: '#22D3EE'
+    azure: '#3B82F6'
+    gold: '#D9B13B'
+    warm_white: key softbox
+    indigo: ambient/haze
+- slug: gpu-chip-macro
+  key: macro of AI accelerator die, memory stacks, gold capacitors
+  says: 'Premium hardware-launch macro: a mirror-polished AI accelerator die and its high-bandwidth memory stacks on a dark
+    package, a slow orbit with focus gliding across the silicon.'
+  topics:
+  - AI chips
+  - GPU
+  - accelerator
+  - semiconductors
+  - HBM memory
+  - compute
+  - hardware launch
+  - data centre hardware
+  avoid:
+  - specific vendor or product claims
+  - text or logos
+  - chip manufacturing process scenes
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/gpu-chip-macro.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#F59E0B'
+  - '#D9B13B'
+  - warm white
+- slug: office-ai-work
+  key: blue-hour Gulf office, blue task tiles leave screen, gold arrives
+  says: 'AI changes the mix of work inside a job rather than removing the people: identical repetitive tasks flow off to
+    the machine, the varied work stays with the person, and something valuable arrives for them.'
+  topics:
+  - AI and jobs
+  - future of work
+  - workforce
+  - automation of tasks
+  - productivity
+  - enterprise AI adoption
+  - skills and reskilling
+  - Gulf labour market
+  - knowledge work
+  avoid: Lines about layoffs, job losses or robots replacing staff (the people stay at their desks); lines about data centres,
+    chips, model training or specific companies.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/office-ai-work.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#F59E0B'
+  - '#D9B13B'
+  - '#FF8A5B'
+  - warm white 2700-3300K
+  - 'blue-hour sky #0B1A4A-#283A5E'
