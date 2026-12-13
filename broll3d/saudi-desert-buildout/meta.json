@@ -2,14 +2,34 @@
   "slug": "saudi-desert-buildout",
   "key": "aerial orbit over data-centre construction in red Saudi desert",
   "says": "Saudi Arabia is building AI infrastructure at national scale, fast: a huge data-centre frame rising out of the red Najdi desert under tower cranes, with cooling plant stacked and waiting and trucks hauling around the clock.",
-  "topics": ["HUMAIN", "Saudi Arabia AI", "AI infrastructure build-out", "data-centre construction", "sovereign AI", "Gulf AI investment", "compute capacity", "Vision 2030", "AI campus", "cooling and power for AI"],
+  "topics": [
+    "HUMAIN",
+    "Saudi Arabia AI",
+    "AI infrastructure build-out",
+    "data-centre construction",
+    "sovereign AI",
+    "Gulf AI investment",
+    "compute capacity",
+    "Vision 2030",
+    "AI campus",
+    "cooling and power for AI"
+  ],
   "avoid": "Lines about a finished or operating facility, servers or chips inside (the building is a bare frame under construction), specific named projects or locations being shown, cities or skylines, and night or neon imagery.",
   "seconds": 10,
   "fps": 30,
   "loop": true,
   "samples": 16,
-  "sec_per_frame_1080": null,
-  "sec_per_frame_1440": null,
+  "sec_per_frame_1080": 58,
+  "sec_per_frame_1440": 98,
   "version": 3,
-  "colours": ["#F59E0B (amber steady beacons on trucks and crane jibs)", "#22D3EE (chiller status LEDs, site-office screens)", "#3B82F6 (site-office screens)", "#D9B13B (low winter sun raking the steel frame)", "violet-indigo haze in shadowed distance #9E94CC", "Nishita morning sky", "red Najdi sand #B0583A-#D6844F (surface colour)"]
+  "colours": [
+    "#F59E0B (amber steady beacons on trucks and crane jibs)",
+    "#22D3EE (chiller status LEDs, site-office screens)",
+    "#3B82F6 (site-office screens)",
+    "#D9B13B (low winter sun raking the steel frame)",
+    "violet-indigo haze in shadowed distance #9E94CC",
+    "Nishita morning sky",
+    "red Najdi sand #B0583A-#D6844F (surface colour)"
+  ],
+  "timing_note": "GitHub runner, 16 spp, AMD EPYC 9V45 (4 vCPU): 1440p 96-98 s, 1080p 57-60 s. Slower runner classes seen: EPYC 9V74 1440p ~178 s, EPYC 7763 1080p ~108 s. About 75% path tracing, about 25% OIDN (ACCURATE prefilter)."
 }

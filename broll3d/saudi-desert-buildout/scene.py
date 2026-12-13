@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""saudi-desert-buildout: aerial orbit over a giant AI data-centre construction site in red Najdi desert.
+"""saudi-desert-buildout (v4): low drone pass over the work front of a giant AI data-hall build in the Najd desert.
 
-Morning, low winter sun from the east-south-east. Steel frame of a 200 m x 64 m data hall going up on its slab,
-three tower cranes slewing, stacked air-cooled chiller modules in the laydown yard, a haul road with dump trucks
-raising dust, low earth-toned Najdi buildings and palm groves in the middle distance, and a layered limestone
-escarpment on the horizon.
+A drone hangs 38 m up, 50 mm lens, looking east along the steel frame of a 430 m data hall going up on its slab.
+The near end is still rebar mats, pile caps and yellow formwork with crews tying steel; a mobile crane is setting
+the next column; behind it the frame climbs to full height, then roof trusses (a tower crane is flying one in),
+roof deck and cladding at the far end. A haul road with tippers raising dust runs beside it; a hazy Tuwaiq-style
+escarpment with wadis and talus fans closes the horizon. Winter morning, sun low in the east-south-east (3/4
+backlight), strong shadows, dust haze with depth.
 
 Everything is built from code (no .blend, no downloaded assets) and rendered with Cycles.
 
     python3 scene.py --out DIR --start N --end M --res WxH --samples S [--preview]
 
-Frames are 1-based; 300 frames = 10 s at 30 fps, seamless loop (frame 301 == frame 1):
-camera path and crane slewing are periodic functions of the frame; the trucks run a closed haul loop, evenly
-spaced, and each covers exactly one spacing in 10 s, so the convoy at frame 301 is the convoy at frame 1.
+Frames are 1-based; 300 frames = 10 s at 30 fps, seamless loop (frame 301 == frame 1): every motion is a periodic
+function of w = 2*pi*(frame-1)/300, and the tippers run a closed haul loop, evenly spaced, each covering exactly one
+spacing in 10 s. Keyframes are baked only around the frames being rendered (closed-form, so deterministic).
 """
 import argparse
 import math
@@ -21,12 +23,13 @@ import sys
 
 import numpy as np
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Euler
 
 FPS = 30
 NF = 300
 TAU = 2.0 * math.pi
 HERE = os.path.dirname(os.path.abspath(__file__))
+KEYF = [1]          # frames that get baked keyframes (set in main from the frames being rendered)
 
 
 def srgb(h):
@@ -41,19 +44,23 @@ def lin(r, g, b):
 
 CYAN = srgb('#22D3EE')
 AZURE = srgb('#3B82F6')
-MAGENTA = srgb('#D946EF')
 AMBER = srgb('#F59E0B')
 GOLD = srgb('#D9B13B')
 WARMW = (1.0, 0.80, 0.62, 1.0)
-FOG_DIST = 6500.0                       # metres for 63 % haze
-FOG_COOL = (0.62, 0.58, 0.80, 1.0)      # shadowed-side haze: violet-indigo (brand ambient)
-FOG_WARM = (1.0, 0.74, 0.52, 1.0)       # toward the sun: warm dust
-FOG_I0, FOG_I1 = 0.22, 0.30
 
-# winter morning sun over Najd: azimuth ~100 deg (east, slightly south), 10 deg high
-SUN_ELEV = math.radians(10.0)
-SUN_ROT = math.radians(100.0)
+# winter morning over Najd: sun at compass azimuth 118 deg (ESE), 15 deg up. Camera looks ~east: 3/4 backlight.
+SUN_ELEV = math.radians(15.0)
+SUN_ROT = math.radians(118.0)
 SUN_DIR = Vector((math.sin(SUN_ROT) * math.cos(SUN_ELEV), math.cos(SUN_ROT) * math.cos(SUN_ELEV), math.sin(SUN_ELEV)))
+
+FOG_DIST = 2600.0                       # metres for 63 % haze (dusty winter morning)
+FOG_COOL = (0.66, 0.60, 0.82, 1.0)      # away from the sun: violet-indigo dust haze (brand ambient)
+FOG_WARM = (1.0, 0.72, 0.48, 1.0)       # toward the sun: warm backlit dust
+FOG_I0, FOG_I1 = 0.20, 0.42
+
+
+def wph(f):
+    return TAU * (np.asarray(f, float) - 1.0) / NF
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -67,6 +74,7 @@ def _hash(ix, iy, seed):
 
 
 def vnoise(x, y, seed=0):
+    x = np.asarray(x, float); y = np.asarray(y, float)
     ix = np.floor(x); iy = np.floor(y)
     fx = x - ix; fy = y - iy
     ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10)
@@ -78,7 +86,8 @@ def vnoise(x, y, seed=0):
 
 
 def fbm(x, y, octaves=4, seed=0):
-    s = np.zeros_like(x, dtype=np.float64); amp = 0.5; f = 1.0; norm = 0.0
+    x = np.asarray(x, float); y = np.asarray(y, float)
+    s = np.zeros(np.broadcast(x, y).shape); amp = 0.5; f = 1.0; norm = 0.0
     for o in range(octaves):
         s += amp * vnoise(x * f, y * f, seed + o * 17)
         norm += amp; amp *= 0.5; f *= 2.03
@@ -86,7 +95,7 @@ def fbm(x, y, octaves=4, seed=0):
 
 
 def ridged(x, y, octaves, seed):
-    s = np.zeros_like(x, dtype=np.float64); amp = 0.5; f = 1.0; norm = 0.0
+    s = np.zeros(np.broadcast(x, y).shape); amp = 0.5; f = 1.0; norm = 0.0
     for o in range(octaves):
         n = 1.0 - np.abs(2.0 * vnoise(x * f, y * f, seed + o * 13) - 1.0)
         s += amp * n * n; norm += amp; amp *= 0.5; f *= 2.1
@@ -105,98 +114,100 @@ def sd_box(x, y, b):
     return np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0)
 
 
-def sd_poly(x, y, pts, closed=False):
-    pts = list(pts) + ([pts[0]] if closed else [])
-    d = np.full_like(x, 1e9, dtype=np.float64)
-    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
-        px = x - ax; py = y - ay; vx = bx - ax; vy = by - ay
-        t = np.clip((px * vx + py * vy) / (vx * vx + vy * vy), 0, 1)
-        d = np.minimum(d, np.hypot(px - vx * t, py - vy * t))
-    return d
-
-
 # ----------------------------------------------------------------------------------------------------------------
-# layout (metres; X east, Y north, Z up). Site centre at the origin.
+# layout (metres; X east, Y north, Z up)
 # ----------------------------------------------------------------------------------------------------------------
-SITE = (-270.0, -200.0, 300.0, 200.0)              # graded construction pad
-BLD = (-160.0, -48.0, 160.0, 48.0)                  # data hall footprint
-VILLAGE = (-200.0, 980.0, 340.0, 1300.0)            # Najdi village, graded
-FARM = (440.0, 1300.0, 840.0, 1520.0)               # palm grove / farm plot
-# haul road centreline: from the site's east turning bulb out north-east into the dunes (closed loop is built on it)
-HAUL_C = [(262.0, -20.0), (330.0, 60.0), (430.0, 210.0), (560.0, 420.0), (700.0, 640.0), (820.0, 860.0),
-          (900.0, 1060.0)]
-ACCESS = [(-270.0, -150.0), (-420.0, -260.0), (-700.0, -420.0), (-1200.0, -640.0), (-2400.0, -1100.0)]
+GX = [-72.0 + 12.0 * k for k in range(37)]       # hall grid lines along X (12 m bays), -72 .. 360
+GY = [0.0, 28.0, 56.0, 84.0]                     # three 28 m spans
+POUR_X = -14.0                                   # slab poured east of this; rebar mats west of it
+PAD = (-330.0, -150.0, 560.0, 230.0)             # graded site pad
+ROAD_Y = -46.0                                   # haul road centre line (runs along X past the hall)
+HEAPS = [(-60.0, -100.0, 16.0, 5.5), (-25.0, -112.0, 11.0, 4.0), (40.0, -118.0, 18.0, 6.5), (150.0, -110.0, 13.0, 4.5),
+         (230.0, -122.0, 20.0, 7.0), (-120.0, 120.0, 14.0, 5.0), (430.0, 150.0, 22.0, 7.5), (380.0, -120.0, 15.0, 5.0)]
+TRENCH = (-100.0, -9.0, -20.0, -6.0)             # service trench south of the unpoured bays (x0, y0, x1, y1)
 
 
-def flat_mask(x, y):
-    m = smoothstep(90.0, 0.0, sd_box(x, y, SITE))
-    m = np.maximum(m, smoothstep(80.0, 0.0, sd_box(x, y, VILLAGE)))
-    m = np.maximum(m, smoothstep(70.0, 0.0, sd_box(x, y, FARM)))
-    m = np.maximum(m, smoothstep(45.0, 14.0, sd_poly(x, y, HAUL_C)))
-    m = np.maximum(m, smoothstep(40.0, 9.0, sd_poly(x, y, ACCESS)))
-    return m
+def pad_mask(x, y):
+    return smoothstep(18.0, 0.0, sd_box(x, y, PAD))
 
 
-def dune_profile(p):
-    f = p - np.floor(p)
-    k = 0.72
-    prof = np.where(f < k, 0.5 - 0.5 * np.cos(np.pi * f / k), 0.5 + 0.5 * np.cos(np.pi * (f - k) / (1 - k)))
-    return prof ** 1.25
-
-
-def escarp_profile(d, H=230.0, du=160.0, upk=1.0):
-    """Tuwaiq-like cliffed escarpment vs signed distance d (positive = into the plateau)."""
-    talus = 0.26 * H * smoothstep(-320.0, 30.0, d) ** 1.6
-    low = 0.40 * H * smoothstep(10.0, 40.0, d)
-    mid = 0.06 * H * smoothstep(40.0, du, d)
-    up = 0.24 * H * smoothstep(du, du + 28.0, d) * upk
-    back = 0.04 * H * smoothstep(du + 30.0, du + 900.0, d)
-    return talus + low + mid + up + back
-
-
-BUTTES = [(-1700.0, 1950.0, 140.0)]
+def road_v(x, y):
+    """Signed lateral offset from the haul road centre, with a gentle meander."""
+    return y - ROAD_Y - 1.2 * (vnoise(x / 90.0, 3.3, 5) - 0.5)
 
 
 def terrain_h(x, y):
-    r = np.hypot(x, y)
-    swell = 7.0 * (fbm(x / 2600.0, y / 2600.0, 3, 5) - 0.5) + 1.6 * (fbm(x / 420.0, y / 420.0, 3, 7) - 0.5)
-    th = math.radians(18.0)
-    u = x * math.cos(th) + y * math.sin(th)
-    v = -x * math.sin(th) + y * math.cos(th)
-    wx = fbm(x / 1300.0, y / 1300.0, 3, 3) - 0.5
-    wy = fbm(x / 520.0 + 7.3, y / 520.0, 3, 9) - 0.5
-    p = v / 240.0 + 1.3 * wx + 0.5 * wy
-    seg = smoothstep(0.28, 0.72, fbm(u / 330.0, v / 520.0, 3, 31))
-    amp = 3.0 + 15.0 * smoothstep(250.0, 1600.0, r)
-    dunes = amp * dune_profile(p) * (0.25 + 0.75 * seg)
-    p2 = v / 70.0 + 3.0 * wy
-    dunes += (0.6 + 1.6 * smoothstep(200.0, 900.0, r)) * dune_profile(p2) * smoothstep(0.4, 0.7, fbm(u / 120, v / 160, 2, 41))
-    plain = smoothstep(0.30, 0.55, fbm(x / 1900.0 + 3.1, y / 1900.0, 2, 11))   # gravel plain patches
-    h = swell + dunes * (0.45 + 0.55 * plain)
-    # escarpment across the northern horizon
-    yc = 2350.0 + 230.0 * np.sin(x / 1650.0 + 0.7) + 300.0 * (fbm(x / 1200.0, 0.37 + 0 * x, 3, 23) - 0.5)
-    d = y - yc + 380.0 * (fbm(x / 650.0, y / 650.0, 4, 29) - 0.5)
-    Hh = 170.0 + 110.0 * fbm(x / 2300.0, 1.7 + 0 * x, 2, 77)
-    du = 90.0 + 190.0 * fbm(x / 800.0, y / 800.0, 2, 83)
-    upk = 0.25 + 0.75 * smoothstep(0.35, 0.62, fbm(x / 700.0 + 9.1, y / 700.0, 3, 87))
-    esc = escarp_profile(d, Hh, du, upk)
-    cz = smoothstep(-80.0, 20.0, d) * smoothstep(du + 60.0, 0.0, d)
-    gw = 40.0 * (fbm(x / 300.0, y / 300.0, 2, 93) - 0.5)
-    gm = smoothstep(0.35, 0.75, fbm(x / 450.0, y / 450.0, 2, 95))
-    esc = esc - 26.0 * ridged((x + gw) / 75.0, y / 220.0, 3, 91) ** 2.5 * cz * (0.3 + 0.7 * gm)
-    wadi = smoothstep(0.80, 0.96, ridged(x / 650.0, y / 900.0, 3, 37)) * smoothstep(-40.0, 120.0, d)
-    esc = esc * (1.0 - 0.55 * wadi)
-    for bx, by, br in BUTTES:
-        dd = br - np.hypot((x - bx) * 0.6, (y - by) * 1.4) + 110.0 * (fbm(x / 120.0, y / 120.0, 3, 51) - 0.5)
-        esc = np.maximum(esc, 0.82 * escarp_profile(dd - 5.0))
-    pl = smoothstep(-260.0, 60.0, d)
-    h = h * (1.0 - 0.8 * pl) + esc + 3.0 * (fbm(x / 160.0, y / 160.0, 3, 61) - 0.5) * smoothstep(150, 300, d)
-    m = flat_mask(x, y)
-    return h * (1.0 - m) + (0.25 * (fbm(x / 60.0, y / 60.0, 2, 71) - 0.5)) * m
+    x = np.asarray(x, float); y = np.asarray(y, float)
+    # natural ground: gravel plain with long swells, low dune ridges further out (wind from the north)
+    nat = 4.0 * (fbm(x / 700.0, y / 700.0, 4, 1) - 0.5) + 1.2 * (fbm(x / 120.0, y / 120.0, 3, 2) - 0.5)
+    dz = ridged(x / 260.0, y / 90.0, 3, 3)
+    dmask = smoothstep(0.45, 0.75, fbm(x / 1400.0, y / 1400.0, 2, 4)) * smoothstep(250.0, 700.0, sd_box(x, y, PAD))
+    nat = nat + 7.0 * dz * dmask + 1.0
+    # graded pad: cut flat with grader texture, cut bank at its edge
+    pm = pad_mask(x, y)
+    padz = 0.06 * (fbm(x / 4.0, y / 4.0, 3, 6) - 0.5) + 0.04 * np.sin(y * 1.7 + 2.0 * vnoise(x / 30.0, y / 30.0, 7))
+    z = nat * (1.0 - pm) + padz * pm
+    # haul road: slight crown, wheel ruts, windrow berms on both sides
+    v = road_v(x, y); av = np.abs(v)
+    road = smoothstep(7.5, 5.5, av) * smoothstep(-700.0, -660.0, x) * smoothstep(720.0, 680.0, x)
+    ruts = sum(np.exp(-((v - c) / 0.45) ** 2) for c in (-3.6, -1.7, 1.7, 3.6))
+    z = z + road * (0.05 - 0.004 * av * av / 4.0 - 0.07 * ruts)
+    berm = np.exp(-((av - 8.6) / 1.1) ** 2) * (0.75 + 0.35 * fbm(x / 20.0, y, 2, 8))
+    z = z + berm * smoothstep(-640.0, -600.0, x) * smoothstep(680.0, 640.0, x)
+    # spoil heaps: lumpy tipped mounds
+    z = np.array(np.broadcast_to(z, np.broadcast(x, y).shape), float)
+    xb = np.broadcast_to(x, z.shape); yb = np.broadcast_to(y, z.shape)
+    for k, (hx, hy, r, hh) in enumerate(HEAPS):
+        m = (np.abs(xb - hx) < r * 1.5) & (np.abs(yb - hy) < r * 1.3)
+        if not m.any():
+            continue
+        xm = xb[m]; ym = yb[m]
+        d = np.hypot(xm - hx, (ym - hy) * 1.25)
+        d = d * (1.0 + 0.28 * (fbm(xm / 6.0 + k * 7, ym / 6.0, 3, 20 + k) - 0.5))
+        z[m] += hh * np.clip(1.0 - (d / r) ** 2, 0, 1) ** 0.75 * (0.9 + 0.2 * fbm(xm / 2.5, ym / 2.5, 2, 40 + k))
+    # service trench with a spoil windrow beside it
+    tx0, ty0, tx1, ty1 = TRENCH
+    m = (xb > tx0 - 8) & (xb < tx1 + 8) & (yb > ty0 - 10) & (yb < ty1 + 4)
+    if m.any():
+        xm = xb[m]; ym = yb[m]
+        inside = smoothstep(0.4, -0.4, sd_box(xm, ym, TRENCH))
+        sp = np.exp(-((ym - (ty0 - 3.2)) / 1.3) ** 2) * smoothstep(tx0 - 2, tx0 + 3, xm) * smoothstep(tx1 + 2, tx1 - 3, xm)
+        z[m] += -1.8 * inside + 1.3 * sp * (0.8 + 0.4 * fbm(xm / 3.0, ym, 2, 50))
+    return z
 
 
-def th1(x, y):
-    return float(terrain_h(np.array([x], float), np.array([y], float))[0])
+def esc_h(x, y):
+    """Distant limestone escarpment (Tuwaiq-like): talus apron, caprock cliff, re-entrant wadis with fans."""
+    x = np.asarray(x, float); y = np.asarray(y, float)
+    base = 4.0 * (fbm(x / 700.0, y / 700.0, 4, 1) - 0.5) + 1.0
+    xc0 = 4300.0 + 380.0 * (fbm(y / 1800.0, 3.1, 3, 60) - 0.5)
+    xc = xc0.copy()
+    wadis = [(-650.0, 380.0, 85.0), (180.0, 620.0, 120.0), (760.0, 300.0, 70.0), (1300.0, 760.0, 150.0),
+             (2000.0, 420.0, 95.0), (2650.0, 560.0, 110.0), (3300.0, 350.0, 80.0)]
+    fans = np.zeros_like(x)
+    for k, (yk, A, wk) in enumerate(wadis):
+        # V-shaped re-entrant: narrow at the head, wider at the mouth, meandering
+        u = np.clip((xc0 - (xc0 - 0)) , 0, 1)
+        yy = y - yk - 40.0 * (fbm(x / 400.0, k * 3.7, 2, 70 + k) - 0.5)
+        xc = xc + A * np.exp(-np.abs(yy / wk) ** 1.4)
+        # side gullies
+        xc = xc + 0.35 * A * np.exp(-np.abs((y - yk - 1.8 * wk) / (0.4 * wk)) ** 1.6)
+        mx = 4300.0 + 380.0 * (fbm(yk / 1800.0, 3.1, 3, 60) - 0.5)
+        r = np.hypot((x - mx + 40.0) / 1.0, (y - yk) / 1.25)
+        fans = np.maximum(fans, (18.0 + 0.03 * A) * np.clip(1.0 - r / (300.0 + 0.4 * A), 0, 1) ** 1.6)
+    d = x - xc + 35.0 * (fbm(x / 220.0, y / 220.0, 3, 80) - 0.5)
+    H = 165.0 + 30.0 * (fbm(x / 2500.0, y / 2500.0, 3, 81) - 0.5)
+    talus_w = 230.0 + 90.0 * fbm(y / 500.0, 9.1, 2, 82)
+    t = np.clip((d + talus_w) / talus_w, 0, 1)
+    gul = 1.0 - 0.22 * ridged(y / 55.0, x / 300.0, 2, 83)       # gullies running down the talus
+    zt = 0.55 * H * t ** 1.9 * gul
+    zc = 0.55 * H + 0.45 * H * smoothstep(0.0, 26.0, d)          # caprock cliff
+    zc = zc - 9.0 * smoothstep(0.0, 26.0, d) * np.clip(0.5 - np.abs(np.sin(d / 9.0)), 0, 1)  # bench ledges
+    plateau = H + 8.0 * (fbm(x / 400.0, y / 400.0, 3, 84) - 0.5)
+    z = np.where(d < 0, zt, np.minimum(zc, plateau + 0.0))
+    z = np.where(d > 26.0, plateau, z)
+    z = np.maximum(z + base, base + fans)
+    return z
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -277,8 +288,8 @@ class MB:
         pts = [a + x * u + y * vv for u, vv in ring] + [b + x * u + y * vv for u, vv in ring]
         self._add(pts, self.BOXF, mi)
 
-    def ibeam(self, a, b, depth, width, tf=0.04, tw=0.03, mi=0):
-        """Rolled I/H section from a to b; web vertical for horizontal members, web along X for columns."""
+    def ibeam(self, a, b, depth, width, tf=0.03, tw=0.02, mi=0):
+        """Rolled I/H section from a to b."""
         a = np.asarray(a, float); b = np.asarray(b, float)
         d = b - a; L = np.linalg.norm(d); d = d / L
         if abs(d[2]) > 0.95:          # column: web along X, flanges facing Y
@@ -313,10 +324,30 @@ class MB:
         faces.append(tuple(range(n, 2 * n)))
         self._add(np.vstack([a, b]), faces, mi)
 
-    def pyramid(self, c, s, h, mi=0):
-        x, y, z = c
-        v = [(x - s, y - s, z), (x + s, y - s, z), (x + s, y + s, z), (x - s, y + s, z), (x, y, z + h)]
-        self._add(v, [(0, 3, 2, 1), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], mi)
+    def blob(self, c, r, n=8, mi=0, seed=0, squash=0.7):
+        """Low-poly lumpy ellipsoid (shrubs, stones, hard hats)."""
+        rng = np.random.default_rng(seed)
+        th = np.linspace(0, math.pi, n // 2 + 1)[1:-1]
+        ph = np.linspace(0, TAU, n, endpoint=False)
+        V = [(0, 0, -1)]
+        for t in th:
+            for p in ph:
+                V.append((math.sin(t) * math.cos(p), math.sin(t) * math.sin(p), -math.cos(t)))
+        V.append((0, 0, 1))
+        V = np.array(V) * (1 + 0.18 * (rng.random((len(V), 1)) - 0.5))
+        V = V * np.array([r, r, r * squash]) + np.asarray(c)
+        F = []
+        nr = len(th)
+        for j in range(n):
+            F.append((0, 1 + (j + 1) % n, 1 + j))
+        for i in range(nr - 1):
+            for j in range(n):
+                a = 1 + i * n + j; b = 1 + i * n + (j + 1) % n
+                F.append((a, b, b + n, a + n))
+        top = len(V) - 1
+        for j in range(n):
+            F.append((1 + (nr - 1) * n + j, 1 + (nr - 1) * n + (j + 1) % n, top))
+        self._add(V, F, mi)
 
     def build(self, name, mats, smooth=False, do_link=True):
         if not self.v:
@@ -337,6 +368,16 @@ def instance(me, name, loc, rz=0.0, scale=1.0, parent=None):
     if parent is not None:
         ob.parent = parent
     return link(ob)
+
+
+def bake(ob, fn):
+    """Keyframe ob at the frames around those being rendered. fn(f) -> dict(location=, rotation_euler=, scale=)."""
+    fr = sorted({g for f in KEYF for g in (f - 1, f, f + 1)})
+    for f in fr:
+        vals = fn(float(f))
+        for path, v in vals.items():
+            setattr(ob, path, v)
+            ob.keyframe_insert(path, frame=f)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -402,6 +443,14 @@ class NT:
         self.l(vec, node.inputs['Vector'])
         return node.outputs[out]
 
+    def mapping(self, vec, scale=(1, 1, 1), rot=(0, 0, 0)):
+        mp = self.n('ShaderNodeMapping', _vector_type='POINT'); self.l(vec, mp.inputs['Vector'])
+        mp.inputs['Scale'].default_value = scale; mp.inputs['Rotation'].default_value = rot
+        return mp.outputs[0]
+
+    def attr(self, name):
+        return self.n('ShaderNodeAttribute', _attribute_type='GEOMETRY', _attribute_name=name).outputs['Fac']
+
     def bsdf(self, color=None, rough=0.5, metal=0.0, spec=0.5, **kw):
         b = self.n('ShaderNodeBsdfPrincipled')
         if isinstance(color, tuple):
@@ -438,8 +487,8 @@ class NT:
         return self.m
 
     def fog(self, sh):
-        """Aerial perspective for camera rays: blend toward an in-scattered dust-haze radiance that is warm toward
-        the sun and violet-grey away from it. Cheap stand-in for a volume over the whole valley."""
+        """Aerial perspective for camera rays: blend toward in-scattered dust-haze radiance, warm toward the sun
+        and violet-grey away from it. Cheap stand-in for a volume over the whole plain."""
         cam = self.n('ShaderNodeCameraData')
         d = cam.outputs['View Distance']
         f = self.math('SUBTRACT', 1.0, self.math('EXPONENT', self.math('DIVIDE', d, -FOG_DIST)))
@@ -449,7 +498,7 @@ class NT:
         dp = self.n('ShaderNodeVectorMath', _operation='DOT_PRODUCT')
         self.l(geo.outputs['Incoming'], dp.inputs[0])
         dp.inputs[1].default_value = (-SUN_DIR.x, -SUN_DIR.y, -SUN_DIR.z)
-        tow = self.smooth(-0.4, 1.0, dp.outputs['Value'])
+        tow = self.math('POWER', self.smooth(-0.5, 1.0, dp.outputs['Value']), 1.6)
         col = self.mix(tow, FOG_COOL, FOG_WARM)
         em = self.n('ShaderNodeEmission'); self.l(col, em.inputs['Color'])
         self.l(self.math('ADD', FOG_I0, self.math('MULTIPLY', tow, FOG_I1)), em.inputs['Strength'])
@@ -458,7 +507,7 @@ class NT:
         return ms.outputs[0]
 
 
-def dust_over(t, base, amount=0.55, col=lin(196, 150, 112)):
+def dust_over(t, base, amount=0.55, col=lin(190, 160, 128)):
     """Desert dust settling on up-facing surfaces and low on the object."""
     geo = t.n('ShaderNodeNewGeometry')
     _, _, nz = t.xyz(geo.outputs['Normal'])
@@ -468,77 +517,96 @@ def dust_over(t, base, amount=0.55, col=lin(196, 150, 112)):
     return t.mix(t.math('MULTIPLY', up, amount, True), base, col)
 
 
-def mat_terrain():
-    t = NT('terrain')
+def mat_ground():
+    """Najd ground: gravel plain (desert pavement with wind streaks and sand drifts), a compacted grey-beige site
+    pad with grader lines and tyre tracks, a haul road with wheel ruts and water-bowser damp patches."""
+    t = NT('ground')
+    p = t.pos()
+    px, py, pz = t.xyz(p)
+    n1 = t.noise(p, 0.004, 3, 0.6)
+    n2 = t.noise(p, 0.03, 3, 0.55)
+    n3 = t.noise(p, 0.35, 3, 0.5)
+    # pebbles: voronoi cells with random tone (dark varnished flint, pale limestone, rusty ironstone)
+    vor = t.n('ShaderNodeTexVoronoi', Scale=2.6, _feature='F1'); t.l(p, vor.inputs['Vector'])
+    pc = vor.outputs['Color']
+    pcs = t.xyz(pc)
+    peb = t.smooth(0.42, 0.2, vor.outputs['Distance'])
+    # natural plain
+    plain = t.mix(n1, lin(150, 118, 88), lin(176, 140, 102))
+    streak = t.noise(t.mapping(p, (0.05, 1.0, 1.0)), 0.02, 3, 0.6)                    # wind streaks along X
+    plain = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.75, streak), 0.7), plain, lin(208, 176, 132))
+    drift = t.smooth(0.55, 0.72, t.noise(p, 0.006, 3, 0.6))                             # orange sand drifts
+    plain = t.mix(t.math('MULTIPLY', drift, 0.85), plain, lin(204, 140, 84))
+    pebc = t.mix(pcs[0], lin(84, 64, 50), lin(196, 184, 160))
+    pebc = t.mix(t.smooth(0.8, 0.9, pcs[1]), pebc, lin(140, 78, 50))
+    plain = t.mix(t.math('MULTIPLY', peb, t.math('MULTIPLY', t.math('SUBTRACT', 1.0, drift), 0.55)), plain, pebc)
+    # dunes (steeper or higher): cleaner orange sand
+    dune = t.math('MULTIPLY', t.smooth(4.0, 8.0, pz), 0.8)
+    plain = t.mix(dune, plain, t.mix(n2, lin(206, 142, 86), lin(222, 164, 106)))
+    # site pad: compacted marl, greyer and paler, with grader lines, tyre tracks and darker damp patches
+    padv = t.attr('pad')
+    padc = t.mix(n2, lin(190, 172, 146), lin(168, 150, 124))
+    padc = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 1.2, True), padc, lin(150, 132, 108))
+    grader = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('ADD', t.math('MULTIPLY', py, 1.1),
+                                                                        t.math('MULTIPLY', n2, 6.0)))), 6.0)
+    padc = t.mix(t.math('MULTIPLY', grader, 0.18), padc, lin(204, 188, 162))
+    trk = None
+    for k, (rot, sc) in enumerate(((0.0, 0.010), (90.0, 0.012), (33.0, 0.008), (-58.0, 0.009))):
+        tn = t.noise(t.mapping(p, (sc, 1.0, 1.0), (0, 0, math.radians(rot))), 0.32, 1, 0.5)
+        tm_ = t.math('MULTIPLY', t.smooth(0.60, 0.66, tn), t.smooth(0.72, 0.66, tn))
+        trk = tm_ if trk is None else t.math('MAXIMUM', trk, tm_)
+    padc = t.mix(t.math('MULTIPLY', trk, 0.55), padc, lin(132, 114, 94))
+    padc = t.mix(t.math('MULTIPLY', peb, 0.25), padc, pebc)
+    col = t.mix(t.smooth(0.3, 0.9, padv), plain, padc)
+    # haul road: ruts + damp patches from the water bowser
+    rd = t.attr('road')
+    rut = t.attr('rut')
+    roadc = t.mix(t.math('MULTIPLY', rut, 0.6), col, lin(120, 100, 80))
+    wet = t.math('MULTIPLY', t.smooth(0.48, 0.6, t.noise(t.mapping(p, (0.2, 1.0, 1.0)), 0.03, 3, 0.6)), rd)
+    roadc = t.mix(t.math('MULTIPLY', wet, 0.75), roadc, lin(92, 74, 58))
+    col = t.mix(rd, col, roadc)
+    # spoil / fresh fill: slightly redder and looser
+    sp = t.attr('spoil')
+    col = t.mix(t.math('MULTIPLY', sp, 0.8), col, t.mix(n3, lin(196, 140, 96), lin(170, 120, 82)))
+    h = t.math('ADD', t.math('MULTIPLY', t.noise(p, 0.4, 3, 0.6), 0.6), t.math('MULTIPLY', peb, 0.5))
+    h = t.math('SUBTRACT', h, t.math('MULTIPLY', trk, t.math('MULTIPLY', padv, 0.6)))
+    h = t.math('SUBTRACT', h, t.math('MULTIPLY', rut, 0.5))
+    nrm = t.bump(h, 0.35, 0.08)
+    rough = t.math('SUBTRACT', t.math('ADD', 0.9, t.math('MULTIPLY', n3, 0.08)), t.math('MULTIPLY', wet, 0.35))
+    b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
+    b.inputs['Sheen Weight'].default_value = 0.1
+    b.inputs['Sheen Tint'].default_value = lin(255, 220, 186)
+    return t.done(b)
+
+
+def mat_rock():
+    t = NT('escarpment')
     p = t.pos()
     _, _, pz = t.xyz(p)
     geo = t.n('ShaderNodeNewGeometry')
     _, _, nz = t.xyz(geo.outputs['Normal'])
     slope = t.math('SUBTRACT', 1.0, nz)
-    n1 = t.noise(p, 0.0035, 3, 0.6)
-    n2 = t.noise(p, 0.025, 3, 0.55)
-    n3 = t.noise(p, 0.3, 2, 0.5)
-    # red Najdi sand: deep orange-red, paler on crests, darker iron streaks
-    sand = t.mix(n1, lin(176, 88, 50), lin(214, 132, 80))
-    sand = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.40), 1.2, True), sand, lin(164, 80, 46))
-    sand = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.5), 0.8, True), sand, lin(214, 138, 88))
-    # gravel plain (desert pavement) on the flats between dunes
-    gp = t.math('MULTIPLY', t.smooth(0.45, 0.62, t.noise(p, 0.0006, 2, 0.5)), t.smooth(0.06, 0.0, slope))
-    grav = t.mix(n3, lin(150, 104, 74), lin(122, 84, 62))
-    sand = t.mix(t.math('MULTIPLY', gp, 0.75), sand, grav)
-    # limestone escarpment: strata bands in Z, wind-scoured, varnished cap
-    mp = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mp.inputs['Vector'])
-    mp.inputs['Scale'].default_value = (0.08, 0.08, 1.0)
-    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.05, Distortion=4.0,
-               **{'Detail': 1.0, 'Detail Scale': 1.2})
-    t.l(mp.outputs[0], wave.inputs['Vector'])
-    strata = wave.outputs['Fac']
-    rock = t.mix(t.math('MULTIPLY', strata, 0.3), lin(198, 168, 128), lin(150, 116, 86))
-    rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.45), 1.0, True), rock, lin(214, 190, 150))
-    rock = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.55), 1.0, True), rock, lin(120, 88, 66))
-    # desert-varnish streaks running down the cliff faces, and large-scale tonal patches
-    mv = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mv.inputs['Vector'])
-    mv.inputs['Scale'].default_value = (1.0, 1.0, 0.07)
-    vs_ = t.noise(mv.outputs[0], 0.12, 2, 0.5)
-    rock = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.72, vs_), 0.7), rock, lin(118, 86, 64))
-    rock = t.mix(t.math('MULTIPLY', t.smooth(0.4, 0.7, n1), 0.5), rock, lin(176, 128, 92))
-    rmask = t.math('MULTIPLY', t.smooth(0.12, 0.40, slope), t.smooth(22.0, 45.0, pz))
-    cap = t.math('MULTIPLY', t.smooth(185.0, 205.0, pz), t.smooth(0.12, 0.03, slope))
-    col = t.mix(rmask, sand, rock)
-    col = t.mix(t.math('MULTIPLY', cap, 0.8), col, t.mix(n3, lin(128, 96, 74), lin(104, 76, 58)))
-    # graded construction pad / roads: compacted pale soil with tyre tracks (attribute 'pad')
-    pad = t.n('ShaderNodeAttribute', _attribute_type='GEOMETRY', _attribute_name='pad').outputs['Fac']
-    padc = t.mix(n2, lin(196, 150, 110), lin(176, 128, 92))
-    padc = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 1.2, True), padc, lin(160, 112, 80))
-    trk = 0
-    for rot in (0.0, 90.0):
-        mpt = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mpt.inputs['Vector'])
-        mpt.inputs['Rotation'].default_value = (0, 0, math.radians(rot))
-        mpt.inputs['Scale'].default_value = (0.012, 1.0, 1.0)
-        tn = t.noise(mpt.outputs[0], 0.35, 1, 0.5)
-        tm_ = t.smooth(0.62, 0.78, tn)
-        trk = tm_ if trk == 0 else t.math('MAXIMUM', trk, tm_)
-    padc = t.mix(t.math('MULTIPLY', trk, 0.45), padc, lin(150, 104, 74))
-    col = t.mix(t.smooth(0.55, 0.95, pad), col, padc)
-    # bump: wind ripples on sand (faded with distance), strata ledges on rock, tracks on pad
-    mr = t.n('ShaderNodeMapping', _vector_type='POINT'); t.l(p, mr.inputs['Vector'])
-    mr.inputs['Rotation'].default_value = (0, 0, math.radians(18))
-    # (wind ripples dropped: invisible beyond ~400 m and the bump node evaluates its input three times)
-    h = t.math('MULTIPLY', t.noise(mr.outputs[0], 0.02, 2, 0.65), 1.2)
-    nrm = t.bump(h, 0.25, 1.0)
-    rough = t.math('ADD', 0.86, t.math('MULTIPLY', n3, 0.1))
-    b = t.bsdf(col, rough, spec=0.35, Normal=nrm)
-    b.inputs['Sheen Weight'].default_value = 0.12
-    b.inputs['Sheen Tint'].default_value = lin(255, 214, 176)
-    return t.done(b)
+    n1 = t.noise(p, 0.004, 3, 0.6); n2 = t.noise(p, 0.03, 3, 0.55)
+    wave = t.n('ShaderNodeTexWave', _wave_type='BANDS', _bands_direction='Z', Scale=0.06, Distortion=3.0,
+               **{'Detail': 1.0, 'Detail Scale': 1.0})
+    t.l(t.mapping(p, (0.06, 0.06, 1.0)), wave.inputs['Vector'])
+    rock = t.mix(t.math('MULTIPLY', wave.outputs['Fac'], 0.35), lin(204, 186, 152), lin(156, 128, 98))
+    rock = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.72, t.noise(t.mapping(p, (1, 1, 0.08)), 0.1, 2, 0.5)), 0.7),
+                 rock, lin(104, 80, 62))                                     # varnish streaks
+    talus = t.mix(n2, lin(170, 136, 102), lin(140, 110, 84))
+    plain = t.mix(n1, lin(160, 126, 92), lin(190, 150, 104))
+    col = t.mix(t.smooth(0.25, 0.55, slope), plain, talus)
+    col = t.mix(t.math('MULTIPLY', t.smooth(0.55, 0.8, slope), t.smooth(40.0, 90.0, pz)), col, rock)
+    col = t.mix(t.math('MULTIPLY', t.smooth(130.0, 160.0, pz), t.smooth(0.3, 0.1, slope)), col,
+                t.mix(n2, lin(150, 120, 92), lin(122, 96, 76)))
+    return t.done(t.bsdf(col, 0.92, spec=0.3))
 
 
-def mat_simple(name, col, rough=0.6, metal=0.0, noise_amt=0.12, nscale=0.4, bump=0.0, spec=0.5, darker=None,
-               dust=0.0):
+def mat_simple(name, col, rough=0.6, metal=0.0, noise_amt=0.12, nscale=0.4, bump=0.0, spec=0.5, dust=0.0):
     t = NT(name)
     p = t.pos()
     nz = t.noise(p, nscale, 4, 0.6)
-    c = t.mix(t.math('MULTIPLY', nz, noise_amt * 4, True), col, darker or tuple(x * 0.78 for x in col[:3]) + (1,))
+    c = t.mix(t.math('MULTIPLY', nz, noise_amt * 4, True), col, tuple(x * 0.78 for x in col[:3]) + (1,))
     if dust:
         c = dust_over(t, c, dust)
     r = t.math('ADD', rough - 0.08, t.math('MULTIPLY', nz, 0.16))
@@ -548,63 +616,44 @@ def mat_simple(name, col, rough=0.6, metal=0.0, noise_amt=0.12, nscale=0.4, bump
     return t.done(t.bsdf(c, r, metal, spec, **kw))
 
 
-def mat_steel_frame():
-    """Structural steel in grey shop primer: mill-scale mottling, rust bloom at joints, dust on top flanges."""
+def mat_steel():
+    """Structural steel in grey shop primer: mill-scale mottling, rust bloom, dust on top flanges."""
     t = NT('steel_primer')
     p = t.pos()
     nz = t.noise(p, 0.6, 5, 0.6)
     nf = t.noise(p, 6.0, 3, 0.5)
-    c = t.mix(nz, lin(118, 120, 122), lin(92, 94, 98))
-    c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', t.noise(p, 0.25, 4, 0.7), 0.62), 2.0, True), c, lin(120, 84, 62))
-    c = dust_over(t, c, 0.6)
-    r = t.math('ADD', 0.42, t.math('MULTIPLY', nf, 0.2))
-    b = t.bsdf(c, r, 0.35, 0.5, Normal=t.bump(nf, 0.08, 0.02))
-    return t.done(b)
-
-
-def mat_cladding():
-    """Insulated metal panel: fine trapezoidal ribs, per-panel tone, run-off streaks, dust at the base."""
-    t = NT('cladding')
-    p = t.pos()
-    px, py, pz = t.xyz(p)
-    hor = t.math('ADD', px, py)
-    rib = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('MULTIPLY', hor, TAU / 0.333))), 8.0)
-    cell = t.n('ShaderNodeCombineXYZ')
-    t.l(t.math('FLOOR', t.math('DIVIDE', hor, 1.0)), cell.inputs[0])
-    t.l(t.math('FLOOR', t.math('DIVIDE', pz, 2.5)), cell.inputs[1])
-    wn = t.n('ShaderNodeTexWhiteNoise', _noise_dimensions='3D'); t.l(cell.outputs[0], wn.inputs['Vector'])
-    base = t.mix(t.math('MULTIPLY', wn.outputs['Value'], 0.5), lin(214, 214, 210), lin(190, 192, 192))
-    mp = t.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 0.05); t.l(p, mp.inputs['Vector'])
-    st = t.noise(mp.outputs[0], 1.2, 4, 0.6)
-    base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st, 0.52), 0.8, True), base, lin(160, 150, 138))
-    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', pz, 3.0), True)
-    base = t.mix(t.math('MULTIPLY', dust, 0.8), base, lin(196, 150, 110))
-    nrm = t.bump(rib, 0.5, 0.03)
-    return t.done(t.bsdf(base, 0.4, 0.15, 0.5, Normal=nrm))
-
-
-def mat_deck():
-    t = NT('roof_deck')
-    p = t.pos()
-    px, py, pz = t.xyz(p)
-    rib = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('MULTIPLY', px, TAU / 0.3))), 6.0)
-    n1 = t.noise(p, 0.08, 4, 0.6)
-    c = t.mix(n1, lin(176, 178, 178), lin(150, 152, 150))
+    c = t.mix(nz, lin(112, 114, 118), lin(84, 86, 90))
+    c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', t.noise(p, 0.25, 4, 0.7), 0.6), 2.0, True), c, lin(118, 80, 58))
     c = dust_over(t, c, 0.5)
-    return t.done(t.bsdf(c, 0.38, 0.8, 0.5, Normal=t.bump(rib, 0.4, 0.03)))
+    r = t.math('ADD', 0.42, t.math('MULTIPLY', nf, 0.2))
+    return t.done(t.bsdf(c, r, 0.3, 0.5))
 
 
-def mat_concrete():
-    t = NT('concrete')
+def mat_concrete(name='concrete', fresh=True):
+    t = NT(name)
     p = t.pos()
-    n1 = t.noise(p, 0.08, 4, 0.6); n2 = t.noise(p, 1.5, 3, 0.6)
-    c = t.mix(n1, lin(184, 178, 166), lin(156, 148, 136))
-    c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.55), 1.4, True), c, lin(132, 122, 110))
-    c = dust_over(t, c, 0.4)
-    return t.done(t.bsdf(c, 0.82, 0.0, 0.4, Normal=t.bump(n2, 0.1, 0.05)))
+    n1 = t.noise(p, 0.05, 4, 0.6); n2 = t.noise(p, 1.5, 3, 0.6)
+    c = t.mix(n1, lin(176, 172, 164), lin(146, 142, 134))
+    c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.55), 1.4, True), c, lin(126, 120, 112))
+    if fresh:
+        # pour bays: curing patches still darker, saw-cut joints every 6 m
+        px, py, _ = t.xyz(p)
+        bay = t.n('ShaderNodeTexWhiteNoise', _noise_dimensions='2D')
+        cc = t.n('ShaderNodeCombineXYZ')
+        t.l(t.math('FLOOR', t.math('DIVIDE', px, 24.0)), cc.inputs[0])
+        t.l(t.math('FLOOR', t.math('DIVIDE', py, 28.0)), cc.inputs[1])
+        t.l(cc.outputs[0], bay.inputs['Vector'])
+        c = t.mix(t.math('MULTIPLY', bay.outputs['Value'], 0.5), c, lin(118, 116, 112))
+        wetp = t.smooth(0.55, 0.65, t.noise(p, 0.08, 3, 0.6))
+        c = t.mix(t.math('MULTIPLY', wetp, 0.45), c, lin(92, 92, 92))
+        j = t.math('MAXIMUM', t.smooth(0.06, 0.0, t.math('ABSOLUTE', t.math('SUBTRACT', t.math('FRACT', t.math('DIVIDE', px, 6.0)), 0.5))),
+                   t.smooth(0.06, 0.0, t.math('ABSOLUTE', t.math('SUBTRACT', t.math('FRACT', t.math('DIVIDE', py, 7.0)), 0.5))))
+        c = t.mix(t.math('MULTIPLY', j, 0.0), c, lin(80, 78, 76))
+    c = dust_over(t, c, 0.35)
+    return t.done(t.bsdf(c, 0.82, 0.0, 0.4, Normal=t.bump(n2, 0.08, 0.05)))
 
 
-def mat_paint(name, col, dust=0.45, rough=0.35):
+def mat_paint(name, col, dust=0.45, rough=0.35, coat=0.3):
     t = NT(name)
     p = t.pos()
     nz = t.noise(p, 2.0, 3, 0.5)
@@ -612,7 +661,7 @@ def mat_paint(name, col, dust=0.45, rough=0.35):
     if dust:
         c = dust_over(t, c, dust)
     b = t.bsdf(c, rough, 0.0, 0.5)
-    b.inputs['Coat Weight'].default_value = 0.3
+    b.inputs['Coat Weight'].default_value = coat
     b.inputs['Coat Roughness'].default_value = 0.2
     return t.done(b)
 
@@ -622,141 +671,162 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     b = t.bsdf(base, 0.3)
     b.inputs['Emission Color'].default_value = col
     b.inputs['Emission Strength'].default_value = strength
-    m = t.done(b)
+    m = t.done(b, fog=False)
     m.cycles.emission_sampling = 'AUTO'
     return m
 
 
-def mat_glass_dark():
-    t = NT('glass_dark')
-    return t.done(t.bsdf((0.012, 0.014, 0.018, 1), 0.06, 0.0, 0.8))
+def mat_rebar():
+    t = NT('rebar')
+    p = t.pos()
+    n = t.noise(p, 3.0, 3, 0.6)
+    c = t.mix(n, lin(104, 58, 38), lin(70, 44, 32))
+    return t.done(t.bsdf(c, 0.75, 0.4, 0.4))
 
 
-def mat_cabin_window(name, col, strength):
-    """Site-office glazing: reflective dark glass, a few panes lit from inside by screens/LED panels."""
-    t = NT(name)
+def mat_deck():
+    t = NT('deck')
     p = t.pos()
     px, py, pz = t.xyz(p)
+    rib = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('MULTIPLY', py, TAU / 0.3))), 6.0)
+    n1 = t.noise(p, 0.08, 4, 0.6)
+    c = t.mix(n1, lin(176, 178, 180), lin(146, 148, 150))
+    c = dust_over(t, c, 0.5)
+    return t.done(t.bsdf(c, 0.36, 0.85, 0.5, Normal=t.bump(rib, 0.4, 0.03)))
+
+
+def mat_cladding():
+    t = NT('cladding')
+    p = t.pos()
+    px, py, pz = t.xyz(p)
+    rib = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('MULTIPLY', px, TAU / 0.333))), 8.0)
     cell = t.n('ShaderNodeCombineXYZ')
-    t.l(t.math('FLOOR', t.math('DIVIDE', t.math('ADD', px, py), 1.6)), cell.inputs[0])
-    t.l(t.math('FLOOR', t.math('DIVIDE', pz, 2.9)), cell.inputs[1])
+    t.l(t.math('FLOOR', t.math('DIVIDE', px, 1.0)), cell.inputs[0])
     wn = t.n('ShaderNodeTexWhiteNoise', _noise_dimensions='3D'); t.l(cell.outputs[0], wn.inputs['Vector'])
-    on = t.math('GREATER_THAN', wn.outputs['Value'], 0.45)
-    b = t.bsdf((0.03, 0.035, 0.045, 1), 0.1, 0.0, 0.8)
-    b.inputs['Emission Color'].default_value = col
-    t.l(t.math('MULTIPLY', on, strength), b.inputs['Emission Strength'])
-    return t.done(b)
+    base = t.mix(t.math('MULTIPLY', wn.outputs['Value'], 0.5), lin(212, 210, 204), lin(188, 188, 184))
+    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', pz, 3.0), True)
+    base = t.mix(t.math('MULTIPLY', dust, 0.7), base, lin(190, 160, 124))
+    return t.done(t.bsdf(base, 0.4, 0.15, 0.5, Normal=t.bump(rib, 0.5, 0.03)))
 
 
-def mat_adobe(name, col):
-    """Najdi mud plaster: hand-trowelled, straw-flecked, rain-streaked, darker at the base."""
-    t = NT(name)
+def mat_formwork():
+    """Yellow steel-framed formwork panels with grey-brown film-faced plywood, worn and concrete-splashed."""
+    t = NT('formwork')
     p = t.pos()
-    _, _, pz = t.xyz(p)
-    obj = t.n('ShaderNodeObjectInfo')
-    n1 = t.noise(p, 0.35, 5, 0.65); n2 = t.noise(p, 4.0, 3, 0.6)
-    c = t.mix(n1, col, tuple(x * 0.80 for x in col[:3]) + (1,))
-    tint = t.mix(obj.outputs['Random'], (1.06, 1.0, 0.95, 1), (0.92, 0.9, 0.9, 1))
-    c = t.mix(1.0, c, tint, 'MULTIPLY')
-    mp = t.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 0.1); t.l(p, mp.inputs['Vector'])
-    st = t.noise(mp.outputs[0], 1.5, 3, 0.6)
-    c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st, 0.55), 1.0, True), c, tuple(x * 0.7 for x in col[:3]) + (1,))
-    return t.done(t.bsdf(c, 0.92, 0.0, 0.3, Normal=t.bump(t.math('ADD', n1, t.math('MULTIPLY', n2, 0.3)), 0.25, 0.05)))
-
-
-def mat_palm_frond():
-    t = NT('palm_frond')
-    p = t.pos()
-    n = t.noise(p, 0.6, 3, 0.5)
-    c = t.mix(n, lin(86, 98, 54), lin(120, 116, 70))
-    b = t.bsdf(c, 0.7, 0.0, 0.4)
-    b.inputs['Subsurface Weight'].default_value = 0.0
-    tr = t.n('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = lin(110, 120, 50)
-    ms = t.n('ShaderNodeMixShader'); ms.inputs[0].default_value = 0.25
-    t.l(b.outputs[0], ms.inputs[1]); t.l(tr.outputs[0], ms.inputs[2])
-    return t.done(ms)
+    n = t.noise(p, 1.2, 4, 0.6)
+    c = t.mix(n, lin(222, 170, 30), lin(190, 140, 28))
+    splash = t.smooth(0.58, 0.7, t.noise(p, 2.5, 3, 0.6))
+    c = t.mix(t.math('MULTIPLY', splash, 0.7), c, lin(150, 146, 138))
+    return t.done(t.bsdf(c, 0.55, 0.0, 0.5))
 
 
 def mat_dust_plume():
-    """Dust raised by a truck, as a soft translucent shell (a volume per truck cost ~4 s of octree build each).
-    Opacity: plume shape along the truck's local axis x facing ratio (thick in the middle, soft at the
-    silhouette) x world-anchored lumps, so the dust hangs where it was raised while the truck drives on."""
+    """Dust raised by a truck, as a soft translucent shell. Opacity: plume shape along the truck's local axis x
+    facing ratio x world-anchored lumps, so the dust hangs where it was raised while the truck drives on."""
     t = NT('dust_plume')
     tc = t.n('ShaderNodeTexCoord')
     lx, ly, lz = t.xyz(tc.outputs['Object'])
     u = t.math('SUBTRACT', 0.0, lx)
     ub = t.math('MAXIMUM', t.math('SUBTRACT', u, 3.0), 0.0)
-    fu = t.math('MULTIPLY', t.math('EXPONENT', t.math('DIVIDE', ub, -22.0)), t.smooth(3.0, 9.0, u))
+    fu = t.math('MULTIPLY', t.math('EXPONENT', t.math('DIVIDE', ub, -26.0)), t.smooth(3.0, 9.0, u))
     geo = t.n('ShaderNodeNewGeometry')
     dp = t.n('ShaderNodeVectorMath', _operation='DOT_PRODUCT')
     t.l(geo.outputs['Incoming'], dp.inputs[0]); t.l(geo.outputs['Normal'], dp.inputs[1])
-    fac = t.math('POWER', t.math('ABSOLUTE', dp.outputs['Value']), 1.2)
+    fac = t.math('POWER', t.math('ABSOLUTE', dp.outputs['Value']), 1.3)
     wp = t.pos()
-    n1 = t.noise(wp, 0.08, 5, 0.6)
-    n2 = t.noise(wp, 0.4, 3, 0.55)
+    n1 = t.noise(wp, 0.09, 5, 0.6)
+    n2 = t.noise(wp, 0.45, 3, 0.55)
     det = t.math('MULTIPLY', t.smooth(0.28, 0.72, n1), t.math('ADD', 0.55, t.math('MULTIPLY', n2, 0.7)))
-    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 1.7), 0.92)
-    col = t.mix(n2, lin(214, 168, 128), lin(230, 196, 160))
+    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 1.5), 0.85)
+    col = t.mix(n2, lin(204, 170, 132), lin(226, 198, 164))
     dif = t.n('ShaderNodeBsdfDiffuse'); t.l(col, dif.inputs['Color'])
     trl = t.n('ShaderNodeBsdfTranslucent'); t.l(col, trl.inputs['Color'])
-    m1 = t.n('ShaderNodeMixShader'); m1.inputs[0].default_value = 0.45
+    m1 = t.n('ShaderNodeMixShader'); m1.inputs[0].default_value = 0.55
     t.l(dif.outputs[0], m1.inputs[1]); t.l(trl.outputs[0], m1.inputs[2])
     tr = t.n('ShaderNodeBsdfTransparent')
     m2 = t.n('ShaderNodeMixShader')
     t.l(alpha, m2.inputs[0]); t.l(tr.outputs[0], m2.inputs[1]); t.l(m1.outputs[0], m2.inputs[2])
-    # no fog blend here: an emissive fog term would make the whole (mostly transparent) shell visible
+    return t.done(m2, fog=False)
+
+
+def mat_dust_bank():
+    """Large low drifting dust banks over the site (same trick, object-space ellipsoid falloff)."""
+    t = NT('dust_bank')
+    tc = t.n('ShaderNodeTexCoord')
+    lo = tc.outputs['Object']
+    ln = t.n('ShaderNodeVectorMath', _operation='LENGTH'); t.l(lo, ln.inputs[0])
+    core = t.smooth(1.0, 0.2, ln.outputs['Value'])
+    _, _, lz = t.xyz(lo)
+    low = t.smooth(0.9, -0.3, lz)
+    geo = t.n('ShaderNodeNewGeometry')
+    dp = t.n('ShaderNodeVectorMath', _operation='DOT_PRODUCT')
+    t.l(geo.outputs['Incoming'], dp.inputs[0]); t.l(geo.outputs['Normal'], dp.inputs[1])
+    fac = t.math('POWER', t.math('ABSOLUTE', dp.outputs['Value']), 1.5)
+    wp = t.pos()
+    n1 = t.noise(wp, 0.025, 4, 0.6)
+    det = t.smooth(0.3, 0.75, n1)
+    a = t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', core, low), t.math('MULTIPLY', fac, det)), 0.5)
+    col = lin(214, 184, 150)
+    dif = t.n('ShaderNodeBsdfTranslucent'); dif.inputs['Color'].default_value = col
+    dif2 = t.n('ShaderNodeBsdfDiffuse'); dif2.inputs['Color'].default_value = col
+    m1 = t.n('ShaderNodeMixShader'); m1.inputs[0].default_value = 0.6
+    t.l(dif2.outputs[0], m1.inputs[1]); t.l(dif.outputs[0], m1.inputs[2])
+    tr = t.n('ShaderNodeBsdfTransparent')
+    m2 = t.n('ShaderNodeMixShader')
+    t.l(a, m2.inputs[0]); t.l(tr.outputs[0], m2.inputs[1]); t.l(m1.outputs[0], m2.inputs[2])
     return t.done(m2, fog=False)
 
 
 def materials():
     M = {}
-    M['terrain'] = mat_terrain()
-    M['steel'] = mat_steel_frame()
-    M['clad'] = mat_cladding()
-    M['deck'] = mat_deck()
+    M['ground'] = mat_ground()
+    M['rock'] = mat_rock()
+    M['steel'] = mat_steel()
     M['concrete'] = mat_concrete()
+    M['blinding'] = mat_concrete('blinding', fresh=False)
+    M['rebar'] = mat_rebar()
+    M['deck'] = mat_deck()
+    M['clad'] = mat_cladding()
+    M['form'] = mat_formwork()
+    M['ply'] = mat_simple('plywood', lin(120, 84, 58), 0.6, nscale=0.8, dust=0.3)
     M['galv'] = mat_simple('galv', lin(150, 152, 154), 0.35, 1.0, noise_amt=0.15, nscale=1.5, dust=0.35)
     M['dark'] = mat_simple('dark', lin(28, 29, 31), 0.6, noise_amt=0.05)
     M['crane'] = mat_paint('crane_white', lin(226, 224, 216), dust=0.35, rough=0.4)
-    M['crane_grey'] = mat_paint('crane_grey', lin(96, 98, 102), dust=0.3)
-    M['chiller'] = mat_paint('chiller', lin(206, 208, 206), dust=0.4, rough=0.45)
-    M['coil'] = mat_simple('coil', lin(56, 60, 64), 0.5, 0.6, noise_amt=0.08, nscale=3.0)
+    M['crane_grey'] = mat_paint('crane_grey', lin(92, 94, 98), dust=0.3)
+    M['crane_yel'] = mat_paint('crane_yellow', lin(226, 176, 40), dust=0.35, rough=0.4)
     M['timber'] = mat_simple('timber', lin(140, 104, 70), 0.85, nscale=0.8)
     M['truck_cab'] = mat_paint('truck_cab', lin(222, 222, 218), dust=0.6)
     M['tipper'] = mat_simple('tipper', lin(122, 112, 100), 0.6, 0.5, noise_amt=0.2, nscale=0.7, dust=0.6)
-    M['load'] = mat_simple('load', lin(196, 120, 76), 0.95, noise_amt=0.15, nscale=1.0, bump=0.4)
+    M['load'] = mat_simple('load', lin(190, 140, 96), 0.95, noise_amt=0.15, nscale=1.0, bump=0.4)
     M['tyre'] = mat_simple('tyre', lin(30, 28, 26), 0.85, noise_amt=0.02, dust=0.5)
-    M['glass'] = mat_glass_dark()
+    t = NT('glass_dark'); M['glass'] = t.done(t.bsdf((0.012, 0.014, 0.018, 1), 0.08, 0.0, 0.8))
     M['cabin'] = mat_paint('cabin', lin(214, 210, 198), dust=0.5, rough=0.5)
-    M['win_cyan'] = mat_cabin_window('win_cyan', CYAN, 2.2)
-    M['win_azure'] = mat_cabin_window('win_azure', AZURE, 2.4)
-    M['beacon'] = mat_emit('beacon', AMBER, 6.0)
-    M['silo'] = mat_paint('silo', lin(196, 198, 196), dust=0.5)
-    t = NT('fence_mesh')
-    fb = t.bsdf((0.42, 0.43, 0.44, 1), 0.4, 1.0)
-    ftr = t.n('ShaderNodeBsdfTransparent')
-    fms = t.n('ShaderNodeMixShader'); fms.inputs[0].default_value = 0.75
-    t.l(fb.outputs[0], fms.inputs[1]); t.l(ftr.outputs[0], fms.inputs[2])
-    M['fence'] = t.done(fms, fog=False)
-    M['louvre'] = mat_simple('louvre', lin(74, 76, 80), 0.45, 0.6, noise_amt=0.1, nscale=2.0, dust=0.3)
-    M['adobe1'] = mat_adobe('adobe1', lin(178, 128, 88))
-    M['adobe2'] = mat_adobe('adobe2', lin(196, 152, 108))
-    M['palm_trunk'] = mat_simple('palm_trunk', lin(104, 86, 66), 0.9, nscale=3.0, bump=0.5)
-    M['frond'] = mat_palm_frond()
-    M['dust'] = mat_dust_plume()
-    M['pickup'] = mat_paint('pickup', lin(232, 232, 230), dust=0.4, rough=0.25)
-    M['wood_door'] = mat_simple('wood_door', lin(92, 62, 40), 0.8)
+    M['beacon'] = mat_emit('beacon', AMBER, 8.0)
+    M['lamp'] = mat_emit('lamp', WARMW, 14.0, base=(0.6, 0.6, 0.6, 1))
+    M['screen'] = mat_emit('screen', CYAN, 2.5)
     M['ct_rust'] = mat_paint('ct_rust', lin(120, 66, 46), dust=0.5, rough=0.6)
     M['ct_blue'] = mat_paint('ct_blue', lin(58, 76, 98), dust=0.5, rough=0.6)
     M['ct_white'] = mat_paint('ct_white', lin(210, 208, 200), dust=0.5, rough=0.6)
     M['ct_sand'] = mat_paint('ct_sand', lin(176, 150, 112), dust=0.5, rough=0.6)
+    M['barrier_o'] = mat_paint('barrier_orange', lin(214, 96, 30), dust=0.5, rough=0.5)
+    M['barrier_w'] = mat_paint('barrier_white', lin(220, 218, 210), dust=0.5, rough=0.5)
+    M['shrub'] = mat_simple('shrub', lin(86, 78, 54), 0.9, noise_amt=0.2, nscale=1.0)
+    # people: hi-vis orange vests, navy or khaki coveralls, white hard hats, dark skin tone (never a face: too small)
+    M['vest'] = mat_paint('vest', lin(244, 104, 26), dust=0.2, rough=0.6, coat=0.0)
+    M['vest_y'] = mat_paint('vest_yellow', lin(232, 210, 60), dust=0.2, rough=0.6, coat=0.0)
+    M['cover'] = mat_simple('coverall', lin(40, 52, 76), 0.85, noise_amt=0.1, nscale=4.0, dust=0.3)
+    M['cover_k'] = mat_simple('coverall_khaki', lin(140, 120, 90), 0.85, noise_amt=0.1, nscale=4.0)
+    M['skin'] = mat_simple('skin', lin(96, 64, 46), 0.6, noise_amt=0.02)
+    M['hat'] = mat_paint('hardhat', lin(236, 236, 230), dust=0.1, rough=0.3)
+    M['dust'] = mat_dust_plume()
+    M['dustbank'] = mat_dust_bank()
     return M
 
 
 # ----------------------------------------------------------------------------------------------------------------
 # terrain
 # ----------------------------------------------------------------------------------------------------------------
-def axis(core, ds1, mid, ds2, lo, hi, grow=1.075):
+def axis(core, ds1, mid, ds2, lo, hi, grow=1.07):
     a, b = core; c, d = mid
     pts = list(np.arange(a, b, ds1))
     right = list(np.arange(b, d, ds2)); left = list(np.arange(a - ds2, c, -ds2))[::-1]
@@ -771,177 +841,335 @@ def axis(core, ds1, mid, ds2, lo, hi, grow=1.075):
     return np.array(out_l[::-1] + left + pts + right + out_r)
 
 
-def build_terrain(M, preview):
-    k = 1.6 if preview else 1.0
-    xs = axis((-700, 900), 4.0 * k, (-3400, 3900), 9.0 * k, -32000, 32000)
-    ys = axis((-900, 800), 4.0 * k, (-1500, 3700), 7.0 * k, -32000, 32000)
+def grid_mesh(name, xs, ys, zf, mat, attrs_f=None):
     X, Y = np.meshgrid(xs, ys)
-    Z = terrain_h(X, Y)
+    Z = zf(X, Y)
     nx = len(xs); ny = len(ys)
     verts = np.stack([X, Y, Z], -1).reshape(-1, 3)
     i = np.arange(nx - 1); j = np.arange(ny - 1)
     a = (i[None, :] + j[:, None] * nx)
     quads = np.stack([a, a + 1, a + nx + 1, a + nx], -1).reshape(-1, 4)
-    pad = flat_mask(X, Y).ravel()
-    ob = mesh_object('terrain', verts, quads, [M['terrain']], smooth=True, attrs={'pad': pad})
-    print(f'terrain {nx}x{ny} = {nx * ny} verts', flush=True)
+    attrs = attrs_f(X, Y) if attrs_f else None
+    ob = mesh_object(name, verts, quads, [mat], smooth=True, attrs=attrs)
+    print(f'{name} {nx}x{ny} = {nx * ny} verts', flush=True)
     return ob
 
 
+def ground_attrs(X, Y):
+    pad = pad_mask(X, Y)
+    v = road_v(X, Y); av = np.abs(v)
+    road = smoothstep(7.8, 6.0, av) * smoothstep(-700.0, -660.0, X) * smoothstep(720.0, 680.0, X)
+    rut = road * np.clip(sum(np.exp(-((v - c) / 0.55) ** 2) for c in (-3.6, -1.7, 1.7, 3.6)), 0, 1)
+    spoil = np.zeros_like(X)
+    for (hx, hy, r, hh) in HEAPS:
+        m = (np.abs(X - hx) < r * 1.5) & (np.abs(Y - hy) < r * 1.3)
+        spoil[m] = np.maximum(spoil[m], smoothstep(r * 1.15, r * 0.7, np.hypot(X[m] - hx, (Y[m] - hy) * 1.25)))
+    spoil = np.maximum(spoil, np.exp(-((Y - (TRENCH[1] - 3.2)) / 1.8) ** 2) * (X > TRENCH[0] - 3) * (X < TRENCH[2] + 3))
+    return {'pad': pad.ravel(), 'road': road.ravel(), 'rut': rut.ravel(), 'spoil': spoil.ravel()}
+
+
+def build_terrain(M, preview):
+    k = 1.6 if preview else 1.0
+    xs = axis((-100.0, 150.0), 0.6 * k, (-300.0, 800.0), 2.0 * k, -3000.0, 3560.0, 1.05)
+    ys = axis((-110.0, 130.0), 0.6 * k, (-400.0, 600.0), 2.0 * k, -9000.0, 12000.0, 1.05)
+    grid_mesh('ground', xs, ys, terrain_h, M['ground'], ground_attrs)
+    ex = np.concatenate([np.arange(3500.0, 5400.0, 7.0 * k), axis((5400.0, 5401.0), 1, (5400.0, 5401.0), 30.0, 5399.0, 30000.0, 1.08)[2:]])
+    ey = np.arange(-2600.0, 5400.0, 7.0 * k)
+    grid_mesh('escarpment', ex, ey, esc_h, M['rock'])
+
+
 # ----------------------------------------------------------------------------------------------------------------
-# data hall under construction
+# data hall under construction: the work front comes toward the camera
 # ----------------------------------------------------------------------------------------------------------------
+def col_h(x):
+    """Erected column height at grid line x (0 = none)."""
+    if x < 12.0:
+        return 0.0
+    if x < 24.0:
+        return 8.0
+    return 16.0
+
+
 def build_hall(M):
     rng = np.random.default_rng(7)
-    S = MB()     # steel (0) / galv (1)
-    C = MB()     # cladding
-    D = MB()     # deck
-    K = MB()     # concrete
-    x0, y0, x1, y1 = BLD
-    XS = np.arange(x0, x1 + 0.1, 16.0)
-    YS = list(np.arange(y0, y1 + 0.1, 16.0))
-    Z0 = 0.45; L1 = 10.0; L2 = 20.0
-    # slab, pile caps for the unbuilt end, edge kerb
-    K.box(((x0 + x1 - 64) / 2, 0, Z0 / 2), (x1 - x0 + 4 - 64, y1 - y0 + 4, Z0))
-    K.box((x1 - 30, 0, 0.12), (64, y1 - y0 + 4, 0.24))
-    for x in XS:
-        for y in YS:
-            K.box((x, y, Z0 + 0.3), (1.4, 1.4, 0.6))
-
-    def col_h(x):
-        if x <= 96: return L2
-        if x <= 112: return L2 if rng.random() > 0.3 else L1
-        if x <= 128: return L1
-        return 0.0
-    tops = {}
-    for x in XS:
-        for y in YS:
+    st = MB()          # steel: 0 primer, 1 galv deck, 2 cladding
+    cn = MB()          # concrete: 0 slab, 1 blinding, 2 pile caps
+    rb = MB()          # rebar
+    fw = MB()          # 0 yellow formwork, 1 plywood, 2 timber
+    X0, X1 = GX[0], GX[-1]
+    # slab (poured) and blinding under the rebar mats
+    cn.box(((POUR_X + X1 + 6) / 2, 42.0, -0.15), (X1 + 6 - POUR_X, 86.0, 0.3), mi=0)
+    cn.box(((X0 - 8 + POUR_X) / 2, 42.0, -0.42), (POUR_X - X0 + 8, 86.0, 0.06), mi=1)
+    # pile caps with starter bars in the unpoured bays
+    for x in GX:
+        if x >= POUR_X:
+            continue
+        for y in GY:
+            cn.box((x, y, -0.25), (2.6, 2.6, 0.5), mi=2)
+            for sx in (-0.9, -0.3, 0.3, 0.9):
+                for sy in (-0.9, 0.9):
+                    rb.beam((x + sx, y + sy, 0.0), (x + sx, y + sy, 1.3), 0.04)
+                    rb.beam((x + sy, y + sx, 0.0), (x + sy, y + sx, 1.3), 0.04)
+    # rebar mats: two layers on chairs; the westmost bays only part-laid
+    zb, zt = -0.33, -0.12
+    xa, xb = POUR_X - 50.0, POUR_X - 0.5
+    for y in np.arange(-0.6, 84.6, 0.4):
+        rb.beam((xa if y < 50 else xa + 14, y, zb), (xb, y, zb), 0.035)
+        rb.beam((xa + 12 if y < 30 else xa + 26, y, zt), (xb, y, zt), 0.035)
+    for x in np.arange(xa, xb, 0.4):
+        rb.beam((x, -0.6, zb + 0.035), (x, 84.6 if x > xa + 14 else 50.0, zb + 0.035), 0.035)
+        if x > xa + 12:
+            rb.beam((x, -0.6 if x > xa + 26 else 30.0, zt + 0.035), (x, 84.6, zt + 0.035), 0.035)
+    # loose bars laid out on the blinding beyond the mats
+    for i in range(70):
+        x = xa - 2 - rng.random() * 12; y = rng.random() * 84
+        a = rng.normal(0, 0.05) + (0 if rng.random() < 0.6 else math.pi / 2)
+        L = 6 + rng.random() * 6
+        rb.beam((x, y, zb), (x + L * math.cos(a), y + L * math.sin(a), zb), 0.04)
+    # edge formwork: yellow panels along the slab edges of the unpoured bays and the stop end at the pour line
+    for x in np.arange(X0 - 6, POUR_X, 2.4):
+        fw.box((x + 1.2, -1.15, 0.0), (2.35, 0.12, 0.7), mi=0)
+        fw.box((x + 1.2, -1.45, -0.1), (0.08, 0.5, 0.5), mi=2)            # kicker braces
+    for y in np.arange(-1.0, 85.0, 2.4):
+        fw.box((POUR_X - 0.1, y + 1.2, 0.02), (0.06, 2.35, 0.45), mi=1)
+    # stacks of panels and plywood waiting
+    for (x, y) in ((-48.0, -5.0), (-30.0, -4.5), (-6.0, -6.0)):
+        for k in range(6):
+            fw.box((x, y, 0.08 + 0.13 * k), (2.7, 1.2, 0.12), rz=0.02 * k, mi=0 if k % 3 else 1)
+    # base plates + anchor bolts in the poured bays not yet erected
+    for x in GX:
+        if POUR_X <= x:
+            for y in GY:
+                st.box((x, y, 0.02), (0.75, 0.75, 0.04), mi=0)
+                if col_h(x) == 0.0:
+                    for sx in (-0.25, 0.25):
+                        for sy in (-0.25, 0.25):
+                            st.beam((x + sx, y + sy, 0.0), (x + sx, y + sy, 0.35), 0.04)
+    # columns, beams
+    hcol = {}
+    for x in GX:
+        for y in GY:
             h = col_h(x)
-            if h <= 0:
-                continue
-            S.ibeam((x, y, Z0 + 0.6), (x, y, Z0 + h), 0.6, 0.5, mi=0)
-            tops[(x, y)] = h
-    # first-floor beams (z=L1) and roof-level beams (z=L2)
-    for lev, xmax in ((L1, 128.0), (L2, 96.0)):
-        z = Z0 + lev
-        for xa, xb in zip(XS[:-1], XS[1:]):
-            if xb > xmax:
-                continue
-            for y in YS:
-                if tops.get((xa, y), 0) >= lev and tops.get((xb, y), 0) >= lev:
-                    S.ibeam((xa, y, z - 0.45), (xb, y, z - 0.45), 0.9, 0.35, mi=0)
-        for x in XS:
-            if x > xmax:
-                continue
-            for ya, yb in zip(YS[:-1], YS[1:]):
-                if tops.get((x, ya), 0) >= lev and tops.get((x, yb), 0) >= lev:
-                    S.ibeam((x, ya, z - 0.4), (x, yb, z - 0.4), 0.8, 0.3, mi=0)
-        # secondary floor beams every 2.5 m in finished bays
-        if lev == L1:
-            for xa in XS[:-1]:
-                if xa + 16 > 48:
-                    continue
-                for xs_ in np.arange(xa + 2.67, xa + 16, 2.67):
-                    S.beam((xs_, y0, z - 0.25), (xs_, y1, z - 0.25), 0.18, 0, 0.5)
-    # composite floor deck at L1 for x < -30 (concrete topping)
-    K.box(((x0 + -48) / 2, 0, Z0 + L1 + 0.1), (-48 - x0, y1 - y0, 0.2))
-    # roof trusses (Warren) across the width at each grid line x <= 30, depth 2.6 m
-    zt = Z0 + L2
-    for x in XS:
-        if x > 48:
+            if x == 12.0 and y == 56.0:
+                h = 0.0
+            if x == 0.0 and y == 28.0:
+                h = 8.0
+            hcol[(x, y)] = h
+            if h > 0:
+                st.ibeam((x, y, 0.0), (x, y, h), 0.5, 0.35, 0.03, 0.02)
+    for i in range(len(GX) - 1):
+        xa_, xb_ = GX[i], GX[i + 1]
+        for y in GY:
+            for z in (8.0, 16.0):
+                if hcol[(xa_, y)] >= z and hcol[(xb_, y)] >= z:
+                    st.ibeam((xa_ + 0.2, y, z - 0.35), (xb_ - 0.2, y, z - 0.35), 0.6, 0.25)
+    for x in GX:
+        for j in range(len(GY) - 1):
+            for z in (8.0, 16.0):
+                if hcol[(x, GY[j])] >= z and hcol[(x, GY[j + 1])] >= z and not (z == 16.0 and x >= 108.0):
+                    st.ibeam((x, GY[j] + 0.2, z - 0.4), (x, GY[j + 1] - 0.2, z - 0.4), 0.75, 0.28)
+    # secondary floor beams at level 1 (every 3.5 m) where the mezzanine deck goes
+    for i in range(len(GX) - 1):
+        xa_, xb_ = GX[i], GX[i + 1]
+        if xa_ < 60.0:
             continue
-        S.beam((x, y0, zt + 2.6), (x, y1, zt + 2.6), 0.3, 0, 0.3)
-        S.beam((x, y0, zt), (x, y1, zt), 0.3, 0, 0.3)
-        ys_ = np.linspace(y0, y1, 25)
-        for k_, (ya, yb) in enumerate(zip(ys_[:-1], ys_[1:])):
-            za, zb = (zt, zt + 2.6) if k_ % 2 == 0 else (zt + 2.6, zt)
-            S.beam((x, ya, za), (x, yb, zb), 0.14, 1)
-            S.beam((x, ya, zt), (x, ya, zt + 2.6), 0.12, 1)
-    # purlins between trusses x <= 0
-    for xa, xb in zip(XS[:-1], XS[1:]):
-        if xb > 0:
+        for y in np.arange(3.5, 84.0, 3.5):
+            if y % 28.0 == 0:
+                continue
+            st.ibeam((xa_ + 0.2, y, 7.75), (xb_ - 0.2, y, 7.75), 0.4, 0.18, 0.02, 0.015)
+    # bracing in some wall bays (flat bar X)
+    for xb0 in (36.0, 144.0, 252.0):
+        for y in (0.0, 84.0):
+            for z0, z1 in ((0.3, 7.6), (8.3, 15.6)):
+                st.beam((xb0, y, z0), (xb0 + 12, y, z1), 0.08, 0, 0.16)
+                st.beam((xb0 + 12, y, z0), (xb0, y, z1), 0.08, 0, 0.16)
+    # roof trusses (Y-spanning on every grid line from 108), purlins and deck further east
+    ztb, ztt = 16.0, 18.6
+    for x in GX:
+        if x < 108.0:
             continue
-        for y in np.arange(y0, y1 + 0.1, 2.0):
-            S.beam((xa, y, zt + 2.75), (xb, y, zt + 2.75), 0.12, 1, 0.25)
-    # roof deck sheets for x < -40 (some sheets still missing near the working edge)
-    for xa in np.arange(x0, -64.0, 16.0):
-        for y in np.arange(y0, y1, 2.0):
-            if xa > -100 and rng.random() < 0.35:
-                continue
-            D.box((xa + 8, y + 1, zt + 2.95), (15.96, 1.98, 0.06))
-    # cross bracing in end bays on the long walls and at the gable
-    for xa in (x0, 80.0):
-        for y in (y0, y1):
-            for zl, zh in ((Z0 + 0.6, Z0 + L1), (Z0 + L1, Z0 + L2)):
-                S.beam((xa, y, zl), (xa + 16, y, zh), 0.1, 1)
-                S.beam((xa, y, zh), (xa + 16, y, zl), 0.1, 1)
-    # wall girts on long walls where frame is complete but not yet clad
-    for y in (y0, y1):
-        for xa, xb in zip(XS[:-1], XS[1:]):
-            if xb > 96 or xa < -80:
-                continue
-            for z in np.arange(Z0 + 2.5, Z0 + L2, 2.5):
-                S.beam((xa, y - 0.25 * np.sign(y), z), (xb, y - 0.25 * np.sign(y), z), 0.12, 1, 0.2)
-    # cladding panels (1 m ribbed panels grouped in 5 m x 2.5 m sheets, with real joints)
-    def clad_wall(y, xa, xb, ztop_fn, out):
-        for x in np.arange(xa, xb, 5.0):
-            zt_ = ztop_fn(x)
-            for z in np.arange(Z0 + 0.6, zt_, 2.5):
-                C.box((x + 2.5, y + out * 0.35, z + 1.25), (4.98, 0.12, 2.48))
-    full = lambda x: Z0 + L2 + 0.2
-    clad_wall(y0, x0, -80.0, full, -1)
-    clad_wall(y1, x0, -80.0, full, 1)
-    clad_wall(y0, -80.0, -32.0, lambda x: Z0 + 0.6 + 2.5 * (3 if x < -56 else 2), -1)
-    clad_wall(y1, -80.0, -48.0, lambda x: Z0 + 0.6 + 2.5 * 4, 1)
-    for y in np.arange(y0, y1, 5.0):        # west gable
-        for z in np.arange(Z0 + 0.6, Z0 + L2 + 0.2, 2.5):
-            C.box((x0 - 0.35, y + 2.5, z + 1.25), (0.12, 4.98, 2.48))
-    # louvred equipment openings (dark) in the clad gable
-    S.box((x0 - 0.45, -8, Z0 + 5), (0.1, 14, 6), mi=2)
-    # stacked steel members on the ground at the east end, and a few loose bundles
-    for k_ in range(7):
-        bx = x1 + 18 + (k_ % 4) * 6.0; by = -12 + (k_ // 4) * 22.0
-        for lyr in range(3):
-            for m in range(6):
-                S.box((bx, by + m * 0.7, 0.35 + lyr * 0.65), (12.0, 0.5, 0.6), mi=0)
-            S.box((bx - 4, by + 1.8, 0.05 + lyr * 0.65), (0.25, 4.6, 0.2), mi=3)
-            S.box((bx + 4, by + 1.8, 0.05 + lyr * 0.65), (0.25, 4.6, 0.2), mi=3)
-    # facade articulation on the clad section: column pilasters, a louvre band, parapet, rooftop plant
-    for y, out in ((y0, -1), (y1, 1)):
-        for x in XS:
-            if x > -80:
-                continue
-            S.box((x, y + out * 0.55, Z0 + 10.6), (0.9, 0.5, 20.6), mi=4)
-        S.box(((x0 - 80) / 2, y + out * 0.47, Z0 + 15.5), (-80 - x0, 0.3, 2.2), mi=4)
-        S.box(((x0 - 80) / 2, y + out * 0.5, Z0 + 21.6), (-80 - x0, 0.5, 1.3), mi=4)
-    S.box((x0 - 0.5, 0, Z0 + 15.5), (0.3, y1 - y0, 2.2), mi=4)
-    for xa in np.arange(x0 + 8, -88.0, 16.0):
-        for yy in (-30.0, -10.0, 10.0, 30.0):
-            if rng.random() < 0.25:
-                continue
-            S.cyl((xa, yy, zt + 3.0), 1.1, 1.4, 12, mi=1)
-            S.cyl((xa, yy, zt + 4.4), 1.3, 0.25, 12, mi=4)
-        S.box((xa + 6, 0, zt + 4.0), (4.0, 9.0, 2.0), mi=1)
-    sm = S.build('hall_steel', [M['steel'], M['galv'], M['dark'], M['timber'], M['louvre']])
-    cm = C.build('hall_cladding', [M['clad']])
-    dm = D.build('hall_deck', [M['deck']])
-    km = K.build('hall_concrete', [M['concrete']])
-    for ob, w in ((sm, 0.03), (cm, 0.03), (km, 0.05)):
-        add_bevel(ob, w)
-    # scissor lifts / MEWPs along the south wall and two inside
-    mw = MB()
-    for (x, y) in ((-70, -54), (-43, -54.5), (-19, -53), (22, -53.5), (-99, -54)):
-        mw.box((x, y, 0.6), (2.4, 1.2, 1.0), mi=0)
-        for lv in range(5):
-            mw.beam((x - 1.1, y, 1.1 + lv * 1.6), (x + 1.1, y, 2.7 + lv * 1.6), 0.08, 1)
-            mw.beam((x + 1.1, y, 1.1 + lv * 1.6), (x - 1.1, y, 2.7 + lv * 1.6), 0.08, 1)
-        mw.box((x, y, 9.3), (2.6, 1.3, 0.12), mi=1)
-        mw.box((x, y, 9.8), (2.6, 1.3, 1.0), mi=1)
-    mw.build('mewps', [M['crane_grey'], M['galv']])
+        for j in range(len(GY) - 1):
+            y0, y1 = GY[j], GY[j + 1]
+            st.beam((x, y0, ztt), (x, y1, ztt), 0.22, 0, 0.26)
+            st.beam((x, y0, ztb), (x, y1, ztb), 0.22, 0, 0.22)
+            ys = np.linspace(y0, y1, 11)
+            for k_ in range(10):
+                st.beam((x, ys[k_], ztb), (x, ys[k_], ztt), 0.1)
+                if k_ < 5:
+                    st.beam((x, ys[k_], ztt), (x, ys[k_ + 1], ztb), 0.1)
+                else:
+                    st.beam((x, ys[k_], ztb), (x, ys[k_ + 1], ztt), 0.1)
+    for i in range(len(GX) - 1):
+        xa_, xb_ = GX[i], GX[i + 1]
+        if xa_ < 180.0:
+            continue
+        for y in np.arange(0.0, 84.01, 2.8):
+            st.beam((xa_, y, ztt + 0.18), (xb_, y, ztt + 0.18), 0.12, 0, 0.2)
+    # level-1 mezzanine deck from x=216, roof deck in strips from x=264 (laid as the work proceeds)
+    st.box(((216.0 + X1) / 2, 42.0, 8.05), (X1 - 216.0, 84.0, 0.12), mi=1)
+    for (xa_, xb_, ya_, yb_) in ((264.0, 300.0, 0.0, 42.0), (300.0, X1, 0.0, 84.0), (288.0, 300.0, 42.0, 70.0)):
+        st.box(((xa_ + xb_) / 2, (ya_ + yb_) / 2, ztt + 0.34), (xb_ - xa_, yb_ - ya_, 0.08), mi=1)
+    # south wall: girts from 288, cladding from 312 (part height near the front of that zone)
+    for i in range(len(GX) - 1):
+        xa_, xb_ = GX[i], GX[i + 1]
+        if xa_ < 288.0:
+            continue
+        for z in (2.5, 5.5, 8.5, 11.5, 14.5):
+            st.beam((xa_, -0.45, z), (xb_, -0.45, z), 0.12, 0, 0.2)
+        if xa_ >= 312.0:
+            top = 16.0 if xa_ >= 324.0 else 8.0
+            st.box(((xa_ + xb_) / 2, -0.62, top / 2), (12.0, 0.12, top), mi=2)
+    st.build('hall_steel', [M['steel'], M['deck'], M['clad']])
+    cn.build('hall_concrete', [M['concrete'], M['blinding'], M['blinding']])
+    rb.build('rebar', [M['rebar']])
+    fw.build('formwork', [M['form'], M['ply'], M['timber']])
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# tower cranes (slew on drivers: cyclic, one swing per 10 s)
+# people (tiny silhouettes, seen from 120-400 m)
+# ----------------------------------------------------------------------------------------------------------------
+PEOPLE_MATS = None
+
+
+def person_mesh(pose, vest='vest', cover='cover'):
+    """A worker built from beams; local +X = facing. Material slots: 0 coverall, 1 vest, 2 skin, 3 hat."""
+    mb = MB()
+    if pose == 'stand':
+        hip = (0, 0, 0.92); sh = (0, 0, 1.45); head = (0.02, 0, 1.6)
+        feet = [(0.02, -0.11, 0.0), (-0.04, 0.11, 0.0)]; knees = [(0.03, -0.1, 0.48), (0.0, 0.1, 0.48)]
+        hands = [(0.08, -0.28, 0.85), (0.0, 0.28, 0.85)]
+    elif pose == 'bend':
+        hip = (0, 0, 0.86); sh = (0.42, 0, 1.16); head = (0.6, 0, 1.2)
+        feet = [(-0.05, -0.16, 0.0), (0.05, 0.16, 0.0)]; knees = [(0.04, -0.14, 0.46), (0.08, 0.14, 0.46)]
+        hands = [(0.6, -0.18, 0.22), (0.62, 0.18, 0.2)]
+    else:  # crouch
+        hip = (-0.12, 0, 0.42); sh = (0.08, 0, 0.92); head = (0.16, 0, 1.1)
+        feet = [(0.05, -0.16, 0.0), (0.0, 0.16, 0.0)]; knees = [(0.32, -0.16, 0.48), (0.3, 0.16, 0.5)]
+        hands = [(0.45, -0.16, 0.12), (0.42, 0.16, 0.14)]
+    hip = np.array(hip); sh = np.array(sh); head = np.array(head)
+    for f_, k_ in zip(feet, knees):
+        h_ = hip + np.array([0, f_[1] * 0.8, 0])
+        mb.beam(h_, k_, 0.15, 0, 0.17)
+        mb.beam(k_, f_, 0.13, 0, 0.15)
+        mb.box((f_[0] + 0.06, f_[1], 0.05), (0.27, 0.11, 0.1), mi=0)
+    mb.beam(hip, sh, 0.27, 1, 0.42)                         # torso in a vest
+    for s, hd in zip((-1, 1), hands):
+        sp = sh + np.array([0, s * 0.22, -0.05])
+        el = (sp + np.array(hd)) / 2 + np.array([0.04, s * 0.04, 0.02])
+        mb.beam(sp, el, 0.1, 0, 0.1)
+        mb.beam(el, hd, 0.09, 2 if pose != 'stand' else 0, 0.09)
+    mb.beam(sh, head - np.array([0, 0, 0.08]), 0.1, 2)       # neck
+    mb.box(head, (0.2, 0.17, 0.21), mi=2)
+    mb.blob(head + np.array([0.0, 0, 0.1]), 0.155, 8, mi=3, seed=3, squash=0.62)   # hard hat
+    mb.box(head + np.array([0.08, 0, 0.07]), (0.12, 0.26, 0.02), mi=3)            # brim
+    M = PEOPLE_MATS
+    ob = mb.build('p_' + pose + vest + cover, [M[cover], M[vest], M['skin'], M['hat']], do_link=False)
+    return ob.data
+
+
+def build_people(M):
+    global PEOPLE_MATS
+    PEOPLE_MATS = M
+    rng = np.random.default_rng(21)
+    meshes = {}
+    for pose in ('stand', 'bend', 'crouch'):
+        for v, c in (('vest', 'cover'), ('vest', 'cover_k'), ('vest_y', 'cover')):
+            meshes[(pose, v, c)] = person_mesh(pose, v, c)
+    keys = list(meshes.keys())
+    n = 0
+
+    def put(x, y, z, pose, rz=None):
+        nonlocal n
+        k = [kk for kk in keys if kk[0] == pose][rng.integers(0, 3)]
+        instance(meshes[k], f'worker_{n:03d}', (x, y, z), rng.random() * TAU if rz is None else rz)
+        n += 1
+
+    # rebar crews on the mats (tying, crouched), clustered
+    for (cx, cy, cnt) in ((-36.0, 8.0, 6), (-24.0, 30.0, 5), (-44.0, 46.0, 4), (-20.0, 60.0, 4), (-58.0, 18.0, 4),
+                          (-30.0, 74.0, 3)):
+        for i in range(cnt):
+            put(cx + rng.normal(0, 3.0), cy + rng.normal(0, 2.5), -0.08,
+                'crouch' if rng.random() < 0.45 else ('bend' if rng.random() < 0.7 else 'stand'))
+    # crew at the column being set and around the poured bays
+    for (x, y, pose) in ((1.6, 1.8, 'stand'), (-1.4, 1.2, 'stand'), (2.2, -1.6, 'stand'), (13.5, 2.0, 'stand'),
+                         (-8.0, 12.0, 'bend'), (6.0, 20.0, 'stand'), (8.0, 44.0, 'crouch'), (30.0, 10.0, 'stand'),
+                         (44.0, 1.5, 'stand'), (-10.0, -3.0, 'stand'), (-11.0, -3.6, 'stand'), (70.0, 30.0, 'stand'),
+                         (95.0, 3.0, 'stand'), (120.0, 40.0, 'stand'), (150.0, 2.0, 'stand'), (160.0, 60.0, 'bend')):
+        put(x, y, 0.0, pose)
+    # ironworkers up on the steel (level-2 beams)
+    for (x, y) in ((60.0, 0.0), (84.0, 28.0), (96.0, 56.0), (108.0, 0.0)):
+        put(x + rng.normal(0, 2.0), y, 16.05 if x < 108 else 18.75, 'stand' if rng.random() < 0.5 else 'crouch')
+    # by the haul road / laydown
+    for (x, y) in ((-60.0, -36.0), (-58.5, -36.8), (20.0, -60.0), (66.0, -58.0), (110.0, -38.0)):
+        put(x, y, 0.0, 'stand')
+    return meshes
+
+
+def build_walkers(M, meshes):
+    """A few people walking (legs swing, they turn at the ends of short beats). Periodic: back and forth."""
+    rng = np.random.default_rng(33)
+    # beat length L must be a multiple of 0.75 m so the stride phase closes the loop (2L / 1.5 m strides)
+    walks = [((-40.0, -3.0), 0.0, 9.0, 0.0), ((-8.0, 4.0), 1.57, 7.5, 1.3), ((20.0, -10.0), 0.2, 10.5, 2.2),
+             ((-50.0, 26.0), -1.2, 6.0, 0.6), ((40.0, -6.0), 3.0, 7.5, 4.0), ((-16.0, 40.0), 1.4, 7.5, 3.1),
+             ((-70.0, -40.0), 0.05, 12.0, 5.0)]
+    for k, ((x0, y0), hd, L, ph) in enumerate(walks):
+        mb = MB()
+        hip = np.array([0, 0, 0.92]); sh = np.array([0.03, 0, 1.45]); head = np.array([0.05, 0, 1.6])
+        mb.beam(hip, sh, 0.27, 1, 0.42)
+        mb.beam(sh, head - np.array([0, 0, 0.08]), 0.1, 2)
+        mb.box(head, (0.2, 0.17, 0.21), mi=2)
+        mb.blob(head + np.array([0.0, 0, 0.1]), 0.155, 8, mi=3, seed=3, squash=0.62)
+        mb.box(head + np.array([0.08, 0, 0.07]), (0.12, 0.26, 0.02), mi=3)
+        v = 'vest' if k % 3 else 'vest_y'
+        body = mb.build(f'walker_{k}', [M['cover'], M[v], M['skin'], M['hat']])
+        limbs = []
+        for s, (dz, ln, w) in ((s, d) for d in ((0.92, 0.92, 0.16), (1.42, 0.62, 0.1)) for s in (-1, 1)):
+            lm = MB()
+            lm.beam((0, 0, 0), (0, 0, -ln), w, 0, w * 1.1)
+            if ln > 0.8:
+                lm.box((0.06, 0, -ln + 0.05), (0.27, 0.11, 0.1), mi=0)
+            lo = lm.build(f'walker_{k}_limb{len(limbs)}', [M['cover']])
+            lo.parent = body
+            lo.location = (0, s * (0.1 if ln > 0.8 else 0.23), dz)
+            limbs.append((lo, s, ln > 0.8))
+        dirv = np.array([math.cos(hd), math.sin(hd)])
+
+        def pose(f, x0=x0, y0=y0, dirv=dirv, L=L, ph=ph, hd=hd):
+            w = wph(f) + ph
+            s = 0.5 * L * (1 - math.cos(w))                 # 0 -> L -> 0 with turns at the ends
+            vel = math.sin(w)
+            yaw = hd + math.pi * (0.5 - 0.5 * math.tanh(vel * 6.0))
+            p = np.array([x0, y0]) + dirv * s
+            on_hall = -1.0 < p[1] < 85.0 and p[0] > GX[0] - 8
+            z = (0.0 if p[0] >= POUR_X else -0.1) if on_hall else float(terrain_h(p[0], p[1]))
+            return {'location': (p[0], p[1], z + 0.02 * abs(math.sin(TAU * stride(f, L, ph)))),
+                    'rotation_euler': (0, 0, yaw)}
+
+        bake(body, pose)
+        for lo, s, leg in limbs:
+            def swing(f, s=s, leg=leg, L=L, ph=ph):
+                spd = abs(math.sin(wph(f) + ph))
+                a = (0.45 if leg else 0.35) * spd * math.sin(TAU * stride(f, L, ph)) * s * (1 if leg else -1)
+                return {'rotation_euler': (0, a, 0)}
+            bake(lo, swing)
+
+
+
+def stride(f, L, ph):
+    """Number of strides walked so far (stride 1.5 m), from the cumulative distance 0.5*L*(1-cos) unrolled."""
+    w = wph(f) + ph
+    # cumulative path length of s(w)=0.5L(1-cos w): 0.5L*(1-cos w) for w in [0,pi], then L + 0.5L(1+cos w)...
+    wn = w % TAU
+    base = math.floor(w / TAU) * 2 * L
+    if wn <= math.pi:
+        d = 0.5 * L * (1 - math.cos(wn))
+    else:
+        d = L + 0.5 * L * (1 + math.cos(wn))
+    return (base + d) / 1.5
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# cranes
 # ----------------------------------------------------------------------------------------------------------------
 def lattice_mast(mb, x, y, z0, z1, w, panel=2.4, rc=0.16, rd=0.07, mi=0):
     h = w / 2
@@ -960,7 +1188,6 @@ def lattice_mast(mb, x, y, z0, z1, w, panel=2.4, rc=0.16, rd=0.07, mi=0):
 
 
 def lattice_jib(mb, x0, x1, w, hgt, z, panel=2.5, rc=0.13, rd=0.06, mi=0, taper_to=None):
-    """Triangular jib along local X from x0 to x1: two bottom chords and one top chord."""
     xs = np.arange(x0, x1 + 1e-6, panel)
     if xs[-1] < x1 - 0.1:
         xs = np.append(xs, x1)
@@ -979,34 +1206,49 @@ def lattice_jib(mb, x0, x1, w, hgt, z, panel=2.5, rc=0.13, rd=0.06, mi=0, taper_
         mb.beam((xa, -w / 2, z), (xa, w / 2, z), rd, mi)
 
 
-def build_crane(M, name, base, mast_h, jib_len, cjib_len, slew0, amp, phase, trolley, hook_z, load=None):
+def truss_mb(mb, L, depth, mi=0, axis_y=True):
+    """A roof truss centred on the origin along local Y."""
+    ys = np.linspace(-L / 2, L / 2, 11)
+    mb.beam((0, -L / 2, 0), (0, L / 2, 0), 0.22, mi, 0.22)
+    mb.beam((0, -L / 2, depth), (0, L / 2, depth), 0.22, mi, 0.26)
+    for k_ in range(10):
+        mb.beam((0, ys[k_], 0), (0, ys[k_], depth), 0.1, mi)
+        if k_ < 5:
+            mb.beam((0, ys[k_], depth), (0, ys[k_ + 1], 0), 0.1, mi)
+        else:
+            mb.beam((0, ys[k_], 0), (0, ys[k_ + 1], depth), 0.1, mi)
+
+
+def pendulum(ob, ax, ay, ph1, ph2):
+    """Slight load sway: a few tenths of a degree, two harmonics of the loop."""
+    def fn(f):
+        w = wph(f)
+        return {'rotation_euler': (ax * math.sin(2 * w + ph1) + 0.3 * ax * math.sin(5 * w + ph2),
+                                   ay * math.sin(3 * w + ph2) + 0.3 * ay * math.sin(4 * w + ph1), 0.0)}
+    bake(ob, fn)
+
+
+def build_tower_crane(M, name, base, mast_h, jib_len, cjib_len, slew0, amp, phase, trolley, hook_z, load=None):
     x, y = base
-    zg = th1(x, y) if not (SITE[0] < x < SITE[2] and SITE[1] < y < SITE[3]) else 0.0
     st = MB()
-    st.box((x, y, zg + 0.9), (8.0, 8.0, 1.8), mi=2)                   # footing
-    lattice_mast(st, x, y, zg + 1.8, zg + mast_h, 2.0, mi=0)
-    st.box((x, y, zg + mast_h + 0.4), (2.6, 2.6, 0.8), mi=1)        # slewing ring support
-    # mast ties to the frame for the tallest crane are omitted; climbing frame band
-    st.box((x, y, zg + mast_h - 6), (2.7, 2.7, 1.6), mi=1)
+    st.box((x, y, 0.9), (8.0, 8.0, 1.8), mi=2)
+    lattice_mast(st, x, y, 1.8, mast_h, 2.0, mi=0)
+    st.box((x, y, mast_h + 0.4), (2.6, 2.6, 0.8), mi=1)
     st.build(name + '_mast', [M['crane'], M['crane_grey'], M['concrete']])
-    # slewing part as its own object rotating about the mast axis
     sl = MB()
     zt = mast_h + 0.8
-    sl.box((0, 0, zt + 0.7), (2.4, 2.4, 1.4), mi=1)                  # slewing unit
-    sl.box((1.2, -2.2, zt + 0.3), (2.2, 1.8, 2.3), mi=1)              # operator cab
-    sl.box((2.31, -2.2, zt + 0.6), (0.02, 1.6, 1.3), mi=3)            # cab glass
-    sl.box((1.2, -3.11, zt + 0.6), (1.9, 0.02, 1.2), mi=3)
+    sl.box((0, 0, zt + 0.7), (2.4, 2.4, 1.4), mi=1)
+    sl.box((1.2, -2.2, zt + 0.3), (2.2, 1.8, 2.3), mi=1)
+    sl.box((2.31, -2.2, zt + 0.6), (0.02, 1.6, 1.3), mi=3)
     lattice_jib(sl, 1.2, jib_len, 1.9, 2.1, zt + 1.4, mi=0, taper_to=1.4)
-    # counter-jib (flat platform with walkway) and counterweights
     for s in (-1, 1):
         sl.beam((-1.2, s * 1.0, zt + 1.5), (-cjib_len, s * 1.0, zt + 1.5), 0.35, 0, 0.5)
     for xx in np.arange(-2.0, -cjib_len, -1.5):
         sl.beam((xx, -1.0, zt + 1.5), (xx, 1.0, zt + 1.5), 0.08, 0)
-    sl.box((-cjib_len * 0.55, 0, zt + 1.75), (cjib_len * 0.8, 2.2, 0.05), mi=4)   # grating
+    sl.box((-cjib_len * 0.55, 0, zt + 1.75), (cjib_len * 0.8, 2.2, 0.05), mi=4)
     for k_ in range(4):
         sl.box((-cjib_len + 1.2 + k_ * 0.75, 0, zt + 0.4), (0.7, 2.6, 2.4), mi=2)
-    sl.box((-cjib_len + 5.5, 0, zt + 2.3), (2.4, 1.8, 1.4), mi=1)    # hoist winch
-    # tower head (A-frame) and pendant ties
+    sl.box((-cjib_len + 5.5, 0, zt + 2.3), (2.4, 1.8, 1.4), mi=1)
     apex = (0, 0, zt + 9.0)
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -1014,333 +1256,210 @@ def build_crane(M, name, base, mast_h, jib_len, cjib_len, slew0, amp, phase, tro
     sl.beam(apex, (jib_len * 0.62, 0, zt + 1.4 + 1.85), 0.06, 4)
     sl.beam(apex, (jib_len * 0.30, 0, zt + 1.4 + 2.0), 0.06, 4)
     sl.beam(apex, (-cjib_len + 1.0, 0, zt + 1.6), 0.06, 4)
-    # trolley, hoist ropes, hook block
-    hz = hook_z - zg
     sl.box((trolley, 0, zt + 1.2), (2.0, 1.8, 0.5), mi=1)
+    sl.box((jib_len - 0.2, 0, zt + 1.4 + 1.6), (0.3, 0.3, 0.3), mi=5)
+    sl.box((0, 0, zt + 9.2), (0.3, 0.3, 0.3), mi=5)
+    slo = sl.build(name + '_slew', [M['crane'], M['crane_grey'], M['concrete'], M['glass'], M['galv'], M['beacon']])
+    slo.location = (x, y, 0.0)
+    # hook + load hang from the trolley as a pendulum
+    hz = hook_z
+    hk = MB()
+    top = zt + 1.0
     for s in (-0.25, 0.25):
-        sl.beam((trolley + s, 0, zt + 1.0), (trolley + s, 0, hz + 1.2), 0.045, 4)
-    sl.box((trolley, 0, hz + 0.6), (0.9, 0.5, 1.2), mi=5)
-    sl.beam((trolley, 0, hz), (trolley, 0, hz - 0.8), 0.15, 4)
-    if load == 'chiller':
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                sl.beam((trolley, 0, hz - 0.8), (trolley + sx * 4.6, sy * 0.9, hz - 7.0), 0.035, 4)
-    elif load == 'steel':
-        for sx in (-1, 1):
-            sl.beam((trolley, 0, hz - 0.8), (trolley + sx * 4.0, 0, hz - 5.0), 0.035, 4)
-        for m in range(5):
-            sl.box((trolley, -1.0 + m * 0.5, hz - 5.25), (12.0, 0.42, 0.5), mi=6)
-    # amber obstruction / work lamps at jib tip and apex (steady, not flashing)
-    sl.box((jib_len - 0.2, 0, zt + 1.4 + 1.6), (0.3, 0.3, 0.3), mi=7)
-    sl.box((0, 0, zt + 9.2), (0.3, 0.3, 0.3), mi=7)
-    slo = sl.build(name + '_slew', [M['crane'], M['crane_grey'], M['concrete'], M['glass'], M['galv'],
-                                    M['beacon'], M['steel'], M['beacon']])
-    slo.location = (x, y, zg)
-    if load == 'chiller':
-        ch = instance(CHILLER_ME, name + '_load', (trolley, 0, hz - 7.0 - 2.4), 0.0, 1.0, parent=slo)
-        ch.rotation_euler = (0, 0, math.pi / 2)
-    fc = slo.driver_add('rotation_euler', 2)
-    fc.driver.type = 'SCRIPTED'
-    fc.driver.expression = f'{slew0:.5f} + {amp:.5f}*sin((frame-1)*{TAU / NF:.12f} + {phase:.4f})'
+        hk.beam((s, 0, 0), (s, 0, hz + 1.2 - top), 0.045, 1)
+    hk.box((0, 0, hz + 0.6 - top), (0.9, 0.5, 1.2), mi=2)
+    hk.beam((0, 0, hz - top), (0, 0, hz - 0.8 - top), 0.15, 1)
+    if load == 'truss':
+        for sy in (-1, 1):
+            for sx in (-0.2, 0.2):
+                hk.beam((0, 0, hz - 0.8 - top), (sx, sy * 7.5, hz - 6.0 - top + 2.6), 0.035, 1)
+        tb = MB()
+        truss_mb(tb, 28.0, 2.6)
+        for v_, f_, m_ in zip([tb.v], [tb.f], [tb.mi]):
+            pass
+        base_n = hk.n
+        for vv in tb.v:
+            hk.v.append(np.asarray(vv) + np.array([0, 0, hz - 6.0 - top]))
+        for ff, mm in zip(tb.f, tb.mi):
+            hk.f.append([i + base_n for i in ff]); hk.mi.append(0)
+        hk.n += tb.n
+    hko = hk.build(name + '_hook', [M['steel'], M['galv'], M['crane_grey']])
+    hko.parent = slo
+    hko.location = (trolley, 0, top)
+    pendulum(hko, math.radians(0.5), math.radians(0.35), phase, phase + 1.0)
+    hko.rotation_mode = 'XYZ'
+
+    def slew(f):
+        return {'rotation_euler': (0, 0, slew0 + amp * math.sin(wph(f) + phase))}
+    bake(slo, slew)
+    if load == 'truss':
+        # keep the truss turning slowly on its slings as the jib swings (tag lines)
+        pass
     return slo
 
 
-CHILLER_ME = None
-TRUCK_ME = None
+def build_mobile_crane(M):
+    """All-terrain mobile crane setting the next column: carrier on outriggers, slewing superstructure,
+    telescopic boom, hook block with a 16 m column hanging on two slings, slow sway and a small slew."""
+    cx, cy = 3.0, -17.0
+    car = MB()      # 0 crane yellow, 1 grey, 2 dark, 3 tyre, 4 glass, 5 beacon
+    car.box((cx, cy, 1.5), (14.5, 2.75, 1.1), mi=0)
+    car.box((cx + 7.6, cy, 2.0), (1.8, 2.75, 2.0), mi=0)                # carrier cab
+    car.box((cx + 8.52, cy, 2.3), (0.02, 2.4, 1.0), mi=4)
+    car.box((cx + 7.6, cy, 3.06), (0.2, 0.2, 0.12), mi=5)
+    for ax in (-5.4, -3.8, -1.2, 0.4, 5.2, 6.8):
+        for s in (-1, 1):
+            car.cylx((cx + ax, cy + s * 1.1, 0.68), 0.68, 0.6, 14, mi=3)
+    for ox in (-5.8, 4.6):
+        for s in (-1, 1):
+            car.beam((cx + ox, cy, 1.2), (cx + ox, cy + s * 3.9, 1.0), 0.4, 1, 0.45)
+            car.beam((cx + ox, cy + s * 3.9, 1.0), (cx + ox, cy + s * 3.9, 0.15), 0.3, 1)
+            car.box((cx + ox, cy + s * 3.9, 0.08), (0.9, 0.9, 0.16), mi=2)
+    car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon']])
+    # superstructure
+    pv = (cx - 0.8, cy, 2.2)
+    th = None
+    blen = 44.0
+    secs = [(0.0, 14.0, 1.5, 1.15), (13.0, 25.0, 1.28, 0.98), (24.0, 35.0, 1.08, 0.82), (34.0, blen, 0.9, 0.68)]
+    p0 = np.array([1.0, 0.0, 2.4])
+    # target: column line x=0, y=0 (south row, next to be set); boom angle puts the head over that radius
+    tgt = np.array([0.0, 0.0]) - np.array(pv[:2])
+    yaw0 = math.atan2(tgt[1], tgt[0])
+    rad = float(np.hypot(*tgt))
+    th2 = math.acos(np.clip((rad - 1.0) / blen, -1, 1))
+    sup2 = MB()
+    sup2.cyl((0, 0, 0), 1.3, 0.4, 16, mi=1)
+    sup2.box((-1.0, 0, 1.0), (5.5, 2.6, 1.4), mi=0)
+    sup2.box((-3.9, 0, 1.3), (1.6, 2.7, 2.0), mi=1)
+    sup2.box((1.6, -1.6, 1.3), (1.8, 0.9, 1.7), mi=0)
+    sup2.box((2.51, -1.6, 1.5), (0.02, 0.8, 1.0), mi=4)
+    bd = np.array([math.cos(th2), 0.0, math.sin(th2)])
+    for a, b, w, h in secs:
+        sup2.beam(p0 + bd * a, p0 + bd * b, w, 0, h, roll_up=(0, 1, 0))
+    sup2.beam(p0 + bd * 2.0 + np.array([0.6, 0, -1.6]), p0 + bd * 10.0, 0.4, 1)
+    tip = p0 + bd * blen
+    sup2.box(tuple(tip + np.array([0.3, 0, 0.2])), (1.0, 0.7, 0.9), mi=1)
+    sup2.box(tuple(tip + np.array([0.3, 0, 0.75])), (0.2, 0.2, 0.12), mi=5)
+    so = sup2.build('mcrane_super', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon']])
+    so.location = pv
 
-
-def chiller_mesh(M):
-    """Air-cooled chiller module: 11 m x 2.3 m x 2.4 m, 5 fan shrouds with guards, V-coil sides, control panel."""
-    mb = MB()
-    mb.box((0, 0, 0.15), (2.3, 11.0, 0.3), mi=1)                    # base rails
-    mb.box((0, 0, 1.35), (2.3, 11.0, 2.1), mi=0)
-    for j in range(5):
-        yy = -4.4 + j * 2.2
-        mb.cyl((0, yy, 2.4), 0.98, 0.45, 20, mi=0)
-        mb.cyl((0, yy, 2.851), 0.86, 0.01, 20, mi=1)
-        for g in range(4):
-            a = g * math.pi / 4
-            mb.beam((0.86 * math.cos(a), yy + 0.86 * math.sin(a), 2.87), (-0.86 * math.cos(a), yy - 0.86 * math.sin(a), 2.87),
-                    0.03, 3)
-    for s in (-1, 1):
-        mb.box((s * 1.155, 0.4, 1.3), (0.02, 9.6, 1.7), mi=2)
-        for k_ in range(9):
-            mb.box((s * 1.17, -4.4 + k_ * 1.1, 1.3), (0.04, 0.06, 1.8), mi=0)
-    mb.box((0, -5.4, 1.2), (1.8, 0.2, 1.5), mi=0)                    # control panel door
-    mb.box((0.5, -5.52, 1.75), (0.08, 0.02, 0.08), mi=4)             # status LED (cyan)
-    ob = mb.build('chiller_proto', [M['chiller'], M['dark'], M['coil'], M['galv'], M['led_cyan']], do_link=False)
-    add_bevel(ob, 0.02)
-    return ob.data
-
-
-def build_chiller_yard(M):
-    me = CHILLER_ME
-    tm = MB()
-    k = 0
-    for row in range(4):
-        for colm in range(6):
-            x = 104.0 + colm * 11.8
-            y = -158.0 + row * 4.4
-            for lv in range(2 if (row + colm) % 5 else 1):
-                z = 0.18 + lv * 2.95
-                instance(me, f'chiller_{k}', (x, y, z), math.pi / 2)
-                tm.box((x - 3.5, y, z - 0.09), (0.25, 2.6, 0.18))
-                tm.box((x + 3.5, y, z - 0.09), (0.25, 2.6, 0.18))
-                k += 1
-    # installed units on the plant deck along the clad section's north side (on steel stools)
-    for i in range(6):
-        x = -150.0 + i * 12.0
-        instance(me, f'chiller_inst_{i}', (x, 64.0, 1.2), math.pi / 2)
-        tm.box((x, 64.0, 0.6), (11.5, 3.0, 1.2))
-    tm.build('dunnage', [M['timber']])
-    pl = MB(); pl.box((-120.0, 64.0, 0.3), (78.0, 6.0, 0.6)); pl.build('plant_pad', [M['concrete']])
-
-
-# ----------------------------------------------------------------------------------------------------------------
-# site furniture: cabins, batching plant, fence, parked vehicles
-# ----------------------------------------------------------------------------------------------------------------
-def build_site(M):
-    rng = np.random.default_rng(3)
-    cab = MB()
-    # two-storey site office blocks (stacked 12 m x 3 m portacabins)
-    for blk, (bx, by, mat) in enumerate(((-230.0, -168.0, 1), (-230.0, -150.0, 2))):
-        for lv in range(2):
-            for i in range(5):
-                x = bx + i * 12.4; z = lv * 2.95
-                cab.box((x, by, z + 1.45), (12.0, 3.0, 2.9), mi=0)
-                for wdw in range(3):
-                    cab.box((x - 4 + wdw * 4, by - 1.51, z + 1.6), (1.4, 0.02, 1.1), mi=mat)
-        cab.box((bx + 26, by + 1.6, 3.0), (50.0, 0.9, 0.1), mi=3)     # walkway
-    for i in range(8):                                                  # stores / welfare cabins
-        cab.box((-150.0 + i * 7.0, -178.0, 1.3), (6.0, 2.5, 2.6), mi=0)
-    cab.build('cabins', [M['cabin'], M['win_cyan'], M['win_azure'], M['galv']])
-    # concrete batching plant: silos, mixer tower, aggregate bays
-    bp = MB()
-    for i in range(3):
-        bp.cyl((-215.0 + i * 5.0, 140.0, 6.0), 1.9, 12.0, 20, mi=0)
-        bp.cyl((-215.0 + i * 5.0, 140.0, 18.0), 1.9, 1.5, 20, mi=0, r2=0.3)
-        bp.cyl((-215.0 + i * 5.0, 140.0, 0.0), 0.5, 6.0, 8, mi=1)
-        for lg in range(4):
-            a = lg * math.pi / 2 + 0.78
-            bp.beam((-215.0 + i * 5.0 + 1.6 * math.cos(a), 140.0 + 1.6 * math.sin(a), 0),
-                    (-215.0 + i * 5.0 + 1.3 * math.cos(a), 140.0 + 1.3 * math.sin(a), 6.2), 0.18, 1)
-    bp.box((-196.0, 140.0, 7.0), (6.0, 6.0, 6.0), mi=0)
-    bp.beam((-196.0, 130.0, 1.0), (-196.0, 137.0, 9.5), 1.0, 1, 0.6)
-    for i in range(4):
-        bp.box((-222.0 + i * 9.0, 112.0, 1.5), (0.4, 10.0, 3.0), mi=2)
-    bp.build('batching', [M['silo'], M['galv'], M['concrete']])
-    # aggregate heaps
-    agg = MB()
-    for i in range(3):
-        agg.pyramid((-217.5 + i * 9.0, 112.0, 0.0), 3.8, 3.2)
-    ag = agg.build('aggregate', [M['load']], smooth=True)
-    # site hoarding fence with a gate on the east side
-    fm = MB()
-    x0, y0, x1, y1 = SITE
-    x0 += 12; y0 += 12; x1 -= 12; y1 -= 12
-    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
-    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
-        L = math.hypot(bx - ax, by - ay); n = int(L / 3.0)
-        for i in range(n):
-            px = ax + (bx - ax) * (i + 0.5) / n; py = ay + (by - ay) * (i + 0.5) / n
-            if px > x1 - 1 and -60 < py < 40:
-                continue                                       # gate for the haul road
-            if px < x0 + 1 and -180 < py < -120:
-                continue                                       # access gate
-            rz = math.atan2(by - ay, bx - ax)
-            fm.box((px, py, 1.25), (2.96, 0.05, 2.5), rz=rz)
-    fo = fm.build('fence', [M['fence']])
-    fo.visible_shadow = False
-    # parked pickups and a couple of concrete mixers near the offices
-    pk = MB()
-    for i in range(14):
-        x = -240.0 + (i % 7) * 3.4; y = -128.0 - (i // 7) * 7.5
-        if rng.random() < 0.15:
-            continue
-        pk.box((x, y, 0.75), (2.0, 5.3, 0.9), mi=0)
-        pk.box((x, y + 0.7, 1.55), (1.9, 2.1, 0.8), mi=1)
-        for sx in (-0.85, 0.85):
-            for sy in (-1.7, 1.6):
-                pk.box((x + sx, y + sy, 0.38), (0.3, 0.76, 0.76), mi=2)
-    pk.build('pickups', [M['pickup'], M['glass'], M['tyre']])
-    # shipping containers (muted real-world liveries), stacked up to two high
-    ct = MB()
-    for i in range(22):
-        row = i // 8
-        x = -150.0 + (i % 8) * 6.6 + rng.uniform(-0.3, 0.3)
-        y = -142.0 - row * 13.0
-        lv = 1 if (i % 5 == 1 and row == 0) else 0
-        ct.box((x, y, 1.3), (2.44, 12.19, 2.59), mi=int(rng.integers(0, 4)))
-        if lv:
-            ct.box((x, y, 3.9), (2.44, 12.19, 2.59), mi=int(rng.integers(0, 4)))
-    cto = ct.build('containers', [M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand']])
-    add_bevel(cto, 0.05)
-    # spoil heaps and sand stockpiles from the foundation dig
-    hp = MB()
-    for k_, (hx, hy, hr, hh) in enumerate(((215.0, 120.0, 14.0, 6.0), (240.0, 150.0, 10.0, 4.5), (190.0, 160.0, 12.0, 5.0),
-                                           (-250.0, 60.0, 11.0, 4.0), (60.0, 150.0, 16.0, 6.5), (-40.0, 160.0, 9.0, 3.5))):
-        # tipped heap: lumpy, slumped, elongated along the tipping direction
-        nr, ns = 10, 28
-        rr = np.linspace(0, 1, nr + 1)[1:]
-        aa = np.linspace(0, TAU, ns, endpoint=False)
-        R_, A_ = np.meshgrid(rr, aa, indexing='ij')
-        lob = 1.0 + 0.22 * np.sin(2 * A_ + k_) + 0.12 * np.sin(5 * A_ + 2 * k_)
-        X_ = hx + hr * R_ * lob * np.cos(A_) * 1.3; Y_ = hy + hr * R_ * lob * np.sin(A_)
-        bump_ = 0.5 * (fbm(X_ / 3.0, Y_ / 3.0, 3, 300 + k_) - 0.5) * (1 - R_)
-        Z_ = hh * np.clip(1 - R_, 0, 1) ** 0.85 + hh * bump_ - 0.05
-        V_ = np.vstack([[hx, hy, hh * 1.0]] + [np.stack([X_.ravel(), Y_.ravel(), Z_.ravel()], 1)])
-        F_ = [(0, 1 + j, 1 + (j + 1) % ns) for j in range(ns)]
-        for i in range(nr - 1):
-            for j in range(ns):
-                a0 = 1 + i * ns + j; a1 = 1 + i * ns + (j + 1) % ns
-                F_.append((a0, a0 + ns, a1 + ns, a1))
-        hp._add(V_, F_, 0)
-    hpo = hp.build('heaps', [M['load']], smooth=True)
-    # parked tippers and a mixer line-up near the batching plant
-    for i, (x, y, r) in enumerate(((-170.0, 105.0, 0.2), (-170.0, 92.0, 0.15), (-160.0, 80.0, 0.3), (210.0, -95.0, 1.7),
-                                   (222.0, -96.0, 1.6), (234.0, -94.0, 1.65))):
-        instance(TRUCK_ME, f'parked_{i}', (x, y, 0.08), r)
+    def slew(f):
+        w = wph(f)
+        return {'rotation_euler': (0, 0, yaw0 + math.radians(2.2) * math.sin(w + 0.7))}
+    bake(so, slew)
+    # hook block + hanging column (pendulum from the boom head)
+    tz = tip[2] + pv[2]
+    hook_z = 26.0
+    hk = MB()
+    for s in (-0.18, 0.18):
+        hk.beam((0.3 + s, 0, 0), (0.3 + s, 0, hook_z - tz + 1.0), 0.04, 1)
+    hk.box((0.3, 0, hook_z - tz + 0.5), (0.8, 0.5, 1.0), mi=2)
+    hk.box((0.3, 0, hook_z - tz - 0.2), (0.3, 0.2, 0.5), mi=1)
+    # slings to the column head (lifting lug), column hanging vertical, base 2.5 m above the slab
+    ctop = hook_z - tz - 2.2
+    hk.beam((0.3, 0, hook_z - tz - 0.4), (0.3, -0.15, ctop), 0.035, 1)
+    hk.beam((0.3, 0, hook_z - tz - 0.4), (0.3, 0.15, ctop), 0.035, 1)
+    colm = MB()
+    colm.ibeam((0.3, 0, ctop), (0.3, 0, ctop - 16.0), 0.5, 0.35)
+    colm.box((0.3, 0, ctop - 16.0), (0.75, 0.75, 0.05))
+    base_n = hk.n
+    for vv in colm.v:
+        hk.v.append(vv)
+    for ff, mm in zip(colm.f, colm.mi):
+        hk.f.append([i + base_n for i in ff]); hk.mi.append(0)
+    hk.n += colm.n
+    hko = hk.build('mcrane_hook', [M['steel'], M['galv'], M['crane_grey']])
+    hko.parent = so
+    hko.location = (tip[0], 0.0, tip[2])
+    pendulum(hko, math.radians(0.6), math.radians(0.5), 0.4, 2.0)
+    # tag line from the column foot to a worker on the slab
+    tl = MB()
+    tl.beam((-1.2, 3.2, 0.95), (-0.2, 0.6, 3.2), 0.02, 0)
+    tl.build('tagline', [M['timber']])
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# haul road and trucks
+# vehicles, plant and site clutter
 # ----------------------------------------------------------------------------------------------------------------
-def chaikin(pts, it=5, closed=True):
-    P = np.asarray(pts, float)
-    for _ in range(it):
-        Q = []
-        n = len(P)
-        rng_ = range(n) if closed else range(n - 1)
-        if not closed:
-            Q.append(P[0])
-        for i in rng_:
-            a = P[i]; b = P[(i + 1) % n]
-            Q.append(0.75 * a + 0.25 * b); Q.append(0.25 * a + 0.75 * b)
-        if not closed:
-            Q.append(P[-1])
-        P = np.array(Q)
-    return P
-
-
-def resample_closed(P, step):
-    Q = np.vstack([P, P[:1]])
-    seg = np.linalg.norm(np.diff(Q, axis=0), axis=1)
-    s = np.concatenate([[0], np.cumsum(seg)])
-    L = s[-1]
-    n = int(round(L / step))
-    t = np.linspace(0, L, n, endpoint=False)
-    x = np.interp(t, s, Q[:, 0]); y = np.interp(t, s, Q[:, 1])
-    return np.stack([x, y], 1), L
-
-
-def haul_loop():
-    C = np.array(HAUL_C)
-    d = np.gradient(C, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]
-    nrm = np.stack([-d[:, 1], d[:, 0]], 1)
-    lane = 5.0
-    A = C + nrm * (-lane)                     # outbound keeps right
-    B = (C + nrm * lane)[::-1]
-    R = 17.0
-    # turning bulbs: circles beyond the ends
-    def bulb(p, dirv, side_from, n=7):
-        c = p + dirv * R * 0.7
-        a0 = math.atan2(side_from[1], side_from[0])
-        return [c + R * np.array([math.cos(a0 + k * math.pi / (n - 1)), math.sin(a0 + k * math.pi / (n - 1))])
-                for k in range(n)]
-    far = bulb(C[-1], d[-1], -nrm[-1])
-    near = bulb(C[0], -d[0], nrm[0])
-    ctrl = list(A) + far + list(B) + near
-    P = chaikin(ctrl, 5)
-    P, L = resample_closed(P, 0.5)
-    return P, L
-
-
-def build_haul(M):
-    P, L = haul_loop()
-    # road surface: ribbon along the loop, 8.5 m wide, slightly raised compacted fill
-    n = len(P)
-    d = np.roll(P, -1, 0) - np.roll(P, 1, 0); d /= np.linalg.norm(d, axis=1)[:, None]
-    nrm = np.stack([-d[:, 1], d[:, 0]], 1)
-    step = 6
-    idx = np.arange(0, n, step)
-    Lp = P[idx] + nrm[idx] * 4.6; Rp = P[idx] - nrm[idx] * 4.6
-    zl = terrain_h(Lp[:, 0], Lp[:, 1]); zr = terrain_h(Rp[:, 0], Rp[:, 1])
-    zc = np.maximum(zl, zr) + 0.06
-    V = np.vstack([np.c_[Lp, zc], np.c_[Rp, zc]])
-    m = len(idx)
-    F = np.array([(j, (j + 1) % m, m + (j + 1) % m, m + j) for j in range(m)])
-    t = NT('haul_road')
-    p = t.pos()
-    n1 = t.noise(p, 0.05, 4, 0.6); n2 = t.noise(p, 1.2, 3, 0.6)
-    c = t.mix(n1, lin(202, 160, 120), lin(180, 136, 98))
-    c = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n2, 0.5), 1.0, True), c, lin(164, 120, 86))
-    road_mat = t.done(t.bsdf(c, 0.9, 0.0, 0.35, Normal=t.bump(n2, 0.15, 0.1)))
-    ob = mesh_object('haul_road', V, F, [road_mat], smooth=True)
-    ob.visible_shadow = False
-    return P, L
-
-
 def truck_mesh(M):
     """Rigid 3-axle tipper (~9.2 m), forward = +X."""
     mb = MB()
-    mb.box((0.0, 0, 1.05), (8.6, 1.0, 0.35), mi=3)                    # chassis rails
-    mb.box((3.35, 0, 2.05), (2.0, 2.45, 2.3), mi=0)                   # cab
-    mb.box((4.36, 0, 2.45), (0.02, 2.2, 0.9), mi=4)                   # windscreen
+    mb.box((0.0, 0, 1.05), (8.6, 1.0, 0.35), mi=3)
+    mb.box((3.35, 0, 2.05), (2.0, 2.45, 2.3), mi=0)
+    mb.box((4.36, 0, 2.45), (0.02, 2.2, 0.9), mi=4)
     mb.box((3.6, -1.235, 2.5), (1.2, 0.02, 0.7), mi=4)
     mb.box((3.6, 1.235, 2.5), (1.2, 0.02, 0.7), mi=4)
-    mb.box((4.4, 0, 1.15), (0.2, 2.45, 0.5), mi=3)                    # bumper
-    mb.box((3.4, 0, 3.24), (1.6, 1.0, 0.08), mi=3)                    # roof rack
-    mb.box((3.0, 0, 3.36), (0.22, 0.22, 0.16), mi=5)                  # amber beacon (steady)
-    mb.box((-1.2, 0, 2.25), (5.6, 2.5, 1.7), mi=1)                    # tipper body
-    mb.box((1.55, 0, 2.5), (0.1, 2.5, 2.2), mi=1)                     # headboard
-    mb.pyramid((-1.2, 0, 3.0), 1.15, 0.9, mi=2)                       # load heap
-    mb.box((-1.2, 0, 3.05), (5.3, 2.3, 0.2), mi=2)
+    mb.box((4.4, 0, 1.15), (0.2, 2.45, 0.5), mi=3)
+    mb.box((3.4, 0, 3.24), (1.6, 1.0, 0.08), mi=3)
+    mb.box((3.0, 0, 3.36), (0.22, 0.22, 0.16), mi=5)
+    mb.box((-1.2, 0, 2.25), (5.6, 2.5, 1.7), mi=1)
+    mb.box((1.55, 0, 2.5), (0.1, 2.5, 2.2), mi=1)
+    mb.blob((-1.2, 0, 3.05), 2.0, 10, mi=2, seed=5, squash=0.35)
     for ax in (3.2, -1.3, -2.75):
         for s in (-1, 1):
             mb.cylx((ax, s * 0.98, 0.56), 0.56, 0.62 if ax < 0 else 0.4, 14, mi=6)
     ob = mb.build('truck_proto', [M['truck_cab'], M['tipper'], M['load'], M['dark'], M['glass'], M['beacon'],
                                   M['tyre']], do_link=False)
-    add_bevel(ob, 0.04)
     return ob.data
 
 
 def plume_mesh():
-    """Widening, slightly rising tube of dust behind the truck (local -X), resting on the ground."""
     rings = []
-    us = np.concatenate([np.linspace(2.5, 10, 5), np.linspace(12, 72, 16)])
+    us = np.concatenate([np.linspace(2.5, 10, 5), np.linspace(12, 80, 16)])
     n = 14
     for u in us:
         ub = max(u - 3.0, 0.0)
-        ry = 1.3 + 0.26 * ub; rz = 0.9 + 0.17 * ub
+        ry = 1.3 + 0.24 * ub; rz = 0.9 + 0.16 * ub
         cz = rz * 0.55
         a = np.linspace(0, TAU, n, endpoint=False)
-        rings.append(np.stack([np.full(n, -u), ry * np.cos(a), cz + rz * np.sin(a)], 1))
+        rings.append(np.stack([np.full(n, -u), ry * np.cos(a) + 0.08 * ub, cz + rz * np.sin(a)], 1))
     V = np.vstack(rings)
     F = []
     for i in range(len(us) - 1):
         for j in range(n):
             F.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
-    me = bpy.data.meshes.new('plume')       # open tube: no end caps
+    me = bpy.data.meshes.new('plume')
     me.from_pydata([tuple(v) for v in V], [], F)
     me.shade_smooth()
     return me
 
 
-def build_trucks(M, P, L):
-    spacing_target = 95.0
-    N = int(round(L / spacing_target))
-    sp = L / N
-    tm = TRUCK_ME
-    pm = plume_mesh(); pm.materials.append(M['dust'])
+def chaikin(pts, it=5):
+    P = np.asarray(pts, float)
+    for _ in range(it):
+        Q = np.empty((2 * len(P), 2))
+        Pn = np.roll(P, -1, axis=0)
+        Q[0::2] = 0.75 * P + 0.25 * Pn
+        Q[1::2] = 0.25 * P + 0.75 * Pn
+        P = Q
+    return P
+
+
+def haul_loop():
+    """Closed loop: westbound...eastbound along the hall on the haul road, turning out of frame to the
+    south-east and coming back along a hidden return road 400 m south (behind the laydown)."""
+    ctrl = [(-900.0, ROAD_Y), (-300.0, ROAD_Y), (300.0, ROAD_Y), (640.0, ROAD_Y), (760.0, -120.0), (800.0, -330.0),
+            (700.0, -460.0), (200.0, -470.0), (-600.0, -470.0), (-1000.0, -400.0), (-1080.0, -200.0),
+            (-1020.0, -70.0)]
+    P = chaikin(ctrl, 5)
     seg = np.linalg.norm(np.diff(np.vstack([P, P[:1]]), axis=0), axis=1)
-    s_cum = np.concatenate([[0], np.cumsum(seg)])
+    return P, float(seg.sum())
+
+
+def build_trucks(M):
+    P, L = haul_loop()
+    sp_target = 62.0
+    N = int(round(L / sp_target)); sp = L / N
+    tm = truck_mesh(M)
+    pm = plume_mesh(); pm.materials.append(M['dust'])
     Q = np.vstack([P, P[:1]])
+    seg = np.linalg.norm(np.diff(Q, axis=0), axis=1)
+    s_cum = np.concatenate([[0], np.cumsum(seg)])
 
     def at(s):
         s = s % L
-        x = np.interp(s, s_cum, Q[:, 0]); y = np.interp(s, s_cum, Q[:, 1])
-        return x, y
-    bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
+        return np.interp(s, s_cum, Q[:, 0]), np.interp(s, s_cum, Q[:, 1])
+
     for k in range(N):
         tr = bpy.data.objects.new(f'truck_{k:02d}', tm)
         link(tr)
@@ -1348,146 +1467,179 @@ def build_trucks(M, P, L):
         pl.parent = tr
         pl.visible_shadow = False
         link(pl)
-        fr = np.arange(-1, NF + 3)
-        s = k * sp + (fr - 1) / NF * sp
-        # uneven traffic: a monotonic warp of position along the loop (bunching, slowing in places). It depends
-        # only on loop position, so truck k at frame 301 still lands exactly where truck k+1 was at frame 1.
-        s = s + 40.0 * np.sin(TAU * 3 * s / L) + 12.0 * np.sin(TAU * 7 * s / L + 1.0)
-        x, y = at(s); xf, yf = at(s + 3.0); xb, yb = at(s - 3.0)
-        hd = np.unwrap(np.arctan2(yf - yb, xf - xb))
-        zc = terrain_h(x, y); zf = terrain_h(xf, yf); zb = terrain_h(xb, yb)
-        z = np.maximum(zc, 0.5 * (zf + zb)) + 0.08
-        pitch = -np.arctan2(zf - zb, 6.0)
-        for i, f in enumerate(fr):
-            tr.location = (x[i], y[i], z[i])
-            tr.rotation_euler = (0.0, pitch[i], hd[i])
-            tr.keyframe_insert('location', frame=int(f))
-            tr.keyframe_insert('rotation_euler', frame=int(f))
+
+        def fn(f, k=k):
+            s = k * sp + (f - 1) / NF * sp
+            s = s + 18.0 * math.sin(TAU * 4 * s / L) + 6.0 * math.sin(TAU * 9 * s / L + 1.0)
+            x, y = at(s); xf, yf = at(s + 3.0); xb, yb = at(s - 3.0)
+            hd = math.atan2(yf - yb, xf - xb)
+            zc = float(terrain_h(x, y)); zf = float(terrain_h(xf, yf)); zb = float(terrain_h(xb, yb))
+            z = max(zc, 0.5 * (zf + zb)) + 0.06
+            return {'location': (float(x), float(y), z), 'rotation_euler': (0.0, -math.atan2(zf - zb, 6.0), hd)}
+        tr.rotation_mode = 'XYZ'
+        # unwrap heading against frame f-1 is handled by baking consecutive frames only (no wrap in 3 keys)
+        bake(tr, fn)
+        fc = None
     print(f'haul loop {L:.0f} m, {N} trucks, {sp:.1f} m spacing = {sp / 10 * 3.6:.0f} km/h', flush=True)
 
 
-# ----------------------------------------------------------------------------------------------------------------
-# Najdi village, palms, shrubs
-# ----------------------------------------------------------------------------------------------------------------
-def build_village(M):
-    rng = np.random.default_rng(21)
-    A = MB(); B = MB(); W = MB()
-    x0, y0, x1, y1 = VILLAGE
-    placed = []
-    tries = 0
-    while len(placed) < 46 and tries < 3000:
-        tries += 1
-        w = rng.uniform(9, 24); d = rng.uniform(8, 20)
-        x = rng.uniform(x0 + 20, x1 - 20); y = rng.uniform(y0 + 20, y1 - 20)
-        ok = all(abs(x - px) > (w + pw) / 2 + 4 or abs(y - py) > (d + pd) / 2 + 4 for px, py, pw, pd in placed)
-        if not ok:
+def mixer_truck(M, name, x, y, rz, phase):
+    mb = MB()
+    mb.box((0.0, 0, 1.05), (8.4, 1.0, 0.35), mi=3)
+    mb.box((3.35, 0, 2.05), (2.0, 2.45, 2.3), mi=0)
+    mb.box((4.36, 0, 2.45), (0.02, 2.2, 0.9), mi=4)
+    mb.box((-3.6, 0, 2.6), (0.8, 2.0, 1.6), mi=1)                  # chute / hopper frame
+    for ax in (3.2, -1.3, -2.75):
+        for s in (-1, 1):
+            mb.cylx((ax, s * 0.98, 0.56), 0.56, 0.5, 14, mi=6)
+    ob = mb.build(name, [M['truck_cab'], M['crane_grey'], M['load'], M['dark'], M['glass'], M['beacon'], M['tyre']])
+    ob.location = (x, y, 0.0); ob.rotation_euler = (0, 0, rz)
+    dr = MB()
+    n = 18
+    ang = np.linspace(0, TAU, n, endpoint=False)
+    prof = [(-2.6, 0.55), (-1.6, 1.15), (0.6, 1.2), (1.8, 0.7)]
+    rings = []
+    for (u, r) in prof:
+        rings.append(np.stack([np.full(n, u), r * np.cos(ang), r * np.sin(ang)], 1))
+    V = np.vstack(rings)
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(prof) - 1) for j in range(n)]
+    dr._add(V, F, 0)
+    for j in range(3):                                         # spiral-ish fins / weld seams so rotation reads
+        a0 = j * TAU / 3
+        pts = [((u), 1.21 * math.cos(a0 + 0.9 * u), 1.21 * math.sin(a0 + 0.9 * u)) for u in np.linspace(-1.5, 0.6, 8)]
+        for pa, pb in zip(pts[:-1], pts[1:]):
+            dr.beam(pa, pb, 0.08, 1)
+    do = dr.build(name + '_drum', [M['crane'], M['crane_grey']], smooth=True)
+    do.parent = ob
+    do.location = (-0.6, 0, 2.55)
+    do.rotation_mode = 'YXZ'
+
+    def spin(f):
+        return {'rotation_euler': (wph(f) + phase, math.radians(-14.0), 0.0)}
+    bake(do, spin)
+
+
+def build_site(M):
+    rng = np.random.default_rng(11)
+    pl = MB()     # 0 white plant, 1 grey, 2 dark, 3 tyre, 4 glass, 5 beacon, 6 lamp, 7 crane yellow
+    # light towers (trailer, mast, 4 lamp heads); two are still on from the night shift
+    towers = [(-26.0, -9.0, 0.3, True), (-64.0, 86.0, 2.0, False), (6.0, 88.0, 3.0, False), (60.0, -12.0, 0.8, True),
+              (130.0, -12.0, 0.4, False), (200.0, 90.0, 2.4, False), (-80.0, -24.0, 1.2, False),
+              (270.0, -12.0, 0.2, False)]
+    for (x, y, rz, on) in towers:
+        c, s = math.cos(rz), math.sin(rz)
+        pl.box((x, y, 0.85), (3.2, 1.5, 1.3), rz=rz, mi=0)
+        for ax in (-0.5,):
+            pl.cylx((x, y, 0.35), 0.35, 1.8, 10, mi=3)
+        pl.beam((x, y, 1.5), (x, y, 9.2), 0.16, 1)
+        pl.beam((x - 0.8 * s, y + 0.8 * c, 9.25), (x + 0.8 * s, y - 0.8 * c, 9.25), 0.1, 1)
+        for k in range(4):
+            o = -0.75 + 0.5 * k
+            px_, py_ = x + o * s, y - o * c
+            pl.box((px_, py_, 9.55), (0.24, 0.42, 0.36), rz=rz, mi=2)
+            pl.box((px_ + 0.13 * c, py_ + 0.13 * s, 9.55), (0.02, 0.36, 0.3), rz=rz, mi=6 if on else 4)
+    # generators and site welfare cabins
+    for (x, y, rz) in ((-34.0, -14.0, 0.0), (52.0, -16.0, 0.0), (180.0, 96.0, 0.3)):
+        pl.box((x, y, 1.1), (4.2, 1.6, 2.0), rz=rz, mi=0)
+        pl.box((x, y, 2.15), (4.0, 1.4, 0.1), rz=rz, mi=1)
+    cab = MB()   # 0 cabin, 1 glass, 2 container colours, 3, 4, 5, 6 screen
+    for i in range(7):
+        x = -40.0 + i * 6.4
+        for lvl in range(2 if i < 5 else 1):
+            cab.box((x, 122.0, 1.35 + lvl * 2.75), (6.0, 2.5, 2.7), mi=0)
+            cab.box((x, 120.74, 1.6 + lvl * 2.75), (4.0, 0.02, 1.0), mi=1 if (i + lvl) % 3 else 6)
+    for i in range(14):
+        x = 20.0 + (i % 7) * 7.0 + rng.normal(0, 0.3); y = 136.0 + (i // 7) * 3.0
+        cab.box((x, y, 1.3), (6.06, 2.44, 2.59), rz=rng.normal(0, 0.02), mi=2 + i % 4)
+    for i in range(10):
+        x = 120.0 + i * 6.6 + rng.normal(0, 0.4); y = -74.0 + rng.normal(0, 0.4)
+        cab.box((x, y, 1.3), (6.06, 2.44, 2.59), rz=math.pi / 2 + rng.normal(0, 0.03), mi=2 + (i * 3) % 4)
+    cab.build('cabins', [M['cabin'], M['glass'], M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand'], M['screen']])
+    # laydown: steel members stacked on dunnage, rebar bundles, timber
+    ly = MB()   # 0 steel, 1 timber, 2 rebar, 3 formwork
+    for (x0, y0, L, rows, h) in ((-8.0, -62.0, 14.0, 7, 4), (14.0, -64.0, 12.0, 6, 3), (40.0, -66.0, 16.0, 8, 5),
+                                 (60.0, 100.0, 12.0, 6, 4), (96.0, 104.0, 14.0, 7, 3), (230.0, 104.0, 12.0, 5, 4),
+                                 (-56.0, -62.0, 10.0, 5, 3)):
+        for dx in (-0.35 * L, 0.0, 0.35 * L):
+            ly.box((x0 + dx, y0, 0.1), (0.2, rows * 0.55 + 0.6, 0.2), mi=1)
+        for lvl in range(h):
+            for r_ in range(rows):
+                ly.box((x0, y0 - rows * 0.275 + r_ * 0.55 + 0.27, 0.45 + lvl * 0.42), (L, 0.34, 0.4), mi=0)
+            ly.box((x0, y0, 0.66 + lvl * 0.42), (0.12, rows * 0.55, 0.06), mi=1)
+    for i in range(12):
+        x = -20.0 + i * 3.2 + rng.normal(0, 0.3); y = -74.0 + rng.normal(0, 0.5)
+        for k in range(2):
+            ly.box((x, y, 0.2 + k * 0.34), (0.32, 12.0, 0.32), rz=rng.normal(0, 0.02), mi=2)
+    ly.build('laydown', [M['steel'], M['timber'], M['rebar'], M['form']])
+    # water-filled barriers along the inside edge of the haul road, survey/edge posts
+    br = MB()
+    for i, x in enumerate(np.arange(-120.0, 330.0, 2.05)):
+        if (i // 30) % 3 == 2:
             continue
-        placed.append((x, y, w, d))
-        mb = A if rng.random() < 0.55 else B
-        h = rng.choice([3.8, 4.2, 7.2, 7.8]) + rng.uniform(-0.2, 0.3)
-        mb.box((x, y, h / 2), (w, d, h))
-        # parapet with stepped triangular crenellations (Najdi shurfat)
-        ph = 0.9
-        mb.box((x, y - d / 2 + 0.2, h + ph / 2), (w, 0.4, ph)); mb.box((x, y + d / 2 - 0.2, h + ph / 2), (w, 0.4, ph))
-        mb.box((x - w / 2 + 0.2, y, h + ph / 2), (0.4, d, ph)); mb.box((x + w / 2 - 0.2, y, h + ph / 2), (0.4, d, ph))
-        for xx in np.arange(x - w / 2 + 0.6, x + w / 2 - 0.3, 1.2):
-            mb.pyramid((xx, y - d / 2 + 0.2, h + ph), 0.22, 0.75); mb.pyramid((xx, y + d / 2 - 0.2, h + ph), 0.22, 0.75)
-        for yy in np.arange(y - d / 2 + 0.6, y + d / 2 - 0.3, 1.2):
-            mb.pyramid((x - w / 2 + 0.2, yy, h + ph), 0.22, 0.75); mb.pyramid((x + w / 2 - 0.2, yy, h + ph), 0.22, 0.75)
-        # small triangular vents / dark window slits and a timber door
-        for xx in np.arange(x - w / 2 + 2.0, x + w / 2 - 1.5, 3.0):
-            W.box((xx, y - d / 2 - 0.02, h - 1.2), (0.5, 0.06, 0.7), mi=0)
-        W.box((x + rng.uniform(-w / 3, w / 3), y - d / 2 - 0.03, 1.2), (1.3, 0.06, 2.4), mi=1)
-        if h > 7 and rng.random() < 0.4:      # roof stair-house
-            mb.box((x + w / 4, y + d / 4, h + 1.6), (3.5, 3.5, 3.2))
-    # watchtowers (tapered round mud towers) and a low compound wall
-    for (tx, ty) in ((-160.0, 1010.0), (300.0, 1270.0), (100.0, 995.0)):
-        A.cyl((tx, ty, 0), 3.4, 13.0, 18, r2=2.6)
-        for k in range(14):
-            a = k * TAU / 14
-            A.pyramid((tx + 2.4 * math.cos(a), ty + 2.4 * math.sin(a), 13.0), 0.25, 0.8)
-    for (ax, ay), (bx, by) in (((-180, 990), (320, 990)), ((320, 990), (320, 1290)), ((-180, 990), (-180, 1290))):
-        L = math.hypot(bx - ax, by - ay)
-        A.beam((ax, ay, 1.6), (bx, by, 1.6), 0.8, 0, 3.2)
-    for ob in (A.build('najdi_a', [M['adobe1']]), B.build('najdi_b', [M['adobe2']])):
-        add_bevel(ob, 0.08, 1)
-    W.build('najdi_openings', [M['dark'], M['wood_door']])
+        br.box((x, ROAD_Y + 10.2, 0.4), (1.95, 0.48, 0.8), mi=i % 2)
+    br.build('barriers', [M['barrier_o'], M['barrier_w']])
+    # portable toilets, skips
+    for (x, y) in ((-46.0, -17.0), (-44.6, -17.0), (90.0, -16.0), (91.4, -16.0)):
+        pl.box((x, y, 1.15), (1.2, 1.2, 2.3), mi=0)
+    for (x, y) in ((-16.0, -20.0), (140.0, 96.0)):
+        pl.box((x, y, 0.8), (5.0, 2.2, 1.6), mi=1)
+    pl.build('plant', [M['crane'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'], M['lamp'], M['crane_yel']])
+    # elevated work platforms at the steel: scissor lifts and articulated boom lifts with a worker in the basket
+    mw = MB()
+    for (x, y, h) in ((30.0, 6.0, 6.5), (54.0, 30.0, 7.2), (78.0, 4.0, 13.5)):
+        mw.box((x, y, 0.6), (2.5, 1.2, 0.8), mi=0)
+        for k in range(int(h // 1.4)):
+            z0 = 1.0 + k * 1.4
+            mw.beam((x - 1.0, y, z0), (x + 1.0, y, z0 + 1.4), 0.08, 1)
+            mw.beam((x + 1.0, y, z0), (x - 1.0, y, z0 + 1.4), 0.08, 1)
+        mw.box((x, y, h + 1.1), (2.6, 1.3, 0.15), mi=0)
+        mw.box((x, y - 0.62, h + 1.65), (2.6, 0.05, 1.0), mi=1)
+        mw.box((x, y + 0.62, h + 1.65), (2.6, 0.05, 1.0), mi=1)
+    for (x, y, rz, top) in ((18.0, 4.0, 0.6, (14.0, 1.0, 7.4)), (96.0, -4.0, 2.4, (96.0, 1.5, 15.0))):
+        mw.box((x, y, 0.8), (3.4, 2.0, 1.4), rz=rz, mi=0)
+        knee = ((x + top[0]) / 2 + 1.0, (y + top[1]) / 2 - 1.0, top[2] * 0.62)
+        mw.beam((x, y, 1.6), knee, 0.4, 0)
+        mw.beam(knee, (top[0], top[1], top[2] - 0.4), 0.32, 0)
+        mw.box((top[0], top[1], top[2]), (1.8, 0.9, 0.15), mi=0)
+        mw.box((top[0], top[1], top[2] + 0.55), (1.8, 0.9, 0.05), mi=1)
+    mw.build('mewps', [M['crane_yel'], M['crane_grey']])
+    # pickups
+    pk = MB()
+    for (x, y, rz) in ((-52.0, -20.0, 0.2), (-40.0, -21.5, 0.1), (100.0, -20.0, -0.1), (30.0, 114.0, 1.6),
+                       (36.0, 114.0, 1.55)):
+        pk.box((x, y, 0.9), (5.3, 1.86, 0.8), rz=rz, mi=0)
+        pk.box((x + 0.5 * math.cos(rz), y + 0.5 * math.sin(rz), 1.6), (2.5, 1.7, 0.7), rz=rz, mi=1)
+    pk.build('pickups', [M['crane'], M['glass']])
+    mixer_truck(M, 'mixer_a', -4.0, -9.0, 0.08, 0.0)
+    mixer_truck(M, 'mixer_b', 24.0, -26.0, 3.2, 2.0)
+    # desert shrubs (rimth / arfaj) on the natural ground beyond the pad
+    sh = MB()
+    pts = rng.uniform((-900, -900), (1400, 1500), (2600, 2))
+    rr = 0.4 + rng.random(len(pts)) * 0.8
+    keep = (pad_mask(pts[:, 0], pts[:, 1]) < 0.1) & (np.abs(road_v(pts[:, 0], pts[:, 1])) > 14)
+    zz = terrain_h(pts[:, 0], pts[:, 1])
+    for i in np.nonzero(keep)[0]:
+        sh.blob((pts[i, 0], pts[i, 1], zz[i] + rr[i] * 0.25), rr[i], 6, mi=0, seed=int(i) % 17, squash=0.55)
+    sh.build('shrubs', [M['shrub']])
 
 
-def palm_mesh(M, seed):
-    rng = np.random.default_rng(seed)
-    mb = MB()
-    H = 9.0
-    lean = rng.uniform(-0.4, 0.4, 2)
-    mb.cyl((0, 0, 0), 0.32, H, 8, mi=0, r2=0.24)
-    top = np.array([0.0, 0.0, H])
-    for k in range(16):
-        a = k * TAU / 16 + rng.uniform(-0.15, 0.15)
-        up = rng.uniform(-0.2, 0.9)
-        L = rng.uniform(3.6, 4.6)
-        pts = []
-        for i in range(7):
-            s = i / 6.0
-            r = L * s
-            droop = (up * s - 1.25 * s * s) * L * 0.55
-            pts.append(top + np.array([r * math.cos(a), r * math.sin(a), droop]))
-        side = np.array([-math.sin(a), math.cos(a), 0.0])
-        for i in range(6):
-            wa = 0.55 * math.sin(math.pi * (i + 0.5) / 6.5) + 0.05
-            p0, p1 = pts[i], pts[i + 1]
-            v = [p0 - side * wa, p0 + side * wa, p1 + side * wa, p1 - side * wa]
-            mb._add([q + np.array([0, 0, -0.12]) for q in v[:2]] + v[2:], [(0, 1, 2, 3)], 1)
-    ob = mb.build('palm_proto', [M['palm_trunk'], M['frond']], smooth=True, do_link=False)
-    return ob.data
-
-
-def build_palms(M):
-    rng = np.random.default_rng(5)
-    protos = [palm_mesh(M, s) for s in range(4)]
-    x0, y0, x1, y1 = FARM
-    k = 0
-    for gx in np.arange(x0 + 10, x1 - 5, 9.0):
-        for gy in np.arange(y0 + 10, y1 - 5, 9.0):
-            if rng.random() < 0.12:
-                continue
-            instance(protos[k % 4], f'palm_{k}', (gx + rng.uniform(-1.2, 1.2), gy + rng.uniform(-1.2, 1.2), 0),
-                     rng.uniform(0, TAU), rng.uniform(0.8, 1.15))
-            k += 1
-    # scattered palms inside and around the village
-    vx0, vy0, vx1, vy1 = VILLAGE
-    for i in range(70):
-        x = rng.uniform(vx0 - 40, vx1 + 40); y = rng.uniform(vy0 - 40, vy0 + 40)
-        instance(protos[i % 4], f'vpalm_{i}', (x, y, th1(x, y)), rng.uniform(0, TAU), rng.uniform(0.7, 1.2))
-    # farm plot ground cover (irrigated, darker soil) and mud boundary wall
-    f = MB(); f.box(((x0 + x1) / 2, (y0 + y1) / 2, 0.02), (x1 - x0, y1 - y0, 0.06))
-    fo = f.build('farm_soil', [M['wood_door']])
-    fw = MB()
-    for (ax, ay), (bx, by) in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x0, y0), (x0, y1))):
-        fw.beam((ax, ay, 1.2), (bx, by, 1.2), 0.6, 0, 2.4)
-    fw.build('farm_wall', [M['adobe1']])
-    print(f'palms {k + 70}', flush=True)
-
-
-def build_shrubs(M):
-    rng = np.random.default_rng(9)
-    N = 2600
-    x = rng.uniform(-1400, 1800, N); y = rng.uniform(-900, 1800, N)
-    keep = flat_mask(x, y) < 0.05
-    x = x[keep]; y = y[keep]
-    z = terrain_h(x, y)
-    mb = MB()
-    for i in range(len(x)):
-        r = rng.uniform(0.5, 1.4)
-        mb.cyl((x[i], y[i], z[i] - 0.1), r, r * rng.uniform(0.6, 1.0), 7, mi=0, r2=r * 0.35)
-    t = NT('shrub')
-    p = t.pos()
-    c = t.mix(t.noise(p, 2.0), lin(96, 86, 60), lin(70, 66, 48))
-    sm = t.done(t.bsdf(c, 0.9, 0.0, 0.3, Normal=t.bump(t.noise(p, 8.0, 3), 0.8, 0.2)))
-    mb.build('shrubs', [sm], smooth=True)
+def build_dust_banks(M):
+    """Large soft dust banks hanging over the haul road and the far site (static: they are huge and slow)."""
+    me = bpy.data.meshes.new('dustbank')
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=10, radius=1.0)
+    bm.to_mesh(me); bm.free()
+    me.materials.append(M['dustbank'])
+    me.shade_smooth()
+    for k, (x, y, sx, sy, sz) in enumerate(((180.0, -40.0, 120.0, 26.0, 14.0), (420.0, -50.0, 160.0, 40.0, 20.0),
+                                            (600.0, 60.0, 220.0, 90.0, 30.0), (-40.0, -70.0, 60.0, 22.0, 8.0))):
+        ob = instance(me, f'dustbank_{k}', (x, y, sz * 0.2), 0.05 * k, (sx, sy, sz))
+        ob.visible_shadow = False
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# world, haze, camera, render
+# world, camera, render
 # ----------------------------------------------------------------------------------------------------------------
 def build_world(scene):
     w = bpy.data.worlds.new('sky')
@@ -1495,61 +1647,65 @@ def build_world(scene):
     nt = w.node_tree
     nt.nodes.clear()
     sky = nt.nodes.new('ShaderNodeTexSky')
-    sky.sky_type = 'SINGLE_SCATTERING'       # Nishita
-    sky.sun_disc = False                     # the sun lamp carries the direct light
+    sky.sky_type = 'SINGLE_SCATTERING'
+    sky.sun_disc = False
     sky.sun_elevation = SUN_ELEV
     sky.sun_rotation = SUN_ROT
-    sky.altitude = 600.0                     # Najd plateau
+    sky.altitude = 600.0
     sky.air_density = 1.0
-    sky.aerosol_density = 1.3                # dusty morning air
+    sky.aerosol_density = 2.0
     sky.ozone_density = 2.0
-    bg = nt.nodes.new('ShaderNodeBackground')
-    bg.inputs['Strength'].default_value = 0.34
     out = nt.nodes.new('ShaderNodeOutputWorld')
-    # a whisper of violet high in the sky away from the sun (kept in the brand's indigo family)
+    bg = nt.nodes.new('ShaderNodeBackground')
+    # horizon dust band: the same radiance the surface haze converges to, so the far ground melts into the sky
     tc = nt.nodes.new('ShaderNodeTexCoord')
-    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
-    nt.links.new(tc.outputs['Generated'], sep.inputs[0])
-    mr = nt.nodes.new('ShaderNodeMapRange')
-    mr.inputs['From Min'].default_value = 0.05; mr.inputs['From Max'].default_value = 0.6
-    nt.links.new(sep.outputs[2], mr.inputs['Value'])
-    mmul = nt.nodes.new('ShaderNodeMath'); mmul.operation = 'MULTIPLY'
-    nt.links.new(mr.outputs[0], mmul.inputs[0]); mmul.inputs[1].default_value = 0.5
-    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
-    nt.links.new(mmul.outputs[0], mix.inputs[0])
-    nt.links.new(sky.outputs[0], mix.inputs[6])
-    mix.inputs[7].default_value = (0.95, 0.82, 1.08, 1)
-    nt.links.new(mix.outputs[2], bg.inputs['Color'])
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sep.inputs[0])
+    dp = nt.nodes.new('ShaderNodeVectorMath'); dp.operation = 'DOT_PRODUCT'
+    nt.links.new(tc.outputs['Generated'], dp.inputs[0])
+    dp.inputs[1].default_value = tuple(SUN_DIR)
+    tw = nt.nodes.new('ShaderNodeMapRange'); tw.interpolation_type = 'SMOOTHSTEP'
+    tw.inputs['From Min'].default_value = -0.5; tw.inputs['From Max'].default_value = 1.0
+    nt.links.new(dp.outputs['Value'], tw.inputs['Value'])
+    tpw = nt.nodes.new('ShaderNodeMath'); tpw.operation = 'POWER'; tpw.inputs[1].default_value = 1.6
+    nt.links.new(tw.outputs[0], tpw.inputs[0])
+    fcol = nt.nodes.new('ShaderNodeMix'); fcol.data_type = 'RGBA'
+    nt.links.new(tpw.outputs[0], fcol.inputs[0])
+    fcol.inputs[6].default_value = FOG_COOL; fcol.inputs[7].default_value = FOG_WARM
+    fstr = nt.nodes.new('ShaderNodeMath'); fstr.operation = 'MULTIPLY_ADD'
+    nt.links.new(tpw.outputs[0], fstr.inputs[0]); fstr.inputs[1].default_value = FOG_I1; fstr.inputs[2].default_value = FOG_I0
+    fog = nt.nodes.new('ShaderNodeMix'); fog.data_type = 'RGBA'; fog.blend_type = 'MULTIPLY'
+    fog.inputs[0].default_value = 1.0
+    nt.links.new(fcol.outputs[2], fog.inputs[6])
+    fs3 = nt.nodes.new('ShaderNodeCombineXYZ')
+    for i in range(3):
+        nt.links.new(fstr.outputs[0], fs3.inputs[i])
+    nt.links.new(fs3.outputs[0], fog.inputs[7])
+    skys = nt.nodes.new('ShaderNodeMix'); skys.data_type = 'RGBA'; skys.blend_type = 'MULTIPLY'
+    skys.inputs[0].default_value = 1.0
+    nt.links.new(sky.outputs[0], skys.inputs[6]); skys.inputs[7].default_value = (0.30, 0.29, 0.33, 1)
+    hz = nt.nodes.new('ShaderNodeMapRange'); hz.interpolation_type = 'SMOOTHSTEP'
+    hz.inputs['From Min'].default_value = 0.16; hz.inputs['From Max'].default_value = -0.005
+    nt.links.new(sep.outputs[2], hz.inputs['Value'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+    nt.links.new(hz.outputs[0], mx.inputs[0])
+    nt.links.new(skys.outputs[2], mx.inputs[6]); nt.links.new(fog.outputs[2], mx.inputs[7])
+    nt.links.new(mx.outputs[2], bg.inputs['Color'])
+    bg.inputs['Strength'].default_value = 1.0
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     ld = bpy.data.lights.new('sun', 'SUN')
-    ld.energy = 6.0
-    ld.color = (1.0, 0.70, 0.44)
-    ld.angle = math.radians(0.6)
+    ld.energy = 7.5
+    ld.color = (1.0, 0.76, 0.52)
+    ld.angle = math.radians(0.55)
     sun = bpy.data.objects.new('sun', ld)
     sun.rotation_mode = 'QUATERNION'
     sun.rotation_quaternion = SUN_DIR.to_track_quat('Z', 'Y')
     link(sun)
 
 
-def build_haze(M):
-    """Homogeneous dust haze for aerial perspective (warm toward the sun, violet-grey in the shadowed distance)."""
-    t = NT('haze')
-    vol = t.n('ShaderNodeVolumePrincipled')
-    vol.inputs['Color'].default_value = (0.96, 0.86, 0.80, 1)
-    vol.inputs['Density'].default_value = 0.00016
-    vol.inputs['Anisotropy'].default_value = 0.5
-    vol.inputs['Absorption Color'].default_value = (0.92, 0.90, 1.0, 1)
-    t.l(vol.outputs[0], t.out.inputs['Volume'])
-    S = 32000.0; Z0 = -80.0; Z1 = 900.0
-    v = [(-S, -S, Z0), (S, -S, Z0), (S, S, Z0), (-S, S, Z0), (-S, -S, Z1), (S, -S, Z1), (S, S, Z1), (-S, S, Z1)]
-    ob = mesh_object('haze', v, MB.BOXF, [t.m])
-    ob.visible_shadow = False
-
-
-CAM_LENS = 40.0
-CAM_BASE = (-260.0, -560.0, 210.0)
-CAM_TGT = (160.0, 500.0, -20.0)
-CAM_ORBIT = (70.0, 30.0, 6.0)
+CAM_POS = (-150.0, -60.0, 38.0)
+CAM_HEAD = math.radians(16.0)      # from +X toward +Y
+CAM_PITCH = math.radians(-7.0)
+CAM_LENS = 50.0
 
 
 def build_camera(scene):
@@ -1558,31 +1714,26 @@ def build_camera(scene):
     cd.sensor_width = 36.0
     cd.clip_start = 1.0; cd.clip_end = 60000.0
     cd.dof.use_dof = True
-    cd.dof.aperture_fstop = 4.0
+    cd.dof.aperture_fstop = 5.6
+    cd.dof.focus_distance = 200.0
     cam = bpy.data.objects.new('cam', cd)
     link(cam)
     scene.camera = cam
-    tgt = bpy.data.objects.new('cam_target', None)
-    link(tgt)
-    cd.dof.focus_object = tgt
-    # slow orbiting drone move: closed ellipse around the site (mostly tangential), one loop per 10 s
-    w = f'((frame-1)*{TAU / NF:.12f})'
-    base = Vector(CAM_BASE)
-    piv = Vector((40.0, 30.0, 6.0))
-    fwd = (piv - base); fwd.z = 0; fwd.normalize()
-    side = Vector((fwd.y, -fwd.x, 0.0))
-    A, Bf, Cz = CAM_ORBIT
-    for i in range(3):
-        e = f'{base[i]:.3f} + {A * side[i]:.4f}*sin({w}) + {Bf * fwd[i]:.4f}*(cos({w})-1)'
-        if i == 2:
-            e = f'{base[2]:.3f} + {Cz}*sin({w} + 1.2)'
-        fc = cam.driver_add('location', i); fc.driver.type = 'SCRIPTED'; fc.driver.expression = e
-    tb = Vector(CAM_TGT)
-    for i in range(3):
-        e = f'{tb[i]:.3f} + {-14.0 * side[i]:.4f}*sin({w})'
-        fc = tgt.driver_add('location', i); fc.driver.type = 'SCRIPTED'; fc.driver.expression = e
-    con = cam.constraints.new('TRACK_TO')
-    con.target = tgt; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
+    cam.rotation_mode = 'XYZ'
+    fwd = np.array([math.cos(CAM_HEAD), math.sin(CAM_HEAD), 0.0])
+    right = np.array([math.sin(CAM_HEAD), -math.cos(CAM_HEAD), 0.0])
+    base = np.array(CAM_POS)
+
+    def fn(f):
+        w = wph(f)
+        # slow lateral glide (closed ellipse), small height breathing, yaw counter-pan toward the frame
+        p = base + right * 9.0 * math.sin(w) + fwd * 4.0 * (math.cos(w) - 1.0) + np.array([0, 0, 1.4 * math.sin(w + 1.1)])
+        yaw = CAM_HEAD + math.radians(1.3) * math.sin(w) + math.radians(0.03) * math.sin(7 * w + 0.5)
+        pit = CAM_PITCH + math.radians(0.25) * math.sin(w + 2.0) + math.radians(0.025) * math.sin(11 * w + 1.3) \
+            + math.radians(0.02) * math.sin(5 * w + 0.2)
+        roll = math.radians(0.04) * math.sin(3 * w + 0.4) + math.radians(0.015) * math.sin(13 * w)
+        return {'location': tuple(p), 'rotation_euler': (math.pi / 2 + pit, roll, yaw - math.pi / 2)}
+    bake(cam, fn)
     return cam
 
 
@@ -1603,7 +1754,7 @@ def setup_render(scene, args):
     c.device = 'CPU'
     c.samples = args.samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.06
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 6
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1611,17 +1762,13 @@ def setup_render(scene, args):
     c.denoising_prefilter = 'ACCURATE'
     c.seed = 11
     c.use_animated_seed = True
-    c.max_bounces = 3; c.diffuse_bounces = 0; c.glossy_bounces = 1; c.transmission_bounces = 2
-    c.volume_bounces = 0; c.transparent_max_bounces = 12
+    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2
+    c.volume_bounces = 0; c.transparent_max_bounces = 16
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 2.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True
-    c.use_auto_tile = False                  # one tile: no overlap re-render / per-tile denoise at 2560 px
-    try:
-        c.volume_step_rate = 4.0; c.volume_max_steps = 256
-    except Exception:
-        pass
+    c.use_auto_tile = False
     vs = scene.view_settings
     vs.view_transform = 'AgX'
     try:
@@ -1633,21 +1780,23 @@ def setup_render(scene, args):
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# post: gentle grade (indigo shadows, warm highlights) and lens imperfections (vignette, faint CA, grain)
+# post: gentle grade (indigo shadows, warm highlights) and drone-lens imperfections (vignette, faint CA, grain)
 # ----------------------------------------------------------------------------------------------------------------
 def post(path, frame):
     from PIL import Image
     im = np.asarray(Image.open(path).convert('RGB')).astype(np.float32) / 255.0
     H, W, _ = im.shape
     lum = (im * np.array([0.2126, 0.7152, 0.0722], np.float32)).sum(-1, keepdims=True)
-    sh = np.clip(1.0 - lum / 0.45, 0, 1) ** 1.6
+    sh = np.clip(1.0 - lum / 0.4, 0, 1) ** 1.6
     hi = np.clip((lum - 0.55) / 0.45, 0, 1) ** 1.5
-    im = im + sh * np.array([0.010, -0.004, 0.030], np.float32) + hi * np.array([0.012, 0.004, -0.014], np.float32)
+    im = im + sh * np.array([0.004, -0.004, 0.022], np.float32) + hi * np.array([0.010, 0.004, -0.012], np.float32)
+    # a touch of contrast in the mids (drone footage straight from a log-to-709 LUT)
     im = np.clip(im, 0, 1)
+    im = im + 0.06 * (im - 0.5) * (1 - np.abs(2 * im - 1))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     nx = (xx - W / 2) / (W / 2); ny = (yy - H / 2) / (H / 2)
     r2 = (nx * nx * 0.75 + ny * ny * 0.75)
-    vig = 1.0 - 0.15 * r2 ** 1.3
+    vig = 1.0 - 0.16 * r2 ** 1.3
     out = np.empty_like(im)
     for ch, k in ((0, 1.0 + 0.0005), (1, 1.0), (2, 1.0 - 0.0005)):
         sx = (xx - W / 2) * k + W / 2; sy = (yy - H / 2) * k + H / 2
@@ -1660,13 +1809,12 @@ def post(path, frame):
     rng = np.random.default_rng(1000 + frame)
     g = rng.normal(0.0, 1.0, (H, W)).astype(np.float32)
     l2 = out.mean(-1, keepdims=True)
-    out += g[..., None] * 0.010 * (0.35 + 0.65 * np.sqrt(np.clip(l2, 0, 1)))
+    out += g[..., None] * 0.009 * (0.35 + 0.65 * np.sqrt(np.clip(l2, 0, 1)))
     Image.fromarray((np.clip(out, 0, 1) * 255.0 + 0.5).astype(np.uint8)).save(path, compress_level=6)
 
 
 # ----------------------------------------------------------------------------------------------------------------
 def main():
-    global CHILLER_ME, TRUCK_ME
     argv = sys.argv[1:]
     if '--' in argv:
         argv = argv[argv.index('--') + 1:]
@@ -1675,39 +1823,39 @@ def main():
     ap.add_argument('--start', type=int, default=1)
     ap.add_argument('--end', type=int, default=1)
     ap.add_argument('--res', default='1920x1080')
-    ap.add_argument('--samples', type=int, default=96)
+    ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--preview', action='store_true')
     ap.add_argument('--threads', type=int, default=0)
     ap.add_argument('--build-only', action='store_true')
     ap.add_argument('--frames', default='', help='comma list of frames (overrides --start/--end)')
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
+    frames = [int(v) for v in args.frames.split(',') if v] or list(range(args.start, args.end + 1))
+    KEYF[:] = frames
 
     import time as _t
     _tb = _t.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     scene = bpy.context.scene
     setup_render(scene, args)
     if args.threads:
         scene.render.threads_mode = 'FIXED'; scene.render.threads = args.threads
     M = materials()
-    M['led_cyan'] = mat_emit('led_cyan', CYAN, 12.0)
-    CHILLER_ME = chiller_mesh(M)
-    TRUCK_ME = truck_mesh(M)
     build_world(scene)
     build_terrain(M, args.preview)
     build_hall(M)
-    build_chiller_yard(M)
+    meshes = build_people(M)
+    build_walkers(M, meshes)
     build_site(M)
-    P, L = build_haul(M)
-    build_trucks(M, P, L)
-    build_village(M)
-    build_palms(M)
-    build_shrubs(M)
-    # three tower cranes: different heights so the jibs clear each other; slew swings with distinct phases
-    build_crane(M, 'craneA', (-62.0, 64.0), 60.0, 58.0, 18.0, math.radians(-60), math.radians(28), 0.0, 34.0, 46.0, 'steel')
-    build_crane(M, 'craneB', (30.0, -64.0), 72.0, 64.0, 20.0, math.radians(130), math.radians(24), 2.1, 40.0, 40.0, 'chiller')
-    build_crane(M, 'craneC', (128.0, 62.0), 50.0, 52.0, 17.0, math.radians(200), math.radians(32), 4.0, 26.0, 30.0, None)
+    build_trucks(M)
+    build_dust_banks(M)
+    build_mobile_crane(M)
+    # tower crane A flies a roof truss to grid line 96; crane B works the far end
+    build_tower_crane(M, 'craneA', (110.0, -15.0), 46.0, 60.0, 18.0, math.radians(118), math.radians(7), 0.0,
+                      44.0, 27.0, 'truss')
+    build_tower_crane(M, 'craneB', (276.0, 100.0), 54.0, 62.0, 20.0, math.radians(-120), math.radians(16), 2.1,
+                      36.0, 40.0, None)
     build_camera(scene)
     print(f'scene built in {_t.time() - _tb:.1f} s', flush=True)
     try:
@@ -1718,30 +1866,25 @@ def main():
         print('build ok', flush=True)
         return
 
-    _last = ['']
-    _t0 = [_t.time()]
-
     import re as _re
     _seen = set()
+    _t0 = [_t.time()]
 
     def _stats(st):
-        # log each render stage once (digits stripped) with its start time, for profiling on the runner
         msg = str(st).split('|')[-1].strip()
         key = _re.sub(r'[0-9.]+', '#', msg)
         if key not in _seen or ('Sample' in msg and msg.endswith('/' + str(args.samples))):
             _seen.add(key)
             print(f'  [{_t.time() - _t0[0]:6.1f}s] {msg}', flush=True)
     bpy.app.handlers.render_stats.append(_stats)
-    frames = [int(v) for v in args.frames.split(',') if v] or list(range(args.start, args.end + 1))
-    import time
     for f in frames:
-        t0 = time.time(); _t0[0] = t0; _seen.clear()
+        t0 = _t.time(); _t0[0] = t0; _seen.clear()
         scene.frame_set(f)
         path = os.path.join(args.out, f'frame_{f:04d}.png')
         scene.render.filepath = path
         bpy.ops.render.render(write_still=True)
         post(path, f)
-        print(f'wrote {path} in {time.time() - t0:.1f} s', flush=True)
+        print(f'wrote {path} in {_t.time() - t0:.1f} s', flush=True)
 
 
 if __name__ == '__main__':
