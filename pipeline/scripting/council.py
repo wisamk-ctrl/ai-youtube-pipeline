@@ -206,3 +206,26 @@ def run_safely(out: Path, cfg: dict[str, Any], script: str | None = None) -> Pat
         reraise_billing(exc)
         log.warning("Council not run for %s: %s", out.name, str(exc)[:200])
         return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    """`python -m pipeline.scripting.council <folder> [<folder> …]`: the panel alone on scripts as they stand
+    (council.yml; e.g. a hand-edited script, or to test the panel). Writes <folder>/council.md for each."""
+    import sys
+    from pipeline import budget
+    from pipeline.config import load_settings
+    dirs = [Path(a) for a in (sys.argv[1:] if argv is None else argv)]
+    missing = [str(d) for d in dirs if not (d / "script.md").exists()]
+    if not dirs or missing:
+        print(f"council: no script.md in {', '.join(missing) or '(no folder given)'}")
+        return 2
+    cfg = load_settings()
+    budget.set_job("council", units=len(dirs), cfg=cfg)
+    for d in dirs:
+        path = run_safely(d, cfg)
+        print(f"{d}: {path or 'not run'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

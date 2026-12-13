@@ -42,3 +42,26 @@ def test_the_script_steps_pass_the_outside_readers_keys():
         text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
         for key in ("OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
             assert f"{key}: ${{{{ secrets.{key} }}}}" in text, (wf, key)
+
+
+def test_the_council_command_runs_each_folder_under_one_budget_job(tmp_path, monkeypatch):
+    from pipeline import budget
+    seen, jobs = [], []
+    monkeypatch.setattr(council, "run_safely", lambda d, cfg, script=None: seen.append(d.name) or d / "council.md")
+    monkeypatch.setattr(budget, "set_job", lambda job, units=1.0, cfg=None: jobs.append((job, units)))
+    for name in ("2026-W50", "2026-W50-en"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "script.md").write_text("x", encoding="utf-8")
+    assert council.main([str(tmp_path / "2026-W50"), str(tmp_path / "2026-W50-en")]) == 0
+    assert seen == ["2026-W50", "2026-W50-en"] and jobs == [("council", 2)]
+
+
+def test_the_council_command_refuses_a_folder_without_a_script(tmp_path):
+    assert council.main([str(tmp_path)]) == 2
+
+
+def test_there_is_a_council_workflow_with_the_keys():
+    wf = (ROOT / ".github" / "workflows" / "council.yml").read_text(encoding="utf-8")
+    assert "python -m pipeline.scripting.council" in wf and "workflow_dispatch" in wf
+    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
+        assert f"{key}: ${{{{ secrets.{key} }}}}" in wf
