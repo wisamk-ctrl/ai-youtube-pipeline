@@ -586,8 +586,6 @@ def build_probe(M):
     mesh_obj("ram_strips", lambda bm: [bm_box(bm, (0, -0.0252, z + 0.45), (0.014, 0.0016, 0.90)),
                                        bm_box(bm, (-0.0252, 0, z + 0.45), (0.0016, 0.014, 0.90))],
              M["alu_dark"], bevel=0.0004, parent=root)
-    mesh_obj("ram_seal", lambda bm: bm_box(bm, (0, 0, z + 0.022), (0.0516, 0.0516, 0.006)),
-             M["cable"], bevel=0.0008, parent=root)
     # a cable loom down the back of the ram into the head
     mesh_obj("cable", lambda bm: bm_cyl(bm, (0.0, 0.031, z + 0.45), 0.0035, 0.90, segs=16),
              M["cable"], parent=root)
@@ -692,10 +690,10 @@ def build_scene(preview):
                             scale=3.0)
     M["alu_dark"] = mat_simple("alu_anodised_grey", (0.12, 0.12, 0.13), 0.30, metallic=1.0, noise_bump=0.2,
                                aniso=0.3)
-    M["ceramic"] = mat_simple("ram_ceramic", (0.44, 0.435, 0.42), 0.40, noise_bump=0.15, smudges=0.10, scale=2.0)
+    M["ceramic"] = mat_simple("ram_ceramic", (0.30, 0.298, 0.29), 0.42, noise_bump=0.15, smudges=0.10, scale=2.0)
     M["cable"] = mat_simple("cable_pvc", (0.012, 0.012, 0.013), 0.55)
     M["lamp_ok"] = mat_emit("lamp_cyan", CYAN, 9.0, diffuse=(0.35, 0.55, 0.6))
-    M["lamp_stop"] = mat_emit("lamp_amber", AMBER, 14.0, diffuse=(0.6, 0.45, 0.2))
+    M["lamp_stop"] = mat_emit("lamp_amber", AMBER, 30.0, diffuse=(0.6, 0.45, 0.2))
     M["wall"] = mat_simple("wall_paint", (0.045, 0.045, 0.05), 0.85)
     M["floor"] = mat_simple("floor_epoxy", (0.05, 0.05, 0.055), 0.4)
     M["cabinet"] = mat_simple("cabinet", (0.09, 0.09, 0.095), 0.5)
@@ -735,8 +733,11 @@ def build_scene(preview):
         # light pools: cool-white spots on passed parts, amber on the stopped one (angled past the ram)
         if stop:
             spot(f"spot_{i}", (x + 0.20, -0.30, 0.56), (x, 0.0, 0.03), AMBER, 150.0, 20.0, 0.75, 0.04)
+            # low amber softbox behind the stopped part: seen in its top face, rims the stylus and head
+            area("amber_rim", (x + 0.30, 0.07, 0.10), (x, 0.0, 0.05), 0.12, AMBER, 9.0, size_y=0.05,
+                 spread=40.0)
         else:
-            e = 22.0 * float(rng.uniform(0.85, 1.1))
+            e = 40.0 * float(rng.uniform(0.85, 1.1))
             spot(f"spot_{i}", (x + 0.03, -0.07, 0.62), (x, 0.0, 0.02), COOL, e, 17.0, 0.7, 0.03)
 
     # reference sphere on its post, far side of the plate (a CMM always has one)
