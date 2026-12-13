@@ -23,7 +23,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int, default=1)
 ap.add_argument("--res", default="1920x1080"); ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--preview", action="store_true"); ap.add_argument("--threads", type=int, default=0)
-ap.add_argument("--shimmer", choices=["on", "off"], default="on"); ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--shimmer", choices=["on", "off"], default="off"); ap.add_argument("--seed", type=int, default=0)
 A = ap.parse_args()
 if A.preview: A.res, A.samples = "960x540", 16
 W, H = (int(v) for v in A.res.split("x"))
@@ -577,7 +577,7 @@ lin_curves(co)
 # ======================= render settings =======================
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.07; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'ACCURATE'
 cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.volume_bounces = 0
