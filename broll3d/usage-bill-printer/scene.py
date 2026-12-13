@@ -61,12 +61,12 @@ def make_receipt():
     def dashes(y):
         x = 5.0
         while x < 75: bar(y, 0.45, x, min(x + 1.6, 75)); x += 2.6
-    y = 4.0
-    for rec in range(2):                                  # two receipts per period, unequal lengths
+    for rec in range(2):                                  # two receipts per period (15 cm each), unequal content
+        y = 8.0 + rec * 150.0
         bar(y, 3.2, 26, 54, 0.9); y += 5.5                # header block (plain bar, no logo)
         bar(y, 1.1, 30, 50, 0.6); y += 4.5
         dashes(y); y += 4.0
-        for i in range(r.randint(9, 15) if rec == 0 else r.randint(6, 9)):
+        for i in range(r.randint(14, 18) if rec == 0 else r.randint(9, 12)):
             bar(y, 1.15, 6, 6 + r.uniform(14, 38), 0.75)
             bar(y, 1.15, 74 - r.uniform(7, 12), 74, 0.75)
             y += 3.3 + (1.6 if r.random() < 0.15 else 0)
@@ -74,13 +74,13 @@ def make_receipt():
         bar(y, 2.2, 6, 30, 1.0); bar(y, 2.2, 56, 74, 1.0); y += 6.0      # the total row: heavier
         dashes(y); y += 5.0
         for i in range(3): bar(y, 0.9, 12, 68 - r.uniform(0, 20), 0.5); y += 2.8
-        y += 14.0 if rec == 0 else 0
     assert y < PERIOD * 1000 - 6, y
     img = Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
     a = np.asarray(img).astype(np.float32) / 255.0
     rng = np.random.default_rng(3)                        # thermal fade: uneven head heat across and along the strip
     fade = 0.72 + 0.28 * np.interp(np.arange(Wp), np.linspace(0, Wp, 9), rng.uniform(0.4, 1.0, 9))[None, :]
-    a = a * fade * (0.85 + 0.15 * rng.random((Hp, 1)))
+    vv_ = rng.random(30); along = np.interp(np.arange(Hp), np.linspace(0, Hp, 31), np.r_[vv_, vv_[0]])   # periodic
+    a = a * fade * (0.86 + 0.14 * along[:, None])
     out = (255 - a * 255).clip(0, 255).astype(np.uint8)  # white = paper, darker = ink
     tmp = path + ".%d.tmp" % os.getpid(); Image.fromarray(out).save(tmp, "PNG"); os.replace(tmp, path)
     return path
@@ -172,9 +172,9 @@ def galvanised(name):
     """hot-dip galvanised sheet: spangle cells with varying roughness/tint, scuffs"""
     m = mat(name, "#a7abb2", 0.35, 1.0); nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
     tc = N.new("ShaderNodeTexCoord")
-    vo = node(nt, "ShaderNodeTexVoronoi", Scale=60.0); L.new(tc.outputs["Object"], vo.inputs["Vector"])
-    L.new(maprange(nt, vo.outputs["Color"], 0.0, 1.0, 0.22, 0.48), b.inputs["Roughness"])
-    mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = lin("#9da2aa"); mx.inputs[7].default_value = lin("#c3c6cc")
+    vo = node(nt, "ShaderNodeTexVoronoi", Scale=170.0); L.new(tc.outputs["Object"], vo.inputs["Vector"])
+    L.new(maprange(nt, vo.outputs["Color"], 0.0, 1.0, 0.30, 0.42), b.inputs["Roughness"])
+    mx = node(nt, "ShaderNodeMix", dt='RGBA'); mx.inputs[6].default_value = lin("#a2a6ad"); mx.inputs[7].default_value = lin("#b3b6bc")
     L.new(vo.outputs["Distance"], mx.inputs[0])
     nz = node(nt, "ShaderNodeTexNoise", Scale=18.0, Detail=4.0); L.new(tc.outputs["Object"], nz.inputs["Vector"])
     mx2 = node(nt, "ShaderNodeMix", dt='RGBA'); mx2.inputs[7].default_value = lin("#6d7078")
@@ -370,7 +370,7 @@ def plastic(name, col, lo, hi, dust):
     return wear(mat(name, col, (lo + hi) / 2, 0.0), 30.0, lo, hi, dust=dust, dustcol="#7a7a7e", bump=0.35, bscale=1400.0)
 M_ABS = plastic("abs", "#28292d", 0.42, 0.62, 0.55); M_LID = plastic("lid", "#2d2e33", 0.38, 0.58, 0.7)
 M_PIANO = wear(mat("piano", "#060608", 0.12, 0.0, coat=0.6), 50.0, 0.08, 0.25)
-M_RUB = mat("rubber", "#141416", 0.75); M_STEEL = wear(mat("tearbar", "#c4c7cd", 0.28, 1.0), 120.0, 0.2, 0.4)
+M_RUB = mat("rubber", "#141416", 0.75); M_STEEL = wear(mat("tearbar", "#8e9198", 0.32, 1.0), 120.0, 0.25, 0.45)
 M_GOLD = emit_mat("goldled", "#D9B13B", 6.0, sample=False)
 M_GOLD.cycles.emission_sampling = 'NONE'
 M_POW = emit_mat("powled", "#3B82F6", 4.0)
@@ -412,11 +412,11 @@ mb.obj("feet", [M_RUB])
 SLOT = Vector((PX, y0 + 0.010, PZ + BH + 0.010))
 mb = MB(); mb.box(x0 + 0.010, x1 - 0.010, y0 + 0.006, y0 + 0.024, PZ + BH - 0.010, PZ + BH + 0.010, 0); mb.obj("slotdark", [mat("slot", "#020203", 0.9)])
 tb = MB(); n_t = 46; tx0, tx1 = x0 + 0.012, x1 - 0.012
-tb.box(tx0, tx1, y0 + 0.002, y0 + 0.006, PZ + BH - 0.006, PZ + BH + 0.004, 0)
+tb.box(tx0, tx1, y0 + 0.002, y0 + 0.005, PZ + BH - 0.001, PZ + BH + 0.004, 0)
 vv = []; ff = []
 for i in range(n_t):                                                    # saw teeth as thin triangular plates
     a = tx0 + (tx1 - tx0) * i / n_t; b2 = tx0 + (tx1 - tx0) * (i + 1) / n_t; o = len(tb.v)
-    tb.v += [(a, y0 + 0.002, PZ + BH + 0.004), (b2, y0 + 0.002, PZ + BH + 0.004), ((a + b2) / 2, y0 + 0.0035, PZ + BH + 0.0072),
+    tb.v += [(a, y0 + 0.002, PZ + BH + 0.004), (b2, y0 + 0.002, PZ + BH + 0.004), ((a + b2) / 2, y0 + 0.0035, PZ + BH + 0.0058),
              (a, y0 + 0.0032, PZ + BH + 0.004), (b2, y0 + 0.0032, PZ + BH + 0.004)]
     tb.f += [(o, o + 1, o + 2), (o + 3, o + 2, o + 4)]; tb.mi += [0, 0]
 tb.obj("tearbar", [M_STEEL])
@@ -543,7 +543,8 @@ P3 = J[None, :] + main2d[:, 0:1] * UJ[None, :] + main2d[:, 1:2] * np.array([0, 0
 P3[:, 2] = np.maximum(P3[:, 2], 0.0009)
 pile_objs = []
 o, _ = ribbon("pile_main", P3, np.repeat(WJ[None, :], len(P3), 0), [M_PILE], v0=s_hang[-1] / PERIOD); pile_objs.append(o)
-foot = [(P3[:, 0].min() - 0.04, P3[:, 0].max() + 0.04, P3[:, 1].min() - 0.04, P3[:, 1].max() + 0.04)]
+E3 = np.concatenate([P3 + WJ * PW / 2, P3 - WJ * PW / 2])
+foot = [(E3[:, 0].min() - 0.01, E3[:, 0].max() + 0.01, E3[:, 1].min() - 0.01, E3[:, 1].max() + 0.01)]
 
 def free_piece(seed, cx, cy, yaw, kind):
     r = random.Random(seed)
@@ -553,23 +554,27 @@ def free_piece(seed, cx, cy, yaw, kind):
         q = np.array([[k * DS, 0.0009 + 0.010 * max(0, math.sin(k * DS * r.uniform(14, 22) + ph)) ** 3] for k in range(n)])
         z0 = 0.0
     else:
-        segs = [(r.uniform(0.03, 0.12), lambda s, t: 0.0), roll_segs(r.uniform(0.035, 0.06), r.uniform(0.022, 0.03), r.uniform(1.2, 2.4))]
+        segs = [(r.uniform(0.04, 0.16), lambda s, t: 0.0), roll_segs(r.uniform(0.05, 0.085), r.uniform(0.026, 0.045), r.uniform(0.8, 1.7))]
         q = turtle(segs, 0.0); z0 = 0.0011 if kind == "rollon" else 0.0
-        if r.random() < 0.4: q[:, 1] *= r.uniform(0.6, 0.85)   # slumped roll
+        q[:, 1] *= r.uniform(0.45, 0.9)                         # loops slump under their own weight
     q[:, 0] -= q[:, 0].mean()
-    P = np.array([cx, cy, z0])[None, :] + q[:, 0:1] * Uv[None, :] + q[:, 1:2] * np.array([0, 0, 1.0])[None, :]
-    P[:, 2] = np.maximum(P[:, 2], 0.0009 + z0)
-    ob, _ = ribbon("pile%d" % seed, P, np.repeat(Wv[None, :], len(P), 0), [M_PILE], v0=r.uniform(0, 1), cup=0.002 if kind != "flat" else 0.0006)
-    return ob, (P[:, 0].min() - 0.045, P[:, 0].max() + 0.045, P[:, 1].min() - 0.045, P[:, 1].max() + 0.045)
+    beta = r.uniform(-0.45, 0.45) if kind != "flat" else 0.0   # loops lean over sideways
+    Zt = np.array([0, 0, 1.0]) * math.cos(beta) + Wv * math.sin(beta); Wt = Wv * math.cos(beta) - np.array([0, 0, 1.0]) * math.sin(beta)
+    P = np.array([cx, cy, z0])[None, :] + q[:, 0:1] * Uv[None, :] + q[:, 1:2] * Zt[None, :]
+    P[:, 2] += PW / 2 * abs(math.sin(beta))
+    P[:, 2] = np.maximum(P[:, 2], 0.0009 + z0 + PW / 2 * abs(Wt[2]))
+    ob, _ = ribbon("pile%d" % seed, P, np.repeat(Wt[None, :], len(P), 0), [M_PILE], v0=r.uniform(0, 1), cup=0.002 if kind != "flat" else 0.0006)
+    E = np.concatenate([P + Wt * PW / 2, P - Wt * PW / 2])
+    return ob, (E[:, 0].min() - 0.008, E[:, 0].max() + 0.008, E[:, 1].min() - 0.008, E[:, 1].max() + 0.008)
 
 def overlaps(a, b): return not (a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2])
 rr = random.Random(5); CXP, CYP = J[0] - 0.02, J[1] - 0.10
 for k in range(3):                                            # older flat lengths underneath
     free_piece(100 + k, CXP + rr.uniform(-0.18, 0.18), CYP + rr.uniform(-0.14, 0.12), rr.uniform(0, math.pi), "flat")
 placed = 0; tries = 0
-while placed < 7 and tries < 400:
+while placed < 6 and tries < 400:
     tries += 1
-    cx, cy = CXP + rr.uniform(-0.26, 0.22), CYP + rr.uniform(-0.20, 0.16); yaw = rr.uniform(0, TAU)
+    cx, cy = CXP + rr.uniform(-0.32, 0.22), CYP + rr.uniform(-0.12, 0.24); yaw = rr.uniform(0, TAU)
     ob, fp = free_piece(200 + tries, cx, cy, yaw, "rollon")
     if any(overlaps(fp, f) for f in foot) or fp[3] > -0.005 and fp[0] > -0.02:   # keep clear of the rack front
         bpy.data.objects.remove(ob); continue
@@ -631,9 +636,9 @@ def light(name, kind, loc, energy, col, size=0.1, aim=None, spot=None, blend=0.6
     if aim is not None: o.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return o
 WARM = (1.0, 0.80, 0.60)
-light("key", 'SPOT', (-0.42, -0.50, 2.25), 260, WARM, 0.06, aim=(-0.16, -0.06, 0.40), spot=46, blend=0.75)
-light("rim", 'AREA', (-0.55, 1.05, 1.55), 45, lin("#3B82F6"), 0.6, aim=(-0.15, -0.05, 0.75), size_y=0.35)
-light("fill", 'AREA', (-1.8, -1.6, 2.4), 70, lin("#7b4fe0"), 2.0, aim=(-0.1, 0.0, 0.6))
+light("key", 'SPOT', (-0.40, -0.46, 2.25), 520, WARM, 0.05, aim=(-0.16, -0.08, 0.45), spot=38, blend=0.55)
+light("rim", 'AREA', (-0.30, 0.75, 1.85), 9, lin("#3B82F6"), 0.25, aim=(-0.15, -0.08, 0.55), size_y=0.25)
+light("fill", 'AREA', (-1.8, -1.6, 2.4), 22, lin("#7b4fe0"), 2.0, aim=(-0.1, 0.0, 0.6))
 light("aisle", 'AREA', (2.2, -0.9, 3.1), 160, (0.88, 0.93, 1.0), 0.5, aim=(2.2, -0.9, 0.0), size_y=4.0)
 pl = light("pulse", 'POINT', (BX, -0.075, 2.0), 0.0, lin("#22D3EE"), 0.012)
 
