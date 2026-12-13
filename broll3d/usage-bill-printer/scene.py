@@ -534,12 +534,12 @@ def roll_segs(r0, r1, turns):
 M_PILE = paper_mat("paper_pile", tint=0.55)
 J = HP[-1]; WJ = Wf[-1]; WJ = WJ - WJ[2] * np.array([0, 0, 1.0]); WJ /= np.linalg.norm(WJ)
 UJ = np.cross(np.array([0, 0, 1.0]), WJ)
-if np.dot(UJ, np.array([-0.62, 0.78, 0.0])) < 0: UJ = -UJ
+if np.dot(UJ, np.array([-0.78, -0.62, 0.0])) < 0: UJ = -UJ      # lies down toward the lens
 RJ = ZJ - 0.0012
 NARC = int(math.pi / 2 * RJ / DS) + 1
-main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.13, lambda s, t: 0.0),
-                 roll_segs(0.068, 0.044, 1.25)], -math.pi / 2)
-main2d[NARC:, 1] *= 0.7                                       # the loop has slumped
+main2d = turtle([(math.pi / 2 * RJ, lambda s, t: 1.0 / RJ), (0.17, lambda s, t: 0.0),
+                 roll_segs(0.065, 0.05, 0.55)], -math.pi / 2)
+main2d[NARC:, 1] *= 0.55                                       # the loop has slumped
 side = 1.0 if np.dot(np.cross(UJ, np.array([0, 0, 1.0])), WJ) > 0 else -1.0
 P3 = J[None, :] + main2d[:, 0:1] * UJ[None, :] + main2d[:, 1:2] * np.array([0, 0, 1.0])[None, :]
 P3[:, 2] = np.maximum(P3[:, 2], 0.0009)
@@ -556,7 +556,7 @@ def free_piece(seed, cx, cy, yaw, kind):
         q = np.array([[k * DS, 0.0009 + 0.010 * max(0, math.sin(k * DS * r.uniform(14, 22) + ph)) ** 3] for k in range(n)])
         z0 = 0.0
     else:
-        segs = [(r.uniform(0.04, 0.16), lambda s, t: 0.0), roll_segs(r.uniform(0.05, 0.085), r.uniform(0.026, 0.045), r.uniform(0.8, 1.7))]
+        segs = [(r.uniform(0.04, 0.16), lambda s, t: 0.0), roll_segs(r.uniform(0.035, 0.075), r.uniform(0.024, 0.04), r.uniform(0.7, 1.6))]
         q = turtle(segs, 0.0); z0 = 0.0011 if kind == "rollon" else 0.0
         q[:, 1] *= r.uniform(0.45, 0.9)                         # loops slump under their own weight
     q[:, 0] -= q[:, 0].mean()
@@ -571,10 +571,10 @@ def free_piece(seed, cx, cy, yaw, kind):
 
 def overlaps(a, b): return not (a[1] < b[0] or b[1] < a[0] or a[3] < b[2] or b[3] < a[2])
 rr = random.Random(5); CXP, CYP = J[0] - 0.02, J[1] - 0.10
-for k in range(3):                                            # older flat lengths underneath
-    free_piece(100 + k, CXP + rr.uniform(-0.18, 0.18), CYP + rr.uniform(-0.14, 0.12), rr.uniform(0, math.pi), "flat")
+for k in range(6):                                            # older flat lengths underneath
+    free_piece(100 + k, CXP + rr.uniform(-0.22, 0.22), CYP + rr.uniform(-0.10, 0.22), rr.uniform(0, math.pi), "flat")
 placed = 0; tries = 0
-while placed < 6 and tries < 400:
+while placed < 10 and tries < 1500:
     tries += 1
     cx, cy = CXP + rr.uniform(-0.30, 0.25), CYP + rr.uniform(-0.12, 0.30); yaw = rr.uniform(0, TAU)
     ob, fp = free_piece(200 + tries, cx, cy, yaw, "rollon")
