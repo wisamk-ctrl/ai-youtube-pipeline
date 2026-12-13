@@ -62,7 +62,7 @@ Add to this file whenever a run teaches something. Editorial lessons for the scr
 | Artifacts | Named `week-<week>`; kept 90 days (the public-repo maximum, was 30); anyone can download them while the repo is public |
 | Cancel stale runs before acting on their output | Repair phrase keys depend on the code version; clips were made only after a run on current code |
 | Parallel agents in one checkout | Unfinished work goes to a `wip/` branch, never main (main is what the weekly run uses); review + full tests before main |
-| This session's sandbox | Cannot download artifacts or HeyGen CDN files → previews come through the `previews` branch |
+| This session's sandbox | Cannot download artifacts or HeyGen CDN files → previews come through the `previews` branch (text, pictures) and the `preview-media` release (videos, Shorts, voice reads; release downloads work here) |
 | Billing | GitHub Actions minutes ran out on a private repo → repo made public (founder: stays public for now) |
 | Two runs for one week race (review #13) | The later upload of `week-<week>` wins → `concurrency:` per week in `weekly.yml` (queue, never cancel); one group for all `preview` runs (they force-push one branch) |
 | A stray script run can shadow a rendered week | The render job takes the *newest* `week-<week>`; a script run's video-less upload would win → the script job refuses when the newest artifact holds `talking_head.mp4`, unless `force: true` |
@@ -1344,9 +1344,54 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - **Enforced in:** `pipeline/breaking_ar.py` `SYSTEM` ("Clear before short": say what the English makes certain, idioms
   by meaning, no word heard two ways, the closing question opens «طيب، بعد هالخبر،») and `CHECK` (those few words are
   not unfaithful). Captions take the voice's month names in standard spelling.
-- **Also seen, not fixed here:** photos that fail to download (Wikimedia 429) are replaced by a plain animation and the
-  visual check passes it; the Amodei Short showed no picture of him for about 20 seconds.
+- **Also seen, fixed the same day (next entry):** photos that fail to download (Wikimedia 429) were replaced by a plain
+  animation and the visual check passed it; the Amodei Short showed no picture of him for about 20 seconds.
 
+## 2026-12-11: a photo that cannot be shown left an empty backdrop (the Amodei Shorts)
+- **What was on screen.** `2026-12-11-brk-amodei-time-person-year-en`: Amodei's photo for 5 s, then 13 s of house
+  animation under the Anthropic, OpenAI and Sam Jacobs lines. Its Arabic twin: 22 s of house animation from the first
+  frame, no photo at all. The log had one warning (the Sam Jacobs 429).
+- **Four causes, one per kind of shot** (read from the renders' `shots.json` on the `previews` branch):
+  1. *Buildings.* "Anthropic headquarters" and "OpenAI headquarters" are not in `config/photo_pins.yaml`, so by rule no
+     photo is searched. The fallback was `house()` (network, then backdrop), written only as a shot note, never logged.
+  2. *A refused download.* Commons found a "Sam Jacobs" file; `upload.wikimedia.org` answered 429 to every try, on three
+     renders six hours apart, while Amodei's 1920 px thumbnail (another host) came through in the same seconds. The
+     exception went to the general "asset failed" handler: house backdrop.
+  3. *The Arabic twin lost its opening photo before any download.* Arabic captions show each name's Latin spelling in
+     brackets («داريو أمودي (Dario Amodei)»). `visuals.word_clock` counted those as spoken words (97 for 88), the clock
+     ran fast, «photo Dario Amodei» ended at 2.4 s instead of 5.7 s, fell under the 3 s minimum and was merged into
+     "Anthropic headquarters" by `_only_faces` with no note. Every Arabic episode with glossed names had its shots cut
+     early by the same drift.
+  4. *The waits were not waited.* `fetch_photo` took Wikimedia's `Retry-After` in place of its own 20/60/120 s, so
+     four tries were over in about 30 s (the timing table shows 32 s of photos in each run).
+- **Now** (`pipeline/post/visual_assets.py` `photo_card_text`, the photo branch of `build`):
+  - a person whose photo cannot be had (no reusable file, or still refused) gets the name card unpinned officials
+    already had: name and role from the label, in the episode's language;
+  - a building with no pin gets a title card with the company's name alone ("OpenAI", never "OpenAI headquarters",
+    which the founder rejected as a placeholder on 2026-11-28); an Arabic episode writes it as its script spells it
+    («أوبن إيه آي{OpenAI}», `script_format.latin_name_map`) and otherwise in Latin. This replaces the 2026-11-28
+    choice of the house animation for these shots: the 2026-12-01 rule (a card, never a filler) is the later one;
+  - every fallback is logged at WARNING with the shot and the reason, `house()` shots included;
+  - `word_clock` leaves the bracketed Latin glosses of an Arabic caption out of the count (English captions unchanged).
+    Arabic episodes rendered again will cut each shot on its own line, up to a few seconds later than before.
+- **Wikimedia 429** (`pipeline/post/photos.py`): the User-Agent now follows Wikimedia's policy (project name, the
+  repository's URL as contact, no email); our wait is the longer of ours and `Retry-After`; a file still refused is
+  asked for once more as a standard 1280 px thumbnail; a fetched file is written whole or not at all. **Not proven:**
+  why that one file was refused. The container that made this change cannot reach Wikimedia, so the cause (the old
+  generic User-Agent, the full-size original on `upload.wikimedia.org`, or two to five Shorts rendering at once from
+  GitHub's shared addresses: the twins start 4 s apart, and the 07:24 batch was five) is inferred from the logs.
+  The `utm_` parameters are Wikimedia's own and were also on the thumbnail that worked.
+- **Check before trusting the search:** the refused file was `Usafa-2025_…_Sam_Jacobs_(1).jpg`. The title matches the
+  name, but "USAFA 2025" suggests another Sam Jacobs than TIME's editor. A common name is not proof of the person:
+  pin people in `config/photo_pins.yaml` when a Short matters.
+- **The visual check disagreed with itself** (flagged the English Short, passed the Arabic one with the same empty
+  frames). Nothing in code said an empty shot under a photo cue is a fault; `no_photo_found` (2026-12-02) even dropped
+  the model's `not_the_subject` doubts on such shots. The English flag survived only because the model filed it under
+  `other`; the Arabic run's doubt was dropped or cleared. Now `visual_check.photo_fallback` reads the edit's own
+  notes: a name or title card is one of our cards (no model call, no flag), and house footage under a photo cue is a
+  `blank` flag made in code (`missing_photos`), major, in every language. The brief also names it.
+- **Rule:** a fallback that changes what the viewer sees is logged where it happens, and a fault code can know is
+  flagged by code, never left to how a model words it.
 
 ## 2026-12-11: three preview runs hung 360 minutes each, and the health report hid its own alerts
 - **What happened:** on 1 December three `preview` runs sat until GitHub's 6-hour default killed them (18 runner-hours
@@ -1415,3 +1460,314 @@ re-voicing 16. Two renders had failed on a 4K-only label fault and one had the f
 - Since sentences are voiced one by one (2026-12-09), a pause after a full stop was sent alone and HeyGen refused it
   (HTTP 400). A pause now rides with its neighbour (tts.tagged_sentences, tested).
 - GitHub now refuses pushes carrying the founder's personal email: commit with the GitHub no-reply address.
+
+## 2026-12-11: half-price batches and a prompt cache that is read (quality-neutral savings)
+- **Seen:** 214 of 228 Claude calls of a week read 0 cache tokens. The critic's samples ran one after another and a
+  medium-effort sample can pass 5 minutes, so the 5-minute cache had expired by the next sample; its voice-lint
+  notes sat inside the rubric, so the ~10k-token brief changed every round. The reviewer's ~11k-token brief was never
+  marked. Single calls (the English critic, a breaking Short's second look) paid cache writes nobody read. The radar,
+  the ranking judge, the inbox and the explainer scripts waited on nobody, yet paid the full price.
+- **Fix (`pipeline/batching.py`, same models, effort, prompts and samples):**
+  - Message Batches at half price for the radar's tagging, the judge's runs, the daily inbox sort and an explainer
+    series written in lockstep (every draft, critique and revision stage as one batch). Each batch goes through the
+    spend guard: `client.messages.batches.create` is priced at the batch price and checked against the run and day
+    caps before it is sent, its estimate is held until the answers are read, and each answer is metered at the
+    batch price (`budget._Batches`, `usage.BATCH_PRICE_FACTOR`). Structured outputs: the schema is sent as
+    `parse()` sends it and the answer validated with the same Pydantic model. A batch not done by its deadline
+    (`batch.sites.<site>.deadline_minutes`) is cancelled, its finished answers kept, the rest sent as normal calls.
+    `batch.enabled: false` (or a site's own switch) puts everything back as it was. Calls with refusal fallbacks
+    (writer, reviewer, director) are never batched.
+  - Cache: the critic's samples start once the first has begun streaming (`batching.staggered`), the brief is kept
+    for an hour and the voice-lint notes go after the script; the reviewer's brief is kept for an hour; the judge's
+    runs share their stories through the cache when they are not batched; the visual finder sends its first group
+    alone; single calls mark nothing.
+- **Check after the first live week:** usage.json `cache_read` on critic and review pass > 0 and `batch_calls` on
+  extract / rank / inbox; and re-score reviewed/2026-W49 (phase `score`) to see the critic's scores do not move now
+  that the lint notes follow the script instead of the rubric.
+- **Rule:** a call nobody waits on goes through `batching.run`; calls that share a prefix start after the first has
+  begun streaming; a cache mark goes only where a second call will read it.
+
+## 2026-12-11: savings on the quick phases and on recurring face lines (founder-approved)
+- **What it cost:** `voicelisten` (123 runs) went through the whole render job: the week's artifact downloaded
+  (W48-en: 5.5 GB, 48 to 376 s) and all of output/ zipped and uploaded again; publish and announce uploaded it again
+  too, and all three restored the 1.5 GB Whisper cache they never use. The face store was per week, so a recurring
+  face line was bought again in every episode: the standing host introduction (text 8c244d0c, chunk 03-face) was paid
+  for in three episodes, about $1 each (about 10 s at $0.09 to $0.10 a second).
+- **Lighter quick phases (`weekly.yml`, `scripts/week_files.py`, `tests/test_week_files.py`):**
+  - voicelisten reads text files only (traced, and proved by an audit hook on every file a voicelisten opens): it reads
+    them out of the artifact's zip by HTTP range (`week_files.py pick`). Any doubt fails that step and the whole
+    artifact comes down as before. Its audio comes from the voice-<week> release, never from the artifact.
+  - voicelisten, publish and announce no longer upload output/ again: their text files go up as `light-week-<week>`
+    (youtube.json, the "one upload per week" guard; newsletter.md; voice.yaml; the voice pack). Every render-job run lays
+    the newest of them over the week's artifact when it is newer, so the next run sees exactly what a full re-upload
+    would have carried. Not carried: `linkedin_episode.mp4`, a cache no green announce reads again.
+  - None of the three restores the Whisper cache. They keep the render image: they need ffmpeg (audio join, the listen
+    file, LinkedIn's lighter copy), and the image's setup (44 s) beats apt's (76 s to 9 min).
+  - **A live run must confirm:** the pick's log line ("Picked N small files ... MB read of ... MB": GitHub's storage
+    link honours range requests), the next assemble's "small files of a later light run" step, and that a second
+    `publish` of a week still says "Already uploaded".
+- **Shared face store (`pipeline/video/faces.py`, `tests/test_faces_shared.py`):** release `voice-shared`,
+  `faces_shared.yaml`. Key: the weekly key (text_sha, picture link, engine) plus the picture's own bytes, the voice
+  that spoke the line (`voice_sig`, written by the voice step since today: provider, voice, model, settings) and the
+  clip format. Asked before buying, written after (with a copy of the audio the clip was made from). A clip is reused
+  **with that audio**, its length and word timings, because the picture's lips follow that take; voicelisten takes it
+  too, so the listen file plays what the render keeps. A week that bought its own clip keeps it. Lines voiced before
+  today name no voice and are never shared: the intro is bought once more, then never again. Off with
+  `video.heygen.face_shared: false`.
+- **The founder's standing intro changed on 2026-12-11 for the GITEX wrap only:** that episode's intro is new text, so a
+  new key: bought once for it, and the standing intro keeps its own shared clip for every other week. Never "fix" a
+  shared clip by editing the store: change the line, and it is a new clip.
+- **Rule:** a run that only reads text must not pay for the week's videos, and a clip paid for once is found by every
+  episode that would buy the very same clip.
+
+## 2026-12-11: the repo reached 7.4 GB because of the previews branch
+- **Measured** (REST API): repo size 7,438,300 KB. The `previews` branch held 139 commits (all since 2026-12-01) and
+  2,660 distinct files totalling 7.73 GB, of which 7.55 GB were MP4s (episode previews 6.97 GB, Shorts in
+  `<week>-files/` 0.40 GB, `fetch/` 0.18 GB); its current tree was only 2.43 GB. Video does not compress or delta in
+  git, so every preview (30-90 MB, about ten a day) stayed in the history for good. `main` is 66 MB;
+  `data/news_watch.json` (7.9 MB, 290 commits since 2026-11-17, 12 a day) packs to about 30 KB per version, so it
+  is churn, not size.
+- **Cause:** `scripts/preview.sh`'s 2.5 GB cap bounded the branch's tree, not its history.
+- **Enforced in:** `scripts/preview_media.py` (videos, Shorts and voice reads are assets of the rolling release
+  `preview-media`, replaced in place, the oldest pruned past 20 GB or 900 assets), called by `scripts/preview.sh`
+  before the branch push; the branch keeps text and pictures only, an older copy of a moved file leaves it, and a
+  video-only preview makes no branch commit. Links: `scripts/review_issue.py`, `scripts/breaking_issue.py`;
+  `visual-check.yml` reads the release first. `tests/test_preview_media.py` runs preview.sh against a local remote.
+- **Still to do (founder's approval):** the one-off history cleanup of the branch (a force-push); until then the
+  repo stays at its size, it just stops growing by the videos.
+- **Rule:** nothing binary and recurring is committed; it goes to a release asset (as voice-, listen- and social-
+  releases already do).
+
+## 2026-12-11: the 4K final on the founder's Mac, with no key on the laptop (built, not yet run on the Mac)
+- **What a missing key used to mean:** without `HEYGEN_API_KEY` or `ELEVENLABS_API_KEY`, the render quietly changed
+  route. `eleven` turned off, so the HeyGen voice took over. `faces_on` turned off, so no face clips were attached.
+  `voice_week` and `face_week` refused at once, even when every line and clip was kept. Without `PIXABAY_API_KEY`,
+  every stock shot became a house shot ("no stock key"). Without `ANTHROPIC_API_KEY`, a director cache miss became
+  the rule-based shots. On GitHub the keys are always there, so none of this showed. On a machine without keys the
+  result would have been a different video, with no error.
+- **Rule:** a key decides whether something can be **bought**, never which route a render takes. With `LOCAL_RENDER=1`
+  (`pipeline/local.py`), anything that would have to be bought or asked for stops the run with `local.Stop`. It is a
+  `SystemExit`, so no `except Exception` catch-all can turn it into a fallback. The message names the GitHub step
+  (`prepare`) that fixes it. A shot that fails to download or draw also stops the run. `--allow-fallbacks` accepts
+  the house shot, as GitHub would.
+- **Where it is enforced:**
+  - `tts.voice_week`, `eleven_tts.voice_week` and `faces.face_week` ask for the key only when something must be bought.
+  - `run_pipeline._heygen_preflight` stops on the Mac when anything is pending.
+  - `run_pipeline._directed` stops on a director cache miss.
+  - `visual_assets.offline_stock` replays the stock answers that `prepare` recorded (`stock_index.json`, every search
+    and every pinned or last-picked id). A search it has no answer for stops the run.
+  - Tests: `tests/test_local_render.py`.
+- **Phase `prepare`** (weekly.yml):
+  - It runs the voice and the face clips, the gates and the director, records the stock answers, and renders nothing.
+  - It uploads `kit-week-<week>`: the week's folder without media, a few MB, instead of the 0.2–5 GB week artifact.
+  - `local_kit.json` holds the reviewed script's SHA, so the Mac refuses a kit made for another script.
+- **The Mac's video goes on a DRAFT release `final4k-<week>`:**
+  - Why a draft: `voice-<week>` releases are public, and an episode must not be public before its slot.
+  - The video is cut into parts under GitHub's 2 GiB file limit, each part and the whole checked by SHA-256. The
+    manifest is uploaded last, so an unfinished upload is never published.
+  - The publish run takes the video with `local_video=final4k-<week>` (`scripts/local_release.py fetch`).
+- **One episode, one upload:** `scripts/publish_guard.py` runs before every publish. It reads `data/releases.json` from
+  main through the API, not from the checkout: a queued run's checkout is older than the run before it. It refuses a
+  week that already has a live upload, unless this run's own folder carries that same video (only announcing is left)
+  or `publish_again` is set.
+- **No Apple hardware encoder:** measured on 2026-11-30, it was slower and of lower quality (see that entry).
+- **Not verified:**
+  - anything on the Mac itself: the setup script, Homebrew's ffmpeg filters, fonts under macOS fontconfig, Whisper
+    on arm64;
+  - the render and upload times;
+  - a side-by-side comparison with GitHub's 4K of the same week;
+  - the first `prepare` run on GitHub.
+  - Here, only the 1280x720 test render's card and animation passes ran in local mode. The labels pass did not run:
+    this machine has a Playwright version mismatch.
+
+## 2026-12-11: two faults that only the merged branches showed
+
+Four branches were green on their own (savings on the model calls, savings on the render, the repo size, the Mac render).
+Merged together for one review, two faults appeared that no single branch had.
+
+- **The Mac's 4K final and the announcement (weekly.yml).**
+  - What happened: one branch made `publish` upload only the week's small files (`light-week-<week>`). Another made
+    `publish` fetch the Mac's 4K final into `output/` (`local_video`). Together, the Mac's video existed only inside
+    the publish run. The later `announce` run read the week's older artifact: GitHub's own render, in the draft-first
+    flow the 1280x720 draft. That is the video it would have posted to LinkedIn and Facebook.
+  - Fix: a publish with `local_video` uploads the whole `output/` as `week-<week>` and skips the two light steps.
+  - Enforced by: `tests/test_week_files.py`, the step table for publish with and without `local_video`.
+- **Batch deadlines longer than the job that waits (config/settings.yaml `batch:`).**
+  - What happened: the batch deadlines were set on one branch, the job limits live in the workflows. inbox waited up
+    to 45 minutes in a job with 10 (`inbox.yml`). The judge waited 10 minutes, plus the 90 s grace and the normal
+    calls, in jobs with 10 and 15 (`rank-dry.yml`, `explainer.yml`). A job cut off while it waits leaves the batch
+    running and billed, and the spend is never recorded.
+  - Fix: inbox and ranking_judge wait 4 minutes. radar_extract is off: it saved about 2.5 cents a week and could add
+    15 minutes to the weekly script job (90 minutes). The built-in defaults (`batching.DEFAULTS`) equal the settings.
+  - Enforced by: `tests/test_batch_and_cache_savings.py`. For every site that is on, the wait plus the grace plus
+    4 minutes of headroom must fit the shortest job that starts it. The jobs are read from the workflows' `run:` lines.
+- **Rule:** a green branch says nothing about the other open branches. Before merging several, merge them into one
+  trial branch, run the tests there and read the combined workflow. A setting that makes a job wait (a deadline, a
+  poll) is checked against that job's `timeout-minutes` by a test.
+- **Also fixed in the same review:**
+  - `explainer_episode.write_series`: one episode whose save failed no longer discards the later episodes' paid scripts.
+  - `run_pipeline._prepare_rest`: the stock answers are recorded from the directed script.
+  - `scripts/render_local.py`: the model's key is dropped on the Mac like the others. The Mac's final is therefore
+    not visually checked there (`docs/LOCAL_RENDER.md`).
+- **Looked at and left as it is:** a pronunciation fix does reach a shared face clip. `text_sha` is taken from the
+  text sent to the voice after the tables are applied, and it is part of the shared key
+  (`tests/test_faces_shared.py` holds this for both voices).
+
+## 2026-12-12 — Instagram through our own Meta app
+- **Why:** Reels posted through Composio show only the account's "AI-generated profile" tag, not a per-Reel "AI info"
+  label (checked in the app, 11 Dec). Our own app can set `is_ai_generated` itself.
+- **What Meta gives a new app:** no Instagram-login setup, only the unified login. Its token is a Facebook-login
+  token (`EAA…`), served on graph.facebook.com with the account's id, not `me` on graph.instagram.com.
+  `social.Instagram` takes `base` and `uid` for this; `social.instagram_own_app_poster` uses it when
+  `INSTAGRAM_GRAPH_TOKEN` is set and answers. Tests: `tests/test_social.py` (own app), `tests/test_announce.py`.
+- **A new route must not make posting less reliable:** the token is checked at the start of each run, a refusal
+  before publishing falls back to Composio for that Reel, and a failure at the publish call is `unconfirmed`.
+- **Moving a Page between business portfolios cuts off Composio** (its Facebook access is per portfolio). The
+  `connect` check showed "no Page connected" until AI This Week was ticked under Business integrations.
+- **Not yet proven:** a real Reel through the own app, and whether its "AI info" label shows. Check the first one.
+
+## 2026-12-12 — the direct Facebook route sent no AI label
+- **Found before it went live:** `FacebookPage.post_reel` (our own Page token) never sent the AI-generated flag;
+  only the Composio route did. Setting `FACEBOOK_PAGE_TOKEN` would have dropped the "AI content" label from every
+  Page Reel. No Reel went out that way: the token had never been set.
+- **Fix:** the finish call sends `is_ai_generated` (the name Composio's tool exposes for the same Graph call; Meta's
+  reference was not checked). If Facebook refuses the flag the Reel still posts and the record says
+  `ai_label: refused`. `facebook_poster` takes the relay as a fallback for refusals before publishing; a failure at
+  the publish call is `unconfirmed`. Tests: `tests/test_facebook.py`.
+- **Sign-in link:** `publish_video` removed from `FB_SCOPES` (Meta: "Invalid Scopes: publish_video").
+- **Check on the first Reel through the own token:** the "AI content" label on the Page.
+
+## 2026-12-12 — Facebook sign-in accepted, but no Page listed
+- **Seen:** `connect` → `facebook` exchanged the code, then stopped: "No Page named like 'ai this week' among: none".
+  The consent screen cannot continue with no Page ticked, so a Page was granted and `/me/accounts` still listed none.
+- **Likely cause (not confirmed with Meta's reference):** the Page was moved into the AI This Week business portfolio
+  the same day; Pages held through a portfolio are left out of `/me/accounts` unless the sign-in has `business_management`.
+- **Fix:** `connect.facebook_page` asks for the Page by `social.facebook_page_id` when the list has no match, never
+  takes another Page in its place (one listed Page used to be accepted whatever its name), and on failure prints the
+  Pages listed, Facebook's answer for the id and the permissions granted. Tests: `tests/test_connect_facebook.py`.
+- **If the id lookup is refused too:** add `business_management` to the app's Page use case and to `FB_SCOPES`.
+
+## 2026-12-12 — W50 draft: 15 of 59 stock shots were a plain backdrop, and the visual check named a different few each run
+- **Seen:** four draft renders in a row each "fixed" the shots the visual check flagged, and each new check flagged
+  others. The check reads one frame per shot and its verdict varies; the render's own record (`shots.json`, notes
+  "no stock result") listed all 15 from the first draft on. Two tag fixes also went to the wrong line: a clip that
+  runs on into the next sentence belongs to the tag BEFORE the line the check quotes.
+- **Cause, measured** (`scripts/stock_diag.py`, workflow `stock-diag`, read-only): the director asks for "city
+  skylines of the region" and "people at work", and the footage filter dropped exactly those clips: "Dubai skyline"
+  returned 31 Dubai-tagged clips and kept 2 (the rest fell to "cityscape", "sky", "sea"); "retail staff using a
+  tablet in a shop" kept 1 of 40 ("woman"). Long descriptive searches also return few on-topic clips at all.
+- **Enforced in:** `visual_assets.asked_for`: a search that names a city view or people at work lets those tags
+  through for that search only; NEVER, NO_FIGURES, COUNTRIES and the Gulf-place rule are unchanged
+  (`tests/test_visual_assets.py::test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for`).
+- **Working rule:** after a draft render, read `shots.json` for "no stock result" before trusting the visual check,
+  and fix the tag that owns the clip, not the line under the flagged frame.
+
+## 2026-12-12: the GITEX wrap-up skipped the director and rendered as cards and filler
+- **What happened:** the wrap-up was written by hand in a session with its own `[Visual]` lines: 40 of 43 shots
+  were title and number cards. A script with shot markers counts as directed (`_directed` / `is_directed`), so the
+  director never ran and nothing applied the visual standard. Cards whose narration ran past the 11 s hold were
+  padded with a generic house animation. The founder found it plain on release day; it took three renders
+  (photos and animations, then the filler slots) to fix, each needing a new upload and a hand edit of
+  `data/releases.json`.
+- **Fix:** assemble checks the shot list itself before anything is voiced or rendered (`pipeline/post/shot_gate.py`,
+  `run_pipeline._shot_gate`, `tests/test_shot_gate.py`): a long video may be at most 75 % cards
+  (`post.shot_gate_max_card_share`; directed weeks run 31-61 %), and no card may carry more narration than its hold
+  plus one shot. `reviewed/<week>/visuals_ok.txt` with the founder's reason lets one week pass; Shorts and listen
+  runs are not checked.
+- **Also:** a hand-written or special episode goes through phase `direct` like any week. Episode-folder photos now
+  work as `[Visual: photo Local:<file>]` with a credit in `reviewed/<week>/photos/credits.yaml` (the GITEX
+  media-centre photos, founder's choice for this episode only).
+- **Release-list race:** two publish runs failed to save `data/releases.json` because the release job pushed at the
+  same moment; the uploads were fine and were queued by hand. Fixed 2026-12-13 after it hit W50-en too (run
+  49081565147): the render's checkout is hours old, the release job rewrites the queue every 20 minutes, and both
+  edit one JSON array, so every `git pull --rebase` stopped on a conflict. `scripts/push_main.sh` now registers a
+  git merge driver (`scripts/json_merge.py`, files named in `.gitattributes`: the release queue, `stock_used.json`,
+  `photos_used.json`) that merges entry by entry; a released entry beats a waiting one. Test:
+  `test_push_main_merges_a_release_queue_changed_on_main_meanwhile`. A new JSON file several jobs save goes in
+  `.gitattributes` too.
+- **Then the purple slides (same day):** after the long cards were split, the founder still found "multiple places
+  with a plain purple slide". A shot whose stock search or photo came back empty fell back to the house network
+  animation, rationed to 5 % of the picture (`visuals.house.network_share`), then to the still purple backdrop, and
+  only a note in an internal list said so. Now every fallback is logged with its time and written to
+  `fallbacks.json`; publish refuses a render with a house animation or backdrop in it
+  (`shot_gate.publish_faults`, `youtube_upload.run_publish`) unless `visuals_ok.txt` carries the founder's reason.
+- **After release (same day):** the Arabic upload went out titled «جايتكس» with the same spelling in one chapter line,
+  though `reviewed/<week>/plan.json` already said «جيتكس»: `scripts/apply_reviewed.py` copied the reviewed plan only
+  when the output folder had none, and the render reused the earlier run's plan. The reviewed plan now always wins.
+  The chapter line comes from the script's `[Section]` title, not the plan: the earlier «chapter heading» fix had
+  edited the plan, so the script heading stayed «جايتكس». A written heading is MSA spelling even where the spoken line
+  keeps the voice's form.
+  The English My View photo (meant as the government hall) was a robot head: a photo is checked by looking at it, not
+  by its gallery name. A `Local:` photo replaced under the same name is now made again (the shot cache keys it by its
+  bytes, `visual_assets.shot_cache_key`).
+
+## 2026-12-12 — our own B-roll library: 20 clips made in code, and the HeyGen clips lived only on HeyGen's links
+- **Seen:** the founder asked for a library every video can pick from. Twenty new clips were made in code (HTML +
+  Canvas/WebGL, rendered by headless Chromium and ffmpeg) on one machine, two renders at a time; their sources,
+  masters and notes lived only in that machine's folders. The 20 older HeyGen clips existed only as
+  `resource2.heygen.ai` links in `config/clip_library.yaml`, which HeyGen may expire. The clips' own notes guessed
+  episode names that do not exist (`s2e05-gulf-data-centre-boom`).
+- **Now:** sources in `broll/<slug>/` (npm packages listed, never `node_modules`; generated data built by
+  `npm run build`), the renderer in `scripts/broll_render.py`, one catalogue `broll/catalog.yaml` (40 clips, real
+  reviewed/ folder names in `episodes`, checked by `tests/test_broll_library.py`), and `config/clip_library.yaml`
+  generated from it (`scripts/broll_catalog.py`, `--check-urls` for dead links). Masters go on releases, never git:
+  `broll-v2` (4K), `broll-v1` (1080p), `broll-heygen` (our copies), by `scripts/broll_publish.py` or the
+  `broll-render` workflow (one job per clip). A master counts as finished only when its contact sheet is newer
+  than the mp4 and no render is writing it: the mp4 appears first.
+- **Library first:** a stock shot whose search names a library clip's subject (two or more shared subject words and
+  at least half the search's; colours, light, "data", "animation" do not count) takes the clip before any stock
+  search, each clip at most once an episode, shared with the house fallback. A pinned or kept clip stays; clips
+  that show one event (an outage, a breach) are `by_key_only`; the director sees every key with its "not under"
+  note and may ask by key. A light theme once skipped clips on the house violet ground; since the founder's call
+  on 2026-12-13 (paper option C) the paper explainers take them as dark full-screen shots, and the director's
+  list marks them so.
+- **Blocked in the agent session:** release creation and the HeyGen host were refused there (HTTP 403 from GitHub
+  for releases; the session's network for `resource2.heygen.ai`), so the masters were not uploaded from it.
+  Working rule: a cloud agent session may not be able to create releases; plan the upload through the workflow
+  or a machine where `gh release create` works, and keep the only copy of a render out of a disposable container.
+
+## 2026-12-12 — the GITEX wrap's announce failed twice, for three separate reasons
+
+- **English (#278): a YouTube id can start with `-`.** `--video-url -JWxjh1YUh8` reads to argparse as a new option,
+  so the phase died before doing anything. The render step now passes `--video-url=<id>` as one word; a test runs
+  the workflow's own line with such an id.
+- **Arabic (#281): Facebook refused the episode as one request (HTTP 413)** on the first run of the native Page-video
+  path. LinkedIn had already posted. `FacebookPage.post_video` now uploads in the chunks Facebook asks for
+  (`upload_phase` start → transfer → finish, in Meta's Page Videos reference), which needs only the Page token.
+  Meta's newer Resumable Upload API was not used: its docs show a user token, which the pipeline does not keep.
+  Meta documents no single-request size limit. Unverified until the next announce runs.
+- **The alert said "failed before the pipeline ran", and it had.** The error quoted the Graph path, which holds the
+  Page id; the id is a repo secret, so GitHub dropped the whole `error` output ("Skip output 'error' since it may
+  contain secret"). Facebook errors now say `<page>`, and the alert's fallback names both causes.
+- Working rule: a value stored as a secret must never appear in an error message, even one that is not secret.
+
+## 2026-12-12 — review of the week's posting code: a token could reach the public queue, and a crash could double-post
+
+- **Token in the queue (H1).** Instagram and Facebook reads send `access_token` in the query string. When a
+  connection fails, requests quotes the whole URL, and that text was stored as the record's `error` or relay
+  `note` in `data/social_queue.json`, a public file, then copied into issues by `breaking-post.yml`. No token was
+  ever committed. `save_queue` now scrubs every posting record (secret-looking environment values, and any
+  `access_token=` / OAuth / Bearer value), and `post_due`'s run lines are scrubbed too.
+  Still open: moving the token into an `Authorization` header. That needs a live check that graph.instagram.com
+  accepts it.
+- **Lost posts (H2).** A failed file download for one Short escaped `post_due`, and the hourly run saved the queue
+  only at the end, so Shorts already posted that hour were posted again the next hour. A fetch failure now skips
+  that Short only (no attempt counted), and `scripts/social.py` saves the queue in a `finally`.
+- Still open from the same review: a cancelled job (timeout) still loses unsaved records (H3); Composio and Buffer
+  publish errors can be retried into a second post (H4); the settle step rarely runs (M1); a name match can pick
+  the wrong Page (M3); the old `INSTAGRAM_TOKEN` route still wins (M4).
+
+## W50 first comments linked the wrong episode (2026-12-13)
+- The Arabic W50 comment was in English and linked the English W50 (its own twin); the English one linked the Arabic
+  GITEX wrap. `scripts/release.py` took the newest public episode in any language, and the text had no Arabic.
+- Fixed: the link is the newest public episode in the same language and not the same story
+  (`week_language`, `story_week`); the Arabic edition's comment uses `publish.first_comment.ar` (written Arabic).
+  Enforced by `tests/test_release_first_comment.py`. Before pinning a first comment, read it.
+
+## End screens: where the two elements fit on our end card (2026-12-13, W50)
+- Added in Studio (Editor → End screen) over the 15 s end card only: start = duration − 15 s.
+- Video element "Best for viewer" (not "Most recent upload": that can be the other language's edition), at its
+  minimum size, low in the middle between the portrait and the right column.
+- Subscribe element in the striped gap above it, between the portrait ring and the title. Not at the right edge: the
+  circle is too big for the margin and covers the title or the Subscribe/«اشترك» button (the Arabic column is
+  right-aligned, so the bottom-right corner hides «اشترك» entirely).

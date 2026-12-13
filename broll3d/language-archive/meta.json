@@ -1,0 +1,34 @@
+{
+  "slug": "language-archive",
+  "key": "endless archive hall, cyan pulses run toward gold",
+  "says": "A language model has in effect read everything: a vast archive of books and paper, with soft pulses of light running along every shelf and gathering toward one gold point in the distance, the model's distilled understanding.",
+  "topics": [
+    "what is an LLM",
+    "large language models",
+    "training data",
+    "pretraining",
+    "reading the internet",
+    "knowledge",
+    "text corpus",
+    "tokens",
+    "how chatbots learn",
+    "Arabic and English text"
+  ],
+  "avoid": "Lines about a specific company, model or library; lines about chips, data centres or robots; anything claiming the model remembers or copies individual books word for word.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 97,
+  "sec_per_frame_1440": 174,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#D9B13B",
+    "warm white 2700K",
+    "indigo/violet haze #6F4FD8 / #0D0A22"
+  ],
+  "timing_note": "GitHub runner, per frame incl. scene build, sync, OIDN (accurate, albedo+normal): 1440p 174 s on AMD EPYC 7763 x4 (light tree off, diffuse bounces 0, glossy 1); 1080p stills 95-98 s on EPYC 7763, 71-73 s on EPYC 9V74. The same 720p frame ran about 1.9x faster on EPYC 9V45 than on 7763, so 1440p is about 90-95 s on the fast class. This is over the 90 s budget on the slow class at the 16 spp floor.",
+  "lens": "35mm full frame, f/2.8, 7 blades, focus 5.5 m",
+  "loop_check": "frames 1 vs 300 at 640x360: mean abs diff 4.8/255 (one frame of dolly + pulse travel + grain); the world, the camera keys and the pulses are exactly periodic, so frame 301 == frame 1 by construction"
+}

@@ -8,6 +8,7 @@ The request stays open until the audio is ready. 30 requests a minute per member
 retried with backoff (following Retry-After when sent)."""
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import re
@@ -244,6 +245,11 @@ def _current_shas(text: str, style: dict[str, Any] | None, cfg: dict[str, Any] |
         return (text_sha(pronounced(text) + sig, style),)
     if names is not None and not (cfg and cfg.get("language") == "en"):   # the Arabic voice reads Latin names
         return (text_sha(arabic_said(text, names), style),)
+    if cfg and cfg.get("language") == "en":
+        # Only the key voice_week stores: the text as the voice is given it. The raw-text key was accepted here
+        # too, so a new entry in config/pronunciations_en.yaml left an already-voiced week "current" and the line
+        # was never voiced again (found in the branch review, 2026-12-11; W50-en's Türkiye and Koç, 2026-12-12).
+        return (text_sha(pronounced(text), style),)
     return (text_sha(text, style), text_sha(pronounced(text), style))
 
 
@@ -264,7 +270,10 @@ def _arabic_setup(cfg: dict[str, Any], en: bool) -> dict[str, Any] | None:
     if not en or not e.get("arabic_names"):
         return None
     key, vid = os.environ.get("ELEVENLABS_API_KEY", ""), str(e.get("names_voice_id") or "")
-    if not key or not vid:
+    from pipeline import local
+    # On the founder's Mac there is no key (2026-12-11), yet a line is voiced the same way as on GitHub, so its key
+    # (text_sha) matches what is kept: without this a missing key would turn the names off and re-voice the week.
+    if not vid or (not key and not local.on()):
         log.warning("Arabic names: no ELEVENLABS_API_KEY or names_voice_id, HeyGen says them with the pronunciation file")
         return None
     from pipeline.video import arabic_names
@@ -424,9 +433,8 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     sentences it has not got. A chunk of several sentences is joined with short gaps and published on the release; a
     one-sentence chunk keeps HeyGen's own link, as before."""
     from pipeline.video import store as store_mod
+    from pipeline import local
     key = key or os.environ.get("HEYGEN_API_KEY", "")
-    if not key:
-        raise RuntimeError("HEYGEN_API_KEY is not set: the voice step cannot run on its own")
     voice, model, en = _setup(cfg, style)
     if not voice:
         raise RuntimeError("no voice id for this language in video.heygen")
@@ -436,13 +444,25 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
     out: dict[str, Any] = {}
     ar = _arabic_setup(cfg, en)   # founder 2026-12-05: Arabic names in the trained ElevenLabs voice, the rest HeyGen
     extra = {"opts": speech_opts(style)} if speech_opts(style) else {}
+    # The voice a line was spoken with (2026-12-11): with text_sha, what lets another episode reuse its face clip
+    vsig = "heygen:" + hashlib.sha256(f"{voice}|{model}|{'en' if en else 'ar'}|{sorted((speech_opts(style) or {}).items())!r}"
+                                      .encode("utf-8")).hexdigest()[:12]
     sf = store_path(dest)
     st = (store_fn or store_mod.load)(sf, tag)
+    plans = plan(chunks, cfg, dest, style, names, ar)
+    # Founder 2026-12-11: the key is needed only when something must be bought. A week whose every line is kept (in
+    # voice.yaml or the sentence store) is voiced without one, which is how the founder's Mac renders (no keys there).
+    buying = [p["chunk"]["id"] for p in plans if not p["kept"]
+              and (p["sig"] or any(k not in st for _, k in p["sentences"]))]
+    if buying and not key:
+        if local.on():
+            local.needs_purchase(f"HeyGen speech for {', '.join(buying)}", week)
+        raise RuntimeError("HEYGEN_API_KEY is not set: the voice step cannot run on its own")
     dirty = False
     joined: dict[str, tuple[Path, dict[str, Any]]] = {}
     work = dest.parent / "heygen"
     try:
-        for p in plan(chunks, cfg, dest, style, names, ar):
+        for p in plans:
             c, sha = p["chunk"], p["sha"]
             if p["kept"]:   # an unchanged line keeps its audio and its face clip (founder 2026-11-29)
                 out[c["id"]] = p["kept"]
@@ -455,7 +475,7 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
                                                              model, **extra)[0])
                 log.info("Voiced %s: %.1f s, with %d Arabic name(s) from ElevenLabs", c["id"], secs,
                          sum(k == "ar" for k, _ in p["pieces"]))
-                out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha}
+                out[c["id"]] = {"audio": url, "duration": round(secs, 3), "text_sha": sha, "voice_sig": vsig}
                 continue
             new = 0
             for s, k in p["sentences"]:
@@ -465,14 +485,15 @@ def voice_week(chunks: list[dict[str, Any]], cfg: dict[str, Any], dest: Path, ke
                     dirty, new = True, new + 1
             ents = [st[k] for _, k in p["sentences"]]
             if len(ents) == 1:
-                out[c["id"]] = {"audio": ents[0]["url"], "duration": ents[0]["duration"], "text_sha": sha}
+                out[c["id"]] = {"audio": ents[0]["url"], "duration": ents[0]["duration"], "text_sha": sha,
+                                "voice_sig": vsig}
             else:
                 work.mkdir(parents=True, exist_ok=True)
                 files = [fetch_fn(e["url"], work / f"s-{k}{Path(str(e['url']).split('?')[0]).suffix or '.wav'}")
                          for e, (_, k) in zip(ents, p["sentences"])]
                 f = work / f"{week}-{c['id']}-{sha[:8]}.wav"
                 secs = join_fn(files, f) or (sum(float(e["duration"]) for e in ents) + GAP * (len(ents) - 1))
-                joined[c["id"]] = (f, {"duration": round(secs, 3), "text_sha": sha})
+                joined[c["id"]] = (f, {"duration": round(secs, 3), "text_sha": sha, "voice_sig": vsig})
             log.info("Voiced %s: %d sentences (%d new)", c["id"], len(ents), new)
             if dirty:   # paid for: its index goes on the release before anything else can fail
                 store_mod.save(sf, st, tag, publish_fn)

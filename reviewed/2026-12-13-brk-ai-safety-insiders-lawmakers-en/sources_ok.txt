@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-13 01:08 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Former OpenAI and Anthropic safety staff now target lawmakers.  ← TechCrunch (2f46df91b6)
+- (2) Both joined Encode, a nonprofit pushing responsible AI, TechCrunch reports.  ← TechCrunch (2f46df91b6)
+- (3) Gavin Weinberg resigned from Anthropic to join the group.  ← TechCrunch (2f46df91b6)
+- (4) Jasmine Wang says OpenAI fired her under suspicious circumstances.  ← TechCrunch (2f46df91b6)
+- (5) Weinberg says the labs are locked in a race.  ← TechCrunch (2f46df91b6)
+- (6) Encode co-sponsors California's SB 27, the Keeping Human Control of AI Act.  ← TechCrunch (2f46df91b6)
+- (7) It could let the state limit compute for frontier AI research.  ← TechCrunch (2f46df91b6)
+- (8) Should Gulf firms trust AI labs to police themselves?  ← regional line, no facts

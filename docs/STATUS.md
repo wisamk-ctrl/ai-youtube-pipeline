@@ -130,6 +130,15 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   - It downloads the approved week's files, renders natively on Apple silicon with the same encoder and settings as GitHub, uploads the master, and release publishes it.
   - No API keys go on the laptop.
   - **Test first:** time one real episode against GitHub and compare the two side by side.
+  - **Built 2026-12-11, not yet run on the Mac:** `docs/LOCAL_RENDER.md` holds the founder's steps.
+    - One-time: `bash scripts/setup_local_mac.sh`.
+    - Each week, step 1, on GitHub: phase `prepare`. It voices the week, buys the face clips and records the stock
+      answers; it renders nothing.
+    - Step 2, on the Mac: `.venv/bin/python scripts/render_local.py <week>`. It renders the 4K and uploads it to the
+      draft release `final4k-<week>`.
+    - Step 3, on the Mac: `... --publish`. It starts weekly.yml `publish` with `local_video=final4k-<week>`.
+    - Backup: GitHub's own `final4k` works as before.
+    - `scripts/publish_guard.py` refuses a second upload of a week, whichever route comes second.
 - **Order:**
   1. Move the published media to separate public storage, since social posting fetches videos from public release links.
   2. Set up the spare Mac.
@@ -190,7 +199,9 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - Tests: `python -m pytest -q tests` (78 passing)
 - Re-plan shots: weekly-roundup phase `direct`, week `<week>`
 - HeyGen IDs: run the `heygen-assets` workflow
-- Watchable copy of any week: run the `preview` workflow; the MP4 lands on branch `previews`
+- Watchable copy of any week: run the `preview` workflow; the MP4 lands on the release `preview-media`
+  (`https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/preview-media/<week>.mp4`, Shorts as
+  `<week>-files.short_01.mp4`), the text files on branch `previews` (since 2026-12-11)
 
 ## Own-voice route (founder decision 2026-11-08)
 The founder reads the script himself; no avatar, no lip-sync, no HeyGen credits.
@@ -211,7 +222,7 @@ The own-voice edit now follows the approved script (`pipeline/video/guided.py`),
   `guided: false` switches it off.
 - **How to run a recording:** commit the file(s) + `reviewed/<week>/voice.yaml` → weekly-roundup phase
   **`voicecheck`** (minutes: cleaned read + report, no video) → `preview` workflow with `what: voice` →
-  `<week>-voice.mp3` and `<week>-voice.md` on the `previews` branch → founder listens → phase `assemble`.
+  `<week>-voice.mp3` (release `preview-media`) and `<week>-voice.md` (branch `previews`) → founder listens → phase `assemble`.
 - The report lists every cut and the script passages the recogniser did not find (check by ear; a real misread
   is fixed with a pickup). W45 check: all 7 hand-found stumbles found, plus a retake at 6:03 and a swapped
   «Blackwell Ultra / Vera Rubin» at 8:45.

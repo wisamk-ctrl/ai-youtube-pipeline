@@ -1,0 +1,36 @@
+{
+  "slug": "agent-robot-cell",
+  "key": "three robot arms pick, inspect and place parcels",
+  "says": "AI agents in the physical world already run real, repetitive multi-step tasks end to end: pick an item, check it, hand it to the next station, and repeat reliably without a person in the loop.",
+  "topics": [
+    "AI agents",
+    "what agents can really do",
+    "automation",
+    "robotics",
+    "warehouse and logistics",
+    "manufacturing",
+    "multi-step tasks",
+    "agent handoffs",
+    "reliability",
+    "physical AI",
+    "Gulf logistics hubs"
+  ],
+  "avoid": "Lines about humanoid robots, robots replacing named workers or jobs, chatbots or screens, specific companies or products, or anything dangerous or out of control (the cell is calm and fenced).",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 57,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#F59E0B",
+    "#3B82F6",
+    "cyan-white #93E7F4",
+    "warm white #FFD3A3",
+    "violet/indigo haze #3A2F78 / #6D4BE0",
+    "indigo #0B0A24"
+  ],
+  "sec_per_frame_1440": 131,
+  "timing_note": "GitHub runner, final scene.py, 16 spp: 1080p 53-60 s; 1440p 131 s and 150 s on two runs (over the 90 s budget)."
+}

@@ -115,3 +115,15 @@ def test_description_sources_reads_the_arabic_list_and_stops_at_the_blank_line()
     ar = "افتتاحية\n\nالمصادر:\n• وام: https://w.example/b\n\nعن مقدّم البرنامج:\nوسام"
     assert pl.description_sources(ar, 5) == ["المصادر:", "• وام: https://w.example/b"]
     assert pl.description_sources(ar, 0) == [] and pl.description_sources("Sources:\n\nnone", 3) == []
+
+
+def test_the_latest_episode_link_matches_the_shorts_language(tmp_path):
+    # GITEX wrap 2026-12-12: the Arabic edition went out an hour after the English one, so the English Shorts
+    # would have linked to the Arabic episode.
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "releases.json").write_text(json.dumps([
+        {"week": "2026-12-11-gitex-wrap-en", "video_id": "en1", "status": "public", "at": "2026-12-12T13:11:00Z"},
+        {"week": "2026-12-11-gitex-wrap", "video_id": "ar1", "status": "public", "at": "2026-12-12T14:11:00Z"}]))
+    assert pl.latest_episode_url(tmp_path, lang="en") == "https://youtu.be/en1"
+    assert pl.latest_episode_url(tmp_path, lang="ar") == "https://youtu.be/ar1"
+    assert pl.latest_episode_url(tmp_path) == "https://youtu.be/ar1"

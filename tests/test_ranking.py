@@ -592,12 +592,13 @@ def test_combine_uses_the_runs_that_judged_a_story():
 
 def test_judge_asks_the_model_as_many_times_as_told(monkeypatch):
     calls = []
+    client = SimpleNamespace(messages=SimpleNamespace(parse=lambda **kw: calls.append(kw) or len(calls)))
 
-    def fake(stories, covered, model, client, body=None):
-        calls.append(1)
-        return {"s1": _j(len(calls), 2, 2, 2)}, f"thesis {len(calls)}"
-    monkeypatch.setattr(jd, "model_judge", fake)
-    got, thesis, by = jd.judge([{"id": "s1", "title": "x", "items": []}], [], "m", client=object(), runs=3)
+    def fake(stories, model, resp):
+        return {"s1": _j(resp, 2, 2, 2)}, f"thesis {resp}"
+    monkeypatch.setattr(jd, "answer", fake)
+    story = {"id": "s1", "title": "x", "items": [], "outlet_count": 1, "tiers": [], "published": "2026-11-20", "repeat": False}
+    got, thesis, by = jd.judge([story], [], "m", client=client, runs=3)
     assert len(calls) == 3 and got["s1"]["decision_impact"]["score"] == 2 and thesis == "thesis 1" and by == "m"
     assert got["s1"]["judged_by"] == "m"
 

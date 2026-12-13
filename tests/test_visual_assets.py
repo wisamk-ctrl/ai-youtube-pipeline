@@ -58,7 +58,8 @@ def test_a_long_search_needs_two_shared_words():
     # 2026-12-01 drafts: a DNA helix (tag "research") under a research-institute line
     assert relevance("modern research institute building", "dna, research, biology") is None
     assert relevance("modern research institute building", "building, research, modern") == 3
-    assert relevance("data centre", "data, server") == 1
+    assert relevance("data centre", "data, server") is None             # 2026-12-12: a two-word search needs both
+    assert relevance("data centre", "data center, server") == 2         # British search, US-spelled tags
 
 
 def test_pixabay_asks_for_film_even_when_animations_came_back(monkeypatch):
@@ -78,3 +79,59 @@ def test_a_gulf_place_in_the_search_must_be_in_the_tags():
     assert relevance("Dubai financial district towers at dusk", "city, towers, dusk, skyline") is None
     assert relevance("Dubai financial district towers at dusk", "dubai, towers, dusk") is not None
     assert relevance("Kuwait City towers at sunset", "kuwait, city, sunset") is not None
+
+
+def test_a_search_for_a_city_view_or_people_at_work_keeps_the_clips_it_asked_for():
+    """2026-12-12 (W50 draft, measured with scripts/stock_diag.py): 15 of 59 stock shots became a plain backdrop.
+    "Dubai skyline" kept 2 of 31 Dubai clips (the rest fell to "cityscape", "sky", "sea"); staff clips fell to "woman"."""
+    from pipeline.post.visual_assets import relevance
+    # real tag sets from the measurement
+    assert relevance("Dubai skyline at dusk", "dubai, uae, city, desert, tourism, skyline, sand, arab, urban, cityscape") is not None
+    assert relevance("Dubai skyline", "Dubai, United Arab Emirates, skyline, skyscraper, Burj Al Arab, cityscape, sea") is not None
+    assert relevance("retail staff using a tablet in a shop", "woman, tablet, shop, retail, store") is not None
+    assert relevance("small team working on laptops in a bright office", "office, team, people, laptop") is not None
+    # only for the search that asks: a server search still drops people and city views
+    assert relevance("rows of servers inside a data centre hall", "server, data, woman, rack") is None
+    assert relevance("neural network animation", "network, cityscape, animation") is None
+    # the rules that never give way still stand
+    assert relevance("Dubai skyline", "ufo, alien, dubai, skyline, clouds") is None            # NEVER
+    assert relevance("Dubai skyline at dusk", "city, skyline, sunset, cityscape") is None       # no Dubai tag
+    assert relevance("telecommunications tower against a city skyline", "CN Tower, Toronto, Canada, tower, cityscape") is None   # another country
+    assert relevance("retail staff using a tablet in a shop", "woman, portrait, fashion, shopping") is None   # not asked for
+    assert relevance("office team meeting", "team, office, chart, people") is None              # unvetted figures
+
+
+def test_green_as_a_colour_tag_no_longer_drops_a_clip_but_key_plates_still_do():
+    """2026-12-12 (founder): "green" dropped 132 clips across 30 W50 searches; keyed() checks the pixels instead."""
+    from pipeline.post.visual_assets import OFF_TOPIC, relevance
+    assert relevance("AI processor on a circuit board close-up", "circuit board, processor, chip, green, technology") is not None
+    assert "green" not in OFF_TOPIC
+    for tag in ("greenscreen", "chroma", "chromakey", "keying"):     # a tagged key plate is still refused outright
+        assert relevance("server room data center", f"server, data, center, {tag}") is None
+
+
+def test_the_arabic_edition_shows_a_translated_headline_marked_as_a_translation(tmp_path):
+    """Founder 2026-12-12: the Arabic edition's source cards were in English."""
+    from datetime import datetime
+    from pipeline.models import NewsItem
+    from pipeline.post.visual_assets import source_html
+    item = NewsItem(title="Meta launches Muse personal AI agent in the UAE", url="https://thenationalnews.com/x",
+                    source="The National", source_type="rss", summary="", published=datetime(2026, 12, 10))
+    page = source_html(item, 1280, 720, translated="ميتا تطلق وكيل الذكاء الاصطناعي الشخصي Muse في الإمارات", lang="ar")
+    assert "ميتا تطلق وكيل" in page and "ترجمة" in page and "Meta launches" not in page
+    assert "ترجمة" not in source_html(item, 1280, 720)                                    # English edition: as published
+    q = NewsItem(title="Meta's Muse goes live: what can it do?", url="https://gulfnews.com/x", source="Gulf News",
+                 source_type="rss", summary="", published=datetime(2026, 12, 10))
+    assert "تقرير من Gulf News" in source_html(q, 1280, 720, translated="", lang="ar")     # a question headline is never shown
+
+
+def test_a_two_word_search_needs_both_words_in_the_tags():
+    """2026-12-12 (W50-en draft): each of these clips shared only the ambiguous word."""
+    from pipeline.post.visual_assets import relevance
+    assert relevance("retail tablet", "pills, tablet, medicine, capsule") is None
+    assert relevance("shop staff", "music, staff, notes, melody") is None
+    assert relevance("graphics card", "thank you, card, ending, text") is None
+    assert relevance("cell tower", "dna, cell, biology, blood") is None
+    assert relevance("cell tower", "cell tower, antenna, telecommunication") == 2
+    assert relevance("data center", "data center, server, rack") == 2
+    assert relevance("microchip", "microchip, processor") == 1          # one word: one is enough

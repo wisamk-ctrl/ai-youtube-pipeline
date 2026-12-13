@@ -54,7 +54,8 @@ def test_a_claim_passes_only_with_a_passage_that_is_really_in_its_article():
     assert kw["model"] == "opus" and kw["output_config"] == {"effort": "high"}
     assert "unless you can copy" in kw["system"]
     blocks = kw["messages"][0]["content"]
-    assert blocks[0]["cache_control"] == {"type": "ephemeral"} and "March 2027" in blocks[0]["text"]   # sources, cached
+    # one call only: the sources are not marked for the cache, nobody would read it (2026-12-11)
+    assert "cache_control" not in blocks[0] and "March 2027" in blocks[0]["text"]
     assert f"2. [cites {A1}] Mira already serves" in blocks[1]["text"]
 
 

@@ -29,3 +29,57 @@ Kishshek: كِشِّك
 فطين: فَطِين
 منعة: مَنَعَة
 العبّار: العَبّار
+
+# Founder 2026-12-12, after the transcript check of W49 Arabic and the GITEX wrap-up (docs/LESSONS.md): four names
+# that came out wrong in more than one take. Guesses until heard in the W50 listen file; keep only those that
+# come out right.
+# «كلود» → Latin "Claude" (5 Dec) was still heard as "cloud" in about half the mentions; "Clawed" is the same
+# sound in English and cannot be read as "cloud".
+كلود: Clawed
+Claude: Clawed
+# «جايتكس» came out "jee-tex" in two of five places («بقمة جايتكس»); marked so it is always "jai-tex". The Latin
+# form (from «جايتكس{GITEX}») gets the same word.
+جايتكس: جَايْتِكْس
+GITEX: جَايْتِكْس
+# «جنسن» was heard as «جنسون».
+جنسن: جِنْسِن
+# "George Osborne" in Latin letters was heard as «أوسبون»; the Arabic form reads right.
+# 2026-12-13: the Latin key above never matched (the script's braces and this file are applied in one pass over the
+# Arabic text), so the voice still said the Latin name. The Arabic key wins over the brace map.
+جورج أوزبورن: جورج أوزبورن
+# Founder 2026-12-12 (W50 listen, 5:26): the full name goes to the voice in Latin letters and came out «جانسون هوينغ»;
+# «هوانغ» alone reads right. The Arabic form, with the first name marked. The key is the Arabic name as the script
+# writes it: the braces' Latin name and this file are applied in one pass over the Arabic text, so a Latin key
+# ("Jensen Huang") never matches (the first try, 06:25 run: "0 of 8 lines voiced again").
+جنسن هوانغ: جِنْسِن هوانغ
+
+# Founder 2026-12-12 (W50 Arabic draft, second listen): "data centres" still wrong with vowel marks; "pronounce it
+# in English". The whole term is given in English (the article «ال» is dropped: "data centers" reads as one term).
+# A one-letter prefix (و ب ل ف) stays Arabic before it; «بالداتا» is «ب» + «الداتا».
+الداتا سنترات: data centers
+داتا سنترات: data centers
+الداتا سنتر: data center
+داتا سنتر: data center
+# Founder 2026-12-12: "models" said wrong in some places; vowel marks did not settle it: "say models in English too".
+# As with data centres, the article is dropped; «موديلاتهم» keeps "their" in Arabic after the English word.
+موديل: model
+الموديل: model
+موديلات: models
+الموديلات: models
+للموديلات: ل models
+موديلاتهم: models تبعهم
+# The model Jais was heard as "Jace": the Arabic form, marked.
+جيس: جَيْس
+# Founder 2026-12-13 (W50 draft): the telecom company du was unclear; the voice read the script's Latin gloss «du».
+# Said "doo": the vowel-marked Arabic wins over the gloss (this file wins over the script's braces).
+دو: دُو
+# Founder 2026-12-13 (W50 review): brand names glossed in Latin are said in Latin, respelled so the voice reads them the
+# Arabic way, not as English words ("care-eem", "car-ree-four", a word "TDRA"). Arabic keys: they win over the braces.
+كريم: Kareem
+آسك كريم: Ask Kareem
+كريم بلس: Kareem Plus
+كارفور: Carfour
+تي دي آر إيه: T D R A
+غونتنر: Goontner
+زاوية: Zawiya
+اتصالات: Etisalaat

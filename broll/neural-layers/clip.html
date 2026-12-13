@@ -1,0 +1,371 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1E0A47;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+'use strict';
+// Neural layers: glass planes in true 3D (own projection, Canvas 2D). Everything is a pure function of t.
+const W = 1920, H = 1080, CXs = W / 2, CYs = H / 2;
+const DPR = window.devicePixelRatio || 1;
+const cv = document.getElementById('c'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const ctx = cv.getContext('2d');
+const RS = 0.5;                                   // reflection buffer scale
+const refl = document.createElement('canvas'); refl.width = Math.round(W * RS * DPR); refl.height = Math.round(H * RS * DPR);
+const rctx = refl.getContext('2d');
+const TAU = Math.PI * 2;
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const sst = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let r = Math.imul(s ^ (s >>> 15), 1 | s); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const rgba = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a < 0 ? 0 : a > 1 ? 1 : a).toFixed(4) + ')';
+
+// ---------- palette ----------
+const C_WHITE = [255, 255, 255], C_LILAC = [228, 220, 247], C_LILAC2 = [185, 169, 221];
+const C_IDLE_A = [104, 84, 182], C_IDLE_B = [50, 28, 112];
+const C_GOLD_HI = [243, 226, 160], C_GOLD = [217, 177, 59], C_GOLD_LO = [184, 137, 43];
+const C_DARK = [14, 8, 48];
+// layer tints, input -> output: cobalt, azure, cyan ... magenta, hot pink
+const TINTS = [[29, 78, 216], [59, 130, 246], [40, 170, 242], [34, 211, 238], [128, 128, 246], [217, 70, 239], [255, 79, 163]];
+const TL = TINTS.map(c => mix3(c, C_WHITE, 0.55)), TM = TINTS.map(c => mix3(c, C_WHITE, 0.22));
+
+// ---------- scene ----------
+const L = 7, DZ = 2.25, YF = -2.3, NEAR = 0.09, FOV = 39 * Math.PI / 180, F = (H / 2) / Math.tan(FOV / 2);
+const GRIDS = [[12, 7], [10, 6], [10, 6], [8, 5], [8, 5], [6, 4], [3, 3]];
+const P = 4, NC = 3;                                // wave period (s), cycles per loop
+const arr = l => 0.3 + l * 0.34;
+const WIN = [5, 3, 7];
+const layers = [];
+(function build() {
+  const R = rng(20261212);
+  for (let l = 0; l < L; l++) {
+    const s = lerp(1, 0.66, l / (L - 1)), hw = 3.0 * s, hh = 1.8 * s, z = l * DZ;
+    const [nx, ny] = GRIDS[l];
+    const mg = l === L - 1 ? 0.62 * s * 1.5 : 0.42 * s + 0.08;
+    const px = (2 * hw - 2 * mg) / (nx - 1), py = (2 * hh - 2 * mg * 0.92) / (ny - 1);
+    const r = l === L - 1 ? 0.16 : Math.min(px, py) * 0.112;
+    const units = [];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = (i - (nx - 1) / 2) * px, y = ((ny - 1) / 2 - j) * py;
+      units.push({ x, y, un: x / hw, vn: y / hw, j: R() });
+    }
+    // rounded outline
+    const cr = 0.16, o = [];
+    const cs = [[hw - cr, hh - cr, 0], [-hw + cr, hh - cr, 1], [-hw + cr, -hh + cr, 2], [hw - cr, -hh + cr, 3]];
+    for (const [cx, cy, q] of cs) for (let k = 0; k <= 12; k++) { const a = (q + k / 12) * Math.PI / 2; o.push([cx + cr * Math.cos(a), cy + cr * Math.sin(a)]); }
+    layers.push({ l, z, hw, hh, nx, ny, px, py, r, units, outline: o, act: [], dly: [], A: new Float32Array(units.length), G: new Float32Array(units.length) });
+  }
+  // activation patterns per cycle
+  for (let c = 0; c < NC; c++) {
+    const b1 = [(R() - 0.5) * 1.0, (R() - 0.5) * 0.5], d1 = [(R() - 0.5) * 0.9, (R() - 0.5) * 0.5];
+    const b2 = [(R() - 0.5) * 1.3, (R() - 0.5) * 0.7], d2 = [(R() - 0.5) * 1.2, (R() - 0.5) * 0.6];
+    for (let l = 0; l < L; l++) {
+      const ly = layers[l], k = l / (L - 1);
+      const c1 = [b1[0] + d1[0] * (k - 0.5), b1[1] + d1[1] * (k - 0.5)], c2 = [b2[0] + d2[0] * (k - 0.5), b2[1] + d2[1] * (k - 0.5)];
+      const a = new Float32Array(ly.units.length), d = new Float32Array(ly.units.length);
+      ly.units.forEach((u, i) => {
+        const q1 = Math.hypot(u.un - c1[0], u.vn - c1[1]), q2 = Math.hypot(u.un - c2[0], u.vn - c2[1]);
+        let v = Math.exp(-q1 * q1 / (2 * 0.36 * 0.36)) + 0.8 * Math.exp(-q2 * q2 / (2 * 0.27 * 0.27)) + (R() - 0.5) * 0.5;
+        v = sst(0.3, 0.9, v);
+        if (l === L - 1) { v = i === WIN[c] ? 1 : 0.12 + 0.38 * R(); d[i] = i === WIN[c] ? 0.05 : 0.05 + 0.2 * R(); }
+        else d[i] = 0.24 * Math.min(q1, q2 * 1.2) + 0.05 * R();
+        a[i] = v;
+      });
+      ly.act.push(a); ly.dly.push(d);
+    }
+  }
+  // threads: each unit of layer l+1 listens to a few nearby units of layer l
+  for (let l = 0; l < L - 1; l++) {
+    const A = layers[l], B = layers[l + 1], th = [];
+    const K = l === L - 2 ? 7 : 4;
+    B.units.forEach((ub, j) => {
+      const cand = A.units.map((ua, i) => [Math.hypot(ua.un - ub.un, ua.vn - ub.vn) + R() * (l === L - 2 ? 0.9 : 0.42), i]).sort((p, q) => p[0] - q[0]);
+      for (let k = 0; k < K; k++) {
+        const i = cand[k][1], w = [];
+        for (let c = 0; c < NC; c++) { const v = Math.sqrt(A.act[c][i] * B.act[c][j]); w.push(v > 0.12 ? v : 0); }
+        th.push({ i, j, w });
+      }
+    });
+    layers[l].threads = th;
+  }
+})();
+
+// ---------- camera: one closed elliptical orbit that pushes through the first plane and returns round its edge ----------
+const YAW_MIN = 44;
+const CAM = { c: [-6.07, -0.44], m: [0.92, 0.39], n: [0.39, -0.92], a: 4.4, b: 1.6 };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+function mkCam(t, T) {
+  const u0 = TAU * t / T, th = u0 - 0.2 * Math.sin(u0);          // lingers inside the stack, moves on faster outside
+  const ca = -CAM.a * Math.cos(th), sb = CAM.b * Math.sin(th);
+  const pos = [CAM.c[0] + CAM.m[0] * ca + CAM.n[0] * sb, 0.42 + 0.34 * Math.sin(th + 0.9), CAM.c[1] + CAM.m[1] * ca + CAM.n[1] * sb];
+  const wi = Math.pow(0.5 - 0.5 * Math.cos(th), 2);                 // 1 when deepest inside the stack
+  const wo = Math.pow(Math.max(0, -Math.sin(th)), 2);              // 1 while leaving sideways: look down the stack to the output
+  const tg = [0.6 + 0.3 * Math.sin(th + 0.6) + 0.45 * wi - 0.7 * wo, -0.26 + 0.08 * Math.cos(th), 6.2 + 0.5 * Math.sin(th) - 0.3 * wi + 3.6 * wo];
+  const f0 = norm(sub(tg, pos));
+  // keep a three-quarter angle: never let the view swing closer than ~40 degrees to the stack axis
+  const yaw0 = Math.atan2(f0[0], f0[2]) * 180 / Math.PI, kk = 5;
+  const yaw = (YAW_MIN + kk * Math.log(1 + Math.exp((yaw0 - YAW_MIN) / kk))) * Math.PI / 180, cp = Math.hypot(f0[0], f0[2]);
+  const f = [cp * Math.sin(yaw), f0[1], cp * Math.cos(yaw)], r = norm(cross([0, 1, 0], f)), u = cross(f, r);
+  const zf = Math.max(4.5, dot(sub([0, 0, layers[2].z + 1], pos), f));
+  return { pos, f, r, u, zf, th };
+}
+function toCam(cam, x, y, z, mir) {
+  if (mir) y = 2 * YF - y;
+  const dx = x - cam.pos[0], dy = y - cam.pos[1], dz = z - cam.pos[2];
+  return [dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2], dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2], dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2]];
+}
+const prj = c => [CXs + F * c[0] / c[2], CYs - F * c[1] / c[2]];
+function clipPoly(pts) {            // Sutherland-Hodgman against z >= NEAR
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length], ia = a[2] >= NEAR, ib = b[2] >= NEAR;
+    if (ia) out.push(a);
+    if (ia !== ib) { const k = (NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR]); }
+  }
+  return out;
+}
+function clipSeg(a, b) {
+  const ia = a[2] >= NEAR, ib = b[2] >= NEAR;
+  if (!ia && !ib) return null;
+  if (ia && ib) return [a, b];
+  const k = (NEAR - a[2]) / (b[2] - a[2]), m = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR];
+  return ia ? [a, m] : [m, b];
+}
+const coc = (cam, Z) => clamp(0.036 * F * Math.abs(1 / Z - 1 / cam.zf), 0, 60);     // circle of confusion, px
+const fog = Z => lerp(1, 0.42, sst(7, 27, Z));
+
+// ---------- per-frame activations ----------
+function env(x) { if (x <= 0) return 0; return sst(0, 0.26, x) * Math.exp(-Math.max(0, x - 0.26) / 1.25); }
+function gEnv(x) { return sst(0, 0.6, x) * (1 - sst(1.95, 2.8, x)); }
+function computeActs(t) {
+  const c0 = Math.floor(t / P + 1e-9);
+  for (const ly of layers) {
+    const n = ly.units.length; ly.A.fill(0); ly.G.fill(0);
+    for (let c = c0 - 2; c <= c0; c++) {
+      const ci = ((c % NC) + NC) % NC, a = ly.act[ci], d = ly.dly[ci], t0 = c * P + arr(ly.l);
+      for (let i = 0; i < n; i++) {
+        const v = a[i] * env(t - t0 - d[i]); if (v > ly.A[i]) ly.A[i] = v;
+      }
+      if (ly.l === L - 1) { const g = gEnv(t - t0 - 0.42); if (g > ly.G[WIN[ci]]) ly.G[WIN[ci]] = g; }
+    }
+  }
+  return c0;
+}
+
+// ---------- drawing ----------
+function drawUnit(g, k, cam, mir, x, y, z, r, act, gold, alpha, big, li) {
+  const T0 = TINTS[li], T1 = TM[li], T2 = TL[li];
+  const c = toCam(cam, x, y, z, mir), Z = c[2];
+  if (Z < NEAR + 0.06) return;
+  const iz = 1 / Z, sx = CXs + F * c[0] * iz, sy = CYs - F * c[1] * iz;
+  if (sx < -200 || sx > W + 200 || sy < -200 || sy > H + 200) return;
+  const m = mir ? -1 : 1;
+  const a = F * (cam.r[0] * Z - c[0] * cam.f[0]) * iz * iz, b = -F * (cam.u[0] * Z - c[1] * cam.f[0]) * iz * iz;
+  const cc = m * F * (cam.r[1] * Z - c[0] * cam.f[1]) * iz * iz, d = -m * F * (cam.u[1] * Z - c[1] * cam.f[1]) * iz * iz;
+  const sc = Math.sqrt(Math.abs(a * d - b * cc));
+  if (sc < 0.5) return;
+  const co = coc(cam, Z), bw = co / sc;
+  alpha *= fog(Z) * sst(NEAR + 0.06, 1.0, Z);
+  if (alpha < 0.01) return;
+  g.setTransform(k * a, k * b, k * cc, k * d, k * sx, k * sy);
+  // soft light the unit throws on the glass
+  const lit = Math.max(act, gold);
+  if (lit > 0.03) {
+    const Rh = r * (big ? 3.3 : 3.6) + bw, hc = gold > 0 ? mix3(T1, C_GOLD, gold) : T1;
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, Rh);
+    const ha = alpha * lit * lerp(0.40, 0.46, gold);
+    gr.addColorStop(0, rgba(hc, ha)); gr.addColorStop(0.35, rgba(hc, ha * 0.42)); gr.addColorStop(1, rgba(hc, 0));
+    g.fillStyle = gr; g.fillRect(-Rh, -Rh, 2 * Rh, 2 * Rh);
+  }
+  // socket ring etched into the glass
+  const sharp = 1 - sst(0.3 * r, 1.3 * r, bw);
+  if (sharp > 0.02) {
+    g.beginPath(); g.arc(0, 0, r * 1.62, 0, TAU);
+    g.lineWidth = Math.min(r * 0.3, 1.15 / sc);
+    g.strokeStyle = rgba(gold > 0 ? mix3(T2, C_GOLD_HI, gold) : T2, alpha * sharp * (0.5 + 0.45 * lit));
+    g.stroke();
+  }
+  // bead
+  const Rc = r + bw, inner = Math.max(0, r - bw) / Rc, e = clamp(Math.pow(r / Rc, 1.25), 0.1, 1);
+  let cA = mix3(mix3(T1, C_DARK, 0.25), C_WHITE, act), cB = mix3(mix3(T0, C_DARK, 0.68), T1, act);
+  if (gold > 0) { cA = mix3(cA, C_GOLD_HI, gold); cB = mix3(cB, C_GOLD_LO, Math.min(1, gold * 1.3)); }
+  const cM = gold > 0 ? mix3(mix3(cA, cB, 0.5), C_GOLD, gold) : mix3(cA, cB, 0.45);
+  const ba = alpha * e * lerp(0.8, 1, lit);
+  const gr = g.createRadialGradient(-0.28 * r * sharp, 0.32 * r * sharp, 0, 0, 0, Rc);
+  gr.addColorStop(0, rgba(cA, ba)); gr.addColorStop(inner * 0.55, rgba(cM, ba)); gr.addColorStop(Math.max(inner, 0.56), rgba(cB, ba * (inner > 0.55 ? 1 : 0.6)));
+  if (inner < 0.995) gr.addColorStop(1, rgba(cB, 0));
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, Rc, 0, TAU); g.fill();
+  if (sharp > 0.4 && sc * r > 4) {           // tiny specular
+    g.beginPath(); g.arc(-0.34 * r, 0.38 * r, r * 0.2, 0, TAU);
+    g.fillStyle = rgba(C_WHITE, alpha * sharp * lerp(0.16, 0.7, lit)); g.fill();
+  }
+}
+
+function strokeSeg(g, a, b) { const p = prj(a), q = prj(b); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); }
+
+function drawPane(g, k, cam, mir, ly, simple) {
+  const dzc = Math.abs(ly.z - cam.pos[2]);
+  const prox = sst(0.04, 1.5, dzc);
+  const T0 = TINTS[ly.l], T1 = TM[ly.l], T2 = TL[ly.l];
+  const pc = toCam(cam, 0, 0, ly.z, mir), Zc = Math.max(pc[2], 0.6), fg = fog(Zc), co = coc(cam, Zc);
+  const o3 = ly.outline.map(p => toCam(cam, p[0], p[1], ly.z, mir));
+  const poly = clipPoly(o3);
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const allFront = o3.every(p => p[2] > NEAR * 2);
+  if (poly.length >= 3) {
+    g.beginPath(); poly.forEach((p, i) => { const s = prj(p); i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); }); g.closePath();
+    const base = 0.15 * prox * fg * lerp(0.5, 1, sst(1.5, 9, Zc));
+    if (allFront) {
+      const tp = prj(toCam(cam, 0, ly.hh, ly.z, mir)), bt = prj(toCam(cam, 0, -ly.hh, ly.z, mir));
+      const gr = g.createLinearGradient(tp[0], tp[1], bt[0], bt[1]);
+      gr.addColorStop(0, rgba(T1, base * 1.7)); gr.addColorStop(0.45, rgba(T0, base)); gr.addColorStop(1, rgba(mix3(T0, C_DARK, 0.25), base * 0.8));
+      g.fillStyle = gr; g.fill();
+      // moving sheen: a soft reflection band that slides with the view angle
+      const ang = Math.atan2(cam.pos[0], ly.z - cam.pos[2] + 9);
+      const q = 0.5 + 1.25 * Math.sin(2.1 * ang + ly.l * 0.55 + 0.35), hwid = 0.3, peak = 0.16 * prox * fg;
+      if (q > -hwid && q < 1 + hwid) {
+        const lp = prj(toCam(cam, -ly.hw, ly.hh * 0.6, ly.z, mir)), rp = prj(toCam(cam, ly.hw, -ly.hh * 0.6, ly.z, mir));
+        const sg = g.createLinearGradient(lp[0], lp[1], rp[0], rp[1]);
+        for (let i = 0; i <= 10; i++) { const p = i / 10, v = Math.max(0, 1 - Math.abs(p - q) / hwid); sg.addColorStop(p, rgba(T2, peak * v * v * (3 - 2 * v))); }
+        g.fillStyle = sg; g.fill();
+      }
+    } else { g.fillStyle = rgba(T0, base); g.fill(); }
+  }
+  // glass edges: front and back face of a thin slab
+  const ew = (1.7 + co * 0.45), ea = 0.96 * fg * lerp(0.25, 1, prox) / (1 + co * 0.3);
+  for (const off of [0.04, 0, -0.04]) {
+    const e3 = off === 0 ? o3 : ly.outline.map(p => toCam(cam, p[0], p[1], ly.z + off, mir));
+    g.beginPath();
+    for (let i = 0; i < e3.length; i++) { const s = clipSeg(e3[i], e3[(i + 1) % e3.length]); if (s) strokeSeg(g, s[0], s[1]); }
+    g.lineWidth = ew * (off < 0 ? 1 : off > 0 ? 0.8 : 0.5); g.strokeStyle = rgba(off < 0 ? mix3(T2, C_WHITE, 0.45) : off > 0 ? T1 : T0, ea * (off < 0 ? 1 : off > 0 ? 0.7 : 0.45)); g.stroke();
+  }
+  // etched guide lines through the unit rows / columns (very fine)
+  if (!simple && prox > 0.3) {
+    g.beginPath();
+    const x0 = -(ly.nx - 1) / 2 * ly.px, y0 = -(ly.ny - 1) / 2 * ly.py;
+    for (let j = 0; j < ly.ny; j++) { const s = clipSeg(toCam(cam, x0 - ly.px * 0.35, y0 + j * ly.py, ly.z, mir), toCam(cam, -x0 + ly.px * 0.35, y0 + j * ly.py, ly.z, mir)); if (s) strokeSeg(g, s[0], s[1]); }
+    for (let i = 0; i < ly.nx; i++) { const s = clipSeg(toCam(cam, x0 + i * ly.px, y0 - ly.py * 0.35, ly.z, mir), toCam(cam, x0 + i * ly.px, -y0 + ly.py * 0.35, ly.z, mir)); if (s) strokeSeg(g, s[0], s[1]); }
+    g.lineWidth = 0.6; g.strokeStyle = rgba(T2, 0.15 * fg * prox / (1 + co * 0.5)); g.stroke();
+  }
+  // suspension wires and clamps
+  for (const sx of [-0.7, 0.7]) {
+    const wx = sx * ly.hw;
+    const s = clipSeg(toCam(cam, wx, ly.hh - 0.02, ly.z, mir), toCam(cam, wx, ly.hh + 7.5, ly.z, mir));
+    if (s) {
+      const p = prj(s[0]), q = prj(s[1]);
+      const gr = g.createLinearGradient(p[0], p[1], q[0], q[1]);
+      const wa = 0.42 * fg * lerp(0.3, 1, prox) / (1 + co * 0.3);
+      gr.addColorStop(0, rgba(C_LILAC, wa)); gr.addColorStop(0.5, rgba(C_LILAC2, wa * 0.45)); gr.addColorStop(1, rgba(C_LILAC2, 0));
+      g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.lineWidth = 0.9 + co * 0.35; g.strokeStyle = gr; g.stroke();
+    }
+    const c = clipSeg(toCam(cam, wx, ly.hh - 0.09, ly.z, mir), toCam(cam, wx, ly.hh + 0.05, ly.z, mir));
+    if (c) {
+      const zc = (c[0][2] + c[1][2]) / 2;
+      g.beginPath(); strokeSeg(g, c[0], c[1]); g.lineCap = 'round'; g.lineWidth = clamp(0.034 * F / zc, 1.2, 40) + co * 0.4;
+      g.strokeStyle = rgba(C_LILAC, 0.6 * fg * lerp(0.2, 1, prox) / (1 + co * 0.25)); g.stroke(); g.lineCap = 'butt';
+    }
+  }
+  // units
+  const n = ly.units.length, big = ly.l === L - 1;
+  for (let i = 0; i < n; i++) { const u = ly.units[i]; drawUnit(g, k, cam, mir, u.x, u.y, ly.z, ly.r, ly.A[i], ly.G[i], 1, big, ly.l); }
+}
+
+function drawThreads(g, k, cam, mir, l, t, c0, simple) {
+  const A = layers[l], B = layers[l + 1], th = A.threads;
+  g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = 'round';
+  const NS = simple ? 5 : 10;
+  for (let q = 0; q < th.length; q++) {
+    const h = th[q], ua = A.units[h.i], ub = B.units[h.j];
+    const a = toCam(cam, ua.x, ua.y, A.z, mir), b = toCam(cam, ub.x, ub.y, B.z, mir);
+    if (a[2] < NEAR && b[2] < NEAR) continue;
+    // activity of this thread now (current and previous cycles)
+    let nAct = 0; const X0 = [0, 0], DD = [0, 0], WW = [0, 0];
+    for (let c = c0 - 1; c <= c0; c++) {
+      const ci = ((c % NC) + NC) % NC, w = h.w[ci]; if (!w) continue;
+      const ts = c * P + arr(l) + A.dly[ci][h.i], te = c * P + arr(l + 1) + B.dly[ci][h.j], D = Math.max(0.12, te - ts), x0 = t - ts;
+      if (x0 > 0 && x0 < D + 5.5) { X0[nAct] = x0; DD[nAct] = D; WW[nAct] = w; nAct++; }
+    }
+    const goldIn = l === L - 2 ? B.G[h.j] : 0;
+    const zmin = Math.min(a[2], b[2]);
+    const pieces = (nAct || zmin < 3.2 || goldIn > 0.02) ? NS : 1;
+    for (let p = 0; p < pieces; p++) {
+      const s0 = p / pieces, s1 = (p + 1) / pieces, sm = (s0 + s1) / 2;
+      const seg = clipSeg([lerp(a[0], b[0], s0), lerp(a[1], b[1], s0), lerp(a[2], b[2], s0)], [lerp(a[0], b[0], s1), lerp(a[1], b[1], s1), lerp(a[2], b[2], s1)]);
+      if (!seg) continue;
+      const Z = (seg[0][2] + seg[1][2]) / 2, co = coc(cam, Z), fa = fog(Z) * sst(NEAR, 0.7, Z) / (1 + co * 0.38);
+      let br = 0;
+      for (let i = 0; i < nAct; i++) { const x = X0[i] - sm * DD[i]; if (x > 0) br += WW[i] * sst(0, 0.12, x) * Math.exp(-x / 0.8); }
+      br = Math.min(1, br);
+      const gl = goldIn * sst(0.15, 1, sm) * 0.55;
+      const al = (0.2 + 0.75 * br + 0.3 * gl) * fa;
+      if (al < 0.006) continue;
+      const p0 = prj(seg[0]), p1 = prj(seg[1]);
+      g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]);
+      g.lineWidth = 0.8 + 0.7 * br + co * 0.42;
+      let col = mix3(mix3(TM[l], TM[l + 1], sm), C_WHITE, 0.62 * br); if (gl > 0) col = mix3(col, C_GOLD, Math.min(1, gl * 1.6));
+      g.strokeStyle = rgba(col, al); g.stroke();
+    }
+  }
+  g.lineCap = 'butt';
+}
+
+function drawScene(g, k, cam, mir, t, c0) {
+  for (let l = L - 1; l >= 0; l--) {
+    drawPane(g, k, cam, mir, layers[l], mir);
+    if (l > 0) drawThreads(g, k, cam, mir, l - 1, t, c0, mir);
+  }
+}
+
+// static film grain (hides banding in the dark gradients)
+const grain = document.createElement('canvas'); grain.width = grain.height = 256;
+(function () { const g = grain.getContext('2d'), im = g.createImageData(256, 256), R = rng(77); for (let i = 0; i < 256 * 256; i++) { const v = R(); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v < 0.5 ? 0 : 255; im.data[i * 4 + 3] = Math.abs(v - 0.5) * 2 * 13; } g.putImageData(im, 0, 0); })();
+let grainPat = null;
+
+window.draw = function (t, T) {
+  T = T || 12; t = ((t % T) + T) % T;
+  const cam = mkCam(t, T), c0 = computeActs(t);
+  const g = ctx;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // ground
+  const hd = norm([cam.f[0], 0, cam.f[2]]), hy = CYs - F * dot(hd, cam.u) / dot(hd, cam.f);
+  let bg = g.createRadialGradient(W * 0.52, hy - 60, 0, W * 0.52, hy - 60, 1250);
+  bg.addColorStop(0, '#2C0F66'); bg.addColorStop(0.4, '#1E0A47'); bg.addColorStop(1, '#0B0A2A');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const bl = g.createRadialGradient(W * 0.1, H * 0.95, 0, W * 0.1, H * 0.95, 1300);     // deep-blue pool, lower left
+  bl.addColorStop(0, 'rgba(11,29,92,0.85)'); bl.addColorStop(1, 'rgba(11,29,92,0)');
+  g.fillStyle = bl; g.fillRect(0, 0, W, H);
+  // soft horizon haze and polished floor
+  let hz = g.createLinearGradient(0, hy - 330, 0, hy);
+  hz.addColorStop(0, 'rgba(120,96,210,0)'); hz.addColorStop(1, 'rgba(120,96,210,0.04)');
+  g.fillStyle = hz; g.fillRect(0, hy - 330, W, 330);
+  let fl = g.createLinearGradient(0, hy, 0, H);
+  fl.addColorStop(0, 'rgba(22,7,58,0.0)'); fl.addColorStop(0.3, 'rgba(11,10,42,0.35)'); fl.addColorStop(1, 'rgba(11,10,42,0.6)');
+  g.fillStyle = fl; g.fillRect(0, hy, W, H - hy);
+  let fs = g.createLinearGradient(0, hy, 0, hy + 150);
+  fs.addColorStop(0, 'rgba(150,128,230,0.07)'); fs.addColorStop(1, 'rgba(150,128,230,0)');
+  g.fillStyle = fs; g.fillRect(0, hy, W, 150);
+  // reflection in the floor
+  rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.globalCompositeOperation = 'source-over'; rctx.clearRect(0, 0, refl.width, refl.height);
+  drawScene(rctx, RS * DPR, cam, true, t, c0);
+  rctx.setTransform(RS * DPR, 0, 0, RS * DPR, 0, 0);
+  rctx.globalCompositeOperation = 'destination-in';
+  const mk = rctx.createLinearGradient(0, hy, 0, H);
+  mk.addColorStop(0, 'rgba(0,0,0,0)'); mk.addColorStop(0.03, 'rgba(0,0,0,0.95)'); mk.addColorStop(0.5, 'rgba(0,0,0,0.6)'); mk.addColorStop(1, 'rgba(0,0,0,0.2)');
+  rctx.fillStyle = mk; rctx.fillRect(0, 0, W, H);
+  rctx.globalCompositeOperation = 'source-over';
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.filter = 'blur(' + (1.8 * DPR).toFixed(2) + 'px)'; g.drawImage(refl, 0, 0, W, H); g.filter = 'none';
+  // the object
+  drawScene(g, DPR, cam, false, t, c0);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // vignette + grain
+  const vg = g.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1150);
+  vg.addColorStop(0, 'rgba(6,4,24,0)'); vg.addColorStop(1, 'rgba(6,4,24,0.5)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  if (!grainPat) grainPat = g.createPattern(grain, 'repeat');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = grainPat; g.fillRect(0, 0, cv.width, cv.height);
+};
+window.draw(0, 12);
+</script></body></html>

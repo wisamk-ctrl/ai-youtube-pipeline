@@ -1,0 +1,24 @@
+{
+  "slug": "open-closed-weights",
+  "key": "bead lattice in glass vault beside open lattice sharing gold beads",
+  "says": "A closed model keeps its weights sealed where you can only look, while an open-weight model lets anyone copy the weights and build their own.",
+  "topics": [
+    "open-weight models",
+    "open vs closed models",
+    "open source AI",
+    "model licensing",
+    "model releases",
+    "model weights",
+    "sovereign AI",
+    "self-hosting"
+  ],
+  "episodes": [
+    "2026-s1e04-open-vs-closed-models",
+    "2026-W43"
+  ],
+  "avoid": "Lines about data leaks, theft or security breaches (the gold beads leaving read as deliberate sharing, not exfiltration); lines about training or chips.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "three.js (WebGL), 2 layered canvases, CSS blur for foreground"
+}

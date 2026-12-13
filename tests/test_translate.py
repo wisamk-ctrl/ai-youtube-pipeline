@@ -339,3 +339,21 @@ def test_source_map_also_checks_items_the_script_shows_a_source_card_for():
     script = f"[Visual: source {added.id}]\nسطر"
     got = tr._sources(plan, [planned, added, other], script)
     assert planned in got and added in got and other not in got
+
+
+def test_an_english_week_can_be_scored_again_without_translating(tmp_path):
+    """2026-12-12: W50-en was edited by hand after its translation; phase score refused every <week>-en."""
+    src = _week(tmp_path)
+    dst = tmp_path / "output" / "2026-W45-en"
+    translate.run(src, dst, load_settings(), FakeClient([EN]))
+    reviewed = tmp_path / "reviewed" / "2026-W45-en" / "script.md"
+    reviewed.parent.mkdir(parents=True)
+    edited = (dst / "script.md").read_text(encoding="utf-8").replace("OpenAI just raised", "OpenAI has just raised")
+    reviewed.write_text(edited, encoding="utf-8")
+    client = FakeClient([])                               # no translation is asked for
+    got = translate.score(dst, load_settings(), client, reviewed=reviewed)
+    assert client.streams == [] and client.parses[0] == "CritiqueEn" and "SourceMap" in client.parses
+    crit = json.loads((dst / "critique.json").read_text(encoding="utf-8"))
+    assert len(crit) == 2 and crit[-1]["language"] == "en" and got["critic_min"] == 8
+    assert "OpenAI has just raised" in (dst / "script.md").read_text(encoding="utf-8")       # the hand-edited script is what was scored
+    assert "OpenAI has just raised" in (dst / "source_map.md").read_text(encoding="utf-8")

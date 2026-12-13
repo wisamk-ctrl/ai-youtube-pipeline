@@ -16,6 +16,11 @@
    `heygen_spend()` right before every paid HeyGen call (pipeline/video/tts.speak, faces.make_face). Approval:
    HEYGEN_APPROVED_USD (the workflow input `heygen_ok`).
 
+Message Batches (pipeline/batching.py, 2026-12-11) go through the same guard: `client.messages.batches.create`
+prices every request in the batch at the batch price before anything is sent and holds that amount against the
+caps until the answers are read; `results()` then meters each answer at the batch price, as a normal call is
+metered. Answers never read (a batch cancelled at its deadline that had not ended) stay counted at the estimate.
+
 Every stop fails the run and names the number to approve. Defaults cover a normal week (config/settings.yaml
 `budget:`)."""
 from __future__ import annotations
@@ -25,6 +30,7 @@ import json
 import logging
 import math
 import os
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -87,7 +93,8 @@ def billing_message(exc: BaseException, who: str | None = None) -> str:
 
 # ── settings and the ledger ──────────────────────────────────────────────────
 _STATE: dict[str, Any] = {"job": None, "units": 1.0, "cfg": None, "heygen_usd": 0.0, "anthropic_usd": 0.0,
-                          "flushed": False}
+                          "flushed": False, "held": {}, "batch_models": {}}
+_LOCK = threading.RLock()    # several threads spend at once (the radar's workers, the critic's samples)
 
 
 def _cfg() -> dict[str, Any]:
@@ -119,7 +126,8 @@ def set_job(job: str, units: float = 1.0, cfg: dict[str, Any] | None = None) -> 
 
 def reset() -> None:
     """Tests: forget the job, the settings and the HeyGen spend of this process."""
-    _STATE.update(job=None, units=1.0, cfg=None, heygen_usd=0.0, anthropic_usd=0.0, flushed=False)
+    _STATE.update(job=None, units=1.0, cfg=None, heygen_usd=0.0, anthropic_usd=0.0, flushed=False, held={},
+                  batch_models={})
 
 
 def job() -> str:
@@ -171,7 +179,7 @@ def flush() -> None:
         return
     _STATE["flushed"] = True
     try:
-        write_ledger("anthropic", anthropic_spent())
+        write_ledger("anthropic", anthropic_spent() + anthropic_held())
         write_ledger("heygen", float(_STATE["heygen_usd"]))
     except OSError as exc:
         log.warning("Spend ledger not written: %s", exc)
@@ -196,13 +204,20 @@ def anthropic_spent() -> float:
     return float(_STATE["anthropic_usd"])
 
 
-def count_anthropic(model: str, usage_obj: Any) -> float:
-    """Adds one answered call to the run's spend; returns its cost."""
+def anthropic_held() -> float:
+    """What batches this run sent and has not read back yet may still cost (their estimate at the batch price)."""
+    with _LOCK:
+        return float(sum(sum(v.values()) for v in _STATE["held"].values()))
+
+
+def count_anthropic(model: str, usage_obj: Any, batch: bool = False) -> float:
+    """Adds one answered call to the run's spend; returns its cost (`batch`: at the batch price)."""
     if usage_obj is None:
         return 0.0
     from pipeline import usage
-    cost = usage._cost(usage.entry("", model, usage_obj), (_cfg().get("pricing") or {}).get(model)) or 0.0
-    _STATE["anthropic_usd"] = anthropic_spent() + cost
+    cost = usage._cost(usage.entry("", model, usage_obj, batch=batch), (_cfg().get("pricing") or {}).get(model)) or 0.0
+    with _LOCK:
+        _STATE["anthropic_usd"] = anthropic_spent() + cost
     return cost
 
 
@@ -244,8 +259,9 @@ def estimate(kwargs: dict[str, Any]) -> float:
 
 
 def check_anthropic(next_usd: float, now: datetime | None = None) -> None:
-    """Before a Claude call: stop when this run's spend plus the call passes what is allowed."""
-    spent = anthropic_spent()
+    """Before a Claude call (or a batch of them): stop when this run's spend, plus what its batches still out may
+    cost, plus the call passes what is allowed."""
+    spent = anthropic_spent() + anthropic_held()
     need = spent + max(0.0, next_usd)
     o = opts("anthropic")
     cap, ok, daily = run_cap(), _approved("ANTHROPIC_APPROVED_USD"), float(o["daily_usd"])
@@ -289,11 +305,59 @@ class _StreamProxy:
         return iter(self._s)
 
 
-def _record(model: str, resp: Any) -> None:
+def _record(model: str, resp: Any, batch: bool = False) -> None:
     from pipeline import usage
     m = str(getattr(resp, "model", None) or model)
-    count_anthropic(m, getattr(resp, "usage", None))
-    usage.record(f"{job()} (unlabelled)", m, getattr(resp, "usage", None))
+    count_anthropic(m, getattr(resp, "usage", None), batch=batch)
+    usage.record(f"{job()} (unlabelled)", m, getattr(resp, "usage", None), batch=batch)
+
+
+def batch_estimate(requests: list[dict[str, Any]]) -> dict[str, float]:
+    """{custom_id: what the request may cost at the batch price}, estimated exactly as a normal call is."""
+    from pipeline import usage
+    return {str(r["custom_id"]): estimate(dict(r["params"])) * usage.BATCH_PRICE_FACTOR for r in requests}
+
+
+class _Batches:
+    """client.messages.batches with the guard: create is checked against the caps like a call, and each answer
+    read through results() is metered at the batch price."""
+
+    def __init__(self, batches):
+        self._b = batches
+
+    def create(self, **kwargs):
+        reqs = [dict(r) for r in (kwargs.get("requests") or [])]
+        each = batch_estimate(reqs)
+        check_anthropic(sum(each.values()))
+        try:
+            b = self._b.create(**{**kwargs, "requests": reqs})
+        except Exception as exc:
+            if is_billing_error(exc):
+                log.error("%s", billing_message(exc))
+            raise
+        with _LOCK:
+            _STATE["held"][str(b.id)] = each
+            _STATE["batch_models"][str(b.id)] = {str(r["custom_id"]): str(dict(r["params"]).get("model") or "")
+                                                 for r in reqs}
+        return b
+
+    def results(self, batch_id, *a, **k):
+        bid = str(batch_id)
+        for r in self._b.results(batch_id, *a, **k):
+            cid = str(getattr(r, "custom_id", ""))
+            res = getattr(r, "result", None)
+            if getattr(res, "type", "") == "succeeded":
+                with _LOCK:
+                    model = (_STATE["batch_models"].get(bid) or {}).get(cid, "")
+                _record(model, res.message, batch=True)
+            with _LOCK:      # answered, errored, cancelled or expired: no longer an unknown
+                (_STATE["held"].get(bid) or {}).pop(cid, None)
+                if bid in _STATE["held"] and not _STATE["held"][bid]:
+                    del _STATE["held"][bid]
+            yield r
+
+    def __getattr__(self, name):
+        return getattr(self._b, name)
 
 
 class _Messages:
@@ -320,6 +384,11 @@ class _Messages:
     def stream(self, **kwargs):
         check_anthropic(estimate(kwargs))
         return _Stream(self._m.stream(**kwargs), str(kwargs.get("model") or ""))
+
+    @property
+    def batches(self) -> _Batches:
+        """Never the bare SDK object: a batch is guarded and metered like the calls it holds."""
+        return _Batches(self._m.batches)
 
     def __getattr__(self, name):
         return getattr(self._m, name)

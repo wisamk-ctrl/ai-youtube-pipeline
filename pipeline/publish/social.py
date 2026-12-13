@@ -30,6 +30,7 @@ from urllib.parse import urlsplit
 import json
 import logging
 import os
+import re
 import subprocess
 import time
 from datetime import datetime, timedelta, timezone
@@ -43,6 +44,7 @@ log = logging.getLogger(__name__)
 from pipeline.publish.release_status import NEEDS, PLATFORMS
 LI = "https://api.linkedin.com"
 IG = "https://graph.instagram.com"
+FB_GRAPH = "https://graph.facebook.com"     # Instagram with a Facebook-login token (EAA…) is served here
 TT = "https://open.tiktokapis.com"
 BUFFER = "https://api.buffer.com"
 COMPOSIO = "https://backend.composio.dev/api/v3.1/tools/execute"
@@ -69,9 +71,40 @@ def load_queue(path: Path) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
 
+_SECRET_NAME = re.compile(r"(TOKEN|KEY|SECRET|PAT)$")
+_IN_TEXT = [(re.compile(r"(access_token=)[^&\s'\"()]+"), r"\1***"),
+            (re.compile(r"\b(OAuth|Bearer)\s+[A-Za-z0-9._~+/=|\-]{8,}"), r"\1 ***")]
+
+
+def scrub(text: str) -> str:
+    """Text without tokens. Instagram and Facebook reads carry the token in the query string, and requests quotes
+    the whole URL when a connection fails; that text was stored in the public queue (2026-12-12 review, H1).
+    Removes every secret-looking environment value and any `access_token=` / OAuth / Bearer value."""
+    if not isinstance(text, str) or not text:
+        return text
+    for name, value in os.environ.items():
+        if len(value) >= 12 and _SECRET_NAME.search(name) and value in text:
+            text = text.replace(value, "***")
+    for rx, sub in _IN_TEXT:
+        text = rx.sub(sub, text)
+    return text
+
+
+def _scrubbed(x: Any) -> Any:
+    if isinstance(x, str):
+        return scrub(x)
+    if isinstance(x, dict):
+        return {k: _scrubbed(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_scrubbed(v) for v in x]
+    return x
+
+
 def save_queue(path: Path, queue: list[dict[str, Any]]) -> None:
+    """Written to the public repo, so every posting record is scrubbed of tokens on the way out."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    clean = [{**e, "posts": _scrubbed(e["posts"])} if isinstance(e.get("posts"), dict) else e for e in queue]
+    path.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 class Unconfirmed(RuntimeError):
@@ -169,7 +202,7 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
     if links and s.get("channel_url"):   # these show links: give the real one
         more = (f"Full episode: {s['channel_url']}" if lang == "en" else f"الحلقة الكاملة: {s['channel_url']}")
         from pipeline.publish.playlists import latest_episode_url
-        ep = latest_episode_url()   # one tap to the newest episode, not the channel page (founder 2026-11-26)
+        ep = latest_episode_url(lang=lang)   # one tap to the newest episode, not the channel page (founder 2026-11-26)
         if ep:
             more = (f"Latest full episode: {ep}\nChannel: {s['channel_url']}" if lang == "en"
                     else f"آخر حلقة كاملة: {ep}\nالقناة: {s['channel_url']}")
@@ -235,24 +268,42 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
 
 # ── Instagram ────────────────────────────────────────────────────────────────
 class Instagram:
-    def __init__(self, token: str, version: str = "v23.0", http=requests, sleep=time.sleep):
-        self.token, self.v, self.http, self.sleep = token, version, http, sleep
+    """Reels on the Instagram API. Two sign-ins reach it: an Instagram-login token (IGAA…) on graph.instagram.com,
+    where the account is `me`; or a Facebook-login token from our own Meta app (EAA…) on graph.facebook.com
+    (`base=FB_GRAPH`), where the account's id must be given (`uid`)."""
+    ai_label, cover, stage = "", "", ""
+
+    def __init__(self, token: str, version: str = "v23.0", http=requests, sleep=time.sleep, base: str = IG, uid: str = ""):
+        self.token, self.v, self.http, self.sleep, self.base, self.uid = token, version, http, sleep, base, str(uid)
 
     def _get(self, path: str, **params) -> dict[str, Any]:
-        r = self.http.get(f"{IG}/{self.v}/{path}", params={**params, "access_token": self.token}, timeout=60)
+        r = self.http.get(f"{self.base}/{self.v}/{path}", params={**params, "access_token": self.token}, timeout=60)
         return _ok(r, "Instagram")
 
     def _post(self, path: str, **params) -> dict[str, Any]:
-        r = self.http.post(f"{IG}/{self.v}/{path}", data={**params, "access_token": self.token}, timeout=120)
+        r = self.http.post(f"{self.base}/{self.v}/{path}", data={**params, "access_token": self.token}, timeout=120)
         return _ok(r, "Instagram")
 
     def user_id(self) -> str:
-        return str(self._get("me", fields="user_id,username")["user_id"])
+        return self.uid or str(self._get("me", fields="user_id,username")["user_id"])
+
+    def whoami(self) -> str:
+        """The account this token reaches (its username): a cheap check that the token still answers."""
+        return str(self._get(self.uid or "me", fields="username")["username"])
+
+    def permalink(self, media_id: str) -> str:
+        """The Reel's address on Instagram, or "" when it cannot be read (the Reel is out either way)."""
+        try:
+            return str(self._get(str(media_id), fields="permalink").get("permalink") or "")
+        except Exception as exc:  # noqa: BLE001
+            log.info("Instagram permalink not read: %s", exc)
+            return ""
 
     def post_reel(self, video_url: str, text: str, wait_s: int = 600, cover_url: str = "") -> str:
         """A Reel from a public video URL: create the container, wait until Instagram has fetched and processed
         it, publish. Returns the media id. `cover_url`: a public JPEG for the Reel's cover; if Instagram refuses
         it the Reel goes out without (the container is not yet a post), and `self.cover` says which."""
+        self.stage = "create"        # where a failure happened: nothing is public before "publish"
         uid = self.user_id()
         base = dict(media_type="REELS", video_url=video_url, caption=text, share_to_feed="true",
                     is_ai_generated="true")
@@ -279,7 +330,7 @@ class Instagram:
             self.cover = f"refused: {exc}"[:200]
             log.warning("Instagram cover refused, posting without it: %s", exc)
             cid = create()
-        waited = 0
+        waited, self.stage = 0, "wait"
         while True:
             st = self._get(str(cid), fields="status_code,status").get("status_code")
             if st == "FINISHED":
@@ -288,7 +339,10 @@ class Instagram:
                 raise RuntimeError(f"Instagram container {cid}: {st} after {waited} s")
             self.sleep(15)
             waited += 15
-        return str(self._post(f"{uid}/media_publish", creation_id=cid)["id"])
+        self.stage = "publish"
+        mid = str(self._post(f"{uid}/media_publish", creation_id=cid)["id"])
+        self.stage = "done"
+        return mid
 
     @staticmethod
     def refresh(token: str, http=requests) -> str:
@@ -518,42 +572,88 @@ def _ok(r, who: str) -> dict[str, Any]:
 class FacebookPage:
     """A Facebook Page, posted to with its Page access token (scripts/connect.py makes and stores it)."""
     GRAPH = "https://graph.facebook.com"
+    ai_label, stage = "", ""
 
     def __init__(self, page_id: str, token: str, version: str = "v23.0", http=requests, sleep=time.sleep):
         self.page, self.token, self.v, self.http, self.sleep = page_id, token, version, http, sleep
 
     def _post(self, path: str, **data) -> dict[str, Any]:
         r = self.http.post(f"{self.GRAPH}/{self.v}/{path}", data={**data, "access_token": self.token}, timeout=120)
-        return _ok(r, "Facebook")
+        return self._ok(r, "Facebook")
+
+    def _ok(self, r, who: str) -> dict[str, Any]:
+        """_ok without the Page id: it is stored as a secret, and an error quoting it makes GitHub withhold the
+        whole failure text from the alert (2026-12-12, #281)."""
+        try:
+            return _ok(r, who)
+        except RuntimeError as exc:
+            raise RuntimeError(str(exc).replace(self.page, "<page>") if self.page else str(exc)) from None
 
     def post_reel(self, video_url: str, text: str, wait_s: int = 600) -> str:
         """A Page Reel from a public video URL: start an upload, hand Facebook the URL, then publish."""
+        self.stage = "start"         # where a failure happened: nothing is public before "publish"
         vid = str(self._post(f"{self.page}/video_reels", upload_phase="start")["video_id"])
+        self.stage = "upload"
         r = self.http.post(f"https://rupload.facebook.com/video-upload/{self.v}/{vid}", timeout=300,
                            headers={"Authorization": f"OAuth {self.token}", "file_url": video_url})
-        _ok(r, "Facebook upload")
+        self._ok(r, "Facebook upload")
         waited = 0
         while True:   # Facebook fetches the file itself; publish once it has it
             st = self.http.get(f"{self.GRAPH}/{self.v}/{vid}", timeout=60,
                                params={"fields": "status", "access_token": self.token})
-            phase = ((_ok(st, "Facebook status").get("status") or {}).get("uploading_phase") or {}).get("status")
+            phase = ((self._ok(st, "Facebook status").get("status") or {}).get("uploading_phase") or {}).get("status")
             if phase in ("complete", None) or waited >= wait_s:
                 break
             if phase == "error":
                 raise RuntimeError(f"Facebook reel {vid}: upload failed")
             self.sleep(10)
             waited += 10
-        self._post(f"{self.page}/video_reels", upload_phase="finish", video_id=vid, video_state="PUBLISHED",
-                   description=text)
+        # The twin is AI-generated: say so on the Reel, as the relay does (2026-12-12; the direct route sent no
+        # label). If Facebook refuses the flag the Reel still goes out and `ai_label` says the label is missing.
+        finish = dict(upload_phase="finish", video_id=vid, video_state="PUBLISHED", description=text)
+        self.ai_label, self.stage = "set", "publish"
+        try:
+            try:
+                self._post(f"{self.page}/video_reels", **finish, is_ai_generated="true")
+            except RuntimeError as exc:
+                if "is_ai_generated" not in str(exc):
+                    raise
+                self.ai_label = f"refused: {exc}"[:200]
+                log.warning("Facebook AI label refused, posting without it: %s", exc)
+                self._post(f"{self.page}/video_reels", **finish)
+        except RuntimeError as exc:
+            if ": HTTP 4" in str(exc):       # a plain refusal: nothing was published
+                self.stage = "refused"
+            raise
+        self.stage = "done"
         return vid
 
     def post_video(self, path: Path, title: str, text: str) -> str:
-        """The full episode as a native Page video (one request; Facebook takes files up to 1 GB this way)."""
+        """The full episode as a native Page video, uploaded in the chunks Facebook asks for (upload_phase start →
+        transfer → finish, Page Videos reference). One request was refused with HTTP 413 for the GITEX wrap
+        (2026-12-12). Nothing is public before `finish`."""
+        url = f"https://graph-video.facebook.com/{self.v}/{self.page}/videos"
+
+        def call(what: str, files=None, **data) -> dict[str, Any]:
+            r = self.http.post(url, data={**data, "access_token": self.token}, files=files, timeout=900)
+            return self._ok(r, f"Facebook video {what}")
+
+        s = call("start", upload_phase="start", file_size=str(path.stat().st_size))
+        session, vid = str(s["upload_session_id"]), str(s["video_id"])
+        start, end = int(s["start_offset"]), int(s["end_offset"])
         with open(path, "rb") as f:
-            r = self.http.post(f"https://graph-video.facebook.com/{self.v}/{self.page}/videos", timeout=3600,
-                               data={"title": title, "description": text, "access_token": self.token},
-                               files={"source": (path.name, f, "video/mp4")})
-        return str(_ok(r, "Facebook video")["id"])
+            while start < end:
+                f.seek(start)
+                t = call("transfer", files={"video_file_chunk": (path.name, f.read(end - start), "application/octet-stream")},
+                         upload_phase="transfer", upload_session_id=session, start_offset=str(start))
+                nxt, end = int(t["start_offset"]), int(t["end_offset"])
+                if nxt <= start:
+                    raise RuntimeError(f"Facebook video transfer: no progress at byte {start}")
+                start = nxt
+        fin = call("finish", upload_phase="finish", upload_session_id=session, title=title, description=text)
+        if fin.get("success") is False:
+            raise RuntimeError(f"Facebook video finish: not accepted for video {vid}")
+        return vid
 
     def edit_post(self, post: str, text: str) -> None:
         """Replace a Page post's text (Graph API: POST /<page>_<post> with `message`)."""
@@ -801,7 +901,13 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 e["posts"][p].pop("note", None)
         if not todo:
             continue
-        local = fetch(e)
+        try:
+            local = fetch(e)
+        except Exception as exc:  # noqa: BLE001 — one Short's file must not stop the run (2026-12-12 review, H2)
+            for p in todo:
+                e["posts"][p]["error"] = f"file not fetched: {exc}"[:500]
+            lines.append(f"❌ {e['id']}: file not fetched, nothing sent; tries again next run ({exc})")
+            continue
         for p in todo:
             r = e["posts"][p]
             r["attempts"] = int(r.get("attempts", 0)) + 1
@@ -826,7 +932,7 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
             r.update({("platform_status" if k == "status" else k): v for k, v in dict(res or {}).items()
                       if k not in ("at", "attempts")})                    # TikTok returns its own status
             lines.append(f"✅ {e['id']} {p}: {res}")
-    return lines + passed_over
+    return [scrub(x) for x in lines + passed_over]
 
 
 def settle_unconfirmed(queue: list[dict[str, Any]], buffer: "Buffer") -> list[str]:
@@ -906,14 +1012,63 @@ def facebook_page() -> "FacebookPage":
     return FacebookPage(os.environ["FACEBOOK_PAGE_ID"], os.environ["FACEBOOK_PAGE_TOKEN"])
 
 
-def facebook_poster(cfg: dict[str, Any]):
+def instagram_own_app_poster(cfg: dict[str, Any], fallback: Callable | None = None):
+    """Reels through our own Meta app (2026-12-12): the Facebook-login token `INSTAGRAM_GRAPH_TOKEN` (EAA…, a
+    system-user token with no expiry) on graph.facebook.com, for the account `social.instagram_user_id`.
+    Returns None when the account id is missing or the token does not answer, so the relay keeps carrying
+    Instagram. A refusal before anything is published sends that Reel through `fallback` (the relay) instead;
+    a failure at the publish call may have gone out, so it is `Unconfirmed` and never sent again."""
+    s = cfg.get("social", {})
+    uid = str(s.get("instagram_user_id") or os.environ.get("INSTAGRAM_USER_ID") or "")
+    if not uid:
+        log.warning("Instagram own app: no account id (social.instagram_user_id): not used")
+        return None
+    ig = Instagram(os.environ["INSTAGRAM_GRAPH_TOKEN"], s.get("instagram_api_version", "v23.0"), base=FB_GRAPH, uid=uid)
+    try:
+        ig.whoami()
+    except Exception as exc:  # noqa: BLE001 — a refused token must not stop Instagram: the relay carries it
+        log.warning("Instagram own app not available this run: %s", exc)
+        return None
+
+    def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
+        try:
+            mid = ig.post_reel(e["url"], e["captions"]["instagram"], cover_url=e.get("cover_jpg_url", ""))
+        except Exception as exc:  # noqa: BLE001 — a network error at the publish call is as unsure as an API one
+            if ig.stage == "publish":
+                raise Unconfirmed(f"Instagram own app: publish call failed, the Reel may be live ({exc})") from exc
+            if not fallback:
+                raise
+            log.warning("Instagram own app refused the Reel before publishing, using the relay: %s", exc)
+            res = dict(fallback(e, local) or {})
+            res["note"] = f"own app refused ({exc})"[:300] + "; went through the relay"
+            return res
+        return {"media_id": mid, "url": ig.permalink(mid), "via": "own app", "ai_label": ig.ai_label,
+                **({"cover": ig.cover} if e.get("cover_jpg_url") else {})}
+    return post
+
+
+def facebook_poster(cfg: dict[str, Any], fallback: Callable | None = None):
+    """Page Reels with our own Page token. A refusal before anything is published sends that Reel through
+    `fallback` (the relay) instead; a failure at the publish call may have gone out, so it is `Unconfirmed`
+    and never sent again (2026-12-12)."""
     fb = FacebookPage(os.environ["FACEBOOK_PAGE_ID"], os.environ["FACEBOOK_PAGE_TOKEN"],
                       cfg.get("social", {}).get("facebook_api_version", "v23.0"))
 
-    def post(e: dict[str, Any], _local: Path) -> dict[str, Any]:
+    def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
         text = e["captions"].get("facebook") or e["captions"].get("instagram") or e.get("title", "")
-        vid = fb.post_reel(e["url"], text)
-        return {"video_id": vid, "url": f"https://www.facebook.com/reel/{vid}"}
+        try:
+            vid = fb.post_reel(e["url"], text)
+        except Exception as exc:  # noqa: BLE001
+            if fb.stage == "publish":
+                raise Unconfirmed(f"Facebook own token: publish call failed, the Reel may be live ({exc})") from exc
+            if not fallback:
+                raise
+            log.warning("Facebook own token refused the Reel before publishing, using the relay: %s", exc)
+            res = dict(fallback(e, local) or {})
+            res["note"] = f"own token refused ({exc})"[:300] + "; went through the relay"
+            return res
+        return {"video_id": vid, "url": f"https://www.facebook.com/reel/{vid}",
+                **({"via": "own app", "ai_label": fb.ai_label} if fb.ai_label else {})}
     return post
 
 
@@ -983,11 +1138,16 @@ def posters(cfg: dict[str, Any]) -> dict[str, Callable]:
     for p in cfg.get("social", {}).get("platforms", PLATFORMS):
         if p == "tiktok" and cfg.get("social", {}).get("tiktok_via") == "buffer" and os.environ.get("BUFFER_API_KEY"):
             out[p] = buffer_tiktok_poster(cfg, Buffer(os.environ["BUFFER_API_KEY"]))
+        elif p == "facebook" and all(os.environ.get(k) for k in need[p]):
+            out[p] = facebook_poster(cfg, relay_poster(p, via) if via else None)   # the relay stays as its fallback
         elif all(os.environ.get(k) for k in need[p]):
             try:
                 out[p] = make[p](cfg)
             except Exception as exc:  # noqa: BLE001 — a broken token on one platform must not stop the others
                 log.warning("%s not available this run: %s", p, exc)
+        elif p == "instagram" and os.environ.get("INSTAGRAM_GRAPH_TOKEN") and (
+                own := instagram_own_app_poster(cfg, relay_poster(p, via) if via else None)):
+            out[p] = own                               # our own Meta app; the relay stays as its fallback
         elif via and p in ("instagram", "facebook"):   # no token of its own: through Composio or Buffer
             out[p] = relay_poster(p, via)
         else:

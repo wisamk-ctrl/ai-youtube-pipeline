@@ -291,6 +291,19 @@ border-top:10px solid {GOLD}}}
 </style></head><body dir="{ui("dir")}"><div class="b">{html.escape(hook)}</div></body></html>"""
 
 
+REVIEWED = Path(__file__).resolve().parents[2] / "reviewed"
+
+
+def _reviewed(out_dir: Path, key: str) -> dict[str, str]:
+    """One mapping (section title → line) from the founder's `reviewed/<week>/shorts.yaml`."""
+    own = REVIEWED / out_dir.name / "shorts.yaml"
+    if not own.exists():
+        return {}
+    import yaml
+    got = (yaml.safe_load(own.read_text(encoding="utf-8")) or {}).get(key) or {}
+    return {str(k).strip().lower(): str(v).strip() for k, v in got.items()}
+
+
 def hooks_for(out_dir: Path) -> dict[str, str]:
     """Opening lines by section title: the founder's `reviewed/<week>/shorts.yaml` first, then the plan's
     `short_hooks` (written with the title options). A section with no line gets no opening card."""
@@ -299,12 +312,14 @@ def hooks_for(out_dir: Path) -> dict[str, str]:
     if plan.exists():
         for h in json.loads(plan.read_text(encoding="utf-8")).get("short_hooks") or []:
             found[str(h.get("section", "")).strip().lower()] = str(h.get("hook", "")).strip()
-    own = Path(__file__).resolve().parents[2] / "reviewed" / out_dir.name / "shorts.yaml"
-    if own.exists():
-        import yaml
-        for k, v in ((yaml.safe_load(own.read_text(encoding="utf-8")) or {}).get("hooks") or {}).items():
-            found[str(k).strip().lower()] = str(v).strip()
+    found.update(_reviewed(out_dir, "hooks"))
     return {k: v for k, v in found.items() if k and v}
+
+
+def questions_for(out_dir: Path) -> dict[str, str]:
+    """Closing questions by section title (`questions` in `reviewed/<week>/shorts.yaml`): shown on that Short's
+    end card. Until 2026-12-12 only a breaking Short could ask, so episode Shorts ended without a question."""
+    return {k: v for k, v in _reviewed(out_dir, "questions").items() if k and v}
 
 
 def _short_srt(srt: Path, a: float, b: float, dest: Path) -> Path:
@@ -452,6 +467,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         end_png = dest_dir / "end_card.png"
         ask = str((breaking or {}).get("question") or "").strip() or None
         hooks = hooks_for(out_dir)
+        questions = questions_for(out_dir)
         bed_wav, bed_gain = None, 0.0
         if str(cfg.get("post", {}).get("audio", {}).get("music", "generated")) == "generated":
             from pipeline.post import audio as audio_mod
@@ -472,11 +488,14 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         # recording (same name, .mp4), made once. Without it the card is the plain one, as before.
         face_file = outro_file.with_suffix(".mp4")
         with_face = bool(outro_s and s.get("face_outro", True) and face_file.exists())
-        if with_face:
-            name = str(cfg.get("publish", {}).get("host_name_en") or "Wissam Kishek")
-            r.still(end_face_html(_show_name(cfg), name, (breaking or {}).get("end_text"), ask, theme), end_png, transparent=True)
-        else:
-            r.still(end_html(_show_name(cfg), (breaking or {}).get("end_text"), ask, theme), end_png)
+        name = str(cfg.get("publish", {}).get("host_name_en") or "Wissam Kishek")
+
+        def end_card(path: Path, q: str | None) -> None:
+            if with_face:
+                r.still(end_face_html(_show_name(cfg), name, (breaking or {}).get("end_text"), q, theme), path, transparent=True)
+            else:
+                r.still(end_html(_show_name(cfg), (breaking or {}).get("end_text"), q, theme), path)
+        end_card(end_png, ask)
         chime = dest_dir / "hook_chime.wav"
         if hooks:
             from pipeline.post.audio import accent
@@ -523,10 +542,15 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                     r.still(hook_html(hook_text, _show_name(cfg), theme), hook_png)
                 extra = ["-loop", "1", "-i", str(hook_png), "-i", str(chime)]
             over_s = hook_s if hook_text and over else 0.0
+            q_k = questions.get(sp.title.strip().lower()) or ask
+            card_png = end_png
+            if q_k != ask:
+                card_png = dest_dir / f"end_{k:02d}.png"
+                end_card(card_png, q_k)
 
             def encode(k=k, sp=sp, span_s=span_s, sub=sub, dest=dest, clip=clip, hold=hold, mid_y=mid_y,
                        title_png=title_png, hook_png=hook_png, hook_text=hook_text, lead=lead, extra=extra,
-                       over_s=over_s):
+                       over_s=over_s, card_png=card_png, q_k=q_k):
                 if not _timed("-ss", f"{sp.start:.3f}", "-t", f"{span_s:.3f}", "-i", str(video),
                               "-vf", f"{hold}scale={SRC_W}:{SRC_H},setsar=1,fps={fps},format=yuv420p", "-af", "aresample=48000",
                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-c:a", "pcm_s16le", str(clip)):
@@ -537,7 +561,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                 except Exception:  # noqa: BLE001 — an unmeasurable span falls back to the levelling filter
                     voice_gain = None
                 done = _timed("-i", str(clip),
-                        "-loop", "1", "-i", str(title_png), "-loop", "1", "-i", str(end_png), *extra,
+                        "-loop", "1", "-i", str(title_png), "-loop", "1", "-i", str(card_png), *extra,
                         *(["-stream_loop", "-1", "-i", str(bed_wav)] if bed_wav else []),
                         *(["-i", str(outro_file)] if outro_s else []),
                         *(["-i", str(face_file)] if with_face else []),
@@ -550,7 +574,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                         # veryfast crf 17 ≈ medium crf 19 in picture quality, at a quarter of the CPU (2026-11-21)
                         "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(fps),
                         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(dest))
-                for p in (title_png, sub, hook_png, clip):
+                for p in (title_png, sub, hook_png, clip, card_png if card_png != end_png else None):
                     if p:
                         p.unlink(missing_ok=True)
                 if not done:
@@ -558,7 +582,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                     return None
                 log.info("Short %d written: %s", k, dest.name)
                 return dict(asdict(sp), file=dest.name, episode_start=round(to_final(sp.start, sting), 2), hook=hook_text,
-                            **({"question": ask} if ask else {}))
+                            **({"question": q_k} if q_k else {}))
             jobs_.append(encode)
         # The Shorts are independent encodes: side by side (2026-11-21; W47-en: 3 × ~65 s one after another).
         from pipeline.post.jobs import run_all, workers

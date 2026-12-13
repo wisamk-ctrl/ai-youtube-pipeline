@@ -1,6 +1,14 @@
 {
- "2026-12-11-gitex-wrap": [],
- "2026-12-11-gitex-wrap-en": [],
+ "2026-12-11-gitex-wrap": [
+  "File:Gary Marcus.JPG",
+  "File:Mohammed bin Ali Al Abbar at the World Economic Forum Summit on the Global Agenda 2008.jpg",
+  "File:View of Emaar Square from At The Top Burj Khalifa.jpg"
+ ],
+ "2026-12-11-gitex-wrap-en": [
+  "File:Gary Marcus.JPG",
+  "File:Mohammed bin Ali Al Abbar at the World Economic Forum Summit on the Global Agenda 2008.jpg",
+  "File:View of Emaar Square from At The Top Burj Khalifa.jpg"
+ ],
  "2026-W47-en": [
   "File:Abu dhabi skylines 2014.jpg",
   "File:Alibaba Center in Binjiang Hangzhou2021.jpg",
@@ -24,5 +32,17 @@
   "File:Dario Amodei at TechCrunch Disrupt 2023 06.jpg",
   "File:Jensen huang stanford 2026-04-30 005.jpg",
   "File:Jensen huang stanford 2026-04-30 025.jpg"
+ ],
+ "2026-W50": [
+  "File:Brad Smith - Microsoft - 01.jpg",
+  "File:George Osborne and Ed Balls at SXSW London 2025 02.jpg",
+  "File:Jensen huang stanford 2026-04-30 011.jpg",
+  "File:Sam Altman CropEdit James Tamim.jpg"
+ ],
+ "2026-W50-en": [
+  "File:Brad Smith - Microsoft - 01.jpg",
+  "File:George Osborne and Ed Balls at SXSW London 2025 02.jpg",
+  "File:Jensen huang stanford 2026-04-30 011.jpg",
+  "File:Sam Altman CropEdit James Tamim.jpg"
  ]
 }

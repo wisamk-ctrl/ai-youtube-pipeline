@@ -1,0 +1,19 @@
+{
+  "slug": "usage-bill-printer",
+  "key": "receipt printer beside server rack feeding blank paper onto a floor pile",
+  "says": "Using AI runs up a bill: every pulse of compute through the rack prints a little more receipt, and the paper keeps piling up on the floor.",
+  "topics": ["price of AI", "price per token", "usage-based pricing", "API bills", "seat licences and subscriptions", "AI budgets", "rising cloud costs", "GPU-as-a-service", "inference cost", "pay-as-you-go compute"],
+  "avoid": "Lines quoting a specific price, figure or company's bill (the receipt is blank); lines about electricity or energy cost (use power-cost-meters); lines about savings, falling prices or free tiers; lines about investment, funding or deal sizes.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 86,
+  "sec_per_frame_1080_note": "GitHub runner run 49074173107, 16 spp, adaptive 0.09, OIDN accurate albedo+normal: 74-86 s render (83-97 s wall incl. scene build). That runner was a slow one.",
+  "sec_per_frame_1440": 104,
+  "sec_per_frame_1440_note": "GitHub runner run 49074790162: 78 s (frame 1, printer) to 104 s (frame 150, paper pile) render, 87-112 s wall. Over the 90 s target on the pile frames, under the 120 s ceiling. Runner speed varies ~1.55x: a control re-run of an identical scene took 166 s vs 107 s.",
+  "loop_check": "frames 1 vs 300 at 640x360: mean abs diff 1.75/255 (run 49074640506)",
+  "version": 3,
+  "renderer": "Blender 5.3 Cycles CPU (bpy), built from nothing by scene.py",
+  "colours": ["#22D3EE", "#3B82F6", "#D9B13B", "violet/indigo ambient #A052E8 / #160B30", "warm white key ~3200K"]
+}

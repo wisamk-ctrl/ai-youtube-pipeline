@@ -181,3 +181,39 @@ def test_the_real_pin_file_parses_and_every_pin_names_a_file():
     from pathlib import Path
     pins = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/photo_pins.yaml").read_text(encoding="utf-8")) or {}
     assert pins and all(str(v).startswith("File:") for v in pins.values())
+
+
+def test_a_local_photo_comes_from_the_episode_folder_with_its_own_credit(tmp_path):
+    """Founder 2026-12-12: the GITEX wrap-up shows the organiser's own media-centre photos (the Joby air taxi, the
+    boxing robots), kept in reviewed/<week>/photos/ and credited from photos/credits.yaml."""
+    d = tmp_path / "photos"
+    d.mkdir()
+    (d / "joby.jpg").write_bytes(b"jpg")
+    (d / "credits.yaml").write_text("joby.jpg: {provider: GITEX GLOBAL, author: GITEX GLOBAL media centre, "
+                                    "license: press photo, url: 'https://www.gitex.com/media/photo-gallery'}\n")
+    path, credit = photos.local_photo("Local:joby.jpg", d)
+    assert path == d / "joby.jpg"
+    assert credit["provider"] == "GITEX GLOBAL" and credit["title"] == "joby.jpg"
+    assert "GITEX GLOBAL (GITEX GLOBAL media centre, press photo)" in credits_line([credit], "en")
+
+
+def test_a_local_photo_without_its_file_or_credit_is_not_shown(tmp_path):
+    d = tmp_path / "photos"
+    d.mkdir()
+    assert photos.local_photo("Local:missing.jpg", d) is None
+    (d / "nocredit.jpg").write_bytes(b"jpg")
+    assert photos.local_photo("Local:nocredit.jpg", d) is None   # never on screen without a credit
+    assert photos.local_photo("Local:../escape.jpg", d) is None
+
+
+def test_a_replaced_local_photo_is_not_served_from_the_shot_cache(tmp_path):
+    # GITEX 2026-12-12: the My View photo file was swapped under the same name; the cache must not replay the old one
+    from pipeline.post.visual_assets import shot_cache_key
+    (tmp_path / "hall.jpg").write_bytes(b"robot head")
+    first = shot_cache_key("photo", "Local:hall.jpg", 1, 1920, 1080, 30, "house", tmp_path)
+    assert first == shot_cache_key("photo", "Local:hall.jpg", 1, 1920, 1080, 30, "house", tmp_path)
+    (tmp_path / "hall.jpg").write_bytes(b"government hall")
+    assert shot_cache_key("photo", "Local:hall.jpg", 1, 1920, 1080, 30, "house", tmp_path) != first
+    # other shots keep their key whatever the folder holds
+    assert shot_cache_key("stock", "server racks", 1, 1920, 1080, 30, "house", tmp_path) == \
+        shot_cache_key("stock", "server racks", 1, 1920, 1080, 30, "house", tmp_path / "nowhere")

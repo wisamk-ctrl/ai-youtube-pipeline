@@ -1,0 +1,32 @@
+{
+  "slug": "sovereign-ai-layers",
+  "key": "exploded isometric tower of four slabs, gold cables",
+  "says": "Sovereign AI is a stack of layers (land and power, data hall, chips, model) and the question is who owns each one: some outside dependencies come home, others stay.",
+  "topics": [
+    "sovereign AI",
+    "national AI strategy",
+    "AI in the Gulf",
+    "chip export controls",
+    "AI supply chain",
+    "compute infrastructure",
+    "data centres",
+    "dependence on foreign suppliers"
+  ],
+  "episodes": [
+    "2026-s2e04-sovereign-ai",
+    "2026-s2e03-saudi-ai-buildout",
+    "2026-s2e02-uae-ai-whos-who"
+  ],
+  "avoid": "Lines about consumer apps, chatbots or individual productivity; lines claiming full independence (several tethers stay outside); the last ~2 s (cables retract and gold fades to close the loop) should not sit under a line about ownership being secured.",
+  "seconds": 12,
+  "loop_score": 0.0,
+  "made": "2026-12-12",
+  "tools": "canvas2d (hand-written 3D projection, no libraries)",
+  "best_window": [
+    {
+      "from": 0,
+      "to": 10,
+      "shows": "the tower with its cables; the last 2 s retract them to close the loop"
+    }
+  ]
+}

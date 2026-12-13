@@ -1,0 +1,4 @@
+# Files two jobs save to main at once: merged entry by entry (scripts/json_merge.py, registered by scripts/push_main.sh)
+data/releases.json merge=jsonq
+data/stock_used.json merge=jsonq
+data/photos_used.json merge=jsonq

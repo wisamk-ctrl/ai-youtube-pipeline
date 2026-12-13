@@ -1,0 +1,23 @@
+{
+  "slug": "mena-orbit-night",
+  "key": "Middle East at night seen from orbit, dawn limb",
+  "says": "Earth from orbit at night over the Middle East: the Nile ribbon and delta, Istanbul and Türkiye, the Levant, Riyadh and the Gulf coast glow as warm amber city lights under a thin azure atmosphere, with dawn breaking on the eastern limb.",
+  "topics": ["AI in the Middle East", "Qatar", "Egypt", "Türkiye", "Saudi Arabia", "UAE", "Gulf", "region", "connectivity", "S2.7"],
+  "avoid": ["borders or political maps", "any claim about a specific country's data", "close-ups needing street-level detail"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 31,
+  "sec_per_frame_1440": 53,
+  "timing_note": "GitHub runner, final code: 1080p 31-32 s, 1440p 52-53 s. Runner classes vary up to ~2x (an earlier, heavier build took 64 s on one runner and 134 s on another).",
+  "version": 3,
+  "geography_source": "PyPI only: global-land-mask (GLOBE land/ocean), basemap-data + basemap-data-hires (GSHHS lakes, WDB II rivers, Natural Earth shaded relief); baked into tex/*.png by geo_textures.py. City lights at real city coordinates.",
+  "colours": {
+    "amber #F59E0B": "sodium city lights, gas flares",
+    "warm white": "LED city cores (Gulf, Türkiye, Levant)",
+    "azure #3B82F6": "atmosphere limb and dawn haze",
+    "electric cyan #22D3EE": "thin airglow line on the night limb",
+    "indigo/violet": "moonlit shadows and night-side haze"
+  }
+}

@@ -239,6 +239,12 @@ def run_publish(out_dir: Path, cfg: dict[str, Any], yt=None) -> str:
         vid = json.loads(done.read_text(encoding="utf-8"))["video_id"]
         log.info("Already uploaded: https://youtu.be/%s (PUBLISH_AGAIN=1 uploads again)", vid)
         return vid
+    from pipeline.post.shot_gate import publish_faults   # founder 2026-12-12: no purple filler goes out unseen
+    filler = publish_faults(out_dir, ROOT)
+    if filler:
+        raise RuntimeError("the render has shots that fell back to the house animation or the purple backdrop: "
+                           + "; ".join(filler) + f". Fix them in reviewed/{out_dir.name}/script.md and render again, "
+                           f"or write the founder's reason to keep them in reviewed/{out_dir.name}/visuals_ok.txt")
     masters = sorted(out_dir.glob("final_*p.mp4"), key=lambda p: int(p.stem.split("_")[1][:-1]), reverse=True)
     video = next((p for p in (*masters, out_dir / "final_subtitled.mp4", out_dir / "talking_head.mp4") if p.exists()), None)
     if not video:

@@ -1,0 +1,16 @@
+{
+  "slug": "gpu-chip-macro",
+  "key": "macro of AI accelerator die, memory stacks, gold capacitors",
+  "says": "Premium hardware-launch macro: a mirror-polished AI accelerator die and its high-bandwidth memory stacks on a dark package, a slow orbit with focus gliding across the silicon.",
+  "topics": ["AI chips", "GPU", "accelerator", "semiconductors", "HBM memory", "compute", "hardware launch", "data centre hardware"],
+  "avoid": ["specific vendor or product claims", "text or logos", "chip manufacturing process scenes"],
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 48,
+  "sec_per_frame_1440": 60,
+  "timing_note": "Measured on the GitHub runner via gh_preview.sh (total per frame incl. ~4 s scene build): 1920x1080 16 spp 46-49 s, 2560x1440 16 spp 60 s.",
+  "version": 3,
+  "colours": ["#22D3EE", "#3B82F6", "#D946EF", "#F59E0B", "#D9B13B", "warm white"]
+}

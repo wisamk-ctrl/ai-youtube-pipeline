@@ -265,7 +265,7 @@ def build_description(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: 
     # The week's own hashtags first (reviewed/<week>/meta.yaml "hashtags"): YouTube shows the first three above the
     # title (founder 2026-11-29: #UAE and #AIAgent on the Mira episode).
     tags = hashtag_set([*(plan.get("hashtags") or []), *tags], "en" if en else "ar",
-                       p.get("hashtag_limit", 3))
+                       int(plan.get("hashtag_limit") or p.get("hashtag_limit", 3)))   # a week may carry more (founder 2026-12-13)
     tail += [DISCLOSURE_EN if en else DISCLOSURE_AR, "", " ".join(tags)]
     return clean(_fit(head, src, tail))
 

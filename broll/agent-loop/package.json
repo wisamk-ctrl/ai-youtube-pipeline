@@ -1,0 +1,9 @@
+{
+  "name": "agent-loop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B-roll clip agent-loop: the npm packages its page loads from ./node_modules",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

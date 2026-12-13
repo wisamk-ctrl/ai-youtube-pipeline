@@ -483,6 +483,7 @@ video:
     face_usd_per_second: 0.10   # measured 2026-11-23 on Avatar 6: $0.70 for 7.84 s and $0.90 for 9.2 s, so $0.089 to $0.098 a second. Kept a little high so the wallet guard errs on the safe side
     face_budget_margin: 1.25    # the wallet must hold this many times the estimate before any clip is started
     face_link_days: 5           # a finished clip's link expires: older than this, the clip is fetched again
+    face_shared: true           # 2026-12-11: a face clip bought in one episode is reused, with its own audio, by any episode saying the same line in the same voice and picture (release voice-shared, pipeline/video/faces.py)
     voice_name_en: ""                             # as HeyGen's voice picker shows it, once known
     avatar_style: normal
     voice_speed: 1.0
@@ -594,6 +595,8 @@ post:
   workers: 4                  # parallel ffmpeg jobs (edit segments, Shorts); 0 = one per CPU
   size_test: true             # 2026-11-30: before a 4K publish render, a 6 s cut through every picture pass at that size (post/smoke.py)
   numbers_gate: warn          # second check on every on-screen figure (scripts/number_check.py): warn | block | off
+  shot_gate: block            # founder 2026-12-12: assemble refuses a card-heavy shot list or a card padded with filler
+  shot_gate_max_card_share: 0.75   # (pipeline/post/shot_gate.py); reviewed/<week>/visuals_ok.txt with a reason lets one pass
   # The visual check (post/visual_check.py, 2026-11-29): a frame of every shot is looked at beside its line.
   # warn = report on the review issue; block = no preview while a flag is unanswered in reviewed/<week>/visual_ok.txt.
   # Stays on warn (founder 2026-12-04): a wrong flag must never hold the Sunday slot.
@@ -697,6 +700,27 @@ budget:
     margin: 1.25              # the wallet must hold the run's estimate times this before anything is bought
     speech_usd_per_million_chars: 15
 
+# Message Batches (pipeline/batching.py, founder 2026-12-11): calls nobody waits on go as one batch at HALF the price,
+# same model, effort, prompt and schema. Each batch is checked and metered by the spend guard like the calls it holds.
+# A batch not done by its site's deadline is cancelled; every answer that came back is kept and the rest go as normal
+# calls, so a slow batch costs the run at most its deadline. Calls with refusal fallbacks (the writer and reviewer,
+# the director) are never batched. enabled: false turns all of it off; each site has its own switch.
+batch:
+  enabled: true
+  poll_seconds: 20
+  cancel_grace_seconds: 90    # after a cancel, how long to wait for the batch to end so its answers are kept
+  sites:
+    # Every deadline (plus cancel_grace_seconds and the normal calls that follow) must fit the shortest job that reaches
+    # the site: a job cut off while it waits leaves the batch running, billed and unrecorded (2026-12-11;
+    # tests/test_batch_and_cache_savings.py holds the table of jobs).
+    # off 2026-12-11: saves about 2.5 cents a week and could add 15 minutes to the weekly script job (90 min; ingest once took 56)
+    radar_extract: {enabled: false, deadline_minutes: 15}
+    ranking_judge: {enabled: true, deadline_minutes: 4}    # the judge's runs (ranking.judge_runs) in one batch; rank-dry.yml has 10 min
+    inbox: {enabled: true, deadline_minutes: 4}            # the daily comment sort; inbox.yml has 10 min
+    # an explainer series written in lockstep: every draft, critique and revision stage as one batch. Per stage, and
+    # in all (explainer-scripts.yml has 120 min); a stage that runs out of time ends batching for the rest of the run
+    explainer: {enabled: true, deadline_minutes: 20, total_minutes: 45}
+
 publish:
   host_name_en: "Wissam Kishek"   # the name on a Short's closing card
   require_announcement: true  # 2026-11-30: a publish render is refused without linkedin_post_en (reviewed/<week>/meta.yaml)
@@ -734,6 +758,9 @@ publish:
     question: "Which of this week's stories matters most for your company? Tell us below."
     previous: "Missed last week's episode?"
     sources: 0                # channel strategy 2026-12-06: list this many of the episode's sources (read from its published description) in that comment; 0 = none, as today
+    ar:                       # the Arabic edition's comment, written Arabic (MSA)
+      question: "أيّ أخبار هذا الأسبوع يهمّ شركتك أكثر؟ أخبرنا في التعليقات."
+      previous: "فاتتك حلقة الأسبوع الماضي؟"
   studio_checklist: false     # channel strategy 2026-12-06: true adds the Studio-only steps (pin, end screen, card, Test & Compare, a Short's related video) to the hourly kit issue for each new video
   privacy: private            # uploaded private and scheduled: YouTube makes it public at publish time (founder 2026-11-14)
   chapter_gate: true          # uploaded private, made public at the release time by scripts/release.py (every 20 min)
@@ -770,6 +797,8 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   tiktok_mode: inbox          # direct route only (unused while tiktok_via is buffer): "inbox" sends to the founder's drafts; "direct" needs the approved app
   tiktok_via: buffer          # founder 2026-11-25: TikTok through Buffer (a TikTok-approved partner): Shorts post public with the AI label (live since 25 Nov). Without BUFFER_API_KEY the direct route above is used. Drop this once the app review is approved (task tiktok-audit-watch)
   instagram_api_version: v23.0
+  instagram_user_id: "17841465579773696"   # @aithisweekme: the account the own-app token (INSTAGRAM_GRAPH_TOKEN, 2026-12-12) posts to; not a secret
+  facebook_page_id: "1536506582869115"   # the AI This Week Page: the sign-in asks for it by id when Facebook lists no Page (2026-12-12); not a secret
   facebook_api_version: v23.0
   max_attempts: 3             # per platform, then it is marked skipped
   hashtags_en: ["#AI", "#AINews", "#ArtificialIntelligence", "#TechNews", "#UAE"]   # 2026-12-07: capped per platform (hashtag_limits)

@@ -69,14 +69,25 @@ def _block(items: list[NewsItem]) -> str:
     )
 
 
+def _request(chunk: list[NewsItem], opts: dict[str, Any]) -> dict[str, Any]:
+    """The call for one chunk: the same for a normal call and a Message Batches request."""
+    return dict(model=opts["model"], max_tokens=16000, system=SYSTEM,
+                messages=[{"role": "user", "content": f"Tag these {len(chunk)} items.\n\n{_block(chunk)}"}],
+                output_format=Batch)
+
+
+def _answer(chunk: list[NewsItem], opts: dict[str, Any], resp: Any) -> Batch | None:
+    usage.record("extract", opts["model"], getattr(resp, "usage", None))
+    if resp.stop_reason != "end_turn" or resp.parsed_output is None:
+        log.error("Extraction batch stopped early: %s", resp.stop_reason)
+        return None
+    return resp.parsed_output
+
+
 def _anthropic_batch(chunk: list[NewsItem], opts: dict[str, Any], client: anthropic.Anthropic | None) -> Batch | None:
     client = client or budget.anthropic_client(max_retries=4)
     try:
-        resp = client.messages.parse(
-            model=opts["model"], max_tokens=16000, system=SYSTEM,
-            messages=[{"role": "user", "content": f"Tag these {len(chunk)} items.\n\n{_block(chunk)}"}],
-            output_format=Batch,
-        )
+        resp = client.messages.parse(**_request(chunk, opts))
     except anthropic.APIError as exc:
         from pipeline.budget import reraise_billing   # 2026-12-09: no credit fails the run, loudly
         reraise_billing(exc)
@@ -85,11 +96,7 @@ def _anthropic_batch(chunk: list[NewsItem], opts: dict[str, Any], client: anthro
     except (ValidationError, ValueError) as exc:   # truncated / malformed JSON: lose this batch, not the run
         log.error("Extraction batch unparseable (%d items): %s", len(chunk), str(exc)[:200])
         return None
-    usage.record("extract", opts["model"], getattr(resp, "usage", None))
-    if resp.stop_reason != "end_turn" or resp.parsed_output is None:
-        log.error("Extraction batch stopped early: %s", resp.stop_reason)
-        return None
-    return resp.parsed_output
+    return _answer(chunk, opts, resp)
 
 
 def _ollama_batch(chunk: list[NewsItem], opts: dict[str, Any]) -> Batch | None:
@@ -131,16 +138,33 @@ def extract(items: list[NewsItem], cache_path: Path | None = None, client: anthr
         # Batches go out several at a time (2026-11-20: 134 batches one after another took 43 min and cut off the
         # W47 script job). A local Ollama model serves one request at a time, so it stays sequential.
         workers = 1 if provider == "ollama" else max(1, int(opts["workers"]))
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            for n, (chunk, out) in enumerate(zip(chunks, pool.map(run, chunks)), 1):
-                if out is None:
-                    continue
-                known = {i.id for i in chunk}
-                for tags in out.items:
-                    if tags.item_id in known:          # never trust an id the model made up
-                        result[tags.item_id] = tags
-                if n % 10 == 0 or n == len(chunks):
-                    log.info("Extracted %d/%d items (batch %d/%d)", len(result), len(items), n, len(chunks))
+
+        def each(todo_chunks: list[list[NewsItem]]):
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                yield from zip(todo_chunks, pool.map(run, todo_chunks))
+
+        if provider == "anthropic" and (client is not None or os.environ.get("ANTHROPIC_API_KEY")):
+            # 2026-12-11: nobody waits on the tagging, so the chunks go as one Message Batch at half the price
+            # (same model, prompt and schema); what is not back by batch.sites.radar_extract.deadline_minutes goes
+            # as the normal calls above. pipeline/batching.py
+            from pipeline import batching
+            client = client or budget.anthropic_client(max_retries=4)
+            by_id = {f"chunk-{n}": c for n, c in enumerate(chunks)}
+            got = batching.run(client, {k: _request(c, opts) for k, c in by_id.items()}, "radar_extract",
+                               normal=lambda rest: dict(zip(rest, (o for _, o in each([by_id[k] for k in rest])))),
+                               handle=lambda k, resp: _answer(by_id[k], opts, resp))
+            pairs = [(by_id[k], got.get(k)) for k in by_id]
+        else:
+            pairs = list(each(chunks))
+        for n, (chunk, out) in enumerate(pairs, 1):
+            if out is None:
+                continue
+            known = {i.id for i in chunk}
+            for tags in out.items:
+                if tags.item_id in known:          # never trust an id the model made up
+                    result[tags.item_id] = tags
+            if n % 10 == 0 or n == len(chunks):
+                log.info("Extracted %d/%d items (batch %d/%d)", len(result), len(items), n, len(chunks))
 
     if cache_path:
         cache_path.parent.mkdir(parents=True, exist_ok=True)

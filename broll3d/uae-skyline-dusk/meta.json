@@ -1,0 +1,35 @@
+{
+  "slug": "uae-skyline-dusk",
+  "key": "Drone over a Gulf corniche at blue hour",
+  "says": "Blue-hour drone footage of a Gulf waterfront: the corniche with palms and lamps runs from a heritage quarter (wind towers, a mosque) past balconied mid-rise residences, glass towers with lit office floors rise behind, cranes work on new towers, boats cross the rippling water. A neutral establishing shot for stories set in the UAE.",
+  "topics": [
+    "UAE",
+    "Dubai and Abu Dhabi",
+    "Who runs AI in the UAE",
+    "Gulf tech hub",
+    "sovereign AI",
+    "national AI strategy",
+    "investment in the Gulf",
+    "smart cities",
+    "MENA tech ecosystem",
+    "Gulf construction boom"
+  ],
+  "avoid": "Lines naming a specific building, company headquarters or city district (all towers are invented, not landmarks); lines about deserts, oil or data centres; anything needing daylight.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 92,
+  "sec_per_frame_1440": 74,
+  "sec_per_frame_note": "GitHub runner timings vary ~1.5x between runners: the final build took 74 s (render 69.5 s) at 2560x1440 on one runner and 92 s at 1920x1080 on a slower one; the previous build measured 126 s at 1440p before the last speed cuts. Expect 70-110 s/frame at 1440p, under the 120 s ceiling.",
+  "version": 3,
+  "colours": [
+    "#D9B13B (gold crown wash on the hero tower)",
+    "#3B82F6 (azure crown wash)",
+    "#22D3EE (cyan crown wash)",
+    "warm-white 2700-3200K street lamps, shopfronts and apartments; cooler 4000-5000K office floors",
+    "#F0472C orange-red aircraft warning lights (not pure red)",
+    "blue-hour sky #17275C zenith to lavender #9088AC low sky, peach afterglow #F2A072",
+    "warm humid haze #C4A2AC low, #7C88BC higher"
+  ]
+}

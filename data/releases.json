@@ -59,14 +59,88 @@
     "week": "2026-12-11-gitex-wrap",
     "video_id": "J9CPaDEjuEM",
     "release_at": "2026-12-12T14:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-11T20:28Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "replaced",
+    "last_check": "2026-12-12T09:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12: replaced by the re-render with photos and animations"
   },
   {
     "week": "2026-12-11-gitex-wrap-en",
     "video_id": "MUUT6vztY-g",
     "release_at": "2026-12-12T13:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-11T20:28Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "replaced",
+    "last_check": "2026-12-12T09:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12: replaced by the re-render with photos and animations"
+  },
+  {
+    "week": "2026-12-11-gitex-wrap-en",
+    "video_id": "ndwUACMYEOM",
+    "release_at": "2026-12-12T13:00:00Z",
+    "status": "replaced",
+    "last_check": "2026-12-12T10:27Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12: replaced by the re-render with on-topic shots"
+  },
+  {
+    "week": "2026-12-11-gitex-wrap",
+    "video_id": "MGrwBRWE2X8",
+    "release_at": "2026-12-12T14:00:00Z",
+    "status": "replaced",
+    "last_check": "2026-12-12T10:27Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12: replaced by the re-render with on-topic shots"
+  },
+  {
+    "week": "2026-12-11-gitex-wrap",
+    "video_id": "uMqsx8geR_Q",
+    "release_at": "2026-12-12T14:00:00Z",
+    "status": "replaced",
+    "last_check": "2026-12-12T10:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12: replaced by the render with the purple slides fixed"
+  },
+  {
+    "week": "2026-12-11-gitex-wrap-en",
+    "video_id": "yE8zE1YTXMs",
+    "release_at": "2026-12-12T13:00:00Z",
+    "status": "replaced",
+    "last_check": "2026-12-12T10:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "note": "founder 2026-12-12: replaced by the render with the purple slides fixed"
+  },
+  {
+    "week": "2026-12-11-gitex-wrap",
+    "video_id": "c-H3qR36iUI",
+    "release_at": "2026-12-12T14:00:00Z",
+    "status": "public",
+    "last_check": "2026-12-12T13:45Z: frame previews not made yet",
+    "at": "2026-12-12T14:11:27Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgwuAFrULrrWtT7QiqN4AaABAg"
+  },
+  {
+    "week": "2026-12-11-gitex-wrap-en",
+    "video_id": "-JWxjh1YUh8",
+    "release_at": "2026-12-12T13:00:00Z",
+    "status": "public",
+    "last_check": "2026-12-12T12:47Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-12T13:11:16Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "Ugxkbg-mLG8B9ezeI1t4AaABAg"
+  },
+  {
+    "week": "2026-W50",
+    "video_id": "D6PsiGxf1a4",
+    "release_at": "2026-12-13T14:00:00Z",
+    "status": "public",
+    "last_check": "2026-12-13T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-13T14:11:33Z",
+    "note": "released on time, frame previews not made yet",
+    "first_comment": "Ugyp3EcydZaI0p8NoG94AaABAg"
+  },
+  {
+    "week": "2026-W50-en",
+    "video_id": "sTbbYVGVeFk",
+    "release_at": "2026-12-13T13:00:00Z",
+    "status": "public",
+    "last_check": "2026-12-13T12:48Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-13T13:11:01Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgxsOgRTzJqWsPyYgq14AaABAg"
   }
 ]

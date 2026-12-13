@@ -1,0 +1,16 @@
+{
+  "slug": "regulation-chamber",
+  "key": "empty Gulf council chamber, mashrabiya sunlight, glowing display wall",
+  "says": "Where the rules get written: an empty, modern Gulf council chamber in late-afternoon sun. Curved walnut desks with microphones wait in a horseshoe before a softly glowing display wall, and the light through the mashrabiya screens lays an Islamic geometric pattern across marble and stone. Calm, formal and deliberate; one gold microphone light marks the presiding seat.",
+  "topics": ["AI regulation in the Gulf", "AI governance", "AI policy", "government and AI", "legislation and rule-making", "company AI policy", "compliance", "national AI strategy", "oversight and accountability", "public sector AI"],
+  "avoid": "Lines about a specific named country, ruler, parliament or ministry (the room is generic, no flags or emblems); lines about debate, voting or people speaking (the chamber is empty); lines about chips, data centres or model training.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 96,
+  "sec_per_frame_1440": 121,
+  "timing_note": "Measured on the GitHub runner (gh_preview.sh). 2560x1440 at 16 spp takes 121 s, over the 90 s budget; see notes.md for what was cut and what the cost is made of.",
+  "version": 3,
+  "colours": ["#F59E0B (late-afternoon sun, amber-warm)", "#3B82F6 (display wall glow, standby mic LEDs)", "#22D3EE (delegate-unit standby LEDs)", "#D946EF/violet hint (display corner, indigo ambient #4C46C8)", "#D9B13B (gold LED on the presiding microphone)", "warm white 3000K (cove and downlights)"]
+}

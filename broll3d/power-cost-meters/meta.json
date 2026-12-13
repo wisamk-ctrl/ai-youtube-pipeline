@@ -1,0 +1,17 @@
+{
+  "slug": "power-cost-meters",
+  "key": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+  "says": "Every AI answer is metered somewhere: the electricity feeding the compute cluster is counted turn by turn in the switch room, and that running energy bill is the real cost of AI.",
+  "topics": ["cost of AI", "AI energy use", "electricity and data centres", "compute cost", "power grid demand", "inference cost", "data centre operations", "energy prices", "sustainability of AI"],
+  "avoid": "Lines naming specific companies, utilities, tariffs or exact figures (no readable numbers are on the meters); lines about chips, models or people.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 67,
+  "sec_per_frame_1080_note": "GitHub runner run 49026322865, 16 spp, adaptive 0.06, OIDN accurate with albedo+normal: 65-67 s per frame",
+  "sec_per_frame_1440": 109,
+  "sec_per_frame_1440_note": "GitHub runner run 49026029969: 109 s at 2560x1440, 16 spp. OVER the 90 s budget. The previous build of the same scene took 229 s on a slower runner; runner speed varies about 2x.",
+  "version": 3,
+  "colours": ["#22D3EE", "#3B82F6", "#F59E0B", "#D9B13B", "violet/indigo ambient #6a4ce0", "warm white 3000-3500K"]
+}

@@ -113,20 +113,30 @@ def scores_from_defects(defects: list[Defect], segments: int = 1) -> dict[str, i
     return {a: max(1, 10 - round(2 * p / max(1, segments))) for a, p in pen.items()}
 
 
-def critique(script: str, style_guide: str, model: str, client: anthropic.Anthropic, rubric: str = "",
-             system: str | None = None, schema: type[Critique] = Critique) -> Critique:
-    """One sample. Scores are recomputed from the defect list so the number always has evidence.
-    `system` / `schema` let the English version (scripting/translate.py) reuse it with its own brief."""
-    resp = client.messages.parse(
-        model=model, max_tokens=16000,   # 8000 ran out on W47 (2026-11-20): a long defect list on a 1,360-word script
-        # Both blocks are marked for the 5-minute cache: a round scores the same script two or three times
-        # in a row, so every sample after the first reads the brief and the script at the cache price.
-        system=[{"type": "text", "cache_control": {"type": "ephemeral"},
-                 "text": (system or SYSTEM).format(style_guide=style_guide, rubric=rubric or "(no rubric supplied: score 10 minus one per concrete listener problem you can quote)")}],
-        messages=[{"role": "user", "content": [{"type": "text", "cache_control": {"type": "ephemeral"},
-                                                "text": f"Score this script.\n\n<script>\n{script}\n</script>"}]}],
-        output_format=schema,
-    )
+def critique_request(script: str, style_guide: str, model: str, rubric: str = "", system: str | None = None,
+                     schema: type[Critique] = Critique, notes: str = "", cache: str | None = "1h") -> dict[str, Any]:
+    """One sample's call. The brief (rubric + style guide, ~10k tokens) is the same in every sample of every round
+    and goes first; this script's voice-lint notes go AFTER the script in the user message (2026-12-11: they sat in
+    the rubric, so the brief changed every round and was never read from the cache).
+
+    `cache`: "1h" marks the brief for the 1-hour cache (it is read again in the next round, after a reviewer pass
+    that can take longer than 5 minutes) and the script for the 5-minute one (read by the round's other samples);
+    None marks nothing (a single sample nobody reads after: 2026-12-11, writes never read cost 25% more)."""
+    brief = (system or SYSTEM).format(style_guide=style_guide, rubric=rubric or "(no rubric supplied: score 10 minus one per concrete listener problem you can quote)")
+    text = f"Score this script.\n\n<script>\n{script}\n</script>"
+    if notes:
+        text += f"\n\n## Voice-lint findings for this script\n{notes}"
+    sys_block: dict[str, Any] = {"type": "text", "text": brief}
+    user_block: dict[str, Any] = {"type": "text", "text": text}
+    if cache:
+        sys_block["cache_control"] = {"type": "ephemeral", "ttl": "1h"} if cache == "1h" else {"type": "ephemeral"}
+        user_block["cache_control"] = {"type": "ephemeral"}   # a 1-hour entry may come before a 5-minute one
+    return dict(model=model, max_tokens=16000,   # 8000 ran out on W47 (2026-11-20): a long defect list on a 1,360-word script
+                system=[sys_block], messages=[{"role": "user", "content": [user_block]}], output_format=schema)
+
+
+def critique_from(resp: Any, script: str, model: str) -> Critique:
+    """The critique in a reply. Scores are recomputed from the defect list so the number always has evidence."""
     usage.record("critic", model, getattr(resp, "usage", None))
     if resp.stop_reason != "end_turn" or resp.parsed_output is None:
         raise RuntimeError(f"critic stopped early: {resp.stop_reason}")
@@ -140,16 +150,40 @@ def critique(script: str, style_guide: str, model: str, client: anthropic.Anthro
     return c
 
 
+def critique(script: str, style_guide: str, model: str, client: anthropic.Anthropic, rubric: str = "",
+             system: str | None = None, schema: type[Critique] = Critique, notes: str = "",
+             cache: str | None = "1h") -> Critique:
+    """One sample. `system` / `schema` let the English version (scripting/translate.py) reuse it with its own brief."""
+    resp = client.messages.parse(**critique_request(script, style_guide, model, rubric, system, schema, notes, cache))
+    return critique_from(resp, script, model)
+
+
+def _samples(script: str, kw: dict[str, Any], n: int, model: str, client: Any) -> list[Critique]:
+    """n samples of one call. The first streams; the others start once it has begun, so they read the brief and the
+    script from the cache it is writing (2026-12-11: sequential medium-effort samples run past 5 minutes,
+    so the cache had expired by the second sample)."""
+    from pipeline import batching
+    got = batching.staggered(client, {f"s{k}": kw for k in range(n)})
+    out = []
+    for r in got.values():
+        if isinstance(r, Exception):
+            raise r
+        out.append(critique_from(r, script, model))
+    return out
+
+
 def consensus(script: str, style_guide: str, rubric: str, ccfg: dict[str, Any], model: str,
-              client: anthropic.Anthropic) -> tuple[Critique, list[dict[str, Any]], bool]:
+              client: anthropic.Anthropic, notes: str = "") -> tuple[Critique, list[dict[str, Any]], bool]:
     """Sample the critic `samples` times; re-sample once more if any axis disagrees by more than
-    `max_disagreement`; return (median critique, every sample's scores, stable?)."""
+    `max_disagreement`; return (median critique, every sample's scores, stable?). Every sample, the tie-break
+    included, is the same call (model, effort, brief, script): one cache serves them all."""
     n, tol = int(ccfg.get("samples", 2)), int(ccfg.get("max_disagreement", 1))
-    samples = [critique(script, style_guide, model, client, rubric) for _ in range(max(1, n))]
+    kw = critique_request(script, style_guide, model, rubric, notes=notes)
+    samples = _samples(script, kw, max(1, n), model, client)
     spread = {a: max(s.scores[a] for s in samples) - min(s.scores[a] for s in samples) for a in AXES}
     if n > 1 and max(spread.values()) > tol:
         log.warning("Critic samples disagree by %s; taking one more", {a: v for a, v in spread.items() if v > tol})
-        samples.append(critique(script, style_guide, model, client, rubric))
+        samples += _samples(script, kw, 1, model, client)
         spread = {a: max(s.scores[a] for s in samples) - min(s.scores[a] for s in samples) for a in AXES}
     stable = max(spread.values()) <= tol
     # Median per axis; the worst_three/verdict/defects come from the strictest sample (lowest minimum),

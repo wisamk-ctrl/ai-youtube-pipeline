@@ -1,0 +1,35 @@
+{
+ "slug": "data-centre-hall",
+ "key": "cold aisle between server racks, cyan and magenta LED strips, violet haze",
+ "says": "AI runs in vast halls of servers; a few racks (amber/gold status lights) are working flat out.",
+ "topics": [
+  "data centres",
+  "AI infrastructure",
+  "compute capacity",
+  "GPU clusters",
+  "cloud and hyperscalers",
+  "sovereign compute",
+  "AI in the Gulf",
+  "energy demand of AI"
+ ],
+ "avoid": "Lines about one named company's or country's facility, about liquid/immersion cooling specifically (this hall is air-cooled), or about outages.",
+ "seconds": 10,
+ "fps": 30,
+ "loop": true,
+ "samples": 16,
+ "sec_per_frame_1080": 58,
+ "sec_per_frame_1440": 108,
+ "sec_per_frame_note": "GitHub runner (4 cores), 16 samples, adaptive 0.06, OIDN albedo+normal ACCURATE. 1440p is over the 90 s budget; runner timings varied +-15% between identical runs.",
+ "version": 3,
+ "renderer": "Blender 5.3 Cycles CPU (bpy), built from nothing by scene.py",
+ "colours": [
+  "#22D3EE",
+  "#3B82F6",
+  "#D946EF",
+  "#F59E0B",
+  "#D9B13B",
+  "#7B4FE0",
+  "#6A58C8",
+  "#0B0A2A"
+ ]
+}

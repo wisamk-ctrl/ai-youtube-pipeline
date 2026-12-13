@@ -266,3 +266,25 @@ def test_a_test_run_continues_from_the_last_test_run_of_the_week():
     assert ": [`week-${{ inputs.week }}`]" in find
     download = next(s for s in steps if s.get("name") == "Download the week's artifact")
     assert download["with"]["name"] == "${{ steps.art.outputs.name }}"
+
+
+@pytest.mark.parametrize("vid", ["-JWxjh1YUh8", "c-H3qR36iUI", "https://youtu.be/-JWxjh1YUh8"])
+def test_a_video_id_starting_with_a_dash_reaches_the_pipeline(vid):
+    """2026-12-12: the GITEX wrap's announce died in argparse because its YouTube id began with '-'
+    (`--video-url -JWx…` reads as a new option). The render step's own line must hand any id through whole."""
+    import argparse
+    run = next(s["run"] for s in _wf("weekly.yml")["jobs"]["render"]["steps"] if "VURL=" in (s.get("run") or ""))
+    line = next(l.strip() for l in run.splitlines() if l.strip().startswith("VURL="))
+    out = subprocess.run(["bash", "-c", line + '\nprintf "%s\\0" "${VURL[@]}"'], env={**os.environ, "VIDEO_URL": vid},
+                         capture_output=True, text=True, check=True).stdout
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video-url")
+    assert ap.parse_args([a for a in out.split("\0") if a]).video_url == vid
+
+
+def test_the_failure_alert_does_not_claim_the_pipeline_never_ran():
+    """2026-12-12: GitHub withheld the render's error text (it held a secret's value) and the alert said the job
+    'failed before the pipeline ran', which sent the reader the wrong way. The fallback names both causes."""
+    text = (WF / "weekly.yml").read_text(encoding="utf-8")
+    assert "the job failed before the pipeline ran); see the run log" not in text
+    assert "may contain secret" in text

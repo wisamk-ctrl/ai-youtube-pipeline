@@ -1,0 +1,13 @@
+{
+  "name": "gulf-network-globe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B-roll clip gulf-network-globe: the npm packages its page loads from ./node_modules",
+  "scripts": {
+    "build": "node build-land.js"
+  },
+  "dependencies": {
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

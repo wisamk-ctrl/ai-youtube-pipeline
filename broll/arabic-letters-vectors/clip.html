@@ -1,0 +1,461 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "AmiriLocal"; font-weight: 400; src: url("node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "KufiLocal"; font-weight: 400; src: url("node_modules/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2"); }
+html, body { margin: 0; background: #1E0A47; overflow: hidden; }
+canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const W = 1920, H = 1080, CX = 960, CY = 540, F = 1500;
+const DPR = window.devicePixelRatio || 1, SS = DPR > 1.2 ? 2 : 1;
+const cv = document.getElementById("c"); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+const ctx = cv.getContext("2d");
+const TAU = Math.PI * 2;
+
+function rng(seed) { let a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); }
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const ease = (x) => { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const mod = (a, n) => ((a % n) + n) % n;
+
+// ---------------------------------------------------------------- scene constants
+const HERO = ["ع", "ق", "ض"];             // ain, qaf, dad (isolated forms)
+const BGL = ["ك", "ه", "ن", "ب", "ي", "س", "م", "ح", "و", "ط", "ل", "ف", "ر", "ص"];
+const NG = HERO.length, SEG = 4.0;                        // 3 letters x 4 s = 12 s
+const NP = 7000;                                          // points per letter
+const NPERM = 5200;                                       // permanent constellation points
+const L0 = { x: -400, y: 55, z: 0 };                      // hero letter stage (world)
+const LB = { x: -850, y: -345, z: 750 };                  // where the next letter forms, further back
+const MV0 = 4.3, MV1 = 6.0, DS0 = 7.3;                    // glide to the hero stage; start of dissolve
+const BOX = { x: 405, y: 0, z: 230 }, S = 290;            // embedding space centre and half size
+const TG = 1.55, TD = 2.25;                               // flight durations in / out
+
+let heroes = [], perm, clusters, links, bgs = [], bgCv;
+
+// ---------------------------------------------------------------- glyph sampling
+function sampleGlyph(ch, seed) {
+  const N = 1300 * SS, oc = document.createElement("canvas"); oc.width = oc.height = N;
+  const o = oc.getContext("2d");
+  o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "alphabetic";
+  o.font = "400 " + (640 * SS) + "px AmiriLocal";
+  o.fillText(ch, N / 2, 760 * SS);
+  const d = o.getImageData(0, 0, N, N).data;
+  let x0 = N, y0 = N, x1 = 0, y1 = 0; const ins = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const a = d[(y * N + x) * 4 + 3];
+    if (a > 110) { ins.push(y * N + x); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  const gw = x1 - x0 + 1, gh = y1 - y0 + 1;
+  const k = Math.min(500 / gw, 520 / gh);                  // world units per glyph pixel
+  const r = rng(seed);
+  // edge distance (cheap): count of inside neighbours at radius 5 -> edge bias
+  const pts = [];
+  let guard = 0;
+  while (pts.length < NP && guard++ < NP * 40) {
+    const id = ins[(r() * ins.length) | 0], px = id % N, py = (id / N) | 0;
+    let nIn = 0;
+    for (let q = 0; q < 8; q++) { const xx = px + Math.round(Math.cos(q * TAU / 8) * 7 * SS), yy = py + Math.round(Math.sin(q * TAU / 8) * 7 * SS); if (d[(yy * N + xx) * 4 + 3] > 110) nIn++; }
+    const edge = nIn < 8;
+    if (!edge && r() > 0.62) continue;                    // bias a little toward the contour
+    const xn = (px - x0) / gw;
+    pts.push({ x: (px + (r() - 0.5) * SS - (x0 + gw / 2)) * k, y: (py + (r() - 0.5) * SS - (y0 + gh / 2)) * k, xn, edge });
+  }
+  // gold foil sprite, cropped to bbox with padding
+  const pad = 6 * SS, sw = gw + pad * 2, sh = gh + pad * 2;
+  const sp = document.createElement("canvas"); sp.width = sw; sp.height = sh;
+  const s = sp.getContext("2d");
+  const g = s.createLinearGradient(0, 0, sw * 0.55, sh);
+  g.addColorStop(0, "#F3E2A0"); g.addColorStop(0.3, "#E2C05A"); g.addColorStop(0.55, "#D9B13B");
+  g.addColorStop(0.8, "#B8892B"); g.addColorStop(1, "#D4AC3F");
+  s.fillStyle = g; s.fillRect(0, 0, sw, sh);
+  // soft sheen band
+  const g2 = s.createLinearGradient(0, sh * 0.15, sw, sh * 0.6);
+  g2.addColorStop(0.35, "rgba(255,248,214,0)"); g2.addColorStop(0.5, "rgba(255,248,214,0.38)"); g2.addColorStop(0.65, "rgba(255,248,214,0)");
+  s.fillStyle = g2; s.fillRect(0, 0, sw, sh);
+  // fine foil grain
+  const fr = rng(seed + 5), gi = s.getImageData(0, 0, sw, sh), gd = gi.data;
+  for (let i = 0; i < gd.length; i += 4) { const n = (fr() - 0.5) * 16; gd[i] += n; gd[i + 1] += n; gd[i + 2] += n * 0.7; }
+  s.putImageData(gi, 0, 0);
+  s.globalCompositeOperation = "destination-in";
+  s.drawImage(oc, x0 - pad, y0 - pad, sw, sh, 0, 0, sw, sh);
+  // inner bevel: shadow of the inverse mask falls inside the glyph
+  const M = 100 * SS, inv = document.createElement("canvas"); inv.width = sw + 2 * M; inv.height = sh + 2 * M;
+  const iv = inv.getContext("2d"); iv.fillStyle = "#000"; iv.fillRect(0, 0, sw + 2 * M, sh + 2 * M);
+  iv.globalCompositeOperation = "destination-out"; iv.drawImage(oc, x0 - pad, y0 - pad, sw, sh, M, M, sw, sh);
+  s.globalCompositeOperation = "source-atop";
+  s.shadowColor = "rgba(96,62,8,0.75)"; s.shadowBlur = 9 * SS; s.shadowOffsetX = -5 * SS; s.shadowOffsetY = -6 * SS; s.drawImage(inv, -M, -M);
+  s.shadowColor = "rgba(255,246,206,0.85)"; s.shadowBlur = 4 * SS; s.shadowOffsetX = 2.5 * SS; s.shadowOffsetY = 2.5 * SS; s.drawImage(inv, -M, -M);
+  s.shadowColor = "transparent";
+  const tmp = document.createElement("canvas"); tmp.width = sw; tmp.height = sh;
+  return { pts, sprite: sp, k, sw, sh, pad, tmp, tctx: tmp.getContext("2d"), w: gw * k, h: gh * k };
+}
+
+function glyphSprite(ch, font, mode, blur, color) {
+  const N = 620 * SS, oc = document.createElement("canvas"); oc.width = oc.height = N;
+  const o = oc.getContext("2d");
+  o.textAlign = "center"; o.textBaseline = "alphabetic"; o.font = "400 " + (330 * SS) + "px " + font;
+  // centre on the ink box
+  const m = o.measureText(ch);
+  const cx = N / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+  const cy = N / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  if (blur > 0) o.filter = "blur(" + (blur * SS) + "px)";
+  if (mode === "fill") { o.fillStyle = color; o.fillText(ch, cx, cy); }
+  else { o.strokeStyle = color; o.lineWidth = 1.8 * SS; o.lineJoin = "round"; o.strokeText(ch, cx, cy); }
+  return oc;
+}
+
+// ---------------------------------------------------------------- init
+function init() {
+  const r = rng(20261212);
+  // clusters of the embedding space (box-local coords)
+  clusters = [];
+  for (let i = 0; i < 17; i++) {
+    let p;
+    for (let tries = 0; tries < 60; tries++) {
+      p = { x: (r() * 2 - 1) * S * 0.78, y: (r() * 2 - 1) * S * 0.72, z: (r() * 2 - 1) * S * 0.78 };
+      let ok = true; for (const c of clusters) { const dx = c.x - p.x, dy = c.y - p.y, dz = c.z - p.z; if (dx * dx + dy * dy + dz * dz < 150 * 150) ok = false; }
+      if (ok) break;
+    }
+    p.s = 26 + r() * 30; p.h = [0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 2, 0, 1, 3, 2, 0, 1][i]; clusters.push(p);
+  }
+  // links between near clusters
+  links = [];
+  for (let i = 0; i < clusters.length; i++) {
+    const ds = clusters.map((c, j) => ({ j, d: Math.hypot(c.x - clusters[i].x, c.y - clusters[i].y, c.z - clusters[i].z) })).sort((a, b) => a.d - b.d);
+    for (let q = 1; q <= 2; q++) { const j = ds[q].j; if (!links.some(l => (l[0] === j && l[1] === i))) links.push([i, j]); }
+  }
+  function clusterPoint(ci, rr, tight) {
+    const c = clusters[ci], s = c.s * tight;
+    // anisotropic blobs
+    const ax = 0.7 + 0.8 * ((ci * 37 % 10) / 10), ay = 0.6 + 0.6 * ((ci * 53 % 10) / 10), az = 0.7 + 0.8 * ((ci * 71 % 10) / 10);
+    return { h: c.h, x: clamp(c.x + gauss(rr) * s * ax, -S * 0.97, S * 0.97), y: clamp(c.y + gauss(rr) * s * ay, -S * 0.97, S * 0.97), z: clamp(c.z + gauss(rr) * s * az, -S * 0.97, S * 0.97) };
+  }
+  // permanent points: clusters, filaments along links, sparse scatter
+  perm = [];
+  for (let i = 0; i < NPERM; i++) {
+    const u = r(); let p;
+    if (u < 0.62) p = clusterPoint((r() * clusters.length) | 0, r, 1.0);
+    else if (u < 0.86) { const l = links[(r() * links.length) | 0], a = clusters[l[0]], b = clusters[l[1]], v = r(); p = { h: v < 0.5 ? a.h : b.h, x: a.x + (b.x - a.x) * v + gauss(r) * 9, y: a.y + (b.y - a.y) * v + gauss(r) * 9, z: a.z + (b.z - a.z) * v + gauss(r) * 9 }; }
+    else p = { h: 4, x: (r() * 2 - 1) * S * 0.95, y: (r() * 2 - 1) * S * 0.95, z: (r() * 2 - 1) * S * 0.95 };
+    p.r = 0.6 + Math.pow(r(), 3) * 1.6; p.a = 0.42 + r() * 0.5; if (r() < 0.07) p.h = 5;
+    perm.push(p);
+  }
+  // hero letters
+  for (let g = 0; g < NG; g++) {
+    const gl = sampleGlyph(HERO[g], 1000 + g * 77), rr = rng(555 + g * 91);
+    const own = []; for (let q = 0; q < 6; q++) own.push((g * 5 + q * 3 + 1) % clusters.length);
+    const n = gl.pts.length;
+    const P = { n, ax: new Float32Array(n), ay: new Float32Array(n), xn: new Float32Array(n), bx: new Float32Array(n), by: new Float32Array(n), bz: new Float32Array(n),
+      gs: new Float32Array(n), ds: new Float32Array(n), hue: new Uint8Array(n), ox: new Float32Array(n), oy: new Float32Array(n), ph: new Float32Array(n), rad: new Float32Array(n), ed: new Uint8Array(n) };
+    for (let i = 0; i < n; i++) {
+      const p = gl.pts[i];
+      P.ax[i] = p.x; P.ay[i] = p.y; P.xn[i] = p.xn; P.ed[i] = p.edge ? 1 : 0;
+      const b = clusterPoint(own[(rr() * own.length) | 0], rr, 0.85);
+      P.bx[i] = b.x; P.by[i] = b.y; P.bz[i] = b.z; P.hue[i] = b.h;
+      const j1 = rr(), j2 = rr();
+      P.gs[i] = 0.0 + 1.0 * (1 - p.xn) + 0.32 * j1;                 // leave the constellation (right-to-left stroke order)
+      P.ds[i] = DS0 + 1.15 * (1 - p.xn) + 0.34 * j2;                // leave the letter
+      const rad = Math.abs(gauss(rr)) * 46 + 6;
+      P.ox[i] = rad; P.ph[i] = rr() * TAU; P.oy[i] = 0.6 + rr() * 0.9;
+      P.rad[i] = 0.75 + Math.pow(rr(), 2.5) * 1.0;
+    }
+    heroes.push({ gl, P });
+  }
+  // background letters (screen-anchored layout, world depth)
+  const lay = [
+    [170, 250, 900, "fill", 5, 0], [420, 880, 1500, "line", 0, 1], [760, 150, 2100, "fill", 8, 2], [1090, 930, 1250, "fill", 6, 3],
+    [1760, 210, 1700, "line", 0, 4], [1800, 840, 1000, "fill", 5, 5], [60, 620, 1900, "line", 0, 6], [1250, 90, 2500, "fill", 9, 7],
+    [930, 560, 2600, "fill", 10, 8], [1560, 1010, 2300, "line", 0, 9], [300, 80, 2600, "fill", 10, 10], [690, 1010, 2400, "fill", 9, 11],
+    [1900, 520, 2500, "line", 0, 12], [560, 420, 2900, "line", 0, 13]
+  ];
+  for (const [sx, sy, z, mode, blur, li] of lay) {
+    const font = "AmiriLocal";
+    bgs.push({ x: (sx - CX) * (z + F) / F, y: (sy - CY) * (z + F) / F, z, mode,
+      sp: glyphSprite(BGL[li], font, mode, blur, mode === "fill" ? "#B9A9DD" : "#CFC3EE"),
+      size: 520 + r() * 260, a: (mode === "fill" ? 0.24 : 0.42) * clamp(1.15 - z / 4200, 0.3, 1),
+      p1: r() * TAU, p2: r() * TAU, p3: r() * TAU, ax: 40 + r() * 70, ay: 30 + r() * 50, az: 120 + r() * 160, rot: (r() - 0.5) * 0.14 });
+  }
+  // two out-of-focus foreground letters (dark, large) for depth
+  bgs.push({ x: (120 - CX) * 0.5, y: (1000 - CY) * 0.5, z: -750, mode: "fg", sp: glyphSprite("س", "AmiriLocal", "fill", 16, "#2A3FB0"), size: 470, a: 0.5, p1: 1.1, p2: 2.0, p3: 0.4, ax: 26, ay: 16, az: 40, rot: 0.05 });
+  bgs.push({ x: (1840 - CX) * 0.47, y: (60 - CY) * 0.47, z: -800, mode: "fg", sp: glyphSprite("ن", "AmiriLocal", "fill", 18, "#7A2AA8"), size: 430, a: 0.45, p1: 4.0, p2: 0.7, p3: 2.2, ax: 22, ay: 18, az: 40, rot: -0.06 });
+  bgs.sort((a, b) => b.z - a.z);
+
+  // static background plate
+  bgCv = document.createElement("canvas"); bgCv.width = cv.width; bgCv.height = cv.height;
+  const b = bgCv.getContext("2d"); b.setTransform(DPR, 0, 0, DPR, 0, 0);
+  b.fillStyle = "#1E0A47"; b.fillRect(0, 0, W, H);
+  let g = b.createRadialGradient(W * 0.40, H * 0.5, 0, W * 0.40, H * 0.5, 1250);
+  g.addColorStop(0, "#32106F"); g.addColorStop(0.3, "#2A0E62"); g.addColorStop(0.62, "#1C0946"); g.addColorStop(1, "#0D0730");
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(W * 0.72, H * 0.52, 0, W * 0.72, H * 0.52, 760);       // cool blue air around the vector space
+  g.addColorStop(0, "rgba(16,58,170,0.46)"); g.addColorStop(0.55, "rgba(12,36,120,0.22)"); g.addColorStop(1, "rgba(11,29,92,0)");
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(W * 0.10, H * 0.98, 0, W * 0.10, H * 0.98, 760);       // warm magenta spill, low left
+  g.addColorStop(0, "rgba(190,50,200,0.20)"); g.addColorStop(1, "rgba(190,50,200,0)");
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  const id = b.getImageData(0, 0, bgCv.width, bgCv.height), dd = id.data, nr = rng(99);
+  for (let i = 0; i < dd.length; i += 4) { const n = (nr() - 0.5) * 5; dd[i] += n; dd[i + 1] += n; dd[i + 2] += n; }
+  b.putImageData(id, 0, 0);
+}
+
+// ---------------------------------------------------------------- camera
+let cyaw, syaw, cpit, spit, camD, bc, bs;
+function setCam(t, T) {
+  const w = TAU * t / T;
+  const yaw = 0.105 * Math.sin(w), pit = 0.035 * Math.sin(w + 1.3);
+  cyaw = Math.cos(yaw); syaw = Math.sin(yaw); cpit = Math.cos(pit); spit = Math.sin(pit);
+  camD = F - 85 * Math.cos(w);
+  const ba = 0.42 + 0.34 * Math.sin(w + 0.9);
+  bc = Math.cos(ba); bs = Math.sin(ba);
+}
+// world -> camera space
+function toCam(x, y, z, out) {
+  const x1 = x * cyaw - z * syaw, z1 = x * syaw + z * cyaw;
+  const y2 = y * cpit - z1 * spit, z2 = y * spit + z1 * cpit;
+  out[0] = x1; out[1] = y2; out[2] = z2 + camD;
+}
+// box-local -> camera
+function boxToCam(x, y, z, out) {
+  toCam(BOX.x + x * bc - z * bs, BOX.y + y, BOX.z + x * bs + z * bc, out);
+}
+const v = [0, 0, 0], v2 = [0, 0, 0];
+
+// ---------------------------------------------------------------- drawing helpers
+const HUE = [[34, 211, 238], [86, 150, 252], [222, 82, 240], [247, 160, 22]];     // cyan, azure, magenta, amber
+const MID = [[217, 70, 239], [217, 70, 239], [255, 79, 163], [255, 96, 150]];
+const GOLD = [238, 204, 100], NS = 13, NR = 6, NA = 5;
+const RAMP = [];
+for (let h = 0; h < NR; h++) for (let i = 0; i < NS; i++) {
+  if (h === 4) { RAMP.push([205, 192, 238]); continue; }
+  if (h === 5) { RAMP.push([255, 255, 255]); continue; }
+  const k = i / (NS - 1), a = k < 0.5 ? HUE[h] : MID[h], b = k < 0.5 ? MID[h] : GOLD, q = k < 0.5 ? k * 2 : (k - 0.5) * 2;
+  RAMP.push([Math.round(a[0] + (b[0] - a[0]) * q), Math.round(a[1] + (b[1] - a[1]) * q), Math.round(a[2] + (b[2] - a[2]) * q)]);
+}
+function mkSet() { const d = [], s = []; for (let i = 0; i < NR * NS * NA; i++) { d.push([]); s.push([]); } return { d, s }; }
+const BACK = mkSet(), FRONT = mkSet();
+function resetSet(B) { for (let i = 0; i < B.d.length; i++) { B.d[i].length = 0; B.s[i].length = 0; } }
+function pushDot(B, ci, alpha, x, y, r) {
+  if (alpha <= 0.02) return; const ai = Math.min(NA - 1, (alpha * NA) | 0);
+  B.d[ci * NA + ai].push(x, y, r);
+}
+function pushStreak(B, ci, alpha, x, y, x0, y0) {
+  if (alpha <= 0.02) return; const ai = Math.min(NA - 1, (alpha * NA) | 0);
+  B.s[ci * NA + ai].push(x, y, x0, y0);
+}
+function flushSet(B) {
+  ctx.lineCap = "round"; ctx.lineWidth = 1.0;
+  for (let ci = 0; ci < NR * NS; ci++) for (let ai = 0; ai < NA; ai++) {
+    const s = B.s[ci * NA + ai], d = B.d[ci * NA + ai];
+    if (!s.length && !d.length) continue;
+    const c = RAMP[ci], col = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + ((ai + 0.7) / NA).toFixed(3) + ")";
+    if (s.length) { ctx.strokeStyle = col; ctx.beginPath(); for (let i = 0; i < s.length; i += 4) { ctx.moveTo(s[i + 2], s[i + 3]); ctx.lineTo(s[i], s[i + 1]); } ctx.stroke(); }
+    if (d.length) { ctx.fillStyle = col; ctx.beginPath(); for (let i = 0; i < d.length; i += 3) { const r = d[i + 2]; if (r < 0.62) ctx.rect(d[i] - r, d[i + 1] - r, r * 2, r * 2); else { ctx.moveTo(d[i] + r, d[i + 1]); ctx.arc(d[i], d[i + 1], r, 0, TAU); } } ctx.fill(); }
+  }
+}
+function line3(a, b, alpha, wdt, col) {
+  boxToCam(a[0], a[1], a[2], v); boxToCam(b[0], b[1], b[2], v2);
+  const s1 = F / v[2], s2 = F / v2[2];
+  ctx.strokeStyle = "rgba(" + (col || "200,188,236") + "," + alpha + ")"; ctx.lineWidth = wdt;
+  ctx.beginPath(); ctx.moveTo(CX + v[0] * s1, CY + v[1] * s1); ctx.lineTo(CX + v2[0] * s2, CY + v2[1] * s2); ctx.stroke();
+}
+
+function drawBgLetters(t, T, front) {
+  const w = TAU * t / T;
+  for (const b of bgs) {
+    if ((b.mode === "fg") !== front) continue;
+    const x = b.x + b.ax * Math.sin(w + b.p1), y = b.y + b.ay * Math.sin(w + b.p2), z = b.z + b.az * Math.sin(w + b.p3);
+    toCam(x, y, z, v); const s = F / v[2], size = b.size * s;
+    ctx.save(); ctx.globalAlpha = b.a;
+    ctx.translate(CX + v[0] * s, CY + v[1] * s); ctx.rotate(b.rot * Math.sin(w + b.p2 + 1));
+    ctx.drawImage(b.sp, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  }
+}
+
+function drawSpace() {
+  // floor grid
+  const n = 12;
+  for (let i = 0; i <= n; i++) {
+    const q = -S + (2 * S * i) / n, a = (i === 0 || i === n) ? 0.30 : 0.14;
+    line3([q, S, -S], [q, S, S], a, 1, "110,150,250"); line3([-S, S, q], [S, S, q], a, 1, "110,150,250");
+  }
+  // back walls: sparse verticals / horizontals
+  for (let i = 0; i <= 4; i++) {
+    const q = -S + (2 * S * i) / 4;
+    line3([q, -S, S], [q, S, S], 0.055, 1); line3([-S, q, S], [S, q, S], 0.055, 1);
+    line3([-S, -S, q], [-S, S, q], 0.045, 1); line3([-S, q, -S], [-S, q, S], 0.045, 1);
+  }
+  // three axes from the back-left-bottom corner, with ticks
+  const O = [-S, S, S], E = S * 2 + 46;
+  line3(O, [-S + E, S, S], 0.62, 1.4, "228,220,247"); line3(O, [-S, S - E, S], 0.62, 1.4, "228,220,247"); line3(O, [-S, S, S - E], 0.62, 1.4, "228,220,247");
+  for (let i = 1; i <= 8; i++) {
+    const q = (2 * S * i) / 8, tk = i % 2 === 0 ? 11 : 6;
+    line3([-S + q, S, S], [-S + q, S - tk, S], 0.5, 1.1, "228,220,247");
+    line3([-S, S - q, S], [-S + tk, S - q, S], 0.5, 1.1, "228,220,247");
+    line3([-S, S, S - q], [-S, S - tk, S - q], 0.5, 1.1, "228,220,247");
+  }
+  // constellation links
+  for (const l of links) { const a = clusters[l[0]], b = clusters[l[1]]; line3([a.x, a.y, a.z], [b.x, b.y, b.z], 0.16, 0.9); }
+  // each cluster drops a stem to the floor and spills a little of its own colour there
+  for (let i = 0; i < clusters.length; i++) {
+    const c = clusters[i], hc = HUE[c.h], cs = hc[0] + "," + hc[1] + "," + hc[2];
+    const hgt = clamp(1 - (S - c.y) / (2 * S), 0.15, 1), R = c.s * 2.6;
+    const o = [0, 0, 0], ex = [0, 0, 0], ez = [0, 0, 0];
+    boxToCam(c.x, S, c.z, o); boxToCam(c.x + R, S, c.z, ex); boxToCam(c.x, S, c.z + R, ez);
+    const so = F / o[2], sx = F / ex[2], sz = F / ez[2], ox = CX + o[0] * so, oy = CY + o[1] * so;
+    ctx.save();
+    ctx.transform(CX + ex[0] * sx - ox, CY + ex[1] * sx - oy, CX + ez[0] * sz - ox, CY + ez[1] * sz - oy, ox, oy);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, "rgba(" + cs + "," + (0.10 + 0.20 * hgt).toFixed(3) + ")"); g.addColorStop(0.45, "rgba(" + cs + "," + (0.03 + 0.07 * hgt).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + cs + ",0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1, 0, TAU); ctx.fill();
+    ctx.restore();
+    line3([c.x, c.y, c.z], [c.x, S, c.z], 0.20, 0.8, cs);
+    ctx.strokeStyle = "rgba(" + cs + ",0.55)"; ctx.lineWidth = 0.9; ctx.beginPath();
+    for (let q = 0; q <= 24; q++) { const an = q * TAU / 24; boxToCam(c.x + Math.cos(an) * 9, S, c.z + Math.sin(an) * 9, v); const s = F / v[2]; if (q === 0) ctx.moveTo(CX + v[0] * s, CY + v[1] * s); else ctx.lineTo(CX + v[0] * s, CY + v[1] * s); }
+    ctx.stroke();
+  }
+}
+
+// cubic bezier scalar
+function bz(a, b, c, d, u) { const m = 1 - u; return m * m * m * a + 3 * m * m * u * b + 3 * m * u * u * c + u * u * u * d; }
+
+// ---------------------------------------------------------------- frame
+function drawFrame(t, T) {
+  setCam(t, T);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  ctx.drawImage(bgCv, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  drawBgLetters(t, T, false);
+
+  // soft warm pool of light behind the hero stage
+  toCam(L0.x, L0.y, L0.z, v); { const s0 = F / v[2], px = CX + v[0] * s0, py = CY + v[1] * s0;
+    const g = ctx.createRadialGradient(px, py, 0, px, py, 480);
+    g.addColorStop(0, "rgba(176,62,206,0.20)"); g.addColorStop(0.55, "rgba(120,44,170,0.08)"); g.addColorStop(1, "rgba(120,44,170,0)");
+    ctx.fillStyle = g; ctx.fillRect(px - 490, py - 490, 980, 980); }
+
+  drawSpace();
+  resetSet(BACK); resetSet(FRONT);
+
+  for (let i = 0; i < perm.length; i++) {
+    const p = perm[i]; boxToCam(p.x, p.y, p.z, v); const s = F / v[2];
+    const dep = clamp(1.5 - (v[2] - 1350) / 620, 0.35, 1.15);
+    pushDot(BACK, p.h * NS, p.a * dep, CX + v[0] * s, CY + v[1] * s, p.r * s * (0.85 + 0.25 * dep));
+  }
+
+  // flight control points (camera space)
+  const c1o = [0, 0, 0], c2o = [0, 0, 0], c1i = [0, 0, 0], c2i = [0, 0, 0];
+  toCam(BOX.x - 280, BOX.y - 470, BOX.z + 330, c1i); toCam(LB.x + 520, LB.y - 150, LB.z + 40, c2i);     // in: over the top, far side
+  toCam(L0.x + 270, L0.y + 385, L0.z - 260, c1o); toCam(BOX.x - 300, BOX.y + 430, BOX.z - 320, c2o);    // out: under, nearer the lens
+
+  const fillsB = [], fillsF = [];
+  for (let gI = 0; gI < NG; gI++) {
+    const hero = heroes[gI], P = hero.P, tau = mod(t - gI * SEG, T);
+    const m = ease((tau - MV0) / (MV1 - MV0));
+    toCam(LB.x + (L0.x - LB.x) * m, LB.y + (L0.y - LB.y) * m, LB.z + (L0.z - LB.z) * m, v);
+    const Lc0 = v[0], Lc1 = v[1], Lc2 = v[2], ls = F / Lc2, lx = CX + Lc0 * ls, ly = CY + Lc1 * ls;
+    const LSET = tau < 5.0 ? BACK : FRONT;
+    const haze = 0.8 + 0.2 * m;
+    for (let i = 0; i < P.n; i++) {
+      boxToCam(P.bx[i], P.by[i], P.bz[i], v); const bx = v[0], by = v[1], bzz = v[2];
+      const gs = P.gs[i], ds = P.ds[i], hb = P.hue[i] * NS;
+      let fly = 0, u = 0, col = 0;
+      if (tau < gs || tau >= ds + TD) {
+        const s = F / bzz, dep = clamp(1.5 - (bzz - 1350) / 620, 0.35, 1.15);
+        pushDot(BACK, hb, 0.62 * dep, CX + bx * s, CY + by * s, P.rad[i] * s * (0.85 + 0.25 * dep));
+        continue;
+      }
+      const axc = Lc0 + P.ax[i], ayc = Lc1 + P.ay[i], azc = Lc2;
+      if (tau >= gs + TG && tau < ds) {
+        const k = 1 - smooth((tau - gs - TG) / 0.5), fa = fillAlphaAt(tau, P.xn[i]);
+        pushDot(LSET, NS - 1, (P.ed[i] ? 0.95 : 0.8) * (1 - 0.74 * fa) * haze, CX + (axc + Math.cos(P.ph[i]) * 5 * k) * ls, CY + (ayc + Math.sin(P.ph[i]) * 5 * k) * ls, (0.95 + 0.5 * k) * ls);
+        continue;
+      }
+      if (tau < gs + TG) { fly = 1; u = ease((tau - gs) / TG); col = smooth((u - 0.08) / 0.8); }
+      else { fly = 2; u = ease((tau - ds) / TD); col = 1 - smooth((u - 0.06) / 0.72); }
+      let x = 0, y = 0, z = 0, s0 = 1, x1 = 0, y1 = 0;
+      for (let pass = 0; pass < 2; pass++) {
+        const q = pass === 0 ? u : Math.max(0, u - 0.006 - 0.014 * Math.sin(Math.PI * u));
+        let px, py, pz;
+        if (fly === 1) { px = bz(bx, c1i[0], c2i[0], axc, q); py = bz(by, c1i[1], c2i[1], ayc, q); pz = bz(bzz, c1i[2], c2i[2], azc, q); }
+        else { px = bz(axc, c1o[0], c2o[0], bx, q); py = bz(ayc, c1o[1], c2o[1], by, q); pz = bz(azc, c1o[2], c2o[2], bzz, q); }
+        const bump = Math.pow(Math.sin(Math.PI * q), 1.3), an = P.ph[i] + q * 4.2 * P.oy[i];
+        px += Math.cos(an) * P.ox[i] * bump; py += Math.sin(an) * P.ox[i] * bump * 0.8; pz += Math.sin(an * 0.7 + 1) * P.ox[i] * bump * 1.2;
+        const s = F / pz;
+        if (pass === 0) { x = CX + px * s; y = CY + py * s; z = pz; s0 = s; } else { x1 = CX + px * s; y1 = CY + py * s; }
+      }
+      const ci = hb + Math.round(col * (NS - 1)), SET = fly === 1 ? BACK : FRONT;
+      const near = clamp(1.25 - (z - 1150) / 900, 0.45, 1.2), mid = Math.sin(Math.PI * u);
+      pushStreak(SET, ci, 0.5 * mid * near, x, y, x1, y1);
+      pushDot(SET, ci, 0.9 * near, x, y, (0.9 + 0.45 * mid) * s0 * (0.9 + 0.2 * near));
+    }
+    if (tau > IN0 - 0.2 && tau < OUT0 + OUT_SPAN + 0.3) (LSET === BACK ? fillsB : fillsF).push({ hero, tau, lx, ly, ls, haze });
+  }
+
+  for (const f of fillsB) drawFill(f);
+  flushSet(BACK);
+  for (const f of fillsF) drawFill(f);
+  flushSet(FRONT);
+
+  drawBgLetters(t, T, true);
+
+  const g = ctx.createRadialGradient(CX, CY, 520, CX, CY, 1180);
+  g.addColorStop(0, "rgba(8,3,30,0)"); g.addColorStop(1, "rgba(8,3,30,0.62)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+window.draw = drawFrame;
+
+// fill wipe: appears from the right edge leftward once points have landed; leaves the same way
+const IN0 = 1.72, IN_SPAN = 1.0, OUT0 = DS0 - 0.12, OUT_SPAN = 1.15, SOFT = 0.16;
+function fillAlphaAt(tau, xn) {
+  const fin = 1 - (tau - IN0) / IN_SPAN;                    // visible where xn > fin
+  const fout = 1 - (tau - OUT0) / OUT_SPAN;                 // visible where xn < fout
+  return smooth((xn - fin) / SOFT) * smooth((fout - xn) / SOFT);
+}
+function drawFill(f) {
+  const gl = f.hero.gl, tau = f.tau, sw = gl.sw, sh = gl.sh, tc = gl.tctx;
+  const fin = 1 - (tau - IN0) / IN_SPAN, fout = 1 - (tau - OUT0) / OUT_SPAN;
+  if (fin > 1.05 || fout < -SOFT) return;
+  tc.setTransform(1, 0, 0, 1, 0, 0); tc.globalCompositeOperation = "source-over";
+  tc.clearRect(0, 0, sw, sh);
+  tc.drawImage(gl.sprite, 0, 0);
+  tc.globalCompositeOperation = "source-atop";
+  { const q = (tau - 4.6) / 2.6, sx0 = sw * (1.25 - 1.7 * q), bw = sw * 0.22;
+    const sg = tc.createLinearGradient(sx0 - bw, 0, sx0 + bw, bw * 1.2);
+    sg.addColorStop(0, "rgba(255,249,222,0)"); sg.addColorStop(0.5, "rgba(255,249,222,0.34)"); sg.addColorStop(1, "rgba(255,249,222,0)");
+    tc.fillStyle = sg; tc.fillRect(0, 0, sw, sh); }
+  tc.globalCompositeOperation = "destination-in";
+  const pad = gl.pad, gw = sw - pad * 2;
+  const X = (xn) => pad + xn * gw;
+  if (fin > -SOFT) {
+    const g = tc.createLinearGradient(X(fin), 0, X(fin + SOFT), 0);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
+    tc.fillStyle = g; tc.fillRect(0, 0, sw, sh);
+  }
+  if (fout < 1 + SOFT) {
+    const g = tc.createLinearGradient(X(fout - SOFT), 0, X(fout), 0);
+    g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    tc.fillStyle = g; tc.fillRect(0, 0, sw, sh);
+  }
+  const k = gl.k * f.ls, dw = sw * k, dh = sh * k, q = DPR * f.ls;
+  ctx.save();
+  ctx.globalAlpha = 0.95 * f.haze;
+  ctx.shadowColor = "rgba(7,2,26,0.6)"; ctx.shadowBlur = 34 * q; ctx.shadowOffsetX = -10 * q; ctx.shadowOffsetY = 26 * q;
+  ctx.drawImage(gl.tmp, 0, 0, sw, sh, f.lx - dw / 2, f.ly - dh / 2, dw, dh);
+  ctx.restore();
+}
+
+window.ready = Promise.all([
+  document.fonts.load('400 100px "AmiriLocal"', "عقض"),
+  document.fonts.load('400 100px "KufiLocal"', "ه")
+]).then(init);
+</script>
+</body>
+</html>
