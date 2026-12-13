@@ -6,7 +6,13 @@ A new UAE law puts data centres under official licensing.
 [Pause]
 
 [Visual: stock long data centre corridor with server racks, blue light]
-So who's going to license the place where your AI actually runs?
+So the place where your AI actually runs now has a body that licenses it.
+
+[Visual: title Meta's agent · NVIDIA's chips · Who writes the rules?]
+The same week, Meta brought its agent to the Gulf to book and order for you, and NVIDIA faced lawmakers in Washington.
+
+[Visual: title Who's writing the rules for AI in our region?]
+So this episode's question: who's writing the rules for AI in our region?
 
 [Pause]
 
@@ -24,7 +30,6 @@ Let's start with the story closest to home.
 [Visual: source b0b7a92294]
 The details come from Gulf News.
 
-Khaleej Times reported the same story.
 
 [Pause]
 
@@ -58,7 +63,7 @@ and more than half of Europe.
 And du, the UAE telecom company, launched a sub-brand dedicated to data centres.
 
 [Visual: source dcf77b4262]
-The announcement came at the GITEX tech show in Dubai, according to Zawya.
+du announced it at the GITEX tech show in Dubai, according to Zawya.
 
 [Visual: source 40011ce71d]
 And Semafor reports that G42 has hit a milestone in building the UAE-US AI campus.
@@ -99,8 +104,8 @@ And you, as an employee? If your tools run in a UAE data centre, it could soon b
 
 [Pause]
 
-[Visual: stock abstract network nodes animation]
-And that's the thread running through this whole episode: who controls AI in the region? The rules on that question are being written right now.
+[Visual: title First answer: the UAE writes the data-centre rules]
+And that's the first answer to this episode's question: the rules for the buildings where AI runs are being written in the UAE right now.
 
 [Pause]
 
@@ -154,7 +159,7 @@ And a licence on its own isn't enough. What matters is what it requires, and who
 [Section: Meta's agent arrives in the UAE]
 
 [Visual: title AI agents]
-Now, on to agents.
+From the building where AI runs, to the agent that works for you.
 
 [Visual: source 10ab170808]
 Meta says it has launched its AI agent in the UAE and the rest of the Gulf, and The National covered the UAE launch.
@@ -247,8 +252,8 @@ And for you as a user: the agent may be the one placing the order for you.
 
 And since users can also connect email, calendar and Instagram, according to The National, the agent sees more than your orders.
 
-[Visual: title The approval screen and the activity log]
-So the approval screen and the activity log are now your oversight tools.
+[Visual: title The approval screen is your oversight tool]
+So the approval screen is now your oversight tool.
 
 [Pause]
 
@@ -491,7 +496,7 @@ Osborne now leads OpenAI's work with countries, and he said it's governments tha
 [Pause]
 
 [Visual: source 0ba471c408]
-And according to The National, he pointed to the UAE as an example. Which brings us back to the same question of control we started with.
+And according to The National, he pointed to the UAE as an example. Which brings us back to this episode's question: who's writing the rules.
 
 [Pause]
 
@@ -546,6 +551,9 @@ And brands in the region face a decision: be inside someone else's agent, build 
 
 [Visual: title Chip and encryption rules are written abroad]
 Third: the rules on chip sales and the rules on encryption are being written elsewhere, and their impact reaches us here.
+
+[Visual: title Who writes the rules? The UAE and Washington]
+So the answer to this episode's question: some of the rules for AI in our region are being written here in the UAE, and some in Washington.
 
 [Pause]
 
