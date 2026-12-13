@@ -204,3 +204,43 @@ def test_a_lead_in_holds_the_twin_before_the_first_word_and_a_lead_out_holds_the
     vol = subprocess.run(["ffmpeg", "-t", "0.9", "-i", str(out / "narration.wav"), "-af", "volumedetect", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     assert "max_volume: -91" in vol or "max_volume: -inf" in vol               # silent until he speaks
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_an_opening_shot_plays_in_the_lead_in_and_the_face_follows(tmp_path, monkeypatch):
+    """Founder 2026-12-13: a silent cinematic shot of the presenter (open_clip) plays before the first word; the
+    lead-in is at least open_seconds long, the face span still starts at 0 (nothing is laid over the shot), and
+    the face clip plays from its own first frame when the shot ends."""
+    media = tmp_path / "media"
+    media.mkdir()
+    _media(media / "a.wav", "sine=frequency=300", 2.0)
+    _media(media / "fa.mp4", "sine=frequency=300", 2.0, video=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=red:s=640x360:r=24:d=5",
+                    "-c:v", "libx264", str(media / "open.mp4")], check=True)
+    files = {"https://r/a": "a.wav", "https://f/a": "fa.mp4", "https://o/open": "open.mp4"}
+
+    def fake_download(url, dest):
+        shutil.copy(media / files[url], dest)
+        return dest
+    monkeypatch.setattr(voicefirst, "download", fake_download)
+    cfg = load_settings()
+    cfg["visuals"].update(width=320, height=180)
+    cfg["video"]["voicefirst"].update(lead_in=0, lead_out=0, tempo_en=1.0, tempo=1.0,
+                                      open_clip="https://o/open", open_seconds=1.5)
+    out = tmp_path / "week"
+    out.mkdir()
+    entries = [{"id": "01-face", "role": "face", "audio": "https://r/a", "video": "https://f/a", "duration": None}]
+    dest = voicefirst.assemble(entries, cfg, out)
+    assert abs(voicefirst._duration(out / "narration.wav") - 3.5) < 0.05          # 1.5 s shot + 2 s of speech
+    assert abs(voicefirst._duration(dest) - 3.5) < 0.1
+    spans = json.loads((out / "face_spans.json").read_text())
+    assert spans[0]["start"] == 0.0
+
+    def pixel(t):
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-i", str(dest), "-frames:v", "1",
+                              "-vf", "crop=8:8:4:4,scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True, check=True).stdout
+        return tuple(raw[:3])
+    r, g, b = pixel(0.7)
+    assert r > 200 and g < 60 and b < 60                                          # the red opening shot
+    assert pixel(2.5) != (r, g, b)                                                # then the face clip (testsrc)
