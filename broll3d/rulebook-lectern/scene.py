@@ -60,7 +60,7 @@ HC = PH + 0.008                # board height (3-4 mm squares)
 YBLK = 0.004                   # block starts this far up from the board's tail edge
 ROOM_X0, ROOM_X1, ROOM_Y0, ROOM_Y1, ROOM_Z = -2.45, 2.7, -4.0, 5.6, 4.6
 SUN_EL = D(17.5)
-SUN_AZ = D(24.0)               # horizontal: sun is to the -x side, rotated this much towards +y (behind the lectern)
+SUN_AZ = D(14.0)               # horizontal: sun is to the -x side, rotated this much towards +y (behind the lectern)
 
 def zb_top(x):
     """height of a board's top face above the desk at |x| (gutter is held up by the spine)"""
@@ -71,9 +71,6 @@ def prof(x):
     """page-block top-surface height above the board top at |x|: dives into the gutter, droops at the fore-edge"""
     ax = np.abs(np.asarray(x, float)); u = np.clip((ax - X0) / PW, 0, 1)
     return T_BLOCK * (1 - np.exp(-(ax - X0) / 0.0105)) * (1 - 0.13 * smooth(0.5, 1.0, u)) * (ax >= X0)
-
-def ztop(x):
-    return zb_top(np.maximum(np.abs(x), XS * 0 + np.abs(x))) + prof(x)
 
 # ================================================================== textures generated in code
 TEX = os.path.join(HERE, "tex"); os.makedirs(TEX, exist_ok=True)
@@ -263,9 +260,9 @@ def stone_mat(name, col="#c8b597", tile=(1.2, 0.6), rough=0.62, plane='wall', bu
     jx = math_n(N, L, 'PINGPONG', hu_off, tile[0] / 2); jz = math_n(N, L, 'PINGPONG', hv, tile[1] / 2)
     joint = maprange(N, L, math_n(N, L, 'MINIMUM', jx, jz), 0.0018, 0.0045, 1.0, 0.0)
     st = node(N, "ShaderNodeMapping"); st.inputs["Scale"].default_value = (2.5, 2.5, 6.0); L.new(vec, st.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.3, Detail=4.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
-    pores = node(N, "ShaderNodeTexVoronoi", Scale=70.0); L.new(vec, pores.inputs["Vector"])
-    pore = maprange(N, L, pores.outputs["Distance"], 0.015, 0.07, 1.0, 0.0)
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.3, Detail=2.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
+    pores = node(N, "ShaderNodeTexNoise", Scale=160.0, Detail=0.0); L.new(vec, pores.inputs[0])
+    pore = maprange(N, L, pores.outputs[0], 0.62, 0.72, 0.0, 1.0)
     base = lin(col); dk = [x * 0.80 for x in base[:3]] + [1]
     c = mixc(N, L, maprange(N, L, n1.outputs[0], 0.35, 0.7), base, dk)
     c = mixc(N, L, math_n(N, L, 'MULTIPLY', wn.outputs["Value"], 0.45), c, [x * 0.88 for x in base[:3]] + [1])
@@ -311,7 +308,7 @@ def leather_mat():
 def paper_layers(N, L, b, tc_vec):
     """shared paper body: warm off-white with fibre mottling, faint foxing, yellowing towards the edges (UV 0..1)"""
     sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc_vec, sp.inputs[0])
-    fib = node(N, "ShaderNodeTexNoise", Scale=180.0, Detail=3.0, Roughness=0.7); L.new(tc_vec, fib.inputs[0])
+    fib = node(N, "ShaderNodeTexNoise", Scale=180.0, Detail=1.0, Roughness=0.7); L.new(tc_vec, fib.inputs[0])
     mot = node(N, "ShaderNodeTexNoise", Scale=5.0, Detail=3.0); L.new(tc_vec, mot.inputs[0])
     paper = mixc(N, L, maprange(N, L, mot.outputs[0], 0.35, 0.7), lin("#e9dfc8"), lin("#ddd0b2"))
     paper = mixc(N, L, maprange(N, L, fib.outputs[0], 0.45, 0.65, 0.0, 0.25), paper, lin("#cbbb98"))
@@ -319,8 +316,8 @@ def paper_layers(N, L, b, tc_vec):
     ev = math_n(N, L, 'MINIMUM', sp.outputs[1], math_n(N, L, 'SUBTRACT', 1.0, sp.outputs[1]))
     edge = maprange(N, L, math_n(N, L, 'MINIMUM', eu, math_n(N, L, 'MULTIPLY', ev, 1.4)), 0.0, 0.09, 0.55, 0.0)
     paper = mixc(N, L, edge, paper, lin("#bfa77a"))
-    fox = node(N, "ShaderNodeTexVoronoi", Scale=26.0); L.new(tc_vec, fox.inputs["Vector"])
-    fx = maprange(N, L, fox.outputs["Distance"], 0.0, 0.035, 0.35, 0.0)
+    fox = node(N, "ShaderNodeTexNoise", Scale=40.0, Detail=1.0); L.new(tc_vec, fox.inputs[0])
+    fx = maprange(N, L, fox.outputs[0], 0.66, 0.74, 0.0, 0.35)
     fxm = maprange(N, L, mot.outputs[0], 0.55, 0.62, 0.0, 1.0)
     paper = mixc(N, L, math_n(N, L, 'MULTIPLY', fx, fxm), paper, lin("#a88a5c"))
     return paper, fib.outputs[0]
@@ -332,7 +329,7 @@ def page_mat(name, img_front, img_back=None, translucent=0.30):
     paper, fib = paper_layers(N, L, b, uv.outputs[0])
     def img_node(path):
         im = bpy.data.images.load(path); im.colorspace_settings.name = 'Non-Color'
-        t = N.new("ShaderNodeTexImage"); t.image = im; t.interpolation = 'Cubic'; t.extension = 'CLIP'
+        t = N.new("ShaderNodeTexImage"); t.image = im; t.interpolation = 'Linear'; t.extension = 'CLIP'
         L.new(uv.outputs[0], t.inputs[0]); return t.outputs["Color"]
     ink = img_node(img_front)
     if img_back:
@@ -340,7 +337,7 @@ def page_mat(name, img_front, img_back=None, translucent=0.30):
         fl = N.new("ShaderNodeVectorMath"); fl.operation = 'MULTIPLY_ADD'; L.new(uv.outputs[0], fl.inputs[0])
         fl.inputs[1].default_value = (-1, 1, 1); fl.inputs[2].default_value = (1, 0, 0)
         im2 = bpy.data.images.load(img_back); im2.colorspace_settings.name = 'Non-Color'
-        t2 = N.new("ShaderNodeTexImage"); t2.image = im2; t2.interpolation = 'Cubic'; t2.extension = 'CLIP'
+        t2 = N.new("ShaderNodeTexImage"); t2.image = im2; t2.interpolation = 'Linear'; t2.extension = 'CLIP'
         L.new(fl.outputs[0], t2.inputs[0])
         ink = mixc(N, L, geo.outputs["Backfacing"], ink, t2.outputs["Color"])
     sp = N.new("ShaderNodeSeparateColor"); L.new(ink, sp.inputs[0])
@@ -377,7 +374,7 @@ def page_edge_mat():
 def ribbon_mat():
     """woven silk ribbon, gold: anisotropic sheen along the weave, faint ribs"""
     m, N, L, b = new_mat("ribbon"); pr(m, "#d9b13b", 0.36, 0.0, 0.0, 0.7)
-    b.inputs["Base Color"].default_value = [x * 0.80 for x in lin("#d9b13b")[:3]] + [1]
+    b.inputs["Base Color"].default_value = [x * 0.55 for x in lin("#d9b13b")[:3]] + [1]
     b.inputs["Sheen Weight"].default_value = 0.6; b.inputs["Sheen Tint"].default_value = lin("#ffe7a0")
     b.inputs["Sheen Roughness"].default_value = 0.35
     b.inputs["Anisotropic"].default_value = 0.7
@@ -459,7 +456,7 @@ def plane_obj(name, verts, mat):
 M_WALNUT = wood_mat("walnut")
 M_WALNUT_V = wood_mat("walnut_vert", scale=(26.0, 26.0, 1.2))      # grain running vertically (column, carcass sides)
 M_FLOOR = stone_mat("floor_limestone", "#bfa985", (0.9, 0.9), 0.40, 'floor', 0.25)
-M_WALL = stone_mat("wall_limestone", "#c4ae8c", (1.1, 0.55), 0.7, 'wall', 0.45)
+M_WALL = stone_mat("wall_limestone", "#b39c7a", (1.1, 0.55), 0.7, 'wall', 0.45)
 M_LEATHER = leather_mat()
 M_BRONZE = simple("bronze", "#5e4129", 0.38, 1.0, noise_rough=0.1)
 M_CEIL = wood_mat("ceiling_timber", dark="#1d120b", light="#2e1d12", rough=0.7, coat=0.0)
@@ -679,9 +676,9 @@ def leaf_params(ph):
     return l1, l2
 
 # ------------------------------------------------------------------ ribbon marker (rebuilt every frame)
-RIB_W = 0.0075
+RIB_W = 0.0065
 NR_LIE, NR_OVER, NR_FREE = 22, 10, 30
-FREE_LEN = 0.17
+FREE_LEN = 0.13
 def ribbon_points(ph):
     """centre points + width vectors (world) for the ribbon: lies in the gutter from head to tail, rolls over the
     tail of the block and the ledge, then hangs free below the desk edge and swings/twists in the draught"""
@@ -769,10 +766,17 @@ def sun_dir(ph):
 sun, sld = light("sun", 'SUN', (0, 0, 10), 9.0, (1.0, 0.70, 0.45))
 sld.angle = D(0.6)
 # indigo ambient from the ceiling (keeps shadows in the brand), warm-white practical down the corridor
-light("indigo_fill", 'AREA', (0.4, 0.8, ROOM_Z - 0.35), 260.0, lin("#4c46c8"), 4.5, 6.0)
+_fo, _ = light("indigo_fill", 'AREA', (0.8, -0.5, ROOM_Z - 0.35), 70.0, lin("#4c46c8"), 5.0, 7.0)
+_fo.visible_glossy = False
+# sky through the screens: portal-like area lights just inside each opening (cheaper than sampling the world
+# through the alpha screens); the world itself is seen only by camera and glossy rays
+for _i, (_y0, _y1) in enumerate(OPENINGS):
+    _so, _ = light("skyport_%d" % _i, 'AREA', (WX + 0.02, (_y0 + _y1) / 2, (OPEN_Z0 + OPEN_Z1) / 2), 22.0, lin("#9fb8e8"),
+                   OPEN_Z1 - OPEN_Z0, _y1 - _y0, rot=(0, D(-90), 0))
+    _so.visible_glossy = False
 light("corridor", 'AREA', ((DX0 + DX1) / 2, ROOM_Y1 + 2.6, 2.85), 90.0, (1.0, 0.72, 0.48), 0.8, 2.0)
 # soft warm bounce from the sunlit floor pools onto the lectern underside (cheap stand-in for a 2nd bounce)
-light("floor_bounce", 'AREA', (0.6, -0.6, 0.05), 18.0, (1.0, 0.75, 0.52), 1.6, 1.6)
+light("floor_bounce", 'AREA', (0.6, -0.6, 0.05), 10.0, (1.0, 0.75, 0.52), 1.6, 1.6)
 
 w = bpy.data.worlds.new("sky"); sc.world = w
 try: w.use_nodes = True
@@ -787,6 +791,8 @@ sky.sun_disc = False; sky.sun_elevation = SUN_EL; sky.sun_rotation = math.atan2(
 try: sky.altitude = 100.0; sky.air_density = 1.2; sky.aerosol_density = 2.5
 except Exception: pass
 bg = WN.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = 0.22
+try: w.visibility.diffuse = False; w.visibility.shadow = False
+except Exception: pass
 WL.new(sky.outputs[0], bg.inputs[0]); out = WN.new("ShaderNodeOutputWorld"); WL.new(bg.outputs[0], out.inputs[0])
 ms = w.mist_settings; ms.start = 0.6; ms.depth = 7.5; ms.falloff = 'QUADRATIC'
 
@@ -837,9 +843,6 @@ cy.max_bounces = 4; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmissi
 cy.transparent_max_bounces = 6; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_direct = 0.0; cy.sample_clamp_indirect = 4.0; cy.blur_glossy = 1.0
 cy.use_auto_tile = False; cy.seed = 7
-try:
-    cy.use_fast_gi = True; cy.fast_gi_method = 'ADD'; cy.ao_bounces_render = 1; w.light_settings.distance = 0.8
-except Exception: pass
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
@@ -908,6 +911,11 @@ if A.check:
                ("screen2", Vector((WX, 0.45, 2.0))), ("screen3", Vector((WX, 2.6, 2.0)))]
         for nm, pt in pts:
             v = world_to_camera_view(sc, cam, Vector(pt)); print("   %-10s x=%.2f y=%.2f z=%.2f" % (nm, v.x, v.y, v.z))
+    dg = bpy.context.evaluated_depsgraph_get()
+    for nm, pt in (("book_c", BOOK_C), ("edge", EDGE_P), ("L_page", MBK @ Vector((-0.1, 0.15, 0.03))), ("rib", RIB_P)):
+        for ph in (0.0, math.pi):
+            hit = sc.ray_cast(dg, Vector(pt) + sun_dir(ph) * 0.05, sun_dir(ph))
+            print("   sun from %-7s ph=%.1f hit=%s at %s" % (nm, ph, hit[4].name if hit[0] else None, tuple(round(v, 2) for v in hit[1]) if hit[0] else ""))
     print("objects", len(sc.objects)); sys.exit(0)
 
 os.makedirs(A.out, exist_ok=True)
