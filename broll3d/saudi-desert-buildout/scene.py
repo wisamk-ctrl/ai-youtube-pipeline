@@ -180,7 +180,7 @@ def esc_h(x, y):
     """Distant limestone escarpment (Tuwaiq-like): talus apron, caprock cliff, re-entrant wadis with fans."""
     x = np.asarray(x, float); y = np.asarray(y, float)
     base = 4.0 * (fbm(x / 700.0, y / 700.0, 4, 1) - 0.5) + 1.0
-    xc0 = 4300.0 + 380.0 * (fbm(y / 1800.0, 3.1, 3, 60) - 0.5)
+    xc0 = 3700.0 + 380.0 * (fbm(y / 1800.0, 3.1, 3, 60) - 0.5)
     xc = xc0.copy()
     wadis = [(-650.0, 380.0, 85.0), (180.0, 620.0, 120.0), (760.0, 300.0, 70.0), (1300.0, 760.0, 150.0),
              (2000.0, 420.0, 95.0), (2650.0, 560.0, 110.0), (3300.0, 350.0, 80.0)]
@@ -192,11 +192,11 @@ def esc_h(x, y):
         xc = xc + A * np.exp(-np.abs(yy / wk) ** 1.4)
         # side gullies
         xc = xc + 0.35 * A * np.exp(-np.abs((y - yk - 1.8 * wk) / (0.4 * wk)) ** 1.6)
-        mx = 4300.0 + 380.0 * (fbm(yk / 1800.0, 3.1, 3, 60) - 0.5)
+        mx = 3700.0 + 380.0 * (fbm(yk / 1800.0, 3.1, 3, 60) - 0.5)
         r = np.hypot((x - mx + 40.0) / 1.0, (y - yk) / 1.25)
         fans = np.maximum(fans, (18.0 + 0.03 * A) * np.clip(1.0 - r / (300.0 + 0.4 * A), 0, 1) ** 1.6)
     d = x - xc + 35.0 * (fbm(x / 220.0, y / 220.0, 3, 80) - 0.5)
-    H = 165.0 + 30.0 * (fbm(x / 2500.0, y / 2500.0, 3, 81) - 0.5)
+    H = 230.0 + 40.0 * (fbm(x / 2500.0, y / 2500.0, 3, 81) - 0.5)
     talus_w = 230.0 + 90.0 * fbm(y / 500.0, 9.1, 2, 82)
     t = np.clip((d + talus_w) / talus_w, 0, 1)
     gul = 1.0 - 0.22 * ridged(y / 55.0, x / 300.0, 2, 83)       # gullies running down the talus
@@ -532,9 +532,9 @@ def mat_ground():
     pcs = t.xyz(pc)
     peb = t.smooth(0.42, 0.2, vor.outputs['Distance'])
     # natural plain
-    plain = t.mix(n1, lin(150, 118, 88), lin(176, 140, 102))
+    plain = t.mix(n1, lin(128, 96, 70), lin(166, 124, 86))
     streak = t.noise(t.mapping(p, (0.05, 1.0, 1.0)), 0.02, 3, 0.6)                    # wind streaks along X
-    plain = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.75, streak), 0.7), plain, lin(208, 176, 132))
+    plain = t.mix(t.math('MULTIPLY', t.smooth(0.5, 0.75, streak), 0.6), plain, lin(196, 160, 116))
     drift = t.smooth(0.55, 0.72, t.noise(p, 0.006, 3, 0.6))                             # orange sand drifts
     plain = t.mix(t.math('MULTIPLY', drift, 0.85), plain, lin(204, 140, 84))
     pebc = t.mix(pcs[0], lin(84, 64, 50), lin(196, 184, 160))
@@ -545,25 +545,26 @@ def mat_ground():
     plain = t.mix(dune, plain, t.mix(n2, lin(206, 142, 86), lin(222, 164, 106)))
     # site pad: compacted marl, greyer and paler, with grader lines, tyre tracks and darker damp patches
     padv = t.attr('pad')
-    padc = t.mix(n2, lin(190, 172, 146), lin(168, 150, 124))
-    padc = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 1.2, True), padc, lin(150, 132, 108))
+    padc = t.mix(t.smooth(0.3, 0.7, n1), lin(168, 146, 118), lin(140, 116, 90))
+    padc = t.mix(t.math('MULTIPLY', t.smooth(0.45, 0.65, n2), 0.6), padc, lin(186, 166, 136))
+    padc = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', n3, 0.45), 1.4, True), padc, lin(124, 104, 82))
     grader = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('ADD', t.math('MULTIPLY', py, 1.1),
                                                                         t.math('MULTIPLY', n2, 6.0)))), 6.0)
-    padc = t.mix(t.math('MULTIPLY', grader, 0.18), padc, lin(204, 188, 162))
+    padc = t.mix(t.math('MULTIPLY', grader, 0.22), padc, lin(196, 178, 150))
     trk = None
     for k, (rot, sc) in enumerate(((0.0, 0.010), (90.0, 0.012), (33.0, 0.008), (-58.0, 0.009))):
         tn = t.noise(t.mapping(p, (sc, 1.0, 1.0), (0, 0, math.radians(rot))), 0.32, 1, 0.5)
-        tm_ = t.math('MULTIPLY', t.smooth(0.60, 0.66, tn), t.smooth(0.72, 0.66, tn))
+        tm_ = t.math('MULTIPLY', t.smooth(0.58, 0.64, tn), t.smooth(0.74, 0.66, tn))
         trk = tm_ if trk is None else t.math('MAXIMUM', trk, tm_)
-    padc = t.mix(t.math('MULTIPLY', trk, 0.55), padc, lin(132, 114, 94))
+    padc = t.mix(t.math('MULTIPLY', trk, 0.8), padc, lin(96, 80, 64))
     padc = t.mix(t.math('MULTIPLY', peb, 0.25), padc, pebc)
     col = t.mix(t.smooth(0.3, 0.9, padv), plain, padc)
     # haul road: ruts + damp patches from the water bowser
     rd = t.attr('road')
     rut = t.attr('rut')
-    roadc = t.mix(t.math('MULTIPLY', rut, 0.6), col, lin(120, 100, 80))
+    roadc = t.mix(t.math('MULTIPLY', rut, 0.85), col, lin(92, 74, 58))
     wet = t.math('MULTIPLY', t.smooth(0.48, 0.6, t.noise(t.mapping(p, (0.2, 1.0, 1.0)), 0.03, 3, 0.6)), rd)
-    roadc = t.mix(t.math('MULTIPLY', wet, 0.75), roadc, lin(92, 74, 58))
+    roadc = t.mix(t.math('MULTIPLY', wet, 0.85), roadc, lin(66, 52, 42))
     col = t.mix(rd, col, roadc)
     # spoil / fresh fill: slightly redder and looser
     sp = t.attr('spoil')
@@ -596,8 +597,8 @@ def mat_rock():
     talus = t.mix(n2, lin(170, 136, 102), lin(140, 110, 84))
     plain = t.mix(n1, lin(160, 126, 92), lin(190, 150, 104))
     col = t.mix(t.smooth(0.25, 0.55, slope), plain, talus)
-    col = t.mix(t.math('MULTIPLY', t.smooth(0.55, 0.8, slope), t.smooth(40.0, 90.0, pz)), col, rock)
-    col = t.mix(t.math('MULTIPLY', t.smooth(130.0, 160.0, pz), t.smooth(0.3, 0.1, slope)), col,
+    col = t.mix(t.math('MULTIPLY', t.smooth(0.55, 0.8, slope), t.smooth(60.0, 130.0, pz)), col, rock)
+    col = t.mix(t.math('MULTIPLY', t.smooth(200.0, 240.0, pz), t.smooth(0.3, 0.1, slope)), col,
                 t.mix(n2, lin(150, 120, 92), lin(122, 96, 76)))
     return t.done(t.bsdf(col, 0.92, spec=0.3))
 
@@ -737,8 +738,8 @@ def mat_dust_plume():
     n1 = t.noise(wp, 0.09, 5, 0.6)
     n2 = t.noise(wp, 0.45, 3, 0.55)
     det = t.math('MULTIPLY', t.smooth(0.28, 0.72, n1), t.math('ADD', 0.55, t.math('MULTIPLY', n2, 0.7)))
-    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 1.5), 0.85)
-    col = t.mix(n2, lin(204, 170, 132), lin(226, 198, 164))
+    alpha = t.math('MINIMUM', t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', fu, fac), det), 3.2), 0.9)
+    col = t.mix(n2, lin(222, 182, 138), lin(240, 210, 172))
     dif = t.n('ShaderNodeBsdfDiffuse'); t.l(col, dif.inputs['Color'])
     trl = t.n('ShaderNodeBsdfTranslucent'); t.l(col, trl.inputs['Color'])
     m1 = t.n('ShaderNodeMixShader'); m1.inputs[0].default_value = 0.55
@@ -765,7 +766,7 @@ def mat_dust_bank():
     wp = t.pos()
     n1 = t.noise(wp, 0.025, 4, 0.6)
     det = t.smooth(0.3, 0.75, n1)
-    a = t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', core, low), t.math('MULTIPLY', fac, det)), 0.5)
+    a = t.math('MULTIPLY', t.math('MULTIPLY', t.math('MULTIPLY', core, low), t.math('MULTIPLY', fac, det)), 1.1)
     col = lin(214, 184, 150)
     dif = t.n('ShaderNodeBsdfTranslucent'); dif.inputs['Color'].default_value = col
     dif2 = t.n('ShaderNodeBsdfDiffuse'); dif2.inputs['Color'].default_value = col
@@ -870,10 +871,10 @@ def ground_attrs(X, Y):
 
 def build_terrain(M, preview):
     k = 1.6 if preview else 1.0
-    xs = axis((-100.0, 150.0), 0.6 * k, (-300.0, 800.0), 2.0 * k, -3000.0, 3560.0, 1.05)
+    xs = axis((-100.0, 150.0), 0.6 * k, (-300.0, 800.0), 2.0 * k, -3000.0, 3000.0, 1.05)
     ys = axis((-110.0, 130.0), 0.6 * k, (-400.0, 600.0), 2.0 * k, -9000.0, 12000.0, 1.05)
     grid_mesh('ground', xs, ys, terrain_h, M['ground'], ground_attrs)
-    ex = np.concatenate([np.arange(3500.0, 5400.0, 7.0 * k), axis((5400.0, 5401.0), 1, (5400.0, 5401.0), 30.0, 5399.0, 30000.0, 1.08)[2:]])
+    ex = np.concatenate([np.arange(2950.0, 5400.0, 7.0 * k), axis((5400.0, 5401.0), 1, (5400.0, 5401.0), 30.0, 5399.0, 30000.0, 1.08)[2:]])
     ey = np.arange(-2600.0, 5400.0, 7.0 * k)
     grid_mesh('escarpment', ex, ey, esc_h, M['rock'])
 
@@ -1319,7 +1320,7 @@ def build_mobile_crane(M):
     # superstructure
     pv = (cx - 0.8, cy, 2.2)
     th = None
-    blen = 44.0
+    blen = 36.0
     secs = [(0.0, 14.0, 1.5, 1.15), (13.0, 25.0, 1.28, 0.98), (24.0, 35.0, 1.08, 0.82), (34.0, blen, 0.9, 0.68)]
     p0 = np.array([1.0, 0.0, 2.4])
     # target: column line x=0, y=0 (south row, next to be set); boom angle puts the head over that radius
@@ -1349,7 +1350,7 @@ def build_mobile_crane(M):
     bake(so, slew)
     # hook block + hanging column (pendulum from the boom head)
     tz = tip[2] + pv[2]
-    hook_z = 26.0
+    hook_z = 20.5
     hk = MB()
     for s in (-0.18, 0.18):
         hk.beam((0.3 + s, 0, 0), (0.3 + s, 0, hook_z - tz + 1.0), 0.04, 1)
@@ -1583,7 +1584,7 @@ def build_site(M):
         pl.box((x, y, 1.15), (1.2, 1.2, 2.3), mi=0)
     for (x, y) in ((-16.0, -20.0), (140.0, 96.0)):
         pl.box((x, y, 0.8), (5.0, 2.2, 1.6), mi=1)
-    pl.build('plant', [M['crane'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'], M['lamp'], M['crane_yel']])
+    pl.build('plant', [M['ct_sand'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'], M['lamp'], M['crane_yel']])
     # elevated work platforms at the steel: scissor lifts and articulated boom lifts with a worker in the basket
     mw = MB()
     for (x, y, h) in ((30.0, 6.0, 6.5), (54.0, 30.0, 7.2), (78.0, 4.0, 13.5)):
@@ -1682,7 +1683,7 @@ def build_world(scene):
     nt.links.new(fs3.outputs[0], fog.inputs[7])
     skys = nt.nodes.new('ShaderNodeMix'); skys.data_type = 'RGBA'; skys.blend_type = 'MULTIPLY'
     skys.inputs[0].default_value = 1.0
-    nt.links.new(sky.outputs[0], skys.inputs[6]); skys.inputs[7].default_value = (0.30, 0.29, 0.33, 1)
+    nt.links.new(sky.outputs[0], skys.inputs[6]); skys.inputs[7].default_value = (0.17, 0.165, 0.20, 1)
     hz = nt.nodes.new('ShaderNodeMapRange'); hz.interpolation_type = 'SMOOTHSTEP'
     hz.inputs['From Min'].default_value = 0.16; hz.inputs['From Max'].default_value = -0.005
     nt.links.new(sep.outputs[2], hz.inputs['Value'])
@@ -1693,7 +1694,7 @@ def build_world(scene):
     bg.inputs['Strength'].default_value = 1.0
     nt.links.new(bg.outputs[0], out.inputs['Surface'])
     ld = bpy.data.lights.new('sun', 'SUN')
-    ld.energy = 7.5
+    ld.energy = 9.5
     ld.color = (1.0, 0.76, 0.52)
     ld.angle = math.radians(0.55)
     sun = bpy.data.objects.new('sun', ld)
