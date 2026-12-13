@@ -829,8 +829,7 @@ def leather_mat(name, col, rough=0.45):
     wear = MATH(nt, 'GREATER_THAN', NOISE(nt, oc, 4.0, 4)[0], 0.62)
     base = MIXC(nt, MATH(nt, 'MULTIPLY', wear, 0.4), col, MIXC(nt, 1.0, col, (1.5, 1.4, 1.3, 1), 'MULTIPLY'))
     b = principled(nt, **{'Base Color': base, 'Roughness': MATH(nt, 'ADD', rough, MATH(nt, 'MULTIPLY', wear, -0.12)),
-                          'Normal': BUMP(nt, h, 0.25, 0.002), 'Sheen Weight': 0.15, 'Coat Weight': 0.15,
-                          'Coat Roughness': 0.3})
+                          'Normal': BUMP(nt, h, 0.25, 0.002), 'Sheen Weight': 0.15})
     link(nt, b.outputs[0], out.inputs[0])
     return m
 
@@ -1424,20 +1423,12 @@ def build_lights(M):
     L = bpy.data.lights.new('city_fill', 'AREA')
     L.shape = 'RECTANGLE'
     L.size, L.size_y = 5.0, 2.2
-    L.energy = 55.0
+    L.energy = 70.0
     L.color = (0.42, 0.52, 1.0)
     o = link_obj(bpy.data.objects.new('city_fill', L))
     o.location = (0.3, GLASS_Y + 0.4, 1.3)
     o.rotation_euler = (math.radians(-90), 0, 0)
     o.rotation_euler = (math.radians(90), 0, math.radians(180))
-    L2 = bpy.data.lights.new('city_fill_r', 'AREA')
-    L2.shape = 'RECTANGLE'
-    L2.size, L2.size_y = 5.0, 2.2
-    L2.energy = 30.0
-    L2.color = (0.50, 0.50, 1.0)
-    o2 = link_obj(bpy.data.objects.new('city_fill_r', L2))
-    o2.location = (GLASS_X + 0.4, 1.0, 1.3)
-    o2.rotation_euler = (math.radians(90), 0, math.radians(90))
 
 
 def build_world():
@@ -1464,14 +1455,14 @@ def build_world():
 # ----------------------------------------------------------------------------------------------
 # camera & animation
 # ----------------------------------------------------------------------------------------------
-CAM_BASE = Vector((0.10, -0.86, 1.21))
-TGT_BASE = Vector((0.07, 0.95, 0.86))
+CAM_BASE = Vector((0.22, -1.30, 1.12))
+TGT_BASE = Vector((0.12, 1.40, 0.78))
 
 
 def cam_state(f):
     th = 2 * math.pi * ((f - 1) % NF) / NF
     push = 0.5 - 0.5 * math.cos(th)                       # 0 -> 1 -> 0 over the loop (slow push in, ease back)
-    pos = CAM_BASE + Vector((0.045 * math.sin(th), 0.17 * push, -0.025 * push))
+    pos = CAM_BASE + Vector((0.05 * math.sin(th), 0.26 * push, -0.03 * push))
     tgt = TGT_BASE + Vector((0.025 * math.sin(th), 0.0, -0.01 * push))
     return pos, tgt
 
@@ -1542,12 +1533,12 @@ def build_scene(preview):
 
     # people: the buyer in the foreground (from behind, soft), a colleague turned to the window
     people = []
-    _, b1 = build_person(M, 'buyer', (-0.10, -0.62, 0.0), 4.0, 'kandura')
+    _, b1 = build_person(M, 'buyer', (-0.27, -0.55, 0.0), 6.0, 'kandura')
     people.append(b1)
-    _, b2 = build_person(M, 'colleague', (1.00, 2.72, 0.0), -38.0, 'suit')
+    _, b2 = build_person(M, 'colleague', (0.95, 3.25, 0.0), -42.0, 'suit')
     people.append(b2)
     # empty chairs along the table
-    for (x, y, r) in ((1.00, 0.95, 90), (-1.00, 0.95, -90), (-1.00, 2.05, -88), (1.00, 1.85, 86)):
+    for (x, y, r) in ((1.00, 0.95, 90), (-1.00, 0.95, -90), (-1.00, 2.05, -88), (1.00, 1.95, 86), (-1.0, 3.0, -95)):
         ch = empty('chair', loc=(x, y, 0), rot=(0, 0, math.radians(r)))
         build_exec_chair(M, ch, 'chair')
 
@@ -1555,7 +1546,7 @@ def build_scene(preview):
     focus = empty('focus', loc=(-0.01, 0.06, 0.016), parent=croot)
 
     camd = bpy.data.cameras.new('cam')
-    camd.lens = 40.0
+    camd.lens = 50.0
     camd.sensor_width = 36.0
     camd.dof.use_dof = True
     camd.dof.focus_object = focus
@@ -1610,7 +1601,7 @@ def setup_render(res, samples, preview):
     c.device = 'CPU'
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.04
+    c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 8
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
@@ -1620,11 +1611,11 @@ def setup_render(res, samples, preview):
     except Exception:
         pass
     c.use_auto_tile = False
-    c.max_bounces = 4
+    c.max_bounces = 3
     c.diffuse_bounces = 1
-    c.glossy_bounces = 2
-    c.transmission_bounces = 4
-    c.transparent_max_bounces = 8
+    c.glossy_bounces = 1
+    c.transmission_bounces = 2
+    c.transparent_max_bounces = 4
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
     c.sample_clamp_indirect = 3.0
@@ -1635,7 +1626,7 @@ def setup_render(res, samples, preview):
     c.seed = 17
     try:
         c.use_fast_gi = True
-        c.fast_gi_method = 'ADD'
+        c.fast_gi_method = 'REPLACE'
         c.ao_bounces_render = 1
         scn.world.light_settings.distance = 1.5
     except Exception:
