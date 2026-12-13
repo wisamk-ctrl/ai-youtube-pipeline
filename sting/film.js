@@ -78,7 +78,7 @@ function backdrop(ctx, u) {
   ctx.save();
   ctx.lineCap = 'round';
   const ring = E.outQuint(prog(u, 0, 2.4));
-  ctx.strokeStyle = C.accent; ctx.globalAlpha = 0.5; ctx.lineWidth = 3;
+  ctx.strokeStyle = C.accent; ctx.globalAlpha = 0.85; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ring); ctx.stroke();
   ctx.restore();
 }
