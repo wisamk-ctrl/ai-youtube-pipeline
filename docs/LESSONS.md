@@ -1777,3 +1777,21 @@ Merged together for one review, two faults appeared that no single branch had.
   council: opening and story logic). Now the council runs on every script in the pipeline
   (`pipeline/scripting/council.py`, tests `tests/test_council*.py`) and the x10 is a session checklist
   (`docs/X10_REVIEW.md`). Outside models see only scrubbed text (`outside.scrub`, tested with diacritics).
+
+## Cinematic opening shot: what worked and what did not (2026-12-13)
+- **Seedance (Cinematic Avatar, Pro) refused the presenter's face twice** ("flagged by our moderation system"),
+  refunded. HeyGen Video 1 through the same tool made every take at about 1.2 credits a second (6 per 5 s take, 720p,
+  delivered 1344x768 at 24 fps).
+- **What made it look real:** a scene whose light matches the source photo (soft front light), the wardrobe named in
+  the prompt, eye contact from frame one, a slow ~10 % push-in, and a background that does not change. Night skylines
+  and backlit sun looked pasted-on; invented Gulf skylines read as fake (and a "waterfront" read as Barcelona or
+  Tel Aviv); a flat violet set put too much violet before the violet cards.
+- **Kept:** look D's own room, made by passing `look_d_navy_blazer_rest_v4.png` (raw GitHub link) as a reference with
+  the "Anchor – navy blazer, white tee (centre)" look: the open cuts into the greeting with no change of room.
+- **Sharpness:** HeyGen's 4K upscale (BytePlus) is clearly sharper than an ffmpeg Lanczos upscale (eyes, beard, skin);
+  upscale first, then interpolate 24→30 fps (minterpolate mci). Label «نسخة رقمية مولّدة بالذكاء الاصطناعي» on it.
+- **Use:** `video.voicefirst.open_clip` (off by default; a week turns it on in `reviewed/<week>/speech.yaml`). It plays
+  silent under the music in the lead-in; the face span still starts at 0, so nothing is laid over it.
+  Test: `tests/test_voicefirst.py::test_an_opening_shot_plays_in_the_lead_in_and_the_face_follows`.
+- **Reaching HeyGen files from a session:** resource2.heygen.ai is blocked here; the `fetch` workflow downloads them
+  onto the `fetch-files` branch (replaced each run), which the contents API can read.

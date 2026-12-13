@@ -459,6 +459,10 @@ video:
     tempo_short_en: 1.04      # Shorts only (breaking and explainer): the middle of the Short. Viewers found 0.94 slow (2026-11-23); 1.08 all the way through was too fast (founder 2026-11-24)
     pace_short_ends: 0.9      # Shorts only: the opening line and the closing line play at tempo_short x this (1.04 x 0.9 = 0.94, the episode's pace); 1.0 = one pace throughout
     backdrop: "0x0B1220"      # behind the narration where no face video sits (always covered by visuals)
+    open_clip: ""             # a silent cinematic opening shot in the lead-in, before the first word (founder 2026-12-13);
+                              # e.g. assets/brand/open/lookd_room_open.mp4 (the presenter in look D's room). "" = off.
+                              # A week turns it on in reviewed/<week>/speech.yaml (open_clip: ...).
+    open_seconds: 3.0         # with open_clip: the lead-in is at least this long, and the shot is cut to it
   own_voice:                  # the founder's own recording (pipeline/video/guided.py, ownvoice.py)
     model: large-v3-turbo     # recogniser for the edit: hears short repeats that `medium` hides
     max_pause: 0.5            # longer pauses are shortened to this

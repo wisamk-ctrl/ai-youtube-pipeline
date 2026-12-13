@@ -619,6 +619,9 @@ def _timing_from_style(cfg: dict, style: dict) -> None:
     for k in ("lead_in", "lead_out"):
         if k in style:
             vf[k] = float(style.pop(k))
+    for k in ("open_clip", "open_seconds"):     # the cinematic opening shot, per week (founder 2026-12-13)
+        if k in style:
+            vf[k] = style.pop(k)
     if "tempo" in style:
         vf[f"tempo_{cfg.get('language', 'ar')}"] = float(style.pop("tempo"))
     if "music_fade_in" in style:

@@ -367,6 +367,8 @@ def _picture_in_one(faces: list[tuple], tops: list[float], narration: Path, dest
     """talking_head.mp4 as it was made until 2026-12-02: one encode that draws the backdrop for the whole length and
     lays every face over it. Kept for when the parts fail."""
     v, vf = cfg.get("visuals", {}), _cfg(cfg)
+    if vf.get("open_clip"):
+        log.warning("Opening shot left out: the single-encode talking head holds the face's first frame instead")
     w, h, fps = int(v.get("width", 1920)), int(v.get("height", 1080)), int(v.get("fps", 30))
     graph = f"color=c={vf.get('backdrop', '0x0B1220')}:s={w}x{h}:r={fps}:d={total:.3f}[v0];"
     extra: list[str] = []          # one looped backdrop image per upright face clip, after the narration input
@@ -396,6 +398,22 @@ def _picture_in_one(faces: list[tuple], tops: list[float], narration: Path, dest
          graph + f"[v{len(faces)}]format=yuv420p[v]", "-map", "[v]", "-map", f"{len(faces)}:a",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), "-c:a", "aac", "-b:a", "192k",
          "-t", f"{total:.3f}", "-movflags", "+faststart", str(dest))
+
+
+def open_clip(cfg: dict[str, Any], work: Path) -> Path | None:
+    """The cinematic opening shot (`video.voicefirst.open_clip`: a repo path or a link), or None when there is none.
+    It plays, silent under the music, in the lead-in before the first word; the opening face follows on its first
+    frame (founder 2026-12-13: a 3 s shot of the presenter in the same room as the greeting)."""
+    src = str(_cfg(cfg).get("open_clip") or "").strip()
+    if not src:
+        return None
+    if src.startswith("http"):
+        return download(src, work / "open_clip.mp4")
+    path = Path(__file__).resolve().parents[2] / src
+    if not path.exists():
+        log.warning("Opening shot %s not found: the lead-in holds the face's first frame instead", src)
+        return None
+    return path
 
 
 _X264 = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-bf", "0", "-pix_fmt", "yuv420p"]
@@ -429,13 +447,25 @@ def _picture_from_parts(faces: list[tuple], tops: list[float], narration: Path, 
             listing.append(stills[count])
 
     at = 0
+    opening = open_clip(cfg, work) if lead and faces and faces[0][2] == 0.0 else None
+    if opening:   # the cinematic shot in place of the held first frame, cut to the lead-in's exact length
+        lf = min(frames, round(lead * fps))
+        seg = parts / "open.mp4"
+        jobs.append(lambda seg=seg, lf=lf: _run(
+            "-i", str(opening), "-filter_complex",
+            f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},setsar=1,"
+            f"tpad=stop_mode=clone:stop_duration={lf / fps + 1:.3f}[v]",
+            "-map", "[v]", "-frames:v", str(lf), *_X264, *out, str(seg)))
+        listing.append(seg)
+        at = lf
     for k, (_, clip, a, b) in enumerate(faces):
         first, last = max(at, round(a * fps)), min(frames, round(b * fps))
         if last <= first:
             continue
         backdrop(first - at)
         n = last - first
-        hold = f"tpad=start_mode=clone:start_duration={lead:.3f}," if lead and k == 0 and a == 0.0 else ""
+        hold = (f"tpad=start_mode=clone:start_duration={lead:.3f},"
+                if lead and k == 0 and a == 0.0 and not opening else "")
         pad = f"{hold}tpad=stop_mode=clone:stop_duration={n / fps + 1:.3f}[v]"      # held on its last frame to the span's end
         cw, ch = _size(clip)
         extra: list[str] = []
@@ -481,6 +511,8 @@ def placing(cfg: dict[str, Any]) -> dict[str, float]:
     # lead_in: seconds the opening face holds its first frame, with the music, before the first word; lead_out: a beat
     # after the last word (founder 2026-11-25: the trailer's first word on frame one felt abrupt). Both default 0.
     lead = max(0.0, float(vf.get("lead_in", 0) or 0))
+    if vf.get("open_clip"):   # a cinematic opening shot plays in the lead-in (founder 2026-12-13): at least its length
+        lead = max(lead, float(vf.get("open_seconds", 3.0) or 3.0))
     lead_out = max(0.0, float(vf.get("lead_out", 0) or 0))
     # Generated speech can be slowed (pitch kept); a face clip is slowed with its audio so the lips still match.
     tempo = float(vf.get(f"tempo_{cfg.get('language', 'ar')}", vf.get("tempo", 1.0)) or 1.0)
