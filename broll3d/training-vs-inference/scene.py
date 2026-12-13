@@ -32,7 +32,7 @@ FPS, NF = 30, 300
 # request pulses: speed V (m/s), slot spacing LAM (m); V*10 s / LAM = K whole slots per loop
 V, LAM = 3.6, 1.2
 K = round(V * NF / FPS / LAM)
-YW, ZT = 27.5, 4.3            # fibres leave the far wall at y=YW, run at height ZT, then drop into the cabinets
+YW, ZT = 27.5, 3.75            # fibres leave the far wall at y=YW, run at height ZT, then drop into the cabinets
 HC = 1.15                     # inference cabinet height
 PX0, PX1, PY0, PY1, PH = -8.2, -1.3, 5.0, 30.0, 4.6      # training pod box
 
@@ -281,7 +281,7 @@ def fan_glow(m):
 fan_glow(M_GLOW)
 
 # fibre: dark translucent jacket; cyan request pulses travel along the path distance d = (YW - y) + (ZT - z)
-M_FIB = mat("fibre", "#1a242c", 0.35, 0.0, "#22D3EE", 0.0)
+M_FIB = mat("fibre", "#3d5560", 0.3, 0.0, "#22D3EE", 0.0)
 def fibre(m):
     g = G(m); T = clock(g); ps = g.sep(g.pos())
     d = g.m('ADD', g.m('SUBTRACT', YW, ps[1]), g.m('SUBTRACT', ZT, ps[2]))
@@ -291,7 +291,7 @@ def fibre(m):
     head = g.mr(f, 0.0, 0.006, 0.3, 1.0)                                           # soft head
     e = g.m('MULTIPLY', g.m('MULTIPLY', gate, g.m('EXPONENT', g.m('MULTIPLY', f, -LAM / 0.09))), head)
     g.L.new(g.mix(g.m('GREATER_THAN', h2, 0.8), lin("#22D3EE"), lin("#3B82F6")), g.b.inputs["Emission Color"])
-    g.L.new(g.m('MULTIPLY_ADD', e, 16.0, 0.015), g.b.inputs["Emission Strength"])
+    g.L.new(g.m('MULTIPLY_ADD', e, 16.0, 0.12), g.b.inputs["Emission Strength"])
 fibre(M_FIB)
 
 # inference server light bar: when a pulse reaches this cabinet, one server (chosen by the slot hash) lights and fades
@@ -357,7 +357,7 @@ mb.obj("pipes", [M_GALV, M_STEEL], smooth=True)
 # ======================= training pod =======================
 pod = MB()
 pod.box(PX0, PX1, PY0, PY1, 0.0, 0.12, 1)                                   # plinth
-pod.box(PX0 + 0.05, PX1 - 0.05, PY0 + 0.05, PY1, 0.12, PH - 0.05, 0)        # body
+pod.box(PX0 + 0.05, PX1 - 0.05, PY0 + 0.32, PY1, 0.12, PH - 0.05, 0)        # body (fan plenum in front of it)
 pod.box(PX0, PX1, PY0, PY1, PH - 0.18, PH, 1)                               # roof cornice
 pod.box(PX0 + 0.3, PX1 - 0.3, PY0 + 0.3, PY1 - 0.3, PH, PH + 0.06, 0)       # roof plate
 # end face frame around the fan wall
@@ -415,7 +415,7 @@ for ix in range(NFX):
         for a in (0.0, 2.1, 4.2):                                                      # motor struts at the back
             fh.rod((cx + 0.06 * math.cos(a), y + 0.13, cz + 0.06 * math.sin(a)), (cx + R0 * math.cos(a), y + 0.13, cz + R0 * math.sin(a)), 0.008, 2, 4)
 fh.obj("fan_housings", [M_PAINT, M_STEEL, M_PAINT2], smooth=False)
-mb = MB(); mb.box(fx0, fx0 + NFX * FP, PY0 + 0.16, PY0 + 0.18, fz0, fz0 + NFZ * FP, 0); mb.obj("fan_glow", [M_GLOW])
+mb = MB(); mb.box(fx0, fx0 + NFX * FP, PY0 + 0.26, PY0 + 0.28, fz0, fz0 + NFZ * FP, 0); mb.obj("fan_glow", [M_GLOW])
 
 rotor_c = bpy.data.collections.new("rotor"); rb = MB()
 rb.rod((0, 0.03, 0), (0, 0.11, 0), 0.075, 0, 16)
@@ -461,7 +461,7 @@ if A.shimmer == "on":
     so.visible_shadow = False; so.visible_diffuse = False; so.visible_glossy = False; so.visible_transmission = False
 
 # ======================= inference field =======================
-NCOL, NROW, CW, RP, RY0 = 14, 6, 0.62, 2.4, 6.0
+NCOL, NROW, CW, RP, RY0 = 14, 7, 0.62, 2.3, 4.6
 def cab_x(c): return 0.95 + c * CW
 def cab_y(r): return RY0 + r * RP
 
@@ -510,8 +510,8 @@ fb = MB(); tray = MB()
 for (c, r_) in PRESENT:
     x, y = cab_x(c), cab_y(r_); off = (r_ - (NROW - 1) / 2) * 0.016
     cab = (x, y, 0.0)
-    fb.rod((x + off, YW, ZT), (x + off, y + 0.5, ZT), 0.0045, 0, 6, cab=cab)
-    fb.rod((x + off, y + 0.5, ZT), (x + off * 0.3, y + 0.5, HC + 0.06), 0.0045, 0, 6, cab=cab)
+    fb.rod((x + off, YW, ZT), (x + off, y + 0.5, ZT), 0.0065, 0, 6, cab=cab)
+    fb.rod((x + off, y + 0.5, ZT), (x + off * 0.3, y + 0.5, HC + 0.06), 0.0065, 0, 6, cab=cab)
 fb.obj("fibres", [M_FIB], smooth=True)
 for c in range(NCOL):
     x = cab_x(c)
