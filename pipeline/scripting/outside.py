@@ -18,7 +18,7 @@ from typing import Any, Callable
 import requests
 
 PROVIDERS: dict[str, tuple[str, str]] = {
-    "openai": ("OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions"),
+    "openai": ("OPENAI_API_KEY", "https://api.openai.com/v1/responses"),   # its docs list models for Responses
     "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"),
     "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com/chat/completions"),
 }
@@ -42,6 +42,9 @@ def _request(provider: str, model: str, brief: str, script: str, key: str) -> tu
         return (url.format(model=model), {"x-goog-api-key": key, "Content-Type": "application/json"},
                 {"systemInstruction": {"parts": [{"text": brief}]},
                  "contents": [{"role": "user", "parts": [{"text": script}]}]})
+    if provider == "openai":
+        return (url, {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                {"model": model, "instructions": brief, "input": script})
     return (url, {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             {"model": model, "messages": [{"role": "system", "content": brief}, {"role": "user", "content": script}]})
 
@@ -49,6 +52,9 @@ def _request(provider: str, model: str, brief: str, script: str, key: str) -> tu
 def _text(provider: str, body: dict) -> str:
     if provider == "gemini":
         return "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
+    if provider == "openai":
+        return "".join(c.get("text", "") for item in body["output"] if item.get("type") == "message"
+                       for c in item.get("content", []) if c.get("type") == "output_text")
     return body["choices"][0]["message"]["content"]
 
 

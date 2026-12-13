@@ -26,7 +26,8 @@ class Resp:
 
 
 BODIES = {
-    "openai": {"choices": [{"message": {"content": "gpt notes"}}]},
+    "openai": {"output": [{"type": "reasoning", "summary": []},
+                          {"type": "message", "content": [{"type": "output_text", "text": "gpt notes"}]}]},
     "deepseek": {"choices": [{"message": {"content": "ds notes"}}]},
     "gemini": {"candidates": [{"content": {"parts": [{"text": "gemini notes"}]}}]},
 }
@@ -75,3 +76,14 @@ def test_run_sends_only_scrubbed_text(keys):
     outside.review("openai", "brief", outside.scrub("Hi, I'm Wissam Kishek on AI This Week", TERMS), "m", 10, post=post)
     dumped = json.dumps(sent, ensure_ascii=False)
     assert "Wissam" not in dumped and "AI This Week" not in dumped
+
+
+def test_openai_uses_the_responses_api(keys):
+    sent = {}
+
+    def post(url, headers=None, json=None, timeout=None):
+        sent.update(url=url, body=json)
+        return Resp(200, BODIES["openai"])
+    outside.review("openai", "the brief", "the script", "m", 10, post=post)
+    assert sent["url"].endswith("/v1/responses")
+    assert sent["body"] == {"model": "m", "instructions": "the brief", "input": "the script"}
