@@ -101,8 +101,8 @@ def _items_block(items: list[NewsItem]) -> str:
 
 def library_block(cfg: dict[str, Any]) -> str:
     """Our own clips the episode may ask for by key (broll/catalog.yaml via config/clip_library.yaml): key, what it
-    says and the lines it must not go under. The clips this episode's theme skips (the house violet on a light
-    theme) are left out, so the director never asks for one the render would not use."""
+    says and the lines it must not go under. Every theme is offered every clip (founder 2026-12-13, paper option C);
+    on a light theme a clip on the house violet is marked as a dark full-screen shot, so the director places it as one."""
     from pipeline.post import visual_assets as va
     from pipeline.post.theme import theme_for
     try:
@@ -110,10 +110,10 @@ def library_block(cfg: dict[str, Any]) -> str:
         info = va.library_catalog()
         rows = []
         for key, url in va.library_clips():
-            if light and va.library_violet(key, url, info):
-                continue
             e = info.get(url) or {}
             row = f"- {key}" + (f": {str(e['says']).strip()}" if e.get("says") else "")
+            if light and va.library_violet(key, url, info):
+                row += " (Dark clip: plays full-screen.)"
             if e.get("avoid"):
                 row += f" Not under: {str(e['avoid']).strip()[:240]}"
             rows.append(row)

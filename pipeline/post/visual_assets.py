@@ -1091,7 +1091,8 @@ def library_catalog(path: Path | None = None) -> dict[str, dict]:
 
 def library_violet(key: str, url: str, info: dict[str, dict]) -> bool:
     """A clip made in the house violet: its key says so, or the catalogue gives it the violet ground (every clip made
-    in code, 2026-12-12). A light theme does not take these."""
+    in code, 2026-12-12). Every theme takes these (founder 2026-12-13, paper option C): on a light theme they play
+    only as a full-screen shot (stock_clip fills the frame), never framed or inset on the paper."""
     return "violet" in key.lower() or (info.get(url) or {}).get("ground") == "violet"
 
 
@@ -1268,14 +1269,14 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         waiting.append((j, *shot))
         return hit
     # Our own clip library (broll/catalog.yaml → config/clip_library.yaml): each clip at most once an episode, shared
-    # by the library-first stock shots and the house fallback. A light theme skips the clips made in the house violet
-    # (their key or their catalogue ground says so); a clip this episode already shows as its own clip (a Short's
+    # by the library-first stock shots and the house fallback. Every theme takes the dark clips made in the house
+    # violet (founder 2026-12-13, paper option C: on the light paper they play full-screen, as every library clip does
+    # through stock_clip, never framed on the page); a clip this episode already shows as its own clip (a Short's
     # visuals.yaml) is not offered again.
     lib_info = library_catalog()
     own_urls = {u for us in own.values() for u in us}
     own_urls |= {str((lib_info.get(u) or {}).get(f)) for u in own_urls for f in ("url", "source_url", "url_1080")}
-    lib_left = [c for c in library_clips() if not (theme.light and library_violet(c[0], c[1], lib_info))
-                and c[1] not in own_urls]
+    lib_left = [c for c in library_clips() if c[1] not in own_urls]
     by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
     library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
     if search:

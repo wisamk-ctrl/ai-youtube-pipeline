@@ -20,7 +20,8 @@ explainers, breaking Shorts) can use them. No AI image or video service, no stoc
   most once an episode (`library_pick` in `pipeline/post/visual_assets.py`). A pinned clip, or the clip the last
   render gave that shot, stays. The director sees every key and may ask for one: `[Visual: stock <its key>]`.
 - Clips marked `by_key_only` (they show one event: an outage, a breach) are used only when asked for by key.
-- A light theme (the explainers' `paper`) skips clips made on the house violet ground (`ground: violet`).
+- A light theme (the explainers' `paper`) takes clips made on the house violet ground (`ground: violet`) as dark
+  full-screen shots (founder 2026-12-13, option C); before that it skipped them.
 - A breaking or explainer Short picks clips by key from `config/clip_library.yaml`, as before.
 - `best_window` notes the seconds to cut from, where the clip's maker noted them (not yet used automatically).
 
