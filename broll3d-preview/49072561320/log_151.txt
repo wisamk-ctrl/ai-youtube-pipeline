@@ -1,0 +1,125 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:174: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  try: m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:781: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  try: w.use_nodes = True
+00:00.490  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/rulebook-lectern/scene.py:858: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  try: sc.compositing_node_group = ng
+00:00.522  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+  [4.2 s] floor
+  [4.2 s] ceiling
+  [4.2 s] beam_1
+  [4.2 s] beam_2
+  [4.2 s] beam_3
+  [4.2 s] beam_4
+  [4.2 s] beam_5
+  [4.2 s] beam_6
+  [4.2 s] beam_7
+  [4.2 s] beam_8
+  [4.2 s] wpier_0
+  [4.2 s] wpier_2
+  [4.2 s] wpier_4
+  [4.2 s] floor_bounce
+  [4.2 s] wsill_0
+  [4.2 s] wlint_0
+  [4.2 s] wframe_0_-1.60_0.48
+  [4.2 s] corridor
+  [4.2 s] wframe_0_-1.60_3.47
+  [4.2 s] wframe_0_-2.27_1.98
+  [4.2 s] skyport_2
+  [4.2 s] skyport_1
+  [4.2 s] skyport_0
+  [4.2 s] indigo_fill
+  [4.2 s] sun
+  [4.2 s] screen_0
+  [4.2 s] wlint_1
+  [4.2 s] wframe_1_0.45_0.48
+  [4.2 s] wframe_1_0.45_3.47
+  [4.2 s] wframe_1_-0.32_1.98
+  [4.2 s] wframe_1_1.22_1.98
+  [4.2 s] screen_1
+  [4.2 s] leaf_stir
+  [4.2 s] wsill_2
+  [4.2 s] wlint_2
+  [4.2 s] wframe_2_2.60_0.48
+  [4.2 s] wframe_2_2.60_3.47
+  [4.2 s] wframe_2_1.83_1.98
+  [4.2 s] wframe_2_3.37_1.98
+  [4.2 s] screen_2
+  [4.2 s] outside_ground
+  [4.2 s] east_wall
+  [4.2 s] south_wall
+  [4.2 s] north_wall_a
+  [4.2 s] north_wall_b
+  [4.2 s] headband.001
+  [4.2 s] corr_floor
+  [4.2 s] corr_left
+  [4.2 s] corr_right
+  [4.2 s] headband
+  [4.2 s] corr_end
+  [4.2 s] spine
+  [4.2 s] corr_ceil
+  [4.2 s] pil_e_0
+  [4.2 s] block_-1
+  [4.2 s] pil_e_1
+  [4.2 s] pil_e_base_1
+  [4.2 s] pil_e_2
+  [4.2 s] pil_e_base_2
+  [4.2 s] pil_n_0
+  [4.2 s] pil_n_base_0
+  [4.2 s] pil_n_1
+  [4.2 s] pil_n_base_1
+  [4.2 s] pil_n_2
+  [4.2 s] pil_n_base_2
+  [4.2 s] door_lintel
+  [4.2 s] bench
+  [4.2 s] bench_leg_-2.0
+  [4.2 s] bench_leg_0.4
+  [4.2 s] bench_leg_2.8
+  [4.2 s] lantern
+  [4.2 s] desk_board
+  [4.2 s] board_1
+  [4.2 s] desk_mould
+  [4.2 s] carcass
+  [4.2 s] carcass_panel
+  [4.2 s] carcass_skirt
+  [4.2 s] column
+  [4.2 s] collar_bot
+  [4.2 s] base_1
+  [4.2 s] base_2
+  [4.2 s] foot_-1_-1
+  [4.2 s] foot_-1_1
+  [4.2 s] foot_1_-1
+  [4.2 s] Initializing
+  [4.2 s] Waiting for render to start
+  [4.2 s] Updating Scene
+  [4.2 s] Loading render kernels (may take a few minutes the first time)
+  [4.2 s] Updating Procedurals
+  [4.2 s] Copying Transformations to device
+  [4.2 s] Updating Particle Systems
+  [4.2 s] Copying Particles to device
+  [4.2 s] Updating Meshes
+  [4.2 s] Applying Static Transformations
+  [4.2 s] Building BVH
+  [4.2 s] Copying BVH to device
+  [4.2 s] Computing attributes
+  [4.2 s] Copying Attributes to device
+  [4.2 s] Computing normals
+  [4.2 s] Copying Mesh to device
+  [4.2 s] Updating Objects Flags
+  [4.2 s] Loading page_right_top.png
+  [4.2 s] Updating Volume
+  [4.2 s] Importance map
+  [4.7 s] Computing tree
+  [4.7 s] Updating Integrator
+  [4.7 s] Writing constant memory
+  [4.7 s] Loading denoising kernels (may take a few minutes the first time)
+  [4.7 s] Sample 0/16
+  [15.6 s] Updating Scene
+  [15.6 s] Writing constant memory
+  [15.6 s] Sample 1/16
+  [200.4 s] Finished
+  [200.4 s] Compositing
+03:21.989  render           | Saved: 'out/frame_0151.png'
+  [201.5 s] Time: 03:21.48 (Saving: 00:00.59)
+FRAME 151  201.5 s  2560x1440 samples=16
