@@ -482,6 +482,8 @@ def build_part_mesh(M):
     bo = blk.modifiers.new("bool", "BOOLEAN")
     bo.object = cutter
     bo.solver = "EXACT"
+    bo.use_self = True
+    bo.use_hole_tolerant = True
     me = bake(blk, "part_mesh", 30.0)
     bpy.data.objects.remove(cutter, do_unlink=True)
     return me
@@ -501,6 +503,8 @@ def build_fixture_meshes(M):
     bo = plate.modifiers.new("bool", "BOOLEAN")
     bo.object = cutter
     bo.solver = "EXACT"
+    bo.use_self = True
+    bo.use_hole_tolerant = True
     bv = plate.modifiers["bevel"]
     plate.modifiers.move(plate.modifiers.find("bool"), 0)
     plate_me = bake(plate, "fixture_plate", 30.0)
@@ -578,6 +582,12 @@ def build_probe(M):
     z += 0.008
     mesh_obj("ram", lambda bm: bm_box(bm, (0, 0, z + 0.45), (0.050, 0.050, 0.90)),
              M["ceramic"], bevel=0.0025, segs=3, parent=root)
+    # scale covers: dark recessed strips on two faces of the ram, and a wiper seal band near the bottom
+    mesh_obj("ram_strips", lambda bm: [bm_box(bm, (0, -0.0252, z + 0.45), (0.014, 0.0016, 0.90)),
+                                       bm_box(bm, (-0.0252, 0, z + 0.45), (0.0016, 0.014, 0.90))],
+             M["alu_dark"], bevel=0.0004, parent=root)
+    mesh_obj("ram_seal", lambda bm: bm_box(bm, (0, 0, z + 0.022), (0.0516, 0.0516, 0.006)),
+             M["cable"], bevel=0.0008, parent=root)
     # a cable loom down the back of the ram into the head
     mesh_obj("cable", lambda bm: bm_cyl(bm, (0.0, 0.031, z + 0.45), 0.0035, 0.90, segs=16),
              M["cable"], parent=root)
@@ -677,12 +687,12 @@ def build_scene(preview):
     M["chrome"] = mat_simple("probe_steel", (0.62, 0.62, 0.63), 0.12, metallic=1.0, smudges=0.12, scale=4.0,
                              aniso=0.5)
     M["carbide"] = mat_simple("carbide", (0.30, 0.30, 0.31), 0.18, metallic=1.0)
-    M["ruby"] = mat_simple("ruby", (0.28, 0.010, 0.055), 0.04, coat=1.0)
+    M["ruby"] = mat_simple("ruby", (0.24, 0.012, 0.085), 0.04, coat=1.0)
     M["paint"] = mat_simple("head_paint", (0.020, 0.020, 0.023), 0.36, coat=0.25, noise_bump=0.25, smudges=0.12,
                             scale=3.0)
     M["alu_dark"] = mat_simple("alu_anodised_grey", (0.12, 0.12, 0.13), 0.30, metallic=1.0, noise_bump=0.2,
                                aniso=0.3)
-    M["ceramic"] = mat_simple("ram_ceramic", (0.56, 0.555, 0.53), 0.36, noise_bump=0.15, smudges=0.10, scale=2.0)
+    M["ceramic"] = mat_simple("ram_ceramic", (0.44, 0.435, 0.42), 0.40, noise_bump=0.15, smudges=0.10, scale=2.0)
     M["cable"] = mat_simple("cable_pvc", (0.012, 0.012, 0.013), 0.55)
     M["lamp_ok"] = mat_emit("lamp_cyan", CYAN, 9.0, diffuse=(0.35, 0.55, 0.6))
     M["lamp_stop"] = mat_emit("lamp_amber", AMBER, 14.0, diffuse=(0.6, 0.45, 0.2))
@@ -691,7 +701,7 @@ def build_scene(preview):
     M["cabinet"] = mat_simple("cabinet", (0.09, 0.09, 0.095), 0.5)
     M["bg_azure"] = mat_emit("bg_led_azure", AZURE, 30.0, diffuse=(0.1, 0.1, 0.1))
     M["bg_cyan"] = mat_emit("bg_led_cyan", CYAN, 25.0, diffuse=(0.1, 0.1, 0.1))
-    M["bg_screen"] = mat_emit("bg_screen", mixc(AZURE, (0.6, 0.7, 1.0), 0.4), 1.6, diffuse=(0.02, 0.02, 0.02))
+    M["bg_screen"] = mat_emit("bg_screen", mixc(AZURE, (0.6, 0.7, 1.0), 0.4), 0.6, diffuse=(0.02, 0.02, 0.02))
     M["bg_warm"] = mat_emit("bg_warm", WARM, 18.0, diffuse=(0.5, 0.5, 0.5))
     M["bg_cool"] = mat_emit("bg_cool", mixc(CYAN, (1, 1, 1), 0.5), 2.5, diffuse=(0.05, 0.05, 0.05))
 
@@ -724,7 +734,7 @@ def build_scene(preview):
                  rz=pj, parent=g)
         # light pools: cool-white spots on passed parts, amber on the stopped one (angled past the ram)
         if stop:
-            spot(f"spot_{i}", (x + 0.20, -0.30, 0.56), (x, 0.0, 0.03), AMBER, 34.0, 22.0, 0.75, 0.04)
+            spot(f"spot_{i}", (x + 0.20, -0.30, 0.56), (x, 0.0, 0.03), AMBER, 60.0, 20.0, 0.75, 0.04)
         else:
             e = 22.0 * float(rng.uniform(0.85, 1.1))
             spot(f"spot_{i}", (x + 0.03, -0.07, 0.62), (x, 0.0, 0.02), COOL, e, 17.0, 0.7, 0.03)
@@ -751,7 +761,7 @@ def build_scene(preview):
 
     # --------------------------------------------------------------------------------------- lights
     area("key_fill", (-1.1, -1.0, 0.75), (0.0, 0.0, 0.05), 1.2, (0.86, 0.90, 1.0), 26.0, size_y=0.6)
-    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), AZURE, 0.35), 28.0, size_y=0.30)
+    area("back_soft", (1.55, 0.45, 0.38), (0.0, 0.0, 0.02), 0.9, mixc((1, 1, 1), AZURE, 0.35), 11.0, size_y=0.30)
     area("ram_side", (-0.35, -0.55, 0.30), (0.0, 0.0, 0.12), 0.25, (0.9, 0.93, 1.0), 2.5, size_y=0.5)
     area("ceiling", (0.8, 0.2, 2.6), (0.8, 0.2, 0.0), 2.5, (0.85, 0.88, 1.0), 40.0, size_y=0.4)
 
