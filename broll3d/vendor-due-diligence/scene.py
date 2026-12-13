@@ -661,7 +661,7 @@ def city_image(W=4096, H=1536, seed=11):
             cols.append(c)
             ints.append(np.full(len(x), 1.6 if main else 0.8, np.float32) * rng.uniform(0.5, 1.3, len(x)))
     # building windows/lots: random lights clustered in blocks
-    nb = 90000
+    nb = 28000
     D = 330 + rng.exponential(3500, nb)
     phi = rng.uniform(PHI0 - 0.1, PHI1 + 0.1, nb)
     x, y = D * np.sin(phi), D * np.cos(phi)
@@ -671,7 +671,7 @@ def city_image(W=4096, H=1536, seed=11):
     pts.append(np.stack([x, y, z], 1))
     pal = np.stack([warm, white, cool, sodium])
     cols.append(pal[rng.choice(4, len(x), p=[0.45, 0.25, 0.15, 0.15])])
-    ints.append(rng.uniform(0.4, 2.2, len(x)).astype(np.float32))
+    ints.append(rng.uniform(1.0, 5.0, len(x)).astype(np.float32))
     P = np.concatenate(pts)
     C = np.concatenate(cols).astype(np.float32)
     I = np.concatenate(ints)
@@ -779,13 +779,13 @@ def walnut_mat(name, wear_img=None, coat=True, tint=1.0):
     oc = obj_coords(nt)
     w = nt.nodes.new('ShaderNodeTexWave')
     w.wave_type = 'BANDS'
-    w.bands_direction = 'X'
-    w.inputs['Scale'].default_value = 9.0
-    w.inputs['Distortion'].default_value = 7.0
+    w.bands_direction = 'Y'
+    w.inputs['Scale'].default_value = 1.4
+    w.inputs['Distortion'].default_value = 10.0
     w.inputs['Detail'].default_value = 3.0
     w.inputs['Detail Roughness'].default_value = 0.6
-    link(nt, MIXVEC(nt, oc, (1.0, 0.06, 1.0)), w.inputs['Vector'])
-    pores = NOISE(nt, MIXVEC(nt, oc, (4.0, 0.12, 4.0)), 60.0, 2)[0]
+    link(nt, MIXVEC(nt, oc, (7.0, 0.35, 7.0)), w.inputs['Vector'])
+    pores = NOISE(nt, MIXVEC(nt, oc, (20.0, 0.6, 20.0)), 30.0, 2)[0]
     n2 = NOISE(nt, oc, 3.5, 3)[0]
     fac = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.7), MATH(nt, 'MULTIPLY', n2, 0.3))
     col = RAMP(nt, fac, [(0.10, hexl('#2E1D14')), (0.5, hexl('#3A261A')), (0.9, hexl('#4A3122'))])
@@ -965,8 +965,8 @@ def finjan_mat():
     band = MATH(nt, 'MULTIPLY', band, pat)
     col = MIXC(nt, band, hexl('#F1EEE8'), hexl('#3E5C8C'))
     col = MIXC(nt, rim, col, hexl('#C9A24E'))
-    b = principled(nt, **{'Base Color': col, 'Roughness': MATH(nt, 'ADD', 0.08, MATH(nt, 'MULTIPLY', rim, 0.1)),
-                          'Metallic': rim, 'Coat Weight': 0.5, 'Coat Roughness': 0.04})
+    b = principled(nt, **{'Base Color': col, 'Roughness': MATH(nt, 'ADD', 0.22, MATH(nt, 'MULTIPLY', rim, -0.08)),
+                          'Metallic': rim, 'Coat Weight': 0.25, 'Coat Roughness': 0.06})
     link(nt, b.outputs[0], out.inputs[0])
     return m
 
@@ -1253,10 +1253,11 @@ def build_exec_chair(M, parent, name, recline=-8.0):
     return seat
 
 
-def build_person(M, name, loc, rot_deg, style):
+def build_person(M, name, loc, rot_deg, style, chair=True):
     """Seated figure seen from behind (faces +y in local space). Soft forms; no face modelled."""
     root = empty(name, loc=loc, rot=(0, 0, math.radians(rot_deg)))
-    build_exec_chair(M, root, name + '_chair')
+    if chair:
+        build_exec_chair(M, root, name + '_chair')
     body = empty(name + '_body', loc=(0, 0, 0.50), parent=root)
     o = Vector((0, 0, -0.45))
 
@@ -1511,7 +1512,7 @@ def build_scene(preview):
     # hero: the contract under the light pool, pen across it, glasses beside it
     croot, top_sheet = build_contract(M, (0.03, 0.50, TZ), math.radians(-7))
     build_pen(M, croot, (0.010, -0.030, 0.0145 + 0.0072), math.radians(38))
-    build_glasses(M, tbl, (-0.205, 0.43, 0.0185), math.radians(16))
+    build_glasses(M, tbl, (-0.15, 0.40, 0.0185), math.radians(22))
     build_finjan(M, tbl, (0.205, 0.40, 0.0))
     # coffee service further along: brass tray, dallah, two finjans
     tray = lathe('tray', [(0.0, 0.0), (0.185, 0.0), (0.195, 0.004), (0.205, 0.016), (0.201, 0.017),
@@ -1527,7 +1528,7 @@ def build_scene(preview):
 
     # people: the buyer in the foreground (from behind, soft), a colleague turned to the window
     people = []
-    _, b1 = build_person(M, 'buyer', (-0.19, -0.58, 0.0), 6.0, 'kandura')
+    _, b1 = build_person(M, 'buyer', (-0.19, -0.58, 0.0), 6.0, 'kandura', chair=False)
     people.append(b1)
     _, b2 = build_person(M, 'colleague', (0.95, 3.25, 0.0), -42.0, 'suit')
     people.append(b2)
@@ -1552,6 +1553,12 @@ def build_scene(preview):
     cam = link_obj(bpy.data.objects.new('camera', camd))
     scn.camera = cam
     animate(cam, people)
+    for ob in scn.objects:
+        if ob.type in ('MESH', 'CURVE'):
+            try:
+                ob.cycles.use_motion_blur = False
+            except Exception:
+                pass
 
 
 def build_compositor(scn):
@@ -1596,7 +1603,7 @@ def setup_render(res, samples, preview):
     c.device = 'CPU'
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.05
+    c.adaptive_threshold = 0.06
     c.adaptive_min_samples = 8
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
