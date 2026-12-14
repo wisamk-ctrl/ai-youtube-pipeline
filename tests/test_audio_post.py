@@ -77,3 +77,19 @@ def test_stock_tag_filter_rejects_off_topic_and_ranks_relevance(tmp_path):
 
 def test_latin_runs_are_isolated():
     assert isolate_latin("نموذج GPT-5.1 من OpenAI") == "نموذج ⁨GPT-5.1⁩ من ⁨OpenAI⁩"
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_normalised_audio_keeps_headroom_for_the_encoder(tmp_path):
+    """W51 draft (2026-12-14): the mix was normalised to -1.5 dBTP, but the AAC encode after it pushed one spot to
+    +0.2 dBFS (the first draft had -1.0). A limiter after loudnorm keeps every sample at or under -2 dBFS."""
+    src = tmp_path / "hot.wav"
+    # a quiet bed with short loud spikes: loudnorm's gain lifts the bed and leaves the spikes near full scale
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "sine=frequency=300:duration=12,volume='if(lt(mod(t,3),0.05),1.0,0.05)':eval=frame",
+                    "-ar", "48000", str(src)], check=True)
+    out = audio.normalise(src, tmp_path / "out.wav", -14, -1.5, 7)
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", str(out), "-af", "astats=measure_overall=Peak_level:measure_perchannel=0",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    peak = float(r.stderr.rsplit("Peak level dB:", 1)[1].split()[0])
+    assert peak <= -1.95, peak

@@ -1846,3 +1846,11 @@ Merged together for one review, two faults appeared that no single branch had.
   - NEVER bans «rocket», «launch», «microphone» and «orbit» in a stock search, so check new searches against it.
   - A failed search's fallback took a library clip that a later shot named by key. Clips named by key are now kept for
     their shot (`named_clips`).
+- **Third draft (same day).** Two more causes:
+  - **Library shots cut in two:** the second part found no unused clip of that key, so it fell to a stock search. That
+    put the Golden Gate under a Saudi line again, coins under a ChatGPT line, and an empty network at 3:00. The second
+    part now continues the same library clip from where the first part stopped (`stock_clip(offset=)`), and an older
+    stock pick cached or kept for it is not reused.
+  - **Audio peak:** the mix was normalised to −1.5 dBTP, but the AAC encode overshot to +0.2 dBFS in one spot. A
+    limiter at −2.05 dBFS now follows loudnorm (`audio.PEAK_CEILING_DB`, test
+    `test_normalised_audio_keeps_headroom_for_the_encoder`).

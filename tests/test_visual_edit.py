@@ -640,3 +640,28 @@ def test_a_clip_named_by_key_is_kept_for_the_shot_that_names_it():
     named = visual_assets.named_clips(["Riyadh and Gulf office towers at dusk",
                                        "blue-hour Gulf office, blue task tiles leave screen, gold arrives"], lib)
     assert named == {lib[0]}
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_a_split_library_shot_continues_its_clip(tmp_path):
+    # W51 re-render (2026-12-14): a 9.5 s library shot was cut in two; the second part found no unused clip of that key
+    # and fell back to the network animation. The second part now continues the same clip from where the first stopped.
+    src = tmp_path / "src.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=160x90:rate=30:duration=4",
+                    "-pix_fmt", "yuv420p", str(src)], check=True)
+
+    def first_frame(path: Path) -> bytes:
+        return subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-frames:v", "1", "-f", "rawvideo",
+                               "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+
+    def frame_at(t: float) -> bytes:
+        return subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t}", "-i", str(src), "-frames:v", "1",
+                               "-vf", "scale=160:90", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                              capture_output=True, check=True).stdout
+    a = visual_assets.stock_clip(src, 1.0, tmp_path / "a.mp4", 160, 90, 30)
+    b = visual_assets.stock_clip(src, 1.0, tmp_path / "b.mp4", 160, 90, 30, offset=2.0)
+
+    def diff(x: bytes, y: bytes) -> float:
+        return sum(abs(p - q) for p, q in zip(x, y)) / len(x)
+    assert diff(first_frame(b), frame_at(2.0)) < diff(first_frame(a), frame_at(2.0))
+    assert diff(first_frame(a), first_frame(b)) > 1
