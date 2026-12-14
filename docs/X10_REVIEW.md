@@ -5,6 +5,20 @@ watched and listened to, so it is not in the pipeline). First used on W47 (2026-
 (the council, with GPT / Gemini / DeepSeek) runs in the pipeline and is in `council.md`; read it first so the x10
 does not repeat it.
 
+## Outside readers failover (founder 2026-12-14)
+If `council.md` lists GPT, Gemini or DeepSeek under **Not run** (an API failure, e.g. no credit), get that
+reader's view through its web chat instead, in the founder's Chrome (Claude in Chrome):
+1. `python -m pipeline.scripting.council --web-prompt reviewed/<week>` prints the same prompt the API reader gets,
+   with the host's and the show's names already removed. Paste only that text; add nothing about the founder.
+2. Open the provider's own chat (chatgpt.com, gemini.google.com, chat.deepseek.com), paste it, wait for the reply.
+3. Save the reply to a scratch file and run
+   `python -m pipeline.scripting.council --add-web-reply reviewed/<week> <openai|gemini|deepseek> <file>`.
+   It goes under "Outside readers (web)" in `council.md`; it is not in the chairman's verdict, so summarise it
+   for the founder beside the verdict. Commit `council.md`.
+Fallback only: the chat sites' terms restrict automated use, and consumer chats may be used for training unless
+the founder turned that off. To test the API readers (key, model, credit) without a panel, run the `council`
+workflow with `check_only` ticked.
+
 Review the version that will be judged: the newest draft or preview, not an older render.
 
 ## Picture (frames every 2–3 s across the whole episode)

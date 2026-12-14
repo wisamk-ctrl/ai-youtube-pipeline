@@ -101,3 +101,11 @@ def review(provider: str, brief: str, script: str, model: str | None, timeout: i
     except (KeyError, IndexError, TypeError, ValueError):
         return "", "not run: unreadable reply"
     return (text, "ok") if text else ("", "not run: empty reply")
+
+
+def check(opts: dict[str, Any], post: Callable[..., Any] = requests.post) -> dict[str, str]:
+    """{provider: status} for every outside reader in settings, from a one-word ping instead of a script: a cheap
+    way to see that a key, a model and its credit work (council.yml check_only) before paying for a full panel."""
+    timeout = min(int(opts.get("timeout_s", 120)), 60)
+    return {p: review(p, "Reply with the single word OK.", "Ping.", opts.get(f"{p}_model"), timeout, post)[1]
+            for p in opts.get("outside") or []}

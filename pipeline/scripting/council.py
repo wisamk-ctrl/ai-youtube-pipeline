@@ -190,8 +190,37 @@ def run(script: str, out: Path, cfg: dict[str, Any], lang: str, client: Any = No
 
 def verdict_block(md: str) -> str:
     """The verdict section of council.md, without the responses (for the review issue)."""
-    m = re.search(r"## Council verdict\n(.*?)(?=\n<details>|\Z)", md, re.S)
+    m = re.search(r"## Council verdict\n(.*?)(?=\n<details>|\n## Outside readers \(web\)|\Z)", md, re.S)
     return m.group(1).strip() if m else ""
+
+
+WEB_HEAD = "## Outside readers (web)"
+WEB_NOTE = ("Replies from a provider's web chat, pasted in a session when its API reader was not run "
+            "(docs/X10_REVIEW.md). They came after the verdict: not in the chairman's verdict.")
+
+
+def web_prompt(folder: Path, cfg: dict[str, Any]) -> str:
+    """The prompt an API outside reader gets (brief, then the script), scrubbed of the host's and the show's
+    names, as one text to paste into a provider's web chat when its API reader was not run."""
+    o = _opts(cfg)
+    script = (folder / "script.md").read_text(encoding="utf-8").strip()
+    clean = outside.scrub(script, o.get("private_terms") or [])
+    return f"{OUTSIDE_BRIEF.format(standards=STANDARDS)}\n\nThe script:\n\n{clean}\n"
+
+
+def add_web_reply(folder: Path, provider: str, reply: str) -> Path:
+    """Adds (or replaces) `provider`'s web-chat reply under the web section of folder/council.md."""
+    path = folder / "council.md"
+    md = path.read_text(encoding="utf-8")
+    head, _, web = md.partition(f"\n{WEB_HEAD}\n")
+    blocks = re.findall(r"<details><summary>(\S+) \(web chat\)</summary>\n\n(.*?)\n\n</details>", web, re.S)
+    replies = {p: t for p, t in blocks}
+    replies[provider] = reply.strip()
+    parts = [head.rstrip("\n"), "", WEB_HEAD, "", WEB_NOTE, ""]
+    for p, t in replies.items():
+        parts += [f"<details><summary>{p} (web chat)</summary>", "", t, "", "</details>", ""]
+    path.write_text("\n".join(parts), encoding="utf-8")
+    return path
 
 
 def run_safely(out: Path, cfg: dict[str, Any], script: str | None = None) -> Path | None:
@@ -210,11 +239,33 @@ def run_safely(out: Path, cfg: dict[str, Any], script: str | None = None) -> Pat
 
 def main(argv: list[str] | None = None) -> int:
     """`python -m pipeline.scripting.council <folder> [<folder> …]`: the panel alone on scripts as they stand
-    (council.yml; e.g. a hand-edited script, or to test the panel). Writes <folder>/council.md for each."""
+    (council.yml; e.g. a hand-edited script, or to test the panel). Writes <folder>/council.md for each.
+    `--check`: ping each outside reader (key, model, credit). `--web-prompt <folder>`: print the scrubbed prompt
+    for a web chat. `--add-web-reply <folder> <provider> <file>`: add that chat's reply to council.md."""
     import sys
     from pipeline import budget
-    from pipeline.config import load_settings
-    dirs = [Path(a) for a in (sys.argv[1:] if argv is None else argv)]
+    from pipeline import config
+    args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["--check"]:
+        got = outside.check(_opts(config.load_settings()))
+        for p, st in got.items():
+            print(f"{p}: {st}")
+        return 0 if got and all(st == "ok" for st in got.values()) else 1
+    if args[:1] == ["--web-prompt"] and len(args) == 2:
+        if not (Path(args[1]) / "script.md").exists():
+            print(f"council: no script.md in {args[1]}")
+            return 2
+        print(web_prompt(Path(args[1]), config.load_settings()))
+        return 0
+    if args[:1] == ["--add-web-reply"] and len(args) == 4:
+        folder, provider, reply = Path(args[1]), args[2], Path(args[3])
+        if not (folder / "council.md").exists() or not reply.exists():
+            print(f"council: need {folder}/council.md and {reply}")
+            return 2
+        print(add_web_reply(folder, provider, reply.read_text(encoding="utf-8")))
+        return 0
+    load_settings = config.load_settings
+    dirs = [Path(a) for a in args]
     missing = [str(d) for d in dirs if not (d / "script.md").exists()]
     if not dirs or missing:
         print(f"council: no script.md in {', '.join(missing) or '(no folder given)'}")

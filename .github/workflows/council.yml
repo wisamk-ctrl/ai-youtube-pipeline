@@ -8,6 +8,10 @@ on:
       folders:
         description: "script folders, space separated (each holds script.md)"
         default: "reviewed/2026-W50 reviewed/2026-W50-en"
+      check_only:
+        description: "only ping GPT / Gemini / DeepSeek (key, model, credit); no panel, no Claude spend"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -35,7 +39,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.lock
       - run: pip install -q -r requirements.lock
+      - name: Check the outside readers
+        if: inputs.check_only
+        run: |
+          python -m pipeline.scripting.council --check | tee -a "$GITHUB_STEP_SUMMARY" || true
       - name: Run the panel
+        if: ${{ !inputs.check_only }}
         run: |
           set -o pipefail
           python -m pipeline.scripting.council $FOLDERS | tee summary.txt
@@ -43,7 +52,7 @@ jobs:
             [ -f "$d/council.md" ] && { echo "## $d"; echo; cat "$d/council.md"; echo; } >> "$GITHUB_STEP_SUMMARY"
           done
       - name: Save council.md to main
-        if: always()
+        if: ${{ always() && !inputs.check_only }}
         run: |
           git config user.name "weekly-roundup[bot]" && git config user.email "bot@users.noreply.github.com"
           for d in $FOLDERS; do [ -f "$d/council.md" ] && git add "$d/council.md"; done
