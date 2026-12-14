@@ -2148,6 +2148,7 @@ clips:
   - 'violet-indigo haze in the shadowed distance #A89CD1'
   - Nishita morning sky with a dust horizon
   - 'surface colours: compacted grey-beige marl, brown gravel plain, orange sand drifts, rust rebar, yellow formwork'
+  loop_score: 2.61
 - slug: sovereign-data-vault
   key: concrete vault blast door opens onto caged server racks
   says: 'Data that stays in the country is physically guarded: layers of concrete, blast doors, mantraps and locked cages
