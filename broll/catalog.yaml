@@ -13,7 +13,11 @@ clips:
 - slug: heygen-empty-boardroom-table-dark-blue
   key: empty boardroom table, dark blue light
   says: A company's leadership, the board and the decision behind a story.
-  topics: []
+  topics:
+  - board decisions
+  - company strategy
+  - leadership changes
+  - corporate governance
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-us-tech-outages-wave-en
@@ -54,7 +58,11 @@ clips:
 - slug: heygen-data-center-server-racks-blue
   key: data center server racks, blue light, animation
   says: 'Where AI runs: rows of servers in a data centre.'
-  topics: []
+  topics:
+  - data centres
+  - AI infrastructure
+  - compute capacity
+  - cloud
   episodes:
   - 2026-11-18-brk-us-tech-outages-wave-en
   - 2026-11-19-brk-microsoft-outage-class-actions-en
@@ -88,6 +96,7 @@ clips:
   - 2026-12-12-brk-oracle-ai-spending-openai-ar
   - 2026-12-12-brk-oracle-ai-spending-openai-en
   - 2026-W46-en
+  avoid: Lines about one named company's or country's facility; lines about outages or failures.
   origin: heygen
   width: 1890
   height: 1080
@@ -98,7 +107,10 @@ clips:
 - slug: heygen-desk-bell-table-empty-dark
   key: desk bell on a table in an empty dark hall, blue light
   says: A desk bell waiting in an empty hall (filed until 2026-12-02 as falling coins; not about money).
-  topics: []
+  topics:
+  - customer service
+  - AI agents replacing service desks
+  - AI and jobs
   episodes:
   - 2026-11-20-brk-anthropic-ipo-debut-en
   - 2026-11-21-brk-anthropic-shares-fall-en
@@ -123,7 +135,10 @@ clips:
 - slug: heygen-data-center-construction-blueprint-digital
   key: data center construction blueprint, digital animation
   says: A data centre being planned and built.
-  topics: []
+  topics:
+  - data centre construction
+  - AI infrastructure plans
+  - investment announcements
   episodes:
   - 2026-11-20-brk-anthropic-ipo-debut-en
   - 2026-11-21-brk-anthropic-shares-fall-en
@@ -134,6 +149,7 @@ clips:
   - 2026-12-12-brk-oracle-ai-spending-openai-ar
   - 2026-12-12-brk-oracle-ai-spending-openai-en
   - 2026-W46-en
+  avoid: Lines about a finished, running facility; lines that name a specific site or company.
   origin: heygen
   width: 1890
   height: 1080
@@ -144,7 +160,10 @@ clips:
 - slug: heygen-data-center-corridor-blue-light
   key: data center corridor, blue light
   says: 'Inside a data centre: the aisle between the racks.'
-  topics: []
+  topics:
+  - data centres
+  - AI infrastructure
+  - cloud
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-us-tech-outages-wave-en
@@ -188,6 +207,7 @@ clips:
   - 2026-12-11-exp-core42-compass-one-routing-en
   - 2026-12-11-exp-microsoft-cloud-kyc-en
   - 2026-W46-en
+  avoid: Lines about one named company's or country's facility; lines about outages or failures.
   origin: heygen
   width: 1890
   height: 1080
@@ -198,11 +218,15 @@ clips:
 - slug: heygen-digital-payment-animation-glowing-cards
   key: digital payment animation, glowing cards and network
   says: Digital payments moving over a network.
-  topics: []
+  topics:
+  - digital payments
+  - fintech
+  - AI in banking
   episodes:
   - 2026-11-18-brk-week-of-outages-en
   - 2026-11-21-brk-fbi-usda-hacked-en
   - 2026-W46-en
+  avoid: Lines that name a specific bank or card network; lines about fraud or theft.
   origin: heygen
   width: 1890
   height: 1080
@@ -213,7 +237,10 @@ clips:
 - slug: heygen-layered-technology-stack-animation-chips
   key: layered technology stack animation, chips and data centers
   says: The AI stack in layers, from chips to data centres.
-  topics: []
+  topics:
+  - the AI stack
+  - chips to applications
+  - AI infrastructure
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-week-of-outages-en
@@ -229,6 +256,7 @@ clips:
   - 2026-12-04-brk-openai-revenue-shortfall-en
   - 2026-12-12-brk-copilot-data-deadline-en
   - 2026-W46-en
+  avoid: Lines about one company's product; lines about people or jobs.
   origin: heygen
   width: 1890
   height: 1080
@@ -239,7 +267,10 @@ clips:
 - slug: heygen-open-model-library-glowing-data
   key: open model library, glowing data cubes
   says: Open models offered as a library anyone can take from.
-  topics: []
+  topics:
+  - open models
+  - open-source AI
+  - model releases
   episodes:
   - 2026-11-23-brk-openai-shared-ai-limits-en
   - 2026-11-24-brk-amazon-buys-decart-en
@@ -250,6 +281,7 @@ clips:
   - 2026-12-09-brk-deepmind-cancer-fellowship-en
   - 2026-12-11-exp-core42-compass-one-routing-en
   - 2026-W46-en
+  avoid: Lines about closed or proprietary models; lines about hardware or data centres.
   origin: heygen
   width: 1890
   height: 1080
@@ -260,7 +292,11 @@ clips:
 - slug: heygen-gpu-server-racks-close-up
   key: GPU server racks close-up, violet and gold
   says: GPU servers, the compute behind AI.
-  topics: []
+  topics:
+  - GPUs
+  - AI compute
+  - data centres
+  - AI infrastructure
   episodes:
   - 2026-11-21-brk-anthropic-shares-fall-en
   - 2026-11-22-brk-claude-riemann-proof-en
@@ -277,6 +313,7 @@ clips:
   - 2026-12-10-brk-nvidia-huang-salary-cut-en
   - 2026-12-11-exp-microsoft-cloud-kyc-en
   - 2026-W46-en
+  avoid: Lines that name a specific vendor or facility; lines about outages or failures.
   origin: heygen
   width: 1890
   height: 1080
@@ -284,13 +321,18 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-gpu-server-racks-close-up.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-72e4-73d6-a6e9-9a65e1e79889.mp4
+  ground: violet
 - slug: heygen-glass-payment-cards-linked-gold
   key: glass payment cards linked by gold light
   says: 'Payment cards linked together: a payments network.'
-  topics: []
+  topics:
+  - digital payments
+  - fintech
+  - payment networks
   episodes:
   - 2026-11-19-brk-us-tech-outage-wave-en
   - 2026-W46-en
+  avoid: Lines that name a specific bank or card network; lines about fraud or theft.
   origin: heygen
   width: 1890
   height: 1080
@@ -301,7 +343,10 @@ clips:
 - slug: heygen-office-tower-night-floors-going
   key: office tower at night, floors going dark
   says: 'An outage: a building''s floors going dark one by one.'
-  topics: []
+  topics:
+  - layoffs
+  - AI and jobs
+  - companies cutting staff
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-outages-en
@@ -346,7 +391,10 @@ clips:
 - slug: heygen-network-traffic-jamming-gateway-ring
   key: network traffic jamming at a gateway ring
   says: 'Network congestion: traffic stuck at a gateway.'
-  topics: []
+  topics:
+  - network congestion
+  - outages
+  - cyber attacks on networks
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-outages-en
@@ -390,7 +438,10 @@ clips:
 - slug: heygen-server-hall-one-dark-row
   key: server hall with one dark row of racks
   says: 'A failure inside a data centre: one row of racks goes dark.'
-  topics: []
+  topics:
+  - outages
+  - capacity shortages
+  - data centre failures
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-outages-en
@@ -441,7 +492,10 @@ clips:
 - slug: heygen-three-data-centers-linked-bridges
   key: three data centers linked by bridges of light
   says: 'Data centres connected to each other: cloud regions, links, redundancy.'
-  topics: []
+  topics:
+  - connected data centres
+  - multi-region cloud
+  - AI infrastructure
   episodes:
   - 2026-11-18-brk-outages-en
   - 2026-11-20-brk-anthropic-ipo-debut-en
@@ -463,6 +517,7 @@ clips:
   - 2026-12-12-brk-oracle-ai-spending-openai-ar
   - 2026-12-12-brk-oracle-ai-spending-openai-en
   - 2026-W46-en
+  avoid: Lines about one facility or one named company; lines about outages.
   origin: heygen
   width: 1890
   height: 1080
@@ -473,7 +528,10 @@ clips:
 - slug: heygen-silicon-wafer-under-gold-light
   key: silicon wafer under gold light, robotic arm
   says: 'Chip manufacturing: a wafer handled by a robot arm.'
-  topics: []
+  topics:
+  - chip manufacturing
+  - semiconductors
+  - fabs
   episodes:
   - 2026-11-23-brk-jensen-back-en
   - 2026-11-24-brk-amazon-buys-decart-en
@@ -481,6 +539,7 @@ clips:
   - 2026-11-26-brk-google-orbital-ai-compute-en
   - 2026-11-28-brk-openai-countersues-apple-en
   - 2026-W46-en
+  avoid: Lines about finished chips in use or data centres; lines that name a specific fab or company.
   origin: heygen
   width: 1890
   height: 1080
@@ -491,7 +550,10 @@ clips:
 - slug: heygen-chips-linked-beams-gold-light
   key: chips linked by beams of gold light
   says: 'Chips working together: interconnect and clusters.'
-  topics: []
+  topics:
+  - GPU clusters
+  - chip interconnect
+  - AI compute
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-22-brk-claude-riemann-proof-en
@@ -507,6 +569,7 @@ clips:
   - 2026-12-05-brk-nsa-big-tech-warning-en
   - 2026-12-10-brk-nvidia-huang-salary-cut-en
   - 2026-W46-en
+  avoid: Lines that name a specific vendor or product; lines about chip manufacturing.
   origin: heygen
   width: 1890
   height: 1080
@@ -517,7 +580,10 @@ clips:
 - slug: heygen-glowing-sphere-connections-ai-model
   key: glowing sphere of connections, AI model
   says: An AI model as a sphere of connections.
-  topics: []
+  topics:
+  - AI models
+  - model releases
+  - how models work
   episodes:
   - 2026-11-18-brk-california-sues-openai-en
   - 2026-11-18-brk-us-tech-outages-wave-en
@@ -559,6 +625,7 @@ clips:
   - 2026-12-11-exp-microsoft-cloud-kyc-en
   - 2026-12-12-brk-copilot-data-deadline-en
   - 2026-W46-en
+  avoid: Lines about hardware, chips or data centres; lines about one company's model by name.
   origin: heygen
   width: 1890
   height: 1080
@@ -569,7 +636,10 @@ clips:
 - slug: heygen-smartphone-shield-light-secure-checkout
   key: smartphone with a shield of light, secure checkout
   says: A secure payment or login on a phone.
-  topics: []
+  topics:
+  - secure payments
+  - mobile payments
+  - fraud protection
   episodes:
   - 2026-11-21-brk-fbi-usda-hacked-en
   - 2026-11-24-brk-crowdstrike-buys-zscaler-en
@@ -578,6 +648,7 @@ clips:
   - 2026-12-04-brk-doordash-ai-breach-en
   - 2026-12-12-brk-copilot-data-deadline-en
   - 2026-W46-en
+  avoid: Lines that name a specific phone, bank or wallet; lines about a breach that succeeded.
   origin: heygen
   width: 1890
   height: 1080
@@ -588,7 +659,10 @@ clips:
 - slug: heygen-mobile-network-towers-over-city
   key: mobile network towers over a city at night, gold signal waves
   says: Mobile networks and telecoms over a city.
-  topics: []
+  topics:
+  - telecoms
+  - 5G and mobile networks
+  - connectivity
   episodes:
   - 2026-11-18-brk-week-of-outages-en
   - 2026-11-19-brk-tech-outages-cluster-en
@@ -596,6 +670,7 @@ clips:
   - 2026-11-25-brk-openai-openworks-pilot-en
   - 2026-11-28-exp-uae-mira-ai-agent-en
   - 2026-W46-en
+  avoid: Lines that name a specific operator or city; lines about outages.
   origin: heygen
   width: 1890
   height: 1080
@@ -606,7 +681,10 @@ clips:
 - slug: heygen-card-glass-vault-gold-tokens
   key: card in a glass vault, gold tokens leaving
   says: 'Value or data leaving a vault: a breach or a drain on funds.'
-  topics: []
+  topics:
+  - tokenised payments
+  - card security
+  - digital assets
   episodes:
   - 2026-12-10-brk-ai-attacks-unemployment-systems-ar
   - 2026-12-10-brk-ai-attacks-unemployment-systems-en
@@ -677,27 +755,25 @@ clips:
   ground: violet
   loop_score: 0.02
 - slug: chip-export-gate
-  key: AI chip cases stopped at an amber customs barrier
+  key: cased gold chips at control gate, cyan lanes open, orange lane shuttered
   says: 'Advanced AI chips are controlled goods: some shipments flow on to export, one lane is held at the gate.'
   topics:
-  - export controls
-  - AI chips
-  - semiconductors
-  - customs inspection
-  - supply chain
-  - trade policy
+  - AI chip export controls
+  - export rules and licences
+  - Nvidia and GPU supply
+  - chip supply chain
+  - sovereign AI
+  - access to compute
+  - AI in the Gulf
+  - 'weekly news: chip export and supply items'
   episodes:
   - 2026-s2e04-sovereign-ai
   - 2026-W47
   - 2026-W49
   - 2026-W50
-  avoid:
-  - text
-  - logos
-  - flags
-  - faces
-  - red warning lights
-  - green PCBs
+  avoid: Lines that name which country is blocked or approved (the lanes are deliberately anonymous); lines about chip design
+    or manufacturing (the fab hall is out of frame in this version); lines about smuggling or enforcement raids (the held
+    lane is simply stopped, nothing is seized); lines about software, models or data rather than physical hardware.
   origin: blender
   version: 3
   width: 3840
@@ -716,7 +792,7 @@ clips:
   - deep indigo ambient
   loop_score: 3.6
 - slug: data-centre-hall
-  key: cold aisle between server racks, cyan and magenta LED strips, violet haze
+  key: cold aisle between server racks, cyan and magenta LED strips, haze
   says: AI runs in vast halls of servers; a few racks (amber/gold status lights) are working flat out.
   topics:
   - data centres
@@ -877,7 +953,7 @@ clips:
   ground: violet
   loop_score: 0.0
 - slug: gpu-die-traces
-  key: low glide over violet chip surface, gold cores lighting
+  key: low glide over chip surface, gold cores lighting
   says: Inside an AI chip, work sweeps across thousands of cores and memory blocks as signals race along the wiring between
     them.
   topics:
@@ -907,7 +983,7 @@ clips:
   ground: violet
   loop_score: 0.0
 - slug: gulf-network-globe
-  key: dotted violet globe, gold Gulf hubs, arcs fanning outward
+  key: dotted globe, gold Gulf hubs, arcs fanning outward
   says: The Gulf is becoming a hub of AI infrastructure, connected to Europe, Africa, South Asia and East Asia.
   topics:
   - AI in the Gulf
@@ -1122,7 +1198,7 @@ clips:
   ground: violet
   loop_score: 0.01
 - slug: rag-retrieval
-  key: curved violet archive, gold-edged pages fan beside faceted core
+  key: curved archive, gold-edged pages fan beside faceted core
   says: 'Retrieval-augmented generation is an open-book exam: the model looks things up in your own documents before it
     answers.'
   topics:
@@ -1291,17 +1367,15 @@ clips:
   says: 'Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the
     ground.'
   topics:
-  - AI and jobs in the Gulf
-  - trade
-  - logistics
+  - trade and logistics
   - port automation
-  - autonomous vehicles
-  - S3.5
-  avoid:
-  - logos or text on containers
-  - flags
-  - faces
-  - named real ports or operators
+  - autonomous vehicles and robotics in industry
+  - AI and jobs
+  - AI and jobs in the Gulf
+  - supply chains
+  avoid: Lines that name a specific port, operator or country (no logos, flags or text are on screen); lines about people
+    losing or doing jobs on camera (no people are shown); lines about chips, data centres or software with no physical-logistics
+    angle.
   origin: blender
   version: 3
   width: 3840
@@ -1325,12 +1399,10 @@ clips:
   - AI accelerators
   - chips
   - semiconductors
-  - HBM
+  - HBM memory
   - on-device AI
-  avoid:
-  - any specific brand or product claim
-  - using it for a single-vendor story
-  - close-ups that imply a real product's die layout
+  avoid: Lines about one vendor's chip or one product launch (the four chips are generic, no brand is shown); lines that
+    claim a real product's die layout or specs; lines about data centres or buildings as such.
   origin: blender
   version: 3
   width: 3840
@@ -1351,16 +1423,14 @@ clips:
   topics:
   - AI chips
   - GPU
-  - accelerator
+  - AI accelerators
   - semiconductors
   - HBM memory
   - compute
-  - hardware launch
+  - hardware launches
   - data centre hardware
-  avoid:
-  - specific vendor or product claims
-  - text or logos
-  - chip manufacturing process scenes
+  avoid: Lines that name a specific vendor or product and need its logo or exact chip (the die is generic, no text or logo);
+    lines about how chips are manufactured (no fab or wafer is shown); lines about software or models with no hardware angle.
   origin: blender
   version: 3
   width: 3840
@@ -1479,18 +1549,12 @@ clips:
   topics:
   - sovereign AI
   - Gulf data centres
-  - GCC region
+  - the GCC as a region
   - regional connectivity
-  - Saudi Arabia
-  - UAE
-  - Qatar
-  - Oman
-  - Kuwait
-  - Bahrain
-  avoid:
-  - stories about one country only (all 7 capitals glow equally)
-  - precise border disputes (borders are approximate WDB II)
-  - maritime/territorial claims
+  - regional investment
+  - AI in the Gulf
+  avoid: Lines about one Gulf country only (all seven capitals glow equally); lines about borders, territorial or maritime
+    claims (borders on the relief are approximate); lines about places outside the Arabian Peninsula.
   origin: blender
   version: 3
   width: 3840
@@ -1541,19 +1605,12 @@ clips:
     and the Gulf coast glow as warm amber city lights under a thin azure atmosphere, with dawn breaking on the eastern limb.'
   topics:
   - AI in the Middle East
-  - Qatar
-  - Egypt
-  - Türkiye
-  - Saudi Arabia
-  - UAE
-  - Gulf
-  - region
-  - connectivity
-  - S2.7
-  avoid:
-  - borders or political maps
-  - any claim about a specific country's data
-  - close-ups needing street-level detail
+  - the region at a glance
+  - AI in the Gulf
+  - regional connectivity
+  - regional news
+  avoid: Lines about one country only (the whole region glows, none is singled out); lines that need borders or a political
+    map; lines that need street-level or city detail.
   origin: blender
   version: 3
   width: 3840
@@ -2114,3 +2171,41 @@ clips:
   - amber bulkheads ~1900K
   - 'violet ambient #6A4BDC / haze #0B0A2A'
   loop_score: 9.37
+- slug: rulebook-lectern
+  key: thick open law book on a walnut lectern, lattice sunlight across pages
+  says: 'The rule itself: a thick bound statute volume lies open on an old walnut lectern in a quiet stone hall. Late sun
+    through a mashrabiya screen lays a geometric pattern of light across the pages, which crawls slowly; a draught lifts
+    one leaf, which glows as the sun shines through it, then lets it settle, and the gold ribbon marker sways below the
+    desk edge. The camera pushes in from the lectern to the page edge and drifts back out. The pages carry dense two-column
+    ''type'' that cannot be read (ruled blocks and glyph-like texture only). No country, flag, emblem or title.'
+  topics:
+  - AI law
+  - AI regulation
+  - the EU AI Act and other AI legislation
+  - regulators' guidance
+  - standards and frameworks
+  - compliance requirements
+  - company AI policy
+  - terms of use and acceptable-use policies
+  - copyright and data-protection law
+  - government rules for AI
+  - what the law says
+  - governance and accountability
+  avoid: Lines that name a specific country, ruler, parliament or ministry and need that place on screen (the volume is
+    deliberately generic); lines about debate, voting, hearings or people deciding (no people, no chamber); lines about
+    something being broken, leaked or attacked (the mood is calm and orderly); lines about fast change, launches or hype
+    (the shot is slow and still); lines about chips, data centres, compute or model training; lines that quote a specific
+    clause, since the text cannot be read.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/rulebook-lectern.mp4
+  colours:
+  - '#F59E0B (late sun through the mashrabiya, amber)'
+  - '#D9B13B (gold silk ribbon marker, the one thing that matters)'
+  - '#4C46C8 (indigo ambient fill in the shadows and mist)'
+  - warm white (lantern down the corridor, paper)
+  - cool sky blue (sky light through the screen holes, faint)

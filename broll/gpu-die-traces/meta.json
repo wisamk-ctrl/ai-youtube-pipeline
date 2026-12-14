@@ -1,6 +1,6 @@
 {
   "slug": "gpu-die-traces",
-  "key": "low glide over violet chip surface, gold cores lighting",
+  "key": "low glide over chip surface, gold cores lighting",
   "says": "Inside an AI chip, work sweeps across thousands of cores and memory blocks as signals race along the wiring between them.",
   "topics": [
     "chips",
