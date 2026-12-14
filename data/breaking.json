@@ -823,7 +823,7 @@
    "skipped": true
   },
   "microsoft azure outage disrupts cloud services across six continents": {
-   "at": "2026-12-14T02:53+00:00",
+   "at": "2026-12-14T04:55+00:00",
    "title": "Microsoft Azure outage disrupts cloud services across six continents",
    "skipped": true
   },
@@ -831,6 +831,12 @@
    "at": "2026-12-14T02:53+00:00",
    "title": "IndiGo hit by Microsoft outage: What passengers need to know",
    "skipped": true
+  },
+  "india s largest airline cancels hundreds of flights amid global microsoft outage": {
+   "at": "2026-12-14T04:55+00:00",
+   "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
+   "week": "2026-12-14-brk-microsoft-azure-indigo-outage-en",
+   "twin": "2026-12-14-brk-microsoft-azure-indigo-outage-ar"
   }
  }
 }

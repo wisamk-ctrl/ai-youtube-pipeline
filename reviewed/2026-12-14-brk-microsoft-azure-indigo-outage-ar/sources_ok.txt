@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-14-brk-microsoft-azure-indigo-outage-en, translated automatically 2026-12-14 04:55 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) انقطاع بخدمة أزور{Azure} تبعت مايكروسوفت{Microsoft} وقّف أكتر من ميتين وخمسين رحلة لشركة الطيران إنديغو{IndiGo}.
+  EN: Microsoft Azure outage grounds over 250 IndiGo flights.  ← CNBC (b595109a7b), Reuters (c86933f510), Bloomberg.com (9bf3de3545)
+- (2) أكبر شركة طيران بالهند لغت أكتر من ميتين وخمسين رحلة يوم الاتنين.
+  EN: India's largest airline cancelled more than 250 flights on Monday.  ← CNBC (b595109a7b)
+- (3) مايكروسوفت بتقول إنّه خدمة التخزين بأزور وقفت عن الشغل بأكتر من منطقة كلاود يوم الأحد.
+  EN: Microsoft says Azure storage failed across multiple regions on Sunday.  ← CNBC (b595109a7b)
+- (4) وأول تقييم إلها بيشير لتغيير بالسوفتوير أو بالإعدادات.
+  EN: Its first look points to a software or configuration change.  ← CNBC (b595109a7b)
+- (5) ومايكروسوفت حكت لقناة سي إن بي سي{CNBC} إنّه ما كان هجوم إلكتروني.
+  EN: Microsoft told CNBC it was not a cyberattack.  ← CNBC (b595109a7b)
+- (6) ووزارة الطيران بالهند بتراقب الوضع ليل نهار.
+  EN: India's aviation ministry is monitoring round the clock.  ← CNBC (b595109a7b)
+- (7) وهلّأ إنديغو بتقول إنّه أنظمتها رجعت تشتغل، وبتعرض ترجّع المصاري أو تعمل حجز جديد ببلاش.
+  EN: IndiGo now says its systems are back online, offering refunds or free rebooking.  ← CNBC (b595109a7b), Reuters (c86933f510)
+- (8) طيب، بعد هالخبر، لو شركتك بدها تشغّل أنظمتها الحساسة، بتختار مزوّد كلاود واحد ولا اتنين؟
+  EN: One cloud or two: which would your company run critical systems on?  ← regional line, no facts

@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-14 04:55 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft Azure outage grounds over 250 IndiGo flights.  ← CNBC (b595109a7b), Reuters (c86933f510), Bloomberg.com (9bf3de3545)
+- (2) India's largest airline cancelled more than 250 flights on Monday.  ← CNBC (b595109a7b)
+- (3) Microsoft says Azure storage failed across multiple regions on Sunday.  ← CNBC (b595109a7b)
+- (4) Its first look points to a software or configuration change.  ← CNBC (b595109a7b)
+- (5) Microsoft told CNBC it was not a cyberattack.  ← CNBC (b595109a7b)
+- (6) India's aviation ministry is monitoring round the clock.  ← CNBC (b595109a7b)
+- (7) IndiGo now says its systems are back online, offering refunds or free rebooking.  ← CNBC (b595109a7b), Reuters (c86933f510)
+- (8) One cloud or two: which would your company run critical systems on?  ← regional line, no facts

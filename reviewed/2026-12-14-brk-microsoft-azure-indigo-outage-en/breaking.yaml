@@ -1,0 +1,19 @@
+title: Microsoft Outage Grounds IndiGo
+end_text: More on this in Sunday's episode
+question: 'One cloud or two: which would your company run critical systems on?'
+answer: 'Our pick: two, because one Azure storage failure cancelled more than 250
+  IndiGo flights.'
+hashtags:
+- '#Microsoft'
+- '#Azure'
+- '#IndiGo'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: One cloud failure, more than 250 cancelled flights. India's largest airline
+  IndiGo cancelled more than 250 flights on Monday after a global Microsoft Azure
+  outage hit its systems, according to the carrier's website. Microsoft says the outage
+  began Sunday in its Azure storage infrastructure across multiple regions, likely
+  tied to a software or configuration change, and told CNBC it was not a cyberattack.
+  IndiGo says its systems are back online and is offering refunds or free rebooking.
+  For Gulf airlines, banks and government services running on a single cloud, it is
+  a reminder to test how critical systems behave when that provider goes down.
+drafted: automatically
