@@ -652,11 +652,12 @@ def mat_tower(name, seed, grid='punched', glass='clear', frame='alu', fh=3.9, ba
     if grid == 'diagrid':
         d1 = t.math('FRACT', t.math('DIVIDE', t.math('MULTIPLY_ADD', v, 0.85, u), diag))
         d2 = t.math('FRACT', t.math('DIVIDE', t.math('MULTIPLY_ADD', v, -0.85, u), diag))
-        lines = t.math('MAXIMUM', lt(d1, 0.11), lt(d2, 0.11))
+        lines = t.math('MAXIMUM', lt(d1, 0.085), lt(d2, 0.085))
         wm = mul(wm, t.math('SUBTRACT', 1.0, lines))
     # brightness per zone (offices) or per window (homes), blinds half drawn, bright ceiling line on glazing
     if zone > 1:
         bz = t.math('MULTIPLY_ADD', sz.outputs['Blue'], 0.7, 0.6)
+        bz = mul(bz, t.math('MULTIPLY_ADD', sw.outputs['Blue'], 0.5, 0.7))   # desks, partitions, task lights
     else:
         bz = t.math('MULTIPLY_ADD', t.math('POWER', sw.outputs['Blue'], 1.5), 0.9, 0.3)
     if grid in ('punched', 'bands'):
