@@ -1,0 +1,32 @@
+[
+  {
+    "title": "لماذا تريده كل دولة",
+    "start": 252.81,
+    "end": 281.99,
+    "file": "short_01.mp4",
+    "episode_start": 257.81,
+    "hook": "",
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "ثلاث طرق خليجية",
+    "start": 377.84,
+    "end": 405.52,
+    "file": "short_02.mp4",
+    "episode_start": 382.84,
+    "hook": "",
+    "cover": "short_02_cover.png",
+    "cover_style": "scene"
+  },
+  {
+    "title": "كيف تعمل قوانين التصدير الأمريكية",
+    "start": 703.5,
+    "end": 730.85,
+    "file": "short_03.mp4",
+    "episode_start": 708.5,
+    "hook": "",
+    "cover": "short_03_cover.png",
+    "cover_style": "scene"
+  }
+]
