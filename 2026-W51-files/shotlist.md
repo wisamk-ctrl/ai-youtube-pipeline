@@ -49,7 +49,7 @@ Face on screen **0%** · 125 shots · 19 source · 8 number · 26 title · 61 st
 | 3:07–3:14 | stock | professional working on a laptop in an office, soft light |
 | 3:14–3:25 | title | شو نراقب بعدين؟ |
 | 3:25–3:30 | motion | house animation |
-| 3:30–3:35 | stock | AI accelerator chip glowing on a dark board, macro |
+| 3:30–3:35 | stock | macro of AI accelerator die, memory stacks, gold capacitors |
 | 3:35–3:40 | stock | macro patch cords, one pulse stopped at an inline filter |
 | 3:40–3:46 | title | تقييم ذاتي |
 | 3:46–3:51 | stock | CMM probe checks a row of machined parts; one stopped |

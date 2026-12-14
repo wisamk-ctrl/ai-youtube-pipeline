@@ -48,14 +48,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "AI accelerator chip glowing on a dark board, macro",
-    "id": "pixabay_199558",
-    "url": "https://pixabay.com/videos/id-199558/",
-    "author": "skarletmotion",
-    "author_url": "https://pixabay.com/users/skarletmotion-6385614/",
-    "provider": "pixabay"
-  },
-  {
     "query": "abstract blue network nodes pulsing",
     "id": "pixabay_201735",
     "url": "https://pixabay.com/videos/id-201735/",
@@ -126,6 +118,14 @@
     "author": "dsearls",
     "url": "https://commons.wikimedia.org/wiki/File:Brad_Smith_-_Microsoft_-_10.jpg",
     "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brad_Smith_-_Microsoft_-_10.jpg/1920px-Brad_Smith_-_Microsoft_-_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "provider": "Wikimedia Commons",
+    "title": "File:Dario Amodei at TechCrunch Disrupt 2023 05.jpg",
+    "license": "CC BY 2.0",
+    "author": "TechCrunch",
+    "url": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_05.jpg",
+    "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dario_Amodei_at_TechCrunch_Disrupt_2023_05.jpg/1920px-Dario_Amodei_at_TechCrunch_Disrupt_2023_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "query": "thick open law book on a walnut lectern, lattice sunlight across pages",

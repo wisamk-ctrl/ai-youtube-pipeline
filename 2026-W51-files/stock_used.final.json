@@ -60,16 +60,6 @@
     "final_end": 199.4
   },
   {
-    "shot": 37,
-    "start": 210.2,
-    "end": 215.7,
-    "search": "AI accelerator chip glowing on a dark board, macro",
-    "id": "pixabay_199558",
-    "url": "https://pixabay.com/videos/id-199558/",
-    "final_start": 215.2,
-    "final_end": 220.7
-  },
-  {
     "shot": 41,
     "start": 231.6,
     "end": 237.2,
@@ -210,14 +200,14 @@
     "final_end": 571.2
   },
   {
-    "shot": 95,
-    "start": 587.0,
-    "end": 593.9,
+    "shot": 94,
+    "start": 580.1,
+    "end": 587.0,
     "search": "machined model core, request capsules, gold coins stacking on conveyor",
     "id": "pixabay_5132",
     "url": "https://pixabay.com/videos/id-5132/",
-    "final_start": 592.0,
-    "final_end": 598.9
+    "final_start": 585.1,
+    "final_end": 592.0
   },
   {
     "shot": 98,
