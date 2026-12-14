@@ -105,6 +105,16 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   founder makes them from the list in the Review issue). The shot list flags repeated stock and long digital runs.
   First used from W48.
 
+## W51: 4K render moved to Friday 18 Dec (founder 2026-12-14)
+- **No 4K render before Friday.** First the news is updated. Then the founder decides what changes in the episode.
+- **Where the draft stands (14 Dec).** The latest 720p draft passed the second x10 pass (run 49366776734; PRs #348,
+  #350, #352, #353). The only filler left is the presenter intro at 0:29, which the face clips fill.
+- **Friday's scheduled run** (`weekly.yml` cron, 06:00 UTC = 10:00 Gulf) ingests the week's news and drafts a fresh
+  script in `output/2026-W51/`. `reviewed/2026-W51/script.md` (the approved words) is not overwritten: compare the
+  two, then change only the lines the founder picks.
+- **Open for the founder:** notes on the draft; the opinion section (still `[DRAFT VIEW: founder to confirm]`); verified
+  photos, or name cards, for Brad Smith (the current photo shows two men) and Dario Amodei.
+
 ## This week: a GITEX GLOBAL 2026 wrap-up video on Friday 11 Dec (founder 2026-12-08)
 - **Dates:** GITEX GLOBAL runs in Dubai from 7 to 11 Dec: the Summit on 7 Dec at DWTC, then the expo from 8 to 11 Dec at Expo City.
 - **The wrap-up:** a separate video, published Friday 11 Dec, GITEX's closing day. Sunday's W50 stays a normal weekly episode. The founder changed this on 8 Dec; it had first been planned as Sunday's episode.
