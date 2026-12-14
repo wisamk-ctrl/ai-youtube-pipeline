@@ -41,3 +41,14 @@ Still to improve:
   graphic; a slightly irregular canopy mesh would soften them.
 - The HV lines are thin at this distance (true to life); pulses are subtle by design.
 - No rolling heat shimmer near the horizon (a tiny animated displacement in post would sell the heat).
+
+## Checks (GitHub runner)
+- Loop: frames 1 and 300 at 640x360 (run 49021527310) match apart from grain/noise (mean abs diff 3.5/255);
+  camera and pulses are periodic in 300 frames.
+- Speed: 2560x1440, 16 spp, adaptive 0.05, OIDN albedo+normal ACCURATE: 89 s/frame in timing.txt
+  (run 49023403033; 83 s render only). 1920x1080: 54 s. Cuts made to get there: scattering haze replaced by an
+  absorption+emission volume seen by camera rays only (step rate 200), fixtures excluded from light sampling,
+  bounces max 3 / diffuse 1 / glossy 1, noise detail capped at 3, fine ripple bump removed. Runner speed varies
+  (one runner took 177 s for the same frame); if the overnight budget is tight, the next cut would be the haze
+  volume -> compositor mist (function `build_mist_comp` is in scene.py, unused).
+- Look-dev used 4 local renders (3 at 960x540 before the 640x360 rule, 1 at 640x360); the rest on GitHub.

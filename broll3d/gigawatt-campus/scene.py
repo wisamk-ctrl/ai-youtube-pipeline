@@ -434,11 +434,60 @@ def mat_wall():
     mp = t.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 0.06); t.l(p, mp.inputs['Vector'])
     st = t.noise(mp.outputs[0], 0.9, 4, 0.6)
     base = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st, 0.5), 0.9, True), base, lin(150, 146, 138))
-    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', sep.outputs[2], 2.2), True)
-    dust = t.math('MULTIPLY', dust, t.math('ADD', 0.55, t.math('MULTIPLY', t.noise(p, 0.3, 3), 0.6)), True)
-    base = t.mix(dust, base, lin(196, 156, 112))
+    # per-hall tone: halls were clad in different phases (slightly warmer / cooler / greyer panels)
+    obi = t.n('ShaderNodeObjectInfo')
+    rnd = obi.outputs['Random']
+    tint = t.mix(rnd, (0.90, 0.91, 0.93, 1.0), (1.05, 1.0, 0.92, 1.0))
+    base = t.mix(1.0, base, tint, 'MULTIPLY')
+    # wind-blown sand: a dusty skirt up to ~3 m, ragged with noise, heavier in the lowest metre
+    dh = t.math('ADD', 1.6, t.math('MULTIPLY', t.noise(p, 0.12, 3), 2.2))
+    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', sep.outputs[2], dh), True)
+    dust = t.math('MULTIPLY', t.math('POWER', dust, 1.6), t.math('ADD', 0.55, t.math('MULTIPLY', t.noise(p, 0.6, 3), 0.7)), True)
+    base = t.mix(dust, base, lin(190, 150, 108))
     nrm = t.bump(h, 0.35, 0.06)
     return t.done(t.bsdf(base, 0.42, 0.0, 0.5, Normal=nrm))
+
+
+def mat_louvre():
+    """Extruded aluminium louvre bank: 120 mm blades with dark gaps behind, dusty low edges."""
+    t = NT('louvre')
+    p = t.pos()
+    sep = t.n('ShaderNodeSeparateXYZ'); t.l(p, sep.inputs[0])
+    f = t.math('FRACT', t.math('DIVIDE', sep.outputs[2], 0.12))
+    gap = t.math('GREATER_THAN', f, 0.72)
+    c = t.mix(gap, lin(128, 128, 126), lin(22, 23, 25))
+    c = t.mix(t.math('MULTIPLY', t.noise(p, 0.4, 3), 0.4), c, lin(150, 136, 116))
+    nrm = t.bump(t.math('MULTIPLY', f, 1.0), 0.6, 0.05)
+    return t.done(t.bsdf(c, 0.45, 0.4, 0.5, Normal=nrm))
+
+
+def mat_shutter():
+    """Roller shutter: 80 mm horizontal slats, galvanised grey, scuffed lower part."""
+    t = NT('shutter')
+    p = t.pos()
+    sep = t.n('ShaderNodeSeparateXYZ'); t.l(p, sep.inputs[0])
+    f = t.math('FRACT', t.math('DIVIDE', sep.outputs[2], 0.08))
+    sl = t.math('POWER', t.math('ABSOLUTE', t.math('SINE', t.math('MULTIPLY', f, math.pi))), 0.5)
+    c = t.mix(t.math('MULTIPLY', t.noise(p, 1.2, 3), 0.5), lin(150, 152, 152), lin(118, 116, 110))
+    low = t.math('SUBTRACT', 1.0, t.math('DIVIDE', sep.outputs[2], 2.0), True)
+    c = t.mix(t.math('MULTIPLY', low, 0.6), c, lin(150, 124, 96))
+    return t.done(t.bsdf(c, 0.4, 0.6, 0.5, Normal=t.bump(sl, 0.4, 0.04)))
+
+
+def mat_car_paint():
+    """Car paint whose colour is the object's colour (set per parked car); clear coat; a little desert dust."""
+    t = NT('car_paint')
+    obi = t.n('ShaderNodeObjectInfo')
+    tc = t.n('ShaderNodeTexCoord')
+    sep = t.n('ShaderNodeSeparateXYZ'); t.l(tc.outputs['Object'], sep.inputs[0])
+    nz = t.noise(tc.outputs['Object'], 2.5, 3)
+    low = t.math('SUBTRACT', 1.0, t.math('DIVIDE', sep.outputs[2], 0.9), True)
+    dust = t.math('ADD', t.math('MULTIPLY', low, 0.45), t.math('MULTIPLY', t.math('SUBTRACT', nz, 0.45), 0.25), True)
+    c = t.mix(dust, obi.outputs['Color'], lin(176, 150, 118))
+    b = t.bsdf(c, 0.32, 0.0, 0.5)
+    b.inputs['Coat Weight'].default_value = 0.7
+    b.inputs['Coat Roughness'].default_value = 0.06
+    return t.done(b)
 
 
 def mat_roof():
@@ -665,39 +714,111 @@ def instance(me, name, loc, rz=0.0, scale=1.0):
     return link(ob)
 
 
+def hall_mesh(M):
+    """One data hall (centred on x = 0) with facade detail: structural pilasters, concrete plinth, flashing line,
+    louvre banks, personnel doors with hoods, downpipes, a three-bay loading dock and an entrance block on the
+    south gable, pipe rack on the east side. Built once and instanced for every hall (bevel applied)."""
+    mb = MB()     # 0 wall, 1 roof, 2 dark, 3 galv, 4 dark, 5 plinth, 6 louvre, 7 shutter
+    W2 = HALL_W / 2
+    mb.box((0, 0, HALL_H / 2), (HALL_W, HALL_L, HALL_H), mi=0)
+    mb.box((0, 0, HALL_H + 0.05), (HALL_W - 1.2, HALL_L - 1.2, 0.1), mi=1)
+    for sgn in (-1, 1):
+        mb.box((sgn * (W2 - 0.3), 0, HALL_H + 0.6), (0.6, HALL_L, 1.2), mi=0)
+        mb.box((0, sgn * (HALL_L / 2 - 0.3), HALL_H + 0.6), (HALL_W, 0.6, 1.2), mi=0)
+        # parapet coping (metal cap, catches the low sun)
+        mb.box((sgn * (W2 - 0.3), 0, HALL_H + 1.25), (0.8, HALL_L + 0.2, 0.12), mi=3)
+        mb.box((0, sgn * (HALL_L / 2 - 0.3), HALL_H + 1.25), (HALL_W + 0.2, 0.8, 0.12), mi=3)
+    for j in range(4):
+        mb.box((0, -75 + j * 50, HALL_H + 2.2), (8.0, 22.0, 4.4), mi=0)
+    # ---- long walls: 10 m structural bays
+    bays = np.arange(-HALL_L / 2, HALL_L / 2 + 0.1, 10.0)
+    for sgn in (-1, 1):
+        xo = sgn * W2
+        # concrete plinth and the mid-height flashing line
+        mb.box((xo + sgn * 0.08, 0, 0.55), (0.16, HALL_L + 0.3, 1.1), mi=5)
+        mb.box((xo + sgn * 0.05, 0, 7.0), (0.1, HALL_L, 0.18), mi=3)
+        for k, y in enumerate(bays):
+            yy = float(np.clip(y, -HALL_L / 2 + 0.35, HALL_L / 2 - 0.35))
+            mb.box((xo + sgn * 0.2, yy, 6.3), (0.4, 0.7, 12.6), mi=0)                 # pilaster
+            mb.box((xo + sgn * 0.22, yy, 12.66), (0.5, 0.8, 0.12), mi=3)               # pilaster cap
+            if k % 2 == 0 and 0 < k < len(bays) - 1:
+                mb.cyl((xo + sgn * 0.18, yy + 0.65, 0.2), 0.11, HALL_H - 0.4, 8, mi=3)   # downpipe
+        for k in range(len(bays) - 1):
+            yc = float(bays[k] + 5.0)
+            # high intake louvres in two of every three bays, big low louvre banks every fifth bay
+            if k % 3 != 1:
+                mb.box((xo + sgn * 0.06, yc, HALL_H - 3.2), (0.12, 8.4, 2.2), mi=6)
+                mb.box((xo + sgn * 0.1, yc, HALL_H - 2.0), (0.2, 8.6, 0.14), mi=3)      # louvre head flashing
+            if k % 5 == 2:
+                mb.box((xo + sgn * 0.06, yc, 4.6), (0.12, 8.4, 4.4), mi=6)
+                mb.box((xo + sgn * 0.1, yc, 6.9), (0.2, 8.6, 0.14), mi=3)
+            if k in (3, 8, 12, 16):
+                dy = yc - 2.0
+                mb.box((xo + sgn * 0.06, dy, 1.35), (0.12, 1.3, 2.5), mi=2)              # door leaf (dark)
+                mb.box((xo + sgn * 0.09, dy, 2.68), (0.18, 1.6, 0.16), mi=3)             # frame head
+                for e in (-0.72, 0.72):
+                    mb.box((xo + sgn * 0.09, dy + e, 1.35), (0.18, 0.12, 2.6), mi=3)     # frame jambs
+                mb.box((xo + sgn * 0.6, dy, 3.0), (1.2, 2.2, 0.12), mi=3)                # weather hood
+                mb.box((xo + sgn * 0.9, dy, 0.08), (1.8, 2.4, 0.16), mi=5)               # step / landing
+            if k in (6, 14):
+                # wall-mounted condenser / transformer cabinets at ground level
+                mb.box((xo + sgn * 0.6, yc + 1.0, 1.2), (1.2, 3.0, 2.4), mi=3)
+                mb.box((xo + sgn * 1.21, yc + 1.0, 1.2), (0.02, 2.6, 1.8), mi=6)
+    # ---- south gable (camera side): pilasters, entrance block, three-bay loading dock, high louvres
+    ys = -HALL_L / 2
+    mb.box((0, ys - 0.08, 0.55), (HALL_W + 0.3, 0.16, 1.1), mi=5)
+    mb.box((0, ys - 0.05, 7.0), (HALL_W, 0.1, 0.18), mi=3)
+    for gx in (-20.0, -10.0, 0.0, 10.0, 20.0):
+        gxx = float(np.clip(gx, -W2 + 0.35, W2 - 0.35))
+        mb.box((gxx, ys - 0.2, 6.3), (0.7, 0.4, 12.6), mi=0)
+    for gx in (-15.0, 15.0):
+        mb.box((gx, ys - 0.06, 9.4), (7.6, 0.12, 2.0), mi=6)
+    mb.box((-8, ys - 4, 3.2), (16, 8, 6.4), mi=0)                        # entrance block
+    mb.box((-8, ys - 4, 6.5), (16.3, 8.3, 0.2), mi=3)
+    mb.box((-8, ys - 9.5, 6.6), (18, 3.5, 0.35), mi=3)                   # entrance canopy
+    for cx in (-16.0, 0.0):
+        mb.box((cx, ys - 10.9, 3.3), (0.25, 0.25, 6.6), mi=3)             # canopy columns
+    mb.box((-8, ys - 8.06, 1.4), (5.0, 0.1, 2.8), mi=2)                  # glazed entrance doors (dark)
+    mb.box((-8, ys - 8.1, 2.9), (5.4, 0.12, 0.2), mi=3)
+    for dx in (5.5, 10.5, 15.5):                                          # loading dock bays (dock height 1.2 m)
+        mb.box((dx, ys - 0.1, 3.4), (3.6, 0.12, 4.4), mi=7)               # roller shutter
+        mb.box((dx, ys - 0.35, 5.75), (4.4, 0.6, 0.5), mi=2)              # shelter head pad
+        for e in (-2.0, 2.0):
+            mb.box((dx + e, ys - 0.35, 3.4), (0.4, 0.6, 4.6), mi=2)       # shelter side pads
+        for e in (-1.2, 1.2):
+            mb.box((dx + e, ys - 0.25, 1.0), (0.35, 0.3, 0.5), mi=4)      # dock bumpers
+        mb.box((dx, ys - 1.2, 1.15), (3.0, 2.2, 0.1), mi=3)               # dock leveller lip
+    mb.box((10.5, ys - 2.4, 6.6), (16.5, 4.8, 0.25), mi=3)                # dock canopy
+    mb.box((10.5, ys - 3.0, 0.6), (16.5, 6.0, 1.2), mi=5)                 # raised dock slab
+    for cx in (2.6, 18.4):
+        mb.box((cx, ys - 4.6, 3.3), (0.22, 0.22, 6.6), mi=3)
+    # ---- north gable: plinth, flashing, louvres (seen only in passing)
+    yn = HALL_L / 2
+    mb.box((0, yn + 0.08, 0.55), (HALL_W + 0.3, 0.16, 1.1), mi=5)
+    for gx in (-12.0, 0.0, 12.0):
+        mb.box((gx, yn + 0.06, 9.4), (9.0, 0.12, 2.0), mi=6)
+    # cable / pipe rack along the east side
+    for j in range(14):
+        y = -91 + j * 14
+        mb.box((W2 + 2.5, y, 3.5), (0.3, 0.3, 7.0), mi=3)
+    mb.box((W2 + 2.5, 0, 7.1), (2.2, HALL_L - 10, 0.5), mi=3)
+    for dz in (6.5, 7.6):
+        mb.beam((W2 + 1.9, -HALL_L / 2 + 5, dz), (W2 + 1.9, HALL_L / 2 - 5, dz), 0.35, mi=3)
+    ob = mb.build('hall_proto', [M['wall'], M['roof'], M['dark'], M['galv'], M['dark'], M['plinth'], M['louvre'],
+                                 M['shutter']])
+    add_bevel(ob, 0.06, 1)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    bpy.data.objects.remove(ob)
+    return me
+
+
 def build_halls(M):
     chil = chiller_mesh(M)
     gen = generator_mesh(M)
+    hme = hall_mesh(M)
     for i, hx in enumerate(HALL_X):
-        mb = MB()
-        # main volume with parapet, slight roof step for the mechanical gallery
-        mb.box((hx, 0, HALL_H / 2), (HALL_W, HALL_L, HALL_H), mi=0)
-        # roof membrane as a separate slab so it takes the roof material
-        mb.box((hx, 0, HALL_H + 0.05), (HALL_W - 1.2, HALL_L - 1.2, 0.1), mi=1)
-        # parapet
-        for sgn in (-1, 1):
-            mb.box((hx + sgn * (HALL_W / 2 - 0.3), 0, HALL_H + 0.6), (0.6, HALL_L, 1.2), mi=0)
-            mb.box((hx, sgn * (HALL_L / 2 - 0.3), HALL_H + 0.6), (HALL_W, 0.6, 1.2), mi=0)
-        # mechanical penthouses on the spine
-        for j in range(4):
-            mb.box((hx, -75 + j * 50, HALL_H + 2.2), (8.0, 22.0, 4.4), mi=0)
-        # entrance / loading block at the south gable, with canopy
-        mb.box((hx - 8, HALL_Y0 - 4, 3.2), (16, 8, 6.4), mi=0)
-        mb.box((hx - 8, HALL_Y0 - 9.5, 6.6), (18, 3.5, 0.35), mi=3)
-        mb.box((hx + 9, HALL_Y0 - 0.2, 2.6), (6, 0.4, 5.2), mi=4)   # roller shutter (dark)
-        # intake louvre bands high on the long walls and personnel doors (dark recesses)
-        for sgn in (-1, 1):
-            for j in range(9):
-                mb.box((hx + sgn * (HALL_W / 2 + 0.05), -84 + j * 21, HALL_H - 3.2), (0.12, 14.0, 2.2), mi=4)
-            for j in range(4):
-                mb.box((hx + sgn * (HALL_W / 2 + 0.05), -70 + j * 46, 1.2), (0.12, 1.2, 2.4), mi=4)
-        # cable / pipe rack running along the east side
-        for j in range(14):
-            y = -91 + j * 14
-            mb.box((hx + HALL_W / 2 + 2.5, y, 3.5), (0.3, 0.3, 7.0), mi=3)
-        mb.box((hx + HALL_W / 2 + 2.5, 0, 7.1), (2.2, HALL_L - 10, 0.5), mi=3)
-        ob = mb.build(f'hall{i}', [M['wall'], M['roof'], M['dark'], M['galv'], M['dark']])
-        add_bevel(ob, 0.12, 2)
+        instance(hme, f'hall{i}', (hx, 0.0, 0.0))
         # LED strips (cyan) just under the parapet coping, azure over the entrance
         led = MB()
         z = HALL_H - 0.6
@@ -720,8 +841,6 @@ def build_halls(M):
         for r, dx in enumerate((-12.5, 12.5)):
             for j in range(15):
                 y = -88 + j * 12.6
-                if abs(y - (-75 + 50 * round((y + 75) / 50))) < 12.5 and False:
-                    continue
                 instance(chil, f'ch{i}_{r}_{j}', (hx + dx, y, HALL_H + 0.1))
         # generator yard along the east side (12 gensets per hall)
         for j in range(12):
@@ -769,32 +888,148 @@ def build_campus_extras(M):
     return ob
 
 
+def _prism(mb, prof, mis, cap_mi):
+    """Extrude a side profile [(y, z, half_width), ...] (counter-clockwise seen from +x) across x.
+    mis[k] = material of the strip between point k and k+1; cap_mi = material of the two side faces."""
+    n = len(prof)
+    L = [(-hw, y, z) for (y, z, hw) in prof]
+    R = [(hw, y, z) for (y, z, hw) in prof]
+    faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
+    fm = [cap_mi, cap_mi]
+    for k in range(n):
+        k1 = (k + 1) % n
+        faces.append((k, k1, n + k1, n + k))
+        fm.append(mis[k])
+    base = mb.n
+    mb.v.append(np.asarray(L + R, float))
+    for f, m in zip(faces, fm):
+        mb.f.append([i + base for i in f]); mb.mi.append(m)
+    mb.n += 2 * n
+
+
+def _wheel(mb, x, y, r, w, n=14):
+    """Tyre (cylinder along x) with an inset alloy rim face on the outer side."""
+    ang = np.linspace(0, TAU, n, endpoint=False)
+    for (xa, xb, rr, mi) in ((x - w / 2, x + w / 2, r, 2), ):
+        ring_a = [(xa, y + rr * math.cos(a), r + rr * math.sin(a)) for a in ang]
+        ring_b = [(xb, y + rr * math.cos(a), r + rr * math.sin(a)) for a in ang]
+        faces = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        faces += [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
+        mb._add(ring_a + ring_b, faces, mi)
+    so = 1 if x > 0 else -1
+    xr = x + so * (w / 2 + 0.005)
+    rim = [(xr, y + 0.62 * r * math.cos(a), r + 0.62 * r * math.sin(a)) for a in ang]
+    mb._add(rim, [tuple(range(n)) if so > 0 else tuple(range(n - 1, -1, -1))], 3)
+
+
+CAR_TYPES = {
+    # body profile (y, z, half width), cabin profile, wheel radius, axle y, length
+    'sedan': ([(-2.40, 0.30, 0.88), (2.40, 0.30, 0.88), (2.44, 0.62, 0.86), (2.20, 0.82, 0.90), (1.00, 0.92, 0.92),
+               (-1.60, 0.95, 0.92), (-2.32, 0.90, 0.88), (-2.44, 0.62, 0.86)],
+              [(-1.55, 0.93, 0.86), (1.00, 0.91, 0.86), (0.05, 1.43, 0.70), (-1.00, 1.44, 0.70)], 0.33, 1.42),
+    'suv': ([(-2.45, 0.42, 0.95), (2.45, 0.42, 0.95), (2.50, 0.78, 0.94), (2.30, 1.02, 0.96), (1.30, 1.10, 0.97),
+             (-2.40, 1.12, 0.97), (-2.50, 0.78, 0.95)],
+            [(-2.38, 1.10, 0.92), (1.30, 1.08, 0.92), (0.55, 1.82, 0.82), (-2.28, 1.85, 0.83)], 0.39, 1.48),
+    'pickup': ([(-2.65, 0.45, 0.94), (2.65, 0.45, 0.94), (2.70, 0.80, 0.93), (2.48, 1.04, 0.95), (1.40, 1.10, 0.95),
+                (-2.62, 1.10, 0.95), (-2.70, 0.80, 0.94)],
+               [(-0.62, 1.08, 0.90), (1.40, 1.08, 0.90), (0.78, 1.82, 0.80), (-0.56, 1.84, 0.82)], 0.39, 1.62),
+    'hatch': ([(-2.08, 0.30, 0.86), (2.08, 0.30, 0.86), (2.12, 0.62, 0.84), (1.95, 0.82, 0.87), (0.90, 0.92, 0.88),
+               (-2.02, 0.96, 0.88), (-2.12, 0.62, 0.86)],
+              [(-2.02, 0.94, 0.84), (0.90, 0.91, 0.84), (-0.10, 1.46, 0.70), (-1.85, 1.47, 0.72)], 0.31, 1.30),
+    'van': ([(-2.70, 0.40, 0.98), (2.70, 0.40, 0.98), (2.74, 0.82, 0.97), (2.50, 1.10, 0.98), (1.90, 1.15, 0.99),
+             (-2.70, 1.15, 0.99)],
+            [(-2.70, 1.13, 0.97), (1.90, 1.13, 0.97), (1.30, 2.26, 0.93), (-2.66, 2.30, 0.95)], 0.36, 1.75),
+}
+
+
+def car_mesh(M, kind):
+    """A parked car at real scale, length along +y (nose at +y): shaped body, glass cabin with tumblehome,
+    roof panel, four tyres with alloy faces, bumpers, lamps, mirrors. mi: 0 paint (object colour), 1 glass,
+    2 tyre, 3 rim, 4 black trim, 5 head lamp lens, 6 tail lamp lens."""
+    body, cab, r, ax = CAR_TYPES[kind]
+    mb = MB()
+    nb = len(body)
+    _prism(mb, body, [4] + [0] * (nb - 1), 0)
+    _prism(mb, cab, [0, 1, 0, 1], 1)
+    # roof skin over the glass house so the pillars / roof read as paint from above
+    (ry0, rz0, rw0), (ry1, rz1, rw1) = cab[3], cab[2]
+    mb.box((0, (ry0 + ry1) / 2, max(rz0, rz1) + 0.015), (2 * min(rw0, rw1) + 0.04, abs(ry1 - ry0) + 0.12, 0.04), mi=0)
+    yF = max(p[0] for p in body); yR = min(p[0] for p in body); hw = max(p[2] for p in body)
+    zb = min(p[1] for p in body)
+    # bumpers / sills (black plastic), lamps, mirrors
+    mb.box((0, yF + 0.04, zb + 0.14), (2 * hw - 0.1, 0.12, 0.22), mi=4)
+    mb.box((0, yR - 0.04, zb + 0.14), (2 * hw - 0.1, 0.12, 0.22), mi=4)
+    for s in (-1, 1):
+        mb.box((s * (hw + 0.01), 0.0, zb + 0.06), (0.04, (yF - yR) - 2.2 * r - 0.4, 0.12), mi=4)
+        zl = [p[1] for p in body if p[0] >= yF - 0.06]
+        mb.box((s * (hw - 0.22), yF + 0.005, max(zl) - 0.1), (0.42, 0.04, 0.12), mi=5)
+        zr = [p[1] for p in body if p[0] <= yR + 0.06]
+        mb.box((s * (hw - 0.18), yR - 0.005, max(zr) - 0.12), (0.34, 0.04, 0.14), mi=6)
+        my = cab[1][0] - 0.15
+        mb.box((s * (hw + 0.1), my, cab[1][1] + 0.12), (0.18, 0.1, 0.12), mi=0)
+    for s in (-1, 1):
+        for yy in (ax, -ax if kind != 'van' else -ax - 0.1):
+            _wheel(mb, s * (hw - 0.115), yy, r, 0.25)
+    if kind == 'pickup':
+        # open load bed: dark liner floor, side walls and tailgate in body colour
+        mb.box((0, -1.62, 1.115), (1.62, 1.9, 0.03), mi=4)
+        for s in (-1, 1):
+            mb.box((s * 0.88, -1.62, 1.26), (0.12, 2.0, 0.32), mi=0)
+        mb.box((0, -2.58, 1.26), (1.88, 0.1, 0.32), mi=0)
+        mb.box((0, -0.66, 1.26), (1.88, 0.1, 0.32), mi=0)
+    if kind == 'suv':
+        for s in (-1, 1):
+            mb.box((s * 0.66, -0.9, 1.89), (0.05, 2.4, 0.05), mi=4)          # roof rails
+    ob = mb.build('car_' + kind, [M['car_paint'], M['car_glass'], M['tyre'], M['rim'], M['trim'], M['lens_head'],
+                                  M['lens_tail']])
+    add_bevel(ob, 0.03, 1)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    bpy.data.objects.remove(ob)
+    return me
+
+
+CAR_PAINTS = [   # (sRGB, weight): a Gulf car park is mostly white / silver / black SUVs, with a few muted colours
+    ((232, 232, 228), 26), ((218, 214, 202), 8), ((170, 172, 176), 14), ((104, 106, 110), 10), ((22, 23, 25), 14),
+    ((190, 172, 138), 8), ((40, 54, 82), 5), ((96, 34, 34), 3), ((96, 96, 74), 3), ((122, 98, 72), 5),
+    ((150, 152, 150), 4)]
+
+
 def build_vehicles(M):
     rng = np.random.default_rng(7)
-    paints = [M['paint_white'], M['paint_white'], M['paint_silver'], M['paint_dark'], M['paint_sand']]
-    spots = []
-    for r in range(3):
-        for j in range(11):
-            if rng.random() < 0.32:
-                continue
-            spots.append((-556 + j * 6.6, -214 + r * 14, math.pi / 2))
-    spots += [(-153.5, -180, 0.0), (-145.4, -60, math.pi), (HALL_X[2] - 9.5, 70, 0.0), (-470, -205, 0.0),
-              (HALL_X[4] + 6, HALL_Y0 - 16, 0.4), (-210, HALL_Y1 + 30, math.pi / 2)]
-    for k, (x, y, rz) in enumerate(spots):
-        mb = MB()
-        L = 5.2 if k % 4 else 6.0
-        pickup = rng.random() < 0.5
-        mb.box((0, 0, 0.85), (1.95, L, 0.9), mi=0)
-        cl = 2.6 if pickup else 3.4
-        cy = 0.5 if pickup else -0.2
-        mb.box((0, cy, 1.62), (1.8, cl, 0.66), mi=1)
-        mb.box((0, cy, 1.97), (1.7, cl - 0.4, 0.06), mi=0)
-        for sx in (-0.86, 0.86):
-            for sy in (-L * 0.32, L * 0.32):
-                mb.beam((sx - 0.12, sy, 0.38), (sx + 0.12, sy, 0.38), 0.72, mi=2)
-        ob = mb.build(f'car{k}', [paints[k % len(paints)], M['car_glass'], M['tyre']])
-        add_bevel(ob, 0.07, 2)
-        ob.location = (x, y, 0.08); ob.rotation_euler = (0, 0, rz)
+    kinds = ['suv', 'suv', 'sedan', 'pickup', 'hatch', 'suv', 'sedan', 'van']
+    protos = {k: car_mesh(M, k) for k in set(kinds)}
+    w = np.array([c[1] for c in CAR_PAINTS], float); w /= w.sum()
+    rc = np.random.default_rng(1207)
+
+    def place(k, x, y, rz, kind=None):
+        kind = kind or kinds[int(rc.integers(0, len(kinds)))]
+        ob = instance(protos[kind], f'car{k}', (x, y, 0.08), rz)
+        col = CAR_PAINTS[int(rc.choice(len(CAR_PAINTS), p=w))][0]
+        ob.color = lin(*col)
+        return ob
+
+    # car park (-565..-475, -225..-175): five rows of 90-degree bays (2.7 m x 5.5 m), 7 m aisles, painted lines
+    lines = MB()
+    rows = [(-215.75, 0.0), (-210.25, math.pi), (-196.75, 0.0), (-191.25, math.pi), (-179.0, 0.0)]
+    xs = np.arange(-561.0, -478.0, 2.7)
+    k = 0
+    for ri, (yr, rz) in enumerate(rows):
+        for j, x in enumerate(xs):
+            lines.box((x - 1.35, yr, 0.185), (0.12, 5.0, 0.02))
+            occ = 0.78 if ri < 2 else 0.6            # rows nearest the building fill first
+            if rc.random() < occ:
+                jitter = (rc.random() - 0.5) * 0.3
+                place(k, x + jitter, yr + (rc.random() - 0.5) * 0.4, rz + (rc.random() - 0.5) * 0.05)
+                k += 1
+        lines.box((xs[-1] + 1.35, yr, 0.185), (0.12, 5.0, 0.02))
+    lines.build('parking_lines', [M['line_paint']])
+    # vehicles on the campus roads
+    spots = [(-153.5, -180, 0.0), (-145.4, -60, math.pi), (HALL_X[2] - 9.5, 70, 0.0), (-470, -205, 0.0),
+             (HALL_X[4] + 6, HALL_Y0 - 16, 0.4), (-210, HALL_Y1 + 30, math.pi / 2)]
+    for (x, y, rz), kind in zip(spots, ['pickup', 'suv', 'van', 'suv', 'pickup', 'sedan']):
+        place(k, x, y, rz, kind); k += 1
+    return k
 
 
 # ---------------------------------------------------------------- transmission
@@ -1353,6 +1588,15 @@ def materials():
     M['paint_dark'] = mat_paint('paint_dark', lin(40, 42, 46))
     M['paint_sand'] = mat_paint('paint_sand', lin(190, 172, 140))
     M['car_glass'] = mat_glass_dark()
+    M['car_paint'] = mat_car_paint()
+    M['rim'] = mat_steel('rim', (0.62, 0.63, 0.64, 1), 0.3)
+    M['trim'] = mat_simple('trim', lin(28, 29, 30), 0.6, noise_amt=0.03)
+    M['lens_head'] = mat_simple('lens_head', lin(200, 204, 206), 0.15, noise_amt=0.02)
+    M['lens_tail'] = mat_simple('lens_tail', lin(92, 26, 24), 0.2, noise_amt=0.02)
+    M['line_paint'] = mat_simple('line_paint', lin(196, 194, 184), 0.75, noise_amt=0.3, nscale=0.5)
+    M['plinth'] = mat_simple('plinth', lin(168, 152, 128), 0.85, noise_amt=0.2, nscale=0.5, bump=0.2)
+    M['louvre'] = mat_louvre()
+    M['shutter'] = mat_shutter()
     M['tyre'] = mat_simple('tyre', lin(24, 24, 24), 0.85, noise_amt=0.02)
     M['shrub'] = mat_simple('shrub', lin(92, 84, 60), 0.9, noise_amt=0.25, nscale=2.0, darker=lin(70, 58, 44))
     return M
