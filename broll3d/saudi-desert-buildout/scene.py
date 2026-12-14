@@ -2211,8 +2211,11 @@ def build_trucks(M):
 
     nplume = 0
     for k in range(N):
-        col = CAB_PAL[(k * 7) % len(CAB_PAL)]
-        body = ((k * 3 + k // 5) % 5 + 0.5) / 5.0          # tipper-body palette slot (object colour alpha)
+        # One fleet livery for every tipper on the loop. The loop is a conveyor: truck k at frame 301 stands
+        # exactly where truck k+1 stood at frame 1, so any per-k paint pops at the seam (orange cab -> white
+        # cab, caught on the 2026-12-14 master). White cab, yellow body, like a contractor's own fleet.
+        col = CAB_PAL[0]
+        body = (1 + 0.5) / 5.0                               # tipper-body palette slot 1 (yellow)
         tr = place(tm, f'truck_{k:02d}', (0.0, 0.0, 0.0), color=col[:3] + (body,))
 
         def fn(f, k=k):
