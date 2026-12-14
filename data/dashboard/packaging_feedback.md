@@ -5,7 +5,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (248)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (247)
 - Microsoft Sets Copilot Deadline (111)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
@@ -29,7 +29,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (3 with retention data)
 
-- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 94 views, 27% viewed on average, +0 subscribers
+- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 95 views, 27% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 63 views, 22% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 8% viewed on average, +1 subscribers
 
