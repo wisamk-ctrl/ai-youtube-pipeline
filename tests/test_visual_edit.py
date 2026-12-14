@@ -119,6 +119,20 @@ def test_a_card_in_mid_sentence_is_not_snapped_onto_the_next_sentence(tmp_path):
     assert visuals.mid_sentence(script) == [False, True, False]
 
 
+def test_a_mid_sentence_card_is_found_by_its_words_when_the_clock_drifts(tmp_path):
+    # The W51 re-render (2026-12-14) still lost the 6 trillion card: the word clock ran a few words late, so the card's
+    # estimate fell on the next sentence's start, which the following shot had snapped back to. The card is now found
+    # where its own words are heard, and no shot may snap back onto the one before it.
+    script = ("[Visual: number 5 | هدف]\nواحد اتنين تلاتة أربعة خمسة ستة سبعة\n[Pause]\n[Visual: number 6 | أصول]\n"
+              "تمانية تسعة.\n[Visual: stock towers at dusk]\nعشرة حداش اتناعش.")
+    # the transcript heard three extra words early on (a name said twice, glosses): every estimate runs late
+    srt = _srt(tmp_path, [(0.0, 3.0, "واحد اتنين زيادة زيادة زيادة"), (3.0, 7.0, "تلاتة أربعة خمسة ستة سبعة"),
+                          (7.0, 8.6, "تمانية تسعة"), (8.6, 13.0, "عشرة حداش اتناعش")])
+    shots = visuals.plan(script, 13.0, srt, min_shot=1.5)
+    six = [s for s in shots if s.payload.startswith("6")]
+    assert len(six) == 1 and six[0].start == pytest.approx(7.0), [(s.payload, round(s.start, 2)) for s in shots]
+
+
 def test_a_long_card_or_photo_is_never_cut_into_parts():
     # W51 draft: a 10 s number card was cut into two 5 s parts (max_visual 9), and the second part played the
     # count-up again (3 → 2 → 3). A card or a photo has no second picture to show; it holds as one shot.
@@ -617,3 +631,12 @@ def test_a_re_render_keeps_the_last_renders_stock_clips(tmp_path):
     assert va.next_pin("city at night", pins, last, used) == ("pixabay_9", "pinned")  # an approved pin wins
     assert va.next_pin("something new", pins, last, used) == (None, "")
     assert va.last_picks(tmp_path / "none") == {}
+
+
+def test_a_clip_named_by_key_is_kept_for_the_shot_that_names_it():
+    # W51 re-render (2026-12-14): an earlier failed search's fallback took «blue-hour Gulf office, ...», a library clip a
+    # later shot asked for by its key, and that shot then fell back to the network animation itself.
+    lib = [("blue-hour Gulf office, blue task tiles leave screen, gold arrives", "u1"), ("data center corridor", "u2")]
+    named = visual_assets.named_clips(["Riyadh and Gulf office towers at dusk",
+                                       "blue-hour Gulf office, blue task tiles leave screen, gold arrives"], lib)
+    assert named == {lib[0]}

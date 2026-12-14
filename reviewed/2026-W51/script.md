@@ -125,7 +125,7 @@
 
 كل ما زادت قدرات الذكاء الاصطناعي، بتقلّ قدرتنا نقيّم أمانه بثقة.
 
-[Visual: stock Riyadh and Gulf office towers at dusk]
+[Visual: title شو يعني للشركات هون؟]
 طيب، شو يعني هاد للشركات هون؟
 
 [Pause]
@@ -326,7 +326,7 @@
 [Visual: title طرح سبيس إكس بحزيران]
 وصندوق الاستثمارات العامة السعودي والهيئة العامة للاستثمار الكويتية طلبوا أسهم بمليارات.
 
-[Visual: stock rocket launch at dawn]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 هاد كان بطرح سبيس إكس{SpaceX} بحزيران، بحسب بلومبرغ{Bloomberg}.
 
 [Visual: photo Diego Capelli | ديغو كابيلي، مستشار سابق لرئاسة السعودية لمجموعة العشرين]
@@ -365,7 +365,7 @@
 [Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 بتجيب توطين بيانات، أو شروط أسعار أحسن؟
 
-[Visual: stock team of engineers and salespeople in a modern office]
+[Visual: title فِرَق ووظايف بالمنطقة]
 والسؤال المهم كمان: بتجيب استثمار حقيقي على المنطقة؟ فِرَق مبيعات وفِرَق هندسة هون، ووظايف للكفاءات الخليجية واللي عايشين بالمنطقة؟
 
 [Pause 2s]
@@ -404,7 +404,7 @@
 
 وسي إن بي سي بتقول إنه الشركة بتتحضّر لطرح بالبورصة متوقّع السنة الجاية.
 
-[Visual: stock team meeting in a modern office]
+[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 للفِرَق بالمنطقة اللي شغّالة على باقة الشركات، استخدام أكتر بنفس السعر بيغيّر حسبة نشتري ولا نبني.
 
 والسؤال قبل التجديد: جرّبتوه على شغلة حقيقية عندكم، وبالعربي كمان؟
@@ -419,7 +419,7 @@
 [Visual: source 28bf642b36]
 بحسب وكالة وام، غرفة دبي للاقتصاد الرقمي عملت شراكة مع إليفن لابز{ElevenLabs}.
 
-[Visual: stock microphone in a recording studio]
+[Visual: title أصوات بالذكاء الاصطناعي]
 إليفن لابز شركة بتعمل أصوات بالذكاء الاصطناعي، والهدف تسريع استخدام الوكلاء الأذكياء.
 
 [Visual: stock developers coding at desks in an open-plan office]
@@ -437,7 +437,7 @@
 
 دبي بتستثمر بمهارات الوكلاء، مش بس بشرائها.
 
-[Visual: stock trainees learning to code at laptops in a training room]
+[Visual: title خط مواهب للوكلاء]
 يعني في خط مواهب محلي بينبني للوكلاء الصوتيين ووكلاء البرمجة.
 
 [Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
