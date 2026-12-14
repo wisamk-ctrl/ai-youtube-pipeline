@@ -34,5 +34,6 @@
     "surface colours: compacted grey-beige marl, brown gravel plain, orange sand drifts, rust rebar, yellow formwork"
   ],
   "made": "2026-12-13",
-  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL"
+  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL",
+  "sec_per_frame_1080_v5_note": "v5 vehicles/plant pass (2026-12-14), frame 150 at 1920x1080 and 32 spp on GitHub: 127 s on Xeon Platinum 8573C (run 49219784493; frames 1/300 took 118/120 s) and 153 s on EPYC 7763 (run 49218720017). Before the pass, the same frame at 32 spp took 79 s on Xeon 6973P-C (run 49215036516); after it, 95 s on the same class (run 49216588401, an early v5). Those runner numbers swing with the machine. A local A/B at 960x540 and 16 spp on one machine gave the same time (20.5/22.3 s before, 21.9/22.2 s after)."
 }

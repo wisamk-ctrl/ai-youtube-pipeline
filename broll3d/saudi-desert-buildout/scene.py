@@ -242,7 +242,7 @@ def mesh_object(name, verts, faces, mats=(), mat_idx=None, smooth=False, attrs=N
         me.materials.append(m)
     if mat_idx is not None and len(mat_idx):
         me.polygons.foreach_set('material_index', np.asarray(mat_idx, dtype=np.int32))
-    me.polygons.foreach_set('use_smooth', np.full(len(me.polygons), smooth, dtype=bool))
+    me.polygons.foreach_set('use_smooth', np.broadcast_to(np.asarray(smooth, dtype=bool), (len(me.polygons),)).copy())
     if attrs:
         for an, vals in attrs.items():
             a = me.attributes.new(an, 'FLOAT', 'POINT')
@@ -256,14 +256,69 @@ class MB:
     BOXF = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
 
     def __init__(self):
-        self.v = []; self.f = []; self.mi = []; self.n = 0
+        self.v = []; self.f = []; self.mi = []; self.sm = []; self.n = 0
 
-    def _add(self, verts, faces, mi):
+    def _add(self, verts, faces, mi, sm=False):
         verts = np.asarray(verts, float)
         self.v.append(verts)
-        for f in faces:
-            self.f.append([i + self.n for i in f]); self.mi.append(mi)
+        self.sm += [False] * (len(self.f) - len(self.sm))
+        for j, f in enumerate(faces):
+            self.f.append([i + self.n for i in f])
+            self.mi.append(mi[j] if isinstance(mi, (list, tuple)) else mi)
+            self.sm.append(sm[j] if isinstance(sm, (list, tuple)) else sm)
         self.n += len(verts)
+
+    def quad(self, pts, mi=0):
+        self._add(pts, [(0, 1, 2, 3)], mi)
+
+    def prism(self, prof, y0, y1, mi=0):
+        """Side profile [(x, z), ...] (a simple polygon, may be concave) extruded across Y from y0 to y1."""
+        P = np.asarray(prof, float); n = len(P)
+        a = np.stack([P[:, 0], np.full(n, y0), P[:, 1]], 1)
+        b = np.stack([P[:, 0], np.full(n, y1), P[:, 1]], 1)
+        faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+        faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        self._add(np.vstack([a, b]), faces, mi)
+
+    def lathe(self, c, prof, n=16, mi=0, axis='y', cap0=False, cap1=False, sm=True, phase=0.0):
+        """Surface of revolution: prof [(radius, offset along axis), ...] around an axis through c.
+        mi may be a list with one entry per profile segment."""
+        ang = np.linspace(0, TAU, n, endpoint=False) + phase
+        ca, sa = np.cos(ang), np.sin(ang)
+        rings = []
+        for r, a in prof:
+            if axis == 'y':
+                rings.append(np.stack([c[0] + r * ca, np.full(n, c[1] + a), c[2] + r * sa], 1))
+            elif axis == 'x':
+                rings.append(np.stack([np.full(n, c[0] + a), c[1] + r * ca, c[2] + r * sa], 1))
+            else:
+                rings.append(np.stack([c[0] + r * ca, c[1] + r * sa, np.full(n, c[2] + a)], 1))
+        m = len(prof)
+        mis = list(mi) if isinstance(mi, (list, tuple)) else [mi] * (m - 1)
+        F, MI, SM = [], [], []
+        for i in range(m - 1):
+            for j in range(n):
+                F.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
+                MI.append(mis[i]); SM.append(sm)
+        if cap0:
+            F.append(tuple(range(n - 1, -1, -1))); MI.append(mis[0]); SM.append(False)
+        if cap1:
+            F.append(tuple(range((m - 1) * n, m * n))); MI.append(mis[-1]); SM.append(False)
+        self._add(np.vstack(rings), F, MI, SM)
+
+    def merge(self, o, off=(0.0, 0.0, 0.0), rz=0.0):
+        """Append another MB, rotated about Z by rz and moved by off."""
+        if not o.v:
+            return
+        V = np.vstack(o.v)
+        cz, sz = math.cos(rz), math.sin(rz)
+        V = V @ np.array([[cz, sz, 0], [-sz, cz, 0], [0, 0, 1]]) + np.asarray(off, float)
+        sm = o.sm + [False] * (len(o.f) - len(o.sm))
+        self.sm += [False] * (len(self.f) - len(self.sm))
+        self.v.append(V)
+        for f, m_, s_ in zip(o.f, o.mi, sm):
+            self.f.append([i + self.n for i in f]); self.mi.append(m_); self.sm.append(s_)
+        self.n += len(V)
 
     def box(self, c, s, rz=0.0, mi=0):
         hx, hy, hz = s[0] / 2, s[1] / 2, s[2] / 2
@@ -353,6 +408,9 @@ class MB:
     def build(self, name, mats, smooth=False, do_link=True):
         if not self.v:
             return None
+        sm = self.sm + [False] * (len(self.f) - len(self.sm))
+        if any(sm) and not smooth:
+            smooth = np.array(sm, dtype=bool)
         return mesh_object(name, np.vstack(self.v), self.f, mats, self.mi, smooth, do_link=do_link)
 
 
@@ -379,6 +437,44 @@ def bake(ob, fn):
         for path, v in vals.items():
             setattr(ob, path, v)
             ob.keyframe_insert(path, frame=f)
+
+
+def bake_mesh(mb, name, mats, bevel=0.0, angle=35.0, seg=1):
+    """Build an MB into a reusable mesh datablock (for linked duplicates): consistent normals, and an optional
+    angle-limited bevel applied into the data so the instances stay plain shared meshes (Cycles instancing)."""
+    import bmesh
+    ob = mb.build(name + '_tmp', mats, do_link=True)
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data); bm.free()
+    if bevel:
+        m = add_bevel(ob, bevel, seg, angle)
+        m.harden_normals = False
+        dg = bpy.context.evaluated_depsgraph_get()
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+        old = ob.data
+        bpy.data.objects.remove(ob)
+        bpy.data.meshes.remove(old)
+    else:
+        me = ob.data
+        bpy.data.objects.remove(ob)
+    me.name = name
+    for i, mt in enumerate(mats):          # new_from_object keeps the slots; make sure they are the right ones
+        if i < len(me.materials):
+            me.materials[i] = mt
+        else:
+            me.materials.append(mt)
+    return me
+
+
+def place(me, name, loc, rz=0.0, color=(0.8, 0.8, 0.8, 1.0), parent=None):
+    """Linked duplicate of a vehicle/plant mesh; its paint comes from the object colour (Object Info)."""
+    ob = bpy.data.objects.new(name, me)
+    ob.location = loc; ob.rotation_euler = (0, 0, rz)
+    ob.color = color
+    if parent is not None:
+        ob.parent = parent
+    return link(ob)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -678,16 +774,82 @@ def mat_concrete(name='concrete', fresh=True):
     return t.done(t.bsdf(c, 0.82, 0.0, 0.4, Normal=t.bump(n2, 0.08, 0.05)))
 
 
-def mat_paint(name, col, dust=0.45, rough=0.35, coat=0.3):
+def mat_paint(name, col, dust=0.45, rough=0.35, coat=0.3, corr=0.0):
     t = NT(name)
     p = t.pos()
     nz = t.noise(p, 2.0, 3, 0.5)
     c = t.mix(t.math('MULTIPLY', nz, 0.2), col, tuple(x * 0.85 for x in col[:3]) + (1,))
     if dust:
         c = dust_over(t, c, dust)
-    b = t.bsdf(c, rough, 0.0, 0.5)
+    kw = {}
+    if corr:
+        px, py, _ = t.xyz(p)
+        k = TAU / corr
+        h = t.math('ADD', t.math('SINE', t.math('MULTIPLY', px, k)), t.math('SINE', t.math('MULTIPLY', py, k)))
+        kw['Normal'] = t.bump(h, 0.4, 0.02)
+    b = t.bsdf(c, rough, 0.0, 0.5, **kw)
     b.inputs['Coat Weight'].default_value = coat
     b.inputs['Coat Roughness'].default_value = 0.2
+    return t.done(b)
+
+
+def mat_vpaint(name, ramp=None, low=(1.1, 0.15), dust=0.5, rough=0.32, coat=0.35, wear=0.0, corr=0.0,
+               dirt=lin(146, 120, 94)):
+    """Vehicle / plant paint whose colour comes from the object (Object Info Color, or a palette picked by the
+    object colour's alpha), so one shared mesh can carry many liveries. Road grime builds up low on the body
+    (object-space height, streaky), dust settles on the up-facing panels, and optional wear shows bare/rusty steel.
+    corr > 0 adds corrugated-sheet bump (period corr metres, object space)."""
+    t = NT(name)
+    oi = t.n('ShaderNodeObjectInfo')
+    if ramp:
+        cr = t.n('ShaderNodeValToRGB')
+        cr.color_ramp.interpolation = 'CONSTANT'
+        els = cr.color_ramp.elements
+        els[0].position = 0.0
+        els[1].position = 1.0 / len(ramp)
+        for i in range(2, len(ramp)):
+            els.new(i / len(ramp))
+        for e, c in zip(sorted(els, key=lambda e: e.position), ramp):
+            e.color = c
+        t.l(oi.outputs['Alpha'], cr.inputs['Fac'])
+        base = cr.outputs['Color']
+    else:
+        base = oi.outputs['Color']
+    p = t.pos()
+    nz = t.noise(p, 2.0, 3, 0.5)
+    c = t.mix(t.math('MULTIPLY', nz, 0.22), base, (0.8, 0.8, 0.8, 1), 'MULTIPLY')
+    tc = t.n('ShaderNodeTexCoord')
+    ox, oy, oz = t.xyz(tc.outputs['Object'])
+    gn = t.noise(t.mapping(tc.outputs['Object'], (1.0, 1.0, 0.3)), 1.4, 4, 0.6)
+    low_ = t.math('MULTIPLY', t.smooth(low[0], low[1], oz), t.math('ADD', 0.3, gn))
+    low_ = t.math('MULTIPLY', low_, t.math('ADD', 0.55, t.math('MULTIPLY', oi.outputs['Random'], 0.7)), True)
+    c = t.mix(low_, c, dirt)
+    if wear:
+        sc = t.math('MULTIPLY', t.smooth(0.6, 0.68, t.noise(p, 2.5, 5, 0.7)), wear)
+        c = t.mix(sc, c, lin(92, 72, 56))
+    c = dust_over(t, c, dust)
+    r = t.math('ADD', rough, t.math('MULTIPLY', low_, 0.45))
+    kw = {}
+    if corr:
+        k = TAU / corr
+        h = t.math('ADD', t.math('SINE', t.math('MULTIPLY', ox, k)), t.math('SINE', t.math('MULTIPLY', oy, k)))
+        kw['Normal'] = t.bump(h, 0.35, 0.02)
+    b = t.bsdf(c, r, 0.0, 0.5, **kw)
+    b.inputs['Coat Weight'].default_value = coat
+    b.inputs['Coat Roughness'].default_value = 0.25
+    return t.done(b)
+
+
+def mat_wrap(name):
+    """Pallet shrink-wrap: glossy film over the load, tinted by the object colour, wrinkled."""
+    t = NT(name)
+    oi = t.n('ShaderNodeObjectInfo')
+    p = t.pos()
+    w = t.noise(t.mapping(p, (1.0, 1.0, 3.0)), 4.0, 4, 0.65)
+    c = t.mix(t.math('MULTIPLY', w, 0.35), oi.outputs['Color'], (0.7, 0.7, 0.7, 1), 'MULTIPLY')
+    c = dust_over(t, c, 0.35)
+    b = t.bsdf(c, 0.22, 0.0, 0.6, Normal=t.bump(w, 0.35, 0.03))
+    b.inputs['Coat Weight'].default_value = 0.6
     return t.done(b)
 
 
@@ -831,10 +993,10 @@ def materials():
     M['beacon'] = mat_emit('beacon', AMBER, 8.0)
     M['lamp'] = mat_emit('lamp', WARMW, 14.0, base=(0.6, 0.6, 0.6, 1))
     M['screen'] = mat_emit('screen', CYAN, 2.5)
-    M['ct_rust'] = mat_paint('ct_rust', lin(120, 66, 46), dust=0.5, rough=0.6)
-    M['ct_blue'] = mat_paint('ct_blue', lin(58, 76, 98), dust=0.5, rough=0.6)
-    M['ct_white'] = mat_paint('ct_white', lin(210, 208, 200), dust=0.5, rough=0.6)
-    M['ct_sand'] = mat_paint('ct_sand', lin(176, 150, 112), dust=0.5, rough=0.6)
+    M['ct_rust'] = mat_paint('ct_rust', lin(120, 66, 46), dust=0.5, rough=0.6, corr=0.28)
+    M['ct_blue'] = mat_paint('ct_blue', lin(58, 76, 98), dust=0.5, rough=0.6, corr=0.28)
+    M['ct_white'] = mat_paint('ct_white', lin(146, 150, 156), dust=0.5, rough=0.6, corr=0.28)
+    M['ct_sand'] = mat_paint('ct_sand', lin(176, 150, 112), dust=0.5, rough=0.6, corr=0.28)
     M['barrier_o'] = mat_paint('barrier_orange', lin(214, 96, 30), dust=0.5, rough=0.5)
     M['barrier_w'] = mat_paint('barrier_white', lin(220, 218, 210), dust=0.5, rough=0.5)
     M['shrub'] = mat_simple('shrub', lin(86, 78, 54), 0.9, noise_amt=0.2, nscale=1.0)
@@ -845,6 +1007,23 @@ def materials():
     M['cover_k'] = mat_simple('coverall_khaki', lin(140, 120, 90), 0.85, noise_amt=0.1, nscale=4.0)
     M['skin'] = mat_simple('skin', lin(96, 64, 46), 0.6, noise_amt=0.02)
     M['hat'] = mat_paint('hardhat', lin(236, 236, 230), dust=0.1, rough=0.3)
+    # vehicles and plant (v5): liveries come from the object colour, so every model is one shared mesh
+    M['vpaint'] = mat_vpaint('veh_paint')
+    M['tbody'] = mat_vpaint('tipper_body', ramp=[lin(126, 118, 106), lin(204, 158, 54), lin(206, 202, 192),
+                                                 lin(188, 104, 46), lin(178, 152, 114)],
+                            low=(1.9, 1.3), dust=0.65, rough=0.5, coat=0.05, wear=1.0)
+    M['ppaint'] = mat_vpaint('plant_paint', low=(0.9, 0.1), dust=0.55, rough=0.45, coat=0.15, wear=0.4)
+    M['drum'] = mat_vpaint('drum_paint', low=(-0.7, -1.25), dust=0.5, rough=0.35, coat=0.4, wear=0.3)
+    M['corr'] = mat_vpaint('cabin_corrugated', low=(0.7, 0.05), dust=0.5, rough=0.5, coat=0.1, corr=0.2)
+    M['chassis'] = mat_simple('chassis', lin(36, 36, 38), 0.55, noise_amt=0.1, nscale=1.5, dust=0.6)
+    M['trim'] = mat_simple('trim_black', lin(24, 24, 26), 0.45, noise_amt=0.05, dust=0.35)
+    M['rim'] = mat_paint('wheel_rim', lin(158, 156, 150), dust=0.5, rough=0.4, coat=0.1)
+    M['lens'] = mat_paint('lamp_lens', lin(214, 216, 214), dust=0.1, rough=0.08, coat=0.5)
+    M['lens_amb'] = mat_paint('lamp_amber', lin(232, 150, 40), dust=0.1, rough=0.12, coat=0.5)
+    M['tail'] = mat_paint('tail_lens', lin(132, 34, 26), dust=0.15, rough=0.12, coat=0.5)
+    M['tyre_v'] = mat_simple('tyre_dusty', lin(30, 29, 28), 0.88, noise_amt=0.06, nscale=3.0, dust=0.45)
+    M['wrap'] = mat_wrap('shrink_wrap')
+    M['bags'] = mat_simple('cement_bags', lin(184, 174, 150), 0.9, noise_amt=0.2, nscale=3.0, bump=0.3, dust=0.4)
     M['dust'] = mat_dust_plume()
     M['dustbank'] = mat_dust_bank()
     return M
@@ -1341,15 +1520,34 @@ def build_mobile_crane(M):
     car.box((cx + 7.6, cy, 2.0), (1.8, 2.75, 2.0), mi=0)                # carrier cab
     car.box((cx + 8.52, cy, 2.3), (0.02, 2.4, 1.0), mi=4)
     car.box((cx + 7.6, cy, 3.06), (0.2, 0.2, 0.12), mi=5)
+    for s in (-1, 1):                                                   # carrier cab: side glass, mirrors, steps
+        car.quad([(cx + 6.9, cy + s * 1.39, 1.95), (cx + 8.4, cy + s * 1.39, 1.95), (cx + 8.4, cy + s * 1.39, 2.85),
+                  (cx + 6.9, cy + s * 1.39, 2.85)], 4)
+        car.beam((cx + 8.4, cy + s * 1.35, 2.7), (cx + 8.7, cy + s * 1.6, 2.7), 0.05, 8)
+        car.box((cx + 8.7, cy + s * 1.62, 2.4), (0.08, 0.18, 0.5), mi=8)
+        car.box((cx + 7.4, cy + s * 1.3, 0.85), (0.5, 0.2, 0.05), mi=8)
+        car.box((cx + 1.0, cy + s * 1.39, 1.55), (9.0, 0.03, 0.25), mi=2)   # side lockers / walkway edge
+    car.box((cx + 8.56, cy, 1.4), (0.08, 2.2, 0.5), mi=2)                  # grille / bumper
+    for s in (-1, 1):                                                   # deck: lockers, tanks, plates
+        for k, (xx, ln) in enumerate(((-4.6, 1.6), (-2.7, 1.4), (2.6, 1.8), (4.6, 1.2))):
+            car.box((cx + xx, cy + s * 1.05, 2.18), (ln, 0.6, 0.36), mi=1 if k % 2 else 0)
+            car.box((cx + xx, cy + s * 1.36, 1.6), (ln - 0.2, 0.02, 0.6), mi=2)
+        car.lathe((cx + 3.8, cy + s * 0.55, 2.3), [(0.28, -0.5), (0.28, 0.5)], 12, 2, axis='x', cap0=True, cap1=True)
+    for k in range(9):
+        car.box((cx - 6.0 + k * 1.4, cy, 2.06), (0.04, 2.6, 0.02), mi=2)    # tread-plate seams
+    for s in (-1, 1):
+        car.box((cx + 8.6, cy + s * 0.95, 1.5), (0.04, 0.35, 0.15), mi=9)
     for ax in (-5.4, -3.8, -1.2, 0.4, 5.2, 6.8):
         for s in (-1, 1):
-            car.cylx((cx + ax, cy + s * 1.1, 0.68), 0.68, 0.6, 14, mi=3)
+            wheel(car, (cx + ax, cy + s * 1.1, 0.68), 0.68, 0.55, s, False, n=18, holes=8)
     for ox in (-5.8, 4.6):
         for s in (-1, 1):
             car.beam((cx + ox, cy, 1.2), (cx + ox, cy + s * 3.9, 1.0), 0.4, 1, 0.45)
             car.beam((cx + ox, cy + s * 3.9, 1.0), (cx + ox, cy + s * 3.9, 0.15), 0.3, 1)
             car.box((cx + ox, cy + s * 3.9, 0.08), (0.9, 0.9, 0.16), mi=2)
-    car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon']])
+    co = car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'],
+                                 M['tyre_v'], M['rim'], M['trim'], M['lens']])
+    add_bevel(co, 0.03, 1, 40)
     # superstructure
     pv = (cx - 0.8, cy, 2.2)
     th = None
@@ -1364,9 +1562,20 @@ def build_mobile_crane(M):
     sup2 = MB()
     sup2.cyl((0, 0, 0), 1.3, 0.4, 16, mi=1)
     sup2.box((-1.0, 0, 1.0), (5.5, 2.6, 1.4), mi=0)
-    sup2.box((-3.9, 0, 1.3), (1.6, 2.7, 2.0), mi=1)
+    for k in range(4):                                                  # counterweight slabs with seams
+        sup2.box((-3.9, 0, 0.55 + k * 0.5), (1.6, 2.7, 0.46), mi=1)
+    sup2.box((-3.05, 0, 2.38), (0.2, 1.2, 0.16), mi=2)                  # lifting lug
+    for s in (-1, 1):                                                   # engine-deck louvres
+        for k in range(6):
+            sup2.box((-2.6 + k * 0.4, s * 1.31, 1.05), (0.25, 0.02, 0.7), mi=2)
+        sup2.beam((-2.9, s * 1.25, 1.75), (1.0, s * 1.25, 1.75), 0.04, 1)  # handrail
+    # operator cab: rounded-ish box, glass on front, side and roof
     sup2.box((1.6, -1.6, 1.3), (1.8, 0.9, 1.7), mi=0)
     sup2.box((2.51, -1.6, 1.5), (0.02, 0.8, 1.0), mi=4)
+    sup2.quad([(0.9, -2.052, 1.05), (2.4, -2.052, 1.05), (2.4, -2.052, 2.0), (0.9, -2.052, 2.0)], 4)
+    sup2.quad([(1.0, -1.98, 2.152), (2.4, -1.98, 2.152), (2.4, -1.22, 2.152), (1.0, -1.22, 2.152)], 4)
+    sup2.beam((2.0, -2.06, 1.05), (2.0, -2.06, 2.0), 0.03, 2)
+    sup2.beam((0.7, -2.06, 0.75), (0.7, -2.06, 1.9), 0.04, 2)           # grab rail
     bd = np.array([math.cos(th2), 0.0, math.sin(th2)])
     for a, b, w, h in secs:
         sup2.beam(p0 + bd * a, p0 + bd * b, w, 0, h, roll_up=(0, 1, 0))
@@ -1375,6 +1584,7 @@ def build_mobile_crane(M):
     sup2.box(tuple(tip + np.array([0.3, 0, 0.2])), (1.0, 0.7, 0.9), mi=1)
     sup2.box(tuple(tip + np.array([0.3, 0, 0.75])), (0.2, 0.2, 0.12), mi=5)
     so = sup2.build('mcrane_super', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon']])
+    add_bevel(so, 0.03, 1, 40)
     so.location = pv
 
     def slew(f):
@@ -1415,26 +1625,518 @@ def build_mobile_crane(M):
 # ----------------------------------------------------------------------------------------------------------------
 # vehicles, plant and site clutter
 # ----------------------------------------------------------------------------------------------------------------
-def truck_mesh(M):
-    """Rigid 3-axle tipper (~9.2 m), forward = +X."""
+# heavy-vehicle material slots
+PAINT, BODY, LOAD, CHAS, GLASS, BEAC, TYRE, RIM, TRIM, LENS, TAIL, ALU, AMBL = range(13)
+
+
+def hv_mats(M):
+    return [M['vpaint'], M['tbody'], M['load'], M['chassis'], M['glass'], M['beacon'], M['tyre_v'], M['rim'],
+            M['trim'], M['lens'], M['tail'], M['galv'], M['lens_amb']]
+
+
+def wheel(mb, c, r, w, side, dual=False, n=18, holes=6):
+    """Tyre (+ second tyre if dual) with a dished rim on the outer face. c = wheel centre; side = +1/-1 (outer
+    face towards +Y/-Y). Rim hand-holes and wheel nuts make the rotation readable."""
+    cx, cy, cz = c
+    tw = w
+    centres = [cy] if not dual else [cy - side * (tw / 2 + 0.01), cy + side * (tw / 2 + 0.01)]
+    for k, yc in enumerate(centres):
+        h = tw / 2
+        prof = [(0.66 * r, -h * 0.92), (0.9 * r, -h), (0.985 * r, -h * 0.8), (r, -h * 0.45), (r, h * 0.45),
+                (0.985 * r, h * 0.8), (0.9 * r, h), (0.66 * r, h * 0.92)]
+        if side < 0:
+            prof = [(rr, -a) for rr, a in prof]
+        mb.lathe((cx, yc, cz), prof, n, TYRE, axis='y')
+    yo = centres[-1] + side * (tw / 2 * 0.92)           # outer bead plane
+    # rim: recessed dish, hub boss, cap; inner face closed
+    rp = [(0.66 * r, 0.0), (0.64 * r, -side * 0.06), (0.36 * r, -side * 0.09), (0.3 * r, -side * 0.02),
+          (0.2 * r, side * 0.0)]
+    mb.lathe((cx, yo, cz), rp, n, RIM, axis='y', cap1=True)
+    yi = centres[0] - side * (tw / 2 * 0.92)
+    mb.lathe((cx, yi, cz), [(0.66 * r, 0.0), (0.4 * r, 0.0)], n, RIM, axis='y', cap1=True, sm=False)
+    for j in range(holes):
+        a = TAU * j / holes
+        mb.box((cx + 0.5 * r * math.cos(a), yo - side * 0.075, cz + 0.5 * r * math.sin(a)),
+               (0.13 * r, 0.02, 0.13 * r), mi=TRIM)
+    for j in range(8):
+        a = TAU * (j + 0.5) / 8
+        mb.box((cx + 0.26 * r * math.cos(a), yo - side * 0.0, cz + 0.26 * r * math.sin(a)),
+               (0.05 * r + 0.012, 0.04, 0.05 * r + 0.012), mi=TRIM)
+
+
+def axle_mesh(M, name, r, w, track, dual):
+    """Both wheels of one axle, centred on the axle (origin = hub height), so the object can spin about Y."""
     mb = MB()
-    mb.box((0.0, 0, 1.05), (8.6, 1.0, 0.35), mi=3)
-    mb.box((3.35, 0, 2.05), (2.0, 2.45, 2.3), mi=0)
-    mb.box((4.36, 0, 2.45), (0.02, 2.2, 0.9), mi=4)
-    mb.box((3.6, -1.235, 2.5), (1.2, 0.02, 0.7), mi=4)
-    mb.box((3.6, 1.235, 2.5), (1.2, 0.02, 0.7), mi=4)
-    mb.box((4.4, 0, 1.15), (0.2, 2.45, 0.5), mi=3)
-    mb.box((3.4, 0, 3.24), (1.6, 1.0, 0.08), mi=3)
-    mb.box((3.0, 0, 3.36), (0.22, 0.22, 0.16), mi=5)
-    mb.box((-1.2, 0, 2.25), (5.6, 2.5, 1.7), mi=1)
-    mb.box((1.55, 0, 2.5), (0.1, 2.5, 2.2), mi=1)
-    mb.blob((-1.2, 0, 3.05), 2.0, 10, mi=2, seed=5, squash=0.35)
-    for ax in (3.2, -1.3, -2.75):
+    for s in (-1, 1):
+        wheel(mb, (0.0, s * track, 0.0), r, w, s, dual)
+    return bake_mesh(mb, name, hv_mats(M), bevel=0.0)
+
+
+def hv_cab(mb, XF, W=2.5, z0=1.2, H=2.35, D=2.25):
+    """Forward-control (cab-over) heavy truck cab, front face at x = XF."""
+    XR = XF - D; zt = z0 + H; zw = z0 + 1.02
+    prof = [(XR, z0), (XF - 0.06, z0), (XF, z0 + 0.12), (XF, zw), (XF - 0.2, zt - 0.26), (XF - 0.4, zt),
+            (XR + 0.06, zt), (XR, zt - 0.08)]
+    mb.prism(prof, -W / 2, W / 2, PAINT)
+    # windscreen on the raked front plane, inset from the A-pillars
+    p0 = np.array([XF, 0.0, zw]); p1 = np.array([XF - 0.2, 0.0, zt - 0.26])
+    d = p1 - p0; nrm = np.array([d[2], 0.0, -d[0]]); nrm /= np.linalg.norm(nrm)
+    a = p0 + d * 0.05 + nrm * 0.014; b = p0 + d * 0.95 + nrm * 0.014
+    hw = W / 2 - 0.14
+    mb.quad([a + (0, -hw, 0), a + (0, hw, 0), b + (0, hw, 0), b + (0, -hw, 0)], GLASS)
+    # wiper park line
+    mb.beam(a + (0, -hw + 0.1, 0.03) + nrm * 0.01, a + (0, -0.1, 0.06) + nrm * 0.01, 0.03, TRIM)
+    for s in (-1, 1):
+        y = s * (W / 2 + 0.012)
+        mb.quad([(XF - 1.0, y, zw + 0.06), (XF - 0.05, y, zw + 0.06), (XF - 0.21, y, zt - 0.34),
+                 (XF - 1.0, y, zt - 0.34)], GLASS)
+        mb.box((XF - 1.06, s * (W / 2 + 0.006), z0 + 0.95), (0.03, 0.014, 1.75), mi=TRIM)      # door shut line
+        mb.box((XF - 0.55, s * (W / 2 + 0.03), z0 + 0.85), (0.2, 0.03, 0.05), mi=TRIM)        # door handle
+        mb.beam((XF - 0.3, s * (W / 2 - 0.02), zt - 0.45), (XF + 0.14, s * (W / 2 + 0.3), zt - 0.42), 0.05, TRIM)
+        mb.box((XF + 0.14, s * (W / 2 + 0.32), zt - 0.78), (0.1, 0.2, 0.62), mi=TRIM)          # main mirror
+        mb.box((XF + 0.14, s * (W / 2 + 0.32), zt - 1.24), (0.09, 0.18, 0.24), mi=TRIM)        # wide-angle
+        mb.quad([(XF + 0.2, s * (W / 2 + 0.24), zt - 1.06), (XF + 0.2, s * (W / 2 + 0.4), zt - 1.06),
+                 (XF + 0.2, s * (W / 2 + 0.4), zt - 0.5), (XF + 0.2, s * (W / 2 + 0.24), zt - 0.5)], GLASS)
+        mb.box((XF + 0.25, s * (W / 2 - 0.35), zt + 0.0), (0.22, 0.2, 0.12), mi=TRIM)          # kerb mirror
+        for zz in (0.62, 0.95):                                                            # cab steps
+            mb.box((XF - 0.6, s * (W / 2 - 0.06), zz), (0.55, 0.2, 0.05), mi=TRIM)
+        mb.beam((XF - 1.12, s * (W / 2 + 0.04), z0 + 0.35), (XF - 1.12, s * (W / 2 + 0.04), z0 + 1.2), 0.035, TRIM)
+        mb.box((XF + 0.02, s * (W / 2 - 0.34), z0 + 0.1), (0.06, 0.44, 0.2), mi=LENS)         # headlamp
+        mb.box((XF + 0.02, s * (W / 2 - 0.07), z0 + 0.1), (0.06, 0.1, 0.2), mi=AMBL)          # indicator
+        mb.box((XF - 0.9, s * (W / 2 + 0.01), z0 + 0.12), (0.1, 0.03, 0.06), mi=AMBL)         # side repeater
+    # grille with bars in body colour, bumper, number-plate-free recess, sun visor
+    mb.box((XF + 0.012, 0.0, z0 + 0.62), (0.03, W - 0.62, 0.66), mi=TRIM)
+    for k in range(5):
+        mb.box((XF + 0.035, 0.0, z0 + 0.36 + k * 0.13), (0.03, W - 0.68, 0.045), mi=PAINT)
+    mb.box((XF + 0.1, 0.0, z0 - 0.2), (0.3, W + 0.02, 0.42), mi=CHAS)
+    mb.box((XF + 0.26, 0.0, z0 - 0.38), (0.06, 1.2, 0.08), mi=CHAS)                       # tow pin plate
+    mb.box((XF - 0.3, 0.0, zt + 0.02), (0.38, W - 0.1, 0.05), mi=PAINT)
+    mb.box((XR + 0.9, 0.0, zt + 0.05), (0.7, 0.7, 0.08), mi=TRIM)                         # roof hatch
+    for s in (-1, 1):
+        mb.cyl((XR + 0.3, s * 0.78, zt), 0.09, 0.15, 8, mi=BEAC)                            # amber beacons
+    return XR, zt
+
+
+def hv_mudguard(mb, ax, r, y0, y1, a0=15.0, a1=165.0, n=6):
+    ang = np.radians(np.linspace(a0, a1, n))
+    pts = [(ax + (r + 0.1) * math.cos(a), (r + 0.1) * math.sin(a) + r) for a in ang]
+    for (xa, za), (xb, zb) in zip(pts[:-1], pts[1:]):
+        mb.beam((xa, (y0 + y1) / 2, za), (xb, (y0 + y1) / 2, zb), abs(y1 - y0), TRIM, 0.04)
+
+
+def hv_chassis(mb, x0, x1, axles, r, XR):
+    """Ladder frame, fuel tank, battery box, side guards, exhaust stack, rear under-run bar, lamps, mud flaps."""
+    for s in (-1, 1):
+        mb.box(((x0 + x1) / 2, s * 0.44, 1.0), (x1 - x0, 0.09, 0.28), mi=CHAS)
+    for x in np.linspace(x0 + 0.2, x1 - 0.3, 6):
+        mb.box((x, 0.0, 1.0), (0.1, 0.8, 0.2), mi=CHAS)
+    ax_f = axles[0]; ax_r = axles[1]
+    xm0 = ax_r + r + 0.25; xm1 = ax_f - r - 0.25                      # free length between the axle groups
+    mb.lathe((xm1 - 0.75, -0.9, 0.85), [(0.3, -0.55), (0.3, 0.55)], 14, ALU, axis='x', cap0=True, cap1=True)
+    for xx in (xm1 - 1.1, xm1 - 0.4):
+        mb.box((xx, -0.9, 0.85), (0.05, 0.64, 0.64), mi=CHAS)                     # tank straps
+    mb.box((xm1 - 0.6, 0.92, 0.85), (0.8, 0.5, 0.5), mi=CHAS)                     # battery / tool box
+    mb.box((xm1 - 1.25, 0.9, 0.78), (0.35, 0.35, 0.4), mi=ALU)                    # air tank / AdBlue
+    for s in (-1, 1):
+        for zz in (0.6, 0.88):
+            mb.box(((xm0 + xm1 - 1.4) / 2, s * 1.17, zz), (xm1 - 1.4 - xm0, 0.04, 0.1), mi=CHAS)
+    mb.lathe((XR - 0.18, 1.0, 1.2), [(0.08, 0.0), (0.08, 2.45)], 10, ALU, axis='z', cap1=True)   # exhaust stack
+    mb.lathe((XR - 0.18, 1.0, 3.6), [(0.1, 0.0), (0.1, 0.06)], 10, CHAS, axis='z', cap1=True)
+    # rear: under-run bar, lamp clusters, mud flaps
+    mb.box((x0 - 0.12, 0.0, 0.55), (0.14, 2.3, 0.16), mi=CHAS)
+    for s in (-1, 1):
+        mb.beam((x0 + 0.05, s * 0.44, 0.95), (x0 - 0.1, s * 0.44, 0.58), 0.08, CHAS)
+        mb.box((x0 - 0.1, s * 0.96, 0.86), (0.05, 0.36, 0.15), mi=TAIL)
+        mb.box((x0 - 0.1, s * 1.18, 0.86), (0.05, 0.1, 0.15), mi=AMBL)
+        mb.box((x0 - 0.02, s * 0.96, 0.86), (0.12, 0.5, 0.22), mi=CHAS)
+        mb.box((axles[-1] - r - 0.28, s * 1.0, 0.5), (0.02, 0.55, 0.62), mi=TRIM)
+        mb.box((x0 + 0.02, s * 1.0, 0.5), (0.02, 0.55, 0.62), mi=TRIM)
+
+
+def tipper_mesh(M):
+    """Rigid 6x4 tipper (~9.3 m), forward = +X, ground at z = 0: cab-over cab, ladder frame, ribbed steel body
+    with tailgate, loaded with fill; wheels are separate axle objects."""
+    mb = MB()
+    r = 0.53
+    axles = (3.3, -1.3, -2.72)
+    XR, zt = hv_cab(mb, 4.6)
+    hv_chassis(mb, -4.45, 4.5, axles, r, XR)
+    hv_mudguard(mb, axles[0], r, 0.85, 1.25)
+    hv_mudguard(mb, axles[0], r, -1.25, -0.85)
+    for s in (-1, 1):                                                       # flat guards over the tandem
+        mb.box(((axles[1] + axles[2]) / 2, s * 1.0, 1.2), (2.9, 0.55, 0.04), mi=TRIM)
+    x0, x1, W, zf, zt2 = -4.5, 2.15, 2.5, 1.42, 2.88
+    L = x1 - x0; xc = (x0 + x1) / 2
+    mb.box((xc + 0.1, 0.0, 1.27), (L - 0.3, 1.0, 0.16), mi=CHAS)                 # subframe
+    mb.box((xc, 0.0, zf), (L, W, 0.12), mi=BODY)                               # floor
+    for s in (-1, 1):
+        mb.box((xc, s * (W / 2 - 0.03), (zf + zt2) / 2), (L, 0.06, zt2 - zf), mi=BODY)
+        mb.box((xc, s * (W / 2), zt2), (L + 0.04, 0.14, 0.12), mi=BODY)       # top rail
+        mb.box((xc, s * (W / 2 + 0.01), zf + 0.02), (L, 0.12, 0.18), mi=BODY)  # bottom rail
+        mb.box((xc, s * (W / 2 + 0.03), zf + 0.78), (L, 0.06, 0.07), mi=BODY)  # mid rail
+        for x in np.linspace(x0 + 0.25, x1 - 0.25, 9):
+            mb.box((x, s * (W / 2 + 0.035), (zf + zt2) / 2), (0.09, 0.07, zt2 - zf - 0.04), mi=BODY)
+    mb.box((x1 - 0.04, 0.0, (zf + zt2 + 0.4) / 2), (0.1, W, zt2 + 0.4 - zf), mi=BODY)      # headboard
+    for zz in (zf + 0.5, zf + 1.1):
+        mb.box((x1 + 0.03, 0.0, zz), (0.06, W - 0.1, 0.1), mi=BODY)
+    mb.box((x1 + 0.2, 0.0, zt2 + 0.37), (0.42, W - 0.2, 0.06), mi=BODY)                    # cab-guard lip
+    mb.lathe((x1 + 0.12, 0.0, 1.1), [(0.11, 0.0), (0.11, 0.9)], 10, ALU, axis='z', cap1=True)  # hoist ram
+    # tailgate with ribs, edge posts, top hinge
+    mb.box((x0 - 0.03, 0.0, (zf + zt2) / 2), (0.07, W - 0.04, zt2 - zf - 0.04), mi=BODY)
+    for zz in (zf + 0.25, (zf + zt2) / 2, zt2 - 0.18):
+        mb.box((x0 - 0.09, 0.0, zz), (0.06, W - 0.12, 0.1), mi=BODY)
+    for s in (-1, 1):
+        mb.box((x0 - 0.09, s * (W / 2 - 0.06), (zf + zt2) / 2), (0.09, 0.1, zt2 - zf), mi=BODY)
+        mb.box((x0 - 0.12, s * (W / 2 - 0.25), zf + 0.15), (0.08, 0.12, 0.2), mi=CHAS)   # gate locks
+    mb.beam((x0 - 0.05, -W / 2, zt2 + 0.05), (x0 - 0.05, W / 2, zt2 + 0.05), 0.12, CHAS)
+    # load of fill heaped in the body (open grid surface)
+    nx, ny = 16, 7
+    xs = np.linspace(x0 + 0.1, x1 - 0.12, nx); ys = np.linspace(-W / 2 + 0.08, W / 2 - 0.08, ny)
+    X, Y = np.meshgrid(xs, ys, indexing='ij')
+    u = (X - (x0 + x1) / 2 + 0.3) / (L / 2); v = Y / (W / 2)
+    Z = zt2 - 0.12 + 0.5 * np.clip(1 - np.abs(u) ** 1.7, 0, 1) * np.clip(1 - np.abs(v) ** 2.4, 0, 1) \
+        + 0.06 * np.sin(X * 3.1 + Y * 2.3) * np.sin(Y * 4.0 - X * 1.3)
+    V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
+    F = [(i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1) for i in range(nx - 1) for j in range(ny - 1)]
+    mb._add(V, F, LOAD, True)
+    return bake_mesh(mb, 'tipper', hv_mats(M), bevel=0.025, angle=40)
+
+
+def mixer_mesh(M):
+    """8 m3 truck mixer chassis + cab + water tank, drum pedestal, rear frame with rollers, hopper, chute and
+    ladder. The drum itself is a separate spinning object (mixer_drum_mesh)."""
+    mb = MB()
+    r = 0.53
+    axles = (3.3, -1.3, -2.72)
+    XR, zt = hv_cab(mb, 4.6)
+    hv_chassis(mb, -4.3, 4.5, axles, r, XR)
+    hv_mudguard(mb, axles[0], r, 0.85, 1.25)
+    hv_mudguard(mb, axles[0], r, -1.25, -0.85)
+    for s in (-1, 1):
+        mb.box(((axles[1] + axles[2]) / 2, s * 1.0, 1.2), (2.9, 0.55, 0.04), mi=TRIM)
+    mb.box((-1.0, 0.0, 1.25), (6.4, 1.05, 0.14), mi=CHAS)                         # subframe
+    mb.lathe((XR - 0.55, 0.0, 1.85), [(0.38, -0.85), (0.38, 0.85)], 16, PAINT, axis='y', cap0=True, cap1=True)
+    for s in (-1, 1):                                                            # water tank straps
+        mb.beam((XR - 0.55, s * 0.5, 1.3), (XR - 0.55, s * 0.5, 2.25), 0.06, CHAS)
+    # front pedestal (gearbox end)
+    mb.box((0.95, 0.0, 1.75), (0.35, 1.1, 1.0), mi=PAINT)
+    mb.box((0.95, 0.0, 2.3), (0.45, 0.7, 0.2), mi=CHAS)
+    # rear frame with rollers
+    for s in (-1, 1):
+        mb.beam((-2.9, s * 0.46, 1.3), (-2.95, s * 0.85, 2.45), 0.16, PAINT)
+        mb.lathe((-2.95, s * 0.72, 2.42), [(0.14, -0.08), (0.14, 0.08)], 10, CHAS, axis='x', cap0=True, cap1=True)
+    mb.beam((-2.95, -0.85, 2.0), (-2.95, 0.85, 2.0), 0.12, PAINT)
+    # hopper (funnel) and chute at the raised rear opening
+    mb.lathe((-3.95, 0.0, 3.3), [(0.22, -0.35), (0.34, 0.0), (0.72, 0.5), (0.74, 0.56)], 14, BODY, axis='z')
+    mb.beam((-3.75, 0.0, 2.9), (-4.6, 0.0, 2.5), 0.42, BODY, 0.06)
+    for s in (-1, 1):
+        mb.beam((-3.75, s * 0.21, 2.92), (-4.6, s * 0.21, 2.52), 0.05, BODY, 0.18)
+        mb.beam((-3.5, s * 0.6, 1.2), (-3.8, s * 0.6, 3.25), 0.12, PAINT)          # hopper frame
+    # ladder + platform at the rear left
+    for yy in (-0.95, -0.55):
+        mb.beam((-4.25, yy, 0.45), (-3.85, yy, 3.6), 0.05, ALU)
+    for k in range(9):
+        t_ = k / 8.0
+        mb.beam((-4.25 + 0.4 * t_, -0.95, 0.45 + 3.15 * t_), (-4.25 + 0.4 * t_, -0.55, 0.45 + 3.15 * t_), 0.035, ALU)
+    mb.box((-3.6, -0.75, 3.65), (0.6, 0.5, 0.05), mi=ALU)
+    return bake_mesh(mb, 'mixer', hv_mats(M), bevel=0.025, angle=40)
+
+
+def mixer_drum_mesh(M):
+    """Drum along local X (opening at -X), smooth body with two raised helical bands so the turning reads."""
+    mb = MB()
+    prof = [(0.34, -2.75), (0.5, -2.6), (0.66, -2.42), (1.0, -1.9), (1.19, -1.25), (1.23, -0.3), (1.2, 0.5),
+            (1.08, 1.05), (0.78, 1.5), (0.36, 1.75)]
+    mb.lathe((0, 0, 0), prof, 28, 0, axis='x', cap1=True)
+    mb.lathe((0, 0, 0), [(0.34, -2.75), (0.25, -2.55)], 28, 2, axis='x', cap1=True)     # dark mouth
+    pa = np.array([a for _, a in prof]); pr = np.array([rr for rr, _ in prof])
+    for k in range(2):
+        us = np.linspace(-2.3, 1.3, 64)
+        ph = k * math.pi + TAU * 1.7 * (us - us[0]) / (us[-1] - us[0])
+        rr = np.interp(us, pa, pr)
+        inner = np.stack([us, (rr - 0.01) * np.cos(ph), (rr - 0.01) * np.sin(ph)], 1)
+        outer = np.stack([us, (rr + 0.07) * np.cos(ph), (rr + 0.07) * np.sin(ph)], 1)
+        side = np.stack([us + 0.12, (rr + 0.07) * np.cos(ph), (rr + 0.07) * np.sin(ph)], 1)
+        n = len(us)
+        V = np.vstack([inner, outer, side])
+        F = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]
+        F += [(n + i, n + i + 1, 2 * n + i + 1, 2 * n + i) for i in range(n - 1)]
+        mb._add(V, F, 1)
+    mb.lathe((0, 0, 0), [(1.24, -0.95), (1.29, -0.92), (1.29, -0.72), (1.24, -0.69)], 28, 2, axis='x')
+    return bake_mesh(mb, 'mixer_drum', [M['drum'], M['crane_yel'], M['chassis']], bevel=0.0)
+
+
+def light_vehicle_mesh(M, kind):
+    """Double-cab pickup or a large SUV, 5.3 m, forward = +X, wheels in the mesh (parked)."""
+    mb = MB()
+    r = 0.39; xf, xr = 1.5, -1.55; zb = 0.44
+    mats = [M['vpaint'], M['trim'], M['glass'], M['tyre_v'], M['rim'], M['lens'], M['tail'], M['lens_amb'],
+            M['chassis'], M['galv']]
+    P_, TR, GL, TY, RM, LE, TL, AM, CH, AL = range(10)
+
+    def arch(xc, R=0.47, zc=r):
+        a1 = math.asin(np.clip((zb - zc) / R, -1, 1))
+        return [(xc + R * math.cos(a), zc + R * math.sin(a)) for a in np.linspace(math.pi - a1, a1, 9)]
+    prof = [(-2.6, zb)] + arch(xr) + arch(xf) + [(2.5, zb), (2.64, 0.6), (2.65, 0.92), (2.35, 1.04), (0.95, 1.12)]
+    if kind == 'pickup':
+        prof += [(-0.78, 1.13), (-0.78, 0.84), (-2.58, 0.84), (-2.66, 0.78), (-2.66, 0.52)]
+    else:
+        prof += [(-2.6, 1.13), (-2.67, 1.02), (-2.67, 0.52)]
+    mb.prism(prof, -0.92, 0.92, P_)
+    mb.box((0.0, 0.0, 0.36), (4.3, 1.5, 0.18), mi=CH)                                # underbody
+    if kind == 'pickup':
+        gh = [(-0.8, 1.12), (0.95, 1.12), (0.2, 1.74), (-0.68, 1.77), (-0.8, 1.7)]
+    else:
+        gh = [(-2.62, 1.12), (0.95, 1.12), (0.2, 1.77), (-2.42, 1.8), (-2.62, 1.7)]
+    mb.prism(gh, -0.85, 0.85, P_)
+    # glass
+    p0 = np.array([0.95, 0.0, 1.12]); p1 = np.array([0.2, 0.0, gh[2][1]])
+    d = p1 - p0; nrm = np.array([d[2], 0.0, -d[0]]); nrm /= np.linalg.norm(nrm)
+    a = p0 + d * 0.07 + nrm * 0.012; b = p0 + d * 0.93 + nrm * 0.012
+    mb.quad([a + (0, -0.74, 0), a + (0, 0.74, 0), b + (0, 0.74, 0), b + (0, -0.74, 0)], GL)
+    zt_ = gh[2][1] - 0.06
+    for s in (-1, 1):
+        y = s * 0.862
+        mb.quad([(-0.02, y, 1.2), (0.8, y, 1.2), (0.28, y, zt_), (-0.02, y, zt_)], GL)
+        if kind == 'pickup':
+            mb.quad([(-0.7, y, 1.2), (-0.12, y, 1.2), (-0.12, y, zt_), (-0.66, y, zt_)], GL)
+        else:
+            mb.quad([(-1.2, y, 1.2), (-0.12, y, 1.2), (-0.12, y, zt_), (-1.2, y, zt_)], GL)
+            mb.quad([(-2.5, y, 1.22), (-1.3, y, 1.22), (-1.3, y, zt_), (-2.42, y, zt_)], GL)
+            mb.box((-0.9, s * 0.7, gh[3][1] + 0.05), (2.6, 0.05, 0.05), mi=AL)            # roof rails
+        mb.box((0.82, s * 1.0, 1.18), (0.12, 0.18, 0.14), mi=TR)                          # mirrors
+        mb.box((2.63, s * 0.67, 0.9), (0.06, 0.34, 0.12), mi=LE)                          # headlamps
+        mb.box((2.62, s * 0.86, 0.9), (0.06, 0.06, 0.1), mi=AM)
+        mb.box((-2.68, s * 0.8, 0.92), (0.04, 0.14, 0.28), mi=TL)                         # tail lamps
+        mb.box((-0.06, s * 0.93, 0.85), (0.02, 0.012, 0.75), mi=TR)                       # door shut line
+        mb.box((0.55, s * 0.935, 0.98), (0.14, 0.02, 0.03), mi=TR)                        # door handles
+        mb.box((-0.5, s * 0.935, 0.98), (0.14, 0.02, 0.03), mi=TR)
+        mb.box((0.0, s * 0.95, 0.42), (2.0, 0.08, 0.06), mi=TR)                           # side step
+        for xc in (xf, xr):                                                               # arch flares
+            for a0, a1_ in ((20, 60), (60, 120), (120, 160)):
+                pa = (xc + 0.5 * math.cos(math.radians(a0)), r + 0.5 * math.sin(math.radians(a0)))
+                pb = (xc + 0.5 * math.cos(math.radians(a1_)), r + 0.5 * math.sin(math.radians(a1_)))
+                mb.beam((pa[0], s * 0.92, pa[1]), (pb[0], s * 0.92, pb[1]), 0.06, TR, 0.07)
+    if kind == 'pickup':
+        mb.quad([(-0.805, -0.6, 1.24), (-0.805, 0.6, 1.24), (-0.805, 0.6, 1.64), (-0.805, -0.6, 1.64)], GL)
+        mb.box((-1.7, 0.0, 0.85), (1.76, 1.72, 0.02), mi=TR)                            # bed liner
         for s in (-1, 1):
-            mb.cylx((ax, s * 0.98, 0.56), 0.56, 0.62 if ax < 0 else 0.4, 14, mi=6)
-    ob = mb.build('truck_proto', [M['truck_cab'], M['tipper'], M['load'], M['dark'], M['glass'], M['beacon'],
-                                  M['tyre']], do_link=False)
-    return ob.data
+            mb.box((-1.7, s * 0.89, 0.99), (1.8, 0.06, 0.3), mi=P_)
+        mb.box((-2.63, 0.0, 0.99), (0.06, 1.84, 0.3), mi=P_)
+        for s in (-1, 1):                                                               # headache rack
+            mb.beam((-0.86, s * 0.78, 1.12), (-0.86, s * 0.78, 1.82), 0.05, AL)
+        mb.beam((-0.86, -0.78, 1.82), (-0.86, 0.78, 1.82), 0.05, AL)
+        mb.box((-0.86, 0.0, 1.87), (0.14, 0.9, 0.07), mi=AM)                             # beacon bar
+        mb.box((-1.4, 0.3, 0.98), (0.6, 0.45, 0.25), mi=TR)                              # tool box in the bed
+    else:
+        mb.quad([(-2.632, -0.64, 1.24), (-2.632, 0.64, 1.24), (-2.632, 0.64, 1.66), (-2.632, -0.64, 1.66)], GL)
+        mb.lathe((-2.68, 0.0, 1.0), [(0.36, 0.0), (0.36, -0.22)], 14, TY, axis='x', cap1=True)   # rear spare
+    mb.box((2.66, 0.0, 0.8), (0.04, 1.0, 0.24), mi=TR)                                  # grille
+    mb.box((2.62, 0.0, 0.55), (0.16, 1.9, 0.18), mi=TR)                                 # bumpers
+    mb.box((-2.66, 0.0, 0.55), (0.14, 1.9, 0.16), mi=TR)
+    # wheels (static, parked)
+    sub = MB()
+    for xc in (xf, xr):
+        for s in (-1, 1):
+            wheel(sub, (xc, s * 0.79, r), r, 0.27, s, False, n=16, holes=5)
+    remap = {TYRE: TY, RIM: RM, TRIM: TR}
+    sub.mi = [remap.get(m_, m_) for m_ in sub.mi]
+    mb.merge(sub)
+    return bake_mesh(mb, 'lv_' + kind, mats, bevel=0.03, angle=40)
+
+
+def genset_mesh(M):
+    """Canopied diesel generator on its fuel-tank base: louvred doors, radiator grille, exhaust, lifting eye."""
+    mb = MB()
+    mats = [M['ppaint'], M['trim'], M['chassis'], M['galv'], M['glass']]
+    P_, TR, CH, AL, GL = range(5)
+    L, W, H, zb = 4.2, 1.6, 1.7, 0.4
+    mb.box((0, 0, zb / 2), (L + 0.2, W + 0.14, zb), mi=CH)
+    for x in (-0.8, 0.8):
+        for s in (-1, 1):
+            mb.box((x, s * (W + 0.14) / 2, 0.14), (0.4, 0.02, 0.14), mi=TR)
+    mb.box((0, 0, zb + H / 2), (L, W, H), mi=P_)
+    mb.box((0, 0, zb + H + 0.03), (L + 0.05, W + 0.05, 0.06), mi=P_)
+    for s in (-1, 1):
+        y = s * (W / 2)
+        for xc in (-1.3, 0.0, 1.3):
+            mb.box((xc, y + s * 0.012, zb + 0.82), (1.18, 0.02, 1.45), mi=P_)
+            for dx in (-0.6, 0.6):
+                mb.box((xc + dx, y + s * 0.008, zb + 0.82), (0.03, 0.012, 1.5), mi=TR)
+            mb.box((xc, y + s * 0.026, zb + 1.18), (0.85, 0.01, 0.5), mi=TR)
+            for k in range(5):
+                mb.box((xc, y + s * 0.034, zb + 0.98 + k * 0.1), (0.85, 0.014, 0.035), mi=P_)
+            mb.box((xc + 0.45, y + s * 0.04, zb + 0.75), (0.04, 0.03, 0.16), mi=TR)
+    mb.box((L / 2 + 0.012, 0, zb + H / 2), (0.02, W - 0.24, H - 0.3), mi=TR)
+    for k in range(9):
+        mb.box((L / 2 + 0.03, 0, zb + 0.3 + k * 0.13), (0.02, W - 0.3, 0.04), mi=P_)
+    mb.box((-L / 2 - 0.012, 0, zb + 1.1), (0.02, 0.42, 0.3), mi=GL)
+    mb.box((-L / 2 - 0.012, 0, zb + 0.7), (0.02, 0.9, 1.3), mi=P_)
+    mb.lathe((L / 2 - 0.8, 0.35, zb + H), [(0.1, 0.0), (0.1, 0.6)], 10, AL, axis='z', cap1=True)
+    mb.lathe((L / 2 - 0.8, 0.35, zb + H + 0.62), [(0.15, 0.0), (0.15, 0.04)], 10, CH, axis='z', cap0=True, cap1=True)
+    mb.box((0, 0, zb + H + 0.16), (0.36, 0.08, 0.22), mi=AL)
+    mb.lathe((-1.6, -(W + 0.14) / 2, 0.3), [(0.06, 0.0), (0.06, -0.06)], 8, TR, axis='y', cap1=True)
+    return bake_mesh(mb, 'genset', mats, bevel=0.03, angle=40)
+
+
+def toilet_mesh(M):
+    """Portable toilet: moulded box on a skid, light roof, door with recess lines and a vent strip, vent pipe."""
+    mb = MB()
+    mats = [M['ppaint'], M['trim'], M['cabin'], M['chassis']]
+    P_, TR, RF, CH = range(4)
+    mb.box((0, 0, 0.06), (1.24, 1.24, 0.12), mi=CH)
+    mb.box((0, 0, 1.12), (1.14, 1.14, 2.0), mi=P_)
+    mb.box((0, 0, 2.17), (1.24, 1.24, 0.1), mi=RF)
+    mb.box((0, 0, 2.25), (0.9, 0.9, 0.06), mi=RF)
+    mb.lathe((-0.38, -0.38, 2.2), [(0.05, 0.0), (0.05, 0.32)], 8, TR, axis='z', cap1=True)
+    mb.box((0.585, 0, 1.05), (0.02, 0.84, 1.86), mi=P_)
+    for dy in (-0.43, 0.43):
+        mb.box((0.582, dy, 1.05), (0.012, 0.02, 1.9), mi=TR)
+    mb.box((0.6, 0, 1.92), (0.01, 0.62, 0.14), mi=TR)
+    mb.box((0.61, 0.3, 1.05), (0.03, 0.05, 0.14), mi=TR)
+    for s in (-1, 1):
+        for x in (-0.57, 0.57):
+            mb.box((x, s * 0.57, 1.12), (0.05, 0.05, 2.0), mi=P_)
+        mb.box((0.0, s * 0.575, 1.95), (0.5, 0.012, 0.1), mi=TR)
+    return bake_mesh(mb, 'toilet', mats, bevel=0.02, angle=40)
+
+
+def skip_mesh(M):
+    """Tapered open skip with lifting lugs, top rim and a heap of rubble/offcuts."""
+    mb = MB()
+    mats = [M['ppaint'], M['chassis'], M['load'], M['timber'], M['rebar']]
+    P_, CH, LD, TM, RB = range(5)
+    prof = [(-1.45, 0.08), (1.45, 0.08), (2.25, 1.55), (-2.25, 1.55)]
+    mb.prism(prof, -0.92, 0.92, P_)
+    for s in (-1, 1):
+        mb.box((0, s * 0.94, 1.55), (4.55, 0.08, 0.1), mi=P_)
+        mb.box((0, s * 0.94, 0.85), (3.6, 0.06, 0.1), mi=P_)
+        for x in (-0.8, 0.0, 0.8):
+            mb.box((x, s * 0.94, 0.82), (0.08, 0.06, 1.45), mi=P_)
+        for x in (-1.2, 1.2):
+            mb.lathe((x, s * 0.98, 1.2), [(0.09, 0.0), (0.09, s * 0.12)], 8, CH, axis='y', cap1=True)
+    for x in (-2.2, 2.2):
+        mb.box((x, 0, 1.55), (0.1, 1.9, 0.1), mi=P_)
+    for x in (-0.9, 0.9):
+        mb.box((x, 0, 0.04), (0.16, 1.8, 0.08), mi=CH)
+    nx, ny = 12, 6
+    X, Y = np.meshgrid(np.linspace(-2.1, 2.1, nx), np.linspace(-0.85, 0.85, ny), indexing='ij')
+    Z = 1.4 + 0.35 * np.clip(1 - np.abs(X / 2.1) ** 2, 0, 1) * np.clip(1 - np.abs(Y / 0.85) ** 2, 0, 1) \
+        + 0.08 * np.sin(X * 5.0) * np.cos(Y * 6.0)
+    V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
+    F = [(i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1) for i in range(nx - 1) for j in range(ny - 1)]
+    mb._add(V, F, LD, True)
+    for k in range(5):
+        mb.box((-1.4 + 0.65 * k, 0.15 * ((k % 3) - 1), 1.68), (1.6, 0.1, 0.05), rz=0.4 * k, mi=TM)
+    for k in range(3):
+        mb.beam((-1.5 + k * 0.4, -0.6, 1.62), (1.2 + k * 0.2, 0.5, 1.7), 0.03, RB)
+    return bake_mesh(mb, 'skip', mats, bevel=0.025, angle=40)
+
+
+def light_tower_mesh(M, on):
+    """Lighting tower trailer: canopy with vents, drawbar, road wheels, outrigger jacks, mast and four lamps."""
+    mb = MB()
+    mats = [M['ppaint'], M['crane_grey'], M['trim'], M['tyre_v'], M['rim'], M['lamp'] if on else M['glass'],
+            M['chassis'], M['galv']]
+    P_, GR, TR, TY, RM, LP, CH, AL = range(8)
+    mb.box((0, 0, 0.62), (2.9, 1.4, 0.18), mi=CH)
+    mb.box((0, 0, 1.12), (2.6, 1.36, 0.85), mi=P_)
+    mb.box((0, 0, 1.57), (2.64, 1.4, 0.05), mi=P_)
+    for s in (-1, 1):
+        mb.box((0.5, s * 0.69, 1.12), (0.8, 0.01, 0.5), mi=TR)
+        for k in range(4):
+            mb.box((0.5, s * 0.697, 0.94 + k * 0.12), (0.8, 0.012, 0.035), mi=P_)
+        mb.box((-0.6, s * 0.685, 1.12), (0.03, 0.01, 0.8), mi=TR)
+    for s in (-1, 1):                                                              # drawbar A-frame
+        mb.beam((1.3, s * 0.55, 0.6), (2.6, 0.0, 0.5), 0.08, CH)
+    mb.lathe((2.65, 0.0, 0.5), [(0.06, 0.0), (0.06, 0.12)], 8, AL, axis='x', cap1=True)
+    mb.beam((2.2, 0.0, 0.6), (2.2, 0.0, 0.12), 0.06, AL)
+    mb.lathe((2.2, 0.0, 0.1), [(0.1, -0.04), (0.1, 0.04)], 8, TY, axis='y', cap0=True, cap1=True)
+    sub = MB()
+    for s in (-1, 1):
+        wheel(sub, (-0.2, s * 0.86, 0.34), 0.34, 0.2, s, False, n=14, holes=4)
+        mb.box((-0.2, s * 0.86, 0.75), (0.85, 0.26, 0.03), mi=TR)
+    remap = {TYRE: TY, RIM: RM, TRIM: TR}
+    sub.mi = [remap.get(m_, m_) for m_ in sub.mi]
+    mb.merge(sub)
+    for o in (-1.35, 1.35):                                                        # outrigger jacks
+        for q in (-1, 1):
+            mb.beam((o, q * 0.55, 0.62), (o, q * 1.35, 0.62), 0.08, GR)
+            mb.beam((o, q * 1.35, 0.62), (o, q * 1.35, 0.06), 0.07, GR)
+            mb.box((o, q * 1.35, 0.03), (0.22, 0.22, 0.05), mi=CH)
+    mb.beam((-0.9, 0.0, 1.55), (-0.9, 0.0, 9.2), 0.16, GR)
+    mb.beam((-0.9, 0.0, 1.55), (-0.9, 0.0, 6.0), 0.22, GR)
+    mb.beam((-0.9, -0.8, 9.25), (-0.9, 0.8, 9.25), 0.1, GR)
+    for k in range(4):
+        o = -0.75 + 0.5 * k
+        mb.box((-0.9, o, 9.55), (0.24, 0.42, 0.36), mi=TR)
+        mb.box((-0.77, o, 9.55), (0.02, 0.36, 0.3), mi=LP)
+    return bake_mesh(mb, 'lighttower_on' if on else 'lighttower', mats, bevel=0.02, angle=40)
+
+
+def portacabin_mesh(M, screen=False):
+    """6 x 2.5 m site cabin: steel corner frame, corrugated walls, two framed windows with bars, door, a split
+    AC outdoor unit on the wall and its indoor head, roof edge. Front (windows, door) faces -Y."""
+    mb = MB()
+    mats = [M['corr'], M['chassis'], M['glass'], M['trim'], M['cabin'], M['screen'] if screen else M['glass']]
+    P_, FR, GL, TR, WH, SC = range(6)
+    L, W, H = 6.0, 2.5, 2.7
+    mb.box((0, 0, H / 2 + 0.05), (L - 0.12, W - 0.12, H - 0.2), mi=P_)
+    for x in (-L / 2 + 0.07, L / 2 - 0.07):
+        for y in (-W / 2 + 0.07, W / 2 - 0.07):
+            mb.box((x, y, H / 2), (0.14, 0.14, H), mi=FR)
+    for y in (-W / 2 + 0.07, W / 2 - 0.07):
+        mb.box((0, y, 0.08), (L, 0.14, 0.16), mi=FR)
+        mb.box((0, y, H - 0.08), (L, 0.14, 0.16), mi=FR)
+    for x in (-L / 2 + 0.07, L / 2 - 0.07):
+        mb.box((x, 0, H - 0.08), (0.14, W, 0.16), mi=FR)
+    mb.box((0, 0, H + 0.02), (L + 0.04, W + 0.04, 0.05), mi=FR)
+    y = -W / 2 + 0.06
+    for k, xc in enumerate((-1.6, 0.3)):
+        mb.box((xc, y - 0.01, 1.6), (1.25, 0.03, 1.0), mi=WH)
+        mb.box((xc, y - 0.03, 1.6), (1.12, 0.02, 0.88), mi=SC if (screen and k == 0) else GL)
+        for dx in (-0.3, 0.0, 0.3):
+            mb.box((xc + dx, y - 0.05, 1.6), (0.025, 0.02, 0.9), mi=TR)
+    mb.box((1.95, y - 0.015, 1.12), (0.92, 0.03, 2.02), mi=WH)
+    mb.box((1.65, y - 0.04, 1.1), (0.05, 0.03, 0.18), mi=TR)
+    mb.box((1.95, y - 0.035, 1.75), (0.5, 0.02, 0.35), mi=GL)
+    mb.box((-0.65, y - 0.17, 0.75), (0.8, 0.3, 0.6), mi=WH)                       # split AC outdoor unit
+    mb.lathe((-0.75, y - 0.33, 0.75), [(0.22, 0.0), (0.2, 0.01)], 14, TR, axis='y', cap1=True)
+    mb.beam((-0.3, y - 0.05, 1.05), (-0.3, y - 0.05, 2.35), 0.05, WH)
+    mb.box((-0.65, y - 0.1, 2.35), (0.85, 0.16, 0.24), mi=WH)
+    mb.box((1.95, y - 0.35, 0.1), (1.0, 0.6, 0.2), mi=FR)                         # step
+    return bake_mesh(mb, 'portacabin_s' if screen else 'portacabin', mats, bevel=0.02, angle=40)
+
+
+def pallet_meshes(M):
+    """Loaded pallets: shrink-wrapped block (tinted by the object colour), cement bags, concrete blocks."""
+    out = {}
+    def base(mb, TM):
+        for y in (-0.45, 0.0, 0.45):
+            mb.box((0, y, 0.05), (1.2, 0.1, 0.1), mi=TM)
+        for x in np.linspace(-0.52, 0.52, 7):
+            mb.box((x, 0, 0.125), (0.12, 1.0, 0.025), mi=TM)
+    mb = MB(); base(mb, 1)
+    mb.box((0, 0, 0.55), (1.16, 0.96, 0.8), mi=0)
+    mb.box((0, 0, 0.97), (1.08, 0.88, 0.06), mi=0)
+    for x in (-0.3, 0.3):                                       # strapping bands over the top
+        mb.box((x, 0, 0.55), (0.04, 0.985, 0.84), mi=2)
+    out['wrapped'] = bake_mesh(mb, 'pallet_wrapped', [M['wrap'], M['timber'], M['trim']], bevel=0.05, angle=40)
+    mb = MB(); base(mb, 1)
+    for lv in range(6):
+        for i in range(2):
+            for j in range(2):
+                rz = 0.0 if lv % 2 == 0 else 0.0
+                mb.box(((i - 0.5) * 0.58 + 0.01 * ((lv + j) % 3 - 1), (j - 0.5) * 0.48, 0.2 + lv * 0.13),
+                       (0.56, 0.44, 0.12), rz=rz, mi=0)
+    out['bags'] = bake_mesh(mb, 'pallet_bags', [M['bags'], M['timber']], bevel=0.04, angle=40)
+    mb = MB(); base(mb, 1)
+    for lv in range(5):
+        for i in range(3):
+            for j in range(3):
+                mb.box(((i - 1) * 0.4, (j - 1) * 0.32, 0.25 + lv * 0.2), (0.39, 0.2, 0.19), rz=0.0, mi=0)
+    out['blocks'] = bake_mesh(mb, 'pallet_blocks', [M['blinding'], M['timber']], bevel=0.015, angle=40)
+    return out
 
 
 def plume_mesh():
@@ -1480,11 +2182,20 @@ def haul_loop():
     return P, float(seg.sum())
 
 
+CAB_PAL = [lin(234, 234, 230), lin(214, 208, 194), lin(234, 234, 230), lin(178, 180, 182), lin(200, 178, 140),
+           lin(234, 234, 230), lin(194, 112, 50), lin(66, 88, 114), lin(212, 168, 54), lin(226, 226, 222),
+           lin(72, 74, 78)]
+WHEEL_R = 0.53
+TRUCK_AXLES = (3.3, -1.3, -2.72)
+
+
 def build_trucks(M):
     P, L = haul_loop()
     sp_target = 62.0
     N = int(round(L / sp_target)); sp = L / N
-    tm = truck_mesh(M)
+    tm = tipper_mesh(M)
+    ax_f = axle_mesh(M, 'axle_front', WHEEL_R, 0.32, 1.03, False)
+    ax_r = axle_mesh(M, 'axle_rear', WHEEL_R, 0.29, 0.86, True)
     pm = plume_mesh(); pm.materials.append(M['dust'])
     Q = np.vstack([P, P[:1]])
     seg = np.linalg.norm(np.diff(Q, axis=0), axis=1)
@@ -1494,14 +2205,18 @@ def build_trucks(M):
         s = s % L
         return np.interp(s, s_cum, Q[:, 0]), np.interp(s, s_cum, Q[:, 1])
 
+    def path_s(k, f):
+        s = k * sp + (f - 1) / NF * sp
+        return s + 18.0 * math.sin(TAU * 4 * s / L) + 6.0 * math.sin(TAU * 9 * s / L + 1.0)
+
     nplume = 0
     for k in range(N):
-        tr = bpy.data.objects.new(f'truck_{k:02d}', tm)
-        link(tr)
+        col = CAB_PAL[(k * 7) % len(CAB_PAL)]
+        body = ((k * 3 + k // 5) % 5 + 0.5) / 5.0          # tipper-body palette slot (object colour alpha)
+        tr = place(tm, f'truck_{k:02d}', (0.0, 0.0, 0.0), color=col[:3] + (body,))
 
         def fn(f, k=k):
-            s = k * sp + (f - 1) / NF * sp
-            s = s + 18.0 * math.sin(TAU * 4 * s / L) + 6.0 * math.sin(TAU * 9 * s / L + 1.0)
+            s = path_s(k, f)
             x, y = at(s); xf, yf = at(s + 3.0); xb, yb = at(s - 3.0)
             hd = math.atan2(yf - yb, xf - xb)
             zc = float(terrain_h(x, y)); zf = float(terrain_h(xf, yf)); zb = float(terrain_h(xb, yb))
@@ -1509,6 +2224,12 @@ def build_trucks(M):
             return {'location': (float(x), float(y), z), 'rotation_euler': (0.0, -math.atan2(zf - zb, 6.0), hd)}
         tr.rotation_mode = 'XYZ'
         bake(tr, fn)
+        # wheels roll with the distance driven along the loop: the angle is a function of the shared path
+        # parameter, so truck k at frame 301 matches truck k+1 at frame 1 exactly (seamless)
+        for j, (ax, me) in enumerate(zip(TRUCK_AXLES, (ax_f, ax_r, ax_r))):
+            wo = place(me, f'truck_{k:02d}_ax{j}', (ax, 0.0, WHEEL_R), parent=tr)
+            wo.rotation_mode = 'XYZ'
+            bake(wo, lambda f, k=k: {'rotation_euler': (0.0, path_s(k, f) / WHEEL_R, 0.0)})
         # dust plume only where it can be seen: the truck (and its 80 m trail behind it) near the visible road.
         # The return leg and the far turn are out of frame; their shells only cost transparent bounces.
         vis = False
@@ -1526,88 +2247,66 @@ def build_trucks(M):
     print(f'haul loop {L:.0f} m, {N} trucks, {sp:.1f} m spacing = {sp / 10 * 3.6:.0f} km/h', flush=True)
 
 
-def mixer_truck(M, name, x, y, rz, phase):
-    mb = MB()
-    mb.box((0.0, 0, 1.05), (8.4, 1.0, 0.35), mi=3)
-    mb.box((3.35, 0, 2.05), (2.0, 2.45, 2.3), mi=0)
-    mb.box((4.36, 0, 2.45), (0.02, 2.2, 0.9), mi=4)
-    mb.box((-3.6, 0, 2.6), (0.8, 2.0, 1.6), mi=1)                  # chute / hopper frame
-    for ax in (3.2, -1.3, -2.75):
-        for s in (-1, 1):
-            mb.cylx((ax, s * 0.98, 0.56), 0.56, 0.5, 14, mi=6)
-    ob = mb.build(name, [M['truck_cab'], M['crane_grey'], M['load'], M['dark'], M['glass'], M['beacon'], M['tyre']])
-    ob.location = (x, y, 0.0); ob.rotation_euler = (0, 0, rz)
-    dr = MB()
-    n = 18
-    ang = np.linspace(0, TAU, n, endpoint=False)
-    prof = [(-2.6, 0.55), (-1.6, 1.15), (0.6, 1.2), (1.8, 0.7)]
-    rings = []
-    for (u, r) in prof:
-        rings.append(np.stack([np.full(n, u), r * np.cos(ang), r * np.sin(ang)], 1))
-    V = np.vstack(rings)
-    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(prof) - 1) for j in range(n)]
-    dr._add(V, F, 0)
-    for j in range(3):                                         # spiral-ish fins / weld seams so rotation reads
-        a0 = j * TAU / 3
-        pts = [((u), 1.21 * math.cos(a0 + 0.9 * u), 1.21 * math.sin(a0 + 0.9 * u)) for u in np.linspace(-1.5, 0.6, 8)]
-        for pa, pb in zip(pts[:-1], pts[1:]):
-            dr.beam(pa, pb, 0.08, 1)
-    do = dr.build(name + '_drum', [M['crane'], M['crane_grey']], smooth=True)
-    do.parent = ob
-    do.location = (-0.6, 0, 2.55)
-    do.rotation_mode = 'YXZ'
+def mixer_truck(M, VM, name, x, y, rz, phase, cab_col, drum_col):
+    ob = place(VM['mixer'], name, (x, y, 0.0), rz, cab_col)
+    for j, (ax, me) in enumerate(zip(TRUCK_AXLES, (VM['axf'], VM['axr'], VM['axr']))):
+        place(me, f'{name}_ax{j}', (ax, 0.0, WHEEL_R), rz=0.0, parent=ob).rotation_euler = (0.0, 0.7 * j + phase, 0.0)
+    do = place(VM['drum'], name + '_drum', (-0.95, 0.0, 2.62), color=drum_col, parent=ob)
+    do.rotation_mode = 'XYZ'            # spin about the drum axis first, then the tilt (opening raised at the rear)
 
     def spin(f):
-        return {'rotation_euler': (wph(f) + phase, math.radians(-14.0), 0.0)}
+        return {'rotation_euler': (wph(f) + phase, math.radians(12.0), 0.0)}
     bake(do, spin)
 
 
 def build_site(M):
     rng = np.random.default_rng(11)
-    pl = MB()     # 0 white plant, 1 grey, 2 dark, 3 tyre, 4 glass, 5 beacon, 6 lamp, 7 crane yellow
+    # v5: real plant models (shared meshes, liveries from the object colour) instead of boxes
+    def gz(x, y):
+        return float(terrain_h(x, y))
+    PL_COL = [lin(214, 170, 52), lin(222, 218, 206), lin(190, 168, 128), lin(196, 110, 48)]
     # light towers (trailer, mast, 4 lamp heads); two are still on from the night shift
     towers = [(-26.0, -9.0, 0.3, True), (-64.0, 86.0, 2.0, False), (6.0, 88.0, 3.0, False), (60.0, -12.0, 0.8, True),
               (130.0, -12.0, 0.4, False), (200.0, 90.0, 2.4, False), (-80.0, -24.0, 1.2, False),
               (270.0, -12.0, 0.2, False)]
-    for (x, y, rz, on) in towers:
-        c, s = math.cos(rz), math.sin(rz)
-        pl.box((x, y, 0.85), (3.2, 1.5, 1.3), rz=rz, mi=0)
-        pl.box((x - 0.4 * s, y + 0.4 * c, 1.0), (2.4, 0.04, 0.9), rz=rz, mi=2)   # access panel
-        for o in (-1.4, 1.4):                                                   # outrigger jacks
-            for q in (-1.3, 1.3):
-                pl.beam((x + o * c - q * s * 0.55, y + o * s + q * c * 0.55, 0.6),
-                        (x + o * c - q * s, y + o * s + q * c, 0.05), 0.1, 1)
-        for ax in (-0.5,):
-            pl.cylx((x, y, 0.35), 0.35, 1.8, 10, mi=3)
-        pl.beam((x, y, 1.5), (x, y, 9.2), 0.16, 1)
-        pl.beam((x - 0.8 * s, y + 0.8 * c, 9.25), (x + 0.8 * s, y - 0.8 * c, 9.25), 0.1, 1)
-        for k in range(4):
-            o = -0.75 + 0.5 * k
-            px_, py_ = x + o * s, y - o * c
-            pl.box((px_, py_, 9.55), (0.24, 0.42, 0.36), rz=rz, mi=2)
-            pl.box((px_ + 0.13 * c, py_ + 0.13 * s, 9.55), (0.02, 0.36, 0.3), rz=rz, mi=6 if on else 4)
-    # generators and site welfare cabins
-    for (x, y, rz) in ((-34.0, -14.0, 0.0), (52.0, -16.0, 0.0), (180.0, 96.0, 0.3)):
-        c_, s_ = math.cos(rz), math.sin(rz)
-        pl.box((x, y, 1.1), (4.2, 1.6, 2.0), rz=rz, mi=0)
-        pl.box((x, y, 2.15), (4.0, 1.4, 0.1), rz=rz, mi=1)
-        for o in (-1.2, 0.0, 1.2):                                      # louvred doors
-            pl.box((x + o * c_ + 0.81 * s_, y + o * s_ - 0.81 * c_, 1.05), (0.9, 0.04, 1.5), rz=rz, mi=2)
-        pl.box((x + 1.5 * c_, y + 1.5 * s_, 2.6), (0.18, 0.18, 0.9), mi=2)  # exhaust stack
-        pl.box((x, y, 0.08), (4.6, 1.8, 0.16), rz=rz, mi=1)              # skid / bund
+    lt = {True: light_tower_mesh(M, True), False: light_tower_mesh(M, False)}
+    for k, (x, y, rz, on) in enumerate(towers):
+        place(lt[on], f'lighttower_{k}', (x, y, gz(x, y)), rz, PL_COL[(0, 3, 2)[k % 3]])
+    # generators
+    gm = genset_mesh(M)
+    for k, (x, y, rz) in enumerate(((-34.0, -14.0, 0.0), (52.0, -16.0, 0.0), (180.0, 96.0, 0.3))):
+        place(gm, f'genset_{k}', (x, y, gz(x, y)), rz, (PL_COL[0], PL_COL[3], PL_COL[1])[k])
     cab = MB()   # 0 cabin, 1 glass, 2 container colours, 3, 4, 5, 6 screen
-    for i in range(7):
+    pc = {False: portacabin_mesh(M, False), True: portacabin_mesh(M, True)}
+    for i in range(7):                          # two-storey site-office row (one screen lit inside)
         x = -40.0 + i * 6.4
         for lvl in range(2 if i < 5 else 1):
-            cab.box((x, 122.0, 1.35 + lvl * 2.75), (6.0, 2.5, 2.7), mi=0)
-            cab.box((x, 120.74, 1.6 + lvl * 2.75), (4.0, 0.02, 1.0), mi=1 if (i + lvl) % 3 else 6)
+            place(pc[(i + lvl) % 3 == 0], f'office_{i}_{lvl}', (x, 122.0, 0.05 + lvl * 2.75), 0.0,
+                  (lin(222, 220, 212), lin(210, 204, 190), lin(222, 220, 212))[i % 3])
+    def container(x, y, rz, mi):
+        cb = MB()                                   # ISO container: corrugated shell, frame, castings, door bars
+        cb.box((0, 0, 1.3), (5.98, 2.38, 2.47), mi=mi)
+        for xx in (-3.0, 3.0):
+            for yy in (-1.19, 1.19):
+                cb.box((xx, yy, 1.3), (0.12, 0.12, 2.59), mi=mi)
+                for zz in (0.06, 2.53):
+                    cb.box((xx, yy, zz), (0.18, 0.16, 0.13), mi=7)
+            for zz in (0.06, 2.53):
+                cb.box((xx, 0, zz), (0.1, 2.38, 0.12), mi=mi)
+        for yy in (-1.19, 1.19):
+            for zz in (0.06, 2.53):
+                cb.box((0, yy, zz), (5.9, 0.1, 0.12), mi=mi)
+        for yy in (-0.95, -0.35, 0.35, 0.95):       # door end (+X): locking bars and the door split
+            cb.beam((3.07, yy, 0.15), (3.07, yy, 2.45), 0.04, 7)
+        cb.box((3.06, 0.0, 1.3), (0.02, 0.03, 2.4), mi=7)
+        cab.merge(cb, (x, y, 0.0), rz)
     for i in range(14):
         x = 20.0 + (i % 7) * 7.0 + rng.normal(0, 0.3); y = 136.0 + (i // 7) * 3.0
-        cab.box((x, y, 1.3), (6.06, 2.44, 2.59), rz=rng.normal(0, 0.02), mi=2 + i % 4)
+        container(x, y, rng.normal(0, 0.02), 2 + i % 4)
     for i in range(10):
         x = 120.0 + i * 6.6 + rng.normal(0, 0.4); y = -74.0 + rng.normal(0, 0.4)
-        cab.box((x, y, 1.3), (6.06, 2.44, 2.59), rz=math.pi / 2 + rng.normal(0, 0.03), mi=2 + (i * 3) % 4)
-    cab.build('cabins', [M['cabin'], M['glass'], M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand'], M['screen']])
+        container(x, y, math.pi / 2 + rng.normal(0, 0.03), 2 + (i * 3) % 4)
+    cab.build('containers', [M['cabin'], M['glass'], M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand'], M['screen'], M['chassis']])
     # laydown: steel members stacked on dunnage, rebar bundles, timber
     ly = MB()   # 0 steel, 1 timber, 2 rebar, 3 formwork
     for (x0, y0, L, rows, h) in ((-8.0, -62.0, 14.0, 7, 4), (14.0, -64.0, 12.0, 6, 3), (40.0, -66.0, 16.0, 8, 5),
@@ -1632,39 +2331,100 @@ def build_site(M):
         br.box((x, ROAD_Y + 10.2, 0.4), (1.95, 0.48, 0.8), mi=i % 2)
     br.build('barriers', [M['barrier_o'], M['barrier_w']])
     # portable toilets, skips
-    for (x, y) in ((-46.0, -17.0), (-44.6, -17.0), (90.0, -16.0), (91.4, -16.0)):
-        pl.box((x, y, 1.15), (1.2, 1.2, 2.3), mi=1)
-    for (x, y) in ((-16.0, -20.0), (140.0, 96.0)):
-        pl.box((x, y, 0.8), (5.0, 2.2, 1.6), mi=1)
-    pl.build('plant', [M['ct_sand'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'], M['lamp'], M['crane_yel']])
+    tm_ = toilet_mesh(M)
+    for k, (x, y) in enumerate(((-46.0, -17.0), (-44.6, -17.0), (90.0, -16.0), (91.4, -16.0))):
+        place(tm_, f'toilet_{k}', (x, y, gz(x, y)), -math.pi / 2,
+              (lin(64, 92, 128), lin(64, 92, 128), lin(196, 186, 160), lin(64, 92, 128))[k])
+    sk = skip_mesh(M)
+    for k, (x, y, rz) in enumerate(((-16.0, -20.0, 0.06), (140.0, 96.0, -0.1))):
+        place(sk, f'skip_{k}', (x, y, gz(x, y)), rz, (lin(206, 154, 44), lin(192, 104, 44))[k])
+    # pallets of materials waiting by the pour line and the generators (own rng: keeps the shrub layout)
+    pm_ = pallet_meshes(M)
+    rp = np.random.default_rng(57)
+    kinds = [('bags', None), ('blocks', None), ('wrapped', lin(66, 100, 148)), ('bags', None), ('blocks', None),
+             ('wrapped', lin(160, 166, 172)), ('blocks', None), ('bags', None)]
+    pk_i = 0
+    for (x0, y0, n, rz0) in ((-31.0, -26.0, 8, 0.0), (-30.5, -28.0, 6, 0.0), (58.0, -22.0, 6, 0.05)):
+        for q in range(n):
+            kind, colr = kinds[pk_i % len(kinds)]; pk_i += 1
+            x = x0 + q * 1.32 + rp.normal(0, 0.05); y = y0 + rp.normal(0, 0.08)
+            place(pm_[kind], f'pallet_{pk_i}', (x, y, gz(x, y)), rz0 + rp.normal(0, 0.04),
+                  colr if colr else (0.8, 0.8, 0.8, 1.0))
     # elevated work platforms at the steel: scissor lifts and articulated boom lifts with a worker in the basket
-    mw = MB()
+    mw = MB()     # 0 yellow, 1 grey, 2 tyre, 3 rim, 4 trim, 5 chassis, 6 galv
     for (x, y, h) in ((30.0, 6.0, 6.5), (54.0, 30.0, 7.2), (78.0, 4.0, 13.5)):
-        mw.box((x, y, 0.6), (2.5, 1.2, 0.8), mi=0)
-        for k in range(int(h // 1.4)):
-            z0 = 1.0 + k * 1.4
-            mw.beam((x - 1.0, y, z0), (x + 1.0, y, z0 + 1.4), 0.08, 1)
-            mw.beam((x + 1.0, y, z0), (x - 1.0, y, z0 + 1.4), 0.08, 1)
-        mw.box((x, y, h + 1.1), (2.6, 1.3, 0.15), mi=0)
-        mw.box((x, y - 0.62, h + 1.65), (2.6, 0.05, 1.0), mi=1)
-        mw.box((x, y + 0.62, h + 1.65), (2.6, 0.05, 1.0), mi=1)
+        sl = MB()                                    # slab scissor lift: chassis, wheels, scissor stack, deck, rails
+        sl.box((0, 0, 0.45), (2.45, 1.15, 0.5), mi=0)
+        sl.box((0, 0, 0.2), (2.2, 0.9, 0.12), mi=5)
+        for s_ in (-1, 1):
+            sl.box((0.0, s_ * 0.58, 0.45), (1.0, 0.02, 0.3), mi=4)          # side tray vents
+            for xw in (-0.85, 0.85):
+                wheel(sl, (xw, s_ * 0.5, 0.2), 0.2, 0.14, s_, False, n=12, holes=3)
+        nst = max(2, int(round((h - 0.7) / 1.25)))
+        dz = (h - 0.7) / nst
+        for k in range(nst):
+            z0 = 0.7 + k * dz
+            for s_ in (-1, 1):
+                sl.beam((-1.0, s_ * 0.5, z0), (1.0, s_ * 0.5, z0 + dz), 0.07, 1, 0.12)
+                sl.beam((1.0, s_ * 0.5, z0), (-1.0, s_ * 0.5, z0 + dz), 0.07, 1, 0.12)
+            sl.beam((0.0, -0.5, z0 + dz / 2), (0.0, 0.5, z0 + dz / 2), 0.06, 1)
+        sl.box((0, 0, h + 0.1), (2.6, 1.15, 0.12), mi=0)
+        sl.box((0, 0, h + 0.2), (2.5, 1.05, 0.06), mi=1)
+        for s_ in (-1, 1):
+            for zz in (h + 0.75, h + 1.25):
+                sl.box((0, s_ * 0.55, zz), (2.6, 0.04, 0.04), mi=0)
+                sl.box((s_ * 1.3, 0, zz), (0.04, 1.1, 0.04), mi=0)
+            for xx in (-1.3, -0.43, 0.43, 1.3):
+                sl.box((xx, s_ * 0.55, h + 0.75), (0.04, 0.04, 1.05), mi=0)
+            sl.box((0, s_ * 0.55, h + 0.33), (2.6, 0.02, 0.15), mi=0)       # toe board
+        sl.mi = [{TYRE: 2, RIM: 3, TRIM: 4}.get(m_, m_) for m_ in sl.mi]
+        mw.merge(sl, (x, y, 0.0), 0.0)
     for (x, y, rz, top) in ((18.0, 4.0, 0.6, (14.0, 1.0, 7.4)), (96.0, -4.0, 2.4, (96.0, 1.5, 15.0))):
-        mw.box((x, y, 0.8), (3.4, 2.0, 1.4), rz=rz, mi=0)
+        bl = MB()                                    # articulated boom lift: 4x4 chassis, turntable, booms, basket
+        bl.box((0, 0, 0.75), (3.4, 1.9, 0.55), mi=0)
+        bl.box((0, 0, 0.42), (3.0, 1.5, 0.2), mi=5)
+        for s_ in (-1, 1):
+            for xw in (-1.15, 1.15):
+                wheel(bl, (xw, s_ * 0.88, 0.45), 0.45, 0.32, s_, False, n=14, holes=5)
+        bl.lathe((0.0, 0.0, 1.03), [(0.75, 0.0), (0.75, 0.12)], 16, 1, axis='z', cap1=True)
+        bl.box((-0.55, 0.0, 1.55), (1.3, 1.6, 0.9), mi=0)                   # turret with engine cover
+        bl.box((-1.15, 0.0, 1.45), (0.35, 1.5, 0.7), mi=5)                  # counterweight
+        for k in range(4):
+            bl.box((-0.55 + 0.28 * (k - 1.5), 0.81, 1.6), (0.12, 0.02, 0.6), mi=4)
+        bl.mi = [{TYRE: 2, RIM: 3, TRIM: 4}.get(m_, m_) for m_ in bl.mi]
+        mw.merge(bl, (x, y, 0.0), rz)
         knee = ((x + top[0]) / 2 + 1.0, (y + top[1]) / 2 - 1.0, top[2] * 0.62)
-        mw.beam((x, y, 1.6), knee, 0.4, 0)
-        mw.beam(knee, (top[0], top[1], top[2] - 0.4), 0.32, 0)
-        mw.box((top[0], top[1], top[2]), (1.8, 0.9, 0.15), mi=0)
-        mw.box((top[0], top[1], top[2] + 0.55), (1.8, 0.9, 0.05), mi=1)
-    mw.build('mewps', [M['crane_yel'], M['crane_grey']])
-    # pickups
-    pk = MB()
-    for (x, y, rz) in ((-52.0, -20.0, 0.2), (-40.0, -21.5, 0.1), (100.0, -20.0, -0.1), (30.0, 114.0, 1.6),
-                       (36.0, 114.0, 1.55)):
-        pk.box((x, y, 0.9), (5.3, 1.86, 0.8), rz=rz, mi=0)
-        pk.box((x + 0.5 * math.cos(rz), y + 0.5 * math.sin(rz), 1.6), (2.5, 1.7, 0.7), rz=rz, mi=1)
-    pk.build('pickups', [M['crane'], M['glass']])
-    mixer_truck(M, 'mixer_a', -4.0, -9.0, 0.08, 0.0)
-    mixer_truck(M, 'mixer_b', 24.0, -26.0, 3.2, 2.0)
+        mw.beam((x, y, 1.7), knee, 0.42, 0, 0.5)
+        mw.beam((x + 0.1, y, 2.2), (knee[0] + 0.1, knee[1], knee[2] - 0.4), 0.12, 6)   # lift cylinder
+        mw.beam(knee, (top[0], top[1], top[2] - 0.4), 0.34, 0, 0.4)
+        mw.beam((top[0], top[1], top[2] - 0.4), (top[0], top[1], top[2] - 0.05), 0.2, 0)  # jib / leveller
+        bk = MB()
+        bk.box((0, 0, 0.0), (1.8, 0.9, 0.12), mi=1)
+        for zz in (0.55, 1.05):
+            for s_ in (-1, 1):
+                bk.box((0, s_ * 0.45, zz), (1.8, 0.04, 0.04), mi=0)
+                bk.box((s_ * 0.9, 0, zz), (0.04, 0.9, 0.04), mi=0)
+        for xx in (-0.9, 0.9):
+            for s_ in (-1, 1):
+                bk.box((xx, s_ * 0.45, 0.55), (0.04, 0.04, 1.05), mi=0)
+        bk.box((0, -0.45, 0.2), (1.8, 0.02, 0.2), mi=0)
+        bk.box((0.6, -0.47, 0.8), (0.3, 0.05, 0.25), mi=4)                   # control box
+        mw.merge(bk, (top[0], top[1], top[2]), rz)
+    mo = mw.build('mewps', [M['crane_yel'], M['crane_grey'], M['tyre_v'], M['rim'], M['trim'], M['chassis'], M['galv']])
+    add_bevel(mo, 0.015, 1, 40)
+    # light vehicles: double-cab pickups and SUVs in real fleet colours (not all white)
+    lvm = {'pickup': light_vehicle_mesh(M, 'pickup'), 'suv': light_vehicle_mesh(M, 'suv')}
+    for k, (x, y, rz, kind, colr) in enumerate((
+            (-52.0, -20.0, 0.2, 'pickup', lin(236, 236, 232)), (-40.0, -21.5, 0.1, 'suv', lin(176, 178, 180)),
+            (100.0, -20.0, -0.1, 'pickup', lin(198, 178, 140)), (30.0, 114.0, 1.6, 'pickup', lin(70, 72, 76)),
+            (36.0, 114.0, 1.55, 'suv', lin(236, 236, 232)), (-29.0, -22.5, 0.04, 'pickup', lin(62, 82, 108)),
+            (107.0, -19.4, -0.06, 'suv', lin(70, 72, 76)), (-45.6, -22.4, 0.16, 'pickup', lin(112, 52, 46)))):
+        place(lvm[kind], f'{kind}_{k}', (x, y, gz(x, y)), rz, colr)
+    VM = {'mixer': mixer_mesh(M), 'drum': mixer_drum_mesh(M),
+          'axf': axle_mesh(M, 'axle_front_m', WHEEL_R, 0.32, 1.03, False),
+          'axr': axle_mesh(M, 'axle_rear_m', WHEEL_R, 0.29, 0.86, True)}
+    mixer_truck(M, VM, 'mixer_a', -4.0, -9.0, 0.08, 0.0, lin(234, 234, 230), lin(228, 226, 220))
+    mixer_truck(M, VM, 'mixer_b', 24.0, -26.0, 3.2, 2.0, lin(66, 88, 114), lin(200, 116, 50))
     # desert shrubs (rimth / arfaj) on the natural ground beyond the pad
     sh = MB()
     pts = rng.uniform((-900, -900), (1400, 1500), (2600, 2))
