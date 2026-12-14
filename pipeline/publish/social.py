@@ -993,7 +993,8 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
     pp = (s.get("per_platform") or {}).get(p) or {}
     if not pp:
         return "", ""
-    if pp.get("topics") and f"{now:%Y-%m-%d}" <= str(pp.get("topics_until") or "9999"):
+    if (pp.get("topics") and f"{now:%Y-%m-%d}" <= str(pp.get("topics_until") or "9999")
+            and str(e.get("due", ""))[:10] >= str(pp.get("topics_from") or "")):   # a clip due before the tests is spared
         topic = topic_of(e, s)
         if topic not in pp["topics"]:
             return "skip", f"{NAMES.get(p, p)} test until {pp.get('topics_until')}: {topic or 'no'} topic, not {'/'.join(pp['topics'])}"

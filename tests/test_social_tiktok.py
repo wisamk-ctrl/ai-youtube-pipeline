@@ -108,3 +108,12 @@ def test_the_tracker_adds_each_tiktok_post_and_lists_those_due_a_72h_read():
     assert len(rows) == 2
     due = tt.due_for_read(rows, datetime(2026, 12, 19, 14, tzinfo=timezone.utc))
     assert [r["id"] for r in due] == ["2026-12-16-brk-a-en#1"]
+
+
+def test_the_topic_filter_spares_clips_due_before_the_tests_start():
+    """The TAMM Short (due 11 Dec, held by the gap) was approved for every platform on 14 Dec."""
+    s = {**CFG["social"], "per_platform": {"tiktok": {**TT, "topics_from": "2026-12-16"}}}
+    tamm = _e("2026-12-11-gitex-wrap-en#3", "2026-12-11T15:00:00Z", title="Abu Dhabi's TAMM Gets GovIQ")
+    assert social.platform_rule(tamm, "tiktok", [tamm], datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc), s) == ("", "")
+    new = _e("2026-12-16-brk-x-en#1", "2026-12-16T09:00:00Z", title="EU leader urges AI limits")
+    assert social.platform_rule(new, "tiktok", [new], datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc), s)[0] == "skip"
