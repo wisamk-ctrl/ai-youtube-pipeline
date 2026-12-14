@@ -5,7 +5,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (233)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (238)
 - Microsoft Sets Copilot Deadline (111)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
@@ -35,4 +35,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 270 of 2190 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 269 of 2183 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
