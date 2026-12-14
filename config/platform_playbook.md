@@ -46,15 +46,33 @@ If no opening lifts watch time, the next test is a 15 s face-to-camera phone cli
 
 ## YouTube
 
+Review 2026-12-15: 68 subscribers, 26 long-form watch hours in 12 months, episodes half gone by 33-37 s, 4 in 10 views
+from the US through the Shorts feed. The only platform with a payout, and the pick for paid ads after test 1
+($150 over 14 days, UAE/KSA/Qatar/Kuwait, judged on cost per subscriber).
+
 Unchanged by the TikTok review. Captions link the latest episode and the channel; the Short's related video is its
 own-language episode; the first comment carries the channel's answer and is pinned. YouTube Studio's "viewed vs
 swiped away" figure is a free second read on test 1's openings.
 
 ## Instagram
 
+Review 2026-12-15 (`docs/research/2026-12-15-channels-review.md`): median 23 views (EN), average play 4 s, 2 follows
+in 30 days. The same opening fault as TikTok; no Instagram-only change yet.
+
 Instagram review 2026-12-13 rules stand: place tags over generic ones, topic tags only when the Short names them,
 one clip a day, the two languages a day apart.
 
-## Facebook and LinkedIn
+## Facebook
+
+Review 2026-12-15: median 17 views, average play 3 s, 11 shares, no follows, no earnings. Kept because it costs
+nothing; the first platform to cut if posting load matters (founder to decide).
+
+## LinkedIn
+
+Review 2026-12-15: the strongest channel. 6,394 impressions in 28 days, 21 comments, audience senior and enterprise IT.
+Episode posts lead (744 and 684 impressions). Its numbers go in the sponsor media kit; no ads here (organic already
+reaches the right people).
+
+## Facebook and LinkedIn (captions)
 
 Unchanged. Captions name and link the episode; LinkedIn keeps its own three tags.
