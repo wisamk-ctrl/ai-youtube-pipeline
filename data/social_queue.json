@@ -3421,14 +3421,24 @@
         "first_comment": "UgxwyfX06HOVj3-9vX14AaABAg"
       },
       "instagram": {
-        "status": "failed",
-        "attempts": 1,
-        "error": "Composio INSTAGRAM_POST_IG_USER_MEDIA: Instagram API error (status 500): An unknown error has occurred."
+        "status": "posted",
+        "attempts": 2,
+        "at": "2026-12-14T06:55:35Z",
+        "media_id": "18134105374858172",
+        "url": "https://www.instagram.com/reel/Dg63DS_KZzu/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18101525189538528"
       },
       "facebook": {
-        "status": "failed",
-        "attempts": 1,
-        "error": "Composio FACEBOOK_PUBLISH_PAGE_REEL: Facebook rejected the Page Reel publishing request."
+        "status": "posted",
+        "attempts": 2,
+        "at": "2026-12-14T06:55:35Z",
+        "video_id": "4233221186810727",
+        "url": "https://www.facebook.com/reel/4233221186810727",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
@@ -3576,14 +3586,24 @@
         "first_comment": "Ugwo4_qbo8bX8-d6b2N4AaABAg"
       },
       "instagram": {
-        "status": "failed",
-        "attempts": 1,
-        "error": "Composio INSTAGRAM_POST_IG_USER_MEDIA: Instagram API error (status 500): An unknown error has occurred."
+        "status": "posted",
+        "attempts": 2,
+        "at": "2026-12-14T06:55:35Z",
+        "media_id": "18156660901474209",
+        "url": "https://www.instagram.com/reel/Dg63LyKhxtT/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18137096788757113"
       },
       "facebook": {
-        "status": "failed",
-        "attempts": 1,
-        "error": "Composio FACEBOOK_PUBLISH_PAGE_REEL: Facebook rejected the Page Reel publishing request."
+        "status": "posted",
+        "attempts": 2,
+        "at": "2026-12-14T06:55:35Z",
+        "video_id": "1697587848571415",
+        "url": "https://www.facebook.com/reel/1697587848571415",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
         "status": "posted",
