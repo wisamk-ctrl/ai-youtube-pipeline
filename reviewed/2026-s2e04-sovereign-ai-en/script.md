@@ -79,7 +79,7 @@ Or think of a house you own. The walls are yours, and so is everything inside, i
 [Pause]
 
 [Visual: title You own it, but not the power]
-But the power comes from one supplier, who decides when to switch it on and can inspect your wiring. So you own the house, but not quite what runs it.
+But the power comes from one supplier, who can cut it off whenever it likes and can inspect your wiring. So you own the house, but not quite what runs it.
 
 [Pause]
 
@@ -214,9 +214,9 @@ That is a choice of partner. And it shapes every layer above the chips.
 [Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
 In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi.
 [Visual: stock electrical substation at night]
-A gigawatt is a unit of electrical power. Here, it signals how much computing a site can run.
+A gigawatt is a unit of electrical power. The more power a site draws, the more computing it can run.
 [Visual: stock cloud data center corridor]
-WAM reports its computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
+WAM, the UAE news agency, reports the campus's computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
 
 [Pause]
 
@@ -541,22 +541,22 @@ This next part is my personal view, and nothing here is investment advice.
 [Pause]
 
 [Visual: stock software sales meeting in an office]
-From my years selling software across this region, I don't think "rented" is an insult.
+From my years selling software across this region, I've learned that renting some layers is no shame.
 [Visual: stock enterprise IT server room]
-Every enterprise I've worked with rents most of its stack.
+Every enterprise I've worked with rents most of the layers it runs on.
 [Visual: stock database code on a monitor]
-Nobody builds their own database engine. [Pause]
+No company builds its own database engine. [Pause]
 [Visual: stock IT director in a meeting with a vendor]
-The serious question is the one every CIO asks a vendor: what happens if this relationship changes?
+But every good CIO asks a vendor one question: what happens if this relationship changes?
 
 [Pause]
 
 [Visual: stock semiconductor wafer production line]
-For chips, most countries everywhere rely on a few suppliers. [Pause]
+Countries are no different. Chips, for example: most countries get them from a few suppliers. [Pause]
 [Visual: title Data, Arabic models, people]
 But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd look for real sovereignty. [Pause]
 [Visual: stock young Arab engineers coding in an office]
-And it makes me proud that Arabic models are already being built here, by teams in this region. The building is impressive. The team that knows how to build is what lasts.
+And it makes me proud that Arabic models are already being built here, by teams in this region. The model built today is impressive, but what lasts is the team that knows how to build the next one.
 
 [Section: The bottom line]
 
