@@ -3761,21 +3761,54 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T11:32:27Z",
+        "url": "https://youtube.com/shorts/AMObJ4E_Yxo",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgxQ1O5Sb0RDcUWe0o14AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T11:32:27Z",
+        "media_id": "18361449523170107",
+        "url": "https://www.instagram.com/reel/Dg7WsYAKXsH/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "17907053607607784"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T11:32:27Z",
+        "video_id": "29875401888811357",
+        "url": "https://www.facebook.com/reel/29875401888811357",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T11:32:27Z",
+        "buffer_id": "6b1fd4140b459dc07eec737a",
+        "url": "https://tiktok.com/@aithisweek/video/7719121497368956178",
+        "via": "buffer"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T11:32:27Z",
+        "post": "urn:li:ugcPost:7538205113698574336",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538205113698574336",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-11-gitex-wrap-en#2 went out Sun 15:29 UTC; one clip per 20 h"
+    }
   }
 ]
