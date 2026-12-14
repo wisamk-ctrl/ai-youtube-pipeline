@@ -1,19 +1,19 @@
-# What this channel's own numbers say about packaging (2026-12-13)
+# What this channel's own numbers say about packaging (2026-12-14)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (165)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (233)
 - Microsoft Sets Copilot Deadline (111)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
 - Oracle Stock Falls 61% From High (70)
 
 Drew the least:
+- Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
-- Mira Lab: Testing Government Agents in Public (5)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
 - Air Force Cloud Hack Reported (1)
@@ -29,10 +29,10 @@ Watched furthest (average share viewed):
 
 ## Episodes (3 with retention data)
 
-- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 93 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 61 views, 22% viewed on average, +1 subscribers
+- UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 94 views, 27% viewed on average, +0 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 63 views, 22% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 8% viewed on average, +1 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 273 of 2249 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 270 of 2190 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
