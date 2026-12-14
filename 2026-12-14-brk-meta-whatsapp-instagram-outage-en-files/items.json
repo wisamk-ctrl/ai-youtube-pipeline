@@ -1,0 +1,59 @@
+[
+  {
+    "source": "The National",
+    "source_type": "rss",
+    "title": "Meta platforms WhatsApp and Instagram hit by service disruption",
+    "summary": "Meta's WhatsApp and Instagram, which were down in several regions globally on Monday, are now back to regular services, the company said. Many users in the UAE and other countries had said they were unable to share images through the platforms. \"A technical issue disrupted some of our services. We resolved the issue as quickly as possible, and we apologise for any inconvenience,\" the company said. Complaints on Downdetector rose sharply on Monday morning for both social messaging platforms. Low server connectivity was a key concern. The services appear to be mostly restored as of midday. Users on Reddit complained about WhatsApp Business not working in the UAE, although others found no issues. Reddit users in Oman, Bahrain, Qatar and Kuwait reported similar issues. Technology outages have become increasingly common in recent months. Meta platforms Facebook, Instagram and WhatsApp had a similar outage in June and July. Separately, Microsoft also confirmed that a subset of Azure Storage infrastructure across multiple regions \"experienced failures\" from Sunday night to early Monday morning, which resulted in some storage resources becoming unavailable. \"Affected customers experienced failed storage operations, increased latency, and intermittent availability,\" it said. Other Azure services that depend on the impacted storage infrastructure, including virtual machines and database services, also experienced disruption. The company said it found no evidence that the incident was caused by a cybersecurity event. Indian airline IndiGo also cancelled more than 200 flights – as per flight tracking websites – after it was hit by a technology outage. The airline confirmed on Monday morning that its systems were up and running after the incident. \"Our services are progressively stabilising. Our teams are working continuously to address any remaining issues,\" the airline added. Last month, a major outage of Microsoft’s collaboration tools led to severe disruption for businesses globally. Microsoft 365 tools Exchange Online and Outlook were affected, with Teams, SharePoint Online, Copilot also impacted from the interruption. The outage could cost the company $200 million to $500 million in lost revenue, a company executive said.",
+    "url": "https://www.thenationalnews.com/future/technology/2026/12/14/meta-platforms-whatsapp-and-instagram-hit-by-service-disruption/",
+    "published": "2026-12-14T08:49:29+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Microsoft Copilot"
+    ],
+    "id": "9bafeedf79"
+  },
+  {
+    "source": "The Jerusalem Post",
+    "source_type": "rss",
+    "title": "Meta's Instagram, Facebook, WhatsApp down for thousands of users",
+    "summary": "Meta's Instagram, Facebook, WhatsApp down for thousands of users The Jerusalem Post",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1iUXFaUlB5TzNYQlIxLWtUWFg1dm9NYURHSk1VcktaQnliZmk0SjBzcUQ2YkFaRXd6ZU9mWklzUFlaaFRIVFlkWjBzM2pJRnZxSlFGOVV0el84bGFBRDBKcXM1djhXZG53STVjUA?oc=5",
+    "published": "2026-12-14T12:08:57+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Meta AI"
+    ],
+    "id": "8a4525f015"
+  },
+  {
+    "source": "Mashable",
+    "source_type": "rss",
+    "title": "Meta outage: Instagram, Facebook, and WhatsApp are reportedly down",
+    "summary": "Meta outage: Instagram, Facebook, and WhatsApp are reportedly down Mashable",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMUk2QWhWbzFuM0JLVXRBak1qckhrSDBsdWxsRm5YR3hPWGRJWWNGUXg0blFoQ3NpZHgtVG1DYVc0SkozSWlfRTc3ZklvMVlHQ19maTJMdDF4eE4xSzBsR1J3ODhNQ3ZWcU44SUlhamJidFg5ZnJxdl9WUmQycmYyaW83aEtxUQ?oc=5",
+    "published": "2026-12-14T06:41:45+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 0.9,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "models",
+    "region": "us",
+    "entities": [
+      "Meta AI"
+    ],
+    "id": "8026438f76"
+  }
+]
