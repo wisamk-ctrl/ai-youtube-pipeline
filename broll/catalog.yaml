@@ -912,7 +912,7 @@ clips:
   - '#F59E0B'
   - '#D9B13B'
   - warm white
-  loop_score: 0.0
+  loop_score: 1.42
 - slug: governance-checks
   key: gem-like cores pass four colour-lit inspection machines, gold seals
   says: An AI model has to pass a series of checks and be formally approved before it is put to work.
@@ -1367,15 +1367,17 @@ clips:
   says: 'Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the
     ground.'
   topics:
-  - trade and logistics
-  - port automation
-  - autonomous vehicles and robotics in industry
-  - AI and jobs
   - AI and jobs in the Gulf
-  - supply chains
-  avoid: Lines that name a specific port, operator or country (no logos, flags or text are on screen); lines about people
-    losing or doing jobs on camera (no people are shown); lines about chips, data centres or software with no physical-logistics
-    angle.
+  - trade
+  - logistics
+  - port automation
+  - autonomous vehicles
+  - S3.5
+  avoid:
+  - logos or text on containers
+  - flags
+  - faces
+  - named real ports or operators
   origin: blender
   version: 3
   width: 3840
