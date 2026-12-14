@@ -45,21 +45,38 @@ from closed-form functions, so each frame is deterministic and the build stays a
 Loop check on GitHub (run 49072837701, 640x360, frames 1 vs 300): mean absolute difference 4.2/255. The difference
 image is thin edges only. That is the one-frame step from 300 to 301, plus grain and denoise noise. Nothing jumps.
 
-## Timing (GitHub runners, 16 spp, adaptive 0.08, OIDN albedo+normal ACCURATE)
-- 1920x1080, final stills: 104-108 s per frame on EPYC 9V74.
-- 2560x1440: 254 s on EPYC 7763, which is the slowest class. A heavier earlier build took 145 s on Xeon 6975P.
-  The estimate on EPYC 9V45 is about 130 s.
-- This is over the 90 s target and the 120 s ceiling. All 16 samples run at a flat cost of about 8-15 s per sample
-  at 1440p, so adaptive sampling is barely stopping early.
-- Already done to cut time: diffuse bounces 0, 2D noise and voronoi in the ground shader, a lighter bump input,
-  transparent bounces 8, no dust-bank shells, terrain build optimised (20 s down to 5 s).
-- Remaining cuts, in the order I would try them:
-  1. Merge the rebar mats (about 1,100 thin beams) into a textured plane with an alpha-free bump. This would cut
-     BVH traversal in the lower left.
-  2. Plume shells only on the trucks that can be on screen, with an end-on fade.
-  3. Ground shader: drop the voronoi pebbles beyond about 300 m. Fold the 4 tyre-track noises into 2.
-  4. Set the beacon and lamp emissive meshes to emission_sampling NONE, so they glow but stay out of the light tree.
-  5. Adaptive threshold 0.1 if the denoiser stays stable in motion.
+## Timing (GitHub runners, 16 spp, adaptive 0.05 / min 8, OIDN albedo+normal ACCURATE)
+Speed pass (2026-12-13, as the coordinator asked):
+1. Rebar mats as a shaded plane. I tried this and reverted it. At 1080p it read as a flat terracotta floor,
+   compared side by side with the approved still in run 49073869786. The bars are back as geometry.
+2. Dust plumes only on tippers that can be on screen: 18 of 67 per frame. The test is deterministic from the
+   truck's position, and the region is wide enough that no trail pops at a frame edge.
+3. Far ground: faces more than 470 m from the camera use a cheap ground shader with no voronoi, 2 track layers
+   and no bump. The near shader fades its pebbles, extra tracks and bump to exactly that by 450 m, so there is no
+   seam. I checked this at 1080p.
+4. Beacon, lamp and screen emitters use emission sampling NONE. They still glow to the camera.
+5. Render settings: light tree off, auto-tile off (it already was), adaptive threshold 0.05 with min 8 samples,
+   max bounces 2 (diffuse 0, glossy 1, transmission 2), transparent bounces 8.
+   The only big transparency stacks are the plumes seen end-on down the road, and those are now culled.
+
+Measured:
+- 1440p, frame 150: 226 s on AMD EPYC 7763 (run 49073234521). It was 254 s on the same CPU class before the cuts,
+  so the cuts saved 11%. That run used the trial rebar plane.
+  - Profile: about 11 s per sample for 16 samples, then about 40 s for the denoise with the ACCURATE prefilter.
+  - Adaptive sampling does not stop early anywhere. The haze and grain keep every pixel above the threshold.
+- 1080p, frame 150: 69 s on AMD EPYC 9V45 (run 49073646212) and 70 s on Intel Xeon 6975P-C (run 49073869786).
+  - Scaled by the pixel count (x1.78), 1440p would be about 120-130 s on those faster classes.
+- Verdict: not reliably under 120 s at 1440p. It is borderline on the fast runner classes and about 225 s on the
+  slow EPYC 7763.
+- The shipped code (rebar as geometry) was not timed as a whole. Its only change from the timed build is the rebar.
+
+What would still get it under 120 s:
+- About 20-25% of the time is the ACCURATE denoise at 1440p. That is fixed by the contract.
+- The rest is primary path tracing over fog-mixed shaders on every surface.
+- Next steps:
+  - Bake the far ground, escarpment and sky into one emissive backdrop (it moves very little).
+  - Make the hall steel and rebar instanced meshes (one per bay type) instead of one big unique mesh.
+  - Merge the fog term into a single shared node group.
 
 ## Self-review against the bar
 Now it reads as footage: low long-lens perspective, people for scale with long shadows, rebar mats, formwork, real

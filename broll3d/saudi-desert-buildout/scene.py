@@ -701,27 +701,6 @@ def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
     return m
 
 
-def mat_rebar_mat():
-    """Rebar mat as a shaded plane: two crossing bar grids (0.4 m pitch, offset top layer) over the blinding,
-    bars widened to ~1 px and soft-edged so they do not alias; gaps darkened (the mat shades the blinding)."""
-    t = NT('rebar_mat')
-    p = t.pos()
-    px, py, _ = t.xyz(p)
-    dense = t.attr('dense')
-
-    def lines(c, off):
-        f = t.math('FRACT', t.math('ADD', t.math('DIVIDE', c, 0.4), off))
-        return t.smooth(0.21, 0.09, t.math('ABSOLUTE', t.math('SUBTRACT', f, 0.5)))
-    bot = t.math('MAXIMUM', lines(px, 0.0), lines(py, 0.0))
-    top = t.math('MULTIPLY', t.math('MAXIMUM', lines(px, 0.5), lines(py, 0.5)), dense)
-    bar = t.math('MAXIMUM', bot, top)
-    n = t.noise(p, 3.0, 2, 0.6, '2D')
-    rust = t.mix(n, lin(150, 88, 56), lin(96, 56, 38))
-    gap = t.mix(dense, lin(156, 150, 140), lin(126, 118, 108))      # blinding showing between the bars
-    col = t.mix(bar, gap, rust)
-    return t.done(t.bsdf(col, 0.8, 0.25, 0.4, Normal=t.bump(bar, 0.8, 0.03)))
-
-
 def mat_rebar():
     t = NT('rebar')
     p = t.pos()
@@ -833,7 +812,6 @@ def materials():
     M['concrete'] = mat_concrete()
     M['blinding'] = mat_concrete('blinding', fresh=False)
     M['rebar'] = mat_rebar()
-    M['rebar_mat'] = mat_rebar_mat()
     M['deck'] = mat_deck()
     M['clad'] = mat_cladding()
     M['form'] = mat_formwork()
@@ -967,15 +945,15 @@ def build_hall(M):
     # rebar mats: two layers on chairs; the westmost bays only part-laid
     zb, zt = -0.33, -0.12
     xa, xb = POUR_X - 50.0, POUR_X - 0.5
-    # (shaded grid planes, not ~1,100 bar meshes: opaque, no alpha. 'dense' 1 = both layers laid)
-    mats_v, mats_f, dense = [], [], []
-    for (x0_, x1_, y0_, y1_, z_, d_) in ((xa + 26, xb, -0.6, 84.6, zt, 1.0), (xa + 12, xa + 26, 30.0, 84.6, zt, 1.0),
-                                         (xa + 12, xa + 26, -0.6, 30.0, zb, 0.0), (xa, xa + 12, -0.6, 50.0, zb, 0.0),
-                                         (xa + 14 - 2, xa + 12, 50.0, 84.6, zb, 0.0)):
-        n0 = len(mats_v)
-        mats_v += [(x0_, y0_, z_), (x1_, y0_, z_), (x1_, y1_, z_), (x0_, y1_, z_)]
-        mats_f.append((n0, n0 + 1, n0 + 2, n0 + 3)); dense += [d_] * 4
-    mesh_object('rebar_mats', mats_v, mats_f, [M['rebar_mat']], attrs={'dense': dense})
+    # Kept as real bars: a shaded-plane version (tried 2026-12-13, GitHub run 49073869786) read as a flat
+    # terracotta floor and saved little time, so the approved look wins.
+    for y in np.arange(-0.6, 84.6, 0.4):
+        rb.beam((xa if y < 50 else xa + 14, y, zb), (xb, y, zb), 0.035)
+        rb.beam((xa + 12 if y < 30 else xa + 26, y, zt), (xb, y, zt), 0.035)
+    for x in np.arange(xa, xb, 0.4):
+        rb.beam((x, -0.6, zb + 0.035), (x, 84.6 if x > xa + 14 else 50.0, zb + 0.035), 0.035)
+        if x > xa + 12:
+            rb.beam((x, -0.6 if x > xa + 26 else 30.0, zt + 0.035), (x, 84.6, zt + 0.035), 0.035)
     # loose bars laid out on the blinding beyond the mats
     for i in range(70):
         x = xa - 2 - rng.random() * 12; y = rng.random() * 84
