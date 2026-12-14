@@ -2,7 +2,19 @@
   "slug": "gigawatt-campus",
   "key": "aerial desert AI data-centre campus at golden hour, pylons, solar",
   "says": "AI capacity is now measured in power: high-voltage lines cross the dunes into a substation and on into the data halls, with a solar field beside them, while gold pulses carry the energy hall by hall.",
-  "topics": ["gulf data centres", "gigawatt", "megawatt", "ai power demand", "energy", "solar", "compute campus", "stargate uae", "humain", "ai infrastructure", "sovereign compute"],
+  "topics": [
+    "gulf data centres",
+    "gigawatt",
+    "megawatt",
+    "ai power demand",
+    "energy",
+    "solar",
+    "compute campus",
+    "stargate uae",
+    "humain",
+    "ai infrastructure",
+    "sovereign compute"
+  ],
   "avoid": "Lines about chips, models or software alone; water or cooling shortages; nuclear or gas power specifically; any named real site where an accurate picture of that site is expected.",
   "seconds": 10,
   "fps": 30,
@@ -13,7 +25,15 @@
   "sec_per_frame_1440": 89,
   "sec_per_frame_1440_note": "GitHub runner, run 49023403033, timing.txt (render only 83 s). Runner speed varies: one earlier runner took 177 s for the same frame.",
   "version": 3,
-  "colours": ["#22D3EE", "#3B82F6", "#D946EF", "#F59E0B", "#D9B13B", "warm white"],
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "warm white"
+  ],
   "made": "2026-12-12",
-  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL"
+  "tools": "Blender 5.3.1 bpy + Cycles CPU, numpy, PIL",
+  "render_timing_note_2026_12_14": "2026-12-14 round 2 (wall packs, gable wash lights, light tree on, contact shadows): frame 150 at 1920x1080 32spp = 123 s (run 49218567955); round 1 was 150 s at 32spp and 71 s at 16spp (before the pass: 54 s at 16spp). Runner speed varies ~1.5-2x."
 }
