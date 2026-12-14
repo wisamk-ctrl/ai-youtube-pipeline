@@ -1,0 +1,3 @@
+frame 1 1920x1080 32spp 85s
+frame 150 1920x1080 32spp 91s
+frame 300 1920x1080 32spp 91s
