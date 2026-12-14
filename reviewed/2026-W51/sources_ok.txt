@@ -1,0 +1,3 @@
+Checked on 2026-12-14 after the source check refused the W51 listen run. Each flagged claim, by its number:
+(7) presenter's bio («صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا»), checked: Wissam's own bio, word for word the line the founder cleared for W50 on 2026-12-11 (and W49, the GITEX wrap); no news item applies.
+(24) «الأوزان هي الأرقام اللي فيها كل إشي تعلّمه الموديل», checked: general background (what a model's weights are), no figure and no news claim; accurate: weights are the parameters a model learns in training.
