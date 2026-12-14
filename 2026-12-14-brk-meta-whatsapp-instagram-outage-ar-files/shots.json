@@ -1,0 +1,112 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Meta headquarters",
+  "start": 0.0,
+  "end": 5.48,
+  "seconds": 5.48,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "701ad60b0dd242d82a527be2.mp4",
+  "line": "صار انقطاع عند شركة ميتا (Meta): واتساب (WhatsApp) وإنستغرام (Instagram) وقفوا عند آلاف المستخدمين"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 5.48,
+  "end": 9.28,
+  "seconds": 3.8,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "وحسب جريدة جيروزاليم بوست (Jerusalem Post) فيسبوك (Facebook) كمان تأثّر"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "Drone over a Gulf corniche at blue hour",
+  "start": 9.28,
+  "end": 14.6,
+  "seconds": 5.32,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "وبالإمارات، كتير مستخدمين ما قدروا يبعتوا صور حسب جريدة ذا ناشونال (The National)"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
+  "start": 14.6,
+  "end": 20.8,
+  "seconds": 6.2,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "ومستخدمين على موقع ريديت (Reddit) من عُمان والبحرين وقطر والكويت حكوا عن مشاكل شبيهة"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "start": 20.8,
+  "end": 24.62,
+  "seconds": 3.82,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "وفي ناس قالوا إنّه واتساب للأعمال وقف بالإمارات"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "ميتا: الخدمات عادت",
+  "start": 24.62,
+  "end": 29.44,
+  "seconds": 4.82,
+  "notes": [],
+  "asset": "99f287dbc1013e36e3b488a1.mp4",
+  "line": "ميتا قالت إنّه السبب مشكلة تقنية، وإنّه الخدمات رجعت"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 29.44,
+  "end": 35.32,
+  "seconds": 5.88,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "وهاد الانقطاع إجا بعد انقطاعات شبيهة عند ميتا بشهر حزيران وشهر تموز"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "mobile network towers over a city at night, gold signal waves",
+  "start": 35.32,
+  "end": 41.93,
+  "seconds": 6.61,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، هل شركتك بتعتمد على واتساب عشان توصل لزباينها؟ آه ولا لأ؟"
+ }
+]
