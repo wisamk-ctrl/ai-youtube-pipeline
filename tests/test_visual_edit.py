@@ -102,6 +102,33 @@ def test_plan_snaps_cuts_to_sentence_starts(tmp_path):
     assert [(s.mode, s.start, s.end) for s in shots] == [("face", 0.0, 4.2), ("visual", 4.2, 8.0)]
 
 
+def test_a_card_in_mid_sentence_is_not_snapped_onto_the_next_sentence(tmp_path):
+    # W51 draft (2026-12-14): «...مجموعها [Pause] [Visual: number 6 تريليون] 6 تريليون دولار.» The card's word fell near
+    # the end of its caption, so it snapped forward to the next sentence's start, where the next shot begins: zero
+    # length, dropped, and the 5 trillion card stayed up while the voice said 6. «نقلت [Pause] [number 100] أكتر من
+    # 100 موظف» came three seconds late the same way.
+    script = ("[Visual: number 5 | هدف]\nواحد اتنين تلاتة أربعة خمسة ستة سبعة\n[Pause]\n[Visual: number 6 | أصول]\n"
+              "تمانية تسعة.\n[Visual: stock towers at dusk]\nعشرة حداش اتناعش تلتعش.")
+    srt = _srt(tmp_path, [(0.0, 8.6, "واحد اتنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة"),
+                          (9.0, 13.0, "عشرة حداش اتناعش تلتعش")])
+    shots = visuals.plan(script, 13.0, srt, min_shot=1.5)
+    six = [s for s in shots if s.payload.startswith("6")]
+    assert len(six) == 1 and six[0].start < 8.0, [(s.payload, s.start, s.end) for s in shots]
+    # a sentence start still snaps (to 9.0; the short card before it then borrows a little to stay readable)
+    assert 9.0 - 1e-6 <= next(s for s in shots if s.kind == "stock").start < 10.0
+    assert visuals.mid_sentence(script) == [False, True, False]
+
+
+def test_a_long_card_or_photo_is_never_cut_into_parts():
+    # W51 draft: a 10 s number card was cut into two 5 s parts (max_visual 9), and the second part played the
+    # count-up again (3 → 2 → 3). A card or a photo has no second picture to show; it holds as one shot.
+    script = "[Face]\nكلمة.\n[Visual: number 3 | شركات]\n" + " ".join(["كلمة"] * 20) + \
+             "\n[Visual: photo Sam Altman | سام]\n" + " ".join(["كلمة"] * 20)
+    shots = visuals.plan(script, 21.0, None, corner=False, max_visual=9, card_max=11, min_shot=3)
+    assert sum(1 for s in shots if s.kind == "number") == 1
+    assert sum(1 for s in shots if s.kind == "photo") == 1
+
+
 def test_long_visual_switches_to_corner_halfway():
     script = "[Face]\nكلمة.\n[Visual: title عنوان]\n" + " ".join(["كلمة"] * 60)
     shots = visuals.plan(script, 30.0, None, max_visual=12)
@@ -330,6 +357,22 @@ def test_a_card_build_in_never_plays_on_the_clock():
                            wait_until="load")
         states = r.page.evaluate("document.getAnimations().map(a => a.playState)")
     assert states and set(states) == {"paused"}
+
+
+@pytest.mark.skipif(not _chromium_ok(), reason="needs Chromium")
+def test_an_arabic_figure_that_starts_with_a_digit_reads_right_to_left():
+    """W51 draft (2026-12-14): «5 تريليون دولار» showed as «تريليون دولار 5» and «3 أضعاف» as «أضعاف 3»: the figure was
+    laid out left to right, so a leading digit went to the far left. The digit must sit right of the Arabic word."""
+    js = """i => { const t = document.getElementById('fig').firstChild, r = document.createRange();
+      const at = k => { r.setStart(t, k); r.setEnd(t, k + 1); return r.getBoundingClientRect().x; };
+      return [at(0), at(i)]; }"""
+    with visual_assets.Renderer(640, 360) as r:
+        for fig in ("5 تريليون دولار", "3 أضعاف"):
+            r.page.set_content(visual_assets.number_html(fig, "تسمية", 640, 360), wait_until="load")
+            digit, word = r.page.evaluate(js, 2)            # the digit, and the first letter of the word after it
+            assert digit > word, fig
+        r.page.set_content(visual_assets.number_html("$1.25T", "x", 640, 360), wait_until="load")   # Latin unchanged
+        assert r.page.evaluate("getComputedStyle(document.getElementById('fig')).direction") == "ltr"
 
 
 def test_director_gets_one_round_of_screen_time_feedback():

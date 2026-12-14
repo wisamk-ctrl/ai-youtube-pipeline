@@ -381,3 +381,18 @@ def test_end_card_key_follows_what_the_picture_is_made_of():
     assert k != packaging.end_card_key("<card 2>", "<ring>", "[0:v]scale", 15.0, 1920, 1080, 30)
     assert k != packaging.end_card_key("<card>", "", "[0:v]scale", 15.0, 1920, 1080, 30)
     assert k != packaging.end_card_key("<card>", "<ring>", "[0:v]scale", 12.0, 1920, 1080, 30)
+
+
+def test_a_short_never_opens_on_the_episodes_hand_over(tmp_path):
+    # W51 draft (2026-12-14): the three Shorts opened on «خلّينا نبلّش بالخبر نفسه.», «طيب، والخبر التاني؟» and «وهلّأ نروح
+    # للاستثمارات.», lines that hand over between stories, and opened inside the section change's dissolve. A Short
+    # starts on the story's own first sentence.
+    assert shorts.is_hand_over("طيب، والخبر التاني؟") and shorts.is_hand_over("وهلّأ نروح للاستثمارات.")
+    assert shorts.is_hand_over("خلّينا نبلّش بالخبر نفسه.") and shorts.is_hand_over("Now to the money.")
+    assert not shorts.is_hand_over("أنثروبيك نشرت تحديث لتقرير المخاطر تبعها.")
+    script = _script().replace("[Section: وكلاء الذكاء]\n", "[Section: وكلاء الذكاء]\nطيب، والخبر التاني؟ ")
+    srt = _srt(tmp_path, script)
+    span = next(s for s in shorts.pick_spans(script, srt) if s.title == "وكلاء الذكاء")
+    caps = __import__("pipeline.post.overlays", fromlist=["_srt_index"])._srt_index(srt)
+    first = next(text for t, text in caps if abs(t - span.start) < 0.01)
+    assert not first.startswith("طيب"), first

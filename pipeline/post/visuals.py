@@ -67,6 +67,24 @@ def word_clock(segments: list[tuple[float, float, str]]) -> list[float]:
     return times
 
 
+_SENTENCE_END = re.compile(r"[.!?؟:؛…]\W*$")
+
+
+def mid_sentence(script: str) -> list[bool]:
+    """For each shot marker (extract_shots order): does it fire inside a sentence, i.e. is the last spoken text before
+    it not the end of a sentence? A marker at the very start fires at a sentence start."""
+    from pipeline.script_format import MARKER_RE, parse_shot, spoken_text
+    out: list[bool] = []
+    last, pos = "", 0
+    for m in MARKER_RE.finditer(script):
+        said = spoken_text(MARKER_RE.sub(" ", script[pos:m.start()])).strip()
+        last = said or last
+        pos = m.end()
+        if parse_shot(m.group("body")):
+            out.append(bool(last) and not _SENTENCE_END.search(last))
+    return out
+
+
 def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
          snap: float = 2.0, min_shot: float = 1.5, max_visual: float = 12.0,
          corner: bool = True, face_mode: str = "normal", face_keep: float = 8.0,
@@ -88,14 +106,20 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
     show: there the avatar video sits in the render, everywhere else is a visual. Minimal-face
     trimming does not move them."""
     marks = extract_shots(script)
+    mid = mid_sentence(script)
     total_words = max(1, count_spoken_words(script))
     segs = read_srt(srt)
     clock = word_clock(segs)
     starts = [a for a, _, _ in segs]
 
-    def at(word: int) -> float:
+    def at(word: int, inside: bool = False) -> float:
         if clock:
             t = clock[min(len(clock) - 1, round(word * len(clock) / total_words))]
+            if inside:
+                # A shot that fires inside a sentence (a number after «...مجموعها [Pause]») keeps its word's own time:
+                # snapped to the next sentence's start it met the next shot there, had no length and was dropped
+                # (W51 draft, 2026-12-14: the 6 trillion card), or came seconds late (the 100 staff card).
+                return t
             near = min(starts, key=lambda s: abs(s - t))
             return near if abs(near - t) <= snap else t
         return word / wpm * 60 * (duration / max(1e-6, total_words / wpm * 60))
@@ -105,8 +129,8 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
         return [Shot("face", "", "", 0.0, duration)]
     if marks[0].at_word > 0:
         shots.append(Shot("face", "", "", 0.0, 0.0))
-    for mk in marks:
-        t = 0.0 if mk.at_word == 0 else at(mk.at_word)
+    for k, mk in enumerate(marks):
+        t = 0.0 if mk.at_word == 0 else at(mk.at_word, k < len(mid) and mid[k])
         mode = "visual" if mk.mode == "corner" and not corner else mk.mode
         shots.append(Shot(mode, mk.kind, mk.payload, t, t))
     # Close each shot at the next one's start; drop zero-length shots, then merge slivers forward.
@@ -132,9 +156,12 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
     # parts keep the same search, and the asset builder never reuses a clip, so each part is a new
     # picture of the same subject (W46-en held single shots for 20–30 s). With the corner layout on,
     # a long visual still switches to it halfway instead.
+    # A card or a photo is never cut: it has no second picture to show, and the second part replayed the first's
+    # build-in (W51 draft, 2026-12-14: a 10 s number card counted 3, then 2 → 3 again). Cards are held and capped by
+    # _cap_cards instead.
     out: list[Shot] = []
     for s in _cap_cards(merged, card_max, min_shot, chart_max):
-        if s.mode == "visual" and s.seconds > max_visual and s.kind not in CHARTS:
+        if s.mode == "visual" and s.seconds > max_visual and s.kind not in CARDS + ("photo",):
             if corner:
                 mid = s.start + s.seconds / 2
                 out.append(Shot("visual", s.kind, s.payload, s.start, mid, s.notes + ["split: long visual"]))

@@ -63,3 +63,15 @@ def publish_faults(out, root) -> list[str]:
             and not (f.get("why") == "house shot" and f.get("result") == "house network animation")]
     # ↑ a deliberate house shot (the presenter's own line with no face clip, founder 2026-12-02) that got the moving
     # network animation passes; a failed photo or stock search, or any still purple backdrop, does not
+
+
+def fallbacks_md(out, root) -> str:
+    """The same list as publish_faults, for the draft's report on the review issue (W51 draft, 2026-12-14: ten filler
+    shots, about 50 s of empty backdrop, and the draft report named none). "" when nothing fell back."""
+    faults = publish_faults(out, root)
+    if not faults:
+        return ""
+    n = len(faults)
+    return (f"\n⚠️ **{n} shot{'s' if n != 1 else ''} fell back to filler** (the stock search or photo found nothing on "
+            "topic). Give each a new search, a library clip or a card before publishing; publish refuses them "
+            "unless reviewed/<week>/visuals_ok.txt says why they stay:\n" + "\n".join(f"- {f}" for f in faults) + "\n")

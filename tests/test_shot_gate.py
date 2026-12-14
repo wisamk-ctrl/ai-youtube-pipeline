@@ -118,3 +118,19 @@ def test_a_deliberate_house_shot_with_the_moving_animation_passes(tmp_path):
     rows[0]["result"] = "house backdrop (still purple)"
     (out / "fallbacks.json").write_text(json.dumps(rows))
     assert shot_gate.publish_faults(out, tmp_path)
+
+
+def test_the_draft_report_lists_filler_shots_before_publish(tmp_path):
+    """W51 draft (2026-12-14): about 50 s of empty backdrop across ten shots, and the draft's report on the review issue
+    named none of them; the list only came at publish. fallbacks_md gives the draft report the same list."""
+    import json
+    out = tmp_path / "output" / "wk"
+    out.mkdir(parents=True)
+    assert shot_gate.fallbacks_md(out, tmp_path) == ""
+    (out / "fallbacks.json").write_text(json.dumps([
+        {"start": 379.0, "end": 385.0, "kind": "stock", "payload": "procurement team reviewing contracts",
+         "why": "no stock result", "result": "house backdrop (still purple)"},
+        {"start": 0.0, "end": 5.0, "kind": "motion", "payload": "house animation",
+         "why": "house shot", "result": "house network animation"}]), encoding="utf-8")
+    md = shot_gate.fallbacks_md(out, tmp_path)
+    assert "6:19" in md and "procurement" in md and "1 shot" in md and "house animation" not in md
