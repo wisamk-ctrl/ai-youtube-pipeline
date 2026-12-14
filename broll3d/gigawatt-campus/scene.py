@@ -429,7 +429,12 @@ def mat_wall():
     cell = t.n('ShaderNodeCombineXYZ')
     t.l(t.math('FLOOR', hor), cell.inputs[0]); t.l(t.math('FLOOR', t.math('DIVIDE', sep.outputs[2], 3.5)), cell.inputs[1])
     wn = t.n('ShaderNodeTexWhiteNoise', _noise_dimensions='3D'); t.l(cell.outputs[0], wn.inputs['Vector'])
-    base = t.mix(t.math('MULTIPLY', wn.outputs['Value'], 0.45), lin(184, 180, 170), lin(162, 158, 148))
+    base = t.mix(t.math('MULTIPLY', wn.outputs['Value'], 0.55), lin(186, 182, 172), lin(156, 152, 142))
+    jt = t.math('LESS_THAN', t.math('FRACT', t.math('DIVIDE', sep.outputs[2], 3.5)), 0.03)
+    base = t.mix(t.math('MULTIPLY', jt, 0.75), base, lin(70, 68, 64))                      # dark panel joints
+    vj = t.math('LESS_THAN', t.math('FRACT', t.math('DIVIDE', hor, 4.0)), 0.012)
+    base = t.mix(t.math('MULTIPLY', vj, 0.6), base, lin(84, 82, 78))                        # 4 m vertical joints
+    base = t.mix(t.math('MULTIPLY', rib, 0.3), base, lin(120, 117, 110))                    # rib crease shading
     # streaks (vertical stretched noise) and sand dust at the base
     mp = t.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 0.06); t.l(p, mp.inputs['Vector'])
     st = t.noise(mp.outputs[0], 0.9, 4, 0.6)
@@ -484,9 +489,9 @@ def mat_car_paint():
     low = t.math('SUBTRACT', 1.0, t.math('DIVIDE', sep.outputs[2], 0.9), True)
     dust = t.math('ADD', t.math('MULTIPLY', low, 0.45), t.math('MULTIPLY', t.math('SUBTRACT', nz, 0.45), 0.25), True)
     c = t.mix(dust, obi.outputs['Color'], lin(176, 150, 118))
-    b = t.bsdf(c, 0.32, 0.0, 0.5)
-    b.inputs['Coat Weight'].default_value = 0.7
-    b.inputs['Coat Roughness'].default_value = 0.06
+    b = t.bsdf(c, 0.26, 0.0, 0.6)
+    b.inputs['Coat Weight'].default_value = 1.0
+    b.inputs['Coat Roughness'].default_value = 0.04
     return t.done(b)
 
 
@@ -570,7 +575,19 @@ def mat_conductor(name, speed, period, tail, strength, offset=0.0):
 
 def mat_glass_dark():
     t = NT('car_glass')
-    return t.done(t.bsdf((0.01, 0.012, 0.015, 1), 0.06, 0.0, 0.8))
+    return t.done(t.bsdf((0.004, 0.005, 0.007, 1), 0.12, 0.0, 0.35))
+
+
+def mat_contact():
+    """Soft contact shadow / oil stain under a parked car: point attribute 'ao' 1 under the car -> 0 at the rim."""
+    t = NT('car_contact')
+    at = t.n('ShaderNodeAttribute', _attribute_type='GEOMETRY', _attribute_name='ao')
+    fac = t.math('MULTIPLY', t.math('POWER', at.outputs['Fac'], 1.6), 0.9)
+    dk = t.bsdf((0.012, 0.011, 0.010, 1), 0.9, 0.0, 0.2)
+    tr = t.n('ShaderNodeBsdfTransparent')
+    ms = t.n('ShaderNodeMixShader')
+    t.l(fac, ms.inputs[0]); t.l(tr.outputs[0], ms.inputs[1]); t.l(dk.outputs[0], ms.inputs[2])
+    return t.done(ms)
 
 
 def mat_paint(name, col):
@@ -837,6 +854,27 @@ def build_halls(M):
             for sy in (-1, 1):
                 av.cyl((hx + sx * (HALL_W / 2 - 0.4), sy * (HALL_L / 2 - 0.4), HALL_H + 1.2), 0.25, 0.4, 8)
         av.build(f'hall{i}_av', [M['avlight']])
+        # wall packs over the doors and on the gable, lit soffits under door hoods and canopies
+        wp = MB()
+        for sgn in (-1, 1):
+            xo = hx + sgn * HALL_W / 2
+            for k in (3, 8, 12, 16):
+                dy = -HALL_L / 2 + 10.0 * k + 3.0
+                wp.box((xo + sgn * 0.65, dy, 2.93), (1.0, 1.9, 0.03))           # hood soffit
+                wp.box((xo + sgn * 0.12, dy, 3.4), (0.22, 0.45, 0.3))            # wall pack over the door
+            for y in np.arange(-HALL_L / 2 + 20.0, HALL_L / 2, 30.0):
+                wp.box((xo + sgn * 0.47, y, 6.0), (0.22, 0.4, 0.3))             # wall packs on pilasters
+        ys = HALL_Y0
+        wp.box((hx + 10.5, ys - 2.4, 6.46), (15.5, 4.2, 0.03))                   # dock canopy soffit
+        wp.box((hx - 8, ys - 9.5, 6.41), (17.0, 3.0, 0.03))                      # entrance canopy soffit
+        for gx in (-20.0, -10.0, 0.0, 10.0, 20.0):
+            wp.box((hx + gx, ys - 0.47, 8.0), (0.4, 0.22, 0.3))
+        wp.build(f'hall{i}_wallpacks', [M['wallpack']])
+        for (lx, ly, lz, pw) in ((hx + 10.5, ys - 3.0, 6.2, 650.0), (hx - 8.0, ys - 9.0, 6.2, 500.0)):
+            ld = bpy.data.lights.new(f'hall{i}_wash{lx:.0f}', 'SPOT')
+            ld.energy = pw; ld.color = (1.0, 0.80, 0.60); ld.spot_size = math.radians(150); ld.spot_blend = 0.8
+            ld.shadow_soft_size = 1.2
+            lo = bpy.data.objects.new(ld.name, ld); lo.location = (lx, ly, lz); link(lo)
         # chillers: two rows of 15 on the roof
         for r, dx in enumerate((-12.5, 12.5)):
             for j in range(15):
@@ -942,6 +980,9 @@ CAR_TYPES = {
 }
 
 
+CAR_SHADOW = {}
+
+
 def car_mesh(M, kind):
     """A parked car at real scale, length along +y (nose at +y): shaped body, glass cabin with tumblehome,
     roof panel, four tyres with alloy faces, bumpers, lamps, mirrors. mi: 0 paint (object colour), 1 glass,
@@ -982,6 +1023,16 @@ def car_mesh(M, kind):
             mb.box((s * 0.66, -0.9, 1.89), (0.05, 2.4, 0.05), mi=4)          # roof rails
     ob = mb.build('car_' + kind, [M['car_paint'], M['car_glass'], M['tyre'], M['rim'], M['trim'], M['lens_head'],
                                   M['lens_tail']])
+    # soft contact shadow plate (separate mesh, instanced with the car)
+    yF0 = max(p[0] for p in body); yR0 = min(p[0] for p in body); hw0 = max(p[2] for p in body)
+    V = []; AO = []
+    for (a, b, v) in ((hw0 - 0.1, 0.0, 1.0), (hw0 + 0.55, 0.65, 0.0)):
+        V += [(-a, yR0 + 0.1 - b, 0.004), (a, yR0 + 0.1 - b, 0.004), (a, yF0 - 0.1 + b, 0.004), (-a, yF0 - 0.1 + b, 0.004)]
+        AO += [v] * 4
+    F = [(0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3)]
+    sh = mesh_object('carsh_' + kind, V, F, [M['car_contact']], attrs={'ao': AO})
+    CAR_SHADOW[kind] = sh.data
+    bpy.data.objects.remove(sh)
     add_bevel(ob, 0.03, 1)
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
@@ -1004,7 +1055,8 @@ def build_vehicles(M):
 
     def place(k, x, y, rz, kind=None):
         kind = kind or kinds[int(rc.integers(0, len(kinds)))]
-        ob = instance(protos[kind], f'car{k}', (x, y, 0.08), rz)
+        ob = instance(protos[kind], f'car{k}', (x, y, 0.185), rz)
+        instance(CAR_SHADOW[kind], f'carsh{k}', (x, y, 0.185), rz)
         col = CAR_PAINTS[int(rc.choice(len(CAR_PAINTS), p=w))][0]
         ob.color = lin(*col)
         return ob
@@ -1541,7 +1593,7 @@ def setup_render(scene, args):
     c.sample_clamp_direct = 0.0; c.sample_clamp_indirect = 4.0
     c.blur_glossy = 1.0
     c.caustics_reflective = False; c.caustics_refractive = False
-    c.use_light_tree = False          # only the sun + sky light the scene; fixtures are not sampled
+    c.use_light_tree = True           # sun + sky + the small gable wash lights; emissive fixtures are not sampled
     c.use_auto_tile = False
     c.volume_max_steps = 16
     vs = scene.view_settings
@@ -1593,6 +1645,8 @@ def materials():
     M['trim'] = mat_simple('trim', lin(28, 29, 30), 0.6, noise_amt=0.03)
     M['lens_head'] = mat_simple('lens_head', lin(200, 204, 206), 0.15, noise_amt=0.02)
     M['lens_tail'] = mat_simple('lens_tail', lin(92, 26, 24), 0.2, noise_amt=0.02)
+    M['car_contact'] = mat_contact()
+    M['wallpack'] = mat_emit('wallpack', WARMW, 14.0)
     M['line_paint'] = mat_simple('line_paint', lin(196, 194, 184), 0.75, noise_amt=0.3, nscale=0.5)
     M['plinth'] = mat_simple('plinth', lin(168, 152, 128), 0.85, noise_amt=0.2, nscale=0.5, bump=0.2)
     M['louvre'] = mat_louvre()
