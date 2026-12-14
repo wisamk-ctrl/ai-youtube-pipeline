@@ -55,3 +55,13 @@ def test_the_first_comment_carries_the_channels_answer():
          "answer": "Our pick: monitor, because 17 states saw agents file claims."}
     assert social.first_comment_line(e).endswith("\n\nOur pick: monitor, because 17 states saw agents file claims.")
     assert social.first_comment_line({"lang": "en"}) == ""
+
+
+def test_a_late_platform_catch_up_does_not_restart_the_gap():
+    """Founder 2026-12-14: Short 2 went out Sun 15:29; its TikTok and LinkedIn followed Mon 05:34 once approved.
+    The gap counts from the clip's first post, so the next clip may go Mon 11:29, not Tue 01:34."""
+    first = _e("2026-W51#1", at="2026-12-13T15:29:00Z")
+    first["posts"]["tiktok"] = {"status": "posted", "at": "2026-12-14T05:34:00Z"}
+    queue = [first, _e("2026-W51#2", due="2026-12-14T05:00:00Z")]
+    assert social.spacing_ok(queue[1], queue, datetime(2026, 12, 14, 12, 23, tzinfo=timezone.utc), {}) == ""
+    assert "one clip per 20 h" in social.spacing_ok(queue[1], queue, datetime(2026, 12, 14, 10, 23, tzinfo=timezone.utc), {})

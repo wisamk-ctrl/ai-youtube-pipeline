@@ -1807,3 +1807,7 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Hashtags:** the Short's own place, company or regulator tags first; `social.topic_only` tags only when named.
 - **Carousel:** a question slide about the reader's company, and `carousel` action `instagram` posts the slides.
 - Tests: `tests/test_social_spacing.py`, `tests/test_carousel.py`.
+
+- **2026-12-14 — a late platform post restarted the clip gap.** Short 2's TikTok/LinkedIn went out 14 h after its
+  YouTube post (approved later), and spacing counted from that, pushing the next three Shorts to 02:00 Gulf.
+  Spacing now counts from each clip's first post (`social.first_posted`, test_social_spacing.py).

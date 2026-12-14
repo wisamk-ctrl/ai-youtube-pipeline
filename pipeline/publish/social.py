@@ -936,6 +936,13 @@ def last_posted(e: dict[str, Any]) -> datetime | None:
     return max(ats) if ats else None
 
 
+def first_posted(e: dict[str, Any]) -> datetime | None:
+    """When the clip first went out anywhere. Spacing counts from here: a platform that catches up later (approved
+    later, or retried) must not restart the gap (founder 2026-12-14)."""
+    ats = [_ts(r["at"]) for r in e.get("posts", {}).values() if r.get("status") == "posted" and r.get("at")]
+    return min(ats) if ats else None
+
+
 def spacing_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime, s: dict[str, Any]) -> str:
     """Empty when `e` may go out now; else why it waits (Instagram review 2026-12-13: three Reels in eight minutes
     on 3 Dec drew 120, 7 and 6 views). At most one clip per `min_gap_hours` across the queue, and the other
@@ -946,7 +953,7 @@ def spacing_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime, s:
     gap, twin = float(s.get("min_gap_hours", 20)), float(s.get("twin_gap_hours", 24))
     key = story_key(e["id"])
     for x in queue:
-        at = last_posted(x) if x is not e else None
+        at = first_posted(x) if x is not e else None
         if not at:
             continue
         if now - at < timedelta(hours=gap):
