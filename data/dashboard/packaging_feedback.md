@@ -5,7 +5,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (238)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (248)
 - Microsoft Sets Copilot Deadline (111)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
