@@ -2049,7 +2049,7 @@ clips:
     cream, sand, terracotta, grey'
   - '#D946EF magenta and #F59E0B amber LED crown bands on a few towers (no edge strips)'
   - '#D9B13B gold LED fins and uplight on the hero crown only'
-  loop_score: 2.05
+  loop_score: 2.04
 - slug: usage-bill-printer
   key: receipt printer beside server rack feeding blank paper onto a floor pile
   says: 'Using AI runs up a bill: every pulse of compute through the rack prints a little more receipt, and the paper keeps
