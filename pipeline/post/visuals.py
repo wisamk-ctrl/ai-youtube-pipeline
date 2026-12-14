@@ -73,15 +73,37 @@ _SENTENCE_END = re.compile(r"[.!?؟:؛…]\W*$")
 def mid_sentence(script: str) -> list[bool]:
     """For each shot marker (extract_shots order): does it fire inside a sentence, i.e. is the last spoken text before
     it not the end of a sentence? A marker at the very start fires at a sentence start."""
-    from pipeline.script_format import MARKER_RE, parse_shot, spoken_text
-    out: list[bool] = []
+    return [m for m, _ in _marker_context(script)]
+
+
+def _marker_context(script: str) -> list[tuple[bool, list[str]]]:
+    """(mid-sentence?, the first spoken words after it) for each shot marker, in extract_shots order."""
+    from pipeline.script_format import MARKER_RE, parse_shot, spoken_text, spoken_words
+    out: list[tuple[bool, list[str]]] = []
     last, pos = "", 0
     for m in MARKER_RE.finditer(script):
         said = spoken_text(MARKER_RE.sub(" ", script[pos:m.start()])).strip()
         last = said or last
         pos = m.end()
         if parse_shot(m.group("body")):
-            out.append(bool(last) and not _SENTENCE_END.search(last))
+            after = spoken_words(spoken_text(MARKER_RE.sub(" ", script[m.end():m.end() + 400])))[:3]
+            out.append((bool(last) and not _SENTENCE_END.search(last), after))
+    return out
+
+
+_HARAKAT = re.compile(r"[\u064B-\u0652\u0640]")
+
+
+def _norm(word: str) -> str:
+    w = re.sub(r"\{[^}]*\}", "", word)
+    return re.sub(r"[^\w]", "", _HARAKAT.sub("", w)).lower()
+
+
+def transcript_words(segments: list[tuple[float, float, str]]) -> list[str]:
+    """The transcript's words, in the same order and count as word_clock's times."""
+    out: list[str] = []
+    for _, _, text in segments:
+        out += (_GLOSS.sub(" ", text) if _ARABIC.search(text) else text).split() or [""]
     return out
 
 
@@ -106,20 +128,32 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
     show: there the avatar video sits in the render, everywhere else is a visual. Minimal-face
     trimming does not move them."""
     marks = extract_shots(script)
-    mid = mid_sentence(script)
+    context = _marker_context(script)
     total_words = max(1, count_spoken_words(script))
     segs = read_srt(srt)
     clock = word_clock(segs)
+    heard = [_norm(w) for w in transcript_words(segs)]
     starts = [a for a, _, _ in segs]
 
-    def at(word: int, inside: bool = False) -> float:
+    def find(i0: int, after: list[str], reach: int = 25) -> int | None:
+        """The transcript word nearest i0 where the marker's next words are heard."""
+        want = [_norm(w) for w in after if _norm(w)]
+        if not want:
+            return None
+        hits = [j for j in range(max(0, i0 - reach), min(len(heard), i0 + reach + 1))
+                if heard[j:j + len(want)] == want]
+        return min(hits, key=lambda j: abs(j - i0)) if hits else None
+
+    def at(word: int, inside: bool = False, after: list[str] | None = None) -> float:
         if clock:
-            t = clock[min(len(clock) - 1, round(word * len(clock) / total_words))]
+            i0 = min(len(clock) - 1, round(word * len(clock) / total_words))
+            t = clock[i0]
             if inside:
-                # A shot that fires inside a sentence (a number after «...مجموعها [Pause]») keeps its word's own time:
-                # snapped to the next sentence's start it met the next shot there, had no length and was dropped
-                # (W51 draft, 2026-12-14: the 6 trillion card), or came seconds late (the 100 staff card).
-                return t
+                # A shot that fires inside a sentence (a number after «...مجموعها [Pause]») goes where its own words
+                # are heard, never to a sentence start: snapped there it met the next shot, had no length and was
+                # dropped (W51 draft, 2026-12-14: the 6 trillion card), or came seconds late (the 100 staff card).
+                j = find(i0, after or [])
+                return clock[j] if j is not None else t
             near = min(starts, key=lambda s: abs(s - t))
             return near if abs(near - t) <= snap else t
         return word / wpm * 60 * (duration / max(1e-6, total_words / wpm * 60))
@@ -129,8 +163,17 @@ def plan(script: str, duration: float, srt: Path | None = None, wpm: int = 130,
         return [Shot("face", "", "", 0.0, duration)]
     if marks[0].at_word > 0:
         shots.append(Shot("face", "", "", 0.0, 0.0))
+    prev = -1.0
     for k, mk in enumerate(marks):
-        t = 0.0 if mk.at_word == 0 else at(mk.at_word, k < len(mid) and mid[k])
+        inside, after = context[k] if k < len(context) else (False, [])
+        t = 0.0 if mk.at_word == 0 else at(mk.at_word, inside, after)
+        if t <= prev and mk.at_word > marks[k - 1].at_word and clock:
+            # Snapped back onto (or before) the shot before it: that shot would lose all its time. Take the word's
+            # own time instead, and never less than the shot before it plus a moment.
+            i0 = min(len(clock) - 1, round(mk.at_word * len(clock) / total_words))
+            j = find(i0, after)
+            t = max(clock[j] if j is not None else clock[i0], prev + 0.5)
+        prev = t
         mode = "visual" if mk.mode == "corner" and not corner else mk.mode
         shots.append(Shot(mode, mk.kind, mk.payload, t, t))
     # Close each shot at the next one's start; drop zero-length shots, then merge slivers forward.
@@ -361,7 +404,7 @@ def lint(shots: list[Shot], std: dict[str, Any] | None = None) -> dict[str, Any]
     for s in shots:
         if s.mode == "face" and s.seconds > max_face:
             warnings.append(f"{s.seconds:.0f}s face stretch at {s.start:.0f}s (max {max_face}s)")
-        if s.mode != "face" and s.seconds > max_visual and s.kind not in CHARTS:
+        if s.mode != "face" and s.seconds > max_visual and s.kind not in CARDS:   # cards: max_card_seconds below
             warnings.append(f"{s.seconds:.0f}s {s.kind} shot at {s.start:.0f}s (max {max_visual}s; the clip will loop or hold)")
         if s.kind in ("source", "number", "title") and s.seconds > std.get("max_card_seconds", 5) + 1.5:
             warnings.append(f"{s.seconds:.0f}s {s.kind} card at {s.start:.0f}s (max {std.get('max_card_seconds', 5)}s still)")

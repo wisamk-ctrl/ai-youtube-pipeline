@@ -1182,6 +1182,16 @@ LIBRARY_LOOK = {"data", "blue", "violet", "gold", "golden", "cyan", "magenta", "
                 "across", "around", "beside", "large", "long", "small", "one"}
 
 
+def _key_words(t: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", t.lower()))
+
+
+def named_clips(payloads: list[str], lib: list[tuple[str, str]]) -> set[tuple[str, str]]:
+    """The library clips that some stock shot asks for by their exact key."""
+    asked = {_key_words(p) for p in payloads}
+    return {c for c in lib if _key_words(c[0]) in asked}
+
+
 def library_pick(payload: str, lib: list[tuple[str, str]], by_key_only: set[str] = frozenset()) -> tuple[str, str] | None:
     """The library clip a stock shot should take before any search, or None.
 
@@ -1361,6 +1371,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     own_urls = {u for us in own.values() for u in us}
     own_urls |= {str((lib_info.get(u) or {}).get(f)) for u in own_urls for f in ("url", "source_url", "url_1080")}
     lib_left = [c for c in library_clips() if c[1] not in own_urls]
+    # Clips a stock shot names by key are kept for that shot: an earlier failed search's fallback took «blue-hour Gulf
+    # office» before the shot that asked for it, which then fell back itself (W51 re-render, 2026-12-14).
+    reserved = named_clips([s.payload for s in shots if s.mode != "face" and s.kind == "stock"], lib_left)
     by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
     library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
     if search:
@@ -1436,7 +1449,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
         # A deliberate house shot (kind motion, "house animation") names no subject, so no library clip fits it: it
         # once matched "coins falling, dark background, animation" on the word "animation" and put that clip (a desk
         # bell in a hall) over the s3e03 sign-off (2026-12-02).
-        fits = [] if s.kind == "motion" else [c for c in lib_left if relevance(s.payload, c[0]) is not None]
+        fits = [] if s.kind == "motion" else [c for c in lib_left if relevance(s.payload, c[0]) is not None
+                                                 and (c not in reserved or _key_words(c[0]) == _key_words(s.payload))]
         while fits:
             key, url = fits.pop(0)
             lib_left.remove((key, url))

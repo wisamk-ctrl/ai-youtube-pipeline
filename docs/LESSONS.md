@@ -1839,3 +1839,10 @@ Merged together for one review, two faults appeared that no single branch had.
   (`shot_gate.fallbacks_md`, `fallbacks.md` in the edit comment).
 - **Shorts opened on hand-over lines** («طيب، والخبر التاني؟», «وهلّأ نروح للاستثمارات»), inside the section dissolve. A Short
   now starts on the story's own first sentence (`shorts.is_hand_over`).
+- **Re-render follow-up (same day).** The 6 trillion card was still lost. The word clock ran a few words late, and the
+  next shot snapped back onto the card. Now a mid-sentence card is found where its own words are heard in the captions,
+  and no shot may snap back onto the shot before it (test `test_a_mid_sentence_card_is_found_by_its_words_when_the_clock_drifts`).
+  The new fallback list then showed two more causes:
+  - NEVER bans «rocket», «launch», «microphone» and «orbit» in a stock search, so check new searches against it.
+  - A failed search's fallback took a library clip that a later shot named by key. Clips named by key are now kept for
+    their shot (`named_clips`).
