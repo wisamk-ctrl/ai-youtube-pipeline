@@ -665,3 +665,13 @@ def test_a_split_library_shot_continues_its_clip(tmp_path):
         return sum(abs(p - q) for p, q in zip(x, y)) / len(x)
     assert diff(first_frame(b), frame_at(2.0)) < diff(first_frame(a), frame_at(2.0))
     assert diff(first_frame(a), first_frame(b)) > 1
+
+
+def test_a_library_clip_beats_a_stock_clip_the_last_render_kept():
+    # W51 drafts (2026-12-14): a search naming «exploded isometric tower...» by key got the Golden Gate twice, because
+    # the last render had kept that stock clip for the search and a kept clip was taken before the library.
+    tower = "exploded isometric tower of four slabs, gold cables"
+    assert visual_assets.library_wins(tower, "kept from the last render", set(), {tower})
+    assert visual_assets.library_wins(tower, "kept from the last render", {tower}, set())   # second part of a split
+    assert not visual_assets.library_wins(tower, "pinned", set(), {tower})                  # the founder's pin stays
+    assert not visual_assets.library_wins("server racks", "kept from the last render", set(), {tower})
