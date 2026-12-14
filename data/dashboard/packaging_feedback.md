@@ -5,7 +5,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (251)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (253)
 - Microsoft Sets Copilot Deadline (114)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
@@ -24,15 +24,17 @@ Names in the title (in 3+ Shorts), by median views against 25 overall:
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
+- Microsoft Sets Copilot Deadline (90%)
 - OpenAI Revenue Growth Stalls (89%)
-- Air Force Cloud Hack Reported (62%)
 
-## Episodes (3 with retention data)
+## Episodes (5 with retention data)
 
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 95 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 63 views, 22% viewed on average, +1 subscribers
-- The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 8% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 63 views, 21% viewed on average, +1 subscribers
+- The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 7% viewed on average, +1 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 31 views, 6% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 13 views, 35% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 269 of 2183 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 305 of 2488 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
