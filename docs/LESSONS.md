@@ -1811,3 +1811,14 @@ Merged together for one review, two faults appeared that no single branch had.
 - **2026-12-14 — a late platform post restarted the clip gap.** Short 2's TikTok/LinkedIn went out 14 h after its
   YouTube post (approved later), and spacing counted from that, pushing the next three Shorts to 02:00 Gulf.
   Spacing now counts from each clip's first post (`social.first_posted`, test_social_spacing.py).
+
+## B-roll loop seams: moving vehicles must all look the same (2026-12-14)
+- Two of the 4K v3 masters looped with a visible pop. In `saudi-desert-buildout`, the lead tipper turned from an orange
+  cab to a white one at the loop point. In `uae-skyline-dusk`, a white SUV became a dark saloon. The cause: a conveyor or
+  `mover()` loop puts instance k at t=1 where instance k+1 stood at t=0. Any per-k palette, or an Object Info
+  "Random" paint, therefore changes a vehicle's colour or model at the seam. Fix: one model and one paint per lane. Vary
+  colour between lanes or sets, never within a loop. Shipped in broll3d PRs #345 (one truck livery) and #346 (fixed paint
+  per car model).
+- The whole-frame seam mean diff missed both pops (4.0 vs 4.06/3.84; 3.27 vs 3.13/3.15). The quality gate for any clip
+  with moving vehicles is now a zoomed crop of the traffic across frames 298, 299, 0 and 1, checked by eye, plus the
+  crop's pair diffs: the seam pair must match its neighbours.
