@@ -442,20 +442,21 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   status, by hand from the "WhatsApp kit" issue. WhatsApp alerts are dropped (CallMeBot was full).
 
 ## Evergreen release calendar (founder 2026-12-14; replaces explainers/RELEASE_PLAN_2026-12-08.md)
-- **Every Thursday:** English 17:00 Gulf from Thu 17 Dec; the Arabic edition 18:00 Gulf from Thu 24 Dec (voiced in the
-  trained ElevenLabs voice after the 20 Dec credit reset, heard by the founder first), one week behind the English.
+- **Every Thursday, both editions together:** English 17:00 Gulf, Arabic 18:00 Gulf, from Thu 17 Dec. The Arabic is
+  voiced in the trained ElevenLabs voice and heard by the founder first; the founder tops up ElevenLabs credits for
+  the first one (about 19,000 a 20-minute episode; the plan resets on 20 Dec).
 - **Order:** AI in the Gulf first (the topics that perform best on Instagram), then For decision makers, then AI Explained.
 
-| Thu | English 17:00 | Arabic 18:00 |
-|---|---|---|
-| 17 Dec | S2 ep 4 Sovereign AI | — |
-| 24 Dec | S2 ep 5 Gulf data centres | S2 ep 4 Sovereign AI |
-| 31 Dec | S2 ep 6 AI rules in the Gulf | S2 ep 5 |
-| 7 Jan | S2 ep 2 Who runs AI in the UAE | S2 ep 6 |
-| 14 Jan | S2 ep 3 Saudi Arabia's build-out | S2 ep 2 |
-| 21 Jan | S2 ep 1 Arabic AI models | S2 ep 3 |
-| 28 Jan | S2 ep 7 Beyond the UAE and Saudi Arabia | S2 ep 1 |
-| then | S3 ep 1-5, then S1 ep 1-7 | one week behind |
+| Thu | Episode (English 17:00, Arabic 18:00) |
+|---|---|
+| 17 Dec | S2 ep 4 Sovereign AI |
+| 24 Dec | S2 ep 5 Gulf data centres |
+| 31 Dec | S2 ep 6 AI rules in the Gulf |
+| 7 Jan | S2 ep 2 Who runs AI in the UAE |
+| 14 Jan | S2 ep 3 Saudi Arabia's build-out |
+| 21 Jan | S2 ep 1 Arabic AI models |
+| 28 Jan | S2 ep 7 Beyond the UAE and Saudi Arabia |
+| then | S3 ep 1-5, then S1 ep 1-7 |
 
 ## Evergreen explainers (2026-11-30)
 - **Series 2 "AI in the Gulf" (7):** council-reviewed scripts in `explainers/series-2-ai-in-the-gulf/`, render folders
