@@ -1,7 +1,7 @@
 [
   {
     "kind": "onscreen",
-    "text": "The chips. The cloud. The rules. Whose are they?",
+    "text": "US + China: more than 90% of global AI data-centre capacity (Tony Blair Institute)",
     "at": 0.0,
     "seconds": 6.0,
     "png": "card_01_onscreen.png"
@@ -16,64 +16,57 @@
   {
     "kind": "onscreen",
     "text": "Tony Blair Institute: sovereignty \"is about strategic agency, not self-sufficiency\"",
-    "at": 106.84,
+    "at": 180.84,
     "seconds": 6.0,
     "png": "card_05_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Why every country wants it",
-    "at": 124.04,
-    "seconds": 61.077142857142874,
+    "at": 237.0,
+    "seconds": 112.42,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Three Gulf playbooks",
-    "at": 185.92,
-    "seconds": 135.07999999999996,
+    "at": 350.22,
+    "seconds": 304.49714285714276,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "How US export rules work",
-    "at": 321.8,
-    "seconds": 119.82000000000001,
+    "at": 655.52,
+    "seconds": 306.5361904761906,
     "png": "topic_03.png"
-  },
-  {
-    "kind": "onscreen",
-    "text": "Timeline: Jan 2025 Diffusion Rule → May 2025 not enforced → Nov 2025 chip approvals → Jul 2026 UAE upgrade → Nov 2026 rule formally rescinded",
-    "at": 343.1,
-    "seconds": 6.0,
-    "png": "card_11_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Owned and rented layers",
-    "at": 442.42,
-    "seconds": 115.12000000000008,
+    "at": 962.85,
+    "seconds": 256.1266666666667,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Muhanad Seloom: \"who holds the off-switch\"",
-    "at": 460.59,
+    "at": 1013.98,
     "seconds": 6.0,
     "png": "card_14_onscreen.png"
   },
   {
-    "kind": "onscreen",
-    "text": "Wissam's view",
-    "at": 514.74,
-    "seconds": 6.0,
-    "png": "card_17_onscreen.png"
+    "kind": "question",
+    "text": "But every good CIO asks a vendor one question: what happens if this relationship changes?",
+    "at": 1185.24,
+    "seconds": 7.0,
+    "png": "question_01.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 558.34,
-    "seconds": 46.68866699999997,
+    "at": 1219.78,
+    "seconds": 46.31933299999987,
     "png": "topic_05.png"
   }
 ]
