@@ -117,3 +117,31 @@ def test_the_topic_filter_spares_clips_due_before_the_tests_start():
     assert social.platform_rule(tamm, "tiktok", [tamm], datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc), s) == ("", "")
     new = _e("2026-12-16-brk-x-en#1", "2026-12-16T09:00:00Z", title="EU leader urges AI limits")
     assert social.platform_rule(new, "tiktok", [new], datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc), s)[0] == "skip"
+
+
+PAGE = ("Updated in real time. Overview Viewers Engagement One cloud or two? Microsoft Outage Grounds IndiGo #UAE "
+        "Posted on 14/12/2026 1,085 29 2 3 4 Video views 1,085 Total play time 0h:05m:40s Average watch time 5.6s "
+        "Watched full video 2.4% New followers 9 Retention rate Most viewers stopped watching at 0:01.")
+
+
+def _tt():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tt", "scripts/tiktok_tracker.py")
+    tt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tt)
+    return tt
+
+
+def test_the_studio_page_text_is_parsed_in_code():
+    got = _tt().parse_studio(PAGE)
+    assert got == {"views": "1085", "avg_watch_s": "5.6", "watched_to_end_pct": "2.4", "follows": "9",
+                   "likes": "29", "comments": "2", "shares": "3"}
+    assert _tt().parse_studio("Log in to TikTok") == {}
+
+
+def test_a_reading_fills_its_row_once():
+    tt = _tt()
+    rows = [{**{c: "" for c in tt.COLUMNS}, "id": "a#1", "video_id": "77", "posted_at": "2026-12-16T13:23:00Z"}]
+    rows = tt.record(rows, {"77": PAGE}, datetime(2026, 12, 19, 14, tzinfo=timezone.utc))
+    assert rows[0]["views"] == "1085" and rows[0]["read_at"] == "2026-12-19T14:00:00Z"
+    assert tt.record(rows, {"77": "Log in"}, datetime(2026, 12, 20, tzinfo=timezone.utc))[0]["views"] == "1085"
