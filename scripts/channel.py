@@ -410,10 +410,18 @@ def report(keep: bool = True) -> None:
     if best:
         lines += ["", f"Best Short this week: **{best[0][1]}** (+{best[0][3]} views). Its topic and opening line are "
                   "worth repeating."]
+    # The two newest episodes YouTube already has a retention curve for. A new episode has none for its first 2-3
+    # days (YouTube Analytics lags, and needs enough views), so taking just the newest two left both charts empty
+    # from 11 to 14 Dec 2026 while older episodes had curves.
     eps = [v for v in vids if v["status"].get("privacyStatus") != "private"
-           and seconds(v["contentDetails"].get("duration")) > 180][:2]
-    curves = [(v["snippet"]["title"][:50], retention_curve(tok, v["id"]), seconds(v["contentDetails"].get("duration")))
-              for v in eps]
+           and seconds(v["contentDetails"].get("duration")) > 180][:8]
+    curves = []
+    for v in eps:
+        c = retention_curve(tok, v["id"])
+        if c:
+            curves.append((v["snippet"]["title"][:50], c, seconds(v["contentDetails"].get("duration"))))
+        if len(curves) == 2:
+            break
     ret = [(t, retention_points(c, n)) for t, c, n in curves]
     if any(r for _, r in ret):
         lines += ["", "### Where viewers leave", "", *[f"- **{t}**: {r}" for t, r in ret if r],
