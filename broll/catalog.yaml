@@ -1810,6 +1810,7 @@ clips:
   - warm white 2700-3300K (wall packs, office floors)
   - violet/indigo shadow and haze bias
   - late-afternoon desert sky
+  loop_score: 5.3
 - slug: subsea-cable
   key: armoured subsea fibre cable on Gulf seabed, cyan pulse
   says: 'The internet and Gulf data flows physically run through armoured fibre cables lying on the seabed: light pulses
