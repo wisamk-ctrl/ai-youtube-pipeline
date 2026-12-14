@@ -531,14 +531,17 @@ def source_rate(src: Path) -> float:
         return 0.0
 
 
-def stock_clip(src: Path, seconds: float, dest: Path, w: int, h: int, fps: int) -> Path:
+def stock_clip(src: Path, seconds: float, dest: Path, w: int, h: int, fps: int, offset: float = 0.0) -> Path:
+    """`offset`: start this many seconds into the (looped) source, so the second part of a split shot continues the
+    first part's clip instead of starting it again."""
     n = max(1, round(seconds * fps))
     # A source faster than the episode (50 or 60 a second) has its extra frames dropped before the scale, not after
     # it: the same frames are kept either way, and the dropped ones are no longer scaled to the picture's size first
     # (2026-12-02, tests/test_stock_rate.py). A slower source is scaled first: it has fewer frames than the episode.
     first, later = (f"fps={fps},", "") if source_rate(src) > fps + 0.5 else ("", f"fps={fps},")
+    skip = (f"trim=start={offset:.3f},setpts=PTS-STARTPTS,",) if offset > 0 else ("",)
     _ff("-stream_loop", "-1", "-i", str(src),
-        "-vf", f"{first}scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},{later}eq=brightness=-0.03:saturation=0.95,scale=out_range=tv,setsar=1",
+        "-vf", f"{skip[0]}{first}scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},{later}eq=brightness=-0.03:saturation=0.95,scale=out_range=tv,setsar=1",
         "-frames:v", str(n), *_enc(fps), str(dest))
     return dest
 
@@ -1376,6 +1379,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     reserved = named_clips([s.payload for s in shots if s.mode != "face" and s.kind == "stock"], lib_left)
     by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
     library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
+    lib_served: dict[str, tuple[Path, float]] = {}   # search → (library clip, seconds shown so far)
     if search:
         with TIMER.detail("visuals: stock search + parallel download"):
             prefetch_stock([(s.payload, s.seconds + 0.5) for s in shots if s.mode != "face" and s.kind in ("stock", "generated")
@@ -1473,6 +1477,15 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     def library_first(n: int, s, secs: float, dest: Path) -> Path | None:
         """A stock shot whose search names one of our library clips (library_pick) takes that clip before any search,
         while the clip is still unused in this episode (founder 2026-12-12: our own clips, old and new)."""
+        prior = lib_served.get(s.payload)
+        if prior and any(x.startswith("split: part") for x in s.notes):
+            # The second part of a long shot cut in two (visuals.plan) continues the first part's library clip from
+            # where it stopped (our clips are seamless loops). It used to look for an unused clip of the same key,
+            # found none and fell back to the network animation (W51 re-render, 2026-12-14).
+            src, until = prior
+            s.notes.append("our own library clip, continued from the part before")
+            lib_served[s.payload] = (src, until + s.seconds)
+            return stock_clip(src, secs, dest, w, h, fps, offset=until)
         pick = library_pick(s.payload, lib_left, by_key_only)
         while pick:
             lib_left.remove(pick)
@@ -1486,6 +1499,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                 s.notes.append(f"our own library clip «{key}»")
                 library_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
                                      "search": s.payload, "key": key, "url": url})
+                lib_served[s.payload] = (src, s.seconds)
                 return stock_clip(src, secs, dest, w, h, fps)
             pick = library_pick(s.payload, lib_left, by_key_only)
         return None
@@ -1518,6 +1532,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     # a stock pick made under older footage rules is chosen again (2026-11-30: cartoon students and a
                     # chalkboard came back from the cache after the NEVER words were added)
                     stale = stale or (s.kind == "stock" and meta.get("rules") != STOCK_RULES)
+                    # the second part of a long library shot continues the library clip; a stock clip cached for it
+                    # by an older render (the Golden Gate under a Saudi line, W51 draft 2026-12-14) is not reused
+                    stale = stale or (s.kind == "stock" and rep > 1 and s.payload in lib_served)
                     if (meta.get("id") or meta.get("credit")) and not stale and (not meta.get("id") or str(meta["id"]) not in used):
                         if meta.get("id"):
                             used.add(str(meta["id"]))
@@ -1648,6 +1665,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
                     pin, why = next_pin(s.payload, pins, last, used)
+                    # the second part of a library shot continues that clip, whatever the last render kept for it
+                    if s.kind == "stock" and s.payload in lib_served and why != "pinned":
+                        pin = None
                     # a pinned or kept clip stays; otherwise our own library clip of the same subject comes first
                     mine = library_first(n, s, secs, dest) if s.kind == "stock" and not pin else None
                     if mine:

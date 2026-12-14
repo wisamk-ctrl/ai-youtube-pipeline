@@ -141,12 +141,17 @@ def measure(path: Path, start: float | None = None, end: float | None = None) ->
     return {k: float(stats[k]) for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")}
 
 
+PEAK_CEILING_DB = -2.05   # sample-peak ceiling after loudnorm (headroom for the encoder's overshoot)
+
+
 def normalise(src: Path, dest: Path, lufs: float = -14.0, tp: float = -1.5, lra: float = 7.0) -> Path:
     """Two-pass loudnorm: measure, then apply with the measured values (linear when it can be)."""
     m = measure(src)
     af = (f"loudnorm=I={lufs}:TP={tp}:LRA={lra}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
-          f"aresample={RATE}")
+          # Headroom for the AAC encode after this: at -1.5 dBTP the W51 draft (2026-12-14) still came out at +0.2 dBFS
+          # in one spot. A fast limiter keeps every sample at or under -2 dBFS; it only touches the rare spikes.
+          f"aresample={RATE},alimiter=limit={10 ** (PEAK_CEILING_DB / 20):.4f}:level=disabled:attack=1:release=50")
     _ff("-i", str(src), "-vn", "-af", af, "-c:a", "pcm_s16le", str(dest))
     log.info("Loudness %.1f LUFS → %.1f LUFS target (TP %.1f dBTP)", m["input_i"], lufs, m["input_tp"])
     return dest

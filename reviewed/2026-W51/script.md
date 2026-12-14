@@ -162,7 +162,7 @@
 
 هاد الجزء رأيي الشخصي، مش خبر.
 
-[Visual: stock AI accelerator chip glowing on a dark board, macro]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 اللي بيبني موديل قوي هو المسؤول عنه، زي ما مصنّع السيارة مسؤول عن الفرامل.
 
 [Visual: stock macro patch cords, one pulse stopped at an inline filter]
