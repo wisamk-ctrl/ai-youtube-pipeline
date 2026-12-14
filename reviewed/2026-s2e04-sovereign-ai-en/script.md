@@ -486,6 +486,7 @@ Seloom calls the shortage of engineers the region's real limit.
 
 [Visual: title Atlantic Council: "continued reliance on expatriate talent"]
 The Atlantic Council names "continued reliance on expatriate talent" as a trade-off for the UAE.
+[Visual: title Who funded the report: Google; UAE Embassy support for its GeoTech Center]
 It is worth knowing that Google supported that report, and that the Atlantic Council's GeoTech Center also receives UAE Embassy support. [Pause]
 [Visual: stock graduate engineers at a university graduation]
 This is the layer money alone cannot buy quickly. Engineers take years to train.
