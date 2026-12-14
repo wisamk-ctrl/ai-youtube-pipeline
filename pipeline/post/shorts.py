@@ -140,6 +140,18 @@ def _time_sentences(sents: list[_Sentence], caps: list[tuple[float, float, str]]
     return caps[k - 1][0] if 0 < k <= len(caps) else after
 
 
+# Lines that hand over from one story to the next: fine in the episode, a weak first line for a Short.
+_HAND_OVER = re.compile(r"(نبلّ?ش|نرو?ح|الخبر الت[اث]ني|خلّ?ينا|وهلّ?أ|هلّ?أ،|^طيب|^now\b|^next\b|let'?s (start|turn|move)|"
+                        r"moving on|^from .+ to\b|^and now\b)", re.I)
+
+
+def is_hand_over(sentence: str) -> bool:
+    """A short sentence (at most eight words) that only moves the episode along: «طيب، والخبر التاني؟»,
+    «وهلّأ نروح للاستثمارات.», "Now to the money."."""
+    s = sentence.strip()
+    return 0 < len(s.split()) <= 8 and bool(_HAND_OVER.search(s))
+
+
 def pick_spans(script: str, srt: Path | None, count: int = 3, min_s: float = 30.0, max_s: float = 58.0,
                target_s: float = 45.0, skip_intro: frozenset[str] = frozenset()) -> list[Span]:
     """Up to `count` one-story spans, each starting at its section's first sentence and ending at a
@@ -170,7 +182,9 @@ def pick_spans(script: str, srt: Path | None, count: int = 3, min_s: float = 30.
         a = starts[0]
         # A Short with its own opening line starts on the story's second sentence: the first is the
         # episode's hand-over ("From the US to Saudi Arabia…"), which reads as a clip of something longer.
-        if title.strip().lower() in skip_intro and len(bounds) > 2:
+        # So does any Short whose story opens on a hand-over (W51 draft, 2026-12-14: «طيب، والخبر التاني؟»).
+        opener = " ".join(sents[0].words)
+        if (title.strip().lower() in skip_intro or is_hand_over(opener)) and len(bounds) > 2:
             a, bounds = bounds[0], bounds[1:]
         ok = [b for b in bounds if min_s <= b - a <= max_s and b <= nxt + 1e-3]
         if not ok:

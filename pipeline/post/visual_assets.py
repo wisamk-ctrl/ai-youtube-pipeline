@@ -250,9 +250,12 @@ def number_html(figure: str, label: str, w: int, h: int, theme: Theme | None = N
     t = theme or HOUSE
     # Arabic letters reach below the line (the tail of ي and ن): at line-height 1 the gold fill, clipped to the text
     # box, cut them off (founder 2026-12-06: «سنتين» cut at the bottom)
-    lh = "1.35" if re.search(r"[\u0600-\u06FF]", figure) else "1.0"
+    arabic = bool(re.search(r"[\u0600-\u06FF]", figure))
+    lh = "1.35" if arabic else "1.0"
+    # An Arabic figure reads right to left: laid out left to right, a leading digit went to the far left
+    # (\u00AB5 \u062A\u0631\u064A\u0644\u064A\u0648\u0646 \u062F\u0648\u0644\u0627\u0631\u00BB read \u00AB\u062A\u0631\u064A\u0644\u064A\u0648\u0646 \u062F\u0648\u0644\u0627\u0631 5\u00BB, W51 draft 2026-12-14). A figure with no Arabic stays left to right.
     css = f""".n{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.03:.0f}px}}
-#fig{{font:800 {number_size(figure, w, h):.0f}px/{lh} {t.display};white-space:nowrap;letter-spacing:-.04em;{t.foil_text};direction:ltr;font-variant-numeric:tabular-nums;padding-right:.06em}}
+#fig{{font:800 {number_size(figure, w, h):.0f}px/{lh} {t.display};white-space:nowrap;letter-spacing:-.04em;{t.foil_text};direction:{'rtl' if arabic else 'ltr'};font-variant-numeric:tabular-nums;padding-right:.06em}}
 .l{{font:500 {h * 0.05:.0f}px/1.3 {t.body};max-width:{w * 0.72:.0f}px;text-align:start;color:{t.soft};
 border-top:{h * 0.006:.0f}px solid {t.rule};padding-top:{h * 0.03:.0f}px}}"""
     lab = f'<div class="l" dir="auto">{html.escape(label)}</div>' if label.strip() else ""
@@ -1733,6 +1736,8 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     (out_dir / "stock_used.json").write_text(json.dumps(stock_used, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "library_used.json").write_text(json.dumps(library_used, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "fallbacks.json").write_text(json.dumps(fallbacks, ensure_ascii=False, indent=2), encoding="utf-8")
+    from pipeline.post.shot_gate import fallbacks_md   # the draft's report lists them too (W51 draft, 2026-12-14)
+    (out_dir / "fallbacks.md").write_text(fallbacks_md(out_dir, ROOT), encoding="utf-8")
     (out_dir / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "photos_used.json").write_text(json.dumps(sorted(c["title"] for c in credits if c.get("provider") == "Wikimedia Commons"),
                                                          ensure_ascii=False), encoding="utf-8")

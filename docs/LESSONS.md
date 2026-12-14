@@ -1822,3 +1822,20 @@ Merged together for one review, two faults appeared that no single branch had.
 - The whole-frame seam mean diff missed both pops (4.0 vs 4.06/3.84; 3.27 vs 3.13/3.15). The quality gate for any clip
   with moving vehicles is now a zoomed crop of the traffic across frames 298, 299, 0 and 1, checked by eye, plus the
   crop's pair diffs: the seam pair must match its neighbours.
+
+## W51 draft x10: cards, filler and Shorts (2026-12-14)
+- **A wrong figure was on screen.** The «6 تريليون» card fired mid-sentence, after «مجموعها [Pause]». Its time snapped
+  forward to the next sentence's start, where the next shot begins, so the card had no length and was dropped. The voice
+  said 6 trillion over the 5 trillion card. The «100 staff» card came about 3 s late the same way. A marker inside a
+  sentence now keeps its own word time (`visuals.mid_sentence`, test `test_a_card_in_mid_sentence_is_not_snapped_onto_the_next_sentence`).
+- **The count-up replayed.** A 10 s number card was cut in two by `max_visual_seconds` 9, and the second part counted
+  3 → 2 → 3. Cards and photos are never cut now (test `test_a_long_card_or_photo_is_never_cut_into_parts`).
+- **Arabic figures read backwards.** «5 تريليون دولار» showed as «تريليون دولار 5». An Arabic figure is now laid out right to left
+  (`number_html`, test `test_an_arabic_figure_that_starts_with_a_digit_reads_right_to_left`).
+- **About 50 s of empty backdrop, and the draft report named none of it.** Most of it came from stock searches that
+  named a place («Gulf office», «Abu Dhabi skyline»). The place rule rejects every clip that does not show that place.
+  Places go to our library clips (named by key), and other searches stay generic. A library clip is used once, so a long
+  line under it gets a second marker rather than a split that falls back. The draft report now lists every fallback
+  (`shot_gate.fallbacks_md`, `fallbacks.md` in the edit comment).
+- **Shorts opened on hand-over lines** («طيب، والخبر التاني؟», «وهلّأ نروح للاستثمارات»), inside the section dissolve. A Short
+  now starts on the story's own first sentence (`shorts.is_hand_over`).
