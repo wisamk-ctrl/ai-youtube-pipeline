@@ -1,0 +1,88 @@
+00:00.241  cycles           | WARNING CUEW initialization failed: Error opening the library
+ground 1011x1006 = 1017066 verts
+escarpment 406x1143 = 464058 verts
+plumes on 18 trucks in view
+haul loop 4159 m, 67 trucks, 62.1 m spacing = 22 km/h
+scene built in 5.1 s
+cpu: model name	: Intel(R) Xeon(R) 6973P-C 4
+  [   0.0s] sun
+  [   0.0s] hall_steel
+  [   0.0s] craneB_hook
+  [   0.0s] craneB_slew
+  [   0.0s] craneB_mast
+  [   0.0s] craneA_hook
+  [   0.0s] craneA_slew
+  [   0.0s] craneA_mast
+  [   0.0s] tagline
+  [   0.0s] mcrane_hook
+  [   0.0s] mcrane_super
+  [   0.0s] mcrane_carrier
+  [   0.0s] plume_07
+  [   0.0s] truck_00
+  [   0.0s] shrubs
+  [   0.0s] mixer_b_drum
+  [   0.0s] mixer_b
+  [   0.0s] mixer_a_drum
+  [   0.0s] mixer_a
+  [   0.0s] pickups
+  [   0.0s] mewps
+  [   0.0s] plant
+  [   0.0s] barriers
+  [   0.0s] laydown
+  [   0.0s] cabins
+  [   0.0s] walker_6_limb3
+  [   0.0s] walker_6
+  [   0.0s] worker_028
+  [   0.0s] formwork
+  [   0.0s] rebar
+  [   0.0s] hall_concrete
+  [   0.1s] Initializing
+  [   0.2s] Waiting for render to start
+  [   0.2s] Updating Scene
+  [   0.2s] Updating Shaders
+  [   0.2s] Loading render kernels (may take a few minutes the first time)
+  [   0.2s] Updating Procedurals
+  [   0.2s] Updating Background
+  [   0.2s] Updating Scene Attribute
+  [   0.2s] Updating Camera
+  [   0.2s] Updating Meshes Flags
+  [   0.2s] Updating Objects
+  [   0.2s] Copying Transformations to device
+  [   0.2s] Updating Particle Systems
+  [   0.2s] Copying Particles to device
+  [   0.2s] Updating Meshes
+  [   0.2s] Applying Static Transformations
+  [   0.2s] Building BVH
+  [   0.2s] Building BVH 0%
+  [   0.2s] Building
+  [   0.4s] Copying BVH to device
+  [   0.4s] Computing attributes
+  [   0.5s] Copying Attributes to device
+  [   0.5s] Computing normals
+  [   0.5s] Copying Mesh to device
+  [   0.5s] Updating Objects Flags
+  [   0.5s] Updating Primitive Offsets
+  [   0.5s] Updating Images
+  [   0.5s] Loading sky_multiple_scattering
+  [   0.6s] Updating Volume
+  [   0.6s] Updating Camera Volume
+  [   0.6s] Updating Lookup Tables
+  [   0.6s] Updating Lights
+  [   0.6s] Importance map
+  [   1.3s] Computing distribution
+  [   1.3s] Updating Integrator
+  [   1.3s] Updating Film
+  [   1.3s] Updating Baking
+  [   1.3s] Writing constant memory
+  [   1.3s] Loading denoising kernels (may take a few minutes the first time)
+  [   1.3s] Sample 0/32
+  [   5.0s] Sample 1/32
+  [   5.0s] Sample 1/32
+  [  32.7s] Sample 9/32
+  [  56.6s] Sample 16/32
+  [  63.2s] Sample 24/32
+  [  71.6s] Sample 32/32
+  [  71.6s] Finished
+01:17.147  render           | Saved: 'out/frame_0150.png'
+  [  71.9s] Time: 01:11.85 (Saving: 00:00.25)
+wrote out/frame_0150.png in 73.0 s
