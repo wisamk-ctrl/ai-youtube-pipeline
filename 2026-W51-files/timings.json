@@ -2,57 +2,53 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 22.78
+      "seconds": 18.81
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 1.65
+      "seconds": 1.16
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 180.09
+      "seconds": 189.7
     },
     {
       "stage": "edited cut",
-      "seconds": 22.58
+      "seconds": 17.53
     },
     {
       "stage": "cue cards",
-      "seconds": 20.95
+      "seconds": 20.37
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 86.42
+      "seconds": 62.1
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 86.95
+      "seconds": 92.14
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 30.74
+      "seconds": 24.47
     },
     {
       "stage": "thumbnails",
-      "seconds": 1.08
+      "seconds": 0.92
     },
     {
       "stage": "shorts",
-      "seconds": 111.92
+      "seconds": 93.74
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 0.87
+      "seconds": 1.24
     },
     {
       "stage": "visuals: photos",
-      "seconds": 0.98
-    },
-    {
-      "stage": "visuals: stock encodes",
-      "seconds": 1.54
+      "seconds": 1.15
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
@@ -60,24 +56,24 @@
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 2.75
+      "seconds": 0.0
     },
     {
       "stage": "final pass: piece keys",
-      "seconds": 0.55
+      "seconds": 0.46
     },
     {
       "stage": "final pass: kept pieces (copy)",
-      "seconds": 0.91
+      "seconds": 0.46
     },
     {
       "stage": "final pass: changed pieces (encode)",
-      "seconds": 65.88
+      "seconds": 76.33
     },
     {
       "stage": "final pass: join pieces and sound",
-      "seconds": 18.86
+      "seconds": 14.26
     }
   ],
-  "total_s": 565.16
+  "total_s": 520.94
 }

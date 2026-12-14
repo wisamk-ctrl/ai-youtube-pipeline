@@ -1,13 +1,5 @@
 [
   {
-    "shot": 11,
-    "start": 58.3,
-    "end": 63.1,
-    "search": "height-coloured contour terrain, marbles rolling into a cyan basin",
-    "id": "pixabay_100357",
-    "url": "https://pixabay.com/videos/id-100357/"
-  },
-  {
     "shot": 13,
     "start": 67.8,
     "end": 73.2,
@@ -96,14 +88,6 @@
     "url": "https://pixabay.com/videos/id-182597/"
   },
   {
-    "shot": 60,
-    "start": 363.7,
-    "end": 372.5,
-    "search": "thick open law book on a walnut lectern, lattice sunlight across pages",
-    "id": "pixabay_84005",
-    "url": "https://pixabay.com/videos/id-84005/"
-  },
-  {
     "shot": 64,
     "start": 390.5,
     "end": 398.2,
@@ -136,14 +120,6 @@
     "url": "https://pixabay.com/videos/id-264535/"
   },
   {
-    "shot": 78,
-    "start": 477.5,
-    "end": 482.8,
-    "search": "lantern-lit dhows moored before a Gulf skyline at night",
-    "id": "pixabay_233896",
-    "url": "https://pixabay.com/videos/id-233896/"
-  },
-  {
     "shot": 89,
     "start": 544.6,
     "end": 553.1,
@@ -160,14 +136,6 @@
     "url": "https://pixabay.com/videos/id-92480/"
   },
   {
-    "shot": 94,
-    "start": 580.1,
-    "end": 587.0,
-    "search": "machined model core, request capsules, gold coins stacking on conveyor",
-    "id": "pixabay_5132",
-    "url": "https://pixabay.com/videos/id-5132/"
-  },
-  {
     "shot": 98,
     "start": 605.9,
     "end": 610.5,
@@ -182,21 +150,5 @@
     "search": "modern Dubai skyline at night, aerial",
     "id": "pixabay_110713",
     "url": "https://pixabay.com/videos/id-110713/"
-  },
-  {
-    "shot": 110,
-    "start": 675.9,
-    "end": 681.6,
-    "search": "silicon wafer under gold light, robotic arm",
-    "id": "pixabay_159021",
-    "url": "https://pixabay.com/videos/id-159021/"
-  },
-  {
-    "shot": 114,
-    "start": 699.0,
-    "end": 703.8,
-    "search": "exploded isometric tower of four slabs, gold cables",
-    "id": "pixabay_1539",
-    "url": "https://pixabay.com/videos/id-1539/"
   }
 ]
