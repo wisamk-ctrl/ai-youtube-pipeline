@@ -3810,5 +3810,46 @@
         "cover": "set"
       }
     }
+  },
+  {
+    "id": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1",
+    "week": "2026-12-14-brk-meta-whatsapp-instagram-outage-en",
+    "lang": "en",
+    "file": "2026-12-14-brk-meta-whatsapp-instagram-outage-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-14-brk-meta-whatsapp-instagram-outage-en/2026-12-14-brk-meta-whatsapp-instagram-outage-en-short-01.mp4",
+    "title": "Meta Outage Hits WhatsApp in UAE",
+    "due": "2026-12-14T14:58:41Z",
+    "question": "Does your business rely on WhatsApp to reach customers?",
+    "answer": "Our pick: yes, because users reported WhatsApp Business not working in the UAE during the outage.",
+    "cover": "2026-12-14-brk-meta-whatsapp-instagram-outage-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-14-brk-meta-whatsapp-instagram-outage-en/2026-12-14-brk-meta-whatsapp-instagram-outage-en-short-01-cover.png",
+    "cover_jpg": "2026-12-14-brk-meta-whatsapp-instagram-outage-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-14-brk-meta-whatsapp-instagram-outage-en/2026-12-14-brk-meta-whatsapp-instagram-outage-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Does your business rely on WhatsApp to reach customers? Answer in the comments.\n\nMeta Outage Hits WhatsApp in UAE\n\nLatest full episode: https://youtu.be/sTbbYVGVeFk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Meta #WhatsApp #UAE",
+      "instagram": "Does your business rely on WhatsApp to reach customers? Answer in the comments.\n\nMeta Outage Hits WhatsApp in UAE\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Meta #WhatsApp #UAE #SaudiArabia #GCC",
+      "facebook": "Does your business rely on WhatsApp to reach customers? Answer in the comments.\n\nMeta Outage Hits WhatsApp in UAE\n\nLatest full episode: https://youtu.be/sTbbYVGVeFk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Meta #WhatsApp #UAE",
+      "tiktok": "Does your business rely on WhatsApp to reach customers? Answer in the comments.\n\nMeta Outage Hits WhatsApp in UAE\n\nMore on this in Sunday's episode of AI This Week. Follow so you don't miss it.\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Meta #WhatsApp #UAE #SaudiArabia #GCC",
+      "linkedin": "Meta's WhatsApp and Instagram went down for thousands of users on Monday. Many users in the UAE could not share images, and Reddit users in Oman, Bahrain, Qatar and Kuwait reported similar issues, The National reports. Meta blamed a technical issue and says services are restored, following similar outages in June and July. For Gulf businesses that serve customers through WhatsApp Business, each disruption is a reminder of how much daily operations now depend on one platform.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/D6PsiGxf1a4\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1 went out Mon 11:32 UTC; one clip per 20 h"
   }
 ]
