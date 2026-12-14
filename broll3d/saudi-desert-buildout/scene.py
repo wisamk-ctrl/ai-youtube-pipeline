@@ -2086,9 +2086,11 @@ def pallet_meshes(M):
         for x in np.linspace(-0.52, 0.52, 7):
             mb.box((x, 0, 0.125), (0.12, 1.0, 0.025), mi=TM)
     mb = MB(); base(mb, 1)
-    mb.box((0, 0, 0.62), (1.16, 0.96, 0.95), mi=0)
-    mb.box((0, 0, 1.11), (1.1, 0.9, 0.04), mi=0)
-    out['wrapped'] = bake_mesh(mb, 'pallet_wrapped', [M['wrap'], M['timber']], bevel=0.05, angle=40)
+    mb.box((0, 0, 0.55), (1.16, 0.96, 0.8), mi=0)
+    mb.box((0, 0, 0.97), (1.08, 0.88, 0.06), mi=0)
+    for x in (-0.3, 0.3):                                       # strapping bands over the top
+        mb.box((x, 0, 0.55), (0.04, 0.985, 0.84), mi=2)
+    out['wrapped'] = bake_mesh(mb, 'pallet_wrapped', [M['wrap'], M['timber'], M['trim']], bevel=0.05, angle=40)
     mb = MB(); base(mb, 1)
     for lv in range(6):
         for i in range(2):
@@ -2242,7 +2244,7 @@ def build_site(M):
     # generators
     gm = genset_mesh(M)
     for k, (x, y, rz) in enumerate(((-34.0, -14.0, 0.0), (52.0, -16.0, 0.0), (180.0, 96.0, 0.3))):
-        place(gm, f'genset_{k}', (x, y, gz(x, y)), rz, (PL_COL[0], PL_COL[1], PL_COL[2])[k])
+        place(gm, f'genset_{k}', (x, y, gz(x, y)), rz, (PL_COL[0], PL_COL[3], PL_COL[1])[k])
     cab = MB()   # 0 cabin, 1 glass, 2 container colours, 3, 4, 5, 6 screen
     pc = {False: portacabin_mesh(M, False), True: portacabin_mesh(M, True)}
     for i in range(7):                          # two-storey site-office row (one screen lit inside)
@@ -2291,13 +2293,13 @@ def build_site(M):
     # pallets of materials waiting by the pour line and the generators (own rng: keeps the shrub layout)
     pm_ = pallet_meshes(M)
     rp = np.random.default_rng(57)
-    kinds = [('wrapped', lin(226, 228, 230)), ('bags', None), ('blocks', None), ('wrapped', lin(62, 96, 146)),
-             ('bags', None), ('wrapped', lin(214, 200, 170)), ('blocks', None), ('wrapped', lin(226, 228, 230))]
+    kinds = [('bags', None), ('blocks', None), ('wrapped', lin(66, 100, 148)), ('bags', None), ('blocks', None),
+             ('wrapped', lin(160, 166, 172)), ('blocks', None), ('bags', None)]
     pk_i = 0
     for (x0, y0, n, rz0) in ((-31.0, -26.0, 8, 0.0), (-30.5, -28.0, 6, 0.0), (58.0, -22.0, 6, 0.05)):
         for q in range(n):
             kind, colr = kinds[pk_i % len(kinds)]; pk_i += 1
-            x = x0 + q * 1.45 + rp.normal(0, 0.06); y = y0 + rp.normal(0, 0.08)
+            x = x0 + q * 1.32 + rp.normal(0, 0.05); y = y0 + rp.normal(0, 0.08)
             place(pm_[kind], f'pallet_{pk_i}', (x, y, gz(x, y)), rz0 + rp.normal(0, 0.04),
                   colr if colr else (0.8, 0.8, 0.8, 1.0))
     # elevated work platforms at the steel: scissor lifts and articulated boom lifts with a worker in the basket
