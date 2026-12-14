@@ -1466,15 +1466,16 @@ def dhow(coll):
     bulbs(mb, (xm + 0.5, 0, zt), (L / 2 + 2.4, 0, D + 3.4), 0.8, 0.07, 4, sag=0.6)    # masthead to stem
     bulbs(mb, (xm + 0.5, 0, zt), (xa + 0.3, 0, zs + 1.6), 0.8, 0.07, 4, sag=1.0)       # masthead to stern
     mb.obj("dhow", [M_WOOD, M_DECK, M_DGLOW, M_CANOPY, M_STRING, M_ANTIF, M_WOODL], coll)
-    add_wake(coll, L, 0.03, "dhow"); return coll
+    return coll
 
 C_SPEED = speedboat(bpy.data.collections.new("speedboat"))
 C_FERRY = ferry(bpy.data.collections.new("ferry"))
 C_DHOW = dhow(bpy.data.collections.new("dhow"))
 LANE_A = dict(y=-150.0, v=21.0); LANE_B = dict(y=-100.0, v=15.0)
 mover(C_SPEED, (0.0, LANE_A["y"]), (1.0, 0.0), LANE_A["v"] * 10, range(-4, 12), 0.0, 37.0)
-mover(C_FERRY, (0.0, LANE_B["y"]), (-1.0, 0.0), LANE_B["v"] * 10, [k for k in range(-12, 4) if k % 2], 0.0, 61.0)
-mover(C_DHOW, (0.0, LANE_B["y"]), (-1.0, 0.0), LANE_B["v"] * 10, [k for k in range(-12, 4) if not k % 2], 0.0, 61.0)
+# every instance on a conveyor lane must be the same model (instance k at t=1 takes the place of k+1 at t=0), so lane B
+# carries only ferries; the dinner dhow lies idling in the bay just off the lane, rocking in place (exactly periodic)
+mover(C_FERRY, (0.0, LANE_B["y"]), (-1.0, 0.0), LANE_B["v"] * 10, range(-12, 4), 0.0, 61.0)
 
 def yacht(L, seed):
     """motor yacht: deep-V hull with flare and sheer, a dark boot stripe, raked superstructure with continuous
@@ -1526,6 +1527,7 @@ for k, yy in enumerate((-14.0, -34.0, -56.0)):
     for side in (-1, 1):
         c = YC[(k + (side > 0)) % 3]; Lh = 22 if c is YC[0] else (28 if c is YC[1] else 18)
         e = inst(c, (PIER_X + side * (2.5 + 0.24 * Lh / 2 + 1.2), yy - (k % 2) * 3, 0.0), (0, 0, -math.pi / 2)); bob(e, 50 + 2 * k + (side > 0), 0.6)
+bob(inst(C_DHOW, (150.0, -118.0, 0.0), (0, 0, math.pi + 0.35)), 91, 1.2)
 AB = [abra(s) for s in (1, 2)]
 for k, x in enumerate((210, 224, 238, 290, 304)):
     e = inst(AB[k % 2], (x, -3.4, 0.0), (0, 0, math.pi / 2 + random.Random(k).uniform(-0.08, 0.08))); bob(e, 70 + k, 1.0)
