@@ -6,21 +6,21 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (251)
-- Microsoft Sets Copilot Deadline (111)
+- Microsoft Sets Copilot Deadline (112)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
 - Oracle Stock Falls 61% From High (70)
 
 Drew the least:
-- Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
+- Microsoft Outage Grounds IndiGo (2)
 - Air Force Cloud Hack Reported (1)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
-- OpenAI: 25 over 8 Shorts
-- Microsoft: 19 over 3 Shorts
+- OpenAI: 25 over 7 Shorts
+- Microsoft: 14 over 4 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
