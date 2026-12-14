@@ -2041,6 +2041,11 @@ clips:
   - '#F0472C orange-red aircraft warning lights (not pure red)'
   - 'blue-hour sky #17275C zenith to lavender #9088AC low sky, peach afterglow #F2A072'
   - 'warm humid haze #C4A2AC low, #7C88BC higher'
+  - 'glass families: blue-green, teal, bronze/champagne, smoked grey, clear/silver, white bands, white fins; claddings white,
+    cream, sand, terracotta, grey'
+  - '#D946EF magenta and #F59E0B amber LED crown bands on a few towers (no edge strips)'
+  - '#D9B13B gold LED fins and uplight on the hero crown only'
+  loop_score: 2.28
 - slug: usage-bill-printer
   key: receipt printer beside server rack feeding blank paper onto a floor pile
   says: 'Using AI runs up a bill: every pulse of compute through the rack prints a little more receipt, and the paper keeps
