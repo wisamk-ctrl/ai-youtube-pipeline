@@ -21,7 +21,7 @@
   "samples": 16,
   "sec_per_frame_1080": 92,
   "sec_per_frame_1440": 74,
-  "sec_per_frame_note": "GitHub runner timings vary ~1.5x between runners: the final build took 74 s (render 69.5 s) at 2560x1440 on one runner and 92 s at 1920x1080 on a slower one; the previous build measured 126 s at 1440p before the last speed cuts. Expect 70-110 s/frame at 1440p, under the 120 s ceiling. Pass 4 (city variety: glass types, residential towers with balconies, LED accents, real boats/cars): 117-118 s/frame at 1920x1080 and 32 spp on the runner (GH run 49216419327); 16 spp/1440p not re-measured.",
+  "sec_per_frame_note": "GitHub runner timings vary ~1.5x between runners: the final build took 74 s (render 69.5 s) at 2560x1440 on one runner and 92 s at 1920x1080 on a slower one; the previous build measured 126 s at 1440p before the last speed cuts. Expect 70-110 s/frame at 1440p, under the 120 s ceiling. Pass 4b (city variety, bay-level tower lighting, gold LED-fin hero crown, washed mid-rise cladding, dhow with bulb strings): 119 s/frame at 1920x1080 and 32 spp on the runner (GH run 49218517588); 16 spp/1440p not re-measured.",
   "version": 3,
   "colours": [
     "#D9B13B (gold crown wash on the hero tower)",
@@ -31,7 +31,8 @@
     "#F0472C orange-red aircraft warning lights (not pure red)",
     "blue-hour sky #17275C zenith to lavender #9088AC low sky, peach afterglow #F2A072",
     "warm humid haze #C4A2AC low, #7C88BC higher",
-    "#D946EF magenta and #F59E0B amber LED crown bands on a few towers; #3B82F6 azure LED edge uplights on one tower",
-    "glass families: blue-green, teal, bronze/champagne, smoked grey, clear/silver, white bands, white fins; claddings white, cream, sand, terracotta, grey"
+    "glass families: blue-green, teal, bronze/champagne, smoked grey, clear/silver, white bands, white fins; claddings white, cream, sand, terracotta, grey",
+    "#D946EF magenta and #F59E0B amber LED crown bands on a few towers (no edge strips)",
+    "#D9B13B gold LED fins and uplight on the hero crown only"
   ]
 }
