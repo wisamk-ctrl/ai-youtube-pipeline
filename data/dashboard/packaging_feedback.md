@@ -19,7 +19,7 @@ Drew the least:
 - Air Force Cloud Hack Reported (1)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
-- Microsoft: 30 over 4 Shorts
+- Microsoft: 34 over 4 Shorts
 - OpenAI: 25 over 7 Shorts
 
 Watched furthest (average share viewed):
@@ -33,7 +33,7 @@ Watched furthest (average share viewed):
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 63 views, 21% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 31 views, 6% viewed on average, +0 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 13 views, 35% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 14 views, 35% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
