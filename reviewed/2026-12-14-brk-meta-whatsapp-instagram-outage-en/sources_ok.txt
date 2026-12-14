@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-14 14:52 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Meta's WhatsApp and Instagram went down for thousands of users.  ← The Jerusalem Post (8a4525f015), The National (9bafeedf79)
+- (2) The Jerusalem Post reports Facebook was hit too.  ← The Jerusalem Post (8a4525f015), Mashable (8026438f76)
+- (3) In the UAE, many users could not share images, The National reports.  ← The National (9bafeedf79)
+- (4) Reddit users in Oman, Bahrain, Qatar and Kuwait reported similar issues.  ← The National (9bafeedf79)
+- (5) Some said WhatsApp Business stopped working in the UAE.  ← The National (9bafeedf79)
+- (6) Meta blamed a technical issue and says services are back.  ← The National (9bafeedf79)
+- (7) It follows similar Meta outages in June and July.  ← The National (9bafeedf79)
+- (8) Does your business rely on WhatsApp to reach customers: yes or no?  ← regional line, no facts

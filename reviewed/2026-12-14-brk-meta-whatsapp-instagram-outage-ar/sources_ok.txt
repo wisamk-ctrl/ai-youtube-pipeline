@@ -1,0 +1,17 @@
+Arabic twin of 2026-12-14-brk-meta-whatsapp-instagram-outage-en, translated automatically 2026-12-14 14:52 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) صار انقطاع عند شركة ميتا{Meta}: واتساب{WhatsApp} وإنستغرام{Instagram} وقفوا عند آلاف المستخدمين.
+  EN: Meta's WhatsApp and Instagram went down for thousands of users.  ← The Jerusalem Post (8a4525f015), The National (9bafeedf79)
+- (2) وحسب جريدة جيروزاليم بوست{Jerusalem Post}، فيسبوك{Facebook} كمان تأثّر.
+  EN: The Jerusalem Post reports Facebook was hit too.  ← The Jerusalem Post (8a4525f015), Mashable (8026438f76)
+- (3) وبالإمارات، كتير مستخدمين ما قدروا يبعتوا صور، حسب جريدة ذا ناشونال{The National}.
+  EN: In the UAE, many users could not share images, The National reports.  ← The National (9bafeedf79)
+- (4) ومستخدمين على موقع ريديت{Reddit} من عُمان والبحرين وقطر والكويت حكوا عن مشاكل شبيهة.
+  EN: Reddit users in Oman, Bahrain, Qatar and Kuwait reported similar issues.  ← The National (9bafeedf79)
+- (5) وفي ناس قالوا إنّه واتساب للأعمال وقف بالإمارات.
+  EN: Some said WhatsApp Business stopped working in the UAE.  ← The National (9bafeedf79)
+- (6) ميتا قالت إنّه السبب مشكلة تقنية، وإنّه الخدمات رجعت.
+  EN: Meta blamed a technical issue and says services are back.  ← The National (9bafeedf79)
+- (7) وهاد الانقطاع إجا بعد انقطاعات شبيهة عند ميتا بشهر حزيران وشهر تموز.
+  EN: It follows similar Meta outages in June and July.  ← The National (9bafeedf79)
+- (8) طيب، بعد هالخبر، هل شركتك بتعتمد على واتساب عشان توصل لزباينها؟ آه ولا لأ؟
+  EN: Does your business rely on WhatsApp to reach customers: yes or no?  ← regional line, no facts
