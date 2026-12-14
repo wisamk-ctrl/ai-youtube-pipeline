@@ -1536,17 +1536,16 @@ for k, x in enumerate((210, 224, 238, 290, 304)):
 # wheels, head/tail lights; paint is picked per instance from a real-world palette (object random), so no two match
 M_HEAD = emit_mat("headlight", "#fff4e4", 22.0); M_TAIL = emit_mat("taillight", "#e8522e", 9.0)
 M_TYRE = mat("tyre", "#111214", 0.8)
-def paint_mat():
-    m, g, b = new_mat("carpaint")
-    pal = ["#e9e9e6", "#121316", "#8e9298", "#1f2c46", "#c8bea9", "#4a4d52", "#f4f2ec", "#5a2a2e", "#6b5a45", "#2e3a52", "#b9bcc0", "#2a2b2e"]
-    n = g.node("ShaderNodeValToRGB"); g.set(n.inputs[0], g.node("ShaderNodeObjectInfo").outputs["Random"])
-    n.color_ramp.interpolation = 'CONSTANT'; el = n.color_ramp.elements
-    while len(el) < len(pal): el.new(0.5)
-    for k, (e, h) in enumerate(zip(el, pal)): e.position = k / len(pal); e.color = lin(h)
-    g.set(b.inputs["Base Color"], n.outputs[0]); b.inputs["Roughness"].default_value = 0.22; b.inputs["Metallic"].default_value = 0.55
+# Paint is fixed per car model, never per instance: traffic is a mover() conveyor (instance k at t=1 stands where
+# k+1 stood at t=0), so an Object Info Random colour popped at the loop seam (white SUV -> dark saloon on the
+# 2026-12-14 master). Twelve model+colour combinations keep the same palette with every set seamless.
+CAR_PAL = ["#e9e9e6", "#121316", "#8e9298", "#1f2c46", "#c8bea9", "#4a4d52", "#f4f2ec", "#5a2a2e", "#6b5a45", "#2e3a52", "#b9bcc0", "#2a2b2e"]
+def paint_mat(hexcol, k):
+    m, g, b = new_mat("carpaint%d" % k)
+    b.inputs["Base Color"].default_value = lin(hexcol); b.inputs["Roughness"].default_value = 0.22; b.inputs["Metallic"].default_value = 0.55
     b.inputs["Coat Weight"].default_value = 1.0
     return m
-M_PAINT = paint_mat()
+M_PAINTS = [paint_mat(h, k) for k, h in enumerate(CAR_PAL)]
 M_CARGL = mat("carglass", "#0a0d11", 0.04, 0.5)
 def car(seed):
     r = random.Random(seed); mb = MB(); suv = seed % 3 == 2
@@ -1560,9 +1559,9 @@ def car(seed):
     for yy in (-0.62, 0.45):
         mb.box(L / 2 - 0.05, L / 2 + 0.03, yy, yy + 0.17, 0.66, 0.78, 2); mb.box(-L / 2 - 0.03, -L / 2 + 0.05, yy, yy + 0.17, 0.72, 0.84, 3)
     coll = bpy.data.collections.new("car%d" % seed)
-    mb.obj("car%d" % seed, [M_PAINT, M_CARGL, M_HEAD, M_TAIL, M_TYRE], coll)
+    mb.obj("car%d" % seed, [M_PAINTS[seed % len(M_PAINTS)], M_CARGL, M_HEAD, M_TAIL, M_TYRE], coll)
     return coll
-CARS = [car(s) for s in range(6)]
+CARS = [car(s) for s in range(len(CAR_PAL))]
 cr = random.Random(5)
 for (y, dirx, v) in ((21.5, 1, 15.0), (25.3, 1, 13.0), (32.2, -1, 14.0), (36.0, -1, 16.0)):
     D = v * 10
