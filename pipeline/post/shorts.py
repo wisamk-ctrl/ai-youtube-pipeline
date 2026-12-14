@@ -405,19 +405,95 @@ def _timed(*args: str) -> bool:
         return False
 
 
+OPENER_SIZE, OPENER_Y = 760, 110   # variant B: the presenter's square above the middle band
+QUEUE = Path(__file__).resolve().parents[2] / "data" / "social_queue.json"
+
+
+def captions_after(srt: Path, t0: float, dest: Path) -> Path:
+    """The Short's captions with nothing before `t0`: while the opening line shows it is the only text (variants
+    B and C; the review found three versions of the headline on screen at 0:01)."""
+    blocks = [b for b in srt.read_text(encoding="utf-8").strip().split("\n\n") if b.strip()]
+    out, n = [], 0
+    for b in blocks:
+        lines = b.splitlines()
+        a, z = (_ts(x.strip()) for x in lines[1].split("-->"))
+        if z <= t0 + 0.05:
+            continue
+        n += 1
+        out += [str(n), f"{_fmt(max(a, t0))} --> {_fmt(z)}", *lines[2:], ""]
+    dest.write_text("\n".join(out), encoding="utf-8")
+    return dest
+
+
+def pick_variant(folder: str, cfg: dict[str, Any], queue_path: Path = QUEUE) -> str:
+    """The Short's opening (TikTok review 2026-12-14, test 1). During post.shorts.hook_test (from/until, ISO dates)
+    each new story takes the next of `order`, counted from the queue; the other language of a story keeps the one
+    its twin had. Outside the test: post.shorts.hook_variant (A)."""
+    from datetime import datetime, timezone
+
+    from pipeline.publish.social import story_key
+    s = cfg.get("post", {}).get("shorts", {})
+    default = str(s.get("hook_variant") or "A")
+    test = s.get("hook_test") or {}
+    day = folder[:10] if re.match(r"\d{4}-\d{2}-\d{2}", folder) else f"{datetime.now(timezone.utc):%Y-%m-%d}"
+    if not test.get("order") or not (str(test.get("from")) <= day <= str(test.get("until"))):
+        return default
+    queue = json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else []
+    key = story_key(f"{folder}#1")
+    seen: list[str] = []
+    for e in queue:
+        if not e.get("variant"):
+            continue
+        k = story_key(str(e["id"]).split("#")[0] + "#1")
+        if k == key:
+            return str(e["variant"])
+        if str(test["from"]) <= str(e["id"])[:10] <= str(test["until"]) and k not in seen:
+            seen.append(k)
+    return str(test["order"][len(seen) % len(test["order"])])
+
+
+def opener_face(video: Path, start: float, secs: float, work: Path, cfg: dict[str, Any]) -> Path | None:
+    """Variant B: the presenter speaking the Short's first `secs` seconds, lip-synced by HeyGen (paid by the
+    second, founder's go-ahead 2026-12-15). None when it cannot be made: the Short then opens as variant C."""
+    import os
+    key = os.environ.get("HEYGEN_API_KEY", "")
+    if not key:
+        log.info("Opening variant B: no HEYGEN_API_KEY, the Short opens as C")
+        return None
+    try:
+        from pipeline.post.subtitles import _ffmpeg
+        from pipeline.video import faces, store
+        from pipeline.video.common import download
+        wav = work / f"opener_{video.stem}_{int(start * 1000)}.wav"
+        subprocess.run([_ffmpeg(), "-y", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{secs:.3f}", "-i", str(video),
+                        "-vn", "-ac", "1", "-ar", "48000", str(wav)], check=True, timeout=120)
+        url = store.upload([wav], "shorts-faces")[wav.name]
+        h = cfg["video"]["heygen"]
+        repo = os.environ.get("GITHUB_REPOSITORY", "wisamk-ctrl/ai-youtube-pipeline")
+        clip = faces.make_face(f"https://raw.githubusercontent.com/{repo}/main/{h['face_image']}", url, key,
+                               engine=h.get("face_engine") or None, usd=faces.cost(secs, cfg), wait_s=900)
+        dest = wav.with_suffix(".mp4")
+        download(clip, dest)
+        return dest
+    except Exception as exc:  # noqa: BLE001 — a missing face must not cost the Short
+        log.warning("Opening variant B: no presenter clip (%s); the Short opens as C", exc)
+        return None
+
+
 def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: int = 30, hook: float = 0.0,
                  bed: tuple[int, float] | None = None, voice_gain: float | None = None,
                  card: float = CARD_SECONDS, outro: tuple[int, float] | None = None, overlay: float = 0.0,
-                 face: int | None = None) -> str:
+                 face: int | None = None, clean: float = 0.0, opener: tuple[int, float] | None = None) -> str:
     """[0]=edit span, [1]=title PNG, [2]=end card PNG, with a hook also [3]=hook PNG and [4]=chime → [v], [a].
     hook: a full-screen card for that long before the voice; overlay: the hook PNG over the first seconds of the
-    story instead, the voice starting at once and no chime."""
+    story instead, the voice starting at once and no chime. clean: no title band for that long (opening variants B and
+    C, TikTok review 2026-12-14); opener: (input, seconds) of the presenter speaking the opening words (variant B)."""
     mid_h = round(W * 9 / 16 / 2) * 2                        # 608: the 16:9 picture at full width
     g = [f"[0:v]fps={fps},setsar=1,split=2[a][b]",
          f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,eq=brightness=-0.18:saturation=0.8[bg]",
          f"[b]scale={W}:{mid_h}[mid]",
          f"[bg][mid]overlay=0:{mid_y}[m1]",
-         "[m1][1:v]overlay=0:0:shortest=1[m2]"]
+         "[m1][1:v]overlay=0:0:shortest=1" + (f":enable='gte(t,{clean:.3f})'" if clean else "") + "[m2]"]
     last = "m2"
     if srt:
         path = str(srt).replace("\\", "\\\\").replace(":", "\\:")
@@ -436,6 +512,11 @@ def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: in
                  f"tpad=start_mode=clone:start_duration={FACE_LEAD},setpts=PTS+{ends:.3f}/TB[fc]")
         g.append(f"[m4][fc]overlay=0:0:eof_action=repeat:enable='gte(t,{ends:.3f})'[m4f]")
         base = "m4f"
+    if opener is not None:   # variant B: the presenter already speaking, above the opening line
+        g.append(f"[{opener[0]}:v]fps={fps},crop=ih:ih:(iw-ih)/2:0,scale={OPENER_SIZE}:{OPENER_SIZE},setsar=1[op]")
+        g.append(f"[{base}][op]overlay={(W - OPENER_SIZE) // 2}:{OPENER_Y}:eof_action=pass:"
+                 f"enable='lt(t,{opener[1]:.3f})'[m4o]")
+        base = "m4o"
     end = f"[{base}][2:v]overlay=0:0:shortest=1:enable='gte(t,{ends:.3f})'"
     # The voice is levelled on its own, then the rest is laid under it at fixed levels: levelling the mix
     # made the voice dip after the chime. `bed` = (input index, gain in dB) of our generated music, which
@@ -511,6 +592,11 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         end_png = dest_dir / "end_card.png"
         ask = str((breaking or {}).get("question") or "").strip() or None
         hooks = hooks_for(out_dir)
+        # The opening tested on TikTok (review 2026-12-14): reviewed/<folder>/shorts.yaml `hook_variant` wins.
+        own = REVIEWED / out_dir.name / "shorts.yaml"
+        import yaml as _yaml
+        variant = str(((_yaml.safe_load(own.read_text(encoding="utf-8")) or {}) if own.exists() else {}).get("hook_variant")
+                      or pick_variant(out_dir.name, cfg)).upper()
         questions = questions_for(out_dir)
         extras = extras_for(out_dir, breaking)
         bed_wav, bed_gain = None, 0.0
@@ -587,6 +673,16 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                     r.still(hook_html(hook_text, _show_name(cfg), theme), hook_png)
                 extra = ["-loop", "1", "-i", str(hook_png), "-i", str(chime)]
             over_s = hook_s if hook_text and over else 0.0
+            v_k = variant if over_s else "A"     # B and C need the line over the picture
+            clean = over_s if v_k in ("B", "C") else 0.0
+            if clean and sub:
+                orig, sub = sub, captions_after(sub, clean, dest_dir / f"short_{k:02d}_clean.srt")
+                orig.unlink(missing_ok=True)
+            face_open = opener_face(video, sp.start, clean + 1.0, dest_dir, cfg) if v_k == "B" else None
+            if v_k == "B" and not face_open:
+                v_k = "C"
+            n_in = (5 if extra else 3) + (1 if bed_wav else 0) + (1 if outro_s else 0) + (1 if with_face else 0)
+            opener = (n_in, clean + 1.0) if face_open else None
             q_k = questions.get(sp.title.strip().lower()) or ask
             card_png = end_png
             if q_k != ask:
@@ -595,7 +691,8 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
 
             def encode(k=k, sp=sp, span_s=span_s, sub=sub, dest=dest, clip=clip, hold=hold, mid_y=mid_y,
                        title_png=title_png, hook_png=hook_png, hook_text=hook_text, lead=lead, extra=extra,
-                       over_s=over_s, card_png=card_png, q_k=q_k):
+                       over_s=over_s, card_png=card_png, q_k=q_k, v_k=v_k, clean=clean, opener=opener,
+                       face_open=face_open):
                 if not _timed("-ss", f"{sp.start:.3f}", "-t", f"{span_s:.3f}", "-i", str(video),
                               "-vf", f"{hold}scale={SRC_W}:{SRC_H},setsar=1,fps={fps},format=yuv420p", "-af", "aresample=48000",
                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-c:a", "pcm_s16le", str(clip)):
@@ -610,16 +707,18 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                         *(["-stream_loop", "-1", "-i", str(bed_wav)] if bed_wav else []),
                         *(["-i", str(outro_file)] if outro_s else []),
                         *(["-i", str(face_file)] if with_face else []),
+                        *(["-i", str(face_open)] if face_open else []),
                         "-filter_complex", filter_graph(span_s, mid_y, sub, _font(), fps, lead,
                                                         (5 if extra else 3, bed_gain) if bed_wav else None, voice_gain,
                                                         card, ((5 if extra else 3) + (1 if bed_wav else 0), outro_gain) if outro_s else None,
                                                         over_s,
-                                                        ((5 if extra else 3) + (1 if bed_wav else 0) + 1) if with_face else None),
+                                                        ((5 if extra else 3) + (1 if bed_wav else 0) + 1) if with_face else None,
+                                                        clean, opener),
                         "-map", "[v]", "-map", "[a]", "-t", f"{lead + span_s + card:.3f}",
                         # veryfast crf 17 ≈ medium crf 19 in picture quality, at a quarter of the CPU (2026-11-21)
                         "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(fps),
                         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(dest))
-                for p in (title_png, sub, hook_png, clip, card_png if card_png != end_png else None):
+                for p in (title_png, sub, hook_png, clip, card_png if card_png != end_png else None, face_open):
                     if p:
                         p.unlink(missing_ok=True)
                 if not done:
@@ -628,6 +727,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
                 log.info("Short %d written: %s", k, dest.name)
                 more = {k: v for k, v in (extras.get(sp.title.strip().lower()) or extras.get("*") or {}).items() if v}
                 return dict(asdict(sp), file=dest.name, episode_start=round(to_final(sp.start, sting), 2), hook=hook_text,
+                            hook_variant=v_k,
                             **({"question": q_k} if q_k else {}), **(more if q_k else
                                                                      {k: v for k, v in more.items() if k == "hashtags"}))
             jobs_.append(encode)

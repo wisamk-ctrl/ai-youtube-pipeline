@@ -676,7 +676,13 @@ post:
     count: 3                  # clips per episode (they are not posted since 2026-11-23: "old news"; the daily
                               # Shorts are breaking and explainer Shorts)
     min_seconds: 20
-    max_seconds: 35           # + the end card (was 30-58 s; shorter Shorts are watched to the end more often)
+    hook_variant: A           # the Short's opening outside a test: A = title band + the line over the picture + captions
+    # TikTok review 2026-12-14, test 1 (founder 2026-12-15, B included): each new story takes the next opening in
+    # `order`, the other language keeps its twin's. B = the presenter speaking from 0:00 (HeyGen face clip, ~$0.30 a
+    # Short), C = one bold line over the moving picture, nothing else, for hook_seconds. B and C need hook_mode overlay.
+    # The variant goes into the social queue (`variant`); results go in data/tiktok_tests.csv.
+    hook_test: {from: "2026-12-16", until: "2026-12-23", order: [B, C, A, B, C, B, C, A]}
+    max_seconds: 32           # + the end card (TikTok review 2026-12-14: 25-32 s drew 245 median views vs 162 longer; was 35, before that 30-58 s)
     target_seconds: 28
 
 # USD per million tokens, from platform.claude.com/docs/en/about-claude/pricing (read 2026-11-29). Check the page
@@ -830,6 +836,22 @@ social:                       # Shorts / Reels / TikTok on the platforms' own AP
   # Channel strategy 2026-12-06, both off until the founder turns them on. They apply to clips queued afterwards.
   link_free: []               # platforms whose Short captions carry no link (e.g. [facebook, linkedin]): the episode is named, not linked
   send_prompt: {en: "", ar: ""}   # one fixed line asking viewers to send the clip on, on Instagram (send_prompt_platforms to widen); the founder's own words, the Arabic one in Modern Standard Arabic
+  # Per-platform rules (TikTok review 2026-12-14, founder 2026-12-15; config/platform_playbook.md). Only the platform
+  # named changes; the clip file is the same everywhere. social.platform_rule applies them.
+  per_platform:
+    tiktok:
+      more: {en: "", ar: ""}  # no "Full episode on YouTube" line: launch posts with it drew 0-2 views; the link stays in the bio
+      hashtags_en: ["#AI", "#CyberSecurity", "#UAE", "#Dubai"]   # the Short's own company tag comes first (5 max)
+      hashtags_ar: ["#الذكاء_الاصطناعي", "#الأمن_السيبراني", "#الإمارات", "#دبي"]
+      hour_utc: 13            # 17:00 Dubai, when both ~1K-view breakouts went out; a clip due later waits for the next day
+      min_gap_hours: 20       # one TikTok post a day at most
+      topics: [security, money]   # tests 1-2: only these go to TikTok (others are skipped there, posted elsewhere)
+      topics_until: "2026-12-28"  # test 3 (29 Dec-4 Jan) tests topic itself, so the filter ends here
+  topic_words:                # social.topic_of: a clip's topic from words in its title or question (`topic` on the clip wins)
+    security: [breach, hack, cyber, attack, vulnerab, flaw, exposed, leak, ransomware, malware, stolen, spy,
+               اختراق, قراصنة, هجوم, ثغر, تسريب, سيبران, برمجيات خبيثة]
+    money: [ipo, revenue, valuation, funding, raises, billion, million, "$", pay, salary, shares, stock, acqui, buys,
+            deal, اكتتاب, إيرادات, تقييم, تمويل, مليار, مليون, رواتب, أسهم, استحواذ, صفقة]
 
 keywords:                     # the episode's keyword list (pipeline/publish/keywords.py; founder 2026-12-07)
   regions: [AE, SA]           # YouTube search suggestions as typed in these countries

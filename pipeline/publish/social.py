@@ -200,7 +200,9 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
     """`extra`: the week's own hashtags (reviewed/<week>/meta.yaml), placed first (founder 2026-11-29)."""
     from pipeline.publish import description as desc
     s = cfg.get("social", {})
-    tags = s.get(f"hashtags_{lang}") or cfg["publish"].get("hashtags_en" if lang == "en" else "hashtags", [])
+    pp = (s.get("per_platform") or {}).get(platform) or {}   # one platform's own rules (TikTok review 2026-12-14)
+    tags = (pp.get(f"hashtags_{lang}") or s.get(f"hashtags_{lang}")
+            or cfg["publish"].get("hashtags_en" if lang == "en" else "hashtags", []))
     # The Short's own tags (its place, company or regulator) first, then the week's, then the defaults; a tag on
     # social.topic_only only when the Short names it (Instagram review 2026-12-13: #ChatGPT on a G42 story).
     tags = [*(short.get("hashtags") or []), *(extra or []), *tags]
@@ -222,6 +224,8 @@ def caption(short: dict[str, Any], cfg: dict[str, Any], lang: str, platform: str
         if ep:
             more = (f"Latest full episode: {ep}\nChannel: {s['channel_url']}" if lang == "en"
                     else f"آخر حلقة كاملة: {ep}\nالقناة: {s['channel_url']}")
+    if "more" in pp:   # TikTok review 2026-12-14: launch posts naming the YouTube episode drew 0-2 views; link in bio only
+        more = str((pp.get("more") or {}).get(lang, more) or "")
     if platform == "linkedin":   # its own short list (founder 2026-11-18; 3 tags from 2026-12-07)
         tags = [*(extra or []), *s.get(f"linkedin_hashtags_{lang}", tags)]
     limits = {**HASHTAG_LIMITS, **(s.get("hashtag_limits") or {})}
@@ -273,6 +277,8 @@ def plan_week(out_dir: Path, cfg: dict[str, Any], queue: list[dict[str, Any]], a
             "title": sh.get("title", ""), "due": due.strftime("%Y-%m-%dT%H:%M:%SZ"),
             **({"question": sh["question"]} if sh.get("question") else {}),
             **({"answer": sh["answer"]} if sh.get("answer") else {}),
+            **({"variant": sh["hook_variant"]} if sh.get("hook_variant") else {}),   # the opening tested (TikTok review 2026-12-14)
+            **({"topic": sh["topic"]} if sh.get("topic") else {}),
             **({"cover": cover, "cover_url": asset_url(cover)} if cover else {}),
             **({"cover_jpg": Path(cover).stem + ".jpg", "cover_jpg_url": asset_url(Path(cover).stem + ".jpg")}
                if cover else {}),          # Instagram takes a JPEG only (scripts/social.py makes it)
@@ -963,6 +969,50 @@ def spacing_ok(e: dict[str, Any], queue: list[dict[str, Any]], now: datetime, s:
     return ""
 
 
+NAMES = {"tiktok": "TikTok", "youtube": "YouTube", "instagram": "Instagram", "facebook": "Facebook",
+         "linkedin": "LinkedIn"}
+
+
+def topic_of(e: dict[str, Any], s: dict[str, Any]) -> str:
+    """The clip's topic: its own `topic` if set, else the first of social.topic_words whose word is in its title or
+    question (TikTok review 2026-12-14: security and money stories drew 2.5-3x the views of policy ones)."""
+    if e.get("topic"):
+        return str(e["topic"])
+    text = f"{e.get('title', '')} {e.get('question', '')}".lower()
+    for topic, words in (s.get("topic_words") or {}).items():
+        if any(str(w).lower() in text for w in words):
+            return str(topic)
+    return ""
+
+
+def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: datetime,
+                  s: dict[str, Any]) -> tuple[str, str]:
+    """A platform's own rules (social.per_platform.<p>) for one clip: ("skip", why), ("wait", why) or ("", "").
+    topics + topics_until: while the tests run, only those topics go there; hour_utc: not before that hour on or
+    after the clip's due day; min_gap_hours: that far after the platform's last post."""
+    pp = (s.get("per_platform") or {}).get(p) or {}
+    if not pp:
+        return "", ""
+    if pp.get("topics") and f"{now:%Y-%m-%d}" <= str(pp.get("topics_until") or "9999"):
+        topic = topic_of(e, s)
+        if topic not in pp["topics"]:
+            return "skip", f"{NAMES.get(p, p)} test until {pp.get('topics_until')}: {topic or 'no'} topic, not {'/'.join(pp['topics'])}"
+    if pp.get("hour_utc") is not None:
+        due = _ts(e["due"])
+        slot = due.replace(hour=int(pp["hour_utc"]), minute=0, second=0, microsecond=0)
+        if slot < due:
+            slot += timedelta(days=1)
+        if now < slot:
+            return "wait", f"{p} slot {slot:%a %H:%M} UTC"
+    if pp.get("min_gap_hours"):
+        gap = timedelta(hours=float(pp["min_gap_hours"]))
+        for x in queue:
+            r = (x.get("posts") or {}).get(p) or {}
+            if x is not e and r.get("status") == "posted" and r.get("at") and now - _ts(r["at"]) < gap:
+                return "wait", f"{p} posted {x['id']} at {_ts(r['at']):%a %H:%M} UTC; {pp['min_gap_hours']} h apart"
+    return "", ""
+
+
 def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[dict[str, Any]], Path],
              posters: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]],
              now: datetime | None = None, only: str | None = None) -> list[str]:
@@ -988,7 +1038,6 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
         e.pop("held", None)
         # "unconfirmed": the platform may already show it, so only a person decides whether to send it again.
         waiting = [p for p, r in e["posts"].items() if r.get("status") not in ("posted", "skipped", "unconfirmed")]
-        todo = [p for p in waiting if p in posters]
         # A platform with no poster this run (secrets missing, or its token failed) is said, on the run and on
         # the entry, instead of being passed over: it stays queued and the run still passes.
         for p in waiting:
@@ -997,6 +1046,17 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
                 passed_over.append(f"⏭️ {e['id']} {p}: not connected this run, not posted; still queued")
             else:
                 e["posts"][p].pop("note", None)
+        todo = []
+        for p in [p for p in waiting if p in posters]:
+            rule, why = platform_rule(e, p, queue, now, s)
+            if rule == "skip":
+                e["posts"][p].update(status="skipped", note=why)
+                lines.append(f"⏭️ {e['id']} {p}: {why}")
+            elif rule == "wait":
+                e["posts"][p]["note"] = f"waits: {why}"
+            else:
+                e["posts"][p].pop("note", None) if str(e["posts"][p].get("note", "")).startswith("waits:") else None
+                todo.append(p)
         if not todo:
             continue
         try:

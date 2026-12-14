@@ -1812,6 +1812,14 @@ Merged together for one review, two faults appeared that no single branch had.
   YouTube post (approved later), and spacing counted from that, pushing the next three Shorts to 02:00 Gulf.
   Spacing now counts from each clip's first post (`social.first_posted`, test_social_spacing.py).
 
+## 2026-12-14 — TikTok review (53 posts, 17 Nov–14 Dec): viewers leave at 0:01
+| Lesson | What happened | Now enforced by |
+|---|---|---|
+| The opening is the shared fault | All 10 clips reviewed lost most viewers at 0:01-0:02 (avg watch 2.4-6.2 s on 30-40 s); the title band, the line over the picture and the first caption said the same thing at once | Test 1 (A/B/C openings, `post.shorts.hook_test`), `config/platform_playbook.md` |
+| Topic sets how far TikTok tests a clip | Security and money stories: median 317-344 views; policy: 112 | TikTok-only topic filter until 28 Dec (`social.per_platform.tiktok`) |
+| A side line reads as another story | DoorDash Short: a line on US encryption guidance from the same article; the review took it for a cutting fault. No cutting fault: the line was in the script | `breaking.SHAPE`: one story, one payoff |
+| A platform's finding is not every platform's | Founder 2026-12-15 | `config/platform_playbook.md`, `social.per_platform` |
+
 ## B-roll loop seams: moving vehicles must all look the same (2026-12-14)
 - Two of the 4K v3 masters looped with a visible pop. In `saudi-desert-buildout`, the lead tipper turned from an orange
   cab to a white one at the loop point. In `uae-skyline-dusk`, a white SUV became a dark saloon. The cause: a conveyor or

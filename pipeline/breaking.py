@@ -86,7 +86,10 @@ SHAPE = ("- 55 to 80 spoken words in total, 6 to 9 lines. One short, punchy sent
          "states the concrete consequence, who did what and to whom, with the story's figure when the articles give "
          "one ('AI agents hit benefit systems in 17 US states'), and names the best-known company, product or person "
          "in the story (OpenAI, NVIDIA, Apple, a named CEO). The Gulf angle comes by the third line, about 10 seconds "
-         "in (Instagram review 2026-12-13: 50-65% of viewers left in the first 3 seconds).")
+         "in (Instagram review 2026-12-13: 50-65% of viewers left in the first 3 seconds).\n"
+         "- One story, one payoff: every line serves this story and builds to its one point. No side-story, even one "
+         "from the same article (TikTok review 2026-12-14: the DoorDash Short's line on US encryption guidance read as "
+         "another story and lost viewers).")
 LINES, LINE_WORDS, FIRST_WORDS = (5, 10), 18, 12
 WORDS = (45, 95)
 

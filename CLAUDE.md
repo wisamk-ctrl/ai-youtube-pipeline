@@ -21,6 +21,8 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
 - **Monetisation playbook** (founder 2026-11-17, applies to every episode): `config/monetisation_playbook.md`.
   Episode length, the three beats per story (what happened, why it matters, the regional lens), what the
   digital twin may and may not say, packaging, Shorts and the Sunday 17:00 Gulf publish slot.
+- **Platform playbook** (founder 2026-12-15): `config/platform_playbook.md`. A finding from one platform's review applies
+  to that platform only unless the playbook lists it under every platform. TikTok tests run 16 Dec to 4 Jan.
 
 ## Working rules (founder 2026-11-29)
 - **Change only what was discussed.** On review notes, edit just those lines and shots; never rewrite or re-direct the
