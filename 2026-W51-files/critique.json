@@ -1,0 +1,126 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 9,
+      "pacing": 8,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 8,
+    "verdict": "Clean Ammani and strong regional angles, but the first story repeats the hook and long stretches run without a pause, so add the pauses and cut the repeat before we record.",
+    "defects": [
+      {
+        "axis": "hook",
+        "severity": "major",
+        "rule": "First story restates the hook's facts instead of continuing",
+        "quote": "بحسب الجزيرة، الشركة أجّلت تدريب موديلها الكبير الجاي"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Comparison with no stated reference point",
+        "quote": "الشركة بتقول إنه أقوى بالبرمجة والشغل المهني والتصميم"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "خلّينا نبلّش بالخبر نفسه."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "حسب الشركة نفسها، ما صار أي حادث."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "هاد الجزء رأيي الشخصي، مش خبر."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "طيب، والخبر التاني؟ أنثروبيك مش لحالها بقصة الفرامل."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "رئيسها براد سميث{Brad Smith} بيدعم اختبار حكومي إلزامي"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "والجريدة بتقول إنه رأس المال الخليجي ركيزة أساسية"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "بحسب وكالة وام، غرفة دبي للاقتصاد الرقمي عملت شراكة"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "No [Pause] across more than 60 spoken words",
+        "quote": "رادار الأسبوع، تلات أخبار بسرعة."
+      },
+      {
+        "axis": "value",
+        "severity": "major",
+        "rule": "Forecast stated as fact with no conditional or attribution",
+        "quote": "استخدام أكتر بنفس السعر بيغيّر حسبة نشتري ولا نبني"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "بحسب الجزيرة، الشركة أجّلت تدريب",
+        "problem": "The listener hears the hook's six-week delay word for word again and feels the story has stalled.",
+        "fix": "Replace «بحسب الجزيرة، الشركة أجّلت تدريب موديلها الكبير الجاي [Pause] ست أسابيع على الأقل.» with «بحسب الجزيرة، هون إجا التأجيل اللي بلّشنا فيه الحلقة.» and keep the Anadolu line about كانون التاني as the new detail."
+      },
+      {
+        "where": "طيب، والخبر التاني؟ أنثروبيك مش",
+        "problem": "Three executives, proposals, interviews and press reports run for well over a hundred words with no breath, so the listener loses who said what.",
+        "fix": "Add [Pause] after «الأولى أوبن إيه آي{OpenAI}.», after «التانية أنثروبيك.», after «والتالتة مايكروسوفت{Microsoft}.», after «لوقف أي إصدار خطير.» and after «هلّأ، من الخبر للقراءة.», with no other wording changes."
+      },
+      {
+        "where": "استخدام أكتر بنفس السعر بيغيّر",
+        "problem": "An unhedged prediction sounds like the channel's verdict on a buy-or-build decision.",
+        "fix": "Replace «استخدام أكتر بنفس السعر بيغيّر حسبة نشتري ولا نبني.» with «استخدام أكتر بنفس السعر ممكن يغيّر حسبة نشتري ولا نبني.»"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 10,
+        "pacing": 7,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 9,
+        "pacing": 9,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      },
+      {
+        "hook": 10,
+        "clarity": 9,
+        "pacing": 8,
+        "flow": 10,
+        "arabic": 10,
+        "value": 9
+      }
+    ],
+    "stable": false
+  }
+]

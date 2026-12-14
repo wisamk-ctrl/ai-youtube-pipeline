@@ -1,0 +1,137 @@
+{
+  "episode_title_ar": "Anthropic ترفع تقدير المخاطر، وGPT-6.3 Astra، وصناديق الخليج في ميامي",
+  "cold_open_hook_en": "Three beats in 18 seconds. First, Anthropic says catastrophic AI risk has risen since August because of its own unreleased 'Model 7', and it is delaying its next frontier model. Second, the bosses of OpenAI, Anthropic and Microsoft are each asking governments to put brakes on them. Third, Gulf sovereign funds with $6 trillion in assets head to Miami as the G20 meets. The labs are pressing the brakes while the money keeps moving, so where do managers in our region actually act? Stay with us.",
+  "segments": [
+    {
+      "track": "models",
+      "item_ids": [
+        "202c4b7a92",
+        "9e9fe65e8a",
+        "9aaca1a7ea",
+        "f7707953e9",
+        "032758e188"
+      ],
+      "headline_en": "Anthropic raises its own catastrophic-risk rating on the back of unreleased 'Model 7' and delays its next frontier model",
+      "angle": "The facts, attributed to Al Jazeera, Anadolu, SiliconANGLE and Reuters. Anthropic moved its rating for catastrophic misalignment risk from 'very low' in August to 'low'. It moved automated AI R&D risk from 'low' to 'uncertain'; SiliconANGLE describes this as between low and medium. Anthropic ties the change to the capabilities of its internal Model 7, not to any incident. It says it is now seeing models build production-worthy improvements end to end. Security of model weights against well-resourced attackers is a central factor. In response, it is delaying pretraining of its next frontier model, 'at least six weeks' per Al Jazeera and until January per Anadolu, and moving more than 100 staff to alignment and security. SiliconANGLE adds that a companion paper guesses AI will beat humans at most cognitive tasks by end-2028. Spoken line: 'That's the news; here's what it means' + card «شو يعني؟». Reading: a vendor's own risk ratings now shape its release timeline, so roadmaps built on 'next model in Q1' carry schedule risk. Use the independent quote from Yampolskiy, via Al Jazeera: more capability means less confidence in safety assessment. Turkish outlets Anadolu and Daily Sabah carried the story, which shows it travelled across the region. End-user line: the model you use at work may arrive later, and with more restrictions, than promised.",
+      "enterprise_impact": "GCC and MENA enterprises building on Claude need contingency for delayed releases and tighter use restrictions. Weight-security concerns raise the bar for any sovereign or on-premises deployment they negotiate.",
+      "broll_ideas": [
+        "Animated risk scale: 'very low' → 'low' for misalignment, 'low' → 'uncertain' for automated R&D, August vs December",
+        "Timeline card: Model 7 used internally → next frontier pretraining delayed (≥6 weeks / to January)",
+        "Pull-quote card of Yampolskiy's line from Al Jazeera"
+      ],
+      "approx_seconds": 150,
+      "story_id": "s1883",
+      "watch_next": "Ask your AI vendor: what is your published risk assessment for the model we use? How would a delayed release change our roadmap? How are model weights protected in any in-country deployment? Watch for Anthropic's next full Risk Report."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "5b52178f20",
+        "157ac5b01a",
+        "972534bd79",
+        "59503c7af5",
+        "d62b67d037"
+      ],
+      "headline_en": "The builders ask for brakes: Altman, Amodei and Smith each call on governments to rein in frontier AI",
+      "angle": "The facts, per Crypto Briefing citing Fortune. Altman and Pachocki floated capability ceilings, and OpenAI published a November 30 proposal for limits on superintelligence. Amodei brought five legislative proposals, including embedded outside evaluators and a cap on self-improvement speed, reportedly 60-90 days. Brad Smith told CNBC on December 8 that he backs mandatory government testing and legal power to stop dangerous releases. On CNBC, previewing 60 Minutes, Amodei said leaders such as Jensen Huang and Mark Zuckerberg underestimate how unpredictable AI is. Context headlines: WSJ reports OpenAI and Anthropic are threatened by a shift to cheap Chinese models, and The Information reports Google's new models are bringing it back as a rival. Spoken line + card «شو يعني؟». Reading: the firms asking for checkpoints are under price and competitive pressure at the same moment. Fortune's image is gas pedal, then brakes, then gas again. For the region, whichever rules emerge in the US will travel with the models that GCC firms license. End-user line: expect more mandatory testing and gating before new features reach your tools. The Microsoft IDC item is a vendor post and is not used as a source.",
+      "enterprise_impact": "GCC regulators and enterprises may inherit US testing and release rules through their vendors. Procurement teams should expect compliance clauses and staged releases. Cheaper Chinese models add pricing leverage but raise their own governance questions.",
+      "broll_ideas": [
+        "Three-panel card: Altman (capability ceilings), Amodei (5 proposals, 60-90 day self-improvement cap), Smith (mandatory testing, halt power)",
+        "Gas/brake pedal motion graphic echoing Fortune's comparison",
+        "Headline montage: WSJ 'cheap Chinese models' / The Information 'Google's return'"
+      ],
+      "approx_seconds": 120,
+      "story_id": "s6851",
+      "watch_next": "Watch whether lawmakers adopt any of Amodei's five proposals and whether Smith's halt power becomes legislation. Ask vendors: if a regulator pauses a release, what happens to our contracted model access?"
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "a39d315c8f",
+        "a99d3ccf55"
+      ],
+      "headline_en": "Gulf sovereign funds head to Miami's I20 as G20 'deal-driven diplomacy' is put to the test",
+      "angle": "The facts, per The National. The I20 investment forum in Miami Beach runs alongside the G20 at Trump National Doral, and organiser SWFI is targeting $5 trillion of long-term investment into the US. Gulf sovereign funds hold $6 trillion in assets. Gulf capital is a key pillar of the US AI buildout: Abu Dhabi's MGX backs Anthropic, whose IPO was in November, and is an early equity partner in Stargate. Bloomberg reported that PIF and the Kuwait Investment Authority ordered billions in SpaceX IPO shares. Former Saudi G20 adviser Diego Capelli says the real action is on the sidelines and that sovereign wealth funds are now 'instruments of geoeconomic positioning'. Hugging Face's Clement Delangue floated a sovereign-AI meetup at the G20, but that is only a proposal on X. Spoken line + card «شو يعني؟». Reading: the region's leverage in AI is capital and partnerships. That links back to segments one and two: the labs asking for rules are partly funded from the Gulf.",
+      "enterprise_impact": "Gulf capital in US labs can translate into partnership access, compute and local deployments for regional firms. Deals struck at the I20 may set terms that local enterprises later buy into.",
+      "broll_ideas": [
+        "Map card: Miami Beach I20 venue vs Trump National Doral G20, about 25 km apart",
+        "Stacked figures: Gulf SWFs $6tn assets; I20 target $5tn",
+        "Logo chain: MGX → Anthropic / Stargate; PIF & KIA → SpaceX IPO"
+      ],
+      "approx_seconds": 120,
+      "story_id": "s8273",
+      "watch_next": "Watch which AI commitments come out of the I20 and G20 sidelines. Ask local partners whether Gulf fund stakes in US labs bring in-region compute, data residency or pricing terms."
+    },
+    {
+      "track": "models",
+      "item_ids": [
+        "7329659626",
+        "65e2010f8f",
+        "bff75175cf",
+        "09c7e9848b",
+        "a0beaac744"
+      ],
+      "headline_en": "OpenAI ships GPT-6.3 Astra after a lukewarm 6.2, with 3x usage for paid tiers",
+      "angle": "Per CNBC: GPT-6.3 Astra targets coding, professional work and design, and for the first time perceives sound and motion directly. Altman acknowledged that users disliked parts of 6.2. ChatGPT Plus, Pro and Business users get three times more usage at no extra cost. WSJ frames the launch as part of a year-end revenue push ahead of an expected IPO. Why it matters here: more capacity at the same price changes the buy-vs-build math for regional teams already on ChatGPT Business. The story is based on independent coverage; OpenAI's own post is cited only for the product claim.",
+      "enterprise_impact": "Regional teams on ChatGPT Business get more usage per seat at the same price. That makes it a good moment to re-test the new model on in-house workflows before renewing.",
+      "broll_ideas": [
+        "Card: 6.2 → 6.3 Astra, 'usage x3, same price'",
+        "Icons: audio + motion + documents + Slack"
+      ],
+      "approx_seconds": 40,
+      "story_id": "s0173",
+      "watch_next": "Ask your team to benchmark 6.3 Astra against current tools on one real workflow, including Arabic output, before renewals."
+    },
+    {
+      "track": "agents",
+      "item_ids": [
+        "28bf642b36",
+        "97150b472d",
+        "084d14bfe2"
+      ],
+      "headline_en": "Dubai Chamber of Digital Economy partners with ElevenLabs on agents and taps Cognition to train founders on Devin",
+      "angle": "Per WAM, the Dubai Chamber of Digital Economy partnered with ElevenLabs to drive AI agent adoption. Per Dealroom, it also brought in Cognition AI to train founders on the Devin coding agent. Per Zawya, Dubai's Department of Economy and Tourism showcased agentic government at GITEX. Why it matters: Dubai is investing in agent skills, not just agent purchases. Only headlines are available, so no figures are given.",
+      "enterprise_impact": "The talent pipeline for voice and coding agents is being built locally. Founders and SMEs in Dubai get vendor-backed training routes.",
+      "broll_ideas": [
+        "Logo lockup: Dubai Chamber of Digital Economy × ElevenLabs × Cognition/Devin",
+        "GITEX floor footage, DET agentic government stand"
+      ],
+      "approx_seconds": 35,
+      "story_id": "seb56",
+      "watch_next": "Ask the Chamber who is eligible for the training and whether it supports Arabic voice agents."
+    },
+    {
+      "track": "chips",
+      "item_ids": [
+        "503eb0a4a5",
+        "e79d3b313f",
+        "44686bc561",
+        "959961286a",
+        "19d8e397fb"
+      ],
+      "headline_en": "China Telecom's 'OneGrowth' plan pushes Chinese AI abroad, including the Middle East, as a US indictment hits Megaspeed",
+      "angle": "New this week: China Telecom unveiled its OneGrowth AI Going Global Plan, anchored by regional centres including the Middle East. Separately, a US indictment alleges a Chinese CEO worked on behalf of Megaspeed to divert Nvidia chips to China, as reported by AP, Reuters and Khaleej Times. Korean outlet Digital Today headlines that China's open-weight Kimi matches Claude Mythos in hacking ability. Why it matters here: Chinese AI and cloud offers are arriving in the region just as chip-diversion enforcement tightens. Regional buyers should check where the compute comes from.",
+      "enterprise_impact": "GCC buyers weighing Chinese cloud or AI offers face export-control and supply-chain due diligence. A capable open-weight model also raises the cyber-defence bar.",
+      "broll_ideas": [
+        "Map: China Telecom regional centres (Asia-Pacific, Middle East, Europe, Central Asia)",
+        "Headline card: 'US indictment: Megaspeed diversion'"
+      ],
+      "approx_seconds": 40,
+      "story_id": "sfcbe",
+      "watch_next": "Ask any cloud or GPU provider for documented chip provenance and export-control compliance."
+    }
+  ],
+  "quick_fire_item_ids": [
+    "aa38e841e4",
+    "f4dd0f902b",
+    "f1a54d2254",
+    "0bc21f352a",
+    "40ac2eaff4",
+    "5306b19878",
+    "93fe866390",
+    "b0ee1e87b2",
+    "ba8ffe4493",
+    "612e56eb20"
+  ],
+  "thumbnail_text_ar": "تأجيل التدريب 6 أسابيع"
+}
