@@ -6,7 +6,7 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (251)
-- Microsoft Sets Copilot Deadline (112)
+- Microsoft Sets Copilot Deadline (114)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
 - Oracle Stock Falls 61% From High (70)
@@ -19,7 +19,7 @@ Drew the least:
 - Air Force Cloud Hack Reported (1)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
-- Microsoft: 28 over 4 Shorts
+- Microsoft: 30 over 4 Shorts
 - OpenAI: 25 over 7 Shorts
 
 Watched furthest (average share viewed):
