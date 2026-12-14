@@ -91,3 +91,22 @@ What still gives it away as CG:
 5. The dust is shell-based. It reads well at this distance, but it does not billow and has no volumetric light.
 6. The sky is a plain haze gradient with no high cloud.
 7. The escarpment's shadowed face shows little relief.
+
+## v5 vehicles and site-plant pass (2026-12-14, founder feedback "the cars look like white blocks")
+Everything else (camera, timing, loop, light, composition) is unchanged. Replaced the box vehicles and box props
+with procedural models; each is one shared mesh (linked duplicates), and the livery comes from the object colour
+through Object Info, so the colours vary without extra meshes:
+- Tippers: cab-over cab with raked windscreen, side glass, mirrors, grille, bumper, lamps, steps and beacons; ladder
+  frame, fuel tank, side guards, exhaust stack, rear under-run bar and mud flaps; ribbed body with headboard,
+  tailgate and a heaped load. They have 10 tyres on 3 axle objects that roll with the distance driven. The angle
+  is a function of the shared haul-loop parameter, so the loop stays seamless. 11 cab colours and 5 body colours.
+- Mixers: the same cab and chassis, a water tank, a pedestal, a rear frame with rollers, a hopper, a chute and a
+  ladder. The drum has two raised helical bands. It now spins about its own axis, with the opening raised at the
+  rear (the old drum spun about the wrong axis and was tilted the wrong way).
+- Pickups and SUVs: wheel arches, greenhouse and glass, lamps, mirrors, bed and rack, roof rails. White, silver,
+  sand, dark grey, muted navy and muted maroon.
+- Gensets, portable toilets, skips, light-tower trailers, portacabins (office row), ISO containers (frame, castings,
+  door bars, corrugation), pallets (cement bags, blocks, wrapped loads), scissor and boom lifts with wheels and
+  rails, and mobile-crane carrier wheels, deck and cab glass.
+Still to improve: the mobile-crane boom and turret are still simple sections. The tyres have no tread. The
+laydown steel stacks are unchanged.
