@@ -47,8 +47,8 @@ If no opening lifts watch time, the next test is a 15 s face-to-camera phone cli
 ## YouTube
 
 Review 2026-12-15: 68 subscribers, 26 long-form watch hours in 12 months, episodes half gone by 33-37 s, 4 in 10 views
-from the US through the Shorts feed. The only platform with a payout, and the pick for paid ads after test 1
-($150 over 14 days, UAE/KSA/Qatar/Kuwait, judged on cost per subscriber).
+from the US through the Shorts feed. The only platform with a payout, and the pick for paid ads: $150 from
+12 to 25 Jan 2027 (founder 2026-12-15: not over the holidays), UAE/KSA/Qatar/Kuwait, judged on cost per subscriber.
 
 Unchanged by the TikTok review. Captions link the latest episode and the channel; the Short's related video is its
 own-language episode; the first comment carries the channel's answer and is pinned. YouTube Studio's "viewed vs
@@ -64,8 +64,9 @@ one clip a day, the two languages a day apart.
 
 ## Facebook
 
-Review 2026-12-15: median 17 views, average play 3 s, 11 shares, no follows, no earnings. Kept because it costs
-nothing; the first platform to cut if posting load matters (founder to decide).
+Review 2026-12-15: median 17 views, average play 3 s, 11 shares, no follows, no earnings. Kept (founder 2026-12-15).
+Creator payments join automatically once the criteria are met (content monetisation: 10,000 followers and 150,000
+views in 28 days; Stars: 500 followers for 30 days; Subscriptions: 5,000); there is no form.
 
 ## LinkedIn
 

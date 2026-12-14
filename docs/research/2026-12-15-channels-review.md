@@ -122,11 +122,42 @@ Why YouTube and not the others:
 
 The founder sets up and pays for any campaign. The pipeline does not buy ads.
 
+## Founder decisions (2026-12-15)
+- **Ad test moves to mid-January:** Mon 12 to Sun 25 Jan 2027, $150. December ad prices run at the year's high (Q4
+  advertiser competition), and the UAE school winter break runs to early January with many expat viewers away.
+  The TikTok tests continue through the holidays, because they cost nothing and their results set the ad's opening.
+- **Facebook stays.** Creator payments have no form to submit: Facebook adds the Page to each waitlist automatically
+  once its criteria are met (read in the Creator Dashboard, 15 Dec):
+  - Content monetisation: 3 of 6 met (age, country, Page age). Missing: 10,000 followers (7), 150,000 unique views
+    in 28 days (2,163), and 3 Reels in 90 days (met: 50).
+  - Stars: 500 followers held for 30 days (7).
+  - Subscriptions: 5,000 followers (7).
+  - The branded-content tag is already on, for disclosing a paid partnership.
+  - The UAE counts as an eligible country.
+- **Apply for the Advertiser Permit (founder, by hand).** It needs a UAE PASS sign-in and Emirates ID:
+  [NMA service page](https://www.nma.gov.ae/en/services/permit-for-an-individual-to-provide-advertising-or-media-content-on-social-media-and-other-digital-platforms),
+  portal https://eservices.uaemc.gov.ae.
+  - Documents listed: digital ID, passport, personal photo, commercial licence (the regulator's list; check whether an
+    individual needs the licence).
+  - Also required: completing the regulator's training programme. Free for 3 years, then AED 1,000; about 3 working
+    days.
+  - The regulator's FAQ says AI-generated personas need a permit and must disclose that they are virtual. The twin's
+    disclosure line already does this.
+
+## Paid ads plan: 12-25 January 2027
+| Item | Setting |
+|---|---|
+| Tool | YouTube Studio "Promote" (simplest start); Google Ads Demand Gen "YouTube engagements" if Promote cannot target by country |
+| Ads | the newest full episode in each language (the 11 Jan episode), plus the Short with the best 72 h average watch from the TikTok tests, rendered with the winning opening |
+| Budget | $5 a day English + $5 a day Arabic, 14 days, $150 in all |
+| Audience | UAE, Saudi Arabia, Qatar, Kuwait; ages 25-54; Arabic ad to Arabic speakers, English ad to English speakers |
+| Measure | cost per subscriber from YouTube Analytics (subscribers gained from the promotion) |
+| Rule | per language: over $2.50 a subscriber after $75 spent: stop; under $1.50: raise to $300-500 a month; between: run another 14 days |
+| Disclosure | YouTube's altered-content setting on for each promoted video |
+| Who | the founder creates and pays for the campaign; the pipeline buys nothing |
+
 ## Open questions for the founder
-1. Ad budget ceiling: is $150 for the test and up to $500 a month afterwards within bounds?
-2. Sponsorship: apply for the UAE Advertiser Permit now (free for residents), so a sponsor can be signed when one
-   comes?
-3. Facebook: keep posting there, or drop it to cut posting load?
+Answered 2026-12-15 (above): $150 test approved for mid-January; permit yes; Facebook kept.
 
 ## Not verified
 - YouTube Studio's per-Short "viewed vs swiped away" figures (not read this time).
