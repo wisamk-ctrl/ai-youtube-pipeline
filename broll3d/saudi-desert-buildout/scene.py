@@ -995,7 +995,7 @@ def materials():
     M['screen'] = mat_emit('screen', CYAN, 2.5)
     M['ct_rust'] = mat_paint('ct_rust', lin(120, 66, 46), dust=0.5, rough=0.6, corr=0.28)
     M['ct_blue'] = mat_paint('ct_blue', lin(58, 76, 98), dust=0.5, rough=0.6, corr=0.28)
-    M['ct_white'] = mat_paint('ct_white', lin(210, 208, 200), dust=0.5, rough=0.6, corr=0.28)
+    M['ct_white'] = mat_paint('ct_white', lin(146, 150, 156), dust=0.5, rough=0.6, corr=0.28)
     M['ct_sand'] = mat_paint('ct_sand', lin(176, 150, 112), dust=0.5, rough=0.6, corr=0.28)
     M['barrier_o'] = mat_paint('barrier_orange', lin(214, 96, 30), dust=0.5, rough=0.5)
     M['barrier_w'] = mat_paint('barrier_white', lin(220, 218, 210), dust=0.5, rough=0.5)
@@ -1520,15 +1520,26 @@ def build_mobile_crane(M):
     car.box((cx + 7.6, cy, 2.0), (1.8, 2.75, 2.0), mi=0)                # carrier cab
     car.box((cx + 8.52, cy, 2.3), (0.02, 2.4, 1.0), mi=4)
     car.box((cx + 7.6, cy, 3.06), (0.2, 0.2, 0.12), mi=5)
+    for s in (-1, 1):                                                   # carrier cab: side glass, mirrors, steps
+        car.quad([(cx + 6.9, cy + s * 1.39, 1.95), (cx + 8.4, cy + s * 1.39, 1.95), (cx + 8.4, cy + s * 1.39, 2.85),
+                  (cx + 6.9, cy + s * 1.39, 2.85)], 4)
+        car.beam((cx + 8.4, cy + s * 1.35, 2.7), (cx + 8.7, cy + s * 1.6, 2.7), 0.05, 8)
+        car.box((cx + 8.7, cy + s * 1.62, 2.4), (0.08, 0.18, 0.5), mi=8)
+        car.box((cx + 7.4, cy + s * 1.3, 0.85), (0.5, 0.2, 0.05), mi=8)
+        car.box((cx + 1.0, cy + s * 1.39, 1.55), (9.0, 0.03, 0.25), mi=2)   # side lockers / walkway edge
+    car.box((cx + 8.56, cy, 1.4), (0.08, 2.2, 0.5), mi=2)                  # grille / bumper
+    for s in (-1, 1):
+        car.box((cx + 8.6, cy + s * 0.95, 1.5), (0.04, 0.35, 0.15), mi=9)
     for ax in (-5.4, -3.8, -1.2, 0.4, 5.2, 6.8):
         for s in (-1, 1):
-            car.cylx((cx + ax, cy + s * 1.1, 0.68), 0.68, 0.6, 14, mi=3)
+            wheel(car, (cx + ax, cy + s * 1.1, 0.68), 0.68, 0.55, s, False, n=18, holes=8)
     for ox in (-5.8, 4.6):
         for s in (-1, 1):
             car.beam((cx + ox, cy, 1.2), (cx + ox, cy + s * 3.9, 1.0), 0.4, 1, 0.45)
             car.beam((cx + ox, cy + s * 3.9, 1.0), (cx + ox, cy + s * 3.9, 0.15), 0.3, 1)
             car.box((cx + ox, cy + s * 3.9, 0.08), (0.9, 0.9, 0.16), mi=2)
-    car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon']])
+    car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'],
+                                 M['tyre_v'], M['rim'], M['trim'], M['lens']])
     # superstructure
     pv = (cx - 0.8, cy, 2.2)
     th = None
@@ -2252,13 +2263,30 @@ def build_site(M):
         for lvl in range(2 if i < 5 else 1):
             place(pc[(i + lvl) % 3 == 0], f'office_{i}_{lvl}', (x, 122.0, 0.05 + lvl * 2.75), 0.0,
                   (lin(222, 220, 212), lin(210, 204, 190), lin(222, 220, 212))[i % 3])
+    def container(x, y, rz, mi):
+        cb = MB()                                   # ISO container: corrugated shell, frame, castings, door bars
+        cb.box((0, 0, 1.3), (5.98, 2.38, 2.47), mi=mi)
+        for xx in (-3.0, 3.0):
+            for yy in (-1.19, 1.19):
+                cb.box((xx, yy, 1.3), (0.12, 0.12, 2.59), mi=mi)
+                for zz in (0.06, 2.53):
+                    cb.box((xx, yy, zz), (0.18, 0.16, 0.13), mi=7)
+            for zz in (0.06, 2.53):
+                cb.box((xx, 0, zz), (0.1, 2.38, 0.12), mi=mi)
+        for yy in (-1.19, 1.19):
+            for zz in (0.06, 2.53):
+                cb.box((0, yy, zz), (5.9, 0.1, 0.12), mi=mi)
+        for yy in (-0.95, -0.35, 0.35, 0.95):       # door end (+X): locking bars and the door split
+            cb.beam((3.07, yy, 0.15), (3.07, yy, 2.45), 0.04, 7)
+        cb.box((3.06, 0.0, 1.3), (0.02, 0.03, 2.4), mi=7)
+        cab.merge(cb, (x, y, 0.0), rz)
     for i in range(14):
         x = 20.0 + (i % 7) * 7.0 + rng.normal(0, 0.3); y = 136.0 + (i // 7) * 3.0
-        cab.box((x, y, 1.3), (6.06, 2.44, 2.59), rz=rng.normal(0, 0.02), mi=2 + i % 4)
+        container(x, y, rng.normal(0, 0.02), 2 + i % 4)
     for i in range(10):
         x = 120.0 + i * 6.6 + rng.normal(0, 0.4); y = -74.0 + rng.normal(0, 0.4)
-        cab.box((x, y, 1.3), (6.06, 2.44, 2.59), rz=math.pi / 2 + rng.normal(0, 0.03), mi=2 + (i * 3) % 4)
-    cab.build('cabins', [M['cabin'], M['glass'], M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand'], M['screen']])
+        container(x, y, math.pi / 2 + rng.normal(0, 0.03), 2 + (i * 3) % 4)
+    cab.build('containers', [M['cabin'], M['glass'], M['ct_rust'], M['ct_blue'], M['ct_white'], M['ct_sand'], M['screen'], M['chassis']])
     # laydown: steel members stacked on dunnage, rebar bundles, timber
     ly = MB()   # 0 steel, 1 timber, 2 rebar, 3 formwork
     for (x0, y0, L, rows, h) in ((-8.0, -62.0, 14.0, 7, 4), (14.0, -64.0, 12.0, 6, 3), (40.0, -66.0, 16.0, 8, 5),
@@ -2303,24 +2331,67 @@ def build_site(M):
             place(pm_[kind], f'pallet_{pk_i}', (x, y, gz(x, y)), rz0 + rp.normal(0, 0.04),
                   colr if colr else (0.8, 0.8, 0.8, 1.0))
     # elevated work platforms at the steel: scissor lifts and articulated boom lifts with a worker in the basket
-    mw = MB()
+    mw = MB()     # 0 yellow, 1 grey, 2 tyre, 3 rim, 4 trim, 5 chassis, 6 galv
     for (x, y, h) in ((30.0, 6.0, 6.5), (54.0, 30.0, 7.2), (78.0, 4.0, 13.5)):
-        mw.box((x, y, 0.6), (2.5, 1.2, 0.8), mi=0)
-        for k in range(int(h // 1.4)):
-            z0 = 1.0 + k * 1.4
-            mw.beam((x - 1.0, y, z0), (x + 1.0, y, z0 + 1.4), 0.08, 1)
-            mw.beam((x + 1.0, y, z0), (x - 1.0, y, z0 + 1.4), 0.08, 1)
-        mw.box((x, y, h + 1.1), (2.6, 1.3, 0.15), mi=0)
-        mw.box((x, y - 0.62, h + 1.65), (2.6, 0.05, 1.0), mi=1)
-        mw.box((x, y + 0.62, h + 1.65), (2.6, 0.05, 1.0), mi=1)
+        sl = MB()                                    # slab scissor lift: chassis, wheels, scissor stack, deck, rails
+        sl.box((0, 0, 0.45), (2.45, 1.15, 0.5), mi=0)
+        sl.box((0, 0, 0.2), (2.2, 0.9, 0.12), mi=5)
+        for s_ in (-1, 1):
+            sl.box((0.0, s_ * 0.58, 0.45), (1.0, 0.02, 0.3), mi=4)          # side tray vents
+            for xw in (-0.85, 0.85):
+                wheel(sl, (xw, s_ * 0.5, 0.2), 0.2, 0.14, s_, False, n=12, holes=3)
+        nst = max(2, int(round((h - 0.7) / 1.25)))
+        dz = (h - 0.7) / nst
+        for k in range(nst):
+            z0 = 0.7 + k * dz
+            for s_ in (-1, 1):
+                sl.beam((-1.0, s_ * 0.5, z0), (1.0, s_ * 0.5, z0 + dz), 0.07, 1, 0.12)
+                sl.beam((1.0, s_ * 0.5, z0), (-1.0, s_ * 0.5, z0 + dz), 0.07, 1, 0.12)
+            sl.beam((0.0, -0.5, z0 + dz / 2), (0.0, 0.5, z0 + dz / 2), 0.06, 1)
+        sl.box((0, 0, h + 0.1), (2.6, 1.15, 0.12), mi=0)
+        sl.box((0, 0, h + 0.2), (2.5, 1.05, 0.06), mi=1)
+        for s_ in (-1, 1):
+            for zz in (h + 0.75, h + 1.25):
+                sl.box((0, s_ * 0.55, zz), (2.6, 0.04, 0.04), mi=0)
+                sl.box((s_ * 1.3, 0, zz), (0.04, 1.1, 0.04), mi=0)
+            for xx in (-1.3, -0.43, 0.43, 1.3):
+                sl.box((xx, s_ * 0.55, h + 0.75), (0.04, 0.04, 1.05), mi=0)
+            sl.box((0, s_ * 0.55, h + 0.33), (2.6, 0.02, 0.15), mi=0)       # toe board
+        sl.mi = [{TYRE: 2, RIM: 3, TRIM: 4}.get(m_, m_) for m_ in sl.mi]
+        mw.merge(sl, (x, y, 0.0), 0.0)
     for (x, y, rz, top) in ((18.0, 4.0, 0.6, (14.0, 1.0, 7.4)), (96.0, -4.0, 2.4, (96.0, 1.5, 15.0))):
-        mw.box((x, y, 0.8), (3.4, 2.0, 1.4), rz=rz, mi=0)
+        bl = MB()                                    # articulated boom lift: 4x4 chassis, turntable, booms, basket
+        bl.box((0, 0, 0.75), (3.4, 1.9, 0.55), mi=0)
+        bl.box((0, 0, 0.42), (3.0, 1.5, 0.2), mi=5)
+        for s_ in (-1, 1):
+            for xw in (-1.15, 1.15):
+                wheel(bl, (xw, s_ * 0.88, 0.45), 0.45, 0.32, s_, False, n=14, holes=5)
+        bl.lathe((0.0, 0.0, 1.03), [(0.75, 0.0), (0.75, 0.12)], 16, 1, axis='z', cap1=True)
+        bl.box((-0.55, 0.0, 1.55), (1.3, 1.6, 0.9), mi=0)                   # turret with engine cover
+        bl.box((-1.15, 0.0, 1.45), (0.35, 1.5, 0.7), mi=5)                  # counterweight
+        for k in range(4):
+            bl.box((-0.55 + 0.28 * (k - 1.5), 0.81, 1.6), (0.12, 0.02, 0.6), mi=4)
+        bl.mi = [{TYRE: 2, RIM: 3, TRIM: 4}.get(m_, m_) for m_ in bl.mi]
+        mw.merge(bl, (x, y, 0.0), rz)
         knee = ((x + top[0]) / 2 + 1.0, (y + top[1]) / 2 - 1.0, top[2] * 0.62)
-        mw.beam((x, y, 1.6), knee, 0.4, 0)
-        mw.beam(knee, (top[0], top[1], top[2] - 0.4), 0.32, 0)
-        mw.box((top[0], top[1], top[2]), (1.8, 0.9, 0.15), mi=0)
-        mw.box((top[0], top[1], top[2] + 0.55), (1.8, 0.9, 0.05), mi=1)
-    mw.build('mewps', [M['crane_yel'], M['crane_grey']])
+        mw.beam((x, y, 1.7), knee, 0.42, 0, 0.5)
+        mw.beam((x + 0.1, y, 2.2), (knee[0] + 0.1, knee[1], knee[2] - 0.4), 0.12, 6)   # lift cylinder
+        mw.beam(knee, (top[0], top[1], top[2] - 0.4), 0.34, 0, 0.4)
+        mw.beam((top[0], top[1], top[2] - 0.4), (top[0], top[1], top[2] - 0.05), 0.2, 0)  # jib / leveller
+        bk = MB()
+        bk.box((0, 0, 0.0), (1.8, 0.9, 0.12), mi=1)
+        for zz in (0.55, 1.05):
+            for s_ in (-1, 1):
+                bk.box((0, s_ * 0.45, zz), (1.8, 0.04, 0.04), mi=0)
+                bk.box((s_ * 0.9, 0, zz), (0.04, 0.9, 0.04), mi=0)
+        for xx in (-0.9, 0.9):
+            for s_ in (-1, 1):
+                bk.box((xx, s_ * 0.45, 0.55), (0.04, 0.04, 1.05), mi=0)
+        bk.box((0, -0.45, 0.2), (1.8, 0.02, 0.2), mi=0)
+        bk.box((0.6, -0.47, 0.8), (0.3, 0.05, 0.25), mi=4)                   # control box
+        mw.merge(bk, (top[0], top[1], top[2]), rz)
+    mo = mw.build('mewps', [M['crane_yel'], M['crane_grey'], M['tyre_v'], M['rim'], M['trim'], M['chassis'], M['galv']])
+    add_bevel(mo, 0.015, 1, 40)
     # light vehicles: double-cab pickups and SUVs in real fleet colours (not all white)
     lvm = {'pickup': light_vehicle_mesh(M, 'pickup'), 'suv': light_vehicle_mesh(M, 'suv')}
     for k, (x, y, rz, kind, colr) in enumerate((
