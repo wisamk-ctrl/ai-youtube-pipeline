@@ -1,13 +1,13 @@
 [
   {
-    "shot": 12,
-    "start": 63.1,
-    "end": 67.8,
+    "shot": 11,
+    "start": 58.3,
+    "end": 63.1,
     "search": "height-coloured contour terrain, marbles rolling into a cyan basin",
     "id": "pixabay_100357",
     "url": "https://pixabay.com/videos/id-100357/",
-    "final_start": 68.1,
-    "final_end": 72.8
+    "final_start": 63.3,
+    "final_end": 68.1
   },
   {
     "shot": 13,
@@ -50,7 +50,7 @@
     "final_end": 106.7
   },
   {
-    "shot": 33,
+    "shot": 34,
     "start": 187.3,
     "end": 194.4,
     "search": "professional working on a laptop in an office, soft light",
@@ -60,7 +60,7 @@
     "final_end": 199.4
   },
   {
-    "shot": 36,
+    "shot": 37,
     "start": 210.2,
     "end": 215.7,
     "search": "AI accelerator chip glowing on a dark board, macro",
@@ -70,7 +70,7 @@
     "final_end": 220.7
   },
   {
-    "shot": 40,
+    "shot": 41,
     "start": 231.6,
     "end": 237.2,
     "search": "abstract blue network nodes pulsing",
@@ -80,7 +80,7 @@
     "final_end": 242.2
   },
   {
-    "shot": 41,
+    "shot": 42,
     "start": 237.2,
     "end": 242.9,
     "search": "abstract blue network nodes pulsing",
@@ -90,7 +90,7 @@
     "final_end": 247.9
   },
   {
-    "shot": 43,
+    "shot": 44,
     "start": 251.7,
     "end": 256.5,
     "search": "business executives meeting in a glass-walled office",
@@ -100,7 +100,7 @@
     "final_end": 261.5
   },
   {
-    "shot": 44,
+    "shot": 45,
     "start": 256.5,
     "end": 260.9,
     "search": "business executives meeting in a glass-walled office",
@@ -110,7 +110,7 @@
     "final_end": 265.9
   },
   {
-    "shot": 50,
+    "shot": 51,
     "start": 296.2,
     "end": 303.1,
     "search": "glowing circuit board animation with signals",
@@ -120,7 +120,7 @@
     "final_end": 308.1
   },
   {
-    "shot": 51,
+    "shot": 52,
     "start": 303.1,
     "end": 309.9,
     "search": "glowing circuit board animation with signals",
@@ -131,12 +131,12 @@
   },
   {
     "shot": 60,
-    "start": 367.8,
+    "start": 363.7,
     "end": 372.5,
     "search": "thick open law book on a walnut lectern, lattice sunlight across pages",
     "id": "pixabay_84005",
     "url": "https://pixabay.com/videos/id-84005/",
-    "final_start": 372.8,
+    "final_start": 368.7,
     "final_end": 377.5
   },
   {
@@ -162,42 +162,32 @@
   {
     "shot": 68,
     "start": 417.0,
-    "end": 422.6,
+    "end": 421.7,
     "search": "Miami Beach waterfront skyline, aerial at sunset",
     "id": "pixabay_42435",
     "url": "https://pixabay.com/videos/id-42435/",
     "final_start": 422.0,
-    "final_end": 427.6
+    "final_end": 426.7
   },
   {
     "shot": 69,
-    "start": 422.6,
-    "end": 428.1,
+    "start": 421.7,
+    "end": 426.3,
     "search": "Miami Beach waterfront skyline, aerial at sunset",
     "id": "pixabay_264535",
     "url": "https://pixabay.com/videos/id-264535/",
-    "final_start": 427.6,
-    "final_end": 433.1
+    "final_start": 426.7,
+    "final_end": 431.3
   },
   {
     "shot": 78,
-    "start": 482.8,
-    "end": 487.9,
+    "start": 477.5,
+    "end": 482.8,
     "search": "lantern-lit dhows moored before a Gulf skyline at night",
     "id": "pixabay_233896",
     "url": "https://pixabay.com/videos/id-233896/",
-    "final_start": 487.8,
-    "final_end": 492.9
-  },
-  {
-    "shot": 86,
-    "start": 530.0,
-    "end": 535.6,
-    "search": "team of engineers and salespeople in a modern office",
-    "id": "pixabay_4723",
-    "url": "https://pixabay.com/videos/id-4723/",
-    "final_start": 535.0,
-    "final_end": 540.6
+    "final_start": 482.5,
+    "final_end": 487.8
   },
   {
     "shot": 89,
@@ -212,45 +202,25 @@
   {
     "shot": 91,
     "start": 558.7,
-    "end": 563.2,
+    "end": 566.2,
     "search": "person typing into a chatbot on a laptop",
     "id": "pixabay_92480",
     "url": "https://pixabay.com/videos/id-92480/",
     "final_start": 563.7,
-    "final_end": 568.2
-  },
-  {
-    "shot": 92,
-    "start": 563.2,
-    "end": 567.3,
-    "search": "person typing into a chatbot on a laptop",
-    "id": "pixabay_47158",
-    "url": "https://pixabay.com/videos/id-47158/",
-    "final_start": 568.2,
-    "final_end": 572.3
+    "final_end": 571.2
   },
   {
     "shot": 95,
-    "start": 580.1,
-    "end": 586.7,
-    "search": "team meeting in a modern office",
-    "id": "pixabay_137262",
-    "url": "https://pixabay.com/videos/id-137262/",
-    "final_start": 585.1,
-    "final_end": 591.7
+    "start": 587.0,
+    "end": 593.9,
+    "search": "machined model core, request capsules, gold coins stacking on conveyor",
+    "id": "pixabay_5132",
+    "url": "https://pixabay.com/videos/id-5132/",
+    "final_start": 592.0,
+    "final_end": 598.9
   },
   {
     "shot": 98,
-    "start": 599.5,
-    "end": 605.9,
-    "search": "microphone in a recording studio",
-    "id": "pixabay_24497",
-    "url": "https://pixabay.com/videos/id-24497/",
-    "final_start": 604.5,
-    "final_end": 610.9
-  },
-  {
-    "shot": 99,
     "start": 605.9,
     "end": 610.5,
     "search": "developers coding at desks in an open-plan office",
@@ -260,7 +230,7 @@
     "final_end": 615.5
   },
   {
-    "shot": 102,
+    "shot": 101,
     "start": 622.3,
     "end": 627.7,
     "search": "modern Dubai skyline at night, aerial",
@@ -270,7 +240,7 @@
     "final_end": 632.7
   },
   {
-    "shot": 111,
+    "shot": 110,
     "start": 675.9,
     "end": 681.6,
     "search": "silicon wafer under gold light, robotic arm",
@@ -280,7 +250,7 @@
     "final_end": 686.6
   },
   {
-    "shot": 115,
+    "shot": 114,
     "start": 699.0,
     "end": 703.8,
     "search": "exploded isometric tower of four slabs, gold cables",

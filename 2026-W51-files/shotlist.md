@@ -1,31 +1,20 @@
 ## Shot list
 
-Face on screen **0%** · 126 shots · 19 source · 7 number · 22 title · 67 stock · 7 photo · 0 generated · 4 motion · 0 timeline · 0 map · 0 corner
+Face on screen **0%** · 125 shots · 19 source · 8 number · 26 title · 61 stock · 7 photo · 0 generated · 4 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 11s motion shot at 30s (max 9s; the clip will loop or hold)
-- 12s source shot at 159s (max 9s; the clip will loop or hold)
-- 11s title shot at 194s (max 9s; the clip will loop or hold)
-- 10s number shot at 264s (max 9s; the clip will loop or hold)
-- 9s title shot at 279s (max 9s; the clip will loop or hold)
 - 10s photo shot at 310s (max 9s; the clip will loop or hold)
-- 11s source shot at 323s (max 9s; the clip will loop or hold)
-- 9s number shot at 428s (max 9s; the clip will loop or hold)
-- 11s title shot at 509s (max 9s; the clip will loop or hold)
-- 10s source shot at 570s (max 9s; the clip will loop or hold)
-- 10s source shot at 639s (max 9s; the clip will loop or hold)
-- 12s number shot at 709s (max 9s; the clip will loop or hold)
-- 9s title shot at 751s (max 9s; the clip will loop or hold)
 - 12s motion shot at 777s (max 9s; the clip will loop or hold)
-- 14 digital shots in a row before a real one (aim for no more than 2)
+- 12 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
 | time | shot | content |
 |---|---|---|
-| 0:00–0:07 | motion | house animation |
-| 0:07–0:10 | number | 6 / أسابيع على الأقل: تأجيل تدريب الموديل الكبير الجاي |
-| 0:10–0:15 | source | Reuters: Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders |
+| 0:00–0:08 | motion | house animation |
+| 0:08–0:11 | number | 6 / أسابيع على الأقل: تأجيل تدريب الموديل الكبير الجاي |
+| 0:11–0:15 | source | Reuters: Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders |
 | 0:15–0:21 | title | فرامل من صنّاع الموديلات |
 | 0:21–0:25 | stock | empty boardroom table, dark blue light |
 | 0:25–0:29 | stock | dotted violet globe, gold Gulf hubs, arcs fanning outward |
@@ -46,14 +35,15 @@ Face on screen **0%** · 126 shots · 19 source · 7 number · 22 title · 67 st
 | 1:50–1:54 | title | أوزان الموديل |
 | 1:54–1:59 | stock | card in a glass vault, gold tokens leaving |
 | 1:59–2:03 | source | Anadolu Ajansı: Anthropic raises AI risk assessment, says security concerns cloud automated AI research |
-| 2:03–2:10 | stock | giant amber training pod beside cyan request-lit inference cabinets |
-| 2:10–2:14 | number | أكثر من 100 / موظف انتقلوا لضبط سلوك الموديلات والأمن |
+| 2:03–2:09 | stock | giant amber training pod beside cyan request-lit inference cabinets |
+| 2:09–2:14 | number | أكثر من 100 / موظف انتقلوا لضبط سلوك الموديلات والأمن |
 | 2:14–2:17 | title | شو يعني؟ |
 | 2:17–2:23 | stock | network traffic jamming at a gateway ring |
 | 2:23–2:31 | stock | low glide down desert highway into a shimmering mirage |
 | 2:31–2:39 | photo | Roman Yampolskiy / رومان يامبولسكي، مؤسس مختبر أمن سيبراني |
-| 2:39–2:50 | source | Al Jazeera: Anthropic says ‘catastrophic’ AI risks have grown since last assessment |
-| 2:50–2:55 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
+| 2:39–2:48 | source | Al Jazeera: Anthropic says ‘catastrophic’ AI risks have grown since last assessment |
+| 2:48–2:51 | title | شو يعني للشركات هون؟ |
+| 2:51–2:55 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
 | 2:55–3:00 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
 | 3:00–3:07 | stock | data center corridor, blue light |
 | 3:07–3:14 | stock | professional working on a laptop in an office, soft light |
@@ -82,8 +72,7 @@ Face on screen **0%** · 126 shots · 19 source · 7 number · 22 title · 67 st
 | 5:40–5:48 | source | WSJ: OpenAI and Anthropic Are Threatened by a Mass Shift to Cheap Chinese Models |
 | 5:48–5:54 | source | The Information: Google’s New AI Models Are Powering Its Return as a Rival to Anthropic and OpenAI |
 | 5:54–6:03 | title | بنزين، فرامل، بنزين |
-| 6:03–6:07 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
-| 6:07–6:12 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
+| 6:03–6:12 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
 | 6:12–6:19 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
 | 6:19–6:25 | stock | tabbed contract under lamp, vendor laptop, Gulf boardroom night |
 | 6:25–6:30 | title | موديلات صينية أرخص |
@@ -91,14 +80,15 @@ Face on screen **0%** · 126 shots · 19 source · 7 number · 22 title · 67 st
 | 6:38–6:45 | stock | employees using laptops at a modern office |
 | 6:45–6:51 | stock | server hall with one dark row of racks |
 | 6:51–6:57 | source | The National: Sovereign wealth funds in Miami spotlight as 'deal-driven diplomacy' put to the test |
-| 6:57–7:02 | stock | Miami Beach waterfront skyline, aerial at sunset |
-| 7:02–7:08 | stock | Miami Beach waterfront skyline, aerial at sunset |
-| 7:08–7:17 | number | 5 تريليون دولار / هدف المنتدى للاستثمار طويل المدى بأمريكا |
-| 7:17–7:23 | stock | Middle East at night seen from orbit, dawn limb |
+| 6:57–7:01 | stock | Miami Beach waterfront skyline, aerial at sunset |
+| 7:01–7:06 | stock | Miami Beach waterfront skyline, aerial at sunset |
+| 7:06–7:15 | number | 5 تريليون دولار / هدف المنتدى للاستثمار طويل المدى بأمريكا |
+| 7:15–7:18 | number | 6 تريليون دولار / أصول صناديق الخليج السيادية |
+| 7:18–7:23 | stock | Middle East at night seen from orbit, dawn limb |
 | 7:23–7:31 | title | إم جي إكس · أبوظبي |
 | 7:31–7:38 | stock | data center construction blueprint, digital animation |
 | 7:38–7:44 | title | طرح سبيس إكس بحزيران |
-| 7:44–7:50 | stock | rocket launch at dawn |
+| 7:44–7:50 | stock | empty marble bank hall at night, one terminal glowing |
 | 7:50–7:57 | photo | Diego Capelli / ديغو كابيلي، مستشار سابق لرئاسة السعودية لمجموعة العشرين |
 | 7:57–8:02 | stock | lantern-lit dhows moored before a Gulf skyline at night |
 | 8:02–8:07 | stock | lantern-lit dhows moored before a Gulf skyline at night |
@@ -109,24 +99,22 @@ Face on screen **0%** · 126 shots · 19 source · 7 number · 22 title · 67 st
 | 8:28–8:40 | title | صفقات على هامش القمة |
 | 8:40–8:46 | stock | GPU server racks close-up, violet and gold |
 | 8:46–8:49 | stock | miniature border gates, cyan crates cross, gold crates turned back |
-| 8:49–8:55 | stock | team of engineers and salespeople in a modern office |
-| 8:55–9:01 | stock | team of engineers and salespeople in a modern office |
+| 8:49–9:01 | title | فِرَق ووظايف بالمنطقة |
 | 9:01–9:04 | source | Reuters: OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic |
 | 9:04–9:13 | stock | audio waveform and video frames animation |
 | 9:13–9:18 | photo | Sam Altman / سام ألتمان، الرئيس التنفيذي لأوبن إيه آي |
-| 9:18–9:23 | stock | person typing into a chatbot on a laptop |
-| 9:23–9:27 | stock | person typing into a chatbot on a laptop |
-| 9:27–9:30 | number | 3 أضعاف / استخدام أكثر بنفس السعر لمشتركي الباقات المدفوعة |
+| 9:18–9:26 | stock | person typing into a chatbot on a laptop |
+| 9:26–9:30 | number | 3 أضعاف / استخدام أكثر بنفس السعر لمشتركي الباقات المدفوعة |
 | 9:30–9:40 | source | WSJ: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push |
-| 9:40–9:46 | stock | team meeting in a modern office |
-| 9:46–9:53 | stock | team meeting in a modern office |
+| 9:40–9:46 | stock | machined model core, request capsules, gold coins stacking on conveyor |
+| 9:46–9:53 | stock | machined model core, request capsules, gold coins stacking on conveyor |
 | 9:53–9:59 | source | www.wam.ae: Dubai Chamber of Digital Economy, ElevenLabs partner to drive AI agents adoption |
-| 9:59–10:05 | stock | microphone in a recording studio |
+| 9:59–10:05 | title | أصوات بالذكاء الاصطناعي |
 | 10:05–10:10 | stock | developers coding at desks in an open-plan office |
 | 10:10–10:15 | stock | developers coding at desks in an open-plan office |
 | 10:15–10:22 | source | Zawya: Dubai Department of Economy and Tourism showcases agentic government at GITEX GLOBAL 2026 |
 | 10:22–10:27 | stock | modern Dubai skyline at night, aerial |
-| 10:27–10:33 | stock | trainees learning to code at laptops in a training room |
+| 10:27–10:33 | title | خط مواهب للوكلاء |
 | 10:33–10:38 | stock | gold Arabic letters dissolving into a point-cloud embedding space |
 | 10:38–10:48 | source | Zawya: China Telecom Successfully Hosted the Conference on AI-Empowered Global Expansion of Chine |
 | 10:48–10:53 | number | 4 / مراكز إقليمية، واحد منها بالشرق الأوسط |

@@ -120,6 +120,14 @@
     "provider": "pixabay"
   },
   {
+    "provider": "Wikimedia Commons",
+    "title": "File:Brad Smith - Microsoft - 10.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "dsearls",
+    "url": "https://commons.wikimedia.org/wiki/File:Brad_Smith_-_Microsoft_-_10.jpg",
+    "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brad_Smith_-_Microsoft_-_10.jpg/1920px-Brad_Smith_-_Microsoft_-_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
     "query": "thick open law book on a walnut lectern, lattice sunlight across pages",
     "id": "pixabay_84005",
     "url": "https://pixabay.com/videos/id-84005/",
@@ -168,14 +176,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "team of engineers and salespeople in a modern office",
-    "id": "pixabay_4723",
-    "url": "https://pixabay.com/videos/id-4723/",
-    "author": "Coverr-Free-Footage",
-    "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
-    "provider": "pixabay"
-  },
-  {
     "query": "audio waveform and video frames animation",
     "id": "pixabay_150110",
     "url": "https://pixabay.com/videos/id-150110/",
@@ -192,27 +192,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "person typing into a chatbot on a laptop",
-    "id": "pixabay_47158",
-    "url": "https://pixabay.com/videos/id-47158/",
-    "author": "Engin_Akyurt",
-    "author_url": "https://pixabay.com/users/Engin_Akyurt-3656355/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "team meeting in a modern office",
-    "id": "pixabay_137262",
-    "url": "https://pixabay.com/videos/id-137262/",
-    "author": "blackmarketmusic",
-    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "microphone in a recording studio",
-    "id": "pixabay_24497",
-    "url": "https://pixabay.com/videos/id-24497/",
-    "author": "ninosouza",
-    "author_url": "https://pixabay.com/users/ninosouza-8385382/",
+    "query": "machined model core, request capsules, gold coins stacking on conveyor",
+    "id": "pixabay_5132",
+    "url": "https://pixabay.com/videos/id-5132/",
+    "author": "tommyvideo",
+    "author_url": "https://pixabay.com/users/tommyvideo-3092371/",
     "provider": "pixabay"
   },
   {
