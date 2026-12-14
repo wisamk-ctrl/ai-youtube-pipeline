@@ -1,18 +1,10 @@
 [
   {
-    "query": "glowing data streams diverging in dark blue space",
-    "id": "pixabay_10480",
-    "url": "https://pixabay.com/videos/id-10480/",
-    "author": "lucdecleir",
-    "author_url": "https://pixabay.com/users/lucdecleir-5813305/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "code scrolling on a dark monitor",
-    "id": "pixabay_6973",
-    "url": "https://pixabay.com/videos/id-6973/",
-    "author": "JohannesW",
-    "author_url": "https://pixabay.com/users/JohannesW-539426/",
+    "query": "height-coloured contour terrain, marbles rolling into a cyan basin",
+    "id": "pixabay_100357",
+    "url": "https://pixabay.com/videos/id-100357/",
+    "author": "SoyKhaler",
+    "author_url": "https://pixabay.com/users/SoyKhaler-6351521/",
     "provider": "pixabay"
   },
   {
@@ -48,46 +40,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "digital padlock over a server network animation",
-    "id": "pixabay_18849",
-    "url": "https://pixabay.com/videos/id-18849/",
-    "author": "fernandozhiminaicela",
-    "author_url": "https://pixabay.com/users/fernandozhiminaicela-6246704/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "digital loading interface animation, blue glow",
-    "id": "pixabay_6266",
-    "url": "https://pixabay.com/videos/id-6266/",
-    "author": "tommyvideo",
-    "author_url": "https://pixabay.com/users/tommyvideo-3092371/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "digital loading interface animation, blue glow",
-    "id": "pixabay_22908",
-    "url": "https://pixabay.com/videos/id-22908/",
-    "author": "FreeCreativeStuff",
-    "author_url": "https://pixabay.com/users/FreeCreativeStuff-6346290/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "Riyadh and Gulf office towers at dusk",
-    "id": "pixabay_233896",
-    "url": "https://pixabay.com/videos/id-233896/",
-    "author": "Engin_Akyurt",
-    "author_url": "https://pixabay.com/users/Engin_Akyurt-3656355/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "Riyadh and Gulf office towers at dusk",
-    "id": "pixabay_122679",
-    "url": "https://pixabay.com/videos/id-122679/",
-    "author": "RicardoVallejos",
-    "author_url": "https://pixabay.com/users/RicardoVallejos-15117766/",
-    "provider": "pixabay"
-  },
-  {
     "query": "professional working on a laptop in an office, soft light",
     "id": "pixabay_87592",
     "url": "https://pixabay.com/videos/id-87592/",
@@ -101,14 +53,6 @@
     "url": "https://pixabay.com/videos/id-199558/",
     "author": "skarletmotion",
     "author_url": "https://pixabay.com/users/skarletmotion-6385614/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "auditors reviewing documents at a conference table",
-    "id": "pixabay_34685",
-    "url": "https://pixabay.com/videos/id-34685/",
-    "author": "TUDENTISTAVIRTUAL",
-    "author_url": "https://pixabay.com/users/TUDENTISTAVIRTUAL-13128246/",
     "provider": "pixabay"
   },
   {
@@ -176,12 +120,12 @@
     "provider": "pixabay"
   },
   {
-    "provider": "Wikimedia Commons",
-    "title": "File:Brad Smith - Microsoft - 10.jpg",
-    "license": "CC BY-SA 2.0",
-    "author": "dsearls",
-    "url": "https://commons.wikimedia.org/wiki/File:Brad_Smith_-_Microsoft_-_10.jpg",
-    "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brad_Smith_-_Microsoft_-_10.jpg/1920px-Brad_Smith_-_Microsoft_-_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "query": "thick open law book on a walnut lectern, lattice sunlight across pages",
+    "id": "pixabay_84005",
+    "url": "https://pixabay.com/videos/id-84005/",
+    "author": "Oliver_GR",
+    "author_url": "https://pixabay.com/users/Oliver_GR-21840953/",
+    "provider": "pixabay"
   },
   {
     "query": "employees using laptops at a modern office",
@@ -197,14 +141,6 @@
     "url": "https://pixabay.com/videos/id-42305/",
     "author": "CycleZyklusCiclo",
     "author_url": "https://pixabay.com/users/CycleZyklusCiclo-16343232/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "employees using laptops at a modern office",
-    "id": "pixabay_202135",
-    "url": "https://pixabay.com/videos/id-202135/",
-    "author": "Samidurrakzai",
-    "author_url": "https://pixabay.com/users/Samidurrakzai-42221807/",
     "provider": "pixabay"
   },
   {
@@ -224,6 +160,22 @@
     "provider": "pixabay"
   },
   {
+    "query": "lantern-lit dhows moored before a Gulf skyline at night",
+    "id": "pixabay_233896",
+    "url": "https://pixabay.com/videos/id-233896/",
+    "author": "Engin_Akyurt",
+    "author_url": "https://pixabay.com/users/Engin_Akyurt-3656355/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "team of engineers and salespeople in a modern office",
+    "id": "pixabay_4723",
+    "url": "https://pixabay.com/videos/id-4723/",
+    "author": "Coverr-Free-Footage",
+    "author_url": "https://pixabay.com/users/Coverr-Free-Footage-1281706/",
+    "provider": "pixabay"
+  },
+  {
     "query": "audio waveform and video frames animation",
     "id": "pixabay_150110",
     "url": "https://pixabay.com/videos/id-150110/",
@@ -232,7 +184,23 @@
     "provider": "pixabay"
   },
   {
-    "query": "business team using a chat assistant on a laptop in an office",
+    "query": "person typing into a chatbot on a laptop",
+    "id": "pixabay_92480",
+    "url": "https://pixabay.com/videos/id-92480/",
+    "author": "jamescheney82",
+    "author_url": "https://pixabay.com/users/jamescheney82-2913757/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "person typing into a chatbot on a laptop",
+    "id": "pixabay_47158",
+    "url": "https://pixabay.com/videos/id-47158/",
+    "author": "Engin_Akyurt",
+    "author_url": "https://pixabay.com/users/Engin_Akyurt-3656355/",
+    "provider": "pixabay"
+  },
+  {
+    "query": "team meeting in a modern office",
     "id": "pixabay_137262",
     "url": "https://pixabay.com/videos/id-137262/",
     "author": "blackmarketmusic",
@@ -240,11 +208,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "business team using a chat assistant on a laptop in an office",
-    "id": "pixabay_150521",
-    "url": "https://pixabay.com/videos/id-150521/",
-    "author": "Damnwell_Media",
-    "author_url": "https://pixabay.com/users/Damnwell_Media-9972876/",
+    "query": "microphone in a recording studio",
+    "id": "pixabay_24497",
+    "url": "https://pixabay.com/videos/id-24497/",
+    "author": "ninosouza",
+    "author_url": "https://pixabay.com/users/ninosouza-8385382/",
     "provider": "pixabay"
   },
   {
@@ -277,14 +245,6 @@
     "url": "https://pixabay.com/videos/id-1539/",
     "author": "Peggy_Marco",
     "author_url": "https://pixabay.com/users/Peggy_Marco-1553824/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "glowing network radar animation, dark blue",
-    "id": "pixabay_3125",
-    "url": "https://pixabay.com/videos/id-3125/",
-    "author": "Vimeo-Free-Videos",
-    "author_url": "https://pixabay.com/users/Vimeo-Free-Videos-1283884/",
     "provider": "pixabay"
   }
 ]

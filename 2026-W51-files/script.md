@@ -1,7 +1,7 @@
 [Section: الافتتاحية]
 
 [Face]
-أنثروبيك{Anthropic}، الشركة اللي بتعمل كلود{Claude}، وقّفت تدريب موديلها الكبير الجاي
+أنثروبيك{Anthropic}، الشركة اللي بتعمل كلود{Claude}، أجّلت تدريب موديلها الكبير الجاي
 
 [Visual: number 6 | أسابيع على الأقل: تأجيل تدريب الموديل الكبير الجاي]
 6 أسابيع على الأقل.
@@ -34,14 +34,15 @@
 [Visual: source 202c4b7a92]
 بحسب الجزيرة ووكالة الأناضول، أنثروبيك نشرت تحديث لتقرير المخاطر تبعها.
 
-[Visual: stock glowing data streams diverging in dark blue space]
+[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
 أول تغيير: خطر إنه الموديل يتصرّف عكس اللي بدّه إياه الإنسان.
 
+[Visual: stock low glide over chip surface, gold cores lighting]
 بشهر آب كان تقييمه «منخفض جداً»، وهلّأ صار «منخفض».
 
 [On-Screen Text: خطر انحراف الموديل: منخفض جداً ← منخفض]
 
-[Visual: stock code scrolling on a dark monitor]
+[Visual: stock height-coloured contour terrain, marbles rolling into a cyan basin]
 التغيير التاني أكبر: خطر إنه الذكاء الاصطناعي يطوّر الذكاء الاصطناعي بحاله.
 
 هاد كان «منخفض»، وصار «غير مؤكد».
@@ -72,7 +73,7 @@
 
 بس الموديلات لسّا ما بتقدر تبني الموديل اللي بعدها من الصفر لحالها.
 
-[Visual: stock digital padlock over a server network animation]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 وفي عامل أساسي تاني: الأمن.
 
 الشركة بتقول إنه شركات الذكاء الاصطناعي لسّا ما عندها حماية كافية لأوزان الموديلات.
@@ -90,6 +91,7 @@
 [Visual: source 032758e188]
 وهون إجا التأجيل اللي حكينا عنه، بحسب الجزيرة.
 
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 والأناضول نقلت إنه التدريب المسبق تأجّل لكانون التاني.
 
 [On-Screen Text: التدريب المسبق للموديل الجاي: مؤجّل لكانون الثاني]
@@ -105,9 +107,10 @@
 
 هون بيخلص الخبر، وهلّأ خلّينا نشوف شو يعني.
 
-[Visual: stock digital loading interface animation, blue glow]
+[Visual: stock network traffic jamming at a gateway ring]
 أول إشي: تقييم المخاطر اللي بتعمله الشركة بنفسها صار يحدّد إمتى بينزل الموديل.
 
+[Visual: stock low glide down desert highway into a shimmering mirage]
 يعني أي خطة مكتوب فيها «الموديل الجاي بأول السنة» فيها مخاطرة بالمواعيد.
 
 تاني إشي: مين بيقيّم التقييم؟
@@ -127,6 +130,7 @@
 
 [Pause]
 
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 شركات بالخليج والمنطقة بانية شغلها على كلود ممكن تحتاج خطة بديلة.
 
 خطة لو الموديل تأخّر، أو إجا مع قيود استخدام أكتر.
@@ -161,6 +165,7 @@
 [Visual: stock AI accelerator chip glowing on a dark board, macro]
 اللي بيبني موديل قوي هو المسؤول عنه، زي ما مصنّع السيارة مسؤول عن الفرامل.
 
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
 فلما شركة توقّف وتأجّل وتشرح ليش، هاي شفافية بتبني ثقة.
 
 [Visual: title تقييم ذاتي]
@@ -168,7 +173,7 @@
 
 وما بصير الطالب يصحّح امتحانه لحاله.
 
-[Visual: stock auditors reviewing documents at a conference table]
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
 التقييم المستقل، من جهة برّا الشركة، هو اللي بيعطي الثقة الحقيقية.
 
 [Visual: stock abstract blue network nodes pulsing]
@@ -257,12 +262,13 @@
 
 [Pause]
 
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 أي قواعد بتطلع بأمريكا ممكن تسافر مع الموديلات اللي بترخّصها شركات الخليج.
 
 [Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 يعني المنظّمين والشركات عنا ممكن يورثوا قواعد الاختبار والإصدار من خلال المزوّدين.
 
-[Visual: stock procurement team reviewing contracts in an office]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 وفِرَق المشتريات ممكن تلاقي بعقودها بنود امتثال أكتر، وميزات بتوصل على مراحل.
 
 [Visual: title موديلات صينية أرخص]
@@ -273,6 +279,7 @@
 
 شو نراقب؟ إذا المشرّعين تبنّوا أي مقترح من مقترحات أمودي، وإذا طلب سميث صار قانون.
 
+[Visual: stock server hall with one dark row of racks]
 والسؤال اللي بيستاهل ينسأل: إذا جهة رقابية وقّفت إصدار، شو بيصير بالموديل اللي متعاقدين عليه؟
 
 [Pause 2s]
@@ -305,7 +312,7 @@
 
 [On-Screen Text: أصول صناديق الخليج السيادية: 6 تريليون دولار]
 
-[Visual: stock Gulf financial district towers at dusk]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 والجريدة بتقول إنه رأس المال الخليجي ركيزة أساسية لبناء الذكاء الاصطناعي بأمريكا.
 
 [Visual: title إم جي إكس · أبوظبي]
@@ -319,11 +326,13 @@
 [Visual: title طرح سبيس إكس بحزيران]
 وصندوق الاستثمارات العامة السعودي والهيئة العامة للاستثمار الكويتية طلبوا أسهم بمليارات.
 
+[Visual: stock rocket launch at dawn]
 هاد كان بطرح سبيس إكس{SpaceX} بحزيران، بحسب بلومبرغ{Bloomberg}.
 
 [Visual: photo Diego Capelli | ديغو كابيلي، مستشار سابق لرئاسة السعودية لمجموعة العشرين]
 ودييغو كابيلي{Diego Capelli}، مستشار سابق لرئاسة السعودية لمجموعة العشرين، قال للجريدة إنه الشغل الحقيقي عالهامش، مش بالبيانات الرسمية.
 
+[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
 وزاد إنه الصناديق السيادية ما عادت بس بتستثمر وبتستنّى.
 
 صارت أدوات بتحدّد موقع الدول بالاقتصاد والسياسة.
@@ -337,13 +346,13 @@
 [Visual: title رأس المال والشراكات]
 ورقة المنطقة بالذكاء الاصطناعي هي رأس المال والشراكات.
 
-[Visual: stock Abu Dhabi skyline with modern towers at dusk]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 وهون بيرجع الخيط: أنثروبيك، اللي بتطالب بقواعد، مدعومة من شركة استثمار بأبوظبي.
 
 [Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 الشركات بالمنطقة رح تحسّ بالفرق، إذا هاد التمويل تحوّل لشراكات وقوة حوسبة وتشغيل محلي.
 
-[Visual: stock negotiation at a conference table, documents and laptops]
+[Visual: title صفقات على هامش القمة]
 والصفقات اللي بتنعمل بميامي ممكن تحدّد شروط بتشتري عليها الشركات المحلية بعدين.
 
 شو نراقب؟ أي التزامات بالذكاء الاصطناعي رح تطلع من هامش القمة.
@@ -356,7 +365,7 @@
 [Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 بتجيب توطين بيانات، أو شروط أسعار أحسن؟
 
-[Visual: stock engineers and sales team working together in a Gulf office]
+[Visual: stock team of engineers and salespeople in a modern office]
 والسؤال المهم كمان: بتجيب استثمار حقيقي على المنطقة؟ فِرَق مبيعات وفِرَق هندسة هون، ووظايف للكفاءات الخليجية واللي عايشين بالمنطقة؟
 
 [Pause 2s]
@@ -378,7 +387,7 @@
 [Visual: photo Sam Altman | سام ألتمان، الرئيس التنفيذي لأوبن إيه آي]
 وبحسب سي إن بي سي، ألتمان اعترف إنه في أشيا ما عجبت الناس بالنسخة اللي قبله.
 
-[Visual: stock business team using a chat assistant on a laptop in an office]
+[Visual: stock person typing into a chatbot on a laptop]
 والأهم للشركات: مشتركين الباقات المدفوعة بتشات جي بي تي{ChatGPT}، ومنها باقة الشركات.
 
 هدول رح ياخدوا
@@ -395,7 +404,7 @@
 
 وسي إن بي سي بتقول إنه الشركة بتتحضّر لطرح بالبورصة متوقّع السنة الجاية.
 
-[Visual: stock team meeting in a modern Gulf office]
+[Visual: stock team meeting in a modern office]
 للفِرَق بالمنطقة اللي شغّالة على باقة الشركات، استخدام أكتر بنفس السعر بيغيّر حسبة نشتري ولا نبني.
 
 والسؤال قبل التجديد: جرّبتوه على شغلة حقيقية عندكم، وبالعربي كمان؟
@@ -410,6 +419,7 @@
 [Visual: source 28bf642b36]
 بحسب وكالة وام، غرفة دبي للاقتصاد الرقمي عملت شراكة مع إليفن لابز{ElevenLabs}.
 
+[Visual: stock microphone in a recording studio]
 إليفن لابز شركة بتعمل أصوات بالذكاء الاصطناعي، والهدف تسريع استخدام الوكلاء الأذكياء.
 
 [Visual: stock developers coding at desks in an open-plan office]
@@ -430,6 +440,7 @@
 [Visual: stock trainees learning to code at laptops in a training room]
 يعني في خط مواهب محلي بينبني للوكلاء الصوتيين ووكلاء البرمجة.
 
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 والسؤال للغرفة: مين بيحقّله التدريب؟ وهل في دعم لوكلاء بيحكوا عربي؟
 
 [Pause 2s]
@@ -449,7 +460,7 @@
 [Visual: source e79d3b313f]
 وبنفس الفترة، لائحة اتهام أمريكية بتزعم إنه مدير تنفيذي صيني اشتغل لصالح شركة اسمها ميغاسبيد{Megaspeed}.
 
-[Visual: stock AI chip cases stopped at an amber customs barrier]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 التهمة تحويل شرائح إنفيديا{NVIDIA} للصين.
 
 [Visual: source 44686bc561]
@@ -482,6 +493,7 @@
 [Visual: stock exploded isometric tower of four slabs, gold cables]
 الهدف توسيع تشغيل الموديلات السيادي بالمملكة، بحسب غلف نيوز{Gulf News}.
 
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 وهيك بتكبر الخيارات المحلية لتشغيل الموديلات جوّا السعودية.
 
 [Visual: number 42 | خدمة رقمية جديدة في تطبيق توكّلنا]
@@ -517,7 +529,7 @@
 
 والسؤال إذا هاي الورقة بتتحوّل لقوة حوسبة وشروط أحسن هون.
 
-[Visual: stock glowing network radar animation, dark blue]
+[Visual: title شو نراقب الأسبوع الجاي؟]
 وشو نراقب؟
 
 [Pause]
