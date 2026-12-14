@@ -598,6 +598,20 @@ def mat_hull():
     sd = t.math('MINIMUM', t.math('MINIMUM', sx, t.math('SUBTRACT', 1.0, sx)), t.math('MINIMUM', sz, t.math('SUBTRACT', 1.0, sz)))
     seam = t.math('SUBTRACT', 1.0, t.ss(sd, 0.0, 0.02))
     c = t.mix(t.math('MULTIPLY', seam, 0.25), c, (0.3, 0.3, 0.3, 1), 'MULTIPLY')
+    # hull line: a light band 1.2 m under the main-deck edge
+    band = t.math('MULTIPLY', t.ss(pz, SHIP_DECK - 1.9, SHIP_DECK - 1.8), t.math('SUBTRACT', 1.0, t.ss(pz, SHIP_DECK - 1.15, SHIP_DECK - 1.05)))
+    c = t.mix(band, c, lin(206, 204, 196))
+    # draught mark ladders (plain ticks, no numerals) fore, aft and amidships, 0.3 m tall every 1 m
+    tick = t.math('MULTIPLY', t.ss(t.math('FRACT', pz), 0.0, 0.02), t.math('SUBTRACT', 1.0, t.ss(t.math('FRACT', pz), 0.28, 0.3)))
+    tick = t.math('MULTIPLY', tick, t.math('MULTIPLY', t.ss(pz, 0.3, 0.4), t.math('SUBTRACT', 1.0, t.ss(pz, 9.0, 9.1))))
+    lad = 0.0
+    for xm in (SHIP_X0 + 4.0, -22.0, SHIP_X1 - 22.0):
+        dxm = t.math('ABSOLUTE', t.math('SUBTRACT', px, xm))
+        lad = t.math('MAXIMUM', lad, t.math('SUBTRACT', 1.0, t.ss(dxm, 0.55, 0.65))) if not isinstance(lad, float) else t.math('SUBTRACT', 1.0, t.ss(dxm, 0.55, 0.65))
+    c = t.mix(t.math('MULTIPLY', tick, lad), c, lin(214, 212, 204))
+    # hawse pipe recesses near the bow
+    hv = t.vmath('LENGTH', t.vmath('SUBTRACT', p, (144.5, SHIP_YC + 0.95 * float(ship_hb(142.0)), 10.5)))
+    c = t.mix(t.math('SUBTRACT', 1.0, t.ss(hv, 1.0, 1.15)), c, lin(14, 14, 16))
     c, n1 = grime(t, c, 0.4, 0.35)
     deck = t.ss(nz, 0.6, 0.9)
     c = t.mix(deck, c, lin(88, 92, 88))
@@ -661,6 +675,10 @@ def materials():
     M['galv'] = mat_paint('galv', lin(150, 152, 154), 0.4, 0.25, 0.5)
     M['rail'] = mat_simple('rail', lin(70, 68, 66), 0.35, 0.8)
     M['rubber'] = mat_simple('rubber', lin(18, 18, 18), 0.8)
+    M['lifeboat'] = mat_paint('lifeboat', lin(232, 112, 30), 0.45, 0.15, 0.6)
+    M['rope'] = mat_simple('rope', lin(196, 186, 150), 0.7)
+    M['hivis'] = mat_paint('hivis', lin(226, 178, 34), 0.5, 0.25, 0.8)
+    M['sc_lamp'] = mat_emit('sc_lamp', COOLW, 30.0)
     M['lamp_warm'] = mat_emit('lamp_warm', WARMW, 40.0)
     M['lamp_cool'] = mat_emit('lamp_cool', COOLW, 40.0)
     M['amber'] = mat_emit('amber', AMBER, 30.0)
@@ -777,8 +795,10 @@ def build_ship(M, rng, xs=None, yc=SHIP_YC, name='ship', loaded=True, crane_xs=(
         hb = max(float(ship_hb(x)), 0.15); hw = max(float(ship_hw(x)), 0.1); zd = ship_deck_z(x)
         sec = [(hb, zd), (0.5 * (hb + hw), 6.0), (hw, 0.0), (hw * 0.8, -4.0),
                (-hw * 0.8, -4.0), (-hw, 0.0), (-0.5 * (hb + hw), 6.0), (-hb, zd)]
+        tb = max(0.0, (x - 100.0) / (SHIP_X1 - 100.0))
         for (yy, zz) in sec:
-            V.append((x, yc + yy, zz))
+            rake = 7.0 * tb ** 2 * (zz + 4.0) / (zd + 4.0)      # stem raked forward toward the deck (flare)
+            V.append((x + rake, yc + yy, zz))
     R = 8
     for i in range(len(xs) - 1):
         a, b = i * R, (i + 1) * R
@@ -788,6 +808,30 @@ def build_ship(M, rng, xs=None, yc=SHIP_YC, name='ship', loaded=True, crane_xs=(
     F.append(tuple(range(R - 1, -1, -1)))                      # transom
     F.append(tuple(range((len(xs) - 1) * R, len(xs) * R)))     # bow cap
     ob = mesh_object(name + '_hull', V, F, [M['hull']])
+    ge = MB()
+    xg = np.linspace(SHIP_X0 + 1.0, SHIP_X1 - 8.0, 90)
+    for sy in (-1, 1):
+        for xa, xb in zip(xg[:-1], xg[1:]):
+            tb_a = max(0.0, (xa - 100.0) / (SHIP_X1 - 100.0)); tb_b = max(0.0, (xb - 100.0) / (SHIP_X1 - 100.0))
+            ya = yc + sy * (float(ship_hb(xa)) - 0.05); yb = yc + sy * (float(ship_hb(xb)) - 0.05)
+            za, zb_ = ship_deck_z(xa), ship_deck_z(xb)
+            xa2 = xa + 7.0 * tb_a ** 2; xb2 = xb + 7.0 * tb_b ** 2
+            h = 1.1 if xa > 110 else 0.45
+            ge._add([(xa2, ya, za), (xb2, yb, zb_), (xb2, yb, zb_ + h), (xa2, ya, za + h)], [(0, 1, 2, 3)], 0)
+    for sy in (-1, 1):
+        ya_ = 0.95 * float(ship_hb(142.0))
+        ge.bb(143.2, yc + sy * (ya_ - 0.2), 8.6, 145.8, yc + sy * (ya_ + 0.5), 10.6, 1)     # anchors
+    # mooring lines (head, breast, springs and stern) from fairleads to quay bollards
+    lines = [(-200.0, -228.0), (-196.0, -204.0), (-150.0, -132.0), (95.0, 84.0), (140.0, 156.0), (146.0, 180.0)]
+    for (xs_, xq) in lines:
+        a = np.array([xs_ + 7.0 * max(0.0, (xs_ - 100.0) / (SHIP_X1 - 100.0)) ** 2, yc + float(ship_hb(xs_)) - 0.2,
+                      ship_deck_z(xs_) + 0.6])
+        b = np.array([xq, 1.0, GROUND + 0.8])
+        n = 14
+        pts = [a + (b - a) * k / n - np.array([0, 0, 1.2 * math.sin(math.pi * k / n)]) for k in range(n + 1)]
+        for u, v in zip(pts[:-1], pts[1:]):
+            ge.beam(u, v, 0.14, 2)
+    ge.build(name + '_deckedge', [M['crane'], M['steel_dark'], M['rope']])
     # hatch covers, lashing bridges, containers
     hatch = MB()
     C = []; S = []; cid = []; fade = []
@@ -821,23 +865,86 @@ def build_ship(M, rng, xs=None, yc=SHIP_YC, name='ship', loaded=True, crane_xs=(
     hatch.build(name + '_hatches', [M['hatch'], M['galv']])
     if C:
         box_batch(name + '_boxes', C, S, [M['container']], point_attrs={'cid': cid, 'fade': fade})
-    # deckhouse aft, bridge wings, funnel, forecastle breakwater
-    dh = MB()
+    # accommodation block aft: stepped decks with walkways and bulwarks, full-width bridge with wings and a glass
+    # front, sun visor, monkey island with radar mast and scanners, a separate funnel with exhaust pipes and a
+    # louvred casing, lifeboats in davits on both sides, external stairs. (No rng use: keeps the rest identical.)
+    dh = MB()      # 0 deckhouse (windows), 1 white paint, 2 dark steel, 3 glass, 4 lifeboat, 5 galv
     x0 = SHIP_X0 + 12.0
-    dh.bb(x0, yc - 17.0, SHIP_DECK, x0 + 16.0, yc + 17.0, SHIP_DECK + 33.0, 0)
-    dh.bb(x0 + 2.0, yc - 24.0, SHIP_DECK + 30.0, x0 + 12.0, yc + 24.0, SHIP_DECK + 33.0, 0)
-    dh.bb(x0 + 4.0, yc - 6.0, SHIP_DECK + 33.0, x0 + 10.0, yc + 6.0, SHIP_DECK + 36.0, 0)
-    dh.bb(x0 - 8.0, yc - 6.0, SHIP_DECK, x0, yc + 6.0, SHIP_DECK + 36.0, 1)   # funnel casing
-    dh.bb(x0 - 7.0, yc - 4.0, SHIP_DECK + 36.0, x0 - 1.0, yc + 4.0, SHIP_DECK + 38.5, 2)
-    dh.beam((x0 + 7.0, yc, SHIP_DECK + 36.0), (x0 + 7.0, yc, SHIP_DECK + 44.0), 0.5, 1)
-    dh.beam((x0 + 7.0, yc - 3.0, SHIP_DECK + 42.0), (x0 + 7.0, yc + 3.0, SHIP_DECK + 42.0), 0.3, 1)
-    # bridge front windows (dark glass band)
-    dh.bb(x0 + 15.95, yc - 16.0, SHIP_DECK + 30.6, x0 + 16.2, yc + 16.0, SHIP_DECK + 32.4, 3)
+    xf = x0 + 15.0                                  # house front (faces the bow)
+    zl = [0.55 + 2.9 * n for n in range(6, 16)]     # deck levels aligned with the window bands (17.95 .. 44.05)
+    zb = zl[-2]                                     # bridge deck floor (41.15)
+    zt = zl[-1]                                     # wheelhouse roof (44.05)
+    dh.bb(x0 + 1.5, yc - 15.0, SHIP_DECK, xf, yc + 15.0, zb, 0)                 # accommodation tower
+    dh.bb(x0 - 0.5, yc - 17.0, SHIP_DECK, x0 + 14.0, yc + 17.0, zl[0], 0)       # wider lower house (stores, ECR)
+    for z in zl[:-2]:
+        dh.bb(x0 + 1.0, yc - 16.4, z - 0.22, xf + 1.1, yc + 16.4, z, 1)         # deck slab / walkway
+        dh.bb(xf + 1.05, yc - 16.4, z, xf + 1.1, yc + 16.4, z + 0.95, 1)        # front bulwark
+        for sy in (-1, 1):
+            dh.bb(x0 + 1.0, yc + sy * 16.35, z, xf + 1.1, yc + sy * 16.4, z + 0.95, 1)   # side bulwarks
+    # wheelhouse with full-width bridge wings
+    dh.bb(x0 + 2.0, yc - 15.0, zb, xf + 0.6, yc + 15.0, zt, 0)
+    for sy in (-1, 1):
+        dh.bb(xf - 6.0, yc + sy * 15.0, zb, xf + 0.6, yc + sy * 24.0, zt, 0)
+        dh.beam((xf - 3.0, yc + sy * 15.5, zb - 4.0), (xf - 3.0, yc + sy * 23.0, zb - 0.1), 0.45, 1)   # wing brace
+        dh.bb(xf - 6.0, yc + sy * 23.9, zb + 1.0, xf + 0.6, yc + sy * 24.05, zt - 0.5, 3)       # wing-end windows
+    dh.bb(x0 + 1.5, yc - 24.3, zb - 0.25, xf + 1.0, yc + 24.3, zb, 1)                     # bridge deck slab
+    dh.bb(xf + 0.55, yc - 23.8, zb + 1.05, xf + 0.75, yc + 23.8, zt - 0.3, 3)             # bridge front glass
+    for k in range(25):                                                                    # window mullions
+        yy = yc - 23.8 + k * (47.6 / 24)
+        dh.bb(xf + 0.7, yy - 0.06, zb + 1.05, xf + 0.8, yy + 0.06, zt - 0.3, 2)
+    dh.bb(x0 + 1.5, yc - 24.6, zt, xf + 1.6, yc + 24.6, zt + 0.35, 1)                     # roof / sun visor
+    # monkey island, radar mast, scanners
+    dh.bb(x0 + 4.0, yc - 6.0, zt + 0.35, x0 + 11.0, yc + 6.0, zt + 1.4, 1)
+    for sy in (-1, 1):
+        dh.bb(x0 + 4.0, yc + sy * 5.95, zt + 1.4, x0 + 11.0, yc + sy * 6.0, zt + 2.4, 1)   # rail plating
+    dh.beam((x0 + 7.0, yc, zt + 1.4), (x0 + 7.0, yc, SHIP_DECK + 44.2), 0.55, 1)           # mast
+    for sy in (-1, 1):
+        dh.beam((x0 + 5.0, yc + sy * 2.5, zt + 1.4), (x0 + 7.0, yc, zt + 8.5), 0.22, 1)     # mast stays
+    dh.beam((x0 + 7.0, yc - 3.5, SHIP_DECK + 41.5), (x0 + 7.0, yc + 3.5, SHIP_DECK + 41.5), 0.25, 1)   # yardarm
+    for (sx, sy, ww) in ((9.5, 3.2, 5.0), (9.0, -3.2, 3.6)):
+        dh.box((x0 + sx, yc + sy, zt + 2.0), (0.5, 0.5, 1.2), 2)                            # scanner pedestal
+        dh.box((x0 + sx, yc + sy, zt + 2.75), (0.5, ww, 0.3), 2)                            # radar scanner
+    dh.box((x0 + 5.0, yc + 4.5, zt + 2.0), (0.9, 0.9, 1.2), 5)                              # satcom dome base
+    dh.cyl((x0 + 5.0, yc + 4.5, zt + 3.0), 0.7, 1.0, 'z', 12, 1)                            # satcom radome
+    # funnel: separate casing aft of the house, rounded front, louvres, dark top, three exhaust pipes
+    fx0, fx1, fw = x0 - 10.0, x0 - 3.0, 5.0
+    ztop = SHIP_DECK + 37.5
+    dh.bb(fx0, yc - fw, SHIP_DECK, fx1, yc + fw, ztop, 1)
+    dh.cyl((fx1, yc, (SHIP_DECK + ztop) / 2), fw, ztop - SHIP_DECK, 'z', 20, 1)
+    dh.bb(fx0 - 0.05, yc - fw - 0.05, ztop - 2.2, fx1 + 0.05, yc + fw + 0.05, ztop, 2)     # soot band
+    dh.cyl((fx1, yc, ztop - 1.1), fw + 0.05, 2.2, 'z', 20, 2)
+    for sy in (-1, 1):
+        for k in range(4):
+            dh.bb(fx0 + 0.6 + k * 1.6, yc + sy * (fw + 0.02), SHIP_DECK + 24.0, fx0 + 1.8 + k * 1.6,
+                  yc + sy * (fw + 0.06), SHIP_DECK + 28.0, 2)                               # vent louvres
+    for (ex, ey, er) in ((fx0 + 2.0, -1.8, 0.75), (fx0 + 2.0, 1.8, 0.75), (fx0 + 4.4, 0.0, 0.5)):
+        dh.cyl((ex, yc + ey, ztop + 1.4), er, 2.8, 'z', 12, 2)
+    dh.bb(x0 - 3.0, yc - 3.0, SHIP_DECK + 30.0, x0 + 1.5, yc + 3.0, SHIP_DECK + 30.6, 1)     # funnel access bridge
+    # lifeboats in davits (both sides, on the boat deck): orange hull, white sheer line, orange canopy
+    zbd = zl[2]
+    for sy in (-1, 1):
+        ly = yc + sy * 18.6
+        dh.bb(x0 + 3.0, ly - 1.25, zbd + 0.9, x0 + 11.0, ly + 1.25, zbd + 1.5, 4)               # keel / lower hull
+        dh.bb(x0 + 2.4, ly - 1.5, zbd + 1.5, x0 + 11.6, ly + 1.5, zbd + 2.4, 4)                 # hull
+        dh.bb(x0 + 2.35, ly - 1.55, zbd + 2.4, x0 + 11.65, ly + 1.55, zbd + 2.7, 1)             # white canopy line
+        dh.bb(x0 + 2.9, ly - 1.35, zbd + 2.7, x0 + 11.1, ly + 1.35, zbd + 3.5, 4)               # canopy
+        dh.bb(x0 + 3.8, ly - 0.9, zbd + 3.5, x0 + 10.2, ly + 0.9, zbd + 3.9, 4)                 # canopy crown
+        dh.bb(x0 + 6.2, ly - 0.5, zbd + 3.9, x0 + 7.8, ly + 0.5, zbd + 4.4, 1)                  # hatch / steering
+        for dx in (2.6, 11.4):
+            dh.bb(x0 + dx - 0.5, yc + sy * 16.2, zbd, x0 + dx + 0.5, yc + sy * 17.2, zbd + 1.6, 1)   # davit base
+            dh.beam((x0 + dx, yc + sy * 16.7, zbd + 1.4), (x0 + dx, ly + sy * 0.3, zbd + 6.2), 0.75, 1)  # arm
+            dh.beam((x0 + dx, ly + sy * 0.3, zbd + 6.2), (x0 + dx, ly, zbd + 3.6), 0.1, 2)           # falls
+        dh.bb(x0 + 13.0, ly - 1.0, zbd + 1.4, x0 + 15.5, ly + 1.0, zbd + 2.3, 4)              # rescue boat
+        dh.bb(x0 + 12.95, ly - 1.05, zbd + 2.3, x0 + 15.55, ly + 1.05, zbd + 2.5, 1)
+    # external stairs on the front face (zig-zag between walkways)
+    for k, z in enumerate(zl[:-3]):
+        ya, yb = (yc + 9.0, yc + 13.0) if k % 2 == 0 else (yc + 13.0, yc + 9.0)
+        dh.beam((xf + 0.6, ya, z), (xf + 0.6, yb, z + 2.9 - 0.22), 0.7, 5, 0.12)
     # forecastle breakwater (V wall)
     fx = 128.0
     for s in (-1, 1):
         dh.beam((fx, yc + s * 18.0, 16.0), (fx + 10.0, yc, 16.0), 0.5, 1, 4.0)
-    dh.build(name + '_deckhouse', [M['deckhouse'], M['crane'], M['steel_dark'], M['glass']])
+    dh.build(name + '_deckhouse', [M['deckhouse'], M['crane'], M['steel_dark'], M['glass'], M['lifeboat'], M['galv']])
     # deck lights: masthead + a few warm floods
     lm = MB()
     lm.box((x0 + 7.0, yc, SHIP_DECK + 44.4), (0.5, 0.5, 0.5), 0)
@@ -1100,12 +1207,44 @@ def carrier_mesh(M, mode):
     mb.bb(1.0, -1.6, 12.6, 3.6, 1.6, 13.5, 1)         # radiator / electrics
     mb.box((-3.7, 1.6, 14.55), (0.35, 0.35, 0.35), 3)  # amber beacons (steady)
     mb.box((-3.7, -1.6, 14.55), (0.35, 0.35, 0.35), 3)
+    # driverless detail: hub caps, wheel bogie housings, hoist cylinders, lidar / radar pods, ladder, louvres
+    for sy in (-1, 1):
+        y = sy * 1.95
+        for wx in (-3.7, -1.25, 1.25, 3.7):
+            mb.cyl((wx, y + sy * 0.27, 0.62), 0.42, 0.04, 'y', 12, 0)                    # painted rims
+            mb.cyl((wx, y + sy * 0.29, 0.62), 0.14, 0.04, 'y', 8, 7)                     # hub
+        for bx in (-2.475, 2.475):
+            mb.bb(bx - 1.9, y - 0.3, 1.1, bx + 1.9, y + 0.3, 1.32, 1)                   # bogie beams
+        for lx in (-3.9, 3.9):
+            mb.cyl((lx + (0.62 if lx < 0 else -0.62), y, 7.0), 0.13, 8.4, 'z', 8, 6)    # hoist cylinders
+            mb.box((lx, y + sy * 0.38, 6.5), (0.3, 0.08, 0.22), 1)                       # leg radar
+            mb.box((lx, y + sy * 0.43, 6.5), (0.16, 0.02, 0.08), 9)                      # radar status lamp
+            mb.bb(lx - 0.43, y - 0.33, 2.15, lx + 0.43, y + 0.33, 2.75, 8)               # hi-vis band on the leg
+            mb.box((lx + (0.5 if lx > 0 else -0.5), y, 2.3), (0.18, 0.25, 0.18), 1)       # bumper lidar
+        mb.bb(-4.25, y + sy * 0.34, 2.2, -4.2, y + sy * 0.38, 11.5, 6)                    # ladder stiles
+        mb.bb(-3.6, y + sy * 0.34, 2.2, -3.55, y + sy * 0.38, 11.5, 6)
+        for z in np.arange(2.6, 11.4, 0.9):
+            mb.bb(-4.25, y + sy * 0.34, z, -3.55, y + sy * 0.38, z + 0.05, 6)
+        mb.bb(-4.0, sy * 2.1, 12.75, 0.4, sy * 2.14, 13.8, 7)                            # power-pack louvres
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            mb.cyl((sx * 4.4, sy * 2.2, 12.82), 0.16, 0.25, 'z', 10, 1)                  # roof lidar pucks
+            mb.cyl((sx * 4.4, sy * 2.2, 12.86), 0.165, 0.05, 'z', 10, 4)                 # lidar window ring
+            mb.box((sx * 3.0, sy * 1.95, 11.57), (0.8, 0.3, 0.06), 9)                    # downward work lights
+    for sy in (-1, 1):
+        mb.bb(-4.7, sy * 1.95 + sy * 0.36, 1.45, 4.7, sy * 1.95 + sy * 0.4, 1.95, 8)       # hi-vis band on the sill
+    mb.bb(-4.8, -0.08, 14.3, -3.0, 0.08, 15.2, 6)                                         # antenna mast
+    mb.cyl((-3.9, 0.0, 15.3), 0.18, 0.25, 'z', 10, 1)                                     # GNSS antenna
     hz = {'empty': 10.4, 'low': 3.35, 'high': 8.3}[mode]
     mb.bb(-5.9, -1.25, hz, 5.9, 1.25, hz + 0.45, 1)
     for sx in (-1, 1):
         for sy in (-1, 1):
             mb.bb(sx * 3.0 - 0.04, sy * 1.2 - 0.04, hz + 0.45, sx * 3.0 + 0.04, sy * 1.2 + 0.04, 11.6, 1)
-    return mb.mesh('sc_' + mode, [M['sc_paint'], M['sc_dark'], M['tyre'], M['amber'], M['cyan'], M['lamp_warm']]), hz
+            mb.bb(sx * 5.9 - 0.18, sy * 1.25 - 0.18, hz - 0.12, sx * 5.9 + 0.18, sy * 1.25 + 0.18, hz + 0.05, 6)   # twistlock boxes
+    for sx in (-1, 1):
+        mb.bb(sx * 5.6 - 0.3, -1.3, hz + 0.45, sx * 5.6 + 0.3, 1.3, hz + 0.75, 6)              # end beams
+    return mb.mesh('sc_' + mode, [M['sc_paint'], M['sc_dark'], M['tyre'], M['amber'], M['cyan'], M['lamp_warm'],
+                                  M['galv'], M['steel_dark'], M['hivis'], M['sc_lamp']]), hz
 
 
 def loop_path(xa, xb, ya, yb, r=12.0):
@@ -1168,9 +1307,11 @@ def build_carriers(M, rng, busy_rows):
     for m in ('empty', 'low', 'high'):
         me[m], hz = carrier_mesh(M, m)
         CARRY_HZ[me[m].name] = hz
+    pal = [0.16, 0.47, 0.34, 0.03, 0.53, 0.41, 0.59, 0.22, 0.66, 0.09]     # blue, orange, white, red-brown, ochre..
     for i in range(10):
+        rng.random(); rng.random()                                         # keep the rng stream unchanged
         CARRIED.append(box_batch_mesh(f'carried_{i}', [(0, 0, 0)], [BOX40], [M['container']],
-                                      point_attrs={'cid': [rng.random()], 'fade': [rng.random() ** 2]}))
+                                      point_attrs={'cid': [pal[i]], 'fade': [0.05]}))
     loops = [(ROADS[0], ROADS[2]), (ROADS[3], ROADS[5]), (ROADS[6], ROADS[8])]
     t = KEYF / NF
     n_on = 0
