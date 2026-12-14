@@ -179,6 +179,32 @@ def beam(mb, p0, p1, t, mi=0):
     for f in [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]:
         mb.face([o + i for i in f], mi)
 
+def obox(mb, p, t, n, w, d0, d1, z0, z1, mi, mib=None):
+    """box aligned to a facade: centred at p along tangent t, from d0 to d1 out along normal n; mib = bottom-face material"""
+    o = len(mb.v)
+    for zz in (z0, z1):
+        for a_, dd in ((-w / 2, d0), (w / 2, d0), (w / 2, d1), (-w / 2, d1)):
+            mb.v.append((p[0] + t[0] * a_ + n[0] * dd, p[1] + t[1] * a_ + n[1] * dd, zz))
+    for k, f in enumerate([(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]):
+        mb.face([o + i for i in f], mib if (k == 0 and mib is not None) else mi)
+
+def perim_at(P, fracs):
+    """points on a closed (convex, origin-centred) polyline at perimeter fractions: (point, tangent, outward normal)"""
+    n = len(P); cum = [0.0]
+    for i in range(n): cum.append(cum[-1] + math.dist(P[i], P[(i + 1) % n]))
+    per = cum[-1]; out = []; i = 0
+    for f in fracs:
+        s = (f % 1.0) * per
+        while i < n - 1 and cum[i + 1] < s: i += 1
+        if cum[i] > s: i = 0
+        while i < n - 1 and cum[i + 1] < s: i += 1
+        p0, p1 = P[i], P[(i + 1) % n]; L = max(1e-6, cum[i + 1] - cum[i]); t = (s - cum[i]) / L
+        px, py = p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t
+        tx, ty = (p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L; nx_, ny_ = ty, -tx
+        if nx_ * px + ny_ * py < 0: nx_, ny_ = -nx_, -ny_
+        out.append(((px, py), (tx, ty), (nx_, ny_)))
+    return out, per
+
 def densify(pts, maxlen=8.0, inset=2.0):
     out = []
     for i, p in enumerate(pts):
@@ -284,29 +310,56 @@ def crown_mat(name, col, strength):
     g.set(b.inputs["Emission Color"], g.v('SCALE', lin(col), scale=k)); b.inputs["Emission Strength"].default_value = 1.0
     return m
 CROWN = {"gold": crown_mat("crown_gold", "#D9B13B", 0.09), "azure": crown_mat("crown_azure", "#3B82F6", 0.25),
-         "cyan": crown_mat("crown_cyan", "#22D3EE", 0.4), "white": crown_mat("crown_white", "#fff1de", 0.6)}
+         "cyan": crown_mat("crown_cyan", "#22D3EE", 0.4), "white": crown_mat("crown_white", "#fff1de", 0.6),
+         "magenta": crown_mat("crown_magenta", "#D946EF", 0.22), "amber": crown_mat("crown_amber", "#F59E0B", 0.16)}
 
-# ------------------------------------------------------------------ office glass (towers): sky and neighbours in the glass, floors lit in
-# irregular zones (offices at dusk: a third to a half of the floor plates still on), cool and warm mixed
-def glass_mat(name, tint, litfrac=0.33, fh=4.1, bw=1.5, diagrid=0.0, metal=0.75, inten=0.34, warm=0.5):
+# LED accent light (contract palette as LIGHT): thin crown bands and vertical edge strips. Edge strips are uplights:
+# bright at the foot of the run and fading with height (object-space z), steady, never flashing.
+def led_mat(name, col, strength, fade=0.0):
+    m, g, b = new_mat(name); nt = m.node_tree; nt.nodes.remove(b)
+    e = g.node("ShaderNodeEmission"); e.inputs[0].default_value = lin(col)
+    if fade:
+        z = g.sep(g.node("ShaderNodeTexCoord").outputs["Object"])[2]
+        g.set(e.inputs[1], g.m('MULTIPLY', g.m('MULTIPLY_ADD', g.m('EXPONENT', g.m('DIVIDE', z, -fade)), 0.85, 0.15), strength))
+    else: e.inputs[1].default_value = strength
+    g.L.new(e.outputs[0], nt.nodes["Material Output"].inputs["Surface"]); return m
+LED = {c: led_mat("led_" + c, h, s) for c, h, s in (("azure", "#3B82F6", 3.2), ("cyan", "#22D3EE", 2.4), ("magenta", "#D946EF", 2.6),
+                                                      ("amber", "#F59E0B", 2.6), ("gold", "#D9B13B", 2.6), ("white", "#fff1de", 3.0))}
+EDGE = {c: led_mat("edge_" + c, h, s, fade=70.0) for c, h, s in (("azure", "#3B82F6", 1.5), ("cyan", "#22D3EE", 1.2),
+                                                                  ("magenta", "#D946EF", 1.3), ("amber", "#F59E0B", 1.4))}
+
+# ------------------------------------------------------------------ curtain-wall glass (towers). Each type is a real product family:
+# blue-green reflective, bronze/gold tinted, dark smoked, clear/silver with the floor slabs showing, white horizontal bands,
+# vertical fins, diagrid. Interior light is seen THROUGH the tint (lit colour x transmission tint), so a bronze tower glows
+# gold, a blue-green one aqua-white, a smoked one dim. Offices light in wide floor zones (cool 4000-5000 K, whole floors
+# dark); per-object random sets each tower's occupancy and colour temperature, so towers sharing a glass differ.
+def glass_mat(name, refl, trans=(1.0, 1.0, 1.0), litfrac=0.3, fh=4.1, bw=1.5, diagrid=0.0, metal=0.8, inten=0.34, warm=0.5,
+              span=0.16, spancol=None, spanmetal=0.4, spanrough=0.3, fin=0.04, fincol="#8d939c", zone=(30.0, 70.0),
+              ceil=0.0, amb=0.004, darkfl=0.25, rough=0.025, ambcol=None):
     m, g, b = new_mat(name)
-    u, v = g.uv(); seed = g.seed()
+    u, v = g.uv(); seed = g.seed(); orand = g.node("ShaderNodeObjectInfo").outputs["Random"]
     fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
     fuf = g.m('FRACT', g.m('DIVIDE', u, bw)); bay = g.m('FLOOR', g.m('DIVIDE', u, bw))
-    slab = g.m('LESS_THAN', fvf, 0.16); mul = g.m('LESS_THAN', fuf, 0.04)
+    slab = g.m('LESS_THAN', fvf, span); mul = g.m('LESS_THAN', fuf, fin)
     rf, _ = g.wn(g.xyz(seed, fl, 1.7)); rf2, _ = g.wn(g.xyz(seed, fl, 4.1))
-    zw = g.m('MULTIPLY_ADD', rf2, 30.0, 14.0)
-    zone = g.m('FLOOR', g.m('DIVIDE', g.m('MULTIPLY_ADD', rf, 60.0, u), zw))
-    rv, rc = g.wn(g.xyz(zone, fl, seed)); r = g.sep(rc)
+    zw = g.m('MULTIPLY_ADD', rf2, zone[1], zone[0])
+    zone_i = g.m('FLOOR', g.m('DIVIDE', g.m('MULTIPLY_ADD', rf, 60.0, u), zw))
+    rv, rc = g.wn(g.xyz(zone_i, fl, seed)); r = g.sep(rc)
     occ = g.mapr(g.wn(g.xyz(seed, g.m('FLOOR', g.m('DIVIDE', fl, 5.0)), 6.0))[0], 0.0, 1.0, 0.3, 1.5)
+    occ = g.m('MULTIPLY', occ, g.mapr(orand, 0.0, 1.0, 0.35, 1.55))                       # per tower: busy or nearly dark
+    fdark = g.m('GREATER_THAN', g.wn(g.xyz(seed, fl, 8.3))[0], darkfl)                    # whole floors off
     T = tnode(g, T_LIN)
     istog = g.m('LESS_THAN', r[2], 0.035)
     on = g.m('MULTIPLY_ADD', g.m('SINE', g.m('MULTIPLY', g.m('ADD', T, r[1]), TAU)), 1.6, 0.5, clamp=True)
     lit = g.m('ADD', g.m('MULTIPLY', g.m('LESS_THAN', rv, g.m('MULTIPLY', occ, litfrac)), g.m('SUBTRACT', 1.0, istog)), g.m('MULTIPLY', on, istog))
-    col = g.ramp(g.m('POWER', r[0], warm / 0.5), [(0.0, lin("#ffc790")), (0.35, lin("#ffdfba")), (0.7, lin("#f6f1e8")), (1.0, lin("#dfe8ff"))])
+    lit = g.m('MULTIPLY', lit, fdark)
+    wexp = g.m('MULTIPLY', warm / 0.5, g.mapr(g.wn(g.xyz(seed, 3.3, 3.3))[0], 0.0, 1.0, 0.7, 1.4))
+    col = g.ramp(g.m('POWER', r[0], wexp), [(0.0, lin("#ffc790")), (0.35, lin("#ffdfba")), (0.7, lin("#f6f1e8")), (1.0, lin("#dfe8ff"))])
+    col = g.v('MULTIPLY', col, tuple(trans))
     iv = g.mapr(g.wn(g.xyz(g.m('FLOOR', g.m('DIVIDE', u, 3.5)), fl, g.m('ADD', seed, 11.0)))[0], 0.0, 1.0, 0.72, 1.1)
-    vy = g.mapr(fvf, 0.16, 1.0, 0.55, 1.0)
-    dim = g.m('MULTIPLY', g.m('SUBTRACT', 1.0, lit), g.m('MULTIPLY', g.m('LESS_THAN', r[2], 0.45), 0.12))   # corridor / night lighting
+    vy = g.mapr(fvf, span, 1.0, 0.55, 1.0)
+    if ceil: vy = g.m('ADD', vy, g.m('MULTIPLY', g.m('GREATER_THAN', fvf, 0.88), ceil))   # lit ceiling under the next slab
+    dim = g.m('MULTIPLY', g.m('SUBTRACT', 1.0, lit), g.m('MULTIPLY', g.m('LESS_THAN', r[2], 0.45), 0.10))   # corridor / night lighting
     lit = g.m('ADD', lit, dim)
     k = g.m('MULTIPLY', g.m('MULTIPLY', lit, g.m('SUBTRACT', 1.0, g.m('MAXIMUM', slab, mul))),
             g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 0.8 * inten, 0.45 * inten)))
@@ -315,30 +368,41 @@ def glass_mat(name, tint, litfrac=0.33, fh=4.1, bw=1.5, diagrid=0.0, metal=0.75,
         a1 = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('ADD', u, v), diagrid)), 0.035)
         a2 = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('SUBTRACT', u, v), diagrid)), 0.035)
         line = g.m('MAXIMUM', a1, a2); k = g.m('MULTIPLY', k, g.m('SUBTRACT', 1.0, line))
-    g.set(b.inputs["Emission Color"], g.v('ADD', g.v('SCALE', col, scale=k), (0.002, 0.0025, 0.004)))
+    ambc = tuple(amb * t_ for t_ in (lin(ambcol)[:3] if ambcol else trans))   # deep interior spill through the tint
+    g.set(b.inputs["Emission Color"], g.v('ADD', g.v('SCALE', col, scale=k), g.v('SCALE', ambc, scale=g.m('SUBTRACT', 1.0, slab))))
     b.inputs["Emission Strength"].default_value = 1.0
-    base = g.mix(slab, lin(tint), lin(tint, 0.3)); base = g.mix(mul, base, lin("#8d939c"))
-    met = g.mix(slab, (metal, metal, metal, 1), (0.4, 0.4, 0.4, 1))
-    rough = g.m('ADD', 0.025, g.m('MULTIPLY', slab, 0.25))
+    sc_ = spancol or refl
+    base = g.mix(slab, lin(refl), lin(sc_, 1.0 if spancol else 0.3)); base = g.mix(mul, base, lin(fincol))
+    met = g.mix(slab, (metal, metal, metal, 1), (spanmetal, spanmetal, spanmetal, 1)); met = g.mix(mul, met, (0.85, 0.85, 0.85, 1))
+    rgh = g.mix(slab, (rough,) * 3 + (1,), (spanrough,) * 3 + (1,)); rgh = g.mix(mul, rgh, (0.3, 0.3, 0.3, 1))
     if line is not None:
-        base = g.mix(line, base, lin("#b4b8c0")); rough = g.m('ADD', rough, g.m('MULTIPLY', line, 0.25))
-    g.set(b.inputs["Base Color"], base); g.set(b.inputs["Metallic"], met); g.set(b.inputs["Roughness"], rough)
+        base = g.mix(line, base, lin("#b4b8c0")); rgh = g.mix(line, rgh, (0.3, 0.3, 0.3, 1))
+    g.set(b.inputs["Base Color"], base); g.set(b.inputs["Metallic"], met); g.set(b.inputs["Roughness"], rgh)
     _, cp = g.wn(g.xyz(bay, fl, g.m('ADD', seed, 5.0)))                          # per-panel tilt: imperfect reflections
     tilt = g.v('SCALE', g.v('SUBTRACT', cp, (0.5, 0.5, 0.5)), scale=0.05)
     g.set(b.inputs["Normal"], g.v('NORMALIZE', g.v('ADD', g.node("ShaderNodeNewGeometry").outputs["Normal"], tilt)))
     return m
 
 GL = {
-    "blue":   glass_mat("g_blue",   "#8a9cc8", 0.42),
-    "violet": glass_mat("g_violet", "#9a96c8", 0.36),
-    "teal":   glass_mat("g_teal",   "#86aab8", 0.40, warm=0.35),
-    "silver": glass_mat("g_silver", "#b4bccc", 0.38, metal=0.7, warm=0.35),
-    "bronze": glass_mat("g_bronze", "#b8a084", 0.46, warm=0.8),
-    "dark":   glass_mat("g_dark",   "#6a7290", 0.34),
-    "diag":   glass_mat("g_diag",   "#94a4d0", 0.36, diagrid=16.0),
-    "resi":   glass_mat("g_resi",   "#8c98ac", 0.55, fh=3.4, bw=1.3, warm=0.85, inten=0.4),
+    # blue-green reflective (the classic Gulf office tower)
+    "bluegreen": glass_mat("g_bluegreen", "#5fa6ac", (0.72, 0.98, 1.0), 0.22, metal=0.9, warm=0.3, spancol="#2d5458", amb=0.035, ambcol="#3aa6ae"),
+    # deeper teal with slim vertical fins
+    "teal":      glass_mat("g_teal", "#4e8f9c", (0.75, 0.95, 1.0), 0.3, bw=1.25, fin=0.12, fincol="#c9d0d6", warm=0.35, spancol="#24444c", amb=0.03, ambcol="#2f8e9c"),
+    # bronze / gold tinted: the floors glow gold through it
+    "bronze":    glass_mat("g_bronze", "#b98a4e", (1.0, 0.76, 0.48), 0.32, metal=0.85, warm=0.7, spancol="#6a4a2a", spanmetal=0.8, inten=0.42, amb=0.04, ambcol="#c08038"),
+    "champagne": glass_mat("g_champ", "#cdb38a", (1.0, 0.88, 0.68), 0.28, fh=3.8, bw=1.8, fin=0.09, fincol="#d8c8a6", warm=0.6, spancol="#8a7656", amb=0.035, ambcol="#c8a46c"),
+    # dark smoked grey: mostly a dark mirror, dim floors
+    "smoke":     glass_mat("g_smoke", "#3c4048", (0.62, 0.64, 0.7), 0.22, metal=0.92, warm=0.45, spancol="#1e2024", inten=0.3, darkfl=0.4, amb=0.012, ambcol="#5a5e66"),
+    # clear / silver: low-iron glass, the slabs and lit ceilings read through it
+    "silver":    glass_mat("g_silver", "#c6ccd2", (1.0, 1.0, 1.0), 0.42, metal=0.55, warm=0.3, span=0.13, spancol="#9ea2a6", spanmetal=0.2,
+                           spanrough=0.5, ceil=0.6, amb=0.035, ambcol="#b4bcc6", rough=0.04),
+    # white aluminium horizontal bands (spandrels) with ribbon glass between
+    "bands":     glass_mat("g_bands", "#4c6a88", (0.85, 0.92, 1.0), 0.34, fh=3.9, span=0.42, spancol="#d6d6d0", spanmetal=0.0, spanrough=0.45,
+                           warm=0.45, fin=0.03, amb=0.03, ambcol="#3c6c9c"),
+    # deep blue glass behind wide white vertical fins
+    "fins":      glass_mat("g_fins", "#40628c", (0.85, 0.92, 1.0), 0.3, bw=1.6, fin=0.22, fincol="#dcdcd6", warm=0.35, spancol="#22344a", amb=0.03, ambcol="#3a5c96"),
+    "diag":      glass_mat("g_diag", "#8ea8c4", (0.9, 0.96, 1.0), 0.34, diagrid=16.0, warm=0.35, amb=0.03, ambcol="#7c9cc8"),
 }
-GL_PICK = ["blue", "blue", "violet", "teal", "silver", "bronze", "dark", "diag", "resi", "resi"]
 
 # ------------------------------------------------------------------ mid-rise facades: ribbon glazing between floor slabs; lighting by apartment
 # unit (random widths and offsets per floor: no window grid), curtains, lamp pools, occupancy zones; optional
@@ -387,14 +451,76 @@ def bldg_mat(name, wall, fh=3.4, gz=0.60, litfrac=0.5, mull=1.35, screen=0.0, gl
     g.set(b.inputs["Base Color"], base); g.set(b.inputs["Roughness"], rough); g.set(b.inputs["Metallic"], metal)
     return m
 
+# punched-window residential facade: a real window grid (bay width, window width, sill and head heights), stone/render
+# piers between, optional pilasters every N bays (vertical rhythm) and a string course at the slab; apartments of 2-4
+# bays light warm amber (curtains, lamp pools); per-object random shifts the cladding tone so neighbours differ
+def facade_mat(name, wall, fh=3.4, bay=1.9, winw=0.58, sill=0.24, head=0.86, litfrac=0.45, warm=1.3, inten=0.5,
+               glass="#1a222c", pil=0, pilcol=None, band=0.0, bandcol=None, glow=0.06, wallrough=0.72, frame="#4a4a48"):
+    m, g, b = new_mat(name)
+    u, v = g.uv(); seed = g.seed(); P = g.pos(); orand = g.node("ShaderNodeObjectInfo").outputs["Random"]
+    fv = g.m('DIVIDE', v, fh); fl = g.m('FLOOR', fv); fvf = g.m('FRACT', fv)
+    fu = g.m('FRACT', g.m('DIVIDE', u, bay)); bi = g.m('FLOOR', g.m('DIVIDE', u, bay))
+    inw = g.m('LESS_THAN', g.m('ABSOLUTE', g.m('SUBTRACT', fu, 0.5)), winw / 2)
+    inh = g.m('MULTIPLY', g.m('GREATER_THAN', fvf, sill), g.m('LESS_THAN', fvf, head))
+    win = g.m('MULTIPLY', inw, inh)
+    frm = g.m('MULTIPLY', g.m('LESS_THAN', g.m('ABSOLUTE', g.m('SUBTRACT', fu, 0.5)), winw / 2 + 0.03),
+              g.m('MULTIPLY', g.m('GREATER_THAN', fvf, sill - 0.03), g.m('LESS_THAN', fvf, head + 0.02)))
+    pmask = None
+    if pil:
+        pmask = g.m('LESS_THAN', g.m('FRACT', g.m('DIVIDE', g.m('ADD', bi, 0.5), float(pil))), 1.0 / pil)
+        win = g.m('MULTIPLY', win, g.m('SUBTRACT', 1.0, pmask)); frm = g.m('MULTIPLY', frm, g.m('SUBTRACT', 1.0, pmask))
+    rf, _ = g.wn(g.xyz(seed, fl, 1.3)); rf2, _ = g.wn(g.xyz(seed, fl, 2.7))
+    nb = g.m('FLOOR', g.m('MULTIPLY_ADD', rf2, 3.0, 2.0))                       # 2-4 bays per apartment
+    unit = g.m('FLOOR', g.m('DIVIDE', g.m('ADD', bi, g.m('FLOOR', g.m('MULTIPLY', rf, 7.0))), nb))
+    rv, rc = g.wn(g.xyz(unit, fl, seed)); r = g.sep(rc)
+    occ = g.mapr(g.wn(g.xyz(seed, g.m('FLOOR', g.m('DIVIDE', fl, 4.0)), 0.5))[0], 0.0, 1.0, 0.5, 1.4)
+    occ = g.m('MULTIPLY', occ, g.mapr(orand, 0.0, 1.0, 0.6, 1.35))
+    lit = g.m('LESS_THAN', rv, g.m('MULTIPLY', occ, litfrac))
+    col = g.ramp(g.m('POWER', r[0], warm), [(0.0, lin("#ffad62")), (0.45, lin("#ffcf96")), (0.8, lin("#ffeedc")), (1.0, lin("#e6edff"))])
+    iv = g.mapr(g.wn(g.xyz(bi, fl, g.m('ADD', seed, 17.0)))[0], 0.0, 1.0, 0.6, 1.15)
+    curt = g.m('GREATER_THAN', r[2], 0.6)
+    iv = g.m('ADD', g.m('MULTIPLY', iv, g.m('SUBTRACT', 1.0, curt)), g.m('MULTIPLY', curt, 0.72))
+    vy = g.mapr(fvf, sill, head, 0.5, 1.0)
+    k = g.m('MULTIPLY', g.m('MULTIPLY', lit, win), g.m('MULTIPLY', g.m('MULTIPLY', iv, vy), g.m('MULTIPLY_ADD', g.m('POWER', r[1], 2.0), 0.9 * inten, 0.3 * inten)))
+    dimw = g.m('MULTIPLY', g.m('MULTIPLY', win, g.m('SUBTRACT', 1.0, lit)), 0.012)   # TV glow / hall light deep inside
+    emis = g.v('ADD', g.v('SCALE', col, scale=k), g.v('SCALE', lin("#9fb4e0"), scale=dimw))
+    nz = g.noise(P, scale=0.2, detail=2)
+    tone = g.mapr(orand, 0.0, 1.0, 0.86, 1.08)
+    wl = lin(wall)
+    wallc = g.mix(g.mapr(nz, 0.3, 0.75, 0, 1), wl, lin(wall, 0.78))
+    wallc = g.v('SCALE', wallc, scale=tone)
+    if pmask is not None:
+        wallc = g.mix(pmask, wallc, lin(pilcol or wall, 0.85))
+    if band:
+        bm = g.m('LESS_THAN', fvf, band); wallc = g.mix(bm, wallc, lin(bandcol or wall, 0.9))
+    base = g.mix(frm, wallc, lin(frame)); base = g.mix(win, base, lin(glass))
+    rough = g.mix(win, (wallrough,) * 3 + (1,), (0.05,) * 3 + (1,))
+    metal = g.m('MAXIMUM', g.m('MULTIPLY', win, 0.5), g.m('MULTIPLY', g.m('SUBTRACT', frm, win), 0.7))
+    if glow:   # light bouncing off the cladding (street level, neighbours, the city glow): tinted by the wall itself
+        wash = g.v('SCALE', g.v('MULTIPLY', wallc, lin("#ffe2c4")), scale=g.m('MULTIPLY', g.mapr(v, 0.0, 45.0, glow * 2.6, glow * 1.0), g.m('SUBTRACT', 1.0, win)))
+        emis = g.v('ADD', emis, wash)
+    g.set(b.inputs["Emission Color"], emis); b.inputs["Emission Strength"].default_value = 1.0
+    g.set(b.inputs["Base Color"], base); g.set(b.inputs["Roughness"], rough); g.set(b.inputs["Metallic"], metal)
+    return m
+
 FAC = {
-    "white":  bldg_mat("m_white",  "#e2ddd2", litfrac=0.52, warm=1.3),
-    "sand":   bldg_mat("m_sand",   "#cdb592", litfrac=0.48, warm=1.6, glow=0.05),
-    "grey":   bldg_mat("m_grey",   "#a8a49b", litfrac=0.45, warm=1.0),
+    "white":  facade_mat("m_white",  "#e6e2d8", bay=1.9, winw=0.6, litfrac=0.5, warm=1.3, pil=4, pilcol="#d2ccbe"),
+    "cream":  facade_mat("m_cream",  "#e2d3b2", bay=2.2, winw=0.5, litfrac=0.5, warm=1.5, band=0.1, bandcol="#cbb996", glow=0.07),
+    "sand":   facade_mat("m_sand",   "#cdb38c", bay=2.0, winw=0.46, sill=0.3, head=0.84, litfrac=0.46, warm=1.6, glow=0.07, pil=3, pilcol="#b89c76"),
+    "terra":  facade_mat("m_terra",  "#b48466", bay=1.8, winw=0.55, litfrac=0.45, warm=1.4, band=0.12, bandcol="#d8cbb4"),
+    "grey":   facade_mat("m_grey",   "#9e9c97", bay=1.7, winw=0.62, sill=0.18, head=0.9, litfrac=0.42, warm=1.0, pil=5, pilcol="#c8c6c0", frame="#2e3034"),
     "office": bldg_mat("m_office", "#3c424a", fh=3.9, gz=0.7, litfrac=0.42, mull=1.5, warm=0.55, glass="#283444"),
     "hotel":  bldg_mat("m_hotel",  "#d6c6a6", litfrac=0.55, screen=0.6, warm=1.5, glow=0.07),
     "stone":  bldg_mat("m_stone",  "#bfae94", gz=0.5, litfrac=0.45, mull=1.1, screen=0.25, warm=1.6, glow=0.06),
 }
+# residential towers: light stone / white panel / cream render with balconies (geometry added in tower())
+RES = {
+    "res_white": facade_mat("r_white", "#e8e6e0", fh=3.3, bay=1.7, winw=0.66, sill=0.12, head=0.9, litfrac=0.42, warm=1.2, pil=6, pilcol="#d8d6d0"),
+    "res_stone": facade_mat("r_stone", "#d4c3a2", fh=3.4, bay=2.0, winw=0.5, litfrac=0.42, warm=1.5, band=0.1, bandcol="#bfae8c"),
+    "res_cream": facade_mat("r_cream", "#e4d8bf", fh=3.3, bay=1.8, winw=0.58, sill=0.16, head=0.88, litfrac=0.45, warm=1.4, pil=4, pilcol="#cfc2a6"),
+    "res_grey":  facade_mat("r_grey", "#b2b0aa", fh=3.3, bay=1.6, winw=0.68, sill=0.1, head=0.92, litfrac=0.4, warm=1.1, frame="#2a2c30"),
+}
+GL.update(RES)
 
 def retail_mat():
     m, g, b = new_mat("retail")
@@ -477,8 +603,11 @@ def av_light(x, y, z, s=1.3):
     AVL.box(x - s / 2, x + s / 2, y - s / 2, y + s / 2, z, z + s, 0)
 
 # ------------------------------------------------------------------ supertall towers
-def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.0, setbacks=(), rot=0.0, z0=ZT, seed=0, lean=0.0):
-    """material slots: 0 facade, 1 roof, 2 crown wash, 3 fin, 4 podium retail, 5 spire"""
+M_BRAIL = mat("balcrail", "#2a343c", 0.08, 0.4)          # glass balustrade (dark, reflective)
+def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.0, setbacks=(), rot=0.0, z0=ZT, seed=0, lean=0.0,
+          balc=None, bands=None, edges=None):
+    """material slots: 0 facade, 1 roof, 2 crown wash, 3 fin, 4 podium retail, 5 spire, 6 balcony slab, 7 balustrade,
+    8 LED crown band, 9 LED edge uplight. balc = (column spacing, balcony width, depth, stagger)."""
     r = random.Random(seed); mb = MB()
     prof, smooth = shape
     sb = sorted(setbacks)
@@ -489,7 +618,7 @@ def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.
         return s
     rh = 7.0
     rings = [(0.0, 1.0, 1.0, rot, 4), (rh, 1.0, 1.0, rot + twist * rh / H, 4)]
-    zc = H if crown in ("flat", "spire") else H * 0.93
+    zc = H if crown in ("flat", "spire") else (H * 0.86 if crown == "stepped" else H * 0.93)
     steps = max(2, int((zc - rh) / 12.0))
     zs_list = [rh + (zc - rh) * k / steps for k in range(1, steps + 1)]
     for zs, f in sb: zs_list.append(zs - 1e-3)
@@ -501,6 +630,7 @@ def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.
                 rings.append((zs, s0 * f, s0 * f, rot + twist * zs / H, 1)); break
         else:
             s = scale_at(zz); rings.append((zz, s, s, rot + twist * zz / H, 0))
+    shaft = [rr for rr in rings if rr[4] == 0]
     sT = scale_at(zc); rT = rot + twist * zc / H
     cm = 2 if led else 3
     top = zc
@@ -516,23 +646,59 @@ def tower(name, x, y, H, shape, fac, crown="flat", led=None, twist=0.0, taper=1.
         for k in range(1, 4):
             t = k / 3; rings.append((zc + hc * t * 1.6, sT * (1 - 0.85 * t), sT, rT, 0))
         top = zc + hc * 1.6
+    elif crown == "stepped":                         # three setbacks at the top, each ledge lit by the crown wash
+        hc = (H - zc) * 1.25; z_ = zc; s_ = sT
+        for f_ in (0.84, 0.7, 0.55):
+            rings.append((z_, s_ * f_, s_ * f_, rT, 1)); s_ *= f_; z_ += hc / 3; rings.append((z_, s_, s_, rT, 0 if f_ > 0.6 else cm))
+        top = z_
     elif crown == "flat":
         rings.append((zc + 2.5, sT, sT, rT, 3)); top = zc + 2.5
     elif crown == "spire":
         rings.append((zc + 3.0, sT, sT, rT, cm)); top = zc + 3.0
-    if lean: rings = [rr[:5] + (lean * (rr[0] / H) ** 2, 0.0) for rr in rings]
+    def lean_at(zz): return lean * (zz / H) ** 2 if lean else 0.0
+    if lean: rings = [rr[:5] + (lean_at(rr[0]), 0.0) for rr in rings]
     loft(mb, prof, rings, smooth, cap_mi=1)
     ox = lean if lean else 0.0
+    # balconies in vertical stacks (columns at fixed perimeter fractions, so they line up floor to floor)
+    if balc:
+        sp, bwid, dep, stag = balc; fhb = 3.3
+        _, per = perim_at(ring_pts(prof, 1, 1, rot), [0.0]); ncol = max(4, int(per / sp))
+        fr = [(k + 0.5) / ncol for k in range(ncol)]
+        for fi, zf in enumerate(np.arange(rh + 2 * fhb, zc - 2.0, fhb)):
+            s = scale_at(zf); P = [(px + lean_at(zf), py) for px, py in ring_pts(prof, s, s, rot + twist * zf / H)]
+            pts, _ = perim_at(P, fr)
+            for k, (p, t, n) in enumerate(pts):
+                if stag and (k + fi) % 2: continue
+                obox(mb, p, t, n, bwid, -0.1, dep, zf - 0.22, zf, 6)
+                obox(mb, p, t, n, bwid, dep - 0.06, dep, zf, zf + 1.05, 7)
+    # LED crown bands: two thin rings just below the roof line
+    if bands:
+        for zb in (zc - 1.6, zc - 5.2):
+            s = scale_at(zb) * 1.006; rb = rot + twist * zb / H
+            loft(mb, prof, [(zb, s, s, rb, 8, lean_at(zb), 0.0), (zb + 0.55, s, s, rb, 8, lean_at(zb), 0.0)], smooth)
+    # LED edge uplights: strips on the four outermost corners, following taper and twist
+    if edges:
+        cidx = sorted(set(max(range(len(prof)), key=lambda i: sx_ * prof[i][0] + sy_ * prof[i][1]) for sx_, sy_ in ((1, 1), (-1, 1), (-1, -1), (1, -1))))
+        for ci in cidx:
+            prev = None
+            for rr in shaft:
+                zz, s = rr[0], rr[1]; c_, s__ = math.cos(rr[3]), math.sin(rr[3]); px, py = prof[ci]
+                q = np.array((px * s * c_ - py * s * s__, px * s * s__ + py * s * c_)); q = q * (1.0 + 0.35 / max(1.0, np.linalg.norm(q)))
+                cur = (q[0] + lean_at(zz), q[1], zz)
+                if prev is not None: beam(mb, prev, cur, 0.45, 9)
+                prev = cur
     if crown == "spire":
         sh = r.uniform(45, 90); cp = ellipse(2.4, 2.4, 16)
         loft(mb, cp, [(top, 1.0, 1.0, 0, 5, ox, 0), (top + sh * 0.5, 0.6, 0.6, 0, 5, ox, 0), (top + sh, 0.12, 0.12, 0, 5, ox, 0)], True, cap_mi=5)
         top += sh
-    elif crown in ("flat", "fins") and H > 140:      # rooftop plant and a mast
+    elif crown in ("flat", "fins", "stepped") and H > 140:      # rooftop plant and a mast
         for k in range(r.randint(2, 4)):
-            px, py = r.uniform(-6, 6), r.uniform(-6, 6); mb.box(px - 2, px + 2, py - 1.5, py + 1.5, top, top + r.uniform(2, 4), 3)
+            px, py = r.uniform(-6, 6) * (0.5 if crown == "stepped" else 1), r.uniform(-6, 6) * (0.5 if crown == "stepped" else 1)
+            mb.box(px - 2, px + 2, py - 1.5, py + 1.5, top, top + r.uniform(2, 4), 3)
         mb.box(-0.4, 0.4, -0.4, 0.4, top, top + 14, 3); top += 14
     if H > 120: av_light(x + ox, y, z0 + top)
-    mats = [fac, M_ROOF, CROWN[led] if led else M_FIN, M_FIN, M_RETAIL, M_SPIRE]
+    mats = [fac, M_ROOF, CROWN[led] if led else M_FIN, M_FIN, M_RETAIL, M_SPIRE, M_SLAB, M_BRAIL,
+            LED[bands] if bands else M_FIN, EDGE[edges] if edges else M_FIN]
     return mb.obj(name, mats, loc=(x, y, z0))
 
 SHAPES = ["box", "rbox", "ellipse", "tri", "oct", "hex", "rbox", "blade", "sail", "box"]
@@ -547,32 +713,71 @@ def make_shape(kind, w, d):
     return rrect(w, d, 1.0, 2), True
 
 rng = random.Random(7); n_t = 0
-def place_tower(x, y, H, size, style=None, led=None, crown=None, kind=None, hero=False, r_=rng):
+# random towers draw from a weighted pool of facade types; a type, crown or shape already used by one of the nearest
+# towers is avoided, so no two neighbours match. (The layout draws from r_ are kept exactly as before, so every tower
+# stands where it stood; the look is chosen from a separate per-tower stream.)
+STYLE_POOL = (["bluegreen"] * 3 + ["bronze"] * 2 + ["smoke"] * 2 + ["silver"] * 2 + ["teal", "champagne", "bands", "bands", "fins", "fins", "diag"]
+              + ["res_white", "res_white", "res_stone", "res_stone", "res_cream", "res_grey"])
+CROWNS = ["flat", "fins", "slope", "spire", "blade", "stepped"]
+TOWERS = []
+def neighbours(x, y, k=3, R=330.0):
+    near = sorted((math.hypot(x - a, y - b), s, c) for a, b, s, c in TOWERS)
+    return [(s, c) for d_, s, c in near[:k] if d_ < R]
+def place_tower(x, y, H, size, style=None, led=None, crown=None, kind=None, hero=False, r_=rng, bands=None, edges=None, balc=None):
     global n_t
     kind = kind or r_.choice(SHAPES)
     w = size; d = size * r_.uniform(0.7, 1.0) if kind in ("box", "rbox", "ellipse", "blade", "sail") else size
     if y < 300 or not free(x, y, max(w, d) * 0.6): return None
     OCC.append((x, y, max(w, d) * 0.6))
-    fac = GL[style if style in GL else r_.choice(GL_PICK)]
+    q = random.Random(9000 + 37 * n_t + int(x) * 3 + int(y)); nb = neighbours(x, y)
+    if style is None: _old = r_.choice(GL_PICK_OLD)
+    if style not in GL:
+        avoid = {s for s, c in nb}
+        style = q.choice([s for s in STYLE_POOL if s not in avoid] or STYLE_POOL)
+    fac = GL[style]
+    explicit_crown = crown is not None
     if crown is None:
         crown = r_.choice(["flat", "fins", "slope", "spire", "blade"]) if H > 200 else r_.choice(["flat", "flat", "fins", "slope"])
         if kind in ("blade", "sail") and r_.random() < 0.6: crown = "blade"
+        avoid = {c for s, c in nb[:2]}
+        if crown in avoid or q.random() < 0.25:
+            opts = [c for c in (CROWNS if H > 170 else ["flat", "fins", "stepped", "slope"]) if c not in avoid and not (c == "blade" and kind not in ("blade", "sail", "box", "rbox"))]
+            crown = q.choice(opts or CROWNS)
     twist = 0.0
     if kind in ("ellipse", "tri", "rbox", "blade", "oct") and r_.random() < 0.3 and not hero:
         twist = math.radians(r_.uniform(18, 45)) * r_.choice([-1, 1])
+    if not hero and twist == 0.0 and kind in ("ellipse", "tri", "rbox", "oct", "hex") and q.random() < 0.18 and H > 180:
+        twist = math.radians(q.uniform(35, 80)) * q.choice([-1, 1])
     taper = r_.choice([1.0, 1.0, r_.uniform(0.6, 0.85), r_.uniform(0.85, 0.97)])
     sb = []
     if H > 150 and r_.random() < 0.55:
         for k in range(r_.randint(1, 3)): sb.append((H * r_.uniform(0.4, 0.85), r_.uniform(0.8, 0.92)))
     lean = (size * r_.uniform(0.35, 0.6) * r_.choice([-1, 1])) if kind == "sail" else 0.0
     rot = math.radians(r_.uniform(-50, 50)) if kind in ("blade", "sail") else math.radians(r_.choice([0, 0, 0, r_.uniform(-40, 40)]))
+    far = math.hypot(x - C0[0], y - C0[1]) > 2600
+    if balc is None and not far and not lean:
+        if style in RES: balc = (q.uniform(6.5, 9.5), q.uniform(3.2, 5.0), q.uniform(1.4, 2.0), q.random() < 0.35)
+        elif style in ("bluegreen", "silver", "teal", "bands") and q.random() < 0.3: balc = (q.uniform(7.0, 10.0), q.uniform(3.5, 5.5), 1.6, q.random() < 0.3)
+    if balc is False: balc = None
+    if not hero and bands is None and edges is None and not far:
+        u_ = q.random()
+        if u_ < 0.07: bands = q.choice(["azure", "cyan", "magenta", "amber", "white"])
+        elif u_ < 0.10 and kind in ("box", "rbox", "oct", "hex", "tri"): edges = q.choice(["azure", "cyan", "magenta", "amber"])
+    TOWERS.append((x, y, style, crown))
     n_t += 1
-    return tower("t%d" % n_t, x, y, H, make_shape(kind, w, d), fac, crown, led if not lean else None, twist, taper, sb, rot, seed=n_t, lean=lean)
+    return tower("t%d" % n_t, x, y, H, make_shape(kind, w, d), fac, crown, led if not lean else None, twist, taper, sb, rot, seed=n_t, lean=lean,
+                 balc=balc, bands=bands, edges=edges)
+GL_PICK_OLD = ["blue", "blue", "violet", "teal", "silver", "bronze", "dark", "diag", "resi", "resi"]   # keeps the layout stream
 
 # ------------------------------------------------------------------ mid-rise buildings (the mid-ground): podium with shopfronts and a lit canopy,
 # floor slabs with balconies and rails, vertical fins, rooftop plant, pergola crowns
+LAST_RES = [None]
 def midrise(x, y, w, d, H, fac, kind="resi", seed=0, coll=None, shape="rrect", crown=None, fh=3.4, z0=ZT, setback=None):
     r = random.Random(seed); mb = MB()
+    if kind == "resi":          # cladding chosen per building, never the same as the last one built
+        opts = [k_ for k_ in ("white", "cream", "sand", "terra", "grey") if k_ != LAST_RES[0]]; LAST_RES[0] = r.choice(opts); fac = FAC[LAST_RES[0]]
+    elif kind == "office":
+        fac = r.choice([FAC["office"], GL["bronze"], GL["bluegreen"], GL["smoke"], GL["bands"]])
     if shape == "ellipse": prof = ellipse(w / 2, d / 2, 40)
     elif shape == "oct": prof = rpoly(8, w * 0.55, 3.0, 2, 22.5)
     else: prof = rrect(w, d, r.uniform(0.4, min(w, d) * 0.2), 3)
@@ -591,12 +796,23 @@ def midrise(x, y, w, d, H, fac, kind="resi", seed=0, coll=None, shape="rrect", c
     rings += [(H + 1.2, sT, sT, 0, 2)]
     loft(mb, prof, rings, True, cap_mi=1)
     if kind == "resi":
-        bd = r.uniform(1.4, 2.2)
-        for zf in np.arange(ph + fh, H - 1.0, fh):
+        # balconies in vertical stacks (not wrap-around bands), glass balustrades, soffit downlights; optional
+        # full-height pilasters between the stacks for a vertical rhythm
+        sp = r.uniform(6.0, 9.0); bwid = sp * r.uniform(0.5, 0.72); dep = r.uniform(1.3, 1.9); stag = r.random() < 0.4
+        _, per = perim_at(ring_pts(prof, 1, 1, 0), [0.0]); ncol = max(4, int(per / sp)); fr = [(k + 0.5) / ncol for k in range(ncol)]
+        for fi, zf in enumerate(np.arange(ph + fh, H - 1.0, fh)):
             sf = sbk if (sbk and zf >= zs) else 1.0
-            sx, sy = sf * (w + 2 * bd) / w, sf * (d + 2 * bd) / d
-            loft(mb, prof, [(zf - 0.24, sf, sf, 0, 2), (zf - 0.24, sx, sy, 0, 5), (zf, sx, sy, 0, 2), (zf, sf, sf, 0, 2)])
-            loft(mb, prof, [(zf + 0.98, sx, sy, 0, 3), (zf + 1.06, sx, sy, 0, 3)])
+            pts, _ = perim_at(ring_pts(prof, sf, sf, 0), fr)
+            for k, (p, t, n) in enumerate(pts):
+                if stag and (k + fi) % 2: continue
+                obox(mb, p, t, n, bwid, -0.1, dep, zf - 0.24, zf, 2, 5)
+                obox(mb, p, t, n, bwid, dep - 0.06, dep, zf, zf + 1.05, 8)
+                obox(mb, p, t, n, bwid, dep - 0.08, dep + 0.02, zf + 1.05, zf + 1.12, 3)
+        if r.random() < 0.55:
+            zt_ = zs if sbk else H
+            pts, _ = perim_at(ring_pts(prof, 1, 1, 0), [k / ncol for k in range(ncol)])
+            for p, t, n in pts:
+                obox(mb, p, t, n, 0.6, -0.1, 0.55, ph, zt_ + 0.6, 2)
     elif kind == "office":
         # vertical aluminium fins on the facade (real depth against the lit floors)
         P = ring_pts(prof, 1.0, 1.0, 0); cx = [0.0]
@@ -619,7 +835,7 @@ def midrise(x, y, w, d, H, fac, kind="resi", seed=0, coll=None, shape="rrect", c
         for xx in np.linspace(-hw, hw, int(w / 2.2) + 1): mb.box(xx - 0.15, xx + 0.15, -hd, hd, H + 6.2, H + 7, 7)
         mb.box(-hw - 0.3, hw + 0.3, -hd - 0.3, -hd + 0.3, H + 6.2, H + 7, 7); mb.box(-hw - 0.3, hw + 0.3, hd - 0.3, hd + 0.3, H + 6.2, H + 7, 7)
     if H > 75 and coll is None: av_light(x, y, z0 + H + 4.6, 1.0)
-    mats = [fac, M_ROOF, M_SLAB, M_RAIL, M_RETAIL, M_SOFF, M_PLANT, M_CROWNW]
+    mats = [fac, M_ROOF, M_SLAB, M_RAIL, M_RETAIL, M_SOFF, M_PLANT, M_CROWNW, M_BRAIL]
     return mb.obj("mid%d" % seed, mats, coll, loc=(0, 0, 0) if coll else (x, y, z0))
 M_CROWNW = plaster_mat("crownwash", "#e4dccb", 0.35, top=8.0)
 
@@ -795,14 +1011,14 @@ for k in range(70):
     var_at(x, y, fr_.uniform(0.9, 1.35), fr_.choice([0, math.pi / 2, math.pi]))
 # glass towers: the hero (one gold crown) and a cluster behind the corniche
 hx, hy = polar(1180, -3.0)
-place_tower(hx, hy, 430, 52, "blue", "gold", "fins", "rbox", hero=True)
-for (dist, daz, Hh, size, st, led, cr, kd) in [
-        (1020, -16, 330, 44, "dark", "azure", "spire", "box"), (1300, 9, 345, 40, "violet", None, "blade", "sail"),
-        (1550, -12, 300, 40, "diag", None, "fins", "oct"), (920, 6, 245, 38, "teal", None, "blade", "blade"),
-        (1700, 2, 330, 36, "silver", "cyan", "spire", "hex"), (860, -9, 210, 40, "bronze", None, "flat", "tri"),
-        (1450, 21, 260, 38, "resi", None, "slope", "rbox"), (1250, -24, 280, 42, "blue", None, "spire", "box"),
-        (990, 17, 200, 32, "resi", None, "flat", "ellipse"), (2100, -6, 290, 40, "dark", None, "fins", "rbox")]:
-    place_tower(*polar(dist, daz), Hh, size, st, led, cr, kd)
+place_tower(hx, hy, 430, 52, "teal", "gold", "fins", "rbox", hero=True)
+for (dist, daz, Hh, size, st, led, cr, kd, acc) in [
+        (1020, -16, 330, 44, "smoke", "azure", "spire", "box", dict(edges="azure")), (1300, 9, 345, 40, "bronze", None, "blade", "sail", {}),
+        (1550, -12, 300, 40, "diag", None, "fins", "oct", dict(bands="magenta")), (920, 6, 245, 38, "silver", None, "blade", "blade", {}),
+        (1700, 2, 330, 36, "bluegreen", "cyan", "spire", "hex", {}), (860, -9, 210, 40, "res_white", None, "flat", "tri", {}),
+        (1450, 21, 260, 38, "champagne", None, "stepped", "rbox", {}), (1250, -24, 280, 42, "bands", None, "spire", "box", dict(balc=False)),
+        (990, 17, 200, 32, "res_cream", None, "flat", "ellipse", {}), (2100, -6, 290, 40, "fins", None, "fins", "rbox", dict(bands="amber"))]:
+    place_tower(*polar(dist, daz), Hh, size, st, led, cr, kd, **acc)
 cr_ = random.Random(3)
 for k in range(100):
     dist = cr_.uniform(700, 2300); daz = cr_.uniform(-32, 36)
@@ -1068,6 +1284,9 @@ mb.obj("water", [M_WATER])
 # ------------------------------------------------------------------ boats
 M_GEL = grime(mat("gelcoat", "#e4e3de", 0.22, 0.0, coat=0.6), 0.6, 0.18, 0.3, 0.92)
 M_HULLDK = mat("hulldark", "#1c2430", 0.3, 0.0, coat=0.5)
+M_HNAVY = grime(mat("hullnavy", "#1e2b40", 0.2, 0.0, coat=0.8), 0.6, 0.15, 0.3, 0.9)
+M_HGREY = grime(mat("hullgrey", "#70767e", 0.25, 0.3, coat=0.8), 0.6, 0.2, 0.32, 0.9)
+M_ANTIF = mat("antifoul", "#141a22", 0.6)
 M_BGLASS = mat("boatglass", "#0b0f14", 0.05, 0.3)
 M_CABIN = mat("cabinglow", "#101214", 0.3, 0.0, "#ffd29a", 0.25)
 M_NAVW = emit_mat("navwhite", "#fff3e2", 30.0)
@@ -1075,29 +1294,52 @@ M_WOOD = grime(mat("wood", "#5b3b22", 0.55, 0.0, coat=0.3), 1.5, 0.45, 0.65, 0.8
 M_CANOPY = mat("canopy", "#d8d2c4", 0.7)
 M_STRING = emit_mat("stringlights", "#ffb35c", 12.0)
 M_DECK = mat("teak", "#6b4a2e", 0.6)
-def hull_prof(L, B):
-    return [(-L/2, -B/2), (-0.1*L, -B/2), (0.25*L, -0.42*B), (0.42*L, -0.2*B), (L/2, 0.0), (0.42*L, 0.2*B), (0.25*L, 0.42*B), (-0.1*L, B/2), (-L/2, B/2)]
-def boat(kind, coll, wz):
-    mb = MB()
-    if kind == "speed":
-        L, B = 10.5, 3.1; pf = hull_prof(L, B)
-        loft(mb, pf, [(-0.5, 0.8, 0.5, 0, 1), (0.05, 0.95, 0.95, 0, 1), (0.25, 0.98, 0.98, 0, 0), (1.0, 1.0, 1.0, 0, 0)], True, cap_mi=0)
-        mb.box(-0.6, 0.6, -0.8, 0.8, 1.0, 1.9, 2); mb.box(-2.4, 0.4, -1.1, 1.1, 2.55, 2.65, 0)
-        for x0 in (-2.2, 0.2):
-            for y0 in (-1.0, 1.0): mb.box(x0, x0 + 0.06, y0 - 0.03, y0 + 0.03, 1.0, 2.55, 0)
-        mb.box(-1.1, -0.9, -0.1, 0.1, 2.65, 2.85, 4); mb.box(-0.55, 0.5, -0.7, 0.7, 1.9, 1.92, 3)
-    else:
-        L, B = 16.0, 4.4; pf = hull_prof(L, B)
-        loft(mb, pf, [(-0.7, 0.8, 0.5, 0, 1), (0.05, 0.95, 0.95, 0, 1), (0.35, 0.98, 0.98, 0, 0), (1.4, 1.0, 1.0, 0, 0)], True, cap_mi=0)
-        cp = [(x * 0.6 - 1.2, y * 0.75) for x, y in pf]
-        loft(mb, cp, [(1.4, 1.0, 1.0, 0, 0), (1.8, 1.0, 1.0, 0, 3), (2.6, 0.95, 0.95, 0, 2), (2.8, 0.92, 0.92, 0, 0)], True, cap_mi=0)
-        mb.box(-0.6, -0.4, -0.1, 0.1, 2.8, 3.8, 0); mb.box(-0.6, -0.4, -0.1, 0.1, 3.8, 3.95, 4)
-    mb.obj("boat_" + kind, [M_GEL, M_HULLDK, M_BGLASS, M_CABIN, M_NAVW], coll)
-    wb = MB(); x0 = L / 2 + 0.5; x1 = x0 - 80.0
-    wb.v += [(x0, 22, wz), (x0, -22, wz), (x1, -22, wz), (x1, 22, wz)]
-    wb.face([0, 1, 2, 3], 0, [(0.0, 1.0), (0.0, 0.0), (1.0, 0.0), (1.0, 1.0)])
-    wb.obj("wake_" + kind, [M_WAKE], coll)
-    return coll
+M_STEEL = mat("boatsteel", "#b8bcc2", 0.2, 1.0)
+M_DECKLED = emit_mat("deckled", "#ffd9a8", 5.0)
+def ywin_mat(name, period, lit=0.6, col="#ffd29a", k=1.1):
+    """tinted cabin glass in panes, warm interior seen through some of them (u along the cabin side, metres)"""
+    m, g, b = new_mat(name); u, v = g.uv()
+    cell = g.m('FLOOR', g.m('DIVIDE', u, period)); fu = g.m('FRACT', g.m('DIVIDE', u, period))
+    rv, _ = g.wn(g.xyz(cell, g.seed(13.0), 2.0))
+    pane = g.m('MULTIPLY', g.m('GREATER_THAN', fu, 0.06), g.m('LESS_THAN', fu, 0.94))
+    on = g.m('MULTIPLY', pane, g.m('LESS_THAN', rv, lit))
+    g.set(b.inputs["Emission Color"], g.v('SCALE', lin(col), scale=g.m('MULTIPLY', on, g.m('MULTIPLY_ADD', rv, k * 0.6, k * 0.5))))
+    b.inputs["Emission Strength"].default_value = 1.0
+    g.set(b.inputs["Base Color"], g.mix(pane, lin("#c8ccd0"), lin("#0a0e13"))); g.set(b.inputs["Metallic"], g.mix(pane, (0.9,) * 3 + (1,), (0.35,) * 3 + (1,)))
+    b.inputs["Roughness"].default_value = 0.06
+    return m
+M_YWIN = ywin_mat("yachtwin", 1.8, 0.65); M_FWIN = ywin_mat("ferrywin", 1.3, 0.9, "#fff0dc", 0.9); M_DWIN = ywin_mat("dhowwin", 1.2, 0.85, "#ffb868", 1.3)
+
+def hull_plan(L, B, n=11, transom=0.86, full=0.5):
+    """half-breadth plan from the transom (x=-L/2) to a fine bow (x=+L/2)"""
+    def hb(x):
+        t = (x + L / 2) / L
+        if t < full: return B / 2 * (transom + (1 - transom) * math.sin(t / full * math.pi / 2))
+        return B / 2 * max(0.0, math.cos((t - full) / (1 - full) * math.pi / 2)) ** 0.75
+    xs = [-L / 2 + L * k / (n - 1) for k in range(n)]
+    return [(x, -hb(x)) for x in xs] + [(x, hb(x)) for x in reversed(xs[:-1])]
+
+def hull(mb, L, B, D, bow=0.6, stern=0.15, top_mi=0, boot_mi=1, deck_mi=4, vee=0.22, transom=0.86):
+    """a real hull: deep-V sections, flared topsides, raked stem, a sheer line rising to the bow; deck cap on top"""
+    pf = hull_plan(L, B, transom=transom)
+    o0 = len(mb.v)
+    i_top = loft(mb, pf, [(-0.55 * D, 0.86, vee, 0, boot_mi, -0.07 * L, 0.0), (-0.12 * D, 0.95, 0.72, 0, boot_mi, -0.025 * L, 0.0),
+                          (0.12 * D, 0.985, 0.93, 0, top_mi), (D, 1.0, 1.0, 0, top_mi)], True, cap_mi=deck_mi)
+    for i in range(i_top, len(mb.v)):
+        x, y, z = mb.v[i]; t = x / (L / 2)
+        mb.v[i] = (x, y, z + bow * max(0.0, t) ** 2 + stern * max(0.0, -t) ** 2)
+    return pf
+
+def deckhouse(mb, L, B, z0, levels, aft=0.0, glass_mi=2, body_mi=0, roof_mi=0, full=0.4):
+    """stacked superstructure, each level narrower and shorter, its window band raked back at the front"""
+    for (fx, fy, h, gb, rake, dx) in levels:
+        pf = [(x - aft - dx, y) for x, y in hull_plan(L * fx, B * fy, n=9, transom=0.92, full=full)]
+        loft(mb, pf, [(z0, 1.0, 1.0, 0, body_mi), (z0 + h * 0.3, 1.0, 1.0, 0, body_mi), (z0 + h * 0.3 + 0.02, 1.0, 1.0, 0, glass_mi),
+                      (z0 + h * (0.3 + gb), 1.0 - rake, 0.97, 0, glass_mi, -rake * L * fx * 0.35, 0.0),
+                      (z0 + h, 1.0 - rake * 1.1, 0.96, 0, roof_mi, -rake * L * fx * 0.4, 0.0)], True, cap_mi=roof_mi)
+        z0 += h
+    return z0
+
 def mover(coll, p0, direction, D, ks, z=0.0, phase=0.0):
     """one instance per k: position p0 + dir*(k*D + phase + D*t), t=(frame-1)/300; the set shifts by exactly D per clip"""
     dx, dy = direction; yaw = math.atan2(dy, dx); out = []
@@ -1107,28 +1349,99 @@ def mover(coll, p0, direction, D, ks, z=0.0, phase=0.0):
             s = k * D + phase + D * t; e.location = (p0[0] + dx * s, p0[1] + dy * s, z); e.keyframe_insert("location", frame=f)
         linearize(e); out.append(e)
     return out
-C_SPEED = boat("speed", bpy.data.collections.new("speedboat"), 0.02)
-C_CRUISER = boat("cruiser", bpy.data.collections.new("cruiser"), 0.03)
+def add_wake(coll, L, wz, name):
+    wb = MB(); x0 = L / 2 + 0.5; x1 = x0 - 80.0
+    wb.v += [(x0, 22, wz), (x0, -22, wz), (x1, -22, wz), (x1, 22, wz)]
+    wb.face([0, 1, 2, 3], 0, [(0.0, 1.0), (0.0, 0.0), (1.0, 0.0), (1.0, 1.0)])
+    wb.obj("wake_" + name, [M_WAKE], coll)
+
+def speedboat(coll):
+    """10.5 m centre-console: deep-V hull, navy topsides with a white sheer, console with a raked screen, T-top, outboards"""
+    mb = MB(); L, B = 10.5, 3.1
+    hull(mb, L, B, 1.05, bow=0.45, stern=0.05, top_mi=1, boot_mi=5, deck_mi=0, vee=0.12)
+    mb.box(-0.6, 0.7, -0.75, 0.75, 1.05, 2.0, 0)                                  # console
+    beam(mb, (0.7, -0.7, 2.0), (1.15, -0.7, 1.4), 0.05, 7); beam(mb, (0.7, 0.7, 2.0), (1.15, 0.7, 1.4), 0.05, 7)
+    loft(mb, [(0.7, -0.72), (1.15, -0.72), (1.15, 0.72), (0.7, 0.72)], [(1.4, 1, 1, 0, 2), (2.05, 1, 1, 0, 2, -0.4, 0)], False)   # screen
+    for x0 in (-1.5, 0.9):
+        for y0 in (-0.9, 0.9): beam(mb, (x0, y0, 1.05), (x0 - 0.15, y0, 2.75), 0.07, 7)
+    mb.box(-2.1, 1.0, -1.15, 1.15, 2.75, 2.88, 0); mb.box(-1.3, -1.1, -0.1, 0.1, 2.88, 3.1, 4)   # T-top + anchor light
+    for y0 in (-0.45, 0.45): mb.box(-L / 2 - 0.9, -L / 2 - 0.1, y0 - 0.28, y0 + 0.28, 0.2, 1.6, 6)   # outboards
+    mb.box(-3.6, -1.9, -1.1, 1.1, 1.05, 1.55, 0)                                  # aft bench
+    mb.obj("speedboat", [M_GEL, M_HNAVY, M_BGLASS, M_CABIN, M_NAVW, M_ANTIF, M_HULLDK, M_STEEL], coll)
+    add_wake(coll, L, 0.02, "speed"); return coll
+
+def ferry(coll):
+    """16 m water taxi / ferry: white hull, a long glazed cabin lit warm-white inside, a low wheelhouse, a roof light"""
+    mb = MB(); L, B = 16.0, 4.6
+    hull(mb, L, B, 1.35, bow=0.5, stern=0.1, top_mi=0, boot_mi=5, deck_mi=0, vee=0.3, transom=0.92)
+    deckhouse(mb, L, B, 1.35 + 0.05, [(0.72, 0.84, 2.3, 0.62, 0.05, 0.6)], glass_mi=2, body_mi=0, roof_mi=0, full=0.55)
+    mb.box(1.2, 3.6, -1.1, 1.1, 3.7, 4.5, 2); mb.box(1.0, 3.8, -1.25, 1.25, 4.5, 4.62, 0)
+    mb.box(2.3, 2.5, -0.1, 0.1, 4.62, 5.4, 7); mb.box(2.25, 2.55, -0.15, 0.15, 5.4, 5.55, 4)
+    mb.obj("ferry", [M_GEL, M_HULLDK, M_FWIN, M_CABIN, M_NAVW, M_ANTIF, M_HULLDK, M_STEEL], coll)
+    add_wake(coll, L, 0.03, "ferry"); return coll
+
+def dhow(coll):
+    """dinner-cruise dhow: varnished wooden hull with a strong sheer and high stern, raked stem post, an enclosed lit
+    main deck, an open upper deck under a canopy with warm string lights, a mast with a raked lateen yard"""
+    mb = MB(); L, B, D = 24.0, 6.4, 1.7
+    hull(mb, L, B, D, bow=1.1, stern=1.4, top_mi=0, boot_mi=5, deck_mi=1, vee=0.35, transom=0.8)
+    beam(mb, (L / 2 - 0.3, 0, D + 0.6), (L / 2 + 2.6, 0, D + 3.0), 0.35, 0)                     # stem post
+    z = deckhouse(mb, L, B, D + 0.3, [(0.72, 0.86, 2.3, 0.6, 0.0, 0.8)], glass_mi=2, body_mi=0, roof_mi=1, full=0.5)
+    zc = z + 2.2
+    for xx in np.linspace(-L * 0.32, L * 0.22, 6):
+        for yy in (-B * 0.38, B * 0.38): mb.box(xx - 0.08, xx + 0.08, yy - 0.08, yy + 0.08, z, zc, 0)
+    pf = [(x - 0.8, y) for x, y in hull_plan(L * 0.66, B * 0.88, n=9, transom=0.9)]
+    loft(mb, pf, [(zc, 1.04, 1.04, 0, 3), (zc + 0.18, 1.04, 1.04, 0, 3)], False, cap_mi=3)                     # canopy
+    loft(mb, pf, [(zc - 0.1, 1.06, 1.06, 0, 4), (zc - 0.02, 1.06, 1.06, 0, 4)], False)                        # string lights
+    loft(mb, pf, [(z + 0.95, 0.99, 0.99, 0, 6), (z + 1.0, 0.99, 0.99, 0, 6)], False)                          # top rail
+    beam(mb, (L * 0.18, 0, z), (L * 0.18, 0, z + 9.0), 0.28, 0)
+    beam(mb, (L * 0.18 - 7.0, 0, z + 3.6), (L * 0.18 + 5.5, 0, z + 10.5), 0.16, 0)
+    mb.box(L * 0.18 - 0.2, L * 0.18 + 0.2, -0.2, 0.2, z + 9.0, z + 9.4, 4)
+    mb.obj("dhow", [M_WOOD, M_DECK, M_DWIN, M_CANOPY, M_STRING, M_ANTIF, M_DECKP], coll)
+    add_wake(coll, L, 0.03, "dhow"); return coll
+
+C_SPEED = speedboat(bpy.data.collections.new("speedboat"))
+C_FERRY = ferry(bpy.data.collections.new("ferry"))
+C_DHOW = dhow(bpy.data.collections.new("dhow"))
 LANE_A = dict(y=-150.0, v=21.0); LANE_B = dict(y=-100.0, v=15.0)
 mover(C_SPEED, (0.0, LANE_A["y"]), (1.0, 0.0), LANE_A["v"] * 10, range(-4, 12), 0.0, 37.0)
-mover(C_CRUISER, (0.0, LANE_B["y"]), (-1.0, 0.0), LANE_B["v"] * 10, range(-12, 4), 0.0, 61.0)
+mover(C_FERRY, (0.0, LANE_B["y"]), (-1.0, 0.0), LANE_B["v"] * 10, [k for k in range(-12, 4) if k % 2], 0.0, 61.0)
+mover(C_DHOW, (0.0, LANE_B["y"]), (-1.0, 0.0), LANE_B["v"] * 10, [k for k in range(-12, 4) if not k % 2], 0.0, 61.0)
 
 def yacht(L, seed):
-    mb = MB(); B = L * 0.24; pf = hull_prof(L, B)
-    loft(mb, pf, [(-0.8, 0.8, 0.5, 0, 1), (0.05, 0.95, 0.95, 0, 1), (0.4, 0.98, 0.98, 0, 0), (2.0, 1.0, 1.0, 0, 0)], True, cap_mi=4)
-    for lvl, (sx, z0) in enumerate(((0.62, 2.0), (0.42, 4.6))):
-        cp = [(x * sx - L * 0.08 * (lvl + 1), y * 0.82) for x, y in pf]
-        loft(mb, cp, [(z0, 1.0, 1.0, 0, 0), (z0 + 0.6, 1.0, 1.0, 0, 3), (z0 + 2.2, 0.97, 0.97, 0, 2), (z0 + 2.6, 0.95, 0.95, 0, 0)], True, cap_mi=0)
-    coll = bpy.data.collections.new("yacht%d" % seed); mb.obj("yacht%d" % seed, [M_GEL, M_HULLDK, M_BGLASS, M_CABIN, M_DECK], coll)
+    """motor yacht: deep-V hull with flare and sheer, a dark boot stripe, raked superstructure with continuous
+    tinted glazing (warm cabins behind), a flybridge hardtop on the larger ones, teak swim platform, deck lights"""
+    mb = MB(); B = L * 0.24; D = 1.6 + L * 0.03
+    hm = [0, 9, 10][seed % 3]                                  # white / navy / grey topsides
+    hull(mb, L, B, D, bow=0.55 + L * 0.01, stern=0.08, top_mi=hm, boot_mi=5, deck_mi=4, vee=0.2)
+    mb.box(-L / 2 - 1.2, -L / 2 + 0.2, -B * 0.42, B * 0.42, 0.35, 0.55, 4)                   # swim platform
+    lv = [(0.6, 0.84, 2.3, 0.55, 0.06, L * 0.06)]
+    if L > 20: lv.append((0.38, 0.74, 2.0, 0.5, 0.1, L * 0.12))
+    z = deckhouse(mb, L, B, D + 0.1, lv, glass_mi=2, body_mi=0, roof_mi=0)
+    if L > 20:                                                 # hardtop on posts over the flybridge, LED strip under its edge
+        pf = [(x - L * 0.16, y) for x, y in hull_plan(L * 0.36, B * 0.8, n=9, transom=0.95)]
+        for xx in (-L * 0.3, -L * 0.05):
+            for yy in (-B * 0.3, B * 0.3): beam(mb, (xx, yy, z), (xx + 0.3, yy, z + 2.0), 0.12, 7)
+        loft(mb, pf, [(z + 2.0, 1.0, 1.0, 0, 0), (z + 2.15, 1.0, 1.0, 0, 0)], True, cap_mi=0)
+        loft(mb, pf, [(z + 1.92, 0.99, 0.99, 0, 8), (z + 2.0, 0.99, 0.99, 0, 8)], True)
+        z += 2.15
+    beam(mb, (-L * 0.08, 0, z), (-L * 0.12, 0, z + 1.6), 0.12, 7); mb.box(-L * 0.12 - 0.12, -L * 0.12 + 0.12, -0.12, 0.12, z + 1.6, z + 1.8, 3)
+    coll = bpy.data.collections.new("yacht%d" % seed)
+    mb.obj("yacht%d" % seed, [M_GEL, M_HULLDK, M_YWIN, M_NAVW, M_DECK, M_ANTIF, M_CABIN, M_STEEL, M_DECKLED, M_HNAVY, M_HGREY], coll)
     return coll
+
 def abra(seed):
-    mb = MB(); L, B = 10.5, 2.8; pf = hull_prof(L, B)
-    loft(mb, pf, [(-0.4, 0.8, 0.5, 0, 0), (0.9, 1.0, 1.0, 0, 0)], True, cap_mi=0)
-    mb.box(-L * 0.42, L * 0.3, -B * 0.42, B * 0.42, 2.9, 3.02, 1)
-    for x0 in (-L * 0.4, -L * 0.05, L * 0.27):
-        for y0 in (-B * 0.4, B * 0.4): mb.box(x0, x0 + 0.08, y0 - 0.04, y0 + 0.04, 0.9, 2.9, 0)
-    mb.box(-L * 0.42, L * 0.3, -B * 0.4, -B * 0.38, 2.82, 2.86, 2); mb.box(-L * 0.42, L * 0.3, B * 0.38, B * 0.4, 2.82, 2.86, 2)
-    coll = bpy.data.collections.new("abra%d" % seed); mb.obj("abra%d" % seed, [M_WOOD, M_CANOPY, M_STRING], coll)
+    """the wooden water taxi: low varnished hull with a gentle sheer, a flat canopy on posts, a central engine box,
+    a warm string of lights along the canopy edge"""
+    mb = MB(); L, B = 10.5, 2.8
+    hull(mb, L, B, 0.95, bow=0.4, stern=0.25, top_mi=0, boot_mi=3, deck_mi=4, vee=0.4, transom=0.7)
+    mb.box(-1.0, 1.0, -0.55, 0.55, 0.95, 1.6, 0)
+    for xx in (-L * 0.36, -L * 0.05, L * 0.26):
+        for yy in (-B * 0.38, B * 0.38): mb.box(xx - 0.05, xx + 0.05, yy - 0.05, yy + 0.05, 0.95, 2.85, 0)
+    mb.box(-L * 0.42, L * 0.32, -B * 0.44, B * 0.44, 2.85, 2.98, 1)
+    mb.box(-L * 0.42, L * 0.32, -B * 0.45, -B * 0.43, 2.78, 2.83, 2); mb.box(-L * 0.42, L * 0.32, B * 0.43, B * 0.45, 2.78, 2.83, 2)
+    mb.box(-L * 0.38, L * 0.25, -B * 0.42, -B * 0.3, 0.95, 1.35, 4); mb.box(-L * 0.38, L * 0.25, B * 0.3, B * 0.42, 0.95, 1.35, 4)   # benches
+    coll = bpy.data.collections.new("abra%d" % seed); mb.obj("abra%d" % seed, [M_WOOD, M_CANOPY, M_STRING, M_ANTIF, M_DECK], coll)
     return coll
 def bob(e, seed, amp=1.0):
     r = random.Random(seed); c1, c2 = r.choice([2, 3]), r.choice([3, 4]); p1, p2 = r.uniform(0, TAU), r.uniform(0, TAU)
@@ -1149,14 +1462,35 @@ AB = [abra(s) for s in (1, 2)]
 for k, x in enumerate((210, 224, 238, 290, 304)):
     e = inst(AB[k % 2], (x, -3.4, 0.0), (0, 0, math.pi / 2 + random.Random(k).uniform(-0.08, 0.08))); bob(e, 70 + k, 1.0)
 
-# ------------------------------------------------------------------ cars on the corniche road (headlights / tail-lights)
+# ------------------------------------------------------------------ cars on the corniche road: body with a waist, a raked glass cabin,
+# wheels, head/tail lights; paint is picked per instance from a real-world palette (object random), so no two match
 M_HEAD = emit_mat("headlight", "#fff4e4", 22.0); M_TAIL = emit_mat("taillight", "#e8522e", 9.0)
+M_TYRE = mat("tyre", "#111214", 0.8)
+def paint_mat():
+    m, g, b = new_mat("carpaint")
+    pal = ["#e9e9e6", "#121316", "#8e9298", "#1f2c46", "#c8bea9", "#4a4d52", "#f4f2ec", "#5a2a2e", "#6b5a45", "#2e3a52", "#b9bcc0", "#2a2b2e"]
+    n = g.node("ShaderNodeValToRGB"); g.set(n.inputs[0], g.node("ShaderNodeObjectInfo").outputs["Random"])
+    n.color_ramp.interpolation = 'CONSTANT'; el = n.color_ramp.elements
+    while len(el) < len(pal): el.new(0.5)
+    for k, (e, h) in enumerate(zip(el, pal)): e.position = k / len(pal); e.color = lin(h)
+    g.set(b.inputs["Base Color"], n.outputs[0]); b.inputs["Roughness"].default_value = 0.22; b.inputs["Metallic"].default_value = 0.55
+    b.inputs["Coat Weight"].default_value = 1.0
+    return m
+M_PAINT = paint_mat()
+M_CARGL = mat("carglass", "#0a0d11", 0.04, 0.5)
 def car(seed):
-    r = random.Random(seed); mb = MB()
-    mb.box(-2.2, 2.2, -0.88, 0.88, 0.3, 1.0, 0); mb.box(-1.2, 1.0, -0.8, 0.8, 1.0, 1.45, 1)
-    for yy in (-0.6, 0.45): mb.box(2.2, 2.24, yy, yy + 0.15, 0.65, 0.78, 2); mb.box(-2.24, -2.2, yy, yy + 0.15, 0.7, 0.82, 3)
+    r = random.Random(seed); mb = MB(); suv = seed % 3 == 2
+    L, Wd = (4.8, 1.95) if suv else (4.65, 1.82); hb = 1.12 if suv else 0.92; ht = hb + (0.66 if suv else 0.5)
+    body = rrect(L, Wd, 0.4, 3)
+    loft(mb, body, [(0.3, 0.97, 0.92, 0, 0), (0.55, 1.0, 1.0, 0, 0), (hb, 0.985, 0.96, 0, 0)], True, cap_mi=0)
+    cab = rrect(L * (0.56 if suv else 0.5), Wd * 0.88, 0.3, 3); oc = -0.25 if suv else -0.15
+    loft(mb, cab, [(hb, 1.1, 1.0, 0, 1, oc + 0.15, 0), (ht - 0.06, 0.94 if suv else 0.8, 0.88, 0, 1, oc - 0.1, 0), (ht, 0.9 if suv else 0.76, 0.85, 0, 0, oc - 0.1, 0)], True, cap_mi=0)
+    for xw in (L * 0.31, -L * 0.31):
+        for s_ in (-1, 1): mb.box(xw - 0.34, xw + 0.34, s_ * Wd / 2 - 0.24, s_ * Wd / 2 + 0.02, 0.0, 0.68, 4)
+    for yy in (-0.62, 0.45):
+        mb.box(L / 2 - 0.05, L / 2 + 0.03, yy, yy + 0.17, 0.66, 0.78, 2); mb.box(-L / 2 - 0.03, -L / 2 + 0.05, yy, yy + 0.17, 0.72, 0.84, 3)
     coll = bpy.data.collections.new("car%d" % seed)
-    mb.obj("car%d" % seed, [mat("paint%d" % seed, r.choice(["#e8e8e8", "#141518", "#8c9096", "#1d2a44", "#c9c2b4"]), 0.2, 0.6, coat=1.0), M_BGLASS, M_HEAD, M_TAIL], coll, bevel=0.06)
+    mb.obj("car%d" % seed, [M_PAINT, M_CARGL, M_HEAD, M_TAIL, M_TYRE], coll)
     return coll
 CARS = [car(s) for s in range(6)]
 cr = random.Random(5)

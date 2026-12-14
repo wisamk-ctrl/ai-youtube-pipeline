@@ -1,44 +1,59 @@
-# uae-skyline-dusk: notes
+# uae-skyline-dusk: notes (pass 3, final)
 
-A Gulf waterfront skyline at blue hour from a drone over a calm creek. The main towers are reflective blue-violet
-curtain-wall glass in varied forms: tapered, stepped setbacks, twisted up to 45 degrees, blade and sail plans,
-diagrid and slender spires (no named building copied). Only some floors are lit, dimly, through the glass, and
-about 3% of floors fade on/off over the loop. The tallest tower has the one gold LED crown. The low city is
-sand/stone: podiums with warm shopfronts, 4-12 storey blocks with sparse warm windows, ~1250 instanced villas,
-two generic dome-and-minaret silhouettes floodlit from ground fixtures, and uplit palms along a sodium-lit
-corniche. Haze is a warm rose low over the city fading to violet higher up; a soft two-scale glare halo sits
-around bright light sources (post, numpy only, no streaks or ghosts).
+Blue-hour drone shot of a Gulf corniche. The drone hovers about 44 m above the water, 230 m offshore, looking
+33 degrees across the shoreline. The corniche (a paved promenade, palms, warm LED lamps, a dual carriageway
+with traffic, a palm median) runs from the near left to the far right. Near left is a heritage quarter:
+sand-plaster courtyard houses with wind towers (barjeel), crenellated parapets and arched lit windows,
+floodlit from the ground, with a mosque behind. Behind the corniche stand 28 detailed mid-rises: shopfront
+podiums with lit canopies, balcony slabs with rails and soffit downlights on every floor, aluminium fins on
+the offices, mashrabiya-screen hotels, rooftop plant and pergola crowns. About 100 glass towers form the
+cluster behind. There is a hero tower with a gold crown wash, a tower under construction with a bare concrete
+frame and work lights, three tower cranes and orange-red aircraft-warning lights. Two skyline cards make a dark,
+light-speckled far city in the haze. In the water: a marina pier with moored yachts, abras along the quay,
+two boat lanes with wakes.
 
-## How the loop works
-- Camera: closed ellipse (34 m lateral, 10 m depth, 2.5 m height), one revolution per clip, keyed on every
-  frame; it tracks a target that sways 14 m. Frame 301 == frame 1.
-- Water: 4D noise; the 3rd/4th coordinates trace a circle once per clip (evolving ripples, exact loop).
-- Boats and cars: spatially periodic traffic. Each lane shifts by exactly one period per clip. Instances use
-  linear keys with linear extrapolation, so nothing ever jumps inside a shutter interval.
-- About 6% of windows fade on/off with sin(2*pi*t) (0.8 s fades, never a flash); moored boats bob with integer
-  cycles.
+## What changed from pass 2 (reviewer: "low city blocky boxes with painted windows, reads CG, 176 s/frame")
+- The box field, the ~1270 instanced villas and the background tower grid are gone. In their place: fewer,
+  larger, modelled mid-rises in front (row 1 and row 2), 8 instanced variants of the same builder further away,
+  and the far city as emissive skyline cards (no geometry detail).
+- The window grids are gone. Lighting is now per apartment unit and per office zone: random unit widths and
+  offsets on every floor, occupancy zones, curtains, lamp-pool variation, a vertical falloff within each
+  floor, and dim corridor lighting on some unlit floors.
+- Water is a real wave spectrum (directional, wind toward the shore). It is split into 5 frequency bands
+  whose periods divide 10 s exactly, baked to 512x512 slope textures at scene build (numpy FFT, in memory,
+  no files). Each band is cos/sin-weighted per frame, so the sea state loops exactly. This replaces nine 4D
+  noise evaluations per bump. Wake slopes come from the same kind of texture.
+- Tower glass is more reflective (metallic 0.75, near-mirror, per-panel tilt) so it picks up the sky and
+  the lit neighbours. LED neon rings became soft crown washes. Aircraft lights sit on every tower over 120 m,
+  every mid-rise over 75 m and every crane (a slow, soft swell, 3 cycles per clip, never a flash).
+- Sky: blue hour (deep blue zenith, lavender low sky, a thin peach afterglow behind the city, a faint amber
+  light dome over the city, sparse thin cloud). The haze is a shader-side mist (distance plus height
+  falloff to a warm, city-lit colour). The post glow has a wide third scale for the humid air.
+- Lower, closer drone. Water and the corniche fill the bottom 40% of the frame.
+- Speed: 57 point lights (only within 430 m of the camera), with painted light pools beyond them. Noise
+  octaves cut, and white noise replaces gradient noise in the facade shaders. Fewer cars, and the bright
+  floodlights removed.
 
-## Speed decisions
-- Emissive surfaces (windows, LED crowns, lamp heads, haze, road glow) are never sampled as lights. About 130
-  promenade sodium point lights plus the sky do all the lighting; road-side and city-grid lamps are fixtures
-  only, and the roads carry a faint sodium glow instead.
-- Water ripples use 4D noise with few octaves (the bump node evaluates it 3x per hit); cloud noise is 4 octaves.
-- Bounces 1 / diffuse 0 / glossy 1 (night scene: GI adds little), clamp 6, adaptive 0.05, OIDN accurate with albedo+normal, 16 spp.
-- GitHub runner timing (final build, 16 spp): 77 s/frame at 1920x1080, 176 s/frame at 2560x1440. Runner speed
-  varies about 2x between runs (the previous build measured 94, 138 and 159 s at 1440p). This is above the 90 s
-  target; the remaining levers would cost quality (motion blur off, adaptive threshold above 0.05, fewer villas
-  and towers, simpler facade shaders).
-- Loop check (640x360, frames 1 and 300): mean difference 2.9/255, i.e. one frame of motion plus grain.
-- Post (numpy only): vignette, 0.045% lateral CA, half-res halation on practicals, per-frame seeded grain.
+## Loop
+- Camera: closed ellipse (20 m lateral, 7 m depth, 2 m height), one revolution per clip, keyed on every
+  frame, linear. Target sways 9 m.
+- Water bands at 4/6/9/13/19 cycles per clip. Traffic shifts by exactly one period per clip. Boats bob and
+  crane 1 slews +/-3.5 degrees with integer cycles. A few office floors fade on/off with sin(2*pi*t).
+- Loop check (640x360, frames 1 and 300, run 49072288833): mean difference 3.2/255 (pass 2: 2.9), i.e. one
+  frame of camera motion plus per-frame grain and water phase; no jump.
 
-## What I would still improve
-- Glass towers are still smooth, perfectly clean lofts: no mullion depth, no fins casting shadow, no
-  rooftop plant, cranes or aircraft warning lights; reflections show sky and haze but few neighbouring towers
-  (one glossy bounce).
-- Boats are small and simple at this distance; their wakes read mainly as reflection breakup. A closer lane or
-  a second, lower camera pass would show them better.
-- Low city: stone blocks are plain extrusions with a painted window grid; no balconies, mashrabiya screens,
-  shading or signage-free retail detail. The mosques are simple primitives.
-- The haze is a distance/height mix, not real scattering, so lights get no glow in the haze and there are no
-  light shafts.
-- Traffic is periodic by design (one car pattern per 130-150 m); a sharp eye could spot the repeat on the road.
+## Timings (GitHub runner, 16 spp, adaptive 0.05, OIDN accurate with albedo+normal, motion blur 0.5)
+- 2560x1440: 74 s total per frame (69.5 s render). The build before the last tweaks: 74 s on one runner,
+  126 s on another.
+- 1920x1080: 92 s on the final stills run. That runner was slow: the same build's 1440p frame took 74 s
+  elsewhere. Runner speed varies about 1.5x, so expect 70-110 s at 1440p.
+
+## What still gives it away as CG (honest)
+- Lit windows are still crisp, evenly filled rectangles. Real interiors show furniture, ceiling grids, blinds
+  and glare. At a glance the towers look like a dense patchwork, more uniform and brighter than real offices
+  at blue hour.
+- The heritage houses and the mosque are clean primitives with even floodlight. There is no weathering
+  at the edges, no AC units, signs-free clutter, cars parked on the plots or street furniture.
+- Yachts at the pier are simple lofted stacks. Palms are low-poly and identical in silhouette at a distance.
+- The far left and right still show repeated instanced mid-rise variants if you look for them.
+- The haze is not volumetric: lamps get a post glow but no beams, and the sky has no real cloud structure.
