@@ -1,0 +1,22 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/uae-skyline-dusk/scene.py:102: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+detailed mid-rises: 28
+towers: 96 instanced mid-rises: 141
+point lights: 57
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/uae-skyline-dusk/scene.py:1505: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("sky"); sc.world = wd; wd.use_nodes = True; g = G(wd.node_tree)
+00:03.173  cycles           | WARNING CUEW initialization failed: Error opening the library
+  phase Synchroniz +0.1 s  (Mem: 0M | Synchronizing object | L)
+  phase Loading    +0.0 s  (Mem: 0M | Updating Images | Loading wband3)
+  phase Updating   +0.0 s  (Mem: 0M | Updating Scene)
+  phase Loading    +0.0 s  (Mem: 0M | Loading render kernels (may take a few minutes the first time))
+  phase Updating   +0.0 s  (Mem: 1M | Updating Procedurals)
+  phase Building   +0.0 s  (Mem: 1M | Updating Geometry BVH lamp_p 2/13 | Building BVH)
+  phase Updating   +0.1 s  (Mem: 36M | Updating Scene BVH | Copying BVH to device)
+  phase Loading    +1.4 s  (Mem: 158M | Loading denoising kernels (may take a few minutes the first time))
+  phase Sample     +0.0 s  (Mem: 158M | Sample 0/32)
+  phase Updating   +3.0 s  (Remaining: 01:32.82 | Mem: 308M | Updating Scene)
+  phase Sample     +0.0 s  (Remaining: 01:32.85 | Mem: 308M | Sample 1/32)
+  phase Finished   +107.7 s  (Mem: 308M | Finished)
+01:55.918  render           | Saved: 'out/frame_0300.png'
+FRAME 300  112.7 s  1920x1080 samples=32
