@@ -1528,6 +1528,13 @@ def build_mobile_crane(M):
         car.box((cx + 7.4, cy + s * 1.3, 0.85), (0.5, 0.2, 0.05), mi=8)
         car.box((cx + 1.0, cy + s * 1.39, 1.55), (9.0, 0.03, 0.25), mi=2)   # side lockers / walkway edge
     car.box((cx + 8.56, cy, 1.4), (0.08, 2.2, 0.5), mi=2)                  # grille / bumper
+    for s in (-1, 1):                                                   # deck: lockers, tanks, plates
+        for k, (xx, ln) in enumerate(((-4.6, 1.6), (-2.7, 1.4), (2.6, 1.8), (4.6, 1.2))):
+            car.box((cx + xx, cy + s * 1.05, 2.18), (ln, 0.6, 0.36), mi=1 if k % 2 else 0)
+            car.box((cx + xx, cy + s * 1.36, 1.6), (ln - 0.2, 0.02, 0.6), mi=2)
+        car.lathe((cx + 3.8, cy + s * 0.55, 2.3), [(0.28, -0.5), (0.28, 0.5)], 12, 2, axis='x', cap0=True, cap1=True)
+    for k in range(9):
+        car.box((cx - 6.0 + k * 1.4, cy, 2.06), (0.04, 2.6, 0.02), mi=2)    # tread-plate seams
     for s in (-1, 1):
         car.box((cx + 8.6, cy + s * 0.95, 1.5), (0.04, 0.35, 0.15), mi=9)
     for ax in (-5.4, -3.8, -1.2, 0.4, 5.2, 6.8):
@@ -1538,8 +1545,9 @@ def build_mobile_crane(M):
             car.beam((cx + ox, cy, 1.2), (cx + ox, cy + s * 3.9, 1.0), 0.4, 1, 0.45)
             car.beam((cx + ox, cy + s * 3.9, 1.0), (cx + ox, cy + s * 3.9, 0.15), 0.3, 1)
             car.box((cx + ox, cy + s * 3.9, 0.08), (0.9, 0.9, 0.16), mi=2)
-    car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'],
+    co = car.build('mcrane_carrier', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon'],
                                  M['tyre_v'], M['rim'], M['trim'], M['lens']])
+    add_bevel(co, 0.03, 1, 40)
     # superstructure
     pv = (cx - 0.8, cy, 2.2)
     th = None
@@ -1554,9 +1562,20 @@ def build_mobile_crane(M):
     sup2 = MB()
     sup2.cyl((0, 0, 0), 1.3, 0.4, 16, mi=1)
     sup2.box((-1.0, 0, 1.0), (5.5, 2.6, 1.4), mi=0)
-    sup2.box((-3.9, 0, 1.3), (1.6, 2.7, 2.0), mi=1)
+    for k in range(4):                                                  # counterweight slabs with seams
+        sup2.box((-3.9, 0, 0.55 + k * 0.5), (1.6, 2.7, 0.46), mi=1)
+    sup2.box((-3.05, 0, 2.38), (0.2, 1.2, 0.16), mi=2)                  # lifting lug
+    for s in (-1, 1):                                                   # engine-deck louvres
+        for k in range(6):
+            sup2.box((-2.6 + k * 0.4, s * 1.31, 1.05), (0.25, 0.02, 0.7), mi=2)
+        sup2.beam((-2.9, s * 1.25, 1.75), (1.0, s * 1.25, 1.75), 0.04, 1)  # handrail
+    # operator cab: rounded-ish box, glass on front, side and roof
     sup2.box((1.6, -1.6, 1.3), (1.8, 0.9, 1.7), mi=0)
     sup2.box((2.51, -1.6, 1.5), (0.02, 0.8, 1.0), mi=4)
+    sup2.quad([(0.9, -2.052, 1.05), (2.4, -2.052, 1.05), (2.4, -2.052, 2.0), (0.9, -2.052, 2.0)], 4)
+    sup2.quad([(1.0, -1.98, 2.152), (2.4, -1.98, 2.152), (2.4, -1.22, 2.152), (1.0, -1.22, 2.152)], 4)
+    sup2.beam((2.0, -2.06, 1.05), (2.0, -2.06, 2.0), 0.03, 2)
+    sup2.beam((0.7, -2.06, 0.75), (0.7, -2.06, 1.9), 0.04, 2)           # grab rail
     bd = np.array([math.cos(th2), 0.0, math.sin(th2)])
     for a, b, w, h in secs:
         sup2.beam(p0 + bd * a, p0 + bd * b, w, 0, h, roll_up=(0, 1, 0))
@@ -1565,6 +1584,7 @@ def build_mobile_crane(M):
     sup2.box(tuple(tip + np.array([0.3, 0, 0.2])), (1.0, 0.7, 0.9), mi=1)
     sup2.box(tuple(tip + np.array([0.3, 0, 0.75])), (0.2, 0.2, 0.12), mi=5)
     so = sup2.build('mcrane_super', [M['crane_yel'], M['crane_grey'], M['dark'], M['tyre'], M['glass'], M['beacon']])
+    add_bevel(so, 0.03, 1, 40)
     so.location = pv
 
     def slew(f):
@@ -2251,7 +2271,7 @@ def build_site(M):
               (270.0, -12.0, 0.2, False)]
     lt = {True: light_tower_mesh(M, True), False: light_tower_mesh(M, False)}
     for k, (x, y, rz, on) in enumerate(towers):
-        place(lt[on], f'lighttower_{k}', (x, y, gz(x, y)), rz, PL_COL[(k * 3) % 4] if k % 3 else PL_COL[1])
+        place(lt[on], f'lighttower_{k}', (x, y, gz(x, y)), rz, PL_COL[(0, 3, 2)[k % 3]])
     # generators
     gm = genset_mesh(M)
     for k, (x, y, rz) in enumerate(((-34.0, -14.0, 0.0), (52.0, -16.0, 0.0), (180.0, 96.0, 0.3))):
