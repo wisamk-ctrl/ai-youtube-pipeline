@@ -4,7 +4,7 @@ theme: paper
 series_badge: "AI EXPLAINED · EP 7"
 
 # Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
-release_at: "2026-12-15T13:00:00Z"   # proposed: Tuesday 15 December, 17:00 Gulf
+# No release_at yet: AI Explained follows AI in the Gulf and For decision makers on the Thursday calendar (docs/STATUS.md, founder 2026-12-14).
 hashtags: ["#RAG", "#AI", "#ArtificialIntelligence"]
 tags: [RAG explained, RAG vs fine tuning, what is RAG, fine tuning LLM, retrieval augmented generation, AI for business, enterprise AI]
 linkedin_post_en: |-

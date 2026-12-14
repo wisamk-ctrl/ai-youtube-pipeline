@@ -21,7 +21,7 @@ theme: paper
 series_badge: "AI IN THE GULF · EP 4"
 
 # Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
-# No release_at yet: the proposed calendar is explainers/RELEASE_PLAN_2026-12-08.md, for the founder to approve.
+release_at: "2026-12-17T13:00:00Z"   # founder 2026-12-14: evergreen every Thursday, English 17:00 Gulf (docs/STATUS.md)
 hashtags: ["#SovereignAI", "#AI", "#ArtificialIntelligence"]
 tags: [sovereign AI, what is sovereign AI, sovereign AI explained, AI sovereignty, Gulf AI, chip export rules, UAE, Saudi Arabia, Qatar]
 linkedin_post_en: |-

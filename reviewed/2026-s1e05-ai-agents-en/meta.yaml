@@ -4,7 +4,7 @@ theme: paper
 series_badge: "AI EXPLAINED · EP 5"
 
 # Publishing (drafted 2026-12-08 for the founder; tags and hashtags from the YouTube search check, explainers/TITLES_2026-12-07.md)
-release_at: "2026-12-10T13:00:00Z"   # proposed: Thursday 10 December, 17:00 Gulf (the Sunday slot stays with the weekly episode)
+# No release_at yet: AI Explained follows AI in the Gulf and For decision makers on the Thursday calendar (docs/STATUS.md, founder 2026-12-14).
 hashtags: ["#AIAgents", "#AI", "#ArtificialIntelligence"]
 tags: [AI agents, what are AI agents, AI agents explained, agentic AI, prompt injection, AI for business, UAE, Saudi Arabia]
 linkedin_post_en: |-
