@@ -1,0 +1,99 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 5.02,
+  "seconds": 5.02,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "5fd7aaef37e40311d0514ce3.mp4",
+  "line": "Microsoft Azure outage grounds over 250 IndiGo flights"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "number",
+  "payload": "250 | IndiGo flights cancelled on Monday",
+  "start": 5.02,
+  "end": 9.96,
+  "seconds": 4.94,
+  "notes": [],
+  "asset": "6f0f5392fb27c2afd7c47747.mp4",
+  "line": "India's largest airline cancelled more than 250 flights on Monday"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "server hall with one dark row of racks",
+  "start": 9.96,
+  "end": 14.2,
+  "seconds": 4.24,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "Microsoft says Azure storage failed across multiple regions on Sunday"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center corridor, blue light",
+  "start": 14.2,
+  "end": 18.22,
+  "seconds": 4.02,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "Its first look points to a software or configuration change"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "network traffic jamming at a gateway ring",
+  "start": 18.22,
+  "end": 24.98,
+  "seconds": 6.76,
+  "notes": [
+   "absorbed a 2.7s visual shot",
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "Microsoft told CNBC it was not a cyberattack India's aviation ministry is monitoring round the clock"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "IndiGo headquarters",
+  "start": 24.98,
+  "end": 30.78,
+  "seconds": 5.8,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "711bf2c663300cc464c669e6.mp4",
+  "line": "IndiGo now says its systems are back online offering refunds or free rebooking"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "three data centers linked by bridges of light",
+  "start": 30.78,
+  "end": 35.01,
+  "seconds": 4.23,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "One cloud or two: which would your company run critical systems on?"
+ }
+]

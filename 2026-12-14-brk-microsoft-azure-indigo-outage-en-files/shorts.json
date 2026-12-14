@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Microsoft Outage Grounds IndiGo",
+    "start": 0.0,
+    "end": 34.95,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Azure outage cancels 250+ IndiGo flights",
+    "question": "One cloud or two: which would your company run critical systems on?",
+    "answer": "Our pick: two, because one Azure storage failure cancelled more than 250 IndiGo flights.",
+    "hashtags": [
+      "#Microsoft",
+      "#Azure",
+      "#IndiGo"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  }
+]

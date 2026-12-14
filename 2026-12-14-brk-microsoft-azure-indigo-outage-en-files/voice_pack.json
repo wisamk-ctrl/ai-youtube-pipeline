@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-14-brk-microsoft-azure-indigo-outage-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Microsoft Azure outage grounds over 250 IndiGo flights. India's largest airline cancelled more than 250 flights on Monday. Microsoft says Azure storage failed across multiple regions on Sunday. Its first look points to a software or configuration change. Microsoft told CNBC it was not a cyberattack. India's aviation ministry is monitoring round the clock. IndiGo now says its systems are back online, offering refunds or free rebooking. One cloud or two: which would your company run critical systems on?"
+    }
+  ]
+}
