@@ -1854,3 +1854,6 @@ Merged together for one review, two faults appeared that no single branch had.
   - **Audio peak:** the mix was normalised to −1.5 dBTP, but the AAC encode overshot to +0.2 dBFS in one spot. A
     limiter at −2.05 dBFS now follows loudnorm (`audio.PEAK_CEILING_DB`, test
     `test_normalised_audio_keeps_headroom_for_the_encoder`).
+- **Fourth draft (same day).** A stock clip the last render "kept" for a search was taken before the library clip
+  that the search named by key. That brought the Golden Gate (and falling coins) back. Now a library clip named by key
+  always wins over a kept or cached stock pick. Only a pin the founder set by hand beats it (`library_wins`).

@@ -1189,6 +1189,14 @@ def _key_words(t: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", t.lower()))
 
 
+def library_wins(payload: str, why: str, served: set[str], named: set[str]) -> bool:
+    """Does our library clip beat the stock clip `next_pin` offered (`why`)? Yes for a search that names a library clip
+    by its key, or that already showed one (the second part of a long shot), unless the founder pinned the stock clip
+    by hand. A clip the last render merely kept for that search never wins: it brought the Golden Gate back under a
+    Saudi line twice (W51 drafts, 2026-12-14)."""
+    return why != "pinned" and (payload in served or payload in named)
+
+
 def named_clips(payloads: list[str], lib: list[tuple[str, str]]) -> set[tuple[str, str]]:
     """The library clips that some stock shot asks for by their exact key."""
     asked = {_key_words(p) for p in payloads}
@@ -1377,6 +1385,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     # Clips a stock shot names by key are kept for that shot: an earlier failed search's fallback took «blue-hour Gulf
     # office» before the shot that asked for it, which then fell back itself (W51 re-render, 2026-12-14).
     reserved = named_clips([s.payload for s in shots if s.mode != "face" and s.kind == "stock"], lib_left)
+    lib_named = {s.payload for s in shots if s.mode != "face" and s.kind == "stock" and named_clips([s.payload], lib_left)}
     by_key_only = {u for u, e in lib_info.items() if e.get("by_key_only")}
     library_used: list[dict] = []        # which library clip went on which shot (library_used.json)
     lib_served: dict[str, tuple[Path, float]] = {}   # search → (library clip, seconds shown so far)
@@ -1534,7 +1543,7 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     stale = stale or (s.kind == "stock" and meta.get("rules") != STOCK_RULES)
                     # the second part of a long library shot continues the library clip; a stock clip cached for it
                     # by an older render (the Golden Gate under a Saudi line, W51 draft 2026-12-14) is not reused
-                    stale = stale or (s.kind == "stock" and rep > 1 and s.payload in lib_served)
+                    stale = stale or (s.kind == "stock" and (s.payload in lib_named or (rep > 1 and s.payload in lib_served)))
                     if (meta.get("id") or meta.get("credit")) and not stale and (not meta.get("id") or str(meta["id"]) not in used):
                         if meta.get("id"):
                             used.add(str(meta["id"]))
@@ -1665,8 +1674,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                         clips[n] = stock_clip(got, secs, dest, w, h, fps)
                         continue
                     pin, why = next_pin(s.payload, pins, last, used)
-                    # the second part of a library shot continues that clip, whatever the last render kept for it
-                    if s.kind == "stock" and s.payload in lib_served and why != "pinned":
+                    # a search that names a library clip by its key, or the second part of a library shot, takes the
+                    # library clip, whatever stock clip the last render kept for it (the Golden Gate came back under a
+                    # Saudi line twice that way, W51 drafts 2026-12-14); a pin set by hand still wins
+                    if s.kind == "stock" and library_wins(s.payload, why, set(lib_served), lib_named):
                         pin = None
                     # a pinned or kept clip stays; otherwise our own library clip of the same subject comes first
                     mine = library_first(n, s, secs, dest) if s.kind == "stock" and not pin else None
