@@ -18,7 +18,7 @@
   "fps": 30,
   "loop": true,
   "samples": 16,
-  "sec_per_frame_1080": 41,
+  "sec_per_frame_1080": 42,
   "sec_per_frame_1440": 75,
   "version": 3,
   "colours": [
