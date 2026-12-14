@@ -23,7 +23,9 @@
   - Bounces are 2 (diffuse 1, glossy 1).
   - The distant corniche lamps are emissive only.
   - Adaptive threshold is 0.05.
-- Runner timing varies about 2x between machines (the same frame measured 92-183 s before these cuts). See meta.json.
+- **The decisive fix was `use_auto_tile = False`**: a 2560x1440 frame then renders as one tile. On the runner this took the 1440p frame from about 150 s to 75 s, and 1080p from 102 s to 41 s, at 16 spp with OIDN ACCURATE.
+- Before that fix, runner timing for the same frame ranged 92-186 s, so expect some variance between machines.
+- Final: 16 spp, adaptive 0.05, about 41 s/frame at 1080p and 75 s/frame at 1440p on the runner.
 
 ## What I would still improve
 - **Tower windows** are still one random grid pattern per tower. Real towers show floor-wide lighting zones, blinds, ceiling grids and core walls. An interior-mapping shader or per-floor emission gradients would help.

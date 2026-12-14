@@ -393,6 +393,11 @@ def mat_hull_wood():
     teak = lin(92, 54, 30)
     teak2 = lin(122, 78, 44)
     wood = t.mix(t.math('ADD', t.math('MULTIPLY', pv, 0.7), t.math('MULTIPLY', grain, 0.5)), teak, teak2)
+    # plank-to-plank tone: some boards replaced or re-oiled more recently than others
+    wood = t.mix(t.math('MULTIPLY', t.math('GREATER_THAN', pv, 0.78), 0.55), wood, lin(140, 96, 58))
+    wood = t.mix(t.math('MULTIPLY', t.math('LESS_THAN', pv, 0.16), 0.6), wood, lin(62, 38, 22))
+    # darker varnished sheer strakes under the gunwale
+    wood = t.mix(t.math('MULTIPLY', ss_node(t, 0.86, 0.9, ht), 0.7), wood, lin(48, 28, 16))
     # weathering: salt-greyed patches and darker oil streaks running down
     big = t.noise(p, 0.9, 3.0, 0.6)
     streak = t.noise(t.n('ShaderNodeMapping', Scale=(9.0, 9.0, 0.35)).outputs[0], 2.0, 2.0, 0.6)
@@ -584,6 +589,108 @@ def mat_facade(name, seed, lit=0.4, warm=0.75, fh=3.9, bay=1.6, htop=1e5, diag=F
     rough = t.mixf(wm, 0.38, 0.06)
     metal = t.mixf(wm, 0.55, 0.0)
     b = t.bsdf(base, rough, metal, 0.6, **{'Emission Color': wcol, 'Emission Strength': es})
+    return t.done(b)
+
+
+# curtain-wall glass: tint of what passes through (applied to the interior light) and of what it reflects
+GLASS = {'bluegreen': (0.42, 0.80, 0.88, 1), 'bronze': (1.0, 0.72, 0.46, 1), 'smoke': (0.50, 0.52, 0.60, 1),
+         'silver': (0.80, 0.88, 1.0, 1), 'clear': (1.0, 0.97, 0.94, 1), 'azure': (0.55, 0.74, 1.0, 1)}
+# mullion / spandrel / fin finish: (albedo, metallic)
+FRAME = {'alu': (lin(118, 122, 128), 0.85), 'bronze': (lin(78, 56, 38), 0.85), 'dark': (lin(24, 26, 30), 0.5),
+         'stone': (lin(156, 146, 128), 0.0), 'white': (lin(176, 174, 168), 0.0), 'grey': (lin(92, 94, 98), 0.3)}
+OFFICE = (0.86, 0.92, 1.0, 1.0)       # ~5500 K LED office
+NEUTRAL = (1.0, 0.86, 0.70, 1.0)      # ~3500 K
+SODIUMISH = (1.0, 0.58, 0.28, 1.0)    # ~2100 K amber residential
+
+
+def mat_tower(name, seed, grid='punched', glass='clear', frame='alu', fh=3.9, bay=1.6, lit=0.4, zone=1,
+              darkfl=0.08, c1=WARMW, c2=COOLW, p2=0.3, estr=1.0, spill=0.06, wash=None, htop=1e5, diag=9.5):
+    """Tower facade from UVs (u = metres round the plan, v = metres up).
+    grid: 'punched' (residential windows in a wall), 'bands' (ribbon windows between spandrel bands), 'fins'
+    (glass between deep vertical fins), 'glass' (full-height glazing, the lit ceiling of each floor reads as a
+    bright slab line), 'diagrid' (full glazing behind a diagonal structural grid).
+    zone > 1: lighting is switched per zone of that many bays (offices: whole stretches of a floor on or off);
+    zone == 1: per window (residential). darkfl: share of floors fully dark. c1/c2/p2: two colour temperatures
+    and the share of the second. wash: (colour, strength, kind, size) architectural light on a minority of
+    towers: 'crown' (wash fading down from the top), 'base' (uplight fading up), 'vlines' (vertical LED lines
+    every `size` metres)."""
+    t = NT(name)
+    uv = t.coord('UV')
+    u, v, _ = t.sep(uv)
+    s = float(seed)
+    uu = t.math('DIVIDE', u, bay); vv = t.math('DIVIDE', v, fh)
+    cx = t.math('FLOOR', uu); cy = t.math('FLOOR', vv)
+    fx = t.math('FRACT', uu); fy = t.math('FRACT', vv)
+    r1, cw = t.white(t.comb(cx, cy, s))
+    zx = t.math('FLOOR', t.math('DIVIDE', cx, float(zone)))
+    rz, cz = t.white(t.comb(zx, cy, s + 0.37))
+    rfl, _ = t.white(t.comb(cy, s + 0.71, 3.0))
+    sw = t.n('ShaderNodeSeparateColor'); t.l(cw, sw.inputs[0])
+    sz = t.n('ShaderNodeSeparateColor'); t.l(cz, sz.inputs[0])
+    # occupancy clusters over groups of floors (tenants, hotel wings): a slow noise modulates the threshold
+    nz = t.noise(t.comb(t.math('MULTIPLY', u, 0.010), t.math('MULTIPLY', v, 0.028), s * 0.173), 1.0, 2.0, 0.5)
+    thr = t.math('MULTIPLY', t.math('MULTIPLY_ADD', nz, 2.6, -0.8, clamp=True), 2.0 * lit)
+    key = rz if zone > 1 else r1
+    litm = t.math('LESS_THAN', key, thr)
+    litm = t.math('MULTIPLY', litm, t.math('GREATER_THAN', rfl, darkfl))
+    if zone > 1:
+        litm = t.math('MULTIPLY', litm, t.math('GREATER_THAN', r1, 0.08))
+    litm = t.math('MAXIMUM', litm, t.math('LESS_THAN', v, 6.0))          # lobby
+    litm = t.math('MULTIPLY', litm, t.math('LESS_THAN', v, htop - 8.0))  # plant floors at the top
+    lt = lambda a, b: t.math('LESS_THAN', a, b)
+    gt = lambda a, b: t.math('GREATER_THAN', a, b)
+    mul = lambda a, b: t.math('MULTIPLY', a, b)
+    if grid == 'punched':
+        wm = mul(lt(fx, 0.70), mul(gt(fy, 0.30), lt(fy, 0.90)))
+    elif grid == 'bands':
+        wm = mul(lt(fx, 0.95), mul(gt(fy, 0.42), lt(fy, 0.94)))
+    elif grid == 'fins':
+        wm = mul(gt(fx, 0.20), mul(gt(fy, 0.10), lt(fy, 0.97)))
+    else:  # glass, diagrid
+        wm = mul(lt(fx, 0.965), mul(gt(fy, 0.11), lt(fy, 0.975)))
+    wm = mul(wm, gt(v, 0.3))
+    if grid == 'diagrid':
+        d1 = t.math('FRACT', t.math('DIVIDE', t.math('MULTIPLY_ADD', v, 0.85, u), diag))
+        d2 = t.math('FRACT', t.math('DIVIDE', t.math('MULTIPLY_ADD', v, -0.85, u), diag))
+        lines = t.math('MAXIMUM', lt(d1, 0.11), lt(d2, 0.11))
+        wm = mul(wm, t.math('SUBTRACT', 1.0, lines))
+    # brightness per zone (offices) or per window (homes), blinds half drawn, bright ceiling line on glazing
+    if zone > 1:
+        bz = t.math('MULTIPLY_ADD', sz.outputs['Blue'], 0.7, 0.6)
+    else:
+        bz = t.math('MULTIPLY_ADD', t.math('POWER', sw.outputs['Blue'], 1.5), 0.9, 0.3)
+    if grid in ('punched', 'bands'):
+        blind = t.math('MULTIPLY_ADD', sw.outputs['Green'], 0.9, 0.42)
+        bz = mul(bz, t.math('SUBTRACT', 1.0, mul(gt(fy, blind), 0.62)))
+    else:
+        bz = mul(bz, t.math('MULTIPLY_ADD', ss_node(t, 0.55, 0.93, fy), 1.0, 0.42))
+    selc = sz.outputs['Red'] if zone > 1 else sw.outputs['Red']
+    wc = t.mix(lt(selc, p2), c1, c2)
+    wc = t.mix(mul(lt(sz.outputs['Green'], 0.07), 0.8), wc, SODIUMISH)
+    tint = GLASS[glass]
+    lint = t.math('ADD', mul(litm, mul(bz, estr)), spill * estr)
+    win = t.mix(1.0, wc, tint, blend='MULTIPLY')
+    win = t.vmath('MULTIPLY', win, t.comb(lint, lint, lint))
+    emis = t.vmath('MULTIPLY', win, t.comb(wm, wm, wm))
+    if wash:
+        wcol, wstr, kind, size = wash
+        if kind == 'crown':
+            m = ss_node(t, htop - size, htop - 1.0, v)
+        elif kind == 'base':
+            m = t.math('POWER', ss_node(t, size, 0.0, v), 1.6)
+        else:  # vlines
+            m = mul(lt(t.math('FRACT', t.math('DIVIDE', u, size)), 0.9 / size), gt(v, 4.0))
+            m = mul(m, t.math('MULTIPLY_ADD', ss_node(t, 0.0, htop, v), 0.6, 0.4))
+        m = mul(m, t.math('SUBTRACT', 1.0, mul(wm, 0.55)))
+        we = t.vmath('MULTIPLY', t.comb(mul(m, wcol[0] * wstr), mul(m, wcol[1] * wstr), mul(m, wcol[2] * wstr)), (1, 1, 1))
+        emis = t.vmath('ADD', emis, we)
+    fcol, fmet = FRAME[frame]
+    gdark = tuple(0.018 * x for x in tint[:3]) + (1,)
+    base = t.mix(wm, fcol, gdark)
+    rough = t.mixf(wm, 0.34, 0.035)
+    metal = t.mixf(wm, fmet, 0.0)
+    stint = t.mix(wm, (1, 1, 1, 1), tint)
+    b = t.bsdf(base, rough, metal, 0.6, **{'Specular Tint': stint, 'Emission Color': emis, 'Emission Strength': 1.0})
     return t.done(b)
 
 
@@ -1126,37 +1233,41 @@ def build_shore(M, rng):
 # ----------------------------------------------------------------------------------------------------------------
 class UVB:
     def __init__(self):
-        self.v = []; self.f = []; self.uv = []; self.n = 0
+        self.v = []; self.f = []; self.uv = []; self.mi = []; self.n = 0
 
-    def prism(self, rings, uoff=0.0, cap=True):
-        """rings: list of (pts (N,2) world xy, z). Seam vertices duplicated so u runs 0..perimeter."""
+    def prism(self, rings, uoff=0.0, cap=True, mi=0, vbase=None):
+        """rings: list of (pts (N,2) world xy, z), z a scalar or one height per point (slanted tops).
+        Seam vertices duplicated so u runs 0..perimeter; v = metres above vbase (default: the first ring)."""
         N = len(rings[0][0])
         base = self.n
+        z00 = float(np.min(rings[0][1])) if vbase is None else vbase
         for pts, z in rings:
             pts = np.asarray(pts, float)
-            P = np.vstack([pts, pts[:1]])
+            zz = np.broadcast_to(np.asarray(z, float), (N,))
+            P = np.vstack([pts, pts[:1]]); Z = np.concatenate([zz, zz[:1]])
             seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
             u = np.concatenate([[0], np.cumsum(seg)]) + uoff
-            for (x, y), uu in zip(P, u):
-                self.v.append((x, y, z)); self.uv.append((uu, z - rings[0][1]))
+            for (x, y), zi, uu in zip(P, Z, u):
+                self.v.append((x, y, zi)); self.uv.append((uu, zi - z00))
         self.n += len(rings) * (N + 1)
         for k in range(len(rings) - 1):
             for i in range(N):
                 a = base + k * (N + 1) + i
                 b = base + (k + 1) * (N + 1) + i
-                self.f.append((a, a + 1, b + 1, b))
+                self.f.append((a, a + 1, b + 1, b)); self.mi.append(mi)
         if cap:
             pts, z = rings[-1]
+            zz = np.broadcast_to(np.asarray(z, float), (N,))
             c0 = self.n
-            for x, y in pts:
-                self.v.append((x, y, z)); self.uv.append((0.0, -100.0))
+            for (x, y), zi in zip(pts, zz):
+                self.v.append((x, y, zi)); self.uv.append((0.0, -100.0))
             self.n += N
-            self.f.append(tuple(range(c0, c0 + N)))
+            self.f.append(tuple(range(c0, c0 + N))); self.mi.append(mi)
 
     def build(self, name, mats):
         if not self.v:
             return None
-        return mesh_object(name, self.v, self.f, mats, uvs=self.uv)
+        return mesh_object(name, self.v, self.f, mats, mat_idx=self.mi, uvs=self.uv)
 
 
 def chamfer_rect(w, d, c):
@@ -1201,53 +1312,83 @@ def band(mb, pts, z0, z1, mi, grow=0.25):
     mb.add(verts, faces, mi)
 
 
+def _skip_v3_tower_draws(rng):
+    """The v3 skyline drew 127 numbers from the shared scene rng before the filler blocks. Replay exactly those
+    draws so the filler blocks and everything built after the towers (dhow headings, lengths) stay identical."""
+    for _ in range(6):
+        rng.uniform(0, 500)
+    for kind in ('step', 'box', 'box', 'box', 'box', 'box', 'cyl', 'box', 'cyl', 'box', 'box', 'box', 'box', 'box'):
+        rng.uniform(-10, 10)
+        if kind == 'cyl':
+            rng.uniform(13, 17); rng.uniform(13, 17)
+        elif kind == 'box':
+            rng.uniform(24, 36); rng.uniform(20, 30); rng.uniform(0.5, 4)
+        rng.uniform(0.25, 0.5); rng.uniform(0.55, 0.9); rng.uniform(3.6, 4.1); rng.uniform(1.4, 2.0)
+        rng.uniform(0, 500)
+
+
 def build_towers(M, rng):
+    """West-Bay-style cluster of invented towers. Each tower gets its own curtain wall (glass tint, frame finish,
+    window grid), its own occupancy and colour temperature, and its own silhouette; a minority carry restrained
+    architectural light in the show palette (crown bands, a crown wash, an uplight, vertical edge lines)."""
+    tr = np.random.default_rng(31)          # skyline-only randomness: the shared rng is replayed below
     led = MB()
     LED = {'azure': 0, 'cyan': 1, 'magenta': 2, 'amber': 3, 'warm': 4}
     led_mats = [M['led_azure'], M['led_cyan'], M['led_magenta'], M['led_amber'], M['led_warm']]
+    metal = MB()
     k_t = [0]
 
-    def tower(rings, mat_kw, name):
+    def tower(rings, kw, name, extra_rings=()):
         k_t[0] += 1
-        b = UVB(); b.prism(rings, uoff=float(rng.uniform(0, 500)))
-        h = rings[-1][1] - rings[0][1]
-        m = mat_facade(f'facade_{name}', 100 + k_t[0], htop=h, **mat_kw)
+        b = UVB()
+        b.prism(rings, uoff=float(tr.uniform(0, 500)))
+        for er in extra_rings:
+            b.prism(er, uoff=float(tr.uniform(0, 500)), vbase=rings[0][1])
+        zt = max(float(np.max(r[-1][1])) for r in [rings, *extra_rings])
+        m = mat_tower(f'facade_{name}', 100 + 7 * k_t[0], htop=zt - rings[0][1], **kw)
         return b.build(f'tower_{name}', [m])
 
     def place(th_deg, d):
         return shore_pt(math.radians(th_deg), d)
 
+    def spire(x, y, za, length, r=0.9):
+        metal.tube((x, y, za), (x, y, za + length), r, 0.1, n=8)
+
     z0 = 1.8
-    # 1. twisting tower, azure crown bands
+    # 1. twisting tower: blue-green full-height glazing, office floors lit in cool white, azure crown bands
     cx, cy = place(108, 130); h = 232.0
     rings = []
     for z in np.arange(0, h + 0.01, 7.8):
         f = z / h
         rings.append((xf(chamfer_rect(34, 34, 6), math.radians(15 + 90 * f), 1 - 0.16 * f, cx, cy), z0 + z))
-    tower(rings, dict(lit=0.42, warm=0.55, fh=3.9, bay=1.5), 'twist')
+    tower(rings, dict(grid='glass', glass='bluegreen', frame='alu', fh=4.1, bay=1.5, zone=10, lit=0.44,
+                      darkfl=0.12, c1=OFFICE, c2=NEUTRAL, p2=0.22, estr=1.25, spill=0.09), 'twist')
     for dz in (-3.0, -9.5, -16.0):
         f = (h + dz) / h
         band(led, xf(chamfer_rect(34, 34, 6), math.radians(15 + 90 * f), 1 - 0.16 * f, cx, cy), z0 + h + dz - 0.7, z0 + h + dz, LED['azure'])
-    # 2. rounded 'bullet' tower with diagrid screen, magenta ring at the dome and a spire
+    # 2. rounded 'bullet' tower: silver glass behind a pale diagrid, mixed neutral/cool, magenta ring, spire
     cx, cy = place(100.5, 95); hb_ = 158.0; H = 214.0
     rings = [(xf(ellipse(22, 22), 0, 1, cx, cy), z0 + z) for z in np.arange(0, hb_ + 0.1, 7.9)]
     for a in np.linspace(0.08, 1.0, 9):
         z = hb_ + (H - hb_) * math.sin(a * math.pi / 2)
         rings.append((xf(ellipse(22, 22), 0, max(0.06, math.cos(a * math.pi / 2)), cx, cy), z0 + z))
-    tower(rings, dict(lit=0.35, warm=0.7, fh=4.0, bay=1.6, diag=True), 'bullet')
+    tower(rings, dict(grid='diagrid', glass='silver', frame='white', fh=4.0, bay=1.6, zone=5, lit=0.30,
+                      c1=NEUTRAL, c2=OFFICE, p2=0.45, estr=1.1, spill=0.07, diag=11.0), 'bullet')
     band(led, xf(ellipse(22, 22), 0, 1, cx, cy), z0 + hb_ - 1.0, z0 + hb_ + 0.2, LED['magenta'])
-    sp = MB(); sp.tube((cx, cy, z0 + H - 2), (cx, cy, z0 + H + 34), 0.9, 0.12, n=8)
-    sp.build('spire', [M['lampmetal']])
-    # 3. tapering triangular blade, cyan crown
+    spire(cx, cy, z0 + H - 2, 36.0)
+    # 3. tapering triangular blade: bronze glass in ribbon bands, warm offices, cyan crown bands + crown wash
     cx, cy = place(114.5, 215); h = 262.0
     rings = [(xf(rounded_tri(48, 5), math.radians(-20), 1 - 0.42 * (z / h), cx, cy), z0 + z) for z in np.arange(0, h + 0.1, 7.8)]
-    tower(rings, dict(lit=0.38, warm=0.6, fh=3.9, bay=1.6), 'blade')
+    tower(rings, dict(grid='bands', glass='bronze', frame='bronze', fh=3.9, bay=1.6, zone=6, lit=0.36,
+                      c1=WARMW, c2=NEUTRAL, p2=0.4, estr=1.35, spill=0.05,
+                      wash=(CYAN, 0.38, 'crown', 30.0)), 'blade')
     band(led, rings[-2][0], rings[-2][1] - 0.2, rings[-2][1] + 1.0, LED['cyan'])
     band(led, rings[-4][0], rings[-4][1] - 0.2, rings[-4][1] + 0.9, LED['cyan'])
-    # 4. square tower with an open lit lattice crown (amber)
+    # 4. square tower: smoked glass between dark vertical fins, sparse cool offices, open amber lattice crown
     cx, cy = place(96.5, 185); h = 186.0
     rings = [(xf(chamfer_rect(30, 30, 3), math.radians(8), 1, cx, cy), z0 + z) for z in np.arange(0, h + 0.1, 7.8)]
-    tower(rings, dict(lit=0.45, warm=0.85, fh=3.8, bay=1.7), 'crown')
+    tower(rings, dict(grid='fins', glass='smoke', frame='dark', fh=3.8, bay=3.0, zone=3, lit=0.32,
+                      darkfl=0.15, c1=OFFICE, c2=COOLW, p2=0.3, estr=1.5, spill=0.05), 'crown')
     sq = xf(chamfer_rect(30, 30, 3), math.radians(8), 1, cx, cy)[::2]
     lat = MB()
     for lvl in range(4):
@@ -1261,39 +1402,115 @@ def build_towers(M, rng):
             for a, b in zip(q, q2):
                 lat.beam((a[0], a[1], zz), (b[0], b[1], zz + 6.5), 0.6, mi=0)
     lat.build('crown_lattice', [M['led_amber']])
-    # 5/6. twin chamfered towers with warm crown bands
-    for nm, th_, d_, h_ in (('twinA', 119.0, 105, 166.0), ('twinB', 121.5, 150, 156.0)):
+    # 5/6. twin residential towers: stone and white frames with punched windows, warm and amber homes
+    for nm, th_, d_, h_, kw in (
+            ('twinA', 119.0, 105, 166.0, dict(grid='punched', glass='clear', frame='stone', fh=3.4, bay=1.9,
+                                               lit=0.42, darkfl=0.04, c1=WARMW, c2=SODIUMISH, p2=0.3, estr=1.0)),
+            ('twinB', 121.5, 150, 156.0, dict(grid='punched', glass='bronze', frame='white', fh=3.4, bay=2.1,
+                                               lit=0.34, darkfl=0.06, c1=WARMW, c2=COOLW, p2=0.25, estr=1.1))):
         cx, cy = place(th_, d_)
         pts = xf(chamfer_rect(26, 26, 7), math.radians(30), 1, cx, cy)
         rings = [(pts, z0), (pts, z0 + h_ - 18), (xf(chamfer_rect(26, 26, 7), math.radians(30), 0.75, cx, cy), z0 + h_)]
-        tower(rings, dict(lit=0.4, warm=0.8, fh=3.7, bay=1.6), nm)
+        tower(rings, kw, nm)
         band(led, pts, z0 + h_ - 19.2, z0 + h_ - 18.0, LED['warm'])
-    # 7..: supporting towers of varied plan and height
-    extra = [(104, 270, 176, 'step'), (92, 120, 138, 'box'), (125.5, 95, 118, 'box'), (111, 340, 150, 'box'),
-             (88.5, 230, 126, 'box'), (130, 205, 104, 'box'), (99, 370, 198, 'cyl'), (116.5, 420, 132, 'box'),
-             (94, 300, 112, 'cyl'), (123.5, 300, 142, 'box'), (106.5, 470, 120, 'box'), (85, 150, 92, 'box'),
-             (133, 120, 84, 'box'), (102.5, 200, 98, 'box')]
-    for i, (th_, d_, h_, kind) in enumerate(extra):
+
+    # 7..: supporting towers, each with its own form and skin
+    def plan_box():
+        return chamfer_rect(tr.uniform(24, 36), tr.uniform(20, 30), tr.uniform(0.5, 4))
+
+    extra = [
+        (104, 270, 176, 'step', dict(grid='bands', glass='silver', frame='alu', zone=8, lit=0.45, c1=OFFICE, c2=NEUTRAL, p2=0.3, estr=1.2)),
+        (92, 120, 138, 'taper', dict(grid='punched', glass='bronze', frame='stone', fh=3.3, bay=2.0, lit=0.46, c1=SODIUMISH, c2=WARMW, p2=0.5, estr=1.05)),
+        (125.5, 95, 124, 'slant', dict(grid='glass', glass='bluegreen', frame='alu', zone=12, lit=0.5, darkfl=0.1, c1=OFFICE, c2=COOLW, p2=0.3, estr=1.2, spill=0.1)),
+        (111, 340, 150, 'box', dict(grid='fins', glass='clear', frame='grey', bay=3.2, zone=2, lit=0.36, c1=WARMW, c2=NEUTRAL, p2=0.5, estr=1.2,
+                                    wash=(AMBER, 0.9, 'base', 46.0))),
+        (88.5, 230, 126, 'box', dict(grid='punched', glass='clear', frame='white', fh=3.3, bay=1.8, lit=0.5, c1=WARMW, c2=SODIUMISH, p2=0.35, estr=1.0)),
+        (130, 205, 104, 'box', dict(grid='bands', glass='smoke', frame='dark', zone=6, lit=0.16, darkfl=0.25, c1=OFFICE, c2=COOLW, p2=0.5, estr=1.3)),
+        (99, 370, 198, 'dome', dict(grid='glass', glass='azure', frame='alu', zone=9, lit=0.38, c1=OFFICE, c2=NEUTRAL, p2=0.35, estr=1.2, spill=0.08)),
+        (116.5, 420, 132, 'offset', dict(grid='bands', glass='bronze', frame='bronze', zone=5, lit=0.4, c1=NEUTRAL, c2=WARMW, p2=0.5, estr=1.15)),
+        (94, 300, 112, 'cyl', dict(grid='punched', glass='clear', frame='stone', fh=3.3, bay=2.0, lit=0.44, c1=WARMW2, c2=WARMW, p2=0.5, estr=1.0)),
+        (123.5, 300, 160, 'taperspire', dict(grid='glass', glass='smoke', frame='dark', zone=8, lit=0.34, darkfl=0.15, c1=OFFICE, c2=COOLW, p2=0.4, estr=1.4, spill=0.06)),
+        (106.5, 470, 120, 'box', dict(grid='glass', glass='bluegreen', frame='alu', zone=10, lit=0.3, c1=OFFICE, c2=NEUTRAL, p2=0.3, estr=1.2)),
+        (85, 150, 92, 'box', dict(grid='bands', glass='clear', frame='white', zone=4, lit=0.4, c1=NEUTRAL, c2=WARMW, p2=0.5, estr=1.0)),
+        (133, 120, 84, 'box', dict(grid='punched', glass='clear', frame='grey', fh=3.3, bay=1.9, lit=0.4, c1=SODIUMISH, c2=WARMW, p2=0.5, estr=1.0)),
+        (102.5, 200, 98, 'slant', dict(grid='glass', glass='silver', frame='alu', zone=7, lit=0.42, c1=OFFICE, c2=NEUTRAL, p2=0.3, estr=1.15)),
+    ]
+    for i, (th_, d_, h_, kind, kw) in enumerate(extra):
         cx, cy = place(th_, d_)
-        ang = math.radians(th_ + rng.uniform(-10, 10))
+        ang = math.radians(th_ + tr.uniform(-10, 10))
+        kw = dict(kw)
+        kw.setdefault('fh', float(tr.uniform(3.7, 4.1)))
+        kw.setdefault('bay', float(tr.uniform(1.4, 1.9)))
+        extra_rings = ()
         if kind == 'cyl':
-            pl = ellipse(rng.uniform(13, 17), rng.uniform(13, 17), 24)
+            pl = ellipse(tr.uniform(13, 17), tr.uniform(13, 17), 24)
             rings = [(xf(pl, ang, 1, cx, cy), z0), (xf(pl, ang, 1, cx, cy), z0 + h_)]
+        elif kind == 'dome':
+            # cylinder with a rounded top and a warm band where the shaft meets the dome
+            pl = ellipse(16.5, 16.5, 28)
+            hs = h_ * 0.86
+            rings = [(xf(pl, ang, 1, cx, cy), z0), (xf(pl, ang, 1, cx, cy), z0 + hs)]
+            for a in np.linspace(0.12, 1.0, 7):
+                rings.append((xf(pl, ang, max(0.05, math.cos(a * math.pi / 2)), cx, cy), z0 + hs + (h_ - hs) * math.sin(a * math.pi / 2)))
+            band(led, xf(pl, ang, 1, cx, cy), z0 + hs - 1.6, z0 + hs - 0.5, LED['warm'])
         elif kind == 'step':
             pl = chamfer_rect(38, 30, 2)
             rings = [(xf(pl, ang, 1, cx, cy), z0), (xf(pl, ang, 1, cx, cy), z0 + h_ * 0.55),
                      (xf(pl, ang, 0.8, cx, cy), z0 + h_ * 0.55), (xf(pl, ang, 0.8, cx, cy), z0 + h_ * 0.82),
                      (xf(pl, ang, 0.6, cx, cy), z0 + h_ * 0.82), (xf(pl, ang, 0.6, cx, cy), z0 + h_)]
+        elif kind in ('taper', 'taperspire'):
+            pl = chamfer_rect(30, 30, 5.5) if kind == 'taperspire' else plan_box()
+            top = 0.62 if kind == 'taperspire' else 0.78
+            rings = [(xf(pl, ang, 1 - (1 - top) * f, cx, cy), z0 + h_ * f) for f in np.linspace(0, 1, 9)]
+            if kind == 'taperspire':
+                spire(cx, cy, z0 + h_ - 1, 30.0, 0.8)
+                # vertical azure edge lines on the four chamfer corners, following the taper
+                for j in (1, 3, 5, 7):
+                    for f0, f1 in zip(np.linspace(0, 1, 9)[:-1], np.linspace(0, 1, 9)[1:]):
+                        a0 = xf(pl, ang, 1 - (1 - top) * f0, cx, cy); a1 = xf(pl, ang, 1 - (1 - top) * f1, cx, cy)
+                        c0 = a0.mean(0); c1_ = a1.mean(0)
+                        q0 = a0[j] + (a0[j] - c0) / np.linalg.norm(a0[j] - c0) * 0.35
+                        q1 = a1[j] + (a1[j] - c1_) / np.linalg.norm(a1[j] - c1_) * 0.35
+                        led.beam((q0[0], q0[1], z0 + h_ * f0 + 3.0 * (f0 == 0)), (q1[0], q1[1], z0 + h_ * f1), 0.7, mi=LED['azure'])
+        elif kind == 'slant':
+            pl = plan_box()
+            P = xf(pl, ang, 1, cx, cy)
+            dvec = np.array([math.cos(ang + 0.4), math.sin(ang + 0.4)])
+            proj = (P - P.mean(0)) @ dvec
+            ztop = z0 + h_ - 0.45 * (proj - proj.min())
+            rings = [(P, z0), (P, ztop)]
+        elif kind == 'offset':
+            pl = plan_box()
+            P1 = xf(pl, ang, 1, cx, cy)
+            P2 = xf(pl, ang, 0.66, cx, cy) + 0.17 * (P1[0] - P1.mean(0))
+            rings = [(P1, z0), (P1, z0 + h_ * 0.62)]
+            extra_rings = ([(P2, z0 + h_ * 0.62), (P2, z0 + h_)],)
         else:
-            pl = chamfer_rect(rng.uniform(24, 36), rng.uniform(20, 30), rng.uniform(0.5, 4))
+            pl = plan_box()
             rings = [(xf(pl, ang, 1, cx, cy), z0), (xf(pl, ang, 1, cx, cy), z0 + h_)]
-        tower(rings, dict(lit=float(rng.uniform(0.25, 0.5)), warm=float(rng.uniform(0.55, 0.9)),
-                          fh=float(rng.uniform(3.6, 4.1)), bay=float(rng.uniform(1.4, 2.0))), f'x{i}')
-        if i in (3, 6):
-            band(led, rings[-1][0], rings[-1][1] - 1.5, rings[-1][1] - 0.4, LED['warm'])
+        tower(rings, kw, f'x{i}', extra_rings)
     led.build('led_bands', led_mats)
+    metal.build('spires', [M['lampmetal']])
 
-    # mid-rise filler behind the cluster and low-rise along the whole corniche
+    # mid-rise filler behind the cluster and low-rise along the whole corniche: same blocks as v3 (the shared
+    # rng is replayed), now in several facade types instead of one
+    _skip_v3_tower_draws(rng)
+    mid_m = [M['midrise'],
+             mat_tower('mid_office', 501, grid='bands', glass='silver', frame='alu', fh=3.8, bay=1.6, zone=6, lit=0.38,
+                       c1=OFFICE, c2=NEUTRAL, p2=0.3, estr=1.1),
+             mat_tower('mid_glass', 502, grid='glass', glass='bluegreen', frame='alu', fh=3.9, bay=1.5, zone=8, lit=0.3,
+                       c1=OFFICE, c2=COOLW, p2=0.3, estr=1.1),
+             mat_tower('mid_amber', 503, grid='punched', glass='bronze', frame='stone', fh=3.3, bay=2.0, lit=0.42,
+                       c1=SODIUMISH, c2=WARMW, p2=0.5, estr=1.0),
+             mat_tower('mid_dark', 504, grid='fins', glass='smoke', frame='dark', fh=3.8, bay=3.0, zone=3, lit=0.18,
+                       c1=OFFICE, c2=WARMW, p2=0.5, estr=1.2)]
+    low_m = [M['lowrise'],
+             mat_tower('low_white', 511, grid='punched', glass='clear', frame='white', fh=3.3, bay=2.2, lit=0.4,
+                       c1=WARMW, c2=SODIUMISH, p2=0.4, estr=0.95),
+             mat_tower('low_shop', 512, grid='bands', glass='clear', frame='grey', fh=3.6, bay=2.0, zone=3, lit=0.35,
+                       c1=NEUTRAL, c2=COOLW, p2=0.4, estr=0.95)]
+    pm = [0.3, 0.25, 0.17, 0.18, 0.1]
+    pl_ = [0.5, 0.3, 0.2]
     mid = UVB(); low = UVB()
     for i in range(70):
         th = math.radians(rng.uniform(78, 140))
@@ -1302,7 +1519,8 @@ def build_towers(M, rng):
         h = rng.uniform(25, 95) * (1.0 if d > 500 else 0.8)
         pl = chamfer_rect(rng.uniform(16, 40), rng.uniform(14, 30), rng.uniform(0.2, 2))
         ang = th + rng.uniform(-0.3, 0.3)
-        mid.prism([(xf(pl, ang, 1, cx, cy), 1.8), (xf(pl, ang, 1, cx, cy), 1.8 + h)], uoff=float(i * 137.0))
+        mid.prism([(xf(pl, ang, 1, cx, cy), 1.8), (xf(pl, ang, 1, cx, cy), 1.8 + h)], uoff=float(i * 137.0),
+                  mi=int(tr.choice(5, p=pm)))
     for i in range(240):
         th = math.radians(rng.uniform(132, 212))
         d = rng.uniform(70, 900) if rng.uniform() < 0.8 else rng.uniform(900, 2500)
@@ -1311,16 +1529,19 @@ def build_towers(M, rng):
         h = rng.uniform(40, 90) if tall else rng.uniform(7, 28)
         pl = chamfer_rect(rng.uniform(14, 40), rng.uniform(12, 30), 0.3)
         ang = th + rng.uniform(-0.15, 0.15)
-        (mid if tall else low).prism([(xf(pl, ang, 1, cx, cy), 1.8), (xf(pl, ang, 1, cx, cy), 1.8 + h)], uoff=float(5000 + i * 91.0))
+        (mid if tall else low).prism([(xf(pl, ang, 1, cx, cy), 1.8), (xf(pl, ang, 1, cx, cy), 1.8 + h)],
+                                     uoff=float(5000 + i * 91.0),
+                                     mi=int(tr.choice(5, p=pm)) if tall else int(tr.choice(3, p=pl_)))
     for i in range(60):          # far right side of the bay
         th = math.radians(rng.uniform(30, 80))
         d = rng.uniform(80, 1200)
         cx, cy = shore_pt(th, d)
         h = rng.uniform(8, 45)
         pl = chamfer_rect(rng.uniform(14, 36), rng.uniform(12, 28), 0.3)
-        low.prism([(xf(pl, th, 1, cx, cy), 1.8), (xf(pl, th, 1, cx, cy), 1.8 + h)], uoff=float(9000 + i * 77.0))
-    mid.build('midrise', [M['midrise']])
-    low.build('lowrise', [M['lowrise']])
+        low.prism([(xf(pl, th, 1, cx, cy), 1.8), (xf(pl, th, 1, cx, cy), 1.8 + h)], uoff=float(9000 + i * 77.0),
+                  mi=int(tr.choice(3, p=pl_)))
+    mid.build('midrise', mid_m)
+    low.build('lowrise', low_m)
 
 
 # ----------------------------------------------------------------------------------------------------------------

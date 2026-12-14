@@ -2,14 +2,32 @@
   "slug": "qatar-bay-night",
   "key": "lantern-lit dhows moored before a Gulf skyline at night",
   "says": "The Gulf at night: heritage and the modern city in one frame. Traditional wooden dhows with lanterns rock gently in a crescent bay while a cluster of new towers glows across the water, the old trade and the new economy side by side.",
-  "topics": ["Qatar", "Doha", "Gulf states", "Middle East AI ambitions", "national AI strategy", "smart cities", "investment in the Gulf", "heritage and modernisation", "regional tech hubs"],
+  "topics": [
+    "Qatar",
+    "Doha",
+    "Gulf states",
+    "Middle East AI ambitions",
+    "national AI strategy",
+    "smart cities",
+    "investment in the Gulf",
+    "heritage and modernisation",
+    "regional tech hubs"
+  ],
   "avoid": "Lines naming a specific building, company or landmark (the towers are invented forms); lines about deserts, oil fields, data centres or chips; anything implying a specific event or date.",
   "seconds": 10,
   "fps": 30,
   "loop": true,
-  "samples": null,
-  "sec_per_frame_1080": null,
-  "sec_per_frame_1440": null,
+  "samples": 16,
+  "sec_per_frame_1080": 41,
+  "sec_per_frame_1440": 75,
   "version": 3,
-  "colours": ["#D9B13B (hero lantern glass)", "#F59E0B", "#22D3EE", "#3B82F6", "#D946EF", "warm white 2400-2900K", "violet-indigo night sky / haze #2A1C3C-#0B0C1E"]
+  "colours": [
+    "#D9B13B (hero lantern glass)",
+    "#F59E0B",
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "warm white 2400-2900K",
+    "violet-indigo night sky / haze #2A1C3C-#0B0C1E"
+  ]
 }
