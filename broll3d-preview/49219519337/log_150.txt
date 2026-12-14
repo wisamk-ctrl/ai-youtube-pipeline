@@ -1,0 +1,6 @@
+00:00.312  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/qatar-bay-night/scene.py:232: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  self.m.use_nodes = True
+scene built in 2.1s
+01:28.629  render           | Saved: 'out/frame_0150.png'
+wrote out/frame_0150.png in 87.6s
