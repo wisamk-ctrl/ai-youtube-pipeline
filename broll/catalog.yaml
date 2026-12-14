@@ -1392,6 +1392,7 @@ clips:
     warm white: mast floods, ship lights
     neutral white: crane floods
     violet/indigo: dusk haze and shadow toe
+  loop_score: 3.72
 - slug: chip-family-bench
   key: CPU, GPU, TPU and phone NPU chips on lab bench
   says: 'Four kinds of AI-era chips side by side: a desktop CPU under its heat spreader, a GPU module with HBM around the
