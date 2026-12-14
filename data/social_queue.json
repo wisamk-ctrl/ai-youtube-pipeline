@@ -3421,20 +3421,30 @@
         "first_comment": "UgxwyfX06HOVj3-9vX14AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "failed",
+        "attempts": 1,
+        "error": "Composio INSTAGRAM_POST_IG_USER_MEDIA: Instagram API error (status 500): An unknown error has occurred."
       },
       "facebook": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "failed",
+        "attempts": 1,
+        "error": "Composio FACEBOOK_PUBLISH_PAGE_REEL: Facebook rejected the Page Reel publishing request."
       },
       "tiktok": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T05:34:07Z",
+        "buffer_id": "6b1f80894e5641fbcc06c2a3",
+        "url": "https://tiktok.com/@aithisweek/video/7719029621752155412",
+        "via": "buffer"
       },
       "linkedin": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T05:34:07Z",
+        "post": "urn:li:ugcPost:7538115650024693760",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538115650024693760",
+        "cover": "set"
       }
     }
   },
@@ -3566,20 +3576,30 @@
         "first_comment": "Ugwo4_qbo8bX8-d6b2N4AaABAg"
       },
       "instagram": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "failed",
+        "attempts": 1,
+        "error": "Composio INSTAGRAM_POST_IG_USER_MEDIA: Instagram API error (status 500): An unknown error has occurred."
       },
       "facebook": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "failed",
+        "attempts": 1,
+        "error": "Composio FACEBOOK_PUBLISH_PAGE_REEL: Facebook rejected the Page Reel publishing request."
       },
       "tiktok": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T05:34:07Z",
+        "buffer_id": "6b1f81fd409ff95798b3b3f7",
+        "url": "https://tiktok.com/@aithisweek/video/7719031203445361940",
+        "via": "buffer"
       },
       "linkedin": {
-        "status": "queued",
-        "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-14T05:34:07Z",
+        "post": "urn:li:ugcPost:7538116705097736193",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538116705097736193",
+        "cover": "set"
       }
     }
   },
