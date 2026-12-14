@@ -8,8 +8,8 @@
   "fps": 30,
   "loop": true,
   "samples": 16,
-  "sec_per_frame_1080": null,
-  "sec_per_frame_1440": null,
+  "sec_per_frame_1080": 34,
+  "sec_per_frame_1440": 83,
   "version": 3,
   "colours": ["#22D3EE (inverter status LEDs)", "#3B82F6 (campus entrance canopy)", "#F59E0B (obstruction lights, inverter LEDs)", "#D9B13B (low gold sun on the campus façades and panel dust)", "warm white 2700-3300K (wall packs, office floors)", "violet/indigo shadow and haze bias", "late-afternoon desert sky"]
 }

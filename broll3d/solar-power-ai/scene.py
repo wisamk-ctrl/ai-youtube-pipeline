@@ -471,15 +471,49 @@ def mat_simple(name, col, rough=0.6, metal=0.0, nscale=0.4, amt=0.12, spec=0.5, 
 
 
 def mat_container():
-    """Ribbed white inverter container (corrugated steel), dust gathered low."""
+    """Corrugated steel (inverter container, cabinets): off-white paint, trapezoid ribs with crease shading,
+    rust-brown grime streaks running down from the top rail, desert dust built up low."""
     t = NT('container')
     p = t.objco()
     x, y, z = t.xyz(p)
-    rib = t.math('SINE', t.math('MULTIPLY', t.math('ADD', x, y), TAU / 0.28))
-    n = t.pnoise(1.5, 4, 0.6)
-    col = t.mix(t.math('SUBTRACT', 1.0, t.math('DIVIDE', z, 1.2), True), lin(204, 202, 196), lin(184, 166, 138))
-    col = t.mix(t.math('MULTIPLY', n, 0.3), col, lin(200, 196, 188))
-    return t.done(t.bsdf(col, 0.45, 0.0, 0.5, Normal=t.bump(rib, 0.25, 0.02)))
+    ph = t.math('FRACT', t.math('DIVIDE', t.math('ADD', x, y), 0.28))
+    tri = t.math('ABSOLUTE', t.math('SUBTRACT', t.math('MULTIPLY', ph, 2.0), 1.0))        # 0..1 triangle
+    rib = t.math('MULTIPLY', t.math('SUBTRACT', t.math('MULTIPLY', tri, 1.6), 0.3), 1.0, True)  # flattened trapezoid
+    n = t.noise(p, 1.1, 4, 0.6)
+    col = t.mix(t.math('MULTIPLY', n, 0.35), lin(196, 194, 186), lin(172, 170, 162))
+    col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', 1.0, rib), 0.22), col, lin(120, 120, 116))   # crease shade
+    st = t.noise(t.comb(t.math('MULTIPLY', t.math('ADD', x, y), 3.0), 0.0, t.math('MULTIPLY', z, 0.15)), 2.0, 3, 0.55)
+    top = t.math('DIVIDE', t.math('SUBTRACT', z, 1.2), 2.0)
+    streak = t.math('MULTIPLY', t.math('SUBTRACT', st, 0.48), t.math('MULTIPLY', top, 3.0), True)
+    col = t.mix(streak, col, lin(140, 120, 98))
+    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', t.math('SUBTRACT', z, 0.4), t.math('ADD', 0.7, t.math('MULTIPLY', n, 0.8))), True)
+    col = t.mix(t.math('MULTIPLY', dust, 0.85), col, lin(186, 160, 124))
+    return t.done(t.bsdf(col, t.math('ADD', 0.42, t.math('MULTIPLY', dust, 0.3)), 0.1, 0.5, Normal=t.bump(rib, 0.5, 0.03)))
+
+
+def mat_louvre():
+    """Louvre / grille panel: horizontal blades over a dark plenum."""
+    t = NT('louvre')
+    p = t.objco()
+    x, y, z = t.xyz(p)
+    f = t.math('FRACT', t.math('DIVIDE', z, 0.07))
+    gap = t.math('GREATER_THAN', f, 0.62)
+    col = t.mix(gap, lin(150, 150, 146), lin(26, 27, 29))
+    return t.done(t.bsdf(col, 0.45, 0.3, 0.5, Normal=t.bump(f, 0.5, 0.02)))
+
+
+def mat_trafo():
+    """Transformer tank / fins: mid-grey RAL-7033-ish paint, dusty low, oil-weep darkening under the cover."""
+    t = NT('trafo')
+    p = t.objco()
+    x, y, z = t.xyz(p)
+    n = t.noise(p, 1.4, 4, 0.6)
+    col = t.mix(t.math('MULTIPLY', n, 0.4), lin(132, 138, 134), lin(112, 116, 114))
+    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', t.math('SUBTRACT', z, 0.4), 1.0), True)
+    col = t.mix(t.math('MULTIPLY', dust, 0.7), col, lin(172, 150, 118))
+    st = t.noise(t.comb(t.math('MULTIPLY', x, 4.0), t.math('MULTIPLY', y, 4.0), t.math('MULTIPLY', z, 0.3)), 2.0, 3)
+    col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st, 0.55), 1.5, True), col, lin(70, 66, 60))
+    return t.done(t.bsdf(col, 0.5, 0.2, 0.5))
 
 
 def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
@@ -712,25 +746,126 @@ def build_ground(M):
     mb.build('ground', [M['ground']])
 
 
+def skid_mesh(M):
+    """One MV power station (origin at the pad centre on the ground, long axis along x, north = +y = road side
+    facing the camera): concrete pad and steel skid; west: hermetic oil transformer with corrugated fin radiators
+    on three sides and cable boxes; MV ring-main unit; east: a 20 ft containerised inverter (corrugated walls,
+    corner posts and rails, personnel doors, louvred intakes, two wall AC units, a raised sunshade roof);
+    galvanised cable trays between them; small status LEDs. Built once, bevel applied, instanced per station."""
+    mb = MB()   # 0 concrete, 1 container, 2 trafo, 3 porcelain, 4 led cyan, 5 led amber, 6 galv, 7 dark steel, 8 louvre
+    P = 0.3                                                          # pad top
+    mb.box((0, 0, 0.15), (13.4, 5.2, 0.3), mi=0)                    # pad
+    mb.box((-0.2, 0, P + 0.11), (12.4, 3.0, 0.22), mi=6)            # skid base frame (galvanised)
+    # ---- inverter container (20 ft: 6.06 x 2.44 x 2.59) on the east half
+    cx, L, Wd, H = 2.9, 6.06, 2.44, 2.59
+    z0 = P + 0.22
+    mb.box((cx, 0, z0 + H / 2), (L - 0.1, Wd - 0.1, H - 0.1), mi=1)  # corrugated shell (slightly inset)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            mb.box((cx + sx * (L / 2 - 0.08), sy * (Wd / 2 - 0.08), z0 + H / 2), (0.16, 0.16, H), mi=1)   # corner posts
+    for zz in (z0 + 0.08, z0 + H - 0.08):
+        for sy in (-1, 1):
+            mb.box((cx, sy * (Wd / 2 - 0.08), zz), (L, 0.16, 0.16), mi=1)      # long rails
+        for sx in (-1, 1):
+            mb.box((cx + sx * (L / 2 - 0.08), 0, zz), (0.16, Wd, 0.16), mi=1)  # end rails
+    yN = Wd / 2 - 0.02
+    # north side: two personnel doors, three louvre panels, two split AC units
+    for dx in (-1.9, 1.3):
+        mb.box((cx + dx, yN + 0.02, z0 + 1.08), (0.95, 0.05, 2.05), mi=1)      # door leaf (flat, proud)
+        mb.box((cx + dx + 0.33, yN + 0.06, z0 + 1.0), (0.05, 0.05, 0.22), mi=7)   # handle
+        mb.box((cx + dx, yN + 0.04, z0 + 2.17), (1.15, 0.06, 0.08), mi=6)      # drip strip
+    for dx in (-0.75, 2.55):
+        mb.box((cx + dx, yN + 0.02, z0 + 1.65), (0.9, 0.04, 0.8), mi=8)        # high louvres
+    mb.box((cx + 0.3, yN + 0.02, z0 + 0.45), (1.1, 0.04, 0.5), mi=8)           # low louvre
+    for dx in (-0.75, 2.55):
+        ac = (cx + dx, yN + 0.22, z0 + 0.62)
+        mb.box(ac, (0.85, 0.36, 0.62), mi=1)                                    # condenser unit
+        mb.box((ac[0], ac[1] + 0.185, ac[2]), (0.6, 0.02, 0.42), mi=8)          # fan grille
+        mb.box((ac[0], ac[1] - 0.05, z0 + 0.15), (0.75, 0.3, 0.3), mi=6)        # bracket
+    # west end (faces the camera): two tall intake louvres, cable gland plate
+    xW = cx - L / 2 - 0.02
+    for dy in (-0.55, 0.55):
+        mb.box((xW, dy, z0 + 1.55), (0.04, 0.8, 1.5), mi=8)
+    mb.box((xW, 0, z0 + 0.4), (0.04, 1.6, 0.35), mi=7)
+    # east end: cargo doors with lock bars
+    xE = cx + L / 2 + 0.02
+    for dy in (-0.6, 0.6):
+        mb.box((xE, dy, z0 + H / 2), (0.04, 1.1, H - 0.4), mi=1)
+        for e in (-0.25, 0.25):
+            mb.box((xE + 0.03, dy + e, z0 + H / 2), (0.03, 0.04, H - 0.5), mi=6)
+    # status LEDs on the north side
+    mb.box((cx - 0.25, yN + 0.05, z0 + 2.25), (0.08, 0.02, 0.05), mi=4)
+    mb.box((cx + 2.05, yN + 0.05, z0 + 2.25), (0.05, 0.02, 0.05), mi=5)
+    # raised sunshade roof on four posts
+    zr = z0 + H + 0.38
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            mb.box((cx + sx * (L / 2 - 0.3), sy * (Wd / 2 - 0.25), z0 + H + 0.19), (0.08, 0.08, 0.38), mi=6)
+    mb.box((cx, 0, zr), (L + 0.6, Wd + 0.7, 0.05), mi=6)
+    for sy in (-1, 1):
+        mb.box((cx, sy * (Wd / 2 + 0.33), zr - 0.06), (L + 0.6, 0.05, 0.16), mi=6)
+    # ---- MV ring-main unit (switchgear cabinet)
+    rx = -1.1
+    mb.box((rx, 0.1, P + 0.22 + 0.95), (1.3, 1.0, 1.9), mi=1)
+    mb.box((rx, 0.62, P + 0.22 + 1.0), (1.2, 0.04, 1.6), mi=1)                    # front doors
+    mb.box((rx, 0.65, P + 0.22 + 1.0), (0.02, 0.02, 1.5), mi=7)                   # door split
+    mb.box((rx, 0.1, P + 0.22 + 1.93), (1.45, 1.15, 0.06), mi=1)                  # rain hood
+    # ---- oil transformer (hermetic), west end
+    tx = -4.3
+    zt = P + 0.22
+    mb.box((tx, 0, zt + 0.9), (1.6, 1.2, 1.8), mi=2)                             # tank
+    mb.box((tx, 0, zt + 1.86), (1.75, 1.35, 0.12), mi=2)                         # cover flange
+    for k in range(12):                                                         # fin radiators N / S
+        fx = tx - 0.74 + k * 0.135
+        for sy in (-1, 1):
+            mb.box((fx, sy * 0.82, zt + 0.85), (0.03, 0.45, 1.45), mi=2)
+    for k in range(8):                                                          # fins on the west end
+        fy = -0.5 + k * 0.143
+        mb.box((tx - 1.02, fy, zt + 0.85), (0.45, 0.03, 1.45), mi=2)
+    for sy in (-1, 1):
+        mb.box((tx, sy * 0.82, zt + 1.62), (1.7, 0.47, 0.06), mi=2)              # fin headers
+        mb.box((tx, sy * 0.82, zt + 0.1), (1.7, 0.47, 0.06), mi=2)
+    mb.box((tx + 0.25, 0, zt + 2.12), (0.9, 0.9, 0.45), mi=2)                    # MV / LV cable boxes
+    for q in range(3):
+        mb.cyl((tx - 0.5, -0.35 + q * 0.35, zt + 1.92), 0.05, 0.28, 8, mi=3)       # LV bushings
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            mb.box((tx + sx * 0.7, sy * 0.5, zt + 1.97), (0.1, 0.05, 0.12), mi=2)   # lifting lugs
+    mb.box((tx - 0.3, 0.62, zt + 1.3), (0.18, 0.08, 0.18), mi=7)                 # gauge / thermometer
+    # ---- cable trays: transformer -> RMU -> container (north side at 2.3 m) and down into the trench
+    zc = P + 2.45
+    for (xa, xb) in ((tx + 0.4, rx), (rx, cx - L / 2 - 0.05)):
+        mb.box(((xa + xb) / 2, 0.35, zc), (abs(xb - xa), 0.4, 0.03), mi=6)
+        for sy in (-1, 1):
+            mb.box(((xa + xb) / 2, 0.35 + sy * 0.2, zc + 0.06), (abs(xb - xa), 0.02, 0.12), mi=6)
+        mb.box(((xa + xb) / 2, 0.35, zc + 0.06), (abs(xb - xa), 0.3, 0.09), mi=7)     # cables in the tray
+    for xx in (tx + 0.4, rx + 0.5, cx - L / 2 - 0.25):
+        mb.box((xx, 0.35, (P + zc) / 2 + 0.1), (0.08, 0.08, zc - P - 0.1), mi=6)      # tray supports
+    mb.box((cx - L / 2 - 0.25, -0.2, P + 1.2), (0.3, 0.4, 1.8), mi=6)                 # vertical riser
+    mb.box((0.3, 2.35, 0.31), (11.0, 0.55, 0.04), mi=0)                               # trench cover slabs
+    for k in range(10):
+        mb.box((-5.0 + k * 1.1, 2.35, 0.335), (0.03, 0.56, 0.01), mi=7)
+    # bollards at the pad corners
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            mb.cyl((sx * 6.9, sy * 2.85, 0.0), 0.08, 1.0, 8, mi=6)
+    ob = mb.build('skid_proto', [M['concrete'], M['container'], M['trafo'], M['porcelain'], M['led_cyan'],
+                                 M['led_amber'], M['galv'], M['dark_steel'], M['louvre']])
+    add_bevel(ob, 0.012, 1, 40)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    bpy.data.objects.remove(ob)
+    return me
+
+
 def build_skids(M):
-    """Inverter / MV transformer skids beside the service road, one per 120 m (the world period)."""
-    mb = MB()
+    """Inverter / MV transformer stations beside the service road, one per 120 m (the world period), all
+    instances of one mesh, so the world stays periodic."""
+    me = skid_mesh(M)
     for k in range(-2, int(FIELD_X[1] / LOOP_D) + 1):
-        x = k * LOOP_D + TRACK_X
-        y = ROAD_Y + 15.0
-        mb.box((x, y, 0.15), (9.0, 4.2, 0.3), mi=0)                          # concrete pad
-        mb.box((x - 1.6, y, 0.3 + 1.45), (6.06, 2.44, 2.9), mi=1)           # inverter container
-        mb.box((x + 3.2, y, 0.3 + 1.1), (1.6, 1.8, 2.2), mi=2)              # transformer tank
-        for q in range(6):                                                  # radiator fins
-            mb.box((x + 2.6 + q * 0.24, y + 1.02, 0.3 + 1.0), (0.04, 0.3, 1.6), mi=2)
-            mb.box((x + 2.6 + q * 0.24, y - 1.02, 0.3 + 1.0), (0.04, 0.3, 1.6), mi=2)
-        for q in range(3):                                                  # bushings
-            mb.cyl((x + 2.8 + q * 0.4, y, 2.5), 0.06, 0.45, 8, mi=3)
-        mb.box((x - 1.6, y - 1.23, 0.3 + 2.2), (0.08, 0.02, 0.05), mi=4)      # status LED (cyan)
-        mb.box((x - 3.4, y - 1.23, 0.3 + 2.2), (0.05, 0.02, 0.05), mi=5)      # status LED (amber)
-        mb.box((x + 5.2, y, 0.3 + 0.8), (0.6, 0.8, 1.6), mi=2)              # aux cabinet
-    ob = mb.build('skids', [M['concrete'], M['container'], M['trafo'], M['porcelain'], M['led_cyan'], M['led_amber']])
-    add_bevel(ob, 0.03, 1, 40)
+        ob = bpy.data.objects.new(f'skid{k}', me)
+        ob.location = (k * LOOP_D + TRACK_X, ROAD_Y + 15.0, 0.0)
+        link(ob)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1121,7 +1256,8 @@ def materials():
     M['concrete'] = mat_simple('concrete', lin(178, 172, 160), 0.8, nscale=0.8)
     M['concrete_far'] = mat_simple('concrete_far', lin(196, 178, 150), 0.8, nscale=0.05, periodic=False)
     M['container'] = mat_container()
-    M['trafo'] = mat_simple('trafo', lin(122, 128, 132), 0.45, nscale=1.0, amt=0.08)
+    M['trafo'] = mat_trafo()
+    M['louvre'] = mat_louvre()
     M['porcelain'] = mat_simple('porcelain', lin(90, 84, 78), 0.2, amt=0.03)
     M['insulator'] = mat_simple('insulator', lin(70, 82, 84), 0.12, amt=0.03)
     t = NT('insulator_fade')

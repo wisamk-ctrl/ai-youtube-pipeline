@@ -15,10 +15,12 @@ campus, dunes and haze ride with the camera (at 1.7 km+, the true parallax over 
 fades in over the loop at about 1.4 km. Camera sway is a whole sine cycle per loop. Check: frame 1 vs frame 300 at
 640x360 matches apart from one frame of forward motion.
 
-## Render budget
+## Render budget (on the GitHub runner, 16 spp)
+- 1920x1080: 33-34 s per frame. 2560x1440: 83 s (63 s on a faster runner of the same class). Runner speed varies by about
+  1.5x between runs.
 - The volume haze cost too much. Aerial perspective now comes from a second 3-sample render of per-pixel transmittance
   (material override), which is blended in post. The haze colour is sampled from the sky just above the horizon.
-- Other cuts: bounces 3/1/1, adaptive threshold 0.05, OIDN (albedo+normal, accurate), and cheap periodic noises. The
+- Other cuts: bounces max 1, diffuse 1, glossy 0 (the glass still reflects the sky through MIS world sampling; the glossy bounce alone was roughly 40% of the time), adaptive threshold 0.05, OIDN (albedo+normal, accurate), and cheap periodic noises. The
   distant emissive fixtures are not sampled as lights, and the light tree is off.
 - Post: heat shimmer in a band under the horizon (periodic in time), slight lateral CA, vignette, violet shadow lift,
   and grain.
