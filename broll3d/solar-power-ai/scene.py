@@ -488,6 +488,9 @@ def mat_container():
     col = t.mix(streak, col, lin(140, 120, 98))
     dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', t.math('SUBTRACT', z, 0.4), t.math('ADD', 0.7, t.math('MULTIPLY', n, 0.8))), True)
     col = t.mix(t.math('MULTIPLY', dust, 0.85), col, lin(186, 160, 124))
+    ao = t.n('ShaderNodeAmbientOcclusion', Distance=0.3, _only_local=True, _samples=4)
+    t.l(col, ao.inputs['Color'])
+    col = t.mix(1.0, col, t.mix(ao.outputs['AO'], (0.3, 0.3, 0.3, 1.0), (1.0, 1.0, 1.0, 1.0)), 'MULTIPLY')
     return t.done(t.bsdf(col, t.math('ADD', 0.42, t.math('MULTIPLY', dust, 0.3)), 0.1, 0.5, Normal=t.bump(rib, 0.5, 0.03)))
 
 
@@ -503,17 +506,24 @@ def mat_louvre():
 
 
 def mat_trafo():
-    """Transformer tank / fins: mid-grey RAL-7033-ish paint, dusty low, oil-weep darkening under the cover."""
+    """Transformer tank / fins: dark grey paint (RAL 7012-ish), local AO in the fin gaps and under the cover,
+    dust low, oil weeps and rust-brown run-off streaks."""
     t = NT('trafo')
     p = t.objco()
     x, y, z = t.xyz(p)
     n = t.noise(p, 1.4, 4, 0.6)
-    col = t.mix(t.math('MULTIPLY', n, 0.4), lin(132, 138, 134), lin(112, 116, 114))
-    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', t.math('SUBTRACT', z, 0.4), 1.0), True)
-    col = t.mix(t.math('MULTIPLY', dust, 0.7), col, lin(172, 150, 118))
-    st = t.noise(t.comb(t.math('MULTIPLY', x, 4.0), t.math('MULTIPLY', y, 4.0), t.math('MULTIPLY', z, 0.3)), 2.0, 3)
-    col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st, 0.55), 1.5, True), col, lin(70, 66, 60))
-    return t.done(t.bsdf(col, 0.5, 0.2, 0.5))
+    col = t.mix(t.math('MULTIPLY', n, 0.45), lin(96, 102, 102), lin(76, 80, 82))
+    st = t.noise(t.comb(t.math('MULTIPLY', x, 5.0), t.math('MULTIPLY', y, 5.0), t.math('MULTIPLY', z, 0.25)), 2.2, 3)
+    col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st, 0.5), 2.0, True), col, lin(58, 50, 42))
+    st2 = t.noise(t.comb(t.math('MULTIPLY', x, 9.0), t.math('MULTIPLY', y, 9.0), t.math('MULTIPLY', z, 0.4)), 3.0, 2)
+    col = t.mix(t.math('MULTIPLY', t.math('SUBTRACT', st2, 0.6), 2.0, True), col, lin(118, 84, 56))
+    dust = t.math('SUBTRACT', 1.0, t.math('DIVIDE', t.math('SUBTRACT', z, 0.4), 0.9), True)
+    col = t.mix(t.math('MULTIPLY', dust, 0.75), col, lin(170, 148, 116))
+    ao = t.n('ShaderNodeAmbientOcclusion', Distance=0.35, _only_local=True, _samples=4)
+    t.l(col, ao.inputs['Color'])
+    aof = t.math('POWER', ao.outputs['AO'], 1.5)
+    col = t.mix(1.0, col, t.mix(aof, (0.15, 0.15, 0.15, 1.0), (1.0, 1.0, 1.0, 1.0)), 'MULTIPLY')
+    return t.done(t.bsdf(col, t.math('ADD', 0.45, t.math('MULTIPLY', n, 0.2)), 0.15, 0.5))
 
 
 def mat_emit(name, col, strength, base=(0.05, 0.05, 0.05, 1)):
@@ -818,10 +828,10 @@ def skid_mesh(M):
     for k in range(12):                                                         # fin radiators N / S
         fx = tx - 0.74 + k * 0.135
         for sy in (-1, 1):
-            mb.box((fx, sy * 0.82, zt + 0.85), (0.03, 0.45, 1.45), mi=2)
+            mb.box((fx, sy * 0.86, zt + 0.85), (0.05, 0.52, 1.45), mi=2)
     for k in range(8):                                                          # fins on the west end
         fy = -0.5 + k * 0.143
-        mb.box((tx - 1.02, fy, zt + 0.85), (0.45, 0.03, 1.45), mi=2)
+        mb.box((tx - 1.06, fy, zt + 0.85), (0.52, 0.05, 1.45), mi=2)
     for sy in (-1, 1):
         mb.box((tx, sy * 0.82, zt + 1.62), (1.7, 0.47, 0.06), mi=2)              # fin headers
         mb.box((tx, sy * 0.82, zt + 0.1), (1.7, 0.47, 0.06), mi=2)
@@ -845,12 +855,30 @@ def skid_mesh(M):
     mb.box((0.3, 2.35, 0.31), (11.0, 0.55, 0.04), mi=0)                               # trench cover slabs
     for k in range(10):
         mb.box((-5.0 + k * 1.1, 2.35, 0.335), (0.03, 0.56, 0.01), mi=7)
+    # MV / LV cables: black, from the transformer cable box down into the trench, and from the container
+    # gland plate and the RMU into the trench (curved, 50-90 mm)
+    def cable(pts, r):
+        pts = np.asarray(pts, float)
+        tt = np.linspace(0, 1, 14)
+        # quadratic Bezier through the three control points
+        c = ((1 - tt) ** 2)[:, None] * pts[0] + (2 * (1 - tt) * tt)[:, None] * pts[1] + (tt ** 2)[:, None] * pts[2]
+        for a, b in zip(c[:-1], c[1:]):
+            mb.beam(a, b, r, mi=9)
+    for q in range(3):
+        dx = -0.25 + q * 0.25
+        cable([(tx + 0.25 + dx, 0.46, zt + 2.05), (tx + 0.25 + dx, 1.9, zt + 2.0), (tx + 0.25 + dx, 2.3, 0.33)], 0.09)
+    for q in range(4):
+        cable([(rx - 0.45 + q * 0.3, 0.63, P + 0.5), (rx - 0.45 + q * 0.3, 1.8, P + 0.4), (rx - 0.45 + q * 0.3, 2.25, 0.33)], 0.07)
+    for q in range(5):
+        dy = -0.6 + q * 0.3
+        cable([(xW - 0.02, dy, z0 + 0.4), (xW - 0.6, dy + 0.4, 0.5), (xW - 0.9, 2.25, 0.33)], 0.07)
+    mb.beam((tx - 0.75, 0.7, zt + 0.3), (tx - 0.75, 1.3, 0.32), 0.03, mi=6)        # earthing strap
     # bollards at the pad corners
     for sx in (-1, 1):
         for sy in (-1, 1):
             mb.cyl((sx * 6.9, sy * 2.85, 0.0), 0.08, 1.0, 8, mi=6)
     ob = mb.build('skid_proto', [M['concrete'], M['container'], M['trafo'], M['porcelain'], M['led_cyan'],
-                                 M['led_amber'], M['galv'], M['dark_steel'], M['louvre']])
+                                 M['led_amber'], M['galv'], M['dark_steel'], M['louvre'], M['cable']])
     add_bevel(ob, 0.012, 1, 40)
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
@@ -1258,6 +1286,7 @@ def materials():
     M['container'] = mat_container()
     M['trafo'] = mat_trafo()
     M['louvre'] = mat_louvre()
+    M['cable'] = mat_simple('cable', lin(20, 20, 21), 0.45, amt=0.04)
     M['porcelain'] = mat_simple('porcelain', lin(90, 84, 78), 0.2, amt=0.03)
     M['insulator'] = mat_simple('insulator', lin(70, 82, 84), 0.12, amt=0.03)
     t = NT('insulator_fade')
