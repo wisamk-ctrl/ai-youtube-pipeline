@@ -1,0 +1,38 @@
+{
+  "slug": "agent-training-room",
+  "key": "trainees at laptops from behind, glowing agent graph above desks",
+  "says": "People are learning to build with AI agents. In a modern training room in the evening, rows of trainees (dark silhouettes seen only from behind, rim-lit by the front display and the hologram) work at laptops that show abstract agent workflows. A holographic node graph of an AI agent floats above the desks and slowly turns: cyan hubs, azure and magenta task nodes, thin light paths. Light pulses travel inward along the paths to a gold core node, which brightens each time they arrive. The instructor display at the front shows the same idea as an abstract diagram and a course progress stepper; a dusk city glows through the front glazing.",
+  "topics": [
+    "AI agent training programmes",
+    "upskilling and reskilling for AI",
+    "AI talent pipeline",
+    "coding bootcamps",
+    "entrepreneurs learning to build AI agents",
+    "corporate AI academies",
+    "workforce readiness for AI",
+    "agentic workflows",
+    "AI education initiatives",
+    "government AI skills programmes"
+  ],
+  "avoid": "Lines about school children or universities' lecture halls (this is an adult training room with laptops), about one named company, product or country, about robots or hardware, or about jobs being lost (the people are learning, not being replaced).",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 57,
+  "sec_per_frame_1440": 139,
+  "timing_note": "GitHub runner, final scene.py, 16 spp, adaptive 0.05/min 8, OIDN albedo+normal ACCURATE, motion blur on, light tree off. 1440p frame 150: 139 s on AMD EPYC 7763 x4 (slowest runner class; was 182 s before this round), 71 s on AMD EPYC 9V45 x4 (a near-identical build earlier this round). 1080p stills 55-58 s on Intel Xeon Platinum 8573C x4. Build ~7-12 s of each frame. Local profiling: the rest is path tracing itself (no single cost dominates; motion blur ~10%, required).",
+  "version": 3,
+  "renderer": "Blender 5.3 Cycles CPU (bpy), built from nothing by scene.py",
+  "colours": [
+    "#D9B13B / #E0B843 (gold core node of the agent graph, its rings, gold point light; gold nodes on the screens)",
+    "#22D3EE (hub nodes, main light paths, projection base rings, cyan hologram light)",
+    "#3B82F6 / #4C8EF7 (leaf nodes and branch paths)",
+    "#D946EF (one task node per branch)",
+    "#F59E0B (small satellite nodes)",
+    "warm white 3000-3500K (recessed downlights, wall washers)",
+    "dusk sky #110F33-#3A2F78 with an amber horizon #E4935A (city backdrop through the glazing)"
+  ],
+  "lens": "50mm f/1.4, 7 blades, focus on the hologram",
+  "loop_check": "Final scene.py on the runner: frames 300, 301, 1 at 640x360. 1 vs 301 mean abs diff 0.69/255 (noise only; hologram 1.07, people 0.69); 300->1 step 2.28 equals the normal 300->301 step 2.30. Zoomed crops of graph, pulses and trainees show no pop. Graph is 3-fold symmetric and turns exactly 120 deg per loop; pulses run 3 whole cycles."
+}
