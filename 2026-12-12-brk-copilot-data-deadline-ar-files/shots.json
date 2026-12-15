@@ -45,8 +45,8 @@
   "kind": "stock",
   "payload": "glowing sphere of connections, AI model",
   "start": 22.6,
-  "end": 29.68,
-  "seconds": 7.08,
+  "end": 29.36,
+  "seconds": 6.76,
   "notes": [
    "our own generated clip"
   ],
@@ -58,8 +58,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "smartphone with a shield of light, secure checkout",
-  "start": 29.68,
-  "end": 36.04,
+  "start": 29.36,
+  "end": 35.72,
   "seconds": 6.36,
   "notes": [
    "our own generated clip"
@@ -72,8 +72,8 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "data center server racks, blue light, animation",
-  "start": 36.04,
-  "end": 43.52,
+  "start": 35.72,
+  "end": 43.2,
   "seconds": 7.48,
   "notes": [
    "our own generated clip"
@@ -86,9 +86,9 @@
   "mode": "visual",
   "kind": "stock",
   "payload": "office tower at night, floors going dark",
-  "start": 43.52,
-  "end": 50.64,
-  "seconds": 7.12,
+  "start": 43.2,
+  "end": 50.17,
+  "seconds": 6.97,
   "notes": [
    "our own generated clip"
   ],
