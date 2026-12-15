@@ -357,3 +357,4 @@ def test_an_english_week_can_be_scored_again_without_translating(tmp_path):
     assert len(crit) == 2 and crit[-1]["language"] == "en" and got["critic_min"] == 8
     assert "OpenAI has just raised" in (dst / "script.md").read_text(encoding="utf-8")       # the hand-edited script is what was scored
     assert "OpenAI has just raised" in (dst / "source_map.md").read_text(encoding="utf-8")
+    assert (dst / "legal.md").exists()          # 2026-12-15: the legal flags are checked on a re-score too

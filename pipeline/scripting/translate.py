@@ -425,6 +425,10 @@ def score(dst: Path, cfg: dict[str, Any], client: anthropic.Anthropic | None = N
     from pipeline.scripting import second_look
     sents, smap = smap_mod.build(script_en, sources, model, client, lang="en", second=second_look.options(cfg))
     (dst / "source_map.md").write_text(smap_mod.render_md(sents, smap, sources), encoding="utf-8")
+    # The legal flags come from the source map just rebuilt (2026-12-15: a re-scored explainer had none, and the
+    # listen run warned "legal flags were not checked for this week").
+    from pipeline.scripting import legal
+    log.info("Legal (English): %s", legal.write(dst, items))
     stats = smap_mod.stats(smap)
     return {"words": count_spoken_words(script_en), "critic_min": rounds[-1].get("minimum"),
             "scores": rounds[-1].get("scores"), "sources": stats}
