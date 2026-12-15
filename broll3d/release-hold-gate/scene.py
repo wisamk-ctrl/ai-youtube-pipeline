@@ -177,9 +177,12 @@ def mat_concrete_floor():
     cloud = nb.noise(co, 0.35, 3.0, 0.6)
     mott = nb.noise(co, 2.2, 3.0, 0.6)
     fine = nb.noise(co, 180.0, 1.0)
-    agg = nb.n("ShaderNodeTexVoronoi", i_Scale=60.0)
-    nb.l(co, agg.inputs["Vector"])
-    aggm = nb.math("LESS_THAN", agg.outputs["Distance"], 0.10)
+    snap = nb.n("ShaderNodeVectorMath", operation="SNAP")       # fine aggregate: white noise per 6 mm cell
+    snap.inputs[1].default_value = (0.006, 0.006, 0.006)
+    nb.l(co, snap.inputs[0])
+    agg = nb.n("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
+    nb.l(snap.outputs[0], agg.inputs["Vector"])
+    aggm = nb.math("GREATER_THAN", agg.outputs["Value"], 0.93)
     col = nb.mix(cloud, (0.080, 0.080, 0.086), (0.135, 0.132, 0.135))
     col = nb.mix(nb.math("MULTIPLY", mott, 0.35), col, (0.06, 0.06, 0.066))
     col = nb.mix(nb.math("MULTIPLY", aggm, 0.35), col, (0.18, 0.18, 0.18))
@@ -289,9 +292,10 @@ def mat_simple(name, color, rough, metallic=0.0, coat=0.0, noise_bump=0.0, smudg
     rough_s = None
     if noise_bump > 0:
         nz = nb.noise(co, 400.0 * scale, 2.0)
-        b = nb.n("ShaderNodeBump", i_Strength=1.0, i_Distance=0.00003)
-        nb.l(nb.math("MULTIPLY", nz, noise_bump), b.inputs["Height"])
-        nb.l(b.outputs[0], p.inputs["Normal"])
+        if noise_bump >= 0.4:          # bump only where it reads (rails, plates): it triples the noise cost
+            b = nb.n("ShaderNodeBump", i_Strength=1.0, i_Distance=0.00003)
+            nb.l(nb.math("MULTIPLY", nz, noise_bump), b.inputs["Height"])
+            nb.l(b.outputs[0], p.inputs["Normal"])
         rough_s = nb.math("MULTIPLY_ADD", nz, rough * 0.4, rough * 0.8)
     if smudges > 0:
         smr = nb.smooth(nb.noise(co, 6.0 * scale, 4.0, 0.62), 0.52, 0.72)
@@ -876,19 +880,6 @@ def build_scanner(M):
         ob.visible_camera = False
         ob.parent = root
         lights.append(ob)
-    # under-light inside the ring (lights the carrier and floor gold)
-    ld = bpy.data.lights.new("collar_gold_low", "AREA")
-    ld.size = 0.4
-    ld.size_y = 0.06
-    ld.shape = "RECTANGLE"
-    ld.color = GOLD
-    ld.energy = 14.0
-    ob = link(bpy.data.objects.new("collar_gold_low", ld))
-    ob.location = (0, 0, CAP_Z - 0.50)
-    ob.rotation_euler = (0, 0, 0)
-    ob.rotation_euler = (math.pi, 0, 0)
-    ob.visible_camera = False
-    ob.parent = root
     return root
 
 
@@ -956,7 +947,7 @@ def build_scene(preview):
                            scale=0.5)
     M["plate"] = mat_simple("cover_plate", (0.16, 0.16, 0.17), 0.38, metallic=1.0, noise_bump=0.5, smudges=0.2,
                             scale=0.5)
-    M["paint_dark"] = mat_simple("paint_graphite", (0.030, 0.031, 0.036), 0.45, coat=0.15, noise_bump=0.2,
+    M["paint_dark"] = mat_simple("paint_graphite", (0.030, 0.031, 0.036), 0.45, coat=0.0, noise_bump=0.2,
                                  smudges=0.15, scale=0.8)
     M["enamel"] = mat_simple("enamel_grey", (0.16, 0.165, 0.175), 0.32, coat=0.3, noise_bump=0.15, smudges=0.14,
                              scale=0.8)
@@ -966,7 +957,7 @@ def build_scene(preview):
                            scale=1.5)
     M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 10.0, 0.016)
     M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 9.0, 0.016)
-    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (1.0, 0.72, 0.20), 0.30), 2.2, diffuse=(0.5, 0.35, 0.15))
+    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (1.0, 0.72, 0.20), 0.30), 1.5, diffuse=(0.5, 0.35, 0.15))
     M["beacon"] = mat_emit("beacon_amber", AMBER, 5.0, diffuse=(0.5, 0.35, 0.15))
     M["gold_emit"] = mat_emit("collar_gold", mixc(GOLD, (1, 0.9, 0.7), 0.2), 18.0, diffuse=(0.5, 0.42, 0.2))
     M["hb_lens"] = mat_emit("highbay_lens", COOL, 6.0, diffuse=(0.6, 0.6, 0.6))
@@ -1002,13 +993,9 @@ def build_scene(preview):
     # cool wall-washer grazing down the gate face (reveals the panel courses and ribs)
     area("gate_graze", (0, GATE_Y - 1.2, 8.6), (0, GATE_Y, 2.0), 6.0, COOL, 420.0, size_y=0.25, spread=60.0)
     # overhead high-bay pools along the queue (cool), soft
-    for k in range(3):
-        y = 2.5 + k * 3.0
-        area(f"highbay_{k}", (0.8, y, 8.5), (0.3, y, 0.0), 1.4, COOL, 260.0, size_y=0.25, spread=90.0)
-    # azure wall-wash from the left wall fixtures (background colour, not on the capsules' glass)
-    for k in range(4):
-        area(f"wash_{k}", (-8.0, -2.5 + k * 3.5, 6.1), (-8.4, -2.5 + k * 3.5, 0.0), 1.2, AZURE, 90.0, size_y=0.12,
-             spread=100.0, glossy=False)
+    for k in range(2):
+        y = 3.5 + k * 3.5
+        area(f"highbay_{k}", (0.8, y, 8.5), (0.3, y, 0.0), 1.4, COOL, 330.0, size_y=0.25, spread=90.0)
     # floor uplights grazing the board-formed wall either side of the portal (azure / cool)
     def upl(bm):
         for x in (-6.2, -8.8, -11.4, 6.2, 8.8):
@@ -1020,12 +1007,10 @@ def build_scene(preview):
         col = mixc(AZURE, COOL, 0.35) if k % 2 == 0 else mixc(AZURE, (0.55, 0.45, 1.0), 0.5)
         area(f"uplight_{k}", (x, GATE_Y + 0.12, 0.14), (x, GATE_Y + 0.55, 6.0), 1.0, col, 70.0, size_y=0.06,
              spread=55.0, glossy=False)
-    # faint indigo fill from camera side
-    area("fill", (5.0, 1.0, 3.0), (0, 10, 1.0), 4.0, (0.45, 0.42, 1.0), 40.0, glossy=False)
 
     for f in range(0, PERIOD + 2):
         s = seal_level(f)
-        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.2 * s
+        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.5 * s
         seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert(
             "default_value", frame=f)
         seal_light.data.energy = 220.0 * s
