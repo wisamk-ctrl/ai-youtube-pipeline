@@ -2,10 +2,11 @@
   {
     "title": "أوراكل: السهم يهبط 61% عن ذروته",
     "start": 0.0,
-    "end": 53.55,
+    "end": 53.38,
     "file": "short_01.mp4",
     "episode_start": 0.0,
     "hook": "أوراكل أنفقت أكثر مما جنت",
+    "hook_variant": "A",
     "question": "هل ينبغي أن تعتمد مراكز البيانات الخليجية على مستأجر ذكاء اصطناعي واحد؟",
     "cover": "short_01_cover.png",
     "cover_style": "scene"
