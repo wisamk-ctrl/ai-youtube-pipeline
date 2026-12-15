@@ -14,13 +14,14 @@ Drew the most:
 Drew the least:
 - Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
+- Meta Outage Hits WhatsApp in UAE (6)
 - OpenAI, Google Back NSA Warning (5)
 - G42 Completes First 200MW Phase (3)
-- Air Force Cloud Hack Reported (1)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
 - Microsoft: 34 over 4 Shorts
 - OpenAI: 25 over 7 Shorts
+- Outage: 8 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
