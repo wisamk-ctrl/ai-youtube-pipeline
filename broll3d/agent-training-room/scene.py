@@ -1063,8 +1063,8 @@ def build_materials():
     M['led'] = emit_strip('led_strip', kelvin(3500), 14.0)
     M['walnut'] = simple_mat('walnut', hexl('#3B2A1E'), 0.45, **{'Coat Weight': 0.15})
     # people
-    M['kandura'] = fabric_mat('kandura', hexl('#E9E7E2'), 0.8, 12, sheen=0.5, wrinkle=0.25)
-    M['ghutra'] = fabric_mat('ghutra', hexl('#EFEDE8'), 0.8, 18, sheen=0.5, wrinkle=0.35)
+    M['kandura'] = fabric_mat('kandura', hexl('#DAD7D0'), 0.8, 12, sheen=0.5, wrinkle=0.25)
+    M['ghutra'] = fabric_mat('ghutra', hexl('#D9D6CF'), 0.8, 18, sheen=0.5, wrinkle=0.35)
     M['abaya'] = fabric_mat('abaya', hexl('#0F0F13'), 0.55, 14, sheen=0.8, wrinkle=0.3)
     M['agal'] = simple_mat('agal', hexl('#0A0A0A'), 0.6)
     M['hair'] = hair_mat('hair', '#120D0A')
@@ -1199,6 +1199,14 @@ def build_room(M, rng, backdrop):
     bd.visible_diffuse = False
     bd.visible_shadow = False
     box('slab_out', (W, 0.6, 0.5), (0, YF + 0.45, -0.25), M['mullion'], None, 0.01)
+    # ceiling services: linear slot diffusers, speakers, sprinkler heads
+    for x in (-1.05, 1.1):
+        box('slot', (0.06, 8.4, 0.012), (x, 4.6, CEIL - 0.005), M['fixture'], None, 0.002)
+        box('slot_in', (0.035, 8.36, 0.004), (x, 4.6, CEIL - 0.012), M['felt'], None, 0.0)
+    for (x, y) in ((-3.2, 3.0), (3.2, 3.0), (-3.2, 7.0), (3.2, 7.0)):
+        cyl('speaker', 0.10, 0.012, (x, y, CEIL - 0.006), M['perf'], None, seg=32, bev=0.003)
+    for (x, y) in ((-3.4, 1.4), (0.0, 1.6), (3.4, 1.4), (-3.4, 5.0), (0.0, 3.6), (3.4, 5.0), (-1.6, 8.6), (1.8, 8.6)):
+        cyl('sprinkler', 0.018, 0.02, (x, y, CEIL - 0.01), M['alu'], None, seg=12)
 
 
 DX = -0.72
@@ -1218,7 +1226,7 @@ def build_display(M, img_mat):
     L = bpy.data.lights.new('display_spill', 'AREA')
     L.shape = 'RECTANGLE'
     L.size, L.size_y = w, h
-    L.energy = 30.0
+    L.energy = 70.0
     L.color = (0.55, 0.72, 1.0)
     ob = link_obj(bpy.data.objects.new('display_spill', L))
     ob.location = (DX, YF - 0.12, zc)
@@ -1344,7 +1352,7 @@ def build_person(M, name, loc, rot_deg, style, voxel):
 # ----------------------------------------------------------------------------------------------
 # the hologram: agent node graph (3-fold symmetric so a 120-degree turn per loop is seamless)
 # ----------------------------------------------------------------------------------------------
-G_CENTRE = Vector((0.55, 5.5, 2.22))
+G_CENTRE = Vector((0.55, 5.5, 2.14))
 G_SCALE = 1.0
 K_PULSE = 3                 # pulse cycles per loop (3.33 s each)
 LEAF_PH = (0.0, 0.05, 0.10)
@@ -1423,9 +1431,9 @@ def build_graph(M):
     mats['top'], _ = holo_mat('holo_top', HC['cyan'], 6.0, 1.0)
     mats['hot'], _ = holo_mat('holo_hot', HC['white'], 7.0, 0.8)
     mats['core'], core_s = holo_mat('holo_core', HC['gold'], 14.0, 0.7)
-    mats['core_glow'], core_g = holo_mat('holo_core_glow', HC['gold'], 2.2, 3.2, 0.7)
+    mats['core_glow'], core_g = holo_mat('holo_core_glow', HC['gold'], 2.2, 3.5, 0.45)
     mats['ring'], _ = holo_mat('holo_ring', HC['gold'], 7.0, 1.2)
-    mats['base'], _ = holo_mat('holo_base', HC['cyan'], 0.7, 1.4, 0.7)
+    mats['base'], _ = holo_mat('holo_base', HC['cyan'], 0.45, 1.4, 0.6)
     mats['pulse'], _ = holo_mat('holo_pulse', HC['white'], 22.0, 1.0)
     mats['pulse_glow'], _ = holo_mat('holo_pulse_glow', HC['cyan'], 3.0, 2.6, 0.8)
 
@@ -1471,10 +1479,10 @@ def build_graph(M):
     holo_only(obj_from_bm('hub_halos', bm, mats['main'], spin, smooth=True))
     # gold core: bright sphere, soft glow shell, two horizontal rings (rotationally symmetric)
     bm = bmesh.new()
-    bm_ball(bm, (0, 0, 0), 0.082, 32)
+    bm_ball(bm, (0, 0, 0), 0.075, 32)
     holo_only(obj_from_bm('core', bm, mats['core'], spin, smooth=True))
     bm = bmesh.new()
-    bm_ball(bm, (0, 0, 0), 0.19, 32)
+    bm_ball(bm, (0, 0, 0), 0.125, 32)
     holo_only(obj_from_bm('core_glow', bm, mats['core_glow'], spin, smooth=True))
     bm = bmesh.new()
     bm_torus(bm, (0, 0, 0), 0.155, 0.0032, n1=64, n2=6)
@@ -1568,7 +1576,7 @@ def build_lights(M):
     for x in (-2.35, 2.35):
         for i, y in enumerate(ROWS):
             s = bpy.data.lights.new('down', 'SPOT')
-            s.energy = 115.0 + 10.0 * i
+            s.energy = 150.0 + 12.0 * i
             s.color = kelvin(3100)
             s.spot_size = math.radians(80)
             s.spot_blend = 0.75
@@ -1595,7 +1603,7 @@ def build_lights(M):
 # camera & animation
 # ----------------------------------------------------------------------------------------------
 CAM_BASE = Vector((-0.30, -0.95, 1.45))
-CAM_TGT = Vector((0.12, 8.0, 1.70))
+CAM_TGT = Vector((0.12, 8.0, 1.58))
 
 
 def cam_state(f):
@@ -1632,7 +1640,7 @@ def animate(cam, graph, people):
         breath = 0.5 + 0.5 * math.sin(2 * th * 2)
         core_s.default_value = 16.0 * (1.0 + 0.5 * fl + 0.08 * breath)
         core_s.keyframe_insert('default_value', frame=f)
-        core_g.default_value = 2.6 * (1.0 + 0.8 * fl + 0.1 * breath)
+        core_g.default_value = 1.6 * (1.0 + 0.8 * fl + 0.1 * breath)
         core_g.keyframe_insert('default_value', frame=f)
         Lg.energy = 14.0 * (1.0 + 0.9 * fl)
         Lg.keyframe_insert('energy', frame=f)
@@ -1799,7 +1807,7 @@ def setup_render(res, samples, preview):
             break
         except Exception:
             continue
-    vs.exposure = 1.0
+    vs.exposure = 1.3
     vs.gamma = 1.0
 
 def finish(raw_path, out_path, frame):
