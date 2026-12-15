@@ -1,0 +1,37 @@
+{
+  "slug": "team-workshop",
+  "key": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "says": "A mixed regional team of engineers and sales people works together on an AI system in a modern Gulf office: local talent around one table, the shared plan on the wall.",
+  "topics": [
+    "regional AI companies",
+    "teams and hiring",
+    "jobs for local talent",
+    "engineering teams",
+    "sales and go-to-market",
+    "AI adoption in enterprises",
+    "workshops and planning",
+    "Gulf startups",
+    "knowledge work"
+  ],
+  "avoid": "Lines about layoffs or AI replacing people, about data centres, chips or energy, about a named company or a specific product launch, and about individuals (no faces are ever shown).",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 83,
+  "sec_per_frame_1440": 88,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "warm white 2900-3400K",
+    "lattice backlight 2300K",
+    "dusk sky indigo #0B1A4A to violet-rose horizon"
+  ],
+  "lens": "40mm f/1.4, 7 blades, focus on the wall screen (~7.4 m); near team members fall outside the depth of field",
+  "timing_note": "GitHub runner timing.txt, incl. scene build: 1440p 88 s (81 s render-only) on AMD EPYC 9V45 x4; an EPYC 9V74 x4 runner took 134 s for the near-identical config. 1080p stills 82-83 s on INTEL XEON PLATINUM 8573C x4. Above the 60 s target, inside the 90 s cap of the 16-spp sample floor.",
+  "loop_check": "wall_ui(301)==wall_ui(1) exactly (max diff 0.0); cam_state(301)==cam_state(1). Runner frames 298,299,300,1,2 at 960x540: consecutive whole-frame mean diffs 4.14/4.12/4.11/4.09 (grain + motion) and the same per crop (screen 2.8, left people 4.1, right people 3.3); zoomed crop strips inspected by eye: packets, people and camera continue smoothly across 300->1, no pops."
+}
