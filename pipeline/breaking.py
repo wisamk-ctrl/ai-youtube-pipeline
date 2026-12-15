@@ -197,10 +197,19 @@ def stale(event_date: str, now: datetime, max_days: float) -> int | None:
     return age if age > max_days else None
 
 
+def topic(group: list[dict[str, Any]], topic_words: dict[str, list[str]]) -> str:
+    """The first topic of `topic_words` (social.topic_words) with a word in any of the story's headlines."""
+    text = " ".join(d.get("title") or "" for d in group).lower()
+    return next((t for t, ws in topic_words.items() if any(str(w).lower() in text for w in ws)), "")
+
+
 def candidates(state: dict[str, Any], now: datetime, done: set[str], hours: float = 8,
-               recent: list[str] | None = None) -> list[list[dict[str, Any]]]:
+               recent: list[str] | None = None, topic_words: dict[str, list[str]] | None = None,
+               prefer: list[str] | None = None, other_min: int = 0) -> list[list[dict[str, Any]]]:
     """Stories flagged in the last `hours`, each as its articles (with text), strongest first. A story drafted in
-    the last few days under other headlines (`recent`) is left out."""
+    the last few days under other headlines (`recent`) is left out. With `prefer` (breaking.prefer_topics), stories
+    on those topics go first and a story on any other topic needs `other_min` outlets (channel review 2026-12-15:
+    breaches and money beat launches on TikTok, Facebook and YouTube Shorts; founder: "shift the mix")."""
     since = (now - timedelta(hours=hours)).isoformat(timespec="minutes")
     pool = [d for d in _items(state) if (d.get("first_seen") or "") >= since]
     flagged = [d for d in pool if d.get("flagged")]
@@ -228,7 +237,13 @@ def candidates(state: dict[str, Any], now: datetime, done: set[str], hours: floa
         rich = [d for d in g if len(d.get("summary") or "") >= MIN_TEXT]
         if rich:
             out.append(sorted(g, key=lambda d: -len(d.get("summary") or "")))
-    out.sort(key=lambda g: (-len({d["source"] for d in g}), -max(len(d.get("summary") or "") for d in g)))
+    if prefer:
+        liked = {id(g[0]): topic(g, topic_words or {}) in prefer for g in out}
+        out = [g for g in out if liked[id(g[0])] or len({d["source"] for d in g}) >= other_min]
+    else:
+        liked = {}
+    out.sort(key=lambda g: (not liked.get(id(g[0]), True), -len({d["source"] for d in g}),
+                            -max(len(d.get("summary") or "") for d in g)))
     return out
 
 
@@ -520,7 +535,9 @@ def run(cfg: dict[str, Any], state: dict[str, Any], client, now: datetime | None
     today = {v["week"] for v in done["stories"].values()
              if str(v.get("at", "")).startswith(f"{now:%Y-%m-%d}") and v.get("week") and not v.get("by_hand")}
     recent = recent_titles(done, now, float(b.get("repeat_days", 4)))
-    groups = candidates(state, now, set(done["stories"]), float(b.get("hours", 8)), recent)
+    groups = candidates(state, now, set(done["stories"]), float(b.get("hours", 8)), recent,
+                        (cfg.get("social") or {}).get("topic_words") or {}, b.get("prefer_topics") or [],
+                        int(b.get("other_topics_min_sources", 0)))
     limit = daily_limit(b, now)
     if len(today) >= limit:
         # 2026-11-23: three small stories used the day's limit and "Jensen Huang returns as CEO" (covered by many

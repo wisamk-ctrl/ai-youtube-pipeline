@@ -16,6 +16,7 @@ founder's word.
 | First line straight to the point, with the concrete consequence and a named company | Instagram review 2026-12-13 | `breaking.SHAPE` |
 | One clip per 20 h across the queue; the other language 24 h later | Instagram review 2026-12-13 | `social.min_gap_hours`, `twin_gap_hours` |
 | The opening (A/B/C) is under test until 23 Dec; the winner becomes `post.shorts.hook_variant` | TikTok review, test 1 | `post.shorts.hook_test` |
+| Breaking Shorts on security and money stories first; another topic needs 3 outlets | Channel review 2026-12-15: 2-10x the views of launches on TikTok, Facebook, YouTube Shorts (founder: "shift the mix") | `breaking.prefer_topics`, `other_topics_min_sources` |
 
 ## TikTok
 

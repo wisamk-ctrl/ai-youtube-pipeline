@@ -284,3 +284,23 @@ def test_the_gitex_week_limit_ends_on_friday():
     assert breaking.daily_limit(b, datetime(2026, 12, 11, 19, 59, tzinfo=timezone.utc)) == 3   # 23:59 Dubai
     assert breaking.daily_limit(b, datetime(2026, 12, 11, 20, 0, 1, tzinfo=timezone.utc)) == 2
     assert breaking.daily_limit({"max_per_day": 2}, datetime(2026, 12, 8, tzinfo=timezone.utc)) == 2
+
+
+def test_candidates_put_security_and_money_first_and_need_more_outlets_for_other_topics():
+    # Channel review 2026-12-15 (founder: "shift the mix"): breaches and money beat launches on TikTok, Facebook
+    # and YouTube Shorts. Preferred topics go first; another topic needs `other_min` outlets to be drafted at all.
+    words = {"security": ["breach"], "money": ["ipo"]}
+    st = {"items": {d["id"]: d for d in [
+        item(1, "Acme launches a new model for coders", "Verge"),
+        item(2, "Acme launches a new model for coders today", "Wired"),
+        item(3, "Acme launches new model for coders, report", "Reuters"),
+        item(4, "Bank hit by data breach at its call centre", "BBC"),
+        item(5, "Lab sets IPO price for its listing next week", "FT"),
+        item(6, "Startup opens a small chat feature for teams", "Blog"),
+    ]}}
+    c = breaking.candidates(st, NOW, set(), topic_words=words, prefer=["security", "money"], other_min=3)
+    heads = [g[0]["title"] for g in c]
+    assert heads[:2] == ["Bank hit by data breach at its call centre", "Lab sets IPO price for its listing next week"]
+    assert heads[2].startswith("Acme launches")                  # three outlets: big enough without the topic
+    assert not any(h.startswith("Startup opens") for h in heads)  # one outlet, other topic: not drafted
+    assert len(breaking.candidates(st, NOW, set())) == 4           # no preference set: unchanged behaviour
