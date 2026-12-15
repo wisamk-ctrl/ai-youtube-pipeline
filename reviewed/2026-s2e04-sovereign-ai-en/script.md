@@ -47,13 +47,13 @@ In plain words, no other country's law should be able to reach the data or the m
 
 [Pause]
 
-[Visual: title Carnegie: design, develop and govern]
+[Visual: list Carnegie: a state's ability to | Design | Develop | Govern]
 The Carnegie Endowment, a Washington think tank, puts it in similar terms.
 It speaks of a nation's ability to "independently design, develop, and govern AI systems."
 [Visual: stock engineers reviewing a system design on a whiteboard]
 Notice what none of these definitions says: that a country must make everything itself.
 
-[Visual: title The AI stack: six layers]
+[Visual: list The AI stack: six layers | Chips | Data centres | Cloud | Models | Data | People]
 To see what "your own AI" involves, picture AI as a stack, six layers high. [Pause]
 [Visual: stock GPU chip close-up on a motherboard]
 At the bottom are chips, the specialised processors called GPUs that do the heavy maths.
@@ -117,7 +117,7 @@ Keep that phrase in mind. It comes back at the end.
 [Visual: stock digital globe with network connections]
 If no country can own every layer, why is everyone chasing it?
 
-[Visual: title Four motives]
+[Visual: list Four motives | National security | Economic competitiveness | Language and culture | A say in global rules]
 Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says these motives point to a deeper concern: dependence.
 
 [Visual: stock government data centre with secure access control]
@@ -247,7 +247,7 @@ PIF, Saudi Arabia's Public Investment Fund, says the 2024 Global AI Index ranked
 
 [Visual: stock Riyadh business district towers at night]
 In May 2025, Saudi Arabia launched HUMAIN under PIF.
-[Visual: stock oil refinery towers at dusk]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
 
 [Pause]
@@ -291,7 +291,7 @@ Qatar's Minister of Communications and Information Technology, His Excellency Mo
 
 [Pause]
 
-[Visual: title Three routes compared]
+[Visual: list Three routes compared | UAE: early US partners | Saudi: one national champion | Qatar: later start, investment]
 So put the three side by side.
 [Visual: stock Abu Dhabi corniche skyline at dusk]
 The UAE moved early and picked its partners: Microsoft, OpenAI and other US firms.
@@ -321,7 +321,7 @@ Countries in the middle tier would have faced chip limits, many for the first ti
 
 [Visual: source 026f9946cb]
 TechCrunch gave examples. Japan and South Korea were in the top tier, with no restrictions.
-[Visual: title Middle tier: Mexico, Portugal | Bottom tier: China, Russia]
+[Visual: list Diffusion Rule tiers | Middle: Mexico, Portugal | Bottom: China, Russia]
 Mexico and Portugal were in the middle tier. China and Russia were in the bottom tier, with tighter controls.
 [Visual: title "Dozens of countries" downgraded, said Commerce]
 The Commerce Department later said the rule would have downgraded "dozens of countries" to "second-tier status."
@@ -397,10 +397,10 @@ In July 2026, Under Secretary Jeffrey Kessler, head of Commerce's Bureau of Indu
 
 [Visual: title Diffusion Rule rescinded, November 2026]
 Then, in November 2026, a new US rule formally rescinded the Diffusion Rule.
-[Visual: stock network engineers in a data center control room]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 Instead of tiers, it controls specific destinations and data centres selling large amounts of compute to China-headquartered firms.
 
-[Visual: title New licences: Brazil, Indonesia, Malaysia, Singapore, Thailand]
+[Visual: list New licence requirements | Brazil | Indonesia | Malaysia | Singapore | Thailand]
 New licence requirements apply to Brazil, Indonesia, Malaysia, Singapore and Thailand. EY says the reason given is diversion risk.
 [Visual: stock cargo containers being loaded onto a ship]
 Diversion means chips sold to one country end up somewhere they were not meant to go.
@@ -414,7 +414,7 @@ Comments on the rule are open until 19 January 2027, so details can still change
 [Visual: title Licence needed, approval presumed]
 According to the consultancy EY, the UAE still needs a licence, but approval is presumed.
 [Visual: stock office workers in a modern Abu Dhabi tower]
-And its approved companies keep their exemption.
+And its approved companies keep their exemption. That is where things stand in mid-December 2026.
 
 [Pause]
 
@@ -443,7 +443,7 @@ It notes that Gulf investors "have been able to use sovereign wealth to take pos
 [Visual: title Owned and rented layers]
 Finally, the hard question: which layers can a country really own?
 
-[Visual: stock unfinished concrete building construction]
+[Visual: list Brookings warns of | Protectionism | Fragmented standards | Stranded public investment]
 Brookings warns that sovereign AI can become "a vehicle for protectionism," fragmented standards, and "stranded public investment." [Pause]
 [Visual: stock network cables plugged into a server switch]
 And analysts at the IISS and Carnegie note that the new partnerships also create new dependencies.
@@ -508,7 +508,7 @@ So the same sovereignty test now applies to Gulf firms building abroad.
 
 [On-Screen Text: Control · Steer · Depend (Tony Blair Institute)]
 
-[Visual: title Control, steer, depend]
+[Visual: list Control, steer, depend | Control: critical systems | Steer: laws and procurement | Depend: on negotiated terms]
 So what does a working plan look like? The Tony Blair Institute offers a simple tool: control, steer, depend.
 [Visual: stock encrypted data protection animation]
 Control critical systems, such as sensitive data.
@@ -554,20 +554,26 @@ But every good CIO asks a vendor one question: what happens if this relationship
 
 [Visual: stock semiconductor wafer production line]
 Countries are no different. Chips, for example: most countries get them from a few suppliers. [Pause]
-[Visual: title Data, Arabic models, people]
+[Visual: list Layers that can be owned | Data | Open Arabic models | People]
 But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd look for real sovereignty. [Pause]
 [Visual: stock young Arab engineers coding in an office]
 And it makes me proud that Arabic models are already being built here, by teams in this region. The model built today is impressive, but what lasts is the team that knows how to build the next one.
 
 [Section: The bottom line]
 
-[Visual: title Three things to remember]
+[Visual: list Three things to remember | Sovereignty is a spectrum | Three Gulf routes | Chips with conditions]
 Three things to remember.
 
 [Visual: title 1. A spectrum]
 First, sovereign AI is a spectrum, not total self-sufficiency.
 [Visual: stock policy experts in a panel discussion]
 As Brookings put it, it's about independent decisions, not autarky.
+[Visual: number more than 90 per cent | of global AI data-centre capacity, US and China]
+Remember the opening figure: the US and China hold more than 90 per cent of global AI data-centre capacity.
+[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+So the Gulf, like most of the world, will depend on others for that layer. The question is on whom, and on what terms.
+[Visual: title Managed interdependence]
+That is the managed interdependence we said we would come back to.
 
 [Visual: title 2. Three routes]
 Second, the UAE, Saudi Arabia and Qatar all have big compute plans and Arabic models.

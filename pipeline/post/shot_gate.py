@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from pipeline.script_format import count_spoken_words, extract_shots
 
-CARDS = ("title", "number", "source", "timeline", "map")
+CARDS = ("title", "number", "source", "timeline", "map", "list")
 LONG_VIDEO_SHOTS = 20
 
 

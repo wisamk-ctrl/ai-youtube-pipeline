@@ -237,7 +237,7 @@ HOUSE_EXTRA = ["glowing fiber optic cables, macro",
                "server room corridor, slow walk"]
 
 
-CHARTS = ("timeline", "map")                 # charts.yaml explainer charts (2026-11-30)
+CHARTS = ("timeline", "map", "list")         # charts.yaml explainer charts (2026-11-30); a list card builds in like one (2026-12-15)
 CARDS = ("source", "number", "title") + CHARTS
 
 

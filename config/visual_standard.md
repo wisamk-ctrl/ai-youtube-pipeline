@@ -49,6 +49,9 @@ shot-list check enforces its numbers. Change it here only.
 - **A tangle of dates or of who-owns-whom gets a chart** (founder 2026-11-30): a timeline or a relationship map,
   drawn from the week's `reviewed/<week>/charts.yaml`, only where the narration is about what the chart shows. It
   builds in (axis then events; boxes then labelled lines) and stays 6–10 s so it can be read; at most once each.
+- **Several things named in one line get one list card** (founder 2026-12-15): `[Visual: list <title> | item | …]`,
+  2–6 short items numbered in the order they are said, building in one by one, held 6–10 s like a chart; e.g. the six
+  layers, the four reasons, the three takeaways.
 - **Cards animate**: a ~1 s intro (the card lifts in, the key line's gold highlight sweeps from the
   right, the source line appears; a number counts up), then a slow push-in that drifts sideways.
   Never a frozen still.
@@ -92,6 +95,8 @@ shot-list check enforces its numbers. Change it here only.
 - `[Visual: generated <English scene>]` — e.g. `[Visual: generated glowing server hall at night, slow dolly]`.
 - `[Visual: timeline <id>]` / `[Visual: map <id>]` — a chart from `reviewed/<week>/charts.yaml`, e.g.
   `[Visual: map g42-family]`; only ids that file holds (schema in `pipeline/post/charts.py`).
+- `[Visual: list <title> | <item> | <item>]` — several things on one card, e.g.
+  `[Visual: list ست طبقات | الشرايح | مراكز البيانات | الكلاود | الموديلات | البيانات | الناس]`.
 - `[Corner: <same forms as Visual>]` — that visual with the presenter in the corner circle (full-screen while the circle is off).
 Each marker sits on its own line directly before the sentence where the shot starts. A shot
 lasts until the next shot marker.

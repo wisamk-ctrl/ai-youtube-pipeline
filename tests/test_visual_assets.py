@@ -135,3 +135,23 @@ def test_a_two_word_search_needs_both_words_in_the_tags():
     assert relevance("cell tower", "cell tower, antenna, telecommunication") == 2
     assert relevance("data center", "data center, server, rack") == 2
     assert relevance("microchip", "microchip, processor") == 1          # one word: one is enough
+
+
+def test_a_list_card_names_each_thing_in_order_and_reads_in_its_language():
+    """Founder 2026-12-15: when the narration names several things (six layers, four reasons), all of them appear on
+    one card, numbered in the order they are said."""
+    from pipeline.post import visual_assets as va
+    from pipeline.script_format import parse_shot
+    assert parse_shot("Visual: list Four reasons | Security | Economy | Language | Rules") == (
+        "visual", "list", "Four reasons | Security | Economy | Language | Rules")
+    title, items = va.list_items("الطبقات | الشرايح | مراكز البيانات | الكلاود | الموديلات | البيانات | الناس | زيادة")
+    assert title == "الطبقات" and len(items) == va.LIST_MAX and items[0] == "الشرايح"
+    page = va.list_html(title, items, 1280, 720)
+    assert 'dir="rtl"' in page and page.index("الشرايح") < page.index("الناس") and "زيادة" not in page
+    assert 'dir="ltr"' in va.list_html("Four reasons", ["Security", "Economy"], 1280, 720)
+    assert va.list_intro(6) > va.list_intro(2)
+
+
+def test_a_list_card_counts_as_a_card_for_holding_and_the_shot_check():
+    from pipeline.post import shot_gate, visuals
+    assert "list" in visuals.CARDS and "list" in visuals.CHARTS and "list" in shot_gate.CARDS

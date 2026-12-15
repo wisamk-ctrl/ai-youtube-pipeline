@@ -221,6 +221,42 @@ def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
                  theme=t)
 
 
+LIST_MAX = 6
+
+
+def list_items(payload: str) -> tuple[str, list[str]]:
+    """`[Visual: list <title> | item | item …]` → (title, items): the several things a line names, on one card
+    (founder 2026-12-15: "when we say there are six layers, show the six layers in one shot"). At most LIST_MAX."""
+    parts = [p.strip() for p in payload.split("|")]
+    return parts[0], [p for p in parts[1:] if p][:LIST_MAX]
+
+
+def list_intro(items: int) -> float:
+    """Seconds the build-in takes: the title, then one item every 0.45 s."""
+    return 0.6 + 0.45 * max(1, items)
+
+
+def list_html(title: str, items: list[str], w: int, h: int, theme: Theme | None = None) -> str:
+    """The title, then the items numbered in order, each rising in after the one before it. Two columns past four
+    items so six still read on a phone; text aligns to the start of its own language (Arabic right, English left)."""
+    t = theme or HOUSE
+    n = len(items)
+    cols = 2 if n > 4 else 1
+    size = h * (0.06 if cols == 1 else 0.055)
+    rtl = bool(ARABIC.search(title + " ".join(items)))
+    rows = "".join(
+        f'<li style="animation-delay:{0.6 + 0.45 * k:.2f}s"><b>{k + 1}</b><span>{html.escape(it)}</span></li>'
+        for k, it in enumerate(items))
+    css = f""".t{{position:absolute;inset:0;padding:{h * 0.16:.0f}px {w * 0.08:.0f}px {h * 0.2:.0f}px;display:flex;flex-direction:column;justify-content:center;gap:{h * 0.045:.0f}px}}
+.p{{font:800 {h * 0.08:.0f}px/1.1 {t.display};letter-spacing:-.02em;text-align:start;max-width:{w * 0.84:.0f}px}}
+ol{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat({cols},1fr);grid-template-rows:repeat({-(-n // cols)},auto);grid-auto-flow:column;gap:{h * 0.03:.0f}px {w * 0.05:.0f}px}}
+li{{display:flex;align-items:baseline;gap:{w * 0.015:.0f}px;font:600 {size:.0f}px/1.2 {t.body};animation:rise .4s cubic-bezier(.2,.7,.2,1) both}}
+li b{{font:800 {size:.0f}px/1 {t.display};color:{t.accent};min-width:1.1em}}"""
+    d = "rtl" if rtl else "ltr"
+    return _page(f'<div class="t" dir="{d}"><div class="p">{html.escape(title)}</div><ol dir="{d}">{rows}</ol></div>',
+                 w, h, css, theme=t)
+
+
 NUM_RE = re.compile(r"^(?P<pre>[^\d]*)(?P<num>\d[\d,]*(?:\.\d+)?)(?P<post>.*)$")
 
 
@@ -1599,6 +1635,20 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     s.notes.append(f"{s.kind} «{s.payload}» ({charts_mod.content_hash(spec)})")
                     # keyed by the chart's content (and the page drawn from it): an edit to charts.yaml re-renders
                     clips[n] = cached(("chart", s.kind, charts_mod.content_hash(spec), page), need, made_frames,
+                                      lambda r, page=page, fdir=fdir, secs=secs, dest=dest, intro=intro: card_clip(
+                                          fdir, r.animate(page, fdir, round(secs * fps), fps, intro=intro),
+                                          secs, dest, w, h, fps, drift=CARD_DRIFT),
+                                      (n, s, secs, dest))
+                elif s.kind == "list":
+                    title, items = list_items(s.payload)
+                    if lang == "en" and ARABIC.search(s.payload):
+                        clips[n] = house(n, s, secs, dest, title, "Arabic on a list card in an English week")
+                        continue
+                    page = list_html(title, items, w, h, theme)
+                    intro = list_intro(len(items))
+                    fdir = work / f"shot_{n:03d}_frames"
+                    s.notes.append(f"list «{title}» ({len(items)} items)")
+                    clips[n] = cached(("list", page), need, made_frames,
                                       lambda r, page=page, fdir=fdir, secs=secs, dest=dest, intro=intro: card_clip(
                                           fdir, r.animate(page, fdir, round(secs * fps), fps, intro=intro),
                                           secs, dest, w, h, fps, drift=CARD_DRIFT),
