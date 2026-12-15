@@ -182,12 +182,12 @@ def lathe_plate(name, col):
     b.inputs["Anisotropic"].default_value = 0.7
     tg = nb.N.new("ShaderNodeTangent"); tg.direction_type = 'RADIAL'; tg.axis = 'Z'; nb.L.new(tg.outputs[0], b.inputs["Tangent"])
     sm = nb.noise(oc, 30.0, 3.0, 0.6)
-    nb.L.new(nb.rng(sm, 0.35, 0.75, 0.28, 0.44), b.inputs["Roughness"])
+    nb.L.new(nb.rng(sm, 0.35, 0.75, 0.34, 0.5), b.inputs["Roughness"])
     return m
 
 M_COLUMN = anodised("column", "#2b2d33", (0.32, 0.46), 0.75)
 M_BRIGHT = anodised("bright", "#b9bcc2", (0.18, 0.3), 1.0)
-M_PLATE = lathe_plate("plate", "#8a8d93")
+M_PLATE = lathe_plate("plate", "#6c6f75")
 M_BASE = worn(mat("baseplate", "#1d1e22", 0.4, 0.6), 40.0, 0.32, 0.55, smudge=0.5)
 M_DARK = mat("recess", "#050506", 0.6)
 M_LEDA = mat("ledring", "#000000", 0.4, 0, "#3B82F6", 14.0)
@@ -197,6 +197,14 @@ M_GLASS = mat("glass", "#f2f7ff", 0.0)
 gb = M_GLASS.node_tree.nodes["Principled BSDF"]; gb.inputs["Transmission Weight"].default_value = 1.0; gb.inputs["IOR"].default_value = 1.52
 nbg = NB(M_GLASS.node_tree)
 nbg.L.new(nbg.rng(nbg.noise(nbg.coord("Object"), 60.0, 3.0, 0.6), 0.45, 0.8, 0.0, 0.035), gb.inputs["Roughness"])
+# inner light: a soft gold emission volume concentrated at the centre (the 'thinking' glow), strength animated
+_d = nbg.v('LENGTH', nbg.coord("Object"))
+_g = nbg.m('POWER', nbg.rng(_d, 0.0, 0.085, 1.0, 0.0), 3.0)
+_vs = nbg.N.new("ShaderNodeValue"); _vs.name = "vstr"; _vs.outputs[0].default_value = 6.0
+_ve = nbg.N.new("ShaderNodeEmission"); _ve.inputs["Color"].default_value = lin("#E8BE52")
+nbg.L.new(nbg.m('MULTIPLY', _g, _vs.outputs[0]), _ve.inputs["Strength"])
+nbg.L.new(_ve.outputs[0], nbg.N["Material Output"].inputs["Volume"])
+M_GLASS.cycles.volume_sampling = 'EQUIANGULAR'
 
 def heart_material():
     """gold heart: emission strongest facing the viewer (a glowing filament ball), strength animated"""
@@ -208,6 +216,7 @@ def heart_material():
     st = nt.nodes.new("ShaderNodeValue"); st.name = "str"; st.outputs[0].default_value = 10.0
     nb.L.new(nb.m('MULTIPLY', f, st.outputs[0]), em.inputs["Strength"])
     nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    m.cycles.emission_sampling = 'NONE'
     return m
 M_HEART = heart_material()
 
@@ -218,24 +227,20 @@ def wood_slats():
     wn = nb.N.new("ShaderNodeTexWhiteNoise"); wn.noise_dimensions = '3D'; nb.L.new(uv, wn.inputs["Vector"])
     st = nb.v('MULTIPLY', oc, (1.0, 1.0, 0.04))
     wv = nb.N.new("ShaderNodeTexWave"); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'
-    wv.inputs["Scale"].default_value = 90.0; wv.inputs["Distortion"].default_value = 6.0; wv.inputs["Detail"].default_value = 3.0
+    wv.inputs["Scale"].default_value = 90.0; wv.inputs["Distortion"].default_value = 6.0; wv.inputs["Detail"].default_value = 1.0
     nb.L.new(nb.v('ADD', st, nb.v('SCALE', wn.outputs["Color"], scale=3.0)), wv.inputs["Vector"])
     grain = wv.outputs["Fac"]
     c1 = nb.mix(wn.outputs["Value"], lin("#5a3d26"), lin("#7d5a3a"))
     col = nb.mix(nb.rng(grain, 0.2, 0.9, 0.0, 0.55), c1, [c * 0.55 for c in lin("#5a3d26")[:3]] + [1])
     nb.L.new(col, b.inputs["Base Color"])
     nb.L.new(nb.rng(grain, 0.2, 0.9, 0.42, 0.62), b.inputs["Roughness"])
-    nb.L.new(nb.bump(grain, 0.15, 0.0003), b.inputs["Normal"])
     return m
 M_OAK = wood_slats()
-M_FELT = worn(mat("felt", "#121214", 0.95), 900.0, 0.85, 1.0, bumpv=0.3, bscale=1800.0)
+M_FELT = mat("felt", "#121214", 0.95)
 
 def foam():
     """charcoal acoustic foam: open-cell voronoi bump, slight sheen, faded patches"""
     m = mat("foam", "#2a2a2e", 1.0); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]; oc = nb.coord("Object")
-    vo = nb.N.new("ShaderNodeTexVoronoi"); vo.feature = 'F1'; vo.inputs["Scale"].default_value = 700.0; nb.L.new(oc, vo.inputs["Vector"])
-    nb.L.new(nb.bump(vo.outputs["Distance"], 0.5, 0.0008), b.inputs["Normal"])
-    b.inputs["Sheen Weight"].default_value = 0.4; b.inputs["Sheen Roughness"].default_value = 0.6
     nz = nb.noise(oc, 3.0, 2.0, 0.5)
     nb.L.new(nb.mix(nb.rng(nz, 0.35, 0.7, 0, 1), lin("#232327"), lin("#34343a")), b.inputs["Base Color"])
     return m
@@ -247,7 +252,6 @@ def concrete():
     big = nb.noise(oc, 0.8, 4.0, 0.6); fine = nb.noise(oc, 90.0, 2.0, 0.5)
     nb.L.new(nb.mix(nb.rng(big, 0.3, 0.7, 0, 1), lin("#2b2b2f"), lin("#45454a")), b.inputs["Base Color"])
     nb.L.new(nb.rng(nb.m('ADD', big, nb.m('MULTIPLY', fine, 0.4)), 0.4, 1.0, 0.28, 0.62), b.inputs["Roughness"])
-    nb.L.new(nb.bump(fine, 0.08, 0.0005), b.inputs["Normal"])
     return m
 M_FLOOR = concrete()
 
@@ -282,7 +286,7 @@ core.modifiers.new("bv", 'BEVEL').width = 0.0012
 core.modifiers["bv"].segments = 2; core.modifiers["bv"].limit_method = 'ANGLE'
 core.location = (0, 0, CZ); core.visible_shadow = False
 hv, hf = icosphere(3); hm = MB()
-for f in hf: hm.poly([hv[i] * 0.018 for i in f], 0)
+for f in hf: hm.poly([hv[i] * 0.012 for i in f], 0)
 heart = hm.obj("heart", [M_HEART], smooth_=True); heart.location = (0, 0, CZ); heart.visible_shadow = False
 hl = bpy.data.lights.new("heartl", 'POINT'); hl.color = lin("#E8BE52")[:3]; hl.shadow_soft_size = 0.03; hl.energy = 4.0
 hlo = bpy.data.objects.new("heartl", hl); sc.collection.objects.link(hlo); hlo.location = (0, 0, CZ)
@@ -370,6 +374,15 @@ for k in range(K):
 # ------------------------------------------------------------------ studio: slatted oak wall, felt, foam gobos, floor
 WALL_Y = 2.6
 fl = MB(); fl.box(-6, 6, -6, WALL_Y + 0.5, -0.02, 0.0, 0); fl.obj("floor", [M_FLOOR])
+def rug_mat():
+    """low-pile wool rug, charcoal-indigo: fibre-scale colour noise, worn path, slight sheen"""
+    m = mat("rug", "#1f2030", 0.95); nb = NB(m.node_tree); b = nb.N["Principled BSDF"]; oc = nb.coord("Object")
+    fib = nb.noise(oc, 400.0, 1.0, 0.5); blot = nb.noise(oc, 2.5, 2.0, 0.6)
+    col = nb.mix(nb.rng(fib, 0.3, 0.7, 0, 1), lin("#1a1b28"), lin("#2a2b3c"))
+    col = nb.mix(nb.rng(blot, 0.45, 0.75, 0, 0.5), col, lin("#34343f"))
+    nb.L.new(col, b.inputs["Base Color"]); b.inputs["Sheen Weight"].default_value = 0.3
+    return m
+rg = MB(); rg.lathe([(0.0, 0.006), (1.35, 0.006), (1.36, 0.003), (1.36, 0.0)], 160, 0); rg.obj("rug", [rug_mat()], smooth_=True)
 sl, fe = MB(), MB()
 PITCH, SW, SD = 0.045, 0.027, 0.018
 x = -3.0; i = 0
@@ -430,7 +443,7 @@ def add_light(name, kind, loc, energy, col, size=0.01, aim=None, spot=None):
 warm = (1.0, 0.82, 0.62)
 add_light("key", 'AREA', (-0.9, -0.7, 2.0), 90.0, warm, (0.7, 0.5), aim=(0, 0, CZ))                 # softbox, upper left
 add_light("rim", 'AREA', (0.9, 1.0, 1.6), 45.0, [0.78, 0.88, 1.0], (0.12, 1.0), aim=(0, 0, CZ))       # cool strip, behind right
-add_light("wash", 'AREA', (0.0, WALL_Y - 0.45, 3.1), 150.0, (1.0, 0.72, 0.48), (5.0, 0.12), aim=(0.0, WALL_Y, 1.2))  # grazing wall wash
+add_light("wash", 'AREA', (0.0, WALL_Y - 0.45, 3.1), 105.0, (1.0, 0.72, 0.48), (5.0, 0.12), aim=(0.0, WALL_Y, 1.2))  # grazing wall wash
 add_light("violet", 'AREA', (-2.0, 0.6, 1.8), 60.0, lin("#6A4BDC"), (1.5, 1.5), aim=(0.0, 1.5, 0.8))
 add_light("violet2", 'AREA', (2.2, 0.2, 1.2), 30.0, lin("#5a48c0"), (1.2, 1.2), aim=(0.0, 0.5, 0.9))
 add_light("azfill", 'AREA', (0.0, -0.3, 0.35), 6.0, lin("#3B82F6"), (0.8, 0.4), aim=(0, 0, 0.7))       # ring spill on the column
@@ -462,8 +475,9 @@ for f in range(-2, NF + 4):
     co.keyframe_insert("location", frame=f); co.keyframe_insert("rotation_euler", frame=f); cam.keyframe_insert("dof.focus_distance", frame=f)
     core.rotation_euler = (0.0, 0.0, math.radians(14.0) * math.sin(TAU * t)); core.keyframe_insert("rotation_euler", frame=f)
     pu = pulse(t)
-    hs.default_value = 2.0 * (0.6 + 0.55 * pu); hs.keyframe_insert("default_value", frame=f)
+    hs.default_value = 1.1 * (0.6 + 0.55 * pu); hs.keyframe_insert("default_value", frame=f)
     hl.energy = 2.5 * (0.55 + 0.6 * pu); hl.keyframe_insert("energy", frame=f)
+    vs = M_GLASS.node_tree.nodes["vstr"].outputs[0]; vs.default_value = 2.2 * (0.5 + 0.65 * pu); vs.keyframe_insert("default_value", frame=f)
     for k, (o, m) in enumerate(RINGS):
         p = (C * t + k / K) % 1.0
         shrink, flat, a, rot_, col = ring_state(p)
@@ -474,7 +488,7 @@ for f in range(-2, NF + 4):
         em = m.node_tree.nodes["em"]
         em.inputs["Strength"].default_value = 3.2 * a; em.inputs["Strength"].keyframe_insert("default_value", frame=f)
         em.inputs["Color"].default_value = col; em.inputs["Color"].keyframe_insert("default_value", frame=f)
-for owner in [co, cam, core, M_HEART.node_tree, hl] + [o.data.shape_keys for o, _ in RINGS] + [o for o, _ in RINGS] + [m.node_tree for _, m in RINGS]:
+for owner in [co, cam, core, M_HEART.node_tree, M_GLASS.node_tree, hl] + [o.data.shape_keys for o, _ in RINGS] + [o for o, _ in RINGS] + [m.node_tree for _, m in RINGS]:
     linearise(owner)
 # rings: no deformation blur across the wrap (p 1 -> 0 jumps radius); they are invisible there anyway, and the
 # per-frame keys make the blur between neighbouring frames correct everywhere else.
@@ -482,7 +496,7 @@ for owner in [co, cam, core, M_HEART.node_tree, hl] + [o.data.shape_keys for o, 
 # ------------------------------------------------------------------ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.12; cy.adaptive_min_samples = 4
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'ACCURATE'
 cy.max_bounces = 5; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 4; cy.volume_bounces = 0
