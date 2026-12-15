@@ -14,8 +14,8 @@ Drew the most:
 Drew the least:
 - Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
-- Meta Outage Hits WhatsApp in UAE (6)
 - OpenAI, Google Back NSA Warning (5)
+- Meta Outage Hits WhatsApp in UAE (4)
 - G42 Completes First 200MW Phase (3)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
@@ -33,7 +33,7 @@ Watched furthest (average share viewed):
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 95 views, 27% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 64 views, 21% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
-- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 35 views, 6% viewed on average, +0 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 36 views, 6% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 14 views, 35% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
