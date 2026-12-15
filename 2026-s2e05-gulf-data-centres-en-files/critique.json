@@ -1,0 +1,141 @@
+[
+  {
+    "scores": {
+      "hook": 10,
+      "clarity": 7,
+      "pacing": 5,
+      "flow": 10,
+      "arabic": 10,
+      "value": 10
+    },
+    "minimum": 5,
+    "verdict": "Strong hook, sourcing and regional lens, but it is written for the eye in places: long unbroken runs of figures need pauses, three number-heavy sentences need splitting, and one stray 'It' hands HUMAIN's deals to AWS.",
+    "defects": [
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "of 8,808 operational data centres worldwide in October 2025, only 600"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "about half as much again as the first estimate, of around 20 billion dollars in spring 2025"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "A sentence carrying three or more figures",
+        "quote": "In August 2026, AWS said it would make up to 50 megawatts available in the zone by 2028"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Pronoun whose referent could be two different things",
+        "quote": "It has a 1-gigawatt joint venture with stc"
+      },
+      {
+        "axis": "clarity",
+        "severity": "major",
+        "rule": "Name a non-specialist would not know, unexplained",
+        "quote": "as a company of the Public Investment Fund"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "I've worked in this region's technology business for most of my career"
+      },
+      {
+        "axis": "clarity",
+        "severity": "minor",
+        "rule": "Sentence over 25 words",
+        "quote": "If this helped, give the video a like, then subscribe"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "That second kind of work has a name: inference"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Who does what? According to the same group"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "When it was announced, that stage was expected to go live"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "He said the chips would be mostly NVIDIA's"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "At home, Khazna is developing large sites"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The global clouds are arriving too."
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The substations follow a 2023 agreement with Google Cloud"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "Two groups looked at the heat"
+      },
+      {
+        "axis": "pacing",
+        "severity": "major",
+        "rule": "More than 60 spoken words with no [Pause]",
+        "quote": "The company said its Saudi Arabia East region would have three"
+      }
+    ],
+    "worst_three": [
+      {
+        "where": "It has a 1-gigawatt joint venture",
+        "problem": "Coming right after AWS and the dollars-versus-megawatts aside, the listener hears 'It' as AWS, not HUMAIN, and misattributes the stc and AMD-Cisco ventures.",
+        "fix": "Rewrite as: 'HUMAIN also has a 1-gigawatt joint venture with stc, the Saudi telecoms group. [Pause] And it has another with the chipmaker AMD and Cisco.' Move this line directly after the AWS AI Zone lines, before the dollars-versus-megawatts reminder."
+      },
+      {
+        "where": "The global clouds are arriving too.",
+        "problem": "Nearly 100 words of dates, regions and dollar figures run with no breath, so the AWS and Microsoft region facts blur together.",
+        "fix": "Insert [Pause] after 'one country.' and after '5.3 billion dollars.' Then split the Microsoft line: 'Microsoft said in August 2026 that its Saudi Arabia East region would open in November. [Pause] As of early December, we found no official confirmation that either region has opened.'"
+      },
+      {
+        "where": "of 8,808 operational data centres worldwide",
+        "problem": "Three numbers in one breath (8,808, October 2025, 600) mean the comparison is lost on first hearing.",
+        "fix": "Split it: 'For comparison, the same study looked at every operational data centre in the world, about 8,800 of them. [Pause] Only 600 were in areas that hot.' Keep 'October 2025' on the on-screen card only. Also add a [Pause] after 'They found every UAE data centre sits in an area averaging above 27 degrees.'"
+      }
+    ],
+    "samples": [
+      {
+        "hook": 10,
+        "clarity": 7,
+        "pacing": 5,
+        "flow": 10,
+        "arabic": 10,
+        "value": 10
+      }
+    ],
+    "stable": true,
+    "language": "en"
+  }
+]

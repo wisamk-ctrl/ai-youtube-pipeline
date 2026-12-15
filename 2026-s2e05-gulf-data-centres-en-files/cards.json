@@ -7,59 +7,66 @@
     "png": "card_00_disclosure.png"
   },
   {
+    "kind": "onscreen",
+    "text": "Recorded 22 December 2026",
+    "at": 16.42,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
     "kind": "topic",
     "text": "The UAE bet: Stargate, Khazna, Microsoft",
-    "at": 133.32,
-    "seconds": 151.00000000000003,
+    "at": 196.66,
+    "seconds": 270.86,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Saudi Arabia's HUMAIN and the rest of the Gulf",
-    "at": 285.12,
-    "seconds": 108.59999999999998,
+    "at": 468.32,
+    "seconds": 220.29999999999995,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
-    "text": "Heat, water and resilience",
-    "at": 394.52,
-    "seconds": 90.62000000000002,
+    "text": "Where the power comes from",
+    "at": 689.42,
+    "seconds": 120.97999999999998,
     "png": "topic_03.png"
   },
   {
-    "kind": "onscreen",
-    "text": "ASHRAE range: 18–27°C | Every UAE data centre: area averaging above 27°C",
-    "at": 416.58,
-    "seconds": 6.0,
-    "png": "card_07_onscreen.png"
-  },
-  {
     "kind": "topic",
-    "text": "What it means for a business in the region",
-    "at": 485.94,
-    "seconds": 99.74000000000002,
+    "text": "Heat, water and resilience",
+    "at": 811.2,
+    "seconds": 194.48000000000008,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
-    "text": "Middle East capacity, H1 2026 (JLL): 1.6 GW live | 2.6 GW in development | 13.8 GW planned",
-    "at": 509.86,
+    "text": "ASHRAE range: 18–27°C | Every UAE data centre: area averaging above 27°C",
+    "at": 863.3,
     "seconds": 6.0,
     "png": "card_08_onscreen.png"
   },
   {
+    "kind": "topic",
+    "text": "What it means for a business in the region",
+    "at": 1006.48,
+    "seconds": 189.54000000000002,
+    "png": "topic_05.png"
+  },
+  {
     "kind": "onscreen",
-    "text": "Wissam's view",
-    "at": 546.02,
+    "text": "Middle East capacity, H1 2026 (JLL): 1.6 GW live | 2.6 GW in development | 13.8 GW planned",
+    "at": 1085.58,
     "seconds": 6.0,
     "png": "card_09_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 586.48,
-    "seconds": 48.24866699999991,
-    "png": "topic_05.png"
+    "at": 1196.82,
+    "seconds": 53.24633300000001,
+    "png": "topic_06.png"
   }
 ]

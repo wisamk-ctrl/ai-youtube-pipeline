@@ -2,70 +2,86 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 23.71
+      "seconds": 48.7
     },
     {
       "stage": "captions (Whisper + script alignment)",
-      "seconds": 120.86
+      "seconds": 217.17
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 150.83
+      "seconds": 318.56
     },
     {
       "stage": "edited cut",
-      "seconds": 72.36
+      "seconds": 49.91
     },
     {
       "stage": "cue cards",
-      "seconds": 8.75
+      "seconds": 9.92
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 65.99
+      "seconds": 124.81
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 83.68
+      "seconds": 176.14
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 63.75
+      "seconds": 72.27
     },
     {
       "stage": "thumbnails",
-      "seconds": 1.04
+      "seconds": 1.1
     },
     {
       "stage": "shorts",
-      "seconds": 107.71
+      "seconds": 103.35
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 121.37
-    },
-    {
-      "stage": "visuals: stock pick (+ late downloads)",
-      "seconds": 1.11
-    },
-    {
-      "stage": "visuals: photos",
-      "seconds": 0.7
+      "seconds": 2.56
     },
     {
       "stage": "visuals: generated motion",
-      "seconds": 40.18
+      "seconds": 53.38
+    },
+    {
+      "stage": "visuals: stock pick (+ late downloads)",
+      "seconds": 14.12
+    },
+    {
+      "stage": "visuals: stock encodes",
+      "seconds": 35.27
+    },
+    {
+      "stage": "visuals: photos",
+      "seconds": 1.03
     },
     {
       "stage": "visuals: cards, waited for after the last shot",
-      "seconds": 20.38
+      "seconds": 4.8
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 54.08
+      "seconds": 503.72
+    },
+    {
+      "stage": "final pass: piece keys",
+      "seconds": 0.62
+    },
+    {
+      "stage": "final pass: changed pieces (encode)",
+      "seconds": 135.62
+    },
+    {
+      "stage": "final pass: join pieces and sound",
+      "seconds": 39.22
     }
   ],
-  "total_s": 698.68
+  "total_s": 1121.93
 }

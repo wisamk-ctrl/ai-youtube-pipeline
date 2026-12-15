@@ -1,31 +1,34 @@
 [
   {
     "title": "The UAE bet: Stargate, Khazna, Microsoft",
-    "start": 132.65,
-    "end": 160.27,
+    "start": 195.95,
+    "end": 227.41,
     "file": "short_01.mp4",
-    "episode_start": 137.65,
+    "episode_start": 200.95,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_01_cover.png",
     "cover_style": "scene"
   },
   {
     "title": "Saudi Arabia's HUMAIN and the rest of the Gulf",
-    "start": 284.16,
-    "end": 314.75,
+    "start": 467.6,
+    "end": 496.23,
     "file": "short_02.mp4",
-    "episode_start": 289.16,
+    "episode_start": 472.6,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_02_cover.png",
     "cover_style": "scene"
   },
   {
-    "title": "Heat, water and resilience",
-    "start": 393.69,
-    "end": 417.93,
+    "title": "Where the power comes from",
+    "start": 688.75,
+    "end": 718.03,
     "file": "short_03.mp4",
-    "episode_start": 398.69,
+    "episode_start": 693.75,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_03_cover.png",
     "cover_style": "scene"
   }

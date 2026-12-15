@@ -6,32 +6,36 @@
     },
     {
       "title": "The UAE bet: Stargate, Khazna, Microsoft",
-      "start": 137.92
+      "start": 201.26
     },
     {
       "title": "Saudi Arabia's HUMAIN and the rest of the Gulf",
-      "start": 289.72
+      "start": 472.92
+    },
+    {
+      "title": "Where the power comes from",
+      "start": 694.02
     },
     {
       "title": "Heat, water and resilience",
-      "start": 399.12
+      "start": 815.8
     },
     {
       "title": "What it means for a business in the region",
-      "start": 490.54
+      "start": 1011.08
     },
     {
       "title": "The bottom line",
-      "start": 591.08
+      "start": 1201.42
     }
   ],
   "sting": {
-    "at": 23.893,
+    "at": 27.062,
     "seconds": 5.0
   },
   "end_card": {
-    "start": 640.15,
+    "start": 1255.47,
     "seconds": 15.0
   },
-  "duration": 655.15
+  "duration": 1270.47
 }
