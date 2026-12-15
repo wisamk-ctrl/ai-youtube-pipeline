@@ -98,3 +98,15 @@ GITEX: جَايْتِكْس
 قاطعة: قاطْعَة
 # 9:22 HUMAIN is said "Humane", one English word; the Arabic spelling came out as "Human".
 هيوماين: Humane
+# Language pass on the same script (2026-12-15): names the brace map catches only in part, so the voice said
+# half in Arabic, half in English ("أو تو O2 Global Energy", "ذا The Register"); the whole name is said in English.
+أو تو جلوبال إنرجي: O2 Global Energy
+ذا ريجستر: The Register
+# Every other brand is said in English; «إيه دبليو إس» was voiced as Arabic letters.
+إيه دبليو إس: AWS
+# «خزنة» after its first mention reads as "a safe"; the company is said in English every time.
+خزنة: Khazna
+# The minister's name reads right in Arabic; keep the brace map from voicing it in English.
+عمر سلطان العلماء: عمر سلطان العلماء
+# Founder 2026-12-15 (12:45): the Omani firm Mubbadrah, said in English, could not be caught; said as the Arabic word.
+مبادرة: مُبادَرة
