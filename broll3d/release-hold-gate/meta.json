@@ -1,0 +1,17 @@
+{
+  "slug": "release-hold-gate",
+  "key": "AI model capsules at sealed amber release gate, one held",
+  "says": "A dark, clean industrial release bay. Identical faceted crystal capsules, each glowing cyan from a layered core inside a machined steel cage, wait on rail carriers in a short queue before a monumental machined gate. The gate stays shut: a heavy lock hub across the seam carries an amber seal ring that breathes slowly. The lead capsule is held under an inspection gantry; a scan collar slides along it and bathes it in gold, and its core glows gold. Calm stillness, slow camera drift. Something is ready to go out but is not being let through yet.",
+  "topics": ["pausing an AI model release", "regulator halts or postpones a model launch", "company delays a model rollout", "safety checkpoint before release", "mandatory pre-release testing and evaluation", "red-teaming and audits before deployment", "release approval pending", "staged or gated releases", "models waiting for clearance"],
+  "avoid": "Lines about a model being released or shipped (the gate never opens); lines about chips, export controls or customs (use chip-export-gate); lines about multiple inspection stages or governance checklists (use governance-checks); lines about benchmark scores or numbers; lines about data centres, compute or energy; lines about a named company, country or person (no logos, flags or people in the shot); lines about security breaches or hacking.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 65,
+  "sec_per_frame_1440": 81,
+  "timing_note": "GitHub runner timing.txt, 16 spp, adaptive threshold 0.1, OIDN albedo+normal ACCURATE, light tree off. 1440: 81 s (run 49603253427, final scene apart from the seal emission value); an earlier run of nearly the same scene took 103 s (run 49601734466). 1080: 65-67 s on the final-stills run (49604883178); other runs of the same scene took 42-92 s. Runner speed varies up to ~2x.",
+  "loop_check": "Frames 298, 299, 300, 1, 2 at 960x540 (run 49598509540): per-step mean abs diff over the whole frame, the scan collar, the seal hub and the nearest capsule is the same across the seam (300->1: 0.74 / 0.94 / 1.72 / 0.98, neighbours 0.74-0.80 / 0.90-1.20 / 1.56-1.89 / 0.98-1.04), and zoomed crops of the collar and held capsule show no jump. Capsules never move; collar = 1 cosine stroke, seal = 2 breathing cycles, camera = 1 cosine cycle per 300 frames.",
+  "version": 3,
+  "colours": ["#22D3EE (queued capsule cores, cyan spill under the carriers)", "#F59E0B (gate seal ring and its floor wash, breathing)", "#D9B13B (held capsule core, scan collar band and gold inspection lights)", "#3B82F6 (azure/violet floor uplights grazing the concrete wall)", "cool white (gate graze light, high-bays)", "deep indigo ambient world + mist haze"]
+}
