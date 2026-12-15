@@ -36,7 +36,7 @@ X0, X1, Y0, Y1, RZ = -10.8, 10.8, -5.0, 20.6, 7.6
 WALL_Y = 20.0                                   # front face of the glass order wall
 WX0, WW, WZ0, WH = -8.0, 16.0, 1.45, 4.8        # wall extent (x from WX0, z from WZ0)
 DESK_ROWS = [0.6, 4.1, 7.6, 11.1]               # desk front edges (traders face the wall)
-BANK_X = [(-7.4, -1.0), (1.0, 7.4)]             # two desk banks either side of the centre aisle
+BANK_X = [(-8.3, -2.5), (2.5, 8.3)]             # two desk banks either side of a wide centre aisle
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -327,12 +327,12 @@ def city_mat():
 NB, MARG, GAP = 3, 0.30, 0.60
 BW = (WW - 2 * MARG - (NB - 1) * GAP) / NB      # 4.733 m per book
 PER = BW + GAP
-NR, RM = 10, 0.40                               # rows per book, top/bottom margin
+NR, RM = 14, 0.30                               # rows per book, top/bottom margin
 RP = (WH - 2 * RM) / NR                         # 0.40 m row pitch
-BH = 0.19                                       # bar height
+BH = 0.115                                      # bar height
 BX0, BTAIL = 0.42, 0.12                         # bar start inside a book, right margin
 LMAX = BW - BX0 - BTAIL
-SEG = 0.115                                     # allocation cells
+SEG = 0.075                                     # allocation cells
 
 def order_wall_mat():
     """LED wall behind structural glass. Three abstract order books side by side, ten rows each. Per row:
@@ -381,24 +381,24 @@ def order_wall_mat():
     # segmented gold cells (small dark gaps)
     sx = fract(x / SEG)
     cell = sstep(0.0, 0.06, sx) * (1.0 - sstep(0.94, 1.0, sx))
-    cell = 0.35 + 0.65 * cell
+    cell = 0.25 + 0.75 * cell
     # demand end-cap: a slightly brighter azure sliver at the order size
     cap = (1.0 - sstep(0.004, 0.016, fabs(x - dlen + 0.012))) * gt(dIn, 0.02)
     # growth head and settle swell
     head = fexp(-1.0 * powr(fabs(x - glen) / 0.07, 2.0)) * gt(glen - x, 0.0) * sstep(0.0, 0.04, gt_) * (1.0 - 0.75 * sstep(0.7, 1.0, gt_))
     settle = sstep(0.47, 0.50, c) * fexp(-1.0 * fmax(c - 0.50, 0.0) / 0.07) * 0.55
-    gold_i = gmask * cell * (1.0 + 1.6 * head + settle) * band * fo * inbook * inrow
+    gold_i = gmask * cell * (1.0 + 0.9 * head + settle) * band * fo * inbook * inrow
     dem_i = dmask * band * fo * inbook * inrow * (1.0 - gmask * 0.85) * (0.75 + 0.25 * h2)
     cap_i = cap * band * fo * inbook * inrow
     dot_d = fabs(lx - 0.17) * fabs(lx - 0.17) + vy * vy
     dot = (1.0 - sstep(0.0028, 0.0042, dot_d)) * inbook * inrow
     lane_i = lane * inbook * inrow
     col = colmul([0.006, 0.008, 0.022], X.op('ADD', 1.0, 0.0))                         # wall black level
-    col = coladd(col, colmul([0.010, 0.014, 0.040], lane_i))
-    col = coladd(col, colmul([c_ * 0.55 for c_ in lin("#3b82f6")[:3]], dem_i))
-    col = coladd(col, colmul([c_ * 1.1 for c_ in lin("#3b82f6")[:3]], cap_i))
-    col = coladd(col, colmul([c_ * 0.9 for c_ in lin("#22d3ee")[:3]], dot))
-    gcol = [c_ * 3.4 for c_ in lin("#d9b13b")[:3]]
+    col = coladd(col, colmul([0.006, 0.009, 0.026], lane_i))
+    col = coladd(col, colmul([c_ * 0.30 for c_ in lin("#3b82f6")[:3]], dem_i))
+    col = coladd(col, colmul([c_ * 0.8 for c_ in lin("#3b82f6")[:3]], cap_i))
+    col = coladd(col, colmul([c_ * 0.6 for c_ in lin("#22d3ee")[:3]], dot))
+    gcol = [c_ * 1.25 for c_ in lin("#d9b13b")[:3]]
     col = coladd(col, colmul(gcol, gold_i))
     col = colmul_sock(col, cab * seam)
     L.new(col, b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.0
@@ -521,7 +521,7 @@ while x < X1:
 mb.obj("ceiling", bevel=0.004)
 
 # downlights in the baffle gaps over the desks (the ones left on for the night)
-SPOTS = [(-4.3, 2.3), (4.3, 2.3), (-2.2, 5.8), (2.2, 5.8), (-4.3, 9.3), (4.3, 9.3), (0.0, 15.2), (-6.4, 13.0), (6.4, 13.0)]
+SPOTS = [(-5.4, 2.3), (5.4, 2.3), (-3.6, 5.8), (3.6, 5.8), (-6.6, 9.3), (6.6, 9.3), (0.0, 8.0), (0.0, 14.6), (-4.6, 14.0), (4.6, 14.0)]
 mb = MB()
 for sx, sy in SPOTS:
     mb.cyl((sx, sy, RZ - 0.02), 0.07, 0.02, M_DL_LENS, 20)
@@ -617,7 +617,7 @@ for ri_, dy in enumerate(DESK_ROWS):
         for lx_ in np.linspace(bx0 + 0.04, bx1 - 0.04, 5):
             mb.box((lx_, dy + 0.4, (DZ - 0.03) / 2), (0.04, 0.7, DZ - 0.03), M_BLACKSTEEL)      # slab legs
         mb.obj("desk_%d_%d" % (ri_, bi_), bevel=0.004)
-        n_st = 4
+        n_st = 3
         for j in range(n_st):
             sx = bx0 + (j + 0.5) * L_ / n_st
             hv = hash01(si, 1.3)
@@ -641,18 +641,18 @@ def light(name, kind, loc, energy, col, size=1.0, size_y=None, rot=(0, 0, 0), gl
 
 WARM = (1.0, 0.76, 0.52)
 for i, (sx, sy) in enumerate(SPOTS):
-    o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 900.0 + 200 * hash01(i, 9), WARM)
+    o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 1700.0 + 300 * hash01(i, 9), WARM)
     ld.spot_size = math.radians(38); ld.spot_blend = 0.55; ld.shadow_soft_size = 0.04
 # the wall's own glow on the room (the wall emission itself is not light-sampled): gold + a little azure
-WL_GOLD = light("wall_glow_gold", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 1100.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
-WL_AZ = light("wall_glow_azure", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 380.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_GOLD = light("wall_glow_gold", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 2600.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_AZ = light("wall_glow_azure", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 700.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
 # wall-washers grazing the fluted walnut on the left
 for i, wy in enumerate((0.5, 5.0, 9.5, 14.0)):
     o, ld = light("wash_left_%d" % i, 'SPOT', (X0 + 0.6, wy, RZ - 0.7), 380.0, WARM, rot=(0, math.radians(24), 0))
     ld.spot_size = math.radians(70); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.04
 # cool city glow through the windows and an indigo ambient fill (keeps the shadows in the brand)
 light("window_glow", 'AREA', (X1 + 0.6, 7.0, 3.4), 1100.0, lin("#4a5fd8"), 24.0, 6.5, rot=(0, math.radians(-90), 0), glossy=False)
-light("indigo_fill", 'AREA', (0.0, 7.0, RZ - 0.8), 160.0, lin("#4c46c8"), 16.0, 22.0)
+light("indigo_fill", 'AREA', (0.0, 7.0, RZ - 0.8), 380.0, lin("#4c46c8"), 16.0, 22.0)
 
 # world: near-black indigo
 w = bpy.data.worlds.new("night"); sc.world = w
@@ -665,10 +665,10 @@ w.mist_settings.start = 3.0; w.mist_settings.depth = 26.0; w.mist_settings.fallo
 
 # ================================================================== camera: a small closed drift down the centre aisle
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
-cam_d.lens = 35.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
+cam_d.lens = 38.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
 cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.2; cam_d.dof.aperture_blades = 7; cam_d.dof.aperture_rotation = 0.25
-C_MID = Vector((0.0, -1.6, 1.52))
-LOOK = Vector((0.0, WALL_Y, 3.55))
+C_MID = Vector((0.0, -1.6, 2.05))
+LOOK = Vector((0.0, WALL_Y, 3.1))
 FOCUS_PT = Vector((0.0, WALL_Y, WZ0 + WH / 2))
 SWAY, PUSH = 0.42, 0.30
 def cam_at(f):
