@@ -1589,42 +1589,6 @@ def build_person(M, name, loc, rot_deg, style, cloth='shirt', pose='lap', table_
     return root, body
 
 
-def build_presenter(M, loc):
-    """Standing woman in abaya and shayla at the wall screen, back to camera, explaining with a low open hand,
-    a slim tablet in the other hand."""
-    root = empty('presenter', loc=loc)
-    body = empty('presenter_body', parent=root)
-    cl = bmesh.new()
-    bm_capsule(cl, (0, 0.0, 0.05), (0, 0.0, 1.10), 0.25, 0.165)
-    bm_ellip(cl, (0, 0.0, 1.20), (0.18, 0.115, 0.2))
-    for sx in (-1, 1):
-        bm_ellip(cl, (0.16 * sx, 0.0, 1.37), (0.075, 0.07, 0.06))
-    # left arm: holding a tablet against the body
-    bm_capsule(cl, (-0.2, 0.0, 1.35), (-0.23, 0.04, 1.06), 0.05, 0.046)
-    bm_capsule(cl, (-0.23, 0.04, 1.06), (-0.10, 0.17, 1.00), 0.046, 0.04)
-    clothed('presenter_abaya', cl, M['abaya'], body, folds=1.4)
-    hd = bmesh.new()
-    bm_ellip(hd, (0, 0.03, 1.58), (0.098, 0.11, 0.122))
-    bm_ellip(hd, (0, 0.0, 1.43), (0.17, 0.11, 0.12))
-    bm_ellip(hd, (0, -0.03, 1.36), (0.21, 0.09, 0.16))
-    clothed('presenter_shayla', hd, M['abaya'], body, voxel=0.008, folds=1.0)
-    hl = bmesh.new()
-    bm_ellip(hl, (-0.07, 0.19, 1.00), (0.04, 0.03, 0.05))
-    remeshed('presenter_handl', hl, M['skin'], body, voxel=0.007, smooth_iter=4)
-    box('presenter_tablet', (0.17, 0.008, 0.24), (-0.06, 0.205, 1.05), M['spacegrey'], body, 0.004,
-        rot=(math.radians(-25), 0, math.radians(-15)))
-    # right arm: relaxed, forearm forward at waist height, open hand toward the screen
-    sh = empty('presenter_shoulder', loc=(0.2, 0.0, 1.36), parent=body)
-    arm = bmesh.new()
-    bm_capsule(arm, (0, 0, 0), (0.04, 0.05, -0.29), 0.05, 0.045)
-    bm_capsule(arm, (0.04, 0.05, -0.29), (0.12, 0.30, -0.25), 0.045, 0.038)
-    clothed('presenter_arm', arm, M['abaya'], sh, voxel=0.01, folds=1.0)
-    hr = bmesh.new()
-    bm_ellip(hr, (0.135, 0.35, -0.245), (0.03, 0.05, 0.016), Euler((0, math.radians(-30), 0.3)).to_matrix())
-    remeshed('presenter_handr', hr, M['skin'], sh, voxel=0.007, smooth_iter=4)
-    return root, body, sh
-
-
 # ---------------------------------------------------------------------------------------------
 # room
 # ---------------------------------------------------------------------------------------------
@@ -1761,7 +1725,7 @@ def build_lights(M):
     ob.location = (X_L + 0.06, 3.1, 1.5)
     ob.rotation_euler = (0, math.radians(-90), 0)
     # two wall downlights (left wall, near the camera) for a little fill on the near people
-    for y in (0.3,):
+    for y in ():
         L = bpy.data.lights.new('down', 'SPOT')
         L.energy = 35.0
         L.color = kelvin(3400)
@@ -1793,7 +1757,7 @@ def cam_state(f):
     return pos, tgt
 
 
-def animate(cam, people, pres_body, pres_sh, leans):
+def animate(cam, people, leans):
     for f in range(-2, NF + 4):
         pos, tgt = cam_state(f)
         cam.location = pos
@@ -1806,12 +1770,7 @@ def animate(cam, people, pres_body, pres_sh, leans):
             b.rotation_euler = (math.radians(leans[i] + 1.0 * math.sin(th + i * 2.0) + 0.5 * math.sin(2 * th + i)), 0.0,
                                 math.radians(1.6 * math.sin(th + i * 1.3)))
             b.keyframe_insert('rotation_euler', frame=f)
-        pres_body.rotation_euler = (0, math.radians(0.8 * math.sin(th)), math.radians(2.0 * math.sin(th + 0.7)))
-        pres_body.keyframe_insert('rotation_euler', frame=f)
-        # arm: points at the graph and sweeps slowly along it (two calm sweeps per loop)
-        pres_sh.rotation_euler = (math.radians(4 * math.sin(2 * th)), 0, math.radians(-6 + 6 * math.sin(2 * th + 0.5)))
-        pres_sh.keyframe_insert('rotation_euler', frame=f)
-    for ob in [cam, pres_body, pres_sh] + list(people):
+    for ob in [cam] + list(people):
         ad = ob.animation_data
         if ad and ad.action:
             for fc in iter_fcurves(ad.action):
@@ -1833,7 +1792,7 @@ def silhouette_people(objs):
     for o in objs:
         coll.objects.link(o)
     for ob in bpy.data.objects:
-        if ob.type == 'LIGHT' and ob.name.startswith(('pendant_light', 'downlight')):
+        if ob.type == 'LIGHT' and ob.name.startswith(('pendant_light', 'downlight', 'sun')):
             try:
                 ob.light_linking.receiver_collection = coll
                 for co in coll.collection_objects:
@@ -1901,9 +1860,13 @@ def build_scene(preview, ui_dir):
     # phone face down, a second notebook near the far end
     box('phone', (0.075, 0.155, 0.008), (0.25, 3.35, 0.769), M['bezel'], T, 0.003, rot=(0, 0, 0.3))
     build_notebook(M, T, (-0.22, 4.55, 0.772), math.radians(8))
-    proot, pres_body, pres_sh = build_presenter(M, (-1.75, 5.42, 0))
-    people_objs.extend(o for o in proot.children_recursive if o.type == 'MESH')
+    # (a standing presenter was tried and dropped: in sharp focus a modelled figure reads as a mannequin)
     silhouette_people(people_objs)
+    for o in people_objs:
+        try:
+            o.cycles.use_motion_blur = False
+        except Exception:
+            pass
 
     build_fig(M, 'fig', (-2.25, 5.75, 0), rng)
     build_snake_plant(M, 'snake', (2.3, 0.2, 0), 1.0, rng)
@@ -1913,16 +1876,16 @@ def build_scene(preview, ui_dir):
     camd.lens = 40.0
     camd.sensor_width = 36.0
     camd.dof.use_dof = True
-    foc = empty('focus', loc=(-1.0, 5.75, 1.4))
+    foc = empty('focus', loc=(-0.65, 6.0, 1.5))
     camd.dof.focus_object = foc
-    camd.dof.aperture_fstop = 1.6
+    camd.dof.aperture_fstop = 1.4
     camd.dof.aperture_blades = 7
     camd.dof.aperture_rotation = math.radians(10)
     camd.clip_start = 0.05
     camd.clip_end = 8000
     cam = link_obj(bpy.data.objects.new('camera', camd))
     scn.camera = cam
-    animate(cam, people, pres_body, pres_sh, leans)
+    animate(cam, people, leans)
     return ui_img
 
 
@@ -1958,7 +1921,7 @@ def setup_render(res, samples, preview):
     c.diffuse_bounces = 1
     c.glossy_bounces = 1
     c.transmission_bounces = 1
-    c.transparent_max_bounces = 6
+    c.transparent_max_bounces = 4
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
     c.sample_clamp_indirect = 4.0
