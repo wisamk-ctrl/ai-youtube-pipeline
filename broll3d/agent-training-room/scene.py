@@ -1424,8 +1424,8 @@ def build_graph(M):
     mats['branch'], _ = holo_mat('holo_branch', HC['azure'], 5.5, 1.4)
     mats['cross'], _ = holo_mat('holo_cross', HC['azure'], 2.6, 1.6, 0.8)
     mats['glow_c'], _ = holo_mat('holo_glow_c', HC['cyan'], 0.8, 3.0, 0.5)
-    mats['hub'], _ = holo_mat('holo_hub', HC['cyan'], 5.0, 1.0)
-    mats['leaf'], _ = holo_mat('holo_leaf', HC['azure'], 5.0, 1.0)
+    mats['hub'], _ = holo_mat('holo_hub', HC['cyan'], 4.0, 1.0)
+    mats['leaf'], _ = holo_mat('holo_leaf', HC['azure'], 3.4, 1.0)
     mats['leaf_m'], _ = holo_mat('holo_leaf_m', HC['magenta'], 4.5, 1.0)
     mats['sat'], _ = holo_mat('holo_sat', HC['amber'], 6.0, 1.0)
     mats['top'], _ = holo_mat('holo_top', HC['cyan'], 6.0, 1.0)
@@ -1434,8 +1434,8 @@ def build_graph(M):
     mats['core_glow'], core_g = holo_mat('holo_core_glow', HC['gold'], 2.2, 3.5, 0.45)
     mats['ring'], _ = holo_mat('holo_ring', HC['gold'], 7.0, 1.2)
     mats['base'], _ = holo_mat('holo_base', HC['cyan'], 0.45, 1.4, 0.6)
-    mats['pulse'], _ = holo_mat('holo_pulse', HC['white'], 22.0, 1.0)
-    mats['pulse_glow'], _ = holo_mat('holo_pulse_glow', HC['cyan'], 3.0, 2.6, 0.8)
+    mats['pulse'], _ = holo_mat('holo_pulse', HC['white'], 28.0, 0.8)
+    mats['pulse_glow'], _ = holo_mat('holo_pulse_glow', HC['white'], 2.5, 2.6, 0.7)
 
     root = empty('graph_root', loc=G_CENTRE)
     spin = empty('graph_spin', parent=root)
@@ -1508,14 +1508,14 @@ def build_graph(M):
     # pulses: identical model and colour; travel leaf->hub and hub->core
     pulses = []
     bm_p = bmesh.new()
-    bm_ball(bm_p, (0, 0, 0), 0.015, 16)
+    bm_ball(bm_p, (0, 0, 0), 0.0115, 16)
     me_p = bpy.data.meshes.new('pulse')
     bm_p.to_mesh(me_p)
     bm_p.free()
     me_p.shade_smooth()
     me_p.materials.append(mats['pulse'])
     bm_g = bmesh.new()
-    bm_ball(bm_g, (0, 0, 0), 0.04, 16)
+    bm_ball(bm_g, (0, 0, 0), 0.028, 16)
     me_g = bpy.data.meshes.new('pulse_glow')
     bm_g.to_mesh(me_g)
     bm_g.free()
@@ -1588,7 +1588,7 @@ def build_lights(M):
     # warm wall washers on the front feature wall either side of the display
     for x in (-1.95, 1.95):
         s = bpy.data.lights.new('wash', 'SPOT')
-        s.energy = 60.0
+        s.energy = 150.0
         s.color = kelvin(3000)
         s.spot_size = math.radians(60)
         s.spot_blend = 0.8
@@ -1696,7 +1696,7 @@ def build_scene(preview, ui_dir):
     lap_mats = [no_light(screen_mat('lapscr%d' % i, lap_imgs[i], 3.0)) for i in range(5)]
     front_img = np_to_image('front', front_ui(), path=os.path.join(ui_dir, '.front.png'))
     imgs.append(front_img)
-    build_display(M, no_light(screen_mat('front_screen', front_img, 0.85)))
+    build_display(M, no_light(screen_mat('front_screen', front_img, 0.6)))
     for im in imgs:
         im.pack()
 
