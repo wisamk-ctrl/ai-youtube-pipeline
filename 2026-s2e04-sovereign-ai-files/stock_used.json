@@ -144,14 +144,6 @@
     "url": "https://pixabay.com/videos/id-19179/"
   },
   {
-    "shot": 125,
-    "start": 895.8,
-    "end": 902.4,
-    "search": "cloud data center server aisle with blue lighting",
-    "id": "pixabay_169483",
-    "url": "https://pixabay.com/videos/id-169483/"
-  },
-  {
     "shot": 133,
     "start": 952.4,
     "end": 958.5,
@@ -168,6 +160,14 @@
     "url": "https://pixabay.com/videos/id-129921/"
   },
   {
+    "shot": 153,
+    "start": 1094.2,
+    "end": 1097.6,
+    "search": "data center corridor, blue light",
+    "id": "pixabay_329209",
+    "url": "https://pixabay.com/videos/id-329209/"
+  },
+  {
     "shot": 155,
     "start": 1101.0,
     "end": 1105.7,
@@ -182,14 +182,6 @@
     "search": "engineering students in a computer lab",
     "id": "pixabay_4764",
     "url": "https://pixabay.com/videos/id-4764/"
-  },
-  {
-    "shot": 163,
-    "start": 1157.0,
-    "end": 1164.9,
-    "search": "India technology park office buildings",
-    "id": "pixabay_61695",
-    "url": "https://pixabay.com/videos/id-61695/"
   },
   {
     "shot": 167,
@@ -224,17 +216,9 @@
     "url": "https://pixabay.com/videos/id-32443/"
   },
   {
-    "shot": 176,
-    "start": 1250.4,
-    "end": 1254.7,
-    "search": "consultant at a desk with a laptop",
-    "id": "pixabay_273921",
-    "url": "https://pixabay.com/videos/id-273921/"
-  },
-  {
-    "shot": 181,
-    "start": 1276.1,
-    "end": 1281.8,
+    "shot": 178,
+    "start": 1276.0,
+    "end": 1281.7,
     "search": "semiconductor wafer production line",
     "id": "pixabay_8686",
     "url": "https://pixabay.com/videos/id-8686/"

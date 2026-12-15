@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 stock · 5 photo · 1 generated · 1 motion · 0 timeline · 0 map · 0 corner
+Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 stock · 5 photo · 1 generated · 2 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 13s source card at 35s (max 11s still)
@@ -12,8 +12,8 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 - 12s photo shot at 649s (max 9s; the clip will loop or hold)
 - 13s title card at 985s (max 11s still)
 - 13s title card at 1127s (max 11s still)
-- 13s title card at 1238s (max 11s still)
-- 22 digital shots in a row before a real one (aim for no more than 2)
+- 15s motion shot at 1261s (max 9s; the clip will loop or hold)
+- 17 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
 
@@ -128,7 +128,7 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 12:38–12:41 | title | صفقات، دولة بدولة |
 | 12:41–12:45 | source | DatacenterDynamics: US approves advanced chip sales to Saudi Arabia and the UAE |
 | 12:45–12:56 | number | حتى 35,000 / شريحة GB300 لكلٍّ من HUMAIN وG42 |
-| 12:56–13:02 | stock | security guard at a data center entrance |
+| 12:56–13:02 | stock | concrete vault blast door opens onto caged server racks |
 | 13:02–13:09 | source | DatacenterDynamics: US approves advanced chip sales to Saudi Arabia and the UAE |
 | 13:09–13:15 | number | تقريباً تريليون دولار / التزامات السعودية بالاستثمار في أمريكا |
 | 13:15–13:22 | number | 1.4 تريليون دولار / تعهّد الإمارات بالاستثمار في أمريكا على مدى عشر سنوات |
@@ -144,8 +144,8 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 14:26–14:38 | title | "أن تصبح شركات أمريكية": غير معرّفة |
 | 14:38–14:48 | title | شركات إماراتية أخرى يمكنها التقديم: مراجعة 30 يوماً |
 | 14:48–14:55 | stock | empty marble bank hall at night, one terminal glowing |
-| 14:55–15:02 | stock | cloud data center server aisle with blue lighting |
-| 15:02–15:08 | stock | cloud data center server aisle with blue lighting |
+| 14:55–15:02 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
+| 15:02–15:08 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
 | 15:08–15:15 | title | شرائحك لك: رخصة، أو الانضمام إلى القائمة |
 | 15:15–15:26 | title | لا قاعدة بديلة، التجارة للكونغرس، تموز 2026 |
 | 15:26–15:31 | title | إلغاء قاعدة الانتشار، تشرين الثاني 2026 |
@@ -158,7 +158,7 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 16:10–16:19 | title | التعليقات مفتوحة حتى 19 كانون الثاني 2027 |
 | 16:19–16:25 | title | تحتاج إلى رخصة، والأصل أنها تُمنح |
 | 16:25–16:38 | title | الشركات المعتمدة: الإعفاء مستمر |
-| 16:38–16:46 | stock | secure server room with locked cabinets |
+| 16:38–16:46 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
 | 16:46–16:51 | stock | macro of AI accelerator die, memory stacks, gold capacitors |
 | 16:51–16:54 | title | الصفقة تسير في الاتجاهين |
 | 16:54–17:01 | title | بروكينغز: المشهد من واشنطن |
@@ -172,7 +172,7 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 17:56–18:02 | title | IISS: اعتماد على قوانين وقضاء أمريكا |
 | 18:02–18:08 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
 | 18:08–18:14 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
-| 18:14–18:17 | stock | cloud server hall with blue lights |
+| 18:14–18:17 | stock | data center corridor, blue light |
 | 18:17–18:21 | stock | power switch on a server rack |
 | 18:21–18:25 | stock | security fence around a data center |
 | 18:25–18:34 | source | The Register: AWS says drones hit two of its datacenters in UAE |
@@ -182,7 +182,7 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 18:59–19:05 | stock | open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land |
 | 19:05–19:11 | stock | open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land |
 | 19:11–19:17 | title | الخليج مضيف في الخارج |
-| 19:17–19:24 | stock | India technology park office buildings |
+| 19:17–19:24 | stock | giant amber training pod beside cyan request-lit inference cabinets |
 | 19:24–19:34 | number | 8 إكسافلوب / حاسوب فائق مخطّط لـG42 في الهند |
 | 19:34–19:45 | title | يخضع لقوانين التوطين الإلزامي في الهند |
 | 19:45–19:55 | list | تحكّم، توجيه، اعتماد / التحكّم: الأنظمة الحيوية / التوجيه: القوانين والمشتريات / الاعتماد: بشروط ومن أكتر من مصدر |
@@ -194,13 +194,10 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 20:20–20:28 | stock | curved archive, gold-edged pages fan beside faceted core |
 | 20:28–20:32 | stock | imported computer hardware boxes in a warehouse |
 | 20:32–20:37 | title | علّام، أو نموذج مفتوح |
-| 20:37–20:50 | title | الطبقات نفسها، خيارات مختلفة |
-| 20:50–20:54 | stock | consultant at a desk with a laptop |
-| 20:54–21:01 | stock | data center server racks, blue light, animation |
-| 21:01–21:06 | stock | server hall with one dark row of racks |
-| 21:06–21:09 | stock | endless archive hall, cyan pulses run toward gold |
-| 21:09–21:16 | stock | empty boardroom table, dark blue light |
-| 21:16–21:21 | stock | semiconductor wafer production line |
+| 20:37–20:49 | title | الطبقات نفسها، خيارات مختلفة |
+| 20:49–21:00 | face |  |
+| 21:00–21:15 | motion | house animation |
+| 21:15–21:21 | stock | semiconductor wafer production line |
 | 21:21–21:32 | list | طبقات ممكن امتلاكها / البيانات / الموديلات العربية المفتوحة / الناس |
 | 21:32–21:37 | title | نماذج عربية، بفرق من المنطقة |
 | 21:37–21:41 | title | ما يبقى: الفريق الذي يبني النموذج التالي |
@@ -211,10 +208,10 @@ Face on screen **2%** · 196 shots · 12 source · 17 number · 66 title · 81 s
 | 22:03–22:11 | stock | dotted globe, gold Gulf hubs, arcs fanning outward |
 | 22:11–22:15 | title | الاعتماد المتبادل المدروس |
 | 22:15–22:21 | title | 2. ثلاث طرق |
-| 22:21–22:28 | stock | museum relief model of Arabian Peninsula, Gulf capitals linked by light |
-| 22:28–22:40 | title | 3. شرائح بشروط |
-| 22:40–22:46 | stock | rows of AI servers in a data center aisle |
-| 22:46–22:55 | face |  |
+| 22:21–22:29 | stock | museum relief model of Arabian Peninsula, Gulf capitals linked by light |
+| 22:29–22:41 | title | 3. شرائح بشروط |
+| 22:41–22:46 | stock | rows of AI servers in a data center aisle |
+| 22:46–22:56 | face |  |
 
 </details>
 

@@ -246,7 +246,8 @@
   "end": 141.15,
   "seconds": 4.12,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "545b46216717484c2cf1fdb0.mp4",
   "line": "وفوقها الداتا سنترات، البنايات المليانة بهالشرايح"
@@ -680,7 +681,8 @@
   "end": 369.04,
   "seconds": 7.12,
   "notes": [
-   "no stock result; house network animation"
+   "no stock result; house network animation",
+   "reused from the last render"
   ],
   "asset": "554bc7605132111e4379f215.mp4",
   "line": "معهد توني بلير بيحط الإمارات والسعودية بين الدول اللي عندها ميزة أساسية بالطاقة، بتخدم"
@@ -1020,7 +1022,8 @@
   "seconds": 5.56,
   "notes": [
    "after a card: house animation",
-   "house shot; house network animation"
+   "house shot; house network animation",
+   "reused from the last render"
   ],
   "asset": "672eb8e5b2bf32267be86cc9.mp4",
   "line": "وحسب الصندوق، المؤشر حطّ السعودية الأولى بالعالم باستراتيجية الحكومة للذكاء الاصطناعي"
@@ -1447,14 +1450,14 @@
   "n": 110,
   "mode": "visual",
   "kind": "stock",
-  "payload": "security guard at a data center entrance",
+  "payload": "concrete vault blast door opens onto caged server racks",
   "start": 776.18,
   "end": 782.75,
   "seconds": 6.57,
   "notes": [
-   "no stock result; house network animation"
+   "our own library clip «concrete vault blast door opens onto caged server racks»"
   ],
-  "asset": "c8bf3e99069d81ef4f701ff2.mp4",
+  "asset": "shot_109_stock.mp4",
   "line": "لكل وحدة من هيوماين وجي فورتي تو ووزارة التجارة قالت إنه الموافقات مشروطة بـ\"متطلبات"
  },
  {
@@ -1529,9 +1532,10 @@
   "end": 815.83,
   "seconds": 4.56,
   "notes": [
-   "split: part 2 of a long visual"
+   "split: part 2 of a long visual",
+   "reused from the last render"
   ],
-  "asset": "shot_115_stock.mp4",
+  "asset": "49fe2e1975d7e6def719cd8b.mp4",
   "line": "بتموز 2026، وبقاعدة من وزارة التجارة الأمريكية"
  },
  {
@@ -1650,30 +1654,30 @@
   "n": 126,
   "mode": "visual",
   "kind": "stock",
-  "payload": "cloud data center server aisle with blue lighting",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
   "start": 895.75,
   "end": 902.37,
   "seconds": 6.62,
   "notes": [
    "split: long visual",
-   "reused from the last render"
+   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
   ],
-  "asset": "bd4bd7495a40b082f36e2602.mp4",
+  "asset": "shot_125_stock.mp4",
   "line": "ذكاء اصطناعي جوّا البلد خلّينا نقول إنه بيستأجر قوة حوسبة من شركة أمريكية"
  },
  {
   "n": 127,
   "mode": "visual",
   "kind": "stock",
-  "payload": "cloud data center server aisle with blue lighting",
+  "payload": "cold aisle between server racks, cyan and magenta LED strips, haze",
   "start": 902.37,
   "end": 908.99,
   "seconds": 6.62,
   "notes": [
    "split: part 2 of a long visual",
-   "no stock result; house network animation"
+   "our own library clip, continued from the part before"
   ],
-  "asset": "24640a3a6e795c1dcc162ad9.mp4",
+  "asset": "shot_126_stock.mp4",
   "line": "معتمدة، زي مايكروسوفت أو أمازون (Amazon) الشرايح بتوصل للداتا سنترات تبعت هالشركة بالإمارات بدون رخصة"
  },
  {
@@ -1836,14 +1840,14 @@
   "n": 140,
   "mode": "visual",
   "kind": "stock",
-  "payload": "secure server room with locked cabinets",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
   "start": 998.44,
   "end": 1006.12,
   "seconds": 7.68,
   "notes": [
-   "no stock result; house network animation"
+   "our own library clip «sealed steel vault cabinet beside a lit glass server cabinet»"
   ],
-  "asset": "9279fcbd3f26b9b21cc4d7ca.mp4",
+  "asset": "shot_139_stock.mp4",
   "line": "الإمارات بتاخد \"وصول آمن لأقوى قوة حوسبة أمريكية مقابل إنها تقبل قيود التصدير، وحدود عالتعاون"
  },
  {
@@ -2024,14 +2028,12 @@
   "n": 154,
   "mode": "visual",
   "kind": "stock",
-  "payload": "cloud server hall with blue lights",
+  "payload": "data center corridor, blue light",
   "start": 1094.2,
   "end": 1097.64,
   "seconds": 3.44,
-  "notes": [
-   "no stock result; house network animation"
-  ],
-  "asset": "1983f79c1548024d107c3f8b.mp4",
+  "notes": [],
+  "asset": "shot_153_stock.mp4",
   "line": "والكلاود اللي بيشغّلها، بأغلب هالصفقات، بتديره"
  },
  {
@@ -2158,14 +2160,14 @@
   "n": 164,
   "mode": "visual",
   "kind": "stock",
-  "payload": "India technology park office buildings",
+  "payload": "giant amber training pod beside cyan request-lit inference cabinets",
   "start": 1157.01,
   "end": 1164.93,
   "seconds": 7.92,
   "notes": [
-   "reused from the last render"
+   "our own library clip «giant amber training pod beside cyan request-lit inference cabinets»"
   ],
-  "asset": "05a578fed014ba4941122fb5.mp4",
+  "asset": "shot_163_stock.mp4",
   "line": "كارنيغي بتوصف صفقة من شباط 2026، بين جي فورتي تو، وجامعة إم بي زد يو إيه آي، وشركة الشرايح"
  },
  {
@@ -2320,101 +2322,62 @@
   "kind": "title",
   "payload": "الطبقات نفسها، خيارات مختلفة",
   "start": 1237.85,
-  "end": 1250.41,
-  "seconds": 12.56,
+  "end": 1249.82,
+  "seconds": 11.97,
   "notes": [],
   "asset": "aab410a59be465d6a6e297d2.mp4",
   "line": "بتشغّله على سيرفراتها نفس الطبقات، وبكل طبقة خيار مختلف وهاد هو الاعتماد المتبادل المدروس، عالأرض وإنتو، لو كنتوا مكان الوزارة، شو كنتوا بتختاروا؟"
  },
  {
   "n": 177,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "consultant at a desk with a laptop",
-  "start": 1250.41,
-  "end": 1254.69,
-  "seconds": 4.28,
+  "mode": "face",
+  "kind": "",
+  "payload": "",
+  "start": 1249.82,
+  "end": 1260.94,
+  "seconds": 11.12,
   "notes": [
-   "reused from the last render"
+   "voice-first face span"
   ],
-  "asset": "6852dc59c6d752d81bcb266a.mp4",
-  "line": "هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة استثمارية"
+  "asset": "",
+  "line": "هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة استثمارية من سنين شغلي ببيع البرمجيات بهالمنطقة، تعلّمت إنه تكون \"مستأجر\" لبعض الطبقات مش عيب"
  },
  {
   "n": 178,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "data center server racks, blue light, animation",
-  "start": 1254.69,
-  "end": 1261.53,
-  "seconds": 6.84,
+  "kind": "motion",
+  "payload": "house animation",
+  "start": 1260.94,
+  "end": 1275.99,
+  "seconds": 15.05,
   "notes": [
-   "our own library clip «GPU server racks close-up, violet and gold»"
+   "voice-first: no face here",
+   "house shot; house network animation"
   ],
-  "asset": "shot_177_stock.mp4",
-  "line": "من سنين شغلي ببيع البرمجيات بهالمنطقة، تعلّمت إنه تكون \"مستأجر\" لبعض الطبقات مش عيب"
+  "asset": "672eb8e5b2bf32267be86cc9.mp4",
+  "line": "كل شركة كبيرة اشتغلت معها بتستأجر أغلب الطبقات اللي بتشغّلها ما في شركة بتبني محرّك الداتابيس تبعها بنفسها بس كل مدير تكنولوجيا شاطر بيسأل المزوّد سؤال واحد: شو بيصير إذا هالعلاقة تغيّرت؟"
  },
  {
   "n": 179,
   "mode": "visual",
   "kind": "stock",
-  "payload": "server hall with one dark row of racks",
-  "start": 1261.53,
-  "end": 1266.13,
-  "seconds": 4.6,
+  "payload": "semiconductor wafer production line",
+  "start": 1275.99,
+  "end": 1281.67,
+  "seconds": 5.68,
   "notes": [
-   "our own library clip «server hall with one dark row of racks»"
+   "reused from the last render"
   ],
-  "asset": "shot_178_stock.mp4",
-  "line": "كل شركة كبيرة اشتغلت معها بتستأجر أغلب الطبقات اللي بتشغّلها"
+  "asset": "4e0a451ea8e379e50e3d1bd5.mp4",
+  "line": "والدول نفس الإشي الشرايح مثلاً، أغلب دول العالم بتجيبها من كم مزوّد"
  },
  {
   "n": 180,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "endless archive hall, cyan pulses run toward gold",
-  "start": 1266.13,
-  "end": 1269.61,
-  "seconds": 3.48,
-  "notes": [
-   "our own library clip «endless archive hall, cyan pulses run toward gold»"
-  ],
-  "asset": "shot_179_stock.mp4",
-  "line": "ما في شركة بتبني محرّك الداتابيس تبعها بنفسها"
- },
- {
-  "n": 181,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "empty boardroom table, dark blue light",
-  "start": 1269.61,
-  "end": 1276.13,
-  "seconds": 6.52,
-  "notes": [
-   "our own library clip «empty boardroom table, dark blue light»"
-  ],
-  "asset": "shot_180_stock.mp4",
-  "line": "بس كل مدير تكنولوجيا شاطر بيسأل المزوّد سؤال واحد: شو بيصير إذا هالعلاقة تغيّرت؟"
- },
- {
-  "n": 182,
-  "mode": "visual",
-  "kind": "stock",
-  "payload": "semiconductor wafer production line",
-  "start": 1276.13,
-  "end": 1281.81,
-  "seconds": 5.68,
-  "notes": [],
-  "asset": "shot_181_stock.mp4",
-  "line": "والدول نفس الإشي الشرايح مثلاً، أغلب دول العالم بتجيبها من كم مزوّد"
- },
- {
-  "n": 183,
-  "mode": "visual",
   "kind": "list",
   "payload": "طبقات ممكن امتلاكها | البيانات | الموديلات العربية المفتوحة | الناس",
-  "start": 1281.81,
-  "end": 1292.45,
+  "start": 1281.67,
+  "end": 1292.31,
   "seconds": 10.64,
   "notes": [
    "list «طبقات ممكن امتلاكها» (3 items)"
@@ -2423,36 +2386,36 @@
   "line": "بس في طبقات ممكن امتلاكها، وسلّوم نفسه بيأشّر عليها: البيانات، والموديلات العربية المفتوحة، والناس وهون برأيي السيادة الحقيقية"
  },
  {
-  "n": 184,
+  "n": 181,
   "mode": "visual",
   "kind": "title",
   "payload": "نماذج عربية، بفرق من المنطقة",
-  "start": 1292.45,
-  "end": 1297.77,
+  "start": 1292.31,
+  "end": 1297.63,
   "seconds": 5.32,
   "notes": [],
   "asset": "d04c9453d256c3c99b631a70.mp4",
   "line": "وأنا فخور إنه موديلات عربية صارت تنبنى هون على إيد فرق من المنطقة"
  },
  {
-  "n": 185,
+  "n": 182,
   "mode": "visual",
   "kind": "title",
   "payload": "ما يبقى: الفريق الذي يبني النموذج التالي",
-  "start": 1297.77,
-  "end": 1301.69,
+  "start": 1297.63,
+  "end": 1301.55,
   "seconds": 3.92,
   "notes": [],
   "asset": "f3daab2259b7937a5021079b.mp4",
   "line": "الموديل اللي انبنى بيبهر، بس اللي بيضل هو الفريق"
  },
  {
-  "n": 186,
+  "n": 183,
   "mode": "visual",
   "kind": "list",
   "payload": "ثلاثة أمور نتذكّرها | السيادة درجات | ثلاث طرق خليجية | شرائح بشروط",
-  "start": 1301.69,
-  "end": 1307.69,
+  "start": 1301.55,
+  "end": 1307.55,
   "seconds": 6.0,
   "notes": [
    "list «ثلاثة أمور نتذكّرها» (3 items)"
@@ -2461,126 +2424,126 @@
   "line": "اللي بيعرف يبني الموديل الجاي تلات شغلات بدنا نتذكّرها"
  },
  {
-  "n": 187,
+  "n": 184,
   "mode": "visual",
   "kind": "title",
   "payload": "1. درجات",
-  "start": 1307.69,
-  "end": 1310.69,
+  "start": 1307.55,
+  "end": 1310.55,
   "seconds": 3.0,
   "notes": [],
   "asset": "1f3fafef4d4e91e04f386c1b.mp4",
   "line": "أولاً، الذكاء الاصطناعي السيادي درجات، مش اكتفاء ذاتي كامل"
  },
  {
-  "n": 188,
+  "n": 185,
   "mode": "visual",
   "kind": "title",
   "payload": "بروكينغز: قرارات مستقلة، لا اكتفاء ذاتي",
-  "start": 1310.69,
-  "end": 1316.33,
+  "start": 1310.55,
+  "end": 1316.19,
   "seconds": 5.64,
   "notes": [],
   "asset": "26c81ce8d4e89a2c6aa31c57.mp4",
   "line": "وزي ما قالت بروكينغز: القصة قرارات مستقلة مش إنك تعمل كل إشي لحالك"
  },
  {
-  "n": 189,
+  "n": 186,
   "mode": "visual",
   "kind": "number",
   "payload": "أكثر من 90% | من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، أمريكا والصين",
-  "start": 1316.33,
-  "end": 1323.65,
+  "start": 1316.19,
+  "end": 1323.51,
   "seconds": 7.32,
   "notes": [],
   "asset": "5d966e0904a4cb39503927a4.mp4",
   "line": "وتذكّروا رقم البداية: أمريكا والصين ماسكين أكتر من تسعين بالمية من قدرة داتا سنترات الذكاء الاصطناعي"
  },
  {
-  "n": 190,
+  "n": 187,
   "mode": "visual",
   "kind": "stock",
   "payload": "dotted globe, gold Gulf hubs, arcs fanning outward",
-  "start": 1323.65,
-  "end": 1331.25,
+  "start": 1323.51,
+  "end": 1331.11,
   "seconds": 7.6,
   "notes": [
    "our own library clip «dotted globe, gold Gulf hubs, arcs fanning outward»"
   ],
-  "asset": "shot_189_stock.mp4",
+  "asset": "shot_186_stock.mp4",
   "line": "يعني الخليج، متل أغلب العالم، رح يعتمد على غيره بهالطبقة والسؤال: على مين، وبأي شروط؟"
  },
  {
-  "n": 191,
+  "n": 188,
   "mode": "visual",
   "kind": "title",
   "payload": "الاعتماد المتبادل المدروس",
-  "start": 1331.25,
-  "end": 1335.09,
-  "seconds": 3.84,
+  "start": 1331.11,
+  "end": 1335.79,
+  "seconds": 4.68,
   "notes": [],
   "asset": "9875114d763320aa0ce19a51.mp4",
   "line": "وهاد هو \"الاعتماد المتبادل المدروس\" اللي قلنالكم رح نرجعله"
  },
  {
-  "n": 192,
+  "n": 189,
   "mode": "visual",
   "kind": "title",
   "payload": "2. ثلاث طرق",
-  "start": 1335.09,
-  "end": 1341.06,
-  "seconds": 5.97,
+  "start": 1335.79,
+  "end": 1341.91,
+  "seconds": 6.12,
   "notes": [],
   "asset": "bfaf596f7db7e2eb8ab1f50b.mp4",
   "line": "تانياً، الإمارات والسعودية وقطر، الكل عنده خطط حوسبة كبيرة وموديلات عربية"
  },
  {
-  "n": 193,
+  "n": 190,
   "mode": "visual",
   "kind": "stock",
   "payload": "museum relief model of Arabian Peninsula, Gulf capitals linked by light",
-  "start": 1341.06,
-  "end": 1348.86,
+  "start": 1341.91,
+  "end": 1349.71,
   "seconds": 7.8,
   "notes": [
    "our own library clip «museum relief model of Arabian Peninsula, Gulf capitals linked by light»"
   ],
-  "asset": "shot_192_stock.mp4",
+  "asset": "shot_189_stock.mp4",
   "line": "بس الطرق مختلفة: شركاء أمريكان من بكّير، وشركة وطنية وحدة، وبداية مِتْأَخِّرة معتمدة عالاستثمار"
  },
  {
-  "n": 194,
+  "n": 191,
   "mode": "visual",
   "kind": "title",
   "payload": "3. شرائح بشروط",
-  "start": 1348.86,
-  "end": 1360.34,
+  "start": 1349.71,
+  "end": 1361.19,
   "seconds": 11.48,
   "notes": [],
   "asset": "cbadafbb98313919680c3730.mp4",
   "line": "تالتاً، الشرايح المتقدّمة بتيجي بشروط ولجي فورتي تو وكور فورتي تو، في ساعة بتعدّ لحد ستة نيسان، سنة 2027"
  },
  {
-  "n": 195,
+  "n": 192,
   "mode": "visual",
   "kind": "stock",
   "payload": "rows of AI servers in a data center aisle",
-  "start": 1360.34,
-  "end": 1366.35,
-  "seconds": 6.01,
+  "start": 1361.19,
+  "end": 1366.88,
+  "seconds": 5.69,
   "notes": [
-   "our own library clip «cold aisle between server racks, cyan and magenta LED strips, haze»"
+   "no stock result; house network animation"
   ],
-  "asset": "shot_194_stock.mp4",
+  "asset": "c24a6e1048a6a88c29568391.mp4",
   "line": "وعشان هيك، الاختبار المفيد هو: أي طبقات إنت ماسكها، وأي طبقات مستأجرها"
  },
  {
-  "n": 196,
+  "n": 193,
   "mode": "face",
   "kind": "",
   "payload": "",
-  "start": 1366.35,
-  "end": 1375.51,
+  "start": 1366.88,
+  "end": 1376.04,
   "seconds": 9.16,
   "notes": [
    "voice-first face span"

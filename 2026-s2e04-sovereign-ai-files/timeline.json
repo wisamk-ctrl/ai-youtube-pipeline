@@ -22,7 +22,7 @@
     },
     {
       "title": "الخلاصة",
-      "start": 1308.57
+      "start": 1308.43
     }
   ],
   "sting": {
@@ -30,8 +30,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 1380.5,
+    "start": 1381.03,
     "seconds": 15.0
   },
-  "duration": 1395.5
+  "duration": 1396.03
 }
