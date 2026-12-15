@@ -10,6 +10,7 @@
 [Pause]
 
 [Face]
+[On-Screen Text: تاريخ التسجيل: 15 كانون الأول 2026]
 أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.
 
 [Pause]
@@ -47,13 +48,13 @@
 
 [Pause]
 
-[Visual: title كارنيغي: تصميم، وتطوير، وحوكمة]
+[Visual: list كارنيغي: قدرة الدولة | تصمّم | تطوّر | تحوكم]
 مؤسسة كارنيغي{Carnegie Endowment}، مركز أبحاث بواشنطن، بتحكي نفس الحكي تقريباً.
 بتحكي عن قدرة الدولة إنها "تصمّم وتطوّر وتحوكم أنظمة الذكاء الاصطناعي، لحالها."
-[Visual: stock engineers reviewing a system design on a whiteboard]
+[Visual: title من يصنع كل شيء وحده؟]
 وانتبهوا شو ما حدا من هالتعريفات بيقوله: إنه الدولة مجبورة تصنع كل إشي بنفسها. مين أصلاً بيصنع كل إشي لحاله؟
 
-[Visual: title طبقات الذكاء الاصطناعي: ست طبقات]
+[Visual: list ست طبقات للذكاء الاصطناعي | الشرايح | مراكز البيانات | الكلاود | الموديلات | البيانات | الناس]
 عشان نشوف شو يعني "ذكاء اصطناعي تبعك"، تخيّلوا الذكاء الاصطناعي ست طبقات، فوق بعض. [Pause]
 [Visual: stock GPU chip close-up on a motherboard]
 تحت خالص في الشرايح، المعالجات المتخصّصة اللي اسمها GPU، وهي اللي بتعمل الحسابات التقيلة.
@@ -92,7 +93,7 @@
 
 [On-Screen Text: معهد توني بلير: السيادة "قدرة على القرار الاستراتيجي، لا اكتفاء ذاتي"]
 
-[Visual: stock think tank researchers in a conference room]
+[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
 ومعهد توني بلير، مركز أبحاث كمان، بيقول إنها "قدرة على القرار الاستراتيجي، مش اكتفاء ذاتي."
 [Visual: photo Muhanad Seloom | مهند سلّوم، مجلس الشرق الأوسط للشؤون الدولية]
 ومهند سلّوم{Muhanad Seloom}، بمقال لمجلس الشرق الأوسط للشؤون الدولية{Middle East Council on Global Affairs}، بيعطي اختبار واضح. السيادة، حسب كلامه، هي "القدرة إنك تاخد قرارات مهمة، بدون إذن من طرف تاني."
@@ -106,7 +107,7 @@
 والسيادة الكاملة يعني تملك كل طبقة، من الشرايح للناس. [Pause]
 [Visual: title الاعتماد المتبادل المدروس]
 طيب، إذا مستحيلة، شو البديل؟ بروكينغز وكارنيغي التنتين بينصحوا بإشي اسمه "الاعتماد المتبادل المدروس."
-[Visual: stock two business partners reviewing a contract together]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 يعني بتقبل إنك معتمد على غيرك، بس إنت اللي بتختار شركاءك، وإنت اللي بتفاوض عالشروط.
 خلّوا هالعبارة ببالكم. رح نرجعلها بالآخر.
 
@@ -117,8 +118,9 @@
 [Visual: stock digital globe with network connections]
 إذا ما في دولة بتقدر تملك كل الطبقات، ليش الكل راكض وراه؟
 
-[Visual: title أربعة دوافع]
-بروكينغز بتعدّ أربع دوافع. الأمن الوطني، والمنافسة بالاقتصاد، ولغتك وثقافتك جوّا الذكاء الاصطناعي، وإنه يكون إلك كلمة بقوانينه العالمية. وكارنيغي بتقول إنه ورا هالدوافع في قلق أعمق: الاعتماد على الغير.
+[Visual: list أربعة دوافع | الأمن الوطني | المنافسة بالاقتصاد | اللغة والثقافة | كلمة بالقوانين العالمية]
+بروكينغز بتعدّ أربع دوافع. الأمن الوطني، والمنافسة بالاقتصاد، ولغتك وثقافتك جوّا الذكاء الاصطناعي، وإنه يكون إلك كلمة بقوانينه العالمية. [Visual: stock network traffic jamming at a gateway ring]
+وكارنيغي بتقول إنه ورا هالدوافع في قلق أعمق: الاعتماد على الغير.
 
 [Visual: stock government data centre with secure access control]
 كل دافع إله معنى بسيط. الأمن الوطني يعني مثلاً إنه بيانات الدولة الحسّاسة ما توصل لإيد أجنبية.
@@ -128,7 +130,7 @@
 استراتيجية الإمارات الوطنية للذكاء الاصطناعي، مثلاً، بتحكي عن نمو إضافي لحد تلتمية وخمسة وتلاتين مليار درهم.
 [Visual: stock Arabic keyboard on a laptop close-up]
 واللغة والثقافة يعني ذكاء اصطناعي بيفهم كيف الناس هون بيحكوا وبيكتبوا فعلاً.
-[Visual: stock international delegates at a conference table]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 والكلمة بالقوانين يعني كرسي عالطاولة، لما العالم يكتب قوانين الذكاء الاصطناعي. [Pause]
 [Visual: title الاعتماد على الغير]
 والأهمّ: الاعتماد على الغير هو اللي ورا الأربعة. إذا مزوّد واحد أو حكومة وحدة بتقدر تقول "لأ"، خططك كلها بتضل معلّقة على جوابهم.
@@ -147,7 +149,7 @@
 
 [On-Screen Text: شرائح NVIDIA في 52% من مشاريع الذكاء الاصطناعي المرصودة (كارنيغي، نقلاً عن CNAS)]
 
-[Visual: stock Washington DC skyline]
+[Visual: title CNAS: مركز أبحاث أمني في واشنطن]
 وكارنيغي بتنقل عن تقرير لسي إن إيه إس{CNAS}، مركز أبحاث أمني بواشنطن.
 [Visual: number 52% | من مشاريع الذكاء الاصطناعي المرصودة استخدمت شرائح NVIDIA]
 والتقرير بيقول إنه إنفيديا لحالها وفّرت الشرايح لاتنين وخمسين بالمية من مشاريع البنية التحتية للذكاء الاصطناعي اللي رصدها بالعالم.
@@ -158,7 +160,7 @@
 واللغة كمان إلها وزن.
 [Visual: source 678333367e]
 إنفيديا بتقول إنه الموديلات المحلية، المدرّبة على بيانات محلية، بتقدر تعكس لهجات المنطقة وثقافتها.
-[Visual: stock Arab colleagues talking in a modern office]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 وبالخليج، هاد يعني العربي ولهجاته.
 
 [Pause]
@@ -183,7 +185,7 @@
 سنة 2017، الإمارات عيّنت معالي عمر سلطان العلماء وزير دولة للذكاء الاصطناعي. ووام{WAM}، وكالة الأنباء الرسمية بالإمارات، بتسمّيه أول وزير اتحادي للذكاء الاصطناعي.
 [Visual: stock university campus with students walking]
 وأسّست جامعة إم بي زد يو إيه آي{MBZUAI} سنة 2019.
-[Visual: stock digital government services on a tablet]
+[Visual: number 2031 | هدف الإمارات: من الدول الرائدة في الذكاء الاصطناعي]
 واستراتيجيتها الوطنية هدفها إنه الإمارات تكون، قبل 2031، من الدول الرائدة بالذكاء الاصطناعي.
 
 [Visual: title ثمانية أهداف، استراتيجية الإمارات للذكاء الاصطناعي 2031]
@@ -211,9 +213,9 @@
 
 [On-Screen Text: مجمّع الإمارات وأمريكا للذكاء الاصطناعي، أبوظبي: 5 غيغاواط (أُعلن في أيار 2025)]
 
-[Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 بأيار 2025، [Pause] انعلن بأبوظبي عن مجمّع الإمارات وأمريكا للذكاء الاصطناعي، بقدرة خمسة غيغاواط.
-[Visual: stock electrical substation at night]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 والغيغاواط وحدة بتقيس قدرة الكهربا. وكل ما زادت الكهربا اللي بياخدها الموقع، زادت الحوسبة اللي بيقدر يشغّلها.
 [Visual: stock cloud data center corridor]
 ووكالة أنباء الإمارات، وام، بتقول إنه قوة الحوسبة بالمجمّع محجوزة لشركات الكلاود الأمريكية الضخمة، ولمزوّدين تانيين معتمدين.
@@ -227,7 +229,7 @@
 
 [Visual: title فالكون، جيس، كي تو ثينك]
 والإمارات نزّلت كمان موديلات مفتوحة. فالكون{Falcon} وجيس{Jais} مركّزين عالعربي. وكي تو ثينك{K2 Think} موديل تفكير.
-[Visual: stock developer downloading AI models on a laptop]
+[Visual: stock open model library, glowing data cubes]
 والموديل المفتوح يعني أي حدا بيقدر ينزّله ويشغّله.
 
 [Pause]
@@ -240,31 +242,31 @@
 واحد منها إنها تدرّب حوالي أربعين بالمية من الناس اللي بيشتغلوا، على أساسيات البيانات والذكاء الاصطناعي.
 [Visual: number حوالي 15,000 + 5,000 | متخصّص وخبير في البيانات والذكاء الاصطناعي، هدف 2030]
 وهدف تاني: حوالي خمسطعش ألف متخصّص محلي بالبيانات والذكاء الاصطناعي. [Pause] ومعهم حوالي خمس آلاف خبير. [Pause] وحوالي تلتمية شركة ناشئة. [Pause]
-[Visual: stock Saudi students in a university computer lab]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 وانتبهوا من وين بتبلّش هالاستراتيجية: من الناس، الطبقة اللي فوق خالص.
 [Visual: title PIF: الأولى في استراتيجية الحكومة للذكاء الاصطناعي، مؤشر 2024]
 وصندوق الاستثمارات العامة السعودي، بي آي إف{PIF}، بيستشهد بمؤشر الذكاء الاصطناعي العالمي لسنة 2024. وحسب الصندوق، المؤشر حطّ السعودية الأولى بالعالم باستراتيجية الحكومة للذكاء الاصطناعي.
 
-[Visual: stock Riyadh business district towers at night]
+[Visual: title هيوماين، تحت صندوق الاستثمارات العامة]
 وبأيار 2025، السعودية أعلنت عن هيوماين{HUMAIN}، تحت صندوق الاستثمارات العامة.
-[Visual: stock oil refinery towers at dusk]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 والصندوق بيقول إنه هيوماين بتبني "كل طبقات الذكاء الاصطناعي"، وبتدعم رؤية 2030 "بإنها تخفّف الاعتماد عالنفط."
 
 [Pause]
 
 [Visual: title البناء في السعودية]
 ومن شركائها إنفيديا، اللي ناوية تبني معها داتا سنترات كبيرة للذكاء الاصطناعي.
-[Visual: stock Arabic chatbot conversation on a smartphone]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 والموديل العربي تبع هيوماين، علّام{ALLaM}، انطوّر بالشراكة مع الهيئة السعودية للبيانات والذكاء الاصطناعي.
 
 [Pause]
 
-[Visual: stock Doha skyline at night]
+[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
 وبقطر، شركة الذكاء الاصطناعي الوطنية، كاي{Qai}، بلّشت بكانون الأول 2025، تحت جهاز قطر للاستثمار.
 
 [Visual: title كاي: استثمار في البنية التحتية للذكاء الاصطناعي، في قطر وخارجها]
 ومهمّتها إنها "تطوّر وتدير وتستثمر ببنية تحتية متقدّمة للذكاء الاصطناعي"، بقطر وبالعالم.
-[Visual: stock Doha business district towers by day]
+[Visual: title قطر "أبطأ في الاستثمار" من جيرانها]
 وموقع ميدل إيست إيه آي نيوز{Middle East AI News} كتب إنه قطر "كانت أبطأ بالاستثمار" من جيرانها.
 
 [Pause]
@@ -291,17 +293,18 @@
 
 [Pause]
 
-[Visual: title مقارنة الطرق الثلاث]
+[Visual: list مقارنة الطرق الثلاث | الإمارات: شركاء أمريكان بكّير | السعودية: شركة وطنية وحدة | قطر: بداية متأخرة واستثمار]
 طيب، خلّينا نحطّ التلاتة جنب بعض.
-[Visual: stock Abu Dhabi corniche skyline at dusk]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 الإمارات تحرّكت بكّير، واختارت شركاءها: مايكروسوفت وأوبن إيه آي وشركات أمريكية تانية.
-[Visual: stock King Abdullah Financial District towers Riyadh]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 والسعودية أسّست شركة وطنية وحدة، لكل الطبقات.
-[Visual: stock West Bay Doha towers at dusk]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 وقطر بلّشت مِتْأَخِّرة، ومعتمدة عالاستثمار والشركاء، مع موديلها العربي الخاص. [Pause]
 [Visual: title القرب من الصدارة، بمال الدولة وبسرعة]
 ومعهد توني بلير عنده اسم لطريق الإمارات: "القرب من الصدارة، عن طريق استثمار حكومي سريع."
-بكلام بسيط: إنك تضل قريب من آخر التطوّرات، بإنك تصرف مصاري الدولة بسرعة.
+[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
+بكلام بسيط: إنك تضل قريب من آخر التطوّرات، بإنك تستثمر من مال الدولة بسرعة.
 [Visual: title ما زالت معتمدة على شرائح ونماذج أجنبية]
 بس المعهد بيزيد إنه الإمارات "لسّا معتمدة على الشرايح الأجنبية، وعلى أقوى الموديلات بالعالم."
 
@@ -314,14 +317,14 @@
 
 [Visual: stock shipping containers at a port terminal]
 قيود التصدير هي قوانين بتحدّد أي دول مسموحلها تشتري تكنولوجيا حسّاسة.
-[Visual: stock Washington DC Capitol building]
+[Visual: photo United States Capitol | مبنى الكابيتول، واشنطن]
 بكانون التاني 2025، إدارة بايدن{Biden} طلّعت قاعدة الانتشار{AI Diffusion Rule}. والقاعدة قسّمت الدول لتلات درجات.
-[Visual: stock customs officer inspecting cargo]
+[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 والدول اللي بالدرجة الوسطى كانت رح تواجه حدود عالشرايح، وكتير منها لأول مرة.
 
 [Visual: source 026f9946cb]
 تك كرانش{TechCrunch} عطت أمثلة. اليابان وكوريا الجنوبية كانوا بالدرجة الأولى، بدون قيود.
-[Visual: title الدرجة الوسطى: المكسيك، البرتغال | الدرجة الأخيرة: الصين، روسيا]
+[Visual: list درجات قاعدة الانتشار | الوسطى: المكسيك، البرتغال | الأخيرة: الصين، روسيا]
 والمكسيك والبرتغال كانوا بالدرجة الوسطى. والصين وروسيا بالدرجة الأخيرة، مع قيود أشدّ.
 [Visual: title التجارة الأمريكية: القاعدة كانت ستخفّض درجة "عشرات الدول"]
 ووزارة التجارة الأمريكية قالت بعدين إنه القاعدة كانت رح تنزّل "عشرات الدول" لـ"الدرجة التانية."
@@ -333,7 +336,7 @@
 وما انطبّقت أبداً.
 [Visual: source 026f9946cb]
 بأيار 2025، وزارة التجارة قالت للمسؤولين ما يطبّقوها.
-[Visual: stock officials signing an agreement at a table]
+[Visual: title صفقات، دولة بدولة]
 وبدالها، إجت صفقات، دولة دولة.
 
 [Pause]
@@ -381,7 +384,7 @@
 وبيزيد إنه القاعدة "على العموم ما بتسهّل التصدير" لأي حدا برّا القائمة المعتمدة.
 [Visual: title شركات إماراتية أخرى يمكنها التقديم: مراجعة 30 يوماً]
 والشركات الإماراتية التانية بتقدر تقدّم طلب تنضاف. ومكتب المحاماة أكين غامب{Akin Gump} بيقول إنه وزارة التجارة بتراجع هالطلبات خلال تلاتين يوم. [Pause]
-[Visual: stock bank operations room with analysts at screens]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 تخيّلوا بنك بدبي، مثال مش حقيقي، بدّه يشغّل ذكاء اصطناعي جوّا البلد.
 [Visual: stock cloud data center server aisle with blue lighting]
 خلّينا نقول إنه بيستأجر قوة حوسبة من شركة أمريكية معتمدة، زي مايكروسوفت أو أمازون{Amazon}. الشرايح بتوصل للداتا سنترات تبعت هالشركة بالإمارات بدون رخصة.
@@ -397,10 +400,10 @@
 
 [Visual: title إلغاء قاعدة الانتشار، تشرين الثاني 2026]
 وبعدين، بتشرين التاني 2026، قاعدة أمريكية جديدة لغت قاعدة الانتشار رسمياً.
-[Visual: stock network engineers in a data center control room]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 وبدل الدرجات، صارت تحط قيود على وجهات معيّنة، وعلى داتا سنترات بتبيع كميات كبيرة من قوة الحوسبة لشركات مقرّها بالصين.
 
-[Visual: title رخص جديدة: البرازيل، إندونيسيا، ماليزيا، سنغافورة، تايلاند]
+[Visual: list رخص جديدة | البرازيل | إندونيسيا | ماليزيا | سنغافورة | تايلاند]
 وفي شروط رخص جديدة عالبرازيل وإندونيسيا وماليزيا وسنغافورة وتايلاند. وشركة الاستشارات إي واي{EY} بتقول إنه السبب المعلن هو خطر التحويل.
 [Visual: stock cargo containers being loaded onto a ship]
 والتحويل يعني شرايح انباعت لدولة، وانتهت بمكان مش مفروض توصله.
@@ -413,15 +416,15 @@
 
 [Visual: title تحتاج إلى رخصة، والأصل أنها تُمنح]
 وحسب إي واي، الإمارات لسّا بدها رخصة، بس الأصل إنه الطلب بيتوافق عليه.
-[Visual: stock office workers in a modern Abu Dhabi tower]
-والشركات المعتمدة فيها بتضل محافظة على إعفائها.
+[Visual: title الشركات المعتمدة: الإعفاء مستمر]
+والشركات المعتمدة فيها بتضل محافظة على إعفائها. وهيك الوضع لحد منتصف كانون الأول 2026.
 
 [Pause]
 
 ومعهد توني بلير بيلخّص الصفقة.
 [Visual: stock secure server room with locked cabinets]
 الإمارات بتاخد "وصول آمن لأقوى قوة حوسبة أمريكية، مقابل إنها تقبل قيود التصدير، وحدود عالتعاون مع الصين."
-[Visual: stock supercomputer cluster with glowing lights]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 وأقوى قوة حوسبة يعني أحدث شرايح الذكاء الاصطناعي، وأحدث الداتا سنترات.
 
 [Pause]
@@ -433,7 +436,7 @@
 [Visual: title خطر: الدول المضيفة تكسب "ورقة ضغط"]
 ومن المخاطر اللي بتعدّها: اعتماد طويل المدى، والدول المضيفة بتكسب "ورقة ضغط ثابتة".
 يعني قوة بالتفاوض، لأنه داتا سنترات الشركات الأمريكية قاعدة على أرضها.
-[Visual: stock investment managers reviewing figures on trading screens]
+[Visual: title الثروة السيادية: طريق الدخول]
 وبتلاحظ إنه المستثمرين الخليجيين "قدروا يستخدموا الثروة السيادية، عشان يدخلوا بالبنية التحتية للذكاء الاصطناعي."
 
 [Pause]
@@ -443,9 +446,9 @@
 [Visual: title طبقات ملك، وطبقات بالإيجار]
 وآخر إشي، السؤال الصعب: أي طبقات بتقدر الدولة تملكها فعلاً؟
 
-[Visual: stock unfinished concrete building construction]
+[Visual: list بروكينغز تحذّر من | حماية السوق | معايير مشتّتة | استثمار حكومي بيعلق]
 بروكينغز بتحذّر إنه الذكاء الاصطناعي السيادي ممكن يصير "وسيلة لحماية السوق" من المنافسة، ومعايير مشتّتة، و"استثمار حكومي بيعلق وما بيرجع." [Pause]
-[Visual: stock network cables plugged into a server switch]
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
 ومحلّلين من كارنيغي، ومن المعهد الدولي للدراسات الاستراتيجية، آي آي إس إس{IISS}، بيلاحظوا إنه الشراكات الجديدة بتعمل كمان اعتماد جديد.
 
 [Visual: title كارنيغي: اعتماد على واشنطن "بدل بكين"]
@@ -453,6 +456,7 @@
 يعني اعتماد راح، واعتماد تاني إجا مكانه. [Pause]
 [Visual: title IISS: اعتماد على قوانين وقضاء أمريكا]
 ومعهد آي آي إس إس بيقول إنه الصفقات بتجيب "اعتماد قانوني وتكنولوجي وأمني على أمريكا."
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 والقانوني هون يعني قوانين مين بتنطبّق، ومحاكم مين بتقدر تعطي أوامر.
 
 [Pause]
@@ -481,13 +485,13 @@
 
 [Visual: stock engineering students in a computer lab]
 وطبعاً، في الناس. المجلس الأطلسي{Atlantic Council}، مركز أبحاث أمريكي، وسلّوم، الاتنين بيعتبروا نقص الكفاءات عائق.
-[Visual: stock recruiter interviewing a software engineer]
+[Visual: title نقص المهندسين: الحدّ الحقيقي]
 وسلّوم بيسمّي نقص المهندسين الحدّ الحقيقي للمنطقة.
 
 [Visual: title المجلس الأطلسي: "الاعتماد المستمر على الكفاءات الوافدة"]
 والمجلس الأطلسي بيعدّ "الاعتماد المستمر على الكفاءات الوافدة" تمن بتدفعه الإمارات مقابل طريقها.
 ومنيح تعرفوا إنه غوغل{Google} دعمت هالتقرير، وإنه مركز جيوتك{GeoTech Center} بالمجلس الأطلسي بياخد دعم كمان من السفارة الإماراتية. [Pause]
-[Visual: stock graduate engineers at a university graduation]
+[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
 وهاي الطبقة اللي المصاري لحالها ما بتشتريها بسرعة. المهندس بدّه سنين ليتدرّب.
 وهي كمان الطبقة اللي أهداف السعودية للمتخصّصين والخبراء بتحكي عنها.
 
@@ -507,13 +511,13 @@
 
 [On-Screen Text: تحكّم · توجيه · اعتماد (معهد توني بلير)]
 
-[Visual: title تحكّم، توجيه، اعتماد]
+[Visual: list تحكّم، توجيه، اعتماد | التحكّم: الأنظمة الحيوية | التوجيه: القوانين والمشتريات | الاعتماد: بشروط ومن أكتر من مصدر]
 طيب، كيف شكل الخطة اللي بتزبط؟ معهد توني بلير بيعطي أداة بسيطة: التحكّم، والتوجيه، والاعتماد.
 [Visual: stock encrypted data protection animation]
 التحكّم بالأنظمة الحيوية، متل البيانات الحسّاسة.
 [Visual: stock officials reviewing documents in a government office]
 والتوجيه عن طريق القوانين، والمشتريات، والمعايير. [Pause]
-[Visual: stock business negotiation at a conference table]
+[Visual: stock three data centers linked by bridges of light]
 والاعتماد على غيرك وين ما في خيار، بس بشروط متفاوض عليها، ومن أكتر من مصدر.
 
 [Pause]
@@ -522,7 +526,7 @@
 وهاد مثال من عندي، مش حقيقي، عن كيف ممكن يبيّن هالإشي: وزارة بالرياض بتبني مساعد عربي للمواطنين.
 [Visual: stock government employees working at computers in an office]
 التحكّم: سجلّات المواطنين بتضل جوّا البلد، تحت القانون السعودي.
-[Visual: stock official signing a procurement contract]
+[Visual: stock curved archive, gold-edged pages fan beside faceted core]
 التوجيه: عقود الوزارة هي اللي بتحط القواعد، متل وين البيانات بتنحفظ، ومين بيقدر يوصلها.
 [Visual: stock imported computer hardware boxes in a warehouse]
 الاعتماد: الشرايح رح تيجي من برّا، والوزارة بتخطّط لهاد عالمكشوف. [Pause]
@@ -540,37 +544,45 @@
 
 [Pause]
 
-[Visual: stock software sales meeting in an office]
+[Visual: stock data center server racks, blue light, animation]
 من سنين شغلي ببيع البرمجيات بهالمنطقة، تعلّمت إنه تكون "مستأجر" لبعض الطبقات مش عيب.
-[Visual: stock enterprise IT server room]
+[Visual: stock server hall with one dark row of racks]
 كل شركة كبيرة اشتغلت معها بتستأجر أغلب الطبقات اللي بتشغّلها.
-[Visual: stock database code on a monitor]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 ما في شركة بتبني محرّك الداتابيس تبعها بنفسها. [Pause]
-[Visual: stock IT director in a meeting with a vendor]
+[Visual: stock empty boardroom table, dark blue light]
 بس كل مدير تكنولوجيا شاطر بيسأل المزوّد سؤال واحد: شو بيصير إذا هالعلاقة تغيّرت؟
 
 [Pause]
 
 [Visual: stock semiconductor wafer production line]
 والدول نفس الإشي. الشرايح مثلاً، أغلب دول العالم بتجيبها من كم مزوّد. [Pause]
-[Visual: title البيانات، النماذج العربية، الناس]
+[Visual: list طبقات ممكن امتلاكها | البيانات | الموديلات العربية المفتوحة | الناس]
 بس في طبقات ممكن امتلاكها، وسلّوم نفسه بيأشّر عليها: البيانات، والموديلات العربية المفتوحة، والناس. وهون برأيي السيادة الحقيقية. [Pause]
-[Visual: stock young Arab engineers coding in an office]
-وأنا فخور إنه موديلات عربية صارت تنبنى هون، على إيد فرق من المنطقة. الموديل اللي انبنى بيبهر، بس اللي بيضل هو الفريق اللي بيعرف يبني الموديل الجاي.
+[Visual: title نماذج عربية، بفرق من المنطقة]
+وأنا فخور إنه موديلات عربية صارت تنبنى هون، على إيد فرق من المنطقة.
+[Visual: title ما يبقى: الفريق الذي يبني النموذج التالي]
+الموديل اللي انبنى بيبهر، بس اللي بيضل هو الفريق اللي بيعرف يبني الموديل الجاي.
 
 [Section: الخلاصة]
 
-[Visual: title ثلاثة أمور نتذكّرها]
+[Visual: list ثلاثة أمور نتذكّرها | السيادة درجات | ثلاث طرق خليجية | شرائح بشروط]
 تلات شغلات بدنا نتذكّرها.
 
 [Visual: title 1. درجات]
 أولاً، الذكاء الاصطناعي السيادي درجات، مش اكتفاء ذاتي كامل.
-[Visual: stock policy experts in a panel discussion]
+[Visual: title بروكينغز: قرارات مستقلة، لا اكتفاء ذاتي]
 وزي ما قالت بروكينغز: القصة قرارات مستقلة، مش إنك تعمل كل إشي لحالك.
+[Visual: number أكثر من 90% | من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، أمريكا والصين]
+وتذكّروا رقم البداية: أمريكا والصين ماسكين أكتر من تسعين بالمية من قدرة داتا سنترات الذكاء الاصطناعي.
+[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
+يعني الخليج، متل أغلب العالم، رح يعتمد على غيره بهالطبقة. والسؤال: على مين، وبأي شروط؟
+[Visual: title الاعتماد المتبادل المدروس]
+وهاد هو "الاعتماد المتبادل المدروس" اللي قلنالكم رح نرجعله.
 
 [Visual: title 2. ثلاث طرق]
 تانياً، الإمارات والسعودية وقطر، الكل عنده خطط حوسبة كبيرة وموديلات عربية.
-[Visual: stock Gulf city skyline aerial at dusk]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 بس الطرق مختلفة: شركاء أمريكان من بكّير، وشركة وطنية وحدة، وبداية مِتْأَخِّرة معتمدة عالاستثمار.
 
 [Pause]

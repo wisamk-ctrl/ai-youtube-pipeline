@@ -6,6 +6,7 @@
     "file": "short_01.mp4",
     "episode_start": 257.81,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_01_cover.png",
     "cover_style": "scene"
   },
@@ -16,16 +17,18 @@
     "file": "short_02.mp4",
     "episode_start": 382.84,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_02_cover.png",
     "cover_style": "scene"
   },
   {
     "title": "كيف تعمل قوانين التصدير الأمريكية",
-    "start": 703.5,
-    "end": 730.85,
+    "start": 703.66,
+    "end": 731.01,
     "file": "short_03.mp4",
-    "episode_start": 708.5,
+    "episode_start": 708.66,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_03_cover.png",
     "cover_style": "scene"
   }

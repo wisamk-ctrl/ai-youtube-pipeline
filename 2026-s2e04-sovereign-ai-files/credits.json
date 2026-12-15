@@ -64,6 +64,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "government data centre with secure access control",
+    "id": "pixabay_299518",
+    "url": "https://pixabay.com/videos/id-299518/",
+    "author": "gofurxp",
+    "author_url": "https://pixabay.com/users/gofurxp-37218735/",
+    "provider": "pixabay"
+  },
+  {
     "query": "Arabic keyboard on a laptop close-up",
     "id": "pixabay_47158",
     "url": "https://pixabay.com/videos/id-47158/",
@@ -104,19 +112,11 @@
     "provider": "pixabay"
   },
   {
-    "query": "oil refinery towers at dusk",
-    "id": "pixabay_31956",
-    "url": "https://pixabay.com/videos/id-31956/",
-    "author": "RicardoVallejos",
-    "author_url": "https://pixabay.com/users/RicardoVallejos-15117766/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "Doha skyline at night",
-    "id": "pixabay_233896",
-    "url": "https://pixabay.com/videos/id-233896/",
-    "author": "Engin_Akyurt",
-    "author_url": "https://pixabay.com/users/Engin_Akyurt-3656355/",
+    "query": "switch room energy meters spinning, copper busbars, cyan server-hall door",
+    "id": "pixabay_153957",
+    "url": "https://pixabay.com/videos/id-153957/",
+    "author": "Amit_artios",
+    "author_url": "https://pixabay.com/users/Amit_artios-34265881/",
     "provider": "pixabay"
   },
   {
@@ -136,6 +136,14 @@
     "provider": "pixabay"
   },
   {
+    "query": "AI chips on a production line",
+    "id": "pixabay_88223",
+    "url": "https://pixabay.com/videos/id-88223/",
+    "author": "Digital_Expert",
+    "author_url": "https://pixabay.com/users/Digital_Expert-22525715/",
+    "provider": "pixabay"
+  },
+  {
     "query": "server hardware being unboxed in a data center",
     "id": "pixabay_19179",
     "url": "https://pixabay.com/videos/id-19179/",
@@ -152,14 +160,6 @@
     "provider": "pixabay"
   },
   {
-    "query": "network engineers in a data center control room",
-    "id": "pixabay_122748",
-    "url": "https://pixabay.com/videos/id-122748/",
-    "author": "blackmarketmusic",
-    "author_url": "https://pixabay.com/users/blackmarketmusic-2976878/",
-    "provider": "pixabay"
-  },
-  {
     "query": "cargo containers being loaded onto a ship",
     "id": "pixabay_216619",
     "url": "https://pixabay.com/videos/id-216619/",
@@ -173,22 +173,6 @@
     "url": "https://pixabay.com/videos/id-129921/",
     "author": "bellergy",
     "author_url": "https://pixabay.com/users/bellergy-1846871/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "unfinished concrete building construction",
-    "id": "pixabay_40298",
-    "url": "https://pixabay.com/videos/id-40298/",
-    "author": "LadislavBur",
-    "author_url": "https://pixabay.com/users/LadislavBur-16302054/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "unfinished concrete building construction",
-    "id": "pixabay_37179",
-    "url": "https://pixabay.com/videos/id-37179/",
-    "author": "thenickmurphy",
-    "author_url": "https://pixabay.com/users/thenickmurphy-11766946/",
     "provider": "pixabay"
   },
   {
@@ -257,10 +241,10 @@
   },
   {
     "query": "semiconductor wafer production line",
-    "id": "pixabay_88223",
-    "url": "https://pixabay.com/videos/id-88223/",
-    "author": "Digital_Expert",
-    "author_url": "https://pixabay.com/users/Digital_Expert-22525715/",
+    "id": "pixabay_8686",
+    "url": "https://pixabay.com/videos/id-8686/",
+    "author": "matlevesque",
+    "author_url": "https://pixabay.com/users/matlevesque-4645951/",
     "provider": "pixabay"
   }
 ]
