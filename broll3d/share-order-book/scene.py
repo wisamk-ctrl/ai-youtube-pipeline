@@ -35,8 +35,8 @@ FPS, NF = 30, 300
 X0, X1, Y0, Y1, RZ = -10.8, 13.5, -5.0, 20.6, 7.6
 WALL_Y = 20.0                                   # front face of the glass order wall
 WX0, WW, WZ0, WH = -6.0, 16.0, 1.45, 4.8        # wall extent (x from WX0, z from WZ0)
-DESK_ROWS = [0.6, 4.1, 7.6]               # desk front edges (traders face the wall)
-BANK_X = [(-7.2, -1.4), (1.8, 7.6)]             # two desk banks either side of the centre aisle
+DESK_ROWS = [0.6, 4.1, 7.6, 11.1]               # desk front edges (traders face the wall)
+BANK_X = [(-7.2, -1.4), (-3.4, 2.4)]             # two desk banks either side of the centre aisle
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -356,7 +356,7 @@ def order_wall_mat():
     inbook = sstep(-0.15, 0.0, ub) * (1.0 - sstep(BW, BW + 0.2, lx)) * lt(bi, NB - 0.5)
     vr = v - RM
     ri = floor(vr / RP); lz = vr - ri * RP
-    inrow = gt(vr, -0.2) * lt(ri, NR - 0.5)
+    inrow = gt(ri, -0.5) * lt(ri, NR - 0.5)
     vy = fabs(lz - RP / 2)                                     # distance from the row centre line
     dy = fmax(vy - BH / 2, 0.0)
     # per-row cycle: n = 1 or 2 whole cycles per loop, random offset
@@ -424,7 +424,7 @@ M_SEAT = fabric_mat("seat_fabric", "#222129")
 M_PANEL = fabric_mat("desk_panel", "#1b1c22")
 M_CEIL = simple("ceiling_black", "#0a0a0c", 0.8)
 M_GLASS = clear_glass()
-M_WALLGLASS = clear_glass("wall_glass", 0.085)
+M_WALLGLASS = clear_glass("wall_glass", 0.11)
 M_CITY = city_mat()
 M_DL_LENS = emissive("downlight_lens", (1.0, 0.80, 0.58, 1), 12.0)
 M_LED_C = emissive("led_cyan", "#22d3ee", 5.0)
@@ -618,7 +618,7 @@ CH = chair_proto()
 si = 0
 for ri_, dy in enumerate(DESK_ROWS):
     for bi_, (bx0, bx1) in enumerate(BANK_X):
-        if bi_ == 0 and ri_ > 0: continue          # left of the aisle only the near row: keeps the floor open to the wall
+        if (bi_ == 0 and ri_ > 0) or (bi_ == 1 and ri_ not in (1, 2)): continue          # left of the aisle only the near row: keeps the floor open to the wall
         mb = MB()
         L_ = bx1 - bx0; cx = (bx0 + bx1) / 2
         mb.box((cx, dy + 0.4, DZ - 0.015), (L_, 0.8, 0.03), M_OAK_TOP)                          # top
@@ -775,7 +775,7 @@ if A.check:
               "phase", round(PHASE_NODES[0].outputs[0].default_value, 4))
         pts = [("wall_TL", Vector((WX0, WALL_Y, WZ0 + WH))), ("wall_BR", Vector((WX0 + WW, WALL_Y, WZ0))),
                ("wall_C", FOCUS_PT), ("d0_Lend", Vector((-7.2, DESK_ROWS[0], 1.2))), ("d0_Lin", Vector((-1.4, DESK_ROWS[0], 1.2))),
-               ("d1_Lend", Vector((-7.2, DESK_ROWS[1], 1.2))), ("floor16", Vector((2.0, 16.0, 0.0))), ("floor12L", Vector((-5.0, 12.0, 0.0)))]
+               ("d1_Lend", Vector((-7.2, DESK_ROWS[1], 1.2))), ("rb1_L", Vector((-3.4, 4.1, 1.2))), ("rb3_R", Vector((2.4, 11.1, 1.2))), ("rb1_R", Vector((2.4, 4.1, 1.2))), ("rb3_L", Vector((-3.4, 11.1, 1.2))), ("floor12L", Vector((-5.0, 12.0, 0.0)))]
         for nm, pt in pts:
             v = world_to_camera_view(sc, cam, Vector(pt)); print("   %-10s x=%.2f y=%.2f z=%.1f" % (nm, v.x, v.y, v.z))
     print("objects", len(sc.objects)); sys.exit(0)
