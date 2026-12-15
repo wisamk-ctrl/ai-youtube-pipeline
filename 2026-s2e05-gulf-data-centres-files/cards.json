@@ -31,48 +31,34 @@
     "kind": "topic",
     "text": "من أين تأتي الكهرباء",
     "at": 724.66,
-    "seconds": 129.89000000000004,
+    "seconds": 129.69,
     "png": "topic_03.png"
-  },
-  {
-    "kind": "question",
-    "text": "ووين برأيكم الموقع الأريح؟",
-    "at": 852.27,
-    "seconds": 3.0,
-    "png": "question_01.png"
   },
   {
     "kind": "topic",
     "text": "الحرّ والماء والصمود",
-    "at": 855.35,
-    "seconds": 213.52999999999992,
+    "at": 855.15,
+    "seconds": 213.45,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "نطاق ASHRAE: 18–27° مئوية | كل مركز بيانات في الإمارات: في منطقة متوسّطها فوق 27°",
-    "at": 912.03,
+    "at": 911.83,
     "seconds": 6.0,
     "png": "card_08_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "ماذا يعني هذا لشركة في المنطقة",
-    "at": 1069.68,
-    "seconds": 201.13000000000005,
+    "at": 1069.4,
+    "seconds": 201.20999999999998,
     "png": "topic_05.png"
-  },
-  {
-    "kind": "onscreen",
-    "text": "رأي وسام",
-    "at": 1225.29,
-    "seconds": 6.0,
-    "png": "card_10_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "الخلاصة",
-    "at": 1271.61,
+    "at": 1271.41,
     "seconds": 58.15666699999993,
     "png": "topic_06.png"
   }

@@ -15,7 +15,7 @@
 
 [Visual: stock walking down a data center aisle between server racks]
 نبلّش بالأساسيات. الداتا سنتر بناية مليانة كمبيوترات، بتشغّل المواقع والتطبيقات والذكاء الاصطناعي. [Pause]
-[Visual: stock electricity substation transformers]
+[Visual: title كيف يُقاس مركز البيانات؟]
 طيب، كيف بنقيسه؟ مش بالمساحة، بالكهربا.
 [Visual: number 10 إلى 25 ميغاواط | مركز بيانات تقليدي، حسب IEA]
 حسب وكالة الطاقة الدولية، الداتا سنتر التقليدي بيصرف من عشرة ميغاواط، [Pause] لخمسة وعشرين.
@@ -42,7 +42,7 @@
 خلّيني أقرّبلكم الصورة. تخيّلوا خط الكهربا اللي داخل عبيتكم، بعزّ صيف الخليج.
 [Visual: stock high voltage power lines over the desert]
 عدد الغرف ما بيقلّكم كم مكيّف بيقدر يشتغل مع بعض. اللي بيقلّكم هو قديش هاد الخط كبير. [Pause]
-[Visual: stock power cables feeding a data center building]
+[Visual: title الميغاواطات: حجم خط الكهرباء الداخل]
 والميغاواطات تبعت الداتا سنتر هي هاد الخط.
 [Visual: number 100,000 بيت | موقع ذكاء اصطناعي واحد بقدرة 100 ميغاواط]
 بتتذكّروا المية ألف بيت من أول الحلقة؟ هاد قدّ موقع ذكاء اصطناعي واحد، بمية ميغاواط. [Pause]
@@ -65,12 +65,12 @@
 فكرة كمان: المسافة. والتأخير هو الوقت اللي بتاخده البيانات وهي رايحة جاية بين المستخدم والكمبيوتر.
 [Visual: stock programmer watching code run on several monitors]
 شركة العقارات جيه إل إل{JLL} بتقول إنه تدريب الذكاء الاصطناعي، يعني تعليم الموديل، ما بيفرق معه إذا في تأخير.
-[Visual: stock data center buildings in a remote desert area]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 فمواقع التدريب اللي من مية ميغاواط وطالع بتروح للأماكن اللي فيها كهربا متوفّرة.
 [Visual: stock busy city center traffic at night]
 والشغل اللي بدّه جواب سريع بيضل قريب من المدن الكبيرة. [Pause]
 
-[Visual: stock person typing a question into a chatbot on a phone]
+[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 والنوع التاني من الشغل إله اسم: تشغيل الموديل. يعني نستخدم موديل متدرّب عشان يجاوب.
 كل مرة حدا بيسأل شات بوت سؤال، هاد تشغيل الموديل.
 [Visual: list نوعان من المواقع | التدريب يتبع الكهرباء | التشغيل يتبع الناس]
@@ -85,14 +85,14 @@
 
 [Section: رهان الإمارات: ستارغيت وخزنة ومايكروسوفت]
 
-[Visual: stock Abu Dhabi skyline aerial view]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 خلّينا نروح لأكبر خطة لحالها بالمنطقة، بأبوظبي.
 
 [Pause]
 
 [Visual: source f2a13ffab4]
 ستارغيت الإمارات انعلن عنه باتنين وعشرين أيار، [Pause] سنة 2025.
-[Visual: stock massive server hall with rows of racks, wide shot]
+[Visual: title أول مشروع لـStargate خارج أمريكا]
 وأوبن إيه آي سمّته أول مشروع لستارغيت برّا أمريكا، وستارغيت هو برنامجها للداتا سنترات الضخمة جداً. [Pause]
 [Visual: number 1 غيغاواط | ستارغيت الإمارات، حسب OpenAI]
 والشركة بتوصف المشروع إنه مجموعة حوسبة بغيغاواط واحد: بنايات حوسبة كتير بتشتغل مع بعض. [Pause]
@@ -101,18 +101,18 @@
 
 [Visual: number 5 غيغاواط | مجمّع الإمارات وأمريكا للذكاء الاصطناعي]
 وهالمجموعة جزء من خطة أكبر بكتير: مجمّع الإمارات وأمريكا للذكاء الاصطناعي، بخمسة غيغاواط.
-[Visual: generated vast campus of data center halls in the desert at dusk, slow aerial dolly]
+[Visual: number حوالي 10 أميال مربعة | مساحة المجمّع، حسب G42]
 جي فورتي تو{G42}، مجموعة التكنولوجيا الأبوظبية، قالت سنة 2025، [Pause] إنه المجمّع مساحته حوالي عشر أميال مربعة.
 [Visual: stock solar panel farm in the desert]
 وبتقول إنه رح يشتغل على كهربا نووية، وشمسية، وغاز طبيعي. [Pause]
 
 [Visual: stock construction workers building a large data center]
 طيب، مين بيعمل شو؟ حسب المجموعة نفسها، هي بتبني ستارغيت الإمارات عن طريق شركتها خزنة للداتا سنترات{Khazna Data Centers}.
-[Visual: stock network engineer checking cables in a server rack]
+[Visual: title التشغيل: OpenAI وOracle]
 وأوبن إيه آي وأوراكل{Oracle} بيشغّلوه.
-[Visual: stock GPU computing boards close-up]
+[Visual: stock low glide over chip surface, gold cores lighting]
 وإنفيديا{NVIDIA}، شركة الشرايح، بتورّد أنظمة حوسبة للذكاء الاصطناعي اسمها غريس بلاكويل{Grace Blackwell GB300}.
-[Visual: stock network switches with blinking cables]
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
 وسيسكو{Cisco} عليها الأمن والشبكات، وسوفت بانك{SoftBank} شريك.
 
 [On-Screen Text: البناء: G42 / خزنة | التشغيل: OpenAI، Oracle | الشرائح: NVIDIA]
@@ -136,7 +136,7 @@
 
 [Visual: stock engineers in hard hats inspecting a building site]
 ومبادلة{Mubadala}، المستثمر الأبوظبي، قالت إنه إنشاء أول مرحلة متوقّع يخلص بالربع التالت من 2026.
-[Visual: stock empty server room still under construction]
+[Visual: title لم يؤكّد أي مصدر بعدُ أنه يعمل]
 ولما حضّرنا هالحلقة، ولا مصدر من اللي فحصناهم أكّد إنه صار شغّال. [Pause]
 
 [Visual: source 8d59c6217c]
@@ -155,7 +155,7 @@
 [Visual: number 200 إلى 500 ميغاواط | تُضاف كل ربع سنة، حسب الرئيس التنفيذي لـG42]
 قال إنهم رح يضيفوا [Pause] "بين ميتين وخمسمية ميغاواط كل ربع سنة". [Pause]
 
-[Visual: stock AI accelerator chips on a server board]
+[Visual: stock CPU, GPU, TPU and phone NPU chips on lab bench]
 وقال إنه أغلب الشرايح رح تكون من إنفيديا، وشوي من إيه إم دي{AMD} وسيريبراس{Cerebras}، وهدول شركتين شرايح تانيات.
 [Visual: source 0fbb2932e5]
 وعشان ياخدوا رخص تصدير إلها، جي فورتي تو عطت الحكومة الأمريكية ضمانات أمنية.
@@ -163,7 +163,7 @@
 [Visual: stock huge data center complex aerial at sunset]
 والهدف الخمسة غيغاواط كاملين.
 
-[Visual: stock modern data center building exterior]
+[Visual: number أكثر من 1 غيغاواط | قدرة جديدة تخطّط لها خزنة خلال 5 سنوات]
 وغير ستارغيت، خزنة ناوية تضيف أكتر من غيغاواط جديد خلال خمس سنين.
 [Visual: stock workers installing server racks in a new data hall]
 وأعلنت عن هالخطة بتشرين الأول 2025.
@@ -178,8 +178,9 @@
 [Visual: number 15.2 مليار دولار | استثمار مايكروسوفت في الإمارات]
 وهاد جزء من خمسطعش فاصلة اتنين مليار دولار، بتقول مايكروسوفت إنها عم تستثمرهم بالإمارات.
 
-[Visual: stock technicians installing new servers in a data hall]
+[Visual: title تشغيل متوقّع قبل نهاية 2026]
 والشركة قالت بتشرين التاني 2025، [Pause] إنه هالقدرة المفروض تبلّش تشتغل قبل آخر 2026.
+[Visual: stock exploded isometric tower of four slabs, gold cables]
 وقالت كمان إنها بتقوّي "خدمات الكلاود السيادية" تبعها بالإمارات. ورح نرجع لهالمصطلح بعدين. [Pause]
 
 [Visual: source d9c3043a1f]
@@ -194,17 +195,17 @@
 وبتشرين الأول 2025، [Pause] القدرة الشغّالة بالإمارات تعدّت تلتمية وستة وسبعين ميغاواط. [Pause]
 [Visual: number 2.4 بالمئة | نسبة الشاغر في مراكز بيانات الإمارات (Knight Frank)]
 والشاغر، يعني المساحة اللي لسّا فاضية للإيجار، كان بس اتنين فاصلة أربعة بالمية.
-[Visual: stock rows of occupied server cabinets with status lights]
+[Visual: title من أدنى النسب في أوروبا والشرق الأوسط وأفريقيا]
 وحسب نفس الشركة، هاي من أقل النسب بأوروبا والشرق الأوسط وأفريقيا.
 
 [Visual: number 19.2 ميغاواط | قدرة جديدة بدأت العمل في الإمارات في 2025 (Knight Frank)]
 وجزء من السبب هو العرض. والشركة عدّت القدرة الجديدة اللي اشتغلت بالإمارات سنة 2025، [Pause] وطلعت تسعطعش فاصلة اتنين ميغاواط.
-[Visual: stock fully occupied rows of server racks in a data hall]
+[Visual: title المساحة الموجودة تمتلئ]
 ولما المساحة الجديدة قليلة، والطلب ضايل يكبر، المساحة الموجودة بتتعبّى.
 
 [Section: هيوماين السعودية، وباقي الخليج]
 
-[Visual: stock Riyadh skyline at dusk]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 وبعدين السعودية، وبعدها لفّة سريعة عالجيران.
 
 [Visual: source 006be0b648]
@@ -222,7 +223,7 @@
 
 [Visual: source 21a9f26ee7]
 هيوماين أمّنت ميتين وإحدعش قطعة أرض بكل المملكة.
-[Visual: stock Dammam city aerial view]
+[Visual: number 100 ميغاواط لكل موقع | الرياض والدمّام، الخطة الأولى لهيوماين]
 ومواقعها بالرياض والدمّام كانت مخطّطة، بالبداية، بمية ميغاواط لكل واحد.
 [Visual: stock concrete building frame at a construction site]
 والموعد كان الربع التاني من 2026. بس مصادرنا ما أكّدت إنهم اشتغلوا. [Pause]
@@ -230,7 +231,7 @@
 [Visual: source 006be0b648]
 وهيوماين قالت كمان إنه أرضها بالمنطقة الشرقية ممكن تستوعب عشر داتا سنترات، [Pause] كل واحد بميتين ميغاواط.
 
-[Visual: stock long row of server cabinets in a cloud data center]
+[Visual: title قائمة الشركاء طويلة]
 قائمة الشركا طويلة. بس في كم واحد بيهمّونا هون.
 [Visual: number أكثر من 5 مليارات دولار | منطقة الذكاء الاصطناعي لهيوماين وAWS]
 هيوماين أعلنت عن "منطقة ذكاء اصطناعي" مع إيه دبليو إس{AWS}، شركة الكلاود تبعت أمازون{Amazon}، بقيمة أكتر من خمسة مليار دولار.
@@ -242,7 +243,7 @@
 [Visual: title الدولار والميغاواط يقيسان أمرين مختلفين]
 وهاد تذكير مفيد: رقم الدولار ورقم الميغاواط بيقيسوا شغلتين مختلفات.
 
-[Visual: stock telecommunications tower with antennas]
+[Visual: list مشاريع هيوماين المشتركة | stc: 1 غيغاواط | AMD وCisco]
 وهيوماين عندها مشروع مشترك بغيغاواط واحد مع إس تي سي{stc}، مجموعة الاتصالات السعودية. وعندها مشروع تاني مع إيه إم دي وسيسكو. [Pause]
 
 [Visual: title المشروع المشترك: شركة واحدة، لها مالكون]
@@ -253,7 +254,7 @@
 [Visual: stock chatbot conversation on a laptop screen]
 وداتا سنتر داينامكس{DatacenterDynamics}، أو دي سي دي، مجلة متخصّصة بالداتا سنترات، نشرت بتشرين التاني 2025 إنه غروك رح ينزل بالمملكة.
 
-[Visual: stock cloud servers in a dark data hall]
+[Visual: title المنطقة السحابية: مزوّد واحد، بلد واحد]
 وشركات الكلاود العالمية؟ هي كمان جاية. ومنطقة الكلاود هي مجموعة داتا سنترات بيشغّلها مزوّد واحد ببلد واحد.
 [Visual: source 16da9041dc]
 بآب 2026، إيه دبليو إس قالت إنه أول منطقة كلاود إلها بالسعودية ماشية عالموعد. [Pause] والموعد كانون الأول 2026.
@@ -272,7 +273,7 @@
 وهاد كان بكانون الأول 2025.
 [Visual: title سينتيس تبدأ البناء: 20 ميغاواط في قطر، تشرين الثاني 2026]
 سينتيس{Syntys} شركة داتا سنترات انفصلت عن مجموعة الاتصالات أوريدو{Ooredoo}. [Pause] وبتشرين التاني 2026، بلّشت تبني موقع بعشرين ميغاواط بقطر.
-[Visual: stock dense GPU server rack with many cables]
+[Visual: stock small edge box, 2U server and big GPU chassis on bench]
 وهو مصمّم لخزاين GPU مليانة أكتر. يعني شرايح أكتر، وكهربا أكتر، بكل خزانة. [Pause]
 [Visual: list سينتيس في قطر | أربعة مجمّعات | سحابة Ooredoo السيادية]
 وسينتيس هلّأ بتملك أربع مجمّعات بقطر، وبتشغّل المنشآت اللي فيها الكلاود السيادي للذكاء الاصطناعي تبع أوريدو.
@@ -283,7 +284,7 @@
 وبالكويت، السؤال الأول بالتخطيط هو الكهربا.
 [Visual: source 649483b5c6]
 حسب موقع الأخبار الاقتصادية إيه جي بي آي{AGBI}، الطلب العالي بالصيف خلّى الكويت تستورد كهربا عن طريق هيئة الربط الكهربائي الخليجي.
-[Visual: stock Manama Bahrain skyline]
+[Visual: number 2019 | AWS تفتح منطقة سحابية في البحرين]
 والبحرين كانت سبّاقة: إيه دبليو إس فتحت منطقة كلاود فيها سنة 2019.
 
 [Visual: source a245cf65a8]
@@ -293,13 +294,13 @@
 
 [Visual: title من أين تأتي الكهرباء]
 طيب، من وين بتيجي كل هالكهربا، ومين بيدفع حقها؟
-[Visual: stock high voltage transmission lines leading to an industrial site at dusk]
+[Visual: list الكهرباء في عرض المنطقة | مواقع التدريب تتبع الكهرباء | أبوظبي: نووي وشمسي وغاز]
 تذكّروا: مواقع التدريب الكبيرة بتلحق الكهربا.
 وهاد بيخلّي الكهربا جزء من عرض المنطقة للمستثمرين. وشفنا خلطة أبوظبي: نووي، وشمسي، وغاز. [Pause]
 
 [Visual: source 006be0b648]
 بالسعودية، دي سي دي بتقول إنه الرياض رح تدعم أسعار الكهربا للداتا سنترات تبعت هيوماين.
-[Visual: stock electricity meter on an industrial building]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 موقع بيسحب ميات الميغاواطات، ليل نهار، فاتورة الكهربا تبعه ضخمة. فسعر كل وحدة بيفرق.
 
 [Pause]
@@ -308,11 +309,11 @@
 وبعُمان، مشروع صلالة ناوي يكون عنده كهربا خاصة فيه، جنب الشبكة.
 [Visual: number 400 ميغاواط | طاقة شمسية مع بطاريات تخزين لموقع صلالة]
 أو تو جلوبال إنرجي{O2 Global Energy} رح تطوّر أربعمية ميغاواط طاقة شمسية، مع بطاريات تخزين.
-[Visual: stock large battery storage containers beside a solar farm]
+[Visual: title الشمس تغيب، ومركز البيانات يعمل طوال الليل]
 والبطاريات مهمة لأنه الشمس بتغيب، والداتا سنتر تبع الذكاء الاصطناعي شغّال طول الليل. [Pause]
 [Visual: number 3 مليارات دولار | الاستثمار الأولي، مركز بيانات صلالة للذكاء الاصطناعي]
 والتحالف بيحط الاستثمار الأولي بتلات مليارات دولار.
-[Visual: stock technicians unboxing GPU servers in a data hall]
+[Visual: stock layered technology stack animation, chips and data centers]
 والرئيس التنفيذي لشركة مبادرة حكى نقطة كتير ناس بتفوتهم. قال إنه السيرفرات والشرايح عادةً بيجيبها المستأجرين، يعني استثمار زيادة عليهم.
 [Visual: title البناء والكهرباء أولاً. والشرائح فوقهما.]
 يعني سعر البناية والكهربا جزء بس من الفاتورة.
@@ -321,12 +322,14 @@
 
 [Visual: source 649483b5c6]
 والكويت بتفرجينا الوجه التاني: شبكة تحت ضغط. إيه جي بي آي بتقول إنه الكويت قطعت الكهربا وقت ذروة الطلب سنة 2025.
-[Visual: stock electrical substation with transformers at dusk]
+[Visual: number 3 محطات تحويل | مناقصة الكويت لمراكز بيانات Google Cloud وMicrosoft]
 والكويت طرحت مناقصة لتلات محطات تحويل، عشان تغذّي داتا سنترات غوغل كلاود{Google Cloud} ومايكروسوفت.
 ومحطة التحويل بتنزّل الكهربا عالية الجهد، عشان الموقع يقدر يستخدمها. [Pause]
 
 [Visual: list اتفاقيات الكويت السحابية | Google Cloud، 2023 | Microsoft Azure، 2025]
-والمحطات جاية بعد اتفاقيتين. [Pause] الأولى سنة 2023 مع غوغل كلاود، لمنطقة كلاود بالكويت. [Pause] والتانية شراكة مع مايكروسوفت سنة 2025، لمنطقة أزور{Azure}.
+والمحطات جاية بعد اتفاقيتين. [Pause] الأولى سنة 2023 مع غوغل كلاود، لمنطقة كلاود بالكويت. [Pause]
+[Visual: title منطقة Azure في الكويت]
+والتانية شراكة مع مايكروسوفت سنة 2025، لمنطقة أزور{Azure}.
 
 [Visual: number أكثر من 71.5 مليون دولار | الكلفة المقدّرة لمحطات الكويت الثلاث (AGBI)]
 وإيه جي بي آي بتحط الكلفة بأكتر من واحد وسبعين فاصلة خمسة مليون دولار.
@@ -340,7 +343,7 @@
 
 [Section: الحرّ والماء والصمود]
 
-[Visual: stock heat haze over a desert road]
+[Visual: title ما الذي قد يتعطّل؟]
 وهلّأ للجزء الصعب: شو ممكن يخرب. [Pause]
 
 [Visual: stock data center cooling units on a rooftop]
@@ -348,10 +351,10 @@
 [Visual: number 18 إلى 27 درجة مئوية | النطاق الذي توصي به ASHRAE]
 وآشري{ASHRAE}، الهيئة الهندسية، بتنصح يضلّوا بين تمنطعش درجة مئوية، [Pause] وسبعة وعشرين. [Pause]
 
-[Visual: stock thermometer reading on a server room wall]
+[Visual: stock macro of liquid-cooled server blade, glass coolant tubes, amber and cyan]
 وفوق هالنطاق، المشغّلين مضطرّين يتعبوا أكتر، ويصرفوا أكتر، عشان يخلّوا حرارة الأجهزة ضمن هالنطاق.
 
-[Visual: stock scorching sun over desert dunes]
+[Visual: list جهتان درستا الحرّ | Rest of World | Climate Central]
 في جهتين درسوا الحر: رست أوف ورلد{Rest of World}، موقع أخبار تكنولوجيا، وكلايمت سنترال{Climate Central}، مجموعة أبحاث مناخ.
 [Visual: stock Dubai skyline in summer heat haze]
 ولقوا إنه كل داتا سنتر بالإمارات قاعد بمنطقة متوسّط حرارتها فوق سبعة وعشرين درجة.
@@ -395,17 +398,17 @@
 وبعدين إجت الضربات. [Pause] بآذار 2026، إيه دبليو إس قالت إنه منشأتين إلها بالإمارات "انضربوا مباشرة" بطيارات مسيّرة.
 [Visual: title أضرار مادية في البحرين]
 وقالت كمان إنه ضربة قريبة من منشأة إلها بالبحرين سبّبت أضرار مادية.
-[Visual: stock ceiling sprinkler head close-up]
+[Visual: stock server hall with one dark row of racks]
 وحسب الشركة، الحرايق شغّلت رشّاشات المية، والرشّاشات خرّبت معدّات. [Pause]
 
-[Visual: stock separate data center buildings on one campus, aerial]
+[Visual: title منطقة التوفّر: مراكز بيانات منفصلة داخل المنطقة السحابية]
 وعشان نفهم الضرر، بدنا مصطلح واحد. منطقة التوفّر هي مجموعة داتا سنترات منفصلة، جوّا منطقة الكلاود.
 [Visual: stock backup storage drives in a rack]
 والكلاود بيوزّع نسخ على أكتر من منطقة توفّر، فإذا راحت وحدة، المفروض ما تروح بياناتك. [Pause]
 
 [Visual: source d7c53a0530]
 وحسب تحديثات إيه دبليو إس اللي نقلتها ذا ريجستر{The Register}، منطقة توفّر وحدة بالإمارات انضربت، والانقطاع امتدّ لمنطقة توفّر تانية.
-[Visual: stock storage servers with red status lights]
+[Visual: stock network traffic jamming at a gateway ring]
 والشركة قالت إنه زباين إس ثري{S3}، خدمة التخزين الرئيسية تبعها، كانوا عم يشوفوا نسب فشل عالية. [Pause]
 
 [Visual: title بيان AWS، أيلول 2026]
@@ -420,9 +423,9 @@
 
 [Visual: title مثال افتراضي: بنك في دبي]
 خلّيني أعطيكم مثال من عندي، مش حقيقي، عن شو يعني هاد: بنك بدبي.
-[Visual: stock bank customer using a mobile banking app]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 إذا سجلّاته كانت محفوظة بس بمنطقة التوفّر هاي بالإمارات، بيان إيه دبليو إس نفسها بيقول إنها ما بتنرجع.
-[Visual: stock data backup copying between two server racks]
+[Visual: title النسخ عبر مناطق التوفّر: خط الدفاع الأول]
 النسخ على أكتر من منطقة توفّر هي خط الدفاع الأول. بس بالبحرين، حتى هاد ما كفّى.
 [Visual: list تضرّرت المنطقتان في الخليج | الإمارات | البحرين]
 والمنطقتين بالخليج، الإمارات والبحرين، الضربات أثّرت عالاتنين. يعني نسخة احتياطية محفوظة بس بمنطقة البلد الجار كانت بخطر كمان.
@@ -434,30 +437,30 @@
 
 [Visual: stock secure server room with locked cabinets]
 مناطق الكلاود المحلية بتيجي بوعدين.
-[Visual: stock server racks inside a data center, network cables close-up]
+[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 مايكروسوفت بتوصفها إنها "توطين محلي للبيانات"، يعني بياناتك بتضل جوّا البلد، و"وصول بتأخير قليل". [Pause]
 [Visual: number 3 مناطق توفّر | منطقة مايكروسوفت شرق السعودية]
 والشركة قالت إنه منطقة شرق السعودية تبعها رح يكون فيها تلات مناطق توفّر.
 
 [Visual: title مثال افتراضي: وزارة في الرياض]
 تخيّلوا وزارة بالرياض، مثال مش حقيقي، مطلوب منها تخلّي بياناتها جوّا المملكة.
-[Visual: stock government officials discussing plans in a meeting room]
+[Visual: number 2 | منطقتان سحابيتان عالميتان موعودتان في السعودية بنهاية 2026]
 منطقتين كلاود عالميات كانوا موعودين هناك لآخر 2026: منطقة مايكروسوفت بالمنطقة الشرقية، وأول منطقة لإيه دبليو إس بالسعودية.
 [Visual: list أسئلة تستحق أن تُطرح | كم منطقة توفّر؟ | أين النسخة الاحتياطية؟ | موقع ثانٍ داخل البلد؟]
 بس توطين البيانات بيجاوب على سؤال واحد. وفي كم سؤال كمان بيستاهلوا ينسألوا.
-[Visual: stock IT manager reviewing a system architecture diagram]
+[Visual: stock three data centers linked by bridges of light]
 أنظمتها رح تستخدم كم منطقة توفّر؟ وين قاعدة النسخة الاحتياطية؟ وفي موقع تاني، بس برضه جوّا البلد؟
 
-[Visual: stock Abu Dhabi government district buildings]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 ونايت فرانك بتقول إنه الاستراتيجية الرقمية لأبوظبي، من 2025 لـ2027، بتفرض الكلاود السيادي، يعني خدمات كلاود تحت سيطرة الدولة. [Pause]
 
 [Visual: number 13 مليار درهم | الاستراتيجية الرقمية لأبوظبي 2025–2027 (حكومة أبوظبي)]
 وحكومة أبوظبي بتقول إنه الاستراتيجية وراها تلتطعش مليار درهم.
 [Visual: title منطقة محلية أم سحابة سيادية؟]
 وهالمصطلحين سهل ينخلطوا.
-[Visual: stock modern data center building entrance with security gate]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 المنطقة المحلية يعني الداتا سنترات تبعت المزوّد موجودة ببلدك. والكلاود السيادي بيزيد عليها سيطرة الدولة.
-[Visual: stock legal team reviewing a cloud contract]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 فسؤال بيستاهل ينسأل: أيّ وحدة من الاتنين العقد فعلاً بيوعد فيها؟
 
 [On-Screen Text: قدرة الشرق الأوسط، النصف الأول من 2026 (JLL): 1.6 غيغاواط عاملة | 2.6 غيغاواط قيد الإنشاء | 13.8 غيغاواط مخطّطة]
@@ -478,40 +481,40 @@
 
 [Visual: list ثلاث كلمات فارقة | مخطّط | قيد البناء | يعمل]
 ولما تقرأوا هالأرقام، في تلات كلمات بيفرقوا.
-[Visual: stock architect's plans spread on a desk]
+[Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 المخطّط لسّا عالورق. واللي عم ينبنى يعني الشغل ماشي فيه. والشغّال يعني اشتغل فعلاً. [Pause]
-[Visual: stock completed data center with lights on at night]
+[Visual: title المخطّط أكبر بكثير من العامل]
 وبأرقام التقرير، الرقم المخطّط أكبر بكتير من الشغّال. والشغّال بس هو اللي بيخدم الزباين.
 
 [Pause]
 
 [Visual: title توطين البيانات أم الصمود؟]
 وفي هون شد بين شغلتين. قوانين توطين البيانات بتطلب منك تخلّي بياناتك جوّا البلد. [Pause]
-[Visual: stock data transfer between servers, glowing network cables]
+[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
 وبعد الضربات، إيه دبليو إس نصحت زباينها ياخدوا نسخ احتياطية من بياناتهم، ويفكّروا ينقلوا شغلهم لمناطق كلاود تانية.
-[Visual: stock compliance officer reviewing documents at a desk]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 وكل شركة عليها رقابة مضطرّة توفّق بين الاتنين. وإنتو، كيف بتوفّقوا بيناتهم؟
 
 [Pause]
 
 [On-Screen Text: رأي وسام]
 
-[Visual: stock professional working at a laptop by an office window]
+[Visual: title رأي شخصي، وليس نصيحة استثمارية]
 هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة استثمارية.
 
-[Visual: stock enterprise IT team working together in an office]
+[Visual: title الخليج: مكان تُبنى فيه حوسبة الذكاء الاصطناعي]
 اشتغلت أغلب عمري ببزنس التكنولوجيا بهالمنطقة، وأنا فخور إني أشوف الخليج صار مكان بتنبنى فيه حوسبة ذكاء اصطناعي جدّية. [Pause]
-[Visual: stock row of new server racks in a fresh data hall]
+[Visual: title «داخل البلد» ليس «في مكان آمن»]
 وهاد اللي طلعت فيه من 2026: "جوّا البلد" مش نفس "بمكان آمن".
-[Visual: stock IT engineers walking through a server room]
+[Visual: stock data center corridor, blue light]
 منطقة الكلاود المحلية هي خط البداية، مش خط النهاية. [Pause]
 [Visual: stock single server rack with a red warning light]
 إذا أنظمتك كلها بمنطقة توفّر وحدة، هاي المنطقة نقطة ضعف، إذا وقعت بيوقع كل إشي.
-[Visual: stock network cables connecting many server racks]
+[Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 وتوزيع الأنظمة المهمة على كذا منطقة توفّر وكذا منطقة كلاود بيكلّف مصاري.
 [Visual: stock business owner shaking hands with a customer]
 بس من خبرتي، بيكلّف أقل بكتير من إنك ترجّع ثقة زباينك. [Pause]
-[Visual: stock board of directors meeting around a table]
+[Visual: stock empty boardroom table, dark blue light]
 فالسؤال لكل مجلس إدارة بسيط: إذا بناية وحدة طفت، شغلك بيضل ماشي؟
 
 [Section: الخلاصة]
@@ -522,10 +525,10 @@
 
 [Visual: title تُقاس بالكهرباء]
 أولاً، داتا سنترات الذكاء الاصطناعي بتنقاس بالكهربا.
-[Visual: stock suburban houses at night with lights on]
+[Visual: number 100,000 بيت | موقع ذكاء اصطناعي ضخم، حسب IEA]
 وموقع ذكاء اصطناعي ضخم ممكن يصرف كهربا قد مية ألف بيت، حسب وكالة الطاقة الدولية.
 
-[Visual: stock solar farm with battery storage at sunset]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 فمن وين بتيجي الكهربا، وقديش بتكلّف، هاد اللي بيحدّد وين بتنبنى المواقع.
 
 [Pause]
@@ -534,9 +537,9 @@
 تانياً، خطط الخليج ضخمة.
 [Visual: stock huge data center campus at night, aerial]
 منها مجمّع بخمسة غيغاواط بالإمارات. [Pause]
-[Visual: stock Riyadh business district at night]
+[Visual: number 6.6 غيغاواط | هدف هيوماين لعام 2034]
 وبالسعودية، هدف هيوماين، بأيار 2025، [Pause] كان ستة فاصلة ستة غيغاواط، [Pause] بسنة 2034.
-[Visual: stock unfinished large building at dusk with cranes]
+[Visual: title مواعيد تشغيل لم تتأكّد بعد]
 وكذا موعد تشغيل مهم كان لسّا مش مأكّد لما حضّرنا الحلقة.
 
 [Pause]
