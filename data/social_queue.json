@@ -3500,7 +3500,7 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
     },
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1 went out Mon 11:32 UTC; one clip per 20 h"
+    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1 went out Tue 07:33 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-11-gitex-wrap#1",
@@ -3666,7 +3666,7 @@
         "note": "founder 2026-12-14: Mira Lab and TAMM Shorts now approved for every platform"
       }
     },
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1 went out Mon 11:32 UTC; one clip per 20 h"
+    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1 went out Tue 07:33 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
@@ -3837,22 +3837,51 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-15T07:33:04Z",
+        "url": "https://youtube.com/shorts/vaahaVvDQ9M",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "Ugy06DWTgosayCM_Vqd4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-15T07:33:04Z",
+        "media_id": "18003391970825856",
+        "url": "https://www.instagram.com/reel/Dg9gF1Ho-tr/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18009599829033183"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-15T07:33:04Z",
+        "video_id": "1479817610994050",
+        "url": "https://www.facebook.com/reel/1479817610994050",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "queued",
+        "note": "waits: tiktok slot Tue 13:00 UTC"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-15T07:33:04Z",
+        "post": "urn:li:ugcPost:7538506773079613440",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538506773079613440",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1 went out Mon 11:32 UTC; one clip per 20 h"
+    }
   },
   {
     "id": "2026-12-15-brk-ai-encryption-weaknesses-en#1",
@@ -3894,6 +3923,6 @@
         "status": "queued"
       }
     },
-    "held": "2026-12-14-brk-microsoft-azure-indigo-outage-en#1 went out Mon 11:32 UTC; one clip per 20 h"
+    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1 went out Tue 07:33 UTC; one clip per 20 h"
   }
 ]
