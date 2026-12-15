@@ -1,0 +1,98 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Microsoft headquarters",
+  "start": 0.0,
+  "end": 8.92,
+  "seconds": 8.92,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "366eb83c7e34a365de834336.mp4",
+  "line": "شركة مايكروسوفت (Microsoft) بتقول: مستخدمين كوبايلوت (Copilot) اللي مش ناشطين مطلوب منهم يسجّلوا دخول، وآخر موعد واحد وتلاتين كانون الأول"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "موعد كوبايلوت النهائي: 31 كانون الأول",
+  "start": 8.92,
+  "end": 16.05,
+  "seconds": 7.13,
+  "notes": [],
+  "asset": "4b5e18f43a863fed8a3c0050.mp4",
+  "line": "إذا فاتهم الموعد، ممكن محادثاتهم وبياناتهم القديمة ما تنتقل معهم، حسب جريدة بانكوك بوست (Bangkok Post)"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "layered technology stack animation, chips and data centers",
+  "start": 16.05,
+  "end": 22.6,
+  "seconds": 6.55,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_002_stock.mp4",
+  "line": "مايكروسوفت بتدمج كوبايلوت تبع المستخدمين العاديين مع مايكروسوفت تلاتمية خمسة وستين كوبايلوت (Microsoft 365 Copilot)"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 22.6,
+  "end": 29.68,
+  "seconds": 7.08,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "المحادثات، وتوليد الصور، وبرامج وورد (Word) وإكسل (Excel) وأوتلوك (Outlook)، كلهم رح يصيروا بتطبيق واحد"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "smartphone with a shield of light, secure checkout",
+  "start": 29.68,
+  "end": 36.04,
+  "seconds": 6.36,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "التغيير بيأثّر بالأساس على الحسابات الشخصية ومنها الحسابات المربوطة بغوغل (Google) أو آبل (Apple)"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "data center server racks, blue light, animation",
+  "start": 36.04,
+  "end": 43.52,
+  "seconds": 7.48,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_005_stock.mp4",
+  "line": "وكمان زباين كوبايلوت ستوديو (Copilot Studio) عندهم موعد نهائي بتلاتة وعشرين كانون الأول حسب موقع كومبيوتروورلد (Computerworld)"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "office tower at night, floors going dark",
+  "start": 43.52,
+  "end": 50.64,
+  "seconds": 7.12,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_006_stock.mp4",
+  "line": "طيب، بعد هالخبر، هل شركتك ممكن تحط كل شغلها بالذكاء الاصطناعي بتطبيق كوبايلوت واحد؟"
+ }
+]
