@@ -174,8 +174,8 @@ def mat_concrete_floor():
     m = new_mat("floor_concrete")
     nb = NB(m)
     co = nb.n("ShaderNodeTexCoord").outputs["Object"]
-    cloud = nb.noise(co, 0.35, 5.0, 0.6)
-    mott = nb.noise(co, 2.2, 4.0, 0.6)
+    cloud = nb.noise(co, 0.35, 3.0, 0.6)
+    mott = nb.noise(co, 2.2, 3.0, 0.6)
     fine = nb.noise(co, 180.0, 1.0)
     agg = nb.n("ShaderNodeTexVoronoi", i_Scale=60.0)
     nb.l(co, agg.inputs["Vector"])
@@ -194,7 +194,7 @@ def mat_concrete_floor():
     mp = nb.n("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (3.0, 0.25, 1.0)
     nb.l(co, mp.inputs[0])
-    sc = nb.smooth(nb.noise(mp.outputs[0], 3.0, 5.0, 0.65), 0.56, 0.70)
+    sc = nb.smooth(nb.noise(mp.outputs[0], 3.0, 3.0, 0.65), 0.56, 0.70)
     col = nb.mix(nb.math("MULTIPLY", sc, 0.35), col, (0.05, 0.05, 0.055))
     p = principled(nb, Roughness=0.3)
     nb.l(col, p.inputs["Base Color"])
@@ -236,7 +236,7 @@ def mat_concrete_wall():
     nb.l(nb.math("FLOOR", v), pc.inputs[1])
     wn = nb.n("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
     nb.l(pc.outputs[0], wn.inputs["Vector"])
-    mott = nb.noise(co, 1.6, 5.0, 0.62)
+    mott = nb.noise(co, 1.6, 3.0, 0.62)
     mp = nb.n("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (5.0, 5.0, 0.35)
     nb.l(co, mp.inputs[0])
@@ -264,7 +264,7 @@ def mat_gate_steel():
     mp.inputs["Scale"].default_value = (2.0, 2.0, 160.0)
     nb.l(co, mp.inputs[0])
     brush = nb.noise(mp.outputs[0], 6.0, 3.0, 0.5)
-    grime = nb.smooth(nb.noise(co, 1.4, 5.0, 0.62), 0.50, 0.70)
+    grime = nb.smooth(nb.noise(co, 1.4, 3.0, 0.62), 0.50, 0.70)
     spots = nb.smooth(nb.noise(co, 9.0, 3.0, 0.6), 0.62, 0.72)
     col = nb.mix(nb.math("MULTIPLY", brush, 0.6), (0.20, 0.205, 0.215), (0.29, 0.29, 0.30))
     col = nb.mix(nb.math("MULTIPLY", grime, 0.7), col, (0.10, 0.10, 0.105))
@@ -302,43 +302,61 @@ def mat_simple(name, color, rough, metallic=0.0, coat=0.0, noise_bump=0.0, smudg
     return m
 
 
-def mat_crystal(name, core, strength):
-    """Faceted smoked crystal with light inside, faked without transmission (speed): a dark glossy dielectric whose
-    emission is strongest where you look straight into a facet, with per-facet brightness variation and faint
-    internal fracture planes. Returns (material, emission-strength socket owner) so it can be animated."""
+def mat_crystal(name, core, strength, halo):
+    """Faceted smoked crystal around a glowing core, faked without transmission (speed). The surface is a dark,
+    glossy dielectric (facet reflections are real). The core is computed per pixel: the view ray is continued
+    through the capsule and its closest approach to the capsule axis (object Y) gives a bright filament with a
+    soft halo, so the core sits *inside* the body and shifts with parallax as the camera drifts. A faint
+    per-facet in-scatter keeps the body reading as filled glass. Capsules are never rotated, so world ray
+    directions equal object directions."""
     m = new_mat(name)
     nb = NB(m)
     co = nb.n("ShaderNodeTexCoord").outputs["Object"]
     geo = nb.n("ShaderNodeNewGeometry")
+    P = nb.n("ShaderNodeSeparateXYZ")
+    nb.l(co, P.inputs[0])
+    D = nb.n("ShaderNodeSeparateXYZ")                     # D = incoming (points to camera); ray dir = -D
+    nb.l(geo.outputs["Incoming"], D.inputs[0])
+    px, py, pz = P.outputs[0], P.outputs[1], P.outputs[2]
+    dx, dy, dz = D.outputs[0], D.outputs[1], D.outputs[2]
+    dd = nb.math("ADD", nb.math("ADD", nb.math("MULTIPLY", dx, dx), nb.math("MULTIPLY", dz, dz)), 1e-4)
+    # perpendicular distance in XZ of the ray line to the axis: |px*dz - pz*dx| / |d_xz|
+    cross = nb.math("ABSOLUTE", nb.math("SUBTRACT", nb.math("MULTIPLY", px, dz), nb.math("MULTIPLY", pz, dx)))
+    dist = nb.math("DIVIDE", cross, nb.math("SQRT", dd))
+    # axial position of the closest approach: y* = py - (px*dx + pz*dz)/dd * dy  (sign: ray dir is -D)
+    t = nb.math("DIVIDE", nb.math("ADD", nb.math("MULTIPLY", px, dx), nb.math("MULTIPLY", pz, dz)), dd)
+    ys = nb.math("SUBTRACT", py, nb.math("MULTIPLY", t, dy))
+    along = nb.math("SUBTRACT", 1.0, nb.smooth(nb.math("ABSOLUTE", ys), 0.40, 0.66))
+    d2 = nb.math("MULTIPLY", dist, dist)
+    fil = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.026 ** 2)))
+    halo_t = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.075 ** 2)))
+    # filament structure: slow beads along the axis
+    cmb = nb.n("ShaderNodeCombineXYZ")
+    nb.l(nb.math("MULTIPLY", ys, 1.0), cmb.inputs[1])
+    beads = nb.noise(cmb.outputs[0], 7.0, 2.0, 0.5)
+    corev = nb.math("ADD", nb.math("MULTIPLY", fil, nb.math("MULTIPLY_ADD", beads, 0.8, 0.6)),
+                    nb.math("MULTIPLY", halo_t, 0.22))
+    corev = nb.math("MULTIPLY", corev, along)
+    # in-scatter: facets looked into straight glow faintly, varied per facet
     lw = nb.n("ShaderNodeLayerWeight", i_Blend=0.35)
-    facing = lw.outputs["Facing"]
-    look_in = nb.math("POWER", nb.math("SUBTRACT", 1.0, facing), 2.4)
-    # per-facet variation: hash of the (flat) normal
+    look_in = nb.math("POWER", nb.math("SUBTRACT", 1.0, lw.outputs["Facing"]), 2.0)
     wn = nb.n("ShaderNodeTexWhiteNoise", noise_dimensions="3D")
     nfl = nb.n("ShaderNodeVectorMath", operation="SNAP")
     nfl.inputs[1].default_value = (0.05, 0.05, 0.05)
     nb.l(geo.outputs["Normal"], nfl.inputs[0])
     nb.l(nfl.outputs[0], wn.inputs["Vector"])
-    facet = nb.math("MULTIPLY_ADD", wn.outputs["Value"], 0.55, 0.65)
-    # internal fracture planes and a denser core toward the axis (object Y is the capsule axis)
-    vor = nb.n("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE", i_Scale=3.2)
-    nb.l(co, vor.inputs["Vector"])
-    frac = nb.math("SUBTRACT", 1.0, nb.smooth(vor.outputs["Distance"], 0.0, 0.06))
-    cloud = nb.noise(co, 4.0, 3.0, 0.55)
-    inner = nb.math("ADD", nb.math("MULTIPLY", frac, 0.35), nb.math("MULTIPLY_ADD", cloud, 0.6, 0.55))
-    glow = nb.math("MULTIPLY", nb.math("MULTIPLY", look_in, facet), inner)
-    p = principled(nb, Base_Color=(0.006, 0.008, 0.012, 1), Roughness=0.06, IOR=1.52, Coat_Weight=0.0,
-                   Specular_IOR_Level=0.55)
+    facet = nb.math("MULTIPLY_ADD", wn.outputs["Value"], 0.6, 0.5)
+    scat = nb.math("MULTIPLY", nb.math("MULTIPLY", look_in, facet), halo)
+    glow = nb.math("ADD", corev, scat)
+    p = principled(nb, Base_Color=(0.004, 0.006, 0.009, 1), Roughness=0.05, IOR=1.52, Specular_IOR_Level=0.6)
     p.inputs["Emission Color"].default_value = (*core, 1)
-    # emission strength = glow * strength (the 'strength' math node is keyframable)
     sm = nb.n("ShaderNodeMath", operation="MULTIPLY")
     sm.inputs[1].default_value = strength
-    sm.name = "strength"
     nb.l(glow, sm.inputs[0])
     nb.l(sm.outputs[0], p.inputs["Emission Strength"])
-    # faint fingerprint smudges on the outer face
-    smr = nb.smooth(nb.noise(co, 7.0, 4.0, 0.62), 0.56, 0.74)
-    nb.l(nb.math("MULTIPLY_ADD", smr, 0.10, 0.05), p.inputs["Roughness"])
+    smr = nb.smooth(nb.noise(co, 7.0, 3.0, 0.62), 0.56, 0.74)
+    nb.l(nb.math("MULTIPLY_ADD", smr, 0.10, 0.04), p.inputs["Roughness"])
+    m.cycles.emission_sampling = "NONE"
     return m
 
 
@@ -348,6 +366,7 @@ def mat_emit(name, color, strength, diffuse=(0.4, 0.4, 0.4)):
     p = principled(nb, Base_Color=(*diffuse, 1), Roughness=0.35, IOR=1.49)
     p.inputs["Emission Color"].default_value = (*color, 1)
     p.inputs["Emission Strength"].default_value = strength
+    m.cycles.emission_sampling = "NONE"
     return m
 
 
@@ -666,7 +685,7 @@ def build_gate(M):
             for z in (1.0, 3.9, 6.6):
                 bm_cyl(bm, (x, gy + 0.06, z), 0.13, 0.7, segs=24)
                 bm_cyl(bm, (x, gy + 0.06, z), 0.15, 0.08, segs=24)
-    mesh_obj("hinges", hinges, M["machined"], bevel=0.01, segs=2)
+    mesh_obj("hinges", hinges, M["gate"], bevel=0.01, segs=2)
 
     # lock hub across the seam: back plate, outer bezel, seal ring groove, inner boss, 4 locking bars
     HZ = 3.4
@@ -942,9 +961,9 @@ def build_scene(preview):
     M["rubber"] = mat_simple("rubber", (0.015, 0.015, 0.016), 0.7)
     M["cage"] = mat_simple("cage_steel", (0.58, 0.58, 0.60), 0.20, metallic=1.0, noise_bump=0.2, smudges=0.12,
                            scale=1.5)
-    M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.15), 2.6)
-    M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 2.4)
-    M["seal"] = mat_emit("seal_amber", AMBER, 4.5, diffuse=(0.5, 0.35, 0.15))
+    M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 9.0, 0.02)
+    M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 8.0, 0.02)
+    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (0.85, 0.35, 0.02), 0.15), 2.6, diffuse=(0.5, 0.35, 0.15))
     M["beacon"] = mat_emit("beacon_amber", AMBER, 5.0, diffuse=(0.5, 0.35, 0.15))
     M["gold_emit"] = mat_emit("collar_gold", mixc(GOLD, (1, 0.9, 0.7), 0.2), 18.0, diffuse=(0.5, 0.42, 0.2))
     M["hb_lens"] = mat_emit("highbay_lens", COOL, 6.0, diffuse=(0.6, 0.6, 0.6))
@@ -965,8 +984,6 @@ def build_scene(preview):
         # cyan spill from the capsule's own glow onto its carrier and the floor
         area(f"cap_spill_{i}", (0, y, CAP_Z - 0.40), (0, y, 0), 0.9, mixc(CYAN, AZURE, 0.15), 14.0, size_y=0.5,
              glossy=False)
-        area(f"cap_spill_top_{i}", (0, y, CAP_Z + 0.42), (0, y, 3), 0.9, mixc(CYAN, AZURE, 0.15), 3.0, size_y=0.4,
-             glossy=False)
 
     collar = build_scanner(M)
     for f in range(0, PERIOD + 2):
@@ -979,7 +996,6 @@ def build_scene(preview):
     # amber seal light onto the floor and the held capsule's nose (breathing)
     seal_light = area("seal_wash", (0, GATE_Y - 0.35, HZ), (0, GATE_Y - 6.0, 0.0), 1.4, AMBER, 220.0, spread=110.0,
                       glossy=False)
-    beacon_l = [point(f"beacon_{sx}", (sx * 2.85, GATE_Y - 0.35, 7.3), AMBER, 60.0, 0.08) for sx in (-1, 1)]
     # cool wall-washer grazing down the gate face (reveals the panel courses and ribs)
     area("gate_graze", (0, GATE_Y - 1.2, 8.6), (0, GATE_Y, 2.0), 6.0, COOL, 420.0, size_y=0.25, spread=60.0)
     # overhead high-bay pools along the queue (cool), soft
@@ -990,12 +1006,23 @@ def build_scene(preview):
     for k in range(4):
         area(f"wash_{k}", (-8.0, -2.5 + k * 3.5, 6.1), (-8.4, -2.5 + k * 3.5, 0.0), 1.2, AZURE, 90.0, size_y=0.12,
              spread=100.0, glossy=False)
+    # floor uplights grazing the board-formed wall either side of the portal (azure / cool)
+    def upl(bm):
+        for x in (-4.3, -6.9, -9.5, 4.3, 6.9):
+            bm_box(bm, (x, GATE_Y + 0.17, 0.05), (1.1, 0.16, 0.10))
+    mesh_obj("uplight_housings", upl, M["paint_dark"], bevel=0.01, segs=1)
+    mesh_obj("uplight_lens", lambda bm: [bm_box(bm, (x, GATE_Y + 0.17, 0.101), (1.0, 0.08, 0.004))
+                                         for x in (-4.3, -6.9, -9.5, 4.3, 6.9)], M["washer"])
+    for k, x in enumerate((-4.3, -6.9, -9.5, 4.3, 6.9)):
+        col = mixc(AZURE, COOL, 0.35) if k % 2 == 0 else mixc(AZURE, (0.55, 0.45, 1.0), 0.5)
+        area(f"uplight_{k}", (x, GATE_Y + 0.12, 0.14), (x, GATE_Y + 0.55, 6.0), 1.0, col, 70.0, size_y=0.06,
+             spread=70.0, glossy=False)
     # faint indigo fill from camera side
     area("fill", (5.0, 1.0, 3.0), (0, 10, 1.0), 4.0, (0.45, 0.42, 1.0), 40.0, glossy=False)
 
     for f in range(0, PERIOD + 2):
         s = seal_level(f)
-        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 4.5 * s
+        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.6 * s
         seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert(
             "default_value", frame=f)
         seal_light.data.energy = 220.0 * s
@@ -1083,7 +1110,7 @@ def setup_render(scn, args):
     c.caustics_refractive = False
     c.use_animated_seed = False
     c.seed = 31
-    c.use_light_tree = True
+    c.use_light_tree = False
     c.texture_limit_render = "OFF"
     vs = scn.view_settings
     vs.view_transform = "AgX"
