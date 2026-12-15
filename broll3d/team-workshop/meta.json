@@ -1,0 +1,35 @@
+{
+  "slug": "team-workshop",
+  "key": "engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk",
+  "says": "A mixed regional team of engineers and sales people works together on an AI system in a modern Gulf office: local talent around one table, the shared plan on the wall.",
+  "topics": [
+    "regional AI companies",
+    "teams and hiring",
+    "jobs for local talent",
+    "engineering teams",
+    "sales and go-to-market",
+    "AI adoption in enterprises",
+    "workshops and planning",
+    "Gulf startups",
+    "knowledge work"
+  ],
+  "avoid": "Lines about layoffs or AI replacing people, about data centres, chips or energy, about a named company or a specific product launch, and about individuals (no faces are ever shown).",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": [
+    "#22D3EE",
+    "#3B82F6",
+    "#D946EF",
+    "#F59E0B",
+    "#D9B13B",
+    "warm white 2900-3400K",
+    "lattice backlight 2300K",
+    "dusk sky indigo #0B1A4A to violet-rose horizon"
+  ],
+  "lens": "40mm f/1.6, 7 blades, focus on the presenter at the wall screen (~6.8 m)"
+}
