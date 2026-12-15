@@ -110,7 +110,7 @@ def NOISE(nt, vec, scale, detail=4.0, rough=0.55, dist=0.0):
     if vec is not None:
         link(nt, vec, n.inputs['Vector'])
     n.inputs['Scale'].default_value = scale
-    n.inputs['Detail'].default_value = detail
+    n.inputs['Detail'].default_value = min(detail, 2.0)   # capped: shading cost dominates at 16 spp
     n.inputs['Roughness'].default_value = rough
     n.inputs['Distortion'].default_value = dist
     return n.outputs
@@ -1193,10 +1193,7 @@ def build_materials(tex_dir):
     p = geo_pos(nt)
     sx = SEP(nt, p)
     flute = MATH(nt, 'POWER', MATH(nt, 'ABSOLUTE', MATH(nt, 'SINE', MATH(nt, 'MULTIPLY', sx[0], 2 * math.pi / 0.07))), 0.5)
-    vor = nt.nodes.new('ShaderNodeTexVoronoi')
-    vor.inputs['Scale'].default_value = 60
-    link(nt, MIXVEC(nt, p, (1.0, 1.0, 3.0)), vor.inputs['Vector'])
-    pores = MATH(nt, 'LESS_THAN', vor.outputs['Distance'], 0.08)
+    pores = MATH(nt, 'GREATER_THAN', NOISE(nt, MIXVEC(nt, p, (1.0, 1.0, 3.0)), 70, 0, 0.5)[0], 0.66)
     vein = NOISE(nt, MIXVEC(nt, p, (1.0, 1.0, 6.0)), 1.6, 4, 0.6)[0]
     col = RAMP(nt, vein, [(0.3, hexl('#A39F98')), (0.55, hexl('#B5B1AA')), (0.75, hexl('#C4C0B8'))])
     col = MIXC(nt, MATH(nt, 'MULTIPLY', pores, 0.4), col, hexl('#8E7C63'))
@@ -1245,13 +1242,13 @@ def build_materials(tex_dir):
     link(nt, tc.outputs['UV'], mp.inputs['Vector'])
     tx = nt.nodes.new('ShaderNodeTexImage')
     tx.image = limg
-    tx.interpolation = 'Cubic'
+    tx.interpolation = 'Linear'
     link(nt, mp.outputs[0], tx.inputs[0])
     mask = tx.outputs['Color']
     mk = MATH(nt, 'MULTIPLY', mask, 1.0)
     wood = RAMP(nt, NOISE(nt, obj_coords(nt), 14, 3)[0], [(0.3, hexl('#4A3222')), (0.7, hexl('#5E4130'))])
     col = MIXC(nt, mk, hexl('#2A1A10'), wood)
-    em = MATH(nt, 'MULTIPLY', MATH(nt, 'SUBTRACT', 1.0, mk), 2.2)
+    em = MATH(nt, 'MULTIPLY', MATH(nt, 'SUBTRACT', 1.0, mk), 1.7)
     b = principled(nt, **{'Base Color': col, 'Roughness': 0.55, 'Emission Color': kelvin(2300) + (1,),
                           'Emission Strength': em, 'Normal': BUMP(nt, mk, 0.8, 0.02)})
     link(nt, b.outputs[0], out.inputs[0])
@@ -1287,8 +1284,8 @@ def build_materials(tex_dir):
     M['downlight'] = emit_mat('downlight', kelvin(3200), 10.0, hexl('#F2EEE8'))
     M['cyan_led'] = emit_mat('cyan_led', tuple(hexl('#22D3EE')[:3]), 6.0, hexl('#22D3EE'))
     # people
-    M['kandura'] = fabric_mat('kandura', hexl('#F3F2EF'), 0.8, 12, sheen=0.5, wrinkle=0.25)
-    M['ghutra'] = fabric_mat('ghutra', hexl('#EFEDE8'), 0.8, 18, sheen=0.5, wrinkle=0.35)
+    M['kandura'] = fabric_mat('kandura', hexl('#D9D7D2'), 0.8, 12, sheen=0.5, wrinkle=0.25)
+    M['ghutra'] = fabric_mat('ghutra', hexl('#DEDCD7'), 0.8, 18, sheen=0.5, wrinkle=0.35)
     M['abaya'] = fabric_mat('abaya', hexl('#0E0E12'), 0.5, 14, sheen=0.12, wrinkle=0.3)
     M['shirt'] = fabric_mat('shirt', hexl('#9AA3AE'), 0.75, 16, sheen=0.3, wrinkle=0.3)
     M['blazer'] = fabric_mat('blazer', hexl('#262C3D'), 0.7, 20, sheen=0.15, wrinkle=0.2)
@@ -1909,7 +1906,8 @@ def setup_render(res, samples, preview):
     c.samples = samples
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.05 if not preview else 0.08
-    c.adaptive_min_samples = 8
+    c.adaptive_min_samples = 6
+    c.light_sampling_threshold = 0.05
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     try:
@@ -1930,7 +1928,7 @@ def setup_render(res, samples, preview):
         c.use_fast_gi = True
         c.fast_gi_method = 'REPLACE'
         c.ao_bounces_render = 1
-        scn.world.light_settings.distance = 6.0
+        scn.world.light_settings.distance = 3.0
     except Exception:
         pass
     c.caustics_reflective = False
