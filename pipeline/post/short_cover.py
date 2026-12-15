@@ -180,7 +180,8 @@ def cover_html(style: str, title: str, number: tuple[str, str] | None = None, ob
     """One cover as an HTML page for the card renderer."""
     a, b = split_title(title)
     upper = "" if rtl else "text-transform:uppercase;"
-    pill = '<div class="pill" style="top:440px">BREAKING</div>' if breaking else ""
+    # founder 2026-12-15: Arabic covers say «عاجل», English ones BREAKING
+    pill = f'<div class="pill" style="top:440px">{"عاجل" if rtl else "BREAKING"}</div>' if breaking else ""
     glow = _GLOW[style]
     if style == "number" and number:
         figure, unit = number
@@ -230,14 +231,21 @@ filter:drop-shadow(0 14px 0 #000) drop-shadow(0 0 40px rgba(0,0,0,.6))}}
 </style></head><body dir="{"rtl" if rtl else "ltr"}"><div class="rays"></div>{body}{pill}</body></html>"""
 
 
-def wanted_styles(out_dir: Path) -> dict[str, str]:
-    """The founder's choices from reviewed/<week>/shorts.yaml: `cover: face` for the whole week (a breaking Short
-    is one week folder), or `covers: {<section title>: face}` per Short of an episode."""
-    own = Path(__file__).resolve().parents[2] / "reviewed" / out_dir.name / "shorts.yaml"
+REVIEWED = Path(__file__).resolve().parents[2] / "reviewed"
+
+
+def _own_yaml(out_dir: Path) -> dict[str, Any]:
+    own = REVIEWED / out_dir.name / "shorts.yaml"
     if not own.exists():
         return {}
     import yaml
-    data = yaml.safe_load(own.read_text(encoding="utf-8")) or {}
+    return yaml.safe_load(own.read_text(encoding="utf-8")) or {}
+
+
+def wanted_styles(out_dir: Path) -> dict[str, str]:
+    """The founder's choices from reviewed/<week>/shorts.yaml: `cover: face` for the whole week (a breaking Short
+    is one week folder), or `covers: {<section title>: face}` per Short of an episode."""
+    data = _own_yaml(out_dir)
     found = {str(k).strip().lower(): str(v).strip().lower() for k, v in (data.get("covers") or {}).items()}
     if data.get("cover"):
         found[""] = str(data["cover"]).strip().lower()
@@ -246,8 +254,9 @@ def wanted_styles(out_dir: Path) -> dict[str, str]:
 
 def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path, rtl: bool = False) -> None:
     """A cover beside each Short in `made` (shorts.build's records), which gain `cover` and `cover_style`.
-    Only a breaking Short (a `-brk-` folder) carries the red tag: an explainer or an episode's Short is not news."""
-    breaking = "-brk-" in out_dir.name
+    Only a breaking Short (a `-brk-` folder) carries the red tag: an explainer or an episode's Short is not news.
+    `tag: none` in its shorts.yaml drops the tag from a story posted days later (founder 2026-12-15)."""
+    breaking = "-brk-" in out_dir.name and str(_own_yaml(out_dir).get("tag", "")).strip().lower() != "none"
     wanted = wanted_styles(out_dir)
     face = FACE.read_bytes() if FACE.exists() else None
     for m in made:

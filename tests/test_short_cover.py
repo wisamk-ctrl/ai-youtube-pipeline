@@ -155,3 +155,22 @@ def test_scene_covers_come_in_more_than_one_light_and_a_short_keeps_its_own():
               "What Is Sovereign AI", "UAE Launches AI Agent", "Microsoft 365 Outage Hits Gulf Banks"]
     assert len({sc._ground("scene", t) for t in titles}) >= 2
     assert sc._ground("scene", titles[0]) == sc._ground("scene", titles[0])
+
+
+def test_arabic_breaking_covers_say_ajil_not_breaking():
+    """Founder 2026-12-15: an Arabic cover's tag is «عاجل»; the English word stays on English covers."""
+    page = sc.cover_html("scene", "ميتا: انقطاع واتساب", obj="spark", breaking=True, rtl=True)
+    assert "عاجل" in page and "BREAKING" not in page
+    assert "عاجل" not in sc.cover_html("scene", "Meta Outage", obj="spark", breaking=True)
+
+
+def test_the_founder_can_drop_the_tag_on_a_story_that_is_no_longer_news(tmp_path, monkeypatch):
+    """Founder 2026-12-15: Shorts posted days after the story are not «عاجل». `tag: none` in shorts.yaml drops it."""
+    name = "2026-12-14-brk-meta-whatsapp-instagram-outage-ar"
+    (tmp_path / "reviewed" / name).mkdir(parents=True)
+    (tmp_path / "reviewed" / name / "shorts.yaml").write_text("tag: none\n", encoding="utf-8")
+    monkeypatch.setattr(sc, "REVIEWED", tmp_path / "reviewed")
+    r = _FakeRenderer()
+    sc.render(r, [{"title": "ميتا", "file": "short_01.mp4"}], "[Section: ميتا]\n\nسطر.\n", tmp_path / name, rtl=True)
+    page = r.pages["short_01_cover.png"]
+    assert "عاجل" not in page and 'class="pill"' not in page
