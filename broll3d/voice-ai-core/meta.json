@@ -1,0 +1,35 @@
+{
+  "slug": "voice-ai-core",
+  "key": "concentric voice waveform rings flowing into a glass AI core",
+  "says": "An AI voice taking shape: ring-shaped speech waveforms of light travel inward through a dark acoustic studio and are absorbed by a faceted glass core on a machined plinth, whose gold heart pulses gently each time a ring arrives. Voice becomes something a machine takes in and produces.",
+  "topics": [
+    "AI voices",
+    "voice agents",
+    "speech synthesis and text to speech",
+    "voice assistants",
+    "voice cloning",
+    "speech recognition",
+    "real-time voice conversation with AI",
+    "companies that make AI voices",
+    "audio AI models",
+    "Arabic voice AI"
+  ],
+  "avoid": "Lines about music generation, podcasts or broadcasting, phone networks or call centres as places, a specific named company or product, deepfake fraud or harm (the shot is calm and positive), and lines about text chatbots with no voice angle.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": 60,
+  "sec_per_frame_1440": 96,
+  "version": 3,
+  "colours": [
+    "#3B82F6",
+    "#22D3EE",
+    "gold family of #D9B13B: heart #E8BE52, inner glow #E3B54A, ring tint at absorption #F2CF6E",
+    "warm white key ~3200K, warm wall wash ~2700K",
+    "violet ambient #6A4BDC / #5a48c0 on #0B0A2A"
+  ],
+  "timing_note": "GitHub runner (Intel Xeon Platinum 8573C x4), 16 spp, wall time per frame including the ~3 s scene build: 1080p 59-61 s (final stills run), 1440p 96 s (timing run, frame 150). Over the 60 s brief and just over the 90 s sample-floor budget; see notes.md for what was profiled. Runner classes vary (AMD EPYC 7763 is about 1.6x slower).",
+  "lens": "50 mm full frame, f/2.4, 7 blades, focus on the core at ~1.7 m",
+  "loop_check": "frames 298, 299, 300, 1, 2 at 960x540 on the runner: zoomed crops of the core and both ring flanks progress smoothly across 300 -> 1; consecutive-frame mean abs diff 4.71-4.79/255 on every step including the seam (300->1 = 4.76). Rings are identical instances whose state is a function of p_k = frac(2t + k/5) only, invisible at p~0 and p~1."
+}
