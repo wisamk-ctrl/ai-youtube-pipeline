@@ -464,10 +464,12 @@ def fabric_mat(name, col, rough, wscale, sheen=0.4, wrinkle=0.2):
     w.bands_direction = 'X'
     w.inputs['Scale'].default_value = wscale * 0.25
     w.inputs['Distortion'].default_value = 6
-    w.inputs['Detail'].default_value = 2
+    w.inputs['Detail'].default_value = 0
     link(nt, oc, w.inputs['Vector'])
     weave = NOISE(nt, oc, 900, 0)[0]
+    folds = NOISE(nt, oc, 7.0, 1, 0.5, 1.5)[0]
     h = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], wrinkle), MATH(nt, 'MULTIPLY', weave, 0.05))
+    h = MATH(nt, 'ADD', h, MATH(nt, 'MULTIPLY', folds, wrinkle * 1.6))
     b = principled(nt, **{'Base Color': col, 'Roughness': rough, 'Sheen Weight': sheen, 'Sheen Roughness': 0.4,
                           'Normal': BUMP(nt, h, 0.5, 0.01)})
     link(nt, b.outputs[0], out.inputs[0])
@@ -945,8 +947,8 @@ def build_materials():
     sx = SEP(nt, p)
     tile = COMB(nt, MATH(nt, 'FLOOR', MATH(nt, 'DIVIDE', sx[0], 0.5)), MATH(nt, 'FLOOR', MATH(nt, 'DIVIDE', sx[1], 0.5)), 0.0)
     tv = white_noise(nt, tile)
-    fib = NOISE(nt, p, 900.0, 2, 0.7)[0]
-    mott = NOISE(nt, p, 6.0, 3, 0.6)[0]
+    fib = NOISE(nt, p, 900.0, 0, 0.7)[0]
+    mott = NOISE(nt, p, 6.0, 1, 0.6)[0]
     base = RAMP(nt, MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', mott, 0.6), MATH(nt, 'MULTIPLY', tv, 0.4)),
                 [(0.25, hexl('#1E222C')), (0.55, hexl('#272C38')), (0.85, hexl('#313746'))])
     base = MIXC(nt, MATH(nt, 'MULTIPLY', fib, 0.35), base, hexl('#15181F'))
@@ -954,7 +956,7 @@ def build_materials():
     jy = MATH(nt, 'PINGPONG', sx[1], 0.25)
     seam = MATH(nt, 'MAXIMUM', MATH(nt, 'LESS_THAN', jx, 0.003), MATH(nt, 'LESS_THAN', jy, 0.003))
     base = MIXC(nt, MATH(nt, 'MULTIPLY', seam, 0.5), base, hexl('#111318'))
-    b = principled(nt, **{'Base Color': base, 'Roughness': 0.92, 'Sheen Weight': 0.4, 'Sheen Roughness': 0.6,
+    b = principled(nt, **{'Base Color': base, 'Roughness': 0.92,
                           'Normal': BUMP(nt, MATH(nt, 'ADD', fib, MATH(nt, 'MULTIPLY', seam, -0.6)), 0.35, 0.004)})
     link(nt, b.outputs[0], out.inputs[0])
     M['carpet'] = m
@@ -967,14 +969,14 @@ def build_materials():
     w.bands_direction = 'Y'
     w.inputs['Scale'].default_value = 2.0
     w.inputs['Distortion'].default_value = 12.0
-    w.inputs['Detail'].default_value = 1.5
+    w.inputs['Detail'].default_value = 0.0
     link(nt, MIXVEC(nt, oc, (0.5, 9.0, 1.0)), w.inputs['Vector'])
-    n2 = NOISE(nt, oc, 30, 1)[0]
-    smudge = NOISE(nt, oc, 3.0, 3, 0.6)[0]
+    n2 = NOISE(nt, oc, 30, 0)[0]
+    smudge = NOISE(nt, oc, 3.0, 1, 0.6)[0]
     fac = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.75), MATH(nt, 'MULTIPLY', n2, 0.25))
     col = RAMP(nt, fac, [(0.15, hexl('#9C8063')), (0.55, hexl('#B79C7C')), (0.9, hexl('#C8B092'))])
     rough = MATH(nt, 'ADD', 0.28, MATH(nt, 'MULTIPLY', smudge, 0.22))
-    b = principled(nt, **{'Base Color': col, 'Roughness': rough, 'Coat Weight': 0.2, 'Coat Roughness': 0.15,
+    b = principled(nt, **{'Base Color': col, 'Roughness': rough,
                           'Normal': BUMP(nt, w.outputs['Fac'], 0.025, 0.01)})
     link(nt, b.outputs[0], out.inputs[0])
     M['oak'] = m
@@ -1025,8 +1027,8 @@ def build_materials():
     for key, colr, sc in (('wall', '#B8B2A9', 8.0), ('front_wall', '#2C2E34', 5.0)):
         m, nt, out = new_mat(key)
         p = geo_pos(nt)
-        n1 = NOISE(nt, p, sc, 4, 0.6)[0]
-        n2 = NOISE(nt, p, 220.0, 2, 0.5)[0]
+        n1 = NOISE(nt, p, sc, 2, 0.6)[0]
+        n2 = NOISE(nt, p, 220.0, 0, 0.5)[0]
         cl = MIXC(nt, MATH(nt, 'MULTIPLY', n1, 0.18), hexl(colr), hexl('#000000'))
         b = principled(nt, **{'Base Color': cl, 'Roughness': MATH(nt, 'ADD', 0.72, MATH(nt, 'MULTIPLY', n1, 0.15)),
                               'Normal': BUMP(nt, MATH(nt, 'ADD', n1, MATH(nt, 'MULTIPLY', n2, 0.4)), 0.12, 0.003)})
@@ -1040,7 +1042,7 @@ def build_materials():
     gx = MATH(nt, 'PINGPONG', MATH(nt, 'ADD', sx[0], 0.3), 0.3)
     gy = MATH(nt, 'PINGPONG', sx[1], 0.3)
     tbar = MATH(nt, 'MAXIMUM', MATH(nt, 'LESS_THAN', gx, 0.012), MATH(nt, 'LESS_THAN', gy, 0.012))
-    fis = NOISE(nt, p, 140.0, 3, 0.7, 2.0)[0]
+    fis = NOISE(nt, p, 140.0, 1, 0.7, 0.0)[0]
     tilev = white_noise(nt, COMB(nt, MATH(nt, 'FLOOR', MATH(nt, 'DIVIDE', sx[0], 0.6)),
                                  MATH(nt, 'FLOOR', MATH(nt, 'DIVIDE', sx[1], 0.6)), 1.0))
     base = MIXC(nt, MATH(nt, 'MULTIPLY', tilev, 0.10), hexl('#CFCCC6'), hexl('#9E9A93'))
@@ -1052,13 +1054,13 @@ def build_materials():
     link(nt, b.outputs[0], out.inputs[0])
     M['ceiling'] = m
 
-    M['felt'] = fabric_mat('felt', hexl('#111216'), 0.95, 80, sheen=0.3, wrinkle=0.05)
-    M['felt_panel'] = fabric_mat('felt_panel', hexl('#3C4150'), 0.95, 60, sheen=0.3, wrinkle=0.08)
+    M['felt'] = fabric_mat('felt', hexl('#111216'), 0.95, 80, sheen=0.0, wrinkle=0.05)
+    M['felt_panel'] = fabric_mat('felt_panel', hexl('#3C4150'), 0.95, 60, sheen=0.0, wrinkle=0.08)
     M['mullion'] = simple_mat('mullion', hexl('#1C1E21'), 0.35, 0.8)
     M['glass'] = glass_mat()
-    M['blind'] = fabric_mat('blind', hexl('#8E8A84'), 0.8, 120, sheen=0.1, wrinkle=0.02)
-    M['shell'] = fabric_mat('chair_shell', hexl('#2A2D34'), 0.7, 200, sheen=0.4, wrinkle=0.04)
-    M['shell2'] = fabric_mat('chair_shell2', hexl('#3A3E48'), 0.7, 200, sheen=0.4, wrinkle=0.04)
+    M['blind'] = fabric_mat('blind', hexl('#8E8A84'), 0.8, 120, sheen=0.0, wrinkle=0.02)
+    M['shell'] = fabric_mat('chair_shell', hexl('#2A2D34'), 0.7, 200, sheen=0.0, wrinkle=0.04)
+    M['shell2'] = fabric_mat('chair_shell2', hexl('#3A3E48'), 0.7, 200, sheen=0.0, wrinkle=0.04)
     M['fixture'] = simple_mat('fixture', hexl('#1A1B1D'), 0.35, 0.9)
     M['led'] = emit_strip('led_strip', kelvin(3500), 14.0)
     M['walnut'] = simple_mat('walnut', hexl('#3B2A1E'), 0.45, **{'Coat Weight': 0.15})
@@ -1069,10 +1071,8 @@ def build_materials():
     M['agal'] = simple_mat('agal', hexl('#0A0A0A'), 0.6)
     M['hair'] = hair_mat('hair', '#120D0A')
     M['hair2'] = hair_mat('hair2', '#24180F')
-    M['skin'] = simple_mat('skin', hexl('#8C5E44'), 0.45, **{'Subsurface Weight': 0.25,
-                                                             'Subsurface Radius': (0.8, 0.35, 0.2)})
-    M['skin2'] = simple_mat('skin2', hexl('#B07E5F'), 0.45, **{'Subsurface Weight': 0.25,
-                                                               'Subsurface Radius': (0.8, 0.35, 0.2)})
+    M['skin'] = simple_mat('skin', hexl('#7E5440'), 0.5)
+    M['skin2'] = simple_mat('skin2', hexl('#9E7056'), 0.5)
     for k, c in (('shirt_blue', '#5E7491'), ('shirt_navy', '#1F2638'), ('shirt_taupe', '#4E4238'),
                  ('shirt_char', '#2E3138'), ('shirt_beige', '#8C8374'), ('knit_rose', '#4A3438'),
                  ('knit_sand', '#6B5B4B')):
@@ -1089,7 +1089,7 @@ def hair_mat(name, colr):
     w.bands_direction = 'Z'
     w.inputs['Scale'].default_value = 60.0
     w.inputs['Distortion'].default_value = 8.0
-    w.inputs['Detail'].default_value = 3.0
+    w.inputs['Detail'].default_value = 1.0
     link(nt, oc, w.inputs['Vector'])
     b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.5), hexl(colr), hexl('#3A2A1E')),
                           'Roughness': 0.38, 'Anisotropic': 0.7, 'Sheen Weight': 0.3,
@@ -1700,7 +1700,12 @@ def build_scene(preview, ui_dir):
     lap_mats = [no_light(screen_mat('lapscr%d' % i, lap_imgs[i], 3.0)) for i in range(5)]
     front_img = np_to_image('front', front_ui(), path=os.path.join(ui_dir, '.front.png'))
     imgs.append(front_img)
-    build_display(M, no_light(screen_mat('front_screen', front_img, 0.6)))
+    fm = no_light(screen_mat('front_screen', front_img, 0.6))
+    for n in fm.node_tree.nodes:
+        if n.type == 'BSDF_PRINCIPLED':
+            n.inputs['Specular IOR Level'].default_value = 0.08
+            n.inputs['Roughness'].default_value = 0.5
+    build_display(M, fm)
     for im in imgs:
         im.pack()
 
@@ -1783,10 +1788,10 @@ def setup_render(res, samples, preview):
         c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     except Exception:
         pass
-    c.max_bounces = 4
+    c.max_bounces = 3
     c.diffuse_bounces = 1
     c.glossy_bounces = 1
-    c.transmission_bounces = 1
+    c.transmission_bounces = 0
     c.transparent_max_bounces = 10
     c.volume_bounces = 0
     c.sample_clamp_direct = 0.0
@@ -1797,6 +1802,10 @@ def setup_render(res, samples, preview):
         c.fast_gi_method = 'REPLACE'
         c.ao_bounces_render = 1
         scn.world.light_settings.distance = 6.0
+    except Exception:
+        pass
+    try:
+        c.use_light_tree = False      # ~15% faster here with no visible change in noise after OIDN
     except Exception:
         pass
     c.caustics_reflective = False
