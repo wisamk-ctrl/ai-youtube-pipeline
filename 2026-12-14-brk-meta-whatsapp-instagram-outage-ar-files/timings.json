@@ -2,7 +2,7 @@
   "stages": [
     {
       "stage": "talking head (voice + face chunks)",
-      "seconds": 1.71
+      "seconds": 4.35
     },
     {
       "stage": "captions (Whisper + script alignment)",
@@ -10,33 +10,33 @@
     },
     {
       "stage": "visuals (stock, photos, cards)",
-      "seconds": 32.97
+      "seconds": 41.11
     },
     {
       "stage": "edited cut",
-      "seconds": 1.54
+      "seconds": 2.08
     },
     {
       "stage": "audio master (music, sting, loudness)",
-      "seconds": 6.1
+      "seconds": 6.44
     },
     {
       "stage": "final pass (labels, captions, sting, end card)",
-      "seconds": 16.68
+      "seconds": 20.17
     },
     {
       "stage": "visual check (a frame of every shot, looked at)",
-      "seconds": 7.49
+      "seconds": 3.25
     },
     {
       "stage": "shorts",
-      "seconds": 77.72
+      "seconds": 83.3
     }
   ],
   "details": [
     {
       "stage": "visuals: stock search + parallel download",
-      "seconds": 0.72
+      "seconds": 0.48
     },
     {
       "stage": "visuals: photos",
@@ -48,20 +48,20 @@
     },
     {
       "stage": "visuals: cards (browser frames + encode)",
-      "seconds": 0.0
+      "seconds": 2.71
     },
     {
       "stage": "final pass: piece keys",
-      "seconds": 0.12
+      "seconds": 0.13
     },
     {
       "stage": "final pass: changed pieces (encode)",
-      "seconds": 15.37
+      "seconds": 18.63
     },
     {
       "stage": "final pass: join pieces and sound",
-      "seconds": 1.13
+      "seconds": 1.35
     }
   ],
-  "total_s": 144.26
+  "total_s": 160.77
 }

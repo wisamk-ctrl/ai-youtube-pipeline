@@ -12,7 +12,7 @@
 [Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 ومستخدمين على موقع ريديت{Reddit} من عُمان والبحرين وقطر والكويت حكوا عن مشاكل شبيهة.
 
-[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
+[Visual: title واتساب للأعمال: تقارير عن توقّف في الإمارات]
 وفي ناس قالوا إنّه واتساب للأعمال وقف بالإمارات.
 
 [Visual: title ميتا: الخدمات عادت]

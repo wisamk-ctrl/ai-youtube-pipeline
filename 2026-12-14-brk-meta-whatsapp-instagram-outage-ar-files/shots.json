@@ -58,15 +58,13 @@
  {
   "n": 5,
   "mode": "visual",
-  "kind": "stock",
-  "payload": "blue-hour Gulf office, blue task tiles leave screen, gold arrives",
+  "kind": "title",
+  "payload": "واتساب للأعمال: تقارير عن توقّف في الإمارات",
   "start": 20.8,
   "end": 24.62,
   "seconds": 3.82,
-  "notes": [
-   "our own generated clip"
-  ],
-  "asset": "shot_004_stock.mp4",
+  "notes": [],
+  "asset": "d6a4b1fe8fe341a7168c786c.mp4",
   "line": "وفي ناس قالوا إنّه واتساب للأعمال وقف بالإمارات"
  },
  {
