@@ -32,11 +32,11 @@ W, H = (int(v) for v in A.res.split("x"))
 FPS, NF = 30, 300
 
 # ------------------------------------------------------------------ layout (metres; +y = towards the order wall)
-X0, X1, Y0, Y1, RZ = -10.8, 10.8, -5.0, 20.6, 7.6
+X0, X1, Y0, Y1, RZ = -10.8, 13.5, -5.0, 20.6, 7.6
 WALL_Y = 20.0                                   # front face of the glass order wall
-WX0, WW, WZ0, WH = -8.0, 16.0, 1.45, 4.8        # wall extent (x from WX0, z from WZ0)
-DESK_ROWS = [0.6, 4.1, 7.6, 11.1]               # desk front edges (traders face the wall)
-BANK_X = [(-8.3, -2.5), (2.5, 8.3)]             # two desk banks either side of a wide centre aisle
+WX0, WW, WZ0, WH = -6.0, 16.0, 1.45, 4.8        # wall extent (x from WX0, z from WZ0)
+DESK_ROWS = [0.6, 4.1, 7.6]               # desk front edges (traders face the wall)
+BANK_X = [(-7.2, -1.4), (1.8, 7.6)]             # two desk banks either side of the centre aisle
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -323,90 +323,79 @@ def city_mat():
     return m
 
 # ------------------------------------------------------------------ the order wall
-# content layout in wall metres (u across from WX0, v up from WZ0)
-NB, MARG, GAP = 3, 0.30, 0.60
-BW = (WW - 2 * MARG - (NB - 1) * GAP) / NB      # 4.733 m per book
-PER = BW + GAP
-NR, RM = 14, 0.30                               # rows per book, top/bottom margin
-RP = (WH - 2 * RM) / NR                         # 0.40 m row pitch
-BH = 0.115                                      # bar height
-BX0, BTAIL = 0.42, 0.12                         # bar start inside a book, right margin
+# content layout in wall metres (u across from WX0, v up from WZ0): four books, one per 4 m glass pane, five
+# bold rows each. The mullions sit in the gaps between books.
+NB, MARG, GAP = 4, 0.25, 0.50
+BW = (WW - 2 * MARG - (NB - 1) * GAP) / NB      # 3.5 m per book
+PER = BW + GAP                                  # 4.0 m = pane width
+NR, RM = 5, 0.42                                # rows per book, top/bottom margin
+RP = (WH - 2 * RM) / NR                         # 0.79 m row pitch
+BH = 0.30                                       # bar height
+BX0, BTAIL = 0.22, 0.25                         # bar start inside a book, right margin
 LMAX = BW - BX0 - BTAIL
-SEG = 0.075                                     # allocation cells
+LED_D = 0.30                                    # LED surface sits this far behind the front glass
 
 def order_wall_mat():
-    """LED wall behind structural glass. Three abstract order books side by side, ten rows each. Per row:
-    a small cyan investor dot (always on), an azure demand bar and a segmented gold allocation bar that grows into
-    it, settles with a soft swell, holds, and fades out before the next cycle. No glyphs, no digits, no axes."""
-    m, N, L, b = new_mat("order_wall"); pr(m, "#030306", 0.32, 0, 1.0, 0.5)
-    b.inputs["Coat Roughness"].default_value = 0.015
+    """LED surface behind the structural glass. Four abstract order books, five bold rows each. Per row an azure
+    demand bar slides in, a gold allocation bar grows into it with a soft glowing head, settles with a gentle
+    swell, holds, then the row fades out before its next cycle. Soft emissive falloff and a faint halo around
+    every bar. No glyphs, digits, axes or labels."""
+    m, N, L, b = new_mat("order_wall"); pr(m, "#020203", 0.45, 0, 0, 0.3)
     X.N, X.L = N, L
     vec = obj_co(N); xs, _, zs = sep(N, L, vec)
     u = X(xs); v = X(zs); ph = X(phase_node(N))
-    # LED cabinets 0.5 x 0.5 m: a few % brightness/tint mismatch and hairline seams (what real walls look like)
+    # LED cabinets 0.5 x 0.5 m: a few % brightness mismatch and hairline seams (what real walls look like)
     cu = floor(u / 0.5); cv = floor(v / 0.5)
     c1, c2, _, _ = hash3(cu, cv, 3.0)
     cab = 0.955 + 0.075 * c1
     su = fabs(u / 0.5 - floor(u / 0.5 + 0.5)) * 0.5; sv = fabs(v / 0.5 - floor(v / 0.5 + 0.5)) * 0.5
-    seam = 1.0 - 0.45 * (1.0 - sstep(0.0015, 0.004, fmin(su, sv)))
+    seam = 1.0 - 0.4 * (1.0 - sstep(0.0015, 0.004, fmin(su, sv)))
     # books and rows
     ub = u - MARG
     bi = floor(ub / PER); lx = ub - bi * PER
-    inbook = gt(ub, 0.0) * lt(lx, BW) * lt(bi, NB - 0.5)
+    inbook = sstep(-0.15, 0.0, ub) * (1.0 - sstep(BW, BW + 0.2, lx)) * lt(bi, NB - 0.5)
     vr = v - RM
     ri = floor(vr / RP); lz = vr - ri * RP
-    inrow = gt(vr, 0.0) * lt(ri, NR - 0.5)
+    inrow = gt(vr, -0.2) * lt(ri, NR - 0.5)
     vy = fabs(lz - RP / 2)                                     # distance from the row centre line
-    band = 1.0 - sstep(BH / 2 - 0.006, BH / 2 + 0.004, vy)       # bar body, crisp but anti-aliased edges
-    lane = 1.0 - sstep(RP / 2 - 0.03, RP / 2 - 0.01, vy)          # faint lane background
+    dy = fmax(vy - BH / 2, 0.0)
     # per-row cycle: n = 1 or 2 whole cycles per loop, random offset
     r0, r1, r2, r3 = hash3(bi, ri, 11.0)
-    n = 1.0 + gt(r0, 0.62)
+    n = 1.0 + gt(r0, 0.6)
     pc = ph * n + r1
     c = fract(pc)
     k = fmod(floor(pc), n)                                     # which cycle of the loop -> new sizes per cycle
     h0, h1, h2, _ = hash3(bi * 17.0 + ri, k, 29.0)
-    D = LMAX * (0.42 + 0.58 * h0)                              # demand (orders)
-    Aa = D * (0.30 + 0.58 * h1)                                # allocation (what is filled)
-    dIn = sstep(0.0, 0.11, c)
-    gt_ = clamp01((c - 0.13) / 0.36)
+    D = LMAX * (0.45 + 0.55 * h0)                              # demand (orders)
+    Aa = D * (0.35 + 0.55 * h1)                                # allocation (what is filled)
+    dIn = sstep(0.0, 0.12, c)
+    gt_ = clamp01((c - 0.14) / 0.36)
     g = 1.0 - powr(1.0 - gt_, 3.0)                             # ease-out growth
-    fo = 1.0 - sstep(0.86, 0.975, c)                           # row fade before the next cycle
+    fo = 1.0 - sstep(0.85, 0.975, c)                           # row fade before the next cycle
     x = lx - BX0
     dlen = D * (1.0 - powr(1.0 - dIn, 3.0))
     glen = Aa * g
-    edge = 0.006
-    dmask = sstep(-edge, edge, x) * (1.0 - sstep(dlen - edge, dlen + edge, x))
-    gmask = sstep(-edge, edge, x) * (1.0 - sstep(glen - edge, glen + edge, x))
-    dmask = dmask * sstep(0.0, 0.05, dIn)                      # no sliver at zero length (cycle start)
-    gmask = gmask * sstep(0.0, 0.02, gt_)
-    # segmented gold cells (small dark gaps)
-    sx = fract(x / SEG)
-    cell = sstep(0.0, 0.06, sx) * (1.0 - sstep(0.94, 1.0, sx))
-    cell = 0.25 + 0.75 * cell
-    # demand end-cap: a slightly brighter azure sliver at the order size
-    cap = (1.0 - sstep(0.004, 0.016, fabs(x - dlen + 0.012))) * gt(dIn, 0.02)
-    # growth head and settle swell
-    head = fexp(-1.0 * powr(fabs(x - glen) / 0.07, 2.0)) * gt(glen - x, 0.0) * sstep(0.0, 0.04, gt_) * (1.0 - 0.75 * sstep(0.7, 1.0, gt_))
-    settle = sstep(0.47, 0.50, c) * fexp(-1.0 * fmax(c - 0.50, 0.0) / 0.07) * 0.55
-    gold_i = gmask * cell * (1.0 + 0.9 * head + settle) * band * fo * inbook * inrow
-    dem_i = dmask * band * fo * inbook * inrow * (1.0 - gmask * 0.85) * (0.75 + 0.25 * h2)
-    cap_i = cap * band * fo * inbook * inrow
-    dot_d = fabs(lx - 0.17) * fabs(lx - 0.17) + vy * vy
-    dot = (1.0 - sstep(0.0028, 0.0042, dot_d)) * inbook * inrow
-    lane_i = lane * inbook * inrow
-    col = colmul([0.0022, 0.0026, 0.0075], X.op('ADD', 1.0, 0.0))                         # wall black level
-    col = coladd(col, colmul([0.0025, 0.0035, 0.011], lane_i))
-    col = coladd(col, colmul([c_ * 0.13 for c_ in lin("#3b82f6")[:3]], dem_i))
-    col = coladd(col, colmul([c_ * 0.45 for c_ in lin("#3b82f6")[:3]], cap_i))
-    col = coladd(col, colmul([c_ * 0.35 for c_ in lin("#22d3ee")[:3]], dot))
+    def bar(length, soft, halo_w):
+        dx = fmax(fmax(-1.0 * x, x - length), 0.0)
+        d = X.op('SQRT', dx * dx + dy * dy)
+        body = 1.0 - sstep(0.0, soft, d)
+        prof = 0.82 + 0.18 * (1.0 - sstep(0.0, BH / 2, vy))    # slightly brighter centre line
+        halo = fexp(-1.0 * (d / halo_w) * (d / halo_w))
+        return body * prof, halo
+    dbody, dhalo = bar(dlen, 0.035, 0.10)
+    gbody, ghalo = bar(glen, 0.03, 0.13)
+    dgate = sstep(0.0, 0.06, dIn); ggate = sstep(0.0, 0.03, gt_)   # nothing visible at zero length
+    vis = fo * inbook * inrow
+    head = fexp(-1.0 * powr(fabs(x - glen) / 0.18, 2.0)) * sstep(0.0, 0.04, gt_) * (1.0 - 0.8 * sstep(0.65, 1.0, gt_))
+    settle = sstep(0.48, 0.50, c) * fexp(-1.0 * fmax(c - 0.50, 0.0) / 0.08) * 0.45
+    gold_i = (gbody * (1.0 + 0.8 * head + settle) + ghalo * 0.16) * ggate * vis
+    dem_i = (dbody * (1.0 - gbody * 0.92) + dhalo * 0.10) * dgate * vis * (0.8 + 0.2 * h2)
+    col = colmul([0.0016, 0.0018, 0.005], X.op('ADD', 1.0, 0.0))                          # wall black level
+    col = coladd(col, colmul([c_ * 0.20 for c_ in lin("#3b82f6")[:3]], dem_i))
     gcol = [c_ ** 1.3 * 0.62 for c_ in lin("#d9b13b")[:3]]     # deeper gold so AgX keeps it gold, not cream
     col = coladd(col, colmul(gcol, gold_i))
     col = colmul_sock(col, cab * seam)
     L.new(col, b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.0
-    # fingerprints / cleaning wipes on the glass (coat roughness only)
-    sn = node(N, "ShaderNodeTexNoise", Scale=3.0, Detail=4.0); L.new(vec, sn.inputs[0])
-    L.new(maprange(N, L, sn.outputs[0], 0.5, 0.75, 0.012, 0.08), b.inputs["Coat Roughness"])
     m.cycles.emission_sampling = 'NONE'
     return m
 
@@ -435,6 +424,7 @@ M_SEAT = fabric_mat("seat_fabric", "#222129")
 M_PANEL = fabric_mat("desk_panel", "#1b1c22")
 M_CEIL = simple("ceiling_black", "#0a0a0c", 0.8)
 M_GLASS = clear_glass()
+M_WALLGLASS = clear_glass("wall_glass", 0.05)
 M_CITY = city_mat()
 M_DL_LENS = emissive("downlight_lens", (1.0, 0.80, 0.58, 1), 30.0)
 M_LED_C = emissive("led_cyan", "#22d3ee", 5.0)
@@ -489,28 +479,45 @@ def plane_obj(name, verts, mat):
 # ================================================================== architecture
 plane_obj("floor", [(X0, Y0, 0), (X1, Y0, 0), (X1, Y1, 0), (X0, Y1, 0)], M_FLOOR)
 
-# the order wall: LED surface (object coords = wall metres), black-steel frame, glass joints at the book gaps
+# the order wall: LED surface recessed LED_D behind a front of 4 m structural glass panes. Deep bevelled black
+# mullions between the panes (in the book gaps) and a deep frame make a real niche, so the bars sit behind
+# the glass with visible parallax and the glass carries the room's reflections.
+WCX = WX0 + WW / 2
 wo = plane_obj("order_wall", [(0, 0, 0), (WW, 0, 0), (WW, 0, WH), (0, 0, WH)], M_WALL)
-wo.location = (WX0, WALL_Y, WZ0)
+wo.location = (WX0, WALL_Y + LED_D, WZ0)
 mb = MB()
-fr = 0.07
-mb.box((0, WALL_Y + 0.02, WZ0 - fr / 2), (WW + 2 * fr, 0.10, fr), M_BLACKSTEEL)
-mb.box((0, WALL_Y + 0.02, WZ0 + WH + fr / 2), (WW + 2 * fr, 0.10, fr), M_BLACKSTEEL)
-for sx in (-1, 1): mb.box((sx * (WW / 2 + fr / 2), WALL_Y + 0.02, WZ0 + WH / 2), (fr, 0.10, WH + 2 * fr), M_BLACKSTEEL)
-for j in range(1, NB):                                   # vertical glass joints in the book gaps
-    jx = WX0 + MARG + j * PER - GAP / 2
-    mb.box((jx, WALL_Y - 0.012, WZ0 + WH / 2), (0.022, 0.03, WH), M_BLACKSTEEL)
-mb.box((0, WALL_Y - 0.008, WZ0 + RM + NR / 2 * RP), (WW, 0.02, 0.012), M_BLACKSTEEL)   # horizontal joint (in a lane gap)
-mb.obj("wall_frame", bevel=0.004)
+fr = 0.16; dep = LED_D + 0.06; yc = WALL_Y + LED_D / 2 - 0.01
+mb.box((WCX, yc, WZ0 - fr / 2), (WW + 2 * fr, dep, fr), M_BLACKSTEEL)
+mb.box((WCX, yc, WZ0 + WH + fr / 2), (WW + 2 * fr, dep, fr), M_BLACKSTEEL)
+for sx in (-1, 1): mb.box((WCX + sx * (WW / 2 + fr / 2), yc, WZ0 + WH / 2), (fr, dep, WH + 2 * fr), M_BLACKSTEEL)
+for j in range(1, NB):                                   # mullions in the book gaps
+    jx = WX0 + j * PER
+    mb.box((jx, yc, WZ0 + WH / 2), (0.075, dep, WH), M_BLACKSTEEL)
+    mb.box((jx, WALL_Y - 0.035, WZ0 + WH / 2), (0.11, 0.04, WH), M_BLACKSTEEL)        # pressure cap
+mb.obj("wall_frame", bevel=0.012, segs=3)
+mb = MB()
+for j in range(NB):                                      # the panes: 15 mm low-iron glass
+    mb.box((WX0 + (j + 0.5) * PER, WALL_Y, WZ0 + WH / 2), (PER - 0.08, 0.015, WH), M_WALLGLASS)
+mb.obj("wall_glass")
+# a slim silicone joint where two 2 m glass leaves meet inside each pane (crosses the bars, reads as glass)
+mb = MB()
+for j in range(NB):
+    mb.box((WX0 + (j + 0.5) * PER, WALL_Y - 0.009, WZ0 + WH / 2), (0.012, 0.004, WH), M_PLASTIC)
+mb.obj("glass_joints")
 
 # back wall: dark stone surround, a low stone plinth under the wall, walnut fins above it
 mb = MB()
-mb.box((0, Y1 - 0.1, RZ / 2), (X1 - X0, 0.4, RZ + 0.2), M_DARKSTONE)
-mb.box((0, WALL_Y - 0.35, 0.22), (WW + 1.2, 0.7, 0.44), M_DARKSTONE)
+mb.box(((X0 + X1) / 2, Y1 + 0.15, RZ / 2), (X1 - X0, 0.3, RZ + 0.2), M_DARKSTONE)            # behind the LEDs
+SY = (WALL_Y + Y1) / 2; SD = Y1 - WALL_Y; OX0, OX1 = WX0 - fr, WX0 + WW + fr; OZ0, OZ1 = WZ0 - fr, WZ0 + WH + fr
+mb.box(((X0 + OX0) / 2, SY, RZ / 2), (OX0 - X0, SD, RZ + 0.2), M_DARKSTONE)                 # surround with the niche
+mb.box(((X1 + OX1) / 2, SY, RZ / 2), (X1 - OX1, SD, RZ + 0.2), M_DARKSTONE)
+mb.box((WCX, SY, OZ0 / 2), (OX1 - OX0, SD, OZ0), M_DARKSTONE)
+mb.box((WCX, SY, (OZ1 + RZ + 0.2) / 2), (OX1 - OX0, SD, RZ + 0.2 - OZ1), M_DARKSTONE)
+mb.box((WCX, WALL_Y - 0.25, 0.14), (WW + 1.0, 0.5, 0.28), M_DARKSTONE)
 mb.obj("back_wall", bevel=0.006)
 mb = MB()
 x = WX0 - 0.5
-while x < -WX0 + 0.5:
+while x < WX0 + WW + 0.5:
     mb.box((x, WALL_Y - 0.06, (WZ0 + WH + 0.25 + RZ) / 2), (0.05, 0.12, RZ - (WZ0 + WH + 0.25)), M_WALNUT_V); x += 0.16
 mb.obj("wall_fins", bevel=0.004)
 
@@ -646,8 +653,8 @@ for i, (sx, sy) in enumerate(SPOTS):
     o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 2600.0 + 400 * hash01(i, 9), WARM)
     ld.spot_size = math.radians(38); ld.spot_blend = 0.55; ld.shadow_soft_size = 0.04
 # the wall's own glow on the room (the wall emission itself is not light-sampled): gold + a little azure
-WL_GOLD = light("wall_glow_gold", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 2200.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
-WL_AZ = light("wall_glow_azure", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 450.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_GOLD = light("wall_glow_gold", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 2200.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_AZ = light("wall_glow_azure", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 450.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
 # wall-washers grazing the fluted walnut on the left
 for i, wy in enumerate((0.5, 5.0, 9.5, 14.0)):
     o, ld = light("wash_left_%d" % i, 'SPOT', (X0 + 0.6, wy, RZ - 0.7), 380.0, WARM, rot=(0, math.radians(24), 0))
@@ -667,12 +674,12 @@ w.mist_settings.start = 3.0; w.mist_settings.depth = 26.0; w.mist_settings.fallo
 
 # ================================================================== camera: a small closed drift down the centre aisle
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
-cam_d.lens = 38.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
-cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.2; cam_d.dof.aperture_blades = 7; cam_d.dof.aperture_rotation = 0.25
-C_MID = Vector((0.0, -1.6, 2.05))
-LOOK = Vector((0.0, WALL_Y, 3.1))
-FOCUS_PT = Vector((0.0, WALL_Y, WZ0 + WH / 2))
-SWAY, PUSH = 0.42, 0.30
+cam_d.lens = 35.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
+cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.0; cam_d.dof.aperture_blades = 7; cam_d.dof.aperture_rotation = 0.25
+C_MID = Vector((-9.2, -2.6, 1.72))
+LOOK = Vector((1.6, WALL_Y, 2.9))
+FOCUS_PT = Vector((WCX - 2.0, WALL_Y, WZ0 + WH / 2))
+SWAY, PUSH = 0.55, 0.30
 def cam_at(f):
     ph = 2 * math.pi * (f - 1) / NF
     p = C_MID + Vector((SWAY * math.sin(ph), -PUSH * math.cos(ph), 0.03 * math.sin(2 * ph)))
@@ -761,7 +768,8 @@ if A.check:
         print("frame", f, "cam", tuple(round(v, 3) for v in cam.location), "focus", round(cam_d.dof.focus_distance, 2),
               "phase", round(PHASE_NODES[0].outputs[0].default_value, 4))
         pts = [("wall_TL", Vector((WX0, WALL_Y, WZ0 + WH))), ("wall_BR", Vector((WX0 + WW, WALL_Y, WZ0))),
-               ("wall_C", FOCUS_PT), ("desk0_L", Vector((-1.0, DESK_ROWS[0], 1.2))), ("desk0_R", Vector((1.0, DESK_ROWS[0], 1.2)))]
+               ("wall_C", FOCUS_PT), ("d0_Lend", Vector((-7.2, DESK_ROWS[0], 1.2))), ("d0_Lin", Vector((-1.4, DESK_ROWS[0], 1.2))),
+               ("d1_Lend", Vector((-7.2, DESK_ROWS[1], 1.2))), ("floor16", Vector((2.0, 16.0, 0.0))), ("floor12L", Vector((-5.0, 12.0, 0.0)))]
         for nm, pt in pts:
             v = world_to_camera_view(sc, cam, Vector(pt)); print("   %-10s x=%.2f y=%.2f z=%.1f" % (nm, v.x, v.y, v.z))
     print("objects", len(sc.objects)); sys.exit(0)
