@@ -6,9 +6,41 @@ Advisory: the presenter decides what changes. Nothing here edits the script.
 
 ## Where the Council Agrees
 
-**1. The 2026 promise in the hook is never clearly paid off.** The hook says "بآخر الحلقة، رح تفهموا... وشو اللي غيّرته سنة 2026". The real answer is the strikes and the lost data, and they don't arrive until late in the episode. Nothing earlier prepares the viewer for them, so "وبعدين إجت الضربات" lands out of nowhere. Every advisor raised this in some form.
+**The hook sells a glossary, but the episode's real story is resilience.** Five of six reviewers raised this in some form. The hook promises "شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026". The answer to "what changed in 2026" is the strikes and the unrecoverable data, and it arrives about four-fifths of the way in. Your own thesis is "جوّا البلد مش نفس بمكان آمن". The hook never points at it, so the strikes section feels like a swerve rather than a payoff.
 
-**2. The episode has two "now" dates.** The on-screen text says "تاريخ التسجيل: 22 كانون الأول 2026". The narration says "ولحد أول كانون الأول، ما لقينا أي تأكيد", and "ولما حضّرنا هالحلقة" carries no date at all. This matters most for AWS Saudi, which is due "كانون الأول 2026" and falls inside the gap between those two dates. A viewer can't tell whether it has opened. Four advisors and all five peer
+**The middle reads as a list of figures with no argument.**
+- **UAE section:** it runs 200 MW, then 5 GW, 10 sq mi, $30bn, 200–500 MW per quarter, Khazna's 1 GW, 400 MW abroad, Microsoft's $15.2bn, $544m, 376 MW, 2.4% and 19.2 MW.
+- **Gulf round-up:** Oman, Qatar, Syntys, Kuwait, then AWS Bahrain 2019 and UAE 2022, with no reason given for each beat.
+- **The one idea that cuts through:** planned versus operating ("ولا مصدر من اللي فحصناهم أكّد إنه صار شغّال"). It is stated well and then buried.
+
+**Terms are introduced and then left hanging.**
+- **Sovereign cloud:** you tease it with "ورح نرجع لهالمصطلح بعدين". You then use it undefined in the Qatar passage ("الكلاود السيادي للذكاء الاصطناعي تبع أوريدو") and only define it near the end.
+- **"والسعر زاد":** it lands with no earlier price to compare against.
+
+**Too many rhetorical questions.** They are:
+- "ووين برأيكم الموقع الأريح؟"
+- "وإنتو، كيف بتوفّقوا بيناتهم؟"
+- the board question
+- the closing CTA question
+
+Together they dilute your best one: "إذا بناية وحدة طفت، شغلك بيضل ماشي؟"
+
+## Where the Council Clashes
+
+**The date "contradiction" is not real.** The Executor called it "fatal", and the Contrarian and First Principles Thinker also flagged it. The peer reviewers are right to push back. You recorded on 22 December 2026, so events from August, September and November 2026 are simply in the past. Your "لحد نص كانون الأول" caveats are consistent.
+
+The real problem is smaller. The viewer has to track "as of when" separately for each project. Some projects get a status check and others don't:
+- Microsoft/G42's 200 MW, "المفروض تبلّش تشتغل قبل آخر 2026", never gets one.
+
+Do not rewrite every tense. Do apply one consistent status line to every dated project.
+
+**Whether the training/inference detour should stay.** The Executor wants it cut. The First Principles Thinker wants it kept and called back. I side with keeping it, but it has a logic break the Outsider caught:
+- You say "مواقع التشغيل بتروح وين الناس".
+- You then say "وعشان هيك، موقع بالخليج بيقدر يخدم ناس بعاد كتير".
+
+That doesn't follow. It points the other way. The OpenAI 2,000-mile claim is OpenAI arguing that the Gulf *is* close to many people. Frame it as their claim, with a contrast word instead of "عشان هيك". Then reuse the training/power and inference/people split when you reach Kuwait's grid and Saudi subsidised power, because that is exactly where it pays off.
+
+**Whether to cut detail or reorder it.** The Executor would delete Cisco/SoftBank, Khaz
 
 **Not run:**
 - openai: not run: HTTP 429 (…: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.)
@@ -16,46 +48,41 @@ Advisory: the presenter decides what changes. Nothing here edits the script.
 
 <details><summary>The Contrarian: response F</summary>
 
-**Opening promise vs. delivery.** The hook promises "شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026." The episode never says what a "gigawatt of AI" means. Gigawatts are defined only as 1,000 MW. The hook also says "الخليج مخطّط لكتير منهم" right after the 100,000-homes line, so a viewer assumes the Gulf is planning that specific kind of site, which the script never establishes.
+**Contrarian review: logic and flow**
 
-**Date contradiction.** The on-screen date is 22 December 2026, yet the script says "ولحد أول كانون الأول، ما لقينا أي تأكيد". It also claims Microsoft's Saudi region opens "بتشرين التاني", and the on-screen text says the AWS region is due "كانون الأول 2026". A viewer cannot tell what has already happened. The line "ولما حضّرنا هالحلقة" repeats the problem without giving a date.
+1. **The timeline breaks.** The script is dated "22 كانون الأول 2026", yet it cites things as future that would already be past. "بآب 2026... رح توفّر لحد خمسين ميغاواط... بسنة 2028" is fine. But the late-2026 items are inconsistent. "بأيلول 2026" and "بتشرين التاني 2026، بلّشت تبني" are reported as done. Meanwhile the Microsoft "قبل آخر 2026" opening is left hanging, and the script says "لحد نص كانون الأول" no source confirmed it. A viewer cannot tell what is known versus pending.
 
-**Mislabelled claims.** "وهدول ممكن يكونوا لحد نص سكان العالم" is a leap from "2,000 miles". The script gives no basis for it, and it is followed by a rhetorical flourish.
+2. **The hook promises something it never delivers.** "رح تفهموا شو يعني غيغاواط ذكاء اصطناعي... وشو اللي غيّرته سنة 2026." The answer to "what changed in 2026" is buried in the strikes section. The hook never frames it, so the strikes land as a tonal swerve, not a payoff.
 
-**Order and flow.**
-- The Stargate section is a long, dense run of figures. Unexplained terms ("سيادية", "رح نرجع لهالمصطلح بعدين") are deferred, and the payoff is far away in the final section.
-- "وبعدين إجت الضربات" lands abruptly, with no setup that these were attacks or conflict. Viewers who missed one sentence will be lost.
-- "والسعر كبر" appears with no antecedent.
-- The Kuwait segment runs from grid stress to substations to cost, then the "ووين برأيكم الموقع الأريح؟" line is not clearly tied to any of those points.
+3. **The units stall the opening.** The "100,000 homes" and "2 million homes" lines are stacked. "يعني المية ألف بيت قدّ موقع ذكاء اصطناعي ضخم واحد" then adds "بتتذكّروا المية ألف بيت" and ends at "100 ميغاواط". This conflates the opening claim, "قد مية ألف بيت", with a 100 MW threshold. The script never says these two are the same figure.
 
-**Logic gaps.**
-- "الكهربا ترسم الخريطة" generalizes from three disparate examples.
-- The Opinion section claims "بيكلّف أقل بكتير من إنك ترجّع ثقة زباينك". It is presented as experience, but it reads as a factual cost comparison with no source.
-- The AWS "50 MW by 2028" line arrives under "آب 2026", while the earlier 2025 "قدرة" figures sit alongside it, so timelines blur.
-- The "dollar vs. megawatt measure different things" line is stated but never applied, so it floats.
+4. **Digressions break the thread.** Between megawatts and terawatt-hours, the latency and training/inference detour ("فكرة كمان: المسافة") arrives unannounced. The "نص سكان العالم" line is a rhetorical flourish that undercuts the evidence.
 
-**Close.** The final CTA question repeats the board-room line but offers no regional takeaway about what to do first.
+5. **The Gulf round-up is a list, not an argument.** Oman, Qatar and Kuwait run as a rapid sequence of numbers. "وسينتيس بتقول" and the AWS 2019/2022 dates have no why-it-matters beat. "ووين برأيكم الموقع الأريح؟" asks the viewer to conclude something the script never sets up.
+
+6. **The hypothetical bank and ministry examples fall short.** The ministry example sets up a question and drops it. "النسخة الاحتياطية بمنطقة البلد الجار كانت بخطر كمان" overreaches from "الضربات أثّرت عالاتنين".
+
+7. **The closing recap re-asserts without support.** "تالتاً، الحر والمي والصمود جزء من الفاتورة" has no sourced cost.
 
 </details>
 
 <details><summary>The First Principles Thinker: response E</summary>
 
-**Verdict: the script answers "what is a gigawatt of AI?" when the decision-maker's real question is "what can I rely on, and where should my data live?"**
+**First-principles verdict: the episode is trying to answer "what is a gigawatt of AI?" but its real payload is "can you trust local cloud in the Gulf?" The order serves the first question and buries the second.**
 
-The hook promises three things: "شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026". The payoff lands only in the last third. The first section is a long explainer on megawatts, gigawatts, terawatt-hours, latency, training versus inference. That is a lot of vocabulary before any stake appears. The 2026 answer, the strikes and the lost data, is buried around the 80% mark. The hook never signals it, so the strongest material is wasted and the opening promises a different episode.
+1. **The hook promises a glossary, and the ending delivers a risk lesson.** The script says "رح تفهموا شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026". The 2026 answer (the strikes) only arrives about four-fifths of the way through. A decision-maker's strongest takeaway ("جوّا البلد مش نفس بمكان آمن") is never previewed. Tease the strikes in the hook.
 
-**Order.** Move the resilience story forward, or at least tease it in the hook. "Planned vs operating" is the most useful frame in the script, yet it appears only at the JLL section. It should structure the UAE and Saudi segments, where "لم يؤكّد أي مصدر بعدُ أنه يعمل" currently sits as a footnote.
+2. **The first third is overbuilt for the viewer's decision.** Measuring in megawatts, GW vs TWh, Tokyo, latency, and training vs inference is five concepts before any Gulf story. The "airing-lane" logic (training follows power, inference follows people) is good, but it never returns when the country segments discuss siting.
 
-**Flow problems:**
-- The terawatt-hour/Japan detour, the latency and Stargate "2000 miles" segment, and the "half the world's population" line add little to the argument that follows.
-- "ورح نرجع لهالمصطلح بعدين" (sovereign cloud) returns forty minutes later with no signpost. A viewer who missed that sentence is lost.
-- The Saudi and Gulf tour is a list of numbers (HUMAIN targets, AWS 50 MW, Mubbadrah, Qai, Syntys, Kuwait). "وهالأهداف تحرّكت من وقتها" is stated and never explained. "رقم الدولار ورقم الميغاواط بيقيسوا شغلتين مختلفات" is left hanging.
-- The "from where does electricity come" section ends on a question, "ووين برأيكم الموقع الأريح؟", that the viewer cannot answer from what was given.
-- The BNA ordering of Bahrain 2019 and UAE 2022 at the end of the tour is an orphan fact.
+3. **The UAE segment is a stream of figures without a thesis.** It runs through 200 MW, 5 GW, 30bn, 200–500 MW per quarter, the export-licence guarantees, Khazna's 1 GW, Microsoft's 15.2bn, 544m and 376 MW. The line "والسعر زاد" is a good pivot, but it is followed by a list. The one claim that matters, planned versus working, is stated well ("لم يؤكّد أي مصدر بعدُ أنه يعمل") and then drowned out.
 
-**Regional lens.** Almost the whole episode is regional, so the "why it matters" beat gets squeezed out. Stories end on figures, not consequences.
+4. **The Saudi and Gulf tour is a transition failure.** "ولفّة عالخليج" jumps from Oman to Qatar to Syntys to Kuwait to AWS's 2019 Bahrain launch, with no through-line. The AWS 2019/2022 timeline closes the section and looks orphaned.
 
-**Closing.** The three takeaways are "تُقاس بالكهرباء / خطط ضخمة / الحر والماء والصمود". The third is weakest and the strike lesson is the real one. The final question is good and should be the thesis from the start.
+5. **A chronology problem.** The script is recorded "22 كانون الأول 2026" yet includes "بآب 2026", "بأيلول 2026" and "تشرين الثاني 2026" events. It also treats Syntys's November 2026 start and Microsoft's "تشرين التاني" opening as past or pending, so the viewer cannot tell what is confirmed. Clarify.
+
+6. **The strongest section is the resilience one, and the closing question is well chosen.** But "وإنتو، كيف بتوفّقوا بيناتهم؟" followed by the host's opinion and then another question stacks three rhetorical questions in a row. Cut one.
+
+7. **A gap in the logic.** Heat and water are presented as costs, yet no link ties them to the strikes. The "هالسنة هالفرض انمتحن" bridge is abrupt.
 
 </details>
 
@@ -63,144 +90,159 @@ The hook promises three things: "شو يعني غيغاواط ذكاء اصطن�
 
 **The Expansionist: upside left on the table**
 
-**1. The hook promises a payoff the script delivers late.** "بآخر الحلقة، رح تفهموا شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026." The real answer to "what changed in 2026" is the AWS drone strikes, and they don't appear until deep in the episode. The hook could open on the sharper tension: Gulf data centers were built for scale, and 2026 tested them. The "مية ألف بيت" line is a fine opener, but the strikes are the shareable moment.
+**The hook is the strongest asset, and the script never pays it off.** "داتا سنتر واحد للذكاء الاصطناعي ممكن يصرف كهربا قد مية ألف بيت" is a good opener. But it promises "شو يعني غيغاواط ذكاء اصطناعي، ومين بيبنيه، وشو اللي غيّرته سنة 2026." The answer to that last part, the drone strikes, doesn't arrive until deep in the script. A viewer who left after the Stargate section would miss the show's best story. Tease it up front: "وشو صار لداتا سنترز بالخليج هالسنة." Right now the hook sells an explainer when the episode's real news is resilience.
 
-**2. The best regional insight is buried.** "التدريب يتبع الكهرباء | التشغيل يتبع الناس" and "موقع بالخليج بيقدر يخدم ناس بعاد كتير" (the Stargate "ألفين ميل" and "نص سكان العالم" claim) explain why the Gulf matters at all. That is the episode's thesis, yet it sits in the explainer section and is never revisited in the conclusion. Bring it back in the closing: the Gulf is a power-rich hub serving distant users, which is exactly why resilience matters more here.
+**The best shareable moment is buried.** The line "بيان AWS... ما بتقدر ترجّع البيانات اللي كانت محفوظة بس بمنطقة توفّر وحدة بالإمارات" is the most consequential sentence in the script. It sits after about 15 minutes of capacity numbers. Reorder so the Gulf's build-out story and the "what if it fails" story meet earlier. The ambition-versus-fragility contrast is the episode's spine.
 
-**3. The strongest clip is underplayed.** "إذا بناية وحدة طفت، شغلك بيضل ماشي؟" is the question boards will forward, and it works as a cold open or a pinned comment. The script uses it twice, but the second use sits inside the opinion segment and the final CTA. Make it the episode's refrain instead.
+**An unused regional lens: the planned-versus-operating gap.** The script nails "مخطّط / قيد البناء / يعمل" and says "ولا مصدر من اللي فحصناهم أكّد إنه صار شغّال." That is a distinctive, credible position for decision-makers who read announcements as facts. Make it a recurring device, not scattered caveats. Open the Stargate section by saying "أكبر رقم بالمنطقة لسّا ما أكّدنا إنه شغّال," which is far stronger than "خلّينا نروح لأكبر خطة."
 
-**4. Missed regional comparison.** The Gulf tour (UAE, Saudi Arabia, Oman, Qatar, Kuwait) ends with "ووين برأيكم الموقع الأريح؟", which asks the viewer to compare but offers no verdict. A one-line synthesis from the script's own facts (Saudi subsidized prices, Oman solar plus batteries, Kuwait's strained grid) would give viewers a takeaway to repeat.
+**The closing question is the real subscribe driver.** "إذا بناية وحدة طفت، أنظمتكم بتضل شغّالة؟" is excellent but delivered inside a generic like-and-subscribe line. Let it land alone, then ask.
 
-**5. Subscribe incentive is generic.** The closing CTA, "اعملولها لايك، واشتركوا"، gives no reason to return. Tease next week's follow-up on the unconfirmed operating dates ("مواعيد تشغيل لم تتأكّد بعد"). Promising to track whether Stargate UAE and the Saudi cloud regions actually opened is a natural subscribe hook.
+**Missed continuity:** the "ألفين ميل... نص سكان العالم" line is a great hook-grade image, but it is used as filler mid-explainer.
 
 </details>
 
 <details><summary>The Outsider: response A</summary>
 
-**Where I got lost, in order:**
+**The Outsider's read**
 
-1. **The date clash.** The opening says "تاريخ التسجيل: 22 كانون الأول 2026." But later the script says "بآب 2026" and "بأيلول 2026" as past events, then "ولحد أول كانون الأول، ما لقينا أي تأكيد." Then a Qatar project starts "تشرين التاني 2026." I couldn't tell what "now" is. "Wait until the end of 2026" is also treated as future in places, which made me doubt the timeline.
+**Opening promise vs. payoff.** The hook says "بآخر الحلقة، رح تفهموا شو يعني غيغاواط ذكاء اصطناعي". Yet the first section never says what a gigawatt of AI is in practice. It defines "ميغاواط" as "مليون واط" and then says "غالباً المقصود فيه حمل الأجهزة". The hook's second promise, "شو اللي غيّرته سنة 2026", only pays off with the drone strikes, 40 minutes later.
 
-2. **The hook promise.** "رح تفهموا شو يعني غيغاواط… وشو اللي غيّرته سنة 2026." The 2026 payoff is a single strike story buried near the end. The opening never primes "something went wrong," so the shift to "وبعدين إجت الضربات" lands out of nowhere. It reads like a different episode.
+**Units I couldn't hold.** The script gives 100,000 homes per 100 MW site, then 2 million homes for the largest site. It never says the second figure implies something like 2 GW. Then come "تيراواط ساعة" and "1.5 بالمئة". The Japan comparison helps, but I lost the thread between them.
 
-3. **Unexplained jump.** "والتبريد بدّه مي… وصيف الخليج بيدفع المشغّلين للتبريد بالتبخير." Fine. But "الحر" was introduced as a cooling problem, and then the strike section pivots with no bridge. The Gulf-wide "round the neighbours" is a list of facts with no through-line.
+**Dates that confuse me.** The recording date is "22 كانون الأول 2026". The script says "بآب 2026… رح توفّر… بسنة 2028" and "بتشرين التاني 2026، بلّشت تبني". It also says "ولحد نص كانون الأول، ولا مصدر… أكّد". Fine, but Humain's "الربع التاني من 2026" gets only "ما أكّدت إنهم اشتغلوا", which reads as if it hasn't happened yet. It is unclear which dates are already past.
 
-4. **Terms I had to carry.** "خدمات الكلاود السيادية… رح نرجع لهالمصطلح بعدين" is a long wait, and the return comes with "منطقة محلية" as a separate concept. "Region" and "availability zone" are both defined late and dense. I needed one picture, not both.
+**Terms introduced then dropped.** "خدمات الكلاود السيادية… رح نرجع لهالمصطلح بعدين" is fulfilled much later, and I had forgotten it by then. "غريس بلاكويل GB300", "إيه إم دي"/"سيريبراس" and "رخص تصدير" are never explained. "The 200 MW inside 1 GW inside 5 GW" nesting is only on-screen text, so a listener can't follow it.
 
-5. **Number overload.** In the UAE section I counted 200 MW, 1 GW, 5 GW, 376 MW, 19.2 MW, 2.4% and several dollar figures in quick succession. The "10 square miles" and "2,000 miles" facts don't connect to the argument.
+**Logic jumps.**
+- "وعشان هيك، موقع بالخليج بيقدر يخدم ناس بعاد كتير" doesn't follow from the training/inference point. Inference follows people, so it should argue against that.
+- "والسعر زاد" arrives with no prior price mentioned.
+- The Kuwait paragraph never says what the grid does to the AWS/Microsoft story.
+- "وهاد تذكير مفيد: رقم الدولار ورقم الميغاواط بيقيسوا شغلتين مختلفات" is asserted, not shown.
+- The sudden "وإكس إيه آي… غروك" is dropped in without a reason it matters.
 
-6. **Contradictory-sounding line.** "الغيغاواط… أكتر بشوي من كل الكهربا اللي بتصرفها اليابان" appears after "Gigawatt" vs "terawatt-hour" is explained, but the comparison was never tied back to the title concept.
+**Flow.** The Gulf tour (Oman, Qatar, Kuwait, Bahrain in one sweep) reads as a list. The shift to "من أين تأتي الكهرباء" repeats Oman and Kuwait.
 
-7. **Weak transition:** "وبعدين السعودية، وبعدها لفّة سريعة عالجيران." Then the order jumps Kuwait, Bahrain, UAE 2022 with no reason.
-
-**Fix:** state the date once, and tell viewers up front that the strike is coming.
+**Ending.** The three takeaways are clear, but the 100,000-homes line returns as a headline while the host's real thesis, resilience, comes last.
 
 </details>
 
 <details><summary>The Executor: response B</summary>
 
-**Executor's cuts and fixes, in order of impact**
+**Cut and rewrite, in order of impact:**
 
-1. **Fix the recording date. This is the biggest logic break.** The on-screen text says "تاريخ التسجيل: 22 كانون الأول 2026". Yet the script says "ولحد أول كانون الأول، ما لقينا أي تأكيد" and "لما حضّرنا هالحلقة". Then it says AWS Saudi "والموعد كانون الأول 2026", with Microsoft opening "بتشرين التاني". Pick one cutoff date and make every "not confirmed" line match it. Reword the "أول كانون الأول" line to say "لحد تاريخ التسجيل".
+1. **Date contradiction (fatal).** The recording date is "22 كانون الأول 2026", yet the script says "بآب 2026، إيه دبليو إس قالت إنها رح توفّر..." and "بأيلول 2026". Dates like "بتشرين التاني 2026، بلّشت تبني" appear alongside "ولحد نص كانون الأول". Pick one timeline and fix every tense. The Kuwait/Oman/Qatar section reads as if it were written in a different month.
 
-2. **Rewrite the hook promise.** "بآخر الحلقة، رح تفهموا شو يعني غيغاواط… ومين بيبنيه، وشو اللي غيّرته سنة 2026" is never paid off by name. The 2026 answer arrives only through the strikes, buried in the penultimate section. Add one line to the closing: "وسنة 2026 غيّرت السؤال من: قديش بنبني؟ لـ: شو بيصير إذا بناية وقعت؟"
+2. **Hook promise not delivered.** You promise "شو يعني غيغاواط ذكاء اصطناعي". The definition arrives only after a long run of numbers. Move "والغيغاواط هو ألف ميغاواط" up, right after "نبلّش بالأساسيات".
 
-3. **Cut the mid-story detours.** Cut "وبدبي، نايت فرانك بتذكر… 544 مليون دولار" and "التزمت تدرّب مليون شخص". Neither is connected to anything before or after them. Also cut "والبحرين كانت سبّاقة… 2019 / 2022", which is an orphan ending to the Gulf lap.
+3. **Cut the training/inference detour.** From "فكرة كمان: المسافة" through "بتتخيّلوا موقع واحد بيخدم كل هالناس؟" it breaks the thread between "Japan" and "Stargate". "نص سكان العالم" is a leap. Cut it or reduce it to two lines.
 
-4. **Fix the order in the UAE section.** "الهدف الخمسة غيغاواط كاملين" sits between the chips and export licences and the Khazna line, so it reads as an interruption. Move it right after the Al Olama and Peng Xiao lines, or cut it, since the 5 GW figure was already stated.
+4. **Stargate section is a list.** Delete "وسيسكو عليها الأمن... وسوفت بانك شريك", "خزنة... أبوظبي ودبي وعجمان", and the 400 MW abroad line. They don't support the point. Keep the claim: planned, not yet confirmed running.
 
-5. **Fix the Stargate scale line.** The on-screen text "200 ميغاواط داخل ستارغيت الإمارات (1 غيغاواط)" appears before the 200 MW phase is explained. Move it to after "أول مرحلة هي ميتين ميغاواط."
+5. **Broken transition.** "والسعر زاد." follows "ولحد نص كانون الأول، ولا مصدر... أكّد" with no link. Rewrite: "وبينما الموعد بيتأخّر، الكلفة طلعت."
 
-6. **Cut the "أكتر من 1 غيغاواط… خزنة" block** or place it after the Microsoft 200 MW line. As it stands, it breaks the Stargate-to-Microsoft flow.
+6. **Dangling promise.** "ورح نرجع لهالمصطلح بعدين" (sovereign cloud). You return to it much later, so rewrite that line to point forward precisely or delete it.
 
-7. **Reword the "الدولار والميغاواط" line.** "رقم الدولار ورقم الميغاواط بيقيسوا شغلتين مختلفات" lands with no setup. Tie it to the AWS 50 MW line: "5 مليار دولار مش يعني 5 مليار واط".
+7. **Self-contradiction.** "هاد تذكير مفيد: رقم الدولار ورقم الميغاواط..." sits after the AWS 50 MW line with no explanation. Cut it or explain it.
 
-8. **Fix the unfinished transitions.** "ووين برأيكم الموقع الأريح؟" and "وإنتو، كيف بتوفّقوا بيناتهم؟" are two rhetorical questions in a row, and the closing asks a third. Cut the first two so that "إذا بناية وحدة طفت" lands once.
+8. **Redundancy.** "المخطّط أكبر بكثير من العامل" is said twice. Cut one.
 
-9. **Move the "رأي وسام" claim.** "بيكلّف أقل بكتير" is asserted with no support. Soften it to "من خبرتي، كتير بيشوفوه أرخص" or cut it.
+9. **Weak closing.** The opinion repeats the hypothetical bank example. Trim, and end on the single board-level question.
 
 </details>
 
 <details><summary>gemini (outside model): response D</summary>
 
-The script’s opening hook—"داتا سنتر واحد للذكاء الاصطناعي ممكن يصرف كهربا قد مية ألف بيت"—anchors the primer well, and most explanations allow a viewer who misses a line to recover. However, four structural flaws disrupt the narrative flow, ranked by impact:
+Review of the script’s logic and narrative flow, ranked from highest to lowest impact:
 
-1. **Interrupted Business Takeaway (Highest Impact):** In the final analytical section, a macro market-sizing detour breaks the logical bridge between cloud contracts and resilience. **Move** the entire JLL capacity block—from "وقصة النمو مكملة." through "والشغال بس هو اللي بيخدم الزباين."—to the end of the regional tour. This lets the contract question ("أي وحدة من الاتنين العقد فعلا بيوعد فيها؟") flow directly into the core compliance dilemma ("وفي هون شد بين شغلتين.").
+**1. Misplaced macro data breaks the governance logic**
+The JLL block from `"وقصة النمو مكملة."` to `"والشغال بس هو اللي بيخدم الزباين."` interrupts your residency-versus-resilience argument, splitting `"أي وحدة من الاتنين العقد فعلا بيوعد فيها؟"` from `"وفي هون شد بين شغلتين. قوانين توطين البيانات"`. **Move** this entire JLL block before `"رهان الإمارات"` to frame regional scale upfront without breaking the executive takeaway.
 
-2. **Abrupt Transition to Drone Strikes:** Pivoting straight from modular water-savings ("بتقلل استخدام مي الشرب.") to kinetic attacks ("وبعدين إجت الضربات.") causes narrative whiplash and undersells the hook’s promise ("وشو اللي غيرته سنة 2026"). **Rewrite** "وبعدين إجت الضربات." into a clear transition shifting from environmental constraints to the physical security shocks of 2026.
+**2. Split country stories weaken transitions**
+You introduce Oman (`"بسلطنة عمان، تحالف بتقوده شركة عمانية"`) and Kuwait (`"وبالكويت، السؤال الأول بالتخطيط هو الكهربا."`) in the Gulf roundup, then immediately restart both in the next section (`"وبسلطنة عمان، مشروع صلالة ناوي"` and `"والكويت بتفرجينا الوجه التاني"`). **Move** the first Oman and Kuwait passages into `"من أين تأتي الكهرباء"` so each country’s beats land together.
 
-3. **Dangling Claim on Saudi Targets:** After stating HUMAIN’s 2034 goal ("كان الهدف ستة فاصلة ستة غيغاواط."), the script notes "وهالأهداف تحركت من وقتها." without explaining how, then repeats the old figure in the recap. Viewers will think they missed a sentence. **Cut** "وهالأهداف تحركت من وقتها." unless you state how the target changed.
+**3. Opening hook stalls on basic and repetitive lines**
+Your hook (`"داتا سنتر واحد للذكاء الاصطناعي"` and `"وشو اللي غيرته سنة 2026."`) sets sharp executive stakes, but dropping into `"نبلش بالأساسيات. الداتا سنتر بناية مليانة كمبيوترات"` stalls momentum, and `"بتتذكروا المية ألف بيت من أول الحلقة؟ هاد قد موقع ذكاء اصطناعي واحد، بمية ميغاواط."` repeats an earlier claim (`"يعني المية ألف بيت قد موقع ذكاء اصطناعي ضخم واحد."`). **Cut** both redundant sentences.
 
-4. **Split Country Narratives:** Introducing Oman ("بعمان، تحالف بتقوده الشركة العمانية مبادرة") and Kuwait ("وبالكويت، السؤال الأول بالتخطيط هو الكهربا.") at the end of the Saudi section, only to restart both stories in the electricity section, creates needless repetition. **Move** those initial Oman and Kuwait lines into the electricity section, and **move** the AWS timeline ("والبحرين كانت سباقة..." through "سنة 2022.") to introduce the AWS strike segment.
+**4. Deferred definition hurts claim progression**
+You tease `"خدمات الكلاود السيادية"` with `"ورح نرجع لهالمصطلح بعدين."`, use `"الكلاود السيادي"` undefined in the Qatar story, and define it much later (`"يعني خدمات كلاود تحت سيطرة الدولة."`). **Move** that definition to the first mention and **cut** `"ورح نرجع لهالمصطلح بعدين."`
+
+**5. Fragile source reference if a sentence is missed**
+After citing `"نايت فرانك{Knight Frank}"`, jumping back to `"الوكالة بتقول إنه الداتا سنترز صرفت سنة 2025"` will confuse viewers who missed the earlier IEA mention. **Rewrite** `"الوكالة بتقول"` as `"وكالة الطاقة الدولية بتقول"`.
 
 </details>
 
 <details><summary>Peer review 1</summary>
 
-1. **Strongest: B.** It gives specific, actionable fixes tied to quoted lines. It catches the recording-date conflict (22 Dec vs "أول كانون الأول") and the Stargate on-screen text that appears before the 200 MW phase is explained. It also flags the unsupported "بيكلّف أقل بكتير" claim and the stacked rhetorical questions. It does cut some material that may be useful, but it is the most usable as an edit list.
+1. **Strongest: Response D.** It gives concrete, locatable fixes (move, cut, rewrite) tied to quoted lines. Its findings are real: the Oman and Kuwait passages are split across two sections, the sovereign cloud definition is deferred and then used undefined in the Qatar story, and the 100,000-homes recap is redundant. Response B is a close second because it is actionable too, but its "fatal" date contradiction is overstated.
 
-**2. Biggest blind spot: C.** It praises the script and looks for upside (a refrain, next-week teasers), and it misses the real structural and factual problems. It never mentions the date contradiction or the unexplained "الأهداف تحرّكت". D is also weak. Its proposed moves, such as the JLL block, are debatable, and it misses the date conflict too.
+2. **Biggest blind spot: Response C.** It treats the script as a marketing asset and looks for upside. It never checks logic or flow, and it misses the structural defects: the split country stories, the deferred definition, and the timeline confusion. Response A is weaker on solutions, but C is the furthest from the brief.
 
-**3. What all responses missed:**
-- **Timeline inconsistencies beyond the December cutoff.** The script treats Aug, Sep and Nov 2026 events as past while presenting other 2026 items as future. B and F caught only part of this.
-- **Source and attribution hygiene.** Several claims lean on a single outlet (AGBI, DCD, The Register). Statements such as "Riyadh will subsidize prices" and "Grok will land in the Kingdom" are presented as near-fact. The "نص سكان العالم" claim is unsourced. Only F touched this.
-- **Numeric consistency.** For example, the 100,000 homes, the 2 million homes, and the "AWS 50 MW vs $5B" juxtaposition.
-- **Length and pacing.** The script is very long for spoken delivery, and no one quantified it.
-- **Dialect and TTS issues.** Mixed Levantine and Gulf phrasing, and brand names that need pronunciation guidance.
-- **Visual cue problems.** Many "source" placeholders have no on-screen explanation of what they show.
+   Several responses (B, E, F) also call the recording date a "contradiction". The script is dated 22 December 2026, and August to November 2026 events are in the past. That is consistent, so the "fatal" label is mistaken.
+
+3. **What all responses missed:**
+   - Several claims are stated as fact but come from a source the script doesn't identify, for example the "ألفين ميل ... نص سكان العالم" claim and "المية ألف بيت".
+   - The script mixes dialect and fusha on-screen text, and the spoken lines are long and hard to say aloud.
+   - Nobody checked whether the "planned versus operating" caveat is applied consistently. For example, Khazna's "more than 1 GW" and Microsoft's 200 MW are never marked as unconfirmed.
+   - None of them noted the length, roughly 25 minutes, or that the retention structure has no mid-episode re-hook.
+   - The strikes are presented with no stated cause or party, which may need a neutrality or legal review.
 
 </details>
 
 <details><summary>Peer review 2</summary>
 
-1. **Strongest: B.** It gives specific, actionable fixes tied to quoted lines. It identifies the date contradiction (recording date 22 Dec vs "لحد أول كانون الأول", "لما حضّرنا"). It also finds the hook payoff gap, the misplaced on-screen text for the 200 MW phase, orphan facts to cut, and the unsupported "بيكلّف أقل بكتير" claim. F is a close second on the date and unsupported-claim points, but it is mostly diagnosis with few fixes.
+1. **Strongest: Response E.** It names the script's central problem: the hook promises a glossary ("what is a gigawatt of AI?") while the real payload is resilience ("local isn't the same as safe"). It also catches the overloaded first third, the UAE figure stream, the orphaned Gulf tour, and the chronology issue. Response D is the best on concrete, actionable fixes: the Oman/Kuwait split, the sovereign-cloud definition, and "الوكالة" ambiguity.
 
-2. **Biggest blind spot: C.** It praises the script and proposes upside (teasers, refrains, a regional verdict) while ignoring concrete defects like the date contradiction and the dangling lines. Its suggestion to tease a follow-up also ignores that the date problems already confuse the timeline. D is also weak: it misses the date clash and recommends restructuring based on narrower issues.
+2. **Biggest blind spot: Response C.** It treats the script as an expansion/marketing opportunity. It misses the chronology problem and the logic gaps, and it praises "the closing question" without noticing it is stacked with other rhetorical questions. Response B is also risky: it calls the date issue "fatal" even though the script is recorded on 22 December 2026, so August to November 2026 events are legitimately past. Its "fix every tense" advice is overstated.
 
-3. **Missed by all:**
-- Tense and chronology: the script treats events as both past and future. Examples are AWS "رح توفّر… 2028", Microsoft "قبل نهاية 2026", Qatar Syntys "تشرين التاني 2026", and the Kuwait "بعمان" lines. Nobody checked which claims are stated as established fact against what is only "announced/planned."
-- The "رأي وسام" segment makes a personal claim about 25 years of experience, but the script never states a position on whether the strikes were attacks by a named party, so the strike narrative lacks attribution.
-- The script is about 40 minutes of spoken Levantine Arabic with heavy visual cues. Nobody flagged runtime or pacing fatigue, or the mixed Arabic/English term handling (e.g. "{IEA}" tags).
-- The "نص سكان العالم" claim is unsourced, which only F caught. None noted the "100,000 homes" claim is repeatedly attributed to IEA without a stated source for the 2,000 miles.
+3. **What all missed:**
+   - Whether the claims are consistent with each other. For example, "100,000 homes" is tied to the 100 MW line. Also, "2 million homes" is not reconciled with the 200 MW/GW framing.
+   - Possible factual and sourcing risks in the strike claims. "AWS said" is used for sensitive, attributed events, and the sourcing and attribution need verification.
+   - The "Face" and "Visual" cues. There are dense stock-visual directions with odd descriptions, and "[Visual: source …]" placeholders may not render.
+   - Length and pacing for spoken delivery.
+   - The Levantine dialect and diacritics consistency. Some number readings may need checking, e.g. "تلتطعش".
 
 </details>
 
 <details><summary>Peer review 3</summary>
 
-1. **Strongest: B.** It gives concrete, actionable fixes in order of impact. It catches the main logic break: the "22 كانون الأول 2026" recording date against "ولحد أول كانون الأول" and "لما حضّرنا". It also proposes a specific payoff line for the 2026 hook. Its cuts are grounded in the script (the 544M, million-trained and Bahrain 2019 orphans), and it flags the unsupported "بيكلّف أقل بكتير" claim. A and F also catch the date clash but offer fewer fixes.
+1. **Strongest: Response E.** It names the script's real structural problem: the hook sells a "gigawatt glossary" while the payload is "can you trust local cloud?", and the strikes aren't previewed. It also flags the chronology issue, the UAE figure-dump, the orphaned AWS 2019/2022 timeline, and the missing link between heat/water and the strikes. D is concrete and actionable, but its issues are narrower.
 
-2. **Biggest blind spot: C.** It treats the script as a growth or marketing problem and proposes upside (a teaser, a refrain, a verdict) while missing the real defects: the date contradiction, the dangling terms, and the number overload. Its suggestion to tease follow-ups on unconfirmed dates also ignores that those dates are already confusing. D is a close second: it misses the date issue and proposes large reshuffles of the JLL block that are risky.
+2. **Biggest blind spot: Response C.** It treats the script as a promo problem (reorder, tease, shareable moments) and says nothing about the logic gaps, the date inconsistencies, or the undefined terms. It also proposes moving the strikes earlier without noticing that the heat/water setup leads into them. Response D is a close second, since its fixes are only about local reorderings.
 
-3. **Missed by all:** No one weighed the script's length and pacing for spoken delivery. At roughly 40 minutes of dense numbers, it needs a trimming plan, not just reordering. Nobody checked the on-screen text and visuals against the narration, for example the "5 مليار" versus "5.3 مليار" AWS figures, or the "200 MW inside 1 GW inside 5 GW" nesting. Nobody flagged the sourcing risks of the strike claims, where AWS statements are relayed through The Register, nor the political sensitivity of naming attacks and attributing them. Nobody questioned whether "الخليج مخطّط لكتير منهم" is supported before the Gulf section. Nobody noted that the "Face" bookends are too sparse for a host-driven show. Also missed: the dialect mixes Levantine with Gulf content, and a few phrases ("قاطعة شوط") read oddly.
+3. **What all responses missed:**
+- The 100,000 homes vs 100 MW equivalence is never stated as a conversion. F touched on it, but no one noted that 2 million homes implies about 2 GW, which would pay off the "gigawatt" hook.
+- Several "claims" are future-dated relative to the recording date, which is a factual-integrity issue, not just a flow issue. Examples are the Aug/Sep/Nov 2026 items, and "الربع التالت 2026" being unconfirmed by mid-December. Responses A, B, E and F flagged parts of the timeline, but none judged whether these items could be real events.
+- The AWS strike claims and the "ما بتنرجع" data-loss claim rest on single-source reporting. The script gives no hedging beyond attribution.
+- Spoken-Arabic delivery is unaddressed: dense numerals and long sentences are hard to follow by ear. The on-screen text carries the nesting (200 MW inside 1 GW inside 5 GW), so listeners get it only partly.
 
 </details>
 
 <details><summary>Peer review 4</summary>
 
-1. **Strongest: B.** It is the most actionable. Every item is tied to a quoted line with a concrete fix (reword, move or cut). It ranks the date contradiction first, which is the real logic break: the recording date is 22 Dec 2026, but the script says "ولحد أول كانون الأول" and treats Nov/Dec 2026 events as pending. It also adds a payoff line for the 2026 hook and catches the orphan facts (Bahrain 2019, the 544M figure, the training pledge). F is a close second because it also catches the date issue.
+1. **Strongest: Response E.** It names the script's central tension: the hook sells a "what is a gigawatt" glossary, but the real payload is the resilience lesson ("جوّا البلد ≠ مكان آمن"). It ties this to concrete structural problems: the strikes surface late, the UAE section is a stream of figures with no thesis, the Gulf tour has no through-line, and the dates are inconsistent. Response D is also solid on structure, but it is narrower.
 
-2. **Biggest blind spot: C.** It praises the script and proposes upside ideas (a series teaser, a verdict). It never notices the date contradiction or any logic flaw, so it fails the review task. D is a runner-up: it misses the date problem and proposes moves, such as relocating the JLL block, that would damage the argument flow.
+2. **Biggest blind spot: Response C.** It treats the script as a promotional asset and offers only "upside" ideas such as reordering and teasing. It misses the chronology problem and the logic gaps. Response B flags the date contradiction as fatal but misjudges it. Several reviewers (A, B, E, F) treat the "22 Dec 2026" recording date against Aug/Sep/Nov 2026 events as an error, when those events are simply in the past. The real issue is that the Microsoft "Nov opening" and AWS "Dec 2026" region are correctly caveated, though not clearly.
 
 3. **Missed by all:**
-- Timeline impossibilities beyond the date clash. The script says "Nov 2026" for Syntys, "Sept 2026" for the AWS statement, and "Aug 2026" for the Microsoft opening, yet describes Microsoft's Nov opening as still pending on 1 Dec.
-- Sourcing and visual issues. Several "[Visual: source xxxx]" placeholders have no on-screen attribution, and the narration uses unglossed English names. The hook's "100,000 homes" claim is later presented as a 100 MW figure, while the conclusion attributes it to "a massive site" without matching the units.
-- Tone and safety. The strike section carries real geopolitical sensitivity with no attribution of who attacked.
-- Length. The script is likely over 20 minutes of dense numbers, which suits a primer poorly.
-- Arabic dialect consistency: Levantine mixed with Gulf references.
+   - Nobody checked the numerical and logical consistency of the claims themselves. For example, "100,000 homes ≈ 100 MW" versus "2 million homes" implies about 2 GW, yet Stargate is called 1 GW "largest". Also, the "Japan" comparison and the "half the world's population within 2,000 miles" claim need verifying.
+   - Nobody weighed the script's length and pacing for spoken delivery. At this length the many on-screen numbers make for heavy retention risk.
+   - Nobody assessed whether the Levantine-dialect register and the term glosses work for a Gulf audience.
+   - Nobody questioned the Rest of World claim that every UAE data center sits in a hot zone, or whether the strike claims are sourced neutrally.
 
 </details>
 
 <details><summary>Peer review 5</summary>
 
-1. **Strongest: Response B.** It is the most actionable and specific. It quotes exact lines, ranks fixes by impact and proposes concrete rewrites. It catches the date clash ("أول كانون الأول" vs. a 22 December recording date), the orphan facts (Bahrain 2019, the 544M Dubai figure) and the misplaced on-screen text. Its fix for the hook is a single closing line. F is a close second for its date and claim analysis.
+1. **Strongest: Response D.** It is concrete and actionable, and it quotes exact lines with specific move/cut/rewrite instructions. It also catches real structural problems others only half-notice. The Oman/Kuwait split across sections, the deferred "sovereign cloud" definition used undefined in the Qatar passage, and the redundant "100,000 homes" recap are all verifiable in the script. Response B is a close second, but its "fatal" date contradiction is overstated.
 
-**2. Biggest blind spot: Response C.** It treats the script as structurally sound and only suggests upside. It misses the date contradiction and the dangling lines ("الأهداف تحرّكت", "الدولار والميغاواط"). Its proposed tease of a follow-up also doesn't fix the internal inconsistencies. D is a runner-up: it fixes ordering but misses the date problem.
+2. **Biggest blind spot: Response C.** It treats the script as a marketing asset and only suggests repackaging the hook and closing. It ignores comprehension and logic problems such as the date handling, the list-like sections and the dangling terms. Response F is also weak. It says "the timeline breaks" but then concedes most items are fine, and some of its claims are muddled. A and F both overreach with "logic jumps". For example, the "serve far-away people" line does follow from inference being cheap to serve remotely.
 
-**3. What all responses missed:**
-- Most didn't check the script's claims against the sources. For example, the "100,000 homes" hook is attributed to the IEA, but the later line says a 100 MW site equals 100,000 homes. That is a different framing (a 100 MW site versus a "large" one) and may be inconsistent.
-- The AWS strike content is a major claim (attacks on AWS facilities, data unrecoverable). It needs very careful sourcing and legal/safety review.
-- Nobody flagged the mixed Arabic dialect and MSA in on-screen text.
-- Nobody flagged the "رأي وسام" section's speaker credibility, or the script's length and pacing for a spoken episode.
-- Nobody flagged that the future-dated claims (August to November 2026) conflict with a 22 December recording date. The script should say "as of" explicitly, since several "expected" events (Qatar's November 2026 build, Microsoft's November opening) would already have happened.
+3. **What all missed:**
+- The script's own fact-handling. Several dated claims (Aug/Sept/Nov 2026 events, Humain's March 2026 plan) sit after or near the recording date, but the script frames them as sourced, so the real issue is whether tense and "as of" framing are consistent. Nobody checked this carefully.
+- Spoken-delivery issues. Long numeric strings, dense on-screen text duplicating narration, and repeated "[Pause]" cadence matter for a video.
+- Whether the "Visual: source …" cues and the visual-to-narration sync support the claims.
+- The sheer length. Roughly 40 minutes of material may need a cut-down version, not only reordering.
+- The hypothetical bank example's claim about AWS data loss, which needs careful wording to avoid overstating what the statement actually said.
 
 </details>
