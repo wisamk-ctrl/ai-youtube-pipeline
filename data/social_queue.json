@@ -3968,5 +3968,49 @@
     "after": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1",
     "after_minutes": 0,
     "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1 went out Tue 07:33 UTC; one clip per 20 h"
+  },
+  {
+    "id": "2026-12-15-brk-ai-encryption-weaknesses-ar#1",
+    "week": "2026-12-15-brk-ai-encryption-weaknesses-ar",
+    "lang": "ar",
+    "file": "2026-12-15-brk-ai-encryption-weaknesses-ar-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-15-brk-ai-encryption-weaknesses-ar/2026-12-15-brk-ai-encryption-weaknesses-ar-short-01.mp4",
+    "title": "أنثروبيك تكتشف ثغرات بالتشفير",
+    "due": "2026-12-15T12:28:18Z",
+    "question": "هل ستنتقل مؤسستك مبكراً إلى التشفير ما بعد الكمّي أيضاً؟",
+    "answer": "اختيارنا: نعم، لأن أنثروبيك وأوبن إيه آي تنتقلان كلتاهما إليه أبكر من المخطط.",
+    "variant": "A",
+    "cover": "2026-12-15-brk-ai-encryption-weaknesses-ar-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-15-brk-ai-encryption-weaknesses-ar/2026-12-15-brk-ai-encryption-weaknesses-ar-short-01-cover.png",
+    "cover_jpg": "2026-12-15-brk-ai-encryption-weaknesses-ar-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-15-brk-ai-encryption-weaknesses-ar/2026-12-15-brk-ai-encryption-weaknesses-ar-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "هل ستنتقل مؤسستك مبكراً إلى التشفير ما بعد الكمّي أيضاً؟ شاركونا رأيكم في التعليقات.\n\nأنثروبيك تكتشف ثغرات بالتشفير\n\nآخر حلقة كاملة: https://youtu.be/D6PsiGxf1a4\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\n#Shorts #الذكاء_الاصطناعي #ذكاء_اصطناعي #تقنية",
+      "instagram": "هل ستنتقل مؤسستك مبكراً إلى التشفير ما بعد الكمّي أيضاً؟ شاركونا رأيكم في التعليقات.\n\nأنثروبيك تكتشف ثغرات بالتشفير\n\nالحلقة الكاملة على يوتيوب\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\n#الذكاء_الاصطناعي #ذكاء_اصطناعي #تقنية #الإمارات #السعودية",
+      "facebook": "هل ستنتقل مؤسستك مبكراً إلى التشفير ما بعد الكمّي أيضاً؟ شاركونا رأيكم في التعليقات.\n\nأنثروبيك تكتشف ثغرات بالتشفير\n\nآخر حلقة كاملة: https://youtu.be/D6PsiGxf1a4\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\n#الذكاء_الاصطناعي #ذكاء_اصطناعي #تقنية",
+      "tiktok": "هل ستنتقل مؤسستك مبكراً إلى التشفير ما بعد الكمّي أيضاً؟ شاركونا رأيكم في التعليقات.\n\nأنثروبيك تكتشف ثغرات بالتشفير\n\nتنويه: يقدّم هذه الحلقة توأم رقمي لوسام مولّد بالذكاء الاصطناعي، بموافقة وسام. المحتوى للمعلومات العامة فقط وليس نصيحة استثمارية أو قانونية.\n\n#الذكاء_الاصطناعي #الأمن_السيبراني #الإمارات #دبي",
+      "linkedin": "استخدمت أنثروبيك وأوبن إيه آي الذكاء الاصطناعي لاكتشاف نقاط ضعف في رياضيات التشفير. استخدم باحثون في الشركتين نماذج ذكاء اصطناعي لم تُطرح بعد لتحديد نقاط ضعف في بعض الرياضيات التي تحمي المعلومات على الإنترنت، مع التأكيد على أن التشفير المستخدم حالياً لم يُكسر. أبلغت أنثروبيك الحكومة الأمريكية بنتائجها وقيّدت الوصول إليها، وتنتقل الشركتان إلى التشفير ما بعد الكمّي أبكر مما كان مخططاً، بهدف إنجاز ذلك في النصف الأول من 2027. بالنسبة للمؤسسات الخليجية التي تحتفظ ببيانات حساسة، أصبح توقيت انتقالها هي إلى التشفير ما بعد الكمّي سؤالاً مطروحاً الآن.\n\nالمزيد عن هذا الخبر في حلقة الأحد من «أسبوع الذكاء الاصطناعي».\nآخر حلقة كاملة: https://youtu.be/D6PsiGxf1a4\nالقناة: https://www.youtube.com/@AIThisWeekME\nتابعونا: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nيقدّم هذا المقطع توأمي الرقمي المولَّد بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط.\n\n#الذكاء_الاصطناعي #التحول_الرقمي #الخليج"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "after": "2026-12-15-brk-ai-encryption-weaknesses-en#1",
+    "after_minutes": 0,
+    "held": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1 went out Tue 07:33 UTC; one clip per 20 h"
   }
 ]
