@@ -957,7 +957,7 @@ def build_scene(preview):
                            scale=1.5)
     M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 10.0, 0.016)
     M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 9.0, 0.016)
-    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (1.0, 0.80, 0.25), 0.2), 3.2, diffuse=(0.03, 0.02, 0.01))
+    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (1.0, 0.80, 0.25), 0.2), 1.7, diffuse=(0.03, 0.02, 0.01))
     M["beacon"] = mat_emit("beacon_amber", AMBER, 5.0, diffuse=(0.5, 0.35, 0.15))
     M["gold_emit"] = mat_emit("collar_gold", mixc(GOLD, (1, 0.9, 0.7), 0.2), 18.0, diffuse=(0.5, 0.42, 0.2))
     M["hb_lens"] = mat_emit("highbay_lens", COOL, 6.0, diffuse=(0.6, 0.6, 0.6))
@@ -1010,7 +1010,7 @@ def build_scene(preview):
 
     for f in range(0, PERIOD + 2):
         s = seal_level(f)
-        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.2 * s
+        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.7 * s
         seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert(
             "default_value", frame=f)
         seal_light.data.energy = 220.0 * s
