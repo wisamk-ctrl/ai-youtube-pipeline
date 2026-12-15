@@ -274,7 +274,7 @@ In Qatar, the national AI company Qai formed an AI infrastructure venture worth 
 That was in December 2025.
 [Visual: title Syntys breaks ground: 20 MW in Qatar, November 2026]
 Syntys is a data centre company carved out of the telecoms group Ooredoo. [Pause] In November 2026, it broke ground on a 20-megawatt site in Qatar.
-[Visual: stock small edge box, 2U server and big GPU chassis on bench]
+[Visual: title Denser GPU racks: more chips, more power]
 It is designed for higher-density GPU racks. Density here means more chips, and more power, packed into each cabinet. [Pause]
 [Visual: list Syntys in Qatar | Four campuses | Ooredoo's sovereign AI cloud]
 Syntys now owns four campuses in Qatar, and runs the facilities that host Ooredoo's sovereign AI cloud.
