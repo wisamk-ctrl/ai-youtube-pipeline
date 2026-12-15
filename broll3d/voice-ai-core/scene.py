@@ -197,15 +197,6 @@ M_GLASS = mat("glass", "#f2f7ff", 0.0)
 gb = M_GLASS.node_tree.nodes["Principled BSDF"]; gb.inputs["Transmission Weight"].default_value = 1.0; gb.inputs["IOR"].default_value = 1.52
 nbg = NB(M_GLASS.node_tree)
 nbg.L.new(nbg.rng(nbg.noise(nbg.coord("Object"), 60.0, 3.0, 0.6), 0.45, 0.8, 0.0, 0.035), gb.inputs["Roughness"])
-# inner light: a soft gold emission volume concentrated at the centre (the 'thinking' glow), strength animated
-_d = nbg.v('LENGTH', nbg.coord("Object"))
-_g = nbg.m('POWER', nbg.rng(_d, 0.0, 0.085, 1.0, 0.0), 3.0)
-_vs = nbg.N.new("ShaderNodeValue"); _vs.name = "vstr"; _vs.outputs[0].default_value = 6.0
-_ve = nbg.N.new("ShaderNodeEmission"); _ve.inputs["Color"].default_value = lin("#E8BE52")
-nbg.L.new(nbg.m('MULTIPLY', _g, _vs.outputs[0]), _ve.inputs["Strength"])
-nbg.L.new(_ve.outputs[0], nbg.N["Material Output"].inputs["Volume"])
-M_GLASS.cycles.volume_sampling = 'EQUIANGULAR'
-
 def heart_material():
     """gold heart: emission strongest facing the viewer (a glowing filament ball), strength animated"""
     m = bpy.data.materials.new("heart"); m.use_nodes = True; nt = m.node_tree; nb = NB(nt)
@@ -271,7 +262,7 @@ led = MB(); led.lathe([(0.151, TOP - 0.0012), (0.147, TOP - 0.0012)], 128, 0); l
 cr = MB()
 cr.lathe([(0.072, TOP), (0.072, TOP + 0.012), (0.069, TOP + 0.016), (0.060, TOP + 0.016), (0.052, TOP + 0.008), (0.040, TOP + 0.004),
           (0.0, TOP + 0.004)], 96, 0)
-cr.obj("cradle", [M_BRIGHT], smooth_=True)
+cr.obj("cradle", [M_COLUMN], smooth_=True)
 
 # ------------------------------------------------------------------ the core: faceted crystal + gold heart
 CORE_R = 0.092
@@ -286,10 +277,27 @@ core.modifiers.new("bv", 'BEVEL').width = 0.0012
 core.modifiers["bv"].segments = 2; core.modifiers["bv"].limit_method = 'ANGLE'
 core.location = (0, 0, CZ); core.visible_shadow = False
 hv, hf = icosphere(3); hm = MB()
-for f in hf: hm.poly([hv[i] * 0.012 for i in f], 0)
+for f in hf: hm.poly([hv[i] * 0.015 for i in f], 0)
 heart = hm.obj("heart", [M_HEART], smooth_=True); heart.location = (0, 0, CZ); heart.visible_shadow = False
 hl = bpy.data.lights.new("heartl", 'POINT'); hl.color = lin("#E8BE52")[:3]; hl.shadow_soft_size = 0.03; hl.energy = 4.0
 hlo = bpy.data.objects.new("heartl", hl); sc.collection.objects.link(hlo); hlo.location = (0, 0, CZ)
+for _v in ("visible_camera", "visible_transmission"): setattr(hlo, _v, False)   # never seen as a sphere through the glass
+# soft glow inside the crystal: camera/transmission-only shell, emission fading to its rim over transparency
+def halo_material():
+    m = bpy.data.materials.new("halo"); m.use_nodes = True; nt = m.node_tree; nb = NB(nt); nt.nodes.remove(nt.nodes["Principled BSDF"])
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+    k = nb.m('MULTIPLY', nb.m('POWER', nb.m('SUBTRACT', 1.0, lw.outputs["Facing"]), 4.0), 0.8)
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = lin("#E3B54A"); em.name = "em"
+    em.inputs["Strength"].default_value = 2.0
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
+    nb.L.new(k, mx.inputs[0]); nb.L.new(tr.outputs[0], mx.inputs[1]); nb.L.new(em.outputs[0], mx.inputs[2])
+    nb.L.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"]); m.cycles.emission_sampling = 'NONE'
+    return m
+M_HALO = halo_material()
+hv2, hf2 = icosphere(3); hh = MB()
+for f in hf2: hh.poly([hv2[i] * 0.036 for i in f], 0)
+halo = hh.obj("halo", [M_HALO], smooth_=True); halo.location = (0, 0, CZ)
+for _v in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_volume_scatter"): setattr(halo, _v, False)
 
 # ------------------------------------------------------------------ voice rings
 K, C = 5, 2                       # 5 rings alive at once, each one travels in twice per loop (5 s life)
@@ -297,6 +305,9 @@ RMAX, RMIN = 0.50, 0.112
 A0 = 0.019                        # waveform half-height at the outer radius
 TUBE = 0.0013
 NSEG, NTUBE = 900, 6
+
+def envelope(th):
+    return (0.5 + 0.5 * math.sin(3 * th + 0.7)) ** 2 * (0.55 + 0.45 * math.sin(5 * th + 2.1)) + 0.10 * (0.5 + 0.5 * math.sin(7 * th + 4.0))
 
 def wave(th):
     """speech-like waveform along the ring (periodic in theta): syllable envelope x mixed carriers"""
@@ -307,7 +318,7 @@ def wave(th):
 def ring_mesh(name):
     """tube along r=RMAX, z=A0*wave. Shape keys: 'shrink' (centre line at RMIN, same z) and 'flat' (z -> 0).
     The cross-section offsets are kept in every key, so the tube keeps its thickness while it shrinks."""
-    C0, C1, C2, OFF = [], [], [], []
+    C0, C1, C2, ENV = [], [], [], []
     pts = []
     for i in range(NSEG):
         th = TAU * i / NSEG; pts.append((th, Vector((math.cos(th), math.sin(th), 0.0)), A0 * wave(th)))
@@ -318,6 +329,7 @@ def ring_mesh(name):
         for j in range(NTUBE):
             a = TAU * j / NTUBE; o = (N1 * math.cos(a) + N2 * math.sin(a)) * TUBE
             C0.append(rad * RMAX + Vector((0, 0, z)) + o); C1.append(rad * RMIN + Vector((0, 0, z)) + o); C2.append(rad * RMAX + o)
+            ENV.append(min(envelope(th) / 1.0, 1.0))
     fcs = []
     for i in range(NSEG):
         for j in range(NTUBE):
@@ -325,6 +337,7 @@ def ring_mesh(name):
             fcs.append((a, b, i2 + (j + 1) % NTUBE, i2 + j))
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in C0], [], fcs); me.update()
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    at = me.attributes.new("env", 'FLOAT', 'POINT'); at.data.foreach_set("value", ENV)   # loudness along the ring
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
     o.shape_key_add(name="Basis", from_mix=False)
     for nm, P in (("shrink", C1), ("flat", C2)):
@@ -335,7 +348,10 @@ def ring_mesh(name):
 def ring_material(name):
     """additive glow: transparent + emission (a ring at zero strength is invisible, never a dark tube)"""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
-    em = nt.nodes.new("ShaderNodeEmission"); em.name = "em"
+    em = nt.nodes.new("ShaderNodeEmission"); em.name = "em"; nb = NB(nt)
+    st = nt.nodes.new("ShaderNodeValue"); st.name = "str"
+    ea = nt.nodes.new("ShaderNodeAttribute"); ea.attribute_type = 'GEOMETRY'; ea.attribute_name = "env"
+    nb.L.new(nb.m('MULTIPLY', st.outputs[0], nb.rng(ea.outputs["Fac"], 0.0, 1.0, 0.35, 1.25)), em.inputs["Strength"])   # loud parts brighter
     tr = nt.nodes.new("ShaderNodeBsdfTransparent"); ad = nt.nodes.new("ShaderNodeAddShader")
     nt.links.new(tr.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
     nt.links.new(ad.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
@@ -475,9 +491,9 @@ for f in range(-2, NF + 4):
     co.keyframe_insert("location", frame=f); co.keyframe_insert("rotation_euler", frame=f); cam.keyframe_insert("dof.focus_distance", frame=f)
     core.rotation_euler = (0.0, 0.0, math.radians(14.0) * math.sin(TAU * t)); core.keyframe_insert("rotation_euler", frame=f)
     pu = pulse(t)
-    hs.default_value = 1.1 * (0.6 + 0.55 * pu); hs.keyframe_insert("default_value", frame=f)
-    hl.energy = 2.5 * (0.55 + 0.6 * pu); hl.keyframe_insert("energy", frame=f)
-    vs = M_GLASS.node_tree.nodes["vstr"].outputs[0]; vs.default_value = 2.2 * (0.5 + 0.65 * pu); vs.keyframe_insert("default_value", frame=f)
+    hs.default_value = 3.0 * (0.55 + 0.6 * pu); hs.keyframe_insert("default_value", frame=f)
+    hl.energy = 1.2 * (0.5 + 0.65 * pu); hl.keyframe_insert("energy", frame=f)
+    hs2 = M_HALO.node_tree.nodes["em"].inputs["Strength"]; hs2.default_value = 1.0 * (0.5 + 0.65 * pu); hs2.keyframe_insert("default_value", frame=f)
     for k, (o, m) in enumerate(RINGS):
         p = (C * t + k / K) % 1.0
         shrink, flat, a, rot_, col = ring_state(p)
@@ -486,9 +502,9 @@ for f in range(-2, NF + 4):
         kbs["shrink"].keyframe_insert("value", frame=f); kbs["flat"].keyframe_insert("value", frame=f)
         o.rotation_euler = (0, 0, rot_); o.keyframe_insert("rotation_euler", frame=f)
         em = m.node_tree.nodes["em"]
-        em.inputs["Strength"].default_value = 3.2 * a; em.inputs["Strength"].keyframe_insert("default_value", frame=f)
+        sv = m.node_tree.nodes["str"].outputs[0]; sv.default_value = 3.2 * a; sv.keyframe_insert("default_value", frame=f)
         em.inputs["Color"].default_value = col; em.inputs["Color"].keyframe_insert("default_value", frame=f)
-for owner in [co, cam, core, M_HEART.node_tree, M_GLASS.node_tree, hl] + [o.data.shape_keys for o, _ in RINGS] + [o for o, _ in RINGS] + [m.node_tree for _, m in RINGS]:
+for owner in [co, cam, core, M_HEART.node_tree, M_HALO.node_tree, hl] + [o.data.shape_keys for o, _ in RINGS] + [o for o, _ in RINGS] + [m.node_tree for _, m in RINGS]:
     linearise(owner)
 # rings: no deformation blur across the wrap (p 1 -> 0 jumps radius); they are invisible there anyway, and the
 # per-frame keys make the blur between neighbouring frames correct everywhere else.
