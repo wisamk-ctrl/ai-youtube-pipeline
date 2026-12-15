@@ -10,7 +10,7 @@
     },
     {
       "title": "Three Gulf playbooks",
-      "start": 354.82
+      "start": 354.8
     },
     {
       "title": "How US export rules work",
@@ -18,11 +18,11 @@
     },
     {
       "title": "Owned and rented layers",
-      "start": 895.0
+      "start": 898.2
     },
     {
       "title": "The bottom line",
-      "start": 1224.38
+      "start": 1228.86
     }
   ],
   "sting": {
@@ -30,8 +30,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 1271.5,
+    "start": 1296.2,
     "seconds": 15.0
   },
-  "duration": 1286.5
+  "duration": 1311.2
 }

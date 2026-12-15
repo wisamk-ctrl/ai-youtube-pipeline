@@ -2,20 +2,22 @@
   {
     "title": "Why every country wants it",
     "start": 236.37,
-    "end": 265.61,
+    "end": 265.91,
     "file": "short_01.mp4",
     "episode_start": 241.37,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_01_cover.png",
     "cover_style": "scene"
   },
   {
     "title": "Three Gulf playbooks",
     "start": 349.41,
-    "end": 379.35,
+    "end": 379.31,
     "file": "short_02.mp4",
     "episode_start": 354.41,
     "hook": "",
+    "hook_variant": "A",
     "cover": "short_02_cover.png",
     "cover_style": "scene"
   }

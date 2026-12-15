@@ -15,58 +15,65 @@
   },
   {
     "kind": "onscreen",
+    "text": "Recorded 15 December 2026",
+    "at": 17.12,
+    "seconds": 6.0,
+    "png": "card_02_onscreen.png"
+  },
+  {
+    "kind": "onscreen",
     "text": "Tony Blair Institute: sovereignty \"is about strategic agency, not self-sufficiency\"",
     "at": 180.84,
     "seconds": 6.0,
-    "png": "card_05_onscreen.png"
+    "png": "card_06_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "Why every country wants it",
     "at": 237.0,
-    "seconds": 112.42,
+    "seconds": 112.40000000000002,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Three Gulf playbooks",
-    "at": 350.22,
-    "seconds": 304.49714285714276,
+    "at": 350.2,
+    "seconds": 304.51714285714274,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "How US export rules work",
     "at": 655.52,
-    "seconds": 306.5361904761906,
+    "seconds": 311.00952380952384,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Owned and rented layers",
-    "at": 962.85,
-    "seconds": 256.1266666666667,
+    "at": 967.33,
+    "seconds": 256.13333333333327,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Muhanad Seloom: \"who holds the off-switch\"",
-    "at": 1013.98,
+    "at": 1018.55,
     "seconds": 6.0,
-    "png": "card_14_onscreen.png"
+    "png": "card_15_onscreen.png"
   },
   {
     "kind": "question",
     "text": "But every good CIO asks a vendor one question: what happens if this relationship changes?",
-    "at": 1185.24,
+    "at": 1189.82,
     "seconds": 7.0,
     "png": "question_01.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 1219.78,
-    "seconds": 46.31933299999987,
+    "at": 1224.26,
+    "seconds": 66.53933300000013,
     "png": "topic_05.png"
   }
 ]
