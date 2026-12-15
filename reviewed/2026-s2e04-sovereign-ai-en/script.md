@@ -383,6 +383,7 @@ After that, they must "become US companies" or apply for an advisory opinion.
 
 [Visual: title "Become US companies": not defined]
 The law firm Morgan Lewis notes that the rule does not define what "become US companies" means.
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
 It adds that the rule "does not generally ease exports" to anyone outside the approved list.
 [Visual: title Other UAE firms can apply: 30-day review]
 Other UAE firms can apply to be added. The law firm Akin Gump says Commerce reviews those requests within 30 days. [Pause]
