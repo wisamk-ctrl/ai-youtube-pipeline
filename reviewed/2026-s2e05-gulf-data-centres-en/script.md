@@ -243,7 +243,7 @@ In August 2026, AWS said it would make up to 50 megawatts available in the zone 
 That is a useful reminder. A dollar figure and a megawatt figure measure different things.
 
 [Visual: stock telecommunications tower with antennas]
-It has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and another with the chipmaker AMD and Cisco. [Pause]
+HUMAIN has a 1-gigawatt joint venture with stc, the Saudi telecoms group, and another with the chipmaker AMD and Cisco. [Pause]
 
 [Visual: title Joint venture: one company, two owners]
 A joint venture is a company that two partners set up and own together.
