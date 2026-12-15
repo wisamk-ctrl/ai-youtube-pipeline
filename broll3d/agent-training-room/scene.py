@@ -1067,19 +1067,35 @@ def build_materials():
     M['ghutra'] = fabric_mat('ghutra', hexl('#EFEDE8'), 0.8, 18, sheen=0.5, wrinkle=0.35)
     M['abaya'] = fabric_mat('abaya', hexl('#0F0F13'), 0.55, 14, sheen=0.8, wrinkle=0.3)
     M['agal'] = simple_mat('agal', hexl('#0A0A0A'), 0.6)
-    M['hair'] = simple_mat('hair', hexl('#140F0B'), 0.42, **{'Anisotropic': 0.5})
-    M['hair2'] = simple_mat('hair2', hexl('#2C1E15'), 0.45, **{'Anisotropic': 0.5})
+    M['hair'] = hair_mat('hair', '#120D0A')
+    M['hair2'] = hair_mat('hair2', '#24180F')
     M['skin'] = simple_mat('skin', hexl('#8C5E44'), 0.45, **{'Subsurface Weight': 0.25,
                                                              'Subsurface Radius': (0.8, 0.35, 0.2)})
     M['skin2'] = simple_mat('skin2', hexl('#B07E5F'), 0.45, **{'Subsurface Weight': 0.25,
                                                                'Subsurface Radius': (0.8, 0.35, 0.2)})
-    for k, c in (('shirt_blue', '#93A9C4'), ('shirt_navy', '#2F3A50'), ('shirt_taupe', '#8A7A6A'),
-                 ('shirt_char', '#4A4E58'), ('shirt_beige', '#C8C0B0'), ('knit_rose', '#8E6E74'),
-                 ('knit_sand', '#A8927C')):
-        M[k] = fabric_mat(k, hexl(c), 0.8, 16, sheen=0.35, wrinkle=0.3)
-    for k, c in (('scarf_mauve', '#6E5A72'), ('scarf_navy', '#26304A'), ('scarf_sand', '#B39C88')):
+    for k, c in (('shirt_blue', '#5E7491'), ('shirt_navy', '#1F2638'), ('shirt_taupe', '#4E4238'),
+                 ('shirt_char', '#2E3138'), ('shirt_beige', '#8C8374'), ('knit_rose', '#4A3438'),
+                 ('knit_sand', '#6B5B4B')):
+        M[k] = fabric_mat(k, hexl(c), 0.85, 16, sheen=0.6, wrinkle=0.45)
+    for k, c in (('scarf_mauve', '#4A3C50'), ('scarf_navy', '#1C2336'), ('scarf_sand', '#7A6656')):
         M[k] = fabric_mat(k, hexl(c), 0.75, 18, sheen=0.6, wrinkle=0.3)
     return M
+
+
+def hair_mat(name, colr):
+    m, nt, out = new_mat(name)
+    oc = obj_coords(nt)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.bands_direction = 'Z'
+    w.inputs['Scale'].default_value = 60.0
+    w.inputs['Distortion'].default_value = 8.0
+    w.inputs['Detail'].default_value = 3.0
+    link(nt, oc, w.inputs['Vector'])
+    b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.5), hexl(colr), hexl('#3A2A1E')),
+                          'Roughness': 0.38, 'Anisotropic': 0.7, 'Sheen Weight': 0.3,
+                          'Normal': BUMP(nt, w.outputs['Fac'], 0.6, 0.004)})
+    link(nt, b.outputs[0], out.inputs[0])
+    return m
 
 
 def emit_strip(name, colour, strength):
@@ -1186,15 +1202,15 @@ def build_room(M, rng, backdrop):
 
 
 def build_display(M, img_mat):
-    w, h = 3.3, 3.3 * 9 / 16
-    zc = 1.62
+    w, h = 2.9, 2.9 * 9 / 16
+    zc = 1.45
     box('display_body', (w + 0.05, 0.06, h + 0.05), (0, YF - 0.03, zc), M['bezel'], None, 0.008)
     scr = plane('display_screen', w, h, img_mat, None, loc=(0, YF - 0.0605, zc), rot=(math.radians(90), 0, math.radians(180)))
     # low walnut credenza below it
-    box('credenza', (2.6, 0.45, 0.62), (0, YF - 0.25, 0.33), M['walnut'], None, 0.01)
+    box('credenza', (2.6, 0.45, 0.5), (0, YF - 0.25, 0.27), M['walnut'], None, 0.01)
     box('credenza_base', (2.5, 0.40, 0.04), (0, YF - 0.25, 0.02), M['fixture'], None, 0.003)
     for k in range(-1, 2):
-        box('credenza_gap', (0.004, 0.452, 0.5), (k * 0.65 + 0.325, YF - 0.25, 0.35), M['fixture'], None, 0.0)
+        box('credenza_gap', (0.004, 0.452, 0.4), (k * 0.65 + 0.325, YF - 0.25, 0.28), M['fixture'], None, 0.0)
     # soft light from the display onto the front of the room
     L = bpy.data.lights.new('display_spill', 'AREA')
     L.shape = 'RECTANGLE'
@@ -1304,11 +1320,12 @@ def build_person(M, name, loc, rot_deg, style, voxel):
         hair = bmesh.new()
         skin = bmesh.new()
         if kind == 'bun':
-            bm_ellip(hair, P(0, 0.07, 1.35), (0.09, 0.104, 0.108))
-            bm_ellip(hair, P(0, -0.025, 1.39), (0.048, 0.042, 0.042))
-            bm_capsule(hair, P(0, 0.01, 1.30), P(0, 0.03, 1.20), 0.06, 0.05)
+            bm_ellip(hair, P(0, 0.075, 1.345), (0.092, 0.106, 0.112))
+            bm_ellip(hair, P(0, -0.03, 1.40), (0.05, 0.045, 0.045))
+            bm_capsule(hair, P(0, 0.025, 1.31), P(0, 0.04, 1.21), 0.068, 0.055)
         else:
-            bm_ellip(hair, P(0, 0.07, 1.352), (0.084, 0.098, 0.1))
+            bm_ellip(hair, P(0, 0.078, 1.348), (0.088, 0.103, 0.108))
+            bm_ellip(hair, P(0, 0.035, 1.285), (0.075, 0.06, 0.06))
         bm_ellip(skin, P(0, 0.085, 1.325), (0.077, 0.092, 0.103))
         bm_capsule(skin, P(0, 0.06, 1.12), P(0, 0.075, 1.26), 0.052, 0.05)
         for sx in (-1, 1):
@@ -1324,8 +1341,8 @@ def build_person(M, name, loc, rot_deg, style, voxel):
 # ----------------------------------------------------------------------------------------------
 # the hologram: agent node graph (3-fold symmetric so a 120-degree turn per loop is seamless)
 # ----------------------------------------------------------------------------------------------
-G_CENTRE = Vector((0.05, 5.55, 2.42))
-G_SCALE = 0.82
+G_CENTRE = Vector((0.1, 5.5, 2.30))
+G_SCALE = 1.0
 K_PULSE = 3                 # pulse cycles per loop (3.33 s each)
 LEAF_PH = (0.0, 0.05, 0.10)
 HUB_PH = (0.22,)            # hub->core pulse leaves the hub as the leaf pulses arrive
@@ -1405,16 +1422,16 @@ def build_graph(M):
     mats['core'], core_s = holo_mat('holo_core', HC['gold'], 14.0, 0.7)
     mats['core_glow'], core_g = holo_mat('holo_core_glow', HC['gold'], 2.2, 3.2, 0.7)
     mats['ring'], _ = holo_mat('holo_ring', HC['gold'], 7.0, 1.2)
-    mats['base'], _ = holo_mat('holo_base', HC['cyan'], 1.6, 1.4, 0.8)
+    mats['base'], _ = holo_mat('holo_base', HC['cyan'], 0.7, 1.4, 0.7)
     mats['pulse'], _ = holo_mat('holo_pulse', HC['white'], 22.0, 1.0)
     mats['pulse_glow'], _ = holo_mat('holo_pulse_glow', HC['cyan'], 3.0, 2.6, 0.8)
 
     root = empty('graph_root', loc=G_CENTRE)
     spin = empty('graph_spin', parent=root)
     nodes, kinds, edges = graph_layout()
-    R_NODE = {'hub': 0.034, 'leaf': 0.026, 'leaf_m': 0.028, 'sat': 0.020, 'top': 0.020}
+    R_NODE = {'hub': 0.040, 'leaf': 0.031, 'leaf_m': 0.033, 'sat': 0.024, 'top': 0.024}
     # edges, grouped by look; each edge stops at the node surfaces
-    for kind_e, r in (('main', 0.0042), ('branch', 0.0036), ('cross', 0.0026)):
+    for kind_e, r in (('main', 0.0055), ('branch', 0.0048), ('cross', 0.0032)):
         bm = bmesh.new()
         bmg = bmesh.new()
         for a, b, k in edges:
@@ -1463,7 +1480,7 @@ def build_graph(M):
     # projection base: faint concentric rings with tick marks, static (not spinning) for a sense of the turn
     bm = bmesh.new()
     zb = -0.40 * G_SCALE
-    for R_ in (0.42, 0.78, 1.02):
+    for R_ in (0.62, 1.02):
         bm_torus(bm, (0, 0, zb), R_ * G_SCALE, 0.0022, n1=128, n2=6)
     for i in range(36):
         a = 2 * math.pi * i / 36
@@ -1480,14 +1497,14 @@ def build_graph(M):
     # pulses: identical model and colour; travel leaf->hub and hub->core
     pulses = []
     bm_p = bmesh.new()
-    bm_ball(bm_p, (0, 0, 0), 0.011, 16)
+    bm_ball(bm_p, (0, 0, 0), 0.015, 16)
     me_p = bpy.data.meshes.new('pulse')
     bm_p.to_mesh(me_p)
     bm_p.free()
     me_p.shade_smooth()
     me_p.materials.append(mats['pulse'])
     bm_g = bmesh.new()
-    bm_ball(bm_g, (0, 0, 0), 0.03, 16)
+    bm_ball(bm_g, (0, 0, 0), 0.04, 16)
     me_g = bpy.data.meshes.new('pulse_glow')
     bm_g.to_mesh(me_g)
     bm_g.free()
@@ -1544,22 +1561,19 @@ def core_flash(t):
 # lights
 # ----------------------------------------------------------------------------------------------
 def build_lights(M):
-    # two suspended linear LED fixtures running front-to-back above the table blocks
-    for x in (-2.2, 2.25):
-        y0, y1 = 0.2, 9.0
-        L = y1 - y0
-        zc = CEIL - 0.42
-        box('linear_body', (0.07, L, 0.05), (x, (y0 + y1) / 2, zc), M['fixture'], None, 0.006)
-        box('linear_diff', (0.05, L - 0.02, 0.004), (x, (y0 + y1) / 2, zc - 0.026), M['led'], None, 0.0)
-        for yy in (y0 + 0.3, (y0 + y1) / 2, y1 - 0.3):
-            cyl('wire', 0.0012, 0.40, (x, yy, CEIL - 0.2), M['fixture'], None, seg=6)
-        a = bpy.data.lights.new('linear', 'AREA')
-        a.shape = 'RECTANGLE'
-        a.size, a.size_y = 0.05, L
-        a.energy = 260.0
-        a.color = kelvin(3500)
-        ob = link_obj(bpy.data.objects.new('linear', a))
-        ob.location = (x, (y0 + y1) / 2, zc - 0.03)
+    # recessed downlights over the table blocks (evening presentation mode: pools on the tables, dark ceiling)
+    for x in (-2.35, 2.35):
+        for i, y in enumerate(ROWS):
+            s = bpy.data.lights.new('down', 'SPOT')
+            s.energy = 38.0 + 6.0 * i
+            s.color = kelvin(3100)
+            s.spot_size = math.radians(80)
+            s.spot_blend = 0.75
+            s.shadow_soft_size = 0.05
+            ob = link_obj(bpy.data.objects.new('down', s))
+            ob.location = (x, y - 0.15, CEIL - 0.02)
+            cyl('down_trim', 0.07, 0.006, (x, y - 0.15, CEIL - 0.003), M['fixture'], None, seg=32)
+            cyl('down_disc', 0.05, 0.004, (x, y - 0.15, CEIL - 0.007), M['led'], None, seg=24)
     # warm wall washers on the front feature wall either side of the display
     for x in (-1.95, 1.95):
         s = bpy.data.lights.new('wash', 'SPOT')
@@ -1577,8 +1591,8 @@ def build_lights(M):
 # ----------------------------------------------------------------------------------------------
 # camera & animation
 # ----------------------------------------------------------------------------------------------
-CAM_BASE = Vector((-0.38, -0.35, 1.48))
-CAM_TGT = Vector((0.05, 8.0, 1.98))
+CAM_BASE = Vector((-0.32, -0.95, 1.45))
+CAM_TGT = Vector((0.05, 8.0, 1.92))
 
 
 def cam_state(f):
@@ -1671,7 +1685,7 @@ def build_scene(preview, ui_dir):
     lap_mats = [no_light(screen_mat('lapscr%d' % i, lap_imgs[i], 2.2)) for i in range(5)]
     front_img = np_to_image('front', front_ui(), path=os.path.join(ui_dir, '.front.png'))
     imgs.append(front_img)
-    build_display(M, no_light(screen_mat('front_screen', front_img, 1.5)))
+    build_display(M, no_light(screen_mat('front_screen', front_img, 1.05)))
     for im in imgs:
         im.pack()
 
@@ -1712,11 +1726,11 @@ def build_scene(preview, ui_dir):
     graph = build_graph(M)
 
     camd = bpy.data.cameras.new('cam')
-    camd.lens = 35.0
+    camd.lens = 50.0
     camd.sensor_width = 36.0
     camd.dof.use_dof = True
     camd.dof.focus_object = graph[0]
-    camd.dof.aperture_fstop = 2.2
+    camd.dof.aperture_fstop = 1.6
     camd.dof.aperture_blades = 7
     camd.dof.aperture_rotation = math.radians(10)
     camd.clip_start = 0.05
