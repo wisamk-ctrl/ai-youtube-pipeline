@@ -1,6 +1,6 @@
 ## Shot list
 
-Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 stock · 5 photo · 1 generated · 2 motion · 0 timeline · 0 map · 0 corner
+Face on screen **4%** · 193 shots · 12 source · 17 number · 66 title · 78 stock · 5 photo · 1 generated · 0 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 13s source card at 35s (max 11s still)
@@ -12,7 +12,7 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 - 12s photo shot at 649s (max 9s; the clip will loop or hold)
 - 13s title card at 985s (max 11s still)
 - 13s title card at 1127s (max 11s still)
-- 15s motion shot at 1261s (max 9s; the clip will loop or hold)
+- 26s face stretch at 1250s (max 12s)
 - 17 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
@@ -37,8 +37,8 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 1:53–2:03 | title | من يصنع كل شيء وحده؟ |
 | 2:03–2:10 | list | ست طبقات للذكاء الاصطناعي / الشرايح / مراكز البيانات / الكلاود / الموديلات / البيانات / الناس |
 | 2:10–2:17 | stock | GPU chip close-up on a motherboard |
-| 2:17–2:21 | stock | data center building exterior at night |
-| 2:21–2:25 | stock | cloud computing network animation |
+| 2:17–2:21 | stock | data center server racks, blue light, animation |
+| 2:21–2:25 | stock | chips linked by beams of gold light |
 | 2:25–2:29 | stock | neural network animation, glowing nodes |
 | 2:29–2:32 | stock | binary data flowing animation |
 | 2:32–2:36 | stock | software engineers working together in an office |
@@ -58,7 +58,7 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 4:11–4:17 | stock | digital globe with network connections |
 | 4:17–4:28 | list | أربعة دوافع / الأمن الوطني / المنافسة بالاقتصاد / اللغة والثقافة / كلمة بالقوانين العالمية |
 | 4:28–4:32 | stock | network traffic jamming at a gateway ring |
-| 4:32–4:40 | stock | government data centre with secure access control |
+| 4:32–4:40 | stock | bead lattice in glass vault beside open lattice sharing gold beads |
 | 4:40–4:46 | title | نمو أبعد من النفط والغاز |
 | 4:46–4:54 | number | 335 مليار درهم / نمو إضافي مستهدف في استراتيجية الإمارات للذكاء الاصطناعي 2031 |
 | 4:54–5:00 | stock | Arabic keyboard on a laptop close-up |
@@ -69,14 +69,14 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 5:36–5:47 | number | 52% / من مشاريع الذكاء الاصطناعي المرصودة استخدمت شرائح NVIDIA |
 | 5:47–5:56 | source | NVIDIA Blog: How Nations Are Deploying AI for Strategic Priorities |
 | 5:56–6:01 | stock | gold Arabic letters dissolving into a point-cloud embedding space |
-| 6:01–6:09 | stock | power plant transmission towers in the desert |
+| 6:01–6:09 | stock | low drone pass over desert solar trackers, power line, data-centre horizon |
 | 6:09–6:14 | stock | high voltage power lines at dusk |
 | 6:14–6:20 | title | ثلاث طرق خليجية |
 | 6:20–6:34 | photo | Omar Sultan Al Olama / عمر سلطان العلماء، وزير دولة للذكاء الاصطناعي في الإمارات |
 | 6:34–6:37 | stock | university campus with students walking |
 | 6:37–6:45 | number | 2031 / هدف الإمارات: من الدول الرائدة في الذكاء الاصطناعي |
 | 6:45–6:51 | title | ثمانية أهداف، استراتيجية الإمارات للذكاء الاصطناعي 2031 |
-| 6:51–6:59 | stock | international business people arriving at a modern office lobby |
+| 6:51–6:59 | stock | mobile network towers over a city at night, gold signal waves |
 | 6:59–7:05 | number | 1.5 مليار دولار / استثمار Microsoft في G42، نيسان 2024 |
 | 7:05–7:13 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 |
 | 7:13–7:17 | title | اتفاقية ضمانات بين الحكومتين |
@@ -94,8 +94,8 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 8:41–8:48 | number | حوالي 40% / من القوى العاملة، مدرّبون على أساسيات البيانات والذكاء الاصطناعي، هدف 2030 |
 | 8:48–8:57 | number | حوالي 15,000 + 5,000 / متخصّص وخبير في البيانات والذكاء الاصطناعي، هدف 2030 |
 | 8:57–9:03 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
-| 9:03–9:14 | title | PIF: الأولى في استراتيجية الحكومة للذكاء الاصطناعي، مؤشر 2024 |
-| 9:14–9:20 | motion | house animation |
+| 9:03–9:13 | title | PIF: الأولى في استراتيجية الحكومة للذكاء الاصطناعي، مؤشر 2024 |
+| 9:13–9:20 | stock | glowing sphere of connections, AI model |
 | 9:20–9:27 | title | هيوماين، تحت صندوق الاستثمارات العامة |
 | 9:27–9:35 | stock | low drone pass over data-hall steel frame rising in Saudi desert |
 | 9:35–9:42 | title | البناء في السعودية |
@@ -112,7 +112,7 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 10:48–11:01 | photo | Mohammed bin Ali Al Mannai / محمد بن علي المناعي، وزير الاتصالات وتكنولوجيا المعلومات القطري |
 | 11:01–11:07 | list | مقارنة الطرق الثلاث / الإمارات: شركاء أمريكان بكّير / السعودية: شركة وطنية وحدة / قطر: بداية متأخرة واستثمار |
 | 11:07–11:10 | stock | Drone over a Gulf corniche at blue hour |
-| 11:10–11:13 | stock | low drone pass over desert solar trackers, power line, data-centre horizon |
+| 11:10–11:13 | stock | exploded isometric tower of four slabs, gold cables |
 | 11:13–11:20 | stock | Middle East at night seen from orbit, dawn limb |
 | 11:20–11:27 | title | القرب من الصدارة، بمال الدولة وبسرعة |
 | 11:27–11:35 | stock | machined model core, request capsules, gold coins stacking on conveyor |
@@ -168,7 +168,8 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 17:26–17:37 | list | بروكينغز تحذّر من / حماية السوق / معايير مشتّتة / استثمار حكومي بيعلق |
 | 17:37–17:42 | stock | macro patch cords, one pulse stopped at an inline filter |
 | 17:42–17:46 | stock | macro patch cords, one pulse stopped at an inline filter |
-| 17:46–17:56 | title | كارنيغي: اعتماد على واشنطن "بدل بكين" |
+| 17:46–17:53 | title | كارنيغي: اعتماد على واشنطن "بدل بكين" |
+| 17:53–17:56 | stock | bridge laid plank by plank past its gold pillars |
 | 17:56–18:02 | title | IISS: اعتماد على قوانين وقضاء أمريكا |
 | 18:02–18:08 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
 | 18:08–18:14 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
@@ -195,8 +196,7 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 20:28–20:32 | stock | imported computer hardware boxes in a warehouse |
 | 20:32–20:37 | title | علّام، أو نموذج مفتوح |
 | 20:37–20:49 | title | الطبقات نفسها، خيارات مختلفة |
-| 20:49–21:00 | face |  |
-| 21:00–21:15 | motion | house animation |
+| 20:49–21:15 | face |  |
 | 21:15–21:21 | stock | semiconductor wafer production line |
 | 21:21–21:32 | list | طبقات ممكن امتلاكها / البيانات / الموديلات العربية المفتوحة / الناس |
 | 21:32–21:37 | title | نماذج عربية، بفرق من المنطقة |
@@ -210,7 +210,7 @@ Face on screen **3%** · 193 shots · 12 source · 17 number · 66 title · 76 s
 | 22:15–22:21 | title | 2. ثلاث طرق |
 | 22:21–22:29 | stock | museum relief model of Arabian Peninsula, Gulf capitals linked by light |
 | 22:29–22:41 | title | 3. شرائح بشروط |
-| 22:41–22:46 | stock | rows of AI servers in a data center aisle |
+| 22:41–22:46 | stock | server hall with one dark row of racks |
 | 22:46–22:56 | face |  |
 
 </details>
