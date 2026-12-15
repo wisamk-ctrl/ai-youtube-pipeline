@@ -426,7 +426,7 @@ M_CEIL = simple("ceiling_black", "#0a0a0c", 0.8)
 M_GLASS = clear_glass()
 M_WALLGLASS = clear_glass("wall_glass", 0.05)
 M_CITY = city_mat()
-M_DL_LENS = emissive("downlight_lens", (1.0, 0.80, 0.58, 1), 30.0)
+M_DL_LENS = emissive("downlight_lens", (1.0, 0.80, 0.58, 1), 12.0)
 M_LED_C = emissive("led_cyan", "#22d3ee", 5.0)
 M_LED_A = emissive("led_amber", "#f59e0b", 4.0)
 
@@ -561,7 +561,7 @@ mb = MB(); mb.box((0, Y0 - 0.15, RZ / 2), (X1 - X0, 0.3, RZ + 0.5), M_CEIL); mb.
 mb = MB()
 mb.box((0, 0, RZ / 2), (0.8, 0.8, RZ), M_DARKSTONE); mb.box((0, 0, 0.06), (0.84, 0.84, 0.12), M_BLACKSTEEL)
 COL = proto(mb.obj("column_proto", bevel=0.01))
-for i, (cx, cy) in enumerate(((-9.0, 6.0), (9.0, 6.0), (-9.0, 13.5), (9.0, 13.5))):
+for i, (cx, cy) in enumerate(((9.6, 6.0), (9.6, 13.5))):
     inst(COL, "column_%d" % i, (cx, cy, 0))
 
 # ================================================================== trading desks (traders face the wall)
@@ -618,6 +618,7 @@ CH = chair_proto()
 si = 0
 for ri_, dy in enumerate(DESK_ROWS):
     for bi_, (bx0, bx1) in enumerate(BANK_X):
+        if bi_ == 0 and ri_ > 0: continue          # left of the aisle only the near row: keeps the floor open to the wall
         mb = MB()
         L_ = bx1 - bx0; cx = (bx0 + bx1) / 2
         mb.box((cx, dy + 0.4, DZ - 0.015), (L_, 0.8, 0.03), M_OAK_TOP)                          # top
@@ -653,7 +654,7 @@ for i, (sx, sy) in enumerate(SPOTS):
     o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 2600.0 + 400 * hash01(i, 9), WARM)
     ld.spot_size = math.radians(38); ld.spot_blend = 0.55; ld.shadow_soft_size = 0.04
 # the wall's own glow on the room (the wall emission itself is not light-sampled): gold + a little azure
-WL_GOLD = light("wall_glow_gold", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 2200.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_GOLD = light("wall_glow_gold", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 3200.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
 WL_AZ = light("wall_glow_azure", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 450.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
 # wall-washers grazing the fluted walnut on the left
 for i, wy in enumerate((0.5, 5.0, 9.5, 14.0)):
@@ -670,7 +671,7 @@ except Exception: pass
 WN, WLk = w.node_tree.nodes, w.node_tree.links; WN.clear()
 bg = WN.new("ShaderNodeBackground"); bg.inputs[0].default_value = lin("#0b0b1c"); bg.inputs[1].default_value = 1.0
 out = WN.new("ShaderNodeOutputWorld"); WLk.new(bg.outputs[0], out.inputs[0])
-w.mist_settings.start = 3.0; w.mist_settings.depth = 26.0; w.mist_settings.falloff = 'QUADRATIC'
+w.mist_settings.start = 4.0; w.mist_settings.depth = 26.0; w.mist_settings.falloff = 'QUADRATIC'
 
 # ================================================================== camera: a small closed drift down the centre aisle
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
@@ -720,7 +721,7 @@ for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
 sc.view_settings.exposure = 0.7
 
 # cheap haze: mist pass in the compositor, an indigo veil that thickens with distance (no volumes)
-HAZE = (0.016, 0.015, 0.044)
+HAZE = (0.008, 0.0075, 0.024)
 try:
     sc.view_layers[0].use_pass_mist = True
     ng = bpy.data.node_groups.new("haze_comp", "CompositorNodeTree")
