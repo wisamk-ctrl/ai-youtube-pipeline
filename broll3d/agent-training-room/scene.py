@@ -1201,16 +1201,19 @@ def build_room(M, rng, backdrop):
     box('slab_out', (W, 0.6, 0.5), (0, YF + 0.45, -0.25), M['mullion'], None, 0.01)
 
 
+DX = -0.72
+
+
 def build_display(M, img_mat):
     w, h = 2.9, 2.9 * 9 / 16
     zc = 1.45
-    box('display_body', (w + 0.05, 0.06, h + 0.05), (0, YF - 0.03, zc), M['bezel'], None, 0.008)
-    scr = plane('display_screen', w, h, img_mat, None, loc=(0, YF - 0.0605, zc), rot=(math.radians(90), 0, math.radians(180)))
+    box('display_body', (w + 0.05, 0.06, h + 0.05), (DX, YF - 0.03, zc), M['bezel'], None, 0.008)
+    scr = plane('display_screen', w, h, img_mat, None, loc=(DX, YF - 0.0605, zc), rot=(math.radians(90), 0, math.radians(180)))
     # low walnut credenza below it
-    box('credenza', (2.6, 0.45, 0.5), (0, YF - 0.25, 0.27), M['walnut'], None, 0.01)
-    box('credenza_base', (2.5, 0.40, 0.04), (0, YF - 0.25, 0.02), M['fixture'], None, 0.003)
+    box('credenza', (2.6, 0.45, 0.5), (DX + 0.2, YF - 0.25, 0.27), M['walnut'], None, 0.01)
+    box('credenza_base', (2.5, 0.40, 0.04), (DX + 0.2, YF - 0.25, 0.02), M['fixture'], None, 0.003)
     for k in range(-1, 2):
-        box('credenza_gap', (0.004, 0.452, 0.4), (k * 0.65 + 0.325, YF - 0.25, 0.28), M['fixture'], None, 0.0)
+        box('credenza_gap', (0.004, 0.452, 0.4), (DX + 0.2 + k * 0.65 + 0.325, YF - 0.25, 0.28), M['fixture'], None, 0.0)
     # soft light from the display onto the front of the room
     L = bpy.data.lights.new('display_spill', 'AREA')
     L.shape = 'RECTANGLE'
@@ -1218,7 +1221,7 @@ def build_display(M, img_mat):
     L.energy = 30.0
     L.color = (0.55, 0.72, 1.0)
     ob = link_obj(bpy.data.objects.new('display_spill', L))
-    ob.location = (0, YF - 0.12, zc)
+    ob.location = (DX, YF - 0.12, zc)
     ob.rotation_euler = (math.radians(90), 0, 0)   # light emits along local -Z -> toward -Y
     return scr
 
@@ -1341,7 +1344,7 @@ def build_person(M, name, loc, rot_deg, style, voxel):
 # ----------------------------------------------------------------------------------------------
 # the hologram: agent node graph (3-fold symmetric so a 120-degree turn per loop is seamless)
 # ----------------------------------------------------------------------------------------------
-G_CENTRE = Vector((0.1, 5.5, 2.30))
+G_CENTRE = Vector((0.55, 5.5, 2.22))
 G_SCALE = 1.0
 K_PULSE = 3                 # pulse cycles per loop (3.33 s each)
 LEAF_PH = (0.0, 0.05, 0.10)
@@ -1412,13 +1415,13 @@ def build_graph(M):
     mats['main'], _ = holo_mat('holo_main', HC['cyan'], 5.0, 1.4)
     mats['branch'], _ = holo_mat('holo_branch', HC['azure'], 5.5, 1.4)
     mats['cross'], _ = holo_mat('holo_cross', HC['azure'], 2.6, 1.6, 0.8)
-    mats['glow_c'], _ = holo_mat('holo_glow_c', HC['cyan'], 1.2, 3.0, 0.55)
-    mats['hub'], _ = holo_mat('holo_hub', HC['cyan'], 9.0, 1.0)
-    mats['leaf'], _ = holo_mat('holo_leaf', HC['azure'], 9.0, 1.0)
-    mats['leaf_m'], _ = holo_mat('holo_leaf_m', HC['magenta'], 7.0, 1.0)
+    mats['glow_c'], _ = holo_mat('holo_glow_c', HC['cyan'], 0.8, 3.0, 0.5)
+    mats['hub'], _ = holo_mat('holo_hub', HC['cyan'], 5.0, 1.0)
+    mats['leaf'], _ = holo_mat('holo_leaf', HC['azure'], 5.0, 1.0)
+    mats['leaf_m'], _ = holo_mat('holo_leaf_m', HC['magenta'], 4.5, 1.0)
     mats['sat'], _ = holo_mat('holo_sat', HC['amber'], 6.0, 1.0)
     mats['top'], _ = holo_mat('holo_top', HC['cyan'], 6.0, 1.0)
-    mats['hot'], _ = holo_mat('holo_hot', HC['white'], 16.0, 0.8)
+    mats['hot'], _ = holo_mat('holo_hot', HC['white'], 7.0, 0.8)
     mats['core'], core_s = holo_mat('holo_core', HC['gold'], 14.0, 0.7)
     mats['core_glow'], core_g = holo_mat('holo_core_glow', HC['gold'], 2.2, 3.2, 0.7)
     mats['ring'], _ = holo_mat('holo_ring', HC['gold'], 7.0, 1.2)
@@ -1439,11 +1442,11 @@ def build_graph(M):
                 continue
             pa, pb = nodes[a], nodes[b]
             d = (pb - pa).normalized()
-            ra = 0.07 if a == 'core' else R_NODE[kinds[a]]
-            rb = 0.07 if b == 'core' else R_NODE[kinds[b]]
+            ra = 0.09 if a == 'core' else R_NODE[kinds[a]]
+            rb = 0.09 if b == 'core' else R_NODE[kinds[b]]
             bm_tube(bm, pa + d * ra * 0.9, pb - d * rb * 0.9, r)
             if kind_e != 'cross':
-                bm_tube(bmg, pa + d * ra * 1.4, pb - d * rb * 1.4, r * 3.2, 12)
+                bm_tube(bmg, pa + d * ra * 1.4, pb - d * rb * 1.4, r * 2.5, 12)
         holo_only(obj_from_bm('edges_' + kind_e, bm, mats[kind_e], spin, smooth=True))
         if kind_e != 'cross':
             holo_only(obj_from_bm('edges_glow_' + kind_e, bmg, mats['glow_c'], spin, smooth=True))
@@ -1456,7 +1459,7 @@ def build_graph(M):
         for n, k in kinds.items():
             if k == kind_n:
                 bm_ball(bm, nodes[n], R_NODE[k], 24)
-                bm_ball(hot, nodes[n], R_NODE[k] * 0.42, 12)
+                bm_ball(hot, nodes[n], R_NODE[k] * 0.32, 12)
         holo_only(obj_from_bm('nodes_' + kind_n, bm, mats[kind_n], spin, smooth=True))
     holo_only(obj_from_bm('node_kernels', hot, mats['hot'], spin, smooth=True))
     # hub halos: thin rings around each hub, perpendicular to the hub's radius (3-fold symmetric)
@@ -1468,14 +1471,14 @@ def build_graph(M):
     holo_only(obj_from_bm('hub_halos', bm, mats['main'], spin, smooth=True))
     # gold core: bright sphere, soft glow shell, two horizontal rings (rotationally symmetric)
     bm = bmesh.new()
-    bm_ball(bm, (0, 0, 0), 0.058, 32)
+    bm_ball(bm, (0, 0, 0), 0.082, 32)
     holo_only(obj_from_bm('core', bm, mats['core'], spin, smooth=True))
     bm = bmesh.new()
-    bm_ball(bm, (0, 0, 0), 0.12, 32)
+    bm_ball(bm, (0, 0, 0), 0.19, 32)
     holo_only(obj_from_bm('core_glow', bm, mats['core_glow'], spin, smooth=True))
     bm = bmesh.new()
-    bm_torus(bm, (0, 0, 0), 0.135, 0.0028, n1=64, n2=6)
-    bm_torus(bm, (0, 0, -0.012), 0.165, 0.0018, n1=72, n2=6)
+    bm_torus(bm, (0, 0, 0), 0.155, 0.0032, n1=64, n2=6)
+    bm_torus(bm, (0, 0, -0.014), 0.19, 0.0022, n1=72, n2=6)
     holo_only(obj_from_bm('core_rings', bm, mats['ring'], spin, smooth=True))
     # projection base: faint concentric rings with tick marks, static (not spinning) for a sense of the turn
     bm = bmesh.new()
@@ -1514,8 +1517,8 @@ def build_graph(M):
         h = 'h%d' % b
         segs = [('l%d%d' % (b, j), h, LEAF_PH[j]) for j in range(3)] + [(h, 'core', HUB_PH[0])]
         for a, c, ph in segs:
-            ra = 0.07 if a == 'core' else R_NODE[kinds[a]]
-            rc = 0.07 if c == 'core' else R_NODE[kinds[c]]
+            ra = 0.09 if a == 'core' else R_NODE[kinds[a]]
+            rc = 0.09 if c == 'core' else R_NODE[kinds[c]]
             d = (nodes[c] - nodes[a]).normalized()
             ob = holo_only(link_obj(bpy.data.objects.new('pulse', me_p)))
             ob.parent = spin
@@ -1524,7 +1527,7 @@ def build_graph(M):
             pulses.append((ob, nodes[a] + d * ra, nodes[c] - d * rc, ph))
     # light the room from the hologram (on the axis: invariant under the turn)
     Lc = bpy.data.lights.new('holo_cyan', 'POINT')
-    Lc.energy = 32.0
+    Lc.energy = 55.0
     Lc.color = (0.35, 0.85, 1.0)
     Lc.shadow_soft_size = 0.6
     lc = link_obj(bpy.data.objects.new('holo_cyan', Lc))
@@ -1565,7 +1568,7 @@ def build_lights(M):
     for x in (-2.35, 2.35):
         for i, y in enumerate(ROWS):
             s = bpy.data.lights.new('down', 'SPOT')
-            s.energy = 38.0 + 6.0 * i
+            s.energy = 115.0 + 10.0 * i
             s.color = kelvin(3100)
             s.spot_size = math.radians(80)
             s.spot_blend = 0.75
@@ -1591,8 +1594,8 @@ def build_lights(M):
 # ----------------------------------------------------------------------------------------------
 # camera & animation
 # ----------------------------------------------------------------------------------------------
-CAM_BASE = Vector((-0.32, -0.95, 1.45))
-CAM_TGT = Vector((0.05, 8.0, 1.92))
+CAM_BASE = Vector((-0.30, -0.95, 1.45))
+CAM_TGT = Vector((0.12, 8.0, 1.70))
 
 
 def cam_state(f):
@@ -1627,11 +1630,11 @@ def animate(cam, graph, people):
             ob.keyframe_insert('scale', frame=f)
         fl = core_flash(t)
         breath = 0.5 + 0.5 * math.sin(2 * th * 2)
-        core_s.default_value = 12.0 * (1.0 + 0.55 * fl + 0.08 * breath)
+        core_s.default_value = 16.0 * (1.0 + 0.5 * fl + 0.08 * breath)
         core_s.keyframe_insert('default_value', frame=f)
-        core_g.default_value = 2.0 * (1.0 + 0.8 * fl + 0.1 * breath)
+        core_g.default_value = 2.6 * (1.0 + 0.8 * fl + 0.1 * breath)
         core_g.keyframe_insert('default_value', frame=f)
-        Lg.energy = 6.0 * (1.0 + 0.9 * fl)
+        Lg.energy = 14.0 * (1.0 + 0.9 * fl)
         Lg.keyframe_insert('energy', frame=f)
         for i, b in enumerate(people):
             b.rotation_euler = (math.radians(1.0 * math.sin(th + i * 2.0) + 0.5 * math.sin(2 * th + i)), 0.0,
@@ -1646,7 +1649,7 @@ def animate(cam, graph, people):
 # ----------------------------------------------------------------------------------------------
 # scene assembly
 # ----------------------------------------------------------------------------------------------
-WORLD_STRENGTH = 0.55
+WORLD_STRENGTH = 0.8
 # (row, seat x, style) ; style = (kind, top/body material, head material)
 SEATS = [
     (0, -1.22, ('short', 'shirt_navy', 'hair')),
@@ -1682,10 +1685,10 @@ def build_scene(preview, ui_dir):
     build_room(M, rng, backdrop_mat(sky_img, 1.0))
     lap_imgs = [np_to_image('lap%d' % i, laptop_ui(i), path=os.path.join(ui_dir, '.lap%d.png' % i)) for i in range(5)]
     imgs += lap_imgs
-    lap_mats = [no_light(screen_mat('lapscr%d' % i, lap_imgs[i], 2.2)) for i in range(5)]
+    lap_mats = [no_light(screen_mat('lapscr%d' % i, lap_imgs[i], 3.0)) for i in range(5)]
     front_img = np_to_image('front', front_ui(), path=os.path.join(ui_dir, '.front.png'))
     imgs.append(front_img)
-    build_display(M, no_light(screen_mat('front_screen', front_img, 1.05)))
+    build_display(M, no_light(screen_mat('front_screen', front_img, 0.85)))
     for im in imgs:
         im.pack()
 
