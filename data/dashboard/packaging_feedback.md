@@ -12,16 +12,16 @@ Drew the most:
 - Oracle Stock Falls 61% From High (71)
 
 Drew the least:
+- Jensen Huang's Pay Cut to $1 (10)
 - Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
 - OpenAI, Google Back NSA Warning (5)
-- Meta Outage Hits WhatsApp in UAE (4)
 - G42 Completes First 200MW Phase (3)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
-- Microsoft: 34 over 4 Shorts
+- Microsoft: 35 over 4 Shorts
 - OpenAI: 25 over 7 Shorts
-- Outage: 8 over 3 Shorts
+- Outage: 15 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
