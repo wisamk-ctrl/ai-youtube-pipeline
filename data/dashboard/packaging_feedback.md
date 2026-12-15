@@ -32,9 +32,9 @@ Watched furthest (average share viewed):
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 95 views, 27% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 64 views, 21% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 7% viewed on average, +1 subscribers
-- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 31 views, 6% viewed on average, +0 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 32 views, 6% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 14 views, 35% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 299 of 2462 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 299 of 2458 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
