@@ -217,3 +217,19 @@ def test_a_replaced_local_photo_is_not_served_from_the_shot_cache(tmp_path):
     # other shots keep their key whatever the folder holds
     assert shot_cache_key("stock", "server racks", 1, 1920, 1080, 30, "house", tmp_path) == \
         shot_cache_key("stock", "server racks", 1, 1920, 1080, 30, "house", tmp_path / "nowhere")
+
+
+def test_stock_clips_come_back_after_four_weeks(tmp_path):
+    """Founder 2026-12-15: a clip shown in an episode may be used again once that episode is 4 weeks old."""
+    import json
+    from datetime import date
+    from pipeline.post import photos
+    f = tmp_path / "stock_used.json"
+    photos.record_used(f, "2026-W45", ["pixabay_1"])                       # its date comes from its name (8 Nov)
+    photos.record_used(f, "2026-W50", ["pixabay_2"])                       # 13 Dec
+    photos.record_used(f, "2026-s2e04-sovereign-ai", ["pixabay_3"], on="2026-12-17")
+    photos.record_used(f, "2026-s1e01-gpu", ["pixabay_4"])                 # no date known: counts as recent
+    today = date(2026, 12, 20)
+    assert photos.used_elsewhere(f, "2026-W51") == {"pixabay_1", "pixabay_2", "pixabay_3", "pixabay_4"}
+    assert photos.used_elsewhere(f, "2026-W51", 28, today) == {"pixabay_2", "pixabay_3", "pixabay_4"}
+    assert json.loads((tmp_path / "stock_used.dates.json").read_text())["2026-s2e04-sovereign-ai"] == "2026-12-17"

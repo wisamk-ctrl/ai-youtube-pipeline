@@ -265,23 +265,60 @@ def variety_notes(shots: list) -> list[str]:
     return notes
 
 
-def record_used(path: Path, week: str, titles: list[str]) -> None:
-    """data/photos_used.json: the Commons files each episode showed, so the next ones pick other angles."""
+def record_used(path: Path, week: str, titles: list[str], on: str | None = None) -> None:
+    """data/photos_used.json: the Commons files each episode showed, so the next ones pick other angles. `on`
+    (YYYY-MM-DD, the day the episode was published) goes into `<file>.dates.json` beside it, so a clip can come
+    back once that episode is old enough (founder 2026-12-15, stock: after 4 weeks)."""
     import json
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     data[week] = sorted(set(titles))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(dict(sorted(data.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+    if on:
+        dates_f = _dates_file(path)
+        dates = json.loads(dates_f.read_text(encoding="utf-8")) if dates_f.exists() else {}
+        dates[week] = on
+        dates_f.write_text(json.dumps(dict(sorted(dates.items())), indent=1) + "\n", encoding="utf-8")
 
 
-def used_elsewhere(path: Path, week: str) -> set[str]:
+def _dates_file(path: Path) -> Path:
+    return path.with_name(path.stem + ".dates.json")
+
+
+def week_date(key: str, dates: dict[str, str]):
+    """The day an episode went out: recorded in the dates file, else read from its name (a weekly '2026-W50' is
+    that ISO week's Sunday; a Short or wrap-up '2026-12-11-…' its date). None when unknown (an explainer named
+    '2026-s2e04-…' before dates were recorded): it then counts as recent."""
+    import re
+    from datetime import date
+    if key in dates:
+        return date.fromisoformat(dates[key])
+    m = re.match(r"(\d{4})-W(\d{2})", key)
+    if m:
+        return date.fromisocalendar(int(m.group(1)), int(m.group(2)), 7)
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", key)
+    if m:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    return None
+
+
+def used_elsewhere(path: Path, week: str, older_than_days: int | None = None, today=None) -> set[str]:
     """Everything the other weeks recorded. `week` may be an Arabic week: its English cut ("<week>-en") counts as
-    the same episode, and so do a breaking Short's English and Arabic twins (founder 2026-12-06)."""
+    the same episode, and so do a breaking Short's English and Arabic twins (founder 2026-12-06).
+    `older_than_days`: episodes that went out more than that many days ago no longer count, so their clips may be
+    shown again (founder 2026-12-15: stock clips come back after 4 weeks; Pixabay alone had run out)."""
     import json
+    from datetime import date, timedelta
     from pipeline.language import story_week
     if not path.exists():
         return set()
     def same(k: str) -> bool:
         return (k in (week, f"{week}-en") or k.removesuffix("-en") == week
                 or ("-brk-" in week and story_week(k) == story_week(week)))
-    return {t for k, ts in json.loads(path.read_text(encoding="utf-8")).items() if not same(k) for t in ts}
+    dates_f = _dates_file(path)
+    dates = json.loads(dates_f.read_text(encoding="utf-8")) if dates_f.exists() else {}
+    cutoff = (today or date.today()) - timedelta(days=older_than_days) if older_than_days else None
+    def recent(k: str) -> bool:
+        d = week_date(k, dates)
+        return cutoff is None or d is None or d >= cutoff
+    return {t for k, ts in json.loads(path.read_text(encoding="utf-8")).items() if not same(k) and recent(k) for t in ts}

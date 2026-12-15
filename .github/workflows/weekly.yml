@@ -836,6 +836,7 @@ jobs:
           git add data/releases.json 2>/dev/null || exit 0
           git add data/photos_used.json 2>/dev/null || true    # photos shown, so later episodes vary them
           git add data/stock_used.json 2>/dev/null || true     # stock clips shown, never repeated in a later episode
+          git add data/stock_used.dates.json 2>/dev/null || true   # when each episode went out: its clips come back after 4 weeks
           git diff --cached --quiet && exit 0
           git commit -q -m "release: ${{ inputs.week }} waits for its chapter pictures"
           bash scripts/push_main.sh || { echo "::error::Could not save data/releases.json to main: the uploaded episode is not queued, so nothing will make it public. Make it public in YouTube Studio at the slot, or add its line to data/releases.json by hand"; exit 1; }

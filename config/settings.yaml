@@ -549,7 +549,8 @@ visuals:
   chart_max_seconds: 10       # ...and holds at most this long; it is never cut into parts like long footage
   # theme: house              # the visual tokens (pipeline/post/theme.py); another name loads config/themes/<name>.yaml
   stock:
-    providers: [pixabay, pexels]   # first with a key wins: PIXABAY_API_KEY, PEXELS_API_KEY
+    providers: [pixabay, pexels]   # every library with a key, in this order (2026-12-15); Pexels stopped issuing keys
+    reuse_after_days: 28           # founder 2026-12-15: a clip shown in an episode may come back 4 weeks after it went out
     # Clips rejected by eye in a review; never picked again. stock_used.json in each week's output names
     # the clip on every shot. W46-en: two clocks, a bar chart with figures on it, a street with a shop sign,
     # code with flickering grey blocks that reads as a fault (founder).

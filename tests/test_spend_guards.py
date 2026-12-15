@@ -609,3 +609,8 @@ def test_the_weekly_run_keeps_the_stories_each_episode_used():
     """2026-12-13: data/covered.json was written in the runner and never committed, so W48-W50 were forgotten and
     the W51 ranking brought W50's stories back."""
     assert "git add data/covered.json" in (WF / "weekly.yml").read_text(encoding="utf-8")
+
+
+def test_the_publish_run_keeps_when_each_episode_used_its_clips():
+    """2026-12-15: stock clips come back after 4 weeks, read from data/stock_used.dates.json."""
+    assert "git add data/stock_used.dates.json" in (WF / "weekly.yml").read_text(encoding="utf-8")

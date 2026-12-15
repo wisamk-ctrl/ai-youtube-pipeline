@@ -904,8 +904,10 @@ def phase_publish(cfg: dict, out: Path) -> None:
     clips = out / "stock_used.json"          # and other stock clips (founder 2026-11-28)
     if clips.exists():
         from pipeline.post.photos import record_used
+        from datetime import date
         record_used(ROOT / "data" / "stock_used.json", out.name,
-                    [str(c["id"]) for c in json.loads(clips.read_text(encoding="utf-8")) if c.get("id")])
+                    [str(c["id"]) for c in json.loads(clips.read_text(encoding="utf-8")) if c.get("id")],
+                    on=date.today().isoformat())   # its clips may come back 4 weeks on (visuals.stock.reuse_after_days)
     from pipeline.publish.youtube_upload import run_publish
 
     plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))

@@ -1352,7 +1352,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     # and English cuts of one week may share theirs.
     from pipeline.language import story_week     # also a breaking Short's English and Arabic twins (2026-12-06)
     from pipeline.post.photos import used_elsewhere
-    used |= {c for c in used_elsewhere(ROOT / "data" / "stock_used.json", story_week(out_dir.name))
+    again = v.get("stock", {}).get("reuse_after_days")   # a clip comes back after this many days (founder 2026-12-15)
+    used |= {c for c in used_elsewhere(ROOT / "data" / "stock_used.json", story_week(out_dir.name),
+                                       int(again) if again else None)
              if not str(c).startswith(story_week(out_dir.name) + ":")}
     stock_used: list[dict] = []          # which clip went on which shot, so a bad one can be named and blocked
     own = own_clips(out_dir)
