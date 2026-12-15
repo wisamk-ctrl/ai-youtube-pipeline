@@ -1,15 +1,15 @@
-# What this channel's own numbers say about packaging (2026-12-14)
+# What this channel's own numbers say about packaging (2026-12-15)
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
 ## Shorts (34 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (253)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (255)
 - Microsoft Sets Copilot Deadline (114)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
-- Oracle Stock Falls 61% From High (70)
+- Oracle Stock Falls 61% From High (71)
 
 Drew the least:
 - Microsoft Tops 2026 Outage List (8)
@@ -30,11 +30,11 @@ Watched furthest (average share viewed):
 ## Episodes (5 with retention data)
 
 - UAE's Mira AI Agent and Jensen Huang's Return to NVIDIA: 95 views, 27% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 63 views, 21% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 64 views, 21% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 49 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 31 views, 6% viewed on average, +0 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 14 views, 35% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
 
-- YouTube search: 305 of 2488 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 299 of 2462 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
