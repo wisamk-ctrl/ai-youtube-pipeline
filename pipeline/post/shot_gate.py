@@ -27,6 +27,7 @@ def faults(script: str, cfg: dict) -> list[str]:
     if len(visual) >= LONG_VIDEO_SHOTS and len(cards) > share_max * len(visual):
         out.append(f"{len(cards)} of {len(visual)} visual shots are cards (at most {share_max:.0%}): run phase "
                    "direct, or replace cards with photos and on-topic animations")
+    out += search_faults(shots)
     wpm = float(cfg.get("scripting", {}).get("words_per_minute", 130)) or 130.0
     vis = cfg.get("visuals", {})
     hold = float(vis.get("max_card_seconds", 11)) + float(vis.get("min_shot_seconds", 3.0))
@@ -75,3 +76,49 @@ def fallbacks_md(out, root) -> str:
     return (f"\n⚠️ **{n} shot{'s' if n != 1 else ''} fell back to filler** (the stock search or photo found nothing on "
             "topic). Give each a new search, a library clip or a card before publishing; publish refuses them "
             "unless reviewed/<week>/visuals_ok.txt says why they stay:\n" + "\n".join(f"- {f}" for f in faults) + "\n")
+
+
+def _library_key(payload: str) -> bool:
+    from pipeline.post.visual_assets import library_clips, named_clips
+    return bool(named_clips([payload], library_clips()))
+
+
+def search_faults(shots) -> list[str]:
+    """A stock search with a NEVER word can never return a clip: every hit carrying that tag is dropped (W51,
+    2026-12-14: «rocket launch at dawn», «microphone in a recording studio» became filler, found only after a render).
+    A library clip named by its key makes no search and passes."""
+    from pipeline.post.visual_assets import NEVER, _words
+    out = []
+    for s in shots:
+        if s.kind != "stock" or _library_key(s.payload):
+            continue
+        banned = sorted(_words(s.payload) & NEVER)
+        if banned:
+            out.append(f"[Visual: stock {s.payload}] uses {', '.join(banned)}, which the stock filter bans: it can "
+                       "never return a clip. Reword it, or name one of our library clips by its key")
+    return out
+
+
+def advice(script: str) -> list[str]:
+    """Notes that do not block the render: searches that name a Gulf place (the place rule keeps only clips that
+    show it, so most come back empty: use a library clip by key, or drop the place), and a number card right after a
+    [Pause] inside a sentence (it splits the figure from its sentence; lead with the figure instead). W51, 2026-12-14."""
+    import re
+    from pipeline.post.visual_assets import GULF_PLACES, _words, library_clips, library_pick
+    from pipeline.script_format import extract_shots
+    from pipeline.post.visuals import mid_sentence
+    tips = []
+    shots = extract_shots(script)
+    for s in shots:
+        if s.kind == "stock" and not library_pick(s.payload, library_clips()) and _words(s.payload) & GULF_PLACES:
+            tips.append(f"[Visual: stock {s.payload}] names a Gulf place: only clips tagged with it qualify and most "
+                        "searches come back empty. Name a library clip by key (corniche, desert build-out, Gulf office) "
+                        "or drop the place")
+    mids = mid_sentence(script)
+    for m in re.finditer(r"\[Pause[^\]]*\]\s*\[Visual:\s*number\s+([^|\]]+)", script):
+        fig = m.group(1).strip()
+        k = next((i for i, s in enumerate(shots) if s.kind == "number" and s.payload.startswith(fig)), None)
+        if k is not None and k < len(mids) and mids[k]:
+            tips.append(f"«{fig}» follows a [Pause] inside its sentence: the figure is split from what it means. "
+                        "Keep the sentence whole and lead with the figure")
+    return tips

@@ -57,7 +57,7 @@ jobs:
           git add data/spend 2>/dev/null || true
           if [ -n "$AR" ]; then git add "reviewed/$AR" data/breaking.json; fi
           if [ -z "$AR" ]; then
-            git diff --cached --quiet || { git commit -q -m "breaking: late Arabic twin attempt"; bash scripts/push_main.sh || true; }
+            git diff --cached --quiet || { git commit -q -m "breaking: late Arabic twin attempt"; bash scripts/push_main.sh || echo "::warning::Could not save the late-twin attempt to main: the next attempt may repeat it"; }
             echo "::error::The translation failed its checks again: no twin"; exit 1
           fi
           git commit -q -m "breaking: $AR (late Arabic twin)"

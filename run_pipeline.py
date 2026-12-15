@@ -675,7 +675,9 @@ def _shot_gate(cfg: dict, out: Path) -> None:
     script = out / "script.md"
     if mode == "off" or not script.exists():
         return
-    from pipeline.post.shot_gate import faults
+    from pipeline.post.shot_gate import advice, faults
+    for tip in advice(script.read_text(encoding="utf-8")):
+        log.warning("Shot list (advice): %s", tip)
     bad = faults(script.read_text(encoding="utf-8"), cfg)
     for b in bad:
         log.warning("Shot list: %s", b)
