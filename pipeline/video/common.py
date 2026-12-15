@@ -71,9 +71,15 @@ def download(url: str, dest: Path, tries: int = 4) -> Path:
     is retried with a back-off (2026-12-05: one reset while fetching a voice chunk stopped the W49 4K render)."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
+    # Wikimedia refuses a generic client: a Commons clip (stock provider "commons", 2026-12-15) is fetched with the
+    # descriptive User-Agent the photo search uses (pipeline/post/photos.py UA)
+    headers = None
+    if "wikimedia.org" in url:
+        from pipeline.post.photos import UA
+        headers = UA
     for attempt in range(1, tries + 1):
         try:
-            with requests.get(url, stream=True, timeout=120) as resp:
+            with requests.get(url, stream=True, timeout=120, **({"headers": headers} if headers else {})) as resp:
                 resp.raise_for_status()
                 with open(tmp, "wb") as fh:
                     for chunk in resp.iter_content(chunk_size=1 << 20):

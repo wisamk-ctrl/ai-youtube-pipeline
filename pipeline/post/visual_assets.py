@@ -8,8 +8,11 @@ output size and frame rate, a little longer than the shot.
 - title   → a short Arabic phrase, large, with the same intro and hold
 - timeline, map → an explainer chart from reviewed/<week>/charts.yaml (pipeline/post/charts.py): it builds in
               over a few seconds (axis then events; nodes then edges), then holds with a gentler drift
+- list    → several things named in one line, numbered, building in one by one
+- gulfmap → an outline of the Gulf where each place named lights up in order (pipeline/post/gulfmap.py)
 - stock   → Pixabay (PIXABAY_API_KEY) or Pexels (PEXELS_API_KEY) footage for English search terms,
-              animations first, muted and cropped to fill; with no key or no result, a generated
+              animations first, muted and cropped to fill, then Wikimedia Commons video (no key: real, freely
+              licensed footage of Gulf places, credited like a Commons photo); with no key or no result, a generated
               tech animation (a moving network in the brand colours)
 
 Cards are HTML rendered by Chromium with the brand fonts embedded, so they look the same on
@@ -656,7 +659,9 @@ def photo_clip(img: Path, seconds: float, dest: Path, w: int, h: int, fps: int, 
 # "user": {"name", "url"}, "video_files": [{"file_type", "width", "height", "link"}]}, with ids
 # prefixed by the provider so a cache or a "used" set never mixes them up.
 def pick_file(video: dict[str, Any], min_width: int) -> dict[str, Any] | None:
-    files = [f for f in video.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("width") and f.get("link")]
+    # MP4 from Pixabay and Pexels; Commons serves WebM (VP9) transcodes, which ffmpeg reads as well
+    files = [f for f in video.get("video_files", []) if f.get("file_type") in ("video/mp4", "video/webm")
+             and f.get("width") and f.get("link")]
     files = [f for f in files if (f.get("width") or 0) >= (f.get("height") or 0)]  # landscape only
     # The smallest file that still fills the frame: a 4K original only costs download time (W47-en: 85 MB).
     big = sorted((f for f in files if f["width"] >= min_width), key=lambda f: (f["width"], f.get("size") or 0))
@@ -706,18 +711,174 @@ def pexels_search(query: str, key: str, per_page: int = 8) -> list[dict[str, Any
             for v in r.json().get("videos") or []]
 
 
-PROVIDERS = {"pixabay": ("PIXABAY_API_KEY", pixabay_search), "pexels": ("PEXELS_API_KEY", pexels_search)}
+# ── Wikimedia Commons video (founder 2026-12-15) ───────────────────────────────────────────────────────────────────
+# Real, freely licensed footage, above all of Gulf places (Dubai, Abu Dhabi, Riyadh, Kuwait City, Doha) where Pixabay
+# has nothing. Only reusable licences (photos.reusable, the same test as the Commons photos), and the clip's author
+# and licence go into the episode's credits exactly as a Commons photo's do (provider "Wikimedia Commons").
+COMMONS_PROVIDER = "Wikimedia Commons"
+COMMONS_MIN_WIDTH = 1280       # the original must be at least 720p wide: a smaller clip looks soft under the cards
+COMMONS_MIN_SECONDS = 4.0      # a shorter clip cannot hold a shot (min_shot_seconds 3 + the dissolve)
+# Commons' own maintenance categories say nothing about the picture ("CC-BY-SA-4.0", "Self-published work").
+_COMMONS_META_CAT = re.compile(r"\b(cc[- ]|licen[cs]e|self-published|uploaded|files? with|pages? with|media (needing|without)|"
+                               r"videos? with|webm|ogv|quality|commons|wikidata|pd[- ]|gfdl|attribution)", re.I)
+# The transcodes ffmpeg reads well, best first: an MP4 (H.264) where Commons offers one, then VP9 WebM, then VP8.
+_CODEC_RANK = (("mp4", 0), ("vp9", 1), ("webm", 2))
+
+
+def _commons_tags(title: str, meta: dict[str, Any]) -> str:
+    """What a Commons clip shows, in words: its file name, its subject categories and the start of its description
+    (only the start: a long description names everything near the place and trips the off-topic words)."""
+    from pipeline.post.photos import _text
+    name = re.sub(r"\.(webm|ogv|ogg|mp4|mpg|mpeg|mov)$", "", title.removeprefix("File:"), flags=re.I)
+    cats = [c for c in _text((meta.get("Categories") or {}).get("value", "")).split("|")
+            if c.strip() and not _COMMONS_META_CAT.search(c)]
+    desc = _text((meta.get("ImageDescription") or {}).get("value", ""))[:200]
+    obj = _text((meta.get("ObjectName") or {}).get("value", ""))
+    return " ".join(re.sub(r"[_\-–,.;:()]+", " ", x) for x in (name, obj, " ".join(cats), desc) if x).strip()
+
+
+def _commons_files(info: dict[str, Any]) -> list[dict[str, Any]]:
+    """The clip's playable files in pick_file's shape: one per height (the transcode ffmpeg reads best), plus the
+    original when it is itself a WebM or MP4 of a size no transcode has."""
+    best: dict[int, tuple[int, dict]] = {}
+    for d in info.get("derivatives") or []:
+        typ, key, src = str(d.get("type") or ""), str(d.get("transcodekey") or ""), d.get("src")
+        wd, ht = int(d.get("width") or 0), int(d.get("height") or 0)
+        if not src or not wd or "mjpeg" in key or "theora" in typ or "ogg" in typ or not key:
+            continue
+        rank = next((r for k, r in _CODEC_RANK if k in key.lower() or k in typ.lower()), None)
+        if rank is None:
+            continue
+        f = {"file_type": "video/mp4" if "mp4" in typ else "video/webm", "width": wd, "height": ht, "link": src,
+             "size": int(d.get("bandwidth") or 0)}
+        if ht not in best or rank < best[ht][0]:
+            best[ht] = (rank, f)
+    files = [f for _, f in best.values()]
+    orig, mime = info.get("url"), str(info.get("mime") or "")
+    if orig and mime in ("video/webm", "video/mp4") and int(info.get("height") or 0) not in best:
+        files.append({"file_type": mime, "width": int(info.get("width") or 0), "height": int(info.get("height") or 0),
+                      "link": orig, "size": int(info.get("size") or 0)})
+    return files
+
+
+def commons_video_search(query: str, key_unused: str = "", http=requests, per_page: int = 30,
+                         min_width: int = COMMONS_MIN_WIDTH, min_seconds: float = COMMONS_MIN_SECONDS) -> list[dict[str, Any]]:
+    """Wikimedia Commons videos for a search, in the stock hit shape (see pick_file) with the credit fields a Commons
+    photo carries (provider, title, licence, author, page url). Needs no key. Kept only: a reusable licence, a
+    landscape original at least `min_width` wide and `min_seconds` long, every Gulf place the search names in the
+    file's title or categories, and as many of the search's words in its title, categories or description as
+    relevance() asks of any hit's tags. A 429 or a timeout
+    gives no hits for this search, never an error that could stop a render."""
+    from pipeline.post.photos import _get, _text, reusable
+    params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": per_page,
+              "gsrsearch": f"{query[:200]} filetype:video", "prop": "videoinfo",
+              "viprop": "url|size|mime|mediatype|extmetadata|derivatives"}
+    try:
+        data = _get(http, params, tries=2) or {}
+    except Exception as exc:  # noqa: BLE001 — Commons busy or unreachable: Pixabay's hits still stand
+        log.info("Commons video search «%s» skipped: %s", query, str(exc)[:160])
+        return []
+    q = _words(query)
+    qs, places = {_stem(w) for w in q}, q & GULF_PLACES
+    out = []
+    for p in sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
+        info = (p.get("videoinfo") or p.get("imageinfo") or [{}])[0]
+        if str(info.get("mediatype") or "VIDEO").upper() != "VIDEO":
+            continue
+        meta = info.get("extmetadata") or {}
+        lic = _text((meta.get("LicenseShortName") or {}).get("value", ""))
+        wd, ht = int(info.get("width") or 0), int(info.get("height") or 0)
+        secs = float(info.get("duration") or 0)
+        if not reusable(lic) or wd < min_width or wd < ht or (secs and secs < min_seconds):
+            continue
+        title = str(p.get("title") or "")
+        tags = _commons_tags(title, meta)
+        words = _words(tags)
+        # the place must be the file's subject: named in its title or categories, not only in passing in the
+        # description (a Kuwait Towers clip "on the way back from Dubai" is not Dubai); the rest of the search may
+        # match anywhere, as relevance() asks of any stock hit's tags
+        named = _words(_commons_tags(title, {k: meta[k] for k in ("Categories", "ObjectName") if k in meta}))
+        if places - named or len(qs & {_stem(w) for w in words}) < min(2, len(qs)):
+            continue
+        files = _commons_files(info)
+        if not files:
+            continue
+        page = str(info.get("descriptionurl") or f"https://commons.wikimedia.org/wiki/{title.replace(' ', '_')}")
+        author = _text((meta.get("Artist") or {}).get("value", "")) or "unknown"
+        out.append({"id": f"commons_{p.get('pageid')}", "duration": secs, "animation": False, "tags": tags,
+                    "width": max(f["width"] for f in files), "url": page,
+                    "user": {"name": author, "url": page}, "video_files": files,
+                    "provider": COMMONS_PROVIDER, "title": title, "license": lic})
+    return out
+
+
+def commons_video_by_id(pid: str, key_unused: str = "", http=requests) -> list[dict[str, Any]]:
+    """One Commons clip by its id ("commons_<pageid>"), for a pinned or kept clip; [] when it is gone or unreachable.
+    Its licence and size are checked again (a file's licence can change)."""
+    from pipeline.post.photos import _get, _text, reusable
+    params = {"action": "query", "format": "json", "pageids": pid.removeprefix("commons_"), "prop": "videoinfo",
+              "viprop": "url|size|mime|mediatype|extmetadata|derivatives"}
+    try:
+        data = _get(http, params, tries=2) or {}
+    except Exception as exc:  # noqa: BLE001
+        log.info("Commons clip %s not fetched: %s", pid, str(exc)[:160])
+        return []
+    out = []
+    for p in (data.get("query") or {}).get("pages", {}).values():
+        info = (p.get("videoinfo") or p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = _text((meta.get("LicenseShortName") or {}).get("value", ""))
+        files = _commons_files(info)
+        if not reusable(lic) or not files:
+            continue
+        title = str(p.get("title") or "")
+        page = str(info.get("descriptionurl") or "")
+        out.append({"id": f"commons_{p.get('pageid')}", "duration": float(info.get("duration") or 0), "animation": False,
+                    "tags": _commons_tags(title, meta), "width": max(f["width"] for f in files), "url": page,
+                    "user": {"name": _text((meta.get("Artist") or {}).get("value", "")) or "unknown", "url": page},
+                    "video_files": files, "provider": COMMONS_PROVIDER, "title": title, "license": lic})
+    return out
+
+
+# (environment variable with the key, search). None: the provider needs no key (Commons). A keyless provider joins
+# the providers that have a key and never stands alone: with no stock key at all (the Mac, a keyless draft) a render
+# keeps its old behaviour (GitHub's recorded answers, or the house shot), so nothing new reaches the network there.
+PROVIDERS = {"pixabay": ("PIXABAY_API_KEY", pixabay_search), "pexels": ("PEXELS_API_KEY", pexels_search),
+             "commons": (None, commons_video_search)}
+
+
+def clip_by_id(pid: str):
+    """The by-id lookup for a pinned or kept clip of any provider that has one (Pixabay with its key, Commons)."""
+    if pid.startswith("commons_"):
+        return commons_video_by_id(pid)
+    if pid.startswith("pixabay_") and os.environ.get("PIXABAY_API_KEY"):
+        return pixabay_by_id(pid, os.environ["PIXABAY_API_KEY"])
+    return []
+
+
+def clip_provider(meta: dict[str, Any], fallback: str) -> str:
+    """The library one clip came from, for its credit: a Commons clip is credited as a Commons photo is; with several
+    providers asked at once, each clip names its own ("pixabay", never "pixabay+commons")."""
+    if meta.get("provider"):
+        return str(meta["provider"])
+    cid = str(meta.get("id") or "")
+    if "+" in fallback:
+        for name in fallback.split("+"):
+            if cid.startswith(name + "_"):
+                return name
+    return fallback
 
 
 def stock_search(cfg: dict[str, Any]):
     """(provider name, search(query)) over every configured provider with a key, in order, else None. Each
     provider's hits follow the one before it, so the first stays preferred and the next one fills in where it
     has nothing usable (founder 2026-12-15: "increase real videos"; Pixabay alone ran out once clips used by
-    earlier episodes are never repeated). A provider that errors is skipped for that search."""
+    earlier episodes are never repeated). A provider that errors is skipped for that search. A provider that needs
+    no key (Commons) is asked only alongside one that has a key."""
     order = cfg.get("visuals", {}).get("stock", {}).get("providers", ["pixabay", "pexels"])
-    live = [(name, fn, os.environ.get(env, "")) for name in order
-            for env, fn in [PROVIDERS.get(name, ("", None))] if fn and os.environ.get(env or "", "")]
-    if not live:
+    live = [(name, fn, os.environ.get(env, "") if env else "") for name in order
+            for env, fn in [PROVIDERS.get(name, ("", None))] if fn and (env is None or os.environ.get(env or "", ""))]
+    if not any(PROVIDERS[name][0] for name, _, _ in live):
         return None
     if len(live) == 1:
         name, fn, key = live[0]
@@ -967,6 +1128,7 @@ def write_stock_index(script: str, cfg: dict[str, Any], out_dir: Path, search=No
         provider, search = found
     else:
         provider = "test"
+    by_commons = by_id or commons_video_by_id      # a kept Commons clip needs no key
     if by_id is None and os.environ.get("PIXABAY_API_KEY"):
         by_id = lambda pid: pixabay_by_id(pid, os.environ["PIXABAY_API_KEY"])  # noqa: E731
     searches = {q: search(q) for q in stock_queries(script, cfg)}
@@ -975,6 +1137,8 @@ def write_stock_index(script: str, cfg: dict[str, Any], out_dir: Path, search=No
     for pid in dict.fromkeys(wanted):
         if pid.startswith("pixabay_") and by_id is not None:
             ids[pid] = by_id(pid)
+        elif pid.startswith("commons_") and "commons" in cfg.get("visuals", {}).get("stock", {}).get("providers", []):
+            ids[pid] = by_commons(pid)
     f = out_dir / "stock_index.json"
     f.write_text(json.dumps({"version": 1, "rules": STOCK_RULES, "provider": provider, "searches": searches,
                              "ids": ids}, ensure_ascii=False), encoding="utf-8")
@@ -1009,9 +1173,18 @@ def offline_stock(out_dir: Path):
     return str(idx.get("provider") or "pixabay"), search, by_id
 
 
+def clip_meta(v: dict[str, Any], query: str) -> dict[str, Any]:
+    """The record of a picked clip (stock_used.json, the shot cache, the credit). A Commons clip also carries what a
+    Commons photo's credit does: provider, file title and licence (CC BY / BY-SA require the attribution)."""
+    user = v.get("user") or {}
+    meta = {"query": query, "id": v["id"], "url": v.get("url"), "author": user.get("name"), "author_url": user.get("url")}
+    meta.update({k: v[k] for k in ("provider", "title", "license") if v.get(k)})
+    return meta
+
+
 def fetch_pinned(pid: str, query: str, cache: Path, used: set[str], by_id, min_width: int) -> tuple[Path, dict] | None:
     """The pinned clip itself, whatever its tags say; None when it can't be fetched (the search then takes over)."""
-    if not pid.startswith("pixabay_"):
+    if not pid.startswith(("pixabay_", "commons_")):
         return None
     for v in by_id(pid):
         f = pick_file(v, min_width)
@@ -1023,9 +1196,7 @@ def fetch_pinned(pid: str, query: str, cache: Path, used: set[str], by_id, min_w
             from pipeline.video.common import download
             download(f["link"], dest)
         used.add(v["id"])
-        user = v.get("user") or {}
-        return dest, {"query": query, "id": v["id"], "url": v.get("url"),
-                      "author": user.get("name"), "author_url": user.get("url")}
+        return dest, clip_meta(v, query)
     return None
 
 
@@ -1052,7 +1223,11 @@ def _ranked(query: str, used: set[str], search, min_seconds: float) -> list[dict
         r = relevance(query, v["tags"]) if v.get("tags") else 0
         if r is not None:
             scored.append((r, v))
-    scored.sort(key=lambda rv: (-rv[0], not rv[1].get("animation", False), rv[1].get("duration", 0) < min_seconds,
+    # A Commons clip fills in where the keyed libraries have nothing relevant: its long titles and categories share
+    # more words with a search than Pixabay's tags do, and would otherwise outrank Pixabay (founder 2026-12-15:
+    # Pixabay stays first).
+    scored.sort(key=lambda rv: (str(rv[1].get("id", "")).startswith("commons_"), -rv[0],
+                                not rv[1].get("animation", False), rv[1].get("duration", 0) < min_seconds,
                                 -(rv[1].get("width") or 0)))
     return [v for _, v in scored]
 
@@ -1115,16 +1290,21 @@ def fetch_stock(query: str, cache: Path, used: set[str], search, min_width: int,
         dest = cache / f"{v['id']}.mp4"
         if not dest.exists():
             from pipeline.video.common import download
-            download(f["link"], dest)
+            try:
+                download(f["link"], dest)
+            except Exception as exc:  # noqa: BLE001
+                if not str(v["id"]).startswith("commons_"):
+                    raise
+                # Wikimedia answers 429 when it is busy: that clip is skipped, the next hit is tried
+                log.info("Commons clip %s not downloaded (%s); next hit", v["id"], str(exc)[:160])
+                continue
         else:
             os.utime(dest)    # recently used: kept when the shared cache is pruned
         used.add(v["id"])
         if keyed(dest):   # a green-screen or white plate (W45: a ninja, then a pirate flag; W46: white plates)
             log.info("Stock %s rejected: chroma-key green screen", v["id"])
             continue
-        user = v.get("user") or {}
-        return dest, {"query": query, "id": v["id"], "url": v.get("url"),
-                      "author": user.get("name"), "author_url": user.get("url")}
+        return dest, clip_meta(v, query)
     return None
 
 
@@ -1331,10 +1511,10 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     by_id = {i.id: i for i in items}
     search = stock_search(cfg)
     from pipeline import local
-    clip_by_id = (lambda pid: pixabay_by_id(pid, os.environ["PIXABAY_API_KEY"])) if os.environ.get("PIXABAY_API_KEY") else None
+    by_clip_id = clip_by_id if search else None     # a pinned or kept Pixabay or Commons clip, fetched by its id
     if search is None and local.on() and any(s.mode != "face" and s.kind in ("stock", "generated") for s in shots):
         # the founder's Mac: GitHub's recorded answers, never a quiet house shot
-        provider, offline_search, clip_by_id = offline_stock(out_dir)
+        provider, offline_search, by_clip_id = offline_stock(out_dir)
         search = (provider, offline_search)
     from pipeline.timing import TIMER
     stock_dir, photo_dir = media_cache("stock"), media_cache("photos")
@@ -1669,6 +1849,23 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                                           fdir, r.animate(page, fdir, round(secs * fps), fps, intro=intro),
                                           secs, dest, w, h, fps, drift=CARD_DRIFT),
                                       (n, s, secs, dest))
+                elif s.kind == "gulfmap":
+                    from pipeline.post import gulfmap
+                    title, places, _links = gulfmap.parse(s.payload)
+                    if lang == "en" and ARABIC.search(s.payload):
+                        clips[n] = house(n, s, secs, dest, title, "Arabic on a Gulf map card in an English week")
+                        continue
+                    page = gulfmap.gulfmap_html(s.payload, w, h, theme)
+                    intro = gulfmap.intro_seconds(len(places))
+                    fdir = work / f"shot_{n:03d}_frames"
+                    unknown = [p for p in places if gulfmap.lookup(p) is None]
+                    s.notes.append(f"Gulf map «{title}» ({len(places)} places"
+                                   + (f"; not on the map: {', '.join(unknown)}" if unknown else "") + ")")
+                    clips[n] = cached(("gulfmap", page), need, made_frames,
+                                      lambda r, page=page, fdir=fdir, secs=secs, dest=dest, intro=intro: card_clip(
+                                          fdir, r.animate(page, fdir, round(secs * fps), fps, intro=intro),
+                                          secs, dest, w, h, fps, drift=CARD_DRIFT),
+                                      (n, s, secs, dest))
                 elif s.kind == "number":
                     fig, _, label = s.payload.partition("|")
                     fdir = work / f"shot_{n:03d}_frames"
@@ -1749,9 +1946,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                     mine = library_first(n, s, secs, dest) if s.kind == "stock" and not pin else None
                     if mine:
                         clips[n] = mine
-                    if pin and clip_by_id is not None:
+                    if pin and by_clip_id is not None:
                         try:
-                            got = fetch_pinned(pin, s.payload, stock_dir, used, clip_by_id, w)
+                            got = fetch_pinned(pin, s.payload, stock_dir, used, by_clip_id, w)
                         except Exception as exc:  # noqa: BLE001 — the search takes over
                             log.warning("Pinned clip %s failed: %s", pin, exc)
                         if got:
@@ -1775,8 +1972,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
                             clips[n] = stock_clip(got[0], secs, dest, w, h, fps)
                         stock_used.append({"shot": n, "start": round(s.start, 1), "end": round(s.end, 1),
                                            "search": s.payload, "id": got[1].get("id"), "url": got[1].get("url")})
-                        if got[1] not in credits:
-                            credits.append(dict(got[1], provider=search[0]))
+                        credit = dict(got[1], provider=clip_provider(got[1], search[0] if search else "stock"))
+                        if credit not in credits:
+                            credits.append(credit)
                     elif not mine:
                         clips[n] = house(n, s, secs, dest, s.payload, "no stock key" if not search else "no stock result")
             except Exception as exc:  # noqa: BLE001 — one bad asset must not sink the episode
@@ -1850,7 +2048,9 @@ def build(shots: list, items: list[NewsItem], cfg: dict[str, Any], out_dir: Path
     from pipeline.post.shot_gate import fallbacks_md   # the draft's report lists them too (W51 draft, 2026-12-14)
     (out_dir / "fallbacks.md").write_text(fallbacks_md(out_dir, ROOT), encoding="utf-8")
     (out_dir / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out_dir / "photos_used.json").write_text(json.dumps(sorted(c["title"] for c in credits if c.get("provider") == "Wikimedia Commons"),
+    # the Commons photos shown (a Commons video clip is recorded with the stock clips, by its id, in stock_used.json)
+    (out_dir / "photos_used.json").write_text(json.dumps(sorted(c["title"] for c in credits if c.get("provider") == "Wikimedia Commons"
+                                                                and not str(c.get("id") or "").startswith("commons_")),
                                                          ensure_ascii=False), encoding="utf-8")
     log.info("Visuals: %d card clips reused from the last run", reused)
     log.info("Visuals: %d clips made, %d shots fell back to the face, %d stock credits",

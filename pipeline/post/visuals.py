@@ -237,7 +237,7 @@ HOUSE_EXTRA = ["glowing fiber optic cables, macro",
                "server room corridor, slow walk"]
 
 
-CHARTS = ("timeline", "map", "list")         # charts.yaml explainer charts (2026-11-30); a list card builds in like one (2026-12-15)
+CHARTS = ("timeline", "map", "list", "gulfmap")  # charts.yaml explainer charts (2026-11-30); list and Gulf map cards build in like one (2026-12-15)
 CARDS = ("source", "number", "title") + CHARTS
 
 
@@ -415,7 +415,7 @@ def lint(shots: list[Shot], std: dict[str, Any] | None = None) -> dict[str, Any]
             elif s.seconds > hi_c + 1.5:
                 warnings.append(f"{s.seconds:.0f}s {s.kind} chart at {s.start:.0f}s (max {hi_c}s)")
     kinds = {k: sum(1 for s in shots if s.kind == k) for k in ("source", "number", "title", "stock", "photo", "generated", "motion",
-                                                                   "timeline", "map")}
+                                                                   "timeline", "map", "list", "gulfmap")}
     return {"face_share": round(share, 3), "shots": len(shots), "kinds": kinds,
             "corner": sum(1 for s in shots if s.mode == "corner"), "warnings": warnings}
 

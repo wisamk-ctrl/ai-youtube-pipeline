@@ -52,6 +52,14 @@ shot-list check enforces its numbers. Change it here only.
 - **Several things named in one line get one list card** (founder 2026-12-15): `[Visual: list <title> | item | …]`,
   2–6 short items numbered in the order they are said, building in one by one, held 6–10 s like a chart; e.g. the six
   layers, the four reasons, the three takeaways.
+- **Several Gulf places named in one line get one Gulf map card** (founder 2026-12-15):
+  `[Visual: gulfmap <title> | place | …]`, 2–8 places in the order they are said. An outline of the Arabian Peninsula
+  and the Gulf coast in the theme's colours; each place lights up in turn as a pulsing dot with its name (as written,
+  in the episode's language), held 6–10 s like a chart. The map zooms to the northern emirates, the UAE, the Gulf or
+  the whole peninsula, whichever holds every place. `A → B` draws a link that draws in (a cable, a deal, a
+  connection); a place beyond the map (Italy, the US) is an arrow at the edge with its name, never plotted. A name
+  the map does not know is listed beside it. E.g. Khazna's sites in Abu Dhabi, Dubai and Ajman; the GCC grid; cloud
+  regions in Saudi Arabia, Qatar, the UAE, Bahrain and Oman. (`[Visual: map <id>]` is the charts.yaml relationship map.)
 - **Cards animate**: a ~1 s intro (the card lifts in, the key line's gold highlight sweeps from the
   right, the source line appears; a number counts up), then a slow push-in that drifts sideways.
   Never a frozen still.
@@ -97,12 +105,16 @@ shot-list check enforces its numbers. Change it here only.
   `[Visual: map g42-family]`; only ids that file holds (schema in `pipeline/post/charts.py`).
 - `[Visual: list <title> | <item> | <item>]` — several things on one card, e.g.
   `[Visual: list ست طبقات | الشرايح | مراكز البيانات | الكلاود | الموديلات | البيانات | الناس]`.
+- `[Visual: gulfmap <title> | <place> | <place>]` — Gulf places lighting up on a map, e.g.
+  `[Visual: gulfmap مواقع خزنة | أبوظبي | دبي | عجمان]`, `[Visual: gulfmap Khazna | Abu Dhabi → Italy | Dubai]`.
 - `[Corner: <same forms as Visual>]` — that visual with the presenter in the corner circle (full-screen while the circle is off).
 Each marker sits on its own line directly before the sentence where the shot starts. A shot
 lasts until the next shot marker.
 
 ## Fallbacks (the episode never fails for want of a picture)
-- Stock footage comes from Pixabay (Pexels if configured instead). A hit must share a tag with
+- Stock footage comes from Pixabay (Pexels if configured), then Wikimedia Commons video (founder 2026-12-15: real,
+  freely licensed footage, above all of Gulf places; reusable licences only, credited by author and licence like a
+  Commons photo, and only where the file names the place asked for). A hit must share a tag with
   the query and carry no off-brand subject (people, food, animals, nature, fantasy) the query did not
   ask for; among relevant hits the most relevant wins, animation first on a tie. No key, or no result: the shot becomes a generated tech animation
   (a moving network of nodes in the brand colours, no text), never a face shot.

@@ -125,7 +125,7 @@ def too_short(recs: list[dict[str, Any]], minimum: float) -> list[dict[str, Any]
              "severity": "minor", "confidence": 1.0, "seen": ""} for r in recs if r["seconds"] < minimum - 0.05]   # 2.99 s is 3 s
 
 
-CARDS = ("number", "title", "source", "timeline", "map")   # charts build in: looked at once built
+CARDS = ("number", "title", "source", "timeline", "map", "list", "gulfmap")   # charts and build-in cards: looked at once built
 
 
 def frame_times(recs: list[dict[str, Any]], sting: tuple[float, float] | None) -> list[tuple[int, float]]:

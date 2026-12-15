@@ -412,7 +412,8 @@ def phase_post(cfg: dict, out: Path, shorts_arg: str | None) -> None:
         with TIMER.stage("edited cut"):
             base = edit.compose(video, shots, clips, cfg, out,
                                 sections=section_times(script, result["srt"], cfg["scripting"]["words_per_minute"]))
-        skip = [(s.start, s.end) for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title", "source", "timeline", "map")]
+        skip = [(s.start, s.end) for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title", "source", "timeline", "map",
+                                                                                          "list", "gulfmap")]
         accents = [s.start for n, s in enumerate(shots) if n in clips and s.kind in ("number", "title") and s.start > 1.0]
         _check_length("edited cut", base, edit.duration(video))
     brk = _breaking(out)

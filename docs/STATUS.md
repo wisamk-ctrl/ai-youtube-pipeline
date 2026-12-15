@@ -105,6 +105,15 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   founder makes them from the list in the Review issue). The shot list flags repeated stock and long digital runs.
   First used from W48.
 
+## Built 2026-12-15 (founder: more real footage, map cards)
+- **Wikimedia Commons video** as a third stock library (`visuals.stock.providers: [pixabay, pexels, commons]`,
+  `visual_assets.commons_video_search`): no key, asked after Pixabay alongside a keyed library; reusable licences
+  only, the file must name the place asked for; a used clip is credited like a Commons photo (author, licence) in
+  credits.json and the description, and recorded in stock_used.json (`commons_<pageid>`) for the 4-week reuse rule.
+  Not yet seen on a real render: this sandbox cannot reach Commons, so coverage of Gulf places is unmeasured.
+- **Gulf map card** `[Visual: gulfmap <title> | <place> | …]` (`pipeline/post/gulfmap.py`): an outline of the
+  peninsula and the Gulf, places lighting up in order, `A → B` links, edge arrows for places beyond the map.
+
 ## W51: 4K render moved to Friday 18 Dec (founder 2026-12-14)
 - **No 4K render before Friday.** First the news is updated. Then the founder decides what changes in the episode.
 - **Where the draft stands (14 Dec).** The latest 720p draft passed the second x10 pass (run 49366776734; PRs #348,
