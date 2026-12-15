@@ -70,6 +70,56 @@ Fix the opening first (TikTok test 1, until 23 Dec), then spend on one platform:
 - Episodes lose half their viewers by 33-37 s (`retention.csv`).
 - Pace: about 2 subscribers and 0.7 long-form watch hours a day.
 
+## What is clicking, per channel (content read, 15 Dec)
+
+Per-post figures read in Chrome on 15 Dec (TikTok Studio, all 53 posts; Meta content table, 30 days; LinkedIn top
+posts, 28 days) and `data/dashboard/youtube_videos.csv`. Topic groups and medians computed in code by title keywords.
+Samples are small (5-50 posts a group): read these as leads to test, not laws.
+
+### Across channels
+- **Security and money stories beat product launches** on TikTok, Facebook and YouTube Shorts. Breaches, outages,
+  stock falls and revenue misses get 2-10x the views of "X opens model Y" stories.
+- **Arabic beats English per post** on TikTok, Facebook and long-form YouTube, while we post about 8 English clips
+  for each Arabic one.
+- **Nobody watches past the opening**, whatever the topic: 1-10 s average play everywhere except a few YouTube Shorts.
+
+### TikTok (53 posts)
+- Top: DoorDash breach 1,085, OpenAI PHP flaws 1,020, Arabic Mira Lab clip 504, OpenAI pays locals 474, Anthropic
+  below IPO price 465, Air Force cloud breach 434 and 418, Teams outage 433, Nvidia halts Asia chips 382.
+- Arabic news Shorts of 11 Dec: 315-344 views each. The same four stories in English: 83-205.
+- Bottom: first posts of 17-20 Nov (0-2 views, 44-59 s long, new account); CellGemma, Groq CEO, Amazon Ergo and the
+  FAA outage on 3-4 Dec (1-2 views each, posted in a 9-clip day; cause of the hold-back not confirmed).
+- Why (inference): a concrete threat or a money loss is a reason to stop scrolling; a model launch is not. Arabic AI
+  news has far fewer competing clips.
+
+### Instagram (48 Reels)
+- Flat: medians 17-27 in every group (topic, language, question caption). No breakout.
+- The Reels Instagram pushed furthest (Amazon Ergo 120, Claude data centres 114) held people 1 s. The Arabic US-attacks
+  Reel reached 124 and held 10 s, the best hold on Instagram.
+- Why (inference): Instagram tests each Reel on non-followers and drops it on the first-second swipe. With 21
+  followers there is no base to carry a Reel.
+
+### Facebook (54 Reels)
+- Security Reels median 36 views against 20 overall; Arabic 36 against English 20.
+- Top: PHP flaws 297, Oracle stock -61% 214, Jensen Huang at Congress 198, Arabic US-attacks 132, DoorDash 105.
+- Episode clips (Mira Lab, GITEX) median 4. Question captions 23 against 14 without.
+- Why (inference): Facebook's older, business-minded viewers share warnings (11 shares) but do not follow a Page
+  they have never heard of.
+
+### LinkedIn (50 posts)
+- Top: the two episode posts written as a story with a question (744, 684). Then written news posts with a Gulf angle:
+  UAE-US AI campus 238, UAE data-centre law episode 233, Microsoft outage 219, the Arabic episode post 208.
+- Most single news posts: 40-130.
+- Why (inference): it is your own network of senior IT people, reading your words under your name.
+
+### YouTube
+- Shorts: Arabic Mira Lab clip 253 (top). Copilot deadline 114 views with 90% viewed; OpenAI revenue 92 views, 89%.
+  Altman power limits 102, Jensen at Congress 95. Model launches 13-25. Shorts brought 3 subscribers in all.
+- Episodes: Mira/NVIDIA 95, Arabic data-centres 76, Arabic UAE-80,000 63, English UAE-80,000 49, Arabic GITEX 31,
+  English GITEX 13, English data-centres 12. Arabic episodes beat their English twins in each pair except week 1.
+- Why (inference): titles that list three stories ("X, Y and Z") name no single reason to click; half the viewers
+  are gone by 33-37 s; the Shorts feed sends US viewers who do not subscribe to a Gulf show.
+
 ## Monetisation: where the money can realistically come from
 
 | Source | Rule | Where the channel stands | Realistic? |
