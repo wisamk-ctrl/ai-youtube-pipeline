@@ -1,0 +1,33 @@
+{
+  "slug": "share-order-book",
+  "key": "glass order wall filling with gold allocation bars, night hall",
+  "says": "An empty allocation hall at night. Rows of trading desks with dark monitors face a huge glass wall, and the wall holds three abstract order books. In each row, an azure demand bar slides in, then a gold allocation bar grows into it and settles. Then the row fades and a new order arrives. The books keep filling while the room sleeps: demand comes in and shares are handed out.",
+  "topics": [
+    "IPO share allocation",
+    "sovereign wealth funds ordering shares",
+    "oversubscribed listings",
+    "stock market debut",
+    "anchor and cornerstone investors",
+    "investment flows into AI companies",
+    "book building",
+    "funding rounds and capital raising",
+    "institutional demand",
+    "Gulf capital markets"
+  ],
+  "avoid": "Lines that name a real exchange, bank, fund or ticker (the wall shows no text, digits or logos); lines about a price crash, losses or panic selling (the mood is calm and the bars only fill); lines about retail traders or busy trading floors (the hall is empty); lines about crypto, chips, data centres or power.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": [
+    "#D9B13B (gold allocation bars: the one thing that matters)",
+    "#3B82F6 (azure demand bars and end caps)",
+    "#22D3EE (small investor dots at the start of each row, a few PC status LEDs)",
+    "#F59E0B (a few PC status LEDs)",
+    "warm white 3000K (downlight pools on the desks, wall-washers on the walnut)",
+    "indigo #4C46C8 ambient and #4A5FD8 city glow through the windows"
+  ]
+}
