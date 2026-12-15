@@ -2,10 +2,10 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (34 with views; median 25 views in the first two days)
+## Shorts (33 with views; median 25 views in the first two days)
 
 Drew the most:
-- مختبر ميرا: وكلاء الحكومة أمام الجمهور (258)
+- مختبر ميرا: وكلاء الحكومة أمام الجمهور (259)
 - Microsoft Sets Copilot Deadline (114)
 - Jensen Huang Faces Congress (76)
 - Sam Altman Urges AI Power Limits (76)
@@ -19,8 +19,8 @@ Drew the least:
 - G42 Completes First 200MW Phase (3)
 
 Names in the title (in 3+ Shorts), by median views against 25 overall:
-- Microsoft: 35 over 4 Shorts
-- OpenAI: 25 over 7 Shorts
+- Microsoft: 34 over 4 Shorts
+- OpenAI: 24 over 6 Shorts
 - Outage: 15 over 3 Shorts
 
 Watched furthest (average share viewed):
