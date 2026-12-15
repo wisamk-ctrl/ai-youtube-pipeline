@@ -10,6 +10,7 @@ By the end, you'll know what sovereign AI really means, layer by layer.
 [Pause]
 
 [Face]
+[On-Screen Text: Recorded 15 December 2026]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Pause]
@@ -50,7 +51,7 @@ In plain words, no other country's law should be able to reach the data or the m
 [Visual: list Carnegie: a state's ability to | Design | Develop | Govern]
 The Carnegie Endowment, a Washington think tank, puts it in similar terms.
 It speaks of a nation's ability to "independently design, develop, and govern AI systems."
-[Visual: stock engineers reviewing a system design on a whiteboard]
+[Visual: title Who makes everything alone?]
 Notice what none of these definitions says: that a country must make everything itself.
 
 [Visual: list The AI stack: six layers | Chips | Data centres | Cloud | Models | Data | People]
@@ -92,7 +93,7 @@ Brookings, another US think tank, calls it a range of strategies for making inde
 
 [On-Screen Text: Tony Blair Institute: sovereignty "is about strategic agency, not self-sufficiency"]
 
-[Visual: stock think tank researchers in a conference room]
+[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
 The Tony Blair Institute, another think tank, says it "is about strategic agency, not self-sufficiency."
 [Visual: photo Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs]
 And Muhanad Seloom, writing for the Middle East Council on Global Affairs, offers a clear test. Sovereignty, he writes, is "the capacity to make consequential choices without another party's permission."
@@ -106,7 +107,7 @@ Brookings goes further. It finds that "full-stack AI sovereignty is structurally
 Full-stack means owning every layer, from the chips to the people. [Pause]
 [Visual: title Managed interdependence]
 So Brookings and Carnegie both recommend something called "managed interdependence."
-[Visual: stock two business partners reviewing a contract together]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 It means accepting that you depend on others, but choosing your partners and negotiating the terms.
 Keep that phrase in mind. It comes back at the end.
 
@@ -118,7 +119,9 @@ Keep that phrase in mind. It comes back at the end.
 If no country can own every layer, why is everyone chasing it?
 
 [Visual: list Four motives | National security | Economic competitiveness | Language and culture | A say in global rules]
-Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules. Carnegie says these motives point to a deeper concern: dependence.
+Brookings lists four motives: national security, economic competitiveness, getting your language and culture into AI, and influence over global AI rules.
+[Visual: stock network traffic jamming at a gateway ring]
+Carnegie says these motives point to a deeper concern: dependence.
 
 [Visual: stock government data centre with secure access control]
 Each motive has a plain meaning. National security means, for example, keeping a country's sensitive data out of foreign hands.
@@ -128,7 +131,7 @@ Economic competitiveness means new industries and new income.
 The UAE's national AI strategy, for example, speaks of up to 335 billion dirhams in extra growth.
 [Visual: stock Arabic keyboard on a laptop close-up]
 Language and culture means AI that understands how people here actually speak and write.
-[Visual: stock international delegates at a conference table]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 And influence means a seat at the table when the world writes the rules for AI. [Pause]
 [Visual: title Dependence]
 Dependence is the worry behind all four. If one supplier or one government can say no, your plans hang on their answer.
@@ -147,7 +150,7 @@ Remember the figure from the start: the Tony Blair Institute said in early 2026 
 
 [On-Screen Text: NVIDIA GPUs in 52% of tracked AI projects (Carnegie, citing CNAS)]
 
-[Visual: stock Washington DC skyline]
+[Visual: title CNAS: a Washington security think tank]
 Carnegie cites a report by CNAS, a Washington security think tank.
 [Visual: number 52 per cent | of tracked AI projects used NVIDIA chips]
 It says NVIDIA alone supplied the chips for 52 per cent of tracked AI infrastructure projects worldwide.
@@ -158,7 +161,7 @@ It says NVIDIA alone supplied the chips for 52 per cent of tracked AI infrastruc
 Language matters too.
 [Visual: source 678333367e]
 NVIDIA argues that local models trained on local data can reflect regional dialects and cultural context.
-[Visual: stock Arab colleagues talking in a modern office]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 In the Gulf, that would mean Arabic and its dialects.
 
 [Pause]
@@ -183,7 +186,7 @@ The UAE started early.
 In 2017, the UAE appointed His Excellency Omar Sultan Al Olama as Minister of State for Artificial Intelligence. WAM, the UAE's state news agency, calls that the first federal AI minister.
 [Visual: stock university campus with students walking]
 It founded the university MBZUAI in 2019.
-[Visual: stock digital government services on a tablet]
+[Visual: number 2031 | UAE goal: a leading AI nation]
 Its national strategy aims to make it a leading AI nation by 2031.
 
 [Visual: title Eight objectives, UAE AI strategy 2031]
@@ -211,9 +214,9 @@ That is a choice of partner. And it shapes every layer above the chips.
 
 [On-Screen Text: UAE-US AI Campus, Abu Dhabi: 5GW (unveiled May 2025)]
 
-[Visual: generated vast glowing AI campus of server halls in the desert at night, aerial slow dolly]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 In May 2025, a five-gigawatt UAE-US AI Campus was unveiled in Abu Dhabi.
-[Visual: stock electrical substation at night]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 A gigawatt is a unit of electrical power. The more power a site draws, the more computing it can run.
 [Visual: stock cloud data center corridor]
 WAM, the UAE news agency, reports the campus's computing power is reserved for US hyperscalers, the giant cloud providers, and other approved providers.
@@ -227,7 +230,7 @@ Inside it sits Stargate UAE, a one-gigawatt cluster built by G42 and operated by
 
 [Visual: title Falcon, Jais, K2 Think]
 The UAE has also released open-weight models: the Arabic-focused Falcon and Jais, and K2 Think, a reasoning model.
-[Visual: stock developer downloading AI models on a laptop]
+[Visual: stock open model library, glowing data cubes]
 Open-weight means anyone can download and run them.
 
 [Pause]
@@ -240,12 +243,12 @@ Its National Strategy for Data and AI dates from 2020, and it sets targets for 2
 One is to train about 40 per cent of the workforce in basic data and AI skills.
 [Visual: number about 15,000 + 5,000 | data and AI specialists and experts, 2030 target]
 Another is about 15,000 local data and AI specialists and about 5,000 experts, and about 300 startups. [Pause]
-[Visual: stock Saudi students in a university computer lab]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 Notice where that strategy starts: with people, the top layer of the stack.
 [Visual: title PIF: first for government AI strategy, 2024 Global AI Index]
 PIF, Saudi Arabia's Public Investment Fund, says the 2024 Global AI Index ranked Saudi Arabia first in the world for government AI strategy.
 
-[Visual: stock Riyadh business district towers at night]
+[Visual: title HUMAIN, under the Public Investment Fund]
 In May 2025, Saudi Arabia launched HUMAIN under PIF.
 [Visual: stock low drone pass over data-hall steel frame rising in Saudi desert]
 The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by reducing reliance on oil."
@@ -254,17 +257,17 @@ The fund says HUMAIN builds "the entire AI stack," and supports Vision 2030 "by 
 
 [Visual: title Saudi Arabia's build-out]
 Its partners include NVIDIA, which plans large AI data centres with it.
-[Visual: stock Arabic chatbot conversation on a smartphone]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 HUMAIN's Arabic model, ALLaM, was co-developed with Saudi Arabia's data and AI authority.
 
 [Pause]
 
-[Visual: stock Doha skyline at night]
+[Visual: stock lantern-lit dhows moored before a Gulf skyline at night]
 Qatar's national AI company, Qai, launched in December 2025, under the Qatar Investment Authority.
 
 [Visual: title Qai: invest in AI infrastructure, in Qatar and abroad]
 Its mandate is to "develop, manage and invest in advanced AI infrastructures," in Qatar and internationally.
-[Visual: stock Doha business district towers by day]
+[Visual: title Qatar "slower to invest" than its neighbours]
 The news site Middle East AI News wrote that Qatar "has been slower to invest" than its neighbours.
 
 [Pause]
@@ -293,14 +296,15 @@ Qatar's Minister of Communications and Information Technology, His Excellency Mo
 
 [Visual: list Three routes compared | UAE: early US partners | Saudi: one national champion | Qatar: later start, investment]
 So put the three side by side.
-[Visual: stock Abu Dhabi corniche skyline at dusk]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 The UAE moved early and picked its partners: Microsoft, OpenAI and other US firms.
-[Visual: stock King Abdullah Financial District towers Riyadh]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 Saudi Arabia built one national champion for the whole stack.
-[Visual: stock West Bay Doha towers at dusk]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 Qatar started later, and leans on investment and partners, alongside its own Arabic model. [Pause]
 [Visual: title Frontier adjacency through accelerated state investment]
 The Tony Blair Institute has a name for the UAE's route: "frontier adjacency through accelerated state investment."
+[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 In plain words, stay close to the cutting edge by spending state money fast.
 [Visual: title Still dependent on foreign chips and frontier models]
 But it adds that the UAE "remains dependent on foreign chips and frontier models."
@@ -314,9 +318,9 @@ Next, the rulebook that decides who gets the chips, and a deadline that runs to 
 
 [Visual: stock shipping containers at a port terminal]
 Export controls are rules on which countries may buy sensitive technology.
-[Visual: stock Washington DC Capitol building]
+[Visual: photo United States Capitol | The US Capitol, Washington]
 In January 2025, the Biden administration issued the AI Diffusion Rule. It sorted countries into three tiers.
-[Visual: stock customs officer inspecting cargo]
+[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 Countries in the middle tier would have faced chip limits, many for the first time.
 
 [Visual: source 026f9946cb]
@@ -333,7 +337,7 @@ The Commerce Department later said the rule would have downgraded "dozens of cou
 It was never enforced.
 [Visual: source 026f9946cb]
 In May 2025, the Commerce Department told officials not to enforce it.
-[Visual: stock officials signing an agreement at a table]
+[Visual: title Deals, country by country]
 Instead came country-by-country deals.
 
 [Pause]
@@ -381,7 +385,7 @@ The law firm Morgan Lewis notes that the rule does not define what "become US co
 It adds that the rule "does not generally ease exports" to anyone outside the approved list.
 [Visual: title Other UAE firms can apply: 30-day review]
 Other UAE firms can apply to be added. The law firm Akin Gump says Commerce reviews those requests within 30 days. [Pause]
-[Visual: stock bank operations room with analysts at screens]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 Picture a made-up bank in Dubai that wants to run AI inside the country.
 [Visual: stock cloud data center server aisle with blue lighting]
 Say it rents computing from an approved US firm, such as Microsoft or Amazon. The chips reach that firm's UAE data centres without a licence.
@@ -413,7 +417,7 @@ Comments on the rule are open until 19 January 2027, so details can still change
 
 [Visual: title Licence needed, approval presumed]
 According to the consultancy EY, the UAE still needs a licence, but approval is presumed.
-[Visual: stock office workers in a modern Abu Dhabi tower]
+[Visual: title Approved companies: exemption continues]
 And its approved companies keep their exemption. That is where things stand in mid-December 2026.
 
 [Pause]
@@ -421,7 +425,7 @@ And its approved companies keep their exemption. That is where things stand in m
 The Tony Blair Institute sums up the bargain.
 [Visual: stock secure server room with locked cabinets]
 The UAE gets "secure access to US frontier compute by accepting export controls and limits on Chinese collaboration."
-[Visual: stock supercomputer cluster with glowing lights]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 Frontier compute means the most advanced AI chips and data centres.
 
 [Pause]
@@ -433,7 +437,7 @@ Brookings, in a paper funded by Google.org, looks at these deals from the Americ
 [Visual: title Risk: host states gain "structural leverage"]
 One risk it lists is long-term dependency, with host states gaining "structural leverage."
 That means bargaining power, because American companies' data centres sit on their soil.
-[Visual: stock investment managers reviewing figures on trading screens]
+[Visual: title Sovereign wealth: the way in]
 It notes that Gulf investors "have been able to use sovereign wealth to take positions in AI infrastructure."
 
 [Pause]
@@ -445,7 +449,7 @@ Finally, the hard question: which layers can a country really own?
 
 [Visual: list Brookings warns of | Protectionism | Fragmented standards | Stranded public investment]
 Brookings warns that sovereign AI can become "a vehicle for protectionism," fragmented standards, and "stranded public investment." [Pause]
-[Visual: stock network cables plugged into a server switch]
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
 And analysts at the IISS and Carnegie note that the new partnerships also create new dependencies.
 
 [Visual: title Carnegie: reliance on Washington "in lieu of Beijing"]
@@ -453,6 +457,7 @@ Carnegie is specific about the UAE. It says the country's efforts "have deepened
 In lieu of means instead of. One dependence replaced another. [Pause]
 [Visual: title IISS: jurisdictional dependencies]
 The IISS, the International Institute for Strategic Studies, says the deals bring "jurisdictional, technological and security-related dependencies on the United States."
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 Jurisdictional means whose laws apply, and whose courts can give orders.
 
 [Pause]
@@ -481,14 +486,14 @@ In March 2026, AWS said two of its UAE facilities were "directly struck" by dron
 
 [Visual: stock engineering students in a computer lab]
 And people. The Atlantic Council and Seloom both name talent as a constraint.
-[Visual: stock recruiter interviewing a software engineer]
+[Visual: title The engineer shortage: the real limit]
 Seloom calls the shortage of engineers the region's real limit.
 
 [Visual: title Atlantic Council: "continued reliance on expatriate talent"]
 The Atlantic Council names "continued reliance on expatriate talent" as a trade-off for the UAE.
 [Visual: title Who funded the report: Google; UAE Embassy support for its GeoTech Center]
 It is worth knowing that Google supported that report, and that the Atlantic Council's GeoTech Center also receives UAE Embassy support. [Pause]
-[Visual: stock graduate engineers at a university graduation]
+[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
 This is the layer money alone cannot buy quickly. Engineers take years to train.
 It is also the layer Saudi Arabia's specialist and expert targets are about.
 
@@ -514,7 +519,7 @@ So what does a working plan look like? The Tony Blair Institute offers a simple 
 Control critical systems, such as sensitive data.
 [Visual: stock officials reviewing documents in a government office]
 Steer through regulation, procurement and standards. [Pause]
-[Visual: stock business negotiation at a conference table]
+[Visual: stock three data centers linked by bridges of light]
 And depend on others where there is no choice, but in negotiated, diversified ways.
 
 [Pause]
@@ -523,7 +528,7 @@ And depend on others where there is no choice, but in negotiated, diversified wa
 Here is a made-up example of how that could look: a ministry in Riyadh building an Arabic assistant for citizens.
 [Visual: stock government employees working at computers in an office]
 Control: the citizens' records stay in the country, under Saudi law.
-[Visual: stock official signing a procurement contract]
+[Visual: stock curved archive, gold-edged pages fan beside faceted core]
 Steer: the ministry's contracts set the rules, such as where data is stored and who may access it.
 [Visual: stock imported computer hardware boxes in a warehouse]
 Depend: the chips will come from abroad, and the ministry plans for that openly. [Pause]
@@ -541,13 +546,13 @@ This next part is my personal view, and nothing here is investment advice.
 
 [Pause]
 
-[Visual: stock software sales meeting in an office]
+[Visual: stock data center server racks, blue light, animation]
 From my years selling software across this region, I've learned that renting some layers is no shame.
-[Visual: stock enterprise IT server room]
+[Visual: stock server hall with one dark row of racks]
 Every enterprise I've worked with rents most of the layers it runs on.
-[Visual: stock database code on a monitor]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 No company builds its own database engine. [Pause]
-[Visual: stock IT director in a meeting with a vendor]
+[Visual: stock empty boardroom table, dark blue light]
 But every good CIO asks a vendor one question: what happens if this relationship changes?
 
 [Pause]
@@ -556,8 +561,10 @@ But every good CIO asks a vendor one question: what happens if this relationship
 Countries are no different. Chips, for example: most countries get them from a few suppliers. [Pause]
 [Visual: list Layers that can be owned | Data | Open Arabic models | People]
 But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd look for real sovereignty. [Pause]
-[Visual: stock young Arab engineers coding in an office]
-And it makes me proud that Arabic models are already being built here, by teams in this region. The model built today is impressive, but what lasts is the team that knows how to build the next one.
+[Visual: title Arabic models, built by regional teams]
+And it makes me proud that Arabic models are already being built here, by teams in this region.
+[Visual: title What lasts: the team that builds the next one]
+The model built today is impressive, but what lasts is the team that knows how to build the next one.
 
 [Section: The bottom line]
 
@@ -566,7 +573,7 @@ Three things to remember.
 
 [Visual: title 1. A spectrum]
 First, sovereign AI is a spectrum, not total self-sufficiency.
-[Visual: stock policy experts in a panel discussion]
+[Visual: title Brookings: independent decisions, not autarky]
 As Brookings put it, it's about independent decisions, not autarky.
 [Visual: number more than 90 per cent | of global AI data-centre capacity, US and China]
 Remember the opening figure: the US and China hold more than 90 per cent of global AI data-centre capacity.
@@ -577,7 +584,7 @@ That is the managed interdependence we said we would come back to.
 
 [Visual: title 2. Three routes]
 Second, the UAE, Saudi Arabia and Qatar all have big compute plans and Arabic models.
-[Visual: stock Gulf city skyline aerial at dusk]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 Their routes differ: early US partners, one national champion, and a later start that leans on investment.
 
 [Pause]
