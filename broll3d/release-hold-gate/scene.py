@@ -328,17 +328,17 @@ def mat_crystal(name, core, strength, halo):
     ys = nb.math("SUBTRACT", py, nb.math("MULTIPLY", t, dy))
     along = nb.math("SUBTRACT", 1.0, nb.smooth(nb.math("ABSOLUTE", ys), 0.40, 0.66))
     d2 = nb.math("MULTIPLY", dist, dist)
-    fil = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.026 ** 2)))
+    fil = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.030 ** 2)))
     halo_t = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.10 ** 2)))
     # filament structure: slow beads along the axis
     cmb = nb.n("ShaderNodeCombineXYZ")
     nb.l(nb.math("MULTIPLY", ys, 1.0), cmb.inputs[1])
     beads = nb.noise(cmb.outputs[0], 7.0, 2.0, 0.5)
     # stacked layers: bright nodes every 0.13 m along the core (reads as an ordered internal structure)
-    layers = nb.math("POWER", nb.math("MULTIPLY_ADD", nb.math("COSINE", nb.math("MULTIPLY", ys, 2 * math.pi / 0.13)),
+    layers = nb.math("POWER", nb.math("MULTIPLY_ADD", nb.math("COSINE", nb.math("MULTIPLY", ys, 2 * math.pi / 0.09)),
                                       0.5, 0.5), 3.0)
     corev = nb.math("ADD", nb.math("MULTIPLY", fil, nb.math("MULTIPLY_ADD", beads, 0.8, 0.6)),
-                    nb.math("MULTIPLY", halo_t, nb.math("MULTIPLY_ADD", layers, 0.45, 0.14)))
+                    nb.math("MULTIPLY", halo_t, nb.math("MULTIPLY_ADD", layers, 0.10, 0.24)))
     corev = nb.math("MULTIPLY", corev, along)
     # in-scatter: facets looked into straight glow faintly, varied per facet
     lw = nb.n("ShaderNodeLayerWeight", i_Blend=0.35)
