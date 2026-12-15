@@ -160,7 +160,7 @@ He said the chips would be mostly NVIDIA's, with some from AMD and Cerebras, two
 [Visual: source 0fbb2932e5]
 To get export licences for them, G42 gave security assurances to the US government.
 
-[Visual: stock huge data center complex aerial at sunset]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 The goal is the full 5 gigawatts.
 
 [Visual: number more than 1 gigawatt | New Khazna capacity planned over five years]
@@ -435,7 +435,7 @@ And both Gulf regions, the UAE and Bahrain, were damaged. A backup kept only in 
 [Visual: stock business team meeting in an office with a city view]
 So what does all this mean if you run a business here?
 
-[Visual: stock secure server room with locked cabinets]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 Local cloud regions bring two promises.
 [Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 Microsoft describes them as "local data residency," meaning your data stays in the country, and "low-latency access." [Pause]
@@ -512,7 +512,7 @@ A local cloud region is the starting line, not the finish line. [Pause]
 If your systems live in one zone, that zone is a single point of failure.
 [Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 Spreading critical systems across zones and regions costs money.
-[Visual: stock business owner shaking hands with a customer]
+[Visual: stock bridge laid plank by plank past its gold pillars]
 In my experience, it costs far less than rebuilding customers' trust. [Pause]
 [Visual: stock empty boardroom table, dark blue light]
 So the question for every board is simple: if one building goes dark, does your business keep running?

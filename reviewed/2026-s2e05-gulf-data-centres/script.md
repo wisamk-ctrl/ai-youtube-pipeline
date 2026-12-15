@@ -160,7 +160,7 @@
 [Visual: source 0fbb2932e5]
 وعشان ياخدوا رخص تصدير إلها، جي فورتي تو عطت الحكومة الأمريكية ضمانات أمنية.
 
-[Visual: stock huge data center complex aerial at sunset]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 والهدف الخمسة غيغاواط كاملين.
 
 [Visual: number أكثر من 1 غيغاواط | قدرة جديدة تخطّط لها خزنة خلال 5 سنوات]
@@ -435,7 +435,7 @@
 [Visual: stock business team meeting in an office with a city view]
 طيب، شو يعني كل هاد إذا عندك شركة هون؟
 
-[Visual: stock secure server room with locked cabinets]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 مناطق الكلاود المحلية بتيجي بوعدين.
 [Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 مايكروسوفت بتوصفها إنها "توطين محلي للبيانات"، يعني بياناتك بتضل جوّا البلد، و"وصول بتأخير قليل". [Pause]
@@ -512,7 +512,7 @@
 إذا أنظمتك كلها بمنطقة توفّر وحدة، هاي المنطقة نقطة ضعف، إذا وقعت بيوقع كل إشي.
 [Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 وتوزيع الأنظمة المهمة على كذا منطقة توفّر وكذا منطقة كلاود بيكلّف مصاري.
-[Visual: stock business owner shaking hands with a customer]
+[Visual: stock bridge laid plank by plank past its gold pillars]
 بس من خبرتي، بيكلّف أقل بكتير من إنك ترجّع ثقة زباينك. [Pause]
 [Visual: stock empty boardroom table, dark blue light]
 فالسؤال لكل مجلس إدارة بسيط: إذا بناية وحدة طفت، شغلك بيضل ماشي؟
