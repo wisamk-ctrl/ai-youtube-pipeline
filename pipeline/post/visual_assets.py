@@ -710,14 +710,28 @@ PROVIDERS = {"pixabay": ("PIXABAY_API_KEY", pixabay_search), "pexels": ("PEXELS_
 
 
 def stock_search(cfg: dict[str, Any]):
-    """(provider name, search(query)) for the first configured provider with a key, else None."""
+    """(provider name, search(query)) over every configured provider with a key, in order, else None. Each
+    provider's hits follow the one before it, so the first stays preferred and the next one fills in where it
+    has nothing usable (founder 2026-12-15: "increase real videos"; Pixabay alone ran out once clips used by
+    earlier episodes are never repeated). A provider that errors is skipped for that search."""
     order = cfg.get("visuals", {}).get("stock", {}).get("providers", ["pixabay", "pexels"])
-    for name in order:
-        env, fn = PROVIDERS.get(name, (None, None))
-        key = os.environ.get(env or "", "")
-        if fn and key:
-            return name, (lambda q, fn=fn, key=key: fn(q, key))
-    return None
+    live = [(name, fn, os.environ.get(env, "")) for name in order
+            for env, fn in [PROVIDERS.get(name, ("", None))] if fn and os.environ.get(env or "", "")]
+    if not live:
+        return None
+    if len(live) == 1:
+        name, fn, key = live[0]
+        return name, (lambda q, fn=fn, key=key: fn(q, key))
+
+    def search(q: str) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for name, fn, key in live:
+            try:
+                out += fn(q, key)
+            except Exception as exc:  # noqa: BLE001 — the other provider still answers
+                log.warning("Stock search %s failed for %r: %s", name, q, exc)
+        return out
+    return "+".join(n for n, _, _ in live), search
 
 
 # Off-brand subjects the W45 preview showed (a mermaid, strawberries, a bicycle wheel): a hit tagged

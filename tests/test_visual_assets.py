@@ -155,3 +155,17 @@ def test_a_list_card_names_each_thing_in_order_and_reads_in_its_language():
 def test_a_list_card_counts_as_a_card_for_holding_and_the_shot_check():
     from pipeline.post import shot_gate, visuals
     assert "list" in visuals.CARDS and "list" in visuals.CHARTS and "list" in shot_gate.CARDS
+
+
+def test_stock_search_uses_every_provider_with_a_key_in_order(monkeypatch):
+    """Founder 2026-12-15: more real footage. Pixabay stays first; Pexels fills in where Pixabay has nothing."""
+    from pipeline.post import visual_assets as va
+    monkeypatch.setitem(va.PROVIDERS, "pixabay", ("PIXABAY_API_KEY", lambda q, k: [{"id": "pixabay_1"}]))
+    monkeypatch.setitem(va.PROVIDERS, "pexels", ("PEXELS_API_KEY", lambda q, k: [{"id": "pexels_9"}]))
+    monkeypatch.setenv("PIXABAY_API_KEY", "a")
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    name, search = va.stock_search({})
+    assert name == "pixabay" and [h["id"] for h in search("x")] == ["pixabay_1"]
+    monkeypatch.setenv("PEXELS_API_KEY", "b")
+    name, search = va.stock_search({})
+    assert name == "pixabay+pexels" and [h["id"] for h in search("x")] == ["pixabay_1", "pexels_9"]
