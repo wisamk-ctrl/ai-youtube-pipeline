@@ -58,12 +58,12 @@
 عشان نشوف شو يعني "ذكاء اصطناعي تبعك"، تخيّلوا الذكاء الاصطناعي ست طبقات، فوق بعض. [Pause]
 [Visual: stock GPU chip close-up on a motherboard]
 تحت خالص في الشرايح، المعالجات المتخصّصة اللي اسمها GPU، وهي اللي بتعمل الحسابات التقيلة.
-[Visual: stock data center building exterior at night]
+[Visual: stock data center server racks, blue light, animation]
 وفوقها الداتا سنترات، البنايات المليانة بهالشرايح.
 
 [Pause]
 
-[Visual: stock cloud computing network animation]
+[Visual: stock chips linked by beams of gold light]
 فوق الداتا سنترات في الكلاود، الخدمة اللي بتأجّر قوة الحوسبة هاي.
 [Visual: stock neural network animation, glowing nodes]
 وبعدها الموديلات، يعني أنظمة الذكاء الاصطناعي نفسها.
@@ -122,7 +122,7 @@
 بروكينغز بتعدّ أربع دوافع. الأمن الوطني، والمنافسة بالاقتصاد، ولغتك وثقافتك جوّا الذكاء الاصطناعي، وإنه يكون إلك كلمة بقوانينه العالمية. [Visual: stock network traffic jamming at a gateway ring]
 وكارنيغي بتقول إنه ورا هالدوافع في قلق أعمق: الاعتماد على الغير.
 
-[Visual: stock government data centre with secure access control]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 كل دافع إله معنى بسيط. الأمن الوطني يعني مثلاً إنه بيانات الدولة الحسّاسة ما توصل لإيد أجنبية.
 [Visual: title نمو أبعد من النفط والغاز]
 والمنافسة بالاقتصاد يعني صناعات جديدة ومدخول جديد.
@@ -167,7 +167,7 @@
 
 [Visual: stock solar farm in the desert]
 والخليج كمان عنده ميزة طبيعية.
-[Visual: stock power plant transmission towers in the desert]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 معهد توني بلير بيحط الإمارات والسعودية بين الدول اللي عندها ميزة أساسية بالطاقة، بتخدم الذكاء الاصطناعي.
 [Visual: stock high voltage power lines at dusk]
 والذكاء الاصطناعي بيشتغل عالكهربا، وكتير كهربا.
@@ -190,7 +190,7 @@
 
 [Visual: title ثمانية أهداف، استراتيجية الإمارات للذكاء الاصطناعي 2031]
 الاستراتيجية فيها تمان أهداف. أولها إنها "تبني سمعة إنها وجهة للذكاء الاصطناعي."
-[Visual: stock international business people arriving at a modern office lobby]
+[Visual: stock mobile network towers over a city at night, gold signal waves]
 والتاني إنها "تطوّر بيئة خصبة للذكاء الاصطناعي." يعني الخطة بتبلّش بإنها تجيب شركات وناس.
 
 [Pause]
@@ -245,7 +245,8 @@
 [Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 وانتبهوا من وين بتبلّش هالاستراتيجية: من الناس، الطبقة اللي فوق خالص.
 [Visual: title PIF: الأولى في استراتيجية الحكومة للذكاء الاصطناعي، مؤشر 2024]
-وصندوق الاستثمارات العامة السعودي، بي آي إف{PIF}، بيستشهد بمؤشر الذكاء الاصطناعي العالمي لسنة 2024. وحسب الصندوق، المؤشر حطّ السعودية الأولى بالعالم باستراتيجية الحكومة للذكاء الاصطناعي.
+وصندوق الاستثمارات العامة السعودي، بي آي إف{PIF}، بيستشهد بمؤشر الذكاء الاصطناعي العالمي لسنة 2024. [Visual: stock glowing sphere of connections, AI model]
+وحسب الصندوق، المؤشر حطّ السعودية الأولى بالعالم باستراتيجية الحكومة للذكاء الاصطناعي.
 
 [Visual: title هيوماين، تحت صندوق الاستثمارات العامة]
 وبأيار 2025، السعودية أعلنت عن هيوماين{HUMAIN}، تحت صندوق الاستثمارات العامة.
@@ -297,7 +298,7 @@
 طيب، خلّينا نحطّ التلاتة جنب بعض.
 [Visual: stock Drone over a Gulf corniche at blue hour]
 الإمارات تحرّكت بكّير، واختارت شركاءها: مايكروسوفت وأوبن إيه آي وشركات أمريكية تانية.
-[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
+[Visual: stock exploded isometric tower of four slabs, gold cables]
 والسعودية أسّست شركة وطنية وحدة، لكل الطبقات.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 وقطر بلّشت مِتْأَخِّرة، ومعتمدة عالاستثمار والشركاء، مع موديلها العربي الخاص. [Pause]
@@ -453,6 +454,7 @@
 
 [Visual: title كارنيغي: اعتماد على واشنطن "بدل بكين"]
 وكارنيغي بتحكي بالتحديد عن الإمارات. بتقول إنه جهودها "عمّقت اعتماد الإمارات على واشنطن، بدل بكين."
+[Visual: stock bridge laid plank by plank past its gold pillars]
 يعني اعتماد راح، واعتماد تاني إجا مكانه. [Pause]
 [Visual: title IISS: اعتماد على قوانين وقضاء أمريكا]
 ومعهد آي آي إس إس بيقول إنه الصفقات بتجيب "اعتماد قانوني وتكنولوجي وأمني على أمريكا."
@@ -585,7 +587,7 @@
 
 [Visual: title 3. شرائح بشروط]
 تالتاً، الشرايح المتقدّمة بتيجي بشروط. ولجي فورتي تو وكور فورتي تو، في ساعة بتعدّ لحد ستة نيسان، [Pause] سنة 2027.
-[Visual: stock rows of AI servers in a data center aisle]
+[Visual: stock server hall with one dark row of racks]
 وعشان هيك، الاختبار المفيد هو: أي طبقات إنت ماسكها، وأي طبقات مستأجرها.
 
 [Pause]

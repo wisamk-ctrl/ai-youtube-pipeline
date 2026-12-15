@@ -58,12 +58,12 @@ Notice what none of these definitions says: that a country must make everything 
 To see what "your own AI" involves, picture AI as a stack, six layers high. [Pause]
 [Visual: stock GPU chip close-up on a motherboard]
 At the bottom are chips, the specialised processors called GPUs that do the heavy maths.
-[Visual: stock data center building exterior at night]
+[Visual: stock data center server racks, blue light, animation]
 Above them sit data centres, the buildings full of those chips.
 
 [Pause]
 
-[Visual: stock cloud computing network animation]
+[Visual: stock chips linked by beams of gold light]
 Then comes the cloud, the service that rents that computing out.
 [Visual: stock neural network animation, glowing nodes]
 Then the models, the AI systems themselves.
@@ -123,7 +123,7 @@ Brookings lists four motives: national security, economic competitiveness, getti
 [Visual: stock network traffic jamming at a gateway ring]
 Carnegie says these motives point to a deeper concern: dependence.
 
-[Visual: stock government data centre with secure access control]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 Each motive has a plain meaning. National security means, for example, keeping a country's sensitive data out of foreign hands.
 [Visual: title Growth beyond oil and gas]
 Economic competitiveness means new industries and new income.
@@ -168,7 +168,7 @@ In the Gulf, that would mean Arabic and its dialects.
 
 [Visual: stock solar farm in the desert]
 The Gulf also has a natural edge.
-[Visual: stock power plant transmission towers in the desert]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 The Tony Blair Institute names the UAE and Saudi Arabia among countries with structural energy advantages for AI.
 [Visual: stock high voltage power lines at dusk]
 AI runs on electricity, and lots of it.
@@ -191,7 +191,7 @@ Its national strategy aims to make it a leading AI nation by 2031.
 
 [Visual: title Eight objectives, UAE AI strategy 2031]
 The strategy sets eight objectives. The first is to "build a reputation as an AI destination."
-[Visual: stock international business people arriving at a modern office lobby]
+[Visual: stock mobile network towers over a city at night, gold signal waves]
 The second is to "develop a fertile ecosystem for AI." In other words, the plan starts by attracting companies and people.
 
 [Pause]
@@ -298,7 +298,7 @@ Qatar's Minister of Communications and Information Technology, His Excellency Mo
 So put the three side by side.
 [Visual: stock Drone over a Gulf corniche at blue hour]
 The UAE moved early and picked its partners: Microsoft, OpenAI and other US firms.
-[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
+[Visual: stock exploded isometric tower of four slabs, gold cables]
 Saudi Arabia built one national champion for the whole stack.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 Qatar started later, and leans on investment and partners, alongside its own Arabic model. [Pause]
@@ -454,6 +454,7 @@ And analysts at the IISS and Carnegie note that the new partnerships also create
 
 [Visual: title Carnegie: reliance on Washington "in lieu of Beijing"]
 Carnegie is specific about the UAE. It says the country's efforts "have deepened the UAE's reliance on Washington in lieu of Beijing."
+[Visual: stock bridge laid plank by plank past its gold pillars]
 In lieu of means instead of. One dependence replaced another. [Pause]
 [Visual: title IISS: jurisdictional dependencies]
 The IISS, the International Institute for Strategic Studies, says the deals bring "jurisdictional, technological and security-related dependencies on the United States."
@@ -587,7 +588,7 @@ Their routes differ: early US partners, one national champion, and a later start
 
 [Visual: title 3. Chips with conditions]
 Third, advanced chips come with conditions, and for G42 and Core42, a clock that runs to 6 April 2027.
-[Visual: stock rows of AI servers in a data center aisle]
+[Visual: stock server hall with one dark row of racks]
 That is why the useful test is which layers you control, and which you rent.
 
 [Pause]

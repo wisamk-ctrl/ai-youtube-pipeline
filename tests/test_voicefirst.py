@@ -244,3 +244,18 @@ def test_an_opening_shot_plays_in_the_lead_in_and_the_face_follows(tmp_path, mon
     r, g, b = pixel(0.7)
     assert r > 200 and g < 60 and b < 60                                          # the red opening shot
     assert pixel(2.5) != (r, g, b)                                                # then the face clip (testsrc)
+
+
+def test_a_week_can_hold_a_longer_face_passage(tmp_path, monkeypatch):
+    """Founder 2026-12-15: his personal view on camera, about 60 words; the channel's 32 cut it at 11 s."""
+    import run_pipeline as rp
+    week = tmp_path / "reviewed" / "2026-s9e01-x"
+    week.mkdir(parents=True)
+    (week / "speech.yaml").write_text("face_words_max: 80\n", encoding="utf-8")
+    monkeypatch.setattr(rp, "ROOT", tmp_path)
+    cfg = {"video": {"voicefirst": {"face_words_max": 32}}}
+    rp._face_words_from_style(cfg, tmp_path / "output" / "2026-s9e01-x")
+    assert cfg["video"]["voicefirst"]["face_words_max"] == 80
+    style = {"face_words_max": 80}
+    rp._timing_from_style(cfg, style)
+    assert "face_words_max" not in style            # never sent to the voice as a delivery setting

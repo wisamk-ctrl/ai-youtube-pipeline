@@ -610,6 +610,17 @@ def phase_direct(cfg: dict, out: Path) -> None:
     _shotlist(cfg, out, script, count_spoken_words(script) / cfg["scripting"]["words_per_minute"] * 60, None)
 
 
+def _face_words_from_style(cfg: dict, out: Path) -> None:
+    """reviewed/<week>/speech.yaml `face_words_max`: the most words one face chunk holds this week, set before the
+    voice pack is cut (founder 2026-12-15: his personal view, about 60 words, on camera; the channel's 32 cut it at
+    11 s and the rest fell back to the house animation)."""
+    import yaml
+    f = ROOT / "reviewed" / out.name / "speech.yaml"
+    words = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("face_words_max") if f.exists() else None
+    if words:
+        cfg.setdefault("video", {}).setdefault("voicefirst", {})["face_words_max"] = float(words)
+
+
 def _timing_from_style(cfg: dict, style: dict) -> None:
     """The timing keys of reviewed/<week>/speech.yaml shape the edit, not the speech: moved into the settings and
     out of `style`. lead_in / lead_out (founder 2026-11-25, the trailer's start), music_fade_in, and tempo (founder
@@ -624,6 +635,8 @@ def _timing_from_style(cfg: dict, style: dict) -> None:
             vf[k] = style.pop(k)
     if "tempo" in style:
         vf[f"tempo_{cfg.get('language', 'ar')}"] = float(style.pop("tempo"))
+    if "face_words_max" in style:   # a longer face passage for one week (founder 2026-12-15: his view on camera)
+        vf["face_words_max"] = float(style.pop("face_words_max"))
     if "music_fade_in" in style:
         cfg.setdefault("post", {}).setdefault("audio", {})["music_fade_in"] = float(style.pop("music_fade_in"))
 
@@ -682,6 +695,7 @@ def phase_assemble(cfg: dict, out: Path, check_only: bool = False, listen_only: 
     import hashlib
     src = hashlib.sha256((out / "script.md").read_bytes()).hexdigest() if (out / "script.md").exists() else ""
     stamp = out / "voice_pack.src"   # the script the pack was cut from: a changed script gets a new pack
+    _face_words_from_style(cfg, out)  # the pack is cut with this week's face length
     if not (out / "voice_pack.json").exists() or (stamp.exists() and stamp.read_text().strip() != src) \
             or (not stamp.exists() and (out / "voice.yaml").exists()):
         phase_voicepack(cfg, out)
