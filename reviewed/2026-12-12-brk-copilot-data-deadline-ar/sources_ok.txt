@@ -1,0 +1,15 @@
+Arabic twin of 2026-12-12-brk-copilot-data-deadline-en, translated automatically 2026-12-15 07:30 UTC. Each line is the English line beside it, checked for added, dropped or changed facts and figures; the sources are the English Short's. Founder to listen before posting.
+- (1) شركة مايكروسوفت{Microsoft} بتقول: مستخدمين كوبايلوت{Copilot} اللي مش ناشطين مطلوب منهم يسجّلوا دخول، وآخر موعد واحد وتلاتين كانون الأول.
+  EN: Microsoft: inactive Copilot users must sign in by December 31.  ← Bangkok Post (f84884853c)
+- (2) إذا فاتهم الموعد، ممكن محادثاتهم وبياناتهم القديمة ما تنتقل معهم، حسب جريدة بانكوك بوست{Bangkok Post}.
+  EN: Miss it, and old chats and data may not migrate, Bangkok Post reports.  ← Bangkok Post (f84884853c)
+- (3) مايكروسوفت بتدمج كوبايلوت تبع المستخدمين العاديين مع مايكروسوفت تلاتمية خمسة وستين كوبايلوت{Microsoft 365 Copilot}.
+  EN: Microsoft is merging consumer Copilot with Microsoft 365 Copilot.  ← Bangkok Post (f84884853c)
+- (4) المحادثات، وتوليد الصور، وبرامج وورد{Word} وإكسل{Excel} وأوتلوك{Outlook}، كلهم رح يصيروا بتطبيق واحد.
+  EN: Chats, image generation, Word, Excel and Outlook move into one app.  ← Bangkok Post (f84884853c)
+- (5) التغيير بيأثّر بالأساس على الحسابات الشخصية، ومنها الحسابات المربوطة بغوغل{Google} أو آبل{Apple}.
+  EN: It mainly hits personal accounts, including ones linked to Google or Apple.  ← Bangkok Post (f84884853c)
+- (6) وكمان زباين كوبايلوت ستوديو{Copilot Studio} عندهم موعد نهائي بتلاتة وعشرين كانون الأول، حسب موقع كومبيوتروورلد{Computerworld}.
+  EN: Copilot Studio customers face a December 23 deadline too, Computerworld reports.  ← Computerworld (9f50ec9fa7)
+- (7) طيب، بعد هالخبر، هل شركتك ممكن تحط كل شغلها بالذكاء الاصطناعي بتطبيق كوبايلوت واحد؟
+  EN: Would your business put all its AI work in one Copilot app?  ← regional line, no facts

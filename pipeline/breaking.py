@@ -461,6 +461,28 @@ def script_md(d: Draft) -> str:
     return "\n".join(out)
 
 
+def load_draft(folder: Path) -> Draft:
+    """The draft `write` saved in reviewed/<week>/, for an Arabic twin made later (founder 2026-12-15: Copilot's)."""
+    meta = yaml.safe_load((folder / "breaking.yaml").read_text(encoding="utf-8")) or {}
+    hooks = (yaml.safe_load((folder / "shorts.yaml").read_text(encoding="utf-8")) or {}).get("hooks") or {}
+    ids = {i["id"] for i in json.loads((folder / "items.json").read_text(encoding="utf-8"))}
+    cites = [[s for s in re.findall(r"\(([^()\s]+)\)", row.partition("←")[2]) if s in ids]
+             for row in (folder / "sources_ok.txt").read_text(encoding="utf-8").splitlines() if row.startswith("- (")]
+    kinds = {"stock": "clip", "title": "title", "number": "number", "photo": "photo"}
+    lines, visual = [], ""
+    for row in (folder / "script.md").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\[Visual: (\w+) (.*)\]$", row.strip())
+        if m:
+            visual = f"{kinds[m[1]]}: {m[2]}"
+        elif row.strip() and not row.startswith("[") and visual:
+            lines.append(Line(text=row.strip(), visual=visual, sources=cites[len(lines)] if len(lines) < len(cites) else []))
+            visual = ""
+    title = str(meta.get("title", ""))
+    return Draft(newsworthy=True, slug=folder.name, title=title, hook=str(hooks.get(title, "")), lines=lines,
+                 question=str(meta.get("question", "")), answer=str(meta.get("answer", "")),
+                 hashtags=list(meta.get("hashtags") or []), linkedin=str(meta.get("linkedin", "")))
+
+
 def keep_usage(folder: Path, pricing: dict[str, Any] | None) -> None:
     """What this Short's script cost in tokens and dollars, beside its other files, then the meter starts
     again for the next one. Never stops a Short: the numbers are a record, not a gate."""

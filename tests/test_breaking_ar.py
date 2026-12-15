@@ -329,3 +329,13 @@ def test_an_approved_twin_is_reported_as_waiting_not_as_posted(tmp_path):
     q.write_text(json.dumps([{"week": "x-ar", "due": "2026-12-06T14:00:00Z", "after": "x-en#1", "after_minutes": 60}]))
     line = breaking_issue.queued_line("x-ar", q)
     assert "2026-12-06 14:00 UTC" in line and "x-en#1" in line
+
+
+def test_the_question_carries_no_yes_or_no_tag():
+    # Founder 2026-12-15 (Meta outage Short): never «نعم أم لا» on screen, nor «آه ولا لأ» in the voice.
+    for where in ("spoken", "caption"):
+        lines = ar_draft().lines
+        setattr(lines[-1], where, getattr(lines[-1], where).rstrip("؟?") + (" آه ولا لأ؟" if where == "spoken" else ": نعم أم لا؟"))
+        assert any("yes or no" in p for p in breaking_ar.mechanical(ar_draft(lines=lines), good_draft(_ids()))), where
+    assert any("yes or no" in p for p in
+               breaking_ar.mechanical(ar_draft(question="هل تثق شركتك بمزوّد واحد: نعم أو لا؟"), good_draft(_ids())))

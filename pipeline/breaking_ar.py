@@ -140,7 +140,7 @@ Two registers:
   percentages in colloquial words («خمسين مليار دولار»، «تمانية فاصلة سبعة بالمية»); years in digits. A foreign name
   or company: Arabic letters with the Latin in braces at its first mention («أوبن إيه آي{OpenAI}»), then the
   Arabic alone. Bare Latin only for AI, GPU, CPU, API. No parentheses. The last line asks the same question as the
-  English last line, in colloquial Arabic.
+  English last line, in colloquial Arabic, with no yes-or-no tag after it (never «آه ولا لأ», «نعم أم لا»).
 - `caption`, `card`, `figure`, `title`, `hook`, `question` and `linkedin` are read as text on screen or on the
   platforms: Modern Standard Arabic, plain and short. Figures in digits exactly as the English has them. Names in
   Arabic letters (no braces, no parentheses).
@@ -282,6 +282,13 @@ def mechanical(ar: ArDraft, d) -> list[str]:
             problems.append(f"line {n}: the title card needs its text in Arabic, 6 words at most")
         elif kind == "photo" and label and not _AR.search(a.card):
             problems.append(f"line {n}: the photo label needs the name and role in Arabic")
+    # Founder 2026-12-15 (Meta outage Short): the question stands alone, no «نعم أم لا» / «آه ولا لأ» tag after it
+    yes_no = re.compile(r"(نعم|آه|اه|أه)\s*(أم|أو|او|ولا|و لا)\s*(لا|لأ|لاء)")
+    for n, text in [(len(ar.lines), t) for t in (ar.lines[-1].spoken, ar.lines[-1].caption)] if ar.lines else []:
+        if yes_no.search(text):
+            problems.append(f"line {n}: no yes or no tag after the question («{yes_no.search(text).group(0)}»)")
+    if yes_no.search(ar.question):
+        problems.append("the question: no yes or no tag after it")
     if d.lines and "?" in d.lines[-1].text and not re.search(r"[؟?]", ar.lines[-1].spoken):
         problems.append("the last spoken line must ask the question, as the English one does")
     for f in lint_voice(script_md(ar, d)):
