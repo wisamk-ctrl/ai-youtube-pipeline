@@ -1,0 +1,40 @@
+{
+  "language": "ar",
+  "episode_title_en": "AI Data Centers Explained: The Gulf's Gigawatt Build-Out",
+  "episode_title_ar": "AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج",
+  "segments": [],
+  "thumbnail_text_en": "5 GIGAWATTS",
+  "thumbnail_text_ar": "5 غيغاواط",
+  "cold_open_hook_en": "A single AI data centre can use as much electricity as a hundred thousand homes, and the Gulf plans many. This episode explains what a gigawatt of AI means, who is building it, and what heat, water and resilience mean for businesses here.",
+  "chapters_draft": [
+    "What a gigawatt of AI means",
+    "Stargate UAE, Khazna and Microsoft",
+    "HUMAIN and the rest of the Gulf",
+    "Heat, water and resilience",
+    "What it means for a business",
+    "Wissam's view",
+    "The bottom line"
+  ],
+  "theme": "paper",
+  "series_badge": "AI IN THE GULF · EP 5",
+  "hashtags": [
+    "#مراكز_البيانات",
+    "#الذكاء_الاصطناعي",
+    "#شرح_الذكاء_الاصطناعي"
+  ],
+  "tags": [
+    "ai data center",
+    "ai data centers explained",
+    "مراكز البيانات",
+    "مراكز بيانات الذكاء الاصطناعي",
+    "ما هي مراكز البيانات",
+    "مراكز البيانات في السعودية",
+    "تبريد مراكز البيانات",
+    "شرح الداتا سنتر",
+    "ستارغيت الامارات",
+    "هيوماين",
+    "شرح الذكاء الاصطناعي"
+  ],
+  "linkedin_post_ar": "مركز بيانات واحد للذكاء الاصطناعي قد يستهلك من الكهرباء ما يستهلكه 100,000 منزل، بحسب وكالة الطاقة الدولية. والخليج يخطّط لبناء الكثير منها.\n\nحلقة شرح جديدة: ماذا يعني غيغاواط من الذكاء الاصطناعي، ومن يبنيه، ومن أين تأتي الكهرباء، ولماذا تدخل الحرارة والمياه والصمود في الفاتورة.\n\nلو انطفأ مبنى واحد، هل تبقى أنظمتكم تعمل؟\n\nالحلقة على يوتيوب: {url}\n\nيقدّمها توأمي الرقمي المُنشأ بالذكاء الاصطناعي، بموافقتي. للمعلومات فقط، وليست نصيحة مالية.\n\n#مراكز_البيانات #الذكاء_الاصطناعي #شرح_الذكاء_الاصطناعي",
+  "release_at": "2026-12-24T14:00:00Z"
+}

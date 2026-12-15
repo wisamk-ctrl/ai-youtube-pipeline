@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "disclosure",
+    "text": "توأم رقمي لوسام — بموافقة وسام",
+    "at": 4.0,
+    "seconds": 6.0,
+    "png": "card_00_disclosure.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "تاريخ التسجيل: 22 كانون الأول 2026",
+    "at": 18.38,
+    "seconds": 6.0,
+    "png": "card_01_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "رهان الإمارات: ستارغيت وخزنة ومايكروسوفت",
+    "at": 211.35,
+    "seconds": 274.98,
+    "png": "topic_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "هيوماين السعودية، وباقي الخليج",
+    "at": 487.13,
+    "seconds": 236.72999999999996,
+    "png": "topic_02.png"
+  },
+  {
+    "kind": "topic",
+    "text": "من أين تأتي الكهرباء",
+    "at": 724.66,
+    "seconds": 129.89000000000004,
+    "png": "topic_03.png"
+  },
+  {
+    "kind": "question",
+    "text": "ووين برأيكم الموقع الأريح؟",
+    "at": 852.27,
+    "seconds": 3.0,
+    "png": "question_01.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الحرّ والماء والصمود",
+    "at": 855.35,
+    "seconds": 213.52999999999992,
+    "png": "topic_04.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "نطاق ASHRAE: 18–27° مئوية | كل مركز بيانات في الإمارات: في منطقة متوسّطها فوق 27°",
+    "at": 912.03,
+    "seconds": 6.0,
+    "png": "card_08_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "ماذا يعني هذا لشركة في المنطقة",
+    "at": 1069.68,
+    "seconds": 201.13000000000005,
+    "png": "topic_05.png"
+  },
+  {
+    "kind": "onscreen",
+    "text": "رأي وسام",
+    "at": 1225.29,
+    "seconds": 6.0,
+    "png": "card_10_onscreen.png"
+  },
+  {
+    "kind": "topic",
+    "text": "الخلاصة",
+    "at": 1271.61,
+    "seconds": 58.15666699999993,
+    "png": "topic_06.png"
+  }
+]
