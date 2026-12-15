@@ -1,0 +1,2 @@
+frame 1 960x540 16spp 15s
+frame 100 960x540 16spp 12s
