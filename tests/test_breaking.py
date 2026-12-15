@@ -304,3 +304,23 @@ def test_candidates_put_security_and_money_first_and_need_more_outlets_for_other
     assert heads[2].startswith("Acme launches")                  # three outlets: big enough without the topic
     assert not any(h.startswith("Startup opens") for h in heads)  # one outlet, other topic: not drafted
     assert len(breaking.candidates(st, NOW, set())) == 4           # no preference set: unchanged behaviour
+
+
+def test_a_drafted_short_loads_back_from_its_folder_for_a_late_arabic_twin(tmp_path):
+    # 2026-12-15: the Copilot Short's Arabic twin failed its checks on 12 Dec (twin_skipped) and the founder asked for
+    # it. The twin is translated from the English draft, so the draft has to come back from reviewed/<week>/.
+    items = breaking._articles(breaking.candidates(state(), NOW, set())[0])
+    d = good_draft([i.id for i in items])
+    d.answer = "Our pick: no, because six outages hit in six days"
+    week = breaking.write(d, items, NOW, {k: "u" for k in LIB}, tmp_path)
+    back = breaking.load_draft(tmp_path / "reviewed" / week)
+    assert [(ln.text, ln.visual, ln.sources) for ln in back.lines] == [(ln.text, ln.visual, ln.sources) for ln in d.lines]
+    assert (back.title, back.hook, back.question, back.answer, back.linkedin) == \
+           (d.title, d.hook, d.question, d.answer, d.linkedin)
+
+
+def test_a_late_twin_is_written_down_against_its_story():
+    from scripts.breaking_twin import mark
+    done = {"stories": {"k": {"week": "w-en", "twin_skipped": True}, "j": {"week": "x-en"}}}
+    mark(done, "w-en", "w-ar")
+    assert done["stories"] == {"k": {"week": "w-en", "twin": "w-ar"}, "j": {"week": "x-en"}}
