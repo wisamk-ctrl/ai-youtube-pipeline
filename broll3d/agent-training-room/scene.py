@@ -1146,17 +1146,13 @@ def person_cloth(name, col):
 
 
 def hair_mat(name, colr):
+    """Dark hair: fine vertical strand streaks (stretched noise), anisotropic sheen."""
     m, nt, out = new_mat(name)
     oc = obj_coords(nt)
-    w = nt.nodes.new('ShaderNodeTexWave')
-    w.bands_direction = 'Z'
-    w.inputs['Scale'].default_value = 60.0
-    w.inputs['Distortion'].default_value = 8.0
-    w.inputs['Detail'].default_value = 1.0
-    link(nt, oc, w.inputs['Vector'])
-    b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.5), hexl(colr), hexl('#3A2A1E')),
-                          'Roughness': 0.38, 'Anisotropic': 0.7, 'Sheen Weight': 0.1,
-                          'Normal': BUMP(nt, w.outputs['Fac'], 0.6, 0.004)})
+    st = NOISE(nt, MIXVEC(nt, oc, (60.0, 60.0, 6.0)), 1.0, 2, 0.6)[0]
+    b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', st, 0.6), hexl(colr), hexl('#3A2A1E')),
+                          'Roughness': 0.4, 'Anisotropic': 0.7, 'Sheen Weight': 0.1,
+                          'Normal': BUMP(nt, st, 0.3, 0.002)})
     link(nt, b.outputs[0], out.inputs[0])
     return m
 
