@@ -16,64 +16,71 @@
   {
     "kind": "onscreen",
     "text": "Recorded 15 December 2026",
-    "at": 17.14,
+    "at": 17.08,
     "seconds": 6.0,
     "png": "card_02_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Tony Blair Institute: sovereignty \"is about strategic agency, not self-sufficiency\"",
-    "at": 180.84,
+    "at": 180.8,
     "seconds": 6.0,
     "png": "card_06_onscreen.png"
   },
   {
+    "kind": "onscreen",
+    "text": "Tony Blair: \"No state can dominate every layer of the AI stack.\"",
+    "at": 198.04,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
     "kind": "topic",
     "text": "Why every country wants it",
-    "at": 237.0,
-    "seconds": 112.40000000000002,
+    "at": 235.6,
+    "seconds": 111.12000000000002,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "Three Gulf playbooks",
-    "at": 350.2,
-    "seconds": 304.51714285714274,
+    "at": 347.52,
+    "seconds": 304.19714285714286,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "How US export rules work",
-    "at": 655.52,
-    "seconds": 311.1028571428572,
+    "at": 652.52,
+    "seconds": 310.7561904761904,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Owned and rented layers",
-    "at": 967.42,
-    "seconds": 256.5800000000001,
+    "at": 964.07,
+    "seconds": 253.86666666666662,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "Muhanad Seloom: \"who holds the off-switch\"",
-    "at": 1018.55,
+    "at": 1015.21,
     "seconds": 6.0,
     "png": "card_15_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "Wissam's view",
-    "at": 1171.7,
+    "at": 1167.04,
     "seconds": 6.0,
     "png": "card_18_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 1224.8,
-    "seconds": 66.5326669999999,
+    "at": 1218.74,
+    "seconds": 66.556,
     "png": "topic_05.png"
   }
 ]

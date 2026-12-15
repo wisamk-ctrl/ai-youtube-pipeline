@@ -11,47 +11,47 @@ of the world's AI data-centre capacity, the
 Tony Blair Institute says
 
 4
-00:00:07,980 --> 00:00:10,070
+00:00:07,980 --> 00:00:10,030
 So what does a Gulf state own when it says
 
 5
-00:00:10,120 --> 00:00:12,030
+00:00:10,080 --> 00:00:12,010
 "our own AI"?
 
 6
-00:00:12,080 --> 00:00:14,590
+00:00:12,060 --> 00:00:14,590
 By the end, you'll know what sovereign AI really
 
 7
-00:00:14,640 --> 00:00:17,090
+00:00:14,640 --> 00:00:17,030
 means, layer by layer
 
 8
-00:00:17,140 --> 00:00:19,970
+00:00:17,080 --> 00:00:19,950
 Hi everyone, welcome to AI This Week
 
 9
-00:00:20,020 --> 00:00:21,530
+00:00:20,000 --> 00:00:21,510
 I'm Wissam Kishek
 
 10
-00:00:21,580 --> 00:00:24,390
+00:00:21,560 --> 00:00:24,410
 I've spent 25 years in enterprise software
 
 11
-00:00:24,440 --> 00:00:28,040
+00:00:24,460 --> 00:00:28,070
 across the Middle East, Türkiye and Africa
 
 12
-00:00:28,090 --> 00:00:31,830
+00:00:28,120 --> 00:00:31,870
 First, what the phrase actually means
 
 13
-00:00:31,880 --> 00:00:34,870
+00:00:31,920 --> 00:00:34,890
 NVIDIA, the chipmaker, defines sovereign AI
 
 14
-00:00:34,920 --> 00:00:38,550
+00:00:34,940 --> 00:00:38,550
 as "a nation's domestic capability to produce
 
 15
@@ -63,19 +63,19 @@ artificial intelligence using its own infrastructure
 data, workforce, and business networks." NVIDIA
 
 17
-00:00:45,420 --> 00:00:48,430
+00:00:45,420 --> 00:00:48,410
 says the goal is to protect local languages
 
 18
-00:00:48,480 --> 00:00:51,470
+00:00:48,460 --> 00:00:51,470
 values, culture and history
 
 19
-00:00:51,520 --> 00:00:54,390
+00:00:51,520 --> 00:00:54,410
 Jensen Huang, NVIDIA's chief executive, said
 
 20
-00:00:54,440 --> 00:00:58,310
+00:00:54,460 --> 00:00:58,310
 in a May 2025 statement: "AI, like electricity
 
 21
@@ -87,11 +87,11 @@ and internet, is essential infrastructure for
 every nation." NVIDIA also lists five ingredients
 
 23
-00:01:05,080 --> 00:01:07,450
+00:01:05,080 --> 00:01:07,470
 of a national AI strategy
 
 24
-00:01:07,500 --> 00:01:09,850
+00:01:07,520 --> 00:01:09,850
 The first two are a national reason to act
 
 25
@@ -103,11 +103,11 @@ and a workforce ready for AI
 Then come local models and data, a local ecosystem
 
 27
-00:01:15,840 --> 00:01:19,820
+00:01:15,840 --> 00:01:19,830
 of companies, and what it calls AI factories
 
 28
-00:01:19,870 --> 00:01:24,470
+00:01:19,880 --> 00:01:24,470
 By that, NVIDIA means "locally owned, operated
 
 29
@@ -123,23 +123,23 @@ its wording is precise: "hosted and run on
 local infrastructure, subject only to local
 
 32
-00:01:33,440 --> 00:01:36,830
+00:01:33,440 --> 00:01:36,850
 laws." In plain words, no other country's law
 
 33
-00:01:36,880 --> 00:01:39,610
+00:01:36,900 --> 00:01:39,610
 should be able to reach the data or the model
 
 34
-00:01:39,660 --> 00:01:42,010
+00:01:39,660 --> 00:01:42,030
 The Carnegie Endowment, a Washington think
 
 35
-00:01:42,060 --> 00:01:44,510
+00:01:42,080 --> 00:01:44,530
 tank, puts it in similar terms
 
 36
-00:01:44,560 --> 00:01:47,450
+00:01:44,580 --> 00:01:47,450
 It speaks of a nation's ability to "independently
 
 37
@@ -175,27 +175,27 @@ called GPUs that do the heavy maths
 Above them sit data centres, the buildings
 
 45
-00:02:11,440 --> 00:02:13,090
+00:02:11,440 --> 00:02:13,070
 full of those chips
 
 46
-00:02:13,140 --> 00:02:15,570
+00:02:13,120 --> 00:02:15,570
 Then comes the cloud, the service that rents
 
 47
-00:02:15,620 --> 00:02:17,290
+00:02:15,620 --> 00:02:17,270
 that computing out
 
 48
-00:02:17,340 --> 00:02:20,850
+00:02:17,320 --> 00:02:20,850
 Then the models, the AI systems themselves
 
 49
-00:02:20,900 --> 00:02:23,330
+00:02:20,900 --> 00:02:23,350
 Then the data they learn from
 
 50
-00:02:23,380 --> 00:02:26,530
+00:02:23,400 --> 00:02:26,530
 And finally, the people who build all of it
 
 51
@@ -227,1489 +227,1477 @@ So you own the house, but not quite what runs it
 That is why the think tanks treat sovereignty
 
 58
-00:02:45,760 --> 00:02:49,230
+00:02:45,760 --> 00:02:49,010
 as a spectrum, not an on-off switch
 
 59
-00:02:49,280 --> 00:02:51,670
+00:02:49,060 --> 00:02:51,690
 Brookings, another US think tank, calls it
 
 60
-00:02:51,720 --> 00:02:54,030
+00:02:51,740 --> 00:02:54,030
 a range of strategies for making independent
 
 61
-00:02:54,080 --> 00:02:57,850
+00:02:54,080 --> 00:02:57,830
 decisions about AI, "rather than literal autarky."
 
 62
-00:02:57,900 --> 00:03:00,790
+00:02:57,880 --> 00:03:00,750
 Autarky means total self-sufficiency
 
 63
-00:03:00,840 --> 00:03:03,530
-The Tony Blair Institute, another think tank
+00:03:00,800 --> 00:03:03,310
+The same institute says it "is about strategic
 
 64
-00:03:03,580 --> 00:03:07,170
-says it "is about strategic agency, not self-sufficiency."
+00:03:03,360 --> 00:03:07,230
+agency, not self-sufficiency." And Muhanad Seloom
 
 65
-00:03:07,220 --> 00:03:10,230
-And Muhanad Seloom, writing for the Middle East Council
+00:03:07,280 --> 00:03:09,970
+writing for the Middle East Council on Global Affairs
 
 66
-00:03:10,280 --> 00:03:13,770
-on Global Affairs, offers a clear test
+00:03:10,020 --> 00:03:12,330
+offers a clear test
 
 67
-00:03:13,820 --> 00:03:16,770
+00:03:12,380 --> 00:03:15,370
 Sovereignty, he writes, is "the capacity to
 
 68
-00:03:16,820 --> 00:03:19,410
+00:03:15,420 --> 00:03:17,990
 make consequential choices without another
 
 69
-00:03:19,460 --> 00:03:22,090
+00:03:18,040 --> 00:03:20,690
 party's permission." Tony Blair, the former
 
 70
-00:03:22,140 --> 00:03:25,030
+00:03:20,740 --> 00:03:23,590
 British prime minister, put the point bluntly
 
 71
-00:03:25,080 --> 00:03:27,710
+00:03:23,640 --> 00:03:26,310
 "No state can dominate every layer of the AI
 
 72
-00:03:27,760 --> 00:03:30,430
+00:03:26,360 --> 00:03:28,990
 stack." Brookings goes further
 
 73
-00:03:30,480 --> 00:03:33,830
+00:03:29,040 --> 00:03:32,430
 It finds that "full-stack AI sovereignty is
 
 74
-00:03:33,880 --> 00:03:36,700
+00:03:32,480 --> 00:03:35,290
 structurally infeasible for almost any country."
 
 75
-00:03:36,750 --> 00:03:39,570
+00:03:35,340 --> 00:03:38,170
 Full-stack means owning every layer, from the
 
 76
-00:03:39,620 --> 00:03:41,270
+00:03:38,220 --> 00:03:39,870
 chips to the people
 
 77
-00:03:41,320 --> 00:03:43,510
+00:03:39,920 --> 00:03:42,110
 So Brookings and Carnegie both recommend something
 
 78
-00:03:43,560 --> 00:03:46,890
+00:03:42,160 --> 00:03:45,470
 called "managed interdependence." It means
 
 79
-00:03:46,940 --> 00:03:49,730
+00:03:45,520 --> 00:03:48,330
 accepting that you depend on others, but choosing
 
 80
-00:03:49,780 --> 00:03:52,650
+00:03:48,380 --> 00:03:51,270
 your partners and negotiating the terms
 
 81
-00:03:52,700 --> 00:03:54,390
+00:03:51,320 --> 00:03:53,030
 Keep that phrase in mind
 
 82
-00:03:54,440 --> 00:03:56,550
+00:03:53,080 --> 00:03:55,150
 It comes back at the end
 
 83
-00:03:56,600 --> 00:04:00,830
+00:03:55,200 --> 00:03:59,450
 If no country can own every layer, why is everyone chasing it?
 
 84
-00:04:00,880 --> 00:04:04,410
+00:03:59,500 --> 00:04:02,990
 Brookings lists four motives: national security
 
 85
-00:04:04,460 --> 00:04:06,910
+00:04:03,040 --> 00:04:05,510
 economic competitiveness, getting your language
 
 86
-00:04:06,960 --> 00:04:11,870
+00:04:05,560 --> 00:04:10,490
 and culture into AI, and influence over global AI rules
 
 87
-00:04:11,920 --> 00:04:13,870
+00:04:10,540 --> 00:04:12,470
 Carnegie says these motives point to a deeper
 
 88
-00:04:13,920 --> 00:04:16,290
+00:04:12,520 --> 00:04:14,870
 concern: dependence
 
 89
-00:04:16,340 --> 00:04:19,310
+00:04:14,920 --> 00:04:18,090
 Each motive has a plain meaning
 
 90
-00:04:19,360 --> 00:04:22,150
+00:04:18,140 --> 00:04:20,750
 National security means, for example, keeping
 
 91
-00:04:22,200 --> 00:04:25,910
+00:04:20,800 --> 00:04:24,510
 a country's sensitive data out of foreign hands
 
 92
-00:04:25,960 --> 00:04:28,010
+00:04:24,560 --> 00:04:26,590
 Economic competitiveness means new industries
 
 93
-00:04:28,060 --> 00:04:29,770
+00:04:26,640 --> 00:04:28,170
 and new income
 
 94
-00:04:29,820 --> 00:04:32,630
+00:04:28,220 --> 00:04:31,590
 The UAE's national AI strategy, for example
 
 95
-00:04:32,680 --> 00:04:38,070
+00:04:31,640 --> 00:04:36,650
 speaks of up to 335 billion dirhams in extra growth
 
 96
-00:04:38,120 --> 00:04:40,410
+00:04:36,700 --> 00:04:39,010
 Language and culture means AI that understands
 
 97
-00:04:40,460 --> 00:04:43,510
+00:04:39,060 --> 00:04:42,010
 how people here actually speak and write
 
 98
-00:04:43,560 --> 00:04:46,530
+00:04:42,060 --> 00:04:45,110
 And influence means a seat at the table when
 
 99
-00:04:46,580 --> 00:04:49,250
+00:04:45,160 --> 00:04:47,890
 the world writes the rules for AI
 
 100
-00:04:49,300 --> 00:04:51,910
+00:04:47,940 --> 00:04:50,450
 Dependence is the worry behind all four
 
 101
-00:04:51,960 --> 00:04:55,030
+00:04:50,500 --> 00:04:53,530
 If one supplier or one government can say no
 
 102
-00:04:55,080 --> 00:04:56,990
+00:04:53,580 --> 00:04:55,530
 your plans hang on their answer
 
 103
-00:04:57,040 --> 00:04:58,930
+00:04:55,580 --> 00:04:57,590
 The numbers show why
 
 104
-00:04:58,980 --> 00:05:02,130
-Remember the figure from the start: the Tony Blair Institute
+00:04:57,640 --> 00:05:00,170
+Remember the figure from the start: as of early
 
 105
-00:05:02,180 --> 00:05:05,870
-said in early 2026 that the US and China control
+00:05:00,220 --> 00:05:03,797
+2026, the US and China control more than 90
 
 106
-00:05:05,920 --> 00:05:10,310
-more than 90 per cent of global AI data-centre capacity
+00:05:03,847 --> 00:05:07,970
+per cent of global AI data-centre capacity
 
 107
-00:05:10,360 --> 00:05:13,190
+00:05:08,020 --> 00:05:10,690
 Carnegie cites a report by CNAS, a Washington
 
 108
-00:05:13,240 --> 00:05:15,010
+00:05:10,740 --> 00:05:12,490
 security think tank
 
 109
-00:05:15,060 --> 00:05:18,170
+00:05:12,540 --> 00:05:15,690
 It says NVIDIA alone supplied the chips for
 
 110
-00:05:18,220 --> 00:05:23,130
+00:05:15,740 --> 00:05:20,470
 52 per cent of tracked AI infrastructure projects worldwide
 
 111
-00:05:23,180 --> 00:05:24,890
+00:05:20,520 --> 00:05:22,230
 Language matters too
 
 112
-00:05:24,940 --> 00:05:27,330
+00:05:22,280 --> 00:05:24,850
 NVIDIA argues that local models trained on
 
 113
-00:05:27,380 --> 00:05:30,430
+00:05:24,900 --> 00:05:27,930
 local data can reflect regional dialects and
 
 114
-00:05:30,480 --> 00:05:32,130
+00:05:27,980 --> 00:05:29,730
 cultural context
 
 115
-00:05:32,180 --> 00:05:36,410
+00:05:29,780 --> 00:05:33,830
 In the Gulf, that would mean Arabic and its dialects
 
 116
-00:05:36,460 --> 00:05:39,130
+00:05:33,880 --> 00:05:36,630
 The Gulf also has a natural edge
 
 117
-00:05:39,180 --> 00:05:41,630
-The Tony Blair Institute names the UAE and
+00:05:36,680 --> 00:05:39,530
+The same institute names the UAE and Saudi Arabia
 
 118
-00:05:41,680 --> 00:05:43,970
-Saudi Arabia among countries with structural
+00:05:39,580 --> 00:05:43,590
+among countries with structural energy advantages for AI
 
 119
-00:05:44,020 --> 00:05:46,210
-energy advantages for AI
-
-120
-00:05:46,260 --> 00:05:49,750
+00:05:43,640 --> 00:05:47,070
 AI runs on electricity, and lots of it
 
-121
-00:05:49,800 --> 00:05:53,070
+120
+00:05:47,120 --> 00:05:50,010
 Now, how three Gulf states are actually doing it
 
-122
-00:05:53,120 --> 00:05:55,080
+121
+00:05:50,060 --> 00:05:52,670
 The UAE started early
 
-123
-00:05:55,130 --> 00:05:59,890
+122
+00:05:52,720 --> 00:05:57,110
 In 2017, the UAE appointed His Excellency Omar Sultan Al Olama
 
-124
-00:05:59,940 --> 00:06:03,350
+123
+00:05:57,160 --> 00:06:00,670
 as Minister of State for Artificial Intelligence
 
-125
-00:06:03,400 --> 00:06:06,610
+124
+00:06:00,720 --> 00:06:03,930
 WAM, the UAE's state news agency, calls that
 
-126
-00:06:06,660 --> 00:06:09,170
+125
+00:06:03,980 --> 00:06:06,550
 the first federal AI minister
 
-127
-00:06:09,220 --> 00:06:14,090
+126
+00:06:06,600 --> 00:06:11,430
 It founded the university MBZUAI in 2019
 
-128
-00:06:14,140 --> 00:06:16,610
+127
+00:06:11,480 --> 00:06:13,950
 Its national strategy aims to make it a leading
 
-129
-00:06:16,660 --> 00:06:19,330
+128
+00:06:14,000 --> 00:06:16,650
 AI nation by 2031
 
-130
-00:06:19,380 --> 00:06:22,030
+129
+00:06:16,700 --> 00:06:19,330
 The strategy sets eight objectives
 
-131
-00:06:22,080 --> 00:06:25,330
+130
+00:06:19,380 --> 00:06:22,670
 The first is to "build a reputation as an AI
 
-132
-00:06:25,380 --> 00:06:28,810
+131
+00:06:22,720 --> 00:06:26,150
 destination." The second is to "develop a fertile
 
-133
-00:06:28,860 --> 00:06:31,730
+132
+00:06:26,200 --> 00:06:29,050
 ecosystem for AI." In other words, the plan
 
-134
-00:06:31,780 --> 00:06:34,910
+133
+00:06:29,100 --> 00:06:32,250
 starts by attracting companies and people
 
-135
-00:06:34,960 --> 00:06:38,970
+134
+00:06:32,300 --> 00:06:36,280
 In April 2024, Microsoft invested 1.5 billion
 
-136
-00:06:39,020 --> 00:06:42,950
+135
+00:06:36,330 --> 00:06:40,270
 dollars in G42, the Abu Dhabi AI group
 
-137
-00:06:43,000 --> 00:06:47,430
+136
+00:06:40,320 --> 00:06:44,630
 G42 agreed to run its AI on Microsoft's Azure cloud
 
-138
-00:06:47,480 --> 00:06:49,470
+137
+00:06:44,680 --> 00:06:46,810
 The deal sits under an agreement developed
 
-139
-00:06:49,520 --> 00:06:53,010
+138
+00:06:46,860 --> 00:06:50,690
 with both the UAE and US governments
 
-140
-00:06:53,060 --> 00:06:56,730
+139
+00:06:50,740 --> 00:06:54,090
 Microsoft's Brad Smith joined G42's board
 
-141
-00:06:56,780 --> 00:07:01,510
+140
+00:06:54,140 --> 00:06:58,850
 G42 said, as CNBC reported, that since 2022
 
-142
-00:07:01,560 --> 00:07:04,690
+141
+00:06:58,900 --> 00:07:02,770
 its strategy was "to fully align with our U.S
 
-143
-00:07:04,740 --> 00:07:08,710
+142
+00:07:02,820 --> 00:07:06,030
 partners and not to engage with Chinese companies."
 
-144
-00:07:08,760 --> 00:07:10,770
+143
+00:07:06,080 --> 00:07:08,250
 That is a choice of partner
 
-145
-00:07:10,820 --> 00:07:14,090
+144
+00:07:08,300 --> 00:07:11,210
 And it shapes every layer above the chips
 
-146
-00:07:14,140 --> 00:07:18,830
+145
+00:07:11,260 --> 00:07:16,130
 In May 2025, a five-gigawatt UAE-US AI Campus
 
-147
-00:07:18,880 --> 00:07:20,790
+146
+00:07:16,180 --> 00:07:18,110
 was unveiled in Abu Dhabi
 
-148
-00:07:20,840 --> 00:07:24,010
+147
+00:07:18,160 --> 00:07:21,310
 A gigawatt is a unit of electrical power
 
-149
-00:07:24,060 --> 00:07:26,710
+148
+00:07:21,360 --> 00:07:24,030
 The more power a site draws, the more computing
 
-150
-00:07:26,760 --> 00:07:28,430
+149
+00:07:24,080 --> 00:07:25,750
 it can run
 
-151
-00:07:28,480 --> 00:07:31,750
+150
+00:07:25,800 --> 00:07:29,050
 WAM, the UAE news agency, reports the campus's
 
-152
-00:07:31,800 --> 00:07:35,050
+151
+00:07:29,100 --> 00:07:32,390
 computing power is reserved for US hyperscalers
 
-153
-00:07:35,100 --> 00:07:38,910
+152
+00:07:32,440 --> 00:07:36,130
 the giant cloud providers, and other approved providers
 
-154
-00:07:38,960 --> 00:07:42,430
+153
+00:07:36,180 --> 00:07:39,770
 Inside it sits Stargate UAE, a one-gigawatt
 
-155
-00:07:42,480 --> 00:07:47,310
+154
+00:07:39,820 --> 00:07:44,750
 cluster built by G42 and operated by OpenAI and Oracle
 
-156
-00:07:47,360 --> 00:07:50,390
+155
+00:07:44,800 --> 00:07:47,670
 The UAE has also released open-weight models
 
-157
-00:07:50,440 --> 00:07:53,610
+156
+00:07:47,720 --> 00:07:50,890
 the Arabic-focused Falcon and Jais, and K2 Think
 
-158
-00:07:53,660 --> 00:07:54,870
+157
+00:07:50,940 --> 00:07:52,470
 a reasoning model
 
-159
-00:07:54,920 --> 00:07:59,310
+158
+00:07:52,520 --> 00:07:56,650
 Open-weight means anyone can download and run them
 
-160
-00:07:59,360 --> 00:08:01,770
+159
+00:07:56,700 --> 00:07:59,130
 Saudi Arabia took a different route
 
-161
-00:08:01,820 --> 00:08:04,250
+160
+00:07:59,180 --> 00:08:01,570
 Its National Strategy for Data and AI dates
 
-162
-00:08:04,300 --> 00:08:08,250
+161
+00:08:01,620 --> 00:08:05,410
 from 2020, and it sets targets for 2030
 
-163
-00:08:08,300 --> 00:08:11,150
+162
+00:08:05,460 --> 00:08:08,490
 One is to train about 40 per cent of the workforce
 
-164
-00:08:11,200 --> 00:08:13,970
+163
+00:08:08,540 --> 00:08:11,350
 in basic data and AI skills
 
-165
-00:08:14,020 --> 00:08:17,910
+164
+00:08:11,400 --> 00:08:15,910
 Another is about 15,000 local data and AI specialists
 
-166
-00:08:17,960 --> 00:08:22,830
+165
+00:08:15,960 --> 00:08:20,050
 and about 5,000 experts, and about 300 startups
 
-167
-00:08:22,880 --> 00:08:25,730
+166
+00:08:20,100 --> 00:08:23,050
 Notice where that strategy starts: with people
 
-168
-00:08:25,780 --> 00:08:27,890
+167
+00:08:23,100 --> 00:08:25,210
 the top layer of the stack
 
-169
-00:08:27,940 --> 00:08:30,830
+168
+00:08:25,260 --> 00:08:28,270
 PIF, Saudi Arabia's Public Investment Fund
 
-170
-00:08:30,880 --> 00:08:35,030
+169
+00:08:28,320 --> 00:08:32,350
 says the 2024 Global AI Index ranked Saudi Arabia
 
-171
-00:08:35,080 --> 00:08:38,270
+170
+00:08:32,400 --> 00:08:35,830
 first in the world for government AI strategy
 
-172
-00:08:38,320 --> 00:08:43,450
+171
+00:08:35,880 --> 00:08:40,810
 In May 2025, Saudi Arabia launched HUMAIN under PIF
 
-173
-00:08:43,500 --> 00:08:46,130
+172
+00:08:40,860 --> 00:08:43,470
 The fund says HUMAIN builds "the entire AI
 
-174
-00:08:46,180 --> 00:08:49,430
+173
+00:08:43,520 --> 00:08:46,750
 stack," and supports Vision 2030 "by reducing
 
-175
-00:08:49,480 --> 00:08:53,110
+174
+00:08:46,800 --> 00:08:50,450
 reliance on oil." Its partners include NVIDIA
 
-176
-00:08:53,160 --> 00:08:56,330
+175
+00:08:50,500 --> 00:08:53,600
 which plans large AI data centres with it
 
-177
-00:08:56,380 --> 00:08:59,510
+176
+00:08:53,650 --> 00:08:56,730
 HUMAIN's Arabic model, ALLaM, was co-developed
 
-178
-00:08:59,560 --> 00:09:03,190
+177
+00:08:56,780 --> 00:09:00,090
 with Saudi Arabia's data and AI authority
 
-179
-00:09:03,240 --> 00:09:06,210
+178
+00:09:00,140 --> 00:09:03,590
 Qatar's national AI company, Qai, launched
 
-180
-00:09:06,260 --> 00:09:10,830
+179
+00:09:03,640 --> 00:09:08,190
 in December 2025, under the Qatar Investment Authority
 
-181
-00:09:10,880 --> 00:09:14,470
+180
+00:09:08,240 --> 00:09:11,790
 Its mandate is to "develop, manage and invest
 
-182
-00:09:14,520 --> 00:09:17,950
+181
+00:09:11,840 --> 00:09:15,290
 in advanced AI infrastructures," in Qatar and
 
-183
-00:09:18,000 --> 00:09:19,370
+182
+00:09:15,340 --> 00:09:16,630
 internationally
 
-184
-00:09:19,420 --> 00:09:22,030
+183
+00:09:16,680 --> 00:09:19,390
 The news site Middle East AI News wrote that
 
-185
-00:09:22,080 --> 00:09:25,790
+184
+00:09:19,440 --> 00:09:23,090
 Qatar "has been slower to invest" than its neighbours
 
-186
-00:09:25,840 --> 00:09:28,790
+185
+00:09:23,140 --> 00:09:26,130
 That same month, Qai and Brookfield, a global
 
-187
-00:09:28,840 --> 00:09:31,770
+186
+00:09:26,180 --> 00:09:29,090
 investment firm, announced an AI infrastructure
 
-188
-00:09:31,820 --> 00:09:35,590
+187
+00:09:29,140 --> 00:09:33,190
 joint venture worth 20 billion dollars
 
-189
-00:09:35,640 --> 00:09:41,050
+188
+00:09:33,240 --> 00:09:38,370
 Qatar's own Arabic model, Fanar, launched in December 2024
 
-190
-00:09:41,100 --> 00:09:43,850
+189
+00:09:38,420 --> 00:09:41,150
 It comes from QCRI, a research institute at
 
-191
-00:09:43,900 --> 00:09:45,990
+190
+00:09:41,200 --> 00:09:43,330
 Hamad Bin Khalifa University
 
-192
-00:09:46,040 --> 00:09:48,770
+191
+00:09:43,380 --> 00:09:46,100
 Middle East AI News says it was trained on
 
-193
-00:09:48,820 --> 00:09:51,470
+192
+00:09:46,150 --> 00:09:48,810
 1.3 trillion tokens
 
-194
-00:09:51,520 --> 00:09:55,050
+193
+00:09:48,860 --> 00:09:52,410
 A token is a word or a piece of a word
 
-195
-00:09:55,100 --> 00:09:58,063
+194
+00:09:52,460 --> 00:09:55,483
 Of that data, 40 per cent was Arabic
 
-196
-00:09:58,113 --> 00:10:02,310
+195
+00:09:55,533 --> 00:09:59,990
 Fanar 2.0 followed in December 2025
 
-197
-00:10:02,360 --> 00:10:05,950
+196
+00:10:00,040 --> 00:10:03,230
 Qatar's Minister of Communications and Information Technology
 
-198
-00:10:06,000 --> 00:10:08,650
+197
+00:10:03,280 --> 00:10:05,950
 His Excellency Mohammed bin Ali Al Mannai
 
-199
-00:10:08,700 --> 00:10:10,610
+198
+00:10:06,000 --> 00:10:07,930
 framed the stakes
 
-200
-00:10:10,660 --> 00:10:13,250
+199
+00:10:07,980 --> 00:10:10,610
 "Artificial intelligence is not merely a technological
 
-201
-00:10:13,300 --> 00:10:17,410
+200
+00:10:10,660 --> 00:10:14,750
 option; it is a strategic necessity." So put
 
-202
-00:10:17,460 --> 00:10:19,330
+201
+00:10:14,800 --> 00:10:16,510
 the three side by side
 
-203
-00:10:19,380 --> 00:10:22,310
+202
+00:10:16,560 --> 00:10:19,630
 The UAE moved early and picked its partners
 
-204
-00:10:22,360 --> 00:10:26,170
+203
+00:10:19,680 --> 00:10:23,170
 Microsoft, OpenAI and other US firms
 
-205
-00:10:26,220 --> 00:10:28,670
+204
+00:10:23,220 --> 00:10:25,990
 Saudi Arabia built one national champion for
 
-206
-00:10:28,720 --> 00:10:29,990
+205
+00:10:26,040 --> 00:10:27,710
 the whole stack
 
-207
-00:10:30,040 --> 00:10:32,750
+206
+00:10:27,760 --> 00:10:30,010
 Qatar started later, and leans on investment
 
-208
-00:10:32,800 --> 00:10:36,330
+207
+00:10:30,060 --> 00:10:33,810
 and partners, alongside its own Arabic model
 
+208
+00:10:33,860 --> 00:10:36,310
+The Blair Institute has a name for the UAE's
+
 209
-00:10:36,380 --> 00:10:38,590
-The Tony Blair Institute has a name for the
+00:10:36,360 --> 00:10:39,170
+route: "frontier adjacency through accelerated
 
 210
-00:10:38,640 --> 00:10:42,030
-UAE's route: "frontier adjacency through accelerated
-
-211
-00:10:42,080 --> 00:10:45,230
+00:10:39,220 --> 00:10:42,250
 state investment." In plain words, stay close
 
-212
-00:10:45,280 --> 00:10:48,610
+211
+00:10:42,300 --> 00:10:45,490
 to the cutting edge by spending state money fast
 
-213
-00:10:48,660 --> 00:10:51,690
+212
+00:10:45,540 --> 00:10:48,570
 But it adds that the UAE "remains dependent
 
-214
-00:10:51,740 --> 00:10:55,630
+213
+00:10:48,620 --> 00:10:52,650
 on foreign chips and frontier models." Next
 
-215
-00:10:55,680 --> 00:10:57,710
+214
+00:10:52,700 --> 00:10:54,570
 the rulebook that decides who gets the chips
 
-216
-00:10:57,760 --> 00:11:01,850
+215
+00:10:54,620 --> 00:10:58,430
 and a deadline that runs to April 2027
 
-217
-00:11:01,900 --> 00:11:04,110
+216
+00:10:58,480 --> 00:11:01,010
 Export controls are rules on which countries
 
-218
-00:11:04,160 --> 00:11:06,510
+217
+00:11:01,060 --> 00:11:03,370
 may buy sensitive technology
 
-219
-00:11:06,560 --> 00:11:10,110
+218
+00:11:03,420 --> 00:11:07,010
 In January 2025, the Biden administration issued
 
-220
-00:11:10,160 --> 00:11:11,990
+219
+00:11:07,060 --> 00:11:09,110
 the AI Diffusion Rule
 
-221
-00:11:12,040 --> 00:11:15,570
+220
+00:11:09,160 --> 00:11:12,210
 It sorted countries into three tiers
 
-222
-00:11:15,620 --> 00:11:17,010
+221
+00:11:12,260 --> 00:11:13,910
 Countries in the middle tier would have faced
 
-223
-00:11:17,060 --> 00:11:19,850
+222
+00:11:13,960 --> 00:11:16,730
 chip limits, many for the first time
 
-224
-00:11:19,900 --> 00:11:22,170
+223
+00:11:16,780 --> 00:11:18,730
 TechCrunch gave examples
 
-225
-00:11:22,220 --> 00:11:24,490
+224
+00:11:18,780 --> 00:11:21,550
 Japan and South Korea were in the top tier
 
-226
-00:11:24,540 --> 00:11:25,350
+225
+00:11:21,600 --> 00:11:23,270
 with no restrictions
 
-227
-00:11:25,400 --> 00:11:29,630
+226
+00:11:23,320 --> 00:11:26,470
 Mexico and Portugal were in the middle tier
 
-228
-00:11:29,680 --> 00:11:31,850
+227
+00:11:26,520 --> 00:11:28,750
 China and Russia were in the bottom tier, with
 
-229
-00:11:31,900 --> 00:11:33,550
+228
+00:11:28,800 --> 00:11:30,430
 tighter controls
 
-230
-00:11:33,600 --> 00:11:35,650
+229
+00:11:30,480 --> 00:11:32,550
 The Commerce Department later said the rule
 
-231
-00:11:35,700 --> 00:11:38,110
+230
+00:11:32,600 --> 00:11:35,030
 would have downgraded "dozens of countries"
 
-232
-00:11:38,160 --> 00:11:42,390
+231
+00:11:35,080 --> 00:11:39,150
 to "second-tier status." It was never enforced
 
-233
-00:11:42,440 --> 00:11:45,790
+232
+00:11:39,200 --> 00:11:42,570
 In May 2025, the Commerce Department told officials
 
-234
-00:11:45,840 --> 00:11:47,630
+233
+00:11:42,620 --> 00:11:44,410
 not to enforce it
 
-235
-00:11:47,680 --> 00:11:50,910
+234
+00:11:44,460 --> 00:11:47,610
 Instead came country-by-country deals
 
-236
-00:11:50,960 --> 00:11:54,910
+235
+00:11:47,660 --> 00:11:51,530
 In November 2025, the data-centre trade publication
 
-237
-00:11:54,960 --> 00:11:58,370
+236
+00:11:51,580 --> 00:11:55,250
 DCD carried a Wall Street Journal report
 
-238
-00:11:58,420 --> 00:12:00,590
+237
+00:11:55,300 --> 00:11:57,490
 It said the US approved the equivalent of up
 
-239
-00:12:00,640 --> 00:12:06,410
+238
+00:11:57,540 --> 00:12:03,130
 to 35,000 GB300 chips each for HUMAIN and G42
 
-240
-00:12:06,460 --> 00:12:08,650
+239
+00:12:03,180 --> 00:12:05,530
 Commerce said approvals were conditioned on
 
-241
-00:12:08,700 --> 00:12:12,050
+240
+00:12:05,580 --> 00:12:08,930
 "rigorous security and reporting requirements."
 
-242
-00:12:12,100 --> 00:12:14,090
+241
+00:12:08,980 --> 00:12:10,950
 It did not say what those were
 
-243
-00:12:14,140 --> 00:12:16,390
+242
+00:12:11,000 --> 00:12:13,290
 The same report set the approvals beside the
 
-244
-00:12:16,440 --> 00:12:18,950
+243
+00:12:13,340 --> 00:12:15,710
 investment pledges flowing the other way
 
-245
-00:12:19,000 --> 00:12:22,150
+244
+00:12:15,760 --> 00:12:19,070
 According to DCD, Saudi Arabia raised its US
 
-246
-00:12:22,200 --> 00:12:25,730
+245
+00:12:19,120 --> 00:12:22,630
 investment commitments to almost one trillion dollars
 
-247
-00:12:25,780 --> 00:12:31,010
+246
+00:12:22,680 --> 00:12:27,890
 The UAE announced 1.4 trillion dollars over 10 years
 
-248
-00:12:31,060 --> 00:12:33,650
+247
+00:12:27,940 --> 00:12:30,550
 So a deal like this has two sides: chips go
 
-249
-00:12:33,700 --> 00:12:36,350
+248
+00:12:30,600 --> 00:12:33,190
 one way, investment goes the other
 
-250
-00:12:36,400 --> 00:12:39,490
+249
+00:12:33,240 --> 00:12:36,410
 In July 2026, under a US Commerce Department
 
-251
-00:12:39,540 --> 00:12:43,550
+250
+00:12:36,460 --> 00:12:40,350
 rule, the UAE's export status was upgraded
 
-252
-00:12:43,600 --> 00:12:46,870
+251
+00:12:40,400 --> 00:12:43,770
 The rule cited the UAE's role as a Major Defense Partner
 
-253
-00:12:46,920 --> 00:12:50,670
+252
+00:12:43,820 --> 00:12:47,570
 a formal US status for close military partners
 
-254
-00:12:50,720 --> 00:12:53,890
+253
+00:12:47,620 --> 00:12:50,810
 In the US export rulebook, countries sit in
 
-255
-00:12:53,940 --> 00:12:55,430
+254
+00:12:50,860 --> 00:12:52,310
 lettered groups
 
-256
-00:12:55,480 --> 00:12:59,350
+255
+00:12:52,360 --> 00:12:56,270
 The rule moved the UAE out of group D and into group A
 
-257
-00:12:59,400 --> 00:13:01,170
+256
+00:12:56,320 --> 00:12:58,090
 The letters matter
 
-258
-00:13:01,220 --> 00:13:04,370
+257
+00:12:58,140 --> 00:13:01,290
 They decide how strict the licence rules are
 
-259
-00:13:04,420 --> 00:13:06,850
+258
+00:13:01,340 --> 00:13:03,770
 UAE government agencies and approved companies
 
-260
-00:13:06,900 --> 00:13:09,990
+259
+00:13:03,820 --> 00:13:06,930
 can receive advanced chips without a licence
 
-261
-00:13:10,040 --> 00:13:13,030
+260
+00:13:06,980 --> 00:13:09,950
 The approved companies include eight US firms
 
-262
-00:13:13,080 --> 00:13:15,750
+261
+00:13:10,000 --> 00:13:12,710
 among them Microsoft and OpenAI
 
-263
-00:13:15,800 --> 00:13:20,290
+262
+00:13:12,760 --> 00:13:17,210
 G42 and its subsidiary Core42 got 270 days
 
-264
-00:13:20,340 --> 00:13:23,510
+263
+00:13:17,260 --> 00:13:20,410
 which runs to 6 April 2027
 
-265
-00:13:23,560 --> 00:13:26,510
+264
+00:13:20,460 --> 00:13:23,430
 After that, they must "become US companies"
 
-266
-00:13:26,560 --> 00:13:29,530
+265
+00:13:23,480 --> 00:13:26,450
 or apply for an advisory opinion
 
-267
-00:13:29,580 --> 00:13:31,910
+266
+00:13:26,500 --> 00:13:28,810
 The law firm Morgan Lewis notes that the rule
 
-268
-00:13:31,960 --> 00:13:36,210
+267
+00:13:28,860 --> 00:13:33,130
 does not define what "become US companies" means
 
-269
-00:13:36,260 --> 00:13:39,130
+268
+00:13:33,180 --> 00:13:36,030
 It adds that the rule "does not generally ease
 
-270
-00:13:39,180 --> 00:13:42,510
+269
+00:13:36,080 --> 00:13:39,530
 exports" to anyone outside the approved list
 
-271
-00:13:42,560 --> 00:13:45,610
+270
+00:13:39,580 --> 00:13:41,910
 Other UAE firms can apply to be added
 
-272
-00:13:45,660 --> 00:13:48,290
+271
+00:13:41,960 --> 00:13:45,210
 The law firm Akin Gump says Commerce reviews
 
-273
-00:13:48,340 --> 00:13:51,130
+272
+00:13:45,260 --> 00:13:48,010
 those requests within 30 days
 
-274
-00:13:51,180 --> 00:13:53,390
+273
+00:13:48,060 --> 00:13:50,290
 Picture a made-up bank in Dubai that wants
 
-275
-00:13:53,440 --> 00:13:55,890
+274
+00:13:50,340 --> 00:13:52,830
 to run AI inside the country
 
-276
-00:13:55,940 --> 00:13:58,110
+275
+00:13:52,880 --> 00:13:55,010
 Say it rents computing from an approved US
 
-277
-00:13:58,160 --> 00:14:01,290
+276
+00:13:55,060 --> 00:13:58,190
 firm, such as Microsoft or Amazon
 
-278
-00:14:01,340 --> 00:14:03,910
+277
+00:13:58,240 --> 00:14:00,830
 The chips reach that firm's UAE data centres
 
-279
-00:14:03,960 --> 00:14:05,730
+278
+00:14:00,880 --> 00:14:02,630
 without a licence
 
-280
-00:14:05,780 --> 00:14:08,070
+279
+00:14:02,680 --> 00:14:05,350
 If the bank wanted advanced chips of its own
 
-281
-00:14:08,120 --> 00:14:12,190
+280
+00:14:05,400 --> 00:14:08,800
 it would need a licence, or approval to join the list
 
-282
-00:14:12,240 --> 00:14:15,910
+281
+00:14:08,850 --> 00:14:12,850
 In July 2026, Under Secretary Jeffrey Kessler
 
-283
-00:14:15,960 --> 00:14:18,550
+282
+00:14:12,900 --> 00:14:15,470
 head of Commerce's Bureau of Industry and Security
 
-284
-00:14:18,600 --> 00:14:21,870
+283
+00:14:15,520 --> 00:14:18,850
 told Congress there would be no replacement rule
 
-285
-00:14:21,920 --> 00:14:26,030
+284
+00:14:18,900 --> 00:14:22,930
 Then, in November 2026, a new US rule formally
 
-286
-00:14:26,080 --> 00:14:28,150
+285
+00:14:22,980 --> 00:14:24,910
 rescinded the Diffusion Rule
 
-287
-00:14:28,200 --> 00:14:31,150
+286
+00:14:24,960 --> 00:14:27,950
 Instead of tiers, it controls specific destinations
 
-288
-00:14:31,200 --> 00:14:33,910
+287
+00:14:28,000 --> 00:14:30,710
 and data centres selling large amounts of compute
 
-289
-00:14:33,960 --> 00:14:35,990
+288
+00:14:30,760 --> 00:14:32,930
 to China-headquartered firms
 
-290
-00:14:36,040 --> 00:14:39,690
+289
+00:14:32,980 --> 00:14:35,910
 New licence requirements apply to Brazil, Indonesia
 
-291
-00:14:39,740 --> 00:14:42,590
+290
+00:14:35,960 --> 00:14:39,530
 Malaysia, Singapore and Thailand
 
-292
-00:14:42,640 --> 00:14:46,490
+291
+00:14:39,580 --> 00:14:43,390
 EY says the reason given is diversion risk
 
-293
-00:14:46,540 --> 00:14:49,630
+292
+00:14:43,440 --> 00:14:46,550
 Diversion means chips sold to one country end
 
-294
-00:14:49,680 --> 00:14:51,850
+293
+00:14:46,600 --> 00:14:48,810
 up somewhere they were not meant to go
 
-295
-00:14:51,900 --> 00:14:54,570
+294
+00:14:48,860 --> 00:14:51,490
 The law firm Greenberg Traurig notes the rule
 
-296
-00:14:54,620 --> 00:14:58,810
+295
+00:14:51,540 --> 00:14:55,770
 also removes the old controls on AI model weights
 
-297
-00:14:58,860 --> 00:15:01,810
+296
+00:14:55,820 --> 00:14:58,730
 Model weights are the learned numbers inside a model
 
-298
-00:15:01,860 --> 00:15:03,790
+297
+00:14:58,780 --> 00:15:01,090
 They are what makes it work
 
-299
-00:15:03,840 --> 00:15:06,810
+298
+00:15:01,140 --> 00:15:03,430
 Comments on the rule are open until 19 January
 
-300
-00:15:06,860 --> 00:15:10,510
+299
+00:15:03,480 --> 00:15:07,430
 2027, so details can still change
 
-301
-00:15:10,560 --> 00:15:13,630
+300
+00:15:07,480 --> 00:15:10,550
 According to the consultancy EY, the UAE still
 
-302
-00:15:13,680 --> 00:15:16,730
+301
+00:15:10,600 --> 00:15:13,530
 needs a licence, but approval is presumed
 
-303
-00:15:16,780 --> 00:15:19,850
+302
+00:15:13,580 --> 00:15:16,730
 And its approved companies keep their exemption
 
-304
-00:15:19,900 --> 00:15:24,350
+303
+00:15:16,780 --> 00:15:21,510
 That is where things stand in mid-December 2026
 
-305
-00:15:24,400 --> 00:15:27,530
-The Tony Blair Institute sums up the bargain
+304
+00:15:21,560 --> 00:15:24,150
+The institute sums up the bargain
 
-306
-00:15:27,580 --> 00:15:30,830
+305
+00:15:24,200 --> 00:15:27,510
 The UAE gets "secure access to US frontier
 
-307
-00:15:30,880 --> 00:15:33,850
+306
+00:15:27,560 --> 00:15:30,490
 compute by accepting export controls and limits
 
-308
-00:15:33,900 --> 00:15:36,570
+307
+00:15:30,540 --> 00:15:33,250
 on Chinese collaboration." Frontier compute
 
-309
-00:15:36,620 --> 00:15:40,370
+308
+00:15:33,300 --> 00:15:37,050
 means the most advanced AI chips and data centres
 
-310
-00:15:40,420 --> 00:15:43,150
+309
+00:15:37,100 --> 00:15:39,810
 And the bargain runs both ways
 
-311
-00:15:43,200 --> 00:15:46,490
+310
+00:15:39,860 --> 00:15:42,970
 Brookings, in a paper funded by Google.org
 
-312
-00:15:46,540 --> 00:15:49,170
+311
+00:15:43,020 --> 00:15:45,750
 looks at these deals from the American side
 
-313
-00:15:49,220 --> 00:15:52,030
+312
+00:15:45,800 --> 00:15:48,690
 One risk it lists is long-term dependency
 
-314
-00:15:52,080 --> 00:15:54,990
+313
+00:15:48,740 --> 00:15:51,630
 with host states gaining "structural leverage."
 
-315
-00:15:55,040 --> 00:15:57,390
+314
+00:15:51,680 --> 00:15:54,050
 That means bargaining power, because American
 
-316
-00:15:57,440 --> 00:15:59,770
+315
+00:15:54,100 --> 00:15:57,070
 companies' data centres sit on their soil
 
-317
-00:15:59,820 --> 00:16:02,910
+316
+00:15:57,120 --> 00:15:59,550
 It notes that Gulf investors "have been able
 
-318
-00:16:02,960 --> 00:16:05,590
+317
+00:15:59,600 --> 00:16:02,250
 to use sovereign wealth to take positions in
 
-319
-00:16:05,640 --> 00:16:09,730
+318
+00:16:02,300 --> 00:16:06,370
 AI infrastructure." Finally, the hard question
 
-320
-00:16:09,780 --> 00:16:12,390
+319
+00:16:06,420 --> 00:16:08,990
 which layers can a country really own?
 
-321
-00:16:12,440 --> 00:16:15,090
+320
+00:16:09,040 --> 00:16:11,790
 Brookings warns that sovereign AI can become
 
-322
-00:16:15,140 --> 00:16:19,010
+321
+00:16:11,840 --> 00:16:15,650
 "a vehicle for protectionism," fragmented standards
 
-323
-00:16:19,060 --> 00:16:22,390
+322
+00:16:15,700 --> 00:16:19,030
 and "stranded public investment." And analysts
 
-324
-00:16:22,440 --> 00:16:25,090
+323
+00:16:19,080 --> 00:16:21,770
 at the IISS and Carnegie note that the new
 
-325
-00:16:25,140 --> 00:16:28,190
+324
+00:16:21,820 --> 00:16:25,050
 partnerships also create new dependencies
 
-326
-00:16:28,240 --> 00:16:31,390
+325
+00:16:25,100 --> 00:16:27,530
 Carnegie is specific about the UAE
 
-327
-00:16:31,440 --> 00:16:33,830
+326
+00:16:27,580 --> 00:16:30,490
 It says the country's efforts "have deepened
 
-328
-00:16:33,880 --> 00:16:36,630
+327
+00:16:30,540 --> 00:16:33,270
 the UAE's reliance on Washington in lieu of
 
-329
-00:16:36,680 --> 00:16:39,910
+328
+00:16:33,320 --> 00:16:36,470
 Beijing." In lieu of means instead of
 
-330
-00:16:39,960 --> 00:16:42,450
+329
+00:16:36,520 --> 00:16:39,090
 One dependence replaced another
 
-331
-00:16:42,500 --> 00:16:46,450
+330
+00:16:39,140 --> 00:16:43,050
 The IISS, the International Institute for Strategic Studies
 
-332
-00:16:46,500 --> 00:16:50,230
+331
+00:16:43,100 --> 00:16:46,850
 says the deals bring "jurisdictional, technological
 
-333
-00:16:50,280 --> 00:16:54,270
+332
+00:16:46,900 --> 00:16:50,910
 and security-related dependencies on the United States." Jurisdictional
 
-334
-00:16:54,320 --> 00:16:58,500
+333
+00:16:50,960 --> 00:16:55,160
 means whose laws apply, and whose courts can give orders
 
-335
-00:16:58,550 --> 00:17:01,570
+334
+00:16:55,210 --> 00:16:58,230
 Seloom puts it in two short lines
 
-336
-00:17:01,620 --> 00:17:03,670
+335
+00:16:58,280 --> 00:17:00,270
 "The chips are American
 
-337
-00:17:03,720 --> 00:17:06,190
+336
+00:17:00,320 --> 00:17:02,710
 The cloud that runs them is, in most of these
 
-338
-00:17:06,240 --> 00:17:09,550
+337
+00:17:02,760 --> 00:17:06,070
 deals, operated by American firms." The real
 
-339
-00:17:09,600 --> 00:17:13,830
+338
+00:17:06,120 --> 00:17:10,350
 question, he says, is "who holds the off-switch."
 
-340
-00:17:13,880 --> 00:17:15,850
+339
+00:17:10,400 --> 00:17:12,390
 Then there is physical risk
 
-341
-00:17:15,900 --> 00:17:20,150
+340
+00:17:12,440 --> 00:17:16,690
 In March 2026, AWS said two of its UAE facilities
 
-342
-00:17:20,200 --> 00:17:23,030
+341
+00:17:16,740 --> 00:17:19,710
 were "directly struck" by drones
 
-343
-00:17:23,080 --> 00:17:24,750
+342
+00:17:19,760 --> 00:17:21,050
 And people
 
-344
-00:17:24,800 --> 00:17:27,450
+343
+00:17:21,100 --> 00:17:24,130
 The Atlantic Council and Seloom both name talent
 
-345
-00:17:27,500 --> 00:17:28,680
+344
+00:17:24,180 --> 00:17:25,710
 as a constraint
 
+345
+00:17:25,760 --> 00:17:29,950
+He calls the shortage of engineers the region's real limit
+
 346
-00:17:28,730 --> 00:17:31,370
-Seloom calls the shortage of engineers the
-
-347
-00:17:31,420 --> 00:17:33,470
-region's real limit
-
-348
-00:17:33,520 --> 00:17:36,090
+00:17:30,000 --> 00:17:32,710
 The Atlantic Council names "continued reliance
 
-349
-00:17:36,140 --> 00:17:39,870
+347
+00:17:32,760 --> 00:17:36,470
 on expatriate talent" as a trade-off for the UAE
 
-350
-00:17:39,920 --> 00:17:42,030
+348
+00:17:36,520 --> 00:17:38,630
 It is worth knowing that Google supported that
 
-351
-00:17:42,080 --> 00:17:45,210
+349
+00:17:38,680 --> 00:17:41,810
 report, and that the Atlantic Council's GeoTech Center
 
-352
-00:17:45,260 --> 00:17:48,350
+350
+00:17:41,860 --> 00:17:45,070
 also receives UAE Embassy support
 
-353
-00:17:48,400 --> 00:17:52,050
+351
+00:17:45,120 --> 00:17:48,550
 This is the layer money alone cannot buy quickly
 
-354
-00:17:52,100 --> 00:17:54,830
+352
+00:17:48,600 --> 00:17:51,430
 Engineers take years to train
 
-355
-00:17:54,880 --> 00:17:57,230
+353
+00:17:51,480 --> 00:17:53,850
 It is also the layer Saudi Arabia's specialist
 
-356
-00:17:57,280 --> 00:17:59,590
+354
+00:17:53,900 --> 00:17:56,190
 and expert targets are about
 
-357
-00:17:59,640 --> 00:18:03,350
+355
+00:17:56,240 --> 00:17:59,970
 The Gulf now sits on the other side of this question too
 
-358
-00:18:03,400 --> 00:18:06,110
+356
+00:18:00,020 --> 00:18:02,710
 Carnegie describes a February 2026 deal between
 
-359
-00:18:06,160 --> 00:18:12,830
+357
+00:18:02,760 --> 00:18:09,390
 G42, the university MBZUAI and the chipmaker Cerebras
 
-360
-00:18:12,880 --> 00:18:16,510
+358
+00:18:09,440 --> 00:18:13,110
 It is for an eight-exaflop supercomputer in India
 
-361
-00:18:16,560 --> 00:18:20,830
+359
+00:18:13,160 --> 00:18:17,370
 An exaflop is a billion billion calculations a second
 
-362
-00:18:20,880 --> 00:18:25,450
+360
+00:18:17,420 --> 00:18:21,930
 Carnegie says it is governed by India's data-localisation rules
 
-363
-00:18:25,500 --> 00:18:28,770
+361
+00:18:21,980 --> 00:18:25,310
 That means the data must stay in India
 
-364
-00:18:28,820 --> 00:18:30,910
+362
+00:18:25,360 --> 00:18:27,530
 So the same sovereignty test now applies to
 
-365
-00:18:30,960 --> 00:18:32,930
+363
+00:18:27,580 --> 00:18:29,530
 Gulf firms building abroad
 
-366
-00:18:32,980 --> 00:18:35,490
+364
+00:18:29,580 --> 00:18:32,130
 So what does a working plan look like?
 
-367
-00:18:35,540 --> 00:18:38,610
-The Tony Blair Institute offers a simple tool
+365
+00:18:32,180 --> 00:18:37,150
+One simple tool helps: control, steer, depend
 
-368
-00:18:38,660 --> 00:18:41,750
-control, steer, depend
-
-369
-00:18:41,800 --> 00:18:45,070
+366
+00:18:37,200 --> 00:18:40,590
 Control critical systems, such as sensitive data
 
-370
-00:18:45,120 --> 00:18:48,710
+367
+00:18:40,640 --> 00:18:44,070
 Steer through regulation, procurement and standards
 
-371
-00:18:48,760 --> 00:18:51,390
+368
+00:18:44,120 --> 00:18:46,650
 And depend on others where there is no choice
 
-372
-00:18:51,440 --> 00:18:54,790
+369
+00:18:46,700 --> 00:18:50,310
 but in negotiated, diversified ways
 
-373
-00:18:54,840 --> 00:18:56,690
+370
+00:18:50,360 --> 00:18:52,070
 Here is a made-up example of how that could
 
-374
-00:18:56,740 --> 00:18:59,850
+371
+00:18:52,120 --> 00:18:55,210
 look: a ministry in Riyadh building an Arabic
 
-375
-00:18:59,900 --> 00:19:02,270
+372
+00:18:55,260 --> 00:18:57,710
 assistant for citizens
 
-376
-00:19:02,320 --> 00:19:04,590
+373
+00:18:57,760 --> 00:18:59,990
 Control: the citizens' records stay in the
 
-377
-00:19:04,640 --> 00:19:07,110
+374
+00:19:00,040 --> 00:19:02,510
 country, under Saudi law
 
-378
-00:19:07,160 --> 00:19:09,990
+375
+00:19:02,560 --> 00:19:05,350
 Steer: the ministry's contracts set the rules
 
-379
-00:19:10,040 --> 00:19:13,610
+376
+00:19:05,400 --> 00:19:09,070
 such as where data is stored and who may access it
 
-380
-00:19:13,660 --> 00:19:16,450
+377
+00:19:09,120 --> 00:19:11,870
 Depend: the chips will come from abroad, and
 
-381
-00:19:16,500 --> 00:19:18,850
+378
+00:19:11,920 --> 00:19:14,070
 the ministry plans for that openly
 
-382
-00:19:18,900 --> 00:19:22,010
+379
+00:19:14,120 --> 00:19:17,410
 For the model, it could use ALLaM, or an open-weight
 
-383
-00:19:22,060 --> 00:19:24,770
+380
+00:19:17,460 --> 00:19:20,170
 model it can run on its own servers
 
-384
-00:19:24,820 --> 00:19:27,810
+381
+00:19:20,220 --> 00:19:23,230
 Same stack, different choices at each layer
 
-385
-00:19:27,860 --> 00:19:31,650
+382
+00:19:23,280 --> 00:19:26,990
 That is managed interdependence in practice
 
-386
-00:19:31,700 --> 00:19:34,490
+383
+00:19:27,040 --> 00:19:29,850
 This next part is my personal view, and nothing
 
-387
-00:19:34,540 --> 00:19:36,710
+384
+00:19:29,900 --> 00:19:32,110
 here is investment advice
 
-388
-00:19:36,760 --> 00:19:38,850
+385
+00:19:32,160 --> 00:19:34,250
 From my years selling software across this
 
-389
-00:19:38,900 --> 00:19:41,330
+386
+00:19:34,300 --> 00:19:36,730
 region, I've learned that renting some layers
 
-390
-00:19:41,380 --> 00:19:42,950
+387
+00:19:36,780 --> 00:19:38,350
 is no shame
 
-391
-00:19:43,000 --> 00:19:45,170
+388
+00:19:38,400 --> 00:19:40,570
 Every enterprise I've worked with rents most
 
-392
-00:19:45,220 --> 00:19:47,010
+389
+00:19:40,620 --> 00:19:42,420
 of the layers it runs on
 
-393
-00:19:47,060 --> 00:19:50,170
+390
+00:19:42,470 --> 00:19:45,530
 No company builds its own database engine
 
-394
-00:19:50,220 --> 00:19:53,870
+391
+00:19:45,580 --> 00:19:49,250
 But every good CIO asks a vendor one question
 
-395
-00:19:53,920 --> 00:19:56,550
+392
+00:19:49,300 --> 00:19:52,190
 what happens if this relationship changes?
 
-396
-00:19:56,600 --> 00:19:58,390
+393
+00:19:52,240 --> 00:19:53,830
 Countries are no different
 
-397
-00:19:58,440 --> 00:20:00,930
+394
+00:19:53,880 --> 00:19:56,330
 Chips, for example: most countries get them
 
-398
-00:20:00,980 --> 00:20:02,550
+395
+00:19:56,380 --> 00:19:58,010
 from a few suppliers
 
-399
-00:20:02,600 --> 00:20:05,010
-But Seloom himself points to the layers that
+396
+00:19:58,060 --> 00:20:01,270
+But some layers can be owned: data, open-weight
 
-400
-00:20:05,060 --> 00:20:09,650
-can be owned: data, open-weight Arabic models, and people
+397
+00:20:01,320 --> 00:20:03,650
+Arabic models, and people
 
-401
-00:20:09,700 --> 00:20:12,770
+398
+00:20:03,700 --> 00:20:06,750
 That is where I'd look for real sovereignty
 
-402
-00:20:12,820 --> 00:20:14,930
+399
+00:20:06,800 --> 00:20:08,890
 And it makes me proud that Arabic models are
 
-403
-00:20:14,980 --> 00:20:18,290
+400
+00:20:08,940 --> 00:20:11,750
 already being built here, by teams in this region
 
-404
-00:20:18,340 --> 00:20:20,830
+401
+00:20:11,800 --> 00:20:14,770
 The model built today is impressive, but what
 
-405
-00:20:20,880 --> 00:20:24,350
+402
+00:20:14,820 --> 00:20:18,290
 lasts is the team that knows how to build the next one
 
-406
-00:20:24,400 --> 00:20:26,170
+403
+00:20:18,340 --> 00:20:19,930
 Three things to remember
 
-407
-00:20:26,220 --> 00:20:30,010
+404
+00:20:19,980 --> 00:20:24,000
 First, sovereign AI is a spectrum, not total
 
-408
-00:20:30,060 --> 00:20:30,990
+405
+00:20:24,050 --> 00:20:25,010
 self-sufficiency
 
-409
-00:20:31,040 --> 00:20:33,510
+406
+00:20:25,060 --> 00:20:27,450
 As Brookings put it, it's about independent
 
-410
-00:20:33,560 --> 00:20:35,970
+407
+00:20:27,500 --> 00:20:29,910
 decisions, not autarky
 
-411
-00:20:36,020 --> 00:20:38,490
+408
+00:20:29,960 --> 00:20:32,430
 Remember the opening figure: the US and China
 
-412
-00:20:38,540 --> 00:20:42,570
+409
+00:20:32,480 --> 00:20:37,190
 hold more than 90 per cent of global AI data-centre capacity
 
-413
-00:20:42,620 --> 00:20:46,190
+410
+00:20:37,240 --> 00:20:40,150
 So the Gulf, like most of the world, will depend
 
-414
-00:20:46,240 --> 00:20:48,250
+411
+00:20:40,200 --> 00:20:41,870
 on others for that layer
 
-415
-00:20:48,300 --> 00:20:51,750
+412
+00:20:41,920 --> 00:20:45,710
 The question is on whom, and on what terms
 
-416
-00:20:51,800 --> 00:20:54,510
+413
+00:20:45,760 --> 00:20:48,450
 That is the managed interdependence we said
 
-417
-00:20:54,560 --> 00:20:56,210
+414
+00:20:48,500 --> 00:20:50,170
 we would come back to
 
-418
-00:20:56,260 --> 00:21:00,310
+415
+00:20:50,220 --> 00:20:54,270
 Second, the UAE, Saudi Arabia and Qatar all
 
-419
-00:21:00,360 --> 00:21:03,390
+416
+00:20:54,320 --> 00:20:57,330
 have big compute plans and Arabic models
 
-420
-00:21:03,440 --> 00:21:06,910
+417
+00:20:57,380 --> 00:21:00,850
 Their routes differ: early US partners, one
 
-421
-00:21:06,960 --> 00:21:10,950
+418
+00:21:00,900 --> 00:21:05,270
 national champion, and a later start that leans on investment
 
-422
-00:21:11,000 --> 00:21:14,170
+419
+00:21:05,320 --> 00:21:08,130
 Third, advanced chips come with conditions
 
-423
-00:21:14,220 --> 00:21:17,470
+420
+00:21:08,180 --> 00:21:11,450
 and for G42 and Core42, a clock that runs to
 
-424
-00:21:17,520 --> 00:21:19,730
+421
+00:21:11,500 --> 00:21:13,690
 6 April 2027
 
-425
-00:21:19,780 --> 00:21:21,990
+422
+00:21:13,740 --> 00:21:15,950
 That is why the useful test is which layers
 
-426
-00:21:22,040 --> 00:21:24,710
+423
+00:21:16,000 --> 00:21:18,690
 you control, and which you rent
 
-427
-00:21:24,760 --> 00:21:27,390
+424
+00:21:18,740 --> 00:21:21,330
 If this helped, give the video a like, then
 
-428
-00:21:27,440 --> 00:21:29,730
+425
+00:21:21,380 --> 00:21:23,670
 subscribe, and tell me in the comments which
 
-429
-00:21:29,780 --> 00:21:31,210
+426
+00:21:23,720 --> 00:21:25,130
 layer you'd build at home first
