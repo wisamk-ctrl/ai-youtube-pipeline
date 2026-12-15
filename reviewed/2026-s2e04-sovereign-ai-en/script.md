@@ -348,7 +348,7 @@ Instead came country-by-country deals.
 In November 2025, the data-centre trade publication DCD carried a Wall Street Journal report.
 [Visual: number up to 35,000 | GB300 chips each for HUMAIN and G42]
 It said the US approved the equivalent of up to 35,000 GB300 chips each for HUMAIN and G42.
-[Visual: stock security guard at a data center entrance]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 Commerce said approvals were conditioned on "rigorous security and reporting requirements." It did not say what those were.
 
 [Visual: source 259c9f0530]
@@ -387,7 +387,7 @@ It adds that the rule "does not generally ease exports" to anyone outside the ap
 Other UAE firms can apply to be added. The law firm Akin Gump says Commerce reviews those requests within 30 days. [Pause]
 [Visual: stock empty marble bank hall at night, one terminal glowing]
 Picture a made-up bank in Dubai that wants to run AI inside the country.
-[Visual: stock cloud data center server aisle with blue lighting]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 Say it rents computing from an approved US firm, such as Microsoft or Amazon. The chips reach that firm's UAE data centres without a licence.
 [Visual: title Own chips: licence, or join the list]
 If the bank wanted advanced chips of its own, it would need a licence, or approval to join the list.
@@ -423,7 +423,7 @@ And its approved companies keep their exemption. That is where things stand in m
 [Pause]
 
 The Tony Blair Institute sums up the bargain.
-[Visual: stock secure server room with locked cabinets]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 The UAE gets "secure access to US frontier compute by accepting export controls and limits on Chinese collaboration."
 [Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 Frontier compute means the most advanced AI chips and data centres.
@@ -468,7 +468,7 @@ Jurisdictional means whose laws apply, and whose courts can give orders.
 Seloom puts it in two short lines.
 [Visual: stock microchip close-up under light]
 "The chips are American.
-[Visual: stock cloud server hall with blue lights]
+[Visual: stock data center corridor, blue light]
 The cloud that runs them is, in most of these deals, operated by American firms."
 [Visual: stock power switch on a server rack]
 The real question, he says, is "who holds the off-switch."
@@ -501,7 +501,7 @@ It is also the layer Saudi Arabia's specialist and expert targets are about.
 
 [Visual: title The Gulf as the host abroad]
 The Gulf now sits on the other side of this question too.
-[Visual: stock India technology park office buildings]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 Carnegie describes a February 2026 deal between G42, the university MBZUAI and the chipmaker Cerebras.
 [Visual: number eight exaflops | planned G42 supercomputer in India]
 It is for an eight-exaflop supercomputer in India. An exaflop is a billion billion calculations a second.

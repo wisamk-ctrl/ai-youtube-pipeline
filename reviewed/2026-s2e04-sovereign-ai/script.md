@@ -347,7 +347,7 @@
 بتشرين التاني 2025، دي سي دي{DCD}، مجلة متخصّصة بالداتا سنترات، نشرت تقرير لوول ستريت جورنال{Wall Street Journal}.
 [Visual: number حتى 35,000 | شريحة GB300 لكلٍّ من HUMAIN وG42]
 والتقرير قال إنه أمريكا وافقت على ما بيساوي لحد خمسة وتلاتين ألف شريحة جي بي ثري هندرد{GB300}، لكل وحدة من هيوماين وجي فورتي تو.
-[Visual: stock security guard at a data center entrance]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 ووزارة التجارة قالت إنه الموافقات مشروطة بـ"متطلبات صارمة للأمن والتقارير." وما قالت شو هي.
 
 [Visual: source 259c9f0530]
@@ -386,7 +386,7 @@
 والشركات الإماراتية التانية بتقدر تقدّم طلب تنضاف. ومكتب المحاماة أكين غامب{Akin Gump} بيقول إنه وزارة التجارة بتراجع هالطلبات خلال تلاتين يوم. [Pause]
 [Visual: stock empty marble bank hall at night, one terminal glowing]
 تخيّلوا بنك بدبي، مثال مش حقيقي، بدّه يشغّل ذكاء اصطناعي جوّا البلد.
-[Visual: stock cloud data center server aisle with blue lighting]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 خلّينا نقول إنه بيستأجر قوة حوسبة من شركة أمريكية معتمدة، زي مايكروسوفت أو أمازون{Amazon}. الشرايح بتوصل للداتا سنترات تبعت هالشركة بالإمارات بدون رخصة.
 [Visual: title شرائحك لك: رخصة، أو الانضمام إلى القائمة]
 بس إذا البنك بدّه شرايح متقدّمة إله هو، بيحتاج رخصة، أو موافقة إنه ينضم للقائمة. شايفين الفرق؟
@@ -422,7 +422,7 @@
 [Pause]
 
 ومعهد توني بلير بيلخّص الصفقة.
-[Visual: stock secure server room with locked cabinets]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 الإمارات بتاخد "وصول آمن لأقوى قوة حوسبة أمريكية، مقابل إنها تقبل قيود التصدير، وحدود عالتعاون مع الصين."
 [Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 وأقوى قوة حوسبة يعني أحدث شرايح الذكاء الاصطناعي، وأحدث الداتا سنترات.
@@ -467,7 +467,7 @@
 وسلّوم بيلخّصها بسطرين.
 [Visual: stock microchip close-up under light]
 "الشرايح أمريكية.
-[Visual: stock cloud server hall with blue lights]
+[Visual: stock data center corridor, blue light]
 والكلاود اللي بيشغّلها، بأغلب هالصفقات، بتديره شركات أمريكية."
 [Visual: stock power switch on a server rack]
 والسؤال الحقيقي، حسب كلامه، هو "مين ماسك زر الإطفاء."
@@ -499,7 +499,7 @@
 
 [Visual: title الخليج مضيف في الخارج]
 والخليج صار كمان عالجهة التانية من هالسؤال.
-[Visual: stock India technology park office buildings]
+[Visual: stock giant amber training pod beside cyan request-lit inference cabinets]
 كارنيغي بتوصف صفقة من شباط 2026، بين جي فورتي تو، وجامعة إم بي زد يو إيه آي، وشركة الشرايح سيريبراس{Cerebras}.
 [Visual: number 8 إكسافلوب | حاسوب فائق مخطّط لـG42 في الهند]
 والصفقة لسوبر كمبيوتر بالهند، بقوة تمانية إكسافلوب. والإكسافلوب يعني مليار مليار عملية حسابية بالثانية.
