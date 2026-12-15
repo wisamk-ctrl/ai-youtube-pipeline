@@ -2320,3 +2320,74 @@ clips:
   - lattice backlight 2300K
   - 'dusk sky indigo #0B1A4A to violet-rose horizon'
   loop_score: 2.93
+- slug: agent-training-room
+  key: trainees at laptops from behind, glowing agent graph above desks
+  says: 'People are learning to build with AI agents. In a modern training room in the evening, rows of trainees (dark silhouettes
+    seen only from behind, rim-lit by the front display and the hologram) work at laptops that show abstract agent workflows.
+    A holographic node graph of an AI agent floats above the desks and slowly turns: cyan hubs, azure and magenta task nodes,
+    thin light paths. Light pulses travel inward along the paths to a gold core node, which brightens each time they arrive.
+    The instructor display at the front shows the same idea as an abstract diagram and a course progress stepper; a dusk
+    city glows through the front glazing.'
+  topics:
+  - AI agent training programmes
+  - upskilling and reskilling for AI
+  - AI talent pipeline
+  - coding bootcamps
+  - entrepreneurs learning to build AI agents
+  - corporate AI academies
+  - workforce readiness for AI
+  - agentic workflows
+  - AI education initiatives
+  - government AI skills programmes
+  avoid: Lines about school children or universities' lecture halls (this is an adult training room with laptops), about
+    one named company, product or country, about robots or hardware, or about jobs being lost (the people are learning,
+    not being replaced).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/agent-training-room.mp4
+  colours:
+  - '#D9B13B / #E0B843 (gold core node of the agent graph, its rings, gold point light; gold nodes on the screens)'
+  - '#22D3EE (hub nodes, main light paths, projection base rings, cyan hologram light)'
+  - '#3B82F6 / #4C8EF7 (leaf nodes and branch paths)'
+  - '#D946EF (one task node per branch)'
+  - '#F59E0B (small satellite nodes)'
+  - warm white 3000-3500K (recessed downlights, wall washers)
+  - 'dusk sky #110F33-#3A2F78 with an amber horizon #E4935A (city backdrop through the glazing)'
+- slug: share-order-book
+  key: glass order wall filling with gold allocation bars, trading hall
+  says: An empty trading hall at night, seen in three-quarter view. A huge glass wall holds four abstract order books. In
+    each row an azure demand bar slides in, then a gold allocation bar grows into it and settles; then the row fades and
+    a new order arrives. The gold and azure reflect in the polished black stone floor, while desks with dark monitors wait
+    in the shadows. Demand comes in and shares are handed out while the room sleeps.
+  topics:
+  - IPO share allocation
+  - sovereign wealth funds ordering shares
+  - oversubscribed listings
+  - stock market debut
+  - anchor and cornerstone investors
+  - investment flows into AI companies
+  - book building
+  - funding rounds and capital raising
+  - institutional demand
+  - Gulf capital markets
+  avoid: Lines that name a real exchange, bank, fund or ticker (the wall shows no text, digits or logos); lines about a
+    price crash, losses or panic selling (the mood is calm and the bars only fill); lines about retail traders or busy trading
+    floors (the hall is empty); lines about crypto, chips, data centres or power.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/share-order-book.mp4
+  colours:
+  - '#D9B13B (gold allocation bars: the one thing that matters)'
+  - '#3B82F6 (azure demand bars, the wall''s azure spill)'
+  - '#22D3EE / #F59E0B (tiny PC status LEDs under the desks)'
+  - warm white 3000K (downlights over the desks, wall-washer scallops on the dark stone surround)
+  - 'indigo #4C46C8 ambient fill and #4A5FD8 city glow through the windows, indigo mist veil'
+  loop_score: 1.11
