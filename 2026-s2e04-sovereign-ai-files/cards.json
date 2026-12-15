@@ -28,52 +28,59 @@
     "png": "card_06_onscreen.png"
   },
   {
+    "kind": "onscreen",
+    "text": "توني بلير: \"لا تستطيع أي دولة أن تسيطر على كل طبقة من طبقات الذكاء الاصطناعي.\"",
+    "at": 208.6,
+    "seconds": 6.0,
+    "png": "card_07_onscreen.png"
+  },
+  {
     "kind": "topic",
     "text": "لماذا تريده كل دولة",
-    "at": 253.64,
-    "seconds": 120.44000000000001,
+    "at": 251.16,
+    "seconds": 117.80000000000003,
     "png": "topic_01.png"
   },
   {
     "kind": "topic",
     "text": "ثلاث طرق خليجية",
-    "at": 374.88,
-    "seconds": 328.49999999999994,
+    "at": 369.76,
+    "seconds": 327.3,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "كيف تعمل قوانين التصدير الأمريكية",
-    "at": 704.18,
-    "seconds": 336.2999999999999,
+    "at": 697.86,
+    "seconds": 335.0199999999999,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "طبقات ملك، وطبقات بالإيجار",
-    "at": 1041.28,
-    "seconds": 261.67,
+    "at": 1033.68,
+    "seconds": 257.67,
     "png": "topic_04.png"
   },
   {
     "kind": "onscreen",
     "text": "مهند سلّوم: \"من يمسك بزر الإطفاء\"",
-    "at": 1090.52,
+    "at": 1082.92,
     "seconds": 6.0,
     "png": "card_15_onscreen.png"
   },
   {
     "kind": "onscreen",
     "text": "تحكّم · توجيه · اعتماد (معهد توني بلير)",
-    "at": 1187.25,
+    "at": 1179.41,
     "seconds": 6.0,
     "png": "card_17_onscreen.png"
   },
   {
     "kind": "topic",
     "text": "الخلاصة",
-    "at": 1303.75,
-    "seconds": 71.88333300000018,
+    "at": 1292.15,
+    "seconds": 71.81666700000001,
     "png": "topic_05.png"
   }
 ]

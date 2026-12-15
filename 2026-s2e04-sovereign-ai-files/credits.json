@@ -16,6 +16,14 @@
     "provider": "pixabay"
   },
   {
+    "provider": "Wikimedia Commons",
+    "title": "File:Jensen Huang 20231109.jpg",
+    "license": "CC BY 2.0",
+    "author": "總統府",
+    "url": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_20231109.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/3/35/Jensen_Huang_20231109.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
     "query": "neural network animation, glowing nodes",
     "id": "pixabay_75169",
     "url": "https://pixabay.com/videos/id-75169/",
@@ -54,6 +62,14 @@
     "author": "TUDENTISTAVIRTUAL",
     "author_url": "https://pixabay.com/users/TUDENTISTAVIRTUAL-13128246/",
     "provider": "pixabay"
+  },
+  {
+    "provider": "Wikimedia Commons",
+    "title": "File:Tony Blair 2010 (cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "Pavel Golovkin",
+    "url": "https://commons.wikimedia.org/wiki/File:Tony_Blair_2010_(cropped).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tony_Blair_2010_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   {
     "query": "digital globe with network connections",
@@ -112,19 +128,19 @@
     "provider": "pixabay"
   },
   {
+    "provider": "Wikimedia Commons",
+    "title": "File:United States Capitol west front edit2.jpg",
+    "license": "Public domain",
+    "author": "United_States_Capitol_-_west_front.jpg: Architect of the Capitol\nderivative work: O.J.",
+    "url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_west_front_edit2.jpg",
+    "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/United_States_Capitol_west_front_edit2.jpg/1920px-United_States_Capitol_west_front_edit2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
     "query": "AI chips on a production line",
     "id": "pixabay_3934",
     "url": "https://pixabay.com/videos/id-3934/",
     "author": "PIRO4D",
     "author_url": "https://pixabay.com/users/PIRO4D-2707530/",
-    "provider": "pixabay"
-  },
-  {
-    "query": "AI chips on a production line",
-    "id": "pixabay_88223",
-    "url": "https://pixabay.com/videos/id-88223/",
-    "author": "Digital_Expert",
-    "author_url": "https://pixabay.com/users/Digital_Expert-22525715/",
     "provider": "pixabay"
   },
   {

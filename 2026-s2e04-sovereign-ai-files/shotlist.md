@@ -1,18 +1,18 @@
 ## Shot list
 
-Face on screen **4%** · 193 shots · 12 source · 17 number · 66 title · 78 stock · 5 photo · 1 generated · 0 motion · 0 timeline · 0 map · 0 corner
+Face on screen **4%** · 194 shots · 12 source · 17 number · 65 title · 78 stock · 6 photo · 1 generated · 1 motion · 0 timeline · 0 map · 0 corner
 
 ⚠️ Against the visual standard:
 - 13s source card at 35s (max 11s still)
 - 11s photo shot at 54s (max 9s; the clip will loop or hold)
-- 13s title card at 221s (max 11s still)
-- 14s photo shot at 380s (max 9s; the clip will loop or hold)
-- 13s source card at 442s (max 11s still)
-- 13s number card at 615s (max 11s still)
-- 12s photo shot at 649s (max 9s; the clip will loop or hold)
-- 13s title card at 985s (max 11s still)
-- 13s title card at 1127s (max 11s still)
-- 26s face stretch at 1250s (max 12s)
+- 10s photo shot at 198s (max 9s; the clip will loop or hold)
+- 10s photo shot at 209s (max 9s; the clip will loop or hold)
+- 13s title card at 219s (max 11s still)
+- 14s photo shot at 375s (max 9s; the clip will loop or hold)
+- 13s number card at 610s (max 11s still)
+- 12s photo shot at 644s (max 9s; the clip will loop or hold)
+- 13s title card at 1119s (max 11s still)
+- 26s face stretch at 1240s (max 12s)
 - 17 digital shots in a row before a real one (aim for no more than 2)
 
 <details><summary>All shots</summary>
@@ -47,171 +47,172 @@ Face on screen **4%** · 193 shots · 12 source · 17 number · 66 title · 78 s
 | 2:53–2:59 | title | درجات، لا زر تشغيل وإطفاء |
 | 2:59–3:06 | stock | government policy meeting around a table |
 | 3:06–3:13 | stock | government policy meeting around a table |
-| 3:13–3:17 | stock | hanging glass layer planes, signals sweeping through, gold output |
-| 3:17–3:22 | stock | hanging glass layer planes, signals sweeping through, gold output |
-| 3:22–3:31 | photo | Muhanad Seloom / مهند سلّوم، مجلس الشرق الأوسط للشؤون الدولية |
-| 3:31–3:41 | title | لا دولة تسيطر على كل الطبقات |
-| 3:41–3:54 | title | بروكينغز: السيادة الكاملة "مستحيلة من أساسها" |
-| 3:54–4:01 | title | الاعتماد المتبادل المدروس |
-| 4:01–4:06 | stock | tabbed contract under lamp, vendor laptop, Gulf boardroom night |
-| 4:06–4:11 | stock | tabbed contract under lamp, vendor laptop, Gulf boardroom night |
-| 4:11–4:17 | stock | digital globe with network connections |
-| 4:17–4:28 | list | أربعة دوافع / الأمن الوطني / المنافسة بالاقتصاد / اللغة والثقافة / كلمة بالقوانين العالمية |
-| 4:28–4:32 | stock | network traffic jamming at a gateway ring |
-| 4:32–4:40 | stock | bead lattice in glass vault beside open lattice sharing gold beads |
-| 4:40–4:46 | title | نمو أبعد من النفط والغاز |
-| 4:46–4:54 | number | 335 مليار درهم / نمو إضافي مستهدف في استراتيجية الإمارات للذكاء الاصطناعي 2031 |
-| 4:54–5:00 | stock | Arabic keyboard on a laptop close-up |
-| 5:00–5:06 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
-| 5:06–5:18 | title | الاعتماد على الغير |
-| 5:18–5:31 | number | أكثر من 90% / من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، أمريكا والصين |
-| 5:31–5:36 | title | CNAS: مركز أبحاث أمني في واشنطن |
-| 5:36–5:47 | number | 52% / من مشاريع الذكاء الاصطناعي المرصودة استخدمت شرائح NVIDIA |
-| 5:47–5:56 | source | NVIDIA Blog: How Nations Are Deploying AI for Strategic Priorities |
-| 5:56–6:01 | stock | gold Arabic letters dissolving into a point-cloud embedding space |
-| 6:01–6:09 | stock | low drone pass over desert solar trackers, power line, data-centre horizon |
-| 6:09–6:14 | stock | high voltage power lines at dusk |
-| 6:14–6:20 | title | ثلاث طرق خليجية |
-| 6:20–6:34 | photo | Omar Sultan Al Olama / عمر سلطان العلماء، وزير دولة للذكاء الاصطناعي في الإمارات |
-| 6:34–6:37 | stock | university campus with students walking |
-| 6:37–6:45 | number | 2031 / هدف الإمارات: من الدول الرائدة في الذكاء الاصطناعي |
-| 6:45–6:51 | title | ثمانية أهداف، استراتيجية الإمارات للذكاء الاصطناعي 2031 |
-| 6:51–6:59 | stock | mobile network towers over a city at night, gold signal waves |
-| 6:59–7:05 | number | 1.5 مليار دولار / استثمار Microsoft في G42، نيسان 2024 |
-| 7:05–7:13 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 |
-| 7:13–7:17 | title | اتفاقية ضمانات بين الحكومتين |
-| 7:17–7:22 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 |
-| 7:22–7:34 | source | CNBC: Microsoft invests $1.5 billion in AI firm G42 which faces U.S. scrutiny for China ties |
-| 7:34–7:44 | title | اختيار شريك |
-| 7:44–7:52 | stock | aerial desert AI data-centre campus at golden hour, pylons, solar |
-| 7:52–7:58 | stock | switch room energy meters spinning, copper busbars, cyan server-hall door |
-| 7:58–8:03 | stock | cloud data center corridor |
-| 8:03–8:07 | stock | cloud data center corridor |
-| 8:07–8:18 | source | G42: Global Tech Alliance Launches Stargate UAE |
-| 8:18–8:27 | title | فالكون، جيس، كي تو ثينك |
-| 8:27–8:33 | stock | open model library, glowing data cubes |
-| 8:33–8:41 | title | الاستراتيجية الوطنية للبيانات والذكاء الاصطناعي، 2020 |
-| 8:41–8:48 | number | حوالي 40% / من القوى العاملة، مدرّبون على أساسيات البيانات والذكاء الاصطناعي، هدف 2030 |
-| 8:48–8:57 | number | حوالي 15,000 + 5,000 / متخصّص وخبير في البيانات والذكاء الاصطناعي، هدف 2030 |
-| 8:57–9:03 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
-| 9:03–9:13 | title | PIF: الأولى في استراتيجية الحكومة للذكاء الاصطناعي، مؤشر 2024 |
-| 9:13–9:20 | stock | glowing sphere of connections, AI model |
-| 9:20–9:27 | title | هيوماين، تحت صندوق الاستثمارات العامة |
-| 9:27–9:35 | stock | low drone pass over data-hall steel frame rising in Saudi desert |
-| 9:35–9:42 | title | البناء في السعودية |
-| 9:42–9:50 | stock | row of glyph tiles extended by gold-picked candidate tile |
+| 3:13–3:18 | stock | hanging glass layer planes, signals sweeping through, gold output |
+| 3:18–3:28 | photo | Muhanad Seloom / مهند سلّوم، مجلس الشرق الأوسط للشؤون الدولية |
+| 3:28–3:38 | photo | Tony Blair / توني بلير، رئيس الوزراء البريطاني السابق |
+| 3:38–3:52 | title | بروكينغز: السيادة الكاملة "مستحيلة من أساسها" |
+| 3:52–3:58 | title | الاعتماد المتبادل المدروس |
+| 3:58–4:04 | stock | tabbed contract under lamp, vendor laptop, Gulf boardroom night |
+| 4:04–4:10 | stock | tabbed contract under lamp, vendor laptop, Gulf boardroom night |
+| 4:10–4:15 | stock | digital globe with network connections |
+| 4:15–4:26 | list | أربعة دوافع / الأمن الوطني / المنافسة بالاقتصاد / اللغة والثقافة / كلمة بالقوانين العالمية |
+| 4:26–4:31 | stock | network traffic jamming at a gateway ring |
+| 4:31–4:39 | stock | bead lattice in glass vault beside open lattice sharing gold beads |
+| 4:39–4:43 | title | نمو أبعد من النفط والغاز |
+| 4:43–4:51 | number | 335 مليار درهم / نمو إضافي مستهدف في استراتيجية الإمارات للذكاء الاصطناعي 2031 |
+| 4:51–4:58 | stock | Arabic keyboard on a laptop close-up |
+| 4:58–5:03 | stock | empty Gulf council chamber, mashrabiya sunlight, glowing display wall |
+| 5:03–5:16 | title | الاعتماد على الغير |
+| 5:16–5:26 | number | أكثر من 90% / من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، أمريكا والصين |
+| 5:26–5:31 | title | CNAS: مركز أبحاث أمني في واشنطن |
+| 5:31–5:43 | number | 52% / من مشاريع الذكاء الاصطناعي المرصودة استخدمت شرائح NVIDIA |
+| 5:43–5:51 | source | NVIDIA Blog: How Nations Are Deploying AI for Strategic Priorities |
+| 5:51–5:57 | stock | gold Arabic letters dissolving into a point-cloud embedding space |
+| 5:57–6:05 | stock | low drone pass over desert solar trackers, power line, data-centre horizon |
+| 6:05–6:09 | stock | high voltage power lines at dusk |
+| 6:09–6:15 | title | ثلاث طرق خليجية |
+| 6:15–6:28 | photo | Omar Sultan Al Olama / عمر سلطان العلماء، وزير دولة للذكاء الاصطناعي في الإمارات |
+| 6:28–6:32 | stock | university campus with students walking |
+| 6:32–6:40 | number | 2031 / هدف الإمارات: من الدول الرائدة في الذكاء الاصطناعي |
+| 6:40–6:46 | title | ثمانية أهداف، استراتيجية الإمارات للذكاء الاصطناعي 2031 |
+| 6:46–6:54 | stock | mobile network towers over a city at night, gold signal waves |
+| 6:54–7:02 | number | 1.5 مليار دولار / استثمار Microsoft في G42، نيسان 2024 |
+| 7:02–7:08 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 |
+| 7:08–7:12 | title | اتفاقية ضمانات بين الحكومتين |
+| 7:12–7:19 | source | Microsoft: Microsoft invests $1.5 billion in Abu Dhabi's G42 |
+| 7:19–7:29 | source | CNBC: Microsoft invests $1.5 billion in AI firm G42 which faces U.S. scrutiny for China ties |
+| 7:29–7:38 | title | اختيار شريك |
+| 7:38–7:47 | stock | aerial desert AI data-centre campus at golden hour, pylons, solar |
+| 7:47–7:53 | stock | switch room energy meters spinning, copper busbars, cyan server-hall door |
+| 7:53–7:58 | stock | cloud data center corridor |
+| 7:58–8:02 | stock | cloud data center corridor |
+| 8:02–8:13 | source | G42: Global Tech Alliance Launches Stargate UAE |
+| 8:13–8:22 | title | فالكون، جيس، كي تو ثينك |
+| 8:22–8:28 | stock | open model library, glowing data cubes |
+| 8:28–8:36 | title | الاستراتيجية الوطنية للبيانات والذكاء الاصطناعي، 2020 |
+| 8:36–8:43 | number | حوالي 40% / من القوى العاملة، مدرّبون على أساسيات البيانات والذكاء الاصطناعي، هدف 2030 |
+| 8:43–8:54 | number | حوالي 15,000 + 5,000 / متخصّص وخبير في البيانات والذكاء الاصطناعي، هدف 2030 |
+| 8:54–9:00 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
+| 9:00–9:08 | title | PIF: الأولى في استراتيجية الحكومة للذكاء الاصطناعي، مؤشر 2024 |
+| 9:08–9:14 | stock | glowing sphere of connections, AI model |
+| 9:14–9:22 | title | هيوماين، تحت صندوق الاستثمارات العامة |
+| 9:22–9:30 | stock | low drone pass over data-hall steel frame rising in Saudi desert |
+| 9:30–9:37 | title | البناء في السعودية |
+| 9:37–9:45 | stock | row of glyph tiles extended by gold-picked candidate tile |
+| 9:45–9:50 | stock | lantern-lit dhows moored before a Gulf skyline at night |
 | 9:50–9:55 | stock | lantern-lit dhows moored before a Gulf skyline at night |
-| 9:55–10:00 | stock | lantern-lit dhows moored before a Gulf skyline at night |
-| 10:00–10:08 | title | كاي: استثمار في البنية التحتية للذكاء الاصطناعي، في قطر وخارجها |
-| 10:08–10:14 | title | قطر "أبطأ في الاستثمار" من جيرانها |
-| 10:14–10:27 | number | 20 مليار دولار / مشروع مشترك بين Brookfield وQai |
-| 10:27–10:33 | stock | university research lab with computer screens |
-| 10:33–10:39 | number | 1.3 تريليون / توكن تدرّب عليها فنار |
-| 10:39–10:42 | number | 40% / من بيانات تدريب فنار كانت عربية |
-| 10:42–10:48 | title | فنار 2، كانون الأول 2025 |
-| 10:48–11:01 | photo | Mohammed bin Ali Al Mannai / محمد بن علي المناعي، وزير الاتصالات وتكنولوجيا المعلومات القطري |
-| 11:01–11:07 | list | مقارنة الطرق الثلاث / الإمارات: شركاء أمريكان بكّير / السعودية: شركة وطنية وحدة / قطر: بداية متأخرة واستثمار |
-| 11:07–11:10 | stock | Drone over a Gulf corniche at blue hour |
-| 11:10–11:13 | stock | exploded isometric tower of four slabs, gold cables |
-| 11:13–11:20 | stock | Middle East at night seen from orbit, dawn limb |
-| 11:20–11:27 | title | القرب من الصدارة، بمال الدولة وبسرعة |
-| 11:27–11:35 | stock | machined model core, request capsules, gold coins stacking on conveyor |
-| 11:35–11:40 | title | ما زالت معتمدة على شرائح ونماذج أجنبية |
-| 11:40–11:46 | title | كتاب القوانين |
-| 11:46–11:54 | stock | shipping containers at a port terminal |
-| 11:54–12:01 | photo | United States Capitol / مبنى الكابيتول، واشنطن |
-| 12:01–12:08 | stock | miniature border gates, cyan crates cross, gold crates turned back |
-| 12:08–12:17 | source | TechCrunch: Trump administration officially rescinds Biden's AI diffusion rules |
-| 12:17–12:24 | list | درجات قاعدة الانتشار / الوسطى: المكسيك، البرتغال / الأخيرة: الصين، روسيا |
-| 12:24–12:31 | title | التجارة الأمريكية: القاعدة كانت ستخفّض درجة "عشرات الدول" |
-| 12:31–12:38 | source | TechCrunch: Trump administration officially rescinds Biden's AI diffusion rules |
-| 12:38–12:41 | title | صفقات، دولة بدولة |
-| 12:41–12:45 | source | DatacenterDynamics: US approves advanced chip sales to Saudi Arabia and the UAE |
-| 12:45–12:56 | number | حتى 35,000 / شريحة GB300 لكلٍّ من HUMAIN وG42 |
-| 12:56–13:02 | stock | concrete vault blast door opens onto caged server racks |
-| 13:02–13:09 | source | DatacenterDynamics: US approves advanced chip sales to Saudi Arabia and the UAE |
-| 13:09–13:15 | number | تقريباً تريليون دولار / التزامات السعودية بالاستثمار في أمريكا |
-| 13:15–13:22 | number | 1.4 تريليون دولار / تعهّد الإمارات بالاستثمار في أمريكا على مدى عشر سنوات |
-| 13:22–13:26 | title | شرائح ذاهبة، واستثمار قادم |
-| 13:26–13:31 | stock | AI chips on a production line |
-| 13:31–13:35 | stock | AI chips on a production line |
-| 13:35–13:46 | title | شريك دفاعي رئيسي |
-| 13:46–13:56 | title | من المجموعة D إلى المجموعة A |
-| 13:56–14:03 | stock | server hardware being unboxed in a data center |
-| 14:03–14:10 | number | 8 / شركات أمريكية بين الشركات المعتمدة |
-| 14:10–14:18 | number | 270 يوماً / لـG42 وCore42 |
-| 14:18–14:26 | title | أن تصبح شركات أمريكية، أو تطلب رأياً استشارياً |
-| 14:26–14:38 | title | "أن تصبح شركات أمريكية": غير معرّفة |
-| 14:38–14:48 | title | شركات إماراتية أخرى يمكنها التقديم: مراجعة 30 يوماً |
-| 14:48–14:55 | stock | empty marble bank hall at night, one terminal glowing |
-| 14:55–15:02 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
-| 15:02–15:08 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
-| 15:08–15:15 | title | شرائحك لك: رخصة، أو الانضمام إلى القائمة |
-| 15:15–15:26 | title | لا قاعدة بديلة، التجارة للكونغرس، تموز 2026 |
-| 15:26–15:31 | title | إلغاء قاعدة الانتشار، تشرين الثاني 2026 |
-| 15:31–15:36 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
-| 15:36–15:41 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
-| 15:41–15:52 | list | رخص جديدة / البرازيل / إندونيسيا / ماليزيا / سنغافورة / تايلاند |
-| 15:52–15:58 | stock | cargo containers being loaded onto a ship |
-| 15:58–16:05 | title | أُزيلت القيود على أوزان النماذج |
-| 16:05–16:10 | stock | neural network visualization with glowing connections |
-| 16:10–16:19 | title | التعليقات مفتوحة حتى 19 كانون الثاني 2027 |
-| 16:19–16:25 | title | تحتاج إلى رخصة، والأصل أنها تُمنح |
-| 16:25–16:38 | title | الشركات المعتمدة: الإعفاء مستمر |
-| 16:38–16:46 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
-| 16:46–16:51 | stock | macro of AI accelerator die, memory stacks, gold capacitors |
-| 16:51–16:54 | title | الصفقة تسير في الاتجاهين |
-| 16:54–17:01 | title | بروكينغز: المشهد من واشنطن |
-| 17:01–17:11 | title | خطر: الدول المضيفة تكسب "ورقة ضغط" |
-| 17:11–17:19 | title | الثروة السيادية: طريق الدخول |
-| 17:19–17:26 | title | طبقات ملك، وطبقات بالإيجار |
-| 17:26–17:37 | list | بروكينغز تحذّر من / حماية السوق / معايير مشتّتة / استثمار حكومي بيعلق |
-| 17:37–17:42 | stock | macro patch cords, one pulse stopped at an inline filter |
-| 17:42–17:46 | stock | macro patch cords, one pulse stopped at an inline filter |
-| 17:46–17:53 | title | كارنيغي: اعتماد على واشنطن "بدل بكين" |
-| 17:53–17:56 | stock | bridge laid plank by plank past its gold pillars |
-| 17:56–18:02 | title | IISS: اعتماد على قوانين وقضاء أمريكا |
-| 18:02–18:08 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
-| 18:08–18:14 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
-| 18:14–18:17 | stock | data center corridor, blue light |
-| 18:17–18:21 | stock | power switch on a server rack |
-| 18:21–18:25 | stock | security fence around a data center |
-| 18:25–18:34 | source | The Register: AWS says drones hit two of its datacenters in UAE |
-| 18:34–18:42 | stock | engineering students in a computer lab |
-| 18:42–18:47 | title | نقص المهندسين: الحدّ الحقيقي |
-| 18:47–18:59 | title | المجلس الأطلسي: "الاعتماد المستمر على الكفاءات الوافدة" |
-| 18:59–19:05 | stock | open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land |
-| 19:05–19:11 | stock | open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land |
-| 19:11–19:17 | title | الخليج مضيف في الخارج |
-| 19:17–19:24 | stock | giant amber training pod beside cyan request-lit inference cabinets |
-| 19:24–19:34 | number | 8 إكسافلوب / حاسوب فائق مخطّط لـG42 في الهند |
-| 19:34–19:45 | title | يخضع لقوانين التوطين الإلزامي في الهند |
-| 19:45–19:55 | list | تحكّم، توجيه، اعتماد / التحكّم: الأنظمة الحيوية / التوجيه: القوانين والمشتريات / الاعتماد: بشروط ومن أكتر من مصدر |
-| 19:55–19:58 | stock | encrypted data protection animation |
-| 19:58–20:03 | stock | officials reviewing documents in a government office |
-| 20:03–20:09 | stock | three data centers linked by bridges of light |
-| 20:09–20:16 | title | مثال افتراضي: وزارة في الرياض |
-| 20:16–20:20 | stock | government employees working at computers in an office |
-| 20:20–20:28 | stock | curved archive, gold-edged pages fan beside faceted core |
-| 20:28–20:32 | stock | imported computer hardware boxes in a warehouse |
-| 20:32–20:37 | title | علّام، أو نموذج مفتوح |
-| 20:37–20:49 | title | الطبقات نفسها، خيارات مختلفة |
-| 20:49–21:15 | face |  |
-| 21:15–21:21 | stock | semiconductor wafer production line |
-| 21:21–21:32 | list | طبقات ممكن امتلاكها / البيانات / الموديلات العربية المفتوحة / الناس |
-| 21:32–21:37 | title | نماذج عربية، بفرق من المنطقة |
-| 21:37–21:41 | title | ما يبقى: الفريق الذي يبني النموذج التالي |
-| 21:41–21:47 | list | ثلاثة أمور نتذكّرها / السيادة درجات / ثلاث طرق خليجية / شرائح بشروط |
-| 21:47–21:50 | title | 1. درجات |
-| 21:50–21:56 | title | بروكينغز: قرارات مستقلة، لا اكتفاء ذاتي |
-| 21:56–22:03 | number | أكثر من 90% / من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، أمريكا والصين |
-| 22:03–22:11 | stock | dotted globe, gold Gulf hubs, arcs fanning outward |
-| 22:11–22:15 | title | الاعتماد المتبادل المدروس |
-| 22:15–22:21 | title | 2. ثلاث طرق |
-| 22:21–22:29 | stock | museum relief model of Arabian Peninsula, Gulf capitals linked by light |
-| 22:29–22:41 | title | 3. شرائح بشروط |
-| 22:41–22:46 | stock | server hall with one dark row of racks |
-| 22:46–22:56 | face |  |
+| 9:55–10:03 | title | كاي: استثمار في البنية التحتية للذكاء الاصطناعي، في قطر وخارجها |
+| 10:03–10:09 | title | قطر "أبطأ في الاستثمار" من جيرانها |
+| 10:09–10:22 | number | 20 مليار دولار / مشروع مشترك بين Brookfield وQai |
+| 10:22–10:27 | stock | university research lab with computer screens |
+| 10:27–10:34 | number | 1.3 تريليون / توكن تدرّب عليها فنار |
+| 10:34–10:37 | number | 40% / من بيانات تدريب فنار كانت عربية |
+| 10:37–10:43 | title | فنار 2، كانون الأول 2025 |
+| 10:43–10:56 | photo | Mohammed bin Ali Al Mannai / محمد بن علي المناعي، وزير الاتصالات وتكنولوجيا المعلومات القطري |
+| 10:56–11:02 | list | مقارنة الطرق الثلاث / الإمارات: شركاء أمريكان بكّير / السعودية: شركة وطنية وحدة / قطر: بداية متأخرة واستثمار |
+| 11:02–11:05 | stock | Drone over a Gulf corniche at blue hour |
+| 11:05–11:08 | stock | exploded isometric tower of four slabs, gold cables |
+| 11:08–11:15 | stock | Middle East at night seen from orbit, dawn limb |
+| 11:15–11:21 | title | القرب من الصدارة، بمال الدولة وبسرعة |
+| 11:21–11:29 | stock | machined model core, request capsules, gold coins stacking on conveyor |
+| 11:29–11:34 | title | ما زالت معتمدة على شرائح ونماذج أجنبية |
+| 11:34–11:44 | title | كتاب القوانين |
+| 11:44–11:48 | stock | shipping containers at a port terminal |
+| 11:48–11:55 | photo | United States Capitol / مبنى الكابيتول، واشنطن |
+| 11:55–12:01 | stock | miniature border gates, cyan crates cross, gold crates turned back |
+| 12:01–12:10 | source | TechCrunch: Trump administration officially rescinds Biden's AI diffusion rules |
+| 12:10–12:17 | list | درجات قاعدة الانتشار / الوسطى: المكسيك، البرتغال / الأخيرة: الصين، روسيا |
+| 12:17–12:25 | title | التجارة الأمريكية: القاعدة كانت ستخفّض درجة "عشرات الدول" |
+| 12:25–12:32 | source | TechCrunch: Trump administration officially rescinds Biden's AI diffusion rules |
+| 12:32–12:35 | title | صفقات، دولة بدولة |
+| 12:35–12:39 | source | DatacenterDynamics: US approves advanced chip sales to Saudi Arabia and the UAE |
+| 12:39–12:49 | number | حتى 35,000 / شريحة GB300 لكلٍّ من HUMAIN وG42 |
+| 12:49–12:55 | stock | concrete vault blast door opens onto caged server racks |
+| 12:55–13:00 | stock | concrete vault blast door opens onto caged server racks |
+| 13:00–13:03 | source | DatacenterDynamics: US approves advanced chip sales to Saudi Arabia and the UAE |
+| 13:03–13:09 | number | تقريباً تريليون دولار / التزامات السعودية بالاستثمار في أمريكا |
+| 13:09–13:15 | number | 1.4 تريليون دولار / تعهّد الإمارات بالاستثمار في أمريكا على مدى عشر سنوات |
+| 13:15–13:23 | title | شرائح ذاهبة، واستثمار قادم |
+| 13:23–13:29 | stock | AI chips on a production line |
+| 13:29–13:40 | title | شريك دفاعي رئيسي |
+| 13:40–13:50 | title | من المجموعة D إلى المجموعة A |
+| 13:50–13:57 | stock | server hardware being unboxed in a data center |
+| 13:57–14:04 | number | 8 / شركات أمريكية بين الشركات المعتمدة |
+| 14:04–14:12 | number | 270 يوماً / لـG42 وCore42 |
+| 14:12–14:20 | title | أن تصبح شركات أمريكية، أو تطلب رأياً استشارياً |
+| 14:20–14:31 | title | "أن تصبح شركات أمريكية": غير معرّفة |
+| 14:31–14:35 | motion | house animation |
+| 14:35–14:46 | title | شركات إماراتية أخرى يمكنها التقديم: مراجعة 30 يوماً |
+| 14:46–14:49 | stock | empty marble bank hall at night, one terminal glowing |
+| 14:49–14:56 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
+| 14:56–15:02 | stock | cold aisle between server racks, cyan and magenta LED strips, haze |
+| 15:02–15:09 | title | شرائحك لك: رخصة، أو الانضمام إلى القائمة |
+| 15:09–15:20 | title | لا قاعدة بديلة، التجارة للكونغرس، تموز 2026 |
+| 15:20–15:25 | title | إلغاء قاعدة الانتشار، تشرين الثاني 2026 |
+| 15:25–15:30 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
+| 15:30–15:35 | stock | cased gold chips at control gate, cyan lanes open, orange lane shuttered |
+| 15:35–15:46 | list | رخص جديدة / البرازيل / إندونيسيا / ماليزيا / سنغافورة / تايلاند |
+| 15:46–15:52 | stock | cargo containers being loaded onto a ship |
+| 15:52–16:01 | title | أُزيلت القيود على أوزان النماذج |
+| 16:01–16:04 | stock | neural network visualization with glowing connections |
+| 16:04–16:15 | title | التعليقات مفتوحة حتى 19 كانون الثاني 2027 |
+| 16:15–16:18 | title | تحتاج إلى رخصة، والأصل أنها تُمنح |
+| 16:18–16:28 | title | الشركات المعتمدة: الإعفاء مستمر |
+| 16:28–16:33 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
+| 16:33–16:38 | stock | sealed steel vault cabinet beside a lit glass server cabinet |
+| 16:38–16:44 | stock | macro of AI accelerator die, memory stacks, gold capacitors |
+| 16:44–16:47 | title | الصفقة تسير في الاتجاهين |
+| 16:47–16:53 | title | بروكينغز: المشهد من واشنطن |
+| 16:53–17:03 | title | خطر: الدول المضيفة تكسب "ورقة ضغط" |
+| 17:03–17:12 | title | الثروة السيادية: طريق الدخول |
+| 17:12–17:18 | title | طبقات ملك، وطبقات بالإيجار |
+| 17:18–17:29 | list | بروكينغز تحذّر من / حماية السوق / معايير مشتّتة / استثمار حكومي بيعلق |
+| 17:29–17:34 | stock | macro patch cords, one pulse stopped at an inline filter |
+| 17:34–17:39 | stock | macro patch cords, one pulse stopped at an inline filter |
+| 17:39–17:46 | title | كارنيغي: اعتماد على واشنطن "بدل بكين" |
+| 17:46–17:49 | stock | bridge laid plank by plank past its gold pillars |
+| 17:49–17:54 | title | IISS: اعتماد على قوانين وقضاء أمريكا |
+| 17:54–18:00 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
+| 18:00–18:06 | stock | thick open law book on a walnut lectern, lattice sunlight across pages |
+| 18:06–18:10 | stock | data center corridor, blue light |
+| 18:10–18:13 | stock | power switch on a server rack |
+| 18:13–18:18 | stock | security fence around a data center |
+| 18:18–18:26 | source | The Register: AWS says drones hit two of its datacenters in UAE |
+| 18:26–18:35 | stock | engineering students in a computer lab |
+| 18:35–18:39 | title | نقص المهندسين: الحدّ الحقيقي |
+| 18:39–18:52 | title | المجلس الأطلسي: "الاعتماد المستمر على الكفاءات الوافدة" |
+| 18:52–18:58 | stock | open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land |
+| 18:58–19:03 | stock | open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land |
+| 19:03–19:09 | title | الخليج مضيف في الخارج |
+| 19:09–19:17 | stock | giant amber training pod beside cyan request-lit inference cabinets |
+| 19:17–19:26 | number | 8 إكسافلوب / حاسوب فائق مخطّط لـG42 في الهند |
+| 19:26–19:38 | title | يخضع لقوانين التوطين الإلزامي في الهند |
+| 19:38–19:45 | list | تحكّم، توجيه، اعتماد / التحكّم: الأنظمة الحيوية / التوجيه: القوانين والمشتريات / الاعتماد: بشروط ومن أكتر من مصدر |
+| 19:45–19:49 | stock | encrypted data protection animation |
+| 19:49–19:53 | stock | officials reviewing documents in a government office |
+| 19:53–19:59 | stock | three data centers linked by bridges of light |
+| 19:59–20:06 | title | مثال افتراضي: وزارة في الرياض |
+| 20:06–20:10 | stock | government employees working at computers in an office |
+| 20:10–20:19 | stock | curved archive, gold-edged pages fan beside faceted core |
+| 20:19–20:22 | stock | imported computer hardware boxes in a warehouse |
+| 20:22–20:28 | title | علّام، أو نموذج مفتوح |
+| 20:28–20:40 | title | الطبقات نفسها، خيارات مختلفة |
+| 20:40–21:06 | face |  |
+| 21:06–21:11 | stock | semiconductor wafer production line |
+| 21:11–21:20 | list | طبقات ممكن امتلاكها / البيانات / الموديلات العربية المفتوحة / الناس |
+| 21:20–21:25 | title | نماذج عربية، بفرق من المنطقة |
+| 21:25–21:29 | title | ما يبقى: الفريق الذي يبني النموذج التالي |
+| 21:29–21:35 | list | ثلاثة أمور نتذكّرها / السيادة درجات / ثلاث طرق خليجية / شرائح بشروط |
+| 21:35–21:38 | title | 1. درجات |
+| 21:38–21:44 | title | بروكينغز: قرارات مستقلة، لا اكتفاء ذاتي |
+| 21:44–21:51 | number | أكثر من 90% / من قدرة مراكز بيانات الذكاء الاصطناعي في العالم، أمريكا والصين |
+| 21:51–21:59 | stock | dotted globe, gold Gulf hubs, arcs fanning outward |
+| 21:59–22:04 | title | الاعتماد المتبادل المدروس |
+| 22:04–22:10 | title | 2. ثلاث طرق |
+| 22:10–22:18 | stock | museum relief model of Arabian Peninsula, Gulf capitals linked by light |
+| 22:18–22:29 | title | 3. شرائح بشروط |
+| 22:29–22:35 | stock | server hall with one dark row of racks |
+| 22:35–22:44 | face |  |
 
 </details>
 
