@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:05,130
+Anthropic and OpenAI used AI to find weaknesses in encryption
+
+2
+00:00:05,180 --> 00:00:09,090
+Both used unreleased models on maths protecting internet data
+
+3
+00:00:09,140 --> 00:00:12,870
+The firms say today's encryption has not been broken
+
+4
+00:00:12,920 --> 00:00:16,010
+The worry: attackers steal encrypted data now
+
+5
+00:00:16,060 --> 00:00:18,050
+to decrypt it later
+
+6
+00:00:18,100 --> 00:00:20,390
+Anthropic reported its findings to the US government
+
+7
+00:00:20,440 --> 00:00:22,250
+and restricted access
+
+8
+00:00:22,300 --> 00:00:24,290
+Both are moving to post-quantum encryption
+
+9
+00:00:24,340 --> 00:00:25,890
+earlier than planned
+
+10
+00:00:25,940 --> 00:00:28,610
+They expect to finish in the first half of 2027
+
+11
+00:00:28,660 --> 00:00:31,860
+In the Gulf, would your organisation move to
+
+12
+00:00:31,910 --> 00:00:32,770
+post-quantum early too?

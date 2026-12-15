@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Anthropic Finds Encryption Flaws",
+    "start": 0.0,
+    "end": 33.15,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "AI finds weaknesses in internet encryption maths",
+    "hook_variant": "A",
+    "question": "Would your organisation move to post-quantum encryption early too?",
+    "answer": "Our pick: Yes, because Anthropic and OpenAI are both moving earlier than planned.",
+    "hashtags": [
+      "#Anthropic",
+      "#PostQuantum",
+      "#Encryption"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "scene"
+  }
+]

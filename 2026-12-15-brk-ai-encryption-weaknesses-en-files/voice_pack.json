@@ -1,0 +1,10 @@
+{
+  "week": "2026-12-15-brk-ai-encryption-weaknesses-en",
+  "chunks": [
+    {
+      "id": "01-voice",
+      "role": "voice",
+      "text": "Anthropic and OpenAI used AI to find weaknesses in encryption. Both used unreleased models on maths protecting internet data. The firms say today's encryption has not been broken. The worry: attackers steal encrypted data now, to decrypt it later. Anthropic reported its findings to the US government and restricted access. Both are moving to post-quantum encryption earlier than planned. They expect to finish in the first half of 2027. In the Gulf, would your organisation move to post-quantum early too?"
+    }
+  ]
+}
