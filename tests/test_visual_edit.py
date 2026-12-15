@@ -221,6 +221,8 @@ def test_stock_provider_order_and_keys(monkeypatch):
     monkeypatch.setenv("PEXELS_API_KEY", "p")
     assert visual_assets.stock_search({})[0] == "pexels"
     monkeypatch.setenv("PIXABAY_API_KEY", "x")
+    assert visual_assets.stock_search({})[0] == "pixabay+pexels"   # both keys: Pixabay first, Pexels fills in (2026-12-15)
+    monkeypatch.delenv("PEXELS_API_KEY")
     assert visual_assets.stock_search({})[0] == "pixabay"
 
 
