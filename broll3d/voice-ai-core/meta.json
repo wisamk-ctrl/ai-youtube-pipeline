@@ -1,0 +1,32 @@
+{
+  "slug": "voice-ai-core",
+  "key": "concentric voice waveform rings flowing into a glass AI core",
+  "says": "An AI voice taking shape: ring-shaped speech waveforms of light travel inward through a dark acoustic studio and are absorbed by a faceted glass core on a machined plinth, whose gold heart pulses gently each time a ring arrives. Voice becomes something a machine takes in and produces.",
+  "topics": [
+    "AI voices",
+    "voice agents",
+    "speech synthesis and text to speech",
+    "voice assistants",
+    "voice cloning",
+    "speech recognition",
+    "real-time voice conversation with AI",
+    "companies that make AI voices",
+    "audio AI models",
+    "Arabic voice AI"
+  ],
+  "avoid": "Lines about music generation, podcasts or broadcasting, phone networks or call centres as places, a specific named company or product, deepfake fraud or harm (the shot is calm and positive), and lines about text chatbots with no voice angle.",
+  "seconds": 10,
+  "fps": 30,
+  "loop": true,
+  "samples": 16,
+  "sec_per_frame_1080": null,
+  "sec_per_frame_1440": null,
+  "version": 3,
+  "colours": [
+    "#3B82F6",
+    "#22D3EE",
+    "#D9B13B / heart #E8BE52",
+    "warm white key ~3200K, warm wall wash ~2700K",
+    "violet ambient #6A4BDC / #5a48c0 on #0B0A2A"
+  ]
+}
