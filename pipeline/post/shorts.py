@@ -299,7 +299,7 @@ def hook_overlay_html(hook: str, mid_y: int, theme: Theme | None = None) -> str:
     mid_h = round(W * 9 / 16 / 2) * 2
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
 html,body{{margin:0;width:{W}px;height:{H}px;background:transparent;overflow:hidden}}
-.b{{position:absolute;left:0;right:0;top:{mid_y + mid_h // 2}px;transform:translateY(-50%);background:{(theme or HOUSE).plate if (theme or HOUSE).light else "rgba(11,22,40,.86)"};
+.b{{position:absolute;left:0;right:0;top:{mid_y + mid_h // 2}px;transform:translateY(-50%);background:{(theme or HOUSE).plate if (theme or HOUSE).light else "rgb(11,22,40)"};
 padding:44px 72px;box-sizing:border-box;color:{SAND};font:800 {size}px/1.06 {DISPLAY};letter-spacing:-.03em;
 border-top:10px solid {GOLD}}}
 </style></head><body dir="{ui("dir")}"><div class="b">{html.escape(hook)}</div></body></html>"""
