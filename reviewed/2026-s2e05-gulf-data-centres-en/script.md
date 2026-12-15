@@ -142,7 +142,7 @@ When this episode was researched, no source we checked confirmed it was operatin
 [Visual: source 8d59c6217c]
 The price has grown.
 [Visual: photo Omar Sultan Al Olama | Omar Sultan Al Olama, UAE Minister of State for AI]
-In January 2026, His Excellency Omar Sultan Al Olama, Minister of State for Artificial Intelligence, put it at more than 30 billion dollars. [Pause]
+His Excellency Omar Sultan Al Olama is the UAE's Minister of State for Artificial Intelligence. [Pause] In January 2026, he put the cost at more than 30 billion dollars. [Pause]
 [Visual: number around 20 billion | First estimate, spring 2025]
 He said that was about half as much again as the first estimate, of around 20 billion dollars in spring 2025.
 [Visual: title Reports differ]
@@ -271,7 +271,7 @@ Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an 
 In Qatar, the national AI company Qai formed an AI infrastructure venture worth 20 billion dollars with Brookfield, the investment firm.
 That was in December 2025.
 [Visual: title Syntys breaks ground: 20 MW in Qatar, November 2026]
-In November 2026, Syntys, a data centre company carved out of the telecoms group Ooredoo, broke ground on a 20-megawatt site in Qatar.
+Syntys is a data centre company carved out of the telecoms group Ooredoo. [Pause] In November 2026, it broke ground on a 20-megawatt site in Qatar.
 [Visual: stock dense GPU server rack with many cables]
 It is designed for higher-density GPU racks. Density here means more chips, and more power, packed into each cabinet. [Pause]
 [Visual: list Syntys in Qatar | Four campuses | Ooredoo's sovereign AI cloud]
@@ -326,7 +326,7 @@ Kuwait has invited bids for three power substations to supply Google Cloud and M
 A substation steps high-voltage electricity down so a site can use it. [Pause]
 
 [Visual: list Kuwait's cloud deals | Google Cloud, 2023 | Microsoft Azure, 2025]
-The substations follow a 2023 agreement with Google Cloud for a Kuwait cloud region, and a 2025 Microsoft partnership for an Azure region.
+The substations follow two deals. [Pause] A 2023 agreement with Google Cloud, for a Kuwait cloud region. [Pause] And a 2025 Microsoft partnership, for an Azure region.
 
 [Visual: number more than 71.5 million dollars | Estimated cost of Kuwait's three substations (AGBI)]
 AGBI puts the cost at more than 71.5 million dollars.
