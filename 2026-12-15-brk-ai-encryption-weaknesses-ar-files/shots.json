@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "Anthropic headquarters",
+  "start": 0.0,
+  "end": 6.92,
+  "seconds": 6.92,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "2e884222cd01414424732f08.mp4",
+  "line": "شركتين أنثروبيك (Anthropic) وأوبن إيه آي (OpenAI) استخدموا الذكاء الاصطناعي عشان يلاقوا نقاط ضعف بالتشفير"
+ },
+ {
+  "n": 2,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "glowing sphere of connections, AI model",
+  "start": 6.92,
+  "end": 12.96,
+  "seconds": 6.04,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_001_stock.mp4",
+  "line": "الشركتين استخدموا موديلات لسّا ما نزلت، عالرياضيات اللي بتحمي بيانات الإنترنت"
+ },
+ {
+  "n": 3,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التشفير لم يُكسر",
+  "start": 12.96,
+  "end": 17.24,
+  "seconds": 4.28,
+  "notes": [],
+  "asset": "0a17c425879428a9df3e8443.mp4",
+  "line": "الشركتين بيقولوا إنّه التشفير المستخدم هلّأ ما انكسر"
+ },
+ {
+  "n": 4,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "card in a glass vault, gold tokens leaving",
+  "start": 17.24,
+  "end": 23.5,
+  "seconds": 6.26,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_003_stock.mp4",
+  "line": "الخوف هون: إنّه المهاجمين يسرقوا البيانات المشفّرة هلّأ، عشان يفكّوا تشفيرها بعدين"
+ },
+ {
+  "n": 5,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "sealed steel vault cabinet beside a lit glass server cabinet",
+  "start": 23.5,
+  "end": 28.36,
+  "seconds": 4.86,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_004_stock.mp4",
+  "line": "أنثروبيك بلّغت الحكومة الأمريكية باللي لقته وقيّدت الوصول إله"
+ },
+ {
+  "n": 6,
+  "mode": "visual",
+  "kind": "photo",
+  "payload": "OpenAI headquarters",
+  "start": 28.36,
+  "end": 36.32,
+  "seconds": 7.96,
+  "notes": [
+   "no hand-checked photo of this building in config/photo_pins.yaml; title card instead"
+  ],
+  "asset": "460657234b25542b360f214a.mp4",
+  "line": "والشركتين بينتقلوا للتشفير ما بعد الكمّي، يعني اللي بيصمد قدّام الكمبيوترات الكمّية، أبكر من ما كان مخطّط"
+ },
+ {
+  "n": 7,
+  "mode": "visual",
+  "kind": "title",
+  "payload": "التحول ما بعد الكمّي بحلول 2027",
+  "start": 36.32,
+  "end": 40.2,
+  "seconds": 3.88,
+  "notes": [],
+  "asset": "37efa69b6db31f48e2d20b64.mp4",
+  "line": "ومتوقّعين يخلّصوا بالنُص الأول من 2027"
+ },
+ {
+  "n": 8,
+  "mode": "visual",
+  "kind": "stock",
+  "payload": "dotted globe, gold Gulf hubs, arcs fanning outward",
+  "start": 40.2,
+  "end": 46.68,
+  "seconds": 6.48,
+  "notes": [
+   "our own generated clip"
+  ],
+  "asset": "shot_007_stock.mp4",
+  "line": "طيب، بعد هالخبر، هل مؤسستك هون بالخليج رح تنتقل هي كمان للتشفير ما بعد الكمّي بدري؟"
+ }
+]
