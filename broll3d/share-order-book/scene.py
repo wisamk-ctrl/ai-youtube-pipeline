@@ -723,7 +723,7 @@ sc.view_settings.view_transform = 'AgX'
 for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
     try: sc.view_settings.look = look; break
     except Exception: pass
-sc.view_settings.exposure = 0.7
+sc.view_settings.exposure = 0.85
 
 # cheap haze: mist pass in the compositor, an indigo veil that thickens with distance (no volumes)
 HAZE = (0.008, 0.0075, 0.024)
