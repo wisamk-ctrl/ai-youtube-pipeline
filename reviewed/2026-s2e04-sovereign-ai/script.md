@@ -539,18 +539,14 @@
 
 [On-Screen Text: رأي وسام]
 
-[Visual: stock consultant at a desk with a laptop]
+[Face]
 هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة استثمارية.
 
 [Pause]
 
-[Visual: stock data center server racks, blue light, animation]
 من سنين شغلي ببيع البرمجيات بهالمنطقة، تعلّمت إنه تكون "مستأجر" لبعض الطبقات مش عيب.
-[Visual: stock server hall with one dark row of racks]
 كل شركة كبيرة اشتغلت معها بتستأجر أغلب الطبقات اللي بتشغّلها.
-[Visual: stock endless archive hall, cyan pulses run toward gold]
 ما في شركة بتبني محرّك الداتابيس تبعها بنفسها. [Pause]
-[Visual: stock empty boardroom table, dark blue light]
 بس كل مدير تكنولوجيا شاطر بيسأل المزوّد سؤال واحد: شو بيصير إذا هالعلاقة تغيّرت؟
 
 [Pause]

@@ -541,18 +541,14 @@ Same stack, different choices at each layer. That is managed interdependence in 
 
 [On-Screen Text: Wissam's view]
 
-[Visual: stock consultant at a desk with a laptop]
+[Face]
 This next part is my personal view, and nothing here is investment advice.
 
 [Pause]
 
-[Visual: stock data center server racks, blue light, animation]
 From my years selling software across this region, I've learned that renting some layers is no shame.
-[Visual: stock server hall with one dark row of racks]
 Every enterprise I've worked with rents most of the layers it runs on.
-[Visual: stock endless archive hall, cyan pulses run toward gold]
 No company builds its own database engine. [Pause]
-[Visual: stock empty boardroom table, dark blue light]
 But every good CIO asks a vendor one question: what happens if this relationship changes?
 
 [Pause]
