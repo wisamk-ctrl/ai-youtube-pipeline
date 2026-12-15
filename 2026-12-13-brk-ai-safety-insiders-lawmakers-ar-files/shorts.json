@@ -6,6 +6,7 @@
     "file": "short_01.mp4",
     "episode_start": 0.0,
     "hook": "هل تستطيع مختبرات الذكاء الاصطناعي ضبط نفسها؟",
+    "hook_variant": "A",
     "question": "هل ينبغي لشركات الخليج الوثوق برقابة مختبرات الذكاء الاصطناعي الذاتية؟",
     "cover": "short_01_cover.png",
     "cover_style": "scene"
