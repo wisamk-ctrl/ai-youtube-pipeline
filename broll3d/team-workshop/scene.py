@@ -1290,7 +1290,7 @@ def build_materials(tex_dir):
     M['kandura'] = fabric_mat('kandura', hexl('#F3F2EF'), 0.8, 12, sheen=0.5, wrinkle=0.25)
     M['ghutra'] = fabric_mat('ghutra', hexl('#EFEDE8'), 0.8, 18, sheen=0.5, wrinkle=0.35)
     M['abaya'] = fabric_mat('abaya', hexl('#0E0E12'), 0.5, 14, sheen=0.12, wrinkle=0.3)
-    M['shirt'] = fabric_mat('shirt', hexl('#E9EDF2'), 0.75, 16, sheen=0.3, wrinkle=0.3)
+    M['shirt'] = fabric_mat('shirt', hexl('#9AA3AE'), 0.75, 16, sheen=0.3, wrinkle=0.3)
     M['blazer'] = fabric_mat('blazer', hexl('#262C3D'), 0.7, 20, sheen=0.15, wrinkle=0.2)
     M['charcoal'] = fabric_mat('charcoal', hexl('#36383D'), 0.75, 22, sheen=0.15, wrinkle=0.2)
     M['knit'] = fabric_mat('knit', hexl('#2E4A57'), 0.85, 40, sheen=0.3, wrinkle=0.25)
@@ -1306,7 +1306,7 @@ def build_materials(tex_dir):
                           'Normal': BUMP(nt, MATH(nt, 'ADD', strands, MATH(nt, 'MULTIPLY', clump, 0.6)), 0.6, 0.004)})
     link(nt, b.outputs[0], out.inputs[0])
     M['hair'] = m
-    M['skin'] = simple_mat('skin', hexl('#8C5E44'), 0.45, **{'Subsurface Weight': 0.25,
+    M['skin'] = simple_mat('skin', hexl('#6E4A36'), 0.45, **{'Subsurface Weight': 0.25,
                                                              'Subsurface Radius': (0.8, 0.35, 0.2)})
     return M
 
@@ -1470,8 +1470,46 @@ def build_table(M):
     return T
 
 
-def build_person(M, name, loc, rot_deg, style, cloth='shirt'):
-    """Seated figure seen from behind (faces +y in local space). Soft forms; no face modelled."""
+_FOLD_TEX = {}
+
+
+def fold_tex(kind, scale):
+    key = (kind, scale)
+    if key not in _FOLD_TEX:
+        t = bpy.data.textures.new('fold_%s_%g' % (kind, scale), kind)
+        t.noise_scale = scale
+        if kind == 'CLOUDS':
+            t.noise_depth = 2
+        _FOLD_TEX[key] = t
+    return _FOLD_TEX[key]
+
+
+def clothed(name, bm, mat, parent, voxel=0.011, folds=1.0, smooth_iter=5):
+    """Remeshed soft body with cloth drape + wrinkles displaced into the surface (real geometry, not just bump)."""
+    ob = obj_from_bm(name, bm, mat, parent)
+    m = ob.modifiers.new('remesh', 'REMESH')
+    m.mode = 'VOXEL'
+    m.voxel_size = voxel
+    m.use_smooth_shade = True
+    s = ob.modifiers.new('presmooth', 'SMOOTH')
+    s.factor = 0.7
+    s.iterations = 4
+    if folds > 0:
+        for kind, sc, st in (('CLOUDS', 0.16, 0.016), ('MARBLE', 0.09, 0.008), ('CLOUDS', 0.045, 0.004)):
+            d = ob.modifiers.new('fold', 'DISPLACE')
+            d.texture = fold_tex(kind, sc)
+            d.texture_coords = 'LOCAL'
+            d.strength = st * folds
+            d.mid_level = 0.5
+    s = ob.modifiers.new('smooth', 'SMOOTH')
+    s.factor = 0.5
+    s.iterations = smooth_iter
+    return ob
+
+
+def build_person(M, name, loc, rot_deg, style, cloth='shirt', pose='lap', table_side=1):
+    """Seated figure seen from behind (faces +y in local space), no face modelled.
+    pose: 'lap' (hands in lap), 'laptop' (table-side hand on the laptop, leaning in), 'armrest' (leaning back)."""
     root = empty(name, loc=loc, rot=(0, 0, math.radians(rot_deg)))
     build_chair(M, root, name + '_chair')
     body = empty(name + '_body', loc=(0, 0, 0.45), parent=root)
@@ -1481,18 +1519,30 @@ def build_person(M, name, loc, rot_deg, style, cloth='shirt'):
         return tuple(Vector((x, y, z)) + o)
 
     cl = bmesh.new()
+    hands = bmesh.new()
     bm_ellip(cl, P(0, 0.0, 0.57), (0.18, 0.16, 0.11))
     for sx in (-1, 1):
         bm_capsule(cl, P(0.1 * sx, 0.02, 0.56), P(0.11 * sx, 0.42, 0.55), 0.08, 0.065)
         bm_capsule(cl, P(0.11 * sx, 0.42, 0.53), P(0.12 * sx, 0.46, 0.08), 0.055, 0.045)
         bm_ellip(cl, P(0.155 * sx, 0.045, 1.075), (0.07, 0.065, 0.055))
-        bm_capsule(cl, P(0.19 * sx, 0.04, 1.05), P(0.215 * sx, 0.10, 0.80), 0.047, 0.041)
-        bm_capsule(cl, P(0.215 * sx, 0.10, 0.80), P(0.13 * sx, 0.38, 0.68), 0.039, 0.032)
+        ts = sx == table_side
+        if pose == 'laptop' and ts:
+            el = P(0.24 * sx, 0.16, 0.86)
+            hd = P(0.30 * sx, 0.44, 0.83)
+            bm_capsule(cl, P(0.19 * sx, 0.04, 1.05), el, 0.047, 0.041)
+            bm_capsule(cl, el, hd, 0.039, 0.032)
+            bm_ellip(hands, P(0.31 * sx, 0.49, 0.825), (0.034, 0.052, 0.018))
+        elif pose == 'armrest':
+            el = P(0.27 * sx, 0.0, 0.70)
+            bm_capsule(cl, P(0.19 * sx, 0.04, 1.05), el, 0.047, 0.041)
+            bm_capsule(cl, el, P(0.25 * sx, 0.26, 0.69), 0.039, 0.032)
+            bm_ellip(hands, P(0.24 * sx, 0.31, 0.69), (0.032, 0.05, 0.02))
+        else:
+            bm_capsule(cl, P(0.19 * sx, 0.04, 1.05), P(0.215 * sx, 0.10, 0.80), 0.047, 0.041)
+            bm_capsule(cl, P(0.215 * sx, 0.10, 0.80), P(0.13 * sx, 0.38, 0.68), 0.039, 0.032)
+            bm_ellip(hands, P(0.115 * sx, 0.42, 0.67), (0.032, 0.05, 0.02))
     bm_ellip(cl, P(0, 0.02, 0.75), (0.15, 0.105, 0.15))
     bm_ellip(cl, P(0, 0.035, 0.95), (0.17, 0.11, 0.15))
-    hands = bmesh.new()
-    for sx in (-1, 1):
-        bm_ellip(hands, P(0.115 * sx, 0.42, 0.67), (0.032, 0.05, 0.02))
     head = bmesh.new()
     if style == 'kandura':
         bm_capsule(cl, P(0, 0.0, 0.50), P(0, 0.3, 0.12), 0.2, 0.2)
@@ -1505,38 +1555,43 @@ def build_person(M, name, loc, rot_deg, style, cloth='shirt'):
         bm_torus(agal, P(0, 0.07, 1.41), 0.088, 0.011, rot=Euler((math.radians(-12), 0, 0)).to_matrix())
         bm_torus(agal, P(0, 0.07, 1.385), 0.092, 0.011, rot=Euler((math.radians(-12), 0, 0)).to_matrix())
         obj_from_bm(name + '_agal', agal, M['agal'], body, smooth=True)
-        remeshed(name + '_cloth', cl, M['kandura'], body)
-        remeshed(name + '_ghutra', head, M['ghutra'], body, voxel=0.009, smooth_iter=8)
+        clothed(name + '_cloth', cl, M['kandura'], body, folds=1.2)
+        clothed(name + '_ghutra', head, M['ghutra'], body, voxel=0.008, folds=0.9)
     elif style == 'abaya':
         bm_ellip(head, P(0, 0.075, 1.33), (0.095, 0.108, 0.118))
         bm_ellip(head, P(0, 0.03, 1.15), (0.17, 0.11, 0.12))
         bm_ellip(head, P(0, -0.005, 1.08), (0.21, 0.09, 0.15))
-        remeshed(name + '_cloth', cl, M['abaya'], body)
-        remeshed(name + '_shayla', head, M['abaya'], body, voxel=0.009, smooth_iter=8)
+        clothed(name + '_cloth', cl, M['abaya'], body, folds=1.3)
+        clothed(name + '_shayla', head, M['abaya'], body, voxel=0.008, folds=1.0)
     else:
         hair = bmesh.new()
         skin = bmesh.new()
-        bm_ellip(hair, P(0, 0.07, 1.352), (0.084, 0.098, 0.1))
-        bm_ellip(hair, P(0, 0.035, 1.30), (0.08, 0.06, 0.07))
-        bm_ellip(hair, P(0.02, 0.10, 1.425), (0.07, 0.075, 0.035))
+        bm_ellip(hair, P(0, 0.07, 1.352), (0.086, 0.099, 0.101))
+        bm_ellip(hair, P(0, 0.035, 1.30), (0.081, 0.06, 0.07))
+        bm_ellip(hair, P(0.02, 0.10, 1.427), (0.072, 0.076, 0.036))
         bm_ellip(skin, P(0, 0.085, 1.325), (0.077, 0.092, 0.103))
         bm_capsule(skin, P(0, 0.06, 1.12), P(0, 0.075, 1.26), 0.052, 0.05)
         for sx in (-1, 1):
             bm_ellip(skin, P(0.079 * sx, 0.09, 1.325), (0.014, 0.026, 0.032))
-        bm_ellip(cl, P(0, 0.05, 1.12), (0.08, 0.07, 0.04))
-        remeshed(name + '_top', cl, M[cloth], body)
-        remeshed(name + '_hair', hair, M['hair'], body, voxel=0.008, smooth_iter=8)
+        # collar band and a back yoke seam ridge
+        bm_ellip(cl, P(0, 0.05, 1.125), (0.085, 0.075, 0.035))
+        bm_ellip(cl, P(0, -0.07, 1.03), (0.15, 0.012, 0.012))
+        clothed(name + '_top', cl, M[cloth], body, folds=1.0)
+        h = clothed(name + '_hair', hair, M['hair'], body, voxel=0.006, folds=0.0, smooth_iter=3)
+        d = h.modifiers.new('strands', 'DISPLACE')
+        d.texture = fold_tex('STUCCI', 0.012)
+        d.texture_coords = 'LOCAL'
+        d.strength = 0.004
+        h.modifiers.move(h.modifiers.find('strands'), len(h.modifiers) - 1)
         remeshed(name + '_skin', skin, M['skin'], body, voxel=0.008, smooth_iter=6)
         head.free()
-    if style == 'abaya' or style == 'kandura':
-        remeshed(name + '_hands', hands, M['skin'], body, voxel=0.008, smooth_iter=4)
-    else:
-        remeshed(name + '_hands', hands, M['skin'], body, voxel=0.008, smooth_iter=4)
+    remeshed(name + '_hands', hands, M['skin'], body, voxel=0.007, smooth_iter=4)
     return root, body
 
 
 def build_presenter(M, loc):
-    """Standing woman in abaya and shayla at the wall screen, back to camera, right arm raised toward it."""
+    """Standing woman in abaya and shayla at the wall screen, back to camera, explaining with a low open hand,
+    a slim tablet in the other hand."""
     root = empty('presenter', loc=loc)
     body = empty('presenter_body', parent=root)
     cl = bmesh.new()
@@ -1544,24 +1599,28 @@ def build_presenter(M, loc):
     bm_ellip(cl, (0, 0.0, 1.20), (0.18, 0.115, 0.2))
     for sx in (-1, 1):
         bm_ellip(cl, (0.16 * sx, 0.0, 1.37), (0.075, 0.07, 0.06))
-    bm_capsule(cl, (-0.2, 0.0, 1.35), (-0.235, 0.03, 1.0), 0.05, 0.046)
-    bm_capsule(cl, (-0.235, 0.03, 1.0), (-0.20, 0.10, 0.78), 0.046, 0.04)
-    remeshed('presenter_abaya', cl, M['abaya'], body, voxel=0.011)
+    # left arm: holding a tablet against the body
+    bm_capsule(cl, (-0.2, 0.0, 1.35), (-0.23, 0.04, 1.06), 0.05, 0.046)
+    bm_capsule(cl, (-0.23, 0.04, 1.06), (-0.10, 0.17, 1.00), 0.046, 0.04)
+    clothed('presenter_abaya', cl, M['abaya'], body, folds=1.4)
     hd = bmesh.new()
     bm_ellip(hd, (0, 0.03, 1.58), (0.098, 0.11, 0.122))
     bm_ellip(hd, (0, 0.0, 1.43), (0.17, 0.11, 0.12))
     bm_ellip(hd, (0, -0.03, 1.36), (0.21, 0.09, 0.16))
-    remeshed('presenter_shayla', hd, M['abaya'], body, voxel=0.009, smooth_iter=8)
+    clothed('presenter_shayla', hd, M['abaya'], body, voxel=0.008, folds=1.0)
     hl = bmesh.new()
-    bm_ellip(hl, (-0.20, 0.12, 0.74), (0.03, 0.04, 0.05))
-    remeshed('presenter_handl', hl, M['skin'], body, voxel=0.008, smooth_iter=4)
+    bm_ellip(hl, (-0.07, 0.19, 1.00), (0.04, 0.03, 0.05))
+    remeshed('presenter_handl', hl, M['skin'], body, voxel=0.007, smooth_iter=4)
+    box('presenter_tablet', (0.17, 0.008, 0.24), (-0.06, 0.205, 1.05), M['spacegrey'], body, 0.004,
+        rot=(math.radians(-25), 0, math.radians(-15)))
+    # right arm: relaxed, forearm forward at waist height, open hand toward the screen
     sh = empty('presenter_shoulder', loc=(0.2, 0.0, 1.36), parent=body)
     arm = bmesh.new()
-    bm_capsule(arm, (0, 0, 0), (0.22, 0.10, -0.08), 0.05, 0.045)
-    bm_capsule(arm, (0.22, 0.10, -0.08), (0.46, 0.24, 0.10), 0.045, 0.038)
-    remeshed('presenter_arm', arm, M['abaya'], sh, voxel=0.01)
+    bm_capsule(arm, (0, 0, 0), (0.04, 0.05, -0.29), 0.05, 0.045)
+    bm_capsule(arm, (0.04, 0.05, -0.29), (0.12, 0.30, -0.25), 0.045, 0.038)
+    clothed('presenter_arm', arm, M['abaya'], sh, voxel=0.01, folds=1.0)
     hr = bmesh.new()
-    bm_ellip(hr, (0.50, 0.265, 0.125), (0.05, 0.028, 0.022), Euler((0, 0, 0.5)).to_matrix())
+    bm_ellip(hr, (0.135, 0.35, -0.245), (0.03, 0.05, 0.016), Euler((0, math.radians(-30), 0.3)).to_matrix())
     remeshed('presenter_handr', hr, M['skin'], sh, voxel=0.007, smooth_iter=4)
     return root, body, sh
 
@@ -1659,7 +1718,7 @@ def build_wall_screen(M, ui_mat):
     L = bpy.data.lights.new('vw_spill', 'AREA')
     L.shape = 'RECTANGLE'
     L.size, L.size_y = W, H
-    L.energy = 130.0
+    L.energy = 170.0
     L.color = (0.42, 0.62, 1.0)
     ob = link_obj(bpy.data.objects.new('vw_spill', L))
     ob.location = (cx, Y_F - 0.12, cz)
@@ -1696,7 +1755,7 @@ def build_lights(M):
     L = bpy.data.lights.new('lattice_glow', 'AREA')
     L.shape = 'RECTANGLE'
     L.size, L.size_y = 4.3, 2.2
-    L.energy = 28.0
+    L.energy = 16.0
     L.color = kelvin(2300)
     ob = link_obj(bpy.data.objects.new('lattice_glow', L))
     ob.location = (X_L + 0.06, 3.1, 1.5)
@@ -1734,7 +1793,7 @@ def cam_state(f):
     return pos, tgt
 
 
-def animate(cam, people, pres_body, pres_sh):
+def animate(cam, people, pres_body, pres_sh, leans):
     for f in range(-2, NF + 4):
         pos, tgt = cam_state(f)
         cam.location = pos
@@ -1744,13 +1803,13 @@ def animate(cam, people, pres_body, pres_sh):
         cam.keyframe_insert('rotation_euler', frame=f)
         th = 2 * math.pi * ((f - 1) % NF) / NF
         for i, b in enumerate(people):
-            b.rotation_euler = (math.radians(1.2 * math.sin(th + i * 2.0) + 0.6 * math.sin(2 * th + i)), 0.0,
+            b.rotation_euler = (math.radians(leans[i] + 1.0 * math.sin(th + i * 2.0) + 0.5 * math.sin(2 * th + i)), 0.0,
                                 math.radians(1.6 * math.sin(th + i * 1.3)))
             b.keyframe_insert('rotation_euler', frame=f)
         pres_body.rotation_euler = (0, math.radians(0.8 * math.sin(th)), math.radians(2.0 * math.sin(th + 0.7)))
         pres_body.keyframe_insert('rotation_euler', frame=f)
         # arm: points at the graph and sweeps slowly along it (two calm sweeps per loop)
-        pres_sh.rotation_euler = (math.radians(6 + 5 * math.sin(2 * th)), 0, math.radians(-4 + 9 * math.sin(2 * th + 0.5)))
+        pres_sh.rotation_euler = (math.radians(4 * math.sin(2 * th)), 0, math.radians(-6 + 6 * math.sin(2 * th + 0.5)))
         pres_sh.keyframe_insert('rotation_euler', frame=f)
     for ob in [cam, pres_body, pres_sh] + list(people):
         ad = ob.animation_data
@@ -1765,6 +1824,22 @@ def animate(cam, people, pres_body, pres_sh):
 # ---------------------------------------------------------------------------------------------
 WORLD_STRENGTH = 1.5
 WIN_STRENGTH = 1.2
+
+
+def silhouette_people(objs):
+    """Light linking: the warm room fixtures (pendants, wall downlight) do not light the people, so they read as
+    back-view silhouettes rim-lit by the wall screen, the window and the lattice glow."""
+    coll = bpy.data.collections.new('people_rx')
+    for o in objs:
+        coll.objects.link(o)
+    for ob in bpy.data.objects:
+        if ob.type == 'LIGHT' and ob.name.startswith(('pendant_light', 'downlight')):
+            try:
+                ob.light_linking.receiver_collection = coll
+                for co in coll.collection_objects:
+                    co.light_linking.link_state = 'EXCLUDE'
+            except Exception as e:
+                print(TAG, 'light linking unavailable:', e)
 
 
 def seat_dir_rot(person_xy, laptop_xy):
@@ -1793,19 +1868,23 @@ def build_scene(preview, ui_dir):
     T = build_table(M)
 
     # the team: both sides, chairs turned toward the screen, all seen from behind
-    seats = [  # (x, y, side, style, cloth)
-        (-1.02, 0.85, -1, 'shirt', 'blazer'),
-        (1.00, 1.35, 1, 'shirt', 'charcoal'),
-        (-1.00, 2.20, -1, 'abaya', None),
-        (1.02, 2.70, 1, 'shirt', 'denim'),
-        (-1.00, 3.55, -1, 'shirt', 'knit'),
-        (1.00, 4.05, 1, 'kandura', None),
+    seats = [  # (x, y, side, style, cloth, pose, lean_deg)
+        (-1.02, 0.85, -1, 'shirt', 'blazer', 'armrest', 3),
+        (1.00, 1.35, 1, 'shirt', 'charcoal', 'laptop', -9),
+        (-1.00, 2.20, -1, 'abaya', None, 'laptop', -7),
+        (1.02, 2.70, 1, 'shirt', 'denim', 'lap', -2),
+        (-1.00, 3.55, -1, 'shirt', 'knit', 'laptop', -10),
+        (1.00, 4.05, 1, 'kandura', None, 'armrest', 2),
     ]
     people = []
-    for i, (x, y, side, style, cloth) in enumerate(seats):
+    people_objs = []
+    leans = []
+    for i, (x, y, side, style, cloth, pose, lean) in enumerate(seats):
         rot = (-18 if side < 0 else 18) + float(rng.uniform(-5, 5))
-        _, body = build_person(M, 'p%d' % i, (x, y, 0), rot, style, cloth or 'shirt')
+        root, body = build_person(M, 'p%d' % i, (x, y, 0), rot, style, cloth or 'shirt', pose, -side)
         people.append(body)
+        leans.append(lean)
+        people_objs.extend(o for o in root.children_recursive if '_chair' not in o.name and o.type == 'MESH')
         lx, ly = side * 0.36, y + 0.30
         rz = seat_dir_rot((x, y), (lx, ly)) + float(rng.uniform(-0.08, 0.08))
         lap = build_laptop(M, T, dash_mats[i % 4], (lx, ly, 0.765), rz, 'lap%d' % i)
@@ -1822,7 +1901,9 @@ def build_scene(preview, ui_dir):
     # phone face down, a second notebook near the far end
     box('phone', (0.075, 0.155, 0.008), (0.25, 3.35, 0.769), M['bezel'], T, 0.003, rot=(0, 0, 0.3))
     build_notebook(M, T, (-0.22, 4.55, 0.772), math.radians(8))
-    _, pres_body, pres_sh = build_presenter(M, (-1.75, 5.42, 0))
+    proot, pres_body, pres_sh = build_presenter(M, (-1.75, 5.42, 0))
+    people_objs.extend(o for o in proot.children_recursive if o.type == 'MESH')
+    silhouette_people(people_objs)
 
     build_fig(M, 'fig', (-2.25, 5.75, 0), rng)
     build_snake_plant(M, 'snake', (2.3, 0.2, 0), 1.0, rng)
@@ -1832,16 +1913,16 @@ def build_scene(preview, ui_dir):
     camd.lens = 40.0
     camd.sensor_width = 36.0
     camd.dof.use_dof = True
-    foc = empty('focus', loc=(-0.6, 5.2, 1.4))
+    foc = empty('focus', loc=(-1.0, 5.75, 1.4))
     camd.dof.focus_object = foc
-    camd.dof.aperture_fstop = 2.2
+    camd.dof.aperture_fstop = 1.6
     camd.dof.aperture_blades = 7
     camd.dof.aperture_rotation = math.radians(10)
     camd.clip_start = 0.05
     camd.clip_end = 8000
     cam = link_obj(bpy.data.objects.new('camera', camd))
     scn.camera = cam
-    animate(cam, people, pres_body, pres_sh)
+    animate(cam, people, pres_body, pres_sh, leans)
     return ui_img
 
 
