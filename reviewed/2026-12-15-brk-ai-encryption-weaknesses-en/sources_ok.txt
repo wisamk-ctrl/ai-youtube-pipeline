@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-15 02:52 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Anthropic and OpenAI used AI to find weaknesses in encryption.  ← Yahoo Finance (7c8c9e5ee0)
+- (2) Both used unreleased models on maths protecting internet data.  ← Yahoo Finance (7c8c9e5ee0)
+- (3) The firms say today's encryption has not been broken.  ← Yahoo Finance (7c8c9e5ee0)
+- (4) The worry: attackers steal encrypted data now, to decrypt it later.  ← Yahoo Finance (7c8c9e5ee0)
+- (5) Anthropic reported its findings to the US government and restricted access.  ← Yahoo Finance (7c8c9e5ee0)
+- (6) Both are moving to post-quantum encryption earlier than planned.  ← Yahoo Finance (7c8c9e5ee0)
+- (7) They expect to finish in the first half of 2027.  ← Yahoo Finance (7c8c9e5ee0)
+- (8) In the Gulf, would your organisation move to post-quantum early too?  ← regional line, no facts

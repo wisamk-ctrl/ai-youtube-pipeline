@@ -1,0 +1,19 @@
+title: Anthropic Finds Encryption Flaws
+end_text: More on this in Sunday's episode
+question: Would your organisation move to post-quantum encryption early too?
+answer: 'Our pick: Yes, because Anthropic and OpenAI are both moving earlier than
+  planned.'
+hashtags:
+- '#Anthropic'
+- '#PostQuantum'
+- '#Encryption'
+outro: assets/brand/shorts_outro_breaking_en.wav
+linkedin: Anthropic and OpenAI used AI to find weaknesses in encryption maths. Researchers
+  at both companies used unreleased AI models to identify weaknesses in some of the
+  mathematics protecting information on the internet, while stressing that encryption
+  in use has not been broken. Anthropic reported its findings to the US government
+  and restricted access, and both firms are moving to post-quantum encryption earlier
+  than planned, aiming to finish in the first half of 2027. For Gulf organisations
+  holding sensitive data, the timing of their own post-quantum move is now a live
+  question.
+drafted: automatically
