@@ -190,8 +190,8 @@ def granite_floor():
     L.new(col, b.inputs["Base Color"])
     # roughness: mostly mirror polish, broad soft dull patches, the aisle and the desk lanes a little more worn
     rn = node(N, "ShaderNodeTexNoise", Scale=0.6, Detail=3.0, Roughness=0.65); L.new(vec, rn.inputs[0])
-    r = maprange(N, L, rn.outputs[0], 0.35, 0.75, 0.035, 0.16)
-    aisle = maprange(N, L, mth(N, L, 'ABSOLUTE', x), 0.3, 1.0, 0.07, 0.0)
+    r = maprange(N, L, rn.outputs[0], 0.35, 0.75, 0.03, 0.12)
+    aisle = maprange(N, L, mth(N, L, 'ABSOLUTE', x), 0.3, 1.0, 0.015, 0.0)
     r = mth(N, L, 'ADD', r, aisle)
     wm = N.new("ShaderNodeMapping"); wm.inputs["Scale"].default_value = (2.0, 9.0, 2.0)
     wm.inputs["Rotation"].default_value = (0, 0, 0.25); L.new(vec, wm.inputs[0])
@@ -378,6 +378,8 @@ def order_wall_mat():
     edge = 0.006
     dmask = sstep(-edge, edge, x) * (1.0 - sstep(dlen - edge, dlen + edge, x))
     gmask = sstep(-edge, edge, x) * (1.0 - sstep(glen - edge, glen + edge, x))
+    dmask = dmask * sstep(0.0, 0.05, dIn)                      # no sliver at zero length (cycle start)
+    gmask = gmask * sstep(0.0, 0.02, gt_)
     # segmented gold cells (small dark gaps)
     sx = fract(x / SEG)
     cell = sstep(0.0, 0.06, sx) * (1.0 - sstep(0.94, 1.0, sx))
@@ -393,12 +395,12 @@ def order_wall_mat():
     dot_d = fabs(lx - 0.17) * fabs(lx - 0.17) + vy * vy
     dot = (1.0 - sstep(0.0028, 0.0042, dot_d)) * inbook * inrow
     lane_i = lane * inbook * inrow
-    col = colmul([0.006, 0.008, 0.022], X.op('ADD', 1.0, 0.0))                         # wall black level
-    col = coladd(col, colmul([0.006, 0.009, 0.026], lane_i))
-    col = coladd(col, colmul([c_ * 0.30 for c_ in lin("#3b82f6")[:3]], dem_i))
-    col = coladd(col, colmul([c_ * 0.8 for c_ in lin("#3b82f6")[:3]], cap_i))
-    col = coladd(col, colmul([c_ * 0.6 for c_ in lin("#22d3ee")[:3]], dot))
-    gcol = [c_ * 1.25 for c_ in lin("#d9b13b")[:3]]
+    col = colmul([0.0022, 0.0026, 0.0075], X.op('ADD', 1.0, 0.0))                         # wall black level
+    col = coladd(col, colmul([0.0025, 0.0035, 0.011], lane_i))
+    col = coladd(col, colmul([c_ * 0.13 for c_ in lin("#3b82f6")[:3]], dem_i))
+    col = coladd(col, colmul([c_ * 0.45 for c_ in lin("#3b82f6")[:3]], cap_i))
+    col = coladd(col, colmul([c_ * 0.35 for c_ in lin("#22d3ee")[:3]], dot))
+    gcol = [c_ ** 1.3 * 0.62 for c_ in lin("#d9b13b")[:3]]     # deeper gold so AgX keeps it gold, not cream
     col = coladd(col, colmul(gcol, gold_i))
     col = colmul_sock(col, cab * seam)
     L.new(col, b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.0
@@ -641,18 +643,18 @@ def light(name, kind, loc, energy, col, size=1.0, size_y=None, rot=(0, 0, 0), gl
 
 WARM = (1.0, 0.76, 0.52)
 for i, (sx, sy) in enumerate(SPOTS):
-    o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 1700.0 + 300 * hash01(i, 9), WARM)
+    o, ld = light("spot_%d" % i, 'SPOT', (sx, sy, RZ - 0.06), 2600.0 + 400 * hash01(i, 9), WARM)
     ld.spot_size = math.radians(38); ld.spot_blend = 0.55; ld.shadow_soft_size = 0.04
 # the wall's own glow on the room (the wall emission itself is not light-sampled): gold + a little azure
-WL_GOLD = light("wall_glow_gold", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 2600.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
-WL_AZ = light("wall_glow_azure", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 700.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_GOLD = light("wall_glow_gold", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 2200.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
+WL_AZ = light("wall_glow_azure", 'AREA', (0, WALL_Y - 0.25, WZ0 + WH / 2), 450.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
 # wall-washers grazing the fluted walnut on the left
 for i, wy in enumerate((0.5, 5.0, 9.5, 14.0)):
     o, ld = light("wash_left_%d" % i, 'SPOT', (X0 + 0.6, wy, RZ - 0.7), 380.0, WARM, rot=(0, math.radians(24), 0))
     ld.spot_size = math.radians(70); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.04
 # cool city glow through the windows and an indigo ambient fill (keeps the shadows in the brand)
 light("window_glow", 'AREA', (X1 + 0.6, 7.0, 3.4), 1100.0, lin("#4a5fd8"), 24.0, 6.5, rot=(0, math.radians(-90), 0), glossy=False)
-light("indigo_fill", 'AREA', (0.0, 7.0, RZ - 0.8), 380.0, lin("#4c46c8"), 16.0, 22.0)
+light("indigo_fill", 'AREA', (0.0, 7.0, RZ - 0.8), 300.0, lin("#4c46c8"), 16.0, 22.0)
 
 # world: near-black indigo
 w = bpy.data.worlds.new("night"); sc.world = w
@@ -708,7 +710,7 @@ sc.view_settings.view_transform = 'AgX'
 for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
     try: sc.view_settings.look = look; break
     except Exception: pass
-sc.view_settings.exposure = 0.0
+sc.view_settings.exposure = 0.7
 
 # cheap haze: mist pass in the compositor, an indigo veil that thickens with distance (no volumes)
 HAZE = (0.016, 0.015, 0.044)
