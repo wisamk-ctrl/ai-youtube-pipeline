@@ -1,0 +1,15 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/voice-ai-core/scene.py:83: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/voice-ai-core/scene.py:211: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new("heart"); m.use_nodes = True; nt = m.node_tree; nb = NB(nt)
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/voice-ai-core/scene.py:337: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/voice-ai-core/scene.py:451: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
+00:01.026  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/voice-ai-core/scene.py:521: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  ng = bpy.data.node_groups.new("fog", 'CompositorNodeTree'); sc.compositing_node_group = ng
+CPU AMD EPYC 7763 64-Core Processor 4
+00:01.090  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:28.434  render           | Saved: 'out/frame_0001.png'
+FRAME 1  27.4 s  960x540 samples=16
