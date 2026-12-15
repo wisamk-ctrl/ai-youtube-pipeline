@@ -857,6 +857,12 @@ def front_ui(w=1600, h=900):
     return np.clip(cv.img, 0, 1)
 
 
+def soften(img, sigma):
+    from PIL import Image, ImageFilter
+    im = Image.fromarray(np.clip(img * 255 + 0.5, 0, 255).astype(np.uint8))
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(sigma))).astype(np.float32) / 255.0
+
+
 def skyline(w=2400, h=640, seed=5):
     """Dusk sky with a distant city (sRGB float image). Card spans z = +18 m (top) .. -12 m (bottom)."""
     rng = np.random.default_rng(seed)
@@ -957,7 +963,7 @@ def build_materials():
     seam = MATH(nt, 'MAXIMUM', MATH(nt, 'LESS_THAN', jx, 0.003), MATH(nt, 'LESS_THAN', jy, 0.003))
     base = MIXC(nt, MATH(nt, 'MULTIPLY', seam, 0.5), base, hexl('#111318'))
     b = principled(nt, **{'Base Color': base, 'Roughness': 0.92,
-                          'Normal': BUMP(nt, MATH(nt, 'ADD', fib, MATH(nt, 'MULTIPLY', seam, -0.6)), 0.35, 0.004)})
+                          'Normal': BUMP(nt, fib, 0.35, 0.004)})
     link(nt, b.outputs[0], out.inputs[0])
     M['carpet'] = m
 
@@ -977,7 +983,7 @@ def build_materials():
     col = RAMP(nt, fac, [(0.15, hexl('#9C8063')), (0.55, hexl('#B79C7C')), (0.9, hexl('#C8B092'))])
     rough = MATH(nt, 'ADD', 0.28, MATH(nt, 'MULTIPLY', smudge, 0.22))
     b = principled(nt, **{'Base Color': col, 'Roughness': rough,
-                          'Normal': BUMP(nt, w.outputs['Fac'], 0.025, 0.01)})
+                          })
     link(nt, b.outputs[0], out.inputs[0])
     M['oak'] = m
 
@@ -1031,7 +1037,7 @@ def build_materials():
         n2 = NOISE(nt, p, 220.0, 0, 0.5)[0]
         cl = MIXC(nt, MATH(nt, 'MULTIPLY', n1, 0.18), hexl(colr), hexl('#000000'))
         b = principled(nt, **{'Base Color': cl, 'Roughness': MATH(nt, 'ADD', 0.72, MATH(nt, 'MULTIPLY', n1, 0.15)),
-                              'Normal': BUMP(nt, MATH(nt, 'ADD', n1, MATH(nt, 'MULTIPLY', n2, 0.4)), 0.12, 0.003)})
+                              'Normal': BUMP(nt, n2, 0.06, 0.003)})
         link(nt, b.outputs[0], out.inputs[0])
         M[key] = m
 
@@ -1050,36 +1056,93 @@ def build_materials():
     base = MIXC(nt, tbar, base, hexl('#E6E6E4'))
     b = principled(nt, **{'Base Color': base, 'Roughness': MATH(nt, 'SUBTRACT', 0.92, MATH(nt, 'MULTIPLY', tbar, 0.5)),
                           'Metallic': MATH(nt, 'MULTIPLY', tbar, 0.3),
-                          'Normal': BUMP(nt, MATH(nt, 'SUBTRACT', fis, MATH(nt, 'MULTIPLY', tbar, 2.0)), 0.25, 0.004)})
+                          })
     link(nt, b.outputs[0], out.inputs[0])
     M['ceiling'] = m
 
-    M['felt'] = fabric_mat('felt', hexl('#111216'), 0.95, 80, sheen=0.0, wrinkle=0.05)
-    M['felt_panel'] = fabric_mat('felt_panel', hexl('#3C4150'), 0.95, 60, sheen=0.0, wrinkle=0.08)
+    M['felt'] = simple_mat('felt', hexl('#111216'), 0.95)
+    M['felt_panel'] = cheap_fabric('felt_panel', '#3C4150', 300.0)
     M['mullion'] = simple_mat('mullion', hexl('#1C1E21'), 0.35, 0.8)
     M['glass'] = glass_mat()
-    M['blind'] = fabric_mat('blind', hexl('#8E8A84'), 0.8, 120, sheen=0.0, wrinkle=0.02)
-    M['shell'] = fabric_mat('chair_shell', hexl('#2A2D34'), 0.7, 200, sheen=0.0, wrinkle=0.04)
-    M['shell2'] = fabric_mat('chair_shell2', hexl('#3A3E48'), 0.7, 200, sheen=0.0, wrinkle=0.04)
+    M['blind'] = cheap_fabric('blind', '#8E8A84', 400.0)
+    M['shell'] = cheap_fabric('chair_shell', '#2A2D34', 600.0)
+    M['shell2'] = cheap_fabric('chair_shell2', '#3A3E48', 600.0)
     M['fixture'] = simple_mat('fixture', hexl('#1A1B1D'), 0.35, 0.9)
     M['led'] = emit_strip('led_strip', kelvin(3500), 14.0)
     M['walnut'] = simple_mat('walnut', hexl('#3B2A1E'), 0.45, **{'Coat Weight': 0.15})
     # people
-    M['kandura'] = fabric_mat('kandura', hexl('#DAD7D0'), 0.8, 12, sheen=0.5, wrinkle=0.25)
-    M['ghutra'] = fabric_mat('ghutra', hexl('#D9D6CF'), 0.8, 18, sheen=0.5, wrinkle=0.35)
-    M['abaya'] = fabric_mat('abaya', hexl('#0F0F13'), 0.55, 14, sheen=0.8, wrinkle=0.3)
+    M['kandura'] = fabric_mat('kandura', hexl('#A9A59C'), 0.85, 12, sheen=0.6, wrinkle=0.3)
+    M['ghutra'] = soft_edges(fabric_mat('ghutra', hexl('#B5B1A8'), 0.85, 18, sheen=0.7, wrinkle=0.35), 0.45)
+    M['abaya'] = fabric_mat('abaya', hexl('#0B0B0E'), 0.6, 14, sheen=0.25, wrinkle=0.3)
     M['agal'] = simple_mat('agal', hexl('#0A0A0A'), 0.6)
-    M['hair'] = hair_mat('hair', '#120D0A')
-    M['hair2'] = hair_mat('hair2', '#24180F')
+    M['hair'] = soft_edges(hair_mat('hair', '#0E0A08'), 0.9)
+    M['hair2'] = soft_edges(hair_mat('hair2', '#1E140D'), 0.9)
     M['skin'] = simple_mat('skin', hexl('#7E5440'), 0.5)
     M['skin2'] = simple_mat('skin2', hexl('#9E7056'), 0.5)
-    for k, c in (('shirt_blue', '#5E7491'), ('shirt_navy', '#1F2638'), ('shirt_taupe', '#4E4238'),
-                 ('shirt_char', '#2E3138'), ('shirt_beige', '#8C8374'), ('knit_rose', '#4A3438'),
-                 ('knit_sand', '#6B5B4B')):
-        M[k] = fabric_mat(k, hexl(c), 0.85, 16, sheen=0.6, wrinkle=0.45)
-    for k, c in (('scarf_mauve', '#4A3C50'), ('scarf_navy', '#1C2336'), ('scarf_sand', '#7A6656')):
-        M[k] = fabric_mat(k, hexl(c), 0.75, 18, sheen=0.6, wrinkle=0.3)
+    # dark clothing: the trainees are silhouettes, rim-lit by the screen and the hologram
+    for k, c in (('shirt_blue', '#2C3A52'), ('shirt_navy', '#151A26'), ('shirt_taupe', '#2E261F'),
+                 ('shirt_char', '#1C1E23'), ('shirt_beige', '#4A4338'), ('knit_rose', '#2E2023'),
+                 ('knit_sand', '#3A3128')):
+        M[k] = person_cloth(k, hexl(c))
+        M[k + '_c'] = fabric_mat(k + '_c', hexl(c), 0.8, 30, sheen=0.15, wrinkle=0.15)
+    for k, c in (('scarf_mauve', '#2E2433'), ('scarf_navy', '#141927'), ('scarf_sand', '#43372D')):
+        M[k] = fabric_mat(k, hexl(c), 0.75, 18, sheen=0.2, wrinkle=0.3)
     return M
+
+
+def cheap_fabric(name, colr, scale):
+    """Woven fabric for large/background items: one noise for weave tone, no bump."""
+    m, nt, out = new_mat(name)
+    n = NOISE(nt, obj_coords(nt), scale, 0)[0]
+    b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', n, 0.35), hexl(colr), hexl('#000000')),
+                          'Roughness': 0.85})
+    link(nt, b.outputs[0], out.inputs[0])
+    return m
+
+
+def soft_edges(m, amount):
+    """Fade the material to transparent at grazing angles: fuzzy hair outline / thin fabric edge."""
+    nt = m.node_tree
+    out = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+    src = out.inputs[0].links[0].from_socket
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.5
+    f = MATH(nt, 'MULTIPLY', MATH(nt, 'POWER', MATH(nt, 'DIVIDE', MATH(nt, 'SUBTRACT', lw.outputs['Facing'], 0.55),
+                                                     0.45, clamp=True), 1.5), amount)
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mx = nt.nodes.new('ShaderNodeMixShader')
+    link(nt, f, mx.inputs[0])
+    link(nt, src, mx.inputs[1])
+    link(nt, tr.outputs[0], mx.inputs[2])
+    link(nt, mx.outputs[0], out.inputs[0])
+    return m
+
+
+def person_cloth(name, col):
+    """Jacket/shirt fabric: weave, wrinkles and sewn seams (centre back and yoke) in object space."""
+    m, nt, out = new_mat(name)
+    oc = obj_coords(nt)
+    sx = SEP(nt, oc)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.bands_direction = 'Z'
+    w.inputs['Scale'].default_value = 5.0
+    w.inputs['Distortion'].default_value = 6
+    link(nt, oc, w.inputs['Vector'])
+    weave = NOISE(nt, oc, 900, 0)[0]
+    ax = MATH(nt, 'ABSOLUTE', sx[0])
+    back = MATH(nt, 'LESS_THAN', sx[1], 0.02)
+    cb = MATH(nt, 'MULTIPLY', MATH(nt, 'LESS_THAN', ax, 0.0028),
+              MATH(nt, 'MULTIPLY', MATH(nt, 'GREATER_THAN', sx[2], 0.12), MATH(nt, 'LESS_THAN', sx[2], 0.56)))
+    yoke = MATH(nt, 'MULTIPLY', MATH(nt, 'LESS_THAN', MATH(nt, 'ABSOLUTE', MATH(nt, 'SUBTRACT', sx[2], 0.555)), 0.0028),
+                MATH(nt, 'LESS_THAN', ax, 0.2))
+    seam = MATH(nt, 'MULTIPLY', MATH(nt, 'MAXIMUM', cb, yoke), back)
+    h = MATH(nt, 'ADD', MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.3), MATH(nt, 'MULTIPLY', weave, 0.06))
+    h = MATH(nt, 'SUBTRACT', h, MATH(nt, 'MULTIPLY', seam, 0.8))
+    b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', seam, 0.6), col, (0.0, 0.0, 0.0, 1.0)),
+                          'Roughness': 0.82, 'Sheen Weight': 0.18, 'Sheen Roughness': 0.35, 'Sheen Tint': col,
+                          'Normal': BUMP(nt, h, 0.5, 0.006)})
+    link(nt, b.outputs[0], out.inputs[0])
+    return m
 
 
 def hair_mat(name, colr):
@@ -1092,7 +1155,7 @@ def hair_mat(name, colr):
     w.inputs['Detail'].default_value = 1.0
     link(nt, oc, w.inputs['Vector'])
     b = principled(nt, **{'Base Color': MIXC(nt, MATH(nt, 'MULTIPLY', w.outputs['Fac'], 0.5), hexl(colr), hexl('#3A2A1E')),
-                          'Roughness': 0.38, 'Anisotropic': 0.7, 'Sheen Weight': 0.3,
+                          'Roughness': 0.38, 'Anisotropic': 0.7, 'Sheen Weight': 0.1,
                           'Normal': BUMP(nt, w.outputs['Fac'], 0.6, 0.004)})
     link(nt, b.outputs[0], out.inputs[0])
     return m
@@ -1153,7 +1216,7 @@ def build_world(strength):
 XL, XR = -4.5, 4.5          # side walls
 YB, YF = -1.2, 9.8          # back wall, front wall
 CEIL = 3.3
-ROWS = [2.2, 4.0, 5.8, 7.6]  # table centre lines
+ROWS = [1.75, 4.0, 5.8, 7.6]  # table centre lines
 
 
 def build_room(M, rng, backdrop):
@@ -1183,7 +1246,6 @@ def build_room(M, rng, backdrop):
     for sgn in (-1, 1):
         xa, xb = sgn * SW, sgn * XR
         cxg, wg = (xa + xb) / 2, abs(xb - xa)
-        plane('glass', wg, CEIL, M['glass'], loc=(cxg, YF + 0.1, CEIL / 2), rot=(math.radians(90), 0, 0))
         n = 2
         for k in range(n + 1):
             x = xa + (xb - xa) * k / n
@@ -1195,7 +1257,22 @@ def build_room(M, rng, backdrop):
         box('blind_rail', (wg - 0.06, 0.03, 0.025), (cxg, YF + 0.03, CEIL - 0.45), M['fixture'], None, 0.003)
         box('blind_box', (wg, 0.12, 0.08), (cxg, YF + 0.02, CEIL - 0.04), M['fixture'], None, 0.004)
     # dusk city backdrop far beyond the glazing
-    bd = plane('city', 120.0, 30.0, backdrop, loc=(0, 75.0, 3.0), rot=(math.radians(90), 0, math.radians(180)))
+    # (baked into one emissive card right behind the mullions: the view through the glazing is projected from
+    # the camera onto the card, so it matches a city 75 m away; no glass, no far geometry, nothing to trace)
+    yc = YF + 0.2
+    C0 = CAM_BASE
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new('UVMap')
+    vs = []
+    for (x, z) in ((XL, 0.0), (XR, 0.0), (XR, CEIL), (XL, CEIL)):
+        vs.append(bm.verts.new((x, yc, z)))
+    f = bm.faces.new((vs[3], vs[2], vs[1], vs[0]))
+    for lp in f.loops:
+        x, _, z = lp.vert.co
+        t = (75.0 - C0.y) / (yc - C0.y)
+        xf, zf = C0.x + (x - C0.x) * t, C0.z + (z - C0.z) * t
+        lp[uvl].uv = ((xf + 60.0) / 120.0, (zf + 12.0) / 30.0)
+    bd = obj_from_bm('city_card', bm, backdrop)
     bd.visible_diffuse = False
     bd.visible_shadow = False
     box('slab_out', (W, 0.6, 0.5), (0, YF + 0.45, -0.25), M['mullion'], None, 0.01)
@@ -1286,7 +1363,31 @@ def build_props(M, x, y, rng, k):
 # ----------------------------------------------------------------------------------------------
 # people (seen from behind only; no face is modelled)
 # ----------------------------------------------------------------------------------------------
-def build_person(M, name, loc, rot_deg, style, voxel):
+def fold_displace(ob, name, scale, noise, strength, parent):
+    """Cloth folds / hair strands as real geometry: noise displacement, stretched by a scaled empty."""
+    tex = bpy.data.textures.new(name + '_tex', 'CLOUDS')
+    tex.noise_scale = noise
+    tex.noise_depth = 2
+    e = empty(name + '_texspace', parent=parent)
+    e.scale = scale
+    d = ob.modifiers.new('folds', 'DISPLACE')
+    d.texture = tex
+    d.texture_coords = 'OBJECT'
+    d.texture_coords_object = e
+    d.strength = strength
+    d.mid_level = 0.5
+    return ob
+
+
+PEOPLE = []   # every person mesh: excluded from the room downlights, rim-lit from the front only
+
+
+def person_mesh(ob):
+    PEOPLE.append(ob)
+    return ob
+
+
+def build_person(M, name, loc, rot_deg, style, voxel, near=False):
     kind, top, extra = style
     root = empty(name, loc=loc, rot=(0, 0, math.radians(rot_deg)))
     build_tchair(M, root, name + '_chair', M['shell'] if sum(map(ord, name)) % 2 else M['shell2'])
@@ -1296,55 +1397,68 @@ def build_person(M, name, loc, rot_deg, style, voxel):
     def P(x, y, z):
         return tuple(Vector((x, y, z)) + o)
 
+    # slouched seated torso: rounded upper back, shoulders and head forward of the hips
     cloth = bmesh.new()
     bm_ellip(cloth, P(0, 0.02, 0.57), (0.18, 0.16, 0.11))
     for sx in (-1, 1):
         bm_capsule(cloth, P(0.1 * sx, 0.04, 0.56), P(0.11 * sx, 0.44, 0.55), 0.08, 0.065)
         bm_capsule(cloth, P(0.11 * sx, 0.44, 0.53), P(0.12 * sx, 0.48, 0.08), 0.055, 0.045)
-        bm_ellip(cloth, P(0.155 * sx, 0.045, 1.075), (0.07, 0.065, 0.055))
-        bm_capsule(cloth, P(0.19 * sx, 0.04, 1.05), P(0.21 * sx, 0.22, 0.85), 0.047, 0.041)
-        bm_capsule(cloth, P(0.21 * sx, 0.22, 0.85), P(0.12 * sx, 0.52, 0.80), 0.039, 0.032)
-    bm_ellip(cloth, P(0, 0.02, 0.75), (0.15, 0.105, 0.15))
-    bm_ellip(cloth, P(0, 0.035, 0.95), (0.17, 0.11, 0.15))
+        bm_ellip(cloth, P(0.158 * sx, 0.085, 1.05), (0.075, 0.07, 0.058))
+        bm_capsule(cloth, P(0.195 * sx, 0.08, 1.02), P(0.215 * sx, 0.24, 0.83), 0.05, 0.043)
+        bm_capsule(cloth, P(0.215 * sx, 0.24, 0.83), P(0.12 * sx, 0.52, 0.79), 0.041, 0.034)
+    bm_ellip(cloth, P(0, 0.025, 0.75), (0.155, 0.108, 0.15))
+    bm_ellip(cloth, P(0, 0.06, 0.94), (0.175, 0.125, 0.15))
     if kind in ('kandura', 'abaya'):
         bm_capsule(cloth, P(0, 0.02, 0.50), P(0, 0.32, 0.12), 0.2, 0.2)
+    HX, HY, HZ = 0.0, 0.125, 1.30          # head centre (forward and slightly down: looking at the laptop)
+    fold_scale = (2.6, 2.6, 0.7)           # horizontal wrinkles across the back
     head = bmesh.new()
     if kind == 'kandura':
-        bm_ellip(head, P(0, 0.075, 1.345), (0.088, 0.1, 0.112))
+        bm_ellip(head, P(0, HY, HZ + 0.02), (0.09, 0.1, 0.112))
         for i in range(9):
             t = i / 8.0
-            bm_ellip(head, P(0, 0.02 - 0.085 * t, 1.37 - 0.36 * t), (0.085 + 0.105 * t, 0.022, 0.05),
-                     Euler((math.radians(-12), 0, 0)).to_matrix())
+            bm_ellip(head, P(0, HY - 0.05 - 0.09 * t, HZ + 0.04 - 0.36 * t), (0.088 + 0.11 * t, 0.024, 0.05),
+                     Euler((math.radians(-16), 0, 0)).to_matrix())
         agal = bmesh.new()
-        bm_torus(agal, P(0, 0.07, 1.41), 0.088, 0.011, rot=Euler((math.radians(-12), 0, 0)).to_matrix())
-        bm_torus(agal, P(0, 0.07, 1.385), 0.092, 0.011, rot=Euler((math.radians(-12), 0, 0)).to_matrix())
-        obj_from_bm(name + '_agal', agal, M['agal'], body, smooth=True)
-        remeshed(name + '_cloth', cloth, M['kandura'], body, voxel)
-        remeshed(name + '_ghutra', head, M['ghutra'], body, voxel * 0.85, 8)
+        bm_torus(agal, P(0, HY, HZ + 0.075), 0.09, 0.011, rot=Euler((math.radians(-16), 0, 0)).to_matrix())
+        bm_torus(agal, P(0, HY, HZ + 0.05), 0.094, 0.011, rot=Euler((math.radians(-16), 0, 0)).to_matrix())
+        person_mesh(obj_from_bm(name + '_agal', agal, M['agal'], body, smooth=True))
+        c = person_mesh(remeshed(name + '_cloth', cloth, M['kandura'], body, voxel))
+        fold_displace(c, name + '_cf', (0.5, 0.5, 2.5), 0.05, 0.012, body)
+        g = person_mesh(remeshed(name + '_ghutra', head, M['ghutra'], body, voxel * 0.7, 4))
+        fold_displace(g, name + '_gf', (0.35, 0.35, 3.0), 0.035, 0.010, body)   # vertical drape folds
     elif kind in ('abaya', 'hijab'):
-        bm_ellip(head, P(0, 0.075, 1.33), (0.095, 0.108, 0.118))
-        bm_ellip(head, P(0, 0.03, 1.15), (0.17, 0.11, 0.12))
-        bm_ellip(head, P(0, -0.005, 1.08), (0.21, 0.09, 0.15))
-        remeshed(name + '_cloth', cloth, M[top], body, voxel)
-        remeshed(name + '_scarf', head, M[extra], body, voxel * 0.85, 8)
-    else:   # 'short' hair or 'bun'
+        bm_ellip(head, P(0, HY, HZ), (0.097, 0.11, 0.12))
+        bm_ellip(head, P(0, 0.07, 1.13), (0.17, 0.115, 0.12))
+        bm_ellip(head, P(0, 0.035, 1.06), (0.21, 0.095, 0.15))
+        c = person_mesh(remeshed(name + '_cloth', cloth, M[top], body, voxel))
+        fold_displace(c, name + '_cf', fold_scale, 0.05, 0.011, body)
+        sc = person_mesh(remeshed(name + '_scarf', head, M[extra], body, voxel * 0.7, 4))
+        fold_displace(sc, name + '_sf', (0.6, 0.6, 2.0), 0.04, 0.008, body)
+    else:   # 'short' hair or 'bun', shirt or jacket with a collar
         hair = bmesh.new()
         skin = bmesh.new()
+        bm_ellip(hair, P(0, HY + 0.002, HZ + 0.025), (0.091, 0.105, 0.11))
+        bm_ellip(hair, P(0, HY - 0.04, HZ - 0.035), (0.08, 0.065, 0.07))      # back of the head to the nape
         if kind == 'bun':
-            bm_ellip(hair, P(0, 0.075, 1.345), (0.092, 0.106, 0.112))
-            bm_ellip(hair, P(0, -0.03, 1.40), (0.05, 0.045, 0.045))
-            bm_capsule(hair, P(0, 0.025, 1.31), P(0, 0.04, 1.21), 0.068, 0.055)
-        else:
-            bm_ellip(hair, P(0, 0.078, 1.348), (0.088, 0.103, 0.108))
-            bm_ellip(hair, P(0, 0.035, 1.285), (0.075, 0.06, 0.06))
-        bm_ellip(skin, P(0, 0.085, 1.325), (0.077, 0.092, 0.103))
-        bm_capsule(skin, P(0, 0.06, 1.12), P(0, 0.075, 1.26), 0.052, 0.05)
+            bm_ellip(hair, P(0, HY - 0.10, HZ + 0.06), (0.05, 0.045, 0.046))
+            bm_capsule(hair, P(0, HY - 0.08, HZ - 0.02), P(0, HY - 0.07, HZ - 0.11), 0.065, 0.05)
+        bm_ellip(skin, P(0, HY + 0.01, HZ), (0.079, 0.094, 0.104))
+        bm_capsule(skin, P(0, 0.075, 1.08), P(0, HY - 0.005, HZ - 0.07), 0.06, 0.057)
         for sx in (-1, 1):
-            bm_ellip(skin, P(0.079 * sx, 0.09, 1.325), (0.014, 0.026, 0.032))
-        bm_ellip(cloth, P(0, 0.05, 1.12), (0.08, 0.07, 0.04))
-        remeshed(name + '_top', cloth, M[top], body, voxel)
-        remeshed(name + '_hair', hair, M[extra], body, voxel * 0.75, 8)
-        remeshed(name + '_skin', skin, M['skin' if sum(map(ord, name)) % 3 else 'skin2'], body, voxel * 0.75, 6)
+            bm_ellip(skin, P(0.081 * sx, HY + 0.012, HZ - 0.005), (0.014, 0.026, 0.032))
+        c = person_mesh(remeshed(name + '_top', cloth, M[top], body, voxel))
+        fold_displace(c, name + '_cf', fold_scale, 0.05, 0.011, body)
+        # collar: a turned-down band around the neck base, higher at the back
+        col = bmesh.new()
+        tilt = Euler((math.radians(-24), 0, 0)).to_matrix()
+        bm_torus(col, P(0, 0.085, 1.115), 0.072, 0.016, rot=tilt, n1=40, n2=10)
+        bm_torus(col, P(0, 0.083, 1.095), 0.082, 0.012, rot=tilt, n1=40, n2=10)
+        person_mesh(obj_from_bm(name + '_collar', col, M[top + '_c'], body, smooth=True))
+        h = person_mesh(remeshed(name + '_hair', hair, M[extra], body, 0.0055 if near else 0.0075, 3))
+        fold_displace(h, name + '_hs', (0.25, 0.25, 2.2), 0.012, 0.007, body)      # strand clumps
+        person_mesh(remeshed(name + '_skin', skin, M['skin' if sum(map(ord, name)) % 3 else 'skin2'], body,
+                             voxel * 0.75, 6))
         head.free()
     return root, body
 
@@ -1433,7 +1547,6 @@ def build_graph(M):
     mats['core'], core_s = holo_mat('holo_core', HC['gold'], 14.0, 0.7)
     mats['core_glow'], core_g = holo_mat('holo_core_glow', HC['gold'], 2.2, 3.5, 0.45)
     mats['ring'], _ = holo_mat('holo_ring', HC['gold'], 7.0, 1.2)
-    mats['base'], _ = holo_mat('holo_base', HC['cyan'], 0.45, 1.4, 0.6)
     mats['pulse'], _ = holo_mat('holo_pulse', HC['white'], 28.0, 0.8)
     mats['pulse_glow'], _ = holo_mat('holo_pulse_glow', HC['white'], 2.5, 2.6, 0.7)
 
@@ -1453,10 +1566,10 @@ def build_graph(M):
             ra = 0.09 if a == 'core' else R_NODE[kinds[a]]
             rb = 0.09 if b == 'core' else R_NODE[kinds[b]]
             bm_tube(bm, pa + d * ra * 0.9, pb - d * rb * 0.9, r)
-            if kind_e != 'cross':
+            if kind_e == 'main':
                 bm_tube(bmg, pa + d * ra * 1.4, pb - d * rb * 1.4, r * 2.5, 12)
         holo_only(obj_from_bm('edges_' + kind_e, bm, mats[kind_e], spin, smooth=True))
-        if kind_e != 'cross':
+        if kind_e == 'main':
             holo_only(obj_from_bm('edges_glow_' + kind_e, bmg, mats['glow_c'], spin, smooth=True))
         else:
             bmg.free()
@@ -1488,17 +1601,6 @@ def build_graph(M):
     bm_torus(bm, (0, 0, 0), 0.155, 0.0032, n1=64, n2=6)
     bm_torus(bm, (0, 0, -0.014), 0.19, 0.0022, n1=72, n2=6)
     holo_only(obj_from_bm('core_rings', bm, mats['ring'], spin, smooth=True))
-    # projection base: faint concentric rings with tick marks, static (not spinning) for a sense of the turn
-    bm = bmesh.new()
-    zb = -0.40 * G_SCALE
-    for R_ in (0.62, 1.02):
-        bm_torus(bm, (0, 0, zb), R_ * G_SCALE, 0.0022, n1=128, n2=6)
-    for i in range(36):
-        a = 2 * math.pi * i / 36
-        p0 = Vector((1.02 * math.cos(a), 1.02 * math.sin(a), 0)) * G_SCALE + Vector((0, 0, zb))
-        p1 = Vector((1.10 * math.cos(a), 1.10 * math.sin(a), 0)) * G_SCALE + Vector((0, 0, zb))
-        bm_tube(bm, p0, p1, 0.0018, 6)
-    holo_only(obj_from_bm('holo_base', bm, mats['base'], root, smooth=True))
     # ceiling projector that casts it
     zp = CEIL - G_CENTRE.z - 0.06
     cyl('projector', 0.11, 0.07, (0, 0, zp), M['fixture'], root, seg=48, bev=0.004)
@@ -1535,7 +1637,7 @@ def build_graph(M):
             pulses.append((ob, nodes[a] + d * ra, nodes[c] - d * rc, ph))
     # light the room from the hologram (on the axis: invariant under the turn)
     Lc = bpy.data.lights.new('holo_cyan', 'POINT')
-    Lc.energy = 55.0
+    Lc.energy = 75.0
     Lc.color = (0.35, 0.85, 1.0)
     Lc.shadow_soft_size = 0.6
     lc = link_obj(bpy.data.objects.new('holo_cyan', Lc))
@@ -1599,6 +1701,45 @@ def build_lights(M):
         cyl('wash_disc', 0.045, 0.006, (x, YF - 0.55, CEIL - 0.004), M['led'], None, seg=24)
 
 
+def bake_modifiers():
+    """Evaluate remesh/displace/array once and keep the result as plain meshes, so the motion-blur
+    sub-frame evaluations do not re-run them (they are static shapes; all motion is object-level)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    for ob in [o for o in bpy.data.objects if o.type == 'MESH' and len(o.modifiers)]:
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+        ob.modifiers.clear()
+        ob.data = me
+
+
+def link_people_lights():
+    """Trainees are lit only from the front (display glow, hologram, a cool rim): the room downlights and
+    wall washers skip them, so they stay true silhouettes with a rim instead of evenly lit figures."""
+    col = bpy.data.collections.new('people')
+    bpy.context.scene.collection.children.link(col)
+    for ob in PEOPLE:
+        col.objects.link(ob)
+    try:
+        for L in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith(('down', 'wash'))]:
+            L.light_linking.receiver_collection = col
+        for co in col.collection_objects:
+            co.light_linking.link_state = 'EXCLUDE'
+        a = bpy.data.lights.new('rim', 'AREA')
+        a.shape = 'RECTANGLE'
+        a.size, a.size_y = 4.5, 1.2
+        a.energy = 140.0
+        a.color = (0.62, 0.80, 1.0)
+        rim = link_obj(bpy.data.objects.new('rim', a))
+        rim.location = (0.0, YF - 0.4, 2.7)
+        rim.rotation_euler = (math.radians(-70), 0, 0)    # faces back down the room, from the display wall
+        col2 = bpy.data.collections.new('people_rim')
+        bpy.context.scene.collection.children.link(col2)
+        for ob in PEOPLE:
+            col2.objects.link(ob)
+        rim.light_linking.receiver_collection = col2       # INCLUDE: lights the trainees only
+    except Exception as e:
+        print(TAG, 'light linking unavailable:', e)
+
+
 # ----------------------------------------------------------------------------------------------
 # camera & animation
 # ----------------------------------------------------------------------------------------------
@@ -1651,7 +1792,9 @@ def animate(cam, graph, people):
             b.keyframe_insert('rotation_euler', frame=f)
     for ob in bpy.data.objects:
         if ob.type == 'LIGHT':
-            ob.visible_camera = False      # area/point lights must not show as glowing surfaces in shot
+            ob.visible_camera = False
+        elif ob.type == 'MESH':
+            ob.cycles.use_deform_motion = False   # everything moves as whole objects: skip deform blur      # area/point lights must not show as glowing surfaces in shot
     for act in bpy.data.actions:
         for fc in iter_fcurves(act):
             for kp in fc.keyframe_points:
@@ -1666,7 +1809,7 @@ WORLD_STRENGTH = 0.8
 SEATS = [
     (0, -1.22, ('short', 'shirt_navy', 'hair')),
     (0, 1.25, ('hijab', 'knit_sand', 'scarf_navy')),
-    (1, -2.40, ('kandura', None, None)),
+    (1, -2.40, ('short', 'shirt_char', 'hair')),
     (1, -1.22, ('hijab', 'knit_rose', 'scarf_sand')),
     (1, 1.25, ('short', 'shirt_blue', 'hair')),
     (1, 2.45, ('bun', 'shirt_char', 'hair2')),
@@ -1674,10 +1817,10 @@ SEATS = [
     (2, -2.40, ('bun', 'knit_rose', 'hair')),
     (2, -1.22, ('short', 'shirt_taupe', 'hair2')),
     (2, 1.25, ('abaya', 'abaya', 'abaya')),
-    (2, 2.45, ('kandura', None, None)),
+    (2, 2.45, ('short', 'knit_sand', 'hair2')),
     (3, -3.50, ('hijab', 'shirt_char', 'scarf_mauve')),
     (3, -1.22, ('short', 'shirt_blue', 'hair2')),
-    (3, 1.25, ('kandura', None, None)),
+    (3, 1.25, ('short', 'shirt_beige', 'hair')),
     (3, 2.45, ('bun', 'knit_sand', 'hair')),
     (3, 3.55, ('short', 'shirt_navy', 'hair')),
 ]
@@ -1692,9 +1835,9 @@ def build_scene(preview, ui_dir):
     build_world(WORLD_STRENGTH)
 
     imgs = []
-    sky_img = np_to_image('skyline', skyline(), path=os.path.join(ui_dir, '.skyline.png'))
+    sky_img = np_to_image('skyline', soften(skyline(), 2.5), path=os.path.join(ui_dir, '.skyline.png'))
     imgs.append(sky_img)
-    build_room(M, rng, backdrop_mat(sky_img, 1.0))
+    build_room(M, rng, backdrop_mat(sky_img, 0.8))
     lap_imgs = [np_to_image('lap%d' % i, laptop_ui(i), path=os.path.join(ui_dir, '.lap%d.png' % i)) for i in range(5)]
     imgs += lap_imgs
     lap_mats = [no_light(screen_mat('lapscr%d' % i, lap_imgs[i], 3.0)) for i in range(5)]
@@ -1720,9 +1863,10 @@ def build_scene(preview, ui_dir):
         kind, top, extra = style
         if kind == 'kandura':
             style = ('kandura', 'kandura', 'ghutra')
-        voxel = 0.011 if r < 2 else 0.014
+        voxel = (0.010, 0.012, 0.018, 0.022)[r]      # back rows are far and soft: coarser
         jitter = float(rng.uniform(-0.06, 0.06))
-        _, body = build_person(M, 'p%d' % k, (x + jitter, y - 0.62, 0), float(rng.uniform(-7, 7)), style, voxel)
+        _, body = build_person(M, 'p%d' % k, (x + jitter, y - 0.62, 0), float(rng.uniform(-7, 7)), style, voxel,
+                               near=(r == 0))
         people.append(body)
         build_laptop(M, lap_mats[k % 5], (x + jitter * 0.5, y - 0.13, 0.7475), math.radians(float(rng.uniform(-6, 6))),
                      'lap%d' % k, float(rng.uniform(100, 110)), 'alu' if k % 3 else 'spacegrey')
@@ -1744,13 +1888,15 @@ def build_scene(preview, ui_dir):
 
     build_lights(M)
     graph = build_graph(M)
+    link_people_lights()
+    bake_modifiers()
 
     camd = bpy.data.cameras.new('cam')
     camd.lens = 50.0
     camd.sensor_width = 36.0
     camd.dof.use_dof = True
     camd.dof.focus_object = graph[0]
-    camd.dof.aperture_fstop = 1.6
+    camd.dof.aperture_fstop = 1.4
     camd.dof.aperture_blades = 7
     camd.dof.aperture_rotation = math.radians(10)
     camd.clip_start = 0.05
