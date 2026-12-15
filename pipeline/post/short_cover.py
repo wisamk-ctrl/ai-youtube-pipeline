@@ -30,7 +30,7 @@ from pipeline.post.visual_assets import DISPLAY, _fonts
 
 W, H = 1080, 1920
 SAFE_TOP, SAFE_BOTTOM = 420, 1500
-STYLES = ("face", "number", "scene")
+STYLES = ("face", "number", "scene", "footage")
 FACE = Path(__file__).resolve().parents[2] / "assets" / "brand" / "presenter" / "cover_cutout.png"
 
 _OPENING = re.compile(r"\[Visual:\s*([^\]]*)\]")
@@ -175,9 +175,62 @@ def _svg(name: str, size: int) -> str:
             f'{_G}{OBJECTS.get(name, OBJECTS["spark"])}</svg>')
 
 
+def _even_lines(text: str) -> list[str]:
+    """The headline on one line when short, else two lines broken at the most even point."""
+    words = text.split()
+    if len(text) <= 16 or len(words) < 2:
+        return [text]
+    cut = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+    return [" ".join(words[:cut]), " ".join(words[cut:])]
+
+
+def footage_html(title: str, footage: bytes, breaking: bool, rtl: bool) -> str:
+    """Founder 2026-12-15, option A: a frame of the Short's own footage fills the cover; the company (before a colon)
+    sits in gold above a headline of one or two lines, bottom-aligned inside the centre square."""
+    kicker, _, head = title.partition(":") if ":" in title else ("", "", title)
+    kicker, head = kicker.strip(), head.strip()
+    lines = _even_lines(head)
+    font, per = ("Kufi,Naskh,sans-serif", 0.56) if rtl else (f"{DISPLAY}", 0.7)
+    size = round(min(130.0, 940 / (per * max(len(x) for x in lines))), 1)
+    head_top = round(1480 - len(lines) * size * 1.2, 1)
+    side = "right" if rtl else "left"
+    upper = "" if rtl else "text-transform:uppercase;"
+    pill = f'<div class="pill" style="top:440px">{"عاجل" if rtl else "BREAKING"}</div>' if breaking else ""
+    rows = "".join(f'<div class="h{i + 1}">{html.escape(x)}</div>' for i, x in enumerate(lines))
+    body = (f'<div class="bg"></div><div class="shade"></div>'
+            f'<div class="show"><i></i>{html.escape(SHOW_AR if rtl else SHOW_EN)}</div>'
+            + (f'<div class="kicker edge2" style="top:{head_top - 100}px">{html.escape(kicker)}</div>' if kicker else "")
+            + f'<div class="head edge2" style="top:{head_top}px">{rows}</div>'
+            f'<div class="rule" style="top:{head_top + len(lines) * size * 1.2 + 24:.0f}px"></div>{pill}')
+    pic = "data:image/jpeg;base64," + base64.b64encode(footage).decode()
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{_fonts()}
+html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
+body{{position:relative;font-family:{font};font-weight:800;color:#fff;background:#0d0524}}
+.bg{{position:absolute;inset:0;background:url({pic}) center/cover}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,5,36,.75) 0%,rgba(13,5,36,0) 20%,
+rgba(13,5,36,0) 38%,rgba(13,5,36,.82) 58%,rgba(13,5,36,.9) 80%,rgba(13,5,36,.7) 100%)}}
+.show{{position:absolute;{side}:70px;top:90px;font:600 38px/1 {font};color:rgba(255,255,255,.85)}}
+.show i{{display:inline-block;width:14px;height:14px;border-radius:50%;background:{GOLD};margin-inline-end:16px;vertical-align:middle}}
+.edge2{{position:absolute;{side}:70px;text-shadow:0 6px 30px rgba(0,0,0,.6);white-space:nowrap;{upper}}}
+.kicker{{font:700 64px/1 {font};color:{GOLD}}}
+.head{{font-size:{size}px;line-height:1.2;font-weight:800}}
+.h2{{color:{GOLD}}}
+.rule{{position:absolute;{side}:70px;width:180px;height:10px;background:{GOLD}}}
+.pill{{position:absolute;left:60px;font-size:44px;line-height:1;letter-spacing:.04em;color:#fff;background:#e5121f;
+padding:14px 24px;transform:rotate(-3deg);box-shadow:0 8px 0 #000}}
+</style></head><body dir="{"rtl" if rtl else "ltr"}">{body}</body></html>"""
+
+
+GOLD = "#f5c242"
+SHOW_AR, SHOW_EN = "أسبوع الذكاء الاصطناعي", "AI This Week"
+
+
 def cover_html(style: str, title: str, number: tuple[str, str] | None = None, obj: str = "spark",
-               face_png: bytes | None = None, breaking: bool = True, rtl: bool = False) -> str:
+               face_png: bytes | None = None, breaking: bool = True, rtl: bool = False,
+               footage: bytes | None = None) -> str:
     """One cover as an HTML page for the card renderer."""
+    if style == "footage" and footage:
+        return footage_html(title, footage, breaking, rtl)
     a, b = split_title(title)
     upper = "" if rtl else "text-transform:uppercase;"
     # founder 2026-12-15: Arabic covers say «عاجل», English ones BREAKING
@@ -252,6 +305,46 @@ def wanted_styles(out_dir: Path) -> dict[str, str]:
     return found
 
 
+def cover_clip_url(out_dir: Path) -> str | None:
+    """The clip a footage cover is taken from: the Short's own b-roll (reviewed/<week>/visuals.yaml), the one whose
+    key contains shorts.yaml's `cover_shot`, else the first."""
+    import yaml
+    f = REVIEWED / out_dir.name / "visuals.yaml"
+    if not f.exists():
+        return None
+    clips = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    pick = str(_own_yaml(out_dir).get("cover_shot") or "").strip().lower()
+    for k, v in clips.items():
+        urls = [v] if isinstance(v, str) else list(v or [])
+        if urls and (not pick or pick in str(k).lower()):
+            return str(urls[0])
+    return None
+
+
+def cover_footage(out_dir: Path) -> bytes | None:
+    """A 1080x1920 JPEG frame of the cover clip, `cover_at` seconds in (shorts.yaml, default 3). None when there is no
+    clip or it cannot be fetched: the cover then falls back to the drawn style, and a cover never stops a Short."""
+    import logging
+    import subprocess
+    import tempfile
+    from pipeline.post.visual_assets import media_cache, own_clip
+    url = cover_clip_url(out_dir)
+    if not url:
+        return None
+    try:
+        clip = own_clip("cover", {"cover": [url]}, media_cache("own"))
+        at = str(float(_own_yaml(out_dir).get("cover_at") or 3))
+        with tempfile.TemporaryDirectory() as tmp:
+            jpg = Path(tmp) / "frame.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", at, "-i", str(clip), "-frames:v", "1", "-vf",
+                            "scale=-2:1920:flags=lanczos,crop=1080:1920", "-q:v", "3", str(jpg)],
+                           check=True, capture_output=True)
+            return jpg.read_bytes()
+    except Exception as exc:  # noqa: BLE001 - any failure means the drawn cover instead
+        logging.getLogger(__name__).warning("No footage cover for %s: %s", out_dir.name, exc)
+        return None
+
+
 def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path, rtl: bool = False) -> None:
     """A cover beside each Short in `made` (shorts.build's records), which gain `cover` and `cover_style`.
     Only a breaking Short (a `-brk-` folder) carries the red tag: an explainer or an episode's Short is not news.
@@ -259,12 +352,19 @@ def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path
     breaking = "-brk-" in out_dir.name and str(_own_yaml(out_dir).get("tag", "")).strip().lower() != "none"
     wanted = wanted_styles(out_dir)
     face = FACE.read_bytes() if FACE.exists() else None
+    footage: list[bytes | None] = []                 # fetched once, and only when some Short wants it
     for m in made:
         title = str(m.get("title") or "")
         part = _own_part(script, title)
-        style = style_for(part, wanted.get(title.strip().lower(), wanted.get("", "")), have_face=bool(face))
+        want = wanted.get(title.strip().lower(), wanted.get("", ""))
+        # founder 2026-12-15: a breaking Short's cover is its own footage unless the founder chose another style
+        if want == "footage" or ("-brk-" in out_dir.name and not want):
+            if not footage:
+                footage.append(cover_footage(out_dir))
+        frame = footage[0] if footage else None
+        style = "footage" if frame else style_for(part, "" if want == "footage" else want, have_face=bool(face))
         page = cover_html(style, title, opening_number(part), object_for(title, part), face if style == "face" else None,
-                          breaking=breaking, rtl=rtl)
+                          breaking=breaking, rtl=rtl, footage=frame)
         name = Path(str(m["file"])).stem + "_cover.png"
         renderer.still(page, out_dir / "shorts" / name)
         m["cover"], m["cover_style"] = name, style

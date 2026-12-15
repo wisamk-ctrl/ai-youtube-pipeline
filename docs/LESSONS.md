@@ -1865,3 +1865,12 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Fourth draft (same day).** A stock clip the last render "kept" for a search was taken before the library clip
   that the search named by key. That brought the Golden Gate (and falling coins) back. Now a library clip named by key
   always wins over a kept or cached stock pick. Only a pin the founder set by hand beats it (`library_wins`).
+
+## 2026-12-15: Shorts covers become footage covers
+- **The drawn covers said nothing about the story.** A gold star on light rays sat on every breaking Short. The founder
+  picked option A: a frame of the Short's own b-roll fills the cover, the company in gold above a one- or two-line
+  headline, all inside the centre square. It is the default for `-brk-` Shorts. `cover_shot` in shorts.yaml picks the
+  clip (else the first in visuals.yaml) and `cover_at` the second. With no footage the drawn cover returns
+  (`short_cover.cover_footage`, tests in `tests/test_short_cover.py`).
+- **A photo cover's PNG can pass YouTube's 2 MB limit** (Copilot, 2.08 MB). `set_short_cover` now sends the JPEG copy
+  beside it instead (`test_an_oversize_png_cover_is_sent_as_its_jpeg_copy`).

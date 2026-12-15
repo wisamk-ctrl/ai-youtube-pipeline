@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 import re
 
 from pipeline.post import short_cover as sc
@@ -112,6 +114,12 @@ def test_arabic_covers_read_right_to_left():
     assert 'dir="rtl"' in page and "text-transform:uppercase" not in page
 
 
+@pytest.fixture(autouse=True)
+def _no_real_footage(tmp_path, monkeypatch):
+    """No test reads the real reviewed/ folder or downloads a clip."""
+    monkeypatch.setattr(sc, "REVIEWED", tmp_path / "reviewed")
+
+
 class _FakeRenderer:
     def __init__(self):
         self.pages: dict[str, str] = {}
@@ -174,3 +182,61 @@ def test_the_founder_can_drop_the_tag_on_a_story_that_is_no_longer_news(tmp_path
     sc.render(r, [{"title": "ميتا", "file": "short_01.mp4"}], "[Section: ميتا]\n\nسطر.\n", tmp_path / name, rtl=True)
     page = r.pages["short_01_cover.png"]
     assert "عاجل" not in page and 'class="pill"' not in page
+
+
+# founder 2026-12-15 (option A): a breaking Short's cover is a frame of its own footage, headline in the lower third
+JPEG = b"\xff\xd8fake-jpeg"
+
+
+def test_the_footage_cover_shows_the_shot_and_splits_the_company_from_the_headline():
+    page = sc.cover_html("footage", "ميتا: انقطاع واتساب في الإمارات", footage=JPEG, breaking=False, rtl=True)
+    assert "data:image/jpeg;base64," in page and 'class="kicker' in page
+    kicker = re.search(r'class="kicker[^"]*"[^>]*>([^<]*)<', page).group(1)
+    assert kicker == "ميتا" and "انقطاع" in page and "<svg" not in page and 'class="rays"' not in page
+
+
+def test_a_title_without_a_colon_has_no_company_line():
+    page = sc.cover_html("footage", "أنثروبيك تكتشف ثغرات بالتشفير", footage=JPEG, rtl=True)
+    assert 'class="kicker' not in page and "أنثروبيك" in page
+
+
+def test_the_footage_cover_keeps_its_words_inside_the_centre_square():
+    page = sc.cover_html("footage", "ميتا: انقطاع واتساب في الإمارات", footage=JPEG, rtl=True)
+    tops = [float(t) for t in re.findall(r'class="(?:kicker|head|pill)[^"]*" style="top:([\d.]+)px', page)]
+    assert len(tops) == 3 and min(tops) >= 420 and max(tops) <= 1500
+    head = re.search(r'class="head[^"]*" style="top:([\d.]+)px', page)
+    lines = re.findall(r'<div class="h\d">', page)
+    assert float(head.group(1)) + 2 * _px(page, "head") * 1.2 <= 1500 and len(lines) <= 2
+
+
+def test_the_cover_shot_is_the_founders_pick_else_the_first_clip(tmp_path, monkeypatch):
+    name = "2026-12-14-brk-meta-whatsapp-instagram-outage-ar"
+    d = tmp_path / "reviewed" / name
+    d.mkdir(parents=True)
+    (d / "visuals.yaml").write_text("network ring:\n- https://x/ring.mp4\nserver hall with one dark row:\n- https://x/hall.mp4\n",
+                                   encoding="utf-8")
+    monkeypatch.setattr(sc, "REVIEWED", tmp_path / "reviewed")
+    assert sc.cover_clip_url(tmp_path / name) == "https://x/ring.mp4"
+    (d / "shorts.yaml").write_text("cover_shot: Server Hall\n", encoding="utf-8")
+    assert sc.cover_clip_url(tmp_path / name) == "https://x/hall.mp4"
+    assert sc.cover_clip_url(tmp_path / "2026-12-01-brk-nothing-en") is None
+
+
+def test_breaking_shorts_get_the_footage_cover_and_fall_back_without_footage(tmp_path, monkeypatch):
+    out = tmp_path / "2026-12-14-brk-meta-whatsapp-instagram-outage-ar"
+    monkeypatch.setattr(sc, "cover_footage", lambda out_dir: JPEG)
+    r, made = _FakeRenderer(), [{"title": "ميتا: انقطاع", "file": "short_01.mp4"}]
+    sc.render(r, made, "[Section: ميتا: انقطاع]\n\nسطر.\n", out, rtl=True)
+    assert made[0]["cover_style"] == "footage" and "data:image/jpeg;base64," in r.pages["short_01_cover.png"]
+    monkeypatch.setattr(sc, "cover_footage", lambda out_dir: None)
+    sc.render(r, made, "[Section: ميتا: انقطاع]\n\nسطر.\n", out, rtl=True)
+    assert made[0]["cover_style"] == "scene"
+
+
+def test_explainer_shorts_keep_their_cover_and_never_fetch_footage(tmp_path, monkeypatch):
+    def boom(out_dir):
+        raise AssertionError("fetched")
+    monkeypatch.setattr(sc, "cover_footage", boom)
+    made = [{"title": "What Is Sovereign AI", "file": "short_01.mp4"}]
+    sc.render(_FakeRenderer(), made, "[Section: What Is Sovereign AI]\n\nLine.\n", tmp_path / "2026-12-01-exp-sovereign-ai-en")
+    assert made[0]["cover_style"] == "scene"

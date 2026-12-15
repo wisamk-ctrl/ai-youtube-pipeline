@@ -104,3 +104,13 @@ def test_a_cover_named_but_missing_is_not_queued(tmp_path):
     (out / "shorts" / "short_01_cover.png").unlink()
     new = social.plan_week(out, CFG, [], lambda f: f, datetime(2026, 11, 15, 10, tzinfo=timezone.utc))
     assert "cover" not in new[0]
+
+
+def test_an_oversize_png_cover_is_sent_as_its_jpeg_copy(tmp_path, monkeypatch):
+    """Footage covers are photos: the PNG can pass 2 MB (2026-12-15, Copilot 2.08 MB). The JPEG beside it goes instead."""
+    monkeypatch.setattr(yu, "_media", lambda path, *a, **k: str(path))
+    yt = FakeYT()
+    png = _cover(tmp_path, size=yu.THUMB_MAX + 1)
+    jpg = _cover(tmp_path, name="short_01_cover.jpg", size=500_000)
+    assert yu.set_short_cover(yt, "VID", png) == "set"
+    assert yt.set == [{"videoId": "VID", "media_body": str(jpg)}]

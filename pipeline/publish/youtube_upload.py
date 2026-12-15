@@ -173,6 +173,9 @@ def set_short_cover(yt, video_id: str, cover: Path | None) -> str:
     "refused: <why>". Never raises: the Short is already up, and a cover must not cost us the Short."""
     if not cover or not cover.exists():
         return "no cover"
+    jpg = cover.with_suffix(".jpg")      # a footage cover is a photo: its PNG can pass 2 MB, its JPEG copy does not
+    if cover.stat().st_size > THUMB_MAX and jpg.is_file() and jpg.stat().st_size <= THUMB_MAX:
+        cover = jpg
     if cover.stat().st_size > THUMB_MAX:
         log.warning("Short cover %s is over 2 MB, not sent", cover.name)
         return "over 2 MB"
