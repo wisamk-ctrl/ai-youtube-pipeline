@@ -16,7 +16,7 @@
   {
     "kind": "onscreen",
     "text": "Recorded 15 December 2026",
-    "at": 17.12,
+    "at": 17.1,
     "seconds": 6.0,
     "png": "card_02_onscreen.png"
   },
@@ -38,21 +38,21 @@
     "kind": "topic",
     "text": "Three Gulf playbooks",
     "at": 350.2,
-    "seconds": 304.51714285714274,
+    "seconds": 304.5342857142857,
     "png": "topic_02.png"
   },
   {
     "kind": "topic",
     "text": "How US export rules work",
-    "at": 655.52,
-    "seconds": 311.00952380952384,
+    "at": 655.53,
+    "seconds": 311.0723809523809,
     "png": "topic_03.png"
   },
   {
     "kind": "topic",
     "text": "Owned and rented layers",
-    "at": 967.33,
-    "seconds": 256.13333333333327,
+    "at": 967.41,
+    "seconds": 256.5833333333334,
     "png": "topic_04.png"
   },
   {
@@ -63,17 +63,24 @@
     "png": "card_15_onscreen.png"
   },
   {
+    "kind": "onscreen",
+    "text": "Wissam's view",
+    "at": 1171.73,
+    "seconds": 6.0,
+    "png": "card_18_onscreen.png"
+  },
+  {
     "kind": "question",
     "text": "But every good CIO asks a vendor one question: what happens if this relationship changes?",
-    "at": 1189.82,
+    "at": 1190.23,
     "seconds": 7.0,
     "png": "question_01.png"
   },
   {
     "kind": "topic",
     "text": "The bottom line",
-    "at": 1224.26,
-    "seconds": 66.53933300000013,
+    "at": 1224.79,
+    "seconds": 66.56399999999981,
     "png": "topic_05.png"
   }
 ]
