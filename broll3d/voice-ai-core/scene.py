@@ -182,12 +182,12 @@ def lathe_plate(name, col):
     b.inputs["Anisotropic"].default_value = 0.7
     tg = nb.N.new("ShaderNodeTangent"); tg.direction_type = 'RADIAL'; tg.axis = 'Z'; nb.L.new(tg.outputs[0], b.inputs["Tangent"])
     sm = nb.noise(oc, 30.0, 3.0, 0.6)
-    nb.L.new(nb.rng(sm, 0.35, 0.75, 0.18, 0.34), b.inputs["Roughness"])
+    nb.L.new(nb.rng(sm, 0.35, 0.75, 0.28, 0.44), b.inputs["Roughness"])
     return m
 
 M_COLUMN = anodised("column", "#2b2d33", (0.32, 0.46), 0.75)
 M_BRIGHT = anodised("bright", "#b9bcc2", (0.18, 0.3), 1.0)
-M_PLATE = lathe_plate("plate", "#a7aab0")
+M_PLATE = lathe_plate("plate", "#8a8d93")
 M_BASE = worn(mat("baseplate", "#1d1e22", 0.4, 0.6), 40.0, 0.32, 0.55, smudge=0.5)
 M_DARK = mat("recess", "#050506", 0.6)
 M_LEDA = mat("ledring", "#000000", 0.4, 0, "#3B82F6", 14.0)
@@ -282,16 +282,16 @@ core.modifiers.new("bv", 'BEVEL').width = 0.0012
 core.modifiers["bv"].segments = 2; core.modifiers["bv"].limit_method = 'ANGLE'
 core.location = (0, 0, CZ); core.visible_shadow = False
 hv, hf = icosphere(3); hm = MB()
-for f in hf: hm.poly([hv[i] * 0.026 for i in f], 0)
+for f in hf: hm.poly([hv[i] * 0.021 for i in f], 0)
 heart = hm.obj("heart", [M_HEART], smooth_=True); heart.location = (0, 0, CZ); heart.visible_shadow = False
 hl = bpy.data.lights.new("heartl", 'POINT'); hl.color = lin("#E8BE52")[:3]; hl.shadow_soft_size = 0.03; hl.energy = 4.0
 hlo = bpy.data.objects.new("heartl", hl); sc.collection.objects.link(hlo); hlo.location = (0, 0, CZ)
 
 # ------------------------------------------------------------------ voice rings
-K, C = 6, 2                       # 6 rings alive at once, each one travels in twice per loop (5 s life)
+K, C = 5, 2                       # 5 rings alive at once, each one travels in twice per loop (5 s life)
 RMAX, RMIN = 0.50, 0.112
-A0 = 0.030                        # waveform half-height at the outer radius
-TUBE = 0.0016
+A0 = 0.019                        # waveform half-height at the outer radius
+TUBE = 0.0013
 NSEG, NTUBE = 900, 6
 
 def wave(th):
@@ -335,7 +335,7 @@ def ring_material(name):
     tr = nt.nodes.new("ShaderNodeBsdfTransparent"); ad = nt.nodes.new("ShaderNodeAddShader")
     nt.links.new(tr.outputs[0], ad.inputs[0]); nt.links.new(em.outputs[0], ad.inputs[1])
     nt.links.new(ad.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-    m.cycles.emission_sampling = 'FRONT_BACK'
+    m.cycles.emission_sampling = 'NONE'     # rings are not sampled as lights (speed); 'azfill' stands in
     return m
 
 def ring_state(p):
@@ -412,7 +412,7 @@ def gobo(cx, cy, yaw, w=1.0, h=1.75, z0=0.12):
                 fm_.poly([P[0], P[1], P[2]]); fm_.poly([P[5], P[4], P[3]])
     return g, fm_
 
-GOBOS = [(-0.95, 1.35, math.radians(32)), (1.05, 1.55, math.radians(-28)), (-2.2, 2.1, math.radians(12))]
+GOBOS = [(-1.45, 1.95, math.radians(30)), (1.55, 2.05, math.radians(-26))]
 for gi, (gx, gy, gyaw) in enumerate(GOBOS):
     g, f_ = gobo(gx, gy, gyaw)
     g.obj("gobo%d" % gi, [M_FRAME], bevel=0.002); f_.obj("foam%d" % gi, [M_FOAM])
@@ -430,17 +430,17 @@ def add_light(name, kind, loc, energy, col, size=0.01, aim=None, spot=None):
 warm = (1.0, 0.82, 0.62)
 add_light("key", 'AREA', (-0.9, -0.7, 2.0), 90.0, warm, (0.7, 0.5), aim=(0, 0, CZ))                 # softbox, upper left
 add_light("rim", 'AREA', (0.9, 1.0, 1.6), 45.0, [0.78, 0.88, 1.0], (0.12, 1.0), aim=(0, 0, CZ))       # cool strip, behind right
-add_light("wash", 'AREA', (0.0, WALL_Y - 0.45, 3.1), 320.0, (1.0, 0.72, 0.48), (5.0, 0.12), aim=(0.0, WALL_Y, 1.2))  # grazing wall wash
-add_light("violet", 'AREA', (-2.0, 0.6, 1.8), 140.0, lin("#6A4BDC"), (1.5, 1.5), aim=(0.0, 1.5, 0.8))
-add_light("violet2", 'AREA', (2.2, 0.2, 1.2), 60.0, lin("#5a48c0"), (1.2, 1.2), aim=(0.0, 0.5, 0.9))
+add_light("wash", 'AREA', (0.0, WALL_Y - 0.45, 3.1), 150.0, (1.0, 0.72, 0.48), (5.0, 0.12), aim=(0.0, WALL_Y, 1.2))  # grazing wall wash
+add_light("violet", 'AREA', (-2.0, 0.6, 1.8), 60.0, lin("#6A4BDC"), (1.5, 1.5), aim=(0.0, 1.5, 0.8))
+add_light("violet2", 'AREA', (2.2, 0.2, 1.2), 30.0, lin("#5a48c0"), (1.2, 1.2), aim=(0.0, 0.5, 0.9))
 add_light("azfill", 'AREA', (0.0, -0.3, 0.35), 6.0, lin("#3B82F6"), (0.8, 0.4), aim=(0, 0, 0.7))       # ring spill on the column
 
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True
-bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0B0A2A"); bg.inputs[1].default_value = 0.35
+bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#0B0A2A"); bg.inputs[1].default_value = 0.2
 
 # ------------------------------------------------------------------ camera: 50 mm, f/3.5, slow periodic orbit + breathe
 cam = bpy.data.cameras.new("cam"); cam.lens = 50; cam.sensor_width = 36; cam.clip_start = 0.05; cam.clip_end = 50
-cam.dof.use_dof = True; cam.dof.aperture_fstop = 3.5; cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = math.radians(10)
+cam.dof.use_dof = True; cam.dof.aperture_fstop = 2.4; cam.dof.aperture_blades = 7; cam.dof.aperture_rotation = math.radians(10)
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 TGT = Vector((0.0, 0.0, CZ + 0.035))
 
@@ -462,8 +462,8 @@ for f in range(-2, NF + 4):
     co.keyframe_insert("location", frame=f); co.keyframe_insert("rotation_euler", frame=f); cam.keyframe_insert("dof.focus_distance", frame=f)
     core.rotation_euler = (0.0, 0.0, math.radians(14.0) * math.sin(TAU * t)); core.keyframe_insert("rotation_euler", frame=f)
     pu = pulse(t)
-    hs.default_value = 9.0 * (0.8 + 0.45 * pu); hs.keyframe_insert("default_value", frame=f)
-    hl.energy = 3.0 * (0.8 + 0.45 * pu); hl.keyframe_insert("energy", frame=f)
+    hs.default_value = 3.0 * (0.55 + 0.6 * pu); hs.keyframe_insert("default_value", frame=f)
+    hl.energy = 2.5 * (0.55 + 0.6 * pu); hl.keyframe_insert("energy", frame=f)
     for k, (o, m) in enumerate(RINGS):
         p = (C * t + k / K) % 1.0
         shrink, flat, a, rot_, col = ring_state(p)
@@ -472,7 +472,7 @@ for f in range(-2, NF + 4):
         kbs["shrink"].keyframe_insert("value", frame=f); kbs["flat"].keyframe_insert("value", frame=f)
         o.rotation_euler = (0, 0, rot_); o.keyframe_insert("rotation_euler", frame=f)
         em = m.node_tree.nodes["em"]
-        em.inputs["Strength"].default_value = 9.0 * a; em.inputs["Strength"].keyframe_insert("default_value", frame=f)
+        em.inputs["Strength"].default_value = 3.2 * a; em.inputs["Strength"].keyframe_insert("default_value", frame=f)
         em.inputs["Color"].default_value = col; em.inputs["Color"].keyframe_insert("default_value", frame=f)
 for owner in [co, cam, core, M_HEART.node_tree, hl] + [o.data.shape_keys for o, _ in RINGS] + [o for o, _ in RINGS] + [m.node_tree for _, m in RINGS]:
     linearise(owner)
@@ -482,12 +482,14 @@ for owner in [co, cam, core, M_HEART.node_tree, hl] + [o.data.shape_keys for o, 
 # ------------------------------------------------------------------ render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 0
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08; cy.adaptive_min_samples = 0
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 cy.denoising_prefilter = 'ACCURATE'
-cy.max_bounces = 6; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transmission_bounces = 5; cy.volume_bounces = 0
+cy.max_bounces = 5; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 4; cy.volume_bounces = 0
 cy.transparent_max_bounces = 8; cy.caustics_reflective = cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0; cy.use_auto_tile = False; cy.seed = A.seed
+try: cy.use_light_tree = False
+except Exception: pass
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
