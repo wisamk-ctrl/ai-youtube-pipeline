@@ -16,6 +16,6 @@ Face on screen **0%** · 8 shots · 0 source · 0 number · 1 title · 6 stock �
 | 0:20–0:24 | stock | blue-hour Gulf office, blue task tiles leave screen, gold arrives |
 | 0:24–0:29 | title | ميتا: الخدمات عادت |
 | 0:29–0:35 | stock | network traffic jamming at a gateway ring |
-| 0:35–0:41 | stock | mobile network towers over a city at night, gold signal waves |
+| 0:35–0:40 | stock | mobile network towers over a city at night, gold signal waves |
 
 </details>
