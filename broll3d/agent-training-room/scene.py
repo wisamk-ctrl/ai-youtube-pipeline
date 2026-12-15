@@ -1432,13 +1432,13 @@ def build_person(M, name, loc, rot_deg, style, voxel, near=False):
         bm_ellip(head, P(0, 0.07, 1.13), (0.17, 0.115, 0.12))
         bm_ellip(head, P(0, 0.035, 1.06), (0.21, 0.095, 0.15))
         c = person_mesh(remeshed(name + '_cloth', cloth, M[top], body, voxel))
-        fold_displace(c, name + '_cf', fold_scale, 0.05, 0.011, body)
+        fold_displace(c, name + '_cf', fold_scale, 0.045, 0.016, body)
         sc = person_mesh(remeshed(name + '_scarf', head, M[extra], body, voxel * 0.7, 4))
         fold_displace(sc, name + '_sf', (0.6, 0.6, 2.0), 0.04, 0.008, body)
     else:   # 'short' hair or 'bun', shirt or jacket with a collar
         hair = bmesh.new()
         skin = bmesh.new()
-        bm_ellip(hair, P(0, HY + 0.002, HZ + 0.025), (0.091, 0.105, 0.11))
+        bm_ellip(hair, P(0, HY + 0.002, HZ + 0.032), (0.095, 0.108, 0.114))
         bm_ellip(hair, P(0, HY - 0.04, HZ - 0.035), (0.08, 0.065, 0.07))      # back of the head to the nape
         if kind == 'bun':
             bm_ellip(hair, P(0, HY - 0.10, HZ + 0.06), (0.05, 0.045, 0.046))
@@ -1448,7 +1448,7 @@ def build_person(M, name, loc, rot_deg, style, voxel, near=False):
         for sx in (-1, 1):
             bm_ellip(skin, P(0.081 * sx, HY + 0.012, HZ - 0.005), (0.014, 0.026, 0.032))
         c = person_mesh(remeshed(name + '_top', cloth, M[top], body, voxel))
-        fold_displace(c, name + '_cf', fold_scale, 0.05, 0.011, body)
+        fold_displace(c, name + '_cf', fold_scale, 0.045, 0.016, body)
         # collar: a turned-down band around the neck base, higher at the back
         col = bmesh.new()
         tilt = Euler((math.radians(-24), 0, 0)).to_matrix()
@@ -1456,7 +1456,7 @@ def build_person(M, name, loc, rot_deg, style, voxel, near=False):
         bm_torus(col, P(0, 0.083, 1.095), 0.082, 0.012, rot=tilt, n1=40, n2=10)
         person_mesh(obj_from_bm(name + '_collar', col, M[top + '_c'], body, smooth=True))
         h = person_mesh(remeshed(name + '_hair', hair, M[extra], body, 0.0055 if near else 0.0075, 3))
-        fold_displace(h, name + '_hs', (0.25, 0.25, 2.2), 0.012, 0.007, body)      # strand clumps
+        fold_displace(h, name + '_hs', (0.22, 0.22, 2.4), 0.008, 0.013, body)      # strand clumps
         person_mesh(remeshed(name + '_skin', skin, M['skin' if sum(map(ord, name)) % 3 else 'skin2'], body,
                              voxel * 0.75, 6))
         head.free()
