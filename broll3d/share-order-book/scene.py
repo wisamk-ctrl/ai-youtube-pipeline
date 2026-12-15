@@ -176,10 +176,10 @@ def granite_floor():
     fx = mth(N, L, 'FLOOR', mth(N, L, 'DIVIDE', x, t)); fy = mth(N, L, 'FLOOR', mth(N, L, 'DIVIDE', y, t))
     cid = N.new("ShaderNodeCombineXYZ"); L.new(fx, cid.inputs[0]); L.new(fy, cid.inputs[1])
     wn = N.new("ShaderNodeTexWhiteNoise"); wn.noise_dimensions = '3D'; L.new(cid.outputs[0], wn.inputs["Vector"])
-    fl = node(N, "ShaderNodeTexVoronoi", Scale=140.0); L.new(vec, fl.inputs["Vector"])
+    fl = node(N, "ShaderNodeTexVoronoi", Scale=140.0); fl.voronoi_dimensions = '2D'; L.new(vec, fl.inputs["Vector"])
     fleck = mth(N, L, 'MULTIPLY', maprange(N, L, fl.outputs["Distance"], 0.12, 0.0), mth(N, L, 'GREATER_THAN', fl.outputs["Color"], 0.72))
-    fl2 = node(N, "ShaderNodeTexNoise", Scale=60.0, Detail=2.0); L.new(vec, fl2.inputs[0])
-    cloud = node(N, "ShaderNodeTexNoise", Scale=0.9, Detail=4.0, Roughness=0.6); L.new(vec, cloud.inputs[0])
+    fl2 = node(N, "ShaderNodeTexNoise", Scale=60.0, Detail=0.0); L.new(vec, fl2.inputs[0])
+    cloud = node(N, "ShaderNodeTexNoise", Scale=0.9, Detail=2.0, Roughness=0.6); L.new(vec, cloud.inputs[0])
     base = mixc(N, L, maprange(N, L, cloud.outputs[0], 0.3, 0.7), lin("#0c0c0e"), lin("#1b1a1d"))
     base = mixc(N, L, mth(N, L, 'MULTIPLY', wn.outputs["Value"], 0.5), base, lin("#17161a"))
     base = mixc(N, L, maprange(N, L, fl2.outputs[0], 0.55, 0.7, 0.0, 0.35), base, lin("#2c2a2e"))
@@ -189,13 +189,13 @@ def granite_floor():
     col = mixc(N, L, joint, col, lin("#050505"))
     L.new(col, b.inputs["Base Color"])
     # roughness: mostly mirror polish, broad soft dull patches, the aisle and the desk lanes a little more worn
-    rn = node(N, "ShaderNodeTexNoise", Scale=0.6, Detail=3.0, Roughness=0.65); L.new(vec, rn.inputs[0])
+    rn = node(N, "ShaderNodeTexNoise", Scale=0.6, Detail=1.0, Roughness=0.65); L.new(vec, rn.inputs[0])
     r = maprange(N, L, rn.outputs[0], 0.35, 0.75, 0.03, 0.12)
     aisle = maprange(N, L, mth(N, L, 'ABSOLUTE', x), 0.3, 1.0, 0.015, 0.0)
     r = mth(N, L, 'ADD', r, aisle)
     wm = N.new("ShaderNodeMapping"); wm.inputs["Scale"].default_value = (2.0, 9.0, 2.0)
     wm.inputs["Rotation"].default_value = (0, 0, 0.25); L.new(vec, wm.inputs[0])
-    wipe = node(N, "ShaderNodeTexNoise", Scale=1.3, Detail=2.0); L.new(wm.outputs[0], wipe.inputs[0])
+    wipe = node(N, "ShaderNodeTexNoise", Scale=1.3, Detail=0.0); L.new(wm.outputs[0], wipe.inputs[0])
     r = mth(N, L, 'ADD', r, maprange(N, L, wipe.outputs[0], 0.58, 0.72, 0.0, 0.05))
     r = mth(N, L, 'ADD', r, mth(N, L, 'MULTIPLY', wn.outputs["Value"], 0.03))
     L.new(mth(N, L, 'MAXIMUM', r, mth(N, L, 'MULTIPLY', joint, 0.5)), b.inputs["Roughness"])
@@ -209,15 +209,16 @@ def wood_mat(name, dark="#3a2417", light="#6b4529", rough=0.32, coat=0.0, along=
     mp = node(N, "ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (1.2, 26.0, 26.0) if along == 'X' else (26.0, 1.2, 26.0) if along == 'Y' else (26.0, 26.0, 1.2)
     L.new(vec, mp.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=3.0, Roughness=0.55, Distortion=0.6); L.new(mp.outputs[0], n1.inputs[0])
-    wv = node(N, "ShaderNodeTexWave", Scale=0.9, Distortion=7.0, Detail=2.0); wv.wave_type = 'BANDS'
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.0, Detail=1.0, Roughness=0.55, Distortion=0.6); L.new(mp.outputs[0], n1.inputs[0])
+    wv = node(N, "ShaderNodeTexWave", Scale=0.9, Distortion=7.0, Detail=0.0); wv.wave_type = 'BANDS'
     wv.bands_direction = 'Y' if along == 'X' else 'X'
     L.new(mp.outputs[0], wv.inputs[0])
-    g = maprange(N, L, mth(N, L, 'MULTIPLY', n1.outputs[0], wv.outputs[1]), 0.05, 0.55)
+    if name == 'desk_oak': g = maprange(N, L, mth(N, L, 'MULTIPLY', n1.outputs[0], wv.outputs[1]), 0.05, 0.55)
+    else: g = maprange(N, L, n1.outputs[0], 0.35, 0.65)      # architectural walnut far away: stretched noise is enough
     L.new(mixc(N, L, g, lin(dark), lin(light)), b.inputs["Base Color"])
     sm = node(N, "ShaderNodeTexNoise", Scale=2.5, Detail=1.0); L.new(vec, sm.inputs[0])
     L.new(maprange(N, L, sm.outputs[0], 0.35, 0.7, rough - 0.08, rough + 0.14), b.inputs["Roughness"])
-    bump(N, L, b, g, 0.06, 0.001)
+    if name == 'desk_oak': bump(N, L, b, g, 0.06, 0.001)
     return m
 
 def stone_mat(name, col, tile=(1.6, 0.8), rough=0.55):
@@ -227,16 +228,16 @@ def stone_mat(name, col, tile=(1.6, 0.8), rough=0.55):
     jx = mth(N, L, 'PINGPONG', hcoord, tile[0] / 2); jz = mth(N, L, 'PINGPONG', z, tile[1] / 2)
     joint = maprange(N, L, mth(N, L, 'MINIMUM', jx, jz), 0.002, 0.004, 1.0, 0.0)
     st = N.new("ShaderNodeMapping"); st.inputs["Scale"].default_value = (3.0, 3.0, 14.0); L.new(vec, st.inputs[0])
-    n1 = node(N, "ShaderNodeTexNoise", Scale=1.5, Detail=4.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
-    pores = node(N, "ShaderNodeTexVoronoi", Scale=80.0); L.new(vec, pores.inputs["Vector"])
-    pore = maprange(N, L, pores.outputs["Distance"], 0.02, 0.08, 1.0, 0.0)
+    n1 = node(N, "ShaderNodeTexNoise", Scale=1.5, Detail=2.0, Roughness=0.6, Distortion=0.4); L.new(st.outputs[0], n1.inputs[0])
+    pores = node(N, "ShaderNodeTexNoise", Scale=70.0, Detail=0.0); L.new(vec, pores.inputs[0])     # cheap pores
+    pore = maprange(N, L, pores.outputs[0], 0.62, 0.72, 0.0, 1.0)
     c = mixc(N, L, maprange(N, L, n1.outputs[0], 0.35, 0.7), lin(col), [x_ * 0.8 for x_ in lin(col)[:3]] + [1])
     c = mixc(N, L, mth(N, L, 'MULTIPLY', pore, 0.4), c, [x_ * 0.6 for x_ in lin(col)[:3]] + [1])
     c = mixc(N, L, joint, c, lin("#060606"))
     L.new(c, b.inputs["Base Color"])
     rr = node(N, "ShaderNodeTexNoise", Scale=2.0, Detail=2.0); L.new(vec, rr.inputs[0])
     L.new(maprange(N, L, rr.outputs[0], 0.3, 0.7, rough - 0.08, rough + 0.1), b.inputs["Roughness"])
-    bump(N, L, b, mth(N, L, 'SUBTRACT', mth(N, L, 'SUBTRACT', 1.0, joint), mth(N, L, 'MULTIPLY', pore, 0.3)), 0.35, 0.003)
+    bump(N, L, b, mth(N, L, 'SUBTRACT', 1.0, joint), 0.35, 0.003)
     return m
 
 def simple(name, col, rough=0.5, metal=0.0, coat=0.0, noise_rough=0.0, aniso=0.0, smudge=0.0):
@@ -244,7 +245,7 @@ def simple(name, col, rough=0.5, metal=0.0, coat=0.0, noise_rough=0.0, aniso=0.0
     if aniso: b.inputs["Anisotropic"].default_value = aniso
     if noise_rough or smudge:
         vec = obj_co(N)
-        nz = node(N, "ShaderNodeTexNoise", Scale=18.0, Detail=2.0); L.new(vec, nz.inputs[0])
+        nz = node(N, "ShaderNodeTexNoise", Scale=18.0, Detail=1.0); L.new(vec, nz.inputs[0])
         r = maprange(N, L, nz.outputs[0], 0.3, 0.7, rough - noise_rough, rough + noise_rough)
         if smudge:
             sv = node(N, "ShaderNodeTexVoronoi", Scale=34.0); L.new(vec, sv.inputs["Vector"])
