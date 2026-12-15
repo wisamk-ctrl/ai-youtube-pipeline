@@ -26,6 +26,8 @@ According to the International Energy Agency, the IEA, a traditional one uses be
 A hyperscale AI centre, meaning a giant site built for AI, can exceed 100 megawatts. [Pause]
 [Visual: number 2 million homes | Power of the largest data centre being built, per the IEA]
 The agency says the largest data centre now being built could use as much electricity as 2 million homes.
+[Visual: list Two scales (IEA) | One hyperscale AI site: 100,000 homes | Largest being built: 2 million homes]
+So 100,000 homes is one hyperscale AI site. 2 million is the very largest now being built.
 
 [Visual: title What is a megawatt?]
 So what is a megawatt here?
@@ -70,7 +72,7 @@ Training sites of 100 megawatts and above follow available power.
 [Visual: stock busy city center traffic at night]
 Work that needs fast answers stays near major cities. [Pause]
 
-[Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
+[Visual: stock row of glyph tiles extended by gold-picked candidate tile]
 That second kind of work has a name: inference. It means using a trained model to answer.
 Every time someone asks a chatbot a question, that is inference.
 [Visual: list Two kinds of AI site | Training follows power | Inference follows people]
@@ -94,7 +96,7 @@ Now to the biggest single plan in the region, in Abu Dhabi.
 Stargate UAE was announced on 22 May 2025.
 [Visual: title Stargate's first deployment outside the US]
 OpenAI called it the first international deployment of Stargate, its programme of very large AI data centres. [Pause]
-[Visual: number 1 gigawatt | Stargate UAE cluster, per OpenAI]
+[Visual: stock chips linked by beams of gold light]
 The company describes the project as a 1-gigawatt cluster, a group of AI computing buildings working together. [Pause]
 
 [On-Screen Text: 200 MW inside 1 GW Stargate UAE inside 5 GW UAE-US AI Campus]
@@ -103,12 +105,11 @@ The company describes the project as a 1-gigawatt cluster, a group of AI computi
 That cluster sits inside a much bigger plan, the 5-gigawatt UAE-US AI Campus.
 [Visual: number about 10 square miles | Campus area, per G42]
 G42, the Abu Dhabi technology group, said in 2025 that the campus covers about 10 square miles.
-[Visual: stock solar panel farm in the desert]
+[Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
 It says the campus will be powered by nuclear, solar and natural gas. [Pause]
 
-[Visual: stock construction workers building a large data center]
+[Visual: list Who does what | Builds: G42, through Khazna | Operates: OpenAI and Oracle]
 Who does what? According to the same group, it builds the cluster through its company Khazna Data Centers.
-[Visual: title Operators: OpenAI and Oracle]
 OpenAI and Oracle operate it.
 [Visual: stock low glide over chip surface, gold cores lighting]
 NVIDIA, the chipmaker, supplies AI computing systems called Grace Blackwell GB300.
@@ -121,7 +122,7 @@ Cisco provides security and networking, and SoftBank is a partner.
 The split between building and operating is worth a moment.
 [Visual: stock engineers commissioning electrical equipment in a new data hall]
 The builder delivers the shell: the land, the power connection, the cooling and the halls.
-[Visual: stock cloud operations team monitoring dashboards]
+[Visual: stock GPU server racks close-up, violet and gold]
 The operator runs the computers inside and sells the computing to customers. [Pause]
 
 [Visual: number 200 megawatts | First stage of Stargate UAE]
@@ -131,13 +132,13 @@ When it was announced, that stage was expected to go live in 2026.
 
 [Visual: title G42 update, October 2025: construction "well underway"]
 In October 2025, the group said construction was "well underway," and that all long-lead equipment had been bought.
-[Visual: stock large electrical transformer delivered on a heavy truck]
+[Visual: stock automated container port at dusk, cranes and driverless carriers]
 Long-lead equipment means items that take many months to make and deliver, so they are ordered first.
 
-[Visual: stock engineers in hard hats inspecting a building site]
+[Visual: number third quarter of 2026 | First-phase finish expected, per Mubadala]
 Mubadala, the Abu Dhabi investor, said first-phase construction was expected to finish in the third quarter of 2026.
 [Visual: title Not yet confirmed as operating]
-When this episode was researched, no source we checked confirmed it was operating. [Pause]
+As of mid-December, no source we checked confirmed it was operating. [Pause]
 
 [Visual: source 8d59c6217c]
 The price has grown.
@@ -165,7 +166,7 @@ The goal is the full 5 gigawatts.
 
 [Visual: number more than 1 gigawatt | New Khazna capacity planned over five years]
 Beyond Stargate, Khazna plans more than 1 gigawatt of new capacity over five years.
-[Visual: stock workers installing server racks in a new data hall]
+[Visual: stock data center construction blueprint, digital animation]
 It announced that plan in October 2025.
 [Visual: number more than 400 megawatts | Khazna capacity planned abroad]
 More than 400 megawatts of it is abroad, in markets such as Saudi Arabia and Italy. [Pause]
@@ -189,7 +190,7 @@ Buildings also need people. Microsoft says it has committed to skill one million
 [Visual: number 544 million dollars | Microsoft and du hyperscale facility, Dubai (Knight Frank)]
 In Dubai, Knight Frank notes a hyperscale facility worth 544 million dollars, announced by Microsoft and du, the telecoms operator.
 
-[Visual: stock technician walking past full server racks]
+[Visual: stock data center server racks, blue light, animation]
 How tight is the market?
 [Visual: number 376 megawatts | UAE live capacity, October 2025 (Knight Frank)]
 In October 2025, UAE live capacity had passed 376 megawatts. [Pause]
@@ -216,8 +217,8 @@ In May 2025, it targeted 1.9 gigawatts by 2030. [Pause]
 For 2034, the target was 6.6 gigawatts.
 [Visual: number 77 billion dollars | Cost of the 2034 target, per HUMAIN's chief executive]
 Its chief executive said that would cost 77 billion dollars at market rates at the time.
-[Visual: title Targets have moved]
-Those targets have moved since.
+[Visual: title HUMAIN's plan, March 2026: about 6 gigawatts over a decade]
+Those targets have moved since. By March 2026, the plan was reported as about 6 gigawatts over the next decade.
 
 [On-Screen Text: HUMAIN target: 1.9 GW by 2030, 6.6 GW by 2034 (company, May 2025)]
 
@@ -263,7 +264,7 @@ In August 2026, AWS said its first Saudi region was on track for December 2026.
 The company puts its planned investment in that region at more than 5.3 billion dollars.
 
 [Visual: source 2e3409a71d]
-Microsoft said in August 2026 that its Saudi Arabia East region would open in November. As of early December, we found no official confirmation that either region has opened. [Pause]
+Microsoft said in August 2026 that its Saudi Arabia East region would open in November. As of mid-December, we found no official confirmation that either region has opened. [Pause]
 
 [Visual: source f6d98e8d20]
 Around the Gulf: in Oman, a consortium led by the Omani firm Mubbadrah plans an AI data centre of up to 400 megawatts in Salalah. [Pause]
@@ -280,14 +281,12 @@ Syntys now owns four campuses in Qatar, and runs the facilities that host Ooredo
 [Visual: title In-country hosting]
 Syntys says hosting in the country keeps sensitive data within national borders. [Pause]
 
-[Visual: stock Kuwait City skyline]
+[Visual: title Kuwait: power comes first]
 In Kuwait, power is the planning question.
 [Visual: source 649483b5c6]
 According to the business news site AGBI, peak summer demand has led Kuwait to import electricity through the GCC Interconnection Authority.
-[Visual: number 2019 | AWS opens a cloud region in Bahrain]
+[Visual: list AWS cloud regions in the Gulf | Bahrain: 2019 | UAE: 2022]
 And Bahrain was early: AWS opened a region there in 2019.
-
-[Visual: source a245cf65a8]
 Its UAE region followed in 2022.
 
 [Section: Where the power comes from]
@@ -328,7 +327,6 @@ A substation steps high-voltage electricity down so a site can use it. [Pause]
 
 [Visual: list Kuwait's cloud deals | Google Cloud, 2023 | Microsoft Azure, 2025]
 The substations follow two deals. [Pause] A 2023 agreement with Google Cloud, for a Kuwait cloud region. [Pause]
-[Visual: title An Azure region for Kuwait]
 And a 2025 Microsoft partnership, for an Azure region.
 
 [Visual: number more than 71.5 million dollars | Estimated cost of Kuwait's three substations (AGBI)]
@@ -346,7 +344,7 @@ So power shapes the map: subsidised prices in Saudi Arabia, solar with batteries
 [Visual: title What can go wrong?]
 Now the hard part: what can go wrong. [Pause]
 
-[Visual: stock data center cooling units on a rooftop]
+[Visual: stock cold aisle between server racks, cyan and magenta LED strips, haze]
 Computers like it cool.
 [Visual: number 18 to 27 degrees Celsius | ASHRAE recommended range]
 ASHRAE, the engineering body, recommends keeping them between 18 and 27 degrees Celsius. [Pause]
@@ -363,7 +361,7 @@ They found every UAE data centre sits in an area averaging above 27 degrees.
 They also found that nearly all Saudi data centres are in regions that are too hot.
 [Visual: number 600 of 8,808 | data centres worldwide in areas averaging above 27°C, Oct 2025]
 For comparison, of 8,808 operational data centres worldwide in October 2025, only 600 were in areas that hot.
-[Visual: stock rooftop chillers on an industrial building]
+[Visual: title Heat means more cooling: power, water, or both]
 Heat means more cooling, and cooling costs power, water, or both.
 
 [Pause]
@@ -382,7 +380,7 @@ By 2030, it is projected at more than 426 billion. [Pause]
 [Visual: number 61 billion litres | UAE data centre water use a year by 2030 (projected)]
 The UAE alone is expected to use 61 billion litres a year by 2030.
 
-[Visual: stock industrial cooling towers with water vapour]
+[Visual: title Evaporative cooling: water carries the heat away]
 Gulf summers push operators toward evaporative cooling, which uses water to carry heat away.
 
 [Visual: stock water droplets evaporating from a hot surface, macro]
@@ -395,7 +393,7 @@ Khazna says it is exploring reuse of treated sewage water. [Pause]
 It also says its modular building method reduces the use of drinking water.
 
 [Visual: source d7c53a0530]
-Then came the strikes. [Pause] In March 2026, AWS said two of its UAE facilities were "directly struck" by drones.
+All of this assumes the buildings stay standing. This year, that was tested. [Pause] Then came the strikes. [Pause] In March 2026, AWS said two of its UAE facilities were "directly struck" by drones.
 [Visual: title Physical impacts in Bahrain]
 A strike near a Bahrain facility also caused physical impacts.
 [Visual: stock server hall with one dark row of racks]
@@ -403,7 +401,7 @@ Fires set off sprinklers, which damaged equipment. [Pause]
 
 [Visual: title Availability zone: separate data centres in a region]
 To understand the damage, you need one term. An availability zone is a separate group of data centres within a region.
-[Visual: stock backup storage drives in a rack]
+[Visual: stock three data centers linked by bridges of light]
 Clouds spread copies across zones, so losing one should not lose your data. [Pause]
 
 [Visual: source d7c53a0530]
@@ -413,10 +411,10 @@ The company said customers of S3, its main storage service, were seeing high fai
 
 [Visual: title AWS statement, September 2026]
 In September 2026, the company said it could not restore data held only in one UAE zone.
-[Visual: stock dark server room with equipment switched off]
+[Visual: stock office tower at night, floors going dark]
 In Bahrain, it said the damage exceeded what its services spread across several zones are designed to withstand. [Pause]
 
-[Visual: source a245cf65a8]
+[Visual: number early 2027 | AWS's promised update on Bahrain]
 The company says it is replacing the affected infrastructure, and it promised an update on Bahrain in early 2027.
 
 [Pause]
@@ -448,11 +446,12 @@ Picture a made-up ministry in Riyadh that must keep its data in the kingdom.
 Two global cloud regions were due there by the end of 2026: Microsoft's, in the Eastern Province, and AWS's first Saudi region.
 [Visual: list Questions worth asking | How many zones? | Where is the backup? | A second in-country site?]
 Residency answers only one question. A few more are worth asking.
-[Visual: stock three data centers linked by bridges of light]
 How many zones will its systems use? Where does the backup sit? And is there a second location, still inside the country?
 
 [Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
-And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud, meaning cloud services kept under national control. [Pause]
+And Knight Frank says Abu Dhabi's Digital Strategy 2025 to 2027 mandates sovereign cloud.
+[Visual: title Sovereign cloud: services under national control]
+That means cloud services kept under national control. [Pause]
 
 [Visual: number 13 billion dirhams | Abu Dhabi Digital Strategy 2025–2027 (Abu Dhabi Government)]
 Abu Dhabi's government says the strategy is backed by 13 billion dirhams.
@@ -473,10 +472,8 @@ In its mid-2026 report, JLL put Middle East live capacity at 1.6 gigawatts.
 It counted 2.6 gigawatts in development and 13.8 gigawatts planned. [Pause]
 [Visual: stock idle construction site with cranes standing still]
 The same report says some major completions have stalled, but schemes are "deferred rather than dropped."
-[Visual: stock cranes building a large industrial facility]
+[Visual: title Quadrupling by 2030: four times today's live capacity]
 It still points to a quadrupling by 2030.
-
-[Visual: title Quadrupling: four times today's live capacity]
 Quadrupling means four times the live capacity.
 
 [Visual: list Three words that matter | Planned | In development | Live]
@@ -508,18 +505,17 @@ I've worked in this region's technology business for most of my career, and I'm 
 Here is what I take from 2026. "In the country" is not the same as "in a safe place."
 [Visual: stock data center corridor, blue light]
 A local cloud region is the starting line, not the finish line. [Pause]
-[Visual: stock single server rack with a red warning light]
+[Visual: title One zone: a single point of failure]
 If your systems live in one zone, that zone is a single point of failure.
 [Visual: stock receipt printer beside server rack feeding blank paper onto a floor pile]
 Spreading critical systems across zones and regions costs money.
-[Visual: stock bridge laid plank by plank past its gold pillars]
+[Visual: title Less than the cost of rebuilding trust]
 In my experience, it costs far less than rebuilding customers' trust. [Pause]
 [Visual: stock empty boardroom table, dark blue light]
 So the question for every board is simple: if one building goes dark, does your business keep running?
 
 [Section: The bottom line]
 
-[Visual: stock slow pan across a data center hall]
 [Visual: list Three things to remember | Measured in power | Enormous plans | Heat, water, resilience]
 Three things to remember.
 
@@ -540,13 +536,13 @@ They include a 5-gigawatt campus in the UAE. [Pause]
 [Visual: number 6.6 gigawatts | HUMAIN's 2034 target]
 In Saudi Arabia, HUMAIN's May 2025 target reached 6.6 gigawatts by 2034.
 [Visual: title Launch dates still unconfirmed]
-Several key launch dates were still unconfirmed when this was researched.
+As of mid-December, several key launch dates were still unconfirmed.
 
 [Pause]
 
 [Visual: list Part of the bill | Heat | Water | Resilience]
 Three: heat, water and resilience are part of the bill.
-[Visual: stock storage array of hard drives with blinking lights]
+[Visual: title Data kept in one zone can be lost]
 The 2026 strikes showed that data kept in a single zone can be lost.
 
 [Pause]
