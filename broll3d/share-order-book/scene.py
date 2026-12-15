@@ -424,7 +424,7 @@ M_SEAT = fabric_mat("seat_fabric", "#222129")
 M_PANEL = fabric_mat("desk_panel", "#1b1c22")
 M_CEIL = simple("ceiling_black", "#0a0a0c", 0.8)
 M_GLASS = clear_glass()
-M_WALLGLASS = clear_glass("wall_glass", 0.05)
+M_WALLGLASS = clear_glass("wall_glass", 0.085)
 M_CITY = city_mat()
 M_DL_LENS = emissive("downlight_lens", (1.0, 0.80, 0.58, 1), 12.0)
 M_LED_C = emissive("led_cyan", "#22d3ee", 5.0)
@@ -530,7 +530,7 @@ while x < X1:
 mb.obj("ceiling", bevel=0.004)
 
 # downlights in the baffle gaps over the desks (the ones left on for the night)
-SPOTS = [(-5.4, 2.3), (5.4, 2.3), (-3.6, 5.8), (3.6, 5.8), (-6.6, 9.3), (6.6, 9.3), (0.0, 8.0), (0.0, 14.6), (-4.6, 14.0), (4.6, 14.0)]
+SPOTS = [(5.4, 2.3), (-3.6, 5.8), (3.6, 5.8), (-6.6, 9.3), (6.6, 9.3), (0.0, 8.0), (0.0, 14.6), (-4.6, 14.0), (4.6, 14.0)]
 mb = MB()
 for sx, sy in SPOTS:
     mb.cyl((sx, sy, RZ - 0.02), 0.07, 0.02, M_DL_LENS, 20)
@@ -660,6 +660,11 @@ WL_AZ = light("wall_glow_azure", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 450
 for i, wy in enumerate((0.5, 5.0, 9.5, 14.0)):
     o, ld = light("wash_left_%d" % i, 'SPOT', (X0 + 0.6, wy, RZ - 0.7), 380.0, WARM, rot=(0, math.radians(24), 0))
     ld.spot_size = math.radians(70); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.04
+# warm grazing washers on the dark stone either side of the order wall (scallops give the surround texture)
+for i, wx in enumerate((-9.6, -8.0, 11.4, 12.9)):
+    o, ld = light("wash_back_%d" % i, 'SPOT', (wx, WALL_Y - 0.5, RZ - 0.5), 520.0 + 120 * hash01(i, 6), WARM,
+                  rot=(math.radians(22), math.radians(3 * (hash01(i, 2) - 0.5)), 0))
+    ld.spot_size = math.radians(64); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.04
 # cool city glow through the windows and an indigo ambient fill (keeps the shadows in the brand)
 light("window_glow", 'AREA', (X1 + 0.6, 7.0, 3.4), 1100.0, lin("#4a5fd8"), 24.0, 6.5, rot=(0, math.radians(-90), 0), glossy=False)
 light("indigo_fill", 'AREA', (0.0, 7.0, RZ - 0.8), 300.0, lin("#4c46c8"), 16.0, 22.0)
@@ -675,10 +680,10 @@ w.mist_settings.start = 4.0; w.mist_settings.depth = 26.0; w.mist_settings.fallo
 
 # ================================================================== camera: a small closed drift down the centre aisle
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
-cam_d.lens = 35.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
+cam_d.lens = 40.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
 cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.0; cam_d.dof.aperture_blades = 7; cam_d.dof.aperture_rotation = 0.25
 C_MID = Vector((-9.2, -2.6, 1.72))
-LOOK = Vector((1.6, WALL_Y, 2.9))
+LOOK = Vector((0.9, WALL_Y, 3.0))
 FOCUS_PT = Vector((WCX - 2.0, WALL_Y, WZ0 + WH / 2))
 SWAY, PUSH = 0.55, 0.30
 def cam_at(f):
