@@ -2252,3 +2252,71 @@ clips:
   - warm white key ~3200K, warm wall wash ~2700K
   - 'violet ambient #6A4BDC / #5a48c0 on #0B0A2A'
   loop_score: 5.03
+- slug: release-hold-gate
+  key: AI model capsules at sealed amber release gate, one held
+  says: 'A dark, clean industrial release bay. Identical faceted crystal capsules, each glowing cyan from a layered core
+    inside a machined steel cage, wait on rail carriers in a short queue before a monumental machined gate. The gate stays
+    shut: a heavy lock hub across the seam carries an amber seal ring that breathes slowly. The lead capsule is held under
+    an inspection gantry; a scan collar slides along it and bathes it in gold, and its core glows gold. Calm stillness,
+    slow camera drift. Something is ready to go out but is not being let through yet.'
+  topics:
+  - pausing an AI model release
+  - regulator halts or postpones a model launch
+  - company delays a model rollout
+  - safety checkpoint before release
+  - mandatory pre-release testing and evaluation
+  - red-teaming and audits before deployment
+  - release approval pending
+  - staged or gated releases
+  - models waiting for clearance
+  avoid: Lines about a model being released or shipped (the gate never opens); lines about chips, export controls or customs
+    (use chip-export-gate); lines about multiple inspection stages or governance checklists (use governance-checks); lines
+    about benchmark scores or numbers; lines about data centres, compute or energy; lines about a named company, country
+    or person (no logos, flags or people in the shot); lines about security breaches or hacking.
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/release-hold-gate.mp4
+  colours:
+  - '#22D3EE (queued capsule cores, cyan spill under the carriers)'
+  - '#F59E0B (gate seal ring and its floor wash, breathing)'
+  - '#D9B13B (held capsule core, scan collar band and gold inspection lights)'
+  - '#3B82F6 (azure/violet floor uplights grazing the concrete wall)'
+  - cool white (gate graze light, high-bays)
+  - deep indigo ambient world + mist haze
+- slug: team-workshop
+  key: engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk
+  says: 'A mixed regional team of engineers and sales people works together on an AI system in a modern Gulf office: local
+    talent around one table, the shared plan on the wall.'
+  topics:
+  - regional AI companies
+  - teams and hiring
+  - jobs for local talent
+  - engineering teams
+  - sales and go-to-market
+  - AI adoption in enterprises
+  - workshops and planning
+  - Gulf startups
+  - knowledge work
+  avoid: Lines about layoffs or AI replacing people, about data centres, chips or energy, about a named company or a specific
+    product launch, and about individuals (no faces are ever shown).
+  origin: blender
+  version: 3
+  width: 3840
+  height: 2160
+  seconds: 10.0
+  loop: true
+  url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/team-workshop.mp4
+  colours:
+  - '#22D3EE'
+  - '#3B82F6'
+  - '#D946EF'
+  - '#F59E0B'
+  - '#D9B13B'
+  - warm white 2900-3400K
+  - lattice backlight 2300K
+  - 'dusk sky indigo #0B1A4A to violet-rose horizon'
+  loop_score: 2.93
