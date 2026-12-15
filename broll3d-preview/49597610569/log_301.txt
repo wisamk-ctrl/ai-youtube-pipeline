@@ -1,0 +1,10 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/agent-training-room/scene.py:148: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/agent-training-room/scene.py:1131: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:09.895  cycles           | WARNING CUEW initialization failed: Error opening the library
+[agent-training-room] scene built in 9.7s
+[agent-training-room] cpu AMD EPYC 9V74 80-Core Processor x4
+00:30.722  render           | Saved: 'out/.raw_0301.png'
+[agent-training-room] render-only 20.8s
+[agent-training-room] frame 301 21.2s
