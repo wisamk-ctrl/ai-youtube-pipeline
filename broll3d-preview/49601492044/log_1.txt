@@ -1,0 +1,10 @@
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/team-workshop/scene.py:147: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/runner/work/ai-youtube-pipeline/ai-youtube-pipeline/broll3d/team-workshop/scene.py:1324: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+00:06.726  cycles           | WARNING CUEW initialization failed: Error opening the library
+[team-workshop] scene built in 6.4s
+[team-workshop] cpu AMD EPYC 7763 64-Core Processor x4
+01:44.098  render           | Saved: 'out/.raw_0001.png'
+[team-workshop] render-only 96.5s
+[team-workshop] frame 1 98.8s
