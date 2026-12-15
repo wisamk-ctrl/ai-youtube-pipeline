@@ -334,8 +334,11 @@ def mat_crystal(name, core, strength, halo):
     cmb = nb.n("ShaderNodeCombineXYZ")
     nb.l(nb.math("MULTIPLY", ys, 1.0), cmb.inputs[1])
     beads = nb.noise(cmb.outputs[0], 7.0, 2.0, 0.5)
+    # stacked layers: bright nodes every 0.13 m along the core (reads as an ordered internal structure)
+    layers = nb.math("POWER", nb.math("MULTIPLY_ADD", nb.math("COSINE", nb.math("MULTIPLY", ys, 2 * math.pi / 0.13)),
+                                      0.5, 0.5), 3.0)
     corev = nb.math("ADD", nb.math("MULTIPLY", fil, nb.math("MULTIPLY_ADD", beads, 0.8, 0.6)),
-                    nb.math("MULTIPLY", halo_t, 0.30))
+                    nb.math("MULTIPLY", halo_t, nb.math("MULTIPLY_ADD", layers, 0.45, 0.14)))
     corev = nb.math("MULTIPLY", corev, along)
     # in-scatter: facets looked into straight glow faintly, varied per facet
     lw = nb.n("ShaderNodeLayerWeight", i_Blend=0.35)
@@ -961,9 +964,9 @@ def build_scene(preview):
     M["rubber"] = mat_simple("rubber", (0.015, 0.015, 0.016), 0.7)
     M["cage"] = mat_simple("cage_steel", (0.58, 0.58, 0.60), 0.20, metallic=1.0, noise_bump=0.2, smudges=0.12,
                            scale=1.5)
-    M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 10.0, 0.04)
-    M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 9.0, 0.04)
-    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (0.85, 0.35, 0.02), 0.15), 2.6, diffuse=(0.5, 0.35, 0.15))
+    M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 10.0, 0.016)
+    M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 9.0, 0.016)
+    M["seal"] = mat_emit("seal_amber", mixc(AMBER, (1.0, 0.72, 0.20), 0.30), 2.2, diffuse=(0.5, 0.35, 0.15))
     M["beacon"] = mat_emit("beacon_amber", AMBER, 5.0, diffuse=(0.5, 0.35, 0.15))
     M["gold_emit"] = mat_emit("collar_gold", mixc(GOLD, (1, 0.9, 0.7), 0.2), 18.0, diffuse=(0.5, 0.42, 0.2))
     M["hb_lens"] = mat_emit("highbay_lens", COOL, 6.0, diffuse=(0.6, 0.6, 0.6))
@@ -1008,12 +1011,12 @@ def build_scene(preview):
              spread=100.0, glossy=False)
     # floor uplights grazing the board-formed wall either side of the portal (azure / cool)
     def upl(bm):
-        for x in (-5.3, -7.9, -10.5, 5.3, 7.9):
+        for x in (-6.2, -8.8, -11.4, 6.2, 8.8):
             bm_box(bm, (x, GATE_Y + 0.17, 0.05), (1.1, 0.16, 0.10))
     mesh_obj("uplight_housings", upl, M["paint_dark"], bevel=0.01, segs=1)
     mesh_obj("uplight_lens", lambda bm: [bm_box(bm, (x, GATE_Y + 0.17, 0.101), (1.0, 0.08, 0.004))
-                                         for x in (-5.3, -7.9, -10.5, 5.3, 7.9)], M["washer"])
-    for k, x in enumerate((-5.3, -7.9, -10.5, 5.3, 7.9)):
+                                         for x in (-6.2, -8.8, -11.4, 6.2, 8.8)], M["washer"])
+    for k, x in enumerate((-6.2, -8.8, -11.4, 6.2, 8.8)):
         col = mixc(AZURE, COOL, 0.35) if k % 2 == 0 else mixc(AZURE, (0.55, 0.45, 1.0), 0.5)
         area(f"uplight_{k}", (x, GATE_Y + 0.12, 0.14), (x, GATE_Y + 0.55, 6.0), 1.0, col, 70.0, size_y=0.06,
              spread=55.0, glossy=False)
@@ -1022,7 +1025,7 @@ def build_scene(preview):
 
     for f in range(0, PERIOD + 2):
         s = seal_level(f)
-        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.6 * s
+        seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.2 * s
         seal.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert(
             "default_value", frame=f)
         seal_light.data.energy = 220.0 * s
