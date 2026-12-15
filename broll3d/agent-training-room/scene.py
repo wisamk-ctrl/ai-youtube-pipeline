@@ -1595,7 +1595,7 @@ def build_lights(M):
         s.shadow_soft_size = 0.04
         ob = link_obj(bpy.data.objects.new('wash', s))
         ob.location = (x, YF - 0.55, CEIL - 0.03)
-        ob.rotation_euler = (math.radians(-28), 0, 0)
+        ob.rotation_euler = (math.radians(28), 0, 0)
         cyl('wash_disc', 0.045, 0.006, (x, YF - 0.55, CEIL - 0.004), M['led'], None, seg=24)
 
 
@@ -1645,9 +1645,13 @@ def animate(cam, graph, people):
         Lg.energy = 14.0 * (1.0 + 0.9 * fl)
         Lg.keyframe_insert('energy', frame=f)
         for i, b in enumerate(people):
-            b.rotation_euler = (math.radians(1.0 * math.sin(th + i * 2.0) + 0.5 * math.sin(2 * th + i)), 0.0,
+            lean = -2.0 - 7.0 * ((i * 0.618) % 1.0)          # most lean a little toward their laptop
+            b.rotation_euler = (math.radians(lean + 1.0 * math.sin(th + i * 2.0) + 0.5 * math.sin(2 * th + i)), 0.0,
                                 math.radians(1.3 * math.sin(th + i * 1.3)))
             b.keyframe_insert('rotation_euler', frame=f)
+    for ob in bpy.data.objects:
+        if ob.type == 'LIGHT':
+            ob.visible_camera = False      # area/point lights must not show as glowing surfaces in shot
     for act in bpy.data.actions:
         for fc in iter_fcurves(act):
             for kp in fc.keyframe_points:
