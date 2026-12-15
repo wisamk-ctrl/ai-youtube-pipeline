@@ -204,7 +204,7 @@ def heart_material():
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     em = nt.nodes.new("ShaderNodeEmission"); em.name = "em"; em.inputs["Color"].default_value = lin("#E8BE52")
     lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
-    f = nb.m('ADD', nb.m('POWER', nb.m('SUBTRACT', 1.0, lw.outputs["Facing"]), 1.6), 0.15)
+    f = nb.m('ADD', nb.m('MULTIPLY', lw.outputs["Facing"], 0.6), 0.4)          # a touch brighter where it faces the viewer
     st = nt.nodes.new("ShaderNodeValue"); st.name = "str"; st.outputs[0].default_value = 10.0
     nb.L.new(nb.m('MULTIPLY', f, st.outputs[0]), em.inputs["Strength"])
     nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
@@ -282,7 +282,7 @@ core.modifiers.new("bv", 'BEVEL').width = 0.0012
 core.modifiers["bv"].segments = 2; core.modifiers["bv"].limit_method = 'ANGLE'
 core.location = (0, 0, CZ); core.visible_shadow = False
 hv, hf = icosphere(3); hm = MB()
-for f in hf: hm.poly([hv[i] * 0.021 for i in f], 0)
+for f in hf: hm.poly([hv[i] * 0.018 for i in f], 0)
 heart = hm.obj("heart", [M_HEART], smooth_=True); heart.location = (0, 0, CZ); heart.visible_shadow = False
 hl = bpy.data.lights.new("heartl", 'POINT'); hl.color = lin("#E8BE52")[:3]; hl.shadow_soft_size = 0.03; hl.energy = 4.0
 hlo = bpy.data.objects.new("heartl", hl); sc.collection.objects.link(hlo); hlo.location = (0, 0, CZ)
@@ -345,7 +345,7 @@ def ring_state(p):
     shrink = (RMAX - r) / (RMAX - RMIN)
     flat = smooth(0.30, 0.93, p)
     alpha = smooth(0.02, 0.22, p) * (1.0 - smooth(0.84, 0.975, p))
-    gain = 1.0 + 0.9 * smooth(0.55, 0.92, p)
+    gain = 1.0 + 0.35 * smooth(0.55, 0.92, p)
     rot = 0.35 + 1.1 * p                                   # the wave pattern swirls as it travels in
     az, cy_, gd = lin("#3B82F6"), lin("#22D3EE"), lin("#F2CF6E")
     k1 = smooth(0.15, 0.6, p); k2 = smooth(0.78, 0.97, p)
@@ -462,7 +462,7 @@ for f in range(-2, NF + 4):
     co.keyframe_insert("location", frame=f); co.keyframe_insert("rotation_euler", frame=f); cam.keyframe_insert("dof.focus_distance", frame=f)
     core.rotation_euler = (0.0, 0.0, math.radians(14.0) * math.sin(TAU * t)); core.keyframe_insert("rotation_euler", frame=f)
     pu = pulse(t)
-    hs.default_value = 3.0 * (0.55 + 0.6 * pu); hs.keyframe_insert("default_value", frame=f)
+    hs.default_value = 2.0 * (0.6 + 0.55 * pu); hs.keyframe_insert("default_value", frame=f)
     hl.energy = 2.5 * (0.55 + 0.6 * pu); hl.keyframe_insert("energy", frame=f)
     for k, (o, m) in enumerate(RINGS):
         p = (C * t + k / K) % 1.0
