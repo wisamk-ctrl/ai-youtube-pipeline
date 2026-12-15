@@ -456,6 +456,8 @@ The weekly job now stops after ranking the week's stories and waits for the foun
   voiced in the trained ElevenLabs voice and heard by the founder first; the founder tops up ElevenLabs credits for
   the first one (about 19,000 a 20-minute episode; the plan resets on 20 Dec).
 - **Order:** AI in the Gulf first (the topics that perform best on Instagram), then For decision makers, then AI Explained.
+- **Credits (founder 2026-12-15):** the Arabic S2 ep 6 listen file waits until W51 is finished (ElevenLabs resets 20 Dec;
+  W51's Friday changes and the Arabic Shorts come first). A reminder fires Sun 20 Dec 19:00 Gulf.
 
 | Thu | Episode (English 17:00, Arabic 18:00) |
 |---|---|
