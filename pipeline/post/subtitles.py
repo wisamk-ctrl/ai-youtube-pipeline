@@ -440,7 +440,9 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
     on the programme's own clock, so a label after the sting moves with the picture (2026-11-30: a separate
     full-length label encode took 13 minutes of a 4K render).
 
-    Captions sit in a translucent navy box (BorderStyle=3), ~54 px on a 1080p frame (PlayRes is set
+    Captions sit in one translucent navy box per line (libass BorderStyle=4: one box around the whole line, the
+    outline size as its padding and the outline itself transparent; founder 2026-12-15: BorderStyle=3 boxed each
+    run of text, so quote marks, digits and Latin names stuck out above the box), ~54 px on a 1080p frame (PlayRes is set
     to the frame, so sizes are pixels). `audio` replaces the soundtrack (post/audio.master);
     `insert=(t, sting.mp4)` splices the sting's picture in at t, after the captions are drawn, so
     every caption after it moves with the picture.
@@ -450,7 +452,7 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
     fps, w, h = _geometry(video)
     scale = h / 1080
     style = (f"PlayResX={w},PlayResY={h},FontName={_font()},FontSize={round(font_size * scale)},PrimaryColour=&H00F4F1EA,"
-             f"BorderStyle=3,Outline={max(1, round(10 * scale))},OutlineColour=&H50201209,BackColour=&H50201209,"
+             f"BorderStyle=4,Outline={max(1, round(10 * scale))},OutlineColour=&HFF000000,BackColour=&H50201209,"
              f"Shadow=0,MarginV={round(56 * scale)},MarginL={round(120 * scale)},MarginR={round(120 * scale)},Alignment=2")
     iso = _isolated_srt(srt, dest.with_suffix(".isolated.srt"))
     if cards and drop_question_echo(iso, cards):   # the question bar already shows those words

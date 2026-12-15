@@ -17,3 +17,9 @@
 # Not pinned (no file found that is both clearly named and at least 1200 px wide; these get a name card):
 # Tahnoun bin Zayed Al Nahyan (largest named file 244 px), Khaled bin Mohamed bin Zayed Al Nahyan (1046 px),
 # Tamim bin Hamad Al Thani (819 px, and its source is Khamenei.ir: not used).
+# Added 2026-12-15 for Sovereign AI (founder: "a photo of him would add value"). Not opened by eye here (Commons is not
+# reachable from the session); the render reads each file's licence and size from Commons and uses it only when the
+# licence is reusable and it is at least 1200 px wide, else the name card stays.
+"Jensen Huang": "File:Jensen Huang 20231109.jpg"
+"Tony Blair": "File:Tony Blair 2010 (cropped).jpg"
+"United States Capitol": "File:United States Capitol west front edit2.jpg"

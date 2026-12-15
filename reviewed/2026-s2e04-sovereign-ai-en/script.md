@@ -94,13 +94,14 @@ Brookings, another US think tank, calls it a range of strategies for making inde
 [On-Screen Text: Tony Blair Institute: sovereignty "is about strategic agency, not self-sufficiency"]
 
 [Visual: stock hanging glass layer planes, signals sweeping through, gold output]
-The Tony Blair Institute, another think tank, says it "is about strategic agency, not self-sufficiency."
+The same institute says it "is about strategic agency, not self-sufficiency."
 [Visual: photo Muhanad Seloom | Muhanad Seloom, Middle East Council on Global Affairs]
 And Muhanad Seloom, writing for the Middle East Council on Global Affairs, offers a clear test. Sovereignty, he writes, is "the capacity to make consequential choices without another party's permission."
 
 [On-Screen Text: Tony Blair: "No state can dominate every layer of the AI stack."]
 
 [Visual: title No state can dominate every layer]
+[Visual: photo Tony Blair | Tony Blair, former British prime minister]
 Tony Blair, the former British prime minister, put the point bluntly: "No state can dominate every layer of the AI stack."
 [Visual: title Brookings: full-stack sovereignty "structurally infeasible"]
 Brookings goes further. It finds that "full-stack AI sovereignty is structurally infeasible for almost any country."
@@ -144,7 +145,7 @@ The numbers show why.
 [On-Screen Text: US + China: more than 90% of global AI data-centre capacity (TBI, Jan 2026)]
 
 [Visual: number more than 90 per cent | of global AI data-centre capacity, US and China]
-Remember the figure from the start: the Tony Blair Institute said in early 2026 that the US and China control more than 90 per cent of global AI data-centre capacity.
+Remember the figure from the start: as of early 2026, the US and China control more than 90 per cent of global AI data-centre capacity.
 
 [Pause]
 
@@ -169,7 +170,7 @@ In the Gulf, that would mean Arabic and its dialects.
 [Visual: stock solar farm in the desert]
 The Gulf also has a natural edge.
 [Visual: stock low drone pass over desert solar trackers, power line, data-centre horizon]
-The Tony Blair Institute names the UAE and Saudi Arabia among countries with structural energy advantages for AI.
+The same institute names the UAE and Saudi Arabia among countries with structural energy advantages for AI.
 [Visual: stock high voltage power lines at dusk]
 AI runs on electricity, and lots of it.
 
@@ -303,7 +304,7 @@ Saudi Arabia built one national champion for the whole stack.
 [Visual: stock Middle East at night seen from orbit, dawn limb]
 Qatar started later, and leans on investment and partners, alongside its own Arabic model. [Pause]
 [Visual: title Frontier adjacency through accelerated state investment]
-The Tony Blair Institute has a name for the UAE's route: "frontier adjacency through accelerated state investment."
+The Blair Institute has a name for the UAE's route: "frontier adjacency through accelerated state investment."
 [Visual: stock machined model core, request capsules, gold coins stacking on conveyor]
 In plain words, stay close to the cutting edge by spending state money fast.
 [Visual: title Still dependent on foreign chips and frontier models]
@@ -422,7 +423,7 @@ And its approved companies keep their exemption. That is where things stand in m
 
 [Pause]
 
-The Tony Blair Institute sums up the bargain.
+The institute sums up the bargain.
 [Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 The UAE gets "secure access to US frontier compute by accepting export controls and limits on Chinese collaboration."
 [Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
@@ -488,7 +489,7 @@ In March 2026, AWS said two of its UAE facilities were "directly struck" by dron
 [Visual: stock engineering students in a computer lab]
 And people. The Atlantic Council and Seloom both name talent as a constraint.
 [Visual: title The engineer shortage: the real limit]
-Seloom calls the shortage of engineers the region's real limit.
+He calls the shortage of engineers the region's real limit.
 
 [Visual: title Atlantic Council: "continued reliance on expatriate talent"]
 The Atlantic Council names "continued reliance on expatriate talent" as a trade-off for the UAE.
@@ -515,7 +516,7 @@ So the same sovereignty test now applies to Gulf firms building abroad.
 [On-Screen Text: Control · Steer · Depend (Tony Blair Institute)]
 
 [Visual: list Control, steer, depend | Control: critical systems | Steer: laws and procurement | Depend: on negotiated terms]
-So what does a working plan look like? The Tony Blair Institute offers a simple tool: control, steer, depend.
+So what does a working plan look like? One simple tool helps: control, steer, depend.
 [Visual: stock encrypted data protection animation]
 Control critical systems, such as sensitive data.
 [Visual: stock officials reviewing documents in a government office]
@@ -557,7 +558,7 @@ But every good CIO asks a vendor one question: what happens if this relationship
 [Visual: stock semiconductor wafer production line]
 Countries are no different. Chips, for example: most countries get them from a few suppliers. [Pause]
 [Visual: list Layers that can be owned | Data | Open Arabic models | People]
-But Seloom himself points to the layers that can be owned: data, open-weight Arabic models, and people. That is where I'd look for real sovereignty. [Pause]
+But some layers can be owned: data, open-weight Arabic models, and people. That is where I'd look for real sovereignty. [Pause]
 [Visual: title Arabic models, built by regional teams]
 And it makes me proud that Arabic models are already being built here, by teams in this region.
 [Visual: title What lasts: the team that builds the next one]

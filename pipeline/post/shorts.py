@@ -497,8 +497,8 @@ def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: in
     last = "m2"
     if srt:
         path = str(srt).replace("\\", "\\\\").replace(":", "\\:")
-        style = (f"PlayResX={W},PlayResY={H},FontName={font},FontSize=64,PrimaryColour=&H00F4F1EA,BorderStyle=3,"
-                 f"Outline=12,OutlineColour=&H50201209,BackColour=&H50201209,Shadow=0,Alignment=2,"
+        style = (f"PlayResX={W},PlayResY={H},FontName={font},FontSize=64,PrimaryColour=&H00F4F1EA,BorderStyle=4,"   # one box per line, as the episode
+                 f"Outline=12,OutlineColour=&HFF000000,BackColour=&H50201209,Shadow=0,Alignment=2,"
                  f"MarginV={H - (mid_y + mid_h) - 330},MarginL=80,MarginR=80")
         g.append(f"[m2]subtitles='{path}':original_size={W}x{H}:force_style='{style}'[m3]")
         last = "m3"
