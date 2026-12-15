@@ -134,3 +134,28 @@ def test_the_draft_report_lists_filler_shots_before_publish(tmp_path):
          "why": "house shot", "result": "house network animation"}]), encoding="utf-8")
     md = shot_gate.fallbacks_md(out, tmp_path)
     assert "6:19" in md and "procurement" in md and "1 shot" in md and "house animation" not in md
+
+
+def test_a_stock_search_with_a_banned_word_is_refused_before_rendering():
+    # W51 (2026-12-14): «rocket launch at dawn» and «microphone in a recording studio» could never return a clip
+    # (NEVER bans rocket, launch, microphone) and became filler, found only after a 20-minute render.
+    from pipeline.post import shot_gate
+    words = " ".join(["كلمة"] * 8) + "."
+    bad = f"[Visual: stock rocket launch at dawn]\n{words}\n[Visual: stock team meeting in a modern office]\n{words}"
+    out = shot_gate.faults(bad, {})
+    assert len(out) == 1 and "rocket" in out[0] and "launch" in out[0]
+    # a library clip named by its key passes even when its key has such a word (it is ours, no search is made)
+    ok = f"[Visual: stock Middle East at night seen from orbit, dawn limb]\n{words}"
+    assert shot_gate.faults(ok, {}) == []
+
+
+def test_advice_names_place_searches_and_figures_split_by_a_pause():
+    # W51: «Gulf office» / «Abu Dhabi skyline» searches came back empty (the place rule takes only clips showing that
+    # place); «...مجموعها [Pause] [number 6 تريليون]» split a figure from its sentence. Advice only: it never blocks.
+    from pipeline.post import shot_gate
+    script = ("[Visual: stock team meeting in a modern Gulf office]\nكلمة كلمة كلمة.\n"
+              "ومحلّل حكى إنه الأصول مجموعها\n[Pause]\n[Visual: number 6 تريليون دولار | أصول]\n6 تريليون دولار.\n")
+    tips = shot_gate.advice(script)
+    assert any("Gulf" in t and "library" in t for t in tips)
+    assert any("6 تريليون" in t and "Pause" in t for t in tips)
+    assert shot_gate.advice("[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]\nكلمة.") == []

@@ -118,3 +118,18 @@ Each clip, animation, photo or generated shot connects to the sentence under it.
 (SEO or ranking graphics, calendars, celebrations, cartoons). An analogy is not filmed literally unless the founder
 chose the shot (UAE airline comparison: Etihad aircraft for Abu Dhabi, Emirates for Dubai). No on-topic footage:
 use a card or chart, never filler.
+
+## Searches that return a clip (W51 draft x10, 2026-12-14)
+- **Our library first.** For a Gulf place, a recurring theme or a key moment, name one of our library clips by its
+  exact key (`config/clip_library.yaml`). Such a clip makes no search and always lands.
+- **No place name in a stock search** unless the line is about that place. A search naming «Gulf», «Dubai»,
+  «Abu Dhabi» or «Riyadh» keeps only clips tagged with that place, and most such searches came back empty, as did
+  «Gulf office», «Gulf financial district» and «Abu Dhabi skyline». Search the subject («team meeting in an office»)
+  and let the line carry the place.
+- **No banned word in a stock search.** The NEVER list includes «rocket», «launch», «orbit», «satellite», «space»,
+  «microphone», «lamp», «lantern», «smoke» and «fire». A search using one can never return a clip; the shot gate now
+  refuses it before rendering.
+- **A line longer than about 9 seconds gets two shot markers**, each with its own on-topic picture. A long shot is
+  cut in two, and the second part needs a picture of its own.
+- **People's photos are pinned before the draft**, one person per photo (`config/photo_pins.yaml`). A two-person
+  photo under one name is ambiguous.

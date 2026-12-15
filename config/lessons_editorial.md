@@ -114,3 +114,24 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   announced HUMAIN"); who chairs a company is rarely the point.
 - **No employer line (founder 2026-12-01).** The host is not employed at the moment, so a view opens "This next part
   is my personal view" with no "not my employer's" clause.
+
+## Scripts and Shorts (W51 x10 and council, 2026-12-14)
+- **Each story's first sentence is a hook on its own.** It is also the Short's first line. Open on the fact
+  («أنثروبيك نشرت تحديث لتقرير المخاطر…»), never on a hand-over («خلّينا نبلّش بالخبر نفسه»، «طيب، والخبر التاني؟»،
+  «وهلّأ نروح للاستثمارات»). Hand-overs may close the story before it instead.
+- **The "why it matters" line comes within the first ~40 seconds of a story**, so a Short cut from it ends on meaning,
+  not on a bare figure. W51's Miami Short ended on «6 تريليون دولار» with nothing after it.
+- **A figure stays inside its sentence.** No [Pause] between a sentence and its number («مجموعها [Pause] 6 تريليون»).
+  For emphasis, lead with the figure: «6 تريليون دولار: هاي أصول صناديق الخليج السيادية».
+- **Two figures side by side need a stated link, or one goes.** The 5 trillion target and the 6 trillion in assets
+  sat together, but the source never linked them, and viewers will compare them.
+- **Every question the hook asks is answered.** «إذا خطط شركتك مبنية على الموديل الجاي، شو بتعمل؟» needs the plan in the
+  body (what to do, in two or three steps), and the close pays it off.
+- **Precise verbs.** Postponed is «أجّلت», not «وقّفت»; floated («طرح») is not demanded («طالب»). Say what the
+  source says, no stronger (founder 2026-12-14).
+- **Attribution travels with the claim, the hook included.** If the body says «بحسب فورتشن», the hook's version of
+  the same claim says it too.
+- **At most three unfamiliar names per story, each explained in the same sentence.** Drop the rest («الغرفة جابت
+  كمان شركة أمريكية بتعمل وكيل برمجة» instead of naming Dealroom and Cognition).
+- **The founder confirms the view section before the draft.** A `[DRAFT VIEW: founder to confirm]` block left in
+  limits the council and holds the render.
