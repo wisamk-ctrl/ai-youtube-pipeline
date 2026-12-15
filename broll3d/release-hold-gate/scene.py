@@ -40,10 +40,10 @@ CAP_Z = 0.99                    # capsule axis height
 SIDES = 8
 
 # camera
-LENS = 36.0
+LENS = 38.0
 FSTOP = 2.8
-CAM_BASE = Vector((4.2, 1.3, 2.05))
-AIM = Vector((-0.4, 10.2, 2.0))
+CAM_BASE = Vector((4.6, 2.6, 1.75))
+AIM = Vector((-0.5, 10.6, 2.1))
 
 
 def parse_args():
@@ -198,7 +198,7 @@ def mat_concrete_floor():
     col = nb.mix(nb.math("MULTIPLY", sc, 0.35), col, (0.05, 0.05, 0.055))
     p = principled(nb, Roughness=0.3)
     nb.l(col, p.inputs["Base Color"])
-    r = nb.math("MULTIPLY_ADD", mott, 0.30, 0.10)
+    r = nb.math("MULTIPLY_ADD", mott, 0.22, 0.05)
     r = nb.math("ADD", r, nb.math("MULTIPLY", sc, 0.25))
     r = nb.math("ADD", r, nb.math("MULTIPLY", joint, 0.5))
     r = nb.math("ADD", r, nb.math("MULTIPLY", nb.smooth(cloud, 0.45, 0.62), 0.22))
@@ -329,13 +329,13 @@ def mat_crystal(name, core, strength, halo):
     along = nb.math("SUBTRACT", 1.0, nb.smooth(nb.math("ABSOLUTE", ys), 0.40, 0.66))
     d2 = nb.math("MULTIPLY", dist, dist)
     fil = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.026 ** 2)))
-    halo_t = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.075 ** 2)))
+    halo_t = nb.math("EXPONENT", nb.math("MULTIPLY", d2, -1.0 / (0.10 ** 2)))
     # filament structure: slow beads along the axis
     cmb = nb.n("ShaderNodeCombineXYZ")
     nb.l(nb.math("MULTIPLY", ys, 1.0), cmb.inputs[1])
     beads = nb.noise(cmb.outputs[0], 7.0, 2.0, 0.5)
     corev = nb.math("ADD", nb.math("MULTIPLY", fil, nb.math("MULTIPLY_ADD", beads, 0.8, 0.6)),
-                    nb.math("MULTIPLY", halo_t, 0.22))
+                    nb.math("MULTIPLY", halo_t, 0.30))
     corev = nb.math("MULTIPLY", corev, along)
     # in-scatter: facets looked into straight glow faintly, varied per facet
     lw = nb.n("ShaderNodeLayerWeight", i_Blend=0.35)
@@ -688,7 +688,7 @@ def build_gate(M):
     mesh_obj("hinges", hinges, M["gate"], bevel=0.01, segs=2)
 
     # lock hub across the seam: back plate, outer bezel, seal ring groove, inner boss, 4 locking bars
-    HZ = 3.4
+    HZ = 3.8
     hub_c = (0, gy - 0.02, HZ)
 
     def hub(bm):
@@ -742,7 +742,7 @@ def build_gate(M):
             for y in (gy - 0.9, gy - 2.7):
                 bm_cyl(bm, (sx * 2.2, y, 0.55), 0.10, 1.1, segs=32)
                 bm_cyl(bm, (sx * 2.2, y, 1.12), 0.10, 0.04, segs=32, r2=0.07)
-    mesh_obj("bollards", bollards, M["machined"], bevel=0.006, segs=2)
+    mesh_obj("bollards", bollards, M["machined_dark"], bevel=0.006, segs=2)
     return seal, HZ
 
 
@@ -815,7 +815,7 @@ def build_scanner(M):
     (octagonal ring with a gold emitting inner band) hung from a carriage. Returns the collar root empty."""
     y0, y1 = LEAD_Y - 1.15, LEAD_Y + 1.15
     W = 1.05            # half width between columns
-    TOP = 2.35
+    TOP = 2.15
 
     def arches(bm):
         for y in (y0, y1):
@@ -961,8 +961,8 @@ def build_scene(preview):
     M["rubber"] = mat_simple("rubber", (0.015, 0.015, 0.016), 0.7)
     M["cage"] = mat_simple("cage_steel", (0.58, 0.58, 0.60), 0.20, metallic=1.0, noise_bump=0.2, smudges=0.12,
                            scale=1.5)
-    M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 9.0, 0.02)
-    M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 8.0, 0.02)
+    M["crystal_cyan"] = mat_crystal("crystal_cyan", mixc(CYAN, AZURE, 0.12), 10.0, 0.04)
+    M["crystal_gold"] = mat_crystal("crystal_gold", mixc(GOLD, (1.0, 0.85, 0.55), 0.15), 9.0, 0.04)
     M["seal"] = mat_emit("seal_amber", mixc(AMBER, (0.85, 0.35, 0.02), 0.15), 2.6, diffuse=(0.5, 0.35, 0.15))
     M["beacon"] = mat_emit("beacon_amber", AMBER, 5.0, diffuse=(0.5, 0.35, 0.15))
     M["gold_emit"] = mat_emit("collar_gold", mixc(GOLD, (1, 0.9, 0.7), 0.2), 18.0, diffuse=(0.5, 0.42, 0.2))
@@ -1008,15 +1008,15 @@ def build_scene(preview):
              spread=100.0, glossy=False)
     # floor uplights grazing the board-formed wall either side of the portal (azure / cool)
     def upl(bm):
-        for x in (-4.3, -6.9, -9.5, 4.3, 6.9):
+        for x in (-5.3, -7.9, -10.5, 5.3, 7.9):
             bm_box(bm, (x, GATE_Y + 0.17, 0.05), (1.1, 0.16, 0.10))
     mesh_obj("uplight_housings", upl, M["paint_dark"], bevel=0.01, segs=1)
     mesh_obj("uplight_lens", lambda bm: [bm_box(bm, (x, GATE_Y + 0.17, 0.101), (1.0, 0.08, 0.004))
-                                         for x in (-4.3, -6.9, -9.5, 4.3, 6.9)], M["washer"])
-    for k, x in enumerate((-4.3, -6.9, -9.5, 4.3, 6.9)):
+                                         for x in (-5.3, -7.9, -10.5, 5.3, 7.9)], M["washer"])
+    for k, x in enumerate((-5.3, -7.9, -10.5, 5.3, 7.9)):
         col = mixc(AZURE, COOL, 0.35) if k % 2 == 0 else mixc(AZURE, (0.55, 0.45, 1.0), 0.5)
         area(f"uplight_{k}", (x, GATE_Y + 0.12, 0.14), (x, GATE_Y + 0.55, 6.0), 1.0, col, 70.0, size_y=0.06,
-             spread=70.0, glossy=False)
+             spread=55.0, glossy=False)
     # faint indigo fill from camera side
     area("fill", (5.0, 1.0, 3.0), (0, 10, 1.0), 4.0, (0.45, 0.42, 1.0), 40.0, glossy=False)
 
