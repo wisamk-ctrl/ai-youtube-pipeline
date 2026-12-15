@@ -22,7 +22,7 @@
     },
     {
       "title": "The bottom line",
-      "start": 1229.39
+      "start": 1229.4
     }
   ],
   "sting": {
@@ -30,8 +30,8 @@
     "seconds": 5.0
   },
   "end_card": {
-    "start": 1296.79,
+    "start": 1296.73,
     "seconds": 15.0
   },
-  "duration": 1311.79
+  "duration": 1311.73
 }
