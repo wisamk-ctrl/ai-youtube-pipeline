@@ -495,10 +495,9 @@ for j in range(1, NB):                                   # mullions in the book 
     mb.box((jx, yc, WZ0 + WH / 2), (0.075, dep, WH), M_BLACKSTEEL)
     mb.box((jx, WALL_Y - 0.035, WZ0 + WH / 2), (0.11, 0.04, WH), M_BLACKSTEEL)        # pressure cap
 mb.obj("wall_frame", bevel=0.012, segs=3)
-mb = MB()
-for j in range(NB):                                      # the panes: 15 mm low-iron glass
-    mb.box((WX0 + (j + 0.5) * PER, WALL_Y, WZ0 + WH / 2), (PER - 0.08, 0.015, WH), M_WALLGLASS)
-mb.obj("wall_glass")
+for j in range(NB):                                      # the panes (single surface: one transparent hit, cheaper)
+    gx0, gx1 = WX0 + j * PER + 0.04, WX0 + (j + 1) * PER - 0.04
+    plane_obj("wall_glass_%d" % j, [(gx0, WALL_Y, WZ0), (gx1, WALL_Y, WZ0), (gx1, WALL_Y, WZ0 + WH), (gx0, WALL_Y, WZ0 + WH)], M_WALLGLASS)
 # a slim silicone joint where two 2 m glass leaves meet inside each pane (crosses the bars, reads as glass)
 mb = MB()
 for j in range(NB):
@@ -656,10 +655,6 @@ for i, (sx, sy) in enumerate(SPOTS):
 # the wall's own glow on the room (the wall emission itself is not light-sampled): gold + a little azure
 WL_GOLD = light("wall_glow_gold", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 3200.0, lin("#e0b456"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
 WL_AZ = light("wall_glow_azure", 'AREA', (WCX, WALL_Y - 0.25, WZ0 + WH / 2), 450.0, lin("#3b6fe0"), WW, WH, rot=(-math.pi / 2, 0, 0), glossy=False)
-# wall-washers grazing the fluted walnut on the left
-for i, wy in enumerate((0.5, 5.0, 9.5, 14.0)):
-    o, ld = light("wash_left_%d" % i, 'SPOT', (X0 + 0.6, wy, RZ - 0.7), 380.0, WARM, rot=(0, math.radians(24), 0))
-    ld.spot_size = math.radians(70); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.04
 # warm grazing washers on the dark stone either side of the order wall (scallops give the surround texture)
 for i, wx in enumerate((-9.6, -8.0, 11.4, 12.9)):
     o, ld = light("wash_back_%d" % i, 'SPOT', (wx, WALL_Y - 0.5, RZ - 0.5), 520.0 + 120 * hash01(i, 6), WARM,
@@ -703,7 +698,7 @@ for f in range(-2, NF + 4):
 # ================================================================== render settings
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'
-cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05; cy.adaptive_min_samples = 8
+cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.adaptive_min_samples = 8
 cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 try: cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.denoising_prefilter = 'ACCURATE'
 except Exception: pass
