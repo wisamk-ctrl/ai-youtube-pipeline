@@ -709,6 +709,7 @@ try:
     cy.use_fast_gi = True; cy.fast_gi_method = 'REPLACE'; cy.ao_bounces_render = 1; w.light_settings.distance = 4.0
 except Exception: pass
 cy.use_auto_tile = False; cy.seed = 11
+cy.use_light_tree = False             # ~18% faster here with no visible change (few, large lights)
 sc.render.use_persistent_data = True
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
 if A.threads: sc.render.threads_mode = 'FIXED'; sc.render.threads = A.threads
