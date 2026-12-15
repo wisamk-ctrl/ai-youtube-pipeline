@@ -116,7 +116,7 @@ Samples are small (5-50 posts a group): read these as leads to test, not laws.
 - Shorts: Arabic Mira Lab clip 253 (top). Copilot deadline 114 views with 90% viewed; OpenAI revenue 92 views, 89%.
   Altman power limits 102, Jensen at Congress 95. Model launches 13-25. Shorts brought 3 subscribers in all.
 - Episodes: Mira/NVIDIA 95, Arabic data-centres 76, Arabic UAE-80,000 63, English UAE-80,000 49, Arabic GITEX 31,
-  English GITEX 13, English data-centres 12. Arabic episodes beat their English twins in each pair except week 1.
+  English GITEX 13, English data-centres 12. Arabic beats English in all three episode pairs.
 - Why (inference): titles that list three stories ("X, Y and Z") name no single reason to click; half the viewers
   are gone by 33-37 s; the Shorts feed sends US viewers who do not subscribe to a Gulf show.
 
