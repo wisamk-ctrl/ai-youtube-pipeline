@@ -54,6 +54,9 @@ CLAUDE.md (facts traced to a source, no invented figures, no investment advice, 
 ## Packaging
 - Title: the story and why it matters, about 50 to 60 characters, no clickbait (YouTube's own test picks
   the winner on watch time). Give three title options per episode for Test & Compare.
+- The packaging check (founder 2026-12-16) tests every title and thumbnail against these rules and the packaging
+  lessons, for both editions: `python -m pipeline.publish.packaging_check reviewed/<week>`. Its report is in the
+  assemble and publish logs and on the review issue; for now it warns and never holds a publish.
 - Sign-off: one short line asking viewers to like the video if it helped, then subscribe and comment
   (founder 2026-11-29: "like", not "Hype", which this line said until then).
 - The description carries the digital-twin disclosure and "informational only, not financial advice".
