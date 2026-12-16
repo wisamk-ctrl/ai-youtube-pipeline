@@ -170,5 +170,11 @@
     "release_at": "2026-12-24T13:00:00Z",
     "status": "waiting",
     "last_check": "2026-12-16T05:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+  },
+  {
+    "week": "2026-s2e05-gulf-data-centres-en",
+    "video_id": "F-tgBjSeS3s",
+    "release_at": "2026-12-24T13:00:00Z",
+    "status": "waiting"
   }
 ]
