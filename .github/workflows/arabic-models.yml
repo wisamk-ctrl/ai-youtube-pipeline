@@ -17,6 +17,9 @@ on:
         default: ""
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -26,9 +29,13 @@ jobs:
       - name: List candidate builds
         if: inputs.mode == 'list'
         run: |
-          for q in jais falcon-arabic falcon-h1-arabic "Falcon-Arabic" jais-2 "jais gguf" "falcon arabic gguf"; do
+          for q in "jais-3" "tiiuae/falcon-h1" "tiiuae/falcon-arabic" "tiiuae/falcon3" "falcon-h1-arabic" "falcon arabic"; do
             echo "===== search: $q"
             curl -s "https://huggingface.co/api/models?search=$(printf %s "$q" | sed 's/ /%20/g')&sort=downloads&limit=25" \
               | python3 -c "import json,sys
           for m in json.load(sys.stdin): print(m['id'], m.get('downloads'), 'gated' if m.get('gated') else '', ','.join(t for t in m.get('tags',[]) if t in ('gguf','ar','text-generation','conversational')))"
           done
+          echo "===== author: tiiuae"
+          curl -s "https://huggingface.co/api/models?author=tiiuae&sort=downloads&limit=80" \
+            | python3 -c "import json,sys
+          for m in json.load(sys.stdin): print(m['id'], m.get('downloads'), 'gated' if m.get('gated') else '', ','.join(t for t in m.get('tags',[]) if t in ('gguf','ar','text-generation','conversational')))"
