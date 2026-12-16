@@ -52,7 +52,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests pyyaml anthropic
-          curl -s "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" > rel.json
+          curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" > rel.json
+          python3 -c "import json,sys;d=json.load(open('rel.json'));sys.exit(0 if isinstance(d,list) else 'GitHub API: '+str(d)[:300])"
           url=$(python3 -c "import json,sys
           for r in json.load(open('rel.json')):
               a=[x for x in r.get('assets',[]) if 'ubuntu' in x['name'] and 'x64' in x['name'] and not any(k in x['name'].lower() for k in ('vulkan','rocm','cuda','sycl','openvino','s390','arm'))]
