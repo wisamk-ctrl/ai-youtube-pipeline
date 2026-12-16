@@ -15,6 +15,9 @@ on:
       falcon:
         description: "Hugging Face GGUF repo/file for Falcon (run mode)"
         default: "tiiuae/Falcon-H1-7B-Instruct-GGUF"
+      claude:
+        description: "also run Claude on the same lines (yes/no)"
+        default: "yes"
 permissions:
   contents: read
 defaults:
@@ -49,10 +52,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests pyyaml anthropic
-          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[]|select(.name|test("bin-ubuntu-x64\\.(zip|tar\\.gz)$"))|.browser_download_url' | head -1)
+          curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/ggml-org/llama.cpp/releases/latest > rel.json
+          url=$(python3 -c "import json
+          a=[x for x in json.load(open('rel.json')).get('assets',[]) if 'ubuntu' in x['name'] and 'x64' in x['name']]
+          print('\n'.join('asset: '+x['name'] for x in a), file=__import__('sys').stderr)
+          cpu=[x for x in a if not any(k in x['name'].lower() for k in ('vulkan','rocm','cuda','sycl','openvino','s390','arm'))]
+          print(cpu[0]['browser_download_url'] if cpu else '')")
           echo "llama.cpp: $url"
+          [ -n "$url" ] || { echo "::error::no CPU build of llama.cpp for ubuntu x64 in the latest release"; exit 1; }
           mkdir -p llama && cd llama && curl -sL "$url" -o pkg && (unzip -q pkg 2>/dev/null || tar xzf pkg)
           bin=$(dirname "$(find "$PWD" -name llama-server -type f | head -1)")
+          [ -x "$bin/llama-server" ] || { echo "::error::llama-server not in the package"; exit 1; }
           echo "LLAMA_BIN=$bin" >> "$GITHUB_ENV"
       - name: Jais and Falcon
         if: inputs.mode == 'run'
@@ -74,14 +84,15 @@ jobs:
             ls -la model.gguf
             "$LLAMA_BIN/llama-server" -m model.gguf --jinja -c 8192 --port 8080 > "out/$name-server.log" 2>&1 &
             pid=$!
-            for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 5; done
+            up=""; for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && { up=1; break; }; sleep 5; done
+            [ -n "$up" ] || { echo "::error::$name: llama-server did not start"; tail -n 30 "out/$name-server.log"; exit 1; }
             python scripts/arabic_models_test.py llama "$name" "out/$name.json" || echo "::warning::$name failed"
             kill $pid || true; wait $pid 2>/dev/null || true
             tail -n 5 "out/$name-server.log"
             rm -f model.gguf
           done
       - name: Claude
-        if: inputs.mode == 'run'
+        if: inputs.mode == 'run' && inputs.claude == 'yes'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/arabic_models_test.py claude claude out/claude.json
