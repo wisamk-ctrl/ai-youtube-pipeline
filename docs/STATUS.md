@@ -123,8 +123,8 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   two, then change only the lines the founder picks.
 - **New B-roll for the refresh (16 Dec):** voice-ai-core, release-hold-gate, team-workshop, agent-training-room and
   share-order-book (refined) are in the clip library; name them by key for the lines they cover.
-- **Open for the founder:** notes on the draft; the opinion section (still `[DRAFT VIEW: founder to confirm]`); verified
-  photos, or name cards, for Brad Smith (the current photo shows two men) and Dario Amodei.
+- **Open for the founder:** notes on the draft; the opinion section (still `[DRAFT VIEW: founder to confirm]`); the photos
+  stay as they are (founder 2026-12-16: group photos are fine for well-known figures).
 
 ## This week: a GITEX GLOBAL 2026 wrap-up video on Friday 11 Dec (founder 2026-12-08)
 - **Dates:** GITEX GLOBAL runs in Dubai from 7 to 11 Dec: the Summit on 7 Dec at DWTC, then the expo from 8 to 11 Dec at Expo City.

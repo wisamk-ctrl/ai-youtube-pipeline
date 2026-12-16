@@ -143,5 +143,5 @@ use a card or chart, never filler.
   refuses it before rendering.
 - **A line longer than about 9 seconds gets two shot markers**, each with its own on-topic picture. A long shot is
   cut in two, and the second part needs a picture of its own.
-- **People's photos are pinned before the draft**, one person per photo (`config/photo_pins.yaml`). A two-person
-  photo under one name is ambiguous.
+- **People's photos are pinned before the draft** (`config/photo_pins.yaml`). A group photo is fine for a
+  well-known figure the audience recognises, such as Brad Smith or Dario Amodei (founder 2026-12-16).
