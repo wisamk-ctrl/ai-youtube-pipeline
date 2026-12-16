@@ -73,19 +73,26 @@ jobs:
         env:
           JAIS: ${{ inputs.jais }}
           FALCON: ${{ inputs.falcon }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}   # gated models (Jais 2): accept the terms on the model page first
         run: |
           export LD_LIBRARY_PATH="$LLAMA_BIN:${LD_LIBRARY_PATH:-}"
           mkdir -p out
+          auth0=(); [ -n "$HF_TOKEN" ] && auth0=(-H "Authorization: Bearer $HF_TOKEN")
           for pair in "jais=$JAIS" "falcon=$FALCON"; do
             name=${pair%%=*}; repo=${pair#*=}
-            file=$(curl -s "https://huggingface.co/api/models/$repo" | python3 -c "import json,sys
+            file=$(curl -s "${auth0[@]}" "https://huggingface.co/api/models/$repo" | python3 -c "import json,sys
           fs=[s['rfilename'] for s in json.load(sys.stdin).get('siblings',[]) if s['rfilename'].endswith('.gguf')]
           pick=[f for f in fs if 'q4_k_m' in f.lower()] or [f for f in fs if 'q4' in f.lower()] or fs
           print(sorted(pick)[0] if pick else '')")
             echo "$name: $repo/$file"
             [ -n "$file" ] || { echo "::warning::$name: no GGUF file in $repo"; continue; }
-            curl -sL "https://huggingface.co/$repo/resolve/main/$file" -o model.gguf
+            auth=(); [ -n "$HF_TOKEN" ] && auth=(-H "Authorization: Bearer $HF_TOKEN")
+            curl -sL "${auth[@]}" "https://huggingface.co/$repo/resolve/main/$file" -o model.gguf
             ls -la model.gguf
+            if [ "$(stat -c %s model.gguf)" -lt 1000000 ]; then
+              echo "::error::$name: $repo did not download ($(head -c 200 model.gguf)). A gated model needs its terms accepted on Hugging Face and the HF_TOKEN secret."
+              continue
+            fi
             "$LLAMA_BIN/llama-server" -m model.gguf --jinja --reasoning-format none -c 8192 --port 8080 > "out/$name-server.log" 2>&1 &
             pid=$!
             up=""; for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && { up=1; break; }; sleep 5; done
