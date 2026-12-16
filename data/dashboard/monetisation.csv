@@ -1,7 +1,7 @@
 tier,metric,current,target,window,per_day,needed_per_day,eta
 Fan funding,Subscribers,66,500,now,2.0,,2027-07-21
-Fan funding,Watch hours (long videos),23.8,3000,12 months,0.74,,over 3 years at this pace
-Fan funding,Shorts views,2006,3000000,90 days,69.79,33333,not at this pace
+Fan funding,Watch hours (long videos),25.6,3000,12 months,0.81,,over 3 years at this pace
+Fan funding,Shorts views,2077,3000000,90 days,72.32,33333,not at this pace
 Ad revenue,Subscribers,66,1000,now,2.0,,2028-03-27
-Ad revenue,Watch hours (long videos),23.8,4000,12 months,0.74,,over 3 years at this pace
-Ad revenue,Shorts views,2006,10000000,90 days,69.79,111111,not at this pace
+Ad revenue,Watch hours (long videos),25.6,4000,12 months,0.81,,over 3 years at this pace
+Ad revenue,Shorts views,2077,10000000,90 days,72.32,111111,not at this pace
