@@ -52,9 +52,13 @@ def ask_llama(system: str, line: str) -> str:
 
 
 def ask_claude(system: str, line: str, client, model: str) -> str:
-    resp = client.messages.create(model=model, max_tokens=600, system=system,
+    # The writer model can think before it answers; 600 tokens left some lines empty or cut off (2026-12-16).
+    resp = client.messages.create(model=model, max_tokens=4000, system=system,
                                   messages=[{"role": "user", "content": line}])
-    return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
+    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
+    if resp.stop_reason == "max_tokens" or not text:
+        return f"(no answer: stopped at {resp.stop_reason}) " + text
+    return text
 
 
 def main(kind: str, name: str, out: Path) -> None:
