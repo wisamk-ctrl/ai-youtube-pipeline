@@ -1,0 +1,34 @@
+name: arabic-models
+# Blind test of Arabic models (founder 2026-12-16): Jais and Falcon translate the same English lines into the show's
+# Jordanian Arabic as Claude does; the founder judges the three versions without knowing which is which.
+# mode=list prints the Jais / Falcon builds on Hugging Face that a CPU runner can load (GGUF).
+# mode=run translates tests/fixtures/arabic_models/lines.json with each model and uploads the outputs.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list or run"
+        default: list
+      jais:
+        description: "Hugging Face GGUF repo/file for Jais (run mode)"
+        default: ""
+      falcon:
+        description: "Hugging Face GGUF repo/file for Falcon (run mode)"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: List candidate builds
+        if: inputs.mode == 'list'
+        run: |
+          for q in jais falcon-arabic falcon-h1-arabic "Falcon-Arabic" jais-2 "jais gguf" "falcon arabic gguf"; do
+            echo "===== search: $q"
+            curl -s "https://huggingface.co/api/models?search=$(printf %s "$q" | sed 's/ /%20/g')&sort=downloads&limit=25" \
+              | python3 -c "import json,sys
+          for m in json.load(sys.stdin): print(m['id'], m.get('downloads'), 'gated' if m.get('gated') else '', ','.join(t for t in m.get('tags',[]) if t in ('gguf','ar','text-generation','conversational')))"
+          done
