@@ -1899,3 +1899,15 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Refinement in one targeted pass works.** The founder asked for one on share-order-book. A written list (light and
   fill the empty side; bars filled by gold streams, not a chart; a real LED pixel grid; dressed desks) fixed it in one
   round. The new master replaced v1 under the same asset name, so the library key and link did not change.
+
+## Arabic captions showed their closing bracket or quote at the front (2026-12-16, W51 draft)
+- **Cause:** libass lays a line out left to right unless the style says otherwise, so in 24 of W51's 258 captions «(Claude)»
+  or a closing «»» at the end of the line jumped to its start. The caption style never set a direction, so earlier
+  Arabic episodes and Shorts with burned-in captions are likely to have it too.
+- **Fix:** `TEXT_DIRECTION` (`Encoding=-1`, direction read from the text) in every burned-in style (`pipeline/post/subtitles.py`,
+  `shorts.py`); `pieces.VERSION` 2, so pieces kept with the old captions are encoded again. Enforced by
+  `tests/test_caption_direction.py`, which draws real captions where ffmpeg has libass.
+- **A short quoted phrase never breaks** across two lines of a title card (`keep_quotes_whole`).
+- **An on-screen label goes before the sentence it belongs to.** Placed after it, the label stays up over the next subject.
+- **A green render does not refresh the preview.** Without `chain`, `preview-media` keeps the previous draft: take the video
+  from the run's own artifact.

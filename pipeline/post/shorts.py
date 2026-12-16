@@ -496,10 +496,11 @@ def filter_graph(span_s: float, mid_y: int, srt: Path | None, font: str, fps: in
          "[m1][1:v]overlay=0:0:shortest=1" + (f":enable='gte(t,{clean:.3f})'" if clean else "") + "[m2]"]
     last = "m2"
     if srt:
+        from pipeline.post.subtitles import TEXT_DIRECTION
         path = str(srt).replace("\\", "\\\\").replace(":", "\\:")
         style = (f"PlayResX={W},PlayResY={H},FontName={font},FontSize=64,PrimaryColour=&H00F4F1EA,BorderStyle=4,"   # one box per line, as the episode
                  f"Outline=12,OutlineColour=&HFF000000,BackColour=&H50201209,Shadow=0,Alignment=2,"
-                 f"MarginV={H - (mid_y + mid_h) - 330},MarginL=80,MarginR=80")
+                 f"MarginV={H - (mid_y + mid_h) - 330},MarginL=80,MarginR=80,{TEXT_DIRECTION}")
         g.append(f"[m2]subtitles='{path}':original_size={W}x{H}:force_style='{style}'[m3]")
         last = "m3"
     lead = f"start_mode=clone:start_duration={hook}:" if hook else ""
