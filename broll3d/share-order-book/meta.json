@@ -1,7 +1,7 @@
 {
   "slug": "share-order-book",
-  "key": "glass order wall filling with gold allocation bars, night hall",
-  "says": "An empty allocation hall at night. Rows of trading desks with dark monitors face a huge glass wall, and the wall holds three abstract order books. In each row, an azure demand bar slides in, then a gold allocation bar grows into it and settles. Then the row fades and a new order arrives. The books keep filling while the room sleeps: demand comes in and shares are handed out.",
+  "key": "glass order wall filling with gold allocation bars, trading hall",
+  "says": "An empty trading hall at night, seen in three-quarter view. A huge glass wall holds four abstract order books. In each row an azure demand bar slides in, then a gold allocation bar grows into it and settles; then the row fades and a new order arrives. The gold and azure reflect in the polished black stone floor, while desks with dark monitors wait in the shadows. Demand comes in and shares are handed out while the room sleeps.",
   "topics": [
     "IPO share allocation",
     "sovereign wealth funds ordering shares",
@@ -19,15 +19,17 @@
   "fps": 30,
   "loop": true,
   "samples": 16,
-  "sec_per_frame_1080": null,
-  "sec_per_frame_1440": null,
+  "sec_per_frame_1080": 89,
+  "sec_per_frame_1440": 73,
   "version": 3,
   "colours": [
     "#D9B13B (gold allocation bars: the one thing that matters)",
-    "#3B82F6 (azure demand bars and end caps)",
-    "#22D3EE (small investor dots at the start of each row, a few PC status LEDs)",
-    "#F59E0B (a few PC status LEDs)",
-    "warm white 3000K (downlight pools on the desks, wall-washers on the walnut)",
-    "indigo #4C46C8 ambient and #4A5FD8 city glow through the windows"
-  ]
+    "#3B82F6 (azure demand bars, the wall's azure spill)",
+    "#22D3EE / #F59E0B (tiny PC status LEDs under the desks)",
+    "warm white 3000K (downlights over the desks, wall-washer scallops on the dark stone surround)",
+    "indigo #4C46C8 ambient fill and #4A5FD8 city glow through the windows, indigo mist veil"
+  ],
+  "timing_note": "GitHub runner via gh_preview.sh at 16 spp (adaptive 0.06, min 8, OIDN albedo+normal ACCURATE, light tree off). Final build: 2560x1440 frame 150 = 73 s; 1920x1080 stills = 86-93 s on a slower runner in the run before it. Runner class varies about 1.5x (an earlier, heavier build took 97 s and 147 s for the same 1440 frame), so expect about 73-110 s at 1440p.",
+  "lens": "40mm f/2.0, 7 blades, focus on the left-centre of the order wall (~24 m); slow closed dolly 0.55 m sideways, 0.3 m push",
+  "loop_check": "frames 298, 299, 300, 1, 2 at 640x360: zoomed crops of the order wall compared by eye, and frame-to-frame differences on the wall region: 300->1 mean 2.38/255 (p99.5 22), the same as the normal steps 298->299 (2.35, 23) and 1->2 (2.40, 23); the fading and growing rows continue smoothly across the seam"
 }

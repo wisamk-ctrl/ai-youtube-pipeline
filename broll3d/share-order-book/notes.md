@@ -21,7 +21,7 @@
 - Each wall row runs n = 1 or 2 whole cycles per loop: c = fract(ph*n + offset). Its sizes are re-drawn per cycle from hash(row, floor(ph*n + offset) mod n), and they change only while the row is fully dark.
 - Zero-length bars are gated off, so no sliver pops in at the start of a cycle.
 
-**Speed (GitHub runner, 16 spp, adaptive 0.06, OIDN albedo+normal ACCURATE):** see meta.json. The runner class varies by about 1.5x (the same frame took 97 s and 147 s on two runs before the light-tree change). Turning off the light tree saved about 18% locally with no visible change.
+**Speed (GitHub runner, 16 spp, adaptive 0.06, OIDN albedo+normal ACCURATE, light tree off):** 73 s per frame at 2560x1440 for the final build; 1080p stills took 86-93 s on a slower runner. The runner class varies by about 1.5x. Two changes cut the time by about 40% in local A/B tests with no visible change: turning off the light tree, and simplifying the far walnut, stone and granite shaders (no wave or voronoi, low noise detail, no bump where it cannot be seen).
 
 ## Fixed during look-dev / self-review
 1. **The wall read as a flat spreadsheet seen straight on (coordinator review).**
