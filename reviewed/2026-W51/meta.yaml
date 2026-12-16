@@ -1,3 +1,10 @@
 # W51 Arabic edition: Sunday 20 December at 18:00 Gulf, one hour after the English at 17:00 (founder 2026-12-14,
 # as W50). The English edition's meta.yaml takes release_at "2026-12-20T13:00:00Z" once it is translated.
 release_at: "2026-12-20T14:00:00Z"
+# Founder 2026-12-16 (packaging benchmark, mock-ups): one story in the title, and a different picture per edition.
+# thumbnail.jpg here is «غير مؤكد» with «منخفض» crossed out; the English one (reviewed/2026-W51-en/) is ON HOLD.
+# thumbnail_b.jpg is the former ring card, for Test & Compare. phase translate keeps the *_en fields below.
+episode_title_ar: "لماذا أجّلت أنثروبيك نموذجها القادم؟"
+episode_title_en: "Why Anthropic Is Delaying Its Next AI Model"
+thumbnail_text_en: "ON HOLD"
+hashtags: ["#الذكاء_الاصطناعي", "#تكنولوجيا", "#الخليج"]
