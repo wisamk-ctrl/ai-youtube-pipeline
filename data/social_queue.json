@@ -4210,5 +4210,47 @@
     },
     "after": "2026-12-13-brk-ai-safety-insiders-lawmakers-en#1",
     "after_minutes": 0
+  },
+  {
+    "id": "2026-12-16-brk-google-gemini-titanium-en#1",
+    "week": "2026-12-16-brk-google-gemini-titanium-en",
+    "lang": "en",
+    "file": "2026-12-16-brk-google-gemini-titanium-en-short-01.mp4",
+    "url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-16-brk-google-gemini-titanium-en/2026-12-16-brk-google-gemini-titanium-en-short-01.mp4",
+    "title": "Google Launches Gemini Titanium",
+    "due": "2026-12-16T22:54:52Z",
+    "question": "Would your security team let AI write its patches?",
+    "answer": "Our pick: yes, because Google says Titanium also tests whether flaws can be exploited before patching.",
+    "variant": "C",
+    "cover": "2026-12-16-brk-google-gemini-titanium-en-short-01-cover.png",
+    "cover_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-16-brk-google-gemini-titanium-en/2026-12-16-brk-google-gemini-titanium-en-short-01-cover.png",
+    "cover_jpg": "2026-12-16-brk-google-gemini-titanium-en-short-01-cover.jpg",
+    "cover_jpg_url": "https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/social-2026-12-16-brk-google-gemini-titanium-en/2026-12-16-brk-google-gemini-titanium-en-short-01-cover.jpg",
+    "approved": true,
+    "captions": {
+      "youtube": "Would your security team let AI write its patches? Answer in the comments.\n\nGoogle Launches Gemini Titanium\n\nLatest full episode: https://youtu.be/sTbbYVGVeFk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\nPartnerships: aithisweek.partnerships@gmail.com\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Shorts #Google #GeminiTitanium #Cybersecurity",
+      "instagram": "Would your security team let AI write its patches? Answer in the comments.\n\nGoogle Launches Gemini Titanium\n\nFull episode on YouTube: link in bio\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Google #GeminiTitanium #Cybersecurity #UAE #SaudiArabia",
+      "facebook": "Would your security team let AI write its patches? Answer in the comments.\n\nGoogle Launches Gemini Titanium\n\nLatest full episode: https://youtu.be/sTbbYVGVeFk\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Google #GeminiTitanium #Cybersecurity",
+      "tiktok": "Would your security team let AI write its patches? Answer in the comments.\n\nGoogle Launches Gemini Titanium\n\nNote: this episode is presented by Wissam's AI digital twin, with his consent. Informational only; not investment or legal advice.\n\n#Google #GeminiTitanium #Cybersecurity #AI #CyberSecurity",
+      "linkedin": "Google says its new cyber AI helped uncover more than 100 previously unknown critical flaws. Gemini Titanium is designed to find software vulnerabilities, test whether they can be exploited and write patches, and direct access is limited to a small group of vetted partners. Google DeepMind's Raluca Ada Popa says five outside researchers found the flaws in a 48-hour test, while Wells Fargo expects cyber-related AI spending to rise sixfold by 2031. For Gulf organisations, the question is how far security teams will trust AI to find and fix their weaknesses.\n\nMore on this in Sunday's episode of AI This Week.\nLatest full episode: https://youtu.be/D6PsiGxf1a4\nChannel: https://www.youtube.com/@AIThisWeekME\nFollow us: Instagram: https://www.instagram.com/aithisweekme · TikTok: https://www.tiktok.com/@aithisweek\n\nPresented by my AI digital twin, with my consent. Informational only.\n\n#AI #EnterpriseAI #GCC"
+    },
+    "posts": {
+      "youtube": {
+        "status": "queued"
+      },
+      "instagram": {
+        "status": "queued"
+      },
+      "facebook": {
+        "status": "queued"
+      },
+      "tiktok": {
+        "status": "queued"
+      },
+      "linkedin": {
+        "status": "queued"
+      }
+    },
+    "held": "2026-12-15-brk-ai-encryption-weaknesses-en#1 went out Wed 15:26 UTC; one clip per 20 h"
   }
 ]
