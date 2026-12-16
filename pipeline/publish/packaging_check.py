@@ -441,6 +441,9 @@ def _check_image(pkg: Package, side: str, rel: str, root: Path) -> None:
     path = Path(rel) if Path(rel).is_absolute() else root / rel
     try:
         f = image_facts(path)
+    except ImportError:  # the light test environment has no Pillow; the render image has it
+        pkg.add(CONSIDER, f"thumbnail_{side.lower()}_image", f"{rel} not measured: Pillow is not installed here")
+        return
     except Exception as exc:  # noqa: BLE001 — a broken image is a finding, not a crash
         pkg.add(FAIL, f"thumbnail_{side.lower()}_image", f"{rel} cannot be read as an image ({exc})")
         return

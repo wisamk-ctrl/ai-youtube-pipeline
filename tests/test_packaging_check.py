@@ -6,7 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 import yaml
-from PIL import Image, ImageDraw
 
 from pipeline.publish import packaging_check as pc
 
@@ -25,6 +24,7 @@ def _week(root: Path, name: str, plan: dict | None = None, meta: dict | None = N
 
 def _photo(path: Path, size=(1920, 1080), seed=1) -> None:
     """A picture behind words: many tones."""
+    Image = pytest.importorskip("PIL.Image")
     rnd = random.Random(seed)
     im = Image.new("RGB", (192, 108))
     im.putdata([tuple(rnd.randrange(256) for _ in range(3)) for _ in range(192 * 108)])
@@ -33,6 +33,8 @@ def _photo(path: Path, size=(1920, 1080), seed=1) -> None:
 
 def _card(path: Path, size=(1920, 1080)) -> None:
     """A flat text card: two tones."""
+    Image = pytest.importorskip("PIL.Image")
+    ImageDraw = pytest.importorskip("PIL.ImageDraw")
     im = Image.new("RGB", size, (240, 236, 250))
     ImageDraw.Draw(im).rectangle((300, 500, 1600, 800), fill=(30, 10, 70))
     im.save(path, "JPEG", quality=90)
@@ -150,6 +152,7 @@ def test_the_founders_pick_wins_over_the_generated_thumbnail(tmp_path):
 
 
 def test_an_image_over_2_mb_fails(tmp_path):
+    Image = pytest.importorskip("PIL.Image")
     d = _week(tmp_path, "2099-W07-en", plan={"episode_title_en": "One Story", "thumbnail_text_en": "WHY?"})
     rnd = random.Random(3)
     im = Image.frombytes("RGB", (1920, 1080), bytes(rnd.getrandbits(8) for _ in range(1920 * 1080 * 3)))
