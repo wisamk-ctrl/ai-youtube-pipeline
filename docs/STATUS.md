@@ -121,6 +121,8 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - **Friday's scheduled run** (`weekly.yml` cron, 06:00 UTC = 10:00 Gulf) ingests the week's news and drafts a fresh
   script in `output/2026-W51/`. `reviewed/2026-W51/script.md` (the approved words) is not overwritten: compare the
   two, then change only the lines the founder picks.
+- **New B-roll for the refresh (16 Dec):** voice-ai-core, release-hold-gate, team-workshop, agent-training-room and
+  share-order-book (refined) are in the clip library; name them by key for the lines they cover.
 - **Open for the founder:** notes on the draft; the opinion section (still `[DRAFT VIEW: founder to confirm]`); verified
   photos, or name cards, for Brad Smith (the current photo shows two men) and Dario Amodei.
 
