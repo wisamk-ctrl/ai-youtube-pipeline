@@ -52,7 +52,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests pyyaml anthropic
-          curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/ggml-org/llama.cpp/releases/latest > rel.json
+          curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest > rel.json
+          python3 -c "import json;d=json.load(open('rel.json'));print('release:', d.get('tag_name'), d.get('message',''), len(d.get('assets',[])), 'assets');[print(' ', a['name']) for a in d.get('assets',[])]"
           url=$(python3 -c "import json
           a=[x for x in json.load(open('rel.json')).get('assets',[]) if 'ubuntu' in x['name'] and 'x64' in x['name']]
           print('\n'.join('asset: '+x['name'] for x in a), file=__import__('sys').stderr)
