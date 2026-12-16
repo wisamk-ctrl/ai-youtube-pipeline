@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-16 22:46 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Google says Gemini Titanium helped find over 100 critical flaws.  ← CNBC (c7aeeb00af)
+- (2) Raluca Ada Popa says five outside researchers did it in 48 hours.  ← CNBC (c7aeeb00af)
+- (3) What could this mean for Gulf security teams?  ← CNBC (c7aeeb00af)
+- (4) Google says Titanium finds vulnerabilities, tests exploits and writes patches.  ← CNBC (c7aeeb00af)
+- (5) Popa says adversaries already use agents to chain exploits.  ← CNBC (c7aeeb00af)
+- (6) Google limits direct access to a small group of vetted partners.  ← CNBC (c7aeeb00af)
+- (7) Wells Fargo expects cyber AI spending to rise sixfold by 2031.  ← CNBC (c7aeeb00af)
+- (8) Would your security team let AI write its patches?  ← regional line, no facts
