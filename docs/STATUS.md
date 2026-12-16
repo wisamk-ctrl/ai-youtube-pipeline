@@ -121,6 +121,11 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
 - **Friday's scheduled run** (`weekly.yml` cron, 06:00 UTC = 10:00 Gulf) ingests the week's news and drafts a fresh
   script in `output/2026-W51/`. `reviewed/2026-W51/script.md` (the approved words) is not overwritten: compare the
   two, then change only the lines the founder picks.
+- **New packaging (founder 2026-12-16, audio approved):** one-story title, a cold open that stays on the Anthropic delay,
+  its question answered in the story, the host line at the start of his view, thumbnails ON HOLD (English) and
+  «غير مؤكد» (Arabic) with the ring card as B. `meta.yaml` carries the English title for phase translate. The lines are
+  voiced (run 49738689081); no render yet. This episode only: the show's rules are unchanged, so the opening check
+  flags the host line's place. If Friday's news changes the lead, the title, thumbnails and opening change with it.
 - **Open for the founder:** notes on the draft; the opinion section (still `[DRAFT VIEW: founder to confirm]`); verified
   photos, or name cards, for Brad Smith (the current photo shows two men) and Dario Amodei.
 
