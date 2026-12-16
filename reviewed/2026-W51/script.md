@@ -134,7 +134,7 @@
 [Visual: stock data center corridor, blue light]
 وقصة حماية الأوزان بترفع السقف لأي تشغيل جوّا البلد، سيادي أو على سيرفرات الشركة نفسها.
 
-[Visual: stock professional working on a laptop in an office, soft light]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 وإذا إنت بتستخدم كلود بشغلك؟ الموديل الجاي ممكن يتأخّر عليك شوي.
 
 [Visual: title شو نراقب بعدين؟]
@@ -213,13 +213,13 @@
 [Visual: stock glowing circuit board animation with signals]
 ومنها سقف لسرعة الموديلات بتطوير حالها بحالها.
 
+[On-Screen Text: سقف التطوير الذاتي: 60 إلى 90 يوم (بحسب التقرير)]
+
 وبحسب التقرير، السقف المقترح بين 60 يوم
 
 [Pause]
 
 و90 يوم.
-
-[On-Screen Text: سقف التطوير الذاتي: 60 إلى 90 يوم (بحسب التقرير)]
 
 والتالتة مايكروسوفت{Microsoft}.
 
@@ -285,7 +285,7 @@
 
 بحسب جريدة ذا ناشونال{The National}، صناديق ثروة سيادية من حوالين العالم رايحة على ميامي.
 
-[Visual: stock Miami Beach waterfront skyline, aerial at sunset]
+[Visual: title منتدى آي تونتي في ميامي]
 السبب منتدى استثمار اسمه آي تونتي{I20}، بيصير جنب قمة مجموعة العشرين.
 
 الجهة المنظّمة، معهد صناديق الثروة السيادية، بتستهدف
