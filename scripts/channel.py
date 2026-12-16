@@ -414,12 +414,16 @@ def report(keep: bool = True) -> None:
     # days (YouTube Analytics lags, and needs enough views), so taking just the newest two left both charts empty
     # from 11 to 14 Dec 2026 while older episodes had curves.
     eps = [v for v in vids if v["status"].get("privacyStatus") != "private"
-           and seconds(v["contentDetails"].get("duration")) > 180][:8]
-    curves, opening = [], []     # the report charts the two newest; the first-minute page keeps every one
-    for v in eps:
+           and seconds(v["contentDetails"].get("duration")) > 180]
+    # The report charts the two newest of the last 8; the first-minute page keeps every curve in the last 24 (on
+    # 16 Dec 2026 only 2 of the newest 8 had one: a new or little-watched episode has no curve).
+    eps, older = eps[:8], eps[8:24]
+    curves, opening = [], []
+    for v in eps + older:
         c = retention_curve(tok, v["id"])
         if c:
-            curves.append((v["snippet"]["title"][:50], c, seconds(v["contentDetails"].get("duration"))))
+            if v in eps:
+                curves.append((v["snippet"]["title"][:50], c, seconds(v["contentDetails"].get("duration"))))
             opening.append((v, c))
     from pipeline.publish import first_minute   # founder 2026-12-16: where viewers leave, for the script writer
     from pipeline.publish.dashboard import chapters
