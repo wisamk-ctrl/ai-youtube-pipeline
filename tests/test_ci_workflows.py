@@ -288,3 +288,24 @@ def test_the_failure_alert_does_not_claim_the_pipeline_never_ran():
     text = (WF / "weekly.yml").read_text(encoding="utf-8")
     assert "the job failed before the pipeline ran); see the run log" not in text
     assert "may contain secret" in text
+
+
+def test_the_video_tests_run_on_github_and_may_not_skip():
+    """2026-12-16: the bare `tests` job has no ffmpeg or browser, so about 100 tests were skipped on every pull request
+    and no job ran them. `video-tests` runs the suite in the render image and fails when a video test skips."""
+    jobs = _wf("tests.yml")["jobs"]
+    bare = str(jobs["tests"]["steps"])
+    assert "container" not in jobs["tests"] and "ffmpeg fonts" not in bare        # the posting job's machine, as before
+    job = jobs["video-tests"]
+    assert job["container"]["image"] == "${{ needs.image.outputs.ref }}" and "!cancelled()" in job["if"]
+    assert job["permissions"] == {"contents": "read", "packages": "read"}
+    run = next(s["run"] for s in job["steps"] if "pytest" in str(s.get("run", "")))
+    skips = re.search(r'grep -E "(\^SKIPPED[^"]+)"', run)[1]
+    for line in ("SKIPPED [3] tests/a.py:1: needs ffmpeg with libass", "SKIPPED [1] tests/a.py:1: needs Chromium",
+                 "SKIPPED [1] tests/a.py:1: ffmpeg not installed", "SKIPPED [1] tests/a.py:1: no renderer: x",
+                 "SKIPPED [1] tests/a.py:1: could not import 'PIL.Image': No module named 'PIL'"):
+        assert re.search(skips, line), line
+    assert not re.search(skips, "SKIPPED [1] tests/a.py:1: node not installed")
+    installs = " ".join(str(s.get("run", "")) for s in job["steps"] if "outputs.ref == ''" in str(s.get("if", "")))
+    for part in ("requirements.lock", "ffmpeg fonts-noto-core", "playwright install --with-deps chromium"):
+        assert part in installs, part                                             # no image: the same tools, installed
