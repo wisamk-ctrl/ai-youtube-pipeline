@@ -43,9 +43,9 @@ def ask_llama(system: str, line: str) -> str:
     r.raise_for_status()
     msg = r.json()["choices"][0]["message"]
     raw = ((msg.get("content") or "") + "").strip()
-    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
-    if "<think>" in text:                 # thinking never closed: keep its start so the log shows what happened
-        return "(no answer: still reasoning) " + text.split("<think>", 1)[1].strip()[:150]
+    text = re.sub(r"<(ifm\|)?think>.*?</(ifm\|)?think>", "", raw, flags=re.S).strip()   # Jais-3 tags: <ifm|think>
+    if re.search(r"<(ifm\|)?think>", text):   # thinking never closed: keep its start so the log shows what happened
+        return "(no answer: still reasoning) " + re.split(r"<(?:ifm\|)?think>", text, 1)[1].strip()[:150]
     if not text:
         return "(no answer: empty) " + (msg.get("reasoning_content") or "")[:150]
     return text
