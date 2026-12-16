@@ -211,6 +211,11 @@ def short_title(text: str, limit: int = 60) -> str:
     return cut + "…"
 
 
+def keep_quotes_whole(text: str, limit: int = 20) -> str:
+    """A short «quoted phrase» never breaks across two lines (W51 draft: «غير / مؤكد»)."""
+    return re.sub(r"«[^«»]+»", lambda m: m[0].replace(" ", "\u00a0") if len(m[0]) <= limit else m[0], text)
+
+
 def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
     """A story opener: the headline set left like a front page, one accent rule under it. Type shrinks for long
     text so a headline fits in about three lines (founder 2026-11-21: the 6:47 card was cluttered)."""
@@ -220,7 +225,7 @@ def title_html(text: str, w: int, h: int, theme: Theme | None = None) -> str:
     css = f""".t{{position:absolute;inset:0;padding:0 {w * 0.08:.0f}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:{h * 0.04:.0f}px}}
 .p{{font:800 {round(h * scale)}px/1.05 {t.display};letter-spacing:-.035em;text-align:start;max-width:{w * 0.8:.0f}px}}
 .bar{{width:{w * 0.09:.0f}px;height:{h * 0.01:.0f}px;background:{t.bar};transform-origin:left}}"""
-    return _page(f'<div class="t"><div class="p" dir="auto">{html.escape(text)}</div><div class="bar"></div></div>', w, h, css,
+    return _page(f'<div class="t"><div class="p" dir="auto">{html.escape(keep_quotes_whole(text))}</div><div class="bar"></div></div>', w, h, css,
                  theme=t)
 
 

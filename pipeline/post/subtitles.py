@@ -354,6 +354,10 @@ def _font() -> str:
     return ARABIC_FONTS[-1]
 
 
+# libass lays every line out left to right unless told to read the direction from the text; an Arabic line then showed
+# its closing bracket or quote at the front (W51 draft, 2026-12-16). Part of every burned-in caption style.
+TEXT_DIRECTION = "Encoding=-1"
+
 _LATIN_RUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9.%+\-]*(?:[ .\-][A-Za-z0-9][A-Za-z0-9.%+\-]*)*")
 
 
@@ -453,7 +457,8 @@ def burn_in(video: Path, srt: Path, dest: Path, font_size: int = 54, audio: Path
     scale = h / 1080
     style = (f"PlayResX={w},PlayResY={h},FontName={_font()},FontSize={round(font_size * scale)},PrimaryColour=&H00F4F1EA,"
              f"BorderStyle=4,Outline={max(1, round(10 * scale))},OutlineColour=&HFF000000,BackColour=&H50201209,"
-             f"Shadow=0,MarginV={round(56 * scale)},MarginL={round(120 * scale)},MarginR={round(120 * scale)},Alignment=2")
+             f"Shadow=0,MarginV={round(56 * scale)},MarginL={round(120 * scale)},MarginR={round(120 * scale)},Alignment=2,"
+             f"{TEXT_DIRECTION}")
     iso = _isolated_srt(srt, dest.with_suffix(".isolated.srt"))
     if cards and drop_question_echo(iso, cards):   # the question bar already shows those words
         log.info("Captions: a question's caption left out where its bar shows the same words")
@@ -536,7 +541,7 @@ def cut_short(video: Path, start: float, end: float, dest: Path, srt: Path | Non
     vf = "crop=ih*9/16:ih,scale=1080:1920"
     if srt:
         srt_path = str(srt).replace("\\", "\\\\").replace(":", "\\:")
-        vf += f",subtitles='{srt_path}':force_style='FontName={_font()},FontSize=28,Alignment=2,MarginV=160'"
+        vf += f",subtitles='{srt_path}':force_style='FontName={_font()},FontSize=28,Alignment=2,MarginV=160,{TEXT_DIRECTION}'"
     _ffmpeg("-ss", f"{start:.2f}", "-to", f"{end:.2f}", "-i", str(video), "-vf", vf,
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", str(dest))
     return dest
