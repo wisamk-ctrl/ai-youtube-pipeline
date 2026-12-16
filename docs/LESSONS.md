@@ -1874,3 +1874,28 @@ Merged together for one review, two faults appeared that no single branch had.
   (`short_cover.cover_footage`, tests in `tests/test_short_cover.py`).
 - **A photo cover's PNG can pass YouTube's 2 MB limit** (Copilot, 2.08 MB). `set_short_cover` now sends the JPEG copy
   beside it instead (`test_an_oversize_png_cover_is_sent_as_its_jpeg_copy`).
+
+## Five new B-roll clips from the W51 gaps (2026-12-15/16)
+- **Clips added:** voice-ai-core, release-hold-gate, team-workshop, agent-training-room and share-order-book are on
+  broll-v3 and in `config/clip_library.yaml`. They cover the W51 lines that fell to filler: AI voices, a paused model
+  release, Gulf teams, talent training and share allocations. Name them by key in `[Visual: stock <key>]`.
+- **People stay silhouettes.** In look-dev every scene with people first came out as clay mannequins: smooth bald
+  heads, thin necks, a figure in a thobe like a statue. What fixed it:
+  - light linking so the room lights miss the people, who are lit only by screens, windows and a rim;
+  - strand-like hair and real cloth folds;
+  - shallow depth of field;
+  - dropping any figure that still reads as a sculpture.
+
+  Review people at 100% zoom before landing a scene.
+- **Two records at once collide.** Two render runs that finish close together both write `broll/catalog.yaml` and
+  `config/clip_library.yaml`. The second run's "Save the catalogue" step fails with a merge conflict, although its
+  master is on the release. The next run records the whole release again and heals it. To fix it by hand, run
+  `python scripts/broll_publish.py --from-release v3` and commit.
+- **A runner chunk shifts the grain.** A seam diff about twice its neighbours, spread evenly over the whole frame
+  (static walls included), is the denoise grain of a chunk rendered on another runner. It is invisible. A real pop is
+  local: zoom on what moves.
+- **Render time varies about 2x by runner CPU.** For example, 71 s vs 139 s per 1440p frame for the same scene. The
+  slowest chunk sets when the master lands. The 300-minute job limit was never at risk.
+- **Refinement in one targeted pass works.** The founder asked for one on share-order-book. A written list (light and
+  fill the empty side; bars filled by gold streams, not a chart; a real LED pixel grid; dressed desks) fixed it in one
+  round. The new master replaced v1 under the same asset name, so the library key and link did not change.
