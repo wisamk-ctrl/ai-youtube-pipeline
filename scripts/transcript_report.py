@@ -20,7 +20,9 @@ def ts(x: float) -> str:
     return f"{int(x // 60)}:{int(x % 60):02d}"
 
 
-def main(week_dir: str) -> str:
+def compare(week_dir: str | Path) -> dict:
+    """What was heard against what was approved, as data (the x10 review's draft stage reads it too):
+    {"script", "heard", "ratio", "repeats", "inserted", "replaced", "missing"}, each item with its time in seconds."""
     d = Path(week_dir)
     heard = []
     for a, b, text in read_srt(d / "transcript.srt"):
@@ -57,8 +59,17 @@ def main(week_dir: str) -> str:
         if key not in seen:
             seen.add(key)
             uniq.append((t, p))
+    return {"script": script, "heard": heard, "ratio": sm.ratio(), "repeats": uniq, "inserted": inserted,
+            "replaced": replaced, "missing": missing}
+
+
+def main(week_dir: str) -> str:
+    d = Path(week_dir)
+    c = compare(d)
+    script, heard, uniq = c["script"], c["heard"], c["repeats"]
+    inserted, replaced, missing = c["inserted"], c["replaced"], c["missing"]
     out = [f"## Transcript vs approved script · {d.name}", "",
-           f"Script words {len(script)} · heard words {len(heard)} · match {sm.ratio():.0%}", "",
+           f"Script words {len(script)} · heard words {len(heard)} · match {c['ratio']:.0%}", "",
            f"### Repeated back to back ({len(uniq)})"] + [f"- {ts(t)} «{p}»" for t, p in sorted(uniq)]
     out += ["", f"### Said but not in the script ({len(inserted)})"] + [f"- {ts(t)} «{w}»" for t, w in inserted]
     out += ["", f"### Script word heard as something else ({len(replaced)}) — mispronunciation or transcription"]

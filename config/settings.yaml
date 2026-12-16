@@ -716,6 +716,8 @@ budget:
       explainer-shorts: 1
       inbox: 0.30
       carousel: 0.50
+      x10: 0.50               # the x10 review (pipeline/review/x10.py): one structure read of the script on the
+                              # aux model (~$0.10), at most one small names call on a draft (~$0.02), none on the final
       default: 1.00           # anything else (checks, dry runs)
     daily_usd: 15             # all jobs together in a UTC day. 8 was proposed; a Friday holds the script run ($5 to
                               # $8) plus the news watch and a render, so 8 would stop a normal Friday
@@ -934,3 +936,12 @@ visual_check:
   frame_width: 640            # frame size sent to the model (was 960); a re-render reuses verdicts of unchanged shots
   confirm_model: ""           # "" = scripting.model (Opus): confirms only a MAJOR flag; the second look itself runs on aux_model (Sonnet)
   workers: 4                  # requests at once (the check adds minutes, not tens of minutes, to the edit)
+
+# The x10 review, automatic at every stage (pipeline/review/x10.py, founder 2026-12-16; docs/X10_REVIEW.md). Script:
+# one structure-and-retention read after script/score/polish. Draft: code checks of picture, sound and words, plus one
+# small call that sorts Whisper's name differences. Final: code only; it holds the publish for clear-cut faults
+# (reviewed/<week>/x10_ok.txt with a reason lets one pass). Empty model = scripting.aux_model.
+x10:
+  script_model: ""
+  script_effort: medium
+  names_model: ""

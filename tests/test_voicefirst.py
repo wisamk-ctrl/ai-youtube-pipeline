@@ -132,6 +132,10 @@ def test_assemble_places_faces_on_the_narration(tmp_path, monkeypatch):
     assert spans[0]["start"] == 0.0 and abs(spans[0]["end"] - 2.0) < 0.02
     assert abs(spans[1]["start"] - (5.0 + 2 * gap)) < 0.02
     assert voicefirst.face_spans(out) == [(s["start"], s["end"]) for s in spans]
+    # where one chunk ends and the next begins: the x10 review listens to these joins (2026-12-16)
+    joins = json.loads((out / "voice_joins.json").read_text())
+    assert [j["after"] for j in joins] == ["01-face", "02-voice"]
+    assert abs(joins[0]["at"] - 2.0) < 0.05 and abs(joins[1]["at"] - (5.0 + gap)) < 0.05
 
     def mean_luma(t):   # testsrc is bright; the backdrop is dark
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-i", str(dest), "-frames:v", "1",

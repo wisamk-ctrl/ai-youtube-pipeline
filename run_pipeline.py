@@ -916,6 +916,13 @@ def phase_publish(cfg: dict, out: Path) -> None:
     if video_id:   # already on YouTube (reviewed meta): only the other channels are left to post
         log.info("Already on YouTube: https://youtu.be/%s, not uploading again", video_id)
     else:
+        # The x10 review's final stage (founder 2026-12-16): clear-cut faults (loudness far off, dead air, black,
+        # filler shots, an unreadable file) hold the upload; reviewed/<week>/x10_ok.txt with a reason lets it pass.
+        from pipeline.review import x10
+        ok, msg = x10.publish_gate(out, cfg, ROOT)
+        (log.info if ok else log.error)("%s", msg)
+        if not ok:
+            sys.exit(f"phase publish: {msg}")
         video_id = run_publish(out, cfg)
         log.info("Phase 5 done → https://youtu.be/%s", video_id)
     if plan.get("youtube_video_id") or not cfg["publish"].get("chapter_gate", False):
