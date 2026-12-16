@@ -2359,10 +2359,11 @@ clips:
   - 'dusk sky #110F33-#3A2F78 with an amber horizon #E4935A (city backdrop through the glazing)'
 - slug: share-order-book
   key: glass order wall filling with gold allocation bars, trading hall
-  says: An empty trading hall at night, seen in three-quarter view. A huge glass wall holds four abstract order books. In
-    each row an azure demand bar slides in, then a gold allocation bar grows into it and settles; then the row fades and
-    a new order arrives. The gold and azure reflect in the polished black stone floor, while desks with dark monitors wait
-    in the shadows. Demand comes in and shares are handed out while the room sleeps.
+  says: An allocation hall at night, seen in three-quarter view. A huge glass wall holds four abstract order books with
+    four bold rows each. In each row an azure demand bar slides in, a stream of gold light flows in from the left and pools
+    into it, and the gold allocation fills, settles with a brief glow and fades. The gold reflects in the polished black
+    stone floor. Warm pendants, a lit mezzanine with a glass rail and empty desks with dark monitors frame the scene. Demand
+    comes in and shares are handed out while the room sleeps.
   topics:
   - IPO share allocation
   - sovereign wealth funds ordering shares
@@ -2385,9 +2386,10 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v3/share-order-book.mp4
   colours:
-  - '#D9B13B (gold allocation bars: the one thing that matters)'
+  - '#D9B13B (gold allocation bars and the gold energy stream: the one thing that matters)'
   - '#3B82F6 (azure demand bars, the wall''s azure spill)'
   - '#22D3EE / #F59E0B (tiny PC status LEDs under the desks)'
-  - warm white 3000K (downlights over the desks, wall-washer scallops on the dark stone surround)
+  - warm white 3000K (globe pendants, mezzanine practicals and pucks, desk downlights, washer scallops on the fluted stone,
+    the glowing soffit above the walnut baffles)
   - 'indigo #4C46C8 ambient fill and #4A5FD8 city glow through the windows, indigo mist veil'
-  loop_score: 1.11
+  loop_score: 1.88
