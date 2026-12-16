@@ -135,3 +135,7 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   كمان شركة أمريكية بتعمل وكيل برمجة» instead of naming Dealroom and Cognition).
 - **The founder confirms the view section before the draft.** A `[DRAFT VIEW: founder to confirm]` block left in
   limits the council and holds the render.
+- **Translate meaning, not the English metaphor (founder 2026-12-16).** «فرامل» for "brakes" in the sense of rules
+  or guardrails is a literal translation, not Arabic («الثقة ميزة إلنا، مش فرامل علينا» was rejected). Say
+  «ضوابط» (or «قيود») for rules on AI, and «عبء» for a burden. «فرامل» stays only for a real car or driving
+  analogy («مصنّع السيارة مسؤول عن الفرامل»، «بنزين، بعدين فرامل»).
