@@ -38,6 +38,8 @@ from pipeline.script_format import spoken_text
 
 log = logging.getLogger(__name__)
 
+BATCH = 100   # sentences per source-map call
+
 SENTENCE_RE = re.compile(r"(?<=[\.\!\?؟…])\s+")
 
 
@@ -73,26 +75,32 @@ def build(script: str, items: list[NewsItem], model: str, client: anthropic.Anth
     from pipeline.ingestion.publishers import is_radar
     items = [i for i in items if not is_radar(i)]   # a radar note is our own summary, never support
     sents = sentences(script)
-    numbered = "\n".join(f"{n + 1}. {s}" for n, s in enumerate(sents))
     # The full body, exactly as the writer saw it. A shorter cut here (it was 1,500 characters
     # while ingestion keeps 2,500) made every figure from the end of a long article read as
     # "unsourced": a false alarm the editor learns to ignore, which defeats the check.
     srcs = "\n\n".join(f'<item id="{i.id}" source="{i.source}">\n{i.title}\n{i.summary}\n</item>' for i in items)
-    resp = client.messages.parse(
-        model=model, max_tokens=16000, system=SYSTEM,
-        messages=[{"role": "user", "content": f"<sources>\n{srcs}\n</sources>\n\n<script_sentences>\n{numbered}\n</script_sentences>"}],
-        output_format=SourceMap,
-    )
-    usage.record("source_map", model, getattr(resp, "usage", None))
-    if resp.stop_reason != "end_turn" or resp.parsed_output is None:
-        raise RuntimeError(f"source map stopped early: {resp.stop_reason}")
+    # 2026-12-16: one call for a 251-sentence explainer (S2E6-en) ran out of room three sentences from the end
+    # and returned broken JSON. The sentences now go in batches that keep their numbers; the sources go in full.
+    found: list[Attribution] = []
+    for start in range(0, len(sents), BATCH):
+        numbered = "\n".join(f"{n + 1}. {s}" for n, s in enumerate(sents) if start <= n < start + BATCH)
+        resp = client.messages.parse(
+            model=model, max_tokens=16000, system=SYSTEM,
+            messages=[{"role": "user", "content": f"<sources>\n{srcs}\n</sources>\n\n<script_sentences>\n{numbered}\n</script_sentences>"}],
+            output_format=SourceMap,
+        )
+        usage.record("source_map", model, getattr(resp, "usage", None))
+        if resp.stop_reason != "end_turn" or resp.parsed_output is None:
+            raise RuntimeError(f"source map stopped early: {resp.stop_reason}")
+        found += [a for a in resp.parsed_output.sentences if start < a.n <= start + BATCH]
+    smap = SourceMap(sentences=found)
     known = {i.id for i in items}
-    for a in resp.parsed_output.sentences:          # never trust an id the model made up
+    for a in smap.sentences:                        # never trust an id the model made up
         a.item_ids = [x for x in a.item_ids if x in known]
-    verify(sents, resp.parsed_output, items, lang)
+    verify(sents, smap, items, lang)
     if second:
-        second_look(sents, resp.parsed_output, items, client, second)
-    return sents, resp.parsed_output
+        second_look(sents, smap, items, client, second)
+    return sents, smap
 
 
 def second_look(sents: list[str], smap: SourceMap, items: list[NewsItem], client: Any, opts: dict[str, Any]) -> None:

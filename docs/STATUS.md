@@ -126,6 +126,8 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   «غير مؤكد» (Arabic) with the ring card as B. `meta.yaml` carries the English title for phase translate. The lines are
   voiced (run 49738689081); no render yet. This episode only: the show's rules are unchanged, so the opening check
   flags the host line's place. If Friday's news changes the lead, the title, thumbnails and opening change with it.
+- **New B-roll for the refresh (16 Dec):** voice-ai-core, release-hold-gate, team-workshop, agent-training-room and
+  share-order-book (refined) are in the clip library; name them by key for the lines they cover.
 - **Open for the founder:** notes on the draft; the opinion section (still `[DRAFT VIEW: founder to confirm]`); verified
   photos, or name cards, for Brad Smith (the current photo shows two men) and Dario Amodei.
 
