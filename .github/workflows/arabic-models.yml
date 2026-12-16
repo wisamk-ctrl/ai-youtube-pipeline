@@ -11,10 +11,10 @@ on:
         default: list
       jais:
         description: "Hugging Face GGUF repo/file for Jais (run mode)"
-        default: ""
+        default: "IFM/Jais-3-7B-GGUF"
       falcon:
         description: "Hugging Face GGUF repo/file for Falcon (run mode)"
-        default: ""
+        default: "tiiuae/Falcon-H1-7B-Instruct-GGUF"
 permissions:
   contents: read
 defaults:
@@ -39,3 +39,55 @@ jobs:
           curl -s "https://huggingface.co/api/models?author=tiiuae&sort=downloads&limit=80" \
             | python3 -c "import json,sys
           for m in json.load(sys.stdin): print(m['id'], m.get('downloads'), 'gated' if m.get('gated') else '', ','.join(t for t in m.get('tags',[]) if t in ('gguf','ar','text-generation','conversational')))"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        if: inputs.mode == 'run'
+        with:
+          python-version: "3.12"
+      - name: Get llama.cpp
+        if: inputs.mode == 'run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q requests pyyaml anthropic
+          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[]|select(.name|test("bin-ubuntu-x64\\.(zip|tar\\.gz)$"))|.browser_download_url' | head -1)
+          echo "llama.cpp: $url"
+          mkdir -p llama && cd llama && curl -sL "$url" -o pkg && (unzip -q pkg 2>/dev/null || tar xzf pkg)
+          bin=$(dirname "$(find "$PWD" -name llama-server -type f | head -1)")
+          echo "LLAMA_BIN=$bin" >> "$GITHUB_ENV"
+      - name: Jais and Falcon
+        if: inputs.mode == 'run'
+        env:
+          JAIS: ${{ inputs.jais }}
+          FALCON: ${{ inputs.falcon }}
+        run: |
+          export LD_LIBRARY_PATH="$LLAMA_BIN:${LD_LIBRARY_PATH:-}"
+          mkdir -p out
+          for pair in "jais=$JAIS" "falcon=$FALCON"; do
+            name=${pair%%=*}; repo=${pair#*=}
+            file=$(curl -s "https://huggingface.co/api/models/$repo" | python3 -c "import json,sys
+          fs=[s['rfilename'] for s in json.load(sys.stdin).get('siblings',[]) if s['rfilename'].endswith('.gguf')]
+          pick=[f for f in fs if 'q4_k_m' in f.lower()] or [f for f in fs if 'q4' in f.lower()] or fs
+          print(sorted(pick)[0] if pick else '')")
+            echo "$name: $repo/$file"
+            [ -n "$file" ] || { echo "::warning::$name: no GGUF file in $repo"; continue; }
+            curl -sL "https://huggingface.co/$repo/resolve/main/$file" -o model.gguf
+            ls -la model.gguf
+            "$LLAMA_BIN/llama-server" -m model.gguf --jinja -c 8192 --port 8080 > "out/$name-server.log" 2>&1 &
+            pid=$!
+            for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 5; done
+            python scripts/arabic_models_test.py llama "$name" "out/$name.json" || echo "::warning::$name failed"
+            kill $pid || true; wait $pid 2>/dev/null || true
+            tail -n 5 "out/$name-server.log"
+            rm -f model.gguf
+          done
+      - name: Claude
+        if: inputs.mode == 'run'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/arabic_models_test.py claude claude out/claude.json
+      - name: Print the results
+        # A cloud session cannot download artifacts; it reads the run log.
+        if: always() && inputs.mode == 'run'
+        run: |
+          for f in out/*.json; do echo "===== RESULT $f"; python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1])),ensure_ascii=False))" "$f"; done
+
