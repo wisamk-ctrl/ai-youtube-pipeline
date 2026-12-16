@@ -115,7 +115,9 @@ A week folder ending in `-en` is English everywhere (`pipeline/language.py`): th
   peninsula and the Gulf, places lighting up in order, `A → B` links, edge arrows for places beyond the map.
 
 ## W51: 4K render moved to Friday 18 Dec (founder 2026-12-14)
-- **No 4K render before Friday.** First the news is updated. Then the founder decides what changes in the episode.
+- **No renders or voicing before Friday, drafts and voice listens included (founder 2026-12-16).** Collect the news until
+  then; do not render for each new story. On Friday: the news update, one list of changes for the founder to choose from,
+  one listen to the new lines, then one render with everything in it. This applies to every session.
 - **Where the draft stands (14 Dec).** The latest 720p draft passed the second x10 pass (run 49366776734; PRs #348,
   #350, #352, #353). The only filler left is the presenter intro at 0:29, which the face clips fill.
 - **Friday's scheduled run** (`weekly.yml` cron, 06:00 UTC = 10:00 Gulf) ingests the week's news and drafts a fresh
