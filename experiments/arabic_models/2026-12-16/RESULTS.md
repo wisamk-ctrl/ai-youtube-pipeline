@@ -21,7 +21,7 @@ English script (`../lines.json`), the same instructions and style guide (section
 | Falcon H1 7B | 0 | 0 |
 
 Lines 5, 12 and 22 were judged while Claude's answer was blank (5, 12) or cut off (22); Claude's fixed versions went on
-the page afterwards, and the founder's picks on them stood. `picks.json` holds every pick with its writer.
+the page afterwards, and the founder's picks on them stood. `picks-round1.json` (with `key-round1.json`) holds every round-1 pick with its writer.
 
 ## What it means
 - Claude stays the writer, and the only one trusted with facts.
@@ -32,3 +32,12 @@ the page afterwards, and the founder's picks on them stood. `picks.json` holds e
 - Jais Chat nearly tied Claude head to head. Next, if wanted: Jais 2 70B on the founder's machine (needs 64 GB) or all
   30 lines through Jais Chat, and a Jais model as a second-opinion wording reader (never a source of facts: Jais 3
   scores 8.5 on Arabic SimpleQA).
+
+## Round 2 (Jais Chat on all 30 lines)
+The other 20 lines went through Jais Chat in two fresh chats of 10 lines each. Those 20 lines were reshuffled four
+ways and their round-1 picks cleared for a fresh judgement; the 10 original four-way lines kept their letters and
+picks. `key.json` is the round-2 key.
+
+Jais Chat's own factual slips, before any judging: line 5 and 10 «المناي» for Al Mannai («المناعي»); line 12 drops
+"2.0" from Apache 2.0 («أباتشي آخر إصدار»); line 22 «كنانك» for Karnak; typos on line 25 («عالم سوق») and 28
+(«بس تابعه»).

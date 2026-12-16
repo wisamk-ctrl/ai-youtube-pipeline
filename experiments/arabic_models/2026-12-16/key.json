@@ -8,12 +8,14 @@
  "2": {
   "A": "jais",
   "B": "falcon",
-  "C": "claude"
+  "C": "claude",
+  "D": "jaischat"
  },
  "3": {
-  "A": "jais",
-  "B": "claude",
-  "C": "falcon"
+  "A": "jaischat",
+  "B": "falcon",
+  "C": "claude",
+  "D": "jais"
  },
  "4": {
   "A": "jais",
@@ -22,14 +24,16 @@
   "D": "jaischat"
  },
  "5": {
-  "A": "falcon",
-  "B": "jais",
-  "C": "claude"
+  "A": "claude",
+  "B": "falcon",
+  "C": "jais",
+  "D": "jaischat"
  },
  "6": {
   "A": "claude",
   "B": "jais",
-  "C": "falcon"
+  "C": "jaischat",
+  "D": "falcon"
  },
  "7": {
   "A": "falcon",
@@ -38,9 +42,10 @@
   "D": "jaischat"
  },
  "8": {
-  "A": "claude",
-  "B": "falcon",
-  "C": "jais"
+  "A": "jais",
+  "B": "claude",
+  "C": "falcon",
+  "D": "jaischat"
  },
  "9": {
   "A": "falcon",
@@ -49,24 +54,28 @@
   "D": "jais"
  },
  "10": {
-  "A": "claude",
-  "B": "falcon",
-  "C": "jais"
- },
- "11": {
   "A": "jais",
   "B": "falcon",
-  "C": "claude"
+  "C": "jaischat",
+  "D": "claude"
+ },
+ "11": {
+  "A": "jaischat",
+  "B": "falcon",
+  "C": "claude",
+  "D": "jais"
  },
  "12": {
-  "A": "falcon",
-  "B": "jais",
-  "C": "claude"
- },
- "13": {
   "A": "claude",
   "B": "jais",
-  "C": "falcon"
+  "C": "falcon",
+  "D": "jaischat"
+ },
+ "13": {
+  "A": "falcon",
+  "B": "jaischat",
+  "C": "claude",
+  "D": "jais"
  },
  "14": {
   "A": "claude",
@@ -75,14 +84,16 @@
   "D": "jais"
  },
  "15": {
-  "A": "falcon",
-  "B": "jais",
-  "C": "claude"
+  "A": "jais",
+  "B": "jaischat",
+  "C": "claude",
+  "D": "falcon"
  },
  "16": {
-  "A": "jais",
+  "A": "claude",
   "B": "falcon",
-  "C": "claude"
+  "C": "jais",
+  "D": "jaischat"
  },
  "17": {
   "A": "falcon",
@@ -91,14 +102,16 @@
   "D": "jais"
  },
  "18": {
-  "A": "claude",
-  "B": "falcon",
-  "C": "jais"
+  "A": "falcon",
+  "B": "claude",
+  "C": "jaischat",
+  "D": "jais"
  },
  "19": {
   "A": "jais",
   "B": "falcon",
-  "C": "claude"
+  "C": "claude",
+  "D": "jaischat"
  },
  "20": {
   "A": "jaischat",
@@ -107,14 +120,16 @@
   "D": "claude"
  },
  "21": {
-  "A": "falcon",
+  "A": "jaischat",
   "B": "claude",
-  "C": "jais"
+  "C": "jais",
+  "D": "falcon"
  },
  "22": {
-  "A": "jais",
-  "B": "claude",
-  "C": "falcon"
+  "A": "falcon",
+  "B": "jaischat",
+  "C": "jais",
+  "D": "claude"
  },
  "23": {
   "A": "jais",
@@ -124,18 +139,21 @@
  },
  "24": {
   "A": "falcon",
-  "B": "jais",
-  "C": "claude"
+  "B": "claude",
+  "C": "jais",
+  "D": "jaischat"
  },
  "25": {
-  "A": "jais",
+  "A": "falcon",
   "B": "claude",
-  "C": "falcon"
+  "C": "jaischat",
+  "D": "jais"
  },
  "26": {
-  "A": "jais",
-  "B": "falcon",
-  "C": "claude"
+  "A": "claude",
+  "B": "jaischat",
+  "C": "jais",
+  "D": "falcon"
  },
  "27": {
   "A": "jais",
@@ -144,14 +162,16 @@
   "D": "falcon"
  },
  "28": {
-  "A": "claude",
-  "B": "jais",
-  "C": "falcon"
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude",
+  "D": "jaischat"
  },
  "29": {
-  "A": "claude",
-  "B": "jais",
-  "C": "falcon"
+  "A": "jais",
+  "B": "falcon",
+  "C": "jaischat",
+  "D": "claude"
  },
  "30": {
   "A": "falcon",
