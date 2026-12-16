@@ -175,6 +175,15 @@ jobs:
           # stopped at the ranking has ranking.md and no script.md.
           D="$(ls -d output/*/ | tail -n1)"
           if [ ! -f "${D}script.md" ] && [ -f "${D}ranking.md" ]; then echo "STAGE=ranking" >> "$GITHUB_ENV"; fi
+      - name: x10 review, script stage (structure and retention)
+        # Founder 2026-12-16: the x10 review (docs/X10_REVIEW.md) runs at every stage, pipeline/review/x10.py. Here: the
+        # code checks of the script's shape and one structure read on the aux model. A report, never a gate. Before the
+        # radar commit, so its line in the spend ledger is saved with the rest.
+        if: inputs.phase != 'ingest' && env.STAGE != 'ranking'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py (job x10)
+        run: python -m pipeline.review.x10 script "$WEEK_ID" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit the radar's memory
         # Never blocks the episode: if main moved meanwhile, rebase and retry; if it still fails,
         # warn and carry on so the artifact and the review issue are not lost.
@@ -304,6 +313,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/keywords.py "$WEEK_ID" --dir "$WEEK_DIR"
+      - name: x10 review on the review issue (script)
+        if: success() && inputs.phase != 'ingest' && env.STAGE != 'ranking'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
+        with:
+          script: |
+            const fs = require('fs');
+            const week = process.env.WEEK_ID, f = `${process.env.WEEK_DIR}x10_script.md`;
+            if (!fs.existsSync(f)) { core.warning(`${f} was not written`); return; }
+            const issues = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'script-review', state: 'open', per_page: 50 });
+            const issue = issues.data.find(i => i.title.includes(`(${week})`));
+            if (issue) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body: require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/clip.js`)(fs.readFileSync(f, 'utf8')) });
+            else core.info('No open script-review issue for this week: the x10 report is in the log and the run summary.');
       - name: Packaging check on the review issue
         # Founder 2026-12-16: the title and thumbnail words against the packaging lessons (one story, MSA, no bait,
         # length...), posted beside the keyword list while they can still change. A warning: never fails the run.
@@ -639,6 +660,37 @@ jobs:
           SHORTS=""; [ -n "${{ inputs.shorts }}" ] && SHORTS="--shorts ${{ inputs.shorts }}"
           VURL=(); [ -n "$VIDEO_URL" ] && VURL=("--video-url=$VIDEO_URL")   # one word: an id can start with "-" (2026-12-12)
           python run_pipeline.py ${{ inputs.phase }} --week ${{ inputs.week }} $SHORTS "${VURL[@]}"
+      - name: x10 review (script, draft or final stage)
+        # Founder 2026-12-16 (pipeline/review/x10.py, docs/X10_REVIEW.md): score/polish → the script stage; a draft or
+        # preview render → the draft stage (picture, sound, words in code, one small names call); the 4K final → the
+        # final stage (code only, plus packaging). Explainer weeks too: they have no review issue, so the log and the
+        # run summary carry it. Not for a breaking Short (its own checks run in the chain step) or a timing test.
+        if: success() && !inputs.test_run && contains(fromJSON('["polish","score","assemble","post","import"]'), inputs.phase) && hashFiles(format('reviewed/{0}/breaking.yaml', inputs.week)) == ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_APPROVED_USD: ${{ inputs.claude_ok }}   # pipeline/budget.py (job x10)
+          WEEK: ${{ inputs.week }}
+          PHASE: ${{ inputs.phase }}
+          FINAL: ${{ inputs.final4k && '1' || '' }}
+        run: |
+          case "$PHASE" in polish|score) stage=script ;; *) stage=draft; [ -n "$FINAL" ] && stage=final ;; esac
+          echo "X10_STAGE=$stage" >> "$GITHUB_ENV"
+          python -m pipeline.review.x10 "$stage" "$WEEK" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: x10 review on the review issue
+        if: success() && env.X10_STAGE != ''
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
+        env:
+          WEEK: ${{ inputs.week }}
+        with:
+          script: |
+            const fs = require('fs');
+            const week = process.env.WEEK, base = week.replace(/-en$/, '');
+            const f = `output/${week}/x10_${process.env.X10_STAGE}.md`;
+            if (!fs.existsSync(f)) { core.warning(`${f} was not written`); return; }
+            const issues = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'script-review', state: 'open', per_page: 50 });
+            const issue = issues.data.find(i => i.title.includes(`(${week})`)) || issues.data.find(i => i.title.includes(`(${base})`));
+            if (issue) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body: require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/clip.js`)(fs.readFileSync(f, 'utf8')) });
+            else core.info('No open script-review issue (an explainer week): the x10 report is in the log and the run summary.');
       - name: Packaging check (warning only)
         # Founder 2026-12-16: titles and thumbnails against the packaging lessons, in the log and the run summary of
         # every assemble and publish. It holds nothing back: whether a FAIL blocks a publish is the founder's call.
@@ -656,6 +708,15 @@ jobs:
           path: output/
           overwrite: true
           retention-days: ${{ inputs.test_run && 7 || 90 }}     # 90: the maximum for a public repo
+      - name: x10 review, the final gate
+        # Clear-cut faults only (loudness more than 2 LU off, true peak above -1 dBTP, 4 s of dead air, 5 s of black,
+        # filler shots, the visual check's code flags): the job fails here, after the artifact is saved, so the chain
+        # to publish does not start. reviewed/<week>/x10_ok.txt with the founder's reason lets it pass. phase publish
+        # checks the same verdict (a final from the Mac is checked there).
+        if: success() && inputs.final4k && !inputs.test_run && inputs.phase == 'assemble' && env.X10_STAGE == 'final'
+        env:
+          WEEK: ${{ inputs.week }}
+        run: python -m pipeline.review.x10 gate "$WEEK"
       - name: The small files only (voicelisten, publish, announce)
         # 2026-12-11: these phases change text files only (voice.yaml, youtube.json, newsletter.md, description.txt...),
         # so the whole output/ (W48-en: 5.5 GB) is not uploaded again: the next run lays these over the week's artifact.

@@ -1914,3 +1914,21 @@ Merged together for one review, two faults appeared that no single branch had.
 - **An on-screen label goes before the sentence it belongs to.** Placed after it, the label stays up over the next subject.
 - **A green render does not refresh the preview.** Without `chain`, `preview-media` keeps the previous draft: take the video
   from the run's own artifact.
+
+## 2026-12-16: the x10 review becomes automatic at every stage
+- **A checklist a session must remember is not a check.** The x10 pass (docs/X10_REVIEW.md) was a manual run on a
+  rendered draft, and nothing stopped a final when it was skipped. The founder: "I need the X10 review to be automatic
+  at every stage". It now runs in weekly.yml after the script (and score/polish), after every draft or preview render,
+  and after the 4K final, for both editions (`pipeline/review/x10.py`, tests in `tests/test_x10.py`). Each stage writes
+  `x10_<stage>.md`, a ranked fix list with every item **fix now** or **pipeline change**, to the log, the run summary
+  and the review issue.
+- **Code first, a model only for judgement.** Picture, sound and words are measured in code (ffmpeg once for the sound,
+  once for a frame every 2.5 s, numpy for the rest). The script stage makes one structure read on the aux model and is
+  handed the critic's, council's and rules check's findings so it adds what they missed instead of repeating them.
+  The draft stage's only call sorts Whisper's name differences. The final stage calls no model.
+- **Only clear-cut faults gate.** The final gate holds the chain to publish for loudness more than 2 LU off, a true peak
+  above −1 dBTP, 4 s of dead air, 5 s of black, an unreadable file, filler shots and the visual check's code flags;
+  `reviewed/<week>/x10_ok.txt` with a reason lets it pass. It fails after the artifact upload, so a held 4K render is
+  kept, and phase publish reads the same verdict (a Mac render is checked there). A crashed review never holds.
+- **The joins were invisible.** Nothing recorded where one voice chunk ends and the next begins, so a level jump or a
+  swallowed breath at a join could only be found by ear. `voicefirst.assemble` now writes `voice_joins.json`.

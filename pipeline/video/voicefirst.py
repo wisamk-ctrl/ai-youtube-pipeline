@@ -546,6 +546,7 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     work = out_dir / "assemble"
     work.mkdir(parents=True, exist_ok=True)
     wavs, faces, tops, srcs, t = [], [], [], [], lead
+    joins: list[dict[str, Any]] = []   # where one voice chunk ends and the next begins (the x10 review listens there)
     known: list | None = []            # every word of the narration with its time, when all chunks know theirs
     for n, e in enumerate(entries):
         src = download(e["audio"], work / f"{e['id']}.audio")
@@ -585,6 +586,8 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
             faces.append((e["id"], download(e["video"], work / f"{e['id']}.face.mp4"), start, round(t + d, 3)))
             tops.append(min(1.0, max(0.0, float(e.get("top", vf.get("face_top", 0.5))))))
         wavs.append(wav)
+        if n < len(entries) - 1:
+            joins.append({"after": e["id"], "at": round(t + d, 3), "gap": gap})
         t += d + (gap if n < len(entries) - 1 else 0.0)
     total = t + lead_out
     narration = out_dir / "narration.wav"
@@ -602,6 +605,7 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
         _picture_in_one(faces, tops, narration, dest, out_dir, cfg, total, lead, tempo)
     spans = [{"id": i, "start": a, "end": b} for i, _, a, b in faces]
     (out_dir / "face_spans.json").write_text(json.dumps(spans, indent=2), encoding="utf-8")
+    (out_dir / "voice_joins.json").write_text(json.dumps(joins, indent=1), encoding="utf-8")
     facts = {"duration": round(total, 3), "width": w, "height": h, "faces": len(faces)}
     voice = voice_name(entries, srcs, cfg)     # before the note is read: `remember` and the captions go by it
     (out_dir / "talking_head.source.txt").write_text(
