@@ -1,5 +1,5 @@
 {
- "next": 10,
+ "next": 11,
  "comments": {
   "youtube:UgxwLazuvvx-ISjSPr14AaABAg": {
    "platform": "youtube",
@@ -145,6 +145,27 @@
    "status": "unsorted",
    "kind": "other",
    "important": true,
+   "theme": "none",
+   "note": "",
+   "draft": ""
+  },
+  "youtube:Ugxfhzv9w4gpVbhlf5t4AaABAg": {
+   "platform": "youtube",
+   "id": "Ugxfhzv9w4gpVbhlf5t4AaABAg",
+   "post": "vaahaVvDQ9M",
+   "author": "@InfiniteTunnel-x5i",
+   "text": "We do, like most businesses here. WhatsApp is essential in MENA, but this outage shows why every business needs backup channels ready.",
+   "at": "2026-12-15T08:52:41Z",
+   "likes": 0,
+   "answered": false,
+   "held": false,
+   "url": "https://www.youtube.com/watch?v=vaahaVvDQ9M&lc=Ugxfhzv9w4gpVbhlf5t4AaABAg",
+   "on": "Meta Outage Hits WhatsApp in UAE #Shorts",
+   "n": 10,
+   "seen": "2026-12-16",
+   "status": "ignored",
+   "kind": "other",
+   "important": false,
    "theme": "none",
    "note": "",
    "draft": ""
