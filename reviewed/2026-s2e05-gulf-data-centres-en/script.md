@@ -79,7 +79,7 @@ Every time someone asks a chatbot a question, that is inference.
 So there are two kinds of AI site. Training sites go where the power is. Inference sites go where the people are.
 
 [Visual: stock digital globe with network connections spreading]
-That is why a Gulf site can serve users far away.
+But a site in the Gulf is closer to more people than you might think.
 [Visual: source b33ba03bcd]
 OpenAI says Stargate UAE, its giant AI computing project in Abu Dhabi, could reach users within 2,000 miles. [Pause]
 [Visual: stock crowded city street with people walking, aerial view]
