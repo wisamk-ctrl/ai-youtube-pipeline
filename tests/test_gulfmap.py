@@ -131,12 +131,15 @@ def test_the_visual_standard_and_the_prompts_name_the_card():
 
 
 def _chromium_ok() -> bool:
+    import os
     try:
-        from playwright.sync_api import sync_playwright  # noqa: F401
+        from playwright.sync_api import sync_playwright
+        if os.environ.get("CHROMIUM_PATH") or shutil.which("chromium"):
+            return True
+        with sync_playwright() as p:      # wherever Playwright keeps its own (the render image: /opt/ms-playwright)
+            return os.path.exists(p.chromium.executable_path)
     except Exception:
         return False
-    import os
-    return bool(os.environ.get("CHROMIUM_PATH") or shutil.which("chromium") or os.path.exists("/opt/pw-browsers"))
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
