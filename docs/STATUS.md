@@ -3,6 +3,11 @@
 > Newest first: read "Own-voice route" at the end and `docs/LESSONS.md` §8–9. The corner circle and
 > the HeyGen render notes below are history; the founder reads the script himself (2026-11-08).
 
+**Open test (founder 2026-12-16): S2E6 "AI rules in the Gulf" opens differently on purpose.** Both editions go hook →
+first fact → welcome, so the first story starts at about 0:12 instead of about 0:40 (half the viewers had left by 0:36
+on four episodes, `data/dashboard/first_minute.md`). The opening check and the critic will flag the welcome's place:
+leave it. Compare its row in `first_minute.md` with the earlier episodes once it has 30 views, then decide the rule.
+
 Where the channel stands, so any new session (cloud or on the founder's computer) picks up
 here. Standards live in `CLAUDE.md`, `config/style_guide.md` and `config/visual_standard.md`.
 

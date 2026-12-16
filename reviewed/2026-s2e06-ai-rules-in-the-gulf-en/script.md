@@ -7,28 +7,9 @@ Which one depends on which side of a free-zone line your company sits.
 
 [Pause]
 
-[Visual: stock hands spreading a large map of the Gulf countries across a table]
-By the end, you'll have a clear map of the Gulf's AI and data rules.
-
-[Face]
-[On-Screen Text: Recorded 29 December 2026]
-Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
-
-[Pause]
-
 [Section: One region, many rulebooks]
 
 [On-Screen Text: Informational only, not legal advice]
-
-[Visual: title Information, not legal advice]
-Quick note: this is information, not legal advice.
-[Visual: stock lawyer reading a contract at a desk]
-Rules change, and the current text is what counts.
-
-[Pause]
-
-[Visual: stock stack of law books on a table]
-First, why there is no single "Gulf AI law." [Pause] Start with one country.
 
 [On-Screen Text: UAE: federal (onshore), DIFC, ADGM]
 
@@ -36,6 +17,20 @@ First, why there is no single "Gulf AI law." [Pause] Start with one country.
 The law firm Stephenson Harwood counts four data protection regimes across the UAE and Saudi Arabia.
 [Visual: number 3 | Data protection regimes in the UAE alone]
 Three are in the UAE alone. [Pause]
+
+[Face]
+[On-Screen Text: Recorded 29 December 2026]
+Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
+
+[Visual: stock hands spreading a large map of the Gulf countries across a table]
+By the end, you'll have a clear map of the Gulf's AI and data rules.
+[Visual: title Information, not legal advice]
+Quick note: this is information, not legal advice.
+[Visual: stock lawyer reading a contract at a desk]
+Rules change, and the current text is what counts.
+
+[Pause]
+
 [Visual: stock personal data files on a computer screen in an office]
 A regime is a set of rules on personal data, plus a regulator to enforce them.
 
