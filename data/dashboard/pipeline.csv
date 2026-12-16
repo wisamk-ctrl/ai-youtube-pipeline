@@ -1,9 +1,9 @@
 job,what_it_does,schedule,last_run_utc,result,note
 weekly,Script run and renders,Fri 06:00 + on demand,2026-12-15 23:48,success,
-news-watch,Spots breaking stories,every 2 h,2026-12-16 00:50,success,
-social,Posts queued Shorts,hourly,2026-12-16 00:43,success,
-release,Makes episodes public,every 20 min,2026-12-16 00:51,success,
-channel,Numbers and WhatsApp kit,hourly + Mon,2026-12-16 00:53,success,
+news-watch,Spots breaking stories,every 2 h,2026-12-16 02:41,success,
+social,Posts queued Shorts,hourly,2026-12-16 03:26,success,
+release,Makes episodes public,every 20 min,2026-12-16 03:43,success,
+channel,Numbers and WhatsApp kit,hourly + Mon,2026-12-16 03:49,success,
 inbox,Daily comment inbox,daily 05:13,2026-12-15 05:23,success,
 breaking-post,Posts an approved breaking Short,on your post reply,2026-12-15 12:31,success,
 approve,Starts the weekly chain,on your approve reply,2026-11-29 12:40,success,
