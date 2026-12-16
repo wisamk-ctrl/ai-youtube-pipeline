@@ -30,7 +30,7 @@ Watched furthest (average share viewed):
 
 ## Episodes (6 with retention data)
 
-- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 131 views, 23% viewed on average, +0 subscribers
+- الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 129 views, 23% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 65 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 38 views, 18% viewed on average, +1 subscribers
@@ -39,4 +39,4 @@ Watched furthest (average share viewed):
 
 ## Where views come from (28 days)
 
-- YouTube search: 325 of 2735 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
+- YouTube search: 346 of 2891 views (12%). A title that names what people type (the keyword list on the review issue) is what search can find.
