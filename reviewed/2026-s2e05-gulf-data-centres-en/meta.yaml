@@ -6,7 +6,7 @@ episode_title_en: "AI Data Centers Explained: The Gulf's Gigawatt Build-Out"
 cold_open_hook_en: A single AI data centre can use as much electricity as a hundred thousand homes, and the Gulf
   plans many. This episode explains what a gigawatt of AI means, who is building it, and what heat, water and resilience
   mean for businesses here.
-thumbnail_text_en: 5 GIGAWATTS
+thumbnail_text_en: "WHY 5 GIGAWATTS?"
 chapters_draft:
 - What a gigawatt of AI means
 - Stargate UAE, Khazna and Microsoft
@@ -34,3 +34,5 @@ linkedin_post_en: |-
   Watch on YouTube: {url}
 
   Presented by my AI digital twin, with my consent. Informational only, not financial advice.
+thumbnail_text_b_en: "5 GIGAWATTS"
+title_options_en: ["AI Data Centers Explained: The Gulf's Gigawatt Build-Out", "Why Is the Gulf Building Gigawatt AI Data Centers?", "Gulf AI Data Centers: Where Will All the Power Come From?"]

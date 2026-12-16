@@ -2,10 +2,10 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: "AI in the Middle East: Qatar, Egypt, Türkiye and Beyond"
+episode_title_en: "AI Beyond the UAE and Saudi Arabia: Who Is Delivering?"
 cold_open_hook_en: Beyond Abu Dhabi and Riyadh, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Türkiye and Morocco
   are each betting on AI in their own way. This episode maps what each is building, and which can show results.
-thumbnail_text_en: THE OTHER AI BETS
+thumbnail_text_en: "WHO DELIVERS?"
 chapters_draft:
 - 'Qatar: capital and an Arabic voice'
 - Kuwait, Bahrain and Oman
@@ -33,3 +33,5 @@ linkedin_post_en: |-
   Watch on YouTube: {url}
 
   Presented by my AI digital twin, with my consent. Informational only, not financial advice.
+thumbnail_text_b_en: "THE OTHER AI BETS"
+title_options_en: ["AI Beyond the UAE and Saudi Arabia: Who Is Delivering?", "AI in the Middle East: The Other Big Bets", "Beyond the UAE and Saudi: Who's Building AI That Works?"]

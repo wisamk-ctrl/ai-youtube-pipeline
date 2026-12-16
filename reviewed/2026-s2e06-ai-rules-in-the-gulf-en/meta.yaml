@@ -2,11 +2,11 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: "AI Regulation in the Gulf: UAE, Saudi and Qatar Explained"
+episode_title_en: "AI Regulation in the Gulf: Which Law Covers Your AI Tool?"
 cold_open_hook_en: 'In the UAE, one AI tool can fall under any of three data protection laws. This episode maps
   the Gulf''s AI and data rules: the UAE''s three regimes, Saudi Arabia, Qatar, moving data across borders, and
   the banks'' AI guidance.'
-thumbnail_text_en: ONE TOOL, THREE LAWS
+thumbnail_text_en: "WHICH LAW APPLIES?"
 chapters_draft:
 - One AI tool, three laws
 - Why there is no single Gulf AI law
@@ -37,3 +37,5 @@ linkedin_post_en: |-
 
   Presented by my AI digital twin, with my consent. Informational only, not financial advice.
 release_at: "2026-12-31T13:00:00Z"   # founder 2026-12-14: both editions every Thursday, English 17:00 Gulf
+thumbnail_text_b_en: "ONE TOOL, THREE LAWS"
+title_options_en: ["AI Regulation in the Gulf: Which Law Covers Your AI Tool?", "One AI Tool, Three Data Laws: The Gulf's Rules Explained", "AI and Data Rules in the Gulf, Explained"]

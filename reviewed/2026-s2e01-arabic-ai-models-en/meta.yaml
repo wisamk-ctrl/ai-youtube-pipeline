@@ -2,11 +2,11 @@
 # hashtags and tags for the description (pipeline/publish/description.py adds the chapters with times, the
 # sources from items.json, the AI-digital-twin disclosure and 'Informational only; not investment or legal advice').
 # chapters_draft is the planned chapter list; the times come from the render.
-episode_title_en: 'Arabic AI Models Explained: Jais, Falcon, ALLaM, Fanar'
+episode_title_en: "Arabic AI Models: Why Is Arabic Only 0.5% of Web Data?"
 cold_open_hook_en: Arabic is spoken by hundreds of millions, yet it is about half a percent of web data. This episode
   explains why that makes Arabic hard for AI, who builds the region's Arabic models (Jais, Falcon, ALLaM, Fanar),
   and how to read the leaderboard claims.
-thumbnail_text_en: HALF A PERCENT
+thumbnail_text_en: "ONLY 0.5% ARABIC?"
 chapters_draft:
 - Arabic is half a percent of the web
 - Why Arabic is hard for AI
@@ -35,3 +35,5 @@ linkedin_post_en: |-
   Watch on YouTube: {url}
 
   Presented by my AI digital twin, with my consent. Informational only, not financial advice.
+thumbnail_text_b_en: "HALF A PERCENT"
+title_options_en: ["Arabic AI Models: Why Is Arabic Only 0.5% of Web Data?", "Arabic AI Models Explained: How to Judge Who's Really First", "Why the Arab World Is Building Its Own AI Models"]
