@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:03,390
+Microsoft's Copilot doubles to 80 million weekly
+
+2
+00:00:03,440 --> 00:00:05,330
+commercial users
+
+3
+00:00:05,380 --> 00:00:07,530
+Bloomberg says executive Jacob Andreou told
+
+4
+00:00:07,580 --> 00:00:09,310
+staff on Tuesday
+
+5
+00:00:09,360 --> 00:00:12,550
+The count blends paid and free users
+
+6
+00:00:12,600 --> 00:00:15,690
+Microsoft moved 170 million consumer users
+
+7
+00:00:15,740 --> 00:00:18,230
+into one Copilot system
+
+8
+00:00:18,280 --> 00:00:21,070
+In June, Microsoft said Copilot had more than
+
+9
+00:00:21,120 --> 00:00:23,370
+30 million paid users
+
+10
+00:00:23,420 --> 00:00:26,530
+Its office tools have more than 450 million
+
+11
+00:00:26,580 --> 00:00:27,650
+corporate users
+
+12
+00:00:27,700 --> 00:00:31,410
+Andreou says retention and answer quality improved
+
+13
+00:00:31,460 --> 00:00:34,750
+In the Gulf, Copilot or ChatGPT: which does
+
+14
+00:00:34,800 --> 00:00:35,650
+your team use daily?

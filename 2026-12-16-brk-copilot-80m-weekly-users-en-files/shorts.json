@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Microsoft Copilot Hits 80M Users",
+    "start": 0.0,
+    "end": 36.08,
+    "file": "short_01.mp4",
+    "episode_start": 0.0,
+    "hook": "Microsoft Copilot doubles to 80M weekly users",
+    "hook_variant": "C",
+    "question": "Copilot or ChatGPT: which does your team use daily?",
+    "answer": "Our pick: Copilot, because it sits inside office tools with more than 450 million corporate users.",
+    "hashtags": [
+      "#Microsoft",
+      "#Copilot",
+      "#EnterpriseAI"
+    ],
+    "cover": "short_01_cover.png",
+    "cover_style": "footage"
+  }
+]
