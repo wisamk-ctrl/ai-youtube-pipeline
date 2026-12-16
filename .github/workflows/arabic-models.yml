@@ -6,6 +6,9 @@ name: arabic-models
 on:
   workflow_dispatch:
     inputs:
+      limit:
+        description: "only the first N lines (empty: all 30)"
+        default: ""
       mode:
         description: "list or run"
         default: list
@@ -83,11 +86,11 @@ jobs:
             [ -n "$file" ] || { echo "::warning::$name: no GGUF file in $repo"; continue; }
             curl -sL "https://huggingface.co/$repo/resolve/main/$file" -o model.gguf
             ls -la model.gguf
-            "$LLAMA_BIN/llama-server" -m model.gguf --jinja --reasoning-budget 0 -c 8192 --port 8080 > "out/$name-server.log" 2>&1 &
+            "$LLAMA_BIN/llama-server" -m model.gguf --jinja --reasoning-format none -c 8192 --port 8080 > "out/$name-server.log" 2>&1 &
             pid=$!
             up=""; for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/health >/dev/null && { up=1; break; }; sleep 5; done
             [ -n "$up" ] || { echo "::error::$name: llama-server did not start"; tail -n 30 "out/$name-server.log"; exit 1; }
-            python scripts/arabic_models_test.py llama "$name" "out/$name.json" || echo "::warning::$name failed"
+            LIMIT="${{ inputs.limit }}" python scripts/arabic_models_test.py llama "$name" "out/$name.json" || echo "::warning::$name failed"
             kill $pid || true; wait $pid 2>/dev/null || true
             tail -n 5 "out/$name-server.log"
             rm -f model.gguf

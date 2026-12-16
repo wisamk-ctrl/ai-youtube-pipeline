@@ -8,6 +8,7 @@ presenter would, in Jordanian colloquial Arabic. Lines: experiments/arabic_model
 """
 
 import json
+import os
 import re
 import sys
 import time
@@ -32,13 +33,22 @@ def system_prompt() -> str:
 
 
 def ask_llama(system: str, line: str) -> str:
+    # Jais-3 thinks before it answers, and the server's reasoning switch does not stop it. The reply is started
+    # for it with an empty thinking block, so it answers straight away; the server returns the raw text.
     r = requests.post("http://127.0.0.1:8080/v1/chat/completions", timeout=900, json={
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": line}],
-        "temperature": 0.3, "max_tokens": 300,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": line},
+                     {"role": "assistant", "content": "<think>\n\n</think>\n\n"}],
+        "temperature": 0.3, "max_tokens": 400,
         "chat_template_kwargs": {"enable_thinking": False}})
     r.raise_for_status()
     msg = r.json()["choices"][0]["message"]
-    return (msg.get("content") or "").strip() or "(no answer: the model returned only its reasoning)"
+    raw = ((msg.get("content") or "") + "").strip()
+    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+    if "<think>" in text:                 # thinking never closed: keep its start so the log shows what happened
+        return "(no answer: still reasoning) " + text.split("<think>", 1)[1].strip()[:150]
+    if not text:
+        return "(no answer: empty) " + (msg.get("reasoning_content") or "")[:150]
+    return text
 
 
 def ask_claude(system: str, line: str, client, model: str) -> str:
@@ -49,7 +59,7 @@ def ask_claude(system: str, line: str, client, model: str) -> str:
 
 def main(kind: str, name: str, out: Path) -> None:
     system = system_prompt()
-    lines = json.loads(LINES.read_text(encoding="utf-8"))
+    lines = json.loads(LINES.read_text(encoding="utf-8"))[: int(os.environ.get("LIMIT") or 999)]
     client = model = None
     if kind == "claude":
         sys.path.insert(0, str(ROOT))
