@@ -325,6 +325,14 @@ jobs:
             const issue = issues.data.find(i => i.title.includes(`(${week})`));
             if (issue) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body: require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/clip.js`)(fs.readFileSync(f, 'utf8')) });
             else core.info('No open script-review issue for this week: the x10 report is in the log and the run summary.');
+      - name: Packaging check on the review issue
+        # Founder 2026-12-16: the title and thumbnail words against the packaging lessons (one story, MSA, no bait,
+        # length...), posted beside the keyword list while they can still change. A warning: never fails the run.
+        if: success() && inputs.phase != 'ingest' && env.STAGE != 'ranking'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pipeline.publish.packaging_check "$WEEK_DIR" --post "$WEEK_ID"
       - name: Describe the failure
         # run_pipeline.py's top-level handler writes output/<week>/error.txt; with the log's tail it
         # becomes the job output the alert quotes (random heredoc delimiter: the text is untrusted).
@@ -683,6 +691,14 @@ jobs:
             const issue = issues.data.find(i => i.title.includes(`(${week})`)) || issues.data.find(i => i.title.includes(`(${base})`));
             if (issue) await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, body: require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/clip.js`)(fs.readFileSync(f, 'utf8')) });
             else core.info('No open script-review issue (an explainer week): the x10 report is in the log and the run summary.');
+      - name: Packaging check (warning only)
+        # Founder 2026-12-16: titles and thumbnails against the packaging lessons, in the log and the run summary of
+        # every assemble and publish. It holds nothing back: whether a FAIL blocks a publish is the founder's call.
+        if: always() && (inputs.phase == 'assemble' || inputs.phase == 'publish')
+        continue-on-error: true
+        env:
+          WEEK: ${{ inputs.week }}
+        run: python -m pipeline.publish.packaging_check "output/$WEEK" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         # A publish of the Mac's render (local_video) uploads the whole week: its 4K final exists only in this run's
         # output/, and announce posts the video it finds in the week's artifact (2026-12-11).

@@ -52,13 +52,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests pyyaml anthropic
-          curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest > rel.json
-          python3 -c "import json;d=json.load(open('rel.json'));print('release:', d.get('tag_name'), d.get('message',''), len(d.get('assets',[])), 'assets');[print(' ', a['name']) for a in d.get('assets',[])]"
-          url=$(python3 -c "import json
-          a=[x for x in json.load(open('rel.json')).get('assets',[]) if 'ubuntu' in x['name'] and 'x64' in x['name']]
-          print('\n'.join('asset: '+x['name'] for x in a), file=__import__('sys').stderr)
-          cpu=[x for x in a if not any(k in x['name'].lower() for k in ('vulkan','rocm','cuda','sycl','openvino','s390','arm'))]
-          print(cpu[0]['browser_download_url'] if cpu else '')")
+          curl -s "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15" > rel.json
+          url=$(python3 -c "import json,sys
+          for r in json.load(open('rel.json')):
+              a=[x for x in r.get('assets',[]) if 'ubuntu' in x['name'] and 'x64' in x['name'] and not any(k in x['name'].lower() for k in ('vulkan','rocm','cuda','sycl','openvino','s390','arm'))]
+              if a:
+                  print('release', r['tag_name'], a[0]['name'], file=sys.stderr); print(a[0]['browser_download_url']); break")
           echo "llama.cpp: $url"
           [ -n "$url" ] || { echo "::error::no CPU build of llama.cpp for ubuntu x64 in the latest release"; exit 1; }
           mkdir -p llama && cd llama && curl -sL "$url" -o pkg && (unzip -q pkg 2>/dev/null || tar xzf pkg)

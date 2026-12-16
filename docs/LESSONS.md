@@ -1900,6 +1900,9 @@ Merged together for one review, two faults appeared that no single branch had.
   fill the empty side; bars filled by gold streams, not a chart; a real LED pixel grid; dressed desks) fixed it in one
   round. The new master replaced v1 under the same asset name, so the library key and link did not change.
 
+## 2026-12-16: packaging is checked by code, not only by the prompt
+- Titles and thumbnails (both editions) now go through `python -m pipeline.publish.packaging_check <week folder>` (one story per title, MSA and Arabic-only words with Western digits, the question on A, B present, 1920x1080 with a picture behind the words, no sensitive bait, launch verbs as CONSIDER, YouTube's length limits); weekly.yml prints it on assemble and publish and posts it on the review issue. Warning only until the founder decides it blocks.
+
 ## Arabic captions showed their closing bracket or quote at the front (2026-12-16, W51 draft)
 - **Cause:** libass lays a line out left to right unless the style says otherwise, so in 24 of W51's 258 captions «(Claude)»
   or a closing «»» at the end of the line jumped to its start. The caption style never set a direction, so earlier
