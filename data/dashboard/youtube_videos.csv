@@ -1,10 +1,10 @@
 type,origin,title,url,views,views_7d,likes,comments,subscribers_gained,avg_viewed_pct,views_first_2_days,impressions,ctr_pct
-Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,120,112,1,0,0,23.2,,6,0.0
+Episode,,الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة,https://youtu.be/D6PsiGxf1a4,124,116,1,0,0,23.2,,6,0.0
 Episode,,حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد,https://youtu.be/c-H3qR36iUI,38,16,1,0,1,18.1,,3,0.0
 Episode,,"UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed",https://youtu.be/sTbbYVGVeFk,16,10,1,0,0,4.5,,3,0.0
 Episode,,"GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules",https://youtu.be/-JWxjh1YUh8,15,3,1,0,0,38.8,,3,0.0
-Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,65,2,4,1,1,20.3,,8,0.0
-Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,51,2,1,0,1,7.0,,46,0.0
+Episode,,خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي,https://youtu.be/UKQ4Lp-nZPc,65,2,4,1,1,20.3,,9,0.0
+Episode,,"The UAE's Plan to Train 80,000 People for AI Agents",https://youtu.be/pipmEIIUo1Y,51,2,1,0,1,7.0,,51,0.0
 Episode,,AI Data Center: شرح مراكز البيانات وطفرة الغيغاواط في الخليج,https://youtu.be/OrXqHOXCzbs,1,1,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/F-tgBjSeS3s,0,0,0,0,0,,,,
 Episode,,AI Data Centers Explained: The Gulf's Gigawatt Build-Out,https://youtu.be/1SD89f8BNWI,0,0,0,0,0,,,,
@@ -27,17 +27,17 @@ Short,Breaking,G42 Completes First 200MW Phase,https://youtu.be/b-GIJx23xAs,3,0,
 Short,Breaking,AI Attacks Hit 17 US Job Systems,https://youtu.be/KDU-yQaKImo,57,0,1,0,1,59.8,41,25,4.0
 Short,Breaking,Microsoft Tops 2026 Outage List,https://youtu.be/Fe1mKiZzlKA,8,0,0,0,0,51.0,8,5,0.0
 Short,Breaking,OpenAI Revenue Growth Stalls,https://youtu.be/PW8sS_E3kzs,92,0,0,0,0,88.7,62,10,0.0
-Short,Breaking,"OpenAI Falls Short, WSJ Reports",https://youtu.be/kCoflTQQnNg,57,0,0,0,0,61.8,56,11,9.09
+Short,Breaking,"OpenAI Falls Short, WSJ Reports",https://youtu.be/kCoflTQQnNg,57,0,0,0,0,61.8,56,12,8.33
 Short,Breaking,DoorDash Data Hit in AI Breach,https://youtu.be/TkzXiSFJIQE,61,0,1,2,0,40.1,61,7,0.0
 Short,Breaking,"Microsoft, FAA Hit by Outages",https://youtu.be/IvXh_YAZ-6s,42,0,0,0,0,39.1,19,15,0.0
 Short,Breaking,Google DeepMind Opens CellGemma,https://youtu.be/2cp8MhQbPwc,13,0,0,0,0,46.0,13,19,0.0
-Short,Breaking,Groq Names a New CEO,https://youtu.be/h0z_eKvYZHk,14,0,0,0,0,93.8,12,30,3.33
+Short,Breaking,Groq Names a New CEO,https://youtu.be/h0z_eKvYZHk,14,0,0,0,0,93.8,12,31,3.23
 Short,Breaking,Amazon Opens Its Ergo AI Model,https://youtu.be/-QMz61suWDk,25,0,0,0,0,54.4,25,11,0.0
-Short,Breaking,"OpenAI, Google Back NSA Warning",https://youtu.be/ALVJ8rVFLKE,5,0,0,0,0,43.8,5,14,0.0
-Short,Breaking,GITEX 2026: What to Watch,https://youtu.be/F4FxBPwFrKU,67,0,0,0,0,30.8,63,28,3.57
-Short,Breaking,Gemini 4 Live Answers in 0.39 Seconds,https://youtu.be/DY4mZ2ix_5I,21,0,0,2,0,31.0,18,23,0.0
-Short,Breaking,Claude Moves Into Customers' Data Centers,https://youtu.be/jUv_2BcgqCY,12,0,0,0,0,16.9,7,7,0.0
-Short,Breaking,OpenAI Opens Dots Agent to Plus,https://youtu.be/sSXemyvHu0s,37,0,1,2,0,50.3,25,11,0.0
-Short,Breaking,Jensen Huang Faces Congress,https://youtu.be/OVgGFnhq6ow,95,0,0,0,1,39.6,76,8,0.0
+Short,Breaking,"OpenAI, Google Back NSA Warning",https://youtu.be/ALVJ8rVFLKE,5,0,0,0,0,43.8,5,15,0.0
+Short,Breaking,GITEX 2026: What to Watch,https://youtu.be/F4FxBPwFrKU,67,0,0,0,0,30.8,63,37,2.7
+Short,Breaking,Gemini 4 Live Answers in 0.39 Seconds,https://youtu.be/DY4mZ2ix_5I,21,0,0,2,0,31.0,18,25,0.0
+Short,Breaking,Claude Moves Into Customers' Data Centers,https://youtu.be/jUv_2BcgqCY,12,0,0,0,0,16.9,7,9,0.0
+Short,Breaking,OpenAI Opens Dots Agent to Plus,https://youtu.be/sSXemyvHu0s,37,0,1,2,0,50.3,25,14,0.0
+Short,Breaking,Jensen Huang Faces Congress,https://youtu.be/OVgGFnhq6ow,95,0,0,0,1,39.6,76,9,0.0
 Short,Episode clip,جيتكس أكبر، في مقرّ جديد,https://youtu.be/HHX2XW56TAU,44,-1,0,0,0,18.4,46,5,0.0
 Short,Episode clip,"A Bigger GITEX, in a New Home",https://youtu.be/W4Oe-Pmqaw4,28,-1,0,0,0,43.9,31,5,0.0
