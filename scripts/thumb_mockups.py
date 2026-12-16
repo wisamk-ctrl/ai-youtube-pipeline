@@ -40,45 +40,45 @@ FOLDERS = ["2026-s2e01-arabic-ai-models", "2026-s2e02-uae-ai-whos-who", "2026-s2
 # subject sits (CSS object-position), and the accent words per edition (must occur in the stored words).
 PLAN: dict[str, dict[str, dict]] = {
     "s2e01": {  # Arabic is about 0.5% of web data
-        "A": {"queries": ["arabic keyboard", "arabic calligraphy", "arabic text"], "kind": "photo",
+        "A": {"pick": 1836525, "focus": "center 80%", "queries": ["arabic keyboard", "arabic calligraphy", "arabic text"], "kind": "photo",
               "accent": {"ar": "نصف بالمئة", "en": "0.5%"}},
-        "B": {"queries": ["arabic newspaper", "arabic book", "arabic letters"], "kind": "photo",
+        "B": {"pick": 6769577, "queries": ["arabic newspaper", "arabic book", "arabic letters"], "kind": "photo",
               "accent": {"ar": "نصف", "en": "HALF"}},
     },
     "s2e02": {  # G42, MGX, MBZUAI: who runs AI in the UAE (all in Abu Dhabi)
-        "A": {"queries": ["abu dhabi skyline", "abu dhabi"], "kind": "photo",
+        "A": {"pick": 3667902, "queries": ["abu dhabi skyline", "abu dhabi"], "kind": "photo",
               "accent": {"ar": "الذكاء؟", "en": "UAE AI?"}},
-        "B": {"queries": ["masdar city", "abu dhabi corniche", "abu dhabi night"], "kind": "photo",
+        "B": {"pick": 8499602, "queries": ["masdar city", "abu dhabi corniche", "abu dhabi night"], "kind": "photo",
               "accent": {"ar": "استراتيجية واحدة؟", "en": "1 PLAN?"}},
     },
     "s2e03": {  # HUMAIN: 600,000 chips planned, 35,000 cleared
-        "A": {"queries": ["gpu chip", "graphics card", "computer chip"], "kind": "photo",
+        "A": {"pick": 1201074, "queries": ["gpu chip", "graphics card", "computer chip"], "kind": "photo",
               "accent": {"ar": "الشرائح؟", "en": "CHIPS?"}},
-        "B": {"queries": ["riyadh skyline", "riyadh"], "kind": "photo",
+        "B": {"pick": 2197496, "queries": ["riyadh skyline", "riyadh"], "kind": "photo",
               "accent": {"ar": "35,000", "en": "35,000"}},
     },
     "s2e04": {  # sovereign AI: who owns the Gulf's compute; the 270-day deadline for G42 and Core42 (US export rule)
-        "A": {"queries": ["server room", "data center"], "kind": "photo",
+        "A": {"pick": 240062, "queries": ["server room", "data center"], "kind": "photo",
               "accent": {"ar": "الخليج؟", "en": "GULF AI?"}},
-        "B": {"queries": ["microchip", "semiconductor", "circuit board"], "kind": "photo",
+        "B": {"pick": 2818664, "queries": ["microchip", "semiconductor", "circuit board"], "kind": "photo",
               "accent": {"ar": "270 يومًا", "en": "270-DAY"}},
     },
     "s2e05": {  # the Gulf's gigawatt data-centre build-out
-        "A": {"queries": ["power lines desert", "electricity pylons", "high voltage"], "kind": "photo",
+        "A": {"pick": 4666566, "queries": ["power lines desert", "electricity pylons", "high voltage"], "kind": "photo",
               "accent": {"ar": "5 غيغاواط؟", "en": "5 GIGAWATTS?"}},
-        "B": {"queries": ["data center", "server racks"], "kind": "video",
+        "B": {"pick": 242599, "queries": ["data center", "server racks"], "kind": "video",
               "accent": {"ar": "5", "en": "5"}},
     },
     "s2e06": {  # which data-protection law covers your AI tool (UAE onshore, DIFC, ADGM; Saudi; Qatar)
-        "A": {"queries": ["gavel", "law books", "justice"], "kind": "photo",
+        "A": {"pick": 3577254, "focus": "62% center", "queries": ["gavel", "law books", "justice"], "kind": "photo",
               "accent": {"ar": "قانون", "en": "LAW"}},
-        "B": {"queries": ["chatbot", "artificial intelligence laptop", "ai smartphone"], "kind": "photo",
+        "B": {"pick": 168485, "queries": ["chatbot", "artificial intelligence laptop", "ai smartphone"], "kind": "photo",
               "accent": {"ar": "ثلاثة قوانين", "en": "THREE LAWS"}},
     },
     "s2e07": {  # beyond the UAE and Saudi: Qatar first, then Egypt, Türkiye, Jordan
-        "A": {"queries": ["doha skyline", "doha"], "kind": "photo",
+        "A": {"pick": 3566340, "focus": "68% center", "queries": ["doha skyline", "doha"], "kind": "photo",
               "accent": {"ar": "النتائج؟", "en": "DELIVERS?"}},
-        "B": {"queries": ["middle east globe", "globe network", "earth network"], "kind": "video",
+        "B": {"pick": 7637962, "queries": ["middle east globe", "globe network", "earth network"], "kind": "video",
               "accent": {"ar": "الأخرى", "en": "OTHER"}},
     },
 }
@@ -233,6 +233,7 @@ def page(folder: str, side: str, text: str, img: Path, focus: str) -> str:
         pw = W * 0.6
         poly = "polygon(0 0,100% 0,100% 100%,13% 100%)" if rtl else "polygon(0 0,100% 0,87% 100%,0 100%)"
         layer = f"""
+.bg{{{near}:auto;{far}:0;width:{W - pw * 0.87 + 24:.0f}px}}
 .edge{{position:absolute;top:0;bottom:0;{near}:0;width:{pw + 16:.0f}px;background:{p['accent']};clip-path:{poly}}}
 .panel{{position:absolute;top:0;bottom:0;{near}:0;width:{pw:.0f}px;background:{p['ground']};clip-path:{poly}}}
 .badge{{background:{p['accent']};color:{p['on_accent']}}}
