@@ -1899,3 +1899,6 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Refinement in one targeted pass works.** The founder asked for one on share-order-book. A written list (light and
   fill the empty side; bars filled by gold streams, not a chart; a real LED pixel grid; dressed desks) fixed it in one
   round. The new master replaced v1 under the same asset name, so the library key and link did not change.
+
+## 2026-12-16: packaging is checked by code, not only by the prompt
+- Titles and thumbnails (both editions) now go through `python -m pipeline.publish.packaging_check <week folder>` (one story per title, MSA and Arabic-only words with Western digits, the question on A, B present, 1920x1080 with a picture behind the words, no sensitive bait, launch verbs as CONSIDER, YouTube's length limits); weekly.yml prints it on assemble and publish and posts it on the review issue. Warning only until the founder decides it blocks.
