@@ -456,7 +456,7 @@ M_FLUTE = stone_mat("fluted_stone", "#7a6a58", (3.0, 1.5), 0.45)
 M_PAPER = simple("paper", "#d9d5cc", 0.85)
 M_CABLE = simple("cable", "#0a0a0b", 0.4, noise_rough=0.05)
 M_SHADE = emissive("lamp_shade", (1.0, 0.72, 0.45, 1), 4.0, base="#c9b49a")
-M_GLOBE = emissive("pendant_globe", (1.0, 0.74, 0.48, 1), 2.2, base="#d0c0a8")
+M_GLOBE = emissive("pendant_globe", (1.0, 0.74, 0.48, 1), 1.2, base="#d0c0a8")
 
 def soffit_mat():
     """the soffit above the walnut baffles, washed by hidden warm cove light: a soft mottled glow seen between
@@ -767,7 +767,7 @@ for ri_, dy in enumerate(DESK_ROWS):
             si += 1
 
 # a loose chair pushed away from the near desk, close to the lens (soft foreground, back to camera)
-inst(CH, "chair_fg", (-8.45, 1.25, 0), 0.32)
+inst(CH, "chair_fg", (-8.15, 2.5, 0), 0.32)
 
 # ================================================================== lighting
 def light(name, kind, loc, energy, col, size=1.0, size_y=None, rot=(0, 0, 0), glossy=True):
@@ -799,7 +799,7 @@ for i, (lx_, ly_) in enumerate(MZ_LAMPS):
     o, ld = light("practical_%d" % i, 'POINT', (lx_, ly_, MZ_Z + 1.25), 70.0, (1.0, 0.70, 0.45))
     ld.shadow_soft_size = 0.15
 for i, (px, py, pz) in enumerate(PENDANTS):
-    o, ld = light("pendant_%d" % i, 'POINT', (px, py, pz), 55.0, (1.0, 0.72, 0.47))
+    o, ld = light("pendant_%d" % i, 'POINT', (px, py, pz), 95.0 if i == 0 else 60.0, (1.0, 0.72, 0.47))
     ld.shadow_soft_size = 0.14
 o, ld = light("wash_flute_low", 'SPOT', (-7.1, WALL_Y - 0.6, MZ_Z - 0.15), 380.0, WARM, rot=(math.radians(20), 0, 0))
 ld.spot_size = math.radians(60); ld.spot_blend = 0.5; ld.shadow_soft_size = 0.04
@@ -819,7 +819,7 @@ w.mist_settings.start = 2.0; w.mist_settings.depth = 30.0; w.mist_settings.fallo
 # ================================================================== camera: a small closed drift down the centre aisle
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam_d.lens = 40.0; cam_d.sensor_width = 36.0; cam_d.clip_start = 0.05; cam_d.clip_end = 200
-cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.0; cam_d.dof.aperture_blades = 7; cam_d.dof.aperture_rotation = 0.25
+cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 1.8; cam_d.dof.aperture_blades = 7; cam_d.dof.aperture_rotation = 0.25
 C_MID = Vector((-9.2, -2.6, 1.72))
 LOOK = Vector((0.9, WALL_Y, 3.0))
 FOCUS_PT = Vector((WCX - 2.0, WALL_Y, WZ0 + WH / 2))
@@ -923,7 +923,7 @@ if A.check:
         pts = [("wall_TL", Vector((WX0, WALL_Y, WZ0 + WH))), ("wall_BR", Vector((WX0 + WW, WALL_Y, WZ0))),
                ("wall_C", FOCUS_PT), ("d0_Lend", Vector((-7.2, DESK_ROWS[0], 1.2))), ("d0_Lin", Vector((-1.4, DESK_ROWS[0], 1.2))),
                ("d1_Lend", Vector((-7.2, DESK_ROWS[1], 1.2))), ("rb1_L", Vector((-3.4, 4.1, 1.2))), ("rb3_R", Vector((2.4, 11.1, 1.2))), ("rb1_R", Vector((2.4, 4.1, 1.2))), ("rb3_L", Vector((-3.4, 11.1, 1.2))), ("floor12L", Vector((-5.0, 12.0, 0.0))),
-               ("pend0", Vector(PENDANTS[0])), ("pend1", Vector(PENDANTS[1])), ("chairfg", Vector((-8.45, 1.0, 1.05))),
+               ("pend0", Vector(PENDANTS[0])), ("pend1", Vector(PENDANTS[1])), ("chairfg", Vector((-8.15, 2.25, 1.05))),
                ("mz_edge4", Vector((MZ_X, MZ_Y0, MZ_Z))), ("mz_rail12", Vector((MZ_X, 12.0, MZ_Z + 1.36))), ("lamp1", Vector((MZ_LAMPS[0][0], MZ_LAMPS[0][1], MZ_Z + 1.25)))]
         for nm, pt in pts:
             v = world_to_camera_view(sc, cam, Vector(pt)); print("   %-10s x=%.2f y=%.2f z=%.1f" % (nm, v.x, v.y, v.z))
