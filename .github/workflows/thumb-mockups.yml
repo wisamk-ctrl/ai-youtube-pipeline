@@ -1,0 +1,57 @@
+name: thumb-mockups
+# Thumbnails A and B for the evergreen «AI in the Gulf» explainers, both editions (founder 2026-12-16): the story's
+# own Pixabay picture behind the stored words (scripts/thumb_mockups.py). The session that drives the pipeline cannot
+# reach Pixabay, so the images and the candidate pictures go up as assets of a release it can download.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag for the images"
+        default: thumbs-s2-2026-12-16
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thumb-mockups
+  cancel-in-progress: false
+
+# Every step runs as `bash -eo pipefail` (2026-12-09: `python scripts/breaking.py | tee breaking.log` ran without
+# pipefail, so 56 news-watch runs stayed green while every draft crashed). tests/test_spend_guards.py checks it.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || 'thumbs-s2-2026-12-16' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          pip install -q playwright==1.64.1 pyyaml==6.0.3 requests==2.34.2
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m playwright install --with-deps chromium
+      - name: Pictures and thumbnails
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python scripts/thumb_mockups.py fetch out 2>&1 | tee out-log.txt
+          cat out/chosen.md >> "$GITHUB_STEP_SUMMARY"
+          (cd out && zip -qr ../candidates.zip candidates)
+          ls -la out/thumbs candidates.zip
+      - name: Upload to the release
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "S2 explainer thumbnails (mock-ups)" \
+              --notes "Thumbnails A and B for S2E01-S2E07, both editions, from scripts/thumb_mockups.py. Not published."
+          fi
+          gh release upload "$TAG" out/thumbs/*.jpg candidates.zip out/chosen.md --clobber
