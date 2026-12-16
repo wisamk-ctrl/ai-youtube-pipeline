@@ -415,13 +415,18 @@ def report(keep: bool = True) -> None:
     # from 11 to 14 Dec 2026 while older episodes had curves.
     eps = [v for v in vids if v["status"].get("privacyStatus") != "private"
            and seconds(v["contentDetails"].get("duration")) > 180][:8]
-    curves = []
+    curves, opening = [], []     # the report charts the two newest; the first-minute page keeps every one
     for v in eps:
         c = retention_curve(tok, v["id"])
         if c:
             curves.append((v["snippet"]["title"][:50], c, seconds(v["contentDetails"].get("duration"))))
-        if len(curves) == 2:
-            break
+            opening.append((v, c))
+    from pipeline.publish import first_minute   # founder 2026-12-16: where viewers leave, for the script writer
+    from pipeline.publish.dashboard import chapters
+    first_rows = [first_minute.row(v["snippet"]["title"][:60], v["id"], now_stats[v["id"]]["viewCount"], c,
+                                   seconds(v["contentDetails"].get("duration")),
+                                   chapters(v["snippet"].get("description", ""))) for v, c in opening]
+    curves = curves[:2]
     ret = [(t, retention_points(c, n)) for t, c, n in curves]
     if any(r for _, r in ret):
         lines += ["", "### Where viewers leave", "", *[f"- **{t}**: {r}" for t, r in ret if r],
@@ -510,6 +515,7 @@ def report(keep: bool = True) -> None:
         print("dashboard files written to data/dashboard/")
         from pipeline.publish import packaging   # founder 2026-12-07: the numbers feed next week's titles and hooks
         packaging.write(ROOT / "data" / "dashboard", NOW.strftime("%Y-%m-%d"))
+        first_minute.write(ROOT / "data" / "dashboard", first_rows, NOW.strftime("%Y-%m-%d"))
     except Exception as e:  # noqa: BLE001 — the report itself must still go out
         print(f"dashboard files not written: {e}")
     STATS.parent.mkdir(parents=True, exist_ok=True)

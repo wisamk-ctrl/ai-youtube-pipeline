@@ -1950,3 +1950,13 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Gated models need the terms accepted and a token.** Jais 2 (8B, 70B) downloads only after the founder accepts its
   terms on Hugging Face and adds `HF_TOKEN`; a refused download is now a clear error, not a 139-byte "model".
 - **Model output can carry broken characters** (U+FFFD in one Falcon line); strip or mark them before publishing.
+
+## 2026-12-16: the first minute is measured
+- **No check measured whether viewers stay.** 25 checks guard correctness and polish; the channel's average view was
+  about a minute (66 s on 16 Dec). The retention curve was already fetched, but only for the two newest episodes and
+  only as a line in the weekly report. Every channel read now writes `data/dashboard/first_minute.csv` and
+  `first_minute.md` (`pipeline/publish/first_minute.py`): the share still watching at 0:15, 0:30 and 1:00 for each
+  recent episode, both editions, and the share left when the first story starts (the first chapter after 0:00). The
+  script writer reads the page (`scripting.first_minute_feedback`).
+- **Small numbers stay labelled.** An episode under 30 views is listed but kept out of the summary, and no pattern is
+  stated under three readable episodes.
