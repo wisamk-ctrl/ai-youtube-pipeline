@@ -406,11 +406,11 @@ def order_wall_mat():
     col = coladd(col, colmul(gcol, gold_i))
     col = coladd(col, colmul([c_ ** 1.15 * 1.5 for c_ in lin("#e6c25a")[:3]], stream_i))   # hotter, paler core
     col = coladd(col, colmul(gcol, pool * 0.45))
-    # a real screen: 8 mm LED pixel grid (dots, dark between), cabinet mismatch, and the colour/brightness shift
+    # a real screen: 16 mm LED pixel grid (faint moire on camera, as when filming a real wall) (dots, dark between), cabinet mismatch, and the colour/brightness shift
     # of LEDs seen off-axis (slightly cooler and dimmer at grazing angles)
-    pu = fract(u / 0.008) - 0.5; pv = fract(v / 0.008) - 0.5
+    pu = fract(u / 0.016) - 0.5; pv = fract(v / 0.016) - 0.5
     dot = 1.0 - sstep(0.08, 0.20, pu * pu + pv * pv)
-    grid = 0.74 + 0.30 * dot
+    grid = 0.84 + 0.18 * dot
     col = colmul_sock(col, cab * seam * grid)
     lw = N.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value = 0.5
     fac = X(lw.outputs["Facing"])
@@ -571,7 +571,7 @@ while x < X1:
 mb.obj("ceiling", bevel=0.004)
 
 # downlights in the baffle gaps over the desks (the ones left on for the night)
-SPOTS = [(-3.6, 5.8), (3.6, 5.8), (-6.6, 9.3), (6.6, 9.3), (0.0, 8.0), (0.0, 14.6), (-4.6, 14.0), (4.6, 14.0)]
+SPOTS = [(-2.2, 4.6), (0.3, 8.1), (-6.6, 9.3), (6.6, 9.3), (0.0, 8.0), (0.0, 14.6), (-4.6, 14.0), (4.6, 14.0)]
 mb = MB()
 for sx, sy in SPOTS:
     mb.cyl((sx, sy, RZ - 0.02), 0.07, 0.02, M_DL_LENS, 20)
