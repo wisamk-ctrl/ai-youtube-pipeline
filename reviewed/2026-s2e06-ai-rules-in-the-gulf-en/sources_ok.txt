@@ -1,0 +1,14 @@
+Checked on 2026-12-16 after the source check refused the English voice run (18 unsourced lines in the rebuilt source map). Each was read against items.json:
+Counting lines, the count stated by Stephenson Harwood ("four regimes across the UAE and Saudi": UAE PDPL, DIFC, ADGM, Saudi PDPL): (1) three data protection laws in the UAE; (11) three in the UAE alone.
+(60) WAM: the new body brings together functions of the AI Office, TDRA's Digital Government Sector and the UAE Data Office (three bodies).
+The presenter: (6) his bio, the line cleared for the weeklies; (200) his own experience, said as his.
+Plain statements of the rules, no news claim: (28) Saudi Arabia's narrow legitimate-interests basis (Stephenson Harwood); (49) securing data with measures such as encryption (ABS Partners: appropriate technical and organisational measures); (50) breach notification to the regulator (Stephenson Harwood; DLA Piper).
+(80) Stephenson Harwood: under DIFC Regulation 10, high-risk processing requires an autonomous systems officer with DPO-like competencies.
+(87) (88) Stephenson Harwood: "more than 300 inspections and 300 thematic assessments in 2024".
+(94) Stephenson Harwood: ADGM's two published actions, a direction in June 2023 on the security principle and a fine in May 2024.
+(113) ABS Partners: moving data between the mainland and DIFC or ADGM is a cross-border transfer under the PDPL ("visa" is the episode's analogy for transfer rules).
+(124) Stephenson Harwood: five days from notification of an alleged violation to respond.
+(143) Stephenson Harwood: SDAIA's consultation closed on 5 November "with the final text pending".
+(149) Saudi Press Agency: SDAIA issued "Deepfakes Guidelines".
+(231) DLA Piper: the Saudi PDPL's definition of sensitive data lists health data.
+(233) Stephenson Harwood: Saudi Arabia's legitimate-interests basis cannot be used for sensitive personal data.
