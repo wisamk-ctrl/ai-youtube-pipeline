@@ -34,7 +34,7 @@ def system_prompt() -> str:
 def ask_llama(system: str, line: str) -> str:
     r = requests.post("http://127.0.0.1:8080/v1/chat/completions", timeout=900, json={
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": line}],
-        "temperature": 0.3, "max_tokens": 800,
+        "temperature": 0.3, "max_tokens": 300,
         "chat_template_kwargs": {"enable_thinking": False}})
     r.raise_for_status()
     msg = r.json()["choices"][0]["message"]
@@ -65,8 +65,8 @@ def main(kind: str, name: str, out: Path) -> None:
             ar = f"(no answer: {str(exc)[:120]})"
         res.append({"n": ln["n"], "model": name, "ar": re.sub(r"<think>.*?</think>", "", ar, flags=re.S).strip(),
                     "seconds": round(time.time() - t, 1)})
-        print(f"{name} {ln['n']}: {res[-1]['seconds']} s", flush=True)
-    out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{name} {ln['n']}: {res[-1]['seconds']} s | {res[-1]['ar'][:200]}", flush=True)
+        out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")   # kept if the job times out
 
 
 if __name__ == "__main__":
