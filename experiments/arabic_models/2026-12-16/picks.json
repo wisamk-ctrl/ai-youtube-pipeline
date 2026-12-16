@@ -1,0 +1,170 @@
+[
+ {
+  "n": 1,
+  "pick": "D",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 2,
+  "pick": "C",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "pick": "A",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "pick": "B",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "pick": "D",
+  "writer": "jaischat",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "pick": "A",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "pick": "B",
+  "writer": "jaischat",
+  "note": ""
+ },
+ {
+  "n": 10,
+  "pick": "A",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "pick": "C",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "pick": "B",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "pick": "B",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "pick": "A",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "pick": "C",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "pick": "A",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "pick": "B",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "pick": "A",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "pick": "A",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "pick": "D",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "pick": "B",
+  "writer": "claude",
+  "note": "neither is a perfect fit"
+ },
+ {
+  "n": 22,
+  "pick": "A",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "pick": "B",
+  "writer": "jaischat",
+  "note": ""
+ },
+ {
+  "n": 24,
+  "pick": "C",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "pick": "B",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 26,
+  "pick": "A",
+  "writer": "jais",
+  "note": ""
+ },
+ {
+  "n": 27,
+  "pick": "C",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 28,
+  "pick": "A",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 29,
+  "pick": "A",
+  "writer": "claude",
+  "note": ""
+ },
+ {
+  "n": 30,
+  "pick": "B",
+  "writer": "jaischat",
+  "note": ""
+ }
+]

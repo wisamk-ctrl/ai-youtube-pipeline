@@ -139,3 +139,13 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   or guardrails is a literal translation, not Arabic («الثقة ميزة إلنا، مش فرامل علينا» was rejected). Say
   «ضوابط» (or «قيود») for rules on AI, and «عبء» for a burden. «فرامل» stays only for a real car or driving
   analogy («مصنّع السيارة مسؤول عن الفرامل»، «بنزين، بعدين فرامل»).
+
+## Arabic wording (blind test against Jais, 2026-12-16)
+- **Say it the way a Jordanian says it, not the way English says it.** An English idiom carried into Arabic loses to
+  the plain spoken phrase: "writes big cheques" is «بتدفع مبالغ كبيرة», not «بتكتب شيكات كبيرة». Jais won the lines
+  where Claude translated the image instead of the meaning.
+- **The everyday word over the formal or accounting term.** "Equity is owners' money" is «رأس المال هو مصاري الملاك»,
+  not «حقوق الملكية». Use the term the viewer uses at home; give the formal one only when the story needs it, and
+  explain it in the same sentence.
+- **No padding.** Cut fillers that add no fact: «باختصار»، «لحالك»، «تبعه» where the line reads without them.
+  «بناء بيتك بياخد وقت أطول» beat «لمّا تبني بيتك لحالك، بياخد وقت أطول». The shorter line won every close call.

@@ -1932,3 +1932,21 @@ Merged together for one review, two faults appeared that no single branch had.
   kept, and phase publish reads the same verdict (a Mac render is checked there). A crashed review never holds.
 - **The joins were invisible.** Nothing recorded where one voice chunk ends and the next begins, so a level jump or a
   swallowed breath at a join could only be found by ear. `voicefirst.assemble` now writes `voice_joins.json`.
+
+
+## 2026-12-16: Arabic models blind test (Jais, Falcon, Claude)
+- **Result:** Claude 16 of 28 judged lines, Jais 3 7B 8, Jais Chat 4 (of 9 four-way lines, against Claude's 5),
+  Falcon 0. Claude stays the writer; Falcon is out; Jais's wins became wording lessons in
+  `config/lessons_editorial.md`. Full record: `experiments/arabic_models/2026-12-16/RESULTS.md`.
+- **Thinking models spend the answer budget on thinking.** Jais 3 returned empty answers twice: the server's reasoning
+  switch did not stop it, and its tags are its own (`<ifm|think>`). It answers once the reply is started past an
+  empty thinking block and the raw text is read (`--reasoning-format none`). Claude, at `max_tokens` 600, left five
+  lines blank or cut off mid-word; the founder had judged three of them before it was seen. Give a thinking model room
+  (4,000), and flag `stop_reason == "max_tokens"` and empty answers instead of passing them on.
+- **Check every writer's answers before the page goes out.** A blank or cut-off option loses by default and skews the
+  tally. Count empty and unfinished answers per writer first.
+- **Save each answer as it comes.** A CPU run hit the 2-hour limit with every answer held in memory and lost all 16;
+  the script now writes after each line and prints each answer to the log.
+- **Gated models need the terms accepted and a token.** Jais 2 (8B, 70B) downloads only after the founder accepts its
+  terms on Hugging Face and adds `HF_TOKEN`; a refused download is now a clear error, not a 139-byte "model".
+- **Model output can carry broken characters** (U+FFFD in one Falcon line); strip or mark them before publishing.

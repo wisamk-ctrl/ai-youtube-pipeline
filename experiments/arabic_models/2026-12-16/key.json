@@ -1,0 +1,162 @@
+{
+ "1": {
+  "A": "jaischat",
+  "B": "falcon",
+  "C": "jais",
+  "D": "claude"
+ },
+ "2": {
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude"
+ },
+ "3": {
+  "A": "jais",
+  "B": "claude",
+  "C": "falcon"
+ },
+ "4": {
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude",
+  "D": "jaischat"
+ },
+ "5": {
+  "A": "falcon",
+  "B": "jais",
+  "C": "claude"
+ },
+ "6": {
+  "A": "claude",
+  "B": "jais",
+  "C": "falcon"
+ },
+ "7": {
+  "A": "falcon",
+  "B": "jais",
+  "C": "claude",
+  "D": "jaischat"
+ },
+ "8": {
+  "A": "claude",
+  "B": "falcon",
+  "C": "jais"
+ },
+ "9": {
+  "A": "falcon",
+  "B": "jaischat",
+  "C": "claude",
+  "D": "jais"
+ },
+ "10": {
+  "A": "claude",
+  "B": "falcon",
+  "C": "jais"
+ },
+ "11": {
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude"
+ },
+ "12": {
+  "A": "falcon",
+  "B": "jais",
+  "C": "claude"
+ },
+ "13": {
+  "A": "claude",
+  "B": "jais",
+  "C": "falcon"
+ },
+ "14": {
+  "A": "claude",
+  "B": "jaischat",
+  "C": "falcon",
+  "D": "jais"
+ },
+ "15": {
+  "A": "falcon",
+  "B": "jais",
+  "C": "claude"
+ },
+ "16": {
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude"
+ },
+ "17": {
+  "A": "falcon",
+  "B": "claude",
+  "C": "jaischat",
+  "D": "jais"
+ },
+ "18": {
+  "A": "claude",
+  "B": "falcon",
+  "C": "jais"
+ },
+ "19": {
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude"
+ },
+ "20": {
+  "A": "jaischat",
+  "B": "jais",
+  "C": "falcon",
+  "D": "claude"
+ },
+ "21": {
+  "A": "falcon",
+  "B": "claude",
+  "C": "jais"
+ },
+ "22": {
+  "A": "jais",
+  "B": "claude",
+  "C": "falcon"
+ },
+ "23": {
+  "A": "jais",
+  "B": "jaischat",
+  "C": "falcon",
+  "D": "claude"
+ },
+ "24": {
+  "A": "falcon",
+  "B": "jais",
+  "C": "claude"
+ },
+ "25": {
+  "A": "jais",
+  "B": "claude",
+  "C": "falcon"
+ },
+ "26": {
+  "A": "jais",
+  "B": "falcon",
+  "C": "claude"
+ },
+ "27": {
+  "A": "jais",
+  "B": "jaischat",
+  "C": "claude",
+  "D": "falcon"
+ },
+ "28": {
+  "A": "claude",
+  "B": "jais",
+  "C": "falcon"
+ },
+ "29": {
+  "A": "claude",
+  "B": "jais",
+  "C": "falcon"
+ },
+ "30": {
+  "A": "falcon",
+  "B": "jaischat",
+  "C": "jais",
+  "D": "claude"
+ }
+}
