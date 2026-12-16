@@ -23,7 +23,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 [Visual: title Information, not legal advice]
 Quick note: this is information, not legal advice.
 [Visual: stock lawyer reading a contract at a desk]
-Rules change, so check the current text with a lawyer.
+Rules change, and the current text is what counts.
 
 [Pause]
 
@@ -91,7 +91,7 @@ Four regimes, three answers.
 [Visual: title Binding law versus soft law]
 Now the most important split for AI. [Pause] Data protection laws are binding.
 [Visual: stock printed ethics guidelines pamphlet held in one hand]
-The AI ethics documents we look at here are mostly voluntary, often called "soft law."
+The AI ethics documents we look at here are mostly voluntary, often called "soft law." [Pause]
 
 [On-Screen Text: Binding laws vs voluntary guidance]
 
@@ -268,7 +268,7 @@ That review is one part of a bigger picture. The same firm tracks the DIFC's wid
 [Visual: stock compliance team answering a regulator's questionnaire at a desk]
 A thematic assessment is a set of questions on one topic, sent to many firms at once.
 [Visual: number more than 300 + 300 | DIFC inspections and thematic assessments, 2024]
-In 2024, the DIFC ran more than 300 inspections, and more than 300 thematic assessments. [Pause]
+In 2024, the DIFC ran more than 300 inspections. [Pause] It sent out more than 300 thematic assessments too. [Pause]
 [Visual: number nearly 1,300 | DIFC inspections and assessments, 2025]
 In 2025, the total rose to nearly 1,300.
 [Visual: title Roughly doubled in a year]
@@ -280,12 +280,12 @@ In one year, the checking roughly doubled.
 
 [Visual: stock Abu Dhabi Al Maryah Island at night]
 [Visual: number 28 million US dollars | ADGM fine ceiling]
-Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars.
+Next door in Abu Dhabi, ADGM has a fine ceiling of 28 million US dollars. [Pause]
 
 [On-Screen Text: ADGM fine ceiling: USD 28 million]
 
 [Visual: number 20,000 dollars | ADGM fine, May 2024]
-The same firm counts one published fine so far: 20,000 dollars, in May 2024.
+The same firm counts one published fine so far. [Pause] It was 20,000 dollars, in May 2024.
 [Visual: list ADGM: two published actions | Fine, May 2024 | Direction, June 2023]
 Its only other published action was a direction, a formal order to fix something, in June 2023, on keeping data secure.
 [Visual: number 21 days | ADGM: notice before a fine]
@@ -314,18 +314,18 @@ Everywhere else needs a visa, meaning a contract or safeguard.
 [On-Screen Text: QFC · ADGM · DIFC — mutual adequacy, Jan 2026]
 
 [Visual: list Mutual adequacy, January 2026 | Qatar Financial Centre | ADGM | DIFC]
-In January 2026, the Qatar Financial Centre, ADGM and DIFC put each other on their adequacy lists.
+In January 2026, the Qatar Financial Centre, or QFC, ADGM and DIFC put each other on their adequacy lists. [Pause]
 [Visual: title Qatar Financial Centre: its own data rules]
 The Qatar Financial Centre has data rules of its own, separate from Qatar's national law, as the DIFC and ADGM do in the UAE.
 [Visual: stock regulators reviewing documents at a long table]
 According to the QFC, each centre added the others after an assessment process.
 [Visual: photo Daniel Patterson | Daniel Patterson, QFC Data Protection Commissioner]
-The QFC's Data Protection Commissioner, Daniel Patterson, said it "reduces compliance burden and cost while maintaining strong rights, accountability and enforcement."
+The QFC's Data Protection Commissioner, Daniel Patterson, said it "reduces compliance burden and cost while maintaining strong rights, accountability and enforcement." [Pause]
 [Visual: stock legal team drafting a data transfer agreement]
 In practice, a firm in one centre can send personal data to a firm in another without extra safeguards, such as a transfer contract.
 
 [Visual: list Not on the DIFC or ADGM lists | Onshore UAE | Saudi Arabia]
-But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause]
+[Pause] But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause]
 [Visual: stock office employee sending a customer file from a laptop]
 So picture a firm in the DIFC sending a customer file to its own affiliate on the Dubai mainland.
 [Visual: stock Dubai downtown towers in daylight]
@@ -429,7 +429,7 @@ They are aimed at companies, non-profits and individuals, and include steps to a
 [Visual: source 2f50d77aa2]
 In May 2026, the same authority issued Deepfakes Guidelines.
 [Visual: stock face swap video editing on a computer screen]
-A deepfake is content manipulated with deep learning, a type of AI. Think of a fake face, or a cloned voice.
+A deepfake is content manipulated with deep learning, a type of AI. Think of a fake face, or a cloned voice. [Pause]
 [Visual: stock bank call centre agent verifying a caller's identity]
 The guidelines warn of financial fraud, and of faked voices and faces used to get past security checks.
 [Visual: list What the guidelines ask | Explicit consent | Protect personal data | Digital watermarks | Source checks]
@@ -442,15 +442,15 @@ Then there's an idea that sounds like diplomacy. [Pause] Data embassies.
 [Visual: stock rows of servers in a secure data center hall]
 In April 2025, Saudi Arabia's Communication, Space and Technology Commission released a draft Global AI Hub Law.
 [Visual: title Foreign data, foreign law, Saudi data centres]
-The draft proposes data centres in Saudi Arabia where foreign data is held under a foreign country's law.
+The draft proposes data centres in Saudi Arabia where foreign data is held under a foreign country's law. [Pause]
 [Visual: stock embassy building entrance with security gate]
 Think of an embassy: a building in one country, run under another country's rules.
 [Visual: list Three hub types | Private | Extended | Virtual]
-The draft names three types of hub: private, extended and virtual.
+The draft names three types of hub: private, extended and virtual. [Pause]
 [Visual: stock government council meeting around a large table]
 It would also let the Council of Ministers end such an arrangement to protect national security and sovereignty.
 [Visual: title Draft law, April 2025]
-Its consultation ran to May 2025. Our sources cover only the draft, so it is a proposal, not law, as far as we can show.
+[Pause] Remember, this is a draft. Its consultation ran to May 2025, and our sources show only the proposal, not a law.
 
 [Pause]
 
@@ -459,7 +459,7 @@ Let's finish the map with the rest of the Gulf, in one pass.
 [Visual: stock Doha skyline at dusk]
 Start with Qatar, which was first.
 [Visual: title Qatar: first general data law, 2016]
-According to the international law firm DLA Piper, its 2016 law made Qatar the first Gulf state with a general data protection law.
+According to the international law firm DLA Piper, its 2016 law made Qatar the first Gulf state with a general data protection law. [Pause]
 [Visual: stock IT team investigating a security incident at night]
 Breaches likely to cause damage must be reported within 72 hours.
 [Visual: title Qatar: sensitive data needs authorisation]
@@ -470,14 +470,14 @@ The firm puts fines at up to 5 million riyals.
 [Pause]
 
 [Visual: title Oman: Royal Decree 6/2022]
-Oman's law, Royal Decree 6 of 2022, took effect in February 2023. Its Executive Regulations followed in February 2024.
+Oman's law is Royal Decree 6 of 2022. It took effect in February 2023. Its Executive Regulations followed in February 2024.
 [Visual: stock Muscat Oman city view with mountains]
 According to HFW, people in Oman generally must give express consent before their data leaves the country.
 
 [Pause]
 
 [Visual: stock Manama Bahrain skyline at dusk]
-Bahrain's data law is Law No. 30 of 2018, in force since August 2019.
+Bahrain's data law is Law No. 30 of 2018. It has been in force since August 2019.
 [Visual: title Bahrain: adequate countries, or approval]
 According to HFW, data can go to countries Bahrain treats as adequate without prior permission.
 [Visual: stock official reviewing an application file at a desk]
@@ -602,7 +602,7 @@ Say it is licensed by the UAE central bank. Then the central bank's AI guidance 
 [Visual: stock bank risk officer updating a model register on a laptop]
 The chatbot goes into the bank's model inventory, with its purpose and a risk rating.
 [Visual: stock customer reading a bilingual notice on a phone]
-The note says customers should get disclosures in Arabic and English, and be able to ask for a human to review an AI decision.
+The note says customers should get disclosures in Arabic and English, and be able to ask for a human to review an AI decision. [Pause]
 [Visual: stock IT manager reviewing a software vendor contract]
 If an outside vendor supplies the chatbot, the note says the bank stays responsible, and should be able to switch it off.
 
@@ -618,7 +618,7 @@ So banking data sits under the sector's own rules, and the note points to rules 
 [Visual: stock DIFC Gate building in Dubai at dusk]
 Now move the same chatbot to a firm inside the DIFC. Regulation 10 comes in.
 [Visual: list Regulation 10 roles | Firm: Deployer | Chatbot maker: Provider]
-The firm directs the system and benefits from it, so it is the Deployer. The company that built the chatbot is the Provider.
+The firm directs the system and benefits from it, so it is the Deployer. The company that built the chatbot is the Provider. [Pause]
 [Visual: stock customer reading a privacy notice pop-up on a phone]
 Customers get clear notice the first time they use it, and the chatbot goes on the register of AI processing.
 [Visual: stock network cables connecting two office buildings]
@@ -644,7 +644,7 @@ Disclosing sensitive data with intent to harm can bring up to two years in priso
 [Visual: stock cloud data center server aisle with blue lights]
 Now say the AI vendor processes the records on servers outside the Kingdom.
 [Visual: title Why is the data travelling?]
-The transfer needs a listed purpose. And with no adequacy list, it needs a safeguard, such as standard contract clauses.
+The transfer needs a listed purpose. And with no adequacy list, it needs a safeguard, such as standard contract clauses. [Pause]
 [Visual: stock software engineer assessing an AI model on a laptop]
 On the AI side, SDAIA's ethics principles call for conformity assessments when a system is high risk to people's basic rights.
 [Visual: title Beyond our sources: health-sector rules]

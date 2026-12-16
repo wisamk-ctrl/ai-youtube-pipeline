@@ -1902,3 +1902,15 @@ Merged together for one review, two faults appeared that no single branch had.
 
 ## 2026-12-16: packaging is checked by code, not only by the prompt
 - Titles and thumbnails (both editions) now go through `python -m pipeline.publish.packaging_check <week folder>` (one story per title, MSA and Arabic-only words with Western digits, the question on A, B present, 1920x1080 with a picture behind the words, no sensitive bait, launch verbs as CONSIDER, YouTube's length limits); weekly.yml prints it on assemble and publish and posts it on the review issue. Warning only until the founder decides it blocks.
+
+## Arabic captions showed their closing bracket or quote at the front (2026-12-16, W51 draft)
+- **Cause:** libass lays a line out left to right unless the style says otherwise, so in 24 of W51's 258 captions «(Claude)»
+  or a closing «»» at the end of the line jumped to its start. The caption style never set a direction, so earlier
+  Arabic episodes and Shorts with burned-in captions are likely to have it too.
+- **Fix:** `TEXT_DIRECTION` (`Encoding=-1`, direction read from the text) in every burned-in style (`pipeline/post/subtitles.py`,
+  `shorts.py`); `pieces.VERSION` 2, so pieces kept with the old captions are encoded again. Enforced by
+  `tests/test_caption_direction.py`, which draws real captions where ffmpeg has libass.
+- **A short quoted phrase never breaks** across two lines of a title card (`keep_quotes_whole`).
+- **An on-screen label goes before the sentence it belongs to.** Placed after it, the label stays up over the next subject.
+- **A green render does not refresh the preview.** Without `chain`, `preview-media` keeps the previous draft: take the video
+  from the run's own artifact.
