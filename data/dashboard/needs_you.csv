@@ -1,4 +1,6 @@
 kind,item,since,link
+Fix,"Run failed: render job (workflow_dispatch, phase=score, 2026-s2e06-ai-rules-in-the-gulf-en)",2026-12-16,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/374
+Fix,"Run failed: render job (workflow_dispatch, phase=score, 2026-s2e06-ai-rules-in-the-gulf)",2026-12-16,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/373
 Fix,"Run failed: render job (workflow_dispatch, phase=voicelisten, 2026-s2e06-ai-rules-in-the-gulf)",2026-12-15,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/365
 Approve,Review: episode (2026-s2e05-gulf-data-centres),2026-12-15,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/361
 Fix,"Run failed: render job (workflow_dispatch, phase=score, 2026-s2e05-gulf-data-centres)",2026-12-15,https://github.com/wisamk-ctrl/ai-youtube-pipeline/issues/358
