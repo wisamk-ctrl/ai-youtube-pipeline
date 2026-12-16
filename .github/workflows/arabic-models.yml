@@ -35,7 +35,7 @@ jobs:
       - name: List candidate builds
         if: inputs.mode == 'list'
         run: |
-          for q in "jais-3" "tiiuae/falcon-h1" "tiiuae/falcon-arabic" "tiiuae/falcon3" "falcon-h1-arabic" "falcon arabic"; do
+          for q in "jais-2" "jais-3" "tiiuae/falcon-h1" "tiiuae/falcon-arabic" "tiiuae/falcon3" "falcon-h1-arabic" "falcon arabic"; do
             echo "===== search: $q"
             curl -s "https://huggingface.co/api/models?search=$(printf %s "$q" | sed 's/ /%20/g')&sort=downloads&limit=25" \
               | python3 -c "import json,sys
