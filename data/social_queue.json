@@ -3910,19 +3910,49 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-16T15:26:26Z",
+        "url": "https://youtube.com/shorts/hazR1i93BuU",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgzNxgcrcMARh4RklZt4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-16T15:26:26Z",
+        "media_id": "18428904892153111",
+        "url": "https://www.instagram.com/reel/DhA7J3MsxAQ/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "18138443587668737"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-16T15:26:26Z",
+        "video_id": "2409475033216416",
+        "url": "https://www.facebook.com/reel/2409475033216416",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "queued",
+        "note": "waits: tiktok slot Thu 13:00 UTC"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-16T15:26:26Z",
+        "post": "urn:li:ugcPost:7538988503137792000",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538988503137792000",
+        "cover": "set"
       }
     }
   },
