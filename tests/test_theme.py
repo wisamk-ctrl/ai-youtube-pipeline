@@ -176,7 +176,7 @@ SHOW_AR = "أسبوع الذكاء الاصطناعي"
 def test_arabic_badge_uses_the_series_arabic_name_and_western_digits():
     from pipeline.post.theme import ROOT, badge_ar
     assert badge_ar("AI EXPLAINED · EP 5") == "الذكاء الاصطناعي ببساطة · الحلقة 5"
-    assert badge_ar("AI IN THE GULF · EP 2") == "الذكاء الاصطناعي بالخليج · الحلقة 2"
+    assert badge_ar("AI IN THE GULF · EP 2") == "الذكاء الاصطناعي في الخليج · الحلقة 2"  # MSA on thumbnails (founder 2026-12-16)
     assert badge_ar("AI FOR DECISION-MAKERS · EP 4") == "الذكاء الاصطناعي لأصحاب القرار · الحلقة 4"
     assert badge_ar("SOME NEW SERIES · EP 1") == "SOME NEW SERIES · EP 1"      # no Arabic name known: never invented
     assert series_badge({}, "2026-s1e05-ai-agents", "ar") == "الذكاء الاصطناعي ببساطة · الحلقة 5"

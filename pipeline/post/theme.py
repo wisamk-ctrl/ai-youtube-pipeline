@@ -213,7 +213,7 @@ def series_badge(cfg: dict[str, Any], week: str | None = None, lang: str | None 
 
 
 # The series' Arabic names (the terms table in config/style_guide.md; the Arabic scripts sign off with them).
-SERIES_AR = {"AI EXPLAINED": "الذكاء الاصطناعي ببساطة", "AI IN THE GULF": "الذكاء الاصطناعي بالخليج",
+SERIES_AR = {"AI EXPLAINED": "الذكاء الاصطناعي ببساطة", "AI IN THE GULF": "الذكاء الاصطناعي في الخليج",
              "AI FOR DECISION-MAKERS": "الذكاء الاصطناعي لأصحاب القرار"}
 _BADGE = re.compile(r"^(?P<series>.+?)\s*·\s*EP\s*(?P<ep>\d+)$", re.IGNORECASE)
 
