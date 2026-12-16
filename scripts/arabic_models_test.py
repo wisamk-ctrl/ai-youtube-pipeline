@@ -37,7 +37,8 @@ def ask_llama(system: str, line: str) -> str:
         "temperature": 0.3, "max_tokens": 800,
         "chat_template_kwargs": {"enable_thinking": False}})
     r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"].strip()
+    msg = r.json()["choices"][0]["message"]
+    return (msg.get("content") or "").strip() or "(no answer: the model returned only its reasoning)"
 
 
 def ask_claude(system: str, line: str, client, model: str) -> str:
