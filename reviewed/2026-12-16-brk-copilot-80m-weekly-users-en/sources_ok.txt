@@ -1,0 +1,9 @@
+Drafted automatically 2026-12-16 14:47 UTC; each line passed the figure check and a second-model check against its cited articles. Founder to confirm before posting.
+- (1) Microsoft's Copilot doubles to 80 million weekly commercial users.  ← AI Weekly (c99937032d), Quartz (7e05336ccf)
+- (2) Bloomberg says executive Jacob Andreou told staff on Tuesday.  ← AI Weekly (c99937032d), Quartz (7e05336ccf)
+- (3) The count blends paid and free users.  ← AI Weekly (c99937032d)
+- (4) Microsoft moved 170 million consumer users into one Copilot system.  ← AI Weekly (c99937032d)
+- (5) In June, Microsoft said Copilot had more than 30 million paid users.  ← AI Weekly (c99937032d)
+- (6) Its office tools have more than 450 million corporate users.  ← AI Weekly (c99937032d)
+- (7) Andreou says retention and answer quality improved.  ← AI Weekly (c99937032d)
+- (8) In the Gulf, Copilot or ChatGPT: which does your team use daily?  ← regional line, no facts
