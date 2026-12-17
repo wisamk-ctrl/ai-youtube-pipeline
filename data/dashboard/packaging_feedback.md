@@ -6,9 +6,9 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (259)
-- Anthropic Finds Encryption Flaws (117)
+- Anthropic Finds Encryption Flaws (120)
 - Microsoft Sets Copilot Deadline (110)
-- Google Launches Gemini Titanium (76)
+- Google Launches Gemini Titanium (68)
 - GITEX 2026: What to Watch (63)
 
 Drew the least:
