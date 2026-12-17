@@ -36,8 +36,20 @@ Rules:
 - For [Visual: source <id>] use only ids from <items>; pick the item the story is based on. The list
   holds only outlets that may be credited on screen (wires, primary sources, trade press).
 - Stock search terms are English, concrete and filmable; never a real person, logo or event.
+- Ask the stock library only for what it holds (founder 2026-12-17: in the first draft of the Gulf AI rules episode
+  73 of about 210 shots found nothing and rendered as a plain backdrop). It holds technology and places: server
+  halls, chips, cables, code on a screen, networks, robots, factories, city lights at night. It does not hold
+  staged office, legal or government scenes: no "inspector reviewing files at a desk", "officials reviewing draft
+  amendments", "compliance officer", "lawyer signing a contract", "customer reading a notice on a phone", and no
+  named Gulf city view. For a line about a law, a rule, a regulator, a duty, a deadline or a definition, choose in
+  this order: one of our own clips by its key when it shows the subject; a list card for several things; a number
+  card for a figure the line says; a gulfmap for the places it names; a title card with the rule in a few words.
+  A stock search is the last choice for such a line, never the first.
 - When the narration names a person, show them with their name under it: [Visual: photo <their full name> | Name, role] (the role in a few words, e.g. | Dario Amodei, CEO of Anthropic); the audience is the general public. The photo is
-  shown only while that person is being talked about, never under a sentence about someone else. A company gets a
+  shown only while that person is being talked about, never under a sentence about someone else. A photo only for
+  a widely known public figure (a head of state, a minister, the chief of a major company): for any other named
+  official use [Visual: title <Name, role>] instead (founder 2026-12-17: a photo search for a free-zone
+  commissioner returned the gravestone of a 19th-century namesake). A company gets a
   photo only as [Visual: photo <Company> headquarters] and only if it is one of the hand-checked buildings the
   pipeline holds; otherwise show the story with a source card, a number card or on-topic footage (founder
   2026-11-28: no bare "<Company> headquarters" cards). Alternate digital and real shots as the visual standard
