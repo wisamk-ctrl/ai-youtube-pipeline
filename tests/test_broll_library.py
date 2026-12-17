@@ -220,3 +220,42 @@ def test_a_paper_director_sees_the_violet_clips_marked_full_screen(monkeypatch):
     block = director.library_block({})
     assert f"- {LIB[-1][0]} (Dark clip: plays full-screen.)" in block
     assert "Dark clip" not in block.replace(f"- {LIB[-1][0]} (Dark clip: plays full-screen.)", "")
+
+
+def test_a_dark_clip_is_known_by_its_measured_brightness():
+    # founder 2026-12-16: dark clips play full-screen on the paper theme. "Violet ground" marked only the 17 clips made
+    # in code; the Blender and HeyGen night scenes (agent training room 14, Qatar bay 25 of 255) were not marked dark.
+    info = {"https://h/night.mp4": {"luma": 25.3}, "https://h/desert.mp4": {"luma": 126.7},
+            "https://h/code.mp4": {"ground": "violet", "luma": 95.5}, "https://h/unknown.mp4": {}}
+    assert visual_assets.library_dark("Gulf bay at night", "https://h/night.mp4", info)
+    assert not visual_assets.library_dark("desert solar trackers", "https://h/desert.mp4", info)
+    assert visual_assets.library_dark("bright gates", "https://h/code.mp4", info)          # the violet ground stays dark
+    assert not visual_assets.library_dark("a clip never measured", "https://h/unknown.mp4", info)
+
+
+def test_a_paper_director_sees_every_dark_clip_marked_full_screen(monkeypatch):
+    from pipeline.scripting import director
+    from pipeline.post import theme as theme_mod
+    lib = [("Gulf bay at night", "https://h/night.mp4"), ("desert solar trackers", "https://h/desert.mp4")]
+    monkeypatch.setattr(visual_assets, "library_clips", lambda path=None: lib)
+    monkeypatch.setattr(visual_assets, "library_catalog", lambda path=None: {
+        "https://h/night.mp4": {"luma": 25.3}, "https://h/desert.mp4": {"luma": 126.7}})
+    monkeypatch.setattr(theme_mod, "theme_for", lambda cfg: theme_mod.load_theme("paper"))
+    block = director.library_block({})
+    assert "- Gulf bay at night (Dark clip: plays full-screen.)" in block
+    assert "desert solar trackers (Dark" not in block
+    monkeypatch.setattr(theme_mod, "theme_for", lambda cfg: theme_mod.load_theme("house"))
+    assert "Dark clip" not in director.library_block({})                       # the house look needs no such note
+
+
+def test_brightness_is_measured_from_the_clip(tmp_path):
+    import shutil
+    import subprocess
+    if not shutil.which("ffmpeg"):
+        return
+    for name, colour in (("dark", "0x101018"), ("bright", "0xd8d8d0")):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color=c={colour}:s=160x90:d=10:r=30",
+                        "-pix_fmt", "yuv420p", str(tmp_path / f"{name}.mp4")], check=True)
+    assert cat.measure_luma(str(tmp_path / "dark.mp4")) < 40
+    assert cat.measure_luma(str(tmp_path / "bright.mp4")) > 180
+    assert cat.measure_luma(str(tmp_path / "missing.mp4")) is None

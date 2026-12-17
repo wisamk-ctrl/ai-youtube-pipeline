@@ -20,8 +20,12 @@ explainers, breaking Shorts) can use them. No AI image or video service, no stoc
   most once an episode (`library_pick` in `pipeline/post/visual_assets.py`). A pinned clip, or the clip the last
   render gave that shot, stays. The director sees every key and may ask for one: `[Visual: stock <its key>]`.
 - Clips marked `by_key_only` (they show one event: an outage, a breach) are used only when asked for by key.
-- A light theme (the explainers' `paper`) takes clips made on the house violet ground (`ground: violet`) as dark
-  full-screen shots (founder 2026-12-13, option C); before that it skipped them.
+- A light theme (the explainers' `paper`) plays every dark clip as a full-screen shot, never framed on the page:
+  - the clips made on the house violet ground (`ground: violet`, founder 2026-12-13, option C);
+  - from 2026-12-16 (founder), also every clip whose measured brightness (`luma`, 0-255) is under 70. That covers the
+    Blender and HeyGen night scenes: 57 of 72 clips, up from 17.
+  The director's library menu marks these "(Dark clip: plays full-screen.)". `luma` is measured when a master is
+  recorded (`broll_publish.py`), or with `python scripts/broll_catalog.py --measure-luma`.
 - A breaking or explainer Short picks clips by key from `config/clip_library.yaml`, as before.
 - `best_window` notes the seconds to cut from, where the clip's maker noted them (not yet used automatically).
 
