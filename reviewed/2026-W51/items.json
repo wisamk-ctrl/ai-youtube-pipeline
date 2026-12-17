@@ -205,5 +205,24 @@
     "id": "476e3e5415",
     "first_seen": "2026-12-16T18:41+00:00",
     "flagged": false
+  },
+  {
+    "source": "Gulf News",
+    "source_type": "rss",
+    "title": "IndiGo works to restore normalcy after Microsoft Azure outage hits 51,000 passengers",
+    "summary": "Meanwhile, Indian Railways introduces special trains for passengers affected India's largest airline, IndiGo, is still recovering from the aftermath of Monday's global Microsoft Azure outage, which caused widespread disruption to its flight operations. The software glitch affected the airline's reservation and check-in systems across its domestic and international network. According to India's Ministry of Civil Aviation, 287 of the airline's 2,253 scheduled flights were cancelled, affecting 51,264 passengers. The cancellations accounted for nearly 13 per cent of the airline's daily schedule. Of the passengers affected, 31,134 had been rebooked on alternative flights, while 3,497 had opted for refunds. According to IndiGo's cancellation list for December 14, Delhi was the worst-affected airport, with 90 flight cancellations. Mumbai recorded 53 cancellations, followed by Kolkata with 46, Hyderabad with 43 and Bengaluru with 42. Chennai also reported around 40 cancellations. The technical glitch resulted in long queues, overcrowded airport terminals and widespread inconvenience to travellers. The scale of the disruption prompted Indian Railways to announce six special train services on Monday to assist passengers stranded by widespread IndiGo flight cancellations. Railway Minister Ashwini Vaishnaw shared details of the special services on social media. The trains will connect New Delhi with Patna and Mumbai, as well as Mumbai with Hazrat Nizamuddin in Delhi. IndiGo restored its digital systems by 6.30am on Monday and deployed additional personnel at airports and customer service centres. A preliminary investigation attributed the outage to a faulty Microsoft deployment that affected cloud storage services across multiple regions. While IndiGo had expected operations to return to normal by Monday evening, complete normalisation of services was yet to be confirmed on Tuesday morning. In an update on its website, the airline said: \"The external global outage has been resolved. Consequently, our systems are up and running, and our services are progressively stabilising. Our teams are working continuously to address any remaining issues and ensure a smooth experience for our customers. We appreciate your patience as services return to normal. \"We also request customers to keep checking their flight status on our website or mobile app before heading to the airport, as operational updates may continue. Thank you for your understanding and continued support.\" The…",
+    "url": "https://gulfnews.com/business/aviation/indigo-works-to-restore-normalcy-after-microsoft-azure-outage-hits-51000-passengers-1.500784055",
+    "published": "2026-12-15T04:21:30+00:00",
+    "author": "",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "gulf",
+    "entities": [],
+    "id": "a3bafae1f8",
+    "first_seen": "2026-12-16T18:41+00:00",
+    "flagged": true
   }
 ]
