@@ -261,9 +261,12 @@ def read_checks(folder: Path | None) -> dict[str, dict]:
 
 
 def record_v3(entries: list[dict], have: set[str], checks: dict[str, dict], repo: str = cat.REPO,
-              probe_fn=None) -> int:
+              probe_fn=None, luma_fn=None) -> int:
     """Every Blender clip with <slug>.mp4 on broll-v3: its link, size and length (read from the file itself), its
-    notes from broll3d/<slug>/meta.json and the seam the assembly measured. Never on the violet ground."""
+    notes from broll3d/<slug>/meta.json, the seam the assembly measured and, when the catalogue has none, its mean
+    brightness (`luma`: a dark clip plays full-screen on the paper theme, founder 2026-12-16). Never on the violet
+    ground. `luma_fn` defaults to measuring the master on a real run (probe_fn unset) and to nothing in a test."""
+    luma_fn = luma_fn or (cat.measure_luma if probe_fn is None else (lambda url: None))
     probe_fn = probe_fn or probe
     n = 0
     for slug in sorted(p.parent.name for p in BROLL3D.glob("*/scene.py")):
@@ -282,6 +285,10 @@ def record_v3(entries: list[dict], have: set[str], checks: dict[str, dict], repo
             e["loop_score"] = c["seam"]
         e["loop"] = bool(meta.get("loop", True))
         e.pop("ground", None)
+        if e.get("luma") is None:
+            luma = luma_fn(url)
+            if luma is not None:
+                e["luma"] = luma
         n += 1
     return n
 

@@ -54,6 +54,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-empty-boardroom-table-dark-blue.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a4-2f2b-707b-adab-367d1d7c0b78.mp4
+  luma: 44.0
   by_key_only: true
 - slug: heygen-data-center-server-racks-blue
   key: data center server racks, blue light, animation
@@ -104,6 +105,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-data-center-server-racks-blue.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-8f29-72fa-beae-7a775b0f3379.mp4
+  luma: 42.4
 - slug: heygen-desk-bell-table-empty-dark
   key: desk bell on a table in an empty dark hall, blue light
   says: A desk bell waiting in an empty hall (filed until 2026-12-02 as falling coins; not about money).
@@ -126,6 +128,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-desk-bell-table-empty-dark.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9695-7d91-a362-362ac669bcfd.mp4
+  luma: 29.1
   by_key_only: true
   note: 'Relabelled 2026-12-02 (founder): filed as "coins falling, dark background, animation", but the clip is a desk
 
@@ -157,6 +160,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-data-center-construction-blueprint-digital.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-9e92-73e3-b192-a43969252d56.mp4
+  luma: 29.9
 - slug: heygen-data-center-corridor-blue-light
   key: data center corridor, blue light
   says: 'Inside a data centre: the aisle between the racks.'
@@ -215,6 +219,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-data-center-corridor-blue-light.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-a23e-7e66-9637-6f2902bdcd19.mp4
+  luma: 29.7
 - slug: heygen-digital-payment-animation-glowing-cards
   key: digital payment animation, glowing cards and network
   says: Digital payments moving over a network.
@@ -234,6 +239,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-digital-payment-animation-glowing-cards.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-aa15-7798-bb1a-1fa304621816.mp4
+  luma: 33.7
 - slug: heygen-layered-technology-stack-animation-chips
   key: layered technology stack animation, chips and data centers
   says: The AI stack in layers, from chips to data centres.
@@ -264,6 +270,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-layered-technology-stack-animation-chips.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1e2a9-ae38-775b-a188-a93b5fb3fff5.mp4
+  luma: 48.2
 - slug: heygen-open-model-library-glowing-data
   key: open model library, glowing data cubes
   says: Open models offered as a library anyone can take from.
@@ -289,6 +296,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-open-model-library-glowing-data.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea03-9828-71fa-a9da-3ef2772e6932.mp4
+  luma: 76.1
 - slug: heygen-gpu-server-racks-close-up
   key: GPU server racks close-up, violet and gold
   says: GPU servers, the compute behind AI.
@@ -322,6 +330,7 @@ clips:
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-gpu-server-racks-close-up.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-72e4-73d6-a6e9-9a65e1e79889.mp4
   ground: violet
+  luma: 32.2
 - slug: heygen-glass-payment-cards-linked-gold
   key: glass payment cards linked by gold light
   says: 'Payment cards linked together: a payments network.'
@@ -340,6 +349,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-glass-payment-cards-linked-gold.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-7afb-796c-9018-047c326b343a.mp4
+  luma: 44.6
 - slug: heygen-office-tower-night-floors-going
   key: office tower at night, floors going dark
   says: 'An outage: a building''s floors going dark one by one.'
@@ -387,6 +397,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-office-tower-night-floors-going.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-82b1-72ea-aa07-093b0a148a59.mp4
+  luma: 25.1
   by_key_only: true
 - slug: heygen-network-traffic-jamming-gateway-ring
   key: network traffic jamming at a gateway ring
@@ -434,6 +445,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-network-traffic-jamming-gateway-ring.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-8a6a-7ad5-bbfa-85bc53a87368.mp4
+  luma: 71.5
   by_key_only: true
 - slug: heygen-server-hall-one-dark-row
   key: server hall with one dark row of racks
@@ -488,6 +500,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-server-hall-one-dark-row.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9348-7d34-aa0a-7633af3cfbc0.mp4
+  luma: 57.5
   by_key_only: true
 - slug: heygen-three-data-centers-linked-bridges
   key: three data centers linked by bridges of light
@@ -525,6 +538,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-three-data-centers-linked-bridges.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-9a42-7605-9a6d-324c97409a15.mp4
+  luma: 36.2
 - slug: heygen-silicon-wafer-under-gold-light
   key: silicon wafer under gold light, robotic arm
   says: 'Chip manufacturing: a wafer handled by a robot arm.'
@@ -547,6 +561,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-silicon-wafer-under-gold-light.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc9c-7a9e-86d8-778f68f97625.mp4
+  luma: 60.5
 - slug: heygen-chips-linked-beams-gold-light
   key: chips linked by beams of gold light
   says: 'Chips working together: interconnect and clusters.'
@@ -577,6 +592,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-chips-linked-beams-gold-light.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-cc5e-7e9f-90a7-52231fdabf65.mp4
+  luma: 104.0
 - slug: heygen-glowing-sphere-connections-ai-model
   key: glowing sphere of connections, AI model
   says: An AI model as a sphere of connections.
@@ -633,6 +649,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-glowing-sphere-connections-ai-model.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea08-d834-7e9f-bbb0-0f45f1b03b5c.mp4
+  luma: 46.9
 - slug: heygen-smartphone-shield-light-secure-checkout
   key: smartphone with a shield of light, secure checkout
   says: A secure payment or login on a phone.
@@ -656,6 +673,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-smartphone-shield-light-secure-checkout.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-9232-7d52-ac44-6bf53aa80157.mp4
+  luma: 68.7
 - slug: heygen-mobile-network-towers-over-city
   key: mobile network towers over a city at night, gold signal waves
   says: Mobile networks and telecoms over a city.
@@ -678,6 +696,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-mobile-network-towers-over-city.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ea7f-96a9-7a7a-8321-3136e534b85b.mp4
+  luma: 57.5
 - slug: heygen-card-glass-vault-gold-tokens
   key: card in a glass vault, gold tokens leaving
   says: 'Value or data leaving a vault: a breach or a drain on funds.'
@@ -697,6 +716,7 @@ clips:
   loop: false
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-heygen/heygen-card-glass-vault-gold-tokens.mp4
   source_url: https://resource2.heygen.ai/videos/2f16236adaa04e91bb62e1a24f311c5b/2f16236adaa04e91bb62e1a24f311c5b/01a1ebd4-6cb0-73be-a560-609cac500b8c.mp4
+  luma: 59.1
   by_key_only: true
 - slug: agent-loop
   key: courier cart circling stations around a crystal core, gold barrier and hand lever
@@ -728,6 +748,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/agent-loop.mp4
   ground: violet
+  luma: 65.8
   loop_score: 0.0
 - slug: arabic-letters-vectors
   key: gold Arabic letters dissolving into a point-cloud embedding space
@@ -753,6 +774,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/arabic-letters-vectors.mp4
   ground: violet
+  luma: 34.1
   loop_score: 0.02
 - slug: chip-export-gate
   key: cased gold chips at control gate, cyan lanes open, orange lane shuttered
@@ -790,6 +812,7 @@ clips:
   - '#D9B13B'
   - cool white
   - deep indigo ambient
+  luma: 39.0
   loop_score: 3.6
 - slug: data-centre-hall
   key: cold aisle between server racks, cyan and magenta LED strips, haze
@@ -827,6 +850,7 @@ clips:
   - '#7B4FE0'
   - '#6A58C8'
   - '#0B0A2A'
+  luma: 58.0
 - slug: data-residency-gates
   key: miniature border gates, cyan crates cross, gold crates turned back
   says: 'Where data lives and is processed matters: some data is inspected and allowed across the border (cyan), while the
@@ -874,6 +898,7 @@ clips:
   - '#2C0F66'
   - '#0B0A2A'
   ground: violet
+  luma: 95.5
 - slug: gigawatt-campus
   key: aerial desert AI data-centre campus at golden hour, pylons, solar
   says: 'AI capacity is now measured in power: high-voltage lines cross the dunes into a substation and on into the data
@@ -912,6 +937,7 @@ clips:
   - '#F59E0B'
   - '#D9B13B'
   - warm white
+  luma: 97.4
   loop_score: 1.42
 - slug: governance-checks
   key: gem-like cores pass four colour-lit inspection machines, gold seals
@@ -951,6 +977,7 @@ clips:
   - '#0B1D5C'
   - '#1E0A47'
   ground: violet
+  luma: 41.0
   loop_score: 0.0
 - slug: gpu-die-traces
   key: low glide over chip surface, gold cores lighting
@@ -981,6 +1008,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gpu-die-traces.mp4
   ground: violet
+  luma: 51.2
   loop_score: 0.0
 - slug: gulf-network-globe
   key: dotted globe, gold Gulf hubs, arcs fanning outward
@@ -1006,6 +1034,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/gulf-network-globe.mp4
   ground: violet
+  luma: 50.9
   loop_score: 0.0
 - slug: hallucination-bridge
   key: bridge laid plank by plank past its gold pillars
@@ -1038,6 +1067,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/hallucination-bridge.mp4
   ground: violet
+  luma: 85.4
   loop_score: 0.0
 - slug: inference-meter
   key: machined model core, request capsules, gold coins stacking on conveyor
@@ -1065,6 +1095,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/inference-meter.mp4
   ground: violet
+  luma: 61.0
   loop_score: 0.0
 - slug: liquid-cooling
   key: macro of liquid-cooled server blade, glass coolant tubes, amber and cyan
@@ -1101,6 +1132,7 @@ clips:
   - '#A02A86'
   - '#D9B13B'
   - '#0B1430'
+  luma: 42.9
   loop_score: 0.0
 - slug: neural-layers
   key: hanging glass layer planes, signals sweeping through, gold output
@@ -1134,6 +1166,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/neural-layers.mp4
   ground: violet
+  luma: 44.5
   loop_score: 0.0
 - slug: open-closed-weights
   key: bead lattice in glass vault beside open lattice sharing gold beads
@@ -1161,6 +1194,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/open-closed-weights.mp4
   ground: violet
+  luma: 66.1
   loop_score: 0.0
 - slug: prompt-injection
   key: document pages on conveyor, gold scanner, dark tendril, glass core
@@ -1196,6 +1230,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/prompt-injection.mp4
   ground: violet
+  luma: 59.3
   loop_score: 0.01
 - slug: rag-retrieval
   key: curved archive, gold-edged pages fan beside faceted core
@@ -1223,6 +1258,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/rag-retrieval.mp4
   ground: violet
+  luma: 59.8
   loop_score: 0.0
 - slug: sovereign-ai-layers
   key: exploded isometric tower of four slabs, gold cables
@@ -1256,6 +1292,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/sovereign-ai-layers.mp4
   ground: violet
+  luma: 40.0
   loop_score: 0.0
 - slug: token-stream
   key: row of glyph tiles extended by gold-picked candidate tile
@@ -1282,6 +1319,7 @@ clips:
   loop: true
   url: https://github.com/wisamk-ctrl/ai-youtube-pipeline/releases/download/broll-v2/token-stream.mp4
   ground: violet
+  luma: 53.6
   loop_score: 0.0
 - slug: training-descent
   key: height-coloured contour terrain, marbles rolling into a cyan basin
@@ -1322,6 +1360,7 @@ clips:
   - '#0B0A2A'
   - '#1E0A47'
   ground: violet
+  luma: 58.1
   loop_score: 0.0
 - slug: work-tasks-shift
   key: open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land
@@ -1362,6 +1401,7 @@ clips:
   - '#1E0A47'
   - '#2C0F66'
   ground: violet
+  luma: 51.8
 - slug: automated-port
   key: automated container port at dusk, cranes and driverless carriers
   says: 'Gulf trade runs on automated terminals: cranes and driverless straddle carriers move boxes with few people on the
@@ -1392,6 +1432,7 @@ clips:
     warm white: mast floods, ship lights
     neutral white: crane floods
     violet/indigo: dusk haze and shadow toe
+  luma: 77.2
   loop_score: 3.72
 - slug: chip-family-bench
   key: CPU, GPU, TPU and phone NPU chips on lab bench
@@ -1419,6 +1460,7 @@ clips:
     gold: '#D9B13B'
     warm_white: key softbox
     indigo: ambient/haze
+  luma: 74.2
 - slug: gpu-chip-macro
   key: macro of AI accelerator die, memory stacks, gold capacitors
   says: 'Premium hardware-launch macro: a mirror-polished AI accelerator die and its high-bandwidth memory stacks on a dark
@@ -1448,6 +1490,7 @@ clips:
   - '#F59E0B'
   - '#D9B13B'
   - warm white
+  luma: 56.2
 - slug: office-ai-work
   key: blue-hour Gulf office, blue task tiles leave screen, gold arrives
   says: 'AI changes the mix of work inside a job rather than removing the people: identical repetitive tasks flow off to
@@ -1480,6 +1523,7 @@ clips:
   - '#FF8A5B'
   - warm white 2700-3300K
   - 'blue-hour sky #0B1A4A-#283A5E'
+  luma: 52.7
 - slug: agent-robot-cell
   key: three robot arms pick, inspect and place parcels
   says: 'AI agents in the physical world already run real, repetitive multi-step tasks end to end: pick an item, check it,
@@ -1513,6 +1557,7 @@ clips:
   - 'warm white #FFD3A3'
   - 'violet/indigo haze #3A2F78 / #6D4BE0'
   - 'indigo #0B0A24'
+  luma: 56.8
 - slug: desert-mirage
   key: low glide down desert highway into a shimmering mirage
   says: 'What looks like water and a city on the road ahead is a heat mirage: the eye confidently sees something that is
@@ -1544,6 +1589,7 @@ clips:
   - indigo/violet sky dome in the shadows
   - 'desert sand #C99A6A'
   - 'sun-bleached asphalt #5E5953'
+  luma: 92.4
   loop_score: 1.14
 - slug: gulf-relief-map
   key: museum relief model of Arabian Peninsula, Gulf capitals linked by light
@@ -1572,6 +1618,7 @@ clips:
     city lights: '#F2C66A warm gold (near #D9B13B)'
     key light: warm white
     shadow ambient: 'indigo #6C5BFF fill / #0D0A2E world'
+  luma: 42.9
 - slug: language-archive
   key: endless archive hall, cyan pulses run toward gold
   says: 'A language model has in effect read everything: a vast archive of books and paper, with soft pulses of light running
@@ -1601,6 +1648,7 @@ clips:
   - '#D9B13B'
   - warm white 2700K
   - 'indigo/violet haze #6F4FD8 / #0D0A22'
+  luma: 38.1
   loop_score: 3.78
 - slug: mena-orbit-night
   key: Middle East at night seen from orbit, dawn limb
@@ -1627,6 +1675,7 @@ clips:
     'azure #3B82F6': atmosphere limb and dawn haze
     'electric cyan #22D3EE': thin airglow line on the night limb
     indigo/violet: moonlit shadows and night-side haze
+  luma: 15.0
 - slug: open-closed-vault
   key: sealed steel vault cabinet beside a lit glass server cabinet
   says: 'Two ways to ship an AI model: closed, where the weights stay locked inside the provider''s vault, and open, where
@@ -1657,6 +1706,7 @@ clips:
   - '#22D3EE'
   - 'violet fill #7B4FE0'
   - warm white 2800-4000K
+  luma: 77.0
 - slug: power-cost-meters
   key: switch room energy meters spinning, copper busbars, cyan server-hall door
   says: 'Every AI answer is metered somewhere: the electricity feeding the compute cluster is counted turn by turn in the
@@ -1687,6 +1737,7 @@ clips:
   - '#D9B13B'
   - 'violet/indigo ambient #6a4ce0'
   - warm white 3000-3500K
+  luma: 103.4
   loop_score: 1.2
 - slug: qatar-bay-night
   key: lantern-lit dhows moored before a Gulf skyline at night
@@ -1719,6 +1770,7 @@ clips:
   - '#D946EF'
   - warm white 2400-2900K
   - 'violet-indigo night sky / haze #2A1C3C-#0B0C1E'
+  luma: 25.3
 - slug: rag-retrieval-shuttle
   key: robot shuttle pulls glowing gold bin from storage aisle
   says: 'A system that fetches exactly the right item from a huge store of company knowledge when it is needed, instead
@@ -1747,6 +1799,7 @@ clips:
   - '#F59E0B'
   - 'violet ambient #7A4FE6 / haze #2A1C5A'
   - 'cool white #D8F2FF'
+  luma: 76.7
 - slug: regulation-chamber
   key: empty Gulf council chamber, mashrabiya sunlight, glowing display wall
   says: 'Where the rules get written: an empty, modern Gulf council chamber in late-afternoon sun. Curved walnut desks with
@@ -1780,6 +1833,7 @@ clips:
   - '#D946EF/violet hint (display corner, indigo ambient #4C46C8)'
   - '#D9B13B (gold LED on the presiding microphone)'
   - warm white 3000K (cove and downlights)
+  luma: 70.3
 - slug: solar-power-ai
   key: low drone pass over desert solar trackers, power line, data-centre horizon
   says: 'The energy for AI is being built at gigawatt scale in the Gulf desert: endless solar tracker rows feed a high-voltage
@@ -1811,6 +1865,7 @@ clips:
   - warm white 2700-3300K (wall packs, office floors)
   - violet/indigo shadow and haze bias
   - late-afternoon desert sky
+  luma: 126.6
   loop_score: 5.3
 - slug: subsea-cable
   key: armoured subsea fibre cable on Gulf seabed, cyan pulse
@@ -1841,6 +1896,7 @@ clips:
     'teal water #3F9FB5-#5FC3D4': overhead in-scatter and light shafts
     'indigo-violet #1B1846/#22507A + violet-blue sky fill': low in-scatter and shadow ambient
     teal-filtered sun: key light with soft surface caustics
+  luma: 116.8
 - slug: bank-branch-after-hours
   key: empty marble bank hall at night, one terminal glowing
   says: 'A modern Gulf bank branch after closing: the marble hall is empty, the counters are dark and the waiting seats
@@ -1876,6 +1932,7 @@ clips:
   - '#F59E0B (a few rack status LEDs)'
   - warm white 3000K (downlight pools, back-office panel)
   - 'indigo #4C46C8 ambient and #4A5FD8 city glow through the windows'
+  luma: 57.4
 - slug: benchmark-gauge-lab
   key: CMM probe checks a row of machined parts; one stopped
   says: 'A metrology lab at part height: a coordinate-measuring machine''s touch probe re-measures one machined aluminium
@@ -1910,6 +1967,7 @@ clips:
   - '#3B82F6 (background cabinet LEDs and a defocused monitor glow)'
   - indigo ambient world + mist haze
   - warm white (a far task lamp, bokeh only)
+  luma: 42.0
   loop_score: 0.52
 - slug: model-sizes-bench
   key: small edge box, 2U server and big GPU chassis on bench
@@ -1945,6 +2003,7 @@ clips:
     amber: '#F59E0B'
     warm_white: overhead key spot
     indigo: ambient, wall wash and mist haze
+  luma: 36.5
 - slug: security-pulse-filter
   key: macro patch cords, one pulse stopped at an inline filter
   says: 'Network traffic is checked at a control point: light pulses run along fibre patch cords in a caged rack, most pass
@@ -1977,6 +2036,7 @@ clips:
   - '#F59E0B'
   - warm white key ~4000K
   - 'violet ambient #6A4BDC / haze #5a48c0 on #0B0A2A'
+  luma: 33.3
 - slug: training-vs-inference
   key: giant amber training pod beside cyan request-lit inference cabinets
   says: 'Two kinds of AI compute in one dark hall. On the left, one enormous training pod runs flat out: a wall of spinning
@@ -2012,6 +2072,7 @@ clips:
   - '#5A4CC0 (violet-blue mist)'
   - '#0B0A2A (world)'
   - cool white pendant spots, warm white grazing spots
+  luma: 38.8
 - slug: uae-skyline-dusk
   key: Drone over a Gulf corniche at blue hour
   says: 'Blue-hour drone footage of a Gulf waterfront: the corniche with palms and lamps runs from a heritage quarter (wind
@@ -2049,6 +2110,7 @@ clips:
     cream, sand, terracotta, grey'
   - '#D946EF magenta and #F59E0B amber LED crown bands on a few towers (no edge strips)'
   - '#D9B13B gold LED fins and uplight on the hero crown only'
+  luma: 61.2
   loop_score: 2.04
 - slug: usage-bill-printer
   key: receipt printer beside server rack feeding blank paper onto a floor pile
@@ -2081,6 +2143,7 @@ clips:
   - '#D9B13B'
   - 'violet/indigo ambient #A052E8 / #160B30'
   - warm white key ~3200K
+  luma: 86.0
   loop_score: 1.72
 - slug: vendor-due-diligence
   key: tabbed contract under lamp, vendor laptop, Gulf boardroom night
@@ -2115,6 +2178,7 @@ clips:
   - '#7C5CF0'
   - warm white 2700-3000K
   - night city sodium 2100K / LED 4300K
+  luma: 48.2
 - slug: saudi-desert-buildout
   key: low drone pass over data-hall steel frame rising in Saudi desert
   says: 'Saudi Arabia''s AI build-out is happening now, on the ground: crews tying rebar and setting steel, a mobile crane
@@ -2148,6 +2212,7 @@ clips:
   - 'violet-indigo haze in the shadowed distance #A89CD1'
   - Nishita morning sky with a dust horizon
   - 'surface colours: compacted grey-beige marl, brown gravel plain, orange sand drifts, rust rebar, yellow formwork'
+  luma: 126.7
   loop_score: 2.57
 - slug: sovereign-data-vault
   key: concrete vault blast door opens onto caged server racks
@@ -2180,6 +2245,7 @@ clips:
   - warm white ~3400K (mantrap)
   - amber bulkheads ~1900K
   - 'violet ambient #6A4BDC / haze #0B0A2A'
+  luma: 40.5
   loop_score: 9.37
 - slug: rulebook-lectern
   key: thick open law book on a walnut lectern, lattice sunlight across pages
@@ -2219,6 +2285,7 @@ clips:
   - '#4C46C8 (indigo ambient fill in the shadows and mist)'
   - warm white (lantern down the corridor, paper)
   - cool sky blue (sky light through the screen holes, faint)
+  luma: 42.3
 - slug: voice-ai-core
   key: concentric voice waveform rings flowing into a glass AI core
   says: 'An AI voice taking shape: ring-shaped speech waveforms of light travel inward through a dark acoustic studio and
@@ -2251,6 +2318,7 @@ clips:
   - 'gold family of #D9B13B: heart #E8BE52, inner glow #E3B54A, ring tint at absorption #F2CF6E'
   - warm white key ~3200K, warm wall wash ~2700K
   - 'violet ambient #6A4BDC / #5a48c0 on #0B0A2A'
+  luma: 39.6
   loop_score: 5.03
 - slug: release-hold-gate
   key: AI model capsules at sealed amber release gate, one held
@@ -2287,6 +2355,7 @@ clips:
   - '#3B82F6 (azure/violet floor uplights grazing the concrete wall)'
   - cool white (gate graze light, high-bays)
   - deep indigo ambient world + mist haze
+  luma: 30.2
 - slug: team-workshop
   key: engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk
   says: 'A mixed regional team of engineers and sales people works together on an AI system in a modern Gulf office: local
@@ -2319,6 +2388,7 @@ clips:
   - warm white 2900-3400K
   - lattice backlight 2300K
   - 'dusk sky indigo #0B1A4A to violet-rose horizon'
+  luma: 46.3
   loop_score: 2.93
 - slug: agent-training-room
   key: trainees at laptops from behind, glowing agent graph above desks
@@ -2357,6 +2427,7 @@ clips:
   - '#F59E0B (small satellite nodes)'
   - warm white 3000-3500K (recessed downlights, wall washers)
   - 'dusk sky #110F33-#3A2F78 with an amber horizon #E4935A (city backdrop through the glazing)'
+  luma: 14.1
 - slug: share-order-book
   key: glass order wall filling with gold allocation bars, trading hall
   says: An allocation hall at night, seen in three-quarter view. A huge glass wall holds four abstract order books with
@@ -2392,4 +2463,5 @@ clips:
   - warm white 3000K (globe pendants, mezzanine practicals and pucks, desk downlights, washer scallops on the fluted stone,
     the glowing soffit above the walnut baffles)
   - 'indigo #4C46C8 ambient fill and #4A5FD8 city glow through the windows, indigo mist veil'
+  luma: 33.0
   loop_score: 1.88

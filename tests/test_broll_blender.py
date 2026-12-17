@@ -201,8 +201,9 @@ def test_a_v3_master_is_recorded_as_a_blender_clip(tmp_path, monkeypatch):
     monkeypatch.setattr(broll_publish, "BROLL3D", scenes)
     entries = [{"slug": "old", "key": "an older clip", "says": "x", "origin": "code", "url": "https://h/old.mp4"}]
     n = broll_publish.record_v3(entries, {"hall.mp4", "old.mp4"}, {"hall": {"seam": 0.42, "width": 1, "height": 1}},
-                                probe_fn=lambda url: {"width": 3840, "height": 2160, "seconds": 10.0})
-    assert n == 1
+                                probe_fn=lambda url: {"width": 3840, "height": 2160, "seconds": 10.0},
+                                luma_fn=lambda url: 25.3)
+    assert n == 1 and entries[-1]["luma"] == 25.3        # measured: a dark clip plays full-screen on paper
     e = entries[-1]
     assert e["origin"] == "blender" and e["version"] == 3 and (e["width"], e["height"]) == (3840, 2160)
     assert e["url"] == cat.release_url("broll-v3", "hall.mp4") and e["loop_score"] == 0.42
