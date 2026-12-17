@@ -62,7 +62,7 @@ The law firm HFW warns that a "one size fits all" Gulf strategy raises the risk 
 
 [Pause]
 
-[Visual: stock customer filling in a consent form on a tablet]
+[Visual: title Using personal data without consent?]
 Here's how different they are. Ask a basic question. When can you use someone's personal data without their consent?
 
 [Pause]
@@ -208,7 +208,7 @@ So where do the rules actually name AI? [Pause] In the financial free zones.
 
 [Visual: title DIFC Regulation 10]
 The DIFC's Regulation 10 was enacted in September 2023.
-[Visual: stock automated software processing data on a server]
+[Visual: title Autonomous and semi-autonomous systems]
 It covers personal data processed by "autonomous and semi-autonomous systems."
 [Visual: stock AI neural network data animation]
 In plain words, AI.
@@ -290,7 +290,7 @@ And before any fine, ADGM must send a notice of intent, with at least 21 days to
 
 [Visual: stock team assessing a new technology in a meeting room]
 On AI, ADGM's guidance names it as a new technology that calls for an impact assessment.
-[Visual: stock lawyer signing a contract with standard clauses]
+[Visual: title ADGM: standard contract clauses]
 And ADGM publishes its own standard contract clauses for transfers.
 
 [Pause]
@@ -312,18 +312,18 @@ Everywhere else needs a visa, meaning a contract or safeguard.
 In January 2026, the Qatar Financial Centre, or QFC, ADGM and DIFC put each other on their adequacy lists. [Pause]
 [Visual: title Qatar Financial Centre: its own data rules]
 The Qatar Financial Centre has data rules of its own, separate from Qatar's national law, as the DIFC and ADGM do in the UAE.
-[Visual: stock regulators reviewing documents at a long table]
+[Visual: stock bead lattice in glass vault beside open lattice sharing gold beads]
 According to the QFC, each centre added the others after an assessment process.
-[Visual: photo Daniel Patterson | Daniel Patterson, QFC Data Protection Commissioner]
+[Visual: title Daniel Patterson, QFC Data Protection Commissioner]
 The QFC's Data Protection Commissioner, Daniel Patterson, said it "reduces compliance burden and cost while maintaining strong rights, accountability and enforcement." [Pause]
 [Visual: stock three data centers linked by bridges of light]
 In practice, a firm in one centre can send personal data to a firm in another without extra safeguards, such as a transfer contract.
 
 [Visual: list Not on the DIFC or ADGM lists | Onshore UAE | Saudi Arabia]
 [Pause] But neither the DIFC nor ADGM list includes onshore UAE or Saudi Arabia. [Pause]
-[Visual: stock office employee sending a customer file from a laptop]
+[Visual: stock blue-hour Gulf office, blue task tiles leave screen, gold arrives]
 So picture a firm in the DIFC sending a customer file to its own affiliate on the Dubai mainland.
-[Visual: stock Dubai downtown towers in daylight]
+[Visual: title Same company. Same city. Still needs a visa.]
 Same company, same city, and that file still needs a visa.
 [Visual: gulfmap An affiliate in Riyadh | Dubai → Riyadh]
 The same goes for an affiliate in Riyadh.
@@ -332,7 +332,7 @@ So the corridor links three financial centres. It does not reach the mainland ec
 
 [Pause]
 
-[Visual: stock legal code book open on a desk]
+[Visual: title Onshore UAE: transfer rules written into law]
 Onshore UAE has written visa rules into law.
 [Visual: stock blank contract template on a desk with a pen]
 But so far it has published no visa-free list and no standard contract clauses.
@@ -350,7 +350,7 @@ The Saudi PDPL took effect in September 2023.
 Businesses generally had until September 2024 to comply.
 [Visual: title Regulator: SDAIA]
 The regulator is SDAIA, the Saudi Data and AI Authority. [Pause]
-[Visual: stock Middle East at night seen from orbit, dawn limb]
+[Visual: title The law reaches companies abroad]
 The law also reaches companies abroad that process data of people living in the Kingdom of Saudi Arabia.
 
 [Pause]
@@ -366,7 +366,7 @@ Fines reach 5 million riyals per breach and can double for repeat violations.
 
 [Visual: number 48 decisions | SDAIA actions against violators, 2025]
 And it is being enforced. The authority says it issued 48 decisions against violators in 2025. [Pause]
-[Visual: stock company lawyer writing a formal reply letter]
+[Visual: number 5 days | To answer an alleged violation]
 A company gets five days to answer an alleged violation.
 
 [Visual: list Three ways of counting | DIFC: inspections, questionnaires | ADGM: published actions | SDAIA: decisions]
@@ -380,7 +380,7 @@ None of those numbers is the full picture. But each one shows a regulator that i
 
 [Visual: title Why is the data travelling?]
 Back to our passport. Saudi Arabia also asks why the passenger is travelling.
-[Visual: stock security guard at a data center entrance]
+[Visual: title Listed purposes only. Never against national security.]
 Data can leave only for listed purposes, and never against national security.
 [Visual: stock engineer setting up encrypted network connections]
 With no adequacy list published so far, every transfer currently needs a safeguard.
@@ -434,7 +434,7 @@ They call on developers and creators to get explicit consent, protect personal d
 
 [Visual: title Data embassies]
 Then there's an idea that sounds like diplomacy. [Pause] Data embassies.
-[Visual: stock rows of servers in a secure data center hall]
+[Visual: title April 2025: draft Global AI Hub Law]
 In April 2025, Saudi Arabia's Communication, Space and Technology Commission released a draft Global AI Hub Law.
 [Visual: title Foreign data, foreign law, Saudi data centres]
 The draft proposes data centres in Saudi Arabia where foreign data is held under a foreign country's law. [Pause]
@@ -523,7 +523,7 @@ They should keep an inventory of every model, with its purpose and risk rating.
 
 [Pause]
 
-[Visual: stock data scientist testing a model on a laptop]
+[Visual: title Bias testing: once a year, or after a material change]
 Models should be bias-tested, meaning checked for unfair outcomes, once a year, or whenever a model is materially changed. [Pause]
 [Visual: stock bank customer reading a letter at home]
 The note says disclosures should come in Arabic and English, and customers should be able to ask for a human to review an AI decision.
@@ -640,7 +640,7 @@ Disclosing sensitive data with intent to harm can bring up to two years in priso
 Now say the AI vendor processes the records on servers outside the Kingdom.
 [Visual: title Why is the data travelling?]
 The transfer needs a listed purpose. And with no adequacy list, it needs a safeguard, such as standard contract clauses. [Pause]
-[Visual: stock software engineer assessing an AI model on a laptop]
+[Visual: title Conformity assessments for high-risk systems]
 On the AI side, SDAIA's ethics principles call for conformity assessments when a system is high risk to people's basic rights.
 [Visual: title Beyond our sources: health-sector rules]
 Saudi health-sector rules beyond these were outside our sources.

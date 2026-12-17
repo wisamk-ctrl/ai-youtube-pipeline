@@ -263,3 +263,31 @@ def test_a_week_can_hold_a_longer_face_passage(tmp_path, monkeypatch):
     style = {"face_words_max": 80}
     rp._timing_from_style(cfg, style)
     assert "face_words_max" not in style            # never sent to the voice as a delivery setting
+
+
+def test_chunks_are_levelled_to_their_median_and_never_into_clipping():
+    """2026-12-17: the x10 review heard the voice jump 4 to 5 dB where two chunks met (s2e06)."""
+    from pipeline.video.voicefirst import level_gains
+    # three chunks at -20, one 5 dB quieter, one 0.5 dB off (left alone), one not measured
+    got = level_gains([(-20.0, -6.0), (-25.0, -9.0), (-20.0, -5.0), (-20.5, -6.0), None, (-20.0, -4.0)])
+    assert got == [0.0, 5.0, 0.0, 0.0, 0.0, 0.0]
+    assert level_gains([(-30.0, -3.0), (-20.0, -5.0), (-20.0, -5.0)])[0] == 1.5     # held under -1.5 dBTP
+    assert level_gains([(-40.0, -30.0), (-20.0, -5.0), (-20.0, -5.0)])[0] == 8.0    # never more than 8 dB
+    assert level_gains([(-20.0, -5.0)]) == [0.0] and level_gains([]) == []
+
+
+def test_levelling_measures_real_audio(tmp_path):
+    import shutil
+    import subprocess
+    import pytest
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg not installed")
+    from pipeline.video.voicefirst import _loudness, level_gains
+    paths = []
+    for n, vol in enumerate((0.5, 0.5, 0.25)):       # the third is 6 dB quieter
+        p = tmp_path / f"{n}.wav"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"sine=frequency=300:duration=4",
+                        "-af", f"volume={vol}", str(p)], check=True)
+        paths.append(p)
+    gains = level_gains([_loudness(p) for p in paths])
+    assert gains[0] == 0.0 and gains[1] == 0.0 and 5.5 <= gains[2] <= 6.5

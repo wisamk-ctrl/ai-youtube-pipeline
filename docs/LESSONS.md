@@ -1960,3 +1960,25 @@ Merged together for one review, two faults appeared that no single branch had.
   script writer reads the page (`scripting.first_minute_feedback`).
 - **Small numbers stay labelled.** An episode under 30 views is listed but kept out of the summary, and no pattern is
   stated under three readable episodes.
+
+## 2026-12-17: S2 ep 6 drafts (a legal topic with almost no stock footage)
+- **A third of the first draft was a plain backdrop.** 73 of about 210 shots (Arabic) had no stock result: the
+  director had asked Pixabay for scenes it does not hold ("inspector reviewing files at a desk", "officials reviewing
+  draft amendments", Gulf city views). For a legal or policy episode, write the shot list from what exists: the clip
+  library by exact key (`config/clip_library.yaml`, each once an episode), then cards (title, list, number,
+  `gulfmap`), and stock only for subjects Pixabay plainly has. 70 shots were replaced that way.
+- **Run the whole shot check, not part of it.** A local check with `shot_gate.search_faults` passed a script that
+  `shot_gate.faults(script, cfg)` refused in the render (a card carrying 14 to 16 s of narration; a card holds 11).
+  Use `faults`, the function the render uses.
+- **A photo search by name can return a namesake.** `photo Daniel Patterson` (the QFC commissioner) took a Commons
+  picture of a 19th-century US Navy officer's gravestone. For a living official who is not a public figure, use a
+  name card; the x10 draft stage caught this one.
+- **A dark clip reads as black.** The orbit-at-night library clip was reported as 8 s of black picture, which the
+  final gate would hold. On a light theme, give such a line a card or a brighter clip.
+- **Transcript flags on Arabic names are not proof.** "SDAIA" heard as "Sadoi" and "Abu Dhabi" as "a Boudebi" came
+  from Whisper, on names the English voice says the Arabic way on purpose. Send the founder a clip of the moments;
+  change a pronunciation only on their ear. "Said twice in a row" also fires when the script ends one sentence and
+  starts the next with the same words.
+- **Voice chunks are levelled before they are joined** (`voicefirst.level_gains`, `video.voicefirst.level_chunks`):
+  each chunk is brought to the chunks' median loudness, at most 8 dB, never past -1.5 dBTP. The joins had jumped
+  4 to 5 dB, which the master's loudnorm does not even out.

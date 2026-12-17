@@ -538,6 +538,40 @@ def voice_name(entries: list[dict[str, Any]], sources: list[Path], cfg: dict[str
     return h.hexdigest()[:32]
 
 
+def _loudness(path: Path) -> tuple[float, float] | None:
+    """(integrated loudness in LUFS, true peak in dBTP) of one chunk, pauses left out by the meter's own gate; None
+    when ffmpeg cannot measure it (too short, silent)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "loudnorm=print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr or "")
+    try:
+        got = json.loads(m.group(0)) if m else {}
+        i, tp = float(got["input_i"]), float(got["input_tp"])
+    except (KeyError, ValueError):
+        return None
+    return (i, tp) if i > -70 else None
+
+
+def level_gains(measured: list[tuple[float, float] | None], most: float = 8.0, least: float = 1.0,
+                ceiling: float = -1.5) -> list[float]:
+    """The gain in dB that brings each chunk to the chunks' median loudness (founder 2026-12-17: the x10 review heard
+    the voice jump 4 to 5 dB where two chunks met; the master's loudnorm evens the whole, not a jump inside it).
+    A chunk within `least` dB is left alone, none moves more than `most`, and none is lifted past `ceiling` dBTP."""
+    known = sorted(m[0] for m in measured if m)
+    if len(known) < 2:
+        return [0.0] * len(measured)
+    target = known[len(known) // 2] if len(known) % 2 else (known[len(known) // 2 - 1] + known[len(known) // 2]) / 2
+    out = []
+    for m in measured:
+        if not m:
+            out.append(0.0)
+            continue
+        g = max(-most, min(most, target - m[0]))
+        g = min(g, ceiling - m[1])                      # never lifted into clipping
+        out.append(round(g, 2) if abs(g) >= least else 0.0)
+    return out
+
+
 def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, spoken: str | None = None) -> Path:
     """narration.wav + talking_head.mp4 (+ face_spans.json, talking_head.source.txt) from the chunks."""
     v, vf = cfg.get("visuals", {}), _cfg(cfg)
@@ -592,8 +626,11 @@ def assemble(entries: list[dict[str, Any]], cfg: dict[str, Any], out_dir: Path, 
     total = t + lead_out
     narration = out_dir / "narration.wav"
     delay = f"adelay={int(round(lead * 1000))}:all=1," if lead else ""
-    pads = "".join(f"[{n}:a]{delay if n == 0 else ''}apad=pad_dur={gap if n < len(wavs) - 1 else lead_out}[a{n}];"
-                   for n in range(len(wavs)))
+    gains = level_gains([_loudness(p) for p in wavs]) if vf.get("level_chunks", True) else [0.0] * len(wavs)
+    if any(gains):
+        log.info("Voice chunks levelled: %s", ", ".join(f"{e['id']} {g:+.1f} dB" for e, g in zip(entries, gains) if g))
+    pads = "".join(f"[{n}:a]{f'volume={gains[n]}dB,' if gains[n] else ''}{delay if n == 0 else ''}"
+                   f"apad=pad_dur={gap if n < len(wavs) - 1 else lead_out}[a{n}];" for n in range(len(wavs)))
     _run(*[x for p in wavs for x in ("-i", str(p))], "-filter_complex",
          pads + "".join(f"[a{n}]" for n in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1[a]",
          "-map", "[a]", "-c:a", "pcm_s16le", str(narration))
