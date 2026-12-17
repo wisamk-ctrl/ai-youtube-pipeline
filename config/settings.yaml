@@ -780,24 +780,24 @@ publish:
       about_en: "who is building AI in the Gulf, and with what money, chips, models and rules"
       about_ar: "من يبني الذكاء الاصطناعي في الخليج، وبأي مال وشرائح ونماذج وقوانين"
       episodes: 7
-      playlist_en: ""
-      playlist_ar: ""
+      playlist_en: "https://www.youtube.com/playlist?list=PLBwaRPUWmsyA"
+      playlist_ar: "https://www.youtube.com/playlist?list=PLKHK6q2XWoRY"
     "AI EXPLAINED":
       name_en: "AI Explained"
       name_ar: "الذكاء الاصطناعي ببساطة"
       about_en: "the ideas behind AI, in plain language"
       about_ar: "الأفكار التي يقوم عليها الذكاء الاصطناعي، بلغة بسيطة"
       episodes: 7
-      playlist_en: ""
-      playlist_ar: ""
+      playlist_en: "https://www.youtube.com/playlist?list=PLXMaPxiLBKgU"
+      playlist_ar: "https://www.youtube.com/playlist?list=PLF1FBHruHchY"
     "AI FOR DECISION-MAKERS":
       name_en: "AI for Decision-Makers"
       name_ar: "الذكاء الاصطناعي لأصحاب القرار"
       about_en: "what to ask, check and budget for before buying or rolling out AI"
       about_ar: "ما الذي يُسأل عنه ويُفحص ويُحسب قبل شراء الذكاء الاصطناعي أو تطبيقه"
       episodes: 5
-      playlist_en: ""
-      playlist_ar: ""
+      playlist_en: "https://www.youtube.com/playlist?list=PLLXZ4UVrwBWk"
+      playlist_ar: "https://www.youtube.com/playlist?list=PLHIElyVl5RMw"
   # Topic playlists, filled at upload and at release (pipeline/publish/playlists.py; founder 2026-11-26: keep viewers
   # watching the next video). No `match` = every video of that kind. Created public on first use.
   playlists:
