@@ -738,7 +738,7 @@ def build(video: Path, script: str, srt: Path | None, spans_arg: list[tuple[floa
         if made and (s.get("cover") or {}).get("enabled", True):
             try:      # a cover must never cost us the Short it belongs to
                 from pipeline.post import short_cover
-                short_cover.render(r, made, script, out_dir, rtl=ui("dir") == "rtl")
+                short_cover.render(r, made, script, out_dir, rtl=ui("dir") == "rtl", cfg=cfg)
             except Exception as e:  # noqa: BLE001
                 log.warning("Shorts covers failed: %s", e)
         end_png.unlink(missing_ok=True)

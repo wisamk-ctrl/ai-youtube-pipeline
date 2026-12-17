@@ -3944,11 +3944,11 @@
       },
       "tiktok": {
         "status": "posted",
-        "attempts": 1,
-        "at": "2026-12-17T16:26:38Z",
-        "buffer_id": "6b240d424185d867b42f173d",
-        "url": "https://tiktok.com/@aithisweek/video/7720310238573759750",
-        "via": "buffer"
+        "attempts": 4,
+        "at": "2026-12-17T14:26:00Z",
+        "url": "https://tiktok.com/@aithisweek/video/7720280213258587444",
+        "via": "buffer",
+        "note": "2026-12-17: posted four times (13:29, 14:26, 15:26, 16:26 UTC) by killed runs; the three other copies were deleted, this is the one kept"
       },
       "linkedin": {
         "status": "posted",

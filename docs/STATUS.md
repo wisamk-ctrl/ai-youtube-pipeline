@@ -37,6 +37,16 @@ what is queued and released.
   7B 8, Jais Chat 4, Falcon 0. Round 2 puts Jais Chat on all 30 lines and waits for the founder's picks on the page.
   Claude stays the writer; the wording lessons are in `config/lessons_editorial.md`.
 
+- **TikTok double-posting fixed (17 Dec).** One Short went out four times because the hourly social job was killed
+  at 15 min while `Buffer.post` waited up to 15 min. The record is now saved before each post and the Buffer id the
+  moment Buffer answers; the next run settles, never resends. Details: `docs/LESSONS.md` (2026-12-17). First live
+  check: the Arabic twin `2026-12-15-brk-ai-encryption-weaknesses-ar#1`, due Fri 18 Dec 15:00 UTC.
+- **Cover changes (founder 17 Dec), from the next breaking Short.** The footage cover goes to TikTok too (Buffer
+  `thumbnailUrl`; a refusal posts without it). One accent per topic (security orange-red, money green, else gold),
+  an EN / عربي tag, and the presenter on one story in three (`post.shorts.cover.face_every`; `cover_face: yes/no` in
+  `reviewed/<week>/shorts.yaml` decides one story). Whether TikTok shows the Buffer cover is checked on the first
+  post's tile: if not, the next step is in `config/platform_playbook.md`.
+
 ## Waiting on the founder
 
 1. **Notes on the S2 ep 6 drafts** when they land.

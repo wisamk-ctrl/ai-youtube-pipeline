@@ -240,3 +240,45 @@ def test_explainer_shorts_keep_their_cover_and_never_fetch_footage(tmp_path, mon
     made = [{"title": "What Is Sovereign AI", "file": "short_01.mp4"}]
     sc.render(_FakeRenderer(), made, "[Section: What Is Sovereign AI]\n\nLine.\n", tmp_path / "2026-12-01-exp-sovereign-ai-en")
     assert made[0]["cover_style"] == "scene"
+
+
+# ── Founder 2026-12-17: topic accent, language tag, the presenter on some covers ───────────────────────────────
+def test_footage_covers_take_the_topics_accent_and_a_language_tag():
+    page = sc.cover_html("footage", "Anthropic: AI Finds Encryption Flaws", footage=JPEG, accent=sc.ACCENTS["security"],
+                         lang_tag=True)
+    assert sc.ACCENTS["security"] in page and sc.GOLD not in page and '>EN<' in page
+    assert ">عربي<" in sc.cover_html("footage", "أنثروبيك تكتشف ثغرات", footage=JPEG, rtl=True, lang_tag=True)
+    assert sc.GOLD in sc.cover_html("footage", "Mira Lab: Agents", footage=JPEG)            # no topic: gold as before
+
+
+def test_the_topic_is_read_from_the_same_words_the_posting_rules_use():
+    words = {"security": ["breach", "ثغر"], "money": ["stock", "أسهم"]}
+    assert sc.topic_for("DoorDash Data Hit in AI Breach", "", words) == "security"
+    assert sc.topic_for("أنثروبيك تكتشف ثغرات", "", words) == "security"
+    assert sc.topic_for("Oracle Stock Falls 61%", "", words) == "money"
+    assert sc.topic_for("Mira Lab", "", words) == ""
+
+
+def test_the_presenter_is_on_some_covers_and_both_editions_agree(tmp_path, monkeypatch):
+    monkeypatch.setattr(sc, "REVIEWED", tmp_path / "reviewed")
+    names = [f"2026-12-{d:02d}-brk-story-{d}" for d in range(1, 31)]
+    picked = [n for n in names if sc.wants_face(tmp_path / f"{n}-en", 3)]
+    assert 0 < len(picked) < len(names)                                      # some, not all
+    assert all(sc.wants_face(tmp_path / f"{n}-ar", 3) for n in picked)
+    assert not any(sc.wants_face(tmp_path / f"{n}-en", 0) for n in names)
+    d = tmp_path / "reviewed" / f"{names[0]}-en"
+    d.mkdir(parents=True)
+    (d / "shorts.yaml").write_text("cover_face: yes\n", encoding="utf-8")
+    assert sc.wants_face(tmp_path / f"{names[0]}-en", 0)
+
+
+def test_the_presenter_stands_above_the_words_inside_the_square():
+    page = sc.cover_html("footage", "Anthropic: AI Finds Encryption Flaws", footage=JPEG, face_png=b"png")
+    face_top = float(re.search(r'class="face"[^>]*style="top:([\d.]+)px', page).group(1))
+    kick_top = float(re.search(r'class="kicker[^"]*" style="top:([\d.]+)px', page).group(1))
+    assert face_top >= 420 and face_top < kick_top
+
+
+def test_a_short_arabic_line_stays_on_the_cover():
+    page = sc.cover_html("footage", "أوراكل: السهم يهبط ٦١٪", footage=JPEG, rtl=True)
+    assert _px(page, "head") * 0.68 * len("السهم يهبط ٦١٪") <= 940

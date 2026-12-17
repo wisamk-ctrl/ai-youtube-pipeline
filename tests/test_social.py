@@ -534,7 +534,8 @@ def test_tiktok_goes_through_buffer_when_set(monkeypatch):
     calls = []
     monkeypatch.setattr(social.Buffer, "post", lambda self, service, text, **kw: calls.append((service, text, kw)) or {"via": "buffer"})
     assert social.posters(TT_CFG)["tiktok"](TT_ENTRY, None) == {"via": "buffer"}
-    assert calls == [("tiktok", "TT text", {"video_url": "https://example.com/a.mp4"})]
+    assert calls == [("tiktok", "TT text", {"video_url": "https://example.com/a.mp4", "dedupe_days": 7,
+                                                "thumbnail_url": ""})]
 
 
 def test_tiktok_falls_back_to_drafts_when_buffer_has_no_tiktok_channel(monkeypatch):

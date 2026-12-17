@@ -65,6 +65,9 @@ jobs:
           now = d.datetime.now(d.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           due = [e for e in (json.loads(q.read_text()) if q.exists() else [])
                  if e.get("approved") and e["due"] <= now and any(r.get("status") not in ("posted", "skipped", "unconfirmed") for r in e["posts"].values())]
+          # 2026-12-17: a Buffer post left in flight is settled every hour, not only when something else is due
+          due += [e for e in (json.loads(q.read_text()) if q.exists() else [])
+                  if any(r.get("status") in ("sending", "unconfirmed") and r.get("via") == "buffer" for r in e["posts"].values())]
           print(f"run={'true' if due else 'false'}")
           PY
           else echo "run=true" >> "$GITHUB_OUTPUT"; fi

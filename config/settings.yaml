@@ -674,6 +674,10 @@ post:
     cover:                    # a cover image beside each Short (post/short_cover.py, founder 2026-12-01): big number when the
       enabled: true           # Short opens on a number card, else a drawn object; `cover: face` in reviewed/<week>/shorts.yaml
                               # puts the presenter on it (one or two a week). Not yet set on any platform: see docs/LESSONS.md
+      face_every: 3           # founder 2026-12-17: the presenter on some footage covers, not all: one story in 3 (both
+                              # editions alike); `cover_face: yes/no` in reviewed/<week>/shorts.yaml decides one story
+      topic_accent: true      # one accent per topic instead of gold (short_cover.ACCENTS: security, money; social.topic_words)
+      lang_tag: true          # EN / عربي on the cover, inside the centre square
     face_outro: true          # founder 2026-11-30: the presenter on the closing card, when his clip sits beside the outro recording (same name, .mp4)
     hook_mode: overlay        # overlay: the voice starts at once, the line over the picture (founder 2026-11-24:
                               # the first 2 s decide a swipe); card: a full-screen card before the voice (until then)

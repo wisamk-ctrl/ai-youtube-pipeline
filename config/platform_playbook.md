@@ -17,6 +17,7 @@ founder's word.
 | One clip per 20 h across the queue; the other language 24 h later | Instagram review 2026-12-13 | `social.min_gap_hours`, `twin_gap_hours` |
 | The opening (A/B/C) is under test until 23 Dec; the winner becomes `post.shorts.hook_variant` | TikTok review, test 1 | `post.shorts.hook_test` |
 | Breaking Shorts on security and money stories first; another topic needs 3 outlets | Channel review 2026-12-15: 2-10x the views of launches on TikTok, Facebook, YouTube Shorts (founder: "shift the mix") | `breaking.prefer_topics`, `other_topics_min_sources` |
+| Footage covers carry one accent per topic (security orange-red, money green, else gold), an EN / عربي tag, and the presenter on one story in three | Founder 2026-12-17 from the TikTok grid; one cover file serves every platform, so it is listed here | `short_cover.ACCENTS`, `post.shorts.cover.{topic_accent,lang_tag,face_every}` |
 
 ## TikTok
 
@@ -44,6 +45,20 @@ question), so it is built after test 1 decides the opening.
 
 If no opening lifts watch time, the next test is a 15 s face-to-camera phone clip of the founder. If Arabic stays near
 340 views whatever the opening, Arabic is a steady baseline, not a growth lever.
+
+### Covers (founder 2026-12-17)
+
+The TikTok grid showed near-identical tiles: TikTok used each Short's first frame, because the Buffer route sent
+no cover. The For You feed autoplays (99% of views), so covers matter on the profile and in search.
+
+| Rule | Enforced in |
+|---|---|
+| The 15 Dec footage cover is the TikTok cover too, so it no longer depends on the opening under test | `buffer_tiktok_poster` sends `cover_jpg_url` as Buffer's `thumbnailUrl`; refused, the post goes without it |
+
+To check on the first post: does the TikTok tile show the cover? If Buffer's `thumbnailUrl` does not reach TikTok,
+the next step is a cover frame inside the end card with TikTok pointed at it (never the first frame, the opening
+under test). Measure: TikTok Studio profile views against new followers, two weeks before and after. The cover's
+design (accent, tag, presenter) is under "Every platform" above.
 
 ## YouTube
 
