@@ -140712,7 +140712,7 @@
    ],
    "id": "53d4d4f280",
    "first_seen": "2026-12-15T16:45+00:00",
-   "flagged": false
+   "flagged": true
   },
   "020de1cff8": {
    "source": "Nextgov/FCW",
@@ -144513,7 +144513,7 @@
    ],
    "id": "ec62cba4f0",
    "first_seen": "2026-12-15T22:43+00:00",
-   "flagged": false
+   "flagged": true
   },
   "257e4f1d95": {
    "source": "BW Marketing World",
@@ -149306,7 +149306,7 @@
    ],
    "id": "dfd935df33",
    "first_seen": "2026-12-16T06:43+00:00",
-   "flagged": false
+   "flagged": true
   },
   "c698056e18": {
    "source": "Broadcom",
@@ -152734,7 +152734,7 @@
    ],
    "id": "e43e501433",
    "first_seen": "2026-12-16T12:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "e568dbe497": {
    "source": "IT Voice Media",
@@ -154087,7 +154087,7 @@
    ],
    "id": "d4d855316c",
    "first_seen": "2026-12-16T14:42+00:00",
-   "flagged": false
+   "flagged": true
   },
   "98c47b2d1e": {
    "source": "Ahram Online",
@@ -156316,7 +156316,7 @@
    ],
    "id": "04f415f0ff",
    "first_seen": "2026-12-16T16:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "8f479e5ee3": {
    "source": "TradeArabia",
@@ -157644,7 +157644,7 @@
    ],
    "id": "4254aa4079",
    "first_seen": "2026-12-16T18:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "8152eda1db": {
    "source": "HackerNoon",
@@ -160011,7 +160011,7 @@
    ],
    "id": "7b8bb23ff9",
    "first_seen": "2026-12-16T20:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "11505489cf": {
    "source": "MLQ.ai",
@@ -160032,7 +160032,7 @@
    ],
    "id": "11505489cf",
    "first_seen": "2026-12-16T20:41+00:00",
-   "flagged": false
+   "flagged": true
   },
   "aedd9e29c0": {
    "source": "Howl.Link",
@@ -163809,15 +163809,1171 @@
    "id": "af265ba309",
    "first_seen": "2026-12-17T02:42+00:00",
    "flagged": false
+  },
+  "69ee9a2717": {
+   "source": "Digital Boom",
+   "source_type": "rss",
+   "title": "Are the Recent Outages Connected? What Each Company Says",
+   "summary": "Are the Recent Outages Connected? What Each Company Says Digital Boom",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DMDEtTEJ4WjVNci00cVlMa0RBNE96UDFLWFpyNENKR0hPSm1hOGZ6aHJNTmwxbkk3Mk1LU1Q1QXlyWjByOXdLY29YbTFVWDdkWlhLcmtQdk5wbGZ2SHdpOTRRemRoS1k?oc=5",
+   "published": "2026-12-17T03:14:22+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "69ee9a2717",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": true
+  },
+  "af5c35f1a5": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Snowflake (SNOW) Moves Into UAE Sovereign Data With New AI Cloud Pact",
+   "summary": "Snowflake (SNOW) Moves Into UAE Sovereign Data With New AI Cloud Pact Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQXzdrQjlBVExyZ3ZUSi1RYVZyTVJMQ1NFUVM3Z3NMemdVa1B3MFpqSVkyUDl6VHA5Y1pFVS0zblJzM1RIMXh3NWM5YmppaWRRaG9oekVyb0ljOWJobXoxemluX0ExaDhsY1ZvUlptOVVGZDIzOV81UzZ1OVVydXBFclE3YWo3M3FhZHBSUzhobzRWSnROc21tUzRTT3NJQzA?oc=5",
+   "published": "2026-12-16T09:09:39+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "af5c35f1a5",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": true
+  },
+  "e0bf355a25": {
+   "source": "The National",
+   "source_type": "rss",
+   "title": "Etihad Rail train transformed into giant sandworm to mark Dune release",
+   "summary": "An Etihad Rail passenger train has been transformed into a giant sandworm in a striking celebration of the latest Dune blockbuster filmed in the UAE. The national train operator teamed up with Abu Dhabi Film Commission and Legendary Pictures to bring the famous Shai-Hulud creature from the Hollywood franchise to life before it hits cinemas in the UAE on Thursday. Dune: Part Three was shot on location in Liwa for 31 days, with the area providing a stunning desert backdrop to a movie set to be watched by millions. Five things we learnt from Dune: Part Three trailer launch in Abu Dhabi Abu Dhabi Media Office on Wednesday released footage of the train appearing to emerge from the dunes of the fictional planet of Arrakis. The video features a starring role from one of the film's stunt performers, Emirati actor Mohamed F Mostafa. Etihad Rail trains have been up and running in Liwa since November 30 as part of an expansion of the landmark passenger train network into Abu Dhabi's vast Al Dhafra region. Passengers can see the original Shai-Hulud head used for the Dune-inspired train at Mohamed bin Zayed City Station in Abu Dhabi from December 18 until January 10. Covering 965 square metres of the train, the wrap took 30 people almost a week to print and install, while the detailed Shai-Hulud head took 70 hours of drawing and fabrication. \"Known for its breathtaking desert landscapes and deep-rooted heritage, Liwa stands out as one of the UAE's most distinctive destinations,\" said Adhraa Almansoori, executive director of commercial and support at Etihad Rail Mobility. \"With the opening of our new stations in Liwa and Madinat Zayed, passengers can now travel from Abu Dhabi to Madinat Zayed in approximately 55 minutes and to Liwa in around one hour and 20 minutes, providing easier access to the region and its diverse tourism and cultural attractions.” Khalid Khouri, director of industry development at Abu Dhabi’s Creative Media Authority, hailed the UAE film industry’s role in bringing the beloved Dune series to the big screen. “Bringing a production of the scale of Denis Villeneuve’s Dune trilogy to life takes an extraordinary level of partnership; from working closely with Legendary and Warner Bros to the many partners on the ground who make filming in Abu Dhabi possible,\" he said. \"Now, to partner with Etihad Rail as it marks the milestone opening of its Liwa station, in the run-up to the release of Dune: Part Three, it is a particularly significant moment as Liwa…",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/16/etihad-rail-train-transformed-into-giant-sandworm-to-mark-dune-release/",
+   "published": "2026-12-16T08:14:26+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "OpenAI Codex"
+   ],
+   "id": "e0bf355a25",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "bb22766428": {
+   "source": "Arab News",
+   "source_type": "rss",
+   "title": "Trump deepens Zelensky rift as Ukraine war hijacks G20 summit",
+   "summary": "Trump deepens Zelensky rift as Ukraine war hijacks G20 summit Arab News",
+   "url": "https://www.arabnews.com/world/trump-deepens-zelensky-rift-as-ukraine-war-hijacks-g20-summit-3016637",
+   "published": "2026-12-16T00:10:36+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "bb22766428",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "7a5e3fb1eb": {
+   "source": "Arab News",
+   "source_type": "rss",
+   "title": "Syria grants Musk’s SpaceX license to provide Starlink Internet services, state media reports",
+   "summary": "Syria grants Musk’s SpaceX license to provide Starlink Internet services, state media reports Arab News",
+   "url": "https://www.arabnews.com/media/syria-grants-musks-spacex-license-to-provide-starlink-internet-services-state-media-reports-3016551",
+   "published": "2026-12-15T12:39:33+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "7a5e3fb1eb",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "3546dcdc3a": {
+   "source": "Arab News",
+   "source_type": "rss",
+   "title": "Piers Morgan condemns gunman who ‘dedicated’ mosque attack to him",
+   "summary": "Piers Morgan condemns gunman who ‘dedicated’ mosque attack to him Arab News",
+   "url": "https://www.arabnews.com/media/piers-morgan-condemns-gunman-who-dedicated-mosque-attack-to-him-3016559",
+   "published": "2026-12-15T14:13:03+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "3546dcdc3a",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "3416813923": {
+   "source": "Arab News",
+   "source_type": "rss",
+   "title": "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say",
+   "summary": "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say Arab News",
+   "url": "https://www.arabnews.com/world/nvidia-ceo-huang-acknowledged-more-affairs-with-foreigners-sources-say-3016642",
+   "published": "2026-12-16T02:08:52+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "3416813923",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "b5683a7bf0": {
+   "source": "وكالة الأنباء السعودية",
+   "source_type": "rss",
+   "title": "Fifth KAPSARC Arabic Award Concludes under Patronage of Energy and Industry Minister",
+   "summary": "Fifth KAPSARC Arabic Award Concludes under Patronage of Energy and Industry Minister وكالة الأنباء السعودية",
+   "url": "https://www.spa.gov.sa/en/N2756599",
+   "published": "2026-12-16T22:39:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "b5683a7bf0",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "75c4ae44e2": {
+   "source": "وكالة الانباء الاردنية",
+   "source_type": "rss",
+   "title": "2026–2028 Jordan–Syria Education Cooperation Program Published in Official Gazette",
+   "summary": "2026–2028 Jordan–Syria Education Cooperation Program Published in Official Gazette وكالة الانباء الاردنية",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTFdOa05yd3RlRHRVTmlIV2pMbFdFZFMxRC1Fb3FvR211elN5WFNBS3Z2eVpFdnhReTViajZ4WkJZZEp0TUtjRlBJcmJxOGFpenZoVElzZDEwNkRJengwcjB1dmNHbDlvVUsxQ3A1Wm5VN3NWVnFwOHNKSmdqdUt0bUdqT01iR1lHT3N4WTN1OERVbV8zdUMtZXpNdGJQRUJzcl80S19NVDVNb3kxakNXODBRLVBRV1dhOVBnT1BCSQ?oc=5",
+   "published": "2026-12-16T08:58:28+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "levant",
+   "entities": [],
+   "id": "75c4ae44e2",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "ad54f49b7d": {
+   "source": "digitimes",
+   "source_type": "rss",
+   "title": "Horizon Fixture Group to acquire Hontech Group for NT$14.6 billion, expanding AI data center power business",
+   "summary": "Horizon Fixture Group to acquire Hontech Group for NT$14.6 billion, expanding AI data center power business digitimes",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZEhuc1EtQWkwa1ZqUXR6NkVOTmRiYTRqQmFJYUEwZWtHY0pMQ0taMHU0ZHFjakZETVduS3Yyb2d0aXUxNzVoSTJQM0NqaVQ0MFRNZmFLY3JyU0sxenRHQWtQMHJqMU9SRmNVbFZGWmRqWThFUnJvVzhDVDV6VXkzSElVTGJ5b2JEUHdxbkNXakh3ZVNPRXE3aGc1VXhRaW44ZUtGQXhFR3N1dw?oc=5",
+   "published": "2026-12-17T03:59:31+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "",
+   "entities": [],
+   "id": "ad54f49b7d",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "fcdef9a041": {
+   "source": "Gulf News",
+   "source_type": "rss",
+   "title": "GMKtec highlights EVO-X5 Pro at GITEX GLOBAL 2026",
+   "summary": "GMKtec highlights EVO-X5 Pro at GITEX GLOBAL 2026 Gulf News",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVnJxRlN1NkhCRUJuaTB0QldiQnRlT2E2WHcyYmRQbXV2QTI0RzFaNjl6ZDAyTEdmQTBFZEtzaUVhVXdORlN4QTdpaFdxTzd5VmlEX1ZIS3JEQklsUHNsbENsbUZtal92OXBydHUyYUxxOUxCTGdiQWhORWF5TGotcHpDN1RLNVFaSlFJc2N3LXpIdXR5VlhnWDZPQ3FyQlZDVXRJSnRXQVEtQdIBvAFBVV95cUxQY054RHp3Nl9QOEZJcEs3TFRZUG1BUGkwZjVEOG9VckhRUk1VUXQ3RnFHc2VIRi1FbUFrWGxXNlpsa2wyaFZfbGNzRmdiYXlWZ285LWp1X3g0YURLZzUtSTIzSzdzc2I2aFdpOFhVeDVrbUZDTXRZRFBxZXhxa3RoVUlWR2dRc1lleWM1UVVTRWlkN0xHWnVhMHQwVkhpUER5YXg1Yng0Z3JnemtZWmh1QnRfUTZmWEpZYVMxdQ?oc=5",
+   "published": "2026-12-17T03:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.17,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "GITEX"
+   ],
+   "id": "fcdef9a041",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": true
+  },
+  "f44f7e31c1": {
+   "source": "وزارة الخارجية الإماراتية",
+   "source_type": "rss",
+   "title": "Strengthening UAE–Korea Technology Partnerships Ahead of GITEX Global 2026",
+   "summary": "Strengthening UAE–Korea Technology Partnerships Ahead of GITEX Global 2026 وزارة الخارجية الإماراتية",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOd1dVcmxmM0pHNXJRc0I1d0RrUGEtTGZQWHJEbHVxOS1KaGRQUEU5a2NhalZEOVQ0QmJxazJzVmFFYjdsYzlaRzR6M1hsLWdlUDhZQ1JuSndvdlA0eTZrbnlhLS1wYTZ1NzhYSE9rbmxJQndPVU9DS1B3WUFuTEZleTdsM05oZHRBM0hF?oc=5",
+   "published": "2026-12-16T21:39:24+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.3,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "GITEX"
+   ],
+   "id": "f44f7e31c1",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "9b406716a8": {
+   "source": "Briefs Finance",
+   "source_type": "rss",
+   "title": "Dubai RTA and Neurovia AI Sign MoU to Explore Visual-data Tech",
+   "summary": "Dubai RTA and Neurovia AI Sign MoU to Explore Visual-data Tech Briefs Finance",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSTB4aWxnZmhNblJoUC0tOUhQYU5hRWVJVk9YWVo1OUt6MGJkaXZGRHlud2tYWkpLRm8tT2FXeVlhaC1pN0JKMXAxZ2g3clJMb2Q2X2JtRzVyNHEyUFp0c0p2WlBXejJKc19zY3VsZzFjeVVzTTNnUHVPZEYxNlNsVFJpRmRzN0tKaTNKZ0JfUTF2Zw?oc=5",
+   "published": "2026-12-15T17:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "9b406716a8",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "1591f9eb91": {
+   "source": "Fast Company Middle East",
+   "source_type": "rss",
+   "title": "AI’s reality check: Can businesses deliver on their ambitions?",
+   "summary": "AI’s reality check: Can businesses deliver on their ambitions? Fast Company Middle East",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeHYyOXJnTWhIeVM2QVFBb3BxaVFkTGtqVENoVWM2Mk1VMktza2NzQVlqNG84Y3V6c0c2eUFmeGRycTdPaEU1czV5TUFKUm9lZXlNOEtsTjZVOWhyajNYTEdBNmdORFptdXdHNEgzNDRTQ3FUQjVpTTl3ZmtoNldfVUxWNGVDMXdWYWQzazNwdGFHcmNueWQtTA?oc=5",
+   "published": "2026-12-15T05:05:46+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "",
+   "region": "gulf",
+   "entities": [],
+   "id": "1591f9eb91",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "ebcf6a9f35": {
+   "source": "Anadolu Ajansı",
+   "source_type": "rss",
+   "title": "Nvidia shares extend losses after erasing gains from Huang’s return as CEO",
+   "summary": "Nvidia shares extend losses after erasing gains from Huang’s return as CEO Anadolu Ajansı",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObkZ2RmxwMmF5d3FpNGJ5WmRaQ2MyZVJmMUlXbU5scDV2N3g4Nkx3QUphVTQ5ZFRoTV9vQ0lmTFpuYW9tdlByNkhwUkZBcGhSeno2LThqT0NNSUZhNnhsUldzdmR2S3VhbFlOemRyODJSUEtCS0Z1d2toVm9veUFjWDhZUmg5V2VXLTdZMjJ6RXIzS2RjUGFkWEdCVm9QWEZ6RWNWLVdvOTVuMHdRT01oRFdB?oc=5",
+   "published": "2026-12-15T15:22:29+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "ebcf6a9f35",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "4a08afc93f": {
+   "source": "Hürriyet Daily News",
+   "source_type": "rss",
+   "title": "OpenAI unveils tool that lets users control computers by voice",
+   "summary": "OpenAI unveils tool that lets users control computers by voice Hürriyet Daily News",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdVItVVpmekJPT1NyRXhvR1JCb05uY3czNzNSSDJLcDJaU2hJZXpoVjY5Ujh4WTNRYlVaeXRiWS1LX2FmalpwUmJfZXNGcjI4SVpUSnlOejJrMEN2dmJGcXFWNmZ0b2dMcXFyaVMyZ3dULVZYQ00yRGtnYlE0YnNORTRUaFFUUXFqS3ZvQVhTSnFPc1JnX2JxcWxpdDNCLXhuazRRcFBR?oc=5",
+   "published": "2026-12-16T03:16:45+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "4a08afc93f",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": true
+  },
+  "f90c834b51": {
+   "source": "Mashable",
+   "source_type": "rss",
+   "title": "Anthropic is pitching Congress its own AI safety bill, report says",
+   "summary": "Anthropic is pitching Congress its own AI safety bill, report says Mashable",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE15NjVPYUtCV2RwQTJVZ0MtcDFJdV9INE9mOUpFdmUxQXg0bXI3WkJhVHNyN2ExOGFJRXAyZmpwWjY5SnMxYW05R2UtVVJzRHJGdldDcEdaU3RlcE1DdGFqT19CXzgwZnNUdk4zNEY1cUJXSWpsVVFn?oc=5",
+   "published": "2026-12-16T20:43:46+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "f90c834b51",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "d6577330a9": {
+   "source": "Forbes",
+   "source_type": "rss",
+   "title": "Anthropic Also Suspended Work With Mercor After Data Labeler Was Hacked",
+   "summary": "Anthropic Also Suspended Work With Mercor After Data Labeler Was Hacked Forbes",
+   "url": "https://www.forbes.com/sites/richardnieva/2026/12/16/mercor-anthropic/",
+   "published": "2026-12-17T02:40:42+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic"
+   ],
+   "id": "d6577330a9",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "5462307e30": {
+   "source": "The Defiant",
+   "source_type": "rss",
+   "title": "Google’s Gemini Live Duplex 1 Tops Voice AI Index",
+   "summary": "Google’s Gemini Live Duplex 1 Tops Voice AI Index The Defiant",
+   "url": "https://thedefiant.io/frontier/ai/google-s-gemini-live-duplex-1-tops-voice-ai-index",
+   "published": "2026-12-16T21:19:29+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Google DeepMind"
+   ],
+   "id": "5462307e30",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "390c5f0b88": {
+   "source": "24/7 Wall St.",
+   "source_type": "rss",
+   "title": "Tesla Shareholders Allege Musk Diverted $500 Million of Nvidia Chips to X and xAI. Now SpaceX Has an AI Unit That Brought In $7.56 Billion in the Third Quarter",
+   "summary": "Tesla Shareholders Allege Musk Diverted $500 Million of Nvidia Chips to X and xAI. Now SpaceX Has an AI Unit That Brought In $7.56 Billion in the Third Quarter 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOODVCTEtOa0k1cEFNQXZXU1dZb2gteGlESFNRQ2FqazRVX0xtTzRWbE1USHF0WjdRNi1tanUyQVJSZGFxNGt0Qlhya0N1UFd2dGhHZHdVdl9YY0JpVmRXZDQ1OHd5Y1I2Y0NwRjJwZUE5eTJPa2VBY1k5YkNjd2ZJeFphRERvMlZidjFJdlVRUTVIU0FidElDWEFWZ1RzR0VMSGFocW5GNkh0c3pXMFlObGd0WXg5Ql9kdWE1bTJDWHFKMlRlTDFaZDFsNXRDU09TU0JDcUw2ZTE4eTRZaEFDQUNXamdONXhBRXZYUGJEVkhDS1l4b1JuX2NHYlJfRjdxNkpZUHFtZzIxVHBtZFpURHhyX3pfRzJjWlM2MVIyajdrNHVwaktj?oc=5",
+   "published": "2026-12-17T03:24:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "NVIDIA",
+    "xAI"
+   ],
+   "id": "390c5f0b88",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "739b9584e3": {
+   "source": "Kiplinger",
+   "source_type": "rss",
+   "title": "iPhone Owners Have Until December 21 to File an Apple AI Settlement Claim",
+   "summary": "iPhone Owners Have Until December 21 to File an Apple AI Settlement Claim Kiplinger",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWFFVeC0zbkNFaUtNS1o4WXpuSnpiUll4dXdiU09oWW41NlhMOGkxZlFIQ1lzTjU0Q01faTRpbzc0UjhUbGsyZ0t4ckR5NlNwT3VJd2dsRXFUMFB1SFFnUXFDeFNtSGY1dUQ0YWhpdjZZSWpDTmFiSkloSVdXSm5IX0otZGdKMDhwY3hPLWJGVWlZb3NaWkFVS2ppdmp5NklXUlc3UQ?oc=5",
+   "published": "2026-12-16T16:49:30+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Apple Intelligence"
+   ],
+   "id": "739b9584e3",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "10d34736b9": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "DeepSeek Trains on Nvidia and Huawei Chips Side by Side, Signaling Shift to Chinese-Made AI Semiconductors",
+   "summary": "DeepSeek Trains on Nvidia and Huawei Chips Side by Side, Signaling Shift to Chinese-Made AI Semiconductors BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1HUFk3cGhWOXNDdVA5enRaZ3g4dkRqcTd0Vk1DcjBoSVdxYzZmblJzN0sydUU3SFlNUUVpZ3oyaHBHTHl6TDlmSE0zbkllMnZmMXFVZHFUVzh6TjBMRnpSNmE5V2JfNGNXOXZaelUxRGNYc3dleEE?oc=5",
+   "published": "2026-12-17T00:56:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek",
+    "NVIDIA"
+   ],
+   "id": "10d34736b9",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "144d590ef0": {
+   "source": "https://3dprinting.com/",
+   "source_type": "rss",
+   "title": "Toucan3D Raises Mid Six-Figure Investment for Its Variable-Width 3D Print Head",
+   "summary": "Toucan3D Raises Mid Six-Figure Investment for Its Variable-Width 3D Print Head https://3dprinting.com/",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZUd4NU5EUmhnLWEwWE5BNFVfZzBxOEF5azNDM2w0MTR0cHJkekJhR3lvQjdialNhMEhHLTFtU0JnUVYxYkVhNnR4bURQRndNSEZ4VHhOU1U2WGE0V3lSSEVRVFZlWVZfcmlUY3IzdENlaFgtTzRUMG9pTmdpbmQ5R01sRVlnU2lULTNRdEFSUXE4WGJndzhmQWo0bEpSSE5qMjRHWjB0RS1YWFk?oc=5",
+   "published": "2026-12-15T11:18:04+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "ByteDance Seed"
+   ],
+   "id": "144d590ef0",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "f7e6708df2": {
+   "source": "Business Upturn",
+   "source_type": "rss",
+   "title": "Tencent releases Hy Image 3.5, an image model built for design workflows",
+   "summary": "Tencent releases Hy Image 3.5, an image model built for design workflows Business Upturn",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSXJnNVBRZkZRemUzQmZzZUs5TS1vY1dIbzZBYzlRX09YbTlrNko2VDJDcUcwSTNIbWlxY3lyd2dycXctazV4WkZkdGdRNkg3aklQQXZoTlVhMklCd1NUc09ZcmY5a2JfRG1aelBQNnJlazdRWThaVDhDYUVXZTJCODdqdk5IQzlQWDRXazZOMThFcGpWazZCSi04NDhXWm9Od3VfdVRpTV9vTmNNT01Z?oc=5",
+   "published": "2026-12-17T04:25:28+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "Tencent Hunyuan"
+   ],
+   "id": "f7e6708df2",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "09f07d6762": {
+   "source": "OrcaRouter",
+   "source_type": "rss",
+   "title": "MiniMax M4 vs GPT-6 Sol: Cheaper per Task, 4x Slower",
+   "summary": "MiniMax M4 vs GPT-6 Sol: Cheaper per Task, 4x Slower OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1BTVZ3dzhxdWI3dDZOUkxxeWdQVkpwdFYxa1dBaFVQcTFTVnlmNFNBQms4eGYzdzNzVlo4Y1dfZjNyTzFDa0pPekZsQmVwLVJjVVhYSERHcVgyWVcxazVyZjlocGQ?oc=5",
+   "published": "2026-12-17T04:36:54+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "MiniMax",
+    "OpenAI"
+   ],
+   "id": "09f07d6762",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "80cec7bb29": {
+   "source": "富途牛牛",
+   "source_type": "rss",
+   "title": "Hong Kong Stocks Midday Update | The Hang Seng Index and the Tech Index are down nearly 0.2%; AI large-model stocks MINIMAX rise over 6%, Zhipu up over 4%; physical AI stock Kailas Technology surges nearly 20%, HuanChuang Technology gains ov",
+   "summary": "Hong Kong Stocks Midday Update | The Hang Seng Index and the Tech Index are down nearly 0.2%; AI large-model stocks MINIMAX rise over 6%, Zhipu up over 4%; physical AI stock Kailas Technology surges nearly 20%, HuanChuang Technology gains ov 富途牛牛",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWlVNTnh5c3N4Yk54bG9lTldoaHhnRm1pR3pnNHBoTnc2cVBQWmtvakFZYVUtV3E2LVlxUEhoeUNUR1BmLTRkT3lwMmtHQkpHLVV4bUYyWW1PM3hfd1NqSkc2MHJjWGV6eXpqeWhHaXZNSDJOMmxuNWFTNXFGWGIzMDVwV3A1cUJzQlBlYzBTTlQ5bXl6U3NZYVB1ZEV5UQ?oc=5",
+   "published": "2026-12-17T04:09:48+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "MiniMax"
+   ],
+   "id": "80cec7bb29",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "18abfa4058": {
+   "source": "eu.36kr.com",
+   "source_type": "rss",
+   "title": "DeepSeek & Tech Giants Rush to Develop Embodied Brains: Why Embodied AI Companies Face Urgent Market Pressure",
+   "summary": "DeepSeek & Tech Giants Rush to Develop Embodied Brains: Why Embodied AI Companies Face Urgent Market Pressure eu.36kr.com",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9GdmZ2Q1ZSR3N5QXA3NUZpQTZWZWFmS1YwZVM2Rk5FUnlEcF9acF9WR1F4YU1rVWlsczBxZ3N3c3EzbkUtUkVhNU5fQy1fTm9WcEY0?oc=5",
+   "published": "2026-12-17T04:43:04+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "cn",
+   "entities": [
+    "DeepSeek"
+   ],
+   "id": "18abfa4058",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "95da90b126": {
+   "source": "EnterpriseAM",
+   "source_type": "rss",
+   "title": "US small firms that use AI are also hiring more",
+   "summary": "US small firms that use AI are also hiring more EnterpriseAM",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNblo0VXAxdVNPWHZnakcwdDllaGRyQ0x3VEhnWXN5S2toXzVFS0lvRHNHZ1ZoSTJCV2tEOHd6VllBdUQ1dWVMYjFvUUZrQ1NkTmppM1ZNLU5fYWpwUWxvanNBc0pwa0RmTEtMMlFLa3JQdmtCdmF4MVhQbEF6Y2EzMnVSN2xvMkhDaWNPOWFrRHI?oc=5",
+   "published": "2026-12-16T22:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "G42"
+   ],
+   "id": "95da90b126",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "d4ded432ab": {
+   "source": "EnterpriseAM",
+   "source_type": "rss",
+   "title": "Robots are playing a bigger role in UAE construction",
+   "summary": "Robots are playing a bigger role in UAE construction EnterpriseAM",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRVE3N3M1bDVzb1FNMUhTQzZ6NzJCQ1ZVczk5T1pZUjg1a1hGbGNNb0Q2LW1yN0UwTjdHZmx2c0dsV1pVT0UzOEFndmszMEE5QUlPamFjX0w3MzNMblRZMmN3dHNMQV9pMHlmakxlMmpONXc2WDdZWldnZ01UYXhPQnlQWXdnS2tPNjU2dnZkUUxHQQ?oc=5",
+   "published": "2026-12-17T02:57:38+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "G42"
+   ],
+   "id": "d4ded432ab",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "9a164a78f9": {
+   "source": "The Jerusalem Post",
+   "source_type": "rss",
+   "title": "Tel Aviv’s Future Shock Film Festival examines humanity’s place in AI world",
+   "summary": "Tel Aviv’s Future Shock Film Festival examines humanity’s place in AI world The Jerusalem Post",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZeXhtWmVtN19vOXU5QXRvSjNUYXFhQXRkOGE5di1HdkQxWWdMc2RMQ0Z0S01qcjA4WFh5VXFCcl9QZE9lUENkRzlHOWUwZWNNU3FLWXJDR29UdzF4enplWVBEQ013Skk?oc=5",
+   "published": "2026-12-16T23:12:52+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "Humain"
+   ],
+   "id": "9a164a78f9",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "b8daf59d4d": {
+   "source": "OrcaRouter",
+   "source_type": "rss",
+   "title": "TikTok API for AI Agents: 137 Tools on One API Key",
+   "summary": "TikTok API for AI Agents: 137 Tools on One API Key OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE04VTl2anh3akN5eF9pMlRHT25oOFlZRGI0Vk1oaW41WGlteFRYazJtbHlXcElNamtDTXppem53Q2FIWE1sREFTM3NQSy1TLVBoTm1iUTFySV9ReUlVeUN2WnBYa0E3UQ?oc=5",
+   "published": "2026-12-17T04:23:26+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "n8n"
+   ],
+   "id": "b8daf59d4d",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "ce0bfbadf6": {
+   "source": "explainx.ai",
+   "source_type": "rss",
+   "title": "Jev 1.16 LTSafe: 24-Month Support, 50% Off Through 2026",
+   "summary": "Jev 1.16 LTSafe: 24-Month Support, 50% Off Through 2026 explainx.ai",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNGtHTjNaSXhMZVdsOTEzQWt3MjY1c3I4dGt4NUVYVGN2Y2hBeTEyX3dIQWlFeDJMRWxXeVp5d0x4TnRPOUlnMzJyNGxZMl9XZmFaZ1dlS3ZzNkFfeDAtR0Vaa2xYWDJXZFlHSXdRTkszcXM4QWFEajlMQWh4TzFMNmVDeDJqbU1LR0JXTG1ZZEJNQXMxVEwwcFNld285Z1V2M1dyT1FxeVZGaVlVNW9PeENsRDQ2V2gzMFE?oc=5",
+   "published": "2026-12-17T00:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "frameworks",
+   "entities": [
+    "Model Context Protocol",
+    "OpenRouter"
+   ],
+   "id": "ce0bfbadf6",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "6a9bfdbd1c": {
+   "source": "Brief IA",
+   "source_type": "rss",
+   "title": "AI Assistants: PitchBook Finds 80% of Startups Poorly Protected",
+   "summary": "AI Assistants: PitchBook Finds 80% of Startups Poorly Protected Brief IA",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQWI4Z0Fsa19lOVJGMDNLbTE5eGVQWUFYY3E3TTZqaDFZZlpGWmM2dzdqTE9pOVFDeDEyODBDdlpRTHFRRkVOXzNCZGNDWGJyaGdmNWtzZjltNFFLcmY0LXlRZXI0MW1SeXUxMENTeW9SQWd5YTlVVnlCVUVBb2FKNHo4cFZhUk1vSDZOV2NGRXNSZ25Xek5UekVLQQ?oc=5",
+   "published": "2026-12-16T14:07:17+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Manus"
+   ],
+   "id": "6a9bfdbd1c",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "1e29e9ae4e": {
+   "source": "NewsBreak: Local News & Alerts",
+   "source_type": "rss",
+   "title": "From ChatGPT to emerging platforms, the most-visited AI tools in October 2026",
+   "summary": "From ChatGPT to emerging platforms, the most-visited AI tools in October 2026 NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYmgzTTJDQWFBblpmU3UydnFYUldwd2k0NnZva1hwUExvaVJqNmpvaHE3a2UzdzJkZExKVm92LWdmbXk1YWM0RVdGZFg0U0lNbERsN29Pc2lmUHdCYjhuUHJIbE9tU3lZMFBHZmhqWUdMWEEzeXdsaDFmY1R5d05vWC1CT1FLeEg3RmtjVk9GSTNNZXNla3Z5QjhzQ3UtUF9RVUtwRzJka1V2VC05eWgwRzJhaE9NbC10T2xRM3ByVGZRT1lEb1hkTWlZUnFyZDQ3c3RmQWZUdw?oc=5",
+   "published": "2026-12-16T12:28:21+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "OpenAI"
+   ],
+   "id": "1e29e9ae4e",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "0d45e681ed": {
+   "source": "Unite.AI",
+   "source_type": "rss",
+   "title": "Cognition to Acquire Zellic and V12 to Expand Devin Security",
+   "summary": "Cognition to Acquire Zellic and V12 to Expand Devin Security Unite.AI",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRDVPdjBFSEtfa2dzbDM4YkFheld6eF8zSk1uR1FmX2NWbGZLOUQ1ZmhGY0E3cW5iVjVzc1E4WkdZZE1HWXN3NmJ2WTdrQ2ZSNzBmcWhWMjFpUElra1MzQUJBTmQwN09DaG5OenhDUENMNXNOd2tuRVJfdXBEMHNycnMwZE14dkQ5YlE?oc=5",
+   "published": "2026-12-16T18:20:07+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "0d45e681ed",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": true
+  },
+  "ed469981a5": {
+   "source": "TechGig",
+   "source_type": "rss",
+   "title": "Cognition acquires security firm Zellic in second cyber buyout",
+   "summary": "Cognition acquires security firm Zellic in second cyber buyout TechGig",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQZmNPTTY1UkM1bjllMlFSTlRnVHhQWnlUTU05Y0dBX2lrME5pa3pjRHVuUXNBcFBuYk01ZHU3Q09RZmNPRWY2bHJKbER4Nl9FdS1WVmZRaktvOURsM3RwYjB1ZWkyaTlSOTU5eEJpdWFZS2hfZUREdWRPTERibmpEX21ZaF95N2lWcm40dnlxM1JXTVN4SXcyV3M1X1MwRzZPYVFJZENXaXdZR1VwbkZaa3o2emlRdDlqXzlzTndqQTY2aXBUSHZ1QnhLV2QzT3g5LUZGZ2FTaHRWMm1SNFHSAacBQVVfeXFMTmQySHdIZldBODQxb2Riano0RUU4MzVLak42Mkw1ckJzaDUyNmlpUGlFcVJSNk1uNjBWQk1wVDltaDkxQzBsT0c1SElNdXo5akVfN2xiclFsQTBqYngwWDlaZ3kxNWRjUWNBSjhVSy04OTJqTDdOT0dWWGM4blQ3ZTY0dEpobUFmd1dHOGNsRTRLemhPS2hkY3RzdEVhZElHVXNVdXJUQ1U?oc=5",
+   "published": "2026-12-17T04:04:25+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Devin"
+   ],
+   "id": "ed469981a5",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "2758d99c86": {
+   "source": "CX Today",
+   "source_type": "rss",
+   "title": "Adobe Adds Tools to Help Brands Sell to Shoppers' AI Agents",
+   "summary": "Adobe Adds Tools to Help Brands Sell to Shoppers' AI Agents CX Today",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZUpHV200ZGY1dGtjZlFobVZVZERvNGh6aDB6QWJXaEdqOURJZEkyZXRfTkxrUEZqakk5Z3gyTmV0aDE4ZUVfYnhNQ0YydnEwN3hXWkFhMzVwZnRSTnhtczRMTkZYQlBheXBmOUFWSUdmV1lSU0JzY3BiYVZ0MFFudFpfLWZ3ZkJsaVhjbjkzOVo?oc=5",
+   "published": "2026-12-16T16:45:13+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "2758d99c86",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "9c4342bb26": {
+   "source": "CX Today",
+   "source_type": "rss",
+   "title": "Sierra Lets Its AI Agents Work in Systems That Have No API",
+   "summary": "Sierra Lets Its AI Agents Work in Systems That Have No API CX Today",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVlpWOUNhZ09Dd2lZWjMxS3FJc0NNVFpTajFrVWQzcUtGWlExcEF6WUZMbGVVZTR6R1pwb3l0VDh3Vl9BV3J6ZjVIYVk4T3p2Z2lRYWJjTGtMaDJobEZyX0NvQWF6eWtHcjhoV1hXaUd1TmI4WWRIVURHVmRUaWNpRTJVZ0E4ZlVTVHl1VzNleG4?oc=5",
+   "published": "2026-12-16T15:55:10+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Cursor"
+   ],
+   "id": "9c4342bb26",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "70f97eeb11": {
+   "source": "HackerNoon",
+   "source_type": "rss",
+   "title": "10 Abakhi bezinto zokusebenza ze-AI abalungileyo ngo-2027",
+   "summary": "10 Abakhi bezinto zokusebenza ze-AI abalungileyo ngo-2027 HackerNoon",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1TX1RNcFdISUpQZ1VJeW9iMlBDUGN5Ym9MdFNUdXdDN0kwdk5YM3gxcDV0Q1hFbXYwNkE4OXpkeDFHeXNkclN0cHFKX1pDaDVmeWh1MTNQSnh5R2ZCTjF2SzY3SkR4TE5wLWQ2UWRod3o?oc=5",
+   "published": "2026-12-15T08:00:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "products",
+   "entities": [
+    "Replit Agent"
+   ],
+   "id": "70f97eeb11",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "902625ac6d": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "Investor Joseph Carlson Exits Salesforce and Intuit, Puts $186,000 Into Meta",
+   "summary": "Investor Joseph Carlson Exits Salesforce and Intuit, Puts $186,000 Into Meta BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1lemJ0bFpMVlctY3haVFFTWmlpTGZNYnFaQ2JLajlPU3NZdlZ1SlJhOHY5Nm5NYW5NNjNRbXlMWGVLdU81MURyWldPYVdBZ2RPZGltbl9heklsaTZfdWZoVzVmSWN3dzFtaXBsZDRyUXhIamJwcVE?oc=5",
+   "published": "2026-12-16T14:05:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "agents",
+   "region": "enterprise",
+   "entities": [
+    "Salesforce Agentforce"
+   ],
+   "id": "902625ac6d",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "d6d4fcf1c1": {
+   "source": "Reuters",
+   "source_type": "rss",
+   "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
+   "summary": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeWdsSWt5TEhQb0dsRElmSGJ0OVUxUng2WTBCRk1BTF9yZkVUT2pFY3BydnZ6dUs5dEVGOEVFUWwxeFlMVkNDRkljbGpQU3gzNy13eEdNSm1tNkswal96YmZpc3kxWlZkU0FWSmZpamMwbldLcTZERFgyaXY1WHRqMERqR1dNSFRuTmlZWldVSi1IMVJyc1FEQW5mUUJ2RTVod1NxaEhJbzczcWtfVnBpNFc0UFk3dXRVc0E?oc=5",
+   "published": "2026-12-17T03:06:06+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "d6d4fcf1c1",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "802cb9308c": {
+   "source": "TechRepublic",
+   "source_type": "rss",
+   "title": "Nvidia Reportedly Pauses AI Chip Shipments to China",
+   "summary": "Nvidia Reportedly Pauses AI Chip Shipments to China TechRepublic",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObUZIUXBXZ1ZpMWJESzljdDZkNjcwNXJUTndhTjhMUzdaX2VzY1hQckFKN0hPWTd1Tl9QYmVJRFV4a3ctWEV0elZQS1VUaWdSOGwyOGc4dkxvOEtLSWJSMVlwdm5ndTYxQW85WmFxT3VPdTlXeGp5Uzlfdmd6SUNWVWM0NkdxWE4ya2ZN?oc=5",
+   "published": "2026-12-16T21:48:05+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "802cb9308c",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "9562770669": {
+   "source": "shattered.io",
+   "source_type": "rss",
+   "title": "AMD vs Nvidia GPU for ComfyUI: 84% Gain, Same Card",
+   "summary": "AMD vs Nvidia GPU for ComfyUI: 84% Gain, Same Card shattered.io",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcDBjbzBHcVBxYWE4YnY5Wk1JN2U1MHRDMXh4WWd2SzVnc3p3cHFhOFBoTzVpeUczMU4zeGVWVjJaRXUtcDhveW9CNF9zc29SVmJ2RTFxNUozVl9kaEk3eWNjcF9DZFJmTzB3R3ZMdzNMS2ppWkVqb3VxZFFqbEdTWEdSbm9PRHc2?oc=5",
+   "published": "2026-12-17T02:56:58+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "AMD",
+    "NVIDIA"
+   ],
+   "id": "9562770669",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "001db4610d": {
+   "source": "Latin Times",
+   "source_type": "rss",
+   "title": "AMD Jumps 9.3% and Chip Stocks Rally After Beijing Says Trump Is Willing to Export More Chips to China",
+   "summary": "AMD Jumps 9.3% and Chip Stocks Rally After Beijing Says Trump Is Willing to Export More Chips to China Latin Times",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOWV1TDJ6TTFxX3A4OEFOVWtXWFFFMjVtS1RadHFSVHF2V3V5ZnRlWFA1NUt0VW94UlpnTXloWXJnTTB4b0xuZmEtUW5GS1VVUkhhN1owYm9ONTFpSVBZSXhBQ1lvWkY0bWxGS0tSdzNITXNtdDBoWGNLZkkydU1OX0xXVVJtV3dZaDdN?oc=5",
+   "published": "2026-12-17T04:05:18+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "AMD"
+   ],
+   "id": "001db4610d",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "6f6fd79386": {
+   "source": "BigGo Finance",
+   "source_type": "rss",
+   "title": "Sixunited Unveils 10-Liter Halo Edge Mini PC With AMD Gorgon Halo APU and 32 GB Radeon GPU",
+   "summary": "Sixunited Unveils 10-Liter Halo Edge Mini PC With AMD Gorgon Halo APU and 32 GB Radeon GPU BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtUWgwVFZ1VFpQWlpabzdjdmhUWld5NEUyV3I5M2FPRk02R3E5TGpUQ3pjUUpoZlNiNGhnY0xZMHZ0Vy1DbE9VS0pxQnpDSWVDTzlFRWdMdTVLTnA1dlREVXpkaVpHVk5QZjVZbVRVcTc1dXYxRGc?oc=5",
+   "published": "2026-12-17T03:55:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "AMD"
+   ],
+   "id": "6f6fd79386",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "0f9daf466a": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Qualcomm (QCOM) Completed AiMotive Acquisition For Snapdragon Ride Integration",
+   "summary": "Qualcomm (QCOM) Completed AiMotive Acquisition For Snapdragon Ride Integration Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdlRpX2tFcnctbEE3RVVIdDUwUVc1SzU1VFN1UGZwcy1iNDB0azhIWFYtQ1JRTC1kc0FtVUdHekJBUDFQbUZTNk52RVZhSjRKNFlrc2UxMlo4eFNPTk9wZmV0dHJ0eEx6amxLeVN3UUlHTzFKRzFDRk9MTGpha0dsSFNTZnVWNllkXzNJdzNBMHFWeUdHRGxOdllVdExseER3X1VFdUpKWVZQb09O?oc=5",
+   "published": "2026-12-17T00:17:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Qualcomm"
+   ],
+   "id": "0f9daf466a",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": true
+  },
+  "3cb909601b": {
+   "source": "eu.36kr.com",
+   "source_type": "rss",
+   "title": "Anthropic & Arm Co-Develop Universal Interface Enabling AI Agents to Control Physical Devices",
+   "summary": "Anthropic & Arm Co-Develop Universal Interface Enabling AI Agents to Control Physical Devices eu.36kr.com",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5SnNQTzlnRW96MTJuSmkxTE1YOVBHaFlHb2I5MlNtdlFGVG40TlRjNk40aDJ2MjZ6VFpnQUt3WEhoN3lFbW1kd21VUFFNTHVDNnpR?oc=5",
+   "published": "2026-12-17T04:43:01+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "us",
+   "entities": [
+    "Anthropic",
+    "Arm"
+   ],
+   "id": "3cb909601b",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "1a1d72dd3d": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Broadcom (AVGO) Stock Fair Value Edges Lower As Analysts Weigh AI Strength And Valuation",
+   "summary": "Broadcom (AVGO) Stock Fair Value Edges Lower As Analysts Weigh AI Strength And Valuation Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaHhPTjctdDJ4ckVfazJEQUhCbmVudDh0NEE2OW10X01MUlRta1o3WjZOY1RLUVEwb0hXamVRbjBiZnZwTzdvOWI1M21DYmloV2s0THdqc1Bmc1VqbXQtekNjT2NVQlNlWngtVEtvVF9rVVhVMDc0VVAwMDBHUUdEY3JLWmFHeGdxUzh6SF9XaHY3bG1reExlUFZIRQ?oc=5",
+   "published": "2026-12-17T02:11:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom"
+   ],
+   "id": "1a1d72dd3d",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "187f991ed5": {
+   "source": "Benzinga",
+   "source_type": "rss",
+   "title": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal",
+   "summary": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal Benzinga",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdU1oYjY3ZlRodFFRZGo1OWd3aWpXbXpUN0NpNm9EZ0lsaHNEeUdqU0I0MVYzMklCM0Ywa1M0ZDgwVFVWWWFyVnFCaEtUd0NaSVNnWGtoT2dXcFhxRkR1RldReFp3NlY3RlZfMzJvYVhWX0lWNGF1OXZHWDM2eEZmRFl0c3lQUXFqWW5aNzhXM196ZWUtNkw0c01La2pydU1RYTdSNUhxNHFrOERXNENrRE1oVU9ablo3X21JUU1R?oc=5",
+   "published": "2026-12-17T03:36:41+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom"
+   ],
+   "id": "187f991ed5",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "314121b151": {
+   "source": "BASENOR",
+   "source_type": "rss",
+   "title": "Elon Musk Denies Reuters Report on SpaceX-Broadcom AI Chip Deal",
+   "summary": "Elon Musk Denies Reuters Report on SpaceX-Broadcom AI Chip Deal BASENOR",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMjAzcFZ2d1U5eDYtRTdZN0x1eENzQWY3OEZvemJ4VHl1cHlTVDBKbGdIUnItbVdzSkVZWlUwNHFaZlpLdm10T1pYTFJBLV9VWmwzYjJEVUlKZ3g5ZVlRczBLOUt2dEVIanRwRUp3WHlITVE1d01pX25lSHM5clZmbkVCSUl3RG9VMGdLMUxaUHl4cHp1ZV9Ra052X2xhRE0?oc=5",
+   "published": "2026-12-17T03:04:22+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "Broadcom"
+   ],
+   "id": "314121b151",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "12ebbf65b1": {
+   "source": "Cerebras",
+   "source_type": "rss",
+   "title": "What Is Chip Yield in Wafer-Scale Computing?",
+   "summary": "What Is Chip Yield in Wafer-Scale Computing? Cerebras",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMmVRdURKbGNyNGJKOUlKYmxfOTEyc2hZdDhweTc4eE96bzlYUWFqOHVxZXpPXy1JNkUyQlJPRTFxNnhOZTdBbVkyRXNSX0luV05hZk9rLWxSeUdzbkhGSEM3YUY2a1RVUTFoVUE2T3RaZGswQlJ1NFVIT01uNXFLQWp3?oc=5",
+   "published": "2026-12-17T02:47:56+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "12ebbf65b1",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "b84ec82a18": {
+   "source": "Yahoo Finance",
+   "source_type": "rss",
+   "title": "Cerebras (CBRS) Shares Take Off 17% as Analyst Goes Bullish",
+   "summary": "Cerebras (CBRS) Shares Take Off 17% as Analyst Goes Bullish Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUjl2VFJzTWFkRTVWd0pBeEVtRE5YZUhfUjRTc2VESFZXLU5yeUhRV1BnbFJONTNCcDdoUVdCdE1XTkR6TFRjd092Qk9LOUFLNV81WWJvV28zbk1QUTh5MHlUcmxTbTRzeTNVa0x4T0h2anl1dWhuQllKcFVwQXhhM2JOWVowWUxYVVRWdTRQcEhwek01U1dR?oc=5",
+   "published": "2026-12-17T04:25:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Cerebras"
+   ],
+   "id": "b84ec82a18",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "0fd9e4debb": {
+   "source": "The Business Journals",
+   "source_type": "rss",
+   "title": "Daily Digest: Cloudflare's record contract with AI lab spurs stock, biotech slashes jobs - San Francisco Business Times",
+   "summary": "Daily Digest: Cloudflare's record contract with AI lab spurs stock, biotech slashes jobs - San Francisco Business Times The Business Journals",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdTlWNnRqVGhUOENqQXNiMTMzVFBUc0M0NzJCblFBcWd3LU5zV1hsWEtjSmU2X2NXb3puNm40Z3g0b2JTcm1HR2xqMXk2WG43dFJPbmh6SVJSdzE2UGFBNVhvd0NOVDVNbGxua04tSjVCMlZ1V093ZzlkemdUcUpSSG9VOEk2YkJVODVYTExpVC14dS1WWmtKZ29WOTFjYkllRERPSFNqQzI?oc=5",
+   "published": "2026-12-15T22:31:00+00:00",
+   "author": "",
+   "engagement": 0,
+   "source_weight": 0.9,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "inference",
+   "entities": [
+    "Baseten"
+   ],
+   "id": "0fd9e4debb",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "c810d8e5c9": {
+   "source": "Asharq Al-Awsat",
+   "source_type": "rss",
+   "title": "شرطة كاليفورنيا تعثر على رقائق مسروقة من «إنفيديا» تفوق قيمتها 200 مليون دولار",
+   "summary": "أوقف رجلان في ولاية كاليفورنيا لتورطهما في سرقة شاحنتي نقل محمّلتين برقائق إلكترونية من إنتاج شركة «إنفيديا» الأميركية، بقيمة إجمالية تتجاوز 200 مليون دولار.",
+   "url": "https://aawsat.com/node/5353643",
+   "published": "2026-12-17T03:26:32+00:00",
+   "author": "كاتب",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "c810d8e5c9",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "8cff66d79c": {
+   "source": "Middle East AI News",
+   "source_type": "rss",
+   "title": "New $1.5B Salalah data centre project; 46% growth in UAE AI spend",
+   "summary": "Good morning! Welcome to this week’s Middle East AI News email digest! Short on space again this week, which looks like a permanent state of affairs now! Each week I have to omit some stories to ensure this newsletter works in your email client. So, scroll down for all the news. AI agents are moving from reporting results to delivering them. Discover how Oracle is driving this shift in our Middle East AI News Special Report ! And, I will be participating in the Decoding Data Science community’s AI Year-in-Review panel discussion on Friday at 1900 GST. Details here . Thanks for reading! /Carrington Data Centres Omantel leads $1.5B Salalah data centre project Dhofar mountains during the monsoon (Image credit: Anne Malin) #Oman #datacentres - Omantel is leading a consortium including Brookfield ’s Radiant and OQ Alternative Energy to invest more than $1.5 billion in a 150MW AI data centre in Salalah . Designed to use NVIDIA’s Vera Rubin chips, the facility’s first 50MW is due online in early 2028, subject to US export approval. ( Middle East AI News ) AI Spending UAE AI spending forecast to grow 41% in 2026 #UAE #AIadoption - Research firm IDC forecasts that UAE AI spending will increase by 41% in 2026, reaching nearly AED 7.8 billion ($2b). Generative AI spending is expected to double to $800 million, while banking sector AI expenditure is forecast to rise by nearly 35%. ( Gulf News ) Startups MENA’s top ten AI startups raise $2.4B #MENA #investment - The region’s ten most-funded AI-native and AI-enabled startups have raised $2.4 billion since 2022, according to venture capital intelligence platform MAGNiTT , including a record $867 million during the first nine months of 2026. Fintech accounted for 69% of funding, while Saudi Arabia and the UAE attracted 78%. ( Middle East AI News ) Dubai Future District Fund backs $150M physical AI fund #UAE #physicalAI - Dubai Future District Fund has announced its backing of Red Glass Ventures , a $150 million early-stage investment fund focused on physical AI. The fund will support companies developing technologies that combine artificial intelligence with hardware across industries including manufacturing, automotive and construction. ( Emirates News Agency ) Saudi deeptech Hazen.ai raises Series A funding #Saudi #investment - Saudi deeptech startup Hazen.ai has raised an undisclosed Series A investment led by IMPACT46 to accelerate international expansion and develop its edge AI-powered road safety and urban…",
+   "url": "https://www.middleeastainews.com/p/new-15b-salalah-data-centre-project",
+   "published": "2026-12-17T04:12:57+00:00",
+   "author": "Carrington Malin",
+   "engagement": 0,
+   "source_weight": 1.0,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "chips",
+   "region": "makers",
+   "entities": [
+    "NVIDIA"
+   ],
+   "id": "8cff66d79c",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
+  },
+  "dc4fc98bf0": {
+   "source": "Middle East AI News",
+   "source_type": "rss",
+   "title": "Presight and Liberty City Ventures sign MOU",
+   "summary": "(Image supplied) #UAE #startups - New York-based venture capital and growth investment firm Liberty City Ventures (LCV ), which manages over $3 billion, has announced a memorandum of understanding (MOU) with ADX-listed applied AI company Presight . The MOU was signed during Abu Dhabi Finance Week 2026 last week. The partnership aims to take LCV portfolio companies into the Middle East, Africa and Asia. Presight will also gain access to new technologies and potential commercial opportunities in the USA. Both will explore joint go-to-market work, technology integration and leveraging Abu Dhabi as a commercial base for US startups. SO WHAT? - Over the past two years Presight has built a startup programme that goes beyond funding and mentorship, creating commercial opportunities for local and global AI startups. Presight’s motivation is to be one of the first to identify interesting new AI technologies and applications. The deal with LCV extends Presight’s catchment area, increasing its chances of discovering new technologies to leverage for its customers and giving new AI startups access to Presight’s knoweldge, connections and commercial relationships. KEY POINTS: Liberty City Ventures (LCV ) and Presight have announced a memorandum of understanding signed during Abu Dhabi Finance Week 2026 . The partnership aims to speed up commercialisation of promising AI startups and international expansion of emerging technologies. LCV is a New York-based venture capital and growth fund focused on AI, data, financial technology and blockchain, with over $3 billion under management. Its network spans North America, the Middle East, Europe and Asia. The companies intend to support LCV portfolio companies seeking to enter and expand across new markets, particularly the Middle East, Africa and Asia. They will draw on Presight’s global footprint and customer relationships. Presight gains access to new technologies, specialist capabilities and potential commercial opportunities across additional industry verticals, including in the United States. It is majority-owned by Abu Dhabi-based AI group G42 . Areas of cooperation between the two companies may include market introductions, joint go-to-market activity, the pursuit of complementary government and enterprise opportunities, and joint development or integration of technologies where there is a clear commercial case. Presight builds and deploys AI-enabled platforms for complex environments at national and enterprise scale,…",
+   "url": "https://www.middleeastainews.com/p/presight-and-liberty-city-ventures",
+   "published": "2026-12-17T03:16:59+00:00",
+   "author": "Carrington Malin",
+   "engagement": 0,
+   "source_weight": 1.3,
+   "score": 0.0,
+   "score_breakdown": {},
+   "track": "models",
+   "region": "gulf",
+   "entities": [
+    "G42"
+   ],
+   "id": "dc4fc98bf0",
+   "first_seen": "2026-12-17T04:41+00:00",
+   "flagged": false
   }
  },
  "runs": [
-  {
-   "at": "2026-12-12T04:45+00:00",
-   "found": 589,
-   "new": 46,
-   "flagged": 2
-  },
   {
    "at": "2026-12-12T06:51+00:00",
    "found": 589,
@@ -164171,6 +165327,12 @@
    "found": 605,
    "new": 47,
    "flagged": 2
+  },
+  {
+   "at": "2026-12-17T04:41+00:00",
+   "found": 607,
+   "new": 57,
+   "flagged": 4
   }
  ]
 }
