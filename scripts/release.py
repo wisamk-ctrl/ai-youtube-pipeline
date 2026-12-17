@@ -91,6 +91,10 @@ def after_release(e: dict, q: list[dict], yt=None, cfg: dict | None = None) -> l
         snip = yt.videos().list(part="snippet", id=e["video_id"]).execute()["items"][0]["snippet"]
         lists = playlists.place(yt, e["video_id"], snip.get("title", ""), snip.get("description", ""), "episode", cfg)
         out.append(f"  playlists: {', '.join(lists) or 'none matched'}")
+        # An evergreen episode also goes into its series playlist, in episode order (founder 2026-12-17).
+        series = playlists.place_series(yt, e["video_id"], e.get("week", ""), cfg)
+        if series:
+            out.append(f"  series playlist: {series}")
         if not e.get("first_comment"):
             # The previous episode in this edition's language, never its own twin (W50 2026-12-13: the Arabic
             # comment linked the English W50, the English one the Arabic GITEX wrap)

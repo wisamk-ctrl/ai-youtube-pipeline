@@ -43,15 +43,13 @@ def episodes(releases: list[dict], metas: dict[str, dict]) -> list[dict]:
 
 
 def playlist_title(info: dict, lang: str) -> str:
-    return (f"{info['name_en']}: the full series" if lang == "en" else f"{info['name_ar']}: السلسلة كاملة")
+    from pipeline.publish.playlists import series_playlist_title
+    return series_playlist_title(info, lang)
 
 
 def playlist_about(info: dict, lang: str) -> str:
-    about = info.get("about_en" if lang == "en" else "about_ar", "")
-    n = info.get("episodes")
-    if lang == "en":
-        return f"The {n}-part series \"{info['name_en']}\": {about}. English edition, in episode order."
-    return f"سلسلة «{info['name_ar']}» في {n} حلقات: {about}. النسخة العربية، بترتيب الحلقات."
+    from pipeline.publish.playlists import series_playlist_about
+    return series_playlist_about(info, lang)
 
 
 def with_series(desc: str, lines: list[str], names: list[str]) -> str | None:
@@ -98,9 +96,7 @@ def main(apply: bool) -> int:
             continue
         title, link = playlist_title(info, e["lang"]), links.get(e["series"], {}).get(e["lang"], "")
         if apply and not pl.in_playlist(yt, have[title], e["video_id"]):
-            yt.playlistItems().insert(part="snippet", body={"snippet": {
-                "playlistId": have[title], "resourceId": {"kind": "youtube#video", "videoId": e["video_id"]}}}).execute()
-            print(f"{e['week']}: added to «{title}»")
+            print(f"{e['week']}: series playlist: {pl.place_series(yt, e['video_id'], e['week'], cfg, have)}")
         elif not apply:
             print(f"{e['week']} ({e['video_id']}): would go into «{title}»")
         v = yt.videos().list(part="snippet,localizations", id=e["video_id"]).execute().get("items") or []

@@ -84,7 +84,7 @@ and the Arabic Shorts mix come from it.
   attached to a release; logs open only once the job has finished.
 - **Series playlists (17 Dec).** Each evergreen series has a public playlist per edition (links in
   `publish.series` in the settings), and every evergreen description says which series the episode is part of and
-  links to it. After an evergreen episode is released, run the `series-playlists` workflow in `apply` mode: it adds
-  the new episode to its playlist and changes nothing else.
+  links to it. The release adds each new evergreen episode to its series playlist, in episode order
+  (`playlists.place_series`); the `series-playlists` workflow repairs or backfills, and is safe to run again.
 - **Shot lists before a render.** The `stock-diag` workflow with `weeks` scans a script for stock searches that
   find nothing. All Series 2 and 3 scripts were cleared on 17 Dec; Series 1 has no shot lists yet.

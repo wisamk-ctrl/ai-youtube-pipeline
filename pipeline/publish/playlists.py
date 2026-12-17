@@ -91,6 +91,77 @@ def place(yt, video_id: str, title: str, text: str, kind: str, cfg: dict[str, An
         return [f"error: {str(exc)[:200]}"]
 
 
+_SERIES_BADGE = re.compile(r"^(?P<series>.+?)\s*·\s*EP\s*(?P<ep>\d+)$", re.IGNORECASE)
+
+
+def series_of(week: str, root: Path = ROOT) -> tuple[str, int] | None:
+    """(series name, episode number) from reviewed/<week>/meta.yaml `series_badge`; None for a weekly episode."""
+    import yaml
+    f = root / "reviewed" / week / "meta.yaml"
+    if not f.exists():
+        return None
+    m = _SERIES_BADGE.match(str((yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("series_badge") or "").strip())
+    return (" ".join(m.group("series").upper().split()), int(m.group("ep"))) if m else None
+
+
+def series_playlist_title(info: dict[str, Any], lang: str) -> str:
+    return f"{info['name_en']}: the full series" if lang == "en" else f"{info['name_ar']}: السلسلة كاملة"
+
+
+def series_playlist_about(info: dict[str, Any], lang: str) -> str:
+    about, n = info.get("about_en" if lang == "en" else "about_ar", ""), info.get("episodes")
+    if lang == "en":
+        return f"The {n}-part series \"{info['name_en']}\": {about}. English edition, in episode order."
+    return f"سلسلة «{info['name_ar']}» في {n} حلقات: {about}. النسخة العربية، بترتيب الحلقات."
+
+
+def place_series(yt, video_id: str, week: str, cfg: dict[str, Any], have: dict[str, str] | None = None,
+                 root: Path = ROOT) -> str:
+    """An evergreen episode goes into its series playlist for its edition, at its place in episode order (founder
+    2026-12-17: "you'll find the whole series" on the channel; the release order is not the episode order). Returns
+    the playlist's title, "" for a weekly episode or an unknown series, or an error line. Never raises."""
+    got = series_of(week, root)
+    info = ((cfg.get("publish") or {}).get("series") or {}).get(got[0]) if got else None
+    if not info:
+        return ""
+    lang = "en" if week.endswith("-en") else "ar"
+    title = series_playlist_title(info, lang)
+    try:
+        have = existing(yt) if have is None else have
+        if title not in have:
+            res = yt.playlists().insert(part="snippet,status", body={
+                "snippet": {"title": title, "description": series_playlist_about(info, lang), "defaultLanguage": lang},
+                "status": {"privacyStatus": "public"}}).execute()
+            have[title] = res["id"]
+            log.info("Playlist created: %s", title)
+        pid = have[title]
+        if in_playlist(yt, pid, video_id):
+            return title
+        # Its place: after every episode with a lower number already in the playlist.
+        ids, token = [], None
+        try:
+            while True:
+                res = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50, pageToken=token).execute()
+                ids += [i["contentDetails"]["videoId"] for i in res.get("items", [])]
+                token = res.get("nextPageToken")
+                if not token:
+                    break
+        except Exception as exc:  # noqa: BLE001 — a playlist made seconds ago answers 404: it is empty
+            if "404" not in str(exc):
+                raise
+        f = root / "data" / "releases.json"
+        weeks = {r.get("video_id"): str(r.get("week", "")) for r in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else [])}
+        eps = [(series_of(weeks.get(i, ""), root) or ("", 10 ** 6))[1] for i in ids]
+        position = sum(1 for n in eps if n < got[1])
+        yt.playlistItems().insert(part="snippet", body={"snippet": {
+            "playlistId": pid, "position": position,
+            "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
+        return title
+    except Exception as exc:  # noqa: BLE001 — a playlist is a nicety; the video is already out
+        log.warning("Series playlist not updated for %s: %s", video_id, exc)
+        return f"error: {str(exc)[:200]}"
+
+
 def latest_episode_url(root: Path = ROOT, lang: str | None = None) -> str:
     """The newest public episode on YouTube (data/releases.json), or ''. With `lang`, the newest in that language
     (2026-12-12: the English GITEX Shorts would have linked to the Arabic edition, released an hour later)."""
