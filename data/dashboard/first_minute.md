@@ -4,13 +4,15 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 134 | 13:22 | 84% | 66% | 43% | 0:38 | 52% |
-| حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على | Arabic | 39 | 7:48 | 68% | 62% | 38% | 0:32 | 62% |
-| خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي | Arabic | 67 | 12:28 | 88% | 61% | 36% | 0:37 | 52% |
+| الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 135 | 13:22 | 80% | 64% | 44% | 0:38 | 51% |
+| UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed | English | 17 | 13:46 | 56% | 20% | 10% | 0:36 | 20% |
+| حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على | Arabic | 41 | 7:48 | 63% | 57% | 36% | 0:32 | 57% |
+| GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and | English | 18 | 8:37 | 61% | 44% | 44% | 0:35 | 48% |
+| خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي | Arabic | 69 | 12:28 | 86% | 59% | 36% | 0:37 | 50% |
 | The UAE's Plan to Train 80,000 People for AI Agents | English | 51 | 13:44 | 90% | 44% | 24% | 0:36 | 33% |
 
 Across the 4 episodes with 30 views or more (medians):
-- 86% still watching at 0:15
-- 61% still watching at 0:30
-- 38% still watching at 1:00
-- The first story starts at 0:36; 48% of viewers have left by then
+- 83% still watching at 0:15
+- 58% still watching at 0:30
+- 36% still watching at 1:00
+- The first story starts at 0:36; 49% of viewers have left by then
