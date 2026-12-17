@@ -38,11 +38,14 @@ Weekly Arabic AI-news YouTube show, «أسبوع الذكاء الاصطناعي
   only after the founder has heard it.
 - **Review every episode twice** (founder 2026-12-13). The script gets the review panel in the pipeline
   (`council.md`: five advisors, peer review, a chairman's verdict, plus GPT / Gemini / DeepSeek when their keys
-  are set; advisory, on the review issue). When a draft lands, run the x10 pass on the rendered video in a
-  session: `docs/X10_REVIEW.md`. `/ultrareview` is for pipeline code changes only.
+  are set; advisory, on the review issue). The x10 review runs by itself at every stage (founder 2026-12-16):
+  after the script, after every draft or preview render, and after the 4K final (`pipeline/review/x10.py`,
+  `docs/X10_REVIEW.md`). Read its `x10_<stage>.md` on the run and the review issue and act on the "fix now" items;
+  the final stage holds the publish for clear-cut faults. `/ultrareview` is for pipeline code changes only.
 
 ## Current state
-Read `docs/STATUS.md` first: what is done, this week's episode, and the founder's open items.
+Read `docs/STATUS.md` first: this week, what is scheduled, open tests and the founder's open items (one short page;
+the older record is `docs/STATUS_HISTORY.md`).
 Then `docs/LESSONS.md`: every past run's faults and where each fix is enforced — apply them, and add
 to it whenever a run teaches something (script lessons also go in `config/lessons_editorial.md`,
 which the writer, reviewer and critic read on every run).

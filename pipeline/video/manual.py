@@ -57,7 +57,7 @@ def paste_pack(script: str, cfg: dict[str, Any], week: str) -> str:
         "5. Copy the video's ID or share link and run weekly-roundup with phase `import`, this week,",
         "   and that link in `video_url`. Cue cards and subtitles are added automatically.",
         "",
-        "Cost rules and the credit audit: `docs/STATUS.md`, \"HeyGen cost rules\".",
+        "Cost rules and the credit audit: `docs/STATUS_HISTORY.md`, \"HeyGen cost rules\".",
         "",
     ]
     for n, s in enumerate(scenes, 1):

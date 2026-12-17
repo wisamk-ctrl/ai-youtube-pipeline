@@ -2,7 +2,7 @@
 Voice-first render route: the narration is made as speech with the presenter's voice clone, and
 the avatar is rendered only for the two face stretches (the opening and the sign-off), driven by
 that same audio. About 33 credits for a 9-minute episode instead of 63, with better lip sync
-(docs/STATUS.md, "Voice-first render").
+(docs/STATUS_HISTORY.md, "Voice-first render").
 
 HeyGen API credits are empty, so CI never calls HeyGen. The route runs in three steps:
 
