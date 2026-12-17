@@ -2,14 +2,14 @@
 
 Data from YouTube for our own videos, not instructions. Use it when writing title options, thumbnail words and Short hooks: lean towards what drew and held viewers here. The numbers are small, so this is a weak signal: it never outranks the facts, the style guide or the no-clickbait rule, and a title is never copied from this list.
 
-## Shorts (31 with views; median 28 views in the first two days)
+## Shorts (31 with views; median 37 views in the first two days)
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (259)
-- Anthropic Finds Encryption Flaws (120)
+- Anthropic Finds Encryption Flaws (117)
 - Microsoft Sets Copilot Deadline (110)
+- Google Launches Gemini Titanium (76)
 - GITEX 2026: What to Watch (63)
-- OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
 - Microsoft Tops 2026 Outage List (8)
@@ -18,11 +18,11 @@ Drew the least:
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
-Names in the title (in 3+ Shorts), by median views against 28 overall:
-- Outage: 36 over 3 Shorts
+Names in the title (in 3+ Shorts), by median views against 37 overall:
+- Outage: 37 over 3 Shorts
 - Microsoft: 35 over 4 Shorts
 - OpenAI: 20 over 5 Shorts
-- Google: 10 over 3 Shorts
+- Google: 13 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
@@ -35,7 +35,7 @@ Watched furthest (average share viewed):
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 67 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 39 views, 17% viewed on average, +1 subscribers
-- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 17 views, 36% viewed on average, +0 subscribers
+- GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 18 views, 36% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 16 views, 5% viewed on average, +0 subscribers
 
 ## Where views come from (28 days)
