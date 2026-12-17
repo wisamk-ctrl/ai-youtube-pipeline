@@ -13,3 +13,4 @@ Plain statements of the rules, no news claim: (27) Saudi Arabia's narrow legitim
 (230) DLA Piper: the Saudi PDPL's definition of sensitive data lists health data.
 (232) Stephenson Harwood: Saudi Arabia's legitimate-interests basis cannot be used for sensitive personal data.
 Renumbered 2026-12-16 after the opening was restructured (the welcome moved after the first fact; one hand-over line cut).
+(30) added 2026-12-17 (flagged by the rebuilt source map): a plain statement, no news claim. The data protection laws in the episode are statutes with regulators that enforce them (Stephenson Harwood: DIFC inspections, ADGM's direction and fine); the contrast is the UAE AI Office's guidelines, which say of themselves "The guidelines are non-binding".
