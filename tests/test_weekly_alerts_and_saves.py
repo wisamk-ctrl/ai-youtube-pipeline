@@ -65,6 +65,30 @@ def test_alert_title_carries_the_week_and_matches_exactly():
 
 
 @node
+def test_a_green_later_step_closes_the_weeks_earlier_alerts_and_nothing_else():
+    """2026-12-17: #373 (score, s2e06) stayed open after the week's voicelisten and assemble ran green."""
+    def alert(n, phase, week, which="render"):
+        return {"number": n, "title": f"Run failed: {which} job (workflow_dispatch, phase={phase}, {week})"}
+    issues = [alert(1, "score", "2026-s2e06-x"), alert(2, "voicelisten", "2026-s2e06-x"),
+              alert(3, "assemble", "2026-s2e06-x"), alert(4, "publish", "2026-s2e06-x"),
+              alert(5, "score", "2026-s2e06-x-en"),                      # the English twin is another week
+              alert(6, "score", "2026-s2e06-x", which="script"),         # another job's alert
+              {**alert(7, "score", "2026-s2e06-x"), "pull_request": {}},
+              {"number": 8, "title": "Review: episode (2026-s2e06-x)"}]
+    def closed(phase):
+        js = f"rf.settled({json.dumps(issues)}, {{event:'workflow_dispatch', phase:'{phase}', week:'2026-s2e06-x'}}).map(i => i.number)"
+        return _node(js)
+    assert closed("assemble") == [1, 2, 3]            # its own, and the steps before it; publish stays open
+    assert closed("voicelisten") == [1, 2]
+    assert closed("score") == [1]                     # a green score closes only its own alert
+    assert closed("publish") == [1, 2, 3, 4]
+    p = _node("rf.parse('Run failed: render job (workflow_dispatch, phase=score, 2026-s2e06-x)')")
+    assert p == {"which": "render", "event": "workflow_dispatch", "phase": "score", "week": "2026-s2e06-x"}
+    script = _step("render", "Close run-failed issues")["with"]["script"]
+    assert "rf.settled(open.data" in script
+
+
+@node
 def test_mac_relay_still_raises_the_new_titles():
     t = _node("rf.title({which:'render', event:'workflow_dispatch', phase:'publish', week:'2026-W50-en'})")
     level, text = relay.classify_issue({"title": t, "user": {"login": relay.BOT}, "html_url": "u"}, "owner")
@@ -85,11 +109,13 @@ def test_alert_finds_its_issue_by_exact_title_and_tells_the_breaking_thread():
     assert co["with"]["sparse-checkout"] == ".github/scripts"
 
 
-def test_a_green_render_closes_only_its_own_phase_and_week():
+def test_a_green_render_closes_only_its_own_week():
+    # 2026-12-17: its own phase's alert and the same week's earlier steps (rf.settled, tested above); the matching
+    # lives in run_failed.js, so the step itself still has no prefix match or filter of its own.
     close = _step("render", "Close run-failed issues (render")
     script = close["with"]["script"]
     assert "startsWith(" not in script and "filter(" not in script
-    assert "rf.find(open.data, title)" in script and "which: 'render'" in script
+    assert "rf.settled(open.data, { which: 'render', event: context.eventName, phase: process.env.PHASE, week: process.env.WEEK })" in script
     assert close["env"] == {"WEEK": "${{ inputs.week }}", "PHASE": "${{ inputs.phase }}"}
     assert close["if"] == "${{ !inputs.test_run }}"
 

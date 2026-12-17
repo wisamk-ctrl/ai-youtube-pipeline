@@ -961,10 +961,13 @@ jobs:
             // Only this phase and week's own alert (2026-12-09: the Arabic twin's green render closed the English
             // Short's #216, and #183-187 and #196 were closed by other weeks' renders).
             const rf = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/run_failed.js`);
-            const title = rf.title({ which: 'render', event: context.eventName, phase: process.env.PHASE, week: process.env.WEEK });
+            // 2026-12-17: a green later step also closes this week's alerts for the steps it depends on (rf.settled).
             const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, labels: 'run-failed', state: 'open', per_page: 100 });
-            const mine = rf.find(open.data, title);
-            if (mine) await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: mine.number, state: 'closed', state_reason: 'completed' });
+            const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            for (const i of rf.settled(open.data, { which: 'render', event: context.eventName, phase: process.env.PHASE, week: process.env.WEEK })) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, body: `Closed by a green \`${process.env.PHASE}\` run for this week: ${url}` });
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: i.number, state: 'closed', state_reason: 'completed' });
+            }
         env:
           WEEK: ${{ inputs.week }}
           PHASE: ${{ inputs.phase }}
