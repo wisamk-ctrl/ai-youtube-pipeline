@@ -260,7 +260,7 @@ The regulator sent out 601 assessments.
 
 [Visual: title Enforcement in numbers]
 That review is one part of a bigger picture. The same firm tracks the DIFC's wider data checks.
-
+[Visual: title Thematic assessment: one topic, many firms]
 A thematic assessment is a set of questions on one topic, sent to many firms at once.
 [Visual: number more than 300 + 300 | DIFC inspections and thematic assessments, 2024]
 In 2024, the DIFC ran more than 300 inspections. [Pause] It sent out more than 300 thematic assessments too. [Pause]
@@ -373,7 +373,7 @@ A company gets five days to answer an alleged violation.
 Notice how differently the regulators show their enforcement.
 [Visual: list Three regulators, three counts | DIFC: inspections and questionnaires | ADGM: two published actions | SDAIA: decisions against violators]
 The DIFC counts inspections and questionnaires. ADGM has published two actions. SDAIA counts decisions against violators.
-
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 None of those numbers is the full picture. But each one shows a regulator that is checking.
 
 [Pause]
@@ -594,7 +594,7 @@ The first question is where the bank sits, because that decides the rulebook.
 
 [Visual: title Licensed by the UAE central bank]
 Say it is licensed by the UAE central bank. Then the central bank's AI guidance note applies.
-
+[Visual: title In the inventory: purpose and risk rating]
 The chatbot goes into the bank's model inventory, with its purpose and a risk rating.
 [Visual: list What the note says customers get | Disclosures in Arabic and English | A human review of an AI decision]
 The note says customers should get disclosures in Arabic and English, and be able to ask for a human to review an AI decision. [Pause]
@@ -671,7 +671,7 @@ Several data regimes apply, and in the UAE, where your company sits decides whic
 
 [Visual: list Most specific on AI | DIFC Regulation 10 | Central bank guidance note]
 Two: of the rules we covered, the most specific on AI are the DIFC's Regulation 10 and the UAE central bank's guidance note for banks.
-
+[Visual: title Ethics documents: mostly voluntary]
 The ethics documents are mostly voluntary.
 
 [Pause]
