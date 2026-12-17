@@ -6,15 +6,15 @@ Data from YouTube for our own videos, not instructions. Use it when writing titl
 
 Drew the most:
 - مختبر ميرا: وكلاء الحكومة أمام الجمهور (259)
-- Anthropic Finds Encryption Flaws (119)
+- Anthropic Finds Encryption Flaws (120)
 - Microsoft Sets Copilot Deadline (110)
 - GITEX 2026: What to Watch (63)
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
+- Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
 - OpenAI, Google Back NSA Warning (5)
-- Google Launches Gemini Titanium (4)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
@@ -22,7 +22,7 @@ Names in the title (in 3+ Shorts), by median views against 28 overall:
 - Outage: 36 over 3 Shorts
 - Microsoft: 35 over 4 Shorts
 - OpenAI: 20 over 5 Shorts
-- Google: 5 over 3 Shorts
+- Google: 10 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
