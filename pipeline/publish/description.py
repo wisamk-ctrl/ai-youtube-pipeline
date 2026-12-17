@@ -224,6 +224,40 @@ def _fit(head: list[str], sources: list[str], tail: list[str], limit: int = DESC
         src.pop()
 
 
+_SERIES_BADGE = re.compile(r"^(?P<series>.+?)\s*·\s*EP\s*(?P<ep>\d+)$", re.IGNORECASE)
+
+
+def series_lines(plan: dict[str, Any], cfg: dict[str, Any], lang: str = "ar") -> list[str]:
+    """Which series an evergreen episode belongs to and where the rest is (founder 2026-12-17: "this is part of a
+    series discussing XYZ, and if you want to watch the rest, go to the channel"). From the episode's
+    `series_badge` (reviewed/<week>/meta.yaml, "AI IN THE GULF · EP 6") and `publish.series` in the settings: the
+    series' name and subject in the description's language, the episode's place in it, and its playlist, or the
+    channel's playlists page until the playlist has a link. [] for a weekly episode or an unknown series."""
+    m = _SERIES_BADGE.match(str(plan.get("series_badge") or "").strip())
+    p = cfg.get("publish", {})
+    info = (p.get("series") or {}).get(" ".join(m.group("series").upper().split())) if m else None
+    if not info:
+        return []
+    en = lang == "en"
+    name, about = info.get("name_en" if en else "name_ar", ""), info.get("about_en" if en else "about_ar", "")
+    if not name:
+        return []
+    ep, total = int(m.group("ep")), info.get("episodes")
+    channel = str(cfg.get("social", {}).get("channel_url") or p.get("channel_url") or "").rstrip("/")
+    link = info.get("playlist_en" if en else "playlist_ar") or (f"{channel}/playlists" if channel else "")
+    if en:
+        place = f"episode {ep} of {total}" if total else f"episode {ep}"
+        out = [f"This video is {place} in the series \"{name}\"" + (f": {about}." if about else ".")]
+        if link:
+            out.append(f"Watch the whole series, including the episodes already out: {link}")
+    else:
+        place = f"الحلقة {ep} من {total}" if total else f"الحلقة {ep}"
+        out = [f"هذا الفيديو هو {place} من سلسلة «{name}»" + (f": {about}." if about else ".")]
+        if link:
+            out.append(f"شاهدوا السلسلة كاملة، مع الحلقات التي صدرت: {link}")
+    return out
+
+
 def build_description(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: dict[str, Any],
                       sections: list[tuple[str, float]] | None = None, duration: float | None = None,
                       script: str | None = None, credits: list[dict[str, Any]] | None = None,
@@ -236,6 +270,9 @@ def build_description(plan: dict[str, Any], sources: list[dict[str, Any]], cfg: 
     hook = hook or hook_ar(plan, script)          # the cold open as approved, in the script's own language
     if hook:
         head += [hook, ""]
+    series = series_lines(plan, cfg, lang)     # after the hook: the first lines stay the episode's own
+    if series:
+        head += [*series, ""]
     ch = chapters(sections, duration)
     heads = [clean(x.get("headline_en", "")) for x in plan.get("segments", []) if x.get("headline_en")] if en else []
     heads = heads or headlines_ar({} if en else plan, sections)
