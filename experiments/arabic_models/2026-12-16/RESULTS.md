@@ -41,3 +41,23 @@ picks. `key.json` is the round-2 key.
 Jais Chat's own factual slips, before any judging: line 5 and 10 «المناي» for Al Mannai («المناعي»); line 12 drops
 "2.0" from Apache 2.0 («أباتشي آخر إصدار»); line 22 «كنانك» for Karnak; typos on line 25 («عالم سوق») and 28
 («بس تابعه»).
+
+## Round 2 (founder's picks, 2026-12-17): four writers on every line
+
+Jais Chat answered all 30 lines; the 20 lines it had not been on were reshuffled and judged again, with lines 4 and 6
+judged for the first time. Picks: `picks-round2.json`; key: `key.json`. Line 19 has no pick.
+
+| Writer | Lines won (of 29) | Of the 20 judged again or new |
+|---|---|---|
+| Claude | 14 | 9 |
+| Jais Chat | 10 | 6 |
+| Jais 3 7B | 5 | 5 |
+| Falcon | 0 | 0 |
+
+- Jais Chat took five lines from other writers once it was on them (8, 18 and 24 from Claude; 13 and 22 from Jais 3) and
+  won line 6. Claude took line 3 from Jais 3 with its repaired answer; Jais 3 took line 15 from Claude.
+- An Arabic-native model wrote the preferred line on 15 of 29, Claude on 14: wording is close to even.
+- Facts are not: Jais Chat's winning line 22 carries the «كنانك» slip for Karnak, and its slips on 5, 10, 12, 25 and
+  28 stand. Founder's note on line 26: "none is perfect!".
+- Reading: Jais Chat is worth a second pass on wording, line by line, never as the writer of record; every name and
+  figure in a line it rewrites is checked against the source.
