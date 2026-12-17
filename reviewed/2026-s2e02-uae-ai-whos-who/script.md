@@ -45,7 +45,7 @@
 [Visual: stock online payment on a smartphone in a shop]
 ومكتبه مسؤول عن أهداف الاستراتيجيتين: استراتيجية الذكاء الاصطناعي، واستراتيجية الإمارات للاقتصاد الرقمي.
 
-[Visual: stock Abu Dhabi skyline at night]
+[Visual: title الطبقة الثانية: إمارة أبوظبي]
 طيب، والطبقة التانية؟ إمارة أبوظبي.
 
 [Pause]
@@ -57,7 +57,7 @@
 [Visual: stock government officials entering a modern office building]
 المجلس بيحطّ السياسات والاستراتيجية لأبحاث الذكاء الاصطناعي وبنيته التحتية والاستثمار فيه، بأبوظبي. [Pause]
 
-[Visual: stock empty conference room with a city view]
+[Visual: stock empty boardroom table, dark blue light]
 ولما تأسّس، كان من أعضائه أصحاب المعالي خلدون المبارك، وجاسم الزعابي، وفيصل البناي. ومعهم بينغ شياو{Peng Xiao}، الرئيس التنفيذي لجي فورتي تو{G42}، شركة الذكاء الاصطناعي اللي رح نحكي عنها بعد شوي.
 
 [Visual: stock modern boardroom with a long meeting table and city view]
@@ -72,7 +72,7 @@
 والهدف هاد جاي من استراتيجية حكومة أبوظبي الرقمية، من 2025 [Pause] لـ 2027. [Pause]
 [Visual: stock government service counter with digital screens]
 طيب، شو شكل حكومة مبنية على الذكاء الاصطناعي؟ رح تشوفوا مثال شغّال قرب آخر الحلقة.
-[Visual: stock senior officials around a boardroom table with documents]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 والمكتب الإعلامي بيقول إنه اجتماع تشرين الأول 2026 راجع مجمّع الذكاء الاصطناعي الإماراتي الأمريكي، اللي رح نوصله بعدين. وراجع كمان أبحاث الذكاء الاصطناعي والموديلات المفتوحة، وتقدّم الشغل على هاد الهدف.
 
 [Pause]
@@ -90,7 +90,9 @@
 مجلة فورتشن{Fortune} بتقول إنه جي فورتي تو تأسّست سنة 2018، واسمها مأخوذ من رواية خيال علمي إنجليزية مشهورة، "دليل المسافر المتطفّل إلى المجرّة". [Pause]
 
 [Visual: map g42_family]
-جي فورتي تو بتعدّ أربع مستثمرين. واحد محلّي: مبادلة، من صناديق الاستثمار الحكومية بأبوظبي. [Pause] والتلاتة التانيين أمريكان: شركة الاستثمار التكنولوجي سيلفر ليك{Silver Lake}، ومايكروسوفت{Microsoft}، ومكتب عيلة المستثمر راي داليو{Ray Dalio}. [Pause]
+جي فورتي تو بتعدّ أربع مستثمرين. واحد محلّي: مبادلة، من صناديق الاستثمار الحكومية بأبوظبي. [Pause]
+[Visual: list المستثمرون الأمريكيون في G42 | سيلفر ليك | مايكروسوفت | المكتب العائلي لراي داليو]
+والتلاتة التانيين أمريكان: شركة الاستثمار التكنولوجي سيلفر ليك{Silver Lake}، ومايكروسوفت{Microsoft}، ومكتب عيلة المستثمر راي داليو{Ray Dalio}. [Pause]
 [Visual: stock data center corridor with servers]
 وبتشرين التاني 2025، المكتب الإعلامي لأبوظبي وصف مايكروسوفت إنها مساهم أقلية.
 [Visual: photo Brad Smith | براد سميث، نائب رئيس مجلس إدارة Microsoft ورئيسها]
@@ -141,7 +143,7 @@
 وضلّ معها حوالي تمانية وستين ونص بالمية. [Pause]
 [Visual: stock oil and gas facility with engineers in hard hats]
 طيب، شو بتعمل بريسايت فعلاً؟ اشترت واحد وخمسين بالمية من إيه آي كيو{AIQ}، مشروع الذكاء الاصطناعي الصناعي تبع أدنوك{ADNOC}. [Pause] والصفقة كانت قيمتها أربعة مليار وتسعمية مليون درهم.
-[Visual: stock contactless card payment at a shop counter]
+[Visual: stock glass payment cards linked by gold light]
 وذا ناشونال بتحكي كمان عن مشروع مشترك مع المصرف المركزي الإماراتي سنة 2025، لمنصّات دفع سيادية بالذكاء الاصطناعي. [Pause]
 [Visual: number 30 بالمئة | إيرادات Presight من الخارج، الربع الأول 2026]
 وبالربع الأول من 2026، [Pause] بريسايت بتقول إنه تلاتين بالمية من إيراداتها إجت من برّا. وعندها مشاريع بالأردن، وكازاخستان، وألبانيا.
@@ -163,7 +165,7 @@
 وبشباط 2026، جي فورتي تو وقّعت اتفاقية إطار بفيتنام. ووراها التزامات استهلاك لحدّ مليار دولار.
 [Visual: stock supercomputer cluster with glowing lights]
 وبنفس الشهر، أعلنت صفقة لسوبر كمبيوتر ذكاء اصطناعي بالهند. وبأيار اتّفقت مع الحكومة الهندية على شروطه. واسمه كوندور جالاكسي إنديا{Condor Galaxy India}. [Pause]
-[Visual: stock Athens city view from a hill]
+[Visual: title تشرين الأول 2026: مذكّرات تفاهم في اليونان]
 وبتشرين الأول 2026، وقّعت مذكّرات تفاهم باليونان، عشان تدرس اللي بتسمّيه مصنع ذكاء اصطناعي، يعني موقع حوسبة كبير للذكاء الاصطناعي.
 [Visual: title مذكّرة التفاهم: نيّة، وليست عقداً]
 ومذكّرة التفاهم هي إعلان نيّة. لسّا مش عقد ملزم. [Pause]
@@ -179,12 +181,12 @@
 
 [Section: المال والعقول]
 
-[Visual: stock financial district skyscrapers at sunset]
+[Visual: title المال، ثم الأبحاث]
 طيب، نروح عالمصاري، ومن ضمنها صفقة قيمتها حوالي أربعين مليار دولار. وبعدين الأبحاث. [Pause]
 
 [On-Screen Text: MGX | أُعلنت في 11 آذار 2024 | المؤسّسان: مبادلة + G42]
 
-[Visual: stock microchip close-up under light]
+[Visual: list إم جي إكس، أُعلنت في 11 آذار 2024 | شركة استثمار تكنولوجي | الشريكان المؤسسان: مبادلة وG42]
 بإحدعش آذار، [Pause] سنة 2024، [Pause] مجلس الذكاء الاصطناعي والتكنولوجيا المتقدمة أعلن عن إم جي إكس، شركة استثمار تكنولوجي. والشركاء المؤسسين مبادلة وجي فورتي تو.
 [Visual: stock semiconductor chips on a production line]
 وتركيزها على البنية التحتية للذكاء الاصطناعي، والشرايح، وتكنولوجيا الذكاء الاصطناعي الأساسية وتطبيقاتها.
@@ -197,7 +199,7 @@
 [Visual: number 1.2 تريليون درهم | أصول بإدارة مبادلة، 2024]
 لسنة 2024، [Pause] مبادلة بتعلن تريليون وميتين مليار درهم أصول تحت الإدارة. [Pause] يعني محفظة قيمتها تلتمية وتلاتين مليار دولار. [Pause]
 
-[Visual: stock software developers working in a modern office]
+[Visual: list استثمارات إم جي إكس، حسب مبادلة | OpenAI | Anthropic | Databricks]
 ومبادلة بتقول إنه إم جي إكس استثمرت بمختبرات الذكاء الاصطناعي أوبن إيه آي{OpenAI} وأنثروبيك{Anthropic}، وبشركة برمجيات البيانات داتابريكس{Databricks}. [Pause]
 [Visual: stock partners signing an agreement at a table]
 وإم جي إكس ساعدت كمان بتأسيس شراكة البنية التحتية للذكاء الاصطناعي، بأيلول 2024.
@@ -240,7 +242,7 @@
 بآذار 2025، إيه دي كيو اتّفقت على شراكة مناصفة مع إنرجي كابيتال بارتنرز{Energy Capital Partners}، مستثمر بالطاقة. ومع بعض رح يبنوا محطّات توليد للداتا سنترات، أغلبها بأمريكا.
 [Visual: number أكثر من 25 مليار دولار | خطة ADQ وECP، على 25 غيغاواط]
 وخطّتهم أكتر من خمسة وعشرين مليار دولار، [Pause] على مشاريع بخمسة وعشرين غيغاواط. [Pause]
-[Visual: stock electricity substation with transformers]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 ليش الكهربا؟ تذكّروا، الداتا سنترات بينقاس حجمها بالكهربا اللي بتصرفها. والشرايح الجديدة بدها كهربا جديدة عشان تشتغل.
 
 [Visual: stock researchers working at computers in a lab]
@@ -256,7 +258,7 @@
 وتي آي آي نزّل فالكون فورتي بي{Falcon 40B}، وفالكون ون إيتي بي{Falcon 180B}، مفتوحين المصدر. [Pause]
 [Visual: stock padlock over a digital circuit]
 وبتشرين التاني 2023، مجلس الأبحاث أطلق إيه آي سفنتي ون{AI71}، عشان يبيع فالكون للشركات. والزباين بيقدروا يشغّلوه عندهم، ويضلّوا ماسكين بياناتهم.
-[Visual: stock lecture hall with students using laptops]
+[Visual: list بدأ بقطاعات | الطب | التعليم | القانون]
 وبلّشت بقطاعات الطب، والتعليم، والقانون. [Pause]
 
 [On-Screen Text: MBZUAI | تأسّست 2019 | مدينة مصدر]
@@ -301,9 +303,9 @@
 
 [Visual: stock Dubai skyline at night]
 بحزيران 2023، دبي أطلقت مركز دبي للذكاء الاصطناعي، والمركز تحت مظلّة مؤسسة دبي للمستقبل.
-[Visual: stock government employees in a training workshop]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 وكان هدفه يدرّب ألف موظف حكومي بالذكاء الاصطناعي التوليدي، [Pause] من أكتر من تلاتين جهة. [Pause]
-[Visual: stock startup founders pitching to a panel]
+[Visual: number أكثر من 20 شركة ناشئة | هدف وضعه]
 وحطّ هدف كمان يدعم أكتر من عشرين شركة ناشئة.
 
 [On-Screen Text: مخطّط دبي الشامل للذكاء الاصطناعي | ربيع 2024]
@@ -315,11 +317,11 @@
 
 [Visual: stock administrative office employees at desks]
 والمرحلة الأولى فيها خطوات عملية. كل جهة حكومية بدبي بيصير عندها رئيس تنفيذي للذكاء الاصطناعي، ومركز دبي للذكاء الاصطناعي هو اللي بيقيّم المرشّحين.
-[Visual: stock city council meeting room with screens]
+[Visual: title مسؤول مسمّى عن الذكاء الاصطناعي في كل جهة]
 ولأي حدا بيشتغل مع حكومة دبي، هاد معناه إنه في شخص مسمّى مسؤول عن الذكاء الاصطناعي بكل جهة. [Pause]
 [Visual: title مثال للتوضيح: البيع لجهة في دبي]
 تخيّلوا شركة تكامل أنظمة، مثال مش حقيقي، بتبيع أداة بحث بالمستندات العربية لدائرة حكومية بدبي.
-[Visual: stock consultants presenting to clients in a meeting room]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 هلّأ صارت تعرف مين تقابل أول. والموظفين اللي رح يستعملوا الأداة، ممكن يكون مركز دبي للذكاء الاصطناعي درّبهم من قبل.
 [Visual: stock school children using tablets in a classroom]
 والمرحلة الأولى بتوصل حتى للمدارس، بأسبوع للذكاء الاصطناعي.
@@ -330,7 +332,7 @@
 
 [Visual: title إمارتان، ودوران]
 حطّوهم جنب بعض، وبتشوفوا تقسيم للشغل. دبي مركّزة على استعمال الذكاء الاصطناعي بالحكومة، وعلى جذب الشركات.
-[Visual: stock Abu Dhabi corniche buildings in daylight]
+[Visual: list مؤسسات أبوظبي تمسك | قوة الحوسبة | رأس المال | الأبحاث]
 ومؤسسات أبوظبي ماسكة قوة الحوسبة، ورأس المال، والأبحاث.
 [Visual: source 6404fbe5a9]
 طيب، لوين وصل الاستعمال؟ مايكروسوفت، بتشرين التاني 2025، استشهدت بتقرير انتشار الذكاء الاصطناعي تبعها، عن الدولة كلها.
@@ -341,7 +343,7 @@
 
 [Section: الشراكة مع أمريكا]
 
-[Visual: stock semiconductor wafer in a cleanroom]
+[Visual: stock silicon wafer under gold light, robotic arm]
 وبالآخر، الشرايح. جاية من أمريكا، وجاية معها شروط. [Pause]
 
 [Visual: stock cargo containers at a port]
@@ -354,7 +356,7 @@
 [Visual: source 57ef74e8ff]
 وجي فورتي تو وافقت تشغّل تطبيقات الذكاء الاصطناعي تبعتها على كلاود أزور{Azure} تبع مايكروسوفت.
 
-[Visual: stock cybersecurity shield animation]
+[Visual: title اتفاقية ضمانات بين الحكومتين: الأمريكية والإماراتية]
 والصفقة ماشية تحت اتفاقية ضمانات بين الحكومتين، الأمريكية والإماراتية.
 [Visual: stock data center server racks]
 ومايكروسوفت بتقول إنها بتغطّي الأمن السيبراني، وقيود التصدير، والذكاء الاصطناعي المسؤول، والتأكّد مين هم الزباين. [Pause]
@@ -404,7 +406,7 @@
 
 [Visual: timeline what_they_did_next]
 وشو صار بعدها؟ في خطوتين أجدد. [Pause] بتموز 2026، وزارة التجارة الأمريكية نقلت الإمارات لمجموعة دول أقرب لأمريكا، بقوانين تصدير الشرايح.
-[Visual: stock trays of processors in cleanroom packaging]
+[Visual: number 270 يوماً | موافقة أولية لاستلام شرائح متقدّمة (G42)]
 وجي فورتي تو بتقول إنها هي وكور فورتي تو انوافق إنهم يستلموا شرايح متقدّمة، لفترة أولى مدّتها ميتين وسبعين يوم. [Pause]
 [Visual: stock documents being signed at a desk]
 وباتنين تشرين التاني، [Pause] سنة 2026، [Pause] أبوظبي وقّعت أربع اتفاقيات مع أوبن إيه آي.
@@ -448,7 +450,9 @@
 [On-Screen Text: 2. أدوار واضحة]
 
 [Visual: title أدوار واضحة]
-تانياً: كل لاعب إله دور. جي فورتي تو بتبني وبتشغّل. مبادلة وإم جي إكس ماسكين المصاري. مجلس الأبحاث وتي آي آي وإم بي زد يو إيه آي بيعملوا الأبحاث. ودبي بتدفع باتجاه الاستعمال. [Pause]
+تانياً: كل لاعب إله دور. جي فورتي تو بتبني وبتشغّل. مبادلة وإم جي إكس ماسكين المصاري.
+[Visual: list الأبحاث والتطبيق | مجلس الأبحاث وTII وMBZUAI: الأبحاث | دبي: التطبيق]
+مجلس الأبحاث وتي آي آي وإم بي زد يو إيه آي بيعملوا الأبحاث. ودبي بتدفع باتجاه الاستعمال. [Pause]
 
 [On-Screen Text: 3. الشراكة مع أمريكا]
 

@@ -438,7 +438,7 @@ Then there's an idea that sounds like diplomacy. [Pause] Data embassies.
 In April 2025, Saudi Arabia's Communication, Space and Technology Commission released a draft Global AI Hub Law.
 [Visual: title Foreign data, foreign law, Saudi data centres]
 The draft proposes data centres in Saudi Arabia where foreign data is held under a foreign country's law. [Pause]
-[Visual: stock embassy building entrance with security gate]
+[Visual: title An embassy: in one country, under another's rules]
 Think of an embassy: a building in one country, run under another country's rules.
 [Visual: list Three hub types | Private | Extended | Virtual]
 The draft names three types of hub: private, extended and virtual. [Pause]
@@ -530,7 +530,7 @@ The note says disclosures should come in Arabic and English, and customers shoul
 
 [Pause]
 
-[Visual: stock IT engineer pressing a power switch on a server]
+[Visual: title Always able to switch a model off]
 The note says banks stay responsible for outsourced AI and should always be able to switch a model off.
 [Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
 Fully autonomous AI is for low-risk processes only. [Pause]

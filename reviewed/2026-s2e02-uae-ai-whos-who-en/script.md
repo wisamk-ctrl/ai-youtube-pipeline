@@ -45,7 +45,7 @@ In July 2020, his title widened to cover the digital economy and remote work app
 [Visual: stock online payment on a smartphone in a shop]
 His office answers for the goals of both the AI strategy and the UAE Digital Economy Strategy.
 
-[Visual: stock Abu Dhabi skyline at night]
+[Visual: title Layer two: the emirate of Abu Dhabi]
 Now the second layer: the emirate of Abu Dhabi.
 
 [Pause]
@@ -57,7 +57,7 @@ On 22 January 2024, an Abu Dhabi law created the Artificial Intelligence and Adv
 [Visual: stock government officials entering a modern office building]
 The council sets policy and strategy for AI research, infrastructure and investment in Abu Dhabi. [Pause]
 
-[Visual: stock empty conference room with a city view]
+[Visual: stock empty boardroom table, dark blue light]
 At its founding, the members included Their Excellencies Khaldoon Al Mubarak, Jassem Al Zaabi and Faisal Al Bannai, and Peng Xiao, chief executive of G42, the AI company we'll come to next.
 
 [Visual: stock modern boardroom with a long meeting table and city view]
@@ -72,7 +72,7 @@ Its stated goal is what it calls the world's first fully AI-native government, b
 That goal comes from the Abu Dhabi Government Digital Strategy for 2025 to 2027. [Pause]
 [Visual: stock government service counter with digital screens]
 What does an AI-native government look like? You'll see a working example near the end of this episode.
-[Visual: stock senior officials around a boardroom table with documents]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 The Media Office says its October 2026 meeting reviewed the UAE-US AI Campus, which comes up later, along with AI research and open AI models. It also checked progress on that goal.
 
 [Pause]
@@ -90,7 +90,9 @@ Next, the builder. Picture an airline group: a board, a treasury and an operatin
 Fortune reports that G42 was founded in 2018, and that it's named after The Hitchhiker's Guide to the Galaxy. [Pause]
 
 [Visual: map g42_family]
-G42 lists four investors. One is from home: Mubadala, one of Abu Dhabi's state investment funds. [Pause] The other three are American: the technology investor Silver Lake, Microsoft, and the family office of the investor Ray Dalio. [Pause]
+G42 lists four investors. One is from home: Mubadala, one of Abu Dhabi's state investment funds. [Pause]
+[Visual: list G42's American investors | Silver Lake | Microsoft | Ray Dalio's family office]
+The other three are American: the technology investor Silver Lake, Microsoft, and the family office of the investor Ray Dalio. [Pause]
 [Visual: stock data center corridor with servers]
 In November 2025, Abu Dhabi's Media Office described Microsoft as a minority shareholder.
 [Visual: photo Brad Smith | Brad Smith, Vice Chair and President of Microsoft]
@@ -141,7 +143,7 @@ In September 2025, The National reports, G42 sold a 2 per cent stake for 100 mil
 It kept about 68.5 per cent. [Pause]
 [Visual: stock oil and gas facility with engineers in hard hats]
 So what does Presight actually do? It bought 51 per cent of AIQ, ADNOC's industrial AI venture, in a deal worth 4.9 billion dirhams.
-[Visual: stock contactless card payment at a shop counter]
+[Visual: stock glass payment cards linked by gold light]
 The National also reports a joint venture with the UAE Central Bank in 2025, for sovereign AI payment platforms. [Pause]
 [Visual: number 30 per cent | Presight revenue from abroad, Q1 2026]
 In the first quarter of 2026, Presight says 30 per cent of its revenue came from abroad, with projects in Jordan, Kazakhstan and Albania.
@@ -163,7 +165,7 @@ Megawatts and gigawatts measure electrical power, and AI data centres are now si
 In February 2026, G42 signed a framework in Vietnam. It is backed by consumption commitments of up to one billion dollars.
 [Visual: stock supercomputer cluster with glowing lights]
 In February 2026, it announced a deal for an AI supercomputer in India. In May, it agreed terms with India's government for it: Condor Galaxy India. [Pause]
-[Visual: stock Athens city view from a hill]
+[Visual: title October 2026: memorandums of understanding in Greece]
 In October 2026, it signed memorandums of understanding in Greece, to explore what it calls an AI factory, a large computing site for AI.
 [Visual: title MoU: a statement of intent, not a contract]
 A memorandum of understanding, or MoU, is a statement of intent. It isn't yet a binding contract. [Pause]
@@ -179,12 +181,12 @@ So step back. One group has had a hand in cloud, data, health and space.
 
 [Section: The money and the brains]
 
-[Visual: stock financial district skyscrapers at sunset]
+[Visual: title The money, then the research]
 Now the money, including a deal worth about 40 billion dollars. Then the research. [Pause]
 
 [On-Screen Text: MGX | announced 11 March 2024 | founders: Mubadala + G42]
 
-[Visual: stock microchip close-up under light]
+[Visual: list MGX, announced 11 March 2024 | Technology investment company | Founding partners: Mubadala and G42]
 On 11 March 2024, the AIATC announced MGX, a technology investment company. Its founding partners are Mubadala and G42.
 [Visual: stock semiconductor chips on a production line]
 It focuses on AI infrastructure, semiconductors, and core AI technologies and applications.
@@ -197,7 +199,7 @@ And how big is Mubadala itself? [Pause]
 [Visual: number 1.2 trillion dirhams | Mubadala assets under management, 2024]
 It reports 1.2 trillion dirhams in assets under management for 2024. That's a portfolio of 330 billion dollars. [Pause]
 
-[Visual: stock software developers working in a modern office]
+[Visual: list MGX investments, per Mubadala | OpenAI | Anthropic | Databricks]
 Mubadala says MGX has invested in the AI labs OpenAI and Anthropic, and in the data software company Databricks. [Pause]
 [Visual: stock partners signing an agreement at a table]
 MGX also helped set up the AI Infrastructure Partnership, or AIP, in September 2024.
@@ -240,7 +242,7 @@ Mubadala isn't the only Abu Dhabi state investor in this story. ADQ, another one
 In March 2025, ADQ agreed a 50-50 partnership with Energy Capital Partners, a power investor. Together they will build generation for data centres, mainly in the US.
 [Visual: number more than 25 billion dollars | ADQ-ECP plan, across 25 gigawatts]
 They plan more than 25 billion dollars, across 25 gigawatts of projects. [Pause]
-[Visual: stock electricity substation with transformers]
+[Visual: stock switch room energy meters spinning, copper busbars, cyan server-hall door]
 Why power? Remember, data centres are sized by the electricity they use, and new chips need new power to run.
 
 [Visual: stock researchers working at computers in a lab]
@@ -256,7 +258,7 @@ Its applied research arm, the Technology Innovation Institute, built Falcon. Fal
 TII open-sourced Falcon 40B and 180B. [Pause]
 [Visual: stock padlock over a digital circuit]
 In November 2023, ATRC launched AI71 to sell Falcon to businesses, letting clients host it themselves and keep control of their data.
-[Visual: stock lecture hall with students using laptops]
+[Visual: list It started with | Medicine | Education | Law]
 It started with the medical, education and legal sectors. [Pause]
 
 [On-Screen Text: MBZUAI | est. 2019 | Masdar City]
@@ -301,9 +303,9 @@ So far, that's mostly Abu Dhabi. Dubai plays a different role. [Pause]
 
 [Visual: stock Dubai skyline at night]
 In June 2023, Dubai launched the Dubai Centre for Artificial Intelligence. It sits under the Dubai Future Foundation.
-[Visual: stock government employees in a training workshop]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 It aimed to train 1,000 government employees from more than 30 entities in generative AI. [Pause]
-[Visual: stock startup founders pitching to a panel]
+[Visual: number more than 20 startups | A target it set]
 It also set out to support more than 20 startups.
 
 [On-Screen Text: Dubai Universal Blueprint for AI | spring 2024]
@@ -315,11 +317,11 @@ The target is 100 billion dirhams a year from the digital economy. It also seeks
 
 [Visual: stock administrative office employees at desks]
 Phase one has practical steps. Every Dubai government entity gets a Chief AI Officer, with candidates assessed by the Dubai Centre for AI.
-[Visual: stock city council meeting room with screens]
+[Visual: title A named AI counterpart in every entity]
 For anyone working with Dubai government, that is a named counterpart for AI in every entity. [Pause]
 [Visual: title An illustration: selling to a Dubai entity]
 Picture a made-up system integrator selling an Arabic document-search tool to a Dubai government department.
-[Visual: stock consultants presenting to clients in a meeting room]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 It now knows whom to meet first. And the staff who'll use the tool may already have been trained by the Dubai Centre for AI.
 [Visual: stock school children using tablets in a classroom]
 Phase one even reaches schools, with an AI Week.
@@ -330,7 +332,7 @@ There are incubators for AI and Web3, meaning blockchain-based internet services
 
 [Visual: title Two emirates, two roles]
 Put those together and you can see a division of labour. Dubai concentrates on using AI in government and attracting companies.
-[Visual: stock Abu Dhabi corniche buildings in daylight]
+[Visual: list Abu Dhabi's institutions hold | Computing power | Capital | Research]
 Abu Dhabi's institutions hold the computing power, the capital and the research.
 [Visual: source 6404fbe5a9]
 How far has use spread? Microsoft, in November 2025, cited its own AI Diffusion Report for the whole country.
@@ -341,7 +343,7 @@ That's just ahead of Singapore, at 58.6 per cent, by Microsoft's measure.
 
 [Section: The US partnership]
 
-[Visual: stock semiconductor wafer in a cleanroom]
+[Visual: stock silicon wafer under gold light, robotic arm]
 Finally, the chips. They come from America, and they come with conditions. [Pause]
 
 [Visual: stock cargo containers at a port]
@@ -354,7 +356,7 @@ In April 2024, Microsoft announced [Pause] an investment of 1.5 billion dollars 
 [Visual: source 57ef74e8ff]
 G42 agreed to run its AI applications on Microsoft's Azure cloud.
 
-[Visual: stock cybersecurity shield animation]
+[Visual: title Intergovernmental Assurance Agreement: US and UAE]
 The deal sits under an Intergovernmental Assurance Agreement with the US and UAE governments.
 [Visual: stock data center server racks]
 Microsoft says it covers cybersecurity, export controls, responsible AI, and checks on who the customers are. [Pause]
@@ -404,7 +406,7 @@ As of late November 2026, we found no official announcement that Stargate's firs
 
 [Visual: timeline what_they_did_next]
 Two newer steps. [Pause] In July 2026, the US Commerce Department moved the UAE into a closer export-control group.
-[Visual: stock trays of processors in cleanroom packaging]
+[Visual: number 270 days | Initial approval to receive advanced chips (G42)]
 G42 says it and Core42 were approved to receive advanced chips, for an initial 270 days. [Pause]
 [Visual: stock documents being signed at a desk]
 On the second of November 2026, Abu Dhabi signed four agreements with OpenAI.
@@ -448,7 +450,9 @@ One: there are two layers. A federal minister and strategy since 2017, and Abu D
 [On-Screen Text: 2. Clear roles]
 
 [Visual: title Clear roles]
-Two: each player has a role. G42 builds and operates. Mubadala and MGX hold the money. ATRC, TII and MBZUAI do the research. Dubai drives adoption. [Pause]
+Two: each player has a role. G42 builds and operates. Mubadala and MGX hold the money.
+[Visual: list Research and adoption | ATRC, TII, MBZUAI: research | Dubai: adoption]
+ATRC, TII and MBZUAI do the research. Dubai drives adoption. [Pause]
 
 [On-Screen Text: 3. The US partnership]
 
