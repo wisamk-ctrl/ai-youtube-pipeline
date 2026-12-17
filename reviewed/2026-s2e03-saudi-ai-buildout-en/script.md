@@ -18,14 +18,14 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: From strategy to champion]
 
-[Visual: stock Riyadh skyline at dusk]
+[Visual: title Five years: from a strategy to a national company]
 Start with how the kingdom got here: five years from a strategy document to a national company.
 
 [On-Screen Text: SDAIA, Saudi Data & AI Authority]
 
 [Visual: source 44fb528b79]
 The first building block is SDAIA, the Saudi Data and AI Authority.
-[Visual: stock Riyadh government district buildings]
+[Visual: title By Royal Order, reporting to the Prime Minister]
 It was set up by Royal Order and reports directly to the Prime Minister.
 [Visual: title NCAI · National Data Management Office · National Information Center]
 It has three arms: the National Center for AI, the National Data Management Office, and the National Information Center.
@@ -92,7 +92,7 @@ It was later published at ICLR 2025, one of the main academic conferences in AI.
 
 [Visual: source 8cb834a0a4]
 Then, on 12 May 2025, Saudi Arabia announced HUMAIN. [Pause]
-[Visual: stock Riyadh business district towers at night]
+[Visual: title Under the Public Investment Fund (PIF)]
 It was launched under the Public Investment Fund, or PIF.
 [Visual: source aa9b6ea111]
 CNBC notes the launch came a day before the US President's visit to the kingdom. [Pause]
@@ -122,7 +122,7 @@ Next, the partners, and the gap between chips announced and chips approved.
 First, two terms.
 [Visual: stock graphics card GPU close-up]
 A GPU is a graphics chip.
-[Visual: stock GPU cluster with blinking lights]
+[Visual: stock GPU server racks close-up, violet and gold]
 It does the heavy maths that trains and runs AI.
 [Visual: stock electrical substation power lines]
 Data centre size is measured in power, in megawatts and gigawatts. In short, a gigawatt is a thousand megawatts.
@@ -156,7 +156,7 @@ The aim is 500 megawatts over five years, at sites from Saudi Arabia to the Unit
 AWS announced a planned investment of "$5 billion-plus" in an AI Zone in Saudi Arabia.
 [Visual: number $5.3 billion | Amazon's Saudi cloud region]
 That is separate from Amazon's own Saudi cloud region, which Amazon puts at 5.3 billion dollars.
-[Visual: stock students in a computer training class]
+[Visual: number 100,000 | Saudis to train in cloud and generative AI (AWS and PIF)]
 AWS also committed with PIF to train 100,000 Saudis in cloud and generative AI.
 
 [Pause]
@@ -193,11 +193,11 @@ HUMAIN also has a joint venture with Center3, the data centre arm of the Saudi t
 
 [Visual: title Announced versus approved]
 So how many of those chips can actually ship? [Pause]
-[Visual: stock Washington DC Capitol building]
+[Visual: stock cased gold chips at control gate, cyan lanes open, orange lane shuttered]
 That's Washington's call.
 [Visual: stock shipping containers at a port terminal]
 Advanced US chips need export approval.
-[Visual: stock customs officer inspecting cargo]
+[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 Export controls are government rules on who may receive sensitive technology. [Pause]
 [Visual: number up to 35,000 | GB300 chips authorised for HUMAIN, per Fortune]
 In November 2025, Fortune reports, the US authorised exports of up to 35,000 GB300 chips to HUMAIN. Announced plans are far larger than approved exports.
@@ -312,7 +312,7 @@ Aramco says it contributes about 9.9 billion riyals in cash in 2026, plus AI and
 
 [Pause]
 
-[Visual: stock business meeting in a Riyadh office tower]
+[Visual: title Debt is arriving too]
 Debt is arriving too.
 [Visual: number 2.5 billion riyals | financing from the National Infrastructure Fund]
 HUMAIN signed 2.5 billion riyals of financing with the National Infrastructure Fund, including a chip facility of about 25 megawatts. [Pause]
@@ -374,7 +374,7 @@ Here, the question is who builds and runs the models. [Pause]
 Take ALLaM 7B, the public version with seven billion parameters, a rough measure of a model's size.
 [Visual: source 0fbaf8ce67]
 Notice where it lives. It was built at SDAIA's research centre, yet its public model page sits under HUMAIN's name.
-[Visual: stock relay runners passing a baton]
+[Visual: title From a government lab to a national company]
 That's the handover in one detail: from a government authority's lab to a national company that sells the service.
 
 [Pause]
@@ -413,7 +413,7 @@ In February 2025, Groq announced a commitment of 1.5 billion dollars from Saudi 
 
 [On-Screen Text: SAMAI: 1 million+ trained | 50% AI hiring gap]
 
-[Visual: stock young professionals in an AI training workshop]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 Then people. [Pause]
 [Visual: source f3c99b6cc8]
 SDAIA's "One Million Saudis in AI" programme passed one million citizens trained, the Saudi Press Agency reported.
@@ -433,7 +433,7 @@ A hiring gap means open roles that employers can't fill with qualified people.
 Training at scale and hiring experts are not the same problem.
 [Visual: number more than 20,000 | data and AI specialists and experts, the 2030 strategy target]
 Compare that with the strategy's target from the start of this episode: more than 20,000 data and AI specialists and experts by 2030. [Pause]
-[Visual: stock engineer configuring a machine learning model on two monitors]
+[Visual: list The kingdom needs both | Specialists: build and run the systems | Trained users: work with them]
 A specialist builds and runs the systems. A trained user works with them. The kingdom needs both.
 [Visual: title Aramco: more than 6,000 AI developers trained]
 Big employers train their own too. Aramco said in 2025 that it had trained more than 6,000 AI developers.
@@ -442,10 +442,12 @@ Partners help fill the gap. Microsoft says it will pair HUMAIN's experts with it
 
 [Visual: title GAIA accelerator: 1 billion dollars (March 2024)]
 Money for new companies is part of the plan too. In March 2024, Middle East AI News reported a fund of one billion dollars for GAIA, a generative-AI start-up accelerator.
-[Visual: stock young founders working late in a start-up office]
+[Visual: title Accelerator: funds and mentors young companies]
 An accelerator is a programme that funds and mentors young companies through their first months. [Pause]
+[Visual: number 266 million dollars | The NTDP programme]
+The same report described a programme called NTDP, worth 266 million dollars.
 [Visual: title NTDP: 20 to 25 AI foundation models in five years]
-The same report described a programme called NTDP, worth 266 million dollars. It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
+It aims for 20 to 25 AI foundation models in five years, meaning large base models others can build on.
 
 [Visual: title An illustration: a start-up in Riyadh]
 Put it together from a founder's side. Picture a made-up start-up in Riyadh building an Arabic customer-service tool.
@@ -475,7 +477,7 @@ So Saudi capacity is growing from an earlier stage.
 
 [Visual: source dcd76ba6a4]
 By 2030, S&P expects the two countries together to add about two to three gigawatts.
-[Visual: stock Abu Dhabi skyline aerial]
+[Visual: gulfmap Two timelines | Saudi Arabia | UAE]
 It says Saudi capacity will mostly arrive later in the decade, while the UAE is accelerating. [Pause]
 [Visual: number about $11 million | per megawatt, UAE build cost]
 The research firm 451 Research puts average build costs at about 11 million dollars per megawatt in the UAE.
@@ -509,7 +511,7 @@ Three things to remember.
 
 [Visual: title 1. From strategy to company]
 One: in five years, Saudi Arabia went from a national AI strategy to HUMAIN, a full-stack company.
-[Visual: stock Riyadh skyline at night]
+[Visual: number 49% | Aramco's stake; PIF holds the majority]
 Since November 2026, it's majority PIF-owned, with Aramco holding 49 per cent.
 
 [Pause]
@@ -523,7 +525,7 @@ But announced chips run far ahead of approved ones.
 
 [Visual: title 3. Models and people]
 Three: models like ALLaM and a million trained citizens matter.
-[Visual: stock young engineers in a training lab]
+[Visual: list What to watch | The hiring gap | US export approvals]
 The hiring gap and US export approvals are the things to watch.
 
 [Pause 2s]
