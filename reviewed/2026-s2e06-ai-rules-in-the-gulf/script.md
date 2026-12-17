@@ -22,11 +22,11 @@
 [On-Screen Text: تاريخ التسجيل: 29 كانون الأول 2026]
 أهلاً فيكم بـ«أسبوع الذكاء الاصطناعي». معكم وسام كيشك. صرلي خمسة وعشرين سنة بالبرمجيات المؤسسية، بالشرق الأوسط وتركيا وأفريقيا.
 
-[Visual: stock hands spreading a large map of the Gulf countries across a table]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 بآخر الحلقة، رح يكون عندكم خريطة واضحة لقوانين الذكاء الاصطناعي والبيانات بالخليج.
 [Visual: title للمعلومات فقط، وليست نصيحة قانونية]
 ملاحظة سريعة: هاد الحكي معلومات، مش نصيحة قانونية.
-[Visual: stock lawyer reading a contract at a desk]
+[Visual: stock thick open law book on a walnut lectern, lattice sunlight across pages]
 والقوانين بتتغيّر، والمهم دايماً آخر نسخة منها.
 
 [Pause]
@@ -38,9 +38,9 @@
 
 [Visual: stock Dubai Sheikh Zayed Road skyline]
 واحد للبر الرئيسي، يعني الدولة برّا المناطق الحرة.
-[Visual: stock DIFC Gate building in Dubai]
+[Visual: title مركز دبي المالي العالمي (DIFC)]
 وواحد لمركز دبي المالي العالمي، أو دي آي إف سي{DIFC}.
-[Visual: stock Al Maryah Island towers in Abu Dhabi]
+[Visual: title سوق أبوظبي العالمي (ADGM)]
 وواحد لسوق أبوظبي العالمي، أو إيه دي جي إم{ADGM}.
 
 [Pause]
@@ -69,7 +69,7 @@
 
 [Visual: list المصلحة المشروعة مسموحة | DIFC | ADGM]
 دي آي إف سي وإيه دي جي إم بيسمحوا بإشي اسمه "المصلحة المشروعة".
-[Visual: stock business manager weighing papers at a desk]
+
 يعني سبب حقيقي للشغل، بتوازنه مع حقوق الشخص نفسه.
 [Visual: number 10 استثناءات | البر الرئيسي في الإمارات، دون مصلحة مشروعة]
 وحسب ستيفنسون هاروود، البر الرئيسي بالإمارات ما فيه هالأساس، فيه بس قائمة من عشر استثناءات.
@@ -85,7 +85,7 @@
 
 [Visual: title قانون ملزم، وقانون ناعم]
 وخلّينا نروح لأهم تقسيمة بموضوع الذكاء الاصطناعي. [Pause] قوانين حماية البيانات ملزمة.
-[Visual: stock printed ethics guidelines pamphlet held in one hand]
+
 بس وثائق أخلاقيات الذكاء الاصطناعي اللي رح نشوفها هون أغلبها اختيارية، وكتير بيسمّوها "القانون الناعم".
 
 [On-Screen Text: قوانين ملزمة، وإرشادات اختيارية]
@@ -99,14 +99,14 @@
 
 [Pause]
 
-[Visual: stock Kuwait City towers at sunset]
+[Visual: title الكويت: لا قانون واحد لحماية البيانات]
 ومش كل دولة عندها قانون عام. [Pause] حسب دليل تشامبرز{Chambers} القانوني لسنة 2026، الكويت ما عندها قانون واحد لحماية البيانات، ولا قانون خاص بالذكاء الاصطناعي. [Pause]
 [Visual: stock internet service provider network cabinet with fibre cables]
 والتنظيم اللي عندها لخصوصية البيانات بيغطّي شركات الاتصالات ومزوّدين الإنترنت.
 
 [Section: الإمارات: ثلاثة أنظمة في دولة واحدة]
 
-[Visual: stock Abu Dhabi skyline from the water]
+[Visual: stock Drone over a Gulf corniche at blue hour]
 خلّينا نروح لأنظمة الإمارات التلاتة، ونبلّش بالبر الرئيسي، وبقانون لسّا تفاصيله ما طلعت.
 
 [Visual: title قانون حماية البيانات الشخصية]
@@ -114,12 +114,12 @@
 
 [On-Screen Text: PDPL الإماراتي: صدر في 20 أيلول 2021 · نافذ منذ 2 كانون الثاني 2022]
 
-[Visual: stock official documents with a stamp, close-up]
+[Visual: list قانون حماية البيانات الإماراتي | صدر: أيلول 2021 | نافذ: كانون الثاني 2022]
 البوابة الرسمية بتقول إنه صدر بأيلول 2021، [Pause] وصار نافذ بكانون التاني 2022.
 
 [Pause]
 
-[Visual: stock thick binder of regulations on a desk]
+[Visual: title اللائحة التنفيذية]
 بس قانون زي هاد بدّه لائحة تنفيذية.
 [Visual: stock hand tracing lines of text in a thick printed manual]
 واللائحة هي القواعد المفصّلة عن كيف القانون بيشتغل عالأرض.
@@ -131,23 +131,23 @@
 [Visual: stock law firm partner reading a legal alert on a tablet]
 ومكتب المحاماة إيه بي إس بارتنرز{ABS Partners} كمان بيقول إنها "لسّا ما صدرت".
 
-[Visual: stock government cabinet meeting room with empty chairs]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 وقيمة الغرامات إلها قصة لحالها. القانون تاركها لقرار من مجلس الوزراء، ولحد نفس التاريخ، مصادرنا ما بتبيّن إنه في إشي منشور.
 
 [Pause]
 
-[Visual: stock signing a consent form with a pen]
+[Visual: title الموافقة، إلا إذا وُجد استثناء]
 بس القانون نفسه، زي ما هو مكتوب، فيه واجبات من هلّأ. أولها موافقة الشخص، إلا إذا في استثناء.
-[Visual: stock filing cabinet drawers with records]
+[Visual: stock curved archive, gold-edged pages fan beside faceted core]
 وبعدها سجلّ للبيانات اللي بتنعالج.
-[Visual: stock encryption code animation on a screen]
+[Visual: stock concrete vault blast door opens onto caged server racks]
 وحماية البيانات، بإجراءات زي التشفير. [Pause]
 [Visual: stock IT security team responding at computers]
 وإذا صار اختراق، الشركة بتبلّغ الجهة الرقابية.
 
 [Pause]
 
-[Visual: stock compliance officer working at a desk with files]
+[Visual: title مسؤول حماية البيانات (DPO)]
 وبيطلب كمان مسؤول حماية بيانات، يعني الشخص المسؤول عن الالتزام، للمعالجة عالية الخطورة.
 [Visual: stock person writing a risk assessment on paper]
 وتقييم أثر، يعني فحص مكتوب للمخاطر، قبل أنواع معيّنة من المعالجة عالية الخطورة.
@@ -156,7 +156,7 @@
 
 [Pause]
 
-[Visual: stock government office building exterior]
+[Visual: title خارج القانون: بيانات الحكومة]
 بس ما بيغطّي كل إشي. بيانات الحكومة برّا.
 [Visual: stock hospital corridor with medical staff]
 وكمان برّا بيانات الصحة والبنوك اللي إلها قوانينها، وشركات المناطق الحرة زي اللي بدي آي إف سي وإيه دي جي إم.
@@ -170,7 +170,7 @@
 
 [Visual: title هيئة الذكاء الاصطناعي والبيانات]
 بحزيران 2026، الإمارات اعتمدت هيئة جديدة اسمها هيئة الذكاء الاصطناعي والبيانات. [Pause]
-[Visual: stock officials meeting in a government conference room]
+[Visual: title «الجهة الوطنية الوحيدة»]
 والإعلان سمّاها "الجهة الوطنية الوحيدة" للبيانات والذكاء الاصطناعي والحكومة الرقمية، وبتتبع مجلس الوزراء مباشرة.
 
 [Visual: title تتولّى مهام ثلاث جهات]
@@ -180,7 +180,7 @@
 
 [Pause]
 
-[Visual: stock government staff drafting a policy paper on a laptop]
+[Visual: list من مهامها | اقتراح السياسات والقوانين | وضع معايير للبيانات والذكاء الاصطناعي]
 ومن مهامها إنها تقترح سياسات وقوانين، وتحط معايير للبيانات والذكاء الاصطناعي.
 
 [Pause]
@@ -194,14 +194,14 @@
 
 [Visual: number 8 مبادئ | إرشادات أخلاقيات مكتب الذكاء الاصطناعي، 2022]
 وإرشادات الأخلاقيات تبعت مكتب الذكاء الاصطناعي الإماراتي، من 2022، [Pause] فيها تمن مبادئ.
-[Visual: stock open guidelines folder on a conference table]
+
 وبتقولها بصراحة: "الإرشادات غير ملزمة".
 
 [Pause]
 
 [Section: مركز دبي المالي وسوق أبوظبي: حيث تسمّي القوانين الذكاء الاصطناعي]
 
-[Visual: stock Dubai International Financial Centre at night]
+[Visual: gulfmap المناطق الحرة المالية | دبي | أبوظبي]
 طيب، وين القوانين بتسمّي الذكاء الاصطناعي باسمه فعلاً؟ [Pause] بالمناطق الحرة المالية.
 
 [On-Screen Text: اللائحة 10 في DIFC — الذكاء الاصطناعي والبيانات الشخصية]
@@ -215,41 +215,41 @@
 
 [Pause]
 
-[Visual: stock financial district office towers in Dubai]
+[Visual: title اللائحة رقم 10: تطبيق كامل من كانون الثاني 2026]
 وحسب ستيفنسون هاروود، صار تطبيقها كامل من كانون التاني 2026.
 
 [Pause]
 
 [Visual: list ثلاثة أدوار | المزوّد | المشغّل | الجهة المستخدِمة]
 واللائحة بتحدّد تلات أدوار.
-[Visual: stock software developers building an application in an office]
+
 المزوّد هو اللي بيبني النظام أو بيبيعه.
 [Visual: stock IT operator running systems in a server room]
 والمشغّل هو اللي بيشغّله.
-[Visual: stock business manager using an AI tool on a laptop]
+[Visual: title الجهة المستخدِمة: توجّهه أو تستفيد منه]
 والجهة المستخدِمة هي اللي بتوجّهه، أو بتستفيد منه.
 
 [On-Screen Text: المزوّد يبني · المشغّل يشغّل · الجهة المستخدِمة تستفيد]
 
-[Visual: stock user reading a notice on a smartphone screen]
+[Visual: title إشعار واضح عند أول استخدام]
 واللائحة بتطلب من الجهة المستخدِمة أو المشغّل إشعار واضح للمستخدم، أول مرة بيستخدم فيها النظام.
 [Visual: list حقوق يشرحها الإشعار | التصحيح | المسح | الاعتراض]
 والإشعار بيشرح كيف نظام الذكاء الاصطناعي بيأثّر على حقوقه: إنه يصحّح، أو يمسح، أو يعترض.
 
 [Pause]
 
-[Visual: stock office worker updating a register in a binder]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 وبتطلب كمان من الشركات سجلّ لعمليات المعالجة بالذكاء الاصطناعي.
 
-[Visual: stock auditor inspecting computer equipment with a checklist]
+[Visual: stock AI model capsules at sealed amber release gate, one held]
 والأنظمة عالية الخطورة ما بتنباع تجارياً، إلا إذا حقّقت متطلبات التدقيق والاعتماد عند الجهة الرقابية.
 
 [Pause]
 
-[Visual: stock security officer monitoring computer systems in an office]
+[Visual: title مسؤول الأنظمة الذاتية]
 والمعالجة عالية الخطورة بدها كمان "مسؤول أنظمة ذاتية"، ودوره قريب من دور مسؤول حماية البيانات.
 
-[Visual: stock inspector reviewing files at a desk]
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
 والجهة الرقابية عم بتفحص فعلاً. ستيفنسون هاروود بيوصف مراجعة صارت تحت اللائحة رقم عشرة، [Pause] سنة 2025.
 [Visual: number 601 تقييماً | مراجعة اللائحة 10، 2025]
 وبهالمراجعة، بعتت ستمية وواحد تقييم.
@@ -260,7 +260,7 @@
 
 [Visual: title التطبيق بالأرقام]
 وهالمراجعة جزء من صورة أكبر. نفس المكتب بيتابع فحوصات البيانات الأوسع بدي آي إف سي.
-[Visual: stock compliance team answering a regulator's questionnaire at a desk]
+
 وفي كمان "تقييم حسب الموضوع": يعني مجموعة أسئلة عن موضوع واحد، بتنبعت لشركات كتير مرة وحدة.
 [Visual: number أكثر من 300 + 300 | تفتيشات وتقييمات موضوعية في DIFC، 2024]
 سنة 2024، [Pause] دي آي إف سي عمل أكتر من تلتمية تفتيش. [Pause] ومعهم أكتر من تلتمية تقييم موضوعي. [Pause]
@@ -301,7 +301,7 @@
 تخيّلوا البيانات الشخصية مسافر معه جواز سفر.
 [Visual: title قائمة الحماية الكافية]
 في أماكن بتدخلها بدون فيزا. وهاي "قائمة الحماية الكافية"، يعني أماكن الجهة الرقابية واثقة فيها.
-[Visual: stock contract with safeguards being signed at a desk]
+[Visual: stock miniature border gates, cyan crates cross, gold crates turned back]
 وأي مكان تاني بدّه فيزا، يعني عقد أو ضمانة.
 
 [Pause]
@@ -316,7 +316,7 @@
 وحسب مركز قطر للمال نفسه، كل مركز ضاف التانيين بعد عملية تقييم.
 [Visual: photo Daniel Patterson | دانيال باترسون، مفوّض حماية البيانات في مركز قطر للمال]
 ومفوّض حماية البيانات بالمركز، دانيال باترسون{Daniel Patterson}، قال إنها "بتخفّف عبء الالتزام وكلفته، وبتحافظ على حقوق قوية، ومساءلة، وتطبيق". [Pause]
-[Visual: stock legal team drafting a data transfer agreement]
+[Visual: stock three data centers linked by bridges of light]
 بالعملي، شركة بمركز منهم بتقدر تبعت بيانات شخصية لشركة بمركز تاني، بدون ضمانات زيادة، زي عقد نقل.
 
 [Visual: list خارج قائمتي DIFC وADGM | البر الرئيسي في الإمارات | السعودية]
@@ -325,7 +325,7 @@
 فتخيّلوا شركة بدي آي إف سي بتبعت ملف زبون لشركة من نفس المجموعة، بالبر الرئيسي بدبي.
 [Visual: stock Dubai downtown towers in daylight]
 نفس الشركة، ونفس المدينة، والملف لسّا بدّه فيزا. غريبة، صح؟
-[Visual: stock Riyadh office towers in the business district]
+[Visual: gulfmap شركة شقيقة في الرياض | دبي → الرياض]
 ونفس الإشي لو الشركة التانية من المجموعة بالرياض.
 [Visual: title ممرّ، لا الخريطة كلها]
 يعني هالقوايم بتعمل ممرّ بين تلات مراكز مالية. بس ما بيوصل للبر الرئيسي، والاقتصادات اللي حواليهم.
@@ -339,7 +339,7 @@
 
 [Section: السعودية وباقي الخليج]
 
-[Visual: stock Riyadh skyline at dusk]
+[Visual: title السعودية: التطبيق جارٍ]
 طيب، والسعودية؟ هناك تطبيق القانون أصلاً ماشي.
 
 [Pause]
@@ -350,7 +350,7 @@
 والشركات، بالعموم، كان قدّامها لأيلول 2024 عشان تلتزم.
 [Visual: title الجهة الرقابية: سدايا]
 والجهة الرقابية هي سدايا{SDAIA}، الهيئة السعودية للبيانات والذكاء الاصطناعي. [Pause]
-[Visual: stock international business offices with computers]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 والنظام بيوصل كمان لشركات برّا المملكة، إذا بتعالج بيانات ناس عايشين بالمملكة العربية السعودية.
 
 [Pause]
@@ -371,9 +371,9 @@
 
 [Visual: list ثلاث طرق للعدّ | DIFC: تفتيشات واستبيانات | ADGM: إجراءات منشورة | سدايا: قرارات]
 وانتبهوا قديش الجهات الرقابية مختلفة بالطريقة اللي بتعرض فيها كيف بتطبّق القانون.
-[Visual: stock inspector reviewing files at a desk with a checklist]
+[Visual: list ثلاث جهات رقابية | DIFC: تفتيشات واستبيانات | ADGM: إجراءان منشوران | سدايا: قرارات ضد المخالفين]
 دي آي إف سي بيعدّ التفتيشات والاستبيانات. وإيه دي جي إم نشر إجراءين. وسدايا بتعدّ القرارات ضد المخالفين.
-[Visual: stock regulator's office with staff reviewing case files]
+
 ولا واحد من هالأرقام بيعطي الصورة كاملة. بس كل واحد فيهم بيبيّن جهة رقابية عم بتفحص.
 
 [Pause]
@@ -396,16 +396,16 @@
 
 [Visual: list خطورة غير مقبولة: ممنوع | التصنيف الاجتماعي | استغلال الأطفال]
 أعلى مستوى، الخطورة غير المقبولة، فيه التصنيف الاجتماعي للناس، واستغلال الأطفال. وهدول "غير مسموح فيهم".
-[Visual: stock engineers testing an AI system in a lab]
+[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
 وحسب المبادئ، الأنظمة عالية الخطورة المفروض تمرق بتقييمات مطابقة، يعني فحوصات رسمية، قبل التشغيل وبعده.
 
 [Pause]
 
-[Visual: stock officials reviewing draft amendments at a table]
+[Visual: title تشرين الأول 2026: سدايا تستشير حول تعديلات]
 والقوانين ما بتوقف. بتشرين الأول 2026، سدايا أخدت آراء الناس على تعديلات، ممكن تعني إنه اختراقات أكتر يصير مطلوب التبليغ عنها.
 [Visual: title مسودة التعديلات: النص النهائي لم يصدر بعد]
 والاستشارة سكّرت بخمسة تشرين التاني، [Pause] سنة 2026. [Pause] ولحد آخر تشرين التاني، ستيفنسون هاروود بيقول إنه الصيغة النهائية لسّا ما طلعت.
-[Visual: stock IT security analyst reviewing an incident report on a monitor]
+
 واقتراح منهم بيشيل إشي المحامين بيسمّوه شرط الضرر.
 [Visual: title شرط الضرر: التبليغ فقط عن الاختراق المؤذي]
 وشرط الضرر يعني إنه الاختراق بيتبلّغ عنه بس إذا ممكن يسبّب ضرر. وإذا انشال، بتوصل حوادث أكتر لسدايا.
@@ -423,9 +423,9 @@
 
 [Visual: source 2f50d77aa2]
 وبأيار 2026، الهيئة نفسها طلّعت إرشادات للتزييف العميق.
-[Visual: stock face swap video editing on a computer screen]
+[Visual: stock concentric voice waveform rings flowing into a glass AI core]
 والتزييف العميق هو محتوى متلاعب فيه بالتعلّم العميق، وهو نوع من الذكاء الاصطناعي. يعني وجه مزيّف، أو صوت منسوخ.
-[Visual: stock bank call centre agent verifying a caller's identity]
+[Visual: title تحذير: أصوات ووجوه مزيّفة]
 والإرشادات بتحذّر من الاحتيال المالي، ومن أصوات ووجوه مزيّفة بتنستخدم عشان تعدّي فحوصات الأمان.
 [Visual: list ما تطلبه الإرشادات | موافقة صريحة | حماية البيانات الشخصية | علامات مائية رقمية | التحقّق من المصدر]
 وبتطلب من المطوّرين وصنّاع المحتوى ياخدوا موافقة صريحة، ويحموا البيانات الشخصية، ويستخدموا علامات مائية رقمية، ويتأكّدوا من المصدر.
@@ -442,7 +442,7 @@
 فكّروا بالسفارة: بناية بدولة، ماشية بقوانين دولة تانية.
 [Visual: list ثلاثة أنواع من المراكز | خاص | ممتد | افتراضي]
 والمسودة بتسمّي تلات أنواع من المراكز: خاص، وممتد، وافتراضي. [Pause]
-[Visual: stock government council meeting around a large table]
+[Visual: title مسودة فقط: مجلس الوزراء يستطيع إنهاء الترتيب]
 وبتعطي مجلس الوزراء، لو انعتمدت، حق ينهي هيك ترتيب، عشان يحمي الأمن الوطني والسيادة.
 [Visual: title مسودة نظام، نيسان 2025]
 [Pause] وتذكّروا، هاي مسودة. الاستشارة عليها ضلّت لأيار 2025، ومصادرنا بتبيّن بس الاقتراح، مش قانون.
@@ -455,7 +455,7 @@
 ونبلّش بقطر، لأنها كانت الأولى.
 [Visual: title قطر: أول قانون بيانات عام، 2016]
 حسب مكتب المحاماة الدولي دي إل إيه بايبر{DLA Piper}، قانون 2016 خلّى قطر أول دولة خليجية عندها قانون عام لحماية البيانات. [Pause]
-[Visual: stock IT team investigating a security incident at night]
+[Visual: number 72 ساعة | قطر: للتبليغ عن اختراق قد يسبّب ضرراً]
 والاختراقات اللي ممكن تسبّب ضرر، القانون بيطلب التبليغ عنها خلال اتنين وسبعين ساعة.
 [Visual: title قطر: البيانات الحساسة تحتاج إلى ترخيص]
 ونفس المكتب بيقول كمان إنه البيانات الشخصية الحساسة ما بتنعالج بدون ترخيص من الجهة الوطنية المسؤولة عن الأمن السيبراني.
@@ -466,16 +466,16 @@
 
 [Visual: title عُمان: المرسوم السلطاني 6/2022]
 قانون عُمان هو المرسوم السلطاني رقم ستة، [Pause] لسنة 2022. [Pause] وصار نافذ بشباط 2023. [Pause] ولائحته التنفيذية إجت بعده، بشباط 2024.
-[Visual: stock Muscat Oman city view with mountains]
+[Visual: title عُمان: موافقة صريحة قبل خروج البيانات]
 وحسب إتش إف دبليو، الناس بعُمان، بالعموم، مطلوب منهم يعطوا موافقة صريحة قبل ما بياناتهم تطلع برّا البلد.
 
 [Pause]
 
-[Visual: stock Manama Bahrain skyline at dusk]
+[Visual: list قانون البيانات في البحرين | القانون رقم 30 لسنة 2018 | نافذ منذ آب 2019]
 وقانون البيانات بالبحرين هو القانون رقم تلاتين، [Pause] لسنة 2018. [Pause] وصار نافذ من آب 2019.
 [Visual: title البحرين: دول حمايتها كافية، أو موافقة]
 وحسب إتش إف دبليو، البيانات بتقدر تروح بدون إذن مسبق للدول اللي البحرين بتعتبر حمايتها كافية.
-[Visual: stock official reviewing an application file at a desk]
+
 ولغيرها، بدها موافقة من الهيئة على كل حالة لحالها، أو عقد بيحقّق الشروط.
 
 [Pause]
@@ -493,7 +493,7 @@
 بالكويت، شركات الاتصالات والإنترنت مطلوب منها تبلّغ عن الاختراق خلال أربعة وعشرين ساعة. [Pause]
 [Visual: number 72 ساعة | السعودية وقطر وADGM]
 والسعودية وقطر وإيه دي جي إم بيعطوا اتنين وسبعين ساعة.
-[Visual: stock incident response team working through a checklist]
+[Visual: list التبليغ عن الاختراق: متى؟ | DIFC: «بأسرع وقت ممكن عملياً» | البر الرئيسي: «بدون تأخير»]
 ودي آي إف سي بيقول "بأسرع وقت ممكن عملياً". والبر الرئيسي بالإمارات بيقول "بدون تأخير"، والتفاصيل لسّا جاية.
 
 [On-Screen Text: مهل التبليغ: اتصالات الكويت 24 ساعة · السعودية وقطر وADGM 72 ساعة]
@@ -514,11 +514,11 @@
 
 [Pause]
 
-[Visual: stock bank board meeting in a boardroom]
+[Visual: stock empty boardroom table, dark blue light]
 والمذكرة بتقول إنه مجالس الإدارة والإدارة العليا مسؤولين عن نتايج الذكاء الاصطناعي.
-[Visual: stock bank IT team managing servers]
+[Visual: stock server hall with one dark row of racks]
 والبنوك، بكلام المذكرة، "المفروض ما تستخدم موديلات ذكاء اصطناعي ما إلها سيطرة عليها".
-[Visual: stock analyst listing software models in a register on a laptop]
+[Visual: title قائمة الموديلات: الهدف وتصنيف الخطورة]
 والمفروض يكون عندهم قائمة بكل موديل، مع الهدف منه وتصنيف خطورته.
 
 [Pause]
@@ -532,14 +532,14 @@
 
 [Visual: stock IT engineer pressing a power switch on a server]
 والمذكرة بتقول إنه البنك بيضل مسؤول عن الذكاء الاصطناعي حتى لو جايبه من برّا، والمفروض دايماً يقدر يطفي الموديل.
-[Visual: stock automated process running on bank computers]
+[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
 والذكاء الاصطناعي اللي بيشتغل لحاله بالكامل، بس للعمليات قليلة الخطورة. [Pause]
 [Visual: stock bank data center with secured racks]
 وبتطلب كمان إنه البيانات الشخصية تمشي حسب قواعد توطين البيانات.
 
 [Pause]
 
-[Visual: stock software sales meeting with bank managers]
+[Visual: title تبيع ذكاء اصطناعي لبنك؟ توقّع هذه الأسئلة]
 فاللي بيبيع ذكاء اصطناعي لبنك هون، على الأغلب رح تواجهه هالأسئلة.
 [Visual: list أسئلة متوقّعة | هل يمكن إيقافه؟ | أين فحص التحيّز؟ | ما تصنيف الخطورة؟]
 البنك بيقدر يطفيه؟ وين فحص التحيّز؟ وشو تصنيف خطورة الموديل؟
@@ -551,11 +551,11 @@
 [Visual: stock professional working at a laptop by a window]
 هلّأ رح أحكيلكم رأيي الشخصي، وهو مش نصيحة قانونية.
 
-[Visual: stock salesman presenting software to bankers in a meeting]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 بعت برمجيات للبنوك بهالمنطقة سنين طويلة، ولاحظت نمط واحد. [Pause]
-[Visual: stock bank headquarters tower in Dubai]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 البنوك هي المكان اللي القوانين بتنعمل فيه بروفة.
-[Visual: stock bank compliance officer reading a guidance note at a window desk]
+[Visual: title مذكرة المصرف المركزي الإماراتي]
 وإذا في حدا بدّه فكرة وين ممكن تروح حوكمة الذكاء الاصطناعي بعدين، أنا بشوف مذكرة المصرف المركزي الإماراتي بداية منيحة.
 
 [Pause]
@@ -564,16 +564,16 @@
 قائمة بكل موديل.
 [Visual: stock operator's hand on an emergency stop button]
 وإنسان بيقدر يكبس زر الوقف.
-[Visual: stock bilingual printed document in Arabic and English]
+[Visual: title شرح بالعربية والإنجليزية]
 وشرح بالعربي والإنجليزي. أنا شايف إنها عادات منطقية لأي شركة جدّية.
 
 [Pause]
 
 [Visual: title نص القانون منشور]
 والقانون نفسه منشور أصلاً، فالواجبات مش لغز. [Pause]
-[Visual: stock officials discussing a draft policy at a round table]
+[Visual: list ما تفعله الجهات الرقابية هنا | تنشر | تستشير | تحدّث]
 وبيعجبني الاتجاه. الجهات الرقابية عنّا بتنشر، وبتاخد آراء الناس، وبتحدّث.
-[Visual: stock IT manager reviewing where company servers are located]
+[Visual: title أين بياناتك؟ وأي ذكاء اصطناعي يلمسها؟]
 والشركات اللي رح تحسّ حالها مرتاحة أكتر، هي اللي أصلاً بتعرف وين بياناتها قاعدة، وأي ذكاء اصطناعي بيلمسها. وإنتو، بتعرفوا؟
 
 [Pause]
@@ -585,7 +585,7 @@
 
 [Pause]
 
-[Visual: stock customer chatting with a banking chatbot on a smartphone]
+[Visual: title الحالة الأولى: شات بوت لبنك في دبي]
 أول وحدة: بنك بدبي بيحط شات بوت ذكاء اصطناعي قدّام زباينه.
 [Visual: title الحالة الأولى: أين مقرّ البنك؟]
 وأول سؤال: وين البنك قاعد؟ لأنه هاد اللي بيحدّد كتاب القوانين.
@@ -594,29 +594,29 @@
 
 [Visual: title مرخّص من المصرف المركزي الإماراتي]
 خلّينا نقول إنه مرخّص من المصرف المركزي الإماراتي. ساعتها مذكرة المصرف المركزي للذكاء الاصطناعي بتنطبق.
-[Visual: stock bank risk officer updating a model register on a laptop]
+
 والشات بوت بيدخل بقائمة موديلات البنك، مع الهدف منه وتصنيف خطورته.
-[Visual: stock customer reading a bilingual notice on a phone]
+[Visual: list ما تقوله المذكرة للزبائن | إفصاحات بالعربية والإنجليزية | مراجعة بشرية لقرار الذكاء الاصطناعي]
 والمذكرة بتقول إنه المفروض الزباين ياخدوا إفصاحات بالعربي والإنجليزي، ويقدروا يطلبوا إنه إنسان يراجع قرار الذكاء الاصطناعي. [Pause]
-[Visual: stock IT manager reviewing a software vendor contract]
+[Visual: stock tabbed contract under lamp, vendor laptop, Gulf boardroom night]
 وإذا شركة من برّا هي اللي بتورّد الشات بوت، المذكرة بتقول إنه البنك بيضل مسؤول، والمفروض يقدر يطفيه.
 
 [Pause]
 
 [Visual: title أي قانون بيانات؟]
 طيب، أي قانون بيانات بيغطّي المحادثة؟ القانون الاتحادي بيستثني بيانات البنوك والائتمان اللي إلها قوانينها.
-[Visual: stock compliance officer comparing two thick rulebooks]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 فبيانات البنوك بتمشي تحت قوانين القطاع نفسه، والمذكرة بتأشّر على قواعد توطين البيانات.
 
 [Pause]
 
-[Visual: stock DIFC Gate building in Dubai at dusk]
+[Visual: title نفس الشات بوت داخل DIFC: اللائحة رقم 10]
 وبعدين خلّينا ننقل نفس الشات بوت لشركة جوّا دي آي إف سي. هون بتدخل اللائحة رقم عشرة.
 [Visual: list أدوار اللائحة 10 | الشركة: الجهة المستخدِمة | صانع روبوت المحادثة: المزوّد]
 الشركة بتوجّه النظام وبتستفيد منه، فهي الجهة المستخدِمة. والشركة اللي بنت الشات بوت هي المزوّد. [Pause]
-[Visual: stock customer reading a privacy notice pop-up on a phone]
+[Visual: list داخل DIFC | إشعار واضح عند أول استخدام | في سجلّ المعالجة بالذكاء الاصطناعي]
 والزباين بياخدوا إشعار واضح أول مرة بيستخدموه، والشات بوت بيدخل بسجلّ المعالجة بالذكاء الاصطناعي.
-[Visual: stock network cables connecting two office buildings]
+[Visual: stock macro patch cords, one pulse stopped at an inline filter]
 وإذا بيانات الشات بوت بتنعالج بالبر الرئيسي بدبي، هاد بينحسب نقل لبرّا الحدود، وبدّه ضمانة.
 
 [Pause]
@@ -627,7 +627,7 @@
 هون بينطبق نظام حماية البيانات الشخصية السعودي، والجهة الرقابية سدايا.
 [Visual: title البيانات الصحية بيانات حساسة]
 وحسب دي إل إيه بايبر، النظام بيعتبر البيانات الصحية بيانات شخصية حساسة.
-[Visual: stock hospital administrator explaining a form to a patient]
+[Visual: title البيانات الحساسة: لا تنطبق المصلحة المشروعة]
 وهاد بيفرق. ستيفنسون هاروود بيلاحظ إنه أساس المصلحة المشروعة بالسعودية ما بينفع للبيانات الحساسة.
 [Visual: number 72 ساعة | مهلة التبليغ عن الاختراق، النظام السعودي]
 والاختراق بيوصل لسدايا خلال اتنين وسبعين ساعة. [Pause]
@@ -666,12 +666,12 @@
 
 [Visual: title لا قانون خليجي واحد للذكاء الاصطناعي]
 أولاً: ما في قانون خليجي واحد للذكاء الاصطناعي.
-[Visual: stock Dubai and Abu Dhabi business districts aerial]
+[Visual: stock dotted globe, gold Gulf hubs, arcs fanning outward]
 في كذا نظام بيانات، وبالإمارات، مكان شركتك هو اللي بيقرّر أي واحد.
 
 [Visual: list الأكثر تحديداً بشأن الذكاء الاصطناعي | اللائحة 10 في DIFC | مذكرة المصرف المركزي]
 تانياً: من القوانين اللي حكينا عنها، أكتر إشي محدّد عن الذكاء الاصطناعي هو اللائحة رقم عشرة بدي آي إف سي، ومذكرة المصرف المركزي الإماراتي للبنوك.
-[Visual: stock voluntary code of conduct booklet on a desk]
+
 ووثائق الأخلاقيات أغلبها اختيارية.
 
 [Pause]
@@ -683,7 +683,7 @@
 
 [On-Screen Text: للمعلومات فقط، وليست نصيحة قانونية]
 
-[Visual: stock closing a legal folder on a desk]
+[Visual: title للمعلومات فقط، وليست نصيحة قانونية]
 ومرة تانية، هاد الحكي معلومات، مش نصيحة قانونية.
 
 [Face]
