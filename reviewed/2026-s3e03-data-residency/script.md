@@ -54,12 +54,12 @@
 لحد 2021، [Pause] المنظمة عدّت اتنين وتسعين قانون من هالنوع. [Pause]
 [Visual: number 39 | دولة]
 وكانوا موزّعين على تسعة وتلاتين دولة.
-[Visual: stock government officials signing new regulations]
+[Visual: title أكثر من نصفها ظهر في السنوات الخمس السابقة]
 وأكتر من نصّهم طلعوا بالخمس سنين اللي قبلها.
 [Visual: title الأكثر انتشاراً: التخزين داخل البلد، وتقييد النقل إلى الخارج]
 ولقت كمان إنه تلتين القوانين اللي كانت شغّالة بتجمع بين شرط التخزين بالبلد، وحدود على إرسال البيانات لبرّا.
 
-[Visual: stock enterprise IT consultant explaining cloud concepts]
+[Visual: title IBM: توطين البيانات هو مكانها الجغرافي]
 طيب، والكلمتين التانيات؟ آي بي إم{IBM}، شركة التكنولوجيا الأمريكية، بتعرّف توطين البيانات على إنه المكان الجغرافي اللي فيه البيانات.
 [Visual: stock rows of servers in a large data hall]
 بكلام بسيط: المكان الفعلي للسيرفرات اللي بتخزّنها أو بتشتغل عليها.
@@ -78,25 +78,25 @@
 
 [Visual: stock judge's gavel on legal papers]
 وتوطين البيانات لحاله ما بيحسم قانون مين اللي بينطبق.
-[Visual: stock customer data form filled in on a tablet]
+[Visual: list قد يفرق أيضاً | أين جُمعت البيانات | عمّن هي]
 وين انجمعت البيانات، وعن مين هي، كمان ممكن يفرق.
 [Visual: title GDPR قد يصل إلى بيانات خارج أوروبا]
 ومثال آي بي إم هو قانون حماية البيانات الأوروبي، جي دي بي آر{GDPR}. هالقانون ممكن ينطبق على بيانات قاعدة برّا الاتحاد الأوروبي.
 
 [Pause]
 
-[Visual: stock Saudi customers using a mobile banking app]
+[Visual: title للخليج نسخته من هذا الامتداد]
 والخليج عنده نسخته من هالإشي. حسب مكتب المحاماة كينغ آند سبولدينغ{King & Spalding}، نظام حماية البيانات الشخصية السعودي فيه مادة تلاتة.
 [Visual: title النظام السعودي لحماية البيانات، المادة 3]
 وهاي المادة بتنطبق على معالجة بيانات ناس عايشين بالسعودية، حتى لو الجهة اللي بتعالجها برّا المملكة.
-[Visual: stock Dubai office team serving customers on video calls]
+[Visual: list سيادة، لا توطين | أين الخوادم | عمّن البيانات]
 يعني مكان السيرفرات ما بيحسم كل إشي. عن مين البيانات، كمان بيفرق. وهاي سيادة، مش توطين بيانات.
 
 [On-Screen Text: توطين البيانات = أين توجد | التوطين الإلزامي = قانون يفرض بقاءها هنا | السيادة = قانون مَن يصل إليها]
 
 [Pause]
 
-[Visual: stock Gulf business executives in a meeting]
+[Visual: title للمشتري في الخليج، هذا الفرق مهم]
 وللمشتري بالخليج، هالفرق مهم.
 [Visual: stock official regulation documents with a stamp]
 لأنه كذا قاعدة رح نحكي عنها هي توطين إلزامي، بيفرضه القانون. أما وعد المزوّد بتوطين البيانات، فهو سياسة شركة.
@@ -108,12 +108,12 @@
 
 [Section: ما الذي يجب أن يبقى داخل البلد في الخليج]
 
-[Visual: stock Abu Dhabi skyline at dusk]
+[Visual: title ما تبقيه بعض قوانين الخليج داخل البلد]
 خلّينا نروح لأنواع البيانات اللي بعض قوانين الخليج بتخلّيها جوّا البلد.
 
 [Pause]
 
-[Visual: stock legal folder of Gulf regulations]
+[Visual: title أمثلة، لا قائمة كاملة]
 هدول أمثلة، مش قائمة كاملة.
 
 [Visual: stock doctor entering patient records on a computer]
@@ -133,7 +133,7 @@
 ونفس القانون، بالمادة عشرين، بيقول إنه البيانات الصحية لازم تنحفظ خمسة وعشرين سنة عالأقل، بعد آخر إجراء صحي.
 [Visual: stock archived medical files in a hospital records room]
 وبيانات بتنحفظ كل هالمدة رح تعمّر أكتر من عقود ذكاء اصطناعي كتير.
-[Visual: stock health authority officials in a meeting]
+[Visual: title الاستثناء: قرار من الجهة الصحية]
 والاستثناء بيكون بقرار من الجهة الصحية، بالتنسيق مع الوزارة.
 [Visual: title المادة 12: شروط التخزين بقرار من الوزير]
 والمادة اتناعش بتضيف إنه شروط تخزين البيانات الصحية جوّا البلد بتنحطّ بقرار من الوزير.
@@ -160,33 +160,33 @@
 
 [Pause]
 
-[Visual: stock bank customer signing a consent form]
+[Visual: list لخروج بيانات الزبائن من الإمارات | موافقة المصرف المركزي | موافقة كتابية مسبقة من الزبون]
 وبيانات الزباين السرّية ممنوع تطلع برّا الإمارات، إلا بموافقة المصرف المركزي، وموافقة مكتوبة من الزبون قبلها.
-[Visual: stock IT subcontractors working in a bank operations room]
+[Visual: title الواجبات تشمل المتعاقدين من الباطن]
 وهالواجبات بتوصل كمان للمتعاقدين من الباطن مع المزوّد.
 [Visual: title المادة 6.2: نسخة يومية لفروع البنوك الأجنبية]
 وفي حالة وحدة مختلفة. بموافقة المصرف المركزي، فروع البنوك الأجنبية بتقدر تحتفظ بنسخة من هالسجل بالإمارات، بتتحدّث مرة باليوم عالأقل.
-[Visual: stock bank examiner reviewing records at a desk]
+[Visual: title لا تخزين حيث تمنع قوانين السرّية وصول الجهة الرقابية]
 والنظام بيضيف حدّ تاني قريب. البنوك ممنوع تحطّ تخزينها ببلد قوانين السرّية فيه بتمنع الجهة الرقابية توصل للي بتحتاجه.
-[Visual: stock supervisor reading bank records on a monitor]
+[Visual: title هل ما زالت الجهة الرقابية تصل إليها؟]
 يعني القصة مش بس وين البيانات قاعدة. القصة إذا الجهة الرقابية لسّا بتقدر توصلها.
 
 [Pause]
 
 [Visual: stock Doha skyline at dusk]
 بقطر، جريدة غلف تايمز{Gulf Times} بتحكي عن نظام من مصرف قطر المركزي، من شباط 2025، عن التعامل مع البيانات وحمايتها.
-[Visual: stock bank data center in Qatar]
+[Visual: title قطر: البيئة الرئيسية لبيانات الزبائن داخل البلد]
 المؤسسات المالية اللي تحت رقابته لازم تخلّي البيئة الرئيسية لبيانات الزباين جوّا قطر. وأي بيئة برّا بدها موافقة صريحة من المصرف المركزي.
-[Visual: stock payment terminal processing a card in a shop]
+[Visual: stock glass payment cards linked by gold light]
 ونفس التقرير بيحكي عن الدفع. بيقول إنه المصرف المركزي الإماراتي بيطلب من شركات الدفع المرخّصة تخزّن بيانات المستخدمين والمعاملات بالإمارات.
-[Visual: stock Riyadh shoppers paying by phone at a checkout]
+[Visual: stock smartphone with a shield of light, secure checkout]
 وبيقول إنه البنك المركزي السعودي بيتوقّع من الجهات إنه بيانات الزباين والدفع تضل جوّا المملكة.
 [Visual: title إعداد منفصل لكل دولة]
 فحسب الجريدة، شركة دفع شغّالة بكذا سوق خليجي بتحتاج بنية تقنية منفصلة بكل دولة. وإنتو، شغّالين بأكتر من سوق؟
 
 [Pause]
 
-[Visual: stock Riyadh business district towers]
+[Visual: title السعودية: طريقة مختلفة، وقوانين ما زالت تتحرّك]
 بالسعودية الطريقة غير، والقوانين لسّا بتتحرّك. [Pause]
 [Visual: stock lawyers discussing a data protection law]
 حسب كينغ آند سبولدينغ، نظام حماية البيانات الشخصية بيسمح بالنقل لبرّا بشروط.
@@ -202,7 +202,7 @@
 والتفاصيل إجت بلائحة نقل أصدرتها سدايا بآب 2024. والمكتب بيقول إنه في حالات نقل بتقدر تعتمد على ضمانة، بدل الحماية الكافية.
 [Visual: stock standard contract clauses printed on a desk]
 وحدة من الضمانات هي البنود التعاقدية المعيارية السعودية، يعني شروط عقد جاهزة للنقل. وفي كمان شهادة اعتماد.
-[Visual: stock risk assessment checklist reviewed by a compliance officer]
+[Visual: title سدايا: دليل تقييم المخاطر، شباط 2025]
 وهالطرق بدها كمان تقييم للمخاطر. وسدايا أصدرت دليل لهالتقييم بشباط 2025.
 [Visual: stock classified documents in a locked government cabinet]
 والمكتب بيضيف إنه أنواع تانية من البيانات، زي أسرار الدولة السرّية جداً، إلها شروط محلية لحالها.
@@ -220,7 +220,7 @@
 
 [Visual: stock draft regulation document with tracked changes]
 وبعدين في اقتراح. بتشرين الأول 2026، سدايا فتحت استشارة عامة على مسودة قواعد.
-[Visual: stock public consultation meeting in a government hall]
+[Visual: title أُغلقت في 5 تشرين الثاني]
 وسكّرت بخمسة تشرين التاني.
 
 [Visual: title المادة 23 في المسودة: مقترحة، وليست نافذة]
@@ -246,7 +246,7 @@
 
 [Pause]
 
-[Visual: stock AI chatbot generating an answer on a laptop]
+[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
 تشغيل الموديل هو اللحظة اللي الموديل بيقرأ فيها طلبك وبيطلّع جواب.
 [Visual: stock GPU chips on a server board, close-up]
 وهاد بيصير على شرايح متخصصة اسمها GPU.
@@ -278,7 +278,7 @@
 [On-Screen Text: قد تظل تُنفَّذ خارج المنطقة: تسجيل الدخول، توجيه الطلبات، استخراج نصوص ملفات PDF، التحليلات، الفوترة، البحث في الويب، التطبيقات]
 
 وهالملصق هو الشروط بالخط الصغير.
-[Visual: stock uploading a PDF to an AI tool on a laptop]
+[Visual: title OpenAI: بعض الخطوات قد تجري خارج المنطقة]
 أوبن إيه آي بتقول إنه حتى مع توطين تشغيل الموديل بالإمارات، في خطوات ممكن تصير، أو تنخزّن، برّا المنطقة.
 [Visual: stock login and billing screens on a laptop]
 منها استخراج الكلام المكتوب من ملفات بي دي إف{PDF} اللي بترفعها، وتوجيه الطلبات، وتسجيل الدخول، والتحليلات، والفوترة.
@@ -305,22 +305,26 @@
 [Pause]
 
 [Visual: number 10% | زيادة على سعر API من OpenAI مع توطين البيانات، للنماذج الجديدة]
-وتوطين البيانات إله سعر كمان. بأواخر 2026، [Pause] صفحات أوبن إيه آي للمطوّرين بتقول إنه استعمال الـAPI مع توطين البيانات عليه زيادة عشرة بالمية. [Pause] وهاد عالموديلات المشمولة، اللي نزلت من آذار 2026 وطالع.
+وتوطين البيانات إله سعر كمان. بأواخر 2026، [Pause] صفحات أوبن إيه آي للمطوّرين بتقول إنه استعمال الـAPI مع توطين البيانات عليه زيادة عشرة بالمية. [Pause]
+[Visual: title للنماذج الصادرة منذ آذار 2026]
+وهاد عالموديلات المشمولة، اللي نزلت من آذار 2026 وطالع.
 
 [Pause]
 
-[Visual: stock Dubai bank headquarters exterior]
-خلّينا ناخد مثال بتاريخه، من تشرين الأول 2026. [Pause] يوم تسعتعش بالشهر، بنك الإمارات دبي الوطني{Emirates NBD}، بنك مقرّه دبي، أعلن عن اتفاق مع أوبن إيه آي. والبنك بيقول إنه رح يكون أول بنك بالشرق الأوسط وشمال أفريقيا بيشغّل موديلات جي بي تي{GPT} جوّا الإمارات.
+[Visual: title 19 تشرين الأول 2026: بنك الإمارات دبي الوطني وOpenAI]
+خلّينا ناخد مثال بتاريخه، من تشرين الأول 2026. [Pause] يوم تسعتعش بالشهر، بنك الإمارات دبي الوطني{Emirates NBD}، بنك مقرّه دبي، أعلن عن اتفاق مع أوبن إيه آي.
+[Visual: title البنك يقول: الأول في المنطقة بتشغيل GPT داخل الدولة]
+والبنك بيقول إنه رح يكون أول بنك بالشرق الأوسط وشمال أفريقيا بيشغّل موديلات جي بي تي{GPT} جوّا الإمارات.
 [Visual: title الإمارات دبي الوطني: أين ينوي استخدام النماذج]
 وبيان البنك بيعدّد الاستخدامات: التواصل مع الزباين، وتحليلات المخاطر والامتثال، والشغل اللي بيعتمد كتير عالمعرفة.
-[Visual: stock bank compliance analysts reviewing alerts on screens]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 وبيقول إنه التشغيل جوّا البلد بيدعم "التوقّعات التنظيمية المحلية حوالين توطين البيانات والخصوصية والمرونة التشغيلية".
 
 [Pause]
 
 [Visual: source ebc2c209e9]
 ومايكروسوفت{Microsoft}، بتشرين الأول 2025، [Pause] أعلنت عن معالجة جوّا البلد لكوبايلوت{Microsoft 365 Copilot}، للمؤسسات الإماراتية المؤهّلة، ببداية 2026. [Pause]
-[Visual: stock Abu Dhabi data center exterior]
+[Visual: title في الإمارات «في الظروف العادية»]
 وبتقول إنه البيانات بتنخزّن وبتنعالج بالإمارات "بالظروف العادية". وبتحديث بنيسان 2026، [Pause] مايكروسوفت أجّلت موعد الإمارات لـ"آخر 2026". ولحد كانون الأول 2026، ما لقينا تأكيد من مايكروسوفت إنها صارت شغّالة.
 
 [Visual: source 4376c0b511]
@@ -375,7 +379,7 @@
 وقائمة أوراكل بتبيّن إنه كل وحدة من الأربعة فيها موقع منفصل واحد بس، وهي بتسمّيه نطاق توفّر.
 [Visual: stock two data centers in different cities linked by fibre]
 وأوراكل بتقول إنه الزباين ممكن يستعملوا مناطق مختلفة عشان اختلاف القوانين بين الدول، وعشان يخفّفوا أثر الأحداث اللي بتضرب منطقة كاملة. فعدد المواقع جوّا المنطقة بيفرق، مش بس الدبوس عالخريطة.
-[Visual: stock IT manager comparing cloud regions on a laptop]
+[Visual: title عدّة خيارات لمكان تخزين البيانات]
 يعني المشتري بالخليج صار عنده كذا خيار لمكان تخزين البيانات.
 [Visual: stock AI processing chips in a server rack]
 أما وين الذكاء الاصطناعي نفسه بيشتغل، فهاد السؤال الأصعب.
@@ -399,7 +403,7 @@
 
 [Pause]
 
-[Visual: stock Riyadh skyline at night]
+[Visual: title شركات المنطقة تقدّم ذكاءً اصطناعياً داخل البلد أيضاً]
 وشركات المنطقة كمان بتقدّم ذكاء اصطناعي جوّا البلد.
 
 [On-Screen Text: HUMAIN، السعودية، آب 2025: نماذج OpenAI المفتوحة في مراكز بيانات سعودية | Core42، الإمارات، شباط 2026: سحابة مالية سيادية مع المصرف المركزي (إعلان)]
@@ -466,9 +470,9 @@
 
 [Visual: title مصمّم لتعطّل منطقة واحدة، لا اثنتين]
 والسبب بالتصميم. إيه دبليو إس بتقول إنه خدمة التخزين تبعها، إس ثري{S3}، مصمّمة تتحمّل خسارة منطقة وحدة.
-[Visual: stock three separate server buildings on a campus at night]
+[Visual: stock three data centers linked by bridges of light]
 يعني إس ثري مبنية عشان تصمد إذا وقع موقع واحد، مش اتنين مع بعض.
-[Visual: stock IT team backing up servers to another region]
+[Visual: title آذار: AWS نصحت بنسخ احتياطية ومناطق أخرى]
 وبآذار، إيه دبليو إس نصحت زباينها ياخدوا نسخ احتياطية من بياناتهم، ويفكّروا ينقلوا شغلهم لمناطق تانية.
 [Visual: title AWS، 30 نيسان: منطقة الإمارات "غير قادرة على دعم تطبيقات العملاء بشكل موثوق"]
 وبعدين، بتلاتين نيسان، إيه دبليو إس قالت إنه منطقة الإمارات "مش قادرة تدعم تطبيقات الزباين بشكل موثوق".
@@ -490,7 +494,7 @@
 
 [Visual: title التخزين في الإمارات، أم النقل إلى مناطق أخرى؟]
 طيب، خلّينا نحطّ هاد جنب قانون البنوك: التخزين بالإمارات. وجنب نصيحة إيه دبليو إس: النقل لمناطق تانية.
-[Visual: stock compliance and IT managers debating in a meeting]
+[Visual: title قد يشدّان في اتجاهين متعاكسين]
 الاتنين ممكن يشدّوا باتجاهين معاكسين. مين بيحسمها عندكم؟
 
 [On-Screen Text: رأي وسام]
@@ -500,22 +504,22 @@
 
 [Pause]
 
-[Visual: stock modern data center opening in the Gulf]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 بحسّ بفخر وأنا شايف الذكاء الاصطناعي جوّا البلد واصل لمنطقتنا، وبنك بدبي بيعلن إنه رح يشغّل هالموديلات على بنية تحتية جوّا البلد.
-[Visual: stock client writing questions on a vendor questionnaire]
+[Visual: title الزبائن سألوا كتابةً: أين الخوادم؟]
 لما كنت أبيع، زباين كتير كانوا يسألوا بالكتابة: وين قاعدة السيرفرات، وشو بيصير بالبيانات؟ [Pause]
 [Visual: stock data encryption padlock on a server screen]
 كانوا يسألوا وين البيانات مخزّنة، ووين بتنعالج، وكيف محميّة ومشفّرة.
-[Visual: stock AI model running on remote servers animation]
+[Visual: title النموذج قد يعمل في مكان آخر]
 ومع الذكاء الاصطناعي، هالأسئلة صارت أهم، لأنه الموديل ممكن يشتغل بمكان تاني.
 
 [Pause]
 
-[Visual: stock written vendor answers in a binder]
+[Visual: title خمسة أجوبة مكتوبة، نموذجاً نموذجاً]
 وفي إشي عملي. من العادات المفيدة إنه هالخمس أجوبة تكون مكتوبة، موديل موديل، وميزة ميزة.
-[Visual: stock compliance officer and IT engineer reviewing a document together]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 وإنه تنقرأ وفريق الامتثال وفريق التكنولوجيا قاعدين بنفس الغرفة.
-[Visual: stock two colleagues reading the same report]
+[Visual: title الورقة نفسها، وقراءتان مختلفتان]
 لأنه هالفريقين كتير بيقرأوا نفس الورقة، وكل واحد بيفهم منها إشي.
 [Visual: stock corporate lawyer reviewing a contract]
 أما شو بيدخل بالعقد، فهاد سؤال للمحامي.

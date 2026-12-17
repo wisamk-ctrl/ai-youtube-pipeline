@@ -54,12 +54,12 @@ Three: store and process at home, with transfers banned except for case-by-case 
 The OECD counted 92 such measures by 2021. [Pause]
 [Visual: number 39 | countries]
 They were spread across 39 countries.
-[Visual: stock government officials signing new regulations]
+[Visual: title More than half appeared in the previous five years]
 More than half had appeared in the previous five years.
 [Visual: title Most common: store at home, and limit the flow]
 And the OECD found that two-thirds of the measures in place paired a storage requirement with limits on sending data out.
 
-[Visual: stock enterprise IT consultant explaining cloud concepts]
+[Visual: title IBM: data residency is the data's geographical location]
 Now the other two words. IBM, the US technology company, defines data residency as the geographical location of data.
 [Visual: stock rows of servers in a large data hall]
 In plain words, it is the physical place of the servers that store or handle it.
@@ -78,25 +78,25 @@ Localisation is a legal requirement.
 
 [Visual: stock judge's gavel on legal papers]
 Residency alone does not settle whose law applies.
-[Visual: stock customer data form filled in on a tablet]
+[Visual: list It can also matter | Where data was collected | Who it is about]
 Where data was collected, and who it is about, can matter too.
 [Visual: title GDPR can reach data held outside the EU]
 IBM's example is Europe's data protection law, the GDPR. It can apply to data held outside the European Union.
 
 [Pause]
 
-[Visual: stock Saudi customers using a mobile banking app]
+[Visual: title The Gulf has its own version of that reach]
 The Gulf has its own version of that reach. According to King and Spalding, Saudi Arabia's Personal Data Protection Law has an Article 3.
 [Visual: title Saudi PDPL, Article 3]
 It applies to processing of data about people living in Saudi Arabia, even by entities outside the Kingdom.
-[Visual: stock Dubai office team serving customers on video calls]
+[Visual: list Sovereignty, not residency | Where the servers sit | Who the data is about]
 So where the servers sit does not settle everything. Who the data is about matters too. That is sovereignty, not residency.
 
 [On-Screen Text: Residency = where it sits | Localisation = a rule that it must sit here | Sovereignty = whose law reaches it]
 
 [Pause]
 
-[Visual: stock Gulf business executives in a meeting]
+[Visual: title For a Gulf buyer, this matters]
 For a Gulf buyer, this matters.
 [Visual: stock official regulation documents with a stamp]
 Several rules coming up are localisation rules, while a vendor's residency promise is a company policy.
@@ -108,12 +108,12 @@ So here is a working shorthand. Residency is where it sits. Localisation is a ru
 
 [Section: What must stay home in the Gulf]
 
-[Visual: stock Abu Dhabi skyline at dusk]
+[Visual: title What some Gulf rules keep in the country]
 Next, what kinds of data some Gulf rules keep in the country.
 
 [Pause]
 
-[Visual: stock legal folder of Gulf regulations]
+[Visual: title Examples, not a full list]
 These are examples, not a full list.
 
 [Visual: stock doctor entering patient records on a computer]
@@ -133,7 +133,7 @@ That data may not be stored, processed, generated or transferred outside the cou
 The same law, in Article 20, says health data must be kept for at least 25 years after the last health procedure.
 [Visual: stock archived medical files in a hospital records room]
 Data kept that long will outlive many AI contracts.
-[Visual: stock health authority officials in a meeting]
+[Visual: title The exception: a health authority resolution]
 The exception is a resolution from the health authority, in coordination with the Ministry.
 [Visual: title Article 12: storage terms set by ministerial resolution]
 Article 12 adds that the terms for storing health data inside the country are set by a resolution of the Minister.
@@ -160,33 +160,33 @@ It says banks must keep the Master System of Record, which includes all confiden
 
 [Pause]
 
-[Visual: stock bank customer signing a consent form]
+[Visual: list To leave the UAE, customer data needs | Central Bank approval | The customer's prior written consent]
 Customer confidential data may not be shared outside the UAE without Central Bank approval and the customer's prior written consent.
-[Visual: stock IT subcontractors working in a bank operations room]
+[Visual: title The duties reach subcontractors too]
 Those duties reach the provider's subcontractors too.
 [Visual: title Article 6.2: a daily copy for foreign bank branches]
 There is one variation. With Central Bank approval, branches of foreign banks may keep a copy of that record in the UAE, updated at least daily.
-[Visual: stock bank examiner reviewing records at a desk]
+[Visual: title No storage where secrecy laws block the supervisor]
 The regulation adds a related limit. Banks may not outsource storage to a country whose secrecy laws restrict access the supervisor needs.
-[Visual: stock supervisor reading bank records on a monitor]
+[Visual: title Can the regulator still reach it?]
 In other words, the point is not only where the data sits. It is whether the regulator can still reach it.
 
 [Pause]
 
 [Visual: stock Doha skyline at dusk]
 In Qatar, the newspaper Gulf Times reports on a Qatar Central Bank regulation from February 2025, on data handling and protection.
-[Visual: stock bank data center in Qatar]
+[Visual: title Qatar: main customer-data environment inside the country]
 Supervised financial institutions must keep their main environment for customer data inside Qatar. An environment abroad needs the central bank's explicit approval.
-[Visual: stock payment terminal processing a card in a shop]
+[Visual: stock glass payment cards linked by gold light]
 The same report covers payments. It says the UAE central bank requires licensed payment providers to store user and transaction data in the Emirates.
-[Visual: stock Riyadh shoppers paying by phone at a checkout]
+[Visual: stock smartphone with a shield of light, secure checkout]
 It says the Saudi Central Bank expects customer and payment data to stay in the Kingdom.
 [Visual: title One set-up per country]
 So, the paper says, a payments firm working in several Gulf markets needs a separate set-up in each country.
 
 [Pause]
 
-[Visual: stock Riyadh business district towers]
+[Visual: title Saudi Arabia: a different route, rules still moving]
 Saudi Arabia works differently, and its rules are moving. [Pause]
 [Visual: stock lawyers discussing a data protection law]
 According to King and Spalding, a law firm, the Personal Data Protection Law allows transfers abroad under conditions.
@@ -202,7 +202,7 @@ The destination needs adequate protection, as judged by SDAIA, the Saudi data an
 The detailed rules came in a transfer regulation SDAIA issued in August 2024. The firm says some transfers can instead rely on a safeguard.
 [Visual: stock standard contract clauses printed on a desk]
 One safeguard is a set of Saudi standard contractual clauses, ready-made contract terms for the transfer. Another is a certificate of accreditation.
-[Visual: stock risk assessment checklist reviewed by a compliance officer]
+[Visual: title SDAIA: risk assessment guideline, February 2025]
 Those routes also need a risk assessment. SDAIA issued a guideline for that assessment in February 2025.
 [Visual: stock classified documents in a locked government cabinet]
 The firm adds that other kinds of data, such as highly confidential state secrets, have separate local requirements.
@@ -220,7 +220,7 @@ The stated reason: localisation controls moved to the National Data Management O
 
 [Visual: stock draft regulation document with tracked changes]
 Then there is a proposal. In October 2026, SDAIA opened a consultation on draft rules.
-[Visual: stock public consultation meeting in a government hall]
+[Visual: title Closed on 5 November]
 It closed on 5 November.
 
 [Visual: title Draft Article 23: proposed, not in force]
@@ -246,7 +246,7 @@ Now the core idea. Where data sits, and where the model works on it, are two dif
 
 [Pause]
 
-[Visual: stock AI chatbot generating an answer on a laptop]
+[Visual: stock hanging glass layer planes, signals sweeping through, gold output]
 Inference is the moment an AI model reads your request and produces an answer.
 [Visual: stock GPU chips on a server board, close-up]
 It runs on specialised chips called GPUs.
@@ -279,7 +279,7 @@ Even then, the courier's address label may be printed abroad.
 [On-Screen Text: May still run outside the region: logins, routing, PDF text extraction, analytics, billing, web search, apps]
 
 That label is the small print.
-[Visual: stock uploading a PDF to an AI tool on a laptop]
+[Visual: title OpenAI: some steps may happen outside the region]
 OpenAI says that even with UAE inference residency, some steps may happen or be stored outside the region.
 [Visual: stock login and billing screens on a laptop]
 These include pulling text out of uploaded PDFs, routing requests, logins, analytics and billing.
@@ -310,19 +310,25 @@ Residency also has a price. As of late 2026, OpenAI's developer pages say its AP
 
 [Pause]
 
-[Visual: stock Dubai bank headquarters exterior]
-A dated example. On 19 October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI. The bank says it will be the first bank in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
+[Visual: title 19 October 2026: Emirates NBD and OpenAI]
+A dated example. On 19 October 2026, Emirates NBD, a Dubai-based bank, announced a deal with OpenAI.
+[Visual: title The bank says: first in the region on in-country GPT]
+The bank says it will be the first bank in the Middle East and North Africa to run GPT models on in-country inference in the UAE.
 [Visual: title Emirates NBD: where it plans to use the models]
 The bank's release lists the uses: customer engagement, risk and compliance analytics, and knowledge-heavy work.
-[Visual: stock bank compliance analysts reviewing alerts on screens]
+[Visual: stock empty marble bank hall at night, one terminal glowing]
 It says in-country inference supports "local regulatory expectations around data residency, privacy and operational resilience".
 
 [Pause]
 
 [Visual: source ebc2c209e9]
 Microsoft, in October 2025, announced in-country processing for Microsoft 365 Copilot for qualified UAE organisations, for early 2026. [Pause]
-[Visual: stock Abu Dhabi data center exterior]
-It says the data is stored and processed in the UAE "under normal operations". In an April 2026 update, Microsoft moved the UAE to "by the end of 2026". As of December 2026, we found no Microsoft confirmation that it is live.
+[Visual: title In the UAE "under normal operations"]
+It says the data is stored and processed in the UAE "under normal operations".
+[Visual: title April 2026: Microsoft moved the UAE to "by the end of 2026"]
+In an April 2026 update, Microsoft moved the UAE to "by the end of 2026".
+[Visual: title December 2026: no confirmation found that it is live]
+As of December 2026, we found no Microsoft confirmation that it is live.
 
 [Visual: source 4376c0b511]
 Other vendors use different switches. Anthropic, the company behind the Claude models, offers an inference setting of United States only, or global.
@@ -332,7 +338,9 @@ Other vendors use different switches. Anthropic, the company behind the Claude m
 [Visual: stock global network of data centers animation]
 Global can run in any available geography.
 [Visual: number 1.1 times | Anthropic's price for US-only inference, newer models]
-As of late 2026, Anthropic's docs say US-only inference is priced at 1.1 times the standard rate on its newer models. Where data is stored, its docs say, is US only.
+As of late 2026, Anthropic's docs say US-only inference is priced at 1.1 times the standard rate on its newer models.
+[Visual: title Storage: US only, per Anthropic's docs]
+Where data is stored, its docs say, is US only.
 
 [Visual: stock developer calling an API from code on a laptop]
 Google Cloud says a request to a global endpoint, the web address your software calls, may be processed anywhere in the world.
@@ -376,7 +384,7 @@ Oracle lists four Gulf regions: Riyadh, Jeddah, Abu Dhabi and Dubai.
 Oracle's list shows each of those four with one availability domain, its term for a separate site.
 [Visual: stock two data centers in different cities linked by fibre]
 Oracle says customers may use different regions for legal jurisdictions, and to soften region-wide events. So the count of sites inside a region matters, not just the pin on the map.
-[Visual: stock IT manager comparing cloud regions on a laptop]
+[Visual: title Several choices of where data is stored]
 So a Gulf buyer already has several choices of where data is stored.
 [Visual: stock AI processing chips in a server rack]
 Where the AI itself runs is the harder question.
@@ -400,7 +408,7 @@ In the same announcement, it said HUMAIN's Arabic model, ALLaM, would "soon" be 
 
 [Pause]
 
-[Visual: stock Riyadh skyline at night]
+[Visual: title Regional companies offer in-country AI too]
 Regional companies offer in-country AI too.
 
 [On-Screen Text: HUMAIN, Saudi Arabia, Aug 2025: OpenAI's open models in Saudi data centres | Core42, UAE, Feb 2026: sovereign financial cloud with the Central Bank (announced)]
@@ -467,9 +475,9 @@ With two of its three UAE zones impaired, even storage built to survive losing o
 
 [Visual: title Designed for one zone down, not two]
 The reason is in the design. AWS says its S3 storage service is designed to withstand the loss of one zone.
-[Visual: stock three separate server buildings on a campus at night]
+[Visual: stock three data centers linked by bridges of light]
 So S3 is built to survive one site failing, not two at once.
-[Visual: stock IT team backing up servers to another region]
+[Visual: title March: AWS advised backups and other regions]
 In March, AWS advised customers to back up data and consider moving workloads to other regions.
 [Visual: title AWS, 30 April: UAE region "unable to reliably support customer applications"]
 Then, on 30 April, AWS said the UAE region was "unable to reliably support customer applications".
@@ -491,7 +499,7 @@ AWS says a Bahrain update is due in early 2027.
 
 [Visual: title Store in the UAE, or move to other regions?]
 Now set that beside the bank rule: store in the UAE. And beside the advice: move to other regions.
-[Visual: stock compliance and IT managers debating in a meeting]
+[Visual: title They can pull in opposite directions]
 They can pull in opposite directions.
 
 [On-Screen Text: Wissam's view]
@@ -501,22 +509,22 @@ This next part is my personal view.
 
 [Pause]
 
-[Visual: stock modern data center opening in the Gulf]
+[Visual: stock aerial desert AI data-centre campus at golden hour, pylons, solar]
 I feel proud seeing in-country AI arrive in this region, with a Dubai bank announcing it will run these models on infrastructure in the country.
-[Visual: stock client writing questions on a vendor questionnaire]
+[Visual: title Clients asked in writing: where do the servers sit?]
 When I was selling, many clients asked in writing where the servers sit and what happens to the data. [Pause]
 [Visual: stock data encryption padlock on a server screen]
 They asked where the data is stored, where it is processed, and how it is secured and encrypted.
-[Visual: stock AI model running on remote servers animation]
+[Visual: title The model may run somewhere else]
 With AI, those questions matter even more, because the model may run somewhere else.
 
 [Pause]
 
-[Visual: stock written vendor answers in a binder]
+[Visual: title Five answers in writing, model by model]
 Here is something practical. A useful habit is to get those five answers in writing, model by model and feature by feature.
-[Visual: stock compliance officer and IT engineer reviewing a document together]
+[Visual: stock engineers and sales team at a long table, laptops, wall screen of node diagrams, dusk]
 And to read them with compliance and IT in the same room.
-[Visual: stock two colleagues reading the same report]
+[Visual: title Same document, different readings]
 Those two teams often read the same document and hear different things.
 [Visual: stock corporate lawyer reviewing a contract]
 What goes into a contract is a question for your lawyer.
