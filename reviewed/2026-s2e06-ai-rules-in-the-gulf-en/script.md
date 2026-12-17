@@ -54,7 +54,7 @@ Same city. We'll get to why.
 
 [Visual: stock Riyadh Kingdom Centre tower at night]
 Saudi Arabia is the fourth.
-[Visual: stock government building entrance with columns]
+[Visual: title Each regime: its own law, its own regulator]
 Each regime has its own law and its own regulator.
 
 [Visual: title One size does not fit all]
