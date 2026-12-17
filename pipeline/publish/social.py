@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import time
+from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -104,7 +105,31 @@ def save_queue(path: Path, queue: list[dict[str, Any]]) -> None:
     """Written to the public repo, so every posting record is scrubbed of tokens on the way out."""
     path.parent.mkdir(parents=True, exist_ok=True)
     clean = [{**e, "posts": _scrubbed(e["posts"])} if isinstance(e.get("posts"), dict) else e for e in queue]
-    path.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = path.with_name(path.name + ".tmp")     # written whole, then swapped in: a killed run never leaves half a file
+    tmp.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+# 2026-12-17: one TikTok Short went out four times. The job was killed at its 15-minute limit while Buffer.post
+# waited for "sent", so nothing was recorded and every next hourly run posted it again. A service that has taken the
+# post calls `created(ref, via)` at once; `post_due` then writes the id to the record and saves the queue to disk,
+# before any waiting. A run killed after that leaves a record a later run can settle instead of posting again.
+_CREATED: ContextVar[Callable[[str, str], None] | None] = ContextVar("social_created", default=None)
+
+
+def created(ref: str, via: str) -> None:
+    """Called by a poster the moment the platform (or Buffer) holds the post and has given it an id."""
+    hook = _CREATED.get()
+    if hook:
+        try:
+            hook(str(ref), via)
+        except Exception as exc:  # noqa: BLE001 — a failed save must not turn a live post into a failure
+            log.warning("could not record post %s right away: %s", ref, exc)
+
+# What a record says while a post is on its way. A run that dies here leaves it so: never posted again
+# automatically, settled by the next run (settle_unconfirmed) instead.
+IN_FLIGHT = ("sending", "unconfirmed")
+DONE = ("posted", "skipped") + IN_FLIGHT
 
 
 class Unconfirmed(RuntimeError):
@@ -464,6 +489,7 @@ class TikTok:
                     raise RuntimeError(f"TikTok upload chunk {i + 1}/{count}: HTTP {r.status_code} {r.text[:200]}")
         # From here TikTok has the whole file: anything short of a clear FAILED may still go live.
         pid, waited, status = init["publish_id"], 0, None
+        created(pid, "tiktok")
         while True:
             try:
                 st = self._post("/v2/post/publish/status/fetch/", {"publish_id": pid})
@@ -743,7 +769,7 @@ class Buffer:
             self._channels = []
             for org in self._gql("query { account { organizations { id name } } }")["account"]["organizations"]:
                 q = "query($org: OrganizationId!) { channels(input: {organizationId: $org}) { id name service } }"
-                self._channels += [{"id": str(c["id"]), "name": str(c.get("name") or ""),
+                self._channels += [{"id": str(c["id"]), "name": str(c.get("name") or ""), "org": str(org["id"]),
                                     "service": str(c["service"]).lower()} for c in self._gql(q, org=org["id"])["channels"]]
         return self._channels
 
@@ -754,30 +780,79 @@ class Buffer:
                                f"Buffer: {len(ids)} {service} channels are connected; keep exactly one")
         return ids[0]
 
+    # The channel id goes in as a literal (as in Buffer's own examples), so the query needs no channel type name.
+    POSTS = ("query($org: OrganizationId!) { posts(first: 30, input: {organizationId: $org, "
+             "filter: {channelIds: [%s]}, sort: [{field: createdAt, direction: desc}]}) { edges { node { "
+             "id text status createdAt externalLink } } } }")
+
+    def find(self, service: str, text: str, since: datetime | None = None) -> dict[str, Any] | None:
+        """The newest post on this service's channel whose text is `text` (spaces ignored), made after `since`:
+        `{id, status, url}`, or None. Used to never send a Short Buffer already has (2026-12-17)."""
+        ch = next(c for c in self.channels() if c["id"] == self.channel(service))
+        want = " ".join(str(text).split())
+        for edge in (self._gql(self.POSTS % json.dumps(ch["id"]), org=ch["org"]).get("posts") or {}).get("edges") or []:
+            n = edge.get("node") or {}
+            if " ".join(str(n.get("text") or "").split()) != want:
+                continue
+            made = str(n.get("createdAt") or "")
+            try:
+                when = datetime.fromisoformat(made.replace("Z", "+00:00")) if made else None
+            except ValueError:
+                when = None
+            if since and when and when < since:
+                continue
+            return {"id": str(n["id"]), "status": str(n.get("status") or "").lower(), "url": n.get("externalLink") or ""}
+        return None
+
     def status(self, pid: str) -> dict[str, Any]:
         """One post's state in Buffer: `{status, url, error}`; status is `sent` once it is live on the platform."""
         st = self._gql(self.STATUS, id=pid)["post"]
         return {"status": str(st.get("status") or ""), "url": st.get("externalLink") or "",
                 "error": (st.get("error") or {}).get("message") or ""}
 
-    def post(self, service: str, text: str, video_url: str = "", link: str = "", wait_s: int = 900) -> dict[str, Any]:
+    def post(self, service: str, text: str, video_url: str = "", link: str = "", wait_s: int = 120,
+             dedupe_days: int = 0, thumbnail_url: str = "") -> dict[str, Any]:
         """A Reel from a public video URL, or (Facebook) a post with a link card. Returns the Buffer post id and
-        the post's address on the platform once it is live."""
+        the post's address on the platform once it is live.
+
+        The wait for `sent` is short (2026-12-17: 900 s matched the job's whole 15-minute limit, so the job was
+        killed mid-wait four times running); a post still sending is left `unconfirmed` for the next run to settle.
+        With `dedupe_days`, a post with the same text already in Buffer is never sent again."""
+        if dedupe_days:
+            try:
+                old = self.find(service, text, datetime.now(timezone.utc) - timedelta(days=dedupe_days))
+            except RuntimeError as exc:
+                if "not connected in Buffer" in str(exc):
+                    raise
+                old, _ = None, log.warning("Buffer %s: recent posts not read (%s); posting", service, exc)
+            except Exception as exc:  # noqa: BLE001 — the record saved before the call is the main guard
+                old, _ = None, log.warning("Buffer %s: recent posts not read (%s); posting", service, exc)
+            if old and old["status"] == "sent":
+                return {"buffer_id": old["id"], "url": old["url"], "via": "buffer", "note": "already in Buffer, not sent again"}
+            if old and old["status"] != "error":
+                raise Unconfirmed(f"Buffer {service}: post {old['id']} with this text is already {old['status']}; "
+                                  "not sent again", ref=old["id"], via="buffer")
         if video_url:
             meta = ({"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True} if service == "instagram"
                     else {"isAiGenerated": True} if service == "tiktok"   # TikTok's AI-generated label (founder 2026-11-25)
                     else {"type": "reel"})
         else:
             meta = {"type": "post", **({"linkAttachment": {"url": link}} if link else {})}
+        video = {"url": video_url, **({"thumbnailUrl": thumbnail_url} if thumbnail_url else {})}
         body = {"channelId": self.channel(service), "text": text, "schedulingType": "automatic", "mode": "shareNow",
-                "assets": [{"video": {"url": video_url}}] if video_url else [], "metadata": {service: meta}}
+                "assets": [{"video": video}] if video_url else [], "metadata": {service: meta}}
         try:
             made = self._gql(self.CREATE, input=body)["createPost"]
+            if thumbnail_url and not made.get("post"):   # refused, so nothing was made: once more without the cover
+                log.warning("Buffer %s refused the post with a cover (%s); sending it without", service, made.get("message"))
+                video.pop("thumbnailUrl", None)
+                made = self._gql(self.CREATE, input=body)["createPost"]
         except requests.RequestException as exc:   # the request may have reached Buffer: never send it twice
             raise Unconfirmed(f"Buffer {service}: no answer to the post request ({exc})") from exc
         if not made.get("post"):
             raise RuntimeError(f"Buffer {service}: {made.get('message') or 'post refused'}")
         pid, waited = str(made["post"]["id"]), 0
+        created(pid, "buffer")
         while True:
             try:
                 st = self.status(pid)
@@ -1016,8 +1091,14 @@ def platform_rule(e: dict[str, Any], p: str, queue: list[dict[str, Any]], now: d
 
 def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[dict[str, Any]], Path],
              posters: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]],
-             now: datetime | None = None, only: str | None = None) -> list[str]:
-    """Post every approved, due entry on each platform not yet done. Returns one line per attempt."""
+             now: datetime | None = None, only: str | None = None,
+             persist: Callable[[], None] | None = None) -> list[str]:
+    """Post every approved, due entry on each platform not yet done. Returns one line per attempt.
+
+    `persist` saves the queue to disk. It is called before each post (the record says `sending`, attempts
+    counted) and again the moment a service gives the post an id (`created`), so a run killed while waiting
+    for a platform leaves a record the next run settles instead of posting again (2026-12-17)."""
+    save = persist or (lambda: None)
     now = now or datetime.now(timezone.utc)
     lines, passed_over = [], []
     s = cfg.get("social", {})
@@ -1038,7 +1119,7 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
             continue
         e.pop("held", None)
         # "unconfirmed": the platform may already show it, so only a person decides whether to send it again.
-        waiting = [p for p, r in e["posts"].items() if r.get("status") not in ("posted", "skipped", "unconfirmed")]
+        waiting = [p for p, r in e["posts"].items() if r.get("status") not in DONE]
         # A platform with no poster this run (secrets missing, or its token failed) is said, on the run and on
         # the entry, instead of being passed over: it stays queued and the run still passes.
         for p in waiting:
@@ -1071,39 +1152,85 @@ def post_due(queue: list[dict[str, Any]], cfg: dict[str, Any], fetch: Callable[[
             r = e["posts"][p]
             r["attempts"] = int(r.get("attempts", 0)) + 1
             stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+            # On disk before the call: from here a killed run can no longer lead to a second post.
+            r.pop("ref", None)
+            r.update(status="sending", at=stamp)
+            if getattr(posters[p], "via", ""):      # the route, so a later run knows whom to ask about it
+                r["via"] = posters[p].via
+            save()
+
+            def _took(ref: str, via: str, r=r) -> None:
+                r.update(ref=ref, via=via)
+                save()
+            token = _CREATED.set(_took)
             try:
                 res = posters[p](e, local)
             except Unconfirmed as exc:
-                r.update(status="unconfirmed", ref=exc.ref, error=str(exc)[:500], at=stamp)
+                r.update(status="unconfirmed", ref=exc.ref or r.get("ref", ""), error=str(exc)[:500], at=stamp)
                 if exc.via:
                     r["via"] = exc.via
-                lines.append(f"⚠️ {e['id']} {p}: may already be live, not sent again; check it by hand ({exc})")
+                after = "settled next run" if r.get("via") == "buffer" else "check it by hand"
+                lines.append(f"⚠️ {e['id']} {p}: may already be live, not sent again; {after} ({exc})")
                 continue
             except Exception as exc:  # noqa: BLE001 — one platform failing must not stop the others
+                if r.get("ref"):     # the service had taken it before failing: it may be live, never resend
+                    r.update(status="unconfirmed", error=str(exc)[:500])
+                    lines.append(f"⚠️ {e['id']} {p}: may already be live, not sent again; settled next run ({exc})")
+                    continue
                 r.update(status="failed", error=str(exc)[:500])
                 if r["attempts"] >= int(cfg.get("social", {}).get("max_attempts", 3)):
                     r["status"] = "skipped"
                 lines.append(f"❌ {e['id']} {p}: {exc}")
                 continue
+            finally:
+                _CREATED.reset(token)
             # The post is out: record it first, so nothing below can turn it back into a retry.
             r.update(status="posted", at=stamp)
             r.pop("error", None)
+            r.pop("ref", None)
             r.update({("platform_status" if k == "status" else k): v for k, v in dict(res or {}).items()
                       if k not in ("at", "attempts")})                    # TikTok returns its own status
             lines.append(f"✅ {e['id']} {p}: {res}")
     return [scrub(x) for x in lines + passed_over]
 
 
-def settle_unconfirmed(queue: list[dict[str, Any]], buffer: "Buffer") -> list[str]:
+def settle_unconfirmed(queue: list[dict[str, Any]], buffer: "Buffer", now: datetime | None = None,
+                       lost_after_min: int = 45) -> list[str]:
     """Ask Buffer again about posts a run left `unconfirmed` because its status check outlasted the wait
     (2026-12-11: an Arabic TikTok Short was live while the record said unconfirmed). Sent: recorded as posted
     with its link. Buffer error: an ordinary `failed`, so the usual retry and attempt limit apply (Buffer says
     nothing went out). Still sending, or the status cannot be read: left unconfirmed for the next run.
-    Only Buffer posts with a post id are asked; other services' unconfirmed posts stay for a person."""
+
+    Also the records a killed run left `sending` (2026-12-17). With a Buffer id they are asked like the rest.
+    Without one (killed before Buffer answered), Buffer's recent posts are searched for the same text: found, it
+    is settled from there; not found after `lost_after_min` minutes, Buffer never took it, so it is an ordinary
+    `failed` and the usual retry applies. A `sending` record on any other route becomes `unconfirmed`."""
+    now = now or datetime.now(timezone.utc)
     lines = []
     for e in queue:
         for p, r in e.get("posts", {}).items():
-            if r.get("status") != "unconfirmed" or not r.get("ref"):
+            if r.get("status") == "sending" and r.get("via") != "buffer":
+                r.update(status="unconfirmed", error=f"the run stopped while posting to {p}; it may be live")
+                lines.append(f"⚠️ {e['id']} {p}: the run stopped mid-post; may already be live, not sent again")
+                continue
+            if r.get("status") == "sending" and not r.get("ref"):
+                text = (e.get("captions") or {}).get(p) or e.get("title", "")
+                try:
+                    since = _ts(r["at"]) - timedelta(hours=1) if r.get("at") else None
+                    hit = buffer.find(p, text, since)
+                except Exception as exc:  # noqa: BLE001 — try again next run
+                    lines.append(f"⏳ {e['id']} {p}: Buffer's recent posts not read ({str(exc)[:120]}); asking again next run")
+                    continue
+                if hit:
+                    r["ref"] = hit["id"]
+                elif r.get("at") and now - _ts(r["at"]) >= timedelta(minutes=lost_after_min):
+                    r.update(status="failed", error=f"Buffer {p}: the run stopped before Buffer took the post; not in Buffer")
+                    lines.append(f"🔁 {e['id']} {p}: never reached Buffer; posted again by the usual retry")
+                    continue
+                else:
+                    lines.append(f"⏳ {e['id']} {p}: not in Buffer yet; asking again next run")
+                    continue
+            if r.get("status") not in IN_FLIGHT or not r.get("ref"):
                 continue
             if r.get("via") != "buffer" and not str(r.get("error", "")).startswith("Buffer "):
                 continue
@@ -1123,6 +1250,7 @@ def settle_unconfirmed(queue: list[dict[str, Any]], buffer: "Buffer") -> list[st
                 r.update(status="failed", via="buffer", error=f"Buffer {p}: {st['error'] or 'publishing failed'}"[:500])
                 lines.append(f"❌ {e['id']} {p}: Buffer could not publish it ({st['error'] or 'no reason given'}); retried as usual")
             else:
+                r["status"] = "unconfirmed"     # Buffer has it; never "sending" again, so never posted twice
                 lines.append(f"⏳ {e['id']} {p}: Buffer post {pid} still {st['status'] or 'unknown'}; asking again next run")
     return lines
 
@@ -1259,13 +1387,17 @@ def buffer_tiktok_poster(cfg: dict[str, Any], buf: "Buffer"):
     def post(e: dict[str, Any], local: Path) -> dict[str, Any]:
         nonlocal native
         try:
-            return buf.post("tiktok", e["captions"].get("tiktok") or e.get("title", ""), video_url=e["url"])
+            return buf.post("tiktok", e["captions"].get("tiktok") or e.get("title", ""), video_url=e["url"],
+                            dedupe_days=int(cfg.get("social", {}).get("dedupe_days", 7)),
+                            # founder 2026-12-17: the footage cover on TikTok too, not the opening frame
+                            thumbnail_url=str(e.get("cover_jpg_url") or ""))
         except RuntimeError as exc:
             if "not connected in Buffer" not in str(exc) or not all(os.environ.get(k) for k in NEEDS["tiktok"]):
                 raise
             log.warning("TikTok: %s; sending it to the drafts instead", exc)
             native = native or tiktok_poster(cfg)
             return native(e, local)
+    post.via = "buffer"
     return post
 
 

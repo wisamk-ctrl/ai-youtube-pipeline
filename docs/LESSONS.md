@@ -1986,9 +1986,8 @@ Merged together for one review, two faults appeared that no single branch had.
 ## 2026-12-17: one TikTok Short posted four times (the open H3 from the 12 Dec review)
 - **What happened.** `2026-12-15-brk-ai-encryption-weaknesses-en#1` ("Anthropic Finds Encryption Flaws") went out on
   TikTok at 13:29, 14:26, 15:26 and 16:26 UTC on 17 Dec (17:29-20:26 Gulf). The founder found four identical tiles on
-  the profile. Three were deleted by hand on 17 Dec, keeping the 14:26 UTC post (most likes). The queue record
-  still points at the 16:26 UTC post (`7720310238573759750`), which was one of those deleted: update the record's
-  `url` to the surviving post. Deleted posts can be restored for 30 days (Activity centre > Recently deleted).
+  the profile. The three later copies were deleted on 17 Dec, keeping the 14:26 UTC one (most likes); the queue
+  record now points at it (`7720280213258587444`, attempts 4, with a note).
 - **Cause, from the runs.** The `social` runs 50064089091, 50075493728 and 50088231865 were each cancelled at the
   job's 15-minute `timeout-minutes`. In each one `Buffer.post` had created the TikTok post, then sat in its status
   loop, which waits up to `wait_s=900` (15 minutes) for Buffer to say `sent`. The loop's budget equals the job's,
@@ -2000,16 +1999,21 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Why the earlier fixes did not catch it.** The 12 Dec `finally` save (H2) only helps when Python unwinds; a job
   timeout kills it. The attempt counter lives in memory, so `max_attempts` never trips. The 11 Dec settle step only
   finds posts already marked `unconfirmed`, and these were never marked.
-- **Fix to build (not built yet; for the main session):**
-  1. Write the record to disk the moment Buffer returns a post id: status `unconfirmed`, `ref` = the Buffer id,
-     `via: buffer`, `at`, attempts + 1, then `save_queue`, before any status polling. A killed run then leaves a
-     record that `settle_unconfirmed` resolves next hour instead of a fresh post. Same for TikTok's own app after
-     `publish_id`, and for Composio.
-  2. Cut Buffer's in-run wait well inside the job: `wait_s` about 120 s, then hand over to `settle_unconfirmed`.
-     Keep `timeout-minutes: 15`; add a test that every poster's wait plus setup stays under the job timeout.
-  3. Before any TikTok post, ask Buffer for recent posts on the TikTok channel and refuse to send one whose text
-     matches the entry's caption (a second guard for any path that loses its record).
-  4. Persist `attempts` before the call, so `max_attempts` counts attempts that were killed.
-  5. Tests: a run killed mid-poll leaves `unconfirmed` with the Buffer id; the next run settles it and does not post.
-- **Before Friday 18 Dec 15:00 UTC:** the Arabic twin of the same Short (`...-ar#1`) goes out through the same path.
-  Ship 1 and 2 before then, or hold TikTok for it (`posts.tiktok.status: skipped` with a note) and post it by hand.
+- **Fixed 17 Dec, with no step left to a person (founder: nothing posted by hand):**
+  1. `post_due` writes the record as `sending` (attempts counted, the route in `via`) and saves the queue to disk
+     before every call (`persist`, from `scripts/social.py`); the "Save the queue" step commits it even when the job
+     is cancelled. The moment Buffer or TikTok gives the post an id, `social.created()` writes it to the record and
+     saves again, before any waiting. `save_queue` writes a temp file and swaps it in, so a kill mid-write leaves
+     the old file whole.
+  2. `Buffer.post` waits 120 s for `sent` (was 900, the job's whole limit); still sending, it is `unconfirmed`.
+  3. The next run never posts a `sending` or `unconfirmed` record (`DONE`). `settle_unconfirmed` asks Buffer by id;
+     with no id (killed before Buffer answered) it searches the channel's recent posts for the same text
+     (`Buffer.find`); not in Buffer after 45 minutes, it is an ordinary `failed` and the usual retry applies.
+     A Buffer post still sending stays `unconfirmed` and is asked again every hour (`social.yml` now runs the job
+     for it even when nothing else is due).
+  4. Before a TikTok post through Buffer, `Buffer.post(dedupe_days=7)` looks for a post with the same text: sent,
+     it is recorded and not sent again; still sending, it is `unconfirmed`.
+  5. Tests: `tests/test_social_inflight.py` (a killed run leaves the Buffer id on disk; the next run settles it and
+     posts nothing; the text search; the dedupe; no poster's wait can outlast the job).
+- **Still a person's call:** a run killed mid-post on a route that is not Buffer (YouTube, Instagram and Facebook on
+  their own apps, TikTok's own app) is left `unconfirmed`, as before. TikTok goes through Buffer.

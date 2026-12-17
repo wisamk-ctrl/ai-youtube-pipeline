@@ -184,21 +184,57 @@ def _even_lines(text: str) -> list[str]:
     return [" ".join(words[:cut]), " ".join(words[cut:])]
 
 
-def footage_html(title: str, footage: bytes, breaking: bool, rtl: bool) -> str:
+# Founder 2026-12-17 (TikTok grid of near-identical tiles): one accent colour per topic, so the grid scans by
+# subject; a language tag; and the presenter on some covers, not all.
+ACCENTS = {"security": "#ff5a36", "money": "#3ddc84"}
+
+
+def topic_for(title: str, script: str, topic_words: dict[str, list[str]] | None) -> str:
+    """The Short's topic from social.topic_words (the same words the posting rules use), read in its title first."""
+    for text in (title.lower(), (script or "").lower()):
+        for name, words in (topic_words or {}).items():
+            if any(str(w).lower() in text for w in words):
+                return str(name)
+    return ""
+
+
+def wants_face(out_dir: Path, every: int) -> bool:
+    """The presenter on this cover? `cover_face: yes/no` in reviewed/<week>/shorts.yaml decides; else one story in
+    `every` (0: never), picked from the story's name so both language editions of one story agree."""
+    own = _own_yaml(out_dir).get("cover_face")
+    if own is not None:
+        return str(own).strip().lower() in ("yes", "true", "1", "on")
+    if not every:
+        return False
+    import zlib
+    story = re.sub(r"-(en|ar)$", "", out_dir.name)
+    return zlib.crc32(story.encode()) % int(every) == 0
+
+
+def footage_html(title: str, footage: bytes, breaking: bool, rtl: bool, accent: str = "",
+                 face_png: bytes | None = None, lang_tag: bool = False) -> str:
     """Founder 2026-12-15, option A: a frame of the Short's own footage fills the cover; the company (before a colon)
-    sits in gold above a headline of one or two lines, bottom-aligned inside the centre square."""
+    sits in gold above a headline of one or two lines, bottom-aligned inside the centre square.
+    Founder 2026-12-17: `accent` replaces the gold (one colour per topic); `face_png` puts the presenter's cut-out above
+    the words; `lang_tag` adds EN / عربي inside the centre square."""
+    gold = accent or GOLD
     kicker, _, head = title.partition(":") if ":" in title else ("", "", title)
     kicker, head = kicker.strip(), head.strip()
     lines = _even_lines(head)
-    font, per = ("Kufi,Naskh,sans-serif", 0.56) if rtl else (f"{DISPLAY}", 0.7)
+    font, per = ("Kufi,Naskh,sans-serif", 0.68) if rtl else (f"{DISPLAY}", 0.7)   # 0.56 let a short Arabic line run off the cover (2026-12-17)
     size = round(min(130.0, 940 / (per * max(len(x) for x in lines))), 1)
     head_top = round(1480 - len(lines) * size * 1.2, 1)
     side = "right" if rtl else "left"
     upper = "" if rtl else "text-transform:uppercase;"
     pill = f'<div class="pill" style="top:440px">{"عاجل" if rtl else "BREAKING"}</div>' if breaking else ""
     rows = "".join(f'<div class="h{i + 1}">{html.escape(x)}</div>' for i, x in enumerate(lines))
-    body = (f'<div class="bg"></div><div class="shade"></div>'
-            f'<div class="show"><i></i>{html.escape(SHOW_AR if rtl else SHOW_EN)}</div>'
+    kick_top = head_top - 100 if kicker else head_top
+    face_h = max(0.0, kick_top - 30 - SAFE_TOP)          # the cut-out stands on the words, its head inside the square
+    face = (f'<img class="face" src="data:image/png;base64,{base64.b64encode(face_png).decode()}" alt="" '
+            f'style="top:{kick_top - 30 - face_h:.0f}px;height:{face_h:.0f}px">' if face_png and face_h >= 300 else "")
+    tag = f'<div class="lang" style="top:{SAFE_TOP + 26}px">{"عربي" if rtl else "EN"}</div>' if lang_tag else ""
+    body = (f'<div class="bg"></div><div class="shade"></div>{face}'
+            f'<div class="show"><i></i>{html.escape(SHOW_AR if rtl else SHOW_EN)}</div>{tag}'
             + (f'<div class="kicker edge2" style="top:{head_top - 100}px">{html.escape(kicker)}</div>' if kicker else "")
             + f'<div class="head edge2" style="top:{head_top}px">{rows}</div>'
             f'<div class="rule" style="top:{head_top + len(lines) * size * 1.2 + 24:.0f}px"></div>{pill}')
@@ -210,12 +246,15 @@ body{{position:relative;font-family:{font};font-weight:800;color:#fff;background
 .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,5,36,.75) 0%,rgba(13,5,36,0) 20%,
 rgba(13,5,36,0) 38%,rgba(13,5,36,.82) 58%,rgba(13,5,36,.9) 80%,rgba(13,5,36,.7) 100%)}}
 .show{{position:absolute;{side}:70px;top:90px;font:600 38px/1 {font};color:rgba(255,255,255,.85)}}
-.show i{{display:inline-block;width:14px;height:14px;border-radius:50%;background:{GOLD};margin-inline-end:16px;vertical-align:middle}}
+.show i{{display:inline-block;width:14px;height:14px;border-radius:50%;background:{gold};margin-inline-end:16px;vertical-align:middle}}
 .edge2{{position:absolute;{side}:70px;text-shadow:0 6px 30px rgba(0,0,0,.6);white-space:nowrap;{upper}}}
-.kicker{{font:700 64px/1 {font};color:{GOLD}}}
+.kicker{{font:700 64px/1 {font};color:{gold}}}
 .head{{font-size:{size}px;line-height:1.2;font-weight:800}}
-.h2{{color:{GOLD}}}
-.rule{{position:absolute;{side}:70px;width:180px;height:10px;background:{GOLD}}}
+.h2{{color:{gold}}}
+.rule{{position:absolute;{side}:70px;width:180px;height:10px;background:{gold}}}
+.face{{position:absolute;{"left" if rtl else "right"}:-40px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}}
+.lang{{position:absolute;right:70px;font:700 40px/1 {font};color:#fff;border:3px solid {gold};padding:10px 18px;
+background:rgba(13,5,36,.55)}}
 .pill{{position:absolute;left:60px;font-size:44px;line-height:1;letter-spacing:.04em;color:#fff;background:#e5121f;
 padding:14px 24px;transform:rotate(-3deg);box-shadow:0 8px 0 #000}}
 </style></head><body dir="{"rtl" if rtl else "ltr"}">{body}</body></html>"""
@@ -227,10 +266,10 @@ SHOW_AR, SHOW_EN = "أسبوع الذكاء الاصطناعي", "AI This Week"
 
 def cover_html(style: str, title: str, number: tuple[str, str] | None = None, obj: str = "spark",
                face_png: bytes | None = None, breaking: bool = True, rtl: bool = False,
-               footage: bytes | None = None) -> str:
+               footage: bytes | None = None, accent: str = "", lang_tag: bool = False) -> str:
     """One cover as an HTML page for the card renderer."""
     if style == "footage" and footage:
-        return footage_html(title, footage, breaking, rtl)
+        return footage_html(title, footage, breaking, rtl, accent=accent, face_png=face_png, lang_tag=lang_tag)
     a, b = split_title(title)
     upper = "" if rtl else "text-transform:uppercase;"
     # founder 2026-12-15: Arabic covers say «عاجل», English ones BREAKING
@@ -345,13 +384,17 @@ def cover_footage(out_dir: Path) -> bytes | None:
         return None
 
 
-def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path, rtl: bool = False) -> None:
+def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path, rtl: bool = False,
+           cfg: dict[str, Any] | None = None) -> None:
     """A cover beside each Short in `made` (shorts.build's records), which gain `cover` and `cover_style`.
     Only a breaking Short (a `-brk-` folder) carries the red tag: an explainer or an episode's Short is not news.
     `tag: none` in its shorts.yaml drops the tag from a story posted days later (founder 2026-12-15)."""
     breaking = "-brk-" in out_dir.name and str(_own_yaml(out_dir).get("tag", "")).strip().lower() != "none"
     wanted = wanted_styles(out_dir)
     face = FACE.read_bytes() if FACE.exists() else None
+    cover_cfg = (((cfg or {}).get("post") or {}).get("shorts") or {}).get("cover") or {}
+    topic_words = ((cfg or {}).get("social") or {}).get("topic_words") or {}
+    face_here = bool(face) and wants_face(out_dir, int(cover_cfg.get("face_every", 3)))
     footage: list[bytes | None] = []                 # fetched once, and only when some Short wants it
     for m in made:
         title = str(m.get("title") or "")
@@ -363,11 +406,17 @@ def render(renderer: Any, made: list[dict[str, Any]], script: str, out_dir: Path
                 footage.append(cover_footage(out_dir))
         frame = footage[0] if footage else None
         style = "footage" if frame else style_for(part, "" if want == "footage" else want, have_face=bool(face))
-        page = cover_html(style, title, opening_number(part), object_for(title, part), face if style == "face" else None,
-                          breaking=breaking, rtl=rtl, footage=frame)
+        topic = topic_for(title, part, topic_words) if style == "footage" else ""
+        with_face = style == "face" or (style == "footage" and face_here)
+        page = cover_html(style, title, opening_number(part), object_for(title, part), face if with_face else None,
+                          breaking=breaking, rtl=rtl, footage=frame,
+                          accent=ACCENTS.get(topic, "") if cover_cfg.get("topic_accent", True) else "",
+                          lang_tag=bool(cover_cfg.get("lang_tag", True)))
         name = Path(str(m["file"])).stem + "_cover.png"
         renderer.still(page, out_dir / "shorts" / name)
         m["cover"], m["cover_style"] = name, style
+        if style == "footage":
+            m["cover_topic"], m["cover_face"] = topic, bool(face and face_here)
         jpeg_copy(out_dir / "shorts" / name)
 
 

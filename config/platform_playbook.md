@@ -17,6 +17,7 @@ founder's word.
 | One clip per 20 h across the queue; the other language 24 h later | Instagram review 2026-12-13 | `social.min_gap_hours`, `twin_gap_hours` |
 | The opening (A/B/C) is under test until 23 Dec; the winner becomes `post.shorts.hook_variant` | TikTok review, test 1 | `post.shorts.hook_test` |
 | Breaking Shorts on security and money stories first; another topic needs 3 outlets | Channel review 2026-12-15: 2-10x the views of launches on TikTok, Facebook, YouTube Shorts (founder: "shift the mix") | `breaking.prefer_topics`, `other_topics_min_sources` |
+| Footage covers carry one accent per topic (security orange-red, money green, else gold), an EN / عربي tag, and the presenter on one story in three | Founder 2026-12-17 from the TikTok grid; one cover file serves every platform, so it is listed here | `short_cover.ACCENTS`, `post.shorts.cover.{topic_accent,lang_tag,face_every}` |
 
 ## TikTok
 
@@ -45,23 +46,19 @@ question), so it is built after test 1 decides the opening.
 If no opening lifts watch time, the next test is a 15 s face-to-camera phone clip of the founder. If Arabic stays near
 340 views whatever the opening, Arabic is a steady baseline, not a growth lever.
 
-### Covers (plan, 17 Dec; not built)
+### Covers (founder 2026-12-17)
 
-Finding (founder, 17 Dec): the TikTok profile grid shows near-identical tiles. TikTok uses the first frame as the cover
-when none is set (developers.tiktok.com, Direct Post `video_cover_timestamp_ms`), and the Buffer route sends none, so
-every tile is the opening title card. The For You feed autoplays (99% of TikTok views), so covers matter mainly on the
-profile and in search, where visitors decide to follow (56 followers on 17 Dec). Priority: medium-low, cheap.
+The TikTok grid showed near-identical tiles: TikTok used each Short's first frame, because the Buffer route sent
+no cover. The For You feed autoplays (99% of views), so covers matter on the profile and in search.
 
-1. **Same cover rule as the other platforms:** the 15 Dec footage cover (the Short's own b-roll, company in gold, one
-   or two lines) is the TikTok cover too, so the cover no longer depends on the opening under test.
-2. **Route, to check live before building:** Buffer's API documents a `thumbnailUrl` on a video asset; its help pages
-   say TikTok covers can only be a frame of the video. Try `thumbnailUrl` = `cover_jpg_url` on one post and read the
-   tile. If it does not land, use a frame: place the cover as a single frame inside the end card and point TikTok at
-   it (own app: `video_cover_timestamp_ms`; Buffer: its frame setting, if the API exposes one). Never as the first
-   frame: that is the opening under test.
-3. **Open for the founder:** whether the cover also carries the presenter's face and an EN/AR tag, and one accent
-   colour per topic (security, money). Recommended, not decided.
-4. **Measure:** profile views against new followers in TikTok Studio, the two weeks before and after.
+| Rule | Enforced in |
+|---|---|
+| The 15 Dec footage cover is the TikTok cover too, so it no longer depends on the opening under test | `buffer_tiktok_poster` sends `cover_jpg_url` as Buffer's `thumbnailUrl`; refused, the post goes without it |
+
+To check on the first post: does the TikTok tile show the cover? If Buffer's `thumbnailUrl` does not reach TikTok,
+the next step is a cover frame inside the end card with TikTok pointed at it (never the first frame, the opening
+under test). Measure: TikTok Studio profile views against new followers, two weeks before and after. The cover's
+design (accent, tag, presenter) is under "Every platform" above.
 
 ## YouTube
 
