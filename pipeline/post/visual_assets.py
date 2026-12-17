@@ -1412,6 +1412,23 @@ def library_violet(key: str, url: str, info: dict[str, dict]) -> bool:
     return "violet" in key.lower() or (info.get(url) or {}).get("ground") == "violet"
 
 
+# A clip whose measured mean brightness (catalogue `luma`, 0-255, scripts/broll_catalog.py --measure-luma) is under this
+# is dark: night scenes, studios, server halls. On the paper theme it plays only as a full-screen shot (founder
+# 2026-12-16), like the clips made on the house violet ground (2026-12-13).
+DARK_LUMA = 70.0
+
+
+def library_dark(key: str, url: str, info: dict[str, dict]) -> bool:
+    """A dark clip: made on the house violet ground (library_violet), or measured darker than DARK_LUMA. On a light
+    theme it plays only full-screen (stock_clip fills the frame), never framed or inset on the paper. The 17 clips made
+    in code were the only ones marked until 2026-12-16; the Blender and HeyGen night scenes are now marked by
+    measurement (the agent training room 14, the Qatar bay 25 of 255)."""
+    if library_violet(key, url, info):
+        return True
+    luma = (info.get(url) or {}).get("luma")
+    return isinstance(luma, (int, float)) and luma < DARK_LUMA
+
+
 # Words of a library key that describe its look, or name no subject on their own ("data" in "data center", "AI"): a
 # stock search and a clip share a subject only through the other words (2026-12-12, library-first stock shots).
 LIBRARY_LOOK = {"data", "blue", "violet", "gold", "golden", "cyan", "magenta", "orange", "amber", "pink", "white", "dark",
