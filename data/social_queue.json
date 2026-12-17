@@ -3943,8 +3943,12 @@
         "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued",
-        "note": "waits: tiktok slot Thu 13:00 UTC"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-17T16:26:38Z",
+        "buffer_id": "6b240d424185d867b42f173d",
+        "url": "https://tiktok.com/@aithisweek/video/7720310238573759750",
+        "via": "buffer"
       },
       "linkedin": {
         "status": "posted",
@@ -3997,7 +4001,8 @@
       }
     },
     "after": "2026-12-14-brk-meta-whatsapp-instagram-outage-en#1",
-    "after_minutes": 0
+    "after_minutes": 0,
+    "held": "2026-12-16-brk-google-gemini-titanium-en#1 went out Thu 12:30 UTC; one clip per 20 h"
   },
   {
     "id": "2026-12-15-brk-ai-encryption-weaknesses-ar#1",
