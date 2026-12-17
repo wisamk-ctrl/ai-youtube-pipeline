@@ -12,18 +12,18 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: The sticker price]
 
-[Visual: stock sales rep presenting a software quote to a client]
+[Visual: title First: the showroom price]
 First, the price you see in the showroom.
 
 Think of buying AI like buying cars for a company fleet.
-[Visual: stock comparing software price quotes on a laptop]
+[Visual: list The real cost | Fuel | Insurance | Roads | Driver training | Inspections]
 The sticker price is what you compare in the showroom. [Pause] The real cost is fuel, insurance, roads, driver training and inspections.
 [Visual: stock executives discussing costs around a boardroom table]
 Keep that picture in mind for the next few minutes.
 
 [Visual: stock office workers using laptops at their desks]
 The sticker price is usually a seat licence.
-[Visual: stock employee logging into a software account]
+[Visual: title A seat: a fixed monthly fee per person]
 That is a fixed monthly fee for each person allowed to use the tool.
 
 [On-Screen Text: List prices, US pages, as of late November 2026. Prices change and differ by country and contract.]
@@ -34,7 +34,7 @@ As of late 2026, Microsoft's US page lists Microsoft 365 Copilot for large compa
 at 30 dollars per user per month, paid yearly.
 [Visual: stock office productivity software on a laptop screen]
 And that sits on top of a separate Microsoft 365 licence you must already have.
-[Visual: stock annual subscription renewal form on a laptop]
+[Visual: title How you pay is part of the price]
 The same page shows a higher price for paying monthly than for paying yearly. How you pay is part of the price.
 
 [Visual: source 94a06023ee]
@@ -66,7 +66,9 @@ would now pay 14.
 [Visual: stock contract renewal date circled on a printed agreement]
 The new price applied to new customers the next day. Existing customers moved from March 2025, or at renewal.
 [Visual: title Add-on, capped seat, or built in?]
-So these offers are not the same thing. One is an add-on to an existing licence. One is a seat with a usage cap. One is AI folded into the office suite.
+So these offers are not the same thing.
+[Visual: list Three different offers | An add-on to a licence | A seat with a usage cap | AI folded into the suite]
+One is an add-on to an existing licence. One is a seat with a usage cap. One is AI folded into the office suite.
 [Visual: stock procurement analyst comparing three software offers side by side]
 Comparing them on the monthly figure alone compares different products.
 
@@ -81,14 +83,14 @@ Microsoft presents these as projected results, from a study the vendor commissio
 
 [Visual: stock Dubai business district skyline at dusk]
 For us in the Gulf, remember these are US list prices. [Pause]
-[Visual: stock Riyadh skyline at night]
+[Visual: list What a firm pays depends on | Country | Currency | Contract]
 What a firm in Riyadh or Dubai pays depends on its country, currency and contract.
 [Visual: stock procurement negotiation across a meeting table]
 IDC, a market research firm, looked at real deals. [Pause]
 [Visual: number 70 per cent | top of IDC's discount range on the same product]
 It says discounts on the same product range from zero to 70 per cent.
 
-[Visual: stock invoice reviewed at a desk, close-up]
+[Visual: title The seat is not always the whole bill]
 But the seat is not always the whole bill.
 [Visual: title Usage charges beyond the licence fee]
 Microsoft's page warns that some AI features "may result in charges based on usage, beyond your license fees." [Pause]
@@ -140,8 +142,10 @@ To make that concrete: one such server holds eight NVIDIA H200 chips. In most re
 from about 34.61 to 39.80 dollars an hour.
 [Visual: title On-demand vs reserved]
 Techstrong also noted that these reserved blocks were left out of the 2025 cuts.
-[Visual: stock engineer booking cloud servers on a laptop]
-On-demand means paying by the hour with no commitment. Reserved means booking ahead at a locked-in rate. The two moved separately.
+[Visual: list Two ways to pay for compute | On-demand: hourly, no commitment | Reserved: booked ahead, locked rate]
+On-demand means paying by the hour with no commitment. Reserved means booking ahead at a locked-in rate.
+[Visual: title The two moved separately]
+The two moved separately.
 
 So cloud GPU prices move in both directions. Fuel, not a fixed price.
 
@@ -149,7 +153,7 @@ So cloud GPU prices move in both directions. Fuel, not a fixed price.
 
 [Visual: stock data center building in the desert]
 For us in the Gulf, the question is also where the chips sit.
-[Visual: stock senior executives answering a survey on tablets]
+[Visual: title Deloitte: a 2026 survey of senior leaders]
 Deloitte, the professional services firm, surveyed senior leaders in 2026. [Pause]
 [Visual: number 74 per cent | say data residency and in-region compute matter, Deloitte 2026]
 74 per cent said data residency and in-region compute are at least moderately important.
@@ -157,7 +161,7 @@ Deloitte, the professional services firm, surveyed senior leaders in 2026. [Paus
 Data residency means where your data is stored; in-region compute means computing power located nearby. [Pause]
 [Visual: number 100 per cent | Abu Dhabi sovereign cloud adoption goal]
 Abu Dhabi's government strategy aims for 100 per cent sovereign cloud adoption.
-[Visual: stock Abu Dhabi government buildings at dusk]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 That means cloud services kept under national control.
 
 [Pause]
@@ -177,12 +181,12 @@ IDC expects capacity to catch up with demand around 2029. It says that should br
 Gartner adds a twist. It says generative AI is "firmly in the Trough of Disillusionment in 2026".
 [Visual: stock disappointed team after a project review meeting]
 That is Gartner's name for the stage when early excitement fades and results disappoint.
-[Visual: stock executives approving a budget in a boardroom]
+[Visual: list Gartner: risks not deterring buyers | Lock-in | Data sovereignty | Run-away costs]
 Yet Gartner says risks like lock-in, data sovereignty and run-away costs are not deterring buyers. Spending keeps rising anyway.
 
 [Pause]
 
-[Visual: stock worried manager reviewing costs at a desk]
+[Visual: number almost 1,600 | technology leaders surveyed by IDC, 2026]
 Budgets slip here too. IDC surveyed almost 1,600 technology leaders worldwide in 2026. [Pause]
 [Visual: number 76 per cent | said AI agent spending ran over forecast]
 76 per cent said their spending on AI agents ran over forecast.
@@ -204,7 +208,7 @@ Now the part of the bill that sits below the waterline.
 Start with data. In a 2024 Gartner survey of data leaders, [Pause]
 [Visual: number 63 per cent | of data leaders lacked, or weren't sure of, AI-ready data practices]
 63 per cent did not have, or weren't sure they had, the right data practices for AI.
-[Visual: stock data engineers cleaning a database]
+[Visual: title Gartner, early 2025: projects without AI-ready data]
 In early 2025, Gartner made a prediction about AI projects without AI-ready data. [Pause]
 [Visual: number 60 per cent | of AI projects without AI-ready data abandoned through 2026]
 It said organisations would abandon 60 per cent of them through 2026. [Pause]
@@ -245,7 +249,7 @@ And not every agent on offer is new. Gartner warns of "agent washing", existing 
 [Visual: number about 130 | of thousands of agentic AI vendors are real, per Gartner]
 It estimates only about 130 of the thousands of agentic AI vendors are real.
 
-[Visual: stock cybersecurity operations center with analysts]
+[Visual: title Insurance: security and compliance]
 Then insurance: security and compliance.
 
 [Visual: title IBM Cost of a Data Breach, 2025]
@@ -270,13 +274,13 @@ In the Middle East, IBM says the average breach cost [Pause]
 was 27 million Saudi riyals in 2025.
 [Visual: number 38 per cent | had formal AI governance policies]
 Only 38 per cent of surveyed organisations in the region had formal AI governance policies.
-[Visual: stock compliance team drafting a policy document]
+[Visual: number 24 per cent | were developing them]
 Another 24 per cent were developing them.
-[Visual: stock bank trading floor in a Gulf financial district]
+[Visual: title For a bank, the sector matters]
 For a bank in the region, the sector matters. IBM found finance had the highest cost, [Pause]
 [Visual: number 34 million Saudi riyals | average breach cost, Middle East financial sector, 2025]
 at 34 million Saudi riyals.
-[Visual: stock understaffed security operations desk at night]
+[Visual: title Security staff shortages raised breach costs]
 It also found that shortages of security staff raised the average breach cost in the region.
 
 [Pause]
@@ -302,17 +306,21 @@ And there are inspections: who checks the AI is working? Deloitte found [Pause]
 [Visual: number 23 per cent | say accountability is unclear when AI causes a bad outcome]
 23 per cent of companies say accountability is unclear when AI causes a bad outcome.
 [Visual: title BCG: most firms don't track AI's financial results]
-Measurement is part of the inspection too. BCG, the Boston Consulting Group, found most companies do not track financial measures of their AI initiatives. Without inspections, nobody knows if the car is worth its running costs.
+Measurement is part of the inspection too. BCG, the Boston Consulting Group, found most companies do not track financial measures of their AI initiatives.
+[Visual: title Without inspections, nobody knows]
+Without inspections, nobody knows if the car is worth its running costs.
 
 [Section: People take 70 per cent of the effort]
 
-[Visual: stock employees in a training workshop]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 Now the line that takes the most effort: the drivers.
 
 [On-Screen Text: BCG 10-20-70: 10% algorithms · 20% data and technology · 70% people, processes, culture]
 
 [Visual: title BCG: ten-twenty-seventy]
-BCG studies what top AI performers do differently. In its January 2025 report, it calls their pattern ten-twenty-seventy. [Pause] About 10 per cent of the effort goes on algorithms, the AI itself. About 20 per cent goes on data and technology. [Pause]
+BCG studies what top AI performers do differently. In its January 2025 report, it calls their pattern ten-twenty-seventy. [Pause]
+[Visual: list Where the effort goes | About 10%: algorithms | About 20%: data and technology]
+About 10 per cent of the effort goes on algorithms, the AI itself. About 20 per cent goes on data and technology. [Pause]
 [Visual: number 70 per cent | people, processes and culture]
 And 70 per cent goes on people, processes and culture.
 
@@ -327,7 +335,7 @@ Nearly three-quarters of them fundamentally redesigned workflows. Among other re
 
 [Visual: title Focus: 3.5 use cases vs 6.1]
 Focus is a people cost too. BCG found leaders pursue fewer use cases, about 3.5 on average, against 6.1 for others.
-[Visual: stock small team concentrating on one project board]
+[Visual: title BCG: leaders expect about twice the return]
 BCG says those leaders expect about twice the return on investment of other companies.
 
 [Pause]
@@ -339,13 +347,13 @@ only 35 per cent of AI capabilities will be built by IT teams. So much of the bu
 
 [On-Screen Text: Abu Dhabi digital strategy: AED13 billion · Saudi SAMAI: 1 million citizens]
 
-[Visual: stock Abu Dhabi government office tower]
+[Visual: title Abu Dhabi: a digital strategy for 2025 to 2027]
 Our region offers some public examples. Abu Dhabi's Department of Government Enablement runs a digital strategy for 2025 to 2027. [Pause]
 [Visual: number 13 billion dirhams | Abu Dhabi digital strategy, 2025 to 2027]
 It is backed by 13 billion dirhams. Abu Dhabi has more than 30,000 government employees. [Pause]
 [Visual: number over 95 per cent | had completed AI training]
 In September 2025, the department said over 95 per cent of them had completed AI training,
-[Visual: stock government officials in a modern meeting room]
+[Visual: title A Chief Data and AI Officer in every entity]
 and every government entity had a Chief Data and AI Officer.
 [Visual: number over 100 | AI use cases across more than 40 Abu Dhabi government entities]
 It also said over 100 AI use cases were running across more than 40 government entities.
@@ -371,11 +379,11 @@ He said that is 9 per cent of the working-age population. SDAIA said it had also
 This next part is my personal view, and nothing here is investment advice. [Pause]
 [Visual: stock government staff attending an AI training class]
 After 25 years in enterprise software in this region, I'm proud to see governments here treat training as part of the AI bill. [Pause]
-[Visual: stock empty training room with chairs]
+[Visual: title Training is often overlooked]
 In my experience, training is often overlooked.
 [Visual: stock employee trying new software alone at a desk]
 Many buyers think their people will learn just by using the tool. [Pause]
-[Visual: stock corporate training session in a large company]
+[Visual: title Large companies tend to plan for training]
 Large companies tend to plan for training.
 [Visual: stock small business office with a few staff]
 Smaller ones often forget it.
@@ -390,7 +398,7 @@ So my question for you is this: in your last AI budget, what share went to peopl
 
 [Section: Where the money is lost, and found]
 
-[Visual: stock analysts discussing survey results in an office]
+[Visual: title Money lost and money made]
 Finally, what the surveys say about money lost and money made.
 
 [On-Screen Text: Predictions, not measurements: Gartner, 30% of GenAI projects abandoned after proof of concept (by end-2025)]
@@ -412,7 +420,7 @@ Its reasons were escalating costs, unclear business value or inadequate risk con
 
 [Pause]
 
-[Visual: stock CIO presenting an IT budget to the board]
+[Visual: title Why are costs so hard to predict?]
 Why are costs so hard to predict? In a 2024 Gartner survey of chief information officers, [Pause]
 [Visual: number more than 90 per cent | of CIOs say managing cost limits AI value, Gartner 2024]
 more than 90 per cent said managing cost limits their ability to get value from AI.
@@ -425,7 +433,7 @@ For the most ambitious projects, the ones that change a business model, Gartner 
 In January 2026, Gartner also looked ahead to 2030. [Pause]
 [Visual: number more than 3 dollars | per resolved case, AI customer service in 2030]
 It predicted AI customer service will then cost more than 3 dollars per resolved case.
-[Visual: stock call center staff at desks]
+[Visual: title Higher than many offshore human agents]
 It says that is higher than many offshore human agents.
 [Visual: stock power cables and cooling units in a data center]
 Its reasons include rising data-centre costs and vendors moving from subsidised growth to profitability.
@@ -442,7 +450,7 @@ BCG also says 70 per cent of AI's potential value sits in the core business, not
 
 [Pause]
 
-[Visual: stock investment committee reviewing AI project returns]
+[Visual: title IDC's finding]
 IDC found [Pause]
 [Visual: number 15 per cent | saw AI returns above 100 per cent, IDC 2026]
 only 15 per cent had more than doubled their money on AI.
@@ -467,12 +475,12 @@ IDC goes further. In its August 2026 survey, 19 per cent had no formal way to se
 Only 9 per cent rated their AI FinOps practice fully mature.
 [Visual: title FinOps: finance and engineering managing cloud spend together]
 FinOps is the practice of managing cloud and AI spending as it happens, the way a fleet manager tracks fuel per kilometre.
-[Visual: stock department head presenting savings while finance looks concerned]
+[Visual: number 66 per cent | fund AI so one department shows savings (IDC)]
 IDC also found 66 per cent fund AI so that one department can show savings, while the company loses money on the same work.
 [Visual: title AI cost can exceed the labour it replaces]
 Deloitte warns that "the cost of the AI can stealthily exceed the cost of the labor it replaces."
 
-[Visual: stock CFO reviewing documents in a boardroom]
+[Visual: title Finance chiefs are noticing]
 Finance chiefs are noticing. IDC says chief financial officers are now involved in [Pause]
 [Visual: number 61 per cent | of AI funding decisions involve CFOs, IDC]
 61 per cent of AI funding decisions.
@@ -487,8 +495,10 @@ In our region, the spending keeps growing. IDC says AI spending in the Middle Ea
 It projects 14.6 billion by 2028.
 [Visual: title "From proof of concept to proof of value"]
 IDC says organisations in the region are moving "from proof of concept to proof of value". The question shifts from "does it work?" to "does it pay?"
-[Visual: stock CEOs in a leadership meeting in a Gulf office]
-And in January 2026, PwC, the professional services firm, found more than a third of Middle East and Gulf CEOs integrate AI into their offerings. Globally, it was fewer than one in five.
+[Visual: title PwC, January 2026: Middle East and Gulf CEOs]
+And in January 2026, PwC, the professional services firm, found more than a third of Middle East and Gulf CEOs integrate AI into their offerings.
+[Visual: number fewer than 1 in 5 | CEOs globally (PwC)]
+Globally, it was fewer than one in five.
 [Visual: stock data governance meeting in a corporate office]
 PwC also says regional CEOs increasingly see the need to strengthen data readiness and governance before scaling AI. That is the iceberg again.
 
@@ -496,11 +506,11 @@ PwC also says regional CEOs increasingly see the need to strengthen data readine
 
 [Visual: stock CFO reading a cost report at a desk]
 So what do these findings mean for a finance chief? [Pause]
-[Visual: stock engineers running a load test on servers]
+[Visual: title Gartner: test how costs scale]
 Gartner advises trials that test how costs scale, not just whether the technology works. Put that next to IDC's finding on expiring credits, and three questions follow. [Pause]
 [Visual: title Cost per task?]
 What does this cost per task?
-[Visual: stock busy data center running at full load]
+[Visual: title What happens when usage triples?]
 What happens when usage triples?
 [Visual: title Which credits expire, and when?]
 And which credits expire, and when?
@@ -511,7 +521,7 @@ Three things to remember.
 
 [Visual: title 1. The licence is the sticker price]
 One: the licence is the sticker price.
-[Visual: stock cloud servers scaling up animation]
+[Visual: title Usage charges move with demand, both ways]
 Usage charges and rented computing move with demand, in both directions.
 
 [Pause]
@@ -527,7 +537,7 @@ Data, integration, security and monitoring are where the surveys found the gaps.
 Three: people take the most effort.
 [Visual: stock trainer coaching staff on new software]
 BCG's top performers put about 70 per cent of their effort there.
-[Visual: stock manager comparing two project proposals]
+[Visual: title No cost per task, no way to compare]
 And if you can't see your cost per task, you can't tell a good use case from an expensive one.
 
 [Pause 2s]
