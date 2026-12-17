@@ -21,7 +21,7 @@ First stop: Qatar, which writes big cheques and also builds its own Arabic model
 Qatar's national AI strategy started in a research lab.
 [Visual: stock research team discussing a plan around a table]
 The Qatar Computing Research Institute, or QCRI, wrote the blueprint, and the government announced it in October 2019. [Pause]
-[Visual: stock government officials and scientists in a meeting room]
+[Visual: title Written jointly: a government and a research institute]
 The ministry called it the first strategy of its kind written jointly by a government and a research institute.
 [Visual: title Six pillars]
 The strategy rests on six pillars. They range from talent and access to data, to jobs and AI ethics.
@@ -54,7 +54,7 @@ It covers Qatar and some international markets. [Pause]
 Brookfield's chief executive, Bruce Flatt, called it the firm's first AI infrastructure investment in the Middle East.
 [Visual: title Integrated Compute center]
 The plans include fully integrated AI facilities, and an "Integrated Compute center" to widen the region's access to high-performance computing.
-[Visual: stock engineers walking through a high-performance computing hall]
+[Visual: stock GPU server racks close-up, violet and gold]
 High-performance computing means large clusters of chips that train and run AI models. [Pause]
 [Visual: number up to 100 billion dollars | Brookfield's global AI infrastructure programme]
 Brookfield calls the deal a cornerstone of a global programme that aims to mobilise up to 100 billion dollars.
@@ -73,7 +73,7 @@ The latest, in May 2026, valued Anthropic at 965 billion dollars, by the fund's 
 The fund's first round, in September 2025, valued the company at 183 billion dollars.
 [Visual: title Valuation: the price of the whole company]
 A valuation is the price investors put on the whole company when they buy in. It is not cash the company holds.
-[Visual: stock financial analyst studying technology portfolio charts]
+[Visual: list The fund's partners, by field | AI | Software | Computing | Digital infrastructure]
 The fund says its strategy is to partner with technology companies across AI, software, computing and digital infrastructure.
 
 [Pause]
@@ -111,8 +111,10 @@ Its model card lists Modern Standard Arabic, plus Gulf, Levantine and Egyptian d
 QCRI announced Fanar 2.0 in December 2025, with 27 billion parameters.
 [Visual: title Fanar 2.0: text, images, speech, poetry]
 Middle East AI News reports that the 2.0 family covers text, images, speech and even Arabic poetry.
-[Visual: stock AI researcher training a model on GPU servers]
-In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later. As of early December, Fanar's own website lists Fanar 3.0 as in progress, with some parts already live.
+[Visual: title Fanar 3.0: due a year later, said in December 2025]
+In December 2025, QCRI's executive director, Dr Ahmed Elmagarmid, said Fanar 3.0 was due a year later.
+[Visual: title Fanar's website: 3.0 in progress, parts already live]
+As of early December, Fanar's own website lists Fanar 3.0 as in progress, with some parts already live.
 
 [Pause]
 
@@ -172,7 +174,7 @@ Microsoft says it gives government entities, startups, developers and students h
 
 [Pause]
 
-[Visual: stock Kuwait City towers at dusk]
+[Visual: title Kuwait: the wealth fund looks abroad]
 Kuwait's wealth fund also looks abroad.
 [Visual: source 82590b597d]
 In June 2025, the trade publication DatacenterDynamics, citing Bloomberg, reported a move by the Kuwait Investment Authority. [Pause]
@@ -208,7 +210,7 @@ And a bill to create a public authority for AI lapsed when the National Assembly
 
 [Pause]
 
-[Visual: stock Manama Bahrain skyline at night]
+[Visual: title Bahrain: rules first]
 Bahrain went rules first.
 [Visual: title National Policy for the Use of AI]
 In July 2025, its Information and eGovernment Authority launched a National Policy for the Use of AI.
@@ -223,12 +225,12 @@ The policy has four pillars: legal compliance, adoption, public awareness, and c
 It ties AI use to Bahrain's Personal Data Protection Law.
 [Visual: title State documents and open data]
 It also points to the law on protecting state information and documents, and to the Open Data Policy.
-[Visual: stock government service centre staff helping citizens at desks]
+[Visual: title The aim: responsible, secure AI in government]
 The authority's chief executive described the aim as responsible, secure AI use that makes government more efficient.
 
 [Pause]
 
-[Visual: stock Muscat Oman city with mountains]
+[Visual: title Oman: building national pieces]
 Oman is building national pieces.
 [Visual: stock government officials at a technology programme meeting]
 In September 2024, it launched a national AI programme running to 2026.
@@ -342,7 +344,7 @@ At the same Cairo event, Egypt also showed AI tools in its Digital Egypt platfor
 
 [Pause]
 
-[Visual: stock Amman citadel hill view of the city]
+[Visual: title Jordan: the lesson is tracking]
 Jordan's lesson is tracking.
 [Visual: number 68 projects | Jordan's AI plan, 2023 to 2027]
 Jordan's AI plan started in 2023 and runs to 2027. It has 68 projects.
@@ -373,7 +375,7 @@ A National Council for Future Technology coordinates the work.
 
 [Pause]
 
-[Visual: stock Arabic articles being edited on a laptop]
+[Visual: title Mawdoo3: a private-sector example from Jordan]
 Jordan also has a private-sector example: Mawdoo3, a company focused on Arabic AI and large language models.
 [Visual: number more than 200 | Arabic websites owned by Mawdoo3]
 It owns more than 200 Arabic websites, and has built its own language tools.
@@ -454,13 +456,13 @@ Selçuk Bayraktar, of Baykar, said it was built to understand texts from Turkic 
 
 [Visual: number 7.4 billion parameters | Kumru, from VNGRS]
 Kumru, from the startup VNGRS, has 7.4 billion parameters.
-[Visual: stock consumer graphics card being installed in a PC]
+[Visual: stock CPU, GPU, TPU and phone NPU chips on lab bench]
 VNGRS says it runs on a consumer graphics card with 16 gigabytes of memory.
-[Visual: stock on-premises server room inside a bank office]
+[Visual: stock sealed steel vault cabinet beside a lit glass server cabinet]
 That suits regulated sectors that need AI on their own premises.
 [Visual: title Early test version, viral wrong answers]
 Kumru also shows how early versions can stumble. Its early test version went viral for wrong answers.
-[Visual: stock developer reviewing chatbot test results on a laptop]
+[Visual: title Built on the design of Meta's Llama 3]
 The news site Türkiye Today notes that it is built on the design of Meta's Llama 3 model.
 
 [Pause]
@@ -478,7 +480,7 @@ The aim is to keep the data in Türkiye.
 
 [Pause]
 
-[Visual: stock Istanbul Bosphorus bridge at night]
+[Visual: title Türkiye: building its own models, not only renting]
 Why does this matter for the region? Türkiye is choosing to build its own models, not only rent them.
 [Visual: stock Doha skyline at dusk]
 It is the same rent-and-build choice we saw in Qatar.
@@ -505,7 +507,7 @@ The roadmap has three pillars: sovereignty and trust, innovation and competitive
 The work runs through a network of AI institutes called JAZARI.
 [Visual: title JAZARI: ROOT · Smart City · EduTech · Industrie X.0]
 They include JAZARI ROOT, plus institutes for smart cities, education technology and industry.
-[Visual: stock multilingual team working on language datasets]
+[Visual: list The institute's languages | Arabic | French | Darija | Amazigh]
 The central institute will work on AI in Arabic, French, Darija, which is Morocco's spoken Arabic, and Amazigh, the language of Morocco's Amazigh people.
 [Visual: stock people talking in a Moroccan market street]
 The government wants a large local model that understands Darija and Amazigh.
@@ -555,7 +557,7 @@ This next part is my personal view.
 
 [Visual: stock cloud servers and local servers side by side in a data hall]
 On models, I don't think it's either-or. Renting a global cloud gets you moving quickly.
-[Visual: stock family talking together at home in Arabic, natural light]
+[Visual: list A national model earns its place | When it understands how people speak | When sensitive data must stay home]
 A national model earns its place when it understands how people actually speak, and when sensitive data must stay at home.
 
 [Pause]
@@ -573,7 +575,7 @@ That's my view. I'd like to hear yours.
 
 [Section: The bottom line]
 
-[Visual: stock aerial view of a Gulf city at dusk]
+[Visual: title Three things to remember]
 Three things to remember.
 
 [Visual: title Different paths]
@@ -590,7 +592,7 @@ They rent global compute, and they build their own models in their own language 
 
 [Visual: title Delivery is the test]
 Three: the plans are big, but many pieces are still announced or planned.
-[Visual: stock people using a new digital public service at a kiosk]
+[Visual: list The real test | Delivery | Whether people use it]
 The real test is delivery, and whether people use what gets built.
 
 [Pause 2s]

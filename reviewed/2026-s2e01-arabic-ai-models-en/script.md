@@ -16,7 +16,7 @@ Hi everyone, welcome to AI This Week. I'm Wissam Kishek. I've spent 25 years in 
 
 [Section: Why Arabic breaks AI]
 
-[Visual: stock Arabic keyboard close-up]
+[Visual: title Five problems]
 Every model in this episode tries to solve five problems. Here they are. [Pause]
 
 The first problem is data.
@@ -39,15 +39,15 @@ That gap, between a model built for a language and one adapted to it, runs throu
 
 [Visual: stock Arabic street signs in a busy city]
 The second problem is that there is no single Arabic.
-[Visual: stock Arabic newspaper close-up]
+[Visual: title Modern Standard Arabic (MSA): the formal language]
 Modern Standard Arabic, or MSA, is the formal language.
 [Visual: stock students writing in a classroom]
 TII, Abu Dhabi's Technology Innovation Institute, says it is used mainly in writing, education and news. [Pause]
-[Visual: stock people talking in a busy market]
+[Visual: title Everyday speech: regional dialects]
 Everyday conversation happens in regional dialects.
 [Visual: stock binary data stream animation]
 They are underrepresented in training data. [Pause]
-[Visual: stock Emirati men talking in a Dubai cafe]
+[Visual: stock gold Arabic letters dissolving into a point-cloud embedding space]
 In TII's words, a model trained mainly on MSA "may understand every word of an Emirati sentence while still missing its intended meaning."
 
 [On-Screen Text: MSA at the centre | Gulf · Levantine · Egyptian · North African]
@@ -78,7 +78,7 @@ A tokeniser chops text into those pieces before the model reads them. [Pause]
 The AraToken paper says general-purpose tokenisers are trained mostly on English and Latin-script languages. With Arabic, they produce "inflated token sequences."
 [Visual: title Morphology: how words are built]
 The paper calls Arabic "morphologically rich". Morphology simply means how words are built from smaller parts.
-[Visual: stock Arabic words written on a whiteboard]
+[Visual: title One Arabic word, many fragments]
 One Arabic word can carry what English spreads across several words, so a tokeniser built for English breaks it into many fragments.
 
 [Visual: title An illustration, not a measurement]
@@ -123,7 +123,7 @@ It also dropped "saturated" tests: ones so easy that most models already scored 
 
 [Section: The UAE's two tracks: Jais and Falcon]
 
-[Visual: stock Abu Dhabi skyline aerial]
+[Visual: title Abu Dhabi: two teams, two roads]
 Now to Abu Dhabi, where two teams took two different roads. [Pause]
 
 Jais came first. [Pause]
@@ -131,7 +131,7 @@ Jais came first. [Pause]
 Inception, part of the Abu Dhabi AI group G42, released it as open source on 30 August 2023.
 [Visual: stock silicon wafer close-up]
 Inception built Jais with MBZUAI and with Cerebras, an American AI chipmaker. [Pause]
-[Visual: stock mountain peak at sunrise, aerial]
+[Visual: title Named after the UAE's highest peak]
 The name comes from the UAE's highest peak.
 [Visual: title Condor Galaxy 1: G42 and Cerebras]
 It was trained on Condor Galaxy 1, a supercomputer built by G42 and Cerebras for training models.
@@ -143,7 +143,7 @@ It learned from 116 billion Arabic tokens. [Pause]
 And from 279 billion English tokens, more than twice as many.
 [Visual: title An Arabic-first model, still fed mostly English]
 That is the data problem from the first chapter, in numbers: even an Arabic-first model needed English to fill its diet.
-[Visual: stock modern office towers in Abu Dhabi]
+[Visual: list Early users named at launch | Ministry of Foreign Affairs | ADNOC | Etihad Airways | First Abu Dhabi Bank | e&]
 Early users named at launch included the UAE Ministry of Foreign Affairs, ADNOC, Etihad Airways, First Abu Dhabi Bank and e&.
 
 [On-Screen Text: Jais 13B, 30 August 2023 | trained on 116B Arabic + 279B English tokens]
@@ -157,7 +157,7 @@ This time it also learned from computer code: 50 billion tokens of it, alongside
 Then, in the second half of 2024, Inception released a family of 20 open Jais models, Middle East AI News reports. [Pause]
 [Visual: number 590 million to 70 billion | parameters across the 2024 Jais family]
 They ranged from 590 million to 70 billion parameters.
-[Visual: stock row of different sized boxes on a warehouse shelf]
+[Visual: list Why a family of sizes? | Small: cheaper and faster | Large: holds more]
 Why so many sizes? A small model is cheaper and faster to run; a large one can hold more. A family lets each buyer pick the trade-off.
 
 [Visual: title Jais 2: December 2025]
@@ -174,7 +174,7 @@ That's our cashier, finally stocking the right denominations. [Pause]
 Its licence permits commercial use.
 [Visual: title Apache 2.0: a standard open licence]
 The licence is Apache 2.0, a standard open licence.
-[Visual: stock IT engineer installing software on a company server]
+[Visual: list What a company can do | Download the model | Run on its servers | Build products on it]
 In practice, a company can download the model, run it on its own servers, and build products on top of it. [Pause]
 [Visual: source ecdef8c287]
 The makers say the 70-billion model is, to their knowledge, the largest open Arabic-centric model trained from scratch.
@@ -193,7 +193,7 @@ The same card shows Jais 2 trailing both on English instruction-following.
 
 [On-Screen Text: AraGen (self-reported): Jais-2-70B 70.71% | Qwen2.5-72B 62.58% | Llama-3.3-70B 61.29%]
 
-[Visual: stock developer downloading AI models on a laptop]
+[Visual: stock open model library, glowing data cubes]
 Jais 3 arrived in October 2026, as a fleet of six open models.
 [Visual: number 900 million | parameters, smallest Jais 3]
 The smallest has 900 million parameters. [Pause]
@@ -218,7 +218,7 @@ Falcon took a different road.
 TII launched Falcon Arabic in May 2025.
 [Visual: number seven billion | parameters, the Falcon 3 base]
 It is built on the seven-billion-parameter version of Falcon 3. [Pause]
-[Visual: stock stack of Arabic newspapers]
+[Visual: title Native Arabic data, not translations]
 It was trained on native Arabic data, not translations.
 [Visual: number up to 10 times | its size, per TII]
 TII says it matches models up to 10 times its size.
@@ -267,7 +267,7 @@ TII said in May 2025 that Falcon had over 55 million downloads.
 
 [Section: Saudi Arabia: ALLaM and HUMAIN Chat]
 
-[Visual: stock Riyadh skyline at dusk]
+[Visual: title Riyadh: from a research lab to a consumer app]
 Next, Riyadh: from a research lab to a consumer app. [Pause]
 
 [Visual: stock researchers working at computers in a lab]
@@ -283,7 +283,7 @@ The idea is to teach a model Arabic as a "second language", training on mixed Ar
 The 7B model shows the order. It first learned from 4 trillion English tokens. [Pause]
 [Visual: number 1.2 trillion | mixed Arabic and English tokens, ALLaM-7B]
 Then it learned from 1.2 trillion tokens of mixed Arabic and English.
-[Visual: stock expat professional studying Arabic with a tutor]
+[Visual: title Learns Arabic, keeps its English]
 Think of a fluent English speaker who moves to Riyadh and learns Arabic on the job, without losing the English.
 [Visual: generated small glowing blocks joining a larger set of blocks, dark blue]
 The paper calls it vocabulary expansion: adding Arabic tokens to the model's vocabulary. It's the cashier fix again, done a different way.
@@ -342,7 +342,9 @@ Now to Doha, and then the rest of the field, from Abu Dhabi and beyond. [Pause]
 [Visual: stock university research lab with computers]
 Fanar is built by QCRI, Qatar Computing Research Institute, at Hamad Bin Khalifa University. [Pause]
 [Visual: source 73a0036d7e]
-The first version, released in December 2024 and described in a January 2025 paper, had two models: one trained from scratch, and one that started from Google's open Gemma 2 and kept learning.
+The first version, released in December 2024 and described in a January 2025 paper, had two models:
+[Visual: list Two models | Trained from scratch | Started from Gemma 2]
+one trained from scratch, and one that started from Google's open Gemma 2 and kept learning.
 [Visual: title Continual training]
 That second path is called continual training: taking a finished model and teaching it more, rather than starting from zero.
 [Visual: generated a traffic controller of light routing glowing particles into two neural networks, dark blue]
@@ -431,9 +433,9 @@ It's a reminder that, in practice, "Arabic" means many markets, each with its ow
 [Visual: title Who is actually best?]
 Now the question from the start. If almost every maker claims number one, who is actually best? [Pause]
 
-[Visual: stock engineers testing software on multiple monitors]
+[Visual: title Leaderboard: models ranked on shared tests]
 Leaderboards rank models on shared tests.
-[Visual: stock AI researchers collaborating at laptops]
+[Visual: list Open Arabic LLM Leaderboard | Launched May 2024 | By 2A2I | With TII, Hugging Face]
 The Open Arabic LLM Leaderboard launched in May 2024, from 2A2I, an Arabic AI research initiative, with TII and Hugging Face. [Pause]
 [Visual: number more than 700 | models submitted in under seven months]
 Within seven months, its organisers say, it received more than 700 models from over 180 organisations.
@@ -455,7 +457,7 @@ In January 2026, TII said Falcon-H1 Arabic leads the Open Arabic LLM Leaderboard
 The Jais 2 report claims leading results among the models it evaluated.
 [Visual: title Jais 3: MBZUAI's own table, October 2026]
 In October 2026, MBZUAI's Institute of Foundation Models published its own table, with a small Jais 3 ahead of similar-sized open rivals on Arabic. [Pause]
-[Visual: stock scientist checking test results on a laptop]
+[Visual: title Most scores are self-reported]
 Most of these scores are self-reported, so who measured them, and against what, matters.
 
 [Visual: title How a ranking ages]
@@ -464,7 +466,7 @@ Dates matter too, because rankings age fast. [Pause]
 TII's January 2026 comparison put its seven-billion model ahead of Fanar's first version.
 [Visual: source ce36e6f326]
 Fanar 2.0's model card came out in March 2026, after that comparison was made.
-[Visual: stock analyst comparing two printed reports side by side]
+[Visual: title True only against that day's version]
 So a "we beat them" claim is only true against the version that existed on the day it was measured.
 [Visual: stock checklist on a clipboard in an office]
 A ranking answers one narrow question. Your question as a buyer is usually a different one.
@@ -494,7 +496,7 @@ I'd rather see a team run five candidates on its own documents than read five pr
 When a Gulf government or bank chooses its AI, will it pick a home-grown Arabic model? [Pause]
 [Visual: stock digital globe with network connections]
 Or a global model that has simply got better at Arabic?
-[Visual: stock aerial view of a Gulf city at dusk]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 I don't think the answer will be the same everywhere.
 
 [Section: The bottom line]
@@ -518,12 +520,12 @@ Fanar adapts strong open models and wraps them in a platform. [Pause]
 
 [Visual: title 3. Read every claim carefully]
 Third, read every "number one" claim carefully.
-[Visual: stock researcher examining printed results at a desk]
+[Visual: list Ask of every claim | Who measured it? | When? | Against whom? | What the licence allows]
 The useful questions are who measured it, when, against whom, and what the licence allows. [Pause]
 
 [Pause 2s]
 
-[Visual: stock Abu Dhabi skyline at night]
+[Visual: list From Abu Dhabi | Jais | Falcon | K2]
 Jais, Falcon and K2 all come from Abu Dhabi.
 [Face]
 If this helped, give the video a like, then subscribe and tell me in the comments which model you'd test first.
