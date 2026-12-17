@@ -4236,21 +4236,50 @@
     },
     "posts": {
       "youtube": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-17T12:30:13Z",
+        "url": "https://youtube.com/shorts/7oXhDHNHbYw",
+        "cover": "set",
+        "playlists": [
+          "AI news Shorts",
+          "AI in the Gulf",
+          "Big Tech and the AI labs"
+        ],
+        "first_comment": "UgwHZfv_WlpzLY4CS0N4AaABAg"
       },
       "instagram": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-17T12:30:13Z",
+        "media_id": "18096853121501897",
+        "url": "https://www.instagram.com/reel/DhDLr1khGv-/",
+        "via": "own app",
+        "ai_label": "set",
+        "cover": "set",
+        "first_comment": "17971492041216055"
       },
       "facebook": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-17T12:30:13Z",
+        "video_id": "1648666829663818",
+        "url": "https://www.facebook.com/reel/1648666829663818",
+        "via": "own app",
+        "ai_label": "set"
       },
       "tiktok": {
-        "status": "queued"
+        "status": "skipped",
+        "note": "TikTok test until 2026-12-28: no topic, not security/money"
       },
       "linkedin": {
-        "status": "queued"
+        "status": "posted",
+        "attempts": 1,
+        "at": "2026-12-17T12:30:13Z",
+        "post": "urn:li:ugcPost:7539306312476688384",
+        "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539306312476688384",
+        "cover": "set"
       }
-    },
-    "held": "2026-12-15-brk-ai-encryption-weaknesses-en#1 went out Wed 15:26 UTC; one clip per 20 h"
+    }
   }
 ]
