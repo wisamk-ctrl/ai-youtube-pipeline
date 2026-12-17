@@ -515,7 +515,8 @@ def report(keep: bool = True) -> None:
                                       today=NOW.strftime("%Y-%m-%d"), breaking_url=brk_url,
                                       now=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                       published_weeks=posted_weeks, breaking_titles=breaking_titles(),
-                                      posted_weeks=posted_weeks, live=live))
+                                      posted_weeks=posted_weeks, live=live,
+                                      releases=json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else []))
         print("dashboard files written to data/dashboard/")
         from pipeline.publish import packaging   # founder 2026-12-07: the numbers feed next week's titles and hooks
         packaging.write(ROOT / "data" / "dashboard", NOW.strftime("%Y-%m-%d"))

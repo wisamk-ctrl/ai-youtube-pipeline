@@ -257,14 +257,18 @@ def needs_you(issues: list[dict[str, Any]], breaking_comments: list[dict[str, An
               today: str, breaking_url: str, now: str | None = None,
               published_weeks: set[str] | None = None, breaking_titles: dict[str, list[str]] | None = None,
               posted_weeks: set[str] | None = None,
-              live: dict[str, tuple[str, str]] | None = None) -> list[dict[str, str]]:
+              live: dict[str, tuple[str, str]] | None = None,
+              releases: list[dict[str, Any]] | None = None) -> list[dict[str, str]]:
     """What waits on the founder: a Review issue from the last 7 days, open failure issues, breaking Shorts ready in
     the last 36 hours but not posted (older drafts are stale news), a LinkedIn token close to expiry, and blocked
-    accounts. Open Review issues from earlier weeks are finished work, not waiting."""
+    accounts. Open Review issues from earlier weeks are finished work, not waiting, and so is the Review of an
+    episode that is already public or scheduled on YouTube (founder 2026-12-17: three of five listed were out)."""
     from datetime import datetime, timedelta
     ts = lambda s: datetime.fromisoformat(str(s).replace("Z", "+00:00"))   # noqa: E731
     at = ts(now) if now else ts(f"{today}T23:59:59+00:00")
     rows = []
+    out = {str(r.get("week", "")).removesuffix("-en") for r in (releases or ())
+           if r.get("status") in ("public", "waiting")}   # "waiting" is uploaded and scheduled for its slot
     for i in issues:
         t = i.get("title", "")
         kind = "Approve" if t.startswith("Review:") else "Fix" if t.startswith(("Run failed", "Show at risk")) else ""
@@ -273,6 +277,9 @@ def needs_you(issues: list[dict[str, Any]], breaking_comments: list[dict[str, An
         wk = re.search(r"\((\d{4}-W\d{2})[^)]*\)\s*$", t)
         if kind == "Approve" and wk and any(p.startswith(wk.group(1)) for p in (published_weeks or ())):
             continue   # that week already reached the posting record: its review is finished
+        slug = re.search(r"\(([^()\s]+)\)\s*$", t)
+        if kind == "Approve" and slug and slug.group(1) in out:
+            continue   # the publish approval was given: the episode is public or waits for its slot
         if kind:
             rows.append({"kind": kind, "item": t, "since": str(i.get("createdAt", ""))[:10], "link": i.get("url", "")})
     ready: dict[str, str] = {}

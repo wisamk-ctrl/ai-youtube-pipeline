@@ -133,6 +133,20 @@ def test_needs_you_skips_old_reviews_and_stale_breaking_drafts():
     assert db.TRAFFIC["YT_CHANNEL"] == "Channel pages"
 
 
+def test_a_review_of_an_episode_already_public_or_scheduled_is_not_waiting():
+    """2026-12-17: five approvals were listed; three were already public or scheduled (#280, #355, #361)."""
+    issues = [{"title": "Review: episode (2026-s2e04-sovereign-ai)", "url": "u", "createdAt": "2026-12-14T06:00:00Z"},
+              {"title": "Review: episode (2026-s2e05-gulf-data-centres)", "url": "u", "createdAt": "2026-12-15T06:00:00Z"},
+              {"title": "Review: this week (2026-W51)", "url": "u", "createdAt": "2026-12-13T06:00:00Z"},
+              {"title": "Review: episode (2026-s9e01-replaced-only)", "url": "u", "createdAt": "2026-12-15T06:00:00Z"}]
+    releases = [{"week": "2026-s2e04-sovereign-ai-en", "status": "public"},
+                {"week": "2026-s2e05-gulf-data-centres", "status": "waiting"},
+                {"week": "2026-s9e01-replaced-only", "status": "replaced"}]
+    rows = db.needs_you(issues, [], linkedin_until="", today="2026-12-17", breaking_url="b",
+                        now="2026-12-17T18:00:00Z", releases=releases)
+    assert [r["item"] for r in rows] == ["Review: this week (2026-W51)", "Review: episode (2026-s9e01-replaced-only)"]
+
+
 def test_a_review_whose_week_already_went_out_is_not_waiting():
     """2026-11-20: the W46 Review issue was still open although W46-en had been published."""
     issues = [{"title": "Review: done (2026-W46)", "url": "u", "createdAt": "2026-11-14T06:00:00Z"},
