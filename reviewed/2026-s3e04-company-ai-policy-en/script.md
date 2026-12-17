@@ -403,7 +403,7 @@ The unacceptable tier is prohibited. The example given is social scoring, meanin
 [Pause] SDAIA's AI Adoption Framework, from September 2024 and amended in May 2025, goes further for organisations.
 [Visual: list The framework recommends | Dedicated AI governance units | Policies assigning accountability]
 It recommends dedicated AI governance units, and internal policies assigning accountability for AI outputs.
-[Visual: stock draft policy document with review comments]
+[Visual: title Draft Responsible AI Policy: not yet issued (September 2026)]
 As of September 2026, Oxford's summary said a draft Responsible AI Policy, put out for consultation in April 2026, had not yet been issued.
 
 [Visual: stock bank branch interior with customers at counters]
@@ -414,8 +414,9 @@ As of September 2026, Oxford's summary said a draft Responsible AI Policy, put o
 Take the UAE central bank's February 2026 AI guidance for licensed financial institutions. Here is what it asks inside a firm.
 [Visual: stock empty boardroom table, dark blue light]
 It says boards and senior management are accountable for AI outcomes.
-[Visual: stock small finance office next to a large bank tower]
+[Visual: list A documented framework, in proportion to | Size | Nature | Complexity]
 It asks for a documented governance framework, in proportion to an institution's size, nature and complexity.
+[Visual: title Small firm, large bank: not the same machinery]
 So a small finance company and a large bank are not expected to build the same machinery.
 [Visual: stock endless archive hall, cyan pulses run toward gold]
 [Pause] Institutions should keep an inventory of all AI models, with at least name, purpose and risk rating.
@@ -471,7 +472,7 @@ So a policy built on NIST names who reviews it, and how often.
 [Visual: list NIST's framework also covers | Incident reporting | Staff training]
 [Pause] NIST's framework also covers incident reporting and staff training.
 
-[Visual: stock bank board meeting in a Gulf office tower]
+[Visual: title The same idea: an up-to-date inventory, boards accountable]
 For the Gulf, this is the same idea as the UAE central bank's inventory of AI models from the Gulf lens, kept up to date, with boards accountable. [Pause]
 
 [On-Screen Text: PagerDuty 2026 · 86% "we have AI policies" · 81% "leaders follow different rules"]
