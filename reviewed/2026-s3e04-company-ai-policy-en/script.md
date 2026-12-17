@@ -49,7 +49,7 @@ KPMG and the University of Melbourne surveyed more than 48,000 people in 47 coun
 The survey ran from November 2024 to January 2025.
 [Visual: stock employee quietly using a phone at a work desk]
 [Pause] Almost half of employees admitted using AI in ways that break company policy.
-[Visual: stock uploading confidential files from a laptop]
+[Visual: title Sensitive company information in free public AI tools]
 That included uploading sensitive company information into free public AI tools.
 [Visual: number 40 per cent | said their workplace had generative AI guidance]
 [Pause] Only 40 per cent said their workplace had any policy or guidance on generative AI.
@@ -76,10 +76,10 @@ So penalties were real, and the use was still widespread.
 
 [On-Screen Text: MBRSG survey, Dubai Government, Nov 2023–Nov 2024 · 2,480 respondents]
 
-[Visual: stock Dubai government office building exterior]
+[Visual: title MBRSG survey: Dubai Government employees]
 [Pause] There is regional evidence too.
 The Mohammed Bin Rashid School of Government, a Dubai public-policy school, surveyed Dubai Government employees.
-[Visual: stock government employees working at computers in Dubai]
+[Visual: title November 2023 to November 2024]
 The survey ran between November 2023 and November 2024.
 [Visual: number about 59 per cent | of generative AI users knew no AI ethics guidelines]
 [Pause] About 59 per cent of generative AI users didn't know of any guidelines on AI ethics.
@@ -121,19 +121,20 @@ As of November 2026, NIST says this framework is being revised as part of the Wh
 
 [Visual: title ISO/IEC 42001]
 [Pause] The second is ISO forty-two thousand and one, from ISO, the International Organization for Standardization. Here is what it means for a policy.
-[Visual: stock managers discussing a process on a whiteboard]
+[Visual: list How an organisation runs AI | Who leads | How risks are checked | How things improve]
 [Pause] A management system standard doesn't regulate any one AI tool.
 [Visual: stock executive leading a team meeting in a glass office]
 It describes how an organisation runs AI: who leads, how risks are checked, and how things improve.
 [Visual: title Plan, Do, Check, Act]
 ISO says it uses a loop called Plan-Do-Check-Act.
 An organisation plans its controls, puts them in place, checks they work, then corrects what doesn't.
+[Visual: title "AI policy and objectives": a listed requirement]
 [Pause] "AI policy and objectives" is one of its listed requirements.
 [Visual: stock auditor checking documents with a clipboard]
 Certification is voluntary and done by independent bodies, not by ISO itself.
 [Visual: stock law books on a library shelf]
 ISO also says the standard does not replace laws.
-[Visual: stock procurement team reviewing a software contract]
+[Visual: list It also covers organisations that | Use AI for decisions | Manage AI supplied by others]
 [Pause] It is not only for companies that build AI.
 It also covers organisations that use AI for decisions, or manage AI systems supplied by other companies.
 [Visual: title ISO's first step: find where AI is used]
@@ -143,7 +144,7 @@ Then come assessing the risks, writing the policies down, monitoring, and planni
 
 [Visual: title Framework or standard?]
 [Pause] So what separates the two?
-[Visual: stock consultant explaining a framework diagram to managers]
+[Visual: title NIST's framework: voluntary guidance]
 NIST's framework is voluntary guidance.
 ISO's standard sets requirements that an independent certification body can audit against.
 
@@ -153,7 +154,7 @@ ISO's standard sets requirements that an independent certification body can audi
 The last of the five principles is accountability.
 [Visual: title A shared definition of AI]
 [Pause] The EU, the Council of Europe, the US and the UN all use the OECD's definition of an AI system.
-[Visual: stock legal team reading definitions in a policy draft]
+[Visual: title First: what counts as AI?]
 That matters, because a policy first has to say what counts as AI.
 
 [Section: The ten building blocks]
@@ -176,6 +177,7 @@ Then come using it lawfully, securely, and with meaningful human control.
 [Pause] The playbook says to use its principles alongside an organisation's own policies.
 [Visual: title UAE: AI rules sit beside data and security policies]
 The UAE government's Design System guidance, written for its own digital teams, makes the same point: an entity's own AI, data and information security policies also apply.
+[Visual: title Beside the existing rules, not in place of them]
 So an AI policy sits beside the existing rules, not in place of them. [Pause]
 
 [Visual: title 2. Approved tools]
@@ -186,7 +188,7 @@ In 2023, Singapore was testing a government tool called Pair.
 It was built on a cloud AI service called Azure OpenAI, under legal and hosting agreements.
 [Visual: stock officer handling confidential files on a computer]
 That let officers use sensitive data, unlike public chatbots.
-[Visual: stock government employee reading AI guidance on a screen]
+[Visual: list Never into an unapproved AI tool | Personal information | Confidential information | Classified information]
 That UAE guidance also says never to put personal, confidential or classified information into an AI tool your entity has not approved. [Pause]
 [Visual: stock lawyer reviewing a technology supplier contract]
 NIST's framework also covers risks from third parties, including intellectual property.
@@ -199,31 +201,33 @@ Three: data rules.
 Singapore told public officers in 2023 not to feed sensitive information into tools like ChatGPT, The Straits Times reported.
 [Visual: stock password login screen on a laptop]
 The UAE guidance says never paste credentials, such as passwords, or live production data into a prompt.
-[Visual: stock typing a prompt into an AI chat box]
+[Visual: title Prompt: the instruction you type into the AI]
 A prompt is the instruction you type into the AI. [Pause]
 [Visual: stock HR spreadsheet of employee records on a laptop]
 Why spell this out? In the BlackFog survey, [Pause] 27 per cent admitted sharing employee data.
 [Visual: title UAE: Federal Decree-Law No. 45 of 2021]
 The UAE guidance also points to the country's personal data protection law, Federal Decree-Law No. 45 of 2021.
+[Visual: title On top of an existing national law]
 So in the UAE, an AI data rule sits on top of an existing national law.
 [Visual: stock files sorted into labelled confidential folders]
 And the MBRSG report on Dubai Government staff recommends protocols for categorising and handling sensitive data. [Pause]
 
 [Visual: title 4. Human review]
 Four: human review.
-[Visual: stock manager reviewing and approving a document]
+[Visual: title A named team member approves every AI output]
 UAE government design guidance says a named team member must approve every AI output before users see it.
 That person stays accountable.
-[Visual: stock analyst double-checking results on a monitor]
+[Visual: stock CMM probe checks a row of machined parts; one stopped]
 The UK playbook says humans should validate high-risk decisions influenced by AI. [Pause]
-[Visual: stock translator comparing Arabic and English documents]
+[Visual: title Machine translation: only a first draft]
 The UAE guidance gives a regional example. It says machine translation is only a first draft.
 [Visual: stock editor proofreading bilingual text on a monitor]
 Arabic and English content must be reviewed by a fluent writer.
 [Visual: title AI is an assistant, not the author of record]
 It also says to treat AI as an assistant, never the author of record.
-[Visual: stock supervisor checking an AI dashboard with an analyst]
+[Visual: list MBRSG recommends | Procedures to verify AI output | "Human in the loop" monitoring]
 The MBRSG report recommends procedures to verify AI output, and "human in the loop" monitoring.
+[Visual: title A person checks the AI's work at set points]
 That means a person checks the AI's work at set points, instead of letting it run unwatched. [Pause]
 
 [Visual: title 5. Transparency]
@@ -232,13 +236,13 @@ Five: transparency.
 The UAE guidance says to tell people when they're dealing with AI.
 [Visual: stock designer adding a label to an image on screen]
 It also says to label AI content that could be mistaken for real.
-[Visual: stock Whitehall government buildings in London]
+[Visual: title UK: departments publish records of algorithmic tools]
 UK central government departments are asked to publish records of the algorithmic tools they use in decisions. [Pause]
 [Visual: stock bank customer asking a question at a branch counter]
 For finance in the region, the AI guidance of the Central Bank of the UAE lists transparency and explainability among its core principles.
 [Visual: title Explainability]
 Explainability means being able to say why an AI system reached a result.
-[Visual: stock bank officer explaining a decision to a customer]
+[Visual: list Explainability | "The system said no" | A reason a customer can understand]
 Picture a lender, as an illustration: explainability is the difference between "the system said no" and a reason a customer can understand. [Pause]
 
 [Visual: title 6. Risk tiers]
@@ -257,7 +261,7 @@ A short list is banned outright, and only approved airlines fly from the termina
 [Pause] An AI policy can sort uses the same way. For example:
 [Visual: stock employee drafting an email with AI on a laptop]
 Everyday drafting goes through the fast lane.
-[Visual: stock bank officer reviewing a customer loan file]
+[Visual: title An extra check by a named person]
 Decisions about customers' money or rights get an extra check by a named person.
 [Visual: stock access denied message on a laptop screen]
 A few uses are off-limits.
@@ -266,7 +270,7 @@ And only approved tools get into the terminal.
 
 [Visual: title Singapore: safeguards proportionate to risk]
 [Pause] In November 2026, Josephine Teo, Singapore's Minister for Digital Development and Information, said safeguards should be proportionate to risk.
-[Visual: stock reviewer approving requests quickly on a laptop]
+[Visual: list Proportionate checks | Lower risk: faster approval | Higher consequence: closer scrutiny]
 Lower-risk uses should get faster approval, and higher-consequence ones should get closer scrutiny.
 [Visual: stock public officers using AI tools at their desks]
 She said every Singapore public officer has access to frontier AI tools, meaning the most capable models available.
@@ -289,20 +293,21 @@ NIST says executive leadership should take responsibility for AI risk decisions.
 The UK playbook also lists a use cases register: a running record of where AI is used, and for what.
 [Visual: stock audit committee meeting around a boardroom table]
 In the UAE, the central bank's guidance gives roles to the audit and risk committee, risk management, internal audit and IT.
-[Visual: stock organisation chart of reporting lines on a screen]
+[Visual: title Clearly defined accountability chains]
 And the MBRSG report recommends clearly defined accountability chains for decisions made with AI's help.
+[Visual: title When it goes wrong, who answers for it?]
 An accountability chain answers one question: when an AI-assisted decision goes wrong, who answers for it? [Pause]
 
 [Visual: title 8. Training]
 Eight: training.
-[Visual: stock corporate training session with laptops]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 NIST says staff and partners should receive AI risk training. [Pause]
 [Visual: stock HR team reviewing a skills survey on a laptop]
 The UK playbook bases AI training on a learning needs analysis.
 That means working out who needs to know what, before anyone is taught.
 [Visual: number about 63 per cent | of Dubai Government AI users wanted training they hadn't had]
 [Pause] In the MBRSG survey, about 63 per cent of users had not received training but wanted it.
-[Visual: stock Dubai government staff in a training workshop]
+[Visual: title Training split by role: leaders to everyday staff]
 And as we'll see, UAE federal and Dubai programmes now split AI training by role, from leaders to everyday staff. [Pause]
 
 [Visual: title 9. Incident reporting]
@@ -318,13 +323,13 @@ NIST also calls for practices that allow AI testing, spotting incidents and shar
 
 [Visual: title 10. Review cycle]
 Ten: a review cycle, which we'll come back to.
-[Visual: stock managers escalating an issue to a senior executive]
+[Visual: title UK: documented review and escalation processes]
 The UK playbook asks for clearly documented review and escalation processes.
 Escalation means how a problem moves up to someone with the authority to decide.
 
 [Section: The Gulf lens]
 
-[Visual: stock Abu Dhabi skyline business towers]
+[Visual: title What Gulf governments and regulators already ask for]
 Now, what Gulf governments and regulators already ask for.
 
 [On-Screen Text: UAE AI Charter · 10 June 2024 · 12 principles]
@@ -335,14 +340,14 @@ The UAE Charter for the Development and Use of AI was issued in June 2024.
 It has 12 principles, including data privacy, human oversight and accountability.
 [Visual: title Algorithmic bias]
 Another is algorithmic bias, meaning AI that treats some groups of people unfairly.
-[Visual: stock private company office in Dubai with staff at desks]
+[Visual: title The audience includes private companies]
 Its stated audience includes private companies, not only government.
 
 [Visual: title TDRA: a central AI interface on FedNet]
 [Pause] In July 2023, the UAE's telecoms and digital government regulator, TDRA, launched a central interface through a system called FedNet.
 [Visual: stock government network server room]
 TDRA says it gives federal entities an approved way to obtain generative AI services.
-[Visual: stock engineers giving technical support on a video call]
+[Visual: title Technical support and advice on use cases]
 It also offers technical support and advice on use cases, in line with regulations and policies.
 [Visual: title Chief Executive Officer for AI]
 [Pause] The UAE also created a Chief Executive Officer for AI role in ministries and federal entities.
@@ -351,7 +356,7 @@ Those officers are tasked with governance frameworks and building staff skills.
 [Visual: title UAE Generative AI guide: 100 use cases]
 [Pause] The government has also published a generative AI guide with 100 use cases, which it says emphasises data privacy.
 
-[Visual: stock government employees in an AI training classroom]
+[Visual: title May 2026: UAE Cabinet approves agentic AI training]
 In May 2026, the UAE Cabinet approved a training programme in agentic AI.
 [Visual: number 80,000 federal employees | agentic AI training target]
 [Pause] It aims to cover 80,000 federal employees.
@@ -359,7 +364,7 @@ In May 2026, the UAE Cabinet approved a training programme in agentic AI.
 Agentic AI means AI that can carry out tasks on its own.
 [Visual: number 50 per cent | of government services and operations, agentic AI goal within two years]
 [Pause] The Cabinet's aim is agentic AI across 50 per cent of government services and operations within two years.
-[Visual: stock minister chairing a meeting with department heads]
+[Visual: stock empty Gulf council chamber, mashrabiya sunlight, glowing display wall]
 Its framework sets up a work team in each federal entity, headed by the minister or head of entity.
 [Visual: title Five training categories, leaders to trainers]
 The training covers five categories, from leadership and technical staff to the general workforce and train-the-trainers.
@@ -367,14 +372,14 @@ The training covers five categories, from leadership and technical staff to the 
 [Pause] In April 2026, Digital Dubai, the emirate's digital government body, launched a programme called AI+.
 [Visual: number 50,000 Dubai Government employees | AI+ training target]
 [Pause] It aims to train 50,000 Dubai Government employees.
-[Visual: stock managers and staff in separate training sessions]
+[Visual: list Tracks by role | Leaders | Chief AI Officers | Product and service owners | Managers | Employees]
 Its tracks are split by role: leaders, Chief AI Officers, owners of products and services, managers and employees.
 [Visual: title Targets, not results]
 Both numbers are targets, not results.
 
 [On-Screen Text: SDAIA · Generative AI Guidelines for Government · January 2024]
 
-[Visual: stock Saudi government employees working at computers in Riyadh]
+[Visual: title SDAIA: generative AI guidelines for government, January 2024]
 In Saudi Arabia, SDAIA, the Saudi Data and Artificial Intelligence Authority, published generative AI guidelines for government in January 2024.
 [Visual: stock citizens using a government app on smartphones]
 A version for the general public followed a day later.
@@ -386,17 +391,17 @@ DataGuidance, a data-protection news service, reports that the government guidel
 Restricted data must not be entered, and generative AI must not be used in critical decisions affecting individuals.
 [Visual: stock civil servant editing an AI draft on a computer]
 Users must review and edit the outputs, and they remain responsible for the content.
-[Visual: stock public service chatbot notice on a screen]
+[Visual: list In public interactions | Clear notice of generative AI | Non-automated alternatives]
 And there should be clear notice when generative AI is used in public interactions, with non-automated alternatives where appropriate.
 [Visual: number 4 risk tiers | SDAIA ethics principles, little or no risk to unacceptable]
 SDAIA's ethics principles set four risk tiers, from little or no risk to unacceptable.
-[Visual: stock compliance reviewer signing off a system test report]
+[Visual: stock gem-like cores pass four colour-lit inspection machines, gold seals]
 High-risk systems need compliance assessments both before and after use.
 [Visual: title Unacceptable: social scoring]
 The unacceptable tier is prohibited. The example given is social scoring, meaning rating people on their behaviour.
 [Visual: title SDAIA AI Adoption Framework]
 [Pause] SDAIA's AI Adoption Framework, from September 2024 and amended in May 2025, goes further for organisations.
-[Visual: stock governance team working in a Riyadh office]
+[Visual: list The framework recommends | Dedicated AI governance units | Policies assigning accountability]
 It recommends dedicated AI governance units, and internal policies assigning accountability for AI outputs.
 [Visual: stock draft policy document with review comments]
 As of September 2026, Oxford's summary said a draft Responsible AI Policy, put out for consultation in April 2026, had not yet been issued.
@@ -407,23 +412,23 @@ As of September 2026, Oxford's summary said a draft Responsible AI Policy, put o
 [On-Screen Text: CBUAE guidance · 23 February 2026]
 
 Take the UAE central bank's February 2026 AI guidance for licensed financial institutions. Here is what it asks inside a firm.
-[Visual: stock board of directors meeting in a bank]
+[Visual: stock empty boardroom table, dark blue light]
 It says boards and senior management are accountable for AI outcomes.
 [Visual: stock small finance office next to a large bank tower]
 It asks for a documented governance framework, in proportion to an institution's size, nature and complexity.
 So a small finance company and a large bank are not expected to build the same machinery.
-[Visual: stock compliance officer updating a register on a laptop]
+[Visual: stock endless archive hall, cyan pulses run toward gold]
 [Pause] Institutions should keep an inventory of all AI models, with at least name, purpose and risk rating.
 [Visual: title Example row: chatbot · card queries · medium risk]
 To picture it, one illustrative row might read: customer chatbot, answers card questions, medium risk.
-[Visual: stock risk officer updating model records in a spreadsheet]
+[Visual: title Follows the Model Management Standards, 2022]
 The guidance says this follows the central bank's earlier Model Management Standards, from 2022.
 
 [Visual: source f757e1acd6]
 [Pause] Qatar Central Bank has its own AI Guideline for the financial sector, from September 2024.
-[Visual: stock Doha financial district office towers]
+[Visual: list Issued in line with | Third Financial Sector Strategy | FinTech Strategy]
 The Qatar News Agency reported it was issued in line with Qatar's Third Financial Sector Strategy and its FinTech Strategy.
-[Visual: stock Dubai International Financial Centre business district]
+[Visual: title Personal data processed by AI systems]
 [Pause] The Dubai International Financial Centre, a financial free zone, enacted Regulation 10 in September 2023.
 [Visual: stock data protection officer working at a computer]
 It covers personal data processed by AI systems.
@@ -439,9 +444,9 @@ This next part is my personal view.
 [Visual: stock manager approving AI-generated text on a laptop]
 Rules like a named person approving every AI output are clear enough for any company to borrow.
 [Pause] If I were starting, I'd begin with two things.
-[Visual: stock IT manager making an inventory list on a laptop]
+[Visual: title One: every AI tool, with purpose and risk level]
 One, the list the UAE central bank guidance describes: every AI tool in use, with its purpose and risk level.
-[Visual: stock employees logging into a company AI assistant]
+[Visual: title Two: an approved tool before restricting the rest]
 Two, my own suggestion: an approved tool on offer before the others are restricted.
 [Visual: stock workers using phones and laptops in a busy office]
 [Pause] The surveys suggest people use AI with or without permission.
@@ -463,7 +468,7 @@ Finally, why a policy is never finished.
 NIST's Govern function asks for an inventory of AI systems and periodic review, with the frequency decided in advance.
 [Visual: stock manager planning a review meeting with the team]
 So a policy built on NIST names who reviews it, and how often.
-[Visual: stock staff workshop on reporting IT incidents]
+[Visual: list NIST's framework also covers | Incident reporting | Staff training]
 [Pause] NIST's framework also covers incident reporting and staff training.
 
 [Visual: stock bank board meeting in a Gulf office tower]
@@ -496,12 +501,12 @@ A policy with an approved option can bring it into view. [Pause]
 
 [Visual: title 2. Ten building blocks]
 Second, the ten building blocks are drawn from NIST, ISO, the UK, Singapore and Gulf guidance.
-[Visual: stock ticking items on a checklist with a pen]
+[Visual: list Ten building blocks | Scope, tools, data rules | Human review, transparency | Risk tiers, roles | Training, incidents, review]
 They are scope, approved tools, data rules, human review, transparency, risk tiers, roles, training, incidents and review. [Pause]
 
 [Visual: title 3. Accountability starts at the top]
 Third, the UAE central bank already asks for some of these: named accountability, an AI inventory and board responsibility.
-[Visual: stock leaders and staff together in a company town hall meeting]
+[Visual: title A policy works when leaders follow it too]
 And the PagerDuty gap suggests a policy works only when leaders follow it too.
 
 [Pause 2s]
