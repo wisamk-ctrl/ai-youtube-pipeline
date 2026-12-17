@@ -9,7 +9,7 @@ By the end, you'll know which chip does what, why NVIDIA sits at the centre, and
 
 [Face]
 Hi everyone, welcome to AI This Week. I'm Wissam Kishek.
-[Visual: stock software developers working in an office]
+[Visual: stock Middle East at night seen from orbit, dawn limb]
 I've spent 25 years in enterprise software, across the Middle East, Türkiye and Africa.
 
 [Section: The CPU, the generalist]
@@ -58,7 +58,7 @@ Does AI still need it? Yes. Arm says that in AI work, the CPU coordinates infere
 Training means teaching a model from data.
 [Visual: stock glowing sphere of connections, AI model]
 Inference means using the trained model to produce an answer. [Pause]
-[Visual: stock accelerator card installed in a server]
+[Visual: stock macro of AI accelerator die, memory stacks, gold capacitors]
 The CPU works alongside accelerators, chips built to do one kind of work faster.
 [Visual: stock chips linked by beams of gold light]
 The accelerators get the headlines, but a CPU is still coordinating the work.
@@ -99,7 +99,7 @@ It gives up speed on any single task to get far more work done in total.
 [On-Screen Text: CPU: a few tens of threads · GPU: thousands (NVIDIA)]
 
 [Pause]
-[Visual: stock microchip die close-up under light]
+[Visual: stock integrated circuit under bright light, macro]
 Remember the transistor budget. NVIDIA says a GPU spends it the other way round.
 [Visual: title GPU: arithmetic over cache and control]
 More goes on data processing, the parts that actually do the arithmetic. Less goes on cache and flow control.
@@ -155,7 +155,7 @@ Each takes two papers and marks the same simple question. None is as clever as t
 [Pause]
 [Visual: list Gulf groups on NVIDIA chips | HUMAIN | G42 | Ooredoo]
 In our region, three groups have announced projects built on these chips: HUMAIN, majority-owned by Saudi Arabia's Public Investment Fund; the Abu Dhabi technology group G42; and Qatar's Ooredoo Group.
-[Visual: stock city skyline at night, aerial]
+[Visual: title Which chip for which job?]
 We'll come back to them in the last chapter. [Pause] So which chip for which job?
 [Visual: list Google's rule of thumb | CPU: quick prototypes | GPU: custom models | TPU: long training]
 Google's own rule of thumb: CPUs for quick prototypes and simple models. GPUs for models with many custom steps. [Pause]
@@ -362,16 +362,16 @@ That's where the training and inference work we just walked through happens, at 
 Second, software. [Pause]
 [Visual: number 7.5 million | developers use CUDA and NVIDIA's software tools]
 NVIDIA's filing says over 7.5 million developers use CUDA and its other software tools.
-[Visual: stock lines of code on multiple monitors, close-up]
+[Visual: stock code editor on a bright monitor, close-up]
 So switching chips can also mean switching tools, skills and code.
 
-[Visual: stock training session with laptops in a room]
+[Visual: title CUDA: a working language]
 Think of CUDA as a working language. Years of code, training courses and hiring get built around it.
 [Visual: stock chip on circuit board, golden light, slow pan]
 A rival chip may be fast, but a company also has to weigh the cost of moving.
 
 [Pause]
-[Visual: stock supercomputer cluster cabinets in a hall]
+[Visual: stock supercomputer cluster, rows of cabinets, bright lights]
 Third, complete systems. NVIDIA sells more than single chips.
 [Visual: source f7e66de6d9]
 HUMAIN announced a supercomputer built on Grace Blackwell, NVIDIA's own line of AI systems.
