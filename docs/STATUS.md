@@ -82,3 +82,9 @@ and the Arabic Shorts mix come from it.
 - **Renders:** draft at 1280x720 (`draft`), previews at 1080p, 4K only for the version that goes out (`final4k`).
 - **A cloud session cannot download Actions artifacts.** What a session must read is printed to the run log or
   attached to a release; logs open only once the job has finished.
+- **Series playlists (17 Dec).** Each evergreen series has a public playlist per edition (links in
+  `publish.series` in the settings), and every evergreen description says which series the episode is part of and
+  links to it. After an evergreen episode is released, run the `series-playlists` workflow in `apply` mode: it adds
+  the new episode to its playlist and changes nothing else.
+- **Shot lists before a render.** The `stock-diag` workflow with `weeks` scans a script for stock searches that
+  find nothing. All Series 2 and 3 scripts were cleared on 17 Dec; Series 1 has no shot lists yet.
