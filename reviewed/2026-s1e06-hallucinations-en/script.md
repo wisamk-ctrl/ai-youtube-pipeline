@@ -298,4 +298,5 @@ Three: the guard-rails are known. Ground the model in your documents, check answ
 
 [Pause 2s]
 
+This episode is part of our series, AI Explained. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments how your organisation checks its AI.

@@ -531,4 +531,5 @@ The hiring gap and US export approvals are the things to watch.
 [Pause 2s]
 
 [Face]
+This episode is part of our series, AI in the Gulf. You'll find the whole series on the channel.
 If this helped, give the video a like, subscribe, and tell me in the comments which number you'd track: chips approved, megawatts live, or paying customers.

@@ -543,4 +543,5 @@ And if you can't see your cost per task, you can't tell a good use case from an 
 [Pause 2s]
 
 [Face]
+This episode is part of our series, AI for Decision-Makers. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments what surprised you most.

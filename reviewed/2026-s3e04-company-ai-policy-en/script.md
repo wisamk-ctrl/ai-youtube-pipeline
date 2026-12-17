@@ -513,4 +513,5 @@ And the PagerDuty gap suggests a policy works only when leaders follow it too.
 [Pause 2s]
 
 [Face]
+This episode is part of our series, AI for Decision-Makers. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments what your company's AI policy is missing.

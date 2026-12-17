@@ -206,4 +206,5 @@ One: a language model predicts the next token. It can sound right and still be w
 
 [Pause 2s]
 
+This episode is part of our series, AI Explained. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments what you want explained next.

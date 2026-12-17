@@ -687,4 +687,5 @@ Saudi Arabia also asks why the data is travelling.
 And again, this is information, not legal advice.
 
 [Face]
+This episode is part of our series, AI in the Gulf. You'll find the whole series on the channel.
 If this helped, give the video a like, subscribe, and tell me in the comments which country's rules you want a full episode on.

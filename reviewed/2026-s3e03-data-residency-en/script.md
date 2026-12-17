@@ -567,4 +567,5 @@ And again, this is not legal advice. The current official text and a qualified l
 [Pause 2s]
 
 [Face]
+This episode is part of our series, AI for Decision-Makers. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe, and tell me in the comments which question your vendor found hardest to answer.

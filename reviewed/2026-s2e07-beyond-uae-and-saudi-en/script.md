@@ -598,4 +598,5 @@ The real test is delivery, and whether people use what gets built.
 [Pause 2s]
 
 [Face]
+This episode is part of our series, AI in the Gulf. You'll find the whole series on the channel.
 If this helped, give the video a like, then subscribe and tell me in the comments which country I should go deeper on.

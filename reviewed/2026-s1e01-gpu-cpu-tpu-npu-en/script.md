@@ -206,4 +206,5 @@ One: the CPU is the generalist, our professor. It still runs and coordinates eve
 
 [Pause 2s]
 
+This episode is part of our series, AI Explained. You'll find the whole series on the channel.
 If this helped, please like the video. Then subscribe, and tell me in the comments which chip your budget is paying for.

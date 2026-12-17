@@ -528,4 +528,5 @@ The useful questions are who measured it, when, against whom, and what the licen
 [Visual: list From Abu Dhabi | Jais | Falcon | K2]
 Jais, Falcon and K2 all come from Abu Dhabi.
 [Face]
+This episode is part of our series, AI in the Gulf. You'll find the whole series on the channel.
 If this helped, give the video a like, then subscribe and tell me in the comments which model you'd test first.

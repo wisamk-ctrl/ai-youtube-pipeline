@@ -149,3 +149,9 @@ Each lesson comes from a real fault heard or caught in a past episode. Treat a r
   explain it in the same sentence.
 - **No padding.** Cut fillers that add no fact: «باختصار»، «لحالك»، «تبعه» where the line reads without them.
   «بناء بيتك بياخد وقت أطول» beat «لمّا تبني بيتك لحالك، بياخد وقت أطول». The shorter line won every close call.
+
+## Evergreen series (founder 2026-12-17)
+- **The sign-off names the series.** In an evergreen episode, the line before the like-and-subscribe ask says the
+  episode is part of its series, by name, and that the whole series is on the channel (wording in
+  `config/monetisation_playbook.md`). It is never said at the start: half the viewers leave before the first story
+  when the opening runs long (`data/dashboard/first_minute.md`). The description carries the same, with the playlist.

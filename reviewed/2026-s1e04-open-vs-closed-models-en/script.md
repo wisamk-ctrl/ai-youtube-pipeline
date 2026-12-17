@@ -230,4 +230,5 @@ One: open weights means you get the file. Open source, by the OSI's definition, 
 
 [Pause 2s]
 
+This episode is part of our series, AI Explained. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and comment.

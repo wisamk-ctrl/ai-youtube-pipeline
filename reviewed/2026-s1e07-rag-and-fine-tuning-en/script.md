@@ -340,4 +340,5 @@ Three: most failures come from what is retrieved and who can see it. Start with 
 
 [Pause 2s]
 
+This episode is part of our series, AI Explained. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments how your team uses its own data.

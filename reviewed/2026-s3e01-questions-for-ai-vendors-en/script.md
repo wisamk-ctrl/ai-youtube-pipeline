@@ -637,4 +637,5 @@ Ten questions, one scorecard, and a much better contract conversation.
 [Pause 2s]
 
 [Face]
+This episode is part of our series, AI for Decision-Makers. You'll find the whole series on the channel.
 If this helped, please like the video, then subscribe and tell me in the comments which question you'll ask first.
