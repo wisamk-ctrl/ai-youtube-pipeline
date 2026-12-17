@@ -63,7 +63,7 @@
 [Visual: title كم بيكلّف التدريب؟]
 وقديش بيكلّف التدريب؟ إيبوك إيه آي{Epoch AI} مجموعة أبحاث بتتابع اتجاهات الذكاء الاصطناعي.
 [Pause]
-[Visual: stock advanced microchip close-up under light]
+[Visual: stock integrated circuit under bright light, macro]
 وهي بتطلّع على الموديلات المتقدّمة، يعني الأحدث والأقوى.
 [Visual: number ×3.5 | كلفة تدريب الموديلات المتقدّمة كل سنة]
 وبتقدّر إنه كلفة تدريبها بتكبر تلات مرات ونص بالسنة،

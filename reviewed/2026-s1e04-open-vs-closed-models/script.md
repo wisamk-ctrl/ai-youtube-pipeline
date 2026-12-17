@@ -439,7 +439,7 @@
 [Visual: stock data center corridor, blue light]
 الطريق التاني: موديل مفتوح على سيرفرات البنك نفسه. [Pause]
 البيانات بتضل جوّا. بس البنك بيصير عليه شغلات جديدة. [Pause]
-[Visual: stock GPU graphics card close-up on a motherboard]
+[Visual: stock graphics card close-up]
 بدّه أجهزة، متل GPU فيها تمانين جيجابايت لموديل بحجم جي بي تي أو إس إس وان تونتي بي.
 [Visual: stock engineer's hands typing on a keyboard, close-up]
 وبدّه ناس يشغّلوه ويحدّثوه. [Pause]

@@ -225,7 +225,7 @@ It said a typical AI-focused data centre uses as much electricity as 100,000 hou
 [Visual: source c20b88c35d]
 The Guardian reported in November 2026 that the IEA's latest annual report expects AI to drive three-quarters of data-centre electricity growth to 2030.
 
-[Visual: stock single light pulse entering a server, macro]
+[Visual: title The energy of a single question]
 Now a single question.
 
 [On-Screen Text: Energy per text prompt: Google 0.24 Wh (May 2025) | Epoch AI 0.3 Wh (Feb 2025) | Sam Altman, OpenAI, 0.34 Wh (no method published)]

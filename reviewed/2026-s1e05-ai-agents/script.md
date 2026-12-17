@@ -136,7 +136,7 @@
 
 [Visual: stock red alert warning animation]
 ووين ممكن تخرب القصة؟ بتلات أماكن. أولاً، السجل الغلط.
-[Visual: stock database server storage close up]
+[Visual: stock database server racks, close-up]
 إذا أخد رخصة السنة الماضية، كل خطوة بعدها بتنبني على هالغلطة. وهاد التراكم اللي حذّرت منه أنثروبيك.
 
 [Pause]
@@ -273,7 +273,7 @@
 
 [Section: الثغرة الأمنية الجديدة]
 
-[Visual: stock cybersecurity shield animation]
+[Visual: stock digital padlock cybersecurity animation]
 وهلّأ للخطر اللي بيقلق فرق الأمن أكتر إشي.
 
 [On-Screen Text: حقن الأوامر: الخطر رقم 1 لدى OWASP (LLM01، 2025)]

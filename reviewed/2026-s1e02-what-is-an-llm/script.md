@@ -29,7 +29,7 @@
 والتوكنات هي القطع الزغيرة من الكلام اللي بيشتغل فيها الموديل.
 [Visual: stock glowing sphere of connections, AI model]
 بكل خطوة، الموديل بيطلّع احتمالات: علامة لكل قطعة ممكن تيجي بعدها. [Pause]
-[Visual: stock typing cursor on a glowing blue screen, words appearing one by one]
+[Visual: stock text cursor blinking on a dark screen]
 بتنختار قطعة وحدة، وبتنضاف للكلام. وبعدين الموديل بيتوقّع من جديد، من كل اللي انكتب لهلّأ.
 [Visual: stock network nodes linking one by one, animation]
 يعني الجواب الطويل ما بيجي مرة وحدة. بينبنى، قطعة قطعة.

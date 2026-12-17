@@ -340,7 +340,7 @@ NIST also found that resistance "did not correlate uniformly with model capabili
 OWASP says "it is unclear if there are fool-proof methods of prevention". So the aim is to limit the damage.
 [Visual: title Excessive agency: more freedom than the job needs]
 That is why OWASP also warns of excessive agency: an agent with more tools, permissions or freedom than the job needs.
-[Visual: stock padlock and key close-up]
+[Visual: stock glowing padlock on circuit board animation]
 A tool meant to read documents that can also delete them is a master key for a one-door errand.
 
 [Pause]
