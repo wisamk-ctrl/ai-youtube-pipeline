@@ -25,6 +25,9 @@ what is queued and released.
   new lines, then one render with everything in it. `reviewed/2026-W51/script.md` holds the approved words; Friday's
   scheduled run writes a fresh draft to `output/2026-W51/` and does not overwrite it. A reminder fires Friday 09:00.
   The publish reply starts the 4K render, so it is needed about 3 hours before the slot.
+  On 17 Dec the founder approved two changes from `reviewed/2026-W51/friday_candidates.md`, now in `script.md`: the
+  Azure cause (Microsoft's own security scan) and the four-state lawsuit against nine AI labs. They are voiced in
+  Friday's single listen.
 - **S2 ep 6, an opening test (founder 2026-12-16).** Both editions go hook → first fact → welcome, so the first story
   starts at about 0:10 instead of about 0:40. On four episodes half the viewers had left before the first story
   began (`data/dashboard/first_minute.md`). The opening check and the critic flag the welcome's place: leave it. When

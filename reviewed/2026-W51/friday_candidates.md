@@ -7,7 +7,7 @@ approved words in `script.md` are unchanged.
 Each pick touches only the lines named. Adding or moving lines shifts the numbers in `sources_ok.txt`: run phase `score`
 and renumber, then `voicelisten` the new lines only.
 
-## Recommended
+## Recommended: approved by the founder on Thu 17 Dec, applied to `script.md` (IndiGo figures not applied)
 
 ### 1. Azure: the cause is now known (replaces one line that is now out of date)
 The script says «أول تقييم بيشير لتغيير بالسوفتوير أو بالإعدادات». On Wed 16 Dec Microsoft's preliminary post-incident
