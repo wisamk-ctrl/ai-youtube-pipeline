@@ -33,7 +33,7 @@ Watched furthest (average share viewed):
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 134 views, 28% viewed on average, +0 subscribers
 - خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 65 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
-- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 38 views, 17% viewed on average, +1 subscribers
+- حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 39 views, 17% viewed on average, +1 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 17 views, 36% viewed on average, +0 subscribers
 - UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed: 16 views, 5% viewed on average, +0 subscribers
 
