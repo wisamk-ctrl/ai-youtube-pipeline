@@ -147,8 +147,11 @@
     "week": "2026-s2e04-sovereign-ai",
     "video_id": "yHl2aeQ2C6Y",
     "release_at": "2026-12-17T14:00:00Z",
-    "status": "waiting",
-    "last_check": "2026-12-17T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "status": "public",
+    "last_check": "2026-12-17T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "at": "2026-12-17T14:09:42Z",
+    "note": "released on time, YouTube sign-in wall on this runner: chapter pictures could not be checked",
+    "first_comment": "UgxSu5T9sW4-hJ2ImRJ4AaABAg"
   },
   {
     "week": "2026-s2e04-sovereign-ai-en",
@@ -165,13 +168,13 @@
     "video_id": "OrXqHOXCzbs",
     "release_at": "2026-12-24T14:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-17T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-17T14:09Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   },
   {
     "week": "2026-s2e05-gulf-data-centres-en",
     "video_id": "F-tgBjSeS3s",
     "release_at": "2026-12-24T13:00:00Z",
     "status": "waiting",
-    "last_check": "2026-12-17T13:44Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
+    "last_check": "2026-12-17T14:09Z: YouTube sign-in wall on this runner: chapter pictures could not be checked"
   }
 ]
