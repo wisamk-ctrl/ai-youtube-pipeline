@@ -43,7 +43,7 @@ Clerical jobs face the highest exposure of all.
 [Visual: stock journalists and software developers working in a newsroom]
 The ILO says exposure has also grown for some highly digitised jobs in media, software and finance.
 But the ILO stresses this is potential exposure, not actual job losses.
-[Visual: stock employee learning new software with a colleague]
+[Visual: title Most likely: transformation, not replacement]
 It says transformation, not replacement, is the most likely outcome.
 [Visual: title Full automation remains limited]
 And it says full automation of whole jobs remains limited.
@@ -53,6 +53,7 @@ So 25 per cent exposed does not mean a quarter of jobs will go.
 [Visual: number 9.6 vs 3.5 per cent | women's vs men's jobs at highest automation risk, high-income countries]
 The ILO also found a gap between women and men.
 In high-income countries, [Pause] the jobs at highest risk of automation make up 9.6 per cent of women's employment.
+[Visual: title For men: 3.5 per cent]
 For men, it is 3.5 per cent.
 
 [Pause]
@@ -105,19 +106,19 @@ In other words, exposure is a possibility. What happens also depends on choices 
 
 [Visual: title Different methods, not a trend line]
 One warning. These numbers use different methods, so they are not a trend line.
-[Visual: stock research reports laid side by side on a table]
+[Visual: title Read side by side, never as one story]
 They are best read side by side, never as one story.
 [Visual: title Three methods, three questions]
 The ILO scores tasks for generative AI only.
 The IMF looks at AI more broadly.
 And the OECD compares what AI can do with what each job requires.
 
-[Visual: stock HR managers planning roles in a Dubai office]
+[Visual: title Which tasks change, not which jobs disappear]
 For Gulf employers, that makes the first question practical: which tasks change, not which jobs disappear.
 
 [Section: What changes first]
 
-[Visual: stock office workers at computers in Dubai]
+[Visual: title What actually shifts first?]
 So if jobs aren't vanishing wholesale, what actually shifts first?
 Tasks, beginners and first jobs.
 
@@ -131,6 +132,7 @@ It changed navigation for every driver. That's exposure.
 [Pause] It makes a new driver nearly as good as a veteran on unfamiliar roads. That's augmentation, meaning AI helping a person do the work better.
 [Visual: title Automation]
 [Pause] For a delivery company, it can remove the need to hire someone just to plan routes. That's automation, and it can mean fewer first jobs.
+[Visual: title Someone still drives, decides and is responsible]
 [Pause] But someone still drives, decides and is responsible.
 
 [Visual: stock researchers analysing workplace data on laptops]
@@ -138,14 +140,14 @@ Now the evidence.
 
 [Visual: source aa45379979]
 A study of 5,172 customer-support agents was published in the Quarterly Journal of Economics in 2025.
-[Visual: stock call centre agents with headsets]
+[Visual: title The agents were given an AI assistant]
 The agents were given an AI assistant.
 
 [On-Screen Text: Customer-support AI assistant: +15 per cent issues resolved per hour (QJE, 2025)]
 
 [Visual: number 15 per cent | more issues resolved per hour]
 On average, [Pause] issues resolved per hour rose by 15 per cent.
-[Visual: stock new support agent helped by AI suggestions on screen]
+[Visual: title Less experienced agents gained most]
 The less experienced agents gained most, in both speed and quality.
 [Visual: stock senior customer service agent on a call at a desk]
 The most experienced saw small speed gains and small quality declines.
@@ -177,12 +179,14 @@ Businesses also connect to Claude through its API, the programming connection th
 [Visual: number 77 per cent | of API uses were automation]
 As of the September 2025 report, [Pause] automation dominated there, at 77 per cent of uses.
 
-[Visual: stock company software running automated tasks in a server room]
+[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
 So on Anthropic's data, when companies build AI into their own systems, it tends to do whole tasks, not just help.
 
 [Visual: number 36 to 49 per cent | occupations using Claude for at least a quarter of their tasks]
 Anthropic also tracks how far AI reaches into each job.
+[Visual: number 36 per cent | of occupations, in the first report]
 In its first report, 36 per cent of occupations in its sample used Claude for at least a quarter of their tasks.
+[Visual: title Pooled across reports: 49 per cent]
 [Pause] Pooling data across reports, that has risen to 49 per cent.
 [Visual: stock data entry clerk keying figures from paper forms]
 Adjusting for how often Claude succeeds changes the picture.
@@ -195,7 +199,7 @@ Anthropic says it is not predicting deskilling, meaning jobs becoming less skill
 [Visual: title The first rung of the career ladder]
 Now the first rung of the career ladder.
 
-[Visual: stock payroll records reviewed on a computer]
+[Visual: title Stanford: US payroll data up to June 2026]
 Stanford researchers studied US payroll data up to June 2026.
 They found no evidence of economy-wide job displacement.
 
@@ -212,7 +216,7 @@ Experienced workers show no comparable gap.
 The authors say the gap comes mainly from less hiring of young people, not from layoffs.
 [Visual: stock software automatically completing data entry tasks]
 [Pause] It concentrates where AI replaces tasks rather than helps with them.
-[Visual: stock young analyst working alongside an AI assistant]
+[Visual: title Where AI complements workers: flat or rising]
 Where AI complements workers, employment is flat or rising.
 [Visual: title Early indicators, not proof]
 And they call these early descriptive indicators, not proof of cause.
@@ -225,6 +229,7 @@ The gap has also widened.
 
 [Visual: title OECD brief, 1 December 2026]
 The OECD published a brief on 1 December 2026, based on surveys of employers and workers in 13 OECD countries and Japan.
+[Visual: title OECD: AI not a major driver of job loss]
 Its key messages point the same way. They say AI has not been a major driver of job loss.
 [Visual: stock junior trainee learning on the job in an office]
 But when AI-related cuts do happen, they fall more on early-career and low-skilled workers.
@@ -247,7 +252,7 @@ They project 170 million jobs created this decade,
 and 92 million displaced.
 [Visual: number 78 million | net gain, projected]
 [Pause] That's a net gain of 78 million.
-[Visual: stock HR leaders from large companies in a workshop]
+[Visual: number more than 14 million | workers represented, across 22 industry clusters]
 The employers surveyed represent more than 14 million workers, across 22 industry clusters.
 [Visual: stock data scientist working with big data on multiple monitors]
 AI and big data top their list of fastest-growing skills.
@@ -256,7 +261,7 @@ Networks and cybersecurity come next, then technological literacy.
 [Visual: number 39 per cent | of key skills expected to change by 2030]
 [Pause] Employers expect 39 per cent of key skills to change by 2030, down from 44 per cent in the 2023 edition.
 
-[Visual: stock university graduates at a job fair in Dubai]
+[Visual: title The signal to watch: graduate hiring]
 For the Gulf, the first rung is the signal to watch: graduate hiring, more than layoffs.
 [Visual: stock Doha West Bay towers]
 [Pause] And in Qatar, as we'll see, exposure is far from even.
@@ -265,12 +270,12 @@ For the Gulf, the first rung is the signal to watch: graduate hiring, more than 
 
 [Section: How leaders and workers see it]
 
-[Visual: stock executives and employees together at a company town hall]
+[Visual: title Leaders and staff see it differently]
 Before the Gulf numbers, one more lens: leaders and their staff don't see this change the same way.
 
 [Visual: source 18a3a12bdb]
 Microsoft's 2025 Work Trend Index, run with LinkedIn, surveyed 31,000 people in 31 countries.
-[Visual: stock Dubai conference hall with business audience]
+[Visual: title Released in Dubai; global figures, no UAE breakdown]
 The findings were released in Dubai, but they are global figures, with no UAE breakdown.
 [Visual: title Digital labour = AI agents]
 The report talks about "digital labour", meaning AI agents: software that carries out tasks on its own.
@@ -305,13 +310,13 @@ Microsoft's AI Economy Institute, a Microsoft research unit, tracks the share of
 
 [On-Screen Text: Microsoft AI Economy Institute, Q2 2026: UAE 73.3 per cent; global 18.8 per cent]
 
-[Visual: stock UAE professionals using AI tools on laptops]
+[Visual: title Microsoft, September 2026: second quarter of 2026]
 Microsoft's September 2026 report covers the second quarter of 2026.
 [Visual: number 73.3 per cent | working-age people using generative AI, UAE]
 [Pause] The UAE topped the ranking, at 73.3 per cent.
 [Visual: number 18.8 per cent | global figure]
 [Pause] The global figure was 18.8 per cent.
-[Visual: stock Riyadh King Abdullah Financial District towers]
+[Visual: number 30th to 25th | Saudi Arabia, the largest rise in the rankings]
 Saudi Arabia climbed from 30th to 25th, the largest rise in the rankings.
 [Visual: number 64.3 per cent | Singapore, next on Microsoft's list]
 Singapore followed the UAE, [Pause] at 64.3 per cent.
@@ -327,7 +332,7 @@ Anthropic's September 2025 report found a similar pattern: use tracks income.
 
 [Pause]
 
-[Visual: stock consultants interviewing employees in a Gulf office]
+[Visual: number 1,286 | employees surveyed by PwC across the Middle East]
 PwC, the professional services firm, surveyed 1,286 employees across the Middle East.
 [Visual: stock employees filling in a workplace survey on laptops]
 The results were published in December 2025.
@@ -343,20 +348,20 @@ The results were published in December 2025.
 Globally, it was 45 per cent.
 [Visual: number 69 per cent | gained new skills in the past year]
 [Pause] And 69 per cent had gained new skills in the past year, against 56 per cent globally.
-[Visual: stock employees comparing notes after a training session]
+[Visual: list PwC: workers here | Use AI more | Expect more change | Are already learning]
 So in PwC's survey, workers here use AI more, expect more change, and are already learning.
 
 [Pause]
 
 [Visual: stock professional updating a career profile on a laptop]
 LinkedIn's UAE report uses data to August 2026.
-[Visual: stock AI engineers working at a tech company office]
+[Visual: number 4 of 10 | fastest-growing occupations are AI-specific roles]
 It shows four AI-specific roles among the ten fastest-growing occupations.
 [Visual: title AI Engineer · Head of AI · AI Consultant · Manager of AI]
 They are AI Engineer, Head of AI, AI Consultant and Manager of AI.
 [Visual: number 232.4 per cent | rise in UAE AI engineering job demand, year on year]
 [Pause] Demand for AI engineering jobs rose about 232 per cent in a year, to 4.1 per cent of UAE postings on LinkedIn.
-[Visual: stock compliance officer working through operational checklists]
+[Visual: number 7 of 10 | fastest-growing skills: operational and compliance]
 And seven of the ten fastest-growing skills members added were operational and compliance skills.
 [Visual: title Compliance operations · regulatory audits · executive reporting]
 Examples include compliance operations, regulatory audits and executive reporting.
@@ -364,7 +369,7 @@ LinkedIn notes these are self-reported.
 
 [Pause]
 
-[Visual: stock busy Dubai office with staff at computers]
+[Visual: list What it adds up to | Use is already high | Workers care about job security]
 So what does this add up to? Use is already high, and workers care about job security.
 [Visual: stock team redesigning workflows on a whiteboard]
 The question here is less whether AI arrives, and more which tasks it reshapes.
@@ -382,7 +387,7 @@ As of December 2025, [Pause] the ministry reported a 62 per cent adoption rate.
 [Visual: number more than 9,000 | active Copilot users, Qatar government phase one]
 [Pause] It counted more than 9,000 active users, and 1.7 million tasks executed.
 Those are the ministry's own figures.
-[Visual: stock government employees in an AI training session in Doha]
+[Visual: number 17 entities | second phase, Qatar Digital Academy]
 A second phase, under Qatar Digital Academy, covers 17 entities with specialised training.
 
 [Section: Who is most exposed]
@@ -390,14 +395,16 @@ A second phase, under Qatar Digital Academy, covers 17 entities with specialised
 [Visual: stock Doha skyline business towers at dusk]
 Here's the Gulf twist: who is most exposed.
 
-[Visual: stock economist reading a country report on Qatar]
+[Visual: title IMF staff paper on Qatar, March 2025 (2023 data)]
 An IMF staff paper on Qatar, published in March 2025, used 2023 data.
 [Visual: number about 37 per cent | of Qatar's labour force in AI-exposed jobs]
 [Pause] It found about 37 per cent of Qatar's labour force in AI-exposed jobs.
 [Visual: number 18 percentage points | rise in Qatar's AI exposure since 2014]
 [Pause] That is up 18 percentage points since 2014.
 [Visual: title Qatar 37 · emerging markets 33 · advanced economies 58]
-The IMF puts it close to the emerging-market average of 33 per cent, and below the advanced-economy average of 58. Those averages come from the Qatar paper, not the global estimate earlier.
+The IMF puts it close to the emerging-market average of 33 per cent, and below the advanced-economy average of 58.
+[Visual: title Averages from the Qatar paper, not the global estimate]
+Those averages come from the Qatar paper, not the global estimate earlier.
 
 [Visual: number more than 75 per cent | of high-exposure jobs have high complementarity]
 The good news: [Pause] more than 75 per cent of high-exposure jobs also have high complementarity.
@@ -419,7 +426,7 @@ Of the high-exposure jobs nationals hold, [Pause] 35 per cent are at risk of rep
 [Visual: stock clerk entering data at an office computer]
 Those are mainly clerical support roles.
 
-[Visual: stock adult employees in a reskilling workshop]
+[Visual: list IMF staff suggest | Upskilling | Help moving public to private | Targeted safety nets]
 IMF staff suggest upskilling, help moving from public to private jobs, and targeted safety nets.
 
 [Pause]
@@ -437,7 +444,7 @@ Note the overlap. Data entry is also the role Anthropic's data found more affect
 
 [Pause]
 
-[Visual: stock Muscat city view with modern buildings]
+[Visual: title Oman: a ministry figure for mid-2026]
 And in Oman, the transport, communications and IT ministry gave a figure for mid-2026.
 [Visual: number about 72 per cent | of technical, specialist and leadership tech roles held by Omanis]
 [Pause] Omanis held about 72 per cent of technical, specialist and leadership roles in technology.
@@ -450,12 +457,12 @@ But it tells us where reskilling matters most.
 
 [Section: The skilling race and what to ask]
 
-[Visual: stock large AI training class with laptops]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 Which brings us to the region's answer: skilling at scale.
 
 [On-Screen Text: SAMAI: over 1.2 million graduates (SDAIA, September 2026)]
 
-[Visual: stock Saudi students learning AI in a computer lab]
+[Visual: title SAMAI: "One Million Saudis in AI", September 2024]
 Saudi Arabia's SAMAI programme, the "One Million Saudis in AI" scheme, launched in September 2024.
 [Visual: source f47e363ee6]
 By November 2025, it passed one million trained citizens.
@@ -473,7 +480,7 @@ His Excellency Dr Abdullah Alghamdi, President of SDAIA, gave a newer count in S
 [Visual: number more than 1.2 million | SAMAI graduates, September 2026]
 [Pause] More than 1.2 million had graduated.
 A second phase, SAMAI 2, had also launched.
-[Visual: stock Saudi university students in a data science lecture]
+[Visual: list Saudi Arabia | More than 40 academic programmes | 2026: Year of Artificial Intelligence]
 He said more than 40 academic programmes in data and AI had started, and Saudi Arabia named 2026 its Year of Artificial Intelligence.
 
 [Pause]
@@ -489,13 +496,13 @@ Its stated next steps include skills surveys, and wider measurement of training 
 
 [Pause]
 
-[Visual: stock Dubai office professionals in a training workshop]
+[Visual: title Dubai: One Million Prompters, May 2024]
 Dubai's One Million Prompters launched in May 2024.
 [Visual: number one million people | trained in prompt engineering, three-year goal]
 [Pause] The goal is one million people trained in prompt engineering, over three years.
 [Visual: stock writing a detailed prompt into an AI chat tool]
 Prompt engineering means writing instructions that get good results from AI.
-[Visual: stock certificates handed out at a professional training ceremony]
+[Visual: title Overseen by the Dubai Future Foundation; accredited]
 The Dubai Future Foundation oversees it, and the certifications are accredited.
 
 [Pause]
@@ -514,18 +521,18 @@ Qatar's MCIT and Google Cloud, Google's cloud computing arm, plan more than 50,0
 [Visual: title Qatar Digital Agenda 2030: about 26,000 ICT jobs]
 The ministry ties it to Digital Agenda 2030.
 That targets about 26,000 jobs in ICT, meaning information and communications technology, by the end of the decade.
-[Visual: stock cloud computing training class in Doha]
+[Visual: number more than 12,000 | people trained in Qatar in five years (Google Cloud)]
 Google Cloud says it has trained more than 12,000 people in Qatar over the past five years.
 [Visual: number 50,000 | Bahrainis trained in AI by 2030, Tamkeen goal]
 Bahrain's Labour Fund, Tamkeen, has the same goal for Bahrainis: 50,000 trained in AI by 2030.
-[Visual: stock Bahraini executives in a leadership workshop]
+[Visual: list Three tracks | Executive leadership | General AI skills | Specialised technical training]
 It has three tracks: executive leadership, general AI skills for everyday work, and specialised technical training.
 
 [Pause]
 
 [Visual: number more than 11,000 Omanis | trained by Makeen, 2021 to 2025]
 And Oman's Makeen training initiative trained more than 11,000 Omanis.
-[Visual: stock young Omani professionals in a tech training session]
+[Visual: title Between 2021 and 2025]
 That was between 2021 and 2025.
 [Visual: stock Omani government employees using an AI assistant on computers]
 Oman also has its own large language model, MueenAI: the kind of AI behind chatbots.
@@ -534,14 +541,14 @@ Oman also has its own large language model, MueenAI: the kind of AI behind chatb
 
 [On-Screen Text: Wissam's view]
 
-[Visual: stock graduates receiving training certificates]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 This next part is my personal view. I'll admit I feel proud watching these programmes, because I've seen how much talent this region has.
 [Visual: title Seats filled are not jobs changed]
 But seats filled are not the same as jobs changed.
 
 [Pause]
 
-[Visual: stock HR director reviewing an organisation chart of roles]
+[Visual: title Two questions about a company's roles]
 So if I were running a workforce plan, I'd start with two questions about a company's roles.
 Which tasks are highly exposed, with little room for AI to help?
 [Visual: stock entry-level employees on their first day at an office]
@@ -572,7 +579,7 @@ Three things to remember.
 
 [Visual: title 1. Exposed is not replaced]
 One: exposed does not mean replaced.
-[Visual: stock workers adapting to new software at their desks]
+[Visual: list Who says what | ILO and IMF: measure exposure | OECD: not a major driver of job loss]
 The ILO and the IMF measure exposure, not job losses, and the OECD's newest brief finds AI has not been a major driver of job loss.
 
 [Pause]
@@ -581,14 +588,14 @@ The ILO and the IMF measure exposure, not job losses, and the OECD's newest brie
 Two: the early signal is at the first rung.
 [Visual: stock trainee customer service agent using an AI helper]
 In one large study, beginners gained most from AI help.
-[Visual: stock young job seekers reviewing job listings on laptops]
+[Visual: title US data: less hiring of young workers in exposed jobs]
 Yet US data points to less hiring of young workers in exposed jobs.
 
 [Pause]
 
 [Visual: title 3. High adoption, uneven exposure]
 Three: the Gulf starts from very high adoption, and in Qatar's case, nationals are far more likely than other workers to hold exposed office jobs.
-[Visual: stock Gulf professionals in an AI skills bootcamp]
+[Visual: title Skilling matters; outcomes are worth measuring]
 That is why the skilling programmes matter, and why their outcomes are worth measuring.
 
 [Pause]
@@ -597,7 +604,7 @@ That is why the skilling programmes matter, and why their outcomes are worth mea
 And here's what isn't known yet.
 [Visual: stock young Emirati professionals working in a modern office]
 When Gulf payroll data on young workers in exposed jobs is published, will it look like the US?
-[Visual: stock Gulf employees training together on laptops]
+[Visual: title Will adoption and skilling change the story?]
 Or will high adoption and mass skilling change the story?
 
 [Pause 2s]

@@ -43,7 +43,7 @@
 [Visual: stock journalists and software developers working in a newsroom]
 والمنظمة بتقول إنه التعرّض زاد كمان لبعض الوظايف اللي صارت رقمية كتير، بالإعلام والبرمجيات والمالية.
 بس المنظمة بتشدّد إنه هاد تعرّض محتمل، مش خسارة وظايف فعلية.
-[Visual: stock employee learning new software with a colleague]
+[Visual: title الأرجح: تحوّل الوظيفة، لا استبدالها]
 وبتقول إنه النتيجة الأرجح هي تحوّل الوظيفة، مش استبدالها.
 [Visual: title الأتمتة الكاملة ما زالت محدودة]
 وحسب المنظمة، أتمتة وظايف كاملة، من أولها لآخرها، لسّا محدودة.
@@ -105,19 +105,20 @@
 
 [Visual: title طرق مختلفة، لا خط اتجاه]
 وفي تحذير واحد. هالأرقام بتستعمل طرق مختلفة، فهي مش خط اتجاه واحد.
-[Visual: stock research reports laid side by side on a table]
+[Visual: title تُقرأ جنباً إلى جنب، لا كقصة واحدة]
 أحسن إشي تنقرأ جنب بعض، وأبداً مش كقصة وحدة.
 [Visual: title ثلاث طرق، ثلاثة أسئلة]
 منظمة العمل الدولية بتقيّم المهام للذكاء الاصطناعي التوليدي بس.
 وصندوق النقد بيطلّع عالذكاء الاصطناعي من زاوية أوسع.
+[Visual: title OECD: قدرة الذكاء الاصطناعي مقابل حاجة الوظيفة]
 ومنظمة أو إي سي دي بتقارن شو بيقدر الذكاء الاصطناعي يعمل، مع شو بتحتاج كل وظيفة.
 
-[Visual: stock HR managers planning roles in a Dubai office]
+[Visual: title أي المهام تتغيّر، لا أي الوظائف تختفي]
 ولأصحاب الشغل بالخليج، هاد بيخلّي أول سؤال عملي: أي مهام بتتغيّر، مش أي وظايف بتختفي.
 
 [Section: ما الذي يتغيّر أولاً]
 
-[Visual: stock office workers at computers in Dubai]
+[Visual: title ما الذي يتحرّك أولاً؟]
 طيب، إذا الوظايف مش رايحة بالجملة، شو اللي بيتحرّك أول فعلاً؟
 المهام، والمبتدئين، وأول وظيفة.
 
@@ -138,14 +139,14 @@
 
 [Visual: source aa45379979]
 دراسة على خمس آلاف ومية واتنين وسبعين موظف خدمة زباين، [Pause] انشرت بمجلة الاقتصاد الفصلية{Quarterly Journal of Economics} سنة 2025.
-[Visual: stock call centre agents with headsets]
+[Visual: title الموظفون حصلوا على مساعد ذكاء اصطناعي]
 والموظفين أخدوا مساعد ذكاء اصطناعي.
 
 [On-Screen Text: مساعد ذكاء اصطناعي لخدمة الزبائن: +15% مشكلات محلولة في الساعة (QJE، 2025)]
 
 [Visual: number 15% | مشاكل محلولة أكثر في الساعة]
 وبالمتوسّط، [Pause] المشاكل اللي بتنحلّ بالساعة زادت خمسطعش بالمية.
-[Visual: stock new support agent helped by AI suggestions on screen]
+[Visual: title الأقل خبرة استفادوا أكثر]
 والموظفين الأقل خبرة استفادوا أكتر إشي، بالسرعة والجودة.
 [Visual: stock senior customer service agent on a call at a desk]
 والأكتر خبرة شافوا تحسّن صغير بالسرعة، ونزلة صغيرة بالجودة.
@@ -177,12 +178,13 @@
 [Visual: number 77% | من استعمالات الـAPI كانت أتمتة]
 ولحد تقرير أيلول 2025، [Pause] الأتمتة كانت هي الغالبة عالـAPI، بسبعة وسبعين بالمية من الاستعمالات.
 
-[Visual: stock company software running automated tasks in a server room]
+[Visual: stock open-plan office from above, blue task tiles move to cyan-lit units, gold tiles land]
 يعني حسب بيانات أنثروبيك، لما الشركات بتحطّ الذكاء الاصطناعي جوّا أنظمتها، غالباً بيعمل مهام كاملة، مش بس بيساعد.
 
 [Visual: number 36 إلى 49% | مهن تستعمل Claude في ربع مهامها على الأقل]
 وأنثروبيك بتتابع كمان لوين واصل الذكاء الاصطناعي بكل وظيفة.
 بأول تقرير، ستة وتلاتين بالمية من المهن بالعيّنة استعملت كلود بربع مهامها عالأقل.
+[Visual: title بجمع التقارير: 49%]
 [Pause] ولما جمعوا البيانات من كل التقارير، الرقم طلع لتسعة وأربعين بالمية.
 [Visual: stock data entry clerk keying figures from paper forms]
 بس لما بتحسب قديش كلود بينجح فعلاً، الصورة بتتغيّر.
@@ -195,7 +197,7 @@
 [Visual: title أول درجة في سلّم العمل]
 وهلّأ لأول درجة بسلّم الشغل.
 
-[Visual: stock payroll records reviewed on a computer]
+[Visual: title ستانفورد: بيانات الرواتب الأمريكية حتى حزيران 2026]
 باحثين من ستانفورد{Stanford} درسوا بيانات الرواتب الأمريكية لحد حزيران 2026.
 وما لقوا أي دليل إنه الوظايف بتختفي بالاقتصاد كله.
 
@@ -212,7 +214,7 @@
 والباحثين بيقولوا إنه الفرق جاي أكتر إشي من توظيف أقل للشباب، مش من تسريح.
 [Visual: stock software automatically completing data entry tasks]
 [Pause] وبيتركّز وين الذكاء الاصطناعي بيستبدل المهام، مش وين بيساعد فيها.
-[Visual: stock young analyst working alongside an AI assistant]
+[Visual: title حيث يكمّل الذكاء الاصطناعي العمل: التوظيف ثابت أو صاعد]
 ووين الذكاء الاصطناعي بيكمّل شغل الموظفين، التوظيف ثابت أو طالع.
 [Visual: title مؤشرات أولية، لا إثبات]
 وهم بيسمّوها مؤشرات وصفية أولية، مش إثبات إنه هاد السبب.
@@ -225,6 +227,7 @@
 
 [Visual: title موجز OECD، 1 كانون الأول 2026]
 ومنظمة أو إي سي دي نشرت موجز بأول كانون الأول 2026. [Pause] وهو مبني على استطلاعات لأصحاب شغل وموظفين بتلتطعش دولة من دولها، ومعها اليابان.
+[Visual: title OECD: ليس سبباً رئيسياً لخسارة الوظائف]
 ورسايله الأساسية بتأشّر بنفس الاتجاه. بتقول إنه الذكاء الاصطناعي ما كان سبب رئيسي لخسارة الوظايف.
 [Visual: stock junior trainee learning on the job in an office]
 بس لما بيصير تقليص مرتبط بالذكاء الاصطناعي، بيوقع أكتر على اللي ببداية مشوارهم، وعلى أصحاب المهارات القليلة.
@@ -247,7 +250,7 @@
 واتنين وتسعين مليون بتروح.
 [Visual: number 78 مليون | صافي الزيادة، متوقّع]
 [Pause] يعني صافي زيادة تمانية وسبعين مليون.
-[Visual: stock HR leaders from large companies in a workshop]
+[Visual: number أكثر من 14 مليون | موظف يمثّلهم الاستطلاع، في 22 مجموعة قطاعات]
 وأصحاب الشغل اللي انسألوا بيمثّلوا أكتر من أربعطعش مليون موظف، [Pause] باتنين وعشرين مجموعة قطاعات.
 [Visual: stock data scientist working with big data on multiple monitors]
 والذكاء الاصطناعي والبيانات الضخمة على راس قائمتهم لأسرع المهارات نمو.
@@ -256,7 +259,7 @@
 [Visual: number 39% | من المهارات الأساسية يُتوقّع أن تتغيّر حتى 2030]
 [Pause] وأصحاب الشغل متوقّعين إنه تسعة وتلاتين بالمية من المهارات الأساسية رح تتغيّر، [Pause] قبل 2030. [Pause] وبنسخة 2023 من التقرير، [Pause] كان التوقّع أربعة وأربعين بالمية.
 
-[Visual: stock university graduates at a job fair in Dubai]
+[Visual: title الإشارة التي تستحق المتابعة: توظيف الخرّيجين]
 وبالخليج، أول درجة بالسلّم هي الإشارة اللي بتستاهل المتابعة: توظيف الخرّيجين، أكتر من التسريح.
 [Visual: stock Doha West Bay towers]
 [Pause] وبقطر، زي ما رح نشوف، التعرّض بعيد كتير عن إنه يكون متساوي.
@@ -265,12 +268,12 @@
 
 [Section: كيف يراها القادة والموظفون]
 
-[Visual: stock executives and employees together at a company town hall]
+[Visual: title القادة والموظفون يرونه بشكل مختلف]
 وقبل أرقام الخليج، في زاوية كمان: القادة والموظفين ما بيشوفوا هالتغيير بنفس الطريقة.
 
 [Visual: source 18a3a12bdb]
 مؤشر اتجاهات العمل{Work Trend Index} تبع مايكروسوفت{Microsoft} لسنة 2025، اللي انعمل مع لينكد إن{LinkedIn}، [Pause] سأل واحد وتلاتين ألف شخص، [Pause] بواحد وتلاتين دولة.
-[Visual: stock Dubai conference hall with business audience]
+[Visual: title أُعلنت في دبي؛ أرقام عالمية بلا تفصيل للإمارات]
 والنتايج انعلنت بدبي، بس هي أرقام عالمية، وما فيها تفصيل للإمارات.
 [Visual: title العمالة الرقمية = الوكلاء الأذكياء]
 والتقرير بيحكي عن "العمالة الرقمية"، يعني الوكلاء الأذكياء: برامج بتنفّذ مهام لحالها.
@@ -305,13 +308,13 @@
 
 [On-Screen Text: معهد اقتصاد الذكاء الاصطناعي من Microsoft، الربع الثاني 2026: الإمارات 73.3%؛ العالم 18.8%]
 
-[Visual: stock UAE professionals using AI tools on laptops]
+[Visual: title مايكروسوفت، أيلول 2026: الربع الثاني من 2026]
 وتقرير مايكروسوفت من أيلول 2026، [Pause] بيغطّي الربع التاني من نفس السنة.
 [Visual: number 73.3% | أشخاص في سنّ العمل يستعملون الذكاء الاصطناعي التوليدي، الإمارات]
 [Pause] الإمارات كانت الأولى بالترتيب، بتلاتة وسبعين فاصلة تلاتة بالمية.
 [Visual: number 18.8% | الرقم العالمي]
 [Pause] والرقم العالمي كان تمنطعش فاصلة تمانية بالمية.
-[Visual: stock Riyadh King Abdullah Financial District towers]
+[Visual: number من 30 إلى 25 | السعودية، أكبر قفزة في الترتيب]
 والسعودية طلعت من المرتبة التلاتين، [Pause] للخمسة وعشرين، وهاي أكبر قفزة بالترتيب.
 [Visual: number 64.3% | سنغافورة، التالية في قائمة Microsoft]
 وسنغافورة إجت بعد الإمارات، [Pause] بأربعة وستين فاصلة تلاتة بالمية.
@@ -327,7 +330,7 @@
 
 [Pause]
 
-[Visual: stock consultants interviewing employees in a Gulf office]
+[Visual: number 1,286 | موظفاً في استطلاع PwC في الشرق الأوسط]
 بي دبليو سي{PwC}، شركة الخدمات المهنية، سألت ألف وميتين وستة وتمانين موظف بالشرق الأوسط.
 [Visual: stock employees filling in a workplace survey on laptops]
 والنتايج انشرت بكانون الأول 2025.
@@ -343,20 +346,20 @@
 وبالعالم، كانت خمسة وأربعين بالمية.
 [Visual: number 69% | تعلّموا مهارات جديدة في السنة الأخيرة]
 [Pause] وتسعة وستين بالمية تعلّموا مهارات جديدة بآخر سنة، [Pause] مقابل ستة وخمسين بالمية بالعالم.
-[Visual: stock employees comparing notes after a training session]
+[Visual: list PwC: الموظفون هنا | يستخدمون الذكاء الاصطناعي أكثر | يتوقّعون تغييراً أكبر | بدأوا يتعلّمون]
 يعني باستطلاع بي دبليو سي، الموظفين هون بيستعملوا الذكاء الاصطناعي أكتر، ومتوقّعين تغيير أكتر، وأصلاً بلّشوا يتعلّموا. وإنتو، بتشوفوا هالشي بمكان شغلكم؟
 
 [Pause]
 
 [Visual: stock professional updating a career profile on a laptop]
 وتقرير لينكد إن عن الإمارات بيستعمل بيانات لحد آب 2026.
-[Visual: stock AI engineers working at a tech company office]
+[Visual: number 4 من 10 | من أسرع المهن نمواً وظائف خاصة بالذكاء الاصطناعي]
 وبيبيّن أربع وظايف خاصة بالذكاء الاصطناعي، [Pause] بين أسرع عشر مهن نمو.
 [Visual: title AI Engineer · Head of AI · AI Consultant · Manager of AI]
 وهي: مهندس ذكاء اصطناعي، ورئيس الذكاء الاصطناعي، واستشاري ذكاء اصطناعي، ومدير ذكاء اصطناعي.
 [Visual: number 232.4% | زيادة الطلب على وظائف هندسة AI في الإمارات، خلال سنة]
 [Pause] والطلب على وظايف هندسة الذكاء الاصطناعي زاد حوالي ميتين واتنين وتلاتين بالمية خلال سنة. [Pause] وصار أربعة فاصلة واحد بالمية من إعلانات الوظايف بالإمارات على لينكد إن.
-[Visual: stock compliance officer working through operational checklists]
+[Visual: number 7 من 10 | من أسرع المهارات نمواً: تشغيل وامتثال]
 ومن أسرع عشر مهارات نمو ضافها الناس لحساباتهم، [Pause] سبعة كانت مهارات تشغيل وامتثال.
 [Visual: title عمليات الامتثال · التدقيق التنظيمي · التقارير للإدارة العليا]
 منها عمليات الامتثال، والتدقيق التنظيمي، والتقارير للإدارة العليا.
@@ -364,7 +367,7 @@
 
 [Pause]
 
-[Visual: stock busy Dubai office with staff at computers]
+[Visual: list الحصيلة | الاستخدام عالٍ أصلاً | الموظفون يهمّهم الأمان الوظيفي]
 طيب، شو بتطلع الحصيلة؟ الاستعمال أصلاً عالي، والموظفين بيهمّهم الأمان الوظيفي.
 [Visual: stock team redesigning workflows on a whiteboard]
 فالسؤال هون مش كتير إذا الذكاء الاصطناعي رح يوصل، قدّ ما هو: أي مهام رح يغيّر.
@@ -382,7 +385,7 @@
 [Visual: number أكثر من 9,000 | مستخدم نشط لـCopilot، المرحلة الأولى في حكومة قطر]
 [Pause] وعدّت أكتر من تسعة آلاف مستخدم نشط، [Pause] وواحد فاصلة سبعة مليون مهمة اتنفّذت.
 وهاي أرقام الوزارة نفسها.
-[Visual: stock government employees in an AI training session in Doha]
+[Visual: number 17 جهة | المرحلة الثانية، أكاديمية قطر الرقمية]
 ومرحلة تانية، تحت أكاديمية قطر الرقمية، بتغطّي سبعطعش جهة، بتدريب متخصص.
 
 [Section: من الأكثر تعرّضاً]
@@ -390,7 +393,7 @@
 [Visual: stock Doha skyline business towers at dusk]
 وهون اللفتة الخليجية: مين الأكتر تعرّض.
 
-[Visual: stock economist reading a country report on Qatar]
+[Visual: title ورقة خبراء صندوق النقد عن قطر، آذار 2025 (بيانات 2023)]
 ورقة لخبراء صندوق النقد عن قطر، انشرت بآذار 2025، [Pause] استعملت بيانات من 2023.
 [Visual: number حوالي 37% | من القوى العاملة في قطر في وظائف معرّضة للذكاء الاصطناعي]
 [Pause] ولقت إنه حوالي سبعة وتلاتين بالمية من القوى العاملة بقطر بوظايف معرّضة للذكاء الاصطناعي.
@@ -419,7 +422,7 @@
 [Visual: stock clerk entering data at an office computer]
 وأغلبها وظايف دعم كتابي وإداري.
 
-[Visual: stock adult employees in a reskilling workshop]
+[Visual: list خبراء الصندوق يقترحون | رفع المهارات | مساعدة الانتقال من العام إلى الخاص | شبكات أمان موجّهة]
 وخبراء الصندوق بيقترحوا رفع المهارات، ومساعدة الناس ينتقلوا من شغل القطاع العام للخاص، وشبكات أمان موجّهة.
 
 [Pause]
@@ -437,7 +440,7 @@
 
 [Pause]
 
-[Visual: stock Muscat city view with modern buildings]
+[Visual: title عُمان: رقم من الوزارة لمنتصف 2026]
 وبسلطنة عُمان، وزارة النقل والاتصالات وتقنية المعلومات عطت رقم لنص 2026.
 [Visual: number حوالي 72% | من الوظائف التقنية والمتخصصة والقيادية في التكنولوجيا يشغلها عمانيون]
 [Pause] العُمانيين كانوا ماسكين حوالي اتنين وسبعين بالمية من الوظايف التقنية والمتخصصة والقيادية بقطاع التكنولوجيا.
@@ -450,12 +453,12 @@
 
 [Section: سباق المهارات، والأسئلة التي تستحق الطرح]
 
-[Visual: stock large AI training class with laptops]
+[Visual: stock trainees at laptops from behind, glowing agent graph above desks]
 وهاد بيوصّلنا لجواب المنطقة: تدريب على نطاق كبير.
 
 [On-Screen Text: سماي: أكثر من 1.2 مليون خرّيج (سدايا، أيلول 2026)]
 
-[Visual: stock Saudi students learning AI in a computer lab]
+[Visual: title سماي: «مليون سعودي في الذكاء الاصطناعي»، أيلول 2024]
 برنامج سماي{SAMAI} السعودي، برنامج "مليون سعودي بالذكاء الاصطناعي"، [Pause] بلّش بأيلول 2024.
 [Visual: source f47e363ee6]
 وبتشرين التاني 2025، عدّى المليون مواطن متدرّب.
@@ -473,7 +476,7 @@
 [Visual: number أكثر من 1.2 مليون | خرّيجو سماي، أيلول 2026]
 [Pause] أكتر من مليون وميتين ألف تخرّجوا.
 وبلّشت كمان مرحلة تانية، سماي تو{SAMAI 2}.
-[Visual: stock Saudi university students in a data science lecture]
+[Visual: list السعودية | أكثر من 40 برنامجاً أكاديمياً | 2026: عام الذكاء الاصطناعي]
 وقال إنه أكتر من أربعين برنامج أكاديمي بالبيانات والذكاء الاصطناعي بلّشوا. [Pause] والسعودية سمّت 2026 عام الذكاء الاصطناعي.
 
 [Pause]
@@ -489,13 +492,13 @@
 
 [Pause]
 
-[Visual: stock Dubai office professionals in a training workshop]
+[Visual: title دبي: One Million Prompters، أيار 2024]
 ومبادرة دبي، وان مليون برومبترز{One Million Prompters}، [Pause] بلّشت بأيار 2024.
 [Visual: number مليون شخص | يتدرّبون على هندسة البرومبت، هدف ثلاث سنوات]
 [Pause] والهدف مليون شخص يتدرّبوا على هندسة البرومبت، [Pause] خلال تلات سنين.
 [Visual: stock writing a detailed prompt into an AI chat tool]
 وهندسة البرومبت يعني كتابة تعليمات بتطلّع نتايج منيحة من الذكاء الاصطناعي.
-[Visual: stock certificates handed out at a professional training ceremony]
+[Visual: title بإشراف مؤسسة دبي للمستقبل؛ شهادات معتمدة]
 ومؤسسة دبي للمستقبل هي اللي بتشرف عليها، والشهادات معتمدة.
 
 [Pause]
@@ -514,18 +517,18 @@
 [Visual: title الأجندة الرقمية لقطر 2030: حوالي 26,000 وظيفة ICT]
 والوزارة بتربطه بالأجندة الرقمية 2030.
 وهاي هدفها حوالي ستة وعشرين ألف وظيفة بتكنولوجيا المعلومات والاتصالات، لآخر العقد.
-[Visual: stock cloud computing training class in Doha]
+[Visual: number أكثر من 12,000 | شخص درّبتهم Google Cloud في قطر في خمس سنوات]
 وغوغل كلاود بتقول إنها درّبت أكتر من اتناعش ألف شخص بقطر، [Pause] بآخر خمس سنين.
 [Visual: number 50,000 | بحريني يتدرّبون على الذكاء الاصطناعي حتى 2030، هدف تمكين]
 وصندوق العمل البحريني، تمكين، عنده نفس الهدف للبحرينيين: خمسين ألف متدرّب عالذكاء الاصطناعي، [Pause] قبل 2030.
-[Visual: stock Bahraini executives in a leadership workshop]
+[Visual: list ثلاثة مسارات | القيادة التنفيذية | مهارات عامة | تدريب تقني متخصص]
 وعنده تلات مسارات: القيادة التنفيذية، ومهارات ذكاء اصطناعي عامة للشغل اليومي، وتدريب تقني متخصص.
 
 [Pause]
 
 [Visual: number أكثر من 11,000 عماني | درّبتهم مكين، 2021 إلى 2025]
 ومبادرة مكين العُمانية للتدريب درّبت أكتر من احدعش ألف عُماني.
-[Visual: stock young Omani professionals in a tech training session]
+[Visual: title بين 2021 و2025]
 وهاد كان بين 2021، [Pause] و2025.
 [Visual: stock Omani government employees using an AI assistant on computers]
 وسلطنة عُمان عندها كمان موديل لغوي كبير خاص فيها، معين{MueenAI}: نوع الذكاء الاصطناعي اللي ورا الشات بوتات.
@@ -534,14 +537,14 @@
 
 [On-Screen Text: رأي وسام]
 
-[Visual: stock graduates receiving training certificates]
+[Visual: stock museum relief model of Arabian Peninsula, Gulf capitals linked by light]
 هلّأ رح أحكيلكم رأيي الشخصي. وبعترف إني بحسّ بفخر وأنا بتابع هالبرامج، لأني شفت قديش في مواهب بهالمنطقة.
 [Visual: title المقاعد الممتلئة ليست وظائف تغيّرت]
 بس المقاعد اللي تعبّت مش نفس الوظايف اللي تغيّرت.
 
 [Pause]
 
-[Visual: stock HR director reviewing an organisation chart of roles]
+[Visual: title سؤالان عن وظائف الشركة]
 فلو أنا ماسك خطة القوى العاملة، كنت ببلّش بسؤالين عن وظايف الشركة.
 أي مهام تعرّضها عالي، والمجال قليل إنه الذكاء الاصطناعي يساعد فيها؟
 [Visual: stock entry-level employees on their first day at an office]
@@ -572,7 +575,7 @@
 
 [Visual: title 1. معرّض لا يعني مستبدَلاً]
 أولاً: معرّض ما بيعني إنه رح ينستبدل.
-[Visual: stock workers adapting to new software at their desks]
+[Visual: list من يقول ماذا | منظمة العمل وصندوق النقد: يقيسان التعرّض | OECD: ليس سبباً رئيسياً لخسارة الوظائف]
 منظمة العمل الدولية وصندوق النقد بيقيسوا التعرّض، مش خسارة الوظايف. وأحدث موجز من أو إي سي دي لقى إنه الذكاء الاصطناعي ما كان سبب رئيسي لخسارة الوظايف.
 
 [Pause]
@@ -581,14 +584,14 @@
 تانياً: الإشارة الأولى بتبيّن عند أول درجة بالسلّم.
 [Visual: stock trainee customer service agent using an AI helper]
 بدراسة كبيرة وحدة، المبتدئين استفادوا أكتر إشي من مساعدة الذكاء الاصطناعي.
-[Visual: stock young job seekers reviewing job listings on laptops]
+[Visual: title بيانات أمريكية: توظيف أقل للشباب في الوظائف المعرّضة]
 بس البيانات الأمريكية بتأشّر على توظيف أقل للشباب بالوظايف المعرّضة.
 
 [Pause]
 
 [Visual: title 3. استعمال مرتفع، وتعرّض غير متساوٍ]
 تالتاً: الخليج بيبلّش من استعمال عالي كتير. وبحالة قطر، حسب خبراء صندوق النقد، احتمال إنه المواطنين يكونوا بوظايف مكتبية معرّضة أعلى بكتير من باقي العاملين.
-[Visual: stock Gulf professionals in an AI skills bootcamp]
+[Visual: title التدريب مهم، ونتائجه تستحق القياس]
 وعشان هيك برامج التدريب مهمة، ونتايجها بتستاهل تنقاس.
 
 [Pause]
@@ -597,7 +600,7 @@
 وهاد اللي لسّا مش معروف.
 [Visual: stock young Emirati professionals working in a modern office]
 لما تطلع بيانات رواتب خليجية عن الشباب بالوظايف المعرّضة، رح تطلع شبه الأمريكية؟
-[Visual: stock Gulf employees training together on laptops]
+[Visual: title هل يغيّر الاستخدام والتدريب القصة؟]
 ولا الاستعمال العالي والتدريب الواسع رح يغيّروا القصة؟
 
 [Pause 2s]
