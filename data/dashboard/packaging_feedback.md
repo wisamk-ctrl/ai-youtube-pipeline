@@ -12,16 +12,17 @@ Drew the most:
 - OpenAI Revenue Growth Stalls (62)
 
 Drew the least:
-- Microsoft Tops 2026 Outage List (8)
 - Claude Moves Into Customers' Data Centers (7)
 - OpenAI, Google Back NSA Warning (5)
+- Google Launches Gemini Titanium (4)
 - G42 Completes First 200MW Phase (3)
 - Ex-OpenAI Staff Lobby Lawmakers (1)
 
 Names in the title (in 3+ Shorts), by median views against 28 overall:
 - Outage: 36 over 3 Shorts
 - Microsoft: 35 over 4 Shorts
-- OpenAI: 22 over 6 Shorts
+- OpenAI: 20 over 5 Shorts
+- Google: 5 over 3 Shorts
 
 Watched furthest (average share viewed):
 - Groq Names a New CEO (94%)
@@ -31,7 +32,7 @@ Watched furthest (average share viewed):
 ## Episodes (6 with retention data)
 
 - الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساءلة: 134 views, 28% viewed on average, +0 subscribers
-- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 65 views, 20% viewed on average, +1 subscribers
+- خطة الإمارات تدرّب 80 ألف موظف على وكلاء الذكاء الاصطناعي: 67 views, 20% viewed on average, +1 subscribers
 - The UAE's Plan to Train 80,000 People for AI Agents: 51 views, 7% viewed on average, +1 subscribers
 - حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على القواعد: 39 views, 17% viewed on average, +1 subscribers
 - GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and Emaar, and the Fight Over the Rules: 17 views, 36% viewed on average, +0 subscribers
