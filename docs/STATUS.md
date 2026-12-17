@@ -37,6 +37,15 @@ what is queued and released.
   7B 8, Jais Chat 4, Falcon 0. Round 2 puts Jais Chat on all 30 lines and waits for the founder's picks on the page.
   Claude stays the writer; the wording lessons are in `config/lessons_editorial.md`.
 
+- **TikTok double-posting (17 Dec), fix before Fri 18 Dec 15:00 UTC.** One Short went out four times because the
+  hourly social job is killed at 15 min while `Buffer.post` waits up to 15 min for `sent`, so nothing is recorded and
+  the next run posts again. Cause and the fix to build: `docs/LESSONS.md` (2026-12-17). The Arabic twin of the same
+  Short is due Friday on the same path: ship the fix first or hold its TikTok post. Three duplicates were deleted by
+  hand on 17 Dec; reconcile the queue record with the one left on TikTok.
+- **TikTok covers (17 Dec).** Every TikTok tile shows the Short's first frame (the navy title card), so the profile
+  grid is a wall of identical tiles. The footage covers chosen on 15 Dec reach YouTube, Instagram and LinkedIn but
+  not TikTok: Buffer is sent no cover. Plan: `config/platform_playbook.md`, TikTok, "Covers".
+
 ## Waiting on the founder
 
 1. **Notes on the S2 ep 6 drafts** when they land.

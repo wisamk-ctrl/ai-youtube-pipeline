@@ -1982,3 +1982,34 @@ Merged together for one review, two faults appeared that no single branch had.
 - **Voice chunks are levelled before they are joined** (`voicefirst.level_gains`, `video.voicefirst.level_chunks`):
   each chunk is brought to the chunks' median loudness, at most 8 dB, never past -1.5 dBTP. The joins had jumped
   4 to 5 dB, which the master's loudnorm does not even out.
+
+## 2026-12-17: one TikTok Short posted four times (the open H3 from the 12 Dec review)
+- **What happened.** `2026-12-15-brk-ai-encryption-weaknesses-en#1` ("Anthropic Finds Encryption Flaws") went out on
+  TikTok at 13:29, 14:26, 15:26 and 16:26 UTC on 17 Dec (17:29-20:26 Gulf). The founder found four identical tiles on
+  the profile. Three were deleted by hand on 17 Dec, keeping the 14:26 UTC post (most likes). The queue record
+  still points at the 16:26 UTC post (`7720310238573759750`), which was one of those deleted: update the record's
+  `url` to the surviving post. Deleted posts can be restored for 30 days (Activity centre > Recently deleted).
+- **Cause, from the runs.** The `social` runs 50064089091, 50075493728 and 50088231865 were each cancelled at the
+  job's 15-minute `timeout-minutes`. In each one `Buffer.post` had created the TikTok post, then sat in its status
+  loop, which waits up to `wait_s=900` (15 minutes) for Buffer to say `sent`. The loop's budget equals the job's,
+  so with setup time it can never end inside the job. The run was killed, the Python process was terminated as an
+  orphan after the save step, `post_due` never recorded anything (the record is written only when `Buffer.post`
+  returns or raises), and `save_queue.sh` found no change to commit. Each next hourly run saw `queued` and posted
+  again. The fourth run (50100787893) got `sent` within a minute and recorded the post with `attempts: 1`, which
+  hid the three earlier attempts.
+- **Why the earlier fixes did not catch it.** The 12 Dec `finally` save (H2) only helps when Python unwinds; a job
+  timeout kills it. The attempt counter lives in memory, so `max_attempts` never trips. The 11 Dec settle step only
+  finds posts already marked `unconfirmed`, and these were never marked.
+- **Fix to build (not built yet; for the main session):**
+  1. Write the record to disk the moment Buffer returns a post id: status `unconfirmed`, `ref` = the Buffer id,
+     `via: buffer`, `at`, attempts + 1, then `save_queue`, before any status polling. A killed run then leaves a
+     record that `settle_unconfirmed` resolves next hour instead of a fresh post. Same for TikTok's own app after
+     `publish_id`, and for Composio.
+  2. Cut Buffer's in-run wait well inside the job: `wait_s` about 120 s, then hand over to `settle_unconfirmed`.
+     Keep `timeout-minutes: 15`; add a test that every poster's wait plus setup stays under the job timeout.
+  3. Before any TikTok post, ask Buffer for recent posts on the TikTok channel and refuse to send one whose text
+     matches the entry's caption (a second guard for any path that loses its record).
+  4. Persist `attempts` before the call, so `max_attempts` counts attempts that were killed.
+  5. Tests: a run killed mid-poll leaves `unconfirmed` with the Buffer id; the next run settles it and does not post.
+- **Before Friday 18 Dec 15:00 UTC:** the Arabic twin of the same Short (`...-ar#1`) goes out through the same path.
+  Ship 1 and 2 before then, or hold TikTok for it (`posts.tiktok.status: skipped` with a note) and post it by hand.

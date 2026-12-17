@@ -45,6 +45,24 @@ question), so it is built after test 1 decides the opening.
 If no opening lifts watch time, the next test is a 15 s face-to-camera phone clip of the founder. If Arabic stays near
 340 views whatever the opening, Arabic is a steady baseline, not a growth lever.
 
+### Covers (plan, 17 Dec; not built)
+
+Finding (founder, 17 Dec): the TikTok profile grid shows near-identical tiles. TikTok uses the first frame as the cover
+when none is set (developers.tiktok.com, Direct Post `video_cover_timestamp_ms`), and the Buffer route sends none, so
+every tile is the opening title card. The For You feed autoplays (99% of TikTok views), so covers matter mainly on the
+profile and in search, where visitors decide to follow (56 followers on 17 Dec). Priority: medium-low, cheap.
+
+1. **Same cover rule as the other platforms:** the 15 Dec footage cover (the Short's own b-roll, company in gold, one
+   or two lines) is the TikTok cover too, so the cover no longer depends on the opening under test.
+2. **Route, to check live before building:** Buffer's API documents a `thumbnailUrl` on a video asset; its help pages
+   say TikTok covers can only be a frame of the video. Try `thumbnailUrl` = `cover_jpg_url` on one post and read the
+   tile. If it does not land, use a frame: place the cover as a single frame inside the end card and point TikTok at
+   it (own app: `video_cover_timestamp_ms`; Buffer: its frame setting, if the API exposes one). Never as the first
+   frame: that is the opening under test.
+3. **Open for the founder:** whether the cover also carries the presenter's face and an EN/AR tag, and one accent
+   colour per topic (security, money). Recommended, not decided.
+4. **Measure:** profile views against new followers in TikTok Studio, the two weeks before and after.
+
 ## YouTube
 
 Review 2026-12-15: 68 subscribers, 26 long-form watch hours in 12 months, episodes half gone by 33-37 s, 4 in 10 views
