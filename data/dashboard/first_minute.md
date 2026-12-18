@@ -4,7 +4,7 @@ Data from YouTube's retention curves for our own episodes, not instructions. Use
 
 | Episode | Edition | Views | Length | 0:15 | 0:30 | 1:00 | First story starts | Watching then |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 135 | 13:22 | 80% | 64% | 44% | 0:38 | 51% |
+| الإمارات تنظّم مراكز البيانات، Muse يصل، وإنفيديا تحت المساء | Arabic | 136 | 13:22 | 80% | 64% | 44% | 0:38 | 51% |
 | UAE Licenses Data Centres, Meta's Muse Lands, NVIDIA Pressed | English | 17 | 13:46 | 56% | 20% | 10% | 0:36 | 20% |
 | حصيلة جيتكس 2026: وكلاء الحكومة وعلي بابا وإعمار والخلاف على | Arabic | 41 | 7:48 | 63% | 57% | 36% | 0:32 | 57% |
 | GITEX 2026 Wrap-Up: Government AI Agents, GovIQ, Alibaba and | English | 18 | 8:37 | 61% | 44% | 44% | 0:35 | 48% |
