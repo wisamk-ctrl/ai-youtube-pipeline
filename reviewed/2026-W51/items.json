@@ -378,5 +378,21 @@
       "OpenAI"
     ],
     "id": "7f2bbceb7f"
+  },
+  {
+    "source": "Sundar Pichai on LinkedIn",
+    "source_type": "manual",
+    "title": "Sundar Pichai announces Gemini Helium",
+    "summary": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks. It scores 55 at xhigh on the updated Artificial Analysis Intelligence Index (v5.1), leading its class. Compared with Gemini Hydrogen, Helium delivers stronger performance at lower latency and cost. At its default thinking setting, it matches Hydrogen's top intelligence score while using over 40% fewer output tokens, and completes coding turns up to 2x faster in our internal tests at xhigh. Helium starts rolling out globally today across the Gemini API, Google AI Studio, Google Antigravity, Gemini for business via the API, the Gemini app, AI Mode in Google Search and select Google Workspace features. (Post by Sundar Pichai, CEO at Google, 18 Dec 2026; text from the founder's screenshot.)",
+    "url": "https://www.linkedin.com/in/sundarpichai/#gemini-helium-2026-12-18",
+    "published": "2026-12-18T16:35:00+00:00",
+    "author": "Sundar Pichai",
+    "engagement": 0,
+    "source_weight": 1.0,
+    "score": 0.0,
+    "score_breakdown": {},
+    "track": "",
+    "region": "",
+    "entities": []
   }
 ]

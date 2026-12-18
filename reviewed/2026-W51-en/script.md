@@ -576,13 +576,16 @@ The goal is to train up to 60,000 industrial workers to collect data for trainin
 [Visual: title Jordan: a contributor, not just a user]
 What that means is that Jordan is joining in building AI as a contributor, not just as a user.
 
-[Visual: source 93fe866390]
-And finally, from Google.
+[Visual: title Gemini Helium: Google's new model]
+And finally, from Google: a new model called Gemini Helium.
 
-According to Axios, Google's Gemini enterprise agent can now use models from OpenAI and Anthropic.
+Google says it combines intelligence with speed, for high-volume work and agents running in parallel.
+
+[Visual: number 40% | fewer output tokens than the previous model, per Google]
+According to CEO Sundar Pichai, it matches the top score of the previous model while using over 40% fewer output tokens.
 
 [Visual: stock glowing sphere of connections, AI model]
-Why are we watching it? Because a single agent that works with more than one provider reduces lock-in to any one provider.
+Why are we watching it? Because fewer tokens means a smaller bill for the same work. But for now, these are the company's own numbers.
 
 [Pause 2s]
 
